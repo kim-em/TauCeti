@@ -10,73 +10,80 @@ public import TauCeti.NumberTheory.NewtonPolygon.Roots
 public import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure slope factorisations of polynomials and restricted power series
 
-Over any field `K` equipped with `v : AddValuation K (WithTop ℝ)`, nonzero polynomials not both
-vanishing at `0` whose finite Newton slope multisets are disjoint are coprime. A *pure slope
-factorisation* `Polynomial.IsPureSlopeFactorization f v g` represents a constant-one polynomial `f`
-as a finitely supported product `∏ᶠ m, g m` of constant-one polynomials `g m` each pure of slope
-`m`. Purity and the constant-term normalisation force `(g m).natDegree = (f.newtonSlopes v).count m`
-and `g m = 1` outside `f.newtonSlopes v`, making `g` unique over any field.
+Over any field $`K` equipped with an additive valuation $`v` of type
+{forward_lean}`AddValuation K (WithTop ℝ)`, nonzero polynomials not both vanishing at $`0` whose
+finite Newton slope multisets are disjoint are coprime. A *pure slope
+factorisation* {forward}`Polynomial.IsPureSlopeFactorization` of $`f`, $`v` and $`g` represents a
+constant-one polynomial $`f` as a finitely supported product $`\prod_{m} g(m)` of constant-one
+polynomials $`g(m)` each pure of slope $`m`. Purity and the constant-term normalisation force
+$`\operatorname{natDegree}(g(m)) = \operatorname{count}(m, \operatorname{newtonSlopes}(f, v))` and
+$`g(m) = 1` outside {name}`Polynomial.newtonSlopes` of $`f` and $`v`, making $`g` unique over any
+field.
 
-When `K` is a complete ultrametric normed field whose norm comes from `v` with base `b > 1`, peeling
-off the finite face at any slope threshold `σ` via Weierstrass preparation
-(`TauCeti.NumberTheory.NewtonPolygon.Weierstrass`) and polynomial divisibility reflection
-(`TauCeti.PowerSeries.IsDistinguished.polynomialToRestricted_dvd_iff`) constructs `g` over `K`
-itself, with no splitting or discreteness hypothesis. In particular, any polynomial over `K` whose
-finite Newton slopes have multiplicity one splits into linear factors over `K`.
+When $`K` is a complete ultrametric normed field whose norm comes from $`v` with base $`b > 1`,
+peeling off the finite face at any slope threshold $`\sigma` via Weierstrass preparation
+({module}`TauCeti.NumberTheory.NewtonPolygon.Weierstrass`) and polynomial divisibility reflection
+({name}`TauCeti.PowerSeries.IsDistinguished.polynomialToRestricted_dvd_iff`) constructs $`g` over
+$`K` itself, with no splitting or discreteness hypothesis. In particular, any polynomial over $`K`
+whose finite Newton slopes have multiplicity one splits into linear factors over $`K`.
 
 Combining Weierstrass preparation on any closed disc of positive radius with the pure slope
 factorisation of its preparation polynomial factors any nonzero restricted power series on that disc
-into a restricted unit, `X ^ a` for its order `a` at zero
-(`PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`), and unique pairwise coprime constant-one
-pure polynomial factors of slopes within the disc. In any complete normed field extension `L` of
-`K`, the zeros of the series on the sphere `‖x‖ = b ^ m` inside the disc are precisely the roots of
-the slope-`m` factor.
+into a restricted unit, $`X^a` for its order $`a` at zero
+({name}`PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`), and unique pairwise coprime
+constant-one pure polynomial factors of slopes within the disc. In any complete normed field
+extension $`L` of $`K`, the zeros of the series on the sphere $`\|x\| = b^m` inside the disc are
+precisely the roots of the slope-$`m` factor.
 
 ## Main definitions
 
-* `Polynomial.IsPureSlopeFactorization f v g`: `g : ℝ → R[X]` has finite multiplicative support,
-  each `g m` has constant coefficient `1` and all finite Newton slopes equal to `m`, and
-  `∏ᶠ m, g m = f`.
+* {forward}`Polynomial.IsPureSlopeFactorization` of $`f`, $`v` and $`g`: $`g : \mathbb{R} \to R[X]`
+  has finite multiplicative support, each $`g(m)` has constant coefficient $`1` and all finite
+  Newton slopes equal to $`m`, and $`\prod_{m} g(m) = f`.
 
 ## Main results
 
-* `Polynomial.isCoprime_of_disjoint_newtonSlopes` and
-  `Polynomial.isCoprime_of_forall_mem_newtonSlopes_eq`: nonzero polynomials over a field with
-  disjoint finite slopes (not both vanishing at `0`) are coprime.
-* `Polynomial.IsPureSlopeFactorization.natDegree_apply`,
-  `Polynomial.IsPureSlopeFactorization.mulSupport_eq`,
-  `Polynomial.IsPureSlopeFactorization.pairwise_isCoprime`,
-  `Polynomial.IsPureSlopeFactorization.exists_isCoprime_mul_eq` and
-  `Polynomial.IsPureSlopeFactorization.unique`: degree determination, support, pairwise coprimality,
-  coprime cofactors and uniqueness of pure slope factorisations.
-* `Polynomial.IsPureSlopeFactorization.irreducible_apply`: for a valuation taking integer values on
-  nonzero elements, a factor whose degree is the denominator of its rational slope is irreducible.
-* `Polynomial.exists_mul_newtonSlopes_filter_le`: threshold factorisation `f = P * Q` separating
-  finite slopes `≤ σ` from finite slopes `> σ`.
-* `Polynomial.existsUnique_isPureSlopeFactorization`,
-  `Polynomial.existsUnique_C_mul_finprod_eq` and
-  `Polynomial.existsUnique_C_mul_X_pow_mul_finprod_eq`: existence and uniqueness of the pure slope
-  factorisation over a complete ultrametric normed field.
-* `Polynomial.splits_of_nodup_newtonSlopes`: a polynomial over a complete ultrametric normed field
-  with distinct finite Newton slopes splits over the base field.
-* `PowerSeries.existsUnique_isUnit_X_pow_mul_finprod_eq`,
-  `PowerSeries.existsUnique_isUnit_X_pow_mul_finprod_eq_of_pos` and
-  `PowerSeries.setOf_norm_eq_and_evalAt_eq_zero`: closed-disc pure slope factorisation of a
+* {forward}`Polynomial.isCoprime_of_disjoint_newtonSlopes` and
+  {forward}`Polynomial.isCoprime_of_forall_mem_newtonSlopes_eq`: nonzero polynomials over a field
+  with disjoint finite slopes (not both vanishing at $`0`) are coprime.
+* {forward}`Polynomial.IsPureSlopeFactorization.natDegree_apply`,
+  {forward}`Polynomial.IsPureSlopeFactorization.mulSupport_eq`,
+  {forward}`Polynomial.IsPureSlopeFactorization.pairwise_isCoprime`,
+  {forward}`Polynomial.IsPureSlopeFactorization.exists_isCoprime_mul_eq` and
+  {forward}`Polynomial.IsPureSlopeFactorization.unique`: degree determination, support, pairwise
+  coprimality, coprime cofactors and uniqueness of pure slope factorisations.
+* {forward}`Polynomial.IsPureSlopeFactorization.irreducible_apply`: for a valuation taking integer
+  values on nonzero elements, a factor whose degree is the denominator of its rational slope is
+  irreducible.
+* {forward}`Polynomial.exists_mul_newtonSlopes_filter_le`: threshold factorisation $`f = P \cdot Q`
+  separating finite slopes $`\le \sigma` from finite slopes $`> \sigma`.
+* {forward}`Polynomial.existsUnique_isPureSlopeFactorization`,
+  {forward}`Polynomial.existsUnique_C_mul_finprod_eq` and
+  {forward}`Polynomial.existsUnique_C_mul_X_pow_mul_finprod_eq`: existence and uniqueness of the
+  pure slope factorisation over a complete ultrametric normed field.
+* {forward}`Polynomial.splits_of_nodup_newtonSlopes`: a polynomial over a complete ultrametric
+  normed field with distinct finite Newton slopes splits over the base field.
+* {forward}`PowerSeries.existsUnique_isUnit_X_pow_mul_finprod_eq`,
+  {forward}`PowerSeries.existsUnique_isUnit_X_pow_mul_finprod_eq_of_pos` and
+  {forward}`PowerSeries.setOf_norm_eq_and_evalAt_eq_zero`: closed-disc pure slope factorisation of a
   restricted power series and sphere-by-sphere identification of its zeros.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
-* K. S. Kedlaya, [*Newton polygons*](https://kskedlaya.org/18.787/newton-poly.pdf),
+* K. S. Kedlaya, [_Newton polygons_](https://kskedlaya.org/18.787/newton-poly.pdf),
   MIT 18.787, fall 2007, §§1–2.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, Springer, 1984,
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, Springer, 1984,
   §5.2.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
 -/
 
@@ -115,8 +122,8 @@ theorem isCoprime_of_disjoint_newtonSlopes {f g : K[X]} (hf : f ≠ 0) (hg : g �
   obtain ⟨c, rfl⟩ := natDegree_eq_zero.mp hcard.symm
   exact (C_ne_zero.mp hd0).isUnit.map C
 
-/-- Over a field, two nonzero pure polynomials of distinct slopes `m₁ ≠ m₂`, not both vanishing at
-zero, are coprime. -/
+/-- Over a field, two nonzero pure polynomials of distinct slopes $`m_1 \ne m_2`, not both vanishing
+at zero, are coprime. -/
 theorem isCoprime_of_forall_mem_newtonSlopes_eq {f g : K[X]} (hf : f ≠ 0) (hg : g ≠ 0)
     (h0 : f.coeff 0 ≠ 0 ∨ g.coeff 0 ≠ 0) {m₁ m₂ : ℝ}
     (hm₁ : ∀ s ∈ f.newtonSlopes v, s = m₁) (hm₂ : ∀ s ∈ g.newtonSlopes v, s = m₂)
@@ -128,18 +135,18 @@ end Coprime
 
 section PureSlopeFactorization
 
-/-- A family `g : ℝ → R[X]` is a *pure slope factorisation* of `f` for `v` if `g` has finite
-multiplicative support, each `g m` has constant coefficient `1` and all finite Newton slopes equal
-to `m`, and `∏ᶠ m, g m = f`. -/
+/-- A family $`g : \mathbb{R} \to R[X]` is a _pure slope factorisation_ of {lean}`f` for {lean}`v`
+if {lean}`g` has finite multiplicative support, each $`g(m)` has constant coefficient $`1` and all
+finite Newton slopes equal to $`m`, and {lean}`∏ᶠ m, g m = f`. -/
 structure IsPureSlopeFactorization {R : Type*} [CommRing R] (f : R[X])
     (v : AddValuation R (WithTop ℝ)) (g : ℝ → R[X]) : Prop where
-  /-- Only finitely many factors `g m` differ from `1`. -/
+  /-- Only finitely many factors $`g(m)` differ from $`1`. -/
   finite_mulSupport : (Function.mulSupport g).Finite
-  /-- Every factor is normalised to have constant coefficient `1`. -/
+  /-- Every factor is normalised to have constant coefficient $`1`. -/
   coeff_zero : ∀ m, (g m).coeff 0 = 1
-  /-- Every finite Newton slope of `g m` equals `m`. -/
+  /-- Every finite Newton slope of {lean}`g m` equals {lean}`m`. -/
   newtonSlopes_eq : ∀ m, ∀ s ∈ (g m).newtonSlopes v, s = m
-  /-- The finite product of the family `g` recovers `f`. -/
+  /-- The finite product of the family {lean}`g` recovers {lean}`f`. -/
   finprod_eq : ∏ᶠ m, g m = f
 
 section CommRing
@@ -147,7 +154,7 @@ section CommRing
 variable {R S : Type*} [CommRing R] [CommRing S] {f f₁ f₂ : R[X]}
   {v : AddValuation R (WithTop ℝ)} {g g₁ g₂ : ℝ → R[X]}
 
-/-- Unfolded characterisation of `Polynomial.IsPureSlopeFactorization`. -/
+/-- Unfolded characterisation of {name}`Polynomial.IsPureSlopeFactorization`. -/
 theorem isPureSlopeFactorization_iff :
     f.IsPureSlopeFactorization v g ↔
       (Function.mulSupport g).Finite ∧ (∀ m, (g m).coeff 0 = 1) ∧
@@ -156,13 +163,13 @@ theorem isPureSlopeFactorization_iff :
 
 namespace IsPureSlopeFactorization
 
-/-- A polynomial admitting a pure slope factorisation has constant coefficient `1`. -/
+/-- A polynomial admitting a pure slope factorisation has constant coefficient $`1`. -/
 theorem coeff_zero_eq_one (hg : f.IsPureSlopeFactorization v g) : f.coeff 0 = 1 := by
   rw [← hg.finprod_eq, ← constantCoeff_apply, map_finprod constantCoeff hg.finite_mulSupport]
   exact finprod_eq_one_of_forall_eq_one hg.coeff_zero
 
 /-- The existence of a real additive valuation makes the coefficient ring nontrivial, so every
-factor `g m` is nonzero. -/
+factor {lean}`g m` is nonzero. -/
 theorem apply_ne_zero (hg : f.IsPureSlopeFactorization v g) (m : ℝ) : g m ≠ 0 := by
   intro h0
   have h10 : (1 : R) = 0 := by rw [← hg.coeff_zero m, h0, Polynomial.coeff_zero]
@@ -178,7 +185,7 @@ theorem ne_zero (hg : f.IsPureSlopeFactorization v g) : f ≠ 0 := by
   rw [v.map_one] at hv1
   exact WithTop.zero_ne_top hv1
 
-/-- Every factor `g m` of a pure slope factorisation has a nonempty Newton polygon. -/
+/-- Every factor {lean}`g m` of a pure slope factorisation has a nonempty Newton polygon. -/
 theorem newtonPolygon_ne_top (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     (g m).newtonPolygon v ≠ ⊤ := by
   intro htop
@@ -186,25 +193,25 @@ theorem newtonPolygon_ne_top (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
   rw [htop, hg.coeff_zero m, v.map_one] at hle
   exact WithTop.zero_ne_top (top_le_iff.mp hle)
 
-/-- Every factor `g m` divides `f`. -/
+/-- Every factor {lean}`g m` divides {lean}`f`. -/
 theorem dvd (hg : f.IsPureSlopeFactorization v g) (m : ℝ) : g m ∣ f :=
   hg.finprod_eq ▸ finprod_mem_dvd m hg.finite_mulSupport
 
-/-- Every root of a factor `g m` in a nontrivial `R`-algebra is nonzero. -/
+/-- Every root of a factor {lean}`g m` in a nontrivial {lean}`R`-algebra is nonzero. -/
 theorem ne_zero_of_aeval_eq_zero {A : Type*} [Semiring A] [Algebra R A] [Nontrivial A]
     (hg : f.IsPureSlopeFactorization v g) {m : ℝ} {α : A} (hroot : aeval α (g m) = 0) :
     α ≠ 0 := by
   rintro rfl
   simp [aeval_def, hg.coeff_zero m] at hroot
 
-/-- The constant family `1` is a pure slope factorisation of `1`. -/
+/-- The constant family $`1` is a pure slope factorisation of $`1`. -/
 theorem one (v : AddValuation R (WithTop ℝ)) : (1 : R[X]).IsPureSlopeFactorization v 1 :=
   ⟨by simp, fun _ => by simp, fun _ _ hs => by
     rw [Pi.one_apply, ← C_1, newtonSlopes_C] at hs
     exact (Multiset.notMem_zero _ hs).elim, finprod_one⟩
 
-/-- A constant-one polynomial pure of slope `m₀` has pure slope factorisation
-`Function.update 1 m₀ f`. -/
+/-- A constant-one polynomial pure of slope {lean}`m₀` has pure slope factorisation
+{lean}`Function.update (1 : ℝ → R[X]) m₀ f`. -/
 theorem of_forall_mem_newtonSlopes_eq (hf0 : f.coeff 0 = 1) {m₀ : ℝ}
     (hm : ∀ s ∈ f.newtonSlopes v, s = m₀) :
     f.IsPureSlopeFactorization v (Function.update 1 m₀ f) := by
@@ -253,7 +260,8 @@ section Nondegenerate
 variable (hv : ∀ x, v x = ⊤ → x = 0)
 include hv
 
-/-- Each factor `g m` has finite slope multiset `Multiset.replicate (g m).natDegree m`. -/
+/-- Each factor {lean}`g m` has finite slope multiset {lean}`Multiset.replicate (g m).natDegree m`.
+-/
 theorem newtonSlopes_apply (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     (g m).newtonSlopes v = Multiset.replicate (g m).natDegree m := by
   have hc0 : (g m).coeff 0 ≠ 0 := by
@@ -261,7 +269,8 @@ theorem newtonSlopes_apply (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     exact fun h => WithTop.zero_ne_top (v.map_one.symm.trans (h ▸ v.map_zero))
   exact newtonSlopes_eq_replicate_of_forall_eq hv hc0 (hg.newtonSlopes_eq m)
 
-/-- The degree of the slope-`m` factor is the multiplicity of `m` in `f.newtonSlopes v`. -/
+/-- The degree of the slope-{lean}`m` factor is the multiplicity of {lean}`m` in
+{lean}`f.newtonSlopes v`. -/
 theorem natDegree_apply (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     (g m).natDegree = (f.newtonSlopes v).count m := by
   have hfin := hg.finite_mulSupport
@@ -282,20 +291,21 @@ theorem natDegree_apply (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     refine Finset.sum_eq_zero fun x _ => Multiset.count_eq_zero.mpr fun h => hm ?_
     rwa [Multiset.eq_of_mem_replicate h]
 
-/-- Outside the finite slopes of `f`, the factor `g m` is `1`. -/
+/-- Outside the finite slopes of {lean}`f`, the factor {lean}`g m` is $`1`. -/
 theorem apply_eq_one_iff (hg : f.IsPureSlopeFactorization v g) {m : ℝ} :
     g m = 1 ↔ m ∉ f.newtonSlopes v := by
   rw [← Multiset.count_eq_zero, ← hg.natDegree_apply hv m]
   refine ⟨fun h => by simp [h], fun hdeg => ?_⟩
   rw [eq_C_of_natDegree_eq_zero hdeg, hg.coeff_zero m, C_1]
 
-/-- The multiplicative support of `g` is the set of finite Newton slopes of `f`. -/
+/-- The multiplicative support of {lean}`g` is the set of finite Newton slopes of {lean}`f`. -/
 theorem mulSupport_eq (hg : f.IsPureSlopeFactorization v g) :
     Function.mulSupport g = {m : ℝ | m ∈ f.newtonSlopes v} := by
   ext m
   simp only [Function.mem_mulSupport, Set.mem_ofPred_eq, ne_eq, hg.apply_eq_one_iff hv, not_not]
 
-/-- The product of `g` over the finset of distinct finite Newton slopes of `f` equals `f`. -/
+/-- The product of {lean}`g` over the finset of distinct finite Newton slopes of {lean}`f` equals
+{lean}`f`. -/
 theorem prod_toFinset_eq (hg : f.IsPureSlopeFactorization v g) :
     ∏ m ∈ (f.newtonSlopes v).toFinset, g m = f := by
   refine (finprod_eq_prod_of_mulSupport_subset g ?_).symm.trans hg.finprod_eq
@@ -321,8 +331,8 @@ theorem pairwise_isCoprime (hg : f.IsPureSlopeFactorization v g) :
   isCoprime_of_forall_mem_newtonSlopes_eq v (hg.apply_ne_zero m₁) (hg.apply_ne_zero m₂)
     (.inl (by simp [hg.coeff_zero m₁])) (hg.newtonSlopes_eq m₁) (hg.newtonSlopes_eq m₂) hne
 
-/-- Each factor `g m` of a pure slope factorisation of `f` over a field is a coprime factor of `f`:
-`f = g m * c` with `g m` and `c` coprime. -/
+/-- Each factor {lean}`g m` of a pure slope factorisation of {lean}`f` over a field is a coprime
+factor of {lean}`f`: $`f = g(m) \cdot c` with {lean}`g m` and $`c` coprime. -/
 theorem exists_isCoprime_mul_eq (hg : f.IsPureSlopeFactorization v g) (m : ℝ) :
     ∃ c : K[X], IsCoprime (g m) c ∧ g m * c = f := by
   have hv0 : ∀ x, v x = ⊤ → x = 0 := fun _ => v.top_iff.mp
@@ -370,10 +380,11 @@ theorem unique (hg₁ : f.IsPureSlopeFactorization v g₁)
   · have hm' : m ∉ f.newtonSlopes v := by simpa [Multiset.mem_toFinset] using hm
     rw [(hg₁.apply_eq_one_iff hv0).mpr hm', (hg₂.apply_eq_one_iff hv0).mpr hm']
 
-/-- If the valuation takes integer values on nonzero elements and the rational slope `q` occurs in
-`f.newtonSlopes v` with multiplicity equal to its denominator, then the slope-`q` factor `g q` of
-a pure slope factorisation of `f` is irreducible. When the multiplicity is a larger multiple of the
-denominator, the Newton polygon alone does not decide irreducibility. -/
+/-- If the valuation takes integer values on nonzero elements and the rational slope {lean}`q`
+occurs in {lean}`f.newtonSlopes v` with multiplicity equal to its denominator, then the
+slope-{lean}`q` factor {lean}`g q` of a pure slope factorisation of {lean}`f` is irreducible. When
+the multiplicity is a larger multiple of the denominator, the Newton polygon alone does not decide
+irreducibility. -/
 theorem irreducible_apply (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ))
     (hg : f.IsPureSlopeFactorization v g) {q : ℚ} (hq : (f.newtonSlopes v).count (q : ℝ) = q.den) :
     Irreducible (g q) :=
@@ -382,7 +393,7 @@ theorem irreducible_apply (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : �
 
 end IsPureSlopeFactorization
 
-/-- Over a field, only the constant family `1` is a pure slope factorisation of `1`. -/
+/-- Over a field, only the constant family $`1` is a pure slope factorisation of $`1`. -/
 @[simp]
 theorem isPureSlopeFactorization_one_iff :
     (1 : K[X]).IsPureSlopeFactorization v g ↔ g = 1 :=
@@ -402,9 +413,10 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 include hb hv
 
-/-- **Threshold slope factorisation.** Over a complete ultrametric normed field, any polynomial `f`
-with `f.coeff 0 = 1` factors at any real threshold `σ` as `f = P * Q`, where `P` and `Q` are
-coprime constant-one polynomials carrying respectively the finite slopes `≤ σ` and `> σ` of `f`. -/
+/-- *Threshold slope factorisation.* Over a complete ultrametric normed field, any polynomial
+{lean}`f` with {lean}`f.coeff 0 = 1` factors at any real threshold {lean}`σ` as $`f = P \cdot Q`,
+where $`P` and $`Q` are coprime constant-one polynomials carrying respectively the finite slopes
+$`\le \sigma` and $`> \sigma` of {lean}`f`. -/
 theorem exists_mul_newtonSlopes_filter_le {f : K[X]} (hf0 : f.coeff 0 = 1) (σ : ℝ) :
     ∃ P Q : K[X], P.coeff 0 = 1 ∧ Q.coeff 0 = 1 ∧ IsCoprime P Q ∧ P * Q = f ∧
       P.newtonSlopes v = (f.newtonSlopes v).filter (· ≤ σ) ∧
@@ -454,8 +466,8 @@ theorem exists_mul_newtonSlopes_filter_le {f : K[X]} (hf0 : f.coeff 0 = 1) (σ :
   rw [hP_slopes, hQ_slopes, Multiset.disjoint_left]
   exact fun hm₁ hm₂ => (Multiset.mem_filter.mp hm₁).2.not_gt (Multiset.mem_filter.mp hm₂).2
 
-/-- **Existence of the pure slope factorisation.** Over a complete ultrametric normed field, every
-polynomial `f` with `f.coeff 0 = 1` admits a pure slope factorisation over `K`. -/
+/-- *Existence of the pure slope factorisation.* Over a complete ultrametric normed field, every
+polynomial {lean}`f` with {lean}`f.coeff 0 = 1` admits a pure slope factorisation over {lean}`K`. -/
 theorem exists_isPureSlopeFactorization {f : K[X]} (hf0 : f.coeff 0 = 1) :
     ∃ g : ℝ → K[X], f.IsPureSlopeFactorization v g := by
   suffices ∀ d : ℕ, ∀ f : K[X], f.natDegree = d → f.coeff 0 = 1 →
@@ -505,16 +517,17 @@ theorem exists_isPureSlopeFactorization {f : K[X]} (hf0 : f.coeff 0 = 1) :
       exact ⟨Function.update (1 : ℝ → K[X]) σ P * gQ,
         hPQ ▸ (IsPureSlopeFactorization.of_forall_mem_newtonSlopes_eq hP0 hP_pure).mul hgQ⟩
 
-/-- **Unique existence of the pure slope factorisation.** Over a complete ultrametric normed field,
-every polynomial `f` with `f.coeff 0 = 1` has a unique pure slope factorisation over `K`. -/
+/-- *Unique existence of the pure slope factorisation.* Over a complete ultrametric normed field,
+every polynomial {lean}`f` with {lean}`f.coeff 0 = 1` has a unique pure slope factorisation over
+{lean}`K`. -/
 theorem existsUnique_isPureSlopeFactorization {f : K[X]} (hf0 : f.coeff 0 = 1) :
     ∃! g : ℝ → K[X], f.IsPureSlopeFactorization v g := by
   obtain ⟨g, hg⟩ := exists_isPureSlopeFactorization v hb hv hf0
   exact ⟨g, hg, fun g' hg' => hg'.unique hg⟩
 
-/-- Over a complete ultrametric normed field, any polynomial `f` with nonzero constant coefficient
-factors uniquely as `C (f.coeff 0) * ∏ᶠ m, g m`, where `g` is a family of constant-one pure
-factors. -/
+/-- Over a complete ultrametric normed field, any polynomial {lean}`f` with nonzero constant
+coefficient factors uniquely as $`C(\operatorname{coeff}(f, 0)) \cdot \prod_{m} g(m)`, where $`g` is
+a family of constant-one pure factors. -/
 theorem existsUnique_C_mul_finprod_eq {f : K[X]} (hf0 : f.coeff 0 ≠ 0) :
     ∃! g : ℝ → K[X], (Function.mulSupport g).Finite ∧ (∀ m, (g m).coeff 0 = 1) ∧
       (∀ m, ∀ s ∈ (g m).newtonSlopes v, s = m) ∧ C (f.coeff 0) * ∏ᶠ m, g m = f := by
@@ -527,9 +540,9 @@ theorem existsUnique_C_mul_finprod_eq {f : K[X]} (hf0 : f.coeff 0 ≠ 0) :
           rw [inv_mul_cancel₀ hf0, map_one, one_mul]
       _ = C (f.coeff 0)⁻¹ * f := by rw [map_mul, mul_assoc, hg'.2.2.2]
 
-/-- Over a complete ultrametric normed field, any nonzero polynomial `f` factors uniquely as
-`C f.trailingCoeff * X ^ f.natTrailingDegree * ∏ᶠ m, g m`, where `g` is a family of constant-one
-pure factors. -/
+/-- Over a complete ultrametric normed field, any nonzero polynomial {lean}`f` factors uniquely as
+$`C(\operatorname{trailingCoeff}(f)) \cdot X^{\operatorname{natTrailingDegree}(f)} \cdot \prod_{m} g(m)`,
+where $`g` is a family of constant-one pure factors. -/
 theorem existsUnique_C_mul_X_pow_mul_finprod_eq {f : K[X]} (hf : f ≠ 0) :
     ∃! g : ℝ → K[X], (Function.mulSupport g).Finite ∧ (∀ m, (g m).coeff 0 = 1) ∧
       (∀ m, ∀ s ∈ (g m).newtonSlopes v, s = m) ∧
@@ -560,7 +573,7 @@ theorem existsUnique_C_mul_X_pow_mul_finprod_eq {f : K[X]} (hf : f ≠ 0) :
     (hmul_eq _).mpr hg.finprod_eq⟩, fun g' hg' =>
       huniq g' ⟨hg'.1, hg'.2.1, hg'.2.2.1, (hmul_eq _).mp hg'.2.2.2⟩⟩
 
-/-- **Distinct-slopes splitting theorem.** Over a complete ultrametric normed field, any polynomial
+/-- *Distinct-slopes splitting theorem.* Over a complete ultrametric normed field, any polynomial
 whose finite Newton slopes have multiplicity one splits into linear factors over the base field. -/
 theorem splits_of_nodup_newtonSlopes {f : K[X]} (hf : (f.newtonSlopes v).Nodup) : f.Splits := by
   rcases eq_or_ne f 0 with rfl | hf0
@@ -595,8 +608,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
   (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀))
 
 include hb hv in
-/-- Any factorisation `f = u' * (X ^ a' * ∏ᶠ m, g' m)` on `‖x‖ ≤ b ^ σ` with pure factors of
-slopes `≤ σ` induces a monic Weierstrass preparation of `f` at `b ^ σ`. -/
+/-- Any factorisation $`f = u' \cdot (X^{a'} \cdot \prod_{m} g'(m))` on $`\|x\| \le b^{\sigma}` with
+pure factors of slopes $`\le \sigma` induces a monic Weierstrass preparation of {lean}`f` at
+$`b^{\sigma}`. -/
 private theorem exists_monic_preparation_of_X_pow_mul_finprod {f : K⟦X⟧} {σ : ℝ}
     {u' : IsRestricted.subring (R := K) (b ^ σ)} (hu' : IsUnit u') {a' : ℕ}
     {g' : ℝ → Polynomial K} (hfin' : (Function.mulSupport g').Finite)
@@ -661,12 +675,12 @@ section CompleteBase
 variable [CompleteSpace K]
 include hb hv
 
-/-- **Closed-disc pure slope factorisation of a restricted power series.** Over a complete
-ultrametric normed field `K`, any nonzero power series `f` restricted at the radius `b ^ σ` factors
-uniquely as `f = u * (X ^ a * ∏ᶠ m, g m)`, where `u` is a unit of the ring of series restricted at
-`b ^ σ`, `a : ℕ` is the order of vanishing of `f` at zero
-(`PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`), and `g : ℝ → K[X]` is a finitely
-supported family of constant-one pure polynomials of slopes `m ≤ σ`. -/
+/-- *Closed-disc pure slope factorisation of a restricted power series.* Over a complete ultrametric
+normed field {lean}`K`, any nonzero power series {lean}`f` restricted at the radius $`b^{\sigma}`
+factors uniquely as $`f = u \cdot (X^{a} \cdot \prod_{m} g(m))`, where $`u` is a unit of the ring of
+series restricted at $`b^{\sigma}`, $`a : \mathbb{N}` is the order of vanishing of {lean}`f` at zero
+({name}`PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`), and $`g : \mathbb{R} \to K[X]` is a
+finitely supported family of constant-one pure polynomials of slopes $`m \le \sigma`. -/
 theorem existsUnique_isUnit_X_pow_mul_finprod_eq {f : K⟦X⟧} {σ : ℝ}
     (hfr : f.IsRestricted (b ^ σ)) (hf0 : f ≠ 0) :
     ∃! p : IsRestricted.subring (R := K) (b ^ σ) × ℕ × (ℝ → Polynomial K),
@@ -725,9 +739,10 @@ theorem existsUnique_isUnit_X_pow_mul_finprod_eq {f : K⟦X⟧} {σ : ℝ}
     (Polynomial.coe_eq_zero_iff.not.mpr hQ_ne) (hmul'.trans hmul₀.symm)
   rw [hu'_eq]
 
-/-- **Closed-disc pure slope factorisation at an arbitrary positive radius.** For any `r > 0`, a
-nonzero power series `f` restricted at `r` factors uniquely into a unit at radius `r`, `X ^ a`, and
-constant-one pure polynomial factors of slopes `m ≤ Real.logb b r`. -/
+/-- *Closed-disc pure slope factorisation at an arbitrary positive radius.* For any $`r > 0`, a
+nonzero power series {lean}`f` restricted at {lean}`r` factors uniquely into a unit at radius
+{lean}`r`, $`X^a`, and constant-one pure polynomial factors of slopes
+{forward_lean}`m ≤ Real.logb b r`. -/
 theorem existsUnique_isUnit_X_pow_mul_finprod_eq_of_pos {f : K⟦X⟧} {r : ℝ} (hr : 0 < r)
     (hfr : f.IsRestricted r) (hf0 : f ≠ 0) :
     ∃! p : IsRestricted.subring (R := K) r × ℕ × (ℝ → Polynomial K),
@@ -744,10 +759,11 @@ theorem existsUnique_isUnit_X_pow_mul_finprod_eq_of_pos {f : K⟦X⟧} {r : ℝ}
 end CompleteBase
 
 include hb hv in
-/-- **Sphere decomposition of zeros on a closed disc.** Under the hypotheses of
-`PowerSeries.evalAt_eq_zero_iff_of_isUnit_X_pow_mul_finprod_eq` with constant-one pure factors
-`g m`, for every slope `m` with `b ^ m ≤ r` the zeros of `f` on the sphere `‖x‖ = b ^ m` in `L` are
-precisely the roots of the slope-`m` factor `g m` in `L`. -/
+/-- *Sphere decomposition of zeros on a closed disc.* Under the hypotheses of
+{name}`PowerSeries.evalAt_eq_zero_iff_of_isUnit_X_pow_mul_finprod_eq` with constant-one pure factors
+{lean}`g m`, for every slope {lean}`m` with $`b^m \le r` the zeros of {lean}`f` on the sphere
+$`\|x\| = b^m` in {lean}`L` are precisely the roots of the slope-{lean}`m` factor {lean}`g m` in
+{lean}`L`. -/
 theorem setOf_norm_eq_and_evalAt_eq_zero {L : Type*} [NormedField L]
     [NormedAlgebra K L] [CompleteSpace L] {f : K⟦X⟧} {r : ℝ}
     {u : IsRestricted.subring (R := K) r} (hu : IsUnit u) {a : ℕ} {g : ℝ → Polynomial K}

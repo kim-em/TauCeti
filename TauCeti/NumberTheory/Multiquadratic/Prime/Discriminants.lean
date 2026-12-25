@@ -14,70 +14,73 @@ import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 import Mathlib.Data.Int.NatAbs
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime discriminants
 
-The **prime discriminants** are the fundamental discriminants divisible by exactly one prime:
-the three even ones `-4`, `8`, `-8`, and `p* = (-1)^((p - 1) / 2) p` for odd primes `p`.
+The *prime discriminants* are the fundamental discriminants divisible by exactly one prime:
+the three even ones $`-4`, $`8`, $`-8`, and $`p^* = (-1)^{(p - 1) / 2} p` for odd primes $`p`.
 Classically, every fundamental discriminant is a product of pairwise coprime prime
 discriminants, which is how genus theory attaches a quadratic character to each prime dividing
-it; see D. A. Cox, *Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+it; see D. A. Cox, _Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_.
 
 The odd and even cases are developed separately in
-`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic` and
-`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even`. This file combines them into one
-predicate, one radicand map, and one map to the underlying rational prime, together with the
+{module}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic` and
+{module}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even`. This file combines them into
+one predicate, one radicand map, and one map to the underlying rational prime, together with the
 divisibility and coprimality facts used to multiply prime discriminants together.
 
 For an odd prime discriminant the radicand is the discriminant itself. For an even prime
-discriminant `D ∈ {-4, 8, -8}`, the radicand is `D / 4`, so the three even cases give
-`-1`, `2`, and `-2`. In both cases `D` and its radicand differ by a square factor, so they
-generate the same quadratic field `ℚ(√D)`.
+discriminant $`D \in \{-4, 8, -8\}`, the radicand is $`D / 4`, so the three even cases give
+$`-1`, $`2`, and $`-2`. In both cases $`D` and its radicand differ by a square factor, so they
+generate the same quadratic field $`\mathbb{Q}(\sqrt{D})`.
 
 ## Main definitions and results
 
-* `TauCeti.Multiquadratic.IsPrimeDiscriminant`: the union of the even prime discriminants and
-  odd prime discriminants.
-* `TauCeti.Multiquadratic.IsPrimeDiscriminant.mod_four_eq_one` and
-  `TauCeti.Multiquadratic.prod_primeDiscriminant_mod_four_eq_one`: odd prime discriminants
-  and their products are `1` modulo `4`.
-* `TauCeti.Multiquadratic.prod_erase_primeDiscriminant_mod_four_eq_one`: erasing the unique
-  even member leaves a product congruent to `1` modulo `4`.
-* `TauCeti.Multiquadratic.primeDiscriminantRadicand`: the associated squarefree integer
+* {forward}`TauCeti.Multiquadratic.IsPrimeDiscriminant`: the union of the even prime discriminants
+  and odd prime discriminants.
+* {forward}`TauCeti.Multiquadratic.IsPrimeDiscriminant.mod_four_eq_one` and
+  {forward}`TauCeti.Multiquadratic.prod_primeDiscriminant_mod_four_eq_one`: odd prime discriminants
+  and their products are $`1` modulo $`4`.
+* {forward}`TauCeti.Multiquadratic.prod_erase_primeDiscriminant_mod_four_eq_one`: erasing the unique
+  even member leaves a product congruent to $`1` modulo $`4`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantRadicand`: the associated squarefree integer
   radicand.
-* `TauCeti.Multiquadratic.dvd_primeDiscriminant_iff_dvd_radicand`: away from `2`, an integer
-  and its associated radicand have the same prime divisors.
-* `TauCeti.Multiquadratic.squarefree_primeDiscriminantRadicand`: the associated radicand is
+* {forward}`TauCeti.Multiquadratic.dvd_primeDiscriminant_iff_dvd_radicand`: away from $`2`, an
+  integer and its associated radicand have the same prime divisors.
+* {forward}`TauCeti.Multiquadratic.squarefree_primeDiscriminantRadicand`: the associated radicand is
   squarefree.
-* `TauCeti.Multiquadratic.not_isSquare_primeDiscriminantRadicand_rat`: the associated rational
-  radicand is not a square.
-* `TauCeti.Multiquadratic.primeDiscriminantPrime`: the single rational prime lying under a prime
-  discriminant, with `TauCeti.Multiquadratic.natCast_dvd_primeDiscriminant_iff` saying that it is
-  the only prime divisor.
-* `TauCeti.Multiquadratic.isCoprime_primeDiscriminant_of_ne_of_not_both_even`: distinct prime
-  discriminants are coprime, unless both are even.
-* `TauCeti.Multiquadratic.lcm_natAbs_eq_natAbs_prod_of_forall_isPrimeDiscriminant_of_not_both_even`:
-  for prime discriminants with at most one even member, the least common multiple of their
-  absolute values is that of their product.
-* `TauCeti.Multiquadratic.prod_ne_zero_of_forall_isPrimeDiscriminant` and
-  `TauCeti.Multiquadratic.neZero_natAbs_prod_of_forall_isPrimeDiscriminant`: a product of prime
-  discriminants is nonzero, so its absolute value is a legitimate Dirichlet character level.
-* `TauCeti.Multiquadratic.forall_pos_iff_forall_prime_dvd_mod_four_ne_three`: the factors of a
-  positive product of prime discriminants, at most one even, are all positive exactly when no prime
-  `p ≡ 3 (mod 4)` divides the product.
+* {forward}`TauCeti.Multiquadratic.not_isSquare_primeDiscriminantRadicand_rat`: the associated
+  rational radicand is not a square.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantPrime`: the single rational prime lying under a
+  prime discriminant, with {forward}`TauCeti.Multiquadratic.natCast_dvd_primeDiscriminant_iff`
+  saying that it is the only prime divisor.
+* {forward}`TauCeti.Multiquadratic.isCoprime_primeDiscriminant_of_ne_of_not_both_even`: distinct
+  prime discriminants are coprime, unless both are even.
+* {forward}`TauCeti.Multiquadratic.lcm_natAbs_eq_natAbs_prod_of_forall_isPrimeDiscriminant_of_not_both_even`:
+  for prime discriminants with at most one even member, the least common multiple of their absolute
+  values is that of their product.
+* {forward}`TauCeti.Multiquadratic.prod_ne_zero_of_forall_isPrimeDiscriminant` and
+  {forward}`TauCeti.Multiquadratic.neZero_natAbs_prod_of_forall_isPrimeDiscriminant`: a product of
+  prime discriminants is nonzero, so its absolute value is a legitimate Dirichlet character level.
+* {forward}`TauCeti.Multiquadratic.forall_pos_iff_forall_prime_dvd_mod_four_ne_three`: the factors
+  of a positive product of prime discriminants, at most one even, are all positive exactly when no
+  prime $`p \equiv 3 (\operatorname{mod}(4))` divides the product.
 -/
 
 public section
 
 namespace TauCeti.Multiquadratic
 
-/-- The prime discriminants: the even prime discriminants `-4`, `8`, `-8`, together with
-the odd prime discriminants `p*` for odd natural primes `p`. -/
+/-- The prime discriminants: the even prime discriminants $`-4`, $`8`, $`-8`, together with
+the odd prime discriminants $`p^*` for odd natural primes $`p`. -/
 def IsPrimeDiscriminant (D : ℤ) : Prop :=
   IsEvenPrimeDiscriminant D ∨ ∃ p : ℕ, p.Prime ∧ Odd p ∧ D = oddPrimeDiscriminant p
 
-/-- The defining disjunction for `IsPrimeDiscriminant`. -/
+/-- The defining disjunction for {name}`IsPrimeDiscriminant`. -/
 theorem isPrimeDiscriminant_iff {D : ℤ} :
     IsPrimeDiscriminant D ↔
       IsEvenPrimeDiscriminant D ∨ ∃ p : ℕ, p.Prime ∧ Odd p ∧ D = oddPrimeDiscriminant p :=
@@ -88,17 +91,17 @@ theorem IsEvenPrimeDiscriminant.isPrimeDiscriminant {D : ℤ} (hD : IsEvenPrimeD
     IsPrimeDiscriminant D :=
   Or.inl hD
 
-/-- The discriminant `-4` is a prime discriminant. -/
+/-- The discriminant $`-4` is a prime discriminant. -/
 @[simp] theorem isPrimeDiscriminant_neg_four :
     IsPrimeDiscriminant (-4) :=
   isEvenPrimeDiscriminant_neg_four.isPrimeDiscriminant
 
-/-- The discriminant `8` is a prime discriminant. -/
+/-- The discriminant $`8` is a prime discriminant. -/
 @[simp] theorem isPrimeDiscriminant_eight :
     IsPrimeDiscriminant 8 :=
   isEvenPrimeDiscriminant_eight.isPrimeDiscriminant
 
-/-- The discriminant `-8` is a prime discriminant. -/
+/-- The discriminant $`-8` is a prime discriminant. -/
 @[simp] theorem isPrimeDiscriminant_neg_eight :
     IsPrimeDiscriminant (-8) :=
   isEvenPrimeDiscriminant_neg_eight.isPrimeDiscriminant
@@ -108,15 +111,15 @@ theorem isPrimeDiscriminant_oddPrimeDiscriminant {p : ℕ} (hp : p.Prime) (hodd 
     IsPrimeDiscriminant (oddPrimeDiscriminant p) :=
   Or.inr ⟨p, hp, hodd, rfl⟩
 
-/-- A prime discriminant other than `-4`, `8`, `-8` is congruent to `1` modulo `4`: it is the
-odd prime discriminant `p*`. -/
+/-- A prime discriminant other than $`-4`, $`8`, $`-8` is congruent to $`1` modulo $`4`: it is the
+odd prime discriminant $`p^*`. -/
 theorem IsPrimeDiscriminant.mod_four_eq_one {P : ℤ} (hP : IsPrimeDiscriminant P)
     (hne : ¬ IsEvenPrimeDiscriminant P) : P % 4 = 1 := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨_p, _hp, hodd, rfl⟩
   · exact absurd hev hne
   · exact oddPrimeDiscriminant_mod_four_eq_one_iff.mpr hodd
 
-/-- A product of odd prime discriminants is congruent to `1` modulo `4`. -/
+/-- A product of odd prime discriminants is congruent to $`1` modulo $`4`. -/
 theorem prod_primeDiscriminant_mod_four_eq_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P) (hne : ∀ P ∈ s, ¬ IsEvenPrimeDiscriminant P) :
     (∏ P ∈ s, P) % 4 = 1 :=
@@ -128,7 +131,7 @@ theorem prod_primeDiscriminant_mod_four_eq_one {s : Finset ℤ}
     (by norm_num) fun P hP => (hs P hP).mod_four_eq_one (hne P hP)
 
 /-- Erasing the unique even member of a finite set of prime discriminants leaves a product
-congruent to `1` modulo `4`. -/
+congruent to $`1` modulo $`4`. -/
 theorem prod_erase_primeDiscriminant_mod_four_eq_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ Q ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant Q → P = Q)
@@ -173,7 +176,7 @@ theorem not_isEvenPrimeDiscriminant_oddPrimeDiscriminant {p : ℕ} (hodd : Odd p
     exact hp_ne_eight hnat
 
 /-- The squarefree radicand attached to a prime discriminant. In the even cases this divides by
-`4`; in the odd cases the discriminant is already squarefree and is used as its own radicand. -/
+$`4`; in the odd cases the discriminant is already squarefree and is used as its own radicand. -/
 @[expose] def primeDiscriminantRadicand (D : ℤ) : ℤ :=
   if D = -4 ∨ D = 8 ∨ D = -8 then evenPrimeDiscriminantRadicand D else D
 
@@ -183,17 +186,17 @@ theorem primeDiscriminantRadicand_def (D : ℤ) :
       if D = -4 ∨ D = 8 ∨ D = -8 then evenPrimeDiscriminantRadicand D else D :=
   rfl
 
-/-- The prime-discriminant radicand of `-4` is `-1`. -/
+/-- The prime-discriminant radicand of $`-4` is $`-1`. -/
 theorem primeDiscriminantRadicand_neg_four :
     primeDiscriminantRadicand (-4) = -1 := by
   simp [primeDiscriminantRadicand]
 
-/-- The prime-discriminant radicand of `8` is `2`. -/
+/-- The prime-discriminant radicand of $`8` is $`2`. -/
 theorem primeDiscriminantRadicand_eight :
     primeDiscriminantRadicand 8 = 2 := by
   simp [primeDiscriminantRadicand]
 
-/-- The prime-discriminant radicand of `-8` is `-2`. -/
+/-- The prime-discriminant radicand of $`-8` is $`-2`. -/
 theorem primeDiscriminantRadicand_neg_eight :
     primeDiscriminantRadicand (-8) = -2 := by
   simp [primeDiscriminantRadicand]
@@ -214,9 +217,9 @@ theorem primeDiscriminantRadicand_oddPrimeDiscriminant {p : ℕ} (hodd : Odd p) 
     simpa [IsEvenPrimeDiscriminant] using not_isEvenPrimeDiscriminant_oddPrimeDiscriminant hodd
   simp [primeDiscriminantRadicand, hnot]
 
-/-- Every integer `D` is either its own radicand or four times its radicand: the radicand is
-`D / 4` for the three even prime discriminants `-4`, `8`, `-8`, and `D` otherwise (for `D = 9`,
-for example, it is `9`). -/
+/-- Every integer {lean}`D` is either its own radicand or four times its radicand: the radicand is
+$`D / 4` for the three even prime discriminants $`-4`, $`8`, $`-8`, and {lean}`D` otherwise (for
+$`D = 9`, for example, it is $`9`). -/
 theorem primeDiscriminant_eq_radicand_or_eq_four_mul_radicand (D : ℤ) :
     D = primeDiscriminantRadicand D ∨ D = 4 * primeDiscriminantRadicand D := by
   by_cases hD : IsEvenPrimeDiscriminant D
@@ -226,8 +229,8 @@ theorem primeDiscriminant_eq_radicand_or_eq_four_mul_radicand (D : ℤ) :
   · have h : ¬ (D = -4 ∨ D = 8 ∨ D = -8) := hD
     exact Or.inl (by simp [primeDiscriminantRadicand, h])
 
-/-- Every integer `D` is a nonzero square (`1` or `2²`) times its radicand
-`primeDiscriminantRadicand D`; the radicand is squarefree whenever `D` is a prime
+/-- Every integer {lean}`D` is a nonzero square ($`1` or $`2^2`) times its radicand
+{lean}`primeDiscriminantRadicand D`; the radicand is squarefree whenever {lean}`D` is a prime
 discriminant. -/
 theorem primeDiscriminant_eq_sq_mul_radicand (D : ℤ) :
     ∃ c : ℤ, c ≠ 0 ∧ D = c ^ 2 * primeDiscriminantRadicand D := by
@@ -235,7 +238,7 @@ theorem primeDiscriminant_eq_sq_mul_radicand (D : ℤ) :
   · exact ⟨1, one_ne_zero, by linear_combination h⟩
   · exact ⟨2, two_ne_zero, by linear_combination h⟩
 
-/-- An integer and its radicand `primeDiscriminantRadicand` have the same sign. -/
+/-- An integer and its radicand {name}`primeDiscriminantRadicand` have the same sign. -/
 @[simp] theorem primeDiscriminantRadicand_neg_iff (D : ℤ) :
     primeDiscriminantRadicand D < 0 ↔ D < 0 := by
   by_cases hD : IsEvenPrimeDiscriminant D
@@ -245,10 +248,10 @@ theorem primeDiscriminant_eq_sq_mul_radicand (D : ℤ) :
 
 variable {q : ℕ} [Fact q.Prime]
 
-/-- Away from `2`, divisibility of an integer is the same as divisibility of its associated
+/-- Away from $`2`, divisibility of an integer is the same as divisibility of its associated
 prime-discriminant radicand. In the even-prime cases the two differ by the square factor
-`4`; in all other cases they are equal. Not a `simp` lemma: the right-hand side is again of
-the form `(q : ℤ) ∣ _`, so as a rewrite rule it matches its own output and loops. -/
+$`4`; in all other cases they are equal. Not a {tactic}`simp` lemma: the right-hand side is again of
+the form {lean}`(q : ℤ) ∣ _`, so as a rewrite rule it matches its own output and loops. -/
 theorem dvd_primeDiscriminant_iff_dvd_radicand (D : ℤ) (hq : q ≠ 2) :
     (q : ℤ) ∣ D ↔ (q : ℤ) ∣ primeDiscriminantRadicand D := by
   have hq2 : ¬ (q : ℤ) ∣ (2 : ℤ) := by
@@ -264,8 +267,8 @@ theorem dvd_primeDiscriminant_iff_dvd_radicand (D : ℤ) (hq : q ≠ 2) :
   · simpa [pow_two] using hqZ.dvd_mul_pow_iff (a := (-2 : ℤ)) (n := 2) hq2
   · simp [primeDiscriminantRadicand, hneg4, h8, hneg8]
 
-/-- Away from `2`, an indexed family of integers and its associated prime-discriminant
-radicands have the same unramifiedness condition at `q`. -/
+/-- Away from $`2`, an indexed family of integers and its associated prime-discriminant
+radicands have the same unramifiedness condition at {lean}`q`. -/
 theorem forall_not_dvd_primeDiscriminant_iff_radicand {ι : Type*} (D : ι → ℤ) (hq : q ≠ 2) :
     (∀ i, ¬ (q : ℤ) ∣ D i) ↔
       ∀ i, ¬ (q : ℤ) ∣ primeDiscriminantRadicand (D i) := by
@@ -303,21 +306,21 @@ theorem not_isSquare_primeDiscriminantRadicand_rat {D : ℤ} (hD : IsPrimeDiscri
         rw [Int.isUnit_iff_natAbs_eq]
         simpa [oddPrimeDiscriminant_natAbs] using hp.ne_one)
 
-/-- An odd prime discriminant has odd radicand congruent to `1` modulo `4`. -/
+/-- An odd prime discriminant has odd radicand congruent to $`1` modulo $`4`. -/
 theorem primeDiscriminantRadicand_mod_four_eq_one_of_odd {p : ℕ} (hodd : Odd p) :
     primeDiscriminantRadicand (oddPrimeDiscriminant p) % 4 = 1 := by
   rw [primeDiscriminantRadicand_oddPrimeDiscriminant hodd]
   exact oddPrimeDiscriminant_mod_four_eq_one_iff.mpr hodd
 
-/-- An even prime discriminant has radicand congruent to `3` or `2` modulo `4`. -/
+/-- An even prime discriminant has radicand congruent to $`3` or $`2` modulo $`4`. -/
 theorem primeDiscriminantRadicand_mod_four_eq_three_or_two_of_even {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) :
     primeDiscriminantRadicand D % 4 = 3 ∨ primeDiscriminantRadicand D % 4 = 2 := by
   rw [primeDiscriminantRadicand_of_isEvenPrimeDiscriminant hD]
   exact evenPrimeDiscriminantRadicand_mod_four_eq_three_or_two hD
 
-/-- A prime discriminant is either even, or its associated radicand is congruent to `1`
-modulo `4`. -/
+/-- A prime discriminant is either even, or its associated radicand is congruent to $`1`
+modulo $`4`. -/
 theorem isEvenPrimeDiscriminant_or_primeDiscriminantRadicand_mod_four_eq_one {D : ℤ}
     (hD : IsPrimeDiscriminant D) :
     IsEvenPrimeDiscriminant D ∨ primeDiscriminantRadicand D % 4 = 1 := by
@@ -325,9 +328,9 @@ theorem isEvenPrimeDiscriminant_or_primeDiscriminantRadicand_mod_four_eq_one {D 
   · exact Or.inl hD
   · exact Or.inr (primeDiscriminantRadicand_mod_four_eq_one_of_odd hodd)
 
-/-- The only prime discriminant whose radicand has absolute value `1` is `-4`. This is the
+/-- The only prime discriminant whose radicand has absolute value $`1` is $`-4`. This is the
 small exceptional case in the radicand map: the odd prime-discriminant radicands have prime
-absolute value, and the other even prime-discriminant radicands have absolute value `2`. -/
+absolute value, and the other even prime-discriminant radicands have absolute value $`2`. -/
 theorem primeDiscriminantRadicand_natAbs_eq_one_iff {D : ℤ} (hD : IsPrimeDiscriminant D) :
     (primeDiscriminantRadicand D).natAbs = 1 ↔ D = -4 := by
   constructor
@@ -345,8 +348,8 @@ theorem primeDiscriminantRadicand_natAbs_eq_one_iff {D : ℤ} (hD : IsPrimeDiscr
     rw [h, primeDiscriminantRadicand_neg_four]
     norm_num
 
-/-- Among prime discriminants, radicand `-1` comes only from the even prime discriminant
-`-4`. -/
+/-- Among prime discriminants, radicand $`-1` comes only from the even prime discriminant
+$`-4`. -/
 theorem primeDiscriminantRadicand_eq_neg_one_iff {D : ℤ} (hD : IsPrimeDiscriminant D) :
     primeDiscriminantRadicand D = -1 ↔ D = -4 := by
   constructor
@@ -355,7 +358,7 @@ theorem primeDiscriminantRadicand_eq_neg_one_iff {D : ℤ} (hD : IsPrimeDiscrimi
   · intro h
     rw [h, primeDiscriminantRadicand_neg_four]
 
-/-- Among prime discriminants, radicand `2` comes only from the even prime discriminant `8`. -/
+/-- Among prime discriminants, radicand $`2` comes only from the even prime discriminant $`8`. -/
 theorem primeDiscriminantRadicand_eq_two_iff {D : ℤ} (hD : IsPrimeDiscriminant D) :
     primeDiscriminantRadicand D = 2 ↔ D = 8 := by
   constructor
@@ -371,8 +374,8 @@ theorem primeDiscriminantRadicand_eq_two_iff {D : ℤ} (hD : IsPrimeDiscriminant
   · intro h
     rw [h, primeDiscriminantRadicand_eight]
 
-/-- Among prime discriminants, radicand `-2` comes only from the even prime discriminant
-`-8`. -/
+/-- Among prime discriminants, radicand $`-2` comes only from the even prime discriminant
+$`-8`. -/
 theorem primeDiscriminantRadicand_eq_neg_two_iff {D : ℤ} (hD : IsPrimeDiscriminant D) :
     primeDiscriminantRadicand D = -2 ↔ D = -8 := by
   constructor
@@ -434,7 +437,7 @@ theorem eq_of_primeDiscriminantRadicand_eq {D E : ℤ}
         simpa [oddPrimeDiscriminant_natAbs] using congrArg Int.natAbs h
       rw [hpq]
 
-/-- `primeDiscriminantRadicand` is injective on the set of prime discriminants. -/
+/-- {name}`primeDiscriminantRadicand` is injective on the set of prime discriminants. -/
 theorem injOn_primeDiscriminantRadicand :
     Set.InjOn primeDiscriminantRadicand {D : ℤ | IsPrimeDiscriminant D} := by
   intro D hD E hE h
@@ -452,35 +455,36 @@ theorem injective_primeDiscriminantRadicand_comp_iff {ι : Type*} {D : ι → �
 
 /-! ### The prime under a prime discriminant
 
-A prime discriminant is, up to sign, a power of a single rational prime: `p` for the odd prime
-discriminant `p*`, and `2` for each of `-4`, `8`, `-8`. That prime is the one ramifying in the
+A prime discriminant is, up to sign, a power of a single rational prime: $`p` for the odd prime
+discriminant $`p^*`, and $`2` for each of $`-4`, $`8`, $`-8`. That prime is the one ramifying in the
 quadratic field the discriminant belongs to, so the map below is what turns a prime-discriminant
 factorization of a fundamental discriminant into the list of ramified primes. -/
 
-/-- The rational prime lying under a prime discriminant `D`, when `IsPrimeDiscriminant D`: `p` for
-the odd prime discriminant `p*`, and `2` for the even prime discriminants `-4`, `8`, `-8`. That the
-value really is prime under that hypothesis is `prime_primeDiscriminantPrime`.
+/-- The rational prime lying under a prime discriminant {lean}`D`, when
+{lean}`IsPrimeDiscriminant D`: $`p` for the odd prime discriminant $`p^*`, and $`2` for the even
+prime discriminants $`-4`, $`8`, $`-8`. That the value really is prime under that hypothesis is
+{forward}`prime_primeDiscriminantPrime`.
 
 The definition is total: on an integer that is not a prime discriminant it returns the junk value
-`D.natAbs` (unless `D` is one of `-4`, `8`, `-8`), which need not be prime — for instance
-`primeDiscriminantPrime 9 = 9`. -/
+{lean}`D.natAbs` (unless {lean}`D` is one of $`-4`, $`8`, $`-8`), which need not be prime — for
+instance {lean}`primeDiscriminantPrime 9 = 9`. -/
 def primeDiscriminantPrime (D : ℤ) : ℕ :=
   if D = -4 ∨ D = 8 ∨ D = -8 then 2 else D.natAbs
 
-/-- The defining `if` expression for `primeDiscriminantPrime`. The body of
-`primeDiscriminantPrime` is not `@[expose]`d, so downstream files rewrite with this lemma — or with
-the evaluation lemmas below — rather than unfolding the definition. -/
+/-- The defining {tactic}`if` expression for {name}`primeDiscriminantPrime`. The body of
+{name}`primeDiscriminantPrime` is not {attr}`@[expose]`d, so downstream files rewrite with this
+lemma — or with the evaluation lemmas below — rather than unfolding the definition. -/
 theorem primeDiscriminantPrime_def (D : ℤ) :
     primeDiscriminantPrime D = if D = -4 ∨ D = 8 ∨ D = -8 then 2 else D.natAbs := by
   rw [primeDiscriminantPrime]
 
-/-- The prime under an even prime discriminant is `2`. -/
+/-- The prime under an even prime discriminant is $`2`. -/
 @[simp]
 theorem primeDiscriminantPrime_of_isEvenPrimeDiscriminant {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) : primeDiscriminantPrime D = 2 := by
   rcases hD with rfl | rfl | rfl <;> simp [primeDiscriminantPrime]
 
-/-- The prime under the odd prime discriminant `p*` is `p`. -/
+/-- The prime under the odd prime discriminant $`p^*` is {lean}`p`. -/
 @[simp]
 theorem primeDiscriminantPrime_oddPrimeDiscriminant {p : ℕ} (hodd : Odd p) :
     primeDiscriminantPrime (oddPrimeDiscriminant p) = p := by
@@ -497,8 +501,9 @@ theorem prime_primeDiscriminantPrime {D : ℤ} (hD : IsPrimeDiscriminant D) :
     exact Nat.prime_two
   · rwa [primeDiscriminantPrime_oddPrimeDiscriminant hodd]
 
-/-- The natural number `primeDiscriminantPrime D` divides `D`, for every integer `D`; for a prime
-discriminant it is the prime under `D`, and otherwise it is `D.natAbs`. -/
+/-- The natural number {lean}`primeDiscriminantPrime D` divides {lean}`D`, for every integer
+{lean}`D`; for a prime discriminant it is the prime under {lean}`D`, and otherwise it is
+{lean}`D.natAbs`. -/
 theorem primeDiscriminantPrime_dvd (D : ℤ) : (primeDiscriminantPrime D : ℤ) ∣ D := by
   by_cases hev : IsEvenPrimeDiscriminant D
   · rw [primeDiscriminantPrime_of_isEvenPrimeDiscriminant hev]
@@ -506,7 +511,7 @@ theorem primeDiscriminantPrime_dvd (D : ℤ) : (primeDiscriminantPrime D : ℤ) 
   · have : ¬ (D = -4 ∨ D = 8 ∨ D = -8) := hev
     simp [primeDiscriminantPrime, this]
 
-/-- **A prime discriminant has exactly one prime divisor.** A natural prime divides a prime
+/-- *A prime discriminant has exactly one prime divisor.* A natural prime divides a prime
 discriminant precisely when it is the prime under it. This is what makes the prime-discriminant
 factorization of a fundamental discriminant a list of ramified primes without repetition. -/
 theorem natCast_dvd_primeDiscriminant_iff {D : ℤ} (hD : IsPrimeDiscriminant D) {p : ℕ}
@@ -526,8 +531,8 @@ theorem natCast_dvd_primeDiscriminant_iff {D : ℤ} (hD : IsPrimeDiscriminant D)
     rw [dvd_oddPrimeDiscriminant_iff] at hdvd
     exact (Nat.prime_dvd_prime_iff_eq hp hr).mp (Int.natCast_dvd_natCast.mp hdvd)
 
-/-- **The prime under a prime discriminant determines it**, provided the two discriminants are not
-two distinct even prime discriminants (all three of which lie over `2`). -/
+/-- *The prime under a prime discriminant determines it*, provided the two discriminants are not
+two distinct even prime discriminants (all three of which lie over $`2`). -/
 theorem eq_of_primeDiscriminantPrime_eq {D E : ℤ} (hD : IsPrimeDiscriminant D)
     (hE : IsPrimeDiscriminant E)
     (heven : IsEvenPrimeDiscriminant D → IsEvenPrimeDiscriminant E → D = E)
@@ -546,8 +551,8 @@ theorem eq_of_primeDiscriminantPrime_eq {D E : ℤ} (hD : IsPrimeDiscriminant D)
       primeDiscriminantPrime_oddPrimeDiscriminant hrodd] at h
     rw [h]
 
-/-- `primeDiscriminantPrime` is injective on a set of prime discriminants containing at most one
-even prime discriminant. -/
+/-- {name}`primeDiscriminantPrime` is injective on a set of prime discriminants containing at most
+one even prime discriminant. -/
 theorem injOn_primeDiscriminantPrime {s : Set ℤ} (hs : ∀ D ∈ s, IsPrimeDiscriminant D)
     (heven : ∀ D ∈ s, ∀ E ∈ s, IsEvenPrimeDiscriminant D → IsEvenPrimeDiscriminant E → D = E) :
     Set.InjOn primeDiscriminantPrime s :=
@@ -594,8 +599,8 @@ theorem isCoprime_evenPrimeDiscriminant_oddPrimeDiscriminant {D : ℤ} {p : ℕ}
   · exact hp.coprime_two_left.pow_left 3
   · exact hp.coprime_two_left.pow_left 3
 
-/-- **Distinct prime discriminants are coprime**, provided they are not two distinct even prime
-discriminants; the proviso is necessary, since `-4`, `8` and `-8` all lie over `2`. -/
+/-- *Distinct prime discriminants are coprime*, provided they are not two distinct even prime
+discriminants; the proviso is necessary, since $`-4`, $`8` and $`-8` all lie over $`2`. -/
 theorem isCoprime_primeDiscriminant_of_ne_of_not_both_even {D E : ℤ}
     (hD : IsPrimeDiscriminant D) (hE : IsPrimeDiscriminant E) (hne : D ≠ E)
     (heven : ¬ (IsEvenPrimeDiscriminant D ∧ IsEvenPrimeDiscriminant E)) : IsCoprime D E := by
@@ -621,12 +626,13 @@ theorem lcm_natAbs_eq_natAbs_prod_of_forall_isPrimeDiscriminant_of_not_both_even
       fun h ↦ hPQ (heven P hP Q hQ h.1 h.2))]
   exact (map_prod Int.natAbsHom _ s).symm
 
-/-- **The factors of a positive product of prime discriminants are positive exactly when no prime
-`p ≡ 3 (mod 4)` divides it.** Let `D > 0` be the product of a finite set `s` of prime discriminants
-with at most one even member. An odd factor `p*` is negative exactly when `p ≡ 3 (mod 4)`, and the
-sign of an even factor is then forced by the sign of `D`. Both side conditions are needed:
-`-4` has no prime divisor `p ≡ 3 (mod 4)` but is negative, and so is the factor `-4` of the
-positive product `(-4) · (-8) = 32`. -/
+/-- *The factors of a positive product of prime discriminants are positive exactly when no prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides it.* Let $`D > 0` be the product of a finite set
+{lean}`s` of prime discriminants with at most one even member. An odd factor $`p^*` is negative
+exactly when $`p \equiv 3 (\operatorname{mod}(4))`, and the sign of an even factor is then forced by
+the sign of {lean}`D`. Both side conditions are needed: $`-4` has no prime divisor
+$`p \equiv 3 (\operatorname{mod}(4))` but is negative, and so is the factor $`-4` of the positive
+product $`(-4) \cdot (-8) = 32`. -/
 theorem forall_pos_iff_forall_prime_dvd_mod_four_ne_three {s : Finset ℤ} {D : ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ Q ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant Q → P = Q)

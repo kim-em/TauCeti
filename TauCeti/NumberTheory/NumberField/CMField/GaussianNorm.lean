@@ -10,13 +10,15 @@ import Mathlib.NumberTheory.SumTwoSquares
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral norms from a CM field containing a fourth root of unity
 
 A prime that is a sum of two squares is the product of an algebraic integer and its complex
 conjugate in any CM field containing a primitive fourth root of unity. In particular, this
-applies to primes congruent to `1` modulo `4` and to CM fields containing roots of unity of
-order divisible by `4`.
+applies to primes congruent to $`1` modulo $`4` and to CM fields containing roots of unity of
+order divisible by $`4`.
 -/
 
 public section
@@ -26,7 +28,7 @@ open NumberField NumberField.IsCMField
 namespace Nat.Prime
 
 /-- In a CM field containing a primitive fourth root of unity, every prime other than those
-congruent to `3` modulo `4` is an integral relative norm to the maximal real subfield. -/
+congruent to $`3` modulo $`4` is an integral relative norm to the maximal real subfield. -/
 theorem exists_mul_ringOfIntegersComplexConj_eq {p : ℕ} (hp : p.Prime) (hp4 : p % 4 ≠ 3)
     {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
     {i : E} (hi : IsPrimitiveRoot i 4) :

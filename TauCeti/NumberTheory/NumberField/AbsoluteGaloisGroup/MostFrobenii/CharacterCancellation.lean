@@ -11,35 +11,43 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.
 public import TauCeti.RepresentationTheory.Semisimple.CharacterCancellation
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import TauCeti.RepresentationTheory.Character.Charpoly.Ultrametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of linear characters along the filter of most Frobenii
 
-Combines characteristic-polynomial approximation along `TauCeti.GaloisRep.mostFrobenii` with
+Combines characteristic-polynomial approximation along {name}`TauCeti.GaloisRep.mostFrobenii` with
 semisimple character cancellation and ultrametric monic factor cancellation.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.tendsto_neg_nextCoeff_mostFrobeniiAt_of_mul_prod`: along
-  `mostFrobeniiAt F (j x)`, if `ρ` of rank `n + card T` is approximated at the trace index by
-  `P y * ∏ l, (X - C (c l y))` with `P y` monic of degree `n` and `c l → a l`, then
-  `-(P y).nextCoeff` converges to `tr (ρ x) - ∑ l, a l`.
-* `TauCeti.ContinuousRep.finrank_eq_add_card_of_mostFrobenii_approx`: approximation of `ρ` along
-  `mostFrobenii F` by `P y * ∏ l : ι, (X - C (ψ l y.frob : K))` with `P y` monic of degree `n`
-  forces `Module.finrank K M = n + Fintype.card ι`.
-* `TauCeti.ContinuousRep.tendsto_neg_nextCoeff_of_mostFrobenii_approx`: along
-  `mostFrobeniiAt F g`, `-(P y).nextCoeff` converges to `tr (ρ g) - ∑ l, ψ l g` for any
-  continuous representation `ρ` approximated along `mostFrobenii F` by
-  `P y * ∏ l, (X - C (ψ l y.frob : K))`.
-* `TauCeti.ContinuousRep.exists_subrepresentation_mostFrobenii_approx_of_mul_prod`: given
-  approximations of `ρ₀` and `ρ₁` along `mostFrobenii F` by `P y * ∏ l, (X - C (ψᵢ l y.frob))`
-  for disjoint families of continuous characters `ψ₀, ψ₁`, `ρ₀` has a semisimple `n`-dimensional
-  subrepresentation approximated along `mostFrobenii F` by `P y`.
+* {forward}`TauCeti.ContinuousRep.tendsto_neg_nextCoeff_mostFrobeniiAt_of_mul_prod`: along
+  $`\operatorname{mostFrobeniiAt}(F, j(x))`, if $`\rho` of rank $`n + \operatorname{card} T` is
+  approximated at the trace index by $`P(y) \cdot \prod_{l} (X - C(c(l, y)))` with $`P(y)` monic of
+  degree $`n` and $`c l \to a l`, then $`-\operatorname{nextCoeff}(P(y))` converges to
+  $`\operatorname{tr}(\rho(x)) - \sum_{l} a(l)`.
+* {forward}`TauCeti.ContinuousRep.finrank_eq_add_card_of_mostFrobenii_approx`: approximation of
+  $`\rho` along $`\operatorname{mostFrobenii}(F)` by
+  $`P(y) \cdot \prod_{l : \iota} (X - C(\psi_l(\operatorname{frob}(y))))` with $`P(y)` monic of
+  degree $`n` forces $`\operatorname{finrank}_K(M) = n + \operatorname{card}(\iota)`.
+* {forward}`TauCeti.ContinuousRep.tendsto_neg_nextCoeff_of_mostFrobenii_approx`: along
+  $`\operatorname{mostFrobeniiAt}(F, g)`, $`-\operatorname{nextCoeff}(P(y))` converges to
+  $`\operatorname{tr}(\rho(g)) - \sum_{l} \psi_l(g)` for any continuous representation $`\rho`
+  approximated along $`\operatorname{mostFrobenii}(F)` by
+  $`P(y) \cdot \prod_{l} (X - C(\psi_l(\operatorname{frob}(y))))`.
+* {forward}`TauCeti.ContinuousRep.exists_subrepresentation_mostFrobenii_approx_of_mul_prod`: given
+  approximations of $`\rho_0` and $`\rho_1` along $`\operatorname{mostFrobenii}(F)` by
+  $`P(y) \cdot \prod_{l} (X - C(\psi_{i,l}(\operatorname{frob}(y))))` for disjoint families of
+  continuous characters $`\psi_0, \psi_1`, $`\rho_0` has a semisimple $`n`-dimensional
+  subrepresentation approximated along $`\operatorname{mostFrobenii}(F)` by $`P(y)`.
 
-Adapted and generalized from `New.GaloisRep.Attached.tendsto_trace_sub`,
-`New.GaloisRep.Attached.of_trace_sub`, and `New.GaloisRep.Attached.exists_attached_of_mul_prod`
-(`grh/src/Lib/GaloisRep/Main/AllRanks.lean`) in `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on the limit of trace differences for attached
+representations and the source's lemma producing an attached representation from a product
+approximation
+([grh/src/Lib/GaloisRep/Main/AllRanks.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/GaloisRep/Main/AllRanks.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -50,9 +58,10 @@ namespace TauCeti
 namespace ContinuousRep
 open GaloisRep
 
-/-- Along `mostFrobeniiAt F (j x)`, if `ρ` of rank `n + card T` is approximated at the trace index
-by `P y * ∏ l, (X - C (c l y))` (`P y` monic of degree `n`, `c l → a l`), then `-(P y).nextCoeff`
-tends to `tr (ρ x) - ∑ l, a l`. -/
+/-- Along {lean}`mostFrobeniiAt F (j x)`, if {lean}`ρ` of rank $`n + \operatorname{card} T` is
+approximated at the trace index by $`P(y) \cdot \prod_{l} (X - C(c(l, y)))` ($`P(y)` monic of degree
+{lean}`n`, $`c l \to a l`), then $`-\operatorname{nextCoeff}(P(y))` tends to
+$`\operatorname{tr}(\rho(x)) - \sum_{l} a(l)`. -/
 theorem tendsto_neg_nextCoeff_mostFrobeniiAt_of_mul_prod {F H K M T : Type*} [Field F] [Monoid H]
     [TopologicalSpace H] [CommRing K] [TopologicalSpace K] [IsTopologicalRing K] [AddCommGroup M]
     [Module K M] [Module.Free K M] [Module.Finite K M] [TopologicalSpace M] [IsModuleTopology K M]
@@ -92,10 +101,11 @@ theorem tendsto_neg_nextCoeff_mostFrobeniiAt_of_mul_prod {F H K M T : Type*} [Fi
   simp only [R, Polynomial.prod_X_sub_C_nextCoeff, Function.comp_apply]
   ring
 
-/-- If a finite-dimensional continuous representation `ρ` of `Gal(F^alg/F)` over a normed field `K`
-has Frobenius characteristic polynomials approximated along `mostFrobenii F` by
-`P y * ∏ l : ι, (X - C (ψ l y.frob : K))` where `P y` is monic of degree `n`, then
-`Module.finrank K M = n + Fintype.card ι`. -/
+/-- If a finite-dimensional continuous representation {lean}`ρ` of
+$`\operatorname{Gal}(F^{\mathrm{alg}}/F)` over a normed field {lean}`K` has Frobenius characteristic
+polynomials approximated along {lean}`mostFrobenii F` by
+$`P(y) \cdot \prod_{l : \iota} (X - C(\psi_l(\operatorname{frob}(y))))` where $`P(y)` is monic of
+degree {lean}`n`, then {lean}`Module.finrank K M = n + Fintype.card ι`. -/
 theorem finrank_eq_add_card_of_mostFrobenii_approx {F K M ι : Type*}
     [Field F] [NeBot (mostFrobenii F)] [NormedField K]
     [AddCommGroup M] [Module K M] [FiniteDimensional K M] [TopologicalSpace M]
@@ -127,11 +137,12 @@ theorem finrank_eq_add_card_of_mostFrobenii_approx {F K M ι : Type*}
     rw [hlead, norm_one] at h
     linarith
 
-/-- If a finite-dimensional continuous representation `ρ` of `Gal(F^alg/F)` over a normed field `K`
-has Frobenius characteristic polynomials approximated along `mostFrobenii F` by
-`P y * ∏ l : ι, (X - C (ψ l y.frob : K))` for continuous characters `ψ` and monic degree-`n`
-polynomials `P y`, then `-(P y).nextCoeff` converges along `mostFrobeniiAt F g` to
-`tr (ρ g) - ∑ l, ψ l g`. -/
+/-- If a finite-dimensional continuous representation {lean}`ρ` of
+$`\operatorname{Gal}(F^{\mathrm{alg}}/F)` over a normed field {lean}`K` has Frobenius characteristic
+polynomials approximated along {lean}`mostFrobenii F` by
+$`P(y) \cdot \prod_{l : \iota} (X - C(\psi_l(\operatorname{frob}(y))))` for continuous characters
+{lean}`ψ` and monic degree-{lean}`n` polynomials $`P(y)`, then $`-\operatorname{nextCoeff}(P(y))`
+converges along {lean}`mostFrobeniiAt F g` to $`\operatorname{tr}(\rho(g)) - \sum_{l} \psi_l(g)`. -/
 theorem tendsto_neg_nextCoeff_of_mostFrobenii_approx {F K M ι : Type*} [Field F] [NormedField K]
     [AddCommGroup M] [Module K M] [FiniteDimensional K M] [TopologicalSpace M]
     [IsModuleTopology K M] [Fintype ι] (ρ : ContinuousRep (Field.absoluteGaloisGroup F) K M)
@@ -157,12 +168,14 @@ theorem tendsto_neg_nextCoeff_of_mostFrobenii_approx {F K M ι : Type*} [Field F
         (mostFrobeniiAt_le_mostFrobenii g) hU)
       fun _ hy _ hzy ↦ by subst hzy; exact hy)
 
-/-- If continuous representations `ρ₀` and `ρ₁` of `Gal(F^alg/F)` over a characteristic-zero
-ultrametric normed field `K` (with `ρ₀` semisimple) have Frobenius characteristic polynomials
-approximated along `mostFrobenii F` by `P y * ∏ l, (X - C (ψᵢ l y.frob))`, where `P y` is monic of
-degree `n` and `ψ₀`, `ψ₁` are continuous characters with no common member, then `ρ₀` has a
-semisimple `n`-dimensional subrepresentation `σ` with character `tr ρ₀ - ∑ l, ψ₀ l` whose
-Frobenius characteristic polynomials are approximated along `mostFrobenii F` by `P y`. -/
+/-- If continuous representations {lean}`ρ₀` and {lean}`ρ₁` of
+$`\operatorname{Gal}(F^{\mathrm{alg}}/F)` over a characteristic-zero ultrametric normed field
+{lean}`K` (with {lean}`ρ₀` semisimple) have Frobenius characteristic polynomials approximated along
+{lean}`mostFrobenii F` by $`P(y) \cdot \prod_{l} (X - C(\psi_{i,l}(\operatorname{frob}(y))))`, where
+$`P(y)` is monic of degree {lean}`n` and {lean}`ψ₀`, {lean}`ψ₁` are continuous characters with no
+common member, then {lean}`ρ₀` has a semisimple {lean}`n`-dimensional subrepresentation $`\sigma`
+with character $`\operatorname{tr}(\rho_0) - \sum_{l} \psi_{0,l}` whose Frobenius characteristic
+polynomials are approximated along {lean}`mostFrobenii F` by $`P(y)`. -/
 theorem exists_subrepresentation_mostFrobenii_approx_of_mul_prod {F K M₀ M₁ ι₀ ι₁ : Type*}
     [Field F] [∀ g : Field.absoluteGaloisGroup F, NeBot (mostFrobeniiAt F g)] [NormedField K]
     [CharZero K] [IsUltrametricDist K] [AddCommGroup M₀] [Module K M₀] [FiniteDimensional K M₀]

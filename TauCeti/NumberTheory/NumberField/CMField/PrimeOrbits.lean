@@ -9,18 +9,23 @@ public import TauCeti.NumberTheory.NumberField.CMField.Basic
 public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import Mathlib.RingTheory.Invariant.Basic
 
+set_option doc.verso true
+
 /-!
 # Prime orbits over CM subfields
 
-In a CM number field `E` Galois over a CM subfield `K`, the relative prime orbits are the
+In a CM number field $`E` Galois over a CM subfield $`K`, the relative prime orbits are the
 fibers of contraction to the base, and conjugation exchanges the fibers over conjugate primes.
-If `K` is imaginary quadratic, the primes above a rational prime can all be reached using
+If $`K` is imaginary quadratic, the primes above a rational prime can all be reached using
 relative automorphisms and complex conjugation. This requires neither absolute normality nor
 unramifiedness.
 
-The prime-orbit description is `New.Parameters.exists_smul_eq_or_star` in
-`grh/src/New/Derivatives/Field/PrimeDecomposition.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The prime-orbit description is the source's prime-orbit lemma in
+[grh/src/New/Derivatives/Field/PrimeDecomposition.lean][PrimeDecomposition] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[PrimeDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.PairingMinor
 import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
 
+set_option doc.verso true
+
 /-!
 # Bounding the norm of meeting places by a Hermitian pairing minor
 
@@ -17,9 +19,13 @@ coordinates, conjugate the whole Hermitian pairing and reduce it at that place. 
 pairing vanishes on the other rows, its final-row minor is singular. Passing from the local
 singularities to the generalized index bounds the product of the meeting residue norms.
 
-This is the determinant step of `New.Filling.meetNorm_le_genIndex_det` in
-`grh/src/New/Spanning/Unfolding/Climbing.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This is the determinant step of the source's lemma bounding the meet norm by the generator index and
+determinant in [grh/src/New/Spanning/Unfolding/Climbing.lean][Climbing] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Climbing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,12 +38,12 @@ namespace Finset
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- Over a CM field, relations on the reduced columns of a frame matrix bound the product of
-residue norms by the generalized index of the selected Hermitian pairing determinant. The
-relations must have a nonzero coefficient on a selected column, and the conjugated pairing must
-vanish on the other frame columns after reduction at each place in `S`. For a pair of Bessel
-frames, `e` selects their two final columns and `B` is the Hermitian matrix times the matrix of
-test vectors. -/
+/-- Over a CM field, relations on the reduced columns of a frame matrix bound the product of residue
+norms by the generalized index of the selected Hermitian pairing determinant. The relations must
+have a nonzero coefficient on a selected column, and the conjugated pairing must vanish on the other
+frame columns after reduction at each place in {lean}`S`. For a pair of Bessel frames, {lean}`e`
+selects their two final columns and {lean}`B` is the Hermitian matrix times the matrix of test
+vectors. -/
 theorem prod_absNorm_le_genIndex_det_conjTranspose_mul_of_column_relations [IsCMField E]
     {ι κ j : Type*} [Fintype ι] [Fintype κ] [Fintype j] [DecidableEq j]
     (S : Finset (HeightOneSpectrum (𝓞 E)))

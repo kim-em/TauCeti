@@ -11,38 +11,45 @@ public import TauCeti.FieldTheory.SplittingField.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.Basic
 
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical extensions of CM fields and discriminant descent
 
-Let `K` be a CM field and `u ∈ K` with `u * conj u = 1`, so that `u` has absolute value one under
-every complex embedding. Every root `β` of `Xⁿ - u` then also has absolute value one, so complex
-conjugation sends `β` to `β⁻¹`, again a root. Consequently the splitting field `L` of `Xⁿ - u` over
-`K` is stable under complex conjugation in every complex embedding, and the conjugation is the same
-automorphism of `L` for all of them: it is `complexConj K` on `K` and inversion on the roots. Hence
-`L` is CM (`IsCMField.of_isSplittingField_X_pow_sub_C`).
+Let $`K` be a CM field and $`u \in K` with $`u \cdot \operatorname{conj}(u) = 1`, so that $`u` has
+absolute value one under every complex embedding. Every root $`\beta` of $`X^n - u` then also has
+absolute value one, so complex conjugation sends $`\beta` to $`\beta^{-1}`, again a root.
+Consequently the splitting field $`L` of $`X^n - u` over $`K` is stable under complex conjugation in
+every complex embedding, and the conjugation is the same automorphism of $`L` for all of them: it is
+$`\operatorname{complexConj}(K)` on $`K` and inversion on the roots. Hence $`L` is CM
+({forward (full := NumberField.IsCMField.of_isSplittingField_X_pow_sub_C)}`IsCMField.of_isSplittingField_X_pow_sub_C`).
 
-The typical radicand is `u = a / conj a` for a unit `a` of `K`. In any CM field `L`, a unit `x`
-is a totally real unit times an `n`-th power exactly when `x / conj x` is an `n`-th power
-(`IsCMField.exists_mem_maximalRealSubfield_div_eq_pow_iff`, in
-`TauCeti/NumberTheory/NumberField/CMField/Basic.lean`). Applied to the splitting field of
-`Xⁿ - a / conj a`, this is the descent of a Weierstrass discriminant (with `n = 6`) to a totally
-real one after a solvable CM extension
-(`IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow`). That the extension is
-solvable is `TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`; it is Galois since it is a
-splitting field in characteristic zero.
+The typical radicand is $`u = a / \operatorname{conj}(a)` for a unit $`a` of $`K`. In any CM field
+$`L`, a unit $`x` is a totally real unit times an $`n`-th power exactly when
+$`x / \operatorname{conj}(x)` is an $`n`-th power
+({name (full := NumberField.IsCMField.exists_mem_maximalRealSubfield_div_eq_pow_iff)}`IsCMField.exists_mem_maximalRealSubfield_div_eq_pow_iff`,
+in {module}`TauCeti.NumberTheory.NumberField.CMField.Basic`). Applied to the splitting field of
+$`X^n - a / \operatorname{conj}(a)`, this is the descent of a Weierstrass discriminant (with
+$`n = 6`) to a totally real one after a solvable CM extension
+({forward (full := NumberField.IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow)}`IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow`).
+That the extension is solvable is `TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`; it is Galois
+since it is a splitting field in characteristic zero.
 
 ## Main results
 
-* `NumberField.IsCMField.of_isSplittingField_X_pow_sub_C`: the splitting field of `Xⁿ - u` over a
-  CM field, with `u * conj u = 1`, is CM.
-* `NumberField.IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow`: over the
-  splitting field of `Xⁿ - a / conj a`, `a` is a totally real unit times an `n`-th power.
+* {forward}`NumberField.IsCMField.of_isSplittingField_X_pow_sub_C`: the splitting field of
+  $`X^n - u` over a CM field, with $`u \cdot \operatorname{conj}(u) = 1`, is CM.
+* {forward}`NumberField.IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow`: over the
+  splitting field of $`X^n - a / \operatorname{conj}(a)`, $`a` is a totally real unit times an
+  $`n`-th power.
 
 ## References
 
-* P. B. Allen, C. Khare and J. A. Thorne, *Modularity of `GL₂(𝔽_p)`-representations over CM
-  fields*, arXiv:1910.12986v2, Corollary 9.4.
+* P. B. Allen, C. Khare and J. A. Thorne, *Modularity of
+  $`\operatorname{GL}_2(\mathbb{F}_p)`-representations over CM fields*, arXiv:1910.12986v2,
+  Corollary 9.4.
 -/
 
 public section
@@ -56,13 +63,13 @@ section SplittingField
 variable {K L : Type*} [Field K] [CharZero K] [Algebra.IsIntegral ℚ K] [IsCMField K] [Field L]
   [Algebra K L] {n : ℕ} {u : K}
 
-/-- The complex conjugate of an element of `K`, under an embedding of `L`. -/
+/-- The complex conjugate of an element of {lean}`K`, under an embedding of {lean}`L`. -/
 private theorem star_algebraMap (φ : L →+* ℂ) (k : K) :
     star (φ (algebraMap K L k)) = φ (algebraMap K L (complexConj K k)) :=
   (complexEmbedding_complexConj K (φ.comp (algebraMap K L)) k).symm
 
-/-- Under every complex embedding of `L`, a root of `Xⁿ - u` with `u * conj u = 1` is conjugated
-to its inverse. -/
+/-- Under every complex embedding of {lean}`L`, a root of $`X^n - u` with
+$`u \cdot \operatorname{conj}(u) = 1` is conjugated to its inverse. -/
 private theorem star_eq_inv_of_mem_rootSet (hu : u * complexConj K u = 1) (φ : L →+* ℂ) {β : L}
     (hβ : β ∈ (X ^ n - C u).rootSet L) : star (φ β) = φ β⁻¹ := by
   have hn := ne_zero_of_mem_rootSet_X_pow_sub_C hβ
@@ -71,8 +78,8 @@ private theorem star_eq_inv_of_mem_rootSet (hu : u * complexConj K u = 1) (φ : 
   refine Complex.conj_eq_inv_of_pow_eq hn (w := φ (algebraMap K L u)) (by rw [← map_pow, hβ]) ?_
   rw [starRingEnd_apply, star_algebraMap, ← map_mul, ← map_mul, hu, map_one, map_one]
 
-/-- **Radical extensions by unit-modulus radicands stay CM.** If `K` is CM and `u * conj u = 1`, the
-splitting field of `Xⁿ - u` over `K` is CM. -/
+/-- *Radical extensions by unit-modulus radicands stay CM.* If {lean}`K` is CM and
+$`u \cdot \operatorname{conj}(u) = 1`, the splitting field of $`X^n - u` over {lean}`K` is CM. -/
 theorem of_isSplittingField_X_pow_sub_C [CharZero L] (hu : u * complexConj K u = 1)
     [IsSplittingField K L (X ^ n - C u)] : IsCMField L := by
   have : FiniteDimensional K L := IsSplittingField.finiteDimensional L (X ^ n - C u)
@@ -108,9 +115,9 @@ theorem of_isSplittingField_X_pow_sub_C [CharZero L] (hu : u * complexConj K u =
   exacts [(star_algebraMap φ k).trans (congrArg φ (hσK k).symm),
     (star_eq_inv_of_mem_rootSet hu φ hβ).trans (congrArg φ (hσβ hβ).symm)]
 
-/-- **Discriminant descent for CM fields.** Let `K` be CM, `a ∈ Kˣ` and `n ≠ 0`, and let `L` be
-the splitting field of `Xⁿ - a / conj a` over `K`. Then `a = z bⁿ` in `L` for a totally real
-unit `z` and a unit `b` of `L`. -/
+/-- *Discriminant descent for CM fields.* Let {lean}`K` be CM, $`a \in K^x` and $`n \ne 0`, and let
+{lean}`L` be the splitting field of $`X^n - a / \operatorname{conj}(a)` over {lean}`K`. Then
+$`a = z b^n` in {lean}`L` for a totally real unit $`z` and a unit $`b` of {lean}`L`. -/
 theorem exists_mem_maximalRealSubfield_algebraMap_div_eq_pow (a : Kˣ) (hn : n ≠ 0)
     [IsSplittingField K L (X ^ n - C ((a : K) / complexConj K a))] :
     ∃ z : Lˣ, (z : L) ∈ maximalRealSubfield L ∧ ∃ b : Lˣ, algebraMap K L a / z = b ^ n := by

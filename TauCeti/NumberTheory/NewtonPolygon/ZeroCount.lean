@@ -13,83 +13,91 @@ public import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
 public import TauCeti.RingTheory.PowerSeries.Entire.Product
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Strassmann
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting zeros with multiplicity by Newton polygons
 
-Let `K` be a complete ultrametric normed field whose norm comes from a real additive valuation `v`
-with base `b > 1`, so `‖x‖ = b ^ (-v x)` for `x ≠ 0`. Let `f` be a series restricted at `b ^ σ`,
-prepared there as `f = u * P` with `u` a unit of the ring of series restricted at `b ^ σ` and `P`
-a polynomial. The multiplicity of a zero `a` of `f` in the closed disc `‖a‖ ≤ b ^ σ`, the order of
-the good zero `PowerSeries.IsGoodZero f a h`, is the root multiplicity of `a` in `P`
-(`PowerSeries.isGoodZero_iff_rootMultiplicity_eq_of_isUnit_mul`), and every root of `P` lies in
-that closed disc (`TauCeti.PowerSeries.IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul`), so
-over an algebraically closed `K` the zeros of `f` there number the degree in which `f` is
-distinguished (`TauCeti.PowerSeries.IsDistinguished.exists_card_eq_isGoodZero`), both proved with
-Strassmann's theorem. Reading the roots of `P` off its Newton polygon turns this into
-exact counts with multiplicity on spheres and open discs:
+Let $`K` be a complete ultrametric normed field whose norm comes from a real additive valuation $`v`
+with base $`b > 1`, so $`\|x\| = b^{-v x}` for $`x \ne 0`. Let $`f` be a series restricted at
+$`b^{\sigma}`, prepared there as $`f = u \cdot P` with $`u` a unit of the ring of series restricted
+at $`b^{\sigma}` and $`P` a polynomial. The multiplicity of a zero $`a` of $`f` in the closed disc
+$`\|a\| \le b^{\sigma}`, the order of the good zero {name}`PowerSeries.IsGoodZero` of $`f` at $`a`
+with order $`h`, is the root multiplicity of $`a` in $`P`
+({name}`PowerSeries.isGoodZero_iff_rootMultiplicity_eq_of_isUnit_mul`), and every root of $`P` lies
+in that closed disc
+({name}`TauCeti.PowerSeries.IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul`), so over an
+algebraically closed $`K` the zeros of $`f` there number the degree in which $`f` is distinguished
+({name}`TauCeti.PowerSeries.IsDistinguished.exists_card_eq_isGoodZero`), both proved with
+Strassmann's theorem. Reading the roots of $`P` off its Newton polygon turns this into exact counts
+with multiplicity on spheres and open discs:
 
-* when the Newton polygon of `f` has a finite face of slope `σ` and `P` splits, the multiplicity
-  of the slope `σ` is the number of roots of `P` on the sphere `‖a‖ = b ^ σ`, counted with
-  multiplicity (`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`). Over an
-  algebraically closed `K` it is therefore the number of zeros of `f` of norm `b ^ σ`, counted
-  with multiplicity (`PowerSeries.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`). If that
-  face runs from `l` to `j` and `P` splits, then `P` has exactly `l` roots in the open disc
-  `‖a‖ < b ^ σ` (`PowerSeries.card_filter_roots_norm_lt_of_isUnit_mul`), so over an algebraically
-  closed `K` the zeros of `f` there number `l`, counted with multiplicity
-  (`PowerSeries.exists_card_eq_isGoodZero_of_isFiniteFace`).
+* when the Newton polygon of $`f` has a finite face of slope $`\sigma` and $`P` splits, the
+  multiplicity of the slope $`\sigma` is the number of roots of $`P` on the sphere
+  $`\|a\| = b^{\sigma}`, counted with multiplicity
+  ({forward}`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`). Over an
+  algebraically closed $`K` it is therefore the number of zeros of $`f` of norm $`b^{\sigma}`,
+  counted with multiplicity
+  ({forward}`PowerSeries.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`). If that face runs from
+  $`l` to $`j` and $`P` splits, then $`P` has exactly $`l` roots in the open disc
+  $`\|a\| < b^{\sigma}` ({forward}`PowerSeries.card_filter_roots_norm_lt_of_isUnit_mul`), so over an
+  algebraically closed $`K` the zeros of $`f` there number $`l`, counted with multiplicity
+  ({forward}`PowerSeries.exists_card_eq_isGoodZero_of_isFiniteFace`).
 
-The sphere count also holds in any algebraically closed complete normed field extension `L`, in
-terms of the multiset of zeros of `f` in `L`: the endpoints `l ≤ u` of the face
-are the lowest dominant and distinguished degrees of `f` at `b ^ σ`
-(`PowerSeries.isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon`), the slope
-multiplicity is the width `u - l` of the face, and there are exactly `u - l` zeros on the sphere
-(`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq`), giving
-`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`.
+The sphere count also holds in any algebraically closed complete normed field extension $`L`, in
+terms of the multiset of zeros of $`f` in $`L`: the endpoints $`l \le u` of the face
+are the lowest dominant and distinguished degrees of $`f` at $`b^{\sigma}`
+({name}`PowerSeries.isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon`), the slope
+multiplicity is the width $`u - l` of the face, and there are exactly $`u - l` zeros on the sphere
+({name}`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq`), giving
+{forward}`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`.
 
-A nonzero entire series has a finite face of every slope, so over an algebraically closed field
-the multiplicity of each slope `σ` of its Newton polygon is the number of its zeros of norm
-`b ^ σ`, counted with multiplicity
-(`PowerSeries.IsEntire.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`, and
-`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq` in an
-extension). Conversely, for a canonical Weierstrass product `∏' i, (1 - αᵢ⁻¹ X)` with
-`‖α i‖ → ∞` cofinitely over any complete ultrametric normed field `K` (not necessarily
-algebraically closed), the disc polynomial already splits over `K`, so the multiplicity of each
-slope `σ` is `{i | ‖α i‖ = b ^ σ}.ncard`
-(`TauCeti.PowerSeries.IsEntire.newtonSlopeMultiplicity_tprod_polynomialHom_one_sub_C_inv_mul_X`).
-For the Fredholm series `det (1 - T u)` of a compact operator, a zero `a` gives the eigenvalue
-`a⁻¹`, so this is the count by which the slopes of the Fredholm polygon describe the valuations of
-eigenvalues with their algebraic multiplicities.
+A nonzero entire series has a finite face of every slope, so over an algebraically closed field the
+multiplicity of each slope $`\sigma` of its Newton polygon is the number of its zeros of norm
+$`b^{\sigma}`, counted with multiplicity
+({forward}`PowerSeries.IsEntire.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`, and
+{forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq` in an
+extension). Conversely, for a canonical Weierstrass product $`\prod_i (1 - \alpha_i^{-1} X)` with
+$`\|\alpha i\| \to \infty` cofinitely over any complete ultrametric normed field $`K` (not
+necessarily algebraically closed), the disc polynomial already splits over $`K`, so the multiplicity
+of each slope $`\sigma` is $`\#\{i \mid \|\alpha i\| = b^{\sigma}\}`
+({forward}`TauCeti.PowerSeries.IsEntire.newtonSlopeMultiplicity_tprod_polynomialHom_one_sub_C_inv_mul_X`).
+For the Fredholm series $`\det(1 - T(u))` of a compact operator, a zero $`a` gives the eigenvalue
+$`a^{-1}`, so this is the count by which the slopes of the Fredholm polygon describe the valuations
+of eigenvalues with their algebraic multiplicities.
 
 ## Main results
 
-* `PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`: when the prepared
-  polynomial splits, the multiplicity of a slope is the number of its roots on the corresponding
-  sphere.
-* `PowerSeries.card_filter_roots_norm_lt_of_isUnit_mul`: when the prepared polynomial splits, the
-  left endpoint of a finite face is the number of its roots in the corresponding open disc.
-* `PowerSeries.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`,
-  `PowerSeries.IsEntire.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`: over an
-  algebraically closed field, the multiplicity of a slope `σ` is the number of zeros of norm
-  `b ^ σ`, counted with multiplicity.
-* `PowerSeries.exists_card_eq_isGoodZero_of_isFiniteFace`: over an algebraically closed field,
-  the left endpoint of the finite face of slope `σ` is the number of zeros of norm less than
-  `b ^ σ`, counted with multiplicity.
-* `PowerSeries.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`,
-  `PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`: in an
+* {forward}`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`: when the
+  prepared polynomial splits, the multiplicity of a slope is the number of its roots on the
+  corresponding sphere.
+* {forward}`PowerSeries.card_filter_roots_norm_lt_of_isUnit_mul`: when the prepared polynomial
+  splits, the left endpoint of a finite face is the number of its roots in the corresponding open
+  disc.
+* {forward}`PowerSeries.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`,
+  {forward}`PowerSeries.IsEntire.exists_card_eq_newtonSlopeMultiplicity_isGoodZero`: over an
+  algebraically closed field, the multiplicity of a slope $`\sigma` is the number of zeros of norm
+  $`b^{\sigma}`, counted with multiplicity.
+* {forward}`PowerSeries.exists_card_eq_isGoodZero_of_isFiniteFace`: over an algebraically closed
+  field, the left endpoint of the finite face of slope $`\sigma` is the number of zeros of norm less
+  than $`b^{\sigma}`, counted with multiplicity.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`,
+  {forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq`: in an
   algebraically closed complete extension, the multiplicity of the slope of a finite face counts
   the zeros on the corresponding sphere.
-* `TauCeti.PowerSeries.IsEntire.newtonSlopeMultiplicity_tprod_polynomialHom_one_sub_C_inv_mul_X`:
-  for a canonical product `∏' i, (1 - αᵢ⁻¹ X)` with `‖α i‖ → ∞` cofinitely, the multiplicity of
-  slope `σ` is `{i | ‖α i‖ = b ^ σ}.ncard`.
+* {forward}`TauCeti.PowerSeries.IsEntire.newtonSlopeMultiplicity_tprod_polynomialHom_one_sub_C_inv_mul_X`:
+  for a canonical product $`\prod_i (1 - \alpha_i^{-1} X)` with $`\|\alpha i\| \to \infty`
+  cofinitely, the multiplicity of slope $`\sigma` is $`\#\{i \mid \|\alpha i\| = b^{\sigma}\}`.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, Springer,
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, Springer,
   1984, §5.2.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
 -/
 
@@ -106,11 +114,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 include hb hv
 
-/-- **Slope multiplicity and roots on a sphere.** Suppose the Newton polygon of a series `f` has a
-finite face of slope `σ` ending at `j`, and `f = u * P` with `u` a unit of the ring of series
-restricted at `b ^ σ` and `P` a polynomial of degree at most `j` which splits. Then the
-multiplicity of the slope `σ` is the number of roots of `P` of norm `b ^ σ`, counted with
-multiplicity. -/
+/-- *Slope multiplicity and roots on a sphere.* Suppose the Newton polygon of a series {lean}`f` has
+a finite face of slope {lean}`σ` ending at {lean}`j`, and $`f = u \cdot P` with {lean}`u` a unit of
+the ring of series restricted at $`b^{\sigma}` and {lean}`P` a polynomial of degree at most
+{lean}`j` which splits. Then the multiplicity of the slope {lean}`σ` is the number of roots of
+{lean}`P` of norm $`b^{\sigma}`, counted with multiplicity. -/
 theorem newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul {l : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) (hu : IsUnit u) (hPdeg : P.natDegree ≤ j)
     (hmul : (u : K⟦X⟧) * (P : K⟦X⟧) = f) (hP : P.Splits) :
@@ -141,10 +149,10 @@ theorem newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul {l : ℕ}
       exact (Real.rpow_pos_of_pos (zero_lt_one.trans hb) σ).ne (by simpa using h)
     exact ⟨hα, (Real.rpow_right_inj (zero_lt_one.trans hb) hb.ne').mp ((hv α hα).symm.trans h)⟩
 
-/-- **Roots in the open disc.** Under the hypotheses of
-`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`, with the finite face of
-slope `σ` running from `l` to `j`, the polynomial `P` has exactly `l` roots of norm less than
-`b ^ σ`, counted with multiplicity. -/
+/-- *Roots in the open disc.* Under the hypotheses of
+{name}`PowerSeries.newtonSlopeMultiplicity_eq_card_filter_roots_of_isUnit_mul`, with the finite face
+of slope {lean}`σ` running from {lean}`l` to {lean}`j`, the polynomial {lean}`P` has exactly
+{lean}`l` roots of norm less than $`b^{\sigma}`, counted with multiplicity. -/
 theorem card_filter_roots_norm_lt_of_isUnit_mul {l : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) (hu : IsUnit u) (hPdeg : P.natDegree ≤ j)
     (hmul : (u : K⟦X⟧) * (P : K⟦X⟧) = f) (hP : P.Splits) :
@@ -169,10 +177,11 @@ theorem card_filter_roots_norm_lt_of_isUnit_mul {l : ℕ}
 
 variable [CompleteSpace K] [IsAlgClosed K] [DecidableEq K]
 
-/-- **Zeros on a sphere, with multiplicity.** Over an algebraically closed field, if the Newton
-polygon of a series `f` has a finite face of slope `σ`, the zeros of `f` of norm `b ^ σ`, counted
-with multiplicity, form a multiset `Z` with as many elements as the multiplicity of the slope `σ`:
-`f` has a good zero of order `Z.count a` at every `a` of norm `b ^ σ`. -/
+/-- *Zeros on a sphere, with multiplicity.* Over an algebraically closed field, if the Newton
+polygon of a series {lean}`f` has a finite face of slope {lean}`σ`, the zeros of {lean}`f` of norm
+$`b^{\sigma}`, counted with multiplicity, form a multiset $`Z` with as many elements as the
+multiplicity of the slope {lean}`σ`: {lean}`f` has a good zero of order {name}`Multiset.count` of
+$`a` in $`Z` at every $`a` of norm $`b^{\sigma}`. -/
 theorem exists_card_eq_newtonSlopeMultiplicity_isGoodZero {l : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) :
     ∃ Z : Multiset K, Multiset.card Z = f.newtonSlopeMultiplicity v σ ∧
@@ -188,10 +197,11 @@ theorem exists_card_eq_newtonSlopeMultiplicity_isGoodZero {l : ℕ}
   rw [Multiset.count_filter_of_pos (p := fun α ↦ ‖α‖ = b ^ σ) ha]
   exact isGoodZero_count_roots_of_isUnit_mul hu hmul hfd.ne_zero ha.le
 
-/-- **Zeros in an open disc, with multiplicity.** Over an algebraically closed field, if the Newton
-polygon of a series `f` has a finite face of slope `σ` from `l` to `j`, the zeros of `f` of norm
-less than `b ^ σ`, counted with multiplicity, form a multiset `Z` with exactly `l` elements: `f`
-has a good zero of order `Z.count a` at every `a` of norm less than `b ^ σ`. -/
+/-- *Zeros in an open disc, with multiplicity.* Over an algebraically closed field, if the Newton
+polygon of a series {lean}`f` has a finite face of slope {lean}`σ` from {lean}`l` to {lean}`j`, the
+zeros of {lean}`f` of norm less than $`b^{\sigma}`, counted with multiplicity, form a multiset $`Z`
+with exactly {lean}`l` elements: {lean}`f` has a good zero of order {name}`Multiset.count` of $`a`
+in $`Z` at every $`a` of norm less than $`b^{\sigma}`. -/
 theorem exists_card_eq_isGoodZero_of_isFiniteFace {l : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) :
     ∃ Z : Multiset K, Multiset.card Z = l ∧ (∀ a ∈ Z, ‖a‖ < b ^ σ) ∧
@@ -207,10 +217,10 @@ theorem exists_card_eq_isGoodZero_of_isFiniteFace {l : ℕ}
   rw [Multiset.count_filter_of_pos (p := fun α ↦ ‖α‖ < b ^ σ) ha]
   exact isGoodZero_count_roots_of_isUnit_mul hu hmul hfd.ne_zero ha.le
 
-/-- **Zeros of an entire series on a sphere, with multiplicity.** Over an algebraically closed
-field, for every real `σ` the zeros of a nonzero entire series `f` of norm `b ^ σ`, counted with
-multiplicity, form a multiset with as many elements as the multiplicity of the slope `σ` of the
-Newton polygon of `f`. -/
+/-- *Zeros of an entire series on a sphere, with multiplicity.* Over an algebraically closed field,
+for every real {lean}`σ` the zeros of a nonzero entire series {lean}`f` of norm $`b^{\sigma}`,
+counted with multiplicity, form a multiset with as many elements as the multiplicity of the slope
+{lean}`σ` of the Newton polygon of {lean}`f`. -/
 theorem IsEntire.exists_card_eq_newtonSlopeMultiplicity_isGoodZero (hf : f.IsEntire)
     (hf0 : f ≠ 0) (σ : ℝ) :
     ∃ Z : Multiset K, Multiset.card Z = f.newtonSlopeMultiplicity v σ ∧
@@ -231,10 +241,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 include hb hv
 
-/-- **Slope multiplicities count zeros on a sphere.** If the Newton polygon of `f` has a finite
-face of slope `σ`, then in any algebraically closed complete normed field extension `L` the
-multiplicity of the slope `σ` is the number of zeros of `f` with `‖x‖ = b ^ σ`, counted with
-multiplicity. The face itself makes `f` restricted at `b ^ σ`. -/
+/-- *Slope multiplicities count zeros on a sphere.* If the Newton polygon of {lean}`f` has a finite
+face of slope {lean}`σ`, then in any algebraically closed complete normed field extension {lean}`L`
+the multiplicity of the slope {lean}`σ` is the number of zeros of {lean}`f` with
+$`\|x\| = b^{\sigma}`, counted with multiplicity. The face itself makes {lean}`f` restricted at
+$`b^{\sigma}`. -/
 theorem newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     f.newtonSlopeMultiplicity v σ = ((f.zeroMultiset (b ^ σ) L).filter (‖·‖ = b ^ σ)).card := by
@@ -245,10 +256,10 @@ theorem newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq {σ : ℝ} {
       (Real.rpow_pos_of_pos (zero_lt_one.trans hb) σ)
       (isRestricted_of_isFiniteFace_newtonPolygon f v hb hv hface)]
 
-/-- **Slope multiplicities of entire series count zeros.** For a nonzero entire series `f` and any
-algebraically closed complete normed field extension `L`, the multiplicity of every slope `σ` of
-the Newton polygon of `f` is the number of zeros of `f` in `L` with `‖x‖ = b ^ σ`, counted with
-multiplicity. -/
+/-- *Slope multiplicities of entire series count zeros.* For a nonzero entire series {lean}`f` and
+any algebraically closed complete normed field extension {lean}`L`, the multiplicity of every slope
+{lean}`σ` of the Newton polygon of {lean}`f` is the number of zeros of {lean}`f` in {lean}`L` with
+$`\|x\| = b^{\sigma}`, counted with multiplicity. -/
 theorem IsEntire.newtonSlopeMultiplicity_eq_card_filter_zeroMultiset_norm_eq (hf : f.IsEntire)
     (hf0 : f ≠ 0) (σ : ℝ) :
     f.newtonSlopeMultiplicity v σ = ((f.zeroMultiset (b ^ σ) L).filter (‖·‖ = b ^ σ)).card := by
@@ -314,11 +325,12 @@ private theorem newtonSlopeMultiplicity_tprod_of_ne_zero {ι : Type*} {α : ι �
   rw [hset, Set.ncard_coe_finset, Finset.card_def, Finset.filter_val]
   rfl
 
-/-- **Newton-polygon slope multiplicities of the canonical Weierstrass product.** Let `K` be a
-complete ultrametric normed field whose norm comes from a real additive valuation `v` with base
-`b > 1`, and let `α : ι → K` satisfy `‖α i‖ → ∞` cofinitely. For every real slope `σ`, the
-multiplicity of `σ` in the Newton polygon of `∏' i, (1 - αᵢ⁻¹ X)` is the number of indices `i` with
-`‖α i‖ = b ^ σ`, without assuming `K` is algebraically closed or that `α` avoids `0`. -/
+/-- *Newton-polygon slope multiplicities of the canonical Weierstrass product.* Let {lean}`K` be a
+complete ultrametric normed field whose norm comes from a real additive valuation {lean}`v` with
+base $`b > 1`, and let $`\alpha : \iota \to K` satisfy $`\|\alpha i\| \to \infty` cofinitely. For
+every real slope {lean}`σ`, the multiplicity of {lean}`σ` in the Newton polygon of
+$`\prod_i (1 - \alpha_i^{-1} X)` is the number of indices $`i` with $`\|\alpha i\| = b^{\sigma}`,
+without assuming {lean}`K` is algebraically closed or that {lean}`α` avoids $`0`. -/
 theorem newtonSlopeMultiplicity_tprod_polynomialHom_one_sub_C_inv_mul_X {ι : Type*} {α : ι → K}
     (hα : Filter.Tendsto (fun i ↦ ‖α i‖) Filter.cofinite Filter.atTop) (σ : ℝ) :
     (((∏' i, _root_.PowerSeries.IsEntire.polynomialHom

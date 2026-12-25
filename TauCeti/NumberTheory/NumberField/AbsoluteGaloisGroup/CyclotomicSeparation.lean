@@ -17,27 +17,38 @@ import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Cyclotomic
 import TauCeti.NumberTheory.Padics.PadicInt.Multiplicity
 import TauCeti.Topology.Algebra.Group.Generation.PadicCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating powers of the cyclotomic character by a generator
 
-Let `F` be a number field and `ℓ` a prime. At an odd `ℓ` (and at `ℓ = 2` under a condition on
-the image of `χ_2`), the powers of the `ℓ`-adic cyclotomic character `χ_ℓ` can be separated up to
-a bounded power of `ℓ` by one topological generator `γ` of `G_F` modulo `ker χ_ℓ`: given a prime
-not above `ℓ` whose norm `q` satisfies `q ^ a - 1 ∣ N` for the exponents `a` in question,
-`ℓ ^ v_ℓ(N)` is a common multiple of the `χ_ℓ(γ) ^ a - 1`
-(`exists_isGeneratorModKer_localCyclotomicCharacter_pow_sub_one_dvd`). When the degree of `F` is
-small compared with `ℓ`, the `χ_ℓ(γ) ^ a - 1` are units.
+Let $`F` be a number field and $`\mathcal{l}` a prime. At an odd $`\mathcal{l}` (and at
+$`\mathcal{l} = 2` under a condition on the image of $`\chi_2`), the powers of the
+$`\mathcal{l}`-adic cyclotomic character $`\chi_{\mathcal{l}}` can be separated up to a bounded
+power of $`\mathcal{l}` by one topological generator $`\gamma` of $`G_F` modulo
+$`\ker \chi_{\mathcal{l}}`: given a prime not above $`\mathcal{l}` whose norm $`q` satisfies
+$`q^a - 1 \mid N` for the exponents $`a` in question, $`\mathcal{l}^v_{\mathcal{l}}(N)` is a common
+multiple of the $`\chi_{\mathcal{l}}(\gamma)^a - 1`
+({forward (full := TauCeti.exists_isGeneratorModKer_localCyclotomicCharacter_pow_sub_one_dvd)}`exists_isGeneratorModKer_localCyclotomicCharacter_pow_sub_one_dvd`).
+When the degree of $`F` is small compared with $`\mathcal{l}`, the
+$`\chi_{\mathcal{l}}(\gamma)^a - 1` are units.
 
 ## Provenance
 
-The statement is ported from `New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd` and
-`New.Selmer.exists_cyclotomicChar_pow_sub_one_dvd_pow_padicValNat` in
-`src/New/Congruences/FirstOrder/DenominatorBound.lean` of the community Riemann hypothesis
-repository https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). There the field is the CM field of the
-theta-lift data, `N` is the product of the orders of `GL_{rt}` over the residue fields at the chosen
-places, and the degree condition is `ℓ > r ^ 16`.
+The statement is ported from the source's divisibility lemma for powers of the cyclotomic character
+minus one (New.Selmer.exists\_cyclotomicChar\_pow\_sub\_one\_dvd) and its variant with the $`p`-adic
+valuation exponent (New.Selmer.exists\_cyclotomicChar\_pow\_sub\_one\_dvd\_pow\_padicValNat) in
+[src/New/Congruences/FirstOrder/DenominatorBound.lean][DenominatorBound] of the community Riemann
+hypothesis repository https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the field is the CM field of the theta-lift data, $`N`
+is the product of the orders of $`\operatorname{GL}_{rt}` over the residue fields at the chosen
+places, and the degree condition is $`\mathcal{l} > r^{16}`.
+
+[DenominatorBound]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Congruences/FirstOrder/DenominatorBound.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -45,12 +56,15 @@ public section
 namespace TauCeti
 
 open NumberField GaloisRep in
-/-- **A generator of `G_F` modulo `ker χ_ℓ` separating the powers of `χ_ℓ` up to a power of `ℓ`.**
-Let `F` be a number field, `ℓ` a prime, `Q` a nonzero prime of the algebraic integers of `F^alg`
-with `ℓ ∉ Q`, and `N ≠ 0` with `q ^ a - 1 ∣ N` for `0 < a < t`, where `q` is the norm of
-`Q ∩ 𝓞 F`. For `ℓ = 2`, let the image of `χ_2` avoid `-1` or meet `1 + 4ℤ_2` trivially. Then
-there are `h ≤ v_ℓ(N)`, with `h = 0` if `(t - 1) [F : ℚ] < ℓ - 1`, and a topological generator `γ`
-of `G_F` modulo `ker χ_ℓ` such that `χ_ℓ(γ) ^ a - 1 ∣ ℓ ^ h` in `ℤ_ℓ` for `0 < a < t`. -/
+/-- *A generator of $`G_F` modulo $`\ker \chi_{\mathcal{l}}` separating the powers of
+$`\chi_{\mathcal{l}}` up to a power of {lean}`ℓ`.* Let {lean}`F` be a number field, {lean}`ℓ` a
+prime, {lean}`Q` a nonzero prime of the algebraic integers of $`F^{\mathrm{alg}}` with
+$`\mathcal{l} \notin Q`, and $`N \ne 0` with $`q^a - 1 \mid N` for $`0 < a < t`, where $`q` is the
+norm of $`Q \cap \mathcal{O} F`. For $`\mathcal{l} = 2`, let the image of $`\chi_2` avoid $`-1` or
+meet $`1 + 4\mathbb{Z}_2` trivially. Then there are $`h \le v_{\mathcal{l}}(N)`, with $`h = 0` if
+$`(t - 1) [F : \mathbb{Q}] < \mathcal{l} - 1`, and a topological generator $`\gamma` of $`G_F`
+modulo $`\ker \chi_{\mathcal{l}}` such that $`\chi_{\mathcal{l}}(\gamma)^a - 1 \mid \mathcal{l}^h`
+in $`\mathbb{Z}_{\mathcal{l}}` for $`0 < a < t`. -/
 theorem exists_isGeneratorModKer_localCyclotomicCharacter_pow_sub_one_dvd (F : Type*) [Field F]
     [NumberField F] {ℓ N t : ℕ} [Fact ℓ.Prime]
     (hℓ₂ : ℓ = 2 → (-1 : ℤ_[ℓ]ˣ) ∉ (localCyclotomicCharacter ℓ F).range ∨

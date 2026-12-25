@@ -11,22 +11,27 @@ public import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.NumberTheory.NumberField.IntegralSqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-splitting law for a multiquadratic field
 
-For a multiquadratic number field `K = ℚ(√d₁, …, √dₙ)` and an odd prime `p` dividing none of the
-radicands, `p` splits completely in `K` if and only if every `dᵢ` is a quadratic residue mod `p`.
+For a multiquadratic number field $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` and an odd prime
+$`p` dividing none of the radicands, $`p` splits completely in $`K` if and only if every $`d_i` is a
+quadratic residue mod $`p`.
 
-This is the general (compositum) case; the base case `n = 1` is `ncard_primesOver_quadratic_iff`.
+This is the general (compositum) case; the base case $`n = 1` is
+{name (scope := "TauCeti.NumberTheory.NumberField.Quadratic.Splitting")}`NumberField.ncard_primesOver_quadratic_iff`.
 
 ## Main results
 
-* `NumberField.map_eq_self_of_legendreSym_eq_one`: the decomposition group of a prime above `p`
-  fixes the square root of every quadratic residue mod `p`.
-* `NumberField.ncard_primesOver_multiquadratic_iff`: the multiquadratic prime-splitting
-  law — `p` splits completely in `K = ℚ(√d₁, …, √dₙ)` iff every `dᵢ` is a quadratic residue
-  mod `p`.
+* {forward}`NumberField.map_eq_self_of_legendreSym_eq_one`: the decomposition group of a prime above
+  $`p` fixes the square root of every quadratic residue mod $`p`.
+* {forward}`NumberField.ncard_primesOver_multiquadratic_iff`: the multiquadratic prime-splitting law
+  — $`p` splits completely in $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` iff every $`d_i` is
+  a quadratic residue mod $`p`.
 -/
 
 open Polynomial NumberField Ideal Module MulAction
@@ -38,8 +43,9 @@ public section
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Forward direction (pointwise): if `p` splits completely (`#{primes over p} = [K : ℚ]`) and
-`p ∤ d i`, then `d i` is a quadratic residue mod `p`. -/
+/-- Forward direction (pointwise): if {lean}`p` splits completely
+($`\#\{\text{primes over } p\} = [K : \mathbb{Q}]`) and $`p \nmid d i`, then {lean}`d i` is a
+quadratic residue mod {lean}`p`. -/
 private theorem legendreSym_eq_one_of_ncard_primesOver_eq_finrank {ι : Type*} (d : ι → ℤ)
     (r : ι → K) (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     {p : ℕ} [Fact p.Prime] {i : ι} (hcop_i : ¬ (p : ℤ) ∣ d i)
@@ -71,8 +77,9 @@ private theorem legendreSym_eq_one_of_ncard_primesOver_eq_finrank {ι : Type*} (
   push_cast at hpd
   exact ⟨(a : ZMod p), by linear_combination -hpd⟩
 
-/-- A nonzero quadratic residue `d` mod a prime `p` (`legendreSym p d = 1`, `p ∤ d`) has an integer
-square root modulo `p`: some `a` with `p ∣ a² - d` and `p ∤ a`. -/
+/-- A nonzero quadratic residue {lean}`d` mod a prime {lean}`p` ({lean}`legendreSym p d = 1`,
+$`p \nmid d`) has an integer square root modulo {lean}`p`: some $`a` with $`p \mid a^2 - d` and
+$`p \nmid a`. -/
 private theorem exists_dvd_sq_sub_and_not_dvd_of_legendreSym_eq_one (p : ℕ) [Fact p.Prime]
     {d : ℤ} (hqr : legendreSym p d = 1) :
     ∃ a : ℤ, (p : ℤ) ∣ a ^ 2 - d ∧ ¬ (p : ℤ) ∣ a := by
@@ -91,8 +98,8 @@ private theorem exists_dvd_sq_sub_and_not_dvd_of_legendreSym_eq_one (p : ℕ) [F
   rw [← hsub]
   exact dvd_sub (dvd_pow hd (by norm_num)) hpa
 
-/-- If a prime ideal `Q` of a ring contains a product `(R - A)(R + A)`, and an additive map
-preserving `Q` sends `R` to `-R` and fixes `A`, then `2A ∈ Q`. -/
+/-- If a prime ideal {lean}`Q` of a ring contains a product $`(R - A)(R + A)`, and an additive map
+preserving {lean}`Q` sends {lean}`R` to $`-R` and fixes {lean}`A`, then $`2A \in Q`. -/
 private theorem two_mul_mem_of_mul_mem_of_map_eq_neg {S : Type*} [Ring S] {Q : Ideal S}
     [Q.IsPrime] (f : S →+ S) (hfQ : ∀ x ∈ Q, f x ∈ Q) {R A : S}
     (hfacQ : (R - A) * (R + A) ∈ Q) (hR : f R = -R) (hA : f A = A) : (2 : S) * A ∈ Q := by
@@ -110,8 +117,9 @@ private theorem two_mul_mem_of_mul_mem_of_map_eq_neg {S : Type*} [Ring S] {Q : I
     rw [hsum] at hs
     exact hs
 
-/-- If `d` is a quadratic residue mod the odd prime `p` (with `p ∤ d`), no element `σ` of the
-decomposition group of a prime `Q` above `p` sends the generator `r` to its negation. -/
+/-- If {lean}`d` is a quadratic residue mod the odd prime {lean}`p` (with $`p \nmid d`), no element
+{lean}`σ` of the decomposition group of a prime {lean}`Q` above {lean}`p` sends the generator
+{lean}`r` to its negation. -/
 private theorem map_ne_neg_of_legendreSym_eq_one (d : ℤ) (r : K) (hr : r ^ 2 = algebraMap ℤ K d)
     {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) (hqr : legendreSym p d = 1)
     (Q : Ideal (𝓞 K)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
@@ -152,10 +160,10 @@ private theorem map_ne_neg_of_legendreSym_eq_one (d : ℤ) (r : K) (hr : r ^ 2 =
   · exact hodd ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp (by exact_mod_cast h2))
   · exact hpa' ha
 
-/-- **The decomposition group fixes the square root of a residue.** If `d` is a quadratic residue
-mod the odd prime `p` (with `p ∤ d`), then every `σ` in the decomposition group of a prime `Q`
-above `p` fixes the square root `r` of `d`. Equivalently, an automorphism moving `r` moves every
-prime above `p`. -/
+/-- *The decomposition group fixes the square root of a residue.* If {lean}`d` is a quadratic
+residue mod the odd prime {lean}`p` (with $`p \nmid d`), then every {lean}`σ` in the decomposition
+group of a prime {lean}`Q` above {lean}`p` fixes the square root {lean}`r` of {lean}`d`.
+Equivalently, an automorphism moving {lean}`r` moves every prime above {lean}`p`. -/
 theorem map_eq_self_of_legendreSym_eq_one (d : ℤ) (r : K) (hr : r ^ 2 = algebraMap ℤ K d)
     {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) (hqr : legendreSym p d = 1)
     (Q : Ideal (𝓞 K)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
@@ -168,8 +176,9 @@ theorem map_eq_self_of_legendreSym_eq_one (d : ℤ) (r : K) (hr : r ^ 2 = algebr
   · exact h
   · exact absurd h (map_ne_neg_of_legendreSym_eq_one d r hr hodd hqr Q hσ)
 
-/-- Backward wrapper: for `K` generated over `ℚ` by the `r i` (`ℚ(rᵢ) = K`), if `p` is odd and
-every `d i` is a quadratic residue mod `p`, then the decomposition group of `Q` is trivial. -/
+/-- Backward wrapper: for {lean}`K` generated over $`\mathbb{Q}` by the $`r_i`
+($`\mathbb{Q}(r_i) = K`), if {lean}`p` is odd and every $`d_i` is a quadratic residue mod {lean}`p`,
+then the decomposition group of {lean}`Q` is trivial. -/
 private theorem stabilizer_eq_bot_of_forall_legendreSym_eq_one {ι : Type*} (d : ι → ℤ) (r : ι → K)
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i)) (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
     {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) (hqr : ∀ i, legendreSym p (d i) = 1)
@@ -193,9 +202,10 @@ private theorem stabilizer_eq_bot_of_forall_legendreSym_eq_one {ι : Type*} (d :
   | inv a _ ha => rw [map_inv₀, ha]
   | mul a b _ _ ha hb => rw [map_mul, ha, hb]
 
-/-- **The multiquadratic splitting law.** For `K = ℚ(√d₁, …, √dₙ)` generated over `ℚ` by square
-roots `r i` of integers `d i`, and an odd prime `p` dividing none of the `d i`, `p` splits
-completely in `K` iff every `d i` is a quadratic residue mod `p`. -/
+/-- *The multiquadratic splitting law.* For $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)`
+generated over $`\mathbb{Q}` by square roots $`r_i` of integers $`d_i`, and an odd prime {lean}`p`
+dividing none of the $`d_i`, {lean}`p` splits completely in {lean}`K` iff every $`d_i` is a
+quadratic residue mod {lean}`p`. -/
 theorem ncard_primesOver_multiquadratic_iff {ι : Type*} (d : ι → ℤ) (r : ι → K)
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i)) (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
     {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) (hcop : ∀ i, ¬ (p : ℤ) ∣ d i) :

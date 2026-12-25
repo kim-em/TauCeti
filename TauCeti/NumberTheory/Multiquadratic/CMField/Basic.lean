@@ -8,48 +8,59 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Radicands
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Finset.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiquadratic CM fields
 
-A multiquadratic *CM* field is one of the form `ℚ(i, √p₁, …, √pₙ)`: a totally imaginary
-multiquadratic field obtained by adjoining `√(-1)` together with the square roots of distinct
-primes. The field `ℚ(i, √q₀, …, √q_{g-1})` of the Erdős unit-distance formalization is such a
-field, of degree `2^{g+1}`; this file supplies exactly that degree.
+A multiquadratic _CM_ field is one of the form $`\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n)`: a
+totally imaginary multiquadratic field obtained by adjoining $`\sqrt{-1}` together with the square
+roots of distinct primes. The field $`\mathbb{Q}(i, \sqrt{q}_0, \ldots, \sqrt{q}_{g-1})` of the
+Erdős unit-distance formalization is such a field, of degree $`2^{g+1}`; this file supplies exactly
+that degree.
 
-The single new ingredient over the prime-radicand theory is the radicand `-1`. Square-class
-independence is preserved when one **negative** radicand is adjoined to a square-class
-independent family of **positive** radicands: a nonempty subset product either avoids the
-negative radicand (and is a positive non-square by hypothesis) or includes it exactly once
-(and is then negative, hence not a square in an ordered field). This is recorded field-generically
-in `not_isSquare_prod_optionNeg`, and the CM degree is the corollary for `K = ℚ` indexed by
-`Option ι`.
+The single new ingredient over the prime-radicand theory is the radicand $`-1`. Square-class
+independence is preserved when one *negative* radicand is adjoined to a square-class independent
+family of *positive* radicands: a nonempty subset product either avoids the negative radicand (and
+is a positive non-square by hypothesis) or includes it exactly once (and is then negative, hence not
+a square in an ordered field). This is recorded field-generically in
+{forward (full := TauCeti.Multiquadratic.not_isSquare_prod_optionNeg)}`not_isSquare_prod_optionNeg`,
+and the CM degree is the corollary for $`K = \mathbb{Q}` indexed by {forward_lean}`Option ι`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.not_isSquare_prod_optionNeg`: adjoining a negative radicand to a
+* {forward}`TauCeti.Multiquadratic.not_isSquare_prod_optionNeg`: adjoining a negative radicand to a
   positive square-class independent family preserves square-class independence — stated over an
-  arbitrary ordered field for the `Option`-indexed family.
-* `TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_primes`: `[ℚ(i, √p₁, …, √pₙ) : ℚ] = 2^{|ι|+1}`
-  for a finite family of distinct primes — the multiquadratic CM degree.
-* `TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_prime`: `[ℚ(i, √p) : ℚ] = 4` for a prime `p` —
-  the one-prime case of the multiquadratic CM degree.
-* `TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_two`: `[ℚ(i, √2) : ℚ] = 4`, the smallest
-  nontrivial multiquadratic CM degree.
-* `TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_five`: `[ℚ(i, √5) : ℚ] = 4`, the
-  degree of the genus field of `ℚ(√-5)`.
+  arbitrary ordered field for the {name}`Option`-indexed family.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_primes`:
+  $`[\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n) : \mathbb{Q}] = 2^{|\iota|+1}` for a finite
+  family of distinct primes — the multiquadratic CM degree.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_prime`:
+  $`[\mathbb{Q}(i, \sqrt{p}) : \mathbb{Q}] = 4` for a prime $`p` — the one-prime case of the
+  multiquadratic CM degree.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_two`:
+  $`[\mathbb{Q}(i, \sqrt{2}) : \mathbb{Q}] = 4`, the smallest nontrivial multiquadratic CM degree.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_five`:
+  $`[\mathbb{Q}(i, \sqrt{5}) : \mathbb{Q}] = 4`, the degree of the genus field of
+  $`\mathbb{Q}(\sqrt{-}5)`.
 
 ## Provenance
 
-The CM degree `finrank_adjoin_I_sqrt_primes` parallels `Kf_finrank` (for the field `Kf`) in
-`ErdosUnitDistance/MultiquadraticField.lean` in
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
+The CM degree
+{forward (full := TauCeti.Multiquadratic.finrank_adjoin_I_sqrt_primes)}`finrank_adjoin_I_sqrt_primes`
+parallels the source's degree lemma for its concrete CM field in
+[ErdosUnitDistance/MultiquadraticField.lean](https://github.com/kim-em/erdos-unit-distance/blob/main/ErdosUnitDistance/MultiquadraticField.lean)
+in [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
 L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, which computes
-`[ℚ(i, √q₀, …, √q_{g-1}) : ℚ] = 2^{g+1}` for one concrete CM field. The negative-radicand argument
-here is original and independent of that source: rather than adjoining `i` as a separate quadratic
-step over the real subfield (the route taken there), it treats `i = √(-1)` as one more radicand and
-proves the square-class combinator `not_isSquare_prod_optionNeg` over an arbitrary ordered field,
-then feeds the already-migrated `finrank_adjoin_range`.
+$`[\mathbb{Q}(i, \sqrt{q}_0, \ldots, \sqrt{q}_{g-1}) : \mathbb{Q}] = 2^{g+1}` for one concrete CM
+field. The negative-radicand argument here is original and independent of that source: rather than
+adjoining $`i` as a separate quadratic step over the real subfield (the route taken there), it
+treats $`i = \sqrt{-1}` as one more radicand and proves the square-class combinator
+{forward (full := TauCeti.Multiquadratic.not_isSquare_prod_optionNeg)}`not_isSquare_prod_optionNeg`
+over an arbitrary ordered field, then feeds the already-migrated
+{name (full := TauCeti.Multiquadratic.finrank_adjoin_range)}`finrank_adjoin_range`.
 -/
 
 public section
@@ -58,12 +69,13 @@ open scoped Function
 
 namespace TauCeti.Multiquadratic
 
-/-- **Adjoining a negative radicand preserves square-class independence.** Let `d : ι → K` be a
-family of positive radicands in an ordered field, no nonempty subset product of which is a
-square, and let `c < 0`. Index by `Option ι`, sending `none` to `c` and `some i` to `d i`. Then
-no nonempty subset product of this extended family is a square: a subset that avoids `none` is a
-nonempty positive non-square by hypothesis, and a subset that contains `none` has a negative
-product (the negative `c` times a positive product), so it is not a square either. -/
+/-- *Adjoining a negative radicand preserves square-class independence.* Let $`d : \iota \to K` be a
+family of positive radicands in an ordered field, no nonempty subset product of which is a square,
+and let $`c < 0`. Index by {lean}`Option ι`, sending {name}`none` to {lean}`c` and
+{forward_lean}`some i` to $`d(i)`. Then no nonempty subset product of this extended family is a
+square: a subset that avoids {name}`none` is a nonempty positive non-square by hypothesis, and a
+subset that contains {name}`none` has a negative product (the negative {lean}`c` times a positive
+product), so it is not a square either. -/
 theorem not_isSquare_prod_optionNeg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {ι : Type*} {d : ι → K} (hpos : ∀ i, 0 < d i)
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -100,12 +112,12 @@ section CMFamily
 
 variable {ι : Type*} (p : ι → ℕ)
 
-/-- The `Option ι`-indexed radicand family of a multiquadratic CM field: `none ↦ -1` (for `i`)
-and `some i ↦ p i` (for `√(p i)`). -/
+/-- The {lean}`Option ι`-indexed radicand family of a multiquadratic CM field: {name}`none` ↦ $`-1`
+(for $`i`) and {name}`some` $`i` ↦ $`p(i)` (for $`\sqrt{p i}`). -/
 @[expose] def cmRadicand : Option ι → ℚ := fun x => x.elim (-1) (fun i => (p i : ℚ))
 
-/-- The `Option ι`-indexed generator family of a multiquadratic CM field: `none ↦ i` and
-`some i ↦ √(p i)` (as a complex number). -/
+/-- The {lean}`Option ι`-indexed generator family of a multiquadratic CM field: {name}`none` ↦ $`i`
+and {name}`some` $`i` ↦ $`\sqrt{p(i)}` (as a complex number). -/
 @[expose] noncomputable def cmRoot : Option ι → ℂ :=
   fun x => x.elim Complex.I (fun i => ((Real.sqrt (p i) : ℝ) : ℂ))
 
@@ -117,8 +129,8 @@ and `some i ↦ p i` (for `√(p i)`). -/
 
 @[simp] theorem cmRoot_some (i : ι) : cmRoot p (some i) = ((Real.sqrt (p i) : ℝ) : ℂ) := rfl
 
-/-- The generator family squares to the radicand family: `i² = -1` and `√(p i)² = p i`. This is
-the `hroot` hypothesis the field-generic multiquadratic results consume. -/
+/-- The generator family squares to the radicand family: $`i^2 = -1` and $`\sqrt{p i}^2 = p i`. This
+is the root-squaring hypothesis the field-generic multiquadratic results consume. -/
 theorem cmRoot_sq (x : Option ι) : cmRoot p x ^ 2 = algebraMap ℚ ℂ (cmRadicand p x) := by
   cases x with
   | none => simp [cmRoot, cmRadicand, Complex.I_sq]
@@ -127,9 +139,10 @@ theorem cmRoot_sq (x : Option ι) : cmRoot p x ^ 2 = algebraMap ℚ ℂ (cmRadic
       rw [← Complex.ofReal_pow, Real.sq_sqrt (Nat.cast_nonneg _), Complex.ofReal_natCast,
         map_natCast]
 
-/-- The range of the CM generator family is the inserted generator set: `i` together with the
-real square roots `√(p i)`. This identifies `adjoin ℚ (Set.range (cmRoot p))` with the named
-field `ℚ(i, √p₁, …, √pₙ)`. -/
+/-- The range of the CM generator family is the inserted generator set: $`i` together with the real
+square roots $`\sqrt{p i}`. This identifies
+{lean}`IntermediateField.adjoin ℚ (Set.range (cmRoot p))` with the named field
+$`\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n)`. -/
 theorem range_cmRoot :
     Set.range (cmRoot p)
       = insert Complex.I (Set.range fun i => ((Real.sqrt (p i) : ℝ) : ℂ)) := by
@@ -144,8 +157,8 @@ theorem range_cmRoot :
     · exact ⟨none, rfl⟩
     · exact ⟨some i, rfl⟩
 
-/-- The CM radicand family is square-class independent: for distinct primes `p`, no nonempty
-subset product of `-1, p₁, …, pₙ` is a square in `ℚ`. -/
+/-- The CM radicand family is square-class independent: for distinct primes {lean}`p`, no nonempty
+subset product of $`-1, p_1, \ldots, p_n` is a square in $`\mathbb{Q}`. -/
 theorem not_isSquare_prod_cmRadicand (hp : ∀ i, (p i).Prime) (hinj : Function.Injective p)
     (S : Finset (Option ι)) (hS : S.Nonempty) : ¬ IsSquare (∏ x ∈ S, cmRadicand p x) := by
   have h := not_isSquare_prod_optionNeg (K := ℚ) (d := fun i => (p i : ℚ))
@@ -155,9 +168,10 @@ theorem not_isSquare_prod_cmRadicand (hp : ∀ i, (p i).Prime) (hinj : Function.
 
 end CMFamily
 
-/-- **Degree of a multiquadratic CM field.** For a finite family of distinct primes `p : ι → ℕ`,
-the field `ℚ(i, √p₁, …, √pₙ)` generated over `ℚ` by `i` and the real square roots of the `p i`
-has degree `2^{|ι|+1}`. This recovers the Erdős CM field `ℚ(i, √q₀, …, √q_{g-1})` as a
+/-- *Degree of a multiquadratic CM field.* For a finite family of distinct primes
+$`p : \iota \to \mathbb{N}`, the field $`\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n)` generated
+over $`\mathbb{Q}` by $`i` and the real square roots of the $`p(i)` has degree $`2^{|\iota|+1}`.
+This recovers the Erdős CM field $`\mathbb{Q}(i, \sqrt{q}_0, \ldots, \sqrt{q}_{g-1})` as a
 multiquadratic field. -/
 theorem finrank_adjoin_I_sqrt_primes {ι : Type*} [Finite ι] (p : ι → ℕ)
     (hp : ∀ i, (p i).Prime) (hinj : Function.Injective p) :
@@ -173,8 +187,9 @@ theorem finrank_adjoin_I_sqrt_primes {ι : Type*} [Finite ι] (p : ι → ℕ)
   rw [range_cmRoot p, hcard] at hkey
   exact hkey
 
-/-- **CM degree of a single-prime multiquadratic CM field.** For a prime `p`,
-`[ℚ(i, √p) : ℚ] = 4`, the one-prime case of `finrank_adjoin_I_sqrt_primes`. -/
+/-- *CM degree of a single-prime multiquadratic CM field.* For a prime {lean}`p`,
+$`[\mathbb{Q}(i, \sqrt{p}) : \mathbb{Q}] = 4`, the one-prime case of
+{name}`finrank_adjoin_I_sqrt_primes`. -/
 theorem finrank_adjoin_I_sqrt_prime (p : ℕ) (hp : p.Prime) :
     Module.finrank ℚ
       (IntermediateField.adjoin ℚ
@@ -184,17 +199,18 @@ theorem finrank_adjoin_I_sqrt_prime (p : ℕ) (hp : p.Prime) :
   rw [Set.range_const] at h
   exact h.trans (by simp)
 
-/-- **Worked example: `[ℚ(i, √2) : ℚ] = 4`.** The smallest nontrivial multiquadratic CM degree,
-obtained from `finrank_adjoin_I_sqrt_prime` with the single prime `2`. -/
+/-- *Worked example: $`[\mathbb{Q}(i, \sqrt{2}) : \mathbb{Q}] = 4`.* The smallest nontrivial
+multiquadratic CM degree, obtained from {name}`finrank_adjoin_I_sqrt_prime` with the single prime
+$`2`. -/
 theorem finrank_adjoin_I_sqrt_two :
     Module.finrank ℚ
       (IntermediateField.adjoin ℚ
         ({Complex.I, ((Real.sqrt 2 : ℝ) : ℂ)} : Set ℂ)) = 4 := by
   simpa using finrank_adjoin_I_sqrt_prime 2 Nat.prime_two
 
-/-- **Worked example: `[ℚ(i, √5) : ℚ] = 4`.** This is the degree of the
-multiquadratic field generated by the prime-discriminant radicands `-1` and `5`, the
-genus-field generator list for `ℚ(√-5)`. -/
+/-- *Worked example: $`[\mathbb{Q}(i, \sqrt{5}) : \mathbb{Q}] = 4`.* This is the degree of the
+multiquadratic field generated by the prime-discriminant radicands $`-1` and $`5`, the
+genus-field generator list for $`\mathbb{Q}(\sqrt{-}5)`. -/
 theorem finrank_adjoin_I_sqrt_five :
     Module.finrank ℚ
       (IntermediateField.adjoin ℚ

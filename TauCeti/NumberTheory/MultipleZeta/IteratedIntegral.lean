@@ -7,52 +7,57 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Iterated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated integrals for multiple zeta values
 
-Multiple zeta values are iterated integrals of the two one-forms `dt / t` and `dt / (1 - t)` on
-`(0, 1)`. Words in these forms are lists of booleans, the letter `false` standing for `0`, with
-kernel `κ₀(t) = 1 / t`, and `true` for `1`, with kernel `κ₁(t) = 1 / (1 - t)`. For
-`0 < a, b < 1` the compact-interval iterated integral of a word `c₁ ⋯ c_n` is
-```text
+Multiple zeta values are iterated integrals of the two one-forms $`dt / t` and $`dt / (1 - t)` on
+$`(0, 1)`. Words in these forms are lists of booleans, the letter {name}`false` standing for $`0`,
+with kernel $`\kappa_0(t) = 1 / t`, and {name}`true` for $`1`, with kernel
+$`\kappa_1(t) = 1 / (1 - t)`. For $`0 < a, b < 1` the compact-interval iterated integral of a word
+$`c_1 \cdots c_n` is
+```
 I_{a,b}(c₁ ⋯ c_n) = ∫_a^b κ_{c₁}(t₁) I_{a,t₁}(c₂ ⋯ c_n) dt₁
                   = ∫_{b > t₁ > ⋯ > t_n > a} κ_{c₁}(t₁) ⋯ κ_{c_n}(t_n) dt,
 ```
-the head letter carrying the largest integration variable (`TauCeti.iteratedIntegral`). An
-index `k = (k₁, …, k_r)` corresponds to the word `0^(k₁-1) 1 ⋯ 0^(k_r-1) 1`, and for admissible
-`k` the limit of `I_{a,b}` of that word as `a → 0⁺` and `b → 1⁻` is the multiple zeta value
-`ζ(k)` in the descending convention; that limit is not proved in this file, which works on
-compact subintervals of `(0, 1)`. Brown writes the integration variables in increasing order, so
-his word is the reverse of ours.
+the head letter carrying the largest integration variable ({name}`TauCeti.iteratedIntegral`). An
+index $`k = (k_1, \ldots, k_r)` corresponds to the word $`0^{k_1-1} 1 \cdots 0^{k_r-1} 1`, and for
+admissible $`k` the limit of $`I_{a,b}` of that word as $`a \to 0^+` and $`b \to 1^-` is the
+multiple zeta value $`\zeta(k)` in the descending convention; that limit is not proved in this file,
+which works on compact subintervals of $`(0, 1)`. Brown writes the integration variables in
+increasing order, so his word is the reverse of ours.
 
 This file records the kernels, the singleton integrals
-`I_{a,b}(0) = log (b / a)` and `I_{a,b}(1) = log ((1 - a) / (1 - b))`, the nonnegativity of the
-iterated integrals over `0 < a ≤ b < 1`, and the shuffle product formula
-`I_{a,b}(u) I_{a,b}(v) = ∑_{w ∈ u sh v} I_{a,b}(w)`. Combined with the endpoint limit, the
+$`I_{a,b}(0) = \log (b / a)` and $`I_{a,b}(1) = \log ((1 - a) / (1 - b))`, the nonnegativity of the
+iterated integrals over $`0 < a \le b < 1`, and the shuffle product formula
+$`I_{a,b}(u) I_{a,b}(v) = \sum_{w \in u sh v} I_{a,b}(w)`. Combined with the endpoint limit, the
 shuffle formula yields the shuffle relation between multiple zeta values, the second half of the
 double shuffle relations of Ihara, Kaneko and Zagier.
 
 ## Main definitions
 
-* `TauCeti.MultipleZeta.kernel`: the kernels `κ₀(t) = 1 / t` and `κ₁(t) = 1 / (1 - t)`.
+* {forward}`TauCeti.MultipleZeta.kernel`: the kernels $`\kappa_0(t) = 1 / t` and
+  $`\kappa_1(t) = 1 / (1 - t)`.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.iteratedIntegral_kernel_false`,
-  `TauCeti.MultipleZeta.iteratedIntegral_kernel_true`: the iterated integrals of the one-letter
-  words.
-* `TauCeti.MultipleZeta.iteratedIntegral_kernel_nonneg`: the iterated integrals are nonnegative for
-  `0 < a ≤ b < 1`.
-* `TauCeti.MultipleZeta.iteratedIntegral_kernel_mul`: the shuffle product formula.
+* {forward}`TauCeti.MultipleZeta.iteratedIntegral_kernel_false`,
+  {forward}`TauCeti.MultipleZeta.iteratedIntegral_kernel_true`: the iterated integrals of the
+  one-letter words.
+* {forward}`TauCeti.MultipleZeta.iteratedIntegral_kernel_nonneg`: the iterated integrals are
+  nonnegative for $`0 < a \le b < 1`.
+* {forward}`TauCeti.MultipleZeta.iteratedIntegral_kernel_mul`: the shuffle product formula.
 
 ## References
 
 * K. Ihara, M. Kaneko, D. Zagier, *Derivation and double shuffle relations for multiple zeta
   values*, Compositio Math. 142 (2006), §1.
-* P. Deligne, A. B. Goncharov, *Groupes fondamentaux motiviques de Tate mixte*, Ann. Sci. École
+* P. Deligne, A. B. Goncharov, _Groupes fondamentaux motiviques de Tate mixte_, Ann. Sci. École
   Norm. Sup. 38 (2005), §§3.11–3.13.
-* F. Brown, *Mixed Tate motives over ℤ*, Ann. of Math. 175 (2012), §2.
+* F. Brown, _Mixed Tate motives over ℤ_, Ann. of Math. 175 (2012), §2.
 -/
 
 public section
@@ -67,8 +72,8 @@ namespace MultipleZeta
 
 variable {a b t : ℝ}
 
-/-- The kernels of the two one-forms of multiple zeta values: `κ₀(t) = 1 / t` for the letter
-`false` and `κ₁(t) = 1 / (1 - t)` for the letter `true`. -/
+/-- The kernels of the two one-forms of multiple zeta values: $`\kappa_0(t) = 1 / t` for the letter
+{name}`false` and $`\kappa_1(t) = 1 / (1 - t)` for the letter {name}`true`. -/
 def kernel : Bool → ℝ → ℝ
   | false, t => t⁻¹
   | true, t => (1 - t)⁻¹
@@ -91,28 +96,28 @@ theorem kernel_pos (c : Bool) (ht : t ∈ Ioo 0 1) : 0 < kernel c t := by
   · simpa using ht.1
   · simpa using ht.2
 
-/-- The iterated integral of the one-letter word `0` is `∫_a^b dt / t = log (b / a)`. -/
+/-- The iterated integral of the one-letter word $`0` is $`\int_a^b dt / t = \log (b / a)`. -/
 theorem iteratedIntegral_kernel_false (ha : 0 < a) (hb : 0 < b) :
     iteratedIntegral kernel a b [false] = Real.log (b / a) := by
   simp [iteratedIntegral_singleton, integral_inv_of_pos ha hb]
 
-/-- The iterated integral of the one-letter word `1` is
-`∫_a^b dt / (1 - t) = log ((1 - a) / (1 - b))`. -/
+/-- The iterated integral of the one-letter word $`1` is
+$`\int_a^b dt / (1 - t) = \log ((1 - a) / (1 - b))`. -/
 theorem iteratedIntegral_kernel_true (ha : a < 1) (hb : b < 1) :
     iteratedIntegral kernel a b [true] = Real.log ((1 - a) / (1 - b)) := by
   simp only [iteratedIntegral_singleton, kernel_true]
   rw [intervalIntegral.integral_comp_sub_left (fun x ↦ x⁻¹) 1,
     integral_inv_of_pos (sub_pos.2 hb) (sub_pos.2 ha)]
 
-/-- The iterated integrals of multiple zeta values are nonnegative for `0 < a ≤ b < 1`. -/
+/-- The iterated integrals of multiple zeta values are nonnegative for $`0 < a \le b < 1`. -/
 theorem iteratedIntegral_kernel_nonneg (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) (w : List Bool) :
     0 ≤ iteratedIntegral kernel a b w :=
   iteratedIntegral_nonneg hab
     (fun c _ ht ↦ (kernel_pos c ⟨ha.trans_le ht.1, ht.2.trans_lt hb⟩).le) w
 
-/-- The *shuffle product formula* for the iterated integrals of multiple zeta values: for
-`a, b ∈ (0, 1)`, `I_{a,b}(u) I_{a,b}(v) = ∑_{w ∈ u sh v} I_{a,b}(w)`, the shuffles counted with
-multiplicity. For instance `I(01) ^ 2 = 4 I(0011) + 2 I(0101)`. -/
+/-- The _shuffle product formula_ for the iterated integrals of multiple zeta values: for
+$`a, b \in (0, 1)`, $`I_{a,b}(u) I_{a,b}(v) = \sum_{w \in u sh v} I_{a,b}(w)`, the shuffles counted
+with multiplicity. For instance $`I(01)^2 = 4 I(0011) + 2 I(0101)`. -/
 theorem iteratedIntegral_kernel_mul (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1) (u v : List Bool) :
     iteratedIntegral kernel a b u * iteratedIntegral kernel a b v =
       ((List.shuffles u v).map (iteratedIntegral kernel a b)).sum :=

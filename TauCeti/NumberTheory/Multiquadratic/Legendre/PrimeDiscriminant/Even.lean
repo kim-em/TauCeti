@@ -10,43 +10,51 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 -- `SquareClass` supplies `legendreSym_mul_sq`, used only inside a proof below, so it is not
 -- re-exported.
 import TauCeti.NumberTheory.LegendreSymbol.SquareClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre symbols of even prime discriminants
 
-The even prime discriminants are `-4`, `8`, and `-8`, with radicands `-1`, `2`, and `-2`; they
-are defined in `TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even`. Their Legendre
-symbols at an odd prime `q` are governed not by quadratic reciprocity but by its supplementary
-laws: they are the quadratic characters `χ₄`, `χ₈`, and `χ₈'` evaluated at `q`.
+The even prime discriminants are $`-4`, $`8`, and $`-8`, with radicands $`-1`, $`2`, and $`-2`; they
+are defined in {module}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even`. Their Legendre
+symbols at an odd prime $`q` are governed not by quadratic reciprocity but by its supplementary
+laws: they are the quadratic characters $`\chi_4`, $`\chi_8`, and $`\chi_8'` evaluated at $`q`.
 
-Concretely, for an odd prime `q`,
-* `(-1 / q) = χ₄ q`, the radicand of `-4`;
-* `(2 / q) = χ₈ q`, the radicand of `8`;
-* `(-2 / q) = χ₈' q`, the radicand of `-8`.
+Concretely, for an odd prime $`q`,
+* $`(-1 / q) = \chi_4 q`, the radicand of $`-4`;
+* $`(2 / q) = \chi_8 q`, the radicand of $`8`;
+* $`(-2 / q) = \chi_8' q`, the radicand of $`-8`.
 
-Since an even prime discriminant `D` is four times its radicand and `4` is a square, the
-Legendre symbol of `D` itself agrees with that of its radicand at every odd prime. Each symbol is
-therefore decided by a congruence on `q` modulo `4` or `8`: the classical criteria for `q` to
-split in `ℚ(i)`, `ℚ(√2)`, and `ℚ(√-2)`.
+Since an even prime discriminant $`D` is four times its radicand and $`4` is a square, the
+Legendre symbol of $`D` itself agrees with that of its radicand at every odd prime. Each symbol is
+therefore decided by a congruence on $`q` modulo $`4` or $`8`: the classical criteria for $`q` to
+split in $`\mathbb{Q}(i)`, $`\mathbb{Q}(\sqrt{2})`, and $`\mathbb{Q}(\sqrt{-}2)`.
 
-The odd prime discriminants `p*`, whose symbols are governed by quadratic reciprocity, are treated
-in `TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic`, and the two cases are
-combined in `TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminants`.
+The odd prime discriminants $`p^*`, whose symbols are governed by quadratic reciprocity, are treated
+in {module -checked}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic`, and the
+two cases are combined in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminants`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminantRadicand` expands the Legendre
+* {forward}`TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminantRadicand` expands the Legendre
   symbol of an even prime-discriminant radicand at an odd prime as the appropriate
   supplementary character.
-* `TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminant_eq_legendreSym_radicand` shows
+* {forward}`TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminant_eq_legendreSym_radicand` shows
   that an even prime discriminant and its radicand have the same Legendre symbol at every
   odd prime.
-* `legendreSym_evenPrimeDiscriminantRadicand_neg_four_eq_one_iff`,
-  `..._eight_eq_one_iff`, and `..._neg_eight_eq_one_iff` give the quadratic-residue
-  (splitting) conditions as congruences on `q` modulo `4` or `8`.
-* `legendreSym_evenPrimeDiscriminant_neg_four_eq_one_iff`,
-  `..._eight_eq_one_iff`, and `..._neg_eight_eq_one_iff` give the same conditions for the
-  prime discriminants themselves.
+* {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminantRadicand_neg_four_eq_one_iff)}`legendreSym_evenPrimeDiscriminantRadicand_neg_four_eq_one_iff`,
+  {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminantRadicand_eight_eq_one_iff)}`legendreSym_evenPrimeDiscriminantRadicand_eight_eq_one_iff`,
+  and
+  {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminantRadicand_neg_eight_eq_one_iff)}`legendreSym_evenPrimeDiscriminantRadicand_neg_eight_eq_one_iff`
+  give the quadratic-residue (splitting) conditions as congruences on $`q` modulo $`4` or $`8`.
+* {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminant_neg_four_eq_one_iff)}`legendreSym_evenPrimeDiscriminant_neg_four_eq_one_iff`,
+  {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminant_eight_eq_one_iff)}`legendreSym_evenPrimeDiscriminant_eight_eq_one_iff`,
+  and
+  {forward (full := TauCeti.Multiquadratic.legendreSym_evenPrimeDiscriminant_neg_eight_eq_one_iff)}`legendreSym_evenPrimeDiscriminant_neg_eight_eq_one_iff`
+  give the same conditions for the prime discriminants themselves.
 -/
 
 public section
@@ -57,15 +65,15 @@ open ZMod
 
 variable {q : ℕ} [Fact q.Prime]
 
-/-- If `q` is an odd natural prime, then it does not divide `2` as an integer. -/
+/-- If {lean}`q` is an odd natural prime, then it does not divide $`2` as an integer. -/
 private theorem not_intCast_prime_dvd_two (hq : q ≠ 2) : ¬ (q : ℤ) ∣ (2 : ℤ) := by
   intro hdvd
   exact hq ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp
     (Int.natCast_dvd_natCast.mp hdvd))
 
-/-- The Legendre symbol of an even prime-discriminant radicand at an odd prime `q` is the
-supplementary character attached to that discriminant: `χ₄ q` for `-4` (radicand `-1`),
-`χ₈ q` for `8` (radicand `2`), and `χ₈' q` for `-8` (radicand `-2`). -/
+/-- The Legendre symbol of an even prime-discriminant radicand at an odd prime {lean}`q` is the
+supplementary character attached to that discriminant: {lean}`χ₄ q` for $`-4` (radicand $`-1`),
+{lean}`χ₈ q` for $`8` (radicand $`2`), and {lean}`χ₈' q` for $`-8` (radicand $`-2`). -/
 theorem legendreSym_evenPrimeDiscriminantRadicand {D : ℤ} (hD : IsEvenPrimeDiscriminant D)
     (hq : q ≠ 2) :
     legendreSym q (evenPrimeDiscriminantRadicand D) =
@@ -77,10 +85,10 @@ theorem legendreSym_evenPrimeDiscriminantRadicand {D : ℤ} (hD : IsEvenPrimeDis
   · rw [evenPrimeDiscriminantRadicand_neg_eight, ite_eq_right (by norm_num),
       ite_eq_right (by norm_num), legendreSym.at_neg_two hq]
 
-/-- An even prime discriminant `D` and its radicand `D / 4` have the same Legendre symbol at
-every odd prime `q`: they differ by the square factor `4`, which contributes a trivial
+/-- An even prime discriminant {lean}`D` and its radicand $`D / 4` have the same Legendre symbol at
+every odd prime {lean}`q`: they differ by the square factor $`4`, which contributes a trivial
 symbol. This is the form used by the genus-field splitting law, where the prime discriminant
-`D` itself is the splitting character. -/
+{lean}`D` itself is the splitting character. -/
 theorem legendreSym_evenPrimeDiscriminant_eq_legendreSym_radicand {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) (hq : q ≠ 2) :
     legendreSym q D = legendreSym q (evenPrimeDiscriminantRadicand D) := by
@@ -96,8 +104,9 @@ theorem legendreSym_evenPrimeDiscriminant_eq_legendreSym_radicand {D : ℤ}
       legendreSym_mul_sq (p := q) (a := evenPrimeDiscriminantRadicand D)
         (u := 2) (not_intCast_prime_dvd_two hq)
 
-/-- The radicand `-1` of the prime discriminant `-4` is a quadratic residue modulo an odd
-prime `q` exactly when `q ≡ 1 (mod 4)`; equivalently `q` splits in `ℚ(√-1) = ℚ(i)`. -/
+/-- The radicand $`-1` of the prime discriminant $`-4` is a quadratic residue modulo an odd prime
+{lean}`q` exactly when $`q \equiv 1 (\operatorname{mod}(4))`; equivalently {lean}`q` splits in
+$`\mathbb{Q}(\sqrt{-}1) = \mathbb{Q}(i)`. -/
 theorem legendreSym_evenPrimeDiscriminantRadicand_neg_four_eq_one_iff (hq : q ≠ 2) :
     legendreSym q (evenPrimeDiscriminantRadicand (-4)) = 1 ↔ q % 4 = 1 := by
   rw [evenPrimeDiscriminantRadicand_neg_four,
@@ -108,8 +117,10 @@ theorem legendreSym_evenPrimeDiscriminantRadicand_neg_four_eq_one_iff (hq : q �
     omega
   · norm_num [ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- The radicand `2` of the prime discriminant `8` is a quadratic residue modulo a
-prime `q` exactly when `q ≡ 1` or `7 (mod 8)`; equivalently `q` splits in `ℚ(√2)`. -/
+/-- The radicand $`2` of the prime discriminant $`8` is a quadratic residue modulo a prime {lean}`q`
+exactly when $`q \equiv 1` or $`7 \pmod{8}`; equivalently {lean}`q` splits in
+$`\mathbb{Q}(\sqrt{2})`.
+-/
 theorem legendreSym_evenPrimeDiscriminantRadicand_eight_eq_one_iff :
     legendreSym q (evenPrimeDiscriminantRadicand 8) = 1 ↔ q % 8 = 1 ∨ q % 8 = 7 := by
   by_cases hq : q = 2
@@ -123,8 +134,9 @@ theorem legendreSym_evenPrimeDiscriminantRadicand_eight_eq_one_iff :
   · rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact not_intCast_prime_dvd_two hq
 
-/-- The radicand `-2` of the prime discriminant `-8` is a quadratic residue modulo a
-prime `q` exactly when `q ≡ 1` or `3 (mod 8)`; equivalently `q` splits in `ℚ(√-2)`. -/
+/-- The radicand $`-2` of the prime discriminant $`-8` is a quadratic residue modulo a prime
+{lean}`q` exactly when $`q \equiv 1` or $`3 \pmod{8}`; equivalently {lean}`q` splits in
+$`\mathbb{Q}(\sqrt{-}2)`. -/
 theorem legendreSym_evenPrimeDiscriminantRadicand_neg_eight_eq_one_iff :
     legendreSym q (evenPrimeDiscriminantRadicand (-8)) = 1 ↔ q % 8 = 1 ∨ q % 8 = 3 := by
   by_cases hq : q = 2
@@ -140,7 +152,7 @@ theorem legendreSym_evenPrimeDiscriminantRadicand_neg_eight_eq_one_iff :
     exact fun h => not_intCast_prime_dvd_two hq (dvd_neg.mp h)
 
 /-- The radicand of a variable even prime discriminant is a quadratic residue modulo an odd
-prime `q` exactly under the corresponding supplementary congruence condition. -/
+prime {lean}`q` exactly under the corresponding supplementary congruence condition. -/
 theorem legendreSym_evenPrimeDiscriminantRadicand_eq_one_iff {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) (hq : q ≠ 2) :
     legendreSym q (evenPrimeDiscriminantRadicand D) = 1 ↔
@@ -154,7 +166,7 @@ theorem legendreSym_evenPrimeDiscriminantRadicand_eq_one_iff {D : ℤ}
   · rw [ite_eq_right (by norm_num), ite_eq_right (by norm_num),
       legendreSym_evenPrimeDiscriminantRadicand_neg_eight_eq_one_iff]
 
-/-- A variable even prime discriminant is a quadratic residue modulo a prime `q`
+/-- A variable even prime discriminant is a quadratic residue modulo a prime {lean}`q`
 exactly under the corresponding supplementary congruence condition. -/
 theorem legendreSym_evenPrimeDiscriminant_eq_one_iff {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) :
@@ -172,22 +184,22 @@ theorem legendreSym_evenPrimeDiscriminant_eq_one_iff {D : ℤ}
   rw [legendreSym_evenPrimeDiscriminant_eq_legendreSym_radicand hD hq,
     legendreSym_evenPrimeDiscriminantRadicand_eq_one_iff hD hq]
 
-/-- The prime discriminant `-4` is a quadratic residue modulo a prime `q` exactly when
-`q ≡ 1 (mod 4)`. -/
+/-- The prime discriminant $`-4` is a quadratic residue modulo a prime {lean}`q` exactly when
+$`q \equiv 1 (\operatorname{mod}(4))`. -/
 @[simp] theorem legendreSym_evenPrimeDiscriminant_neg_four_eq_one_iff :
     legendreSym q (-4) = 1 ↔ q % 4 = 1 := by
   simpa using legendreSym_evenPrimeDiscriminant_eq_one_iff
     (q := q) (D := -4) isEvenPrimeDiscriminant_neg_four
 
-/-- The prime discriminant `8` is a quadratic residue modulo a prime `q` exactly when
-`q ≡ 1` or `7 (mod 8)`. -/
+/-- The prime discriminant $`8` is a quadratic residue modulo a prime {lean}`q` exactly when
+$`q \equiv 1` or $`7 \pmod{8}`. -/
 @[simp] theorem legendreSym_evenPrimeDiscriminant_eight_eq_one_iff :
     legendreSym q 8 = 1 ↔ q % 8 = 1 ∨ q % 8 = 7 := by
   simpa using legendreSym_evenPrimeDiscriminant_eq_one_iff
     (q := q) (D := 8) isEvenPrimeDiscriminant_eight
 
-/-- The prime discriminant `-8` is a quadratic residue modulo a prime `q` exactly when
-`q ≡ 1` or `3 (mod 8)`. -/
+/-- The prime discriminant $`-8` is a quadratic residue modulo a prime {lean}`q` exactly when
+$`q \equiv 1` or $`3 \pmod{8}`. -/
 @[simp] theorem legendreSym_evenPrimeDiscriminant_neg_eight_eq_one_iff :
     legendreSym q (-8) = 1 ↔ q % 8 = 1 ∨ q % 8 = 3 := by
   simpa using legendreSym_evenPrimeDiscriminant_eq_one_iff

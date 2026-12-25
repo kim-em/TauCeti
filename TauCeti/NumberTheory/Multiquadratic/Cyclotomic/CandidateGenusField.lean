@@ -10,38 +10,45 @@ public import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.GenusCharGroup
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Real.FixedField
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.MaximalRealSubfield
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The candidate genus field as a cyclotomic character subfield
 
-For squarefree `d` with fundamental discriminant `D`, the candidate genus field of `ℚ(√d)` is the
-compositum of the quadratic fields `ℚ(√P)` over the prime discriminants `P` dividing `D`. It lies
-in every cyclotomic subfield `K ⊆ ℂ` of level `|D|`, and inside `K` the Galois correspondence
-identifies it with the intermediate field attached to the genus characters, the Dirichlet
-characters of level `|D|` that are products of the quadratic characters of the prime
-discriminants dividing `D`. This is the explicit Kronecker–Weber description of the candidate
-genus field: it is cut out of `ℚ(ζ_|D|)` by the genus character group. For imaginary `d` the
-candidate genus field is the genus field of `ℚ(√d)` (`isGenusField_candidateGenusField`); for
-real `d` it is the narrow genus field.
+For squarefree $`d` with fundamental discriminant $`D`, the candidate genus field of
+$`\mathbb{Q}(\sqrt{d})` is the compositum of the quadratic fields $`\mathbb{Q}(\sqrt{P})` over the
+prime discriminants $`P` dividing $`D`. It lies in every cyclotomic subfield
+$`K \subseteq \mathbb{C}` of level $`|D|`, and inside $`K` the Galois correspondence identifies it
+with the intermediate field attached to the genus characters, the Dirichlet characters of level
+$`|D|` that are products of the quadratic characters of the prime discriminants dividing $`D`. This
+is the explicit Kronecker–Weber description of the candidate genus field: it is cut out of
+$`\mathbb{Q}(\zeta_{|D|})` by the genus character group. For imaginary $`d` the candidate genus
+field is the genus field of $`\mathbb{Q}(\sqrt{d})`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`);
+for real $`d` it is the narrow genus field.
 
-For real `d` the genus field of `ℚ(√d)` is instead the maximal real subfield
-`candidateGenusFieldReal hd` of the candidate (`isGenusField_candidateGenusFieldReal`). Since the
-maximal real subfield of `ℚ(ζ_|D|)` is cut out by the even characters, this real subfield is cut
-out by the even genus characters, those with `χ (-1) = 1`.
+For real $`d` the genus field of $`\mathbb{Q}(\sqrt{d})` is instead the maximal real subfield
+{forward_lean (ns := TauCeti.Multiquadratic)}`fun (d : ℤ) (hd : Squarefree d) => candidateGenusFieldReal hd`
+of the candidate
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal`).
+Since the maximal real subfield of $`\mathbb{Q}(\zeta_{|D|})` is cut out by the even characters,
+this real subfield is cut out by the even genus characters, those with $`\chi (-1) = 1`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.candidateGenusField_eq_map_characterSubfield_genusCharGroup`: the
-  candidate genus field is the image in `ℂ` of the character subfield of the genus character
-  group. The generators are the rescaled roots of
-  `TauCeti.NumberTheory.Multiquadratic.Cyclotomic.FundamentalDiscriminant`.
-* `TauCeti.Multiquadratic.map_candidateGenusFieldReal_eq_map_characterSubfield_inf_evenSubgroup`:
-  the maximal real subfield of the candidate genus field is the image in `ℂ` of the character
-  subfield of the even genus characters.
+* {forward}`TauCeti.Multiquadratic.candidateGenusField_eq_map_characterSubfield_genusCharGroup`: the
+  candidate genus field is the image in $`\mathbb{C}` of the character subfield of the genus
+  character group. The generators are the rescaled roots of
+  {module}`TauCeti.NumberTheory.Multiquadratic.Cyclotomic.FundamentalDiscriminant`.
+* {forward}`TauCeti.Multiquadratic.map_candidateGenusFieldReal_eq_map_characterSubfield_inf_evenSubgroup`:
+  the maximal real subfield of the candidate genus field is the image in $`\mathbb{C}` of the
+  character subfield of the even genus characters.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §6.A.
+* D. A. Cox, _Primes of the Form x² + ny²_, §6.A.
 -/
 
 public section
@@ -53,11 +60,12 @@ namespace TauCeti.Multiquadratic
 variable {d : ℤ} (hd : Squarefree d) (K : IntermediateField ℚ ℂ) [NumberField K]
   [IsCyclotomicExtension {(∏ P ∈ genusPrimeDiscriminants hd, P).natAbs} ℚ K]
 
-/-- **The candidate genus field is cut out of the cyclotomic field by the genus characters.** For
-squarefree `d` with fundamental discriminant `D` and a cyclotomic subfield `K ⊆ ℂ` of level `|D|`,
-the candidate genus field of `ℚ(√d)` is the image in `ℂ` of the intermediate field of `K` that the
-character correspondence attaches to the genus character group of `D`. The correspondence is
-taken for the abelian Galois structure of the cyclotomic extension. -/
+/-- *The candidate genus field is cut out of the cyclotomic field by the genus characters.* For
+squarefree {lean}`d` with fundamental discriminant $`D` and a cyclotomic subfield
+$`K \subseteq \mathbb{C}` of level $`|D|`, the candidate genus field of $`\mathbb{Q}(\sqrt{d})` is
+the image in $`\mathbb{C}` of the intermediate field of {lean}`K` that the character correspondence
+attaches to the genus character group of $`D`. The correspondence is taken for the abelian Galois
+structure of the cyclotomic extension. -/
 theorem candidateGenusField_eq_map_characterSubfield_genusCharGroup
     (R : Type*) [CommRing R] [CharZero R]
     [HasEnoughRootsOfUnity R
@@ -76,12 +84,14 @@ theorem candidateGenusField_eq_map_characterSubfield_genusCharGroup
     (genusFieldRootOfPrimeDiscriminant hd K) (genusFieldRootOfPrimeDiscriminant_sq hd K),
     map_adjoin_range_genusFieldRootOfPrimeDiscriminant]
 
-/-- **The real genus field is cut out of the cyclotomic field by the even genus characters.** For
-squarefree `d` with fundamental discriminant `D` and a cyclotomic subfield `K ⊆ ℂ` of level `|D|`,
-the maximal real subfield of the candidate genus field of `ℚ(√d)` is the image in `ℂ` of the
-intermediate field of `K` that the character correspondence attaches to the even genus characters
-of `D`. For positive nonsquare `d` this real subfield is the genus field of `ℚ(√d)`
-(`isGenusField_candidateGenusFieldReal`). -/
+/-- *The real genus field is cut out of the cyclotomic field by the even genus characters.* For
+squarefree {lean}`d` with fundamental discriminant $`D` and a cyclotomic subfield
+$`K \subseteq \mathbb{C}` of level $`|D|`, the maximal real subfield of the candidate genus field of
+$`\mathbb{Q}(\sqrt{d})` is the image in $`\mathbb{C}` of the intermediate field of {lean}`K` that
+the character correspondence attaches to the even genus characters of $`D`. For positive nonsquare
+{lean}`d` this real subfield is the genus field of $`\mathbb{Q}(\sqrt{d})`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal`).
+-/
 theorem map_candidateGenusFieldReal_eq_map_characterSubfield_inf_evenSubgroup
     (R : Type*) [CommRing R] [CharZero R]
     [HasEnoughRootsOfUnity R

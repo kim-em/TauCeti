@@ -9,39 +9,43 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import TauCeti.NumberTheory.Multiquadratic.Subfield.Degree
 public import TauCeti.NumberTheory.Multiquadratic.CoprimeSquarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of quadratic subfields of a multiquadratic field
 
-For square roots `root i` of radicands `d i` over a field `K` with `2 ≠ 0`, square-class
-independence makes `M = K(rootᵢ : i)` Galois with group `(ℤ/2)ⁿ`, and
-`TauCeti.NumberTheory.Multiquadratic.Subfield.Degree` reads off *which* intermediate fields are
-quadratic: `F` has degree `2` over `K` exactly when its attached `𝔽₂`-subspace of `ι → ℤ/2` is a
-hyperplane. This file counts them: a multiquadratic field of degree `2ⁿ` has exactly `2ⁿ - 1`
-quadratic subfields.
+For square roots $`\operatorname{root}(i)` of radicands $`d(i)` over a field $`K` with $`2 \ne 0`,
+square-class independence makes $`M = K(\operatorname{root}_i : i)` Galois with group
+$`(\mathbb{Z}/2)^n`, and {module}`TauCeti.NumberTheory.Multiquadratic.Subfield.Degree` reads off
+_which_ intermediate fields are quadratic: $`F` has degree $`2` over $`K` exactly when its attached
+$`\mathbb{F}_2`-subspace of $`\iota \to \mathbb{Z}/2` is a hyperplane. This file counts them: a
+multiquadratic field of degree $`2^n` has exactly $`2^n - 1` quadratic subfields.
 
-The count is the number of hyperplanes of `𝔽₂ⁿ`. Over `𝔽₂` a hyperplane is the annihilator of a
-unique line of the dual space, and over `𝔽₂` a line is spanned by a unique nonzero vector, so the
-hyperplanes are counted by the nonzero vectors of an `n`-dimensional `𝔽₂`-space: `2ⁿ - 1` of them.
-The two private helpers below package this purely linear-algebraic fact; the public theorem
-transports it across the subfield/subspace dictionary
-`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice`.
+The count is the number of hyperplanes of $`\mathbb{F}_2^n`. Over $`\mathbb{F}_2` a hyperplane is
+the annihilator of a unique line of the dual space, and over $`\mathbb{F}_2` a line is spanned by a
+unique nonzero vector, so the hyperplanes are counted by the nonzero vectors of an $`n`-dimensional
+$`\mathbb{F}_2`-space: $`2^n - 1` of them. The two private helpers below package this purely
+linear-algebraic fact; the public theorem transports it across the subfield/subspace dictionary
+{module}`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.card_quadratic_intermediateField_adjoin_range`: under square-class
-  independence, for a finite index type `M = K(rootᵢ : i)` has exactly `2 ^ |ι| - 1` intermediate
-  fields of degree `2` over `K`. For an infinite index type `M` has infinitely many quadratic
-  subfields (`TauCeti.Multiquadratic.infinite_quadratic_intermediateField`), and the statement is
-  only the equality of two `Nat.card` expressions that are both `0`.
+* {forward}`TauCeti.Multiquadratic.card_quadratic_intermediateField_adjoin_range`: under
+  square-class independence, for a finite index type $`M = K(\operatorname{root}_i : i)` has exactly
+  $`2^{|\iota|} - 1` intermediate fields of degree $`2` over $`K`. For an infinite index type $`M`
+  has infinitely many quadratic subfields
+  ({name}`TauCeti.Multiquadratic.infinite_quadratic_intermediateField`), and the statement is only
+  the equality of two {name}`Nat.card` expressions that are both $`0`.
 
 ## Provenance
 
 The subfield/subspace dictionary this refines is migrated from
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
-L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The hyperplane count
-assembles Mathlib's dual-annihilator order isomorphism (`Subspace.orderIsoFiniteDimensional`) with
-the finite-field cardinality `Module.card_eq_pow_finrank`.
+[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of L.
+Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The hyperplane count
+assembles Mathlib's dual-annihilator order isomorphism ({name}`Subspace.orderIsoFiniteDimensional`)
+with the finite-field cardinality {name}`Module.card_eq_pow_finrank`.
 -/
 
 public section
@@ -56,10 +60,10 @@ section LinearAlgebra
 variable {M : Type*} [AddCommGroup M] [Module (ZMod 2) M] [FiniteDimensional (ZMod 2) M]
 
 omit [FiniteDimensional (ZMod 2) M] in
-/-- **Lines of an `𝔽₂`-space are counted by its nonzero vectors.** Over `𝔽₂` the only nonzero
-scalar is `1`, so distinct nonzero vectors span distinct lines and every line is spanned by a
-nonzero vector; hence the `1`-dimensional subspaces of a finite `𝔽₂`-space `M` number
-`|M| - 1`. -/
+/-- *Lines of an $`\mathbb{F}_2`-space are counted by its nonzero vectors.* Over $`\mathbb{F}_2` the
+only nonzero scalar is $`1`, so distinct nonzero vectors span distinct lines and every line is
+spanned by a nonzero vector; hence the $`1`-dimensional subspaces of a finite $`\mathbb{F}_2`-space
+{lean}`M` number $`|M| - 1`. -/
 private theorem card_submodule_finrank_eq_one [Fintype M] :
     Nat.card {W : Submodule (ZMod 2) M // finrank (ZMod 2) W = 1} = Fintype.card M - 1 := by
   -- The lines of `M` are the points of `ℙ 𝔽₂ M`, whose cardinality is `(|M| - 1) / (|𝔽₂| - 1)`.
@@ -69,10 +73,10 @@ private theorem card_submodule_finrank_eq_one [Fintype M] :
 
 variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] [FiniteDimensional (ZMod 2) V]
 
-/-- **The hyperplanes of an `n`-dimensional `𝔽₂`-space number `2ⁿ - 1`.** A subspace `U` is a
-hyperplane (`dim U + 1 = dim V`) exactly when its dual annihilator is a line; the dual-annihilator
-order isomorphism turns the hyperplanes of `V` into the lines of its dual, which
-`card_submodule_finrank_eq_one` counts. -/
+/-- *The hyperplanes of an {lean}`n`-dimensional $`\mathbb{F}_2`-space number $`2^n - 1`.* A
+subspace $`U` is a hyperplane ($`\dim U + 1 = \dim V`) exactly when its dual annihilator is a line;
+the dual-annihilator order isomorphism turns the hyperplanes of {lean}`V` into the lines of its
+dual, which {name}`card_submodule_finrank_eq_one` counts. -/
 private theorem card_hyperplane (n : ℕ) (hn : finrank (ZMod 2) V = n) :
     Nat.card {U : Submodule (ZMod 2) V // finrank (ZMod 2) U + 1 = n} = 2 ^ n - 1 := by
   subst hn
@@ -99,13 +103,13 @@ end LinearAlgebra
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {ι : Type*}
   {d : ι → K} {root : ι → L}
 
-/-- **The number of quadratic subfields of a multiquadratic field is `2ⁿ - 1`.** Under
-square-class independence (and `2 ≠ 0`), for a finite index type the multiquadratic field
-`M = K(rootᵢ : i)`, of degree `2 ^ |ι|` over `K`, has exactly `2 ^ |ι| - 1` intermediate fields of
-degree `2` over `K`. The count is that of the hyperplanes of the `𝔽₂`-subspace lattice. For an
-infinite index type `M` has infinitely many quadratic subfields and the statement is only the
-equality of two `Nat.card` expressions that are both `0`, by the convention for the cardinality of
-an infinite type. -/
+/-- *The number of quadratic subfields of a multiquadratic field is $`2^n - 1`.* Under square-class
+independence (and $`2 \ne 0`), for a finite index type the multiquadratic field
+$`M = K(\operatorname{root}_i : i)`, of degree $`2^{|\iota|}` over {lean}`K`, has exactly
+$`2^{|\iota|} - 1` intermediate fields of degree $`2` over {lean}`K`. The count is that of the
+hyperplanes of the $`\mathbb{F}_2`-subspace lattice. For an infinite index type $`M` has infinitely
+many quadratic subfields and the statement is only the equality of two {name}`Nat.card` expressions
+that are both $`0`, by the convention for the cardinality of an infinite type. -/
 theorem card_quadratic_intermediateField_adjoin_range [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -128,11 +132,11 @@ theorem card_quadratic_intermediateField_adjoin_range [NeZero (2 : K)]
   exact card_hyperplane (Nat.card ι)
     (by rw [Module.finrank_fintype_fun_eq_card, Nat.card_eq_fintype_card])
 
-/-- **Worked example: `ℚ(√2, √3)` has exactly `3` quadratic subfields.** The smallest nontrivial
-multiquadratic field, of degree `4`, has `2² - 1 = 3` subfields of degree `2` over `ℚ`. The
-radicands `2` and `3` are coprime, squarefree, and not units, so
-`card_quadratic_intermediateField_adjoin_range` applies through
-`not_isSquare_prod_of_coprime_squarefree_rat`. -/
+/-- *Worked example: $`\mathbb{Q}(\sqrt{2}, \sqrt{3})` has exactly $`3` quadratic subfields.* The
+smallest nontrivial multiquadratic field, of degree $`4`, has $`2^2 - 1 = 3` subfields of degree
+$`2` over $`\mathbb{Q}`. The radicands $`2` and $`3` are coprime, squarefree, and not units, so
+{name}`card_quadratic_intermediateField_adjoin_range` applies through
+{name}`not_isSquare_prod_of_coprime_squarefree_rat`. -/
 theorem card_quadratic_intermediateField_adjoin_sqrt_two_three :
     Nat.card {F : IntermediateField ℚ
         (adjoin ℚ {Real.sqrt 2, Real.sqrt 3} : IntermediateField ℚ ℝ) //

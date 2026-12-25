@@ -14,33 +14,40 @@ import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 import TauCeti.NumberTheory.Multiquadratic.ResidueDegree
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes with prescribed quadratic residue symbols
 
-Let `d₁, …, dₙ` be integers that are independent in `ℚ^× / ℚ^{×2}`: no nonempty product of them
-is a square. For every choice of signs `εᵢ ∈ {±1}`, the rational primes `p` with `(dᵢ/p) = εᵢ` for
-all `i` have Dirichlet density `2^{-n}`.
+Let $`d_1, \ldots, d_n` be integers that are independent in
+$`\mathbb{Q}^\times / \mathbb{Q}^{\times 2}`: no nonempty product of them is a square. For every
+choice of signs $`\varepsilon_i \in \{\pm 1\}`, the rational primes $`p` with
+$`(d_i/p) = \varepsilon_i` for all $`i` have Dirichlet density $`2^{-n}`.
 
-The route is Chebotarev for the multiquadratic field `M = ℚ(√d₁, …, √dₙ)`. Its Galois group is
-`(ℤ/2)ⁿ` (`TauCeti.Multiquadratic.galoisGroupEquiv`), so the signs `ε` pick out one automorphism
-`σ`, whose conjugacy class is `{σ}`. An odd prime `p ∤ d₁ ⋯ dₙ` is unramified in `M`, and the
-arithmetic Frobenius at `p` sends `√dᵢ` to `(dᵢ/p) √dᵢ` (`NumberField.signPattern_frobenius`), so
-`p` lies in the Frobenius fibre of `σ` exactly when `(dᵢ/p) = εᵢ` for all `i`
-(`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_signPattern_eq`). The two sets of primes
-therefore differ in finitely many primes, and the fibre has density `1 / [M : ℚ] = 2^{-n}`
-(`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`).
+The route is Chebotarev for the multiquadratic field
+$`M = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)`. Its Galois group is $`(\mathbb{Z}/2)^n`
+({name}`TauCeti.Multiquadratic.galoisGroupEquiv`), so the signs $`\varepsilon` pick out one
+automorphism $`\sigma`, whose conjugacy class is $`\{\sigma\}`. An odd prime
+$`p \nmid d_1 \cdots d_n` is unramified in $`M`, and the arithmetic Frobenius at $`p` sends
+$`\sqrt{d}_i` to $`(d_i/p) \sqrt{d}_i` ({name}`NumberField.signPattern_frobenius`), so $`p` lies in
+the Frobenius fibre of $`\sigma` exactly when $`(d_i/p) = \varepsilon_i` for all $`i`
+({name}`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_signPattern_eq`). The two sets of primes
+therefore differ in finitely many primes, and the fibre has density $`1 / [M : \mathbb{Q}] = 2^{-n}`
+({name}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`).
 
-Primes are height-one primes `𝔭` of `𝓞 ℚ`, with rational prime `p = Ideal.absNorm 𝔭`, and the
-symbol is written `jacobiSym (dᵢ) p`, which is the Legendre symbol for a prime `p`.
+Primes are height-one primes $`\mathfrak{p}` of $`\mathcal{O} \mathbb{Q}`, with rational prime
+$`p = ` {name}`Ideal.absNorm` $`\mathfrak{p}`, and the symbol is written
+{forward_lean}`jacobiSym (dᵢ) p`, which is the Legendre symbol for a prime $`p`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.hasDirichletDensity_setOf_jacobiSym_eq`: for square-class independent
-  `d₁, …, dₙ` and signs `ε`, the primes with `(dᵢ/p) = εᵢ` for all `i` have Dirichlet density
-  `1 / 2 ^ n`.
-* `TauCeti.Multiquadratic.infinite_setOf_jacobiSym_eq`: in particular there are infinitely many
-  of them.
+* {forward}`TauCeti.Multiquadratic.hasDirichletDensity_setOf_jacobiSym_eq`: for square-class
+  independent $`d_1, \ldots, d_n` and signs $`\varepsilon`, the primes with
+  $`(d_i/p) = \varepsilon_i` for all $`i` have Dirichlet density $`1 / 2^n`.
+* {forward}`TauCeti.Multiquadratic.infinite_setOf_jacobiSym_eq`: in particular there are infinitely
+  many of them.
 -/
 
 public section
@@ -53,8 +60,8 @@ namespace TauCeti.Multiquadratic
 
 variable {ι : Type*}
 
-/-- For a height-one prime `𝔭` of `𝓞 ℚ` not containing `a`, the symbol `(a/p)` equals a sign `e`
-exactly when its `ℤ/2` encoding is that of `e`. -/
+/-- For a height-one prime {lean}`𝔭` of {lean}`𝓞 ℚ` not containing {lean}`a`, the symbol $`(a/p)`
+equals a sign {lean}`e` exactly when its $`\mathbb{Z}/2` encoding is that of {lean}`e`. -/
 private theorem jacobiSym_eq_iff (𝔭 : HeightOneSpectrum (𝓞 ℚ)) {a : ℤ}
     (ha : (a : 𝓞 ℚ) ∉ 𝔭.asIdeal) (e : ℤˣ) :
     jacobiSym a (Ideal.absNorm 𝔭.asIdeal) = e ↔
@@ -71,9 +78,10 @@ private theorem jacobiSym_eq_iff (𝔭 : HeightOneSpectrum (𝓞 ℚ)) {a : ℤ}
 
 variable [Finite ι]
 
-/-- **Primes with prescribed quadratic residue symbols.** Let `d₁, …, dₙ` be integers no nonempty
-product of which is a square in `ℚ`, and let `ε₁, …, εₙ` be signs. Then the primes `p` with
-`(dᵢ/p) = εᵢ` for all `i` have Dirichlet density `1 / 2 ^ n`. -/
+/-- *Primes with prescribed quadratic residue symbols.* Let $`d_1, \ldots, d_n` be integers no
+nonempty product of which is a square in $`\mathbb{Q}`, and let
+$`\varepsilon_1, \ldots, \varepsilon_n` be signs. Then the primes $`p` with
+$`(d_i/p) = \varepsilon_i` for all $`i` have Dirichlet density $`1 / 2^n`. -/
 theorem hasDirichletDensity_setOf_jacobiSym_eq (d : ι → ℤ)
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, (d i : ℚ))) (ε : ι → ℤˣ) :
     NumberField.Set.HasDirichletDensity
@@ -126,9 +134,9 @@ theorem hasDirichletDensity_setOf_jacobiSym_eq (d : ι → ℤ)
   · exact hnot (hiff.mpr hmem)
   · exact hnot (hiff.mp hmem)
 
-/-- **Infinitely many primes with prescribed quadratic residue symbols.** For square-class
-independent integers `d₁, …, dₙ` and any signs `εᵢ`, infinitely many primes `p` have
-`(dᵢ/p) = εᵢ` for all `i`. -/
+/-- *Infinitely many primes with prescribed quadratic residue symbols.* For square-class independent
+integers $`d_1, \ldots, d_n` and any signs $`\varepsilon_i`, infinitely many primes $`p` have
+$`(d_i/p) = \varepsilon_i` for all $`i`. -/
 theorem infinite_setOf_jacobiSym_eq (d : ι → ℤ)
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, (d i : ℚ))) (ε : ι → ℤˣ) :
     {𝔭 : HeightOneSpectrum (𝓞 ℚ) |

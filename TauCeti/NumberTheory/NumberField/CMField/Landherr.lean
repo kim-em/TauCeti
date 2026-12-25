@@ -15,55 +15,72 @@ import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 import TauCeti.RingTheory.Valuation.Pair.Star
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A Hasse principle for representing `1` by a hermitian form, and Landherr's theorem
+# A Hasse principle for representing $`1` by a hermitian form, and Landherr's theorem
 
-Let `E` be a CM field containing a primitive fourth and a primitive seventh root of unity, and
-`K` a hermitian matrix over `E`, not necessarily invertible. If `K` represents `1` over the adeles
-of `E`, that is `z* K z = 1` for a vector `z` over `𝔸_∞ × 𝔸_f`, then `K` represents `1` over `E`.
+Let $`E` be a CM field containing a primitive fourth and a primitive seventh root of unity, and
+$`K` a hermitian matrix over $`E`, not necessarily invertible. If $`K` represents $`1` over the
+adeles of $`E`, that is $`z^* K z = 1` for a vector $`z` over
+$`\mathbb{A}_\infty \times \mathbb{A}_f`, then $`K` represents $`1` over $`E`.
 
-The proof follows Landherr's argument for a binary form. Strong approximation gives a vector `u`
-over `E` whose value `p = u* K u` is totally positive, and then a vector `v` whose value
-`q = v* K v` is a unit at every finite place where `p` is not. At each finite place of the maximal
-totally real subfield `E⁺`, one of `p` and `q` is then a unit, hence a sum of two squares, and the
-binary hermitian form `⟨p, u* K v; v* K u, q⟩` represents `1` over `E`.
+The proof follows Landherr's argument for a binary form. Strong approximation gives a vector $`u`
+over $`E` whose value $`p = u^* K u` is totally positive, and then a vector $`v` whose value
+$`q = v^* K v` is a unit at every finite place where $`p` is not. At each finite place of the
+maximal totally real subfield $`E^+`, one of $`p` and $`q` is then a unit, hence a sum of two
+squares, and the binary hermitian form
+$`\begin{pmatrix} p & u^* K v \\ v^* K u & q \end{pmatrix}` represents $`1` over $`E`.
 
-Landherr's theorem in matrix form follows: if `X* J X = diag(s)` for a sign vector `s` and a square
-matrix `X` over `𝔸_∞ × 𝔸_f`, then `A* J A = diag(s)` for a square matrix `A` over `E`. One column
-at a time, the Hasse principle gives a rational `w` with `w* J w = s_j`, and an adelic shear of
-`X`, whose coefficients `a` and `b = 1 + σ a` have the same norm `conj a * a = conj b * b`, frames
-the orthogonal complement of `w`. The equal-norm coefficients come from the valuation pairs of
-both adelic components (`Subring.IsValuationPair.exists_one_add_mul_eq_and_star_mul_self_eq`).
+Landherr's theorem in matrix form follows: if $`X^* J X = \operatorname{diag}(s)` for a sign vector
+$`s` and a square matrix $`X` over $`\mathbb{A}_\infty \times \mathbb{A}_f`, then
+$`A^* J A = \operatorname{diag}(s)` for a square matrix $`A` over $`E`. One column at a time, the
+Hasse principle gives a rational $`w` with $`w^* J w = s_j`, and an adelic shear of $`X`, whose
+coefficients $`a` and $`b = 1 + \sigma a` have the same norm $`\overline{a}\, a = \overline{b}\, b`,
+frames the orthogonal complement of $`w`. The equal-norm coefficients come from the valuation pairs
+of both adelic components
+({name}`Subring.IsValuationPair.exists_one_add_mul_eq_and_star_mul_self_eq`).
 
 Both results are the case, for CM fields with these roots of unity, of statements that hold over
-every CM field and are not proved here: the Hasse principle for representing `1` by a hermitian
-form and Landherr's theorem have no condition on roots of unity. The roots of unity make `E / E⁺`
-unramified at every finite place (`NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`), so
-that at a finite place of `E⁺` where `p` or `q` is a unit it is a sum of two squares
-(`NumberField.IsCMField.exists_sq_add_sq_or_of_isPrimitiveRoot`); at a finite place that ramifies
-in `E` a unit need not be a norm from `E`, and this argument does not apply.
+every CM field and are not proved here: the Hasse principle for representing $`1` by a hermitian
+form and Landherr's theorem have no condition on roots of unity. The roots of unity make
+$`E / E^+` unramified at every finite place
+({name}`NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`), so that at a finite place of
+$`E^+` where $`p` or $`q` is a unit it is a sum of two squares
+({name}`NumberField.IsCMField.exists_sq_add_sq_or_of_isPrimitiveRoot`); at a finite place that
+ramifies in $`E` a unit need not be a norm from $`E`, and this argument does not apply.
 
 ## Main results
 
-* `NumberField.IsCMField.exists_star_dotProduct_mulVec_eq_one`: the Hasse principle for
-  representing `1`.
-* `NumberField.IsCMField.exists_conjTranspose_mul_mul_eq_diagonal`: a matrix that is adelically
-  equivalent to `diag(s)` is rationally equivalent to it.
+* {forward}`NumberField.IsCMField.exists_star_dotProduct_mulVec_eq_one`: the Hasse principle for
+  representing $`1`.
+* {forward}`NumberField.IsCMField.exists_conjTranspose_mul_mul_eq_diagonal`: a matrix that is
+  adelically equivalent to $`\operatorname{diag}(s)` is rationally equivalent to it.
 
 ## Provenance
 
-Adapted from `New.Core.exists_form_eq_one`, `New.Core.conjTranspose_one_add_mul_mul_self`,
-`New.Core.exists_gram_eq_gram_compl_add_single` and `New.Core.exists_rat_frame_of_adelic` in
-[grh-lean’s Landherr file at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean)
+Adapted from [`New.Core.exists_form_eq_one`][Landherr-269],
+[`New.Core.conjTranspose_one_add_mul_mul_self`][Landherr-335],
+[`New.Core.exists_gram_eq_gram_compl_add_single`][Landherr-346] and
+[`New.Core.exists_rat_frame_of_adelic`][Landherr-375] in
+[grh-lean’s Landherr file at commit 72fead1][grh-lean-Landherr]
 (Apache 2.0, Copyright 2026 Anthropic, PBC). The strong approximation step and the
-sum-of-two-squares step are `NumberField.IsCMField.CompletionsAt.exists_re_pos_and_valuation_eq_one`
-and `IsPrimitiveRoot.exists_hermitian_eq_one`.
+sum-of-two-squares step are
+{name}`NumberField.IsCMField.CompletionsAt.exists_re_pos_and_valuation_eq_one`
+and {name}`IsPrimitiveRoot.exists_hermitian_eq_one`.
 
 ## References
 
-* W. Landherr, *Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper*,
+* W. Landherr, _Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper_,
   Abh. Math. Sem. Univ. Hamburg 11 (1936), 245–248.
+
+[grh-lean-Landherr]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean
+[Landherr-269]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean#L269
+[Landherr-335]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean#L335
+[Landherr-346]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean#L346
+[Landherr-375]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean#L375
 -/
 
 public section
@@ -75,8 +92,9 @@ section Core
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- If `u* u = 1`, and `u` and `u*` are eigenvectors of `D` with eigenvalue `c`, then shearing by
-`1 + u ρ` adds `c (u ρ + (u ρ)* + ρ* ρ)` to `D`. -/
+/-- If {forward_lean}`u* u = 1`, and {lean}`u` and $`u^*` are eigenvectors of {lean}`D` with
+eigenvalue {lean}`c`, then shearing by $`1 + u \rho` adds $`c (u \rho + (u \rho)^* + \rho^* \rho)`
+to {lean}`D`. -/
 private theorem conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [StarRing R] {c : R}
     {D : Matrix n n R} {u : Matrix n Unit R} (hu : uᴴ * u = 1) (h_column : D * u = c • u)
     (h_row : uᴴ * D = c • uᴴ) (ρ : Matrix Unit n R) :
@@ -87,9 +105,11 @@ private theorem conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [Sta
 
 variable {E : Type*} [Field E] [StarRing E]
 
-/-- Let `J` be hermitian, `c* = c`, `c c = 1`, `w* (c J) w = 1`, and `J'` the projection of `J`
-to the orthogonal complement of `w`. For every `A` there is `A'`, namely `A` with its columns
-projected to that complement and `w` added to column `j`, with `A'* J A' = A* J' A + c eⱼ eⱼᵀ`. -/
+/-- Let {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` be hermitian,
+$`c^* = c`, {lean}`c * c = 1`, {lean}`wᴴ * (c • J) * w = 1`, and $`J'` the projection of
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` to the orthogonal complement of
+{lean}`w`. For every {lean}`A` there is $`A'`, namely {lean}`A` with its columns projected to that
+complement and {lean}`w` added to column {lean}`j`, with $`A'^* J A' = A^* J' A + c e_j e_j^T`. -/
 private theorem exists_gram_eq_gram_compl_add_single {J : Matrix n n E} (hJ : Jᴴ = J) {c : E}
     (hc_star : star c = c) (hc : c * c = 1) {w : Matrix n Unit E} (hw : wᴴ * (c • J) * w = 1)
     (A : Matrix n n E) (j : n) :
@@ -114,10 +134,11 @@ private theorem exists_gram_eq_gram_compl_add_single {J : Matrix n n E} (hJ : J�
 
 variable {R : Type*} [CommRing R] [StarRing R] [Algebra E R] [StarModule E R]
 
-/-- **Partial rational frames from adelic ones**, over a ring `R` into which `E` maps, assuming
-that a hermitian matrix representing `1` over `R` represents `1` over `E`, and that every `σ : R`
-admits `a` and `b = 1 + σ a` of the same norm. If `X* J X = Σ_{i ∈ t} s_i eᵢ eᵢᵀ` over `R`, then
-`A* J A = Σ_{i ∈ t} s_i eᵢ eᵢᵀ` for a matrix `A` over `E`. -/
+/-- *Partial rational frames from adelic ones*, over a ring {lean}`R` into which {lean}`E` maps,
+assuming that a hermitian matrix representing $`1` over {lean}`R` represents $`1` over {lean}`E`,
+and that every $`\sigma : R` admits $`a` and $`b = 1 + \sigma a` of the same norm. If
+$`X^* J X = \Sigma_{i \in t} s_i e_i e_i^T` over {lean}`R`, then
+$`A^* J A = \Sigma_{i \in t} s_i e_i e_i^T` for a matrix $`A` over {lean}`E`. -/
 private theorem exists_conjTranspose_mul_mul_eq_sum_single
     (hrep : ∀ K : Matrix n n E, Kᴴ = K → ∀ z : Matrix n Unit R,
       zᴴ * K.map (algebraMap E R) * z = 1 → ∃ w : Matrix n Unit E, wᴴ * K * w = 1)
@@ -186,10 +207,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 local notation3 "E⁺" => maximalRealSubfield E
 
-/-- **The Hasse principle for representing `1`.** Let `E` be a CM field containing a primitive
-fourth and a primitive seventh root of unity, and `K` a hermitian matrix over `E`, not necessarily
-invertible. If `z* K z = 1` for a vector `z` over the adeles `𝔸_∞ × 𝔸_f` of `E`, then `u* K u = 1`
-for a vector `u` over `E`. -/
+/-- *The Hasse principle for representing $`1`.* Let {lean}`E` be a CM field containing a primitive
+fourth and a primitive seventh root of unity, and {lean}`K` a hermitian matrix over {lean}`E`, not
+necessarily invertible. If {lean}`star z ⬝ᵥ K.map (algebraMap E _) *ᵥ z = 1` for a vector {lean}`z`
+over the adeles $`\mathbb{A}_{\infty} \times \mathbb{A}_f` of {lean}`E`, then $`u^* K u = 1` for a
+vector $`u` over {lean}`E`. -/
 theorem exists_star_dotProduct_mulVec_eq_one {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) {n : Type*} [Fintype n] {K : Matrix n n E} (hK : K.IsHermitian)
     {z : n → InfiniteAdeleRing E × 𝔸ᶠ[E]} (hz : star z ⬝ᵥ K.map (algebraMap E _) *ᵥ z = 1) :
@@ -232,8 +254,10 @@ theorem exists_star_dotProduct_mulVec_eq_one {ζ₄ ζ₇ : E} (h₄ : IsPrimiti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Over the adeles `𝔸_∞ × 𝔸_f` of a CM field, for every `σ` there are `a` and `b = 1 + σ a` with
-`conj a * a = conj b * b`: both components have a valuation pair and `2` is a unit. -/
+/-- Over the adeles $`\mathbb{A}_{\infty} \times \mathbb{A}_f` of a CM field, for every {lean}`σ`
+there are $`a` and $`b = 1 + \sigma a` with
+$`\operatorname{conj}(a) \cdot a = \operatorname{conj}(b) \cdot b`: both components have a valuation
+pair and $`2` is a unit. -/
 private theorem exists_one_add_mul_eq_and_star_mul_self_eq_adele
     (σ : InfiniteAdeleRing E × 𝔸ᶠ[E]) :
     ∃ a b, 1 + σ * a = b ∧ star a * a = star b * b := by
@@ -249,10 +273,12 @@ private theorem exists_one_add_mul_eq_and_star_mul_self_eq_adele
       (FiniteAdeleRing.isValuationPair_integralAdeles (𝓞 E) E) (h2.map (RingHom.snd _ _)) σ.2
   exact ⟨(a₁, a₂), (b₁, b₂), Prod.ext h₁ h₂, Prod.ext n₁ n₂⟩
 
-/-- **A matrix adelically equivalent to `diag(s)` is rationally equivalent to it.** Let `E` be a
-CM field containing a primitive fourth and a primitive seventh root of unity, `J` a square matrix
-over `E` and `s` a sign vector. If `X* J X = diag(s)` for a square matrix `X` over the adeles
-`𝔸_∞ × 𝔸_f` of `E`, then `A* J A = diag(s)` for a square matrix `A` over `E`. -/
+/-- *A matrix adelically equivalent to $`\operatorname{diag}(s)` is rationally equivalent to it.*
+Let {lean}`E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` a square matrix over {lean}`E`
+and {lean}`s` a sign vector. If $`X^*(J, X) = \operatorname{diag}(s)` for a square matrix {lean}`X`
+over the adeles $`\mathbb{A}_{\infty} \times \mathbb{A}_f` of {lean}`E`, then
+$`A^*(J, A) = \operatorname{diag}(s)` for a square matrix $`A` over {lean}`E`. -/
 theorem exists_conjTranspose_mul_mul_eq_diagonal {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) (s : n → ℤˣ) {J : Matrix n n E}
     {X : Matrix n n (InfiniteAdeleRing E × 𝔸ᶠ[E])}

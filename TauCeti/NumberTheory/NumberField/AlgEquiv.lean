@@ -11,28 +11,31 @@ public import TauCeti.RingTheory.Unramified.AlgEquiv
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import TauCeti.RingTheory.RamificationInertia.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport between isomorphic number-field extensions
 
 This file records how properties of primes of rings of integers transport along isomorphisms of
-field extensions. Over a fixed base, use `AlgEquiv.isUnramifiedIn_iff` applied to
-`NumberField.RingOfIntegers.mapAlgEquiv`.
+field extensions. Over a fixed base, use {name}`AlgEquiv.isUnramifiedIn_iff` applied to
+{name}`NumberField.RingOfIntegers.mapAlgEquiv`.
 
 ## Main results
 
-* `AlgEquiv.exists_inertiaDeg_eq_congr`: the existence of a prime above a fixed prime with
+* {forward}`AlgEquiv.exists_inertiaDeg_eq_congr`: the existence of a prime above a fixed prime with
   prescribed residue degree is invariant under an isomorphism over the base field.
 
-* `RingEquiv.algebraMap_comp_mapRingEquiv`: a commuting square of field isomorphisms restricts to
-  a commuting square of rings of integers.
+* {forward}`RingEquiv.algebraMap_comp_mapRingEquiv`: a commuting square of field isomorphisms
+  restricts to a commuting square of rings of integers.
 
-* `RingEquiv.forall_heightOneSpectrum_ringOfIntegers_isUnramifiedAt_iff`: unramifiedness at every
-  height-one prime of the ring of integers is invariant under a commuting square of field
+* {forward}`RingEquiv.forall_heightOneSpectrum_ringOfIntegers_isUnramifiedAt_iff`: unramifiedness at
+  every height-one prime of the ring of integers is invariant under a commuting square of field
   isomorphisms.
 
-* `RingEquiv.under_comap_mapRingEquiv_symm`: for a commuting square of field isomorphisms
-  `(eK, eL)`, the image of an ideal of `𝓞 L` lies over the image of its contraction.
+* {forward}`RingEquiv.under_comap_mapRingEquiv_symm`: for a commuting square of field isomorphisms
+  $`(e_K, e_L)`, the image of an ideal of $`\mathcal{O} L` lies over the image of its contraction.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace RingEquiv
 variable {K L K' L' : Type*} [Field K] [Field L] [Algebra K L]
   [Field K'] [Field L'] [Algebra K' L']
 
-/-- A commuting square of field isomorphisms `(eK, eL)` from `L/K` to `L'/K'` restricts to a
+/-- A commuting square of field isomorphisms {lean}`(eK, eL)` from $`L/K` to $`L'/K'` restricts to a
 commuting square of rings of integers. -/
 theorem algebraMap_comp_mapRingEquiv (eK : K ≃+* K') (eL : L ≃+* L')
     (he : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (eK c)) :
@@ -62,8 +65,8 @@ theorem algebraMap_comp_mapRingEquiv (eK : K ≃+* K') (eL : L ≃+* L')
     IsScalarTower.algebraMap_apply (𝓞 K) K L]
   exact (he _).symm
 
-/-- **Unramifiedness at every height-one prime of the ring of integers transports across compatible
-field isomorphisms.** -/
+/-- *Unramifiedness at every height-one prime of the ring of integers transports across compatible
+field isomorphisms.* -/
 theorem forall_heightOneSpectrum_ringOfIntegers_isUnramifiedAt_iff
     (eK : K ≃+* K') (eL : L ≃+* L')
     (he : (algebraMap K' L').comp (eK : K →+* K') = (eL : L →+* L').comp (algebraMap K L)) :
@@ -73,9 +76,10 @@ theorem forall_heightOneSpectrum_ringOfIntegers_isUnramifiedAt_iff
     (NumberField.RingOfIntegers.mapRingEquiv eK) (NumberField.RingOfIntegers.mapRingEquiv eL)
     (algebraMap_comp_mapRingEquiv eK eL fun c ↦ (RingHom.congr_fun he c).symm)
 
-/-- **The image of a prime lies over the image of the prime below it.** For a commuting square of
-field isomorphisms `(eK, eL)` from `L/K` to `L'/K'`, the ideal of `𝓞 L'` corresponding to an ideal
-`Q` of `𝓞 L` contracts to the ideal of `𝓞 K'` corresponding to the contraction of `Q`. -/
+/-- *The image of a prime lies over the image of the prime below it.* For a commuting square of
+field isomorphisms {lean}`(eK, eL)` from $`L/K` to $`L'/K'`, the ideal of {lean}`𝓞 L'` corresponding
+to an ideal {lean}`Q` of {lean}`𝓞 L` contracts to the ideal of {lean}`𝓞 K'` corresponding to the
+contraction of {lean}`Q`. -/
 theorem under_comap_mapRingEquiv_symm (eK : K ≃+* K') (eL : L ≃+* L')
     (he : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (eK c)) (Q : Ideal (𝓞 L)) :
     (Q.comap ((NumberField.RingOfIntegers.mapRingEquiv eL).symm : 𝓞 L' →+* 𝓞 L)).under (𝓞 K') =
@@ -100,8 +104,8 @@ namespace AlgEquiv
 
 variable {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
 
-/-- A field isomorphism over `K` preserves the existence of a prime of prescribed residue degree
-above a given prime of the ring of integers of `K`. -/
+/-- A field isomorphism over {lean}`K` preserves the existence of a prime of prescribed residue
+degree above a given prime of the ring of integers of {lean}`K`. -/
 theorem exists_inertiaDeg_eq_congr (e : L ≃ₐ[K] L') (v : HeightOneSpectrum (𝓞 K))
     (n : ℕ) :
     (∃ w : HeightOneSpectrum (𝓞 L'), w.under (𝓞 K) = v ∧ w.asIdeal.inertiaDeg (𝓞 K) = n) ↔

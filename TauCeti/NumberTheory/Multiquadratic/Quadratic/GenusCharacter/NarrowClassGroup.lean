@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Narrow
 public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.CoprimeRepresentative
 import Mathlib.GroupTheory.Congruence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters on the narrow class group
@@ -17,20 +20,23 @@ is coprime to a chosen product of prime discriminants. This file uses coprime re
 descend that arithmetic character to the whole narrow class group. The resulting homomorphism is
 the character package needed for the lower bound in the real quadratic genus-theory formula.
 
-The construction follows Cox, *Primes of the Form `x² + ny²`*, §3.B, and Lemmermeyer,
-*Reciprocity Laws*, §2.2. The coprime-ideal character and the strong-approximation representative
+The construction follows Cox, _Primes of the Form $`x^2 + ny^2`_, §3.B, and Lemmermeyer,
+_Reciprocity Laws_, §2.2. The coprime-ideal character and the strong-approximation representative
 theorem used here are developed in the preceding Tau Ceti modules.
 
 ## Main results
 
-* `genusCharFunCoprimeIdealHom_eq_of_mk0_eq`: the coprime-ideal character is constant on fibres of
-  the map to the narrow class group.
-* `genusCharFunNarrowClassGroupHom`: the descended genus character on `Cl⁺(K)`.
-* `genusCharFunNarrowClassGroupHom_mk0`: its computation on a coprime integral ideal.
-* `genusCharFunNarrowClassGroupHom_mk0_eq_primeDiscriminantCharFun_absNorm`: the singleton
-  character evaluated at an ideal whose norm is coprime to the selected prime discriminant.
-* `genusCharFunNarrowClassGroupHom_eq_prod_singleton`: a subset-indexed narrow genus character is
-  the product of its singleton characters.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunCoprimeIdealHom_eq_of_mk0_eq)}`genusCharFunCoprimeIdealHom_eq_of_mk0_eq`:
+  the coprime-ideal character is constant on fibres of the map to the narrow class group.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom)}`genusCharFunNarrowClassGroupHom`:
+  the descended genus character on $`\operatorname{Cl}^+(K)`.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom_mk0)}`genusCharFunNarrowClassGroupHom_mk0`:
+  its computation on a coprime integral ideal.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom_mk0_eq_primeDiscriminantCharFun_absNorm)}`genusCharFunNarrowClassGroupHom_mk0_eq_primeDiscriminantCharFun_absNorm`:
+  the singleton character evaluated at an ideal whose norm is coprime to the selected prime
+  discriminant.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom_eq_prod_singleton)}`genusCharFunNarrowClassGroupHom_eq_prod_singleton`:
+  a subset-indexed narrow genus character is the product of its singleton characters.
 -/
 
 public section
@@ -62,7 +68,7 @@ private theorem genusCharFunCoprimeIdealClassMap_surjective {t : Finset ℤ}
 
 variable {θ : 𝓞 K} {d : ℤ}
 
-/-- **Coprime genus characters are constant on narrow-class fibres.**
+/-- *Coprime genus characters are constant on narrow-class fibres.*
 
 The character has the same value on any two coprime integral ideals with the same narrow ideal
 class. This fibre invariance is what allows the character to descend from coprime ideals to the
@@ -125,11 +131,12 @@ theorem genusCharFunCoprimeIdealHom_eq_of_mk0_eq
     simpa only [JA, map_mul] using hcharJA
   exact mul_right_cancel (hprodIA.trans hprodJA.symm)
 
-/-- **The genus character on the narrow class group.**
+/-- *The genus character on the narrow class group.*
 
-For a factor `t` of a prime-discriminant factorization, this is the homomorphism
-`Cl⁺(K) → ℤˣ` obtained by evaluating a coprime integral representative. Its definition is
-independent of the representative by `genusCharFunCoprimeIdealHom_eq_of_mk0_eq`.
+For a factor {lean}`t` of a prime-discriminant factorization, this is the homomorphism
+$`\operatorname{Cl}^+(K) \to \mathbb{Z}^x` obtained by evaluating a coprime integral representative.
+Its definition is independent of the representative by
+{name}`genusCharFunCoprimeIdealHom_eq_of_mk0_eq`.
 -/
 noncomputable def genusCharFunNarrowClassGroupHom
     {s t : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
@@ -185,10 +192,11 @@ noncomputable def genusCharFunNarrowClassGroupHom
   rw [he]
   exact Con.lift_mk' hχ I
 
-/-- **The genus character of an ideal is its character at the absolute norm.**
-Let `D = ∏ P ∈ s, P` be the prime-discriminant factorization for `K = ℚ(√d)`. If a nonzero
-integral ideal `I` has absolute norm coprime to `P`, then the singleton genus character of its
-narrow class at `P ∈ s` is `primeDiscriminantCharFun P (absNorm I)`. -/
+/-- *The genus character of an ideal is its character at the absolute norm.* Let
+$`D = \prod_{P \in s} P` be the prime-discriminant factorization for $`K = \mathbb{Q}(\sqrt{d})`. If
+a nonzero integral ideal {lean}`I` has absolute norm coprime to {lean}`P`, then the singleton genus
+character of its narrow class at $`P \in s` is
+$`\operatorname{primeDiscriminantCharFun}(P, \operatorname{absNorm}(I))`. -/
 @[simp] theorem genusCharFunNarrowClassGroupHom_mk0_eq_primeDiscriminantCharFun_absNorm
     {s : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s,
@@ -213,10 +221,10 @@ narrow class at `P ∈ s` is `primeDiscriminantCharFun P (absNorm I)`. -/
     ← genusCharFunNarrowClassGroupHom_mk0 hs heven hprod hmin hgen hsf
       (Finset.singleton_subset_iff.mpr hP) I']
 
-/-- A genus character indexed by a set `t` of prime discriminants is the product of the
-characters indexed by the singletons in `t`.
+/-- A genus character indexed by a set {lean}`t` of prime discriminants is the product of the
+characters indexed by the singletons in {lean}`t`.
 
-Although this is immediate for the arithmetic function `genusCharFun`, the narrow-class-group
+Although this is immediate for the arithmetic function {name}`genusCharFun`, the narrow-class-group
 characters are defined using coprime representatives. The statement records that their descent
 preserves the same product decomposition. -/
 theorem genusCharFunNarrowClassGroupHom_eq_prod_singleton

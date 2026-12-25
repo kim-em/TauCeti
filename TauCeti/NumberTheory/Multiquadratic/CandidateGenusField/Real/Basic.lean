@@ -14,41 +14,45 @@ import TauCeti.FieldTheory.AlgHom
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.GaloisGroup
 import TauCeti.NumberTheory.RamificationInertia.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-field candidate of a real quadratic field
 
-For positive squarefree nonsquare `d`, the prime-discriminant compositum `candidateGenusField hd`
-is the narrow genus field of `ℚ(√d)`, but it can ramify at the real places. Its maximal totally
-real subfield is the candidate for the ordinary genus field. This file defines that field and
-relates it to the embedded quadratic base. Since the full compositum is unramified over the base
-at every finite prime, its real subfield is too.
+For positive squarefree nonsquare $`d`, the prime-discriminant compositum
+{name}`TauCeti.Multiquadratic.candidateGenusField` is the narrow genus field of
+$`\mathbb{Q}(\sqrt{d})`, but it can ramify at the real places. Its
+maximal totally real subfield is the candidate for the ordinary genus field. This file defines that
+field and relates it to the embedded quadratic base. Since the full compositum is unramified over
+the base at every finite prime, its real subfield is too.
 
 The key archimedean fact is intrinsic: an extension of a totally real field is unramified at all
 infinite places exactly when it is totally real. Consequently every abelian Galois extension of
-`ℚ` containing the chosen square root and unramified everywhere over the quadratic base maps into
-this maximal real subfield.
+$`\mathbb{Q}` containing the chosen square root and unramified everywhere over the quadratic base
+maps into this maximal real subfield.
 
-The construction is classical; see F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*,
-Section 2.2, and D. A. Cox, *Primes of the Form x² + ny²*, Section 6.A.
+The construction is classical; see F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_,
+Section 2.2, and D. A. Cox, _Primes of the Form x² + ny²_, Section 6.A.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.candidateGenusFieldReal`: the maximal totally real subfield of the
-  prime-discriminant compositum.
-* `TauCeti.Multiquadratic.candidateGenusFieldRealBaseRoot`: its chosen square root of `d`.
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldReal`: the maximal totally real subfield of
+  the prime-discriminant compositum.
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldRealBaseRoot`: its chosen square root of $`d`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.candidateGenusFieldBase_le_candidateGenusFieldReal`: the real quadratic
-  base lies in the real candidate.
-* `TauCeti.Multiquadratic.isAbelianGalois_candidateGenusFieldReal`: the real candidate is abelian
-  and Galois over `ℚ`.
-* `TauCeti.Multiquadratic.isUnramifiedIn_candidateGenusFieldReal`: the real candidate is
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldBase_le_candidateGenusFieldReal`: the real
+  quadratic base lies in the real candidate.
+* {forward}`TauCeti.Multiquadratic.isAbelianGalois_candidateGenusFieldReal`: the real candidate is
+  abelian and Galois over $`\mathbb{Q}`.
+* {forward}`TauCeti.Multiquadratic.isUnramifiedIn_candidateGenusFieldReal`: the real candidate is
   unramified over its quadratic base at every finite prime.
-* `TauCeti.Multiquadratic.exists_algHom_candidateGenusFieldReal`: every abelian Galois extension
-  of `ℚ` containing the chosen square root and unramified over the quadratic base at all places
-  embeds into the real candidate.
+* {forward}`TauCeti.Multiquadratic.exists_algHom_candidateGenusFieldReal`: every abelian Galois
+  extension of $`\mathbb{Q}` containing the chosen square root and unramified over the quadratic
+  base at all places embeds into the real candidate.
 -/
 
 public section
@@ -60,10 +64,10 @@ namespace TauCeti.Multiquadratic
 
 variable {d : ℤ}
 
-/-- **The ordinary genus-field candidate of a real quadratic field.** This is the maximal totally
-real subfield of the prime-discriminant compositum. It is viewed as an intermediate field over
-`ℚ`; rational elements belong because every embedding into `ℂ` fixes them and hence has real
-image. -/
+/-- *The ordinary genus-field candidate of a real quadratic field.* This is the maximal totally real
+subfield of the prime-discriminant compositum. It is viewed as an intermediate field over
+$`\mathbb{Q}`; rational elements belong because every embedding into $`\mathbb{C}` fixes them and
+hence has real image. -/
 noncomputable def candidateGenusFieldReal (hd : Squarefree d) :
     IntermediateField ℚ (candidateGenusField hd) :=
   (maximalRealSubfield (candidateGenusField hd)).toIntermediateField fun q => by
@@ -80,7 +84,8 @@ noncomputable def candidateGenusFieldReal (hd : Squarefree d) :
     rw [← mem_maximalRealSubfield_iff x]
     exact Set.ext_iff.mp (Subfield.coe_toIntermediateField (maximalRealSubfield _) _) x
 
-/-- For positive `d`, the subfield generated by the chosen square root of `d` is totally real. -/
+/-- For positive {lean}`d`, the subfield generated by the chosen square root of {lean}`d` is totally
+real. -/
 theorem isTotallyReal_candidateGenusFieldBase (hd : Squarefree d)
     (hpos : 0 < d) : IsTotallyReal (candidateGenusFieldBase hd) :=
   NumberField.isTotallyReal_of_sq_ratCast_of_nonneg
@@ -92,7 +97,7 @@ theorem isTotallyReal_candidateGenusFieldBase (hd : Squarefree d)
       norm_num)
     (adjoin_candidateGenusFieldBaseGen_eq_top hd) (by exact_mod_cast hpos.le)
 
-/-- **The embedded base generated by the chosen root lies in the real genus-field candidate.** -/
+/-- *The embedded base generated by the chosen root lies in the real genus-field candidate.* -/
 theorem candidateGenusFieldBase_le_candidateGenusFieldReal (hd : Squarefree d)
     (hpos : 0 < d) :
     candidateGenusFieldBase hd ≤ candidateGenusFieldReal hd := by
@@ -100,7 +105,8 @@ theorem candidateGenusFieldBase_le_candidateGenusFieldReal (hd : Squarefree d)
     isTotallyReal_candidateGenusFieldBase hd hpos
   exact IsTotallyReal.le_maximalRealSubfield (candidateGenusFieldBase hd).toSubfield
 
-/-- The chosen square root of `d`, regarded as an element of the real genus-field candidate. -/
+/-- The chosen square root of {lean}`d`, regarded as an element of the real genus-field candidate.
+-/
 noncomputable def candidateGenusFieldRealBaseRoot (hd : Squarefree d)
     (hpos : 0 < d) :
     candidateGenusFieldReal hd :=
@@ -109,14 +115,14 @@ noncomputable def candidateGenusFieldRealBaseRoot (hd : Squarefree d)
       (candidateGenusFieldBaseRoot_mem hd)⟩
 
 /-- The chosen root in the real candidate coerces to
-`candidateGenusFieldBaseRoot hd`. -/
+{lean}`candidateGenusFieldBaseRoot hd`. -/
 @[simp] theorem coe_candidateGenusFieldRealBaseRoot (hd : Squarefree d)
     (hpos : 0 < d) :
     (candidateGenusFieldRealBaseRoot hd hpos : candidateGenusField hd) =
       candidateGenusFieldBaseRoot hd :=
   (rfl)
 
-/-- The chosen root in the real candidate squares to `d`. -/
+/-- The chosen root in the real candidate squares to {lean}`d`. -/
 @[simp] theorem candidateGenusFieldRealBaseRoot_sq (hd : Squarefree d)
     (hpos : 0 < d) :
     candidateGenusFieldRealBaseRoot hd hpos ^ 2 =
@@ -131,13 +137,13 @@ noncomputable instance isTotallyReal_candidateGenusFieldReal (hd : Squarefree d)
     IsTotallyReal (candidateGenusFieldReal hd) :=
   isTotallyReal_maximalRealSubfield
 
-/-- The real genus-field candidate is an abelian Galois extension of `ℚ`. -/
+/-- The real genus-field candidate is an abelian Galois extension of $`\mathbb{Q}`. -/
 noncomputable instance isAbelianGalois_candidateGenusFieldReal (hd : Squarefree d) :
     IsAbelianGalois ℚ (candidateGenusFieldReal hd) :=
   inferInstance
 
 /-- The quadratic subfield generated by the chosen base root inside the real candidate has degree
-two over `ℚ`. -/
+two over $`\mathbb{Q}`. -/
 theorem finrank_adjoin_candidateGenusFieldRealBaseRoot (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) (hpos : 0 < d) :
     Module.finrank ℚ
@@ -179,9 +185,10 @@ private theorem candidateGenusFieldRealBaseEquiv_commutes (hd : Squarefree d)
     IntermediateField.equivOfEq_apply, IntermediateField.coe_equivMap_apply]
   rw [IntermediateField.coe_val]
 
-/-- **The real genus-field candidate is unramified over its quadratic base at every finite
-place.** This descends from finite-place unramifiedness of the full prime-discriminant compositum;
-the canonical equivalence between the two copies of `ℚ(√d)` then identifies the base rings. -/
+/-- *The real genus-field candidate is unramified over its quadratic base at every finite place.*
+This descends from finite-place unramifiedness of the full prime-discriminant compositum; the
+canonical equivalence between the two copies of $`\mathbb{Q}(\sqrt{d})` then identifies the base
+rings. -/
 theorem isUnramifiedIn_candidateGenusFieldReal (hd : Squarefree d) (hpos : 0 < d)
     (q : Ideal (𝓞 (adjoin ℚ {candidateGenusFieldRealBaseRoot hd hpos} :
       IntermediateField ℚ (candidateGenusFieldReal hd)))) :
@@ -238,12 +245,12 @@ theorem isUnramifiedAtInfinitePlaces_candidateGenusFieldReal (hd : Squarefree d)
       (candidateGenusFieldReal hd) :=
   IsTotallyReal.isUnramifiedAtInfinitePlaces
 
-/-- **Every abelian Galois extension of `ℚ` containing the chosen square root and unramified
-everywhere over the quadratic base embeds into the real candidate.** The narrow genus-field
-maximality first embeds it into the full prime-discriminant compositum. Unramifiedness at infinity
-over the real quadratic base makes the source totally real, so its image lies in the maximal
-totally real subfield. The embedding can then be adjusted to carry the chosen square root to the
-chosen root in the real candidate. -/
+/-- *Every abelian Galois extension of $`\mathbb{Q}` containing the chosen square root and
+unramified everywhere over the quadratic base embeds into the real candidate.* The narrow
+genus-field maximality first embeds it into the full prime-discriminant compositum. Unramifiedness
+at infinity over the real quadratic base makes the source totally real, so its image lies in the
+maximal totally real subfield. The embedding can then be adjusted to carry the chosen square root to
+the chosen root in the real candidate. -/
 theorem exists_algHom_candidateGenusFieldReal {M : Type*} [Field M] [NumberField M]
     [IsAbelianGalois ℚ M] (hd : Squarefree d) (hnsq : ¬ IsSquare ((d : ℤ) : ℚ))
     (hpos : 0 < d) {z : M} (hz : z ^ 2 = algebraMap ℤ M d)

@@ -7,29 +7,32 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.PolarizedPeriodMap.ThetaProduct
 import TauCeti.Analysis.Complex.AppellHumbert.Torsion.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann's theta relation for theta tori
 
-For a theta torus `x` with `T = D.dualTorsion` and theta products
-`P(a, b, μ; w, z) = Π_k θ_{μ_k} (a_k z + b_k w)`, the twisted translation of the factors by `a_k u`,
-with `u = a_s` a point over `s ∈ T`, shifts the indices by `a_k s` up to a phase
-(`TauCeti.PolarizedPeriodMap.prod_twistedTranslate_thetaCoord`). For products with the same
-weighted index `t` the phases for `s` and `-s` cancel within each summand, so Riemann's theta
-relation follows from Riemann's relation for products along Riemann tuples,
-`AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`.
+For a theta torus $`x` with $`T = \operatorname{dualTorsion}(D)` and theta products
+$`P(a, b, \mu; w, z) = \prod_k \theta_{\mu_k}(a_k z + b_k w)`, the twisted translation of the
+factors by $`a_k u`, with $`u = a_s` a point over $`s \in T`, shifts the indices by $`a_k s` up to a
+phase ({name}`TauCeti.PolarizedPeriodMap.prod_twistedTranslate_thetaCoord`). For products with the
+same weighted index $`t` the phases for $`s` and $`-s` cancel within each summand, so Riemann's
+theta relation follows from Riemann's relation for products along Riemann tuples,
+{name (full := TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod)}`AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`.
 
 ## Main results
 
-* `TauCeti.PolarizedPeriodMap.circleExp_riemannForm_rescaledBeta_mul_neg_eq_one`: the phases of
-  the twisted translations by `u` and `-u` cancel.
-* `TauCeti.PolarizedPeriodMap.IsThetaTorus.sqrt_relIndex_mul_finsum_thetaProduct_mul_thetaProduct`:
+* {forward}`TauCeti.PolarizedPeriodMap.circleExp_riemannForm_rescaledBeta_mul_neg_eq_one`: the
+  phases of the twisted translations by $`u` and $`-u` cancel.
+* {forward}`TauCeti.PolarizedPeriodMap.IsThetaTorus.sqrt_relIndex_mul_finsum_thetaProduct_mul_thetaProduct`:
   Riemann's theta relation.
 
 ## Attribution
 
-Adapted from `New.ThetaTori.ThetaTorus.riemann_relation` in grh-lean (Apache 2.0, Copyright 2026
-Anthropic, PBC),
+Adapted from the source's Riemann relation theorem for theta tori in grh-lean (Apache 2.0, Copyright
+2026 Anthropic, PBC),
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean
 Here the relation follows from that for products along Riemann tuples.
 -/
@@ -47,9 +50,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} {φ
   {ℓ : Matrix n n ℂ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {x : PolarizedPeriodMap D g ℓ V} {K : Type*} [Fintype K]
 
-/-- **The phases at `u` and `-u` cancel.** For `u ∈ Λ_T`, the phases of the twisted translations
-of theta products (`TauCeti.PolarizedPeriodMap.prod_twistedTranslate_thetaCoord`) by `-u` and by
-`u` multiply to `1`, as `E_B (u, β₁ u)` is an integer. -/
+/-- *The phases at {lean}`u` and $`-u` cancel.* For $`u \in \Lambda_T`, the phases of the twisted
+translations of theta products ({name}`TauCeti.PolarizedPeriodMap.prod_twistedTranslate_thetaCoord`)
+by $`-u` and by {lean}`u` multiply to $`1`, as $`E_B(u, \beta_1 u)` is an integer. -/
 theorem circleExp_riemannForm_rescaledBeta_mul_neg_eq_one {u : V}
     (hu : u ∈ x.latticeOver D.dualTorsion) (m : ℕ) (v : V) :
     Circle.exp (π * x.form.riemannForm (-u)
@@ -66,12 +69,14 @@ theorem circleExp_riemannForm_rescaledBeta_mul_neg_eq_one {u : V}
   rw [mul_mul_mul_comm, ← mul_pow, ← Circle.exp_add, ← two_mul, ← mul_assoc 2,
     Circle.exp_two_pi_mul_int, one_pow, one_mul, inv_mul_cancel]
 
-/-- **Riemann's theta relation.** Let `x` be a theta torus, `ϑ` and `ϑ'` theta functions of
-`(B, χ_D)` for `Λ_{T[r]}`, `Σ_k conj (a_k) a_k = Σ_j conj (a'_j) a'_j = r`,
-`Σ_k conj (a_k) b_k = Σ_j conj (a'_j) b'_j = 0` and `Σ_k conj (a_k) μ_k = Σ_j conj (a'_j) μ'_j = t`.
-For the theta products `P` of `ϑ` and `P'` of `ϑ'`,
-`√[T : T[r]] Σ_{s ∈ T} P'(a', b', a' (-s) + μ'; w', z) P(a, b, a s + μ; w, z')` is
-`|T| P(a, b, μ; w, z) P'(a', b', μ'; w', z')`. -/
+/-- *Riemann's theta relation.* Let {lean}`x` be a theta torus, {lean}`ϑ` and {lean}`ϑ'` theta
+functions of $`(B, \chi_D)` for $`\Lambda_{T[r]}`,
+$`\sum_k \operatorname{conj}(a_k) a_k = \sum_j \operatorname{conj}(a'_j) a'_j = r`,
+$`\sum_k \operatorname{conj}(a_k) b_k = \sum_j \operatorname{conj}(a'_j) b'_j = 0` and
+$`\sum_k \operatorname{conj}(a_k) \mu_k = \sum_j \operatorname{conj}(a'_j) \mu'_j = t`. For the
+theta products $`P` of {lean}`ϑ` and $`P'` of {lean}`ϑ'`,
+$`\sqrt{[T : T[r]]} \sum_{s \in T} P'(a', b', a'(-s) + \mu'; w', z) P(a, b, a s + \mu; w, z')` is
+$`|T| P(a, b, \mu; w, z) P'(a', b', \mu'; w', z')`. -/
 theorem IsThetaTorus.sqrt_relIndex_mul_finsum_thetaProduct_mul_thetaProduct (hx : x.IsThetaTorus)
     {ϑ ϑ' : V → ℂ} (hϑ : ϑ ∈ (x.appellHumbertData (x.latticeOver D.rTorsion)
       (x.latticeOver_mono D.rTorsion_le_lagrangian)).thetaSpace)

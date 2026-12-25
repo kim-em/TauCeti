@@ -14,29 +14,34 @@ public import TauCeti.NumberTheory.RamificationInertia.Tower
 import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 import TauCeti.NumberTheory.NumberField.Frobenius.Tower
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin symbol of an unramified prime
 
 For a finite Galois extension of number fields, this file attaches to an unramified
 prime ideal of the base the conjugacy class of its arithmetic Frobenius elements.
-The definition uses Mathlib's `IsArithFrobAt` and `arithFrobAt`; no Frobenius
+The definition uses Mathlib's {name}`IsArithFrobAt` and {name}`arithFrobAt`; no Frobenius
 predicate or representative is introduced here.
 
-The construction follows Jürgen Neukirch, *Algebraic Number Theory*, Chapter I, §9,
+The construction follows Jürgen Neukirch, _Algebraic Number Theory_, Chapter I, §9,
 Exercise 2.
 
 The same reference gives functoriality in a normal tower: restriction maps the Artin symbol of
-`L/K` to the Artin symbol of `M/K`. Unramifiedness in the intermediate extension is derived from
+$`L/K` to the Artin symbol of $`M/K`. Unramifiedness in the intermediate extension is derived from
 unramifiedness in the top extension, rather than assumed separately.
 
-Raising the base field is the companion law, and it takes a power: for `K ⊆ M ⊆ L`, the symbol
-of a prime of `𝓞 M` above `𝔭`, read inside `Gal(L/K)`, is the `f(𝔓/𝔭)`-th power of the symbol of
-`𝔭`. Stated on conjugacy classes it names no prime of `𝓞 L` and no Frobenius representative, both
-of which the element-level form in `TauCeti.NumberTheory.NumberField.Frobenius.Tower` fixes.
+Raising the base field is the companion law, and it takes a power: for $`K \subseteq M \subseteq L`,
+the symbol of a prime of $`\mathcal{O} M` above $`\mathfrak{p}`, read inside
+$`\operatorname{Gal}(L/K)`, is the $`f(\mathfrak{P}/\mathfrak{p})`-th power of the symbol of
+$`\mathfrak{p}`. Stated on conjugacy classes it names no prime of $`\mathcal{O} L` and no Frobenius
+representative, both of which the element-level form in
+{module}`TauCeti.NumberTheory.NumberField.Frobenius.Tower` fixes.
 
-Finally, the symbol detects complete splitting: it is the identity class exactly when the
-residue degree is one, equivalently when `𝓞 L` has `[L : K]` primes above `𝔭`.
+Finally, the symbol detects complete splitting: it is the identity class exactly when the residue
+degree is one, equivalently when $`\mathcal{O} L` has $`[L : K]` primes above $`\mathfrak{p}`.
 -/
 
 public section
@@ -48,10 +53,10 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The arithmetic Artin symbol at a prime ideal unramified in `L`.
+/-- The arithmetic Artin symbol at a prime ideal unramified in {lean}`L`.
 
 The value is the conjugacy class of Mathlib's coherently chosen arithmetic Frobenius at
-one prime above `𝔭`; the unramifiedness proof is an argument, so the symbol is only
+one prime above {lean}`𝔭`; the unramifiedness proof is an argument, so the symbol is only
 defined at unramified primes.
 -/
 noncomputable def artinSymbol {L : Type*} [Field L] [NumberField L] [Algebra K L]
@@ -64,9 +69,9 @@ noncomputable def artinSymbol {L : Type*} [Field L] [NumberField L] [Algebra K L
   let _ : Algebra.IsUnramifiedAt (𝓞 K) P.val := hur P.val
   exact ConjClasses.mk (arithFrobAt (𝓞 K) (L ≃ₐ[K] L) P.val)
 
-/-- Every arithmetic Frobenius at a prime over `𝔭` represents `artinSymbol 𝔭 hur`.
+/-- Every arithmetic Frobenius at a prime over {lean}`𝔭` represents {lean}`artinSymbol 𝔭 hur`.
 
-Thus the definition is independent of the prime chosen above `𝔭` and of the chosen
+Thus the definition is independent of the prime chosen above {lean}`𝔭` and of the chosen
 Frobenius at that prime, as required for a conjugacy-class-valued symbol.
 -/
 theorem artinSymbol_eq_mk_of_isArithFrobAt {L : Type*} [Field L] [NumberField L] [Algebra K L]
@@ -118,10 +123,10 @@ theorem artinSymbol_eq_mk_of_isArithFrobAt {L : Type*} [Field L] [NumberField L]
     simpa [galRestrict_apply, algebraMap_galRestrict_apply] using hQ''
   simpa [hQeq] using hconj
 
-/-- **The Artin symbol is functorial under restriction to a normal subextension.** For a normal
-tower `L/M/K`, applying restriction to the conjugacy class `artinSymbol 𝔭` for `L/K` gives the
-Artin symbol for `M/K`. The latter's unramifiedness witness is derived canonically from the
-hypothesis for `L/K`. -/
+/-- *The Artin symbol is functorial under restriction to a normal subextension.* For a normal tower
+$`L/M/K`, applying restriction to the conjugacy class {name}`artinSymbol` at {lean}`𝔭` for $`L/K`
+gives the Artin symbol for $`M/K`. The latter's unramifiedness witness is derived canonically from
+the hypothesis for $`L/K`. -/
 theorem artinSymbol_map_restrictNormalHom {M L : Type*} [Field M] [NumberField M]
     [Field L] [NumberField L] [Algebra K M] [Algebra M L] [Algebra K L]
     [IsScalarTower K M L] [IsGalois K L] [IsGalois K M]
@@ -151,8 +156,8 @@ theorem artinSymbol_map_restrictNormalHom {M L : Type*} [Field M] [NumberField M
   -- rule for `ConjClasses.map` on representatives.
   exact ConjClasses.map_mk _ σ
 
-/-- Every representative of `artinSymbol 𝔭 hur` is an arithmetic Frobenius at some prime above
-`𝔭`. -/
+/-- Every representative of {lean}`artinSymbol 𝔭 hur` is an arithmetic Frobenius at some prime above
+{lean}`𝔭`. -/
 theorem exists_isArithFrobAt_of_artinSymbol_eq_mk {L : Type*} [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal]
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭],
@@ -170,21 +175,23 @@ theorem exists_isArithFrobAt_of_artinSymbol_eq_mk {L : Type*} [Field L] [NumberF
 section IsoOfExtensions
 
 /-!
-### Transport along an isomorphism of extensions
+## Transport along an isomorphism of extensions
 
-An isomorphism `e : L ≃ₐ[K] L'` of extensions of `K` induces `𝓞 L ≃ₐ[𝓞 K] 𝓞 L'`, and everything
-`artinSymbol` is built from travels along it: the primes above `𝔭`, their unramifiedness, and the
-Frobenius condition. The symbol itself is therefore equivariant for the induced isomorphism
-`AlgEquiv.autCongr e` of Galois groups.
+An isomorphism $`e : L \to L'` of extensions of $`K` (a $`K`-algebra isomorphism, an
+{name}`AlgEquiv`) induces an $`\mathcal{O}_K`-algebra isomorphism
+$`\mathcal{O}_L \simeq_{\mathcal{O}_K} \mathcal{O}_{L'}`, and everything
+{forward}`artinSymbol` is built from travels along it: the primes above $`\mathfrak{p}`, their
+unramifiedness, and the Frobenius condition. The symbol itself is therefore equivariant for the
+induced isomorphism of Galois groups, {name}`AlgEquiv.autCongr` applied to $`e`.
 -/
 
 variable {L L' : Type*} [Field L] [Algebra K L] [Field L'] [Algebra K L']
 
 variable [NumberField L] [IsGalois K L] [NumberField L'] [IsGalois K L']
 
-/-- **The Artin symbol is equivariant under an isomorphism of extensions.** For `e : L ≃ₐ[K] L'`,
-the symbol computed in `L'` is the image of the one computed in `L` under the induced isomorphism
-`AlgEquiv.autCongr e` of Galois groups. -/
+/-- *The Artin symbol is equivariant under an isomorphism of extensions.* For
+{lean}`e : L ≃ₐ[K] L'`, the symbol computed in {lean}`L'` is the image of the one computed in
+{lean}`L` under the induced isomorphism {lean}`AlgEquiv.autCongr e` of Galois groups. -/
 theorem artinSymbol_eq_map_autCongr (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal] (e : L ≃ₐ[K] L')
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭], Algebra.IsUnramifiedAt (𝓞 K) Q)
     (hur' : ∀ (Q : Ideal (𝓞 L')) [Q.IsPrime] [Q.LiesOver 𝔭], Algebra.IsUnramifiedAt (𝓞 K) Q) :
@@ -215,10 +222,12 @@ and complete splitting.
 
 variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
 
-/-- **The Artin symbol is trivial exactly at residue degree one.** For a prime `Q` of `𝓞 L` above
-an unramified `𝔭`, the Artin symbol of `𝔭` is the identity class if and only if `f(Q/𝔭) = 1`.
+/-- *The Artin symbol is trivial exactly at residue degree one.* For a prime {lean}`Q` of
+{lean}`𝓞 L` above an unramified {lean}`𝔭`, the Artin symbol of {lean}`𝔭` is the identity class if
+and only if $`f(Q/\mathfrak{p}) = 1`.
 
-The residue degree is common to all primes above `𝔭`, so the choice of `Q` is immaterial. -/
+The residue degree is common to all primes above {lean}`𝔭`, so the choice of {lean}`Q` is
+immaterial. -/
 theorem artinSymbol_eq_one_iff_inertiaDeg_eq_one (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal]
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭], Algebra.IsUnramifiedAt (𝓞 K) Q)
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭] :
@@ -230,9 +239,9 @@ theorem artinSymbol_eq_one_iff_inertiaDeg_eq_one (𝔭 : Ideal (𝓞 K)) [𝔭.I
     ConjClasses.mk_eq_mk_iff_isConj, isConj_one_left, ← orderOf_eq_one_iff,
     orderOf_eq_inertiaDeg_of_isArithFrobAt Q hσ]
 
-/-- **The Artin symbol is trivial exactly at the completely split primes.** For `𝔭` unramified in
-`L`, the Artin symbol of `𝔭` is the identity class if and only if `𝔭` splits completely, that is,
-`𝓞 L` has `[L : K]` primes above `𝔭`.
+/-- *The Artin symbol is trivial exactly at the completely split primes.* For {lean}`𝔭` unramified
+in {lean}`L`, the Artin symbol of {lean}`𝔭` is the identity class if and only if {lean}`𝔭` splits
+completely, that is, {lean}`𝓞 L` has $`[L : K]` primes above {lean}`𝔭`.
 
 A caller who knows the prime count therefore knows the symbol, and conversely. -/
 theorem artinSymbol_eq_one_iff_ncard_primesOver_eq_finrank (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal]
@@ -254,26 +263,29 @@ section BaseChange
 /-!
 ### Raising the base field
 
-The companion to `artinSymbol_map_restrictNormalHom`. That law shrinks the top field of a normal
-tower and takes no power; this one raises the base field and takes the power `f(𝔓/𝔭)`.
+The companion to {forward}`artinSymbol_map_restrictNormalHom`. That law shrinks the top field of a
+normal tower and takes no power; this one raises the base field and takes the power
+$`f(\mathfrak{P}/\mathfrak{p})`.
 -/
 
-/-- **Raising the base field raises the Artin symbol to the residue degree.** For number fields
-`K ⊆ M ⊆ L` with `L / K` Galois, `𝔭` a prime of `𝓞 K` unramified in `L / K`, and `𝔓` a prime of
-`𝓞 M` over it: the Artin symbol of `𝔓` for `L / M`, read inside `Gal(L/K)` along
-`AlgEquiv.restrictScalarsHom`, is the `f(𝔓/𝔭)`-th power of the Artin symbol of `𝔭` for `L / K`.
+/-- *Raising the base field raises the Artin symbol to the residue degree.* For number fields
+$`K \subseteq M \subseteq L` with $`L / K` Galois, {lean}`𝔭` a prime of {lean}`𝓞 K` unramified in
+$`L / K`, and {lean}`𝔓` a prime of {lean}`𝓞 M` over it: the Artin symbol of {lean}`𝔓` for $`L / M`,
+read inside $`\operatorname{Gal}(L/K)` along {name}`AlgEquiv.restrictScalarsHom`, is the
+$`f(\mathfrak{P}/\mathfrak{p})`-th power of the Artin symbol of {lean}`𝔭` for $`L / K`.
 
-Only the `L / K` hypothesis is asked for. Unramifiedness of `𝔓` in `L / M` follows from it: a
-prime of `𝓞 L` above `𝔓` lies above `𝔭`, so it is unramified over `𝓞 K`, and
-`Algebra.IsUnramifiedAt.of_restrictScalars` drops the base to `𝓞 M`.
+Only the $`L / K` hypothesis is asked for. Unramifiedness of {lean}`𝔓` in $`L / M` follows from it:
+a prime of {lean}`𝓞 L` above {lean}`𝔓` lies above {lean}`𝔭`, so it is unramified over {lean}`𝓞 K`,
+and {name}`Algebra.IsUnramifiedAt.of_restrictScalars` drops the base to {lean}`𝓞 M`.
 
-This is the conjugacy-class form of `NumberField.restrictScalars_arithFrobAt_eq_pow_inertiaDeg`.
-The gain over that element-level statement is that the choice it makes disappears. It is an
-identity at a *particular* prime `Q` of `𝓞 L`; there is only one choice there, since at a fixed
-unramified prime the Frobenius is uniquely determined, but the identity does fail for a conjugate
-of `σ`, which need not stabilize `Q`. Passing to conjugacy classes quotients by that choice and
-so never has to name the Frobenius it determines — which is the form a Frobenius-class argument
-can use, having no prime in hand. -/
+This is the conjugacy-class form of
+{name}`NumberField.restrictScalars_arithFrobAt_eq_pow_inertiaDeg`. The gain over that element-level
+statement is that the choice it makes disappears. It is an identity at a _particular_ prime $`Q` of
+{lean}`𝓞 L`; there is only one choice there, since at a fixed unramified prime the Frobenius is
+uniquely determined, but the identity does fail for a conjugate of $`\sigma`, which need not
+stabilize $`Q`. Passing to conjugacy classes quotients by that choice and so never has to name the
+Frobenius it determines — which is the form a Frobenius-class argument can use, having no prime in
+hand. -/
 theorem artinSymbol_map_restrictScalarsHom_eq_pow_inertiaDeg {M L : Type*} [Field M]
     [NumberField M] [Field L] [NumberField L] [Algebra K M] [Algebra M L] [Algebra K L]
     [IsScalarTower K M L] [IsGalois K L]

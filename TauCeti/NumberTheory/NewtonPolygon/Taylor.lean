@@ -9,35 +9,39 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import TauCeti.NumberTheory.NewtonPolygon.Slopes
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.Analysis.Convex.Sequence.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons under a translation of the unknown
 
-Let `v` be a real additive valuation on a ring `R` and `P = ∑ aₙ Yⁿ ∈ R[Y]`. The translation
-`Y ↦ Y + c`, the Taylor shift `Polynomial.taylor c`, has coefficients
-`∑ₖ (k + m).choose m • (a_{k + m} cᵏ)`. If `v c ≥ -σ`, each such term lies on or above the
-supporting line of slope `σ` of `P`, so this line stays below the coefficient heights of
-`P (Y + c)`. Translating back by `-c` gives the reverse bound: the supporting values of slope
-`σ ≥ -v c` do not change.
+Let $`v` be a real additive valuation on a ring $`R` and $`P = \sum a_n Y^n \in R[Y]`. The
+translation $`Y \mapsto Y + c`, the Taylor shift {name}`Polynomial.taylor` $`c`, has coefficients
+$`\sum_k \binom{k + m}{m} \cdot (a_{k + m} c^k)`. If $`v c \ge -\sigma`, each such term lies on or
+above the supporting line of slope $`\sigma` of $`P`, so this line stays below the coefficient
+heights of $`P(Y + c)`. Translating back by $`-c` gives the reverse bound: the supporting values of
+slope $`\sigma \ge -v c` do not change.
 
-If `v c > -σ`, the supporting values agree on a neighbourhood of `σ`, so the one-sided
-derivatives at `σ`, which are minus the endpoints of the face of slope `σ`, agree as well. Hence
-the slopes `σ > -v c` keep their multiplicities. For a split polynomial these are the slopes of
-the roots `r` with `v r < v c`, for which `v (r - c) = v r`.
+If $`v c > -\sigma`, the supporting values agree on a neighbourhood of $`\sigma`, so the one-sided
+derivatives at $`\sigma`, which are minus the endpoints of the face of slope $`\sigma`, agree as
+well. Hence the slopes $`\sigma > -v c` keep their multiplicities. For a split polynomial these are
+the slopes of the roots $`r` with $`v(r) < v(c)`, for which $`v(r - c) = v(r)`.
 
 No commutativity, completeness or discreteness is used.
 
 ## Main results
 
-* `Polynomial.supportingValue_newtonPolygon_taylor_of_le`: translating the unknown by `c` does
-  not change the supporting values of the Newton polygon at slopes `σ ≥ -v c`.
-* `Polynomial.count_newtonSlopes_taylor_of_lt`: nor the multiplicity of a slope `σ > -v c`.
-* `Polynomial.filter_newtonSlopes_taylor_lt_addValuation`: the slopes `σ > -v c`, counted with
-  multiplicity, are the same for `P` and `P (Y + c)`.
+* {forward}`Polynomial.supportingValue_newtonPolygon_taylor_of_le`: translating the unknown by $`c`
+  does not change the supporting values of the Newton polygon at slopes $`\sigma \ge -v c`.
+* {forward}`Polynomial.count_newtonSlopes_taylor_of_lt`: nor the multiplicity of a slope
+  $`\sigma > -v c`.
+* {forward}`Polynomial.filter_newtonSlopes_taylor_lt_addValuation`: the slopes $`\sigma > -v c`,
+  counted with multiplicity, are the same for $`P` and $`P(Y + c)`.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -49,9 +53,9 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R] (v : AddValuation R (WithTop ℝ))
 
-/-- If `v c ≥ -σ`, the supporting value at slope `σ` of the coefficient heights of `P (Y + c)` is
-at least that of `P`: each term `a_{k + m} cᵏ` of the `m`-th coefficient lies on or above the
-supporting line of `P` at `m`. -/
+/-- If {lean}`v c ≥ -σ`, the supporting value at slope {lean}`σ` of the coefficient heights of
+$`P(Y + c)` is at least that of {lean}`P`: each term $`a_{k + m} c^k` of the $`m`-th coefficient
+lies on or above the supporting line of {lean}`P` at $`m`. -/
 private theorem supportingValue_le_supportingValue_taylor (P : R[X]) {σ : ℝ} {c : R}
     (hc : ((-σ : ℝ) : WithTop ℝ) ≤ v c) :
     supportingValue (fun n => v (P.coeff n)) σ ≤
@@ -80,9 +84,9 @@ private theorem supportingValue_le_supportingValue_taylor (P : R[X]) {σ : ℝ} 
 
 variable (P : R[X]) {σ : ℝ} {c : R}
 
-/-- **Translation of the Newton polygon.** Translating the unknown by `c` does not change the
-supporting value of the Newton polygon at any slope `σ ≥ -v c`: the Newton polygons of `P` and of
-`P (Y + c)` have the same supporting lines of slope at least `-v c`. -/
+/-- *Translation of the Newton polygon.* Translating the unknown by {lean}`c` does not change the
+supporting value of the Newton polygon at any slope $`\sigma \ge -v c`: the Newton polygons of
+{lean}`P` and of $`P(Y + c)` have the same supporting lines of slope at least {lean}`-v c`. -/
 theorem supportingValue_newtonPolygon_taylor_of_le (hc : ((-σ : ℝ) : WithTop ℝ) ≤ v c) :
     supportingValue ((taylor c P).newtonPolygon v) σ = supportingValue (P.newtonPolygon v) σ := by
   rw [supportingValue_newtonPolygon, supportingValue_newtonPolygon]
@@ -91,8 +95,8 @@ theorem supportingValue_newtonPolygon_taylor_of_le (hc : ((-σ : ℝ) : WithTop 
     (by rwa [v.map_neg])
   rwa [taylor_neg_taylor] at h
 
-/-- **Translation of the slopes.** If `v c > -σ`, translating the unknown by `c` does not change
-the multiplicity of `σ` as a slope of the Newton polygon. -/
+/-- *Translation of the slopes.* If {lean}`v c > -σ`, translating the unknown by {lean}`c` does not
+change the multiplicity of {lean}`σ` as a slope of the Newton polygon. -/
 theorem count_newtonSlopes_taylor_of_lt (hσ : ((-σ : ℝ) : WithTop ℝ) < v c) :
     ((taylor c P).newtonSlopes v).count σ = (P.newtonSlopes v).count σ := by
   -- The supporting values agree near `σ`.
@@ -116,10 +120,10 @@ theorem count_newtonSlopes_taylor_of_lt (hσ : ((-σ : ℝ) : WithTop ℝ) < v c
     (isConvexSeq_newtonPolygon (taylor c P) v) hnhds
   rw [count_newtonSlopes_of_isFiniteFace hf, count_newtonSlopes_of_isFiniteFace hf']
 
-/-- **Translation of the slopes, with multiplicity.** Translating the unknown by `c` does not change
-the slopes `σ` of the Newton polygon with `-σ < v c`, counted with multiplicity. For a split
-polynomial these are the slopes of the roots `r` with `v r < v c`, whose valuations
-`v (r - c) = v r` the translation preserves. -/
+/-- *Translation of the slopes, with multiplicity.* Translating the unknown by {lean}`c` does not
+change the slopes $`\sigma` of the Newton polygon with $`-\sigma < v c`, counted with multiplicity.
+For a split polynomial these are the slopes of the roots $`r` with $`v(r) < v(c)`, whose valuations
+$`v(r - c) = v(r)` the translation preserves. -/
 theorem filter_newtonSlopes_taylor_lt_addValuation (c : R) :
     ((taylor c P).newtonSlopes v).filter (fun σ => ((-σ : ℝ) : WithTop ℝ) < v c) =
       (P.newtonSlopes v).filter (fun σ => ((-σ : ℝ) : WithTop ℝ) < v c) := by

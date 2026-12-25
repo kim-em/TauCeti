@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.CMField
 public import Mathlib.NumberTheory.NumberField.Norm
 import TauCeti.RingTheory.Norm.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Integral norms in imaginary quadratic fields
 

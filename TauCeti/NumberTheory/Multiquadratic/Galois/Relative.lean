@@ -7,51 +7,61 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.RelativeDegree
 import TauCeti.FieldTheory.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Galois group of a multiquadratic field
 
-For square roots `root i` of radicands `d i` over a field `K` with `2 ≠ 0`, square-class
-independence makes `M = K(rootᵢ : i)` an abelian Galois extension of `K` with group `(ℤ/2)ⁿ`, and
-`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice` matches each intermediate field `F` of
-`M / K` with the `𝔽₂`-subspace `U` of `ι → ℤ/2` consisting of the sign patterns of the
-automorphisms that fix `F`. `TauCeti.NumberTheory.Multiquadratic.RelativeDegree` records the
-relative *degree* `[M : F] = 2 ^ dim U`; this file records the relative *group*.
+For square roots $`\operatorname{root}(i)` of radicands $`d(i)` over a field $`K` with $`2 \ne 0`,
+square-class independence makes $`M = K(\operatorname{root}_i : i)` an abelian Galois extension of
+$`K` with group $`(\mathbb{Z}/2)^n`, and
+{module}`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice` matches each intermediate field $`F`
+of $`M / K` with the $`\mathbb{F}_2`-subspace $`U` of $`\iota \to \mathbb{Z}/2` consisting of the
+sign patterns of the automorphisms that fix $`F`.
+{module}`TauCeti.NumberTheory.Multiquadratic.RelativeDegree` records the relative _degree_
+$`[M : F] = 2^{\dim U}`; this file records the relative _group_.
 
-Two things happen. First, a relative automorphism restricts to a `K`-automorphism, and those are
-involutions, so `Gal(M/F)` has exponent dividing two; commutativity comes for free, since Mathlib's
-tower instances for `IsAbelianGalois` already make both halves of the tower abelian Galois once
-`TauCeti.Multiquadratic.isAbelianGalois` supplies `IsAbelianGalois K M`. So `Gal(M/F)` is again
-elementary abelian, exactly as `Gal(M/K)` is.
-Second, the sign pattern identifies `Gal(M/F)` precisely: restriction of scalars embeds it into
-`Gal(M/K) ≃ (ℤ/2)ⁿ`, its image is exactly the subspace `U` attached to `F`, and the resulting map
+Two things happen. First, a relative automorphism restricts to a $`K`-automorphism, and those are
+involutions, so $`\operatorname{Gal}(M/F)` has exponent dividing two; commutativity comes for free,
+since Mathlib's tower instances for {name}`IsAbelianGalois` already make both halves of the tower
+abelian Galois once {name}`TauCeti.Multiquadratic.isAbelianGalois` supplies
+$`\operatorname{IsAbelianGalois}(K, M)`. So $`\operatorname{Gal}(M/F)` is again elementary abelian,
+exactly as $`\operatorname{Gal}(M/K)` is. Second, the sign pattern identifies
+$`\operatorname{Gal}(M/F)` precisely: restriction of scalars embeds it into
+$`\operatorname{Gal}(M/K) \simeq (\mathbb{Z}/2)^n`, its image is exactly the subspace $`U` attached
+to $`F`, and the resulting map
 
-`Gal(M/F) ≃* Multiplicative U`
+$`\operatorname{Gal}(M/F) \simeq_{*} \operatorname{Multiplicative}(U)`
 
 is an isomorphism. Nothing is proved bijective by hand for this: it is Mathlib's
-`IntermediateField.fixingSubgroupEquiv` composed with the restriction of
-`TauCeti.Multiquadratic.galoisGroupEquiv` to the fixing subgroup of `F`, whose image the subfield
-dictionary already identifies with `U`. Cardinalities then come from
-`IsGalois.card_aut_eq_finrank` together with the relative degrees of
-`TauCeti.NumberTheory.Multiquadratic.RelativeDegree`: `|Gal(M/F)| = 2 ^ dim U` in general, and
-`|Gal(M/F)| = 2 ^ (n - 1)` over a quadratic subfield, the reading the genus-field constructions
-consume.
+{name}`IntermediateField.fixingSubgroupEquiv` composed with the restriction of
+{name}`TauCeti.Multiquadratic.galoisGroupEquiv` to the fixing subgroup of $`F`, whose image the
+subfield dictionary already identifies with $`U`. Cardinalities then come from
+{name}`IsGalois.card_aut_eq_finrank` together with the relative degrees of
+{module}`TauCeti.NumberTheory.Multiquadratic.RelativeDegree`:
+$`|\operatorname{Gal}(M/F)| = 2^{\dim U}` in general, and $`|\operatorname{Gal}(M/F)| = 2^{n - 1}`
+over a quadratic subfield, the reading the genus-field constructions consume.
 
 This is the group-theoretic half of the relative picture the genus-field constructions consume: the
-genus field is multiquadratic over `ℚ`, and the group the genus theory identifies with `Cl/Cl²` is
-its Galois group over the quadratic base `ℚ(√d)`, a relative group of exactly this shape.
+genus field is multiquadratic over $`\mathbb{Q}`, and the group the genus theory identifies with
+$`\operatorname{Cl}/\operatorname{Cl}^2` is its Galois group over the quadratic base
+$`\mathbb{Q}(\sqrt{d})`, a relative group of exactly this shape.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.aut_top_over_intermediateField_mul_self_eq_one`: every relative
+* {forward}`TauCeti.Multiquadratic.aut_top_over_intermediateField_mul_self_eq_one`: every relative
   automorphism is an involution.
-* `TauCeti.Multiquadratic.aut_top_over_intermediateField_exponent_dvd_two`: `Gal(M/F)` has exponent
-  dividing two.
-* `TauCeti.Multiquadratic.galoisGroupEquivIntermediateFieldSubmodule`: the isomorphism
-  `Gal(M/F) ≃* Multiplicative U` given by the sign pattern of the restricted automorphism.
-* `TauCeti.Multiquadratic.card_aut_top_over_intermediateField`: `|Gal(M/F)| = 2 ^ dim U`.
-* `TauCeti.Multiquadratic.card_aut_top_over_intermediateField_of_finrank_eq_two`: over a quadratic
-  subfield, `|Gal(M/F)| = 2 ^ (n - 1)`.
+* {forward}`TauCeti.Multiquadratic.aut_top_over_intermediateField_exponent_dvd_two`:
+  $`\operatorname{Gal}(M/F)` has exponent dividing two.
+* {forward}`TauCeti.Multiquadratic.galoisGroupEquivIntermediateFieldSubmodule`: the isomorphism
+  $`\operatorname{Gal}(M/F) \simeq_{*} \operatorname{Multiplicative}(U)` given by the sign pattern
+  of the restricted automorphism.
+* {forward}`TauCeti.Multiquadratic.card_aut_top_over_intermediateField`:
+  $`|\operatorname{Gal}(M/F)| = 2^{\dim U}`.
+* {forward}`TauCeti.Multiquadratic.card_aut_top_over_intermediateField_of_finrank_eq_two`: over a
+  quadratic subfield, $`|\operatorname{Gal}(M/F)| = 2^{n - 1}`.
 
 ## Provenance
 
@@ -59,8 +69,8 @@ The multiquadratic Galois group and the subfield/subspace dictionary refined her
 [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
 L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The relative reading
 assembles that dictionary with Mathlib's Galois correspondence
-(`IntermediateField.fixingSubgroupEquiv`) and its abelian-extension tower instances
-(`IsAbelianGalois.tower_top`).
+({name}`IntermediateField.fixingSubgroupEquiv`) and its abelian-extension tower instances
+({name}`IsAbelianGalois.tower_top`).
 -/
 
 public section
@@ -72,9 +82,9 @@ namespace TauCeti.Multiquadratic
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {ι : Type*}
   {d : ι → K} {root : ι → L}
 
-/-- **Relative automorphisms of a multiquadratic field are involutions.** An `F`-automorphism of
-`M = K(rootᵢ : i)` restricts to a `K`-automorphism, and those square to the identity
-(`TauCeti.Multiquadratic.aut_mul_self_eq_one`). -/
+/-- *Relative automorphisms of a multiquadratic field are involutions.* An {lean}`F`-automorphism of
+$`M = K(\operatorname{root}_i : i)` restricts to a {lean}`K`-automorphism, and those square to the
+identity ({name}`TauCeti.Multiquadratic.aut_mul_self_eq_one`). -/
 theorem aut_top_over_intermediateField_mul_self_eq_one
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (F : IntermediateField K (adjoin K (Set.range root)))
@@ -82,12 +92,13 @@ theorem aut_top_over_intermediateField_mul_self_eq_one
     σ * σ = 1 :=
   AlgEquiv.restrictScalars_injective K (aut_mul_self_eq_one hroot (σ.restrictScalars K))
 
-/-- **The relative Galois group has exponent dividing two.** As stated this needs no finiteness or
-characteristic hypothesis, just as `TauCeti.Multiquadratic.aut_exponent_dvd_two` does not for
-`Gal(M/K)`. Under the extra hypotheses `[Finite ι]` and `[NeZero (2 : K)]` of
-`TauCeti.Multiquadratic.isAbelianGalois`, Mathlib's `IsAbelianGalois.tower_top` supplies
-commutativity as well, and then this says `Gal(M/F)` is elementary abelian, exactly as `Gal(M/K)`
-is. -/
+/-- *The relative Galois group has exponent dividing two.* As stated this needs no finiteness or
+characteristic hypothesis, just as
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Galois.Exponent")}`TauCeti.Multiquadratic.aut_exponent_dvd_two`
+does not for $`\operatorname{Gal}(M/K)`. Under the extra hypotheses {lean}`[Finite ι]` and
+{lean}`[NeZero (2 : K)]` of {name}`TauCeti.Multiquadratic.isAbelianGalois`, Mathlib's
+{name}`IsAbelianGalois.tower_top` supplies commutativity as well, and then this says
+$`\operatorname{Gal}(M/F)` is elementary abelian, exactly as $`\operatorname{Gal}(M/K)` is. -/
 theorem aut_top_over_intermediateField_exponent_dvd_two
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (F : IntermediateField K (adjoin K (Set.range root))) :
@@ -97,8 +108,9 @@ theorem aut_top_over_intermediateField_exponent_dvd_two
   rw [pow_two]
   exact aut_top_over_intermediateField_mul_self_eq_one hroot F σ
 
-/-- The sign pattern of a relative automorphism lies in the `𝔽₂`-subspace attached to the base
-field: by definition that subspace collects the sign patterns of the automorphisms fixing `F`. -/
+/-- The sign pattern of a relative automorphism lies in the $`\mathbb{F}_2`-subspace attached to the
+base field: by definition that subspace collects the sign patterns of the automorphisms fixing
+{lean}`F`. -/
 theorem signPattern_restrictScalars_mem [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -109,10 +121,10 @@ theorem signPattern_restrictScalars_mem [Finite ι] [NeZero (2 : K)]
   (mem_intermediateFieldEquivSubmodule_apply_ofDual_iff hroot hindep F _).mpr
     ⟨σ.restrictScalars K, F.restrictScalars_mem_fixingSubgroup σ, rfl⟩
 
-/-- The image of the fixing subgroup of `F` under the sign-pattern Galois-group equivalence is the
-subgroup underlying the `𝔽₂`-subspace attached to `F`. This is
-`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule_apply_ofDual`, read as an equality of
-subgroups of `Multiplicative (ι → ℤ/2)`. -/
+/-- The image of the fixing subgroup of {lean}`F` under the sign-pattern Galois-group equivalence is
+the subgroup underlying the $`\mathbb{F}_2`-subspace attached to {lean}`F`. This is
+{name}`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule_apply_ofDual`, read as an equality of
+subgroups of $`\operatorname{Multiplicative}(\iota \to \mathbb{Z}/2)`. -/
 private theorem fixingSubgroup_map_galoisGroupEquiv [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -123,16 +135,18 @@ private theorem fixingSubgroup_map_galoisGroupEquiv [Finite ι] [NeZero (2 : K)]
   ext σ
   simp [intermediateFieldEquivSubmodule_apply_ofDual hroot hindep F]
 
-/-- **The relative Galois group of a multiquadratic field is the subspace attached to its base.**
-Under square-class independence, restricting an `F`-automorphism of `M = K(rootᵢ : i)` to `K` and
-reading its sign pattern is an isomorphism of `Gal(M/F)` onto the `𝔽₂`-subspace `U` of `ι → ℤ/2`
-that the subfield dictionary attaches to `F`. For `F = ⊥` the subspace is everything and this is
-`TauCeti.Multiquadratic.galoisGroupEquiv`.
+/-- *The relative Galois group of a multiquadratic field is the subspace attached to its base.*
+Under square-class independence, restricting an {lean}`F`-automorphism of
+$`M = K(\operatorname{root}_i : i)` to {lean}`K` and reading its sign pattern is an isomorphism of
+$`\operatorname{Gal}(M/F)` onto the $`\mathbb{F}_2`-subspace $`U` of $`\iota \to \mathbb{Z}/2` that
+the subfield dictionary attaches to {lean}`F`. For $`F = \bot` the subspace is everything and this
+is {name}`TauCeti.Multiquadratic.galoisGroupEquiv`.
 
 No bijection is proved here: this is the composite of Mathlib's
-`IntermediateField.fixingSubgroupEquiv`, which inverts restriction of scalars, with the restriction
-of `TauCeti.Multiquadratic.galoisGroupEquiv` to the fixing subgroup of `F`, whose image is `U` by
-`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule_apply_ofDual`. -/
+{name}`IntermediateField.fixingSubgroupEquiv`, which inverts restriction of scalars, with the
+restriction of {name}`TauCeti.Multiquadratic.galoisGroupEquiv` to the fixing subgroup of {lean}`F`,
+whose image is $`U` by {name}`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule_apply_ofDual`.
+-/
 noncomputable def galoisGroupEquivIntermediateFieldSubmodule [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -159,9 +173,10 @@ noncomputable def galoisGroupEquivIntermediateFieldSubmodule [Finite ι] [NeZero
     F.fixingSubgroup ((IntermediateField.fixingSubgroupEquiv F).symm σ)).trans
       (galoisGroupEquiv_apply hroot hindep (σ.restrictScalars K)))
 
-/-- The inverse of the relative Galois equivalence realizes a sign pattern `v` in the subspace
-attached to `F` as the `F`-automorphism sending each generator `rootᵢ` to `(-1)^(vᵢ) · rootᵢ`. This
-is the relative reading of `TauCeti.Multiquadratic.galoisGroupEquiv_symm_apply_gen`. -/
+/-- The inverse of the relative Galois equivalence realizes a sign pattern {lean}`v` in the subspace
+attached to {lean}`F` as the {lean}`F`-automorphism sending each generator $`\operatorname{root}_i`
+to $`(-1)^{v_i} \cdot \operatorname{root}_i`. This is the relative reading of
+{name}`TauCeti.Multiquadratic.galoisGroupEquiv_symm_apply_gen`. -/
 @[simp] theorem galoisGroupEquivIntermediateFieldSubmodule_symm_apply_gen [Finite ι]
     [NeZero (2 : K)] (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -179,13 +194,14 @@ is the relative reading of `TauCeti.Multiquadratic.galoisGroupEquiv_symm_apply_g
   -- `σ` and its restriction of scalars have the same underlying function.
   exact (aut_gen_eq_signPattern hroot (σ.restrictScalars K) i).trans (by rw [hsign])
 
-/-- **The order of the relative Galois group of a multiquadratic field.** Under square-class
-independence, the relative Galois group `Gal(M/F)` of `M = K(rootᵢ : i)` over an intermediate field
-`F` has order `2 ^ dim U`, where `U` is the `𝔽₂`-subspace of `ι → ℤ/2` attached to `F`. This is the
-cardinality reading of `TauCeti.Multiquadratic.galoisGroupEquivIntermediateFieldSubmodule`, taken
-here from the relative degree `TauCeti.Multiquadratic.finrank_top_over_intermediateField`, and it
-is to the relative group what `TauCeti.Multiquadratic.card_aut_adjoin_range` is to the absolute
-one. -/
+/-- *The order of the relative Galois group of a multiquadratic field.* Under square-class
+independence, the relative Galois group $`\operatorname{Gal}(M/F)` of
+$`M = K(\operatorname{root}_i : i)` over an intermediate field {lean}`F` has order $`2^{\dim U}`,
+where $`U` is the $`\mathbb{F}_2`-subspace of $`\iota \to \mathbb{Z}/2` attached to {lean}`F`. This
+is the cardinality reading of
+{name}`TauCeti.Multiquadratic.galoisGroupEquivIntermediateFieldSubmodule`, taken here from the
+relative degree {name}`TauCeti.Multiquadratic.finrank_top_over_intermediateField`, and it is to the
+relative group what {name}`TauCeti.Multiquadratic.card_aut_adjoin_range` is to the absolute one. -/
 theorem card_aut_top_over_intermediateField [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -197,11 +213,12 @@ theorem card_aut_top_over_intermediateField [Finite ι] [NeZero (2 : K)]
   rw [IsGalois.card_aut_eq_finrank F (adjoin K (Set.range root)),
     finrank_top_over_intermediateField hroot hindep F]
 
-/-- **The relative Galois group over a quadratic subfield has order `2 ^ (n - 1)`.** Under
-square-class independence, over any quadratic subfield `F` of the degree-`2ⁿ` multiquadratic field
-`M = K(rootᵢ : i)`, the relative Galois group `Gal(M/F)` is elementary abelian of order
-`2 ^ (|ι| - 1)`: a quadratic subfield is a hyperplane, so its subspace is a line's worth short of
-everything. This is the group the genus-field constructions read off over the quadratic base. -/
+/-- *The relative Galois group over a quadratic subfield has order $`2^{n - 1}`.* Under square-class
+independence, over any quadratic subfield {lean}`F` of the degree-$`2^n` multiquadratic field
+$`M = K(\operatorname{root}_i : i)`, the relative Galois group $`\operatorname{Gal}(M/F)` is
+elementary abelian of order $`2^{|\iota| - 1}`: a quadratic subfield is a hyperplane, so its
+subspace is a line's worth short of everything. This is the group the genus-field constructions read
+off over the quadratic base. -/
 theorem card_aut_top_over_intermediateField_of_finrank_eq_two [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))

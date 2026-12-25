@@ -12,63 +12,77 @@ import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.Algebra.Group.Subgroup.TwoTorsionClosure
 import TauCeti.Data.Nat.Squarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ramified primes of an imaginary quadratic field span exactly `2 ^ (t - 1)` classes
+# The ramified primes of an imaginary quadratic field span exactly $`2^{t - 1}` classes
 
-Let `K = ℚ(√d)` be an imaginary quadratic field, presented by `θ : 𝓞 K` with
-`minpoly ℤ θ = X ^ 2 - d` for a squarefree `d < -1`, and let `t` be the number of rational primes
-ramifying in `K`. The classes `[𝔭_p]` of the primes above the ramified primes are `2`-torsion
-(`NumberField.classGroupMk0_sq_eq_one_of_mem_ramifiedPrimes`) and satisfy the relation
-`∏_{p ∣ d} [𝔭_p] = 1` (`prod_classGroupMk0_eq_one`), which bounds the subgroup they generate by
-`2 ^ (t - 1)` elements (`natCard_closure_image_classGroupMk0_le`). This file supplies the matching
-lower bound, so that subgroup has **exactly** `2 ^ (t - 1)` elements, and reads off the
-genus-theoretic lower bound `2-rank Cl(K) ≥ t - 1`.
+Let $`K = \mathbb{Q}(\sqrt{d})` be an imaginary quadratic field, presented by
+$`\theta : \mathcal{O} K` with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` for a
+squarefree $`d < -1`, and let $`t` be the number of rational primes ramifying in $`K`. The classes
+$`[\mathfrak{p}_p]` of the primes above the ramified primes are $`2`-torsion
+({name}`NumberField.classGroupMk0_sq_eq_one_of_mem_ramifiedPrimes`) and satisfy the relation
+$`\prod_{p \mid d} [\mathfrak{p}_p] = 1`
+({name (full := TauCeti.Multiquadratic.prod_classGroupMk0_eq_one)}`prod_classGroupMk0_eq_one`),
+which bounds the subgroup they generate by $`2^{t - 1}` elements
+({name (full := TauCeti.Multiquadratic.natCard_closure_image_classGroupMk0_le)}`natCard_closure_image_classGroupMk0_le`).
+This file supplies the matching lower bound, so that subgroup has *exactly* $`2^{t - 1}` elements,
+and reads off the genus-theoretic lower bound
+$`2-\operatorname{rank} \operatorname{Cl}(K) \ge t - 1`.
 
-The content is that there is no relation beyond the known one. A relation is a subset `S` of the
-ramified primes with `∏_{p ∈ S} 𝔭_p` principal; taking absolute norms, a generator `z` of that
-product has `|N(z)| = ∏_{p ∈ S} p`, and since `d < 0` the norm form of `K` is positive definite,
-so `N(z) = ∏_{p ∈ S} p` on the nose. Writing `n = |d|`, the norm form is `(A² + n B²)/4` in
-general and `A² + n B²` when `d ≢ 1 (mod 4)` (`NumberField.exists_sq_sub_mul_sq_eq_four_mul_norm`
-and `NumberField.exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`). The product `m = ∏_{p ∈ S} p`
-is a squarefree divisor of the discriminant, hence of `n` when `d ≡ 1 (mod 4)` (where `disc K = d`
-is odd) and of `2n` otherwise (where `disc K = 4d`). Positive definiteness then leaves very little
-room: if the `B`-coordinate vanishes, `m` is a square and so `m = 1`; if it does not, then
-`m ≥ n/4` resp. `m ≥ n`, and the few surviving ratios `n/m` are excluded one by one. The upshot is
-`m = 1` or `m = n`, that is, `S = ∅` or `S` is the set of prime factors of `d`.
+The content is that there is no relation beyond the known one. A relation is a subset $`S` of the
+ramified primes with $`\prod_{p \in S} \mathfrak{p}_p` principal; taking absolute norms, a generator
+$`z` of that product has $`|N(z)| = \prod_{p \in S} p`, and since $`d < 0` the norm form of $`K` is
+positive definite, so $`N(z) = \prod_{p \in S} p` on the nose. Writing $`n = |d|`, the norm form is
+$`(A^2 + n B^2)/4` in general and $`A^2 + n B^2` when $`d \not\equiv 1 (\operatorname{mod}(4))`
+({name}`NumberField.exists_sq_sub_mul_sq_eq_four_mul_norm` and
+{name}`NumberField.exists_sq_sub_mul_sq_eq_norm_of_mod_four_ne_one`). The product
+$`m = \prod_{p \in S} p` is a squarefree divisor of the discriminant, hence of $`n` when
+$`d \equiv 1 (\operatorname{mod}(4))` (where $`\operatorname{disc}(K) = d` is odd) and of $`2n`
+otherwise (where $`\operatorname{disc}(K) = 4d`). Positive definiteness then leaves very little
+room: if the $`B`-coordinate vanishes, $`m` is a square and so $`m = 1`; if it does not, then
+$`m \ge n/4` resp. $`m \ge n`, and the few surviving ratios $`n/m` are excluded one by one. The
+upshot is $`m = 1` or $`m = n`, that is, $`S = \emptyset` or $`S` is the set of prime factors of
+$`d`.
 
-Counting is then immediate: fix a prime factor `q` of `d`. If two subsets of the ramified primes
-avoiding `q` have the same product of classes, their symmetric difference is a relation, and it
-too avoids `q`; so it is not the set of prime factors of `d`, which contains `q`, leaving only the
+Counting is then immediate: fix a prime factor $`q` of $`d`. If two subsets of the ramified primes
+avoiding $`q` have the same product of classes, their symmetric difference is a relation, and it too
+avoids $`q`; so it is not the set of prime factors of $`d`, which contains $`q`, leaving only the
 empty relation — that is, the two subsets are equal. Distinct such subsets therefore have distinct
 products of classes.
 
-The radicand `d = -1` is genuinely excluded, not merely for convenience: there `t = 1` and the
-single ramified prime `2` has the *principal* prime `(1 + i)` above it, so the relation used here
-(which lives on the prime factors of `d`) is empty while the classes still collapse. The bound
-`2-rank ≥ t - 1 = 0` is vacuous in that case anyway.
+The radicand $`d = -1` is genuinely excluded, not merely for convenience: there $`t = 1` and the
+single ramified prime $`2` has the _principal_ prime $`(1 + i)` above it, so the relation used here
+(which lives on the prime factors of $`d`) is empty while the classes still collapse. The bound
+$`2-\operatorname{rank} \ge t - 1 = 0` is vacuous in that case anyway.
 
-For the ordinary class group of a *real* quadratic field the analogous statement is false — `ℚ(√3)`
-has `t = 2` and class number `1` — which is why genus theory states the `t - 1` formula for the
-narrow class group there; only the imaginary case, where narrow and ordinary agree, is treated
-here.
+For the ordinary class group of a _real_ quadratic field the analogous statement is false —
+$`\mathbb{Q}(\sqrt{3})` has $`t = 2` and class number $`1` — which is why genus theory states the
+$`t - 1` formula for the narrow class group there; only the imaginary case, where narrow and
+ordinary agree, is treated here.
 
-The classical source is D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and F. Lemmermeyer,
-*Reciprocity Laws: From Euler to Eisenstein*, §2.2, where this is the lower-bound half of the
+The classical source is D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and F. Lemmermeyer,
+_Reciprocity Laws: From Euler to Eisenstein_, §2.2, where this is the lower-bound half of the
 ambiguous class number formula.
 
 ## Main results
 
-In the namespace `TauCeti.Multiquadratic`:
+In the namespace TauCeti.Multiquadratic:
 
-* `prod_eq_one_or_prod_eq_natAbs_of_isPrincipal_prod`: a principal product of ramified primes has
-  `∏_{p ∈ s} p` equal to `1` or to `|d|`.
-* `eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one`: the class-group form — a trivial
-  product of ramified-prime classes is indexed by `∅` or by the prime factors of `d`.
-* `two_pow_le_natCard_closure_image_classGroupMk0` and `natCard_closure_image_classGroupMk0_eq`:
-  the classes of the ramified primes generate a subgroup of order exactly `2 ^ (t - 1)`.
-* `card_sub_one_le_twoRank` and `ncard_ramifiedPrimes_sub_one_le_twoRank`: hence
-  `2-rank Cl(𝓞 K) ≥ t - 1`.
+* {forward (full := TauCeti.Multiquadratic.prod_eq_one_or_prod_eq_natAbs_of_isPrincipal_prod)}`prod_eq_one_or_prod_eq_natAbs_of_isPrincipal_prod`:
+  a principal product of ramified primes has $`\prod_{p \in s} p` equal to $`1` or to $`|d|`.
+* {forward (full := TauCeti.Multiquadratic.eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one)}`eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one`:
+  the class-group form — a trivial product of ramified-prime classes is indexed by $`\emptyset` or
+  by the prime factors of $`d`.
+* {forward (full := TauCeti.Multiquadratic.two_pow_le_natCard_closure_image_classGroupMk0)}`two_pow_le_natCard_closure_image_classGroupMk0`
+  and
+  {forward (full := TauCeti.Multiquadratic.natCard_closure_image_classGroupMk0_eq)}`natCard_closure_image_classGroupMk0_eq`:
+  the classes of the ramified primes generate a subgroup of order exactly $`2^{t - 1}`.
+* {forward (full := TauCeti.Multiquadratic.card_sub_one_le_twoRank)}`card_sub_one_le_twoRank` and
+  {forward (full := TauCeti.Multiquadratic.ncard_ramifiedPrimes_sub_one_le_twoRank)}`ncard_ramifiedPrimes_sub_one_le_twoRank`:
+  hence $`2-\operatorname{rank} \operatorname{Cl}(\mathcal{O} K) \ge t - 1`.
 -/
 
 public section
@@ -79,14 +93,15 @@ open NumberField (ramifiedPrimes)
 
 namespace TauCeti.Multiquadratic
 
-/-- A squarefree integer that is a square is `1`. -/
+/-- A squarefree integer that is a square is $`1`. -/
 private theorem eq_one_of_squarefree_of_eq_sq {m c : ℤ} (hmsf : Squarefree m) (h : m = c ^ 2) :
     m = 1 := by
   have hu : IsUnit c := hmsf c ⟨1, by rw [h]; ring⟩
   rcases Int.isUnit_iff.mp hu with rfl | rfl <;> simp [h]
 
-/-- The `d ≡ 1 (mod 4)` branch of the ramified-prime independence computation: a positive
-squarefree divisor `m` of `n > 1` with `4m` represented by the form `A² + n B²` is `1` or `n`. -/
+/-- The $`d \equiv 1 (\operatorname{mod}(4))` branch of the ramified-prime independence computation:
+a positive squarefree divisor {lean}`m` of $`n > 1` with $`4m` represented by the form
+$`A^2 + n B^2` is $`1` or {lean}`n`. -/
 private theorem eq_one_or_eq_of_four_mul_eq_sq_add {n m A B : ℤ} (hn : 1 < n) (hnodd : ¬ (2 ∣ n))
     (hm : 0 < m) (hmsf : Squarefree m) (hdvd : m ∣ n) (h : A ^ 2 + n * B ^ 2 = 4 * m) :
     m = 1 ∨ m = n := by
@@ -116,9 +131,9 @@ private theorem eq_one_or_eq_of_four_mul_eq_sq_add {n m A B : ℤ} (hn : 1 < n) 
       have hmA : m = A ^ 2 := by linarith
       exact eq_one_of_squarefree_of_eq_sq hmsf hmA
 
-/-- The `d ≢ 1 (mod 4)` branch of the ramified-prime independence computation: a positive
-squarefree divisor `m` of `2n` with `n > 1` squarefree and `m` represented by the form
-`A² + n B²` is `1` or `n`. -/
+/-- The $`d \not\equiv 1 (\operatorname{mod}(4))` branch of the ramified-prime independence
+computation: a positive squarefree divisor {lean}`m` of $`2n` with $`n > 1` squarefree and {lean}`m`
+represented by the form $`A^2 + n B^2` is $`1` or {lean}`n`. -/
 private theorem eq_one_or_eq_of_eq_sq_add {n m A B : ℤ} (hn : 1 < n) (hnsf : Squarefree n)
     (hm : 0 < m) (hmsf : Squarefree m) (hdvd : m ∣ 2 * n) (h : A ^ 2 + n * B ^ 2 = m) :
     m = 1 ∨ m = n := by
@@ -166,19 +181,20 @@ private theorem absNorm_prod_eq_prod (hfin : Module.finrank ℚ K = 2) {s : Fins
   have := hover p hp
   exact NumberField.absNorm_eq_of_mem_ramifiedPrimes hfin (hram p hp) (P p)
 
-/-- **The only principal products of ramified primes are the two obvious ones.** Let `K = ℚ(√d)`
-be an imaginary quadratic field with `d < -1` squarefree, and let `s` be a finite set of ramified
-rational primes with `P p` the prime of `𝓞 K` above `p ∈ s`. If `∏_{p ∈ s} 𝔭_p` is principal, then
-`∏_{p ∈ s} p` is `1` (forcing `s = ∅`) or `|d|` (the known relation
-`span_singleton_eq_prod_primeFactors`, which comes from `θ` itself).
+/-- *The only principal products of ramified primes are the two obvious ones.* Let
+$`K = \mathbb{Q}(\sqrt{d})` be an imaginary quadratic field with $`d < -1` squarefree, and let
+{lean}`s` be a finite set of ramified rational primes with $`P(p)` the prime of {lean}`𝓞 K` above
+$`p \in s`. If $`\prod_{p \in s} \mathfrak{p}_p` is principal, then $`\prod_{p \in s} p` is $`1`
+(forcing $`s = \emptyset`) or $`|d|` (the known relation
+{name}`span_singleton_eq_prod_primeFactors`, which comes from {lean}`θ` itself).
 
-This is the arithmetic heart of the genus-theoretic `2`-rank formula: the classes of the ramified
+This is the arithmetic heart of the genus-theoretic $`2`-rank formula: the classes of the ramified
 primes satisfy no relation beyond the one already known. The proof takes absolute norms — a
-generator `z` of the product has `|N(z)| = ∏_{p ∈ s} p` — and then reads off the possibilities
-from the norm form of `K`, which is positive definite because `d < 0`. Whether the `2` in the
-discriminant is available as a ramified prime is exactly the `d mod 4` split: for `d ≡ 1 (mod 4)`
-the norm form is `(A² + |d|B²)/4` and `∏_{p ∈ s} p` divides `|d|`, while otherwise the form is
-`A² + |d|B²` and the product divides `2|d|`. -/
+generator $`z` of the product has $`|N(z)| = \prod_{p \in s} p` — and then reads off the
+possibilities from the norm form of {lean}`K`, which is positive definite because $`d < 0`. Whether
+the $`2` in the discriminant is available as a ramified prime is exactly the $`d \bmod 4` split: for
+$`d \equiv 1 (\operatorname{mod}(4))` the norm form is $`(A^2 + |d|B^2)/4` and $`\prod_{p \in s} p`
+divides $`|d|`, while otherwise the form is $`A^2 + |d|B^2` and the product divides $`2|d|`. -/
 theorem prod_eq_one_or_prod_eq_natAbs_of_isPrincipal_prod
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) {s : Finset ℕ} (P : ℕ → Ideal (𝓞 K))
@@ -237,10 +253,11 @@ theorem prod_eq_one_or_prod_eq_natAbs_of_isPrincipal_prod
 
 variable (Q : ℕ → (Ideal (𝓞 K))⁰)
 
-/-- **The classes of the ramified primes satisfy only the known relation.** For `K = ℚ(√d)` with
-`d < -1` squarefree and `s` a finite set of ramified rational primes, a trivial product
-`∏_{p ∈ s} [𝔭_p] = 1` of their classes forces `s` to be empty or to be the whole set of prime
-factors of `d` — the relation of `prod_classGroupMk0_eq_one`. -/
+/-- *The classes of the ramified primes satisfy only the known relation.* For
+$`K = \mathbb{Q}(\sqrt{d})` with $`d < -1` squarefree and {lean}`s` a finite set of ramified
+rational primes, a trivial product $`\prod_{p \in s} [\mathfrak{p}_p] = 1` of their classes forces
+{lean}`s` to be empty or to be the whole set of prime factors of {lean}`d` — the relation of
+{name}`prod_classGroupMk0_eq_one`. -/
 theorem eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) {s : Finset ℕ}
@@ -263,13 +280,14 @@ theorem eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one
     rw [← h1, Nat.primeFactors_prod
       fun p hp => NumberField.prime_of_mem_ramifiedPrimes (hram p hp)]
 
-/-- **The ramified primes of an imaginary quadratic field span at least `2 ^ (t - 1)` classes.**
-Complementing `natCard_closure_image_classGroupMk0_le`: with `s` a finite set of ramified primes
-containing every prime factor of `d < -1`, the sub-products `∏_{p ∈ S} [𝔭_p]` over subsets `S` of
-`s` avoiding one chosen prime factor `q` of `d` are pairwise distinct: if two of them agree, the
-symmetric difference of the two index sets is a relation avoiding `q`, so it is not the set of
-prime factors of `d`, and `eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one` leaves only
-the empty relation, forcing the two index sets to be equal. -/
+/-- *The ramified primes of an imaginary quadratic field span at least $`2^{t - 1}` classes.*
+Complementing {name}`natCard_closure_image_classGroupMk0_le`: with {lean}`s` a finite set of
+ramified primes containing every prime factor of $`d < -1`, the sub-products
+$`\prod_{p \in S} [\mathfrak{p}_p]` over subsets $`S` of {lean}`s` avoiding one chosen prime factor
+$`q` of {lean}`d` are pairwise distinct: if two of them agree, the symmetric difference of the two
+index sets is a relation avoiding $`q`, so it is not the set of prime factors of {lean}`d`, and
+{name}`eq_empty_or_eq_primeFactors_of_prod_classGroupMk0_eq_one` leaves only the empty relation,
+forcing the two index sets to be equal. -/
 theorem two_pow_le_natCard_closure_image_classGroupMk0
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) {s : Finset ℕ}
@@ -328,12 +346,13 @@ theorem two_pow_le_natCard_closure_image_classGroupMk0
     _ = Nat.card (Subgroup.closure ((fun p ↦ ClassGroup.mk0 (Q p)) '' (↑s : Set ℕ))) :=
         (Nat.card_coe_set_eq _).symm
 
-/-- **The ramified primes of an imaginary quadratic field span exactly `2 ^ (t - 1)` classes.**
-For `K = ℚ(√d)` with `d < -1` squarefree and `s` a finite set of ramified rational primes
-containing every prime factor of `d`, the subgroup of `Cl(𝓞 K)` generated by the classes of the
-primes above the members of `s` has exactly `2 ^ (#s - 1)` elements: the upper bound is
-`natCard_closure_image_classGroupMk0_le`, and the lower bound is
-`two_pow_le_natCard_closure_image_classGroupMk0`. -/
+/-- *The ramified primes of an imaginary quadratic field span exactly $`2^{t - 1}` classes.* For
+$`K = \mathbb{Q}(\sqrt{d})` with $`d < -1` squarefree and {lean}`s` a finite set of ramified
+rational primes containing every prime factor of {lean}`d`, the subgroup of
+$`\operatorname{Cl}(\mathcal{O} K)` generated by the classes of the primes above the members of
+{lean}`s` has exactly {lean}`2 ^ (s.card - 1)` elements: the upper bound is
+{name}`natCard_closure_image_classGroupMk0_le`, and the lower bound is
+{name}`two_pow_le_natCard_closure_image_classGroupMk0`. -/
 theorem natCard_closure_image_classGroupMk0_eq
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) {s : Finset ℕ}
@@ -347,10 +366,11 @@ theorem natCard_closure_image_classGroupMk0_eq
     (natCard_closure_image_classGroupMk0_le Q hmin hgen hsf hram hprime hover hs (by omega))
     (two_pow_le_natCard_closure_image_classGroupMk0 Q hmin hgen hsf hd hram hprime hover hs)
 
-/-- **The genus-theoretic lower bound on the 2-rank.** For `K = ℚ(√d)` with `d < -1` squarefree
-and `s` a finite set of ramified rational primes containing every prime factor of `d`, the 2-rank
-of `Cl(𝓞 K)` is at least `#s - 1`: the classes of the ramified primes span a subgroup of exponent
-two and order `2 ^ (#s - 1)`. -/
+/-- *The genus-theoretic lower bound on the 2-rank.* For $`K = \mathbb{Q}(\sqrt{d})` with $`d < -1`
+squarefree and {lean}`s` a finite set of ramified rational primes containing every prime factor of
+{lean}`d`, the 2-rank of $`\operatorname{Cl}(\mathcal{O} K)` is at least {lean}`s.card - 1`: the
+classes of the ramified primes span a subgroup of exponent two and order {lean}`2 ^ (s.card - 1)`.
+-/
 theorem card_sub_one_le_twoRank
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) {s : Finset ℕ}
@@ -376,11 +396,13 @@ theorem card_sub_one_le_twoRank
   | mul a b _ _ ha hb => rw [mul_pow, ha, hb, one_mul]
   | inv a _ ha => rw [inv_pow, ha, inv_one]
 
-/-- **The genus-theoretic lower bound `2-rank ≥ t - 1`.** For an imaginary quadratic field
-`K = ℚ(√d)` with `d < -1` squarefree, the 2-rank of the class group is at least `t - 1`, where
-`t = #{ramified primes}`. Together with the matching upper bound this is the 2-rank formula of
-genus theory in the imaginary case; the field-theoretic counterpart, `[K_gen : K] = 2 ^ (t - 1)`,
-is `finrank_candidateGenusField_over_candidateGenusFieldBase_eq_two_pow_ncard_ramifiedPrimes`. -/
+/-- *The genus-theoretic lower bound $`2-\operatorname{rank} \ge t - 1`.* For an imaginary quadratic
+field $`K = \mathbb{Q}(\sqrt{d})` with $`d < -1` squarefree, the 2-rank of the class group is at
+least $`t - 1`, where $`t = \#\{\text{ramified primes}\}`. Together with the matching upper bound
+this is the 2-rank formula of genus theory in the imaginary case; the field-theoretic counterpart,
+$`[K_{\mathrm{gen}} : K] = 2^{t - 1}`, is
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.RamifiedPrimes")}`TauCeti.Multiquadratic.finrank_candidateGenusField_over_candidateGenusFieldBase_eq_two_pow_ncard_ramifiedPrimes`.
+-/
 theorem ncard_ramifiedPrimes_sub_one_le_twoRank
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : d < -1) :

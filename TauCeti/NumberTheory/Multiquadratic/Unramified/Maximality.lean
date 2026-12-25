@@ -12,56 +12,71 @@ public import TauCeti.NumberTheory.Multiquadratic.Unramified.Subfields
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Subfactorization
 import TauCeti.NumberTheory.NumberField.ExistsRamified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximality of the candidate genus field
 
-Let `d` be a squarefree integer, let `M / ℚ` be an abelian number field extension, and let
-`y ∈ M` be a square root of `d` generating the subfield `F = ℚ(√d)` of `M`. (When `d = 1` the
-subfield is `ℚ` and an extension unramified over it is `ℚ` itself, which embeds trivially.) If
-`M / F` is unramified at every finite prime, then `M` embeds over `ℚ` into the candidate genus
-field `candidateGenusField hd`. Since that field is itself such an extension —
-it is abelian over `ℚ`, contains a square root of `d`, and is unramified over `ℚ(√d)` at every
-finite prime — this makes it the *largest* one, which is the maximality half of the genus-field
-characterisation.
+Let $`d` be a squarefree integer, let $`M / \mathbb{Q}` be an abelian number field extension, and
+let $`y \in M` be a square root of $`d` generating the subfield $`F = \mathbb{Q}(\sqrt{d})` of $`M`.
+(When $`d = 1` the subfield is $`\mathbb{Q}` and an extension unramified over it is $`\mathbb{Q}`
+itself, which embeds trivially.) If $`M / F` is unramified at every finite prime, then $`M` embeds
+over $`\mathbb{Q}` into the candidate genus field
+{name (full := TauCeti.Multiquadratic.candidateGenusField)}`candidateGenusField` applied to $`hd`.
+Since that field is itself such an extension — it is abelian over $`\mathbb{Q}`, contains a square
+root of $`d`, and is unramified over $`\mathbb{Q}(\sqrt{d})` at every finite prime — this makes it
+the _largest_ one, which is the maximality half of the genus-field characterisation.
 
 The proof combines three inputs, one field-theoretic and two arithmetic.
 
-* `exists_squarefree_root_adjoin_range_eq_top_of_isUnramifiedIn_over_quadratic` presents `M` as
-  `ℚ(√a₁, …, √aₙ)` for square-class independent squarefree integers `aᵢ`.
-* `dvd_fundamentalDiscriminant_base_of_dvd_subfield` and
-  `not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield` constrain each `aᵢ`: every prime ramifying
-  in `ℚ(√aᵢ)` ramifies in `ℚ(√d)`, and none of them ramifies in `ℚ(√(aᵢ d))`.
-* `subset_of_forall_prime_dvd_fundamentalDiscriminant` turns those two constraints into the
-  statement that the prime-discriminant factorization of `fundamentalDiscriminant aᵢ` is a *subset*
-  of the chosen factorization `genusPrimeDiscriminants hd`, whence `√aᵢ` lies in the compositum.
+* {name (full := TauCeti.Multiquadratic.exists_squarefree_root_adjoin_range_eq_top_of_isUnramifiedIn_over_quadratic)}`exists_squarefree_root_adjoin_range_eq_top_of_isUnramifiedIn_over_quadratic`
+  presents $`M` as $`\mathbb{Q}(\sqrt{a}_1, \ldots, \sqrt{a}_n)` for square-class independent
+  squarefree integers $`a_i`.
+* {name (full := TauCeti.Multiquadratic.dvd_fundamentalDiscriminant_base_of_dvd_subfield)}`dvd_fundamentalDiscriminant_base_of_dvd_subfield`
+  and
+  {name (full := TauCeti.Multiquadratic.not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield)}`not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield`
+  constrain each $`a_i`: every prime ramifying in $`\mathbb{Q}(\sqrt{a}_i)` ramifies in
+  $`\mathbb{Q}(\sqrt{d})`, and none of them ramifies in $`\mathbb{Q}(\sqrt{a_i d})`.
+* {name (full := TauCeti.Multiquadratic.subset_of_forall_prime_dvd_fundamentalDiscriminant)}`subset_of_forall_prime_dvd_fundamentalDiscriminant`
+  turns those two constraints into the statement that the prime-discriminant factorization of
+  {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant aᵢ` is a _subset_ of the
+  chosen factorization
+  {name (full := TauCeti.Multiquadratic.genusPrimeDiscriminants)}`genusPrimeDiscriminants` applied
+  to $`hd`, whence $`\sqrt{a}_i` lies in the compositum.
 
-An `aᵢ` in the square class of `d` is not covered by the second constraint — there `ℚ(√(aᵢ d)) = ℚ`
-— and is handled separately, by scaling the square root of `d` that the candidate genus field
-already contains.
+An $`a_i` in the square class of $`d` is not covered by the second constraint — there
+$`\mathbb{Q}(\sqrt{a_i d}) = \mathbb{Q}` — and is handled separately, by scaling the square root of
+$`d` that the candidate genus field already contains.
 
-Once every generator has a square root inside `candidateGenusField hd`, any embedding
-`M →ₐ[ℚ] ℂ` sends the generators to `±` those square roots, hence lands inside the candidate genus
-field; comparing degrees gives `[M : ℚ] ≤ 2 ^ t` with `t` the number of primes ramifying in
-`ℚ(√d)`.
+Once every generator has a square root inside
+{name (full := TauCeti.Multiquadratic.candidateGenusField)}`candidateGenusField` applied to $`hd`,
+any embedding of $`M` into $`\mathbb{C}` over $`\mathbb{Q}` sends the generators to $`\pm` those
+square roots, hence lands inside the candidate genus field; comparing degrees gives
+$`[M : \mathbb{Q}] \le 2^t` with $`t` the number of primes ramifying in $`\mathbb{Q}(\sqrt{d})`.
 
 This is the classical maximality argument for the genus field; see D. A. Cox, *Primes of the Form
-x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+x² + ny²*, §6.A, and F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 
 ## Main results
 
-In the namespace `TauCeti.Multiquadratic`:
+In the namespace TauCeti.Multiquadratic:
 
-* `exists_mem_candidateGenusField_sq_eq_intCast`: a square root `√a` in such an `M` of an
-  integer `a` has a counterpart inside the candidate genus field.
-* `nonempty_algHom_candidateGenusField`: `M` embeds over `ℚ` into the candidate genus field.
-* `finrank_le_finrank_candidateGenusField`: hence `[M : ℚ] ≤ [K_gen : ℚ]`, and
-  `finrank_le_two_pow_card_genusPrimeDiscriminants` reads that bound off as `2 ^ t`.
-* `nonempty_algEquiv_candidateGenusField`: an extension attaining the bound is `ℚ`-isomorphic to
-  the candidate genus field.
-* `exists_isUnramifiedIn_and_finrank_eq_two_pow_card`: when `d` is not a rational square, the
-  candidate genus field is itself such an extension, so the bound is attained and the uniqueness
-  statement is not vacuous.
+* {forward (full := TauCeti.Multiquadratic.exists_mem_candidateGenusField_sq_eq_intCast)}`exists_mem_candidateGenusField_sq_eq_intCast`:
+  a square root $`\sqrt{a}` in such an $`M` of an integer $`a` has a counterpart inside the
+  candidate genus field.
+* {forward (full := TauCeti.Multiquadratic.nonempty_algHom_candidateGenusField)}`nonempty_algHom_candidateGenusField`:
+  $`M` embeds over $`\mathbb{Q}` into the candidate genus field.
+* {forward (full := TauCeti.Multiquadratic.finrank_le_finrank_candidateGenusField)}`finrank_le_finrank_candidateGenusField`:
+  hence $`[M : \mathbb{Q}] \le [K_{\mathrm{gen}} : \mathbb{Q}]`, and
+  {forward (full := TauCeti.Multiquadratic.finrank_le_two_pow_card_genusPrimeDiscriminants)}`finrank_le_two_pow_card_genusPrimeDiscriminants`
+  reads that bound off as $`2^t`.
+* {forward (full := TauCeti.Multiquadratic.nonempty_algEquiv_candidateGenusField)}`nonempty_algEquiv_candidateGenusField`:
+  an extension attaining the bound is $`\mathbb{Q}`-isomorphic to the candidate genus field.
+* {forward (full := TauCeti.Multiquadratic.exists_isUnramifiedIn_and_finrank_eq_two_pow_card)}`exists_isUnramifiedIn_and_finrank_eq_two_pow_card`:
+  when $`d` is not a rational square, the candidate genus field is itself such an extension, so the
+  bound is attained and the uniqueness statement is not vacuous.
 -/
 
 public section
@@ -72,9 +87,10 @@ open scoped NumberField
 
 namespace TauCeti.Multiquadratic
 
-/-- **A subset of the chosen prime discriminants generates a square root inside the candidate genus
-field.** If the prime discriminants in `u ⊆ genusPrimeDiscriminants hd` have product
-`fundamentalDiscriminant a`, then `candidateGenusField hd` contains an element squaring to `a`. -/
+/-- *A subset of the chosen prime discriminants generates a square root inside the candidate genus
+field.* If the prime discriminants in {lean}`u ⊆ genusPrimeDiscriminants hd` have product
+{lean}`fundamentalDiscriminant a`, then {lean}`candidateGenusField hd` contains an element squaring
+to {lean}`a`. -/
 theorem exists_mem_candidateGenusField_sq_eq_intCast_of_subset {d a : ℤ} (hd : Squarefree d)
     {u : Finset ℤ} (huprod : ∏ P ∈ u, P = fundamentalDiscriminant a)
     (hsub : u ⊆ genusPrimeDiscriminants hd) :
@@ -98,7 +114,7 @@ section IsGalois
 
 variable [IsGalois ℚ M]
 
-/-- The squarefree case of `exists_mem_candidateGenusField_sq_eq_intCast`. -/
+/-- The squarefree case of {forward}`exists_mem_candidateGenusField_sq_eq_intCast`. -/
 private theorem exists_mem_candidateGenusField_sq_eq_intCast_of_squarefree {d a : ℤ}
     (hd : Squarefree d) (hsfa : Squarefree a)
     {x y : M} (hx : x ^ 2 = algebraMap ℤ M a) (hy : y ^ 2 = algebraMap ℤ M d)
@@ -148,11 +164,12 @@ private theorem exists_mem_candidateGenusField_sq_eq_intCast_of_squarefree {d a 
       (p := 2) Nat.prime_two (by exact_mod_cast h2)
     exact_mod_cast h
 
-/-- **A square root of an integer in an unramified Galois extension lies in the candidate genus
-field.** Let `M / ℚ` be Galois, let `y ∈ M` be a square root of a squarefree integer `d`, and
-assume `M` is unramified over the subfield `ℚ(y)` it generates (which is `ℚ` when `d = 1`) at every
-finite prime. Then for every integer `a` with a square root in `M`, the candidate genus field
-`candidateGenusField hd` contains an element squaring to `a`.
+/-- *A square root of an integer in an unramified Galois extension lies in the candidate genus
+field.* Let $`M / \mathbb{Q}` be Galois, let $`y \in M` be a square root of a squarefree integer
+{lean}`d`, and assume {lean}`M` is unramified over the subfield $`\mathbb{Q}(y)` it generates (which
+is $`\mathbb{Q}` when $`d = 1`) at every finite prime. Then for every integer {lean}`a` with a
+square root in {lean}`M`, the candidate genus field {lean}`candidateGenusField hd` contains an
+element squaring to {lean}`a`.
 
 This is the arithmetic core of maximality. -/
 theorem exists_mem_candidateGenusField_sq_eq_intCast {d a : ℤ} (hd : Squarefree d)
@@ -183,14 +200,16 @@ section IsAbelianGalois
 
 variable [IsAbelianGalois ℚ M]
 
-/-- **Maximality of the candidate genus field.** Let `M / ℚ` be an abelian number-field extension
-containing a square root `y` of a squarefree integer `d`, and suppose `M` is unramified over the
-subfield `ℚ(y)` it generates (which is `ℚ` when `d = 1`) at every finite prime. Then `M` admits a
-`ℚ`-embedding into `candidateGenusField hd`.
+/-- *Maximality of the candidate genus field.* Let $`M / \mathbb{Q}` be an abelian number-field
+extension containing a square root {lean}`y` of a squarefree integer {lean}`d`, and suppose
+{lean}`M` is unramified over the subfield $`\mathbb{Q}(y)` it generates (which is $`\mathbb{Q}` when
+$`d = 1`) at every finite prime. Then {lean}`M` admits a $`\mathbb{Q}`-embedding into
+{lean}`candidateGenusField hd`.
 
-Together with the facts that `candidateGenusField hd` is itself abelian over `ℚ`, contains a square
-root of `d`, and is unramified over `ℚ(√d)` at every finite prime, this says it is the largest such
-extension — the maximality half of the genus-field characterisation. -/
+Together with the facts that {lean}`candidateGenusField hd` is itself abelian over $`\mathbb{Q}`,
+contains a square root of {lean}`d`, and is unramified over $`\mathbb{Q}(\sqrt{d})` at every finite
+prime, this says it is the largest such extension — the maximality half of the genus-field
+characterisation. -/
 theorem nonempty_algHom_candidateGenusField {d : ℤ} (hd : Squarefree d)
     {y : M} (hy : y ^ 2 = algebraMap ℤ M d)
     (hunr : ∀ q : Ideal (𝓞 (adjoin ℚ {y} : IntermediateField ℚ M)), q.IsPrime → q ≠ ⊥ →
@@ -230,9 +249,9 @@ theorem nonempty_algHom_candidateGenusField {d : ℤ} (hd : Squarefree d)
   refine ⟨φ.codRestrict (candidateGenusField hd).toSubalgebra fun m => ?_⟩
   exact hle (by rw [htop]; exact IntermediateField.mem_top)
 
-/-- **The degree bound from maximality.** Under the hypotheses of
-`nonempty_algHom_candidateGenusField`, the degree of `M` over `ℚ` is at most the degree of the
-candidate genus field. -/
+/-- *The degree bound from maximality.* Under the hypotheses of
+{name}`nonempty_algHom_candidateGenusField`, the degree of {lean}`M` over $`\mathbb{Q}` is at most
+the degree of the candidate genus field. -/
 theorem finrank_le_finrank_candidateGenusField {d : ℤ} (hd : Squarefree d)
     {y : M} (hy : y ^ 2 = algebraMap ℤ M d)
     (hunr : ∀ q : Ideal (𝓞 (adjoin ℚ {y} : IntermediateField ℚ M)), q.IsPrime → q ≠ ⊥ →
@@ -242,13 +261,14 @@ theorem finrank_le_finrank_candidateGenusField {d : ℤ} (hd : Squarefree d)
   exact LinearMap.finrank_le_finrank_of_injective (f := φ.toLinearMap)
     fun _ _ h => φ.toRingHom.injective h
 
-/-- **`[M : ℚ] ≤ 2 ^ t`.** An abelian extension of `ℚ` that is unramified at every finite prime
-over the subfield `ℚ(√d)` generated by a square root of `d` (which is `ℚ` when `d = 1`) has
-degree at most `2 ^ t`, where `t` is the number of prime discriminants dividing
-`fundamentalDiscriminant d`. For `d ≠ 1` this is, by
-`card_genusPrimeDiscriminants_eq_ncard_ramifiedPrimes`, the number of rational primes ramifying in
-`ℚ(√d)`; for `d = 1`, `genusPrimeDiscriminants_eq_empty_iff` gives `t = 0`. The bound is
-attained by the candidate genus field itself. -/
+/-- *$`[M : \mathbb{Q}] \le 2^t`.* An abelian extension of $`\mathbb{Q}` that is unramified at every
+finite prime over the subfield $`\mathbb{Q}(\sqrt{d})` generated by a square root of {lean}`d`
+(which is $`\mathbb{Q}` when $`d = 1`) has degree at most $`2^t`, where $`t` is the number of prime
+discriminants dividing {lean}`fundamentalDiscriminant d`. For $`d \ne 1` this is, by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.RamifiedPrimes")}`TauCeti.Multiquadratic.card_genusPrimeDiscriminants_eq_ncard_ramifiedPrimes`,
+the number of rational primes ramifying in $`\mathbb{Q}(\sqrt{d})`; for $`d = 1`,
+{name}`genusPrimeDiscriminants_eq_empty_iff` gives $`t = 0`. The bound is attained by the candidate
+genus field itself. -/
 theorem finrank_le_two_pow_card_genusPrimeDiscriminants {d : ℤ} (hd : Squarefree d)
     {y : M} (hy : y ^ 2 = algebraMap ℤ M d)
     (hunr : ∀ q : Ideal (𝓞 (adjoin ℚ {y} : IntermediateField ℚ M)), q.IsPrime → q ≠ ⊥ →
@@ -257,10 +277,11 @@ theorem finrank_le_two_pow_card_genusPrimeDiscriminants {d : ℤ} (hd : Squarefr
   (finrank_le_finrank_candidateGenusField hd hy hunr).trans
     (finrank_candidateGenusField hd).le
 
-/-- **Uniqueness at the maximal degree.** An abelian extension of `ℚ` that is unramified at every
-finite prime over the subfield `ℚ(√d)` generated by a square root of `d` (which is `ℚ` when
-`d = 1`) and attains the maximal degree `2 ^ t` is `ℚ`-isomorphic to the candidate genus field:
-the embedding of `nonempty_algHom_candidateGenusField` is then forced to be onto. -/
+/-- *Uniqueness at the maximal degree.* An abelian extension of $`\mathbb{Q}` that is unramified at
+every finite prime over the subfield $`\mathbb{Q}(\sqrt{d})` generated by a square root of {lean}`d`
+(which is $`\mathbb{Q}` when $`d = 1`) and attains the maximal degree $`2^t` is
+$`\mathbb{Q}`-isomorphic to the candidate genus field: the embedding of
+{name}`nonempty_algHom_candidateGenusField` is then forced to be onto. -/
 theorem nonempty_algEquiv_candidateGenusField {d : ℤ} (hd : Squarefree d)
     {y : M} (hy : y ^ 2 = algebraMap ℤ M d)
     (hunr : ∀ q : Ideal (𝓞 (adjoin ℚ {y} : IntermediateField ℚ M)), q.IsPrime → q ≠ ⊥ →
@@ -274,12 +295,12 @@ theorem nonempty_algEquiv_candidateGenusField {d : ℤ} (hd : Squarefree d)
 
 end IsAbelianGalois
 
-/-- **The maximality bound is attained.** For `d` not a rational square, the candidate genus field
-of `ℚ(√d)` is itself an abelian extension of `ℚ` of the kind the bound governs: its chosen square
-root of `d` generates a quadratic subfield over which it is unramified at every finite prime, and
-its degree over `ℚ` is exactly `2 ^ t`. So the bound
-`finrank_le_two_pow_card_genusPrimeDiscriminants` is sharp, and
-`nonempty_algEquiv_candidateGenusField` applies to a nonempty class of extensions. -/
+/-- *The maximality bound is attained.* For {lean}`d` not a rational square, the candidate genus
+field of $`\mathbb{Q}(\sqrt{d})` is itself an abelian extension of $`\mathbb{Q}` of the kind the
+bound governs: its chosen square root of {lean}`d` generates a quadratic subfield over which it is
+unramified at every finite prime, and its degree over $`\mathbb{Q}` is exactly $`2^t`. So the bound
+{name}`finrank_le_two_pow_card_genusPrimeDiscriminants` is sharp, and
+{name}`nonempty_algEquiv_candidateGenusField` applies to a nonempty class of extensions. -/
 theorem exists_isUnramifiedIn_and_finrank_eq_two_pow_card {d : ℤ} (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     ∃ y : candidateGenusField hd,

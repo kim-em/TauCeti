@@ -11,95 +11,110 @@ import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Complex.AppellHumbert.PoincareSeries
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.UniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic families of theta tori
 
-Let `D` be PEL data of rank `n` for a CM field `E` with CM type `Φ` (`TauCeti.PELData`), and let
-`P` be a finite-dimensional complex normed space of parameters, such as `ℂⁿ⁻¹`. A polarized period
-map `Y = (β_Y, Q, B)` for `(g, ℓ)` (`TauCeti.PolarizedPeriodMap`) is a *theta torus*
-(`TauCeti.PolarizedPeriodMap.IsThetaTorus`) if `ℓ` is a negative reflection
-(`Matrix.IsNegReflection`) and `B (c u, z) = B (u, conj c z)` for `c ∈ 𝓞_E`, acting on `V` through
-`Q`. An *analytic family* (`TauCeti.PolarizedPeriodMap.AnalyticFamily`) consists of a nonempty
-connected open domain `U ⊆ P`, a frame `g ∈ GL_n(𝔸_f)` and, for every `b ∈ P`, a complex matrix
-`J_b` and a theta torus `Y_b = (β_Y, Q_b, B_b)` for `(g, J_b)` onto a fixed space `V`, such that
+Let $`D` be PEL data of rank $`n` for a CM field $`E` with CM type $`\Phi`
+({name}`TauCeti.PELData`), and let $`P` be a finite-dimensional complex normed space of parameters,
+such as $`\mathbb{C}^{n-1}`. A polarized period map $`Y = (\beta_Y, Q, B)` for $`(g, \mathcal{l})`
+({name}`TauCeti.PolarizedPeriodMap`) is a _theta torus_
+({forward}`TauCeti.PolarizedPeriodMap.IsThetaTorus`) if $`\mathcal{l}` is a negative reflection
+({name}`Matrix.IsNegReflection`) and $`B(c(u), z) = B(u, \operatorname{conj}(c, z))` for
+$`c \in \mathcal{O}_E`, acting on $`V` through $`Q`. An _analytic family_
+({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily`) consists of a nonempty connected open domain
+$`U \subseteq P`, a frame $`g \in \operatorname{GL}_n(\mathbb{A}_f)` and, for every $`b \in P`, a
+complex matrix $`J_b` and a theta torus $`Y_b = (\beta_Y, Q_b, B_b)` for $`(g, J_b)` onto a fixed
+space $`V`, such that
 
-* `b ↦ Q_b w` is analytic on `U` for every `w ∈ (E ⊗ ℝ)ⁿ`;
-* at `b ∈ U`, the derivative of `b ↦ Q_b` in a direction `v ≠ 0`, read on `V` through `Q_b`, is
-  never complex linear;
-* the matrix `β_Y` and the complex linear forms `B_b (Q_b w, ·)` do not depend on `b`;
-* `Re B_b (u, u) > 0` for `u ≠ 0`.
+* $`b \mapsto Q_b w` is analytic on $`U` for every $`w \in (E \otimes \mathbb{R})^n`;
+* at $`b \in U`, the derivative of $`b \mapsto Q_b` in a direction $`v \ne 0`, read on $`V` through
+  $`Q_b`, is never complex linear;
+* the matrix $`\beta_Y` and the complex linear forms $`B_b (Q_b w, \cdot)` do not depend on $`b`;
+* $`\operatorname{Re} B_b (u, u) > 0` for $`u \ne 0`.
 
-**Sign convention.** The Riemann form `ContinuousLinearMap.riemannForm` of Tau Ceti is
-`E (u, v) = Im (B (v, u) - B (u, v)) / 2π`, the negative of the form
-`E_B (u, v) = Im (B (u, v) - B (v, u)) / 2π` for which the matrix of a theta torus gives signed
-frames (`Φ_φ (β_Y)` positive definite away from `φ₀`, as `Im φ (ξ) > 0`). Positivity agrees,
-`E (i u, u) = E_B (u, i u)`, but the trace identity `E (Q y, Q z) = Tr_{E/ℚ} (ξ zᴴ β y)` of
-`TauCeti.PolarizedPeriodMap` then stores `β = -β_Y`. The matrix `β_Y` of a family is
-`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`, a matrix with frame `g`
-(`TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`) satisfying
-`E_B (Q_b y, Q_b z) = Tr_{E/ℚ} (ξ zᴴ β_Y y)`
-(`TauCeti.PolarizedPeriodMap.AnalyticFamily.neg_riemannForm_periodMap_vecEmbedding`).
+*Sign convention.* The Riemann form {name}`ContinuousLinearMap.riemannForm` of Tau Ceti is
+$`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / 2\pi`, the negative of the form
+$`E_B (u, v) = \operatorname{Im} (B (u, v) - B (v, u)) / 2\pi` for which the matrix of a theta torus
+gives signed frames ($`\Phi_{\varphi} (\beta_Y)` positive definite away from $`\varphi_0`, as
+$`\operatorname{Im} \varphi (\xi) > 0`). Positivity agrees, $`E (i u, u) = E_B (u, i u)`, but the
+trace identity $`E (Q y, Q z) = \operatorname{Tr}_{E/\mathbb{Q}} (\xi z^{H} \beta y)` of
+{name}`TauCeti.PolarizedPeriodMap` then stores $`\beta = -\beta_Y`. The matrix $`\beta_Y` of a
+family is {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`, a matrix with frame $`g`
+({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`) satisfying
+$`E_B (Q_b y, Q_b z) = \operatorname{Tr}_{E/\mathbb{Q}} (\xi z^{H} \beta_Y y)`
+({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.neg_riemannForm_periodMap_vecEmbedding`).
 
-**Points.** As the Riemann forms of the members are positive, `(g, J_b)` is a signed frame, with
-`β_Y` as a matrix for it (`TauCeti.PolarizedPeriodMap.AnalyticFamily.isSignedFrame`, a special case
-of `TauCeti.PolarizedPeriodMap.isSignedFrame`). So for marked vectors `p : ι → (E ⊗ ℝ)ⁿ` and a
-parameter `q = (b, ζ) ∈ P × Vᶥ`, the *point* of the family at `q` for `p`
-(`TauCeti.PolarizedPeriodMap.AnalyticFamily.point`) is the moduli point
-`(g, J_b, (Q_b⁻¹ ζ_i + p_i)_i)` (`TauCeti.ModuliPoint`). It is defined for every `b ∈ P`, not
-only on the domain.
+*Points.* As the Riemann forms of the members are positive, $`(g, J_b)` is a signed frame, with
+$`\beta_Y` as a matrix for it ({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.isSignedFrame`, a
+special case of {name}`TauCeti.PolarizedPeriodMap.isSignedFrame`). So for marked vectors
+$`p : \iota \to (E \otimes \mathbb{R})^n` and a parameter $`q = (b, \zeta) \in P \times V^{\iota}`,
+the _point_ of the family at $`q` for $`p`
+({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.point`) is the moduli point
+$`(g, J_b, (Q_b^{-1} \zeta_i + p_i)_i)` ({name}`TauCeti.ModuliPoint`). It is defined for every
+$`b \in P`, not only on the domain.
 
-**Analytic theta coordinates.** Fix `b₀ ∈ U` and write `Q = Q_b ∘ Q_{b₀}⁻¹`, so that `Q` carries
-the lattices `Λ_S` of `Y_{b₀}` onto those of `Y_b`. Since `B_b (Q u, ·) = B_{b₀} (u, ·)` and the
-Riemann forms satisfy `E_b (Q u, Q v) = E_{b₀} (u, v)` (both are the trace form on `Eⁿ`), the
-Appell–Humbert data `(B_b, χ_D)` of the members, moved to `Λ_Λ` of `Y_{b₀}` by `Q`, have factors
-`χ (m) exp (B_{b₀} (m, z) + B_{b₀} (m, Q m) / 2)` that are analytic in `b`. For a fixed entire
-function `h`, the series `ϑ_b (z) = ∑_{l ∈ Λ_Λ(b)} e_l (z)⁻¹ h (z + l)` is a theta function of
-`Y_b` whenever it converges locally uniformly. Taking for `h` the function
-`exp (B₁ (u, u) / 2 + ξ u)` of the Poincaré series of `Y_{b₀}`
-(`TauCeti.AppellHumbertData.poincareSeries`), with `B₁` the complex bilinear part of `B_{b₀}`, the
-terms are dominated by a Gaussian uniformly for `b` near `b₀`, so `(b, z) ↦ ϑ_b (z)` is analytic,
-and `ϑ_{b₀}` is a Poincaré series of `Y_{b₀}`, which does not vanish for a suitable `ξ`
-(`TauCeti.AppellHumbertData.IsPositive.exists_poincareSeries_hermitianPart_ne_zero`). The theta
-coordinates `θ_t = N_{a_t} ϑ_b` (`TauCeti.PolarizedPeriodMap.thetaCoord`) are then analytic in
-`(b, z)`. As the theta functions of `Y_b` for `Λ_Λ` form a line, `ϑ_b` is `c (b)` times any chosen
-generator, with `c (b) ≠ 0` near `b₀`.
+*Analytic theta coordinates.* Fix $`b_0 \in U` and write $`Q = Q_b \circ Q_{b_0}^{-1}`, so that $`Q`
+carries the lattices $`\Lambda_S` of $`Y_{b_0}` onto those of $`Y_b`. Since
+$`B_b (Q u, \cdot) = B_{b_0} (u, \cdot)` and the Riemann forms satisfy
+$`E_b (Q u, Q v) = E_{b_0} (u, v)` (both are the trace form on $`E^n`), the Appell–Humbert data
+$`(B_b, \chi_D)` of the members, moved to $`\Lambda_{\Lambda}` of $`Y_{b_0}` by $`Q`, have factors
+$`\chi (m) \exp (B_{b_0} (m, z) + B_{b_0} (m, Q m) / 2)` that are analytic in $`b`. For a fixed
+entire function $`h`, the series
+$`\vartheta_b (z) = \sum_{l \in \Lambda_{\Lambda}(b)} e_l (z)^{-1} h (z + l)` is a theta function of
+$`Y_b` whenever it converges locally uniformly. Taking for $`h` the function
+$`\exp (B_1 (u, u) / 2 + \xi u)` of the Poincaré series of $`Y_{b_0}`
+({name}`TauCeti.AppellHumbertData.poincareSeries`), with $`B_1` the complex bilinear part of
+$`B_{b_0}`, the terms are dominated by a Gaussian uniformly for $`b` near $`b_0`, so
+$`(b, z) \mapsto \vartheta_b (z)` is analytic, and $`\vartheta_{b_0}` is a Poincaré series of
+$`Y_{b_0}`, which does not vanish for a suitable $`\xi`
+({name}`TauCeti.AppellHumbertData.IsPositive.exists_poincareSeries_hermitianPart_ne_zero`). The
+theta coordinates $`\theta_t = N_{a_t} \vartheta_b` ({name}`TauCeti.PolarizedPeriodMap.thetaCoord`)
+are then analytic in $`(b, z)`. As the theta functions of $`Y_b` for $`\Lambda_{\Lambda}` form a
+line, $`\vartheta_b` is $`c(b)` times any chosen generator, with $`c (b) \ne 0` near $`b_0`.
 
 ## Main definitions
 
-* `TauCeti.PolarizedPeriodMap.IsThetaTorus`: a polarized period map is a theta torus.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily D P V`: analytic families of theta tori for `D` onto
-  `V`, with parameters in `P`.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`: the matrix `β_Y` of a family, the negative
-  of the stored matrix of its members.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.point`: the point `(g, J_b, (Q_b⁻¹ ζ_i + p_i)_i)` of
-  a family at a parameter `(b, ζ)` for marked vectors `p`.
+* {forward}`TauCeti.PolarizedPeriodMap.IsThetaTorus`: a polarized period map is a theta torus.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily` $`D` $`P` $`V`: analytic families of theta
+  tori for $`D` onto $`V`, with parameters in $`P`.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`: the matrix $`\beta_Y` of a family, the
+  negative of the stored matrix of its members.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.point`: the point
+  $`(g, J_b, (Q_b^{-1} \zeta_i + p_i)_i)` of a family at a parameter $`(b, \zeta)` for marked
+  vectors $`p`.
 
 ## Main results
 
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_analyticAt_thetaCoord`: near `b₀ ∈ U` there
-  are nonzero theta functions `ϑ_b` of `Y_b` for `Λ_Λ` whose theta coordinates `θ_t (b, z)` are
-  analytic in `(b, z)` at every `(b₀, z)`.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_mul_analyticAt_thetaCoord`: for any
-  generators `γ_b` of the lines of theta functions, `c (b) θ_t (γ_b) (z)` is analytic in `(b, z)`
-  for some `c` with `c (b) ≠ 0` near `b₀`.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`,
-  `TauCeti.PolarizedPeriodMap.AnalyticFamily.neg_riemannForm_periodMap_vecEmbedding`: `g` is a
-  frame for `β_Y`, and `E_B (Q_b y, Q_b z) = Tr_{E/ℚ} (ξ zᴴ β_Y y)` for `y, z ∈ Eⁿ`.
-* `TauCeti.PolarizedPeriodMap.AnalyticFamily.isSignedFrame`: `(g, J_b)` is a signed frame, with
-  `β_Y` as a matrix for it.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_analyticAt_thetaCoord`: near
+  $`b_0 \in U` there are nonzero theta functions $`\vartheta_b` of $`Y_b` for $`\Lambda_{\Lambda}`
+  whose theta coordinates $`\theta_t (b, z)` are analytic in $`(b, z)` at every $`(b_0, z)`.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_mul_analyticAt_thetaCoord`: for any
+  generators $`\gamma_b` of the lines of theta functions, $`c (b) \theta_t (\gamma_b) (z)` is
+  analytic in $`(b, z)` for some $`c` with $`c (b) \ne 0` near $`b_0`.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`,
+  {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.neg_riemannForm_periodMap_vecEmbedding`: $`g`
+  is a frame for $`\beta_Y`, and
+  $`E_B (Q_b y, Q_b z) = \operatorname{Tr}_{E/\mathbb{Q}} (\xi z^{H} \beta_Y y)` for
+  $`y, z \in E^n`.
+* {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.isSignedFrame`: $`(g, J_b)` is a signed frame,
+  with $`\beta_Y` as a matrix for it.
 
 ## References
 
-* Compare `New.Variety.AnalyticFamily` and `New.Variety.AnalyticFamily.exists_analytic_thetaCoord`
-  in the folder `grh` of https://github.com/lsernau/grh-lean, file
+* Compare the source's structure of analytic families and the source's lemma on analytic theta
+  coordinates in the folder grh of https://github.com/lsernau/grh-lean, file
   https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/BallModel.lean
-  (Apache 2.0, Copyright 2026 Anthropic, PBC). There the theta coordinates of a chosen generator
-  are multiplied by a factor `c (b)`; here the theta function `ϑ_b` itself is chosen, which is the
-  same up to that factor. The parameter space `ℂⁿ⁻¹` is replaced by any finite-dimensional complex
-  normed space, and the convergence of the series is reduced to the Gaussian decay of the
-  Poincaré series of `Y_{b₀}` rather than to a separate analytic theta series.
-* G. Shimura, *On analytic families of polarized abelian varieties and automorphic functions*,
+  (Apache 2.0, Copyright 2026 Anthropic, PBC). There the theta coordinates of a chosen generator are
+  multiplied by a factor $`c(b)`; here the theta function $`\vartheta_b` itself is chosen, which is
+  the same up to that factor. The parameter space $`\mathbb{C}^{n-1}` is replaced by any
+  finite-dimensional complex normed space, and the convergence of the series is reduced to the
+  Gaussian decay of the Poincaré series of $`Y_{b_0}` rather than to a separate analytic theta
+  series.
+* G. Shimura, _On analytic families of polarized abelian varieties and automorphic functions_,
   Ann. of Math. 78 (1963), 149–192.
 -/
 
@@ -115,60 +130,65 @@ namespace TauCeti.PolarizedPeriodMap
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} {φ₀ : Φ}
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A polarized period map `Y = (β_Y, Q, B)` for `(g, ℓ)` is a **theta torus** if `ℓ` is a
-negative reflection (`Matrix.IsNegReflection`) and `B (c u, z) = B (u, conj c z)` for
-`c ∈ 𝓞_E`, where `𝓞_E` acts on `V` through `Q` (`TauCeti.PolarizedPeriodMap.scalarAction`).
-Complex coordinates `V ≅ ℂ × ℂⁿ⁻¹ × ∏_{φ ≠ φ₀} ℂⁿ` in which `c` acts by `φ₀ (c)`, `conj φ₀ (c)`
-and `φ (c)` are not required: they exist as `Q` is a period map for a negative reflection, since
-`i ℓ` is `i` on the line where `ℓ = 1` and `-i` on the complement where `ℓ = -1`
+/-- A polarized period map $`Y = (\beta_Y, Q, B)` for $`(g, \mathcal{l})` is a *theta torus* if
+{lean}`ℓ` is a negative reflection ({name}`Matrix.IsNegReflection`) and
+$`B(c(u), z) = B(u, \operatorname{conj}(c, z))` for $`c \in \mathcal{O}_E`, where $`\mathcal{O}_E`
+acts on {lean}`V` through $`Q` ({name}`TauCeti.PolarizedPeriodMap.scalarAction`). Complex
+coordinates
+$`V \cong \mathbb{C} \times \mathbb{C}^{n-1} \times \prod_{\varphi \ne \varphi_0} \mathbb{C}^n` in
+which $`c` acts by $`\varphi_0 (c)`, $`\operatorname{conj}(\varphi_0, c)` and $`\varphi (c)` are not
+required: they exist as $`Q` is a period map for a negative reflection, since $`i \mathcal{l}` is
+$`i` on the line where $`\mathcal{l} = 1` and $`-i` on the complement where $`\mathcal{l} = -1`
 (this is not formalized here). -/
 structure IsThetaTorus {D : PELData E Φ φ₀ n} {g : GL n 𝔸ᶠ[E]} {ℓ : Matrix n n ℂ} {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℂ V] (x : PolarizedPeriodMap D g ℓ V) : Prop where
-  /-- `ℓ` is a negative reflection, `1` on a line and `-1` on a complement. -/
+  /-- {lean}`ℓ` is a negative reflection, $`1` on a line and $`-1` on a complement. -/
   isNegReflection : ℓ.IsNegReflection
-  /-- Multiplication by `conj c` is adjoint to multiplication by `c ∈ 𝓞_E` for `B`. -/
+  /-- Multiplication by $`\operatorname{conj}(c)` is adjoint to multiplication by
+  $`c \in \mathcal{O}_E` for $`B`. -/
   form_scalarAction (c : 𝓞 E) (u z : V) :
     x.form (x.scalarAction (algebraMap (𝓞 E) E c) u) z =
       x.form u (x.scalarAction (star (algebraMap (𝓞 E) E c)) z)
 
-/-- An **analytic family** of theta tori for PEL data `D`, with parameters in `P`: a nonempty
-connected open domain `U ⊆ P`, a frame `g` and, for every `b ∈ P`, a matrix `J_b` and a theta
-torus `Y_b = (β_Y, Q_b, B_b)` for `(g, J_b)` onto the fixed space `V`. The periods
-`b ↦ Q_b w` are analytic on `U`, their derivative in a direction `v ≠ 0` is never complex linear
-for the structure of `Q_b`, `β_Y` and the forms `B_b (Q_b w, ·)` do not depend on `b`, and
-`Re B_b (u, u) > 0` for `u ≠ 0`. -/
+/-- An *analytic family* of theta tori for PEL data {lean}`D`, with parameters in {lean}`P`: a
+nonempty connected open domain $`U \subseteq P`, a frame $`g` and, for every $`b \in P`, a matrix
+$`J_b` and a theta torus $`Y_b = (\beta_Y, Q_b, B_b)` for $`(g, J_b)` onto the fixed space
+{lean}`V`. The periods $`b \mapsto Q_b w` are analytic on $`U`, their derivative in a direction
+$`v \ne 0` is never complex linear for the structure of $`Q_b`, $`\beta_Y` and the forms
+$`B_b (Q_b w, \cdot)` do not depend on $`b`, and $`\operatorname{Re} B_b (u, u) > 0` for $`u \ne 0`.
+-/
 structure AnalyticFamily (D : PELData E Φ φ₀ n) (P V : Type*) [NormedAddCommGroup P]
     [NormedSpace ℂ P] [NormedAddCommGroup V] [NormedSpace ℂ V] where
-  /-- The domain `U` of the family. -/
+  /-- The domain $`U` of the family. -/
   domain : Set P
   /-- The domain is open. -/
   isOpen_domain : IsOpen domain
   /-- The domain is nonempty and connected. -/
   isConnected_domain : IsConnected domain
-  /-- The frame `g`, the same for all members. -/
+  /-- The frame $`g`, the same for all members. -/
   frame : GL n 𝔸ᶠ[E]
-  /-- The matrix `J_b` of the member at `b`. -/
+  /-- The matrix $`J_b` of the member at $`b`. -/
   reflection : P → Matrix n n ℂ
-  /-- The member `Y_b` at `b`, a polarized period map for `(g, J_b)` onto `V`. -/
+  /-- The member $`Y_b` at {lean}`b`, a polarized period map for $`(g, J_b)` onto {lean}`V`. -/
   torus (b : P) : PolarizedPeriodMap D frame (reflection b) V
-  /-- Each member is a theta torus: `J_b` is a negative reflection and
-  `B_b (c u, z) = B_b (u, conj c z)` for `c ∈ 𝓞_E`. -/
+  /-- Each member is a theta torus: $`J_b` is a negative reflection and
+  $`B_b(c(u), z) = B_b(u, \operatorname{conj}(c, z))` for $`c \in \mathcal{O}_E`. -/
   isThetaTorus (b : P) : (torus b).IsThetaTorus
-  /-- The periods `b ↦ Q_b w` are analytic on the domain. -/
+  /-- The periods $`b \mapsto Q_b w` are analytic on the domain. -/
   analyticAt_periodMap : ∀ b ∈ domain, ∀ w : Φ → n → ℂ,
     AnalyticAt ℂ (fun b' ↦ (torus b').periodMap w) b
-  /-- At a point of the domain, the derivative of the periods in a direction `v`, read on `V`
-  through `Q_b`, is complex linear only if `v = 0`. -/
+  /-- At a point of the domain, the derivative of the periods in a direction {lean}`v`, read on
+  {lean}`V` through $`Q_b`, is complex linear only if $`v = 0`. -/
   eq_zero_of_fderiv_I_smul : ∀ b ∈ domain, ∀ v : P,
     (∀ y : V, fderiv ℂ (fun b' ↦ (torus b').periodMap ((torus b).periodMap.symm (I • y))) b v =
       I • fderiv ℂ (fun b' ↦ (torus b').periodMap ((torus b).periodMap.symm y)) b v) → v = 0
-  /-- The stored matrix of `Y_b` (`-β_Y` in the sign convention of `E_B`, see
-  `TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`) does not depend on `b`. -/
+  /-- The stored matrix of $`Y_b` ($`-\beta_Y` in the sign convention of $`E_B`, see
+  {forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY`) does not depend on {lean}`b`. -/
   formMatrix_eq (b b' : P) : (torus b).formMatrix = (torus b').formMatrix
-  /-- The complex linear forms `B_b (Q_b w, ·)` do not depend on `b`. -/
+  /-- The complex linear forms $`B_b (Q_b w, \cdot)` do not depend on {lean}`b`. -/
   form_periodMap_eq (b b' : P) (w : Φ → n → ℂ) :
     (torus b).form ((torus b).periodMap w) = (torus b').form ((torus b').periodMap w)
-  /-- The real part of `B_b (u, u)` is positive for `u ≠ 0`. -/
+  /-- The real part of $`B_b (u, u)` is positive for $`u \ne 0`. -/
   re_form_self_pos (b : P) {u : V} (hu : u ≠ 0) : 0 < ((torus b).form u u).re
 
 namespace AnalyticFamily
@@ -176,34 +196,35 @@ namespace AnalyticFamily
 variable {D : PELData E Φ φ₀ n} {P V : Type*} [NormedAddCommGroup P] [NormedSpace ℂ P]
   [NormedAddCommGroup V] [NormedSpace ℂ V] (f : AnalyticFamily D P V) (b₀ b : P)
 
-/-! ### Reflections and the sign of `β_Y` -/
+/-! ### Reflections and the sign of $`\beta_Y` -/
 
-/-- The matrix `J_b` of each member is a negative reflection. -/
+/-- The matrix $`J_b` of each member is a negative reflection. -/
 theorem isNegReflection : (f.reflection b).IsNegReflection :=
   (f.isThetaTorus b).isNegReflection
 
-/-- The matrix `J_b` of each member is an involution. -/
+/-- The matrix $`J_b` of each member is an involution. -/
 theorem reflection_mul_self : f.reflection b * f.reflection b = 1 :=
   (f.isNegReflection b).mul_self
 
-/-- The matrix `β_Y` of the family in the sign convention of the Riemann form
-`E_B (u, v) = Im (B (u, v) - B (v, u)) / 2π`, the negative of `ContinuousLinearMap.riemannForm`:
-the negative of the stored matrix of the members, which does not depend on the member
-(`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY_eq`). -/
+/-- The matrix $`\beta_Y` of the family in the sign convention of the Riemann form
+$`E_B (u, v) = \operatorname{Im} (B (u, v) - B (v, u)) / 2\pi`, the negative of
+{name}`ContinuousLinearMap.riemannForm`: the negative of the stored matrix of the members, which
+does not depend on the member ({forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.betaY_eq`). -/
 def betaY : Matrix n n E :=
   -(f.torus 0).formMatrix
 
-/-- `β_Y` is the negative of the stored matrix of any member. -/
+/-- $`\beta_Y` is the negative of the stored matrix of any member. -/
 theorem betaY_eq : f.betaY = -(f.torus b).formMatrix := by
   rw [betaY, f.formMatrix_eq 0 b]
 
-/-- The frame of the family is a frame for `β_Y`. -/
+/-- The frame of the family is a frame for $`\beta_Y`. -/
 theorem isFrameFor_betaY : IsFrameFor E f.betaY f.frame :=
   (f.torus 0).isFrameFor.neg
 
 open _root_.Matrix in
-/-- With the Riemann form `E_B = -E` of `B_b`, the Riemann form of each member is the trace form
-of `β_Y` on `Eⁿ`: `E_B (Q_b y, Q_b z) = Tr_{E/ℚ} (ξ zᴴ β_Y y)`. -/
+/-- With the Riemann form $`E_B = -E` of $`B_b`, the Riemann form of each member is the trace form
+of $`\beta_Y` on $`E^n`:
+$`E_B (Q_b y, Q_b z) = \operatorname{Tr}_{E/\mathbb{Q}} (\xi z^{H} \beta_Y y)`. -/
 theorem neg_riemannForm_periodMap_vecEmbedding (y z : n → E) :
     -(f.torus b).form.riemannForm ((f.torus b).periodMap (Φ.vecEmbedding y))
         ((f.torus b).periodMap (Φ.vecEmbedding z)) =
@@ -213,16 +234,18 @@ theorem neg_riemannForm_periodMap_vecEmbedding (y z : n → E) :
 
 /-! ### Signed frames and the points of the family -/
 
-/-- The frame of the family and the matrix `J_b` of each member form a signed frame
-(`TauCeti.IsSignedFrame`); `β_Y` is a matrix for it
-(`TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`,
-`TauCeti.PolarizedPeriodMap.posDef_map_neg_formMatrix_mul`,
-`TauCeti.PolarizedPeriodMap.posDef_map_neg_formMatrix`). -/
+/-- The frame of the family and the matrix $`J_b` of each member form a signed frame
+({name}`TauCeti.IsSignedFrame`); $`\beta_Y` is a matrix for it
+({name}`TauCeti.PolarizedPeriodMap.AnalyticFamily.isFrameFor_betaY`,
+{name}`TauCeti.PolarizedPeriodMap.posDef_map_neg_formMatrix_mul`,
+{name}`TauCeti.PolarizedPeriodMap.posDef_map_neg_formMatrix`). -/
 theorem isSignedFrame : IsSignedFrame Φ φ₀ f.frame (f.reflection b) :=
   (f.torus b).isSignedFrame
 
-/-- The **point** of the family at a parameter `q = (b, ζ) ∈ P × Vᶥ` for marked vectors
-`p : ι → (E ⊗ ℝ)ⁿ`: the moduli point `(g, J_b, (Q_b⁻¹ ζ_i + p_i)_i)`. -/
+/-- The *point* of the family at a parameter $`q = (b, \zeta) \in P \times V^{\iota}` for marked
+vectors $`p : \iota \to (E \otimes \mathbb{R})^n`: the moduli point
+$`(g, J_b, (Q_b^{-1} \zeta_i + p_i)_i)`.
+-/
 def point {ι : Type*} (p : ι → Φ → n → ℂ) (q : P × (ι → V)) : ModuliPoint Φ φ₀ n ι where
   frame := f.frame
   reflection := f.reflection q.1
@@ -230,25 +253,26 @@ def point {ι : Type*} (p : ι → Φ → n → ℂ) (q : P × (ι → V)) : Mod
   isSignedFrame := f.isSignedFrame q.1
   isNegReflection := f.isNegReflection q.1
 
-/-- The frame of a point of the family is the frame `g` of the family. -/
+/-- The frame of a point of the family is the frame $`g` of the family. -/
 @[simp]
 theorem point_frame {ι : Type*} (p : ι → Φ → n → ℂ) (q : P × (ι → V)) :
     (f.point p q).frame = f.frame :=
   (rfl)
 
-/-- The reflection of the point at `q = (b, ζ)` is the matrix `J_b`. -/
+/-- The reflection of the point at $`q = (b, \zeta)` is the matrix $`J_b`. -/
 @[simp]
 theorem point_reflection {ι : Type*} (p : ι → Φ → n → ℂ) (q : P × (ι → V)) :
     (f.point p q).reflection = f.reflection q.1 :=
   (rfl)
 
-/-- The marked vectors of the point at `q = (b, ζ)` for `p` are the `Q_b⁻¹ ζ_i + p_i`. -/
+/-- The marked vectors of the point at $`q = (b, \zeta)` for {lean}`p` are the
+$`Q_b^{-1} \zeta_i + p_i`. -/
 @[simp]
 theorem point_markedPoint {ι : Type*} (p : ι → Φ → n → ℂ) (q : P × (ι → V)) (i : ι) :
     (f.point p q).markedPoint i = (f.torus q.1).periodMap.symm (q.2 i) + p i :=
   (rfl)
 
-/-- At a parameter `(b, 0)` the marked vectors of the point for `p` are the `p_i`. -/
+/-- At a parameter $`(b, 0)` the marked vectors of the point for {lean}`p` are the $`p_i`. -/
 @[simp]
 theorem point_mk_zero_markedPoint {ι : Type*} (p : ι → Φ → n → ℂ) :
     (f.point p (b, 0)).markedPoint = p := by
@@ -257,7 +281,8 @@ theorem point_mk_zero_markedPoint {ι : Type*} (p : ι → Φ → n → ℂ) :
 
 /-! ### Comparing the members of the family -/
 
-/-- The comparison map `Q_b ∘ Q_{b₀}⁻¹` from the member at `b₀` to the member at `b`. -/
+/-- The comparison map $`Q_b \circ Q_{b_0}^{-1}` from the member at {lean}`b₀` to the member at
+{lean}`b`. -/
 private def comparison : V ≃ₗ[ℝ] V :=
   (f.torus b₀).periodMap.symm.trans (f.torus b).periodMap
 
@@ -283,8 +308,8 @@ private theorem scalarAction_comparison (c : E) (u : V) :
   obtain ⟨w, rfl⟩ := (f.torus b₀).periodMap.surjective u
   rw [comparison_periodMap, scalarAction_periodMap, scalarAction_periodMap, comparison_periodMap]
 
-/-- The Riemann forms of the members agree through the periods: on `Eⁿ` both are the trace form of
-`β_Y`, which spans. -/
+/-- The Riemann forms of the members agree through the periods: on $`E^n` both are the trace form of
+$`\beta_Y`, which spans. -/
 private theorem riemannForm_periodMap (w w' : Φ → n → ℂ) :
     (f.torus b).form.riemannForm ((f.torus b).periodMap w) ((f.torus b).periodMap w') =
       (f.torus b₀).form.riemannForm ((f.torus b₀).periodMap w) ((f.torus b₀).periodMap w') := by
@@ -304,18 +329,19 @@ private theorem mem_latticeOver_iff {S : AddSubgroup (n → AdeleQuotient (𝓞 
     fun ⟨y, hy, hyu⟩ ↦ ⟨y, hy, (f.comparison b₀ b).injective ?_⟩⟩
   rw [comparison_periodPoint, hyu]
 
-/-- The comparison map as a bijection between the lattices `Λ_Λ` of the two members. -/
+/-- The comparison map as a bijection between the lattices $`\Lambda_{\Lambda}` of the two members.
+-/
 private def latticeEquiv :
     (f.torus b₀).latticeOver D.lagrangian ≃ (f.torus b).latticeOver D.lagrangian :=
   (f.comparison b₀ b).toEquiv.subtypeEquiv (f.mem_latticeOver_iff b₀ b)
 
-/-- The bijection `latticeEquiv` is the comparison map on the underlying vectors. -/
+/-- The bijection {name}`latticeEquiv` is the comparison map on the underlying vectors. -/
 private theorem coe_latticeEquiv (m : (f.torus b₀).latticeOver D.lagrangian) :
     ((f.latticeEquiv b₀ b m : (f.torus b).latticeOver D.lagrangian) : V) = f.comparison b₀ b m :=
   rfl
 
-/-- The factor of automorphy of the member at `b`, at the image of `m ∈ Λ_Λ(b₀)`, written with
-the data of the member at `b₀`. -/
+/-- The factor of automorphy of the member at {lean}`b`, at the image of
+$`m \in \Lambda_{\Lambda}(b_0)`, written with the data of the member at {lean}`b₀`. -/
 private theorem factor_latticeEquiv (m : (f.torus b₀).latticeOver D.lagrangian) (z : V) :
     ((f.torus b).appellHumbertData _ le_rfl).factor (f.latticeEquiv b₀ b m) z =
       ((f.torus b₀).appellHumbertData _ le_rfl).semichar m *
@@ -333,8 +359,8 @@ variable {D : PELData E Φ φ₀ n} {P V : Type*} [NormedAddCommGroup P] [Normed
 
 /-! ### The deformed Poincaré series -/
 
-/-- The term at `m ∈ Λ_Λ(b₀)` of the deformed Poincaré series of the member at `b`, written with
-the data of the member at `b₀` and the comparison map. -/
+/-- The term at $`m \in \Lambda_{\Lambda}(b_0)` of the deformed Poincaré series of the member at
+{lean}`b`, written with the data of the member at {lean}`b₀` and the comparison map. -/
 private def deformedTerm (ξ : V →L[ℂ] ℂ) (b : P) (y : V)
     (m : (f.torus b₀).latticeOver D.lagrangian) : ℂ :=
   (((f.torus b₀).appellHumbertData _ le_rfl).semichar m : ℂ)⁻¹ *
@@ -342,12 +368,12 @@ private def deformedTerm (ξ : V →L[ℂ] ℂ) (b : P) (y : V)
       (((f.torus b₀).appellHumbertData _ le_rfl).complexBilinearPart
         (y + f.comparison b₀ b m) (y + f.comparison b₀ b m) / 2 + ξ (y + f.comparison b₀ b m)))
 
-/-- The deformed Poincaré series `ϑ_b (y)`. -/
+/-- The deformed Poincaré series $`\vartheta_b (y)`. -/
 private def deformedSeries (ξ : V →L[ℂ] ℂ) (b : P) (y : V) : ℂ :=
   ∑' m, f.deformedTerm b₀ ξ b y m
 
-/-- The deformed Poincaré series is the series `∑_l e_l (y)⁻¹ h (y + l)` over `Λ_Λ(b)` for the
-datum of the member at `b`. -/
+/-- The deformed Poincaré series is the series $`\sum_l e_l (y)^{-1} h (y + l)` over
+$`\Lambda_{\Lambda}(b)` for the datum of the member at {lean}`b`. -/
 private theorem deformedSeries_eq_tsum (ξ : V →L[ℂ] ℂ) (b : P) (y : V) :
     f.deformedSeries b₀ ξ b y = ∑' l : (f.torus b).latticeOver D.lagrangian,
       (((f.torus b).appellHumbertData _ le_rfl).factor l y)⁻¹ *
@@ -358,7 +384,8 @@ private theorem deformedSeries_eq_tsum (ξ : V →L[ℂ] ℂ) (b : P) (y : V) :
   rw [factor_latticeEquiv, mul_inv, ← exp_neg, mul_assoc, ← exp_add, deformedTerm,
     coe_latticeEquiv]
 
-/-- At `b₀` the deformed Poincaré series is the Poincaré series of the member at `b₀`. -/
+/-- At {lean}`b₀` the deformed Poincaré series is the Poincaré series of the member at {lean}`b₀`.
+-/
 private theorem deformedSeries_self (ξ : V →L[ℂ] ℂ) :
     f.deformedSeries b₀ ξ b₀ = ((f.torus b₀).appellHumbertData _ le_rfl).poincareSeries ξ := by
   funext y
@@ -389,8 +416,8 @@ private theorem differentiableAt_deformedTerm (ξ : V →L[ℂ] ℂ) {b : P} (hb
   unfold deformedTerm
   fun_prop
 
-/-- **Analyticity of the deformed Poincaré series**: on a neighbourhood `U` of `b₀`, the series
-`(b, y) ↦ ϑ_b (y)` is analytic at every `(b, y)`. -/
+/-- *Analyticity of the deformed Poincaré series*: on a neighbourhood $`U` of {lean}`b₀`, the series
+$`(b, y) \mapsto \vartheta_b (y)` is analytic at every $`(b, y)`. -/
 private theorem exists_analyticAt_deformedSeries [FiniteDimensional ℂ P] (hb₀ : b₀ ∈ f.domain)
     (ξ : V →L[ℂ] ℂ) : ∃ U ∈ 𝓝 b₀, ∀ b ∈ U, ∀ y : V,
       AnalyticAt ℂ (fun p : P × V ↦ f.deformedSeries b₀ ξ p.1 p.2) (b, y) := by
@@ -429,9 +456,10 @@ private theorem exists_analyticAt_deformedSeries [FiniteDimensional ℂ P] (hb�
 
 /-! ### Analytic theta coordinates -/
 
-/-- The theta coordinate of the member at `b`, written with the data of the member at `b₀`: a
-constant times `exp (-(B_{b₀} (a, z) + B_{b₀} (a, Q a) / 2)) ϑ (z + Q a)`, for `a` the point over
-`t` of the member at `b₀`, if `ϑ` is a theta function of the member at `b` for `Λ_Λ`. -/
+/-- The theta coordinate of the member at {lean}`b`, written with the data of the member at
+{lean}`b₀`: a constant times $`\exp(-(B_{b_0}(a, z) + B_{b_0}(a, Q(a)) / 2), \vartheta, z + Q(a))`,
+for $`a` the point over {lean}`t` of the member at {lean}`b₀`, if {lean}`ϑ` is a theta function of
+the member at {lean}`b` for $`\Lambda_{\Lambda}`. -/
 private theorem thetaCoord_eq {b : P} {ϑ : V → ℂ}
     (hϑ : ϑ ∈ ((f.torus b).appellHumbertData _ le_rfl).thetaSpace) (t : D.dualTorsion) (z : V) :
     (f.torus b).thetaCoord ϑ t z =
@@ -449,9 +477,10 @@ private theorem thetaCoord_eq {b : P} {ϑ : V → ℂ}
     AppellHumbertData.twistedTranslate_apply, riemannForm_appellHumbertData,
     form_appellHumbertData, form_comparison, scalarAction_comparison, riemannForm_comparison]
 
-/-- If `(b, y) ↦ ϑ_b (y)` is analytic at every `(b₀, y)` and `ϑ_b` is a theta function of the
-member at `b` for `Λ_Λ` for `b` near `b₀`, then the theta coordinates `(b, z) ↦ θ_t (b, z)` of the
-`ϑ_b` are analytic at every `(b₀, z)`. -/
+/-- If $`(b, y) \mapsto \vartheta_b (y)` is analytic at every $`(b_0, y)` and $`\vartheta_b` is a
+theta function of the member at $`b` for $`\Lambda_{\Lambda}` for $`b` near {lean}`b₀`, then the
+theta coordinates $`(b, z) \mapsto \theta_t (b, z)` of the $`\vartheta_b` are analytic at every
+$`(b_0, z)`. -/
 private theorem analyticAt_thetaCoord_of_analyticAt (hb₀ : b₀ ∈ f.domain) {ϑ : P → V → ℂ}
     (hϑ : ∀ y : V, AnalyticAt ℂ (fun p : P × V ↦ ϑ p.1 p.2) (b₀, y))
     (hmem : ∀ᶠ b in 𝓝 b₀, ϑ b ∈ ((f.torus b).appellHumbertData _ le_rfl).thetaSpace)
@@ -478,11 +507,12 @@ private theorem analyticAt_thetaCoord_of_analyticAt (hb₀ : b₀ ∈ f.domain) 
   filter_upwards [(continuous_fst.tendsto (b₀, z)).eventually hmem] with p hp
   exact (f.thetaCoord_eq b₀ hp t p.2).symm
 
-/-- **Analytic theta coordinates.** For an analytic family and `b₀` in its
-domain, there are theta functions `ϑ_b` of the members `Y_b` for `Λ_Λ`, nonzero for `b` near `b₀`,
-whose theta coordinates `(b, z) ↦ θ_t (b, z)` are analytic at `(b₀, z)` for every `t ∈ T` and
-every `z`. See `TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_mul_analyticAt_thetaCoord` for
-the form with a factor `c (b)` in front of the theta coordinates of given generators. -/
+/-- *Analytic theta coordinates.* For an analytic family and {lean}`b₀` in its domain, there are
+theta functions $`\vartheta_b` of the members $`Y_b` for $`\Lambda_{\Lambda}`, nonzero for $`b` near
+{lean}`b₀`, whose theta coordinates $`(b, z) \mapsto \theta_t (b, z)` are analytic at $`(b_0, z)`
+for every $`t \in T` and every $`z`. See
+{forward}`TauCeti.PolarizedPeriodMap.AnalyticFamily.exists_mul_analyticAt_thetaCoord` for the form
+with a factor $`c(b)` in front of the theta coordinates of given generators. -/
 theorem exists_analyticAt_thetaCoord [FiniteDimensional ℂ P] {b₀ : P} (hb₀ : b₀ ∈ f.domain) :
     ∃ ϑ : P → V → ℂ,
       (∀ᶠ b in 𝓝 b₀, ϑ b ∈ ((f.torus b).appellHumbertData _ le_rfl).thetaSpace ∧ ϑ b ≠ 0) ∧
@@ -513,11 +543,12 @@ theorem exists_analyticAt_thetaCoord [FiniteDimensional ℂ P] {b₀ : P} (hb₀
   exact ⟨ϑ, hmem, fun t z ↦ f.analyticAt_thetaCoord_of_analyticAt b₀ hb₀
     (hϑ b₀ (mem_of_mem_nhds hU)) (hmem.mono fun _ h ↦ h.1) t z⟩
 
-/-- **Analytic theta coordinates of given generators.** Let `γ_b` be nonzero
-theta functions of the members `Y_b` for `Λ_Λ`, for `b` near `b₀`; as these theta functions form a
-line (`TauCeti.PolarizedPeriodMap.finrank_thetaSpace_appellHumbertData_lagrangian`), `γ_b` is a
-generator. Then there is a function `c` with `c (b) ≠ 0` near `b₀` such that
-`(b, z) ↦ c (b) θ_t (γ_b) (z)` is analytic at `(b₀, z)` for every `t ∈ T` and every `z`. -/
+/-- *Analytic theta coordinates of given generators.* Let $`\gamma_b` be nonzero theta functions of
+the members $`Y_b` for $`\Lambda_{\Lambda}`, for $`b` near {lean}`b₀`; as these theta functions form
+a line ({name}`TauCeti.PolarizedPeriodMap.finrank_thetaSpace_appellHumbertData_lagrangian`),
+$`\gamma_b` is a generator. Then there is a function $`c` with $`c (b) \ne 0` near {lean}`b₀` such
+that $`(b, z) \mapsto c (b) \theta_t (\gamma_b) (z)` is analytic at $`(b_0, z)` for every $`t \in T`
+and every $`z`. -/
 theorem exists_mul_analyticAt_thetaCoord [FiniteDimensional ℂ P] {b₀ : P} (hb₀ : b₀ ∈ f.domain)
     {γ : P → V → ℂ} (hγ : ∀ᶠ b in 𝓝 b₀,
       γ b ∈ ((f.torus b).appellHumbertData _ le_rfl).thetaSpace ∧ γ b ≠ 0) :

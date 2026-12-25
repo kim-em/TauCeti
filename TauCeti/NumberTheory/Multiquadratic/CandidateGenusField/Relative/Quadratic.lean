@@ -7,38 +7,49 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Degree
 public import TauCeti.NumberTheory.NumberField.IntegralSqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic base of the candidate genus field, as a quadratic field
 
-For a squarefree integer `d`, `candidateGenusFieldBase hd` is the copy of `ℚ(√d)` cut out inside
-`candidateGenusField hd` by the chosen square root `candidateGenusFieldBaseRoot hd` of `d`. The
-quadratic-field API of `TauCeti.NumberTheory.NumberField.Quadratic` and of
-`Multiquadratic/Quadratic/*` — the ring of integers, the discriminant, the ramified primes, the
-conjugation — is phrased for a number field `K` presented by an algebraic integer `θ : 𝓞 K` with
+For a squarefree integer $`d`,
+{name (full := TauCeti.Multiquadratic.candidateGenusFieldBase)}`candidateGenusFieldBase` hd is the
+copy of $`\mathbb{Q}(\sqrt{d})` cut out inside
+{name (full := TauCeti.Multiquadratic.candidateGenusField)}`candidateGenusField` hd by the chosen
+square root
+{name (full := TauCeti.Multiquadratic.candidateGenusFieldBaseRoot)}`candidateGenusFieldBaseRoot` hd
+of $`d`. The quadratic-field API of the number-field quadratic module and of the multiquadratic
+quadratic-field modules — the ring of integers, the discriminant, the ramified primes, the
+conjugation — is phrased for a number field $`K` presented by an algebraic integer
+$`\theta : \mathcal{O} K` with
 
-`minpoly ℤ θ = X ^ 2 - d` and `Algebra.adjoin ℚ {(θ : K)} = ⊤`.
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` and
+$`\operatorname{Algebra.adjoin}(\mathbb{Q}, \{\theta\}) = \top` (in $`K`).
 
 This file supplies that presentation for the embedded base, so those results become available for
-it. The generator is `candidateGenusFieldBaseGen`, the chosen root packaged as an algebraic
-integer; its minimal polynomial is `X ^ 2 - d` as soon as `d` is not a rational square
-(`NumberField.minpoly_integralSqrt`), and it generates the base over `ℚ` because the base
-is by definition the simple extension it generates.
+it. The generator is
+{forward (full := TauCeti.Multiquadratic.candidateGenusFieldBaseGen)}`candidateGenusFieldBaseGen`,
+the chosen root packaged as an algebraic integer; its minimal polynomial is $`X^2 - d` as soon as
+$`d` is not a rational square ({name}`NumberField.minpoly_integralSqrt`), and it generates the base
+over $`\mathbb{Q}` because the base is by definition the simple extension it generates.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.candidateGenusFieldBaseSqrt`: the chosen square root of `d`, viewed as an
-  element of the embedded base rather than of the whole candidate genus field.
-* `TauCeti.Multiquadratic.candidateGenusFieldBaseGen`: the same element as an algebraic integer.
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldBaseSqrt`: the chosen square root of $`d`,
+  viewed as an element of the embedded base rather than of the whole candidate genus field.
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldBaseGen`: the same element as an algebraic
+  integer.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.minpoly_candidateGenusFieldBaseGen`: its minimal polynomial over `ℤ` is
-  `X ^ 2 - d`, for `d` not a rational square.
-* `TauCeti.Multiquadratic.adjoin_candidateGenusFieldBaseSqrt_eq_top`: the chosen root generates the
-  base as an intermediate field.
-* `TauCeti.Multiquadratic.adjoin_candidateGenusFieldBaseGen_eq_top`: it generates the base over
-  `ℚ`.
+* {forward}`TauCeti.Multiquadratic.minpoly_candidateGenusFieldBaseGen`: its minimal polynomial over
+  $`\mathbb{Z}` is $`X^2 - d`, for $`d` not a rational square.
+* {forward}`TauCeti.Multiquadratic.adjoin_candidateGenusFieldBaseSqrt_eq_top`: the chosen root
+  generates the base as an intermediate field.
+* {forward}`TauCeti.Multiquadratic.adjoin_candidateGenusFieldBaseGen_eq_top`: it generates the base
+  over $`\mathbb{Q}`.
 -/
 
 public section
@@ -51,8 +62,8 @@ namespace TauCeti.Multiquadratic
 
 variable {d : ℤ}
 
-/-- The chosen square root of `d`, viewed inside the embedded base `ℚ(√d)` of the candidate genus
-field rather than inside the candidate genus field itself. -/
+/-- The chosen square root of {lean}`d`, viewed inside the embedded base $`\mathbb{Q}(\sqrt{d})` of
+the candidate genus field rather than inside the candidate genus field itself. -/
 noncomputable def candidateGenusFieldBaseSqrt (hd : Squarefree d) :
     candidateGenusFieldBase hd :=
   ⟨candidateGenusFieldBaseRoot hd, candidateGenusFieldBaseRoot_mem hd⟩
@@ -71,8 +82,10 @@ noncomputable def candidateGenusFieldBaseSqrt (hd : Squarefree d) :
   rw [IntermediateField.coe_pow, candidateGenusFieldBaseSqrt_val, candidateGenusFieldBaseRoot_sq]
   simp
 
-/-- The chosen square root of `d`, as an algebraic integer of the embedded base. This is the `θ` of
-the quadratic-field presentation `minpoly ℤ θ = X ^ 2 - d`, `Algebra.adjoin ℚ {θ} = ⊤`. -/
+/-- The chosen square root of {lean}`d`, as an algebraic integer of the embedded base. This is the
+$`\theta` of the quadratic-field presentation
+$`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d`,
+$`\operatorname{Algebra.adjoin}(\mathbb{Q}, \{\theta\}) = \top`. -/
 noncomputable def candidateGenusFieldBaseGen (hd : Squarefree d) :
     𝓞 (candidateGenusFieldBase hd) :=
   NumberField.integralSqrt (candidateGenusFieldBaseSqrt_sq hd)
@@ -83,16 +96,17 @@ noncomputable def candidateGenusFieldBaseGen (hd : Squarefree d) :
   rw [NumberField.RingOfIntegers.coe_eq_algebraMap]
   exact NumberField.algebraMap_integralSqrt _
 
-/-- **The minimal polynomial of the base generator is `X ^ 2 - d`**, for `d` not a rational square.
-Together with `adjoin_candidateGenusFieldBaseGen_eq_top` this presents `candidateGenusFieldBase hd`
-as the quadratic field `ℚ(√d)` in the form the quadratic-field API expects. -/
+/-- *The minimal polynomial of the base generator is $`X^2 - d`*, for {lean}`d` not a rational
+square. Together with {forward}`adjoin_candidateGenusFieldBaseGen_eq_top` this presents
+{lean}`candidateGenusFieldBase hd` as the quadratic field $`\mathbb{Q}(\sqrt{d})` in the form the
+quadratic-field API expects. -/
 theorem minpoly_candidateGenusFieldBaseGen (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     minpoly ℤ (candidateGenusFieldBaseGen hd) = X ^ 2 - C d :=
   NumberField.minpoly_integralSqrt _ hnsq
 
-/-- The chosen square root of `d` generates the embedded base as an intermediate field: the base is
-by definition the simple extension it generates, read one level down. -/
+/-- The chosen square root of {lean}`d` generates the embedded base as an intermediate field: the
+base is by definition the simple extension it generates, read one level down. -/
 theorem adjoin_candidateGenusFieldBaseSqrt_eq_top (hd : Squarefree d) :
     adjoin ℚ {candidateGenusFieldBaseSqrt hd} = ⊤ := by
   -- Compare the two sides through their images in `candidateGenusField hd`.
@@ -103,9 +117,9 @@ theorem adjoin_candidateGenusFieldBaseSqrt_eq_top (hd : Squarefree d) :
   refine Eq.trans ?_ (IntermediateField.lift_top (F := ℚ) (candidateGenusFieldBase hd)).symm
   rw [himage, candidateGenusFieldBase_def]
 
-/-- **The base generator generates the base over `ℚ`.** The embedded base is by definition the
-simple extension generated by the chosen square root of `d`; being integral, that root generates
-the base already as a `ℚ`-algebra. -/
+/-- *The base generator generates the base over $`\mathbb{Q}`.* The embedded base is by definition
+the simple extension generated by the chosen square root of {lean}`d`; being integral, that root
+generates the base already as a $`\mathbb{Q}`-algebra. -/
 theorem adjoin_candidateGenusFieldBaseGen_eq_top (hd : Squarefree d) :
     Algebra.adjoin ℚ {((candidateGenusFieldBaseGen hd : 𝓞 (candidateGenusFieldBase hd)) :
       candidateGenusFieldBase hd)} = ⊤ := by

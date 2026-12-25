@@ -8,19 +8,23 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AdjoinRoot
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and the finite adeles of a CM field obtained by adjoining a root
 
-When `E` and `E[X]/(P)` are CM fields, the presentation of the finite adeles of `E[X]/(P)` from
-`Global.Adeles.AdjoinRoot` respects complex conjugation
-(`AdjoinRoot.aeval_finiteAdele_map_star_comp`).
+When $`E` and $`E[X]/(P)` are CM fields, the presentation of the finite adeles of $`E[X]/(P)` from
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.AdjoinRoot` respects complex conjugation
+({forward}`AdjoinRoot.aeval_finiteAdele_map_star_comp`).
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/General/NumberTheory/CMFields.lean`:
-`New.aeval_root_finAdele_map_conj_comp`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC),
+[src/Lib/General/NumberTheory/CMFields.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/NumberTheory/CMFields.lean):
+the source's lemma that evaluation at the root commutes with conjugation of finite adeles.
 
 -/
 
@@ -33,10 +37,10 @@ namespace AdjoinRoot
 
 variable {E : Type*} [Field E] [NumberField E] {P : E[X]} [Fact (Irreducible P)]
 
-/-- **The presentation of the finite adeles of `E[X]/(P)` is compatible with conjugation.** Let
-`E[X]/(P)` be CM and let `c` represent the conjugate of the root of `P`. Conjugating the
-coefficients of a polynomial `q` over the finite adeles of `E` and substituting `c` for `X`
-conjugates the value of `q` at the diagonal image of the root. -/
+/-- *The presentation of the finite adeles of $`E[X]/(P)` is compatible with conjugation.* Let
+$`E[X]/(P)` be CM and let {lean}`c` represent the conjugate of the root of {lean}`P`. Conjugating
+the coefficients of a polynomial {lean}`q` over the finite adeles of {lean}`E` and substituting
+{lean}`c` for {name}`X` conjugates the value of {lean}`q` at the diagonal image of the root. -/
 @[simp]
 theorem aeval_finiteAdele_map_star_comp [IsCMField E] [IsCMField (AdjoinRoot P)] {c : E[X]}
     (hc : mk P c = star (root P)) (q : 𝔸ᶠ[E][X]) :

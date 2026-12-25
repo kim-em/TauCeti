@@ -10,32 +10,38 @@ import TauCeti.FieldTheory.Galois.Profinite
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Transitivity
 import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 import TauCeti.RingTheory.Invariant.Profinite.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of an inertia group in a finite Galois quotient
 
-Let `F` be a field, `G_F` its absolute Galois group, `O` the integral closure of `𝓞 F` in `F^alg`,
-and `E` a normal subextension of `F^alg / F`. Through the inclusion `ι : 𝓞 E → O`
-(`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure`), a prime `Q` of `O` lies over the prime
-`Q ∩ 𝓞 E`. Restriction `G_F → Gal(E/F)` maps the inertia group `I_Q` onto the inertia group of
-`Q ∩ 𝓞 E` in `Gal(E/F)` (`TauCeti.GaloisRep.map_inertiaGroup_restrictNormalHom`): the elements of
-`O` fixed by `G_E` are those of `𝓞 E`, and `G_E` is a profinite group acting continuously on the
-discrete ring `O`, so the profinite form of Mathlib's surjectivity theorem for inertia groups
-applies (`Ideal.map_inertia_of_surjective_of_profinite`).
+Let $`F` be a field, $`G_F` its absolute Galois group, $`O` the integral closure of $`\mathcal{O} F`
+in $`F^{\mathrm{alg}}`, and $`E` a normal subextension of $`F^{\mathrm{alg}} / F`. Through the
+inclusion $`\iota : \mathcal{O} E \to O`
+({name}`TauCeti.GaloisRep.ringOfIntegersToIntegralClosure`), a prime $`Q` of $`O` lies over the
+prime $`Q \cap \mathcal{O} E`. Restriction $`G_F \to \operatorname{Gal}(E/F)` maps the inertia group
+$`I_Q` onto the inertia group of $`Q \cap \mathcal{O} E` in $`\operatorname{Gal}(E/F)`
+({forward}`TauCeti.GaloisRep.map_inertiaGroup_restrictNormalHom`): the elements of $`O` fixed by
+$`G_E` are those of $`\mathcal{O} E`, and $`G_E` is a profinite group acting continuously on the
+discrete ring $`O`, so the profinite form of Mathlib's surjectivity theorem for inertia groups
+applies ({name}`Ideal.map_inertia_of_surjective_of_profinite`).
 
-For `F` and `E` number fields this gives the converse of
-`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup`: `I_Q` fixes `E` exactly when `Q ∩ 𝓞 E` is
-unramified over `𝓞 F`, and a finite place `v` of `F` is unramified in `E` exactly when every
-inertia group at a maximal ideal of `O` above `v` fixes `E`.
+For $`F` and $`E` number fields this gives the converse of
+{name}`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup`: $`I_Q` fixes $`E` exactly when
+$`Q \cap \mathcal{O} E` is unramified over $`\mathcal{O} F`, and a finite place $`v` of $`F` is
+unramified in $`E` exactly when every inertia group at a maximal ideal of $`O` above $`v` fixes
+$`E`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.map_inertiaGroup_restrictNormalHom`: the image of `I_Q` in `Gal(E/F)` is the
-  inertia group of `Q ∩ 𝓞 E`.
-* `TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup_iff`: `I_Q` fixes `E` iff `Q ∩ 𝓞 E` is
-  unramified over `𝓞 F`.
-* `TauCeti.GaloisRep.forall_inertiaGroup_le_fixingSubgroup_iff`: `v` is unramified in `E` iff
-  every inertia group above `v` fixes `E`.
+* {forward}`TauCeti.GaloisRep.map_inertiaGroup_restrictNormalHom`: the image of $`I_Q` in
+  $`\operatorname{Gal}(E/F)` is the inertia group of $`Q \cap \mathcal{O} E`.
+* {forward}`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup_iff`: $`I_Q` fixes $`E` iff
+  $`Q \cap \mathcal{O} E` is unramified over $`\mathcal{O} F`.
+* {forward}`TauCeti.GaloisRep.forall_inertiaGroup_le_fixingSubgroup_iff`: $`v` is unramified in $`E`
+  iff every inertia group above $`v` fixes $`E`.
 -/
 
 public section
@@ -48,8 +54,8 @@ namespace TauCeti.GaloisRep
 
 variable {F : Type*} [Field F]
 
-/-- The `𝓞 E`-algebra structure on the integral closure `O` of `𝓞 F` in `F^alg` given by the
-inclusion `ringOfIntegersToIntegralClosure E`. -/
+/-- The {lean}`𝓞 E`-algebra structure on the integral closure $`O` of {lean}`𝓞 F` in
+$`F^{\mathrm{alg}}` given by the inclusion {lean}`ringOfIntegersToIntegralClosure E`. -/
 private abbrev algebraIntegralClosure (E : IntermediateField F (AlgebraicClosure F)) :
     Algebra (𝓞 E) (integralClosure (𝓞 F) (AlgebraicClosure F)) :=
   (ringOfIntegersToIntegralClosure E).toRingHom.toAlgebra
@@ -70,7 +76,7 @@ private theorem isIntegral_integralClosure (E : IntermediateField F (AlgebraicCl
     Algebra.IsIntegral (𝓞 E) (integralClosure (𝓞 F) (AlgebraicClosure F)) :=
   Algebra.IsIntegral.tower_top (𝓞 F)
 
-/-- The elements of `O` fixed by `G_E` are those of `𝓞 E`. -/
+/-- The elements of $`O` fixed by $`G_E` are those of {lean}`𝓞 E`. -/
 private theorem isInvariant_fixingSubgroup [PerfectField F]
     (E : IntermediateField F (AlgebraicClosure F)) :
     Algebra.IsInvariant (𝓞 E) (integralClosure (𝓞 F) (AlgebraicClosure F)) E.fixingSubgroup :=
@@ -83,10 +89,10 @@ private theorem isInvariant_fixingSubgroup [PerfectField F]
     refine ⟨⟨⟨_, hxE⟩, ?_⟩, Subtype.ext (coe_ringOfIntegersToIntegralClosure E _)⟩
     exact (isIntegral_algHom_iff (E.val.restrictScalars ℤ) E.val.injective).1 hint⟩
 
-/-- **The image of an inertia group in a Galois quotient.** For a normal subextension `E` of
-`F^alg / F` over a perfect field `F` and a prime `Q` of the integral closure `O` of `𝓞 F` in
-`F^alg`, restriction to `E` maps the inertia group `I_Q ≤ G_F` onto the inertia group of
-`Q ∩ 𝓞 E` in `Gal(E/F)`. -/
+/-- *The image of an inertia group in a Galois quotient.* For a normal subextension {lean}`E` of
+$`F^{\mathrm{alg}} / F` over a perfect field {lean}`F` and a prime {lean}`Q` of the integral closure
+$`O` of {lean}`𝓞 F` in $`F^{\mathrm{alg}}`, restriction to {lean}`E` maps the inertia group
+$`I_Q \le G_F` onto the inertia group of $`Q \cap \mathcal{O} E` in $`\operatorname{Gal}(E/F)`. -/
 theorem map_inertiaGroup_restrictNormalHom [PerfectField F]
     (E : IntermediateField F (AlgebraicClosure F)) [Normal F E]
     (Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))) [Q.IsPrime] :
@@ -106,9 +112,10 @@ theorem map_inertiaGroup_restrictNormalHom [PerfectField F]
 
 variable [NumberField F]
 
-/-- **Inertia fixes a finite Galois subextension iff it is unramified there.** For a finite
-normal subextension `E` of `F^alg / F` and a prime `Q` of `O`, the inertia group `I_Q` fixes `E`
-pointwise exactly when the prime `Q ∩ 𝓞 E` of `𝓞 E` is unramified over `𝓞 F`. -/
+/-- *Inertia fixes a finite Galois subextension iff it is unramified there.* For a finite normal
+subextension {lean}`E` of $`F^{\mathrm{alg}} / F` and a prime {lean}`Q` of $`O`, the inertia group
+$`I_Q` fixes {lean}`E` pointwise exactly when the prime $`Q \cap \mathcal{O} E` of {lean}`𝓞 E` is
+unramified over {lean}`𝓞 F`. -/
 theorem inertiaGroup_le_fixingSubgroup_iff (E : IntermediateField F (AlgebraicClosure F))
     [NumberField E] [Normal F E]
     (Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))) [Q.IsPrime] :
@@ -120,9 +127,9 @@ theorem inertiaGroup_le_fixingSubgroup_iff (E : IntermediateField F (AlgebraicCl
   -- `G_F` is defined as `Gal(F^alg/F)`, so `rfl` identifies the two sides
   exact ((Subgroup.map_eq_bot_iff _).trans (by rw [E.restrictNormalHom_ker]; rfl)).symm
 
-/-- **Unramified places of a finite Galois subextension.** A finite place `v` of `F` is
-unramified in a finite normal subextension `E` of `F^alg / F` exactly when the inertia group at
-every maximal ideal of `O` above `v` fixes `E` pointwise. -/
+/-- *Unramified places of a finite Galois subextension.* A finite place {lean}`v` of {lean}`F` is
+unramified in a finite normal subextension {lean}`E` of $`F^{\mathrm{alg}} / F` exactly when the
+inertia group at every maximal ideal of $`O` above {lean}`v` fixes {lean}`E` pointwise. -/
 theorem forall_inertiaGroup_le_fixingSubgroup_iff (E : IntermediateField F (AlgebraicClosure F))
     [NumberField E] [Normal F E] (v : HeightOneSpectrum (𝓞 F)) :
     (∀ Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)), Q.IsMaximal →

@@ -9,27 +9,30 @@ public import TauCeti.Analysis.Convex.Sequence.Minkowski.SlopeData
 public import TauCeti.Analysis.Convex.Sequence.Vertex
 public import TauCeti.NumberTheory.NewtonPolygon.Slopes
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons of products
 
-The Newton polygon of a product of polynomials is the Minkowski sum of the Newton polygons of
-the factors, given by the min-convolution `TauCeti.minkowskiSum`. When both Newton polygons are
-nonempty, for example when both factors are nonzero over a field, the finite slopes of the
-product are those of the two factors together. These are the identities from which the slopes
-of a split polynomial are read off its linear factors.
+The Newton polygon of a product of polynomials is the Minkowski sum of the Newton polygons of the
+factors, given by the min-convolution {name}`TauCeti.minkowskiSum`. When both Newton polygons are
+nonempty, for example when both factors are nonzero over a field, the finite slopes of the product
+are those of the two factors together. These are the identities from which the slopes of a split
+polynomial are read off its linear factors.
 
-One inequality is the ultrametric inequality for the coefficients of a product, and holds for
-power series with admissible coefficient heights. For the other, fix a slope `σ` and take the
-first index at which the coefficient heights of each factor touch their supporting line of
-slope `σ`. At the sum of these two indices the coefficient of the product has a unique dominant
-term, so its valuation is the sum of the two valuations. Hence the supporting values of the
-product are the sums of the supporting values of the factors, and a convex sequence is
-determined by its supporting values.
+One inequality is the ultrametric inequality for the coefficients of a product, and holds for power
+series with admissible coefficient heights. For the other, fix a slope $`\sigma` and take the first
+index at which the coefficient heights of each factor touch their supporting line of slope
+$`\sigma`. At the sum of these two indices the coefficient of the product has a unique dominant
+term, so its valuation is the sum of the two valuations. Hence the supporting values of the product
+are the sums of the supporting values of the factors, and a convex sequence is determined by its
+supporting values.
 
 The same dominant-term argument works for power series at any slope where supporting lines
 touch the coefficient heights of both factors, with no convergence hypothesis. There the
-supporting values of the product are again the sums of those of the factors. When `v` comes
+supporting values of the product are again the sums of those of the factors. When $`v` comes
 from an absolute value, this is the multiplicativity of Gauss norms at the corresponding radius.
 If such contacts exist at every slope, the Newton polygon of the product is the Minkowski sum
 of the Newton polygons of the factors; the polynomial identity is the case of finitely many
@@ -43,48 +46,49 @@ order of vanishing.
 
 ## Main results
 
-* `PowerSeries.addValuation_coeff_mul_eq_add_of_isLeast` and
-  `PowerSeries.addValuation_coeff_mul_eq_add_of_isGreatest`: at the sum of the first,
-  respectively last, contact indices of supporting lines of a common slope, the valuation of
-  the coefficient of a product is the sum of the valuations of the two coefficients;
-  `PowerSeries.addValuation_coeff_mul_eq_add_of_lt` is the general unique-dominant-term form.
-* `PowerSeries.minkowskiSum_le_addValuation_coeff_mul`: the coefficient heights of a product
-  lie above the Minkowski sum of the coefficient heights of the factors.
-* `PowerSeries.supportingValue_addValuation_coeff_mul`: supporting values of coefficient
+* {forward}`PowerSeries.addValuation_coeff_mul_eq_add_of_isLeast` and
+  {forward}`PowerSeries.addValuation_coeff_mul_eq_add_of_isGreatest`: at the sum of the first,
+  respectively last, contact indices of supporting lines of a common slope, the valuation of the
+  coefficient of a product is the sum of the valuations of the two coefficients;
+  {forward}`PowerSeries.addValuation_coeff_mul_eq_add_of_lt` is the general unique-dominant-term
+  form.
+* {forward}`PowerSeries.minkowskiSum_le_addValuation_coeff_mul`: the coefficient heights of a
+  product lie above the Minkowski sum of the coefficient heights of the factors.
+* {forward}`PowerSeries.supportingValue_addValuation_coeff_mul`: supporting values of coefficient
   heights add under multiplication, at any slope where both factors touch a supporting line.
-* `PowerSeries.minkowskiSum_newtonPolygon_le_newtonPolygon_mul`: for admissible coefficient
+* {forward}`PowerSeries.minkowskiSum_newtonPolygon_le_newtonPolygon_mul`: for admissible coefficient
   heights, the Minkowski sum of the Newton polygons of two power series lies below the Newton
   polygon of their product.
-* `PowerSeries.supportingValue_newtonPolygon_mul`: the same additivity for the supporting
+* {forward}`PowerSeries.supportingValue_newtonPolygon_mul`: the same additivity for the supporting
   values of the Newton polygons.
-* `PowerSeries.newtonPolygon_mul_of_forall_exists_mem_supportingFace`: if the coefficient
+* {forward}`PowerSeries.newtonPolygon_mul_of_forall_exists_mem_supportingFace`: if the coefficient
   heights of both factors touch supporting lines of every slope, the Newton polygon of the
   product is the Minkowski sum of the Newton polygons of the factors.
-* `PowerSeries.isFiniteFace_newtonPolygon_mul`: finite faces at a common slope add under
+* {forward}`PowerSeries.isFiniteFace_newtonPolygon_mul`: finite faces at a common slope add under
   multiplication, with both absolute endpoints adding.
-* `Polynomial.newtonPolygon_mul`: the Newton polygon of a product of polynomials is the
+* {forward}`Polynomial.newtonPolygon_mul`: the Newton polygon of a product of polynomials is the
   Minkowski sum of the Newton polygons of the factors. No hypothesis is needed: if either
   factor has the empty polygon, so does the product.
-* `Polynomial.supportingValue_addValuation_coeff_mul`: supporting values of coefficient heights
-  add under multiplication of polynomials, at every slope.
-* `Polynomial.newtonSlopes_mul`, `Polynomial.newtonSlopes_multiset_prod`,
-  `Polynomial.newtonSlopes_prod` and `Polynomial.newtonSlopes_finprod`: when the factors have
-  nonempty Newton polygons, the finite slope multiset of a product of polynomials is the sum of
-  the finite slope multisets of the factors.
-* `Polynomial.newtonSlopes_prod_one_sub_C_mul_X` and
-  `Polynomial.mem_newtonSlopes_prod_one_sub_C_mul_X_iff`: the finite slopes of
-  `∏ i ∈ s, (1 - a i X)` are the valuations of the coefficients `a i`.
-* `Polynomial.newtonSlopes_le_of_dvd`: the finite slopes of a factor of a polynomial with a
+* {forward}`Polynomial.supportingValue_addValuation_coeff_mul`: supporting values of coefficient
+  heights add under multiplication of polynomials, at every slope.
+* {forward}`Polynomial.newtonSlopes_mul`, {forward}`Polynomial.newtonSlopes_multiset_prod`,
+  {forward}`Polynomial.newtonSlopes_prod` and {forward}`Polynomial.newtonSlopes_finprod`: when the
+  factors have nonempty Newton polygons, the finite slope multiset of a product of polynomials is
+  the sum of the finite slope multisets of the factors.
+* {forward}`Polynomial.newtonSlopes_prod_one_sub_C_mul_X` and
+  {forward}`Polynomial.mem_newtonSlopes_prod_one_sub_C_mul_X_iff`: the finite slopes of
+  $`\prod_{i \in s} (1 - a(i) X)` are the valuations of the coefficients $`a(i)`.
+* {forward}`Polynomial.newtonSlopes_le_of_dvd`: the finite slopes of a factor of a polynomial with a
   nonempty Newton polygon are among those of the polynomial, with multiplicity.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
-* K. S. Kedlaya, [*Newton polygons*](https://kskedlaya.org/18.787/newton-poly.pdf),
+* K. S. Kedlaya, [_Newton polygons_](https://kskedlaya.org/18.787/newton-poly.pdf),
   MIT 18.787, fall 2007, §§1–2. Kedlaya plots coefficient points at negative indices; our
   convention uses positive indices, so the slopes have the opposite sign.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
 -/
 
@@ -97,10 +101,10 @@ namespace PowerSeries
 variable {R : Type*} [Ring R] (v : AddValuation R (WithTop ℝ)) {f g : R⟦X⟧}
 
 /-- The unique dominant term of a coefficient of a product. Suppose the coefficient heights of
-`f` and `g` touch supporting lines of a common slope `σ` at `i` and `j`, and every other split
-`p + q = i + j` has `p` or `q` strictly above its line. Then the valuation of the coefficient of
-`f * g` at `i + j` is the sum of the valuations of the coefficients of `f` at `i` and of `g`
-at `j`. -/
+{lean}`f` and {lean}`g` touch supporting lines of a common slope {lean}`σ` at {lean}`i` and
+{lean}`j`, and every other split $`p + q = i + j` has $`p` or $`q` strictly above its line. Then the
+valuation of the coefficient of $`f \cdot g` at $`i + j` is the sum of the valuations of the
+coefficients of {lean}`f` at {lean}`i` and of {lean}`g` at {lean}`j`. -/
 theorem addValuation_coeff_mul_eq_add_of_lt {σ c d : ℝ} {i j : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : i ∈ supportingFace (fun n => v (coeff n f)) σ c)
@@ -129,10 +133,11 @@ theorem addValuation_coeff_mul_eq_add_of_lt {σ c d : ℝ} {i j : ℕ}
   · exact WithTop.add_lt_add_of_le_of_lt WithTop.coe_ne_top
       (isSupportingLine_iff_forall.mp hf x.1) h
 
-/-- The valuation of the coefficient of a product at the sum of the first contact indices.
-If `i` and `j` are the least indices at which the coefficient heights of `f` and `g` touch
-supporting lines of a common slope, then the valuation of the coefficient of `f * g` at `i + j`
-is the sum of the valuations of the coefficients of `f` at `i` and of `g` at `j`. -/
+/-- The valuation of the coefficient of a product at the sum of the first contact indices. If
+{lean}`i` and {lean}`j` are the least indices at which the coefficient heights of {lean}`f` and
+{lean}`g` touch supporting lines of a common slope, then the valuation of the coefficient of
+$`f \cdot g` at $`i + j` is the sum of the valuations of the coefficients of {lean}`f` at {lean}`i`
+and of {lean}`g` at {lean}`j`. -/
 theorem addValuation_coeff_mul_eq_add_of_isLeast {σ c d : ℝ} {i j : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : IsLeast (supportingFace (fun n => v (coeff n f)) σ c) i)
@@ -148,10 +153,11 @@ theorem addValuation_coeff_mul_eq_add_of_isLeast {σ c d : ℝ} {i j : ℕ}
       have := hj.2 (mem_supportingFace.mpr h.symm)
       omega
 
-/-- The valuation of the coefficient of a product at the sum of the last contact indices.
-If `i` and `j` are the greatest indices at which the coefficient heights of `f` and `g` touch
-supporting lines of a common slope, then the valuation of the coefficient of `f * g` at `i + j`
-is the sum of the valuations of the coefficients of `f` at `i` and of `g` at `j`. -/
+/-- The valuation of the coefficient of a product at the sum of the last contact indices. If
+{lean}`i` and {lean}`j` are the greatest indices at which the coefficient heights of {lean}`f` and
+{lean}`g` touch supporting lines of a common slope, then the valuation of the coefficient of
+$`f \cdot g` at $`i + j` is the sum of the valuations of the coefficients of {lean}`f` at {lean}`i`
+and of {lean}`g` at {lean}`j`. -/
 theorem addValuation_coeff_mul_eq_add_of_isGreatest {σ c d : ℝ} {i j : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : IsGreatest (supportingFace (fun n => v (coeff n f)) σ c) i)
@@ -177,10 +183,10 @@ theorem minkowskiSum_le_addValuation_coeff_mul (n : ℕ) :
     (minkowskiSum_le_add_of_add_eq (Finset.mem_antidiagonal.mp hx)).trans_eq
       (AddValuation.map_mul v _ _).symm
 
-/-- If supporting lines of a common slope touch the coefficient heights of `f` and `g`, then
-the supporting value of the coefficient heights of `f * g` at that slope is the sum of those
-of `f` and `g`. When `v` comes from an absolute value, this is the multiplicativity of Gauss
-norms at the corresponding radius. -/
+/-- If supporting lines of a common slope touch the coefficient heights of {lean}`f` and {lean}`g`,
+then the supporting value of the coefficient heights of $`f \cdot g` at that slope is the sum of
+those of {lean}`f` and {lean}`g`. When {lean}`v` comes from an absolute value, this is the
+multiplicativity of Gauss norms at the corresponding radius. -/
 theorem supportingValue_addValuation_coeff_mul {σ c d : ℝ} {i j : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : i ∈ supportingFace (fun n => v (coeff n f)) σ c)
@@ -219,9 +225,10 @@ theorem minkowskiSum_newtonPolygon_le_newtonPolygon_mul
     fun n => (minkowskiSum_mono (newtonPolygon_le hf) (newtonPolygon_le hg) n).trans
       (minkowskiSum_le_addValuation_coeff_mul v n)
 
-/-- If supporting lines of a common slope `σ` touch the coefficient heights of `f` and `g`, then
-the supporting value at `σ` of the Newton polygon of `f * g` is the sum of those of the Newton
-polygons of `f` and `g`. No convergence hypothesis is needed beyond these two contacts. -/
+/-- If supporting lines of a common slope {lean}`σ` touch the coefficient heights of {lean}`f` and
+{lean}`g`, then the supporting value at {lean}`σ` of the Newton polygon of $`f \cdot g` is the sum
+of those of the Newton polygons of {lean}`f` and {lean}`g`. No convergence hypothesis is needed
+beyond these two contacts. -/
 theorem supportingValue_newtonPolygon_mul {σ c d : ℝ} {i j : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : i ∈ supportingFace (fun n => v (coeff n f)) σ c)
@@ -235,8 +242,8 @@ theorem supportingValue_newtonPolygon_mul {σ c d : ℝ} {i j : ℕ}
     supportingValue_newtonPolygon hg.isAdmissible]
   exact supportingValue_addValuation_coeff_mul v hf hi hg hj
 
-/-- If the coefficient heights of `f` touch a supporting line of some slope, the Newton polygon
-of `f` is nonempty. -/
+/-- If the coefficient heights of {lean}`f` touch a supporting line of some slope, the Newton
+polygon of {lean}`f` is nonempty. -/
 private theorem newtonPolygon_ne_top_of_mem_supportingFace {σ c : ℝ} {i : ℕ}
     (hf : IsSupportingLine (fun n => v (coeff n f)) σ c)
     (hi : i ∈ supportingFace (fun n => v (coeff n f)) σ c) : f.newtonPolygon v ≠ ⊤ := by
@@ -248,8 +255,8 @@ private theorem newtonPolygon_ne_top_of_mem_supportingFace {σ c : ℝ} {i : ℕ
 /-- The Newton polygon of a product is the Minkowski sum of the Newton polygons of the factors,
 provided that at every slope the coefficient heights of each factor touch a supporting line.
 This holds for polynomials with nonempty Newton polygons, and for nonzero entire series when the
-valuation comes from the norm. Without contact the identity can fail: `1 - X` and the geometric
-series `∑ Xⁿ` have product `1`, a single point, while the Minkowski sum of their polygons is a
+valuation comes from the norm. Without contact the identity can fail: $`1 - X` and the geometric
+series $`\sum X^n` have product $`1`, a single point, while the Minkowski sum of their polygons is a
 horizontal half-line. -/
 theorem newtonPolygon_mul_of_forall_exists_mem_supportingFace
     (hf : ∀ σ : ℝ, ∃ (c : ℝ) (i : ℕ), IsSupportingLine (fun n => v (coeff n f)) σ c ∧
@@ -365,10 +372,10 @@ theorem newtonPolygon_mul :
       (exists_isSupportingLine_mem_supportingFace_coeff_coe f v hf)
       (exists_isSupportingLine_mem_supportingFace_coeff_coe g v hg)).le
 
-/-- Supporting values of coefficient heights add under multiplication of polynomials. When `v`
+/-- Supporting values of coefficient heights add under multiplication of polynomials. When {lean}`v`
 comes from an absolute value, this is the multiplicativity of Gauss norms at every radius.
 No hypothesis is needed: if all coefficient heights of a factor are infinite, both sides
-are `⊤`. -/
+are {lean}`(⊤ : WithTop ℝ)`. -/
 theorem supportingValue_addValuation_coeff_mul (σ : ℝ) :
     supportingValue (fun n => v ((f * g).coeff n)) σ =
       supportingValue (fun n => v (f.coeff n)) σ +
@@ -381,10 +388,10 @@ theorem supportingValue_addValuation_coeff_mul (σ : ℝ) :
     supportingValue_minkowskiSum_of_ne_bot (hB f) (hB g)]
 
 /-- If both factors have nonempty Newton polygons, the finite slope multiset of a product of
-polynomials is the sum of the finite slope multisets of the factors. The hypotheses exclude
-zero factors: the product `0 * g` has no finite slopes, whatever those of `g`. If only zero
+polynomials is the sum of the finite slope multisets of the factors. The hypotheses exclude zero
+factors: the product $`0 \cdot g` has no finite slopes, whatever those of {lean}`g`. If only zero
 has infinite valuation, a nonzero polynomial has a nonempty Newton polygon by
-`Polynomial.newtonPolygon_ne_top_of_ne_zero`. -/
+{name}`Polynomial.newtonPolygon_ne_top_of_ne_zero`. -/
 theorem newtonSlopes_mul (hf : f.newtonPolygon v ≠ ⊤) (hg : g.newtonPolygon v ≠ ⊤) :
     (f * g).newtonSlopes v = f.newtonSlopes v + g.newtonSlopes v := by
   obtain ⟨d₁, hd₁⟩ := (exists_finiteSlopeData_heights_eq_iff f v).2 hf
@@ -395,9 +402,10 @@ theorem newtonSlopes_mul (hf : f.newtonPolygon v ≠ ⊤) (hg : g.newtonPolygon 
     (by rw [FiniteSlopeData.heights_minkowskiSum, hd₁, hd₂, newtonPolygon_mul])
 
 variable {f g v} in
-/-- If `f` has a nonempty Newton polygon, the finite slopes of a factor `g` of `f` are among the
-finite slopes of `f`, counted with multiplicity. This holds for every nonzero `f` when only zero
-has infinite valuation, by `Polynomial.newtonPolygon_ne_top_of_ne_zero`. -/
+/-- If {lean}`f` has a nonempty Newton polygon, the finite slopes of a factor {lean}`g` of {lean}`f`
+are among the finite slopes of {lean}`f`, counted with multiplicity. This holds for every nonzero
+{lean}`f` when only zero has infinite valuation, by
+{name}`Polynomial.newtonPolygon_ne_top_of_ne_zero`. -/
 theorem newtonSlopes_le_of_dvd (hf : f.newtonPolygon v ≠ ⊤) (hgf : g ∣ f) :
     g.newtonSlopes v ≤ f.newtonSlopes v := by
   obtain ⟨h, rfl⟩ := hgf
@@ -457,7 +465,7 @@ theorem newtonSlopes_prod (s : Finset ι) (g : ι → R[X])
     obtain ⟨i, hi, rfl⟩ := Multiset.mem_map.mp hp
     exact hg i hi
 
-/-- The finite slope multiset of a finitely supported product `∏ᶠ i, g i`, whose nontrivial
+/-- The finite slope multiset of a finitely supported product {lean}`∏ᶠ i, g i`, whose nontrivial
 factors have nonempty Newton polygons, is the sum of their finite slope multisets. -/
 theorem newtonSlopes_finprod (g : ι → R[X]) (hfin : (Function.mulSupport g).Finite)
     (hg : ∀ i ∈ Function.mulSupport g, (g i).newtonPolygon v ≠ ⊤) :
@@ -465,16 +473,16 @@ theorem newtonSlopes_finprod (g : ι → R[X]) (hfin : (Function.mulSupport g).F
   rw [finprod_eq_prod g hfin]
   exact newtonSlopes_prod v hfin.toFinset g fun i hi => hg i (hfin.mem_toFinset.mp hi)
 
-/-- The finite slope multiset of `∏ i ∈ s, (1 - a i X)`, whose coefficients `a i` have finite
-valuation, is the multiset of the valuations `v (a i)`. -/
+/-- The finite slope multiset of $`\prod_{i \in s} (1 - a(i) X)`, whose coefficients $`a(i)` have
+finite valuation, is the multiset of the valuations $`v(a(i))`. -/
 theorem newtonSlopes_prod_one_sub_C_mul_X (s : Finset ι) {a : ι → R}
     (ha : ∀ i ∈ s, v (a i) ≠ ⊤) :
     (∏ i ∈ s, (1 - C (a i) * X)).newtonSlopes v = ∑ i ∈ s, {(v (a i)).untop₀} := by
   rw [newtonSlopes_prod v s _ fun i _ h => by simpa using (newtonPolygon_eq_top_iff _ v).mp h 0]
   exact Finset.sum_congr rfl fun i hi => newtonSlopes_one_sub_C_mul_X v (ha i hi)
 
-/-- The finite slopes of `∏ i ∈ s, (1 - a i X)`, whose coefficients `a i` have finite valuation,
-are the valuations `v (a i)`. -/
+/-- The finite slopes of $`\prod_{i \in s} (1 - a(i) X)`, whose coefficients $`a(i)` have finite
+valuation, are the valuations $`v(a(i))`. -/
 theorem mem_newtonSlopes_prod_one_sub_C_mul_X_iff (s : Finset ι) {a : ι → R}
     (ha : ∀ i ∈ s, v (a i) ≠ ⊤) {x : ℝ} :
     x ∈ (∏ i ∈ s, (1 - C (a i) * X)).newtonSlopes v ↔ ∃ i ∈ s, (v (a i)).untop₀ = x := by

@@ -22,47 +22,65 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adelic Gauss sums over integral finite adeles and ideal-zeta bounds
 
-For any number field `K` and finite adele `b ∈ 𝔸_f`, the conductor ideal
-`I(b) = {v ∈ Ô : ∀ r ∈ Ô, ψ_f(b v r) = 1}` is an open finite-index ideal of `Ô`
-(`TauCeti.finiteAdeleConductor`). For a CM field `E`, a self-adjoint finite adele `b ∈ 𝔸_f⁺`, a
-shift `Γ ∈ 𝔸_f`, a finite index type `ι`, and an additive Haar measure `μ` on `𝔸_f`, this file
-studies the adelic Gauss sum
-```text
+For any number field $`K` and finite adele $`b \in \mathbb{A}_f`, the conductor ideal
+$`I(b) = \{v \in \hat{O} : \forall r \in \hat{O},\ \psi_f(b v r) = 1\}` is an open finite-index
+ideal of {forward_lean}`Ô` ({name}`TauCeti.finiteAdeleConductor`). For a CM field $`E`, a
+self-adjoint finite adele $`b \in \mathbb{A}_f^+`, a shift $`\Gamma \in \mathbb{A}_f`, a finite
+index type $`\iota`, and an additive Haar measure $`\mu` on $`\mathbb{A}_f`, this file studies the
+adelic Gauss sum
+```
 G(b) = ∫_{w ∈ Ô^ι} ψ_f(b (w*w − Γ) / 2) dμ^ι(w)
 ```
-By Weyl differencing in one variable (using star-invariance of `ψ_f` to cancel the factor `1/2`
-in the cross term) and product factorization over `ι`, the square of the Gauss sum satisfies
-`[Ô : I(b)]^|ι| · ‖G(b)‖² ≤ μ(Ô)^{2|ι|}`. Grouping frequencies `b ∈ 𝔸_f⁺` by their conductor ideal
-`I` — for which the set `{b ∈ 𝔸_f⁺ : I ⊆ I(b)}` has `selfAdjointFiniteAdeleHaar`-measure at most
-`[Ô : I]` by Pontryagin duality on `Ô / I` — and applying `Module.setLIntegral_le_submoduleZeta_mul`
-yields the ideal-zeta bound `∫⁻ b, ‖G(b)‖ₑ db ≤ ζ_Ô(k) · μ(Ô)^|ι|` whenever `2 (k + 1) ≤ |ι|`.
+By Weyl differencing in one variable (using star-invariance of $`\psi_f` to cancel the factor $`1/2`
+in the cross term) and product factorization over $`\iota`, the square of the Gauss sum satisfies
+$`[\hat{O} : I(b)]^{|\iota|} \cdot \|G(b)\|^2 \le \mu(\hat{O})^{2|\iota|}`. Grouping frequencies
+$`b \in \mathbb{A}_f^+` by their conductor ideal $`I` — for which the set
+$`\{b \in \mathbb{A}_f^+ : I \subseteq I(b)\}` has
+{forward_lean (ns := TauCeti)}`selfAdjointFiniteAdeleHaar`-measure at most {forward_lean}`[Ô : I]`
+by Pontryagin duality on $`\hat{O} / I` — and applying
+{name}`Module.setLIntegral_le_submoduleZeta_mul` yields the ideal-zeta bound
+$`\int^{-} \|G(b)\|_e \, db \le \zeta_{\hat{O}}(k) \cdot \mu(\hat{O})^{|\iota|}` whenever
+$`2 (k + 1) \le |\iota|`.
 
 ## Main definitions and results
 
-* `TauCeti.finiteAdeleConductor_eq_top_iff` and `TauCeti.star_mem_finiteAdeleConductor_iff`:
-  CM-field properties of the conductor ideal `TauCeti.finiteAdeleConductor` (defined in
-  `TauCeti/NumberTheory/NumberField/Global/Adeles/Conductor.lean`) for a self-adjoint finite adele.
-* `TauCeti.adelicGaussSum`: the adelic Gauss sum `G(b)` over `Ô^ι` with respect to a measure `μ`.
-* `TauCeti.norm_adelicGaussSum_eq_pow`: product factorization `‖G(b)‖ = ‖G₁(b)‖^|ι|`.
-* `TauCeti.cardQuot_pow_mul_norm_adelicGaussSum_sq_le`: Weyl differencing bound
-  `[Ô : I(b)]^|ι| · ‖G(b)‖² ≤ μ(Ô)^{2|ι|}`.
-* `TauCeti.continuous_adelicGaussSum`: `G(b)` is continuous in `b`, for every measure `μ`.
-* `TauCeti.adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual`: if `Ô` has an element of trace
-  one, `G(b) = μ(Ô)^|ι|` for `b` in the dual lattice and an integral self-adjoint shift `α`.
-* `TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta`: ideal-zeta bound
-  `∫⁻ b, ‖G(b)‖ₑ db ≤ ζ_Ô(k) · μ(Ô)^|ι|` for `2 (k + 1) ≤ |ι|`.
+* {forward}`TauCeti.finiteAdeleConductor_eq_top_iff` and
+  {forward}`TauCeti.star_mem_finiteAdeleConductor_iff`: CM-field properties of the conductor ideal
+  {name}`TauCeti.finiteAdeleConductor` (defined in
+  {module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Conductor`) for a self-adjoint finite
+  adele.
+* {forward}`TauCeti.adelicGaussSum`: the adelic Gauss sum $`G(b)` over $`\hat{O}^\iota` with respect
+  to a measure $`\mu`.
+* {forward}`TauCeti.norm_adelicGaussSum_eq_pow`: product factorization
+  $`\|G(b)\| = \|G_1(b)\|^{|\iota|}`.
+* {forward}`TauCeti.cardQuot_pow_mul_norm_adelicGaussSum_sq_le`: Weyl differencing bound
+  $`[\hat{O} : I(b)]^{|\iota|} \cdot \|G(b)\|^2 \le \mu(\hat{O})^{2|\iota|}`.
+* {forward}`TauCeti.continuous_adelicGaussSum`: $`G(b)` is continuous in $`b`, for every measure
+  $`\mu`.
+* {forward}`TauCeti.adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual`: if {forward_lean}`Ô`
+  has an element of trace one, $`G(b) = \mu(\hat{O})^{|\iota|}` for $`b` in the dual lattice and an
+  integral self-adjoint shift $`\alpha`.
+* {forward}`TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta`: ideal-zeta bound
+  $`\int^{-} \|G(b)\|_e \, db \le \zeta_{\hat{O}}(k) \cdot \mu(\hat{O})^{|\iota|}` for
+  $`2 (k + 1) \le |\iota|`.
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/SiegelWeil/Mass.lean` (`New.gauss_sum_sq_le`,
-`New.lintegral_gauss_sum_le_idealZeta`), generalized here to arbitrary `[Fintype ι]`, arbitrary
-translation-invariant measures `μ` finite on compacts, conductor ideals for arbitrary
-number fields and arbitrary finite adeles `b`, and without requiring `ζ_Ô(k) ≤ 2`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), the source file grh/src/Lib/SiegelWeil/Mass.lean (the source's Gauss-sum square
+bound, the source's ideal-zeta bound for the lower integral of the Gauss sum), generalized here to
+arbitrary {forward_lean}`[Fintype ι]`, arbitrary translation-invariant measures $`\mu` finite on
+compacts, conductor ideals for arbitrary number fields and arbitrary finite adeles $`b`, and without
+requiring $`\zeta_{\hat{O}}(k) \le 2`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -79,8 +97,8 @@ namespace TauCeti
 variable (E : Type*) [Field E] [NumberField E] [IsCMField E]
 
 variable {E} in
-/-- The conductor ideal `finiteAdeleConductor E (b : 𝔸ᶠ[E])` equals `⊤` if and only if `b` lies in
-the dual lattice `selfAdjointFiniteAdeleDual E`. -/
+/-- The conductor ideal {lean}`finiteAdeleConductor E (b : 𝔸ᶠ[E])` equals $`\top` if and only if
+{lean}`b` lies in the dual lattice {lean}`selfAdjointFiniteAdeleDual E`. -/
 theorem finiteAdeleConductor_eq_top_iff {b : selfAdjoint 𝔸ᶠ[E]} :
     finiteAdeleConductor E (b : 𝔸ᶠ[E]) = ⊤ ↔ b ∈ selfAdjointFiniteAdeleDual E := by
   rw [Submodule.eq_top_iff', mem_selfAdjointFiniteAdeleDual_iff]
@@ -91,8 +109,8 @@ theorem finiteAdeleConductor_eq_top_iff {b : selfAdjoint 𝔸ᶠ[E]} :
     exact mem_finiteAdeleConductor_iff.mpr fun r ↦ h _ (mul_mem v.property r.property)
 
 variable {E} in
-/-- Since `b` is self-adjoint and `ψ_f` is star-invariant, `finiteAdeleConductor E (b : 𝔸ᶠ[E])` is
-stable under `star`. -/
+/-- Since {lean}`b` is self-adjoint and $`\psi_f` is star-invariant,
+{lean}`finiteAdeleConductor E (b : 𝔸ᶠ[E])` is stable under {name}`star`. -/
 theorem star_mem_finiteAdeleConductor_iff {b : selfAdjoint 𝔸ᶠ[E]} {v : integralAdeles (𝓞 E) E} :
     star v ∈ finiteAdeleConductor E (b : 𝔸ᶠ[E]) ↔ v ∈ finiteAdeleConductor E (b : 𝔸ᶠ[E]) := by
   simp only [mem_finiteAdeleConductor_iff]
@@ -103,16 +121,17 @@ theorem star_mem_finiteAdeleConductor_iff {b : selfAdjoint 𝔸ᶠ[E]} {v : inte
     simp only [coe_star_integralAdeles, star_mul, b.property.star_eq, star_star]
     ring
 
-/-- The adelic Gauss sum over `Ô^ι` at frequency `b ∈ 𝔸_f⁺` and shift `Γ ∈ 𝔸_f`, with respect to
-a measure `μ` on `𝔸_f`:
-`G(b) = ∫_{w ∈ Ô^ι} ψ_f((2 : E)⁻¹ • (b * (w*w − Γ))) dμ^ι(w)`. -/
+/-- The adelic Gauss sum over $`\hat{O}^\iota` at frequency $`b \in \mathbb{A}_f^+` and shift
+$`\Gamma \in \mathbb{A}_f`, with respect to a measure {lean}`μ` on $`\mathbb{A}_f`:
+$`G(b) = \int_{w \in \hat{O}^\iota} \psi_f\left(2^{-1} \cdot (b (w^* w - \Gamma))\right) d\mu^\iota(w)`.
+-/
 def adelicGaussSum (ι : Type*) [Fintype ι] (μ : Measure 𝔸ᶠ[E]) (b : selfAdjoint 𝔸ᶠ[E])
     (Γ : 𝔸ᶠ[E]) : ℂ :=
   ∫ w in Set.univ.pi (fun _ : ι ↦ (integralAdeles (𝓞 E) E : Set 𝔸ᶠ[E])),
     (finiteAdeleAddChar E ((2 : E)⁻¹ • ((b : 𝔸ᶠ[E]) * (star w ⬝ᵥ w - Γ))) : ℂ)
     ∂Measure.pi (fun _ ↦ μ)
 
-/-- Unfolding lemma for `adelicGaussSum`. -/
+/-- Unfolding lemma for {name}`adelicGaussSum`. -/
 theorem adelicGaussSum_def (ι : Type*) [Fintype ι] (μ : Measure 𝔸ᶠ[E]) (b : selfAdjoint 𝔸ᶠ[E])
     (Γ : 𝔸ᶠ[E]) :
     adelicGaussSum E ι μ b Γ =
@@ -135,8 +154,9 @@ private theorem coe_finiteAdeleAddChar_add (x y : 𝔸ᶠ[E]) :
       (finiteAdeleAddChar E x : ℂ) * (finiteAdeleAddChar E y : ℂ) := by
   rw [AddChar.map_add_eq_mul, Circle.coe_mul]
 
-/-- Product factorization of the norm of `adelicGaussSum`: the shift `Γ` contributes a phase of
-norm `1`, and the integral over `Ô^ι` splits into `|ι|` copies of the 1D integral over `Ô`. -/
+/-- Product factorization of the norm of {name}`adelicGaussSum`: the shift {lean}`Γ` contributes a
+phase of norm $`1`, and the integral over $`\hat{O}^\iota` splits into $`|\iota|` copies of the 1D
+integral over {forward_lean}`Ô`. -/
 theorem norm_adelicGaussSum_eq_pow {ι : Type*} [Fintype ι]
     (μ : Measure 𝔸ᶠ[E]) [SigmaFinite μ] (b : selfAdjoint 𝔸ᶠ[E]) (Γ : 𝔸ᶠ[E]) :
     ‖adelicGaussSum E ι μ b Γ‖ =
@@ -358,9 +378,10 @@ private theorem cardQuot_mul_norm_adelicGaussSumOne_sq_le (μ : Measure 𝔸ᶠ[
         ring
     _ = (μ (integralAdeles (𝓞 E) E)).toReal ^ 2 := by rw [hidx_real, sq]
 
-/-- **Weyl differencing bound for adelic Gauss sums**:
-`[Ô : I(b)]^|ι| · ‖G(b)‖² ≤ μ(Ô)^{2|ι|}` for every self-adjoint finite adele `b`, shift `Γ`,
-and translation-invariant measure `μ` finite on compacts. -/
+/-- *Weyl differencing bound for adelic Gauss sums*:
+$`[\hat{O} : I(b)]^{|\iota|} \cdot \|G(b)\|^2 \le \mu(\hat{O})^{2|\iota|}` for every self-adjoint
+finite adele {lean}`b`, shift {lean}`Γ`, and translation-invariant measure {lean}`μ` finite on
+compacts. -/
 theorem cardQuot_pow_mul_norm_adelicGaussSum_sq_le {ι : Type*}
     [Fintype ι] (μ : Measure 𝔸ᶠ[E]) [μ.IsAddLeftInvariant]
     [IsFiniteMeasureOnCompacts μ] (b : selfAdjoint 𝔸ᶠ[E]) (Γ : 𝔸ᶠ[E]) :
@@ -375,8 +396,9 @@ theorem cardQuot_pow_mul_norm_adelicGaussSum_sq_le {ι : Type*}
 
 /-! ### Continuity, and the Gauss sums at the integral frequencies -/
 
-/-- The adelic Gauss sum `G(b) = ∫_{Ô^ι} ψ_f(b (w*w − Γ) / 2) dμ^ι(w)` is continuous in the
-frequency `b ∈ 𝔸_f⁺`, for every measure `μ` on `𝔸_f`. -/
+/-- The adelic Gauss sum
+$`G(b) = \int_{\hat{O}^\iota} \psi_f(b (w^* w - \Gamma) / 2) \, d\mu^\iota(w)` is continuous in the
+frequency $`b \in \mathbb{A}_f^+`, for every measure {lean}`μ` on $`\mathbb{A}_f`. -/
 theorem continuous_adelicGaussSum {ι : Type*} [Fintype ι] (μ : Measure 𝔸ᶠ[E]) (Γ : 𝔸ᶠ[E]) :
     Continuous fun b : selfAdjoint 𝔸ᶠ[E] ↦ adelicGaussSum E ι μ b Γ := by
   set S : Set (ι → 𝔸ᶠ[E]) := Set.univ.pi fun _ ↦ (integralAdeles (𝓞 E) E : Set 𝔸ᶠ[E])
@@ -398,9 +420,11 @@ theorem continuous_adelicGaussSum {ι : Type*} [Fintype ι] (μ : Measure 𝔸�
     rw [Measure.restrict_restrict hS, Set.inter_self] at h
     exact h
 
-/-- **The Gauss sums at the integral frequencies.** If `Ô` contains an element of trace one, then
-for every `b` in the dual lattice `𝔡` and every integral self-adjoint shift `α`, the adelic Gauss
-sum `G(b) = ∫_{Ô^ι} ψ_f(b (w*w − α) / 2) dμ^ι(w)` equals `μ(Ô)^|ι|`. -/
+/-- *The Gauss sums at the integral frequencies.* If {forward_lean}`Ô` contains an element of trace
+one, then for every {lean}`b` in the dual lattice $`\mathfrak{d}` and every integral self-adjoint
+shift {lean}`α`, the adelic Gauss sum
+$`G(b) = \int_{\hat{O}^\iota} \psi_f(b (w^* w - \alpha) / 2) \, d\mu^\iota(w)` equals
+$`\mu(\hat{O})^{|\iota|}`. -/
 theorem adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual {ι : Type*} [Fintype ι]
     (hτ : ∃ τ ∈ integralAdeles (𝓞 E) E, τ + star τ = 1) (μ : Measure 𝔸ᶠ[E]) [SigmaFinite μ]
     {b : selfAdjoint 𝔸ᶠ[E]} (hb : b ∈ selfAdjointFiniteAdeleDual E) {α : 𝔸ᶠ[E]}
@@ -418,7 +442,7 @@ theorem adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual {ι : Type*} [Fi
       IsSelfAdjoint.sub (Matrix.star_dotProduct w w).symm hαs
     simp [finiteAdeleAddChar_inv_two_smul_mul_eq_one hτ hb hmem hsa]
 
-/-! ### Ideal-zeta bound for the integral of `‖G(b)‖` over `𝔸_f⁺` -/
+/-! ### Ideal-zeta bound for the integral of $`\|G(b)\|` over $`\mathbb{A}_f^+` -/
 
 private def freqSubgroup (E : Type*) [Field E] [NumberField E] [IsCMField E]
     (I : Ideal (integralAdeles (𝓞 E) E)) : AddSubgroup (selfAdjoint 𝔸ᶠ[E]) :=
@@ -548,8 +572,9 @@ private theorem cardQuot_pow_mul_enorm_adelicGaussSum_le {ι : Type*} [Fintype �
   simpa [ENNReal.ofReal_mul, ENNReal.ofReal_pow, ENNReal.ofReal_toReal hμO, ofReal_norm] using
     ENNReal.ofReal_le_ofReal hlin
 
-/-- **Ideal-zeta bound for adelic Gauss sums**: whenever `2 * (k + 1) ≤ Fintype.card ι`,
-`∫⁻ b : selfAdjoint 𝔸ᶠ[E], ‖G(b)‖ₑ ∂(selfAdjointFiniteAdeleHaar E) ≤ ζ_Ô(k) · μ(Ô)^|ι|`. -/
+/-- *Ideal-zeta bound for adelic Gauss sums*: whenever {lean}`2 * (k + 1) ≤ Fintype.card ι`,
+$`\int^{-} \|G(b)\|_e \, db \le \zeta_{\hat{O}}(k) \cdot \mu(\hat{O})^{|\iota|}`, with $`b` ranging
+over {lean}`selfAdjoint 𝔸ᶠ[E]` and integrated against {lean}`selfAdjointFiniteAdeleHaar E`. -/
 theorem lintegral_enorm_adelicGaussSum_le_submoduleZeta {ι : Type*}
     [Fintype ι] (μ : Measure 𝔸ᶠ[E]) [μ.IsAddLeftInvariant]
     [IsFiniteMeasureOnCompacts μ] (Γ : 𝔸ᶠ[E]) {k : ℕ} (hk : 2 * (k + 1) ≤ Fintype.card ι) :

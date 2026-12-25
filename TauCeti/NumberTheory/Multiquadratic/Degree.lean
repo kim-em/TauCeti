@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Multiquadratic.SquareClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a multiquadratic field
 
-For square roots `root j` of radicands `d j` over a field `K` (characteristic not two), the
-multiquadratic field `K(root₀, …, rootₙ₋₁)` has degree `2ⁿ` over `K` when the radicands are
-**square-class independent**: no nonempty subset product `∏_{j ∈ S} d j` is a square. Each
-tower step adjoins a root of the degree-two polynomial `X² - d j`, doubling the degree, and
-square-class descent shows the new root is genuinely outside the previous stage.
+For square roots $`\operatorname{root}(j)` of radicands $`d(j)` over a field $`K` (characteristic
+not two), the multiquadratic field $`K(\operatorname{root}_0, \ldots, \operatorname{root}_{n-1})`
+has degree $`2^n` over $`K` when the radicands are *square-class independent*: no nonempty subset
+product $`\prod_{j \in S} d j` is a square. Each tower step adjoins a root of the degree-two
+polynomial $`X^2 - d j`, doubling the degree, and square-class descent shows the new root is
+genuinely outside the previous stage.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.finrank_sqrtTower`: `[K(root₀,…,rootₙ₋₁) : K] = 2ⁿ`.
-* `TauCeti.Multiquadratic.finrank_adjoin_range`: the same over a finite index type,
-  `[K(rootᵢ : i) : K] = 2^|ι|` — the multiquadratic degree theorem.
-* `TauCeti.Multiquadratic.finite_of_forall_not_isSquare_prod`: a square-class independent family
-  of square roots in a finite extension is finite.
-* `TauCeti.Multiquadratic.finrank_adjoin_range_ne`: omitting one root from the generating family
-  gives `[K(rootⱼ : j ≠ i) : K] = 2^(|ι| - 1)`.
+* {forward}`TauCeti.Multiquadratic.finrank_sqrtTower`:
+  $`[K(\operatorname{root}_0, \ldots, \operatorname{root}_{n-1}) : K] = 2^n`.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_range`: the same over a finite index type,
+  $`[K(\operatorname{root}_i : i) : K] = 2^{|\iota|}` — the multiquadratic degree theorem.
+* {forward}`TauCeti.Multiquadratic.finite_of_forall_not_isSquare_prod`: a square-class independent
+  family of square roots in a finite extension is finite.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_range_ne`: omitting one root from the generating
+  family gives $`[K(\operatorname{root}_j : j \ne i) : K] = 2^{|\iota| - 1}`.
 
 ## Provenance
 
-The tower-degree induction is migrated and generalised from the declaration
-`sqrtTower_finrank` in `ErdosUnitDistance/MultiquadraticField.lean` in
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization
-of L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture.
+The tower-degree induction is migrated and generalised from the declaration sqrtTower\_finrank in
+[ErdosUnitDistance/MultiquadraticField.lean](https://github.com/kim-em/erdos-unit-distance/blob/main/ErdosUnitDistance/MultiquadraticField.lean)
+in [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
+L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture.
 -/
 
 public section
@@ -40,8 +45,9 @@ namespace TauCeti.Multiquadratic
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **Degree of a multiquadratic tower.** If no nonempty subset product of the radicands `d j`
-(`j < n`) is a square in `K`, then `[K(root₀, …, rootₙ₋₁) : K] = 2ⁿ`. -/
+/-- *Degree of a multiquadratic tower.* If no nonempty subset product of the radicands $`d(j)`
+($`j < n`) is a square in {lean}`K`, then
+$`[K(\operatorname{root}_0, \ldots, \operatorname{root}_{n-1}) : K] = 2^n`. -/
 theorem finrank_sqrtTower {d : ℕ → K} {root : ℕ → L}
     (hroot : ∀ j, root j ^ 2 = algebraMap K L (d j)) [NeZero (2 : K)] :
     ∀ n, (∀ S : Finset ℕ, S.Nonempty → ↑S ⊆ Set.Iio n → ¬ IsSquare (∏ j ∈ S, d j)) →
@@ -71,8 +77,9 @@ theorem finrank_sqrtTower {d : ℕ → K} {root : ℕ → L}
         ih (fun S hS hsub => hindep S hS (hsub.trans (Set.Iio_subset_Iio (Nat.le_succ n)))),
         pow_succ]
 
-/-- **Degree of a multiquadratic field over a finite index.** If no nonempty subset product of
-the radicands `d i` is a square in `K`, then `[K(rootᵢ : i) : K] = 2^|ι|`. -/
+/-- *Degree of a multiquadratic field over a finite index.* If no nonempty subset product of the
+radicands $`d(i)` is a square in {lean}`K`, then
+$`[K(\operatorname{root}_i : i) : K] = 2^{|\iota|}`. -/
 theorem finrank_adjoin_range {ι : Type*} [Finite ι] {d : ι → K} {root : ι → L}
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i)) [NeZero (2 : K)]
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -117,10 +124,11 @@ theorem finrank_adjoin_range {ι : Type*} [Finite ι] {d : ι → K} {root : ι 
   rw [hprod]
   exact hindep S' hS'ne
 
-/-- **Square-class independent radicands are finitely many.** Let `L` be a finite extension of `K`
-in which `2 ≠ 0` over `K`. A family of square roots `root i` of elements `d i` of `K` such that no
-nonempty subfamily product is a square in `K` is finite: every finite subfamily of size `n` spans a
-subfield of degree `2 ^ n`, which is bounded by `[L : K]`. -/
+/-- *Square-class independent radicands are finitely many.* Let {lean}`L` be a finite extension of
+{lean}`K` in which $`2 \ne 0` over {lean}`K`. A family of square roots $`\operatorname{root}(i)` of
+elements $`d(i)` of {lean}`K` such that no nonempty subfamily product is a square in {lean}`K` is
+finite: every finite subfamily of size $`n` spans a subfield of degree $`2^n`, which is bounded by
+$`[L : K]`. -/
 theorem finite_of_forall_not_isSquare_prod {ι : Type*} {d : ι → K} {root : ι → L}
     [FiniteDimensional K L] [NeZero (2 : K)] (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) : Finite ι := by
@@ -139,9 +147,10 @@ theorem finite_of_forall_not_isSquare_prod {ι : Type*} {d : ι → K} {root : �
   have := Nat.lt_two_pow_self (n := Module.finrank K L + 1)
   omega
 
-/-- **Degree of the compositum of all but one of the roots.** If no nonempty subset product of the
-radicands `d i` is a square in `K`, then omitting the root indexed by `i` from the generating family
-lowers the degree by one power of two: `[K(rootⱼ : j ≠ i) : K] = 2^(|ι| - 1)`. -/
+/-- *Degree of the compositum of all but one of the roots.* If no nonempty subset product of the
+radicands {lean}`d i` is a square in {lean}`K`, then omitting the root indexed by {lean}`i` from the
+generating family lowers the degree by one power of two:
+$`[K(\operatorname{root}_j : j \ne i) : K] = 2^{|\iota| - 1}`. -/
 theorem finrank_adjoin_range_ne {ι : Type*} [Finite ι] {d : ι → K} {root : ι → L}
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i)) [NeZero (2 : K)]
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) (i : ι) :

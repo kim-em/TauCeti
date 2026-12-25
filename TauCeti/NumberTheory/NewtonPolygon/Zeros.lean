@@ -11,49 +11,52 @@ public import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
 public import TauCeti.RingTheory.PowerSeries.Entire.GoodZero
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of entire series on spheres and slope multiplicities
 
-Let `K` be a complete ultrametric normed field whose norm comes from a real additive valuation
-`v` with base `b > 1`, so `‖x‖ = b ^ (-v x)` for `x ≠ 0`. The *multiplicity* of a zero `x` of a
-power series `f` is the order at zero of its Taylor translate `taylor x f = f(x + T)`
-(`PowerSeries.taylor`); for an entire series it is the order of the good zero of `f` at `x`
-(`PowerSeries.isGoodZero_iff_order_taylor_eq`), and it is `0` exactly when `f(x) ≠ 0`
-(`PowerSeries.order_taylor_ne_zero_iff`).
+Let $`K` be a complete ultrametric normed field whose norm comes from a real additive valuation $`v`
+with base $`b > 1`, so $`\|x\| = b^{-v x}` for $`x \ne 0`. The _multiplicity_ of a zero $`x` of a
+power series $`f` is the order at zero of its Taylor translate
+$`\operatorname{taylor}(x, f) = f(x + T)` ({name}`PowerSeries.taylor`); for an entire series it is
+the order of the good zero of $`f` at $`x` ({name}`PowerSeries.isGoodZero_iff_order_taylor_eq`), and
+it is $`0` exactly when $`f(x) \ne 0` ({name}`PowerSeries.order_taylor_ne_zero_iff`).
 
-When `K` is algebraically closed, the zeros of a nonzero entire series `f` on the sphere
-`‖x‖ = b ^ σ`, counted with multiplicity, number exactly the multiplicity of the slope `σ` in the
-Newton polygon of `f`:
+When $`K` is algebraically closed, the zeros of a nonzero entire series $`f` on the sphere
+$`\|x\| = b^{\sigma}`, counted with multiplicity, number exactly the multiplicity of the slope
+$`\sigma` in the Newton polygon of $`f`:
 
-`newtonSlopeMultiplicity f v σ = ∑ᶠ x ∈ sphere 0 (b ^ σ), order (taylor x f)`
-(`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`).
+$`\operatorname{newtonSlopeMultiplicity}(f, v, \sigma) = \sum^{\mathrm{f}}_{x \in \operatorname{sphere}(0, b^{\sigma})} \operatorname{order}(\operatorname{taylor}(x, f))`
+({forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`).
 
 A slope of positive multiplicity is the negated valuation of an actual zero
-(`PowerSeries.IsEntire.exists_norm_eq_and_evalAt_eq_zero`). This zero is read off a Weierstrass
-preparation at the radius `b ^ σ`: the prepared polynomial carries the finite unit edges of slope
-`σ`, so it has a root of norm `b ^ σ`. The count then follows by splitting off the factor
-`(X - x) ^ h` at such a zero, which has slope `σ` with multiplicity `h`
-(`PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`), since slope multiplicities
-of entire series add under products (`PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`) and so do
-orders of zeros. Algebraic closedness is needed for the existence of zeros: over `ℚ_p` the
-polynomial `1 - X ^ 2 / p` has slope `-1 / 2` with multiplicity two but no zero.
+({forward}`PowerSeries.IsEntire.exists_norm_eq_and_evalAt_eq_zero`). This zero is read off a
+Weierstrass preparation at the radius $`b^{\sigma}`: the prepared polynomial carries the finite unit
+edges of slope $`\sigma`, so it has a root of norm $`b^{\sigma}`. The count then follows by
+splitting off the factor $`(X - x)^h` at such a zero, which has slope $`\sigma` with multiplicity
+$`h` ({name}`PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`), since slope multiplicities of entire
+series add under products ({name}`PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`) and so do
+orders of zeros. Algebraic closedness is needed for the existence of zeros: over $`\mathbb{Q}_p` the
+polynomial $`1 - X^2 / p` has slope $`-1 / 2` with multiplicity two but no zero.
 
-These counts apply to Fredholm series `det (1 - T u)` of compact operators, whose zeros are the
+These counts apply to Fredholm series $`\det(1 - T(u))` of compact operators, whose zeros are the
 inverses of the nonzero eigenvalues.
 
 ## Main results
 
-* `PowerSeries.IsEntire.exists_norm_eq_and_evalAt_eq_zero`: a slope of positive multiplicity comes
-  from a zero on the corresponding sphere.
-* `PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`: the multiplicity of a
-  slope counts the zeros on the corresponding sphere with multiplicity.
+* {forward}`PowerSeries.IsEntire.exists_norm_eq_and_evalAt_eq_zero`: a slope of positive
+  multiplicity comes from a zero on the corresponding sphere.
+* {forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`: the multiplicity
+  of a slope counts the zeros on the corresponding sphere with multiplicity.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
 -/
 
@@ -69,9 +72,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 include hb hv
 
-/-- **Zeros at every slope.** Over a complete algebraically closed ultrametric field, if the slope
-`σ` has positive multiplicity in the Newton polygon of an entire series `f`, then `f` has a zero
-on the sphere `‖x‖ = b ^ σ`. -/
+/-- *Zeros at every slope.* Over a complete algebraically closed ultrametric field, if the slope
+{lean}`σ` has positive multiplicity in the Newton polygon of an entire series {lean}`f`, then
+{lean}`f` has a zero on the sphere $`\|x\| = b^{\sigma}`. -/
 theorem IsEntire.exists_norm_eq_and_evalAt_eq_zero [IsAlgClosed K] (hf : f.IsEntire) {σ : ℝ}
     (hσ : f.newtonSlopeMultiplicity v σ ≠ 0) : ∃ x : K, ‖x‖ = b ^ σ ∧ f.evalAt x = 0 := by
   classical
@@ -167,10 +170,10 @@ private theorem exists_finset_newtonSlopeMultiplicity_eq_sum [IsAlgClosed K]
       Finset.sum_congr rfl fun y hy ↦ hord (ne_of_mem_of_not_mem hy hxs), ← hsum, hhg]
     exact Nat.cast_add _ _
 
-/-- **Slope multiplicities count zeros.** Over a complete algebraically closed ultrametric
-field, the multiplicity of the slope `σ` in the Newton polygon of a nonzero entire series `f` is
-the number of zeros of `f` on the sphere `‖x‖ = b ^ σ`, each counted with its multiplicity, the
-order of the Taylor translate `taylor x f`. -/
+/-- *Slope multiplicities count zeros.* Over a complete algebraically closed ultrametric field, the
+multiplicity of the slope {lean}`σ` in the Newton polygon of a nonzero entire series {lean}`f` is
+the number of zeros of {lean}`f` on the sphere $`\|x\| = b^{\sigma}`, each counted with its
+multiplicity, the order of the Taylor translate $`\operatorname{taylor}(x, f)`. -/
 theorem IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor [IsAlgClosed K]
     (hf : f.IsEntire) (hf0 : f ≠ 0) (σ : ℝ) :
     (f.newtonSlopeMultiplicity v σ : ℕ∞) =

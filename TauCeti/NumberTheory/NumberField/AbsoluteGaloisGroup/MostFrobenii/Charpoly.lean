@@ -9,52 +9,67 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
 public import TauCeti.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Charpoly.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomial and trace limits along most Frobenii
 
-Let `F` be a field, `G_F = Field.absoluteGaloisGroup F`, and `K` a topological commutative ring.
-Throughout this file, *fiberwise approximation at index `i` along `mostFrobeniiAt F (j x)`* of a
-matrix map `ρ : H → Matrix n n K` (or a continuous representation `ρ : ContinuousRep H K M`) by a
-polynomial family `P : FrobeniusDatum F → K[X]` means that for each neighborhood `U` of `0` in `K`,
-eventually `((ρ z).charpoly - P y).coeff i ∈ U` along `mostFrobeniiAt F (j x)` for every `z : H`
-with `j z = y.frob` (and likewise for `j'` where applicable).
+Let $`F` be a field, $`G_F`, the absolute Galois group {name}`Field.absoluteGaloisGroup` of $`F`,
+and $`K` a topological commutative ring. Throughout this file, _fiberwise approximation at index
+$`i` along $`\operatorname{mostFrobeniiAt}(F, j(x))`_ of a matrix map
+$`\rho : H \to \operatorname{Matrix}(n, n, K)` (or a continuous representation
+$`\rho : \operatorname{ContinuousRep}(H, K, M)`) by a polynomial family
+$`P : \operatorname{FrobeniusDatum}(F) \to K[X]` means that for each neighborhood $`U` of $`0` in
+$`K`, eventually $`\operatorname{coeff}(\operatorname{charpoly}(\rho(z)) - P(y), i) \in U` along
+$`\operatorname{mostFrobeniiAt}(F, j(x))` for every $`z : H` with $`j(z) = \operatorname{frob}(y)`
+(and likewise for $`j'` where applicable).
 
-When `j : H → G_F` sends neighborhoods of `x` to neighborhoods of `j x` and `ρ` is continuous at
-`x`, fiberwise approximation at `i` implies `Tendsto (fun y ↦ (P y).coeff i) (mostFrobeniiAt F
-(j x)) (𝓝 ((ρ x).charpoly.coeff i))` (`TauCeti.GaloisRep.tendsto_charpoly_coeff_mostFrobeniiAt`,
-and `TauCeti.ContinuousRep.tendsto_charpoly_coeff_mostFrobeniiAt` for `ContinuousRep`). When `K` is
-Hausdorff, `mostFrobeniiAt F (j x)` is proper (`NeBot`, supplied over number fields by
-`TauCeti.GaloisRep.instNeBotMostFrobeniiAt`), `j` and `j'` send neighborhoods of `x` and `x'` to
-neighborhoods of `j x` and `j' x'`, and `j x = j' x'`, fiberwise approximation at every index `i`
-gives equality of characteristic polynomials, while fiberwise approximation at the single trace
-index gives equality of traces for equal-rank maps.
+When $`j : H \to G_F` sends neighborhoods of $`x` to neighborhoods of $`j(x)` and $`\rho` is
+continuous at $`x`, fiberwise approximation at $`i` implies
+$`\operatorname{Tendsto}(y \mapsto \operatorname{coeff}(P(y), i), \operatorname{mostFrobeniiAt}(F, j(x)), \mathcal{N}(\operatorname{coeff}(\operatorname{charpoly}(\rho(x)), i)))`
+({forward}`TauCeti.GaloisRep.tendsto_charpoly_coeff_mostFrobeniiAt`, and
+{forward}`TauCeti.ContinuousRep.tendsto_charpoly_coeff_mostFrobeniiAt` for
+{forward_lean (ns := TauCeti.ContinuousRep)}`ContinuousRep`). When $`K` is Hausdorff,
+$`\operatorname{mostFrobeniiAt}(F, j(x))` is proper ({name}`Filter.NeBot`, supplied over number
+fields by
+{name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Density")}`TauCeti.GaloisRep.instNeBotMostFrobeniiAt`),
+$`j` and $`j'` send neighborhoods of $`x` and $`x'` to neighborhoods of $`j(x)` and $`j'(x')`, and
+$`j(x) = j'(x')`, fiberwise approximation at every index $`i` gives equality of characteristic
+polynomials, while fiberwise approximation at the single trace index gives equality of traces for
+equal-rank maps.
 
 ## Main results
 
-* `TauCeti.GaloisRep.tendsto_charpoly_coeff_mostFrobeniiAt`,
-  `TauCeti.ContinuousRep.tendsto_charpoly_coeff_mostFrobeniiAt`: convergence of `(P y).coeff i` to
-  the `i`-th characteristic polynomial coefficient at `x` under the local neighborhood-image and
-  fiberwise approximation hypotheses.
-* `TauCeti.ContinuousRep.tendsto_neg_coeff_trace_mostFrobeniiAt`: convergence of
-  `-(P y).coeff (Module.finrank K M - 1)` to `LinearMap.trace K M (ρ x)` for positive-rank modules
-  under the local neighborhood-image and fiberwise approximation hypotheses at the trace index.
-* `TauCeti.GaloisRep.charpoly_eq_of_mostFrobeniiAt_approx`,
-  `TauCeti.ContinuousRep.charpoly_eq_of_mostFrobeniiAt_approx`: equality of characteristic
-  polynomials at `j x = j' x'` under the neighborhood-image conditions for both `j` and `j'`,
-  `NeBot (mostFrobeniiAt F (j x))`, and fiberwise approximation at each index `i`.
-* `TauCeti.GaloisRep.trace_eq_of_mostFrobeniiAt_approx`,
-  `TauCeti.ContinuousRep.trace_eq_of_mostFrobeniiAt_approx`: equality of traces for
-  equal-rank maps at `j x = j' x'` under the neighborhood-image conditions for both `j` and `j'`,
-  `NeBot (mostFrobeniiAt F (j x))`, and fiberwise approximation at the single trace index.
+* {forward}`TauCeti.GaloisRep.tendsto_charpoly_coeff_mostFrobeniiAt`,
+  {forward}`TauCeti.ContinuousRep.tendsto_charpoly_coeff_mostFrobeniiAt`: convergence of
+  $`\operatorname{coeff}(P(y), i)` to the $`i`-th characteristic polynomial coefficient at $`x`
+  under the local neighborhood-image and fiberwise approximation hypotheses.
+* {forward}`TauCeti.ContinuousRep.tendsto_neg_coeff_trace_mostFrobeniiAt`: convergence of
+  $`-\operatorname{coeff}(P(y), \operatorname{finrank}(K, M) - 1)` to
+  $`\operatorname{trace}(K, M, \rho(x))` for positive-rank modules under the local
+  neighborhood-image and fiberwise approximation hypotheses at the trace index.
+* {forward}`TauCeti.GaloisRep.charpoly_eq_of_mostFrobeniiAt_approx`,
+  {forward}`TauCeti.ContinuousRep.charpoly_eq_of_mostFrobeniiAt_approx`: equality of characteristic
+  polynomials at $`j(x) = j'(x')` under the neighborhood-image conditions for both $`j` and $`j'`,
+  $`\operatorname{mostFrobeniiAt}(F, j(x))` is {name}`Filter.NeBot`, and fiberwise approximation at
+  each index $`i`.
+* {forward}`TauCeti.GaloisRep.trace_eq_of_mostFrobeniiAt_approx`,
+  {forward}`TauCeti.ContinuousRep.trace_eq_of_mostFrobeniiAt_approx`: equality of traces for
+  equal-rank maps at $`j(x) = j'(x')` under the neighborhood-image conditions for both $`j` and
+  $`j'`, $`\operatorname{mostFrobeniiAt}(F, j(x))` is {name}`Filter.NeBot`, and fiberwise
+  approximation at the single trace index.
 
 ## Provenance
 
 Adapted and generalized (from ultrametric group homomorphisms valued in an algebraic closure of
-`ℚ_ℓ` to arbitrary topological commutative rings, localized filters, and basis-independent
-`ContinuousRep`) from `New.GaloisRep.Attached.tendsto_charpoly_coeff` and
-`New.GaloisRep.Attached.trace_eq` in
-`grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean` of `grh-lean`
+$`\mathbb{Q}_{\mathcal{l}}` to arbitrary topological commutative rings, localized filters, and
+basis-independent {forward_lean (ns := TauCeti.ContinuousRep)}`ContinuousRep`) from
+{name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Attached.Basic")}`New.GaloisRep.Attached.tendsto_charpoly_coeff`
+and
+{name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Attached.Basic")}`New.GaloisRep.Attached.trace_eq`
+in the file grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -67,11 +82,12 @@ namespace TauCeti.GaloisRep
 
 variable {F : Type*} [Field F]
 
-/-- If `j : H → G_F` sends neighborhoods of `x` to neighborhoods of `j x`, `ρ : H → Matrix n n K`
-is continuous at `x`, and for each neighborhood `U` of `0` in `K` eventually
-`((ρ z).charpoly - P y).coeff i ∈ U` along `mostFrobeniiAt F (j x)` for every `z : H` with
-`j z = y.frob`, then `(P y).coeff i` tends to `(ρ x).charpoly.coeff i` along
-`mostFrobeniiAt F (j x)`. -/
+/-- If $`j : H \to G_F` sends neighborhoods of {lean}`x` to neighborhoods of {lean}`j x`,
+{lean}`ρ : H → Matrix n n K` is continuous at {lean}`x`, and for each neighborhood {lean}`U` of $`0`
+in {lean}`K` eventually $`\operatorname{coeff}(\operatorname{charpoly}(\rho(z)) - P(y), i) \in U`
+along {lean}`mostFrobeniiAt F (j x)` for every $`z : H` with $`j(z) = \operatorname{frob}(y)`, then
+$`\operatorname{coeff}(P(y), i)` tends to {lean}`(ρ x).charpoly.coeff i` along
+{lean}`mostFrobeniiAt F (j x)`. -/
 theorem tendsto_charpoly_coeff_mostFrobeniiAt {H K n : Type*} [TopologicalSpace H]
     [CommRing K] [TopologicalSpace K] [IsTopologicalRing K] [Fintype n] [DecidableEq n]
     {j : H → Field.absoluteGaloisGroup F} {x : H} (hj : ∀ s ∈ 𝓝 x, j '' s ∈ 𝓝 (j x))
@@ -87,10 +103,11 @@ theorem tendsto_charpoly_coeff_mostFrobeniiAt {H K n : Type*} [TopologicalSpace 
   filter_upwards [h_approx U hU] with y hy z hzy
   simpa [Polynomial.coeff_sub] using hy z hzy
 
-/-- Over a Hausdorff topological commutative ring `K`, if `mostFrobeniiAt F (j x)` is proper, `j`
-and `j'` send neighborhoods of `x` and `x'` to neighborhoods of `j x` and `j' x'`, `ρ` and `σ` are
-continuous at `x` and `x'`, `j x = j' x'`, and both satisfy fiberwise approximation by `P` at each
-index `i` along the localized filter, then `(ρ x).charpoly = (σ x').charpoly`. -/
+/-- Over a Hausdorff topological commutative ring {lean}`K`, if {lean}`mostFrobeniiAt F (j x)` is
+proper, {lean}`j` and {lean}`j'` send neighborhoods of {lean}`x` and {lean}`x'` to neighborhoods of
+{lean}`j x` and {lean}`j' x'`, {lean}`ρ` and {lean}`σ` are continuous at {lean}`x` and {lean}`x'`,
+{lean}`j x = j' x'`, and both satisfy fiberwise approximation by {lean}`P` at each index $`i` along
+the localized filter, then {lean}`(ρ x).charpoly = (σ x').charpoly`. -/
 theorem charpoly_eq_of_mostFrobeniiAt_approx {H H' K n n' : Type*} [TopologicalSpace H]
     [TopologicalSpace H'] [CommRing K] [TopologicalSpace K] [IsTopologicalRing K] [T2Space K]
     [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
@@ -110,10 +127,11 @@ theorem charpoly_eq_of_mostFrobeniiAt_approx {H H' K n n' : Type*} [TopologicalS
     tendsto_nhds_unique (tendsto_charpoly_coeff_mostFrobeniiAt hj hρ i (hρ_approx i))
       (hxx' ▸ tendsto_charpoly_coeff_mostFrobeniiAt hj' hσ i (hσ_approx i))
 
-/-- Over a Hausdorff topological commutative ring `K`, if `mostFrobeniiAt F (j x)` is proper, `j`
-and `j'` send neighborhoods of `x` and `x'` to neighborhoods of `j x` and `j' x'`, `ρ` and `σ` are
-continuous at `x` and `x'` on equal-rank index types, `j x = j' x'`, and both satisfy fiberwise
-approximation by `P` at the trace index `Fintype.card n - 1`, then `(ρ x).trace = (σ x').trace`. -/
+/-- Over a Hausdorff topological commutative ring {lean}`K`, if {lean}`mostFrobeniiAt F (j x)` is
+proper, {lean}`j` and {lean}`j'` send neighborhoods of {lean}`x` and {lean}`x'` to neighborhoods of
+{lean}`j x` and {lean}`j' x'`, {lean}`ρ` and {lean}`σ` are continuous at {lean}`x` and {lean}`x'` on
+equal-rank index types, {lean}`j x = j' x'`, and both satisfy fiberwise approximation by {lean}`P`
+at the trace index {lean}`Fintype.card n - 1`, then {lean}`(ρ x).trace = (σ x').trace`. -/
 theorem trace_eq_of_mostFrobeniiAt_approx {H H' K n n' : Type*} [TopologicalSpace H]
     [TopologicalSpace H'] [CommRing K] [TopologicalSpace K] [IsTopologicalRing K] [T2Space K]
     [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
@@ -149,9 +167,9 @@ open GaloisRep
 
 variable {F : Type*} [Field F]
 
-/-- Basis-independent characteristic-polynomial coefficient convergence for a `ContinuousRep` on a
-finite free module with its module topology, under the local neighborhood-image and fiberwise
-approximation hypotheses along `mostFrobeniiAt F (j x)`. -/
+/-- Basis-independent characteristic-polynomial coefficient convergence for a {name}`ContinuousRep`
+on a finite free module with its module topology, under the local neighborhood-image and fiberwise
+approximation hypotheses along {lean}`mostFrobeniiAt F (j x)`. -/
 theorem tendsto_charpoly_coeff_mostFrobeniiAt {H K M : Type*} [Monoid H] [TopologicalSpace H]
     [CommRing K] [TopologicalSpace K] [IsTopologicalRing K]
     [AddCommGroup M] [Module K M] [Module.Free K M] [Module.Finite K M]
@@ -167,10 +185,11 @@ theorem tendsto_charpoly_coeff_mostFrobeniiAt {H K M : Type*} [Monoid H] [Topolo
   filter_upwards [h_approx U hU] with y hy z hzy
   simpa [Polynomial.coeff_sub] using hy z hzy
 
-/-- Basis-independent trace convergence for a `ContinuousRep` on a positive-rank finite free module
-with its module topology: fiberwise approximation of `(ρ z).charpoly` by `P y` at the trace index
-`Module.finrank K M - 1` along `mostFrobeniiAt F (j x)` implies that
-`-(P y).coeff (Module.finrank K M - 1)` tends to `LinearMap.trace K M (ρ x)`. -/
+/-- Basis-independent trace convergence for a {name}`ContinuousRep` on a positive-rank finite free
+module with its module topology: fiberwise approximation of $`\operatorname{charpoly}(\rho(z))` by
+$`P(y)` at the trace index {lean}`Module.finrank K M - 1` along {lean}`mostFrobeniiAt F (j x)`
+implies that $`-\operatorname{coeff}(P(y), \operatorname{finrank}(K, M) - 1)` tends to
+{lean}`LinearMap.trace K M (ρ x)`. -/
 theorem tendsto_neg_coeff_trace_mostFrobeniiAt {H K M : Type*} [Monoid H] [TopologicalSpace H]
     [CommRing K] [TopologicalSpace K] [IsTopologicalRing K]
     [AddCommGroup M] [Module K M] [Module.Free K M] [Module.Finite K M]
@@ -190,9 +209,10 @@ theorem tendsto_neg_coeff_trace_mostFrobeniiAt {H K M : Type*} [Monoid H] [Topol
     (ρ x).charpoly_natDegree]
   exact (ρ.tendsto_charpoly_coeff_mostFrobeniiAt hj (Module.finrank K M - 1) h_approx).neg
 
-/-- Basis-independent characteristic-polynomial equality for two `ContinuousRep`s at `j x = j' x'`
-over a Hausdorff topological commutative ring `K`, under the local neighborhood-image conditions
-for `j` and `j'`, `NeBot (mostFrobeniiAt F (j x))`, and fiberwise approximation at each index `i`.
+/-- Basis-independent characteristic-polynomial equality for two {name}`ContinuousRep`s at
+{lean}`j x = j' x'` over a Hausdorff topological commutative ring {lean}`K`, under the local
+neighborhood-image conditions for {lean}`j` and {lean}`j'`, {lean}`NeBot (mostFrobeniiAt F (j x))`,
+and fiberwise approximation at each index $`i`.
 -/
 theorem charpoly_eq_of_mostFrobeniiAt_approx {H H' K M N : Type*}
     [Monoid H] [TopologicalSpace H] [Monoid H'] [TopologicalSpace H']
@@ -216,10 +236,10 @@ theorem charpoly_eq_of_mostFrobeniiAt_approx {H H' K M N : Type*}
     tendsto_nhds_unique (ρ.tendsto_charpoly_coeff_mostFrobeniiAt hj i (hρ_approx i))
       (hxx' ▸ σ.tendsto_charpoly_coeff_mostFrobeniiAt hj' i (hσ_approx i))
 
-/-- Basis-independent trace equality for two equal-rank `ContinuousRep`s at `j x = j' x'` over a
-Hausdorff topological commutative ring `K`, under the local neighborhood-image conditions for `j`
-and `j'`, `NeBot (mostFrobeniiAt F (j x))`, and fiberwise approximation at the single trace index
-`Module.finrank K M - 1`. -/
+/-- Basis-independent trace equality for two equal-rank {name}`ContinuousRep`s at
+{lean}`j x = j' x'` over a Hausdorff topological commutative ring {lean}`K`, under the local
+neighborhood-image conditions for {lean}`j` and {lean}`j'`, {lean}`NeBot (mostFrobeniiAt F (j x))`,
+and fiberwise approximation at the single trace index {lean}`Module.finrank K M - 1`. -/
 theorem trace_eq_of_mostFrobeniiAt_approx {H H' K M N : Type*}
     [Monoid H] [TopologicalSpace H] [Monoid H'] [TopologicalSpace H']
     [CommRing K] [TopologicalSpace K] [IsTopologicalRing K] [T2Space K]

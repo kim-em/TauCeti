@@ -11,47 +11,53 @@ public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's evaluation of the all-two multiple zeta values
 
-The multiple zeta value of the index `{2}^m = [2, …, 2]` of depth `m` is
-```text
+The multiple zeta value of the index $`\{2\}^m = [2, \ldots, 2]` of depth $`m` is
+```
 ζ({2}^m) = ∑_{n₁ > ⋯ > n_m > 0} (n₁ ⋯ n_m)^(-2) = π^(2m) / (2m + 1)!,
 ```
-including `ζ({2}^0) = ζ([]) = 1`. The values `ζ({2}^m)` are the elementary symmetric functions of
-the numbers `1 / n²`, so they are the coefficients of the infinite product
-```text
+including $`\zeta(\{2\}^0) = \zeta([]) = 1`. The values $`\zeta(\{2\}^m)` are the elementary
+symmetric functions of the numbers $`1 / n^2`, so they are the coefficients of the infinite product
+```
 ∏_{n ≥ 1} (1 + y / n²) = ∑_{m ≥ 0} ζ({2}^m) y^m,
 ```
-which at `y = -z²` is Euler's product `sin(πz) / (πz) = ∏_{n ≥ 1} (1 - z² / n²)`. Comparing with
-the Taylor series `sin(πz) / (πz) = ∑_m (-1)^m π^(2m) z^(2m) / (2m + 1)!` and using the uniqueness
-of power series coefficients gives the evaluation.
+which at $`y = -z^2` is Euler's product $`\sin(\pi z) / (\pi z) = \prod_{n \ge 1} (1 - z^2 / n^2)`.
+Comparing with the Taylor series
+$`\sin(\pi z) / (\pi z) = \sum_m (-1)^m \pi^{2m} z^{2m} / (2m + 1)!` and using the uniqueness of
+power series coefficients gives the evaluation.
 
-The finite products are handled exactly: `∏_{n ≤ N} (1 + y / n²)` is the generating function of
-the truncated sums `ζ_N({2}^m)`, by the recursion splitting off the largest variable. The passage
-to `N → ∞` is a dominated convergence of the coefficient series (Tannery's theorem), the domination
-coming from the same generating function evaluated at `2|y|`.
+The finite products are handled exactly: $`\prod_{n \le N} (1 + y / n^2)` is the generating function
+of the truncated sums $`\zeta_N(\{2\}^m)`, by the recursion splitting off the largest variable. The
+passage to $`N \to \infty` is a dominated convergence of the coefficient series (Tannery's theorem),
+the domination coming from the same generating function evaluated at $`2|y|`.
 
-These values enter Zagier's evaluation of `ζ({2}^a, 3, {2}^b)`, whose right-hand side is a
-combination of the products `ζ(2r + 1) ζ({2}^(a + b + 1 - r))`.
+These values enter Zagier's evaluation of $`\zeta(\{2\}^a, 3, \{2\}^b)`, whose right-hand side is a
+combination of the products $`\zeta(2r + 1) \zeta(\{2\}^{a + b + 1 - r})`.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.hasSum_truncatedSum_replicate`: the finite product
-  `∏_{n ≤ N} (1 + y / n^a)` is the generating function of the truncated sums `ζ_N({a}^m)`.
-* `TauCeti.tendsto_prod_one_add_div_sq_multipleZeta`: the infinite product
-  `∏_{n ≥ 1} (1 + y / n²) = ∑_m ζ({2}^m) y^m`, for every complex `y`.
-* `TauCeti.hasSum_multipleZeta_replicate_two_mul_neg_sq`: the generating function at `y = -z²`
-  is `sin(πz) / (πz)`.
-* `TauCeti.multipleZeta_replicate_two`: **Euler's evaluation** `ζ({2}^m) = π^(2m) / (2m + 1)!`.
+* {forward}`TauCeti.MultipleZeta.hasSum_truncatedSum_replicate`: the finite product
+  $`\prod_{n \le N} (1 + y / n^a)` is the generating function of the truncated sums
+  $`\zeta_N(\{a\}^m)`.
+* {forward}`TauCeti.tendsto_prod_one_add_div_sq_multipleZeta`: the infinite product
+  $`\prod_{n \ge 1} (1 + y / n^2) = \sum_m \zeta(\{2\}^m) y^m`, for every complex $`y`.
+* {forward}`TauCeti.hasSum_multipleZeta_replicate_two_mul_neg_sq`: the generating function at
+  $`y = -z^2` is $`\sin(\pi z) / (\pi z)`.
+* {forward}`TauCeti.multipleZeta_replicate_two`: *Euler's evaluation*
+  $`\zeta(\{2\}^m) = \pi^{2m} / (2m + 1)!`.
 
 ## References
 
-* D. Zagier, *Evaluation of the multiple zeta values ζ(2, …, 2, 3, 2, …, 2)*, Ann. of Math. 175
+* D. Zagier, _Evaluation of the multiple zeta values ζ(2, …, 2, 3, 2, …, 2)_, Ann. of Math. 175
   (2012), 977–1000, equation (5).
-* F. Brown, *Mixed Tate motives over ℤ*, Ann. of Math. 175 (2012), 949–976, equation (3.7).
-* M. E. Hoffman, *Multiple harmonic series*, Pacific J. Math. 152 (1992), 275–290.
+* F. Brown, _Mixed Tate motives over ℤ_, Ann. of Math. 175 (2012), 949–976, equation (3.7).
+* M. E. Hoffman, _Multiple harmonic series_, Pacific J. Math. 152 (1992), 275–290.
 -/
 
 public section
@@ -64,8 +70,9 @@ namespace TauCeti
 
 namespace MultipleZeta
 
-/-- The finite product `∏_{n=1}^{N} (1 + y / n^a)` is the generating function of the truncated
-sums of the constant indices `{a}^m`: `∑_m ζ_N({a}^m) y^m = ∏_{n=1}^{N} (1 + y / n^a)`. -/
+/-- The finite product $`\prod_{n=1}^N (1 + y / n^a)` is the generating function of the truncated
+sums of the constant indices $`\{a\}^m`:
+$`\sum_m \zeta_N(\{a\}^m) y^m = \prod_{n=1}^{N} (1 + y / n^a)`. -/
 theorem hasSum_truncatedSum_replicate {𝕜 : Type*} [RCLike 𝕜] (a N : ℕ) (y : 𝕜) :
     HasSum (fun m ↦ (truncatedSum N (List.replicate m a) : 𝕜) * y ^ m)
       (∏ j ∈ range N, (1 + y / ((j : 𝕜) + 1) ^ a)) := by
@@ -93,13 +100,14 @@ theorem hasSum_truncatedSum_replicate {𝕜 : Type*} [RCLike 𝕜] (a N : ℕ) (
     · simp [g]
       ring
 
-/-- The dominating sequence `exp (π² |y| / 3) / 2^m` is summable. -/
+/-- The dominating sequence $`\exp (\pi^2 |y| / 3) / 2^m` is summable. -/
 private theorem summable_exp_div_two_pow (y : ℂ) :
     Summable fun m : ℕ ↦ Real.exp (2 * ‖y‖ * (Real.pi ^ 2 / 6)) / 2 ^ m :=
   (summable_geometric_two.mul_left _).congr fun m ↦ by rw [one_div, inv_pow, div_eq_mul_inv]
 
-/-- A single coefficient `ζ_N({2}^m) |y|^m` is at most `exp (π² |y| / 3) / 2^m`: the generating
-function at `2|y|` dominates every term, and `∏ (1 + x / n²) ≤ exp (x ζ(2))`. -/
+/-- A single coefficient $`\zeta_N(\{2\}^m) |y|^m` is at most $`\exp (\pi^2 |y| / 3) / 2^m`: the
+generating function at $`2|y|` dominates every term, and
+$`\prod (1 + x / n^2) \le \exp(x \zeta(2))`. -/
 private theorem norm_truncatedSum_replicate_two_mul_pow_le (N m : ℕ) (y : ℂ) :
     ‖(truncatedSum N (List.replicate m 2) : ℂ) * y ^ m‖ ≤
       Real.exp (2 * ‖y‖ * (Real.pi ^ 2 / 6)) / 2 ^ m := by
@@ -130,28 +138,31 @@ end MultipleZeta
 
 open MultipleZeta
 
-/-- Each term of the truncated coefficient series converges: `ζ_N({2}^m) y^m → ζ({2}^m) y^m`. -/
+/-- Each term of the truncated coefficient series converges:
+$`\zeta_N(\{2\}^m) y^m \to \zeta(\{2\}^m) y^m`. -/
 private theorem tendsto_truncatedSum_replicate_two_mul_pow (m : ℕ) (y : ℂ) :
     Tendsto (fun N ↦ (truncatedSum N (List.replicate m 2) : ℂ) * y ^ m) atTop
       (𝓝 ((multipleZeta (List.replicate m 2) : ℂ) * y ^ m)) :=
   ((Complex.continuous_ofReal.tendsto _).comp
     (tendsto_truncatedSum (admissible_replicate le_rfl m))).mul_const _
 
-/-- A single coefficient `ζ({2}^m) |y|^m` is at most `exp (π² |y| / 3) / 2^m`. -/
+/-- A single coefficient $`\zeta(\{2\}^m) |y|^m` is at most $`\exp (\pi^2 |y| / 3) / 2^m`. -/
 private theorem norm_multipleZeta_replicate_two_mul_pow_le (m : ℕ) (y : ℂ) :
     ‖(multipleZeta (List.replicate m 2) : ℂ) * y ^ m‖ ≤
       Real.exp (2 * ‖y‖ * (Real.pi ^ 2 / 6)) / 2 ^ m :=
   le_of_tendsto' (tendsto_norm.comp (tendsto_truncatedSum_replicate_two_mul_pow m y)) fun N ↦
     norm_truncatedSum_replicate_two_mul_pow_le N m y
 
-/-- The coefficient series `∑_m ζ({2}^m) y^m` converges absolutely for every complex `y`. -/
+/-- The coefficient series $`\sum_m \zeta(\{2\}^m) y^m` converges absolutely for every complex
+{lean}`y`. -/
 theorem summable_multipleZeta_replicate_two_mul_pow (y : ℂ) :
     Summable fun m ↦ (multipleZeta (List.replicate m 2) : ℂ) * y ^ m :=
   Summable.of_norm_bounded (summable_exp_div_two_pow y)
     (norm_multipleZeta_replicate_two_mul_pow_le · y)
 
-/-- The infinite product `∏_{n ≥ 1} (1 + y / n²)` converges to `∑_m ζ({2}^m) y^m`, for every
-complex `y`: the all-two multiple zeta values are the coefficients of this product. -/
+/-- The infinite product $`\prod_{n \ge 1} (1 + y / n^2)` converges to $`\sum_m \zeta(\{2\}^m) y^m`,
+for every complex {lean}`y`: the all-two multiple zeta values are the coefficients of this product.
+-/
 theorem tendsto_prod_one_add_div_sq_multipleZeta (y : ℂ) :
     Tendsto (fun N ↦ ∏ j ∈ range N, (1 + y / ((j : ℂ) + 1) ^ 2)) atTop
       (𝓝 (∑' m, (multipleZeta (List.replicate m 2) : ℂ) * y ^ m)) := by
@@ -161,8 +172,8 @@ theorem tendsto_prod_one_add_div_sq_multipleZeta (y : ℂ) :
     fun N ↦ ?_
   exact (hasSum_truncatedSum_replicate 2 N y).tsum_eq
 
-/-- At `y = -z²` the generating function of the all-two values is Euler's sine product:
-`∑_m ζ({2}^m) (-z²)^m = sin(πz) / (πz)` for `z ≠ 0`. -/
+/-- At $`y = -z^2` the generating function of the all-two values is Euler's sine product:
+$`\sum_m \zeta(\{2\}^m) (-z^2)^m = \sin(\pi z) / (\pi z)` for $`z \ne 0`. -/
 theorem hasSum_multipleZeta_replicate_two_mul_neg_sq {z : ℂ} (hz : z ≠ 0) :
     HasSum (fun m ↦ (multipleZeta (List.replicate m 2) : ℂ) * (-z ^ 2) ^ m)
       (Complex.sin (Real.pi * z) / (Real.pi * z)) := by
@@ -175,8 +186,9 @@ theorem hasSum_multipleZeta_replicate_two_mul_neg_sq {z : ℂ} (hz : z ≠ 0) :
   simp [neg_div, sub_eq_add_neg]
 
 open FormalMultilinearSeries in
-/-- **Euler's evaluation** of the all-two multiple zeta values:
-`ζ({2}^m) = ζ(2, …, 2) = π^(2m) / (2m + 1)!`, including `ζ({2}^0) = ζ([]) = 1`. -/
+/-- *Euler's evaluation* of the all-two multiple zeta values:
+$`\zeta(\{2\}^m) = \zeta(2, \ldots, 2) = \pi^{2m} / (2m + 1)!`, including
+$`\zeta(\{2\}^0) = \zeta([]) = 1`. -/
 theorem multipleZeta_replicate_two (m : ℕ) :
     multipleZeta (List.replicate m 2) = Real.pi ^ (2 * m) / (2 * m + 1).factorial := by
   set a : ℕ → ℂ := fun m ↦ (multipleZeta (List.replicate m 2) : ℂ)

@@ -9,32 +9,36 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
 public import TauCeti.Analysis.Convex.Sequence.Asymptotic
 public import TauCeti.NumberTheory.NewtonPolygon.GaussNorm
 public import TauCeti.RingTheory.PowerSeries.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radius of a power series from its Newton polygon
 
-Fix a real additive valuation `v` on a normed division ring and a base `b > 1` with
-`‖x‖ = b ^ (-(v x).untop₀)` for nonzero `x`. The radius `PowerSeries.radius f` of a power series
-`f = ∑ aₙ Xⁿ` is the supremum of the radii at which it is restricted. It is determined by the
-asymptotic growth of the coefficient heights,
-`λ = liminf_{n → ∞} v (aₙ) / n ∈ [-∞, ∞]`, Mathlib's `LinearGrowth.linearGrowthInf`, through
-`radius f = b ^ λ`, read in `ℝ≥0∞` with `b ^ (-∞) = 0` and `b ^ ∞ = ∞`. Formally `b ^ λ` is
-`EReal.exp (λ * Real.log b)`.
+Fix a real additive valuation $`v` on a normed division ring and a base $`b > 1` with
+$`\|x\| = b^{-\operatorname{untop_0}(v(x))}` for nonzero $`x`. The radius
+{name}`PowerSeries.radius` of a power series $`f = \sum a_n X^n` is the supremum of the radii at
+which it is restricted. It is determined by the asymptotic growth of the coefficient heights,
+$`\lambda = \liminf_{n \to \infty} v(a_n) / n \in [-\infty, \infty]`, Mathlib's
+{name}`LinearGrowth.linearGrowthInf`, through $`\operatorname{radius}(f) = b^{\lambda}`, read in
+$`\mathbb{R}\ge0\infty` with $`b^{-\infty} = 0` and $`b^{\infty} = \infty`. Formally $`b^{\lambda}`
+is $`\exp(\lambda \log b)`, with {name}`EReal.exp` and {name}`Real.log`.
 
-Both directions come from the dictionary between weighted coefficient bounds and supporting
-lines: a slope `σ < λ` gives an affine minorant of slope `σ`, hence bounded weighted coefficient
-norms at the radius `b ^ σ`, while restrictedness at `b ^ σ` gives an affine minorant of slope
-`σ`, hence `σ ≤ λ`.
+Both directions come from the dictionary between weighted coefficient bounds and supporting lines: a
+slope $`\sigma < \lambda` gives an affine minorant of slope $`\sigma`, hence bounded weighted
+coefficient norms at the radius $`b^{\sigma}`, while restrictedness at $`b^{\sigma}` gives an affine
+minorant of slope $`\sigma`, hence $`\sigma \le \lambda`.
 
 The formula covers every case at once:
 
-* for coefficient heights with no affine lower bound (a vertical sequence), `λ = -∞` and the
-  radius is `0`;
-* for finitely many nonzero coefficients, including the zero series, `λ = ∞` and the radius is
-  `∞`, whatever the finite slopes of the Newton polygon are; the largest slope of a polynomial
-  is not its radius;
-* for admissible coefficient heights with infinitely many nonzero coefficients, `λ` is the
-  supremum of the finite slopes of the Newton polygon, so the radius is `b` to the power of that
+* for coefficient heights with no affine lower bound (a vertical sequence), $`\lambda = -\infty` and
+  the radius is $`0`;
+* for finitely many nonzero coefficients, including the zero series, $`\lambda = \infty` and the
+  radius is $`\infty`, whatever the finite slopes of the Newton polygon are; the largest slope of a
+  polynomial is not its radius;
+* for admissible coefficient heights with infinitely many nonzero coefficients, $`\lambda` is the
+  supremum of the finite slopes of the Newton polygon, so the radius is $`b` to the power of that
   supremum. In particular such a series is entire exactly when its Newton slopes are unbounded.
 
 At a finite positive radius the limiting slope alone decides nothing about restrictedness at
@@ -42,22 +46,23 @@ the radius itself, and restrictedness at one positive radius does not bound the 
 
 ## Main results
 
-* `PowerSeries.radius_eq_exp_linearGrowthInf`: the radius is `b ^ λ`.
-* `PowerSeries.radius_eq_ofReal_rpow`: the radius is the real power `b ^ t` when `λ = t` is
-  finite.
-* `PowerSeries.radius_eq_zero_iff_not_isAdmissible`: the radius vanishes exactly for vertical
-  coefficient heights.
-* `PowerSeries.isEntire_iff_linearGrowthInf_eq_top`: a series is entire exactly when `λ = ∞`.
-* `PowerSeries.radius_eq_exp_iSup_unitSlope_newtonPolygon` and
-  `PowerSeries.isEntire_iff_iSup_unitSlope_newtonPolygon_eq_top`: for admissible, infinitely
-  supported coefficient heights, the radius is `b` to the power of the supremum of the finite
-  Newton slopes, and the series is entire exactly when these slopes are unbounded.
+* {forward}`PowerSeries.radius_eq_exp_linearGrowthInf`: the radius is $`b^{\lambda}`.
+* {forward}`PowerSeries.radius_eq_ofReal_rpow`: the radius is the real power $`b^t` when
+  $`\lambda = t` is finite.
+* {forward}`PowerSeries.radius_eq_zero_iff_not_isAdmissible`: the radius vanishes exactly for
+  vertical coefficient heights.
+* {forward}`PowerSeries.isEntire_iff_linearGrowthInf_eq_top`: a series is entire exactly when
+  $`\lambda = \infty`.
+* {forward}`PowerSeries.radius_eq_exp_iSup_unitSlope_newtonPolygon` and
+  {forward}`PowerSeries.isEntire_iff_iSup_unitSlope_newtonPolygon_eq_top`: for admissible,
+  infinitely supported coefficient heights, the radius is $`b` to the power of the supremum of the
+  finite Newton slopes, and the series is entire exactly when these slopes are unbounded.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition, Graduate
   Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -86,8 +91,8 @@ private theorem ofReal_rpow_le_radius {σ : ℝ}
   rw [ENNReal.ofReal_eq_coe_nnreal hpos]
   exact le_radius_of_bound (b ^ (-c)) hbound
 
-/-- Restrictedness at the radius `b ^ σ` bounds `σ` by the asymptotic growth of the coefficient
-heights. -/
+/-- Restrictedness at the radius $`b^{\sigma}` bounds {lean}`σ` by the asymptotic growth of the
+coefficient heights. -/
 private theorem coe_le_linearGrowthInf_of_isRestricted {σ : ℝ}
     (hf : f.IsRestricted (b ^ σ)) :
     (σ : EReal) ≤ linearGrowthInf fun n => (v (coeff n f)).toEReal := by
@@ -96,10 +101,11 @@ private theorem coe_le_linearGrowthInf_of_isRestricted {σ : ℝ}
       (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted hf))
   exact le_linearGrowthInf_of_affine_le hc
 
-/-- **The radius from coefficient growth.** The radius of a power series is `b ^ λ`, where
-`λ = liminf v (aₙ) / n` is the lower linear growth of the coefficient heights, read in `ℝ≥0∞`
-with `b ^ (-∞) = 0` and `b ^ ∞ = ∞`. This holds for every series, including vertical
-coefficient heights, with radius `0`, and finitely supported series, with radius `∞`. -/
+/-- *The radius from coefficient growth.* The radius of a power series is $`b^{\lambda}`, where
+$`\lambda = \liminf v(a_n) / n` is the lower linear growth of the coefficient heights, read in
+$`\mathbb{R}\ge0\infty` with $`b^{-\infty} = 0` and $`b^{\infty} = \infty`. This holds for every
+series, including vertical coefficient heights, with radius $`0`, and finitely supported series,
+with radius $`\infty`. -/
 theorem radius_eq_exp_linearGrowthInf :
     f.radius =
       EReal.exp ((linearGrowthInf fun n => (v (coeff n f)).toEReal) * Real.log b) := by
@@ -133,15 +139,15 @@ theorem radius_eq_exp_linearGrowthInf :
     rwa [Real.rpow_logb hb0 hb.ne' (NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hr0)),
       ENNReal.ofReal_coe_nnreal] at hσ
 
-/-- When the lower linear growth of the coefficient heights is a real number `t`, the radius
-is the real power `b ^ t`. -/
+/-- When the lower linear growth of the coefficient heights is a real number {lean}`t`, the radius
+is the real power $`b^t`. -/
 theorem radius_eq_ofReal_rpow {t : ℝ}
     (ht : (linearGrowthInf fun n => (v (coeff n f)).toEReal) = t) :
     f.radius = ENNReal.ofReal (b ^ t) := by
   rw [radius_eq_exp_linearGrowthInf f v hb hv, ht, ← EReal.coe_mul, EReal.exp_coe,
     Real.rpow_def_of_pos (zero_lt_one.trans hb), mul_comm]
 
-/-- **The vertical case.** The radius vanishes exactly when the coefficient heights have no
+/-- *The vertical case.* The radius vanishes exactly when the coefficient heights have no
 real affine lower bound. -/
 theorem radius_eq_zero_iff_not_isAdmissible :
     f.radius = 0 ↔ ¬IsAdmissible fun n => v (coeff n f) := by
@@ -149,7 +155,7 @@ theorem radius_eq_zero_iff_not_isAdmissible :
     pos_iff_ne_zero, not_not]
 
 /-- A series is entire exactly when the lower linear growth of its coefficient heights is
-`∞`. -/
+$`\infty`. -/
 theorem isEntire_iff_linearGrowthInf_eq_top :
     f.IsEntire ↔ (linearGrowthInf fun n => (v (coeff n f)).toEReal) = ⊤ := by
   have hL : (0 : EReal) < (Real.log b : EReal) := EReal.coe_pos.mpr (Real.log_pos hb)
@@ -157,9 +163,9 @@ theorem isEntire_iff_linearGrowthInf_eq_top :
     EReal.mul_eq_top]
   simp [hL, hL.not_gt]
 
-/-- **The radius from Newton slopes.** For admissible coefficient heights with infinitely many
-nonzero coefficients, the radius is `b` to the power of the supremum of the finite slopes of
-the Newton polygon, taken in `EReal`, so unbounded slopes give radius `∞`. -/
+/-- *The radius from Newton slopes.* For admissible coefficient heights with infinitely many
+nonzero coefficients, the radius is {lean}`b` to the power of the supremum of the finite slopes of
+the Newton polygon, taken in {name}`EReal`, so unbounded slopes give radius $`\infty`. -/
 theorem radius_eq_exp_iSup_unitSlope_newtonPolygon
     (hf : IsAdmissible fun n => v (coeff n f)) (hinf : {n | coeff n f ≠ 0}.Infinite) :
     f.radius = EReal.exp ((⨆ i : finiteEdges (f.newtonPolygon v),

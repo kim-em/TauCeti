@@ -23,58 +23,64 @@ import TauCeti.NumberTheory.MulChar.Orthogonality
 import TauCeti.NumberTheory.MulChar.PolynomialPower
 import TauCeti.NumberTheory.MulChar.Real
 import TauCeti.RingTheory.Polynomial.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil's bound for multiplicative character sums
 
-Let `F` be a finite field with `q` elements, `χ` a complex multiplicative character of `F` and
-`f ∈ F[X]` a polynomial that is not a constant times an `orderOf χ`-th power. Let `m` be the
-number of distinct roots of `f` in an algebraic closure of `F`, which is the degree of the radical
-of `f`. Weil's bound is
+Let $`F` be a finite field with $`q` elements, $`\chi` a complex multiplicative character of $`F`
+and $`f \in F[X]` a polynomial that is not a constant times an $`\operatorname{orderOf}(\chi)`-th
+power. Let $`m` be the number of distinct roots of $`f` in an algebraic closure of $`F`, which is
+the degree of the radical of $`f`. Weil's bound is
 
-`‖∑_{x ∈ F} χ(f(x))‖ ≤ (m - 1) √q`.
+$`\|\sum_{x \in F} \chi(f(x))\| \le (m - 1) \sqrt{q}`.
 
-It comes with the bound on the reciprocal roots of the `L`-polynomial: the `L`-series of the
-resultant character `g ↦ χ(Res(g, f))` is `∏_{i < k} (1 - ω_i T)` with `k < m`, and every
-`ω_i` has absolute value at most `√q`. Over a finite extension `E` of `F` the lifted sum
-`∑_{x ∈ E} χ(N_{E/F}(f(x)))` is `-∑_i ω_i ^ [E : F]`, so it is at most `(m - 1) √#E` in norm.
-These sums are what character-sum arguments over finite fields reduce to, for instance the count
-of points `x` at which the quadratic character of `x - a` takes prescribed values for every `a`
-in a given finite set.
+It comes with the bound on the reciprocal roots of the $`L`-polynomial: the $`L`-series of the
+resultant character $`g \mapsto \chi(\operatorname{Res}(g, f))` is $`\prod_{i < k} (1 - \omega_i T)`
+with $`k < m`, and every $`\omega_i` has absolute value at most $`\sqrt{q}`. Over a finite extension
+$`E` of $`F` the lifted sum $`\sum_{x \in E} \chi(N_{E/F}(f(x)))` is $`-\sum_i \omega_i^{[E : F]}`,
+so it is at most $`(m - 1) \sqrt{\#E}` in norm. These sums are what character-sum arguments over
+finite fields reduce to, for instance the count of points $`x` at which the quadratic character of
+$`x - a` takes prescribed values for every $`a` in a given finite set.
 
 ## Main results
 
-* `TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar`: for `d ∣ q - 1`, the number of
-  points of `y ^ d = f(x)` over a finite extension `E` is `#E` plus the lifted sums of the
-  nontrivial characters `ψ` with `ψ ^ d = 1`, with values in a separably closed field of
+* {forward}`TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar`: for $`d \mid q - 1`, the number
+  of points of $`y^d = f(x)` over a finite extension $`E` is $`\#E` plus the lifted sums of the
+  nontrivial characters $`\psi` with $`\psi^d = 1`, with values in a separably closed field of
   characteristic zero.
-* `MulChar.exists_lSeries_normWeight_eq_prod_norm_le`: the `L`-series of the resultant character
-  is `∏_{i < k} (1 - ω_i T)` with `k < deg(rad f)` and `‖ω_i‖ ≤ √q`.
-* `MulChar.norm_sum_apply_norm_aeval_le`: the lifted sum over a finite extension `E` is at most
-  `(deg(rad f) - 1) √#E` in norm.
-* `MulChar.norm_sum_apply_eval_le`: Weil's bound `‖∑_x χ(f(x))‖ ≤ (m - 1) √q`.
-* `MulChar.norm_sum_prod_apply_sub_le`: for nontrivial `χ` and nonempty `T`, the norm of
-  `∑_x ∏_{a ∈ T} χ(x - a)` is at most `(#T - 1) √q`.
+* {forward}`MulChar.exists_lSeries_normWeight_eq_prod_norm_le`: the $`L`-series of the resultant
+  character is $`\prod_{i < k} (1 - \omega_i T)` with $`k < \deg(\operatorname{rad} f)` and
+  $`\|\omega_i\| \le \sqrt{q}`.
+* {forward}`MulChar.norm_sum_apply_norm_aeval_le`: the lifted sum over a finite extension $`E` is at
+  most $`(\deg(\operatorname{rad} f) - 1) \sqrt{\#E}` in norm.
+* {forward}`MulChar.norm_sum_apply_eval_le`: Weil's bound
+  $`\|\sum_x \chi(f(x))\| \le (m - 1) \sqrt{q}`.
+* {forward}`MulChar.norm_sum_prod_apply_sub_le`: for nontrivial $`\chi` and nonempty $`T`, the norm
+  of $`\sum_x \prod_{a \in T} \chi(x - a)` is at most $`(\#T - 1) \sqrt{q}`.
 
 ## Implementation notes
 
-The proof is the elementary one, through Stepanov's method. Suppose first that `f` is not a
-constant times an `e`-th power for any `e > 1` dividing an exponent `d ∣ q - 1`. Over the
-extension `E` of degree `n` the point count of `y ^ d = f(x)` is `q ^ n` minus the `n`-th power
-sum of the reciprocal roots of the `L`-polynomials of all nontrivial `ψ` with `ψ ^ d = 1`
-(`TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar` and the root-power identity
-`TauCeti.Polynomial.extensionSum_eq_neg_sum_pow`). Stepanov's bound
-`Polynomial.abs_card_filter_pow_eq_eval_map_sub_le` makes these power sums `O(√q ^ n)`, and the
-power-sum lemma `TauCeti.norm_le_of_norm_sum_pow_le` bounds every reciprocal root by `√q`. A
-general `f` is `c · g ^ r` with `g` of that kind for `χ ^ r`
-(`MulChar.exists_apply_eval_eq_mul_pow_apply_eval`); the lifted sums of `(χ, f)` and `(χ ^ r, g)`
-differ by the factor `χ(c) ^ n` of norm one, and the power-sum lemma transfers the bound.
+The proof is the elementary one, through Stepanov's method. Suppose first that $`f` is not a
+constant times an $`e`-th power for any $`e > 1` dividing an exponent $`d \mid q - 1`. Over the
+extension $`E` of degree $`n` the point count of $`y^d = f(x)` is $`q^n` minus the $`n`-th power sum
+of the reciprocal roots of the $`L`-polynomials of all nontrivial $`\psi` with $`\psi^d = 1`
+({forward}`TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar` and the root-power identity
+{name}`TauCeti.Polynomial.extensionSum_eq_neg_sum_pow`). Stepanov's bound
+{name}`Polynomial.abs_card_filter_pow_eq_eval_map_sub_le` makes these power sums $`O(\sqrt{q}^n)`,
+and the power-sum lemma {name}`TauCeti.norm_le_of_norm_sum_pow_le` bounds every reciprocal root by
+$`\sqrt{q}`. A general $`f` is $`c \cdot g^r` with $`g` of that kind for $`\chi^r`
+({name}`MulChar.exists_apply_eval_eq_mul_pow_apply_eval`); the lifted sums of $`(\chi, f)` and
+$`(\chi^r, g)` differ by the factor $`\chi(c)^n` of norm one, and the power-sum lemma transfers the
+bound.
 
 ## References
 
-* A. Weil, *On some exponential sums*, Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204–207.
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Chapter 5, §5.4.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* A. Weil, _On some exponential sums_, Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204–207.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Chapter 5, §5.4.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter II.
 -/
 
@@ -87,16 +93,17 @@ namespace MulChar
 
 variable {F : Type*} [Field F] [Finite F]
 
-/-- If every `ω_i` has norm at most `B`, the `n`-th power sum of the `k` numbers `ω_i` has norm
-at most `k B ^ n`. -/
+/-- If every $`\omega_i` has norm at most {lean}`B`, the {lean}`n`-th power sum of the {lean}`k`
+numbers $`\omega_i` has norm at most $`k B^n`. -/
 private theorem norm_sum_pow_le {k n : ℕ} {ω : Fin k → ℂ} {B : ℝ} (hω : ∀ i, ‖ω i‖ ≤ B) :
     ‖∑ i, ω i ^ n‖ ≤ k * B ^ n :=
   (norm_sum_le_of_le univ (n := fun _ ↦ B ^ n) fun i _ ↦ by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hω i) n).trans_eq (by simp)
 
-/-- If the `[E : F]`-th power sum of the `ω_i` is at most `C √q ^ [E : F]` in norm for every
-finite extension `E : Type` of `F`, then every `ω_i` has norm at most `√q`. The extensions of degree
-`n ≥ 1` supply the power sums required by `TauCeti.norm_le_of_norm_sum_pow_le`. -/
+/-- If the $`[E : F]`-th power sum of the $`\omega_i` is at most $`C \sqrt{q}^{[E : F]}` in norm for
+every finite extension $`E` in {lean}`Type` of {lean}`F`, then every $`\omega_i` has norm at most
+$`\sqrt{q}`. The extensions of degree $`n \ge 1` supply the power sums required by
+{name}`TauCeti.norm_le_of_norm_sum_pow_le`. -/
 private theorem norm_le_sqrt_of_forall_extension {ι : Type*} [Fintype ι] {ω : ι → ℂ} {C : ℝ}
     (h : ∀ (E : Type) [Field E] [Fintype E] [Algebra F E],
       ‖∑ i, ω i ^ Module.finrank F E‖ ≤ C * √(Nat.card F) ^ Module.finrank F E) (i : ι) :
@@ -109,8 +116,9 @@ private theorem norm_le_sqrt_of_forall_extension {ι : Type*} [Fintype ι] {ω :
   simpa only [FiniteField.finrank_extension] using h (FiniteField.Extension F (ringChar F) n)
 
 open Classical in
-/-- If `f` is not a constant times an `orderOf χ`-th power, the `L`-series of the resultant
-character is a product `∏_{i < k} (1 - ω_i T)` of `k < deg(rad f)` linear factors. -/
+/-- If {lean}`f` is not a constant times an {lean}`orderOf χ`-th power, the $`L`-series of the
+resultant character is a product $`\prod_{i < k} (1 - \omega_i T)` of
+$`k < \deg(\operatorname{rad} f)` linear factors. -/
 private theorem exists_lSeries_normWeight_eq_prod (χ : MulChar F ℂ) {f : F[X]}
     (hn : ¬ ∃ a : F, ∃ q : F[X], f = C a * q ^ orderOf χ) :
     ∃ (k : ℕ) (ω : Fin k → ℂ), k < (radical f).natDegree ∧
@@ -134,11 +142,11 @@ private theorem exists_lSeries_normWeight_eq_prod (χ : MulChar F ℂ) {f : F[X]
 
 omit [Finite F] in
 open Classical in
-/-- **Counting the points of `y ^ d = f(x)` with characters.** Let `d ≠ 0` divide `q - 1`, and
-let `K` be a separably closed field of characteristic zero, such as `ℂ`. Over every finite
-extension `E` of `F`, the number of points of `y ^ d = f(x)` in `E²` is `#E` plus the sum, over
-the nontrivial characters `ψ : MulChar F K` with `ψ ^ d = 1`, of the lifted sums
-`∑_{x ∈ E} ψ(N_{E/F}(f(x)))`. -/
+/-- *Counting the points of $`y^d = f(x)` with characters.* Let $`d \ne 0` divide $`q - 1`, and let
+{lean}`K` be a separably closed field of characteristic zero, such as $`\mathbb{C}`. Over every
+finite extension {lean}`E` of {lean}`F`, the number of points of $`y^d = f(x)` in $`E^2` is
+{forward_lean}`#E` plus the sum, over the nontrivial characters $`\psi` in {lean}`MulChar F K` with
+$`\psi^d = 1`, of the lifted sums $`\sum_{x \in E} \psi(N_{E/F}(f(x)))`. -/
 theorem _root_.TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar {K : Type*} [Field K]
     [IsSepClosed K] [CharZero K] [Fintype (MulChar F K)] {d : ℕ} (hd : d ≠ 0)
     (hdq : d ∣ Nat.card F - 1) (f : F[X]) (E : Type*) [Field E] [Fintype E] [DecidableEq E]
@@ -173,9 +181,9 @@ theorem _root_.TauCeti.card_filter_pow_eq_eval_map_eq_add_sum_mulChar {K : Type*
   simp only [ne_eq, liftNorm_eq_one_iff, liftNorm_apply]
 
 open Classical in
-/-- The bound `‖ω_i‖ ≤ √q` on the reciprocal roots of the `L`-polynomial, for every nontrivial
-`χ` with `χ ^ d = 1`, when `d ∣ q - 1` and `f` is not a constant times an `e`-th power for any
-`e > 1` dividing `d`. -/
+/-- The bound $`\|\omega_i\| \le \sqrt{q}` on the reciprocal roots of the $`L`-polynomial, for every
+nontrivial {lean}`χ` with $`\chi^d = 1`, when $`d \mid q - 1` and {lean}`f` is not a constant times
+an $`e`-th power for any $`e > 1` dividing {lean}`d`. -/
 private theorem exists_lSeries_normWeight_eq_prod_norm_le_of_forall_dvd {d : ℕ} (hd : d ≠ 0)
     (hdq : d ∣ Nat.card F - 1) {f : F[X]}
     (hf : ∀ e : ℕ, e ∣ d → 1 < e → ¬ ∃ b : F, ∃ h : F[X], f = C b * h ^ e)
@@ -221,9 +229,10 @@ private theorem exists_lSeries_normWeight_eq_prod_norm_le_of_forall_dvd {d : ℕ
   exact ⟨k ⟨χ, hχS⟩, ω ⟨χ, hχS⟩, hk _, hL ⟨χ, hχS⟩, fun i ↦ hω ⟨⟨χ, hχS⟩, i⟩⟩
 
 open Classical in
-/-- **Weil's bound for the reciprocal roots.** If `f` is not a constant times an `orderOf χ`-th
-power, the `L`-series of the resultant character is `∏_{i < k} (1 - ω_i T)` with
-`k < deg(rad f)`, and every reciprocal root satisfies `‖ω_i‖ ≤ √q`. -/
+/-- *Weil's bound for the reciprocal roots.* If {lean}`f` is not a constant times an
+{lean}`orderOf χ`-th power, the $`L`-series of the resultant character is
+$`\prod_{i < k} (1 - \omega_i T)` with $`k < \deg(\operatorname{rad} f)`, and every reciprocal root
+satisfies $`\|\omega_i\| \le \sqrt{q}`. -/
 theorem exists_lSeries_normWeight_eq_prod_norm_le (χ : MulChar F ℂ) {f : F[X]}
     (hn : ¬ ∃ a : F, ∃ q : F[X], f = C a * q ^ orderOf χ) :
     ∃ (k : ℕ) (ω : Fin k → ℂ), k < (radical f).natDegree ∧
@@ -261,9 +270,10 @@ theorem exists_lSeries_normWeight_eq_prod_norm_le (χ : MulChar F ℂ) {f : F[X]
   simpa [heq, hχa] using norm_sum_pow_le (n := Module.finrank F E) hω'
 
 open Classical in
-/-- **Weil's bound over finite extensions.** If `f` is not a constant times an `orderOf χ`-th
-power, then for every finite extension `E` of `F` the lifted sum satisfies
-`‖∑_{x ∈ E} χ(N_{E/F}(f(x)))‖ ≤ (deg(rad f) - 1) √#E`. -/
+/-- *Weil's bound over finite extensions.* If {lean}`f` is not a constant times an
+{lean}`orderOf χ`-th power, then for every finite extension {lean}`E` of {lean}`F` the lifted sum
+satisfies $`\|\sum_{x \in E} \chi(N_{E/F}(f(x)))\| \le (\deg(\operatorname{rad} f) - 1) \sqrt{\#E}`.
+-/
 theorem norm_sum_apply_norm_aeval_le (χ : MulChar F ℂ) {f : F[X]}
     (hn : ¬ ∃ a : F, ∃ q : F[X], f = C a * q ^ orderOf χ) (E : Type*) [Field E] [Fintype E]
     [Algebra F E] :
@@ -280,11 +290,11 @@ theorem norm_sum_apply_norm_aeval_le (χ : MulChar F ℂ) {f : F[X]}
 
 omit [Finite F] in
 open Classical in
-/-- **Weil's bound for multiplicative character sums.** Let `χ` be a complex multiplicative
-character of a finite field `F` with `q` elements, and let `f ∈ F[X]` not be a constant times an
-`orderOf χ`-th power. If `f` has `m` distinct roots in an algebraic closure of `F`, then
-`‖∑_{x ∈ F} χ(f(x))‖ ≤ (m - 1) √q`. The hypothesis forces `χ ≠ 1` (every polynomial is a
-constant times a first power) and `f ≠ 0`. -/
+/-- *Weil's bound for multiplicative character sums.* Let {lean}`χ` be a complex multiplicative
+character of a finite field {lean}`F` with $`q` elements, and let $`f \in F[X]` not be a constant
+times an {lean}`orderOf χ`-th power. If {lean}`f` has $`m` distinct roots in an algebraic closure of
+{lean}`F`, then $`\|\sum_{x \in F} \chi(f(x))\| \le (m - 1) \sqrt{q}`. The hypothesis forces
+$`\chi \ne 1` (every polynomial is a constant times a first power) and $`f \ne 0`. -/
 theorem norm_sum_apply_eval_le [Fintype F] (χ : MulChar F ℂ) {f : F[X]}
     (hn : ¬ ∃ c : F, ∃ h : F[X], f = C c * h ^ orderOf χ) :
     ‖∑ x : F, χ (f.eval x)‖ ≤
@@ -295,9 +305,9 @@ theorem norm_sum_apply_eval_le [Fintype F] (χ : MulChar F ℂ) {f : F[X]}
   rw [card_roots_toFinset_map_eq_natDegree_radical f F (AlgebraicClosure F) (IsAlgClosed.splits _)]
   simpa [Algebra.norm_self] using h
 
-/-- **Weil's bound for products of shifted characters.** Over a finite field of size `q`,
-a nontrivial multiplicative character `χ` and a nonempty set `T` of distinct shifts give
-`‖∑_x ∏_{a ∈ T} χ(x - a)‖ ≤ (#T - 1) √q`. -/
+/-- *Weil's bound for products of shifted characters.* Over a finite field of size $`q`,
+a nontrivial multiplicative character {lean}`χ` and a nonempty set {lean}`T` of distinct shifts give
+$`\|\sum_x \prod_{a \in T} \chi(x - a)\| \le (\#T - 1) \sqrt{q}`. -/
 theorem norm_sum_prod_apply_sub_le [Fintype F] (χ : MulChar F ℂ) (hχ : χ ≠ 1)
     {T : Finset F} (hT : T.Nonempty) :
     ‖∑ x : F, ∏ a ∈ T, χ (x - a)‖ ≤ ((#T : ℝ) - 1) * √(Nat.card F) := by

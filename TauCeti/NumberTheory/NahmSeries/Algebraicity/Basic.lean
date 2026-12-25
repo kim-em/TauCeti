@@ -9,39 +9,46 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.PositiveRootLift.Algebraicit
 public import TauCeti.NumberTheory.Nahm.Clearing
 public import TauCeti.NumberTheory.NahmSeries.Equations
 import TauCeti.LinearAlgebra.Matrix.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraicity of a given solution of the Nahm equations of a rational matrix
 
-Let `A` be a rational matrix and `x` a solution of the unsigned Nahm equations
-`1 - x i = ∏ j, x j ^ A i j` in the open unit cube. The equations involve rational powers. Choose
-`d ≠ 0` such that `M = d A` is integral; then the positive root lift `y = positiveRootLift d x`
-solves the coherent equations `1 - y i ^ d = ∏ j, y j ^ M i j`, with integer powers
-(`TauCeti.NahmEq.one_sub_positiveRootLift_pow_eq`). At `y` the cleared matrix of these equations
-is `d (diag (1 - x) A + diag x) = d diag (1 - x) H` (`TauCeti.nahmClearedMatrix_eq_smul`), where
-`H = A + diag (x / (1 - x))` is `TauCeti.nahmHessian A x`. So when `H` is nonsingular, the
-Jacobian criterion `TauCeti.isIntegral_of_isUnit_det_nahmClearedMatrix` shows that every `y i`,
-and hence every `x i = y i ^ d`, is algebraic over `ℚ` (`TauCeti.NahmEq.isIntegral`); then so are
-the coordinates of every positive root lift of `x` (`TauCeti.NahmEq.isIntegral_positiveRootLift`).
-These statements are about a given solution and do not use the existence theory of the positive
-solution; its algebraicity is in `TauCeti.NumberTheory.NahmSeries.Algebraicity.PositiveSolution`.
+Let $`A` be a rational matrix and $`x` a solution of the unsigned Nahm equations
+$`1 - x_i = \prod_j x_j^{A_{ij}}` in the open unit cube. The equations involve rational powers.
+Choose $`d \ne 0` such that $`M = d A` is integral; then the positive root lift
+{forward_lean (ns := TauCeti.NahmEq)}`y = positiveRootLift d x` solves the coherent equations
+$`1 - y_i^d = \prod_j y_j^{M_{ij}}`, with integer powers
+({name}`TauCeti.NahmEq.one_sub_positiveRootLift_pow_eq`). At $`y` the cleared matrix of these
+equations is
+$`d (\operatorname{diag}(1 - x) A + \operatorname{diag}(x)) = d \operatorname{diag}(1 - x) H`
+({name}`TauCeti.nahmClearedMatrix_eq_smul`), where $`H = A + \operatorname{diag}(x / (1 - x))` is
+{name}`TauCeti.nahmHessian` applied to $`A` and $`x`. So when $`H` is nonsingular, the Jacobian
+criterion {name}`TauCeti.isIntegral_of_isUnit_det_nahmClearedMatrix` shows that every $`y_i`, and
+hence every $`x i = y i^d`, is algebraic over $`\mathbb{Q}` ({forward}`TauCeti.NahmEq.isIntegral`);
+then so are the coordinates of every positive root lift of $`x`
+({forward}`TauCeti.NahmEq.isIntegral_positiveRootLift`). These statements are about a given solution
+and do not use the existence theory of the positive solution; its algebraicity is in
+{module -checked}`TauCeti.NumberTheory.NahmSeries.Algebraicity.PositiveSolution`.
 
-Some nondegeneracy is needed: for the indefinite matrix `((0, 1), (1, 0))` every point `(t, 1 - t)`
-with `0 < t < 1`, transcendental `t` included, solves the unsigned Nahm equations, and `H` is
-singular there.
+Some nondegeneracy is needed: for the indefinite matrix $`((0, 1), (1, 0))` every point
+$`(t, 1 - t)` with $`0 < t < 1`, transcendental $`t` included, solves the unsigned Nahm equations,
+and $`H` is singular there.
 
 ## Main results
 
-* `TauCeti.NahmEq.isIntegral`: a solution of the unsigned Nahm equations of a rational matrix at
-  which `H` is nonsingular has algebraic coordinates.
-* `TauCeti.NahmEq.isIntegral_positiveRootLift`: under the same hypotheses, so does its positive
-  root lift `positiveRootLift d x`, for every `d`.
+* {forward}`TauCeti.NahmEq.isIntegral`: a solution of the unsigned Nahm equations of a rational
+  matrix at which $`H` is nonsingular has algebraic coordinates.
+* {forward}`TauCeti.NahmEq.isIntegral_positiveRootLift`: under the same hypotheses, so does its
+  positive root lift {forward_lean (ns := TauCeti.NahmEq)}`positiveRootLift d x`, for every $`d`.
 
 ## References
 
 * F. Calegari, S. Garoufalidis, D. Zagier, *Bloch groups, algebraic K-theory, units, and Nahm's
   Conjecture*, Ann. Sci. Éc. Norm. Supér. 56 (2023), §7.1.
-* D. Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry
+* D. Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and Geometry
   II*, Springer (2007), Chapter II, §3A.
 -/
 
@@ -53,9 +60,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {x : ι → ℝ}
 
-/-- The cleared-denominator step: if `x` solves the unsigned Nahm equations of a real matrix `A`
-at a point where `H` is nonsingular and `M = d A` is integral for some `d ≠ 0`, then the coordinates
-of `x` are algebraic over `ℚ`. -/
+/-- The cleared-denominator step: if {lean}`x` solves the unsigned Nahm equations of a real matrix
+{lean}`A` at a point where $`H` is nonsingular and $`M = d A` is integral for some $`d \ne 0`, then
+the coordinates of {lean}`x` are algebraic over $`\mathbb{Q}`. -/
 private theorem NahmEq.isIntegral_of_map_intCast_eq_smul [DecidableEq ι] {A : Matrix ι ι ℝ}
     (h : NahmEq A x) {d : ℕ} (hd : d ≠ 0) {M : Matrix ι ι ℤ}
     (hM : M.map ((↑) : ℤ → ℝ) = (d : ℝ) • A) (hH : (nahmHessian A x).det ≠ 0) (i : ι) :
@@ -79,19 +86,19 @@ private theorem NahmEq.isIntegral_of_map_intCast_eq_smul [DecidableEq ι] {A : M
 
 variable {A : Matrix ι ι ℚ}
 
-/-- **Nondegenerate solutions of the Nahm equations of a rational matrix are algebraic.** If `x`
-solves the unsigned Nahm equations of a rational matrix `A` at a point where
-`H = A + diag (x / (1 - x))` is nonsingular, then every coordinate of `x` is algebraic over
-`ℚ`. -/
+/-- *Nondegenerate solutions of the Nahm equations of a rational matrix are algebraic.* If {lean}`x`
+solves the unsigned Nahm equations of a rational matrix {lean}`A` at a point where
+$`H = A + \operatorname{diag}(x / (1 - x))` is nonsingular, then every coordinate of {lean}`x` is
+algebraic over $`\mathbb{Q}`. -/
 theorem NahmEq.isIntegral [DecidableEq ι] (h : NahmEq (A.map ((↑) : ℚ → ℝ)) x)
     (hH : (nahmHessian (A.map ((↑) : ℚ → ℝ)) x).det ≠ 0) (i : ι) : IsIntegral ℚ (x i) :=
   -- Clear the denominators of `A`: `A.num = A.den • A` is integral.
   h.isIntegral_of_map_intCast_eq_smul A.den_ne_zero (Matrix.map_num_eq_den_smul_map A) hH i
 
-/-- **The positive root lifts of a nondegenerate solution are algebraic.** If `x` solves the
-unsigned Nahm equations of a rational matrix `A` at a point where `H = A + diag (x / (1 - x))` is
-nonsingular, then for every `d` the coordinates of `positiveRootLift d x` are algebraic over
-`ℚ`. -/
+/-- *The positive root lifts of a nondegenerate solution are algebraic.* If {lean}`x` solves the
+unsigned Nahm equations of a rational matrix {lean}`A` at a point where
+$`H = A + \operatorname{diag}(x / (1 - x))` is nonsingular, then for every {lean}`d` the coordinates
+of {lean}`positiveRootLift d x` are algebraic over $`\mathbb{Q}`. -/
 theorem NahmEq.isIntegral_positiveRootLift [DecidableEq ι] (h : NahmEq (A.map ((↑) : ℚ → ℝ)) x)
     (hH : (nahmHessian (A.map ((↑) : ℚ → ℝ)) x).det ≠ 0) (d : ℕ) (i : ι) :
     IsIntegral ℚ (positiveRootLift d x i) :=

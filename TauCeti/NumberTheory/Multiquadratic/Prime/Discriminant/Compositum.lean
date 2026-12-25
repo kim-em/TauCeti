@@ -12,15 +12,18 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Independence
 import Mathlib.Algebra.BigOperators.Option
 import TauCeti.Algebra.BigOperators.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of prime-discriminant composita
 
-Let `D i` be distinct prime discriminants, at most one of which is even, and let `root i` be
-chosen square roots of their radicands in a number field. This file computes the absolute value of
-the discriminant of their compositum:
+Let $`D(i)` be distinct prime discriminants, at most one of which is even, and let
+$`\operatorname{root}(i)` be chosen square roots of their radicands in a number field. This file
+computes the absolute value of the discriminant of their compositum:
 
-`|disc ℚ(root i : i)| = ∏ i, |D i| ^ 2 ^ (n - 1)`.
+$`|\operatorname{disc}\, \mathbb{Q}(\operatorname{root}(i) : i)| = \prod_i |D(i)|^{2^{n - 1}}`.
 
 The proof adjoins one root at a time. Distinct prime discriminants in the family are coprime, so
 Mathlib's discriminant formula for the compositum of linearly disjoint number fields applies at
@@ -29,14 +32,14 @@ prime belonging to one prime-discriminant factor cannot ramify in the compositum
 factors.
 
 The discriminant formula for a compositum is
-`NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow` from Mathlib. The
+{name}`NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow` from Mathlib. The
 prime-discriminant description of genus fields is classical; see D. A. Cox, *Primes of the Form
-x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+x² + ny²*, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main result
 
-* `TauCeti.Multiquadratic.natAbs_discr_adjoin_range_primeDiscriminantRadicands`: the absolute
-  discriminant of a compositum of distinct prime-discriminant quadratic fields.
+* {forward}`TauCeti.Multiquadratic.natAbs_discr_adjoin_range_primeDiscriminantRadicands`: the
+  absolute discriminant of a compositum of distinct prime-discriminant quadratic fields.
 -/
 
 public section
@@ -48,8 +51,8 @@ namespace TauCeti.Multiquadratic
 
 universe u v
 
-/-- The compositum of the roots indexed by `some i` has discriminant coprime to that of the
-quadratic field of the root indexed by `none`. -/
+/-- The compositum of the roots indexed by {forward_lean}`some i` has discriminant coprime to that
+of the quadratic field of the root indexed by {name}`none`. -/
 private lemma isCoprime_discr_adjoin_range_comp_some {α : Type u} [Fintype α] {M : Type v}
     [Field M] [NumberField M] (D : Option α → ℤ) (hD : ∀ i, IsPrimeDiscriminant (D i))
     (hinj : Function.Injective D)
@@ -75,8 +78,8 @@ private lemma isCoprime_discr_adjoin_range_comp_some {α : Type u} [Fintype α] 
   exact Nat.Coprime.prod_left fun i _ ↦
     (Int.isCoprime_iff_nat_coprime.mp (hcoprime_factor i)).pow_left _
 
-/-- The inductive step of `natAbs_discr_adjoin_range_primeDiscriminantRadicands`: adjoining one
-more root to a family whose compositum has the predicted discriminant. -/
+/-- The inductive step of {forward}`natAbs_discr_adjoin_range_primeDiscriminantRadicands`: adjoining
+one more root to a family whose compositum has the predicted discriminant. -/
 private lemma natAbs_discr_adjoin_range_option {α : Type u} [Fintype α] {L : Type v} [Field L]
     [NumberField L] (D : Option α → ℤ) (hD : ∀ i, IsPrimeDiscriminant (D i))
     (hinj : Function.Injective D)
@@ -138,13 +141,13 @@ private lemma natAbs_discr_adjoin_range_option {α : Type u} [Fintype α] {L : T
   simpa only [M, Fintype.card_option, Fintype.prod_option, Function.comp_apply,
     Nat.add_sub_cancel, mul_comm] using hformula
 
-/-- **Discriminant of a prime-discriminant compositum.** Let `D : ι → ℤ` be an injective
-family of prime discriminants containing at most one even member, and let `root i` square to the
-radicand attached to `D i`. If `n = |\u03b9|`, then the compositum of these roots has absolute
-discriminant `∏ i, |D i| ^ 2 ^ (n - 1)`.
+/-- *Discriminant of a prime-discriminant compositum.* Let $`D : \iota \to \mathbb{Z}` be an
+injective family of prime discriminants containing at most one even member, and let
+$`\operatorname{root}(i)` square to the radicand attached to $`D(i)`. If $`n = |\iota|`, then the
+compositum of these roots has absolute discriminant $`\prod_i |D(i)|^{2^{n - 1}}`.
 
 For the empty family both sides are one. For a singleton this recovers that the quadratic field
-attached to a prime discriminant `D` has discriminant `D`. -/
+attached to a prime discriminant {lean}`D` has discriminant {lean}`D`. -/
 theorem natAbs_discr_adjoin_range_primeDiscriminantRadicands
     {ι : Type u} [Fintype ι] {L : Type v} [Field L] [NumberField L]
     (D : ι → ℤ) (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D)

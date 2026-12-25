@@ -10,47 +10,55 @@ import TauCeti.Algebra.Group.Conj
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Images of Frobenius elements under continuous maps out of `G_F`
+# Images of Frobenius elements under continuous maps out of $`G_F`
 
-Let `F` be a number field, `G_F` its absolute Galois group and `Pl` a set of finite places of `F`
-of Dirichlet density one. The arithmetic Frobenius lifts above the places of `Pl` are dense in
-`G_F` (`TauCeti.GaloisRep.dense_frobeniusSet`). This file reads that density through a continuous
-map `φ` out of `G_F`.
+Let $`F` be a number field, $`G_F` its absolute Galois group and $`\mathrm{Pl}` a set of finite
+places of $`F` of Dirichlet density one. The arithmetic Frobenius lifts above the places of
+$`\mathrm{Pl}` are dense in $`G_F` ({name}`TauCeti.GaloisRep.dense_frobeniusSet`). This file reads
+that density through a continuous map $`\varphi` out of $`G_F`.
 
-For any continuous `φ : G_F → X`, the images of the Frobenius lifts are dense in the image of
-`φ`, which is all of their closure when `X` is Hausdorff (`G_F` is compact); a closed condition
-holding at the images of the Frobenius lifts holds on the image of `φ`, and two continuous maps
-on `X` to a Hausdorff space agreeing at the images of the Frobenius lifts agree on the image of
-`φ`. For `X` discrete every condition is closed, so a property of `φ(Frob_w)` for all `w` above
-all places outside a finite set holds on all of `φ(G_F)`.
+For any continuous $`\varphi : G_F \to X`, the images of the Frobenius lifts are dense in the image
+of $`\varphi`, which is all of their closure when $`X` is Hausdorff ($`G_F` is compact); a closed
+condition holding at the images of the Frobenius lifts holds on the image of $`\varphi`, and two
+continuous maps on $`X` to a Hausdorff space agreeing at the images of the Frobenius lifts agree on
+the image of $`\varphi`. For $`X` discrete every condition is closed, so a property of
+$`\varphi(\operatorname{Frob}_w)` for all $`w` above all places outside a finite set holds on all of
+$`\varphi(G_F)`.
 
-For a continuous homomorphism `φ : G_F → H` to a discrete group, the kernel is open, so `φ`
-factors through `Gal(E/F)` for the finite Galois extension `E` fixed by the kernel, and Chebotarev
-for `E/F` gives the quantitative form: for every `g ∈ G_F`, the places `v ∈ Pl` with a maximal
-ideal `Q` of `O` above them at which every arithmetic Frobenius lift `σ` has `φ σ = φ g` have
-Dirichlet density `#C / #φ(G_F)`, where `C` is the conjugacy class of `φ g` in `φ(G_F)`. In
+For a continuous homomorphism $`\varphi : G_F \to H` to a discrete group, the kernel is open, so
+$`\varphi` factors through $`\operatorname{Gal}(E/F)` for the finite Galois extension $`E` fixed by
+the kernel, and Chebotarev for $`E/F` gives the quantitative form: for every $`g \in G_F`, the
+places $`v \in \mathrm{Pl}` with a maximal ideal $`Q` of $`O` above them at which every arithmetic
+Frobenius lift $`\sigma` has $`\varphi \sigma = \varphi g` have Dirichlet density
+$`\#C / \#\varphi(G_F)`, where $`C` is the conjugacy class of $`\varphi g` in $`\varphi(G_F)`. In
 particular there are infinitely many of them.
 
 ## Main results
 
-* `TauCeti.GaloisRep.closure_image_frobeniusSet`: `closure (φ '' frobeniusSet Pl) = range φ` for
-  continuous `φ` to a Hausdorff space.
-* `TauCeti.GaloisRep.range_subset_of_forall_mem_frobeniusSet`: a closed condition at the images
-  of the Frobenius lifts holds on the image of `φ`.
-* `TauCeti.GaloisRep.eqOn_range_of_forall_mem_frobeniusSet`: continuous maps agreeing at the
-  images of the Frobenius lifts agree on the image of `φ`.
-* `TauCeti.GaloisRep.forall_apply_of_forall_mem_frobeniusSet_compl`: for discrete `X`, a property
-  of the images of all Frobenius lifts outside a finite set of places holds on `φ(G_F)`.
-* `TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_apply_eq`: the Chebotarev density of the
-  places whose Frobenius lifts map to `φ g`, for `φ` to a discrete group.
-* `TauCeti.GaloisRep.infinite_setOf_forall_apply_eq`: there are infinitely many such places.
+* {forward}`TauCeti.GaloisRep.closure_image_frobeniusSet`:
+  $`\overline{\varphi(\operatorname{frobeniusSet}(\mathrm{Pl}))} = \operatorname{range}(\varphi)`
+  for continuous $`\varphi` to a Hausdorff space.
+* {forward}`TauCeti.GaloisRep.range_subset_of_forall_mem_frobeniusSet`: a closed condition at the
+  images of the Frobenius lifts holds on the image of $`\varphi`.
+* {forward}`TauCeti.GaloisRep.eqOn_range_of_forall_mem_frobeniusSet`: continuous maps agreeing at
+  the images of the Frobenius lifts agree on the image of $`\varphi`.
+* {forward}`TauCeti.GaloisRep.forall_apply_of_forall_mem_frobeniusSet_compl`: for discrete $`X`, a
+  property of the images of all Frobenius lifts outside a finite set of places holds on
+  $`\varphi(G_F)`.
+* {forward}`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_apply_eq`: the Chebotarev density of
+  the places whose Frobenius lifts map to $`\varphi g`, for $`\varphi` to a discrete group.
+* {forward}`TauCeti.GaloisRep.infinite_setOf_forall_apply_eq`: there are infinitely many such
+  places.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. ENS 7 (1974), 6.12.
-* J.-P. Serre, *Quelques applications du théorème de densité de Chebotarev*, Publ. Math. IHÉS 54
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. ENS 7 (1974), 6.12.
+* J.-P. Serre, _Quelques applications du théorème de densité de Chebotarev_, Publ. Math. IHÉS 54
   (1981), §2.1, Théorème 1.
 -/
 
@@ -68,9 +76,9 @@ section Topological
 
 variable {X : Type*} [TopologicalSpace X] {φ : Field.absoluteGaloisGroup F → X}
 
-/-- **The images of Frobenius lifts are dense in the compact image.** For a continuous map `φ` out
-of `G_F` to a Hausdorff space and a set `Pl` of places of Dirichlet density one, the closure of
-the images of the Frobenius lifts above `Pl` is the image of `φ`. -/
+/-- *The images of Frobenius lifts are dense in the compact image.* For a continuous map {lean}`φ`
+out of $`G_F` to a Hausdorff space and a set {lean}`Pl` of places of Dirichlet density one, the
+closure of the images of the Frobenius lifts above {lean}`Pl` is the image of {lean}`φ`. -/
 theorem closure_image_frobeniusSet [T2Space X] (hφ : Continuous φ)
     (hPl : NumberField.Set.HasDirichletDensity Pl 1) :
     closure (φ '' frobeniusSet Pl) = Set.range φ :=
@@ -78,16 +86,16 @@ theorem closure_image_frobeniusSet [T2Space X] (hφ : Continuous φ)
     (hφ.range_subset_closure_image_dense (dense_frobeniusSet hPl))
 
 /-- A closed condition holding at the images of the Frobenius lifts above a set of places of
-Dirichlet density one holds on the image of `φ`. -/
+Dirichlet density one holds on the image of {lean}`φ`. -/
 theorem range_subset_of_forall_mem_frobeniusSet {C : Set X} (hC : IsClosed C)
     (hφ : Continuous φ) (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (h : ∀ Φ ∈ frobeniusSet Pl, φ Φ ∈ C) : Set.range φ ⊆ C :=
   (hφ.range_subset_closure_image_dense (dense_frobeniusSet hPl)).trans
     (closure_minimal (Set.image_subset_iff.2 h) hC)
 
-/-- **Agreement at Frobenius images.** Two continuous maps on `X` to a Hausdorff space that agree
-at the images of the Frobenius lifts above a set of places of Dirichlet density one agree on the
-image of `φ`. -/
+/-- *Agreement at Frobenius images.* Two continuous maps on {lean}`X` to a Hausdorff space that
+agree at the images of the Frobenius lifts above a set of places of Dirichlet density one agree on
+the image of {lean}`φ`. -/
 theorem eqOn_range_of_forall_mem_frobeniusSet {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {f g : X → Y} (hf : Continuous f) (hg : Continuous g) (hφ : Continuous φ)
     (hPl : NumberField.Set.HasDirichletDensity Pl 1)
@@ -95,9 +103,9 @@ theorem eqOn_range_of_forall_mem_frobeniusSet {Y : Type*} [TopologicalSpace Y] [
   rintro _ ⟨σ, rfl⟩
   exact congrFun ((hf.comp hφ).ext_on (dense_frobeniusSet hPl) (hg.comp hφ) h) σ
 
-/-- **Properties of Frobenius images outside a finite set.** For a continuous map `φ` out of
-`G_F` to a discrete space, a property of `φ Φ` for all arithmetic Frobenius lifts `Φ` above all
-places outside a finite set `S` holds at `φ σ` for every `σ ∈ G_F`. -/
+/-- *Properties of Frobenius images outside a finite set.* For a continuous map {lean}`φ` out of
+$`G_F` to a discrete space, a property of $`\varphi \Phi` for all arithmetic Frobenius lifts $`\Phi`
+above all places outside a finite set {lean}`S` holds at {lean}`φ σ` for every $`\sigma \in G_F`. -/
 theorem forall_apply_of_forall_mem_frobeniusSet_compl [DiscreteTopology X] (hφ : Continuous φ)
     {S : Set (HeightOneSpectrum (𝓞 F))} (hS : S.Finite) {p : X → Prop}
     (h : ∀ Φ ∈ frobeniusSet Sᶜ, p (φ Φ)) (σ : Field.absoluteGaloisGroup F) : p (φ σ) :=
@@ -111,11 +119,12 @@ section Discrete
 variable {H : Type*} [Group H] [TopologicalSpace H] [DiscreteTopology H]
   {φ : Field.absoluteGaloisGroup F →* H}
 
-/-- **Chebotarev density for the images of Frobenius lifts.** Let `φ : G_F → H` be a continuous
-homomorphism to a discrete group, `Pl` a set of finite places of Dirichlet density one and
-`g ∈ G_F`. The places `v ∈ Pl` with a maximal ideal `Q` of `O` above them at which every
-arithmetic Frobenius lift `σ` has `φ σ = φ g` have Dirichlet density `#C / #φ(G_F)`, where `C` is
-the conjugacy class of `φ g` in `φ(G_F)`. -/
+/-- *Chebotarev density for the images of Frobenius lifts.* Let $`\varphi : G_F \to H` be a
+continuous homomorphism to a discrete group, {lean}`Pl` a set of finite places of Dirichlet density
+one and $`g \in G_F`. The places $`v \in \mathrm{Pl}` with a maximal ideal $`Q` of $`O` above them
+at which every arithmetic Frobenius lift $`\sigma` has $`\varphi \sigma = \varphi g` have Dirichlet
+density $`\#C / \#\varphi(G_F)`, where $`C` is the conjugacy class of {lean}`φ g` in
+$`\varphi(G_F)`. -/
 theorem hasDirichletDensity_setOf_forall_apply_eq (hφ : Continuous φ)
     (hPl : NumberField.Set.HasDirichletDensity Pl 1) (g : Field.absoluteGaloisGroup F) :
     NumberField.Set.HasDirichletDensity
@@ -157,10 +166,11 @@ theorem hasDirichletDensity_setOf_forall_apply_eq (hφ : Continuous φ)
   simp only [Set.mem_symmDiff, Set.mem_ofPred_eq, Finset.mem_coe, hφE] at hv ⊢
   grind
 
-/-- **Every element of the image is a Frobenius image infinitely often.** For a continuous
-homomorphism `φ : G_F → H` to a discrete group, a set `Pl` of finite places of Dirichlet density
-one and `g ∈ G_F`, infinitely many places `v ∈ Pl` have a maximal ideal `Q` of `O` above them at
-which every arithmetic Frobenius lift `σ` has `φ σ = φ g`. -/
+/-- *Every element of the image is a Frobenius image infinitely often.* For a continuous
+homomorphism $`\varphi : G_F \to H` to a discrete group, a set {lean}`Pl` of finite places of
+Dirichlet density one and $`g \in G_F`, infinitely many places $`v \in \mathrm{Pl}` have a maximal
+ideal $`Q` of $`O` above them at which every arithmetic Frobenius lift $`\sigma` has
+$`\varphi \sigma = \varphi g`. -/
 theorem infinite_setOf_forall_apply_eq (hφ : Continuous φ)
     (hPl : NumberField.Set.HasDirichletDensity Pl 1) (g : Field.absoluteGaloisGroup F) :
     {v | v ∈ Pl ∧ ∃ Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)), Q.IsMaximal ∧

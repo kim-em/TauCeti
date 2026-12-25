@@ -8,23 +8,27 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.CyclicModule
 public import TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.Factorization
 public import TauCeti.RingTheory.LaurentSeries.Valuation.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Threshold slope factorization over formal Laurent series
 
-Over `k⸨X⸩` endowed with `LaurentSeries.realAddVal k` and the cyclic rescaling action
-`TauCeti.LaurentSeries.zpowersRescaleAction q`, formal threshold slope factorization holds at every
-singleton Newton face `{d}` in both the right-monic (`P = Q * R`) and left (`P = R * Q`) orders.
-Isomorphic cyclic modules `D ⧸ D P ≅ D ⧸ D Q` over the skew Laurent operator ring give `P` and
-`Q` the same Newton slope multiplicities
-(`SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv_laurentSeries`).
+Over $`k(\!(X)\!)` endowed with {name}`LaurentSeries.realAddVal` at $`k` and the cyclic rescaling
+action {name}`TauCeti.LaurentSeries.zpowersRescaleAction` at $`q`, formal threshold slope
+factorization holds at every singleton Newton face $`\{d\}` in both the right-monic
+($`P = Q \cdot R`) and left ($`P = R \cdot Q`) orders. Isomorphic cyclic modules
+$`D / D P \cong D / D Q` over the skew Laurent operator ring give $`P` and $`Q` the same Newton
+slope multiplicities
+({forward}`SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv_laurentSeries`).
 
 ## References
 
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §§2.2.2–2.3.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci. Toulouse
-  Math. (6) **16** (2007), §§1.3–1.4, Proposition 1.3 and Corollary 1.5.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §§2.2.2–2.3.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci. Toulouse
+  Math. (6) *16* (2007), §§1.3–1.4, Proposition 1.3 and Corollary 1.5.
 -/
 
 public noncomputable section
@@ -34,8 +38,9 @@ open scoped LaurentSeries
 
 namespace SkewMonoidAlgebra
 
-/-- Existence and uniqueness of the right-monic threshold factorization at `{d}` over `k⸨X⸩` with
-respect to `LaurentSeries.realAddVal k` and `TauCeti.LaurentSeries.zpowersRescaleAction q`. -/
+/-- Existence and uniqueness of the right-monic threshold factorization at $`\{d\}` over
+{lean}`k⸨X⸩` with respect to {lean}`LaurentSeries.realAddVal k` and
+{lean}`TauCeti.LaurentSeries.zpowersRescaleAction q`. -/
 theorem existsUnique_mul_of_newtonFace_eq_singleton_laurentSeries {k : Type*} [Field k]
     (q : kˣ) (P : SkewMonoidAlgebra k⸨X⸩ (Multiplicative ℤ)) (γ : ℝ) (d : ℤ)
     (hface : P.newtonFace (realAddVal k) γ = {d}) :
@@ -49,8 +54,9 @@ theorem existsUnique_mul_of_newtonFace_eq_singleton_laurentSeries {k : Type*} [F
   exact existsUnique_mul_of_newtonFace_eq_singleton (isSeqComplete_realAddVal k)
     (realAddVal_zpowersRescaleAction_smul q) P γ d hface
 
-/-- Existence and uniqueness of the left threshold factorization at `{d}` over `k⸨X⸩` with
-respect to `LaurentSeries.realAddVal k` and `TauCeti.LaurentSeries.zpowersRescaleAction q`. -/
+/-- Existence and uniqueness of the left threshold factorization at $`\{d\}` over {lean}`k⸨X⸩` with
+respect to {lean}`LaurentSeries.realAddVal k` and
+{lean}`TauCeti.LaurentSeries.zpowersRescaleAction q`. -/
 theorem existsUnique_left_mul_of_newtonFace_eq_singleton_laurentSeries {k : Type*} [Field k]
     (q : kˣ) (P : SkewMonoidAlgebra k⸨X⸩ (Multiplicative ℤ)) (γ : ℝ) (d : ℤ)
     (hface : P.newtonFace (realAddVal k) γ = {d}) :
@@ -64,9 +70,9 @@ theorem existsUnique_left_mul_of_newtonFace_eq_singleton_laurentSeries {k : Type
   exact existsUnique_left_mul_of_newtonFace_eq_singleton (isSeqComplete_realAddVal k)
     (realAddVal_zpowersRescaleAction_smul q) P γ d hface
 
-/-- Over `k⸨X⸩` with the valuation `LaurentSeries.realAddVal k` and the rescaling action
-`TauCeti.LaurentSeries.zpowersRescaleAction q`, isomorphic cyclic modules `D ⧸ D P ≅ D ⧸ D Q`
-give `P` and `Q` the same Newton slope multiplicities. -/
+/-- Over {lean}`k⸨X⸩` with the valuation {lean}`LaurentSeries.realAddVal k` and the rescaling action
+{lean}`TauCeti.LaurentSeries.zpowersRescaleAction q`, isomorphic cyclic modules
+$`D / D P \cong D / D Q` give {lean}`P` and {lean}`Q` the same Newton slope multiplicities. -/
 theorem newtonSlopeMultiplicity_eq_of_linearEquiv_laurentSeries {k : Type*} [Field k] (q : kˣ)
     {P Q : SkewMonoidAlgebra k⸨X⸩ (Multiplicative ℤ)} :
     letI := TauCeti.LaurentSeries.zpowersRescaleAction q

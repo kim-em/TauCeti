@@ -17,77 +17,91 @@ import TauCeti.LinearAlgebra.Matrix.OrthogonalComplement
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.UnimodularFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's identity for an orthogonal complement over the integral finite adeles
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô` the integral ones, `[·]` the generalised
-index and `Mᴴ` the conjugate transpose for complex conjugation on `𝔸_f`
-(`NumberField.IsCMField.finiteAdeleConj`). A matrix over `𝔸_f` is *integral* if its entries lie
-in `Ô`. Let `F` be a `ν × α` matrix and `n` a `ν × β` matrix with `Fᴴ J n = 0` and
-`#α + #β = #ν`, and let `F` have a left inverse over `𝔸_f` or `[det (Fᴴ J F)] ≠ 0`. Then
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones,
+$`[\cdot]` the generalised index and $`M^H` the conjugate transpose for complex conjugation on
+$`\mathbb{A}_f` ({name}`NumberField.IsCMField.finiteAdeleConj`). A matrix over $`\mathbb{A}_f` is
+_integral_ if its entries lie in {forward_lean}`Ô`. Let $`F` be a $`\nu \times \alpha` matrix and
+$`n` a $`\nu \times \beta` matrix with $`F^H J n = 0` and $`\#\alpha + \#\beta = \#\nu`, and let
+$`F` have a left inverse over $`\mathbb{A}_f` or $`[\det(F^H J F)] \ne 0`. Then
 
-* for `J` hermitian and invertible and `n` with a left inverse over `𝔸_f`, every `u` with
-  `nᴴ J u = 0` is `F v` for some `v` over `𝔸_f`
-  (`NumberField.IsCMField.exists_eq_mulVec_of_mulVec_eq_zero`): the matrix stacking `nᴴ J` over a
-  left inverse of `F` is invertible (`Matrix.eq_mulVec_mulVec_of_mulVec_eq_zero`);
-* for `J` integral with an integral inverse, `n` integral with an integral left inverse and `F`
-  integral, `[det (Fᴴ J F)] = [det (nᴴ J n)] · i²`, where `i` is the index of the integral vectors
-  `Ô^α` in `{y : F y ∈ Ô^ν}`
-  (`NumberField.IsCMField.genIndex_det_eq_genIndex_det_mul_relIndex_sq`);
-* with an added block: for `J` moreover hermitian, a `ν × ρ` matrix `p` over `𝔸_f` and a unit `c`,
-  the Gram matrix `N = (F | p)ᴴ J (F | p)` with `c` added on the diagonal of the block of `p`
-  satisfies `[det N] = [det (nᴴ (J + c⁻¹ J p pᴴ J) n)] · i² · [c] ^ #ρ`, now assuming that `F` has
-  a left inverse or `[det N] ≠ 0`
-  (`NumberField.IsCMField.genIndex_det_fromCols_add_eq_genIndex_det_mul_relIndex_sq_mul_pow`).
-  Under `[det N] ≠ 0` the matrix `F` has a left inverse
-  (`Matrix.exists_mul_eq_one_of_isUnit_det_mul_fromCols_add_fromBlocks`), so the first item also
-  applies under this hypothesis.
+* for $`J` hermitian and invertible and $`n` with a left inverse over $`\mathbb{A}_f`, every $`u`
+  with $`n^H J u = 0` is $`F v` for some $`v` over $`\mathbb{A}_f`
+  ({forward}`NumberField.IsCMField.exists_eq_mulVec_of_mulVec_eq_zero`): the matrix stacking
+  $`n^H J` over a left inverse of $`F` is invertible
+  ({name}`Matrix.eq_mulVec_mulVec_of_mulVec_eq_zero`);
+* for $`J` integral with an integral inverse, $`n` integral with an integral left inverse and $`F`
+  integral, $`[\det(F^H J F)] = [\det(n^H J n)] \cdot i^2`, where $`i` is the index of the integral
+  vectors $`\hat{O}^\alpha` in $`\{y : F y \in \hat{O}^\nu\}`
+  ({forward}`NumberField.IsCMField.genIndex_det_eq_genIndex_det_mul_relIndex_sq`);
+* with an added block: for $`J` moreover hermitian, a $`\nu \times \rho` matrix $`p` over
+  $`\mathbb{A}_f` and a unit $`c`, the Gram matrix $`N = (F \mid p)^H J (F \mid p)` with $`c` added
+  on the diagonal of the block of $`p` satisfies
+  $`[\det N] = [\det(n^H (J + c^{-1} J p p^H J) n)] \cdot i^2 \cdot [c]^{\#\rho}`, now assuming that
+  $`F` has a left inverse or $`[\det N] \ne 0`
+  ({forward}`NumberField.IsCMField.genIndex_det_fromCols_add_eq_genIndex_det_mul_relIndex_sq_mul_pow`).
+  Under $`[\det N] \ne 0` the matrix $`F` has a left inverse
+  ({name}`Matrix.exists_mul_eq_one_of_isUnit_det_mul_fromCols_add_fromBlocks`), so the first item
+  also applies under this hypothesis.
 
-The proof of the second completes `n` to an element `g` of `GL_ν(Ô)`
-(`IsDedekindDomain.FiniteAdeleRing.exists_submatrix_eq_of_mul_eq_one`). With `J₂ = Jᴴ`, for which
-`nᴴ J₂ F = 0`, the columns of `k = g H_{·, α}`, for `H` the inverse of `G = gᴴ J₂ g`, are an
-integral basis of the `J₂`-orthogonal complement of `n` with integral left inverse
-`λ = (gᴴ J₂)_{α, ·}` (`TauCeti/LinearAlgebra/Matrix/OrthogonalComplement.lean`), and the twisted
-Jacobi identity gives `det (kᴴ J₂ k) = conj (det H * det (nᴴ J₂ n))` with `[det H] = 1`. Then
-`F = k C` for the integral square matrix `C = λ F`, so `[det (Fᴴ J F)] = [det C]² [det (nᴴ J n)]`
-by `det (Xᴴ J₂ X) = conj (det (Xᴴ J X))` and `[conj x] = [x]`. Finally the index `i` is `[det C]`
-(`NumberField.FiniteAdeleRing.relIndex_comap_mulVecLin_eq_genIndex_det`).
+The proof of the second completes $`n` to an element $`g` of $`\operatorname{GL}_\nu(\hat{O})`
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_submatrix_eq_of_mul_eq_one`). With $`J_2 = J^H`, for
+which $`n^H J_2 F = 0`, the columns of $`k = g H_{\cdot, \alpha}`, for $`H` the inverse of
+$`G = g^H J_2 g`, are an integral basis of the $`J_2`-orthogonal complement of $`n` with integral
+left inverse $`\lambda = (g^H J_2)_{\alpha, \cdot}`
+({module}`TauCeti.LinearAlgebra.Matrix.OrthogonalComplement`), and the twisted Jacobi identity gives
+$`\det(k^H J_2 k) = \operatorname{conj}(\det H \cdot \det(n^H J_2 n))` with $`[\det H] = 1`. Then
+$`F = k C` for the integral square matrix $`C = \lambda F`, so
+$`[\det(F^H J F)] = [\det C]^2 [\det(n^H J n)]` by
+$`\det(X^H J_2 X) = \operatorname{conj}(\det(X^H J X))` and $`[\operatorname{conj}(x)] = [x]`.
+Finally the index $`i` is $`[\det C]`
+({name}`NumberField.FiniteAdeleRing.relIndex_comap_mulVecLin_eq_genIndex_det`).
 
-The third starts from the same `F = k C`, which reduces it to `F = k` at the cost of `[det C]²`
-(`Matrix.det_conjTranspose_fromCols_mul_mul_add_fromBlocks`). For `B = (J⁻¹ Lᴴ | n)`, which has an
-integral left inverse (`Matrix.fromRows_mul_fromCols_eq_one_of_mul_eq_zero`), there is an explicit
-`H` with `det (Bᴴ H B) = det (nᴴ (J + c⁻¹ J p pᴴ J) n)` and `det H · c ^ #ρ = det J · det N` for
-`F = k` (`Matrix.det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols`,
-`Matrix.det_mul_one_add_fromCols_mul_fromRows_mul_pow`), and conjugating by `B` does not change
-`[det H]` (`NumberField.IsCMField.genIndex_det_conjTranspose_mul_mul`).
+The third starts from the same $`F = k C`, which reduces it to $`F = k` at the cost of $`[\det C]^2`
+({name}`Matrix.det_conjTranspose_fromCols_mul_mul_add_fromBlocks`). For $`B = (J^{-1} L^H \mid n)`,
+which has an integral left inverse ({name}`Matrix.fromRows_mul_fromCols_eq_one_of_mul_eq_zero`),
+there is an explicit $`H` with $`\det(B^H H B) = \det(n^H (J + c^{-1} J p p^H J) n)` and
+$`\det H \cdot c^{\#\rho} = \det J \cdot \det N` for $`F = k`
+({name}`Matrix.det_conjTranspose_fromCols_mul_mul_one_add_mul_mul_fromCols`,
+{name}`Matrix.det_mul_one_add_fromCols_mul_fromRows_mul_pow`), and conjugating by $`B` does not
+change $`[\det H]` ({name}`NumberField.IsCMField.genIndex_det_conjTranspose_mul_mul`).
 
-The generic matrix lemmas are stated with the entrywise conjugate transpose `(M.map conj)ᵀ`; they
-are applied through `Matrix.conjTranspose_eq_transpose_map_finiteAdeleConj`.
+The generic matrix lemmas are stated with the entrywise conjugate transpose
+$`(\operatorname{conj} \circ M)^{\mathsf{T}}`; they are applied through
+{name}`Matrix.conjTranspose_eq_transpose_map_finiteAdeleConj`.
 
 ## Main results
 
-* `NumberField.IsCMField.exists_basis_orthogonalComplement`: for a unimodular `J` and a primitive
-  `n`, integral `k` and `L` with `L k = 1`, `nᴴ J k = 0`, whose columns span the `J`-orthogonal
-  complement of `n`.
-* `NumberField.IsCMField.exists_eq_mulVec_of_mulVec_eq_zero`: the `J`-orthogonal complement of
-  a split frame `n` is spanned by the columns of `F`.
-* `NumberField.IsCMField.genIndex_det_eq_genIndex_det_mul_relIndex_sq`: Jacobi's identity
-  `[det (Fᴴ J F)] = [det (nᴴ J n)] · i²`.
-* `NumberField.IsCMField.genIndex_det_fromCols_add_eq_genIndex_det_mul_relIndex_sq_mul_pow`:
+* {forward}`NumberField.IsCMField.exists_basis_orthogonalComplement`: for a unimodular $`J` and a
+  primitive $`n`, integral $`k` and $`L` with $`L k = 1`, $`n^H J k = 0`, whose columns span the
+  $`J`-orthogonal complement of $`n`.
+* {forward}`NumberField.IsCMField.exists_eq_mulVec_of_mulVec_eq_zero`: the $`J`-orthogonal
+  complement of a split frame $`n` is spanned by the columns of $`F`.
+* {forward}`NumberField.IsCMField.genIndex_det_eq_genIndex_det_mul_relIndex_sq`: Jacobi's identity
+  $`[\det(F^H J F)] = [\det(n^H J n)] \cdot i^2`.
+* {forward}`NumberField.IsCMField.genIndex_det_fromCols_add_eq_genIndex_det_mul_relIndex_sq_mul_pow`:
   Jacobi's identity with an added block,
-  `[det N] = [det (nᴴ (J + c⁻¹ J p pᴴ J) n)] · i² · [c] ^ #ρ`.
+  $`[\det N] = [\det(n^H (J + c^{-1} J p p^H J) n)] \cdot i^2 \cdot [c]^{\#\rho}`.
 
 ## References
 
-The statements follow `New.Filling.jacobi_perp_discriminant` (in the case without an added
-block) in the file `src/Lib/General/NumberTheory/LatticeCovolumes.lean` of the folder `grh` of
-https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207. The case
-with an added block is adapted from `New.Filling.jacobi_perp_discriminant` and
-`New.genIndex_det_orthogonal_mul_submoduleIndex_sq` in
-`src/Lib/General/NumberTheory/LatticeCovolumes.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+The statements follow the source's Jacobi identity for the orthogonal discriminant (in the case
+without an added block) in the file src/Lib/General/NumberTheory/LatticeCovolumes.lean of the folder
+grh of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207. The
+case with an added block is adapted from the source's Jacobi identity for the orthogonal
+discriminant and the source's lemma relating the generalised index of the orthogonal determinant to
+the square of the submodule index in src/Lib/General/NumberTheory/LatticeCovolumes.lean of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -103,9 +117,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ν β α : Type*} [Fintype ν] [DecidableEq ν] [Fintype β] [DecidableEq β] [Fintype α]
   [DecidableEq α]
 
-/-- The common construction behind Jacobi's identity: complete `n` to `g ∈ GL_ν(Ô)`, and take the
-basis `k = g H_{·, α}` of the `J`-orthogonal complement of `n`, with left inverse `L`, and the
-factor `c = det H`, where `H` is the inverse of `gᴴ J g`. -/
+/-- The common construction behind Jacobi's identity: complete {lean}`n` to
+$`g \in \operatorname{GL}_\nu(\hat{O})`, and take the basis $`k = g H_{\cdot, \alpha}` of the
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`-orthogonal complement of
+{lean}`n`, with left inverse $`L`, and the factor $`c = \det H`, where $`H` is the inverse of
+$`g^H J g`. -/
 private theorem exists_basis {J J' : Matrix ν ν 𝔸ᶠ[E]} {n : Matrix ν β 𝔸ᶠ[E]} (hJ' : J' * J = 1)
     (hn : ∀ i j, n i j ∈ integralAdeles (𝓞 E) E)
     (hl : ∃ l : Matrix β ν 𝔸ᶠ[E], (∀ i j, l i j ∈ integralAdeles (𝓞 E) E) ∧ l * n = 1)
@@ -171,8 +187,8 @@ private theorem exists_basis {J J' : Matrix ν ν 𝔸ᶠ[E]} {n : Matrix ν β 
       det_transpose_map_mul_mul_eq_map_det_mul_det hH' e
 
 omit [DecidableEq ν] in
-/-- If `F = k C` for a square matrix `C`, then `det C` is a unit as soon as `F` has a left
-inverse or `[det (Fᴴ J F)] ≠ 0`. -/
+/-- If $`F = k C` for a square matrix {lean}`C`, then {lean}`det C` is a unit as soon as {lean}`F`
+has a left inverse or $`[\det(F^H J F)] \ne 0`. -/
 private theorem isUnit_det {J : Matrix ν ν 𝔸ᶠ[E]} {F k : Matrix ν α 𝔸ᶠ[E]}
     {C : Matrix α α 𝔸ᶠ[E]} (hFk : F = k * C)
     (hF : (∃ L : Matrix α ν 𝔸ᶠ[E], L * F = 1) ∨ genIndex E (det (Fᴴ * J * F)) ≠ 0) :
@@ -185,12 +201,16 @@ private theorem isUnit_det {J : Matrix ν ν 𝔸ᶠ[E]} {F k : Matrix ν α �
       det_mul] at h_unit
     exact isUnit_of_mul_isUnit_right h_unit
 
-/-- **An integral basis of the orthogonal complement of a primitive matrix.** Let `J` be a `ν × ν`
-matrix over `𝔸_f` with entries in `Ô` and an inverse with entries in `Ô`, and `n` a `ν × β`
-matrix with entries in `Ô` and a left inverse with entries in `Ô`. For `#β + #α = #ν` there are
-matrices `k : ν × α` and `L : α × ν` with entries in `Ô` such that `L k = 1`, `nᴴ J k = 0`, and
-every `u` with `nᴴ J u = 0` is `k (L u)`. So the columns of `k` span the `J`-orthogonal
-complement of `n`, and `u` is integral in it exactly when `L u` is. -/
+/-- *An integral basis of the orthogonal complement of a primitive matrix.* Let
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` be a $`\nu \times \nu` matrix
+over $`\mathbb{A}_f` with entries in {forward_lean}`Ô` and an inverse with entries in
+{forward_lean}`Ô`, and {lean}`n` a $`\nu \times \beta` matrix with entries in {forward_lean}`Ô` and
+a left inverse with entries in {forward_lean}`Ô`. For $`\#\beta + \#\alpha = \#\nu` there are
+matrices $`k : \nu \times \alpha` and $`L : \alpha \times \nu` with entries in {forward_lean}`Ô`
+such that $`L k = 1`, {forward_lean}`nᴴ J k = 0`, and every $`u` with {forward_lean}`nᴴ J u = 0` is
+$`k(L u)`. So the columns of $`k` span the
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`-orthogonal complement of
+{lean}`n`, and $`u` is integral in it exactly when $`L u` is. -/
 theorem exists_basis_orthogonalComplement {J : Matrix ν ν 𝔸ᶠ[E]} {n : Matrix ν β 𝔸ᶠ[E]}
     (hJ_int : ∀ i j, J i j ∈ integralAdeles (𝓞 E) E)
     (hJ' : ∃ J' : Matrix ν ν 𝔸ᶠ[E], (∀ i j, J' i j ∈ integralAdeles (𝓞 E) E) ∧ J' * J = 1)
@@ -204,10 +224,14 @@ theorem exists_basis_orthogonalComplement {J : Matrix ν ν 𝔸ᶠ[E]} {n : Mat
   obtain ⟨k, L, -, hk, hL, -, hLk, hnk, h_span, -, -⟩ := exists_basis hJ' hn hl hab
   exact ⟨k, L, hk hJ'_int, hL hJ_int, hLk, hnk, h_span⟩
 
-/-- **The orthogonal complement of a split frame.** Let `J` be an invertible hermitian `ν × ν`
-matrix over the finite adeles `𝔸_f` of a CM field, `n` a `ν × β` matrix with a left inverse, and
-`F` a `ν × α` matrix with `Fᴴ J n = 0` and `#β + #α = #ν`. If `F` has a left inverse or
-`[det (Fᴴ J F)] ≠ 0`, then every `u` with `nᴴ J u = 0` is `F v` for some `v`. -/
+/-- *The orthogonal complement of a split frame.* Let
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` be an invertible hermitian
+$`\nu \times \nu` matrix over the finite adeles $`\mathbb{A}_f` of a CM field, {lean}`n` a
+$`\nu \times \beta` matrix with a left inverse, and {lean}`F` a $`\nu \times \alpha` matrix with
+{forward_lean}`Fᴴ J n = 0` and $`\#\beta + \#\alpha = \#\nu`. If {lean}`F` has a left inverse or
+$`[\det(F^H J F)] \ne 0`, then every {lean}`u` with {forward_lean}`nᴴ J u = 0` is $`F v` for some
+$`v`.
+-/
 theorem exists_eq_mulVec_of_mulVec_eq_zero {J : Matrix ν ν 𝔸ᶠ[E]} {n : Matrix ν β 𝔸ᶠ[E]}
     {F : Matrix ν α 𝔸ᶠ[E]} (hJ : J.IsHermitian) (hJ_unit : IsUnit J.det)
     (hl : ∃ l : Matrix β ν 𝔸ᶠ[E], l * n = 1) (hFn : Fᴴ * J * n = 0)
@@ -227,12 +251,15 @@ theorem exists_eq_mulVec_of_mulVec_eq_zero {J : Matrix ν ν 𝔸ᶠ[E]} {n : Ma
   have hPF : (nᴴ * J) * F = 0 := hJ.conjTranspose_mul_mul_eq_zero_of_eq_zero hFn
   exact ⟨L *ᵥ u, eq_mulVec_mulVec_of_mulVec_eq_zero e hPB hLF hPF hu⟩
 
-/-- **Jacobi's identity for the orthogonal complement over `Ô`.** Let `J` be a `ν × ν`
-matrix over the finite adeles `𝔸_f` of a CM field, with entries in `Ô` and an inverse with
-entries in `Ô`; let `n` be a `ν × β` matrix with entries in `Ô` and a left inverse with entries in
-`Ô`, and `F` a `ν × α` matrix with entries in `Ô`, with `Fᴴ J n = 0` and `#β + #α = #ν`. If `F` has
-a left inverse or `[det (Fᴴ J F)] ≠ 0`, then `[det (Fᴴ J F)] = [det (nᴴ J n)] · i²`, where `i` is
-the index of the integral vectors `Ô^α` in `{y : F y ∈ Ô^ν}`. -/
+/-- *Jacobi's identity for the orthogonal complement over {forward_lean}`Ô`.* Let
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` be a $`\nu \times \nu` matrix
+over the finite adeles $`\mathbb{A}_f` of a CM field, with entries in {forward_lean}`Ô` and an
+inverse with entries in {forward_lean}`Ô`; let {lean}`n` be a $`\nu \times \beta` matrix with
+entries in {forward_lean}`Ô` and a left inverse with entries in {forward_lean}`Ô`, and {lean}`F` a
+$`\nu \times \alpha` matrix with entries in {forward_lean}`Ô`, with {forward_lean}`Fᴴ J n = 0` and
+$`\#\beta + \#\alpha = \#\nu`. If {lean}`F` has a left inverse or $`[\det(F^H J F)] \ne 0`, then
+$`[\det(F^H J F)] = [\det(n^H J n)] \cdot i^2`, where $`i` is the index of the integral vectors
+$`\hat{O}^\alpha` in $`\{y : F y \in \hat{O}^\nu\}`. -/
 theorem genIndex_det_eq_genIndex_det_mul_relIndex_sq {J : Matrix ν ν 𝔸ᶠ[E]}
     {n : Matrix ν β 𝔸ᶠ[E]} {F : Matrix ν α 𝔸ᶠ[E]}
     (hJ_int : ∀ i j, J i j ∈ integralAdeles (𝓞 E) E)
@@ -278,14 +305,18 @@ theorem genIndex_det_eq_genIndex_det_mul_relIndex_sq {J : Matrix ν ν 𝔸ᶠ[E
       rw [hn_conj, genIndex_star, relIndex_comap_mulVecLin_eq_genIndex_det (hk hJ't_int)
         (hL hJt_int) hF_int hFk (isUnit_det hFk hF)]
 
-/-- **Jacobi's identity for the orthogonal complement over `Ô`, with an added block.** Let `J` be
-a hermitian `ν × ν` matrix over the finite adeles `𝔸_f` of a CM field, with entries in `Ô` and an
-inverse with entries in `Ô`; let `n` be a `ν × β` matrix with entries in `Ô` and a left inverse
-with entries in `Ô`, and `F` a `ν × α` matrix with entries in `Ô`, with `Fᴴ J n = 0` and
-`#β + #α = #ν`. Let `p` be a `ν × ρ` matrix over `𝔸_f`, `c` a unit of `𝔸_f`, and `N` the Gram
-matrix `(F | p)ᴴ J (F | p)` with `c` added on the diagonal of the block of `p`. If `F` has a left
-inverse or `[det N] ≠ 0`, then `[det N] = [det (nᴴ (J + c⁻¹ J p pᴴ J) n)] · i² · [c] ^ #ρ`, where
-`i` is the index of the integral vectors `Ô^α` in `{y : F y ∈ Ô^ν}`. -/
+/-- *Jacobi's identity for the orthogonal complement over {forward_lean}`Ô`, with an added block.*
+Let {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` be a hermitian
+$`\nu \times \nu` matrix over the finite adeles $`\mathbb{A}_f` of a CM field, with entries in
+{forward_lean}`Ô` and an inverse with entries in {forward_lean}`Ô`; let {lean}`n` be a
+$`\nu \times \beta` matrix with entries in {forward_lean}`Ô` and a left inverse with entries in
+{forward_lean}`Ô`, and {lean}`F` a $`\nu \times \alpha` matrix with entries in {forward_lean}`Ô`,
+with {forward_lean}`Fᴴ J n = 0` and $`\#\beta + \#\alpha = \#\nu`. Let {lean}`p` be a
+$`\nu \times \rho` matrix over $`\mathbb{A}_f`, {lean}`c` a unit of $`\mathbb{A}_f`, and $`N` the
+Gram matrix $`(F \mid p)^H J (F \mid p)` with {lean}`c` added on the diagonal of the block of
+{lean}`p`. If {lean}`F` has a left inverse or $`[\det N] \ne 0`, then
+$`[\det N] = [\det(n^H (J + c^{-1} J p p^H J) n)] \cdot i^2 \cdot [c]^{\#\rho}`, where $`i` is the
+index of the integral vectors $`\hat{O}^\alpha` in $`\{y : F y \in \hat{O}^\nu\}`. -/
 theorem genIndex_det_fromCols_add_eq_genIndex_det_mul_relIndex_sq_mul_pow {ρ : Type*} [Fintype ρ]
     [DecidableEq ρ] {J : Matrix ν ν 𝔸ᶠ[E]} {n : Matrix ν β 𝔸ᶠ[E]} {F : Matrix ν α 𝔸ᶠ[E]}
     (hJ : J.IsHermitian) (hJ_int : ∀ i j, J i j ∈ integralAdeles (𝓞 E) E)

@@ -12,55 +12,72 @@ import TauCeti.LinearAlgebra.Charpoly.Trace
 import TauCeti.RepresentationTheory.Character.Charpoly.Ultrametric
 import TauCeti.RepresentationTheory.Semisimple.CharacterCancellation
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling character strings from attached Galois representations
 
-Let `F` be a field and `K` a topological field. This file studies attached continuous
-representations (`TauCeti.ContinuousRep.IsAttached`) whose Frobenius characteristic polynomials
-carry linear factors `∏ l, (X - C (cᵢ l w))` with convergent roots (in particular, roots coming
-from continuous characters `ψᵢ l : G_F →* Kˣ`).
+Let $`F` be a field and $`K` a topological field. This file studies attached continuous
+representations ({name}`TauCeti.ContinuousRep.IsAttached`) whose Frobenius characteristic
+polynomials carry linear factors $`\prod_l (X - C(c_i(l, w)))` with convergent roots (in particular,
+roots coming from continuous characters $`\psi_i(l)`, a monoid homomorphism from $`G_F` to
+$`K^\times`).
 
-* `TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq_of_tendsto` proves over any Hausdorff
-  topological field `K` (without assuming `P` is monic) that if `ρ` and `σ` are attached through
-  `j` and `j'` to `w ↦ P w * ∏ l, (X - C (c₀ l w))` and `w ↦ P w * ∏ l, (X - C (c₁ l w))`, where
-  along `mostFrobeniiAt F (j x)` (`j x = j' x'`) the roots `cᵢ l y.place` converge to `aᵢ l`, then
-  `(ρ x).charpoly * ∏ l, (X - C (a₁ l)) = (σ x').charpoly * ∏ l, (X - C (a₀ l))`.
-* `TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq_of_tendsto` and
-  `TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_tendsto` read off the resulting trace
-  identities by comparing next coefficients.
-* `TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq`,
-  `TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq`, and
-  `TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_mul_prod` specialize these pointwise
-  identities to roots agreeing along `mostFrobeniiAt F (j x)` with continuous characters `ψᵢ`.
-* `TauCeti.ContinuousRep.IsAttached.exists_subrepresentation_isAttached_of_mul_prod` cancels
-  disjoint character strings `ψ₀`, `ψ₁` over a characteristic-zero ultrametric normed field `K`
-  (again without assuming `P` is monic), producing a subrepresentation of `ρ₀` of dimension
-  `Module.finrank K M - Fintype.card ι₀` attached to `P`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq_of_tendsto` proves over any
+  Hausdorff topological field $`K` (without assuming $`P` is monic) that if $`\rho` and $`\sigma`
+  are attached through $`j` and $`j'` to $`w \mapsto P(w) \cdot \prod_l (X - C(c_0(l, w)))` and
+  $`w \mapsto P(w) \cdot \prod_l (X - C(c_1(l, w)))`, where along
+  $`\operatorname{mostFrobeniiAt}(F, j(x))` ($`j(x) = j'(x')`) the roots
+  $`c_i(l, \operatorname{place}(y))` converge to $`a_i l`, then
+  $`\operatorname{charpoly}(\rho(x)) \cdot \prod_l (X - C(a_1(l))) = \operatorname{charpoly}(\sigma(x')) \cdot \prod_l (X - C(a_0(l)))`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq_of_tendsto` and
+  {forward}`TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_tendsto` read off the resulting
+  trace identities by comparing next coefficients.
+* {forward}`TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq`,
+  {forward}`TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq`, and
+  {forward}`TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_mul_prod` specialize these
+  pointwise identities to roots agreeing along $`\operatorname{mostFrobeniiAt}(F, j(x))` with
+  continuous characters $`\psi_i`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.exists_subrepresentation_isAttached_of_mul_prod`
+  cancels disjoint character strings $`\psi_0`, $`\psi_1` over a characteristic-zero ultrametric
+  normed field $`K` (again without assuming $`P` is monic), producing a subrepresentation of
+  $`\rho_0` of dimension $`\operatorname{finrank}_K(M) - \operatorname{card}(\iota_0)` attached to
+  $`P`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq_of_tendsto`: pointwise cross-product
-  identity for characteristic polynomials of two attached representations with convergent roots.
-* `TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq_of_tendsto`: trace identity
-  `tr (ρ x) - ∑ l, a₀ l = tr (σ x') - ∑ l, a₁ l` from convergent roots.
-* `TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_tendsto`: specialization to `ι₁ = Empty`,
-  giving `tr (r x') = tr (ρ x) - ∑ l, a l`.
-* `TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq`,
-  `TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq`,
-  `TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_mul_prod`: continuous-character
+* {forward}`TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq_of_tendsto`: pointwise
+  cross-product identity for characteristic polynomials of two attached representations with
+  convergent roots.
+* {forward}`TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq_of_tendsto`: trace identity
+  $`\operatorname{tr}(\rho(x)) - \sum_l a_0(l) = \operatorname{tr}(\sigma(x')) - \sum_l a_1(l)` from
+  convergent roots.
+* {forward}`TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_tendsto`: specialization to
+  {forward_lean}`ι₁ = Empty`, giving
+  $`\operatorname{tr}(r(x')) = \operatorname{tr}(\rho(x)) - \sum_l a(l)`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.charpoly_mul_prod_eq`,
+  {forward}`TauCeti.ContinuousRep.IsAttached.trace_sub_sum_eq`,
+  {forward}`TauCeti.ContinuousRep.IsAttached.trace_eq_sub_sum_of_mul_prod`: continuous-character
   specializations.
-* `TauCeti.ContinuousRep.IsAttached.exists_subrepresentation_isAttached_of_mul_prod`: existence of
-  a subrepresentation of `ρ₀` of dimension `Module.finrank K M - Fintype.card ι₀` attached to `P`
-  when two attached representations carry disjoint character strings.
+* {forward}`TauCeti.ContinuousRep.IsAttached.exists_subrepresentation_isAttached_of_mul_prod`:
+  existence of a subrepresentation of $`\rho_0` of dimension
+  $`\operatorname{finrank}_K(M) - \operatorname{card}(\iota_0)` attached to $`P` when two attached
+  representations carry disjoint character strings.
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.Attached.tendsto_trace_sub`,
-`New.GaloisRep.Attached.of_trace_sub`, and `New.GaloisRep.Attached.exists_attached_of_mul_prod` in
-`src/Lib/GaloisRep/Main/AllRanks.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's trace-limit lemma for attached representations,
+[New.GaloisRep.Attached.of_trace_sub][AllRanks-270], and the source's existence lemma for attached
+representations of products in [src/Lib/GaloisRep/Main/AllRanks.lean][AllRanks] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[AllRanks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean
+[AllRanks-270]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean#L270
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,9 +108,10 @@ variable {F H H' K M N : Type*} [Field F] [Monoid H] [TopologicalSpace H] [Monoi
   [AddCommGroup N] [Module K N] [FiniteDimensional K N] [TopologicalSpace N]
   [IsModuleTopology K N]
 
-/-- Pointwise cross-product identity for two representations attached through `j` and `j'` to a
-common polynomial system `P` (not necessarily monic) multiplied by linear factors whose roots
-`c₀ l y.place` and `c₁ l y.place` converge along `mostFrobeniiAt F (j x)` to `a₀ l` and `a₁ l`. -/
+/-- Pointwise cross-product identity for two representations attached through {lean}`j` and
+{lean}`j'` to a common polynomial system {lean}`P` (not necessarily monic) multiplied by linear
+factors whose roots $`c_0(l, \operatorname{place}(y))` and $`c_1(l, \operatorname{place}(y))`
+converge along {lean}`mostFrobeniiAt F (j x)` to $`a_0 l` and $`a_1 l`. -/
 theorem charpoly_mul_prod_eq_of_tendsto {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι₁]
     {ρ : ContinuousRep H K M} {σ : ContinuousRep H' K N}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -118,9 +136,9 @@ theorem charpoly_mul_prod_eq_of_tendsto {ι₀ ι₁ : Type*} [Fintype ι₀] [F
       (tendsto_pi_nhds.mpr hc₀))
   exact tendsto_nhds_unique_of_forall hL hR fun y ↦ by rw [mul_right_comm]
 
-/-- Pointwise trace identity for two representations attached through `j` and `j'` to a common
-polynomial system `P` (not necessarily monic) multiplied by linear factors with convergent roots
-`c₀ → a₀` and `c₁ → a₁` along `mostFrobeniiAt F (j x)`. -/
+/-- Pointwise trace identity for two representations attached through {lean}`j` and {lean}`j'` to a
+common polynomial system {lean}`P` (not necessarily monic) multiplied by linear factors with
+convergent roots $`c_0 \to a_0` and $`c_1 \to a_1` along {lean}`mostFrobeniiAt F (j x)`. -/
 theorem trace_sub_sum_eq_of_tendsto {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι₁]
     {ρ : ContinuousRep H K M} {σ : ContinuousRep H' K N}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -141,9 +159,11 @@ theorem trace_sub_sum_eq_of_tendsto {ι₀ ι₁ : Type*} [Fintype ι₀] [Finty
     LinearMap.nextCoeff_charpoly_mul_prod_X_sub_C (σ x') Finset.univ a₀] at hnext
   linear_combination -hnext
 
-/-- Specialization of `trace_sub_sum_eq_of_tendsto` to `ι₁ = Empty`: if `r` is attached to `P`
-through `j'` and `ρ` is attached to `w ↦ P w * ∏ l, (X - C (c l w))` through `j` with `c l → a l`
-along `mostFrobeniiAt F (j x)`, then `tr (r x') = tr (ρ x) - ∑ l, a l`. -/
+/-- Specialization of {name}`trace_sub_sum_eq_of_tendsto` to {forward_lean}`ι₁ = Empty`: if
+{lean}`r` is attached to {lean}`P` through {lean}`j'` and {lean}`ρ` is attached to
+{lean}`fun w ↦ P w * ∏ l, (X - C (c l w))` through {lean}`j` with $`c l \to a l` along
+{lean}`mostFrobeniiAt F (j x)`, then
+$`\operatorname{tr}(r(x')) = \operatorname{tr}(\rho(x)) - \sum_l a(l)`. -/
 theorem trace_eq_sub_sum_of_tendsto {ι : Type*} [Fintype ι]
     {r : ContinuousRep H' K N} {ρ : ContinuousRep H K M}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -161,10 +181,12 @@ theorem trace_eq_sub_sum_of_tendsto {ι : Type*} [Fintype ι]
     (a₁ := fun (l : Empty) ↦ l.elim) hρ hr' hxx' hc (fun l ↦ l.elim)
   simpa using h.symm
 
-/-- Pointwise cross-product identity for two representations attached through `j` and `j'` to a
-common polynomial system `P` (not necessarily monic) multiplied by character strings `ψ₀` and `ψ₁`:
-at any `x : H` and `x' : H'` with `j x = j' x'` and `NeBot (mostFrobeniiAt F (j x))`,
-`(ρ x).charpoly * ∏ l, (X - C (ψ₁ l (j x))) = (σ x').charpoly * ∏ l, (X - C (ψ₀ l (j x)))`. -/
+/-- Pointwise cross-product identity for two representations attached through {lean}`j` and
+{lean}`j'` to a common polynomial system {lean}`P` (not necessarily monic) multiplied by character
+strings {lean}`ψ₀` and {lean}`ψ₁`: at any $`x : H` and $`x' : H'` with {lean}`j x = j' x'` and
+{lean}`NeBot (mostFrobeniiAt F (j x))`,
+{lean}`∀ (x : H) (x' : H'), (ρ x).charpoly * ∏ l, (X - C (ψ₁ l (j x) : K)) = (σ x').charpoly * ∏ l, (X - C (ψ₀ l (j x) : K))`.
+-/
 theorem charpoly_mul_prod_eq {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι₁]
     {ρ : ContinuousRep H K M} {σ : ContinuousRep H' K N}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -187,8 +209,9 @@ theorem charpoly_mul_prod_eq {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι�
     (tendsto_of_eventually_eq_character hψ₀ hc₀)
     (tendsto_of_eventually_eq_character hψ₁ hc₁)
 
-/-- Pointwise trace identity for two representations attached through `j` and `j'` to a common
-polynomial system `P` (not necessarily monic) multiplied by character strings `ψ₀` and `ψ₁`. -/
+/-- Pointwise trace identity for two representations attached through {lean}`j` and {lean}`j'` to a
+common polynomial system {lean}`P` (not necessarily monic) multiplied by character strings
+{lean}`ψ₀` and {lean}`ψ₁`. -/
 theorem trace_sub_sum_eq {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι₁]
     {ρ : ContinuousRep H K M} {σ : ContinuousRep H' K N}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -211,10 +234,11 @@ theorem trace_sub_sum_eq {ι₀ ι₁ : Type*} [Fintype ι₀] [Fintype ι₁]
     (tendsto_of_eventually_eq_character hψ₀ hc₀)
     (tendsto_of_eventually_eq_character hψ₁ hc₁)
 
-/-- If `r` is attached to `P` through `j'` and `ρ` is attached to
-`w ↦ P w * ∏ l, (X - C (c l w))` through `j` over a Hausdorff topological field `K`, where along
-`mostFrobeniiAt F (j x)` (`j x = j' x'`) we have `c l y.place = ψ l y.frob` for continuous
-characters `ψ`, then `tr (r x') = tr (ρ x) - ∑ l, ψ l (j x)`. -/
+/-- If {lean}`r` is attached to {lean}`P` through {lean}`j'` and {lean}`ρ` is attached to
+{lean}`fun w ↦ P w * ∏ l, (X - C (c l w))` through {lean}`j` over a Hausdorff topological field
+{lean}`K`, where along {lean}`mostFrobeniiAt F (j x)` ({lean}`j x = j' x'`) we have
+$`c(l, \operatorname{place}(y)) = \psi(l)(\operatorname{frob}(y))` for continuous characters
+{lean}`ψ`, then $`\operatorname{tr}(r(x')) = \operatorname{tr}(\rho(x)) - \sum_l \psi(l)(j(x))`. -/
 theorem trace_eq_sub_sum_of_mul_prod {ι : Type*} [Fintype ι]
     {r : ContinuousRep H' K N} {ρ : ContinuousRep H K M}
     {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -241,11 +265,13 @@ variable {F K M M₁ : Type*} [Field F] [NormedField K]
   [AddCommGroup M₁] [Module K M₁] [FiniteDimensional K M₁] [TopologicalSpace M₁]
   [IsModuleTopology K M₁]
 
-/-- **Cancelling disjoint character strings from attached representations.** If `ρ₀` and `ρ₁` are
-attached to `w ↦ P w * ∏ l, (X - C (cᵢ l w))` over a characteristic-zero ultrametric normed field
-`K`, where along `mostFrobenii F` we have `cᵢ l y.place = ψᵢ l y.frob` for disjoint strings of
-continuous characters `ψ₀`, `ψ₁`, then `ρ₀` has a subrepresentation of dimension
-`Module.finrank K M - Fintype.card ι₀` attached to `P`. -/
+/-- *Cancelling disjoint character strings from attached representations.* If {lean}`ρ₀` and
+{lean}`ρ₁` are attached to $`w \mapsto P(w) \cdot \prod_l (X - C(c_i(l, w)))` over a
+characteristic-zero ultrametric normed field {lean}`K`, where along {lean}`mostFrobenii F` we have
+$`c_i(l, \operatorname{place}(y)) = \psi_i(l)(\operatorname{frob}(y))` for disjoint strings of
+continuous characters {lean}`ψ₀`, {lean}`ψ₁`, then {lean}`ρ₀` has a subrepresentation of dimension
+{lean}`Module.finrank K M - Fintype.card ι₀` attached to {lean}`P`.
+-/
 theorem exists_subrepresentation_isAttached_of_mul_prod {ι₀ ι₁ : Type*}
     [∀ g : Field.absoluteGaloisGroup F, NeBot (mostFrobeniiAt F g)]
     [CharZero K] [IsUltrametricDist K]

@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Convex.Sequence.Face
 public import TauCeti.Data.ENat.Map
 public import TauCeti.NumberTheory.NewtonPolygon.Basic
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The μ- and λ-invariants as Newton polygon data
 
-Let `O` be a discrete valuation ring with normalised additive valuation `addVal O`, and let
-`f ∈ O⟦X⟧`. Its μ-invariant `PowerSeries.muInvariant f` is the least valuation of a coefficient
-and its λ-invariant `PowerSeries.lambdaInvariant f` is the first index attaining it. When `O` is
-complete for its maximal ideal and `f ≠ 0`, these are the invariants of the factorisation
-`f = π ^ μ(f) · u · P` with `P` distinguished of degree `λ(f)`, by
-`PowerSeries.exists_pow_mul_distinguished_mul_unit`. The polygon results below need neither
+Let $`O` be a discrete valuation ring with normalised additive valuation
+$`\operatorname{addVal}(O)`, and let $`f \in O[[X]]`. Its μ-invariant
+{name}`PowerSeries.muInvariant` $`f` is the least valuation of a coefficient and its λ-invariant
+{name}`PowerSeries.lambdaInvariant` $`f` is the first index attaining it. When $`O` is complete for
+its maximal ideal and $`f \ne 0`, these are the invariants of the factorisation
+$`f = \pi^{\mu}(f) \cdot u \cdot P` with $`P` distinguished of degree $`\lambda(f)`, by
+{name}`PowerSeries.exists_pow_mul_distinguished_mul_unit`. The polygon results below need neither
 hypothesis.
 
-Embed the coefficients along a ring homomorphism `φ : O →+* S`, for example into the fraction
-field, and fix a real additive valuation `v` on `S` extending `addVal O`, so that
-`v (φ x) = addVal O x` for every `x : O`, reading `ℕ∞` in `WithTop ℝ` through
-`ENat.map Nat.cast`. Then the
-Newton polygon of `f.map φ` is read off from these invariants:
+Embed the coefficients along a ring homomorphism $`\varphi` from $`O` to $`S`, for example into the
+fraction field, and fix a real additive valuation $`v` on $`S` extending
+$`\operatorname{addVal}(O)`, so that $`v(\varphi(x)) = \operatorname{addVal}(O, x)` for every
+$`x : O`, reading {lean}`ℕ∞` in {lean}`WithTop ℝ` through
+{lean}`(ENat.map Nat.cast : ℕ∞ → WithTop ℝ)`. Then the Newton polygon of
+$`\operatorname{map}(\varphi)(f)` is read off from these invariants:
 
-* `μ(f)` is the minimum height of the Newton polygon;
-* `λ(f)` is the first absolute index at which the Newton polygon attains that minimum.
+* $`\mu(f)` is the minimum height of the Newton polygon;
+* $`\lambda(f)` is the first absolute index at which the Newton polygon attains that minimum.
 
-So for `f ≠ 0` the horizontal supporting line at height `μ(f)` meets the polygon in a face
-starting at `λ(f)`. This face may be an infinite ray, as for `∑ Xⁿ`; its right endpoint is not
-needed to recover `μ(f)` and `λ(f)`, and is not used here. The left endpoint is absolute: it
-includes any order of vanishing of `f` at zero. The zero series has `μ = ⊤`, `λ = 0` and the
-all-infinite polygon; there is no finite supporting line, but the two statements above hold for
-it as well.
+So for $`f \ne 0` the horizontal supporting line at height $`\mu(f)` meets the polygon in a face
+starting at $`\lambda(f)`. This face may be an infinite ray, as for $`\sum X^n`; its right endpoint
+is not needed to recover $`\mu(f)` and $`\lambda(f)`, and is not used here. The left endpoint is
+absolute: it includes any order of vanishing of $`f` at zero. The zero series has $`\mu = \top`,
+$`\lambda = 0` and the all-infinite polygon; there is no finite supporting line, but the two
+statements above hold for it as well.
 
 ## Main results
 
-* `PowerSeries.muInvariant_le_newtonPolygon_map`: every Newton polygon height is at least
-  `μ(f)`.
-* `PowerSeries.newtonPolygon_map_lambdaInvariant`: the Newton polygon has height `μ(f)`
-  at `λ(f)`.
-* `PowerSeries.isLeast_range_newtonPolygon_map`: `μ(f)` is the minimum Newton polygon height.
-* `PowerSeries.isLeast_setOf_newtonPolygon_map_eq`: `λ(f)` is the least index at which the
-  Newton polygon has height `μ(f)`.
+* {forward}`PowerSeries.muInvariant_le_newtonPolygon_map`: every Newton polygon height is at least
+  $`\mu(f)`.
+* {forward}`PowerSeries.newtonPolygon_map_lambdaInvariant`: the Newton polygon has height $`\mu(f)`
+  at $`\lambda(f)`.
+* {forward}`PowerSeries.isLeast_range_newtonPolygon_map`: $`\mu(f)` is the minimum Newton polygon
+  height.
+* {forward}`PowerSeries.isLeast_setOf_newtonPolygon_map_eq`: $`\lambda(f)` is the least index at
+  which the Newton polygon has height $`\mu(f)`.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §7.1.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §7.1.
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -82,7 +88,7 @@ private theorem isSupportingLine_addValuation_coeff_map {f : O⟦X⟧} {m : ℕ}
     rw [coeff_map, hv, zero_mul, add_zero, ENat.coe_le_map_iff Nat.strictMono_cast, ← hμ]
     exact f.muInvariant_le_addVal_coeff k
 
-/-- Every height of the Newton polygon of `f` is at least the μ-invariant of `f`. -/
+/-- Every height of the Newton polygon of {lean}`f` is at least the μ-invariant of {lean}`f`. -/
 theorem muInvariant_le_newtonPolygon_map (f : O⟦X⟧) (n : ℕ) :
     f.muInvariant.map ((↑) : ℕ → ℝ) ≤ (f.map φ).newtonPolygon v n := by
   induction hμ : f.muInvariant using ENat.recTopCoe with
@@ -93,21 +99,21 @@ theorem muInvariant_le_newtonPolygon_map (f : O⟦X⟧) (n : ℕ) :
     simpa using le_newtonPolygon (isConvexSeq_affine m 0)
       (isSupportingLine_iff_forall.mp (isSupportingLine_addValuation_coeff_map hv hμ)) n
 
-/-- The Newton polygon of `f` has height `μ(f)` at the index `λ(f)`. -/
+/-- The Newton polygon of {lean}`f` has height $`\mu(f)` at the index $`\lambda(f)`. -/
 theorem newtonPolygon_map_lambdaInvariant (f : O⟦X⟧) :
     (f.map φ).newtonPolygon v f.lambdaInvariant = f.muInvariant.map ((↑) : ℕ → ℝ) := by
   refine le_antisymm ?_ (muInvariant_le_newtonPolygon_map hv f _)
   refine (newtonPolygon_le (isAdmissible_addValuation_coeff_map hv f) _).trans_eq ?_
   rw [coeff_map, hv, addVal_coeff_lambdaInvariant]
 
-/-- The μ-invariant of `f` is the minimum height of the Newton polygon of `f`. -/
+/-- The μ-invariant of {lean}`f` is the minimum height of the Newton polygon of {lean}`f`. -/
 theorem isLeast_range_newtonPolygon_map (f : O⟦X⟧) :
     IsLeast (Set.range ((f.map φ).newtonPolygon v)) (f.muInvariant.map ((↑) : ℕ → ℝ)) :=
   ⟨⟨_, newtonPolygon_map_lambdaInvariant hv f⟩,
     Set.forall_mem_range.mpr (muInvariant_le_newtonPolygon_map hv f)⟩
 
-/-- The λ-invariant of `f` is the first absolute index at which the Newton polygon of `f`
-attains its minimum height `μ(f)`. The set of such indices may be infinite. -/
+/-- The λ-invariant of {lean}`f` is the first absolute index at which the Newton polygon of
+{lean}`f` attains its minimum height $`\mu(f)`. The set of such indices may be infinite. -/
 theorem isLeast_setOf_newtonPolygon_map_eq (f : O⟦X⟧) :
     IsLeast {n | (f.map φ).newtonPolygon v n = f.muInvariant.map ((↑) : ℕ → ℝ)}
       f.lambdaInvariant := by

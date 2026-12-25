@@ -13,6 +13,8 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Frobenius on an imaginary quadratic subfield
 
@@ -27,8 +29,9 @@ open NumberField NumberField.IsCMField
 
 namespace IsArithFrobAt
 
-/-- At a prime whose contraction to an imaginary quadratic subfield has residue degree two
-over `ℤ`, odd powers of arithmetic Frobenius restrict to complex conjugation on that subfield. -/
+/-- At a prime whose contraction to an imaginary quadratic subfield has residue degree two over
+$`\mathbb{Z}`, odd powers of arithmetic Frobenius restrict to complex conjugation on that subfield.
+-/
 theorem restrictNormal_pow_eq_complexConj {K E : Type*} [Field K] [CharZero K] [IsCMField K]
     [Algebra.IsQuadraticExtension ℚ K] [Field E] [CharZero E] [Algebra K E] [IsScalarTower ℚ K E]
     {Q : Ideal (𝓞 E)} [Q.IsPrime] {φ : E ≃ₐ[ℚ] E} (hφ : IsArithFrobAt ℤ φ Q)

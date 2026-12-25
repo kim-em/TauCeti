@@ -6,45 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Multiquadratic.Subfield.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative degrees in the multiquadratic subfield lattice
 
-For square roots `root i` of radicands `d i` over a field `K` with `2 ≠ 0`, square-class
-independence makes `M = K(rootᵢ : i)` Galois with group `(ℤ/2)ⁿ`, and the order-reversing
-bijection `TauCeti.Multiquadratic.intermediateFieldEquivSubmodule` matches each intermediate field
-`F` of `M / K` with an `𝔽₂`-subspace `U` of `ι → ℤ/2`
-(`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice`).
-`TauCeti.NumberTheory.Multiquadratic.Subfield.Degree` records the **absolute** degree
-`[F : K] = 2 ^ (n - dim U)`; this file records the complementary **relative** degree of the whole
-multiquadratic field over `F`.
+For square roots $`\operatorname{root}(i)` of radicands $`d(i)` over a field $`K` with $`2 \ne 0`,
+square-class independence makes $`M = K(\operatorname{root}_i : i)` Galois with group
+$`(\mathbb{Z}/2)^n`, and the order-reversing bijection
+{name}`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule` matches each intermediate field $`F`
+of $`M / K` with an $`\mathbb{F}_2`-subspace $`U` of $`\iota \to \mathbb{Z}/2`
+({module}`TauCeti.NumberTheory.Multiquadratic.Subfield.Lattice`).
+{module}`TauCeti.NumberTheory.Multiquadratic.Subfield.Degree` records the *absolute* degree
+$`[F : K] = 2^{n - \dim U}`; this file records the complementary *relative* degree of the whole
+multiquadratic field over $`F`.
 
-The tower law `[M : K] = [F : K] · [M : F]` turns the absolute reading `[F : K] · 2 ^ dim U = 2ⁿ`
-into the relative one: cancelling `[F : K]` leaves
+The tower law $`[M : K] = [F : K] \cdot [M : F]` turns the absolute reading
+$`[F : K] \cdot 2^{\dim U} = 2^n` into the relative one: cancelling $`[F : K]` leaves
 
-`[M : F] = 2 ^ dim U`.
+$`[M : F] = 2^{\dim U}`.
 
-So the two codimensions are genuinely complementary — `[F : K]` grows with the codimension of `U`,
-`[M : F]` grows with its dimension, and their product is the full degree `2ⁿ`. The headline reading
-is the dual of the "quadratic subfields are the hyperplanes" characterisation: `M` is quadratic
-over `F` exactly when `U` is a line, `dim U = 1`. In particular, over any quadratic subfield of a
-degree-`2ⁿ` multiquadratic field, the multiquadratic field itself has degree `2 ^ (n - 1)`, the
-relative degree the genus-field constructions consume.
+So the two codimensions are genuinely complementary — $`[F : K]` grows with the codimension of $`U`,
+$`[M : F]` grows with its dimension, and their product is the full degree $`2^n`. The headline
+reading is the dual of the "quadratic subfields are the hyperplanes" characterisation: $`M` is
+quadratic over $`F` exactly when $`U` is a line, $`\dim U = 1`. In particular, over any quadratic
+subfield of a degree-$`2^n` multiquadratic field, the multiquadratic field itself has degree
+$`2^{n - 1}`, the relative degree the genus-field constructions consume.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.finiteDimensional_top_over_intermediateField`: `M` is finite-dimensional
-  over any intermediate field `F`, the instance the relative degrees are read against.
-* `TauCeti.Multiquadratic.finrank_intermediateField_mul_finrank_top`: the tower identity
-  `[F : K] · [M : F] = 2ⁿ`.
-* `TauCeti.Multiquadratic.finrank_top_over_intermediateField`: `[M : F] = 2 ^ dim U`, the relative
-  degree of `M` over an intermediate field `F` through the dimension of its subspace `U`.
-* `TauCeti.Multiquadratic.finrank_top_over_intermediateField_eq_two_iff`: `M` is quadratic over `F`
-  exactly when `U` is a line, `dim U = 1`.
-* `TauCeti.Multiquadratic.finrank_top_over_intermediateField_of_finrank_eq_two`: over a quadratic
-  subfield, `[M : F] = 2 ^ (n - 1)`.
-* `TauCeti.Multiquadratic.finrank_top_over_adjoin_range_ne`: `M` is quadratic over the compositum
-  of all but one of its roots.
+* {forward}`TauCeti.Multiquadratic.finiteDimensional_top_over_intermediateField`: $`M` is
+  finite-dimensional over any intermediate field $`F`, the instance the relative degrees are read
+  against.
+* {forward}`TauCeti.Multiquadratic.finrank_intermediateField_mul_finrank_top`: the tower identity
+  $`[F : K] \cdot [M : F] = 2^n`.
+* {forward}`TauCeti.Multiquadratic.finrank_top_over_intermediateField`: $`[M : F] = 2^{\dim U}`, the
+  relative degree of $`M` over an intermediate field $`F` through the dimension of its subspace
+  $`U`.
+* {forward}`TauCeti.Multiquadratic.finrank_top_over_intermediateField_eq_two_iff`: $`M` is quadratic
+  over $`F` exactly when $`U` is a line, $`\dim U = 1`.
+* {forward}`TauCeti.Multiquadratic.finrank_top_over_intermediateField_of_finrank_eq_two`: over a
+  quadratic subfield, $`[M : F] = 2^{n - 1}`.
+* {forward}`TauCeti.Multiquadratic.finrank_top_over_adjoin_range_ne`: $`M` is quadratic over the
+  compositum of all but one of its roots.
 
 ## Provenance
 
@@ -52,7 +58,7 @@ The subfield/subspace dictionary and the absolute-degree reading this refines ar
 [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
 L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The relative-degree
 reading assembles that absolute reading with Mathlib's tower law
-(`Module.finrank_mul_finrank`).
+({name}`Module.finrank_mul_finrank`).
 -/
 
 public section
@@ -72,10 +78,10 @@ theorem finiteDimensional_top_over_intermediateField [Finite ι]
   haveI := finiteDimensional_adjoin_range hroot
   Module.Finite.of_restrictScalars_finite K F (adjoin K (Set.range root))
 
-/-- **The tower identity `[F : K] · [M : F] = 2ⁿ`.** Under square-class independence, an
-intermediate field `F` of `M = K(rootᵢ : i)` and the whole multiquadratic field multiply their
-degrees to the full degree `2 ^ |ι|`: the absolute degree `[F : K]` times the relative degree
-`[M : F]`. -/
+/-- *The tower identity $`[F : K] \cdot [M : F] = 2^n`.* Under square-class independence, an
+intermediate field {lean}`F` of $`M = K(\operatorname{root}_i : i)` and the whole multiquadratic
+field multiply their degrees to the full degree $`2^{|\iota|}`: the absolute degree $`[F : K]` times
+the relative degree $`[M : F]`. -/
 theorem finrank_intermediateField_mul_finrank_top [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -84,11 +90,12 @@ theorem finrank_intermediateField_mul_finrank_top [Finite ι] [NeZero (2 : K)]
   rw [Module.finrank_mul_finrank K F (adjoin K (Set.range root)),
     finrank_adjoin_range hroot hindep]
 
-/-- **The relative degree of a multiquadratic field over an intermediate field.** Under square-class
-independence, the whole multiquadratic field `M = K(rootᵢ : i)` has degree `2 ^ dim U` over an
-intermediate field `F`, where `U` is the `𝔽₂`-subspace of `ι → ℤ/2` attached to `F`. This is the
-reciprocal partner of `TauCeti.Multiquadratic.finrank_intermediateField_eq_two_pow`: `[F : K]` reads
-the codimension of `U`, `[M : F]` reads its dimension, and their product is the full degree. -/
+/-- *The relative degree of a multiquadratic field over an intermediate field.* Under square-class
+independence, the whole multiquadratic field $`M = K(\operatorname{root}_i : i)` has degree
+$`2^{\dim U}` over an intermediate field {lean}`F`, where $`U` is the $`\mathbb{F}_2`-subspace of
+$`\iota \to \mathbb{Z}/2` attached to {lean}`F`. This is the reciprocal partner of
+{name}`TauCeti.Multiquadratic.finrank_intermediateField_eq_two_pow`: $`[F : K]` reads the
+codimension of $`U`, $`[M : F]` reads its dimension, and their product is the full degree. -/
 theorem finrank_top_over_intermediateField [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -101,11 +108,12 @@ theorem finrank_top_over_intermediateField [Finite ι] [NeZero (2 : K)]
   rw [finrank_intermediateField_mul_finrank_top hroot hindep F,
     ← finrank_mul_two_pow_finrank_intermediateFieldEquivSubmodule hroot hindep F]
 
-/-- **`M` is quadratic over `F` exactly when its subspace is a line.** Under square-class
-independence, the multiquadratic field `M = K(rootᵢ : i)` has degree `2` over an intermediate field
-`F` exactly when the `𝔽₂`-subspace `U` of `ι → ℤ/2` attached to `F` is a line, `dim U = 1`. This is
-the dual of "the quadratic subfields are the hyperplanes"
-(`TauCeti.Multiquadratic.finrank_intermediateField_eq_two_iff`). -/
+/-- *$`M` is quadratic over {lean}`F` exactly when its subspace is a line.* Under square-class
+independence, the multiquadratic field $`M = K(\operatorname{root}_i : i)` has degree $`2` over an
+intermediate field {lean}`F` exactly when the $`\mathbb{F}_2`-subspace $`U` of
+$`\iota \to \mathbb{Z}/2` attached to {lean}`F` is a line, $`\dim U = 1`. This is the dual of "the
+quadratic subfields are the hyperplanes"
+({name}`TauCeti.Multiquadratic.finrank_intermediateField_eq_two_iff`). -/
 theorem finrank_top_over_intermediateField_eq_two_iff [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -121,10 +129,10 @@ theorem finrank_top_over_intermediateField_eq_two_iff [Finite ι] [NeZero (2 : K
   · intro h
     rw [h, pow_one]
 
-/-- **The relative degree over a quadratic subfield is `2 ^ (n - 1)`.** Under square-class
-independence, over any quadratic subfield `F` of the degree-`2ⁿ` multiquadratic field
-`M = K(rootᵢ : i)`, the multiquadratic field itself has degree `2 ^ (|ι| - 1)`. This is the relative
-degree that the genus-field constructions read off over the quadratic base. -/
+/-- *The relative degree over a quadratic subfield is $`2^{n - 1}`.* Under square-class
+independence, over any quadratic subfield {lean}`F` of the degree-$`2^n` multiquadratic field
+$`M = K(\operatorname{root}_i : i)`, the multiquadratic field itself has degree $`2^{|\iota| - 1}`.
+This is the relative degree that the genus-field constructions read off over the quadratic base. -/
 theorem finrank_top_over_intermediateField_of_finrank_eq_two [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))
@@ -135,11 +143,12 @@ theorem finrank_top_over_intermediateField_of_finrank_eq_two [Finite ι] [NeZero
   have := (finrank_intermediateField_eq_two_iff hroot hindep F).mp hF
   omega
 
-/-- **A multiquadratic field is quadratic over the compositum of all but one of its roots.** If the
-square-class independent roots `root i` generate the whole field `L` over `K`, then omitting the
-root indexed by `i` leaves a subfield of index two: the absolute degrees are `2 ^ |ι|` and
-`2 ^ (|ι| - 1)`, so the tower law gives relative degree `2`. This is the transverse degree the
-genus-field constructions read off at the prime belonging to the omitted root. -/
+/-- *A multiquadratic field is quadratic over the compositum of all but one of its roots.* If the
+square-class independent roots {lean}`root i` generate the whole field {lean}`L` over {lean}`K`,
+then omitting the root indexed by {lean}`i` leaves a subfield of index two: the absolute degrees are
+$`2^{|\iota|}` and $`2^{|\iota| - 1}`, so the tower law gives relative degree $`2`. This is the
+transverse degree the genus-field constructions read off at the prime belonging to the omitted root.
+-/
 theorem finrank_top_over_adjoin_range_ne [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i))

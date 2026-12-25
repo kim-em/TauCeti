@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.NumberField.CMField
 
+set_option doc.verso true
+
 /-!
 # Absolute norms of principal ideals in CM fields
 
@@ -22,8 +24,8 @@ namespace TauCeti
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- If `δ * conj δ = N` in a CM field, the absolute norm of the ideal `(δ)` is `N` raised
-to the number of infinite places. -/
+/-- If $`\delta \cdot \operatorname{conj}(\delta) = N` in a CM field, the absolute norm of the ideal
+$`(\delta)` is {lean}`N` raised to the number of infinite places. -/
 theorem absNorm_span_singleton_of_mul_complexConj_eq_natCast {δ : 𝓞 E} {N : ℕ}
     (hδ : (δ : E) * complexConj E (δ : E) = N) :
     Ideal.absNorm (Ideal.span {δ}) = N ^ Fintype.card (InfinitePlace E) := by

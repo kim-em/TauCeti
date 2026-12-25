@@ -9,37 +9,45 @@ public import TauCeti.NumberTheory.Multiquadratic.Degree
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
 public import Mathlib.Data.Int.NatAbs
 public import Mathlib.RingTheory.Int.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-class independence of prime discriminants
 
-Genus theory builds the genus field of `ℚ(√d)` as the
-compositum of the quadratic fields `ℚ(√D*)` over the **prime discriminants** `D*` dividing the
-discriminant of `ℚ(√d)`. To know this compositum is multiquadratic of full degree `2ᵗ` (and so
-to apply the degree theorem `TauCeti.Multiquadratic.finrank_adjoin_range`), one needs the prime
-discriminants to be **square-class independent**: no nonempty subset product of their radicands
-is a rational square.
+Genus theory builds the genus field of $`\mathbb{Q}(\sqrt{d})` as the compositum of the quadratic
+fields $`\mathbb{Q}(\sqrt{D}^*)` over the *prime discriminants* $`D^*` dividing the discriminant of
+$`\mathbb{Q}(\sqrt{d})`. To know this compositum is multiquadratic of full degree $`2^t` (and so to
+apply the degree theorem {name}`TauCeti.Multiquadratic.finrank_adjoin_range`), one needs the prime
+discriminants to be *square-class independent*: no nonempty subset product of their radicands is a
+rational square.
 
 This file supplies that independence. The natural prime-discriminant criterion is that the family
-is injective and does not contain all three even prime discriminants `-4`, `8`, and `-8`: those
-three radicands multiply to the square `4`, while every proper subfamily of the even radicands is
+is injective and does not contain all three even prime discriminants $`-4`, $`8`, and $`-8`: those
+three radicands multiply to the square $`4`, while every proper subfamily of the even radicands is
 independent. The fundamental-discriminant specialization has at most one even factor, hence
 satisfies this criterion automatically.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.squarefree_prod_primeDiscriminantRadicands_of_pairwise_isCoprime`: a
-  subset product of pairwise coprime prime-discriminant radicands is squarefree.
-* `TauCeti.Multiquadratic.isCoprime_primeDiscriminantRadicand`: the radicands of two distinct
-  prime discriminants are coprime except for the pair `8`, `-8`.
-* `TauCeti.Multiquadratic.not_isSquare_prod_primeDiscriminantRadicands`: for an injective family
-  of prime discriminants not containing all of `-4`, `8`, and `-8`, no nonempty subset product of
-  their radicands is a rational square — square-class independence in the form the degree theorem
-  consumes.
-* `TauCeti.Multiquadratic.finrank_adjoin_roots_primeDiscriminantRadicands`: the multiquadratic
-  compositum of the roots of `radicand D i` over such a family has degree `2^|ι|`.
-* The `_of_forall_isEvenPrimeDiscriminant_eq` variants: the same independence and degree
-  theorems under an `at most one even prime discriminant` hypothesis.
+* {forward}`TauCeti.Multiquadratic.squarefree_prod_primeDiscriminantRadicands_of_pairwise_isCoprime`:
+  a subset product of pairwise coprime prime-discriminant radicands is squarefree.
+* {forward}`TauCeti.Multiquadratic.isCoprime_primeDiscriminantRadicand`: the radicands of two
+  distinct prime discriminants are coprime except for the pair $`8`, $`-8`.
+* {forward}`TauCeti.Multiquadratic.not_isSquare_prod_primeDiscriminantRadicands`: for an injective
+  family of prime discriminants not containing all of $`-4`, $`8`, and $`-8`, no nonempty subset
+  product of their radicands is a rational square — square-class independence in the form the degree
+  theorem consumes.
+* {forward}`TauCeti.Multiquadratic.finrank_adjoin_roots_primeDiscriminantRadicands`: the
+  multiquadratic compositum of the roots of $`\operatorname{radicand}(D, i)` over such a family has
+  degree $`2^{|\iota|}`.
+* The variants
+  {forward}`TauCeti.Multiquadratic.not_isSquare_prod_primeDiscriminantRadicands_of_forall_isEvenPrimeDiscriminant_eq`
+  and
+  {forward}`TauCeti.Multiquadratic.finrank_adjoin_roots_primeDiscriminantRadicands_of_forall_isEvenPrimeDiscriminant_eq`:
+  the same independence and degree theorems under an "at most one even prime discriminant"
+  hypothesis.
 -/
 
 public section
@@ -48,7 +56,7 @@ open scoped Function
 
 namespace TauCeti.Multiquadratic
 
-/-- Products over odd prime-discriminant radicands, with no `-4` radicand, are not `-1`. -/
+/-- Products over odd prime-discriminant radicands, with no $`-4` radicand, are not $`-1`. -/
 private theorem prod_primeDiscriminantRadicands_ne_neg_one {ι : Type*} {D : ι → ℤ}
     (hD : ∀ i, IsPrimeDiscriminant (D i)) {S : Finset ι} (hno_neg_four : ∀ i ∈ S, D i ≠ -4) :
     (∏ i ∈ S, primeDiscriminantRadicand (D i)) ≠ -1 := by
@@ -68,9 +76,9 @@ private theorem prod_primeDiscriminantRadicands_ne_neg_one {ι : Type*} {D : ι 
   · rw [Finset.not_nonempty_iff_eq_empty.mp hS] at hprod
     norm_num at hprod
 
-/-- **Squarefreeness of a subset product of prime-discriminant radicands.** A product over `S` of
-prime-discriminant radicands is squarefree as soon as the selected radicands are pairwise coprime.
-Only the discriminants indexed by `S` are constrained. -/
+/-- *Squarefreeness of a subset product of prime-discriminant radicands.* A product over {lean}`S`
+of prime-discriminant radicands is squarefree as soon as the selected radicands are pairwise
+coprime. Only the discriminants indexed by {lean}`S` are constrained. -/
 theorem squarefree_prod_primeDiscriminantRadicands_of_pairwise_isCoprime {ι : Type*}
     {D : ι → ℤ} {S : Finset ι} (hD : ∀ i ∈ S, IsPrimeDiscriminant (D i))
     (hcop : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
@@ -92,7 +100,7 @@ private theorem not_isSquare_prod_primeDiscriminantRadicands_of_pairwise_isCopri
   exact (squarefree_prod_primeDiscriminantRadicands_of_pairwise_isCoprime
       (fun i _ => hD i) hcop).isSquare_intCast_rat_iff_eq_one.not.mpr hne_one
 
-/-- A product of prime-discriminant radicands is not `1` as soon as the discriminant family is
+/-- A product of prime-discriminant radicands is not $`1` as soon as the discriminant family is
 injective and the selected set is nonempty. -/
 private theorem prod_primeDiscriminantRadicands_ne_one_of_nonempty {ι : Type*} {D : ι → ℤ}
     (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D) {S : Finset ι}
@@ -118,10 +126,10 @@ Apart from the squarefreeness theorem, the block of helpers above is intentional
 file; the public API continues with the coprimality theorem below.
 -/
 
-/-- **Coprimality of distinct prime-discriminant radicands.** The radicands of two distinct prime
-discriminants are coprime except for the ordered exceptional pairs `8`, `-8` and `-8`, `8`.
-Their absolute values are `1`, `2` (the even radicands), or distinct odd primes (the odd ones);
-the only non-coprime distinct even radicands are `2` and `-2`. -/
+/-- *Coprimality of distinct prime-discriminant radicands.* The radicands of two distinct prime
+discriminants are coprime except for the ordered exceptional pairs $`8`, $`-8` and $`-8`, $`8`.
+Their absolute values are $`1`, $`2` (the even radicands), or distinct odd primes (the odd ones);
+the only non-coprime distinct even radicands are $`2` and $`-2`. -/
 theorem isCoprime_primeDiscriminantRadicand {D E : ℤ}
     (hD : IsPrimeDiscriminant D) (hE : IsPrimeDiscriminant E) (hDE : D ≠ E)
     (hnot : ¬ ((D = 8 ∧ E = -8) ∨ (D = -8 ∧ E = 8))) :
@@ -147,9 +155,9 @@ theorem isCoprime_primeDiscriminantRadicand {D E : ℤ}
         oddPrimeDiscriminant_natAbs]
       exact (Nat.coprime_primes hp hq).mpr fun h => hDE (by rw [h])
 
-/-- Square-class independence in the exceptional even case where `S` carries indices for both `8`
-and `-8` but none for `-4`: the product of the radicands `primeDiscriminantRadicand (D i)` over `S`
-is not a rational square. -/
+/-- Square-class independence in the exceptional even case where {lean}`S` carries indices for both
+$`8` and $`-8` but none for $`-4`: the product of the radicands
+$`\operatorname{primeDiscriminantRadicand}(D(i))` over {lean}`S` is not a rational square. -/
 private theorem not_isSquare_prod_primeDiscriminantRadicands_of_mem_eight_neg_eight {ι : Type*}
     {D : ι → ℤ} (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D)
     {S : Finset ι} (hno4S : ∀ i ∈ S, D i ≠ -4) (hboth : (∃ i ∈ S, D i = 8) ∧ (∃ i ∈ S, D i = -8)) :
@@ -193,11 +201,12 @@ private theorem not_isSquare_prod_primeDiscriminantRadicands_of_mem_eight_neg_ei
   rw [mul_div_cancel_left₀ _ (by norm_num : (4 : ℚ) ≠ 0)] at hdiv
   exact hnot_negP hdiv
 
-/-- **Square-class independence of prime discriminants.** Let `D : ι → ℤ` be an injective family
-of prime discriminants which does not contain all three even prime discriminants `-4`, `8`, and
-`-8`. Then no nonempty subset product of the radicands `primeDiscriminantRadicand (D i)` is a
-rational square. This is the `hindep` hypothesis the multiquadratic degree theorem
-`finrank_adjoin_range` consumes, applied to the genus-field generators. -/
+/-- *Square-class independence of prime discriminants.* Let $`D : \iota \to \mathbb{Z}` be an
+injective family of prime discriminants which does not contain all three even prime discriminants
+$`-4`, $`8`, and $`-8`. Then no nonempty subset product of the radicands
+$`\operatorname{primeDiscriminantRadicand}(D(i))` is a rational square. This is the square-class
+independence hypothesis the multiquadratic degree theorem {name}`finrank_adjoin_range` consumes,
+applied to the genus-field generators. -/
 theorem not_isSquare_prod_primeDiscriminantRadicands {ι : Type*} (D : ι → ℤ)
     (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D)
     (heven : ¬ ((∃ i, D i = -4) ∧ (∃ i, D i = 8) ∧ (∃ i, D i = -8))) :
@@ -218,7 +227,7 @@ theorem not_isSquare_prod_primeDiscriminantRadicands {ι : Type*} (D : ι → �
         · exact hboth ⟨⟨j, hj, hj8⟩, ⟨i, hi, him8⟩⟩)
 
 /-- A prime-discriminant family with at most one even prime discriminant cannot contain the three
-even prime discriminants `-4`, `8`, and `-8` simultaneously.
+even prime discriminants $`-4`, $`8`, and $`-8` simultaneously.
 
 The hypothesis is stated extensionally: any two indices whose discriminants are even prime
 discriminants must carry the same discriminant value. This is the form supplied by the
@@ -234,15 +243,15 @@ theorem not_all_three_evenPrimeDiscriminants_of_forall_isEvenPrimeDiscriminant_e
       (hi8.symm ▸ isEvenPrimeDiscriminant_eight)
   omega
 
-/-- **Square-class independence for prime-discriminant families with at most one even factor.**
-Let `D : ι → ℤ` be an injective family of prime discriminants, and assume any two even prime
-discriminants in the family are equal as integers. Then no nonempty subset product of the
-associated radicands `primeDiscriminantRadicand (D i)` is a rational square.
+/-- *Square-class independence for prime-discriminant families with at most one even factor.* Let
+$`D : \iota \to \mathbb{Z}` be an injective family of prime discriminants, and assume any two even
+prime discriminants in the family are equal as integers. Then no nonempty subset product of the
+associated radicands $`\operatorname{primeDiscriminantRadicand}(D(i))` is a rational square.
 
 This is the genus-field specialization of
-`not_isSquare_prod_primeDiscriminantRadicands`: the prime discriminants dividing a quadratic
+{name}`not_isSquare_prod_primeDiscriminantRadicands`: the prime discriminants dividing a quadratic
 discriminant have at most one even member, so the exceptional product
-`(-1) * 2 * (-2) = 4` cannot occur. -/
+$`(-1) \cdot 2 \cdot (-2) = 4` cannot occur. -/
 theorem not_isSquare_prod_primeDiscriminantRadicands_of_forall_isEvenPrimeDiscriminant_eq
     {ι : Type*} (D : ι → ℤ) (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D)
     (heven_unique : ∀ i j,
@@ -252,12 +261,13 @@ theorem not_isSquare_prod_primeDiscriminantRadicands_of_forall_isEvenPrimeDiscri
   exact not_isSquare_prod_primeDiscriminantRadicands D hD hinj
     (not_all_three_evenPrimeDiscriminants_of_forall_isEvenPrimeDiscriminant_eq heven_unique)
 
-/-- **Full degree for adjoining roots of prime-discriminant radicands.** Over any field `L ⊇ ℚ`
-carrying square roots `root i` of the radicands of an injective family of prime discriminants not
-containing all three even prime discriminants, the compositum `ℚ(root i : i)` has degree `2^|ι|`.
-In a later genus-field specialization, the chosen roots will be identified with the genus-field
-generators. This is the prime-discriminant instance of `finrank_adjoin_range`, fed the
-square-class independence `not_isSquare_prod_primeDiscriminantRadicands`. -/
+/-- *Full degree for adjoining roots of prime-discriminant radicands.* Over any field
+$`L \supseteq \mathbb{Q}` carrying square roots $`\operatorname{root}(i)` of the radicands of an
+injective family of prime discriminants not containing all three even prime discriminants, the
+compositum $`\mathbb{Q}(\operatorname{root}(i) : i)` has degree $`2^{|\iota|}`. In a later
+genus-field specialization, the chosen roots will be identified with the genus-field generators.
+This is the prime-discriminant instance of {name}`finrank_adjoin_range`, fed the square-class
+independence {name}`not_isSquare_prod_primeDiscriminantRadicands`. -/
 theorem finrank_adjoin_roots_primeDiscriminantRadicands {ι : Type*} [Finite ι]
     {L : Type*} [Field L] [Algebra ℚ L] (D : ι → ℤ)
     (hD : ∀ i, IsPrimeDiscriminant (D i)) (hinj : Function.Injective D)
@@ -267,10 +277,10 @@ theorem finrank_adjoin_roots_primeDiscriminantRadicands {ι : Type*} [Finite ι]
   finrank_adjoin_range hroot
     (not_isSquare_prod_primeDiscriminantRadicands D hD hinj heven)
 
-/-- **Full degree for adjoining roots of prime-discriminant radicands with at most one even
-factor.** If `D : ι → ℤ` is an injective finite family of prime discriminants with at most one
-even member, then adjoining square roots of the associated radicands gives a multiquadratic field
-of degree `2 ^ Nat.card ι`.
+/-- *Full degree for adjoining roots of prime-discriminant radicands with at most one even factor.*
+If $`D : \iota \to \mathbb{Z}` is an injective finite family of prime discriminants with at most one
+even member, then adjoining square roots of the associated radicands gives a multiquadratic field of
+degree {lean}`2 ^ Nat.card ι`.
 
 This is the degree theorem in the form needed for genus-field generator lists coming from prime
 discriminants of a quadratic discriminant. -/
@@ -285,7 +295,7 @@ theorem finrank_adjoin_roots_primeDiscriminantRadicands_of_forall_isEvenPrimeDis
     (not_all_three_evenPrimeDiscriminants_of_forall_isEvenPrimeDiscriminant_eq heven_unique) root
     hroot
 
-/-- **Worked example.** The prime discriminants `-4` and `5` divide the discriminant `-20` of
+/-- *Worked example.* The prime discriminants `-4` and `5` divide the discriminant `-20` of
 `ℚ(√-5)`, and are its genus-field generators (`ℚ(√-5)` has genus field `ℚ(√-1, √5)`). They are
 square-class independent: no nonempty subset product of their radicands `-1` and `5` is a
 rational square. -/

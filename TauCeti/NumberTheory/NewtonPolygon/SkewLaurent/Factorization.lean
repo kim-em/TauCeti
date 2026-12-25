@@ -12,22 +12,24 @@ import Mathlib.Data.Finsupp.Indicator
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Basic
 
+set_option doc.verso true
+
 /-!
 # Formal threshold slope factorization of skew Laurent operators
 
-Over a division ring `K` with a sequentially complete `ℤ`-invariant additive valuation `v`, any
-skew Laurent operator `P ∈ K[Φ, Φ⁻¹; σ]` with singleton Newton face `{d}` at geometric slope `γ`
-factors uniquely as `P = Q * R` (`Q` supported in `≥ 0` of face `{0}`; `R` supported in `≤ d`
-with `R_d = 1` of face `{d}`), and symmetrically as `P = R' * Q'` (`Q'` with constant term `1`).
-At every geometric slope, each factor carries the slopes on one side of `γ` and has multiplicity
-zero on the other.
+Over a division ring $`K` with a sequentially complete $`\mathbb{Z}`-invariant additive valuation
+$`v`, any skew Laurent operator $`P \in K[\Phi, \Phi^{-1}; \sigma]` with singleton Newton face
+$`\{d\}` at geometric slope $`\gamma` factors uniquely as $`P = Q \cdot R` ($`Q` supported in
+$`\ge 0` of face $`\{0\}`; $`R` supported in $`\le d` with $`R_d = 1` of face $`\{d\}`), and
+symmetrically as $`P = R' \cdot Q'` ($`Q'` with constant term $`1`). At every geometric slope, each
+factor carries the slopes on one side of $`\gamma` and has multiplicity zero on the other.
 
 ## References
 
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §§2.2.2–2.3.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci. Toulouse
-  Math. (6) **16** (2007), §§1.3–1.4, Proposition 1.3 and Corollary 1.5.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §§2.2.2–2.3.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci. Toulouse
+  Math. (6) *16* (2007), §§1.3–1.4, Proposition 1.3 and Corollary 1.5.
 -/
 
 public noncomputable section
@@ -38,9 +40,9 @@ namespace SkewMonoidAlgebra
 
 section WindowLimit
 
-/-- A sequence of skew Laurent operators supported in a fixed finite window `[a, b]` whose
+/-- A sequence of skew Laurent operators supported in a fixed finite window $`[a, b]` whose
 consecutive differences satisfy linearly growing tilted valuation bounds converges in the tilted
-valuation topology to an operator supported in `[a, b]`. -/
+valuation topology to an operator supported in $`[a, b]`. -/
 theorem exists_limit_of_isTiltedBound_succ {K : Type*} [Ring K]
     {v : AddValuation K (WithTop ℝ)}
     (hcomplete : v.IsSeqComplete)
@@ -81,8 +83,9 @@ theorem exists_limit_of_isTiltedBound_succ {K : Type*} [Ring K]
   · rw [hsupp n i (by simp [Finset.mem_Icc] at hi; omega), sub_zero, v.map_zero]
     exact le_top
 
-/-- If `Qm → Q`, `Rm → R`, and `Qm * Rm → P` in the tilted valuation topology while `Qm` stays
-uniformly tilted-bounded below, then `Q * R = P`. -/
+/-- If {lean}`Qm` $`\to Q`, {lean}`Rm` $`\to R`, and {lean}`fun n => Qm n * Rm n` $`\to P` in the
+tilted valuation topology while {lean}`Qm` stays uniformly tilted-bounded below, then
+$`Q \cdot R = P`. -/
 theorem mul_eq_of_tendsto_isTiltedBound {K : Type*} [DivisionRing K]
     [MulSemiringAction (Multiplicative ℤ) K] {v : AddValuation K (WithTop ℝ)}
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
@@ -352,7 +355,7 @@ private theorem eq_of_mul_eq_of_isTiltedBound_one
       zero_sub, v.map_neg] at hbi
     rw [hvj, WithTop.coe_le_coe] at hbi; linarith
 
-/-- Uniqueness of the right-monic threshold factorization at a singleton Newton face `{d}`. -/
+/-- Uniqueness of the right-monic threshold factorization at a singleton Newton face $`\{d\}`. -/
 theorem eq_of_mul_eq_of_newtonFace_eq_singleton
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
     {γ : ℝ} {d : ℤ} {Q₁ R₁ Q₂ R₂ : SkewMonoidAlgebra K (Multiplicative ℤ)}
@@ -385,8 +388,9 @@ theorem eq_of_mul_eq_of_newtonFace_eq_singleton
   exact ⟨by dsimp [Q₁', Q₂'] at hQ'
             rw [← one_mul Q₁, ← hu, mul_assoc, hQ', ← mul_assoc, hu, one_mul], hR⟩
 
-/-- Existence and uniqueness of the right-monic threshold factorization at `{d}`: `P = Q * R`
-with `Q` supported in `≥ 0` of face `{0}` and `R` supported in `≤ d` (`R_d = 1`) of face `{d}`. -/
+/-- Existence and uniqueness of the right-monic threshold factorization at $`\{d\}`:
+$`P = Q \cdot R` with $`Q` supported in $`\ge 0` of face $`\{0\}` and $`R` supported in $`\le d`
+($`R_d = 1`) of face $`\{d\}`. -/
 theorem existsUnique_mul_of_newtonFace_eq_singleton
     (hcomplete : v.IsSeqComplete)
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
@@ -438,7 +442,7 @@ private theorem newtonSlopeMultiplicity_split_of_add
       ⟨by rw [hmul σ, hr, add_zero], hr⟩⟩
 
 /-- A right-monic threshold factorization separates the Newton slope multiplicities below and
-above `γ`. -/
+above {lean}`γ`. -/
 theorem newtonSlopeMultiplicity_eq_of_mul_of_newtonFace_eq_singleton
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
     {P Q R : SkewMonoidAlgebra K (Multiplicative ℤ)} {γ : ℝ} {d : ℤ} (hPR : Q * R = P)
@@ -456,8 +460,8 @@ theorem newtonSlopeMultiplicity_eq_of_mul_of_newtonFace_eq_singleton
         (ne_zero_of_newtonFace_eq_singleton hRf))
     hQs hQf hRs hRf
 
-/-- A left threshold factorization `R * Q = P` separates the Newton slope multiplicities below
-and above `γ`. -/
+/-- A left threshold factorization $`R \cdot Q = P` separates the Newton slope multiplicities below
+and above {lean}`γ`. -/
 theorem newtonSlopeMultiplicity_eq_of_left_mul_of_newtonFace_eq_singleton
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
     {P R Q : SkewMonoidAlgebra K (Multiplicative ℤ)} {γ : ℝ} {d : ℤ} (hPR : R * Q = P)
@@ -592,7 +596,7 @@ private theorem leftFactorEquiv_spec_iff
     ← leftFactorEquiv_snd_supp_iff d p, ← leftFactorEquiv_snd_coeff_iff d p,
     ← leftFactorEquiv_snd_face_iff hv γ d p]
 
-/-- Uniqueness of the left threshold factorization at a singleton Newton face `{d}`. -/
+/-- Uniqueness of the left threshold factorization at a singleton Newton face $`\{d\}`. -/
 theorem eq_of_left_mul_eq_of_newtonFace_eq_singleton
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)
     {γ : ℝ} {d : ℤ} {R₁ Q₁ R₂ Q₂ : SkewMonoidAlgebra K (Multiplicative ℤ)}
@@ -623,8 +627,10 @@ theorem eq_of_left_mul_eq_of_newtonFace_eq_singleton
   have heq := (leftFactorEquiv K d).injective (Prod.ext h1 h2)
   exact ⟨congrArg Prod.fst heq, congrArg Prod.snd heq⟩
 
-/-- Existence and uniqueness of the left threshold factorization at `{d}`: `P = R * Q` with
-`R` supported in `≤ d` of face `{d}` and `Q` supported in `≥ 0` (`Q_0 = 1`) of face `{0}`. -/
+/-- Existence and uniqueness of the left threshold factorization at $`\{d\}`: $`P = R \cdot Q` with
+$`R` supported in $`\le d` of face $`\{d\}` and $`Q` supported in $`\ge 0` ($`Q_0 = 1`) of face
+$`\{0\}`.
+-/
 theorem existsUnique_left_mul_of_newtonFace_eq_singleton
     (hcomplete : v.IsSeqComplete)
     (hv : ∀ (a : Multiplicative ℤ) (x : K), v (a • x) = v x)

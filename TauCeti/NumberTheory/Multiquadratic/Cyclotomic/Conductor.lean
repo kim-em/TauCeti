@@ -11,31 +11,39 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.GaussSum
 import Mathlib.RingTheory.Prime
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor of a multiquadratic field
 
-The conductor of an abelian number field is the least level `m` of a cyclotomic field `ℚ(ζ_m)`
-containing it. This file computes it for quadratic and multiquadratic fields. For a fundamental
-discriminant `D`, a square root of `D` lies in `ℚ(ζ_m)` exactly when `|D| ∣ m`; so the conductor
-of `ℚ(√D)` is `|D|`. For squarefree integers `d₁, …, dₙ`, the multiquadratic field
-`ℚ(√d₁, …, √dₙ)` lies in `ℚ(ζ_m)` exactly when the least common multiple of the
-`|fundamentalDiscriminant dᵢ|` divides `m`, so that least common multiple is its conductor.
+The conductor of an abelian number field is the least level $`m` of a cyclotomic field
+$`\mathbb{Q}(\zeta_m)` containing it. This file computes it for quadratic and multiquadratic fields.
+For a fundamental discriminant $`D`, a square root of $`D` lies in $`\mathbb{Q}(\zeta_m)` exactly
+when $`|D| \mid m`; so the conductor of $`\mathbb{Q}(\sqrt{D})` is $`|D|`. For squarefree integers
+$`d_1, \ldots, d_n`, the multiquadratic field $`\mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` lies in
+$`\mathbb{Q}(\zeta_m)` exactly when the least common multiple of the
+{forward_lean (ns := TauCeti.Multiquadratic)}`|fundamentalDiscriminant dᵢ|` divides $`m`, so that
+least common multiple is its conductor.
 
-For the classical argument see D. A. Cox, *Primes of the Form x² + ny²*, §3.B, and
-K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 6.
+For the classical argument see D. A. Cox, _Primes of the Form x² + ny²_, §3.B, and
+K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 6.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.natAbs_dvd_of_adjoin_sqrt_le_cyclotomic`: inside a cyclotomic field of
-  level `n` with `|D| ∣ n`, a cyclotomic subfield of level `m ∣ n` containing `ℚ(√D)` has
-  `|D| ∣ m`.
-* `TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_dvd`: a square root of a fundamental
-  discriminant `D` lies in `ℚ(ζ_m)` if and only if `|D| ∣ m`.
-* `TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd`: a square root
-  of a squarefree integer `d` lies in `ℚ(ζ_m)` if and only if `|fundamentalDiscriminant d| ∣ m`.
-* `TauCeti.Multiquadratic.adjoin_range_le_adjoin_simple_iff_lcm_dvd`: `ℚ(√d₁, …, √dₙ) ⊆ ℚ(ζ_m)` if
-  and only if the least common multiple of the `|fundamentalDiscriminant dᵢ|` divides `m`.
+* {forward}`TauCeti.Multiquadratic.natAbs_dvd_of_adjoin_sqrt_le_cyclotomic`: inside a cyclotomic
+  field of level $`n` with $`|D| \mid n`, a cyclotomic subfield of level $`m \mid n` containing
+  $`\mathbb{Q}(\sqrt{D})` has $`|D| \mid m`.
+* {forward}`TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_dvd`: a square root of a fundamental
+  discriminant $`D` lies in $`\mathbb{Q}(\zeta_m)` if and only if $`|D| \mid m`.
+* {forward}`TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd`: a
+  square root of a squarefree integer $`d` lies in $`\mathbb{Q}(\zeta_m)` if and only if
+  {forward_lean (ns := TauCeti.Multiquadratic)}`|fundamentalDiscriminant d| ∣ m`.
+* {forward}`TauCeti.Multiquadratic.adjoin_range_le_adjoin_simple_iff_lcm_dvd`:
+  $`\mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n) \subseteq \mathbb{Q}(\zeta_m)` if and only if the
+  least common multiple of the
+  {forward_lean (ns := TauCeti.Multiquadratic)}`|fundamentalDiscriminant dᵢ|` divides $`m`.
 -/
 
 public section
@@ -44,9 +52,10 @@ open IntermediateField Polynomial
 
 namespace TauCeti.Multiquadratic
 
-/-- **A cyclotomic subfield containing `ℚ(√D)` has level divisible by `|D|`.** Let `K` be a
-cyclotomic field of level `n` and `D` a fundamental discriminant with `|D| ∣ n`. If the cyclotomic
-subfield `F` of `K` at a level `m ∣ n` contains a square root of `D`, then `|D| ∣ m`. -/
+/-- *A cyclotomic subfield containing $`\mathbb{Q}(\sqrt{D})` has level divisible by $`|D|`.* Let
+{lean}`K` be a cyclotomic field of level {lean}`n` and {lean}`D` a fundamental discriminant with
+$`|D| \mid n`. If the cyclotomic subfield {lean}`F` of {lean}`K` at a level $`m \mid n` contains a
+square root of {lean}`D`, then $`|D| \mid m`. -/
 theorem natAbs_dvd_of_adjoin_sqrt_le_cyclotomic {n m : ℕ} [NeZero n] {K : Type*} [Field K]
     [NumberField K] [IsCyclotomicExtension {n} ℚ K] {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (hDn : D.natAbs ∣ n) (hmn : m ∣ n) (F : IntermediateField ℚ K)
@@ -91,10 +100,10 @@ theorem natAbs_dvd_of_adjoin_sqrt_le_cyclotomic {n m : ℕ} [NeZero n] {K : Type
 
 variable {L : Type*} [Field L] [CharZero L] {m : ℕ} {ζ : L}
 
-/-- **The conductor of a quadratic field.** Let `D` be a fundamental discriminant and `ζ` a
-primitive `m`-th root of unity, `0 < m`, in a field of characteristic zero. A square root of `D`
-lies in `ℚ(ζ)` if and only if `|D| ∣ m`. Thus `ℚ(ζ_|D|)` is the least cyclotomic field
-containing `ℚ(√D)`. -/
+/-- *The conductor of a quadratic field.* Let {lean}`D` be a fundamental discriminant and {lean}`ζ`
+a primitive {lean}`m`-th root of unity, $`0 < m`, in a field of characteristic zero. A square root
+of {lean}`D` lies in $`\mathbb{Q}(\zeta)` if and only if $`|D| \mid m`. Thus
+$`\mathbb{Q}(\zeta_{|D|})` is the least cyclotomic field containing $`\mathbb{Q}(\sqrt{D})`. -/
 theorem mem_adjoin_simple_iff_natAbs_dvd (hm : 0 < m) (hζ : IsPrimitiveRoot ζ m) {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) {x : L} (hx : x ^ 2 = (D : L)) :
     x ∈ ℚ⟮ζ⟯ ↔ D.natAbs ∣ m := by
@@ -133,9 +142,10 @@ theorem mem_adjoin_simple_iff_natAbs_dvd (hm : 0 < m) (hζ : IsPrimitiveRoot ζ 
   exact natAbs_dvd_of_adjoin_sqrt_le_cyclotomic hD (dvd_mul_left _ _) (dvd_mul_right _ _)
     ℚ⟮μ⟯ hy (adjoin_simple_le_iff.mpr hymem)
 
-/-- **The conductor of the quadratic field of a squarefree integer.** Let `d` be squarefree and
-`ζ` a primitive `m`-th root of unity, `0 < m`, in a field of characteristic zero. A square root of
-`d` lies in `ℚ(ζ)` if and only if `|fundamentalDiscriminant d| ∣ m`. -/
+/-- *The conductor of the quadratic field of a squarefree integer.* Let {lean}`d` be squarefree and
+{lean}`ζ` a primitive {lean}`m`-th root of unity, $`0 < m`, in a field of characteristic zero. A
+square root of {lean}`d` lies in $`\mathbb{Q}(\zeta)` if and only if
+{lean}`|fundamentalDiscriminant d| ∣ m`. -/
 theorem mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd (hm : 0 < m)
     (hζ : IsPrimitiveRoot ζ m) {d : ℤ} (hd : Squarefree d) {x : L} (hx : x ^ 2 = (d : L)) :
     x ∈ ℚ⟮ζ⟯ ↔ (fundamentalDiscriminant d).natAbs ∣ m := by
@@ -149,10 +159,11 @@ theorem mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd (hm : 0 < m)
   push_cast
   ring
 
-/-- **The conductor of a multiquadratic field.** Let `d₁, …, dₙ` be squarefree integers with
-square roots `r i` in a field of characteristic zero, and let `ζ` be a primitive `m`-th root of
-unity, `0 < m`. Then `ℚ(r 1, …, r n) ⊆ ℚ(ζ)` if and only if the least common multiple of the
-`|fundamentalDiscriminant dᵢ|` divides `m`. -/
+/-- *The conductor of a multiquadratic field.* Let $`d_1, \ldots, d_n` be squarefree integers with
+square roots $`r(i)` in a field of characteristic zero, and let {lean}`ζ` be a primitive
+{lean}`m`-th root of unity, $`0 < m`. Then
+$`\mathbb{Q}(r 1, \ldots, r n) \subseteq \mathbb{Q}(\zeta)` if and only if the least common multiple
+of the {forward_lean}`|fundamentalDiscriminant dᵢ|` divides {lean}`m`. -/
 theorem adjoin_range_le_adjoin_simple_iff_lcm_dvd {ι : Type*} [Fintype ι] (hm : 0 < m)
     (hζ : IsPrimitiveRoot ζ m) {d : ι → ℤ} (hd : ∀ i, Squarefree (d i)) {r : ι → L}
     (hr : ∀ i, r i ^ 2 = (d i : L)) :
@@ -162,14 +173,14 @@ theorem adjoin_range_le_adjoin_simple_iff_lcm_dvd {ι : Type*} [Fintype ι] (hm 
     Finset.mem_univ, true_implies,
     fun i => mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd hm hζ (hd i) (hr i)]
 
-/-- **Worked example: the conductor of `ℚ(√-3)` is `3`.** -/
+/-- *Worked example: the conductor of `ℚ(√-3)` is `3`.* -/
 example (hm : 0 < m) (hζ : IsPrimitiveRoot ζ m) {x : L} (hx : x ^ 2 = -3) :
     x ∈ ℚ⟮ζ⟯ ↔ 3 ∣ m := by
   simpa [fundamentalDiscriminant_of_mod_four_eq_one] using
     mem_adjoin_simple_iff_natAbs_fundamentalDiscriminant_dvd hm hζ
       (d := -3) Int.prime_three.neg.squarefree (by rw [hx]; norm_num)
 
-/-- **Worked example: the conductor of `ℚ(√2, √3)` is `24`.** The fundamental discriminants of
+/-- *Worked example: the conductor of `ℚ(√2, √3)` is `24`.* The fundamental discriminants of
 `2` and `3` are `8` and `12`, whose least common multiple is `24`. -/
 example (hm : 0 < m) (hζ : IsPrimitiveRoot ζ m) {x y : L} (hx : x ^ 2 = 2) (hy : y ^ 2 = 3) :
     ℚ⟮x, y⟯ ≤ ℚ⟮ζ⟯ ↔ 24 ∣ m := by

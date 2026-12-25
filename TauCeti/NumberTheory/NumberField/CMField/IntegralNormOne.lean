@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral points of norm one in CM number fields
 
@@ -17,9 +19,11 @@ exactly the roots of unity. Thus triviality of an infinity type or a residue cha
 integral points of the norm-one torus can be tested on the roots of unity.
 
 This is Kronecker's theorem applied after transporting CM conjugation through each complex
-embedding. The application to cyclotomic CM fields is the step
-`New.Data.exists_zeta_pow_eq_of_isIntegral` in lsernau/grh-lean,
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` (`72fead1`).
+embedding. The application to cyclotomic CM fields is the step the source's lemma that an integral
+element of norm one is a power of a root of unity in lsernau/grh-lean,
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces-201] (commit 72fead1).
+
+[ChosenPlaces-201]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L201
 -/
 
 public section

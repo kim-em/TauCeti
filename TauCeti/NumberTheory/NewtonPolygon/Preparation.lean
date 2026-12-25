@@ -8,50 +8,56 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.Multiplicity
 public import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
 public import TauCeti.RingTheory.PowerSeries.Entire.Preparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slopes of normalised entire preparations
 
-Let `K` be a normed division ring whose norm comes from a real additive valuation `v` with base
-`b > 1`, so `‖x‖ = b ^ (-(v x).untop₀)` for `x ≠ 0`, and let `f` be an entire power series over `K`
-with `f(0) ≠ 0`. The Newton polygon of `f` starts at `0` and has a finite face of every real slope
-`σ`. Its right endpoint is the number of finite unit edges of slope at most `σ`, that is, the
-number `∑ᶠ s ∈ Set.Iic σ, f.newtonSlopeMultiplicity v s` of slopes at most `σ` counted with
-multiplicity. Consequently `f` is multiplicatively distinguished in exactly this degree at the
-radius `b ^ σ`.
+Let $`K` be a normed division ring whose norm comes from a real additive valuation $`v` with base
+$`b > 1`, so $`\|x\| = b^{-\operatorname{untop_0}(v(x))}` for $`x \ne 0`, and let $`f` be an entire
+power series over $`K` with $`f(0) \ne 0`. The Newton polygon of $`f` starts at $`0` and has a
+finite face of every real slope $`\sigma`. Its right endpoint is the number of finite unit edges of
+slope at most $`\sigma`, that is, the number
+$`\sum_{s \in (-\infty, \sigma]} \operatorname{newtonSlopeMultiplicity}(f, v, s)` of slopes at most
+$`\sigma` counted with multiplicity. Consequently $`f` is multiplicatively distinguished in exactly
+this degree at the radius $`b^{\sigma}`.
 
-Now let `K` be an ultrametric normed field. A normalised entire preparation `f = P * G` of `f` at
-`b ^ σ` in this degree, which exists when `K` is complete, splits the slopes of `f` at the cutoff
-`σ`. The polynomial factor `P` carries exactly the slopes at most `σ`, with their multiplicities,
-and the entire factor `G` carries exactly the slopes greater than `σ`. This is the scalar
-factorisation `f = Q_(≤σ) * S_(>σ)` behind the finite-slope decomposition of a compact operator.
+Now let $`K` be an ultrametric normed field. A normalised entire preparation $`f = P \cdot G` of
+$`f` at $`b^{\sigma}` in this degree, which exists when $`K` is complete, splits the slopes of $`f`
+at the cutoff $`\sigma`. The polynomial factor $`P` carries exactly the slopes at most $`\sigma`,
+with their multiplicities, and the entire factor $`G` carries exactly the slopes greater than
+$`\sigma`. This is the scalar factorisation $`f = Q_{\le\sigma} \cdot S_{>\sigma}` behind the
+finite-slope decomposition of a compact operator.
 
 The entire factor is characterised by its slopes: over a complete ultrametric field, an entire
-series with nonzero constant coefficient is a unit of the ring of series restricted at `b ^ σ`
-exactly when it has no slopes at most `σ`. Conversely, therefore, any factorisation `P * G` into a
-polynomial `P` with `P(0) = 1` and slopes at most `σ` and an entire `G` with `G(0) = 1` and no
-slopes at most `σ` is the normalised entire preparation of `P * G` at `b ^ σ`.
+series with nonzero constant coefficient is a unit of the ring of series restricted at $`b^{\sigma}`
+exactly when it has no slopes at most $`\sigma`. Conversely, therefore, any factorisation
+$`P \cdot G` into a polynomial $`P` with $`P(0) = 1` and slopes at most $`\sigma` and an entire $`G`
+with $`G(0) = 1` and no slopes at most $`\sigma` is the normalised entire preparation of
+$`P \cdot G` at $`b^{\sigma}`.
 
 ## Main results
 
-* `PowerSeries.IsEntire.isMulDistinguished_finsum_newtonSlopeMultiplicity`: an entire series
-  with nonzero constant coefficient is multiplicatively distinguished at `b ^ σ` in the degree
-  `∑ᶠ s ∈ Set.Iic σ, f.newtonSlopeMultiplicity v s`.
-* `TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_left` and
-  `TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_right`: the slope
-  multiplicities of the two factors of a normalised entire preparation at `b ^ σ`; in particular
-  the slopes of the polynomial factor are at most `σ`
-  (`TauCeti.PowerSeries.IsEntirePreparation.le_of_mem_newtonSlopes`).
-* `PowerSeries.IsEntire.isUnit_iff_forall_newtonSlopeMultiplicity_eq_zero`: units of the ring of
-  series restricted at `b ^ σ` are the entire series with no slopes at most `σ`.
-* `PowerSeries.IsEntire.isEntirePreparation_finsum_newtonSlopeMultiplicity`: a slope-separated
-  factorisation is the normalised entire preparation at the cutoff.
+* {forward}`PowerSeries.IsEntire.isMulDistinguished_finsum_newtonSlopeMultiplicity`: an entire
+  series with nonzero constant coefficient is multiplicatively distinguished at $`b^{\sigma}` in the
+  degree $`\sum_{s \in (-\infty, \sigma]} \operatorname{newtonSlopeMultiplicity}(f, v, s)`.
+* {forward}`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_left` and
+  {forward}`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_right`: the slope
+  multiplicities of the two factors of a normalised entire preparation at $`b^{\sigma}`; in
+  particular the slopes of the polynomial factor are at most $`\sigma`
+  ({forward}`TauCeti.PowerSeries.IsEntirePreparation.le_of_mem_newtonSlopes`).
+* {forward}`PowerSeries.IsEntire.isUnit_iff_forall_newtonSlopeMultiplicity_eq_zero`: units of the
+  ring of series restricted at $`b^{\sigma}` are the entire series with no slopes at most $`\sigma`.
+* {forward}`PowerSeries.IsEntire.isEntirePreparation_finsum_newtonSlopeMultiplicity`: a
+  slope-separated factorisation is the normalised entire preparation at the cutoff.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A, A3–A4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
 -/
 
@@ -68,10 +74,10 @@ variable {K : Type*} [NormedDivisionRing K]
 
 include hb hv
 
-/-- **The distinguished degree of an entire series is its number of small slopes.** An entire
-series `f` with `f(0) ≠ 0` is multiplicatively distinguished at the radius `b ^ σ` in the degree
-`∑ᶠ s ∈ Set.Iic σ, f.newtonSlopeMultiplicity v s`, the number of finite slopes of its Newton
-polygon at most `σ` counted with multiplicity. -/
+/-- *The distinguished degree of an entire series is its number of small slopes.* An entire series
+{lean}`f` with $`f(0) \ne 0` is multiplicatively distinguished at the radius $`b^{\sigma}` in the
+degree {lean}`∑ᶠ s ∈ Set.Iic σ, f.newtonSlopeMultiplicity v s`, the number of finite slopes of its
+Newton polygon at most {lean}`σ` counted with multiplicity. -/
 theorem isMulDistinguished_finsum_newtonSlopeMultiplicity (hf : f.IsEntire)
     (hf0 : constantCoeff f ≠ 0) (σ : ℝ) :
     TauCeti.PowerSeries.IsMulDistinguished (b ^ σ)
@@ -93,9 +99,9 @@ theorem isMulDistinguished_finsum_newtonSlopeMultiplicity (hf : f.IsEntire)
   rw [← hj, TauCeti.PowerSeries.isMulDistinguished_iff_isUnit]
   exact ⟨hd, isUnit_iff_ne_zero.mpr hd.coeff_ne_zero⟩
 
-/-- An entire series which is a unit of the ring of series restricted at `b ^ σ` has no slopes at
-most `σ`: it is a unit at every radius `b ^ s` with `s ≤ σ`, so its Newton polygon has a
-single-point face of each such slope. -/
+/-- An entire series which is a unit of the ring of series restricted at $`b^{\sigma}` has no slopes
+at most {lean}`σ`: it is a unit at every radius $`b^s` with $`s \le \sigma`, so its Newton polygon
+has a single-point face of each such slope. -/
 theorem newtonSlopeMultiplicity_eq_zero_of_isUnit [IsUltrametricDist K] (hf : f.IsEntire)
     {σ : ℝ} (hu : IsUnit (⟨f, hf.isRestricted (b ^ σ)⟩ : IsRestricted.subring (R := K) (b ^ σ)))
     {s : ℝ} (hs : s ≤ σ) : f.newtonSlopeMultiplicity v s = 0 := by
@@ -120,9 +126,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 include hb hv
 
-/-- **Units of the restricted ring at a slope cutoff.** Over a complete ultrametric field, an
-entire series `f` with `f(0) ≠ 0` is a unit of the ring of series restricted at `b ^ σ` exactly
-when its Newton polygon has no slopes at most `σ`. -/
+/-- *Units of the restricted ring at a slope cutoff.* Over a complete ultrametric field, an entire
+series {lean}`f` with $`f(0) \ne 0` is a unit of the ring of series restricted at $`b^{\sigma}`
+exactly when its Newton polygon has no slopes at most {lean}`σ`. -/
 theorem isUnit_iff_forall_newtonSlopeMultiplicity_eq_zero [CompleteSpace K] (hf : f.IsEntire)
     (hf0 : constantCoeff f ≠ 0) (σ : ℝ) :
     IsUnit (⟨f, hf.isRestricted (b ^ σ)⟩ : IsRestricted.subring (R := K) (b ^ σ)) ↔
@@ -133,13 +139,14 @@ theorem isUnit_iff_forall_newtonSlopeMultiplicity_eq_zero [CompleteSpace K] (hf 
   exact (TauCeti.PowerSeries.isUnit_iff_isDistinguished_zero
     (Real.rpow_pos_of_pos (zero_lt_one.trans hb) σ) _).mpr hd.toIsDistinguished
 
-/-- **Slope factorisations are normalised preparations.** Over a complete ultrametric field, let
-`P` be a polynomial with `P(0) = 1` all of whose finite slopes are at most `σ`, and `G` an entire
-series with `G(0) = 1` and no slopes at most `σ`. Then `P * G` is a normalised entire preparation
-of itself at `b ^ σ`, in the degree `∑ᶠ s ∈ Set.Iic σ, (P * G).newtonSlopeMultiplicity v s` of
-slopes of `P * G` at most `σ`, which is the degree of `P`. This is the converse of
-`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_left` and
-`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_right`. -/
+/-- *Slope factorisations are normalised preparations.* Over a complete ultrametric field, let
+{lean}`P` be a polynomial with $`P(0) = 1` all of whose finite slopes are at most {lean}`σ`, and
+{lean}`G` an entire series with $`G(0) = 1` and no slopes at most {lean}`σ`. Then $`P \cdot G` is a
+normalised entire preparation of itself at $`b^{\sigma}`, in the degree
+{lean}`∑ᶠ s ∈ Set.Iic σ, (P * G).newtonSlopeMultiplicity v s` of slopes of $`P \cdot G` at most
+{lean}`σ`, which is the degree of {lean}`P`. This is the converse of
+{forward}`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_left` and
+{forward}`TauCeti.PowerSeries.IsEntirePreparation.newtonSlopeMultiplicity_right`. -/
 theorem isEntirePreparation_finsum_newtonSlopeMultiplicity [CompleteSpace K] {G : K⟦X⟧}
     (hG : G.IsEntire) (hG0 : constantCoeff G = 1) {P : Polynomial K} (hP0 : P.coeff 0 = 1)
     {σ : ℝ} (hP : ∀ s ∈ P.newtonSlopes v, s ≤ σ)
@@ -178,8 +185,8 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 include hb hv
 
-/-- The slope multiplicities of `f` are the sums of those of the two factors of a normalised entire
-preparation. -/
+/-- The slope multiplicities of {lean}`f` are the sums of those of the two factors of a normalised
+entire preparation. -/
 private theorem newtonSlopeMultiplicity_eq_add (h : IsEntirePreparation (b ^ σ) d f P G) (s : ℝ) :
     f.newtonSlopeMultiplicity v s =
       (P : K⟦X⟧).newtonSlopeMultiplicity v s + G.newtonSlopeMultiplicity v s := by
@@ -187,16 +194,17 @@ private theorem newtonSlopeMultiplicity_eq_add (h : IsEntirePreparation (b ^ σ)
   exact (isEntire_coe P).newtonSlopeMultiplicity_mul v hb hv h.isEntire h.coe_ne_zero
     h.right_ne_zero s
 
-/-- Every finite slope of the polynomial factor `P` of a normalised entire preparation
-`f = P * G` at `b ^ σ` is at most `σ`. -/
+/-- Every finite slope of the polynomial factor {lean}`P` of a normalised entire preparation
+$`f = P \cdot G` at $`b^{\sigma}` is at most {lean}`σ`. -/
 theorem le_of_mem_newtonSlopes (h : IsEntirePreparation (b ^ σ) d f P G)
     (hf : IsDistinguished (b ^ σ) d f) {s : ℝ} (hs : s ∈ P.newtonSlopes v) : s ≤ σ :=
   PowerSeries.le_of_mem_newtonSlopes_of_isUnit_mul v hb hv hf h.isUnit h.natDegree_eq.le
     (by rw [mul_comm]; exact h.eq_mul.symm) hs
 
-/-- **Slopes of the polynomial factor of a normalised entire preparation.** Let `f` be entire and
-distinguished of degree `d` at `b ^ σ`, with normalised entire preparation `f = P * G` there. Then
-`P` has the slopes of `f` at most `σ`, with the same multiplicities, and no other slopes. -/
+/-- *Slopes of the polynomial factor of a normalised entire preparation.* Let {lean}`f` be entire
+and distinguished of degree {lean}`d` at $`b^{\sigma}`, with normalised entire preparation
+$`f = P \cdot G` there. Then {lean}`P` has the slopes of {lean}`f` at most {lean}`σ`, with the same
+multiplicities, and no other slopes. -/
 theorem newtonSlopeMultiplicity_left (h : IsEntirePreparation (b ^ σ) d f P G)
     (hf : IsDistinguished (b ^ σ) d f) (s : ℝ) :
     (P : K⟦X⟧).newtonSlopeMultiplicity v s =
@@ -208,9 +216,10 @@ theorem newtonSlopeMultiplicity_left (h : IsEntirePreparation (b ^ σ) d f P G)
   · rw [Polynomial.newtonSlopeMultiplicity_coe, Multiset.count_eq_zero]
     exact fun hmem ↦ hs (h.le_of_mem_newtonSlopes v hb hv hf hmem)
 
-/-- **Slopes of the entire factor of a normalised entire preparation.** Let `f` be entire and
-distinguished of degree `d` at `b ^ σ`, with normalised entire preparation `f = P * G` there. Then
-`G` has the slopes of `f` greater than `σ`, with the same multiplicities, and no other slopes. -/
+/-- *Slopes of the entire factor of a normalised entire preparation.* Let {lean}`f` be entire and
+distinguished of degree {lean}`d` at $`b^{\sigma}`, with normalised entire preparation
+$`f = P \cdot G` there. Then {lean}`G` has the slopes of {lean}`f` greater than {lean}`σ`, with the
+same multiplicities, and no other slopes. -/
 theorem newtonSlopeMultiplicity_right (h : IsEntirePreparation (b ^ σ) d f P G)
     (hf : IsDistinguished (b ^ σ) d f) (s : ℝ) :
     G.newtonSlopeMultiplicity v s = if s ≤ σ then 0 else f.newtonSlopeMultiplicity v s := by

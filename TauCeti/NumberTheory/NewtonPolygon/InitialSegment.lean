@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.Entire
 public import TauCeti.Analysis.Convex.Sequence.Minkowski.InitialSegment
 
+set_option doc.verso true
+
 /-!
 # Initial Newton slopes of entire products
 
@@ -25,8 +27,8 @@ series restricted on just one disc.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §§3–4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §§3–4.
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
 -/
 
@@ -42,8 +44,8 @@ variable {K : Type*} [NormedDivisionRing K] (v : AddValuation K (WithTop ℝ)) {
 include hB hv
 
 /-- An entire product preserves an initial polygon segment whose slopes precede all slopes
-of the second factor. The shift `a` is the order of the second factor, and the added height
-is the valuation of its first nonzero coefficient. Take `a = 0` for nonzero constants. -/
+of the second factor. The shift {lean}`a` is the order of the second factor, and the added height
+is the valuation of its first nonzero coefficient. Take $`a = 0` for nonzero constants. -/
 theorem IsEntire.newtonPolygon_mul_eqOn_initialSegment (hf : f.IsEntire) (hg : g.IsEntire)
     {p a : ℕ} (hp : f.newtonPolygon v p ≠ ⊤) (ha : g.order = a)
     (hslopes : ∀ k ∈ finiteEdges (f.newtonPolygon v), k < p →

@@ -10,14 +10,18 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.GeneralLinearGro
 import TauCeti.Data.Set.Image
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 
+set_option doc.verso true
+
 /-!
 # Local integrality outside a conjugation-stable set of places
 
 A finite family of frequencies in a CM field and an adelic change of lattice coordinates can be
 handled in the same product of local completions: outside a finite set stable under conjugation,
 nonzero frequencies are local units and the change of coordinates is invertible over the local
-integers. The finite-place selection is used in `New.Filling.exists_places_integralOff` in
-`New/Spanning/MainTerm/FillingLevel.lean` of lsernau/grh-lean (revision `72fead1`).
+integers. The finite-place selection is used in the source's lemma selecting the places where the
+data is integral in
+[New/Spanning/MainTerm/FillingLevel.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Spanning/MainTerm/FillingLevel.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -27,9 +31,9 @@ open scoped Matrix
 
 namespace Matrix.GeneralLinearGroup
 
-/-- Enlarge a prescribed finite set of places to a conjugation-stable finite set outside which
-the elements of `X` and their inverses are integral, and the adelic matrix has an integral inverse
-as well as integral entries. The set `X` can include level parameters and the frequencies used
+/-- Enlarge a prescribed finite set of places to a conjugation-stable finite set outside which the
+elements of {lean}`X` and their inverses are integral, and the adelic matrix has an integral inverse
+as well as integral entries. The set {lean}`X` can include level parameters and the frequencies used
 at those levels. -/
 theorem exists_finite_places_integral_off {E ι : Type*} [Field E] [NumberField E] [IsCMField E]
     [Fintype ι] [DecidableEq ι] (g : GL ι (FiniteAdeleRing (𝓞 E) E))

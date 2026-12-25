@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.MulChar.Basic
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso true
+
 /-!
 # Primitivity of multiplicative characters on product rings
 
@@ -17,16 +19,18 @@ factor at a time. On a product of fields it is exactly nontriviality of every fa
 character. Stating the criterion along a ring equivalence lets it apply directly to a
 squarefree residue ring through the Chinese remainder theorem.
 
-This is the multiplicative primitivity condition used in `New.Exchange.SquareLaw`'s Fourier
-identity in `New/Determinant/Chain/SquareLaw.lean` of
+This is the multiplicative primitivity condition used in the source's exchange square law's Fourier
+identity in [New/Determinant/Chain/SquareLaw.lean][SquareLaw] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[SquareLaw]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/SquareLaw.lean
 -/
 
 public section
 
 namespace MulChar
 
-/-- The nontriviality test on `1 + (a)` for every nonzero `a` can be made in each coordinate
+/-- The nontriviality test on $`1 + (a)` for every nonzero $`a` can be made in each coordinate
 of a product decomposition of the source ring. No finiteness of the product is needed. -/
 theorem forall_exists_isUnit_one_add_mul_and_apply_ne_one_iff_of_ringEquiv_pi
     {R S ι : Type*} [CommSemiring R] [CommMonoidWithZero S] [DecidableEq ι]

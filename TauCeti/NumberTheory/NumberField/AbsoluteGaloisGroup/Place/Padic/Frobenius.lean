@@ -10,40 +10,51 @@ public import TauCeti.NumberTheory.Padics.AlgebraicClosure.Galois
 
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Frobenius and inertia compatibility for `p`-adic decomposition groups
+# Frobenius and inertia compatibility for $`p`-adic decomposition groups
 
-Let `K` be a field, `Ω` an algebraically closed normal extension of `K`, `e : Ω →+* PadicAlgCl p`
-an embedding, and `A = e⁻¹(𝒪_{ℚ_pᵃˡᵍ})` the place of `Ω` it induces. The topological group
-isomorphism `TauCeti.PadicAlgCl.decompositionSubgroupEquiv K e` identifies the decomposition group
-of `A` in `Gal(Ω/K)` with the subgroup of `Gal(ℚ_pᵃˡᵍ/ℚ_p)` fixing `e(K)`, via `j(g)(e x) = e(g x)`.
+Let $`K` be a field, $`\Omega` an algebraically closed normal extension of $`K`, $`e`, a ring
+homomorphism from $`\Omega` to {name}`PadicAlgCl` $`p` an embedding, and
+$`A = e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})` the place of $`\Omega` it induces. The topological
+group isomorphism {name}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv` applied to $`K` and $`e`
+identifies the decomposition group of $`A` in $`\operatorname{Gal}(\Omega/K)` with the subgroup of
+$`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` fixing $`e(K)`, via $`j(g)(e(x)) = e(g(x))`.
 
-Using the closedness of `{x | ‖x‖ ≤ 1 → ‖σ x - x ^ q‖ < 1}` in ultrametric normed groups
-(`IsUltrametricDist.isClosed_setOf_norm_le_imp_norm_lt`) and density of `e(Ω)` in
-`ℚ_pᵃˡᵍ`, `j(g)` is a `q`-Frobenius element (`ValuationSubring.IsFrob`) for `𝒪_{ℚ_pᵃˡᵍ}` iff `g`
-acts as `x ↦ x ^ q` on the residue field of `A`
-(`TauCeti.PadicAlgCl.isFrob_decompositionSubgroupEquiv_iff`). Taking `q = 1` gives inertia
-compatibility (`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_mem_inertiaGroup_iff`).
+Using the closedness of $`\{x \mid \|x\| \le 1 \to \|\sigma(x) - x^q\| < 1\}` in ultrametric normed
+groups ({name}`IsUltrametricDist.isClosed_setOf_norm_le_imp_norm_lt`) and density of $`e(\Omega)` in
+$`\mathbb{Q}_p^{alg}`, $`j(g)` is a $`q`-Frobenius element ({name}`ValuationSubring.IsFrob`) for
+$`\mathcal{O}_{\mathbb{Q}_p^{alg}}` iff $`g` acts as $`x \mapsto x^q` on the residue field of $`A`
+({forward}`TauCeti.PadicAlgCl.isFrob_decompositionSubgroupEquiv_iff`). Taking $`q = 1` gives inertia
+compatibility ({forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_mem_inertiaGroup_iff`).
 
 ## Main results
 
-* `TauCeti.PadicAlgCl.residue_smul_eq_pow_iff_norm_lt_one`: the `q`-Frobenius residue congruence
-  for `g` on `e⁻¹(𝒪_{ℚ_pᵃˡᵍ})` equals `‖j(g)(e x) - (e x) ^ q‖ < 1`.
-* `TauCeti.PadicAlgCl.isFrob_decompositionSubgroupEquiv_iff`: `j(g)` satisfies
-  `(integerValuationSubring p).IsFrob _ q` iff `g` acts as `x ↦ x ^ q` on the residue field of `A`.
-* `TauCeti.PadicAlgCl.decompositionSubgroupEquiv_mem_inertiaGroup_iff`: `j(g)` lies in the
-  inertia group of `𝒪_{ℚ_pᵃˡᵍ}` iff `g` lies in the inertia group of `A`.
+* {forward}`TauCeti.PadicAlgCl.residue_smul_eq_pow_iff_norm_lt_one`: the $`q`-Frobenius residue
+  congruence for $`g` on $`e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})` equals
+  $`\|j(g)(e x) - (e x)^q\| < 1`.
+* {forward}`TauCeti.PadicAlgCl.isFrob_decompositionSubgroupEquiv_iff`: $`j(g)` is a $`q`-Frobenius
+  element ({name}`ValuationSubring.IsFrob`) for {name}`PadicAlgCl.integerValuationSubring` iff $`g`
+  acts as $`x \mapsto x^q` on the residue field of $`A`.
+* {forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_mem_inertiaGroup_iff`: $`j(g)` lies in the
+  inertia group of $`\mathcal{O}_{\mathbb{Q}_p^{alg}}` iff $`g` lies in the inertia group of $`A`.
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.PadicPlaceEmbedding.isFrob_iff` and
-`New.GaloisRep.PadicPlaceEmbedding.isWeilPair_zero_iff` in
-`src/Lib/GaloisRep/Main/LocalConditions.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), stated for an arbitrary field `K` and algebraically
-closed normal extension `Ω` via `TauCeti.PadicAlgCl.decompositionSubgroupEquiv`,
-`ValuationSubring.IsFrob`, and `ValuationSubring.inertiaGroup`.
+Adapted and generalized from the source's Frobenius criterion for its $`p`-adic place embedding and
+the source's criterion for Weil pairs with exponent zero in
+[src/Lib/GaloisRep/Main/LocalConditions.lean][LocalConditions] of the grh-lean repository
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), stated for an arbitrary field $`K` and algebraically closed normal extension $`\Omega` via
+{name}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv`, {name}`ValuationSubring.IsFrob`, and
+{name}`ValuationSubring.inertiaGroup`.
+
+[LocalConditions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/LocalConditions.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,8 +67,8 @@ variable {p : ℕ} [Fact p.Prime]
 variable (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] [Normal K Ω]
   [IsAlgClosed Ω] (e : Ω →+* PadicAlgCl p)
 
-/-- On an integral element `x ∈ e⁻¹(𝒪_{ℚ_pᵃˡᵍ})`, the residue congruence `g • x ≡ x ^ q` is
-equivalent to `‖j(g)(e x) - (e x) ^ q‖ < 1`. -/
+/-- On an integral element $`x \in e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})`, the residue congruence
+$`g \cdot x \equiv x^q` is equivalent to $`\|j(g)(e x) - (e x)^q\| < 1`. -/
 theorem residue_smul_eq_pow_iff_norm_lt_one
     (g : ((integerValuationSubring p).comap e).decompositionSubgroup K)
     (x : (integerValuationSubring p).comap e) (q : ℕ) :
@@ -68,9 +79,10 @@ theorem residue_smul_eq_pow_iff_norm_lt_one
     mem_nonunits_integerValuationSubring, map_sub, map_pow,
     ← decompositionSubgroupEquiv_apply_apply K e g x.val]
 
-/-- `decompositionSubgroupEquiv K e g` is a `q`-Frobenius element (`ValuationSubring.IsFrob`) for
-`PadicAlgCl.integerValuationSubring p` if and only if `g` acts as the `q`-th power map on the
-residue field of `e⁻¹(𝒪_{ℚ_pᵃˡᵍ})`. -/
+/-- {lean}`decompositionSubgroupEquiv K e g` is a {lean}`q`-Frobenius element
+({name}`ValuationSubring.IsFrob`) for {lean}`PadicAlgCl.integerValuationSubring p` if and only if
+{lean}`g` acts as the {lean}`q`-th power map on the residue field of
+$`e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})`. -/
 theorem isFrob_decompositionSubgroupEquiv_iff
     (g : ((integerValuationSubring p).comap e).decompositionSubgroup K) (q : ℕ) :
     (integerValuationSubring p).IsFrob (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) q
@@ -94,7 +106,8 @@ theorem isFrob_decompositionSubgroupEquiv_iff
             ⟨x, mem_integerValuationSubring.mpr hx⟩ q).mp
             (h ⟨x, mem_integerValuationSubring.mpr hx⟩)⟩
 
-/-- `decompositionSubgroupEquiv K e` preserves and reflects membership in the inertia group. -/
+/-- {lean}`decompositionSubgroupEquiv K e` preserves and reflects membership in the inertia group.
+-/
 theorem decompositionSubgroupEquiv_mem_inertiaGroup_iff
     (g : ((integerValuationSubring p).comap e).decompositionSubgroup K) :
     (decompositionSubgroupEquiv K e g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) ∈

@@ -10,48 +10,53 @@ import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.Ramification
 import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 import TauCeti.NumberTheory.Pell.Negative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The narrow class group of `ℚ(√34)`
+# The narrow class group of $`\mathbb{Q}(\sqrt{34})`
 
-The real quadratic field `K = ℚ(√34)` separates two conditions on the narrow class `J = [θ]⁺` of
-the principal ideal `(θ)`, `θ² = 34`, that genus theory alone cannot tell apart: `J` lies in the
-principal genus, but it is not trivial.
+The real quadratic field $`K = \mathbb{Q}(\sqrt{34})` separates two conditions on the narrow class
+$`J = [\theta]^+` of the principal ideal $`(\theta)`, $`\theta^2 = 34`, that genus theory alone
+cannot tell apart: $`J` lies in the principal genus, but it is not trivial.
 
-Its discriminant `136 = 8 · 17` has only positive prime-discriminant factors, so every genus
-character takes the value `1` on `J`, and by the principal genus theorem `J` is a square
-(`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff`). Consequently every homomorphism
-`Cl⁺(K) →* ℤˣ` descends to the ordinary class group, and the ordinary `2`-rank is `t - 1 = 1`.
+Its discriminant $`136 = 8 \cdot 17` has only positive prime-discriminant factors, so every genus
+character takes the value $`1` on $`J`, and by the principal genus theorem $`J` is a square
+({name}`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff`). Consequently every homomorphism from
+$`\operatorname{Cl}^+(K)` to $`\mathbb{Z}^\times` descends to the ordinary class group, and the
+ordinary $`2`-rank is $`t - 1 = 1`.
 
-Nevertheless `J ≠ 1`, so that `Cl⁺(K) ≠ Cl(K)`. The class `J` is trivial exactly when some unit of
-`𝓞 K = ℤ[√34]` has norm `-1`, that is, when the negative Pell equation `x² - 34 y² = -1` is soluble.
-It is not, although `-1 = (3/5)² - 34 · (1/5)²` is the norm of an element of `K` and no prime
-`p ≡ 3 (mod 4)` divides `34`. The Pell solution `35 + 6 √34` rules it out by descent: a solution
-would have to satisfy `2 · 34 · y² ≤ 35 + 1` with `y > 0`
-(`Pell.Solution₁.not_exists_sq_sub_mul_sq_eq_neg_one_of_y_sq_lt`). Hence the narrow class
-number of `ℚ(√34)` is twice its class number.
+Nevertheless $`J \ne 1`, so that $`\operatorname{Cl}^+(K) \ne \operatorname{Cl}(K)`. The class $`J`
+is trivial exactly when some unit of $`\mathcal{O} K = \mathbb{Z}[\sqrt{34}]` has norm $`-1`, that
+is, when the negative Pell equation $`x^2 - 34 y^2 = -1` is soluble. It is not, although
+$`-1 = (3/5)^2 - 34 \cdot (1/5)^2` is the norm of an element of $`K` and no prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides $`34`. The Pell solution $`35 + 6 \sqrt{34}` rules it
+out by descent: a solution would have to satisfy $`2 \cdot 34 \cdot y^2 \le 35 + 1` with $`y > 0`
+({name}`Pell.Solution₁.not_exists_sq_sub_mul_sq_eq_neg_one_of_y_sq_lt`). Hence the narrow class
+number of $`\mathbb{Q}(\sqrt{34})` is twice its class number.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.not_exists_sq_sub_thirty_four_mul_sq_eq_neg_one`: `x² - 34 y² = -1` has
-  no integer solution.
-* `TauCeti.Multiquadratic.norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four`: no algebraic
-  integer of `ℚ(√34)` has norm `-1`.
-* `TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four` and
-  `TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_of_minpoly_eq_X_sq_sub_thirty_four`: `J ≠ 1`,
-  but `J` is a square.
-* `card_narrowClassGroup_eq_two_mul_card_classGroup_of_minpoly_eq_X_sq_sub_thirty_four`:
-  `h⁺ = 2 h`.
-* `TauCeti.Multiquadratic.existsUnique_comp_toClassGroup_eq_of_minpoly_eq_X_sq_sub_thirty_four`:
-  every real character of `Cl⁺(K)` descends uniquely to `Cl(K)`.
-* `TauCeti.Multiquadratic.twoRank_eq_one_of_minpoly_eq_X_sq_sub_thirty_four`: `Cl(K)` has
-  `2`-rank `1`.
+* {forward}`TauCeti.Multiquadratic.not_exists_sq_sub_thirty_four_mul_sq_eq_neg_one`:
+  $`x^2 - 34 y^2 = -1` has no integer solution.
+* {forward}`TauCeti.Multiquadratic.norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four`: no algebraic
+  integer of $`\mathbb{Q}(\sqrt{34})` has norm $`-1`.
+* {forward}`TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four` and
+  {forward}`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_of_minpoly_eq_X_sq_sub_thirty_four`:
+  $`J \ne 1`, but $`J` is a square.
+* {forward (full := TauCeti.Multiquadratic.card_narrowClassGroup_eq_two_mul_card_classGroup_of_minpoly_eq_X_sq_sub_thirty_four)}`card_narrowClassGroup_eq_two_mul_card_classGroup_of_minpoly_eq_X_sq_sub_thirty_four`:
+  $`h^+ = 2 h`.
+* {forward}`TauCeti.Multiquadratic.existsUnique_comp_toClassGroup_eq_of_minpoly_eq_X_sq_sub_thirty_four`:
+  every real character of $`\operatorname{Cl}^+(K)` descends uniquely to $`\operatorname{Cl}(K)`.
+* {forward}`TauCeti.Multiquadratic.twoRank_eq_one_of_minpoly_eq_X_sq_sub_thirty_four`:
+  $`\operatorname{Cl}(K)` has $`2`-rank $`1`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), §2, p. 951, and §4, p. 960.
-* K. Conrad, *Pell's equation, II*, §3, Theorem 3.3.
+* K. Conrad, _Pell's equation, II_, §3, Theorem 3.3.
 -/
 
 public section
@@ -63,8 +68,8 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- **The negative Pell equation `x² - 34 y² = -1` has no integer solution.** The Pell solution
-`35 + 6 √34` has `6² < 2 · (35 - 1)`, so descent along it rules out every solution. -/
+/-- *The negative Pell equation $`x^2 - 34 y^2 = -1` has no integer solution.* The Pell solution
+$`35 + 6 \sqrt{34}` has $`6^2 < 2 \cdot (35 - 1)`, so descent along it rules out every solution. -/
 theorem not_exists_sq_sub_thirty_four_mul_sq_eq_neg_one :
     ¬∃ x y : ℤ, x ^ 2 - 34 * y ^ 2 = -1 :=
   (Pell.Solution₁.mk (d := 34) 35 6 (by norm_num)).not_exists_sq_sub_mul_sq_eq_neg_one_of_y_sq_lt
@@ -89,8 +94,9 @@ private theorem prod_eight_seventeen :
     fundamentalDiscriminant_of_mod_four_ne_one (by decide : (34 : ℤ) % 4 ≠ 1)]
   norm_num
 
-/-- **No algebraic integer of `ℚ(√34)` has norm `-1`.** The ring of integers is `ℤ[√34]`, whose
-norm form is `x² - 34 y²`, and `x² - 34 y² = -1` has no integer solution. -/
+/-- *No algebraic integer of $`\mathbb{Q}(\sqrt{34})` has norm $`-1`.* The ring of integers is
+$`\mathbb{Z}[\sqrt{34}]`, whose norm form is $`x^2 - 34 y^2`, and $`x^2 - 34 y^2 = -1` has no
+integer solution. -/
 theorem norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (z : 𝓞 K) : Algebra.norm ℚ (z : K) ≠ -1 := fun hz => by
@@ -99,8 +105,9 @@ theorem norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four
   refine not_exists_sq_sub_thirty_four_mul_sq_eq_neg_one ⟨A, B, hAB.trans ?_⟩
   exact_mod_cast (Algebra.coe_norm_int z).trans hz
 
-/-- **The narrow class of `(√34)` is not trivial.** No unit of `𝓞 K = ℤ[√34]` has norm `-1`, so
-the narrow class `[θ]⁺` of the principal ideal `(θ)`, `θ² = 34`, is not `1`. -/
+/-- *The narrow class of $`(\sqrt{34})` is not trivial.* No unit of
+$`\mathcal{O} K = \mathbb{Z}[\sqrt{34}]` has norm $`-1`, so the narrow class $`[\theta]^+` of the
+principal ideal $`(\theta)`, $`\theta^2 = 34`, is not $`1`. -/
 theorem mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     NarrowClassGroup.mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin)) ≠ 1 := fun h => by
@@ -109,27 +116,30 @@ theorem mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four
       (by norm_num)).mp h
   exact norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four hmin hgen _ hu
 
-/-- **The narrow class of `(√34)` is a square.** Both prime discriminants `8` and `17` of the
-discriminant `136` are positive, so the narrow class `[θ]⁺`, `θ² = 34`, lies in the principal
-genus, although it is not trivial
-(`TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four`). -/
+/-- *The narrow class of $`(\sqrt{34})` is a square.* Both prime discriminants $`8` and $`17` of the
+discriminant $`136` are positive, so the narrow class $`[\theta]^+`, $`\theta^2 = 34`, lies in the
+principal genus, although it is not trivial
+({name}`TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four`). -/
 theorem isSquare_mkPrincipal_gen_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     IsSquare (NarrowClassGroup.mkPrincipal (Units.mk0 (θ : K) (coe_gen_ne_zero hmin))) :=
   (isSquare_mkPrincipal_gen_iff isPrimeDiscriminant_of_mem_eight_seventeen prod_eight_seventeen
     hmin hgen squarefree_thirty_four (by norm_num)).mpr (by simp)
 
-/-- **The narrow class number of `ℚ(√34)` is twice its class number.** No unit of `𝓞 K = ℤ[√34]`
-has norm `-1`, so the kernel of `Cl⁺(K) → Cl(K)` has order `2`. -/
+/-- *The narrow class number of $`\mathbb{Q}(\sqrt{34})` is twice its class number.* No unit of
+$`\mathcal{O} K = \mathbb{Z}[\sqrt{34}]` has norm $`-1`, so the kernel of
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` has order $`2`. -/
 theorem card_narrowClassGroup_eq_two_mul_card_classGroup_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     Nat.card (NarrowClassGroup K) = 2 * Nat.card (ClassGroup (𝓞 K)) :=
   TauCeti.NumberField.NarrowClassGroup.card_eq_two_mul_card_classGroup_of_forall_norm_ne_neg_one
     hmin hgen (by norm_num) fun u => norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four hmin hgen _
 
-/-- **Every real character of the narrow class group of `ℚ(√34)` descends to the class group.**
-Each homomorphism `χ : Cl⁺(K) →* ℤˣ` factors uniquely through `Cl⁺(K) → Cl(K)`, because it kills
-the square `[θ]⁺`, although `Cl⁺(K) → Cl(K)` is not injective. -/
+/-- *Every real character of the narrow class group of $`\mathbb{Q}(\sqrt{34})` descends to the
+class group.* Each homomorphism $`\chi` from $`\operatorname{Cl}^+(K)` to $`\mathbb{Z}^\times`
+factors uniquely through $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`, because it kills the
+square $`[\theta]^+`, although $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is not injective.
+-/
 theorem existsUnique_comp_toClassGroup_eq_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (χ : NarrowClassGroup K →* ℤˣ) :
@@ -137,11 +147,12 @@ theorem existsUnique_comp_toClassGroup_eq_of_minpoly_eq_X_sq_sub_thirty_four
   NarrowClassGroup.existsUnique_comp_toClassGroup_eq_of_isSquare hmin hgen
     (isSquare_mkPrincipal_gen_of_minpoly_eq_X_sq_sub_thirty_four hmin hgen) χ
 
-/-- **`ℚ(√34)` has class-group `2`-rank `1`.** Its discriminant `136 = 8 · 17` has only positive
-prime-discriminant factors, so the `2`-rank is `t - 1 = 1`, with `t = 2` ramified primes. This
-does not follow from `twoRank_eq_ncard_ramifiedPrimes_sub_one_of_exists_norm_eq_neg_one`, since no
-unit of `𝓞 K = ℤ[√34]` has norm `-1`, although `-1` is a norm from the field
-(`TauCeti.Multiquadratic.norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four`). -/
+/-- *$`\mathbb{Q}(\sqrt{34})` has class-group $`2`-rank $`1`.* Its discriminant $`136 = 8 \cdot 17`
+has only positive prime-discriminant factors, so the $`2`-rank is $`t - 1 = 1`, with $`t = 2`
+ramified primes. This does not follow from
+{name}`twoRank_eq_ncard_ramifiedPrimes_sub_one_of_exists_norm_eq_neg_one`, since no unit of
+$`\mathcal{O} K = \mathbb{Z}[\sqrt{34}]` has norm $`-1`, although $`-1` is a norm from the field
+({name}`TauCeti.Multiquadratic.norm_ne_neg_one_of_minpoly_eq_X_sq_sub_thirty_four`). -/
 theorem twoRank_eq_one_of_minpoly_eq_X_sq_sub_thirty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (34 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     ClassGroup.twoRank (𝓞 K) = 1 := by

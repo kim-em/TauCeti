@@ -12,39 +12,43 @@ import Mathlib.Algebra.Ring.Shrink
 import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic extensions and subfields of CM fields
 
-A field algebraic over `ℚ` is totally real or CM exactly when every product `c₁ c₂` of two
-complex conjugations of an algebraic closure of `ℚ` fixes it pointwise
-(`TauCeti.NumberField.isTotallyReal_or_isCMField_iff`). Two consequences follow.
+A field algebraic over $`\mathbb{Q}` is totally real or CM exactly when every product $`c_1 c_2` of
+two complex conjugations of an algebraic closure of $`\mathbb{Q}` fixes it pointwise
+({name}`TauCeti.NumberField.isTotallyReal_or_isCMField_iff`). Two consequences follow.
 
-* A field embedded in a totally real or CM field is totally real or CM, since the products `c₁ c₂`
-  fixing the larger field fix the smaller one. If the smaller field is totally complex, for
-  instance because it contains a CM field, it is CM. In particular every intermediate field of an
-  extension of CM fields is CM.
-* A cyclotomic extension `L` of a totally real or CM field `K` is totally real or CM, and it is CM
-  when `K` is. Every complex conjugation inverts roots of unity, so each `c₁ c₂` fixes the roots of
-  unity, as well as `K`, and hence the field `L` they generate over `K`. The set of orders of the
-  adjoined roots of unity may be infinite.
+* A field embedded in a totally real or CM field is totally real or CM, since the products
+  $`c_1 c_2` fixing the larger field fix the smaller one. If the smaller field is totally complex,
+  for instance because it contains a CM field, it is CM. In particular every intermediate field of
+  an extension of CM fields is CM.
+* A cyclotomic extension $`L` of a totally real or CM field $`K` is totally real or CM, and it is CM
+  when $`K` is. Every complex conjugation inverts roots of unity, so each $`c_1 c_2` fixes the roots
+  of unity, as well as $`K`, and hence the field $`L` they generate over $`K`. The set of orders of
+  the adjoined roots of unity may be infinite.
 
 ## Main results
 
-* `TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra`: a field embedded in a totally real
-  or CM field is totally real or CM.
-* `NumberField.IsCMField.of_algebra`: a totally complex field embedded in a CM field is CM.
-* `IntermediateField.isCMField`: an intermediate field of a CM field over a totally complex base,
-  for instance an intermediate field of an extension of CM fields, is CM.
-* `TauCeti.NumberField.isTotallyReal_or_isCMField_of_isCyclotomicExtension`: a cyclotomic
+* {forward}`TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra`: a field embedded in a
+  totally real or CM field is totally real or CM.
+* {forward}`NumberField.IsCMField.of_algebra`: a totally complex field embedded in a CM field is CM.
+* {forward}`IntermediateField.isCMField`: an intermediate field of a CM field over a totally complex
+  base, for instance an intermediate field of an extension of CM fields, is CM.
+* {forward}`TauCeti.NumberField.isTotallyReal_or_isCMField_of_isCyclotomicExtension`: a cyclotomic
   extension of a totally real or CM field is totally real or CM.
-* `NumberField.IsCMField.of_isCyclotomicExtension`: a cyclotomic extension of a CM field is CM.
-* `TauCeti.NumberField.IsCMField.induction_on_type`: a statement about a CM field follows from its
-  proof for the CM fields in `Type` isomorphic to it.
+* {forward}`NumberField.IsCMField.of_isCyclotomicExtension`: a cyclotomic extension of a CM field is
+  CM.
+* {forward}`TauCeti.NumberField.IsCMField.induction_on_type`: a statement about a CM field follows
+  from its proof for the CM fields in {lean}`Type` isomorphic to it.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, Chapter I, Corollary 1.5 and Remark 1.6.
+* J. S. Milne, _Complex Multiplication_, Chapter I, Corollary 1.5 and Remark 1.6.
 -/
 
 public section
@@ -53,8 +57,8 @@ open NumberField
 
 namespace TauCeti.NumberField
 
-/-- **A field embedded in a totally real or CM field is totally real or CM.** Every product of
-two complex conjugations fixing the image of `L` fixes the image of `F`. -/
+/-- *A field embedded in a totally real or CM field is totally real or CM.* Every product of
+two complex conjugations fixing the image of {lean}`L` fixes the image of {lean}`F`. -/
 theorem isTotallyReal_or_isCMField_of_algebra (F L : Type*) [Field F] [CharZero F] [Field L]
     [CharZero L] [Algebra.IsIntegral ℚ L] [Algebra F L] (h : IsTotallyReal L ∨ IsCMField L) :
     IsTotallyReal F ∨ IsCMField F := by
@@ -62,9 +66,9 @@ theorem isTotallyReal_or_isCMField_of_algebra (F L : Type*) [Field F] [CharZero 
   rw [isTotallyReal_or_isCMField_iff (τ.comp (algebraMap F L))]
   exact fun c₁ hc₁ c₂ hc₂ x ↦ (isTotallyReal_or_isCMField_iff τ).mp h c₁ hc₁ c₂ hc₂ _
 
-/-- **A cyclotomic extension of a totally real or CM field is totally real or CM.** Every product
-of two complex conjugations fixes the image of `K` and the roots of unity, which generate `L` over
-`K`. -/
+/-- *A cyclotomic extension of a totally real or CM field is totally real or CM.* Every product of
+two complex conjugations fixes the image of {lean}`K` and the roots of unity, which generate
+{lean}`L` over {lean}`K`. -/
 theorem isTotallyReal_or_isCMField_of_isCyclotomicExtension (S : Set ℕ) (K L : Type*) [Field K]
     [CharZero K] [Algebra.IsIntegral ℚ K] [Field L] [CharZero L] [Algebra K L]
     [IsCyclotomicExtension S K L] (h : IsTotallyReal K ∨ IsCMField K) :
@@ -98,8 +102,8 @@ end TauCeti.NumberField
 
 namespace NumberField.IsCMField
 
-/-- **A totally complex field embedded in a CM field is CM.** It is totally real or CM
-(`TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra`), and not totally real. -/
+/-- *A totally complex field embedded in a CM field is CM.* It is totally real or CM
+({name}`TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra`), and not totally real. -/
 theorem of_algebra (F L : Type*) [Field F] [CharZero F] [IsTotallyComplex F] [Field L]
     [CharZero L] [Algebra.IsIntegral ℚ L] [IsCMField L] [Algebra F L] : IsCMField F := by
   have : Algebra.IsIntegral ℚ F :=
@@ -107,8 +111,8 @@ theorem of_algebra (F L : Type*) [Field F] [CharZero F] [IsTotallyComplex F] [Fi
   exact (TauCeti.NumberField.isTotallyReal_or_isCMField_of_algebra F L (.inr ‹_›)).resolve_left
     IsTotallyComplex.not_isTotallyReal
 
-/-- **A cyclotomic extension of a CM field is CM.** For any set `S` of orders of roots of unity,
-an extension `L` of a CM field `K` with `IsCyclotomicExtension S K L` is CM. -/
+/-- *A cyclotomic extension of a CM field is CM.* For any set {lean}`S` of orders of roots of unity,
+an extension {lean}`L` of a CM field {lean}`K` with {lean}`IsCyclotomicExtension S K L` is CM. -/
 theorem of_isCyclotomicExtension (S : Set ℕ) (K L : Type*) [Field K] [CharZero K]
     [Algebra.IsIntegral ℚ K] [IsCMField K] [Field L] [CharZero L] [Algebra K L]
     [IsCyclotomicExtension S K L] : IsCMField L := by
@@ -122,10 +126,11 @@ end NumberField.IsCMField
 
 namespace TauCeti.NumberField.IsCMField
 
-/-- **Reduction to CM fields in `Type`.** A proposition `P` about a CM field `L : Type*` follows
-from its proof for every CM field `L' : Type` with a ring isomorphism `L' ≃+* L`. Such a field
-exists, namely the copy `Shrink L` of `L`; this transports results that rely on the norm index
-theorem, which is available for fields in `Type`. -/
+/-- *Reduction to CM fields in {lean}`Type`.* A proposition {lean}`P` about a CM field
+{lean}`L : Type*` follows from its proof for every CM field $`L'` in {lean}`Type` with a ring
+isomorphism $`L' \simeq_{+*} L` (a {name}`RingEquiv`). Such a field exists, namely the copy
+{lean}`Shrink L` of {lean}`L`; this transports results that rely on the norm index theorem, which is
+available for fields in {lean}`Type`. -/
 theorem induction_on_type (L : Type*) [Field L] [NumberField L] [IsCMField L] {P : Prop}
     (h : ∀ (L' : Type) [Field L'] [NumberField L'] [IsCMField L'], (L' ≃+* L) → P) : P := by
   have : Small.{0} L := Module.Finite.small.{0} ℚ L
@@ -144,8 +149,8 @@ namespace IntermediateField
 variable {K L : Type*} [Field K] [IsTotallyComplex K] [Field L] [CharZero L]
   [Algebra.IsIntegral ℚ L] [IsCMField L] [Algebra K L]
 
-/-- **An intermediate field of a CM field over a totally complex base is CM.** It is totally
-complex, as an extension of the totally complex field `K`, and it embeds in the CM field `L`. In
+/-- *An intermediate field of a CM field over a totally complex base is CM.* It is totally complex,
+as an extension of the totally complex field {lean}`K`, and it embeds in the CM field {lean}`L`. In
 particular every intermediate field of an extension of CM fields is CM. -/
 instance isCMField (K' : IntermediateField K L) : IsCMField K' :=
   have : IsTotallyComplex K' := isTotallyComplex_of_algebra K K'

@@ -9,46 +9,56 @@ public import TauCeti.NumberTheory.NumberField.CMField.PELData
 import TauCeti.LinearAlgebra.SesquilinearForm.Isotropic
 import TauCeti.NumberTheory.NumberField.CMField.HeisenbergDatum
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.TorsionClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-annihilating subgroups for the pairing of PEL data
 
-Let `E` be a CM field with finite adeles `𝔸_f`, integral finite adeles `Ô`, and standard character
-`ψ_f`. A finite adele `t` defines the pairing `(z, y) ↦ ψ_f(t zᴴ y)` on `𝔸_fⁿ`. For PEL data
-(`TauCeti.PELData`), `t` is the image of `ξ`. The group `T ⊆ T_n = (𝔸_f / Ô)ⁿ` consists of the
-classes `[y]` with `ψ_f(t zᴴ y) = 1` for every integral `z`, and the subgroup `Λ ⊆ T` must be its
-own annihilator: `[y] ∈ Λ` exactly when `ψ_f(t zᴴ y) = 1` for every `z` with `[z] ∈ Λ`.
+Let $`E` be a CM field with finite adeles $`\mathbb{A}_f`, integral finite adeles {forward_lean}`Ô`,
+and standard character $`\psi_f`. A finite adele $`t` defines the pairing
+$`(z, y) \mapsto \psi_f(t z^{H} y)` on $`\mathbb{A}_f^n`. For PEL data ({name}`TauCeti.PELData`),
+$`t` is the image of $`\xi`. The group $`T \subseteq T_n = (\mathbb{A}_f / \hat{O})^n` consists of
+the classes $`[y]` with $`\psi_f(t z^{H} y) = 1` for every integral $`z`, and the subgroup
+$`\Lambda \subseteq T` must be its own annihilator: $`[y] \in \Lambda` exactly when
+$`\psi_f(t z^{H} y) = 1` for every $`z` with $`[z] \in \Lambda`.
 
-This file constructs such subgroups. When `t` is skew-adjoint, `t* = -t`, as for PEL data
-(`TauCeti.PELData.star_xi`), the pairing is alternating: `t yᴴ y` is skew-adjoint, and `ψ_f` is
-trivial on skew-adjoint finite adeles. Every isotropic set of classes in `T` therefore lies in a
-self-annihilating subgroup `Λ ⊆ T`
-(`TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`). This is
-`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` applied to the preimage of
-`T` in `𝔸_fⁿ`. Integral vectors pair trivially with that preimage from both sides, so the subgroup
-it produces contains them and descends to `T_n`.
+This file constructs such subgroups. When $`t` is skew-adjoint, $`t^* = -t`, as for PEL data
+({name}`TauCeti.PELData.star_xi`), the pairing is alternating: $`t y^{H} y` is skew-adjoint, and
+$`\psi_f` is trivial on skew-adjoint finite adeles. Every isotropic set of classes in $`T` therefore
+lies in a self-annihilating subgroup $`\Lambda \subseteq T`
+({forward}`TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`). This is
+{name}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` applied to the preimage
+of $`T` in $`\mathbb{A}_f^n`. Integral vectors pair trivially with that preimage from both sides, so
+the subgroup it produces contains them and descends to $`T_n`.
 
-If `t = r² t'` with `ψ_f(t' Ô) = 1`, that is with `t'` in the finite adelic ideal of the inverse
-different, then every class killed by `r` lies in `T`, and these classes pair trivially with one
-another. Hence `Λ` can be taken to contain every class killed by `r`
-(`TauCeti.exists_addSubgroup_nsmul_eq_zero_mem_mem_iff_forall_finiteAdeleAddChar_eq_one`), as the
-fields `TauCeti.PELData.mem_lagrangian_iff` and `TauCeti.PELData.mem_lagrangian_of_nsmul_eq_zero`
-of PEL data require.
+If $`t = r^2 t'` with $`\psi_f(t' \hat{O}) = 1`, that is with $`t'` in the finite adelic ideal of
+the inverse different, then every class killed by $`r` lies in $`T`, and these classes pair
+trivially with one another. Hence $`\Lambda` can be taken to contain every class killed by $`r`
+({forward}`TauCeti.exists_addSubgroup_nsmul_eq_zero_mem_mem_iff_forall_finiteAdeleAddChar_eq_one`),
+as the fields {name}`TauCeti.PELData.mem_lagrangian_iff` and
+{name}`TauCeti.PELData.mem_lagrangian_of_nsmul_eq_zero` of PEL data require.
 
 ## Main results
 
-* `TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`: every isotropic
-  set of classes in `T` lies in a subgroup `Λ ⊆ T` that is its own annihilator.
-* `TauCeti.exists_addSubgroup_nsmul_eq_zero_mem_mem_iff_forall_finiteAdeleAddChar_eq_one`: if
-  `t = r² t'` with `ψ_f(t' Ô) = 1`, such a `Λ` exists containing every class killed by `r`.
+* {forward}`TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`: every
+  isotropic set of classes in $`T` lies in a subgroup $`\Lambda \subseteq T` that is its own
+  annihilator.
+* {forward}`TauCeti.exists_addSubgroup_nsmul_eq_zero_mem_mem_iff_forall_finiteAdeleAddChar_eq_one`:
+  if $`t = r^2 t'` with $`\psi_f(t' \hat{O}) = 1`, such a $`\Lambda` exists containing every class
+  killed by $`r`.
 
 ## References
 
-* The existence of self-annihilating subgroups for this pairing is `New.Variety.exists_lagrangian`,
-  used in `New.Variety.exists_pel`, in `Lib/Shimura/IntegralModel/PELDataExistence.lean` of the
-  folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0). The statements here are adapted to
-  `T_n = (𝔸_f / Ô)ⁿ` and to the fields of `TauCeti.PELData`.
+* The existence of self-annihilating subgroups for this pairing is the source's Lagrangian existence
+  theorem, used in the source's PEL existence theorem, in
+  [Lib/Shimura/IntegralModel/PELDataExistence.lean][PELDataExistence] of the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache
+  2.0). The statements here are adapted to $`T_n = (\mathbb{A}_f / \hat{O})^n` and to the fields of
+  {name}`TauCeti.PELData`.
+
+[PELDataExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean
 -/
 
 public section
@@ -63,14 +73,14 @@ namespace TauCeti
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintype n]
 
-/-! ### The pairing on `𝔸_fⁿ` -/
+/-! ### The pairing on $`\mathbb{A}_f^n` -/
 
 variable (n) in
-/-- The pairing `(z, y) ↦ ψ_f(t zᴴ y)` on `𝔸_fⁿ` of a finite adele `t`, biadditive with values in
-the circle written additively, the form in which
-`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` takes it. For skew-adjoint
-`t` it is the swapped finite Heisenberg datum `TauCeti.finiteHeisenbergDatum`,
-whose values lie in `ℂ`. -/
+/-- The pairing $`(z, y) \mapsto \psi_f(t z^{H} y)` on $`\mathbb{A}_f^n` of a finite adele
+{lean}`t`, biadditive with values in the circle written additively, the form in which
+{name}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` takes it. For
+skew-adjoint {lean}`t` it is the swapped finite Heisenberg datum
+{name}`TauCeti.finiteHeisenbergDatum`, whose values lie in $`\mathbb{C}`. -/
 private def finiteAdelePairing (t : 𝔸ᶠ[E]) : (n → 𝔸ᶠ[E]) →+ (n → 𝔸ᶠ[E]) →+ Additive Circle :=
   AddMonoidHom.mk'
     (fun z ↦ AddMonoidHom.mk' (fun y ↦ Additive.ofMul (finiteAdeleAddChar E (t * (star z ⬝ᵥ y))))
@@ -82,7 +92,7 @@ private theorem finiteAdelePairing_eq_zero_iff (t : 𝔸ᶠ[E]) (z y : n → �
   ofMul_eq_zero
 
 omit [IsCMField E] [Fintype n] in
-/-- The projection `𝔸_fⁿ → T_n = (𝔸_f / Ô)ⁿ`, `y ↦ [y]`. -/
+/-- The projection $`\mathbb{A}_f^n \to T_n = (\mathbb{A}_f / \hat{O})^n`, $`y \mapsto [y]`. -/
 private def mkComp : (n → 𝔸ᶠ[E]) →+ n → AdeleQuotient (𝓞 E) E :=
   ((Subalgebra.toSubmodule (integralAdeles (𝓞 E) E)).mkQ.compLeft n).toAddMonoidHom
 
@@ -91,13 +101,14 @@ omit [IsCMField E] [Fintype n] in
 private theorem mkComp_apply (y : n → 𝔸ᶠ[E]) : mkComp y = Submodule.Quotient.mk ∘ y :=
   (rfl)
 
-/-! ### Self-annihilating subgroups of `T_n` -/
+/-! ### Self-annihilating subgroups of $`T_n` -/
 
 /-- The upstairs form of
-`TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`: a subgroup `L` of
-`𝔸_fⁿ` containing the representatives of `S` and the integral vectors, equal to its annihilator in
-`𝔸_fⁿ`. It is `AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` on the preimage
-`T'` of `T`, whose integral vectors pair trivially with all of `T'`. -/
+{forward}`TauCeti.exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one`: a subgroup
+$`L` of $`\mathbb{A}_f^n` containing the representatives of {lean}`S` and the integral vectors,
+equal to its annihilator in $`\mathbb{A}_f^n`. It is
+{name}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero` on the preimage $`T'` of
+{lean}`T`, whose integral vectors pair trivially with all of $`T'`. -/
 private theorem exists_addSubgroup_finiteAdele {t : 𝔸ᶠ[E]}
     (ht : t ∈ skewAdjoint 𝔸ᶠ[E]) {T : AddSubgroup (n → AdeleQuotient (𝓞 E) E)}
     (hT : ∀ y : n → 𝔸ᶠ[E], Submodule.Quotient.mk ∘ y ∈ T ↔ ∀ z : n → 𝔸ᶠ[E],
@@ -141,13 +152,14 @@ private theorem exists_addSubgroup_finiteAdele {t : 𝔸ᶠ[E]}
   · have hy : y ∈ T' := (hT y).2 fun o ho ↦ h o ⟨_, hint o ho, rfl⟩
     exact ⟨⟨y, hy⟩, (hH _).2 fun w hw ↦ (hb w ⟨y, hy⟩).2 (h w ⟨w, hw, rfl⟩), rfl⟩
 
-/-- **Isotropic sets lie in self-annihilating subgroups**, for the pairing `ψ_f(t zᴴ y)` with
-skew-adjoint `t`. Let `T ⊆ (𝔸_f / Ô)ⁿ` consist of the classes `[y]` with `ψ_f(t zᴴ y) = 1` for
-every integral `z`, and let `S ⊆ T` be a set of classes on which the pairing is trivial. Then `S`
-lies in a subgroup `Λ ⊆ T` that is its own annihilator: `[y] ∈ Λ` exactly when `ψ_f(t zᴴ y) = 1`
-for every `z` with `[z] ∈ Λ`.
+/-- *Isotropic sets lie in self-annihilating subgroups*, for the pairing $`\psi_f(t z^{H} y)` with
+skew-adjoint {lean}`t`. Let $`T \subseteq (\mathbb{A}_f / \hat{O})^n` consist of the classes $`[y]`
+with $`\psi_f(t z^{H} y) = 1` for every integral $`z`, and let $`S \subseteq T` be a set of classes
+on which the pairing is trivial. Then {lean}`S` lies in a subgroup $`\Lambda \subseteq T` that is
+its own annihilator: $`[y] \in \Lambda` exactly when $`\psi_f(t z^{H} y) = 1` for every $`z` with
+$`[z] \in \Lambda`.
 
-No finiteness of `T` is needed. -/
+No finiteness of {lean}`T` is needed. -/
 theorem exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one {t : 𝔸ᶠ[E]}
     (ht : t ∈ skewAdjoint 𝔸ᶠ[E]) {T : AddSubgroup (n → AdeleQuotient (𝓞 E) E)}
     (hT : ∀ y : n → 𝔸ᶠ[E], Submodule.Quotient.mk ∘ y ∈ T ↔ ∀ z : n → 𝔸ᶠ[E],
@@ -173,8 +185,9 @@ theorem exists_subset_addSubgroup_mem_iff_forall_finiteAdeleAddChar_eq_one {t : 
   · simp only [hmem]
     exact hL y
 
-/-- If `t = r² t'` with `ψ_f(t' Ô) = 1`, then `ψ_f(t zᴴ y) = 1` for all `y, z` with `r y` and
-`r z` integral: `t zᴴ y = t' (r z)ᴴ (r y)`, and `(r z)ᴴ (r y)` is integral. -/
+/-- If $`t = r^2 t'` with $`\psi_f(t' \hat{O}) = 1`, then $`\psi_f(t z^{H} y) = 1` for all $`y, z`
+with $`r y` and $`r z` integral: $`t z^{H} y = t' (r z)^{H} (r y)`, and $`(r z)^{H} (r y)` is
+integral. -/
 private theorem finiteAdeleAddChar_mul_star_dotProduct_eq_one {t t' : 𝔸ᶠ[E]} {r : ℕ}
     (htr : t = (r : 𝔸ᶠ[E]) ^ 2 * t')
     (ht' : ∀ u ∈ integralAdeles (𝓞 E) E, finiteAdeleAddChar E (t' * u) = 1)
@@ -188,14 +201,15 @@ private theorem finiteAdeleAddChar_mul_star_dotProduct_eq_one {t t' : 𝔸ᶠ[E]
   rw [h]
   exact ht' _ (sum_mem fun k _ ↦ mul_mem (star_mem_integralAdeles_iff.2 (hz k)) (hy k))
 
-/-- **A self-annihilating subgroup containing the `r`-torsion.** Let `t = r² t'` be skew-adjoint
-with `ψ_f(t' Ô) = 1`, that is with `t'` in the finite adelic ideal of the inverse different
-(`TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`). Let `T ⊆ (𝔸_f / Ô)ⁿ`
-consist of the classes `[y]` with `ψ_f(t zᴴ y) = 1` for every integral `z`. Then there is a
-subgroup `Λ ⊆ T` that contains every class killed by `r` and is its own annihilator: `[y] ∈ Λ`
-exactly when `ψ_f(t zᴴ y) = 1` for every `z` with `[z] ∈ Λ`. These are the conditions
-`TauCeti.PELData.mem_lagrangian_iff` and `TauCeti.PELData.mem_lagrangian_of_nsmul_eq_zero` on
-the subgroup `Λ` of PEL data. -/
+/-- *A self-annihilating subgroup containing the {lean}`r`-torsion.* Let $`t = r^2 t'` be
+skew-adjoint with $`\psi_f(t' \hat{O}) = 1`, that is with {lean}`t'` in the finite adelic ideal of
+the inverse different ({name}`TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`).
+Let $`T \subseteq (\mathbb{A}_f / \hat{O})^n` consist of the classes $`[y]` with
+$`\psi_f(t z^{H} y) = 1` for every integral $`z`. Then there is a subgroup $`\Lambda \subseteq T`
+that contains every class killed by {lean}`r` and is its own annihilator: $`[y] \in \Lambda` exactly
+when $`\psi_f(t z^{H} y) = 1` for every $`z` with $`[z] \in \Lambda`. These are the conditions
+{name}`TauCeti.PELData.mem_lagrangian_iff` and
+{name}`TauCeti.PELData.mem_lagrangian_of_nsmul_eq_zero` on the subgroup $`\Lambda` of PEL data. -/
 theorem exists_addSubgroup_nsmul_eq_zero_mem_mem_iff_forall_finiteAdeleAddChar_eq_one
     {t t' : 𝔸ᶠ[E]} (ht : t ∈ skewAdjoint 𝔸ᶠ[E]) {r : ℕ} (htr : t = (r : 𝔸ᶠ[E]) ^ 2 * t')
     (ht' : ∀ u ∈ integralAdeles (𝓞 E) E, finiteAdeleAddChar E (t' * u) = 1)

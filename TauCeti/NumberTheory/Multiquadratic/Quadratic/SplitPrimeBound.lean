@@ -11,44 +11,51 @@ public import TauCeti.NumberTheory.Multiquadratic.Quadratic.Character
 import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
 import TauCeti.NumberTheory.NumberField.Quadratic.Norm
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small split primes in imaginary quadratic fields
 
-Let `K` be an imaginary quadratic field, given as a number field of degree two over `ℚ` with
-`NumberField.discr K < 0`; write `d = |disc K|`, `h` for its class number and `χ` for its
-quadratic character `χ_D`. A small class group forces small unramified primes to be inert:
+Let $`K` be an imaginary quadratic field, given as a number field of degree two over $`\mathbb{Q}`
+with $`\operatorname{disc}(K) < 0`; write $`d = |\operatorname{disc}(K)|`, $`h` for its class number
+and $`\chi` for its quadratic character $`\chi_D`. A small class group forces small unramified
+primes to be inert:
 
-`d ≤ 4 p ^ h` for every prime `p` that splits in `K`.
+$`d \le 4 p^h` for every prime $`p` that splits in $`K`.
 
-Indeed, if `𝔭` is a prime of norm `p` above a split prime, then `𝔭 ^ h = (z)` is principal, and
-`z` is not rational: otherwise `p` would divide the integer `z`, and the conjugate prime `𝔮 ≠ 𝔭`
-above `p` would contain `𝔭 ^ h`. A non-rational algebraic integer `z` of `K` has norm at least
-`d / 4`, because the order `ℤ[z]` has discriminant `tr(z)² - 4 N(z) < 0`, a square multiple of
-`disc K` (`TauCeti.NumberField.abs_discr_le_four_mul_norm`). Hence `4 p ^ h = 4 N(z) ≥ d`.
+Indeed, if $`\mathfrak{p}` is a prime of norm $`p` above a split prime, then $`\mathfrak{p}^h = (z)`
+is principal, and $`z` is not rational: otherwise $`p` would divide the integer $`z`, and the
+conjugate prime $`\mathfrak{q} \ne \mathfrak{p}` above $`p` would contain $`\mathfrak{p}^h`. A
+non-rational algebraic integer $`z` of $`K` has norm at least $`d / 4`, because the order
+$`\mathbb{Z}[z]` has discriminant $`tr(z)^2 - 4 N(z) < 0`, a square multiple of
+$`\operatorname{disc}(K)` ({name}`TauCeti.NumberField.abs_discr_le_four_mul_norm`). Hence
+$`4 p^h = 4 N(z) \ge d`.
 
-Consequently, below `(d / 4) ^ (1 / h)` the character `χ` agrees with Liouville's function `λ` at
-integers prime to `d`: every prime factor of such an integer is unramified and too small to split,
-so it is inert, and `χ` and `λ` are completely multiplicative.
+Consequently, below $`(d / 4)^{1 / h}` the character $`\chi` agrees with Liouville's function
+$`\lambda` at integers prime to $`d`: every prime factor of such an integer is unramified and too
+small to split, so it is inert, and $`\chi` and $`\lambda` are completely multiplicative.
 
-These two facts are where the class number enters Goldfeld's effective lower bound for `h`, as
-made quantitative by Oesterlé: on an initial segment of length `(d / 4) ^ (1 / h)` the
-`L`-function of `χ` looks like the Dirichlet series of `λ`.
+These two facts are where the class number enters Goldfeld's effective lower bound for $`h`, as
+made quantitative by Oesterlé: on an initial segment of length $`(d / 4)^{1 / h}` the
+$`L`-function of $`\chi` looks like the Dirichlet series of $`\lambda`.
 
 ## Main results
 
-All in the namespace `TauCeti.Multiquadratic`:
+All in the namespace TauCeti.Multiquadratic:
 
-* `natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq`: if a prime `p ∤ disc K` is the norm
-  of an ideal of `𝓞 K`, then `d ≤ 4 p ^ h`.
-* `natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one`:
-  the same bound for every prime `p` with `χ(p) = 1`.
-* `fundamentalDiscriminantChar_discr_eq_liouville`: if `4 n ^ h < d` and `n` is prime to `d`,
-  then `χ(n) = λ(n)`.
+* {forward (full := TauCeti.Multiquadratic.natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq)}`natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq`:
+  if a prime $`p \nmid \operatorname{disc}(K)` is the norm of an ideal of $`\mathcal{O} K`, then
+  $`d \le 4 p^h`.
+* {forward (full := TauCeti.Multiquadratic.natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one)}`natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one`:
+  the same bound for every prime $`p` with $`\chi(p) = 1`.
+* {forward (full := TauCeti.Multiquadratic.fundamentalDiscriminantChar_discr_eq_liouville)}`fundamentalDiscriminantChar_discr_eq_liouville`:
+  if $`4 n^h < d` and $`n` is prime to $`d`, then $`\chi(n) = \lambda(n)`.
 
 ## References
 
-* J. Oesterlé, *Nombres de classes des corps quadratiques imaginaires*, Séminaire Bourbaki,
+* J. Oesterlé, _Nombres de classes des corps quadratiques imaginaires_, Séminaire Bourbaki,
   exposé 631 (1984/85), Astérisque 121–122, §1.4, p. 312, and §3.5, p. 318.
 -/
 
@@ -62,8 +69,9 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The conjugate prime `𝔮 ≠ 𝔭` above a split prime `p` does not contain `𝔭 ^ h`, so a generator
-of `𝔭 ^ h` is not rational, and `|disc K| ≤ 4 N(𝔭) ^ h`. -/
+/-- The conjugate prime $`\mathfrak{q} \ne \mathfrak{p}` above a split prime {lean}`p` does not
+contain $`\mathfrak{p}^h`, so a generator of $`\mathfrak{p}^h` is not rational, and
+$`|\operatorname{disc}(K)| \le 4 N(\mathfrak{p})^h`. -/
 private theorem natAbs_discr_le_four_mul_absNorm_pow_classNumber (hK : finrank ℚ K = 2)
     (hD : discr K < 0) {p : ℕ} (hp : p.Prime) {𝔭 𝔮 : Ideal (𝓞 K)} [h𝔭 : 𝔭.IsPrime]
     [h𝔮 : 𝔮.IsPrime] (hne : 𝔭 ≠ 𝔮) (hp𝔭𝔮 : span {(p : 𝓞 K)} = 𝔭 * 𝔮) :
@@ -110,9 +118,10 @@ private theorem natAbs_discr_le_four_mul_absNorm_pow_classNumber (hK : finrank �
   rw [hN, ← Int.natCast_natAbs] at hnorm
   exact_mod_cast hnorm
 
-/-- **Split primes are at least `(|disc K| / 4) ^ (1 / h)`.** If `K` has degree two over `ℚ` and
-negative discriminant, and `p` is a prime with `χ_D(p) = 1`, that is `p` splits in `K`, then
-`|disc K| ≤ 4 p ^ h` with `h` the class number of `K`. -/
+/-- *Split primes are at least $`(|\operatorname{disc}(K)| / 4)^{1 / h}`.* If {lean}`K` has degree
+two over $`\mathbb{Q}` and negative discriminant, and {lean}`p` is a prime with $`\chi_D(p) = 1`,
+that is {lean}`p` splits in {lean}`K`, then $`|\operatorname{disc}(K)| \le 4 p^h` with {lean}`h` the
+class number of {lean}`K`. -/
 theorem natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one
     (hK : finrank ℚ K = 2) (hD : discr K < 0) (p : ℕ) [hp : Fact p.Prime]
     (h : fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p = 1) :
@@ -134,13 +143,14 @@ theorem natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_
         h𝔮1
   simpa [h𝔭p] using natAbs_discr_le_four_mul_absNorm_pow_classNumber hK hD hp.out hne hp𝔭𝔮
 
-/-- **The split-prime size bound.** If `K` has degree two over `ℚ` and negative discriminant, and
-some ideal of `𝓞 K` has norm a prime `p` not dividing `disc K`, so that `p` splits in `K`, then
-`|disc K| ≤ 4 p ^ h` with `h` the class number of `K`.
+/-- *The split-prime size bound.* If {lean}`K` has degree two over $`\mathbb{Q}` and negative
+discriminant, and some ideal of {lean}`𝓞 K` has norm a prime {lean}`p` not dividing
+$`\operatorname{disc}(K)`, so that {lean}`p` splits in {lean}`K`, then
+$`|\operatorname{disc}(K)| \le 4 p^h` with $`h` the class number of {lean}`K`.
 
-Both hypotheses on `K` are needed: the real field `ℚ(√13)` has class number one and the split
-prime `3`, with `13 > 4 * 3`; the field `ℚ(∛2)` of degree three has discriminant `-108`, class
-number one and a prime ideal of norm `5`. -/
+Both hypotheses on {lean}`K` are needed: the real field $`\mathbb{Q}(\sqrt{13})` has class number
+one and the split prime $`3`, with $`13 > 4 \cdot 3`; the field $`\mathbb{Q}(\sqrt[3]{2})` of degree
+three has discriminant $`-108`, class number one and a prime ideal of norm $`5`. -/
 theorem natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq (hK : finrank ℚ K = 2)
     (hD : discr K < 0) {P : Ideal (𝓞 K)} {p : ℕ} (hp : p.Prime) (hP : absNorm P = p)
     (hpD : ¬ (p : ℤ) ∣ discr K) :
@@ -165,14 +175,15 @@ theorem natAbs_discr_le_four_mul_pow_classNumber_of_absNorm_eq (hK : finrank ℚ
     rw [absNorm_span_natCast, RingOfIntegers.rank, hK, hP] at hnorm
     exact absurd hnorm (by nlinarith [hp.two_le])
 
-/-- **The quadratic character agrees with Liouville's function on small integers.** If `K` has
-degree two over `ℚ` and negative discriminant, `n` is prime to `d = |disc K|` and
-`4 n ^ h < d`, that is `n < (d / 4) ^ (1 / h)` with `h` the class number of `K`, then
-`χ_D(n) = λ(n)`. Every prime factor of `n` is unramified, and too small to split by
-`natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one`, so `χ_D` is
-`-1` there.
+/-- *The quadratic character agrees with Liouville's function on small integers.* If {lean}`K` has
+degree two over $`\mathbb{Q}` and negative discriminant, {lean}`n` is prime to
+$`d = |\operatorname{disc}(K)|` and $`4 n^h < d`, that is $`n < (d / 4)^{1 / h}` with $`h` the class
+number of {lean}`K`, then $`\chi_D(n) = \lambda(n)`. Every prime factor of {lean}`n` is unramified,
+and too small to split by
+{name}`natAbs_discr_le_four_mul_pow_classNumber_of_fundamentalDiscriminantChar_discr_eq_one`, so
+$`\chi_D` is $`-1` there.
 
-Coprimality is needed: `χ_D` vanishes at the primes dividing `d`, where `λ` is `-1`. -/
+Coprimality is needed: $`\chi_D` vanishes at the primes dividing $`d`, where $`\lambda` is $`-1`. -/
 theorem fundamentalDiscriminantChar_discr_eq_liouville (hK : finrank ℚ K = 2) (hD : discr K < 0)
     {n : ℕ} (hn : 4 * n ^ classNumber K < (discr K).natAbs)
     (hcop : n.Coprime (discr K).natAbs) :

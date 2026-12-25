@@ -9,33 +9,42 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.ValuationSubr
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius elements fixing roots of units
 
-Let `σ` be an arithmetic Frobenius element at a prime `Q` of the algebraic integers of
-`F^alg = AlgebraicClosure F` over a prime `P` of a number field `F`, with `N P = 1 + n * k`. If `σ`
-fixes an `n`-th root of `u ∈ Fˣ`, a unit at `P`, then `u ^ k ≡ 1 (mod P)`.
+Let $`\sigma` be an arithmetic Frobenius element at a prime $`Q` of the algebraic integers of
+$`F^{\mathrm{alg}} = \operatorname{AlgebraicClosure}(F)` over a prime $`P` of a number field $`F`,
+with $`N(P) = 1 + n \cdot k`. If $`\sigma` fixes an $`n`-th root of $`u \in F^x`, a unit at $`P`,
+then $`u^k \equiv 1 (\operatorname{mod}(P))`.
 
 ## Main results
 
-* `TauCeti.GaloisRep.valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime` and
-  `TauCeti.GaloisRep.pow_mem_principalUnitGroup_of_isArithFrobAtIntegralPrime`: `u ^ k ≡ 1` at
-  `P`, as `v_P (u ^ k - 1) < 1` and as a principal unit of `F_P`.
+* {forward}`TauCeti.GaloisRep.valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime` and
+  {forward}`TauCeti.GaloisRep.pow_mem_principalUnitGroup_of_isArithFrobAtIntegralPrime`:
+  $`u^k \equiv 1` at $`P`, as $`v_P (u^k - 1) < 1` and as a principal unit of $`F_P`.
 
 ## Implementation notes
 
-For the `n`-th root `y`, `y = σ y ≡ y ^ (N P) = y · u ^ k` modulo the maximal ideal of the
-valuation ring of `F^alg` at `Q`, in which `y` is a unit and which meets `F` in that at `P`.
+For the $`n`-th root $`y`, $`y = \sigma y \equiv y^{N P} = y \cdot u^k` modulo the maximal ideal of
+the valuation ring of $`F^{\mathrm{alg}}` at $`Q`, in which $`y` is a unit and which meets $`F` in
+that at $`P`.
 
 ## Provenance
 
-`TauCeti.GaloisRep.valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime` is adapted from
-`New.Selmer.valuation_pow_sub_one_lt_one_of_isFrob` in
-`grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), restated for `IsArithFrobAtIntegralPrime` at a
-prime of the integral closure and for a unit `u` at `P` instead of a `T`-unit.
+{forward}`TauCeti.GaloisRep.valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime` is adapted
+from the source's auxiliary lemma on Frobenius elements and $`T`-units in
+[grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean][AuxiliaryPrimes] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), restated for {name}`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime` at a prime of the integral
+closure and for a unit $`u` at $`P` instead of a $`T`-unit.
+
+[AuxiliaryPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/AuxiliaryPrimes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,9 +60,10 @@ variable {F : Type*} [Field F] [NumberField F]
   {σ : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F} {n k : ℕ} {u : Fˣ}
   {y : AlgebraicClosure F}
 
-/-- **A Frobenius element fixing an `n`-th root.** Let `σ` be an arithmetic Frobenius element at a
-prime `Q` of the integral closure of `𝓞 F` in `F^alg` over `P`, with `N P = 1 + n * k`. If `σ`
-fixes an `n`-th root of `u ∈ Fˣ`, where `u` is a unit at `P`, then `v_P (u ^ k - 1) < 1`. -/
+/-- *A Frobenius element fixing an {lean}`n`-th root.* Let {lean}`σ` be an arithmetic Frobenius
+element at a prime {lean}`Q` of the integral closure of {lean}`𝓞 F` in $`F^{\mathrm{alg}}` over
+{lean}`P`, with $`N(P) = 1 + n \cdot k`. If {lean}`σ` fixes an {lean}`n`-th root of $`u \in F^x`,
+where {lean}`u` is a unit at {lean}`P`, then $`v_P (u^k - 1) < 1`. -/
 theorem valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime
     (hσ : IsArithFrobAtIntegralPrime σ Q) (hcard : Nat.card (𝓞 F ⧸ P.asIdeal) = 1 + n * k)
     (hu : P.valuation F u = 1) (hy : y ^ n = algebraMap F (AlgebraicClosure F) u)
@@ -90,8 +100,8 @@ theorem valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime
   rw [Valuation.map_sub_swap]
   exact (hequiv.lt_one_iff_lt_one (x := 1 - (u : F) ^ k)).mp hlt
 
-/-- Under the hypotheses of `valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime`,
-`u ^ k` is a principal unit of the completion `F_P`. -/
+/-- Under the hypotheses of {name}`valuation_pow_sub_one_lt_one_of_isArithFrobAtIntegralPrime`,
+$`u^k` is a principal unit of the completion $`F_P`. -/
 theorem pow_mem_principalUnitGroup_of_isArithFrobAtIntegralPrime
     (hσ : IsArithFrobAtIntegralPrime σ Q) (hcard : Nat.card (𝓞 F ⧸ P.asIdeal) = 1 + n * k)
     (hu : P.valuation F u = 1) (hy : y ^ n = algebraMap F (AlgebraicClosure F) u)

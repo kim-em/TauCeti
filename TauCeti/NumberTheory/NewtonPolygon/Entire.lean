@@ -8,55 +8,59 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.GaussNorm
 public import TauCeti.NumberTheory.NewtonPolygon.Mul
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons of products of restricted and entire series
 
-Fix a real additive valuation `v` on a normed division ring and a base `b > 1` with
-`‖x‖ = b ^ (-(v x).untop₀)` for nonzero `x`. A nonzero series restricted at the radius `b ^ σ`
-attains its Gauss norm there, so its coefficient heights touch a supporting line of slope `σ`.
-Consequently, at every slope `σ` such that two series are restricted at the radius `b ^ σ`, the
-supporting value at `σ` of the Newton polygon of their product is the sum of those of the
-factors. This includes a radius on the boundary of convergence, where a polygon may end in a ray.
+Fix a real additive valuation $`v` on a normed division ring and a base $`b > 1` with
+$`\|x\| = b^{-\operatorname{untop}_0(v(x))}` for nonzero $`x`. A nonzero series restricted at the
+radius $`b^{\sigma}` attains its Gauss norm there, so its coefficient heights touch a supporting
+line of slope $`\sigma`. Consequently, at every slope $`\sigma` such that two series are restricted
+at the radius $`b^{\sigma}`, the supporting value at $`\sigma` of the Newton polygon of their
+product is the sum of those of the factors. This includes a radius on the boundary of convergence,
+where a polygon may end in a ray.
 
 An entire series is restricted at every radius, so for entire series the supporting values add at
 every slope. Since a convex height sequence is determined by its supporting values, the Newton
 polygon of a product of entire series is the Minkowski sum of the Newton polygons of the factors.
-This global identity fails for series that are only restricted on a disc: `1 - X` and the
-geometric series `∑ Xⁿ` have product `1`, a single point, while the Minkowski sum of their
+This global identity fails for series that are only restricted on a disc: $`1 - X` and the
+geometric series $`\sum X^n` have product $`1`, a single point, while the Minkowski sum of their
 polygons is a horizontal half-line.
 
-A nonzero entire series is restricted at every radius `b ^ σ`, so its Newton polygon touches a
-supporting line of every slope `σ`, and it lies above a line of the larger slope `σ + 1`. Hence it
-has a finite face of every slope. Consequently only finitely many finite unit edges have slope
-below any real cutoff, and an entire series is either a polynomial (when its Newton polygon has
-only finitely many finite unit edges) or has infinitely many finite unit edges whose slopes tend to
-infinity.
+A nonzero entire series is restricted at every radius $`b^{\sigma}`, so its Newton polygon touches a
+supporting line of every slope $`\sigma`, and it lies above a line of the larger slope
+$`\sigma + 1`. Hence it has a finite face of every slope. Consequently only finitely many finite
+unit edges have slope below any real cutoff, and an entire series is either a polynomial (when its
+Newton polygon has only finitely many finite unit edges) or has infinitely many finite unit edges
+whose slopes tend to infinity.
 
 ## Main results
 
-* `PowerSeries.supportingValue_newtonPolygon_mul_of_isRestricted`: supporting values of Newton
-  polygons add under multiplication at every slope of a common restricted radius.
-* `PowerSeries.IsEntire.newtonPolygon_mul`: the Newton polygon of a product of entire series is
-  the Minkowski sum of the Newton polygons of the factors.
-* `PowerSeries.IsEntire.exists_isFiniteFace_newtonPolygon`: a nonzero entire series has a finite
-  face of every slope.
-* `PowerSeries.IsEntire.finite_finiteEdges_newtonPolygon_iff`: the Newton polygon of an entire
-  series has finitely many finite unit edges if and only if the series is a polynomial.
-* `PowerSeries.IsEntire.newtonPolygon_ncard_setOf_unitSlope_le_le`: if the Newton polygon of an
-  entire series starts at or below `a`, its height at the number `N` of finite unit edges of slope
-  at most `σ` is at most `a + σ N`.
-* `PowerSeries.IsEntire.finite_setOf_unitSlope_newtonPolygon_le`,
-  `PowerSeries.IsEntire.tendsto_unitSlope_newtonPolygon` and
-  `PowerSeries.IsEntire.exists_polynomial_or_tendsto_unitSlope_newtonPolygon`: the slopes of an
-  entire series are locally finite, and an entire series is either a polynomial or has infinitely
-  many finite unit edges with slopes tending to infinity.
+* {forward}`PowerSeries.supportingValue_newtonPolygon_mul_of_isRestricted`: supporting values of
+  Newton polygons add under multiplication at every slope of a common restricted radius.
+* {forward}`PowerSeries.IsEntire.newtonPolygon_mul`: the Newton polygon of a product of entire
+  series is the Minkowski sum of the Newton polygons of the factors.
+* {forward}`PowerSeries.IsEntire.exists_isFiniteFace_newtonPolygon`: a nonzero entire series has a
+  finite face of every slope.
+* {forward}`PowerSeries.IsEntire.finite_finiteEdges_newtonPolygon_iff`: the Newton polygon of an
+  entire series has finitely many finite unit edges if and only if the series is a polynomial.
+* {forward}`PowerSeries.IsEntire.newtonPolygon_ncard_setOf_unitSlope_le_le`: if the Newton polygon
+  of an entire series starts at or below $`a`, its height at the number $`N` of finite unit edges of
+  slope at most $`\sigma` is at most $`a + \sigma N`.
+* {forward}`PowerSeries.IsEntire.finite_setOf_unitSlope_newtonPolygon_le`,
+  {forward}`PowerSeries.IsEntire.tendsto_unitSlope_newtonPolygon` and
+  {forward}`PowerSeries.IsEntire.exists_polynomial_or_tendsto_unitSlope_newtonPolygon`: the slopes
+  of an entire series are locally finite, and an entire series is either a polynomial or has
+  infinitely many finite unit edges with slopes tending to infinity.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
 -/
 
@@ -71,9 +75,9 @@ variable {K : Type*} [NormedDivisionRing K] (v : AddValuation K (WithTop ℝ)) {
 
 include hb hv
 
-/-- If `f` and `g` are restricted at the radius `b ^ σ`, the supporting value at `σ` of the
-Newton polygon of `f * g` is the sum of those of the Newton polygons of `f` and `g`. The radius
-may lie on the boundary of convergence of either factor. -/
+/-- If {lean}`f` and {lean}`g` are restricted at the radius $`b^{\sigma}`, the supporting value at
+{lean}`σ` of the Newton polygon of $`f \cdot g` is the sum of those of the Newton polygons of
+{lean}`f` and {lean}`g`. The radius may lie on the boundary of convergence of either factor. -/
 theorem supportingValue_newtonPolygon_mul_of_isRestricted {σ : ℝ}
     (hf : f.IsRestricted (b ^ σ)) (hg : g.IsRestricted (b ^ σ)) :
     supportingValue ((f * g).newtonPolygon v) σ =
@@ -121,7 +125,7 @@ theorem IsEntire.exists_isFiniteFace_newtonPolygon (hf : f.IsEntire) (hf0 : f �
   exact (f.isConvexSeq_newtonPolygon v).exists_isFiniteFace_of_finite_supportingFace hσ
     (hσ'.finite_supportingFace (lt_add_one σ) c) ⟨i, henv.supportingFace_subset hc hi⟩
 
-/-- **Local finiteness of slopes.** Only finitely many finite unit edges of the Newton polygon
+/-- *Local finiteness of slopes.* Only finitely many finite unit edges of the Newton polygon
 of an entire series have slope at most a given real number. -/
 theorem IsEntire.finite_setOf_unitSlope_newtonPolygon_le (hf : f.IsEntire) (c : ℝ) :
     {n | n ∈ finiteEdges (f.newtonPolygon v) ∧ unitSlope (f.newtonPolygon v) n ≤ c}.Finite := by
@@ -130,9 +134,9 @@ theorem IsEntire.finite_setOf_unitSlope_newtonPolygon_le (hf : f.IsEntire) (c : 
   obtain ⟨l, u, hface⟩ := hf.exists_isFiniteFace_newtonPolygon v hb hv hf0 c
   exact hface.finite_setOf_unitSlope_le (f.isConvexSeq_newtonPolygon v)
 
-/-- **Slopes at most `σ` lie under the line of slope `σ`.** If the Newton polygon of an entire
-series starts at or below `a` and has `N` finite unit edges of slope at most `σ`, its height at `N`
-is at most `a + σ N`. -/
+/-- *Slopes at most {lean}`σ` lie under the line of slope {lean}`σ`.* If the Newton polygon of an
+entire series starts at or below {lean}`a` and has $`N` finite unit edges of slope at most
+{lean}`σ`, its height at $`N` is at most $`a + \sigma N`. -/
 theorem IsEntire.newtonPolygon_ncard_setOf_unitSlope_le_le (hf : f.IsEntire) (σ : ℝ) {a : ℝ}
     (ha : f.newtonPolygon v 0 ≤ a) :
     f.newtonPolygon v {n | n ∈ finiteEdges (f.newtonPolygon v) ∧
@@ -170,7 +174,7 @@ theorem IsEntire.finite_finiteEdges_newtonPolygon_iff (hf : f.IsEntire) :
     ((isAdmissible_addValuation_coeff_iff_exists_isRestricted f v hb hv).mpr
       ⟨1, zero_lt_one, hf.isRestricted 1⟩)
 
-/-- **Slope dichotomy for entire series.** An entire power series is either a polynomial or has
+/-- *Slope dichotomy for entire series.* An entire power series is either a polynomial or has
 infinitely many finite unit edges whose slopes tend to infinity. -/
 theorem IsEntire.exists_polynomial_or_tendsto_unitSlope_newtonPolygon (hf : f.IsEntire) :
     (∃ P : Polynomial K, (P : K⟦X⟧) = f) ∨

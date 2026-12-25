@@ -8,61 +8,73 @@ module
 public import Mathlib.RingTheory.FractionalIdeal.Norm
 public import TauCeti.NumberTheory.NumberField.Units.Log.Hyperplane
 public import TauCeti.RingTheory.ClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arakelov divisors on the ring of integers of a number field
 
-An *Arakelov divisor* of a number field `K` is a formal sum
-`D = Σ_𝔭 n_𝔭 [𝔭] + Σ_v λ_v [v]`, with integers `n_𝔭`, almost all zero, at the nonzero primes `𝔭`
-of `𝓞 K`, and real numbers `λ_v` at the infinite places `v`. We record the finite part as the
-invertible fractional ideal `𝔞 = ∏ 𝔭 ^ n_𝔭`, so an Arakelov divisor is a pair `(𝔞, λ)` and the
-group law is componentwise. Its *degree* is
-`deg^(𝔞, λ) = log N(𝔞) + Σ_v λ_v`,
-and the *principal divisor* of `f ∈ Kˣ` is
-`(f) = (f 𝓞 K, v ↦ -mult(v) log |f|_v)`.
-The product formula says that principal divisors have degree zero, so the degree descends to the
-*compactified Picard group* `Div^(𝓞 K) / {principal divisors}`.
+An _Arakelov divisor_ of a number field $`K` is a formal sum
+$`D = \sum_{\mathfrak{p}} n_{\mathfrak{p}} [\mathfrak{p}] + \sum_v \lambda_v [v]`, with integers
+$`n_{\mathfrak{p}}`, almost all zero, at the nonzero primes $`\mathfrak{p}` of $`\mathcal{O} K`, and
+real numbers $`\lambda_v` at the infinite places $`v`. We record the finite part as the invertible
+fractional ideal $`\mathfrak{a} = \prod \mathfrak{p}^{n_{\mathfrak{p}}}`, so an Arakelov divisor is
+a pair $`(\mathfrak{a}, \lambda)` and the group law is componentwise. Its _degree_ is
+$`\widehat{\deg}(\mathfrak{a}, \lambda) = \log N(\mathfrak{a}) + \sum_v \lambda_v`, and the
+_principal divisor_ of $`f \in K^x` is
+$`(f) = (f \mathcal{O} K, v \mapsto -\operatorname{mult}(v) \log |f|_v)`. The product formula says
+that principal divisors have degree zero, so the degree descends to the _compactified Picard group_
+$`\widehat{\operatorname{Div}}(\mathcal{O} K) / \{\text{principal divisors}\}`.
 
-The compactified Picard group is an extension of the ideal class group by the archimedean
-divisors modulo units: forgetting the archimedean coefficients is a surjection onto
-`ClassGroup (𝓞 K)` whose kernel is the image of the divisors `(𝓞 K, λ)` supported at infinity, and
-such a divisor is principal exactly when `λ` is the weighted logarithm `(mult(v) log |u|_v)_v`
-of a unit `u` of `𝓞 K`. This is the exact sequence
-`0 → ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ| → Pic^(𝓞 K) → Cl(K) → 0`,
-whose left term is the quotient by the image `TauCeti.unitLogSubgroup` of `unitLogEmbedding`.
+The compactified Picard group is an extension of the ideal class group by the archimedean divisors
+modulo units: forgetting the archimedean coefficients is a surjection onto
+$`\operatorname{ClassGroup}(\mathcal{O} K)` whose kernel is the image of the divisors
+$`(\mathcal{O} K, \lambda)` supported at infinity, and such a divisor is principal exactly when
+$`\lambda` is the weighted logarithm $`(\operatorname{mult}(v) \log |u|_v)_v` of a unit $`u` of
+$`\mathcal{O} K`. This is the exact sequence
+$`0 \to \mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times| \to \widehat{\operatorname{Pic}}(\mathcal{O} K) \to \operatorname{Cl}(K) \to 0`,
+whose left term is the quotient by the image {name}`TauCeti.unitLogSubgroup` of
+{forward_lean (ns := TauCeti.ArakelovDivisor)}`unitLogEmbedding`.
 
 These are the compactified divisors of Szpiro; they model the hermitian line bundles over
-`Spec 𝓞 K` (the divisor `(𝔞, λ)` corresponds to `𝔞⁻¹` with the norms `e^{-λ_v / mult(v)} |·|_v`),
-and in Gillet–Soulé's language their classes form `\widehat{CH}¹(Spec 𝓞 K)`.
+$`\operatorname{Spec} \mathcal{O} K` (the divisor $`(\mathfrak{a}, \lambda)` corresponds to
+$`\mathfrak{a}^{-1}` with the norms $`e^{-\lambda_v / \operatorname{mult}(v)} |\cdot|_v`), and in
+Gillet–Soulé's language their classes form $`\widehat{CH}^1(\operatorname{Spec} \mathcal{O} K)`.
 
 ## Main definitions
 
-* `TauCeti.ArakelovDivisor K`: the Arakelov divisors `(𝔞, λ)` of `K`, an additive group.
-* `TauCeti.ArakelovDivisor.degree`: the Arakelov degree `log N(𝔞) + Σ_v λ_v`.
-* `TauCeti.ArakelovDivisor.principal`: the principal divisor of an element of `Kˣ`.
-* `TauCeti.ArakelovDivisor.ofInfinitePart`: the divisor `(𝓞 K, λ)` supported at infinity.
-* `TauCeti.ArakelovDivisor.ofFinitePart`: the divisor `(𝔞, 0)` with no archimedean part.
-* `TauCeti.ArakelovPicardGroup K`: Arakelov divisors modulo principal divisors.
-* `TauCeti.ArakelovPicardGroup.degree`, `TauCeti.ArakelovPicardGroup.toClassGroup`: the degree
-  and the ideal class of a class of Arakelov divisors.
-* `TauCeti.ArakelovPicardGroup.ofInfinitePartQuotient`: the map
-  `ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ| → Pic^(𝓞 K)`.
+* {forward}`TauCeti.ArakelovDivisor` of $`K`: the Arakelov divisors $`(\mathfrak{a}, \lambda)` of
+  $`K`, an additive group.
+* {forward}`TauCeti.ArakelovDivisor.degree`: the Arakelov degree
+  $`\log N(\mathfrak{a}) + \sum_v \lambda_v`.
+* {forward}`TauCeti.ArakelovDivisor.principal`: the principal divisor of an element of $`K^x`.
+* {forward}`TauCeti.ArakelovDivisor.ofInfinitePart`: the divisor $`(\mathcal{O} K, \lambda)`
+  supported at infinity.
+* {forward}`TauCeti.ArakelovDivisor.ofFinitePart`: the divisor $`(\mathfrak{a}, 0)` with no
+  archimedean part.
+* {forward}`TauCeti.ArakelovPicardGroup` of $`K`: Arakelov divisors modulo principal divisors.
+* {forward}`TauCeti.ArakelovPicardGroup.degree`,
+  {forward}`TauCeti.ArakelovPicardGroup.toClassGroup`: the degree and the ideal class of a class of
+  Arakelov divisors.
+* {forward}`TauCeti.ArakelovPicardGroup.ofInfinitePartQuotient`: the map
+  $`\mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times| \to \widehat{\operatorname{Pic}}(\mathcal{O} K)`.
 
 ## Main results
 
-* `TauCeti.ArakelovDivisor.degree_principal`: principal divisors have degree zero (the product
-  formula).
-* `TauCeti.ArakelovPicardGroup.ofInfinitePartQuotient_injective`,
-  `TauCeti.ArakelovPicardGroup.exact_ofInfinitePartQuotient_toClassGroup` and
-  `TauCeti.ArakelovPicardGroup.toClassGroup_surjective`: the exact sequence
-  `0 → ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ| → Pic^(𝓞 K) → Cl(K) → 0`.
+* {forward}`TauCeti.ArakelovDivisor.degree_principal`: principal divisors have degree zero (the
+  product formula).
+* {forward}`TauCeti.ArakelovPicardGroup.ofInfinitePartQuotient_injective`,
+  {forward}`TauCeti.ArakelovPicardGroup.exact_ofInfinitePartQuotient_toClassGroup` and
+  {forward}`TauCeti.ArakelovPicardGroup.toClassGroup_surjective`: the exact sequence
+  $`0 \to \mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times| \to \widehat{\operatorname{Pic}}(\mathcal{O} K) \to \operatorname{Cl}(K) \to 0`.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.1–1.2,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.1–1.2,
   Proposition 1.1 and Corollaire.
-* H. Gillet, C. Soulé, *Arithmetic intersection theory*, Publ. Math. IHÉS 72 (1990), §3.4.3.
-* R. Schoof, *Computing Arakelov class groups*, in *Algorithmic Number Theory*, MSRI Publ. 44
+* H. Gillet, C. Soulé, _Arithmetic intersection theory_, Publ. Math. IHÉS 72 (1990), §3.4.3.
+* R. Schoof, _Computing Arakelov class groups_, in _Algorithmic Number Theory_, MSRI Publ. 44
   (2008), §§4–6.
 -/
 
@@ -75,16 +87,19 @@ namespace TauCeti
 
 variable (K : Type*) [Field K]
 
-/-- An **Arakelov divisor** of a number field `K`: a pair `(𝔞, λ)` of an invertible fractional
-ideal `𝔞` of `𝓞 K`, the finite part `∏ 𝔭 ^ n_𝔭`, and a real coefficient `λ_v` at each infinite
-place `v`. It stands for the formal sum `Σ_𝔭 n_𝔭 [𝔭] + Σ_v λ_v [v]`. The structure and its group
-law make sense over any field; the degree and the principal divisors need `K` to be a number
-field. -/
+/-- An *Arakelov divisor* of a number field {lean}`K`: a pair $`(\mathfrak{a}, \lambda)` of an
+invertible fractional ideal $`\mathfrak{a}` of {lean}`𝓞 K`, the finite part
+$`\prod \mathfrak{p}^{n_{\mathfrak{p}}}`, and a real coefficient $`\lambda_v` at each infinite place
+$`v`. It stands for the formal sum
+$`\sum_{\mathfrak{p}} n_{\mathfrak{p}} [\mathfrak{p}] + \sum_v \lambda_v [v]`. The structure and its
+group law make sense over any field; the degree and the principal divisors need {lean}`K` to be a
+number field. -/
 @[ext]
 structure ArakelovDivisor where
-  /-- The finite part `𝔞 = ∏ 𝔭 ^ n_𝔭` of an Arakelov divisor, an invertible fractional ideal. -/
+  /-- The finite part $`\mathfrak{a} = \prod \mathfrak{p}^{n_{\mathfrak{p}}}` of an Arakelov
+  divisor, an invertible fractional ideal. -/
   finitePart : (FractionalIdeal (𝓞 K)⁰ K)ˣ
-  /-- The archimedean coefficient `λ_v` of an Arakelov divisor at the infinite place `v`. -/
+  /-- The archimedean coefficient $`\lambda_v` of an Arakelov divisor at the infinite place $`v`. -/
   infinitePart : InfinitePlace K → ℝ
 
 namespace ArakelovDivisor
@@ -149,7 +164,8 @@ instance : AddCommGroup (ArakelovDivisor K) :=
 
 variable (K)
 
-/-- The Arakelov divisor `(𝓞 K, λ) = Σ_v λ_v [v]` supported at the infinite places. -/
+/-- The Arakelov divisor $`(\mathcal{O} K, \lambda) = \sum_v \lambda_v [v]` supported at the
+infinite places. -/
 def ofInfinitePart : (InfinitePlace K → ℝ) →+ ArakelovDivisor K where
   toFun l := ⟨1, l⟩
   map_zero' := rfl
@@ -164,7 +180,9 @@ variable {K}
     (ofInfinitePart K l).infinitePart = l := (rfl)
 
 variable (K) in
-/-- The Arakelov divisor `(𝔞, 0) = Σ_𝔭 n_𝔭 [𝔭]` with finite part `𝔞` and no archimedean part. -/
+/-- The Arakelov divisor
+$`(\mathfrak{a}, 0) = \Sigma_{\mathfrak{p}} n_{\mathfrak{p}} [\mathfrak{p}]` with finite part
+$`\mathfrak{a}` and no archimedean part. -/
 def ofFinitePart : Additive (FractionalIdeal (𝓞 K)⁰ K)ˣ →+ ArakelovDivisor K where
   toFun 𝔞 := ⟨𝔞.toMul, 0⟩
   map_zero' := rfl
@@ -185,8 +203,9 @@ variable [NumberField K]
 
 variable (K)
 
-/-- The **Arakelov degree** `deg^(𝔞, λ) = log N(𝔞) + Σ_v λ_v` of an Arakelov divisor, where
-`N(𝔞)` is the absolute norm of the finite part. -/
+/-- The *Arakelov degree*
+$`\widehat{\deg}(\mathfrak{a}, \lambda) = \log N(\mathfrak{a}) + \sum_v \lambda_v` of an Arakelov
+divisor, where $`N(\mathfrak{a})` is the absolute norm of the finite part. -/
 def degree : ArakelovDivisor K →+ ℝ :=
   AddMonoidHom.mk'
     (fun D ↦ Real.log (absNorm (D.finitePart : FractionalIdeal (𝓞 K)⁰ K) : ℝ) +
@@ -218,8 +237,9 @@ theorem degree_apply (D : ArakelovDivisor K) :
 
 variable (K)
 
-/-- The **principal Arakelov divisor** `(f) = (f 𝓞 K, v ↦ -mult(v) log |f|_v)` of `f ∈ Kˣ`. The
-weight `mult(v)` counts the two complex embeddings inducing a complex place `v`. -/
+/-- The *principal Arakelov divisor*
+$`(f) = (f \mathcal{O} K, v \mapsto -\operatorname{mult}(v) \log |f|_v)` of $`f \in K^x`. The weight
+$`\operatorname{mult}(v)` counts the two complex embeddings inducing a complex place $`v`. -/
 def principal : Additive Kˣ →+ ArakelovDivisor K where
   toFun f := ⟨toPrincipalIdeal (𝓞 K) K f.toMul, fun v ↦ -(v.mult * Real.log (v (f.toMul : K)))⟩
   map_zero' := by
@@ -243,13 +263,15 @@ variable {K}
 @[simp] theorem infinitePart_principal (f : Additive Kˣ) (v : InfinitePlace K) :
     (principal K f).infinitePart v = -(v.mult * Real.log (v (f.toMul : K))) := (rfl)
 
-/-- The coefficient of `(f)` at `v`, divided by the weight `mult(v)`, is `-log |f|_v`. -/
+/-- The coefficient of $`(f)` at {lean}`v`, divided by the weight $`\operatorname{mult}(v)`, is
+$`-\log |f|_v`. -/
 theorem infinitePart_principal_div_mult (f : Additive Kˣ) (v : InfinitePlace K) :
     (principal K f).infinitePart v / v.mult = -Real.log (v (f.toMul : K)) := by
   rw [infinitePart_principal, neg_div, mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr mult_ne_zero)]
 
-/-- **Principal Arakelov divisors have degree zero.** The finite part of `(f)` has norm
-`|N_{K/ℚ}(f)|`, and this is the product formula `∏_v |f|_v ^ mult(v) = |N_{K/ℚ}(f)|`. -/
+/-- *Principal Arakelov divisors have degree zero.* The finite part of $`(f)` has norm
+$`|N_{K/\mathbb{Q}}(f)|`, and this is the product formula
+$`\prod_v |f|_v^{\operatorname{mult}(v)} = |N_{K/\mathbb{Q}}(f)|`. -/
 @[simp] theorem degree_principal (f : Additive Kˣ) : degree K (principal K f) = 0 := by
   have hf : (f.toMul : K) ≠ 0 := f.toMul.ne_zero
   have hprod : Real.log (∏ v : InfinitePlace K, v (f.toMul : K) ^ v.mult) =
@@ -261,8 +283,9 @@ theorem infinitePart_principal_div_mult (f : Additive Kˣ) (v : InfinitePlace K)
     Rat.cast_abs]
   ring
 
-/-- The principal divisor of a unit `u` of `𝓞 K` is supported at infinity, with archimedean part
-minus the weighted logarithm `(mult(v) log |u|_v)_v` of the unit. -/
+/-- The principal divisor of a unit {lean}`u` of {lean}`𝓞 K` is supported at infinity, with
+archimedean part minus the weighted logarithm $`(\operatorname{mult}(v) \log |u|_v)_v` of the unit.
+-/
 theorem principal_unit (u : (𝓞 K)ˣ) :
     principal K (Additive.ofMul (Units.map (algebraMap (𝓞 K) K) u)) =
       -ofInfinitePart K (unitLogEmbedding K (Additive.ofMul u) : InfinitePlace K → ℝ) := by
@@ -274,9 +297,9 @@ theorem principal_unit (u : (𝓞 K)ˣ) :
 end ArakelovDivisor
 
 variable [NumberField K] in
-/-- The **compactified Picard group** (Arakelov divisor class group) of a number field `K`: the
+/-- The *compactified Picard group* (Arakelov divisor class group) of a number field {lean}`K`: the
 Arakelov divisors modulo the principal divisors. In Gillet–Soulé's language this is
-`\widehat{CH}¹(Spec 𝓞 K)`. -/
+$`\widehat{CH}^1(\operatorname{Spec} \mathcal{O} K)`. -/
 abbrev ArakelovPicardGroup : Type _ := ArakelovDivisor K ⧸ (ArakelovDivisor.principal K).range
 
 namespace ArakelovPicardGroup
@@ -290,9 +313,9 @@ def mk : ArakelovDivisor K →+ ArakelovPicardGroup K := QuotientAddGroup.mk' _
 
 variable {K}
 
-/-- The quotient coercion `↑D` into the compactified Picard group, as produced for instance by
-`QuotientAddGroup.induction_on`, is the class `mk K D`; as a simp lemma it brings the coercion to
-the `mk` form on which the API below is stated. -/
+/-- The quotient coercion {lean}`↑D` into the compactified Picard group, as produced for instance by
+{name}`QuotientAddGroup.induction_on`, is the class {lean}`mk K D`; as a simp lemma it brings the
+coercion to the {name}`mk` form on which the API below is stated. -/
 @[simp] theorem coe_eq_mk (D : ArakelovDivisor K) : (D : ArakelovPicardGroup K) = mk K D := (rfl)
 
 /-- Every class in the compactified Picard group is the class of an Arakelov divisor. -/
@@ -315,7 +338,7 @@ theorem mk_eq_zero_iff {D : ArakelovDivisor K} :
 variable (K)
 
 /-- The Arakelov degree of a class of Arakelov divisors, well defined since principal divisors
-have degree zero (`TauCeti.ArakelovDivisor.degree_principal`). -/
+have degree zero ({name}`TauCeti.ArakelovDivisor.degree_principal`). -/
 def degree : ArakelovPicardGroup K →+ ℝ :=
   QuotientAddGroup.lift _ (ArakelovDivisor.degree K) <| by
     rintro _ ⟨f, rfl⟩
@@ -328,7 +351,9 @@ variable {K}
 
 variable (K)
 
-/-- The ideal class `[𝔞]` of the finite part of a class of Arakelov divisors `(𝔞, λ)`. -/
+/-- The ideal class $`[\mathfrak{a}]` of the finite part of a class of Arakelov divisors
+$`(\mathfrak{a}, \lambda)`.
+-/
 def toClassGroup : ArakelovPicardGroup K →+ Additive (ClassGroup (𝓞 K)) :=
   QuotientAddGroup.lift _
     { toFun D := Additive.ofMul (ClassGroup.mk K D.finitePart)
@@ -342,7 +367,7 @@ variable {K}
 @[simp] theorem toClassGroup_mk (D : ArakelovDivisor K) :
     toClassGroup K (mk K D) = Additive.ofMul (ClassGroup.mk K D.finitePart) := (rfl)
 
-/-- The ideal class of the divisor `(𝔞, 0)` is the class of `𝔞`. -/
+/-- The ideal class of the divisor $`(\mathfrak{a}, 0)` is the class of {lean}`𝔞`. -/
 theorem toClassGroup_mk_ofFinitePart (𝔞 : Additive (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     toClassGroup K (mk K (ArakelovDivisor.ofFinitePart K 𝔞)) =
       Additive.ofMul (ClassGroup.mk K 𝔞.toMul) := (rfl)
@@ -355,7 +380,8 @@ theorem toClassGroup_surjective : Function.Surjective (toClassGroup K) := fun c 
 
 variable (K)
 
-/-- The class of the Arakelov divisor `(𝓞 K, λ)` supported at the infinite places. -/
+/-- The class of the Arakelov divisor $`(\mathcal{O} K, \lambda)` supported at the infinite places.
+-/
 def ofInfinitePart : (InfinitePlace K → ℝ) →+ ArakelovPicardGroup K :=
   (mk K).comp (ArakelovDivisor.ofInfinitePart K)
 
@@ -372,7 +398,7 @@ variable {K}
     toClassGroup K (ofInfinitePart K l) = 0 := by
   simp [← mk_ofInfinitePart]
 
-/-- **Exactness in the middle.** A class of Arakelov divisors has trivial ideal class exactly
+/-- *Exactness in the middle.* A class of Arakelov divisors has trivial ideal class exactly
 when it is the class of a divisor supported at the infinite places. -/
 theorem exact_ofInfinitePart_toClassGroup :
     Function.Exact (ofInfinitePart K) (toClassGroup K) := by
@@ -392,9 +418,9 @@ theorem exact_ofInfinitePart_toClassGroup :
   · rintro ⟨l, rfl⟩
     exact toClassGroup_ofInfinitePart l
 
-/-- **The kernel on the archimedean side is the unit lattice.** The class of a divisor
-`(𝓞 K, λ)` supported at infinity is trivial exactly when `λ` is the weighted logarithm
-`(mult(v) log |u|_v)_v` of a unit `u` of `𝓞 K`. -/
+/-- *The kernel on the archimedean side is the unit lattice.* The class of a divisor
+$`(\mathcal{O} K, \lambda)` supported at infinity is trivial exactly when $`\lambda` is the weighted
+logarithm $`(\operatorname{mult}(v) \log |u|_v)_v` of a unit $`u` of {lean}`𝓞 K`. -/
 theorem ofInfinitePart_eq_zero_iff {l : InfinitePlace K → ℝ} :
     ofInfinitePart K l = 0 ↔ l ∈ unitLogSubgroup K := by
   rw [← mk_ofInfinitePart, mk_eq_zero_iff, mem_unitLogSubgroup]
@@ -412,9 +438,10 @@ theorem ofInfinitePart_eq_zero_iff {l : InfinitePlace K → ℝ} :
 
 variable (K)
 
-/-- The injection `ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ| → Pic^(𝓞 K)`: the descent of
-`TauCeti.ArakelovPicardGroup.ofInfinitePart` to the quotient by the weighted logarithms
-`(mult(v) log |u|_v)_v` of the units `u` of `𝓞 K`. -/
+/-- The injection
+$`\mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times| \to \widehat{\operatorname{Pic}}(\mathcal{O} K)`:
+the descent of {name}`TauCeti.ArakelovPicardGroup.ofInfinitePart` to the quotient by the weighted
+logarithms $`(\operatorname{mult}(v) \log |u|_v)_v` of the units $`u` of {lean}`𝓞 K`. -/
 def ofInfinitePartQuotient :
     (InfinitePlace K → ℝ) ⧸ unitLogSubgroup K →+ ArakelovPicardGroup K :=
   QuotientAddGroup.lift _ (ofInfinitePart K) fun _ ↦ ofInfinitePart_eq_zero_iff.mpr
@@ -424,14 +451,16 @@ variable {K}
 @[simp] theorem ofInfinitePartQuotient_mk (l : InfinitePlace K → ℝ) :
     ofInfinitePartQuotient K (QuotientAddGroup.mk l) = ofInfinitePart K l := (rfl)
 
-/-- **Exactness on the left.** The map `ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ| → Pic^(𝓞 K)` is
-injective. -/
+/-- *Exactness on the left.* The map
+$`\mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times| \to \widehat{\operatorname{Pic}}(\mathcal{O} K)`
+is injective. -/
 theorem ofInfinitePartQuotient_injective : Function.Injective (ofInfinitePartQuotient K) := by
   refine (injective_iff_map_eq_zero _).mpr fun q hq ↦ ?_
   induction q using QuotientAddGroup.induction_on with | H l => ?_
   exact (QuotientAddGroup.eq_zero_iff l).mpr (ofInfinitePart_eq_zero_iff.mp hq)
 
-/-- **Exactness in the middle**, for the map out of `ℝ^{InfinitePlace K} / log |(𝓞 K)ˣ|`. -/
+/-- *Exactness in the middle*, for the map out of
+$`\mathbb{R}^{\operatorname{InfinitePlace} K} / \log |(\mathcal{O} K)^\times|`. -/
 theorem exact_ofInfinitePartQuotient_toClassGroup :
     Function.Exact (ofInfinitePartQuotient K) (toClassGroup K) := by
   intro P

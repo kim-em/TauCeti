@@ -18,83 +18,92 @@ import TauCeti.NumberTheory.NumberField.Frobenius.Tower
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition law at an unramified prime of a multiquadratic field
 
-Let `K = ℚ(√d₁, …, √dₙ)` be a number field generated over `ℚ` by square roots `r i` of integers
-`d i`, and let `p` be an odd prime dividing none of the `d i`. The Frobenius at a prime `Q` of
-`𝓞 K` above `p` acts on the generators by the Legendre symbols, `σ (r i) = (dᵢ/p) · r i`
-(`NumberField.exists_isArithFrobAt_multiquadratic`). This file reads off from that action the
-complete decomposition type of `p` in `K`:
+Let $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` be a number field generated over $`\mathbb{Q}`
+by square roots $`r(i)` of integers $`d(i)`, and let $`p` be an odd prime dividing none of the
+$`d(i)`. The Frobenius at a prime $`Q` of $`\mathcal{O} K` above $`p` acts on the generators by the
+Legendre symbols, $`\sigma(r(i)) = (d_i/p) \cdot r(i)`
+({name}`NumberField.exists_isArithFrobAt_multiquadratic`). This file reads off from that action the
+complete decomposition type of $`p` in $`K`:
 
-* `p` is unramified in `K`: the inertia group of `Q` is trivial, because an element of it that
-  negated some `r i` would force `2 r i ∈ Q`, hence `p ∣ 2 dᵢ`;
-* the residue degree `f` of every prime above `p` is `1` if every `dᵢ` is a quadratic residue
-  mod `p` and `2` otherwise, since `f` is the order of the Frobenius, an involution that is
-  trivial exactly when every symbol is `1`;
-* the number `g` of primes above `p` satisfies `g · f = [K : ℚ]`. When every `dᵢ` is a residue
-  this is the splitting law `NumberField.ncard_primesOver_multiquadratic_iff` (`g = [K : ℚ]`);
-  otherwise `g = [K : ℚ] / 2`, which is `2ⁿ⁻¹` under square-class independence of the radicands.
+* $`p` is unramified in $`K`: the inertia group of $`Q` is trivial, because an element of it that
+  negated some $`r(i)` would force $`2 r i \in Q`, hence $`p \mid 2 d_i`;
+* the residue degree $`f` of every prime above $`p` is $`1` if every $`d_i` is a quadratic residue
+  mod $`p` and $`2` otherwise, since $`f` is the order of the Frobenius, an involution that is
+  trivial exactly when every symbol is $`1`;
+* the number $`g` of primes above $`p` satisfies $`g \cdot f = [K : \mathbb{Q}]`. When every $`d_i`
+  is a residue this is the splitting law {name}`NumberField.ncard_primesOver_multiquadratic_iff`
+  ($`g = [K : \mathbb{Q}]`); otherwise $`g = [K : \mathbb{Q}] / 2`, which is $`2^{n-1}` under
+  square-class independence of the radicands.
 
-The same holds at `p = 2` when every `dᵢ` is `1` modulo `4`, with the congruence class of `dᵢ`
-modulo `8` in place of the Legendre symbol. There the integral half-generator `(1 + r i) / 2`
-replaces `r i`: an inertia element negating `r i` sends it to `1 - (1 + r i) / 2`, and the
-difference `-r i` would then lie in `Q`, forcing `2 ∣ dᵢ`. The Frobenius above `2` is trivial
-exactly when every `dᵢ` is `1` modulo `8` (`isArithFrobAt_eq_one_iff_mod_eight`), so `2` splits
-completely exactly then, and otherwise has residue degree `2` and `[K : ℚ] / 2` primes above it.
+The same holds at $`p = 2` when every $`d_i` is $`1` modulo $`4`, with the congruence class of
+$`d_i` modulo $`8` in place of the Legendre symbol. There the integral half-generator
+$`(1 + r(i)) / 2` replaces $`r(i)`: an inertia element negating $`r(i)` sends it to
+$`1 - (1 + r(i)) / 2`, and the difference $`-r(i)` would then lie in $`Q`, forcing $`2 \mid d_i`.
+The Frobenius above $`2` is trivial exactly when every $`d_i` is $`1` modulo $`8`
+({name (full := TauCeti.Multiquadratic.isArithFrobAt_eq_one_iff_mod_eight)}`isArithFrobAt_eq_one_iff_mod_eight`),
+so $`2` splits completely exactly then, and otherwise has residue degree $`2` and
+$`[K : \mathbb{Q}] / 2` primes above it.
 
 No squarefreeness of the radicands is assumed: unramifiedness is proved directly from
-`p ∤ 2 dᵢ`, or from `dᵢ ≡ 1 (mod 4)` at `2`, rather than through the discriminant.
+$`p \nmid 2 d_i`, or from $`d_i \equiv 1 (\operatorname{mod}(4))` at $`2`, rather than through the
+discriminant.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`: inertia at an odd prime `p` fixes every
-  square root of an integer prime to `p`.
-* `TauCeti.Multiquadratic.inertia_eq_bot_of_forall_not_dvd` and
-  `TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd`: an odd prime dividing no radicand
-  has trivial inertia and is unramified.
-* `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one` and
-  `TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_exists_legendreSym_eq_neg_one`: the residue
-  degree of a prime above such a `p` is `1` if every `dᵢ` is a quadratic residue mod `p`, and
-  `2` if some `dᵢ` is not.
-* `TauCeti.Multiquadratic.ncard_primesOver_mul_inertiaDeg_eq_finrank`: the number of primes
-  above `p` times their residue degree is `[K : ℚ]`.
-* `TauCeti.Multiquadratic.ncard_primesOver_mul_two_eq_finrank`: when some `dᵢ` is a non-residue,
-  there are `[K : ℚ] / 2` primes above `p`.
-* `TauCeti.Multiquadratic.eq_two_pow_sub_of_mul_two_pow_eq_finrank`: under square-class
-  independence of `n` radicands, `g · 2ᵏ = [K : ℚ]` forces `g = 2ⁿ⁻ᵏ`.
-* `TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_one`: under square-class
-  independence of `n` radicands, that number is `2ⁿ⁻¹`.
-* `TauCeti.Multiquadratic.two_mul_two_pow_le_ncard_primesOver`: under square-class independence
-  of `n` radicands, an odd prime dividing none of them, with some radicand a residue, has at
-  least `2 * 2 ^ (n - 2)` primes above it.
-* `TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia_of_mod_four_eq_one`: inertia above `2`
-  fixes every square root of an integer that is `1` modulo `4`.
-* `TauCeti.Multiquadratic.inertia_eq_bot_of_forall_mod_four_eq_one` and
-  `TauCeti.Multiquadratic.isUnramifiedAt_of_forall_mod_four_eq_one`: `2` has trivial inertia and
-  is unramified when every radicand is `1` modulo `4`.
-* `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_mod_eight_eq_one` and
-  `TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_exists_mod_eight_eq_five`: the residue degree of
-  a prime above `2` is `1` if every `dᵢ` is `1` modulo `8`, and `2` if some `dᵢ` is `5`
-  modulo `8`.
-* `TauCeti.Multiquadratic.ncard_primesOver_two_mul_inertiaDeg_eq_finrank` and
-  `TauCeti.Multiquadratic.ncard_primesOver_two_eq_finrank_iff`: the prime-count formula at `2`,
-  and the splitting law: `2` splits completely iff every `dᵢ` is `1` modulo `8`.
-* `TauCeti.Multiquadratic.ncard_primesOver_two_mul_two_eq_finrank` and
-  `TauCeti.Multiquadratic.ncard_primesOver_two_eq_two_pow_sub_one`: when some `dᵢ` is `5`
-  modulo `8`, there are `[K : ℚ] / 2` primes above `2`, which is `2ⁿ⁻¹` under square-class
-  independence.
-* `TauCeti.Multiquadratic.inertiaDeg_dvd_two`: at every rational prime, ramified or not, the
-  residue degree divides `2`.
-* `NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_signPattern_eq`: away from `2 d₁ ⋯ dₙ`, a
-  prime lies in the Frobenius fibre of an automorphism `σ` of the multiquadratic field exactly when
-  its Legendre symbols at the `dᵢ` give the sign pattern of `σ`.
+* {forward}`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`: inertia at an odd prime $`p` fixes
+  every square root of an integer prime to $`p`.
+* {forward}`TauCeti.Multiquadratic.inertia_eq_bot_of_forall_not_dvd` and
+  {forward}`TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd`: an odd prime dividing no
+  radicand has trivial inertia and is unramified.
+* {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one` and
+  {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_exists_legendreSym_eq_neg_one`: the residue
+  degree of a prime above such a $`p` is $`1` if every $`d_i` is a quadratic residue mod $`p`, and
+  $`2` if some $`d_i` is not.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_mul_inertiaDeg_eq_finrank`: the number of primes
+  above $`p` times their residue degree is $`[K : \mathbb{Q}]`.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_mul_two_eq_finrank`: when some $`d_i` is a
+  non-residue, there are $`[K : \mathbb{Q}] / 2` primes above $`p`.
+* {forward}`TauCeti.Multiquadratic.eq_two_pow_sub_of_mul_two_pow_eq_finrank`: under square-class
+  independence of $`n` radicands, $`g \cdot 2^k = [K : \mathbb{Q}]` forces $`g = 2^{n-k}`.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_one`: under square-class
+  independence of $`n` radicands, that number is $`2^{n-1}`.
+* {forward}`TauCeti.Multiquadratic.two_mul_two_pow_le_ncard_primesOver`: under square-class
+  independence of $`n` radicands, an odd prime dividing none of them, with some radicand a residue,
+  has at least $`2 \cdot 2^{n - 2}` primes above it.
+* {forward}`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia_of_mod_four_eq_one`: inertia above
+  $`2` fixes every square root of an integer that is $`1` modulo $`4`.
+* {forward}`TauCeti.Multiquadratic.inertia_eq_bot_of_forall_mod_four_eq_one` and
+  {forward}`TauCeti.Multiquadratic.isUnramifiedAt_of_forall_mod_four_eq_one`: $`2` has trivial
+  inertia and is unramified when every radicand is $`1` modulo $`4`.
+* {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_mod_eight_eq_one` and
+  {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_exists_mod_eight_eq_five`: the residue
+  degree of a prime above $`2` is $`1` if every $`d_i` is $`1` modulo $`8`, and $`2` if some $`d_i`
+  is $`5` modulo $`8`.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_two_mul_inertiaDeg_eq_finrank` and
+  {forward}`TauCeti.Multiquadratic.ncard_primesOver_two_eq_finrank_iff`: the prime-count formula at
+  $`2`, and the splitting law: $`2` splits completely iff every $`d_i` is $`1` modulo $`8`.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_two_mul_two_eq_finrank` and
+  {forward}`TauCeti.Multiquadratic.ncard_primesOver_two_eq_two_pow_sub_one`: when some $`d_i` is
+  $`5` modulo $`8`, there are $`[K : \mathbb{Q}] / 2` primes above $`2`, which is $`2^{n-1}` under
+  square-class independence.
+* {forward}`TauCeti.Multiquadratic.inertiaDeg_dvd_two`: at every rational prime, ramified or not,
+  the residue degree divides $`2`.
+* {forward}`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_signPattern_eq`: away from
+  $`2 d_1 \cdots d_n`, a prime lies in the Frobenius fibre of an automorphism $`\sigma` of the
+  multiquadratic field exactly when its Legendre symbols at the $`d_i` give the sign pattern of
+  $`\sigma`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.B.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.B.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 -/
 
 public section
@@ -109,13 +118,14 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} {d : ι → ℤ} {r 
 
 /-! ### Shared unramified-prime facts -/
 
-/-- A number field generated over `ℚ` by square roots of integers is Galois over `ℚ`. -/
+/-- A number field generated over $`\mathbb{Q}` by square roots of integers is Galois over
+$`\mathbb{Q}`. -/
 theorem isGalois_rat (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) : IsGalois ℚ K :=
   isGalois_of_adjoin_eq_top (d := fun i => (d i : ℚ)) (fun i => by rw [hr i]; simp) htop
 
-/-- **Bounding a decomposition exponent by the number of radicands.** Under square-class
-independence, an identity `g * 2 ^ k = [K : ℚ]` forces `k ≤ Nat.card ι`. -/
+/-- *Bounding a decomposition exponent by the number of radicands.* Under square-class
+independence, an identity $`g \cdot 2^k = [K : \mathbb{Q}]` forces {lean}`k ≤ Nat.card ι`. -/
 theorem le_card_of_mul_two_pow_eq_finrank [Finite ι]
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
@@ -127,10 +137,11 @@ theorem le_card_of_mul_two_pow_eq_finrank [Finite ι]
   rw [hdeg] at h
   exact (Nat.pow_dvd_pow_iff_le_right one_lt_two).mp ⟨g, by simpa [mul_comm] using h.symm⟩
 
-/-- **Reading a prime count off the degree.** Under square-class independence of `n` radicands,
-`[K : ℚ] = 2 ^ n`, so a number `g` with `g * 2 ^ k = [K : ℚ]` is `2 ^ (n - k)`; the equation itself
-forces `k ≤ n`. This is how the decomposition formulas `g · f · e = [K : ℚ]` are solved for the
-number `g` of primes above a rational prime. -/
+/-- *Reading a prime count off the degree.* Under square-class independence of $`n` radicands,
+$`[K : \mathbb{Q}] = 2^n`, so a number {lean}`g` with $`g \cdot 2^k = [K : \mathbb{Q}]` is
+$`2^{n - k}`; the equation itself forces $`k \le n`. This is how the decomposition formulas
+$`g \cdot f \cdot e = [K : \mathbb{Q}]` are solved for the number {lean}`g` of primes above a
+rational prime. -/
 theorem eq_two_pow_sub_of_mul_two_pow_eq_finrank [Finite ι]
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
@@ -147,11 +158,12 @@ theorem eq_two_pow_sub_of_mul_two_pow_eq_finrank [Finite ι]
 /-! ### The decomposition law at an odd prime -/
 
 omit [Fact p.Prime] in
-/-- **Inertia at an odd prime fixes the square roots of integers prime to it.** Let `Q` be a
-prime of `𝓞 K` above an odd prime `p` (primality of `p` is not needed, only `p ≠ 2`), and let
-`x ∈ K` square to an integer `c` with `p ∤ c`. Then every element of the inertia group of `Q` in
-`Gal(K/ℚ)` fixes `x`. Indeed `τ x = ± x`, and `τ x = -x` would put `2 x` in `Q`, hence
-`p ∣ 2 c`. -/
+/-- *Inertia at an odd prime fixes the square roots of integers prime to it.* Let {lean}`Q` be a
+prime of {lean}`𝓞 K` above an odd prime {lean}`p` (primality of {lean}`p` is not needed, only
+$`p \ne 2`), and let $`x \in K` square to an integer {lean}`c` with $`p \nmid c`. Then every element
+of the inertia group of {lean}`Q` in $`\operatorname{Gal}(K/\mathbb{Q})` fixes {lean}`x`. Indeed
+$`\tau x = \pm x`, and {lean}`τ x = -x` would put {lean}`2 * x` in {lean}`Q`, hence $`p \mid 2 c`.
+-/
 theorem apply_eq_self_of_mem_inertia {x : K} {c : ℤ} (hx : x ^ 2 = algebraMap ℤ K c)
     (hodd : p ≠ 2) (hc : ¬ (p : ℤ) ∣ c) (Q : Ideal (𝓞 K)) [Q.IsPrime]
     [Q.LiesOver (span {(p : ℤ)})] {τ : K ≃ₐ[ℚ] K} (hτ : τ ∈ Q.inertia (K ≃ₐ[ℚ] K)) :
@@ -183,10 +195,11 @@ theorem apply_eq_self_of_mem_inertia {x : K} {c : ℤ} (hx : x ^ 2 = algebraMap 
     exact hc ((Ideal.algebraMap_mem_iff_dvd_of_liesOver Q _).mp hc')
 
 omit [Fact p.Prime] in
-/-- **An odd prime dividing no radicand has trivial inertia.** Let `K` be generated over `ℚ` by
-square roots `r i` of integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p` with
-`p ∤ d i` for all `i`. Then the inertia group of `Q` in `Gal(K/ℚ)` is trivial, so `p` is
-unramified in `K`. No squarefreeness of the `d i` is needed. -/
+/-- *An odd prime dividing no radicand has trivial inertia.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots $`r(i)` of integers $`d(i)`, and let {lean}`Q` be a prime of
+{lean}`𝓞 K` above an odd prime {lean}`p` with $`p \nmid d i` for all $`i`. Then the inertia group of
+{lean}`Q` in $`\operatorname{Gal}(K/\mathbb{Q})` is trivial, so {lean}`p` is unramified in
+{lean}`K`. No squarefreeness of the $`d(i)` is needed. -/
 theorem inertia_eq_bot_of_forall_not_dvd (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
     (hcop : ∀ i, ¬ (p : ℤ) ∣ d i) (Q : Ideal (𝓞 K)) [Q.IsPrime]
@@ -208,9 +221,10 @@ theorem isUnramifiedAt_of_forall_not_dvd
   exact (Ideal.isUnramifiedAt_iff_inertia_eq_bot (K := ℚ) Q).mpr
     (inertia_eq_bot_of_forall_not_dvd hr htop hodd hcop Q)
 
-/-- **Residue degree one exactly at the residues.** Let `K` be generated over `ℚ` by square roots
-`r i` of integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p` dividing none of
-the `d i`. Then `Q` has residue degree `1` iff every `d i` is a quadratic residue mod `p`. -/
+/-- *Residue degree one exactly at the residues.* Let {lean}`K` be generated over $`\mathbb{Q}` by
+square roots $`r(i)` of integers $`d(i)`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd
+prime {lean}`p` dividing none of the $`d(i)`. Then {lean}`Q` has residue degree $`1` iff every
+$`d(i)` is a quadratic residue mod {lean}`p`. -/
 theorem inertiaDeg_eq_one_iff_forall_legendreSym_eq_one
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -223,11 +237,12 @@ theorem inertiaDeg_eq_one_iff_forall_legendreSym_eq_one
   rw [Ideal.inertiaDeg_eq_orderOf Q hσ, orderOf_eq_one_iff]
   exact isArithFrobAt_multiquadratic_eq_one_iff d r hr htop hodd hcop Q hσ
 
-/-- **Residue degree two exactly at a non-residue.** Let `K` be generated over `ℚ` by square roots
-`r i` of integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p` dividing none of
-the `d i`. Then `Q` has residue degree `2` iff some `d i` is a quadratic non-residue mod `p`.
-Together with `inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`, the residue degree is always
-`1` or `2`. -/
+/-- *Residue degree two exactly at a non-residue.* Let {lean}`K` be generated over $`\mathbb{Q}` by
+square roots $`r(i)` of integers $`d(i)`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd
+prime {lean}`p` dividing none of the $`d(i)`. Then {lean}`Q` has residue degree $`2` iff some
+$`d(i)` is a quadratic non-residue mod {lean}`p`. Together with
+{name}`inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`, the residue degree is always $`1` or $`2`.
+-/
 theorem inertiaDeg_eq_two_iff_exists_legendreSym_eq_neg_one
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -252,9 +267,9 @@ theorem inertiaDeg_eq_two_iff_exists_legendreSym_eq_neg_one
       (fun i => by rw [hr i]; simp) htop σ) h
 
 omit [Fact p.Prime] in
-/-- **The unramified prime-count formula.** If `K` is generated by square roots of integers
-`d i`, and the odd prime `p` divides none of them, then the number of primes above `p` times
-their common residue degree is `[K : ℚ]`. -/
+/-- *The unramified prime-count formula.* If {lean}`K` is generated by square roots of integers
+$`d(i)`, and the odd prime {lean}`p` divides none of them, then the number of primes above {lean}`p`
+times their common residue degree is $`[K : \mathbb{Q}]`. -/
 theorem ncard_primesOver_mul_inertiaDeg_eq_finrank
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -265,11 +280,12 @@ theorem ncard_primesOver_mul_inertiaDeg_eq_finrank
   have := isUnramifiedAt_of_forall_not_dvd hr htop hodd hcop Q
   exact Ideal.ncard_primesOver_mul_inertiaDeg_eq_finrank_of_isUnramifiedAt Q
 
-/-- **The number of primes above an odd prime with a non-residue radicand.** Let `K` be
-generated over `ℚ` by square roots of integers `d i`, and let `p` be an odd prime dividing none of
-them such that some `d i` is a quadratic non-residue mod `p`. Then there are exactly `[K : ℚ] / 2`
-primes of `𝓞 K` above `p`. (When every `d i` is a residue, `p` splits completely instead:
-`NumberField.ncard_primesOver_multiquadratic_iff`.) -/
+/-- *The number of primes above an odd prime with a non-residue radicand.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots of integers $`d(i)`, and let {lean}`p` be an odd prime
+dividing none of them such that some $`d(i)` is a quadratic non-residue mod {lean}`p`. Then there
+are exactly $`[K : \mathbb{Q}] / 2` primes of {lean}`𝓞 K` above {lean}`p`. (When every $`d(i)` is a
+residue, {lean}`p` splits completely instead:
+{name}`NumberField.ncard_primesOver_multiquadratic_iff`.) -/
 theorem ncard_primesOver_mul_two_eq_finrank
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -280,11 +296,11 @@ theorem ncard_primesOver_mul_two_eq_finrank
   rw [← (inertiaDeg_eq_two_iff_exists_legendreSym_eq_neg_one hr htop hodd hcop Q).mpr hnr]
   exact ncard_primesOver_mul_inertiaDeg_eq_finrank hr htop hodd hcop Q
 
-/-- **The number of primes above an odd prime with a non-residue radicand, explicitly.** Let `K`
-be generated over `ℚ` by square roots of `n` square-class independent integers `d i` (no nonempty
-subset product is a square), and let `p` be an odd prime dividing none of them such that some
-`d i` is a quadratic non-residue mod `p`. Then there are exactly `2 ^ (n - 1)` primes of `𝓞 K`
-above `p`. -/
+/-- *The number of primes above an odd prime with a non-residue radicand, explicitly.* Let {lean}`K`
+be generated over $`\mathbb{Q}` by square roots of $`n` square-class independent integers $`d(i)`
+(no nonempty subset product is a square), and let {lean}`p` be an odd prime dividing none of them
+such that some $`d(i)` is a quadratic non-residue mod {lean}`p`. Then there are exactly $`2^{n - 1}`
+primes of {lean}`𝓞 K` above {lean}`p`. -/
 theorem ncard_primesOver_eq_two_pow_sub_one
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
@@ -296,12 +312,13 @@ theorem ncard_primesOver_eq_two_pow_sub_one
   exact eq_two_pow_sub_of_mul_two_pow_eq_finrank hr htop hindep (k := 1)
     (by rw [pow_one]; exact ncard_primesOver_mul_two_eq_finrank hr htop hodd hcop hnr)
 
-/-- **Each rational prime has many primes above it in a multiquadratic field.** Let
-`M = ℚ(√d₁, …, √dₙ)` be generated by the square roots of square-class independent integers and let
-`q` be an odd prime dividing none of the radicands, with a radicand `d i₀` a quadratic residue
-modulo `q`. Then `q` has at least `2 * 2 ^ (n - 2)` primes of `𝓞 M` above it: when every radicand
-is a residue mod `q` there are `2 ^ n`, and otherwise the residue degree is two, leaving `2 ^ n /
-2`, where a non-residue radicand is not `d i₀` and hence forces `n ≥ 2`. -/
+/-- *Each rational prime has many primes above it in a multiquadratic field.* Let
+$`M = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` be generated by the square roots of square-class
+independent integers and let {lean}`q` be an odd prime dividing none of the radicands, with a
+radicand {lean}`d i₀` a quadratic residue modulo {lean}`q`. Then {lean}`q` has at least
+$`2 \cdot 2^{n - 2}` primes of $`\mathcal{O} M` above it: when every radicand is a residue mod
+{lean}`q` there are $`2^n`, and otherwise the residue degree is two, leaving $`2^n / 2`, where a
+non-residue radicand is not {lean}`d i₀` and hence forces $`n \ge 2`. -/
 theorem two_mul_two_pow_le_ncard_primesOver
     {root : ι → K} (hroot : ∀ i, root i ^ 2 = algebraMap ℚ K (d i : ℚ))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, (d i : ℚ)))
@@ -345,15 +362,17 @@ theorem two_mul_two_pow_le_ncard_primesOver
       show Nat.card ι - 1 = Nat.card ι - 2 + 1 by omega, pow_succ]
     exact (mul_comm _ _).le
 
-/-! ### The decomposition law at `2`
+/-! ### The decomposition law at $`2`
 
-When every radicand is `1` modulo `4`, the prime `2` is unramified as well, and the dyadic
-Frobenius calculation `isArithFrobAt_eq_one_iff_mod_eight` plays the role of the Legendre symbols:
-the residue degree above `2` is `1` if every `dᵢ` is `1` modulo `8` and `2` otherwise. -/
+When every radicand is $`1` modulo $`4`, the prime $`2` is unramified as well, and the dyadic
+Frobenius calculation {name}`isArithFrobAt_eq_one_iff_mod_eight` plays the role of the Legendre
+symbols: the residue degree above $`2` is $`1` if every $`d_i` is $`1` modulo $`8` and $`2`
+otherwise. -/
 
-/-- **Inertia above `2` fixes the square roots of integers that are `1` modulo `4`.** Let `Q` be a
-prime of `𝓞 K` above `2`, and let `x ∈ K` square to an integer `c ≡ 1 (mod 4)`. Then every element
-of the inertia group of `Q` in `Gal(K/ℚ)` fixes `x`. -/
+/-- *Inertia above $`2` fixes the square roots of integers that are $`1` modulo $`4`.* Let {lean}`Q`
+be a prime of {lean}`𝓞 K` above $`2`, and let $`x \in K` square to an integer
+$`c \equiv 1 (\operatorname{mod}(4))`. Then every element of the inertia group of {lean}`Q` in
+$`\operatorname{Gal}(K/\mathbb{Q})` fixes {lean}`x`. -/
 theorem apply_eq_self_of_mem_inertia_of_mod_four_eq_one {x : K} {c : ℤ}
     (hx : x ^ 2 = algebraMap ℤ K c) (hc : c % 4 = 1) (Q : Ideal (𝓞 K))
     [Q.LiesOver (span {(2 : ℤ)})] {τ : K ≃ₐ[ℚ] K} (hτ : τ ∈ Q.inertia (K ≃ₐ[ℚ] K)) :
@@ -375,10 +394,10 @@ theorem apply_eq_self_of_mem_inertia_of_mod_four_eq_one {x : K} {c : ℤ}
   have h2 : (2 : ℤ) ∣ c := (Ideal.algebraMap_mem_iff_dvd_of_liesOver Q _).mp hmem
   omega
 
-/-- **`2` has trivial inertia when every radicand is `1` modulo `4`.** Let `K` be generated over
-`ℚ` by square roots `r i` of integers `d i ≡ 1 (mod 4)`, and let `Q` be a prime of `𝓞 K` above
-`2`. Then the inertia group of `Q` in `Gal(K/ℚ)` is trivial. No squarefreeness of the `d i` is
-needed. -/
+/-- *$`2` has trivial inertia when every radicand is $`1` modulo $`4`.* Let {lean}`K` be generated
+over $`\mathbb{Q}` by square roots $`r(i)` of integers $`d(i) \equiv 1 (\operatorname{mod}(4))`, and
+let {lean}`Q` be a prime of {lean}`𝓞 K` above $`2`. Then the inertia group of {lean}`Q` in
+$`\operatorname{Gal}(K/\mathbb{Q})` is trivial. No squarefreeness of the $`d(i)` is needed. -/
 theorem inertia_eq_bot_of_forall_mod_four_eq_one (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
     (Q : Ideal (𝓞 K)) [Q.LiesOver (span {(2 : ℤ)})] :
@@ -388,7 +407,7 @@ theorem inertia_eq_bot_of_forall_mod_four_eq_one (hr : ∀ i, r i ^ 2 = algebraM
   rintro _ ⟨i, rfl⟩
   exact apply_eq_self_of_mem_inertia_of_mod_four_eq_one (hr i) (hd i) Q hτ
 
-/-- `2` is unramified in the multiquadratic field when every radicand is `1` modulo `4`. -/
+/-- $`2` is unramified in the multiquadratic field when every radicand is $`1` modulo $`4`. -/
 theorem isUnramifiedAt_of_forall_mod_four_eq_one
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
@@ -398,9 +417,10 @@ theorem isUnramifiedAt_of_forall_mod_four_eq_one
   exact (Ideal.isUnramifiedAt_iff_inertia_eq_bot (K := ℚ) Q).mpr
     (inertia_eq_bot_of_forall_mod_four_eq_one hr htop hd Q)
 
-/-- **Residue degree one above `2` exactly when every radicand is `1` modulo `8`.** Let `K` be
-generated over `ℚ` by square roots `r i` of integers `d i ≡ 1 (mod 4)`, and let `Q` be a prime of
-`𝓞 K` above `2`. Then `Q` has residue degree `1` iff every `d i` is `1` modulo `8`. -/
+/-- *Residue degree one above $`2` exactly when every radicand is $`1` modulo $`8`.* Let {lean}`K`
+be generated over $`\mathbb{Q}` by square roots $`r(i)` of integers
+$`d(i) \equiv 1 (\operatorname{mod}(4))`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above $`2`.
+Then {lean}`Q` has residue degree $`1` iff every $`d(i)` is $`1` modulo $`8`. -/
 theorem inertiaDeg_eq_one_iff_forall_mod_eight_eq_one
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
@@ -412,10 +432,11 @@ theorem inertiaDeg_eq_one_iff_forall_mod_eight_eq_one
   rw [Ideal.inertiaDeg_eq_orderOf Q hσ, orderOf_eq_one_iff]
   exact isArithFrobAt_eq_one_iff_mod_eight d r hr htop hd Q hσ
 
-/-- **Residue degree two above `2` exactly when some radicand is `5` modulo `8`.** Let `K` be
-generated over `ℚ` by square roots `r i` of integers `d i ≡ 1 (mod 4)`, and let `Q` be a prime of
-`𝓞 K` above `2`. Then `Q` has residue degree `2` iff some `d i` is `5` modulo `8`. Together with
-`inertiaDeg_eq_one_iff_forall_mod_eight_eq_one`, the residue degree is always `1` or `2`. -/
+/-- *Residue degree two above $`2` exactly when some radicand is $`5` modulo $`8`.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots $`r(i)` of integers
+$`d(i) \equiv 1 (\operatorname{mod}(4))`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above $`2`.
+Then {lean}`Q` has residue degree $`2` iff some $`d(i)` is $`5` modulo $`8`. Together with
+{name}`inertiaDeg_eq_one_iff_forall_mod_eight_eq_one`, the residue degree is always $`1` or $`2`. -/
 theorem inertiaDeg_eq_two_iff_exists_mod_eight_eq_five
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
@@ -435,9 +456,9 @@ theorem inertiaDeg_eq_two_iff_exists_mod_eight_eq_five
     (aut_pow_two_eq_one_of_adjoin_eq_top (d := fun i => (d i : ℚ))
       (fun i => by rw [hr i]; simp) htop σ) h
 
-/-- **The prime-count formula at `2`.** If `K` is generated by square roots of integers
-`d i ≡ 1 (mod 4)`, then the number of primes above `2` times their common residue degree is
-`[K : ℚ]`. -/
+/-- *The prime-count formula at $`2`.* If {lean}`K` is generated by square roots of integers
+$`d(i) \equiv 1 (\operatorname{mod}(4))`, then the number of primes above $`2` times their common
+residue degree is $`[K : \mathbb{Q}]`. -/
 theorem ncard_primesOver_two_mul_inertiaDeg_eq_finrank
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
@@ -447,9 +468,9 @@ theorem ncard_primesOver_two_mul_inertiaDeg_eq_finrank
   have := isUnramifiedAt_of_forall_mod_four_eq_one hr htop hd Q
   exact Ideal.ncard_primesOver_mul_inertiaDeg_eq_finrank_of_isUnramifiedAt (p := 2) Q
 
-/-- **The splitting law at `2`.** Let `K` be generated over `ℚ` by square roots of integers
-`d i ≡ 1 (mod 4)`. Then `2` splits completely in `K` (there are `[K : ℚ]` primes of `𝓞 K`
-above `2`) iff every `d i` is `1` modulo `8`. -/
+/-- *The splitting law at $`2`.* Let {lean}`K` be generated over $`\mathbb{Q}` by square roots of
+integers $`d(i) \equiv 1 (\operatorname{mod}(4))`. Then $`2` splits completely in {lean}`K` (there
+are $`[K : \mathbb{Q}]` primes of {lean}`𝓞 K` above $`2`) iff every $`d(i)` is $`1` modulo $`8`. -/
 theorem ncard_primesOver_two_eq_finrank_iff
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1) :
@@ -467,9 +488,10 @@ theorem ncard_primesOver_two_eq_finrank_iff
   · intro h1
     rwa [h1, mul_one] at h
 
-/-- **The number of primes above `2` when some radicand is `5` modulo `8`.** Let `K` be generated
-over `ℚ` by square roots of integers `d i ≡ 1 (mod 4)`, some `d i` being `5` modulo `8`. Then there
-are exactly `[K : ℚ] / 2` primes of `𝓞 K` above `2`. -/
+/-- *The number of primes above $`2` when some radicand is $`5` modulo $`8`.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots of integers $`d(i) \equiv 1 (\operatorname{mod}(4))`,
+some $`d(i)` being $`5` modulo $`8`. Then there are exactly $`[K : \mathbb{Q}] / 2` primes of
+{lean}`𝓞 K` above $`2`. -/
 theorem ncard_primesOver_two_mul_two_eq_finrank
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hd : ∀ i, d i % 4 = 1)
@@ -481,10 +503,10 @@ theorem ncard_primesOver_two_mul_two_eq_finrank
   rw [← (inertiaDeg_eq_two_iff_exists_mod_eight_eq_five hr htop hd Q).mpr h5]
   exact ncard_primesOver_two_mul_inertiaDeg_eq_finrank hr htop hd Q
 
-/-- **The number of primes above `2` when some radicand is `5` modulo `8`, explicitly.** Let `K`
-be generated over `ℚ` by square roots of `n` square-class independent integers `d i ≡ 1 (mod 4)`
-(no nonempty subset product is a square), some `d i` being `5` modulo `8`. Then there are exactly
-`2 ^ (n - 1)` primes of `𝓞 K` above `2`. -/
+/-- *The number of primes above $`2` when some radicand is $`5` modulo $`8`, explicitly.* Let
+{lean}`K` be generated over $`\mathbb{Q}` by square roots of $`n` square-class independent integers
+$`d(i) \equiv 1 (\operatorname{mod}(4))` (no nonempty subset product is a square), some $`d(i)`
+being $`5` modulo $`8`. Then there are exactly $`2^{n - 1}` primes of {lean}`𝓞 K` above $`2`. -/
 theorem ncard_primesOver_two_eq_two_pow_sub_one [Finite ι]
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤)
@@ -508,9 +530,10 @@ theorem inertiaDeg_dvd_two_of_exponent_dvd_two [IsGalois ℚ K] {p : ℕ} [Fact 
   exact (Ideal.inertiaDeg_dvd_orderOf Q hσ).trans
     (orderOf_dvd_of_pow_eq_one (Monoid.exponent_dvd_iff_forall_pow_eq_one.mp hexp σ))
 
-/-- **Residue degrees in a multiquadratic field divide `2`.** Let `K` be generated over `ℚ` by
-square roots of integers. Then every prime of `𝓞 K`, ramified or not and above any rational prime
-`p`, including `p = 2`, has residue degree `1` or `2` over `p`. -/
+/-- *Residue degrees in a multiquadratic field divide $`2`.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of integers. Then every prime of {lean}`𝓞 K`, ramified or not and
+above any rational prime {lean}`p`, including $`p = 2`, has residue degree $`1` or $`2` over
+{lean}`p`. -/
 theorem inertiaDeg_dvd_two (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (Q : Ideal (𝓞 K)) [Q.IsPrime]
     [Q.LiesOver (span {(p : ℤ)})] : Q.inertiaDeg ℤ ∣ 2 := by
@@ -524,9 +547,10 @@ end TauCeti.Multiquadratic
 
 /-! ### Frobenius fibres by Legendre symbols
 
-An odd prime dividing no radicand is unramified (`isUnramifiedAt_of_forall_not_dvd`), so its
-Frobenius class is defined, and `NumberField.signPattern_frobenius` reads it off from the Legendre
-symbols. -/
+An odd prime dividing no radicand is unramified
+({forward (full := TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd)}`isUnramifiedAt_of_forall_not_dvd`),
+so its Frobenius class is defined, and {name}`NumberField.signPattern_frobenius` reads it off from
+the Legendre symbols. -/
 
 namespace NumberField.Chebotarev
 
@@ -534,10 +558,10 @@ open IsDedekindDomain TauCeti.Multiquadratic
 
 variable {ι : Type*} {L : Type*} [Field L] [CharZero L] {root : ι → L} {d : ι → ℤ}
 
-/-- **Frobenius fibres of a multiquadratic field by Legendre symbols.** Away from `2 d₁ ⋯ dₙ`, a
-prime `𝔭` of `𝓞 ℚ` lies in the Frobenius fibre of the automorphism `σ` of
-`M = ℚ(√d₁, …, √dₙ)` exactly when its Legendre symbols at the `dᵢ` give the sign pattern of `σ`.
-No independence of the `dᵢ` is needed. -/
+/-- *Frobenius fibres of a multiquadratic field by Legendre symbols.* Away from $`2 d_1 \cdots d_n`,
+a prime {lean}`𝔭` of {lean}`𝓞 ℚ` lies in the Frobenius fibre of the automorphism {lean}`σ` of
+$`M = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` exactly when its Legendre symbols at the $`d_i`
+give the sign pattern of {lean}`σ`. No independence of the $`d_i` is needed. -/
 theorem mem_frobeniusPrimeSet_mk_iff_signPattern_eq
     [NumberField (IntermediateField.adjoin ℚ (Set.range root))]
     [IsGalois ℚ (IntermediateField.adjoin ℚ (Set.range root))]

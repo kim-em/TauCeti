@@ -10,44 +10,54 @@ public import TauCeti.Topology.Algebra.ApproximatingMonoid
 import TauCeti.LinearAlgebra.Charpoly.Trace
 import TauCeti.RepresentationTheory.Continuous.LimitOfTraces
 import TauCeti.Topology.Algebra.ApproximatingMonoid.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attached Galois representations from approximating monoids
 
-Let `F` be a field and `K` an algebraically closed characteristic-zero uniform topological field.
-Suppose `N ≤ K × ((Σ η, ι η) → K)` is an approximating monoid along a nontrivial filter `l`
-(`Submonoid.IsApproximating`), and `r i` are continuous representations of
-`G_F = Field.absoluteGaloisGroup F` on `n → K` (`Nonempty n`) whose Frobenius characteristic
-polynomials equal `Q i y.place` along `mostFrobenii F`.
+Let $`F` be a field and $`K` an algebraically closed characteristic-zero uniform topological field.
+Suppose $`N \le K \times ((\Sigma \eta, \iota \eta) \to K)` is an approximating monoid along a
+nontrivial filter $`l` ({name}`Submonoid.IsApproximating`), and $`r(i)` are continuous
+representations of $`G_F = \operatorname{absoluteGaloisGroup}(F)` on $`n \to K`
+({forward_lean}`Nonempty n`) whose Frobenius characteristic polynomials equal
+$`Q(i, \operatorname{place}(y))` along $`\operatorname{mostFrobenii}(F)`.
 
-Given a system of polynomials `P : HeightOneSpectrum (𝓞 F) → K[X]` and a complete subset `L ⊆ K`
-such that along `mostFrobenii F`:
+Given a system of polynomials $`P`, a map from the {name}`IsDedekindDomain.HeightOneSpectrum` of
+$`\mathcal{O}_F` to $`K[X]` and a complete subset $`L \subseteq K` such that along
+$`\operatorname{mostFrobenii}(F)`:
 
-* `(P y.place).natDegree ≤ Fintype.card n`,
-* `-(P y.place).coeff (Fintype.card n - 1) ∈ L`, and
-* `(-(P y.place).coeff j, fun i ↦ -(Q i y.place).coeff j) ∈ N` for every `j ≤ Fintype.card n`,
+* $`\operatorname{natDegree}(P(\operatorname{place}(y))) \le \operatorname{card}(n)`,
+* $`-\operatorname{coeff}(P(\operatorname{place}(y)), \operatorname{card}(n) - 1) \in L`, and
+* $`(-\operatorname{coeff}(P(\operatorname{place}(y)), j), (i \mapsto -\operatorname{coeff}(Q(i, \operatorname{place}(y)), j))) \in N`
+  for every $`j \le \operatorname{card}(n)`,
 
-`TauCeti.ContinuousRep.exists_isAttached_of_isApproximating` produces a continuous semisimple
-representation `ρ` of `G_F` on `n → K` attached to `P` along `id` such that
-`(ρ.toRepresentation.character g, fun i ↦ (r i).toRepresentation.character g) ∈ N` for every
-`g : G_F`. The representation is constructed by
-`TauCeti.exists_continuous_isSemisimpleRepresentation_of_tendsto_character` from the
-trace-coefficient filters `(mostFrobeniiAt F g).map d`, and Frobenius characteristic polynomial
-approximation follows from
-`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem_end`.
+{forward}`TauCeti.ContinuousRep.exists_isAttached_of_isApproximating` produces a continuous
+semisimple representation $`\rho` of $`G_F` on $`n \to K` attached to $`P` along {name}`id` such
+that $`(\operatorname{character}(\rho)(g), (i \mapsto \operatorname{character}(r(i))(g))) \in N` for
+every $`g : G_F`. The representation is constructed by
+{name}`TauCeti.exists_continuous_isSemisimpleRepresentation_of_tendsto_character` from the
+trace-coefficient filters {name}`Filter.map` of $`\operatorname{mostFrobeniiAt}(F, g)` under $`d`,
+and Frobenius characteristic polynomial approximation follows from
+{name}`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem_end`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.exists_isAttached_of_isApproximating`: existence of an attached
-  continuous representation of `G_F` on `n → K` whose trace pairs with a family `r` lie in an
-  approximating monoid `N`.
+* {forward}`TauCeti.ContinuousRep.exists_isAttached_of_isApproximating`: existence of an attached
+  continuous representation of $`G_F` on $`n \to K` whose trace pairs with a family $`r` lie in an
+  approximating monoid $`N`.
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.exists_attached_of_isApproximatingMonoid` in
-`src/Lib/GaloisRep/Main/SplitCase.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's theorem on representations attached via approximating
+monoids in [src/Lib/GaloisRep/Main/SplitCase.lean][SplitCase] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[SplitCase]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -59,15 +69,18 @@ namespace TauCeti.ContinuousRep
 
 open GaloisRep
 
-/-- **Attached representations from an approximating monoid.** Let `N` be an approximating monoid
-along a nontrivial filter `l` over an algebraically closed characteristic-zero uniform topological
-field `K`, and let `r i` be continuous representations of `G_F = Field.absoluteGaloisGroup F` on
-`n → K` (`Nonempty n`) whose Frobenius characteristic polynomials equal `Q i y.place` along
-`mostFrobenii F`. If `P` has `natDegree ≤ Fintype.card n`, negated trace coefficient in a complete
-set `L ⊆ K`, and negated coefficient pairs `(-(P y.place).coeff j, fun i ↦ -(Q i y.place).coeff j)`
-in `N` along `mostFrobenii F` for all `j ≤ Fintype.card n`, then some continuous representation `ρ`
-of `G_F` on `n → K` is attached to `P` along `id` with
-`(ρ.toRepresentation.character g, fun i ↦ (r i).toRepresentation.character g) ∈ N` for all `g`. -/
+/-- *Attached representations from an approximating monoid.* Let {lean}`N` be an approximating
+monoid along a nontrivial filter {lean}`l` over an algebraically closed characteristic-zero uniform
+topological field {lean}`K`, and let $`r(i)` be continuous representations of
+$`G_F = \operatorname{absoluteGaloisGroup}(F)` on $`n \to K` ({lean}`Nonempty n`) whose Frobenius
+characteristic polynomials equal $`Q(i, \operatorname{place}(y))` along {lean}`mostFrobenii F`. If
+{lean}`P` has {name}`Polynomial.natDegree` at most {lean}`Fintype.card n`, negated trace coefficient
+in a complete set $`L \subseteq K`, and negated coefficient pairs
+$`(-\operatorname{coeff}(P(\operatorname{place}(y)), j), (i \mapsto -\operatorname{coeff}(Q(i, \operatorname{place}(y)), j)))`
+in {lean}`N` along {lean}`mostFrobenii F` for all $`j \le \operatorname{card}(n)`, then some
+continuous representation $`\rho` of $`G_F` on $`n \to K` is attached to {lean}`P` along {name}`id`
+with $`(\operatorname{character}(\rho)(g), (i \mapsto \operatorname{character}(r(i))(g))) \in N` for
+all $`g`. -/
 theorem exists_isAttached_of_isApproximating
     {F K n Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)]
     [Field F] [∀ g : Field.absoluteGaloisGroup F, NeBot (mostFrobeniiAt F g)]

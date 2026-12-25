@@ -8,20 +8,25 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
 public import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive Dirichlet characters of prime discriminants
 
-A prime discriminant `P` determines a real quadratic Dirichlet character of level `|P|`, the
-Kronecker character `TauCeti.kroneckerChar` of `P`. This file names it `primeDiscriminantChar P hP`,
-identifies its values with the function `primeDiscriminantCharFun P`, and proves that its conductor
-is exactly `|P|`.
+A prime discriminant $`P` determines a real quadratic Dirichlet character of level $`|P|`, the
+Kronecker character {name}`TauCeti.kroneckerChar` of $`P`. This file names it
+{forward}`TauCeti.Multiquadratic.primeDiscriminantChar` (applied to $`P` and a proof $`hP` that $`P`
+is a prime discriminant), identifies its values with the function
+{forward_lean (ns := TauCeti.Multiquadratic)}`primeDiscriminantCharFun P`, and proves that its
+conductor is exactly $`|P|`.
 
-For the three even prime discriminants this is Mathlib's `ZMod.χ₄`, `ZMod.χ₈`, or `ZMod.χ₈'`.
-For an odd prime discriminant `p*`, it is the quadratic character of `ZMod p`, equivalently the
-Legendre symbol `(· / p)`. Primitivity at an odd prime level follows from nontriviality. At levels
-`4` and `8`, the values at `1` and respectively `3` or `5` show that the character cannot descend
-to a proper divisor of its level.
+For the three even prime discriminants this is Mathlib's {name}`ZMod.χ₄`, {name}`ZMod.χ₈`, or
+{name}`ZMod.χ₈'`. For an odd prime discriminant $`p^*`, it is the quadratic character of
+{forward_lean}`ZMod p`, equivalently the Legendre symbol $`(\cdot / p)`. Primitivity at an odd prime
+level follows from nontriviality. At levels $`4` and $`8`, the values at $`1` and respectively $`3`
+or $`5` show that the character cannot descend to a proper divisor of its level.
 
 These primitive characters are the character-theoretic input for the conductor-minimality part of
 the quadratic Kronecker--Weber theorem: Mathlib's cyclotomic Galois correspondence detects a
@@ -32,25 +37,26 @@ Number Theory*, Chapter 6.
 
 ## Main definitions and results
 
-* `TauCeti.Multiquadratic.primeDiscriminantChar`: the Dirichlet character of level `|P|`
-  attached to the prime discriminant `P`.
-* `TauCeti.Multiquadratic.primeDiscriminantChar_apply_int`: its value on an integer is
-  `primeDiscriminantCharFun P`.
-* `TauCeti.Multiquadratic.primeDiscriminantChar_oddPrimeDiscriminant_eq_one_iff`: for an odd
-  prime discriminant `p*`, it is `1` on a nonzero residue exactly when the residue is a square.
-* `TauCeti.Multiquadratic.isQuadratic_primeDiscriminantChar`: it takes only the values
-  `0`, `1`, `-1`.
-* `TauCeti.Multiquadratic.isPrimitive_primeDiscriminantChar`: its conductor is `|P|`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantChar`: the Dirichlet character of level $`|P|`
+  attached to the prime discriminant $`P`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantChar_apply_int`: its value on an integer is
+  {forward_lean (ns := TauCeti.Multiquadratic)}`primeDiscriminantCharFun P`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantChar_oddPrimeDiscriminant_eq_one_iff`: for an
+  odd prime discriminant $`p^*`, it is $`1` on a nonzero residue exactly when the residue is a
+  square.
+* {forward}`TauCeti.Multiquadratic.isQuadratic_primeDiscriminantChar`: it takes only the values
+  $`0`, $`1`, $`-1`.
+* {forward}`TauCeti.Multiquadratic.isPrimitive_primeDiscriminantChar`: its conductor is $`|P|`.
 -/
 
 public section
 
 namespace TauCeti.Multiquadratic
 
-/-- **The real quadratic Dirichlet character attached to a prime discriminant.** It is the
-Kronecker character `(P / ·)` of level `|P|`. At `-4`, `8`, and `-8` this is respectively
-`ZMod.χ₄`, `ZMod.χ₈`, and `ZMod.χ₈'`; at an odd prime discriminant `p*` it is the quadratic
-character modulo `p`. -/
+/-- *The real quadratic Dirichlet character attached to a prime discriminant.* It is the Kronecker
+character $`(P / \cdot)` of level $`|P|`. At $`-4`, $`8`, and $`-8` this is respectively
+{name}`ZMod.χ₄`, {name}`ZMod.χ₈`, and {name}`ZMod.χ₈'`; at an odd prime discriminant $`p^*` it is
+the quadratic character modulo $`p`. -/
 def primeDiscriminantChar (P : ℤ) (hP : IsPrimeDiscriminant P) : DirichletCharacter ℤ P.natAbs :=
   kroneckerChar ℤ P (hP.isFundamentalDiscr.emod_four_eq_zero_or_one.imp id id) hP.ne_zero
 
@@ -59,7 +65,7 @@ def primeDiscriminantChar (P : ℤ) (hP : IsPrimeDiscriminant P) : DirichletChar
     primeDiscriminantChar P hP n = primeDiscriminantCharFun P n :=
   (kroneckerChar_intCast _ _ n).trans (primeDiscriminantCharFun_eq_kroneckerSym hP n).symm
 
-/-- On a nonzero residue, the character of an odd prime discriminant `p*` is `1` exactly when
+/-- On a nonzero residue, the character of an odd prime discriminant $`p^*` is $`1` exactly when
 the residue is a square. -/
 theorem primeDiscriminantChar_oddPrimeDiscriminant_eq_one_iff {p : ℕ} [Fact p.Prime]
     (hp : Odd p) {x : ZMod (oddPrimeDiscriminant p).natAbs} (hx : x ≠ 0) :
@@ -90,7 +96,7 @@ theorem isQuadratic_primeDiscriminantChar (P : ℤ) (hP : IsPrimeDiscriminant P)
     (primeDiscriminantChar P hP).IsQuadratic :=
   kroneckerChar_isQuadratic _ _
 
-/-- **The Dirichlet character of a prime discriminant is primitive.** Its conductor is exactly
+/-- *The Dirichlet character of a prime discriminant is primitive.* Its conductor is exactly
 the absolute value of the prime discriminant. -/
 theorem isPrimitive_primeDiscriminantChar (P : ℤ) (hP : IsPrimeDiscriminant P) :
     DirichletCharacter.IsPrimitive (primeDiscriminantChar P hP) := by

@@ -6,61 +6,79 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Place.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational order at a place of a fixed closure
 
-Let `K` be a number field, `Ω` a field over `K`, `v` a finite place of `K` and `A` a valuation
-subring of `Ω` lying over `v` (`ValuationSubring.LiesOver`). The rational order
-`A.ordRat v : Ω → ℚ` measures the valuation of `A` in units of the `v`-adic valuation: if some
-power `x ^ n`, `n > 0`, has the valuation of an element `y` of `K`, then
-`A.ordRat v x = ord_v(y) / n`, where `ord_v(y) = -log (v y)` is the `v`-adic order of `y`. This is
-well defined, as the valuation of `A` restricted to `K` is equivalent to the `v`-adic valuation.
-On `K` the rational order is the `v`-adic order, and it is invariant under translating `A` and `x`
-by automorphisms of `Ω` fixing `K`.
+Let $`K` be a number field, $`\Omega` a field over $`K`, $`v` a finite place of $`K` and $`A` a
+valuation subring of $`\Omega` lying over $`v` ({name}`ValuationSubring.LiesOver`). The rational
+order {forward}`ValuationSubring.ordRat` of $`A` and $`v`, a function $`\Omega \to \mathbb{Q}`,
+measures the valuation of $`A` in units of the $`v`-adic valuation: if
+some power $`x^n`, $`n > 0`, has the valuation of an element $`y` of $`K`, then
+$`\operatorname{ordRat}(A, v, x) = \operatorname{ord}_v(y) / n`, where
+$`\operatorname{ord}_v(y) = -\log(v(y))` is the $`v`-adic order of $`y`. This is well defined, as
+the valuation of $`A` restricted to $`K` is equivalent to the $`v`-adic valuation. On $`K` the
+rational order is the $`v`-adic order, and it is invariant under translating $`A` and $`x` by
+automorphisms of $`\Omega` fixing $`K`.
 
 ## Main definitions
 
-* `ValuationSubring.ordRat A v x`: the rational order of `x` at `A`, normalised by `v`.
+* {forward}`ValuationSubring.ordRat` of $`A`, $`v` and $`x`: the rational order of $`x` at $`A`,
+  normalised by $`v`.
 
 ## Main results
 
-* `ValuationSubring.LiesOver.ordRat_eq`: if `A` lies over `v` and `x ^ n` (`n > 0`) has the
-  valuation of `y ∈ K`, then `A.ordRat v x = -log (v y) / n`.
-* `ValuationSubring.LiesOver.ordRat_algebraMap`: on `K`, the rational order is the `v`-adic order;
-  `ValuationSubring.LiesOver.ordRat_eq_one_of_valuation_eq`: uniformisers at `v` have order `1`.
-* `ValuationSubring.ordRat_congr`: the rational order only depends on the valuation.
-* `ValuationSubring.exists_ordRat_eq`, `ValuationSubring.ordRat_of_not_exists`: the two branches of
-  the definition, for any `A`.
-* `ValuationSubring.ordRat_pointwise_smul_smul`: `(g • A).ordRat v (g • x) = A.ordRat v x` for
-  every `g` acting on `Ω` by ring automorphisms fixing `K`.
+* {forward}`ValuationSubring.LiesOver.ordRat_eq`: if $`A` lies over $`v` and $`x^n` ($`n > 0`) has
+  the valuation of $`y \in K`, then {forward}`ValuationSubring.ordRat` of $`A`, $`v` and $`x` equals
+  $`-\log(v(y)) / n`.
+* {forward}`ValuationSubring.LiesOver.ordRat_algebraMap`: on $`K`, the rational order is the
+  $`v`-adic order; {forward}`ValuationSubring.LiesOver.ordRat_eq_one_of_valuation_eq`: uniformisers
+  at $`v` have order $`1`.
+* {forward}`ValuationSubring.ordRat_congr`: the rational order only depends on the valuation.
+* {forward}`ValuationSubring.exists_ordRat_eq`, {forward}`ValuationSubring.ordRat_of_not_exists`:
+  the two branches of the definition, for any $`A`.
+* {forward}`ValuationSubring.ordRat_pointwise_smul_smul`:
+  $`\operatorname{ordRat}(g \cdot A, v, g \cdot x) = \operatorname{ordRat}(A, v, x)` for every $`g`
+  acting on $`\Omega` by ring automorphisms fixing $`K`.
 
 ## Implementation notes
 
-The value of `A.ordRat v x` is chosen among the rationals `-log (v y) / n` attached to the pairs
-`(n, y)` with `n > 0` and `A.valuation (x ^ n) = A.valuation y`, and is `0` when there is no such
-pair. The definition makes no assumption on `A`; when `A` lies over `v` all these rationals agree
-(`ValuationSubring.LiesOver.ordRat_eq`). For `Ω` algebraic over `K` every `x` admits such a pair,
-since the value group of `A` restricted to a finite extension of `K` contains that of `A ∩ K` with
-finite index (`Valuation.isFiniteRelIndex_valueGroup_comap`); this, and the additivity of the order
-on `Ωˣ` that follows from it, are not proved here.
+The value of {forward}`ValuationSubring.ordRat` at $`A`, $`v` and $`x` is chosen among the rationals
+$`-\log(v(y)) / n` attached to the pairs $`(n, y)` with $`n > 0` and
+{name}`ValuationSubring.valuation` of $`A` taking the same value at $`x^n` and at $`y`, and is
+$`0` when there is no such pair. The definition makes
+no assumption on $`A`; when $`A` lies over $`v` all these rationals agree
+({forward}`ValuationSubring.LiesOver.ordRat_eq`). For $`\Omega` algebraic over $`K` every $`x`
+admits such a pair, since the value group of $`A` restricted to a finite extension of $`K` contains
+that of $`A \cap K` with finite index
+({name (scope := "TauCeti.RingTheory.Valuation.Ramification.Idx")}`Valuation.isFiniteRelIndex_valueGroup_comap`);
+this, and the additivity of the order on $`\Omega^x` that follows from it, are not proved here.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer (1999), Chapter II, §8, for
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer (1999), Chapter II, §8, for
   the extensions of valuations to algebraic extensions.
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter II, §2.
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter II, §2.
 
 ## Provenance
 
-The order and its statements follow `New.ordRat`, `New.IsPlaceOver.ordRat_ofBase` and
-`New.IsPlaceOver.ordRat_smul` in `src/Lib/ClassField/Places/LocalFields.lean` and
-`src/Lib/ClassField/Places/DecompositionCompletion.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). **Adapted, not copied**: there the order is chosen
-on the henselian local field fixed by the decomposition group of `A`, through its uniformisers;
-here it is defined from the valuation of `A` and the `v`-adic valuation directly, so it needs no
-local field theory, and the invariance holds for any `A`.
+The order and its statements follow the source's rational order, the source's lemma computing the
+order on the base field and the source's lemma on invariance of the order under automorphisms in
+[src/Lib/ClassField/Places/LocalFields.lean][LocalFields] and
+[src/Lib/ClassField/Places/DecompositionCompletion.lean][DecompositionCompletion] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). *Adapted, not copied*: there the order is chosen on the henselian local field fixed by the
+decomposition group of $`A`, through its uniformisers; here it is defined from the valuation of $`A`
+and the $`v`-adic valuation directly, so it needs no local field theory, and the invariance holds
+for any $`A`.
+
+[LocalFields]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/LocalFields.lean
+[DecompositionCompletion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/DecompositionCompletion.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -75,11 +93,12 @@ variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
 variable [NumberField K]
 
 open Classical in
-/-- **The rational order at a place, normalised by `v`.** If some power `x ^ n`, `n > 0`, has the
-same `A`-valuation as an element `y` of `K`, then `A.ordRat v x` is one of the rationals
-`-log (v y) / n`, the `v`-adic order of `y` divided by `n`; otherwise it is `0`. When `A` lies over
-`v` these rationals all agree (`ValuationSubring.LiesOver.ordRat_eq`), and `A.ordRat v` is the
-`v`-adic order on `K` (`ValuationSubring.LiesOver.ordRat_algebraMap`). -/
+/-- *The rational order at a place, normalised by {lean}`v`.* If some power $`x^n`, $`n > 0`, has
+the same {lean}`A`-valuation as an element $`y` of {lean}`K`, then {lean}`A.ordRat v x` is one of
+the rationals $`-\log(v(y)) / n`, the {lean}`v`-adic order of $`y` divided by $`n`; otherwise it is
+$`0`. When {lean}`A` lies over {lean}`v` these rationals all agree
+({forward}`ValuationSubring.LiesOver.ordRat_eq`), and {lean}`A.ordRat v` is the {lean}`v`-adic order
+on {lean}`K` ({forward}`ValuationSubring.LiesOver.ordRat_algebraMap`). -/
 noncomputable def ordRat (A : ValuationSubring Ω) (v : HeightOneSpectrum (𝓞 K)) (x : Ω) : ℚ :=
   if h : ∃ q : ℚ, ∃ n : ℕ, 0 < n ∧ ∃ y : K,
       A.valuation (x ^ n) = A.valuation (algebraMap K Ω y) ∧
@@ -87,9 +106,9 @@ noncomputable def ordRat (A : ValuationSubring Ω) (v : HeightOneSpectrum (𝓞 
 
 variable {A : ValuationSubring Ω} {v : HeightOneSpectrum (𝓞 K)}
 
-/-- If some pair `(n, y)` describes the valuation of `x`, the value of `A.ordRat v x` comes from
-such a pair. This holds for any `A`; when `A` lies over `v`, use
-`ValuationSubring.LiesOver.ordRat_eq` instead. -/
+/-- If some pair $`(n, y)` describes the valuation of {lean}`x`, the value of {lean}`A.ordRat v x`
+comes from such a pair. This holds for any {lean}`A`; when {lean}`A` lies over {lean}`v`, use
+{forward}`ValuationSubring.LiesOver.ordRat_eq` instead. -/
 theorem exists_ordRat_eq (v : HeightOneSpectrum (𝓞 K)) {x : Ω} {n : ℕ} (hn : 0 < n) {y : K}
     (hxy : A.valuation (x ^ n) = A.valuation (algebraMap K Ω y)) :
     ∃ m : ℕ, 0 < m ∧ ∃ z : K, A.valuation (x ^ m) = A.valuation (algebraMap K Ω z) ∧
@@ -101,14 +120,15 @@ theorem exists_ordRat_eq (v : HeightOneSpectrum (𝓞 K)) {x : Ω} {n : ℕ} (hn
   rw [ordRat, dite_eq_left hP]
   exact hP.choose_spec
 
-/-- If no pair `(n, y)` describes the valuation of `x`, its rational order is the junk value `0`. -/
+/-- If no pair $`(n, y)` describes the valuation of {lean}`x`, its rational order is the junk value
+$`0`. -/
 theorem ordRat_of_not_exists {x : Ω}
     (hx : ¬ ∃ n : ℕ, 0 < n ∧ ∃ y : K, A.valuation (x ^ n) = A.valuation (algebraMap K Ω y)) :
     A.ordRat v x = 0 := by
   exact dite_eq_right fun ⟨_, n, hn, y, hxy, _⟩ ↦ hx ⟨n, hn, y, hxy⟩
 
-/-- The rational order only sees which pairs `(n, y)` describe the valuation: if the same pairs
-describe `x` at `A` and `x'` at `A'`, the rational orders agree. -/
+/-- The rational order only sees which pairs $`(n, y)` describe the valuation: if the same pairs
+describe {lean}`x` at {lean}`A` and {lean}`x'` at {lean}`A'`, the rational orders agree. -/
 private theorem ordRat_eq_ordRat_of_iff {A' : ValuationSubring Ω} {x x' : Ω}
     (h : ∀ (n : ℕ) (y : K), A.valuation (x ^ n) = A.valuation (algebraMap K Ω y) ↔
       A'.valuation (x' ^ n) = A'.valuation (algebraMap K Ω y)) :
@@ -124,8 +144,8 @@ private theorem ordRat_eq_ordRat_of_iff {A' : ValuationSubring Ω} {x x' : Ω}
   unfold ordRat
   rw [hP]
 
-/-- Over `v`, two pairs `(n, y)` and `(m, z)` describing the valuation of `x` give the same
-rational. -/
+/-- Over {lean}`v`, two pairs $`(n, y)` and $`(m, z)` describing the valuation of {lean}`x` give the
+same rational. -/
 private theorem LiesOver.div_eq_div (h : A.LiesOver v) {x : Ω} {n m : ℕ} (hn : 0 < n)
     (hm : 0 < m) {y z : K} (hy : A.valuation (x ^ n) = A.valuation (algebraMap K Ω y))
     (hz : A.valuation (x ^ m) = A.valuation (algebraMap K Ω z)) :
@@ -141,8 +161,9 @@ private theorem LiesOver.div_eq_div (h : A.LiesOver v) {x : Ω} {n m : ℕ} (hn 
   rw [div_eq_div_iff (Nat.cast_ne_zero.2 hn.ne') (Nat.cast_ne_zero.2 hm.ne')]
   linarith
 
-/-- **The rational order from one power.** If `A` lies over `v` and `x ^ n`, `n > 0`, has the
-valuation of `y ∈ K` at `A`, then the rational order of `x` is `-log (v y) / n`. -/
+/-- *The rational order from one power.* If {lean}`A` lies over {lean}`v` and $`x^n`, $`n > 0`, has
+the valuation of $`y \in K` at {lean}`A`, then the rational order of {lean}`x` is
+$`-\log(v(y)) / n`. -/
 theorem LiesOver.ordRat_eq (h : A.LiesOver v) {x : Ω} {n : ℕ} (hn : 0 < n) {y : K}
     (hxy : A.valuation (x ^ n) = A.valuation (algebraMap K Ω y)) :
     A.ordRat v x = -((v.valuation K y).log : ℚ) / n := by
@@ -150,33 +171,34 @@ theorem LiesOver.ordRat_eq (h : A.LiesOver v) {x : Ω} {n : ℕ} (hn : 0 < n) {y
   rw [hq]
   exact h.div_eq_div hm hn hz hxy
 
-/-- **On `K`, the rational order is the `v`-adic order.** If `A` lies over `v`, the rational
-order of an element `x` of `K` is `-log (v x)`; in particular uniformisers at `v` have order `1`
-(`ValuationSubring.LiesOver.ordRat_eq_one_of_valuation_eq`). -/
+/-- *On {lean}`K`, the rational order is the {lean}`v`-adic order.* If {lean}`A` lies over
+{lean}`v`, the rational order of an element {lean}`x` of {lean}`K` is $`-\log(v(x))`; in particular
+uniformisers at {lean}`v` have order $`1`
+({forward}`ValuationSubring.LiesOver.ordRat_eq_one_of_valuation_eq`). -/
 theorem LiesOver.ordRat_algebraMap (h : A.LiesOver v) (x : K) :
     A.ordRat v (algebraMap K Ω x) = -((v.valuation K x).log : ℚ) := by
   have := h.ordRat_eq (x := algebraMap K Ω x) (y := x) one_pos (by rw [pow_one])
   rwa [Nat.cast_one, div_one] at this
 
-/-- The rational order only depends on the valuation: elements with the same `A`-valuation have
-the same rational order, for any `A`. -/
+/-- The rational order only depends on the valuation: elements with the same {lean}`A`-valuation
+have the same rational order, for any {lean}`A`. -/
 theorem ordRat_congr {x x' : Ω} (hx : A.valuation x = A.valuation x') :
     A.ordRat v x = A.ordRat v x' :=
   ordRat_eq_ordRat_of_iff fun n y ↦ by rw [map_pow, map_pow, hx]
 
-/-- On `K`, a rational order is determined by the `v`-adic valuation: an element of `K` of
-valuation `exp (-1)` at `v` (a uniformiser) has order `1`. -/
+/-- On {lean}`K`, a rational order is determined by the {lean}`v`-adic valuation: an element of
+{lean}`K` of valuation $`\exp (-1)` at {lean}`v` (a uniformiser) has order $`1`. -/
 theorem LiesOver.ordRat_eq_one_of_valuation_eq (h : A.LiesOver v) {π : K}
     (hπ : v.valuation K π = WithZero.exp (-1)) : A.ordRat v (algebraMap K Ω π) = 1 := by
   rw [h.ordRat_algebraMap, hπ, WithZero.log_exp]
   norm_num
 
-/-- If `A` lies over `v`, the rational order of `1` is `0`. -/
+/-- If {lean}`A` lies over {lean}`v`, the rational order of $`1` is $`0`. -/
 @[simp]
 theorem LiesOver.ordRat_one (h : A.LiesOver v) : A.ordRat v 1 = 0 := by
   simpa using h.ordRat_algebraMap 1
 
-/-- The rational order of `0` is the junk value `0` (the order of `0` would be `∞`). -/
+/-- The rational order of $`0` is the junk value $`0` (the order of $`0` would be $`\infty`). -/
 @[simp]
 theorem ordRat_zero : A.ordRat v 0 = 0 := by
   obtain ⟨m, hm, z, hz, hq⟩ := exists_ordRat_eq (A := A) v (x := 0) (y := 0) one_pos (by simp)
@@ -186,8 +208,9 @@ theorem ordRat_zero : A.ordRat v 0 = 0 := by
     simpa [zero_pow hm.ne'] using hz'
   simp [hq, hz0]
 
-/-- **Invariance of the rational order.** For `g` acting on `Ω` by ring automorphisms fixing `K`,
-the rational order of `g • x` at the place `g • A` is that of `x` at `A`. -/
+/-- *Invariance of the rational order.* For {lean}`g` acting on {lean}`Ω` by ring automorphisms
+fixing {lean}`K`, the rational order of $`g \cdot x` at the place $`g \cdot A` is that of {lean}`x`
+at {lean}`A`. -/
 @[simp]
 theorem ordRat_pointwise_smul_smul {G : Type*} [Group G] [MulSemiringAction G Ω]
     [SMulCommClass G K Ω]

@@ -8,27 +8,35 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
 import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation on the completions of a CM field at its finite places
 
-Let `E` be a CM field with complex conjugation `x ↦ conj x`, which permutes the finite places,
-`w ↦ conj w`. Writing `σ` for the ring isomorphism underlying `complexConj E`, conjugation
-extends to isomorphisms of completions `E_v ≃ E_w` whenever `|σ x|_w = |x|_v` for all `x ∈ E`,
-that is whenever `w = conj v` (`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr`). This
-file proves that at a place fixed by conjugation the induced automorphism `t ↦ conj t` of `E_w`
-is an involution and moves the residue of every integer `y` with `y - conj y ∉ w`. It also fixes
-the image of `E⁺_v`, for `v` the place of the maximal real subfield `E⁺` below `w`, while it sends
-`δ` to `-δ` for `δ ∈ E` with `conj δ = -δ`; so if `δ ≠ 0`, then `δ²` is not a square in `E⁺_v`.
+Let $`E` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)`, which permutes
+the finite places, $`w \mapsto \operatorname{conj}(w)`. Writing $`\sigma` for the ring isomorphism
+underlying $`\operatorname{complexConj}(E)`, conjugation extends to isomorphisms of completions
+$`E_v \simeq E_w` whenever $`|\sigma x|_w = |x|_v` for all $`x \in E`, that is whenever
+$`w = \operatorname{conj}(v)` ({name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr`). This
+file proves that at a place fixed by conjugation the induced automorphism
+$`t \mapsto \operatorname{conj}(t)` of $`E_w` is an involution and moves the residue of every
+integer $`y` with $`y - \operatorname{conj}(y) \notin w`. It also fixes the image of $`E^+_v`, for
+$`v` the place of the maximal real subfield $`E^+` below $`w`, while it sends $`\delta` to
+$`-\delta` for $`\delta \in E` with $`\operatorname{conj}(\delta) = -\delta`; so if $`\delta \ne 0`,
+then $`\delta^2` is not a square in $`E^+_v`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr_complexConj_apply_apply`: at a place
-  fixed by conjugation, `t ↦ conj t` is an involution of `E_w`.
-* `IsDedekindDomain.HeightOneSpectrum.valued_algebraMap_sub_adicCompletionCongr_eq_one`: at such
-  a place, `|y - conj y|_w = 1` for an integer `y` with `y - conj y ∉ w`.
-* `IsDedekindDomain.HeightOneSpectrum.not_isSquare_algebraMap_adicCompletion`: at such a place,
-  `δ²` is not a square in `E⁺_v` for `δ ≠ 0` with `conj δ = -δ`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr_complexConj_apply_apply`: at a
+  place fixed by conjugation, $`t \mapsto \operatorname{conj}(t)` is an involution of $`E_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valued_algebraMap_sub_adicCompletionCongr_eq_one`: at
+  such a place, $`|y - \operatorname{conj}(y)|_w = 1` for an integer $`y` with
+  $`y - \operatorname{conj}(y) \notin w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.not_isSquare_algebraMap_adicCompletion`: at such a
+  place, $`\delta^2` is not a square in $`E^+_v` for $`\delta \ne 0` with
+  $`\operatorname{conj}(\delta) = -\delta`.
 -/
 
 public section
@@ -39,8 +47,9 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- At a place with `conj w = w`, the automorphism `t ↦ conj t` of `E_w` extending the conjugation
-of `E` is an involution. -/
+/-- At a place with $`\operatorname{conj}(w) = w`, the automorphism
+$`t \mapsto \operatorname{conj}(t)` of $`E_w` extending the conjugation of {lean}`E` is an
+involution. -/
 @[simp]
 theorem adicCompletionCongr_complexConj_apply_apply {w : HeightOneSpectrum (𝓞 E)}
     (h : w.conjPlace = w) (x : w.adicCompletion E) :
@@ -101,8 +110,9 @@ theorem coe_star_adicCompletionIntegers (w : HeightOneSpectrum (𝓞 E))
         adicCompletionCongr w w _ (valuation_complexConj_of_conjPlace_eq h) x :=
   w.coe_adicCompletionIntegersConj h
 
-/-- At a place with `conj w = w`, `y − conj y` has valuation `1` in `E_w` when it lies outside
-`w`: conjugation `t ↦ conj t` of `E_w` acts nontrivially on the residue field. -/
+/-- At a place with $`\operatorname{conj}(w) = w`, $`y - \operatorname{conj}(y)` has valuation $`1`
+in $`E_w` when it lies outside {lean}`w`: conjugation $`t \mapsto \operatorname{conj}(t)` of $`E_w`
+acts nontrivially on the residue field. -/
 theorem valued_algebraMap_sub_adicCompletionCongr_eq_one {w : HeightOneSpectrum (𝓞 E)}
     (h : w.conjPlace = w) {y : 𝓞 E} (hy : y - ringOfIntegersComplexConj E y ∉ w.asIdeal) :
     Valued.v (algebraMap (𝓞 E) (w.adicCompletion E) y -
@@ -118,9 +128,10 @@ theorem valued_algebraMap_sub_adicCompletionCongr_eq_one {w : HeightOneSpectrum 
   rw [hτ, ← map_sub]
   exact (notMem_asIdeal_iff_valued_algebraMap_eq_one (K := E) w).1 hy
 
-/-- **Squares of purely imaginary elements at a place fixed by conjugation.** Let `w` be a finite
-place of the CM field `E` with `conj w = w`, over the place `v` of the maximal real subfield `E⁺`.
-If `δ ∈ E` is nonzero with `conj δ = -δ`, then `δ² ∈ E⁺` is not a square in `E⁺_v`. -/
+/-- *Squares of purely imaginary elements at a place fixed by conjugation.* Let {lean}`w` be a
+finite place of the CM field {lean}`E` with $`\operatorname{conj}(w) = w`, over the place $`v` of
+the maximal real subfield $`E^+`. If $`\delta \in E` is nonzero with
+$`\operatorname{conj}(\delta) = -\delta`, then $`\delta^2 \in E^+` is not a square in $`E^+_v`. -/
 theorem not_isSquare_algebraMap_adicCompletion {w : HeightOneSpectrum (𝓞 E)}
     (hw : w.conjPlace = w) {δ : E} (hδ : δ ≠ 0) (hconj : complexConj E δ = -δ)
     (b : maximalRealSubfield E) (hb : algebraMap (maximalRealSubfield E) E b = δ * δ) :

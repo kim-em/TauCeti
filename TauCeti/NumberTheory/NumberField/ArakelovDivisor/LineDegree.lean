@@ -10,20 +10,23 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Line
 public import TauCeti.RingTheory.FractionalIdeal.Projective
 
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Arakelov degree of the line of an Arakelov divisor
 
-The section-free Arakelov degree `TauCeti.HermitianMetric.lineDegree` of the hermitian line
-`O(D)` of an Arakelov divisor `D` is the degree of `D`.
+The section-free Arakelov degree {name}`TauCeti.HermitianMetric.lineDegree` of the hermitian line
+$`O(D)` of an Arakelov divisor $`D` is the degree of $`D`.
 
 ## Main results
 
-* `TauCeti.ArakelovDivisor.lineDegree_hermitianMetric`: `deg^(O(D)) = deg^(D)`.
+* {forward}`TauCeti.ArakelovDivisor.lineDegree_hermitianMetric`: $`\deg^{O(D)} = \deg^D`.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.1–1.2.
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.1–1.2.
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace TauCeti.ArakelovDivisor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The Arakelov degree of `O(D)` is the degree of `D`.** -/
+/-- *The Arakelov degree of $`O(D)` is the degree of {lean}`D`.* -/
 @[simp]
 theorem lineDegree_hermitianMetric (D : ArakelovDivisor K) :
     D.hermitianMetric.lineDegree = degree K D := by

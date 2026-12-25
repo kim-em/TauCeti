@@ -21,10 +21,11 @@ set_option doc.verso true
 The values of a multiplicative character $`\chi` of a monoid with finitely many units are $`0` and
 roots of unity, hence algebraic integers ({name}`MulChar.isIntegral_apply`). So they lie in the
 field $`\mathbb{Q}^{alg} = \operatorname{algebraicClosure}(\mathbb{Q}, \mathbb{C})` of algebraic
-numbers in $`\mathbb{C}`, and $`\chi` restricts to a character `MulChar.toAlgebraicClosure χ` with
-values in $`\mathbb{Q}^{alg}`. An automorphism $`\sigma` of $`\mathbb{Q}^{alg}` acts on complex
-characters through their values: $`\sigma \cdot \chi` is this restriction followed by $`\sigma` and
-the inclusion $`\mathbb{Q}^{alg} \subseteq \mathbb{C}`, so
+numbers in $`\mathbb{C}`, and $`\chi` restricts to a character
+{forward_lean (ns := MulChar)}`MulChar.toAlgebraicClosure χ` with values in $`\mathbb{Q}^{alg}`.
+An automorphism $`\sigma` of $`\mathbb{Q}^{alg}` acts on complex characters
+through their values: $`\sigma \cdot \chi` is this restriction followed by $`\sigma` and the
+inclusion $`\mathbb{Q}^{alg} \subseteq \mathbb{C}`, so
 $`(\sigma \cdot \chi)(a) = \sigma(\chi(a))`. This is an action by group automorphisms. It is defined
 by $`\sigma` alone, not by a choice of an extension of $`\sigma` to $`\mathbb{C}`; every such
 extension $`\tau` gives the same character $`\tau \circ \chi`
@@ -36,13 +37,15 @@ extension $`\tau` gives the same character $`\tau \circ \chi`
 * {forward}`MulChar.toAlgebraicClosure`: a complex character of a monoid with finitely many units,
   with values in $`\mathbb{Q}^{alg}`.
 * {forward}`MulChar.instMulDistribMulActionAlgEquivAlgebraicClosure`: the action of
-  `ℚᵃˡᵍ ≃ₐ[ℚ] ℚᵃˡᵍ` on the complex characters of a monoid with finitely many units.
+  {lean}`algebraicClosure ℚ ℂ ≃ₐ[ℚ] algebraicClosure ℚ ℂ` on the complex characters of a monoid
+  with finitely many units.
 
 ## Main results
 
 * {forward}`MulChar.apply_mem_algebraicClosure`: the values of a complex character are algebraic.
 * {forward}`MulChar.ringHomComp_toAlgebraicClosure_algebraMap`: including the values of
-  `MulChar.toAlgebraicClosure χ` back into $`\mathbb{C}` recovers $`\chi`.
+  {forward_lean (ns := MulChar)}`MulChar.toAlgebraicClosure χ` back into $`\mathbb{C}` recovers
+  $`\chi`.
 * {forward}`MulChar.smul_apply`: $`(\sigma \cdot \chi)(a) = \sigma(\chi(a))`.
 * {forward}`MulChar.smul_eq_ringHomComp`: $`\sigma \cdot \chi = \tau \circ \chi` for every ring
   endomorphism $`\tau` of $`\mathbb{C}` extending $`\sigma`.

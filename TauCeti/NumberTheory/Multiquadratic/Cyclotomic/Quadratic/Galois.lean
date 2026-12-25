@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Dir
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.GaussSum
 import TauCeti.FieldTheory.Galois.FixedField
 
+set_option doc.verso true
+
 /-!
 # Fixing groups of quadratic cyclotomic subfields
 
@@ -16,7 +18,7 @@ A square root of a prime discriminant in a rational cyclotomic field has the sam
 as the quadratic Gauss sum. At an odd prime this tests whether the cyclotomic exponent reduces
 to a square. This identifies the quadratic factors in composita from their fixing groups.
 
-For the Gauss sum description, see Washington, *Introduction to Cyclotomic Fields*, Chapter 3.
+For the Gauss sum description, see Washington, _Introduction to Cyclotomic Fields_, Chapter 3.
 -/
 
 public section
@@ -49,8 +51,8 @@ theorem mem_fixingSubgroup_adjoin_sqrt_iff {D : ℤ} (hD : IsPrimeDiscriminant D
   · rw [h]
   · simp [h, g, MulAction.mem_stabilizer_iff, AlgEquiv.smul_def]
 
-/-- For an odd prime `p`, an automorphism fixes the square root of `p*` exactly when its
-cyclotomic exponent reduces to a square modulo `p`. -/
+/-- For an odd prime {lean}`p`, an automorphism fixes the square root of $`p^*` exactly when its
+cyclotomic exponent reduces to a square modulo {lean}`p`. -/
 theorem mem_fixingSubgroup_adjoin_sqrt_oddPrimeDiscriminant_iff {p : ℕ} [Fact p.Prime]
     (hp : Odd p) (hpN : p ∣ N) {r : L} (hr : r ^ 2 = (oddPrimeDiscriminant p : L))
     (σ : Gal(L/ℚ)) :

@@ -9,57 +9,75 @@ public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root-indexed multiplicative characters for Green's cuspidal functions
 
-Given a multiplicative character `T : MulChar K ℂ` and a positive root order `n : ℕ`, every `n`-th
-root of unity `x ∈ K` maps under `T` to an `n`-th root of unity in `ℂ`, hence to a power
-`exp (2πi / n) ^ e`. Defining `T.thetaChar n x := T ^ e` produces a symmetric pairing on `n`-th
-roots of unity used to parameterize Green's cuspidal functions `τ_P` on `GL_n(k)` by irreducible
-polynomials `P` (with `n = Q - 1`).
+Given a multiplicative character $`T`, a {name}`MulChar` from $`K` to $`\mathbb{C}` and a positive
+root order $`n : \mathbb{N}`, every $`n`-th root of unity $`x \in K` maps under $`T` to an $`n`-th
+root of unity in $`\mathbb{C}`, hence to a power $`\exp(2\pi i / n)^e`. Defining
+{forward}`MulChar.thetaChar` of $`T`, $`n`, $`x` defined as $`T^e` produces a symmetric pairing on
+$`n`-th roots of unity used to parameterize Green's cuspidal functions $`\tau_P` on
+$`\operatorname{GL}_n(k)` by irreducible polynomials $`P` (with $`n = Q - 1`).
 
-* `MulChar.thetaExponent`: the unique natural number `j < n` with
-  `T x = exp (2πi / n) ^ j` (when `x ^ n = 1`).
-* `MulChar.thetaExponent_lt`: `T.thetaExponent n x < n` for `n ≠ 0` and `x ^ n = 1`.
-* `MulChar.apply_eq_exp_pow_thetaExponent`: `T x = exp (2πi / n) ^ T.thetaExponent n x`
-  for `n ≠ 0` and `x ^ n = 1`.
-* `MulChar.thetaExponent_eq_iff`: uniqueness characterization `T.thetaExponent n x = j ↔
-  T x = exp (2πi / n) ^ j` for `x ^ n = 1` and `j < n`.
-* `MulChar.thetaExponent_one`, `MulChar.thetaChar_one`: values at the identity root `x = 1`.
-* `MulChar.thetaExponent_compLocalHom`, `MulChar.thetaChar_compLocalHom`: compatibility of
-  `thetaExponent` and `thetaChar` with restriction along a local monoid homomorphism.
-* `MulChar.thetaChar`: the multiplicative character `T ^ T.thetaExponent n x`.
-* `MulChar.thetaChar_def`: defining equation `T.thetaChar n x = T ^ T.thetaExponent n x`.
-* `MulChar.thetaChar_apply_pow`: symmetry `T.thetaChar n x (z ^ m) = (T ^ a) x`.
-* `MulChar.thetaChar_comm`: root-pairing symmetry `T.thetaChar n x z = T.thetaChar n z x`.
-* `MulChar.thetaChar_mul`: multiplicativity in the indexing root `x`.
-* `MulChar.thetaChar_eq_apply_norm_pow`: base-change formula relating `Q - 1` and `Q ^ r - 1`
-  via the norm exponent `∑ i ∈ Finset.range r, Q ^ i`.
-* `MulChar.thetaChar_pow_apply_eq_apply_pow`: `θ_{x ^ a} z = θ_x (z ^ a)` for `n`-th roots of
-  unity `x` and `z`.
-* `MulChar.eq_of_forall_thetaChar_apply_eq`: if `T` is injective on the `n`-th roots of unity,
-  then `θ_x` determines `x` already on a group of `n`-th roots of unity of order `n`, such as the
-  units of a finite field with `n + 1` elements.
-* `MulChar.expect_conj_thetaChar_mul_thetaChar`: the orthogonality relation
-  `𝔼 g, conj (θ_x g) θ_y g = [x = y]` over such a group.
-* `MulChar.expect_units_conj_thetaChar_mul_thetaChar`: the orthogonality relation over the units
-  of a finite field `L` embedded in `K`, with `n = |L| - 1`.
+* {forward}`MulChar.thetaExponent`: the unique natural number $`j < n` with
+  $`T(x) = \exp(2\pi i / n)^j` (when $`x^n = 1`).
+* {forward}`MulChar.thetaExponent_lt`: $`\operatorname{thetaExponent}(T, n, x) < n` for $`n \ne 0`
+  and $`x^n = 1`.
+* {forward}`MulChar.apply_eq_exp_pow_thetaExponent`:
+  $`T(x) = \exp(2\pi i / n)^{\operatorname{thetaExponent}(T, n, x)}` for $`n \ne 0` and $`x^n = 1`.
+* {forward}`MulChar.thetaExponent_eq_iff`: uniqueness characterization
+  $`\operatorname{thetaExponent}(T, n, x) = j \iff T(x) = \exp(2\pi i / n)^j` for $`x^n = 1` and
+  $`j < n`.
+* {forward}`MulChar.thetaExponent_one`, {forward}`MulChar.thetaChar_one`: values at the identity
+  root $`x = 1`.
+* {forward}`MulChar.thetaExponent_compLocalHom`, {forward}`MulChar.thetaChar_compLocalHom`:
+  compatibility of {forward (full := MulChar.thetaExponent)}`thetaExponent` and
+  {forward (full := MulChar.thetaChar)}`thetaChar` with restriction along a local monoid
+  homomorphism.
+* {forward}`MulChar.thetaChar`: the multiplicative character
+  $`T^{\operatorname{thetaExponent}(T, n, x)}`.
+* {forward}`MulChar.thetaChar_def`: defining equation
+  $`\operatorname{thetaChar}(T, n, x) = T^{\operatorname{thetaExponent}(T, n, x)}`.
+* {forward}`MulChar.thetaChar_apply_pow`: symmetry
+  $`\operatorname{thetaChar}(T, n, x)(z^m) = T^a(x)`.
+* {forward}`MulChar.thetaChar_comm`: root-pairing symmetry
+  $`\operatorname{thetaChar}(T, n, x)(z) = \operatorname{thetaChar}(T, n, z)(x)`.
+* {forward}`MulChar.thetaChar_mul`: multiplicativity in the indexing root $`x`.
+* {forward}`MulChar.thetaChar_eq_apply_norm_pow`: base-change formula relating $`Q - 1` and
+  $`Q^r - 1` via the norm exponent $`\sum_{i \in \operatorname{range}(r)} Q^i`.
+* {forward}`MulChar.thetaChar_pow_apply_eq_apply_pow`: $`\theta_{x^a} z = \theta_x (z^a)` for
+  $`n`-th roots of unity $`x` and $`z`.
+* {forward}`MulChar.eq_of_forall_thetaChar_apply_eq`: if $`T` is injective on the $`n`-th roots of
+  unity, then $`\theta_x` determines $`x` already on a group of $`n`-th roots of unity of order
+  $`n`, such as the units of a finite field with $`n + 1` elements.
+* {forward}`MulChar.expect_conj_thetaChar_mul_thetaChar`: the orthogonality relation
+  $`\mathbb{E}(g), \operatorname{conj}(\theta_x(g), \theta_y, g) = [x = y]` over such a group.
+* {forward}`MulChar.expect_units_conj_thetaChar_mul_thetaChar`: the orthogonality relation over the
+  units of a finite field $`L` embedded in $`K`, with $`n = |L| - 1`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.thetaExponent`,
-  `New.apply_eq_exp_pow_thetaExponent`, `New.thetaChar`, `New.thetaChar_apply_pow`,
-  `New.thetaChar_mul`, `New.thetaChar_eq_apply_norm_pow`).
-* The orthogonality relation follows the step `finMean_conj_mul_eq_ite` of `New.rankInner_greenTau`
-  in the same file; there the characters are named through `New.charName`, while here `θ_x` is
-  shown to determine `x` from the order of `T` at a generator.
+  PBC), file
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  (the source's version of {forward}`MulChar.thetaExponent`, the source's version of
+  {forward}`MulChar.apply_eq_exp_pow_thetaExponent`, the source's version of
+  {forward}`MulChar.thetaChar`, the source's version of {forward}`MulChar.thetaChar_apply_pow`,
+  the source's version of {forward}`MulChar.thetaChar_mul` and the source's version of
+  {forward}`MulChar.thetaChar_eq_apply_norm_pow`).
+* The orthogonality relation follows a step (the mean of a conjugated product of characters) of
+  the source's computation of the rank inner product of Green's tau functions in the same file;
+  there the characters are named through the source's character-naming function, while here
+  $`\theta_x` is shown to determine $`x` from the order of $`T` at a generator.
 -/
 
 public section
@@ -70,7 +88,7 @@ namespace MulChar
 
 variable {K : Type*} [CommMonoid K] (T : MulChar K ℂ) {n m Q : ℕ} {x y z : K}
 
-/-- The canonical natural number `j < n` with `T x = exp (2πi / n) ^ j`
+/-- The canonical natural number $`j < n` with $`T(x) = \exp(2\pi i / n)^j`
 (arbitrary if none exists). -/
 noncomputable def thetaExponent (n : ℕ) (x : K) : ℕ :=
   Classical.epsilon fun j : ℕ ↦ j < n ∧ T x = exp (2 * Real.pi * I / (n : ℕ)) ^ j
@@ -84,18 +102,19 @@ private lemma thetaExponent_spec (hn : n ≠ 0) (hx : x ^ n = 1) :
     (Complex.isPrimitiveRoot_exp n hn).eq_pow_of_pow_eq_one h_root
   exact Classical.epsilon_spec (p := fun j : ℕ ↦ j < n ∧ T x = _ ^ j) ⟨j, hj_lt, hj.symm⟩
 
-/-- If `n ≠ 0` and `x ^ n = 1`, then `T.thetaExponent n x < n`. -/
+/-- If $`n \ne 0` and $`x^n = 1`, then {lean}`T.thetaExponent n x < n`. -/
 theorem thetaExponent_lt (hn : n ≠ 0) (hx : x ^ n = 1) :
     T.thetaExponent n x < n :=
   (T.thetaExponent_spec hn hx).1
 
-/-- If `n ≠ 0` and `x ^ n = 1`, then `T x = exp (2πi / n) ^ T.thetaExponent n x`. -/
+/-- If $`n \ne 0` and $`x^n = 1`, then
+$`T(x) = \exp(2\pi i / n)^{\operatorname{thetaExponent}(T, n, x)}`. -/
 theorem apply_eq_exp_pow_thetaExponent (hn : n ≠ 0) (hx : x ^ n = 1) :
     T x = exp (2 * Real.pi * I / (n : ℕ)) ^ T.thetaExponent n x :=
   (T.thetaExponent_spec hn hx).2
 
-/-- Uniqueness characterization of `MulChar.thetaExponent`: for `x ^ n = 1` and
-`j < n`, `T.thetaExponent n x = j` iff `T x = exp (2πi / n) ^ j`. -/
+/-- Uniqueness characterization of {name}`MulChar.thetaExponent`: for $`x^n = 1` and
+$`j < n`, {lean}`T.thetaExponent n x = j` iff $`T(x) = \exp(2\pi i / n)^j`. -/
 theorem thetaExponent_eq_iff (hx : x ^ n = 1) {j : ℕ} (hj : j < n) :
     T.thetaExponent n x = j ↔ T x = exp (2 * Real.pi * I / (n : ℕ)) ^ j := by
   have hn : n ≠ 0 := by omega
@@ -105,32 +124,33 @@ theorem thetaExponent_eq_iff (hx : x ^ n = 1) {j : ℕ} (hj : j < n) :
     (mem_coe.mpr (mem_range.mpr hj))
     ((T.apply_eq_exp_pow_thetaExponent hn hx).symm.trans h)
 
-/-- At the identity `1`, the canonical exponent is `0`. -/
+/-- At the identity $`1`, the canonical exponent is $`0`. -/
 @[simp]
 theorem thetaExponent_one (hn : n ≠ 0) : T.thetaExponent n 1 = 0 :=
   (T.thetaExponent_eq_iff (one_pow _) (Nat.pos_of_ne_zero hn)).mpr (by simp)
 
-/-- The multiplicative character `θ_x = T ^ (T.thetaExponent n x)`. -/
+/-- The multiplicative character $`\theta_x` = {lean}`T ^ (T.thetaExponent n x)`. -/
 noncomputable def thetaChar (n : ℕ) (x : K) : MulChar K ℂ :=
   T ^ T.thetaExponent n x
 
-/-- Defining equation for `MulChar.thetaChar`. -/
+/-- Defining equation for {name}`MulChar.thetaChar`. -/
 theorem thetaChar_def (n : ℕ) (x : K) :
     T.thetaChar n x = T ^ T.thetaExponent n x := (rfl)
 
-/-- At the identity root `1`, `T.thetaChar n 1` is the trivial multiplicative character `1`. -/
+/-- At the identity root $`1`, {lean}`T.thetaChar n 1` is the trivial multiplicative character $`1`.
+-/
 @[simp]
 theorem thetaChar_one (hn : n ≠ 0) : T.thetaChar n 1 = 1 := by
   rw [thetaChar_def, T.thetaExponent_one hn, pow_zero]
 
-/-- Restricting a character along a local monoid homomorphism preserves `thetaExponent`. -/
+/-- Restricting a character along a local monoid homomorphism preserves {name}`thetaExponent`. -/
 @[simp]
 theorem thetaExponent_compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S K]
     [MonoidHomClass F S K] (f : F) [IsLocalHom f] (n : ℕ) (x : S) :
     (T.compLocalHom f).thetaExponent n x = T.thetaExponent n (f x) := by
   simp only [thetaExponent, compLocalHom_apply]
 
-/-- Restricting a character along a local monoid homomorphism commutes with `thetaChar`. -/
+/-- Restricting a character along a local monoid homomorphism commutes with {name}`thetaChar`. -/
 @[simp]
 theorem thetaChar_compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S K]
     [MonoidHomClass F S K] (f : F) [IsLocalHom f] (n : ℕ) (x : S) :
@@ -140,8 +160,8 @@ theorem thetaChar_compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S K]
   exact MulChar.map_pow_apply_of_map_apply (f := MonoidWithZeroHom.id ℂ)
     (e := (f : S →* K)) (fun a ↦ T.compLocalHom_apply f a) _ (y : S)
 
-/-- Core symmetry for `MulChar.thetaChar`: if `x ^ n = 1`, `N = n * m ≠ 0`, and
-`T z = exp (2πi / N) ^ a`, then `T.thetaChar n x (z ^ m) = (T ^ a) x`. -/
+/-- Core symmetry for {name}`MulChar.thetaChar`: if $`x^n = 1`, $`N = n \cdot m \ne 0`, and
+$`T(z) = \exp(2\pi i / N)^a`, then {lean}`T.thetaChar n x (z ^ m) = (T ^ a) x`. -/
 theorem thetaChar_apply_pow (hx : x ^ n = 1) {a N : ℕ} (hN : N ≠ 0)
     (hN_eq : N = n * m) (hTz : T z = exp (2 * Real.pi * I / N) ^ a) :
     T.thetaChar n x (z ^ m) = (T ^ a) x := by
@@ -159,17 +179,17 @@ theorem thetaChar_apply_pow (hx : x ^ n = 1) {a N : ℕ} (hN : N ≠ 0)
     field_simp
   simp only [← exp_nsmul, nsmul_eq_mul, Nat.cast_mul, h_exp]
 
-/-- Symmetry of the root pairing `MulChar.thetaChar`: for `n ≠ 0` and `n`-th roots of unity
-`x, z ∈ K`, `T.thetaChar n x z = T.thetaChar n z x`. -/
+/-- Symmetry of the root pairing {name}`MulChar.thetaChar`: for $`n \ne 0` and {lean}`n`-th roots of
+unity $`x, z \in K`, {lean}`T.thetaChar n x z = T.thetaChar n z x`. -/
 theorem thetaChar_comm (hn : n ≠ 0) (hx : x ^ n = 1) (hz : z ^ n = 1) :
     T.thetaChar n x z = T.thetaChar n z x := by
   have hTz := T.apply_eq_exp_pow_thetaExponent hn hz
   simpa [thetaChar_def] using
     T.thetaChar_apply_pow hx hn (mul_one _).symm hTz
 
-/-- Multiplicativity of `MulChar.thetaChar` in the indexing root: for `n ≠ 0` and `n`-th
-roots of unity `x, y, z ∈ K`,
-`T.thetaChar n (x * y) z = T.thetaChar n x z * T.thetaChar n y z`. -/
+/-- Multiplicativity of {name}`MulChar.thetaChar` in the indexing root: for $`n \ne 0` and
+{lean}`n`-th roots of unity $`x, y, z \in K`,
+{lean}`T.thetaChar n (x * y) z = T.thetaChar n x z * T.thetaChar n y z`. -/
 @[simp]
 theorem thetaChar_mul (hn : n ≠ 0) (hx : x ^ n = 1) (hy : y ^ n = 1)
     (hz : z ^ n = 1) :
@@ -177,10 +197,10 @@ theorem thetaChar_mul (hn : n ≠ 0) (hx : x ^ n = 1) (hy : y ^ n = 1)
   rw [T.thetaChar_comm hn hx hz, T.thetaChar_comm hn hy hz,
     T.thetaChar_comm hn (by rw [mul_pow, hx, hy, one_mul]) hz, map_mul]
 
-/-- Base-change formula for `MulChar.thetaChar`: if `2 ≤ Q`, `r ≠ 0`, `x ^ (Q - 1) = 1`, and
-`z ^ (Q ^ r - 1) = 1`, then
-`T.thetaChar (Q ^ r - 1) (x ^ a) z =
-  T.thetaChar (Q - 1) x (z ^ ∑ i ∈ Finset.range r, Q ^ i) ^ a`. -/
+/-- Base-change formula for {name}`MulChar.thetaChar`: if $`2 \le Q`, $`r \ne 0`, $`x^{Q - 1} = 1`,
+and $`z^{Q^r - 1} = 1`, then
+{lean}`T.thetaChar (Q ^ r - 1) (x ^ a) z = T.thetaChar (Q - 1) x (z ^ ∑ i ∈ Finset.range r, Q ^ i) ^ a`.
+-/
 theorem thetaChar_eq_apply_norm_pow (hQ : 2 ≤ Q) {r : ℕ} (hr : r ≠ 0) (a : ℕ)
     (hx : x ^ (Q - 1) = 1) (hz : z ^ (Q ^ r - 1) = 1) :
     T.thetaChar (Q ^ r - 1) (x ^ a) z =
@@ -198,8 +218,9 @@ theorem thetaChar_eq_apply_norm_pow (hQ : 2 ≤ Q) {r : ℕ} (hr : r ≠ 0) (a :
   rw [T.thetaChar_comm hQr_sub hxa hz, thetaChar_def,
     T.thetaChar_apply_pow hx hQr_sub h_geom hTz, map_pow]
 
-/-- Powering the indexing root of `MulChar.thetaChar` is powering its argument: for `n ≠ 0` and
-`n`-th roots of unity `x, z ∈ K`, `T.thetaChar n (x ^ a) z = T.thetaChar n x (z ^ a)`. -/
+/-- Powering the indexing root of {name}`MulChar.thetaChar` is powering its argument: for $`n \ne 0`
+and {lean}`n`-th roots of unity $`x, z \in K`,
+{lean}`T.thetaChar n (x ^ a) z = T.thetaChar n x (z ^ a)`. -/
 theorem thetaChar_pow_apply_eq_apply_pow (hn : n ≠ 0) (hx : x ^ n = 1) (hz : z ^ n = 1) (a : ℕ) :
     T.thetaChar n (x ^ a) z = T.thetaChar n x (z ^ a) := by
   have hxa : (x ^ a) ^ n = 1 := by rw [pow_right_comm, hx, one_pow]
@@ -212,10 +233,11 @@ open scoped BigOperators
 
 variable {G : Type*} [Group G] (φ : G →* K)
 
-/-- Let `φ` embed a finite group `G` of order `n` into `K` (for instance the units of a finite field
-with `n + 1` elements), and let `T` be injective on the `n`-th roots of unity of `K`. If the
-characters `θ_x` and `θ_y` of two `n`-th roots of unity agree on the image of `φ`, then `x = y`.
-The group `G` is cyclic, being a finite group of roots of unity of `ℂ` through `T ∘ φ`. -/
+/-- Let {lean}`φ` embed a finite group {lean}`G` of order $`n` into {lean}`K` (for instance the
+units of a finite field with $`n + 1` elements), and let {lean}`T` be injective on the $`n`-th roots
+of unity of {lean}`K`. If the characters $`\theta_x` and $`\theta_y` of two $`n`-th roots of unity
+agree on the image of {lean}`φ`, then $`x = y`. The group {lean}`G` is cyclic, being a finite group
+of roots of unity of $`\mathbb{C}` through $`T \circ \varphi`. -/
 theorem eq_of_forall_thetaChar_apply_eq [Finite G] (hφ : Function.Injective φ)
     (hT : Set.InjOn T {x | x ^ Nat.card G = 1}) (hx : x ^ Nat.card G = 1)
     (hy : y ^ Nat.card G = 1)
@@ -240,10 +262,11 @@ theorem eq_of_forall_thetaChar_apply_eq [Finite G] (hφ : Function.Injective φ)
   refine hT hx hy ?_
   rw [T.apply_eq_exp_pow_thetaExponent hn hx, T.apply_eq_exp_pow_thetaExponent hn hy, h_exp]
 
-/-- **Orthogonality of the characters `θ_x`.** Let `φ` embed a finite group `G` of order `n` into
-`K`, and let `T` be injective on the `n`-th roots of unity of `K`. For `n`-th roots of
-unity `x` and `y`, the mean over `g ∈ G` of `conj (θ_x (φ g)) · θ_y (φ g)` is `1` if `x = y` and
-`0` otherwise. -/
+/-- *Orthogonality of the characters $`\theta_x`.* Let {lean}`φ` embed a finite group {lean}`G` of
+order $`n` into {lean}`K`, and let {lean}`T` be injective on the $`n`-th roots of unity of
+{lean}`K`. For $`n`-th roots of unity {lean}`x` and {lean}`y`, the mean over $`g \in G` of
+$`\operatorname{conj}(\theta_x(\varphi(g))) \cdot \theta_y(\varphi(g))` is $`1` if $`x = y` and $`0`
+otherwise. -/
 theorem expect_conj_thetaChar_mul_thetaChar [Fintype G] [DecidableEq K]
     (hφ : Function.Injective φ) (hT : Set.InjOn T {x | x ^ Nat.card G = 1})
     (hx : x ^ Nat.card G = 1) (hy : y ^ Nat.card G = 1) :
@@ -274,10 +297,12 @@ theorem expect_conj_thetaChar_mul_thetaChar [Fintype G] [DecidableEq K]
   · simp [hf_one.2 h, h, Fintype.card_ne_zero]
   · simp [mt hf_one.1 h, h]
 
-/-- **Orthogonality of the characters `θ_x` on a finite field.** Let `φ` embed a group with zero
-`L` with finitely many units, for instance a finite field, into `K`, and let `T` be injective on the
-`n`-th roots of unity of `K`, `n = |L| - 1`. For `n`-th roots of unity `x` and `y`, the mean over
-`z ∈ Lˣ` of `conj (θ_x (φ z)) · θ_y (φ z)` is `1` if `x = y` and `0` otherwise. -/
+/-- *Orthogonality of the characters $`\theta_x` on a finite field.* Let {lean}`φ` embed a group
+with zero {lean}`L` with finitely many units, for instance a finite field, into {lean}`K`, and let
+{lean}`T` be injective on the $`n`-th roots of unity of {lean}`K`, $`n = |L| - 1`. For $`n`-th roots
+of unity {lean}`x` and {lean}`y`, the mean over $`z \in L^x` of
+$`\operatorname{conj}(\theta_x(\varphi(z))) \cdot \theta_y(\varphi(z))` is $`1` if $`x = y` and $`0`
+otherwise. -/
 theorem expect_units_conj_thetaChar_mul_thetaChar {L : Type*} [GroupWithZero L] [Fintype Lˣ]
     [DecidableEq K] (φ : L →* K) (hφ : Function.Injective φ)
     (hT : Set.InjOn T {x | x ^ (Nat.card L - 1) = 1}) (hx : x ^ (Nat.card L - 1) = 1)

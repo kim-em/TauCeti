@@ -18,109 +18,142 @@ import TauCeti.LinearAlgebra.SesquilinearForm.Isotropic
 import TauCeti.NumberTheory.NumberField.CMField.AddChar
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.TorsionClass.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PEL data and good primes
 
-Let `E` be a CM field with ring of integers `𝓞_E`, complex conjugation `conj`, finite adeles
-`𝔸_f` and integral finite adeles `Ô`, and let `ψ_f` be the standard additive character of `𝔸_f`
-(`TauCeti.GlobalNumberFields.finiteAdeleAddChar`). Fix a CM type `Φ` of `E` with a base embedding
-`φ₀ ∈ Φ`, and a nonempty finite index set `n`, whose size is the rank. Write
-`T_n = (𝔸_f/Ô)ⁿ` and `[y] ∈ T_n` for the class of `y ∈ 𝔸_fⁿ`.
+Let $`E` be a CM field with ring of integers $`\mathcal{O}_E`, complex conjugation
+$`\operatorname{conj}`, finite adeles $`\mathbb{A}_f` and integral finite adeles {forward_lean}`Ô`,
+and let $`\psi_f` be the standard additive character of $`\mathbb{A}_f`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar`). Fix a CM type $`\Phi` of $`E` with a base
+embedding $`\varphi_0 \in \Phi`, and a nonempty finite index set $`n`, whose size is the rank. Write
+$`T_n = (\mathbb{A}_f/\hat{O})^n` and $`[y] \in T_n` for the class of $`y \in \mathbb{A}_f^n`.
 
-*PEL data* `D` over `E` (`TauCeti.PELData Φ φ₀ n`) consist of an integer `β ∈ 𝓞_E` with
-`conj β = 1 - β`, a level `𝔑 ∈ 𝓞_E` with `𝔑 ≠ 0`, an element `ξ ∈ E` whose image under every
-`φ ∈ Φ` is purely imaginary with positive imaginary part, integers `r ≥ 3` and `i ≥ 0`, and
-subgroups `Λ ⊆ T ⊆ T_n` such that:
-* `T` is the set of classes `[y]` with `ψ_f(ξ zᴴ y) = 1` for every integral `z ∈ Ôⁿ`, and `#T` is
-  odd;
-* `Λ` is its own annihilator, `[y] ∈ Λ` if and only if `ψ_f(ξ zᴴ y) = 1` for every `z` with
-  `[z] ∈ Λ`, and `Λ` contains every class killed by `r`;
-* (*degree bound*) `i` is a degree bound (`TauCeti.IsDegreeBound`) for monomial ideals in
-  variables indexed by `T`, with the degrees `r ^ j` and the counts
-  `σ_j = ⌊√#{y ∈ T_n : r ^ j y ∈ T}⌋` (`AddSubgroup.thetaRank`);
-* for `j ≤ i`, every `y ∈ T_n` with `r ^ j y ∈ T` is killed by `𝔑`;
-* (*paddings*) for `c = 1` and `c = β`, `r = conj c * c + 3 + ∑_{l=1}^{r-3} conj a_l * a_l` for
-  some `a_l ∈ 𝓞_E` spanning `𝓞_E` over `ℤ` (`TauCeti.HasPadding`);
-* `φ(β) = φ₀(conj β)` for every `φ ∈ Φ` other than `φ₀`, and `φ₀(conj β) ≠ φ₀(β)`.
+_PEL data_ $`D` over $`E` ($`\operatorname{PELData}(\Phi, \varphi_0, n)`) consist of an integer
+$`\beta \in \mathcal{O}_E` with $`\operatorname{conj}(\beta) = 1 - \beta`, a level
+$`\mathfrak{N} \in \mathcal{O}_E` with $`\mathfrak{N} \ne 0`, an element $`\xi \in E` whose image
+under every $`\varphi \in \Phi` is purely imaginary with positive imaginary part, integers
+$`r \ge 3` and $`i \ge 0`, and subgroups $`\Lambda \subseteq T \subseteq T_n` such that:
+* $`T` is the set of classes $`[y]` with $`\psi_f(\xi z^{\mathsf{H}} y) = 1` for every integral
+  $`z \in \hat{O}^n`, and $`\#T` is odd;
+* $`\Lambda` is its own annihilator, $`[y] \in \Lambda` if and only if
+  $`\psi_f(\xi z^{\mathsf{H}} y) = 1` for every $`z` with $`[z] \in \Lambda`, and $`\Lambda`
+  contains every class killed by $`r`;
+* (_degree bound_) $`i` is a degree bound ({name}`TauCeti.IsDegreeBound`) for monomial ideals in
+  variables indexed by $`T`, with the degrees $`r^j` and the counts
+  $`\sigma_j = \lfloor \sqrt{\#\{y \in T_n : r^j y \in T\}} \rfloor`
+  ({forward}`AddSubgroup.thetaRank`);
+* for $`j \le i`, every $`y \in T_n` with $`r^j y \in T` is killed by $`\mathfrak{N}`;
+* (_paddings_) for $`c = 1` and $`c = \beta`,
+  $`r = \operatorname{conj}(c) c + 3 + \sum_{l=1}^{r-3} \operatorname{conj}(a_l) a_l` for some
+  $`a_l \in \mathcal{O}_E` spanning $`\mathcal{O}_E` over $`\mathbb{Z}`
+  ({forward}`TauCeti.HasPadding`);
+* $`\varphi(\beta) = \varphi_0(\operatorname{conj}(\beta))` for every $`\varphi \in \Phi` other than
+  $`\varphi_0`, and $`\varphi_0(\operatorname{conj}(\beta)) \ne \varphi_0(\beta)`.
 
-They describe theta-embedded families of abelian varieties with an action of `𝓞_E` of signature
-`(1, n - 1)` at `φ₀` and definite at the other embeddings of `Φ`, with a theta structure on the
-finite group `T` of odd order, together with the numerical conditions of their construction. The
-data fix no hermitian space. For `y, z ∈ Eⁿ` the pairing `ψ_f(ξ zᴴ y)` is
-`exp(2πi Tr_{E/ℚ}(ξ zᴴ y))`, and `T` is the dual of `Ôⁿ` for this pairing, modulo `Ôⁿ`.
+They describe theta-embedded families of abelian varieties with an action of $`\mathcal{O}_E` of
+signature $`(1, n - 1)` at $`\varphi_0` and definite at the other embeddings of $`\Phi`, with a
+theta structure on the finite group $`T` of odd order, together with the numerical conditions of
+their construction. The data fix no hermitian space. For $`y, z \in E^n` the pairing
+$`\psi_f(\xi z^{\mathsf{H}} y)` is
+$`\exp(2\pi i \operatorname{Tr}_{E/\mathbb{Q}}(\xi z^{\mathsf{H}} y))`, and $`T` is the dual of
+$`\hat{O}^n` for this pairing, modulo $`\hat{O}^n`.
 
-`D` is *good* at an ideal `w` of `𝓞_E` (`TauCeti.PELData.IsGoodAt`) if neither `r` nor `#T` lies
-in `w`, and there are a prime number `p ∈ w` and `b ∈ ℤ` with `β - b ∈ w`, `β - b` and
-`conj β - b` coprime, `(𝔑) + w (p, conj β - b) = 𝓞_E`, and some nonzero prime `v ≠ w` of `𝓞_E`
-containing `p` and `β - b`. For a subring `R ⊆ E` containing `𝓞_E`, `D` is *good over `R`*
-(`TauCeti.PELData.IsGoodOver`) if it is good at the contraction to `𝓞_E` of every maximal ideal of
-`R`.
+$`D` is _good_ at an ideal $`w` of $`\mathcal{O}_E` ({forward}`TauCeti.PELData.IsGoodAt`) if neither
+$`r` nor $`\#T` lies in $`w`, and there are a prime number $`p \in w` and $`b \in \mathbb{Z}` with
+$`\beta - b \in w`, $`\beta - b` and $`\operatorname{conj}(\beta) - b` coprime,
+$`(\mathfrak{N}) + w(p, \operatorname{conj}(\beta) - b) = \mathcal{O}_E`, and some nonzero prime
+$`v \ne w` of $`\mathcal{O}_E` containing $`p` and $`\beta - b`. For a subring $`R \subseteq E`
+containing $`\mathcal{O}_E`, $`D` is _good over $`R`_ ({forward}`TauCeti.PELData.IsGoodOver`) if it
+is good at the contraction to $`\mathcal{O}_E` of every maximal ideal of $`R`.
 
-PEL data with a given `β` satisfying the conditions above exist once an element `ξ` with the
-right signs is given (`TauCeti.exists_forall_dvd_exists_pelData`). Let `ξ ∈ E` lie in the
-inverse different, with `conj ξ = -ξ` and `Im φ(ξ) > 0` for `φ ∈ Φ`, let `κ = m ξ` with `m` in
-the different and `N(κ)` odd, and let `r ≥ 3` be odd and a padded norm of `1` and of `β`.
-Replacing `ξ` by `r² ξ`, the dual `T` of the integral vectors is killed by `r² κ`, so `#T`
-divides the odd number `N(r² κ) ^ #n`. The pairing `ψ_f(r² ξ zᴴ y)` is alternating, as `ψ_f` is
-trivial on skew-adjoint finite adeles, and the classes killed by `r` are isotropic for it, so
-they lie in a subgroup `Λ` that is its own annihilator
-(`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero`). With a degree bound
-`i` for `T` (`TauCeti.eventually_isDegreeBound`), every level `𝔑 ≠ 0` divisible by `r ^ i #T`
-carries PEL data, and the prime factors of `r ^ i #T` divide `r N(κ)`.
+PEL data with a given $`\beta` satisfying the conditions above exist once an element $`\xi` with the
+right signs is given ({forward}`TauCeti.exists_forall_dvd_exists_pelData`). Let $`\xi \in E` lie in
+the inverse different, with $`\operatorname{conj}(\xi) = -\xi` and
+$`\operatorname{Im} \varphi(\xi) > 0` for $`\varphi \in \Phi`, let $`\kappa = m \xi` with $`m` in
+the different and $`N(\kappa)` odd, and let $`r \ge 3` be odd and a padded norm of $`1` and of
+$`\beta`. Replacing $`\xi` by $`r^2 \xi`, the dual $`T` of the integral vectors is killed by
+$`r^2 \kappa`, so $`\#T` divides the odd number $`N(r^2 \kappa)^{\#n}`. The pairing
+$`\psi_f(r^2 \xi z^{\mathsf{H}} y)` is alternating, as $`\psi_f` is trivial on skew-adjoint finite
+adeles, and the classes killed by $`r` are isotropic for it, so they lie in a subgroup $`\Lambda`
+that is its own annihilator
+({name}`AddMonoidHom.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero`). With a degree bound
+$`i` for $`T` ({name}`TauCeti.eventually_isDegreeBound`), every level $`\mathfrak{N} \ne 0`
+divisible by $`r^i \#T` carries PEL data, and the prime factors of $`r^i \#T` divide $`r N(\kappa)`.
 
 ## Main definitions
 
-* `TauCeti.HasPadding E r c`: `r` is a padded norm of `c ∈ 𝓞_E`.
-* `AddSubgroup.thetaRank T r j`: the count `⌊√#{y : r ^ j y ∈ T}⌋`.
-* `TauCeti.PELData Φ φ₀ n`: PEL data of rank `#n`.
-* `TauCeti.PELData.levelTorsion`: the classes of `T_n` killed by the level `𝔑`.
-* `TauCeti.PELData.rTorsion`: the `r`-torsion `T[r]` of `T`.
-* `TauCeti.PELData.rescaledBeta`: the integer `β₁ = #T β - ⌊#T / 2⌋`.
-* `TauCeti.PELData.IsGoodAt`, `TauCeti.PELData.IsGoodOver`: goodness at an ideal of `𝓞_E` and
-  over a subring of `E`.
+* {forward}`TauCeti.HasPadding` with E, r and c: $`r` is a padded norm of $`c \in \mathcal{O}_E`.
+* $`\operatorname{thetaRank}(T, r, j)`: the count $`\lfloor \sqrt{\#\{y : r^j y \in T\}} \rfloor`.
+* $`\operatorname{PELData}(\Phi, \varphi_0, n)`: PEL data of rank $`\#n`.
+* {forward}`TauCeti.PELData.levelTorsion`: the classes of $`T_n` killed by the level
+  $`\mathfrak{N}`.
+* {forward}`TauCeti.PELData.rTorsion`: the $`r`-torsion $`T[r]` of $`T`.
+* {forward}`TauCeti.PELData.rescaledBeta`: the integer
+  $`\beta_1 = \#T \beta - \lfloor \#T / 2 \rfloor`.
+* {forward}`TauCeti.PELData.IsGoodAt`, {forward}`TauCeti.PELData.IsGoodOver`: goodness at an ideal
+  of $`\mathcal{O}_E` and over a subring of $`E`.
 
 ## Main results
 
-* `TauCeti.eventually_hasPadding`: every large enough natural number is a padded norm of `c`.
-* `TauCeti.PELData.one_lt_paddedNorm`, `TauCeti.PELData.paddedNorm_ne_zero`: `1 < r` and `r ≠ 0`.
-* `TauCeti.PELData.lagrangian_le_dualTorsion`: `Λ ⊆ T`.
-* `TauCeti.PELData.smul_mem_dualTorsion`: `T` is stable under `𝓞_E`, so it is an `𝓞_E`-module.
-* `TauCeti.PELData.dualTorsion_le_levelTorsion`: `𝔑` kills `T`.
-* `TauCeti.PELData.rTorsion_le_lagrangian`: `T[r] ⊆ Λ`.
-* `TauCeti.PELData.conj_rescaledBeta`: `conj β₁ = 1 - β₁`.
-* `TauCeti.PELData.star_xi`, `TauCeti.PELData.algebraMap_xi_mem_skewAdjoint`: `ξ` is purely
-  imaginary, `conj ξ = -ξ`, so its image in the finite adeles is skew-adjoint.
-* `TauCeti.PELData.IsGoodAt.level_notMem`: the level does not lie in an ideal at which `D` is
-  good.
-* `TauCeti.PELData.IsGoodOver.isUnit_of_forall_notMem`: if `D` is good over `R`, an element of
-  `𝓞_E` lying in no ideal at which `D` is good is a unit of `R`.
-* `TauCeti.PELData.IsGoodOver.isUnit_level`, `TauCeti.PELData.IsGoodOver.isUnit_paddedNorm`,
-  `TauCeti.PELData.IsGoodOver.isUnit_natCard_dualTorsion`: if `D` is good over `R`, then `𝔑`, `r`
-  and `#T` are units of `R`.
-* `TauCeti.exists_forall_dvd_exists_pelData`: given `β`, `ξ`, `κ` and `r` as above, PEL data
-  exist at every nonzero level divisible by some `N > 0` whose prime factors divide `r N(κ)`.
+* {forward}`TauCeti.eventually_hasPadding`: every large enough natural number is a padded norm of
+  $`c`.
+* {forward}`TauCeti.PELData.one_lt_paddedNorm`, {forward}`TauCeti.PELData.paddedNorm_ne_zero`:
+  $`1 < r` and $`r \ne 0`.
+* {forward}`TauCeti.PELData.lagrangian_le_dualTorsion`: $`\Lambda \subseteq T`.
+* {forward}`TauCeti.PELData.smul_mem_dualTorsion`: $`T` is stable under $`\mathcal{O}_E`, so it is
+  an $`\mathcal{O}_E`-module.
+* {forward}`TauCeti.PELData.dualTorsion_le_levelTorsion`: $`\mathfrak{N}` kills $`T`.
+* {forward}`TauCeti.PELData.rTorsion_le_lagrangian`: $`T[r] \subseteq \Lambda`.
+* {forward}`TauCeti.PELData.conj_rescaledBeta`: $`\operatorname{conj}(\beta_1) = 1 - \beta_1`.
+* {forward}`TauCeti.PELData.star_xi`, {forward}`TauCeti.PELData.algebraMap_xi_mem_skewAdjoint`:
+  $`\xi` is purely imaginary, $`\operatorname{conj}(\xi) = -\xi`, so its image in the finite adeles
+  is skew-adjoint.
+* {forward}`TauCeti.PELData.IsGoodAt.level_notMem`: the level does not lie in an ideal at which $`D`
+  is good.
+* {forward}`TauCeti.PELData.IsGoodOver.isUnit_of_forall_notMem`: if $`D` is good over $`R`, an
+  element of $`\mathcal{O}_E` lying in no ideal at which $`D` is good is a unit of $`R`.
+* {forward}`TauCeti.PELData.IsGoodOver.isUnit_level`,
+  {forward}`TauCeti.PELData.IsGoodOver.isUnit_paddedNorm`,
+  {forward}`TauCeti.PELData.IsGoodOver.isUnit_natCard_dualTorsion`: if $`D` is good over $`R`, then
+  $`\mathfrak{N}`, $`r` and $`\#T` are units of $`R`.
+* {forward}`TauCeti.exists_forall_dvd_exists_pelData`: given $`\beta`, $`\xi`, $`\kappa` and $`r` as
+  above, PEL data exist at every nonzero level divisible by some $`N > 0` whose prime factors divide
+  $`r N(\kappa)`.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, files `Lib/Shimura/ThetaModuli/PELThetaTori.lean`
-  (`New.PEL`, `New.Variety.HasPadding`, `New.PEL.levelTorsion`, `New.PEL.IsGoodAt`,
-  `New.PEL.dualTorsion_le_levelTorsion`, `New.PEL.rescaledBeta`),
-  `Lib/Shimura/ThetaModuli/FlatClosure.lean`
-  (`New.Variety.ThetaNull.thetaRanks`), `Lib/Shimura/ThetaModuli/UniversalFamily.lean`
-  (`New.Variety.ThetaNull.IsGoodOver`), `Lib/Shimura/IntegralModel/PELDataExistence.lean`
-  (`New.Variety.eventually_hasPadding`) and `Lib/Shimura/ThetaNormality/RiemannRelation.lean`
-  (the instance `Module (𝓞 E) D.dualTorsion`); Apache 2.0, Copyright 2026 Anthropic, PBC. The
-  definitions follow those declarations, with the rank given by a finite index type, the CM type
-  as a set of embeddings with a base embedding, and goodness over a subring read through its
-  `𝓞_E`-algebra structure. The construction of
-  `TauCeti.exists_forall_dvd_exists_pelData` follows the part of
-  `New.Variety.exists_forall_dvd_exists_isSafeGoodPEL` in `PELDataExistence.lean` that builds
-  the data from `ξ`, with its steps `New.Variety.exists_lagrangian_xiForm`,
-  `New.Variety.ψf_xiForm_eq_one_of_torsionClass_eq_zero`, `New.Variety.dualOfIntegral` and
-  `New.Variety.map_dualOfIntegral_le_torsionBySet`; the order of `T` is controlled here by the
-  norm of `κ` rather than by its residue modulo an integer `s`.
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, files
+  [Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori] (the source's structure of PEL data, the
+  source's padding predicate, the source's level torsion, the source's goodness at an ideal, the
+  source's lemma that the dual torsion lies in the level torsion, the source's rescaled beta),
+  [Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+  (the source's theta ranks),
+  [Lib/Shimura/ThetaModuli/UniversalFamily.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/ThetaModuli/UniversalFamily.lean)
+  (the source's goodness over a ring),
+  [Lib/Shimura/IntegralModel/PELDataExistence.lean][PELDataExistence] (the source's eventual padding
+  lemma) and
+  [Lib/Shimura/ThetaNormality/RiemannRelation.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/ThetaNormality/RiemannRelation.lean)
+  (the instance giving $`T` its $`\mathcal{O}_E`-module structure); Apache 2.0, Copyright 2026
+  Anthropic, PBC. The definitions follow those declarations, with the rank given by a finite index
+  type, the CM type as a set of embeddings with a base embedding, and goodness over a subring read
+  through its $`\mathcal{O}_E`-algebra structure. The construction of
+  {forward}`TauCeti.exists_forall_dvd_exists_pelData` follows the part of the source's existence
+  theorem for safe good PEL data in
+  [PELDataExistence.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/IntegralModel/PELDataExistence.lean)
+  that builds the data from $`\xi`, with its steps the source's Lagrangian lemma for the pairing of
+  $`\xi`, the source's lemma that the pairing of $`\xi` is trivial on vanishing torsion classes, the
+  source's dual of the integral vectors and
+  [map\_dualOfIntegral\_le\_torsionBySet][PELDataExistence-306]; the order of $`T` is controlled here
+  by the norm of $`\kappa` rather than by its residue modulo an integer $`s`.
+
+[PELThetaTori]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
+[PELDataExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean
+[PELDataExistence-306]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean#L306
 -/
 
 public section
@@ -131,8 +164,9 @@ open Filter IsDedekindDomain IsDedekindDomain.FiniteAdeleRing Matrix NumberField
   NumberField.IsCMField TauCeti.GlobalNumberFields
 open scoped NumberField.AdeleRing
 
-/-- The count `⌊√#{y : r ^ j • y ∈ T}⌋` attached to a subgroup `T` of an additive group: for the
-group `T` of PEL data (`TauCeti.PELData`), these are the counts `σ_j` of its degree bound. -/
+/-- The count $`\lfloor \sqrt{\#\{y : r^j \cdot y \in T\}} \rfloor` attached to a subgroup {lean}`T`
+of an additive group: for the group {lean}`T` of PEL data ({forward}`TauCeti.PELData`), these are
+the counts $`\sigma_j` of its degree bound. -/
 def AddSubgroup.thetaRank {G : Type*} [AddGroup G] (T : AddSubgroup G) (r j : ℕ) : ℕ :=
   (Nat.card {y : G // r ^ j • y ∈ T}).sqrt
 
@@ -148,9 +182,10 @@ variable (E : Type u) [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Paddings -/
 
-/-- `r` is a **padded norm** of `c ∈ 𝓞_E`: `r = conj c * c + 3 + ∑_{l=1}^{r-3} conj a_l * a_l` in
-`𝓞_E` for some `r - 3` integers `a_l` of `E` that span `𝓞_E` over `ℤ`, where `conj` is complex
-conjugation. -/
+/-- {lean}`r` is a *padded norm* of $`c \in \mathcal{O}_E`:
+$`r = \operatorname{conj}(c) c + 3 + \sum_{l=1}^{r-3} \operatorname{conj}(a_l) a_l` in
+$`\mathcal{O}_E` for some $`r - 3` integers $`a_l` of {lean}`E` that span $`\mathcal{O}_E` over
+$`\mathbb{Z}`, where $`\operatorname{conj}` is complex conjugation. -/
 def HasPadding (r : ℕ) (c : 𝓞 E) : Prop :=
   ∃ a : Fin (r - 3) → 𝓞 E, Submodule.span ℤ (Set.range a) = ⊤ ∧
     ringOfIntegersComplexConj E c * c + 3 + ∑ l, ringOfIntegersComplexConj E (a l) * a l = r
@@ -162,7 +197,7 @@ theorem hasPadding_iff {r : ℕ} {c : 𝓞 E} :
       ringOfIntegersComplexConj E c * c + 3 + ∑ l, ringOfIntegersComplexConj E (a l) * a l = r :=
   Iff.rfl
 
-/-- A padding may be indexed by any finite type with `r - 3` elements. -/
+/-- A padding may be indexed by any finite type with $`r - 3` elements. -/
 theorem hasPadding_of_fintype {ι : Type*} [Fintype ι] {r : ℕ} {c : 𝓞 E} (a : ι → 𝓞 E)
     (hr : Fintype.card ι + 3 = r) (hspan : Submodule.span ℤ (Set.range a) = ⊤)
     (hsum : ringOfIntegersComplexConj E c * c + 3 + ∑ l, ringOfIntegersComplexConj E (a l) * a l =
@@ -176,7 +211,8 @@ theorem hasPadding_of_fintype {ι : Type*} [Fintype ι] {r : ℕ} {c : 𝓞 E} (
   exact e.symm.sum_comp fun l ↦ ringOfIntegersComplexConj E (a l) * a l
 
 variable (E) in
-/-- **Existence of paddings.** Every large enough natural number is a padded norm of `c ∈ 𝓞_E`. -/
+/-- *Existence of paddings.* Every large enough natural number is a padded norm of
+$`c \in \mathcal{O}_E`. -/
 theorem eventually_hasPadding (c : 𝓞 E) : ∀ᶠ r in atTop, HasPadding E r c := by
   classical
   let κ := Module.Free.ChooseBasisIndex ℤ (𝓞 E)
@@ -226,89 +262,95 @@ theorem eventually_hasPadding (c : 𝓞 E) : ∀ᶠ r in atTop, HasPadding E r c
 /-! ### PEL data -/
 
 variable (E) in
-/-- **PEL data** of rank `#n` over the CM field `E`, for the CM type `Φ` with base embedding `φ₀`.
-They consist of an integer `β` with `conj β = 1 - β`, a level `𝔑 ≠ 0`, an element `ξ ∈ E` with
-purely imaginary images of positive imaginary part under `Φ`, natural numbers `r ≥ 3`
-(`paddedNorm`) and `i` (`exponentBound`), and subgroups `T` (`dualTorsion`) and `Λ`
-(`lagrangian`) of `T_n = (𝔸_f/Ô)ⁿ`. Here `T` is the set of classes `[y]` with `ψ_f(ξ zᴴ y) = 1` for
-every integral `z`, of odd order, and `Λ` is its own annihilator for this pairing and contains the
-classes killed by `r`. Moreover `i` is a degree bound for monomial ideals in variables indexed by
-`T` with the degrees `r ^ j` and the counts `T.thetaRank r j`, `𝔑` kills every `y` with
-`r ^ j y ∈ T` for some `j ≤ i`, `r` is a padded norm of `1` and of `β`, and
-`φ(β) = φ₀(conj β) ≠ φ₀(β)` for every `φ ∈ Φ` other than `φ₀`. -/
+/-- *PEL data* of rank $`\#n` over the CM field {lean}`E`, for the CM type {lean}`Φ` with base
+embedding {lean}`φ₀`. They consist of an integer $`\beta` with
+$`\operatorname{conj}(\beta) = 1 - \beta`, a level $`\mathfrak{N} \ne 0`, an element $`\xi \in E`
+with purely imaginary images of positive imaginary part under {lean}`Φ`, natural numbers $`r \ge 3`
+({forward (full := TauCeti.PELData.paddedNorm)}`paddedNorm`) and $`i`
+({forward (full := TauCeti.PELData.exponentBound)}`exponentBound`), and subgroups $`T`
+({forward (full := TauCeti.PELData.dualTorsion)}`dualTorsion`) and $`\Lambda`
+({forward (full := TauCeti.PELData.lagrangian)}`lagrangian`) of $`T_n = (\mathbb{A}_f/\hat{O})^n`.
+Here $`T` is the set of classes $`[y]` with $`\psi_f(\xi z^{\mathsf{H}} y) = 1` for every integral
+$`z`, of odd order, and $`\Lambda` is its own annihilator for this pairing and contains the classes
+killed by $`r`. Moreover $`i` is a degree bound for monomial ideals in variables indexed by $`T`
+with the degrees $`r^j` and the counts {name}`AddSubgroup.thetaRank` of T, r and j, $`\mathfrak{N}`
+kills every $`y` with $`r^j y \in T` for some $`j \le i`, $`r` is a padded norm of $`1` and of
+$`\beta`, and $`\varphi(\beta) = \varphi_0(\operatorname{conj}(\beta)) \ne \varphi_0(\beta)` for
+every $`\varphi \in \Phi` other than {lean}`φ₀`. -/
 structure PELData (Φ : CMType E) (φ₀ : Φ) (n : Type v) [Fintype n] where
-  /-- The integer `β` of `E`, with `conj β = 1 - β`. -/
+  /-- The integer $`\beta` of {lean}`E`, with $`\operatorname{conj}(\beta) = 1 - \beta`. -/
   beta : 𝓞 E
-  /-- The level `𝔑`. -/
+  /-- The level $`\mathfrak{N}`. -/
   level : 𝓞 E
-  /-- The element `ξ` of `E` that defines the pairing `ψ_f(ξ zᴴ y)`. -/
+  /-- The element $`\xi` of {lean}`E` that defines the pairing $`\psi_f(\xi z^{\mathsf{H}} y)`. -/
   xi : E
-  /-- The natural number `r` to which the norms are padded. -/
+  /-- The natural number $`r` to which the norms are padded. -/
   paddedNorm : ℕ
-  /-- The bound `i` on the exponents `j` of the degrees `r ^ j` that are read. -/
+  /-- The bound $`i` on the exponents $`j` of the degrees $`r^j` that are read. -/
   exponentBound : ℕ
-  /-- The group `T` of classes that pair trivially with every integral vector. -/
+  /-- The group $`T` of classes that pair trivially with every integral vector. -/
   dualTorsion : AddSubgroup (n → AdeleQuotient (𝓞 E) E)
-  /-- The subgroup `Λ` of `T` that is its own annihilator. -/
+  /-- The subgroup $`\Lambda` of $`T` that is its own annihilator. -/
   lagrangian : AddSubgroup (n → AdeleQuotient (𝓞 E) E)
-  /-- The conjugate of `β` is `1 - β`. -/
+  /-- The conjugate of $`\beta` is $`1 - \beta`. -/
   conj_beta : ringOfIntegersComplexConj E beta = 1 - beta
   /-- The level is not zero. -/
   level_ne_zero : level ≠ 0
-  /-- `ξ` is purely imaginary under every embedding of `Φ`. -/
+  /-- $`\xi` is purely imaginary under every embedding of {lean}`Φ`. -/
   re_xi : ∀ φ : Φ, ((φ : E →+* ℂ) xi).re = 0
-  /-- `ξ` has positive imaginary part under every embedding of `Φ`. -/
+  /-- $`\xi` has positive imaginary part under every embedding of {lean}`Φ`. -/
   im_xi_pos : ∀ φ : Φ, 0 < ((φ : E →+* ℂ) xi).im
   /-- The rank is not zero. -/
   nonempty : Nonempty n
-  /-- `r ≥ 3`. -/
+  /-- $`r \ge 3`. -/
   three_le_paddedNorm : 3 ≤ paddedNorm
-  /-- The class of `y` lies in `T` exactly when `ψ_f(ξ zᴴ y) = 1` for every integral `z`. -/
+  /-- The class of {lean}`y` lies in $`T` exactly when $`\psi_f(\xi z^{\mathsf{H}} y) = 1` for every
+  integral $`z`. -/
   mem_dualTorsion_iff (y : n → 𝔸ᶠ[E]) :
     Submodule.Quotient.mk ∘ y ∈ dualTorsion ↔ ∀ z : n → 𝔸ᶠ[E],
       (∀ k, z k ∈ integralAdeles (𝓞 E) E) →
         finiteAdeleAddChar E (algebraMap E 𝔸ᶠ[E] xi * (star z ⬝ᵥ y)) = 1
-  /-- `T` has odd order, in particular it is finite. -/
+  /-- $`T` has odd order, in particular it is finite. -/
   odd_natCard_dualTorsion : Odd (Nat.card dualTorsion)
-  /-- `Λ` is its own annihilator: the class of `y` lies in `Λ` exactly when `ψ_f(ξ zᴴ y) = 1` for
-  every `z` whose class lies in `Λ`. -/
+  /-- $`\Lambda` is its own annihilator: the class of {lean}`y` lies in $`\Lambda` exactly when
+  $`\psi_f(\xi z^{\mathsf{H}} y) = 1` for every $`z` whose class lies in $`\Lambda`. -/
   mem_lagrangian_iff (y : n → 𝔸ᶠ[E]) :
     Submodule.Quotient.mk ∘ y ∈ lagrangian ↔ ∀ z : n → 𝔸ᶠ[E],
       Submodule.Quotient.mk ∘ z ∈ lagrangian →
         finiteAdeleAddChar E (algebraMap E 𝔸ᶠ[E] xi * (star z ⬝ᵥ y)) = 1
-  /-- `Λ` contains every class killed by `r`. -/
+  /-- $`\Lambda` contains every class killed by $`r`. -/
   mem_lagrangian_of_nsmul_eq_zero (s : n → AdeleQuotient (𝓞 E) E) :
     paddedNorm • s = 0 → s ∈ lagrangian
-  /-- The degree bound: `i` is a degree bound for monomial ideals in variables indexed by `T`, with
-  the degrees `r ^ j` and the counts `T.thetaRank r j`. -/
+  /-- The degree bound: $`i` is a degree bound for monomial ideals in variables indexed by $`T`,
+  with the degrees $`r^j` and the counts {name}`AddSubgroup.thetaRank` of T, r and j. -/
   isDegreeBound :
     IsDegreeBound dualTorsion paddedNorm (dualTorsion.thetaRank paddedNorm) exponentBound
-  /-- The level kills every `y` with `r ^ j y ∈ T` for some `j ≤ i`. -/
+  /-- The level kills every {lean}`y` with $`r^j y \in T` for some $`j \le i`. -/
   level_smul_eq_zero (j : ℕ) (y : n → AdeleQuotient (𝓞 E) E) :
     j ≤ exponentBound → paddedNorm ^ j • y ∈ dualTorsion → level • y = 0
-  /-- `r` is a padded norm of `1`. -/
+  /-- $`r` is a padded norm of $`1`. -/
   hasPadding_one : HasPadding E paddedNorm 1
-  /-- `r` is a padded norm of `β`. -/
+  /-- $`r` is a padded norm of $`\beta`. -/
   hasPadding_beta : HasPadding E paddedNorm beta
-  /-- Away from the base embedding, the embeddings of `Φ` take `β` to the image of `conj β` under
-  the base embedding. -/
+  /-- Away from the base embedding, the embeddings of {lean}`Φ` take $`\beta` to the image of
+  $`\operatorname{conj}(\beta)` under the base embedding. -/
   map_beta (φ : Φ) : φ ≠ φ₀ → (φ : E →+* ℂ) beta = (φ₀ : E →+* ℂ) (ringOfIntegersComplexConj E beta)
-  /-- The base embedding separates `β` and `conj β`. -/
+  /-- The base embedding separates $`\beta` and $`\operatorname{conj}(\beta)`. -/
   map_conj_beta_ne : (φ₀ : E →+* ℂ) (ringOfIntegersComplexConj E beta) ≠ (φ₀ : E →+* ℂ) beta
 
 namespace PELData
 
 variable {Φ : CMType E} {φ₀ : Φ} {n : Type v} [Fintype n] (D : PELData E Φ φ₀ n)
 
-/-- `1 < r`, as `r ≥ 3`. -/
+/-- $`1 < r`, as $`r \ge 3`. -/
 theorem one_lt_paddedNorm : 1 < D.paddedNorm :=
   Nat.lt_of_lt_of_le (by decide) D.three_le_paddedNorm
 
-/-- `r ≠ 0`, as `r ≥ 3`. -/
+/-- $`r \ne 0`, as $`r \ge 3`. -/
 theorem paddedNorm_ne_zero : D.paddedNorm ≠ 0 :=
   Nat.ne_zero_of_lt D.one_lt_paddedNorm
 
-/-- `Λ ⊆ T`. -/
+/-- $`\Lambda \subseteq T`. -/
 theorem lagrangian_le_dualTorsion : D.lagrangian ≤ D.dualTorsion := by
   -- a class pairing trivially with `Λ` pairs trivially with the integral vectors, of class `0 ∈ Λ`
   intro s hs
@@ -318,7 +360,7 @@ theorem lagrangian_le_dualTorsion : D.lagrangian ≤ D.dualTorsion := by
     funext fun k ↦ (Submodule.Quotient.mk_eq_zero _).2 (hz k)
   exact hz0 ▸ D.lagrangian.zero_mem
 
-/-- **`T` is stable under `𝓞_E`.** -/
+/-- *$`T` is stable under $`\mathcal{O}_E`.* -/
 theorem smul_mem_dualTorsion (c : 𝓞 E) {s : n → AdeleQuotient (𝓞 E) E} (hs : s ∈ D.dualTorsion) :
     c • s ∈ D.dualTorsion := by
   -- `ψ_f(ξ zᴴ (c y)) = ψ_f(ξ (conj c z)ᴴ y)`, and `conj c z` is integral with `z`
@@ -344,14 +386,14 @@ theorem coe_smul_dualTorsion (c : 𝓞 E) (s : D.dualTorsion) :
     ((c • s : D.dualTorsion) : n → AdeleQuotient (𝓞 E) E) = c • (s : n → AdeleQuotient (𝓞 E) E) :=
   (rfl)
 
-/-- `T` is an `𝓞_E`-module. -/
+/-- $`T` is an $`\mathcal{O}_E`-module. -/
 instance instModuleDualTorsion : Module (𝓞 E) D.dualTorsion :=
   D.dualTorsion.subtype_injective.module (𝓞 E) D.dualTorsion.subtype D.coe_smul_dualTorsion
 
 instance : Finite D.dualTorsion :=
   Nat.finite_of_card_ne_zero D.odd_natCard_dualTorsion.pos.ne'
 
-/-- The classes of `T_n` killed by the level `𝔑`. -/
+/-- The classes of $`T_n` killed by the level $`\mathfrak{N}`. -/
 def levelTorsion : Submodule (𝓞 E) (n → AdeleQuotient (𝓞 E) E) :=
   Submodule.torsionBy (𝓞 E) _ D.level
 
@@ -360,12 +402,12 @@ theorem mem_levelTorsion_iff {s : n → AdeleQuotient (𝓞 E) E} :
     s ∈ D.levelTorsion ↔ D.level • s = 0 :=
   Submodule.mem_torsionBy_iff _ _
 
-/-- The level `𝔑` kills `T`. -/
+/-- The level $`\mathfrak{N}` kills $`T`. -/
 theorem dualTorsion_le_levelTorsion : D.dualTorsion ≤ D.levelTorsion.toAddSubgroup :=
   fun s hs ↦ (Submodule.mem_toAddSubgroup _).2 <|
     D.mem_levelTorsion_iff.2 (D.level_smul_eq_zero 0 s (Nat.zero_le _) (by simpa using hs))
 
-/-- The `r`-torsion `T[r]` of `T`. -/
+/-- The $`r`-torsion $`T[r]` of $`T`. -/
 def rTorsion : AddSubgroup (n → AdeleQuotient (𝓞 E) E) :=
   D.dualTorsion ⊓ (Submodule.torsionBy (𝓞 E) _ (D.paddedNorm : 𝓞 E)).toAddSubgroup
 
@@ -375,18 +417,20 @@ theorem mem_rTorsion_iff {s : n → AdeleQuotient (𝓞 E) E} :
   rw [rTorsion, AddSubgroup.mem_inf, Submodule.mem_toAddSubgroup, Submodule.mem_torsionBy_iff,
     Nat.cast_smul_eq_nsmul]
 
-/-- `T[r] ⊆ Λ`. -/
+/-- $`T[r] \subseteq \Lambda`. -/
 theorem rTorsion_le_lagrangian : D.rTorsion ≤ D.lagrangian :=
   fun _ hs ↦ D.mem_lagrangian_of_nsmul_eq_zero _ (D.mem_rTorsion_iff.1 hs).2
 
-/-- `T[r]` is the kernel of multiplication by `r`, as `Λ ⊆ T` contains every class killed by `r`. -/
+/-- $`T[r]` is the kernel of multiplication by $`r`, as $`\Lambda \subseteq T` contains every class
+killed by $`r`. -/
 theorem rTorsion_eq_ker_nsmulAddMonoidHom :
     D.rTorsion = (nsmulAddMonoidHom (α := n → AdeleQuotient (𝓞 E) E) D.paddedNorm).ker :=
   le_antisymm (fun _ hs ↦ (D.mem_rTorsion_iff.1 hs).2) fun _ hs ↦ D.mem_rTorsion_iff.2
     ⟨D.lagrangian_le_dualTorsion (D.mem_lagrangian_of_nsmul_eq_zero _ hs), hs⟩
 
-/-- The integer `β₁ = #T β - ⌊#T / 2⌋` of `E`. As `#T` is odd, `conj β₁ = 1 - β₁`
-(`TauCeti.PELData.conj_rescaledBeta`), like `β`. -/
+/-- The integer $`\beta_1 = \#T \beta - \lfloor \#T / 2 \rfloor` of {lean}`E`. As $`\#T` is odd,
+$`\operatorname{conj}(\beta_1) = 1 - \beta_1` ({forward}`TauCeti.PELData.conj_rescaledBeta`), like
+$`\beta`. -/
 def rescaledBeta : 𝓞 E :=
   Nat.card D.dualTorsion • D.beta - (Nat.card D.dualTorsion / 2 : ℕ)
 
@@ -394,7 +438,8 @@ theorem rescaledBeta_def :
     D.rescaledBeta = Nat.card D.dualTorsion • D.beta - (Nat.card D.dualTorsion / 2 : ℕ) :=
   (rfl)
 
-/-- `conj β₁ = 1 - β₁`: with `#T = 2 τ + 1`, `β₁ = (2 τ + 1) β - τ`, and `conj β = 1 - β`. -/
+/-- $`\operatorname{conj}(\beta_1) = 1 - \beta_1`: with $`\#T = 2 \tau + 1`,
+$`\beta_1 = (2 \tau + 1) \beta - \tau`, and $`\operatorname{conj}(\beta) = 1 - \beta`. -/
 theorem conj_rescaledBeta : ringOfIntegersComplexConj E D.rescaledBeta = 1 - D.rescaledBeta := by
   obtain ⟨τ, hτ⟩ := D.odd_natCard_dualTorsion
   have h_half : Nat.card D.dualTorsion / 2 = τ := by omega
@@ -403,30 +448,31 @@ theorem conj_rescaledBeta : ringOfIntegersComplexConj E D.rescaledBeta = 1 - D.r
   push_cast
   ring
 
-/-- The element `ξ` of PEL data is purely imaginary: `conj ξ = -ξ`, as `φ₀(ξ)` has real part
-`0`. -/
+/-- The element $`\xi` of PEL data is purely imaginary: $`\operatorname{conj}(\xi) = -\xi`, as
+$`\varphi_0(\xi)` has real part $`0`. -/
 theorem star_xi : star D.xi = -D.xi := by
   refine (φ₀ : E →+* ℂ).injective ?_
   rw [star_eq_complexConj, complexEmbedding_complexConj, map_neg]
   exact Complex.ext (by simp [D.re_xi φ₀]) (by simp)
 
-/-- The image of `ξ` in the finite adeles is skew-adjoint, so the pairing `ψ_f(ξ zᴴ y)` of PEL
-data is alternating. -/
+/-- The image of $`\xi` in the finite adeles is skew-adjoint, so the pairing
+$`\psi_f(\xi z^{\mathsf{H}} y)` of PEL data is alternating. -/
 theorem algebraMap_xi_mem_skewAdjoint : algebraMap E 𝔸ᶠ[E] D.xi ∈ skewAdjoint 𝔸ᶠ[E] := by
   rw [skewAdjoint.mem_iff, ← algebraMap_star_comm, D.star_xi, map_neg]
 
 /-! ### Good ideals -/
 
-/-- PEL data `D` are **good** at an ideal `w` of `𝓞_E` if neither `r` nor `#T` lies in `w`, and
-there are a prime number `p ∈ w` and `b ∈ ℤ` with `β - b ∈ w`, `β - b` and `conj β - b` coprime,
-`(𝔑) + w (p, conj β - b) = 𝓞_E`, and some nonzero prime `v ≠ w` of `𝓞_E` containing `p` and
-`β - b`. -/
+/-- PEL data {lean}`D` are *good* at an ideal {lean}`w` of $`\mathcal{O}_E` if neither $`r` nor
+$`\#T` lies in {lean}`w`, and there are a prime number $`p \in w` and $`b \in \mathbb{Z}` with
+$`\beta - b \in w`, $`\beta - b` and $`\operatorname{conj}(\beta) - b` coprime,
+$`(\mathfrak{N}) + w(p, \operatorname{conj}(\beta) - b) = \mathcal{O}_E`, and some nonzero prime
+$`v \ne w` of $`\mathcal{O}_E` containing $`p` and $`\beta - b`. -/
 structure IsGoodAt (w : Ideal (𝓞 E)) : Prop where
-  /-- `r ∉ w`. -/
+  /-- $`r \notin w`. -/
   paddedNorm_notMem : (D.paddedNorm : 𝓞 E) ∉ w
-  /-- `#T ∉ w`. -/
+  /-- $`\#T \notin w`. -/
   natCard_dualTorsion_notMem : (Nat.card D.dualTorsion : 𝓞 E) ∉ w
-  /-- The prime number `p` and the integer `b`. -/
+  /-- The prime number $`p` and the integer $`b`. -/
   exists_prime : ∃ (p : ℕ) (b : ℤ), p.Prime ∧ (p : 𝓞 E) ∈ w ∧ D.beta - b ∈ w ∧
     IsCoprime (D.beta - b) (ringOfIntegersComplexConj E D.beta - b) ∧
     Ideal.span {D.level} ⊔ w * Ideal.span {(p : 𝓞 E), ringOfIntegersComplexConj E D.beta - b} =
@@ -435,11 +481,11 @@ structure IsGoodAt (w : Ideal (𝓞 E)) : Prop where
 
 variable {D}
 
-/-- An ideal at which `D` is good is proper. -/
+/-- An ideal at which {lean}`D` is good is proper. -/
 theorem IsGoodAt.ne_top {w : Ideal (𝓞 E)} (h : D.IsGoodAt w) : w ≠ ⊤ :=
   fun hw ↦ h.paddedNorm_notMem (hw ▸ Submodule.mem_top)
 
-/-- The level does not lie in an ideal at which `D` is good. -/
+/-- The level does not lie in an ideal at which {lean}`D` is good. -/
 theorem IsGoodAt.level_notMem {w : Ideal (𝓞 E)} (h : D.IsGoodAt w) : D.level ∉ w := by
   -- otherwise `(𝔑) + w (p, conj β - b) ⊆ w`, which is a proper ideal
   intro hl
@@ -448,8 +494,9 @@ theorem IsGoodAt.level_notMem {w : Ideal (𝓞 E)} (h : D.IsGoodAt w) : D.level 
   exact (Ideal.span_singleton_le_iff_mem w).2 hl
 
 variable (D) in
-/-- PEL data `D` are **good over** a subring `R` of `E` containing `𝓞_E` (an `𝓞_E`-subalgebra) if
-they are good at the contraction to `𝓞_E` of every maximal ideal of `R`. -/
+/-- PEL data {lean}`D` are *good over* a subring {lean}`R` of {lean}`E` containing $`\mathcal{O}_E`
+(an $`\mathcal{O}_E`-subalgebra) if they are good at the contraction to $`\mathcal{O}_E` of every
+maximal ideal of {lean}`R`. -/
 def IsGoodOver (R : Subalgebra (𝓞 E) E) : Prop :=
   ∀ m : Ideal R, m.IsMaximal → D.IsGoodAt (m.comap (algebraMap (𝓞 E) R))
 
@@ -457,25 +504,25 @@ theorem isGoodOver_iff {R : Subalgebra (𝓞 E) E} :
     D.IsGoodOver R ↔ ∀ m : Ideal R, m.IsMaximal → D.IsGoodAt (m.comap (algebraMap (𝓞 E) R)) :=
   Iff.rfl
 
-/-- If `D` is good over `R`, every element of `𝓞_E` that lies in no ideal at which `D` is good
-is a unit of `R`. -/
+/-- If {lean}`D` is good over {lean}`R`, every element of $`\mathcal{O}_E` that lies in no ideal at
+which {lean}`D` is good is a unit of {lean}`R`. -/
 theorem IsGoodOver.isUnit_of_forall_notMem {R : Subalgebra (𝓞 E) E} (h : D.IsGoodOver R)
     {x : 𝓞 E} (hx : ∀ w : Ideal (𝓞 E), D.IsGoodAt w → x ∉ w) : IsUnit (algebraMap (𝓞 E) R x) := by
   by_contra hu
   obtain ⟨m, hm, hxm⟩ := exists_max_ideal_of_mem_nonunits hu
   exact hx _ (h m hm) hxm
 
-/-- If `D` is good over `R`, the level `𝔑` is a unit of `R`. -/
+/-- If {lean}`D` is good over {lean}`R`, the level $`\mathfrak{N}` is a unit of {lean}`R`. -/
 theorem IsGoodOver.isUnit_level {R : Subalgebra (𝓞 E) E} (h : D.IsGoodOver R) :
     IsUnit (algebraMap (𝓞 E) R D.level) :=
   h.isUnit_of_forall_notMem fun _ hw ↦ hw.level_notMem
 
-/-- If `D` is good over `R`, then `r` is a unit of `R`. -/
+/-- If {lean}`D` is good over {lean}`R`, then $`r` is a unit of {lean}`R`. -/
 theorem IsGoodOver.isUnit_paddedNorm {R : Subalgebra (𝓞 E) E} (h : D.IsGoodOver R) :
     IsUnit (D.paddedNorm : R) := by
   simpa using h.isUnit_of_forall_notMem fun _ hw ↦ hw.paddedNorm_notMem
 
-/-- If `D` is good over `R`, then `#T` is a unit of `R`. -/
+/-- If {lean}`D` is good over {lean}`R`, then $`\#T` is a unit of {lean}`R`. -/
 theorem IsGoodOver.isUnit_natCard_dualTorsion {R : Subalgebra (𝓞 E) E} (h : D.IsGoodOver R) :
     IsUnit (Nat.card D.dualTorsion : R) := by
   simpa using h.isUnit_of_forall_notMem fun _ hw ↦ hw.natCard_dualTorsion_notMem
@@ -488,7 +535,8 @@ section Existence
 
 variable {n : Type v} [Fintype n]
 
-/-- The pairing `(z, y) ↦ ψ_f(a zᴴ y)` on `𝔸_fⁿ`, with values in the circle written additively. -/
+/-- The pairing $`(z, y) \mapsto \psi_f(a z^{\mathsf{H}} y)` on $`\mathbb{A}_f^n`, with values in
+the circle written additively. -/
 private def xiPairing (a : 𝔸ᶠ[E]) : (n → 𝔸ᶠ[E]) →+ (n → 𝔸ᶠ[E]) →+ Additive Circle :=
   AddMonoidHom.mk'
     (fun z ↦ AddMonoidHom.mk' (fun y ↦ .ofMul (finiteAdeleAddChar E (a * (star z ⬝ᵥ y))))
@@ -508,10 +556,11 @@ private theorem algebraMap_natCast_sq_mul (r : ℕ) (ξ : E) (u : 𝔸ᶠ[E]) :
   push_cast
   ring
 
-/-- **The Lagrangian of PEL data.** Let `conj ξ = -ξ` with `ξ` in the inverse different. For the
-pairing `ψ_f(r² ξ zᴴ y)` some subgroup `Λ ⊆ T_n` is its own annihilator and contains every class
-killed by `r`: the classes killed by `r` are isotropic, as `r y` and `r z` are integral, and the
-pairing is alternating. -/
+/-- *The Lagrangian of PEL data.* Let $`\operatorname{conj}(\xi) = -\xi` with {lean}`ξ` in the
+inverse different. For the pairing $`\psi_f(r^2 \xi z^{\mathsf{H}} y)` some subgroup
+$`\Lambda \subseteq T_n` is its own annihilator and contains every class killed by {lean}`r`: the
+classes killed by {lean}`r` are isotropic, as $`r y` and $`r z` are integral, and the pairing is
+alternating. -/
 private theorem exists_lagrangian {ξ : E} (hξ : complexConj E ξ = -ξ)
     (hξ_int : ∀ u ∈ integralAdeles (𝓞 E) E, finiteAdeleAddChar E (algebraMap E 𝔸ᶠ[E] ξ * u) = 1)
     (r : ℕ) :
@@ -549,10 +598,11 @@ private theorem exists_lagrangian {ξ : E} (hξ : complexConj E ξ = -ξ)
       exact map_nsmul (Submodule.mkQ _) r (y k)
     exact (hΛ y).mpr (hSH (mk_comp_eq_zero_iff.mp hy))
 
-/-- **The dual torsion group of PEL data.** Let `ξ ∈ E` lie in the inverse different `𝔇⁻¹`, and
-let `κ = m ξ` with `m` in the different `𝔇`. Then the classes `[y] ∈ T_n` with
-`ψ_f(r² ξ zᴴ y) = 1` for all integral `z` form a subgroup, killed by `r² κ`: pairing `y` with the
-integral vectors supported at one index shows that `r² ξ y` lies in `(𝔇⁻¹ Ô)ⁿ`. -/
+/-- *The dual torsion group of PEL data.* Let $`\xi \in E` lie in the inverse different
+$`\mathfrak{D}^{-1}`, and let $`\kappa = m \xi` with {lean}`m` in the different $`\mathfrak{D}`.
+Then the classes $`[y] \in T_n` with $`\psi_f(r^2 \xi z^{\mathsf{H}} y) = 1` for all integral $`z`
+form a subgroup, killed by $`r^2 \kappa`: pairing $`y` with the integral vectors supported at one
+index shows that $`r^2 \xi y` lies in $`(\mathfrak{D}^{-1} \hat{O})^n`. -/
 private theorem exists_dualTorsion {ξ : E}
     (hξ_int : ∀ u ∈ integralAdeles (𝓞 E) E, finiteAdeleAddChar E (algebraMap E 𝔸ᶠ[E] ξ * u) = 1)
     {m κ : 𝓞 E} (hm : m ∈ differentIdeal ℤ (𝓞 E))
@@ -597,17 +647,21 @@ private theorem exists_dualTorsion {ξ : E}
   have h := algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal hk hm
   rwa [← mul_assoc, ← hκ', ← Algebra.smul_def] at h
 
-/-- **PEL data from a skew element.** Let `β ∈ 𝓞_E` with `conj β = 1 - β`, `φ(β) = φ₀(conj β)` for
-`φ ∈ Φ` other than `φ₀` and `φ₀(conj β) ≠ φ₀(β)`. Let `ξ ∈ E` lie in the inverse different, with
-`conj ξ = -ξ` and `Im φ(ξ) > 0` for every `φ ∈ Φ`, and let `κ = m ξ` with `m` in the different,
-of odd norm `N(κ)`. Let `r ≥ 3` be odd and a padded norm of `1` and of `β`. Then there is
-`N > 0` whose prime factors divide `r N(κ)` such that every level `𝔑 ≠ 0` divisible by `N`
-carries PEL data of rank `#n` with this `β`, the element `r² ξ` and the padded norm `r`.
+/-- *PEL data from a skew element.* Let $`\beta \in \mathcal{O}_E` with
+$`\operatorname{conj}(\beta) = 1 - \beta`, $`\varphi(\beta) = \varphi_0(\operatorname{conj}(\beta))`
+for $`\varphi \in \Phi` other than {lean}`φ₀` and
+$`\varphi_0(\operatorname{conj}(\beta)) \ne \varphi_0(\beta)`. Let $`\xi \in E` lie in the inverse
+different, with $`\operatorname{conj}(\xi) = -\xi` and $`\operatorname{Im} \varphi(\xi) > 0` for
+every $`\varphi \in \Phi`, and let $`\kappa = m \xi` with {lean}`m` in the different, of odd norm
+$`N(\kappa)`. Let $`r \ge 3` be odd and a padded norm of $`1` and of {lean}`β`. Then there is
+$`N > 0` whose prime factors divide $`r N(\kappa)` such that every level $`\mathfrak{N} \ne 0`
+divisible by $`N` carries PEL data of rank $`\#n` with this {lean}`β`, the element $`r^2 \xi` and
+the padded norm {lean}`r`.
 
-The group `T` of the data is the dual of the integral vectors for `ψ_f(r² ξ zᴴ y)`, and it is
-killed by `r² κ`, so `#T` divides the odd number `N(r² κ) ^ #n`. The Lagrangian `Λ` is a subgroup
-through the classes killed by `r` that is its own annihilator, `i` is a degree bound for `T`, and
-`N = r ^ i #T`. -/
+The group $`T` of the data is the dual of the integral vectors for
+$`\psi_f(r^2 \xi z^{\mathsf{H}} y)`, and it is killed by $`r^2 \kappa`, so $`\#T` divides the odd
+number $`N(r^2 \kappa)^{\#n}`. The Lagrangian $`\Lambda` is a subgroup through the classes killed by
+{lean}`r` that is its own annihilator, $`i` is a degree bound for $`T`, and $`N = r^i \#T`. -/
 theorem exists_forall_dvd_exists_pelData {Φ : CMType E} {φ₀ : Φ} (n : Type v) [Fintype n]
     [Nonempty n] {β : 𝓞 E} (hβ : ringOfIntegersComplexConj E β = 1 - β)
     (hβΦ : ∀ φ : Φ, φ ≠ φ₀ →

@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.HermitianLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric hermitian lines of Arakelov divisors
 
-The hermitian lines `O(D)` and `O(D')` of two Arakelov divisors are isometric exactly when `D` and
-`D'` have the same class in the compactified Picard group
-(`TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`). So `D ↦ O(D)` induces an
-injection of `Div^(𝓞 K) / {principal}` into the isometry classes of hermitian lines, compatible
-with the degree (`TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`).
+The hermitian lines $`O(D)` and $`O(D')` of two Arakelov divisors are isometric exactly when $`D`
+and $`D'` have the same class in the compactified Picard group
+({forward}`TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`). So $`D \mapsto O(D)`
+induces an injection of $`\widehat{\operatorname{Div}}(\mathcal{O}_K) / \{\text{principal}\}` into
+the isometry classes of hermitian lines, compatible with the degree
+({name}`TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`).
 
-One direction is the isometry `O(D + (f)) ≃ O(D)` of
-`TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`. For the other, an `𝓞 K`-linear map between
-two submodules of `K` is multiplication by an element of `K`
-(`LinearMap.exists_coe_apply_eq_mul`). An isometry `O(D) ≃ O(D')` is thus `x ↦ f x` for
-some `f ∈ Kˣ`; comparing the modules gives the finite parts and comparing the norms gives the
-archimedean coefficients of `D = D' + (f)`
-(`TauCeti.ArakelovDivisor.exists_coe_apply_eq_mul_and_add_principal_eq_of_isometryEquiv`).
+One direction is the isometry $`O(D + (f)) \simeq O(D)` of
+{name}`TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`. For the other, an $`\mathcal{O} K`-linear
+map between two submodules of $`K` is multiplication by an element of $`K`
+({name}`LinearMap.exists_coe_apply_eq_mul`). An isometry $`O(D) \simeq O(D')` is thus
+$`x \mapsto f x` for some $`f \in K^x`; comparing the modules gives the finite parts and comparing
+the norms gives the archimedean coefficients of $`D = D' + (f)`
+({forward}`TauCeti.ArakelovDivisor.exists_coe_apply_eq_mul_and_add_principal_eq_of_isometryEquiv`).
 
 ## Main results
 
-* `TauCeti.ArakelovDivisor.exists_coe_apply_eq_mul_and_add_principal_eq_of_isometryEquiv`: an
-  isometry `O(D) ≃ O(D')` is multiplication by some `f`, and then `D' + (f) = D`.
-* `TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`: `O(D)` and `O(D')` are
-  isometric iff `D` and `D'` have the same class.
+* {forward}`TauCeti.ArakelovDivisor.exists_coe_apply_eq_mul_and_add_principal_eq_of_isometryEquiv`:
+  an isometry $`O(D) \simeq O(D')` is multiplication by some $`f`, and then $`D' + (f) = D`.
+* {forward}`TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`: $`O(D)` and $`O(D')`
+  are isometric iff $`D` and $`D'` have the same class.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.1–1.2,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.1–1.2,
   Proposition 1.1 and Corollaire.
 -/
 
@@ -48,9 +52,9 @@ namespace ArakelovDivisor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **An isometry of hermitian lines of Arakelov divisors is a multiplication.** If
-`O(D) ≃ O(D')` is an isometry, there is `f ∈ Kˣ` such that the isometry is `x ↦ f x` and
-`D' + (f) = D`. -/
+/-- *An isometry of hermitian lines of Arakelov divisors is a multiplication.* If
+$`O(D) \simeq O(D')` is an isometry, there is $`f \in K^x` such that the isometry is
+$`x \mapsto f x` and $`D' + (f) = D`. -/
 theorem exists_coe_apply_eq_mul_and_add_principal_eq_of_isometryEquiv
     {D D' : ArakelovDivisor K}
     (e : HermitianMetric.IsometryEquiv D.hermitianMetric D'.hermitianMetric) :
@@ -98,9 +102,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 open ArakelovDivisor
 
-/-- **Arakelov divisors with the same class have isometric hermitian lines, and conversely.**
-The hermitian lines `O(D)` and `O(D')` are isometric exactly when `D - D'` is principal, so
-`D ↦ O(D)` is injective on the compactified Picard group. -/
+/-- *Arakelov divisors with the same class have isometric hermitian lines, and conversely.*
+The hermitian lines $`O(D)` and $`O(D')` are isometric exactly when $`D - D'` is principal, so
+$`D \mapsto O(D)` is injective on the compactified Picard group. -/
 theorem mk_eq_mk_iff_nonempty_isometryEquiv {D D' : ArakelovDivisor K} :
     mk K D = mk K D' ↔
       Nonempty (HermitianMetric.IsometryEquiv D.hermitianMetric D'.hermitianMetric) := by

@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.Conductor
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # The real degree after adjoining two quadratic fields
 
@@ -30,10 +32,10 @@ open TauCeti.Cyclotomic
 
 namespace TauCeti.Multiquadratic
 
-/-- Suppose the absolute values of two fundamental discriminants are coprime to each other
-and to the cyclotomic level of an ambient field containing `B`. Adjoining their square roots
-to `B` gives a maximal real subfield of twice the degree of `B`, provided the first quadratic
-field is nontrivial and the second is imaginary. -/
+/-- Suppose the absolute values of two fundamental discriminants are coprime to each other and to
+the cyclotomic level of an ambient field containing {lean}`B`. Adjoining their square roots to
+{lean}`B` gives a maximal real subfield of twice the degree of {lean}`B`, provided the first
+quadratic field is nontrivial and the second is imaginary. -/
 theorem finrank_maximalRealSubfield_adjoin_two_quadratic {m : ℕ}
     {B : IntermediateField ℚ ℂ} (hB : B ≤ complexField m)
     {D₁ D₂ : ℤ} (hD₁ : D₁.IsFundamentalDiscr) (hD₂ : D₂.IsFundamentalDiscr)

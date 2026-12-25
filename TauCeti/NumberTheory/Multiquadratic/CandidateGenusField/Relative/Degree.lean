@@ -10,50 +10,61 @@ import TauCeti.Algebra.Squarefree
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Independence
 import TauCeti.NumberTheory.Multiquadratic.RelativeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The candidate genus field over its quadratic base
 
-For a squarefree integer `d`, `candidateGenusField hd` contains a chosen square root of `d`.
-This file names that root and the resulting copy of `ℚ(√d)` inside the candidate genus field.
-When `d` is not a rational square, this base has degree two over `ℚ`; in all cases the full
-candidate genus field has relative degree
+For a squarefree integer $`d`, {name}`TauCeti.Multiquadratic.candidateGenusField` applied to $`hd`
+contains a chosen square root of $`d`. This file names that root and the resulting copy of
+$`\mathbb{Q}(\sqrt{d})` inside the candidate genus field. When $`d` is not a rational square, this
+base has degree two over $`\mathbb{Q}`; in all cases the full candidate genus field has relative
+degree
 
-`[candidateGenusField hd : ℚ(√d)] = 2 ^ ((genusPrimeDiscriminants hd).card - 1)`.
+$`[\operatorname{candidateGenusField}(hd) : \mathbb{Q}(\sqrt{d})] = 2^{\operatorname{card}(\operatorname{genusPrimeDiscriminants}(hd)) - 1}`.
 
-The absolute degree `2 ^ (genusPrimeDiscriminants hd).card` is proved in
-`CandidateGenusField/Degree`. The relative formula here combines that theorem with the quadratic
-degree of the base through the tower law
-`[M : ℚ] = [ℚ(√d) : ℚ] · [M : ℚ(√d)]`.
+The absolute degree $`2^{\operatorname{card}(\operatorname{genusPrimeDiscriminants}(hd))}` is proved
+in {module}`TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Degree`. The relative formula
+here combines that theorem with the quadratic degree of the base through the tower law
+$`[M : \mathbb{Q}] = [\mathbb{Q}(\sqrt{d}) : \mathbb{Q}] \cdot [M : \mathbb{Q}(\sqrt{d})]`.
 
-This is the relative-degree part of the genus-field construction. For negative `d`,
-`isGenusField_candidateGenusField` identifies the candidate with the maximal extension satisfying
-the required ramification conditions. For positive nonsquare `d`,
-`isGenusField_candidateGenusFieldReal` identifies the genus field with the maximal totally real
-subfield `candidateGenusFieldReal hd` of the candidate instead.
+This is the relative-degree part of the genus-field construction. For negative $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`
+identifies the candidate with the maximal extension satisfying the required ramification conditions.
+For positive nonsquare $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal`
+identifies the genus field with the maximal totally real subfield
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.candidateGenusFieldReal`
+applied to $`hd` of the candidate instead.
 
-For nonsquare `d`, the Galois group of the candidate over its quadratic base `K = ℚ(√d)` is
-identified with `Cl⁺(K)/Cl⁺(K)²` by `autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`, and
-for negative `d` with `Cl(K)/Cl(K)²` by `autCandidateGenusFieldEquivElementaryTwoQuotient`, both in
-`CandidateGenusField/Relative/GenusCharacter`. For positive nonsquare `d`,
-`autCandidateGenusFieldRealEquivElementaryTwoQuotient` in `CandidateGenusField/Relative/Real`
-identifies the Galois group of the real subfield over `K` with `Cl(K)/Cl(K)²`.
+For nonsquare $`d`, the Galois group of the candidate over its quadratic base
+$`K = \mathbb{Q}(\sqrt{d})` is identified with $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`,
+and for negative $`d` with $`\operatorname{Cl}(K)/\operatorname{Cl}(K)^2` by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivElementaryTwoQuotient`,
+both in the file CandidateGenusField/Relative/GenusCharacter. For positive nonsquare $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Real")}`TauCeti.Multiquadratic.autCandidateGenusFieldRealEquivElementaryTwoQuotient`
+in the file CandidateGenusField/Relative/Real identifies the Galois group of the real subfield over
+$`K` with $`\operatorname{Cl}(K)/\operatorname{Cl}(K)^2`.
 
 The prime-discriminant description of the genus field is classical; see D. A. Cox,
-*Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+_Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.candidateGenusFieldBaseRoot`: a chosen square root of `d` in the
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldBaseRoot`: a chosen square root of $`d` in the
   candidate genus field.
-* `TauCeti.Multiquadratic.candidateGenusFieldBase`: the copy of `ℚ(√d)` generated by that root.
+* {forward}`TauCeti.Multiquadratic.candidateGenusFieldBase`: the copy of $`\mathbb{Q}(\sqrt{d})`
+  generated by that root.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.finrank_candidateGenusFieldBase`: the base has degree two when `d`
-  is not a rational square.
-* `TauCeti.Multiquadratic.finrank_candidateGenusField_over_candidateGenusFieldBase`: the
-  candidate genus field has degree `2 ^ (t - 1)` over its quadratic base.
+* {forward}`TauCeti.Multiquadratic.finrank_candidateGenusFieldBase`: the base has degree two when
+  $`d` is not a rational square.
+* {forward}`TauCeti.Multiquadratic.finrank_candidateGenusField_over_candidateGenusFieldBase`: the
+  candidate genus field has degree $`2^{t - 1}` over its quadratic base.
 -/
 
 public section
@@ -62,47 +73,51 @@ open IntermediateField
 
 namespace TauCeti.Multiquadratic
 
-/-- A chosen square root of `d` inside its candidate genus field. Existence follows from the
-prime-discriminant factorization of `fundamentalDiscriminant d`; no particular sign is selected. -/
+/-- A chosen square root of {lean}`d` inside its candidate genus field. Existence follows from the
+prime-discriminant factorization of {lean}`fundamentalDiscriminant d`; no particular sign is
+selected. -/
 noncomputable def candidateGenusFieldBaseRoot {d : ℤ} (hd : Squarefree d) :
     candidateGenusField hd :=
   ⟨(exists_mem_candidateGenusField_sq_eq hd).choose,
     (exists_mem_candidateGenusField_sq_eq hd).choose_spec.1⟩
 
-/-- The chosen base root squares to `d`. -/
+/-- The chosen base root squares to {lean}`d`. -/
 @[simp] theorem candidateGenusFieldBaseRoot_sq {d : ℤ} (hd : Squarefree d) :
     candidateGenusFieldBaseRoot hd ^ 2 =
       algebraMap ℚ (candidateGenusField hd) ((d : ℤ) : ℚ) := by
   apply Subtype.ext
   exact (exists_mem_candidateGenusField_sq_eq hd).choose_spec.2
 
-/-- The copy of `ℚ(√d)` inside `candidateGenusField hd`, generated by the chosen square root
-of `d`. It is quadratic exactly in the nonsquare case used for quadratic fields. -/
+/-- The copy of $`\mathbb{Q}(\sqrt{d})` inside {lean}`candidateGenusField hd`, generated by the
+chosen square root of {lean}`d`. It is quadratic exactly in the nonsquare case used for quadratic
+fields. -/
 noncomputable def candidateGenusFieldBase {d : ℤ} (hd : Squarefree d) :
     IntermediateField ℚ (candidateGenusField hd) :=
   adjoin ℚ {candidateGenusFieldBaseRoot hd}
 
-/-- `candidateGenusFieldBase` presented as the simple extension generated by its chosen root. -/
+/-- {name}`candidateGenusFieldBase` presented as the simple extension generated by its chosen root.
+-/
 theorem candidateGenusFieldBase_def {d : ℤ} (hd : Squarefree d) :
     candidateGenusFieldBase hd = adjoin ℚ {candidateGenusFieldBaseRoot hd} := by
   simp only [candidateGenusFieldBase]
 
-/-- The chosen square root of `d` lies in the quadratic base. -/
+/-- The chosen square root of {lean}`d` lies in the quadratic base. -/
 @[simp] theorem candidateGenusFieldBaseRoot_mem {d : ℤ} (hd : Squarefree d) :
     candidateGenusFieldBaseRoot hd ∈ candidateGenusFieldBase hd := by
   rw [candidateGenusFieldBase_def]
   exact subset_adjoin ℚ _ (Set.mem_singleton _)
 
-/-- **Universal property of the quadratic base.** It lies below an intermediate field `F`
-exactly when `F` contains the chosen square root of `d`. -/
+/-- *Universal property of the quadratic base.* It lies below an intermediate field {lean}`F`
+exactly when {lean}`F` contains the chosen square root of {lean}`d`. -/
 @[simp] theorem candidateGenusFieldBase_le_iff {d : ℤ} (hd : Squarefree d)
     {F : IntermediateField ℚ (candidateGenusField hd)} :
     candidateGenusFieldBase hd ≤ F ↔ candidateGenusFieldBaseRoot hd ∈ F := by
   simp only [candidateGenusFieldBase_def, adjoin_le_iff, Set.singleton_subset_iff,
     SetLike.mem_coe]
 
-/-- **The embedded base `ℚ(√d)` is quadratic.** If `d` is not a square in `ℚ`, the simple
-subfield generated by the chosen square root of `d` has degree two over `ℚ`. -/
+/-- *The embedded base $`\mathbb{Q}(\sqrt{d})` is quadratic.* If {lean}`d` is not a square in
+$`\mathbb{Q}`, the simple subfield generated by the chosen square root of {lean}`d` has degree two
+over $`\mathbb{Q}`. -/
 theorem finrank_candidateGenusFieldBase {d : ℤ} (hd : Squarefree d)
     (hnsq : ¬ IsSquare (((d : ℤ) : ℚ))) :
     Module.finrank ℚ (candidateGenusFieldBase hd) = 2 := by
@@ -126,9 +141,9 @@ theorem finrank_candidateGenusFieldBase {d : ℤ} (hd : Squarefree d)
     hx2 hxnot
   rwa [bot_sup_eq, IntermediateField.finrank_bot, one_mul] at h
 
-/-- **Relative degree of the candidate genus field over `ℚ(√d)`.** For a squarefree integer `d`,
-the prime-discriminant compositum has degree `2 ^ (t - 1)` over its embedded quadratic base, where
-`t = (genusPrimeDiscriminants hd).card`. -/
+/-- *Relative degree of the candidate genus field over $`\mathbb{Q}(\sqrt{d})`.* For a squarefree
+integer {lean}`d`, the prime-discriminant compositum has degree $`2^{t - 1}` over its embedded
+quadratic base, where $`t` is {lean}`(genusPrimeDiscriminants hd).card`. -/
 theorem finrank_candidateGenusField_over_candidateGenusFieldBase {d : ℤ} (hd : Squarefree d) :
     Module.finrank (candidateGenusFieldBase hd) (candidateGenusField hd) =
       2 ^ ((genusPrimeDiscriminants hd).card - 1) := by

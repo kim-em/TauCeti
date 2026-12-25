@@ -12,66 +12,79 @@ import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of lattices in the finite adeles of a CM field
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô` the integral ones, `κ` a finite set and
-`x ↦ conj x` the complex conjugation, extended to the finite adeles
-(`NumberField.IsCMField.finiteAdeleConj`, which permutes the finite places). For a lattice `L` of
-rank `r` in `𝔸_f^κ`, the `Ô`-span of the columns of `B = x a`
-(`NumberField.FiniteAdeleRing.IsLatticeOfRank`), the *discriminant* is
-`d_r(L) = [det(B^*B)]^(1/2)`, with `B^*` the conjugate transpose and `[·]` the generalised index
-(`NumberField.IsCMField.latticeDiscriminant`). It does not depend on the choice of `B`, because two
-such matrices spanning `L` differ by a matrix in `GL_r(Ô)`, whose determinant has index `1`. It is
-positive, and for an `Ô`-submodule `M` of finite index of `L`, `d_r(M) = d_r(L)·[L : M]`: a basis
-of `M` is `B u` with `[det u] = [L : M]`
-(`NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_le`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones,
+$`\kappa` a finite set and $`x \mapsto \operatorname{conj}(x)` the complex conjugation, extended to
+the finite adeles ({name}`NumberField.IsCMField.finiteAdeleConj`, which permutes the finite places).
+For a lattice $`L` of rank $`r` in $`\mathbb{A}_f^{\kappa}`, the {forward_lean}`Ô`-span of the
+columns of $`B = x a` ({name}`NumberField.FiniteAdeleRing.IsLatticeOfRank`), the _discriminant_ is
+$`d_r(L) = [\det(B^*B)]^{1/2}`, with $`B^*` the conjugate transpose and $`[\cdot]` the generalised
+index ({forward}`NumberField.IsCMField.latticeDiscriminant`). It does not depend on the choice of
+$`B`, because two such matrices spanning $`L` differ by a matrix in $`\operatorname{GL}_r(\hat{O})`,
+whose determinant has index $`1`. It is positive, and for an {forward_lean}`Ô`-submodule $`M` of
+finite index of $`L`, $`d_r(M) = d_r(L)\cdot[L : M]`: a basis of $`M` is $`B u` with
+$`[\det u] = [L : M]` ({name}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_le`).
 
 ## Main declarations
 
-* `NumberField.IsCMField.genIndex_star`: the generalised index is invariant under complex
+* {forward}`NumberField.IsCMField.genIndex_star`: the generalised index is invariant under complex
   conjugation.
-* `NumberField.IsCMField.genIndex_det_conjTranspose_mul_mul`: `[det (Bᴴ H B)] = [det H]` for an
-  integral `B` with an integral left inverse.
-* `NumberField.IsCMField.gramDet`: the Gram determinant `det(B^*B)` of an adelic matrix.
-* `NumberField.IsCMField.gramDet_map_algebraMap`: for `x` over `E`, the Gram determinant of `x`
-  in `𝔸_f` is the image of `det(xᴴ x)`.
-* `NumberField.IsCMField.latticeDiscriminant`: the discriminant of a lattice of rank `r`.
-* `NumberField.IsCMField.latticeDiscriminant_span_col`: the discriminant computed from any basis.
-* `NumberField.IsCMField.latticeDiscriminant_span_col_eq_genIndex_mul_prod`: for a basis `x a`
-  with `x` over `E`, the discriminant is `[det a] · ∏_w w(det(x^*x))`.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_pos`: the discriminant is
-  positive.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.one_le_latticeDiscriminant`: the discriminant is
-  at least `1` if `B^*B` is integral for every `B` with columns in the lattice.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_eq_mul_relIndex`: the
+* {forward}`NumberField.IsCMField.genIndex_det_conjTranspose_mul_mul`: $`[\det(B^H H B)] = [\det H]`
+  for an integral $`B` with an integral left inverse.
+* {forward}`NumberField.IsCMField.gramDet`: the Gram determinant $`\det(B^*B)` of an adelic matrix.
+* {forward}`NumberField.IsCMField.gramDet_map_algebraMap`: for $`x` over $`E`, the Gram determinant
+  of $`x` in $`\mathbb{A}_f` is the image of $`\det(x^H x)`.
+* {forward}`NumberField.IsCMField.latticeDiscriminant`: the discriminant of a lattice of rank $`r`.
+* {forward}`NumberField.IsCMField.latticeDiscriminant_span_col`: the discriminant computed from any
+  basis.
+* {forward}`NumberField.IsCMField.latticeDiscriminant_span_col_eq_genIndex_mul_prod`: for a basis
+  $`x a` with $`x` over $`E`, the discriminant is $`[\det a] \cdot \prod_w w(\det(x^*x))`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_pos`: the discriminant
+  is positive.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.one_le_latticeDiscriminant`: the
+  discriminant is at least $`1` if $`B^*B` is integral for every $`B` with columns in the lattice.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_eq_mul_relIndex`: the
   discriminant of a sublattice of finite index.
 
 ## Attribution
 
-Adapted from the file `src/New/Spanning/RemainingTerms/Discriminants.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
+Adapted from the file [src/New/Spanning/RemainingTerms/Discriminants.lean][Discriminants] of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
 
-* `NumberField.IsCMField.latticeDiscriminant` from `New.Filling.discriminant`;
-* `NumberField.IsCMField.genIndex_gramDet_eq_of_span_eq` and
-  `NumberField.IsCMField.latticeDiscriminant_span_col` from
-  `New.Filling.genIndex_det_gram_eq_of_colLattice_eq` and `New.Filling.discriminant_colLattice`;
-* `NumberField.IsCMField.det_transpose_map_complexConj_mul_ne_zero` from
-  `New.Filling.det_gram_ne_zero`;
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_pos` from
-  `New.Filling.IsLatticeOfRank.discriminant_pos`;
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_eq_mul_relIndex` from (the
-  second half of) `New.Filling.IsLatticeOfRank.of_le_and_discriminant_eq_mul_index`.
+* {forward}`NumberField.IsCMField.latticeDiscriminant` from grh-lean's definition of the
+  discriminant;
+* {forward}`NumberField.IsCMField.genIndex_gramDet_eq_of_span_eq` and
+  {forward}`NumberField.IsCMField.latticeDiscriminant_span_col` from grh-lean's lemma that the
+  generalised index of the Gram determinant depends only on the column lattice and grh-lean's
+  formula for the discriminant of a column lattice;
+* {forward}`NumberField.IsCMField.det_transpose_map_complexConj_mul_ne_zero` from
+  grh-lean's lemma that the Gram determinant is nonzero;
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_pos` from
+  grh-lean's lemma that the discriminant of a lattice of rank $`r` is positive;
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_eq_mul_relIndex` from
+  (the second half of)
+  [New.Filling.IsLatticeOfRank.of\_le\_and\_discriminant\_eq\_mul\_index][Discriminants-531].
 
-`NumberField.IsCMField.latticeDiscriminant_span_col_eq_genIndex_mul_prod` is adapted from a step
-of `New.Filling.siegel_lemma` in `grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean` of
-grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+{forward}`NumberField.IsCMField.latticeDiscriminant_span_col_eq_genIndex_mul_prod` is adapted from a
+step of [New.Filling.siegel\_lemma][SiegelLemma-520] in
+[grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean][SiegelLemma] of grh-lean at commit
+72fead102f663d5c7a407964a13dc0cf9d977207.
 
 The invariance of the generalised index under complex conjugation
-(`NumberField.IsCMField.genIndex_star`) is `New.genIndex_star` in
-`src/Lib/General/Measure/HaarModulus.lean` of grh-lean. In grh-lean `E` is also assumed to contain
-a primitive root of unity of order `5040`; nothing here needs it.
+({forward}`NumberField.IsCMField.genIndex_star`) is a lemma of grh-lean in the file
+src/Lib/General/Measure/HaarModulus.lean of grh-lean. In grh-lean $`E` is also assumed to contain a
+primitive root of unity of order $`5040`; nothing here needs it.
+
+[Discriminants]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Discriminants.lean
+[SiegelLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[Discriminants-531]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Discriminants.lean#L531
+[SiegelLemma-520]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean#L520
 -/
 
 public section
@@ -95,8 +108,8 @@ theorem genIndex_star (a : 𝔸ᶠ[E]) : genIndex E (star a) = genIndex E a := b
 
 variable {κ : Type*} [Fintype κ] {r : ℕ}
 
-/-- The Gram determinant `det(B^*B)` of a matrix `B` over the finite adeles of a CM field, where
-`B^*` is the conjugate transpose for complex conjugation. -/
+/-- The Gram determinant $`\det(B^*B)` of a matrix {lean}`B` over the finite adeles of a CM field,
+where $`B^*` is the conjugate transpose for complex conjugation. -/
 def gramDet (B : Matrix κ (Fin r) 𝔸ᶠ[E]) : 𝔸ᶠ[E] :=
   ((B.map (finiteAdeleConj E))ᵀ * B).det
 
@@ -104,22 +117,23 @@ theorem gramDet_def (B : Matrix κ (Fin r) 𝔸ᶠ[E]) :
     gramDet B = ((B.map (finiteAdeleConj E))ᵀ * B).det :=
   (rfl)
 
-/-- Changing the columns of `B` by a square matrix `M` multiplies the Gram determinant by
-`conj (det M) · det M`. -/
+/-- Changing the columns of {lean}`B` by a square matrix {lean}`M` multiplies the Gram determinant
+by $`\operatorname{conj}(\det M) \cdot \det M`. -/
 theorem gramDet_mul (B : Matrix κ (Fin r) 𝔸ᶠ[E]) (M : Matrix (Fin r) (Fin r) 𝔸ᶠ[E]) :
     gramDet (B * M) = finiteAdeleConj E M.det * gramDet B * M.det := by
   classical
   simpa only [gramDet_def, Matrix.mul_one] using
     det_transpose_map_mul_mul_mul (finiteAdeleConj E) 1 B M
 
-/-- Changing the columns of `B` by a square matrix `M` multiplies the generalised index of the
-Gram determinant by `[det M]²`. -/
+/-- Changing the columns of {lean}`B` by a square matrix {lean}`M` multiplies the generalised index
+of the Gram determinant by $`[\det M]^2`. -/
 theorem genIndex_gramDet_mul (B : Matrix κ (Fin r) 𝔸ᶠ[E]) (M : Matrix (Fin r) (Fin r) 𝔸ᶠ[E]) :
     genIndex E (gramDet (B * M)) = genIndex E M.det ^ 2 * genIndex E (gramDet B) := by
   rw [gramDet_mul, map_mul, map_mul, finiteAdeleConj_apply, genIndex_star]
   ring
 
-/-- The Gram determinant of a matrix `x` over `E`, mapped to `𝔸_f`, is the image of `det(xᴴ x)`.
+/-- The Gram determinant of a matrix {lean}`x` over {lean}`E`, mapped to $`\mathbb{A}_f`, is the
+image of $`\det(x^H x)`.
 -/
 theorem gramDet_map_algebraMap (x : Matrix κ (Fin r) E) :
     gramDet (x.map (algebraMap E 𝔸ᶠ[E])) = algebraMap E 𝔸ᶠ[E] (xᴴ * x).det := by
@@ -127,9 +141,11 @@ theorem gramDet_map_algebraMap (x : Matrix κ (Fin r) E) :
     ← conjTranspose_map _ (algebraMap_star_comm (R := E) (A := 𝔸ᶠ[E])), ← Matrix.map_mul,
     RingHom.map_det, RingHom.mapMatrix_apply]
 
-/-- Conjugating by a matrix with entries in `Ô` and a left inverse with entries in `Ô` preserves
-the generalised index of the determinant: if `B : ν × ι` and `B' : ι × ν` have entries in `Ô`,
-`B' B = 1` and `#ι = #ν`, then `[det (Bᴴ H B)] = [det H]` for every `ν × ν` matrix `H`. -/
+/-- Conjugating by a matrix with entries in {forward_lean}`Ô` and a left inverse with entries in
+{forward_lean}`Ô` preserves the generalised index of the determinant: if $`B : \nu \times \iota` and
+$`B' : \iota \times \nu` have entries in {forward_lean}`Ô`, {lean}`B' * B = 1` and
+{lean}`Fintype.card ι = Fintype.card ν`, then $`[\det(B^H H B)] = [\det H]` for every
+$`\nu \times \nu` matrix {lean}`H`. -/
 theorem genIndex_det_conjTranspose_mul_mul {ν ι : Type*} [Fintype ν] [DecidableEq ν] [Fintype ι]
     [DecidableEq ι] {B : Matrix ν ι 𝔸ᶠ[E]} {B' : Matrix ι ν 𝔸ᶠ[E]}
     (hB : ∀ i j, B i j ∈ integralAdeles (𝓞 E) E)
@@ -147,8 +163,8 @@ theorem genIndex_det_conjTranspose_mul_mul {ν ι : Type*} [Fintype ν] [Decidab
   rw [← det_submatrix_equiv_self e.symm, ← conjTranspose_submatrix_id_mul_mul_submatrix_id]
   simp only [det_mul, det_conjTranspose, map_mul, genIndex_star, hB₀, one_mul, mul_one]
 
-/-- Two matrices over the finite adeles whose columns span the same `Ô`-submodule, the first with
-a left inverse, have Gram determinants of the same generalised index. -/
+/-- Two matrices over the finite adeles whose columns span the same {forward_lean}`Ô`-submodule, the
+first with a left inverse, have Gram determinants of the same generalised index. -/
 theorem genIndex_gramDet_eq_of_span_eq {B C : Matrix κ (Fin r) 𝔸ᶠ[E]}
     (hB : ∃ l : Matrix (Fin r) κ 𝔸ᶠ[E], l * B = 1)
     (h : Submodule.span (integralAdeles (𝓞 E) E) (Set.range B.col) =
@@ -159,17 +175,18 @@ theorem genIndex_gramDet_eq_of_span_eq {B C : Matrix κ (Fin r) 𝔸ᶠ[E]}
   rw [genIndex_gramDet_mul, genIndex_det_map_val_eq_one, one_pow, one_mul]
 
 open Classical in
-/-- The **discriminant** `d_r(L) = [det(B^*B)]^(1/2)` of a lattice `L` of rank `r` in `𝔸_f^κ`, for
-a basis `B = x a` of `L` as in `IsLatticeOfRank`; here `[·]` is the generalised index. It does not
-depend on the choice of `B` (`latticeDiscriminant_span_col`). It is `0` if `L` is not a lattice of
-rank `r`. -/
+/-- The *discriminant* $`d_r(L) = [\det(B^*B)]^{1/2}` of a lattice {lean}`L` of rank {lean}`r` in
+$`\mathbb{A}_f^{\kappa}`, for a basis $`B = x a` of {lean}`L` as in {name}`IsLatticeOfRank`; here
+$`[\cdot]` is the generalised index. It does not depend on the choice of $`B`
+({forward}`latticeDiscriminant_span_col`). It is $`0` if {lean}`L` is not a lattice of rank
+{lean}`r`. -/
 def latticeDiscriminant (r : ℕ) (L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])) : ℝ :=
   if h : IsLatticeOfRank r L then
     √(genIndex E (gramDet ((isLatticeOfRank_iff.1 h).choose.map (algebraMap E 𝔸ᶠ[E]) *
       ((isLatticeOfRank_iff.1 h).choose_spec.choose : Matrix (Fin r) (Fin r) 𝔸ᶠ[E]))) : ℝ)
   else 0
 
-/-- The discriminant of a submodule that is not a lattice of rank `r` is `0`. -/
+/-- The discriminant of a submodule that is not a lattice of rank {lean}`r` is $`0`. -/
 theorem latticeDiscriminant_of_not_isLatticeOfRank
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (h : ¬ IsLatticeOfRank r L) :
     latticeDiscriminant r L = 0 := by
@@ -183,7 +200,8 @@ theorem latticeDiscriminant_nonneg (L : Submodule (integralAdeles (𝓞 E) E) (�
     exact Real.sqrt_nonneg _
   · exact (latticeDiscriminant_of_not_isLatticeOfRank h).ge
 
-/-- The discriminant of the lattice spanned by the columns of `x a` is `[det((x a)^*(x a))]^(1/2)`.
+/-- The discriminant of the lattice spanned by the columns of $`x a` is
+$`[\det((x a)^*(x a))]^{1/2}`.
 -/
 theorem latticeDiscriminant_span_col {x : Matrix κ (Fin r) E} (hx : LinearIndependent E x.col)
     (a : GL (Fin r) 𝔸ᶠ[E]) :
@@ -197,8 +215,10 @@ theorem latticeDiscriminant_span_col {x : Matrix κ (Fin r) E} (hx : LinearIndep
   rw [genIndex_gramDet_eq_of_span_eq (Matrix.exists_mul_map_mul_eq_one_of_linearIndependent_col hy
     (isLatticeOfRank_iff.1 hL).choose_spec.choose) h_span]
 
-/-- If `x` has independent columns, then the discriminant of the `Ô`-lattice spanned by the
-columns of `x a` is `genIndex (det a) * ∏ w, w (det (xᴴ x))`. -/
+/-- If {lean}`x` has independent columns, then the discriminant of the {forward_lean}`Ô`-lattice
+spanned by the columns of $`x a` is
+{lean}`genIndex E (a : Matrix (Fin r) (Fin r) 𝔸ᶠ[E]).det * ∏ w : InfinitePlace E, w (xᴴ * x).det`.
+-/
 theorem latticeDiscriminant_span_col_eq_genIndex_mul_prod {x : Matrix κ (Fin r) E}
     (hx : LinearIndependent E x.col) (a : GL (Fin r) 𝔸ᶠ[E]) :
     latticeDiscriminant r (Submodule.span (integralAdeles (𝓞 E) E)
@@ -216,8 +236,8 @@ theorem latticeDiscriminant_span_col_eq_genIndex_mul_prod {x : Matrix κ (Fin r)
   exact Real.sqrt_sq (mul_nonneg (by exact_mod_cast genIndex_nonneg _) (by positivity))
 
 open ComplexOrder in
-/-- The Gram determinant `det(x^*x)` of a matrix `x` over the CM field `E` with independent
-columns is not zero. -/
+/-- The Gram determinant $`\det(x^*x)` of a matrix {lean}`x` over the CM field {lean}`E` with
+independent columns is not zero. -/
 theorem det_transpose_map_complexConj_mul_ne_zero {x : Matrix κ (Fin r) E}
     (hx : LinearIndependent E x.col) : ((x.map (complexConj E))ᵀ * x).det ≠ 0 := by
   classical
@@ -248,7 +268,7 @@ open NumberField.IsCMField
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {κ : Type*} [Fintype κ] {r : ℕ}
 
-/-- The discriminant of a lattice of rank `r` is positive. -/
+/-- The discriminant of a lattice of rank {lean}`r` is positive. -/
 theorem latticeDiscriminant_pos
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L) :
     0 < latticeDiscriminant r L := by
@@ -262,8 +282,8 @@ theorem latticeDiscriminant_pos
   refine Real.sqrt_pos.2 (Rat.cast_pos.2 (mul_pos (pow_pos (genIndex_units_pos a.det) 2) ?_))
   exact abs_pos.2 ((Algebra.norm_ne_zero_iff).2 (det_transpose_map_complexConj_mul_ne_zero hx))
 
-/-- A lattice `L` of rank `r` has discriminant `d_r(L) ≥ 1` if `B^*B` is integral for every
-`κ × r` matrix `B` with columns in `L`. -/
+/-- A lattice {lean}`L` of rank {lean}`r` has discriminant $`d_r(L) \ge 1` if $`B^*B` is integral
+for every $`\kappa \times r` matrix $`B` with columns in {lean}`L`. -/
 theorem one_le_latticeDiscriminant
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L)
     (h : ∀ B : Matrix κ (Fin r) 𝔸ᶠ[E], (∀ j, B.col j ∈ L) →
@@ -291,8 +311,8 @@ theorem one_le_latticeDiscriminant
   rw [genIndex_eq_cardQuot hunit, Real.one_le_sqrt]
   exact_mod_cast Nat.one_le_iff_ne_zero.2 (cardQuot_span_singleton_ne_zero hunit)
 
-/-- **Discriminants of sublattices.** For an `Ô`-submodule `M` of finite index of a lattice `L`
-of rank `r`, `d_r(M) = d_r(L)·[L : M]`. -/
+/-- *Discriminants of sublattices.* For an {forward_lean}`Ô`-submodule {lean}`M` of finite index of
+a lattice {lean}`L` of rank {lean}`r`, $`d_r(M) = d_r(L)\cdot[L : M]`. -/
 theorem latticeDiscriminant_eq_mul_relIndex
     {L M : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L)
     (hML : M ≤ L) (h_index : M.toAddSubgroup.relIndex L.toAddSubgroup ≠ 0) :

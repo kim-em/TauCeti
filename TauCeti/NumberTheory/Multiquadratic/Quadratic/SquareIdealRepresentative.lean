@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.TwoRank
 public import TauCeti.RingTheory.ClassGroup.Square
 public import TauCeti.Algebra.Group.SquareRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square ideal representatives in quadratic fields
@@ -19,19 +22,21 @@ imaginary quadratic field, the principal factor can be absorbed into a complex r
 of the ideal lattice.
 
 As the class group is finite, squaring then permutes it
-(`TauCeti.Multiquadratic.bijective_sq_classGroup_of_card_primeFactors_discr_eq_one`), so the class
-number is odd (`TauCeti.Multiquadratic.odd_classNumber_of_card_primeFactors_discr_eq_one`), and
-there are fractional ideals `𝔠 𝒞`, one in each ideal class `𝒞`, with product `(1)`
-(`TauCeti.Multiquadratic.exists_classGroup_mk_eq_and_prod_eq_one`). This normalizes ideal
-representatives so that a product over all classes is `(1)`, as in the Chowla–Selberg argument.
-These follow `New.QuadField.classGroup_sq_bijective` and
-`New.QuadField.exists_mk_eq_and_prod_eq_one` in the same grh-lean file, generalized from
-`ℚ(√-d)` with `d ≡ 7 mod 8` prime; the bijectivity is deduced from the genus bound instead of the
-direct argument of the source.
+({forward}`TauCeti.Multiquadratic.bijective_sq_classGroup_of_card_primeFactors_discr_eq_one`), so
+the class number is odd
+({forward}`TauCeti.Multiquadratic.odd_classNumber_of_card_primeFactors_discr_eq_one`), and there are
+fractional ideals $`\mathfrak{c} \mathcal{C}`, one in each ideal class $`\mathcal{C}`, with product
+$`(1)` ({forward}`TauCeti.Multiquadratic.exists_classGroup_mk_eq_and_prod_eq_one`). This normalizes
+ideal representatives so that a product over all classes is $`(1)`, as in the Chowla–Selberg
+argument. These follow the source's lemma that squaring is bijective on the class group and the
+source's lemma giving ideal class representatives with product one in the same grh-lean file,
+generalized from $`\mathbb{Q}(\sqrt{-}d)` with $`d \equiv 7 \pmod 8` prime; the bijectivity is
+deduced from the genus bound instead of the direct argument of the source.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §3.B, for genus theory. The application to
-complex lattices follows `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq` in
-`grh/src/Lib/CM/ChowlaSelberg.lean` of lsernau/grh-lean (`72fead1`).
+See D. A. Cox, _Primes of the Form x² + ny²_, §3.B, for genus theory. The application to complex
+lattices follows the source's lemma expressing a lattice module as the square of a scaled ideal in
+[grh/src/Lib/CM/ChowlaSelberg.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/CM/ChowlaSelberg.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -68,7 +73,7 @@ theorem exists_eq_spanSingleton_mul_sq_of_isPrimeDiscriminant (hK : Module.finra
 
 /-- A complex rescaling of the image of a nonzero fractional ideal in a quadratic field
 of prime discriminant is a complex rescaling of the image of the square of an integral ideal.
-For an imaginary quadratic field these images are lattices in `ℂ`. -/
+For an imaginary quadratic field these images are lattices in $`\mathbb{C}`. -/
 theorem exists_image_mul_eq_image_mul_sq_of_isPrimeDiscriminant (hK : Module.finrank ℚ K = 2)
     (hD : IsPrimeDiscriminant (discr K)) (σ : K →+* ℂ) (c : ℂˣ)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
@@ -102,8 +107,8 @@ theorem odd_classNumber_of_card_primeFactors_discr_eq_one (hK : Module.finrank �
   simpa [classNumber, Nat.card_eq_fintype_card] using
     odd_card_iff_bijective_sq.mpr (bijective_sq_classGroup_of_card_primeFactors_discr_eq_one hK hD)
 
-/-- In a quadratic field with one ramified rational prime, there are fractional ideals `𝔠 𝒞`, one
-in each ideal class `𝒞`, whose product is `(1)`. -/
+/-- In a quadratic field with one ramified rational prime, there are fractional ideals
+$`\mathfrak{c} \mathcal{C}`, one in each ideal class $`\mathcal{C}`, whose product is $`(1)`. -/
 theorem exists_classGroup_mk_eq_and_prod_eq_one (hK : Module.finrank ℚ K = 2)
     (hD : (discr K).natAbs.primeFactors.card = 1) :
     ∃ 𝔠 : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ,

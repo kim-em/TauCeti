@@ -15,64 +15,78 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.Units.Torsion
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd unit classes of a CM number field
 
-For a CM number field `K` and an odd integer `n`, complex conjugation acts on the group of units
-of `𝓞 K` modulo `n`-th powers (`(𝓞 K)ˣ ⧸ ((𝓞 K)ˣ)ⁿ`, or additively
-`QuotSMulTop (n : ℤ) (Additive (𝓞 K)ˣ)`) as an involution. Every unit whose class is
-anti-invariant under complex conjugation — that is, `u * unitsComplexConj K u` is an `n`-th power
-— is a root of unity times an `n`-th power
-(`mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem`).
-The same conclusion holds when `u * complexConj K u` is an `n`-th power in `Kˣ`, since `𝓞 K` is
-integrally closed in `K`.
+For a CM number field $`K` and an odd integer $`n`, complex conjugation acts on the group of units
+of $`\mathcal{O} K` modulo $`n`-th powers ($`(\mathcal{O} K)^x / ((\mathcal{O} K)^x)^n`, or
+additively $`\operatorname{QuotSMulTop}(n, \operatorname{Additive}((\mathcal{O} K)^\times))`) as an
+involution. Every unit whose class is anti-invariant under complex conjugation — that is,
+$`u \cdot \operatorname{unitsComplexConj}(K, u)` is an $`n`-th power — is a root of unity times an
+$`n`-th power
+({forward (full := NumberField.IsCMField.mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem)}`mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem`).
+The same conclusion holds when $`u \cdot \operatorname{complexConj}(K, u)` is an $`n`-th power in
+$`K^x`, since $`\mathcal{O} K` is integrally closed in $`K`.
 
-When `n = p` is odd, it follows that the `-1`-eigenspace of complex conjugation on
-`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` (for any commutative ring `k`) lies in the
-`k`-span of the image of the roots of unity of `K`. When `K` contains `p` `p`-th roots of unity
-and `k` is a `ZMod p`-algebra, every ring automorphism `f` of `K` acts on the eigenspace by the
-modulo-`p` cyclotomic character `modularCyclotomicCharacter`, so every odd unit class outside the
-cyclotomic character vanishes. For prime `p`, the eigenspace is `⊥` when `K` has no primitive
-`p`-th root of unity, and one-dimensional over a field `k` of characteristic `p` when it has one.
-This supplies the unit-term vanishing and rank bound needed for Kummer reflection on CM and
-cyclotomic fields.
+When $`n = p` is odd, it follows that the $`-1`-eigenspace of complex conjugation on
+$`k \otimes_{\mathbb{Z}} \operatorname{QuotSMulTop}(p, \operatorname{Additive}((\mathcal{O} K)^\times))`
+(for any commutative ring $`k`) lies in the $`k`-span of the image of the roots of unity of $`K`.
+When $`K` contains $`p` $`p`-th roots of unity and $`k` is a {forward_lean}`ZMod p`-algebra, every
+ring automorphism $`f` of $`K` acts on the eigenspace by the modulo-$`p` cyclotomic character
+{name}`modularCyclotomicCharacter`, so every odd unit class outside the cyclotomic character
+vanishes. For prime $`p`, the eigenspace is $`\bot` when $`K` has no primitive $`p`-th root of
+unity, and one-dimensional over a field $`k` of characteristic $`p` when it has one. This supplies
+the unit-term vanishing and rank bound needed for Kummer reflection on CM and cyclotomic fields.
 
-The torsion inputs, which hold in every number field, are `torsion_le_range_powMonoidHom_iff` and
-`units_map_mapRingEquiv_mul_inv_pow_mem_range_powMonoidHom_of_mem_torsion`, and the Galois action
-on unit power classes is `unitPowerClassAction`, all in the namespace `TauCeti.NumberField.Units`.
+The torsion inputs, which hold in every number field, are
+{name (full := TauCeti.NumberField.Units.torsion_le_range_powMonoidHom_iff)}`torsion_le_range_powMonoidHom_iff`
+and
+{name (full := TauCeti.NumberField.Units.units_map_mapRingEquiv_mul_inv_pow_mem_range_powMonoidHom_of_mem_torsion)}`units_map_mapRingEquiv_mul_inv_pow_mem_range_powMonoidHom_of_mem_torsion`,
+and the Galois action on unit power classes is
+{name (full := TauCeti.NumberField.Units.unitPowerClassAction)}`unitPowerClassAction`, all in the
+namespace TauCeti.NumberField.Units.
 
 ## Main results
 
-All in the namespace `NumberField.IsCMField`:
+All in the namespace {name}`NumberField.IsCMField`:
 
-* `mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem`: for odd `n`, a unit `u` of
-  `𝓞 K` satisfies `u * unitsComplexConj K u ∈ (powMonoidHom n).range` iff
-  `u ∈ Units.torsion K ⊔ (powMonoidHom n).range`.
-* `mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_ne_modularCyclotomicCharacter`:
-  anti-invariant unit classes outside `modularCyclotomicCharacter` are `p`-th powers.
-* `ker_id_add_unitPowerClassAction_complexConj_le_span_torsion`: for odd `p` and any commutative
-  ring `k`, the `-1`-eigenspace of complex conjugation lies in the `k`-span of the images of
-  `Units.torsion K`.
-* `ker_id_add_unitPowerClassAction_complexConj_eq_bot_of_not_exists_isPrimitiveRoot`:
-  when `K` contains no primitive `p`-th root of unity, the `-1`-eigenspace of complex conjugation
-  is `⊥`.
-* `finrank_ker_id_add_unitPowerClassAction_complexConj_of_exists_isPrimitiveRoot`: over
-  a field `k` of odd prime characteristic `p`, the `-1`-eigenspace of complex conjugation has
-  dimension `1` when `K` contains a primitive `p`-th root of unity.
-* `eq_zero_of_mem_ker_id_add_of_unitPowerClassAction_eq_smul`: every
-  eigenvector in that `-1`-eigenspace with eigenvalue different from `modularCyclotomicCharacter`
-  is zero.
+* {forward (full := NumberField.IsCMField.mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem)}`mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem`:
+  for odd $`n`, a unit $`u` of $`\mathcal{O} K` satisfies
+  $`u \cdot \operatorname{unitsComplexConj}(K, u) \in \operatorname{range}(\operatorname{powMonoidHom}(n))`
+  iff
+  $`u \in \operatorname{torsion}(K) \sqcup \operatorname{range}(\operatorname{powMonoidHom}(n))`.
+* {forward (full := NumberField.IsCMField.mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_ne_modularCyclotomicCharacter)}`mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_ne_modularCyclotomicCharacter`:
+  anti-invariant unit classes outside {name}`modularCyclotomicCharacter` are $`p`-th powers.
+* {forward (full := NumberField.IsCMField.ker_id_add_unitPowerClassAction_complexConj_le_span_torsion)}`ker_id_add_unitPowerClassAction_complexConj_le_span_torsion`:
+  for odd $`p` and any commutative ring $`k`, the $`-1`-eigenspace of complex conjugation lies in
+  the $`k`-span of the images of
+  {name (full := NumberField.Units.torsion)}`Units.torsion` $`K`.
+* {forward (full := NumberField.IsCMField.ker_id_add_unitPowerClassAction_complexConj_eq_bot_of_not_exists_isPrimitiveRoot)}`ker_id_add_unitPowerClassAction_complexConj_eq_bot_of_not_exists_isPrimitiveRoot`:
+  when $`K` contains no primitive $`p`-th root of unity, the $`-1`-eigenspace of complex conjugation
+  is $`\bot`.
+* {forward (full := NumberField.IsCMField.finrank_ker_id_add_unitPowerClassAction_complexConj_of_exists_isPrimitiveRoot)}`finrank_ker_id_add_unitPowerClassAction_complexConj_of_exists_isPrimitiveRoot`:
+  over a field $`k` of odd prime characteristic $`p`, the $`-1`-eigenspace of complex conjugation
+  has dimension $`1` when $`K` contains a primitive $`p`-th root of unity.
+* {forward (full := NumberField.IsCMField.eq_zero_of_mem_ker_id_add_of_unitPowerClassAction_eq_smul)}`eq_zero_of_mem_ker_id_add_of_unitPowerClassAction_eq_smul`:
+  every eigenvector in that $`-1`-eigenspace with eigenvalue different from
+  {name}`modularCyclotomicCharacter` is zero.
 
 ## Provenance
 
-Generalised from the quadratic-cyclotomic case in `five-five-r/GenFermat/FiveFiveKnownD6.lean`
-of `https://github.com/wilg/math` (Apache-2.0) to arbitrary CM number fields and odd primes.
+Generalised from the quadratic-cyclotomic case in
+[five-five-r/GenFermat/FiveFiveKnownD6.lean](https://github.com/wilg/math/blob/HEAD/five-five-r/GenFermat/FiveFiveKnownD6.lean)
+of [https://github.com/wilg/math][math] (Apache-2.0) to arbitrary CM number fields and odd primes.
 
 ## References
 
-* R. Sharifi, *Iwasawa theory*, lecture notes, §4.4, Theorem 4.4.2, Lemma 4.4.3 and
+* R. Sharifi, _Iwasawa theory_, lecture notes, §4.4, Theorem 4.4.2, Lemma 4.4.3 and
   Corollaries 4.4.4–4.4.5, pp. 111–113.
+
+[math]: https://github.com/wilg/math
 -/
 
 public section
@@ -87,8 +101,9 @@ section Units
 
 variable {K : Type*} [Field K]
 
-/-- Every unit in `Units.torsion K ⊔ (powMonoidHom n).range` has `u * unitsComplexConj K u` in
-`(powMonoidHom n).range`, for every `n : ℕ`. -/
+/-- Every unit in {lean}`Units.torsion K ⊔ (powMonoidHom n).range` has
+{lean}`u * unitsComplexConj K u` in {lean}`(powMonoidHom n : (𝓞 K)ˣ →* (𝓞 K)ˣ).range`, for every
+$`n : \mathbb{N}`. -/
 theorem mul_unitsComplexConj_mem_range_powMonoidHom_of_mem_torsion_sup [CharZero K] [IsCMField K]
     [Algebra.IsIntegral ℚ K] {n : ℕ} {u : (𝓞 K)ˣ}
     (hu : u ∈ torsion K ⊔ (powMonoidHom n : (𝓞 K)ˣ →* (𝓞 K)ˣ).range) :
@@ -109,9 +124,9 @@ theorem mul_unitsComplexConj_mem_range_powMonoidHom_of_mem_torsion_sup [CharZero
 
 variable [NumberField K] [IsCMField K]
 
-/-- **Anti-invariant unit classes in a CM field (odd powers).** If `n` is odd and a unit `u` of
-`𝓞 K` satisfies `u * unitsComplexConj K u ∈ (powMonoidHom n).range`, then `u` is a root of unity
-times an `n`-th power in `(𝓞 K)ˣ`. -/
+/-- *Anti-invariant unit classes in a CM field (odd powers).* If {lean}`n` is odd and a unit
+{lean}`u` of {lean}`𝓞 K` satisfies {lean}`u * unitsComplexConj K u ∈ (powMonoidHom n).range`, then
+{lean}`u` is a root of unity times an {lean}`n`-th power in {lean}`(𝓞 K)ˣ`. -/
 theorem mem_torsion_sup_range_powMonoidHom_of_mul_unitsComplexConj_mem {n : ℕ} (hn : Odd n)
     {u : (𝓞 K)ˣ}
     (hu : u * unitsComplexConj K u ∈ (powMonoidHom n : (𝓞 K)ˣ →* (𝓞 K)ˣ).range) :
@@ -128,8 +143,8 @@ theorem mem_torsion_sup_range_powMonoidHom_of_mul_unitsComplexConj_mem {n : ℕ}
     TauCeti.exists_zpow_mul_zpow_eq_of_coprime (G := (𝓞 K)ˣ) (Nat.coprime_two_left.2 hn)
   exact hij u ▸ H.mul_mem (H.zpow_mem hx2 i) (H.zpow_mem (Subgroup.mem_sup_right ⟨u, rfl⟩) j)
 
-/-- For odd `n`, a unit `u` of `𝓞 K` is a root of unity times an `n`-th power if and only if
-`u * unitsComplexConj K u` is an `n`-th power. -/
+/-- For odd {lean}`n`, a unit {lean}`u` of {lean}`𝓞 K` is a root of unity times an {lean}`n`-th
+power if and only if {lean}`u * unitsComplexConj K u` is an {lean}`n`-th power. -/
 theorem mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem {n : ℕ} (hn : Odd n)
     (u : (𝓞 K)ˣ) :
     u ∈ torsion K ⊔ (powMonoidHom n : (𝓞 K)ˣ →* (𝓞 K)ˣ).range ↔
@@ -137,9 +152,10 @@ theorem mem_torsion_sup_range_powMonoidHom_iff_mul_unitsComplexConj_mem {n : ℕ
   ⟨mul_unitsComplexConj_mem_range_powMonoidHom_of_mem_torsion_sup,
     mem_torsion_sup_range_powMonoidHom_of_mul_unitsComplexConj_mem hn⟩
 
-/-- **Field-level anti-invariance for integral units.** If `n` is odd and an integral unit `u` of
-`𝓞 K` has `u * complexConj K u` equal to an `n`-th power in `Kˣ`, then `u` is already a root of
-unity times an `n`-th power in `(𝓞 K)ˣ`, because `𝓞 K` is integrally closed in `K`. -/
+/-- *Field-level anti-invariance for integral units.* If {lean}`n` is odd and an integral unit
+{lean}`u` of {lean}`𝓞 K` has {lean}`u * complexConj K u` equal to an {lean}`n`-th power in $`K^x`,
+then {lean}`u` is already a root of unity times an {lean}`n`-th power in {lean}`(𝓞 K)ˣ`, because
+{lean}`𝓞 K` is integrally closed in {lean}`K`. -/
 theorem mem_torsion_sup_range_powMonoidHom_of_algebraMap_mul_complexConj_mem {n : ℕ} (hn : Odd n)
     {u : (𝓞 K)ˣ}
     (hu : Units.map (algebraMap (𝓞 K) K).toMonoidHom (u * unitsComplexConj K u) ∈
@@ -154,8 +170,8 @@ theorem mem_torsion_sup_range_powMonoidHom_of_algebraMap_mul_complexConj_mem {n 
   apply RingOfIntegers.coe_injective
   rw [powMonoidHom_apply, Units.val_pow_eq_pow_val, map_pow, hv, hpow]
 
-/-- In a CM number field containing no primitive `p`-th root of unity (`p` prime), every
-anti-invariant unit modulo `p`-th powers is a `p`-th power. -/
+/-- In a CM number field containing no primitive {lean}`p`-th root of unity ({lean}`p` prime), every
+anti-invariant unit modulo {lean}`p`-th powers is a {lean}`p`-th power. -/
 theorem mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_not_exists_isPrimitiveRoot {p : ℕ}
     (hp : p.Prime) (hno : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) {u : (𝓞 K)ˣ}
     (hu : u * unitsComplexConj K u ∈ (powMonoidHom p : (𝓞 K)ˣ →* (𝓞 K)ˣ).range) :
@@ -164,11 +180,12 @@ theorem mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_not_exists_isPrimi
     (hp.odd_of_ne_two (TauCeti.ne_two_of_not_exists_isPrimitiveRoot (by simp) hno)) hu
   exact (sup_eq_right.2 ((torsion_le_range_powMonoidHom_iff hp).2 hno)) ▸ hu'
 
-/-- **Odd unit classes outside the cyclotomic character vanish.** Let `K` be a CM number field
-containing `p` `p`-th roots of unity (`p` prime). If `u : (𝓞 K)ˣ` has `u * unitsComplexConj K u` a
-`p`-th power and some ring automorphism `f : K ≃+* K` acts on `u` modulo `p`-th powers by an
-exponent `a : ZMod p` different from `modularCyclotomicCharacter K hcard f`, then `u` is a `p`-th
-power in `(𝓞 K)ˣ`. -/
+/-- *Odd unit classes outside the cyclotomic character vanish.* Let {lean}`K` be a CM number field
+containing {lean}`p` {lean}`p`-th roots of unity ({lean}`p` prime). If {lean}`u : (𝓞 K)ˣ` has
+{lean}`u * unitsComplexConj K u` a {lean}`p`-th power and some ring automorphism {lean}`f : K ≃+* K`
+acts on {lean}`u` modulo {lean}`p`-th powers by an exponent {lean}`a : ZMod p` different from
+{lean}`modularCyclotomicCharacter K hcard f`, then {lean}`u` is a {lean}`p`-th power in
+{lean}`(𝓞 K)ˣ`. -/
 theorem mem_range_powMonoidHom_of_mul_unitsComplexConj_mem_of_ne_modularCyclotomicCharacter
     {p : ℕ} [Fact p.Prime] (hcard : Nat.card {x // x ∈ rootsOfUnity p K} = p) {u : (𝓞 K)ˣ}
     (hu : u * unitsComplexConj K u ∈ (powMonoidHom p : (𝓞 K)ˣ →* (𝓞 K)ˣ).range)
@@ -218,8 +235,9 @@ section ReflectionModules
 
 variable {k K : Type*} [CommRing k] [Field K] [NumberField K] [IsCMField K]
 
-/-- For odd `p` and any commutative ring `k`, `1 - c` sends every element of
-`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` into the `k`-span of `Units.torsion K`. -/
+/-- For odd {lean}`p` and any commutative ring {lean}`k`, $`1 - c` sends every element of
+{lean}`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` into the {lean}`k`-span of
+{lean}`Units.torsion K`. -/
 private theorem sub_conj_mem_span_torsion {p : ℕ} (hp : Odd p)
     (y : k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)) :
     y - unitPowerClassAction k K p (complexConj K).toRingEquiv y ∈
@@ -262,10 +280,10 @@ private theorem sub_conj_mem_span_torsion {p : ℕ} (hp : Odd p)
     rw [map_add, add_sub_add_comm]
     exact T.add_mem hy₁ hy₂
 
-/-- **The `-1`-eigenspace lies in the span of the roots of unity.** For odd `p` and any
-commutative ring `k`, the `-1`-eigenspace of complex conjugation on
-`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` lies in the `k`-span of the images of
-`Units.torsion K`. -/
+/-- *The $`-1`-eigenspace lies in the span of the roots of unity.* For odd {lean}`p` and any
+commutative ring {lean}`k`, the $`-1`-eigenspace of complex conjugation on
+{lean}`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` lies in the {lean}`k`-span of the images of
+{lean}`Units.torsion K`. -/
 theorem ker_id_add_unitPowerClassAction_complexConj_le_span_torsion {p : ℕ} (hp : Odd p) :
     LinearMap.ker (LinearMap.id + unitPowerClassAction k K p (complexConj K).toRingEquiv) ≤
       Submodule.span k (Set.range fun ζ : torsion K ↦
@@ -291,9 +309,10 @@ theorem ker_id_add_unitPowerClassAction_complexConj_le_span_torsion {p : ℕ} (h
       one_smul]
   exact hx_eq ▸ zsmul_mem (sub_conj_mem_span_torsion ⟨m, hm⟩ x) _
 
-/-- **Vanishing of the `-1`-eigenspace without `p`-th roots of unity.** If `K` contains no
-primitive `p`-th root of unity (`p` prime), then for any commutative ring `k`, the `-1`-eigenspace
-of complex conjugation on `k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` is trivial. -/
+/-- *Vanishing of the $`-1`-eigenspace without {lean}`p`-th roots of unity.* If {lean}`K` contains
+no primitive {lean}`p`-th root of unity ({lean}`p` prime), then for any commutative ring {lean}`k`,
+the $`-1`-eigenspace of complex conjugation on {lean}`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)`
+is trivial. -/
 theorem ker_id_add_unitPowerClassAction_complexConj_eq_bot_of_not_exists_isPrimitiveRoot {p : ℕ}
     (hp : p.Prime) (hno : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     LinearMap.ker (LinearMap.id + unitPowerClassAction k K p (complexConj K).toRingEquiv) = ⊥ := by
@@ -312,10 +331,11 @@ theorem ker_id_add_unitPowerClassAction_complexConj_eq_bot_of_not_exists_isPrimi
   exact eq_bot_iff.2 (hspan ▸ ker_id_add_unitPowerClassAction_complexConj_le_span_torsion
     (hp.odd_of_ne_two (TauCeti.ne_two_of_not_exists_isPrimitiveRoot (by simp) hno)))
 
-/-- **The `-1`-eigenspace transforms by `modularCyclotomicCharacter`.** For odd `p`, a
-`ZMod p`-algebra `k`, and a CM field `K` containing `p` `p`-th roots of unity, every `f : K ≃+* K`
-acts on the `-1`-eigenspace of `k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` as scalar
-multiplication by `algebraMap (ZMod p) k (modularCyclotomicCharacter K hcard f)`. -/
+/-- *The $`-1`-eigenspace transforms by {name}`modularCyclotomicCharacter`.* For odd {lean}`p`, a
+{lean}`ZMod p`-algebra {lean}`k`, and a CM field {lean}`K` containing {lean}`p` {lean}`p`-th roots
+of unity, every {lean}`f : K ≃+* K` acts on the $`-1`-eigenspace of
+{lean}`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` as scalar multiplication by
+{lean}`algebraMap (ZMod p) k (modularCyclotomicCharacter K hcard f)`. -/
 theorem unitPowerClassAction_apply_of_mem_ker_id_add {p : ℕ} [NeZero p] [Algebra (ZMod p) k]
     (hp : Odd p) (hcard : Nat.card {x // x ∈ rootsOfUnity p K} = p) (f : K ≃+* K)
     {x : k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)}
@@ -352,10 +372,11 @@ theorem unitPowerClassAction_apply_of_mem_ker_id_add {p : ℕ} [NeZero p] [Algeb
     (by rintro _ ⟨ζ, rfl⟩; exact hgen ζ) (by simp) (fun _ _ _ _ h1 h2 ↦ by simp [h1, h2, smul_add])
     (fun r _ _ h1 ↦ by simp [h1, smul_comm r]) hxmem
 
-/-- **Vanishing of odd unit eigenvectors outside `modularCyclotomicCharacter`.** For odd `p` and a
-field `k₀` that is a `ZMod p`-algebra, any vector in the `-1`-eigenspace of complex conjugation on
-`k₀ ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` on which some `f : K ≃+* K` acts by a
-scalar `a ≠ algebraMap (ZMod p) k₀ (modularCyclotomicCharacter K hcard f)` is zero. -/
+/-- *Vanishing of odd unit eigenvectors outside {name}`modularCyclotomicCharacter`.* For odd
+{lean}`p` and a field {lean}`k₀` that is a {lean}`ZMod p`-algebra, any vector in the
+$`-1`-eigenspace of complex conjugation on {lean}`k₀ ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` on
+which some {lean}`f : K ≃+* K` acts by a scalar
+{lean}`a ≠ algebraMap (ZMod p) k₀ (modularCyclotomicCharacter K hcard f)` is zero. -/
 theorem eq_zero_of_mem_ker_id_add_of_unitPowerClassAction_eq_smul {k₀ K : Type*} [Field k₀]
     [Field K] [NumberField K] [IsCMField K] {p : ℕ} [NeZero p] [Algebra (ZMod p) k₀]
     (hp : Odd p) (hcard : Nat.card {x // x ∈ rootsOfUnity p K} = p) {f : K ≃+* K} {a : k₀}
@@ -371,10 +392,12 @@ theorem eq_zero_of_mem_ker_id_add_of_unitPowerClassAction_eq_smul {k₀ K : Type
     rw [sub_smul, ← hact, ← unitPowerClassAction_apply_of_mem_ker_id_add hp hcard f hx, sub_self]
   exact (smul_eq_zero.1 h1).resolve_left (sub_ne_zero.2 hne)
 
-/-- **Dimension of the `-1`-eigenspace when `μ_p ⊆ K`.** Over a field `k` of odd prime
-characteristic `p`, if `K` contains a primitive `p`-th root of unity, then the `-1`-eigenspace of
-complex conjugation on `k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` has `k`-dimension `1`: it
-is spanned by the class of a generator of `Units.torsion K`, which is not a `p`-th power. -/
+/-- *Dimension of the $`-1`-eigenspace when $`\mu_p \subseteq K`.* Over a field $`k` of odd prime
+characteristic {lean}`p`, if {lean}`K` contains a primitive {lean}`p`-th root of unity, then the
+$`-1`-eigenspace of complex conjugation on
+$`k \otimes_{\mathbb{Z}} \operatorname{QuotSMulTop}(p, \operatorname{Additive}((\mathcal{O} K)^\times))`
+has $`k`-dimension $`1`: it is spanned by the class of a generator of {lean}`Units.torsion K`, which
+is not a {lean}`p`-th power. -/
 theorem finrank_ker_id_add_unitPowerClassAction_complexConj_of_exists_isPrimitiveRoot {k₀ K : Type*}
     [Field k₀] [Field K] [NumberField K] [IsCMField K] {p : ℕ} [Algebra (ZMod p) k₀]
     (hp : p.Prime) (hodd : p ≠ 2) (hroot : ∃ ζ : K, IsPrimitiveRoot ζ p) :
@@ -415,9 +438,10 @@ theorem finrank_ker_id_add_unitPowerClassAction_complexConj_of_exists_isPrimitiv
       simp [hv₀, hμconj, TensorProduct.tmul_neg]
   rw [hker_eq, finrank_span_singleton hv₀ne]
 
-/-- **Dimension of the `-1`-eigenspace when `μ_p ⊄ K`.** Over any nontrivial commutative ring `k`
-(`p` prime), if `K` contains no primitive `p`-th root of unity, then the `-1`-eigenspace of
-complex conjugation on `k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` has `k`-dimension `0`. -/
+/-- *Dimension of the $`-1`-eigenspace when $`\mu_p \not\subseteq K`.* Over any nontrivial
+commutative ring {lean}`k` ({lean}`p` prime), if {lean}`K` contains no primitive {lean}`p`-th root
+of unity, then the $`-1`-eigenspace of complex conjugation on
+{lean}`k ⊗[ℤ] QuotSMulTop (p : ℤ) (Additive (𝓞 K)ˣ)` has {lean}`k`-dimension $`0`. -/
 theorem finrank_ker_id_add_unitPowerClassAction_complexConj_of_not_exists_isPrimitiveRoot {p : ℕ}
     [Nontrivial k] (hp : p.Prime) (hno : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Module.finrank k

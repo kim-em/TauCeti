@@ -8,26 +8,30 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.GaussNorm
 public import TauCeti.Analysis.Convex.Sequence.Derivative
 public import TauCeti.Analysis.Convex.Sequence.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Active coefficients and finite Newton faces
 
-If the weighted coefficient norms of a nonzero series are bounded at `b ^ τ`, then at every
-smaller radius `b ^ σ` its Newton polygon has a finite face. Its absolute endpoints are the
+If the weighted coefficient norms of a nonzero series are bounded at $`b^{\tau}`, then at every
+smaller radius $`b^{\sigma}` its Newton polygon has a finite face. Its absolute endpoints are the
 first and last indices attaining the Gauss norm. The extra radius is essential: at a
 convergence boundary a finite set of active coefficients can lie on an infinite polygon ray.
 
-`PowerSeries.isFiniteFace_newtonPolygon_iff` identifies finite faces with the existing
-`IsLowestDominant` and `IsDistinguished` predicates, without introducing new active-index
-definitions. The one-sided derivatives of the real supporting value are the negatives of
-these indices; a positive-width face gives a corner. Boundedness at the larger radius
-suffices, so restrictedness there is more than is needed. Completeness is not required.
+{forward}`PowerSeries.isFiniteFace_newtonPolygon_iff` identifies finite faces with the existing
+{name}`TauCeti.PowerSeries.IsLowestDominant` and {name}`TauCeti.PowerSeries.IsDistinguished`
+predicates, without introducing new active-index definitions. The one-sided derivatives of the real
+supporting value are the negatives of these indices; a positive-width face gives a corner.
+Boundedness at the larger radius suffices, so restrictedness there is more than is needed.
+Completeness is not required.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Chapter IV §§3–4.
 -/
 
@@ -63,8 +67,8 @@ theorem exists_isFiniteFace_newtonPolygon_of_hasGaussNorm
     ((he.isSupportingLine_iff.mpr (isSupportingLine_iff_forall.mpr hd)).finite_supportingFace hστ c)
     ⟨i, he.supportingFace_subset hc hi⟩
 
-/-- A finite Newton face of slope `σ` makes the weighted coefficient norms bounded at some radius
-strictly larger than `b ^ σ`. -/
+/-- A finite Newton face of slope {lean}`σ` makes the weighted coefficient norms bounded at some
+radius strictly larger than $`b^{\sigma}`. -/
 theorem exists_lt_hasGaussNorm_of_isFiniteFace_newtonPolygon {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     ∃ τ, σ < τ ∧ f.HasGaussNorm norm (b ^ τ) := by
@@ -88,9 +92,9 @@ theorem isRestricted_of_isFiniteFace_newtonPolygon {l u : ℕ}
     ((abs_of_pos (Real.rpow_pos_of_pos (zero_lt_one.trans hb) σ)).trans_lt
       (Real.rpow_lt_rpow_of_exponent_lt hb hστ))
 
-/-- A finite Newton face of slope `σ` identifies its endpoints as the first and last active
-coefficients at `b ^ σ`. No boundedness hypothesis is needed: the face makes the weighted
-coefficients bounded at a strictly larger radius, so `f` is restricted at `b ^ σ`. -/
+/-- A finite Newton face of slope {lean}`σ` identifies its endpoints as the first and last active
+coefficients at $`b^{\sigma}`. No boundedness hypothesis is needed: the face makes the weighted
+coefficients bounded at a strictly larger radius, so {lean}`f` is restricted at $`b^{\sigma}`. -/
 theorem isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon
     {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
@@ -122,9 +126,9 @@ theorem isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon
   exact ⟨(isLowestDominant_iff_isLeast_supportingFace f v hb hv hG l).mpr hl,
     (isDistinguished_iff_isGreatest_supportingFace f v hb hv hG u).mpr hu⟩
 
-/-- At a radius `b ^ σ` strictly below a radius `b ^ τ` with bounded weighted coefficients,
-the finite Newton face has endpoints `l, u` exactly when these are the first and last active
-coefficients. -/
+/-- At a radius $`b^{\sigma}` strictly below a radius $`b^{\tau}` with bounded weighted
+coefficients, the finite Newton face has endpoints $`l, u` exactly when these are the first and last
+active coefficients. -/
 theorem isFiniteFace_newtonPolygon_iff (hf : f.HasGaussNorm norm (b ^ τ))
     (hστ : σ < τ) {l u : ℕ} :
     IsFiniteFace (f.newtonPolygon v) σ l u ↔
@@ -141,7 +145,7 @@ theorem isFiniteFace_newtonPolygon_iff (hf : f.HasGaussNorm norm (b ^ τ))
   exact hface
 
 /-- The left derivative of the real Newton supporting value is minus the first active
-coefficient index. The radius `b ^ σ` lies strictly below a radius `b ^ τ` with bounded
+coefficient index. The radius $`b^{\sigma}` lies strictly below a radius $`b^{\tau}` with bounded
 weighted coefficients. -/
 theorem hasDerivWithinAt_supportingValue_newtonPolygon_toReal_left
     (hf : f.HasGaussNorm norm (b ^ τ)) (hστ : σ < τ) {l : ℕ}
@@ -155,7 +159,7 @@ theorem hasDerivWithinAt_supportingValue_newtonPolygon_toReal_left
   exact hface.hasDerivWithinAt_supportingValue_toReal_left (f.isConvexSeq_newtonPolygon v)
 
 /-- The right derivative of the real Newton supporting value is minus the last active
-coefficient index. The radius `b ^ σ` lies strictly below a radius `b ^ τ` with bounded
+coefficient index. The radius $`b^{\sigma}` lies strictly below a radius $`b^{\tau}` with bounded
 weighted coefficients. -/
 theorem hasDerivWithinAt_supportingValue_newtonPolygon_toReal_right
     (hf : f.HasGaussNorm norm (b ^ τ)) (hστ : σ < τ) {u : ℕ}

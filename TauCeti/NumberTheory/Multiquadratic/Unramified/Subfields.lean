@@ -10,64 +10,80 @@ public import TauCeti.NumberTheory.NumberField.Inertia
 import TauCeti.Algebra.Algebra.Equiv
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramified primes in a Galois extension unramified over a quadratic subfield
 
-Let `M / ℚ` be a Galois number-field extension and let `F ⊆ M` be a quadratic intermediate field
-such that `M / F` is unramified at every finite prime. This file computes which rational primes
-ramify in the intermediate fields of `M`. Two statements come out, and together they say that the
-quadratic subfields of `M` ramified at a fixed prime `p` form a coset of those unramified at `p`.
+Let $`M / \mathbb{Q}` be a Galois number-field extension and let $`F \subseteq M` be a quadratic
+intermediate field such that $`M / F` is unramified at every finite prime. This file computes which
+rational primes ramify in the intermediate fields of $`M`. Two statements come out, and together
+they say that the quadratic subfields of $`M` ramified at a fixed prime $`p` form a coset of those
+unramified at $`p`.
 
-* **Ramification descends to `F`.** Every rational prime ramifying in an intermediate field of `M`
-  already ramifies in `F`.
-* **Two ramified square roots multiply to an unramified one.** If `√a ∈ M` and `p` ramifies in
-  `ℚ(√a)`, then `p` is unramified in `ℚ(√(ab))`, where `ℚ(√b) = F`.
+* *Ramification descends to $`F`.* Every rational prime ramifying in an intermediate field of $`M`
+  already ramifies in $`F`.
+* *Two ramified square roots multiply to an unramified one.* If $`\sqrt{a} \in M` and $`p` ramifies
+  in $`\mathbb{Q}(\sqrt{a})`, then $`p` is unramified in $`\mathbb{Q}(\sqrt{ab})`, where
+  $`\mathbb{Q}(\sqrt{b}) = F`.
 
-Both are read off the inertia subgroups of the primes `P` of `𝓞 M` above `p`: an intermediate
-field is unramified at `p` exactly when every one of them fixes it pointwise
-(`NumberField.notMem_ramifiedPrimes_iff_forall_inertia_le`). Unramifiedness of `M / F` makes such
-an inertia subgroup `I` meet `Gal(M / F)` trivially
-(`NumberField.disjoint_inertia_of_ramificationIdx_eq_one`), and `Gal(M / F)` has index two, so any
-two nonidentity elements of `I` coincide: `I` is `{1}` at an unramified prime and `{1, σ}` at a
-ramified one. Since `σ` sends a square root of a rational number to plus or minus itself,
-`σ √a = -√a` and `σ √b = -√b` give `σ (√a √b) = √a √b`, which is the second statement; and
-`σ ≠ 1` does not lie in `Gal(M / F)`, which is the first.
+Both are read off the inertia subgroups of the primes $`P` of $`\mathcal{O} M` above $`p`: an
+intermediate field is unramified at $`p` exactly when every one of them fixes it pointwise
+({name}`NumberField.notMem_ramifiedPrimes_iff_forall_inertia_le`). Unramifiedness of $`M / F` makes
+such an inertia subgroup $`I` meet $`\operatorname{Gal}(M / F)` trivially
+({name}`NumberField.disjoint_inertia_of_ramificationIdx_eq_one`), and $`\operatorname{Gal}(M / F)`
+has index two, so any two nonidentity elements of $`I` coincide: $`I` is $`\{1\}` at an unramified
+prime and $`\{1, \sigma\}` at a ramified one. Since $`\sigma` sends a square root of a rational
+number to plus or minus itself, $`\sigma \sqrt{a} = -\sqrt{a}` and $`\sigma \sqrt{b} = -\sqrt{b}`
+give $`\sigma (\sqrt{a} \sqrt{b}) = \sqrt{a} \sqrt{b}`, which is the second statement; and
+$`\sigma \ne 1` does not lie in $`\operatorname{Gal}(M / F)`, which is the first.
 
-For the second statement, the element of `I` negating `√a` is supplied at every prime above `p`
-by `TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`.
+For the second statement, the element of $`I` negating $`\sqrt{a}` is supplied at every prime above
+$`p` by {name}`TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`.
 
-The arithmetic form of both statements is stated with `fundamentalDiscriminant`, using that the
-discriminant of `ℚ(√a)` for squarefree `a` is `fundamentalDiscriminant a`
-(`TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant`). It constrains the
-prime discriminants of a quadratic subfield of `M` by those of `F`, which is the arithmetic half of
-the maximality proof for the candidate genus field. The field-theoretic half is
-`TauCeti.Multiquadratic.exists_squarefree_root_adjoin_range_eq_top_of_isUnramifiedIn_over_quadratic`
-in `TauCeti/NumberTheory/Multiquadratic/Unramified/Basic.lean`, which presents such an `M` as a
-multiquadratic field.
+The arithmetic form of both statements is stated with
+{forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant`, using that the discriminant
+of $`\mathbb{Q}(\sqrt{a})` for squarefree $`a` is
+{forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant a`
+({name}`TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant`). It constrains
+the prime discriminants of a quadratic subfield of $`M` by those of $`F`, which is the arithmetic
+half of the maximality proof for the candidate genus field. The field-theoretic half is
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Unramified.Basic")}`TauCeti.Multiquadratic.exists_squarefree_root_adjoin_range_eq_top_of_isUnramifiedIn_over_quadratic`
+in {module -checked}`TauCeti.NumberTheory.Multiquadratic.Unramified.Basic`, which presents such an
+$`M` as a multiquadratic field.
 
 This is the classical argument in the genus-field construction; see D. A. Cox, *Primes of the Form
-x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+x² + ny²*, §6.A, and F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 
 ## Main results
 
-In the namespace `TauCeti.Multiquadratic`:
+In the namespace TauCeti.Multiquadratic:
 
-* `ramifiedPrimes_subset_of_isUnramifiedIn`: a prime ramifying in an intermediate field ramifies
-  in the quadratic subfield.
-* `notMem_ramifiedPrimes_adjoin_mul`: a prime ramifying in `ℚ(√a)` is unramified in `ℚ(√(ab))`.
-* `dvd_fundamentalDiscriminant_base_of_dvd_subfield` and
-  `not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield`: the arithmetic forms.
+* {forward (full := TauCeti.Multiquadratic.ramifiedPrimes_subset_of_isUnramifiedIn)}`ramifiedPrimes_subset_of_isUnramifiedIn`:
+  a prime ramifying in an intermediate field ramifies in the quadratic subfield.
+* {forward (full := TauCeti.Multiquadratic.notMem_ramifiedPrimes_adjoin_mul)}`notMem_ramifiedPrimes_adjoin_mul`:
+  a prime ramifying in $`\mathbb{Q}(\sqrt{a})` is unramified in $`\mathbb{Q}(\sqrt{ab})`.
+* {forward (full := TauCeti.Multiquadratic.dvd_fundamentalDiscriminant_base_of_dvd_subfield)}`dvd_fundamentalDiscriminant_base_of_dvd_subfield`
+  and
+  {forward (full := TauCeti.Multiquadratic.not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield)}`not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield`:
+  the arithmetic forms.
 
 ## Provenance
 
 Independently reconstructed. The multiquadratic square-class machinery migrated from
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance) (the formalization of
-L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture) — `sqrtTower`,
-`mem_sup_adjoin_sq`, `squareClass_of_sqrt_mem`, `sqrtTower_finrank`, `exists_transversal_family`
-and `units_sq_index_le` — is not used here: this file is inertia theory over the Galois
-group of `M / ℚ`, resting on Mathlib's `Ideal.inertia` and on
-`TauCeti/NumberTheory/NumberField/Inertia.lean`.
+[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance) (the formalization of L.
+Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture) —
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.SquareClass.Basic")}`TauCeti.Multiquadratic.sqrtTower`,
+{name (scope := "TauCeti.FieldTheory.IntermediateField.Quadratic")}`TauCeti.IntermediateField.mem_sup_adjoin_sq`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.SquareClass.Basic")}`TauCeti.Multiquadratic.squareClass_of_sqrt_mem`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.SquareClass.Basic")}`TauCeti.Multiquadratic.sqrtTower_finrank`,
+{name (scope := "TauCeti.NumberTheory.DedekindDomain.Transversal")}`TauCeti.IsDedekindDomain.exists_transversal_family`
+and
+{name (scope := "TauCeti.NumberTheory.EffectiveBounds.UnitSquares.Basic")}`TauCeti.NumberField.units_sq_index_le`
+— is not used here: this file is inertia theory over the Galois group of $`M / \mathbb{Q}`, resting
+on Mathlib's {name}`Ideal.inertia` and on {module}`TauCeti.NumberTheory.NumberField.Inertia`.
 -/
 
 public section
@@ -80,8 +96,8 @@ namespace TauCeti.Multiquadratic
 
 variable {M : Type*} [Field M] [NumberField M] [IsGalois ℚ M]
 
-/-- The inertia subgroup at a prime above `p` meets `Gal(M / F)` trivially when `M / F` is
-unramified at every finite prime. -/
+/-- The inertia subgroup at a prime above {lean}`p` meets $`\operatorname{Gal}(M / F)` trivially
+when $`M / F` is unramified at every finite prime. -/
 private theorem disjoint_inertia (F : IntermediateField ℚ M)
     (hunr : ∀ q : Ideal (𝓞 F), q.IsPrime → q ≠ ⊥ → Algebra.IsUnramifiedIn (𝓞 M) q)
     {p : ℕ} (hp : p.Prime) (P : Ideal (𝓞 M)) (hP : P.IsPrime)
@@ -97,13 +113,15 @@ private theorem disjoint_inertia (F : IntermediateField ℚ M)
     (fixingSubgroup (M ≃ₐ[ℚ] M) (F : Set M)) P hP
     ((hunr (P.under (𝓞 F)) inferInstance hq).ramificationIdx_eq_one inferInstance)
 
-/-- **Ramification descends to the quadratic subfield.** Let `M / ℚ` be Galois, let `F ⊆ M` be an
-intermediate field such that `M / F` is unramified at every finite prime, and let `E ⊆ M` be any
-intermediate field. Then every rational prime ramifying in `E` ramifies in `F`.
+/-- *Ramification descends to the quadratic subfield.* Let $`M / \mathbb{Q}` be Galois, let
+$`F \subseteq M` be an intermediate field such that $`M / F` is unramified at every finite prime,
+and let $`E \subseteq M` be any intermediate field. Then every rational prime ramifying in {lean}`E`
+ramifies in {lean}`F`.
 
-Were such a prime unramified in `F`, the inertia subgroup of every prime `P` of `𝓞 M` above it
-would be contained in `Gal(M / F)`; being also disjoint from `Gal(M / F)` it would be trivial,
-hence contained in `Gal(M / E)`, and the prime would be unramified in `E`. -/
+Were such a prime unramified in {lean}`F`, the inertia subgroup of every prime $`P` of {lean}`𝓞 M`
+above it would be contained in $`\operatorname{Gal}(M / F)`; being also disjoint from
+$`\operatorname{Gal}(M / F)` it would be trivial, hence contained in $`\operatorname{Gal}(M / E)`,
+and the prime would be unramified in {lean}`E`. -/
 theorem ramifiedPrimes_subset_of_isUnramifiedIn (F E : IntermediateField ℚ M)
     (hunr : ∀ q : Ideal (𝓞 F), q.IsPrime → q ≠ ⊥ → Algebra.IsUnramifiedIn (𝓞 M) q) :
     ramifiedPrimes E ⊆ ramifiedPrimes F := by
@@ -120,17 +138,19 @@ theorem ramifiedPrimes_subset_of_isUnramifiedIn (F E : IntermediateField ℚ M)
   rw [(disjoint_inertia F hunr hp P hP hPp).eq_bot_of_le hle]
   exact bot_le
 
-/-- **Two ramified square roots multiply to an unramified one.** Let `M / ℚ` be Galois, let
-`y ∈ M` be a square root of a rational number generating a quadratic subfield `ℚ(y)`, and suppose
-`M / ℚ(y)` is unramified at every finite prime. Let `x ∈ M` be a square root of a rational number.
-If a rational prime `p` ramifies in `ℚ(x)`, then it is unramified in `ℚ(r x y)` for every
-rational `r`.
+/-- *Two ramified square roots multiply to an unramified one.* Let $`M / \mathbb{Q}` be Galois, let
+$`y \in M` be a square root of a rational number generating a quadratic subfield $`\mathbb{Q}(y)`,
+and suppose $`M / \mathbb{Q}(y)` is unramified at every finite prime. Let $`x \in M` be a square
+root of a rational number. If a rational prime {lean}`p` ramifies in $`\mathbb{Q}(x)`, then it is
+unramified in $`\mathbb{Q}(r x y)` for every rational {lean}`r`.
 
-Let `P` be a prime above `p`, with inertia subgroup `I`. Ramification in `ℚ(x)` gives some
-`τ ∈ I` with `τ x = -x` (`TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`). As `I` is
-disjoint from `Gal(M / ℚ(y))`, which has index two, any two nonidentity elements of `I` coincide:
-a nonidentity `σ ∈ I` satisfies `σ τ = 1`, so `σ x = -x`, while `σ ∉ Gal(M / ℚ(y))` forces
-`σ y = -y`. Thus `σ` fixes `x y`, and `I` fixes `ℚ(r x y)` pointwise. -/
+Let $`P` be a prime above {lean}`p`, with inertia subgroup $`I`. Ramification in $`\mathbb{Q}(x)`
+gives some $`\tau \in I` with $`\tau x = -x`
+({name}`TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`). As $`I` is disjoint from
+$`\operatorname{Gal}(M / \mathbb{Q}(y))`, which has index two, any two nonidentity elements of $`I`
+coincide: a nonidentity $`\sigma \in I` satisfies $`\sigma \tau = 1`, so $`\sigma x = -x`, while
+$`\sigma \notin \operatorname{Gal}(M / \mathbb{Q}(y))` forces $`\sigma y = -y`. Thus $`\sigma` fixes
+{lean}`x * y`, and $`I` fixes $`\mathbb{Q}(r x y)` pointwise. -/
 theorem notMem_ramifiedPrimes_adjoin_mul {x y : M} {a b : ℚ}
     (hx : x ^ 2 = algebraMap ℚ M a) (hy : y ^ 2 = algebraMap ℚ M b)
     (hdeg : Module.finrank ℚ (adjoin ℚ {y} : IntermediateField ℚ M) = 2)
@@ -184,9 +204,10 @@ theorem notMem_ramifiedPrimes_adjoin_mul {x y : M} {a b : ℚ}
       exact hfix)
   rw [map_mul, map_mul, AlgEquiv.commutes, hσx, hσy, neg_mul_neg]
 
-/-- **A ramified prime of a quadratic subfield ramifies in the quadratic base.** In a Galois
-`M / ℚ` unramified over `ℚ(√d)` at every finite prime, every prime dividing the discriminant of a
-quadratic subfield `ℚ(√a)` divides the discriminant of `ℚ(√d)`. -/
+/-- *A ramified prime of a quadratic subfield ramifies in the quadratic base.* In a Galois
+$`M / \mathbb{Q}` unramified over $`\mathbb{Q}(\sqrt{d})` at every finite prime, every prime
+dividing the discriminant of a quadratic subfield $`\mathbb{Q}(\sqrt{a})` divides the discriminant
+of $`\mathbb{Q}(\sqrt{d})`. -/
 theorem dvd_fundamentalDiscriminant_base_of_dvd_subfield {x y : M} {a d : ℤ}
     (hsfa : Squarefree a) (hsfd : Squarefree d)
     (hx : x ^ 2 = algebraMap ℤ M a) (hy : y ^ 2 = algebraMap ℤ M d)
@@ -198,10 +219,10 @@ theorem dvd_fundamentalDiscriminant_base_of_dvd_subfield {x y : M} {a d : ℤ}
   exact ramifiedPrimes_subset_of_isUnramifiedIn _ _ hunr
     ((mem_ramifiedPrimes_adjoin_iff_dvd_fundamentalDiscriminant hsfa hx hp).mpr hdvd)
 
-/-- **The product of two square roots is unramified where the first one ramifies.** In a Galois
-`M / ℚ` unramified over the quadratic field `ℚ(√d)` at every finite prime, if `c` is a squarefree
-integer in the square class of `a * d` then no prime dividing the discriminant of `ℚ(√a)` divides
-the discriminant of `ℚ(√c)`. -/
+/-- *The product of two square roots is unramified where the first one ramifies.* In a Galois
+$`M / \mathbb{Q}` unramified over the quadratic field $`\mathbb{Q}(\sqrt{d})` at every finite prime,
+if {lean}`c` is a squarefree integer in the square class of $`a \cdot d` then no prime dividing the
+discriminant of $`\mathbb{Q}(\sqrt{a})` divides the discriminant of $`\mathbb{Q}(\sqrt{c})`. -/
 theorem not_dvd_fundamentalDiscriminant_mul_of_dvd_subfield {x y : M} {a d c e : ℤ}
     (hsfa : Squarefree a) (hsfc : Squarefree c)
     (hx : x ^ 2 = algebraMap ℤ M a) (hy : y ^ 2 = algebraMap ℤ M d)

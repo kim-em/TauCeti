@@ -10,48 +10,61 @@ public import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.GaussSum
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import TauCeti.FieldTheory.IntermediateField.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A quadratic field lies in the cyclotomic field of its discriminant
 
-Let `D` be a fundamental discriminant. The quadratic field `ℚ(√D)` lies in the cyclotomic field
-`ℚ(ζ_|D|)`: inside any field `L` of characteristic zero, an intermediate field of `L / ℚ` holding a
-primitive `N`-th root of unity with `|D| ∣ N` contains both square roots of `D`. For a squarefree
-integer `d` this says `ℚ(√d) ⊆ ℚ(ζ_|D|)` with `D = fundamentalDiscriminant d`, which is `d` or
-`4d`. The same level carries the whole genus field: the compositum of the quadratic fields of the
-prime discriminants dividing `D` also lies in `ℚ(ζ_|D|)`.
+Let $`D` be a fundamental discriminant. The quadratic field $`\mathbb{Q}(\sqrt{D})` lies in the
+cyclotomic field $`\mathbb{Q}(\zeta_{|D|})`: inside any field $`L` of characteristic zero, an
+intermediate field of $`L / \mathbb{Q}` holding a primitive $`N`-th root of unity with $`|D| \mid N`
+contains both square roots of $`D`. For a squarefree integer $`d` this says
+$`\mathbb{Q}(\sqrt{d}) \subseteq \mathbb{Q}(\zeta_{|D|})` with
+{forward_lean (ns := TauCeti.Multiquadratic)}`D = fundamentalDiscriminant d`, which is $`d` or
+$`4d`. The same level carries the whole genus field: the compositum of the quadratic fields of the
+prime discriminants dividing $`D` also lies in $`\mathbb{Q}(\zeta_{|D|})`.
 
-This sharpens `TauCeti.Multiquadratic.mem_of_sq_eq_intCast`, which asks for the order `4 |m|`
-for a square root of an integer `m`. That order is never needed for a fundamental discriminant:
-`√-3` already lies in `ℚ(ζ₃)` and `√5` in `ℚ(ζ₅)`, where the cruder bound asks for `ζ₁₂` and
-`ζ₂₀`. Classically `|D|` is the conductor of `ℚ(√D)`, the least such level; this file proves the
-containment only, not the minimality.
+This sharpens
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Cyclotomic.Embedding")}`TauCeti.Multiquadratic.mem_of_sq_eq_intCast`,
+which asks for the order $`4 |m|` for a square root of an integer $`m`. That order is never needed
+for a fundamental discriminant: $`\sqrt{-}3` already lies in $`\mathbb{Q}(\zeta_3)` and $`\sqrt{5}`
+in $`\mathbb{Q}(\zeta_5)`, where the cruder bound asks for $`\zeta_{12}` and $`\zeta_{20}`.
+Classically $`|D|` is the conductor of $`\mathbb{Q}(\sqrt{D})`, the least such level; this file
+proves the containment only, not the minimality.
 
 The proof is factor by factor. A fundamental discriminant is a product of prime discriminants
-(`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`), each of which divides it. An odd
-prime discriminant `p*` has a square root in `ℚ(ζ_p)`, namely a quadratic Gauss sum
-(`exists_mem_sq_eq_oddPrimeDiscriminant`); the even prime discriminants `-4`, `8`, `-8` have
-square roots in `ℚ(ζ₄)` and `ℚ(ζ₈)` (`exists_mem_sq_eq_neg_one`, `exists_mem_sq_eq_two`,
-`exists_mem_sq_eq_neg_two`). Multiplying these square roots together gives one of `D`.
+({name}`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`), each of which divides it. An odd
+prime discriminant $`p^*` has a square root in $`\mathbb{Q}(\zeta_p)`, namely a quadratic Gauss sum
+({name (full := TauCeti.Multiquadratic.exists_mem_sq_eq_oddPrimeDiscriminant)}`exists_mem_sq_eq_oddPrimeDiscriminant`);
+the even prime discriminants $`-4`, $`8`, $`-8` have square roots in $`\mathbb{Q}(\zeta_4)` and
+$`\mathbb{Q}(\zeta_8)`
+({name (full := TauCeti.Multiquadratic.exists_mem_sq_eq_neg_one)}`exists_mem_sq_eq_neg_one`,
+{name (full := TauCeti.Multiquadratic.exists_mem_sq_eq_two)}`exists_mem_sq_eq_two`,
+{name (full := TauCeti.Multiquadratic.exists_mem_sq_eq_neg_two)}`exists_mem_sq_eq_neg_two`).
+Multiplying these square roots together gives one of $`D`.
 
 For the classical account see K. Ireland and M. Rosen, *A Classical Introduction to Modern Number
-Theory*, Chapter 6, and D. A. Cox, *Primes of the Form x² + ny²*, §6.A.
+Theory*, Chapter 6, and D. A. Cox, _Primes of the Form x² + ny²_, §6.A.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.mem_of_sq_eq_primeDiscriminantRadicand`: the square roots of the radicand
-  of a prime discriminant `P` lie in any field holding a primitive `N`-th root of unity with
-  `|P| ∣ N`.
-* `TauCeti.Multiquadratic.mem_of_sq_eq_of_isFundamentalDiscr`: the square roots of a
-  fundamental discriminant `D` lie in any field holding a primitive `N`-th root of unity with
-  `|D| ∣ N`.
-* `TauCeti.Multiquadratic.mem_of_sq_eq_of_squarefree`: the square roots of a squarefree integer
-  `d` lie in any such field with `|fundamentalDiscriminant d| ∣ N`.
-* `TauCeti.Multiquadratic.candidateGenusField_le_of_isPrimitiveRoot`: the same containment for the
-  prime-discriminant compositum `candidateGenusField`.
-* `TauCeti.Multiquadratic.adjoin_simple_le_adjoin_exp_of_isFundamentalDiscr` and
-  `TauCeti.Multiquadratic.candidateGenusField_le_adjoin_exp`: over `ℂ`, the quadratic field and
-  the prime-discriminant compositum lie in `ℚ(exp (2πi / |D|))`.
+* {forward}`TauCeti.Multiquadratic.mem_of_sq_eq_primeDiscriminantRadicand`: the square roots of the
+  radicand of a prime discriminant $`P` lie in any field holding a primitive $`N`-th root of unity
+  with $`|P| \mid N`.
+* {forward}`TauCeti.Multiquadratic.mem_of_sq_eq_of_isFundamentalDiscr`: the square roots of a
+  fundamental discriminant $`D` lie in any field holding a primitive $`N`-th root of unity with
+  $`|D| \mid N`.
+* {forward}`TauCeti.Multiquadratic.mem_of_sq_eq_of_squarefree`: the square roots of a squarefree
+  integer $`d` lie in any such field with
+  {forward_lean (ns := TauCeti.Multiquadratic)}`|fundamentalDiscriminant d| ∣ N`.
+* {forward}`TauCeti.Multiquadratic.candidateGenusField_le_of_isPrimitiveRoot`: the same containment
+  for the prime-discriminant compositum
+  {forward_lean (ns := TauCeti.Multiquadratic)}`candidateGenusField`.
+* {forward}`TauCeti.Multiquadratic.adjoin_simple_le_adjoin_exp_of_isFundamentalDiscr` and
+  {forward}`TauCeti.Multiquadratic.candidateGenusField_le_adjoin_exp`: over $`\mathbb{C}`, the
+  quadratic field and the prime-discriminant compositum lie in $`\mathbb{Q}(\exp(2\pi i / |D|))`.
 -/
 
 public section
@@ -62,10 +75,11 @@ namespace TauCeti.Multiquadratic
 
 variable {L : Type*} [Field L] [CharZero L] {F : IntermediateField ℚ L} {ζ : L} {N : ℕ}
 
-/-- **A root of unity of order divisible by `|P|` carries a square root of the radicand of the
-prime discriminant `P`.** The radicands of `-4`, `8`, `-8` are `-1`, `2`, `-2`, whose square roots
-come from a primitive fourth or eighth root of unity; the radicand of an odd prime discriminant
-`p*` is `p*` itself, whose square root is a Gauss sum over a primitive `p`-th root of unity. -/
+/-- *A root of unity of order divisible by $`|P|` carries a square root of the radicand of the prime
+discriminant {lean}`P`.* The radicands of $`-4`, $`8`, $`-8` are $`-1`, $`2`, $`-2`, whose square
+roots come from a primitive fourth or eighth root of unity; the radicand of an odd prime
+discriminant $`p^*` is $`p^*` itself, whose square root is a Gauss sum over a primitive $`p`-th root
+of unity. -/
 theorem exists_mem_sq_eq_primeDiscriminantRadicand (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (hmem : ζ ∈ F) {P : ℤ} (hP : IsPrimeDiscriminant P) (hdvd : P.natAbs ∣ N) :
     ∃ x ∈ F, x ^ 2 = (primeDiscriminantRadicand P : L) := by
@@ -88,8 +102,8 @@ theorem exists_mem_sq_eq_primeDiscriminantRadicand (hN : 0 < N) (hζ : IsPrimiti
     exact exists_mem_sq_eq_oddPrimeDiscriminant hp (hodd.ne_two_of_dvd_nat dvd_rfl)
       (hζ.pow hN (Nat.div_mul_cancel hpN).symm) (pow_mem hmem _)
 
-/-- **Every square root of the radicand of a prime discriminant `P` lies in a field of roots of
-unity of order divisible by `|P|`.** -/
+/-- *Every square root of the radicand of a prime discriminant {lean}`P` lies in a field of roots of
+unity of order divisible by $`|P|`.* -/
 theorem mem_of_sq_eq_primeDiscriminantRadicand (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (hmem : ζ ∈ F) {P : ℤ} (hP : IsPrimeDiscriminant P) (hdvd : P.natAbs ∣ N) {x : L}
     (hx : x ^ 2 = (primeDiscriminantRadicand P : L)) : x ∈ F := by
@@ -97,8 +111,8 @@ theorem mem_of_sq_eq_primeDiscriminantRadicand (hN : 0 < N) (hζ : IsPrimitiveRo
   rcases eq_or_eq_neg_of_sq_eq_sq x y (hx.trans hy.symm) with rfl | rfl
   exacts [hyF, neg_mem hyF]
 
-/-- **A root of unity of order divisible by `|P|` carries a square root of the prime discriminant
-`P`.** The prime discriminant is its radicand, or four times its radicand in the even cases. -/
+/-- *A root of unity of order divisible by $`|P|` carries a square root of the prime discriminant
+{lean}`P`.* The prime discriminant is its radicand, or four times its radicand in the even cases. -/
 theorem exists_mem_sq_eq_of_isPrimeDiscriminant (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (hmem : ζ ∈ F) {P : ℤ} (hP : IsPrimeDiscriminant P) (hdvd : P.natAbs ∣ N) :
     ∃ x ∈ F, x ^ 2 = (P : L) := by
@@ -111,9 +125,9 @@ theorem exists_mem_sq_eq_of_isPrimeDiscriminant (hN : 0 < N) (hζ : IsPrimitiveR
     push_cast
     ring
 
-/-- **A root of unity of order divisible by `|D|` carries a square root of the fundamental
-discriminant `D`.** The square roots of the prime-discriminant factors of `D` multiply together;
-each factor divides `D`, so its absolute value divides the order. -/
+/-- *A root of unity of order divisible by $`|D|` carries a square root of the fundamental
+discriminant {lean}`D`.* The square roots of the prime-discriminant factors of {lean}`D` multiply
+together; each factor divides {lean}`D`, so its absolute value divides the order. -/
 theorem exists_mem_sq_eq_of_isFundamentalDiscr (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (hmem : ζ ∈ F) {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hdvd : D.natAbs ∣ N) :
     ∃ x ∈ F, x ^ 2 = (D : L) := by
@@ -124,8 +138,9 @@ theorem exists_mem_sq_eq_of_isFundamentalDiscr (hN : 0 < N) (hζ : IsPrimitiveRo
     exact ⟨⟨x, hxF⟩, Subtype.ext (by simp [← sq, hx])⟩
   exact ⟨r, r.property, by simpa [sq] using congrArg ((↑) : F → L) hr.symm⟩
 
-/-- **Every square root of a fundamental discriminant `D` lies in a field of roots of unity of order
-divisible by `|D|`.** In particular `ℚ(√D) ⊆ ℚ(ζ_|D|)`. -/
+/-- *Every square root of a fundamental discriminant {lean}`D` lies in a field of roots of unity of
+order divisible by $`|D|`.* In particular $`\mathbb{Q}(\sqrt{D}) \subseteq \mathbb{Q}(\zeta_{|D|})`.
+-/
 theorem mem_of_sq_eq_of_isFundamentalDiscr (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (hmem : ζ ∈ F) {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hdvd : D.natAbs ∣ N) {x : L}
     (hx : x ^ 2 = (D : L)) : x ∈ F := by
@@ -133,10 +148,10 @@ theorem mem_of_sq_eq_of_isFundamentalDiscr (hN : 0 < N) (hζ : IsPrimitiveRoot �
   rcases eq_or_eq_neg_of_sq_eq_sq x y (hx.trans hy.symm) with rfl | rfl
   exacts [hyF, neg_mem hyF]
 
-/-- **Every square root of a squarefree integer `d` lies in a field of roots of unity of order
-divisible by the absolute value of its fundamental discriminant.** Since
-`fundamentalDiscriminant d = c² d` with `c ∈ {1, 2}`, a square root `x` of `d` gives the square
-root `c x` of the fundamental discriminant. -/
+/-- *Every square root of a squarefree integer {lean}`d` lies in a field of roots of unity of order
+divisible by the absolute value of its fundamental discriminant.* Since
+$`\operatorname{fundamentalDiscriminant}(d) = c^2(d)` with $`c \in \{1, 2\}`, a square root
+{lean}`x` of {lean}`d` gives the square root $`c x` of the fundamental discriminant. -/
 theorem mem_of_sq_eq_of_squarefree (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N) (hmem : ζ ∈ F)
     {d : ℤ} (hd : Squarefree d) (hdvd : (fundamentalDiscriminant d).natAbs ∣ N) {x : L}
     (hx : x ^ 2 = (d : L)) : x ∈ F := by
@@ -149,9 +164,10 @@ theorem mem_of_sq_eq_of_squarefree (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N) (hm
   rw [hxeq]
   exact div_mem hcx (intCast_mem F c)
 
-/-- **The candidate genus field of `ℚ(√d)` lies in any field of roots of unity of order divisible
-by the absolute value of the fundamental discriminant of `d`.** Each of its generators is a square
-root of the radicand of a prime discriminant dividing `fundamentalDiscriminant d`. -/
+/-- *The candidate genus field of $`\mathbb{Q}(\sqrt{d})` lies in any field of roots of unity of
+order divisible by the absolute value of the fundamental discriminant of {lean}`d`.* Each of its
+generators is a square root of the radicand of a prime discriminant dividing
+{lean}`fundamentalDiscriminant d`. -/
 theorem candidateGenusField_le_of_isPrimitiveRoot {d : ℤ} (hd : Squarefree d)
     {F : IntermediateField ℚ ℂ} {ζ : ℂ} (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N) (hmem : ζ ∈ F)
     (hdvd : (fundamentalDiscriminant d).natAbs ∣ N) : candidateGenusField hd ≤ F := by
@@ -163,10 +179,11 @@ theorem candidateGenusField_le_of_isPrimitiveRoot {d : ℤ} (hd : Squarefree d)
   rw [← hprod] at hdvd
   exact (Int.natAbs_dvd_natAbs.mpr (Finset.dvd_prod_of_mem _ P.property)).trans hdvd
 
-/-! ### Over `ℂ`: the cyclotomic field `ℚ(exp (2πi / |D|))` -/
+/-! ### Over $`\mathbb{C}`: the cyclotomic field $`\mathbb{Q}(\exp(2\pi i / |D|))` -/
 
-/-- **A quadratic field lies in the cyclotomic field of its discriminant.** For a fundamental
-discriminant `D` and a complex square root `x` of `D`, `ℚ(x) ⊆ ℚ(exp (2πi / |D|))`. -/
+/-- *A quadratic field lies in the cyclotomic field of its discriminant.* For a fundamental
+discriminant {lean}`D` and a complex square root {lean}`x` of {lean}`D`,
+$`\mathbb{Q}(x) \subseteq \mathbb{Q}(\exp(2\pi i / |D|))`. -/
 theorem adjoin_simple_le_adjoin_exp_of_isFundamentalDiscr {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) {x : ℂ} (hx : x ^ 2 = (D : ℂ)) :
     ℚ⟮x⟯ ≤ ℚ⟮Complex.exp (2 * Real.pi * Complex.I / (D.natAbs : ℂ))⟯ := by
@@ -175,9 +192,10 @@ theorem adjoin_simple_le_adjoin_exp_of_isFundamentalDiscr {D : ℤ}
   exact mem_of_sq_eq_of_isFundamentalDiscr hN (Complex.isPrimitiveRoot_exp _ hN.ne')
     (mem_adjoin_simple_self ℚ _) hD dvd_rfl hx
 
-/-- **The candidate genus field of `ℚ(√d)` lies in the cyclotomic field of the discriminant.** For
-squarefree `d` with fundamental discriminant `D`, the compositum of the quadratic fields of the
-prime discriminants dividing `D` is contained in `ℚ(exp (2πi / |D|))`. -/
+/-- *The candidate genus field of $`\mathbb{Q}(\sqrt{d})` lies in the cyclotomic field of the
+discriminant.* For squarefree {lean}`d` with fundamental discriminant $`D`, the compositum of the
+quadratic fields of the prime discriminants dividing $`D` is contained in
+$`\mathbb{Q}(\exp(2\pi i / |D|))`. -/
 theorem candidateGenusField_le_adjoin_exp {d : ℤ} (hd : Squarefree d) :
     candidateGenusField hd ≤
       ℚ⟮Complex.exp (2 * Real.pi * Complex.I / ((fundamentalDiscriminant d).natAbs : ℂ))⟯ := by
@@ -186,7 +204,7 @@ theorem candidateGenusField_le_adjoin_exp {d : ℤ} (hd : Squarefree d) :
   exact candidateGenusField_le_of_isPrimitiveRoot hd hN (Complex.isPrimitiveRoot_exp _ hN.ne')
     (mem_adjoin_simple_self ℚ _) dvd_rfl
 
-/-- **Worked example: `√-3 ∈ ℚ(ζ₃)`.** The fundamental discriminant `-3` needs only a primitive cube
+/-- *Worked example: `√-3 ∈ ℚ(ζ₃)`.* The fundamental discriminant `-3` needs only a primitive cube
 root of unity, where the bound `4 |m|` of `mem_of_sq_eq_intCast` asks for a twelfth root. -/
 example {ζ x : L} (hζ : IsPrimitiveRoot ζ 3) (hx : x ^ 2 = -3) : x ∈ ℚ⟮ζ⟯ := by
   have h3 : oddPrimeDiscriminant 3 = -3 := oddPrimeDiscriminant_of_mod_four_eq_three (by norm_num)
@@ -197,7 +215,7 @@ example {ζ x : L} (hζ : IsPrimitiveRoot ζ 3) (hx : x ^ 2 = -3) : x ∈ ℚ⟮
   push_cast
   ring
 
-/-! ### Inside a cyclotomic subfield of `ℂ` of level `|D|` -/
+/-! ### Inside a cyclotomic subfield of $`\mathbb{C}` of level $`|D|` -/
 
 section Cyclotomic
 
@@ -207,8 +225,8 @@ variable {d : ℤ} (hd : Squarefree d) (K : IntermediateField ℚ ℂ)
   [IsCyclotomicExtension {(∏ P ∈ genusPrimeDiscriminants hd, P).natAbs} ℚ K]
 
 include K in
-/-- **Every chosen root of the candidate genus field lies in a cyclotomic subfield of `ℂ` of
-level `|D|`.** -/
+/-- *Every chosen root of the candidate genus field lies in a cyclotomic subfield of $`\mathbb{C}`
+of level $`|D|`.* -/
 theorem genusFieldRoot_mem_of_isCyclotomicExtension
     (P : {P // P ∈ genusPrimeDiscriminants hd}) : genusFieldRoot hd P ∈ K := by
   have hne := neZero_natAbs_prod_of_forall_isPrimeDiscriminant (genusPrimeDiscriminants_spec hd).1
@@ -220,8 +238,8 @@ theorem genusFieldRoot_mem_of_isCyclotomicExtension
     (genusFieldRoot_mem_candidateGenusField hd P)
   rw [(genusPrimeDiscriminants_spec hd).2.2]
 
-/-- The rational scalar turning the chosen root of the radicand of `P` into a root of `P`
-itself: `2` when `P` is an even prime discriminant, `1` otherwise. -/
+/-- The rational scalar turning the chosen root of the radicand of {lean}`P` into a root of
+{lean}`P` itself: $`2` when {lean}`P` is an even prime discriminant, $`1` otherwise. -/
 private noncomputable def genusFieldRootScale (P : {P // P ∈ genusPrimeDiscriminants hd}) : ℚ :=
   if (P : ℤ) = 4 * primeDiscriminantRadicand P then 2 else 1
 
@@ -232,7 +250,8 @@ private theorem genusFieldRootScale_ne_zero (P : {P // P ∈ genusPrimeDiscrimin
   split_ifs <;> norm_num
 
 include K in
-/-- A square root of the prime discriminant `P` itself, inside the cyclotomic field `K`. -/
+/-- A square root of the prime discriminant {lean}`P` itself, inside the cyclotomic field {lean}`K`.
+-/
 noncomputable def genusFieldRootOfPrimeDiscriminant
     (P : {P // P ∈ genusPrimeDiscriminants hd}) : K :=
   ⟨algebraMap ℚ ℂ (genusFieldRootScale hd P) * genusFieldRoot hd P,
@@ -265,9 +284,10 @@ private theorem coe_genusFieldRootOfPrimeDiscriminant
     ring
 
 include K in
-/-- **The rescaled roots generate the candidate genus field.** Viewed in `ℂ`, the compositum of the
-square roots of the prime discriminants dividing `D` is the candidate genus field of `ℚ(√d)`: each
-rescaled root is a rational multiple of a chosen root and conversely. -/
+/-- *The rescaled roots generate the candidate genus field.* Viewed in $`\mathbb{C}`, the compositum
+of the square roots of the prime discriminants dividing $`D` is the candidate genus field of
+$`\mathbb{Q}(\sqrt{d})`: each rescaled root is a rational multiple of a chosen root and conversely.
+-/
 theorem map_adjoin_range_genusFieldRootOfPrimeDiscriminant :
     (adjoin ℚ (Set.range (genusFieldRootOfPrimeDiscriminant hd K))).map K.val =
       candidateGenusField hd := by

@@ -21,114 +21,132 @@ import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbour residues, step weights and place signs of a CM field
 
-Let `E` be a CM field with complex conjugation `x ↦ conj x`, `𝔸_f` its finite adeles and `Ô`
-the integral ones. Conjugation permutes the finite places, `w ↦ conj w`; a finite place `w` is
-*split* if `conj w ≠ w`. At a finite place `w` write `E_w`, `O_w`, `𝔪_w`, `k_w` for the
-completion, its integers, their maximal ideal and the residue field, and `q_w = #k_w`, the
-absolute norm of `w`.
+Let $`E` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)`, $`\mathbb{A}_f`
+its finite adeles and {forward_lean}`Ô` the integral ones. Conjugation permutes the finite places,
+$`w \mapsto \operatorname{conj}(w)`; a finite place $`w` is _split_ if
+$`\operatorname{conj}(w) \ne w`. At a finite place $`w` write $`E_w`, $`O_w`, $`\mathfrak{m}_w`,
+$`k_w` for the completion, its integers, their maximal ideal and the residue field, and
+$`q_w = \# k_w`, the absolute norm of $`w`.
 
-Kneser's neighbour method for the standard hermitian lattice `Ô^n` moves a lattice one step
-towards the standard lattice by a quasi-reflection at one place `w`. The quasi-reflections needed
-at `w` are indexed by the *steps* at `w` (`IsDedekindDomain.HeightOneSpectrum.neighborSteps`): a
-line of `k_w^n` together with a *residue*, an element of
+Kneser's neighbour method for the standard hermitian lattice $`\hat{O}^n` moves a lattice one step
+towards the standard lattice by a quasi-reflection at one place $`w`. The quasi-reflections needed
+at $`w` are indexed by the _steps_ at $`w`
+({forward}`IsDedekindDomain.HeightOneSpectrum.neighborSteps`): a line of $`k_w^n` together with a
+_residue_, an element of
 
-`R_w = {ϖ s_w mod 𝔪_w : s ∈ 𝔸_f supported at w, ϖ s_w ∈ O_w, s + conj s ∈ Ô} ⊆ k_w`
+$`R_w = \{\varpi s_w \bmod \mathfrak{m}_w : s \in \mathbb{A}_f \text{ supported at } w,\ \varpi s_w \in O_w,\ s + \operatorname{conj}(s) \in \hat{O}\} \subseteq k_w`
 
-(`IsDedekindDomain.HeightOneSpectrum.neighborResidues`), where `ϖ ∈ E_w` is a uniformiser; the
-choice of `ϖ` is an explicit argument. Multiplying `ϖ` by a unit `u` of `O_w` multiplies `R_w` by
-the reduction of `u`, so the number of residues, and with it the step weight below, depends only
-on the valuation of `ϖ`. In a walk through neighbours whose coefficients have size
-`[L : L ∩ γ⁻¹L]^{−M/2}`, each step at `w` contributes the factor `q_w^{−M/2}`; the *step weight*
-`s_{n,M}(w) = #{steps at w} · q_w^{−M/2}` (`IsDedekindDomain.HeightOneSpectrum.stepWeight`) is
-that factor summed over all the steps at `w`.
+({forward}`IsDedekindDomain.HeightOneSpectrum.neighborResidues`), where $`\varpi \in E_w` is a
+uniformiser; the choice of $`\varpi` is an explicit argument. Multiplying $`\varpi` by a unit $`u`
+of $`O_w` multiplies $`R_w` by the reduction of $`u`, so the number of residues, and with it the
+step weight below, depends only on the valuation of $`\varpi`. In a walk through neighbours whose
+coefficients have size $`[L : L \cap \gamma^{-1}L]^{-M/2}`, each step at $`w` contributes the factor
+$`q_w^{-M/2}`; the _step weight_ $`s_{n,M}(w) = \#\{\text{steps at } w\} \cdot q_w^{-M/2}`
+({forward}`IsDedekindDomain.HeightOneSpectrum.stepWeight`) is that factor summed over all the steps
+at $`w`.
 
-The lines are those of `k_w^ι` for an index type `ι`, and `n = Nat.card ι`. The walk
-interpretation is for a finite `ι`; the definitions and bounds are stated for any `ι`, with the
-counts read as `Set.ncard` and `Nat.card`. For an infinite `ι` there are infinitely many lines, so
-the `Set.ncard` of the steps is `0`, `stepWeight` is `0`, and `n = 0`.
+The lines are those of $`k_w^{\iota}` for an index type $`\iota`, and
+{forward_lean}`n = Nat.card ι`. The walk interpretation is for a finite $`\iota`; the definitions
+and bounds are stated for any $`\iota`, with the counts read as {name}`Set.ncard` and
+{name}`Nat.card`. For an infinite $`\iota` there are infinitely many lines, so the {name}`Set.ncard`
+of the steps is $`0`, {forward (full := IsDedekindDomain.HeightOneSpectrum.stepWeight)}`stepWeight`
+is $`0`, and $`n = 0`.
 
-The residues are few. At a split place `w`, a finite adele `s` supported at `w` and its conjugate
-live at different places, so `s` is integral and, for `ϖ` in the maximal ideal, `R_w = {0}`. At a
-place `w = conj w`, for a uniformiser `ϖ`, an integer `y` of `E` with `y − conj y ∉ w` makes
-`(r, r′) ↦ r + y r′` injective on `R_w × R_w`, so `(#R_w)² ≤ q_w`. With at most `q_w^n/(q_w − 1)`
-lines in `k_w^ι`, this gives, for `2n < M` and such `ϖ` and `y`, `s_{n,M}(w) ≤ 1/(q_w − 1)`, and
-`s_{n,M}(w) ≤ 1/((q_w − 1)√q_w)` at a split place. If `E` contains roots of `X² + X + 1` and
-`X² + 1`, then `q_w ≥ 4` (`IsDedekindDomain.HeightOneSpectrum.four_le_absNorm`), such a `y` exists
-at every place, and for uniformisers the weights of a place and of its conjugate add up to at most
-`1/3`. A place `w = conj w` with `y − conj y ∉ w` for some integer `y` has residue degree at least
-two over `ℚ`, because conjugation then acts nontrivially on its residue field (at a place ramified
-in `E / E⁺` there is no such `y`, and the residue degree can be one). As an integer `y ≠ conj y`
-exists and the nonzero `y − conj y` lies in only finitely many places, for `2n < M` and
-uniformisers `ϖ_w` the step weights are summable over all finite places.
+The residues are few. At a split place $`w`, a finite adele $`s` supported at $`w` and its conjugate
+live at different places, so $`s` is integral and, for $`\varpi` in the maximal ideal,
+$`R_w = \{0\}`. At a place $`w = \operatorname{conj}(w)`, for a uniformiser $`\varpi`, an integer
+$`y` of $`E` with $`y - \operatorname{conj}(y) \notin w` makes $`(r, r') \mapsto r + y r'` injective
+on $`R_w \times R_w`, so $`(\# R_w)^2 \le q_w`. With at most $`q_w^n/(q_w - 1)` lines in
+$`k_w^{\iota}`, this gives, for $`2n < M` and such $`\varpi` and $`y`,
+$`s_{n,M}(w) \le 1/(q_w - 1)`, and $`s_{n,M}(w) \le 1/((q_w - 1)\sqrt{q}_w)` at a split place. If
+$`E` contains roots of $`X^2 + X + 1` and $`X^2 + 1`, then $`q_w \ge 4`
+({name}`IsDedekindDomain.HeightOneSpectrum.four_le_absNorm`), such a $`y` exists at every place, and
+for uniformisers the weights of a place and of its conjugate add up to at most $`1/3`. A place
+$`w = \operatorname{conj}(w)` with $`y - \operatorname{conj}(y) \notin w` for some integer $`y` has
+residue degree at least two over $`\mathbb{Q}`, because conjugation then acts nontrivially on its
+residue field (at a place ramified in $`E / E^+` there is no such $`y`, and the residue degree can
+be one). As an integer $`y \ne \operatorname{conj}(y)` exists and the nonzero
+$`y - \operatorname{conj}(y)` lies in only finitely many places, for $`2n < M` and uniformisers
+$`\varpi_w` the step weights are summable over all finite places.
 
-A fixed well-ordering of the finite places (`WellOrderingRel`) defines the *place sign*
-`ε_w = −1` if `w` precedes `conj w` and `ε_w = 1` otherwise
-(`IsDedekindDomain.HeightOneSpectrum.placeSign`). Then `ε_w = 1` if `w = conj w`,
-`ε_{conj w} = −ε_w` at a split place, and so
-`(1 − ε_w q_w^{−s})(1 − ε_{conj w} q_{conj w}^{−s}) = 1 − q_w^{−2s}` at a split place.
+A fixed well-ordering of the finite places ({name}`WellOrderingRel`) defines the _place sign_
+$`\varepsilon_w = -1` if $`w` precedes $`\operatorname{conj}(w)` and $`\varepsilon_w = 1` otherwise
+({forward}`IsDedekindDomain.HeightOneSpectrum.placeSign`). Then $`\varepsilon_w = 1` if
+$`w = \operatorname{conj}(w)`, $`\varepsilon_{\operatorname{conj}(w)} = -\varepsilon_w` at a split
+place, and so
+$`(1 - \varepsilon_w q_w^{-s})(1 - \varepsilon_{\operatorname{conj}(w)} q_{\operatorname{conj}(w)}^{-s}) = 1 - q_w^{-2s}`
+at a split place.
 
-The conjugate place `conj w` is the image of `w` under the isomorphism of rings of integers
-induced by complex conjugation, `IsDedekindDomain.HeightOneSpectrum.conjPlace`.
+The conjugate place $`\operatorname{conj}(w)` is the image of $`w` under the isomorphism of rings of
+integers induced by complex conjugation, {name}`IsDedekindDomain.HeightOneSpectrum.conjPlace`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.neighborResidues`: the residues `R_w ⊆ k_w`.
-* `IsDedekindDomain.HeightOneSpectrum.neighborSteps`: the steps `(ℓ, r)`, `ℓ` a line in `k_w^ι`
-  and `r ∈ R_w`.
-* `IsDedekindDomain.HeightOneSpectrum.stepWeight`: the step weight `#{steps} · q_w^{−M/2}`, with
-  `#{steps}` the `Set.ncard` of the steps (`0` for an infinite `ι`).
-* `IsDedekindDomain.HeightOneSpectrum.placeSign`: the place sign `ε_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.neighborResidues`: the residues $`R_w \subseteq k_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.neighborSteps`: the steps $`(\mathcal{l}, r)`,
+  $`\mathcal{l}` a line in $`k_w^{\iota}` and $`r \in R_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.stepWeight`: the step weight
+  $`\#\{\text{steps}\} \cdot q_w^{-M/2}`, with $`\#\{\text{steps}\}` the {name}`Set.ncard` of the
+  steps ($`0` for an infinite $`\iota`).
+* {forward}`IsDedekindDomain.HeightOneSpectrum.placeSign`: the place sign $`\varepsilon_w`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.finite_neighborResidues`,
-  `IsDedekindDomain.HeightOneSpectrum.finite_neighborSteps`: `R_w` is finite, and so are the steps
-  for a finite `ι`.
-* `IsDedekindDomain.HeightOneSpectrum.neighborResidues_mul_of_isUnit`,
-  `IsDedekindDomain.HeightOneSpectrum.neighborSteps_mul_of_isUnit`,
-  `IsDedekindDomain.HeightOneSpectrum.stepWeight_eq_of_valued_eq`: `R_w(u ϖ) = ū R_w(ϖ)` for a unit
-  `u` of `O_w`, the corresponding bijection of steps, and so two `ϖ` of the same valuation (for
-  instance two uniformisers) have the same step weight.
-* `IsDedekindDomain.HeightOneSpectrum.neighborResidues_eq_singleton_zero`: `R_w = {0}` at a
-  split place, for `ϖ` in the maximal ideal.
-* `IsDedekindDomain.HeightOneSpectrum.ncard_neighborResidues_sq_le`: `(#R_w)² ≤ q_w`, for a
-  uniformiser `ϖ` and an integer `y` with `y − conj y ∉ w`.
-* `IsDedekindDomain.HeightOneSpectrum.stepWeight_le`,
-  `IsDedekindDomain.HeightOneSpectrum.stepWeight_le_of_conjPlace_ne`: the bounds `1/(q_w − 1)`,
-  for a uniformiser `ϖ` and an integer `y` with `y − conj y ∉ w`, and, at a split place for `ϖ` in
-  the maximal ideal, `1/((q_w − 1)√q_w)`; both for `2n < M`.
-* `IsDedekindDomain.HeightOneSpectrum.sum_stepWeight_pair_le`: `s(w) + s(conj w) ≤ 1/3` (one term if
-  `w = conj w`), for `2n < M`, uniformisers, and `E` containing roots of `X² + X + 1` and `X² + 1`.
-* `IsDedekindDomain.HeightOneSpectrum.summable_stepWeight`: the step weights are summable over
-  the finite places, for `2n < M` and uniformisers `ϖ_w`.
-* `IsDedekindDomain.HeightOneSpectrum.induction_on_stepWeight`: induction over sets `A` of places,
-  from step weight at most `1/3` on `A ∪ conj A` and unions with `A₂` apart from `A₁ ∪ conj A₁`.
-* `IsDedekindDomain.HeightOneSpectrum.placeSign_of_conjPlace_eq`,
-  `IsDedekindDomain.HeightOneSpectrum.placeSign_conjPlace_of_ne`: the two laws of the place signs,
-  and `IsDedekindDomain.HeightOneSpectrum.prod_one_sub_placeSign_mul_rpow`: the Euler factor of a
-  split pair.
-* `IsDedekindDomain.HeightOneSpectrum.prod_one_sub_placeSign_mul`: the split pair identity
-  `(1 − ε_w x)(1 − ε_{conj w} x) = 1 − x²` for a value `x` shared by `w` and `conj w`, in any
-  commutative ring.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finite_neighborResidues`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.finite_neighborSteps`: $`R_w` is finite, and so are
+  the steps for a finite $`\iota`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.neighborResidues_mul_of_isUnit`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.neighborSteps_mul_of_isUnit`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.stepWeight_eq_of_valued_eq`:
+  $`R_w(u \varpi) = \bar{u}\, R_w(\varpi)` for a unit $`u` of $`O_w`, the corresponding bijection of
+  steps, and so two $`\varpi` of the same valuation (for instance two uniformisers) have the same
+  step weight.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.neighborResidues_eq_singleton_zero`: $`R_w = \{0\}`
+  at a split place, for $`\varpi` in the maximal ideal.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.ncard_neighborResidues_sq_le`: $`(\# R_w)^2 \le q_w`,
+  for a uniformiser $`\varpi` and an integer $`y` with $`y - \operatorname{conj}(y) \notin w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.stepWeight_le`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.stepWeight_le_of_conjPlace_ne`: the bounds
+  $`1/(q_w - 1)`, for a uniformiser $`\varpi` and an integer $`y` with
+  $`y - \operatorname{conj}(y) \notin w`, and, at a split place for $`\varpi` in the maximal ideal,
+  $`1/((q_w - 1)\sqrt{q}_w)`; both for $`2n < M`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.sum_stepWeight_pair_le`:
+  $`s(w) + s(\operatorname{conj}(w)) \le 1/3` (one term if $`w = \operatorname{conj}(w)`), for
+  $`2n < M`, uniformisers, and $`E` containing roots of $`X^2 + X + 1` and $`X^2 + 1`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.summable_stepWeight`: the step weights are summable
+  over the finite places, for $`2n < M` and uniformisers $`\varpi_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.induction_on_stepWeight`: induction over sets $`A` of
+  places, from step weight at most $`1/3` on $`A \cup \operatorname{conj}(A)` and unions with $`A_2`
+  apart from $`A_1 \cup \operatorname{conj}(A_1)`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.placeSign_of_conjPlace_eq`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.placeSign_conjPlace_of_ne`: the two laws of the place
+  signs, and {forward}`IsDedekindDomain.HeightOneSpectrum.prod_one_sub_placeSign_mul_rpow`: the
+  Euler factor of a split pair.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.prod_one_sub_placeSign_mul`: the split pair identity
+  $`(1 - \varepsilon_w x)(1 - \varepsilon_{\operatorname{conj}(w)} x) = 1 - x^2` for a value $`x`
+  shared by $`w` and $`\operatorname{conj}(w)`, in any commutative ring.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241–250.
-* M. Greenberg, J. Voight, *Lattice methods for algebraic modular forms on classical groups*, in
-  *Computations with Modular Forms*, Contrib. Math. Comput. Sci. 6, Springer (2014), 147–179, §5.
-* `grh-lean`, https://github.com/lsernau/grh-lean, files `src/Lib/SiegelWeil/NeighbourLattices.lean`
-  (`New.SiegelWeil.neighbourResidues`, `New.SiegelWeil.card_neighbourResidues_sq_le`),
-  `src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean` (`New.SiegelWeil.stepWeight`,
-  `New.SiegelWeil.summable_stepWeight`), `src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean`
-  (`New.SiegelWeil.induction_on_stepWeight`) and `src/Lib/SiegelWeil/RallisInner/SharpData.lean`
-  (`New.placeSign`); Apache 2.0, Copyright 2026 Anthropic, PBC. The definitions and the route of
-  the bounds (the injection `(r, r′) ↦ r + y r′`, the count of lines, `q_w ≥ 4` from roots of
-  `X² + X + 1` and `X² + 1`) follow the method of those declarations; the summability is reduced
-  here to the convergence of `∑ q_w^{−1}` over the primes of residue degree at least two.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241–250.
+* M. Greenberg, J. Voight, _Lattice methods for algebraic modular forms on classical groups_, in
+  _Computations with Modular Forms_, Contrib. Math. Comput. Sci. 6, Springer (2014), 147–179, §5.
+* grh-lean, https://github.com/lsernau/grh-lean, files src/Lib/SiegelWeil/NeighbourLattices.lean
+  (New.SiegelWeil.neighbourResidues, New.SiegelWeil.card_neighbourResidues_sq_le),
+  src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean (New.SiegelWeil.stepWeight,
+  New.SiegelWeil.summable_stepWeight), src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean
+  (New.SiegelWeil.induction_on_stepWeight) and src/Lib/SiegelWeil/RallisInner/SharpData.lean
+  (New.placeSign); Apache 2.0, Copyright 2026 Anthropic, PBC. The definitions and the route of the
+  bounds (the injection $`(r, r') \mapsto r + y r'`, the count of lines, $`q_w \ge 4` from roots of
+  $`X^2 + X + 1` and $`X^2 + 1`) follow the method of those declarations; the summability is reduced
+  here to the convergence of $`\sum q_w^{-1}` over the primes of residue degree at least two.
 -/
 
 public section
@@ -146,16 +164,17 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 section Conjugation
 
-/-- The conjugate of a finite adele supported at `w` vanishes at every place `u` with
-`conj u ≠ w`. -/
+/-- The conjugate of a finite adele supported at {lean}`w` vanishes at every place {lean}`u` with
+$`\operatorname{conj}(u) \ne w`. -/
 private theorem finiteAdeleConj_single_apply_of_ne {u w : HeightOneSpectrum (𝓞 E)}
     (hu : conjPlace u ≠ w) (t : w.adicCompletion E) :
     finiteAdeleConj E (single E w t) u = 0 := by
   rw [finiteAdeleConj_apply, star_apply_eq_adicCompletionCongr (valuation_complexConj u),
     single_apply_of_ne hu, map_zero]
 
-/-- At a place with `conj w = w`, the conjugate of a finite adele supported at `w` has component
-`conj t` at `w`, for the continuous extension `t ↦ conj t` of complex conjugation to `E_w`. -/
+/-- At a place with $`\operatorname{conj}(w) = w`, the conjugate of a finite adele supported at
+{lean}`w` has component $`\operatorname{conj}(t)` at {lean}`w`, for the continuous extension
+$`t \mapsto \operatorname{conj}(t)` of complex conjugation to $`E_w`. -/
 private theorem finiteAdeleConj_single_apply_self_of_conjPlace_eq {w : HeightOneSpectrum (𝓞 E)}
     (h : conjPlace w = w) (t : w.adicCompletion E) :
     finiteAdeleConj E (single E w t) w =
@@ -163,7 +182,9 @@ private theorem finiteAdeleConj_single_apply_self_of_conjPlace_eq {w : HeightOne
   rw [finiteAdeleConj_apply,
     star_apply_eq_adicCompletionCongr (valuation_complexConj_of_conjPlace_eq h), single_apply_self]
 
-/-- At a split place, a finite adele `s` supported at `w` with `s + conj s ∈ Ô` is integral. -/
+/-- At a split place, a finite adele $`s` supported at {lean}`w` with
+$`s + \operatorname{conj}(s) \in \hat{O}` is integral.
+-/
 private theorem mem_adicCompletionIntegers_of_conjPlace_ne {w : HeightOneSpectrum (𝓞 E)}
     (h : conjPlace w ≠ w) {t : w.adicCompletion E}
     (ht : single E w t + finiteAdeleConj E (single E w t) ∈ integralAdeles (𝓞 E) E) :
@@ -172,8 +193,9 @@ private theorem mem_adicCompletionIntegers_of_conjPlace_ne {w : HeightOneSpectru
   rwa [FiniteAdeleRing.add_apply, single_apply_self, finiteAdeleConj_single_apply_of_ne h,
     add_zero] at this
 
-/-- At a place with `conj w = w`, a finite adele `s` supported at `w` with `s + conj s ∈ Ô` has
-component `t = s_w` with `t + conj t ∈ O_w`. -/
+/-- At a place with $`\operatorname{conj}(w) = w`, a finite adele $`s` supported at {lean}`w` with
+$`s + \operatorname{conj}(s) \in \hat{O}` has component $`t = s_w` with
+$`t + \operatorname{conj}(t) \in O_w`. -/
 private theorem add_mem_adicCompletionIntegers_of_conjPlace_eq {w : HeightOneSpectrum (𝓞 E)}
     (h : conjPlace w = w) {t : w.adicCompletion E}
     (ht : single E w t + finiteAdeleConj E (single E w t) ∈ integralAdeles (𝓞 E) E) :
@@ -189,11 +211,13 @@ end Conjugation
 
 variable (w : HeightOneSpectrum (𝓞 E))
 
-/-- The **neighbour residues** `R_w ⊆ k_w` at a finite place `w` of a CM field, for a chosen
-`ϖ ∈ E_w` (a uniformiser in the results below): the reductions modulo the maximal ideal of
-`ϖ s_w ∈ O_w` for the finite adeles `s` supported at `w`, written `s = single w t` (every finite
-adele supported at `w` is of this form, `IsDedekindDomain.FiniteAdeleRing.eq_single_iff`), with
-`ϖ s_w ∈ O_w` and `s + conj s ∈ Ô`, where `conj s` is the complex conjugate of `s`. -/
+/-- The *neighbour residues* $`R_w \subseteq k_w` at a finite place {lean}`w` of a CM field, for a
+chosen $`\varpi \in E_w` (a uniformiser in the results below): the reductions modulo the maximal
+ideal of $`\varpi s_w \in O_w` for the finite adeles $`s` supported at {lean}`w`, written
+$`s = \operatorname{single}(w, t)` (every finite adele supported at {lean}`w` is of this form,
+{name}`IsDedekindDomain.FiniteAdeleRing.eq_single_iff`), with $`\varpi s_w \in O_w` and
+$`s + \operatorname{conj}(s) \in \hat{O}`, where $`\operatorname{conj}(s)` is the complex conjugate
+of $`s`. -/
 def neighborResidues (ϖ : w.adicCompletion E) :
     Set (IsLocalRing.ResidueField (w.adicCompletionIntegers E)) :=
   {r | ∃ (t : w.adicCompletion E) (h : ϖ * t ∈ w.adicCompletionIntegers E),
@@ -201,8 +225,9 @@ def neighborResidues (ϖ : w.adicCompletion E) :
       IsLocalRing.residue _ ⟨ϖ * t, h⟩ = r}
 
 variable {w} in
-/-- Membership in `R_w`: `r` is the residue of `ϖ t ∈ O_w` for some `t ∈ E_w` such that the finite
-adele `s = single w t` satisfies `s + conj s ∈ Ô`. -/
+/-- Membership in $`R_w`: {lean}`r` is the residue of $`\varpi t \in O_w` for some $`t \in E_w` such
+that the finite adele $`s = \operatorname{single}(w, t)` satisfies
+$`s + \operatorname{conj}(s) \in \hat{O}`. -/
 theorem mem_neighborResidues {ϖ : w.adicCompletion E}
     {r : IsLocalRing.ResidueField (w.adicCompletionIntegers E)} :
     r ∈ w.neighborResidues ϖ ↔
@@ -211,14 +236,14 @@ theorem mem_neighborResidues {ϖ : w.adicCompletion E}
         IsLocalRing.residue _ ⟨ϖ * t, h⟩ = r :=
   Iff.rfl
 
-/-- `0` is a neighbour residue, the reduction for `s = 0`. -/
+/-- $`0` is a neighbour residue, the reduction for $`s = 0`. -/
 @[simp]
 theorem zero_mem_neighborResidues (ϖ : w.adicCompletion E) : 0 ∈ w.neighborResidues ϖ :=
   ⟨0, by simp, by simp,
     (IsLocalRing.residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff _ _).2 (by simp))⟩
 
-/-- The **steps** at a finite place `w` of a CM field: the pairs `(ℓ, r)` of a line `ℓ` of
-`k_w^ι` and a neighbour residue `r ∈ R_w`. -/
+/-- The *steps* at a finite place {lean}`w` of a CM field: the pairs $`(\mathcal{l}, r)` of a line
+$`\mathcal{l}` of $`k_w^{\iota}` and a neighbour residue $`r \in R_w`. -/
 def neighborSteps (ι : Type*) (ϖ : w.adicCompletion E) :
     Set (ℙ (IsLocalRing.ResidueField (w.adicCompletionIntegers E))
       (ι → IsLocalRing.ResidueField (w.adicCompletionIntegers E)) ×
@@ -226,7 +251,7 @@ def neighborSteps (ι : Type*) (ϖ : w.adicCompletion E) :
   Set.univ ×ˢ w.neighborResidues ϖ
 
 variable {w} in
-/-- A pair `(ℓ, r)` is a step exactly when `r` is a neighbour residue. -/
+/-- A pair $`(\mathcal{l}, r)` is a step exactly when $`r` is a neighbour residue. -/
 @[simp]
 theorem mem_neighborSteps {ι : Type*} {ϖ : w.adicCompletion E}
     {x : ℙ (IsLocalRing.ResidueField (w.adicCompletionIntegers E))
@@ -235,8 +260,9 @@ theorem mem_neighborSteps {ι : Type*} {ϖ : w.adicCompletion E}
     x ∈ w.neighborSteps ι ϖ ↔ x.2 ∈ w.neighborResidues ϖ := by
   simp [neighborSteps]
 
-/-- The **step weight** `s(w) = #{steps at w} · q_w^{−M/2}` at a finite place `w` of a CM field,
-for lines in `k_w^ι`, where `q_w` is the absolute norm of `w`. -/
+/-- The *step weight* $`s(w) = \#\{\text{steps at } w\} \cdot q_w^{-M/2}` at a finite place
+{lean}`w` of a CM field, for lines in $`k_w^{\iota}`, where $`q_w` is the absolute norm of
+{lean}`w`. -/
 def stepWeight (ι : Type*) (M : ℕ) (ϖ : w.adicCompletion E) : ℝ :=
   (w.neighborSteps ι ϖ).ncard * (Ideal.absNorm w.asIdeal : ℝ) ^ (-(M : ℝ) / 2)
 
@@ -252,24 +278,25 @@ theorem stepWeight_nonneg (ι : Type*) (M : ℕ) (ϖ : w.adicCompletion E) :
   rw [stepWeight_def]
   positivity
 
-/-- The neighbour residues form a finite set, as the residue field `k_w` is finite. -/
+/-- The neighbour residues form a finite set, as the residue field $`k_w` is finite. -/
 theorem finite_neighborResidues (ϖ : w.adicCompletion E) : (w.neighborResidues ϖ).Finite :=
   Set.toFinite _
 
-/-- For a finite `ι`, the steps form a finite set, as `k_w^ι` has finitely many lines. -/
+/-- For a finite {lean}`ι`, the steps form a finite set, as $`k_w^{\iota}` has finitely many lines.
+-/
 theorem finite_neighborSteps (ι : Type*) [Finite ι] (ϖ : w.adicCompletion E) :
     (w.neighborSteps ι ϖ).Finite :=
   Set.toFinite _
 
-/-! ### Changing `ϖ` by a unit -/
+/-! ### Changing $`\varpi` by a unit -/
 
 section Unit
 
 variable {w}
 
-/-- **Changing `ϖ` by a unit.** For a unit `u` of `O_w` with reduction `ū`, `R_w(u ϖ) = ū R_w(ϖ)`:
-`ϖ t ∈ O_w` exactly when `u ϖ t ∈ O_w`, and then `u ϖ t` reduces to `ū` times the reduction of
-`ϖ t`. -/
+/-- *Changing {lean}`ϖ` by a unit.* For a unit {lean}`u` of $`O_w` with reduction {forward_lean}`ū`,
+$`R_w(u \varpi) = \bar{u}\, R_w(\varpi)`: $`\varpi t \in O_w` exactly when $`u \varpi t \in O_w`,
+and then $`u \varpi t` reduces to {forward_lean}`ū` times the reduction of $`\varpi t`. -/
 theorem neighborResidues_mul_of_isUnit {u : w.adicCompletionIntegers E} (hu : IsUnit u)
     (ϖ : w.adicCompletion E) :
     w.neighborResidues (u * ϖ) = (IsLocalRing.residue _ u * ·) '' w.neighborResidues ϖ := by
@@ -291,8 +318,8 @@ theorem neighborResidues_mul_of_isUnit {u : w.adicCompletionIntegers E} (hu : Is
   · rintro ⟨_, ⟨t, h, hs, rfl⟩, rfl⟩
     exact ⟨t, (hmem t).1 h, hs, hres t h⟩
 
-/-- Multiplying `ϖ` by a unit `u` of `O_w` moves the steps by the bijection `(ℓ, r) ↦ (ℓ, ū r)`,
-where `ū` is the reduction of `u`. -/
+/-- Multiplying {lean}`ϖ` by a unit {lean}`u` of $`O_w` moves the steps by the bijection
+$`(\ell, r) \mapsto (\ell, \bar{u} r)`, where {forward_lean}`ū` is the reduction of {lean}`u`. -/
 theorem neighborSteps_mul_of_isUnit (ι : Type*) {u : w.adicCompletionIntegers E} (hu : IsUnit u)
     (ϖ : w.adicCompletion E) :
     w.neighborSteps ι (u * ϖ) =
@@ -300,9 +327,10 @@ theorem neighborSteps_mul_of_isUnit (ι : Type*) {u : w.adicCompletionIntegers E
   rw [neighborSteps, neighborSteps, Set.prodMap_image_prod, Set.image_id,
     neighborResidues_mul_of_isUnit hu]
 
-/-- **The step weight depends only on the valuation of `ϖ`.** Two `ϖ`, `ϖ'` of the same valuation,
-for instance two uniformisers, have the same step weight: if `ϖ ≠ 0`, then `ϖ' = u ϖ` for a unit
-`u` of `O_w`, and `(ℓ, r) ↦ (ℓ, ū r)` maps the steps for `ϖ` bijectively onto those for `ϖ'`. -/
+/-- *The step weight depends only on the valuation of {lean}`ϖ`.* Two {lean}`ϖ`, {lean}`ϖ'` of the
+same valuation, for instance two uniformisers, have the same step weight: if $`\varpi \ne 0`, then
+$`\varpi' = u \varpi` for a unit $`u` of $`O_w`, and $`(\ell, r) \mapsto (\ell, \bar{u} r)` maps the
+steps for {lean}`ϖ` bijectively onto those for {lean}`ϖ'`. -/
 theorem stepWeight_eq_of_valued_eq (ι : Type*) (M : ℕ) {ϖ ϖ' : w.adicCompletion E}
     (h : Valued.v ϖ' = Valued.v ϖ) : w.stepWeight ι M ϖ' = w.stepWeight ι M ϖ := by
   rcases eq_or_ne ϖ 0 with rfl | hϖ
@@ -326,9 +354,10 @@ section Residues
 
 variable {w}
 
-/-- **At a split place, the only residue is `0`.** If `conj w ≠ w` and `ϖ` lies in the maximal
-ideal, then `R_w = {0}`: a finite adele `s` supported at `w` with `s + conj s ∈ Ô` is integral,
-because `conj s` is supported at `conj w`. -/
+/-- *At a split place, the only residue is $`0`.* If $`\operatorname{conj}(w) \ne w` and {lean}`ϖ`
+lies in the maximal ideal, then $`R_w = \{0\}`: a finite adele $`s` supported at {lean}`w` with
+$`s + \operatorname{conj}(s) \in \hat{O}` is integral, because $`\operatorname{conj}(s)` is
+supported at $`\operatorname{conj}(w)`. -/
 theorem neighborResidues_eq_singleton_zero (h : conjPlace w ≠ w) {ϖ : w.adicCompletion E}
     (hϖ : Valued.v ϖ < 1) : w.neighborResidues ϖ = {0} := by
   refine Set.eq_singleton_iff_unique_mem.2 ⟨zero_mem_neighborResidues w ϖ, ?_⟩
@@ -338,8 +367,9 @@ theorem neighborResidues_eq_singleton_zero (h : conjPlace w ≠ w) {ϖ : w.adicC
     mul_lt_one_of_lt_of_le hϖ <|
       (mem_adicCompletionIntegers _ _ _).1 (mem_adicCompletionIntegers_of_conjPlace_ne h hs)
 
-/-- At a place with `conj w = w`, an integer `y` with `y − conj y ∉ w` makes `(r, r′) ↦ r + y r′`
-injective on `R_w × R_w`, for a uniformiser `ϖ`. -/
+/-- At a place with $`\operatorname{conj}(w) = w`, an integer {lean}`y` with
+$`y - \operatorname{conj}(y) \notin w` makes $`(r, r') \mapsto r + y r'` injective on
+$`R_w \times R_w`, for a uniformiser {lean}`ϖ`. -/
 private theorem injOn_neighborResidues_prod (h : conjPlace w = w) {ϖ : w.adicCompletion E}
     (hϖ : Valued.v ϖ = exp (-1)) {y : 𝓞 E} (hy : y - ringOfIntegersComplexConj E y ∉ w.asIdeal)
     {Y : w.adicCompletionIntegers E}
@@ -391,9 +421,10 @@ private theorem injOn_neighborResidues_prod (h : conjPlace w = w) {ϖ : w.adicCo
   · rw [← mul_sub, map_mul]
     exact mul_lt_one_of_lt_of_le hϖ' ((mem_adicCompletionIntegers _ _ _).1 ha')
 
-/-- **The number of residues.** For a uniformiser `ϖ` of `E_w` and an integer `y` of `E` with
-`y − conj y ∉ w` (for instance `y − conj y` a unit), `(#R_w)² ≤ q_w`. At a split place
-`R_w = {0}`; at a place with `conj w = w`, `(r, r′) ↦ r + y r′` embeds `R_w × R_w` into `k_w`. -/
+/-- *The number of residues.* For a uniformiser {lean}`ϖ` of $`E_w` and an integer {lean}`y` of
+{lean}`E` with $`y - \operatorname{conj}(y) \notin w` (for instance $`y - \operatorname{conj}(y)` a
+unit), $`(\# R_w)^2 \le q_w`. At a split place $`R_w = \{0\}`; at a place with
+$`\operatorname{conj}(w) = w`, $`(r, r') \mapsto r + y r'` embeds $`R_w \times R_w` into $`k_w`. -/
 theorem ncard_neighborResidues_sq_le {ϖ : w.adicCompletion E} (hϖ : Valued.v ϖ = exp (-1))
     {y : 𝓞 E} (hy : y - ringOfIntegersComplexConj E y ∉ w.asIdeal) :
     (w.neighborResidues ϖ).ncard ^ 2 ≤ Ideal.absNorm w.asIdeal := by
@@ -407,9 +438,10 @@ theorem ncard_neighborResidues_sq_le {ϖ : w.adicCompletion E} (hϖ : Valued.v �
     exact Nat.one_le_iff_ne_zero.2 (Ideal.absNorm_ne_zero_iff_mem_nonZeroDivisors.2
       (mem_nonZeroDivisors_of_ne_zero w.ne_bot))
 
-/-- A place with `conj w = w` has residue degree at least two over `ℚ` if `y − conj y ∉ w` for some
-integer `y`: on a residue field with a prime number of elements every element is the class of
-an integer, so conjugation would act trivially on it. -/
+/-- A place with $`\operatorname{conj}(w) = w` has residue degree at least two over $`\mathbb{Q}` if
+$`y - \operatorname{conj}(y) \notin w` for some integer {lean}`y`: on a residue field with a prime
+number of elements every element is the class of an integer, so conjugation would act trivially on
+it. -/
 private theorem mem_higherDegreePrimes_of_conjPlace_eq (h : conjPlace w = w) {y : 𝓞 E}
     (hy : y - ringOfIntegersComplexConj E y ∉ w.asIdeal) : w ∈ TauCeti.higherDegreePrimes E :=
   TauCeti.mem_higherDegreePrimes_iff_not_prime_absNorm.2 fun hp ↦
@@ -421,8 +453,8 @@ end Residues
 
 section Weights
 
-/-- The arithmetic of the step-weight bound: `P (q − 1) ≤ q^n`, `R ≤ √q` and `2n < M` give
-`P R q^{−M/2} ≤ 1/(q − 1)`. -/
+/-- The arithmetic of the step-weight bound: $`P (q - 1) \le q^n`, $`R \le \sqrt{q}` and $`2n < M`
+give $`P R q^{-M/2} \le 1/(q - 1)`. -/
 private theorem mul_mul_rpow_le_one_div {q P R : ℝ} {n M : ℕ} (hq : 1 < q)
     (hP : P * (q - 1) ≤ q ^ n) (hR₀ : 0 ≤ R) (hR : R ≤ √q) (hM : 2 * n < M) :
     P * R * q ^ (-(M : ℝ) / 2) ≤ 1 / (q - 1) := by
@@ -434,8 +466,8 @@ private theorem mul_mul_rpow_le_one_div {q P R : ℝ} {n M : ℕ} (hq : 1 < q)
     _ ≤ q ^ n * √q * q ^ (-(M : ℝ) / 2) := by gcongr
     _ ≤ 1 := h1
 
-/-- The arithmetic of the split bound: `P (q − 1) ≤ q^n`, `R ≤ 1` and `2n < M` give
-`P R q^{−M/2} ≤ 1/((q − 1)√q)`. -/
+/-- The arithmetic of the split bound: $`P (q - 1) \le q^n`, $`R \le 1` and $`2n < M` give
+$`P R q^{-M/2} \le 1/((q - 1)\sqrt{q})`. -/
 private theorem mul_mul_rpow_le_one_div_mul_sqrt {q P R : ℝ} {n M : ℕ} (hq : 1 < q)
     (hP : P * (q - 1) ≤ q ^ n) (hR₀ : 0 ≤ R) (hR : R ≤ 1) (hM : 2 * n < M) :
     P * R * q ^ (-(M : ℝ) / 2) ≤ 1 / ((q - 1) * √q) := by
@@ -451,7 +483,7 @@ private theorem mul_mul_rpow_le_one_div_mul_sqrt {q P R : ℝ} {n M : ℕ} (hq :
 
 variable (ι : Type*)
 
-/-- The number of steps is the number of lines in `k_w^ι` times the number of residues. -/
+/-- The number of steps is the number of lines in $`k_w^{\iota}` times the number of residues. -/
 theorem ncard_neighborSteps (ϖ : w.adicCompletion E) :
     (w.neighborSteps ι ϖ).ncard =
       Nat.card (ℙ (IsLocalRing.ResidueField (w.adicCompletionIntegers E))
@@ -461,8 +493,8 @@ theorem ncard_neighborSteps (ϖ : w.adicCompletion E) :
 
 variable {w}
 
-/-- **The step weight bound.** If `2n < M` (`n = Nat.card ι`), `ϖ` is a uniformiser and
-`y − conj y ∉ w`, then `s(w) ≤ 1/(q_w − 1)`. -/
+/-- *The step weight bound.* If $`2n < M` ({forward_lean}`n = Nat.card ι`), {lean}`ϖ` is a
+uniformiser and $`y - \operatorname{conj}(y) \notin w`, then $`s(w) \le 1/(q_w - 1)`. -/
 theorem stepWeight_le {M : ℕ} (hM : 2 * Nat.card ι < M) {ϖ : w.adicCompletion E}
     (hϖ : Valued.v ϖ = exp (-1)) {y : 𝓞 E} (hy : y - ringOfIntegersComplexConj E y ∉ w.asIdeal) :
     w.stepWeight ι M ϖ ≤ 1 / ((Ideal.absNorm w.asIdeal : ℝ) - 1) := by
@@ -474,8 +506,9 @@ theorem stepWeight_le {M : ℕ} (hM : 2 * Nat.card ι < M) {ϖ : w.adicCompletio
   rw [Real.le_sqrt (Nat.cast_nonneg _) (Nat.cast_nonneg _)]
   exact_mod_cast ncard_neighborResidues_sq_le hϖ hy
 
-/-- **The step weight bound at a split place.** If `conj w ≠ w`, `2n < M` (`n = Nat.card ι`) and
-`ϖ` lies in the maximal ideal, then `s(w) ≤ 1/((q_w − 1)√q_w)`. -/
+/-- *The step weight bound at a split place.* If $`\operatorname{conj}(w) \ne w`, $`2n < M`
+({forward_lean}`n = Nat.card ι`) and {lean}`ϖ` lies in the maximal ideal, then
+$`s(w) \le 1/((q_w - 1)\sqrt{q}_w)`. -/
 theorem stepWeight_le_of_conjPlace_ne (h : conjPlace w ≠ w) {M : ℕ} (hM : 2 * Nat.card ι < M)
     {ϖ : w.adicCompletion E} (hϖ : Valued.v ϖ < 1) :
     w.stepWeight ι M ϖ ≤
@@ -488,10 +521,12 @@ theorem stepWeight_le_of_conjPlace_ne (h : conjPlace w ≠ w) {M : ℕ} (hM : 2 
     exact Projectivization.cast_card_pi_mul_le_pow _ ι
   rw [neighborResidues_eq_singleton_zero h hϖ, Set.ncard_singleton, Nat.cast_one]
 
-/-- If `E` contains a root `ω` of `X² + X + 1` and a root `i` of `X² + 1`, then at every finite
-place `w` one of `i − conj i`, `ω − conj ω` lies outside `w`: as `i · conj i = ω · conj ω = 1`,
-otherwise `w` would contain `−i (i − conj i) = 2` and `−ω (ω − conj ω) = ω + 2`, hence the unit
-`ω`. -/
+/-- If {lean}`E` contains a root {lean}`ω` of $`X^2 + X + 1` and a root {lean}`i` of $`X^2 + 1`,
+then at every finite place {lean}`w` one of $`i - \operatorname{conj}(i)`,
+$`\omega - \operatorname{conj}(\omega)` lies outside {lean}`w`: as
+$`i \cdot \operatorname{conj}(i) = \omega \cdot \operatorname{conj}(\omega) = 1`, otherwise
+{lean}`w` would contain $`-i(i - \operatorname{conj}(i)) = 2` and
+$`-\omega(\omega - \operatorname{conj}(\omega)) = \omega + 2`, hence the unit {lean}`ω`. -/
 private theorem exists_sub_ringOfIntegersComplexConj_notMem (w : HeightOneSpectrum (𝓞 E))
     {ω i : 𝓞 E} (hω : ω ^ 2 + ω + 1 = 0) (hi : i ^ 2 + 1 = 0) :
     ∃ y : 𝓞 E, y - ringOfIntegersComplexConj E y ∉ w.asIdeal := by
@@ -515,9 +550,10 @@ private theorem exists_sub_ringOfIntegersComplexConj_notMem (w : HeightOneSpectr
     linear_combination hω
   exact w.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 h1)
 
-/-- **The step weights of a place and its conjugate.** If `2n < M` (`n = Nat.card ι`), `E` contains
-roots of `X² + X + 1` and `X² + 1`, and `ϖ w` and `ϖ (conj w)` are uniformisers, then
-`s(w) + s(conj w) ≤ 1/3`, with one term if `conj w = w`. -/
+/-- *The step weights of a place and its conjugate.* If $`2n < M` ({forward_lean}`n = Nat.card ι`),
+{lean}`E` contains roots of $`X^2 + X + 1` and $`X^2 + 1`, and {lean}`ϖ w` and
+$`\varpi(\operatorname{conj}(w))` are uniformisers, then
+$`s(w) + s(\operatorname{conj}(w)) \le 1/3`, with one term if $`\operatorname{conj}(w) = w`. -/
 theorem sum_stepWeight_pair_le [DecidableEq (HeightOneSpectrum (𝓞 E))] {M : ℕ}
     (hM : 2 * Nat.card ι < M) {ω i : 𝓞 E} (hω : ω ^ 2 + ω + 1 = 0) (hi : i ^ 2 + 1 = 0)
     {ϖ : (u : HeightOneSpectrum (𝓞 E)) → u.adicCompletion E}
@@ -544,10 +580,11 @@ theorem sum_stepWeight_pair_le [DecidableEq (HeightOneSpectrum (𝓞 E))] {M : �
     linarith [hsplit w h (hϖ w (by simp)),
       hsplit _ (conjPlace_conjPlace_ne h) (hϖ _ (by simp))]
 
-/-- The step weight at a place `u` with `y − conj y ∉ u`, for `2n < M` (`n = Nat.card ι`) and a
-uniformiser `ϖ`, is at most `2 q_u^{−3/2}`, plus `2 q_u^{−1}` if `u` has residue degree at least
-two: `s(u) ≤ 2 q_u^{−3/2}` at a split place, and a place with `conj u = u` has residue degree at
-least two, where `s(u) ≤ 2 q_u^{−1}`. -/
+/-- The step weight at a place {lean}`u` with $`y - \operatorname{conj}(y) \notin u`, for $`2n < M`
+({forward_lean}`n = Nat.card ι`) and a uniformiser {lean}`ϖ`, is at most $`2 q_u^{-3/2}`, plus
+$`2 q_u^{-1}` if {lean}`u` has residue degree at least two: $`s(u) \le 2 q_u^{-3/2}` at a split
+place, and a place with $`\operatorname{conj}(u) = u` has residue degree at least two, where
+$`s(u) \le 2 q_u^{-1}`. -/
 private theorem stepWeight_le_two_mul {M : ℕ} (hM : 2 * Nat.card ι < M)
     {u : HeightOneSpectrum (𝓞 E)} {ϖ : u.adicCompletion E} (hϖ : Valued.v ϖ = exp (-1))
     {y : 𝓞 E} (hy : y - ringOfIntegersComplexConj E y ∉ u.asIdeal) :
@@ -581,11 +618,11 @@ private theorem stepWeight_le_two_mul {M : ℕ} (hM : 2 * Nat.card ι < M)
       nlinarith
     linarith
 
-/-- **The step weights are summable.** If `2n < M` (`n = Nat.card ι`) and the `ϖ u` are
-uniformisers, then `∑_w s(w) < ∞` over the finite places of `E`. Fix an integer `y` with
-`y ≠ conj y`; outside the finitely many places containing `y − conj y`, `s(w) ≤ 2 q_w^{−3/2}` at a
-split place, and a place with `conj w = w` has residue degree at least two, where
-`s(w) ≤ 2 q_w^{−1}`. -/
+/-- *The step weights are summable.* If $`2n < M` ({forward_lean}`n = Nat.card ι`) and the
+$`\varpi u` are uniformisers, then $`\sum_w s(w) < \infty` over the finite places of {lean}`E`. Fix
+an integer $`y` with $`y \ne \operatorname{conj}(y)`; outside the finitely many places containing
+$`y - \operatorname{conj}(y)`, $`s(w) \le 2 q_w^{-3/2}` at a split place, and a place with
+$`\operatorname{conj}(w) = w` has residue degree at least two, where $`s(w) \le 2 q_w^{-1}`. -/
 theorem summable_stepWeight {M : ℕ} (hM : 2 * Nat.card ι < M)
     {ϖ : (u : HeightOneSpectrum (𝓞 E)) → u.adicCompletion E}
     (hϖ : ∀ u, Valued.v (ϖ u) = exp (-1)) :
@@ -606,10 +643,11 @@ theorem summable_stepWeight {M : ℕ} (hM : 2 * Nat.card ι < M)
   rw [Real.norm_of_nonneg (stepWeight_nonneg u ι M (ϖ u))]
   exact stepWeight_le_two_mul ι hM (hϖ u) hyu
 
-/-- **Induction over sets of places by step weight.** Let `2n < M`, the `ϖ u` uniformisers, and
-`E` contain roots of `X² + X + 1` and `X² + 1`. A property `motive` of sets of finite places holds
-for `A` if it holds whenever the step weights over `A ∪ conj A` add up to at most `1/3`, and
-passes to `A₁ ∪ A₂` from `A₁` and `A₂` whenever `A₂` is disjoint from `A₁ ∪ conj A₁`. -/
+/-- *Induction over sets of places by step weight.* Let $`2n < M`, the $`\varpi u` uniformisers, and
+{lean}`E` contain roots of $`X^2 + X + 1` and $`X^2 + 1`. A property {lean}`motive` of sets of
+finite places holds for {lean}`A` if it holds whenever the step weights over
+$`A \cup \operatorname{conj}(A)` add up to at most $`1/3`, and passes to $`A_1 \cup A_2` from $`A_1`
+and $`A_2` whenever $`A_2` is disjoint from $`A_1 \cup \operatorname{conj}(A_1)`. -/
 theorem induction_on_stepWeight (A : Set (HeightOneSpectrum (𝓞 E))) {M : ℕ}
     (hM : 2 * Nat.card ι < M)
     {ϖ : (u : HeightOneSpectrum (𝓞 E)) → u.adicCompletion E}
@@ -660,9 +698,9 @@ end Weights
 /-! ### The place signs -/
 
 open scoped Classical in
-/-- The **place sign** `ε_w` of a finite place `w` of a CM field, for the well-ordering
-`WellOrderingRel` of the finite places: `ε_w = −1` if `w` precedes its conjugate `conj w`, and
-`ε_w = 1` otherwise. -/
+/-- The *place sign* $`\varepsilon_w` of a finite place {lean}`w` of a CM field, for the
+well-ordering {name}`WellOrderingRel` of the finite places: $`\varepsilon_w = -1` if {lean}`w`
+precedes its conjugate $`\operatorname{conj}(w)`, and $`\varepsilon_w = 1` otherwise. -/
 def placeSign : ℤ :=
   if WellOrderingRel w (conjPlace w) then -1 else 1
 
@@ -673,12 +711,13 @@ theorem placeSign_def : w.placeSign = if WellOrderingRel w (conjPlace w) then -1
 
 variable {w}
 
-/-- `ε_w = 1` at a place with `conj w = w`. -/
+/-- $`\varepsilon_w = 1` at a place with $`\operatorname{conj}(w) = w`. -/
 @[simp]
 theorem placeSign_of_conjPlace_eq (h : conjPlace w = w) : w.placeSign = 1 := by
   rw [placeSign, h, ite_eq_right (irrefl w)]
 
-/-- `ε_{conj w} = −ε_w` at a split place: of `w` and `conj w`, exactly one precedes the other. -/
+/-- $`\varepsilon_{\operatorname{conj}(w)} = -\varepsilon_w` at a split place: of {lean}`w` and
+$`\operatorname{conj}(w)`, exactly one precedes the other. -/
 theorem placeSign_conjPlace_of_ne (h : conjPlace w ≠ w) :
     (conjPlace w).placeSign = -w.placeSign := by
   rw [placeSign, placeSign, conjPlace_conjPlace]
@@ -687,15 +726,16 @@ theorem placeSign_conjPlace_of_ne (h : conjPlace w ≠ w) :
   · exact absurd heq.symm h
   · rw [ite_eq_left hgt, ite_eq_right (asymm hgt)]
 
-/-- `ε_w² = 1`. -/
+/-- $`\varepsilon_w^2 = 1`. -/
 @[simp]
 theorem placeSign_mul_self : w.placeSign * w.placeSign = 1 := by
   unfold placeSign
   split_ifs <;> rfl
 
-/-- **The split pair identity of the place signs.** At a split place `w`, for values `f u` in a
-commutative ring with `f (conj w) = f w`,
-`(1 − ε_w f(w)) (1 − ε_{conj w} f(conj w)) = 1 − f(w)²`. -/
+/-- *The split pair identity of the place signs.* At a split place {lean}`w`, for values $`f(u)` in
+a commutative ring with $`f(\operatorname{conj}(w)) = f(w)`,
+$`(1 - \varepsilon_w f(w)) (1 - \varepsilon_{\operatorname{conj}(w)} f(\operatorname{conj}(w))) = 1 - f(w)^2`.
+-/
 theorem prod_one_sub_placeSign_mul {R : Type*} [CommRing R]
     [DecidableEq (HeightOneSpectrum (𝓞 E))] (h : conjPlace w ≠ w)
     {f : HeightOneSpectrum (𝓞 E) → R} (hf : f (conjPlace w) = f w) :
@@ -705,8 +745,9 @@ theorem prod_one_sub_placeSign_mul {R : Type*} [CommRing R]
   push_cast at this ⊢
   linear_combination -f w ^ 2 * this
 
-/-- **The Euler factor of a split pair.** At a split place, with `q_{conj w} = q_w`,
-`(1 − ε_w q_w^{−s}) (1 − ε_{conj w} q_{conj w}^{−s}) = 1 − q_w^{−2s}`. -/
+/-- *The Euler factor of a split pair.* At a split place, with $`q_{\operatorname{conj}(w)} = q_w`,
+$`(1 - \varepsilon_w q_w^{-s}) (1 - \varepsilon_{\operatorname{conj}(w)} q_{\operatorname{conj}(w)}^{-s}) = 1 - q_w^{-2s}`.
+-/
 theorem prod_one_sub_placeSign_mul_rpow [DecidableEq (HeightOneSpectrum (𝓞 E))]
     (h : conjPlace w ≠ w) (s : ℝ) :
     ∏ u ∈ {w, conjPlace w}, (1 - u.placeSign * (Ideal.absNorm u.asIdeal : ℝ) ^ (-s)) =

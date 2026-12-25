@@ -8,32 +8,39 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters on coprime ideals
 
-For a factor `t` of a prime-discriminant factorization, the genus character
-`genusCharFun t` is multiplicative but can vanish on integers sharing a prime factor with `t`.
-This file packages its nonvanishing restriction as a genuine homomorphism on the monoid of
-nonzero integral ideals whose absolute norm is coprime to the modulus `∏ P ∈ t, P`.
+For a factor $`t` of a prime-discriminant factorization, the genus character
+{forward_lean (ns := TauCeti.Multiquadratic)}`genusCharFun t` is multiplicative but can vanish on
+integers sharing a prime factor with $`t`. This file packages its nonvanishing restriction as a
+genuine homomorphism on the monoid of nonzero integral ideals whose absolute norm is coprime to the
+modulus $`\prod_{P \in t} P`.
 
-The homomorphism is the arithmetic input for descending genus characters to the narrow class
-group. The descent theorem
-`genusCharFun_absNorm_eq_of_span_mul_eq_span_mul` proves invariance under a narrow-principal
-comparison when its two principal factors are also coprime to the modulus; the coprime
-representative API supplies representatives satisfying the ideal-level condition.
+The homomorphism is the arithmetic input for descending genus characters to the narrow class group.
+The descent theorem
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Narrow")}`TauCeti.Multiquadratic.genusCharFun_absNorm_eq_of_span_mul_eq_span_mul`
+proves invariance under a narrow-principal comparison when its two principal factors are also
+coprime to the modulus; the coprime representative API supplies representatives satisfying the
+ideal-level condition.
 
 The construction follows the genus-character packaging in D. A. Cox, *Primes of the Form
-`x² + ny²`*, §3.B, and F. Lemmermeyer, *Reciprocity Laws*, §2.2. No external implementation is
+$`x^2 + ny^2`*, §3.B, and F. Lemmermeyer, _Reciprocity Laws_, §2.2. No external implementation is
 vendored here.
 
 ## Main definitions and results
 
-* `genusCharFunCoprimeIdealSubmonoid`: nonzero integral ideals coprime to the genus modulus.
-* `genusCharFunCoprimeIdealHom`: the genus character as a homomorphism from that submonoid to
-  `ℤˣ`, whose values are the units `1` and `-1`.
-* `genusCharFunCoprimeIdealHom_apply`: the underlying integer value is the genus character of the
-  ideal's absolute norm.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunCoprimeIdealSubmonoid)}`genusCharFunCoprimeIdealSubmonoid`:
+  nonzero integral ideals coprime to the genus modulus.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunCoprimeIdealHom)}`genusCharFunCoprimeIdealHom`:
+  the genus character as a homomorphism from that submonoid to $`\mathbb{Z}^x`, whose values are the
+  units $`1` and $`-1`.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunCoprimeIdealHom_apply)}`genusCharFunCoprimeIdealHom_apply`:
+  the underlying integer value is the genus character of the ideal's absolute norm.
 -/
 
 public section
@@ -47,8 +54,8 @@ open _root_.NumberField
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The monoid of nonzero integral ideals whose absolute norm is coprime to the modulus formed by
-the prime discriminants in `t`. The prime-discriminant hypotheses needed for nonvanishing are
-separate arguments to `genusCharFunCoprimeIdealHom`. -/
+the prime discriminants in {lean}`t`. The prime-discriminant hypotheses needed for nonvanishing are
+separate arguments to {forward}`genusCharFunCoprimeIdealHom`. -/
 def genusCharFunCoprimeIdealSubmonoid (t : Finset ℤ) :
     Submonoid ((Ideal (𝓞 K))⁰) where
   carrier := {I | IsCoprime (Ideal.absNorm (I : Ideal (𝓞 K)) : ℤ) (∏ P ∈ t, P)}
@@ -73,9 +80,9 @@ genus modulus. -/
     I ∈ genusCharFunCoprimeIdealSubmonoid (K := K) t ↔
       IsCoprime (Ideal.absNorm (I : Ideal (𝓞 K)) : ℤ) (∏ P ∈ t, P) := Iff.rfl
 
-/-- The genus character on ideals coprime to its modulus, with values in the units of `ℤ`.
-Its value on an ideal is `genusCharFun t (N I)`, viewed as the unit `1` or `-1`; the
-prime-discriminant hypotheses ensure that this integer is nonzero. -/
+/-- The genus character on ideals coprime to its modulus, with values in the units of $`\mathbb{Z}`.
+Its value on an ideal is $`\operatorname{genusCharFun}(t, N(I))`, viewed as the unit $`1` or $`-1`;
+the prime-discriminant hypotheses ensure that this integer is nonzero. -/
 noncomputable def genusCharFunCoprimeIdealHom {t : Finset ℤ}
     (ht : ∀ P ∈ t, IsPrimeDiscriminant P) :
     genusCharFunCoprimeIdealSubmonoid (K := K) t →* ℤˣ where
@@ -108,7 +115,7 @@ ideal's absolute norm. -/
   simp only [genusCharFunCoprimeIdealHom, MonoidHom.coe_mk, OneHom.coe_mk,
     Units.val_mkOfMulEqOne]
 
-/-- The coprime-ideal genus character has value `1` or `-1`. -/
+/-- The coprime-ideal genus character has value $`1` or $`-1`. -/
 theorem genusCharFunCoprimeIdealHom_eq_one_or_eq_neg_one {t : Finset ℤ}
     (ht : ∀ P ∈ t, IsPrimeDiscriminant P)
     (I : genusCharFunCoprimeIdealSubmonoid (K := K) t) :

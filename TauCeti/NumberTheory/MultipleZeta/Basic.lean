@@ -8,57 +8,62 @@ module
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 public import Mathlib.Analysis.PSeries
 public import TauCeti.Analysis.Normed.Ring.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiple zeta values
 
-An *index* is a finite list `k = [k₁, …, k_r]` of natural numbers; its weight is `k.sum` and its
-depth is `k.length`. The multiple zeta value of a positive index is the series
-```text
+An _index_ is a finite list $`k = [k_1, \ldots, k_r]` of natural numbers; its weight is
+{forward_lean}`(k : List ℕ).sum` and its depth is {forward_lean}`(k : List ℕ).length`. The multiple
+zeta value of a positive index is the series
+```
 ζ(k₁, …, k_r) = ∑_{n₁ > n₂ > ⋯ > n_r > 0} n₁^(-k₁) n₂^(-k₂) ⋯ n_r^(-k_r),
 ```
-summed over strictly decreasing tuples of positive integers, with `ζ([]) = 1`. The convention is
-the descending one: the first entry `k₁` carries the largest summation variable. This is the
+summed over strictly decreasing tuples of positive integers, with $`\zeta([]) = 1`. The convention
+is the descending one: the first entry $`k_1` carries the largest summation variable. This is the
 convention of Ihara, Kaneko and Zagier; Brown writes indices in increasing order, so his
-`ζ(k_r, …, k₁)` is our `ζ(k₁, …, k_r)`.
+$`\zeta(k_r, \ldots, k_1)` is our $`\zeta(k_1, \ldots, k_r)`.
 
-A positive index is *admissible* when it is empty or its first entry is at least `2`. The main
-result is that the series of a positive index converges exactly when the index is admissible.
-For an admissible index of depth `r`, every term of the series is at most
-`∏ i, n_i ^ (-(1 + 1/r))`, because the largest variable `n₁` dominates all the others; the latter
-is a product of convergent `p`-series. If `k₁ = 1`, then fixing `n₂, …, n_r` leaves a tail of the
-harmonic series.
+A positive index is _admissible_ when it is empty or its first entry is at least $`2`. The main
+result is that the series of a positive index converges exactly when the index is admissible. For an
+admissible index of depth $`r`, every term of the series is at most $`\prod_i n_i^{-(1 + 1/r)}`,
+because the largest variable $`n_1` dominates all the others; the latter is a product of convergent
+$`p`-series. If $`k_1 = 1`, then fixing $`n_2, \ldots, n_r` leaves a tail of the harmonic series.
 
-By Brown's theorem, the periods of mixed Tate motives over `ℤ` are `ℚ[(2πi)⁻¹]`-linear
-combinations of multiple zeta values; the shuffle and stuffle relations among multiple zeta values
-are identities between the convergent series introduced here.
+By Brown's theorem, the periods of mixed Tate motives over $`\mathbb{Z}` are
+$`\mathbb{Q}[(2\pi i)^{-1}]`-linear combinations of multiple zeta values; the shuffle and stuffle
+relations among multiple zeta values are identities between the convergent series introduced here.
 
 ## Main definitions
 
-* `TauCeti.MultipleZeta.PositiveIndex`, `TauCeti.MultipleZeta.Admissible`: positive and
-  admissible indices.
-* `TauCeti.MultipleZeta.descendingTuples r`: the strictly decreasing `r`-tuples of positive
-  integers.
-* `TauCeti.MultipleZeta.term k n`: the term `∏ i, n_i ^ (-k_i)` of the series.
-* `TauCeti.multipleZeta k`: the multiple zeta value `ζ(k)`, as a sum of nonnegative reals.
+* {forward}`TauCeti.MultipleZeta.PositiveIndex`, {forward}`TauCeti.MultipleZeta.Admissible`:
+  positive and admissible indices.
+* {forward_lean}`TauCeti.MultipleZeta.descendingTuples r`: the strictly decreasing $`r`-tuples of
+  positive integers.
+* {forward_lean}`TauCeti.MultipleZeta.term k n`: the term $`\prod_i n_i^{-k_i}` of the series.
+* {forward_lean}`TauCeti.multipleZeta k`: the multiple zeta value $`\zeta(k)`, as a sum of
+  nonnegative reals.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.summable_term_iff`: for a positive index, the series is summable if and
-  only if the index is admissible.
-* `TauCeti.hasSum_multipleZeta`, `TauCeti.multipleZeta_pos`: an admissible index has a convergent
-  series with positive sum.
-* `TauCeti.multipleZeta_nil`: `ζ([]) = 1`.
-* `TauCeti.multipleZeta_singleton`, `TauCeti.ofReal_multipleZeta_singleton`: in depth one,
-  `ζ([n]) = ∑_{m > 0} m^(-n)`, which is the value `riemannZeta n` of the Riemann zeta function
-  for `n ≥ 2`; in particular `ζ([2]) = π² / 6` (`TauCeti.multipleZeta_two`) and `ζ([4]) = π⁴ / 90`
-  (`TauCeti.multipleZeta_four`).
+* {forward}`TauCeti.MultipleZeta.summable_term_iff`: for a positive index, the series is summable if
+  and only if the index is admissible.
+* {forward}`TauCeti.hasSum_multipleZeta`, {forward}`TauCeti.multipleZeta_pos`: an admissible index
+  has a convergent series with positive sum.
+* {forward}`TauCeti.multipleZeta_nil`: $`\zeta([]) = 1`.
+* {forward}`TauCeti.multipleZeta_singleton`, {forward}`TauCeti.ofReal_multipleZeta_singleton`: in
+  depth one, $`\zeta([n]) = \sum_{m > 0} m^{-n}`, which is the value {forward_lean}`riemannZeta n`
+  of the Riemann zeta function for $`n \ge 2`; in particular $`\zeta([2]) = \pi^2 / 6`
+  ({forward}`TauCeti.multipleZeta_two`) and $`\zeta([4]) = \pi^4 / 90`
+  ({forward}`TauCeti.multipleZeta_four`).
 
 ## References
 
 * K. Ihara, M. Kaneko, D. Zagier, *Derivation and double shuffle relations for multiple zeta
   values*, Compositio Math. 142 (2006), §1.
-* F. Brown, *Mixed Tate motives over ℤ*, Ann. of Math. 175 (2012), Introduction.
+* F. Brown, _Mixed Tate motives over ℤ_, Ann. of Math. 175 (2012), Introduction.
 -/
 
 public section
@@ -71,11 +76,11 @@ namespace TauCeti
 
 namespace MultipleZeta
 
-/-- An index is *positive* when all of its entries are positive. -/
+/-- An index is _positive_ when all of its entries are positive. -/
 def PositiveIndex (k : List ℕ) : Prop := ∀ n ∈ k, 0 < n
 
-/-- A positive index is *admissible* when it is empty or its first entry, the exponent of the
-largest summation variable, is at least `2`. -/
+/-- A positive index is _admissible_ when it is empty or its first entry, the exponent of the
+largest summation variable, is at least $`2`. -/
 def Admissible (k : List ℕ) : Prop := PositiveIndex k ∧ ∀ n ∈ k.head?, 2 ≤ n
 
 theorem positiveIndex_iff {k : List ℕ} : PositiveIndex k ↔ ∀ n ∈ k, 0 < n :=
@@ -110,7 +115,7 @@ theorem admissible_cons {a : ℕ} {k : List ℕ} :
 theorem Admissible.positiveIndex {k : List ℕ} (hk : Admissible k) : PositiveIndex k :=
   hk.1
 
-/-- A constant index `{a}^m = [a, …, a]` with `2 ≤ a` is admissible. -/
+/-- A constant index $`\{a\}^m = [a, \ldots, a]` with $`2 \le a` is admissible. -/
 @[simp]
 theorem admissible_replicate {a : ℕ} (ha : 2 ≤ a) (m : ℕ) : Admissible (List.replicate m a) := by
   cases m with
@@ -120,8 +125,8 @@ theorem admissible_replicate {a : ℕ} (ha : 2 ≤ a) (m : ℕ) : Admissible (Li
     rw [List.eq_of_mem_replicate hn]
     omega
 
-/-- The summation range of a multiple zeta value of depth `r`: the strictly decreasing `r`-tuples
-`n₀ > n₁ > ⋯ > n_{r-1} > 0` of positive integers. -/
+/-- The summation range of a multiple zeta value of depth {lean}`r`: the strictly decreasing
+{lean}`r`-tuples $`n_0 > n_1 > \cdots > n_{r-1} > 0` of positive integers. -/
 def descendingTuples (r : ℕ) : Set (Fin r → ℕ) := {n | (∀ i, 0 < n i) ∧ StrictAnti n}
 
 @[simp]
@@ -129,7 +134,8 @@ theorem mem_descendingTuples {r : ℕ} {n : Fin r → ℕ} :
     n ∈ descendingTuples r ↔ (∀ i, 0 < n i) ∧ StrictAnti n :=
   Iff.rfl
 
-/-- The tuple `(N + r, r - 1, …, 1)` is a strictly decreasing `r`-tuple of positive integers. -/
+/-- The tuple $`(N + r, r - 1, \ldots, 1)` is a strictly decreasing {lean}`r`-tuple of positive
+integers. -/
 theorem ite_mem_descendingTuples (N r : ℕ) :
     (fun i : Fin r ↦ if (i : ℕ) = 0 then N + r else r - (i : ℕ)) ∈ descendingTuples r :=
   ⟨fun i ↦ by have := i.isLt; simp only; split_ifs <;> omega, fun i j hij ↦ by
@@ -137,14 +143,15 @@ theorem ite_mem_descendingTuples (N r : ℕ) :
     simp only
     split_ifs <;> omega⟩
 
-/-- The tuple `(r, r - 1, …, 1)` is a strictly decreasing `r`-tuple of positive integers. -/
+/-- The tuple $`(r, r - 1, \ldots, 1)` is a strictly decreasing {lean}`r`-tuple of positive
+integers. -/
 theorem sub_mem_descendingTuples (r : ℕ) : (fun i : Fin r ↦ r - (i : ℕ)) ∈ descendingTuples r := by
   convert ite_mem_descendingTuples 0 r using 2 with i
   split_ifs with hi <;> simp [hi]
 
-/-- A strictly decreasing tuple of positive integers with first entry `x` and tail `t`:
-`(x, t₀, …, t_{r-1})` is a strictly decreasing tuple of positive integers exactly when `0 < x`,
-every entry of `t` is below `x`, and `t` is itself such a tuple. -/
+/-- A strictly decreasing tuple of positive integers with first entry {lean}`x` and tail {lean}`t`:
+$`(x, t_0, \ldots, t_{r-1})` is a strictly decreasing tuple of positive integers exactly when
+$`0 < x`, every entry of {lean}`t` is below {lean}`x`, and {lean}`t` is itself such a tuple. -/
 theorem cons_mem_descendingTuples {r x : ℕ} {t : Fin r → ℕ} :
     (Fin.cons x t : Fin (r + 1) → ℕ) ∈ descendingTuples (r + 1) ↔
       0 < x ∧ (∀ i, t i < x) ∧ t ∈ descendingTuples r := by
@@ -154,7 +161,8 @@ theorem cons_mem_descendingTuples {r x : ℕ} {t : Fin r → ℕ} :
   rw [show StrictAnti (Fin.cons x t : Fin (r + 1) → ℕ) ↔ _ from Fin.liftFun_cons (· > ·)]
   tauto
 
-/-- The term `∏ i, n_i ^ (-k_i)` of the multiple zeta series of the index `k` at the tuple `n`. -/
+/-- The term $`\prod_i n_i^{-k_i}` of the multiple zeta series of the index {lean}`k` at the tuple
+{lean}`n`. -/
 def term (k : List ℕ) (n : Fin k.length → ℕ) : ℝ := ∏ i, ((n i : ℝ) ^ k[i])⁻¹
 
 theorem term_def (k : List ℕ) (n : Fin k.length → ℕ) : term k n = ∏ i, ((n i : ℝ) ^ k[i])⁻¹ :=
@@ -164,7 +172,7 @@ theorem term_def (k : List ℕ) (n : Fin k.length → ℕ) : term k n = ∏ i, (
 theorem term_nil (n : Fin ([] : List ℕ).length → ℕ) : term [] n = 1 :=
   Fin.prod_univ_zero _
 
-/-- The term of `a :: k` splits off the factor of the largest summation variable. -/
+/-- The term of $`a :: k` splits off the factor of the largest summation variable. -/
 theorem term_cons (a : ℕ) (k : List ℕ) (n : Fin (a :: k).length → ℕ) :
     term (a :: k) n = ((n 0 : ℝ) ^ a)⁻¹ * term k (Fin.tail n) :=
   Fin.prod_univ_succ (n := k.length) _
@@ -180,10 +188,11 @@ end MultipleZeta
 
 open MultipleZeta
 
-/-- The *multiple zeta value* `ζ(k₁, …, k_r) = ∑_{n₁ > ⋯ > n_r > 0} ∏ i, n_i ^ (-k_i)` of an index
-`k`, in descending convention. It is the sum of a series of nonnegative reals, which converges for
-a positive index exactly when the index is admissible (`MultipleZeta.summable_term_iff`); the
-value is `0` when the series diverges. -/
+/-- The _multiple zeta value_
+$`\zeta(k_1, \ldots, k_r) = \sum_{n_1 > \cdots > n_r > 0} \prod_i n_i^{-k_i}` of an index {lean}`k`,
+in descending convention. It is the sum of a series of nonnegative reals, which converges for a
+positive index exactly when the index is admissible ({forward}`MultipleZeta.summable_term_iff`); the
+value is $`0` when the series diverges. -/
 def multipleZeta (k : List ℕ) : ℝ := ∑' n : descendingTuples k.length, term k n
 
 theorem multipleZeta_eq_tsum (k : List ℕ) :
@@ -195,8 +204,8 @@ theorem multipleZeta_nonneg (k : List ℕ) : 0 ≤ multipleZeta k :=
 
 namespace MultipleZeta
 
-/-- The largest summation variable dominates: for a nonempty admissible index of depth `r`,
-every term of the series is at most `∏ i, n_i ^ (-(1 + 1/r))`. -/
+/-- The largest summation variable dominates: for a nonempty admissible index of depth $`r`,
+every term of the series is at most $`\prod_i n_i^{-(1 + 1/r)}`. -/
 private theorem term_le_prod_rpow {k : List ℕ} (hk : Admissible k) (hk0 : k ≠ [])
     {n : Fin k.length → ℕ} (hn : n ∈ descendingTuples k.length) :
     term k n ≤ ∏ i, ((n i : ℝ) ^ (1 + (k.length : ℝ)⁻¹))⁻¹ := by
@@ -250,8 +259,8 @@ private theorem summable_term_of_admissible {k : List ℕ} (hk : Admissible k) :
   exact .of_nonneg_of_le (fun n ↦ term_nonneg _ _) (fun n ↦ term_le_prod_rpow hk hk0 n.property)
     (hsum.comp_injective Subtype.val_injective)
 
-/-- The series of an index whose first entry is `1` diverges: fixing the smaller variables to
-`r - 1, …, 1` leaves a tail of the harmonic series. -/
+/-- The series of an index whose first entry is $`1` diverges: fixing the smaller variables to
+$`r - 1, \ldots, 1` leaves a tail of the harmonic series. -/
 private theorem not_summable_term_cons_one (k : List ℕ) :
     ¬ Summable fun n : descendingTuples (1 :: k).length ↦ term (1 :: k) n := by
   intro h
@@ -271,8 +280,9 @@ private theorem not_summable_term_cons_one (k : List ℕ) :
   simp only [Function.comp_def, hterm, ← mul_assoc, inv_mul_cancel₀ hC.ne', one_mul] at this
   exact Real.not_summable_natCast_inv ((summable_nat_add_iff r).mp this)
 
-/-- **Convergence of multiple zeta values.** The multiple zeta series of a positive index `k`
-converges if and only if `k` is admissible, that is, empty or with first entry at least `2`. -/
+/-- *Convergence of multiple zeta values.* The multiple zeta series of a positive index {lean}`k`
+converges if and only if {lean}`k` is admissible, that is, empty or with first entry at least $`2`.
+-/
 theorem summable_term_iff {k : List ℕ} (hk : PositiveIndex k) :
     (Summable fun n : descendingTuples k.length ↦ term k n) ↔ Admissible k := by
   refine ⟨fun h ↦ ?_, summable_term_of_admissible⟩
@@ -296,15 +306,15 @@ theorem multipleZeta_pos {k : List ℕ} (hk : Admissible k) : 0 < multipleZeta k
   (hasSum_multipleZeta hk).summable.tsum_pos (fun n ↦ term_nonneg k n)
     ⟨_, sub_mem_descendingTuples k.length⟩ (term_pos k (sub_mem_descendingTuples _).1)
 
-/-- The multiple zeta value of the empty index is the empty product `1`. -/
+/-- The multiple zeta value of the empty index is the empty product $`1`. -/
 @[simp]
 theorem multipleZeta_nil : multipleZeta [] = 1 := by
   rw [multipleZeta_eq_tsum, tsum_eq_single ⟨finZeroElim, fun i ↦ i.elim0, fun i ↦ i.elim0⟩]
   · exact term_nil _
   · exact fun n hn ↦ (hn (Subtype.ext (funext fun i ↦ i.elim0))).elim
 
-/-- In depth one the multiple zeta value is the sum `ζ([n]) = ∑_{m ≥ 0} (m + 1)^(-n)` over all
-positive integers. -/
+/-- In depth one the multiple zeta value is the sum $`\zeta([n]) = \sum_{m \ge 0} (m + 1)^{-n}` over
+all positive integers. -/
 theorem multipleZeta_singleton (n : ℕ) :
     multipleZeta [n] = ∑' m : ℕ, (((m : ℝ) + 1) ^ n)⁻¹ := by
   have h0 : ∀ i : Fin [n].length, i = ⟨0, by simp⟩ := fun i ↦
@@ -323,21 +333,21 @@ theorem multipleZeta_singleton (n : ℕ) :
   rw [multipleZeta_eq_tsum, ← e.tsum_eq]
   simp [term_def, e]
 
-/-- In depth one the multiple zeta value is the Riemann zeta value: `ζ([n]) = riemannZeta n` for
-`n ≥ 2`. -/
+/-- In depth one the multiple zeta value is the Riemann zeta value:
+$`\zeta([n]) = \operatorname{riemannZeta}(n)` for $`n \ge 2`. -/
 theorem ofReal_multipleZeta_singleton {n : ℕ} (hn : 2 ≤ n) :
     (multipleZeta [n] : ℂ) = riemannZeta n := by
   rw [multipleZeta_singleton, zeta_eq_tsum_one_div_nat_add_one_cpow (by simp; omega),
     Complex.ofReal_tsum]
   simp
 
-/-- **Euler's evaluation** `ζ(2) = π² / 6`. -/
+/-- *Euler's evaluation* $`\zeta(2) = \pi^2 / 6`. -/
 theorem multipleZeta_two : multipleZeta [2] = π ^ 2 / 6 := by
   have := ofReal_multipleZeta_singleton le_rfl
   rw [Nat.cast_ofNat, riemannZeta_two] at this
   exact_mod_cast this
 
-/-- **Euler's evaluation** `ζ(4) = π⁴ / 90`. -/
+/-- *Euler's evaluation* $`\zeta(4) = \pi^4 / 90`. -/
 theorem multipleZeta_four : multipleZeta [4] = π ^ 4 / 90 := by
   have := ofReal_multipleZeta_singleton (n := 4) (by norm_num)
   rw [Nat.cast_ofNat, riemannZeta_four] at this

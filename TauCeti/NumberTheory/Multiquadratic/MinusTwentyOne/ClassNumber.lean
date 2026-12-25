@@ -14,39 +14,43 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 import TauCeti.NumberTheory.NumberField.Quadratic.TotalRamification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class number of `ℚ(√-21)`
+# The class number of $`\mathbb{Q}(\sqrt{-}21)`
 
-This file proves that the imaginary quadratic field `ℚ(√-21)` has class number `4`, completing
-the class-number calculation in the genus-field worked example for `ℚ(√-21)`.
+This file proves that the imaginary quadratic field $`\mathbb{Q}(\sqrt{-}21)` has class number $`4`,
+completing the class-number calculation in the genus-field worked example for
+$`\mathbb{Q}(\sqrt{-}21)`.
 
-Minkowski's theorem gives every ideal class an integral representative of norm less than `6`.
-Norms `2` and `3` give the unique primes above the ramified rational primes `2` and `3`; an ideal
-of norm `4` is the square of the prime above `2`, hence principal; and the primes above `5`
-contribute at most two further classes. Thus the class number is at most `5`.
+Minkowski's theorem gives every ideal class an integral representative of norm less than $`6`. Norms
+$`2` and $`3` give the unique primes above the ramified rational primes $`2` and $`3`; an ideal of
+norm $`4` is the square of the prime above $`2`, hence principal; and the primes above $`5`
+contribute at most two further classes. Thus the class number is at most $`5`.
 
-For the lower bound, the three ramified primes `2`, `3`, and `7` give `2`-rank at least
-`3 - 1 = 2` through the ramified-prime lower bound
-`TauCeti.Multiquadratic.ncard_ramifiedPrimes_sub_one_le_twoRank`, so the class number is
-divisible by `4`. The only multiple of `4` between `4` and `5` is `4`.
+For the lower bound, the three ramified primes $`2`, $`3`, and $`7` give $`2`-rank at least
+$`3 - 1 = 2` through the ramified-prime lower bound
+{name}`TauCeti.Multiquadratic.ncard_ramifiedPrimes_sub_one_le_twoRank`, so the class number is
+divisible by $`4`. The only multiple of $`4` between $`4` and $`5` is $`4`.
 
 The main theorem is stated for any number field with an integral generator of minimal polynomial
-`X² + 21`; the final theorem applies it to Mathlib's `AdjoinRoot` model.
+$`X^2 + 21`; the final theorem applies it to Mathlib's {name}`AdjoinRoot` model.
 
 The argument is the standard Minkowski computation; see D. A. Cox, *Primes of the Form
 x² + ny²*, Chapter 5.
 
 The formal source and proof-structure template is
-`TauCeti.NumberTheory.Multiquadratic.MinusFive.ClassNumber`; its norm classification and
-ramified-prime argument are adapted here to discriminant `-84`.
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.MinusFive.ClassNumber`; its norm
+classification and ramified-prime argument are adapted here to discriminant $`-84`.
 
 ## Main results
 
-* `TauCeti.NumberField.classNumber_eq_four_of_minpoly_eq_X_sq_add_twenty_one`: every
-  presentation of `ℚ(√-21)` by an integral generator has class number four.
-* `TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_twenty_one_eq_four`: the result for the
-  concrete `AdjoinRoot (X² + 21)` model.
+* {forward}`TauCeti.NumberField.classNumber_eq_four_of_minpoly_eq_X_sq_add_twenty_one`: every
+  presentation of $`\mathbb{Q}(\sqrt{-}21)` by an integral generator has class number four.
+* {forward}`TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_twenty_one_eq_four`: the result for
+  the concrete $`\operatorname{AdjoinRoot}(X^2 + 21)` model.
 -/
 
 public section
@@ -58,7 +62,7 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- The discriminant of a presentation of `ℚ(√-21)` is `-84`. -/
+/-- The discriminant of a presentation of $`\mathbb{Q}(\sqrt{-}21)` is $`-84`. -/
 private theorem discr_eq_neg_eighty_four
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -66,7 +70,7 @@ private theorem discr_eq_neg_eighty_four
   simpa using discr_eq_four_mul_of_mod_four_ne_one hmin hgen
     Multiquadratic.squarefree_neg_twenty_one (by norm_num)
 
-/-- The Minkowski bound of `ℚ(√-21)` is strictly less than `6`. -/
+/-- The Minkowski bound of $`\mathbb{Q}(\sqrt{-}21)` is strictly less than $`6`. -/
 private theorem minkowski_bound_lt_six
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -90,9 +94,9 @@ private theorem minkowski_bound_lt_six
       rw [div_lt_iff₀ Real.pi_pos]
       nlinarith [Real.pi_gt_d2]
 
-/-- The Minkowski case analysis for `ℚ(√-21)`: an integral ideal of norm at most `5` is trivial in
-the class group, equals the chosen prime `P2` above `2` or the chosen prime `P3` above `3`, or is a
-prime above `5`. -/
+/-- The Minkowski case analysis for $`\mathbb{Q}(\sqrt{-}21)`: an integral ideal of norm at most
+$`5` is trivial in the class group, equals the chosen prime {lean}`P2` above $`2` or the chosen
+prime {lean}`P3` above $`3`, or is a prime above $`5`. -/
 private theorem classes_of_absNorm_le_five (hfin : finrank ℚ K = 2)
     (hram_two : 2 ∈ ramifiedPrimes K) (hram_three : 3 ∈ ramifiedPrimes K)
     (P2 P3 : Ideal (𝓞 K)) [P2.IsPrime] [P2.LiesOver (span {((2 : ℕ) : ℤ)})]
@@ -123,11 +127,11 @@ private theorem classes_of_absNorm_le_five (hfin : finrank ℚ K = 2)
     refine Or.inr (Or.inr (Or.inr ⟨Ideal.isPrime_of_irreducible_absNorm hprimeNorm, ⟨?_⟩⟩))
     simpa [hnorm, Ideal.under_def] using Ideal.span_singleton_absNorm (I := I.val) hprimeNorm
 
-/-- **The Minkowski upper bound for `ℚ(√-21)`.** Every ideal class contains an integral ideal of
-norm at most `5`: norm `2` gives the unique prime above the ramified prime `2`, norm `3` gives the
-unique prime above the ramified prime `3`, norm `4` gives the square of the prime above `2` and
-hence the trivial class, while norm `5` gives one of the at most two primes above `5`. Hence the
-class number is at most `5`. -/
+/-- *The Minkowski upper bound for $`\mathbb{Q}(\sqrt{-}21)`.* Every ideal class contains an
+integral ideal of norm at most $`5`: norm $`2` gives the unique prime above the ramified prime $`2`,
+norm $`3` gives the unique prime above the ramified prime $`3`, norm $`4` gives the square of the
+prime above $`2` and hence the trivial class, while norm $`5` gives one of the at most two primes
+above $`5`. Hence the class number is at most $`5`. -/
 private theorem classNumber_le_five_of_minpoly_eq_X_sq_add_twenty_one
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : NumberField.classNumber K ≤ 5 := by
@@ -171,9 +175,9 @@ private theorem classNumber_le_five_of_minpoly_eq_X_sq_add_twenty_one
     _ ≤ 3 + F.card := (Finset.card_union_le _ _).trans (Nat.add_le_add_right Finset.card_le_three _)
     _ ≤ 5 := by omega
 
-/-- **The genus-theoretic lower bound for `ℚ(√-21)`.** The rational primes `2`, `3` and `7` all
-divide the discriminant `-84`, so three primes ramify and the ramified-prime lower bound gives
-`2`-rank at least `3 - 1 = 2`. -/
+/-- *The genus-theoretic lower bound for $`\mathbb{Q}(\sqrt{-}21)`.* The rational primes $`2`, $`3`
+and $`7` all divide the discriminant $`-84`, so three primes ramify and the ramified-prime lower
+bound gives $`2`-rank at least $`3 - 1 = 2`. -/
 private theorem two_le_twoRank_of_minpoly_eq_X_sq_add_twenty_one
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : 2 ≤ ClassGroup.twoRank (𝓞 K) := by
@@ -193,8 +197,9 @@ private theorem two_le_twoRank_of_minpoly_eq_X_sq_add_twenty_one
     (TauCeti.Multiquadratic.ncard_ramifiedPrimes_sub_one_le_twoRank
       hmin hgen Multiquadratic.squarefree_neg_twenty_one (by norm_num))
 
-/-- **The class number of `ℚ(√-21)` is four.** This presentation-independent statement assumes
-an integral generator with minimal polynomial `X² + 21` which generates the field over `ℚ`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{-}21)` is four.* This presentation-independent statement
+assumes an integral generator with minimal polynomial $`X^2 + 21` which generates the field over
+$`\mathbb{Q}`. -/
 theorem classNumber_eq_four_of_minpoly_eq_X_sq_add_twenty_one
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : NumberField.classNumber K = 4 := by
@@ -222,8 +227,8 @@ theorem classNumber_eq_four_of_minpoly_eq_X_sq_add_twenty_one
   obtain ⟨n, hn⟩ := hfourdvd
   omega
 
-/-- **Worked example.** The concrete number field `AdjoinRoot (X² + 21)`, modelling `ℚ(√-21)`,
-has class number `4`. -/
+/-- *Worked example.* The concrete number field $`\operatorname{AdjoinRoot}(X^2 + 21)`, modelling
+$`\mathbb{Q}(\sqrt{-}21)`, has class number $`4`. -/
 @[simp]
 theorem classNumber_adjoinRoot_sqrt_neg_twenty_one_eq_four :
     NumberField.classNumber (AdjoinRoot (X ^ 2 - C (-21 : ℚ))) = 4 := by

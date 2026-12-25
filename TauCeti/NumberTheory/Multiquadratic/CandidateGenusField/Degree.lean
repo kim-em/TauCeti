@@ -8,40 +8,51 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Basic
 public import Mathlib.NumberTheory.NumberField.Basic
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of the candidate genus field
 
-For a squarefree integer `d`, `candidateGenusField hd` is the compositum of the quadratic
-fields attached to the prime discriminants in `genusPrimeDiscriminants hd`. This file proves
-that this compositum has the full multiquadratic degree
+For a squarefree integer $`d`,
+{name (full := TauCeti.Multiquadratic.candidateGenusField)}`candidateGenusField` applied to $`hd` is
+the compositum of the quadratic fields attached to the prime discriminants in
+{name (full := TauCeti.Multiquadratic.genusPrimeDiscriminants)}`genusPrimeDiscriminants` applied to
+$`hd`. This file proves that this compositum has the full multiquadratic degree
 
-`[candidateGenusField hd : ℚ] = 2 ^ (genusPrimeDiscriminants hd).card`.
+$`[\operatorname{candidateGenusField}(hd) : \mathbb{Q}] = 2^{|\operatorname{genusPrimeDiscriminants}(hd)|}`.
 
-The defining properties of `genusPrimeDiscriminants hd` say that its members are prime
-discriminants and that at most one is even. Their radicands are therefore square-class
-independent (`not_isSquare_prod_genusPrimeDiscriminantRadicands`), and the degree formula is the
-corresponding specialization of `finrank_adjoin_range`.
+The defining properties of
+{name (full := TauCeti.Multiquadratic.genusPrimeDiscriminants)}`genusPrimeDiscriminants` applied to
+$`hd` say that its members are prime discriminants and that at most one is even. Their radicands are
+therefore square-class independent
+({forward (full := TauCeti.Multiquadratic.not_isSquare_prod_genusPrimeDiscriminantRadicands)}`not_isSquare_prod_genusPrimeDiscriminantRadicands`),
+and the degree formula is the corresponding specialization of
+{name (full := TauCeti.Multiquadratic.finrank_adjoin_range)}`finrank_adjoin_range`.
 
 This is the degree step in proving that the candidate genus field is multiquadratic. For negative
-`d`, `isGenusField_candidateGenusField` identifies this candidate with the maximal extension
-satisfying the genus-field ramification conditions. For positive nonsquare `d`,
-`isGenusField_candidateGenusFieldReal` identifies the genus field with the maximal totally real
-subfield `candidateGenusFieldReal hd` of this candidate instead.
+$`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`
+identifies this candidate with the maximal extension satisfying the genus-field ramification
+conditions. For positive nonsquare $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal`
+identifies the genus field with the maximal totally real subfield
+$`\operatorname{candidateGenusFieldReal}(hd)` of this candidate instead.
 
 The prime-discriminant description of the genus field is classical; see D. A. Cox,
-*Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+_Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.not_isSquare_prod_genusPrimeDiscriminantRadicands`: the radicands of the
-  chosen prime discriminants are square-class independent.
-* `TauCeti.Multiquadratic.finiteDimensional_candidateGenusField`: the candidate genus field is a
-  finite extension of `ℚ`.
-* `TauCeti.Multiquadratic.finrank_candidateGenusField`: its degree over `ℚ` is `2` to the number
-  of prime discriminants in its chosen factorization.
-* `TauCeti.Multiquadratic.adjoin_range_candidateGenusFieldGen_eq_top`: the chosen roots generate
-  it: adjoining their range to `ℚ` gives all of it.
+* {forward}`TauCeti.Multiquadratic.not_isSquare_prod_genusPrimeDiscriminantRadicands`: the radicands
+  of the chosen prime discriminants are square-class independent.
+* {forward}`TauCeti.Multiquadratic.finiteDimensional_candidateGenusField`: the candidate genus field
+  is a finite extension of $`\mathbb{Q}`.
+* {forward}`TauCeti.Multiquadratic.finrank_candidateGenusField`: its degree over $`\mathbb{Q}` is
+  $`2` to the number of prime discriminants in its chosen factorization.
+* {forward}`TauCeti.Multiquadratic.adjoin_range_candidateGenusFieldGen_eq_top`: the chosen roots
+  generate it: adjoining their range to $`\mathbb{Q}` gives all of it.
 -/
 
 public section
@@ -50,8 +61,8 @@ open IntermediateField
 
 namespace TauCeti.Multiquadratic
 
-/-- **Square-class independence of the chosen radicands.** No nonempty subset product of the
-radicands of the prime discriminants in `genusPrimeDiscriminants hd` is a rational square: the
+/-- *Square-class independence of the chosen radicands.* No nonempty subset product of the
+radicands of the prime discriminants in {lean}`genusPrimeDiscriminants hd` is a rational square: the
 chosen factorization consists of distinct prime discriminants, at most one of them even. -/
 theorem not_isSquare_prod_genusPrimeDiscriminantRadicands {d : ℤ} (hd : Squarefree d)
     (S : Finset {P // P ∈ genusPrimeDiscriminants hd}) (hS : S.Nonempty) :
@@ -62,7 +73,7 @@ theorem not_isSquare_prod_genusPrimeDiscriminantRadicands {d : ℤ} (hd : Square
     (fun P => hprime P.val P.property) Subtype.val_injective
     (fun P Q hP hQ => heven_unique P.val P.property Q.val Q.property hP hQ) S hS
 
-/-- The candidate genus field is finite-dimensional over `ℚ`. -/
+/-- The candidate genus field is finite-dimensional over $`\mathbb{Q}`. -/
 noncomputable instance finiteDimensional_candidateGenusField {d : ℤ} {hd : Squarefree d} :
     FiniteDimensional ℚ (candidateGenusField hd) := by
   rw [candidateGenusField_def]
@@ -72,15 +83,16 @@ noncomputable instance finiteDimensional_candidateGenusField {d : ℤ} {hd : Squ
   rw [genusFieldRoot_sq]
   exact isIntegral_algebraMap
 
-/-- The candidate genus field is a number field: a finite extension of `ℚ` (inside `ℂ`). -/
+/-- The candidate genus field is a number field: a finite extension of $`\mathbb{Q}` (inside
+$`\mathbb{C}`). -/
 noncomputable instance numberField_candidateGenusField {d : ℤ} {hd : Squarefree d} :
     NumberField (candidateGenusField hd) :=
   NumberField.of_module_finite ℚ (candidateGenusField hd)
 
-/-- **Degree of the candidate genus field.** If `d` is squarefree, adjoining the chosen square
-roots of the radicands of the prime discriminants in `genusPrimeDiscriminants hd` gives an
-extension of `ℚ` of degree `2 ^ (genusPrimeDiscriminants hd).card`. Thus the candidate genus
-field has the full degree predicted by square-class independence. -/
+/-- *Degree of the candidate genus field.* If {lean}`d` is squarefree, adjoining the chosen square
+roots of the radicands of the prime discriminants in {lean}`genusPrimeDiscriminants hd` gives an
+extension of $`\mathbb{Q}` of degree {lean}`2 ^ (genusPrimeDiscriminants hd).card`. Thus the
+candidate genus field has the full degree predicted by square-class independence. -/
 theorem finrank_candidateGenusField {d : ℤ} (hd : Squarefree d) :
     Module.finrank ℚ (candidateGenusField hd) =
       2 ^ (genusPrimeDiscriminants hd).card := by
@@ -92,8 +104,8 @@ theorem finrank_candidateGenusField {d : ℤ} (hd : Squarefree d) :
   simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using
     finrank_adjoin_range hroot (not_isSquare_prod_genusPrimeDiscriminantRadicands hd)
 
-/-- The chosen roots generate the candidate genus field: adjoining their range to `ℚ` inside
-`candidateGenusField hd` gives all of it. -/
+/-- The chosen roots generate the candidate genus field: adjoining their range to $`\mathbb{Q}`
+inside {lean}`candidateGenusField hd` gives all of it. -/
 theorem adjoin_range_candidateGenusFieldGen_eq_top {d : ℤ} (hd : Squarefree d) :
     adjoin ℚ (Set.range (candidateGenusFieldGen hd)) = ⊤ := by
   -- Compare the two sides through their images in `ℂ`: the generators are the chosen roots, which

@@ -8,67 +8,78 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import TauCeti.RingTheory.Etale.JacobianOpen
 import TauCeti.Algebra.MvPolynomial.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clearing the powers in the Nahm equations
 
-For a rational matrix `A`, the Nahm equations `1 - xᵢ = εᵢ ∏ⱼ xⱼ ^ Aᵢⱼ` involve rational powers.
-Choosing a positive integer `d` with `M = d A` integral and substituting `xᵢ = yᵢ ^ d` turns them
-into the *coherent* equations `1 - yᵢ ^ d = εᵢ ∏ⱼ yⱼ ^ Mᵢⱼ` with integer exponents, for a tuple
-`y` of units. Multiplying the `i`-th equation by `∏ⱼ yⱼ ^ max(-Mᵢⱼ, 0)` clears the negative powers
-and gives the polynomial equation `Pᵢ(y) = 0`, where
+For a rational matrix $`A`, the Nahm equations $`1 - x_i = \varepsilon_i \prod_j x_j^{A_{ij}}`
+involve rational powers. Choosing a positive integer $`d` with $`M = d A` integral and substituting
+$`x_i = y_i^d` turns them into the _coherent_ equations
+$`1 - y_i^d = \varepsilon_i \prod_j y_j^{M_{ij}}` with integer exponents, for a tuple $`y` of units.
+Multiplying the $`i`-th equation by $`\prod_j y_j^{\max(-M_{ij}, 0)}` clears the negative powers and
+gives the polynomial equation $`P_i(y) = 0`, where
 
-`Pᵢ(Y) = (1 - Yᵢ ^ d) ∏ⱼ Yⱼ ^ max(-Mᵢⱼ, 0) - εᵢ ∏ⱼ Yⱼ ^ max(Mᵢⱼ, 0)`
+$`P_i(Y) = (1 - Y_i^d) \prod_j Y_j^{\max(-M_{ij}, 0)} - \varepsilon_i \prod_j Y_j^{\max(M_{ij}, 0)}`
 
-is `TauCeti.nahmClearingPolynomial M d ε i`. On tuples of units the two systems have the same
-solutions (`TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`); off the torus the polynomial
-system can have extra zeros, for instance the origin when every row of `M` has a positive and a
-negative entry.
+is {forward}`TauCeti.nahmClearingPolynomial` applied to $`M`, $`d`, $`ε` and $`i`. On tuples of
+units the two systems have the same solutions
+({forward}`TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`); off the torus the polynomial system
+can have extra zeros, for instance the origin when every row of $`M` has a positive and a negative
+entry.
 
-At a zero `y`, write `x = yᵈ`. The Jacobian matrix of the clearing polynomials is
-`-diag(∏ⱼ yⱼ ^ max(-Mᵢⱼ, 0)) · Bₘ · diag(y⁻¹)`, where `Bₘ = diag(1 - x) M + d diag(x)` is
-`TauCeti.nahmClearedMatrix M d y`; so the Jacobian determinant is
-`(-1) ^ N (∏ᵢ ∏ⱼ yⱼ ^ max(-Mᵢⱼ, 0)) (∏ᵢ yᵢ⁻¹) det Bₘ`
-(`TauCeti.aeval_jacobian_nahmClearingPolynomial`). When every `1 - xᵢ` is invertible,
-`Bₘ = diag(1 - x) (M + d diag(x / (1 - x)))`, and at the positive solution of a positive definite
-`A` the second factor is `d` times the positive definite matrix `A + diag(x / (1 - x))`.
+At a zero $`y`, write $`x = y^d`. The Jacobian matrix of the clearing polynomials is
+$`-\operatorname{diag}\left(\prod_j y_j^{\max(-M_{ij}, 0)}\right) \cdot B_m \cdot \operatorname{diag}(y^{-1})`,
+where $`B_m = \operatorname{diag}(1 - x) M + d \operatorname{diag}(x)` is
+{forward}`TauCeti.nahmClearedMatrix` applied to $`M`, $`d` and $`y`; so the Jacobian determinant is
+$`(-1)^N \left(\prod_i \prod_j y_j^{\max(-M_{ij}, 0)}\right) \left(\prod_i y_i^{-1}\right) \det B_m`
+({forward}`TauCeti.aeval_jacobian_nahmClearingPolynomial`). When every $`1 - x_i` is invertible,
+$`B_m = \operatorname{diag}(1 - x) \left(M + d \operatorname{diag}(x / (1 - x))\right)`, and at the
+positive solution of a positive definite $`A` the second factor is $`d` times the positive definite
+matrix $`A + \operatorname{diag}(x / (1 - x))`.
 
-The Jacobian criterion (`TauCeti.isIntegral_of_isUnit_aeval_jacobian`) then shows that every
-coordinate of a coherent solution with `det Bₘ` a unit is integral over the field of definition of
-the signs, and that over a field the coordinates generate a finite extension
-(`TauCeti.finiteDimensional_adjoin_range_of_det_nahmClearedMatrix_ne_zero`). This is how the
-coordinates of the solutions of the Nahm equations of a rational matrix are shown to be algebraic
-numbers. Multiplying the denominator `d` by `e` and replacing `y` by a tuple of `e`-th roots
-transforms the clearing polynomials compatibly (`TauCeti.aeval_nahmClearingPolynomial_smul`).
+The Jacobian criterion ({name}`TauCeti.isIntegral_of_isUnit_aeval_jacobian`) then shows that every
+coordinate of a coherent solution with $`\det B_m` a unit is integral over the field of definition
+of the signs, and that over a field the coordinates generate a finite extension
+({forward}`TauCeti.finiteDimensional_adjoin_range_of_det_nahmClearedMatrix_ne_zero`). This is how
+the coordinates of the solutions of the Nahm equations of a rational matrix are shown to be
+algebraic numbers. Multiplying the denominator $`d` by $`e` and replacing $`y` by a tuple of $`e`-th
+roots transforms the clearing polynomials compatibly
+({forward}`TauCeti.aeval_nahmClearingPolynomial_smul`).
 
 ## Main definitions
 
-* `TauCeti.nahmClearingPolynomial M d ε i`: the `i`-th clearing polynomial.
-* `TauCeti.nahmClearedMatrix M d y`: the matrix `diag(1 - yᵈ) M + d diag(yᵈ)`.
+* {forward}`TauCeti.nahmClearingPolynomial` applied to $`M`, $`d`, $`ε` and $`i`: the $`i`-th
+  clearing polynomial.
+* {forward}`TauCeti.nahmClearedMatrix` applied to $`M`, $`d` and $`y`: the matrix
+  $`\operatorname{diag}(1 - y^d) M + d \operatorname{diag}(y^d)`.
 
 ## Main results
 
-* `TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`: on units, the clearing polynomials vanish
-  exactly at the solutions of the coherent equations.
-* `TauCeti.map_nahmClearingPolynomial`: compatibility with change of coefficients.
-* `TauCeti.aeval_nahmClearingPolynomial_smul`: compatibility with multiplying the denominator.
-* `TauCeti.aeval_pderiv_nahmClearingPolynomial`: the cleared Jacobian matrix at a zero.
-* `TauCeti.nahmClearedMatrix_eq_smul`: for `M = d A` the cleared matrix is
-  `d (diag(1 - yᵈ) A + diag(yᵈ))`.
-* `TauCeti.aeval_jacobian_nahmClearingPolynomial`: the cleared Jacobian determinant, with its
-  sign `(-1) ^ N`.
-* `TauCeti.isIntegral_of_isUnit_det_nahmClearedMatrix`: the coordinates of a coherent solution
-  with `det Bₘ` a unit are integral.
-* `TauCeti.finiteDimensional_adjoin_range_of_det_nahmClearedMatrix_ne_zero`: over a field they
-  generate a finite extension.
+* {forward}`TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`: on units, the clearing polynomials
+  vanish exactly at the solutions of the coherent equations.
+* {forward}`TauCeti.map_nahmClearingPolynomial`: compatibility with change of coefficients.
+* {forward}`TauCeti.aeval_nahmClearingPolynomial_smul`: compatibility with multiplying the
+  denominator.
+* {forward}`TauCeti.aeval_pderiv_nahmClearingPolynomial`: the cleared Jacobian matrix at a zero.
+* {forward}`TauCeti.nahmClearedMatrix_eq_smul`: for $`M = d A` the cleared matrix is
+  $`d \left(\operatorname{diag}(1 - y^d) A + \operatorname{diag}(y^d)\right)`.
+* {forward}`TauCeti.aeval_jacobian_nahmClearingPolynomial`: the cleared Jacobian determinant, with
+  its sign $`(-1)^N`.
+* {forward}`TauCeti.isIntegral_of_isUnit_det_nahmClearedMatrix`: the coordinates of a coherent
+  solution with $`\det B_m` a unit are integral.
+* {forward}`TauCeti.finiteDimensional_adjoin_range_of_det_nahmClearedMatrix_ne_zero`: over a field
+  they generate a finite extension.
 
 ## References
 
-* D. Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry
+* D. Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and Geometry
   II*, Springer (2007), Chapter II, §3A, equation (25).
 * F. Calegari, S. Garoufalidis and D. Zagier, *Bloch groups, algebraic K-theory, units, and
   Nahm's conjecture*, arXiv:1712.04887, §7.1.
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241, equation (36).
 -/
 
@@ -82,11 +93,11 @@ variable {ι R S : Type*} [Fintype ι] [CommRing R] [CommRing S] [Algebra R S]
 
 /-! ### The clearing polynomials -/
 
-/-- The `i`-th *clearing polynomial* of the coherent Nahm equations with integral exponent matrix
-`M`, denominator `d` and signs `ε`:
-`(1 - Yᵢ ^ d) ∏ⱼ Yⱼ ^ max(-Mᵢⱼ, 0) - εᵢ ∏ⱼ Yⱼ ^ max(Mᵢⱼ, 0)`.
-On a tuple `y` of units it vanishes exactly when `1 - yᵢ ^ d = εᵢ ∏ⱼ yⱼ ^ Mᵢⱼ`
-(`TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`). -/
+/-- The {lean}`i`-th _clearing polynomial_ of the coherent Nahm equations with integral exponent
+matrix {lean}`M`, denominator {lean}`d` and signs {lean}`ε`:
+$`(1 - Y_i^d) \prod_j Y_j^{\max(-M_{ij}, 0)} - \varepsilon_i \prod_j Y_j^{\max(M_{ij}, 0)}`. On a
+tuple $`y` of units it vanishes exactly when $`1 - y_i^d = \varepsilon_i \prod_j y_j^{M_{ij}}`
+({forward}`TauCeti.aeval_nahmClearingPolynomial_eq_zero_iff`). -/
 noncomputable def nahmClearingPolynomial (M : Matrix ι ι ℤ) (d : ℕ) (ε : ι → R) (i : ι) :
     MvPolynomial ι R :=
   (1 - X i ^ d) * ∏ j, X j ^ (-M i j).toNat - C (ε i) * ∏ j, X j ^ (M i j).toNat
@@ -111,8 +122,8 @@ theorem map_nahmClearingPolynomial {R' : Type*} [CommRing R'] (f : R →+* R') (
     map f (nahmClearingPolynomial M d ε i) = nahmClearingPolynomial M d (f ∘ ε) i := by
   simp [nahmClearingPolynomial_def]
 
-/-- On a tuple of units, the `i`-th clearing polynomial is the defect of the `i`-th coherent
-equation times the unit `∏ⱼ yⱼ ^ max(-Mᵢⱼ, 0)`. -/
+/-- On a tuple of units, the {lean}`i`-th clearing polynomial is the defect of the {lean}`i`-th
+coherent equation times the unit $`\prod_j y_j^{\max(-M_{ij}, 0)}`. -/
 theorem aeval_nahmClearingPolynomial_units (y : ι → Sˣ) (i : ι) :
     aeval (fun j ↦ (y j : S)) (nahmClearingPolynomial M d ε i) =
       (1 - (y i : S) ^ d - algebraMap R S (ε i) * ↑(∏ j, y j ^ M i j)) *
@@ -130,18 +141,18 @@ theorem aeval_nahmClearingPolynomial_units (y : ι → Sˣ) (i : ι) :
   simp only [Units.coe_prod, Units.val_pow_eq_pow_val]
   ring
 
-/-- **The clearing polynomials encode the coherent equations on the torus.** For a tuple `y` of
-units, the `i`-th clearing polynomial vanishes at `y` exactly when
-`1 - yᵢ ^ d = εᵢ ∏ⱼ yⱼ ^ Mᵢⱼ`, with integer powers of units. -/
+/-- *The clearing polynomials encode the coherent equations on the torus.* For a tuple {lean}`y` of
+units, the {lean}`i`-th clearing polynomial vanishes at {lean}`y` exactly when
+$`1 - y_i^d = \varepsilon_i \prod_j y_j^{M_{ij}}`, with integer powers of units. -/
 theorem aeval_nahmClearingPolynomial_eq_zero_iff (y : ι → Sˣ) (i : ι) :
     aeval (fun j ↦ (y j : S)) (nahmClearingPolynomial M d ε i) = 0 ↔
       1 - (y i : S) ^ d = algebraMap R S (ε i) * ↑(∏ j, y j ^ M i j) := by
   rw [aeval_nahmClearingPolynomial_units, Units.mul_left_eq_zero, sub_eq_zero]
 
-/-- **Multiplying the denominator.** Replacing `M` and `d` by `e • M` and `e * d` and evaluating
-at `y` is the same as evaluating the original clearing polynomial at `y ^ e`. In particular,
-if `z` is a tuple of `e`-th roots of a solution `y`, then `z` solves the system with denominator
-`e * d`. -/
+/-- *Multiplying the denominator.* Replacing {lean}`M` and {lean}`d` by $`e \cdot M` and
+$`e \cdot d` and evaluating at {lean}`y` is the same as evaluating the original clearing polynomial
+at $`y^e`. In particular, if $`z` is a tuple of {lean}`e`-th roots of a solution {lean}`y`, then
+$`z` solves the system with denominator $`e \cdot d`. -/
 theorem aeval_nahmClearingPolynomial_smul (e : ℕ) (y : ι → S) (i : ι) :
     aeval y (nahmClearingPolynomial (e • M) (e * d) ε i) =
       aeval (fun j ↦ y j ^ e) (nahmClearingPolynomial M d ε i) := by
@@ -157,11 +168,12 @@ theorem aeval_nahmClearingPolynomial_smul (e : ℕ) (y : ι → S) (i : ι) :
 variable [DecidableEq ι]
 
 omit [Fintype ι] in
-/-- The matrix `Bₘ = diag(1 - yᵈ) M + d diag(yᵈ)` attached to the integral exponent matrix `M`,
-the denominator `d` and a tuple `y`. Up to the units `-∏ⱼ yⱼ ^ max(-Mᵢⱼ, 0)` on the rows and
-`yⱼ⁻¹` on the columns, it is the Jacobian matrix of the clearing polynomials at a zero `y`
-(`TauCeti.aeval_pderiv_nahmClearingPolynomial`). For `x = yᵈ` and `M = d A` it is
-`d (diag(1 - x) A + diag(x))`. -/
+/-- The matrix $`B_m = \operatorname{diag}(1 - y^d) M + d \operatorname{diag}(y^d)` attached to the
+integral exponent matrix {lean}`M`, the denominator {lean}`d` and a tuple {lean}`y`. Up to the units
+$`-\prod_j y_j^{\max(-M_{ij}, 0)}` on the rows and $`y_j^{-1}` on the columns, it is the Jacobian
+matrix of the clearing polynomials at a zero {lean}`y`
+({forward}`TauCeti.aeval_pderiv_nahmClearingPolynomial`). For $`x = y^d` and $`M = d A` it is
+$`d \left(\operatorname{diag}(1 - x) A + \operatorname{diag}(x)\right)`. -/
 noncomputable def nahmClearedMatrix (y : ι → S) : Matrix ι ι S :=
   Matrix.of fun i j ↦ (1 - y i ^ d) * M i j + if i = j then d * y i ^ d else 0
 
@@ -171,14 +183,15 @@ theorem nahmClearedMatrix_apply (y : ι → S) (i j : ι) :
     nahmClearedMatrix M d y i j = (1 - y i ^ d) * M i j + if i = j then d * y i ^ d else 0 :=
   (rfl)
 
-/-- The cleared matrix is `diag(1 - yᵈ) M + d diag(yᵈ)`. -/
+/-- The cleared matrix is $`\operatorname{diag}(1 - y^d) M + d \operatorname{diag}(y^d)`. -/
 theorem nahmClearedMatrix_eq (y : ι → S) :
     nahmClearedMatrix M d y =
       diagonal (fun i ↦ 1 - y i ^ d) * M.map (Int.cast) + (d : S) • diagonal (fun i ↦ y i ^ d) := by
   ext i j
   rcases eq_or_ne i j with rfl | hij <;> simp [diagonal_mul, *]
 
-/-- If `M = d A`, the cleared matrix is `d (diag(1 - yᵈ) A + diag(yᵈ))`. -/
+/-- If $`M = d A`, the cleared matrix is
+$`d \left(\operatorname{diag}(1 - y^d) A + \operatorname{diag}(y^d)\right)`. -/
 theorem nahmClearedMatrix_eq_smul {A : Matrix ι ι S} (hM : M.map (Int.cast) = (d : S) • A)
     (y : ι → S) :
     nahmClearedMatrix M d y =
@@ -200,8 +213,8 @@ theorem map_det_nahmClearedMatrix {T F : Type*} [CommRing T] [FunLike F S T]
     f (nahmClearedMatrix M d y).det = (nahmClearedMatrix M d (f ∘ y)).det := by
   rw [← map_nahmClearedMatrix, ← RingHom.coe_coe f, RingHom.map_det, RingHom.mapMatrix_apply]
 
-/-- Evaluating the determinant of the cleared matrix of the variables at `y` gives the determinant
-of the cleared matrix of `y`. -/
+/-- Evaluating the determinant of the cleared matrix of the variables at {lean}`y` gives the
+determinant of the cleared matrix of {lean}`y`. -/
 @[simp]
 theorem aeval_det_nahmClearedMatrix_X (y : ι → S) :
     aeval y (nahmClearedMatrix M d (X : ι → MvPolynomial ι R)).det =
@@ -209,8 +222,8 @@ theorem aeval_det_nahmClearedMatrix_X (y : ι → S) :
   rw [map_det_nahmClearedMatrix, Function.comp_def]
   simp
 
-/-- `Xⱼ ∂Pᵢ/∂Xⱼ` as a polynomial identity: the Euler operator applied to the clearing polynomial
-`Pᵢ`. -/
+/-- $`X_j \partial P_i/\partial X_j` as a polynomial identity: the Euler operator applied to the
+clearing polynomial $`P_i`. -/
 private theorem X_mul_pderiv_nahmClearingPolynomial (i j : ι) :
     X j * pderiv j (nahmClearingPolynomial M d ε i) =
       (1 - X i ^ d) * (((-M i j).toNat : MvPolynomial ι R) * ∏ k, X k ^ (-M i k).toNat) -
@@ -225,8 +238,9 @@ private theorem X_mul_pderiv_nahmClearingPolynomial (i j : ι) :
     smul_eq_mul] at hN hP ⊢
   linear_combination (-∏ k, X k ^ (-M i k).toNat) * hX + (1 - X i ^ d) * hN - C (ε i) * hP
 
-/-- **The cleared Jacobian matrix.** At a zero `y` of the `i`-th clearing polynomial,
-`yⱼ ∂Pᵢ/∂Yⱼ (y) = -(∏ₖ yₖ ^ max(-Mᵢₖ, 0)) (Bₘ)ᵢⱼ`, where `Bₘ = diag(1 - yᵈ) M + d diag(yᵈ)`. -/
+/-- *The cleared Jacobian matrix.* At a zero {lean}`y` of the {lean}`i`-th clearing polynomial,
+$`y_j \frac{\partial P_i}{\partial Y_j}(y) = -\left(\prod_k y_k^{\max(-M_{ik}, 0)}\right) (B_m)_{ij}`,
+where $`B_m = \operatorname{diag}(1 - y^d) M + d \operatorname{diag}(y^d)`. -/
 theorem mul_aeval_pderiv_nahmClearingPolynomial {y : ι → S} {i : ι}
     (hy : aeval y (nahmClearingPolynomial M d ε i) = 0) (j : ι) :
     y j * aeval y (pderiv j (nahmClearingPolynomial M d ε i)) =
@@ -242,9 +256,10 @@ theorem mul_aeval_pderiv_nahmClearingPolynomial {y : ι → S} {i : ι}
   split_ifs <;> simp only [map_mul, map_natCast, map_pow, aeval_X, map_zero] <;>
     linear_combination (M i j).toNat * hy
 
-/-- **The cleared Jacobian matrix on the torus.** At a common zero `y` of the clearing
+/-- *The cleared Jacobian matrix on the torus.* At a common zero {lean}`y` of the clearing
 polynomials with unit coordinates, the Jacobian matrix of the clearing polynomials is
-`-diag(∏ₖ yₖ ^ max(-Mᵢₖ, 0)) · Bₘ · diag(y⁻¹)`. -/
+$`-\operatorname{diag}\left(\prod_k y_k^{\max(-M_{ik}, 0)}\right) \cdot B_m \cdot \operatorname{diag}(y^{-1})`.
+-/
 theorem aeval_pderiv_nahmClearingPolynomial {y : ι → Sˣ}
     (hy : ∀ i, aeval (fun j ↦ (y j : S)) (nahmClearingPolynomial M d ε i) = 0) :
     (Matrix.of fun i j ↦ aeval (fun k ↦ (y k : S)) (pderiv j (nahmClearingPolynomial M d ε i))) =
@@ -255,9 +270,10 @@ theorem aeval_pderiv_nahmClearingPolynomial {y : ι → Sˣ}
   simp only [Matrix.of_apply, Matrix.neg_apply, Matrix.mul_diagonal, Matrix.diagonal_mul]
   rw [← neg_mul, Units.eq_mul_inv_iff_mul_eq, mul_comm, h]
 
-/-- **The cleared Jacobian determinant.** At a common zero `y` of the clearing polynomials with
+/-- *The cleared Jacobian determinant.* At a common zero {lean}`y` of the clearing polynomials with
 unit coordinates, the Jacobian determinant is
-`(-1) ^ N (∏ᵢ ∏ₖ yₖ ^ max(-Mᵢₖ, 0)) (∏ᵢ yᵢ⁻¹) det Bₘ`, where `N` is the number of coordinates. -/
+$`(-1)^N \left(\prod_i \prod_k y_k^{\max(-M_{ik}, 0)}\right) \left(\prod_i y_i^{-1}\right) \det B_m`,
+where $`N` is the number of coordinates. -/
 theorem aeval_jacobian_nahmClearingPolynomial {y : ι → Sˣ}
     (hy : ∀ i, aeval (fun j ↦ (y j : S)) (nahmClearingPolynomial M d ε i) = 0) :
     aeval (fun k ↦ (y k : S)) (jacobian (nahmClearingPolynomial M d ε)) =
@@ -269,7 +285,7 @@ theorem aeval_jacobian_nahmClearingPolynomial {y : ι → Sˣ}
   ring
 
 /-- At a common zero with unit coordinates, the Jacobian determinant of the clearing polynomials
-is a unit exactly when `det Bₘ` is. -/
+is a unit exactly when $`\det B_m` is. -/
 theorem isUnit_aeval_jacobian_nahmClearingPolynomial_iff {y : ι → Sˣ}
     (hy : ∀ i, aeval (fun j ↦ (y j : S)) (nahmClearingPolynomial M d ε i) = 0) :
     IsUnit (aeval (fun k ↦ (y k : S)) (jacobian (nahmClearingPolynomial M d ε))) ↔
@@ -279,10 +295,10 @@ theorem isUnit_aeval_jacobian_nahmClearingPolynomial_iff {y : ι → Sˣ}
 
 /-! ### Algebraicity of coherent solutions -/
 
-/-- **Coherent solutions with nondegenerate cleared matrix are integral.** Let `K` be a field,
-`ε` signs in `K` and `y` a tuple of units of a `K`-algebra solving the coherent equations
-`1 - yᵢ ^ d = εᵢ ∏ⱼ yⱼ ^ Mᵢⱼ`. If `det Bₘ` is a unit, every coordinate of `y` is integral over
-`K`. -/
+/-- *Coherent solutions with nondegenerate cleared matrix are integral.* Let {lean}`K` be a field,
+{lean}`ε` signs in {lean}`K` and {lean}`y` a tuple of units of a {lean}`K`-algebra solving the
+coherent equations $`1 - y_i^d = \varepsilon_i \prod_j y_j^{M_{ij}}`. If $`\det B_m` is a unit,
+every coordinate of {lean}`y` is integral over {lean}`K`. -/
 theorem isIntegral_of_isUnit_det_nahmClearedMatrix {K : Type*} [Field K] [Algebra K S]
     (ε : ι → K) {y : ι → Sˣ}
     (hy : ∀ i, 1 - (y i : S) ^ d = algebraMap K S (ε i) * ↑(∏ j, y j ^ M i j))
@@ -292,9 +308,9 @@ theorem isIntegral_of_isUnit_det_nahmClearedMatrix {K : Type*} [Field K] [Algebr
   exact isIntegral_of_isUnit_aeval_jacobian hy'
     ((isUnit_aeval_jacobian_nahmClearingPolynomial_iff M d ε hy').mpr hB) i
 
-/-- **Coherent solutions with nondegenerate cleared matrix generate finite extensions.** Over a
-field `L` containing `K`, the coordinates of a solution of the coherent equations with
-`det Bₘ ≠ 0` generate a finite extension of `K`. -/
+/-- *Coherent solutions with nondegenerate cleared matrix generate finite extensions.* Over a
+field {lean}`L` containing {lean}`K`, the coordinates of a solution of the coherent equations with
+$`\det B_m \ne 0` generate a finite extension of {lean}`K`. -/
 theorem finiteDimensional_adjoin_range_of_det_nahmClearedMatrix_ne_zero {K L : Type*} [Field K]
     [Field L] [Algebra K L] (ε : ι → K) {y : ι → Lˣ}
     (hy : ∀ i, 1 - (y i : L) ^ d = algebraMap K L (ε i) * ↑(∏ j, y j ^ M i j))

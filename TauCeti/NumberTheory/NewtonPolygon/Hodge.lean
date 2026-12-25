@@ -9,62 +9,69 @@ public import TauCeti.Analysis.Convex.Sequence.Order
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 public import TauCeti.LinearAlgebra.Matrix.Minor
 public import TauCeti.NumberTheory.NewtonPolygon.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge lower bounds for Newton polygons and the Fredholm convention
 
-A Hodge lower polygon is given by nondecreasing weights `λ₀ ≤ λ₁ ≤ ⋯` and a starting point: it
-is the convex height sequence `H (start + k) = y₀ + ∑_{i < k} λᵢ` on a specified finite interval
-or half-line, with height `⊤` elsewhere. These are exactly the heights of
-`TauCeti.FiniteSlopeData` and `TauCeti.InfiniteSlopeData`. Since the Newton polygon is the
-greatest convex minorant of the coefficient heights, `H` lies below the Newton polygon of `f`
-exactly when every coefficient satisfies `H n ≤ v (coeff n f)` (for admissible coefficient
-heights in the power-series case). Because `H` is `⊤` outside its domain, this includes the
-coefficients there having infinite valuation; the domain is part of the data, and agreement of
-endpoints is a separate statement.
+A Hodge lower polygon is given by nondecreasing weights $`\lambda_0 \le \lambda_1 \le \cdots` and a
+starting point: it is the convex height sequence
+$`H(\operatorname{start} + k) = y_0 + \sum_{i < k} \lambda_i` on a specified finite interval or
+half-line, with height $`\top` elsewhere. These are exactly the heights of
+{name}`TauCeti.FiniteSlopeData` and {name}`TauCeti.InfiniteSlopeData`. Since the Newton polygon is
+the greatest convex minorant of the coefficient heights, $`H` lies below the Newton polygon of $`f`
+exactly when every coefficient satisfies $`H(n) \le v(\operatorname{coeff}(n, f))` (for admissible
+coefficient heights in the power-series case). Because $`H` is $`\top` outside its domain, this
+includes the coefficients there having infinite valuation; the domain is part of the data, and
+agreement of endpoints is a separate statement.
 
-For a square matrix `A` the relevant polynomial is the Fredholm determinant
-`det (1 - X A) = Matrix.charpolyRev A`, the reverse of the characteristic polynomial. With this
+For a square matrix $`A` the relevant polynomial is the Fredholm determinant $`\det(1 - X A)`, that
+is {name}`Matrix.charpolyRev` of $`A`, the reverse of the characteristic polynomial. With this
 convention:
 
-* its Newton polygon starts at `(0, 0)` and has height `v (det A)` at the dimension `d`;
+* its Newton polygon starts at $`(0, 0)` and has height $`v(\det A)` at the dimension $`d`;
 * its finite slopes are the negatives of the finite slopes of the characteristic polynomial,
   hence, when the characteristic polynomial splits in a valued extension in which only zero has
   infinite valuation, the valuations of the nonzero eigenvalues, counted with multiplicity;
-* if only zero has infinite valuation, there are `d - a` of them, where `a` is the order of
+* if only zero has infinite valuation, there are $`d - a` of them, where $`a` is the order of
   vanishing of the characteristic polynomial at zero: zero eigenvalues lower the degree of
-  `det (1 - X A)` and contribute no finite slope, so a singular matrix has a polygon ending
-  before `d`.
+  $`\det(1 - X(A))` and contribute no finite slope, so a singular matrix has a polygon ending
+  before $`d`.
 
-The comparison with a Hodge polygon of length at least `d` starting at `0` needs only
-coefficient bounds in degrees at most `d`. Since the coefficients of `det (1 - X A)` are signed
+The comparison with a Hodge polygon of length at least $`d` starting at $`0` needs only
+coefficient bounds in degrees at most $`d`. Since the coefficients of $`\det(1 - X(A))` are signed
 sums of principal minors, lower bounds for the valuations of the principal minors of each size
 by the partial sums of the weights give the comparison. Proving such minor estimates, for
 example from row bounds or invariant factors, is a separate matter; here they are hypotheses.
 
 ## Main results
 
-* `Polynomial.heights_le_newtonPolygon_iff`, `PowerSeries.heights_le_newtonPolygon_iff`: the
-  polygon of finite or infinite slope data lies below a Newton polygon (for admissible
-  coefficient heights in the power-series case) exactly when the cumulative slope sums bound the
-  coefficient heights on its domain and the coefficients are infinite outside it.
-* `Matrix.newtonPolygon_charpolyRev_apply_zero`, `Matrix.newtonPolygon_charpolyRev_apply_card`:
-  the endpoint heights `0` and `v (det A)` of the Newton polygon of `det (1 - X A)`.
-* `Matrix.newtonSlopes_charpolyRev`, `Matrix.newtonSlopes_charpolyRev_eq_map_roots_map`: the
-  finite slopes of `det (1 - X A)` are the negated slopes of the characteristic polynomial, and,
-  when it splits in a valued extension where only zero has infinite valuation, the valuations of
-  the nonzero eigenvalues.
-* `Matrix.card_newtonSlopes_charpolyRev`: if only zero has infinite valuation, their number is
-  the dimension minus the multiplicity of the eigenvalue zero.
-* `Matrix.heights_le_newtonPolygon_charpolyRev_iff`,
-  `Matrix.heights_le_newtonPolygon_charpolyRev_of_principalMinor`: Hodge lower bounds for the
-  Newton polygon of `det (1 - X A)` from coefficient bounds or from principal-minor bounds.
+* {forward}`Polynomial.heights_le_newtonPolygon_iff`,
+  {forward}`PowerSeries.heights_le_newtonPolygon_iff`: the polygon of finite or infinite slope data
+  lies below a Newton polygon (for admissible coefficient heights in the power-series case) exactly
+  when the cumulative slope sums bound the coefficient heights on its domain and the coefficients
+  are infinite outside it.
+* {forward}`Matrix.newtonPolygon_charpolyRev_apply_zero`,
+  {forward}`Matrix.newtonPolygon_charpolyRev_apply_card`: the endpoint heights $`0` and $`v(\det A)`
+  of the Newton polygon of $`\det(1 - X(A))`.
+* {forward}`Matrix.newtonSlopes_charpolyRev`,
+  {forward}`Matrix.newtonSlopes_charpolyRev_eq_map_roots_map`: the finite slopes of
+  $`\det(1 - X(A))` are the negated slopes of the characteristic polynomial, and, when it splits in
+  a valued extension where only zero has infinite valuation, the valuations of the nonzero
+  eigenvalues.
+* {forward}`Matrix.card_newtonSlopes_charpolyRev`: if only zero has infinite valuation, their number
+  is the dimension minus the multiplicity of the eigenvalue zero.
+* {forward}`Matrix.heights_le_newtonPolygon_charpolyRev_iff`,
+  {forward}`Matrix.heights_le_newtonPolygon_charpolyRev_of_principalMinor`: Hodge lower bounds for
+  the Newton polygon of $`\det(1 - X(A))` from coefficient bounds or from principal-minor bounds.
 
 ## References
 
-* K. S. Kedlaya, [*A little p-adic numerical analysis*](https://kskedlaya.org/18.787/numerical.pdf),
+* K. S. Kedlaya, [_A little p-adic numerical analysis_](https://kskedlaya.org/18.787/numerical.pdf),
   MIT 18.787 notes (2007), §3.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
 -/
 
@@ -78,10 +85,11 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R] {f : R[X]} {v : AddValuation R (WithTop ℝ)}
 
-/-- **Hodge lower bound.** The polygon of finite slope data, with heights
-`initialHeight + ∑_{i < k} slope i` at `start + k`, lies below the Newton polygon of a
-polynomial exactly when these partial sums bound the corresponding coefficient heights and every
-coefficient outside `[start, start + length]` has infinite valuation. -/
+/-- *Hodge lower bound.* The polygon of finite slope data, with heights
+$`\operatorname{initialHeight} + \sum_{i < k} \operatorname{slope}(i)` at
+$`\operatorname{start} + k`, lies below the Newton polygon of a polynomial exactly when these
+partial sums bound the corresponding coefficient heights and every coefficient outside
+$`[\operatorname{start}, \operatorname{start} + \operatorname{length}]` has infinite valuation. -/
 theorem heights_le_newtonPolygon_iff {d : FiniteSlopeData ℝ} :
     d.heights ≤ f.newtonPolygon v ↔
       (∀ n, n < d.start ∨ d.start + d.length < n → v (f.coeff n) = ⊤) ∧
@@ -97,11 +105,12 @@ namespace PowerSeries
 
 variable {R : Type*} [Ring R] {f : R⟦X⟧} {v : AddValuation R (WithTop ℝ)}
 
-/-- **Hodge lower bound.** For admissible coefficient heights, the polygon of infinite slope
-data, with heights `initialHeight + ∑_{i < k} slope i` at `start + k`, lies below the Newton
-polygon of a power series exactly when these partial sums bound the corresponding coefficient
-heights and every coefficient before `start` has infinite valuation. Without admissibility the
-Newton polygon is the all-infinite fallback, and the forward direction fails. -/
+/-- *Hodge lower bound.* For admissible coefficient heights, the polygon of infinite slope data,
+with heights $`\operatorname{initialHeight} + \sum_{i < k} \operatorname{slope}(i)` at
+$`\operatorname{start} + k`, lies below the Newton polygon of a power series exactly when these
+partial sums bound the corresponding coefficient heights and every coefficient before
+{name (full := TauCeti.InfiniteSlopeData.start)}`start` has infinite valuation. Without
+admissibility the Newton polygon is the all-infinite fallback, and the forward direction fails. -/
 theorem heights_le_newtonPolygon_iff {d : InfiniteSlopeData ℝ}
     (hf : IsAdmissible fun n => v (coeff n f)) :
     d.heights ≤ f.newtonPolygon v ↔
@@ -120,27 +129,27 @@ namespace Matrix
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] {v : AddValuation R (WithTop ℝ)}
   (A : Matrix ι ι R)
 
-/-- The Newton polygon of `det (1 - X A)` starts at `(0, 0)`. -/
+/-- The Newton polygon of $`\det(1 - X(A))` starts at $`(0, 0)`. -/
 theorem newtonPolygon_charpolyRev_apply_zero : A.charpolyRev.newtonPolygon v 0 = 0 := by
   rw [newtonPolygon_apply_zero, coeff_charpolyRev_zero, AddValuation.map_one]
 
-/-- At the dimension `d`, the Newton polygon of `det (1 - X A)` has height `v (det A)`, the
-valuation of its degree-`d` coefficient `(-1) ^ d * det A`. It is infinite when `A` is singular,
-or more generally when `det A` has infinite valuation. -/
+/-- At the dimension $`d`, the Newton polygon of $`\det(1 - X(A))` has height {lean}`v (det A)`, the
+valuation of its degree-$`d` coefficient $`(-1)^d \cdot \det A`. It is infinite when {lean}`A` is
+singular, or more generally when {lean}`det A` has infinite valuation. -/
 @[simp]
 theorem newtonPolygon_charpolyRev_apply_card :
     A.charpolyRev.newtonPolygon v (Fintype.card ι) = v A.det := by
   rw [newtonPolygon_eq_of_natDegree_le _ _ (natDegree_charpolyRev_le A), coeff_charpolyRev_card,
     AddValuation.map_mul, AddValuation.map_neg_one_pow, zero_add]
 
-/-- The finite slopes of `det (1 - X A)` are the negatives of the finite slopes of the
-characteristic polynomial of `A`. -/
+/-- The finite slopes of $`\det(1 - X(A))` are the negatives of the finite slopes of the
+characteristic polynomial of {lean}`A`. -/
 theorem newtonSlopes_charpolyRev :
     A.charpolyRev.newtonSlopes v = (A.charpoly.newtonSlopes v).map Neg.neg := by
   rw [← reverse_charpoly, newtonSlopes_reverse]
 
-/-- If only zero has infinite valuation, `det (1 - X A)` has `d - a` finite slopes, counted with
-multiplicity, where `d` is the dimension and `a` the order of vanishing of the characteristic
+/-- If only zero has infinite valuation, $`\det(1 - X(A))` has $`d - a` finite slopes, counted with
+multiplicity, where $`d` is the dimension and $`a` the order of vanishing of the characteristic
 polynomial at zero. The zero eigenvalues contribute no finite slope. -/
 theorem card_newtonSlopes_charpolyRev (hv : ∀ x, v x = ⊤ → x = 0) :
     (A.charpolyRev.newtonSlopes v).card = Fintype.card ι - A.charpoly.natTrailingDegree := by
@@ -151,10 +160,11 @@ theorem card_newtonSlopes_charpolyRev (hv : ∀ x, v x = ⊤ → x = 0) :
   rw [newtonSlopes_charpolyRev, Multiset.card_map, card_newtonSlopes _ _ hv,
     charpoly_natDegree_eq_dim]
 
-/-- **Fredholm slopes are eigenvalue valuations.** If the characteristic polynomial of `A` splits
-in a valued extension `L` whose valuation `w` restricts to `v`, and only zero has infinite
-valuation in `L`, the finite slopes of `det (1 - X A)` are the valuations `w α` of the nonzero
-eigenvalues `α` of `A` in `L`, counted with multiplicity. -/
+/-- *Fredholm slopes are eigenvalue valuations.* If the characteristic polynomial of {lean}`A`
+splits in a valued extension {lean}`L` whose valuation {lean}`w` restricts to {lean}`v`, and only
+zero has infinite valuation in {lean}`L`, the finite slopes of $`\det(1 - X(A))` are the valuations
+$`w \alpha` of the nonzero eigenvalues $`\alpha` of {lean}`A` in {lean}`L`, counted with
+multiplicity. -/
 theorem newtonSlopes_charpolyRev_eq_map_roots_map {L : Type*} [CommRing L] [IsDomain L]
     [DecidableEq L] {w : AddValuation L (WithTop ℝ)} (hw : ∀ x, w x = ⊤ → x = 0) (φ : R →+* L)
     (hφ : ∀ x, w (φ x) = v x) (hA : (A.charpoly.map φ).Splits) :
@@ -165,10 +175,10 @@ theorem newtonSlopes_charpolyRev_eq_map_roots_map {L : Type*} [CommRing L] [IsDo
 
 variable {A}
 
-/-- **Hodge lower bound for `det (1 - X A)`.** For finite slope data starting at `0` whose length
-is at least the dimension `d`, its polygon lies below the Newton polygon of `det (1 - X A)`
-exactly when the partial slope sums bound the coefficient heights in degrees at most `d`. The
-degree of `det (1 - X A)` is at most `d`, so no other condition remains. -/
+/-- *Hodge lower bound for $`\det(1 - X(A))`.* For finite slope data starting at $`0` whose length
+is at least the dimension {lean}`d`, its polygon lies below the Newton polygon of $`\det(1 - X(A))`
+exactly when the partial slope sums bound the coefficient heights in degrees at most {lean}`d`. The
+degree of $`\det(1 - X(A))` is at most {lean}`d`, so no other condition remains. -/
 theorem heights_le_newtonPolygon_charpolyRev_iff {d : FiniteSlopeData ℝ} (hstart : d.start = 0)
     (hlength : Fintype.card ι ≤ d.length) :
     d.heights ≤ A.charpolyRev.newtonPolygon v ↔
@@ -184,10 +194,11 @@ theorem heights_le_newtonPolygon_charpolyRev_iff {d : FiniteSlopeData ℝ} (hsta
   · rw [htop k hk]
     exact le_top
 
-/-- **Hodge lower bound from principal minors.** Let finite slope data start at `0` and have
-length at least the dimension. If every principal minor of `A` on a set `s` has valuation at least
-`initialHeight + ∑_{i < #s} slope i`, then the polygon of the slope data lies below the Newton
-polygon of `det (1 - X A)`, whose coefficients are signed sums of principal minors. -/
+/-- *Hodge lower bound from principal minors.* Let finite slope data start at $`0` and have length
+at least the dimension. If every principal minor of {lean}`A` on a set $`s` has valuation at least
+$`\operatorname{initialHeight} + \sum_{i < \#s} \operatorname{slope}(i)`, then the polygon of the
+slope data lies below the Newton polygon of $`\det(1 - X(A))`, whose coefficients are signed sums of
+principal minors. -/
 theorem heights_le_newtonPolygon_charpolyRev_of_principalMinor {d : FiniteSlopeData ℝ}
     (hstart : d.start = 0) (hlength : Fintype.card ι ≤ d.length)
     (hminor : ∀ s : Finset ι,

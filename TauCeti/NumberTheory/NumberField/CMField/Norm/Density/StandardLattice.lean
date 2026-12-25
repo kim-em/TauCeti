@@ -9,48 +9,64 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdelicGaussSum
 public import TauCeti.NumberTheory.NumberField.CMField.Norm.Density
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.IdealZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The density of the standard lattice at an integral norm is close to `vol(Ô)^n`
+# The density of the standard lattice at an integral norm is close to
+$`\operatorname{vol}(\hat{O})^n`
 
-Let `E` be a CM field with integral finite adeles `Ô`, standard finite character `ψ_f`, and
-dual lattice `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}` in the self-adjoint finite adeles `𝔸_f⁺`. Suppose
-that `Ô` contains an element `τ` of trace one, `τ + star τ = 1` (for instance the element
-`TauCeti.WeilData.traceOne` of Weil data). For the indicator of the standard lattice `Ô^n`, the
-density `δ(1_{Ô^n}, α)` (`TauCeti.normDensity`) at an integral self-adjoint norm `α` is the
-integral over `𝔸_f⁺` of the adelic Gauss sums `G(b) = ∫_{Ô^n} ψ_f(b (w*w − α) / 2) dw`
-(`TauCeti.adelicGaussSum`). The trace-one element makes `G = μ(Ô)^n` on `𝔡`
-(`TauCeti.adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual`), and `𝔡` has measure one. The
-other frequencies are bounded by the ideal-zeta bound `∫ ‖G‖ ≤ ζ_Ô(k) μ(Ô)^n` of
-`TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta`, minus the contribution of `𝔡`. Hence
+Let $`E` be a CM field with integral finite adeles {forward_lean}`Ô`, standard finite character
+$`\psi_f`, and dual lattice $`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}` in the
+self-adjoint finite adeles $`\mathbb{A}_f^+`. Suppose that {forward_lean}`Ô` contains an element
+$`\tau` of trace one, {forward_lean}`τ + star τ = 1` (for instance the element
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data")}`TauCeti.WeilData.traceOne`
+of Weil data). For the indicator of the standard lattice $`\hat{O}^n`, the density
+$`\delta(1_{\hat{O}^n}, \alpha)` ({name}`TauCeti.normDensity`) at an integral self-adjoint norm
+$`\alpha` is the integral over $`\mathbb{A}_f^+` of the adelic Gauss sums
+$`G(b) = \int_{\hat{O}^n} \psi_f(b (w^* w - \alpha) / 2) \, dw` ({name}`TauCeti.adelicGaussSum`).
+The trace-one element makes $`G = \mu(\hat{O})^n` on $`\mathfrak{d}`
+({name}`TauCeti.adelicGaussSum_eq_pow_of_mem_selfAdjointFiniteAdeleDual`), and $`\mathfrak{d}` has
+measure one. The other frequencies are bounded by the ideal-zeta bound
+$`\int \|G\| \le \zeta_{\hat{O}}(k) \mu(\hat{O})^n` of
+{name}`TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta`, minus the contribution of
+$`\mathfrak{d}`. Hence
 
-`‖δ(1_{Ô^n}, α) − μ(Ô)^n‖ ≤ (ζ_Ô(k) − 1) μ(Ô)^n` whenever `n ≥ 2 (k + 1)`.
+$`\|\delta(1_{\hat{O}^n}, \alpha) - \mu(\hat{O})^n\| \le (\zeta_{\hat{O}}(k) - 1) \mu(\hat{O})^n`
+whenever $`n \ge 2 (k + 1)`.
 
-Let `f` be the number of infinite places of `E`, so `[E : ℚ] = 2 f`. If `8 f ≤ 2^u`, then
-`[E : ℚ] ≤ 2^(u-2)`, and `TauCeti.submoduleZeta_integralAdeles_pow_le` (with exponent `1`) gives
-`ζ_Ô(2u + 3) ≤ 1 + 2^(-u-1)`. Taking `k = 2u + 3`, the standard density
-`δ(1_{Ô^n}, 1) = x vol(Ô)^n` satisfies `|x − 1| ≤ 2^(-u-1)` as soon as `n ≥ 4u + 8`. This is
-the estimate behind the comparison of the masses of the standard lattices in consecutive ranks.
+Let $`f` be the number of infinite places of $`E`, so $`[E : \mathbb{Q}] = 2 f`. If $`8 f \le 2^u`,
+then $`[E : \mathbb{Q}] \le 2^{u-2}`, and {name}`TauCeti.submoduleZeta_integralAdeles_pow_le` (with
+exponent $`1`) gives $`\zeta_{\hat{O}}(2u + 3) \le 1 + 2^{-u-1}`. Taking $`k = 2u + 3`, the standard
+density $`\delta(1_{\hat{O}^n}, 1) = x \operatorname{vol}(\hat{O})^n` satisfies
+$`|x - 1| \le 2^{-u-1}` as soon as $`n \ge 4u + 8`. This is the estimate behind the comparison of
+the masses of the standard lattices in consecutive ranks.
 
 ## Main results
 
-* `TauCeti.normDensity_indicator_eq_integral_adelicGaussSum`: the density of the indicator of
-  `Ô^n` is the integral of the Gauss sums.
-* `TauCeti.eNorm_normDensity_indicator_sub_le`: `‖δ(1_{Ô^n}, α) − μ(Ô)^n‖ ≤ (ζ_Ô(k) − 1) μ(Ô)^n`
-  for `n ≥ 2 (k + 1)`, `α ∈ Ô` self-adjoint, and an element of trace one in `Ô`.
-* `TauCeti.norm_sub_one_le_of_standardNormDensity_eq`: if `Ô` has an element of trace one,
-  `8 f ≤ 2^u`, `n ≥ 4u + 8`, and `δ(1_{Ô^n}, 1) = x vol(Ô)^n` for the standard density, then
-  `|x − 1| ≤ 2^(-u-1)`.
+* {forward}`TauCeti.normDensity_indicator_eq_integral_adelicGaussSum`: the density of the indicator
+  of $`\hat{O}^n` is the integral of the Gauss sums.
+* {forward}`TauCeti.eNorm_normDensity_indicator_sub_le`:
+  $`\|\delta(1_{\hat{O}^n}, \alpha) - \mu(\hat{O})^n\| \le (\zeta_{\hat{O}}(k) - 1) \mu(\hat{O})^n`
+  for $`n \ge 2 (k + 1)`, $`\alpha \in \hat{O}` self-adjoint, and an element of trace one in
+  {forward_lean}`Ô`.
+* {forward}`TauCeti.norm_sub_one_le_of_standardNormDensity_eq`: if {forward_lean}`Ô` has an element
+  of trace one, $`8 f \le 2^u`, $`n \ge 4u + 8`, and
+  $`\delta(1_{\hat{O}^n}, 1) = x \operatorname{vol}(\hat{O})^n` for the standard density, then
+  $`|x - 1| \le 2^{-u-1}`.
 
 ## References
 
-* W. T. Gan, J. Hanke, J.-K. Yu, *On an exact mass formula of Shimura*, Duke Math. J. 107 (2001).
-* M. Kirschmer, *Definite quadratic and hermitian forms with small class number* (2016), 4.2.7
+* W. T. Gan, J. Hanke, J.-K. Yu, _On an exact mass formula of Shimura_, Duke Math. J. 107 (2001).
+* M. Kirschmer, _Definite quadratic and hermitian forms with small class number_ (2016), 4.2.7
   and 4.2.9.
-* The statement of `TauCeti.norm_sub_one_le_of_standardNormDensity_eq` and its route (integral
-  frequencies, then the ideal-zeta bounds) follow `New.norm_sub_one_le_of_normDensity_eq` in
-  `src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean` of the folder `grh` of
+* The statement of {forward}`TauCeti.norm_sub_one_le_of_standardNormDensity_eq` and its route
+  (integral frequencies, then the ideal-zeta bounds) follow the source's corresponding lemma
+  in [src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean][SiegelClassSum] of the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[SiegelClassSum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean
 -/
 
 public section
@@ -64,8 +80,9 @@ namespace TauCeti
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
 
-/-- The density `δ(1_{Ô^ι}, α)` of the indicator of the standard lattice `Ô^ι` is the integral
-over the self-adjoint finite adeles of the adelic Gauss sums `G(b)` with shift `α`. -/
+/-- The density $`\delta(1_{\hat{O}^\iota}, \alpha)` of the indicator of the standard lattice
+$`\hat{O}^\iota` is the integral over the self-adjoint finite adeles of the adelic Gauss sums
+$`G(b)` with shift {lean}`α`. -/
 theorem normDensity_indicator_eq_integral_adelicGaussSum (μ : Measure 𝔸ᶠ[E]) (α : 𝔸ᶠ[E]) :
     normDensity E μ ((Set.univ.pi fun _ : ι ↦ (integralAdeles (𝓞 E) E : Set 𝔸ᶠ[E])).indicator 1)
       α = ∫ b, adelicGaussSum E ι μ b α ∂selfAdjointFiniteAdeleHaar E := by
@@ -78,11 +95,13 @@ theorem normDensity_indicator_eq_integral_adelicGaussSum (μ : Measure 𝔸ᶠ[E
   ext x
   by_cases hx : x ∈ Set.univ.pi fun _ : ι ↦ (integralAdeles (𝓞 E) E : Set 𝔸ᶠ[E]) <;> simp [hx]
 
-/-- **The density of the standard lattice is close to `μ(Ô)^n`.** Let `E` be a CM field whose
-integral finite adeles `Ô` contain an element of trace one, `μ` a translation-invariant measure on
-`𝔸_f` that is finite on compact sets, and `α ∈ Ô` self-adjoint. If `2 (k + 1) ≤ n = |ι|`, then the
-density of the indicator of `Ô^ι` at `α` satisfies
-`‖δ(1_{Ô^ι}, α) − μ(Ô)^n‖ ≤ (ζ_Ô(k) − 1) μ(Ô)^n`, where `ζ_Ô` is the ideal zeta sum of `Ô`. -/
+/-- *The density of the standard lattice is close to $`\mu(\hat{O})^n`.* Let {lean}`E` be a CM field
+whose integral finite adeles {forward_lean}`Ô` contain an element of trace one, {lean}`μ` a
+translation-invariant measure on $`\mathbb{A}_f` that is finite on compact sets, and
+$`\alpha \in \hat{O}` self-adjoint. If $`2 (k + 1) \le n = |\iota|`, then the density of the
+indicator of $`\hat{O}^\iota` at {lean}`α` satisfies
+$`\|\delta(1_{\hat{O}^\iota}, \alpha) - \mu(\hat{O})^n\| \le (\zeta_{\hat{O}}(k) - 1) \mu(\hat{O})^n`,
+where $`\zeta_{\hat{O}}` is the ideal zeta sum of {forward_lean}`Ô`. -/
 theorem eNorm_normDensity_indicator_sub_le
     (hτ : ∃ τ ∈ integralAdeles (𝓞 E) E, τ + star τ = 1) (μ : Measure 𝔸ᶠ[E])
     [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] {α : 𝔸ᶠ[E]}
@@ -130,10 +149,12 @@ theorem eNorm_normDensity_indicator_sub_le
   rw [hζ, ENNReal.top_sub ENNReal.one_ne_top, ENNReal.top_mul hc0]
   exact le_top
 
-/-- **The standard density of the standard lattice in large rank.** Let `E` be a CM field with `f`
-infinite places (all complex, so `f = nrComplexPlaces E`) whose integral finite adeles `Ô` contain
-an element of trace one. If `8 f ≤ 2^u`, `4u + 8 ≤ n = |ι|`, and the standard density of the
-indicator of `Ô^ι` at the norm `1` is `δ(1_{Ô^ι}, 1) = x vol(Ô)^n`, then `‖x − 1‖ ≤ 2^(-u-1)`. -/
+/-- *The standard density of the standard lattice in large rank.* Let {lean}`E` be a CM field with
+$`f` infinite places (all complex, so $`f = \operatorname{nrComplexPlaces}(E)`) whose integral
+finite adeles {forward_lean}`Ô` contain an element of trace one. If $`8 f \le 2^u`,
+$`4u + 8 \le n = |\iota|`, and the standard density of the indicator of $`\hat{O}^\iota` at the norm
+$`1` is $`\delta(1_{\hat{O}^\iota}, 1) = x \operatorname{vol}(\hat{O})^n`, then
+$`\|x - 1\| \le 2^{-u-1}`. -/
 theorem norm_sub_one_le_of_standardNormDensity_eq
     (hτ : ∃ τ ∈ integralAdeles (𝓞 E) E, τ + star τ = 1) {u : ℕ}
     (hu : 8 * nrComplexPlaces E ≤ 2 ^ u) (hn : 4 * u + 8 ≤ Fintype.card ι) {x : ℂ}

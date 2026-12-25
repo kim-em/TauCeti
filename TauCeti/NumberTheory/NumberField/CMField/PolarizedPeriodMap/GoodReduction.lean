@@ -9,56 +9,74 @@ public import TauCeti.Analysis.Complex.AppellHumbert.Torsion.NormalGeneration
 public import TauCeti.NumberTheory.NumberField.CMField.PolarizedPeriodMap.ThetaCoordinates
 import TauCeti.Analysis.Complex.AppellHumbert.BasePoints
 import TauCeti.Analysis.Complex.AppellHumbert.Torsion.TrivialValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good reduction and normal generation of the theta coordinates
 
-Let `x` be a polarized period map for PEL data `D` (`TauCeti.PolarizedPeriodMap`), with form `B`,
-period lattice `Λ_0`, the lattices `Λ_Λ ⊆ Λ_T` over the subgroups `Λ ⊆ T` of `D`, the level `r` of
-`D` (`TauCeti.PELData.paddedNorm`) and the Appell–Humbert datum `(B, χ_D)`
-(`TauCeti.PolarizedPeriodMap.appellHumbertData`). Let `ϑ` be a theta function of `(B, χ_D)` for
-`Λ_0`, with theta coordinates `θ_t`, `t ∈ T` (`TauCeti.PolarizedPeriodMap.thetaCoord`). For a
-valuation `v` of `ℂ` with valuation ring `O`, the theta norm (`TauCeti.AppellHumbertData.thetaNorm`)
-is the supremum of the sizes `v (exp (-B (a, a) / 2) f (a))` over the torsion points `a` of
-`V ⧸ Λ_0`, and the ball of `f` (`TauCeti.AppellHumbertData.normBall`) is the `O`-module of theta
-functions whose theta norm is at most that of `f`.
+Let $`x` be a polarized period map for PEL data $`D` ({name}`TauCeti.PolarizedPeriodMap`), with form
+$`B`, period lattice $`\Lambda_0`, the lattices $`\Lambda_{\Lambda} \subseteq \Lambda_T` over the
+subgroups $`\Lambda \subseteq T` of $`D`, the level $`r` of $`D`
+({name}`TauCeti.PELData.paddedNorm`) and the Appell–Humbert datum $`(B, \chi_D)`
+({name}`TauCeti.PolarizedPeriodMap.appellHumbertData`). Let $`\vartheta` be a theta function of
+$`(B, \chi_D)` for $`\Lambda_0`, with theta coordinates $`\theta_t`, $`t \in T`
+({name}`TauCeti.PolarizedPeriodMap.thetaCoord`). For a valuation $`v` of $`\mathbb{C}` with
+valuation ring $`O`, the theta norm ({name}`TauCeti.AppellHumbertData.thetaNorm`) is the supremum of
+the sizes $`v(\exp(-B(a, a) / 2, f, a))` over the torsion points $`a` of $`V / \Lambda_0`, and the
+ball of $`f` ({name}`TauCeti.AppellHumbertData.normBall`) is the $`O`-module of theta functions
+whose theta norm is at most that of $`f`.
 
-* The theta coordinates all have the theta norm of `ϑ`, at every valuation, since `a_t` and
-  `β₁ a_t` are torsion points modulo `Λ_0`.
-* At the trivial valuation, `(B, χ_D)` for `Λ_0` has good reduction with level `r`.
-* (**Integral normal generation**) Let `ϑ` be a theta function for `Λ_Λ`. If `(B, χ_D)` for `Λ_0`
-  has good reduction at `v` with level `r`, then for every `c ∈ T` and every `j` the `O`-module
-  spanned by the products of `r ^ j` theta coordinates, which are the values at `(θ_t)_t` of the
-  forms of degree `r ^ j` with coefficients in `O`, is the ball of `θ_c ^ r ^ j` for
-  `r ^ j • (B, χ_D)`. The `θ_t` span the ball of `θ_c`, as the translates of `θ_c` by `Λ_T`, the
-  dual of `Λ_0`, are multiples of theta coordinates by roots of unity (the theta law), and `θ_c` is
-  a theta function for the lattice `Λ_Λ ⊇ r⁻¹ Λ_0`, with the character twisted by `a_c`.
-* (**No common zero**) If `ϑ ≠ 0`, then for every `z ∈ V` some `θ_t (z)` is nonzero. The `θ_t`
-  span the theta functions for `Λ_0`, so this holds for every nonzero `ϑ` once it holds for one.
-  For `ϑ` a theta function for `Λ_Λ` it holds since, at the trivial valuation, the ball of
-  `θ_0 ^ r` consists of all theta functions of `r • (B, χ_D)`, one of which does not vanish at `z`,
-  and they are forms of degree `r` in the `θ_t`.
+* The theta coordinates all have the theta norm of $`\vartheta`, at every valuation, since $`a_t`
+  and $`\beta_1 a_t` are torsion points modulo $`\Lambda_0`.
+* At the trivial valuation, $`(B, \chi_D)` for $`\Lambda_0` has good reduction with level $`r`.
+* (*Integral normal generation*) Let $`\vartheta` be a theta function for $`\Lambda_{\Lambda}`. If
+  $`(B, \chi_D)` for $`\Lambda_0` has good reduction at $`v` with level $`r`, then for every
+  $`c \in T` and every $`j` the $`O`-module spanned by the products of $`r^j` theta coordinates,
+  which are the values at $`(\theta_t)_t` of the forms of degree $`r^j` with coefficients in $`O`,
+  is the ball of $`\theta_c^{r^j}` for $`r^j \cdot (B, \chi_D)`. The $`\theta_t` span the ball of
+  $`\theta_c`, as the translates of $`\theta_c` by $`\Lambda_T`, the dual of $`\Lambda_0`, are
+  multiples of theta coordinates by roots of unity (the theta law), and $`\theta_c` is a theta
+  function for the lattice $`\Lambda_{\Lambda} \supseteq r^{-1} \Lambda_0`, with the character
+  twisted by $`a_c`.
+* (*No common zero*) If $`\vartheta \ne 0`, then for every $`z \in V` some $`\theta_t (z)` is
+  nonzero. The $`\theta_t` span the theta functions for $`\Lambda_0`, so this holds for every
+  nonzero $`\vartheta` once it holds for one. For $`\vartheta` a theta function for
+  $`\Lambda_{\Lambda}` it holds since, at the trivial valuation, the ball of $`\theta_0^r` consists
+  of all theta functions of $`r \cdot (B, \chi_D)`, one of which does not vanish at $`z`, and they
+  are forms of degree $`r` in the $`\theta_t`.
 
 ## Main results
 
-* `TauCeti.PolarizedPeriodMap.thetaNorm_thetaCoord`: `θ_t` has the theta norm of `ϑ`.
-* `TauCeti.PolarizedPeriodMap.hasGoodReduction_one`: good reduction at the trivial valuation.
-* `TauCeti.PolarizedPeriodMap.span_thetaCoord_pow_eq_normBall`: integral normal generation of the
-  theta coordinates.
-* `TauCeti.PolarizedPeriodMap.exists_thetaCoord_apply_ne_zero`: the theta coordinates have no
-  common zero.
+* {forward}`TauCeti.PolarizedPeriodMap.thetaNorm_thetaCoord`: $`\theta_t` has the theta norm of
+  $`\vartheta`.
+* {forward}`TauCeti.PolarizedPeriodMap.hasGoodReduction_one`: good reduction at the trivial
+  valuation.
+* {forward}`TauCeti.PolarizedPeriodMap.span_thetaCoord_pow_eq_normBall`: integral normal generation
+  of the theta coordinates.
+* {forward}`TauCeti.PolarizedPeriodMap.exists_thetaCoord_apply_ne_zero`: the theta coordinates have
+  no common zero.
 
 ## References
 
-* Ported from `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-  descended from https://github.com/lsernau/grh-lean):
-  `New.ThetaTori.PeriodMap.hasGoodReduction_one`, `New.ThetaTori.PeriodMap.thetaNorm_thetaCoord`,
-  `New.ThetaTori.PeriodMap.formSpan_eq_normBall` and
-  `New.ThetaTori.PeriodMap.thetaCoord_vector_ne_zero`. Here the theta norm of `θ_t` is compared
-  with that of `ϑ` at every valuation, without good reduction, the forms of degree `r ^ j` are
-  the `r ^ j`-th power of the `O`-span of the theta coordinates, and the theta coordinates of every
-  nonzero theta function for `Λ_0` are shown to have no common zero.
+* Ported from [src/Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+  https://github.com/lsernau/grh-lean): the source's New.ThetaTori.PeriodMap.hasGoodReduction_one
+  (here {forward}`TauCeti.PolarizedPeriodMap.hasGoodReduction_one`), the source's
+  New.ThetaTori.PeriodMap.thetaNorm_thetaCoord (here
+  {forward}`TauCeti.PolarizedPeriodMap.thetaNorm_thetaCoord`), the source's
+  [New.ThetaTori.PeriodMap.formSpan_eq_normBall][PELThetaTori-1023] and the source's
+  [New.ThetaTori.PeriodMap.thetaCoord_vector_ne_zero][PELThetaTori-1064]. Here the theta norm of $`\theta_t` is compared
+  with that of $`\vartheta` at every valuation, without good reduction, the forms of degree $`r^j`
+  are the $`r^j`-th power of the $`O`-span of the theta coordinates, and the theta coordinates of
+  every nonzero theta function for $`\Lambda_0` are shown to have no common zero.
+
+[PELThetaTori]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[PELThetaTori-1023]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean#L1023
+[PELThetaTori-1064]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean#L1064
 -/
 
 public section
@@ -75,14 +93,16 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} {φ
   {ℓ : Matrix n n ℂ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   (x : PolarizedPeriodMap D g ℓ V)
 
-/-- The vectors of `Λ_T` are torsion points of `V ⧸ Λ_0`, as `#T Λ_T ⊆ Λ_0`. -/
+/-- The vectors of $`\Lambda_T` are torsion points of $`V / \Lambda_0`, as
+$`\#T \, \Lambda_T \subseteq \Lambda_0`. -/
 theorem mem_torsionPoints_periodLattice {u : V} (hu : u ∈ x.latticeOver D.dualTorsion) :
     u ∈ x.periodLattice.torsionPoints :=
   Submodule.mem_torsionPoints_iff.mpr
     ⟨_, Nat.card_pos.ne', x.natCard_nsmul_mem_periodLattice hu⟩
 
-/-- **Theta coordinates have the theta norm of `ϑ`**: at every valuation `v` of `ℂ`, the theta norm
-of `θ_t` in degree `B` for `Λ_0` is that of `ϑ`. -/
+/-- *Theta coordinates have the theta norm of {lean}`ϑ`*: at every valuation {lean}`v` of
+$`\mathbb{C}`, the theta norm of $`\theta_t` in degree $`B` for $`\Lambda_0` is that of {lean}`ϑ`.
+-/
 @[simp]
 theorem thetaNorm_thetaCoord (v : Valuation ℂ ℝ≥0) (ϑ : V → ℂ) (t : D.dualTorsion) :
     AppellHumbertData.thetaNorm x.periodLattice v x.form (x.thetaCoord ϑ t) =
@@ -100,8 +120,8 @@ theorem thetaNorm_thetaCoord (v : Valuation ℂ ℝ≥0) (ϑ : V → ℂ) (t : D
   exact (Equiv.addRight w).iSup_comp (g := fun y ↦
     (AppellHumbertData.thetaSize x.periodLattice v x.form ϑ y : ENNReal))
 
-/-- **Good reduction at the trivial valuation**: `(B, χ_D)` for `Λ_0` has good reduction at the
-trivial valuation of `ℂ` with level `r`. -/
+/-- *Good reduction at the trivial valuation*: $`(B, \chi_D)` for $`\Lambda_0` has good reduction at
+the trivial valuation of $`\mathbb{C}` with level $`r`. -/
 theorem hasGoodReduction_one :
     (x.appellHumbertData x.periodLattice (x.latticeOver_mono bot_le)).HasGoodReduction 1
       D.paddedNorm := by
@@ -112,11 +132,11 @@ theorem hasGoodReduction_one :
 
 variable {x} {ϑ : V → ℂ}
 
-/-- **Integral normal generation of the theta coordinates.** Let `ϑ` be a theta function of
-`(B, χ_D)` for `Λ_Λ`, and `v` a valuation of `ℂ`, with valuation ring `O`, at which `(B, χ_D)` for
-`Λ_0` has good reduction with level `r`. For every `c ∈ T` and every `j`, the `O`-module spanned by
-the products of `r ^ j` theta coordinates `θ_t` is the ball of `θ_c ^ r ^ j` for
-`r ^ j • (B, χ_D)`. -/
+/-- *Integral normal generation of the theta coordinates.* Let {lean}`ϑ` be a theta function of
+$`(B, \chi_D)` for $`\Lambda_{\Lambda}`, and {lean}`v` a valuation of $`\mathbb{C}`, with valuation
+ring $`O`, at which $`(B, \chi_D)` for $`\Lambda_0` has good reduction with level $`r`. For every
+$`c \in T` and every {lean}`j`, the $`O`-module spanned by the products of $`r^j` theta coordinates
+$`\theta_t` is the ball of $`\theta_c^{r^j}` for $`r^j \cdot (B, \chi_D)`. -/
 theorem span_thetaCoord_pow_eq_normBall {v : Valuation ℂ ℝ≥0}
     (hG : (x.appellHumbertData x.periodLattice (x.latticeOver_mono bot_le)).HasGoodReduction v
       D.paddedNorm)
@@ -164,8 +184,8 @@ theorem span_thetaCoord_pow_eq_normBall {v : Valuation ℂ ℝ≥0}
   exact hG.normBall_pow_pow (fun u hu ↦ x.mem_latticeOver_lagrangian_of_nsmul_mem hu)
     (by simp) hθ hθΛ j
 
-/-- **The theta coordinates have no common zero**: if `ϑ ≠ 0` is a theta function of `(B, χ_D)`
-for `Λ_0`, then for every `z ∈ V` some `θ_t (z)` is nonzero. -/
+/-- *The theta coordinates have no common zero*: if $`\vartheta \ne 0` is a theta function of
+$`(B, \chi_D)` for $`\Lambda_0`, then for every $`z \in V` some $`\theta_t (z)` is nonzero. -/
 theorem exists_thetaCoord_apply_ne_zero
     (hϑ : ϑ ∈ (x.appellHumbertData x.periodLattice (x.latticeOver_mono bot_le)).thetaSpace)
     (hϑ0 : ϑ ≠ 0) (z : V) : ∃ t, x.thetaCoord ϑ t z ≠ 0 := by

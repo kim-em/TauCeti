@@ -7,27 +7,36 @@ module
 
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Transitivity
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycles of the absolute Galois group vanishing on conjugate inertia groups
 
-Let `G_F = Field.absoluteGaloisGroup F` for a perfect field `F`, `O` the integral closure of
-`𝓞 F` in `F^alg`, and `c : G_F → M` a `1`-cocycle (Mathlib's `groupCohomology.IsCocycle₁`). For
-primes `Q` and `Q'` of `O` over the same prime of `𝓞 F` the inertia groups `I_Q` and `I_{Q'}` are
-conjugate (`TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`). When `I_{Q'}` acts trivially on
-`M`, the cocycle identity transports vanishing on `I_Q` along the conjugation to `I_{Q'}`.
+Let $`G_F` = {name}`Field.absoluteGaloisGroup` $`F` for a perfect field $`F`, $`O` the integral
+closure of $`\mathcal{O} F` in $`F^{\mathrm{alg}}`, and $`c : G_F \to M` a $`1`-cocycle (Mathlib's
+{name}`groupCohomology.IsCocycle₁`). For primes $`Q` and $`Q'` of $`O` over the same prime of
+$`\mathcal{O} F` the inertia groups $`I_Q` and $`I_{Q'}` are conjugate
+({name}`TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`). When $`I_{Q'}` acts trivially on $`M`,
+the cocycle identity transports vanishing on $`I_Q` along the conjugation to $`I_{Q'}`.
 
 ## Main results
 
-* `groupCohomology.IsCocycle₁.apply_eq_zero_of_mem_inertiaGroup_of_under_eq`: vanishing on `I_Q`
-  passes to `I_{Q'}` for `Q'` over the same prime of `𝓞 F`, when `I_{Q'}` acts trivially on `M`.
+* {forward}`groupCohomology.IsCocycle₁.apply_eq_zero_of_mem_inertiaGroup_of_under_eq`: vanishing on
+  $`I_Q` passes to $`I_{Q'}` for $`Q'` over the same prime of $`\mathcal{O} F`, when $`I_{Q'}` acts
+  trivially on $`M`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean`
-(`New.Selmer.eq_zero_on_inertiaAbove`), stated for Mathlib's unbundled `IsCocycle₁`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean][TameSelmerCocycles] (the
+source's lemma that a cocycle vanishes on the inertia groups above a prime), stated for Mathlib's
+unbundled {name (full := groupCohomology.IsCocycle₁)}`IsCocycle₁`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TameSelmerCocycles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean
 -/
 
 public section
@@ -40,9 +49,9 @@ variable {F : Type*} [Field F] {M : Type*} [AddCommGroup M]
   [MulAction (Field.absoluteGaloisGroup F) M] {c : Field.absoluteGaloisGroup F → M}
   {Q Q' : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))}
 
-/-- **Vanishing on inertia passes to a conjugate prime when inertia acts trivially.** Let `Q` and
-`Q'` be primes of `O` over the same prime of `𝓞 F`, and let `I_{Q'}` act trivially on `M`. A
-`1`-cocycle of `G_F` that vanishes on `I_Q` vanishes on `I_{Q'}`. -/
+/-- *Vanishing on inertia passes to a conjugate prime when inertia acts trivially.* Let {lean}`Q`
+and {lean}`Q'` be primes of $`O` over the same prime of {lean}`𝓞 F`, and let $`I_{Q'}` act trivially
+on {lean}`M`. A $`1`-cocycle of $`G_F` that vanishes on $`I_Q` vanishes on $`I_{Q'}`. -/
 theorem IsCocycle₁.apply_eq_zero_of_mem_inertiaGroup_of_under_eq [PerfectField F]
     (hc : IsCocycle₁ c) [Q.IsPrime] [Q'.IsPrime] (hQQ' : Q.under (𝓞 F) = Q'.under (𝓞 F))
     (hI : ∀ g ∈ inertiaGroup F Q, c g = 0) (htriv : ∀ g ∈ inertiaGroup F Q', ∀ m : M, g • m = m)

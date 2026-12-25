@@ -9,32 +9,38 @@ public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.HermitianLine
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Line
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Submodule
 public import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every hermitian line is the line of an Arakelov divisor
 
-A hermitian line over `Spec 𝓞 K`, an invertible `𝓞 K`-module `E` with a hermitian metric, is
-isometric to the line `O(D)` of some Arakelov divisor `D`
-(`TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`). So `D ↦ O(D)` induces a
-surjection from the compactified Picard group onto the isometry classes of hermitian lines.
+A hermitian line over $`\operatorname{Spec} \mathcal{O} K`, an invertible $`\mathcal{O} K`-module
+$`E` with a hermitian metric, is isometric to the line $`O(D)` of some Arakelov divisor $`D`
+({forward}`TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`). So $`D \mapsto O(D)`
+induces a surjection from the compactified Picard group onto the isometry classes of hermitian
+lines.
 
-The module `E` is isomorphic to an ideal
-(Mathlib's `Module.Invertible.exists_linearEquiv_ideal`), hence to a nonzero fractional ideal `I`.
-A hermitian metric on `I` is `HermitianMetric.fractionalIdeal` for weights
-`w_v = log |x₀|_v - log ‖x₀‖_v` read off at any nonzero `x₀ ∈ I`
-(`TauCeti.HermitianMetric.eq_fractionalIdeal`), and that is the line `O(D)` of
-`D = (I⁻¹, v ↦ mult(v) w_v)` (`TauCeti.ArakelovDivisor.exists_isometryEquiv_fractionalIdeal`).
+The module $`E` is isomorphic to an ideal (Mathlib's
+{name}`Module.Invertible.exists_linearEquiv_ideal`), hence to a nonzero fractional ideal $`I`. A
+hermitian metric on $`I` is
+{name (full := TauCeti.HermitianMetric.fractionalIdeal)}`HermitianMetric.fractionalIdeal` for
+weights $`w_v = \log |x_0|_v - \log \|x_0\|_v` read off at any nonzero $`x_0 \in I`
+({name}`TauCeti.HermitianMetric.eq_fractionalIdeal`), and that is the line $`O(D)` of
+$`D = (I^{-1}, v \mapsto \operatorname{mult}(v) w_v)`
+({forward}`TauCeti.ArakelovDivisor.exists_isometryEquiv_fractionalIdeal`).
 
 ## Main results
 
-* `TauCeti.ArakelovDivisor.exists_isometryEquiv_fractionalIdeal`: a hermitian metric on a nonzero
-  fractional ideal is isometric to some `O(D)`.
-* `TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`: a hermitian metric on an
-  invertible `𝓞 K`-module is isometric to some `O(D)`.
+* {forward}`TauCeti.ArakelovDivisor.exists_isometryEquiv_fractionalIdeal`: a hermitian metric on a
+  nonzero fractional ideal is isometric to some $`O(D)`.
+* {forward}`TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`: a hermitian metric on an
+  invertible $`\mathcal{O} K`-module is isometric to some $`O(D)`.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.1–1.2,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.1–1.2,
   Proposition 1.1 and Corollaire.
 -/
 
@@ -47,9 +53,9 @@ namespace TauCeti.ArakelovDivisor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **A hermitian metric on a nonzero fractional ideal is the line of an Arakelov divisor.** For
-`h` on `I` and a nonzero `x₀ ∈ I`, `h` is isometric to `O(D)` for
-`D = (I⁻¹, v ↦ mult(v) (log |x₀|_v - log ‖x₀‖_v))`. -/
+/-- *A hermitian metric on a nonzero fractional ideal is the line of an Arakelov divisor.* For
+{lean}`h` on {lean}`I` and a nonzero $`x_0 \in I`, {lean}`h` is isometric to $`O(D)` for
+$`D = (I^{-1}, v \mapsto \operatorname{mult}(v) (\log |x_0|_v - \log \|x_0\|_v))`. -/
 theorem exists_isometryEquiv_fractionalIdeal {I : FractionalIdeal (𝓞 K)⁰ K} (hI : I ≠ 0)
     (h : HermitianMetric K I) :
     ∃ D : ArakelovDivisor K, Nonempty (HermitianMetric.IsometryEquiv h D.hermitianMetric) := by
@@ -71,8 +77,8 @@ theorem exists_isometryEquiv_fractionalIdeal {I : FractionalIdeal (𝓞 K)⁰ K}
   have hm : (v.mult : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr mult_ne_zero
   simp [D, hm]
 
-/-- **Every hermitian line is the line of an Arakelov divisor.** A hermitian metric on an
-invertible `𝓞 K`-module is isometric to `O(D)` for some Arakelov divisor `D`; so `D ↦ O(D)` is
+/-- *Every hermitian line is the line of an Arakelov divisor.* A hermitian metric on an invertible
+{lean}`𝓞 K`-module is isometric to $`O(D)` for some Arakelov divisor $`D`; so $`D \mapsto O(D)` is
 surjective onto the isometry classes of hermitian lines. -/
 theorem exists_isometryEquiv_hermitianMetric {E : Type*} [AddCommGroup E] [Module (𝓞 K) E]
     [Module.Invertible (𝓞 K) E] (h : HermitianMetric K E) :

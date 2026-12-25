@@ -7,38 +7,46 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Degree
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Compositum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant and the ramified primes of the candidate genus field
 
-For a squarefree integer `d`, `candidateGenusField hd` is the compositum of the quadratic fields
-attached to the prime discriminants dividing `fundamentalDiscriminant d`. This file computes its
-field discriminant
+For a squarefree integer $`d`, {forward}`TauCeti.Multiquadratic.candidateGenusField` of the
+squarefreeness proof $`hd` is the compositum of the quadratic fields attached to the prime
+discriminants dividing {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d`.
+This file computes its field discriminant
 
-`|disc (candidateGenusField hd)| = ∏ |P| ^ 2 ^ (t - 1)`,
+$`|\operatorname{disc}(\operatorname{candidateGenusField}(hd))| = \prod |P|^{2^{t - 1}}`,
 
-the product over the chosen prime-discriminant factors `P`, with `t` their number, and reads off
-the rational primes that ramify in it: exactly the primes dividing `fundamentalDiscriminant d`,
-which is to say exactly the primes that ramify in `ℚ(√d)` itself.
+the product over the chosen prime-discriminant factors $`P`, with $`t` their number, and reads off
+the rational primes that ramify in it: exactly the primes dividing
+{forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d`, which is to say exactly
+the primes that ramify in $`\mathbb{Q}(\sqrt{d})` itself.
 
 Both statements are the candidate-genus-field instance of the compositum discriminant formula
-`TauCeti.Multiquadratic.natAbs_discr_adjoin_range_primeDiscriminantRadicands`, transported along
-`adjoin_range_candidateGenusFieldGen_eq_top`; the ramification criterion is then Mathlib's
-`NumberField.not_dvd_discr_iff_isUnramifiedIn`.
+{name}`TauCeti.Multiquadratic.natAbs_discr_adjoin_range_primeDiscriminantRadicands`, transported
+along
+{name (full := TauCeti.Multiquadratic.adjoin_range_candidateGenusFieldGen_eq_top)}`adjoin_range_candidateGenusFieldGen_eq_top`;
+the ramification criterion is then Mathlib's {name}`NumberField.not_dvd_discr_iff_isUnramifiedIn`.
 
-That the candidate genus field ramifies nowhere beyond `ℚ(√d)` is the absolute half of the
-genus-field property: the relative statement, that it is unramified *over* `ℚ(√d)` at every finite
-place, is proved in `CandidateGenusField/Relative/Ramification.lean` and needs the sharper local
-information that the ramification index does not grow.
+That the candidate genus field ramifies nowhere beyond $`\mathbb{Q}(\sqrt{d})` is the absolute half
+of the genus-field property: the relative statement, that it is unramified _over_
+$`\mathbb{Q}(\sqrt{d})` at every finite place, is proved in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Ramification` and
+needs the sharper local information that the ramification index does not grow.
 
 The prime-discriminant description of the genus field is classical; see D. A. Cox, *Primes of the
-Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+Form x² + ny²*, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.natAbs_discr_candidateGenusField`: the discriminant formula.
-* `TauCeti.Multiquadratic.isUnramifiedIn_candidateGenusField_iff`: a rational prime is unramified
-  in the candidate genus field iff it does not divide `fundamentalDiscriminant d`.
+* {forward}`TauCeti.Multiquadratic.natAbs_discr_candidateGenusField`: the discriminant formula.
+* {forward}`TauCeti.Multiquadratic.isUnramifiedIn_candidateGenusField_iff`: a rational prime is
+  unramified in the candidate genus field iff it does not divide
+  {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d`.
 -/
 
 public section
@@ -51,11 +59,11 @@ namespace TauCeti.Multiquadratic
 
 variable {d : ℤ}
 
-/-- **The discriminant of the candidate genus field.** For squarefree `d`, the absolute value of
-the field discriminant of `candidateGenusField hd` is the product of the absolute values of its
-chosen prime-discriminant factors, each raised to the power `2 ^ (t - 1)` with `t` the number of
+/-- *The discriminant of the candidate genus field.* For squarefree {lean}`d`, the absolute value of
+the field discriminant of {lean}`candidateGenusField hd` is the product of the absolute values of
+its chosen prime-discriminant factors, each raised to the power $`2^{t - 1}` with $`t` the number of
 factors. This is the multiquadratic compositum formula
-`natAbs_discr_adjoin_range_primeDiscriminantRadicands` applied to the chosen roots. -/
+{name}`natAbs_discr_adjoin_range_primeDiscriminantRadicands` applied to the chosen roots. -/
 theorem natAbs_discr_candidateGenusField (hd : Squarefree d) :
     (NumberField.discr (candidateGenusField hd)).natAbs =
       ∏ P ∈ genusPrimeDiscriminants hd,
@@ -75,13 +83,14 @@ theorem natAbs_discr_candidateGenusField (hd : Squarefree d) :
     Finset.prod_coe_sort (genusPrimeDiscriminants hd)
       (fun P => P.natAbs ^ (2 ^ ((genusPrimeDiscriminants hd).card - 1)))]
 
-/-- **The primes ramifying in the candidate genus field are those ramifying in `ℚ(√d)`.** A
-rational prime `p` is unramified in `candidateGenusField hd` exactly when it does not divide
-`fundamentalDiscriminant d`, the discriminant of `ℚ(√d)`.
+/-- *The primes ramifying in the candidate genus field are those ramifying in
+$`\mathbb{Q}(\sqrt{d})`.* A rational prime {lean}`p` is unramified in {lean}`candidateGenusField hd`
+exactly when it does not divide {lean}`fundamentalDiscriminant d`, the discriminant of
+$`\mathbb{Q}(\sqrt{d})`.
 
-Both directions read off `natAbs_discr_candidateGenusField`: the prime divisors of the
+Both directions read off {name}`natAbs_discr_candidateGenusField`: the prime divisors of the
 discriminant of the compositum are the prime divisors of the chosen prime-discriminant factors,
-and those are the prime divisors of their product `fundamentalDiscriminant d`. -/
+and those are the prime divisors of their product {lean}`fundamentalDiscriminant d`. -/
 theorem isUnramifiedIn_candidateGenusField_iff (hd : Squarefree d) {p : ℕ} (hp : p.Prime) :
     Algebra.IsUnramifiedIn (𝓞 (candidateGenusField hd)) (Ideal.span {(p : ℤ)}) ↔
       ¬ (p : ℤ) ∣ fundamentalDiscriminant d := by

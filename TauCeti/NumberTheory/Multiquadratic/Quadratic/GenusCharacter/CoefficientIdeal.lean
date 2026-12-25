@@ -10,43 +10,53 @@ public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Narro
 import TauCeti.NumberTheory.BinaryQuadraticForm.PositiveRepresentative
 import TauCeti.NumberTheory.NumberField.Quadratic.CoefficientIdeal
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.NarrowClassGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Form genus characters as narrow ideal genus characters
 
-Let `K = ℚ(√d)` be a real quadratic field, `d > 0` squarefree, with fundamental discriminant
-`D = ∏ P ∈ s, P` written as a product of prime discriminants, and let `t ⊆ s`. To an integral
-binary quadratic form `Q = [a, b, c]` of discriminant `D` and a square root `ω` of `D` in `K` is
-attached the coefficient ideal `𝔞 = aℤ + ((-b + ω)/2)ℤ` of `𝓞 K`. This file proves that the
-total form genus character `binaryFormGenusChar t Q` is the narrow ideal genus character
-`genusCharFunNarrowClassGroupHom` of the *oriented* class of `𝔞`: the narrow class `[𝔞]⁺` when
-`a > 0`, and `J [𝔞]⁺` when `a < 0`, where `J = [θ]⁺` is the narrow class of `(θ)`, `θ² = d`.
-For `D = 12` the forms `x² - 3y²` and `-x² + 3y²` have the same coefficient ideal `𝓞 K` but form
-characters `1` and `-1` at `t = {-4}`; the factor `J` accounts for the difference.
+Let $`K = \mathbb{Q}(\sqrt{d})` be a real quadratic field, $`d > 0` squarefree, with fundamental
+discriminant $`D = \prod_{P \in s} P` written as a product of prime discriminants, and let
+$`t \subseteq s`. To an integral binary quadratic form $`Q = [a, b, c]` of discriminant $`D` and a
+square root $`\omega` of $`D` in $`K` is attached the coefficient ideal
+$`\mathfrak{a} = a\mathbb{Z} + ((-b + \omega)/2)\mathbb{Z}` of $`\mathcal{O} K`. This file proves
+that the total form genus character
+{forward_lean (ns := TauCeti.Multiquadratic)}`binaryFormGenusChar t Q` is the narrow ideal genus
+character {forward}`TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom` of the _oriented_ class
+of $`\mathfrak{a}`: the narrow class $`[\mathfrak{a}]^+` when $`a > 0`, and $`J [\mathfrak{a}]^+`
+when $`a < 0`, where $`J = [\theta]^+` is the narrow class of $`(\theta)`, $`\theta^2 = d`. For
+$`D = 12` the forms $`x^2 - 3y^2` and $`-x^2 + 3y^2` have the same coefficient ideal
+$`\mathcal{O} K` but form characters $`1` and $`-1` at $`t = \{-4\}`; the factor $`J` accounts for
+the difference.
 
-The proof follows Duke–Imamoglu–Tóth. The coefficient generator `β = (-b + ω)/2` satisfies
-`𝓞 K = ℤ + βℤ` (`TauCeti.NumberField.exists_eq_intCast_add_mul_coeffGen`), so `𝔞` is an integral
-ideal of absolute norm `|a|`, and `N(ua + vβ) = a Q(u, -v)` for integers `u, v`.
-Choose a positive integer `m = Q(x, y)` coprime to `δ = ∏ P ∈ t, P`; it exists because `Q` is
-primitive and indefinite. The element `α = xa - yβ ∈ 𝔞` has norm `am`, so `(α) = 𝔞 𝔟` with
-`𝔟` integral of absolute norm `m`. A generator of positive norm has trivial narrow class and one
-of negative norm has class `J`, so in both cases the oriented class of `𝔞` is `[𝔟]⁺⁻¹`. The genus
-character of `𝔟` is the arithmetic genus character at `m`, which is also the form character.
+The proof follows Duke–Imamoglu–Tóth. The coefficient generator $`\beta = (-b + \omega)/2` satisfies
+$`\mathcal{O} K = \mathbb{Z} + \beta\mathbb{Z}`
+({name}`TauCeti.NumberField.exists_eq_intCast_add_mul_coeffGen`), so $`\mathfrak{a}` is an integral
+ideal of absolute norm $`|a|`, and $`N(ua + v\beta) = a Q(u, -v)` for integers $`u, v`. Choose a
+positive integer $`m = Q(x, y)` coprime to $`\delta = \prod_{P \in t} P`; it exists because $`Q` is
+primitive and indefinite. The element $`\alpha = xa - y\beta \in \mathfrak{a}` has norm $`am`, so
+$`(\alpha) = \mathfrak{a} \mathfrak{b}` with $`\mathfrak{b}` integral of absolute norm $`m`. A
+generator of positive norm has trivial narrow class and one of negative norm has class $`J`, so in
+both cases the oriented class of $`\mathfrak{a}` is $`[\mathfrak{b}]^{+-1}`. The genus character of
+$`\mathfrak{b}` is the arithmetic genus character at $`m`, which is also the form character.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom`: the form
+* {forward}`TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom`: the form
   genus character is the narrow ideal genus character of the oriented coefficient-ideal class.
-* `TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mk_of_pos` and
-  `TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mul_mk_of_neg`:
+* {forward}`TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mk_of_pos`
+  and
+  {forward}`TauCeti.Multiquadratic.binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mul_mk_of_neg`:
   its two sign cases.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), 949–990: §2, pp. 951–952, for the narrow class attached to a form, and §9,
   p. 978, the sentence before Proposition 5, for the comparison of genus characters.
-* B. Gross, W. Kohnen and D. Zagier, *Heegner points and derivatives of L-series. II*, Math. Ann.
+* B. Gross, W. Kohnen and D. Zagier, _Heegner points and derivatives of L-series. II_, Math. Ann.
   278 (1987), 497–562: Ch. I §2, pp. 508–509, for the genus character of a form.
 -/
 
@@ -61,9 +71,10 @@ open BinaryQuadraticForm TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The oriented class of a factor of a principal ideal.** If `(α) = I J` for nonzero integral
-ideals `I, J` of `ℚ(√d)` and `N(α) = a m` with `a ≠ 0` and `m > 0`, then the narrow class of `I`
-for `a > 0`, and `[θ]⁺` times it for `a < 0`, is the inverse of the narrow class of `J`. -/
+/-- *The oriented class of a factor of a principal ideal.* If $`(\alpha) = I J` for nonzero integral
+ideals $`I, J` of $`\mathbb{Q}(\sqrt{d})` and $`N(\alpha) = a m` with $`a \ne 0` and $`m > 0`, then
+the narrow class of {lean}`I` for $`a > 0`, and $`[\theta]^+` times it for $`a < 0`, is the inverse
+of the narrow class of {lean}`J`. -/
 private theorem ite_mk0_eq_inv_mk0 (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {α : 𝓞 K} (hα0 : α ≠ 0) {I J : (Ideal (𝓞 K))⁰}
     (hIJ : Ideal.span {α} = (I : Ideal (𝓞 K)) * J) {a m : ℤ} (ha : a ≠ 0) (hm : 0 < m)
@@ -91,8 +102,9 @@ private theorem ite_mk0_eq_inv_mk0 (hmin : minpoly ℤ θ = X ^ 2 - C d)
       (x := Units.mk0 _ (RingOfIntegers.coe_ne_zero_iff.mpr hα0)) (by rwa [Units.val_mk0]), ← sq,
       NarrowClassGroup.mkPrincipal_sq]
 
-/-- The narrow genus character at `t` of a nonzero integral ideal of absolute norm `m` coprime to
-`∏ P ∈ t, P` is `genusCharFun t m`, and so is its value on the inverse class. -/
+/-- The narrow genus character at {lean}`t` of a nonzero integral ideal of absolute norm {lean}`m`
+coprime to {lean}`∏ P ∈ t, P` is {lean}`genusCharFun t m`, and so is its value on the inverse class.
+-/
 private theorem genusCharFunNarrowClassGroupHom_inv_mk0 {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -111,14 +123,15 @@ private theorem genusCharFunNarrowClassGroupHom_inv_mk0 {s t : Finset ℤ}
 
 /-! ### Comparison of the form and ideal genus characters -/
 
-/-- **The form genus character is the narrow ideal genus character of the oriented coefficient
-ideal.** Let `K = ℚ(√d)`, `d > 0` squarefree, with prime-discriminant factorization `s` of its
-fundamental discriminant `D`, let `t ⊆ s`, and let `ω ∈ K` with `ω² = D`. If `Q = [a, b, c]` has
-discriminant `D` and `𝔞` is an invertible fractional ideal whose elements are exactly the integral
-combinations of `a` and `(-b + ω)/2`, then `binaryFormGenusChar t Q` is the genus character at `t`
-of the narrow class of `𝔞` when `a > 0`, and of `J` times that class otherwise, where `J` is the
-narrow class of `(θ)`. Since `D` is fundamental and greater than one, `a ≠ 0`, so the second case
-is `a < 0`. -/
+/-- *The form genus character is the narrow ideal genus character of the oriented coefficient
+ideal.* Let $`K = \mathbb{Q}(\sqrt{d})`, $`d > 0` squarefree, with prime-discriminant factorization
+{lean}`s` of its fundamental discriminant $`D`, let $`t \subseteq s`, and let $`\omega \in K` with
+$`\omega^2 = D`. If $`Q = [a, b, c]` has discriminant $`D` and {lean}`𝔞` is an invertible fractional
+ideal whose elements are exactly the integral combinations of {name}`a` and $`(-b + \omega)/2`, then
+{lean}`binaryFormGenusChar t Q` is the genus character at {lean}`t` of the narrow class of {lean}`𝔞`
+when $`a > 0`, and of $`J` times that class otherwise, where $`J` is the narrow class of
+$`(\theta)`. Since $`D` is fundamental and greater than one, $`a \ne 0`, so the second case is
+$`a < 0`. -/
 theorem binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -173,8 +186,9 @@ theorem binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom {s t : Finset ℤ
     ite_mk0_eq_inv_mk0 hmin hgen hα0 (I := ⟨I, hI0⟩) (J := ⟨J, hJ0⟩) hJ ha hpos hnormα,
     genusCharFunNarrowClassGroupHom_inv_mk0 hs heven hprod hmin hgen hsf hts hnormJ hcop]
 
-/-- **The positive case of the form-ideal character comparison.** If `a > 0`, the form genus
-character of `Q` is the genus character of the narrow class of its coefficient ideal `𝔞`. -/
+/-- *The positive case of the form-ideal character comparison.* If $`a > 0`, the form genus
+character of {lean}`Q` is the genus character of the narrow class of its coefficient ideal
+{lean}`𝔞`. -/
 theorem binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mk_of_pos {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -192,9 +206,9 @@ theorem binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mk_of_pos {s t : 
   simpa only [ha, ↓reduceIte] using binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom hs
     heven hprod hmin hgen hsf hd hts hω hD 𝔞 h𝔞
 
-/-- **The negative case of the form-ideal character comparison.** If `a < 0`, the form genus
-character of `Q` is the genus character of `J` times the narrow class of its coefficient ideal
-`𝔞`, where `J` is the narrow class of `(θ)`. -/
+/-- *The negative case of the form-ideal character comparison.* If $`a < 0`, the form genus
+character of {lean}`Q` is the genus character of $`J` times the narrow class of its coefficient
+ideal {lean}`𝔞`, where $`J` is the narrow class of $`(\theta)`. -/
 theorem binaryFormGenusChar_eq_genusCharFunNarrowClassGroupHom_mul_mk_of_neg {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')

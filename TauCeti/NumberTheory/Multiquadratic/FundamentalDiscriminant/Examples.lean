@@ -7,23 +7,27 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Basic
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples of fundamental discriminants
 
-Two worked examples of genus theory are `ℚ(√-5)`, with discriminant `-20` and genus field
-`ℚ(√-1, √5)`, and `ℚ(√-21)`, with discriminant `-84` and genus field `ℚ(√-1, √-3, √-7)`. This file
-establishes the fundamental-discriminant component of those examples: each discriminant is derived
-as a product of prime discriminants through
-`isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant`, rather than
-by unfolding the definition. Their class numbers and genus fields are computed in the
-`Multiquadratic/MinusFive` and `Multiquadratic/MinusTwentyOne` directories.
+Two worked examples of genus theory are $`\mathbb{Q}(\sqrt{-}5)`, with discriminant $`-20` and genus
+field $`\mathbb{Q}(\sqrt{-}1, \sqrt{5})`, and $`\mathbb{Q}(\sqrt{-}21)`, with discriminant $`-84`
+and genus field $`\mathbb{Q}(\sqrt{-}1, \sqrt{-}3, \sqrt{-}7)`. This file establishes the
+fundamental-discriminant component of those examples: each discriminant is derived as a product of
+prime discriminants through
+{name (full := TauCeti.Multiquadratic.isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant)}`isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant`,
+rather than by unfolding the definition. Their class numbers and genus fields are computed in the
+Multiquadratic/MinusFive and Multiquadratic/MinusTwentyOne directories.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.isFundamentalDiscr_neg_twenty`: `-20` is a fundamental
+* {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_neg_twenty`: $`-20` is a fundamental
   discriminant.
-* `TauCeti.Multiquadratic.isFundamentalDiscr_neg_eighty_four`: `-84` is a fundamental
+* {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_neg_eighty_four`: $`-84` is a fundamental
   discriminant.
 -/
 
@@ -31,8 +35,8 @@ public section
 
 namespace TauCeti.Multiquadratic
 
-/-- **Worked example.** `-20`, the discriminant of `ℚ(√-5)`, is a fundamental discriminant: it is
-the product of the prime discriminants `-4` and `5`. -/
+/-- *Worked example.* $`-20`, the discriminant of $`\mathbb{Q}(\sqrt{-}5)`, is a fundamental
+discriminant: it is the product of the prime discriminants $`-4` and $`5`. -/
 theorem isFundamentalDiscr_neg_twenty : Int.IsFundamentalDiscr (-20) := by
   have h := isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant
     isEvenPrimeDiscriminant_neg_four (s := ({5} : Finset ℕ)) (p := id)
@@ -44,8 +48,8 @@ theorem isFundamentalDiscr_neg_twenty : Int.IsFundamentalDiscr (-20) := by
     rw [Finset.prod_singleton, id_eq, h5]; norm_num
   rwa [hval] at h
 
-/-- **Worked example.** `-84`, the discriminant of `ℚ(√-21)`, is a fundamental discriminant: it is
-the product of the prime discriminants `-4`, `-3` and `-7`. -/
+/-- *Worked example.* $`-84`, the discriminant of $`\mathbb{Q}(\sqrt{-}21)`, is a fundamental
+discriminant: it is the product of the prime discriminants $`-4`, $`-3` and $`-7`. -/
 theorem isFundamentalDiscr_neg_eighty_four : Int.IsFundamentalDiscr (-84) := by
   have h := isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant
     isEvenPrimeDiscriminant_neg_four (s := ({3, 7} : Finset ℕ)) (p := id)

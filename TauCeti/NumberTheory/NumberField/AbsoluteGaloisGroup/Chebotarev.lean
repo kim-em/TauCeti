@@ -9,53 +9,57 @@ public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Basic
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Inertia.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of Frobenius elements in the absolute Galois group of a number field
 
-Let `F` be a number field, `G_F` its absolute Galois group and `O` the integral closure of `𝓞 F` in
-`F^alg`. For a set `Pl` of finite places of `F`, the **Frobenius set** `frobeniusSet Pl ⊆ G_F`
-(`TauCeti.GaloisRep.frobeniusSet`, defined in
-`TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Basic`) is the set of
-arithmetic Frobenius lifts (`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime`) at the maximal ideals
-of `O` above the places in `Pl`.
+Let $`F` be a number field, $`G_F` its absolute Galois group and $`O` the integral closure of
+$`\mathcal{O} F` in $`F^{\mathrm{alg}}`. For a set $`Pl` of finite places of $`F`, the *Frobenius
+set* $`\operatorname{frobeniusSet}(Pl) \subseteq G_F` ({name}`TauCeti.GaloisRep.frobeniusSet`,
+defined in {module}`TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Basic`) is the
+set of arithmetic Frobenius lifts ({name}`TauCeti.GaloisRep.IsArithFrobAtIntegralPrime`) at the
+maximal ideals of $`O` above the places in $`Pl`.
 
 The main result is that the Frobenius set of a set of places of Dirichlet density one is dense in
-`G_F` (`TauCeti.GaloisRep.dense_frobeniusSet`). It is the Chebotarev density theorem read in the
-profinite group `G_F`. Every open normal subgroup of `G_F` is the fixing subgroup of a finite
-Galois subextension `E` of `F^alg / F`, so a coset of it is a fibre of the restriction map
-`G_F → Gal(E/F)`. At a place `v` unramified in `E` all Frobenius lifts at a maximal ideal `Q`
-above `v` differ by elements of the inertia group `I_Q`, which fixes `E`; so they all restrict to
-the same element of `Gal(E/F)`, an arithmetic Frobenius at the prime `Q ∩ 𝓞 E`. Conversely,
-every arithmetic Frobenius at a prime of `𝓞 E` above `v` arises in this way, after moving `Q` by
-an element of `G_F`. Therefore the places `v` of `Pl`, unramified in `E`, above which some `Q` has
-all its Frobenius lifts in a given fibre over `τ ∈ Gal(E/F)` are the places of `Pl` in the
-Chebotarev set of the conjugacy class `C` of `τ`. When `Pl` has density one they have Dirichlet
-density `#C / #Gal(E/F) > 0`
-(`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime`), so every coset
-of every open normal subgroup meets the Frobenius set.
+$`G_F` ({forward}`TauCeti.GaloisRep.dense_frobeniusSet`). It is the Chebotarev density theorem read
+in the profinite group $`G_F`. Every open normal subgroup of $`G_F` is the fixing subgroup of a
+finite Galois subextension $`E` of $`F^{\mathrm{alg}} / F`, so a coset of it is a fibre of the
+restriction map $`G_F \to \operatorname{Gal}(E/F)`. At a place $`v` unramified in $`E` all Frobenius
+lifts at a maximal ideal $`Q` above $`v` differ by elements of the inertia group $`I_Q`, which fixes
+$`E`; so they all restrict to the same element of $`\operatorname{Gal}(E/F)`, an arithmetic
+Frobenius at the prime $`Q \cap \mathcal{O} E`. Conversely, every arithmetic Frobenius at a prime of
+$`\mathcal{O} E` above $`v` arises in this way, after moving $`Q` by an element of $`G_F`. Therefore
+the places $`v` of $`Pl`, unramified in $`E`, above which some $`Q` has all its Frobenius lifts in a
+given fibre over $`\tau \in \operatorname{Gal}(E/F)` are the places of $`Pl` in the Chebotarev set
+of the conjugacy class $`C` of $`\tau`. When $`Pl` has density one they have Dirichlet density
+$`\#C / \#\operatorname{Gal}(E/F) > 0`
+({forward}`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime`), so every
+coset of every open normal subgroup meets the Frobenius set.
 
-Density is what makes Frobenius elements determine continuous objects on `G_F`: two continuous
-maps from `G_F` to a Hausdorff space agreeing on `frobeniusSet Pl` agree everywhere
-(`Continuous.ext_on`). This is the input from Chebotarev to the recognition of Galois
+Density is what makes Frobenius elements determine continuous objects on $`G_F`: two continuous maps
+from $`G_F` to a Hausdorff space agreeing on $`\operatorname{frobeniusSet}(Pl)` agree everywhere
+({name}`Continuous.ext_on`). This is the input from Chebotarev to the recognition of Galois
 representations by their Frobenius characteristic polynomials.
 
 ## Main results
 
-* `TauCeti.GaloisRep.mem_frobeniusPrimeSet_restrictNormalHom_iff`: a place `v` lies in the
-  Chebotarev set of the class of `g|_E` exactly when it is unramified in `E` and all Frobenius
-  lifts at some maximal ideal above `v` restrict to `g|_E`.
-* `TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime`: those places
-  of a set `Pl` of density one have Dirichlet density `#C / #Gal(E/F)`.
-* `TauCeti.GaloisRep.dense_frobeniusSet`: the Frobenius set of a set of places of Dirichlet
-  density one is dense in `G_F`.
+* {forward}`TauCeti.GaloisRep.mem_frobeniusPrimeSet_restrictNormalHom_iff`: a place $`v` lies in the
+  Chebotarev set of the class of $`g|_E` exactly when it is unramified in $`E` and all Frobenius
+  lifts at some maximal ideal above $`v` restrict to $`g|_E`.
+* {forward}`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime`: those
+  places of a set $`Pl` of density one have Dirichlet density $`\#C / \#\operatorname{Gal}(E/F)`.
+* {forward}`TauCeti.GaloisRep.dense_frobeniusSet`: the Frobenius set of a set of places of Dirichlet
+  density one is dense in $`G_F`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. ENS 7 (1974), 6.12.
-* J.-P. Serre, *Quelques applications du théorème de densité de Chebotarev*, Publ. Math. IHÉS 54
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. ENS 7 (1974), 6.12.
+* J.-P. Serre, _Quelques applications du théorème de densité de Chebotarev_, Publ. Math. IHÉS 54
   (1981), §2.1, Théorème 1.
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, Theorem 2.3.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, Theorem 2.3.
 -/
 
 public section
@@ -74,10 +78,10 @@ variable {Pl Pl' : Set (HeightOneSpectrum (𝓞 F))} {σ : Field.absoluteGaloisG
 
 variable [NumberField F]
 
-/-- **A Frobenius lift witnesses the Chebotarev set of its restriction.** If `σ ∈ G_F` is an
-arithmetic Frobenius at an ideal `Q` of `O` above a place `v` unramified in a finite Galois
-subextension `E` of `F^alg / F`, then `v` lies in the Chebotarev set of the conjugacy class of the
-restriction of `σ` to `E`. -/
+/-- *A Frobenius lift witnesses the Chebotarev set of its restriction.* If $`\sigma \in G_F` is an
+arithmetic Frobenius at an ideal {lean}`Q` of $`O` above a place {lean}`v` unramified in a finite
+Galois subextension {lean}`E` of $`F^{\mathrm{alg}} / F`, then {lean}`v` lies in the Chebotarev set
+of the conjugacy class of the restriction of {lean}`σ` to {lean}`E`. -/
 theorem mem_frobeniusPrimeSet_restrictNormalHom (E : IntermediateField F (AlgebraicClosure F))
     [NumberField E] [IsGalois F E] {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))}
     {v : HeightOneSpectrum (𝓞 F)} (hQv : Q.under (𝓞 F) = v.asIdeal)
@@ -88,11 +92,11 @@ theorem mem_frobeniusPrimeSet_restrictNormalHom (E : IntermediateField F (Algebr
   have := Ideal.comap_liesOver Q v.asIdeal (ringOfIntegersToIntegralClosure E)
   exact Chebotarev.mem_frobeniusPrimeSet_mk_of_isArithFrobAt hv _ (hσ.restrictNormalHom E)
 
-/-- **The Chebotarev set of a restriction, in terms of Frobenius lifts.** Let `E` be a finite
-Galois subextension of `F^alg / F` and `g ∈ G_F`. A finite place `v` of `F` lies in the Chebotarev
-set of the conjugacy class of `g|_E` in `Gal(E/F)` exactly when `v` is unramified in `E` and has a
-maximal ideal `Q` of `O` above it at which every arithmetic Frobenius lift restricts to `g|_E`,
-that is, lies in the coset `g G_E`. -/
+/-- *The Chebotarev set of a restriction, in terms of Frobenius lifts.* Let {lean}`E` be a finite
+Galois subextension of $`F^{\mathrm{alg}} / F` and $`g \in G_F`. A finite place {lean}`v` of
+{lean}`F` lies in the Chebotarev set of the conjugacy class of $`g|_E` in $`\operatorname{Gal}(E/F)`
+exactly when {lean}`v` is unramified in {lean}`E` and has a maximal ideal $`Q` of $`O` above it at
+which every arithmetic Frobenius lift restricts to $`g|_E`, that is, lies in the coset $`g G_E`. -/
 theorem mem_frobeniusPrimeSet_restrictNormalHom_iff
     (E : IntermediateField F (AlgebraicClosure F)) [NumberField E] [IsGalois F E]
     (g : Field.absoluteGaloisGroup F) (v : HeightOneSpectrum (𝓞 F)) :
@@ -137,11 +141,12 @@ theorem mem_frobeniusPrimeSet_restrictNormalHom_iff
     rw [← h σ hσ]
     exact mem_frobeniusPrimeSet_restrictNormalHom E hQv hv hσ
 
-/-- **Chebotarev density for Frobenius lifts in `G_F`.** Let `Pl` be a set of finite places of `F`
-of Dirichlet density one, `E` a finite Galois subextension of `F^alg / F` and `g ∈ G_F`. The places
-`v ∈ Pl`, unramified in `E`, with a maximal ideal of `O` above them at which every arithmetic
-Frobenius lift lies in the coset `g G_E` (that is, restricts to `g|_E`), have Dirichlet density
-`#C / #Gal(E/F)`, where `C` is the conjugacy class of `g|_E`. -/
+/-- *Chebotarev density for Frobenius lifts in $`G_F`.* Let {lean}`Pl` be a set of finite places of
+{lean}`F` of Dirichlet density one, {lean}`E` a finite Galois subextension of
+$`F^{\mathrm{alg}} / F` and $`g \in G_F`. The places $`v \in Pl`, unramified in {lean}`E`, with a
+maximal ideal of $`O` above them at which every arithmetic Frobenius lift lies in the coset $`g G_E`
+(that is, restricts to $`g|_E`), have Dirichlet density $`\#C / \#\operatorname{Gal}(E/F)`, where
+$`C` is the conjugacy class of $`g|_E`. -/
 theorem hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime
     (E : IntermediateField F (AlgebraicClosure F)) [NumberField E] [Normal F E]
     (hPl : NumberField.Set.HasDirichletDensity Pl 1) (g : Field.absoluteGaloisGroup F) :
@@ -167,9 +172,9 @@ theorem hasDirichletDensity_setOf_forall_isArithFrobAtIntegralPrime
   exact (Chebotarev.hasDirichletDensity_frobeniusPrimeSet F E _).inter_of_hasDirichletDensity_one
     hPl
 
-/-- **Frobenius elements are dense.** The Frobenius set of a set of finite places of `F` of
-Dirichlet density one is dense in `G_F`. Every nonempty open set contains a coset `g G_E` of the
-fixing subgroup of a finite Galois subextension `E`, and by Chebotarev some Frobenius lift above
+/-- *Frobenius elements are dense.* The Frobenius set of a set of finite places of {lean}`F` of
+Dirichlet density one is dense in $`G_F`. Every nonempty open set contains a coset $`g G_E` of the
+fixing subgroup of a finite Galois subextension $`E`, and by Chebotarev some Frobenius lift above
 a place of the set lies in that coset. -/
 theorem dense_frobeniusSet (hPl : NumberField.Set.HasDirichletDensity Pl 1) :
     Dense (frobeniusSet Pl) := by

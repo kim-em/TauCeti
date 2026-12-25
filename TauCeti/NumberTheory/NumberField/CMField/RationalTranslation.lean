@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.HeisenbergDatum
 public import TauCeti.NumberTheory.NumberField.Countable
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.BorelSpace
 
+set_option doc.verso true
+
 /-!
 # Rational representatives of finite Heisenberg translates
 
@@ -21,7 +23,7 @@ multiple of the first, the rational replacements can satisfy any open congruence
 around that relation.
 
 This is the rational approximation step of `New.Parameters.exists_rational_translate_eq` in
-[lsernau/grh-lean, `New/Derivatives/Vacuum/IntegralVacuum.lean`][short-proof]. The
+\[lsernau/grh-lean, `New/Derivatives/Vacuum/IntegralVacuum.lean`][short-proof]. The
 formalization is adapted from [TauCeti#50322](https://github.com/TauCetiProject/TauCeti/pull/50322)
 by sqrt-of-2.
 

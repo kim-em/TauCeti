@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NewtonPolygon.Roots
 
+set_option doc.verso true
+
 /-!
 # Realizing prescribed Newton slopes
 
@@ -18,7 +20,7 @@ multiplicities. It gives a monic polynomial of degree equal to the cardinality o
 Over a field one can instead normalize the constant coefficient to one, without changing
 the slopes.
 
-These statements are converses to `Polynomial.newtonSlopes_eq_map_roots`. They require
+These statements are converses to {name}`Polynomial.newtonSlopes_eq_map_roots`. They require
 neither completeness nor algebraic closedness: the necessary root valuations are specified
 explicitly. In an algebraically closed field, the splitting condition on a realizing
 polynomial is automatic. The empty slope multiset is realized by the constant polynomial one,
@@ -26,7 +28,7 @@ not by the zero polynomial.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 
@@ -39,8 +41,9 @@ section CommRing
 variable {R : Type*} [CommRing R]
 variable (v : AddValuation R (WithTop ℝ))
 
-/-- A finite multiset `s` of slopes such that, for every `m ∈ s`, `-m` is a value of `v`
-is realized by a monic split polynomial with nonzero constant coefficient and degree `s.card`. -/
+/-- A finite multiset {lean}`s` of slopes such that, for every $`m \in s`, $`-m` is a value of
+{lean}`v` is realized by a monic split polynomial with nonzero constant coefficient and degree
+{lean}`s.card`. -/
 theorem exists_monic_splits_newtonSlopes (s : Multiset ℝ)
     (hs : ∀ m ∈ s, ∃ x : R, v x = ((-m : ℝ) : WithTop ℝ)) :
     ∃ f : R[X], f.Monic ∧ f.Splits ∧ f.coeff 0 ≠ 0 ∧
@@ -81,9 +84,9 @@ theorem exists_monic_splits_newtonSlopes (s : Multiset ℝ)
     simpa only [Function.comp_apply, hroot, WithTop.untop₀_coe, neg_neg]
       using s.attach_map_val
 
-/-- Over an integral domain, assuming only zero has infinite valuation, a multiset `s` is the
+/-- Over an integral domain, assuming only zero has infinite valuation, a multiset {lean}`s` is the
 finite slope multiset of a monic split polynomial with nonzero constant coefficient and degree
-`s.card` if and only if, for every `m ∈ s`, `-m` is a value of `v`. -/
+{lean}`s.card` if and only if, for every $`m \in s`, $`-m` is a value of {lean}`v`. -/
 theorem exists_monic_splits_newtonSlopes_iff [IsDomain R] (hv : ∀ x, v x = ⊤ → x = 0)
     (s : Multiset ℝ) :
     (∃ f : R[X], f.Monic ∧ f.Splits ∧ f.coeff 0 ≠ 0 ∧
@@ -103,8 +106,9 @@ section Field
 
 variable {K : Type*} [Field K] (v : AddValuation K (WithTop ℝ))
 
-/-- Over a field, a finite multiset `s` of slopes such that, for every `m ∈ s`, `-m` is a value
-of `v` is realized by a split polynomial with constant coefficient one and degree `s.card`. -/
+/-- Over a field, a finite multiset {lean}`s` of slopes such that, for every $`m \in s`, $`-m` is a
+value of {lean}`v` is realized by a split polynomial with constant coefficient one and degree
+{lean}`s.card`. -/
 theorem exists_splits_coeff_zero_eq_one_newtonSlopes (s : Multiset ℝ)
     (hs : ∀ m ∈ s, ∃ x : K, v x = ((-m : ℝ) : WithTop ℝ)) :
     ∃ f : K[X], f.Splits ∧ f.coeff 0 = 1 ∧

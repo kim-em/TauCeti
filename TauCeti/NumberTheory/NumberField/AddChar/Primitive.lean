@@ -9,16 +9,18 @@ public import TauCeti.NumberTheory.NumberField.AddChar.Basic
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 
+set_option doc.verso true
+
 /-!
 # Primitive trace characters on residue rings
 
-The trace dual of a nonzero ideal `I` in the ring of integers of a number field contains a
-parameter `y` such that `y I 𝔡` is integral and coprime to `I`, where `𝔡` is the different.
-The resulting trace character is primitive, so its multiplication pairing can be used for
-finite Fourier inversion over the entire residue ring, including at prime-power moduli.
+The trace dual of a nonzero ideal $`I` in the ring of integers of a number field contains a
+parameter $`y` such that $`y I \mathfrak{d}` is integral and coprime to $`I`, where $`\mathfrak{d}`
+is the different. The resulting trace character is primitive, so its multiplication pairing can be
+used for finite Fourier inversion over the entire residue ring, including at prime-power moduli.
 
 The trace phase and coprimality condition are those used for Gauss sums in
-Neukirch, *Algebraic Number Theory*, Chapter VII, §6, (6.3)–(6.4).
+Neukirch, _Algebraic Number Theory_, Chapter VII, §6, (6.3)–(6.4).
 -/
 
 public section
@@ -30,8 +32,8 @@ namespace Ideal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For a nonzero ideal `I`, there is a parameter in its trace dual such that `y I 𝔡`
-is integral and coprime to `I`, with `𝔡` the different. -/
+/-- For a nonzero ideal {lean}`I`, there is a parameter in its trace dual such that
+$`y I \mathfrak{d}` is integral and coprime to {lean}`I`, with $`\mathfrak{d}` the different. -/
 theorem exists_traceAddChar_parameter_coprime (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) :
     ∃ y : (dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) : Submodule (𝓞 K) K),
       spanSingleton (𝓞 K)⁰ (y : K) * I *

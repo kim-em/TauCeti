@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.MultipleZeta.Basic
 public import Mathlib.Data.Bool.Count
 
+set_option doc.verso true
+
 /-!
 # Index words for multiple zeta values
 
-A positive descending index `[k₁, …, k_r]` is encoded by the two-letter word
-`0^(k₁-1)1 ⋯ 0^(k_r-1)1`, with `false` for zero and `true` for one.
+A positive descending index $`[k_1, \ldots, k_r]` is encoded by the two-letter word
+$`0^{k_1-1}1 \cdots 0^{k_r-1}1`, with {name}`false` for zero and {name}`true` for one.
 This identifies positive indices with the empty word together with words ending in one.
 Admissible indices correspond to the empty word together with words starting in zero and
 ending in one. The word length is the index weight, and the number of ones is its depth.
@@ -32,7 +34,7 @@ public section
 
 namespace TauCeti.MultipleZeta
 
-/-- The word `0^(k₁-1)1 ⋯ 0^(k_r-1)1` associated with a descending index.
+/-- The word $`0^{k_1-1}1 \cdots 0^{k_r-1}1` associated with a descending index.
 Zero entries have the same encoding as entries equal to one. -/
 def encode (k : List ℕ) : List Bool :=
   k.flatMap (fun a ↦ List.replicate (a - 1) false ++ [true])
@@ -44,7 +46,7 @@ def encode (k : List ℕ) : List Bool :=
     encode (a :: k) = List.replicate (a - 1) false ++ true :: encode k := by
   simp [encode, List.append_assoc]
 
-/-- The decoder with `c` pending zeros; trailing zeros produce no index entry. -/
+/-- The decoder with $`c` pending zeros; trailing zeros produce no index entry. -/
 def decodeAux : ℕ → List Bool → List ℕ
   | _, [] => []
   | c, false :: w => decodeAux (c + 1) w

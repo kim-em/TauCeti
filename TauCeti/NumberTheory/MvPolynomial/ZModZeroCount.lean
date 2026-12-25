@@ -18,70 +18,79 @@ import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Data.ZMod.LocalRing
 import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Zeros of integer polynomials modulo `n` and their lifts
+# Zeros of integer polynomials modulo $`n` and their lifts
 
-For an integer polynomial `Q` in finitely many variables `σ`, the number `ρ_Q(n)` of its zeros in
-`(ℤ / n ℤ)^σ` is the local density that sieves on polynomial values consume: the proportion of
-the points of a box with sides divisible by `n` at which `n` divides `Q` is `ρ_Q(n) / n^|σ|`.
-By the Chinese remainder
-theorem `ρ_Q` is multiplicative, so it is determined by the counts modulo prime powers.
+For an integer polynomial $`Q` in finitely many variables $`\sigma`, the number $`\rho_Q(n)` of its
+zeros in $`(\mathbb{Z} / n \mathbb{Z})^{\sigma}` is the local density that sieves on polynomial
+values consume: the proportion of the points of a box with sides divisible by $`n` at which $`n`
+divides $`Q` is $`\rho_Q(n) / n^{|\sigma|}`. By the Chinese remainder theorem $`\rho_Q` is
+multiplicative, so it is determined by the counts modulo prime powers.
 
-Modulo `p ^ k` with `k ≥ 1`, a zero `x` is *smooth* if some partial derivative of `Q` is nonzero
-at `x` modulo `p`, and *singular* otherwise. The first-order Taylor expansion
-`Q(y + v) = Q(y) + ∑ⱼ ∂ⱼQ(y) vⱼ`, exact for `v` divisible by `p ^ k` because the reduction
-`ℤ / p^(k+1) → ℤ / p^k` has square-zero kernel, turns the zeros modulo `p ^ (k + 1)` above `x`
-into the solutions of one linear equation over `𝔽_p` in `|σ|` unknowns. Hence a smooth zero has
-exactly `p ^ (|σ| - 1)` zero lifts, and a singular zero has either `p ^ |σ|` or none.
+Modulo $`p^k` with $`k \ge 1`, a zero $`x` is _smooth_ if some partial derivative of $`Q` is nonzero
+at $`x` modulo $`p`, and _singular_ otherwise. The first-order Taylor expansion
+$`Q(y + v) = Q(y) + \sum_j \partial_j Q(y) v_j`, exact for $`v` divisible by $`p^k` because the
+reduction $`\mathbb{Z} / p^{k+1} \to \mathbb{Z} / p^k` has square-zero kernel, turns the zeros
+modulo $`p^{k + 1}` above $`x` into the solutions of one linear equation over $`\mathbb{F}_p` in
+$`|\sigma|` unknowns. Hence a smooth zero has exactly $`p^{|\sigma| - 1}` zero lifts, and a singular
+zero has either $`p^{|\sigma|}` or none.
 
-The *corrected* count `ρ'_Q(p ^ k)` keeps the zeros modulo `p ^ k` which are smooth or have no zero
-lift modulo `p ^ (k + 1)`, discarding the singular zeros that do lift; it is extended
-multiplicatively to all `n` (`ρ'_Q(0) = 0`). Since every singular zero modulo `p ^ (k + 1)` lies
-above a singular zero modulo `p ^ k`, counting the lifts gives the identity
+The _corrected_ count $`\rho'_Q(p^k)` keeps the zeros modulo $`p^k` which are smooth or have no zero
+lift modulo $`p^{k + 1}`, discarding the singular zeros that do lift; it is extended
+multiplicatively to all $`n` ($`\rho'_Q(0) = 0`). Since every singular zero modulo $`p^{k + 1}` lies
+above a singular zero modulo $`p^k`, counting the lifts gives the identity
 
-`p ^ |σ| ρ'_Q(p ^ k) + ρsing_Q(p ^ (k + 1)) = p ^ |σ| ρ_Q(p ^ k)`,
+$`p^{|\sigma|} \rho'_Q(p^k) + \rho^{\mathrm{sing}}_Q(p^{k+1}) = p^{|\sigma|} \rho_Q(p^k)`,
 
-where `ρsing_Q(p ^ k)` counts the singular zeros modulo `p ^ k`. For binary polynomials
-(`σ = Fin 2`) these are the densities of Khayutin's binary sieve; the corrected density is the one
-that controls the points at which `Q` is divisible by `n` with a cofactor coprime to `n`.
+where $`\rho^{\mathrm{sing}}_Q(p^k)` counts the singular zeros modulo $`p^k`. For binary polynomials
+({forward_lean}`σ = Fin 2`) these are the densities of Khayutin's binary sieve; the corrected
+density is the one that controls the points at which $`Q` is divisible by $`n` with a cofactor
+coprime to $`n`.
 
 ## Main definitions
 
-* `MvPolynomial.zmodZeroCount Q`: the arithmetic function `ρ_Q`, with `ρ_Q(0) = 0`.
-* `MvPolynomial.IsSingularMod Q p x`: every partial derivative of `Q` vanishes at the reduction of
-  `x` modulo `p`.
-* `MvPolynomial.singularZeroCount Q p k`: the number `ρsing_Q(p ^ k)` of singular zeros modulo
-  `p ^ k`.
-* `MvPolynomial.zeroLifts Q p k x`: the zeros modulo `p ^ (k + 1)` reducing to `x` modulo `p ^ k`.
-* `MvPolynomial.correctedZeroCount Q`: the multiplicative arithmetic function `ρ'_Q`.
+* {forward_lean}`MvPolynomial.zmodZeroCount Q`: the arithmetic function $`\rho_Q`, with
+  $`\rho_Q(0) = 0`.
+* {forward_lean}`MvPolynomial.IsSingularMod Q p x`: every partial derivative of $`Q` vanishes at the
+  reduction of $`x` modulo $`p`.
+* {forward_lean}`MvPolynomial.singularZeroCount Q p k`: the number $`\rho^{\mathrm{sing}}_Q(p^k)` of
+  singular zeros modulo $`p^k`.
+* {forward_lean}`MvPolynomial.zeroLifts Q p k x`: the zeros modulo $`p^{k + 1}` reducing to $`x`
+  modulo $`p^k`.
+* {forward_lean}`MvPolynomial.correctedZeroCount Q`: the multiplicative arithmetic function
+  $`\rho'_Q`.
 
 ## Main results
 
-* `MvPolynomial.isMultiplicative_zmodZeroCount`: `ρ_Q` is multiplicative.
-* `MvPolynomial.isMultiplicative_correctedZeroCount`: `ρ'_Q` is multiplicative, and
-  `MvPolynomial.correctedZeroCount_apply_prime_pow` evaluates it at a prime power.
-* `MvPolynomial.correctedZeroCount_le_zmodZeroCount`: `ρ'_Q(n) ≤ ρ_Q(n)`.
-* `MvPolynomial.mul_zmodZeroCount_le`: the Schwartz–Zippel bound `p ρ_Q(p) ≤ p ^ |σ| deg Q` when
-  `Q` is nonzero modulo `p`.
-* `MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`: a smooth zero modulo `p ^ k` has
-  `p ^ (|σ| - 1)` zero lifts modulo `p ^ (k + 1)`.
-* `MvPolynomial.natCard_zeroLifts_of_isSingularMod`: a singular zero with a zero lift has
-  `p ^ |σ|` of them.
-* `MvPolynomial.singularZeroCount_succ_eq`: the singular zeros modulo `p ^ (k + 1)` sorted by
-  their reductions modulo `p ^ k`.
-* `MvPolynomial.pow_card_mul_correctedZeroCount_add_singularZeroCount`: the singular correction
-  `p ^ |σ| ρ'_Q(p ^ k) + ρsing_Q(p ^ (k + 1)) = p ^ |σ| ρ_Q(p ^ k)`.
-* `MvPolynomial.ncard_zmod_pow_succ_points_le`: for `k ≥ 1`, the zeros modulo `p ^ (k + 1)` number
-  at most `p ^ |σ|` times the zeros of `Q` modulo `p ^ k` at which `∂ᵢQ` vanishes modulo `p` plus
-  `p ^ (|σ| - 1)` times the zeros modulo `p ^ k`.
-* `MvPolynomial.ncard_zmod_sq_points_le`: the case `k = 1`: the zeros modulo `p ^ 2` number at most
-  `p ^ |σ|` times the common zeros of `Q` and `∂ᵢQ` modulo `p` plus `p ^ (|σ| - 1)` times the zeros
-  modulo `p`.
+* {forward}`MvPolynomial.isMultiplicative_zmodZeroCount`: $`\rho_Q` is multiplicative.
+* {forward}`MvPolynomial.isMultiplicative_correctedZeroCount`: $`\rho'_Q` is multiplicative, and
+  {forward}`MvPolynomial.correctedZeroCount_apply_prime_pow` evaluates it at a prime power.
+* {forward}`MvPolynomial.correctedZeroCount_le_zmodZeroCount`: $`\rho'_Q(n) \le \rho_Q(n)`.
+* {forward}`MvPolynomial.mul_zmodZeroCount_le`: the Schwartz–Zippel bound
+  $`p \rho_Q(p) \le p^{|\sigma|} \deg Q` when $`Q` is nonzero modulo $`p`.
+* {forward}`MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`: a smooth zero modulo $`p^k` has
+  $`p^{|\sigma| - 1}` zero lifts modulo $`p^{k + 1}`.
+* {forward}`MvPolynomial.natCard_zeroLifts_of_isSingularMod`: a singular zero with a zero lift has
+  $`p^{|\sigma|}` of them.
+* {forward}`MvPolynomial.singularZeroCount_succ_eq`: the singular zeros modulo $`p^{k + 1}` sorted
+  by their reductions modulo $`p^k`.
+* {forward}`MvPolynomial.pow_card_mul_correctedZeroCount_add_singularZeroCount`: the singular
+  correction
+  $`p^{|\sigma|} \rho'_Q(p^k) + \rho^{\mathrm{sing}}_Q(p^{k+1}) = p^{|\sigma|} \rho_Q(p^k)`.
+* {forward}`MvPolynomial.ncard_zmod_pow_succ_points_le`: for $`k \ge 1`, the zeros modulo
+  $`p^{k + 1}` number at most $`p^{|\sigma|}` times the zeros of $`Q` modulo $`p^k` at which
+  $`\partial_i Q` vanishes modulo $`p` plus $`p^{|\sigma| - 1}` times the zeros modulo $`p^k`.
+* {forward}`MvPolynomial.ncard_zmod_sq_points_le`: the case $`k = 1`: the zeros modulo $`p^2` number
+  at most $`p^{|\sigma|}` times the common zeros of $`Q` and $`\partial_i Q` modulo $`p` plus
+  $`p^{|\sigma| - 1}` times the zeros modulo $`p`.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019), Definition 9.1 and
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019), Definition 9.1 and
   Lemma 9.3.
 -/
 
@@ -93,41 +102,42 @@ namespace MvPolynomial
 
 variable {σ : Type*} (Q : MvPolynomial σ ℤ)
 
-/-- The number `ρ_Q(n)` of zeros of the integer polynomial `Q` in `(ℤ / n ℤ)^σ`, as an arithmetic
-function: its value at `0` is `0`. -/
+/-- The number $`\rho_Q(n)` of zeros of the integer polynomial {lean}`Q` in
+$`(\mathbb{Z} / n \mathbb{Z})^{\sigma}`, as an arithmetic function: its value at $`0` is $`0`. -/
 noncomputable def zmodZeroCount : ArithmeticFunction ℕ where
   toFun n := if n = 0 then 0 else Nat.card {x : σ → ZMod n // aeval x Q = 0}
   map_zero' := by simp
 
-/-- A point `x` modulo `n` is *singular modulo `p`* for `Q` if every partial derivative of `Q`
-vanishes at the reduction of `x` modulo `p`. For a zero of `Q` modulo a power of `p` this is the
-failure of smoothness. -/
+/-- A point {lean}`x` modulo {lean}`n` is _singular modulo {lean}`p`_ for {lean}`Q` if every partial
+derivative of {lean}`Q` vanishes at the reduction of {lean}`x` modulo {lean}`p`. For a zero of
+{lean}`Q` modulo a power of {lean}`p` this is the failure of smoothness. -/
 def IsSingularMod (p : ℕ) {n : ℕ} (x : σ → ZMod n) : Prop :=
   ∀ i, aeval (fun j ↦ ((x j).cast : ZMod p)) (pderiv i Q) = 0
 
-/-- Singularity modulo `p` means that every partial derivative vanishes modulo `p`. -/
+/-- Singularity modulo {lean}`p` means that every partial derivative vanishes modulo {lean}`p`. -/
 theorem isSingularMod_iff {p n : ℕ} {x : σ → ZMod n} :
     Q.IsSingularMod p x ↔
       ∀ i, aeval (fun j ↦ ((x j).cast : ZMod p)) (pderiv i Q) = 0 :=
   Iff.rfl
 
-/-- The number `ρsing_Q(p ^ k)` of zeros of `Q` modulo `p ^ k` that are singular modulo `p`. -/
+/-- The number $`\rho^{\mathrm{sing}}_Q(p^k)` of zeros of {lean}`Q` modulo $`p^k` that are singular
+modulo {lean}`p`. -/
 noncomputable def singularZeroCount (p k : ℕ) : ℕ :=
   Nat.card {x : σ → ZMod (p ^ k) // aeval x Q = 0 ∧ Q.IsSingularMod p x}
 
-/-- The singular zero count is the cardinality of the singular zeros modulo `p ^ k`. -/
+/-- The singular zero count is the cardinality of the singular zeros modulo $`p^k`. -/
 theorem singularZeroCount_eq (p k : ℕ) :
     Q.singularZeroCount p k =
       Nat.card {x : σ → ZMod (p ^ k) // aeval x Q = 0 ∧ Q.IsSingularMod p x} :=
   (rfl)
 
-/-- The zeros of `Q` modulo `p ^ (k + 1)` that reduce to `x` modulo `p ^ k`. -/
+/-- The zeros of {lean}`Q` modulo $`p^{k + 1}` that reduce to {lean}`x` modulo $`p^k`. -/
 def zeroLifts (p k : ℕ) (x : σ → ZMod (p ^ k)) : Set (σ → ZMod (p ^ (k + 1))) :=
   {y | ZMod.castHom (Dvd.intro_left p (pow_succ' p k).symm) (ZMod (p ^ k)) ∘ y = x ∧ aeval y Q = 0}
 
-/-- The corrected local density `ρ'_Q`: at a prime power `p ^ k` with `k ≥ 1` it counts the zeros
-of `Q` modulo `p ^ k` that are smooth, or have no zero of `Q` modulo `p ^ (k + 1)` above them; it
-is extended multiplicatively over the factorization, with `ρ'_Q(0) = 0`. -/
+/-- The corrected local density $`\rho'_Q`: at a prime power $`p^k` with $`k \ge 1` it counts the
+zeros of {lean}`Q` modulo $`p^k` that are smooth, or have no zero of {lean}`Q` modulo $`p^{k + 1}`
+above them; it is extended multiplicatively over the factorization, with $`\rho'_Q(0) = 0`. -/
 noncomputable def correctedZeroCount : ArithmeticFunction ℕ where
   toFun n := if n = 0 then 0 else n.factorization.prod fun p k ↦
     Nat.card {x : σ → ZMod (p ^ k) //
@@ -147,21 +157,22 @@ theorem aeval_eq_zero_of_mem_zeroLifts {p k : ℕ} {x : σ → ZMod (p ^ k)}
   obtain ⟨rfl, hy⟩ := hy
   rw [← comp_aeval_apply_int, hy, map_zero]
 
-/-- For `n ≠ 0`, `ρ_Q(n)` is the number of zeros of `Q` in `(ℤ / n ℤ)^σ`. -/
+/-- For $`n \ne 0`, $`\rho_Q(n)` is the number of zeros of {lean}`Q` in
+$`(\mathbb{Z} / n \mathbb{Z})^{\sigma}`. -/
 theorem zmodZeroCount_apply {n : ℕ} (hn : n ≠ 0) :
     Q.zmodZeroCount n = Nat.card {x : σ → ZMod n // aeval x Q = 0} :=
   ite_eq_right hn
 
-/-- For `n ≠ 0`, `ρ'_Q(n)` is the product of the corrected counts at the prime powers dividing `n`
-exactly. -/
+/-- For $`n \ne 0`, $`\rho'_Q(n)` is the product of the corrected counts at the prime powers
+dividing {lean}`n` exactly. -/
 theorem correctedZeroCount_apply {n : ℕ} (hn : n ≠ 0) :
     Q.correctedZeroCount n = n.factorization.prod fun p k ↦
       Nat.card {x : σ → ZMod (p ^ k) //
         aeval x Q = 0 ∧ (¬Q.IsSingularMod p x ∨ Q.zeroLifts p k x = ∅)} :=
   ite_eq_right hn
 
-/-- **The corrected density at a prime power** counts the zeros modulo `p ^ k` that are smooth or
-have no zero lift modulo `p ^ (k + 1)`. -/
+/-- *The corrected density at a prime power* counts the zeros modulo $`p^k` that are smooth or
+have no zero lift modulo $`p^{k + 1}`. -/
 theorem correctedZeroCount_apply_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
     Q.correctedZeroCount (p ^ k) = Nat.card {x : σ → ZMod (p ^ k) //
       aeval x Q = 0 ∧ (¬Q.IsSingularMod p x ∨ Q.zeroLifts p k x = ∅)} := by
@@ -169,25 +180,26 @@ theorem correctedZeroCount_apply_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k �
     Finsupp.prod, Finsupp.support_single p hk, Finset.prod_singleton,
     Finsupp.single_eq_same]
 
-/-- `ρ'_Q(1) = 1`: the corrected count is an empty product at `1`. -/
+/-- $`\rho'_Q(1) = 1`: the corrected count is an empty product at $`1`. -/
 @[simp]
 theorem correctedZeroCount_one : Q.correctedZeroCount 1 = 1 := by
   rw [correctedZeroCount_apply Q one_ne_zero, Nat.factorization_one, Finsupp.prod_zero_index]
 
-/-- `ρ'_Q` is multiplicative, being defined from its prime-power values. -/
+/-- $`\rho'_Q` is multiplicative, being defined from its prime-power values. -/
 theorem isMultiplicative_correctedZeroCount : Q.correctedZeroCount.IsMultiplicative :=
   ArithmeticFunction.IsMultiplicative.of_factorization_prod _ fun _ hn ↦
     correctedZeroCount_apply Q hn
 
-/-- `ρ_Q(1) = 1`: there is a single point modulo `1`, and it is a zero. -/
+/-- $`\rho_Q(1) = 1`: there is a single point modulo $`1`, and it is a zero. -/
 @[simp]
 theorem zmodZeroCount_one : Q.zmodZeroCount 1 = 1 := by
   rw [zmodZeroCount_apply Q one_ne_zero, Nat.card_eq_one_iff_unique]
   exact ⟨⟨fun a b ↦ Subtype.ext (Subsingleton.elim _ _)⟩,
     ⟨⟨fun _ ↦ 0, Subsingleton.elim _ _⟩⟩⟩
 
-/-- **The Chinese remainder theorem for zeros.** For coprime `m` and `n`, the zeros of `Q` modulo
-`m * n` correspond to the pairs of zeros modulo `m` and modulo `n`. -/
+/-- *The Chinese remainder theorem for zeros.* For coprime {lean}`m` and {lean}`n`, the zeros of
+{lean}`Q` modulo $`m \cdot n` correspond to the pairs of zeros modulo {lean}`m` and modulo
+{lean}`n`. -/
 theorem zmodZeroCount_mul_of_coprime {m n : ℕ} (hmn : m.Coprime n) (hm : m ≠ 0) (hn : n ≠ 0) :
     Q.zmodZeroCount (m * n) = Q.zmodZeroCount m * Q.zmodZeroCount n := by
   let e := ZMod.chineseRemainder hmn
@@ -206,12 +218,13 @@ theorem zmodZeroCount_mul_of_coprime {m n : ℕ} (hmn : m.Coprime n) (hm : m ≠
   rw [zmodZeroCount_apply Q (mul_ne_zero hm hn), zmodZeroCount_apply Q hm,
     zmodZeroCount_apply Q hn, Nat.card_congr E, Nat.card_prod]
 
-/-- **`ρ_Q` is multiplicative**, by the Chinese remainder theorem. -/
+/-- *$`\rho_Q` is multiplicative*, by the Chinese remainder theorem. -/
 theorem isMultiplicative_zmodZeroCount : Q.zmodZeroCount.IsMultiplicative :=
   ArithmeticFunction.IsMultiplicative.iff_ne_zero.mpr
     ⟨Q.zmodZeroCount_one, fun hm hn hmn ↦ Q.zmodZeroCount_mul_of_coprime hmn hm hn⟩
 
-/-- **The corrected density is at most the density**: `ρ'_Q(n) ≤ ρ_Q(n)` for every `n`. -/
+/-- *The corrected density is at most the density*: $`\rho'_Q(n) \le \rho_Q(n)` for every {lean}`n`.
+-/
 theorem correctedZeroCount_le_zmodZeroCount [Finite σ] (n : ℕ) :
     Q.correctedZeroCount n ≤ Q.zmodZeroCount n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -227,9 +240,10 @@ theorem correctedZeroCount_le_zmodZeroCount [Finite σ] (n : ℕ) :
   exact Nat.card_le_card_of_injective (fun x ↦ ⟨x.val, x.property.1⟩) fun x y h ↦
     Subtype.ext (by simpa using h)
 
-/-- **The Schwartz–Zippel bound for `ρ_Q(p)`.** If the reduction of `Q` modulo the prime `p` is
-nonzero, then `p ρ_Q(p) ≤ p ^ |σ| deg Q`: `Q` vanishes on at most a proportion `deg Q / p` of the
-points of `𝔽_p^σ`. For a binary polynomial this is `ρ_Q(p) ≤ p deg Q`. -/
+/-- *The Schwartz–Zippel bound for $`\rho_Q(p)`.* If the reduction of {lean}`Q` modulo the prime
+{lean}`p` is nonzero, then $`p \rho_Q(p) \le p^{|\sigma|} \deg Q`: {lean}`Q` vanishes on at most a
+proportion $`\deg Q / p` of the points of $`\mathbb{F}_p^{\sigma}`. For a binary polynomial this is
+$`\rho_Q(p) \le p \deg Q`. -/
 theorem mul_zmodZeroCount_le [Fintype σ] {p : ℕ} [Fact p.Prime]
     (hQ : Q.map (Int.castRingHom (ZMod p)) ≠ 0) :
     p * Q.zmodZeroCount p ≤ p ^ Fintype.card σ * Q.totalDegree := by
@@ -265,11 +279,12 @@ section Lifts
 
 variable {p k : ℕ}
 
-/-- The reduction `ℤ / p^(k+1) → ℤ / p^k`. -/
+/-- The reduction $`\mathbb{Z} / p^{k+1} \to \mathbb{Z} / p^k`. -/
 private abbrev reduceHom (p k : ℕ) : ZMod (p ^ (k + 1)) →+* ZMod (p ^ k) :=
   ZMod.castHom (Dvd.intro_left p (pow_succ' p k).symm) (ZMod (p ^ k))
 
-/-- The kernel of the coordinatewise reduction `(ℤ / p^(k+1))^σ → (ℤ / p^k)^σ`. -/
+/-- The kernel of the coordinatewise reduction
+$`(\mathbb{Z} / p^{k+1})^{\sigma} \to (\mathbb{Z} / p^k)^{\sigma}`. -/
 private def reduceKer (σ : Type*) (p k : ℕ) : AddSubgroup (σ → ZMod (p ^ (k + 1))) :=
   ((reduceHom p k).toAddMonoidHom.compLeft σ).ker
 
@@ -283,7 +298,8 @@ private theorem natCard_reduceKer [Fintype σ] [Fact p.Prime] :
   ZMod.natCard_ker_compLeft_castHom (p ^ k) (pow_succ' p k).symm σ
     (pow_ne_zero k (Fact.out : p.Prime).ne_zero)
 
-/-- The linear form `v ↦ ∑ⱼ ∂ⱼQ(y) vⱼ` given by the gradient of `Q` at `y`. -/
+/-- The linear form $`v \mapsto \sum_j \partial_j Q(y) v_j` given by the gradient of {lean}`Q` at
+{lean}`y`. -/
 private noncomputable def gradientPairing [Fintype σ] {n : ℕ} (y : σ → ZMod n) :
     (σ → ZMod n) →+ ZMod n :=
   AddMonoidHom.mk' (fun v ↦ ∑ j, aeval y (pderiv j Q) * v j) fun v w ↦ by
@@ -293,9 +309,9 @@ private theorem gradientPairing_apply [Fintype σ] {n : ℕ} (y v : σ → ZMod 
     Q.gradientPairing y v = ∑ j, aeval y (pderiv j Q) * v j :=
   rfl
 
-/-- **Taylor's formula at the last digit.** Along the kernel of the reduction modulo `p ^ k`, with
-`k ≥ 1`, the value of `Q` changes by the gradient pairing exactly, since that kernel squares to
-zero. -/
+/-- *Taylor's formula at the last digit.* Along the kernel of the reduction modulo $`p^k`, with
+$`k \ge 1`, the value of {lean}`Q` changes by the gradient pairing exactly, since that kernel
+squares to zero. -/
 private theorem aeval_add_of_mem_reduceKer [Fintype σ] (hk : k ≠ 0) (y : σ → ZMod (p ^ (k + 1)))
     {v : σ → ZMod (p ^ (k + 1))} (hv : v ∈ reduceKer σ p k) :
     aeval (y + v) Q = aeval y Q + Q.gradientPairing y v := by
@@ -313,7 +329,7 @@ private theorem aeval_add_of_mem_reduceKer [Fintype σ] (hk : k ≠ 0) (y : σ �
   rw [sub_sub, sub_eq_zero] at h
   rw [gradientPairing_apply, h]
 
-/-- Singularity modulo `p` only depends on the reduction modulo `p ^ k`, for `k ≥ 1`. -/
+/-- Singularity modulo {lean}`p` only depends on the reduction modulo $`p^k`, for $`k \ge 1`. -/
 theorem isSingularMod_castHom_comp_iff (hk : k ≠ 0) (y : σ → ZMod (p ^ (k + 1))) :
     Q.IsSingularMod p (ZMod.castHom (Dvd.intro_left p (pow_succ' p k).symm) (ZMod (p ^ k)) ∘ y) ↔
       Q.IsSingularMod p y := by
@@ -323,14 +339,14 @@ theorem isSingularMod_castHom_comp_iff (hk : k ≠ 0) (y : σ → ZMod (p ^ (k +
     simpa only [RingHom.comp_apply, ZMod.castHom_apply] using this
   simp only [isSingularMod_iff, Function.comp_apply, hc]
 
-/-- Singularity modulo `p` of a point modulo a multiple `n` of `p`, read off the reductions modulo
-`p` of the partial derivatives at that point. -/
+/-- Singularity modulo {lean}`p` of a point modulo a multiple {lean}`n` of {lean}`p`, read off the
+reductions modulo {lean}`p` of the partial derivatives at that point. -/
 theorem isSingularMod_iff_castHom {n : ℕ} (h : p ∣ n) (y : σ → ZMod n) :
     Q.IsSingularMod p y ↔ ∀ j, ZMod.castHom h (ZMod p) (aeval y (pderiv j Q)) = 0 := by
   simp only [isSingularMod_iff, comp_aeval_apply_int, Function.comp_def, ZMod.castHom_apply]
 
-/-- The zero lifts of `x` above a lift `y₀` correspond to the kernel vectors `v` at which the
-gradient pairing at `y₀` takes the value `-Q(y₀)`. -/
+/-- The zero lifts of $`x` above a lift {lean}`y₀` correspond to the kernel vectors $`v` at which
+the gradient pairing at {lean}`y₀` takes the value $`-Q(y_0)`. -/
 private theorem natCard_zeroLifts_eq [Fintype σ] (hk : k ≠ 0) (y₀ : σ → ZMod (p ^ (k + 1))) :
     Nat.card (Q.zeroLifts p k (reduceHom p k ∘ y₀)) =
       Nat.card {v : reduceKer σ p k //
@@ -353,8 +369,9 @@ private theorem natCard_zeroLifts_eq [Fintype σ] (hk : k ≠ 0) (y₀ : σ → 
     simp only [AddMonoidHom.coe_comp, AddSubgroup.coe_subtype, Function.comp_apply] at hv
     rw [Q.aeval_add_of_mem_reduceKer hk y₀ v.val.property, hv, add_neg_cancel]
 
-/-- If some partial derivative of `Q` is a unit at `y`, the gradient pairing at `y` maps the kernel
-of the reduction modulo `p ^ k` onto the residues that vanish modulo `p ^ k`. -/
+/-- If some partial derivative of {lean}`Q` is a unit at {lean}`y`, the gradient pairing at
+{lean}`y` maps the kernel of the reduction modulo $`p^k` onto the residues that vanish modulo
+$`p^k`. -/
 private theorem mem_range_gradientPairing_iff [Fintype σ] {y : σ → ZMod (p ^ (k + 1))} {j : σ}
     (hj : IsUnit (aeval y (pderiv j Q))) (w : ZMod (p ^ (k + 1))) :
     w ∈ ((Q.gradientPairing y).comp (reduceKer σ p k).subtype).range ↔
@@ -376,9 +393,9 @@ private theorem mem_range_gradientPairing_iff [Fintype σ] {y : σ → ZMod (p ^
       rw [Finset.sum_eq_single j (fun i _ hij ↦ by rw [Pi.single_eq_of_ne hij, mul_zero])
         (by simp), Pi.single_eq_same, ← mul_assoc, IsUnit.mul_val_inv, one_mul]
 
-/-- **A smooth zero has `p ^ (|σ| - 1)` zero lifts.** If `x` is a zero of `Q` modulo `p ^ k`,
-`k ≥ 1`, at which some partial derivative of `Q` is nonzero modulo `p`, then exactly
-`p ^ (|σ| - 1)` zeros of `Q` modulo `p ^ (k + 1)` reduce to `x`. -/
+/-- *A smooth zero has $`p^{|\sigma| - 1}` zero lifts.* If {lean}`x` is a zero of {lean}`Q` modulo
+$`p^k`, $`k \ge 1`, at which some partial derivative of {lean}`Q` is nonzero modulo {lean}`p`, then
+exactly $`p^{|\sigma| - 1}` zeros of {lean}`Q` modulo $`p^{k + 1}` reduce to {lean}`x`. -/
 theorem natCard_zeroLifts_of_not_isSingularMod [Fintype σ] [Fact p.Prime] (hk : k ≠ 0)
     {x : σ → ZMod (p ^ k)} (hx : aeval x Q = 0) (hsing : ¬Q.IsSingularMod p x) :
     Nat.card (Q.zeroLifts p k x) = p ^ (Fintype.card σ - 1) := by
@@ -414,9 +431,10 @@ theorem natCard_zeroLifts_of_not_isSingularMod [Fintype σ] [Fact p.Prime] (hk :
     pow_succ p (Fintype.card σ - 1)] at hlag
   exact Nat.eq_of_mul_eq_mul_right hp.pos hlag
 
-/-- **A singular zero with a zero lift has `p ^ |σ|` of them.** If `x` is a point modulo `p ^ k`,
-`k ≥ 1`, at which every partial derivative of `Q` vanishes modulo `p`, then either no zero of `Q`
-modulo `p ^ (k + 1)` reduces to `x`, or every one of the `p ^ |σ|` lifts of `x` is a zero. -/
+/-- *A singular zero with a zero lift has $`p^{|\sigma|}` of them.* If {lean}`x` is a point modulo
+$`p^k`, $`k \ge 1`, at which every partial derivative of {lean}`Q` vanishes modulo {lean}`p`, then
+either no zero of {lean}`Q` modulo $`p^{k + 1}` reduces to {lean}`x`, or every one of the
+$`p^{|\sigma|}` lifts of {lean}`x` is a zero. -/
 theorem natCard_zeroLifts_of_isSingularMod [Fintype σ] [Fact p.Prime] (hk : k ≠ 0)
     {x : σ → ZMod (p ^ k)} (hsing : Q.IsSingularMod p x) (hlift : (Q.zeroLifts p k x).Nonempty) :
     Nat.card (Q.zeroLifts p k x) = p ^ Fintype.card σ := by
@@ -437,8 +455,10 @@ theorem natCard_zeroLifts_of_isSingularMod [Fintype σ] [Fact p.Prime] (hk : k �
     rw [hc, mul_right_comm, hv, zero_mul]
   exact Nat.card_congr (Equiv.subtypeUnivEquiv hzero)
 
-/-- **The singular zeros sorted by their reductions.** For `k ≥ 1`, the singular zeros of `Q` modulo
-`p ^ (k + 1)` are the `p ^ |σ|` zero lifts of each singular point modulo `p ^ k` that has one. -/
+/-- *The singular zeros sorted by their reductions.* For $`k \ge 1`, the singular zeros of {lean}`Q`
+modulo $`p^{k + 1}` are the $`p^{|\sigma|}` zero lifts of each singular point modulo $`p^k` that has
+one.
+-/
 theorem singularZeroCount_succ_eq [Fintype σ] [Fact p.Prime] (hk : k ≠ 0) :
     Q.singularZeroCount p (k + 1) = p ^ Fintype.card σ *
       Nat.card {x : σ → ZMod (p ^ k) // Q.IsSingularMod p x ∧ (Q.zeroLifts p k x).Nonempty} := by
@@ -468,10 +488,10 @@ theorem singularZeroCount_succ_eq [Fintype σ] [Fact p.Prime] (hk : k ≠ 0) :
     subst hyx
     exact ⟨(Q.isSingularMod_castHom_comp_iff hk y).mpr hy.2, y, rfl, hy.1⟩
 
-/-- **The singular correction.** For a prime `p` and `k ≥ 1`,
-`p ^ |σ| ρ'_Q(p ^ k) + ρsing_Q(p ^ (k + 1)) = p ^ |σ| ρ_Q(p ^ k)`: the singular zeros modulo
-`p ^ (k + 1)` are the `p ^ |σ|` zero lifts of each singular zero modulo `p ^ k` that has one, and
-these are exactly the zeros that `ρ'_Q(p ^ k)` discards. -/
+/-- *The singular correction.* For a prime {lean}`p` and $`k \ge 1`,
+$`p^{|\sigma|} \rho'_Q(p^k) + \rho^{\mathrm{sing}}_Q(p^{k+1}) = p^{|\sigma|} \rho_Q(p^k)`: the
+singular zeros modulo $`p^{k + 1}` are the $`p^{|\sigma|}` zero lifts of each singular zero modulo
+$`p^k` that has one, and these are exactly the zeros that $`\rho'_Q(p^k)` discards. -/
 theorem pow_card_mul_correctedZeroCount_add_singularZeroCount [Fintype σ] [Fact p.Prime]
     (hk : k ≠ 0) :
     p ^ Fintype.card σ * Q.correctedZeroCount (p ^ k) + Q.singularZeroCount p (k + 1) =
@@ -493,13 +513,14 @@ theorem pow_card_mul_correctedZeroCount_add_singularZeroCount [Fintype σ] [Fact
     not_or, not_not]
   exact ⟨fun h ↦ ⟨Q.aeval_eq_zero_of_mem_zeroLifts h.2.some_mem, h⟩, fun h ↦ h.2⟩
 
-/-- **Zeros modulo `p ^ (k + 1)` from zeros modulo `p ^ k`.** For every prime `p`, every `k ≥ 1` and
-every variable `i`, the zeros of `Q` modulo `p ^ (k + 1)` number at most `p ^ |σ|` times the zeros
-of `Q` modulo `p ^ k` at which `∂ᵢQ` vanishes modulo `p`, plus `p ^ (|σ| - 1)` times the zeros of
-`Q` modulo `p ^ k`: sorted by their reductions modulo `p ^ k`, they are the zero lifts of the zeros
-modulo `p ^ k`, of which a smooth zero has `p ^ (|σ| - 1)`
-(`MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`) and a singular zero, at which `∂ᵢQ` vanishes
-modulo `p`, at most `p ^ |σ|` (`MvPolynomial.natCard_zeroLifts_of_isSingularMod`). -/
+/-- *Zeros modulo $`p^{k + 1}` from zeros modulo $`p^k`.* For every prime {lean}`p`, every
+$`k \ge 1` and every variable {lean}`i`, the zeros of {lean}`Q` modulo $`p^{k + 1}` number at most
+$`p^{|\sigma|}` times the zeros of {lean}`Q` modulo $`p^k` at which $`\partial_i Q` vanishes modulo
+{lean}`p`, plus $`p^{|\sigma| - 1}` times the zeros of {lean}`Q` modulo $`p^k`: sorted by their
+reductions modulo $`p^k`, they are the zero lifts of the zeros modulo $`p^k`, of which a smooth zero
+has $`p^{|\sigma| - 1}` ({name}`MvPolynomial.natCard_zeroLifts_of_not_isSingularMod`) and a singular
+zero, at which $`\partial_i Q` vanishes modulo {lean}`p`, at most $`p^{|\sigma|}`
+({name}`MvPolynomial.natCard_zeroLifts_of_isSingularMod`). -/
 theorem ncard_zmod_pow_succ_points_le [Finite σ] [Fact p.Prime] (hk : k ≠ 0) (i : σ) :
     {y : σ → ZMod (p ^ (k + 1)) | aeval y Q = 0}.ncard ≤
       {x : σ → ZMod (p ^ k) | aeval x Q = 0 ∧
@@ -539,10 +560,11 @@ theorem ncard_zmod_pow_succ_points_le [Finite σ] [Fact p.Prime] (hk : k ≠ 0) 
     _ = S.ncard * p ^ Nat.card σ + Z.ncard * p ^ (Nat.card σ - 1) := by
         simp [Finset.sum_add_distrib, Finset.sum_ite, Set.ncard_eq_toFinset_card']
 
-/-- **Zeros modulo `p ^ 2` from zeros modulo `p`.** For every prime `p` and every variable `i`, the
-zeros of `Q` modulo `p ^ 2` number at most `p ^ |σ|` times the common zeros of `Q` and `∂ᵢQ`
-modulo `p`, plus `p ^ (|σ| - 1)` times the zeros of `Q` modulo `p`. This is
-`MvPolynomial.ncard_zmod_pow_succ_points_le` for `k = 1`, with the counts over `ZMod p`. -/
+/-- *Zeros modulo $`p^2` from zeros modulo {lean}`p`.* For every prime {lean}`p` and every variable
+{lean}`i`, the zeros of {lean}`Q` modulo $`p^2` number at most $`p^{|\sigma|}` times the common
+zeros of {lean}`Q` and $`\partial_i Q` modulo {lean}`p`, plus $`p^{|\sigma| - 1}` times the zeros of
+{lean}`Q` modulo {lean}`p`. This is {name}`MvPolynomial.ncard_zmod_pow_succ_points_le` for $`k = 1`,
+with the counts over {lean}`ZMod p`. -/
 theorem ncard_zmod_sq_points_le [Finite σ] [Fact p.Prime] (i : σ) :
     {v : σ → ZMod (p ^ 2) | aeval v Q = 0}.ncard ≤
       {a : σ → ZMod p | aeval a Q = 0 ∧ aeval a (pderiv i Q) = 0}.ncard * p ^ Nat.card σ +

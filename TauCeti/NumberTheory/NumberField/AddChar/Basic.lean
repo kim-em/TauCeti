@@ -12,31 +12,35 @@ public import Mathlib.NumberTheory.NumberField.Basic
 
 import Mathlib.NumberTheory.NumberField.Norm
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace characters on residue rings of number fields
 
-Let `I` be a nonzero ideal of `𝓞 K`. The phase `exp (2πi Tr(xy))`, for `x ∈ 𝓞 K`
-and `y ∈ K`, depends only on `x mod I` precisely when `y` belongs to the trace dual
-`I⁻¹ 𝔡⁻¹`. This file constructs that additive character as `Ideal.traceAddChar`,
-using Mathlib's `Real.fourierChar` and `FractionalIdeal.dual`. The construction also
-works for the zero ideal, whose trace dual in Mathlib is zero. The underlying trace character
-`TauCeti.numberFieldTraceChar K` of `K` is trivial on `𝓞 K`, whose traces are integers
-(`TauCeti.numberFieldTraceChar_algebraMap`).
+Let $`I` be a nonzero ideal of $`\mathcal{O} K`. The phase $`\exp(2\pi i \operatorname{Tr}(xy))`,
+for $`x \in \mathcal{O} K` and $`y \in K`, depends only on $`x \bmod I` precisely when $`y` belongs
+to the trace dual $`I^{-1} \mathfrak{d}^{-1}`. This file constructs that additive character as
+{forward}`Ideal.traceAddChar`, using Mathlib's {name}`Real.fourierChar` and
+{name}`FractionalIdeal.dual`. The construction also works for the zero ideal, whose trace dual in
+Mathlib is zero. The underlying trace character {forward_lean}`TauCeti.numberFieldTraceChar K` of
+$`K` is trivial on $`\mathcal{O} K`, whose traces are integers
+({forward}`TauCeti.numberFieldTraceChar_algebraMap`).
 
-The evaluation lemma `Ideal.traceAddChar_mk` permits any representative of a residue
-class. The character is trivial exactly when its parameter lies in the inverse different,
-and two parameters give the same character exactly when their difference lies there
-(`Ideal.traceAddChar_eq_iff`). Thus no choices of representatives enter the Gauss-sum phase,
-including at `I = ⊤`, where the residue ring has one element.
+The evaluation lemma {forward}`Ideal.traceAddChar_mk` permits any representative of a residue class.
+The character is trivial exactly when its parameter lies in the inverse different, and two
+parameters give the same character exactly when their difference lies there
+({forward}`Ideal.traceAddChar_eq_iff`). Thus no choices of representatives enter the Gauss-sum
+phase, including at $`I = \top`, where the residue ring has one element.
 
-The trace character of `y` is primitive exactly when `z y ∈ 𝔡⁻¹` forces `z ∈ I`
-(`Ideal.isPrimitive_traceAddChar_iff`), in particular when the integral ideal `y I 𝔡` is prime
-to `I` (`Ideal.isPrimitive_traceAddChar`).
+The trace character of $`y` is primitive exactly when $`z y \in \mathfrak{d}^{-1}` forces $`z \in I`
+({forward}`Ideal.isPrimitive_traceAddChar_iff`), in particular when the integral ideal
+$`y I \mathfrak{d}` is prime to $`I` ({forward}`Ideal.isPrimitive_traceAddChar`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6, (6.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6, (6.3).
 -/
 
 public section
@@ -51,7 +55,7 @@ namespace TauCeti
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The standard trace character of a number field, with the positive Fourier sign:
-`x ↦ exp (2πi Tr_{K/ℚ}(x))`. -/
+$`x \mapsto \exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}}(x))`. -/
 def numberFieldTraceChar : AddChar K Circle :=
   Real.fourierChar.compAddMonoidHom
     ((Rat.castHom ℝ).toAddMonoidHom.comp (Algebra.trace ℚ K).toAddMonoidHom)
@@ -85,8 +89,8 @@ namespace FractionalIdeal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A parameter lies in the trace dual of a nonzero fractional ideal `J` exactly when
-its trace phase takes the value one on every element of `J`. -/
+/-- A parameter lies in the trace dual of a nonzero fractional ideal {lean}`J` exactly when
+its trace phase takes the value one on every element of {lean}`J`. -/
 theorem mem_dual_iff_forall_numberFieldTraceChar_eq_one
     (J : FractionalIdeal (𝓞 K)⁰ K) (hJ : J ≠ 0) (y : K) :
     y ∈ dual ℤ ℚ J ↔ ∀ a ∈ J, numberFieldTraceChar K (y * a) = 1 := by
@@ -100,9 +104,9 @@ namespace Ideal
 variable {K : Type*} [Field K] [NumberField K]
 variable (I : Ideal (𝓞 K))
 
-/-- A parameter lies in the trace dual of a nonzero ideal `I` exactly when its trace phase
-is one on every algebraic integer in `I`. The trace dual is `I⁻¹ 𝔡⁻¹` by
-`FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`. -/
+/-- A parameter lies in the trace dual of a nonzero ideal {lean}`I` exactly when its trace phase
+is one on every algebraic integer in {lean}`I`. The trace dual is $`I^{-1} \mathfrak{d}^{-1}` by
+{name}`FractionalIdeal.dual_eq_mul_inv` and {name}`coeIdeal_differentIdeal`. -/
 theorem mem_dual_iff_forall_numberFieldTraceChar_eq_one (hI : I ≠ ⊥) (y : K) :
     y ∈ FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) ↔
       ∀ a ∈ I, numberFieldTraceChar K (y * algebraMap (𝓞 K) K a) = 1 := by
@@ -115,9 +119,10 @@ theorem mem_dual_iff_forall_numberFieldTraceChar_eq_one (hI : I ≠ ⊥) (y : K)
     obtain ⟨b, hb, rfl⟩ := (FractionalIdeal.mem_coeIdeal _).mp ha
     exact hy b hb
 
-/-- The additive character of `𝓞 K / I` given by `x ↦ exp (2πi Tr(xy))`.
-The parameter `y` belongs to the trace dual of `I`, which is `I⁻¹ 𝔡⁻¹` when `I ≠ ⊥`.
-This ensures the phase is independent of the representative of `x`. -/
+/-- The additive character of $`\mathcal{O} K / I` given by
+$`x \mapsto \exp(2\pi i \operatorname{Tr}(xy))`. The parameter {lean}`y` belongs to the trace dual
+of {lean}`I`, which is $`I^{-1} \mathfrak{d}^{-1}` when $`I \ne \bot`. This ensures the phase is
+independent of the representative of $`x`. -/
 def traceAddChar
     (y : (FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) : Submodule (𝓞 K) K)) :
     AddChar (𝓞 K ⧸ I) ℂ :=
@@ -224,8 +229,10 @@ theorem traceAddChar_smul
 
 /-! ### Primitivity of the trace character -/
 
-/-- **Primitivity of the trace character.** The trace character of `y` is primitive exactly when
-every `z ∈ 𝓞 K` with `z y` in the inverse different `𝔡⁻¹ = (𝓞 K)^∨` lies in `I`. -/
+/-- *Primitivity of the trace character.* The trace character of {lean}`y` is primitive exactly when
+every $`z \in \mathcal{O} K` with $`z y` in the inverse different
+$`\mathfrak{d}^{-1} = (\mathcal{O} K)^\vee` lies in {lean}`I`.
+-/
 theorem isPrimitive_traceAddChar_iff
     (y : (FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) : Submodule (𝓞 K) K)) :
     (I.traceAddChar y).IsPrimitive ↔
@@ -243,9 +250,10 @@ theorem isPrimitive_traceAddChar_iff
     exact fun hz ↦ hx (Ideal.Quotient.eq_zero_iff_mem.mpr (h z hz))
 
 variable {I} in
-/-- **The trace character is primitive when `y I 𝔡` is prime to `I`**, `𝔡` the different of `K`:
-if the integral ideal `y I 𝔡` and `I` generate the unit ideal, the trace character of `y` is a
-primitive additive character of `𝓞 K ⧸ I`. -/
+/-- *The trace character is primitive when $`y I \mathfrak{d}` is prime to {lean}`I`*,
+$`\mathfrak{d}` the different of {lean}`K`: if the integral ideal $`y I \mathfrak{d}` and {lean}`I`
+generate the unit ideal, the trace character of {lean}`y` is a primitive additive character of
+{lean}`𝓞 K ⧸ I`. -/
 theorem isPrimitive_traceAddChar
     {y : (FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) : Submodule (𝓞 K) K)}
     (hy : FractionalIdeal.spanSingleton (𝓞 K)⁰ (y : K) * I *

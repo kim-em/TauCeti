@@ -9,45 +9,50 @@ public import TauCeti.NumberTheory.NahmSeries.AnalyticSum.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Analysis.SpecialFunctions.QPochhammer.Bounds
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue majorant of a Nahm sum
 
-Let `D = (A, B, C)` be a real analytic Nahm datum with quadratic exponent `Q`, let `m` be a natural
-number and let `t > 0`. The *residue majorant* of `D` is the positive series
+Let $`D = (A, B, C)` be a real analytic Nahm datum with quadratic exponent $`Q`, let $`m` be a
+natural number and let $`t > 0`. The _residue majorant_ of $`D` is the positive series
 
-`M_{A,B,C;m}(t) = ∑_{n ∈ ℕ^ι} exp(-t Q(n)) / ∏ i, (q; q)_{⌊n i / m⌋}`, where `q = exp(-m² t)`.
+$`M_{A,B,C;m}(t) = \sum_{n \in \mathbb{N}^\iota} \exp(-t Q(n)) / \prod_i (q; q)_{\lfloor n(i) / m \rfloor}`,
+where $`q = \exp(-m^2 t)`.
 
-It serves to bound the Nahm sum of `D` near a rational point with denominator `m`. The main result
-splits it along the residue classes modulo `m`. On the class of `s`, the substitution `n = m l + s`
-keeps the matrix `A` and changes the linear part to `(A s + B) / m`:
+It serves to bound the Nahm sum of $`D` near a rational point with denominator $`m`. The main result
+splits it along the residue classes modulo $`m`. On the class of $`s`, the substitution
+$`n = m l + s` keeps the matrix $`A` and changes the linear part to $`(A s + B) / m`:
 
-`M_{A,B,C;m}(t) = ∑_{s ∈ {0, …, m - 1}^ι} exp(-t Q(s)) f_{A,(As+B)/m,0}(i m² t / (2π))`.
+$`M_{A,B,C;m}(t) = \sum_{s \in \{0, \ldots, m - 1\}^\iota} \exp(-t Q(s)) f_{A,(As+B)/m,0}(i m^2 t / (2\pi))`.
 
-So the majorant is a finite combination of Nahm sums on the imaginary axis. For `m = 1` it is the
-value `f_{A,B,C}(i t / (2π))`, which bounds `‖f_{A,B,C}‖` on the whole horizontal line through that
-point.
+So the majorant is a finite combination of Nahm sums on the imaginary axis. For $`m = 1` it is the
+value $`f_{A,B,C}(i t / (2\pi))`, which bounds $`\|f_{A,B,C}\|` on the whole horizontal line through
+that point.
 
 ## Main definitions
 
-* `TauCeti.NahmDatum.residue`: the datum `(A, (A s + B) / m, 0)`.
-* `TauCeti.residueMajorant`: the residue majorant.
+* {forward}`TauCeti.NahmDatum.residue`: the datum $`(A, (A s + B) / m, 0)`.
+* {forward}`TauCeti.residueMajorant`: the residue majorant.
 
 ## Main results
 
-* `TauCeti.summable_residueMajorantSummand`, `TauCeti.residueMajorant_pos`: convergence and
-  positivity.
-* `TauCeti.residueMajorant_mk_add`: a shift of `C` by `u` multiplies the majorant by `exp(-t u)`.
-* `TauCeti.nahmSummand_I_mul_ofReal_div`: the terms of a Nahm sum on the imaginary axis.
-* `TauCeti.hasSum_ofReal_residueMajorantSummand`, `TauCeti.ofReal_residueMajorant`: the split
-  along the residue classes modulo `m`.
-* `TauCeti.ofReal_residueMajorant_one`: the case `m = 1`.
-* `TauCeti.norm_analyticNahmSum_le_residueMajorant_one`: the bound for the Nahm sum on horizontal
-  lines.
+* {forward}`TauCeti.summable_residueMajorantSummand`, {forward}`TauCeti.residueMajorant_pos`:
+  convergence and positivity.
+* {forward}`TauCeti.residueMajorant_mk_add`: a shift of $`C` by $`u` multiplies the majorant by
+  $`\exp(-t u)`.
+* {forward}`TauCeti.nahmSummand_I_mul_ofReal_div`: the terms of a Nahm sum on the imaginary axis.
+* {forward}`TauCeti.hasSum_ofReal_residueMajorantSummand`,
+  {forward}`TauCeti.ofReal_residueMajorant`: the split along the residue classes modulo $`m`.
+* {forward}`TauCeti.ofReal_residueMajorant_one`: the case $`m = 1`.
+* {forward}`TauCeti.norm_analyticNahmSum_le_residueMajorant_one`: the bound for the Nahm sum on
+  horizontal lines.
 
 ## References
 
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, arXiv:1812.07690,
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, arXiv:1812.07690,
   §4.3, equations (24) and (25).
 -/
 
@@ -60,8 +65,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Nahm datum `(A, (A s + B) / m, 0)` which describes the quadratic exponent of `D` on the
-residue class of `s` modulo `m`. -/
+/-- The Nahm datum $`(A, (A s + B) / m, 0)` which describes the quadratic exponent of {lean}`D` on
+the residue class of {lean}`s` modulo {lean}`m`. -/
 @[expose, simps -fullyApplied]
 noncomputable def NahmDatum.residue (D : NahmDatum ℝ ι) (m : ℕ) (s : ι → ℕ) : NahmDatum ℝ ι where
   A := D.A
@@ -69,8 +74,8 @@ noncomputable def NahmDatum.residue (D : NahmDatum ℝ ι) (m : ℕ) (s : ι →
   C := 0
   posDef := D.posDef
 
-/-- The term of index `n` of the residue majorant: `exp(-t Q(n)) / ∏ i, (q; q)_{⌊n i / m⌋}` with
-`q = exp(-m² t)`. -/
+/-- The term of index {lean}`n` of the residue majorant:
+$`\exp(-t Q(n)) / \prod_i (q; q)_{\lfloor n(i) / m \rfloor}` with $`q = \exp(-m^2 t)`. -/
 noncomputable def residueMajorantSummand (D : NahmDatum ℝ ι) (m : ℕ) (n : ι → ℕ) (t : ℝ) : ℝ :=
   Real.exp (-t * quadraticExponent D.A D.B D.C fun i ↦ (n i : ℝ)) /
     ∏ i, qPochhammer (Real.exp (-(m ^ 2 * t))) (Real.exp (-(m ^ 2 * t))) (n i / m)
@@ -81,9 +86,10 @@ theorem residueMajorantSummand_def (D : NahmDatum ℝ ι) (m : ℕ) (n : ι → 
         ∏ i, qPochhammer (Real.exp (-(m ^ 2 * t))) (Real.exp (-(m ^ 2 * t))) (n i / m) :=
   (rfl)
 
-/-- The *residue majorant* `M_{A,B,C;m}(t) = ∑_{n ∈ ℕ^ι} exp(-t Q(n)) / ∏ i, (q; q)_{⌊n i / m⌋}`
-of a real analytic Nahm datum, with `q = exp(-m² t)`. It converges for `0 < t`
-(`TauCeti.summable_residueMajorantSummand`). -/
+/-- The _residue majorant_
+$`M_{A,B,C;m}(t) = \sum_{n \in \mathbb{N}^\iota} \exp(-t Q(n)) / \prod_i (q; q)_{\lfloor n(i) / m \rfloor}`
+of a real analytic Nahm datum, with $`q = \exp(-m^2 t)`. It converges for $`0 < t`
+({forward}`TauCeti.summable_residueMajorantSummand`). -/
 noncomputable def residueMajorant (D : NahmDatum ℝ ι) (m : ℕ) (t : ℝ) : ℝ :=
   ∑' n : ι → ℕ, residueMajorantSummand D m n t
 
@@ -103,8 +109,8 @@ theorem residueMajorantSummand_pos (D : NahmDatum ℝ ι) (m : ℕ) (n : ι → 
 
 /-! ### The split along residue classes -/
 
-/-- On the imaginary axis the terms of a Nahm sum are real: at `i a / (2π)`, the term of index `n`
-is `exp(-a Q(n)) / ∏ i, (q; q)_{n i}` with `q = exp(-a)`. -/
+/-- On the imaginary axis the terms of a Nahm sum are real: at $`i a / (2\pi)`, the term of index
+{lean}`n` is $`\exp(-a Q(n)) / \prod_i (q; q)_{n(i)}` with $`q = \exp(-a)`. -/
 theorem nahmSummand_I_mul_ofReal_div (D : NahmDatum ℝ ι) (n : ι → ℕ) (a : ℝ) :
     nahmSummand D n (I * ((a / (2 * π) : ℝ) : ℂ)) =
       ((Real.exp (-a * quadraticExponent D.A D.B D.C fun i ↦ (n i : ℝ)) /
@@ -121,8 +127,9 @@ theorem nahmSummand_I_mul_ofReal_div (D : NahmDatum ℝ ι) (n : ι → ℕ) (a 
   rw [nahmSummand_def, hexp, hτ, ← ofReal_exp, ofReal_div, ofReal_prod]
   simp only [← ofRealHom_eq_coe, map_qPochhammer]
 
-/-- On the residue class of `s` modulo `m`, the terms of the residue majorant are the terms of the
-Nahm sum of `D.residue m s` at `i m² t / (2π)`, up to the factor `exp(-t Q(s))`. -/
+/-- On the residue class of {lean}`s` modulo {lean}`m`, the terms of the residue majorant are the
+terms of the Nahm sum of {lean}`D.residue m fun i ↦ (s i : ℕ)` at $`i m^2 t / (2\pi)`, up to the
+factor $`\exp(-t Q(s))`. -/
 theorem ofReal_residueMajorantSummand_mul_add (D : NahmDatum ℝ ι) {m : ℕ} (l : ι → ℕ)
     (s : ι → Fin m) (t : ℝ) :
     (residueMajorantSummand D m (fun i ↦ l i * m + s i) t : ℂ) =
@@ -154,9 +161,9 @@ private theorem im_I_mul_pos {m : ℕ} [NeZero m] {t : ℝ} (ht : 0 < t) :
   rw [I_mul_im, ofReal_re]
   positivity
 
-/-- **The split along the residue classes modulo `m`**, as a convergent sum: the terms of the
-residue majorant sum to `∑_s exp(-t Q(s)) f_{A,(As+B)/m,0}(i m² t / (2π))`, where `s` runs over the
-tuples of residues modulo `m`. -/
+/-- *The split along the residue classes modulo {lean}`m`*, as a convergent sum: the terms of the
+residue majorant sum to $`\sum_s \exp(-t Q(s)) f_{A,(As+B)/m,0}(i m^2 t / (2\pi))`, where $`s` runs
+over the tuples of residues modulo {lean}`m`. -/
 theorem hasSum_ofReal_residueMajorantSummand [DecidableEq ι] (D : NahmDatum ℝ ι) (m : ℕ)
     [NeZero m] {t : ℝ} (ht : 0 < t) :
     HasSum (fun n ↦ (residueMajorantSummand D m n t : ℂ)) (∑ s : ι → Fin m,
@@ -179,7 +186,7 @@ theorem hasSum_ofReal_residueMajorantSummand [DecidableEq ι] (D : NahmDatum ℝ
   rw [hs.tsum_prod, tsum_fintype]
   simp only [he, tsum_mul_left, analyticNahmSum_def]
 
-/-- **The residue majorant converges** for `0 < t`. -/
+/-- *The residue majorant converges* for $`0 < t`. -/
 theorem summable_residueMajorantSummand (D : NahmDatum ℝ ι) (m : ℕ) {t : ℝ} (ht : 0 < t) :
     Summable fun n ↦ residueMajorantSummand D m n t := by
   rcases m.eq_zero_or_pos with rfl | hm
@@ -199,9 +206,9 @@ theorem residueMajorant_pos (D : NahmDatum ℝ ι) (m : ℕ) {t : ℝ} (ht : 0 <
   (summable_residueMajorantSummand D m ht).tsum_pos
     (fun n ↦ (residueMajorantSummand_pos D m n ht).le) 0 (residueMajorantSummand_pos D m 0 ht)
 
-/-- **The split of the residue majorant along the residue classes modulo `m`**:
-`M_{A,B,C;m}(t) = ∑_s exp(-t Q(s)) f_{A,(As+B)/m,0}(i m² t / (2π))`, where `s` runs over the tuples
-of residues modulo `m`. -/
+/-- *The split of the residue majorant along the residue classes modulo {lean}`m`*:
+$`M_{A,B,C;m}(t) = \sum_s \exp(-t Q(s)) f_{A,(As+B)/m,0}(i m^2 t / (2\pi))`, where $`s` runs over
+the tuples of residues modulo {lean}`m`. -/
 theorem ofReal_residueMajorant [DecidableEq ι] (D : NahmDatum ℝ ι) (m : ℕ) [NeZero m] {t : ℝ}
     (ht : 0 < t) :
     (residueMajorant D m t : ℂ) = ∑ s : ι → Fin m,
@@ -209,9 +216,10 @@ theorem ofReal_residueMajorant [DecidableEq ι] (D : NahmDatum ℝ ι) (m : ℕ)
         analyticNahmSum (D.residue m fun i ↦ s i) (I * ((m ^ 2 * t / (2 * π) : ℝ) : ℂ)) := by
   rw [residueMajorant_def, ofReal_tsum, (hasSum_ofReal_residueMajorantSummand D m ht).tsum_eq]
 
-/-! ### The constant term, rank zero and the case `m = 1` -/
+/-! ### The constant term, rank zero and the case $`m = 1` -/
 
-/-- A shift of the constant `C` by `u` multiplies the residue majorant by `exp(-t u)`. -/
+/-- A shift of the constant {lean}`C` by {lean}`u` multiplies the residue majorant by $`\exp(-t u)`.
+-/
 theorem residueMajorant_mk_add (A : Matrix ι ι ℝ) (B : ι → ℝ) (C u : ℝ) (hA : A.PosDef) (m : ℕ)
     (t : ℝ) :
     residueMajorant ⟨A, B, C + u, hA⟩ m t =
@@ -223,14 +231,14 @@ theorem residueMajorant_mk_add (A : Matrix ι ι ℝ) (B : ι → ℝ) (C u : �
   congr 2
   ring
 
-/-- In rank zero the residue majorant is `exp(-t C)`, for every `m`. -/
+/-- In rank zero the residue majorant is $`\exp(-t C)`, for every {lean}`m`. -/
 @[simp]
 theorem residueMajorant_of_isEmpty [IsEmpty ι] (D : NahmDatum ℝ ι) (m : ℕ) (t : ℝ) :
     residueMajorant D m t = Real.exp (-t * D.C) := by
   rw [residueMajorant_def, tsum_eq_single default fun n hn ↦ (hn (Subsingleton.elim _ _)).elim]
   simp [residueMajorantSummand_def]
 
-/-- For `m = 1` the residue majorant is the value of the Nahm sum at `i t / (2π)`. -/
+/-- For $`m = 1` the residue majorant is the value of the Nahm sum at $`i t / (2\pi)`. -/
 theorem ofReal_residueMajorant_one (D : NahmDatum ℝ ι) (t : ℝ) :
     (residueMajorant D 1 t : ℂ) = analyticNahmSum D (I * ((t / (2 * π) : ℝ) : ℂ)) := by
   rw [residueMajorant_def, analyticNahmSum_def, ofReal_tsum]
@@ -238,8 +246,8 @@ theorem ofReal_residueMajorant_one (D : NahmDatum ℝ ι) (t : ℝ) :
   rw [nahmSummand_I_mul_ofReal_div, residueMajorantSummand_def]
   simp
 
-/-- **The Nahm sum on a horizontal line** is bounded by its value on the imaginary axis, which is
-the residue majorant for `m = 1`: `‖f(x + i y)‖ ≤ f(i y)`. -/
+/-- *The Nahm sum on a horizontal line* is bounded by its value on the imaginary axis, which is
+the residue majorant for $`m = 1`: $`\|f(x + i y)\| \le f(i y)`. -/
 theorem norm_analyticNahmSum_le_residueMajorant_one (D : NahmDatum ℝ ι) {τ : ℂ} (hτ : 0 < τ.im) :
     ‖analyticNahmSum D τ‖ ≤ residueMajorant D 1 (2 * π * τ.im) := by
   have ht : 0 < 2 * π * τ.im := by positivity

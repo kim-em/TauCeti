@@ -11,20 +11,24 @@ public import Mathlib.NumberTheory.MulChar.Basic
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.LinearAlgebra.Matrix.Range
 
+set_option doc.verso true
+
 /-!
 # Spanning by determinant-character column data over a finite field
 
-Let `χ` be a nontrivial multiplicative character of a finite field `K` with values in a field
-of characteristic zero. Then the functions `y ↦ χ(det(s * y))⁻¹` span the functions on
-column frames transforming by the inverse determinant character. A determinant-character
-sum over the row matrices `s` separates distinct column spaces: an invertible change of
-variables fixes the first frame and scales the pairing with the second by a nontrivial
+Let $`\chi` be a nontrivial multiplicative character of a finite field $`K` with values in a field
+of characteristic zero. Then the functions $`y \mapsto \chi(\det(s \cdot y))^{-1}` span the
+functions on column frames transforming by the inverse determinant character. A
+determinant-character sum over the row matrices $`s` separates distinct column spaces: an invertible
+change of variables fixes the first frame and scales the pairing with the second by a nontrivial
 character value. On the diagonal the same sum counts left pairings with unit determinant.
 
-This is a finite-field generation step for the passage from standard to matched theta data
-in `New/Determinant/Exchange/StableSpacesStandardData.lean` of
+This is a finite-field generation step for the passage from standard to matched theta data in
+[New/Determinant/Exchange/StableSpacesStandardData.lean][StableSpacesStandardData] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New/Determinant/Exchange).
 The proof here uses finite character orthogonality.
+
+[StableSpacesStandardData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/StableSpacesStandardData.lean
 -/
 
 public section
@@ -103,7 +107,7 @@ theorem sum_det_mul_inv_self_ne_zero [CharZero C] {x : Matrix m b K}
   exact Nat.cast_ne_zero.mpr Nat.card_pos.ne'
 
 /-- The determinant-character pairing is covariant in its second frame: right multiplication
-by `t` scales it by `χ(det t)⁻¹`. -/
+by {lean}`t` scales it by $`\chi(\det t)^{-1}`. -/
 theorem sum_det_mul_inv_mul_right (y x : Matrix m b K) (t : Matrix b b K) :
     ∑ s : Matrix b m K, χ (s * y).det * (χ (s * (x * t)).det)⁻¹ =
       (χ t.det)⁻¹ * ∑ s : Matrix b m K, χ (s * y).det * (χ (s * x).det)⁻¹ := by
@@ -113,7 +117,7 @@ theorem sum_det_mul_inv_mul_right (y x : Matrix m b K) (t : Matrix b b K) :
   ac_rfl
 
 /-- The determinant-character pairing vanishes when the second frame does not have full
-column rank, since then every determinant `det(s * x)` is zero. -/
+column rank, since then every determinant $`\det(s \cdot x)` is zero. -/
 theorem sum_det_mul_inv_eq_zero_of_not_injective (y : Matrix m b K) {x : Matrix m b K}
     (hx : ¬ Function.Injective x.mulVecLin) :
     ∑ s : Matrix b m K, χ (s * y).det * (χ (s * x).det)⁻¹ = 0 := by

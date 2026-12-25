@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.NumberTheory.MulChar.Basic
 public import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
 
+set_option doc.verso true
+
 /-!
 # Irreducible factors of a resultant character
 

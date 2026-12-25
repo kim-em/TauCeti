@@ -7,66 +7,75 @@ module
 
 public import TauCeti.NumberTheory.FundamentalDiscriminant
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental discriminants
 
-A **fundamental discriminant** is an integer `D` which is either congruent to `1` modulo `4` and
-squarefree, or of the form `4 * m` with `m` squarefree and congruent to `2` or `3` modulo `4`.
-These are exactly the discriminants of quadratic fields (together with `1`, the discriminant of
-`ℚ` itself, which arises as the empty product below). The predicate is Mathlib's
-`Int.IsFundamentalDiscr`, and this description is its characterization
-`Int.isFundamentalDiscr_iff_squarefree`.
+A *fundamental discriminant* is an integer $`D` which is either congruent to $`1` modulo $`4` and
+squarefree, or of the form $`4 \cdot m` with $`m` squarefree and congruent to $`2` or $`3` modulo
+$`4`. These are exactly the discriminants of quadratic fields (together with $`1`, the discriminant
+of $`\mathbb{Q}` itself, which arises as the empty product below). The predicate is Mathlib's
+{name}`Int.IsFundamentalDiscr`, and this description is its characterization
+{name}`Int.isFundamentalDiscr_iff_squarefree`.
 
-Genus theory needs the passage between a fundamental discriminant and the
-**prime discriminants** dividing it: the genus field of `ℚ(√d)` is the
-compositum of the quadratic fields `ℚ(√p*)` attached to the prime discriminants dividing
-`disc ℚ(√d)`, and it is those prime discriminants, not the squarefree radicands, that behave
-correctly at `2`. This file supplies the *synthesis* half of that passage: a product of prime
-discriminants with pairwise distinct underlying primes is again a fundamental discriminant. The
-analysis half (every fundamental discriminant factors as such a product, uniquely) is proved in
-`FundamentalDiscriminant/Factorization.lean`.
+Genus theory needs the passage between a fundamental discriminant and the *prime discriminants*
+dividing it: the genus field of $`\mathbb{Q}(\sqrt{d})` is the compositum of the quadratic fields
+$`\mathbb{Q}(\sqrt{p}^*)` attached to the prime discriminants dividing
+$`\operatorname{disc} \mathbb{Q}(\sqrt{d})`, and it is those prime discriminants, not the squarefree
+radicands, that behave correctly at $`2`. This file supplies the _synthesis_ half of that passage: a
+product of prime discriminants with pairwise distinct underlying primes is again a fundamental
+discriminant. The analysis half (every fundamental discriminant factors as such a product, uniquely)
+is proved in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization`.
 
-Since two distinct even prime discriminants are both divisible by `4`, a product of prime
+Since two distinct even prime discriminants are both divisible by $`4`, a product of prime
 discriminants can only be fundamental if at most one factor is even. The two component theorems
 below therefore split along exactly that line: a product of odd prime discriminants at pairwise
 distinct primes, and such a product multiplied by one even prime discriminant. Every product of
 pairwise coprime prime discriminants is of one of these two shapes, and the general theorem
-`isFundamentalDiscr_prod` assembles the two cases for distinct prime discriminants with at
-most one even value; `isFundamentalDiscr_prod_of_pairwise_isCoprime` gives the
-pairwise-coprime specialization.
+{forward (full := TauCeti.Multiquadratic.isFundamentalDiscr_prod)}`isFundamentalDiscr_prod`
+assembles the two cases for distinct prime discriminants with at most one even value;
+{forward (full := TauCeti.Multiquadratic.isFundamentalDiscr_prod_of_pairwise_isCoprime)}`isFundamentalDiscr_prod_of_pairwise_isCoprime`
+gives the pairwise-coprime specialization.
 
-The definition of a fundamental discriminant and the fact that products of prime discriminants
-are fundamental are classical; see Cox, *Primes of the Form x² + ny²*, and Lemmermeyer,
-*Reciprocity Laws*, following the same prime-discriminant convention as the sibling files in this
-directory. The worked examples `-20` and `-84` (the discriminants of `ℚ(√-5)` and `ℚ(√-21)`) are
-shown to be fundamental in `FundamentalDiscriminant/Examples.lean`.
+The definition of a fundamental discriminant and the fact that products of prime discriminants are
+fundamental are classical; see Cox, _Primes of the Form x² + ny²_, and Lemmermeyer, _Reciprocity
+Laws_, following the same prime-discriminant convention as the sibling files in this directory. The
+worked examples $`-20` and $`-84` (the discriminants of $`\mathbb{Q}(\sqrt{-}5)` and
+$`\mathbb{Q}(\sqrt{-}21)`) are shown to be fundamental in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Examples`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.IsPrimeDiscriminant.isFundamentalDiscr`: every prime
-  discriminant is a fundamental discriminant; in particular `-p` is one for every prime
-  `p ≡ 3 mod 4` (`isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three`).
-* `TauCeti.Multiquadratic.isFundamentalDiscr_prod`: a product of distinct prime
+* {forward}`TauCeti.Multiquadratic.IsPrimeDiscriminant.isFundamentalDiscr`: every prime discriminant
+  is a fundamental discriminant; in particular $`-p` is one for every prime $`p \equiv 3 \bmod 4`
+  ({forward (full := TauCeti.Multiquadratic.isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three)}`isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three`).
+* {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_prod`: a product of distinct prime
   discriminants with at most one even value is a fundamental discriminant.
-* `TauCeti.Multiquadratic.isFundamentalDiscr_prod_of_pairwise_isCoprime`: the
+* {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_prod_of_pairwise_isCoprime`: the
   pairwise-coprime specialization.
-* `TauCeti.Multiquadratic.isFundamentalDiscr_prod_oddPrimeDiscriminant` and its even-factor
-  companion `..._of_isEvenPrimeDiscriminant`: the two shape-specific component theorems that
-  `isFundamentalDiscr_prod` assembles.
-* `TauCeti.Multiquadratic.eq_of_isEvenPrimeDiscriminant_of_prod_eq`: a set of prime
+* {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_prod_oddPrimeDiscriminant` and its even-factor
+  companion
+  {forward}`TauCeti.Multiquadratic.isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant`:
+  the two shape-specific component theorems that
+  {forward (full := TauCeti.Multiquadratic.isFundamentalDiscr_prod)}`isFundamentalDiscr_prod`
+  assembles.
+* {forward}`TauCeti.Multiquadratic.eq_of_isEvenPrimeDiscriminant_of_prod_eq`: a set of prime
   discriminants whose product is a fundamental discriminant has at most one even member.
 
-The generic `Int.IsFundamentalDiscr` fact `Int.IsFundamentalDiscr.not_isSquare_rat` lives in
-`TauCeti.NumberTheory.FundamentalDiscriminant`.
+The generic {name}`Int.IsFundamentalDiscr` fact {name}`Int.IsFundamentalDiscr.not_isSquare_rat`
+lives in {module}`TauCeti.NumberTheory.FundamentalDiscriminant`.
 -/
 
 public section
 
 namespace TauCeti.Multiquadratic
 
-/-- Every prime discriminant is a fundamental discriminant: the odd ones are `1` modulo `4` and
-squarefree, the even ones `-4, 8, -8` are `4` times the radicands `-1, 2, -2`. -/
+/-- Every prime discriminant is a fundamental discriminant: the odd ones are $`1` modulo $`4` and
+squarefree, the even ones $`-4, 8, -8` are $`4` times the radicands $`-1, 2, -2`. -/
 theorem IsPrimeDiscriminant.isFundamentalDiscr {D : ℤ} (hD : IsPrimeDiscriminant D) :
     Int.IsFundamentalDiscr D := by
   rcases isPrimeDiscriminant_iff.mp hD with hev | ⟨p, hp, hodd, rfl⟩
@@ -77,23 +86,23 @@ theorem IsPrimeDiscriminant.isFundamentalDiscr {D : ℤ} (hD : IsPrimeDiscrimina
       ⟨oddPrimeDiscriminant_mod_four_eq_one_iff.mpr hodd,
         squarefree_oddPrimeDiscriminant_iff.mpr hp.squarefree⟩)
 
-/-- For a prime `p ≡ 3 mod 4`, the negative `-p` is a fundamental discriminant, being the odd
-prime discriminant at `p`. -/
+/-- For a prime $`p \equiv 3 \bmod 4`, the negative $`-p` is a fundamental discriminant, being the
+odd prime discriminant at {lean}`p`. -/
 theorem isFundamentalDiscr_neg_of_prime_of_mod_four_eq_three {p : ℕ} (hp : p.Prime)
     (h : p % 4 = 3) : Int.IsFundamentalDiscr (-(p : ℤ)) := by
   rw [← oddPrimeDiscriminant_of_mod_four_eq_three h]
   exact (isPrimeDiscriminant_oddPrimeDiscriminant hp
     (hp.odd_of_ne_two (by omega))).isFundamentalDiscr
 
-/-- A prime discriminant is not a unit: its absolute value is `4`, `8`, or an odd prime. -/
+/-- A prime discriminant is not a unit: its absolute value is $`4`, $`8`, or an odd prime. -/
 private theorem IsPrimeDiscriminant.not_isUnit {D : ℤ} (hD : IsPrimeDiscriminant D) :
     ¬ IsUnit D := by
   rcases isPrimeDiscriminant_iff.mp hD with hev | ⟨p, hp, -, rfl⟩
   · rcases hev with rfl | rfl | rfl <;> simp [Int.isUnit_iff]
   · exact (prime_oddPrimeDiscriminant_iff.mpr hp).not_isUnit
 
-/-- A prime discriminant that is not even is `oddPrimeDiscriminant` of its (odd, prime) absolute
-value. -/
+/-- A prime discriminant that is not even is {name}`oddPrimeDiscriminant` of its (odd, prime)
+absolute value. -/
 private theorem eq_oddPrimeDiscriminant_natAbs {D : ℤ} (hD : IsPrimeDiscriminant D)
     (hev : ¬ IsEvenPrimeDiscriminant D) :
     (D.natAbs).Prime ∧ Odd D.natAbs ∧ D = oddPrimeDiscriminant D.natAbs := by
@@ -106,7 +115,7 @@ section Products
 
 variable {ι : Type*} {s : Finset ι} {p : ι → ℕ}
 
-/-- A product of odd prime discriminants is congruent to `1` modulo `4`. No distinctness of the
+/-- A product of odd prime discriminants is congruent to $`1` modulo $`4`. No distinctness of the
 underlying primes is needed. -/
 theorem prod_oddPrimeDiscriminant_mod_four_eq_one (hodd : ∀ i ∈ s, Odd (p i)) :
     (∏ i ∈ s, oddPrimeDiscriminant (p i)) % 4 = 1 := by
@@ -132,9 +141,9 @@ theorem squarefree_prod_oddPrimeDiscriminant (hp : ∀ i ∈ s, (p i).Prime) (hi
   simp only [oddPrimeDiscriminant_dvd_iff, dvd_oddPrimeDiscriminant_iff, Int.natCast_dvd_natCast]
   exact fun hdvd => hpij ((Nat.prime_dvd_prime_iff_eq (hp i hi) (hp j hj)).mp hdvd)
 
-/-- **A product of odd prime discriminants is a fundamental discriminant**, provided the
+/-- *A product of odd prime discriminants is a fundamental discriminant*, provided the
 underlying odd primes are pairwise distinct. The empty product recovers the fundamental
-discriminant `1` of `ℚ`. -/
+discriminant $`1` of $`\mathbb{Q}`. -/
 theorem isFundamentalDiscr_prod_oddPrimeDiscriminant (hp : ∀ i ∈ s, (p i).Prime)
     (hodd : ∀ i ∈ s, Odd (p i)) (hinj : Set.InjOn p s) :
     Int.IsFundamentalDiscr (∏ i ∈ s, oddPrimeDiscriminant (p i)) :=
@@ -142,11 +151,11 @@ theorem isFundamentalDiscr_prod_oddPrimeDiscriminant (hp : ∀ i ∈ s, (p i).Pr
     Or.inl ⟨prod_oddPrimeDiscriminant_mod_four_eq_one hodd,
       squarefree_prod_oddPrimeDiscriminant hp hinj⟩
 
-/-- **An even prime discriminant times a product of odd prime discriminants is a fundamental
-discriminant**, provided the underlying odd primes are pairwise distinct. Together with
-`isFundamentalDiscr_prod_oddPrimeDiscriminant` this covers every product of pairwise
+/-- *An even prime discriminant times a product of odd prime discriminants is a fundamental
+discriminant*, provided the underlying odd primes are pairwise distinct. Together with
+{name}`isFundamentalDiscr_prod_oddPrimeDiscriminant` this covers every product of pairwise
 coprime prime discriminants, since two even prime discriminants are never coprime; see
-`isFundamentalDiscr_prod` for the assembled statement. -/
+{forward}`isFundamentalDiscr_prod` for the assembled statement. -/
 theorem isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscriminant {e : ℤ}
     (he : IsEvenPrimeDiscriminant e) (hp : ∀ i ∈ s, (p i).Prime) (hodd : ∀ i ∈ s, Odd (p i))
     (hinj : Set.InjOn p s) :
@@ -173,10 +182,11 @@ theorem isFundamentalDiscr_mul_prod_oddPrimeDiscriminant_of_isEvenPrimeDiscrimin
       ⟨hsf2.neg, Or.inl (by omega)⟩ using 1
     ring
 
-/-- The shared normalisation step of `isFundamentalDiscr_prod`: over a set `t` of prime
-discriminants, none of them even and with pairwise distinct values, each `D i` is
-`oddPrimeDiscriminant` of an odd prime, that odd-prime map is injective on `t`, and the product
-rewrites as a product of odd prime discriminants. Applied to both branches of the case split. -/
+/-- The shared normalisation step of {forward}`isFundamentalDiscr_prod`: over a set {lean}`t` of
+prime discriminants, none of them even and with pairwise distinct values, each $`D(i)` is
+{name}`oddPrimeDiscriminant` of an odd prime, that odd-prime map is injective on {lean}`t`, and the
+product rewrites as a product of odd prime discriminants. Applied to both branches of the case
+split. -/
 private theorem prod_oddPrimeDiscriminant_natAbs_of_not_isEvenPrimeDiscriminant {D : ι → ℤ}
     {t : Finset ι} (hD : ∀ i ∈ t, IsPrimeDiscriminant (D i))
     (hev : ∀ i ∈ t, ¬ IsEvenPrimeDiscriminant (D i)) (hDinj : Set.InjOn D t) :
@@ -193,8 +203,8 @@ private theorem prod_oddPrimeDiscriminant_natAbs_of_not_isEvenPrimeDiscriminant 
   rw [hrepr i hi, hrepr j hj]
   exact congrArg oddPrimeDiscriminant hpij
 
-/-- **A product of distinct prime discriminants with at most one even value is a fundamental
-discriminant.** -/
+/-- *A product of distinct prime discriminants with at most one even value is a fundamental
+discriminant.* -/
 theorem isFundamentalDiscr_prod {D : ι → ℤ} (hD : ∀ i ∈ s, IsPrimeDiscriminant (D i))
     (hDinj : Set.InjOn D s) (heven : ∀ i ∈ s, ∀ j ∈ s, IsEvenPrimeDiscriminant (D i) →
       IsEvenPrimeDiscriminant (D j) → D i = D j) :
@@ -244,9 +254,9 @@ theorem isFundamentalDiscr_prod_of_pairwise_isCoprime {D : ι → ℤ}
 
 end Products
 
-/-- **A set of prime discriminants whose product is a fundamental discriminant contains at most
-one even prime discriminant.** Two distinct even prime discriminants (among `-4`, `8`, `-8`) have
-a product divisible by `16`. -/
+/-- *A set of prime discriminants whose product is a fundamental discriminant contains at most
+one even prime discriminant.* Two distinct even prime discriminants (among $`-4`, $`8`, $`-8`) have
+a product divisible by $`16`. -/
 theorem eq_of_isEvenPrimeDiscriminant_of_prod_eq {s : Finset ℤ} {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) (hprod : ∏ P ∈ s, P = D) {P Q : ℤ} (hP : P ∈ s)
     (hQ : Q ∈ s) (hPe : IsEvenPrimeDiscriminant P) (hQe : IsEvenPrimeDiscriminant Q) : P = Q := by

@@ -8,53 +8,60 @@ module
 public import TauCeti.NumberTheory.MultipleZeta.Basic
 public import TauCeti.Data.Rat.NumDenDvd
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zagier's coefficients and the one-three indices
 
-Zagier's theorem evaluates the multiple zeta values of the indices `{2}^a, 3, {2}^b` in terms of
-products of single zeta values: with `n = a + b + 1`,
-```text
+Zagier's theorem evaluates the multiple zeta values of the indices $`\{2\}^a, 3, \{2\}^b` in terms
+of products of single zeta values: with $`n = a + b + 1`,
+```
 ζ({2}^a, 3, {2}^b) = ∑_{r=1}^{n} c(a, b, r) ζ(2r + 1) ζ({2}^(n - r)),
 c(a, b, r) = 2 (-1)^r [binom(2r, 2b + 2) - (1 - 2^(-2r)) binom(2r, 2a + 1)],
 ```
 where binomial coefficients above their top index vanish. This file defines the index
-`{2}^a, 3, {2}^b` and the rational coefficients `c(a, b, r)`, and proves the arithmetic facts about
-them that do not involve any zeta value. The denominator of `c(a, b, r)` divides `2^(2r - 1)`,
-and for `a < r` the coefficient is nonzero, with `2`-adic valuation
-`v₂(binom(2r, 2a + 1)) + 1 - 2r`. These dyadic properties are the arithmetic input of Brown's
-proof that the motivic multiple zeta values of indices in `{2, 3}` are linearly independent, where
-the cut matrices built from these coefficients are shown to be invertible by reduction modulo `2`.
+$`\{2\}^a, 3, \{2\}^b` and the rational coefficients $`c(a, b, r)`, and proves the arithmetic facts
+about them that do not involve any zeta value. The denominator of $`c(a, b, r)` divides
+$`2^{2r - 1}`, and for $`a < r` the coefficient is nonzero, with $`2`-adic valuation
+$`v_2(\operatorname{binom}(2r, 2a + 1)) + 1 - 2r`. These dyadic properties are the arithmetic input
+of Brown's proof that the motivic multiple zeta values of indices in $`\{2, 3\}` are linearly
+independent, where the cut matrices built from these coefficients are shown to be invertible by
+reduction modulo $`2`.
 
-Indices are descending, as in `TauCeti.MultipleZeta.Basic`. Zagier and Brown write indices
+Indices are descending, as in the basic multiple zeta module. Zagier and Brown write indices
 ascending, and an ascending index is the reverse of a descending one: since
-`(oneThree a b).reverse = oneThree b a`, Zagier's ascending coefficient for the index `2^a 3 2^b`
-is `zagierCoeff b a r`, the descending coefficient with `a` and `b` exchanged.
+{forward_lean (ns := TauCeti.MultipleZeta)}`(oneThree a b).reverse = oneThree b a`, Zagier's
+ascending coefficient for the index $`2^a 3 2^b` is
+{forward_lean (ns := TauCeti.MultipleZeta)}`zagierCoeff b a r`, the descending coefficient with $`a`
+and $`b` exchanged.
 
 ## Main definitions
 
-* `TauCeti.MultipleZeta.oneThree a b`: the index `{2}^a, 3, {2}^b`.
-* `TauCeti.MultipleZeta.zagierCoeff a b r`: Zagier's coefficient `c(a, b, r)`.
+* {forward_lean}`TauCeti.MultipleZeta.oneThree a b`: the index $`\{2\}^a, 3, \{2\}^b`.
+* {forward_lean}`TauCeti.MultipleZeta.zagierCoeff a b r`: Zagier's coefficient $`c(a, b, r)`.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.mem_oneThree`, `TauCeti.MultipleZeta.reverse_oneThree`,
-  `TauCeti.MultipleZeta.sum_oneThree`, `TauCeti.MultipleZeta.admissible_oneThree`: the entries,
-  reversal, weight `2a + 2b + 3` and admissibility of the one-three indices.
-* `TauCeti.MultipleZeta.two_pow_mul_zagierCoeff`: `2^(2r - 1) c(a, b, r)` is the integer
-  `(-1)^r (4^r (binom(2r, 2b + 2) - binom(2r, 2a + 1)) + binom(2r, 2a + 1))`.
-* `TauCeti.MultipleZeta.den_zagierCoeff_dvd`: the denominator of `c(a, b, r)` divides
-  `2^(2r - 1)`; in particular it is a power of `2`.
-* `TauCeti.MultipleZeta.zagierCoeff_of_le`: for `r ≤ a`, `c(a, b, r) = 2 (-1)^r binom(2r, 2b + 2)`
-  is an even integer.
-* `TauCeti.MultipleZeta.padicValRat_two_zagierCoeff`, `TauCeti.MultipleZeta.zagierCoeff_ne_zero`:
-  for `a < r`, `v₂(c(a, b, r)) = v₂(binom(2r, 2a + 1)) + 1 - 2r` and `c(a, b, r) ≠ 0`.
+* {forward}`TauCeti.MultipleZeta.mem_oneThree`, {forward}`TauCeti.MultipleZeta.reverse_oneThree`,
+  {forward}`TauCeti.MultipleZeta.sum_oneThree`, {forward}`TauCeti.MultipleZeta.admissible_oneThree`:
+  the entries, reversal, weight $`2a + 2b + 3` and admissibility of the one-three indices.
+* {forward}`TauCeti.MultipleZeta.two_pow_mul_zagierCoeff`: $`2^{2r - 1} c(a, b, r)` is the integer
+  $`(-1)^r (4^r (\operatorname{binom}(2r, 2b + 2) - \operatorname{binom}(2r, 2a + 1)) + \operatorname{binom}(2r, 2a + 1))`.
+* {forward}`TauCeti.MultipleZeta.den_zagierCoeff_dvd`: the denominator of $`c(a, b, r)` divides
+  $`2^{2r - 1}`; in particular it is a power of $`2`.
+* {forward}`TauCeti.MultipleZeta.zagierCoeff_of_le`: for $`r \le a`,
+  $`c(a, b, r) = 2 (-1)^r \operatorname{binom}(2r, 2b + 2)` is an even integer.
+* {forward}`TauCeti.MultipleZeta.padicValRat_two_zagierCoeff`,
+  {forward}`TauCeti.MultipleZeta.zagierCoeff_ne_zero`: for $`a < r`,
+  $`v_2(c(a, b, r)) = v_2(\operatorname{binom}(2r, 2a + 1)) + 1 - 2r` and $`c(a, b, r) \ne 0`.
 
 ## References
 
-* D. Zagier, *Evaluation of the multiple zeta values ζ(2, …, 2, 3, 2, …, 2)*, Ann. of Math. 175
+* D. Zagier, _Evaluation of the multiple zeta values ζ(2, …, 2, 3, 2, …, 2)_, Ann. of Math. 175
   (2012), 977–1000, Theorem 1.
-* F. Brown, *Mixed Tate motives over ℤ*, Ann. of Math. 175 (2012), 949–976, Theorem 4.3,
+* F. Brown, _Mixed Tate motives over ℤ_, Ann. of Math. 175 (2012), 949–976, Theorem 4.3,
   Corollary 4.4 and §7.
 -/
 
@@ -66,8 +73,8 @@ namespace MultipleZeta
 
 /-! ### The one-three indices -/
 
-/-- The descending index `{2}^a, 3, {2}^b = [2, …, 2, 3, 2, …, 2]`, with `a` twos before the
-three and `b` twos after it. -/
+/-- The descending index $`\{2\}^a, 3, \{2\}^b = [2, \ldots, 2, 3, 2, \ldots, 2]`, with {lean}`a`
+twos before the three and {lean}`b` twos after it. -/
 def oneThree (a b : ℕ) : List ℕ := List.replicate a 2 ++ 3 :: List.replicate b 2
 
 theorem oneThree_def (a b : ℕ) :
@@ -93,19 +100,19 @@ theorem length_oneThree (a b : ℕ) : (oneThree a b).length = a + b + 1 := by
   simp [oneThree_def]
   omega
 
-/-- The weight of `{2}^a, 3, {2}^b` is `2a + 2b + 3`. -/
+/-- The weight of $`\{2\}^a, 3, \{2\}^b` is $`2a + 2b + 3`. -/
 @[simp]
 theorem sum_oneThree (a b : ℕ) : (oneThree a b).sum = 2 * a + 2 * b + 3 := by
   simp [oneThree_def]
   ring
 
-/-- The entries of `{2}^a, 3, {2}^b` are `3` and, when `a + b ≠ 0`, `2`. -/
+/-- The entries of $`\{2\}^a, 3, \{2\}^b` are $`3` and, when $`a + b \ne 0`, $`2`. -/
 @[simp]
 theorem mem_oneThree {a b n : ℕ} : n ∈ oneThree a b ↔ n = 3 ∨ n = 2 ∧ a + b ≠ 0 := by
   simp only [oneThree_def, List.mem_append, List.mem_replicate, List.mem_cons]
   omega
 
-/-- Every entry of a one-three index is at least `2`. -/
+/-- Every entry of a one-three index is at least $`2`. -/
 theorem two_le_of_mem_oneThree {a b n : ℕ} (hn : n ∈ oneThree a b) : 2 ≤ n := by
   rw [mem_oneThree] at hn
   omega
@@ -118,11 +125,11 @@ theorem admissible_oneThree (a b : ℕ) : Admissible (oneThree a b) :=
 /-! ### Zagier's coefficients -/
 
 /-- Zagier's coefficient
-`c(a, b, r) = 2 (-1)^r [binom(2r, 2b + 2) - (1 - 2^(-2r)) binom(2r, 2a + 1)]`
-of `ζ(2r + 1) ζ({2}^(a + b + 1 - r))` in the evaluation of the descending multiple zeta value
-`ζ({2}^a, 3, {2}^b)`, for `1 ≤ r ≤ a + b + 1`. Binomial coefficients above their top index are
-`0`. This is Zagier's coefficient for the ascending index `2^b 3 2^a`, that is, his coefficient
-with `a` and `b` exchanged. -/
+$`c(a, b, r) = 2 (-1)^r [\operatorname{binom}(2r, 2b + 2) - (1 - 2^{-2r}) \operatorname{binom}(2r, 2a + 1)]`
+of $`\zeta(2r + 1) \zeta(\{2\}^{a + b + 1 - r})` in the evaluation of the descending multiple zeta
+value $`\zeta(\{2\}^a, 3, \{2\}^b)`, for $`1 \le r \le a + b + 1`. Binomial coefficients above their
+top index are $`0`. This is Zagier's coefficient for the ascending index $`2^b 3 2^a`, that is, his
+coefficient with {lean}`a` and {lean}`b` exchanged. -/
 def zagierCoeff (a b r : ℕ) : ℚ :=
   2 * (-1) ^ r * ((2 * r).choose (2 * b + 2) -
     (1 - (2 ^ (2 * r))⁻¹) * (2 * r).choose (2 * a + 1))
@@ -132,9 +139,9 @@ theorem zagierCoeff_def (a b r : ℕ) :
       (1 - (2 ^ (2 * r))⁻¹) * (2 * r).choose (2 * a + 1)) :=
   (rfl)
 
-/-- The coefficient `c(a, b, r)` splits as the even integer
-`2 (-1)^r (binom(2r, 2b + 2) - binom(2r, 2a + 1))` plus the dyadic fraction
-`2 (-1)^r binom(2r, 2a + 1) / 2^(2r)`. -/
+/-- The coefficient $`c(a, b, r)` splits as the even integer
+$`2 (-1)^r (\operatorname{binom}(2r, 2b + 2) - \operatorname{binom}(2r, 2a + 1))` plus the dyadic
+fraction $`2 (-1)^r \operatorname{binom}(2r, 2a + 1) / 2^{2r}`. -/
 private theorem zagierCoeff_eq_add (a b r : ℕ) :
     zagierCoeff a b r = 2 * (-1) ^ r * ((2 * r).choose (2 * a + 1) : ℚ) / 2 ^ (2 * r) + 2 *
       (((-1) ^ r * (((2 * r).choose (2 * b + 2) : ℤ) - (2 * r).choose (2 * a + 1)) : ℤ) : ℚ) := by
@@ -142,8 +149,9 @@ private theorem zagierCoeff_eq_add (a b r : ℕ) :
   push_cast
   ring
 
-/-- `2^(2r - 1) c(a, b, r)` is the integer
-`(-1)^r (4^r (binom(2r, 2b + 2) - binom(2r, 2a + 1)) + binom(2r, 2a + 1))`. -/
+/-- $`2^{2r - 1} c(a, b, r)` is the integer
+$`(-1)^r (4^r (\operatorname{binom}(2r, 2b + 2) - \operatorname{binom}(2r, 2a + 1)) + \operatorname{binom}(2r, 2a + 1))`.
+-/
 theorem two_pow_mul_zagierCoeff (a b r : ℕ) :
     (2 : ℚ) ^ (2 * r - 1) * zagierCoeff a b r =
       (((-1) ^ r * (4 ^ r * (((2 * r).choose (2 * b + 2) : ℤ) - (2 * r).choose (2 * a + 1)) +
@@ -158,8 +166,8 @@ theorem two_pow_mul_zagierCoeff (a b r : ℕ) :
   field_simp
   ring
 
-/-- The denominator of Zagier's coefficient `c(a, b, r)` divides `2^(2r - 1)`; in particular it
-is a power of `2`. -/
+/-- The denominator of Zagier's coefficient $`c(a, b, r)` divides $`2^{2r - 1}`; in particular it
+is a power of $`2`. -/
 theorem den_zagierCoeff_dvd (a b r : ℕ) : (zagierCoeff a b r).den ∣ 2 ^ (2 * r - 1) := by
   obtain ⟨z, hz⟩ : ∃ z : ℤ, (2 : ℚ) ^ (2 * r - 1) * zagierCoeff a b r = z :=
     ⟨_, two_pow_mul_zagierCoeff a b r⟩
@@ -167,16 +175,17 @@ theorem den_zagierCoeff_dvd (a b r : ℕ) : (zagierCoeff a b r).den ∣ 2 ^ (2 *
     ⟨z, by push_cast; rw [mul_comm, hz]⟩
   exact_mod_cast h
 
-/-- For `r ≤ a` the dyadic part of `c(a, b, r)` vanishes and `c(a, b, r)` is the even integer
-`2 (-1)^r binom(2r, 2b + 2)`. -/
+/-- For $`r \le a` the dyadic part of $`c(a, b, r)` vanishes and $`c(a, b, r)` is the even integer
+$`2 (-1)^r \operatorname{binom}(2r, 2b + 2)`. -/
 theorem zagierCoeff_of_le (b : ℕ) {a r : ℕ} (h : r ≤ a) :
     zagierCoeff a b r = 2 * (-1) ^ r * (2 * r).choose (2 * b + 2) := by
   rw [zagierCoeff_def, Nat.choose_eq_zero_of_lt (by omega : 2 * r < 2 * a + 1)]
   simp
 
-/-- For `a < r`, Zagier's coefficient is nonzero and its `2`-adic valuation is
-`v₂(binom(2r, 2a + 1)) + 1 - 2r`. The dyadic part of `c(a, b, r)` has valuation at most `0`,
-because `v₂(binom(2r, 2a + 1)) ≤ log₂(2r) < 2r`, while the integral part is even. -/
+/-- For $`a < r`, Zagier's coefficient is nonzero and its $`2`-adic valuation is
+$`v_2(\operatorname{binom}(2r, 2a + 1)) + 1 - 2r`. The dyadic part of $`c(a, b, r)` has valuation at
+most $`0`, because $`v_2(\operatorname{binom}(2r, 2a + 1)) \le \log_2(2r) < 2r`, while the integral
+part is even. -/
 private theorem zagierCoeff_ne_zero_and_padicValRat (b : ℕ) {a r : ℕ} (h : a < r) :
     zagierCoeff a b r ≠ 0 ∧ padicValRat 2 (zagierCoeff a b r) =
       (multiplicity 2 ((2 * r).choose (2 * a + 1)) : ℤ) + 1 - 2 * r := by
@@ -215,12 +224,12 @@ private theorem zagierCoeff_ne_zero_and_padicValRat (b : ℕ) {a r : ℕ} (h : a
   exact ⟨hsum, (padicValRat.add_eq_of_lt hsum hY (by exact_mod_cast mul_ne_zero two_ne_zero hZ)
     hlt).trans hvY⟩
 
-/-- For `a < r`, Zagier's coefficient `c(a, b, r)` is nonzero. -/
+/-- For $`a < r`, Zagier's coefficient $`c(a, b, r)` is nonzero. -/
 theorem zagierCoeff_ne_zero (b : ℕ) {a r : ℕ} (h : a < r) : zagierCoeff a b r ≠ 0 :=
   (zagierCoeff_ne_zero_and_padicValRat b h).1
 
-/-- For `a < r`, the `2`-adic valuation of Zagier's coefficient is
-`v₂(c(a, b, r)) = v₂(binom(2r, 2a + 1)) + 1 - 2r`. -/
+/-- For $`a < r`, the $`2`-adic valuation of Zagier's coefficient is
+$`v_2(c(a, b, r)) = v_2(\operatorname{binom}(2r, 2a + 1)) + 1 - 2r`. -/
 theorem padicValRat_two_zagierCoeff (b : ℕ) {a r : ℕ} (h : a < r) :
     padicValRat 2 (zagierCoeff a b r) =
       (multiplicity 2 ((2 * r).choose (2 * a + 1)) : ℤ) + 1 - 2 * r :=

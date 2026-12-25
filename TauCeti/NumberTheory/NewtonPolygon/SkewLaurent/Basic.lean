@@ -16,13 +16,16 @@ import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic.Ring
 
 import TauCeti.Algebra.Order.WithTop.Untop0
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton faces of skew Laurent operators
 
 For a skew Laurent operator, plot the integer exponents against the valuations of their
-coefficients. At a geometric slope `σ`, the face of the lower Newton polygon touches the
-coefficient points that minimize the tilted height `v(aᵢ) - σ * i`. Its horizontal length
+coefficients. At a geometric slope $`\sigma`, the face of the lower Newton polygon touches the
+coefficient points that minimize the tilted height $`v(a_i) - \sigma \cdot i`. Its horizontal length
 is the difference between the last and first contact indices. The face is empty for the
 zero operator and has zero length when it consists of one point.
 
@@ -32,18 +35,18 @@ there is a unique summand of least valuation. The face lengths therefore add, in
 when both factors have a face of positive length at the same slope. Multiplying by an
 invertible Laurent operator preserves these lengths.
 
-The file also exports the tilted valuation bound calculus (`SkewMonoidAlgebra.IsTiltedBound`),
-the reversal formula (`SkewMonoidAlgebra.newtonFace_invReverse`), and the singleton-face gap
-estimate.
+The file also exports the tilted valuation bound calculus
+({forward}`SkewMonoidAlgebra.IsTiltedBound`), the reversal formula
+({forward}`SkewMonoidAlgebra.newtonFace_invReverse`), and the singleton-face gap estimate.
 
 ## References
 
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), §2.2.1.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci.
-  Toulouse Math. (6) **16** (2007), §1.3, for the upper-edge convention.
+  equations*, Astérisque *355* (2013), §2.2.1.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci.
+  Toulouse Math. (6) *16* (2007), §1.3, for the upper-edge convention.
 * The commutative coefficient argument is formalized in
-  `PowerSeries.addValuation_coeff_mul_eq_add_of_lt`.
+  {name (scope := "TauCeti.NumberTheory.NewtonPolygon.Mul")}`PowerSeries.addValuation_coeff_mul_eq_add_of_lt`.
 -/
 
 public section
@@ -55,7 +58,7 @@ namespace SkewMonoidAlgebra
 variable {K : Type*} [Ring K]
 
 /-- The exponents of the coefficient points on the lower supporting line of geometric slope
-`σ`. This is the contact set of the Newton face. -/
+{lean}`σ`. This is the contact set of the Newton face. -/
 def newtonFace (P : SkewMonoidAlgebra K (Multiplicative ℤ))
     (v : AddValuation K (WithTop ℝ)) (σ : ℝ) : Set ℤ :=
   {i | ∃ c : ℝ, intSupportingValue (fun n ↦ v (P.coeff (ofAdd n))) σ = c ∧
@@ -122,8 +125,8 @@ private theorem newtonFace_single_subset {v : AddValuation K (WithTop ℝ)} {σ 
   have ha : a ≠ ofAdd i := fun h ↦ hia (by simpa using (congrArg toAdd h).symm)
   exact hcoeff (by rw [coeff_single_apply, ite_eq_right (Ne.symm ha)])
 
-/-- Shifting all coefficient valuations by a constant `c` and exponents by `k` translates the
-Newton face by `k`. -/
+/-- Shifting all coefficient valuations by a constant {lean}`c` and exponents by {lean}`k`
+translates the Newton face by {lean}`k`. -/
 theorem newtonFace_eq_image_add_of_val_shift
     {P Q : SkewMonoidAlgebra K (Multiplicative ℤ)} {v : AddValuation K (WithTop ℝ)} {γ : ℝ}
     (c : ℝ) {k : ℤ}
@@ -238,8 +241,8 @@ private theorem newtonFace_eq_singleton_of_mul_sub_nonpos
   rw [hi, WithTop.coe_lt_coe, hline i] at hlt_v
   linarith
 
-/-- If `Q` has no negative-exponent terms and its Newton face at `γ` is `{0}`, then its Newton face
-at every geometric slope `σ ≤ γ` is `{0}`. -/
+/-- If {lean}`Q` has no negative-exponent terms and its Newton face at {lean}`γ` is $`\{0\}`, then
+its Newton face at every geometric slope $`\sigma \le \gamma` is $`\{0\}`. -/
 theorem newtonFace_eq_singleton_zero_of_le {Q : SkewMonoidAlgebra K (Multiplicative ℤ)}
     {v : AddValuation K (WithTop ℝ)} {γ σ : ℝ}
     (hsupp : ∀ i : ℤ, i < 0 → Q.coeff (ofAdd i) = 0)
@@ -248,8 +251,8 @@ theorem newtonFace_eq_singleton_zero_of_le {Q : SkewMonoidAlgebra K (Multiplicat
   have h0 : (0 : ℝ) ≤ i := Int.cast_nonneg_iff.mpr (not_lt.mp fun hlt ↦ hi (hsupp i hlt))
   simpa using mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hσ) h0
 
-/-- If `R` has no terms of exponent greater than `d` and its Newton face at `γ` is `{d}`, then
-its Newton face at every geometric slope `γ ≤ σ` is `{d}`. -/
+/-- If {lean}`R` has no terms of exponent greater than {lean}`d` and its Newton face at {lean}`γ` is
+$`\{d\}`, then its Newton face at every geometric slope $`\gamma \le \sigma` is $`\{d\}`. -/
 theorem newtonFace_eq_singleton_of_ge {R : SkewMonoidAlgebra K (Multiplicative ℤ)}
     {v : AddValuation K (WithTop ℝ)} {γ σ : ℝ} {d : ℤ}
     (hsupp : ∀ i : ℤ, d < i → R.coeff (ofAdd i) = 0)
@@ -259,8 +262,8 @@ theorem newtonFace_eq_singleton_of_ge {R : SkewMonoidAlgebra K (Multiplicative �
     sub_nonpos.mpr (Int.cast_le.mpr (not_lt.mp fun hlt ↦ hi (hsupp i hlt)))
   exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hσ) hid
 
-/-- The face at geometric slope `-μ` consists of the indices of finite coefficient valuation that
-minimize `v(aᵢ) + μ i`, equivalently maximize `-v(aᵢ) - μ i` (the upper-edge convention). -/
+/-- The face at geometric slope $`-\mu` consists of the indices of finite coefficient valuation that
+minimize $`v(a_i) + \mu i`, equivalently maximize $`-v(a_i) - \mu i` (the upper-edge convention). -/
 theorem mem_newtonFace_neg_iff_upper (P : SkewMonoidAlgebra K (Multiplicative ℤ))
     (v : AddValuation K (WithTop ℝ)) (μ : ℝ) (i : ℤ) :
     i ∈ P.newtonFace v (-μ) ↔ v (P.coeff (ofAdd i)) ≠ ⊤ ∧
@@ -345,7 +348,7 @@ theorem isLeast_csInf_and_isGreatest_csSup_newtonFace {P : SkewMonoidAlgebra L (
 
 /-- The multiplicity of a geometric slope is the horizontal length of its lower Newton face.
 A singleton or empty contact set contributes zero. The module slope convention for
-`q`-difference operators uses this function at the negative of the module slope. -/
+$`q`-difference operators uses this function at the negative of the module slope. -/
 noncomputable def newtonSlopeMultiplicity (P : SkewMonoidAlgebra K (Multiplicative ℤ))
     (v : AddValuation K (WithTop ℝ)) (σ : ℝ) : ℕ :=
   (sSup (P.newtonFace v σ) - sInf (P.newtonFace v σ)).toNat
@@ -397,16 +400,16 @@ theorem newtonSlopeMultiplicity_one (v : AddValuation K (WithTop ℝ)) (σ : ℝ
     (1 : SkewMonoidAlgebra K (Multiplicative ℤ)).newtonSlopeMultiplicity v σ = 0 := by
   rw [one_def, newtonSlopeMultiplicity_single]
 
-/-- If `Q` has no negative-exponent terms and its Newton face at `γ` is `{0}`, then it has
-multiplicity zero at every geometric slope `σ ≤ γ`. -/
+/-- If {lean}`Q` has no negative-exponent terms and its Newton face at {lean}`γ` is $`\{0\}`, then
+it has multiplicity zero at every geometric slope $`\sigma \le \gamma`. -/
 theorem newtonSlopeMultiplicity_eq_zero_of_le {Q : SkewMonoidAlgebra K (Multiplicative ℤ)}
     {v : AddValuation K (WithTop ℝ)} {γ σ : ℝ}
     (hsupp : ∀ i : ℤ, i < 0 → Q.coeff (ofAdd i) = 0)
     (hface : Q.newtonFace v γ = {0}) (hσ : σ ≤ γ) : Q.newtonSlopeMultiplicity v σ = 0 := by
   rw [newtonSlopeMultiplicity_def, newtonFace_eq_singleton_zero_of_le hsupp hface hσ]; simp
 
-/-- If `R` has no terms of exponent greater than `d` and its Newton face at `γ` is `{d}`, then
-it has multiplicity zero at every geometric slope `γ ≤ σ`. -/
+/-- If {lean}`R` has no terms of exponent greater than {lean}`d` and its Newton face at {lean}`γ` is
+$`\{d\}`, then it has multiplicity zero at every geometric slope $`\gamma \le \sigma`. -/
 theorem newtonSlopeMultiplicity_eq_zero_of_ge {R : SkewMonoidAlgebra K (Multiplicative ℤ)}
     {v : AddValuation K (WithTop ℝ)} {γ σ : ℝ} {d : ℤ}
     (hsupp : ∀ i : ℤ, d < i → R.coeff (ofAdd i) = 0)
@@ -414,18 +417,18 @@ theorem newtonSlopeMultiplicity_eq_zero_of_ge {R : SkewMonoidAlgebra K (Multipli
   rw [newtonSlopeMultiplicity_def, newtonFace_eq_singleton_of_ge hsupp hface hσ]; simp
 
 /-- The tilted valuation bound predicate: every coefficient height lies on or above the line
-`i ↦ r + γ * i`. -/
+$`i \mapsto r + \gamma \cdot i`. -/
 def IsTiltedBound (v : AddValuation K (WithTop ℝ)) (γ r : ℝ)
     (f : SkewMonoidAlgebra K (Multiplicative ℤ)) : Prop :=
   ∀ i : ℤ, ((r + γ * i : ℝ) : WithTop ℝ) ≤ v (f.coeff (ofAdd i))
 
-/-- Unfolded characterization of `SkewMonoidAlgebra.IsTiltedBound`. -/
+/-- Unfolded characterization of {name}`SkewMonoidAlgebra.IsTiltedBound`. -/
 theorem isTiltedBound_iff {v : AddValuation K (WithTop ℝ)} {γ r : ℝ}
     {f : SkewMonoidAlgebra K (Multiplicative ℤ)} :
     IsTiltedBound v γ r f ↔ ∀ i : ℤ, ((r + γ * i : ℝ) : WithTop ℝ) ≤ v (f.coeff (ofAdd i)) :=
   Iff.rfl
 
-/-- Extract the coefficient bound at exponent `i` from a tilted valuation bound. -/
+/-- Extract the coefficient bound at exponent {lean}`i` from a tilted valuation bound. -/
 theorem IsTiltedBound.le {v : AddValuation K (WithTop ℝ)} {γ r : ℝ}
     {f : SkewMonoidAlgebra K (Multiplicative ℤ)} (hf : IsTiltedBound v γ r f) (i : ℤ) :
     ((r + γ * i : ℝ) : WithTop ℝ) ≤ v (f.coeff (ofAdd i)) :=
@@ -442,7 +445,7 @@ theorem isTiltedBound_iff_coe_le_intSupportingValue {v : AddValuation K (WithTop
 theorem isTiltedBound_zero (v : AddValuation K (WithTop ℝ)) (γ r : ℝ) :
     IsTiltedBound v γ r (0 : SkewMonoidAlgebra K (Multiplicative ℤ)) := fun _ ↦ by simp
 
-/-- The identity operator satisfies the tilted valuation bound with intercept `0`. -/
+/-- The identity operator satisfies the tilted valuation bound with intercept $`0`. -/
 @[simp]
 theorem isTiltedBound_one (v : AddValuation K (WithTop ℝ)) (γ : ℝ) :
     IsTiltedBound v γ 0 (1 : SkewMonoidAlgebra K (Multiplicative ℤ)) := fun i ↦ by
@@ -486,8 +489,8 @@ theorem isTiltedBound_filter {v : AddValuation K (WithTop ℝ)} {γ r : ℝ}
   split_ifs
   exacts [hf i, by simp]
 
-/-- Right multiplication by a unit monomial `single a 1` shifts the intercept of a tilted
-valuation bound by `-γ * a.toAdd`. -/
+/-- Right multiplication by a unit monomial {lean}`single a 1` shifts the intercept of a tilted
+valuation bound by {lean}`-γ * a.toAdd`. -/
 theorem isTiltedBound_mul_single_one [MulSemiringAction (Multiplicative ℤ) K]
     {v : AddValuation K (WithTop ℝ)} {γ r : ℝ} (a : Multiplicative ℤ)
     {f : SkewMonoidAlgebra K (Multiplicative ℤ)} (hf : IsTiltedBound v γ r f) :
@@ -530,8 +533,8 @@ theorem isTiltedBound_mul [MulSemiringAction (Multiplicative ℤ) K]
   exact add_le_add (by simpa [ofAdd_toAdd] using hf a.toAdd)
     (by simpa [ofAdd_sub, ofAdd_toAdd] using hg (i - a.toAdd))
 
-/-- If a coefficient at `d` has valuation `0` and all other coefficients lie strictly above the
-line of slope `γ` through `(d, 0)`, then the Newton face at `γ` is `{d}`. -/
+/-- If a coefficient at {lean}`d` has valuation $`0` and all other coefficients lie strictly above
+the line of slope {lean}`γ` through $`(d, 0)`, then the Newton face at {lean}`γ` is $`\{d\}`. -/
 theorem newtonFace_eq_singleton_of_isTiltedBound_val_zero
     {P : SkewMonoidAlgebra K (Multiplicative ℤ)} {v : AddValuation K (WithTop ℝ)}
     {γ ε : ℝ} {d : ℤ} (hε : 0 < ε) (hv0 : v (P.coeff (ofAdd d)) = 0)
@@ -550,8 +553,8 @@ theorem newtonFace_eq_singleton_of_isTiltedBound_val_zero
   rw [hi, WithTop.coe_le_coe] at hbi
   linarith
 
-/-- If `Q - 1` satisfies a positive tilted valuation bound at slope `γ`, then `Q` has Newton
-face `{0}` at `γ` and nonzero constant coefficient. -/
+/-- If $`Q - 1` satisfies a positive tilted valuation bound at slope {lean}`γ`, then {lean}`Q` has
+Newton face $`\{0\}` at {lean}`γ` and nonzero constant coefficient. -/
 theorem newtonFace_eq_singleton_zero_of_isTiltedBound_sub_one
     {Q : SkewMonoidAlgebra K (Multiplicative ℤ)} {v : AddValuation K (WithTop ℝ)}
     {γ ε : ℝ} (hε : 0 < ε) (hb : IsTiltedBound v γ ε (Q - 1)) :
@@ -822,11 +825,11 @@ theorem newtonSlopeMultiplicity_mul (hP : P ≠ 0) (hQ : Q ≠ 0) :
   newtonSlopeMultiplicity_mul_of_exists_ne_top hv
     (exists_valuation_coeff_ne_top hP v) (exists_valuation_coeff_ne_top hQ v)
 
-/-- Scaling an operator with no negative terms and Newton face `{0}` at `γ` on the left by the
-inverse of its constant coefficient keeps it without negative terms and with face `{0}`, and
-makes its constant coefficient one. This is the normalization used before splitting off the
-contact term with `exists_pos_isTiltedBound_sub_single_of_newtonFace_eq_singleton`. The scalar
-sits at `Φ⁰` (exponent `0`), where the coefficient action is trivial. -/
+/-- Scaling an operator with no negative terms and Newton face $`\{0\}` at {lean}`γ` on the left by
+the inverse of its constant coefficient keeps it without negative terms and with face $`\{0\}`, and
+makes its constant coefficient one. This is the normalization used before splitting off the contact
+term with {forward}`exists_pos_isTiltedBound_sub_single_of_newtonFace_eq_singleton`. The scalar sits
+at $`\Phi^0` (exponent $`0`), where the coefficient action is trivial. -/
 theorem coeff_and_newtonFace_single_inv_mul {γ : ℝ}
     (hs : ∀ i : ℤ, i < 0 → P.coeff (ofAdd i) = 0) (hface : P.newtonFace v γ = {0}) :
     (∀ i : ℤ, i < 0 → (single 1 (P.coeff 1)⁻¹ * P).coeff (ofAdd i) = 0) ∧
@@ -883,8 +886,8 @@ end DivisionRing
 
 /-! ### Equivariant coefficient maps -/
 
-/-- An equivariant coefficient map that scales valuations by a positive factor `r` preserves
-Newton faces after scaling the geometric slope by `r`. -/
+/-- An equivariant coefficient map that scales valuations by a positive factor {lean}`r` preserves
+Newton faces after scaling the geometric slope by {lean}`r`. -/
 theorem newtonFace_mapRingHom {K L : Type*} [Ring K] [Ring L]
     [MulSemiringAction (Multiplicative ℤ) K] [MulSemiringAction (Multiplicative ℤ) L]
     (f : K →+*[Multiplicative ℤ] L)
@@ -903,8 +906,8 @@ theorem newtonFace_mapRingHom {K L : Type*} [Ring K] [Ring L]
       r * (-(vK (P.coeff (ofAdd i))).untop₀ - -σ * (i : ℝ)) := by ring
   rw [hL, hR]; exact mul_le_mul_iff_right₀ hr
 
-/-- An equivariant coefficient map that scales valuations by a positive factor `r` preserves
-Newton slope multiplicities after scaling the geometric slope by `r`. -/
+/-- An equivariant coefficient map that scales valuations by a positive factor {lean}`r` preserves
+Newton slope multiplicities after scaling the geometric slope by {lean}`r`. -/
 theorem newtonSlopeMultiplicity_mapRingHom {K L : Type*} [Ring K] [Ring L]
     [MulSemiringAction (Multiplicative ℤ) K] [MulSemiringAction (Multiplicative ℤ) L]
     (f : K →+*[Multiplicative ℤ] L)

@@ -11,34 +11,37 @@ import TauCeti.FieldTheory.GaloisGroups.Symmetric.Realization
 import TauCeti.GroupTheory.AlmostConjugate.GassmannPair
 import TauCeti.NumberTheory.NumberField.ArithmeticEquivalence.Basic
 import TauCeti.NumberTheory.NumberField.SplittingField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonisomorphic arithmetically equivalent number fields
 
-Realizing `S₁₆` as a Galois group over `ℚ`
-(`TauCeti.exists_monic_int_polynomial_hasFullSymmetricGaloisGroup`) and pulling back the
-non-conjugate almost-conjugate pair of order `16` in `S₁₆` (`TauCeti.exists_S16_gassmann_pair`)
-yields two nonisomorphic number fields with the same Dedekind zeta coefficients
-(`TauCeti.exists_dedekindZetaCoeff_eq_not_isomorphic`), since fixed fields of subgroups of a finite
-Galois extension are isomorphic exactly when the subgroups are conjugate
-(`Subgroup.nonempty_fixedField_algEquiv_iff_exists_map_conj_eq`).
+Realizing $`S_{16}` as a Galois group over $`\mathbb{Q}`
+({name}`TauCeti.exists_monic_int_polynomial_hasFullSymmetricGaloisGroup`) and pulling back the
+non-conjugate almost-conjugate pair of order $`16` in $`S_{16}`
+({name}`TauCeti.exists_S16_gassmann_pair`) yields two nonisomorphic number fields with the same
+Dedekind zeta coefficients ({forward}`TauCeti.exists_dedekindZetaCoeff_eq_not_isomorphic`), since
+fixed fields of subgroups of a finite Galois extension are isomorphic exactly when the subgroups are
+conjugate ({name}`Subgroup.nonempty_fixedField_algEquiv_iff_exists_map_conj_eq`).
 
 ## Main results
 
-* `TauCeti.exists_dedekindZetaCoeff_eq_not_isomorphic`: existence of two nonisomorphic number
-  fields with the same Dedekind zeta coefficients.
+* {forward}`TauCeti.exists_dedekindZetaCoeff_eq_not_isomorphic`: existence of two nonisomorphic
+  number fields with the same Dedekind zeta coefficients.
 
 ## References
 
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory **9** (1977), 342–360.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory *9* (1977), 342–360.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Nonisomorphic number fields with the same zeta function** (Gassmann). There exist two number
+/-- *Nonisomorphic number fields with the same zeta function* (Gassmann). There exist two number
 fields with the same number of integral ideals of every absolute norm that are not isomorphic. -/
 theorem exists_dedekindZetaCoeff_eq_not_isomorphic :
     ∃ (K L : Type) (_ : Field K) (_ : Field L) (_ : NumberField K) (_ : NumberField L),

@@ -10,68 +10,73 @@ public import TauCeti.NumberTheory.NewtonPolygon.Slopes
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.NumberTheory.NewtonPolygon.ActiveFace
 import TauCeti.NumberTheory.NewtonPolygon.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope multiplicities of Newton polygons of power series
 
 The Newton polygon of a power series can have infinitely many finite unit edges, so its finite
-slopes do not form a multiset. Instead, the *multiplicity* of a real slope `σ`,
-`PowerSeries.newtonSlopeMultiplicity f v σ`, is the number of finite unit edges of slope `σ`.
-When the polygon has a finite face of slope `σ`, the multiplicity is the width of that face
-(`PowerSeries.newtonSlopeMultiplicity_eq_of_isFiniteFace`). For a polynomial it is the
-multiplicity of `σ` in the finite slope multiset `Polynomial.newtonSlopes`
-(`Polynomial.newtonSlopeMultiplicity_coe`). The substitution `X ↦ c X` shifts every slope by
-the valuation of `c`, with the same multiplicities (`PowerSeries.newtonSlopeMultiplicity_rescale`).
-A power `(X - C x) ^ h` has the single slope `-v x`, with multiplicity `h`
-(`PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`). Mapping the coefficients along a ring
-homomorphism compatible with the valuations preserves the multiplicities
-(`PowerSeries.newtonSlopeMultiplicity_map`). When only finitely many finite unit edges have slope
-at most `c`, their number is the sum of the multiplicities of the slopes at most `c`
-(`PowerSeries.ncard_setOf_unitSlope_newtonPolygon_le`); for a polynomial this sum is the number of
-its finite slopes at most `c` (`Polynomial.finsum_mem_Iic_newtonSlopeMultiplicity_coe`).
+slopes do not form a multiset. Instead, the _multiplicity_ of a real slope $`\sigma`,
+$`\operatorname{newtonSlopeMultiplicity}(f, v, \sigma)`, is the number of finite unit edges of slope
+$`\sigma`. When the polygon has a finite face of slope $`\sigma`, the multiplicity is the width of
+that face ({forward}`PowerSeries.newtonSlopeMultiplicity_eq_of_isFiniteFace`). For a polynomial it
+is the multiplicity of $`\sigma` in the finite slope multiset {name}`Polynomial.newtonSlopes`
+({forward}`Polynomial.newtonSlopeMultiplicity_coe`). The substitution $`X \mapsto c X` shifts every
+slope by the valuation of $`c`, with the same multiplicities
+({forward}`PowerSeries.newtonSlopeMultiplicity_rescale`). A power $`(X - C x)^h` has the single
+slope $`-v(x)`, with multiplicity $`h` ({forward}`PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`).
+Mapping the coefficients along a ring homomorphism compatible with the valuations preserves the
+multiplicities ({forward}`PowerSeries.newtonSlopeMultiplicity_map`). When only finitely many finite
+unit edges have slope at most $`c`, their number is the sum of the multiplicities of the slopes at
+most $`c` ({forward}`PowerSeries.ncard_setOf_unitSlope_newtonPolygon_le`); for a polynomial this sum
+is the number of its finite slopes at most $`c`
+({forward}`Polynomial.finsum_mem_Iic_newtonSlopeMultiplicity_coe`).
 
-Fix a real additive valuation `v` on a normed division ring and a base `b > 1` with
-`‖x‖ = b ^ (-(v x).untop₀)` for nonzero `x`. A nonzero entire series has a finite face of every
-slope (`PowerSeries.IsEntire.exists_isFiniteFace_newtonPolygon`), and the Newton polygon of a
+Fix a real additive valuation $`v` on a normed division ring and a base $`b > 1` with
+$`\|x\| = b^{-v(x)}` for nonzero $`x`. A nonzero entire series has a finite face of every
+slope ({name}`PowerSeries.IsEntire.exists_isFiniteFace_newtonPolygon`), and the Newton polygon of a
 product of entire series is the Minkowski sum of those of the factors. Hence multiplicities of
 slopes add under multiplication of nonzero entire series
-(`PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`).
+({forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`).
 
-Fredholm determinants `det (1 - T u)` of compact operators are nonzero entire series, and these
+Fredholm determinants $`\det(1 - T(u))` of compact operators are nonzero entire series, and these
 multiplicities are the slope multiplicities of their Newton polygons.
 
 ## Main definitions
 
-* `PowerSeries.newtonSlopeMultiplicity f v σ`: the number of finite unit edges of slope `σ` of
-  the Newton polygon of `f`.
+* $`\operatorname{newtonSlopeMultiplicity}(f, v, \sigma)`: the number of finite unit edges of slope
+  $`\sigma` of the Newton polygon of $`f`.
 
 ## Main results
 
-* `PowerSeries.newtonSlopeMultiplicity_eq_of_isFiniteFace`: the multiplicity is the width of the
-  finite face.
-* `PowerSeries.newtonSlopeMultiplicity_eq_ncard_of_heights_eq`: for a polygon given by infinite
-  slope data, the multiplicity counts the indices of that slope.
-* `Polynomial.newtonSlopeMultiplicity_coe`: comparison with the finite slope multiset of a
+* {forward}`PowerSeries.newtonSlopeMultiplicity_eq_of_isFiniteFace`: the multiplicity is the width
+  of the finite face.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_eq_ncard_of_heights_eq`: for a polygon given by
+  infinite slope data, the multiplicity counts the indices of that slope.
+* {forward}`Polynomial.newtonSlopeMultiplicity_coe`: comparison with the finite slope multiset of a
   polynomial.
-* `PowerSeries.newtonSlopeMultiplicity_rescale`: rescaling the variable shifts the slopes.
-* `PowerSeries.newtonSlopeMultiplicity_map`: valuation-compatible coefficient maps preserve the
-  multiplicities.
-* `PowerSeries.ncard_setOf_unitSlope_newtonPolygon_le`: the number of finite unit edges of slope
-  at most a cutoff is the sum of the multiplicities of the slopes below it.
-* `Polynomial.finsum_mem_Iic_newtonSlopeMultiplicity_coe`: for a polynomial, that sum counts its
-  finite slopes at most the cutoff.
-* `PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`: the power `(X - C x) ^ h` has the slope
-  `-v x` with multiplicity `h`.
-* `PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`: multiplicities add under multiplication.
-* `PowerSeries.newtonSlopeMultiplicity_mul_of_lt_radius`: multiplicities add for series bounded
-  on a common disc of radius `s` at slopes `σ` with `b ^ σ < s`.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_rescale`: rescaling the variable shifts the slopes.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_map`: valuation-compatible coefficient maps preserve
+  the multiplicities.
+* {forward}`PowerSeries.ncard_setOf_unitSlope_newtonPolygon_le`: the number of finite unit edges of
+  slope at most a cutoff is the sum of the multiplicities of the slopes below it.
+* {forward}`Polynomial.finsum_mem_Iic_newtonSlopeMultiplicity_coe`: for a polynomial, that sum
+  counts its finite slopes at most the cutoff.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_X_sub_C_pow`: the power $`(X - C x)^h` has the slope
+  $`-v(x)` with multiplicity $`h`.
+* {forward}`PowerSeries.IsEntire.newtonSlopeMultiplicity_mul`: multiplicities add under
+  multiplication.
+* {forward}`PowerSeries.newtonSlopeMultiplicity_mul_of_lt_radius`: multiplicities add for series
+  bounded on a common disc of radius $`s` at slopes $`\sigma` with $`b^{\sigma} < s`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -84,10 +89,10 @@ section Ring
 
 variable {R : Type*} [Ring R] (f : R⟦X⟧) (v : AddValuation R (WithTop ℝ))
 
-/-- The multiplicity of a real slope `σ` in the Newton polygon of `f`: the number of its finite
-unit edges of slope `σ`. It is `0` when `σ` is not a finite slope. If infinitely many unit edges
-have slope `σ`, as along a terminal ray, it is the junk value `0` of `Set.ncard`; this does not
-happen for nonzero entire series. -/
+/-- The multiplicity of a real slope {lean}`σ` in the Newton polygon of {lean}`f`: the number of its
+finite unit edges of slope {lean}`σ`. It is $`0` when {lean}`σ` is not a finite slope. If infinitely
+many unit edges have slope {lean}`σ`, as along a terminal ray, it is the junk value $`0` of
+{name}`Set.ncard`; this does not happen for nonzero entire series. -/
 noncomputable def newtonSlopeMultiplicity (σ : ℝ) : ℕ :=
   {n | n ∈ finiteEdges (f.newtonPolygon v) ∧ unitSlope (f.newtonPolygon v) n = σ}.ncard
 
@@ -111,14 +116,15 @@ theorem newtonSlopeMultiplicity_map {S : Type*} [Ring S] (φ : R →+* S)
 
 variable {f v}
 
-/-- The multiplicity of the slope of a finite face is the width `u - l` of the face. -/
+/-- The multiplicity of the slope of a finite face is the width $`u - l` of the face. -/
 theorem newtonSlopeMultiplicity_eq_of_isFiniteFace {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     f.newtonSlopeMultiplicity v σ = u - l :=
   hface.ncard_setOf_unitSlope_eq (f.isConvexSeq_newtonPolygon v)
 
-/-- If the Newton polygon of `f` is represented by infinite slope data `d`, the multiplicity of a
-slope `σ` is the number of indices `i` with `d.slope i = σ`. -/
+/-- If the Newton polygon of {lean}`f` is represented by infinite slope data {lean}`d`, the
+multiplicity of a slope {lean}`σ` is the number of indices $`i` with {lean}`d.slope` at $`i` equal
+to {lean}`σ`. -/
 theorem newtonSlopeMultiplicity_eq_ncard_of_heights_eq {d : InfiniteSlopeData ℝ}
     (hd : d.heights = f.newtonPolygon v) (σ : ℝ) :
     f.newtonSlopeMultiplicity v σ = {i | d.slope i = σ}.ncard := by
@@ -136,8 +142,9 @@ theorem newtonSlopeMultiplicity_eq_ncard_of_heights_eq {d : InfiniteSlopeData �
       exact ⟨⟨by omega, by omega⟩, by rwa [InfiniteSlopeData.unitSlope_heights]⟩
   rw [newtonSlopeMultiplicity_def, himage, Set.ncard_image_of_injective _ (add_right_injective _)]
 
-/-- **Cutoff counts.** If only finitely many finite unit edges of the Newton polygon of `f` have
-slope at most `c`, their number is the sum of the multiplicities of the slopes at most `c`. -/
+/-- *Cutoff counts.* If only finitely many finite unit edges of the Newton polygon of {lean}`f` have
+slope at most {lean}`c`, their number is the sum of the multiplicities of the slopes at most
+{lean}`c`. -/
 theorem ncard_setOf_unitSlope_newtonPolygon_le {c : ℝ}
     (hc : {n | n ∈ finiteEdges (f.newtonPolygon v) ∧ unitSlope (f.newtonPolygon v) n ≤ c}.Finite) :
     {n | n ∈ finiteEdges (f.newtonPolygon v) ∧ unitSlope (f.newtonPolygon v) n ≤ c}.ncard =
@@ -173,8 +180,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {v : AddValuation R (WithTop ℝ)}
 
-/-- The substitution `X ↦ c X` shifts every finite slope by the valuation of `c` and preserves
-the multiplicities. -/
+/-- The substitution $`X \mapsto c X` shifts every finite slope by the valuation of {lean}`c` and
+preserves the multiplicities. -/
 theorem newtonSlopeMultiplicity_rescale (f : R⟦X⟧) {c : R} (hc : v c ≠ ⊤) (σ : ℝ) :
     (rescale c f).newtonSlopeMultiplicity v (σ + (v c).untop₀) =
       f.newtonSlopeMultiplicity v σ := by
@@ -198,8 +205,9 @@ variable {K : Type*} [NormedDivisionRing K] (v : AddValuation K (WithTop ℝ)) {
 
 include hb hv
 
-/-- **Multiplicities add under products.** For nonzero entire series, the multiplicity of every
-slope in the Newton polygon of `f * g` is the sum of its multiplicities for `f` and `g`. -/
+/-- *Multiplicities add under products.* For nonzero entire series, the multiplicity of every slope
+in the Newton polygon of $`f \cdot g` is the sum of its multiplicities for {lean}`f` and {lean}`g`.
+-/
 theorem IsEntire.newtonSlopeMultiplicity_mul (hf : f.IsEntire) (hg : g.IsEntire) (hf0 : f ≠ 0)
     (hg0 : g ≠ 0) (σ : ℝ) :
     (f * g).newtonSlopeMultiplicity v σ =
@@ -216,10 +224,10 @@ theorem IsEntire.newtonSlopeMultiplicity_mul (hf : f.IsEntire) (hg : g.IsEntire)
 
 end Entire
 
-/-- At a slope `σ` satisfying `b ^ σ < s`, slope multiplicities add under multiplication of
-nonzero power series on a common disc of radius `s`. Here `b > 1` and the norm agrees with the
-valuation by `‖x‖ = b ^ (-(v x).untop₀)` for nonzero `x`; it suffices that both series have
-bounded weighted coefficients at `s`, as is the case for restricted series. See Lazard, §1,
+/-- At a slope {lean}`σ` satisfying $`b^{\sigma} < s`, slope multiplicities add under multiplication
+of nonzero power series on a common disc of radius {lean}`s`. Here $`b > 1` and the norm agrees with
+the valuation by $`\|x\| = b^{-v(x)}` for nonzero $`x`; it suffices that both series have
+bounded weighted coefficients at {lean}`s`, as is the case for restricted series. See Lazard, §1,
 Proposition 1. -/
 theorem newtonSlopeMultiplicity_mul_of_lt_radius {K : Type*} [NormedDivisionRing K]
     (f : K⟦X⟧) (v : AddValuation K (WithTop ℝ)) {g : K⟦X⟧} {b s σ : ℝ} (hb : 1 < b)
@@ -257,9 +265,9 @@ theorem newtonSlopeMultiplicity_coe (σ : ℝ) :
   simp_rw [PowerSeries.newtonSlopeMultiplicity_def, newtonPolygon_coe,
     Multiset.count_eq_card_filter_eq, card_filter_newtonSlopes, eq_comm]
 
-/-- **Cutoff counts of a polynomial.** The sum of the multiplicities of the slopes at most `σ` of
-the Newton polygon of a polynomial is the number of its finite slopes at most `σ`, counted with
-multiplicity. -/
+/-- *Cutoff counts of a polynomial.* The sum of the multiplicities of the slopes at most {lean}`σ`
+of the Newton polygon of a polynomial is the number of its finite slopes at most {lean}`σ`, counted
+with multiplicity. -/
 theorem finsum_mem_Iic_newtonSlopeMultiplicity_coe (σ : ℝ) :
     ∑ᶠ s ∈ Set.Iic σ, (p : PowerSeries R).newtonSlopeMultiplicity v s =
       ((p.newtonSlopes v).filter (· ≤ σ)).card := by
@@ -275,7 +283,7 @@ namespace PowerSeries
 
 variable {R : Type*} [Ring R] (v : AddValuation R (WithTop ℝ))
 
-/-- The constant series `1` has no finite slopes. -/
+/-- The constant series $`1` has no finite slopes. -/
 @[simp]
 theorem newtonSlopeMultiplicity_one (σ : ℝ) : (1 : R⟦X⟧).newtonSlopeMultiplicity v σ = 0 := by
   rw [← Polynomial.coe_one, Polynomial.newtonSlopeMultiplicity_coe, ← Polynomial.C_1,
@@ -287,8 +295,8 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R] (v : AddValuation R (WithTop ℝ))
 
-/-- If only zero has infinite valuation and `v x = -σ`, the power `(X - C x) ^ h` has the slope
-`σ` with multiplicity `h`. -/
+/-- If only zero has infinite valuation and {lean}`v x = -σ`, the power {lean}`(X - C x) ^ h` has
+the slope {lean}`σ` with multiplicity {lean}`h`. -/
 theorem newtonSlopeMultiplicity_X_sub_C_pow (hv : ∀ x, v x = ⊤ → x = 0) {x : R} {σ : ℝ}
     (hx : v x = ((-σ : ℝ) : WithTop ℝ)) (h : ℕ) :
     ((X - C x) ^ h : R⟦X⟧).newtonSlopeMultiplicity v σ = h := by
@@ -304,8 +312,8 @@ theorem newtonSlopeMultiplicity_X_sub_C_pow (hv : ∀ x, v x = ⊤ → x = 0) {x
     Multiset.filter_eq_self.mpr fun y hy ↦ (Multiset.eq_of_mem_replicate hy).symm ▸ hx0,
     Multiset.map_replicate, hx, WithTop.untop₀_coe, neg_neg, Multiset.count_replicate_self]
 
-/-- If only zero has infinite valuation and `v x = -σ`, the linear factor `X - C x` has the slope
-`σ` with multiplicity one. -/
+/-- If only zero has infinite valuation and {lean}`v x = -σ`, the linear factor {lean}`X - C x` has
+the slope {lean}`σ` with multiplicity one. -/
 theorem newtonSlopeMultiplicity_X_sub_C (hv : ∀ x, v x = ⊤ → x = 0) {x : R} {σ : ℝ}
     (hx : v x = ((-σ : ℝ) : WithTop ℝ)) :
     (X - C x : R⟦X⟧).newtonSlopeMultiplicity v σ = 1 := by

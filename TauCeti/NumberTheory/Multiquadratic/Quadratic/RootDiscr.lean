@@ -12,6 +12,8 @@ import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
 
+set_option doc.verso true
+
 /-!
 # Root discriminant bounds from quadratic subfields
 
@@ -27,8 +29,8 @@ namespace TauCeti.Multiquadratic
 open _root_.IntermediateField
 open _root_.NumberField (rootDiscr)
 
-/-- A field containing a square root of a squarefree integer `d` has root discriminant at least
-the square root of the absolute value of `fundamentalDiscriminant d`. -/
+/-- A field containing a square root of a squarefree integer {lean}`d` has root discriminant at
+least the square root of the absolute value of {lean}`fundamentalDiscriminant d`. -/
 theorem sqrt_abs_fundamentalDiscriminant_le_rootDiscr_of_sq_eq
     {E : Type*} [Field E] [NumberField E] {d : ℤ} (hsf : Squarefree d)
     {z : E} (hz : z ^ 2 = algebraMap ℤ E d) :

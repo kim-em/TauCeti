@@ -9,59 +9,63 @@ public import TauCeti.NumberTheory.Multiquadratic.MultiquadraticSplitting
 public import TauCeti.NumberTheory.Multiquadratic.ResidueDegree
 public import TauCeti.RingTheory.DedekindDomain.ConjugateFactorization
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate-product factorizations in a multiquadratic field
 
-Let `K = ℚ(√d₁, …, √dₙ)` be generated over `ℚ` by square roots `r i` of integers `d i`, let `σ`
-be an automorphism of `K`, and let `m` be a product of odd primes dividing none of the `d i`. This
-file counts the ideals `𝔄` of `𝓞 K` whose product with its `σ`-conjugate is the prescribed ideal
-`(m)`:
+Let $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` be generated over $`\mathbb{Q}` by square
+roots $`r(i)` of integers $`d(i)`, let $`\sigma` be an automorphism of $`K`, and let $`m` be a
+product of odd primes dividing none of the $`d(i)`. This file counts the ideals $`\mathfrak{A}` of
+$`\mathcal{O} K` whose product with its $`\sigma`-conjugate is the prescribed ideal $`(m)`:
 
-`#{𝔄 : 𝔄 · σ𝔄 = (m)} = 2 ^ (g / 2)`,
+$`\#\{\mathfrak{A} : \mathfrak{A} \cdot \sigma\mathfrak{A} = (m)\} = 2^{g / 2}`,
 
-where `g` is the number of primes of `𝓞 K` above `m`. The count is exact, and the hypothesis that
-makes it nonzero is arithmetic: some radicand `d i` is a quadratic residue modulo every prime
-dividing `m` while `σ` moves its square root `r i`.
+where $`g` is the number of primes of $`\mathcal{O} K` above $`m`. The count is exact, and the
+hypothesis that makes it nonzero is arithmetic: some radicand $`d(i)` is a quadratic residue modulo
+every prime dividing $`m` while $`\sigma` moves its square root $`r(i)`.
 
-Two inputs combine. The unramifiedness of such an `m` makes `(m)` the squarefree product of the
-primes above it (`TauCeti.NumberField.span_natCast_eq_prod_primesOverFinset`, fed by
-`isUnramifiedAt_of_forall_not_dvd`), so the combinatorial count
-`TauCeti.ncard_setOf_mul_map_eq_prod` applies once `σ` is known to act on that set of primes as a
-fixed-point-free involution. Fixed-point-freeness is where the arithmetic enters: an automorphism
-that fixes a prime `Q` above `p` lies in the decomposition group of `Q`, and the decomposition
-group fixes the square root of every quadratic residue mod `p`
-(`NumberField.map_eq_self_of_legendreSym_eq_one`). Involutivity is automatic, since a
-multiquadratic Galois group has exponent two. Only the count is recorded here; which ideals they
-are — the products over the transversals of the conjugate pairs — is `TauCeti.mul_map_eq_prod_iff`,
-applied to the same set of primes.
+Two inputs combine. The unramifiedness of such an $`m` makes $`(m)` the squarefree product of the
+primes above it ({name}`TauCeti.NumberField.span_natCast_eq_prod_primesOverFinset`, fed by
+{name (full := TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd)}`isUnramifiedAt_of_forall_not_dvd`),
+so the combinatorial count {name}`TauCeti.ncard_setOf_mul_map_eq_prod` applies once $`\sigma` is
+known to act on that set of primes as a fixed-point-free involution. Fixed-point-freeness is where
+the arithmetic enters: an automorphism that fixes a prime $`Q` above $`p` lies in the decomposition
+group of $`Q`, and the decomposition group fixes the square root of every quadratic residue mod $`p`
+({name}`NumberField.map_eq_self_of_legendreSym_eq_one`). Involutivity is automatic, since a
+multiquadratic Galois group has exponent two. Only the count is recorded here; which ideals they are
+— the products over the transversals of the conjugate pairs — is
+{name}`TauCeti.mul_map_eq_prod_iff`, applied to the same set of primes.
 
-The intended reading is the imaginary one: with `d i = -1`, so that `r i` is a square root of `-1`
-and `σ` is the sign change on it, the residue condition becomes the congruence `p ≡ 1 (mod 4)`.
-That is the CM-field source of many ideals with a prescribed conjugate product, and for a
-realization inside `ℂ` with the remaining square roots real the sign change is complex
-conjugation.
+The intended reading is the imaginary one: with $`d(i) = -1`, so that $`r(i)` is a square root of
+$`-1` and $`\sigma` is the sign change on it, the residue condition becomes the congruence
+$`p \equiv 1 (\operatorname{mod}(4))`. That is the CM-field source of many ideals with a prescribed
+conjugate product, and for a realization inside $`\mathbb{C}` with the remaining square roots real
+the sign change is complex conjugation.
 
 ## Provenance
 
-The statement being generalised is `exists_transversal_family` together with
-`exists_ideal_family` in
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
-L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, which produce at
-least `2 ^ (t · 2 ^ (g-1))` ideals `𝔄` with `𝔄 · 𝔄* = (m)` in one concrete CM field
-`ℚ(i, √q₀, …, √q_{g-1})`. The combinatorial half of that argument is
-`TauCeti.ncard_setOf_mul_map_eq_prod`; this file supplies the arithmetic half for an arbitrary
+The statement being generalised is the source's transversal-family lemma together with the source's
+ideal-family lemma in [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance),
+the formalization of L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture,
+which produce at least $`2^{t \cdot 2^{g-1}}` ideals $`\mathfrak{A}` with
+$`\mathfrak{A} \cdot \mathfrak{A}^* = (m)` in one concrete CM field
+$`\mathbb{Q}(i, \sqrt{q}_0, \ldots, \sqrt{q}_{g-1})`. The combinatorial half of that argument is
+{name}`TauCeti.ncard_setOf_mul_map_eq_prod`; this file supplies the arithmetic half for an arbitrary
 multiquadratic field and turns the lower bound into an exact count.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.ncard_setOf_mul_smul_eq_span_prod`: the conjugate-product count at a
-  squarefree product of rational primes, and
-  `TauCeti.Multiquadratic.ncard_setOf_mul_smul_eq_span_natCast` at a single prime.
-* `TauCeti.Multiquadratic.exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod`: the sign change on
-  the square root of a radicand that is a residue modulo every prime of `T` realizes the count,
-  and `TauCeti.Multiquadratic.exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod_of_eq_neg_one`
-  reads that off for the radicand `-1` and primes `q ≡ 1 (mod 4)`.
+* {forward}`TauCeti.Multiquadratic.ncard_setOf_mul_smul_eq_span_prod`: the conjugate-product count
+  at a squarefree product of rational primes, and
+  {forward}`TauCeti.Multiquadratic.ncard_setOf_mul_smul_eq_span_natCast` at a single prime.
+* {forward}`TauCeti.Multiquadratic.exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod`: the sign
+  change on the square root of a radicand that is a residue modulo every prime of $`T` realizes the
+  count, and
+  {forward}`TauCeti.Multiquadratic.exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod_of_eq_neg_one`
+  reads that off for the radicand $`-1` and primes $`q \equiv 1 (\operatorname{mod}(4))`.
 -/
 
 public section
@@ -78,12 +82,13 @@ private theorem span_intCast_ne_bot : (span {(p : ℤ)} : Ideal ℤ) ≠ ⊥ := 
   have hpne : (p : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   simpa [Ideal.span_singleton_eq_bot] using hpne
 
-/-- **The conjugate-product count at a squarefree product of rational primes.** Let `K` be
-generated over `ℚ` by square roots `r i` of integers `d i`, let `T` be a finite set of odd primes
-dividing none of them, and let `σ` be an automorphism of `K` moving the square root `r i` of a
-radicand `d i` which is a quadratic residue modulo every member of `T`. Then the ideals `𝔄` of
-`𝓞 K` with `𝔄 · σ𝔄 = (∏ q ∈ T, q)` number exactly `2 ^ (g / 2)`, where `g` is the total number of
-primes of `𝓞 K` above the members of `T`. -/
+/-- *The conjugate-product count at a squarefree product of rational primes.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots {lean}`r i` of integers {lean}`d i`, let {lean}`T` be a
+finite set of odd primes dividing none of them, and let {lean}`σ` be an automorphism of {lean}`K`
+moving the square root {lean}`r i` of a radicand {lean}`d i` which is a quadratic residue modulo
+every member of {lean}`T`. Then the ideals $`\mathfrak{A}` of {lean}`𝓞 K` with
+$`\mathfrak{A} \cdot \sigma\mathfrak{A} = (\prod_{q \in T} q)` number exactly $`2^{g / 2}`, where
+$`g` is the total number of primes of {lean}`𝓞 K` above the members of {lean}`T`. -/
 theorem ncard_setOf_mul_smul_eq_span_prod
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i)) (htop : adjoin ℚ (Set.range r) = ⊤)
     {T : Finset ℕ} (hT : ∀ q ∈ T, q.Prime) (hodd : ∀ q ∈ T, q ≠ 2)
@@ -150,11 +155,12 @@ theorem ncard_setOf_mul_smul_eq_span_prod
   rw [hcard, ← hprod]
   simpa only [Ideal.pointwise_smul_def] using hkey
 
-/-- **The conjugate-product count at one rational prime.** The case of a single prime of
-`ncard_setOf_mul_smul_eq_span_prod`: for an odd prime `p` dividing no radicand and an automorphism
-`σ` moving the square root `r i` of a radicand which is a quadratic residue mod `p`, the ideals
-`𝔄` of `𝓞 K` with `𝔄 · σ𝔄 = (p)` number exactly `2 ^ (g / 2)`, where `g` is the number of primes
-above `p`: one for each choice of a prime from each `σ`-conjugate pair. -/
+/-- *The conjugate-product count at one rational prime.* The case of a single prime of
+{name}`ncard_setOf_mul_smul_eq_span_prod`: for an odd prime {lean}`p` dividing no radicand and an
+automorphism {lean}`σ` moving the square root {lean}`r i` of a radicand which is a quadratic residue
+mod {lean}`p`, the ideals $`\mathfrak{A}` of {lean}`𝓞 K` with
+$`\mathfrak{A} \cdot \sigma\mathfrak{A} = (p)` number exactly $`2^{g / 2}`, where $`g` is the number
+of primes above {lean}`p`: one for each choice of a prime from each {lean}`σ`-conjugate pair. -/
 theorem ncard_setOf_mul_smul_eq_span_natCast
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i)) (htop : adjoin ℚ (Set.range r) = ⊤)
     (hodd : p ≠ 2) (hcop : ∀ i, ¬ (p : ℤ) ∣ d i) {i : ι} (hres : legendreSym p (d i) = 1)
@@ -176,22 +182,25 @@ theorem ncard_setOf_mul_smul_eq_span_natCast
 
 /-! ### Realizing the count by a sign change
 
-A radicand that is a quadratic residue modulo every member of `T` supplies the automorphism the
-count needs: the sign change on its square root. For the radicand `-1` the residue condition is
-the congruence `q ≡ 1 (mod 4)`, which is the shape in which the count supplies many ideals with a
-prescribed conjugate product in a CM field `ℚ(i, √p₁, …, √pₙ)`. -/
+A radicand that is a quadratic residue modulo every member of $`T` supplies the automorphism the
+count needs: the sign change on its square root. For the radicand $`-1` the residue condition is the
+congruence $`q \equiv 1 (\operatorname{mod}(4))`, which is the shape in which the count supplies
+many ideals with a prescribed conjugate product in a CM field
+$`\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n)`. -/
 
 section SignChange
 
 variable {L : Type*} [Field L] [NumberField L] [Finite ι] {root : ι → L}
 
-/-- **Many ideals with a prescribed conjugate product in a multiquadratic field.** Let
-`M = ℚ(√d₁, …, √dₙ)` be generated by the square roots of square-class independent integers, let
-`T` be a finite set of odd primes dividing none of the radicands, and let `d i₀` be a radicand
-that is a quadratic residue modulo every member of `T`. Then the sign change `σ` on the square
-root of `d i₀` admits at least `2 ^ (#T · 2 ^ (n - 2))` ideals `𝔄` of `𝓞 M` with
-`𝔄 · σ𝔄 = (∏ q ∈ T, q)`: each member of `T` has at least `2 ^ (n - 1)` primes above it, since the
-residue degree is at most two and `[M : ℚ] = 2 ^ n`. -/
+/-- *Many ideals with a prescribed conjugate product in a multiquadratic field.* Let
+$`M = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` be generated by the square roots of square-class
+independent integers, let {lean}`T` be a finite set of odd primes dividing none of the radicands,
+and let {lean}`d i₀` be a radicand that is a quadratic residue modulo every member of {lean}`T`.
+Then the sign change $`\sigma` on the square root of {lean}`d i₀` admits at least
+$`2^{\#T \cdot 2^{n - 2}}` ideals $`\mathfrak{A}` of $`\mathcal{O} M` with
+$`\mathfrak{A} \cdot \sigma\mathfrak{A} = (\prod_{q \in T} q)`: each member of {lean}`T` has at
+least $`2^{n - 1}` primes above it, since the residue degree is at most two and
+$`[M : \mathbb{Q}] = 2^n`. -/
 theorem exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod
     (hroot : ∀ i, root i ^ 2 = algebraMap ℚ L (d i : ℚ))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, (d i : ℚ)))
@@ -229,12 +238,13 @@ theorem exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod
       _ ≤ _ := Finset.sum_le_sum hg
   exact (Nat.le_div_iff_mul_le two_pos).mpr hsum
 
-/-- **Many ideals with a prescribed conjugate product in an imaginary multiquadratic field.** The
-case of the radicand `-1` of `exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod`, where the
-residue condition on the primes of `T` is the congruence `q ≡ 1 (mod 4)`: for the CM field
-`ℚ(i, √p₁, …, √pₙ)` this is the supply of ideals with a prescribed conjugate product above a set
-of split primes, and there the sign change `σ` on the square root of `-1` is complex
-conjugation. -/
+/-- *Many ideals with a prescribed conjugate product in an imaginary multiquadratic field.* The case
+of the radicand $`-1` of {name}`exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod`, where the
+residue condition on the primes of {lean}`T` is the congruence
+$`q \equiv 1 (\operatorname{mod}(4))`: for the CM field
+$`\mathbb{Q}(i, \sqrt{p}_1, \ldots, \sqrt{p}_n)` this is the supply of ideals with a prescribed
+conjugate product above a set of split primes, and there the sign change $`\sigma` on the square
+root of $`-1` is complex conjugation. -/
 theorem exists_two_pow_le_ncard_setOf_mul_smul_eq_span_prod_of_eq_neg_one
     (hroot : ∀ i, root i ^ 2 = algebraMap ℚ L (d i : ℚ))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, (d i : ℚ)))

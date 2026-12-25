@@ -11,61 +11,67 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 import TauCeti.Analysis.Convex.Sequence.Vertex
 import TauCeti.NumberTheory.NewtonPolygon.ActiveFace
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons under Weierstrass preparation
 
-Let `K` be an ultrametric normed division ring (or field) whose norm comes from a real additive
-valuation `v` with base `b > 1`, so `‖x‖ = b ^ (-v x)` for `x ≠ 0`. Weierstrass preparation on the
-closed disc of radius `b ^ σ` relates the Newton polygon of a series `f` up to its distinguished
-degree `j` to the Newton polygon of its polynomial factor `P`.
+Let $`K` be an ultrametric normed division ring (or field) whose norm comes from a real additive
+valuation $`v` with base $`b > 1`, so $`\|x\| = b^{-v x}` for $`x \ne 0`. Weierstrass preparation on
+the closed disc of radius $`b^{\sigma}` relates the Newton polygon of a series $`f` up to its
+distinguished degree $`j` to the Newton polygon of its polynomial factor $`P`.
 
-When `f` is distinguished of degree `j` at `b ^ σ`, `u` is a unit of the ring of series restricted
-at `b ^ σ`, and `u * P = f` for a polynomial `P` of degree at most `j`, the polynomial `P` has
-exact degree `j`, no outgoing finite edge at `j`, and up to the vertical shift `v (u.coeff 0)` the
-same Newton polygon as `f` at every index `n ≤ j`:
-`f.newtonPolygon v n = P.newtonPolygon v n + v (u.coeff 0)`.
-Consequently the finite unit edges of `P` are the finite unit edges of `f` strictly below `j`, with
-identical unit slopes, and every finite Newton slope of `P` is at most `σ`. Global Minkowski
-additivity need not hold for a series restricted on only a single disc, so heights up to `j` are
-reconstructed from supporting values at slopes `τ ≤ σ`, where `u` remains distinguished of degree
-`0`.
+When $`f` is distinguished of degree $`j` at $`b^{\sigma}`, $`u` is a unit of the ring of series
+restricted at $`b^{\sigma}`, and $`u \cdot P = f` for a polynomial $`P` of degree at most $`j`, the
+polynomial $`P` has exact degree $`j`, no outgoing finite edge at $`j`, and up to the vertical shift
+$`v(\operatorname{coeff}(u, 0))` the same Newton polygon as $`f` at every index $`n \le j`:
+$`\operatorname{newtonPolygon}(f, v, n) = \operatorname{newtonPolygon}(P, v, n) + v(\operatorname{coeff}(u, 0))`.
+Consequently the finite unit edges of $`P` are the finite unit edges of $`f` strictly below $`j`,
+with identical unit slopes, and every finite Newton slope of $`P` is at most $`\sigma`. Global
+Minkowski additivity need not hold for a series restricted on only a single disc, so heights up to
+$`j` are reconstructed from supporting values at slopes $`\tau \le \sigma`, where $`u` remains
+distinguished of degree $`0`.
 
-Conversely, a series whose Newton polygon has a finite face of slope `σ` ending at `j` is
-restricted at `b ^ σ`, touches its supporting line at the right endpoint `j`, and is therefore
-distinguished of degree `j` at `b ^ σ`. When that face begins at the order of vanishing of `f`,
-every finite slope of `P` equals `σ`, giving the first-segment pure-polynomial case.
+Conversely, a series whose Newton polygon has a finite face of slope $`\sigma` ending at $`j` is
+restricted at $`b^{\sigma}`, touches its supporting line at the right endpoint $`j`, and is
+therefore distinguished of degree $`j` at $`b^{\sigma}`. When that face begins at the order of
+vanishing of $`f`, every finite slope of $`P` equals $`\sigma`, giving the first-segment
+pure-polynomial case.
 
 ## Main results
 
-* `Polynomial.Monic.isDistinguished_iff_forall_mem_newtonSlopes_le`: a monic polynomial `ω` is
-  distinguished in its full degree at `b ^ σ` if and only if all of its finite Newton slopes are at
-  most `σ`.
-* `PowerSeries.isDistinguished_of_isFiniteFace`: a series whose Newton polygon has a finite face
-  of slope `σ` ending at `j` is distinguished of degree `j` at `b ^ σ`.
-* `PowerSeries.existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFiniteFace`: over a complete
-  ultrametric normed field, a finite face of slope `σ` ending at `j` gives unique factorisation
-  into a restricted unit at `b ^ σ` times a monic polynomial of degree `j`.
-* `PowerSeries.newtonPolygon_eq_add_of_isUnit_mul` and
-  `PowerSeries.newtonPolygon_eq_of_mul_isUnit`: `f.newtonPolygon v n = P.newtonPolygon v n +
-  v (u.coeff 0)` for `n ≤ j`, reducing to equality when `v (u.coeff 0) = 0`.
-* `PowerSeries.notMem_finiteEdges_newtonPolygon_of_isUnit_mul`,
-  `PowerSeries.mem_finiteEdges_newtonPolygon_iff_of_isUnit_mul` and
-  `PowerSeries.unitSlope_newtonPolygon_eq_of_isUnit_mul`: `P` has no outgoing finite edge at `j`
-  and matches the finite unit edges and slopes of `f` strictly below `j`.
-* `PowerSeries.forall_mem_newtonSlopes_eq_of_isFiniteFace_of_order_eq` and
-  `Polynomial.newtonSlopes_eq_filter_le_of_isFiniteFace`: when a finite face of slope `σ` runs from
-  the order of vanishing of `f` to `j`, any prepared polynomial factor `P` of degree at most `j` is
-  pure of slope `σ`; for a polynomial `f`, any factor `P` prepared at a finite face `(l, j)` of
-  slope `σ` has finite slope multiset `(f.newtonSlopes v).filter (· ≤ σ)`.
+* {forward}`Polynomial.Monic.isDistinguished_iff_forall_mem_newtonSlopes_le`: a monic polynomial
+  $`\omega` is distinguished in its full degree at $`b^{\sigma}` if and only if all of its finite
+  Newton slopes are at most $`\sigma`.
+* {forward}`PowerSeries.isDistinguished_of_isFiniteFace`: a series whose Newton polygon has a finite
+  face of slope $`\sigma` ending at $`j` is distinguished of degree $`j` at $`b^{\sigma}`.
+* {forward}`PowerSeries.existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFiniteFace`: over a complete
+  ultrametric normed field, a finite face of slope $`\sigma` ending at $`j` gives unique
+  factorisation into a restricted unit at $`b^{\sigma}` times a monic polynomial of degree $`j`.
+* {forward}`PowerSeries.newtonPolygon_eq_add_of_isUnit_mul` and
+  {forward}`PowerSeries.newtonPolygon_eq_of_mul_isUnit`:
+  $`\operatorname{newtonPolygon}(f, v, n) = \operatorname{newtonPolygon}(P, v, n) + v(\operatorname{coeff}(u, 0))`
+  for $`n \le j`, reducing to equality when $`v(\operatorname{coeff}(u, 0)) = 0`.
+* {forward}`PowerSeries.notMem_finiteEdges_newtonPolygon_of_isUnit_mul`,
+  {forward}`PowerSeries.mem_finiteEdges_newtonPolygon_iff_of_isUnit_mul` and
+  {forward}`PowerSeries.unitSlope_newtonPolygon_eq_of_isUnit_mul`: $`P` has no outgoing finite edge
+  at $`j` and matches the finite unit edges and slopes of $`f` strictly below $`j`.
+* {forward}`PowerSeries.forall_mem_newtonSlopes_eq_of_isFiniteFace_of_order_eq` and
+  {forward}`Polynomial.newtonSlopes_eq_filter_le_of_isFiniteFace`: when a finite face of slope
+  $`\sigma` runs from the order of vanishing of $`f` to $`j`, any prepared polynomial factor $`P` of
+  degree at most $`j` is pure of slope $`\sigma`; for a polynomial $`f`, any factor $`P` prepared at
+  a finite face $`(l, j)` of slope $`\sigma` has finite slope multiset
+  $`\operatorname{filter}(\cdot \le \sigma, \operatorname{newtonSlopes}(f, v))`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, Springer, 1984,
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, Springer, 1984,
   §5.2.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
 -/
 
@@ -84,8 +90,8 @@ variable {K : Type*} [NormedDivisionRing K]
 
 include hb hv
 
-/-- Every finite Newton slope of a polynomial `P` distinguished in its full degree at `b ^ σ` is at
-most `σ`. -/
+/-- Every finite Newton slope of a polynomial {lean}`P` distinguished in its full degree at
+$`b^{\sigma}` is at most {lean}`σ`. -/
 theorem le_of_mem_newtonSlopes_of_isDistinguished {P : K[X]} {σ : ℝ}
     (hPd : TauCeti.PowerSeries.IsDistinguished (b ^ σ) P.natDegree (P : K⟦X⟧))
     {m : ℝ} (hm : m ∈ P.newtonSlopes v) : m ≤ σ := by
@@ -124,8 +130,8 @@ theorem le_of_mem_newtonSlopes_of_isDistinguished {P : K[X]} {σ : ℝ}
   exact ((P.isConvexSeq_newtonPolygon v).monotoneOn hi (mem_finiteEdges.mpr
     ⟨hprev, by rwa [Nat.sub_add_cancel (by omega)]⟩) (by omega)).trans hlast
 
-/-- A monic polynomial `ω` is distinguished of degree `ω.natDegree` at `b ^ σ` if and only if all of
-its finite Newton slopes are at most `σ`. -/
+/-- A monic polynomial {lean}`ω` is distinguished of degree {lean}`ω.natDegree` at $`b^{\sigma}` if
+and only if all of its finite Newton slopes are at most {lean}`σ`. -/
 theorem Monic.isDistinguished_iff_forall_mem_newtonSlopes_le {ω : K[X]} (hω : ω.Monic) {σ : ℝ} :
     TauCeti.PowerSeries.IsDistinguished (b ^ σ) ω.natDegree (ω : K⟦X⟧) ↔
       ∀ s ∈ ω.newtonSlopes v, s ≤ σ := by
@@ -165,8 +171,8 @@ variable {K : Type*} [NormedDivisionRing K]
   (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
   (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀))
 
-/-- A polynomial factor `P` prepared at distinguished degree `j` has no outgoing finite edge at
-`j`. -/
+/-- A polynomial factor {lean}`P` prepared at distinguished degree {lean}`j` has no outgoing finite
+edge at {lean}`j`. -/
 theorem notMem_finiteEdges_newtonPolygon_of_isUnit_mul [IsUltrametricDist K] {f : K⟦X⟧} {c : ℝ}
     (hc : 0 < c) {j : ℕ} (hf : TauCeti.PowerSeries.IsDistinguished c j f)
     {u : IsRestricted.subring (R := K) c} (hu : IsUnit u) {P : Polynomial K}
@@ -180,16 +186,17 @@ section Valuation
 
 include hb hv
 
-/-- A power series whose Newton polygon has a finite face of slope `σ` ending at `j` is
-distinguished of degree `j` at `b ^ σ`. The face already makes the series restricted at
-`b ^ σ` (`PowerSeries.isRestricted_of_isFiniteFace_newtonPolygon`). -/
+/-- A power series whose Newton polygon has a finite face of slope {lean}`σ` ending at {lean}`j` is
+distinguished of degree {lean}`j` at $`b^{\sigma}`. The face already makes the series restricted at
+$`b^{\sigma}` ({name}`PowerSeries.isRestricted_of_isFiniteFace_newtonPolygon`). -/
 theorem isDistinguished_of_isFiniteFace {f : K⟦X⟧} {σ : ℝ} {l j : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) :
     TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f :=
   (isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon f v hb hv hface).2
 
-/-- When `f` is distinguished of degree `j` at `b ^ σ`, slopes `τ > σ` contribute at most the
-slope-`σ` value to the Legendre reconstruction at any index `n ≤ j`. -/
+/-- When {lean}`f` is distinguished of degree {lean}`j` at $`b^{\sigma}`, slopes $`\tau > \sigma`
+contribute at most the slope-{lean}`σ` value to the Legendre reconstruction at any index $`n \le j`.
+-/
 private theorem supportingValue_add_le_of_isDistinguished_of_lt {f : K⟦X⟧} {σ τ : ℝ} {j n : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f) (hστ : σ < τ) (hn : n ≤ j) :
     supportingValue (f.newtonPolygon v) τ + ((τ * n : ℝ) : EReal) ≤
@@ -220,8 +227,9 @@ private theorem supportingValue_add_le_of_isDistinguished_of_lt {f : K⟦X⟧} {
     _ = supportingValue (f.newtonPolygon v) σ + ((σ * n : ℝ) : EReal) := by
         rw [hSf, EReal.coe_add]
 
-/-- At every active index `n ∈ [P.natTrailingDegree, P.natDegree]`, a polynomial `P` distinguished
-in its full degree at `b ^ σ` touches a supporting line of slope `τ ≤ σ`. -/
+/-- At every active index {lean}`n ∈ [P.natTrailingDegree, P.natDegree]`, a polynomial {lean}`P`
+distinguished in its full degree at $`b^{\sigma}` touches a supporting line of slope
+$`\tau \le \sigma`. -/
 private theorem exists_le_and_isSupportingLine_of_isDistinguished {P : Polynomial K} {σ : ℝ}
     (hPd : TauCeti.PowerSeries.IsDistinguished (b ^ σ) P.natDegree (P : K⟦X⟧)) {n : ℕ}
     (han : P.natTrailingDegree ≤ n) (hn : n ≤ P.natDegree) :
@@ -246,9 +254,9 @@ private theorem exists_le_and_isSupportingLine_of_isDistinguished {P : Polynomia
 
 variable [IsUltrametricDist K]
 
-/-- At any slope `τ ≤ σ`, a unit `u` of the ring of series restricted at `b ^ σ` remains
-distinguished of degree `0` at `b ^ τ` and its Newton polygon has constant supporting value
-`v (u.coeff 0)`. -/
+/-- At any slope $`\tau \le \sigma`, a unit {lean}`u` of the ring of series restricted at
+$`b^{\sigma}` remains distinguished of degree $`0` at $`b^{\tau}` and its Newton polygon has
+constant supporting value $`v(\operatorname{coeff}(u, 0))`. -/
 private theorem supportingValue_newtonPolygon_eq_of_isUnit_subring {σ τ : ℝ} (hτσ : τ ≤ σ)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) :
     supportingValue ((u : K⟦X⟧).newtonPolygon v) τ = (v ((u : K⟦X⟧).coeff 0)).toEReal := by
@@ -269,8 +277,8 @@ private theorem supportingValue_newtonPolygon_eq_of_isUnit_subring {σ τ : ℝ}
     hi.ne_zero, hgauss, Real.logb_rpow hb0 hb.ne', neg_neg, ← WithTop.toEReal_coe,
     WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.mpr hi.coeff_ne_zero)]
 
-/-- At every slope `τ ≤ σ`, the supporting value of `f = u * P` is `v (u.coeff 0)` plus that of
-`P`. -/
+/-- At every slope $`\tau \le \sigma`, the supporting value of $`f = u \cdot P` is
+$`v(\operatorname{coeff}(u, 0))` plus that of {lean}`P`. -/
 theorem supportingValue_newtonPolygon_eq_of_isUnit_mul {f : K⟦X⟧} {σ τ : ℝ} (hτσ : τ ≤ σ)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
     (hmul : (u : K⟦X⟧) * (P : K⟦X⟧) = f) :
@@ -296,8 +304,8 @@ theorem supportingValue_newtonPolygon_eq_of_isUnit_mul {f : K⟦X⟧} {σ τ : �
   rw [← hmul, supportingValue_newtonPolygon_mul v hcu hiu hcP hiP,
     supportingValue_newtonPolygon_eq_of_isUnit_subring v hb hv hτσ hu, P.newtonPolygon_coe]
 
-/-- The upper bound in `newtonPolygon_eq_add_of_isUnit_mul`, stated for the constant term `c₀` of
-the unit. -/
+/-- The upper bound in {forward}`newtonPolygon_eq_add_of_isUnit_mul`, stated for the constant term
+{lean}`c₀` of the unit. -/
 private theorem newtonPolygon_le_add_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
@@ -320,8 +328,8 @@ private theorem newtonPolygon_le_add_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j 
   exact iSup_le fun τ => (le_or_gt τ σ).elim (hstep τ) fun hστ =>
     (supportingValue_add_le_of_isDistinguished_of_lt v hb hv hf hστ hn).trans (hstep σ le_rfl)
 
-/-- The lower bound in `newtonPolygon_eq_add_of_isUnit_mul`, stated for the constant term `c₀` of
-the unit. -/
+/-- The lower bound in {forward}`newtonPolygon_eq_add_of_isUnit_mul`, stated for the constant term
+{lean}`c₀` of the unit. -/
 private theorem add_le_newtonPolygon_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K} (hP0 : P ≠ 0)
     (hPd : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j (P : K⟦X⟧)) (hdeg : P.natDegree = j)
@@ -353,10 +361,12 @@ private theorem add_le_newtonPolygon_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j 
     rw [f.newtonPolygon_eq_top_of_lt_order v hlt, WithTop.toEReal_top]
     exact le_top
 
-/-- **Newton polygon of a prepared polynomial factor.** Suppose `f` is distinguished of degree `j`
-at `b ^ σ`, `u` is a unit of the ring of series restricted at `b ^ σ`, and `u * P = f` for a
-polynomial `P` of degree at most `j`. Then for every `n ≤ j`,
-`f.newtonPolygon v n = P.newtonPolygon v n + v (u.coeff 0)`. -/
+/-- *Newton polygon of a prepared polynomial factor.* Suppose {lean}`f` is distinguished of degree
+{lean}`j` at $`b^{\sigma}`, {lean}`u` is a unit of the ring of series restricted at $`b^{\sigma}`,
+and $`u \cdot P = f` for a polynomial {lean}`P` of degree at most {lean}`j`. Then for every
+$`n \le j`,
+$`\operatorname{newtonPolygon}(f, v, n) = \operatorname{newtonPolygon}(P, v, n) + v(\operatorname{coeff}(u, 0))`.
+-/
 theorem newtonPolygon_eq_add_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
@@ -378,7 +388,8 @@ theorem newtonPolygon_eq_add_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
   · exact newtonPolygon_le_add_of_isUnit_mul v hb hv hf hu hmul hn hc₀
   · exact add_le_newtonPolygon_of_isUnit_mul v hb hv hu hP0 hPd hdeg hmul hn hc₀
 
-/-- The finite unit edges of `P` are precisely the finite unit edges of `f` strictly below `j`. -/
+/-- The finite unit edges of {lean}`P` are precisely the finite unit edges of {lean}`f` strictly
+below {lean}`j`. -/
 theorem mem_finiteEdges_newtonPolygon_iff_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
@@ -404,7 +415,8 @@ theorem mem_finiteEdges_newtonPolygon_iff_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ
     rw [newtonPolygon_eq_add_of_isUnit_mul v hb hv hf hu hPdeg hmul (by omega)] at hi2
     exact mem_finiteEdges.mpr ⟨(WithTop.add_ne_top.mp hi1).1, (WithTop.add_ne_top.mp hi2).1⟩
 
-/-- Every finite unit edge of `f` strictly below `j` has the same slope in `P` and in `f`. -/
+/-- Every finite unit edge of {lean}`f` strictly below {lean}`j` has the same slope in {lean}`P` and
+in {lean}`f`. -/
 theorem unitSlope_newtonPolygon_eq_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
@@ -423,7 +435,8 @@ theorem unitSlope_newtonPolygon_eq_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : 
     WithTop.untop₀_add hPi1 hu0, WithTop.untop₀_add hPi hu0]
   ring
 
-/-- Every finite slope of a polynomial factor `P` prepared at `b ^ σ` is at most `σ`. -/
+/-- Every finite slope of a polynomial factor {lean}`P` prepared at $`b^{\sigma}` is at most
+{lean}`σ`. -/
 theorem le_of_mem_newtonSlopes_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u) {P : Polynomial K}
@@ -435,10 +448,10 @@ theorem le_of_mem_newtonSlopes_of_isUnit_mul {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     hdeg ▸ TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul (hmul.symm ▸ hf) hcσ hu
   exact P.le_of_mem_newtonSlopes_of_isDistinguished v hb hv hPd hm
 
-/-- **First-segment pure-polynomial factorisation.** If the Newton polygon of `f` has a finite face
-of slope `σ` from its order of vanishing `l` (`f.order = l`) to `j`, then any polynomial factor `P`
-of degree at most `j` in `u * P = f`, with `u` a restricted unit at `b ^ σ`, is pure of slope
-`σ`. -/
+/-- *First-segment pure-polynomial factorisation.* If the Newton polygon of {lean}`f` has a finite
+face of slope {lean}`σ` from its order of vanishing {lean}`l` ({lean}`f.order = l`) to {lean}`j`,
+then any polynomial factor {lean}`P` of degree at most {lean}`j` in $`u \cdot P = f`, with {lean}`u`
+a restricted unit at $`b^{\sigma}`, is pure of slope {lean}`σ`. -/
 theorem forall_mem_newtonSlopes_eq_of_isFiniteFace_of_order_eq {f : K⟦X⟧} {σ : ℝ} {l j : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) (hord : f.order = l)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u)
@@ -469,11 +482,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 include hb hv
 
-/-- **Factorisation at a finite face.** Over a complete ultrametric normed field, suppose the Newton
-polygon of `f` has a finite face of slope `σ` ending at `j`. Then `f` is in exactly one way a unit
-of the ring of series restricted at `b ^ σ` times a monic polynomial of degree `j`. The series is
-automatically restricted at `b ^ σ`, since its polygon has a supporting line of strictly larger
-slope through `j`. -/
+/-- *Factorisation at a finite face.* Over a complete ultrametric normed field, suppose the Newton
+polygon of {lean}`f` has a finite face of slope {lean}`σ` ending at {lean}`j`. Then {lean}`f` is in
+exactly one way a unit of the ring of series restricted at $`b^{\sigma}` times a monic polynomial of
+degree {lean}`j`. The series is automatically restricted at $`b^{\sigma}`, since its polygon has a
+supporting line of strictly larger slope through {lean}`j`. -/
 theorem existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFiniteFace [CompleteSpace K]
     {f : K⟦X⟧} {σ : ℝ} {l j : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j) :
@@ -484,9 +497,10 @@ theorem existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFiniteFace [CompleteSpac
     (Real.rpow_pos_of_pos (zero_lt_one.trans hb) σ)
     (isRestricted_of_isFiniteFace_newtonPolygon f v hb hv hface)
 
-/-- **Newton polygon of a constant-normalised disc polynomial.** When `P * u = f` with `u` a unit of
-the ring of series restricted at `b ^ σ` satisfying `v (u.coeff 0) = 0` (for instance
-`u.coeff 0 = 1`), the Newton polygon of `P` equals that of `f` at every index `n ≤ j`. -/
+/-- *Newton polygon of a constant-normalised disc polynomial.* When $`P \cdot u = f` with {lean}`u`
+a unit of the ring of series restricted at $`b^{\sigma}` satisfying
+$`v(\operatorname{coeff}(u, 0)) = 0` (for instance {lean}`(u : K⟦X⟧).coeff 0 = 1`), the Newton
+polygon of {lean}`P` equals that of {lean}`f` at every index $`n \le j`. -/
 theorem newtonPolygon_eq_of_mul_isUnit {f : K⟦X⟧} {σ : ℝ} {j : ℕ}
     (hf : TauCeti.PowerSeries.IsDistinguished (b ^ σ) j f)
     {u : IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u)
@@ -511,10 +525,11 @@ variable {K : Type*} [NormedDivisionRing K] [IsUltrametricDist K]
 
 include hb hv
 
-/-- **Slopes of a polynomial factor prepared at a finite face.** If `f : K[X]` has a finite face
-`(l, j)` of slope `σ` and `(u : K⟦X⟧) * (P : K⟦X⟧) = (f : K⟦X⟧)` for a restricted unit `u` at
-`b ^ σ` and a polynomial `P` of degree at most `j`, then the finite Newton slopes of `P` are
-precisely the finite Newton slopes of `f` that are at most `σ`. -/
+/-- *Slopes of a polynomial factor prepared at a finite face.* If $`f : K[X]` has a finite face
+$`(l, j)` of slope {lean}`σ` and {lean}`(u : K⟦X⟧) * (P : K⟦X⟧) = (f : K⟦X⟧)` for a restricted unit
+{lean}`u` at $`b^{\sigma}` and a polynomial {lean}`P` of degree at most {lean}`j`, then the finite
+Newton slopes of {lean}`P` are precisely the finite Newton slopes of {lean}`f` that are at most
+{lean}`σ`. -/
 theorem newtonSlopes_eq_filter_le_of_isFiniteFace {f P : K[X]} {σ : ℝ} {l j : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l j)
     {u : PowerSeries.IsRestricted.subring (R := K) (b ^ σ)} (hu : IsUnit u)

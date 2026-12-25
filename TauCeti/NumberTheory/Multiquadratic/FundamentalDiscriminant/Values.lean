@@ -11,25 +11,30 @@ public import TauCeti.NumberTheory.LegendreSymbol.DiscriminantValue
 import Mathlib.Tactic.NormNum.LegendreSymbol
 import TauCeti.Algebra.Group.Even
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of fundamental-discriminant characters
 
-The primitive character `fundamentalDiscriminantChar D hD` is the Kronecker character
-`TauCeti.kroneckerChar` of `D`. At an odd natural number `n` its value is `jacobiSym D n`, including
-zero when `n` is not coprime to `D`. At even arguments the Jacobi symbol need not agree with the
-character. Since `fundamentalDiscriminant d` differs from `d` by `1` or `4`, its Kronecker and
-Jacobi symbols and quadratic-residue status modulo odd arguments, as well as its Legendre symbol at
-odd primes, coincide with those of `d`; so for squarefree `d` the character of
-`fundamentalDiscriminant d` takes the value `legendreSym p d` at every odd prime `p`.
-At odd arguments `D` may likewise be replaced by its squarefree part `d`, since `D` is `d` or
-`4 * d`; so the character is the Jacobi symbol `(d / n)` of the radicand of its quadratic field.
+The primitive character {forward}`TauCeti.Multiquadratic.fundamentalDiscriminantChar` of $`D` and
+the proof $`hD` is the Kronecker character {name}`TauCeti.kroneckerChar` of $`D`. At an odd natural
+number $`n` its value is {forward_lean}`jacobiSym D n`, including zero when $`n` is not coprime to
+$`D`. At even arguments the Jacobi symbol need not agree with the character. Since
+{forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d` differs from $`d` by $`1`
+or $`4`, its Kronecker and Jacobi symbols and quadratic-residue status modulo odd arguments, as well
+as its Legendre symbol at odd primes, coincide with those of $`d`; so for squarefree $`d` the
+character of {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d` takes the
+value $`\operatorname{legendreSym}(p, d)` at every odd prime $`p`. At odd arguments $`D` may
+likewise be replaced by its squarefree part $`d`, since $`D` is $`d` or $`4 \cdot d`; so the
+character is the Jacobi symbol $`(d / n)` of the radicand of its quadratic field.
 
-This file also identifies the characters of prime discriminants, including `-4`, `-3`, `8`,
-and `-8`, and proves multiplicativity in coprime fundamental discriminants.
+This file also identifies the characters of prime discriminants, including $`-4`, $`-3`, $`8`,
+and $`-8`, and proves multiplicativity in coprime fundamental discriminants.
 
 For the classical Kronecker convention, see K. Ireland and M. Rosen, *A Classical Introduction
-to Modern Number Theory*, Chapter 6, and J. Voight, *Quaternion Algebras*, §24.3.3.
+to Modern Number Theory*, Chapter 6, and J. Voight, _Quaternion Algebras_, §24.3.3.
 -/
 
 public section
@@ -43,8 +48,8 @@ theorem fundamentalDiscriminantChar_natCast_eq_jacobiSym {D : ℤ}
     fundamentalDiscriminantChar D hD (n : ℤ) = jacobiSym D n := by
   rw [fundamentalDiscriminantChar_intCast, kroneckerSym_eq_jacobiSym D hn]
 
-/-- At an odd natural number `n`, `fundamentalDiscriminant d` has the same Jacobi symbol as `d`,
-since the two differ by `1` or `4`, both squares prime to `n`. -/
+/-- At an odd natural number {lean}`n`, {lean}`fundamentalDiscriminant d` has the same Jacobi symbol
+as {lean}`d`, since the two differ by $`1` or $`4`, both squares prime to {lean}`n`. -/
 theorem jacobiSym_fundamentalDiscriminant (d : ℤ) {n : ℕ} (hn : Odd n) :
     jacobiSym (fundamentalDiscriminant d) n = jacobiSym d n := by
   obtain ⟨c, hc, hcd⟩ := exists_sq_mul_eq_fundamentalDiscriminant d
@@ -54,8 +59,8 @@ theorem jacobiSym_fundamentalDiscriminant (d : ℤ) {n : ℕ} (hn : Odd n) :
     · exact Nat.isCoprime_iff_coprime.mpr hn.coprime_two_left
   rw [← hcd, jacobiSym_sq_mul_of_isCoprime hcop]
 
-/-- At an odd integer `n`, `fundamentalDiscriminant d` has the same Kronecker symbol as `d`,
-since the two differ by the square `1` or `4` of an integer prime to `n`. -/
+/-- At an odd integer {lean}`n`, {lean}`fundamentalDiscriminant d` has the same Kronecker symbol as
+{lean}`d`, since the two differ by the square $`1` or $`4` of an integer prime to {lean}`n`. -/
 theorem kroneckerSym_fundamentalDiscriminant (d : ℤ) {n : ℤ} (hn : Odd n) :
     kroneckerSym (fundamentalDiscriminant d) n = kroneckerSym d n := by
   obtain ⟨c, hc, hcd⟩ := exists_sq_mul_eq_fundamentalDiscriminant d
@@ -67,15 +72,15 @@ theorem kroneckerSym_fundamentalDiscriminant (d : ℤ) {n : ℤ} (hn : Odd n) :
       exact Int.isCoprime_iff_gcd_eq_one.mp ⟨-k, 1, by ring⟩
   rw [← hcd, mul_comm, kroneckerSym_mul_sq hc0 hcn]
 
-/-- At an odd prime `p`, `fundamentalDiscriminant d` has the same Legendre symbol as `d`,
-including `0` at primes dividing `d`. -/
+/-- At an odd prime {lean}`p`, {lean}`fundamentalDiscriminant d` has the same Legendre symbol as
+{lean}`d`, including $`0` at primes dividing {lean}`d`. -/
 theorem legendreSym_fundamentalDiscriminant (d : ℤ) {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) :
     legendreSym p (fundamentalDiscriminant d) = legendreSym p d := by
   rw [jacobiSym.legendreSym.to_jacobiSym, jacobiSym.legendreSym.to_jacobiSym,
     jacobiSym_fundamentalDiscriminant d ((Fact.out : p.Prime).odd_of_ne_two hp)]
 
-/-- Modulo an odd natural number `n`, `fundamentalDiscriminant d` is a square if and only if `d`
-is a square. -/
+/-- Modulo an odd natural number {lean}`n`, {lean}`fundamentalDiscriminant d` is a square if and
+only if {lean}`d` is a square. -/
 theorem isSquare_fundamentalDiscriminant_zmod_iff (d : ℤ) {n : ℕ} (hn : Odd n) :
     IsSquare ((fundamentalDiscriminant d : ℤ) : ZMod n) ↔ IsSquare (d : ZMod n) := by
   obtain ⟨c, hc, hcd⟩ := exists_sq_mul_eq_fundamentalDiscriminant d
@@ -88,8 +93,8 @@ theorem isSquare_fundamentalDiscriminant_zmod_iff (d : ℤ) {n : ℕ} (hn : Odd 
   rw [← hcd, Int.cast_mul, Int.cast_pow]
   exact hu.isSquare_sq_mul_iff
 
-/-- At an odd prime `p`, the character of `fundamentalDiscriminant d` (for squarefree `d`) takes
-the value `legendreSym p d`, including `0` when `p ∣ d`. -/
+/-- At an odd prime {lean}`p`, the character of {lean}`fundamentalDiscriminant d` (for squarefree
+{lean}`d`) takes the value {lean}`legendreSym p d`, including $`0` when $`p \mid d`. -/
 theorem fundamentalDiscriminantChar_fundamentalDiscriminant_natCast {d : ℤ} (hd : Squarefree d)
     {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) :
     fundamentalDiscriminantChar (fundamentalDiscriminant d)
@@ -99,7 +104,7 @@ theorem fundamentalDiscriminantChar_fundamentalDiscriminant_natCast {d : ℤ} (h
       (isFundamentalDiscr_fundamentalDiscriminant hd) hp
 
 /-- At an odd natural number, the Jacobi symbol of a fundamental discriminant is that of its
-squarefree part, the two differing by the square `1` or `4` of an integer prime to `n`. -/
+squarefree part, the two differing by the square $`1` or $`4` of an integer prime to {lean}`n`. -/
 theorem _root_.Int.IsFundamentalDiscr.jacobiSym_squarefreePart {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) {n : ℕ} (hn : Odd n) :
     jacobiSym (D : ℚ).squarefreePart n = jacobiSym D n := by
@@ -114,7 +119,7 @@ theorem fundamentalDiscriminantChar_apply_primeDiscriminant {P : ℤ}
   rw [fundamentalDiscriminantChar_apply_int hP.isFundamentalDiscr
     (s := {P}) (by simpa using hP) (by simp), genusCharFun_singleton]
 
-/-- At an odd prime discriminant `p*`, the character is the Legendre symbol modulo `p`. -/
+/-- At an odd prime discriminant $`p^*`, the character is the Legendre symbol modulo {lean}`p`. -/
 theorem fundamentalDiscriminantChar_oddPrimeDiscriminant {p : ℕ} [Fact p.Prime] (hp : Odd p)
     (n : ℤ) :
     fundamentalDiscriminantChar (oddPrimeDiscriminant p)
@@ -150,7 +155,7 @@ theorem fundamentalDiscriminantChar_mul {D E : ℤ} (hD : Int.IsFundamentalDiscr
   simp only [genusCharFun_def, Finset.prod_union hdisj]
 
 -- Prefer these explicit evaluations to the generic prime-discriminant rule.
-/-- The character of `-4` is `χ₄` at every integer. -/
+/-- The character of $`-4` is $`\chi_4` at every integer. -/
 @[simp↓ high]
 theorem fundamentalDiscriminantChar_neg_four (n : ℤ) :
     fundamentalDiscriminantChar (-4) isPrimeDiscriminant_neg_four.isFundamentalDiscr n =
@@ -158,33 +163,33 @@ theorem fundamentalDiscriminantChar_neg_four (n : ℤ) :
   rw [fundamentalDiscriminantChar_apply_primeDiscriminant isPrimeDiscriminant_neg_four,
     primeDiscriminantCharFun_neg_four]
 
-/-- The character of `-3` is the Legendre symbol modulo `3` at every integer. -/
+/-- The character of $`-3` is the Legendre symbol modulo $`3` at every integer. -/
 @[simp↓ high]
 theorem fundamentalDiscriminantChar_neg_three (hD : Int.IsFundamentalDiscr (-3)) (n : ℤ) :
     fundamentalDiscriminantChar (-3) hD n = legendreSym 3 n :=
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   fundamentalDiscriminantChar_oddPrimeDiscriminant (p := 3) (by decide) n
 
-/-- The character of `-4` vanishes at `2`. -/
+/-- The character of $`-4` vanishes at $`2`. -/
 theorem fundamentalDiscriminantChar_neg_four_two (hD : Int.IsFundamentalDiscr (-4)) :
     fundamentalDiscriminantChar (-4) hD 2 = 0 := by
   rw [fundamentalDiscriminantChar_two]
   decide
 
-/-- The character of `-4` takes the value `-1` at `3`. -/
+/-- The character of $`-4` takes the value $`-1` at $`3`. -/
 theorem fundamentalDiscriminantChar_neg_four_three (hD : Int.IsFundamentalDiscr (-4)) :
     fundamentalDiscriminantChar (-4) hD 3 = -1 := by
   have h := fundamentalDiscriminantChar_neg_four 3
   rw [Int.cast_ofNat] at h
   exact h.trans (by decide)
 
-/-- The character of `-3` takes the value `-1` at `2`. -/
+/-- The character of $`-3` takes the value $`-1` at $`2`. -/
 theorem fundamentalDiscriminantChar_neg_three_two (hD : Int.IsFundamentalDiscr (-3)) :
     fundamentalDiscriminantChar (-3) hD 2 = -1 := by
   rw [fundamentalDiscriminantChar_two]
   decide
 
-/-- The character of `-3` vanishes at `3`. -/
+/-- The character of $`-3` vanishes at $`3`. -/
 theorem fundamentalDiscriminantChar_neg_three_three (hD : Int.IsFundamentalDiscr (-3)) :
     fundamentalDiscriminantChar (-3) hD 3 = 0 := by
   have h := fundamentalDiscriminantChar_neg_three hD 3
@@ -192,7 +197,7 @@ theorem fundamentalDiscriminantChar_neg_three_three (hD : Int.IsFundamentalDiscr
   rw [h]
   norm_num
 
-/-- The character of `8` is `χ₈` at every integer. -/
+/-- The character of $`8` is $`\chi_8` at every integer. -/
 @[simp↓ high]
 theorem fundamentalDiscriminantChar_eight (n : ℤ) :
     fundamentalDiscriminantChar 8 isPrimeDiscriminant_eight.isFundamentalDiscr n =
@@ -200,7 +205,7 @@ theorem fundamentalDiscriminantChar_eight (n : ℤ) :
   rw [fundamentalDiscriminantChar_apply_primeDiscriminant isPrimeDiscriminant_eight,
     primeDiscriminantCharFun_eight]
 
-/-- The character of `-8` is `χ₈'` at every integer. -/
+/-- The character of $`-8` is $`\chi_8'` at every integer. -/
 @[simp↓ high]
 theorem fundamentalDiscriminantChar_neg_eight (n : ℤ) :
     fundamentalDiscriminantChar (-8) isPrimeDiscriminant_neg_eight.isFundamentalDiscr n =
@@ -226,10 +231,10 @@ example (h12 : Int.IsFundamentalDiscr 12) :
   norm_num at h ⊢
   exact h
 
-/-- **The real discriminant character and the discriminant Dirichlet character.** For a
-fundamental discriminant `D ≠ 1`, the zero-extended real character `discriminantValue D` on the
-natural numbers is the discriminant character of modulus `|D|` at the class of `n`. For `D = 1`
-the two differ at `n = 0`. -/
+/-- *The real discriminant character and the discriminant Dirichlet character.* For a fundamental
+discriminant $`D \ne 1`, the zero-extended real character {lean}`discriminantValue D` on the natural
+numbers is the discriminant character of modulus $`|D|` at the class of {lean}`n`. For $`D = 1` the
+two differ at $`n = 0`. -/
 theorem discriminantValue_eq_fundamentalDiscriminantChar {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (h1 : D ≠ 1) (n : ℕ) :
     discriminantValue D n = (fundamentalDiscriminantChar D hD (n : ZMod D.natAbs) : ℤ) := by

@@ -7,15 +7,19 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Artin.Basic
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin reciprocity for the real quadratic genus field
 
-For positive squarefree nonsquare `d`, put `K = ℚ(√d)` and let `G` be the maximal totally real
-subfield of the prime-discriminant compositum. The isomorphism
-`autCandidateGenusFieldRealEquivElementaryTwoQuotient` carries the ideal Artin map of `G/K` to
-the ordinary ideal class modulo squares. Thus its kernel consists exactly of ideals whose
-ordinary classes are squares, and every automorphism is represented by an ideal.
+For positive squarefree nonsquare $`d`, put $`K = \mathbb{Q}(\sqrt{d})` and let $`G` be the maximal
+totally real subfield of the prime-discriminant compositum. The isomorphism
+{forward_lean (ns := TauCeti.Multiquadratic)}`autCandidateGenusFieldRealEquivElementaryTwoQuotient`
+carries the ideal Artin map of $`G/K` to the ordinary ideal class modulo squares. Thus its kernel
+consists exactly of ideals whose ordinary classes are squares, and every automorphism is represented
+by an ideal.
 
 The comparison holds on fractional ideals away from any finite set. It follows by restricting the
 Artin map of the full compositum and forgetting positivity on narrow ideal classes. In particular,
@@ -23,8 +27,8 @@ principal ideals need no sign condition for the real genus-field Artin map to va
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §6.A.
-* F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §6.A.
+* F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 -/
 
 public section
@@ -104,7 +108,7 @@ theorem artinHomAway_candidateGenusFieldReal_eq_one_iff
     ofAdd_eq_one, TauCeti.elementaryTwoQuotientMk_eq_zero_iff]
 
 /-- Every automorphism of the real genus field is the Artin automorphism of an integral ideal
-prime to `disc K`. -/
+prime to $`\operatorname{disc}(K)`. -/
 theorem artinHomAwayIntegral_candidateGenusFieldReal_surjective
     (hd : Squarefree d) (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) (hpos : 0 < d) :
     letI := candidateGenusFieldRealAlgebra hd hpos
@@ -138,7 +142,7 @@ theorem artinHomAwayIntegral_candidateGenusFieldReal_surjective
   exact hrestrict.symm.trans (congrArg (candidateGenusFieldRestrictionToReal hd hpos) hI)
 
 /-- Every automorphism of the real genus field is the Artin automorphism of a fractional ideal
-prime to `disc K`. -/
+prime to $`\operatorname{disc}(K)`. -/
 theorem artinHomAway_candidateGenusFieldReal_surjective
     (hd : Squarefree d) (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) (hpos : 0 < d) :
     letI := candidateGenusFieldRealAlgebra hd hpos

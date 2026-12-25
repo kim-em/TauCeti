@@ -7,48 +7,56 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Basic
 import Mathlib.Data.Int.NatAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime-discriminant factorization of a fundamental discriminant
 
-`FundamentalDiscriminant/Basic` supplies the *synthesis* half of the prime-discriminant/
-fundamental-discriminant correspondence: a product of distinct prime discriminants with at most
-one even value is a fundamental discriminant. This file supplies the **analysis** half, the
-converse existence statement: every fundamental discriminant `D` is a product of a finite set of
-prime discriminants, at most one of which is even.
+{module}`TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Basic` supplies the _synthesis_
+half of the prime-discriminant/ fundamental-discriminant correspondence: a product of distinct prime
+discriminants with at most one even value is a fundamental discriminant. This file supplies the
+*analysis* half, the converse existence statement: every fundamental discriminant $`D` is a product
+of a finite set of prime discriminants, at most one of which is even.
 
 The factorization is unique once its factors are required to be distinct. Its proof first matches
 the odd factors through the unique rational prime below each prime discriminant. After cancelling
-their common product, the remaining factors belong to the three-element set `{-4, 8, -8}`; its
-eight subsets have pairwise distinct products, so the even factors match as well.
+their common product, the remaining factors belong to the three-element set
+{lean}`({-4, 8, -8} : Finset ℤ)`; its eight subsets have pairwise distinct products, so the even
+factors match as well.
 
 This is the classical prime-discriminant factorization; see D. A. Cox, *Primes of the Form
-x² + ny²*, §3.B and §6.A, and F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+x² + ny²*, §3.B and §6.A, and F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 
-This is a prerequisite for the genus-field constructions, which attach a *family* of prime
-discriminants to a quadratic field `ℚ(√d)`: the square-class independence and degree theorems of
-`Multiquadratic/Prime/Discriminant/Independence.lean` apply to such a family, giving a
-degree-`2ᵗ` multiquadratic compositum. For negative radicands,
-`isGenusField_candidateGenusField` identifies that compositum with the genus field; for positive
-non-square radicands it is the narrow genus field (`isNarrowGenusField_candidateGenusField`) and
-its maximal totally real subfield is the genus field (`isGenusField_candidateGenusFieldReal`). This
-file only supplies the factorization the family comes from.
+This is a prerequisite for the genus-field constructions, which attach a _family_ of prime
+discriminants to a quadratic field $`\mathbb{Q}(\sqrt{d})`: the square-class independence and degree
+theorems of {module -checked}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Independence`
+apply to such a family, giving a degree-$`2^t` multiquadratic compositum. For negative radicands,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`
+identifies that compositum with the genus field; for positive non-square radicands it is the narrow
+genus field
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.Unramified.NarrowGenusField")}`TauCeti.Multiquadratic.isNarrowGenusField_candidateGenusField`)
+and its maximal totally real subfield is the genus field
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal`).
+This file only supplies the factorization the family comes from.
 
-The engine is `prod_oddPrimeDiscriminant_primeFactors_eq`: for an odd squarefree `x ≡ 1 (mod 4)`,
-the product of the odd prime discriminants `p*` over the prime factors `p` of `x` is `x` itself.
-The two sides share an absolute value (each `p*` has `|p*| = p`, and `x` is squarefree) and are
-both `≡ 1 (mod 4)`, so they agree by sign uniqueness. The three shapes of a fundamental
-discriminant — odd, `4 ·` odd, `8 ·` odd — then differ only in the single even prime discriminant
-(`-4`, `-8`, `8`) prepended to that odd product.
+The engine is {forward}`TauCeti.Multiquadratic.prod_oddPrimeDiscriminant_primeFactors_eq`: for an
+odd squarefree $`x \equiv 1 (\operatorname{mod}(4))`, the product of the odd prime discriminants
+$`p^*` over the prime factors $`p` of $`x` is $`x` itself. The two sides share an absolute value
+(each $`p^*` has $`|p\cdot| = p`, and $`x` is squarefree) and are both
+$`\equiv 1 (\operatorname{mod}(4))`, so they agree by sign uniqueness. The three shapes of a
+fundamental discriminant — odd, $`4 \cdot` odd, $`8 \cdot` odd — then differ only in the single even
+prime discriminant ($`-4`, $`-8`, $`8`) prepended to that odd product.
 
 ## Main results
 
-* `Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`: every
-  fundamental discriminant is a product of a finite set of prime discriminants with at most one
-  even value — the converse of `isFundamentalDiscr_prod`.
-* `TauCeti.Multiquadratic.finset_primeDiscriminant_eq_of_prod_eq`: two finite sets of prime
+* {forward}`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`: every fundamental discriminant
+  is a product of a finite set of prime discriminants with at most one even value — the converse of
+  {name (full := TauCeti.Multiquadratic.isFundamentalDiscr_prod)}`isFundamentalDiscr_prod`.
+* {forward}`TauCeti.Multiquadratic.finset_primeDiscriminant_eq_of_prod_eq`: two finite sets of prime
   discriminants with the same product have the same factors.
-* `Int.IsFundamentalDiscr.existsUnique_finset_primeDiscriminant`: every
+* {forward}`Int.IsFundamentalDiscr.existsUnique_finset_primeDiscriminant`: every
   fundamental discriminant has a unique factorization into a finite set of prime discriminants.
 -/
 
@@ -58,17 +66,17 @@ namespace TauCeti.Multiquadratic
 
 open Finset
 
-/-- Sign uniqueness modulo `4`: two integers with the same absolute value that are both
-`≡ 1 (mod 4)` are equal (they cannot be negatives of each other). -/
+/-- Sign uniqueness modulo $`4`: two integers with the same absolute value that are both
+$`\equiv 1 (\operatorname{mod}(4))` are equal (they cannot be negatives of each other). -/
 private lemma eq_of_natAbs_eq_of_mod_four_eq_one {x y : ℤ} (h : x.natAbs = y.natAbs)
     (hx : x % 4 = 1) (hy : y % 4 = 1) : x = y := by
   rcases Int.natAbs_eq_natAbs_iff.mp h with h1 | h1
   · exact h1
   · omega
 
-/-- **The odd prime discriminants recover the odd `≡ 1 (mod 4)` part.** For an odd squarefree
-integer `x ≡ 1 (mod 4)`, the product of the odd prime discriminants `p*` over the prime factors
-`p` of `x` equals `x`. -/
+/-- *The odd prime discriminants recover the odd $`\equiv 1 (\operatorname{mod}(4))` part.* For an
+odd squarefree integer $`x \equiv 1 (\operatorname{mod}(4))`, the product of the odd prime
+discriminants $`p^*` over the prime factors $`p` of {lean}`x` equals {lean}`x`. -/
 private lemma prod_oddPrimeDiscriminant_primeFactors_eq {x : ℤ} (hsf : Squarefree x)
     (hodd : Odd x) (hmod : x % 4 = 1) :
     ∏ p ∈ x.natAbs.primeFactors, oddPrimeDiscriminant p = x := by
@@ -86,9 +94,9 @@ private lemma prod_oddPrimeDiscriminant_primeFactors_eq {x : ℤ} (hsf : Squaref
       (fun p hp => Odd.of_dvd_nat hoddn (Nat.dvd_of_mem_primeFactors hp))
   exact eq_of_natAbs_eq_of_mod_four_eq_one hnat hmod4 hmod
 
-/-- The image family `{p* : p ∣ n}` of odd prime discriminants over the prime factors of an odd
-`n`: each member is a non-even prime discriminant, and the assignment is injective, so its `Finset`
-product is the indexed product over the prime factors. -/
+/-- The image family $`\{p^* : p \mid n\}` of odd prime discriminants over the prime factors of an
+odd {lean}`n`: each member is a non-even prime discriminant, and the assignment is injective, so its
+{name}`Finset` product is the indexed product over the prime factors. -/
 private lemma oddPrimeDiscriminant_image_prod {n : ℕ} (hn : Odd n) :
     (∀ P ∈ n.primeFactors.image oddPrimeDiscriminant, IsPrimeDiscriminant P ∧
         ¬ IsEvenPrimeDiscriminant P) ∧
@@ -105,9 +113,10 @@ private lemma oddPrimeDiscriminant_image_prod {n : ℕ} (hn : Odd n) :
     have : (oddPrimeDiscriminant p).natAbs = (oddPrimeDiscriminant q).natAbs := by rw [h]
     simpa only [oddPrimeDiscriminant_natAbs] using this
 
-/-- Prepend one even prime discriminant `e` to the odd-prime-discriminant image family of an odd
-`n`, packaged as a finset of prime discriminants with `e` the unique even member and product `D`.
-This is the shared body of the three even-discriminant branches of the main theorem. -/
+/-- Prepend one even prime discriminant {lean}`e` to the odd-prime-discriminant image family of an
+odd {lean}`n`, packaged as a finset of prime discriminants with {lean}`e` the unique even member and
+product {lean}`D`. This is the shared body of the three even-discriminant branches of the main
+theorem. -/
 private lemma exists_finset_insert_evenPrimeDiscriminant {D e : ℤ} {n : ℕ} (hn : Odd n)
     (hePD : IsPrimeDiscriminant e) (heE : IsEvenPrimeDiscriminant e)
     (hprod : e * ∏ p ∈ n.primeFactors, oddPrimeDiscriminant p = D) :
@@ -127,9 +136,9 @@ private lemma exists_finset_insert_evenPrimeDiscriminant {D e : ℤ} {n : ℕ} (
     rw [hPeq, hQeq]
   · rw [Finset.prod_insert hne, hprodimg]; exact hprod
 
-/-- **Analysis half of the prime-discriminant correspondence.** Every fundamental discriminant
-`D` is a product of a finite set of prime discriminants, at most one of which is even. This is the
-converse of `TauCeti.Multiquadratic.isFundamentalDiscr_prod`. -/
+/-- *Analysis half of the prime-discriminant correspondence.* Every fundamental discriminant
+{lean}`D` is a product of a finite set of prime discriminants, at most one of which is even. This is
+the converse of {name}`TauCeti.Multiquadratic.isFundamentalDiscr_prod`. -/
 theorem _root_.Int.IsFundamentalDiscr.exists_finset_primeDiscriminant {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) :
     ∃ s : Finset ℤ, (∀ P ∈ s, IsPrimeDiscriminant P) ∧
@@ -209,12 +218,13 @@ private theorem finset_isEvenPrimeDiscriminant_eq_of_prod_eq {s t : Finset ℤ}
   all_goals norm_num at hprod
   all_goals rfl
 
-/-- **Uniqueness of a prime-discriminant factorization.** Two finite sets of prime discriminants
+/-- *Uniqueness of a prime-discriminant factorization.* Two finite sets of prime discriminants
 are equal when their products are equal.
 
-Odd factors are determined by their unique underlying rational prime. Once those common factors
-are cancelled from the product equality, each remaining factor belongs to `{-4, 8, -8}`; the
-products of the eight possible subsets are distinct, so the even factors match too. -/
+Odd factors are determined by their unique underlying rational prime. Once those common factors are
+cancelled from the product equality, each remaining factor belongs to
+{lean}`({-4, 8, -8} : Finset ℤ)`; the products of the eight possible subsets are distinct, so the
+even factors match too. -/
 theorem finset_primeDiscriminant_eq_of_prod_eq {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (ht : ∀ P ∈ t, IsPrimeDiscriminant P)
@@ -252,7 +262,7 @@ theorem finset_primeDiscriminant_eq_of_prod_eq {s t : Finset ℤ}
   · simpa only [Finset.ext_iff, Finset.mem_filter, hPeven, not_false_eq_true, and_true] using
       Finset.ext_iff.mp hodd P
 
-/-- **Unique prime-discriminant factorization of a fundamental discriminant.** Every fundamental
+/-- *Unique prime-discriminant factorization of a fundamental discriminant.* Every fundamental
 discriminant is the product of a unique finite set of prime discriminants. -/
 theorem _root_.Int.IsFundamentalDiscr.existsUnique_finset_primeDiscriminant {D : ℤ}
     (hD : Int.IsFundamentalDiscr D) :

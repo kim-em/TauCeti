@@ -10,35 +10,46 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 import TauCeti.Data.Set.Image
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-one integral finite ideles
 
-Let `E` be a CM field, `𝔸_f` its finite adeles with conjugation `x ↦ conj x`, and `Ô` its integral
-finite adeles. A norm-one integral finite idele lifts through the inclusion of the integral finite
-adeles (`TauCeti.exists_unitary_integralAdeles_of_integralUnits`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles with conjugation
+$`x \mapsto \operatorname{conj}(x)`, and {forward_lean}`Ô` its integral finite adeles. A norm-one
+integral finite idele lifts through the inclusion of the integral finite adeles
+({forward}`TauCeti.exists_unitary_integralAdeles_of_integralUnits`).
 
-A finite adele `b` with `b conj b` a unit at every finite place is `u a` with `u conj u = 1` and
-`a` a unit of `Ô`, which can be taken to be `1` on a given set `S` of finite places disjoint from
-its conjugate (`TauCeti.exists_unitary_mul_unit`). Place by place: at a place `w` with
-`conj w = w`, `|b_w|² = |(b conj b)_w| = 1`, so `b_w` is already a unit; the other places come in
-pairs `{w, conj w}`, and on a set `T ⊇ S` holding one place of each pair, `a = 1` on `T`,
-`a = b conj b` on `conj T` and `a = b` at the fixed places has `a conj a = b conj b`.
+A finite adele $`b` with $`b \operatorname{conj}(b)` a unit at every finite place is $`u a` with
+$`u \operatorname{conj}(u) = 1` and $`a` a unit of {forward_lean}`Ô`, which can be taken to be $`1`
+on a given set $`S` of finite places disjoint from its conjugate
+({forward}`TauCeti.exists_unitary_mul_unit`). Place by place: at a place $`w` with
+$`\operatorname{conj}(w) = w`, $`|b_w|^2 = |(b \operatorname{conj}(b))_w| = 1`, so $`b_w` is already
+a unit; the other places come in pairs $`\{w, \operatorname{conj}(w)\}`, and on a set
+$`T \supseteq S` holding one place of each pair, $`a = 1` on $`T`, $`a = b \operatorname{conj}(b)`
+on $`\operatorname{conj}(T)` and $`a = b` at the fixed places has
+$`a \operatorname{conj}(a) = b \operatorname{conj}(b)`.
 
 ## Main results
 
-* `TauCeti.exists_unitary_integralAdeles_of_integralUnits`: a norm-one integral finite idele is a
-  unitary element of `Ô`.
-* `TauCeti.exists_unitary_mul_unit`: `b = u a` with `u` unitary and `a` a unit of `Ô` that is `1`
-  on `S`.
+* {forward}`TauCeti.exists_unitary_integralAdeles_of_integralUnits`: a norm-one integral finite
+  idele is a unitary element of {forward_lean}`Ô`.
+* {forward}`TauCeti.exists_unitary_mul_unit`: $`b = u a` with $`u` unitary and $`a` a unit of
+  {forward_lean}`Ô` that is $`1` on $`S`.
 
 ## References
 
-`TauCeti.exists_unitary_mul_unit` is the statement of `New.exists_unitary_mul_unit` in
-`grh/src/Lib/Weil/DualPair/GaloisLaw.lean` of grh-lean (revision
+{forward}`TauCeti.exists_unitary_mul_unit` is the statement of
+[`New.exists_unitary_mul_unit`][GaloisLaw-129] in
+[grh/src/Lib/Weil/DualPair/GaloisLaw.lean][GaloisLaw] of grh-lean (revision
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), without the
-condition there that `E` contain a primitive fourth and a primitive seventh root of unity; the
+condition there that $`E` contain a primitive fourth and a primitive seventh root of unity; the
 place-by-place proof here is independent of that code.
+
+[GaloisLaw-129]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/GaloisLaw.lean#L129
+[GaloisLaw]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/GaloisLaw.lean
 -/
 
 public section
@@ -69,10 +80,11 @@ theorem exists_unitary_integralAdeles_of_integralUnits (x : integralUnits (𝓞 
   have hz : Unitary.toUnits z = u := Units.ext (Unitary.val_toUnits_apply z)
   exact ⟨z, hz ▸ hu⟩
 
-/-- **A finite adele of integral unit norm is a unitary adele times an integral unit.** Let `S`
-be a set of finite places disjoint from its conjugate and `b` a finite adele with `b conj b` a unit
-at every finite place. Then `b = u a` with `u conj u = 1` and `a` a unit of the integral finite
-adeles `Ô` that is `1` at the places of `S`. -/
+/-- *A finite adele of integral unit norm is a unitary adele times an integral unit.* Let {lean}`S`
+be a set of finite places disjoint from its conjugate and {lean}`b` a finite adele with
+$`b \operatorname{conj}(b)` a unit at every finite place. Then $`b = u a` with
+$`u \operatorname{conj}(u) = 1` and $`a` a unit of the integral finite adeles {forward_lean}`Ô` that
+is $`1` at the places of {lean}`S`. -/
 theorem exists_unitary_mul_unit {S : Set (HeightOneSpectrum (𝓞 E))}
     (hS : Disjoint S (HeightOneSpectrum.conjPlace ⁻¹' S)) {b : 𝔸ᶠ[E]}
     (hb : ∀ w, Valued.v ((b * star b) w) = 1) :

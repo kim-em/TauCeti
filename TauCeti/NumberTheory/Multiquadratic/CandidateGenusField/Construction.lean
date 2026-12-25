@@ -9,38 +9,46 @@ public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.OfSqua
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
 import TauCeti.NumberTheory.Multiquadratic.Quadratic.Subfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructing a square root of the radicand in the candidate genus field
 
-For an integer `d`, the *candidate genus field* of `ℚ(√d)` is the compositum of the quadratic
-fields `ℚ(√(radicand D*))` over the prime discriminants `D*` dividing the fundamental discriminant
-`fundamentalDiscriminant d`. This file proves the square-class fact underlying the genus-field
-construction: that compositum contains an element squaring to `d`. The canonical `GenusField`
-module identifies this compositum with the imaginary quadratic genus field; here we establish the
-square-root input used by that characterization.
+For an integer $`d`, the _candidate genus field_ of $`\mathbb{Q}(\sqrt{d})` is the compositum of the
+quadratic fields $`\mathbb{Q}(\sqrt{\operatorname{radicand}(D^*)})` over the prime discriminants
+$`D^*` dividing the fundamental discriminant
+{forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d`. This file proves the
+square-class fact underlying the genus-field construction: that compositum contains an element
+squaring to $`d`. The canonical genus-field module identifies this compositum with the imaginary
+quadratic genus field; here we establish the square-root input used by that characterization.
 
-The argument is a square-class computation. Writing `M = adjoin ℚ (root)` for the roots of the
-radicands, the product of all the roots squares to the product of the radicands, which — because
-each prime discriminant is its radicand or four times it, and `fundamentalDiscriminant d = c² · d`
-— lies in the square class of `d`. Scaling that product root by the appropriate rational produces
-an element of `M` squaring to `d`.
+The argument is a square-class computation. Writing
+$`M = \operatorname{adjoin}(\mathbb{Q}, \operatorname{root})` for the roots of the radicands, the
+product of all the roots squares to the product of the radicands, which — because each prime
+discriminant is its radicand or four times it, and
+$`\operatorname{fundamentalDiscriminant}(d) = c^2 \cdot d` — lies in the square class of $`d`.
+Scaling that product root by the appropriate rational produces an element of $`M` squaring to $`d`.
 
-Combined with the degree theorem `Prime/Discriminant/Independence` (the compositum has degree
-`2ᵗ`), this is a step toward exhibiting the genus field as a multiquadratic extension of `ℚ(√d)`.
+Combined with the degree theorem of
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Independence` (the
+compositum has degree $`2^t`), this is a step toward exhibiting the genus field as a
+multiquadratic extension of $`\mathbb{Q}(\sqrt{d})`.
 
 The description of the genus field as the compositum of the prime-discriminant quadratic fields is
-classical; see D. A. Cox, *Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+classical; see D. A. Cox, _Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq`: for a finset of
-  integers (in the application, prime discriminants) whose product is `fundamentalDiscriminant d`,
-  the compositum of the roots of their radicands contains an element squaring to `d`.
-* `TauCeti.Multiquadratic.exists_finset_primeDiscriminant_and_exists_mem_adjoin_sq_eq_of_squarefree`
-  packages that with the factorization: for squarefree `d`, the prime-discriminant factorization of
-  `fundamentalDiscriminant d` exists (with its at-most-one-even property) and its radicand
-  compositum contains an element squaring to `d`.
+* {forward}`TauCeti.Multiquadratic.exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq`: for a
+  finset of integers (in the application, prime discriminants) whose product is
+  {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d`, the compositum of the
+  roots of their radicands contains an element squaring to $`d`.
+* {forward}`TauCeti.Multiquadratic.exists_finset_primeDiscriminant_and_exists_mem_adjoin_sq_eq_of_squarefree`
+  packages that with the factorization: for squarefree $`d`, the prime-discriminant factorization of
+  {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d` exists (with its
+  at-most-one-even property) and its radicand compositum contains an element squaring to $`d`.
 -/
 
 public section
@@ -50,8 +58,8 @@ namespace TauCeti.Multiquadratic
 open Finset
 
 /-- The product of the radicands of a finset of integers (in the application, prime
-discriminants) whose product is `fundamentalDiscriminant d` is a nonzero rational square
-times `d`. -/
+discriminants) whose product is {lean}`fundamentalDiscriminant d` is a nonzero rational square
+times {lean}`d`. -/
 theorem exists_prod_radicand_eq_sq_mul_of_prod_primeDiscriminant_eq {d : ℤ} {s : Finset ℤ}
     (hprod : ∏ P ∈ s, P = fundamentalDiscriminant d) :
     ∃ a : ℚ, a ≠ 0 ∧
@@ -86,12 +94,13 @@ theorem exists_prod_radicand_eq_sq_mul_of_prod_primeDiscriminant_eq {d : ℤ} {s
   rw [← Int.cast_prod]
   exact hRa
 
-/-- **A square root of `d` in the prime-discriminant compositum.** Let `d : ℤ` and let `s` be a
-finite set of integers whose product is the fundamental discriminant `fundamentalDiscriminant d`
-(in the application, the prime discriminants dividing it). For any chosen square roots `root` of
-the radicands of the members of `s` in a field `L` over `ℚ`, the compositum
-`adjoin ℚ (Set.range root)` contains an element squaring to `d`. This is the square-class
-containment underlying the genus-field construction. -/
+/-- *A square root of {lean}`d` in the prime-discriminant compositum.* Let $`d : \mathbb{Z}` and let
+{lean}`s` be a finite set of integers whose product is the fundamental discriminant
+{lean}`fundamentalDiscriminant d` (in the application, the prime discriminants dividing it). For any
+chosen square roots {lean}`root` of the radicands of the members of {lean}`s` in a field {lean}`L`
+over $`\mathbb{Q}`, the compositum {lean}`IntermediateField.adjoin ℚ (Set.range root)` contains an
+element squaring to {lean}`d`. This is the square-class containment underlying the genus-field
+construction. -/
 theorem exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq {d : ℤ} {s : Finset ℤ}
     (hprod : ∏ P ∈ s, P = fundamentalDiscriminant d)
     {L : Type*} [Field L] [Algebra ℚ L] (root : {P // P ∈ s} → L) (hroot : ∀ P : {P // P ∈ s},
@@ -114,12 +123,13 @@ theorem exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq {d : ℤ} {s : Fins
   congr 1
   rw [← mul_assoc, ha_inv_sq, one_mul]
 
-/-- **The prime-discriminant compositum of a squarefree radicand contains a square root of `d`.**
-For squarefree `d`, the fundamental discriminant `fundamentalDiscriminant d` factors into a finite
-set `s` of prime discriminants, and for any roots of their radicands the compositum contains an
-element squaring to `d`. This packages `exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq` with
-the factorization `Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`, so callers need only
-supply `d` squarefree. -/
+/-- *The prime-discriminant compositum of a squarefree radicand contains a square root of
+{lean}`d`.* For squarefree {lean}`d`, the fundamental discriminant {lean}`fundamentalDiscriminant d`
+factors into a finite set $`s` of prime discriminants, and for any roots of their radicands the
+compositum contains an element squaring to {lean}`d`. This packages
+{name}`exists_mem_adjoin_sq_eq_of_prod_primeDiscriminant_eq` with the factorization
+{name}`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`, so callers need only supply
+{lean}`d` squarefree. -/
 theorem exists_finset_primeDiscriminant_and_exists_mem_adjoin_sq_eq_of_squarefree {d : ℤ}
     (hd : Squarefree d) :
     ∃ s : Finset ℤ, (∀ P ∈ s, IsPrimeDiscriminant P) ∧

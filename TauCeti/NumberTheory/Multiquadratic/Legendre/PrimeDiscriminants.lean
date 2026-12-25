@@ -8,39 +8,43 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Even
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre symbols of prime discriminants
 
-A prime discriminant `D` and its squarefree radicand `primeDiscriminantRadicand D`, both from
-`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants`, generate the same quadratic field
-`ℚ(√D)`. Genus theory indexes quadratic characters by prime discriminants, while a multiquadratic
-field is presented by square roots of radicands. This file shows that the two have the same
-Legendre symbol at every odd prime, so quadratic-residue (splitting) conditions pass freely
+A prime discriminant $`D` and its squarefree radicand
+{forward_lean (ns := TauCeti.Multiquadratic)}`primeDiscriminantRadicand D`, both from
+{module}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants`, generate the same quadratic field
+$`\mathbb{Q}(\sqrt{D})`. Genus theory indexes quadratic characters by prime discriminants, while a
+multiquadratic field is presented by square roots of radicands. This file shows that the two have
+the same Legendre symbol at every odd prime, so quadratic-residue (splitting) conditions pass freely
 between the two conventions, and gives one uniform residue criterion for a prime discriminant.
 
 The prime-discriminant convention used here is the standard genus-theory convention appearing,
-for example, in Cox's *Primes of the Form x² + ny²* and Lemmermeyer's *Reciprocity Laws*.
+for example, in Cox's _Primes of the Form x² + ny²_ and Lemmermeyer's _Reciprocity Laws_.
 
-For odd prime discriminants there is nothing to change: the radicand is the discriminant
-itself. For the even prime discriminants `-4`, `8`, and `-8`, the discriminant is four times
-the radicand, so it has the same Legendre symbol at every odd prime. The uniform criterion
-combines the reciprocity law for odd prime discriminants from
-`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic` with the supplementary
-laws for even prime discriminants from
-`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Even`.
+For odd prime discriminants there is nothing to change: the radicand is the discriminant itself. For
+the even prime discriminants $`-4`, $`8`, and $`-8`, the discriminant is four times the radicand, so
+it has the same Legendre symbol at every odd prime. The uniform criterion combines the reciprocity
+law for odd prime discriminants from
+{module}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic` with the
+supplementary laws for even prime discriminants from
+{module}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Even`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.legendreSym_eq_legendreSym_primeDiscriminantRadicand`:
+* {forward}`TauCeti.Multiquadratic.legendreSym_eq_legendreSym_primeDiscriminantRadicand`:
   an integer and its associated prime-discriminant radicand have the same Legendre symbol at an
   odd prime.
-* `TauCeti.Multiquadratic.forall_legendreSym_primeDiscriminant_eq_one_iff_radicand`:
+* {forward}`TauCeti.Multiquadratic.forall_legendreSym_primeDiscriminant_eq_one_iff_radicand`:
   the indexed-family form, which passes a splitting condition from a family of prime
   discriminants to their radicands.
-* `TauCeti.Multiquadratic.legendreSym_primeDiscriminant_eq_one_iff`:
+* {forward}`TauCeti.Multiquadratic.legendreSym_primeDiscriminant_eq_one_iff`:
   the uniform residue criterion for a prime discriminant.
-* `TauCeti.Multiquadratic.legendreSym_primeDiscriminantRadicand_eq_one_iff`:
+* {forward}`TauCeti.Multiquadratic.legendreSym_primeDiscriminantRadicand_eq_one_iff`:
   the same criterion for the associated squarefree radicand.
 -/
 
@@ -50,9 +54,9 @@ namespace TauCeti.Multiquadratic
 
 variable {q : ℕ} [Fact q.Prime]
 
-/-- An integer `D` and its associated prime-discriminant radicand have the same Legendre symbol
-at an odd prime `q`. Away from the three even prime discriminants this is just the radicand
-definition; in the even-prime cases the two values differ by the square factor `4`. -/
+/-- An integer {lean}`D` and its associated prime-discriminant radicand have the same Legendre
+symbol at an odd prime {lean}`q`. Away from the three even prime discriminants this is just the
+radicand definition; in the even-prime cases the two values differ by the square factor $`4`. -/
 theorem legendreSym_eq_legendreSym_primeDiscriminantRadicand (D : ℤ) (hq : q ≠ 2) :
     legendreSym q D = legendreSym q (primeDiscriminantRadicand D) := by
   rw [primeDiscriminantRadicand_def]
@@ -62,8 +66,8 @@ theorem legendreSym_eq_legendreSym_primeDiscriminantRadicand (D : ℤ) (hq : q �
   · rw [ite_eq_right hD]
 
 /-- Family form of
-`legendreSym_eq_legendreSym_primeDiscriminantRadicand`: the condition that all integers in a
-family are quadratic residues modulo an odd prime `q` is equivalent to the same condition on
+{name}`legendreSym_eq_legendreSym_primeDiscriminantRadicand`: the condition that all integers in a
+family are quadratic residues modulo an odd prime {lean}`q` is equivalent to the same condition on
 their associated squarefree radicands. This is the conversion used before applying the
 multiquadratic splitting law to genus-field prime discriminants. -/
 theorem forall_legendreSym_primeDiscriminant_eq_one_iff_radicand {ι : Type*} (D : ι → ℤ)
@@ -72,10 +76,10 @@ theorem forall_legendreSym_primeDiscriminant_eq_one_iff_radicand {ι : Type*} (D
   refine forall_congr' fun i => ?_
   rw [legendreSym_eq_legendreSym_primeDiscriminantRadicand (D i) hq]
 
-/-- The uniform quadratic-residue criterion for a prime discriminant `D` at an odd prime `q`.
-For the three even prime discriminants this is the corresponding supplementary congruence
-condition on `q`; for an odd prime discriminant `p*` it is the reciprocal condition
-`(q / p) = 1`. -/
+/-- The uniform quadratic-residue criterion for a prime discriminant {lean}`D` at an odd prime
+{lean}`q`. For the three even prime discriminants this is the corresponding supplementary congruence
+condition on {lean}`q`; for an odd prime discriminant $`p^*` it is the reciprocal condition
+$`(q / p) = 1`. -/
 theorem legendreSym_primeDiscriminant_eq_one_iff {D : ℤ} (hD : IsPrimeDiscriminant D) (hq : q ≠ 2) :
     legendreSym q D = 1 ↔
       (IsEvenPrimeDiscriminant D ∧
@@ -109,7 +113,7 @@ theorem legendreSym_primeDiscriminant_eq_one_iff {D : ℤ} (hD : IsPrimeDiscrimi
         simpa using hleg
 
 /-- The same uniform quadratic-residue criterion as
-`legendreSym_primeDiscriminant_eq_one_iff`, stated for the associated squarefree radicand.
+{name}`legendreSym_primeDiscriminant_eq_one_iff`, stated for the associated squarefree radicand.
 This is the form consumed after converting a genus-field prime-discriminant list into
 multiquadratic radicands. -/
 theorem legendreSym_primeDiscriminantRadicand_eq_one_iff {D : ℤ}

@@ -13,59 +13,66 @@ import TauCeti.FieldTheory.Finite.Card
 import TauCeti.FieldTheory.Finite.EulerCriterion
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.Norm.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting multiplicative characters through the norm
 
-For an extension `E/F` of commutative rings and a multiplicative character `χ` of `F`, the
-character `χ.liftNorm E` of `E` agrees with `χ ∘ N_{E/F}` on the units of `E` and vanishes on the
-non-units, where `N_{E/F} = Algebra.norm F` is the norm. For a finite-dimensional extension of
-fields it is `χ ∘ N_{E/F}` everywhere (`MulChar.liftNorm_apply`). For a finite extension of
-finite fields this is the operation that carries a character of `F` to the character of `E`
-whose Gauss sum (against the trace lift of an additive character) the Hasse–Davenport relation
-compares with the Gauss sum of `χ`.
+For an extension $`E/F` of commutative rings and a multiplicative character $`\chi` of $`F`, the
+character {forward}`MulChar.liftNorm` applied to χ and E of $`E` agrees with $`\chi \circ N_{E/F}`
+on the units of $`E` and vanishes on the non-units, where $`N_{E/F}` = {name}`Algebra.norm` $`F` is
+the norm. For a finite-dimensional extension of fields it is $`\chi \circ N_{E/F}` everywhere
+({forward}`MulChar.liftNorm_apply`). For a finite extension of finite fields this is the operation
+that carries a character of $`F` to the character of $`E` whose Gauss sum (against the trace lift of
+an additive character) the Hasse–Davenport relation compares with the Gauss sum of $`\chi`.
 
-Lifting is a group homomorphism `MulChar F R →* MulChar E R` (`MulChar.liftNormHom`). For finite
-fields the norm is surjective on units (`FiniteField.unitsMap_norm_surjective`), so lifting is
-injective and preserves orders. Its image consists exactly of the characters of `E` that are
-trivial on the elements of norm one, equivalently those whose `(#F - 1)`-th power is trivial: in
-the cyclic group `Eˣ` the elements of norm one are the `(#F - 1)`-th powers
-(`TauCeti.FiniteField.norm_eq_one_iff_exists_pow_eq`). Consequently, for `d ∣ #F - 1`, the
-characters of `E` of order dividing `d` are exactly the lifts of the characters of `F` of order
-dividing `d`. The quadratic character of `F` lifts to the quadratic character of `E`, in every
-characteristic.
+Lifting is a group homomorphism from {name}`MulChar` $`F` $`R` to {name}`MulChar` $`E` $`R`
+({forward}`MulChar.liftNormHom`). For finite fields the norm is surjective on units
+({name}`FiniteField.unitsMap_norm_surjective`), so lifting is injective and preserves orders. Its
+image consists exactly of the characters of $`E` that are trivial on the elements of norm one,
+equivalently those whose $`(\#F - 1)`-th power is trivial: in the cyclic group $`E^x` the elements
+of norm one are the $`(\#F - 1)`-th powers
+({name}`TauCeti.FiniteField.norm_eq_one_iff_exists_pow_eq`). Consequently, for $`d \mid \#F - 1`,
+the characters of $`E` of order dividing $`d` are exactly the lifts of the characters of $`F` of
+order dividing $`d`. The quadratic character of $`F` lifts to the quadratic character of $`E`, in
+every characteristic.
 
 ## Main definitions
 
-* `MulChar.liftNorm`: the lift of a multiplicative character of `F` to `E` through the norm,
-  equal to `χ ∘ N_{E/F}` on units (and everywhere for finite-dimensional field extensions).
-* `MulChar.liftNormHom`: lifting as a monoid homomorphism `MulChar F R →* MulChar E R`.
+* {forward}`MulChar.liftNorm`: the lift of a multiplicative character of $`F` to $`E` through the
+  norm, equal to $`\chi \circ N_{E/F}` on units (and everywhere for finite-dimensional field
+  extensions).
+* {forward}`MulChar.liftNormHom`: lifting as a monoid homomorphism from {name}`MulChar` $`F` $`R` to
+  {name}`MulChar` $`E` $`R`.
 
 ## Main results
 
-* `MulChar.liftNorm_apply`: for a finite-dimensional extension of fields,
-  `χ.liftNorm E x = χ (Algebra.norm F x)` for every `x`.
-* `MulChar.liftNorm_apply_algEquiv`: the norm lift of any multiplicative character is invariant
-  under every `F`-algebra automorphism of `E`.
-* `MulChar.liftNorm_injective`: over finite fields, lifting is injective.
-* `MulChar.sum_apply_norm_pow_eq_zero`: if `χ ^ m ≠ 1`, the sum of `χ (Algebra.norm F x) ^ m`
-  over a finite field `E` extending `F` vanishes when the target commutative semiring admits
-  right cancellation by nonzero factors.
-* `MulChar.orderOf_liftNorm`: over finite fields, lifting preserves the order of a character.
-* `MulChar.exists_liftNorm_eq_iff_forall_norm_eq_one` and `MulChar.exists_liftNorm_eq_iff`: a
-  character of `E` is a lift exactly when it is trivial on the units of norm one, equivalently when
-  its `(#F - 1)`-th power is trivial.
-* `MulChar.exists_liftNorm_eq_of_pow_eq_one`: for `d ∣ #F - 1`, every character of `E` of order
-  dividing `d` is the lift of a character of `F` of order dividing `d`.
-* `MulChar.liftNormPowEqOneEquiv` and `MulChar.sum_filter_liftNorm_of_dvd`: the norm lift
-  identifies the two types of `d`-torsion characters and reindexes sums over them.
-* `MulChar.liftNorm_quadraticChar`: the quadratic character of `F` lifts to the quadratic
-  character of `E`.
+* {forward}`MulChar.liftNorm_apply`: for a finite-dimensional extension of fields,
+  $`\operatorname{liftNorm}_E(\chi)(x) = \chi(N_{E/F}(x))` for every $`x`.
+* {forward}`MulChar.liftNorm_apply_algEquiv`: the norm lift of any multiplicative character is
+  invariant under every $`F`-algebra automorphism of $`E`.
+* {forward}`MulChar.liftNorm_injective`: over finite fields, lifting is injective.
+* {forward}`MulChar.sum_apply_norm_pow_eq_zero`: if $`\chi^m \ne 1`, the sum of
+  $`\chi(N_{E/F}(x))^m` over a finite field $`E` extending $`F` vanishes when the target
+  commutative semiring admits right cancellation by nonzero factors.
+* {forward}`MulChar.orderOf_liftNorm`: over finite fields, lifting preserves the order of a
+  character.
+* {forward}`MulChar.exists_liftNorm_eq_iff_forall_norm_eq_one` and
+  {forward}`MulChar.exists_liftNorm_eq_iff`: a character of $`E` is a lift exactly when it is
+  trivial on the units of norm one, equivalently when its $`(\#F - 1)`-th power is trivial.
+* {forward}`MulChar.exists_liftNorm_eq_of_pow_eq_one`: for $`d \mid \#F - 1`, every character of
+  $`E` of order dividing $`d` is the lift of a character of $`F` of order dividing $`d`.
+* {forward}`MulChar.liftNormPowEqOneEquiv` and {forward}`MulChar.sum_filter_liftNorm_of_dvd`: the
+  norm lift identifies the two types of $`d`-torsion characters and reindexes sums over them.
+* {forward}`MulChar.liftNorm_quadraticChar`: the quadratic character of $`F` lifts to the quadratic
+  character of $`E`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 11, §4.
-* R. Lidl and H. Niederreiter, *Finite Fields*, Chapter 5, §5.2.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 11, §4.
+* R. Lidl and H. Niederreiter, _Finite Fields_, Chapter 5, §5.2.
 -/
 
 public section
@@ -77,24 +84,24 @@ section CommRing
 variable {F : Type*} [CommRing F] (E : Type*) [CommRing E] [Algebra F E]
   {R : Type*} [CommMonoidWithZero R]
 
-/-- The **lift of a multiplicative character through the norm**: for an extension `E/F` and a
-multiplicative character `χ` of `F`, the character of `E` that agrees with `χ ∘ N_{E/F}` on the
-units of `E` and vanishes on the non-units. It is built from the unit homomorphism
-`x ↦ χ (N_{E/F} x)` on `Eˣ`; for a finite-dimensional extension of fields it is `χ ∘ N_{E/F}`
-everywhere (`MulChar.liftNorm_apply`). -/
+/-- The *lift of a multiplicative character through the norm*: for an extension $`E/F` and a
+multiplicative character {lean}`χ` of {lean}`F`, the character of {lean}`E` that agrees with
+$`\chi \circ N_{E/F}` on the units of {lean}`E` and vanishes on the non-units. It is built from the
+unit homomorphism $`x \mapsto \chi (N_{E/F} x)` on $`E^x`; for a finite-dimensional extension of
+fields it is $`\chi \circ N_{E/F}` everywhere ({forward}`MulChar.liftNorm_apply`). -/
 noncomputable def liftNorm (χ : MulChar F R) : MulChar E R :=
   ofUnitHom (χ.toUnitHom.comp (TauCeti.Algebra.normUnits F))
 
 variable {E}
 
-/-- On a unit `x` of `E`, the lift of `χ` takes the value `χ (N_{E/F} x)`. -/
+/-- On a unit {lean}`x` of {lean}`E`, the lift of {lean}`χ` takes the value $`\chi (N_{E/F} x)`. -/
 @[simp]
 theorem liftNorm_apply_coe (χ : MulChar F R) (x : Eˣ) :
     χ.liftNorm E x = χ (Algebra.norm F (x : E)) := by
   rw [liftNorm, ofUnitHom_coe, MonoidHom.comp_apply, coe_toUnitHom, TauCeti.Algebra.coe_normUnits]
 
-/-- The lift of a multiplicative character through the norm is invariant under every `F`-algebra
-automorphism `σ : E ≃ₐ[F] E`. -/
+/-- The lift of a multiplicative character through the norm is invariant under every
+{lean}`F`-algebra automorphism {lean}`σ : E ≃ₐ[F] E`. -/
 @[simp]
 theorem liftNorm_apply_algEquiv (χ : MulChar F R) (σ : E ≃ₐ[F] E) (x : E) :
     χ.liftNorm E (σ x) = χ.liftNorm E x := by
@@ -126,7 +133,7 @@ noncomputable def liftNormHom : MulChar F R →* MulChar E R where
   map_one' := liftNorm_one E
   map_mul' := liftNorm_mul E
 
-/-- The homomorphism `MulChar.liftNormHom` is `MulChar.liftNorm`. -/
+/-- The homomorphism {name}`MulChar.liftNormHom` is {name}`MulChar.liftNorm`. -/
 @[simp]
 theorem liftNormHom_apply (χ : MulChar F R) : liftNormHom E χ = χ.liftNorm E := (rfl)
 
@@ -154,7 +161,7 @@ section Field
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
   {R : Type*} [CommMonoidWithZero R]
 
-/-- For a finite-dimensional extension of fields, the lift of `χ` is `χ ∘ N_{E/F}`. -/
+/-- For a finite-dimensional extension of fields, the lift of {lean}`χ` is $`\chi \circ N_{E/F}`. -/
 @[simp]
 theorem liftNorm_apply [FiniteDimensional F E] (χ : MulChar F R) (x : E) :
     χ.liftNorm E x = χ (Algebra.norm F x) := by
@@ -191,9 +198,9 @@ as the character. -/
 theorem orderOf_liftNorm (χ : MulChar F R) : orderOf (χ.liftNorm E) = orderOf χ :=
   orderOf_injective (liftNormHom E) (liftNorm_injective E) χ
 
-/-- **The image of lifting, by the kernel of the norm.** For an extension of finite fields, a
-character of `E` is the lift of a character of `F` exactly when it is trivial on the units of norm
-one. -/
+/-- *The image of lifting, by the kernel of the norm.* For an extension of finite fields, a
+character of {lean}`E` is the lift of a character of {lean}`F` exactly when it is trivial on the
+units of norm one. -/
 theorem exists_liftNorm_eq_iff_forall_norm_eq_one {χ' : MulChar E R} :
     (∃ χ : MulChar F R, χ.liftNorm E = χ') ↔
       ∀ x : Eˣ, Algebra.norm F (x : E) = 1 → χ' x = 1 := by
@@ -213,8 +220,8 @@ theorem exists_liftNorm_eq_iff_forall_norm_eq_one {χ' : MulChar E R} :
   exact congrArg Units.val
     (N.liftOfRightInverse_comp_apply _ _ ⟨χ'.toUnitHom, hker⟩ x) |>.trans (coe_toUnitHom χ' x)
 
-/-- **The image of lifting.** For an extension of finite fields, a character `χ'` of `E` is the
-lift of a character of `F` exactly when `χ' ^ (#F - 1) = 1`. -/
+/-- *The image of lifting.* For an extension of finite fields, a character {lean}`χ'` of {lean}`E`
+is the lift of a character of {lean}`F` exactly when {lean}`χ' ^ (Nat.card F - 1) = 1`. -/
 theorem exists_liftNorm_eq_iff {χ' : MulChar E R} :
     (∃ χ : MulChar F R, χ.liftNorm E = χ') ↔ χ' ^ (Nat.card F - 1) = 1 := by
   have : Finite F := Finite.of_injective _ (algebraMap F E).injective
@@ -231,16 +238,19 @@ theorem exists_liftNorm_eq_iff {χ' : MulChar E R} :
     have hb0 : b ≠ 0 := ne_zero_pow hq (hb ▸ x.ne_zero)
     rw [← hb, map_pow, ← pow_apply' _ hq, h, one_apply (Ne.isUnit hb0)]
 
-/-- For an extension of finite fields and `d ∣ #F - 1`, every character of `E` of order dividing
-`d` is the lift of a character of `F` of order dividing `d`. Conversely a lift has order dividing
-`d` exactly when the character does (`MulChar.liftNorm_pow`, `MulChar.liftNorm_eq_one_iff`). -/
+/-- For an extension of finite fields and $`d \mid \#F - 1`, every character of {lean}`E` of order
+dividing {lean}`d` is the lift of a character of {lean}`F` of order dividing {lean}`d`. Conversely a
+lift has order dividing {lean}`d` exactly when the character does ({name}`MulChar.liftNorm_pow`,
+{name}`MulChar.liftNorm_eq_one_iff`). -/
 theorem exists_liftNorm_eq_of_pow_eq_one {d : ℕ} (hd : d ∣ Nat.card F - 1) {χ' : MulChar E R}
     (h : χ' ^ d = 1) : ∃ χ : MulChar F R, χ ^ d = 1 ∧ χ.liftNorm E = χ' := by
   obtain ⟨k, hk⟩ := hd
   obtain ⟨χ, hχ⟩ := exists_liftNorm_eq_iff.2 (by rw [hk, pow_mul, h, one_pow])
   exact ⟨χ, liftNorm_eq_one_iff (E := E).1 (by rw [liftNorm_pow, hχ, h]), hχ⟩
 
-/-- For `d ∣ #F - 1`, the norm lift identifies the `d`-torsion characters of the two fields. -/
+/-- For $`d \mid \#F - 1`, the norm lift identifies the {lean}`d`-torsion characters of the two
+fields.
+-/
 noncomputable def liftNormPowEqOneEquiv {d : ℕ} (hd : d ∣ Nat.card F - 1) :
     {χ : MulChar F R // χ ^ d = 1} ≃ {χ : MulChar E R // χ ^ d = 1} :=
   Equiv.ofBijective (fun χ ↦ ⟨χ.val.liftNorm E, by rw [← liftNorm_pow, χ.property, liftNorm_one]⟩)
@@ -265,7 +275,8 @@ theorem liftNorm_liftNormPowEqOneEquiv_symm_apply {d : ℕ} (hd : d ∣ Nat.card
   congrArg Subtype.val ((liftNormPowEqOneEquiv hd).apply_symm_apply χ)
 
 open Finset in
-/-- Reindex a sum over the `d`-torsion characters of `E` by their unique norm preimages. -/
+/-- Reindex a sum over the {lean}`d`-torsion characters of {lean}`E` by their unique norm preimages.
+-/
 theorem sum_filter_liftNorm_of_dvd {A : Type*} [AddCommMonoid A]
     [Fintype (MulChar F R)] [Fintype (MulChar E R)] {d : ℕ} (hd : d ∣ Nat.card F - 1)
     [DecidablePred fun χ : MulChar F R ↦ χ ^ d = 1] [DecidablePred fun χ : MulChar E R ↦ χ ^ d = 1]
@@ -285,10 +296,10 @@ variable (F : Type*) [Field F] [Fintype F] (E : Type*) [Field E] [Fintype E] [Al
 
 variable [DecidableEq F] [DecidableEq E]
 
-/-- **The quadratic character lifts to the quadratic character.** For an extension `E/F` of
-finite fields, the quadratic character of `F` composed with the norm is the quadratic character
-of `E`: a nonzero `x ∈ E` is a square exactly when its norm is a square in `F`. In characteristic
-two both characters are trivial. -/
+/-- *The quadratic character lifts to the quadratic character.* For an extension $`E/F` of finite
+fields, the quadratic character of {lean}`F` composed with the norm is the quadratic character of
+{lean}`E`: a nonzero $`x \in E` is a square exactly when its norm is a square in {lean}`F`. In
+characteristic two both characters are trivial. -/
 @[simp]
 theorem liftNorm_quadraticChar : (quadraticChar F).liftNorm E = quadraticChar E := by
   have : Module.Finite F E := .of_finite
@@ -312,8 +323,8 @@ theorem liftNorm_quadraticChar : (quadraticChar F).liftNorm E = quadraticChar E 
 
 end Quadratic
 
-/-- If `χ ^ m` is nontrivial, its values on the norms of all elements of a finite field `E`
-extending `F` sum to zero, provided the target commutative semiring admits right cancellation
+/-- If $`\chi^m` is nontrivial, its values on the norms of all elements of a finite field {lean}`E`
+extending {lean}`F` sum to zero, provided the target commutative semiring admits right cancellation
 by nonzero factors. -/
 theorem sum_apply_norm_pow_eq_zero {F E T : Type*} [Field F] [Field E] [Fintype E] [Algebra F E]
     [CommSemiring T] [IsRightCancelMulZero T] {χ : MulChar F T} {m : ℕ} (hm : χ ^ m ≠ 1) :

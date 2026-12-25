@@ -7,54 +7,57 @@ module
 
 public import TauCeti.NumberTheory.NewtonPolygon.Mul
 public import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of pure polynomials with integral valuations
 
-Let `v` be a real additive valuation taking integer values on nonzero elements, for example a
-discrete valuation normalised at a uniformiser. A polynomial is *pure* of slope `q` when every
-finite slope of its Newton polygon equals `q`. Its endpoints have integer heights, so `q` times
-its horizontal length is an integer; for rational `q` the denominator of `q` divides that
-length, by `Polynomial.den_dvd_card_newtonSlopes`.
+Let $`v` be a real additive valuation taking integer values on nonzero elements, for example a
+discrete valuation normalised at a uniformiser. A polynomial is _pure_ of slope $`q` when every
+finite slope of its Newton polygon equals $`q`. Its endpoints have integer heights, so $`q` times
+its horizontal length is an integer; for rational $`q` the denominator of $`q` divides that
+length, by {name}`Polynomial.den_dvd_card_newtonSlopes`.
 
 The slopes of a factor of a nonzero polynomial are among the slopes of the polynomial, by
-`Polynomial.newtonSlopes_le_of_dvd`. Hence every factor of a pure polynomial is pure of
+{name}`Polynomial.newtonSlopes_le_of_dvd`. Hence every factor of a pure polynomial is pure of
 the same slope, and if the polynomial has a nonzero constant coefficient the denominator of the
 slope divides the degree of every factor. Over a field this gives the Newton polygon
 irreducibility criterion: a polynomial with nonzero constant coefficient whose finite slopes all
-equal `a / d`, where `d > 0` is its degree and `a` is coprime to `d`, is irreducible. More
-generally a pure polynomial of degree `d` with nonzero constant coefficient whose slope has
-denominator `e` has at most `d / e` irreducible factors, counted with multiplicity. Purity alone
+equal $`a / d`, where $`d > 0` is its degree and $`a` is coprime to $`d`, is irreducible. More
+generally a pure polynomial of degree $`d` with nonzero constant coefficient whose slope has
+denominator $`e` has at most $`d / e` irreducible factors, counted with multiplicity. Purity alone
 does not imply irreducibility, nor does a polygon with a single segment.
 
-An Eisenstein polynomial of degree `d` is pure of slope `-1 / d`, by
-`Polynomial.newtonSlopes_eq_replicate_of_eisenstein`, and `-1` is coprime to `d`, so the
+An Eisenstein polynomial of degree $`d` is pure of slope $`-1 / d`, by
+{name}`Polynomial.newtonSlopes_eq_replicate_of_eisenstein`, and $`-1` is coprime to $`d`, so the
 criterion recovers the Eisenstein criterion over the field. Mathlib's
-`Polynomial.irreducible_of_eisenstein_criterion` is the corresponding statement over a ring for
-a prime ideal, for primitive polynomials.
+{name (scope := "Mathlib.RingTheory.Polynomial.Eisenstein.Criterion")}`Polynomial.irreducible_of_eisenstein_criterion`
+is the corresponding statement over a ring for a prime ideal, for primitive polynomials.
 
 ## Main results
 
-* `Polynomial.newtonSlopes_eq_zero_of_irreducible_of_coeff_zero_eq_zero`: an irreducible
+* {forward}`Polynomial.newtonSlopes_eq_zero_of_irreducible_of_coeff_zero_eq_zero`: an irreducible
   polynomial over a field vanishing at zero has no finite slopes.
-* `Polynomial.den_dvd_natDegree_of_dvd`: the denominator of the slope of a pure polynomial with
-  nonzero constant coefficient divides the degree of each of its factors.
-* `Polynomial.irreducible_of_forall_mem_newtonSlopes_eq`: a pure polynomial with nonzero constant
-  coefficient whose degree is the denominator of its slope is irreducible, with the coprime
-  numerator form `Polynomial.irreducible_of_forall_mem_newtonSlopes_eq_div`.
-* `Polynomial.card_normalizedFactors_mul_den_le_natDegree`: a pure polynomial of degree `d` with
-  nonzero constant coefficient whose slope has denominator `e` has at most `d / e` irreducible
-  factors, counted with multiplicity.
-* `Polynomial.irreducible_of_eisenstein`: the Eisenstein criterion over a field with a valuation
-  taking integer values on nonzero elements, as a consequence of the Newton polygon
+* {forward}`Polynomial.den_dvd_natDegree_of_dvd`: the denominator of the slope of a pure polynomial
+  with nonzero constant coefficient divides the degree of each of its factors.
+* {forward}`Polynomial.irreducible_of_forall_mem_newtonSlopes_eq`: a pure polynomial with nonzero
+  constant coefficient whose degree is the denominator of its slope is irreducible, with the coprime
+  numerator form {forward}`Polynomial.irreducible_of_forall_mem_newtonSlopes_eq_div`.
+* {forward}`Polynomial.card_normalizedFactors_mul_den_le_natDegree`: a pure polynomial of degree
+  $`d` with nonzero constant coefficient whose slope has denominator $`e` has at most $`d / e`
+  irreducible factors, counted with multiplicity.
+* {forward}`Polynomial.irreducible_of_eisenstein`: the Eisenstein criterion over a field with a
+  valuation taking integer values on nonzero elements, as a consequence of the Newton polygon
   irreducibility criterion.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II §6, for
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II §6, for
   Newton polygons over discretely valued fields, and Proposition 6.3 and its corollary for
   Eisenstein polynomials.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 
@@ -66,9 +69,9 @@ section Ring
 
 variable {R : Type*} [Ring R] {v : AddValuation R (WithTop ℝ)}
 
-/-- If the valuation takes integer values on nonzero elements and `f` has nonzero constant
-coefficient and every finite slope equal to the rational number `q`, then the denominator of
-`q` divides the degree of every factor of `f`. -/
+/-- If the valuation takes integer values on nonzero elements and {lean}`f` has nonzero constant
+coefficient and every finite slope equal to the rational number {lean}`q`, then the denominator of
+{lean}`q` divides the degree of every factor of {lean}`f`. -/
 theorem den_dvd_natDegree_of_dvd (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ))
     {f g : R[X]} (hf : f.coeff 0 ≠ 0) {q : ℚ} (hq : ∀ m ∈ f.newtonSlopes v, m = q)
     (hgf : g ∣ f) : q.den ∣ g.natDegree := by
@@ -92,8 +95,8 @@ section Field
 variable {K : Type*} [Field K] {v : AddValuation K (WithTop ℝ)}
 
 variable (v) in
-/-- An irreducible polynomial over a field vanishing at zero is a scalar multiple of `X`, so it has
-no finite slopes. -/
+/-- An irreducible polynomial over a field vanishing at zero is a scalar multiple of {name}`X`, so
+it has no finite slopes. -/
 theorem newtonSlopes_eq_zero_of_irreducible_of_coeff_zero_eq_zero {f : K[X]}
     (hf : Irreducible f) (hc : f.coeff 0 = 0) : f.newtonSlopes v = 0 := by
   obtain ⟨q, rfl⟩ := X_dvd_iff.mpr hc
@@ -101,9 +104,9 @@ theorem newtonSlopes_eq_zero_of_irreducible_of_coeff_zero_eq_zero {f : K[X]}
     Polynomial.isUnit_iff.mp ((hf.isUnit_or_isUnit rfl).resolve_left not_isUnit_X)
   rw [X_mul_C, C_mul_X_eq_monomial, newtonSlopes_monomial]
 
-/-- **Newton polygon irreducibility criterion.** If the valuation takes integer values on
-nonzero elements, a polynomial `f` with nonzero constant coefficient whose finite slopes all
-equal a rational number `q`, and whose degree is the denominator of `q`, is irreducible. -/
+/-- *Newton polygon irreducibility criterion.* If the valuation takes integer values on nonzero
+elements, a polynomial {lean}`f` with nonzero constant coefficient whose finite slopes all equal a
+rational number {lean}`q`, and whose degree is the denominator of {lean}`q`, is irreducible. -/
 theorem irreducible_of_forall_mem_newtonSlopes_eq
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) {f : K[X]} (hf : f.coeff 0 ≠ 0)
     {q : ℚ} (hq : ∀ m ∈ f.newtonSlopes v, m = q) (hden : q.den = f.natDegree) :
@@ -117,9 +120,9 @@ theorem irreducible_of_forall_mem_newtonSlopes_eq
   · simp at hg
   · nlinarith [Nat.div_mul_le_self f.natDegree 2]
 
-/-- **Newton polygon irreducibility criterion**, coprime form. If the valuation takes integer
-values on nonzero elements, a polynomial `f` of degree `d > 0` with nonzero constant coefficient
-whose finite slopes all equal `a / d`, for an integer `a` coprime to `d`, is irreducible. -/
+/-- *Newton polygon irreducibility criterion*, coprime form. If the valuation takes integer values
+on nonzero elements, a polynomial {lean}`f` of degree $`d > 0` with nonzero constant coefficient
+whose finite slopes all equal $`a / d`, for an integer {lean}`a` coprime to $`d`, is irreducible. -/
 theorem irreducible_of_forall_mem_newtonSlopes_eq_div
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) {f : K[X]} (hf : f.coeff 0 ≠ 0)
     (hdeg : 0 < f.natDegree) {a : ℤ} (hcop : a.natAbs.Coprime f.natDegree)
@@ -133,10 +136,10 @@ theorem irreducible_of_forall_mem_newtonSlopes_eq_div
   norm_num
 
 open UniqueFactorizationMonoid in
-/-- If the valuation takes integer values on nonzero elements, a polynomial `f` of degree `d`
+/-- If the valuation takes integer values on nonzero elements, a polynomial {lean}`f` of degree $`d`
 with nonzero constant coefficient whose finite slopes all equal a rational number with
-denominator `e` has at most `d / e` irreducible factors, counted with multiplicity: each
-irreducible factor has degree a positive multiple of `e`. -/
+denominator $`e` has at most $`d / e` irreducible factors, counted with multiplicity: each
+irreducible factor has degree a positive multiple of $`e`. -/
 theorem card_normalizedFactors_mul_den_le_natDegree [DecidableEq K]
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) {f : K[X]} (hf : f.coeff 0 ≠ 0)
     {q : ℚ} (hq : ∀ m ∈ f.newtonSlopes v, m = q) :
@@ -147,10 +150,10 @@ theorem card_normalizedFactors_mul_den_le_natDegree [DecidableEq K]
   · exact (irreducible_of_normalized_factor p hp).natDegree_pos
   · exact den_dvd_natDegree_of_dvd hint hf hq (dvd_of_mem_normalizedFactors hp)
 
-/-- **Eisenstein criterion.** If the valuation takes integer values on nonzero elements, a
+/-- *Eisenstein criterion.* If the valuation takes integer values on nonzero elements, a
 polynomial whose leading coefficient has valuation zero, whose constant coefficient has
 valuation one, and whose other coefficients below the degree have valuation at least one, is
-irreducible. This is the Newton polygon irreducibility criterion for the single slope `-1 / d`. -/
+irreducible. This is the Newton polygon irreducibility criterion for the single slope $`-1 / d`. -/
 theorem irreducible_of_eisenstein (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ))
     {f : K[X]} (hlead : v f.leadingCoeff = 0) (h0 : v (f.coeff 0) = 1)
     (hmem : ∀ n, 0 < n → n < f.natDegree → 1 ≤ v (f.coeff n)) : Irreducible f := by

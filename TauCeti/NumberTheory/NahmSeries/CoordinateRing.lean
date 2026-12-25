@@ -8,56 +8,65 @@ module
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.NumberTheory.Nahm.Clearing
 public import TauCeti.NumberTheory.NahmSeries.Equations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate ring of nondegenerate Nahm solutions
 
-For an integral matrix `A` indexed by a finite type `ι` and signs `ε : ι → ℤˣ`, a nondegenerate
-solution of the signed Nahm equations `1 - zᵢ = εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ` in a commutative ring `S` is a
-tuple of units `z` satisfying the equations whose Nahm discriminant `δ_A(z)` is a unit
-(`TauCeti.NondegenerateNahmSolution`). This file constructs, over any commutative ring `k`, the
-`k`-algebra `TauCeti.NahmCoordinateRing k A ε` obtained from `k[z₁, …, z_N]` by imposing the
-equations, adjoining the inverses of the `zᵢ` and inverting `δ_A(z)`, and proves that it
-corepresents nondegenerate solutions: `k`-algebra homomorphisms from it to a `k`-algebra `S`
-correspond to nondegenerate solutions in `S` (`TauCeti.NahmCoordinateRing.algHomEquiv`). The
-homomorphism attached to a solution `s` is its evaluation `TauCeti.NahmCoordinateRing.eval k s`,
-which sends the universal solution `TauCeti.NahmCoordinateRing.solution k A ε` to `s`.
+For an integral matrix $`A` indexed by a finite type $`\iota` and signs
+$`\varepsilon : \iota \to \mathbb{Z}^x`, a nondegenerate solution of the signed Nahm equations
+$`1 - z_i = \varepsilon_i \prod_j z_j^{A_{ij}}` in a commutative ring $`S` is a tuple of units $`z`
+satisfying the equations whose Nahm discriminant $`\delta_A(z)` is a unit
+({name}`TauCeti.NondegenerateNahmSolution`). This file constructs, over any commutative ring $`k`,
+the $`k`-algebra {forward}`TauCeti.NahmCoordinateRing` k A ε obtained from $`k[z_1, \ldots, z_N]` by
+imposing the equations, adjoining the inverses of the $`z_i` and inverting $`\delta_A(z)`, and
+proves that it corepresents nondegenerate solutions: $`k`-algebra homomorphisms from it to a
+$`k`-algebra $`S` correspond to nondegenerate solutions in $`S`
+({forward}`TauCeti.NahmCoordinateRing.algHomEquiv`). The homomorphism attached to a solution $`s` is
+its evaluation {forward}`TauCeti.NahmCoordinateRing.eval` k s, which sends the universal solution
+{forward}`TauCeti.NahmCoordinateRing.solution` k A ε to $`s`.
 
 Concretely, the negative powers in the equations are cleared as in
-`TauCeti.NumberTheory.Nahm.Clearing`: with denominator `1`, the `i`-th clearing polynomial
-`(1 - Xᵢ) ∏ⱼ Xⱼ ^ max(-Aᵢⱼ, 0) - εᵢ ∏ⱼ Xⱼ ^ max(Aᵢⱼ, 0)` vanishes at a tuple of units exactly when
-the `i`-th signed equation holds. The ring is the localisation of the quotient of `k[X]` by these
-polynomials away from `(∏ᵢ Xᵢ) · det (diag (1 - X) A + diag X)`, since
-`δ_A(z) = (∏ⱼ zⱼ ^ (-Aⱼⱼ)) · det (diag (1 - z) A + diag z)` is a unit exactly when the determinant
-is (`TauCeti.nahmDiscriminant_eq_mul_det_nahmClearedMatrix`).
+{module}`TauCeti.NumberTheory.Nahm.Clearing`: with denominator $`1`, the $`i`-th clearing polynomial
+$`(1 - X_i) \prod_j X_j^{\max(-A_{ij}, 0)} - \varepsilon_i \prod_j X_j^{\max(A_{ij}, 0)}` vanishes
+at a tuple of units exactly when the $`i`-th signed equation holds. The ring is the localisation of
+the quotient of $`k[X]` by these polynomials away from
+$`\left(\prod_i X_i\right) \cdot \det(\operatorname{diag}(1 - X) A + \operatorname{diag}(X))`, since
+$`\delta_A(z) = \left(\prod_j z_j^{-A_{jj}}\right) \cdot \det(\operatorname{diag}(1 - z) A + \operatorname{diag}(z))`
+is a unit exactly when the determinant is
+({forward}`TauCeti.nahmDiscriminant_eq_mul_det_nahmClearedMatrix`).
 
-The universal property gives the remaining structure. Base change along a `k`-algebra `S` is
-the isomorphism `S ⊗[k] NahmCoordinateRing k A ε ≃ NahmCoordinateRing S A ε`
-(`TauCeti.NahmCoordinateRing.baseChange`), and a simultaneous permutation of the coordinates
-gives an isomorphism of coordinate rings (`TauCeti.NahmCoordinateRing.reindex`).
+The universal property gives the remaining structure. Base change along a $`k`-algebra $`S` is the
+isomorphism
+$`S \otimes_k \operatorname{NahmCoordinateRing}(k, A, \varepsilon) \simeq \operatorname{NahmCoordinateRing}(S, A, \varepsilon)`
+({forward}`TauCeti.NahmCoordinateRing.baseChange`), and a simultaneous permutation of the
+coordinates gives an isomorphism of coordinate rings
+({forward}`TauCeti.NahmCoordinateRing.reindex`).
 
 ## Main definitions
 
-* `TauCeti.NahmCoordinateRing k A ε`: the coordinate ring of nondegenerate solutions.
-* `TauCeti.NahmCoordinateRing.solution k A ε`: the universal nondegenerate solution.
-* `TauCeti.NahmCoordinateRing.eval k s`: evaluation at a nondegenerate solution `s`.
-* `TauCeti.NahmCoordinateRing.algHomEquiv`: `k`-algebra homomorphisms to `S` are nondegenerate
-  solutions in `S`.
-* `TauCeti.NahmCoordinateRing.baseChange`: compatibility with base change.
-* `TauCeti.NahmCoordinateRing.reindex`: compatibility with permutations of the coordinates.
+* {forward}`TauCeti.NahmCoordinateRing` k A ε: the coordinate ring of nondegenerate solutions.
+* {forward}`TauCeti.NahmCoordinateRing.solution` k A ε: the universal nondegenerate solution.
+* {forward}`TauCeti.NahmCoordinateRing.eval` k s: evaluation at a nondegenerate solution $`s`.
+* {forward}`TauCeti.NahmCoordinateRing.algHomEquiv`: $`k`-algebra homomorphisms to $`S` are
+  nondegenerate solutions in $`S`.
+* {forward}`TauCeti.NahmCoordinateRing.baseChange`: compatibility with base change.
+* {forward}`TauCeti.NahmCoordinateRing.reindex`: compatibility with permutations of the coordinates.
 
 ## Main results
 
-* `TauCeti.NahmCoordinateRing.algHom_ext`: homomorphisms out of the coordinate ring are determined
-  by their values on the universal solution.
-* `TauCeti.NahmCoordinateRing.solution_map_eval`: evaluation at `s` sends the universal solution
-  to `s`.
-* `TauCeti.NahmCoordinateRing.not_exists_eval_two_zmod_five`: the degenerate solution `z = 2` of
-  `1 - z = z ^ 2` over `ZMod 5` has no evaluation.
+* {forward}`TauCeti.NahmCoordinateRing.algHom_ext`: homomorphisms out of the coordinate ring are
+  determined by their values on the universal solution.
+* {forward}`TauCeti.NahmCoordinateRing.solution_map_eval`: evaluation at $`s` sends the universal
+  solution to $`s`.
+* {forward}`TauCeti.NahmCoordinateRing.not_exists_eval_two_zmod_five`: the degenerate solution
+  $`z = 2` of $`1 - z = z^2` over {lean}`ZMod 5` has no evaluation.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241, §1.6, equations (34) and (36), and the hypotheses before Theorem 5.
 -/
 
@@ -70,8 +79,9 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- The Nahm discriminant is `(∏ⱼ zⱼ ^ (-Aⱼⱼ))` times the determinant of the cleared matrix with
-denominator `1`, which is `diag (1 - z) A + diag z`. In particular the discriminant is a unit
+/-- The Nahm discriminant is $`\left(\prod_j z_j^{-A_{jj}}\right)` times the determinant of the
+cleared matrix with denominator $`1`, which is
+$`\operatorname{diag}(1 - z, A) + \operatorname{diag}(z)`. In particular the discriminant is a unit
 exactly when this determinant is. -/
 theorem nahmDiscriminant_eq_mul_det_nahmClearedMatrix {R : Type*} [CommRing R]
     (A : Matrix ι ι ℤ) (z : ι → Rˣ) :
@@ -84,21 +94,24 @@ section Construction
 
 variable (k : Type*) [CommRing k] (A : Matrix ι ι ℤ) (ε : ι → ℤˣ)
 
-/-- The ideal of `k[X]` generated by the clearing polynomials
-`(1 - Xᵢ) ∏ⱼ Xⱼ ^ max(-Aᵢⱼ, 0) - εᵢ ∏ⱼ Xⱼ ^ max(Aᵢⱼ, 0)` of the signed Nahm equations. -/
+/-- The ideal of $`k[X]` generated by the clearing polynomials
+$`(1 - X_i) \prod_j X_j^{\max(-A_{ij}, 0)} - \varepsilon_i \prod_j X_j^{\max(A_{ij}, 0)}` of the
+signed Nahm equations. -/
 noncomputable def NahmCoordinateRing.ideal : Ideal (MvPolynomial ι k) :=
   Ideal.span (Set.range (nahmClearingPolynomial A 1 fun i ↦ ((ε i : ℤ) : k)))
 
-/-- The class of `(∏ᵢ Xᵢ) · det (diag (1 - X) A + diag X)` modulo the signed Nahm equations; the
-coordinate ring of nondegenerate solutions is the localisation away from it. -/
+/-- The class of
+$`\left(\prod_i X_i\right) \cdot \det(\operatorname{diag}(1 - X) A + \operatorname{diag}(X))` modulo
+the signed Nahm equations; the coordinate ring of nondegenerate solutions is the localisation away
+from it. -/
 noncomputable def NahmCoordinateRing.denominator :
     MvPolynomial ι k ⧸ NahmCoordinateRing.ideal k A ε :=
   Ideal.Quotient.mk _ ((∏ i, X i) * (nahmClearedMatrix A 1 X).det)
 
 /-- The coordinate ring of the nondegenerate solutions of the signed Nahm equations
-`1 - zᵢ = εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ` over a commutative ring `k`: the ring `k[z]` with the equations imposed,
-the inverses of the `zᵢ` adjoined and the Nahm discriminant inverted. It corepresents
-nondegenerate solutions (`TauCeti.NahmCoordinateRing.algHomEquiv`). -/
+$`1 - z_i = \varepsilon_i \prod_j z_j^{A_{ij}}` over a commutative ring {lean}`k`: the ring $`k[z]`
+with the equations imposed, the inverses of the $`z_i` adjoined and the Nahm discriminant inverted.
+It corepresents nondegenerate solutions ({forward}`TauCeti.NahmCoordinateRing.algHomEquiv`). -/
 abbrev NahmCoordinateRing : Type _ :=
   Localization.Away (NahmCoordinateRing.denominator k A ε)
 
@@ -113,7 +126,7 @@ theorem denominator_def :
     denominator k A ε = Ideal.Quotient.mk _ ((∏ i, X i) * (nahmClearedMatrix A 1 X).det) :=
   (rfl)
 
-/-- The quotient and localisation map `k[X] → NahmCoordinateRing k A ε`. -/
+/-- The quotient and localisation map from $`k[X]` to {lean}`NahmCoordinateRing k A ε`. -/
 private noncomputable def π : MvPolynomial ι k →ₐ[k] NahmCoordinateRing k A ε :=
   (IsScalarTower.toAlgHom k (MvPolynomial ι k ⧸ ideal k A ε) (NahmCoordinateRing k A ε)).comp
     (Ideal.Quotient.mkₐ k _)
@@ -123,8 +136,9 @@ private theorem π_apply (p : MvPolynomial ι k) :
       (Ideal.Quotient.mk _ p) :=
   (rfl)
 
-/-- A divisor of `(∏ᵢ Xᵢ) · det (diag (1 - X) A + diag X)` becomes a unit in the coordinate
-ring. -/
+/-- A divisor of
+$`\left(\prod_i X_i\right) \cdot \det(\operatorname{diag}(1 - X) A + \operatorname{diag}(X))`
+becomes a unit in the coordinate ring. -/
 private theorem isUnit_π_of_dvd {p : MvPolynomial ι k}
     (hp : p ∣ (∏ i, X i) * (nahmClearedMatrix A 1 X).det) : IsUnit (π k A ε p) := by
   rw [π_apply]
@@ -157,7 +171,7 @@ noncomputable def solution : NondegenerateNahmSolution A ε (NahmCoordinateRing 
     simpa only [IsUnit.unit_spec, map_det_nahmClearedMatrix, Function.comp_def] using
       isUnit_π_of_dvd k A ε (dvd_mul_left (nahmClearedMatrix A 1 X).det _)
 
-/-- The `i`-th coordinate of the universal solution is the class of the variable `Xᵢ`. -/
+/-- The {lean}`i`-th coordinate of the universal solution is the class of the variable $`X_i`. -/
 theorem val_coord_solution (i : ι) :
     ((solution k A ε).coord i : NahmCoordinateRing k A ε) =
       algebraMap (MvPolynomial ι k ⧸ ideal k A ε) _ (Ideal.Quotient.mk _ (X i)) :=
@@ -190,7 +204,7 @@ private theorem aeval_eq_zero_of_mem_ideal (s : NondegenerateNahmSolution A ε S
   rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, aeval_nahmClearingPolynomial_eq_zero_iff]
   simpa using signedNahmEq_iff.1 s.signedNahmEq i
 
-/-- Evaluation at a nondegenerate solution, on `k[X]` modulo the signed Nahm equations. -/
+/-- Evaluation at a nondegenerate solution, on $`k[X]` modulo the signed Nahm equations. -/
 private noncomputable def evalQuotient (s : NondegenerateNahmSolution A ε S) :
     MvPolynomial ι k ⧸ ideal k A ε →ₐ[k] S :=
   Ideal.Quotient.liftₐ _ (aeval fun i ↦ (s.coord i : S)) fun _ ↦ aeval_eq_zero_of_mem_ideal s
@@ -209,12 +223,13 @@ private theorem isUnit_evalQuotient_denominator (s : NondegenerateNahmSolution A
   exact s.isUnit_nahmDiscriminant
 
 variable (k) in
-/-- The evaluation `NahmCoordinateRing k A ε →ₐ[k] S` at a nondegenerate solution `s` in a
-`k`-algebra `S`: the unique `k`-algebra homomorphism sending the universal solution to `s`. -/
+/-- The evaluation {lean}`NahmCoordinateRing k A ε →ₐ[k] S` at a nondegenerate solution {lean}`s` in
+a {lean}`k`-algebra {lean}`S`: the unique {lean}`k`-algebra homomorphism sending the universal
+solution to {lean}`s`. -/
 noncomputable def eval (s : NondegenerateNahmSolution A ε S) : NahmCoordinateRing k A ε →ₐ[k] S :=
   IsLocalization.Away.liftAlgHom (denominator k A ε) (isUnit_evalQuotient_denominator s)
 
-/-- On the class of a polynomial `p`, evaluation at `s` is `p (s)`. -/
+/-- On the class of a polynomial {lean}`p`, evaluation at {lean}`s` is $`p(s)`. -/
 @[simp]
 theorem eval_algebraMap_mk (s : NondegenerateNahmSolution A ε S) (p : MvPolynomial ι k) :
     eval k s (algebraMap (MvPolynomial ι k ⧸ ideal k A ε) _ (Ideal.Quotient.mk _ p)) =
@@ -227,7 +242,7 @@ theorem eval_coord (s : NondegenerateNahmSolution A ε S) (i : ι) :
     eval k s ((solution k A ε).coord i) = s.coord i := by
   simp [val_coord_solution]
 
-/-- Evaluation at `s` sends the universal solution to `s`. -/
+/-- Evaluation at {lean}`s` sends the universal solution to {lean}`s`. -/
 @[simp]
 theorem solution_map_eval (s : NondegenerateNahmSolution A ε S) :
     (solution k A ε).map (eval k s) = s := by
@@ -248,9 +263,10 @@ theorem comp_eval (f : S →ₐ[k] T) (s : NondegenerateNahmSolution A ε S) :
   simp
 
 variable (k A ε S) in
-/-- **The universal property of the coordinate ring.** `k`-algebra homomorphisms from
-`NahmCoordinateRing k A ε` to a `k`-algebra `S` correspond to nondegenerate solutions of the signed
-Nahm equations in `S`, by taking the image of the universal solution. -/
+/-- *The universal property of the coordinate ring.* {lean}`k`-algebra homomorphisms from
+{lean}`NahmCoordinateRing k A ε` to a {lean}`k`-algebra {lean}`S` correspond to nondegenerate
+solutions of the signed Nahm equations in {lean}`S`, by taking the image of the universal solution.
+-/
 noncomputable def algHomEquiv :
     (NahmCoordinateRing k A ε →ₐ[k] S) ≃ NondegenerateNahmSolution A ε S where
   toFun f := (solution k A ε).map f
@@ -273,8 +289,9 @@ theorem algHomEquiv_symm_apply (s : NondegenerateNahmSolution A ε S) :
 /-! ### Base change and permutations -/
 
 variable (k A ε S) in
-/-- **Base change.** For a `k`-algebra `S`, the coordinate ring over `S` is the base change of the
-coordinate ring over `k`: `S ⊗[k] NahmCoordinateRing k A ε ≃ₐ[S] NahmCoordinateRing S A ε`. -/
+/-- *Base change.* For a {lean}`k`-algebra {lean}`S`, the coordinate ring over {lean}`S` is the base
+change of the coordinate ring over {lean}`k`:
+{lean}`S ⊗[k] NahmCoordinateRing k A ε ≃ₐ[S] NahmCoordinateRing S A ε`. -/
 noncomputable def baseChange : S ⊗[k] NahmCoordinateRing k A ε ≃ₐ[S] NahmCoordinateRing S A ε :=
   AlgEquiv.ofAlgHom
     (Algebra.TensorProduct.lift (Algebra.ofId S _) (eval k (solution S A ε))
@@ -289,15 +306,15 @@ noncomputable def baseChange : S ⊗[k] NahmCoordinateRing k A ε ≃ₐ[S] Nahm
       ext i
       simp)
 
-/-- Base change sends `s ⊗ x` to `s` times the image of `x` under evaluation at the universal
-solution over `S`. -/
+/-- Base change sends $`s \otimes x` to {lean}`s` times the image of {lean}`x` under evaluation at
+the universal solution over {lean}`S`. -/
 theorem baseChange_tmul (s : S) (x : NahmCoordinateRing k A ε) :
     baseChange k A ε S (s ⊗ₜ x) = s • eval k (solution S A ε) x := by
   rw [baseChange, AlgEquiv.ofAlgHom_apply, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply,
     Algebra.smul_def]
 
-/-- The inverse of base change is evaluation at the image of the universal solution over `k` in
-`S ⊗[k] NahmCoordinateRing k A ε`. -/
+/-- The inverse of base change is evaluation at the image of the universal solution over {lean}`k`
+in {lean}`S ⊗[k] NahmCoordinateRing k A ε`. -/
 theorem baseChange_symm_apply (x : NahmCoordinateRing S A ε) :
     (baseChange k A ε S).symm x =
       eval S ((solution k A ε).map (Algebra.TensorProduct.includeRight (R := k) (A := S)
@@ -317,9 +334,9 @@ theorem baseChange_symm_coord (i : ι) :
   simp [baseChange_symm_apply]
 
 variable (k A ε) in
-/-- **Permutations of the coordinates.** A simultaneous permutation `e` of the rows and columns of
-`A` and of the signs gives an isomorphism of coordinate rings, sending the `j`-th universal
-coordinate for the permuted data to the `e.symm j`-th one. -/
+/-- *Permutations of the coordinates.* A simultaneous permutation {lean}`e` of the rows and columns
+of {lean}`A` and of the signs gives an isomorphism of coordinate rings, sending the $`j`-th
+universal coordinate for the permuted data to the $`e^{-1}(j)`-th one. -/
 noncomputable def reindex (e : ι ≃ κ) :
     NahmCoordinateRing k (A.submatrix e.symm e.symm) (ε ∘ e.symm) ≃ₐ[k] NahmCoordinateRing k A ε :=
   AlgEquiv.ofAlgHom
@@ -364,8 +381,8 @@ section Examples
 
 open scoped goldenRatio
 
-/-- The golden solution `z = φ⁻¹` of `1 - z = z ^ 2` gives an evaluation of the coordinate ring
-over `ℤ` in `ℝ`; in particular this coordinate ring is nonzero. -/
+/-- The golden solution $`z = \varphi^{-1}` of $`1 - z = z^2` gives an evaluation of the coordinate
+ring over $`\mathbb{Z}` in $`\mathbb{R}`; in particular this coordinate ring is nonzero. -/
 theorem exists_eval_goldenRatio_inv :
     ∃ f : NahmCoordinateRing ℤ !![(2 : ℤ)] 1 →ₐ[ℤ] ℝ,
       f ((solution ℤ !![(2 : ℤ)] 1).coord 0) = φ⁻¹ := by
@@ -382,8 +399,8 @@ theorem exists_eval_goldenRatio_inv :
         exact (add_pos Real.goldenRatio_pos two_pos).ne'.isUnit }
   exact ⟨eval ℤ s, by simp [s]⟩
 
-/-- Over `ZMod 5`, no homomorphism from the coordinate ring of `1 - z = z ^ 2` sends the universal
-coordinate to `2`: the solution `z = 2` is degenerate. -/
+/-- Over {lean}`ZMod 5`, no homomorphism from the coordinate ring of $`1 - z = z^2` sends the
+universal coordinate to $`2`: the solution $`z = 2` is degenerate. -/
 theorem not_exists_eval_two_zmod_five :
     ¬∃ f : NahmCoordinateRing (ZMod 5) !![(2 : ℤ)] 1 →ₐ[ZMod 5] ZMod 5,
       f ((solution (ZMod 5) !![(2 : ℤ)] 1).coord 0) = 2 := by

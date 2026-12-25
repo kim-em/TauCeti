@@ -10,40 +10,47 @@ public import Mathlib.Algebra.Module.ZMod
 public import TauCeti.NumberTheory.Multiquadratic.Galois.Group
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.Subfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subfield lattice of a multiquadratic field
 
-For square roots `root i` of radicands `d i` over a field `K` with `2 ≠ 0`, square-class
-independence makes `M = K(rootᵢ : i)` Galois with group `(ℤ/2)ⁿ`
-(`TauCeti.NumberTheory.Multiquadratic.Galois.Group`). The fundamental theorem of Galois theory
-turns the lattice of intermediate fields of `M/K` into the (order-reversed) lattice of subgroups
-of `Gal(M/K)`; transporting along the isomorphism `Gal(M/K) ≃ (ℤ/2)ⁿ` lands in the subgroups of
-`ι → ℤ/2`, and an additive subgroup of an `𝔽₂`-vector space is the same thing as an
-`𝔽₂`-subspace. Composing these identifications gives an order-reversing bijection between the
-intermediate fields of `M/K` and the `𝔽₂`-subspaces of `ι → ℤ/2`.
+For square roots $`\operatorname{root}(i)` of radicands $`d(i)` over a field $`K` with $`2 \ne 0`,
+square-class independence makes $`M = K(\operatorname{root}_i : i)` Galois with group
+$`(\mathbb{Z}/2)^n` ({module}`TauCeti.NumberTheory.Multiquadratic.Galois.Group`). The fundamental
+theorem of Galois theory turns the lattice of intermediate fields of $`M/K` into the
+(order-reversed) lattice of subgroups of $`\operatorname{Gal}(M/K)`; transporting along the
+isomorphism $`\operatorname{Gal}(M/K) \simeq (\mathbb{Z}/2)^n` lands in the subgroups of
+$`\iota \to \mathbb{Z}/2`, and an additive subgroup of an $`\mathbb{F}_2`-vector space is the same
+thing as an $`\mathbb{F}_2`-subspace. Composing these identifications gives an order-reversing
+bijection between the intermediate fields of $`M/K` and the $`\mathbb{F}_2`-subspaces of
+$`\iota \to \mathbb{Z}/2`.
 
-This is the dictionary "subfields ↔ subspaces of `𝔽₂ⁿ`" that organises, for instance, the
-quadratic subfields and the genus-field constructions.
+This is the dictionary "subfields ↔ subspaces of $`\mathbb{F}_2^n`" that organises, for instance,
+the quadratic subfields and the genus-field constructions.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.intermediateFieldEquivSubmodule`: for square-class independent
+* {forward}`TauCeti.Multiquadratic.intermediateFieldEquivSubmodule`: for square-class independent
   radicands, the order-reversing bijection
-  `IntermediateField K M ≃o (Submodule (ZMod 2) (ι → ℤ/2))ᵒᵈ`.
-* `TauCeti.Multiquadratic.card_intermediateField_adjoin_range`: its cardinality reading — for a
-  finite index type, the number of intermediate fields of `M/K` is the number of `𝔽₂`-subspaces
-  of `ι → ℤ/2`. For an infinite index type there is no bijection to read off (there are infinitely
-  many of each), and the statement is only the equality of two `Nat.card`s that are both `0`.
+  $`\operatorname{IntermediateField}(K, M) \simeq_o \operatorname{Submodule}(\mathbb{Z}/2, \iota \to \mathbb{Z}/2)^{\mathrm{od}}`.
+* {forward}`TauCeti.Multiquadratic.card_intermediateField_adjoin_range`: its cardinality reading —
+  for a finite index type, the number of intermediate fields of $`M/K` is the number of
+  $`\mathbb{F}_2`-subspaces of $`\iota \to \mathbb{Z}/2`. For an infinite index type there is no
+  bijection to read off (there are infinitely many of each), and the statement is only the equality
+  of two {name}`Nat.card`s that are both $`0`.
 
 ## Provenance
 
 The Galois-group identification this builds on is migrated from
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of
-L. Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The subfield/subspace
+[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), the formalization of L.
+Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture. The subfield/subspace
 dictionary itself assembles Mathlib's Galois correspondence
-(`IsGalois.intermediateFieldEquivSubgroup`) with the subgroup ↔ subspace order isomorphisms for
-`𝔽₂`-vector spaces (`Subgroup.toAddSubgroup'`, `AddSubgroup.toZModSubmodule`).
+({name}`IsGalois.intermediateFieldEquivSubgroup`) with the subgroup ↔ subspace order isomorphisms
+for $`\mathbb{F}_2`-vector spaces ({name}`Subgroup.toAddSubgroup'`,
+{name}`AddSubgroup.toZModSubmodule`).
 -/
 
 public section
@@ -55,16 +62,18 @@ namespace TauCeti.Multiquadratic
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {ι : Type*}
   {d : ι → K} {root : ι → L}
 
-/-- **The subfield lattice of a multiquadratic field is the `𝔽₂`-subspace lattice of `(ℤ/2)ⁿ`.**
-If no nonempty subset product of the radicands `d i` is a square in `K` (and `2 ≠ 0`), then the
-intermediate fields of `M = K(rootᵢ : i)` over `K` correspond, order-reversingly, to the
-`𝔽₂`-subspaces of `ι → ℤ/2`: a larger subfield is fixed by a smaller group, hence matches a
-smaller subspace.
+/-- *The subfield lattice of a multiquadratic field is the $`\mathbb{F}_2`-subspace lattice of
+$`(\mathbb{Z}/2)^n`.* If no nonempty subset product of the radicands $`d(i)` is a square in
+{lean}`K` (and $`2 \ne 0`), then the intermediate fields of $`M = K(\operatorname{root}_i : i)` over
+{lean}`K` correspond, order-reversingly, to the $`\mathbb{F}_2`-subspaces of
+$`\iota \to \mathbb{Z}/2`: a larger subfield is fixed by a smaller group, hence matches a smaller
+subspace.
 
 The bijection is the composite of Mathlib's Galois correspondence
-`IsGalois.intermediateFieldEquivSubgroup` (intermediate fields ↔ subgroups of the Galois group,
-dualised), the Galois-group isomorphism `galoisGroupEquiv` (`Gal(M/K) ≃ Multiplicative (ι → ℤ/2)`),
-and the identification of subgroups of an `𝔽₂`-vector space with its subspaces. -/
+{name}`IsGalois.intermediateFieldEquivSubgroup` (intermediate fields ↔ subgroups of the Galois
+group, dualised), the Galois-group isomorphism {name}`galoisGroupEquiv`
+($`\operatorname{Gal}(M/K) \simeq \operatorname{Multiplicative}(\iota \to \mathbb{Z}/2)`), and the
+identification of subgroups of an $`\mathbb{F}_2`-vector space with its subspaces. -/
 noncomputable def intermediateFieldEquivSubmodule [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -126,12 +135,13 @@ sign patterns lie in that subspace. -/
       rw [galoisGroupEquiv_apply] at happ
       simpa [Multiplicative.ofAdd.injective happ] using hv)
 
-/-- **The number of subfields of a multiquadratic field.** Under square-class independence, for a
-finite index type the intermediate fields of `M = K(rootᵢ : i)` over `K` are in bijection with the
-`𝔽₂`-subspaces of `ι → ℤ/2` (`intermediateFieldEquivSubmodule`), so there are exactly as many of
-them. (For `|ι| = n` this count is the number of subspaces of `𝔽₂ⁿ`, the Galois number `Gₙ`.) For
-an infinite index type both sets are infinite and the statement is only the equality of two
-`Nat.card`s that are both `0`, by the convention for the cardinality of an infinite type. -/
+/-- *The number of subfields of a multiquadratic field.* Under square-class independence, for a
+finite index type the intermediate fields of $`M = K(\operatorname{root}_i : i)` over {lean}`K` are
+in bijection with the $`\mathbb{F}_2`-subspaces of $`\iota \to \mathbb{Z}/2`
+({name}`intermediateFieldEquivSubmodule`), so there are exactly as many of them. (For $`|\iota| = n`
+this count is the number of subspaces of $`\mathbb{F}_2^n`, the Galois number $`G_n`.) For an
+infinite index type both sets are infinite and the statement is only the equality of two
+{name}`Nat.card`s that are both $`0`, by the convention for the cardinality of an infinite type. -/
 theorem card_intermediateField_adjoin_range [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :

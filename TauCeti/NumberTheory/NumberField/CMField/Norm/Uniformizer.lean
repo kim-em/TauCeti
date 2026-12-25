@@ -15,33 +15,41 @@ import TauCeti.NumberTheory.NumberField.CMField.ResidueField
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral norms that are uniformizers in prescribed congruence classes
 
-In a CM number field `E` containing primitive fourth and seventh roots of unity, we construct for
-any nonzero `R, n : ℕ` a natural number `D ≡ -1 (mod R)` that is an integral relative norm
-`α * conj α` from `𝓞 E`, together with a finite place `P` prime to `n` at which `-D` is a
-uniformizer.
+In a CM number field $`E` containing primitive fourth and seventh roots of unity, we construct for
+any nonzero $`R, n : \mathbb{N}` a natural number $`D \equiv -1 (\operatorname{mod}(R))` that is an
+integral relative norm $`\alpha \cdot \operatorname{conj}(\alpha)` from $`\mathcal{O} E`, together
+with a finite place $`P` prime to $`n` at which $`-D` is a uniformizer.
 
-This supplies the arithmetic input for a quadratic step `E(√(α t))` with `t` totally real: the
-uniformizer condition forces ramification of `E(√(-D))` at `P` (away from `n`), while the relative
-norm and congruence conditions control the local splitting at the remaining places.
+This supplies the arithmetic input for a quadratic step $`E(\sqrt{\alpha t})` with $`t` totally
+real: the uniformizer condition forces ramification of $`E(\sqrt{-D})` at $`P` (away from $`n`),
+while the relative norm and congruence conditions control the local splitting at the remaining
+places.
 
 ## Main results
 
-* `IsPrimitiveRoot.exists_mul_ringOfIntegersComplexConj_eq`: every integer
-  `x ^ 2 + x * y + 2 * y ^ 2` for `x, y : ℤ` is an integral relative norm `z * conj z` when `E`
-  contains a primitive seventh root of unity.
-* `IsPrimitiveRoot.exists_norm_uniformizer`: existence of `D`, `α`, and `P` with `R ∣ D + 1`,
-  `α * conj α = D`, `(n : 𝓞 E) ∉ P.asIdeal`, and `P.valuation E (-D) = exp (-1)`.
+* {forward}`IsPrimitiveRoot.exists_mul_ringOfIntegersComplexConj_eq`: every integer
+  $`x^2 + x \cdot y + 2 \cdot y^2` for $`x, y : \mathbb{Z}` is an integral relative norm
+  $`z \cdot \operatorname{conj}(z)` when $`E` contains a primitive seventh root of unity.
+* {forward}`IsPrimitiveRoot.exists_norm_uniformizer`: existence of $`D`, $`\alpha`, and $`P` with
+  $`R \mid D + 1`, $`\alpha \cdot \operatorname{conj}(\alpha) = D`,
+  $`(n : \mathcal{O} E) \notin P`, and
+  {name}`IsDedekindDomain.HeightOneSpectrum.valuation` of $`P` on $`E` sends $`-D` to
+  {name}`WithZero.exp` of $`-1`.
 
 ## Provenance
 
-Adapted from `New.GaloisRep.exists_norm_uniformiser` in `src/Lib/GaloisRep/Main/QuadraticStep.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) (commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalised to primitive fourth and seventh roots of unity without requiring `4 ∣ R`.
+Adapted from the source's lemma New.GaloisRep.exists_norm_uniformiser in
+[src/Lib/GaloisRep/Main/QuadraticStep.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/Main/QuadraticStep.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
+Apache 2.0, Copyright 2026 Anthropic, PBC), generalised to primitive fourth and seventh roots of
+unity without requiring $`4 \mid R`.
 -/
 
 public section
@@ -51,7 +59,8 @@ open Ideal IsDedekindDomain NumberField NumberField.IsCMField
 namespace IsPrimitiveRoot
 
 /-- In a CM field containing a primitive seventh root of unity, every integer of the form
-`x ^ 2 + x * y + 2 * y ^ 2` for `x, y : ℤ` is an integral relative norm `z * conj z`. -/
+$`x^2 + x \cdot y + 2 \cdot y^2` for $`x, y : \mathbb{Z}` is an integral relative norm
+$`z \cdot \operatorname{conj}(z)`. -/
 theorem exists_mul_ringOfIntegersComplexConj_eq {E : Type*} [Field E]
     [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E] {ζ₇ : E} (h₇ : IsPrimitiveRoot ζ₇ 7)
     (x y : ℤ) :
@@ -64,9 +73,11 @@ theorem exists_mul_ringOfIntegersComplexConj_eq {E : Type*} [Field E]
   push_cast
   linear_combination (x : 𝓞 E) * (y : 𝓞 E) * hadd + (y : 𝓞 E) ^ 2 * hmul
 
-/-- Given nonzero `R, n : ℕ` in a CM number field `E` containing primitive fourth and seventh roots
-of unity, there exist `D : ℕ`, `α : 𝓞 E`, and a finite place `P` of `E` with `R ∣ D + 1`,
-`α * conj α = D`, `(n : 𝓞 E) ∉ P.asIdeal`, and `P.valuation E (-D) = WithZero.exp (-1)`. -/
+/-- Given nonzero $`R, n : \mathbb{N}` in a CM number field {lean}`E` containing primitive fourth
+and seventh roots of unity, there exist $`D : \mathbb{N}`, $`\alpha : \mathcal{O} E`, and a finite
+place $`P` of {lean}`E` with $`R \mid D + 1`, $`\alpha \cdot \operatorname{conj}(\alpha) = D`,
+$`(n : \mathcal{O} E) \notin P`, and {name}`IsDedekindDomain.HeightOneSpectrum.valuation` of $`P` on
+{lean}`E` sends $`-D` to {name}`WithZero.exp` of $`-1`. -/
 theorem exists_norm_uniformizer {E : Type*} [Field E] [NumberField E]
     [IsCMField E] {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     {R n : ℕ} (hR : R ≠ 0) (hn : n ≠ 0) :

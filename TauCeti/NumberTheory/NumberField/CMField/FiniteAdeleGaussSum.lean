@@ -13,57 +13,69 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.CMField.IntegralAdeleNorm
 import TauCeti.NumberTheory.NumberField.CMField.ResidueField
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of Gauss sums over finite modules at one place of a CM field
 
-Let `E` be a CM field with complex conjugation `x ↦ conj x`, finite adeles `𝔸_f` and integral
-finite adeles `Ô`, and let `ψ` be an additive character of `𝔸_f` with values in the unit circle.
-Let `v` be a finite place and `Q` a finite `Ô`-module on which the indicator of the places other
-than `v` acts by zero, so that `Q` lives at `v`. Let `γ : Q → 𝔸_f` be hermitian-quadratic modulo
-the kernel of `ψ`: `ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô`. This file shows that an
-identity between `c`, of absolute value one, and the Gauss sum `∑_{q ∈ Q} ψ(γ(q))`, of the shape
-produced by the finite cocycle of the Weil representation of a unitary group, forces `c = 1`.
+Let $`E` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)`, finite adeles
+$`\mathbb{A}_f` and integral finite adeles {forward_lean}`Ô`, and let $`\psi` be an additive
+character of $`\mathbb{A}_f` with values in the unit circle. Let $`v` be a finite place and $`Q` a
+finite {forward_lean}`Ô`-module on which the indicator of the places other than $`v` acts by zero,
+so that $`Q` lives at $`v`. Let $`\gamma : Q \to \mathbb{A}_f` be hermitian-quadratic modulo the
+kernel of $`\psi`: $`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for
+$`t \in \hat{O}`. This file shows that an identity between $`c`, of absolute value one, and the
+Gauss sum $`\sum_{q \in Q} \psi(\gamma(q))`, of the shape produced by the finite cocycle of the Weil
+representation of a unitary group, forces $`c = 1`.
 
-* If `conj v ≠ v`, the indicator `e` of `{v}` acts as the identity on `Q` and `conj e · e = 0`,
-  so every term `ψ(γ(q)) = ψ(γ(e q))` is `1` and the Gauss sum is `#Q`. Then
-  `c m₁ m₂ = (∑_q ψ(γ(q))) m₃` with `m₁ ≠ 0`, `m₂ ≠ 0` and `m₃ / m₂ / m₁ ≥ 0` forces `c = 1`.
-* If `conj v = v` and `E` contains a primitive fourth and a primitive seventh root of unity, then
-  `2 ∉ v`, so `Q` has no `2`-torsion; a unit `ν` of `Ô` with `conj ν · ν = -1` makes the Gauss sum
-  real; and multiplication by a square root `i` of `-1` permutes `Q` with square `-1` and preserves
-  the terms. By `TauCeti.eq_one_of_apply_apply_eq_neg`, an identity
-  `c r ^ k = (∑_q ψ(γ(q))) r ^ m` with `r ≡ 1 (mod 4)` forces `c = 1`. In the application
-  `r = -s`, where `s ^ 2` is the order of the residue field at `v` and `s ≡ 3 (mod 4)`
-  (`NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`).
+* If $`\operatorname{conj}(v) \ne v`, the indicator $`e` of $`\{v\}` acts as the identity on $`Q`
+  and $`\operatorname{conj}(e) \cdot e = 0`, so every term $`\psi(\gamma(q)) = \psi(\gamma(e q))` is
+  $`1` and the Gauss sum is $`\#Q`. Then $`c m_1 m_2 = (\sum_q \psi(\gamma(q))) m_3` with
+  $`m_1 \ne 0`, $`m_2 \ne 0` and $`m_3 / m_2 / m_1 \ge 0` forces $`c = 1`.
+* If $`\operatorname{conj}(v) = v` and $`E` contains a primitive fourth and a primitive seventh root
+  of unity, then $`2 \notin v`, so $`Q` has no $`2`-torsion; a unit $`\nu` of {forward_lean}`Ô` with
+  $`\operatorname{conj}(\nu) \cdot \nu = -1` makes the Gauss sum real; and multiplication by a
+  square root $`i` of $`-1` permutes $`Q` with square $`-1` and preserves the terms. By
+  {name}`TauCeti.eq_one_of_apply_apply_eq_neg`, an identity $`c r^k = (\sum_q \psi(\gamma(q))) r^m`
+  with $`r \equiv 1 (\operatorname{mod}(4))` forces $`c = 1`. In the application $`r = -s`, where
+  $`s^2` is the order of the residue field at $`v` and $`s \equiv 3 (\operatorname{mod}(4))`
+  ({name}`NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`).
 
 ## Main results
 
-* `NumberField.IsCMField.isOfFinOrder_addChar`, `NumberField.IsCMField.isSelfAdjoint_sum_addChar`:
-  the terms of the Gauss sum are roots of unity, and the sum is real when `conj ν · ν = -1` for a
-  unit `ν` of `Ô`.
-* `NumberField.IsCMField.addChar_eq_one_of_conjPlace_ne`: if `conj v ≠ v`, every term of the
-  Gauss sum is `1`.
-* `NumberField.IsCMField.eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_ne`: the sign at a place
-  `v` with `conj v ≠ v`.
-* `NumberField.IsCMField.eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_eq`: the sign at a place
-  `v` with `conj v = v`.
+* {forward}`NumberField.IsCMField.isOfFinOrder_addChar`,
+  {forward}`NumberField.IsCMField.isSelfAdjoint_sum_addChar`: the terms of the Gauss sum are roots
+  of unity, and the sum is real when $`\operatorname{conj}(\nu) \cdot \nu = -1` for a unit $`\nu` of
+  {forward_lean}`Ô`.
+* {forward}`NumberField.IsCMField.addChar_eq_one_of_conjPlace_ne`: if
+  $`\operatorname{conj}(v) \ne v`, every term of the Gauss sum is $`1`.
+* {forward}`NumberField.IsCMField.eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_ne`: the sign at a
+  place $`v` with $`\operatorname{conj}(v) \ne v`.
+* {forward}`NumberField.IsCMField.eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_eq`: the sign at a
+  place $`v` with $`\operatorname{conj}(v) = v`.
 
 ## References
 
-* S. S. Kudla, *Splitting metaplectic covers of dual reductive pairs*, Israel J. Math. 87 (1994).
-* M. Harris, S. S. Kudla and W. J. Sweet, *Theta dichotomy for unitary groups*, J. Amer. Math. Soc.
+* S. S. Kudla, _Splitting metaplectic covers of dual reductive pairs_, Israel J. Math. 87 (1994).
+* M. Harris, S. S. Kudla and W. J. Sweet, _Theta dichotomy for unitary groups_, J. Amer. Math. Soc.
   9 (1996), §1.
 
 ## Attribution
 
 Ported from leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit `bc0e48a9c6`,
-file `src/Lib/Weil/Construction/FiniteCocycle.lean` (declarations
-`New.stdLattice.eq_one_of_gauss_sum_of_inert` and `New.stdLattice.eq_one_of_gauss_sum_of_isSplit`);
-that repository descends from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC). Here the character is any circle-valued additive character, and
-the place-specific inputs come from `NumberField.IsCMField.exists_star_mul_self_eq_neg_one` and
-`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`.
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], file
+[src/Lib/Weil/Construction/FiniteCocycle.lean][FiniteCocycle] (declarations
+the source's inert-place Gauss sum lemma and the source's split-place Gauss sum lemma);
+that repository descends from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC). Here the character is any circle-valued additive character, and the
+place-specific inputs come from {name}`NumberField.IsCMField.exists_star_mul_self_eq_neg_one` and
+{name}`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FiniteCocycle]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteCocycle.lean
 -/
 
 public section
@@ -77,15 +89,18 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {v : HeightOneSpect
   {Q : Type*} [AddCommGroup Q] [Module (integralAdeles (𝓞 E) E) Q]
   {ψ : AddChar 𝔸ᶠ[E] Circle} {γ : Q → 𝔸ᶠ[E]}
 
-/-- If `ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô`, then `ψ(γ(0)) = 1`. -/
+/-- If $`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for
+$`t \in \hat{O}`, then $`\psi(\gamma(0)) = 1`. -/
 theorem addChar_apply_zero_eq_one
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),
       ψ (γ (t • q)) = ψ (star (t : 𝔸ᶠ[E]) * t * γ q)) :
     ψ (γ 0) = 1 := by
   simpa using h_smul 0 0
 
-/-- If `Q` is finite and `ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô`, then every term
-`ψ(γ(q))` is a root of unity: `ψ(γ(q)) ^ (#Q ^ 2) = ψ(γ(#Q q)) = ψ(γ(0)) = 1`. -/
+/-- If {lean}`Q` is finite and
+$`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for $`t \in \hat{O}`,
+then every term $`\psi(\gamma(q))` is a root of unity:
+$`\psi(\gamma(q))^{(\#Q)^2} = \psi(\gamma(\#Q \cdot q)) = \psi(\gamma(0)) = 1`. -/
 theorem isOfFinOrder_addChar [Finite Q]
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),
       ψ (γ (t • q)) = ψ (star (t : 𝔸ᶠ[E]) * t * γ q)) (q : Q) :
@@ -98,9 +113,11 @@ theorem isOfFinOrder_addChar [Finite Q]
     simp [hN, sq, nsmul_eq_mul, mul_assoc]
   rw [← Circle.coe_pow, ← AddChar.map_nsmul_eq_pow, h_sq, ← h, Circle.coe_one]
 
-/-- Let `Q` be a finite module over `Ô`. If `ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô` and
-`Ô` has a unit `ν` with `conj ν · ν = -1`, then the Gauss sum `∑_{q ∈ Q} ψ(γ(q))` is real:
-multiplication by `ν` permutes `Q` and conjugates the terms. -/
+/-- Let {lean}`Q` be a finite module over {forward_lean}`Ô`. If
+$`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for $`t \in \hat{O}`
+and {forward_lean}`Ô` has a unit {lean}`ν` with $`\operatorname{conj}(\nu) \cdot \nu = -1`, then the
+Gauss sum $`\sum_{q \in Q} \psi(\gamma(q))` is real: multiplication by {lean}`ν` permutes {lean}`Q`
+and conjugates the terms. -/
 theorem isSelfAdjoint_sum_addChar [Fintype Q]
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),
       ψ (γ (t • q)) = ψ (star (t : 𝔸ᶠ[E]) * t * γ q))
@@ -111,9 +128,11 @@ theorem isSelfAdjoint_sum_addChar [Fintype Q]
   rw [Units.smul_def, h_smul, coe_star_mul_self_eq_neg_one hν, neg_one_mul,
     AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj, Complex.star_def]
 
-/-- Let `v` be a finite place of the CM field `E` with `conj v ≠ v`, and `Q` a module over the
-integral finite adeles `Ô` on which the indicator of the places other than `v` acts by zero. If
-`ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô`, then `ψ(γ(q)) = 1` for every `q ∈ Q`. -/
+/-- Let {lean}`v` be a finite place of the CM field {lean}`E` with $`\operatorname{conj}(v) \ne v`,
+and {lean}`Q` a module over the integral finite adeles {forward_lean}`Ô` on which the indicator of
+the places other than {lean}`v` acts by zero. If
+$`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for $`t \in \hat{O}`,
+then $`\psi(\gamma(q)) = 1` for every $`q \in Q`. -/
 theorem addChar_eq_one_of_conjPlace_ne (hv : v.conjPlace ≠ v)
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),
       ψ (γ (t • q)) = ψ (star (t : 𝔸ᶠ[E]) * t * γ q))
@@ -128,11 +147,12 @@ theorem addChar_eq_one_of_conjPlace_ne (hv : v.conjPlace ≠ v)
   rw [← indicatorOne_smul_eq_self (h_kill q), h_smul, Subtype.coe_mk, h_zero, zero_mul,
     AddChar.map_zero_eq_one]
 
-/-- **The sign of a Gauss sum at a place moved by conjugation.** Let `v` be a finite place of the
-CM field `E` with `conj v ≠ v`, and `Q` a finite module over the integral finite adeles `Ô` on
-which the indicator of the places other than `v` acts by zero. Let `ψ(γ(t q)) = ψ(conj t · t ·
-γ(q))` for `t ∈ Ô`. If `‖c‖ = 1`, `m₁ ≠ 0`, `m₂ ≠ 0`, `0 ≤ m₃ / m₂ / m₁` and
-`c m₁ m₂ = (∑_q ψ(γ(q))) m₃`, then `c = 1`. -/
+/-- *The sign of a Gauss sum at a place moved by conjugation.* Let {lean}`v` be a finite place of
+the CM field {lean}`E` with $`\operatorname{conj}(v) \ne v`, and {lean}`Q` a finite module over the
+integral finite adeles {forward_lean}`Ô` on which the indicator of the places other than {lean}`v`
+acts by zero. Let $`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for
+$`t \in \hat{O}`. If $`\|c\| = 1`, $`m_1 \ne 0`, $`m_2 \ne 0`, $`0 \le m_3 / m_2 / m_1` and
+$`c m_1 m_2 = (\sum_q \psi(\gamma(q))) m_3`, then $`c = 1`. -/
 theorem eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_ne [Fintype Q] (hv : v.conjPlace ≠ v)
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),
       ψ (γ (t • q)) = ψ (star (t : 𝔸ᶠ[E]) * t * γ q))
@@ -150,11 +170,13 @@ theorem eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_ne [Fintype Q] (hv : v.con
   have hc_nonneg : 0 ≤ c := (mul_nonneg (Nat.cast_nonneg _) h_nonneg).trans_eq h_quot.symm
   exact (Complex.eq_coe_norm_of_nonneg hc_nonneg).trans (mod_cast hc)
 
-/-- **The sign of a Gauss sum at a place fixed by conjugation.** Let `E` be a CM field containing
-a primitive fourth and a primitive seventh root of unity, `v` a finite place with `conj v = v`,
-and `Q` a finite module over the integral finite adeles `Ô` on which the indicator of the places
-other than `v` acts by zero. Let `ψ(γ(t q)) = ψ(conj t · t · γ(q))` for `t ∈ Ô`, and
-`r ≡ 1 (mod 4)`. If `‖c‖ = 1` and `c r ^ k = (∑_q ψ(γ(q))) r ^ m`, then `c = 1`. -/
+/-- *The sign of a Gauss sum at a place fixed by conjugation.* Let {lean}`E` be a CM field
+containing a primitive fourth and a primitive seventh root of unity, {lean}`v` a finite place with
+$`\operatorname{conj}(v) = v`, and {lean}`Q` a finite module over the integral finite adeles
+{forward_lean}`Ô` on which the indicator of the places other than {lean}`v` acts by zero. Let
+$`\psi(\gamma(t(q))) = \psi(\operatorname{conj}(t) \cdot t \cdot \gamma(q))` for $`t \in \hat{O}`,
+and $`r \equiv 1 (\operatorname{mod}(4))`. If $`\|c\| = 1` and
+$`c r^k = (\sum_q \psi(\gamma(q))) r^m`, then $`c = 1`. -/
 theorem eq_one_of_mul_eq_sum_addChar_mul_of_conjPlace_eq [Fintype Q] {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) (hv : v.conjPlace = v)
     (h_smul : ∀ (t : integralAdeles (𝓞 E) E) (q : Q),

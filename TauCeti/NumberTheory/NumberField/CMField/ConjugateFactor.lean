@@ -11,24 +11,31 @@ public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 
 import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction of primes selected by a conjugate factor
 
-In a CM field, suppose `z · conj z` vanishes to order one at every prime above a given
-rational prime. Among the primes above each prime of the maximal real subfield, precisely
-one contains `z`. Contraction thus reindexes the chosen residue factors by primes of the
-real subfield. In particular this applies to a factor `z · conj z = p` of a completely
-split rational prime `p`.
+In a CM field, suppose $`z \cdot \operatorname{conj}(z)` vanishes to order one at every prime above
+a given rational prime. Among the primes above each prime of the maximal real subfield, precisely
+one contains $`z`. Contraction thus reindexes the chosen residue factors by primes of the real
+subfield. In particular this applies to a factor $`z \cdot \operatorname{conj}(z) = p` of a
+completely split rational prime $`p`.
 
-This realizes the conjugate-pair selection used in `New.Data.isSplitLevel_piNPlaces`
-and `New.Data.card_piNPlaces` in `grh/src/New/UpperBound/Objects/Columns.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`, by contraction
-rather than by counting pairs.
+This realizes the conjugate-pair selection used in the source's split-level lemma for the selected
+places and the source's cardinality lemma for these places in
+[grh/src/New/UpperBound/Objects/Columns.lean][Columns] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1], by
+contraction rather than by counting pairs.
 
-Prime by prime, if `a · conj a = r · c` with `r ∤ c`, a prime of ramification index one above
-`r` contains `a` exactly when its complex conjugate does not
-(`Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`).
+Prime by prime, if $`a \cdot \operatorname{conj}(a) = r \cdot c` with $`r \nmid c`, a prime of
+ramification index one above $`r` contains $`a` exactly when its complex conjugate does not
+({forward}`Ideal.mem_complexConj_smul_iff_notMem_of_mul_eq`).
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,8 +47,9 @@ namespace Ideal
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- If `z · conj z` belongs to each prime over `p` but not its square, contraction identifies
-those primes containing `z` with the primes over `p` in the maximal real subfield. -/
+/-- If $`z \cdot \operatorname{conj}(z)` belongs to each prime over {lean}`p` but not its square,
+contraction identifies those primes containing {lean}`z` with the primes over {lean}`p` in the
+maximal real subfield. -/
 noncomputable def primesOverConjugateFactorEquiv (p : Ideal ℤ) (z : 𝓞 E)
     (hz : ∀ P : p.primesOver (𝓞 E),
       z * ringOfIntegersComplexConj E z ∈ P.val ∧
@@ -83,8 +91,9 @@ noncomputable def primesOverConjugateFactorEquiv (p : Ideal ℤ) (z : 𝓞 E)
       exact ⟨S, Subtype.ext ((under_smul R S.val.val (complexConj E)).symm.trans
         ((congrArg (under R) hmap).trans P.property.2.over.symm))⟩
 
-/-- In a CM field, let `a * conj a = r * c` with `r ≠ 0` and `r ∤ c`. A prime above `r` of
-ramification index one contains `a` exactly when its complex conjugate does not. -/
+/-- In a CM field, let $`a \cdot \operatorname{conj}(a) = r \cdot c` with $`r \ne 0` and
+$`r \nmid c`. A prime above {lean}`r` of ramification index one contains {lean}`a` exactly when its
+complex conjugate does not. -/
 theorem mem_complexConj_smul_iff_notMem_of_mul_eq {r c : ℤ} {a : 𝓞 E} (hr : r ≠ 0)
     (hc : ¬r ∣ c) (ha : a * ringOfIntegersComplexConj E a = r * c)
     (R : (span {r}).primesOver (𝓞 E)) (he : R.val.ramificationIdx ℤ = 1) :

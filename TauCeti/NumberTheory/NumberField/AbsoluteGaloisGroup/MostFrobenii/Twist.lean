@@ -11,37 +11,49 @@ import TauCeti.Analysis.Normed.Ring.CompactMonoid
 import TauCeti.Analysis.Polynomial.SupNorm.Basic
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly.Twist
 import TauCeti.RepresentationTheory.Semisimple.CharacterTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting attached Galois representations by continuous characters
 
-Let `ρ` be a continuous representation of a topological monoid `H` on a finite-dimensional normed
-vector space `M` over a normed field `K`, attached to a system of polynomials `Q` along
-`mostFrobenii F` through `j : H → G_F` (`TauCeti.ContinuousRep.IsAttached`). Twisting `ρ` by a
-continuous character `χ : H →ₜ* Kˣ` scales the characteristic polynomial at each `x : H` via
-`Polynomial.scaleRoots`: `(ρ.twist χ x).charpoly = (ρ x).charpoly.scaleRoots (χ x)`.
+Let $`\rho` be a continuous representation of a topological monoid $`H` on a finite-dimensional
+normed vector space $`M` over a normed field $`K`, attached to a system of polynomials $`Q` along
+$`\operatorname{mostFrobenii}(F)` through $`j : H \to G_F`
+({name}`TauCeti.ContinuousRep.IsAttached`). Twisting $`\rho` by a continuous character $`\chi`, a
+continuous monoid homomorphism from $`H` to $`K^\times` scales the characteristic polynomial at each
+$`x : H` via {name}`Polynomial.scaleRoots`:
+$`\operatorname{charpoly}(\operatorname{twist}(\rho, \chi)(x)) = \operatorname{scaleRoots}(\operatorname{charpoly}(\rho(x)), \chi(x))`.
 
-Consequently, whenever along `mostFrobenii F` we have `‖(χ x : K)‖ ≤ 1`, `(χ x : K) = z w`,
-`(Q w).natDegree = finrank K M`, and `(Q w).scaleRoots (z w) = P w` for all `x` with
-`j x = y.frob`, the twisted representation `ρ.twist χ` is attached to `P`
-(`TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq`). When `H` is compact (for example
-`H = G_F`), every continuous character into `Kˣ` automatically satisfies `‖(χ x : K)‖ = 1`, giving
-the norm-free version `TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq_of_compactSpace`.
+Consequently, whenever along $`\operatorname{mostFrobenii}(F)` we have $`\|(\chi x : K)\| \le 1`,
+$`(\chi x : K) = z w`, $`\operatorname{natDegree}(Q(w)) = \operatorname{finrank}_K(M)`, and
+$`\operatorname{scaleRoots}(Q(w), z(w)) = P(w)` for all $`x` with $`j(x) = \operatorname{frob}(y)`,
+the twisted representation $`\operatorname{twist}(\rho, \chi)` is attached to $`P`
+({forward}`TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq`). When $`H` is compact (for
+example $`H = G_F`), every continuous character into $`K^x` automatically satisfies
+$`\|(\chi x : K)\| = 1`, giving the norm-free version
+{forward}`TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq_of_compactSpace`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq`: twisting an attached representation by
-  a continuous character whose values at most Frobenii have norm at most `1` and match `z` produces
-  a representation attached to `w ↦ (Q w).scaleRoots (z w)`.
-* `TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq_of_compactSpace`: specialization for a
-  compact topological monoid `H`, where the norm bound holds automatically.
+* {forward}`TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq`: twisting an attached
+  representation by a continuous character whose values at most Frobenii have norm at most $`1` and
+  match $`z` produces a representation attached to
+  $`w \mapsto \operatorname{scaleRoots}(Q(w), z(w))`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.twist_of_scaleRoots_eq_of_compactSpace`: specialization
+  for a compact topological monoid $`H`, where the norm bound holds automatically.
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq` in
-`src/Lib/GaloisRep/Main/AllRanks.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's twist-by-character lemma for attached Galois
+representations in [src/Lib/GaloisRep/Main/AllRanks.lean][AllRanks] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[AllRanks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,10 +72,13 @@ variable {F H K M : Type*} [Field F] [Monoid H] [TopologicalSpace H] [NormedFiel
   {ρ : ContinuousRep H K M} {P Q : HeightOneSpectrum (𝓞 F) → K[X]}
   {z : HeightOneSpectrum (𝓞 F) → K} {j : H → Field.absoluteGaloisGroup F}
 
-/-- If `ρ` is attached to `Q` through `j` and `χ : H →ₜ* Kˣ` is a continuous character such that,
-along `mostFrobenii F` for every `x : H` with `j x = y.frob`, we have `‖(χ x : K)‖ ≤ 1`,
-`(χ x : K) = z y.place`, `(Q y.place).natDegree = Module.finrank K M`, and
-`(Q y.place).scaleRoots (z y.place) = P y.place`, then `ρ.twist χ` is attached to `P` through `j`.
+/-- If {lean}`ρ` is attached to {lean}`Q` through {lean}`j` and {lean}`χ : H →ₜ* Kˣ` is a continuous
+character such that, along {lean}`mostFrobenii F` for every $`x : H` with
+$`j(x) = \operatorname{frob}(y)`, we have $`\|(\chi x : K)\| \le 1`,
+$`(\chi(x) : K) = z(\operatorname{place}(y))`,
+{lean}`∀ y : FrobeniusDatum F, (Q y.place).natDegree = Module.finrank K M`, and
+{lean}`∀ y : FrobeniusDatum F, (Q y.place).scaleRoots (z y.place) = P y.place`, then
+{lean}`ρ.twist χ` is attached to {lean}`P` through {lean}`j`.
 -/
 theorem twist_of_scaleRoots_eq (hρ : ρ.IsAttached Q j) (χ : H →ₜ* Kˣ)
     (hev : ∀ᶠ y : FrobeniusDatum F in mostFrobenii F, ∀ x : H, j x = y.frob →
@@ -83,10 +98,11 @@ theorem twist_of_scaleRoots_eq (hρ : ρ.IsAttached Q j) (χ : H →ₜ* Kˣ)
       ((hρ_approx η hη).mono fun _ hy x hx ↦ Polynomial.supNorm_le_iff.mp (hy x hx))
       hev).mono fun _ hy x hx ↦ Polynomial.supNorm_le_iff.mpr (hy x hx)
 
-/-- If `H` is compact, `ρ` is attached to `Q` through `j`, and `χ : H →ₜ* Kˣ` is a continuous
-character whose values along `mostFrobenii F` match `z` with
-`(Q y.place).natDegree = Module.finrank K M` and `(Q y.place).scaleRoots (z y.place) = P y.place`,
-then `ρ.twist χ` is attached to `P` through `j`. -/
+/-- If {lean}`H` is compact, {lean}`ρ` is attached to {lean}`Q` through {lean}`j`, and
+{lean}`χ : H →ₜ* Kˣ` is a continuous character whose values along {lean}`mostFrobenii F` match
+{lean}`z` with {lean}`∀ y : FrobeniusDatum F, (Q y.place).natDegree = Module.finrank K M` and
+{lean}`∀ y : FrobeniusDatum F, (Q y.place).scaleRoots (z y.place) = P y.place`, then
+{lean}`ρ.twist χ` is attached to {lean}`P` through {lean}`j`. -/
 theorem twist_of_scaleRoots_eq_of_compactSpace [CompactSpace H] (hρ : ρ.IsAttached Q j)
     (χ : H →ₜ* Kˣ)
     (hev : ∀ᶠ y : FrobeniusDatum F in mostFrobenii F, ∀ x : H, j x = y.frob →

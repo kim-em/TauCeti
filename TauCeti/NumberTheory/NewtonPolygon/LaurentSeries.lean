@@ -10,116 +10,135 @@ public import TauCeti.RingTheory.HahnSeries.Multiplication
 public import TauCeti.RingTheory.LaurentSeries.Valuation.Basic
 import TauCeti.Algebra.Polynomial.Taylor
 import TauCeti.Analysis.Convex.Sequence.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons and initial polynomials over Laurent series
 
-For a domain `R`, the order of vanishing `ord = HahnSeries.orderTop` on `R⸨X⸩`, with
-`ord(0) = ⊤` and `ord(X) = 1`, is the real additive valuation
-`LaurentSeries.realAddVal R`. The general Newton-polygon API, `Polynomial.newtonPolygon`
-together with its slope multisets and the Minkowski-sum formula
-`Polynomial.newtonPolygon_mul`, therefore applies to polynomials `P = ∑ aₙ Yⁿ` over `R⸨X⸩`
-with the coefficient heights `n ↦ ord(aₙ)`.
+For a domain $`R`, the order of vanishing $`\operatorname{ord} =` {name}`HahnSeries.orderTop` on
+$`R(\!(X)\!)`, with $`\operatorname{ord}(0) = \top` and $`\operatorname{ord}(X) = 1`, is the real
+additive valuation {name}`LaurentSeries.realAddVal` of $`R`. The general Newton-polygon API,
+{name}`Polynomial.newtonPolygon` together with its slope multisets and the Minkowski-sum formula
+{name}`Polynomial.newtonPolygon_mul`, therefore applies to polynomials $`P = \sum a_n Y^n` over
+$`R(\!(X)\!)` with the coefficient heights $`n \mapsto \operatorname{ord}(a_n)`.
 
-Fix a real slope `σ`. The tilted heights `ord(aₙ) - σ n` of a nonzero `P` attain their minimum,
-the supporting value at `σ`, on a finite nonempty set of indices: the contact set of the
-supporting line of slope `σ`. The *initial polynomial* `P.initialPolynomial σ ∈ R[Y]` collects
-the leading coefficients `lc(aₙ)` of the coefficients at these indices,
+Fix a real slope $`\sigma`. The tilted heights $`\operatorname{ord}(a_n) - \sigma n` of a nonzero
+$`P` attain their minimum, the supporting value at $`\sigma`, on a finite nonempty set of indices:
+the contact set of the supporting line of slope $`\sigma`. The _initial polynomial_
+$`\operatorname{in}_{\sigma}(P) \in R[Y]` collects the leading coefficients $`lc(a_n)` of the
+coefficients at these indices,
 ```
 P.initialPolynomial σ = ∑_{n on the supporting line} lc(aₙ) Yⁿ.
 ```
-The Newton polygon of `P` has the same supporting values as its coefficient heights
-(`Polynomial.supportingValue_newtonPolygon`), so the supporting line is that of the Newton polygon.
+The Newton polygon of $`P` has the same supporting values as its coefficient heights
+({name}`Polynomial.supportingValue_newtonPolygon`), so the supporting line is that of the Newton
+polygon.
 
 The main result is that taking initial polynomials is multiplicative,
-`Polynomial.initialPolynomial_mul`: the initial polynomial of `P * Q` at `σ` is the product of
-the initial polynomials of `P` and `Q`. This is the dominant-term identity behind the
-Minkowski-sum formula, refined from valuations to leading coefficients. No completeness and no
+{forward}`Polynomial.initialPolynomial_mul`: the initial polynomial of $`P \cdot Q` at $`\sigma` is
+the product of the initial polynomials of $`P` and $`Q`. This is the dominant-term identity behind
+the Minkowski-sum formula, refined from valuations to leading coefficients. No completeness and no
 characteristic hypothesis is used. The proof reads coefficients at the real exponents where
-supporting lines cross, through the embedding `LaurentSeries.embReal` of `R⸨X⸩` into the
-Hahn series with real exponents.
+supporting lines cross, through the embedding {name}`LaurentSeries.embReal` of $`R(\!(X)\!)` into
+the Hahn series with real exponents.
 
-Initial polynomials also follow a translation `Y ↦ Y + c` of the unknown, the Taylor shift
-`Polynomial.taylor c`, when `ord(c) ≥ -σ`. A linear factor `Y - r` with `ord(r) = γ` has heights
-`γ` and `0` at the indices `0` and `1`, so a single face, of slope `-γ`: the face of slope `σ`
-accounts for the roots of order `-σ`. If `ord(c) = -σ`, the initial polynomial of `P (Y + c)` at
-`σ` is the initial polynomial of `P` translated by the leading coefficient of `c`; if
-`ord(c) > -σ`, it is unchanged. This is the step of the Newton–Puiseux algorithm that, having
-found a root `a` of the initial polynomial, passes to the next term of a root expansion by
-translating by `a t ^ (-σ)`.
+Initial polynomials also follow a translation $`Y \mapsto Y + c` of the unknown, the Taylor shift
+{name}`Polynomial.taylor` $`c`, when $`\operatorname{ord}(c) \ge -\sigma`. A linear factor $`Y - r`
+with $`\operatorname{ord}(r) = \gamma` has heights $`\gamma` and $`0` at the indices $`0` and $`1`,
+so a single face, of slope $`-\gamma`: the face of slope $`\sigma` accounts for the roots of order
+$`-\sigma`. If $`\operatorname{ord}(c) = -\sigma`, the initial polynomial of $`P(Y + c)` at
+$`\sigma` is the initial polynomial of $`P` translated by the leading coefficient of $`c`; if
+$`\operatorname{ord}(c) > -\sigma`, it is unchanged. This is the step of the Newton–Puiseux
+algorithm that, having found a root $`a` of the initial polynomial, passes to the next term of a
+root expansion by translating by $`a t^{-\sigma}`.
 
-The initial polynomial at `σ` also records the face of slope `σ` of the Newton polygon. If that
-face runs from `l` to `u`, the initial polynomial has order of vanishing `l` at `Y = 0` and
-degree `u`, with extreme coefficients `lc(a_l)` and `lc(a_u)`. So the multiplicity of `σ` as a
-slope, which for a split polynomial counts its roots of order `-σ`, is the degree minus the
-order of vanishing of the initial polynomial at `σ`.
+The initial polynomial at $`\sigma` also records the face of slope $`\sigma` of the Newton polygon.
+If that face runs from $`l` to $`u`, the initial polynomial has order of vanishing $`l` at $`Y = 0`
+and degree $`u`, with extreme coefficients $`lc(a_l)` and $`lc(a_u)`. So the multiplicity of
+$`\sigma` as a slope, which for a split polynomial counts its roots of order $`-\sigma`, is the
+degree minus the order of vanishing of the initial polynomial at $`\sigma`.
 
-At the slope `σ = -ord(c)`, the translation `Y ↦ Y + c` acts on the Newton polygon through the
-initial polynomial. The multiplicity of `σ` as a slope of `P (Y + c)` is the degree of `in_σ (P)`
-minus the multiplicity of `lc(c)` as a root of `in_σ (P)`, and the number of slopes of `P (Y + c)`
-below `σ` is that root multiplicity minus the multiplicity of `c` as a root of `P`. For a split
-polynomial, the roots `r` with `ord(r) > ord(c)` move up to the slope `σ`, while those with
-`ord(r) = ord(c)` and `lc(r) = lc(c)` leave it: for `r ≠ c` to slopes below `σ`, and `r = c` to
-the root `0` of `P (Y + c)`, which contributes no slope. In particular, the leading coefficient of
-a root `c` of `P` is a root of the initial polynomial at the slope `-c.order`, which is `-ord(c)`
-for `c ≠ 0`; for `c = 0` this slope is `0` and `lc(0) = 0`. The supporting values at slopes at
-least `-ord(c)` and the slopes above `-ord(c)` do not move; this holds for every real additive
-valuation (`TauCeti.NumberTheory.NewtonPolygon.Taylor`).
+At the slope $`\sigma = -\operatorname{ord}(c)`, the translation $`Y \mapsto Y + c` acts on the
+Newton polygon through the initial polynomial. The multiplicity of $`\sigma` as a slope of
+$`P(Y + c)` is the degree of $`in_{\sigma} (P)` minus the multiplicity of $`\operatorname{lc}(c)` as
+a root of $`in_{\sigma} (P)`, and the number of slopes of $`P(Y + c)` below $`\sigma` is that root
+multiplicity minus the multiplicity of $`c` as a root of $`P`. For a split polynomial, the roots
+$`r` with $`\operatorname{ord}(r) > \operatorname{ord}(c)` move up to the slope $`\sigma`, while
+those with $`\operatorname{ord}(r) = \operatorname{ord}(c)` and
+$`\operatorname{lc}(r) = \operatorname{lc}(c)` leave it: for $`r \ne c` to slopes below $`\sigma`,
+and $`r = c` to the root $`0` of $`P(Y + c)`, which contributes no slope. In particular, the leading
+coefficient of a root $`c` of $`P` is a root of the initial polynomial at the slope minus
+{name}`HahnSeries.order` of $`c`, which is $`-\operatorname{ord}(c)` for $`c \ne 0`; for $`c = 0`
+this slope is $`0` and $`\operatorname{lc}(0) = 0`. The supporting values at slopes at least
+$`-\operatorname{ord}(c)` and the slopes above $`-\operatorname{ord}(c)` do not move; this holds for
+every real additive valuation ({module -checked}`TauCeti.NumberTheory.NewtonPolygon.Taylor`).
 
 ## Main definitions
 
-* `Polynomial.initialPolynomial P σ`: the initial polynomial of `P` at slope `σ`.
-* `Polynomial.initialPolynomialHom R σ`: the initial polynomial at slope `σ` as a monoid
-  homomorphism `R⸨X⸩[Y] →* R[Y]`.
+* {forward_lean}`Polynomial.initialPolynomial P σ`: the initial polynomial of $`P` at slope
+  $`\sigma`.
+* {forward_lean}`Polynomial.initialPolynomialHom R σ`: the initial polynomial at slope $`\sigma` as
+  a monoid homomorphism from $`R(\!(X)\!)[Y]` to $`R[Y]`.
 
 ## Main results
 
-* `Polynomial.coeff_initialPolynomial`: the coefficients of the initial polynomial.
-* `Polynomial.natDegree_initialPolynomial_le`: the initial polynomial has degree at most that of
-  `P`.
-* `Polynomial.initialPolynomial_eq_zero_iff`: only the zero polynomial has initial polynomial
-  zero, at any slope.
-* `Polynomial.initialPolynomial_monomial`: the initial polynomial of `a Yⁿ` is `lc(a) Yⁿ`.
-* `Polynomial.initialPolynomial_mul`: initial polynomials are multiplicative.
-* `Polynomial.initialPolynomial_taylor_of_realAddVal_eq`: if `ord(c) = -σ`, the initial
-  polynomial of `P (Y + c)` at `σ` is that of `P` translated by `lc(c)`.
-* `Polynomial.initialPolynomial_taylor_of_lt_realAddVal`: if `ord(c) > -σ`, translating the
-  unknown by `c` does not change the initial polynomial at `σ`.
-* `Polynomial.coeff_initialPolynomial_eq_ite_forall_le`: the coefficients of the initial
+* {forward}`Polynomial.coeff_initialPolynomial`: the coefficients of the initial polynomial.
+* {forward}`Polynomial.natDegree_initialPolynomial_le`: the initial polynomial has degree at most
+  that of $`P`.
+* {forward}`Polynomial.initialPolynomial_eq_zero_iff`: only the zero polynomial has initial
+  polynomial zero, at any slope.
+* {forward}`Polynomial.initialPolynomial_monomial`: the initial polynomial of $`a Y^n` is
+  $`lc(a) Y^n`.
+* {forward}`Polynomial.initialPolynomial_mul`: initial polynomials are multiplicative.
+* {forward}`Polynomial.initialPolynomial_taylor_of_realAddVal_eq`: if
+  $`\operatorname{ord}(c) = -\sigma`, the initial polynomial of $`P(Y + c)` at $`\sigma` is that of
+  $`P` translated by $`\operatorname{lc}(c)`.
+* {forward}`Polynomial.initialPolynomial_taylor_of_lt_realAddVal`: if
+  $`\operatorname{ord}(c) > -\sigma`, translating the unknown by $`c` does not change the initial
+  polynomial at $`\sigma`.
+* {forward}`Polynomial.coeff_initialPolynomial_eq_ite_forall_le`: the coefficients of the initial
   polynomial in terms of the orders of the coefficients.
-* `Polynomial.newtonPolygon_map_expand` and `Polynomial.newtonSlopes_map_expand`: the
-  ramification `X ↦ X ^ q` of the coefficients multiplies the Newton polygon and its slopes by
-  `q`.
-* `Polynomial.initialPolynomial_map_expand`: after that ramification, the initial polynomial at
-  slope `q σ` is the initial polynomial of `P` at slope `σ`.
-* `Polynomial.initialPolynomial_comp_C_mul_X`: the rescaling `Y ↦ c Y` shifts the slope by
-  `ord(c)` and substitutes `lc(c) Y` in the initial polynomial.
-* `Polynomial.natTrailingDegree_initialPolynomial_of_isFiniteFace` and
-  `Polynomial.natDegree_initialPolynomial_of_isFiniteFace`: the order of vanishing at `Y = 0` and
-  the degree of the initial polynomial at `σ` are the endpoints of the face of slope `σ`.
-* `Polynomial.trailingCoeff_initialPolynomial_of_isFiniteFace` and
-  `Polynomial.leadingCoeff_initialPolynomial_of_isFiniteFace`: its extreme coefficients are the
-  leading coefficients of the coefficients of `P` at these endpoints.
-* `Polynomial.natTrailingDegree_initialPolynomial` and `Polynomial.natDegree_initialPolynomial`:
-  the same endpoints counted by slopes, as the order of vanishing of `P` at `Y = 0` plus the
-  number of slopes below `σ`, respectively at most `σ`.
-* `Polynomial.count_newtonSlopes_eq_natDegree_sub_natTrailingDegree_initialPolynomial`: the
-  multiplicity of a slope `σ` is the degree minus the order of vanishing at `Y = 0` of the
-  initial polynomial at `σ`.
-* `Polynomial.rootMultiplicity_le_rootMultiplicity_initialPolynomial`: if `ord(c) = -σ`, the
-  multiplicity of `c` as a root of `P` is at most that of `lc(c)` as a root of `in_σ (P)`.
-* `Polynomial.isRoot_initialPolynomial_leadingCoeff_of_isRoot`: the leading coefficient of a root
-  `c` of `P` is a root of the initial polynomial of `P` at the slope `-c.order`.
-* `Polynomial.count_newtonSlopes_taylor_of_realAddVal_eq` and
-  `Polynomial.rootMultiplicity_initialPolynomial_of_realAddVal_eq`: if `ord(c) = -σ`, the slopes of
-  `P (Y + c)` equal to `σ` and below `σ` are counted by the multiplicity of `lc(c)` as a root of
-  `in_σ (P)`.
+* {forward}`Polynomial.newtonPolygon_map_expand` and {forward}`Polynomial.newtonSlopes_map_expand`:
+  the ramification $`X \mapsto X^q` of the coefficients multiplies the Newton polygon and its slopes
+  by $`q`.
+* {forward}`Polynomial.initialPolynomial_map_expand`: after that ramification, the initial
+  polynomial at slope $`q \sigma` is the initial polynomial of $`P` at slope $`\sigma`.
+* {forward}`Polynomial.initialPolynomial_comp_C_mul_X`: the rescaling $`Y \mapsto c Y` shifts the
+  slope by $`\operatorname{ord}(c)` and substitutes $`\operatorname{lc}(c) Y` in the initial
+  polynomial.
+* {forward}`Polynomial.natTrailingDegree_initialPolynomial_of_isFiniteFace` and
+  {forward}`Polynomial.natDegree_initialPolynomial_of_isFiniteFace`: the order of vanishing at
+  $`Y = 0` and the degree of the initial polynomial at $`\sigma` are the endpoints of the face of
+  slope $`\sigma`.
+* {forward}`Polynomial.trailingCoeff_initialPolynomial_of_isFiniteFace` and
+  {forward}`Polynomial.leadingCoeff_initialPolynomial_of_isFiniteFace`: its extreme coefficients are
+  the leading coefficients of the coefficients of $`P` at these endpoints.
+* {forward}`Polynomial.natTrailingDegree_initialPolynomial` and
+  {forward}`Polynomial.natDegree_initialPolynomial`: the same endpoints counted by slopes, as the
+  order of vanishing of $`P` at $`Y = 0` plus the number of slopes below $`\sigma`, respectively at
+  most $`\sigma`.
+* {forward}`Polynomial.count_newtonSlopes_eq_natDegree_sub_natTrailingDegree_initialPolynomial`: the
+  multiplicity of a slope $`\sigma` is the degree minus the order of vanishing at $`Y = 0` of the
+  initial polynomial at $`\sigma`.
+* {forward}`Polynomial.rootMultiplicity_le_rootMultiplicity_initialPolynomial`: if
+  $`\operatorname{ord}(c) = -\sigma`, the multiplicity of $`c` as a root of $`P` is at most that of
+  $`\operatorname{lc}(c)` as a root of $`in_{\sigma} (P)`.
+* {forward}`Polynomial.isRoot_initialPolynomial_leadingCoeff_of_isRoot`: the leading coefficient of
+  a root $`c` of $`P` is a root of the initial polynomial of $`P` at the slope minus
+  {name}`HahnSeries.order` of $`c`.
+* {forward}`Polynomial.count_newtonSlopes_taylor_of_realAddVal_eq` and
+  {forward}`Polynomial.rootMultiplicity_initialPolynomial_of_realAddVal_eq`: if
+  $`\operatorname{ord}(c) = -\sigma`, the slopes of $`P(Y + c)` equal to $`\sigma` and below
+  $`\sigma` are counted by the multiplicity of $`\operatorname{lc}(c)` as a root of
+  $`in_{\sigma} (P)`.
 
 ## References
 
-* S. Mannaa and T. Coquand, *Dynamic Newton–Puiseux Theorem*, J. Logic & Analysis 5 (2013),
+* S. Mannaa and T. Coquand, _Dynamic Newton–Puiseux Theorem_, J. Logic & Analysis 5 (2013),
   §1.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
 -/
 
@@ -132,19 +151,19 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R] [IsDomain R]
 
-/-- The initial polynomial of a polynomial `P = ∑ aₙ Yⁿ` over `R⸨X⸩` at the real slope `σ`.
-It is the sum of the monomials `lc(aₙ) Yⁿ` over the indices `n` at which the tilted height
-`ord(aₙ) - σ n` equals the supporting value, the minimum of all tilted heights; these are the
-indices at which the coefficient heights touch the supporting line of slope `σ`. The initial
-polynomial of `0` is `0`. -/
+/-- The initial polynomial of a polynomial $`P = \sum a_n Y^n` over {lean}`R⸨X⸩` at the real slope
+{lean}`σ`. It is the sum of the monomials $`lc(a_n) Y^n` over the indices $`n` at which the tilted
+height $`\operatorname{ord}(a_n) - \sigma n` equals the supporting value, the minimum of all tilted
+heights; these are the indices at which the coefficient heights touch the supporting line of slope
+{lean}`σ`. The initial polynomial of $`0` is $`0`. -/
 noncomputable def initialPolynomial (P : R⸨X⸩[X]) (σ : ℝ) : R[X] :=
   ∑ n ∈ P.support with (realAddVal R (P.coeff n)).toEReal - ((σ * n : ℝ) : EReal) =
       supportingValue (fun m => realAddVal R (P.coeff m)) σ,
     monomial n (P.coeff n).leadingCoeff
 
-/-- The `n`-th coefficient of the initial polynomial at slope `σ` is the leading coefficient of
-`aₙ` when the tilted height `ord(aₙ) - σ n` is the supporting value at `σ`, and zero
-otherwise. -/
+/-- The {lean}`n`-th coefficient of the initial polynomial at slope {lean}`σ` is the leading
+coefficient of $`a_n` when the tilted height $`\operatorname{ord}(a_n) - \sigma n` is the supporting
+value at {lean}`σ`, and zero otherwise. -/
 theorem coeff_initialPolynomial (P : R⸨X⸩[X]) (σ : ℝ) (n : ℕ) :
     (P.initialPolynomial σ).coeff n =
       if (realAddVal R (P.coeff n)).toEReal - ((σ * n : ℝ) : EReal) =
@@ -160,9 +179,10 @@ theorem coeff_initialPolynomial (P : R⸨X⸩[X]) (σ : ℝ) (n : ℕ) :
     split_ifs <;> simp
 
 open scoped Classical in
-/-- The `n`-th coefficient of the initial polynomial at slope `σ`, in terms of orders: it is the
-leading coefficient of `aₙ` when `ord(aₙ) - σ n ≤ ord(aₘ) - σ m` for every nonzero coefficient
-`aₘ`, and zero otherwise. For `aₙ = 0` both branches vanish. -/
+/-- The {lean}`n`-th coefficient of the initial polynomial at slope {lean}`σ`, in terms of orders:
+it is the leading coefficient of $`a_n` when
+$`\operatorname{ord}(a_n) - \sigma n \le \operatorname{ord}(a_m) - \sigma m` for every nonzero
+coefficient $`a_m`, and zero otherwise. For $`a_n = 0` both branches vanish. -/
 theorem coeff_initialPolynomial_eq_ite_forall_le (P : R⸨X⸩[X]) (σ : ℝ) (n : ℕ) :
     (P.initialPolynomial σ).coeff n =
       if ∀ m, P.coeff m ≠ 0 →
@@ -210,7 +230,7 @@ private theorem supportingValue_ne_top_ne_bot (hP : P ≠ 0) :
   refine AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
   simpa using congrFun (supportingValue_eq_top_iff.mp h) n
 
-/-- The real supporting value of the coefficient heights of `P` at slope `σ`. -/
+/-- The real supporting value of the coefficient heights of {lean}`P` at slope {lean}`σ`. -/
 private noncomputable def intercept (P : R⸨X⸩[X]) (σ : ℝ) : ℝ :=
   (supportingValue (fun n => realAddVal R (P.coeff n)) σ).toReal
 
@@ -222,7 +242,7 @@ private theorem isSupportingLine_intercept (hP : P ≠ 0) :
     IsSupportingLine (fun n => realAddVal R (P.coeff n)) σ (intercept P σ) :=
   isSupportingLine_iff.mpr (coe_intercept hP).le
 
-/-- For `P ≠ 0`, a tilted height equals the supporting value exactly when the height lies on
+/-- For $`P \ne 0`, a tilted height equals the supporting value exactly when the height lies on
 the supporting line. -/
 private theorem sub_eq_supportingValue_iff (hP : P ≠ 0) (n : ℕ) :
     (realAddVal R (P.coeff n)).toEReal - ((σ * n : ℝ) : EReal) =
@@ -237,15 +257,15 @@ private theorem sub_eq_supportingValue_iff (hP : P ≠ 0) (n : ℕ) :
     rw [WithTop.toEReal_coe, ← EReal.coe_sub, EReal.coe_eq_coe_iff, WithTop.coe_eq_coe]
     constructor <;> intro h <;> linarith
 
-/-- On a supporting line of `P ≠ 0`, every exponent of a coefficient of `P`, read in the Hahn
-series with real exponents, lies above the line. -/
+/-- On a supporting line of $`P \ne 0`, every exponent of a coefficient of {lean}`P`, read in the
+Hahn series with real exponents, lies above the line. -/
 private theorem le_of_mem_support_embReal (hP : P ≠ 0) (i : ℕ) :
     ∀ r ∈ (embReal R (P.coeff i)).support, intercept P σ + σ * i ≤ r :=
   le_realAddVal_iff_forall_mem_support.mp
     (isSupportingLine_iff_forall.mp (isSupportingLine_intercept hP) i)
 
-/-- For `P ≠ 0`, the `n`-th coefficient of the initial polynomial is the coefficient of `aₙ` at
-the real exponent where the supporting line meets the vertical line through `n`. -/
+/-- For $`P \ne 0`, the {lean}`n`-th coefficient of the initial polynomial is the coefficient of
+$`a_n` at the real exponent where the supporting line meets the vertical line through {lean}`n`. -/
 private theorem coeff_initialPolynomial_eq_coeff_embReal (hP : P ≠ 0) (n : ℕ) :
     (P.initialPolynomial σ).coeff n = (embReal R (P.coeff n)).coeff (intercept P σ + σ * n) := by
   rw [coeff_initialPolynomial]
@@ -262,10 +282,10 @@ private theorem coeff_initialPolynomial_eq_coeff_embReal (hP : P ≠ 0) (n : ℕ
     exact h (le_antisymm (realAddVal_le_of_coeff_embReal_ne_zero (Ne.symm hc))
       (isSupportingLine_iff_forall.mp (isSupportingLine_intercept hP) n))
 
-/-- A recognition criterion for initial polynomials: if every coefficient of `Q`, read in the Hahn
-series with real exponents, is supported on or above a line `μ + σ m`, with coefficients on the line
-those of a nonzero polynomial `F`, then this line is the supporting line of `Q` at `σ` and `F` is
-the initial polynomial of `Q` at `σ`. -/
+/-- A recognition criterion for initial polynomials: if every coefficient of {lean}`Q`, read in the
+Hahn series with real exponents, is supported on or above a line $`\mu + \sigma m`, with
+coefficients on the line those of a nonzero polynomial {lean}`F`, then this line is the supporting
+line of {lean}`Q` at {lean}`σ` and {lean}`F` is the initial polynomial of {lean}`Q` at {lean}`σ`. -/
 private theorem initialPolynomial_eq_of_forall_le {F : R[X]} {μ : ℝ}
     (hle : ∀ m, ∀ r ∈ (embReal R (Q.coeff m)).support, μ + σ * m ≤ r)
     (hcoeff : ∀ m, (embReal R (Q.coeff m)).coeff (μ + σ * m) = F.coeff m) (hF : F ≠ 0) :
@@ -312,7 +332,7 @@ theorem initialPolynomial_ne_zero (hP : P ≠ 0) : P.initialPolynomial σ ≠ 0 
     at hcoeff
   exact hPi (HahnSeries.leadingCoeff_eq_zero.mp hcoeff)
 
-/-- The initial polynomial of a monomial `a Yⁿ` is `lc(a) Yⁿ`, at every slope. -/
+/-- The initial polynomial of a monomial $`a Y^n` is $`lc(a) Y^n`, at every slope. -/
 @[simp]
 theorem initialPolynomial_monomial (n : ℕ) (a : R⸨X⸩) (σ : ℝ) :
     (monomial n a).initialPolynomial σ = monomial n a.leadingCoeff := by
@@ -341,25 +361,25 @@ theorem initialPolynomial_eq_zero_iff : P.initialPolynomial σ = 0 ↔ P = 0 :=
   ⟨fun h => by_contra fun hP => initialPolynomial_ne_zero σ hP h,
     fun h => h ▸ initialPolynomial_zero σ⟩
 
-/-- The initial polynomial of a constant `a` is the constant `lc(a)`. -/
+/-- The initial polynomial of a constant {lean}`a` is the constant $`\operatorname{lc}(a)`. -/
 @[simp]
 theorem initialPolynomial_C (a : R⸨X⸩) (σ : ℝ) :
     (C a).initialPolynomial σ = C a.leadingCoeff := by
   simp only [← monomial_zero_left, initialPolynomial_monomial]
 
-/-- The initial polynomial of `1` is `1`. -/
+/-- The initial polynomial of $`1` is $`1`. -/
 @[simp]
 theorem initialPolynomial_one (σ : ℝ) : (1 : R⸨X⸩[X]).initialPolynomial σ = 1 := by
   rw [← C_1, initialPolynomial_C, HahnSeries.leadingCoeff_one, C_1]
 
-/-- The initial polynomial of `Y` is `Y`. -/
+/-- The initial polynomial of $`Y` is $`Y`. -/
 @[simp]
 theorem initialPolynomial_X (σ : ℝ) : (X : R⸨X⸩[X]).initialPolynomial σ = X := by
   rw [← monomial_one_one_eq_X, initialPolynomial_monomial, HahnSeries.leadingCoeff_one,
     monomial_one_one_eq_X]
 
-/-- Taking initial polynomials is multiplicative: at every slope `σ`, the initial polynomial of
-`P * Q` is the product of the initial polynomials of `P` and `Q`. -/
+/-- Taking initial polynomials is multiplicative: at every slope {lean}`σ`, the initial polynomial
+of $`P \cdot Q` is the product of the initial polynomials of {lean}`P` and {lean}`Q`. -/
 @[simp]
 theorem initialPolynomial_mul (P Q : R⸨X⸩[X]) (σ : ℝ) :
     (P * Q).initialPolynomial σ = P.initialPolynomial σ * Q.initialPolynomial σ := by
@@ -386,13 +406,14 @@ theorem initialPolynomial_mul (P Q : R⸨X⸩[X]) (σ : ℝ) :
   ring
 
 variable (R) in
-/-- Taking initial polynomials at the slope `σ`, as a monoid homomorphism. -/
+/-- Taking initial polynomials at the slope {lean}`σ`, as a monoid homomorphism. -/
 noncomputable def initialPolynomialHom (σ : ℝ) : R⸨X⸩[X] →* R[X] where
   toFun P := P.initialPolynomial σ
   map_one' := initialPolynomial_one σ
   map_mul' P Q := initialPolynomial_mul P Q σ
 
-/-- The monoid homomorphism `initialPolynomialHom R σ` sends `P` to its initial polynomial. -/
+/-- The monoid homomorphism {lean}`initialPolynomialHom R σ` sends {lean}`P` to its initial
+polynomial. -/
 @[simp]
 theorem initialPolynomialHom_apply (P : R⸨X⸩[X]) (σ : ℝ) :
     initialPolynomialHom R σ P = P.initialPolynomial σ :=
@@ -408,8 +429,9 @@ theorem initialPolynomial_pow (P : R⸨X⸩[X]) (k : ℕ) (σ : ℝ) :
 
 section Taylor
 
-/-- Translating the unknown by `c` with `ord(c) ≥ -σ` translates the initial polynomial at slope
-`σ` by the coefficient of `c` at `-σ`, read in the Hahn series with real exponents. -/
+/-- Translating the unknown by {lean}`c` with $`\operatorname{ord}(c) \ge -\sigma` translates the
+initial polynomial at slope {lean}`σ` by the coefficient of {lean}`c` at $`-\sigma`, read in the
+Hahn series with real exponents. -/
 private theorem initialPolynomial_taylor_of_le_realAddVal (P : R⸨X⸩[X]) {c : R⸨X⸩}
     (hc : ((-σ : ℝ) : WithTop ℝ) ≤ realAddVal R c) :
     (taylor c P).initialPolynomial σ =
@@ -455,9 +477,9 @@ private theorem initialPolynomial_taylor_of_le_realAddVal (P : R⸨X⸩[X]) {c :
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [HahnSeries.coeff_nsmul, Pi.smul_apply, hterm_coeff]
 
-/-- **Translation of the unknown, on the face.** If `c` has order `-σ`, translating the unknown
-by `c` translates the initial polynomial at slope `σ` by the leading coefficient of `c`:
-`in_σ (P (Y + c)) = in_σ (P) (Y + lc(c))`. -/
+/-- *Translation of the unknown, on the face.* If {lean}`c` has order $`-\sigma`, translating the
+unknown by {lean}`c` translates the initial polynomial at slope {lean}`σ` by the leading coefficient
+of {lean}`c`: $`in_{\sigma} (P (Y + c)) = in_{\sigma} (P) (Y + lc(c))`. -/
 theorem initialPolynomial_taylor_of_realAddVal_eq (P : R⸨X⸩[X]) {c : R⸨X⸩}
     (hσ : realAddVal R c = ((-σ : ℝ) : WithTop ℝ)) :
     (taylor c P).initialPolynomial σ = taylor c.leadingCoeff (P.initialPolynomial σ) := by
@@ -469,8 +491,9 @@ theorem initialPolynomial_taylor_of_realAddVal_eq (P : R⸨X⸩[X]) {c : R⸨X�
   rw [initialPolynomial_taylor_of_le_realAddVal P (by rw [realAddVal_of_ne_zero hc0, hσ]), ← hσ,
     coeff_embReal_intCast, HahnSeries.leadingCoeff_eq]
 
-/-- **Translation of the unknown, above the face.** If `ord(c) > -σ`, translating the unknown by
-`c` does not change the initial polynomial at slope `σ`: `in_σ (P (Y + c)) = in_σ (P)`. -/
+/-- *Translation of the unknown, above the face.* If $`\operatorname{ord}(c) > -\sigma`, translating
+the unknown by {lean}`c` does not change the initial polynomial at slope {lean}`σ`:
+$`in_{\sigma} (P (Y + c)) = in_{\sigma} (P)`. -/
 theorem initialPolynomial_taylor_of_lt_realAddVal (P : R⸨X⸩[X]) {c : R⸨X⸩}
     (hσ : ((-σ : ℝ) : WithTop ℝ) < realAddVal R c) :
     (taylor c P).initialPolynomial σ = P.initialPolynomial σ := by
@@ -488,21 +511,23 @@ section Ramified
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- The ramification `X ↦ X ^ q` of the coefficients multiplies the Newton polygon by `q`. -/
+/-- The ramification $`X \mapsto X^q` of the coefficients multiplies the Newton polygon by
+{lean}`q`. -/
 theorem newtonPolygon_map_expand (P : R⸨X⸩[X]) (q : ℕ+) :
     (P.map (LaurentSeries.expand R q : R⸨X⸩ →+* R⸨X⸩)).newtonPolygon (realAddVal R) =
       fun n => (P.newtonPolygon (realAddVal R) n).map ((q : ℝ) * ·) :=
   P.newtonPolygon_map_eq_map_mul _ _ (by positivity) (realAddVal_expand q)
 
-/-- The ramification `X ↦ X ^ q` of the coefficients multiplies every finite slope by `q`. -/
+/-- The ramification $`X \mapsto X^q` of the coefficients multiplies every finite slope by
+{lean}`q`. -/
 theorem newtonSlopes_map_expand (P : R⸨X⸩[X]) (q : ℕ+) :
     (P.map (LaurentSeries.expand R q : R⸨X⸩ →+* R⸨X⸩)).newtonSlopes (realAddVal R) =
       (P.newtonSlopes (realAddVal R)).map ((q : ℝ) * ·) :=
   P.newtonSlopes_map_eq_map_mul _ _ (by positivity) (realAddVal_expand q)
 
-/-- The ramification `X ↦ X ^ q` of the coefficients does not change initial polynomials, once
-the slope is multiplied by `q`: the initial polynomial of the ramified polynomial at slope `q σ`
-is the initial polynomial of `P` at slope `σ`. -/
+/-- The ramification $`X \mapsto X^q` of the coefficients does not change initial polynomials, once
+the slope is multiplied by {lean}`q`: the initial polynomial of the ramified polynomial at slope
+$`q \sigma` is the initial polynomial of {lean}`P` at slope {lean}`σ`. -/
 theorem initialPolynomial_map_expand (P : R⸨X⸩[X]) (q : ℕ+) (σ : ℝ) :
     (P.map (LaurentSeries.expand R q : R⸨X⸩ →+* R⸨X⸩)).initialPolynomial (q * σ) =
       P.initialPolynomial σ := by
@@ -518,9 +543,10 @@ theorem initialPolynomial_map_expand (P : R⸨X⸩[X]) (q : ℕ+) (σ : ℝ) :
 
 end Ramified
 
-/-- Substituting `c Y` for `Y`, with `c ≠ 0`, shifts the slopes by `ord(c)` and rescales the
-initial polynomial by the leading coefficient of `c`: the initial polynomial of `P(c Y)` at
-slope `σ` is `Pσ'(lc(c) Y)`, where `Pσ'` is the initial polynomial of `P` at `σ - ord(c)`. -/
+/-- Substituting $`c Y` for $`Y`, with $`c \ne 0`, shifts the slopes by $`\operatorname{ord}(c)` and
+rescales the initial polynomial by the leading coefficient of {lean}`c`: the initial polynomial of
+$`P(c Y)` at slope {lean}`σ` is $`P_{\sigma}'(\operatorname{lc}(c) Y)`, where $`P_{\sigma}'` is the
+initial polynomial of {lean}`P` at $`\sigma - \operatorname{ord}(c)`. -/
 theorem initialPolynomial_comp_C_mul_X (P : R⸨X⸩[X]) {c : R⸨X⸩} (hc : c ≠ 0) (σ : ℝ) :
     (P.comp (C c * X)).initialPolynomial σ =
       (P.initialPolynomial (σ - c.order)).comp (C c.leadingCoeff * X) := by
@@ -549,8 +575,8 @@ section Face
 
 variable {l u : ℕ}
 
-/-- For `P ≠ 0`, the `n`-th coefficient of the initial polynomial at `σ` is nonzero exactly when
-the height of `aₙ` lies on the supporting line of slope `σ`. -/
+/-- For $`P \ne 0`, the {lean}`n`-th coefficient of the initial polynomial at {lean}`σ` is nonzero
+exactly when the height of $`a_n` lies on the supporting line of slope {lean}`σ`. -/
 private theorem coeff_initialPolynomial_ne_zero_iff (hP : P ≠ 0) (n : ℕ) :
     (P.initialPolynomial σ).coeff n ≠ 0 ↔
       n ∈ supportingFace (fun m => realAddVal R (P.coeff m)) σ (intercept P σ) := by
@@ -568,9 +594,9 @@ private theorem ne_zero_of_isFiniteFace
   rintro rfl
   exact hface.left_ne_top (by simp)
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the coefficient
-heights of `P` touch their supporting line of slope `σ` only inside `[l, u]`, and at both
-endpoints. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the
+coefficient heights of {lean}`P` touch their supporting line of slope {lean}`σ` only inside
+$`[l, u]`, and at both endpoints. -/
 private theorem supportingFace_intercept_of_isFiniteFace
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     supportingFace (fun n => realAddVal R (P.coeff n)) σ (intercept P σ) ⊆ Set.Icc l u ∧
@@ -591,8 +617,8 @@ private theorem supportingFace_intercept_of_isFiniteFace
   · rw [mem_supportingFace, ← hh.eq_right_of_isFiniteFace hface]
     exact mem_supportingFace.mp (hfc.symm.subset hu)
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the initial
-polynomial of `P` at `σ` is supported in `[l, u]`. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the initial
+polynomial of {lean}`P` at {lean}`σ` is supported in $`[l, u]`. -/
 theorem support_initialPolynomial_subset_Icc
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     (P.initialPolynomial σ).support ⊆ Finset.Icc l u := fun n hn =>
@@ -600,8 +626,8 @@ theorem support_initialPolynomial_subset_Icc
     (coeff_initialPolynomial_ne_zero_iff (ne_zero_of_isFiniteFace hface) n).mp
       (mem_support_iff.mp hn)
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the initial
-polynomial of `P` at `σ` vanishes at `Y = 0` to order exactly `l`. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the initial
+polynomial of {lean}`P` at {lean}`σ` vanishes at $`Y = 0` to order exactly {lean}`l`. -/
 theorem natTrailingDegree_initialPolynomial_of_isFiniteFace
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     (P.initialPolynomial σ).natTrailingDegree = l := by
@@ -612,8 +638,8 @@ theorem natTrailingDegree_initialPolynomial_of_isFiniteFace
   exact (Finset.mem_Icc.mp <| support_initialPolynomial_subset_Icc hface <|
     Polynomial.natTrailingDegree_mem_support_of_ne_zero (initialPolynomial_ne_zero σ hP)).1
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the initial
-polynomial of `P` at `σ` has degree exactly `u`. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the initial
+polynomial of {lean}`P` at {lean}`σ` has degree exactly {lean}`u`. -/
 theorem natDegree_initialPolynomial_of_isFiniteFace
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     (P.initialPolynomial σ).natDegree = u := by
@@ -624,8 +650,9 @@ theorem natDegree_initialPolynomial_of_isFiniteFace
   exact (Finset.mem_Icc.mp <| support_initialPolynomial_subset_Icc hface <|
     Polynomial.natDegree_mem_support_of_ne_zero (initialPolynomial_ne_zero σ hP)).2
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the trailing
-coefficient of the initial polynomial of `P` at `σ` is the leading coefficient of `a_l`. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the
+trailing coefficient of the initial polynomial of {lean}`P` at {lean}`σ` is the leading coefficient
+of $`a_l`. -/
 theorem trailingCoeff_initialPolynomial_of_isFiniteFace
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     (P.initialPolynomial σ).trailingCoeff = (P.coeff l).leadingCoeff := by
@@ -634,8 +661,9 @@ theorem trailingCoeff_initialPolynomial_of_isFiniteFace
       (ne_zero_of_isFiniteFace hface) l).mpr <|
         mem_supportingFace.mp (supportingFace_intercept_of_isFiniteFace hface).2.1]
 
-/-- If the Newton polygon of `P` has the finite face `[l, u]` of slope `σ`, the leading
-coefficient of the initial polynomial of `P` at `σ` is the leading coefficient of `a_u`. -/
+/-- If the Newton polygon of {lean}`P` has the finite face $`[l, u]` of slope {lean}`σ`, the leading
+coefficient of the initial polynomial of {lean}`P` at {lean}`σ` is the leading coefficient of
+$`a_u`. -/
 theorem leadingCoeff_initialPolynomial_of_isFiniteFace
     (hface : IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u) :
     (P.initialPolynomial σ).leadingCoeff = (P.coeff u).leadingCoeff := by
@@ -645,7 +673,8 @@ theorem leadingCoeff_initialPolynomial_of_isFiniteFace
         mem_supportingFace.mp (supportingFace_intercept_of_isFiniteFace hface).2.2]
 
 variable (σ) in
-/-- The Newton polygon of a nonzero polynomial over `R⸨X⸩` has a finite face of every slope. -/
+/-- The Newton polygon of a nonzero polynomial over {lean}`R⸨X⸩` has a finite face of every slope.
+-/
 private theorem exists_isFiniteFace_newtonPolygon_realAddVal (hP : P ≠ 0) :
     ∃ l u : ℕ, IsFiniteFace (P.newtonPolygon (realAddVal R)) σ l u :=
   exists_isFiniteFace_newtonPolygon
@@ -653,8 +682,8 @@ private theorem exists_isFiniteFace_newtonPolygon_realAddVal (hP : P ≠ 0) :
 
 variable (P σ)
 
-/-- The order of vanishing at `Y = 0` of the initial polynomial of `P` at slope `σ` is that of
-`P` plus the number of slopes of the Newton polygon of `P` below `σ`. -/
+/-- The order of vanishing at $`Y = 0` of the initial polynomial of {lean}`P` at slope {lean}`σ` is
+that of {lean}`P` plus the number of slopes of the Newton polygon of {lean}`P` below {lean}`σ`. -/
 theorem natTrailingDegree_initialPolynomial :
     (P.initialPolynomial σ).natTrailingDegree =
       P.natTrailingDegree + ((P.newtonSlopes (realAddVal R)).filter (· < σ)).card := by
@@ -665,8 +694,9 @@ theorem natTrailingDegree_initialPolynomial :
   exact left_eq_natTrailingDegree_add_card_filter_newtonSlopes_lt
     (fun _ => realAddVal_eq_top_iff.mp) hface
 
-/-- The degree of the initial polynomial of `P` at slope `σ` is the order of vanishing of `P`
-at `Y = 0` plus the number of slopes of the Newton polygon of `P` at most `σ`. -/
+/-- The degree of the initial polynomial of {lean}`P` at slope {lean}`σ` is the order of vanishing
+of {lean}`P` at $`Y = 0` plus the number of slopes of the Newton polygon of {lean}`P` at most
+{lean}`σ`. -/
 theorem natDegree_initialPolynomial :
     (P.initialPolynomial σ).natDegree =
       P.natTrailingDegree + ((P.newtonSlopes (realAddVal R)).filter (· ≤ σ)).card := by
@@ -677,10 +707,12 @@ theorem natDegree_initialPolynomial :
   exact right_eq_natTrailingDegree_add_card_filter_newtonSlopes_le
     (fun _ => realAddVal_eq_top_iff.mp) hface
 
-/-- The multiplicity of `σ` as a slope of the Newton polygon of `P` is the difference between
-the degree of the initial polynomial of `P` at `σ` and its order of vanishing at `Y = 0`. When
-`P` splits, this is the number of roots of `P` of order `-σ`, counted with multiplicity, by
-`Polynomial.newtonSlopes_eq_map_roots`. -/
+/-- The multiplicity of {lean}`σ` as a slope of the Newton polygon of {lean}`P` is the difference
+between the degree of the initial polynomial of {lean}`P` at {lean}`σ` and its order of vanishing at
+$`Y = 0`. When {lean}`P` splits, this is the number of roots of {lean}`P` of order $`-\sigma`,
+counted with multiplicity, by
+{name (scope := "TauCeti.NumberTheory.NewtonPolygon.Roots")}`Polynomial.newtonSlopes_eq_map_roots`.
+-/
 theorem count_newtonSlopes_eq_natDegree_sub_natTrailingDegree_initialPolynomial :
     (P.newtonSlopes (realAddVal R)).count σ =
       (P.initialPolynomial σ).natDegree - (P.initialPolynomial σ).natTrailingDegree := by
@@ -697,9 +729,9 @@ end Face
 
 section TaylorRoots
 
-/-- If `ord(c) = -σ`, the multiplicity of `c` as a root of `P` is at most the multiplicity of
-`lc(c)` as a root of the initial polynomial `in_σ (P)`: taking initial polynomials sends
-`(Y - c) ^ k` to `(Y - lc(c)) ^ k`. -/
+/-- If $`\operatorname{ord}(c) = -\sigma`, the multiplicity of {lean}`c` as a root of {lean}`P` is
+at most the multiplicity of $`\operatorname{lc}(c)` as a root of the initial polynomial
+$`in_{\sigma} (P)`: taking initial polynomials sends $`(Y - c)^k` to $`(Y - lc(c))^k`. -/
 theorem rootMultiplicity_le_rootMultiplicity_initialPolynomial (P : R⸨X⸩[X]) {σ : ℝ}
     {c : R⸨X⸩} (hσ : realAddVal R c = ((-σ : ℝ) : WithTop ℝ)) :
     P.rootMultiplicity c ≤ (P.initialPolynomial σ).rootMultiplicity c.leadingCoeff := by
@@ -712,11 +744,12 @@ theorem rootMultiplicity_le_rootMultiplicity_initialPolynomial (P : R⸨X⸩[X])
   rw [le_rootMultiplicity_iff (initialPolynomial_ne_zero σ hP), ← hX, ← initialPolynomial_pow]
   exact _root_.map_dvd (initialPolynomialHom R σ) (pow_rootMultiplicity_dvd P c)
 
-/-- **The leading coefficient of a root is a root of the initial polynomial.** If `c` is a root of
-`P`, then its leading coefficient `lc(c)` is a root of the initial polynomial of `P` at the slope
-`-c.order`, which is `-ord(c)` when `c ≠ 0`. This is the necessary condition behind the
-Newton–Puiseux algorithm: the leading terms `a t ^ γ` of the roots of `P` are read from the roots
-`a` of the initial polynomials. For `c = 0` the slope is `0` and `lc(0) = 0`. -/
+/-- *The leading coefficient of a root is a root of the initial polynomial.* If {lean}`c` is a root
+of {lean}`P`, then its leading coefficient $`\operatorname{lc}(c)` is a root of the initial
+polynomial of {lean}`P` at the slope {lean}`-c.order`, which is $`-\operatorname{ord}(c)` when
+$`c \ne 0`. This is the necessary condition behind the Newton–Puiseux algorithm: the leading terms
+$`a t^{\gamma}` of the roots of {lean}`P` are read from the roots $`a` of the initial polynomials.
+For $`c = 0` the slope is $`0` and $`\operatorname{lc}(0) = 0`. -/
 theorem isRoot_initialPolynomial_leadingCoeff_of_isRoot {P : R⸨X⸩[X]} {c : R⸨X⸩}
     (h : P.IsRoot c) : (P.initialPolynomial (-c.order)).IsRoot c.leadingCoeff := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -736,12 +769,14 @@ section TaylorSlopes
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Translation of the slopes, on the face.** If `ord(c) = -σ`, the multiplicity of `σ` as a
-slope of the Newton polygon of `P (Y + c)` is the degree of the initial polynomial `in_σ (P)` minus
-the multiplicity of `lc(c)` as a root of `in_σ (P)`. For a split polynomial, the translation moves
-the roots `r` with `ord(r) > ord(c)` up to the slope `σ`, and moves those with `ord(r) = ord(c)` and
-`lc(r) = lc(c)` off it: for `r ≠ c` to slopes below `σ`, and `r = c` to the root `0`, which
-contributes no slope. -/
+/-- *Translation of the slopes, on the face.* If $`\operatorname{ord}(c) = -\sigma`, the
+multiplicity of {lean}`σ` as a slope of the Newton polygon of $`P(Y + c)` is the degree of the
+initial polynomial $`in_{\sigma} (P)` minus the multiplicity of $`\operatorname{lc}(c)` as a root of
+$`in_{\sigma} (P)`. For a split polynomial, the translation moves the roots $`r` with
+$`\operatorname{ord}(r) > \operatorname{ord}(c)` up to the slope {lean}`σ`, and moves those with
+$`\operatorname{ord}(r) = \operatorname{ord}(c)` and $`\operatorname{lc}(r) = \operatorname{lc}(c)`
+off it: for $`r \ne c` to slopes below {lean}`σ`, and $`r = c` to the root $`0`, which contributes
+no slope. -/
 theorem count_newtonSlopes_taylor_of_realAddVal_eq (P : R⸨X⸩[X]) {σ : ℝ} {c : R⸨X⸩}
     (hσ : realAddVal R c = ((-σ : ℝ) : WithTop ℝ)) :
     ((taylor c P).newtonSlopes (realAddVal R)).count σ =
@@ -750,10 +785,12 @@ theorem count_newtonSlopes_taylor_of_realAddVal_eq (P : R⸨X⸩[X]) {σ : ℝ} 
   rw [count_newtonSlopes_eq_natDegree_sub_natTrailingDegree_initialPolynomial,
     initialPolynomial_taylor_of_realAddVal_eq P hσ, natDegree_taylor, natTrailingDegree_taylor]
 
-/-- **Translation of the slopes, below the face.** If `ord(c) = -σ`, the multiplicity of `lc(c)`
-as a root of the initial polynomial `in_σ (P)` is the multiplicity of `c` as a root of `P` plus the
-number of slopes of the Newton polygon of `P (Y + c)` below `σ`, counted with multiplicity. For a
-split polynomial, these slopes are those of the roots `r ≠ c` of `P` with `ord(r - c) > ord(c)`. -/
+/-- *Translation of the slopes, below the face.* If $`\operatorname{ord}(c) = -\sigma`, the
+multiplicity of $`\operatorname{lc}(c)` as a root of the initial polynomial $`in_{\sigma} (P)` is
+the multiplicity of {lean}`c` as a root of {lean}`P` plus the number of slopes of the Newton polygon
+of $`P(Y + c)` below {lean}`σ`, counted with multiplicity. For a split polynomial, these slopes are
+those of the roots $`r \ne c` of {lean}`P` with
+$`\operatorname{ord}(r - c) > \operatorname{ord}(c)`. -/
 theorem rootMultiplicity_initialPolynomial_of_realAddVal_eq (P : R⸨X⸩[X]) {σ : ℝ} {c : R⸨X⸩}
     (hσ : realAddVal R c = ((-σ : ℝ) : WithTop ℝ)) :
     (P.initialPolynomial σ).rootMultiplicity c.leadingCoeff =

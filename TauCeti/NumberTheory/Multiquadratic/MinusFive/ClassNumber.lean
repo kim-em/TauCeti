@@ -13,36 +13,40 @@ import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 import TauCeti.NumberTheory.NumberField.Quadratic.RamifiedPrimesClassGroup
 import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class number of `ℚ(√-5)`
+# The class number of $`\mathbb{Q}(\sqrt{-}5)`
 
-This file proves that the imaginary quadratic field `ℚ(√-5)` has class number `2`, the
-class-group calculation in the genus-field worked example for `ℚ(√-5)`.
+This file proves that the imaginary quadratic field $`\mathbb{Q}(\sqrt{-}5)` has class number $`2`,
+the class-group calculation in the genus-field worked example for $`\mathbb{Q}(\sqrt{-}5)`.
 
-The proof uses Minkowski's theorem in the form
-`NumberField.exists_ideal_in_class_of_norm_le`.  Since the discriminant is `-20` and there is one
-complex place, every ideal class has an integral representative of norm less than `3`.  A nonzero
-ideal of norm `1` is the unit ideal, while one of norm `2` is the unique prime above the ramified
-prime `2`.  Thus there are at most two ideal classes.  The prime above `2` is not principal:
-`𝓞_{ℚ(√-5)} = ℤ[√-5]`, and a generator would give an integer solution of
-`a² + 5b² = 2`.
+The proof uses Minkowski's theorem in the form {name}`NumberField.exists_ideal_in_class_of_norm_le`.
+Since the discriminant is $`-20` and there is one complex place, every ideal class has an integral
+representative of norm less than $`3`. A nonzero ideal of norm $`1` is the unit ideal, while one of
+norm $`2` is the unique prime above the ramified prime $`2`. Thus there are at most two ideal
+classes. The prime above $`2` is not principal:
+$`\mathcal{O}_{\mathbb{Q}(\sqrt{-}5)} = \mathbb{Z}[\sqrt{-}5]`, and a generator would give an
+integer solution of $`a^2 + 5b^2 = 2`.
 
 The main theorems are stated for any number field with an integral generator of minimal polynomial
-`X² + 5`; the final theorem applies the class number computation to Mathlib's `AdjoinRoot` model.
+$`X^2 + 5`; the final theorem applies the class number computation to Mathlib's {name}`AdjoinRoot`
+model.
 
 The argument follows the standard Minkowski proof; see D. A. Cox, *Primes of the Form
 x² + ny²*, Chapter 5.
 
 ## Main results
 
-* `TauCeti.NumberField.classNumber_eq_two_of_minpoly_eq_X_sq_add_five`: every presentation of
-  `ℚ(√-5)` by an integral generator has class number two.
-* `TauCeti.NumberField.two_mem_ramifiedPrimes_of_minpoly_eq_X_sq_add_five`: `2` ramifies.
-* `TauCeti.NumberField.not_isPrincipal_of_liesOver_two_of_minpoly_eq_X_sq_add_five`: the prime
-  above `2` is not principal.
-* `TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`: the result for the concrete
-  `AdjoinRoot (X² + 5)` model.
+* {forward}`TauCeti.NumberField.classNumber_eq_two_of_minpoly_eq_X_sq_add_five`: every presentation
+  of $`\mathbb{Q}(\sqrt{-}5)` by an integral generator has class number two.
+* {forward}`TauCeti.NumberField.two_mem_ramifiedPrimes_of_minpoly_eq_X_sq_add_five`: $`2` ramifies.
+* {forward}`TauCeti.NumberField.not_isPrincipal_of_liesOver_two_of_minpoly_eq_X_sq_add_five`: the
+  prime above $`2` is not principal.
+* {forward}`TauCeti.NumberField.classNumber_adjoinRoot_sqrt_neg_five_eq_two`: the result for the
+  concrete $`\operatorname{AdjoinRoot}(X^2 + 5)` model.
 -/
 
 public section
@@ -54,7 +58,8 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- Every algebraic integer in `ℚ(√-5)` has integral coordinates `a + b√-5`. -/
+/-- Every algebraic integer in $`\mathbb{Q}(\sqrt{-}5)` has integral coordinates $`a + b\sqrt{-}5`.
+-/
 private theorem exists_eq_intCast_add_intCast_mul
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (z : 𝓞 K) :
@@ -87,7 +92,7 @@ private theorem exists_eq_intCast_add_intCast_mul
     norm_num
     ring
 
-/-- The norm form on the ring of integers of `ℚ(√-5)` is `a² + 5b²`. -/
+/-- The norm form on the ring of integers of $`\mathbb{Q}(\sqrt{-}5)` is $`a^2 + 5b^2`. -/
 private theorem exists_norm_eq_sq_add_five_mul_sq
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (z : 𝓞 K) :
@@ -125,7 +130,7 @@ private theorem exists_norm_eq_sq_add_five_mul_sq
     ring
   exact Int.cast_injective hcast
 
-/-- The discriminant of a presentation of `ℚ(√-5)` is `-20`. -/
+/-- The discriminant of a presentation of $`\mathbb{Q}(\sqrt{-}5)` is $`-20`. -/
 private theorem discr_eq_neg_twenty
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -133,7 +138,7 @@ private theorem discr_eq_neg_twenty
   simpa using discr_eq_four_mul_of_mod_four_ne_one hmin hgen
     ((Int.prime_iff_natAbs_prime.mpr (by decide)).squarefree) (by norm_num)
 
-/-- The Minkowski bound of `ℚ(√-5)` is strictly less than `3`. -/
+/-- The Minkowski bound of $`\mathbb{Q}(\sqrt{-}5)` is strictly less than $`3`. -/
 private theorem minkowski_bound_lt_three
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -157,15 +162,15 @@ private theorem minkowski_bound_lt_three
       rw [div_lt_iff₀ Real.pi_pos]
       nlinarith [Real.pi_gt_three]
 
-/-- The prime `2` ramifies in `ℚ(√-5)`. -/
+/-- The prime $`2` ramifies in $`\mathbb{Q}(\sqrt{-}5)`. -/
 theorem two_mem_ramifiedPrimes_of_minpoly_eq_X_sq_add_five
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : 2 ∈ ramifiedPrimes K := by
   rw [mem_ramifiedPrimes_iff_dvd_discr (K := K) Nat.prime_two, discr_eq_neg_twenty hmin hgen]
   norm_num
 
-/-- **The prime above `2` in `ℚ(√-5)` is not principal.** A generator would have norm `2`, that
-is, give an integer solution of `a² + 5b² = 2`. -/
+/-- *The prime above $`2` in $`\mathbb{Q}(\sqrt{-}5)` is not principal.* A generator would have norm
+$`2`, that is, give an integer solution of $`a^2 + 5b^2 = 2`. -/
 theorem not_isPrincipal_of_liesOver_two_of_minpoly_eq_X_sq_add_five
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
@@ -197,8 +202,9 @@ theorem not_isPrincipal_of_liesOver_two_of_minpoly_eq_X_sq_add_five
   · have hbpos : 0 < b ^ 2 := sq_pos_of_ne_zero hb
     nlinarith [sq_nonneg a]
 
-/-- **The class number of `ℚ(√-5)` is two.** This presentation-independent statement assumes an
-integral generator with minimal polynomial `X² + 5` which generates the field over `ℚ`. -/
+/-- *The class number of $`\mathbb{Q}(\sqrt{-}5)` is two.* This presentation-independent statement
+assumes an integral generator with minimal polynomial $`X^2 + 5` which generates the field over
+$`\mathbb{Q}`. -/
 theorem classNumber_eq_two_of_minpoly_eq_X_sq_add_five
     (hmin : minpoly ℤ θ = X ^ 2 - C (-5 : ℤ))
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : NumberField.classNumber K = 2 := by
@@ -239,8 +245,8 @@ theorem classNumber_eq_two_of_minpoly_eq_X_sq_add_five
     exact Fintype.one_lt_card
   omega
 
-/-- **Worked example.** The concrete number field `AdjoinRoot (X² + 5)`, modelling `ℚ(√-5)`,
-has class number `2`. -/
+/-- *Worked example.* The concrete number field $`\operatorname{AdjoinRoot}(X^2 + 5)`, modelling
+$`\mathbb{Q}(\sqrt{-}5)`, has class number $`2`. -/
 @[simp]
 theorem classNumber_adjoinRoot_sqrt_neg_five_eq_two :
     NumberField.classNumber (AdjoinRoot (X ^ 2 - C (-5 : ℚ))) = 2 := by

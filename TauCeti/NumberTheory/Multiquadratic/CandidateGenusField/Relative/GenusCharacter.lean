@@ -10,46 +10,60 @@ public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.InfinitePl
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Quadratic
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.PrincipalGenus
 import TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The genus field of a quadratic field has Galois group `Cl⁺(K)/Cl⁺(K)²`
+# The genus field of a quadratic field has Galois group
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`
 
-For a squarefree integer `d` let `K = ℚ(√d)` be the embedded quadratic base of the candidate genus
-field `K_gen = candidateGenusField hd`, the compositum of the quadratic fields of the prime
-discriminants dividing `disc K`. It is the narrow genus field of `K`
-(`isNarrowGenusField_candidateGenusField`), and the genus field of `K` when `d < 0`
-(`isGenusField_candidateGenusField`). This file proves the genus-field isomorphism
+For a squarefree integer $`d` let $`K = \mathbb{Q}(\sqrt{d})` be the embedded quadratic base of the
+candidate genus field $`K_{\mathrm{gen}}`
+({name (full := TauCeti.Multiquadratic.candidateGenusField)}`candidateGenusField`), the compositum
+of the quadratic fields of the prime discriminants dividing $`\operatorname{disc}(K)`.
+It is the narrow genus field of $`K`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.Unramified.NarrowGenusField")}`TauCeti.Multiquadratic.isNarrowGenusField_candidateGenusField`),
+and the genus field of $`K` when $`d < 0`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`).
+This file proves the genus-field isomorphism
 
-`Gal(K_gen / K) ≅ Cl⁺(K) / Cl⁺(K)²`,
+$`\operatorname{Gal}(K_{\mathrm{gen}} / K) \cong \operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2`,
 
-and, for imaginary `K`, its ordinary form `Gal(K_gen / K) ≅ Cl(K) / Cl(K)²`.
+and, for imaginary $`K`, its ordinary form
+$`\operatorname{Gal}(K_{\mathrm{gen}} / K) \cong \operatorname{Cl}(K) / \operatorname{Cl}(K)^2`.
 
 Both sides are described by the same space of sign patterns on the prime discriminants, and the
 isomorphism is the identification of the two descriptions. On the Galois side, an automorphism is
 recorded by the signs it puts on the chosen square roots, and fixing the base is exactly having an
-even number of sign changes (`galoisGroupEquivCandidateGenusFieldRelative`). On the class-group
-side, a narrow ideal class is recorded by its genus characters, which realize exactly the sign
-patterns of product one and separate the classes modulo squares
-(`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff` and
-`genusCharFunElementaryTwoQuotientFamilyLinearMap_injective`). The two sign spaces coincide, so
-the two groups do.
+even number of sign changes
+({forward_lean (ns := TauCeti.Multiquadratic)}`galoisGroupEquivCandidateGenusFieldRelative`). On the
+class-group side, a narrow ideal class is recorded by its genus characters, which realize exactly
+the sign patterns of product one and separate the classes modulo squares
+({name (full := TauCeti.Multiquadratic.mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff)}`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`
+and
+{name (full := TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientFamilyLinearMap_injective)}`genusCharFunElementaryTwoQuotientFamilyLinearMap_injective`).
+The two sign spaces coincide, so the two groups do.
 
-The composite is the inverse of the Artin map of `K_gen / K`: the genus character `χ_P` of the
-class of a degree-one prime `𝔮` above `q` is the Legendre symbol governing the Frobenius of `q` in
-`ℚ(√P)` (`exists_forall_genusCharFunNarrowClassGroupHom_eq`). That identification with Frobenius
-elements is not proved here; what is proved is the isomorphism itself.
+The composite is the inverse of the Artin map of $`K_{\mathrm{gen}} / K`: the genus character
+$`\chi_P` of the class of a degree-one prime $`\mathfrak{q}` above $`q` is the Legendre symbol
+governing the Frobenius of $`q` in $`\mathbb{Q}(\sqrt{P})`
+({name (full := TauCeti.Multiquadratic.exists_forall_genusCharFunNarrowClassGroupHom_eq)}`exists_forall_genusCharFunNarrowClassGroupHom_eq`).
+That identification with Frobenius elements is not proved here; what is proved is the isomorphism
+itself.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
+See D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
 Euler to Eisenstein*, §2.2.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.narrowElementaryTwoQuotientEquivRelativeSign`: `Cl⁺(K)/Cl⁺(K)²` is the
-  space of even-parity sign patterns on the prime discriminants of `disc K`.
-* `TauCeti.Multiquadratic.autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`:
-  `Gal(K_gen/K) ≅ Cl⁺(K)/Cl⁺(K)²`.
-* `TauCeti.Multiquadratic.autCandidateGenusFieldEquivElementaryTwoQuotient`: for `d < 0`,
-  `Gal(K_gen/K) ≅ Cl(K)/Cl(K)²`.
+* {forward}`TauCeti.Multiquadratic.narrowElementaryTwoQuotientEquivRelativeSign`:
+  $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` is the space of even-parity sign patterns on
+  the prime discriminants of $`\operatorname{disc}(K)`.
+* {forward}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`:
+  $`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`.
+* {forward}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivElementaryTwoQuotient`: for $`d < 0`,
+  $`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}(K)/\operatorname{Cl}(K)^2`.
 -/
 
 public section
@@ -62,11 +76,11 @@ variable {d : ℤ}
 
 /-! ### The genus characters of the embedded base, in sign coordinates -/
 
-/-- The genus characters of the embedded quadratic base `ℚ(√d)`, assembled into a `ZMod 2`-linear
-map into the sign patterns on the prime discriminants of its discriminant. This is
-`genusCharFunElementaryTwoQuotientFamilyLinearMap` for the chosen factorization
-`genusPrimeDiscriminants hd`, with the sign group `ℤˣ` written as `ZMod 2` so that the target is
-the one carrying the relative Galois group. -/
+/-- The genus characters of the embedded quadratic base $`\mathbb{Q}(\sqrt{d})`, assembled into a
+{lean}`ZMod 2`-linear map into the sign patterns on the prime discriminants of its discriminant.
+This is {name}`genusCharFunElementaryTwoQuotientFamilyLinearMap` for the chosen factorization
+{lean}`genusPrimeDiscriminants hd`, with the sign group $`\mathbb{Z}^x` written as {lean}`ZMod 2` so
+that the target is the one carrying the relative Galois group. -/
 noncomputable def candidateGenusFieldBaseGenusCharLinearMap (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     NarrowClassGroup.ElementaryTwoQuotient (candidateGenusFieldBase hd) →ₗ[ZMod 2]
@@ -78,8 +92,8 @@ noncomputable def candidateGenusFieldBaseGenusCharLinearMap (hd : Squarefree d)
       (adjoin_candidateGenusFieldBaseGen_eq_top hd) hd
 
 /-- The sign pattern recorded by the genus characters is the image of the sign vector of
-`genusCharFunElementaryTwoQuotientFamilyLinearMap` under the identification of `ℤˣ` with
-`ZMod 2`. -/
+{name}`genusCharFunElementaryTwoQuotientFamilyLinearMap` under the identification of $`\mathbb{Z}^x`
+with {lean}`ZMod 2`. -/
 theorem candidateGenusFieldBaseGenusCharLinearMap_apply (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ))
     (x : NarrowClassGroup.ElementaryTwoQuotient (candidateGenusFieldBase hd))
@@ -92,7 +106,7 @@ theorem candidateGenusFieldBaseGenusCharLinearMap_apply (hd : Squarefree d)
           (adjoin_candidateGenusFieldBaseGen_eq_top hd) hd x P) :=
   (rfl)
 
-/-- **The genus characters of the base realize exactly the even-parity sign patterns.** -/
+/-- *The genus characters of the base realize exactly the even-parity sign patterns.* -/
 theorem range_candidateGenusFieldBaseGenusCharLinearMap (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     LinearMap.range (candidateGenusFieldBaseGenusCharLinearMap hd hnsq) =
@@ -119,7 +133,7 @@ theorem range_candidateGenusFieldBaseGenusCharLinearMap (hd : Squarefree d)
     rw [candidateGenusFieldBaseGenusCharLinearMap_apply, congrFun hx P]
     exact e.apply_symm_apply (v P)
 
-/-- **The genus characters of the base separate narrow classes modulo squares.** -/
+/-- *The genus characters of the base separate narrow classes modulo squares.* -/
 theorem candidateGenusFieldBaseGenusCharLinearMap_injective (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     Function.Injective (candidateGenusFieldBaseGenusCharLinearMap hd hnsq) :=
@@ -131,10 +145,11 @@ theorem candidateGenusFieldBaseGenusCharLinearMap_injective (hd : Squarefree d)
 
 /-! ### The genus-field isomorphism -/
 
-/-- **`Cl⁺(K)/Cl⁺(K)²` is the even-parity sign space.** For `K = ℚ(√d)` the embedded quadratic base
-of the candidate genus field, the genus characters identify the maximal elementary-`2` quotient of
-the narrow class group with the `𝔽₂`-space of sign patterns of product one on the prime
-discriminants dividing `disc K`. -/
+/-- *$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` is the even-parity sign space.* For
+$`K = \mathbb{Q}(\sqrt{d})` the embedded quadratic base of the candidate genus field, the genus
+characters identify the maximal elementary-$`2` quotient of the narrow class group with the
+$`\mathbb{F}_2`-space of sign patterns of product one on the prime discriminants dividing
+$`\operatorname{disc}(K)`. -/
 noncomputable def narrowElementaryTwoQuotientEquivRelativeSign (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     NarrowClassGroup.ElementaryTwoQuotient (candidateGenusFieldBase hd) ≃ₗ[ZMod 2]
@@ -143,7 +158,7 @@ noncomputable def narrowElementaryTwoQuotientEquivRelativeSign (hd : Squarefree 
     (LinearEquiv.ofEq _ _ (range_candidateGenusFieldBaseGenusCharLinearMap hd hnsq))
 
 /-- The sign vector attached to a narrow class modulo squares is the vector of its genus
-characters: `narrowElementaryTwoQuotientEquivRelativeSign` is the genus-character map. -/
+characters: {name}`narrowElementaryTwoQuotientEquivRelativeSign` is the genus-character map. -/
 theorem narrowElementaryTwoQuotientEquivRelativeSign_apply_coe (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ))
     (x : NarrowClassGroup.ElementaryTwoQuotient (candidateGenusFieldBase hd)) :
@@ -152,18 +167,20 @@ theorem narrowElementaryTwoQuotientEquivRelativeSign_apply_coe (hd : Squarefree 
       candidateGenusFieldBaseGenusCharLinearMap hd hnsq x :=
   (rfl)
 
-/-- **The genus-field isomorphism `Gal(K_gen/K) ≅ Cl⁺(K)/Cl⁺(K)²`.** For a squarefree integer `d`
-that is not a rational square, the Galois group of the candidate genus field over its embedded
-quadratic base `K = ℚ(√d)` is isomorphic to the maximal elementary-`2` quotient of the narrow class
-group of `K`. Both are the space of even-parity sign patterns on the prime discriminants dividing
-`disc K`: the Galois group by its sign patterns, the class group by its genus characters.
+/-- *The genus-field isomorphism
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`.*
+For a squarefree integer {lean}`d` that is not a rational square, the Galois group of the candidate
+genus field over its embedded quadratic base $`K = \mathbb{Q}(\sqrt{d})` is isomorphic to the
+maximal elementary-$`2` quotient of the narrow class group of $`K`. Both are the space of
+even-parity sign patterns on the prime discriminants dividing $`\operatorname{disc}(K)`: the Galois
+group by its sign patterns, the class group by its genus characters.
 
 The map is pinned down coordinate for coordinate on those prime discriminants: it sends an
-automorphism `σ` to the unique narrow class modulo squares whose genus characters are the signs
-that `σ` puts on the chosen square roots
-(`autCandidateGenusFieldEquivNarrowElementaryTwoQuotient_apply` together with
-`narrowElementaryTwoQuotientEquivRelativeSign_apply_coe`). Its identification with the inverse
-Artin map of `K_gen / K` is not proved here; see the module docstring. -/
+automorphism $`\sigma` to the unique narrow class modulo squares whose genus characters are the
+signs that $`\sigma` puts on the chosen square roots
+({forward}`autCandidateGenusFieldEquivNarrowElementaryTwoQuotient_apply` together with
+{name}`narrowElementaryTwoQuotientEquivRelativeSign_apply_coe`). Its identification with the inverse
+Artin map of $`K_{\mathrm{gen}} / K` is not proved here; see the module docstring. -/
 noncomputable def autCandidateGenusFieldEquivNarrowElementaryTwoQuotient (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     (candidateGenusField hd ≃ₐ[candidateGenusFieldBase hd] candidateGenusField hd) ≃*
@@ -185,12 +202,13 @@ theorem autCandidateGenusFieldEquivNarrowElementaryTwoQuotient_apply (hd : Squar
     galoisGroupEquivCandidateGenusFieldRelative_apply]
   rfl
 
-/-- **The genus-field isomorphism for an imaginary quadratic field,
-`Gal(K_gen/K) ≅ Cl(K)/Cl(K)²`.** For `d < 0` squarefree, the narrow and ordinary class groups of
-`K = ℚ(√d)` agree, so the genus-field isomorphism takes its classical ordinary form. Here
-`K_gen` is the genus field of `K` in the full sense
-(`isGenusField_candidateGenusField`): unramified over `K` at every place, including the infinite
-ones, and abelian over `ℚ`. -/
+/-- *The genus-field isomorphism for an imaginary quadratic field,
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}(K)/\operatorname{Cl}(K)^2`.* For
+$`d < 0` squarefree, the narrow and ordinary class groups of $`K = \mathbb{Q}(\sqrt{d})` agree, so
+the genus-field isomorphism takes its classical ordinary form. Here $`K_{\mathrm{gen}}` is the genus
+field of $`K` in the full sense
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`):
+unramified over $`K` at every place, including the infinite ones, and abelian over $`\mathbb{Q}`. -/
 noncomputable def autCandidateGenusFieldEquivElementaryTwoQuotient (hd : Squarefree d)
     (hneg : d < 0) :
     (candidateGenusField hd ≃ₐ[candidateGenusFieldBase hd] candidateGenusField hd) ≃*

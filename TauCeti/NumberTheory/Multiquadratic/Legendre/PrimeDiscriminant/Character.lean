@@ -14,58 +14,70 @@ import TauCeti.Data.Int.DivMod
 import TauCeti.NumberTheory.LegendreSymbol.NormForm
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.LegendreSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character attached to a prime discriminant
 
-Genus theory attaches to a prime discriminant `P` the primitive real character modulo `|P|`
-cutting out the quadratic field `ℚ(√P)`. This file writes that character out case by case: it is
-`ZMod.χ₄`, `ZMod.χ₈` and `ZMod.χ₈'` at the three even prime discriminants `-4`, `8` and `-8`, and
-the Legendre symbol `(· / p)`, written as a Jacobi symbol, at an odd prime discriminant `p* = ±p`.
-At a prime discriminant it is the Kronecker symbol `TauCeti.kroneckerSym P`
-(`primeDiscriminantCharFun_eq_kroneckerSym`), and the bundled Dirichlet character is the Kronecker
-character `TauCeti.kroneckerChar`; the function here is total, and differs from the Kronecker
-symbol away from the prime discriminants.
+Genus theory attaches to a prime discriminant $`P` the primitive real character modulo $`|P|`
+cutting out the quadratic field $`\mathbb{Q}(\sqrt{P})`. This file writes that character out case by
+case: it is {name}`ZMod.χ₄`, {name}`ZMod.χ₈` and {name}`ZMod.χ₈'` at the three even prime
+discriminants $`-4`, $`8` and $`-8`, and the Legendre symbol $`(\cdot / p)`, written as a Jacobi
+symbol, at an odd prime discriminant $`p^* = \pm p`. At a prime discriminant it is the Kronecker
+symbol {forward_lean}`TauCeti.kroneckerSym P`
+({forward (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_kroneckerSym)}`primeDiscriminantCharFun_eq_kroneckerSym`),
+and the bundled Dirichlet character is the Kronecker character {name}`TauCeti.kroneckerChar`; the
+function here is total, and differs from the Kronecker symbol away from the prime discriminants.
 
-`primeDiscriminantCharFun_mul_right` and `primeDiscriminantCharFun_eq_one_or_eq_neg_one` record
-that it is a `±1`-valued completely multiplicative function on the integers coprime to `P`, and
-`primeDiscriminantCharFun_mod_right'` that its value depends only on the residue class modulo
-`|P|`. The rest of this directory studies the Legendre symbols `legendreSym q P` of prime
-discriminants at an odd prime `q`; `primeDiscriminantCharFun_eq_legendreSym` identifies the
-character with them, so the splitting laws proved there are statements about the character.
+{forward (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_mul_right)}`primeDiscriminantCharFun_mul_right`
+and
+{forward (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_or_eq_neg_one)}`primeDiscriminantCharFun_eq_one_or_eq_neg_one`
+record that it is a $`\pm1`-valued completely multiplicative function on the integers coprime to
+$`P`, and
+{forward (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_mod_right')}`primeDiscriminantCharFun_mod_right'`
+that its value depends only on the residue class modulo $`|P|`. The rest of this directory studies
+the Legendre symbols $`\operatorname{legendreSym}(q, P)` of prime discriminants at an odd prime
+$`q`;
+{forward (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_legendreSym)}`primeDiscriminantCharFun_eq_legendreSym`
+identifies the character with them, so the splitting laws proved there are statements about the
+character.
 
-The genus characters of a fundamental discriminant — the products of these characters over the
-prime discriminants of a factorization `D = P₁ ⋯ P_t` — are built on this in
-`TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic`. The material is classical;
-see
-D. A. Cox, *Primes of the Form x² + ny²*, §3.B, and F. Lemmermeyer, *Reciprocity Laws: From Euler
-to Eisenstein*, §2.2.
+The genus characters of a fundamental discriminant — the products of these characters over the prime
+discriminants of a factorization $`D = P_1 \cdots P_t` — are built on this in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic`. The material
+is classical; see D. A. Cox, _Primes of the Form x² + ny²_, §3.B, and F. Lemmermeyer, *Reciprocity
+Laws: From Euler to Eisenstein*, §2.2.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun`: the real quadratic character modulo `|P|`
-  attached to a prime discriminant `P`, as an unbundled function `ℤ → ℤ`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun`: the real quadratic character modulo
+  $`|P|` attached to a prime discriminant $`P`, as an unbundled function
+  $`\mathbb{Z} \to \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_mul_right` and
-  `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_or_eq_neg_one`: the character is
-  completely multiplicative, and takes the values `±1` on the integers coprime to `P`.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_zero_iff`: it vanishes exactly off those
-  integers.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_mod_right'`: it is a character modulo `|P|`.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_legendreSym`: at an odd prime `q` its value
-  is the Legendre symbol `legendreSym q P`.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_two`: its value at `2` is `χ₈ P`.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq`:
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_mul_right` and
+  {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_or_eq_neg_one`: the character is
+  completely multiplicative, and takes the values $`\pm1` on the integers coprime to $`P`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_zero_iff`: it vanishes exactly off
+  those integers.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_mod_right'`: it is a character modulo
+  $`|P|`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_legendreSym`: at an odd prime $`q`
+  its value is the Legendre symbol $`\operatorname{legendreSym}(q, P)`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_two`: its value at $`2` is $`\chi_8 P`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq`:
   the character is trivial on coprime integers satisfying the principal-form norm equation, with
   a separate specialization for even prime discriminants.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_neg_one`: its value at `-1` is the sign of `P`.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_kroneckerSym`: at a prime discriminant it is
-  the Kronecker symbol `(P / ·)`.
-* `TauCeti.Multiquadratic.exists_primeDiscriminantCharFun_eq_neg_one` and
-  `TauCeti.Multiquadratic.exists_primeDiscriminantCharFun_eq`: the character is nontrivial, so it
-  takes each of the values `±1` at some natural number.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_neg_one`: its value at $`-1` is the sign
+  of $`P`.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_kroneckerSym`: at a prime
+  discriminant it is the Kronecker symbol $`(P / \cdot)`.
+* {forward}`TauCeti.Multiquadratic.exists_primeDiscriminantCharFun_eq_neg_one` and
+  {forward}`TauCeti.Multiquadratic.exists_primeDiscriminantCharFun_eq`: the character is nontrivial,
+  so it takes each of the values $`\pm1` at some natural number.
 -/
 
 public section
@@ -74,11 +86,11 @@ namespace TauCeti.Multiquadratic
 
 /-! ### The character attached to a prime discriminant -/
 
-/-- The real quadratic character attached to a prime discriminant `P`: the primitive character
-modulo `|P|` cutting out the quadratic field `ℚ(√P)`. At the even prime discriminants `-4`, `8`
-and `-8` it is `ZMod.χ₄`, `ZMod.χ₈` and `ZMod.χ₈'`; at an odd prime discriminant `p*` it is the
-Legendre symbol `(· / p)`, written as a Jacobi symbol. The value at an integer sharing a factor
-with `P` is `0`.
+/-- The real quadratic character attached to a prime discriminant {lean}`P`: the primitive character
+modulo $`|P|` cutting out the quadratic field $`\mathbb{Q}(\sqrt{P})`. At the even prime
+discriminants $`-4`, $`8` and $`-8` it is {name}`ZMod.χ₄`, {name}`ZMod.χ₈` and {name}`ZMod.χ₈'`; at
+an odd prime discriminant $`p^*` it is the Legendre symbol $`(\cdot / p)`, written as a Jacobi
+symbol. The value at an integer sharing a factor with {lean}`P` is $`0`.
 
 The function is total: the prime-discriminant hypothesis is not bundled into it, but is carried by
 the API below, which supplies the facts specific to prime discriminants. -/
@@ -97,17 +109,17 @@ theorem primeDiscriminantCharFun_def (P n : ℤ) :
       else jacobiSym n P.natAbs := by
   rw [primeDiscriminantCharFun]
 
-/-- The character of the prime discriminant `-4` is `ZMod.χ₄`. -/
+/-- The character of the prime discriminant $`-4` is {name}`ZMod.χ₄`. -/
 @[simp] theorem primeDiscriminantCharFun_neg_four (n : ℤ) :
     primeDiscriminantCharFun (-4) n = ZMod.χ₄ (n : ZMod 4) := by
   simp [primeDiscriminantCharFun_def]
 
-/-- The character of the prime discriminant `8` is `ZMod.χ₈`. -/
+/-- The character of the prime discriminant $`8` is {name}`ZMod.χ₈`. -/
 @[simp] theorem primeDiscriminantCharFun_eight (n : ℤ) :
     primeDiscriminantCharFun 8 n = ZMod.χ₈ (n : ZMod 8) := by
   norm_num [primeDiscriminantCharFun_def]
 
-/-- The character of the prime discriminant `-8` is `ZMod.χ₈'`. -/
+/-- The character of the prime discriminant $`-8` is {name}`ZMod.χ₈'`. -/
 @[simp] theorem primeDiscriminantCharFun_neg_eight (n : ℤ) :
     primeDiscriminantCharFun (-8) n = ZMod.χ₈' (n : ZMod 8) := by
   norm_num [primeDiscriminantCharFun_def]
@@ -119,8 +131,9 @@ theorem primeDiscriminantCharFun_eq_jacobiSym_of_not_isEvenPrimeDiscriminant {P 
   simp only [IsEvenPrimeDiscriminant, not_or] at hP
   simp [primeDiscriminantCharFun_def, hP.1, hP.2.1, hP.2.2]
 
-/-- The character of the odd prime discriminant `p*` is the Legendre symbol `(· / p)`. In
-particular it depends only on `p`, not on the sign normalization `p* = (-1) ^ ((p - 1) / 2) * p`. -/
+/-- The character of the odd prime discriminant $`p^*` is the Legendre symbol $`(\cdot / p)`. In
+particular it depends only on {lean}`p`, not on the sign normalization
+$`p^* = (-1)^{(p - 1) / 2} \cdot p`. -/
 @[simp] theorem primeDiscriminantCharFun_oddPrimeDiscriminant {p : ℕ} (hodd : Odd p) (n : ℤ) :
     primeDiscriminantCharFun (oddPrimeDiscriminant p) n = jacobiSym n p := by
   rw [primeDiscriminantCharFun_eq_jacobiSym_of_not_isEvenPrimeDiscriminant
@@ -133,12 +146,12 @@ particular it depends only on `p`, not on the sign normalization `p* = (-1) ^ ((
   unfold primeDiscriminantCharFun
   split_ifs <;> push_cast <;> simp [map_mul, jacobiSym.mul_left]
 
-/-- The character attached to a prime discriminant takes the value `1` at `1`. -/
+/-- The character attached to a prime discriminant takes the value $`1` at $`1`. -/
 @[simp] theorem primeDiscriminantCharFun_one (P : ℤ) : primeDiscriminantCharFun P 1 = 1 := by
   unfold primeDiscriminantCharFun
   split_ifs <;> simp
 
-/-- The character attached to `P` depends only on the residue class modulo `|P|`. -/
+/-- The character attached to {lean}`P` depends only on the residue class modulo $`|P|`. -/
 theorem primeDiscriminantCharFun_mod_right' {P m n : ℤ}
     (h : m % P.natAbs = n % P.natAbs) :
     primeDiscriminantCharFun P m = primeDiscriminantCharFun P n := by
@@ -158,7 +171,7 @@ theorem primeDiscriminantCharFun_mod_right' {P m n : ℤ}
   · exact jacobiSym.mod_left' h
 
 /-- An integer is coprime to an even prime discriminant exactly when it is odd: the only prime
-dividing `-4`, `8` or `-8` is `2`. -/
+dividing $`-4`, $`8` or $`-8` is $`2`. -/
 theorem isCoprime_evenPrimeDiscriminant_iff_not_two_dvd {P n : ℤ}
     (hP : IsEvenPrimeDiscriminant P) : IsCoprime n P ↔ ¬ (2 ∣ n) := by
   constructor
@@ -174,7 +187,7 @@ theorem isCoprime_evenPrimeDiscriminant_iff_not_two_dvd {P n : ℤ}
     · simpa using hcop.pow_right (n := 3)
     · simpa using (hcop.pow_right (n := 3)).neg_right
 
-/-- The character attached to a prime discriminant takes the values `±1` on the integers
+/-- The character attached to a prime discriminant takes the values $`\pm1` on the integers
 coprime to it. -/
 theorem primeDiscriminantCharFun_eq_one_or_eq_neg_one {P n : ℤ} (hP : IsPrimeDiscriminant P)
     (hcop : IsCoprime n P) :
@@ -227,10 +240,10 @@ coprime to it. -/
         jacobiSym.eq_zero_iff_not_coprime]
       simpa [Int.gcd_eq_natAbs, Nat.coprime_iff_gcd_eq_one] using hcop
 
-/-- The character attached to a prime discriminant `P` agrees at an odd prime `q` with the
-Legendre symbol `legendreSym q P`, the splitting symbol of `P` at `q` studied in
-`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic` and
-`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Even`. -/
+/-- The character attached to a prime discriminant {lean}`P` agrees at an odd prime {lean}`q` with
+the Legendre symbol {lean}`legendreSym q P`, the splitting symbol of {lean}`P` at {lean}`q` studied
+in {module}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Basic` and
+{module}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Even`. -/
 theorem primeDiscriminantCharFun_eq_legendreSym {P : ℤ} (hP : IsPrimeDiscriminant P) {q : ℕ}
     [Fact q.Prime] (hq : q ≠ 2) : primeDiscriminantCharFun P q = legendreSym q P := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨p, hp, hodd, rfl⟩
@@ -243,10 +256,11 @@ theorem primeDiscriminantCharFun_eq_legendreSym {P : ℤ} (hP : IsPrimeDiscrimin
       legendreSym_oddPrimeDiscriminant_eq_legendreSym hp2 hq,
       jacobiSym.legendreSym.to_jacobiSym]
 
-/-- **The character of a prime discriminant at `2` is `χ₈` of the discriminant.** This is the
-supplementary law `(2 / p) = χ₈ p` rewritten in terms of `p* = ±p`, using that `χ₈` is even; at
-the even prime discriminants both sides vanish. For odd `P`, whose residue modulo `4` is `1`, it
-says that the character is `1` at `2` exactly when `P ≡ 1 (mod 8)`. -/
+/-- *The character of a prime discriminant at $`2` is $`\chi_8` of the discriminant.* This is the
+supplementary law $`(2 / p) = \chi_8 p` rewritten in terms of $`p^* = \pm p`, using that $`\chi_8`
+is even; at the even prime discriminants both sides vanish. For odd {lean}`P`, whose residue modulo
+$`4` is $`1`, it says that the character is $`1` at $`2` exactly when
+$`P \equiv 1 (\operatorname{mod}(8))`. -/
 theorem primeDiscriminantCharFun_two {P : ℤ} (hP : IsPrimeDiscriminant P) :
     primeDiscriminantCharFun P 2 = ZMod.χ₈ (P : ZMod 8) := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨p, _, hodd, rfl⟩
@@ -255,8 +269,8 @@ theorem primeDiscriminantCharFun_two {P : ℤ} (hP : IsPrimeDiscriminant P) :
       ZMod.χ₈_nat_eq_if_mod_eight, ZMod.χ₈_int_eq_if_mod_eight, oddPrimeDiscriminant_def]
     split_ifs <;> omega
 
-/-- **The character of a prime discriminant at `-1` is the sign of the discriminant.** In
-particular, the character attached to `P` is odd exactly when `P` is negative. -/
+/-- *The character of a prime discriminant at $`-1` is the sign of the discriminant.* In
+particular, the character attached to {lean}`P` is odd exactly when {lean}`P` is negative. -/
 theorem primeDiscriminantCharFun_neg_one {P : ℤ} (hP : IsPrimeDiscriminant P) :
     primeDiscriminantCharFun P (-1) = P.sign := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨p, hp, hodd, rfl⟩
@@ -278,11 +292,12 @@ theorem primeDiscriminantCharFun_neg_one {P : ℤ} (hP : IsPrimeDiscriminant P) 
 
 /-! ### The Kronecker symbol -/
 
-/-- **At a prime discriminant `P`, the character is the Kronecker symbol `(P / ·)`.** For an odd
-prime discriminant this is `(p* / n) = J(n | p)`, the reciprocity form of the Kronecker symbol of a
-discriminant `≡ 1 (mod 4)`; at `-4`, `8` and `-8` both sides are periodic modulo `4` or `8` and
-agree on the residues. The hypothesis is needed: `primeDiscriminantCharFun 3 (-1) = J(-1 | 3) = -1`,
-but `kroneckerSym 3 (-1) = 1`. -/
+/-- *At a prime discriminant {lean}`P`, the character is the Kronecker symbol $`(P / \cdot)`.* For
+an odd prime discriminant this is $`(p^* / n) = J(n \mid p)`, the reciprocity form of the Kronecker
+symbol of a discriminant $`\equiv 1 (\operatorname{mod}(4))`; at $`-4`, $`8` and $`-8` both sides
+are periodic modulo $`4` or $`8` and agree on the residues. The hypothesis is needed:
+{lean}`primeDiscriminantCharFun 3 (-1) = -1` (that is, $`J(-1 \mid 3) = -1`), but
+{lean}`kroneckerSym 3 (-1) = 1`. -/
 theorem primeDiscriminantCharFun_eq_kroneckerSym {P : ℤ} (hP : IsPrimeDiscriminant P) (n : ℤ) :
     primeDiscriminantCharFun P n = kroneckerSym P n := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨p, -, hodd, rfl⟩
@@ -303,8 +318,8 @@ theorem primeDiscriminantCharFun_eq_kroneckerSym {P : ℤ} (hP : IsPrimeDiscrimi
 
 /-! ### Nontriviality -/
 
-/-- **The character of a prime discriminant is nontrivial.** For every prime discriminant `P`,
-some natural number has character `-1` at `P`. -/
+/-- *The character of a prime discriminant is nontrivial.* For every prime discriminant {lean}`P`,
+some natural number has character $`-1` at {lean}`P`. -/
 theorem exists_primeDiscriminantCharFun_eq_neg_one {P : ℤ} (hP : IsPrimeDiscriminant P) :
     ∃ a : ℕ, primeDiscriminantCharFun P a = -1 := by
   rcases isPrimeDiscriminant_iff.mp hP with hev | ⟨p, hp, hodd, rfl⟩
@@ -322,7 +337,7 @@ theorem exists_primeDiscriminantCharFun_eq_neg_one {P : ℤ} (hP : IsPrimeDiscri
       legendreSym, Int.cast_natCast, ZMod.natCast_zmod_val]
     exact hx
 
-/-- The character attached to a prime discriminant takes each of the values `±1` at some natural
+/-- The character attached to a prime discriminant takes each of the values $`\pm1` at some natural
 number. -/
 theorem exists_primeDiscriminantCharFun_eq {P : ℤ} (hP : IsPrimeDiscriminant P) (ε : ℤˣ) :
     ∃ a : ℕ, primeDiscriminantCharFun P a = ε := by
@@ -332,13 +347,13 @@ theorem exists_primeDiscriminantCharFun_eq {P : ℤ} (hP : IsPrimeDiscriminant P
 
 /-! ### Values of the character on the principal form -/
 
-/-- **The even half of the genus-character relation.** Let `P` be an even prime discriminant and
-`Q ≡ 1 (mod 4)`. If an odd integer `n` satisfies `4n = x² - P * Q * y²`, then the character of `P`
-is trivial at `n`.
+/-- *The even half of the genus-character relation.* Let {lean}`P` be an even prime discriminant and
+$`Q \equiv 1 (\operatorname{mod}(4))`. If an odd integer {lean}`n` satisfies
+$`4n = x^2 - P \cdot Q \cdot y^2`, then the character of {lean}`P` is trivial at {lean}`n`.
 
-Halving `x` — which is even, because `4 ∣ P` — rewrites the hypothesis as
-`n = u² - (P / 4) * Q * y²`, and the value of `n` modulo `8` is then forced into the kernel of the
-corresponding character. -/
+Halving {lean}`x` — which is even, because $`4 \mid P` — rewrites the hypothesis as
+$`n = u^2 - (P / 4) \cdot Q \cdot y^2`, and the value of {lean}`n` modulo $`8` is then forced into
+the kernel of the corresponding character. -/
 theorem primeDiscriminantCharFun_eq_one_of_isEvenPrimeDiscriminant_of_four_mul_eq_sq_sub_mul_sq
     {P Q n x y : ℤ} (hP : IsEvenPrimeDiscriminant P) (hQ : Q % 4 = 1) (hn : ¬ (2 ∣ n))
     (h : 4 * n = x ^ 2 - P * Q * y ^ 2) : primeDiscriminantCharFun P n = 1 := by
@@ -377,11 +392,11 @@ theorem primeDiscriminantCharFun_eq_one_of_isEvenPrimeDiscriminant_of_four_mul_e
         rcases hQ8 with hq | hq <;> rw [hu, hy, hq] at key <;> omega
     rw [ite_eq_right (by omega), ite_eq_left hn8]
 
-/-- **The genus-character relation for a single prime discriminant.** Let `P` be a prime
-discriminant and `Q` an integer, congruent to `1` modulo `4` when `P` is even. An integer `n`
-coprime to `P` and satisfying `4n = x² - P * Q * y²` has trivial character at `P`. When `P * Q`
-is supplied as an actual discriminant factorization, this equation says that `n` is represented by
-the principal form of discriminant `P * Q`. -/
+/-- *The genus-character relation for a single prime discriminant.* Let {lean}`P` be a prime
+discriminant and {lean}`Q` an integer, congruent to $`1` modulo $`4` when {lean}`P` is even. An
+integer {lean}`n` coprime to {lean}`P` and satisfying $`4n = x^2 - P \cdot Q \cdot y^2` has trivial
+character at {lean}`P`. When $`P \cdot Q` is supplied as an actual discriminant factorization, this
+equation says that {lean}`n` is represented by the principal form of discriminant $`P \cdot Q`. -/
 theorem primeDiscriminantCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq {P Q n x y : ℤ}
     (hP : IsPrimeDiscriminant P) (hQ : IsEvenPrimeDiscriminant P → Q % 4 = 1)
     (hcop : IsCoprime n P) (h : 4 * n = x ^ 2 - P * Q * y ^ 2) :

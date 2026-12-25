@@ -9,68 +9,75 @@ public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Irreducible
 public import TauCeti.NumberTheory.NewtonPolygon.GaussNorm
 public import TauCeti.NumberTheory.NewtonPolygon.Irreducible
 public import TauCeti.NumberTheory.NewtonPolygon.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons of irreducible and minimal polynomials over a complete field
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm, and let `v` be a real
-additive valuation with `‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `b > 1`. Then every irreducible
-polynomial `f` over `K` is *pure*: its Newton polygon is a single segment, from `(0, v a₀)` to
-`(d, v a_d)`, so that every finite slope equals `(v a_d - v a₀) / d`. When `a₀ = 0` the
-polynomial is a scalar multiple of `X`, which has no finite slopes.
+Let $`K` be a complete nontrivially normed field with an ultrametric norm, and let $`v` be a real
+additive valuation with $`\|x\| = b^{-v x}` for $`x \ne 0`, where $`b > 1`. Then every irreducible
+polynomial $`f` over $`K` is _pure_: its Newton polygon is a single segment, from $`(0, v a_0)` to
+$`(d, v a_d)`, so that every finite slope equals $`(v a_d - v a_0) / d`. When $`a_0 = 0` the
+polynomial is a scalar multiple of $`X`, which has no finite slopes.
 
 The input is the computation of the spectral value of a monic irreducible polynomial,
-`Polynomial.spectralValue_eq_norm_coeff_zero_rpow_of_irreducible`: after dividing by the leading
-coefficient, every coefficient satisfies `‖aᵢ‖ ≤ ‖a₀‖ ^ ((d - i) / d)`, which is the Gauss form
-`Polynomial.forall_mem_newtonSlopes_eq_iff_norm_coeff_mul_rpow_pow_le` of purity. Completeness is
-essential: over `ℚ` with the `p`-adic norm, `(X - 1) (X - p) + p ^ 3` has negative discriminant
-`(p - 1) ^ 2 - 4 p ^ 3`, so it is irreducible, but its Newton polygon has the slopes `-1` and `0`.
+{name}`Polynomial.spectralValue_eq_norm_coeff_zero_rpow_of_irreducible`: after dividing by the
+leading coefficient, every coefficient satisfies $`\|a_i\| \le \|a_0\|^{(d - i) / d}`, which is the
+Gauss form {name}`Polynomial.forall_mem_newtonSlopes_eq_iff_norm_coeff_mul_rpow_pow_le` of purity.
+Completeness is essential: over $`\mathbb{Q}` with the $`p`-adic norm, $`(X - 1) (X - p) + p^3` has
+negative discriminant $`(p - 1)^2 - 4 p^3`, so it is irreducible, but its Newton polygon has the
+slopes $`-1` and $`0`.
 
-For the minimal polynomial of a nonzero element `α` integral over `K`, the slope is determined by
-`α` itself. Its Newton polygon is pure of slope `-w α` for every real additive valuation `w` on
-the field of `α` extending `v`, which is the root-valuation description of the slopes without
-assuming that the minimal polynomial splits. In particular all such `w` agree at `α`. Without
-any choice of a valuation on the extension, the slope is the base-`b` logarithm of the spectral
-norm of `α`, the canonical extension of the norm of `K`.
+For the minimal polynomial of a nonzero element $`\alpha` integral over $`K`, the slope is
+determined by $`\alpha` itself. Its Newton polygon is pure of slope $`-w \alpha` for every real
+additive valuation $`w` on the field of $`\alpha` extending $`v`, which is the root-valuation
+description of the slopes without assuming that the minimal polynomial splits. In particular all
+such $`w` agree at $`\alpha`. Without any choice of a valuation on the extension, the slope is the
+base-$`b` logarithm of the spectral norm of $`\alpha`, the canonical extension of the norm of $`K`.
 
-Purity does not imply irreducibility; see `Polynomial.irreducible_of_forall_mem_newtonSlopes_eq`
-for the criterion in the converse direction over a discretely valued field.
+Purity does not imply irreducibility; see
+{name}`Polynomial.irreducible_of_forall_mem_newtonSlopes_eq` for the criterion in the converse
+direction over a discretely valued field.
 
-Since every irreducible factor of a polynomial `f` is pure, and the finite slopes of a product are
-those of its factors together, the irreducible factors of `f` are sorted by slope: the
-multiplicity of a slope `m` of `f` is the sum of the degrees of the irreducible factors of slope
-`m`, so each slope of `f` is the slope of at least one irreducible factor. When the valuation takes
-integer values on nonzero elements, an irreducible factor of rational slope `q` has degree a
-positive multiple of the denominator `e` of `q`. Hence if `q` has multiplicity `d` there are at
-most `d / e` irreducible factors of slope `q`, counted with multiplicity, and exactly one when
-`d = e`. Otherwise the polygon alone need not decide the number of factors: over `ℚ_[p]`, the
-polynomial `X ^ 4 - p ^ 2 = (X ^ 2 - p) (X ^ 2 + p)` has the single slope `-1 / 2`, with
-multiplicity four, and two irreducible factors, while the minimal polynomial of an element of
-valuation `1 / 2` generating an extension of degree four has the same polygon and is irreducible.
+Since every irreducible factor of a polynomial $`f` is pure, and the finite slopes of a product are
+those of its factors together, the irreducible factors of $`f` are sorted by slope: the multiplicity
+of a slope $`m` of $`f` is the sum of the degrees of the irreducible factors of slope $`m`, so each
+slope of $`f` is the slope of at least one irreducible factor. When the valuation takes integer
+values on nonzero elements, an irreducible factor of rational slope $`q` has degree a positive
+multiple of the denominator $`e` of $`q`. Hence if $`q` has multiplicity $`d` there are at most
+$`d / e` irreducible factors of slope $`q`, counted with multiplicity, and exactly one when
+$`d = e`. Otherwise the polygon alone need not decide the number of factors: over $`\mathbb{Q}_p`,
+the polynomial $`X^4 - p^2 = (X^2 - p) (X^2 + p)` has the single slope $`-1 / 2`, with multiplicity
+four, and two irreducible factors, while the minimal polynomial of an element of valuation $`1 / 2`
+generating an extension of degree four has the same polygon and is irreducible.
 
 ## Main results
 
-* `Polynomial.forall_mem_newtonSlopes_eq_of_irreducible`: an irreducible polynomial over a
+* {forward}`Polynomial.forall_mem_newtonSlopes_eq_of_irreducible`: an irreducible polynomial over a
   complete field is pure.
-* `minpoly.newtonSlopes_eq_replicate`: the minimal polynomial of `α ≠ 0` of degree `d` has the
-  slope `-w α` with multiplicity `d`, for every valuation `w` extending `v`.
-* `minpoly.newtonSlopes_eq_replicate_logb_spectralNorm`: the same slope is
-  `Real.logb b (spectralNorm K L α)`.
-* `Polynomial.count_newtonSlopes_eq_sum_natDegree_filter_normalizedFactors`: the multiplicity of a
-  slope is the total degree of the irreducible factors of that slope.
-* `Polynomial.exists_mem_normalizedFactors_of_mem_newtonSlopes` and
-  `Polynomial.card_toFinset_newtonSlopes_le_card_normalizedFactors`: every slope is the slope of an
-  irreducible factor, so there are at least as many irreducible factors as distinct slopes.
-* `Polynomial.den_dvd_natDegree_of_irreducible`: for an integer-valued valuation, the denominator
-  of the slope of an irreducible polynomial divides its degree.
-* `Polynomial.card_filter_normalizedFactors_mul_den_le_count_newtonSlopes` and
-  `Polynomial.card_filter_normalizedFactors_eq_one`: a slope of multiplicity `d` and denominator
-  `e` is carried by at most `d / e` irreducible factors, and by exactly one when `d = e`.
+* {forward}`minpoly.newtonSlopes_eq_replicate`: the minimal polynomial of $`\alpha \ne 0` of degree
+  $`d` has the slope $`-w \alpha` with multiplicity $`d`, for every valuation $`w` extending $`v`.
+* {forward}`minpoly.newtonSlopes_eq_replicate_logb_spectralNorm`: the same slope is
+  $`\log_b(\operatorname{spectralNorm}(K, L, \alpha))`.
+* {forward}`Polynomial.count_newtonSlopes_eq_sum_natDegree_filter_normalizedFactors`: the
+  multiplicity of a slope is the total degree of the irreducible factors of that slope.
+* {forward}`Polynomial.exists_mem_normalizedFactors_of_mem_newtonSlopes` and
+  {forward}`Polynomial.card_toFinset_newtonSlopes_le_card_normalizedFactors`: every slope is the
+  slope of an irreducible factor, so there are at least as many irreducible factors as distinct
+  slopes.
+* {forward}`Polynomial.den_dvd_natDegree_of_irreducible`: for an integer-valued valuation, the
+  denominator of the slope of an irreducible polynomial divides its degree.
+* {forward}`Polynomial.card_filter_normalizedFactors_mul_den_le_count_newtonSlopes` and
+  {forward}`Polynomial.card_filter_normalizedFactors_eq_one`: a slope of multiplicity $`d` and
+  denominator $`e` is carried by at most $`d / e` irreducible factors, and by exactly one when
+  $`d = e`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II, §6.
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II, §6.
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_],
   §3.2.1.
 -/
 
@@ -81,10 +88,10 @@ namespace Polynomial
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
   {v : AddValuation K (WithTop ℝ)} {b : ℝ}
 
-/-- **Irreducible polynomials over a complete field are pure.** Let `K` be complete with an
-ultrametric norm `‖x‖ = b ^ (-v x)` for `x ≠ 0`, where `1 < b`. Every finite slope of an
-irreducible polynomial `f` of degree `d` equals `(v a_d - v a₀) / d`, where `a_d` is its leading
-and `a₀` its constant coefficient. -/
+/-- *Irreducible polynomials over a complete field are pure.* Let {lean}`K` be complete with an
+ultrametric norm $`\|x\| = b^{-v x}` for $`x \ne 0`, where $`1 < b`. Every finite slope of an
+irreducible polynomial {lean}`f` of degree $`d` equals $`(v a_d - v a_0) / d`, where $`a_d` is its
+leading and $`a_0` its constant coefficient. -/
 theorem forall_mem_newtonSlopes_eq_of_irreducible (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {f : K[X]} (hf : Irreducible f) :
     ∀ s ∈ f.newtonSlopes v,
@@ -115,8 +122,8 @@ theorem forall_mem_newtonSlopes_eq_of_irreducible_of_mem (hb : 1 < b)
   (forall_mem_newtonSlopes_eq_of_irreducible hb hv hf s hs).trans
     (forall_mem_newtonSlopes_eq_of_irreducible hb hv hf m hm).symm
 
-/-- Over a complete field, an irreducible polynomial of degree `d` with a finite slope `m` has
-the slope `m` with multiplicity `d`. -/
+/-- Over a complete field, an irreducible polynomial of degree $`d` with a finite slope {lean}`m`
+has the slope {lean}`m` with multiplicity $`d`. -/
 theorem newtonSlopes_eq_replicate_of_irreducible (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {f : K[X]} (hf : Irreducible f) {m : ℝ}
     (hm : m ∈ f.newtonSlopes v) : f.newtonSlopes v = Multiset.replicate f.natDegree m := by
@@ -125,8 +132,9 @@ theorem newtonSlopes_eq_replicate_of_irreducible (hb : 1 < b)
   exact newtonSlopes_eq_replicate_of_forall_eq (fun _ => v.top_iff.mp) hc
     (forall_mem_newtonSlopes_eq_of_irreducible_of_mem hb hv hf hm)
 
-/-- Over a complete field whose valuation takes integer values on nonzero elements, the degree of
-an irreducible polynomial with rational slope `q` is a multiple of the denominator of `q`. -/
+/-- Over a complete field whose valuation takes integer values on nonzero elements, the degree of an
+irreducible polynomial with rational slope {lean}`q` is a multiple of the denominator of {lean}`q`.
+-/
 theorem den_dvd_natDegree_of_irreducible
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {f : K[X]} (hf : Irreducible f) {q : ℚ}
@@ -141,9 +149,9 @@ open UniqueFactorizationMonoid
 
 variable [DecidableEq K]
 
-/-- **Slope multiplicities and irreducible factors.** Over a complete field, the multiplicity of a
-slope `m` of a polynomial `f` is the sum of the degrees of the irreducible factors of `f` of
-slope `m`, counted with multiplicity. -/
+/-- *Slope multiplicities and irreducible factors.* Over a complete field, the multiplicity of a
+slope {lean}`m` of a polynomial {lean}`f` is the sum of the degrees of the irreducible factors of
+{lean}`f` of slope {lean}`m`, counted with multiplicity. -/
 theorem count_newtonSlopes_eq_sum_natDegree_filter_normalizedFactors (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (f : K[X]) (m : ℝ) :
     (f.newtonSlopes v).count m =
@@ -171,8 +179,8 @@ theorem count_newtonSlopes_eq_sum_natDegree_filter_normalizedFactors (hb : 1 < b
     by_cases hm : m ∈ p.newtonSlopes v <;>
       simp [Multiset.filter_cons_of_pos, Multiset.filter_cons_of_neg, hm, ih]
 
-/-- **At least one irreducible factor of each slope.** Over a complete field, every finite slope
-`m` of a polynomial `f` is the slope of some irreducible factor of `f`. -/
+/-- *At least one irreducible factor of each slope.* Over a complete field, every finite slope
+{lean}`m` of a polynomial {lean}`f` is the slope of some irreducible factor of {lean}`f`. -/
 theorem exists_mem_normalizedFactors_of_mem_newtonSlopes (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {f : K[X]} {m : ℝ}
     (hm : m ∈ f.newtonSlopes v) : ∃ p ∈ normalizedFactors f, m ∈ p.newtonSlopes v := by
@@ -198,10 +206,10 @@ theorem card_toFinset_newtonSlopes_le_card_normalizedFactors (hb : 1 < b)
     (forall_mem_newtonSlopes_eq_of_irreducible hb hv (irreducible_of_normalized_factor p hp) m
       hmp).symm⟩
 
-/-- **At most `d / e` irreducible factors of each slope.** Over a complete field whose valuation
-takes integer values on nonzero elements, if the rational slope `q` of `f` has multiplicity `d`
-and denominator `e`, then `f` has at most `d / e` irreducible factors of slope `q`, counted with
-multiplicity: each has degree a positive multiple of `e`. -/
+/-- *At most $`d / e` irreducible factors of each slope.* Over a complete field whose valuation
+takes integer values on nonzero elements, if the rational slope {lean}`q` of {lean}`f` has
+multiplicity $`d` and denominator $`e`, then {lean}`f` has at most $`d / e` irreducible factors of
+slope {lean}`q`, counted with multiplicity: each has degree a positive multiple of $`e`. -/
 theorem card_filter_normalizedFactors_mul_den_le_count_newtonSlopes
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (f : K[X]) (q : ℚ) :
@@ -215,9 +223,9 @@ theorem card_filter_normalizedFactors_mul_den_le_count_newtonSlopes
   have hirr := irreducible_of_normalized_factor p hpf
   exact Nat.le_of_dvd hirr.natDegree_pos (den_dvd_natDegree_of_irreducible hint hb hv hirr hqp)
 
-/-- Over a complete field whose valuation takes integer values on nonzero elements, if the
-rational slope `q` of `f` has multiplicity equal to its denominator, then `f` has exactly one
-irreducible factor of slope `q`, and it occurs with multiplicity one. -/
+/-- Over a complete field whose valuation takes integer values on nonzero elements, if the rational
+slope {lean}`q` of {lean}`f` has multiplicity equal to its denominator, then {lean}`f` has exactly
+one irreducible factor of slope {lean}`q`, and it occurs with multiplicity one. -/
 theorem card_filter_normalizedFactors_eq_one
     (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ)) (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {f : K[X]} {q : ℚ}
@@ -239,10 +247,11 @@ namespace minpoly
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
   {v : AddValuation K (WithTop ℝ)} {b : ℝ} {L : Type*} [Field L] [Algebra K L] {α : L}
 
-/-- **Slopes of a minimal polynomial and root valuations.** Over a complete field with norm
-`‖x‖ = b ^ (-v x)`, the minimal polynomial of a nonzero element `α` integral over `K`, of degree
-`d`, has the single finite slope `-w α` with multiplicity `d`, for every real additive valuation
-`w` on `L` extending `v`. The minimal polynomial need not split over `L`. -/
+/-- *Slopes of a minimal polynomial and root valuations.* Over a complete field with norm
+$`\|x\| = b^{-v x}`, the minimal polynomial of a nonzero element {lean}`α` integral over {lean}`K`,
+of degree $`d`, has the single finite slope $`-w \alpha` with multiplicity $`d`, for every real
+additive valuation {lean}`w` on {lean}`L` extending {lean}`v`. The minimal polynomial need not split
+over {lean}`L`. -/
 theorem newtonSlopes_eq_replicate (hb : 1 < b) (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀))
     {w : AddValuation L (WithTop ℝ)} (hw : ∀ x, w (algebraMap K L x) = v x)
     (hα : IsIntegral K α) (hα0 : α ≠ 0) :
@@ -256,10 +265,10 @@ theorem newtonSlopes_eq_replicate (hb : 1 < b) (hv : ∀ x ≠ 0, ‖x‖ = b ^ 
     (coeff_zero_ne_zero hα hα0) fun s hs => ?_
   rw [hpure s hs, hwα, WithTop.untop₀_coe, neg_neg]
 
-/-- **Slopes of a minimal polynomial and the spectral norm.** Over a complete field with norm
-`‖x‖ = b ^ (-v x)`, the minimal polynomial of a nonzero element `α` integral over `K`, of degree
-`d`, has the single finite slope `logb b ‖α‖` with multiplicity `d`, where `‖α‖` is the spectral
-norm of `α` over `K`. -/
+/-- *Slopes of a minimal polynomial and the spectral norm.* Over a complete field with norm
+$`\|x\| = b^{-v x}`, the minimal polynomial of a nonzero element {lean}`α` integral over {lean}`K`,
+of degree $`d`, has the single finite slope $`\log_b \|\alpha\|` with multiplicity $`d`, where
+$`\|\alpha\|` is the spectral norm of {lean}`α` over {lean}`K`. -/
 theorem newtonSlopes_eq_replicate_logb_spectralNorm (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (hα : IsIntegral K α) (hα0 : α ≠ 0) :
     (minpoly K α).newtonSlopes v =

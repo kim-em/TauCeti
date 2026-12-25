@@ -13,56 +13,67 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.ValuationSubr
 import Mathlib.RingTheory.Ideal.GoingUp
 import TauCeti.Analysis.AbsoluteValue.Frobenius
 import TauCeti.NumberTheory.NumberField.PlacesOver.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite places of `F^alg` and maximal ideals of the algebraic integers
+# Finite places of $`F^{\mathrm{alg}}` and maximal ideals of the algebraic integers
 
-Let `F` be a number field, `F^alg = AlgebraicClosure F`, `G_F = Field.absoluteGaloisGroup F` and
-`O` the integral closure of `𝓞 F` in `F^alg`. A finite place `w` of `F^alg` (an
-`AbsoluteValue.Place` with `IsNonarchimedean w.val`) cuts out the maximal ideal
-`Q_w = {x ∈ O | w x < 1}` of `O`. This file proves that `w ↦ Q_w` is a `G_F`-equivariant bijection
-from the finite places of `F^alg` onto the maximal ideals of `O`
-(`TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal`), and that the valuation subring `A_w` of `w` is
-centred at `Q_w`, so that `A_w` is the localization `O_{Q_w}`
-(`ValuationSubring.IsCenteredAt.eq_valuationSubringAtPrime`).
+Let $`F` be a number field, $`F^{\mathrm{alg}}`, the {name}`AlgebraicClosure` of $`F`, $`G_F`, the
+{name}`Field.absoluteGaloisGroup` of $`F` and $`O` the integral closure of $`\mathcal{O} F` in
+$`F^{\mathrm{alg}}`. A finite place $`w` of $`F^{\mathrm{alg}}` (an {name}`AbsoluteValue.Place` with
+nonarchimedean underlying absolute value ({name}`IsNonarchimedean`)) cuts out the maximal ideal
+$`Q_w = \{x \in O \mid w(x) < 1\}` of $`O`. This file proves that $`w \mapsto Q_w` is a
+$`G_F`-equivariant bijection from the finite places of $`F^{\mathrm{alg}}` onto the maximal ideals
+of $`O` ({forward}`TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal`), and that the valuation subring
+$`A_w` of $`w` is centred at $`Q_w`, so that $`A_w` is the localization $`O_{Q_w}`
+({name}`ValuationSubring.IsCenteredAt.eq_valuationSubringAtPrime`).
 
-The bijection is the composite of two others. Finite places of `F^alg` are the valuation subrings
-of `F^alg` other than `F^alg` (`AbsoluteValue.Place.finitePlaceEquivValuationSubring`, since
-`F^alg` is algebraic over `ℚ`), and valuation subrings of `F^alg` are primes of `O` through their
-centres (`TauCeti.GaloisRep.valuationSubringEquivPrimeSpectrum`); under the latter the proper
-valuation subrings are the nonzero primes, which are the maximal ideals of `O`.
+The bijection is the composite of two others. Finite places of $`F^{\mathrm{alg}}` are the valuation
+subrings of $`F^{\mathrm{alg}}` other than $`F^{\mathrm{alg}}`
+({name}`AbsoluteValue.Place.finitePlaceEquivValuationSubring`, since $`F^{\mathrm{alg}}` is
+algebraic over $`\mathbb{Q}`), and valuation subrings of $`F^{\mathrm{alg}}` are primes of $`O`
+through their centres ({name}`TauCeti.GaloisRep.valuationSubringEquivPrimeSpectrum`); under the
+latter the proper valuation subrings are the nonzero primes, which are the maximal ideals of $`O`.
 
-Under this bijection the vocabulary of places matches that of primes of `O`
-(`TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Decomposition.lean`): the decomposition group
-`MulAction.stabilizer G_F w` of `w` is `decompositionGroup F Q_w`, its inertia group
-`AbsoluteValue.inertia G_F w` is `inertiaGroup F Q_w`, and the `σ` acting on the residue field of
-`w` by `x ↦ x ^ q`, `q = #(𝓞 F ⧸ Q_w ∩ 𝓞 F)`, in the congruence form
-`w (σ x - x ^ q) < 1` whenever `w x ≤ 1`, are the arithmetic Frobenius elements
-`IsArithFrobAtIntegralPrime σ Q_w`. The group statements are those of
-`TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Place/Comparison.lean` for `Q = Q_w`; the
-Frobenius statements follow from `A_w` being centred at `Q_w` and the comparison for centred
-valuation subrings in `TauCeti/Analysis/AbsoluteValue/Frobenius.lean`. The groups are written as
-subgroups of `F^alg ≃ₐ[F] F^alg`, which acts on `F^alg` and on its places; `G_F` is that group by
-definition.
+Under this bijection the vocabulary of places matches that of primes of $`O`
+({module}`TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Decomposition`): the decomposition
+group $`\operatorname{stabilizer}_{G_F}(w)` of $`w` is $`\operatorname{decompositionGroup}(F, Q_w)`,
+its inertia group {name}`AbsoluteValue.inertia` of $`w` in $`G_F` is
+$`\operatorname{inertiaGroup}(F, Q_w)`, and the $`\sigma` acting on the residue field of $`w` by
+$`x \mapsto x^q`, $`q = \#(\mathcal{O} F / Q_w \cap \mathcal{O} F)`, in the congruence form
+$`w(\sigma(x) - x^q) < 1` whenever $`w x \le 1`, are the arithmetic Frobenius elements
+$`\operatorname{IsArithFrobAtIntegralPrime}(\sigma, Q_w)`. The group statements are those of
+{module}`TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Place.Comparison` for $`Q = Q_w`; the
+Frobenius statements follow from $`A_w` being centred at $`Q_w` and the comparison for centred
+valuation subrings in {module}`TauCeti.Analysis.AbsoluteValue.Frobenius`. The groups are written as
+subgroups of the group $`F^{\mathrm{alg}} \simeq_{\mathrm{a}[F]} F^{\mathrm{alg}}` of
+$`F`-algebra automorphisms, which acts on $`F^{\mathrm{alg}}` and on its places; $`G_F` is that
+group by definition.
 
 ## Main results
 
-* `TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal`: finite places of `F^alg` are maximal ideals of
-  `O`, with `x ∈ Q_w ↔ w x < 1` (`TauCeti.GaloisRep.mem_finitePlaceEquivMaximalIdeal_iff`).
-* `TauCeti.GaloisRep.isCenteredAt_finitePlaceEquivMaximalIdeal`: `A_w` is centred at `Q_w`.
-* `TauCeti.GaloisRep.valuationSubring_finitePlaceEquivMaximalIdeal_symm_apply`: the place
-  corresponding to a maximal ideal `Q` has valuation subring `O_Q`.
-* `TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal_smul`: the bijection is `G_F`-equivariant.
-* `TauCeti.GaloisRep.stabilizer_place_eq_decompositionGroup_finitePlaceEquivMaximalIdeal` and
-  `TauCeti.GaloisRep.inertia_place_eq_inertiaGroup_finitePlaceEquivMaximalIdeal`: the
-  decomposition and inertia groups of `w` are `D_{Q_w}` and `I_{Q_w}`.
-* `TauCeti.GaloisRep.isArithFrobAtIntegralPrime_iff_forall_apply_sub_pow_lt_one` and
-  `TauCeti.GaloisRep.isArithFrobAtIntegralPrime_iff_mem_stabilizer_and_forall`: arithmetic
-  Frobenius elements at `Q_w` are the `σ` with `w (σ x - x ^ q) < 1` whenever `w x ≤ 1`.
+* {forward}`TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal`: finite places of $`F^{\mathrm{alg}}`
+  are maximal ideals of $`O`, with $`x \in Q_w \leftrightarrow w x < 1`
+  ({forward}`TauCeti.GaloisRep.mem_finitePlaceEquivMaximalIdeal_iff`).
+* {forward}`TauCeti.GaloisRep.isCenteredAt_finitePlaceEquivMaximalIdeal`: $`A_w` is centred at
+  $`Q_w`.
+* {forward}`TauCeti.GaloisRep.valuationSubring_finitePlaceEquivMaximalIdeal_symm_apply`: the place
+  corresponding to a maximal ideal $`Q` has valuation subring $`O_Q`.
+* {forward}`TauCeti.GaloisRep.finitePlaceEquivMaximalIdeal_smul`: the bijection is
+  $`G_F`-equivariant.
+* {forward}`TauCeti.GaloisRep.stabilizer_place_eq_decompositionGroup_finitePlaceEquivMaximalIdeal`
+  and {forward}`TauCeti.GaloisRep.inertia_place_eq_inertiaGroup_finitePlaceEquivMaximalIdeal`: the
+  decomposition and inertia groups of $`w` are $`D_{Q_w}` and $`I_{Q_w}`.
+* {forward}`TauCeti.GaloisRep.isArithFrobAtIntegralPrime_iff_forall_apply_sub_pow_lt_one` and
+  {forward}`TauCeti.GaloisRep.isArithFrobAtIntegralPrime_iff_mem_stabilizer_and_forall`: arithmetic
+  Frobenius elements at $`Q_w` are the $`\sigma` with $`w(\sigma(x) - x^q) < 1` whenever
+  $`w x \le 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter I, §9 and Chapter II, §§3, 8
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter I, §9 and Chapter II, §§3, 8
   and 9.
 -/
 
@@ -74,13 +85,14 @@ namespace TauCeti.GaloisRep
 
 variable (F : Type*) [Field F] [NumberField F]
 
-/-- `F^alg` is algebraic over `ℚ`. -/
+/-- $`F^{\mathrm{alg}}` is algebraic over $`\mathbb{Q}`. -/
 instance instIsAlgebraicRatAlgebraicClosure : Algebra.IsAlgebraic ℚ (AlgebraicClosure F) :=
   Algebra.IsAlgebraic.trans ℚ F (AlgebraicClosure F)
 
 variable {F}
 
-/-- The centre `Q_w` on `O` of the valuation subring of a finite place `w` of `F^alg`. -/
+/-- The centre $`Q_w` on $`O` of the valuation subring of a finite place {lean}`w` of
+$`F^{\mathrm{alg}}`. -/
 private noncomputable abbrev centre
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)) :=
@@ -93,7 +105,7 @@ private theorem mem_centre_iff (w : {w : Place (AlgebraicClosure F) // IsNonarch
     ← ValuationSubring.mem_nonunits_iff, mem_nonunits_valuationSubring_iff,
     Subalgebra.algebraMap_apply]
 
-/-- The centre of a finite place on `O` is a maximal ideal. -/
+/-- The centre of a finite place on $`O` is a maximal ideal. -/
 private theorem isMaximal_centre (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     (centre w).IsMaximal := by
   obtain ⟨p, _, hp⟩ := w.val.isNonarchimedean_iff.mp w.property
@@ -108,9 +120,10 @@ private theorem isMaximal_centre (w : {w : Place (AlgebraicClosure F) // IsNonar
   exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := 𝓞 F) _ this
 
 variable (F) in
-/-- **Finite places of `F^alg` are maximal ideals of `O`.** The map `w ↦ Q_w = {x ∈ O | w x < 1}`
-is a bijection from the finite places of `F^alg` onto the maximal ideals of the integral closure
-`O` of `𝓞 F` in `F^alg`. -/
+/-- *Finite places of $`F^{\mathrm{alg}}` are maximal ideals of $`O`.* The map
+$`w \mapsto Q_w = \{x \in O \mid w(x) < 1\}` is a bijection from the finite places of
+$`F^{\mathrm{alg}}` onto the maximal ideals of the integral closure $`O` of {lean}`𝓞 F` in
+$`F^{\mathrm{alg}}`. -/
 noncomputable def finitePlaceEquivMaximalIdeal :
     {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val} ≃
       {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)) // Q.IsMaximal} :=
@@ -133,14 +146,14 @@ noncomputable def finitePlaceEquivMaximalIdeal :
     dsimp only [centre]
     rw [hwA, hA, Equiv.apply_symm_apply]
 
-/-- `Q_w` is the centre on `O` of the valuation subring of `w`. -/
+/-- $`Q_w` is the centre on $`O` of the valuation subring of {lean}`w`. -/
 theorem coe_finitePlaceEquivMaximalIdeal_apply
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     (finitePlaceEquivMaximalIdeal F w).val =
       (valuationSubringEquivPrimeSpectrum F (w.val.val.valuationSubring w.property)).asIdeal :=
   (rfl)
 
-/-- `Q_w` consists of the elements `x` of `O` with `w x < 1`. -/
+/-- $`Q_w` consists of the elements $`x` of $`O` with $`w(x) < 1`. -/
 @[simp]
 theorem mem_finitePlaceEquivMaximalIdeal_iff
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val})
@@ -148,8 +161,8 @@ theorem mem_finitePlaceEquivMaximalIdeal_iff
     b ∈ (finitePlaceEquivMaximalIdeal F w).val ↔ w.val.val (b : AlgebraicClosure F) < 1 :=
   mem_centre_iff w b
 
-/-- **The valuation subring of a finite place is centred at `Q_w`**, so it is the localization
-`O_{Q_w}` (`ValuationSubring.IsCenteredAt.eq_valuationSubringAtPrime`). -/
+/-- *The valuation subring of a finite place is centred at $`Q_w`*, so it is the localization
+$`O_{Q_w}` ({name}`ValuationSubring.IsCenteredAt.eq_valuationSubringAtPrime`). -/
 theorem isCenteredAt_finitePlaceEquivMaximalIdeal
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     (w.val.val.valuationSubring w.property).IsCenteredAt
@@ -157,7 +170,8 @@ theorem isCenteredAt_finitePlaceEquivMaximalIdeal
   rw [coe_finitePlaceEquivMaximalIdeal_apply, asIdeal_valuationSubringEquivPrimeSpectrum_apply]
   exact ValuationSubring.isCenteredAt_centerIdeal _ _
 
-/-- The finite place corresponding to a maximal ideal `Q` of `O` has valuation subring `O_Q`. -/
+/-- The finite place corresponding to a maximal ideal {lean}`Q` of $`O` has valuation subring
+$`O_Q`. -/
 @[simp]
 theorem valuationSubring_finitePlaceEquivMaximalIdeal_symm_apply
     (Q : {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F)) // Q.IsMaximal}) :
@@ -167,7 +181,7 @@ theorem valuationSubring_finitePlaceEquivMaximalIdeal_symm_apply
   rw [Equiv.eq_symm_apply, PrimeSpectrum.ext_iff, ← coe_finitePlaceEquivMaximalIdeal_apply,
     Equiv.apply_symm_apply]
 
-/-- **The bijection is `G_F`-equivariant**: `Q_{σ • w} = σ • Q_w`. -/
+/-- *The bijection is $`G_F`-equivariant*: $`Q_{\sigma \cdot w} = \sigma \cdot Q_w`. -/
 theorem finitePlaceEquivMaximalIdeal_smul (σ : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F)
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     (finitePlaceEquivMaximalIdeal F
@@ -178,7 +192,7 @@ theorem finitePlaceEquivMaximalIdeal_smul (σ : AlgebraicClosure F ≃ₐ[F] Alg
     mem_finitePlaceEquivMaximalIdeal_iff, Place.val_smul, AbsoluteValue.smul_apply,
     integralClosure.coe_smul]
 
-/-- `Q_w` is a maximal ideal of `O`. -/
+/-- $`Q_w` is a maximal ideal of $`O`. -/
 instance isMaximal_finitePlaceEquivMaximalIdeal
     (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val}) :
     (finitePlaceEquivMaximalIdeal F w).val.IsMaximal :=
@@ -188,23 +202,25 @@ instance isMaximal_finitePlaceEquivMaximalIdeal
 
 variable (w : {w : Place (AlgebraicClosure F) // IsNonarchimedean w.val})
 
-/-- **The decomposition group of a finite place of `F^alg` is that of `Q_w`**:
-`MulAction.stabilizer G_F w = D_{Q_w}`. -/
+/-- *The decomposition group of a finite place of $`F^{\mathrm{alg}}` is that of $`Q_w`*:
+$`\operatorname{stabilizer}_{G_F}(w) = D_{Q_w}`. -/
 theorem stabilizer_place_eq_decompositionGroup_finitePlaceEquivMaximalIdeal :
     MulAction.stabilizer (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) w.val =
       decompositionGroup F (finitePlaceEquivMaximalIdeal F w).val :=
   stabilizer_place_eq_decompositionGroup w.val w.property (mem_finitePlaceEquivMaximalIdeal_iff w)
 
-/-- **The inertia group of a finite place of `F^alg` is that of `Q_w`**: the `σ ∈ G_F` fixing `w`
-with `w (σ x - x) < 1` whenever `w x ≤ 1` form `I_{Q_w}`. -/
+/-- *The inertia group of a finite place of $`F^{\mathrm{alg}}` is that of $`Q_w`*: the
+$`\sigma \in G_F` fixing {lean}`w` with $`w(\sigma(x) - x) < 1` whenever $`w x \le 1` form
+$`I_{Q_w}`. -/
 theorem inertia_place_eq_inertiaGroup_finitePlaceEquivMaximalIdeal :
     w.val.val.inertia (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) =
       inertiaGroup F (finitePlaceEquivMaximalIdeal F w).val :=
   inertia_place_eq_inertiaGroup w.val w.property (mem_finitePlaceEquivMaximalIdeal_iff w)
 
-/-- **Arithmetic Frobenius elements at a finite place of `F^alg`**: `σ ∈ G_F` is an arithmetic
-Frobenius element at `Q_w` exactly when `w (σ x - x ^ q) < 1` whenever `w x ≤ 1`, where
-`q = #(𝓞 F ⧸ Q_w ∩ 𝓞 F)` is the norm of the prime of `F` below `w`. -/
+/-- *Arithmetic Frobenius elements at a finite place of $`F^{\mathrm{alg}}`*: $`\sigma \in G_F` is
+an arithmetic Frobenius element at $`Q_w` exactly when $`w(\sigma(x) - x^q) < 1` whenever
+$`w x \le 1`, where $`q = \#(\mathcal{O} F / Q_w \cap \mathcal{O} F)` is the norm of the prime of
+{lean}`F` below {lean}`w`. -/
 theorem isArithFrobAtIntegralPrime_iff_forall_apply_sub_pow_lt_one
     {σ : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F} :
     IsArithFrobAtIntegralPrime σ (finitePlaceEquivMaximalIdeal F w).val ↔
@@ -216,10 +232,11 @@ theorem isArithFrobAtIntegralPrime_iff_forall_apply_sub_pow_lt_one
   exact isArithFrobAt_iff_forall_apply_smul_sub_pow_lt_one (R := 𝓞 F) (σ := σ) w.property hB
     (mem_finitePlaceEquivMaximalIdeal_iff w)
 
-/-- **Arithmetic Frobenius elements at a finite place of `F^alg`, with the decomposition group**:
-`σ ∈ G_F` is an arithmetic Frobenius element at `Q_w` exactly when it fixes `w` and
-`w (σ x - x ^ q) < 1` whenever `w x ≤ 1`, where `q = #(𝓞 F ⧸ Q_w ∩ 𝓞 F)`. These are the two
-hypotheses by which a statement about a Frobenius element at a place is phrased. -/
+/-- *Arithmetic Frobenius elements at a finite place of $`F^{\mathrm{alg}}`, with the decomposition
+group*: $`\sigma \in G_F` is an arithmetic Frobenius element at $`Q_w` exactly when it fixes
+{lean}`w` and $`w(\sigma(x) - x^q) < 1` whenever $`w x \le 1`, where
+$`q = \#(\mathcal{O} F / Q_w \cap \mathcal{O} F)`. These are the two hypotheses by which a statement
+about a Frobenius element at a place is phrased. -/
 theorem isArithFrobAtIntegralPrime_iff_mem_stabilizer_and_forall
     {σ : AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F} :
     IsArithFrobAtIntegralPrime σ (finitePlaceEquivMaximalIdeal F w).val ↔

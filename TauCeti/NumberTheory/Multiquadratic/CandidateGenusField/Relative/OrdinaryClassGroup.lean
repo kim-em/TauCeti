@@ -8,19 +8,23 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordinary class-group quotient in genus-field sign coordinates
 
-Let `d > 0` be squarefree and nonsquare, and let `K = ℚ(√d)` be the embedded quadratic base of
-the candidate genus field. The genus characters identify `Cl⁺(K) / Cl⁺(K)²` with the sign vectors
-of even parity on the prime discriminants dividing `disc K`. Passing from the narrow class group
-to the ordinary class group kills the narrow class of `(√d)`. In sign coordinates that class is
-the vector which is `1` precisely at the negative prime discriminants.
+Let $`d > 0` be squarefree and nonsquare, and let $`K = \mathbb{Q}(\sqrt{d})` be the embedded
+quadratic base of the candidate genus field. The genus characters identify
+$`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2` with the sign vectors of even parity on the
+prime discriminants dividing $`\operatorname{disc}(K)`. Passing from the narrow class group to the
+ordinary class group kills the narrow class of $`(\sqrt{d})`. In sign coordinates that class is the
+vector which is $`1` precisely at the negative prime discriminants.
 
 This file therefore identifies
 
-`Cl(K) / Cl(K)²`
+$`\operatorname{Cl}(K) / \operatorname{Cl}(K)^2`
 
 with the quotient of the relative sign space by the line spanned by the negative-coordinate
 vector. This is the class-group half of the real genus-field isomorphism, formulated for comparison
@@ -28,20 +32,22 @@ with the quotient induced by restriction from the full candidate genus field to 
 real subfield.
 
 The description is the real-quadratic counterpart of
-`autCandidateGenusFieldEquivElementaryTwoQuotient`, which handles the imaginary case directly
-because narrow and ordinary class groups then agree. See F. Lemmermeyer, *Reciprocity Laws: From
-Euler to Eisenstein*, §2.2, and D. A. Cox, *Primes of the Form x² + ny²*, §6.A.
+{forward_lean (ns := TauCeti.Multiquadratic)}`autCandidateGenusFieldEquivElementaryTwoQuotient`,
+which handles the imaginary case directly because narrow and ordinary class groups then agree. See
+F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2, and D. A. Cox, _Primes of the
+Form x² + ny²_, §6.A.
 
 ## Main definitions and results
 
-* `candidateGenusFieldNegativeSign`: the sign vector supported at the negative prime
-  discriminants.
-* `candidateGenusFieldOrdinaryClassGroupSignMap`: the surjection from relative sign vectors to
-  the ordinary elementary-`2` class-group quotient.
-* `ker_candidateGenusFieldOrdinaryClassGroupSignMap`: its kernel is the line spanned by the
-  negative-coordinate vector.
-* `ordinaryElementaryTwoQuotientEquivRelativeSignQuotient`: the resulting linear equivalence
-  from `Cl(K) / Cl(K)²` to that sign-space quotient.
+* {forward (full := TauCeti.Multiquadratic.candidateGenusFieldNegativeSign)}`candidateGenusFieldNegativeSign`:
+  the sign vector supported at the negative prime discriminants.
+* {forward (full := TauCeti.Multiquadratic.candidateGenusFieldOrdinaryClassGroupSignMap)}`candidateGenusFieldOrdinaryClassGroupSignMap`:
+  the surjection from relative sign vectors to the ordinary elementary-$`2` class-group quotient.
+* {forward (full := TauCeti.Multiquadratic.ker_candidateGenusFieldOrdinaryClassGroupSignMap)}`ker_candidateGenusFieldOrdinaryClassGroupSignMap`:
+  its kernel is the line spanned by the negative-coordinate vector.
+* {forward (full := TauCeti.Multiquadratic.ordinaryElementaryTwoQuotientEquivRelativeSignQuotient)}`ordinaryElementaryTwoQuotientEquivRelativeSignQuotient`:
+  the resulting linear equivalence from $`\operatorname{Cl}(K) / \operatorname{Cl}(K)^2` to that
+  sign-space quotient.
 -/
 
 public section
@@ -52,11 +58,12 @@ namespace TauCeti.Multiquadratic
 
 variable {d : ℤ}
 
-/-- The sign vector which records the negative prime discriminants dividing `disc ℚ(√d)`.
+/-- The sign vector which records the negative prime discriminants dividing
+$`\operatorname{disc} \mathbb{Q}(\sqrt{d})`.
 
-The value is `1 : ZMod 2` at a negative prime discriminant and `0` at a positive one. For
-positive `d`, the number of negative factors is even, so this vector belongs to
-`candidateGenusFieldRelativeSignSubmodule`. -/
+The value is {lean}`1 : ZMod 2` at a negative prime discriminant and $`0` at a positive one. For
+positive {lean}`d`, the number of negative factors is even, so this vector belongs to
+{name}`candidateGenusFieldRelativeSignSubmodule`. -/
 noncomputable def candidateGenusFieldNegativeSign (hd : Squarefree d) :
     {P // P ∈ genusPrimeDiscriminants hd} → ZMod 2 :=
   fun P => if P.val < 0 then 1 else 0
@@ -66,7 +73,7 @@ noncomputable def candidateGenusFieldNegativeSign (hd : Squarefree d) :
     candidateGenusFieldNegativeSign hd P = if P.val < 0 then 1 else 0 := (rfl)
 
 /-- The narrow class of the chosen square root, viewed modulo squares. It generates the possible
-defect between the narrow and ordinary elementary-`2` class-group quotients. -/
+defect between the narrow and ordinary elementary-$`2` class-group quotients. -/
 noncomputable def candidateGenusFieldBaseNarrowDefect (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     NarrowClassGroup.ElementaryTwoQuotient (candidateGenusFieldBase hd) :=
@@ -104,7 +111,7 @@ theorem candidateGenusFieldBaseGenusCharLinearMap_narrowDefect (hd : Squarefree 
     rw [Int.sign_eq_one_of_pos hP0]
     simp [hP]
 
-/-- For positive `d`, the negative-coordinate vector has even parity and hence belongs to the
+/-- For positive {lean}`d`, the negative-coordinate vector has even parity and hence belongs to the
 relative sign space. -/
 theorem candidateGenusFieldNegativeSign_mem (hd : Squarefree d) (hpos : 0 < d) :
     candidateGenusFieldNegativeSign hd ∈ candidateGenusFieldRelativeSignSubmodule hd := by
@@ -120,7 +127,8 @@ theorem candidateGenusFieldNegativeSign_mem (hd : Squarefree d) (hpos : 0 < d) :
     exact ⟨candidateGenusFieldBaseNarrowDefect hd hnsq, rfl⟩
 
 /-- Forgetting positivity, transported through genus-character sign coordinates. This is the
-canonical surjection from the relative sign space onto `Cl(K) / Cl(K)²`. -/
+canonical surjection from the relative sign space onto
+$`\operatorname{Cl}(K) / \operatorname{Cl}(K)^2`. -/
 noncomputable def candidateGenusFieldOrdinaryClassGroupSignMap (hd : Squarefree d)
     (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     candidateGenusFieldRelativeSignSubmodule hd →ₗ[ZMod 2]
@@ -216,9 +224,9 @@ theorem ker_candidateGenusFieldOrdinaryClassGroupSignMap (hd : Squarefree d)
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hv
     rw [LinearMap.mem_ker, map_smul, hz, smul_zero]
 
-/-- **The ordinary elementary-`2` class-group quotient in sign coordinates.** For positive
-squarefree `d`, `Cl(ℚ(√d)) / Cl(ℚ(√d))²` is the even-parity sign space modulo the line generated
-by the negative-coordinate vector. -/
+/-- *The ordinary elementary-$`2` class-group quotient in sign coordinates.* For positive squarefree
+{lean}`d`, $`\operatorname{Cl}(\mathbb{Q}(\sqrt{d})) / \operatorname{Cl}(\mathbb{Q}(\sqrt{d}))^2` is
+the even-parity sign space modulo the line generated by the negative-coordinate vector. -/
 noncomputable def ordinaryElementaryTwoQuotientEquivRelativeSignQuotient
     (hd : Squarefree d) (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) (hpos : 0 < d) :
     ClassGroup.ElementaryTwoQuotient (𝓞 (candidateGenusFieldBase hd)) ≃ₗ[ZMod 2]

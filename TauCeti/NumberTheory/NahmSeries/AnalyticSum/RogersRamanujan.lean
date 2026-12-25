@@ -8,32 +8,36 @@ module
 public import TauCeti.NumberTheory.NahmSeries.AnalyticSum.Basic
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 import TauCeti.Analysis.SpecialFunctions.QPochhammer.RogersRamanujan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rogers–Ramanujan identities as Nahm sums
 
-In rank one, with `A = 2` and `B = l` a natural number, the quadratic exponent is
-`Q(n) = n² + l n + C`, so the Nahm summand is `e(C τ) q^(n² + l n) / (q; q)_n` with `q = e(τ)`.
-For `l = 0` and `l = 1` the Nahm sums are therefore `e(C τ)` times the two Rogers–Ramanujan series,
-and the Rogers–Ramanujan identities (`TauCeti.hasSum_rogersRamanujan`,
-`TauCeti.hasSum_rogersRamanujanTwo`) evaluate them as infinite products:
+In rank one, with $`A = 2` and $`B = l` a natural number, the quadratic exponent is
+$`Q(n) = n^2 + l n + C`, so the Nahm summand is $`e(C \tau) q^{n^2 + l n} / (q; q)_n` with
+$`q = e(\tau)`. For $`l = 0` and $`l = 1` the Nahm sums are therefore $`e(C \tau)` times the two
+Rogers–Ramanujan series, and the Rogers–Ramanujan identities
+({name}`TauCeti.hasSum_rogersRamanujan`, {name}`TauCeti.hasSum_rogersRamanujanTwo`) evaluate them as
+infinite products:
 
-  `f_{2,0,C}(τ) = e(C τ) / ∏_{j ≥ 0} (1 - q^(5j+1)) (1 - q^(5j+4))`,
-  `f_{2,1,C}(τ) = e(C τ) / ∏_{j ≥ 0} (1 - q^(5j+2)) (1 - q^(5j+3))`.
+  $`f_{2,0,C}(\tau) = e(C \tau) / \prod_{j \ge 0} (1 - q^{5j+1}) (1 - q^{5j+4})`,
+  $`f_{2,1,C}(\tau) = e(C \tau) / \prod_{j \ge 0} (1 - q^{5j+2}) (1 - q^{5j+3})`.
 
-With `C = -1/60` and `C = 11/60` these are the two normalised Rogers–Ramanujan functions, the
+With $`C = -1/60` and $`C = 11/60` these are the two normalised Rogers–Ramanujan functions, the
 classical examples of modular Nahm sums.
 
 ## Main results
 
-* `TauCeti.analyticNahmSum_eq_rogersRamanujan`: the Nahm sum of `A = 2`, `B = 0`.
-* `TauCeti.analyticNahmSum_eq_rogersRamanujanTwo`: the Nahm sum of `A = 2`, `B = 1`.
+* {forward}`TauCeti.analyticNahmSum_eq_rogersRamanujan`: the Nahm sum of $`A = 2`, $`B = 0`.
+* {forward}`TauCeti.analyticNahmSum_eq_rogersRamanujanTwo`: the Nahm sum of $`A = 2`, $`B = 1`.
 
 ## References
 
-* D. Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry
+* D. Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and Geometry
   II*, Springer (2007), §II.3.
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, Ramanujan J. 55
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, Ramanujan J. 55
   (2021), §1.
 -/
 
@@ -44,8 +48,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- In rank one, with `A = 2` and `B = l` natural, the Nahm sum is `e(C τ)` times
-`∑_{m ≥ 0} q^(m² + l m) / (q; q)_m`. -/
+/-- In rank one, with $`A = 2` and $`B = l` natural, the Nahm sum is $`e(C \tau)` times
+$`\sum_{m \ge 0} q^{m^2 + l m} / (q; q)_m`. -/
 private theorem analyticNahmSum_eq_cexp_mul_tsum (D : NahmDatum ℝ (Fin 1)) (hA : D.A = 2) (l : ℕ)
     (hB : D.B = fun _ ↦ (l : ℝ)) (τ : ℂ) :
     analyticNahmSum D τ = cexp (2 * π * I * D.C * τ) * ∑' m : ℕ,
@@ -63,8 +67,9 @@ private theorem analyticNahmSum_eq_cexp_mul_tsum (D : NahmDatum ℝ (Fin 1)) (hA
   congr 2
   ring
 
-/-- **The first Rogers–Ramanujan identity as a Nahm sum.** For `A = 2` and `B = 0`, with
-`q = e(τ)` and `0 < im τ`, `f_{2,0,C}(τ) = e(C τ) / ∏_{j ≥ 0} (1 - q^(5j+1)) (1 - q^(5j+4))`. -/
+/-- *The first Rogers–Ramanujan identity as a Nahm sum.* For $`A = 2` and $`B = 0`, with
+$`q = e(\tau)` and {lean}`0 < im τ`,
+$`f_{2,0,C}(\tau) = e(C \tau) / \prod_{j \ge 0} (1 - q^{5j+1}) (1 - q^{5j+4})`. -/
 theorem analyticNahmSum_eq_rogersRamanujan (D : NahmDatum ℝ (Fin 1)) (hA : D.A = 2) (hB : D.B = 0)
     {τ : ℂ} (hτ : 0 < τ.im) :
     analyticNahmSum D τ = cexp (2 * π * I * D.C * τ) *
@@ -74,8 +79,9 @@ theorem analyticNahmSum_eq_rogersRamanujan (D : NahmDatum ℝ (Fin 1)) (hA : D.A
   simp only [zero_mul, add_zero]
   rw [(hasSum_rogersRamanujan (UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨τ, hτ⟩)).tsum_eq]
 
-/-- **The second Rogers–Ramanujan identity as a Nahm sum.** For `A = 2` and `B = 1`, with
-`q = e(τ)` and `0 < im τ`, `f_{2,1,C}(τ) = e(C τ) / ∏_{j ≥ 0} (1 - q^(5j+2)) (1 - q^(5j+3))`. -/
+/-- *The second Rogers–Ramanujan identity as a Nahm sum.* For $`A = 2` and $`B = 1`, with
+$`q = e(\tau)` and {lean}`0 < im τ`,
+$`f_{2,1,C}(\tau) = e(C \tau) / \prod_{j \ge 0} (1 - q^{5j+2}) (1 - q^{5j+3})`. -/
 theorem analyticNahmSum_eq_rogersRamanujanTwo (D : NahmDatum ℝ (Fin 1)) (hA : D.A = 2)
     (hB : D.B = 1) {τ : ℂ} (hτ : 0 < τ.im) :
     analyticNahmSum D τ = cexp (2 * π * I * D.C * τ) *

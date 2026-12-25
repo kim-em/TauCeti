@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
 
+set_option doc.verso true
+
 /-!
 # Trivial reduction under conjugation of finite ideles
 
@@ -20,8 +22,8 @@ open IsDedekindDomain NumberField NumberField.IsCMField FiniteAdeleRing
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The conjugate of an integral finite idele reduces to `1` at `w` exactly when the
-original idele reduces to `1` at the conjugate place. -/
+/-- The conjugate of an integral finite idele reduces to $`1` at {lean}`w` exactly when the
+original idele reduces to $`1` at the conjugate place. -/
 theorem integralUnitsReduction_star_eq_one_iff {E : Type*} [Field E] [NumberField E] [IsCMField E]
     (w : HeightOneSpectrum (𝓞 E)) (a : integralUnits (𝓞 E) E) :
     w.integralUnitsReduction (star a) = 1 ↔
@@ -32,8 +34,8 @@ theorem integralUnitsReduction_star_eq_one_iff {E : Type*} [Field E] [NumberFiel
   simpa only [coe_unitsProj_apply, coe_star_integralUnits, Units.coe_star] using
     Iff.of_eq (congrArg (· ≤ WithZero.exp (-1)) h)
 
-/-- The conjugate of a local integral unit embedded at `v` reduces to `1` away from
-`v.conjPlace`. -/
+/-- The conjugate of a local integral unit embedded at {lean}`v` reduces to $`1` away from
+{lean}`v.conjPlace`. -/
 theorem integralUnitsReduction_star_integralUnitsOfAdicCompletion_of_ne
     {E : Type*} [Field E] [NumberField E] [IsCMField E]
     (w : HeightOneSpectrum (𝓞 E)) {v : HeightOneSpectrum (𝓞 E)} (h : w ≠ v.conjPlace)

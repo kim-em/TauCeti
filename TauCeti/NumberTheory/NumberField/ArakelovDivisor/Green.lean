@@ -10,25 +10,30 @@ import TauCeti.GroupTheory.QuotientGroup.Basic
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Basic
 import TauCeti.RingTheory.FractionalIdeal.Norm
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green functions on the spectrum of the ring of integers
 
-Every finite divisor on `Spec 𝓞 K` has empty complex support. Each complex fibre is a point,
-so a smooth conjugation-invariant Green function amounts to one real number per infinite
-place. The convention `g = -log ‖s‖²` gives twice the negative log norm at each embedding,
-whereas an Arakelov coefficient already counts all embeddings at a place.
+Every finite divisor on $`\operatorname{Spec} \mathcal{O} K` has empty complex support. Each complex
+fibre is a point, so a smooth conjugation-invariant Green function amounts to one real number per
+infinite place. The convention $`g = -\log \|s\|^2` gives twice the negative log norm at each
+embedding, whereas an Arakelov coefficient already counts all embeddings at a place.
 
-`ArakelovDivisor.greenEquiv` combines this change of coordinates with
-`WeilDivisor.fractionalIdealDivisorAddEquiv`. It identifies the two principal divisor maps
-and hence gives `ArakelovPicardGroup.arithmeticChowEquiv`. The degree of a class is the
-sum of the finite multiplicities weighted by log residue cardinalities plus half the sum
-of the Green values over all embeddings.
+{forward (full := TauCeti.ArakelovDivisor.greenEquiv)}`ArakelovDivisor.greenEquiv` combines this
+change of coordinates with
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.fractionalIdealDivisorAddEquiv)}`WeilDivisor.fractionalIdealDivisorAddEquiv`.
+It identifies the two principal divisor maps and hence gives
+{forward (full := TauCeti.ArakelovPicardGroup.arithmeticChowEquiv)}`ArakelovPicardGroup.arithmeticChowEquiv`.
+The degree of a class is the sum of the finite multiplicities weighted by log residue cardinalities
+plus half the sum of the Green values over all embeddings.
 
 ## References
 
-* H. Gillet and C. Soulé, *Arithmetic intersection theory*, §§3.3.2–3.3.4, 3.4.3.
-* L. Szpiro, *Degrés, intersections, hauteurs*, §§1.1–1.2.
+* H. Gillet and C. Soulé, _Arithmetic intersection theory_, §§3.3.2–3.3.4, 3.4.3.
+* L. Szpiro, _Degrés, intersections, hauteurs_, §§1.1–1.2.
 -/
 
 public noncomputable section
@@ -43,8 +48,9 @@ variable (K : Type*) [Field K] [NumberField K]
 
 namespace ArakelovDivisor
 
-/-- Arakelov divisors as pairs of a Weil divisor and a Green function on `Spec 𝓞 K`.
-The Green coordinate at `v` is the value at either embedding inducing `v`. -/
+/-- Arakelov divisors as pairs of a Weil divisor and a Green function on
+$`\operatorname{Spec} \mathcal{O} K`. The Green coordinate at $`v` is the value at either embedding
+inducing $`v`. -/
 def greenEquiv : ArakelovDivisor K ≃+
     WeilDivisor (HeightOneSpectrum (𝓞 K)) × (InfinitePlace K → ℝ) where
   toFun D := (fractionalIdealDivisorAddEquiv (𝓞 K) K (Additive.ofMul D.finitePart),
@@ -86,8 +92,8 @@ variable {K}
     ((greenEquiv K).symm (D, g)).infinitePart v = v.mult * g v / 2 := (rfl)
 
 variable (K) in
-/-- The arithmetic principal divisor of a rational function on `Spec 𝓞 K`, including
-the Green function `-log |f|²`. -/
+/-- The arithmetic principal divisor of a rational function on $`\operatorname{Spec} \mathcal{O} K`,
+including the Green function $`-\log |f|^2`. -/
 def arithmeticPrincipal : Additive Kˣ →+
     WeilDivisor (HeightOneSpectrum (𝓞 K)) × (InfinitePlace K → ℝ) :=
   (greenEquiv K).toAddMonoidHom.comp (principal K)
@@ -118,7 +124,7 @@ end ArakelovDivisor
 
 open ArakelovDivisor
 
-/-- The integral arithmetic Chow group of codimension one on `Spec 𝓞 K` in
+/-- The integral arithmetic Chow group of codimension one on $`\operatorname{Spec} \mathcal{O} K` in
 Weil and Green coordinates, modulo arithmetic principal divisors. -/
 abbrev RingOfIntegersArithmeticChowGroup :=
   (WeilDivisor (HeightOneSpectrum (𝓞 K)) × (InfinitePlace K → ℝ)) ⧸
@@ -150,7 +156,7 @@ namespace RingOfIntegersArithmeticChowGroup
 variable {K}
 
 /-- The finite principal divisor alone represents the purely archimedean class with
-Green function `2 log |f|`. In particular a rational prime gives the constant `2 log p`. -/
+Green function $`2 \log |f|`. In particular a rational prime gives the constant $`2 \log p`. -/
 theorem mk_principalDivisor_zero (f : Additive Kˣ) :
     (QuotientAddGroup.mk ((OrderSystem.ofDedekindDomain (𝓞 K) K).principalDivisor f,
         (0 : InfinitePlace K → ℝ)) : RingOfIntegersArithmeticChowGroup K) =

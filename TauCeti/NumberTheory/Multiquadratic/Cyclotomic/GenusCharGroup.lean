@@ -13,40 +13,48 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.CharacterSubfield
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.GaussSum
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic subfield cut out by a prime-discriminant character group
 
-Let `s` be a finite family of prime discriminants and `N = |∏ P ∈ s, P|`. Inside the `N`-th
-cyclotomic field `K`, Mathlib's character correspondence
-`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` attaches an intermediate field to
-every subgroup of Dirichlet characters of level `N`. This file identifies the field attached to
-the prime-discriminant character group `genusCharGroup s hs` (the characters of the subsets of
-`s`) with the compositum `ℚ(√P : P ∈ s)`.
+Let $`s` be a finite family of prime discriminants and $`N = \left|\prod_{P \in s} P\right|`. Inside
+the $`N`-th cyclotomic field $`K`, Mathlib's character correspondence
+{name}`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` attaches an intermediate field
+to every subgroup of Dirichlet characters of level $`N`. This file identifies the field attached to
+the prime-discriminant character group {name}`TauCeti.Multiquadratic.genusCharGroup` of $`s` and hs
+(the characters of the subsets of $`s`) with the compositum $`\mathbb{Q}(\sqrt{P} : P \in s)`.
 
-The square roots are Gauss sums: for `P ∈ s`, the Gauss sum of the primitive character of `P`,
-formed with a primitive `|P|`-th root of unity in `K`, squares to `P`
-(`gaussSumOfPrimitiveRoot_primeDiscriminantChar_sq`), and its Galois stabilizer
-is the kernel of that character lifted to level `N`. Intersecting these kernels and applying the
-Galois correspondence gives the compositum.
+The square roots are Gauss sums: for $`P \in s`, the Gauss sum of the primitive character of $`P`,
+formed with a primitive $`|P|`-th root of unity in $`K`, squares to $`P`
+({name (full := TauCeti.Multiquadratic.gaussSumOfPrimitiveRoot_primeDiscriminantChar_sq)}`gaussSumOfPrimitiveRoot_primeDiscriminantChar_sq`),
+and its Galois stabilizer is the kernel of that character lifted to level $`N`. Intersecting these
+kernels and applying the Galois correspondence gives the compositum.
 
-Together with the conductor criterion `Subgroup.characterSubfield_le_iff_dirichletConductor_dvd`
-and the conductor `dirichletConductor_genusCharGroup` of the character group, this determines
-exactly which cyclotomic subfields of `K` contain the compositum: the field `ℚ(ζ_m)`, for `m ∣ N`,
-contains it exactly when the least common multiple of the `|P|` divides `m`. When `s` has at most
-one even member, this least common multiple is `N` itself.
+Together with the conductor criterion
+{name}`Subgroup.characterSubfield_le_iff_dirichletConductor_dvd` and the conductor
+{name (full := TauCeti.Multiquadratic.dirichletConductor_genusCharGroup)}`dirichletConductor_genusCharGroup`
+of the character group, this determines exactly which cyclotomic subfields of $`K` contain the
+compositum: the field $`\mathbb{Q}(\zeta_m)`, for $`m \mid N`, contains it exactly when the least
+common multiple of the $`|P|` divides $`m`. When $`s` has at most one even member, this least common
+multiple is $`N` itself.
 
-See K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 6, and
-D. A. Cox, *Primes of the Form x² + ny²*, §§3.B and 6.A.
+See K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 6, and
+D. A. Cox, _Primes of the Form x² + ny²_, §§3.B and 6.A.
 
 ## Main results
 
-* `characterSubfield_genusCharGroup_eq_adjoin_range`: the prime-discriminant character group cuts
-  out the compositum of the fields `ℚ(√P)`.
-* `adjoin_range_le_iff_lcm_dvd`: that compositum lies in the `m`-th cyclotomic subfield exactly
-  when the least common multiple of the `|P|` divides `m`.
-* `adjoin_range_le_iff_eq_natAbs_prod`: with at most one even member, `|∏ P ∈ s, P|` is the only
-  such level dividing `|∏ P ∈ s, P|`.
+* {forward (full := TauCeti.Multiquadratic.characterSubfield_genusCharGroup_eq_adjoin_range)}`characterSubfield_genusCharGroup_eq_adjoin_range`:
+  the prime-discriminant character group cuts out the compositum of the fields
+  $`\mathbb{Q}(\sqrt{P})`.
+* {forward (full := TauCeti.Multiquadratic.adjoin_range_le_iff_lcm_dvd)}`adjoin_range_le_iff_lcm_dvd`:
+  that compositum lies in the $`m`-th cyclotomic subfield exactly when the least common multiple of
+  the $`|P|` divides $`m`.
+* {forward (full := TauCeti.Multiquadratic.adjoin_range_le_iff_eq_natAbs_prod)}`adjoin_range_le_iff_eq_natAbs_prod`:
+  with at most one even member, $`\left|\prod_{P \in s} P\right|` is the only such level dividing
+  $`\left|\prod_{P \in s} P\right|`.
 -/
 
 public section
@@ -59,10 +67,10 @@ variable (s : Finset ℤ) (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {(∏ P ∈ s, P).natAbs} ℚ K]
 
-/-- **The prime-discriminant character group cuts out the prime-discriminant compositum.** Inside
-the `|∏ P ∈ s, P|`-th cyclotomic field `K`, the intermediate field attached to the characters of
-the subsets of `s` (with values pushed into any ring `R` of characteristic zero with enough roots
-of unity) is generated by square roots of the members of `s`. -/
+/-- *The prime-discriminant character group cuts out the prime-discriminant compositum.* Inside the
+{lean}`|∏ P ∈ s, P|`-th cyclotomic field {lean}`K`, the intermediate field attached to the
+characters of the subsets of {lean}`s` (with values pushed into any ring {lean}`R` of characteristic
+zero with enough roots of unity) is generated by square roots of the members of {lean}`s`. -/
 theorem characterSubfield_genusCharGroup_eq_adjoin_range [NeZero (∏ P ∈ s, P).natAbs]
     [IsAbelianGalois ℚ K] (R : Type*) [CommRing R] [CharZero R]
     [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod (∏ P ∈ s, P).natAbs)ˣ)]
@@ -120,10 +128,10 @@ theorem characterSubfield_genusCharGroup_eq_adjoin_range [NeZero (∏ P ∈ s, P
     exact ⟨g P, ⟨P, rfl⟩, by rw [hr, gaussSumOfPrimitiveRoot_primeDiscriminantChar_sq]⟩
 
 include hs in
-/-- **The least cyclotomic level of a prime-discriminant compositum.** Inside the
-`|∏ P ∈ s, P|`-th cyclotomic field, the field generated by square roots of the members of `s`
-lies in the cyclotomic subfield of level `m` exactly when the least common multiple of the `|P|`
-divides `m`. -/
+/-- *The least cyclotomic level of a prime-discriminant compositum.* Inside the
+{lean}`|∏ P ∈ s, P|`-th cyclotomic field, the field generated by square roots of the members of
+{lean}`s` lies in the cyclotomic subfield of level {lean}`m` exactly when the least common multiple
+of the $`|P|` divides {lean}`m`. -/
 theorem adjoin_range_le_iff_lcm_dvd (r : s → K) (hr : ∀ P, r P ^ 2 = (P : K))
     {m : ℕ} (F : IntermediateField ℚ K) [IsCyclotomicExtension {m} ℚ F]
     (hmN : m ∣ (∏ P ∈ s, P).natAbs) :
@@ -136,10 +144,10 @@ theorem adjoin_range_le_iff_lcm_dvd (r : s → K) (hr : ∀ P, r P ^ 2 = (P : K)
     dirichletConductor_genusCharGroup]
 
 include hs in
-/-- **The exact cyclotomic level of a prime-discriminant compositum.** If `s` has at most one even
-member, then of the cyclotomic subfields `ℚ(ζ_m)`, `m ∣ |∏ P ∈ s, P|`, of the
-`|∏ P ∈ s, P|`-th cyclotomic field, only the whole field contains the square roots of the members
-of `s`. -/
+/-- *The exact cyclotomic level of a prime-discriminant compositum.* If {lean}`s` has at most one
+even member, then of the cyclotomic subfields $`\mathbb{Q}(\zeta_m)`,
+{lean}`(m : ℤ) ∣ |∏ P ∈ s, P|`, of the {lean}`|∏ P ∈ s, P|`-th cyclotomic field, only the whole
+field contains the square roots of the members of {lean}`s`. -/
 theorem adjoin_range_le_iff_eq_natAbs_prod
     (heven : ∀ P ∈ s, ∀ Q ∈ s,
       IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant Q → P = Q)

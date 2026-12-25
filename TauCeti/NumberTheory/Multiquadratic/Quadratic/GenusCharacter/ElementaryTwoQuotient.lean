@@ -8,35 +8,39 @@ module
 public import Mathlib.Data.ZMod.IntUnitsPower
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.NarrowClassGroup
 public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.ElementaryTwoQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters on the elementary-2 quotient of the narrow class group
 
-A genus character on the narrow class group has values in the two-element group `ℤˣ`, so it is
-trivial on squares. It therefore factors canonically through the maximal elementary-2 quotient
+A genus character on the narrow class group has values in the two-element group $`\mathbb{Z}^x`, so
+it is trivial on squares. It therefore factors canonically through the maximal elementary-2 quotient
 
-```text
+```
 Cl⁺(K) / Cl⁺(K)².
 ```
 
-Writing the quotient and the sign group additively makes the factor a `ZMod 2`-linear functional.
-This file also collects the characters indexed by the individual prime discriminants into one
-linear map. A character indexed by a subset is the sum of the corresponding singleton
+Writing the quotient and the sign group additively makes the factor a {lean}`ZMod 2`-linear
+functional. This file also collects the characters indexed by the individual prime discriminants
+into one linear map. A character indexed by a subset is the sum of the corresponding singleton
 coordinates. Thus the arithmetic characters are organized as the linear family used in the
 genus-theoretic computation of the narrow class group's two-rank.
 
-The construction follows the genus-character treatment in Cox, *Primes of the Form `x² + ny²`*,
-§3.B, and Lemmermeyer, *Reciprocity Laws*, §2.2. The quotient factorization uses Mathlib's
-`ModN.liftEquiv'`, exposed through `TauCeti.elementaryTwoQuotientLinearLiftEquiv`.
+The construction follows the genus-character treatment in Cox, _Primes of the Form $`x^2 + ny^2`_,
+§3.B, and Lemmermeyer, _Reciprocity Laws_, §2.2. The quotient factorization uses Mathlib's
+{name}`ModN.liftEquiv'`, exposed through {name}`TauCeti.elementaryTwoQuotientLinearLiftEquiv`.
 
 ## Main results
 
-* `genusCharFunElementaryTwoQuotientLinearMap`: the genus character as a linear functional on
-  `Cl⁺(K) / Cl⁺(K)²`.
-* `genusCharFunElementaryTwoQuotientFamilyLinearMap`: the linear map collecting all singleton
-  genus characters.
-* `genusCharFunElementaryTwoQuotientLinearMap_eq_sum_singleton`: a subset character is the
-  sum of its singleton linear functionals.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientLinearMap)}`genusCharFunElementaryTwoQuotientLinearMap`:
+  the genus character as a linear functional on
+  $`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2`.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientFamilyLinearMap)}`genusCharFunElementaryTwoQuotientFamilyLinearMap`:
+  the linear map collecting all singleton genus characters.
+* {forward (full := TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientLinearMap_eq_sum_singleton)}`genusCharFunElementaryTwoQuotientLinearMap_eq_sum_singleton`:
+  a subset character is the sum of its singleton linear functionals.
 -/
 
 public section
@@ -50,11 +54,11 @@ open _root_.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- The genus character as a `ZMod 2`-linear functional on the maximal elementary-2 quotient
-`Cl⁺(K) / Cl⁺(K)²` of the narrow class group.
+/-- The genus character as a {lean}`ZMod 2`-linear functional on the maximal elementary-2 quotient
+$`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2` of the narrow class group.
 
-The target is written as `Additive ℤˣ`: multiplication of signs is addition in this two-element
-`ZMod 2`-module. -/
+The target is written as {lean}`Additive ℤˣ`: multiplication of signs is addition in this
+two-element {lean}`ZMod 2`-module. -/
 noncomputable def genusCharFunElementaryTwoQuotientLinearMap
     {s t : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s,
@@ -87,7 +91,7 @@ the original narrow-class-group character. -/
   rfl
 
 /-- The linear family of singleton genus characters, with one coordinate for each prime
-discriminant in `s`. -/
+discriminant in {lean}`s`. -/
 noncomputable def genusCharFunElementaryTwoQuotientFamilyLinearMap
     {s : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s,

@@ -24,8 +24,8 @@ set_option doc.verso true
 # The L-polynomial of a multiplicative character sum
 
 For a character $`\chi` of a finite field and a polynomial $`f`, each monic modulus $`g` has weight
-$`\operatorname{normWeight}_\chi(f, g) = \chi(\operatorname{Res}(g,f))`. Suppose the target is a commutative semiring with right
-cancellation by nonzero factors. If $`f` is not a constant times an
+$`\operatorname{normWeight}_\chi(f, g) = \chi(\operatorname{Res}(g,f))`. Suppose the target is a
+commutative semiring with right cancellation by nonzero factors. If $`f` is not a constant times an
 $`\operatorname{orderOf}(\chi)`-th power, the L-series has degree strictly less than the degree of
 the radical of $`f`. In degrees at least that of the radical, monic polynomials cover the product of
 the residue fields uniformly, and at least one local character sum is zero.

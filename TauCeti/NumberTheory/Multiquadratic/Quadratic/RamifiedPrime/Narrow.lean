@@ -12,54 +12,65 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Structur
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Hilbert90
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.Basic
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The narrow relation between the ramified primes of a quadratic field
 
-Let `K = ℚ(√d)` be a quadratic number field, presented by `θ : 𝓞 K` with
-`minpoly ℤ θ = X ^ 2 - d` and `Algebra.adjoin ℚ {θ} = ⊤`, with `d` squarefree and `1 < |d|`, and
-let `𝔭_p` be the prime of `𝓞 K` above a ramified rational prime `p`. The narrow classes `[𝔭_p]⁺`
-are involutions in the narrow class group `Cl⁺(K)`, so a priori they span at most `2 ^ t` classes
-with `t` the number of ramified primes. This file produces one **relation** between them, cutting
-the bound to `2 ^ (t - 1)`:
+Let $`K = \mathbb{Q}(\sqrt{d})` be a quadratic number field, presented by $`\theta : \mathcal{O} K`
+with $`\operatorname{minpoly}(\mathbb{Z}, \theta) = X^2 - d` and
+$`\operatorname{Algebra.adjoin}(\mathbb{Q}, \{\theta\}) = \top`, with $`d` squarefree and
+$`1 < |d|`, and let $`\mathfrak{p}_p` be the prime of $`\mathcal{O} K` above a ramified rational
+prime $`p`. The narrow classes $`[\mathfrak{p}_p]^+` are involutions in the narrow
+class group $`\operatorname{Cl}^+(K)`, so a priori they span at most $`2^t` classes with $`t` the
+number of ramified primes. This file produces one *relation* between them, cutting the bound to
+$`2^{t - 1}`:
 
-`∃ S ≠ ∅, ∏_{p ∈ S} [𝔭_p]⁺ = 1`.
+$`\exists S \ne \emptyset,\ \prod_{p \in S} [\mathfrak{p}_p]^+ = 1`.
 
-In the *ordinary* class group the relation is the single explicit identity `∏_{p ∣ d} [𝔭_p] = 1`,
-coming from `(θ) = ∏_{p ∣ d} 𝔭_p` (`TauCeti.Multiquadratic.prod_classGroupMk0_eq_one`). Narrowly
-that identity survives only when `(θ)` has a *totally positive* generator, and for a real quadratic
-field it often does not: for `K = ℚ(√3)` the narrow class of `𝔭_3 = (√3)` is nontrivial, and the
-relation is instead `[𝔭_2]⁺[𝔭_3]⁺ = 1`; for `K = ℚ(√7)` it is `[𝔭_2]⁺ = 1`, since `3 + √7` is
-totally positive of norm `2`. There is no uniform choice of `S`, and the proof splits accordingly.
+In the _ordinary_ class group the relation is the single explicit identity
+$`\prod_{p \mid d} [\mathfrak{p}_p] = 1`, coming from $`(\theta) = \prod_{p \mid d} \mathfrak{p}_p`
+({name}`TauCeti.Multiquadratic.prod_classGroupMk0_eq_one`). Narrowly that identity survives only
+when $`(\theta)` has a _totally positive_ generator, and for a real quadratic field it often does
+not: for $`K = \mathbb{Q}(\sqrt{3})` the narrow class of $`\mathfrak{p}_3 = (\sqrt{3})` is
+nontrivial, and the relation is instead $`[\mathfrak{p}_2]^+[\mathfrak{p}_3]^+ = 1`; for
+$`K = \mathbb{Q}(\sqrt{7})` it is $`[\mathfrak{p}_2]^+ = 1`, since $`3 + \sqrt{7}` is totally
+positive of norm $`2`. There is no uniform choice of $`S`, and the proof splits accordingly.
 
-* If some unit `u` makes `θu` totally positive up to sign, `S` is the set of prime factors of `d`.
-  This covers every imaginary quadratic field, where total positivity is vacuous, and every real
-  quadratic field admitting a unit of norm `-1`.
-* Otherwise every unit has norm `1`, so every unit is `±` a totally positive one; since a field with
-  a real place has unit rank `1`, where the squares have index `2 ^ (rank + 1) = 4`
-  (`NumberField.units_sq_index_eq`), some totally positive unit `ε` is not a square. Hilbert 90
-  turns `ε` into `z ≠ 0` with `σz = εz`; the ideal `(z)` is then ambiguous, so it is a positive
-  rational integer times a product of distinct ramified primes, and dividing out that rational
-  factor leaves `∏_{p ∈ S} 𝔭_p = (γ)` with `γ/σγ = ε⁻¹` totally positive. Were `S` empty, `γ` would
-  be a unit `v` with `σv = εv`, forcing `ε = (v⁻¹)²`, a square.
+* If some unit $`u` makes $`\theta u` totally positive up to sign, $`S` is the set of prime factors
+  of $`d`. This covers every imaginary quadratic field, where total positivity is vacuous, and every
+  real quadratic field admitting a unit of norm $`-1`.
+* Otherwise every unit has norm $`1`, so every unit is $`\pm` a totally positive one; since a field
+  with a real place has unit rank $`1`, where the squares have index
+  $`2^{\operatorname{rank} + 1} = 4` ({name}`NumberField.units_sq_index_eq`), some totally positive
+  unit $`\varepsilon` is not a square. Hilbert 90 turns $`\varepsilon` into $`z \ne 0` with
+  $`\sigma z = \varepsilon z`; the ideal $`(z)` is then ambiguous, so it is a positive rational
+  integer times a product of distinct ramified primes, and dividing out that rational factor leaves
+  $`\prod_{p \in S} \mathfrak{p}_p = (\gamma)` with $`\gamma / \sigma\gamma = \varepsilon^{-1}`
+  totally positive. Were $`S` empty, $`\gamma` would be a unit $`v` with
+  $`\sigma v = \varepsilon v`, forcing $`\varepsilon = (v^{-1})^2`, a square.
 
 Both branches are archimedean where the ordinary theory is not: what replaces the ordinary
 argument's use of total complexity is total positivity, exactly as in the narrow Hilbert-90 descent
-of `TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Narrow`.
+of {module}`TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Ambiguous.Narrow`.
 
-The classical source is F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2, and
-D. A. Cox, *Primes of the Form x² + ny²*, §6.A, where this is the "first inequality"
-`#Cl⁺/(Cl⁺)² ≤ 2 ^ (t - 1)` of the ambiguous class number formula.
+The classical source is F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2, and D.
+A. Cox, _Primes of the Form x² + ny²_, §6.A, where this is the "first inequality"
+$`\#\operatorname{Cl}^+/(\operatorname{Cl}^+)^2 \le 2^{t - 1}` of the ambiguous class number
+formula.
 
 ## Main results
 
-In the namespace `TauCeti.Multiquadratic`:
+In the namespace TauCeti.Multiquadratic:
 
-* `exists_nonempty_prod_narrowMk0_eq_one_of_unit`: the Hilbert-90 construction of a relation
-  from such a unit.
-* `exists_nonempty_prod_narrowMk0_eq_one`: the relation, for a quadratic field of either signature.
-* `natCard_closure_image_narrowMk0_le`: hence the narrow classes of the ramified primes generate a
-  subgroup of order at most `2 ^ (t - 1)`.
+* {forward (full := TauCeti.Multiquadratic.exists_nonempty_prod_narrowMk0_eq_one_of_unit)}`exists_nonempty_prod_narrowMk0_eq_one_of_unit`:
+  the Hilbert-90 construction of a relation from such a unit.
+* {forward (full := TauCeti.Multiquadratic.exists_nonempty_prod_narrowMk0_eq_one)}`exists_nonempty_prod_narrowMk0_eq_one`:
+  the relation, for a quadratic field of either signature.
+* {forward (full := TauCeti.Multiquadratic.natCard_closure_image_narrowMk0_le)}`natCard_closure_image_narrowMk0_le`:
+  hence the narrow classes of the ramified primes generate a subgroup of order at most $`2^{t - 1}`.
 -/
 
 public section
@@ -75,13 +86,15 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
 variable {Q : ℕ → (Ideal (𝓞 K))⁰}
 
-/-- **A totally positive unit that is not a conjugation ratio produces a relation.** Let `ε` be a
-totally positive unit of norm one such that `σv = εv` for no unit `v`. Hilbert 90 produces `z ≠ 0`
-with `σz = εz`, so the ideal `(z)` is ambiguous; the structure theorem writes it as a positive
-rational integer times a product `∏_{p ∈ S} 𝔭_p` of distinct ramified primes, and stripping the
-rational factor leaves `∏_{p ∈ S} 𝔭_p = (γ)` with `γ/σγ = ε⁻¹` totally positive. Hence `γ` or `-γ`
-is totally positive and the product has trivial *narrow* class. The set `S` is nonempty: were it
-empty, `γ` would be a unit `v` with `σv = εv`. -/
+/-- *A totally positive unit that is not a conjugation ratio produces a relation.* Let {lean}`ε` be
+a totally positive unit of norm one such that $`\sigma v = \varepsilon v` for no unit $`v`. Hilbert
+90 produces $`z \ne 0` with $`\sigma z = \varepsilon z`, so the ideal $`(z)` is ambiguous; the
+structure theorem writes it as a positive rational integer times a product
+$`\prod_{p \in S} \mathfrak{p}_p` of distinct ramified primes, and stripping the rational factor
+leaves $`\prod_{p \in S} \mathfrak{p}_p = (\gamma)` with $`\gamma / \sigma\gamma = \varepsilon^{-1}`
+totally positive. Hence $`\gamma` or $`-\gamma` is totally positive and the product has trivial
+_narrow_ class. The set $`S` is nonempty: were it empty, $`\gamma` would be a unit $`v` with
+$`\sigma v = \varepsilon v`. -/
 theorem exists_nonempty_prod_narrowMk0_eq_one_of_unit
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hprime : ∀ p ∈ ramifiedPrimes K, (Q p : Ideal (𝓞 K)).IsPrime)
@@ -140,21 +153,23 @@ theorem exists_nonempty_prod_narrowMk0_eq_one_of_unit
     exact absurd hσγ (hne v)
   · exact hSne
 
-/-- **An explicit relation of narrow genus theory.** For `K = ℚ(√d)` with `d` squarefree and
-`1 < |d|`, some *nonempty* set `S` of ramified primes has `∏_{p ∈ S} [𝔭_p]⁺ = 1` in `Cl⁺(K)`.
+/-- *An explicit relation of narrow genus theory.* For $`K = \mathbb{Q}(\sqrt{d})` with {lean}`d`
+squarefree and $`1 < |d|`, some _nonempty_ set $`S` of ramified primes has
+$`\prod_{p \in S} [\mathfrak{p}_p]^+ = 1` in $`\operatorname{Cl}^+(K)`.
 
-Which set works depends on `K`. If some unit `u` makes `θu` totally positive up to sign — in
-particular whenever `K` is imaginary, where the condition is vacuous, and whenever some unit has
-norm `-1` — then `S` is the set of prime factors of `d`, because `(θ) = ∏_{p ∣ d} 𝔭_p`. Otherwise
-`K` is real with every unit of norm one, and
-`exists_nonempty_prod_narrowMk0_eq_one_of_unit` builds `S` by Hilbert 90 from a totally
-positive unit that is not a square (`exists_isTotallyPositive_notMem_square`).
+Which set works depends on {lean}`K`. If some unit $`u` makes $`\theta u` totally positive up to
+sign — in particular whenever {lean}`K` is imaginary, where the condition is vacuous, and whenever
+some unit has norm $`-1` — then $`S` is the set of prime factors of {lean}`d`, because
+$`(\theta) = \prod_{p \mid d} \mathfrak{p}_p`. Otherwise {lean}`K` is real with every unit of norm
+one, and {name}`exists_nonempty_prod_narrowMk0_eq_one_of_unit` builds $`S` by Hilbert 90 from a
+totally positive unit that is not a square ({name}`exists_isTotallyPositive_notMem_square`).
 
-Unlike the ordinary relation `prod_classGroupMk0_eq_one`, which is the single identity
-`∏_{p ∣ d} [𝔭_p] = 1`, no *uniform* choice of `S` is available: for `K = ℚ(√3)` the relation is
-`[𝔭_2]⁺[𝔭_3]⁺ = 1` with `[𝔭_3]⁺ ≠ 1`, whereas for `K = ℚ(√7)` it is `[𝔭_2]⁺ = 1`. The hypothesis
-`1 < |d|` excludes `d = -1`, where the radicand has no prime factor and the first branch would
-produce the empty set. -/
+Unlike the ordinary relation {name}`prod_classGroupMk0_eq_one`, which is the single identity
+$`\prod_{p \mid d} [\mathfrak{p}_p] = 1`, no _uniform_ choice of $`S` is available: for
+$`K = \mathbb{Q}(\sqrt{3})` the relation is $`[\mathfrak{p}_2]^+[\mathfrak{p}_3]^+ = 1` with
+$`[\mathfrak{p}_3]^+ \ne 1`, whereas for $`K = \mathbb{Q}(\sqrt{7})` it is
+$`[\mathfrak{p}_2]^+ = 1`. The hypothesis $`1 < |d|` excludes $`d = -1`, where the radicand has no
+prime factor and the first branch would produce the empty set. -/
 theorem exists_nonempty_prod_narrowMk0_eq_one (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd : 1 < d.natAbs)
     (hprime : ∀ p ∈ ramifiedPrimes K, (Q p : Ideal (𝓞 K)).IsPrime)
@@ -206,14 +221,14 @@ theorem exists_nonempty_prod_narrowMk0_eq_one (hmin : minpoly ℤ θ = X ^ 2 - C
       linear_combination hvv
     exact ⟨v⁻¹, by rw [← mul_inv]; exact eq_inv_of_mul_eq_one_left hunit⟩
 
-/-- **The narrow classes of the ramified primes generate a subgroup of order at most
-`2 ^ (t - 1)`.** Let `s` be the finite set of ramified primes of `K = ℚ(√d)`, with `Q p` the prime
-of `𝓞 K` above `p`. Then the subgroup of `Cl⁺(K)` generated by their narrow classes has at most
-`2 ^ (t - 1)` elements, where `t = #s`.
+/-- *The narrow classes of the ramified primes generate a subgroup of order at most $`2^{t - 1}`.*
+Let {lean}`s` be the finite set of ramified primes of $`K = \mathbb{Q}(\sqrt{d})`, with $`Q(p)` the
+prime of {lean}`𝓞 K` above $`p`. Then the subgroup of $`\operatorname{Cl}^+(K)` generated by their
+narrow classes has at most $`2^{t - 1}` elements, where $`t = \#s`.
 
-The classes are involutions (`NarrowClassGroup.mk0_sq_eq_one_of_mem_ramifiedPrimes`), so the
+The classes are involutions ({name}`NarrowClassGroup.mk0_sq_eq_one_of_mem_ramifiedPrimes`), so the
 subgroup they generate is the set of sub-products; the relation
-`exists_nonempty_prod_narrowMk0_eq_one` removes one generator. -/
+{name}`exists_nonempty_prod_narrowMk0_eq_one` removes one generator. -/
 theorem natCard_closure_image_narrowMk0_le (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) (hd : 1 < d.natAbs)
     {s : Finset ℕ} (hs : (↑s : Set ℕ) = ramifiedPrimes K)

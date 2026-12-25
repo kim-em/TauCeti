@@ -8,54 +8,67 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.BlockTriangular
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over the adeles of a CM field
 
-The star structure on the finite adeles of a CM field `E` is complex conjugation
-`NumberField.IsCMField.finiteAdeleConj` (`NumberField.IsCMField.coe_finiteAdeleConj`). So the
-conjugate transpose `star M` of a square matrix over `𝔸_f` is the transpose of the entrywise
-conjugate `M.map (finiteAdeleConj E)`, the twisted transpose that congruence lemmas for a ring
-endomorphism `σ` (such as `Matrix.transpose_map_mul_mul_mul`) are stated with.
+The star structure on the finite adeles of a CM field $`E` is complex conjugation
+{name}`NumberField.IsCMField.finiteAdeleConj` ({name}`NumberField.IsCMField.coe_finiteAdeleConj`).
+So the conjugate transpose $`\operatorname{star}(M)` of a square matrix over $`\mathbb{A}_f` is the
+transpose of the entrywise conjugate $`\operatorname{map}(M, \operatorname{finiteAdeleConj}(E))`,
+the twisted transpose that congruence lemmas for a ring endomorphism $`\sigma` (such as
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Congruence")}`Matrix.transpose_map_mul_mul_mul`) are
+stated with.
 
-Writing an adelic matrix by its archimedean and finite components `M = (M_∞, M_f)`, the matrix `M`
-is **orthonormal and integral** (`TauCeti.IsOrthoIntegral`) if `M_∞ᴴ M_∞ = 1` and every entry of
-`M_f` lies in the integral finite adeles `Ô`. Since conjugation acts on `E_∞` place by place, the
-first condition is equivalent to the complex column Gram equation `M_wᴴ M_w = 1` at every infinite
-place `w` (`TauCeti.isOrthoIntegral_iff_forall_infinitePlace`).
+Writing an adelic matrix by its archimedean and finite components $`M = (M_{\infty}, M_f)`, the
+matrix $`M` is *orthonormal and integral* ({forward}`TauCeti.IsOrthoIntegral`) if
+$`M_{\infty}^{\mathsf{H}} M_{\infty} = 1` and every entry of $`M_f` lies in the integral finite
+adeles {forward_lean}`Ô`. Since conjugation acts on $`E_{\infty}` place by place, the first
+condition is equivalent to the complex column Gram equation $`M_w^{\mathsf{H}} M_w = 1` at every
+infinite place $`w` ({forward}`TauCeti.isOrthoIntegral_iff_forall_infinitePlace`).
 
-The property is stable under products (`TauCeti.IsOrthoIntegral.mul`), block sums
-(`TauCeti.IsOrthoIntegral.fromBlocks`), reindexing the rows along a bijection and choosing distinct
-columns (`TauCeti.IsOrthoIntegral.submatrix`), and holds for the identity
-(`TauCeti.IsOrthoIntegral.one`).
+The property is stable under products ({forward}`TauCeti.IsOrthoIntegral.mul`), block sums
+({forward}`TauCeti.IsOrthoIntegral.fromBlocks`), reindexing the rows along a bijection and choosing
+distinct columns ({forward}`TauCeti.IsOrthoIntegral.submatrix`), and holds for the identity
+({forward}`TauCeti.IsOrthoIntegral.one`).
 
-A left invertible frame over `E_∞` is made orthonormal by a change of basis that is block upper
-triangular for any ranking of its columns by a preorder
-(`TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`): this is
+A left invertible frame over $`E_{\infty}` is made orthonormal by a change of basis that is block
+upper triangular for any ranking of its columns by a preorder
+({forward}`TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`): this is
 block triangular Gram–Schmidt
-(`Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`) at each infinite
-place, glued through `TauCeti.infiniteAdeleHomeomorphPi`.
+({name}`Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`) at each infinite
+place, glued through {name}`TauCeti.infiniteAdeleHomeomorphPi`.
 
 ## Main results
 
-* `Matrix.conjTranspose_eq_transpose_map_finiteAdeleConj`: `Mᴴ = (M.map (finiteAdeleConj E))ᵀ`
-  for a rectangular `M`.
-* `Matrix.conjTranspose_apply_mem_integralAdeles`: `Mᴴ` is integral when `M` is.
-* `Matrix.star_eq_transpose_map_finiteAdeleConj`: `star M = (M.map (finiteAdeleConj E))ᵀ`.
-* `Matrix.conjTranspose_mul_self_eq_one_iff_forall_infinitePlace`: `Mᴴ * M = 1` over `E_∞` iff
-  `M_wᴴ * M_w = 1` in `ℂ` at every infinite place `w`.
-* `TauCeti.IsOrthoIntegral`: adelic matrices orthonormal at the infinite places and integral at the
-  finite places, with `TauCeti.isOrthoIntegral_iff_forall_infinitePlace` and closure lemmas
-  `one`, `mul`, `fromBlocks`, `submatrix`.
-* `TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`: block
-  triangular orthonormalization of a left invertible frame over `E_∞`.
+* {forward}`Matrix.conjTranspose_eq_transpose_map_finiteAdeleConj`:
+  $`M^{\mathsf{H}} = (\operatorname{map}(M, \operatorname{finiteAdeleConj}(E)))^{\mathsf{T}}` for a
+  rectangular $`M`.
+* {forward}`Matrix.conjTranspose_apply_mem_integralAdeles`: $`M^{\mathsf{H}}` is integral when $`M`
+  is.
+* {forward}`Matrix.star_eq_transpose_map_finiteAdeleConj`:
+  $`\operatorname{star}(M) = (\operatorname{map}(M, \operatorname{finiteAdeleConj}(E)))^{\mathsf{T}}`.
+* {forward}`Matrix.conjTranspose_mul_self_eq_one_iff_forall_infinitePlace`: $`M^{\mathsf{H}} M = 1`
+  over $`E_{\infty}` iff $`M_w^{\mathsf{H}} M_w = 1` in $`\mathbb{C}` at every infinite place $`w`.
+* {forward}`TauCeti.IsOrthoIntegral`: adelic matrices orthonormal at the infinite places and
+  integral at the finite places, with {forward}`TauCeti.isOrthoIntegral_iff_forall_infinitePlace`
+  and closure lemmas {forward (full := TauCeti.IsOrthoIntegral.one)}`one`,
+  {forward (full := TauCeti.IsOrthoIntegral.mul)}`mul`,
+  {forward (full := TauCeti.IsOrthoIntegral.fromBlocks)}`fromBlocks`,
+  {forward (full := TauCeti.IsOrthoIntegral.submatrix)}`submatrix`.
+* {forward}`TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`: block
+  triangular orthonormalization of a left invertible frame over $`E_{\infty}`.
 
 ## Attribution
 
-`TauCeti.IsOrthoIntegral` and its closure properties follow `New.Exchange.IsOrthoIntegral` and the
-lemmas in its namespace in `src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
-infinite places are evaluated one at a time; the formalization here is independent of that code.
+{forward}`TauCeti.IsOrthoIntegral` and its closure properties follow the grh-lean structure
+New.Exchange.IsOrthoIntegral and the lemmas in its namespace in
+[src/Lib/Weil/MixedModel/IsotropicSplitting.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/MixedModel/IsotropicSplitting.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
+the infinite places are evaluated one at a time; the formalization here is independent of that code.
 -/
 
 public section
@@ -68,14 +81,14 @@ namespace Matrix
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*}
 
 /-- The conjugate transpose of a rectangular matrix over the finite adeles of a CM field is the
-transpose of its entrywise complex conjugate `finiteAdeleConj`. -/
+transpose of its entrywise complex conjugate {name}`finiteAdeleConj`. -/
 theorem conjTranspose_eq_transpose_map_finiteAdeleConj {m : Type*} (M : Matrix m n 𝔸ᶠ[E]) :
     Mᴴ = (M.map (finiteAdeleConj E))ᵀ := by
   ext i j
   simp [finiteAdeleConj_apply]
 
 /-- The conjugate transpose of a matrix over the finite adeles of a CM field with entries in the
-integral finite adeles `Ô` has entries in `Ô`. -/
+integral finite adeles {forward_lean}`Ô` has entries in {forward_lean}`Ô`. -/
 theorem conjTranspose_apply_mem_integralAdeles {m : Type*} {M : Matrix m n 𝔸ᶠ[E]}
     (hM : ∀ i j, M i j ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (i : n) (j : m) :
     Mᴴ i j ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E := by
@@ -83,14 +96,14 @@ theorem conjTranspose_apply_mem_integralAdeles {m : Type*} {M : Matrix m n 𝔸�
   exact star_mem_integralAdeles_iff.2 (hM j i)
 
 /-- The conjugate transpose over the finite adeles of a CM field is the transpose of the entrywise
-complex conjugate `finiteAdeleConj`. -/
+complex conjugate {name}`finiteAdeleConj`. -/
 theorem star_eq_transpose_map_finiteAdeleConj (M : Matrix n n 𝔸ᶠ[E]) :
     star M = (M.map (finiteAdeleConj E : 𝔸ᶠ[E] →+* 𝔸ᶠ[E]))ᵀ := by
   simp [star_eq_conjTranspose, conjTranspose_eq_transpose_map_finiteAdeleConj]
 
-/-- **Placewise column Gram equation over the infinite adeles**: for any rectangular matrix `M`
-over the infinite adeles of an algebraic CM field, `Mᴴ * M = 1` if and only if at every infinite
-place `w` its complex image `M_w` satisfies `M_wᴴ * M_w = 1`. -/
+/-- *Placewise column Gram equation over the infinite adeles*: for any rectangular matrix {lean}`M`
+over the infinite adeles of an algebraic CM field, {lean}`Mᴴ * M = 1` if and only if at every
+infinite place $`w` its complex image $`M_w` satisfies $`M_w^{\mathsf{H}} M_w = 1`. -/
 theorem conjTranspose_mul_self_eq_one_iff_forall_infinitePlace
     {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
     {m n : Type*} [Fintype m] [DecidableEq n]
@@ -126,9 +139,11 @@ section Orthonormalization
 variable {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
   {ι p α : Type*} [Fintype ι] [Fintype p] [DecidableEq p] [Preorder α]
 
-/-- **Block triangular orthonormalization over `E_∞`.** A left invertible frame
-`X : Matrix ι p E_∞` becomes orthonormal, `(X b)ᴴ (X b) = 1`, after right multiplication by some
-`b ∈ GL_p(E_∞)` block upper triangular for a ranking `wt` of its columns by a preorder. -/
+/-- *Block triangular orthonormalization over $`E_{\infty}`.* A left invertible frame
+$`X \in \operatorname{Matrix}_{\iota \times p}(E_{\infty})` becomes orthonormal,
+$`(X b)^{\mathsf{H}} (X b) = 1`, after right multiplication by some
+$`b \in \operatorname{GL}_p(E_{\infty})` block upper triangular for a ranking {lean}`wt` of its
+columns by a preorder. -/
 theorem exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one
     (wt : p → α) {X : Matrix ι p (InfiniteAdeleRing E)} {L : Matrix p ι (InfiniteAdeleRing E)}
     (hL : L * X = 1) :
@@ -164,18 +179,20 @@ end Orthonormalization
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {l m n o : Type*} [Fintype m] [DecidableEq n] [DecidableEq o]
 
-/-- An adelic matrix `M = (M_∞, M_f)` is **orthonormal and integral** if `M_∞ᴴ M_∞ = 1`, that is
-its columns are orthonormal for the standard positive definite hermitian form at every infinite
-place, and every entry of `M_f` lies in the integral finite adeles `Ô`. -/
+/-- An adelic matrix $`M = (M_{\infty}, M_f)` is *orthonormal and integral* if
+$`M_{\infty}^{\mathsf{H}} M_{\infty} = 1`, that is its columns are orthonormal for the standard
+positive definite hermitian form at every infinite place, and every entry of $`M_f` lies in the
+integral finite adeles {forward_lean}`Ô`. -/
 structure IsOrthoIntegral (M : Matrix m n (InfiniteAdeleRing E) × Matrix m n 𝔸ᶠ[E]) : Prop where
-  /-- At the infinite places the columns are orthonormal: `M_∞ᴴ M_∞ = 1`. -/
+  /-- At the infinite places the columns are orthonormal: $`M_{\infty}^{\mathsf{H}} M_{\infty} = 1`.
+-/
   conjTranspose_mul_self : M.1ᴴ * M.1 = 1
   /-- At the finite places the entries are integral. -/
   mem_integralAdeles (i : m) (j : n) : M.2 i j ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E
 
-/-- An adelic matrix `M = (M_∞, M_f)` is orthonormal and integral if and only if at every infinite
-place `w` the complex matrix `M_w` has orthonormal columns (`M_wᴴ M_w = 1`) and every entry of
-`M_f` lies in the integral finite adeles `Ô`. -/
+/-- An adelic matrix $`M = (M_{\infty}, M_f)` is orthonormal and integral if and only if at every
+infinite place $`w` the complex matrix $`M_w` has orthonormal columns ($`M_w^{\mathsf{H}} M_w = 1`)
+and every entry of $`M_f` lies in the integral finite adeles {forward_lean}`Ô`. -/
 theorem isOrthoIntegral_iff_forall_infinitePlace
     (M : Matrix m n (InfiniteAdeleRing E) × Matrix m n 𝔸ᶠ[E]) :
     IsOrthoIntegral M ↔
@@ -197,7 +214,7 @@ theorem one [Fintype n] :
   mem_integralAdeles i j :=
     one_mem (FiniteAdeleRing.integralAdeles (𝓞 E) E).toSubring.matrix i j
 
-/-- **Products**: the product of two orthonormal and integral adelic matrices is orthonormal and
+/-- *Products*: the product of two orthonormal and integral adelic matrices is orthonormal and
 integral. -/
 theorem mul [Fintype n] {M : Matrix m n (InfiniteAdeleRing E) × Matrix m n 𝔸ᶠ[E]}
     {N : Matrix n o (InfiniteAdeleRing E) × Matrix n o 𝔸ᶠ[E]} (hM : IsOrthoIntegral M)
@@ -210,7 +227,7 @@ theorem mul [Fintype n] {M : Matrix m n (InfiniteAdeleRing E) × Matrix m n 𝔸
     rw [Matrix.mul_apply]
     exact sum_mem fun k _ ↦ mul_mem (hM.mem_integralAdeles i k) (hN.mem_integralAdeles k j)
 
-/-- **Block sums**: the block-diagonal sum of two orthonormal and integral adelic matrices is
+/-- *Block sums*: the block-diagonal sum of two orthonormal and integral adelic matrices is
 orthonormal and integral. -/
 theorem fromBlocks {l' o' : Type*} [Fintype l'] [DecidableEq o']
     {M : Matrix m n (InfiniteAdeleRing E) × Matrix m n 𝔸ᶠ[E]}
@@ -228,7 +245,7 @@ theorem fromBlocks {l' o' : Type*} [Fintype l'] [DecidableEq o']
     | .inr _, .inl _ => zero_mem _
     | .inr i, .inr j => hN.mem_integralAdeles i j
 
-/-- **Reindexing and choosing columns**: reindexing the rows of an orthonormal and integral adelic
+/-- *Reindexing and choosing columns*: reindexing the rows of an orthonormal and integral adelic
 matrix along a bijection and choosing distinct columns gives an orthonormal and integral adelic
 matrix. -/
 theorem submatrix [Fintype l]

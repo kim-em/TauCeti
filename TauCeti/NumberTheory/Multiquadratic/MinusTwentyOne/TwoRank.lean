@@ -9,28 +9,35 @@ public import TauCeti.NumberTheory.Multiquadratic.Quadratic.TwoRank
 public import TauCeti.NumberTheory.Multiquadratic.MinusTwentyOne.Basic
 import TauCeti.Algebra.Group.ElementaryTwoQuotient.KleinFour
 import TauCeti.NumberTheory.Multiquadratic.MinusTwentyOne.ClassNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `2`-rank of the class group of `ℚ(√-21)`
+# The $`2`-rank of the class group of $`\mathbb{Q}(\sqrt{-}21)`
 
-Applying the genus-theoretic `2`-rank formula `2-rank Cl(K) = t - 1` to `K = ℚ(√-21)`. The
-fundamental discriminant is `-84 = (-4) · (-3) · (-7)`, a product of three prime discriminants, so
-`t = 3` rational primes ramify (`2`, `3` and `7`) and the `2`-rank of the class group is `2`.
+Applying the genus-theoretic $`2`-rank formula $`2-\operatorname{rank} \operatorname{Cl}(K) = t - 1`
+to $`K = \mathbb{Q}(\sqrt{-}21)`. The fundamental discriminant is
+$`-84 = (-4) \cdot (-3) \cdot (-7)`, a product of three prime discriminants, so $`t = 3` rational
+primes ramify ($`2`, $`3` and $`7`) and the $`2`-rank of the class group is $`2`.
 
-Combined with `NumberField.classNumber ℚ(√-21) = 4` (`MinusTwentyOne/ClassNumber.lean`), this
-determines the group structure: a commutative group of order `4` and `2`-rank `2` is a Klein
-four-group (`TauCeti.isKleinFour_of_card_eq_four_of_twoRank_eq_two`), so `Cl ≅ (ℤ/2ℤ)²`. This
-is not an independent check — the class-number proof itself uses the ramified-prime lower bound
-`ncard_ramifiedPrimes_sub_one_le_twoRank` to get divisibility by `4`.
+Combined with $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{-21})) = 4`
+({module}`TauCeti.NumberTheory.Multiquadratic.MinusTwentyOne.ClassNumber`), this determines the
+group structure: a commutative group of order $`4` and $`2`-rank $`2` is a Klein four-group
+({name}`TauCeti.isKleinFour_of_card_eq_four_of_twoRank_eq_two`), so
+$`\operatorname{Cl} \cong (\mathbb{Z}/2\mathbb{Z})^2`. This is not an independent check — the
+class-number proof itself uses the ramified-prime lower bound
+{name (full := TauCeti.Multiquadratic.ncard_ramifiedPrimes_sub_one_le_twoRank)}`ncard_ramifiedPrimes_sub_one_le_twoRank`
+to get divisibility by $`4`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.twoRank_eq_two_of_minpoly_eq_X_sq_add_twenty_one`: the
+* {forward}`TauCeti.Multiquadratic.twoRank_eq_two_of_minpoly_eq_X_sq_add_twenty_one`: the
   presentation-independent statement.
-* `TauCeti.Multiquadratic.twoRank_adjoinRoot_sqrt_neg_twenty_one_eq_two`: on the concrete model
-  `AdjoinRoot (X² + 21)`.
-* `TauCeti.Multiquadratic.nonempty_classGroup_adjoinRoot_sqrt_neg_twenty_one_mulEquiv_zmod_two_sq`:
-  on the concrete model, the class group is isomorphic to `(ℤ/2ℤ)²`.
+* {forward}`TauCeti.Multiquadratic.twoRank_adjoinRoot_sqrt_neg_twenty_one_eq_two`: on the concrete
+  model $`\operatorname{AdjoinRoot}(X^2 + 21)`.
+* {forward}`TauCeti.Multiquadratic.nonempty_classGroup_adjoinRoot_sqrt_neg_twenty_one_mulEquiv_zmod_two_sq`:
+  on the concrete model, the class group is isomorphic to $`(\mathbb{Z}/2\mathbb{Z})^2`.
 -/
 
 public section
@@ -42,10 +49,11 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K}
 
-/-- **The `2`-rank of the class group of `ℚ(√-21)` is `2`.** Its fundamental discriminant `-84`
-factors as `(-4) · (-3) · (-7)` into three prime discriminants, so three rational primes ramify
-(`t = 3`) and `2-rank Cl = t - 1 = 2`. With `NumberField.classNumber ℚ(√-21) = 4` this pins down
-`Cl ≅ (ℤ/2ℤ)²`. -/
+/-- *The $`2`-rank of the class group of $`\mathbb{Q}(\sqrt{-}21)` is $`2`.* Its fundamental
+discriminant $`-84` factors as $`(-4) \cdot (-3) \cdot (-7)` into three prime discriminants, so
+three rational primes ramify ($`t = 3`) and $`2-\operatorname{rank} \operatorname{Cl} = t - 1 = 2`.
+With $`\operatorname{classNumber}(\mathbb{Q}(\sqrt{-21})) = 4` this pins down
+$`\operatorname{Cl} \cong (\mathbb{Z}/2\mathbb{Z})^2`. -/
 theorem twoRank_eq_two_of_minpoly_eq_X_sq_add_twenty_one
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     ClassGroup.twoRank (𝓞 K) = 2 := by
@@ -70,18 +78,20 @@ theorem twoRank_eq_two_of_minpoly_eq_X_sq_add_twenty_one
   rw [twoRank_eq_ncard_ramifiedPrimes_sub_one hmin hgen squarefree_neg_twenty_one (by norm_num),
     hncard]
 
-/-- **Worked example.** The concrete number field `AdjoinRoot (X² + 21)`, modelling `ℚ(√-21)`, has
-class-group `2`-rank `2`. Not `@[simp]`: the `@[simp]` lemma `twoRank_def` unfolds the left-hand
-side `twoRank _`, so this closed form is not in simp-normal form (`simpNF` rejects it), unlike the
-non-unfolded `classNumber` companion. -/
+/-- *Worked example.* The concrete number field $`\operatorname{AdjoinRoot}(X^2 + 21)`, modelling
+$`\mathbb{Q}(\sqrt{-}21)`, has class-group $`2`-rank $`2`. Not {attr}`@[simp]`: the {attr}`@[simp]`
+lemma {name}`twoRank_def` unfolds the left-hand side
+{lean}`ClassGroup.twoRank (𝓞 (AdjoinRoot (X ^ 2 - C (-21 : ℚ))))`, so this closed form is not in
+simp-normal form ({name}`Batteries.Linter.simpNF` rejects it), unlike the non-unfolded
+{name}`classNumber` companion. -/
 theorem twoRank_adjoinRoot_sqrt_neg_twenty_one_eq_two :
     ClassGroup.twoRank (𝓞 (AdjoinRoot (X ^ 2 - C (-21 : ℚ)))) = 2 := by
   obtain ⟨θ, hmin, hgen⟩ := NumberField.exists_minpoly_eq_X_sq_add_twenty_one_and_adjoin_eq_top
   exact twoRank_eq_two_of_minpoly_eq_X_sq_add_twenty_one hmin hgen
 
-/-- **The class group of `ℚ(√-21)` is `(ℤ/2ℤ)²`.** For any presentation by an integral
-generator with minimal polynomial `X² + 21`, its ideal class group is isomorphic to the Klein four
-group. -/
+/-- *The class group of $`\mathbb{Q}(\sqrt{-}21)` is $`(\mathbb{Z}/2\mathbb{Z})^2`.* For any
+presentation by an integral generator with minimal polynomial $`X^2 + 21`, its ideal class group is
+isomorphic to the Klein four group. -/
 theorem nonempty_classGroup_mulEquiv_zmod_two_sq_of_minpoly_eq_X_sq_add_twenty_one
     (hmin : minpoly ℤ θ = X ^ 2 - C (-21 : ℤ)) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     Nonempty (ClassGroup (𝓞 K) ≃* Multiplicative (ZMod 2 × ZMod 2)) := by
@@ -94,8 +104,8 @@ theorem nonempty_classGroup_mulEquiv_zmod_two_sq_of_minpoly_eq_X_sq_add_twenty_o
   have := TauCeti.isKleinFour_of_card_eq_four_of_twoRank_eq_two hcard hrank
   exact IsKleinFour.nonempty_mulEquiv
 
-/-- **Worked example.** The ideal class group of the concrete number-field model
-`AdjoinRoot (X² + 21)` is isomorphic to `(ℤ/2ℤ)²`. -/
+/-- *Worked example.* The ideal class group of the concrete number-field model
+$`\operatorname{AdjoinRoot}(X^2 + 21)` is isomorphic to $`(\mathbb{Z}/2\mathbb{Z})^2`. -/
 theorem nonempty_classGroup_adjoinRoot_sqrt_neg_twenty_one_mulEquiv_zmod_two_sq :
     Nonempty
       (ClassGroup (𝓞 (AdjoinRoot (X ^ 2 - C (-21 : ℚ)))) ≃*

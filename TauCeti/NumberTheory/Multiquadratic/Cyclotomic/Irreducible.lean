@@ -13,24 +13,27 @@ import TauCeti.NumberTheory.Cyclotomic.QuadraticBaseChange
 import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.Conductor
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic polynomials over quadratic number fields
 
-The conductor of `ℚ(√D)` for a fundamental discriminant `D ≠ 1` decides whether a cyclotomic
-polynomial remains irreducible over that field: `Φₙ` stays irreducible exactly when `|D| ∤ n`.
-In particular, adjoining a primitive root of unity of order coprime to an odd prime `p ≡ 3 mod 4`
-to `ℚ(√−p)` gives a cyclotomic extension of the full degree `φ(n)`.
+The conductor of $`\mathbb{Q}(\sqrt{D})` for a fundamental discriminant $`D \ne 1` decides whether a
+cyclotomic polynomial remains irreducible over that field: $`\Phi_n` stays irreducible exactly when
+$`|D| \nmid n`. In particular, adjoining a primitive root of unity of order coprime to an odd prime
+$`p \equiv 3 \pmod 4` to $`\mathbb{Q}(\sqrt{-}p)` gives a cyclotomic extension of the full degree
+$`\varphi(n)`.
 
-The conductor input is `TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_dvd`, which uses
-quadratic Gauss sums; see also Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+The conductor input is {name}`TauCeti.Multiquadratic.mem_adjoin_simple_iff_natAbs_dvd`, which uses
+quadratic Gauss sums; see also Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public section
 
 open IntermediateField Polynomial TauCeti.Multiquadratic
 
-/-- For a fundamental discriminant `D ≠ 1`, the `n`-th cyclotomic polynomial is irreducible over
-`ℚ(√D)` if and only if `|D|` does not divide `n`. -/
+/-- For a fundamental discriminant $`D \ne 1`, the {lean}`n`-th cyclotomic polynomial is irreducible
+over $`\mathbb{Q}(\sqrt{D})` if and only if $`|D|` does not divide {lean}`n`. -/
 theorem Int.IsFundamentalDiscr.irreducible_cyclotomic_adjoin_sqrt_iff_not_dvd
     {L : Type*} [Field L] [CharZero L] {n : ℕ} {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (hD₁ : D ≠ 1) {x : L} (hx : x ^ 2 = (D : L)) :
@@ -52,7 +55,8 @@ theorem Int.IsFundamentalDiscr.irreducible_cyclotomic_adjoin_sqrt_iff_not_dvd
   rw [← he, hζ.irreducible_cyclotomic_adjoin_sq_iff_notMem (cyclotomic.irreducible_rat hn) hx''
     (hD.not_isSquare_rat hD₁), mem_adjoin_simple_iff_natAbs_dvd hn hζ hD hx']
 
-/-- For a prime `p ≡ 3 mod 4`, `Φₙ` is irreducible over `ℚ(√−p)` exactly when `p ∤ n`. -/
+/-- For a prime $`p \equiv 3 \pmod 4`, $`\Phi_n` is irreducible over $`\mathbb{Q}(\sqrt{-}p)`
+exactly when $`p \nmid n`. -/
 theorem Nat.Prime.irreducible_cyclotomic_adjoin_sqrt_neg_prime_iff
     {L : Type*} [Field L] [CharZero L] {n p : ℕ} (hp : p.Prime) (hp₄ : p % 4 = 3)
     {x : L} (hx : x ^ 2 = -(p : L)) :

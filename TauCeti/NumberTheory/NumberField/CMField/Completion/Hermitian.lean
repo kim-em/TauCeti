@@ -11,6 +11,8 @@ import TauCeti.LinearAlgebra.Matrix.Hermitian.LocalRing
 import TauCeti.NumberTheory.NumberField.CMField.Completion.Norm
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 
+set_option doc.verso true
+
 /-!
 # Orthonormal bases at finite places fixed by conjugation
 
@@ -20,7 +22,7 @@ norm theorem and Gram–Schmidt over a local ring supply the change of basis.
 
 ## References
 
-* R. Jacobowitz, *Hermitian forms over local fields*, Amer. J. Math. 84 (1962), 441–465.
+* R. Jacobowitz, _Hermitian forms over local fields_, Amer. J. Math. 84 (1962), 441–465.
 -/
 
 public section
@@ -32,9 +34,9 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-/-- **Orthonormal bases at a place fixed by conjugation.** At an odd place unramified over
+/-- *Orthonormal bases at a place fixed by conjugation.* At an odd place unramified over
 the maximal real subfield, a unimodular hermitian matrix over the completion integers admits an
-orthonormal basis for the star structure `adicCompletionIntegersStarRing`. -/
+orthonormal basis for the star structure {name}`adicCompletionIntegersStarRing`. -/
 theorem exists_conjTranspose_mul_mul_eq_one_of_conjPlace_eq
     (w : HeightOneSpectrum (𝓞 E)) (h : w.conjPlace = w) (h2 : (2 : 𝓞 E) ∉ w.asIdeal)
     (hne : ∃ x, ringOfIntegersComplexConj E x - x ∉ w.asIdeal) :

@@ -11,69 +11,77 @@ public import TauCeti.NumberTheory.MulChar.Basic
 public import TauCeti.NumberTheory.MulChar.Duality
 import TauCeti.Algebra.Group.Units.PowEq
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality relations for multiplicative characters
 
-Let `M` be a commutative monoid with finitely many units and `R` a domain with enough roots of
-unity, such as `ℂ`. Mathlib's `MulChar.sum_eq_zero_of_ne_one` and `MulChar.sum_one_eq_card_units`
-sum one character over a finite `M` (Tau Ceti's `MulChar.sum_eq_ite` joins them), and
-Mathlib's `DirichletCharacter.sum_characters_eq` sums all Dirichlet characters at one point. Tau
-Ceti's `CommGroup.sum_monoidHom_apply_eq_ite`, `CommGroup.sum_inv_mul_monoidHom_apply_eq_ite` and
-`CommGroup.sum_inv_smul_sum_smul` sum the characters `G →* Rˣ` of a finite commutative group. This
-file states these sums for the characters `MulChar M R`, through `MulChar.equivToUnitHom`, in the
-forms that character sums over a finite field use.
+Let $`M` be a commutative monoid with finitely many units and $`R` a domain with enough roots of
+unity, such as $`\mathbb{C}`. Mathlib's {name}`MulChar.sum_eq_zero_of_ne_one` and
+{name}`MulChar.sum_one_eq_card_units` sum one character over a finite $`M` (Tau Ceti's
+{name}`MulChar.sum_eq_ite` joins them), and Mathlib's
+{name (scope := "Mathlib.NumberTheory.DirichletCharacter.Orthogonality")}`DirichletCharacter.sum_characters_eq`
+sums all Dirichlet characters at one point. Tau Ceti's {name}`CommGroup.sum_monoidHom_apply_eq_ite`,
+{name}`CommGroup.sum_inv_mul_monoidHom_apply_eq_ite` and {name}`CommGroup.sum_inv_smul_sum_smul` sum
+the characters (monoid homomorphisms from $`G` to $`R^x`) of a finite commutative group. This file
+states these sums for the characters {name}`MulChar` from $`M` to $`R`, through
+{name}`MulChar.equivToUnitHom`, in the forms that character sums over a finite field use.
 
-The characters trivial on a subgroup `H` of `Mˣ` are the characters of `Mˣ ⧸ H`. If `H` has finite
-index, there are finitely many of them, and their values at a unit `u` sum to the index of `H` if
-`u ∈ H` and to zero otherwise. This needs enough roots of unity in `R` only for the exponent of
-`Mˣ ⧸ H`, and it holds also when `Mˣ` is infinite. When the type `MulChar M R` is finite, the same
-sum is a sum over a filter of all characters. For the subgroup of `d`-th powers, the characters
-trivial on `H` are the characters `χ` with `χ ^ d = 1`, and the sum is the number of `d`-th roots of
-`u` in `Mˣ`; for a finite field and `d ≠ 0` this gives the classical count of solutions of
-`y ^ d = c`.
+The characters trivial on a subgroup $`H` of $`M^x` are the characters of $`M^x / H`. If $`H` has
+finite index, there are finitely many of them, and their values at a unit $`u` sum to the index of
+$`H` if $`u \in H` and to zero otherwise. This needs enough roots of unity in $`R` only for the
+exponent of $`M^x / H`, and it holds also when $`M^x` is infinite. When the type {name}`MulChar`
+from $`M` to $`R` is finite, the same sum is a sum over a filter of all characters. For the subgroup
+of $`d`-th powers, the characters trivial on $`H` are the characters $`\chi` with $`\chi^d = 1`, and
+the sum is the number of $`d`-th roots of $`u` in $`M^x`; for a finite field and $`d \ne 0` this
+gives the classical count of solutions of $`y^d = c`.
 
 Throughout, a cardinality or an index on the right of an identity is a natural number cast into the
-coefficient ring `R`. In positive characteristic the identities determine these numbers only modulo
-the characteristic; with values in `ℂ` they are exact counts.
+coefficient ring $`R`. In positive characteristic the identities determine these numbers only modulo
+the characteristic; with values in $`\mathbb{C}` they are exact counts.
 
 ## Main results
 
-* `Subgroup.sum_subtype_mulChar_apply_eq_ite`: for `H` of finite index, the values at a unit `u`
-  of the characters trivial on `H` sum to the cast of `H.index` if `u ∈ H` and to zero otherwise.
-  The sum is over the subtype of these characters, which is finite
-  (`Subgroup.finite_subtype_mulChar`).
-* `Subgroup.sum_filter_mulChar_apply_eq_ite`: the same sum as a filter of a finite type
-  `MulChar M R`.
-The next four results need enough roots of unity in `R` for the exponent of `Mˣ`.
+* {forward}`Subgroup.sum_subtype_mulChar_apply_eq_ite`: for $`H` of finite index, the values at a
+  unit $`u` of the characters trivial on $`H` sum to the cast of $`[M^x : H]` if $`u \in H` and to
+  zero otherwise. The sum is over the subtype of these characters, which is finite
+  ({forward}`Subgroup.finite_subtype_mulChar`).
+* {forward}`Subgroup.sum_filter_mulChar_apply_eq_ite`: the same sum as a filter of a finite type
+  {name}`MulChar` from $`M` to $`R`.
+The next four results need enough roots of unity in $`R` for the exponent of $`M^x`.
 
-* `TauCeti.sum_mulChar_apply_eq_ite`: `∑ χ, χ a` is the cast of `#Mˣ` if `a = 1` and zero
-  otherwise.
-* `Units.sum_inv_mul_mulChar_apply_eq_ite`: for a unit `v`, `∑ χ, χ⁻¹ v * χ a` is the cast of
-  `#Mˣ` if `a = v` and zero otherwise.
-* `TauCeti.card_units_mul_apply_eq_sum_mulChar_units`: the Fourier expansion of a function `φ` on
-  `Mˣ`, `#Mˣ · φ u = ∑ χ, χ u ∑_{y ∈ Mˣ} φ y χ⁻¹ y`.
-* `TauCeti.card_units_mul_apply_eq_sum_mulChar`: the same expansion for a function `φ` on a finite
-  `M`, with the inner sum over all `y ∈ M`.
+* {forward}`TauCeti.sum_mulChar_apply_eq_ite`: $`\sum_\chi \chi(a)` is the cast of $`\# M^x` if
+  $`a = 1` and zero otherwise.
+* {forward}`Units.sum_inv_mul_mulChar_apply_eq_ite`: for a unit $`v`,
+  $`\sum_\chi \chi^{-1}(v) \cdot \chi(a)` is the cast of $`\# M^x` if $`a = v` and zero otherwise.
+* {forward}`TauCeti.card_units_mul_apply_eq_sum_mulChar_units`: the Fourier expansion of a function
+  $`\varphi` on $`M^x`,
+  $`\# M^x \cdot \varphi(u) = \sum_\chi \chi(u) \sum_{y \in M^x} \varphi(y) \chi^{-1}(y)`.
+* {forward}`TauCeti.card_units_mul_apply_eq_sum_mulChar`: the same expansion for a function
+  $`\varphi` on a finite $`M`, with the inner sum over all $`y \in M`.
 
-Over a field `K` with enough roots of unity for the exponent of `Mˣ`, the cast of `#Mˣ` is nonzero
-(`TauCeti.natCast_card_ne_zero_of_hasEnoughRootsOfUnity`).
+Over a field $`K` with enough roots of unity for the exponent of $`M^x`, the cast of $`\# M^x` is
+nonzero ({name}`TauCeti.natCast_card_ne_zero_of_hasEnoughRootsOfUnity`).
 
-* `TauCeti.apply_eq_inv_card_units_mul_sum_mulChar_units` and
-  `TauCeti.apply_eq_inv_card_units_mul_sum_mulChar`: the normalized expansions
-  `φ u = #Mˣ⁻¹ ∑ χ, χ u ∑ y, φ y (χ y)⁻¹`, for `φ` on `Mˣ` with `y ∈ Mˣ`, and for `φ` on a finite
-  `M` with `y ∈ M`.
-* `TauCeti.sum_filter_mulChar_pow_eq_one_apply_eq_card_pow_eq`: the values at a unit `u` of the
-  characters `χ` with `χ ^ d = 1` sum to the cast of the number of `y ∈ Mˣ` with `y ^ d = u`.
-* `TauCeti.sum_comp_pow_eq_sum_filter_mulChar`: a sum of a function on `d`-th powers in the
-  units is the sum of its twists by the characters of order dividing `d`.
-* `TauCeti.sum_filter_mulChar_pow_eq_apply_eq_sum_filter_pow_eq`: with enough roots of unity for
-  the exponent of `Mˣ`, the values at `a` of the characters `χ` with `χ ^ d = ρ` sum to
-  `∑_{x ^ d = a} ρ x`, for a character `ρ` of a finite `M` and every `a ∈ M`.
-* `TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`: for a finite field `F`, `d ≠ 0`, and a
-  coefficient domain with enough roots of unity for the exponent of `Fˣ ⧸ (Fˣ) ^ d`, the cast of
-  the number of solutions of `y ^ d = c` in `F` is `1 + ∑_{χ ^ d = 1, χ ≠ 1} χ c`, also at
-  `c = 0`. It holds for every finite commutative group with zero.
+* {forward}`TauCeti.apply_eq_inv_card_units_mul_sum_mulChar_units` and
+  {forward}`TauCeti.apply_eq_inv_card_units_mul_sum_mulChar`: the normalized expansions
+  $`\varphi(u) = (\# M^x)^{-1} \sum_\chi \chi(u) \sum_y \varphi(y) (\chi(y))^{-1}`, for $`\varphi`
+  on $`M^x` with $`y \in M^x`, and for $`\varphi` on a finite $`M` with $`y \in M`.
+* {forward}`TauCeti.sum_filter_mulChar_pow_eq_one_apply_eq_card_pow_eq`: the values at a unit $`u`
+  of the characters $`\chi` with $`\chi^d = 1` sum to the cast of the number of $`y \in M^x` with
+  $`y^d = u`.
+* {forward}`TauCeti.sum_comp_pow_eq_sum_filter_mulChar`: a sum of a function on $`d`-th powers in
+  the units is the sum of its twists by the characters of order dividing $`d`.
+* {forward}`TauCeti.sum_filter_mulChar_pow_eq_apply_eq_sum_filter_pow_eq`: with enough roots of
+  unity for the exponent of $`M^x`, the values at $`a` of the characters $`\chi` with
+  $`\chi^d = \rho` sum to $`\sum_{x^d = a} \rho x`, for a character $`\rho` of a finite $`M` and
+  every $`a \in M`.
+* {forward}`TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`: for a finite field $`F`, $`d \ne 0`,
+  and a coefficient domain with enough roots of unity for the exponent of $`F^x / (F^x)^d`, the cast
+  of the number of solutions of $`y^d = c` in $`F` is $`1 + \sum_{\chi^d = 1, \chi \ne 1} \chi c`,
+  also at $`c = 0`. It holds for every finite commutative group with zero.
 -/
 
 public section
@@ -87,18 +95,18 @@ namespace Subgroup
 
 omit [Finite Mˣ] [Fintype (MulChar M R)] in
 /-- A subgroup of finite index has finitely many characters trivial on it, since they are the
-characters of the finite group `Mˣ ⧸ H`. -/
+characters of the finite group $`M^x / H`. -/
 instance finite_subtype_mulChar (H : Subgroup Mˣ) [Finite (Mˣ ⧸ H)] :
     Finite {χ : MulChar M R // ∀ h ∈ H, χ h = 1} :=
   Finite.of_equiv _ (MulChar.subtypeTrivialOnEquivQuotientToUnitHom H).symm
 
 omit [Finite Mˣ] [Fintype (MulChar M R)] in
-/-- **Orthogonality for the characters trivial on a subgroup.** For a subgroup `H` of `Mˣ` of
-finite index, the values at a unit `u` of the characters trivial on `H` sum to the cast of the
-index of `H` if `u ∈ H` and to zero otherwise. The sum is over the subtype of these characters, so
-`Mˣ` and `MulChar M R` can be infinite. These characters are the characters of `Mˣ ⧸ H`, so this is
-`CommGroup.sum_monoidHom_apply_eq_ite` on `Mˣ ⧸ H`, and `R` needs enough roots of unity only for
-the exponent of `Mˣ ⧸ H`. -/
+/-- *Orthogonality for the characters trivial on a subgroup.* For a subgroup {lean}`H` of $`M^x` of
+finite index, the values at a unit {lean}`u` of the characters trivial on {lean}`H` sum to the cast
+of the index of {lean}`H` if $`u \in H` and to zero otherwise. The sum is over the subtype of these
+characters, so $`M^x` and {lean}`MulChar M R` can be infinite. These characters are the characters
+of $`M^x / H`, so this is {name}`CommGroup.sum_monoidHom_apply_eq_ite` on $`M^x / H`, and {lean}`R`
+needs enough roots of unity only for the exponent of $`M^x / H`. -/
 @[simp]
 theorem sum_subtype_mulChar_apply_eq_ite (H : Subgroup Mˣ) [Finite (Mˣ ⧸ H)]
     [HasEnoughRootsOfUnity R (Monoid.exponent (Mˣ ⧸ H))] (u : Mˣ) [Decidable (u ∈ H)]
@@ -113,11 +121,11 @@ theorem sum_subtype_mulChar_apply_eq_ite (H : Subgroup Mˣ) [Finite (Mˣ ⧸ H)]
   simp only [QuotientGroup.eq_one_iff, index_eq_card]
 
 omit [Finite Mˣ] in
-/-- **Orthogonality for the characters trivial on a subgroup, as a filtered sum.** For a finite
-type `MulChar M R` and a subgroup `H` of `Mˣ` of finite index, the values at a unit `u` of the
-characters trivial on `H` sum to the cast of the index of `H` if `u ∈ H` and to zero otherwise.
-This is `Subgroup.sum_subtype_mulChar_apply_eq_ite` with the sum over a filter of all
-characters. -/
+/-- *Orthogonality for the characters trivial on a subgroup, as a filtered sum.* For a finite type
+{lean}`MulChar M R` and a subgroup {lean}`H` of $`M^x` of finite index, the values at a unit
+{lean}`u` of the characters trivial on {lean}`H` sum to the cast of the index of {lean}`H` if
+$`u \in H` and to zero otherwise. This is {name}`Subgroup.sum_subtype_mulChar_apply_eq_ite` with the
+sum over a filter of all characters. -/
 @[simp]
 theorem sum_filter_mulChar_apply_eq_ite (H : Subgroup Mˣ) [Finite (Mˣ ⧸ H)]
     [HasEnoughRootsOfUnity R (Monoid.exponent (Mˣ ⧸ H))] (u : Mˣ) [Decidable (u ∈ H)]
@@ -137,11 +145,11 @@ section Ambient
 
 variable [HasEnoughRootsOfUnity R (Monoid.exponent Mˣ)]
 
-/-- **Orthogonality for the characters at a point.** With enough roots of unity in `R` for the
-exponent of `Mˣ`, the values at `a` of all characters of `M` sum to the cast of `#Mˣ` if `a = 1`
-and to zero otherwise. At a unit this is
-`CommGroup.sum_monoidHom_apply_eq_ite` for the characters of `Mˣ`; at a nonunit every term is
-zero. -/
+/-- *Orthogonality for the characters at a point.* With enough roots of unity in {lean}`R` for the
+exponent of $`M^x`, the values at {lean}`a` of all characters of {lean}`M` sum to the cast of
+$`\# M^x` if $`a = 1` and to zero otherwise. At a unit this is
+{name}`CommGroup.sum_monoidHom_apply_eq_ite` for the characters of $`M^x`; at a nonunit every term
+is zero. -/
 @[simp]
 theorem sum_mulChar_apply_eq_ite (a : M) [Decidable (a = 1)] :
     ∑ χ : MulChar M R, χ a = if a = 1 then (Nat.card Mˣ : R) else 0 := by
@@ -155,10 +163,12 @@ theorem sum_mulChar_apply_eq_ite (a : M) [Decidable (a = 1)] :
   · rw [ite_eq_right (by rintro rfl; exact ha isUnit_one)]
     exact sum_eq_zero fun χ _ ↦ χ.map_nonunit ha
 
-/-- **Tagged orthogonality for the characters.** With enough roots of unity in `R` for the
-exponent of `Mˣ`, for a unit `v` and `a ∈ M` the sum `∑ χ, χ⁻¹ v * χ a` over all characters is the
-cast of `#Mˣ` if `a = v` and zero otherwise. Each term is `χ (v⁻¹ * a)`, so this is
-`TauCeti.sum_mulChar_apply_eq_ite` at `v⁻¹ * a`. -/
+/-- *Tagged orthogonality for the characters.* With enough roots of unity in {lean}`R` for the
+exponent of $`M^x`, for a unit {lean}`v` and $`a \in M` the sum
+$`\sum_\chi \chi^{-1}(v) \cdot \chi(a)` over all characters is the cast of $`\# M^x` if $`a = v` and
+zero otherwise. Each term is $`\chi(v^{-1} \cdot a)`, so this is
+{name}`TauCeti.sum_mulChar_apply_eq_ite` at $`v^{-1} \cdot a`.
+-/
 @[simp]
 theorem _root_.Units.sum_inv_mul_mulChar_apply_eq_ite (v : Mˣ) (a : M) [Decidable (a = v)] :
     ∑ χ : MulChar M R, χ⁻¹ v * χ a = if a = v then (Nat.card Mˣ : R) else 0 := by
@@ -168,10 +178,11 @@ theorem _root_.Units.sum_inv_mul_mulChar_apply_eq_ite (v : Mˣ) (a : M) [Decidab
   simp_rw [hterm, sum_mulChar_apply_eq_ite, Units.inv_mul_eq_one, eq_comm (a := (v : M))]
 
 omit [Finite Mˣ] in
-/-- **The Fourier expansion on `Mˣ`.** With enough roots of unity in `R` for the exponent of
-`Mˣ`, for a function `φ` on `Mˣ` and a unit `u`, `#Mˣ · φ u = ∑ χ, χ u ∑ y, φ y χ⁻¹ y`, with the
-inner sum over `y ∈ Mˣ`. This is
-`CommGroup.sum_inv_smul_sum_smul` for the characters of `Mˣ`, reindexed by `χ ↦ χ⁻¹`. -/
+/-- *The Fourier expansion on $`M^x`.* With enough roots of unity in {lean}`R` for the exponent of
+$`M^x`, for a function {lean}`φ` on $`M^x` and a unit {lean}`u`,
+$`\# M^x \cdot \varphi(u) = \sum_\chi \chi(u) \sum_y \varphi(y) \chi^{-1}(y)`, with the inner sum
+over $`y \in M^x`. This is {name}`CommGroup.sum_inv_smul_sum_smul` for the characters of $`M^x`,
+reindexed by $`\chi \mapsto \chi^{-1}`. -/
 theorem card_units_mul_apply_eq_sum_mulChar_units [Fintype Mˣ] (φ : Mˣ → R) (u : Mˣ) :
     (Nat.card Mˣ : R) * φ u = ∑ χ : MulChar M R, χ u * ∑ y : Mˣ, φ y * χ⁻¹ y := by
   rw [← smul_eq_mul, ← CommGroup.sum_inv_smul_sum_smul φ u]
@@ -179,11 +190,12 @@ theorem card_units_mul_apply_eq_sum_mulChar_units [Fintype Mˣ] (φ : Mˣ → R)
   simp [inv_apply_coe, mul_comm]
 
 omit [Finite Mˣ] in
-/-- **The Fourier expansion on `Mˣ` of a function on `M`.** With enough roots of unity in `R` for
-the exponent of `Mˣ`, for a function `φ` on a finite commutative monoid `M` and a unit `u`,
-`#Mˣ · φ u = ∑ χ, χ u ∑ y, φ y χ⁻¹ y`, with the inner sum over all `y ∈ M`. The terms at nonunits
-`y` vanish, since `χ⁻¹ y = 0` there, so this is `card_units_mul_apply_eq_sum_mulChar_units` for
-the restriction of `φ` to `Mˣ`. -/
+/-- *The Fourier expansion on $`M^x` of a function on {lean}`M`.* With enough roots of unity in
+{lean}`R` for the exponent of $`M^x`, for a function {lean}`φ` on a finite commutative monoid
+{lean}`M` and a unit {lean}`u`,
+$`\# M^x \cdot \varphi(u) = \sum_\chi \chi(u) \sum_y \varphi(y) \chi^{-1}(y)`, with the inner sum
+over all $`y \in M`. The terms at nonunits $`y` vanish, since $`\chi^{-1} y = 0` there, so this is
+{name}`card_units_mul_apply_eq_sum_mulChar_units` for the restriction of {lean}`φ` to $`M^x`. -/
 theorem card_units_mul_apply_eq_sum_mulChar [Fintype M] (φ : M → R) (u : Mˣ) :
     (Nat.card Mˣ : R) * φ u = ∑ χ : MulChar M R, χ u * ∑ y, φ y * χ⁻¹ y := by
   classical
@@ -199,10 +211,10 @@ section Normalized
 variable {K : Type*} [Field K] [HasEnoughRootsOfUnity K (Monoid.exponent Mˣ)]
 
 omit [Finite Mˣ] in
-/-- **The normalized Fourier expansion on `Mˣ`.** Over a field `K` with enough roots of unity for
-the exponent of `Mˣ`, such as `ℂ`, a function `φ` on `Mˣ` satisfies
-`φ u = #Mˣ⁻¹ ∑ χ, χ u ∑ y, φ y (χ y)⁻¹` for every unit `u`, with the inner sum over `y ∈ Mˣ`. Such
-a field has `#Mˣ ≠ 0`. -/
+/-- *The normalized Fourier expansion on $`M^x`.* Over a field {lean}`K` with enough roots of unity
+for the exponent of $`M^x`, such as $`\mathbb{C}`, a function {lean}`φ` on $`M^x` satisfies
+$`\varphi(u) = (\# M^x)^{-1} \sum_\chi \chi(u) \sum_y \varphi(y) (\chi(y))^{-1}` for every unit
+{lean}`u`, with the inner sum over $`y \in M^x`. Such a field has {lean}`(Nat.card Mˣ : K) ≠ 0`. -/
 theorem apply_eq_inv_card_units_mul_sum_mulChar_units [Fintype (MulChar M K)] [Fintype Mˣ]
     (φ : Mˣ → K) (u : Mˣ) :
     φ u = (Nat.card Mˣ : K)⁻¹ * ∑ χ : MulChar M K, χ u * ∑ y : Mˣ, φ y * (χ y)⁻¹ := by
@@ -211,10 +223,12 @@ theorem apply_eq_inv_card_units_mul_sum_mulChar_units [Fintype (MulChar M K)] [F
     inv_mul_cancel_left₀ (natCast_card_ne_zero_of_hasEnoughRootsOfUnity K)]
 
 omit [Finite Mˣ] in
-/-- **The normalized Fourier expansion on `Mˣ` of a function on `M`.** Over a field `K` with enough
-roots of unity for the exponent of `Mˣ`, such as `ℂ`, a function `φ` on a finite commutative monoid
-`M` satisfies `φ u = #Mˣ⁻¹ ∑ χ, χ u ∑ y, φ y (χ y)⁻¹` for every unit `u`, with the inner sum over
-all `y ∈ M`. Such a field has `#Mˣ ≠ 0`. -/
+/-- *The normalized Fourier expansion on $`M^x` of a function on {lean}`M`.* Over a field {lean}`K`
+with enough roots of unity for the exponent of $`M^x`, such as $`\mathbb{C}`, a function {lean}`φ`
+on a finite commutative monoid {lean}`M` satisfies
+$`\varphi(u) = (\# M^x)^{-1} \sum_\chi \chi(u) \sum_y \varphi(y) (\chi(y))^{-1}` for every unit
+{lean}`u`, with the inner sum over all $`y \in M`. Such a field has {lean}`(Nat.card Mˣ : K) ≠ 0`.
+-/
 theorem apply_eq_inv_card_units_mul_sum_mulChar [Fintype (MulChar M K)] [Fintype M]
     (φ : M → K) (u : Mˣ) :
     φ u = (Nat.card Mˣ : K)⁻¹ * ∑ χ : MulChar M K, χ u * ∑ y, φ y * (χ y)⁻¹ := by
@@ -224,9 +238,10 @@ theorem apply_eq_inv_card_units_mul_sum_mulChar [Fintype (MulChar M K)] [Fintype
 
 end Normalized
 
-/-- **Counting `d`-th roots.** The values at a unit `u` of the characters `χ` with `χ ^ d = 1`
-sum to the cast of the number of `y ∈ Mˣ` with `y ^ d = u`. The coefficient domain needs enough
-roots of unity for the exponent of the quotient of `Mˣ` by its `d`-th powers. -/
+/-- *Counting {lean}`d`-th roots.* The values at a unit {lean}`u` of the characters $`\chi` with
+$`\chi^d = 1` sum to the cast of the number of $`y \in M^x` with $`y^d = u`. The coefficient domain
+needs enough roots of unity for the exponent of the quotient of $`M^x` by its {lean}`d`-th powers.
+-/
 theorem sum_filter_mulChar_pow_eq_one_apply_eq_card_pow_eq (d : ℕ)
     [HasEnoughRootsOfUnity R (Monoid.exponent (Mˣ ⧸ (powMonoidHom d : Mˣ →* Mˣ).range))]
     (u : Mˣ) [DecidablePred fun χ : MulChar M R ↦ χ ^ d = 1] :
@@ -247,8 +262,8 @@ theorem sum_filter_mulChar_pow_eq_one_apply_eq_card_pow_eq (d : ℕ)
   split_ifs <;> simp
 
 omit [Finite Mˣ] in
-/-- Summing a function on `d`-th powers in the units is the sum of its twists by the
-multiplicative characters of order dividing `d`. -/
+/-- Summing a function on {lean}`d`-th powers in the units is the sum of its twists by the
+multiplicative characters of order dividing {lean}`d`. -/
 theorem sum_comp_pow_eq_sum_filter_mulChar [Fintype Mˣ] (d : ℕ)
     [HasEnoughRootsOfUnity R (Monoid.exponent (Mˣ ⧸ (powMonoidHom d : Mˣ →* Mˣ).range))]
     [DecidablePred fun χ : MulChar M R ↦ χ ^ d = 1] (φ : Mˣ → R) :
@@ -265,10 +280,11 @@ theorem sum_comp_pow_eq_sum_filter_mulChar [Fintype Mˣ] (d : ℕ)
       simp [Nat.card_eq_fintype_card]
     _ = _ := by simp_rw [Finset.sum_mul]; rw [Finset.sum_comm]
 
-/-- **Twisted sums over `d`-th roots.** With enough roots of unity in `R` for the exponent of
-`Mˣ`, for a character `ρ` of a finite commutative monoid `M`, `d : ℕ` and `a ∈ M`, the values at
-`a` of the characters `χ` with `χ ^ d = ρ` sum to `∑_{x ^ d = a} ρ x`. For `ρ = 1` and a unit `a`
-the right side counts the `d`-th roots of `a` in `Mˣ`. At a nonunit `a` both sides vanish. -/
+/-- *Twisted sums over {lean}`d`-th roots.* With enough roots of unity in {lean}`R` for the exponent
+of $`M^x`, for a character {lean}`ρ` of a finite commutative monoid {lean}`M`, $`d : \mathbb{N}` and
+$`a \in M`, the values at {lean}`a` of the characters $`\chi` with $`\chi^d = \rho` sum to
+$`\sum_{x^d = a} \rho x`. For $`\rho = 1` and a unit {lean}`a` the right side counts the
+{lean}`d`-th roots of {lean}`a` in $`M^x`. At a nonunit {lean}`a` both sides vanish. -/
 theorem sum_filter_mulChar_pow_eq_apply_eq_sum_filter_pow_eq [Fintype M] [DecidableEq M]
     [HasEnoughRootsOfUnity R (Monoid.exponent Mˣ)] (ρ : MulChar M R) (d : ℕ) (a : M)
     [DecidablePred fun χ : MulChar M R ↦ χ ^ d = ρ] :
@@ -316,12 +332,12 @@ section GroupWithZero
 
 variable {F : Type*} [CommGroupWithZero F] [Finite F] [Fintype (MulChar F R)]
 
-/-- **The number of solutions of `y ^ d = c` in a finite field.** Let `F` be a finite field, or
+/-- *The number of solutions of $`y^d = c` in a finite field.* Let {lean}`F` be a finite field, or
 more generally a finite commutative group with zero, and let the coefficient domain have enough
-roots of unity for the exponent of the quotient of `Fˣ` by its `d`-th powers. For `d ≠ 0` and
-every `c ∈ F`, the cast of the number of solutions is `1 + ∑ χ`, the sum over the nontrivial
-characters `χ` with `χ ^ d = 1` at `c`. At `c = 0` both sides are `1`: every character, the
-trivial one included, vanishes at `0`. -/
+roots of unity for the exponent of the quotient of $`F^x` by its {lean}`d`-th powers. For $`d \ne 0`
+and every $`c \in F`, the cast of the number of solutions is $`1 + \sum \chi`, the sum over the
+nontrivial characters $`\chi` with $`\chi^d = 1` at {lean}`c`. At $`c = 0` both sides are $`1`:
+every character, the trivial one included, vanishes at $`0`. -/
 theorem card_pow_eq_eq_one_add_sum_filter_mulChar {d : ℕ} (hd : d ≠ 0)
     [HasEnoughRootsOfUnity R (Monoid.exponent (Fˣ ⧸ (powMonoidHom d : Fˣ →* Fˣ).range))] (c : F)
     [DecidablePred fun χ : MulChar F R ↦ χ ^ d = 1 ∧ χ ≠ 1] :

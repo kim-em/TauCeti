@@ -8,65 +8,69 @@ module
 public import TauCeti.Analysis.Convex.Sequence.FirstBreak
 public import TauCeti.NumberTheory.NewtonPolygon.ActiveFace
 public import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first break of a Newton polygon
 
-The Newton polygon of a polynomial or power series `f` has its first break at `j`, with first
-slope `m`, when its first segment runs from the order of vanishing `a` of `f` to `j` with slope
-`m`, and the slope strictly increases after `j` (or the polygon ends at `j`). This file reads the
-general criterion `TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff` on coefficient valuations and
-translates a first break into distinguishedness, so that Weierstrass preparation splits off the
+The Newton polygon of a polynomial or power series $`f` has its first break at $`j`, with first
+slope $`m`, when its first segment runs from the order of vanishing $`a` of $`f` to $`j` with slope
+$`m`, and the slope strictly increases after $`j` (or the polygon ends at $`j`). This file reads the
+general criterion {name}`TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff` on coefficient valuations
+and translates a first break into distinguishedness, so that Weierstrass preparation splits off the
 first segment.
 
-In coefficient form, the polygon of a power series has its first break at `j` with slope `m`
-exactly when `a < j`, the line of slope `m` through `(a, v (coeff a f))` passes through
-`(j, v (coeff j f))` and lies below every coefficient point, and some line of strictly larger
-slope through `(j, v (coeff j f))` lies below every later coefficient point. For a polynomial the
-last condition says only that every later coefficient point lies strictly above the line of slope
-`m`; for a power series this pointwise condition is weaker, since the later coefficient points
-may approach the line.
+In coefficient form, the polygon of a power series has its first break at $`j` with slope $`m`
+exactly when $`a < j`, the line of slope $`m` through $`(a, v(\operatorname{coeff}(a, f)))` passes
+through $`(j, v(\operatorname{coeff}(j, f)))` and lies below every coefficient point, and some line
+of strictly larger slope through $`(j, v(\operatorname{coeff}(j, f)))` lies below every later
+coefficient point. For a polynomial the last condition says only that every later coefficient point
+lies strictly above the line of slope $`m`; for a power series this pointwise condition is weaker,
+since the later coefficient points may approach the line.
 
-Over a normed division ring whose norm is `‖x‖ = b ^ (-v x)`, a first break at `j` with slope `m`
-makes `f` distinguished of degree `j` at the radius `b ^ m`, and makes the order of vanishing its
+Over a normed division ring whose norm is $`\|x\| = b^{-v x}`, a first break at $`j` with slope $`m`
+makes $`f` distinguished of degree $`j` at the radius $`b^m`, and makes the order of vanishing its
 lowest dominant degree there. When the weighted coefficients are bounded at some larger radius,
-the converse holds as well: if the order of vanishing `a` satisfies `a < j`, these two active
-indices give a first break at `j` with slope `m`. Since a first break itself makes the weighted
+the converse holds as well: if the order of vanishing $`a` satisfies $`a < j`, these two active
+indices give a first break at $`j` with slope $`m`. Since a first break itself makes the weighted
 coefficients bounded at a larger radius, this boundedness can also be made part of the criterion,
-which then needs no hypothesis. More generally, any finite face of slope `m`
-ending at `j` makes `f` restricted at `b ^ m`, so over a complete ultrametric normed field
-Weierstrass preparation at `b ^ m` writes `f` uniquely as a restricted unit times a monic
-polynomial of degree `j`. At a first break that polynomial is pure of slope `m`, and its finite
-slopes are exactly the `j - a` slopes of the first segment.
+which then needs no hypothesis. More generally, any finite face of slope $`m`
+ending at $`j` makes $`f` restricted at $`b^m`, so over a complete ultrametric normed field
+Weierstrass preparation at $`b^m` writes $`f` uniquely as a restricted unit times a monic
+polynomial of degree $`j`. At a first break that polynomial is pure of slope $`m`, and its finite
+slopes are exactly the $`j - a` slopes of the first segment.
 
 ## Main results
 
-* `PowerSeries.isFirstBreak_newtonPolygon_iff` and `Polynomial.isFirstBreak_newtonPolygon_iff`:
-  the coefficient-line criteria for a first break.
-* `PowerSeries.isFirstBreak_newtonPolygon_iff_isFiniteFace`: a first break at `j` of slope `m` is
-  the face of slope `m` from the order of vanishing `a` to `j`, with `a < j`.
-* `PowerSeries.isLowestDominant_and_isDistinguished_of_isFirstBreak_newtonPolygon`: a first break
-  at `j` of slope `m` gives distinguishedness of degree `j` at `b ^ m`, with the order of vanishing
-  as lowest dominant degree.
-* `PowerSeries.isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished`: with bounded
-  weighted coefficients at a larger radius, a first break at `j` is exactly this pair of active
-  indices together with `a < j` for the order of vanishing `a`.
-* `PowerSeries.exists_lt_hasGaussNorm_of_isFirstBreak_newtonPolygon`: a first break of slope `m`
-  makes the weighted coefficients bounded at some radius larger than `b ^ m`.
-* `PowerSeries.isFirstBreak_newtonPolygon_iff_exists_hasGaussNorm_and_isDistinguished`: the
+* {forward}`PowerSeries.isFirstBreak_newtonPolygon_iff` and
+  {forward}`Polynomial.isFirstBreak_newtonPolygon_iff`: the coefficient-line criteria for a first
+  break.
+* {forward}`PowerSeries.isFirstBreak_newtonPolygon_iff_isFiniteFace`: a first break at $`j` of slope
+  $`m` is the face of slope $`m` from the order of vanishing $`a` to $`j`, with $`a < j`.
+* {forward}`PowerSeries.isLowestDominant_and_isDistinguished_of_isFirstBreak_newtonPolygon`: a first
+  break at $`j` of slope $`m` gives distinguishedness of degree $`j` at $`b^m`, with the order of
+  vanishing as lowest dominant degree.
+* {forward}`PowerSeries.isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished`: with
+  bounded weighted coefficients at a larger radius, a first break at $`j` is exactly this pair of
+  active indices together with $`a < j` for the order of vanishing $`a`.
+* {forward}`PowerSeries.exists_lt_hasGaussNorm_of_isFirstBreak_newtonPolygon`: a first break of
+  slope $`m` makes the weighted coefficients bounded at some radius larger than $`b^m`.
+* {forward}`PowerSeries.isFirstBreak_newtonPolygon_iff_exists_hasGaussNorm_and_isDistinguished`: the
   same criterion without the boundedness hypothesis, which becomes part of the condition.
-* `PowerSeries.existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFirstBreak`: unique factorisation
-  by Weierstrass preparation at a first break.
-* `PowerSeries.forall_mem_newtonSlopes_eq_of_isFirstBreak`: the polynomial factor is pure of
-  the first slope, even without completeness.
-* `PowerSeries.newtonSlopes_eq_replicate_of_isFirstBreak`: its finite slopes are `j - a`
+* {forward}`PowerSeries.existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFirstBreak`: unique
+  factorisation by Weierstrass preparation at a first break.
+* {forward}`PowerSeries.forall_mem_newtonSlopes_eq_of_isFirstBreak`: the polynomial factor is pure
+  of the first slope, even without completeness.
+* {forward}`PowerSeries.newtonSlopes_eq_replicate_of_isFirstBreak`: its finite slopes are $`j - a`
   copies of the first slope.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1, 3.
 -/
 
@@ -81,11 +85,12 @@ section Ring
 
 variable {R : Type*} [Ring R] {f : R⟦X⟧} {v : AddValuation R (WithTop ℝ)}
 
-/-- **Coefficient-line criterion for the first break of a Newton polygon.** Let `a` be the order of
-vanishing of `f`, with `v (coeff a f)` finite. The Newton polygon of `f` has its first break at
-`j` with slope `m` exactly when `a < j`, some line of slope `m` supports the coefficient heights
-and passes through the coefficient points at `a` and `j`, and some line of strictly larger slope
-`τ` through the coefficient point at `j` lies below every later coefficient point. -/
+/-- *Coefficient-line criterion for the first break of a Newton polygon.* Let {lean}`a` be the order
+of vanishing of {lean}`f`, with {lean}`v (coeff a f)` finite. The Newton polygon of {lean}`f` has
+its first break at {lean}`j` with slope {lean}`m` exactly when $`a < j`, some line of slope
+{lean}`m` supports the coefficient heights and passes through the coefficient points at {lean}`a`
+and {lean}`j`, and some line of strictly larger slope $`\tau` through the coefficient point at
+{lean}`j` lies below every later coefficient point. -/
 theorem isFirstBreak_newtonPolygon_iff {a : ℕ} (ha : f.order = a) (hva : v (coeff a f) ≠ ⊤)
     {m : ℝ} {j : ℕ} :
     IsFirstBreak (f.newtonPolygon v) m j ↔ a < j ∧ ∃ c : ℝ,
@@ -105,9 +110,10 @@ theorem isFirstBreak_newtonPolygon_iff {a : ℕ} (ha : f.order = a) (hva : v (co
   refine iff_of_false (fun hb ↦ ?_) fun ⟨_, c, hc, _⟩ ↦ hadm hc.isAdmissible
   exact hb.ne_top (by rw [htop, Pi.top_apply])
 
-/-- The Newton polygon of `f` has its first break at `j` with slope `m` exactly when its face of
-slope `m` runs from the order of vanishing `a < j` of `f` to `j`. Here `v` is finite on the
-coefficient at `a`, as for any valuation on a division ring. -/
+/-- The Newton polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m` exactly
+when its face of slope {lean}`m` runs from the order of vanishing $`a < j` of {lean}`f` to
+{lean}`j`. Here {lean}`v` is finite on the coefficient at {lean}`a`, as for any valuation on a
+division ring. -/
 theorem isFirstBreak_newtonPolygon_iff_isFiniteFace {a : ℕ} (ha : f.order = a)
     (hva : v (coeff a f) ≠ ⊤) {m : ℝ} {j : ℕ} : IsFirstBreak (f.newtonPolygon v) m j ↔
       a < j ∧ IsFiniteFace (f.newtonPolygon v) m a j := by
@@ -134,8 +140,8 @@ variable {K : Type*} [NormedDivisionRing K] {f : K⟦X⟧}
 
 include hb hv
 
-/-- A first break of slope `m` makes the weighted coefficient norms bounded at some radius
-strictly larger than `b ^ m`. -/
+/-- A first break of slope {lean}`m` makes the weighted coefficient norms bounded at some radius
+strictly larger than $`b^m`. -/
 theorem exists_lt_hasGaussNorm_of_isFirstBreak_newtonPolygon {m : ℝ} {j : ℕ}
     (hbr : IsFirstBreak (f.newtonPolygon v) m j) : ∃ τ, m < τ ∧ f.HasGaussNorm norm (b ^ τ) := by
   obtain ⟨a, -, -, hface⟩ :=
@@ -149,11 +155,12 @@ theorem isRestricted_of_isFirstBreak_newtonPolygon {m : ℝ} {j : ℕ}
     (f.isConvexSeq_newtonPolygon v).isFirstBreak_iff_isFiniteFace.mp hbr
   exact isRestricted_of_isFiniteFace_newtonPolygon f v hb hv hface
 
-/-- **A first break gives distinguishedness.** If the Newton polygon of `f` has its first break at
-`j` with slope `m`, then at the radius `b ^ m` the series `f` is distinguished of degree `j`, and
-its order of vanishing `a` is its lowest dominant degree. No restrictedness hypothesis is needed:
-a first break makes the weighted coefficients bounded at a strictly larger radius, so `f` is
-restricted at `b ^ m` (`isRestricted_of_isFirstBreak_newtonPolygon`). -/
+/-- *A first break gives distinguishedness.* If the Newton polygon of {lean}`f` has its first break
+at {lean}`j` with slope {lean}`m`, then at the radius $`b^m` the series {lean}`f` is distinguished
+of degree {lean}`j`, and its order of vanishing {lean}`a` is its lowest dominant degree. No
+restrictedness hypothesis is needed: a first break makes the weighted coefficients bounded at a
+strictly larger radius, so {lean}`f` is restricted at $`b^m`
+({name}`isRestricted_of_isFirstBreak_newtonPolygon`). -/
 theorem isLowestDominant_and_isDistinguished_of_isFirstBreak_newtonPolygon {a : ℕ}
     (ha : f.order = a) {m : ℝ} {j : ℕ} (hbr : IsFirstBreak (f.newtonPolygon v) m j) :
     TauCeti.PowerSeries.IsLowestDominant (b ^ m) a f ∧
@@ -162,12 +169,13 @@ theorem isLowestDominant_and_isDistinguished_of_isFirstBreak_newtonPolygon {a : 
     (v.ne_top_iff.mpr (order_eq_nat.mp ha).1)).mp hbr
   exact isLowestDominant_and_isDistinguished_of_isFiniteFace_newtonPolygon f v hb hv hface
 
-/-- **First breaks as active indices.** Suppose the weighted coefficients of `f` are bounded at a
-radius `b ^ τ` with `m < τ`, and let `a` be the order of vanishing of `f`. Then the
-Newton polygon of `f` has its first break at `j` with slope `m` exactly when, at the radius
-`b ^ m`, `a < j`, the order of vanishing is the lowest dominant degree of `f`, and `f` is
-distinguished of degree `j`. The larger radius is needed: at a convergence boundary the last
-dominant coefficient can lie on a polygon ray of slope `m` that continues past it. -/
+/-- *First breaks as active indices.* Suppose the weighted coefficients of {lean}`f` are bounded at
+a radius $`b^{\tau}` with $`m < \tau`, and let {lean}`a` be the order of vanishing of {lean}`f`.
+Then the Newton polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m` exactly
+when, at the radius $`b^m`, $`a < j`, the order of vanishing is the lowest dominant degree of
+{lean}`f`, and {lean}`f` is distinguished of degree {lean}`j`. The larger radius is needed: at a
+convergence boundary the last dominant coefficient can lie on a polygon ray of slope {lean}`m` that
+continues past it. -/
 theorem isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished {τ : ℝ}
     (hf : f.HasGaussNorm norm (b ^ τ)) {m : ℝ} (hmτ : m < τ) {a j : ℕ} (ha : f.order = a) :
     IsFirstBreak (f.newtonPolygon v) m j ↔ a < j ∧
@@ -176,13 +184,14 @@ theorem isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished {τ 
   rw [isFirstBreak_newtonPolygon_iff_isFiniteFace ha (v.ne_top_iff.mpr (order_eq_nat.mp ha).1),
     isFiniteFace_newtonPolygon_iff f v hb hv hf hmτ]
 
-/-- **First breaks in Gauss form.** Let `a` be the order of vanishing of `f`. The Newton polygon
-of `f` has its first break at `j` with slope `m` exactly when `a < j`, the weighted coefficients
-are bounded at some radius `b ^ τ` with `m < τ`, and at the radius `b ^ m` the order of vanishing
-is the lowest dominant degree of `f` and `f` is distinguished of degree `j`. Unlike
-`isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished`, the boundedness at a
+/-- *First breaks in Gauss form.* Let {lean}`a` be the order of vanishing of {lean}`f`. The Newton
+polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m` exactly when $`a < j`,
+the weighted coefficients are bounded at some radius $`b^{\tau}` with $`m < \tau`, and at the radius
+$`b^m` the order of vanishing is the lowest dominant degree of {lean}`f` and {lean}`f` is
+distinguished of degree {lean}`j`. Unlike
+{name}`isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished`, the boundedness at a
 larger radius is part of the criterion rather than a hypothesis, since a first break implies it
-(`exists_lt_hasGaussNorm_of_isFirstBreak_newtonPolygon`). -/
+({name}`exists_lt_hasGaussNorm_of_isFirstBreak_newtonPolygon`). -/
 theorem isFirstBreak_newtonPolygon_iff_exists_hasGaussNorm_and_isDistinguished {a : ℕ}
     (ha : f.order = a) {m : ℝ} {j : ℕ} :
     IsFirstBreak (f.newtonPolygon v) m j ↔ a < j ∧
@@ -210,10 +219,11 @@ theorem forall_mem_newtonSlopes_eq_of_isFirstBreak [IsUltrametricDist K] {m : �
     (v.ne_top_iff.mpr (order_eq_nat.mp ha).1)).mp hbr
   exact forall_mem_newtonSlopes_eq_of_isFiniteFace_of_order_eq v hb hv hface ha hu hPdeg hmul
 
-/-- **First-segment slopes.** Let `a` be the order of vanishing of `f`, and suppose the Newton
-polygon of `f` has its first break at `j` with slope `m`. If `u * P = f` for a unit `u` of the
-ring of series restricted at `b ^ m` and a polynomial `P` of degree at most `j`, then the finite
-slopes of `P` are `j - a` copies of `m`: `P` carries exactly the first segment of the polygon. -/
+/-- *First-segment slopes.* Let {lean}`a` be the order of vanishing of {lean}`f`, and suppose the
+Newton polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m`. If
+$`u \cdot P = f` for a unit {lean}`u` of the ring of series restricted at $`b^m` and a polynomial
+{lean}`P` of degree at most {lean}`j`, then the finite slopes of {lean}`P` are $`j - a` copies of
+{lean}`m`: {lean}`P` carries exactly the first segment of the polygon. -/
 theorem newtonSlopes_eq_replicate_of_isFirstBreak [IsUltrametricDist K] {a : ℕ}
     (ha : f.order = a) {m : ℝ} {j : ℕ} (hbr : IsFirstBreak (f.newtonPolygon v) m j)
     {u : IsRestricted.subring (R := K) (b ^ m)} (hu : IsUnit u)
@@ -257,10 +267,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] {f 
 
 include hb hv
 
-/-- **First-segment factorisation.** Over a complete ultrametric normed field, suppose the Newton
-polygon of `f` has its first break at `j` with slope `m`. Then `f` is in exactly one way a unit of
-the ring of series restricted at `b ^ m` times a monic polynomial of degree `j`. Purity of
-this polynomial follows from `forall_mem_newtonSlopes_eq_of_isFirstBreak`. -/
+/-- *First-segment factorisation.* Over a complete ultrametric normed field, suppose the Newton
+polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m`. Then {lean}`f` is in
+exactly one way a unit of the ring of series restricted at $`b^m` times a monic polynomial of degree
+{lean}`j`. Purity of this polynomial follows from
+{name}`forall_mem_newtonSlopes_eq_of_isFirstBreak`. -/
 theorem existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isFirstBreak {m : ℝ} {j : ℕ}
     (hbr : IsFirstBreak (f.newtonPolygon v) m j) :
     ∃! p : IsRestricted.subring (R := K) (b ^ m) × Polynomial K,
@@ -277,12 +288,12 @@ namespace Polynomial
 
 variable {R : Type*} [Ring R] {f : R[X]} {v : AddValuation R (WithTop ℝ)}
 
-/-- **Coefficient-line criterion for the first break of the Newton polygon of a polynomial.** Let
-`a` be the order of vanishing of `f`, with `v` finite on the trailing coefficient. The Newton
-polygon of `f` has its first break at `j` with slope `m` exactly when `a < j` and some line of
-slope `m` supports the coefficient heights, passes through the coefficient points at `a` and `j`,
-and lies strictly below every coefficient point after `j`. Unlike for power series, no line of
-strictly larger slope needs to be exhibited. -/
+/-- *Coefficient-line criterion for the first break of the Newton polygon of a polynomial.* Let $`a`
+be the order of vanishing of {lean}`f`, with {lean}`v` finite on the trailing coefficient. The
+Newton polygon of {lean}`f` has its first break at {lean}`j` with slope {lean}`m` exactly when
+$`a < j` and some line of slope {lean}`m` supports the coefficient heights, passes through the
+coefficient points at $`a` and {lean}`j`, and lies strictly below every coefficient point after
+{lean}`j`. Unlike for power series, no line of strictly larger slope needs to be exhibited. -/
 theorem isFirstBreak_newtonPolygon_iff (htr : v f.trailingCoeff ≠ ⊤) {m : ℝ} {j : ℕ} :
     IsFirstBreak (f.newtonPolygon v) m j ↔ f.natTrailingDegree < j ∧ ∃ c : ℝ,
       IsSupportingLine (fun n ↦ v (f.coeff n)) m c ∧
@@ -294,8 +305,8 @@ theorem isFirstBreak_newtonPolygon_iff (htr : v f.trailingCoeff ≠ ⊤) {m : �
       rw [coeff_eq_zero_of_lt_natTrailingDegree hn, AddValuation.map_zero]]
   simp only [mem_supportingFace, trailingCoeff]
 
-/-- A polynomial has its first break at `j` of slope `m` exactly when its face of slope `m`
-runs from its trailing degree to `j`, with positive width. -/
+/-- A polynomial has its first break at {lean}`j` of slope {lean}`m` exactly when its face of slope
+{lean}`m` runs from its trailing degree to {lean}`j`, with positive width. -/
 theorem isFirstBreak_newtonPolygon_iff_isFiniteFace (htr : v f.trailingCoeff ≠ ⊤)
     {m : ℝ} {j : ℕ} :
     IsFirstBreak (f.newtonPolygon v) m j ↔
@@ -309,8 +320,8 @@ theorem isFirstBreak_newtonPolygon_iff_isFiniteFace (htr : v f.trailingCoeff ≠
     (not_lt.mp fun h ↦ hface.left_ne_top (f.newtonPolygon_eq_top_of_lt_natTrailingDegree v h))
   exact ⟨haj, hface⟩
 
-/-- The terminal endpoint is a first break of slope `m` exactly when the Newton polygon has
-positive width and all its finite slopes equal `m`. -/
+/-- The terminal endpoint is a first break of slope {lean}`m` exactly when the Newton polygon has
+positive width and all its finite slopes equal {lean}`m`. -/
 theorem isFirstBreak_newtonPolygon_natDegree_iff (htr : v f.trailingCoeff ≠ ⊤)
     (hld : v f.leadingCoeff ≠ ⊤) {m : ℝ} :
     IsFirstBreak (f.newtonPolygon v) m f.natDegree ↔
@@ -332,8 +343,8 @@ theorem isFirstBreak_newtonPolygon_natDegree_iff (htr : v f.trailingCoeff ≠ �
       rw [f.finiteEdges_newtonPolygon_of_ne_top v htr hld] at hedge
       exact (lt_irrefl _ hedge.2).elim
 
-/-- At every radius, a polynomial has its first break at `j` of slope `m` exactly when the
-trailing degree is strictly below `j` and these are its first and last active indices. -/
+/-- At every radius, a polynomial has its first break at {lean}`j` of slope {lean}`m` exactly when
+the trailing degree is strictly below {lean}`j` and these are its first and last active indices. -/
 theorem isFirstBreak_newtonPolygon_iff_isLowestDominant_and_isDistinguished
     {K : Type*} [NormedDivisionRing K] (f : K[X]) (v : AddValuation K (WithTop ℝ))
     {b : ℝ} (hb : 1 < b) (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {m : ℝ} {j : ℕ} :

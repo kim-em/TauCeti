@@ -15,68 +15,78 @@ import TauCeti.RingTheory.Frobenius.Involution
 import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
 import TauCeti.RingTheory.RootsOfUnity.Seventh
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields of a CM field at the primes fixed by complex conjugation
 
-Let `K` be a CM field with maximal real subfield `K⁺`, and `w` a maximal ideal of `𝓞 K` fixed by
-complex conjugation, lying over the prime `v` of `𝓞 K⁺`, whose residue field has `q` elements.
+Let $`K` be a CM field with maximal real subfield $`K^+`, and $`w` a maximal ideal of
+$`\mathcal{O} K` fixed by complex conjugation, lying over the prime $`v` of $`\mathcal{O} K^+`,
+whose residue field has $`q` elements.
 
-Complex conjugation is an involution of `𝓞 K` over `𝓞 K⁺` with fixed ring `𝓞 K⁺`, so it acts on
-the residue field `𝓞 K ⧸ w` as the `q`-power Frobenius: `conj x ≡ x ^ q` modulo `w`
-(`NumberField.IsCMField.isArithFrobAt_ringOfIntegersComplexConj`). If it acts nontrivially there,
-that is, if `w` is inert over `v`, then `𝓞 K ⧸ w` has `q ^ 2` elements
-(`NumberField.IsCMField.natCard_quotient_eq_sq`).
+Complex conjugation is an involution of $`\mathcal{O} K` over $`\mathcal{O} K^+` with fixed ring
+$`\mathcal{O} K^+`, so it acts on the residue field $`\mathcal{O} K / w` as the $`q`-power
+Frobenius: $`\operatorname{conj}(x) \equiv x^q` modulo $`w`
+({forward}`NumberField.IsCMField.isArithFrobAt_ringOfIntegersComplexConj`). If it acts nontrivially
+there, that is, if $`w` is inert over $`v`, then $`\mathcal{O} K / w` has $`q^2` elements
+({forward}`NumberField.IsCMField.natCard_quotient_eq_sq`).
 
-If `K` contains a square root `i` of `-1` and an algebraic integer `α` with `α + conj α = 1` and
-`α * conj α = 2`, such as `α = (1 + √-7) / 2`, the two facts combine into a congruence on `q`. A
-prime fixed by conjugation does not lie over `2`, since otherwise it would contain `α` or
-`conj α`, hence both, hence `α + conj α = 1`. So conjugation, which sends `i` to `-i`, acts
-nontrivially on `𝓞 K ⧸ w`. As a Frobenius at a prime not containing `4` it also sends the fourth
-root of unity `i` to `i ^ q` (`AlgHom.IsArithFrobAt.apply_of_pow_eq_one`), so `i ^ q = -i = i ^ 3`
-and, as `i` has order four, `q ≡ 3 (mod 4)`. Both elements exist when `K` contains a primitive
-fourth and a primitive seventh root of unity `ζ₇`, with `α = -(ζ₇ + ζ₇ ^ 2 + ζ₇ ^ 4)`
-(`NumberField.IsCMField.add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven`), for instance when
-`K` contains a primitive `5040`-th root of unity. Then every residue field of `K` at a prime fixed
-by conjugation has cardinality `r ^ 2` with `r ≡ 3 (mod 4)`
-(`NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`).
+If $`K` contains a square root $`i` of $`-1` and an algebraic integer $`\alpha` with
+$`\alpha + \operatorname{conj}(\alpha) = 1` and $`\alpha \cdot \operatorname{conj}(\alpha) = 2`,
+such as $`\alpha = (1 + \sqrt{-}7) / 2`, the two facts combine into a congruence on $`q`. A prime
+fixed by conjugation does not lie over $`2`, since otherwise it would contain $`\alpha` or
+$`\operatorname{conj}(\alpha)`, hence both, hence $`\alpha + \operatorname{conj}(\alpha) = 1`. So
+conjugation, which sends $`i` to $`-i`, acts nontrivially on $`\mathcal{O} K / w`. As a Frobenius at
+a prime not containing $`4` it also sends the fourth root of unity $`i` to $`i^q`
+({name}`AlgHom.IsArithFrobAt.apply_of_pow_eq_one`), so $`i^q = -i = i^3` and, as $`i` has order
+four, $`q \equiv 3 (\operatorname{mod}(4))`. Both elements exist when $`K` contains a primitive
+fourth and a primitive seventh root of unity $`\zeta_7`, with
+$`\alpha = -(\zeta_7 + \zeta_7^2 + \zeta_7^4)`
+({forward}`NumberField.IsCMField.add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven`), for instance
+when $`K` contains a primitive $`5040`-th root of unity. Then every residue field of $`K` at a prime
+fixed by conjugation has cardinality $`r^2` with $`r \equiv 3 (\operatorname{mod}(4))`
+({forward}`NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`).
 
 ## Main results
 
-* `NumberField.IsCMField.isArithFrobAt_ringOfIntegersComplexConj`: complex conjugation is an
-  arithmetic Frobenius at every maximal ideal of `𝓞 K` that it fixes.
-* `NumberField.IsCMField.natCard_quotient_eq_sq`: if conjugation fixes `w` and acts nontrivially
-  modulo `w`, then `#(𝓞 K ⧸ w) = #(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ^ 2`.
-* `NumberField.IsCMField.map_ringOfIntegersComplexConj_ne_of_natCast_absNorm_eq_one`: if `K`
-  contains a primitive `m`-th root of unity with `m > 2` and `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 1 (mod m)`,
-  with `m ∉ w`, then conjugation does not fix `w`.
-* `NumberField.IsCMField.two_notMem_of_add_eq_one_of_mul_eq_two`: if `α + conj α = 1` and
-  `α * conj α = 2`, no prime fixed by conjugation contains `2`.
-* `NumberField.IsCMField.add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven`: for a primitive
-  seventh root of unity `η`, the Gauss period `α = -(η + η ^ 2 + η ^ 4)` has `α + conj α = 1` and
-  `α * conj α = 2`.
-* `NumberField.IsCMField.natCard_quotient_under_mod_four_eq_three`: if `i ^ 2 = -1` and `2 ∉ w`,
-  then `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 3 (mod 4)`.
-* `NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`: if `K` contains a
-  primitive fourth and a primitive seventh root of unity, a prime fixed by conjugation does not lie
-  over `2`, and conjugation acts nontrivially modulo it.
-* `NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`: if `K` contains a
-  primitive fourth and a primitive seventh root of unity, the residue field at a prime fixed by
-  conjugation has `r ^ 2` elements with `r ≡ 3 (mod 4)`.
+* {forward}`NumberField.IsCMField.isArithFrobAt_ringOfIntegersComplexConj`: complex conjugation is
+  an arithmetic Frobenius at every maximal ideal of $`\mathcal{O} K` that it fixes.
+* {forward}`NumberField.IsCMField.natCard_quotient_eq_sq`: if conjugation fixes $`w` and acts
+  nontrivially modulo $`w`, then `#(𝓞 K ⧸ w) = #(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ^ 2`.
+* {forward}`NumberField.IsCMField.map_ringOfIntegersComplexConj_ne_of_natCast_absNorm_eq_one`: if
+  $`K` contains a primitive $`m`-th root of unity with $`m > 2` and
+  `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 1 (mod m)`, with $`m \notin w`, then conjugation does not fix $`w`.
+* {forward}`NumberField.IsCMField.two_notMem_of_add_eq_one_of_mul_eq_two`: if
+  $`\alpha + \operatorname{conj}(\alpha) = 1` and $`\alpha \cdot \operatorname{conj}(\alpha) = 2`,
+  no prime fixed by conjugation contains $`2`.
+* {forward}`NumberField.IsCMField.add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven`: for a
+  primitive seventh root of unity $`\eta`, the Gauss period $`\alpha = -(\eta + \eta^2 + \eta^4)`
+  has $`\alpha + \operatorname{conj}(\alpha) = 1` and
+  $`\alpha \cdot \operatorname{conj}(\alpha) = 2`.
+* {forward}`NumberField.IsCMField.natCard_quotient_under_mod_four_eq_three`: if $`i^2 = -1` and
+  $`2 \notin w`, then `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 3 (mod 4)`.
+* {forward}`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`: if $`K`
+  contains a primitive fourth and a primitive seventh root of unity, a prime fixed by conjugation
+  does not lie over $`2`, and conjugation acts nontrivially modulo it.
+* {forward}`NumberField.IsCMField.exists_natCard_quotient_eq_sq_and_mod_four_eq_three`: if $`K`
+  contains a primitive fourth and a primitive seventh root of unity, the residue field at a prime
+  fixed by conjugation has $`r^2` elements with $`r \equiv 3 (\operatorname{mod}(4))`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 (decomposition and inertia groups, the
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 (decomposition and inertia groups, the
   Frobenius automorphism).
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2 (the Gauss period
-  `ζ₇ + ζ₇ ^ 2 + ζ₇ ^ 4`).
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2 (the Gauss period
+  $`\zeta_7 + \zeta_7^2 + \zeta_7^4`).
 * `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/General/NumberTheory/FrobeniusOrbits.lean` (declaration
   `New.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  The route (a prime fixed by conjugation does not lie over `2`, and conjugation induces an
-  automorphism of order two of its residue field that moves `√-1`) follows the method of that
-  declaration; the congruence `r ≡ 3 (mod 4)` is read off here from the action of conjugation as
-  the `r`-power Frobenius.
+  The route (a prime fixed by conjugation does not lie over $`2`, and conjugation induces an
+  automorphism of order two of its residue field that moves $`\sqrt{-}1`) follows the method of that
+  declaration; the congruence $`r \equiv 3 (\operatorname{mod}(4))` is read off here from the action
+  of conjugation as the $`r`-power Frobenius.
 -/
 
 public section
@@ -89,8 +99,9 @@ section General
 
 variable {K : Type*} [Field K] [CharZero K] [IsCMField K] [Algebra.IsIntegral ℚ K]
 
-/-- **A prime fixed by conjugation does not lie over `2`** when `K` contains an algebraic integer
-`α` of trace `α + conj α = 1` and norm `α * conj α = 2` over `K⁺`. -/
+/-- *A prime fixed by conjugation does not lie over $`2`* when {lean}`K` contains an algebraic
+integer {lean}`α` of trace $`\alpha + \operatorname{conj}(\alpha) = 1` and norm
+$`\alpha \cdot \operatorname{conj}(\alpha) = 2` over $`K^+`. -/
 theorem two_notMem_of_add_eq_one_of_mul_eq_two (w : Ideal (𝓞 K)) [w.IsPrime]
     (hw : w.map (ringOfIntegersComplexConj K) = w) {α : 𝓞 K}
     (h₁ : α + ringOfIntegersComplexConj K α = 1) (h₂ : α * ringOfIntegersComplexConj K α = 2) :
@@ -104,9 +115,10 @@ theorem two_notMem_of_add_eq_one_of_mul_eq_two (w : Ideal (𝓞 K)) [w.IsPrime]
     · simpa using hconj h
   exact Ideal.IsPrime.ne_top ‹_› ((Ideal.eq_top_iff_one _).mpr (h₁ ▸ add_mem hα (hconj hα)))
 
-/-- **The Gauss period of a seventh root of unity has trace `1` and norm `2` over `K⁺`.** If `η`
-is a primitive seventh root of unity in `𝓞 K`, then `α = -(η + η ^ 2 + η ^ 4)` satisfies
-`α + conj α = 1` and `α * conj α = 2`. -/
+/-- *The Gauss period of a seventh root of unity has trace $`1` and norm $`2` over $`K^+`.* If
+{lean}`η` is a primitive seventh root of unity in {lean}`𝓞 K`, then
+$`\alpha = -(\eta + \eta^2 + \eta^4)` satisfies $`\alpha + \operatorname{conj}(\alpha) = 1` and
+$`\alpha \cdot \operatorname{conj}(\alpha) = 2`. -/
 theorem add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven {η : 𝓞 K} (hη : IsPrimitiveRoot η 7) :
     -(η + η ^ 2 + η ^ 4) + ringOfIntegersComplexConj K (-(η + η ^ 2 + η ^ 4)) = 1 ∧
       -(η + η ^ 2 + η ^ 4) * ringOfIntegersComplexConj K (-(η + η ^ 2 + η ^ 4)) = 2 := by
@@ -126,11 +138,12 @@ theorem add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven {η : 𝓞 K} (hη : 
   linear_combination 4 * -(η + η ^ 2 + η ^ 4) * hadd -
     hη.one_add_two_mul_add_sq_add_pow_four_sq_of_seven
 
-/-- **The primes fixed by conjugation of a CM field with fourth and seventh roots of unity.** Let
-`K` be a CM field containing a primitive fourth and a primitive seventh root of unity, for instance
-a CM field containing a primitive `5040`-th root of unity. Then every prime `w` of `𝓞 K` fixed by
-complex conjugation does not lie over `2`, and conjugation acts nontrivially on `𝓞 K ⧸ w`: it moves
-the fourth root of unity `i` modulo `w`, since `conj i - i = -2 i`. -/
+/-- *The primes fixed by conjugation of a CM field with fourth and seventh roots of unity.* Let
+{lean}`K` be a CM field containing a primitive fourth and a primitive seventh root of unity, for
+instance a CM field containing a primitive $`5040`-th root of unity. Then every prime {lean}`w` of
+{lean}`𝓞 K` fixed by complex conjugation does not lie over $`2`, and conjugation acts nontrivially
+on {lean}`𝓞 K ⧸ w`: it moves the fourth root of unity $`i` modulo {lean}`w`, since
+`conj i - i = -2 i`. -/
 theorem two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot {ζ₄ ζ₇ : K}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) (w : Ideal (𝓞 K)) [w.IsPrime]
     (hw : w.map (ringOfIntegersComplexConj K) = w) :
@@ -159,9 +172,10 @@ variable {K : Type*} [Field K] [NumberField K] [IsCMField K]
 
 local notation3 "K⁺" => maximalRealSubfield K
 
-/-- **Complex conjugation is the Frobenius at the primes it fixes.** If `w` is a maximal ideal of
-the ring of integers of a CM field `K` with `conj w = w`, then `conj x ≡ x ^ q` modulo `w` for
-every `x ∈ 𝓞 K`, where `q` is the cardinality of the residue field of `𝓞 K⁺` below `w`. -/
+/-- *Complex conjugation is the Frobenius at the primes it fixes.* If {lean}`w` is a maximal ideal
+of the ring of integers of a CM field {lean}`K` with $`\operatorname{conj}(w) = w`, then
+$`\operatorname{conj}(x) \equiv x^q` modulo {lean}`w` for every $`x \in \mathcal{O} K`, where $`q`
+is the cardinality of the residue field of $`\mathcal{O} K^+` below {lean}`w`. -/
 theorem isArithFrobAt_ringOfIntegersComplexConj (w : Ideal (𝓞 K)) [w.IsMaximal]
     (hw : w.map (ringOfIntegersComplexConj K) = w) :
     (ringOfIntegersComplexConj K : 𝓞 K →ₐ[𝓞 K⁺] 𝓞 K).IsArithFrobAt w := by
@@ -171,9 +185,10 @@ theorem isArithFrobAt_ringOfIntegersComplexConj (w : Ideal (𝓞 K)) [w.IsMaxima
   exact AlgHom.IsArithFrobAt.of_involutive (ringOfIntegersComplexConj_apply_apply K)
     (fun x ↦ (ringOfIntegersComplexConj_eq_self_iff K x).mp) (Ideal.map_le_iff_le_comap.mp hw.le)
 
-/-- **The residue field of an inert prime of a CM field has square order.** If complex
-conjugation fixes the maximal ideal `w` of `𝓞 K` and acts nontrivially on `𝓞 K ⧸ w`, then
-`#(𝓞 K ⧸ w) = q ^ 2`, where `q` is the cardinality of the residue field of `𝓞 K⁺` below `w`. -/
+/-- *The residue field of an inert prime of a CM field has square order.* If complex conjugation
+fixes the maximal ideal {lean}`w` of {lean}`𝓞 K` and acts nontrivially on {lean}`𝓞 K ⧸ w`, then
+`#(𝓞 K ⧸ w) = q ^ 2`, where $`q` is the cardinality of the residue field of $`\mathcal{O} K^+` below
+{lean}`w`. -/
 theorem natCard_quotient_eq_sq (w : Ideal (𝓞 K)) [w.IsMaximal]
     (hw : w.map (ringOfIntegersComplexConj K) = w)
     (hne : ∃ x, ringOfIntegersComplexConj K x - x ∉ w) :
@@ -181,10 +196,11 @@ theorem natCard_quotient_eq_sq (w : Ideal (𝓞 K)) [w.IsMaximal]
   (isArithFrobAt_ringOfIntegersComplexConj w hw).natCard_quotient_eq_sq
     (ringOfIntegersComplexConj_apply_apply K) hne
 
-/-- **Conjugation moves the primes of norm `1` modulo the order of a root of unity.** Let `K`
-contain a primitive `m`-th root of unity `ζ` with `m > 2`, and let `w` be a maximal ideal of `𝓞 K`
-not containing `m` whose residue field below `w` in `𝓞 K⁺` has `q ≡ 1 (mod m)` elements. Then
-complex conjugation does not fix `w`. -/
+/-- *Conjugation moves the primes of norm $`1` modulo the order of a root of unity.* Let {lean}`K`
+contain a primitive {lean}`m`-th root of unity {lean}`ζ` with $`m > 2`, and let {lean}`w` be a
+maximal ideal of {lean}`𝓞 K` not containing {lean}`m` whose residue field below {lean}`w` in
+$`\mathcal{O} K^+` has $`q \equiv 1 (\operatorname{mod}(m))` elements. Then complex conjugation does
+not fix {lean}`w`. -/
 theorem map_ringOfIntegersComplexConj_ne_of_natCast_absNorm_eq_one {m : ℕ} (hm : 2 < m) {ζ : K}
     (hζ : IsPrimitiveRoot ζ m) (w : Ideal (𝓞 K)) [w.IsMaximal] (hmw : (m : 𝓞 K) ∉ w)
     (hN : (Ideal.absNorm (w.under (𝓞 K⁺)) : ZMod m) = 1) :
@@ -204,10 +220,11 @@ theorem map_ringOfIntegersComplexConj_ne_of_natCast_absNorm_eq_one {m : ℕ} (hm
   simpa only [coe_ringOfIntegersComplexConj, IsPrimitiveRoot.coe_toInteger] using
     congrArg ((↑) : 𝓞 K → K) hF
 
-/-- **The residue field below a prime fixed by conjugation has `q ≡ 3 (mod 4)` elements** when
-`K` contains a square root `i` of `-1` and the prime does not lie over `2`: if `w` is a maximal
-ideal of `𝓞 K` with `conj w = w` and `2 ∉ w`, the residue field of `𝓞 K⁺` below `w` has `q`
-elements with `q ≡ 3 (mod 4)`. -/
+/-- *The residue field below a prime fixed by conjugation has $`q \equiv 3 (\operatorname{mod}(4))`
+elements* when {lean}`K` contains a square root {lean}`i` of $`-1` and the prime does not lie over
+$`2`: if {lean}`w` is a maximal ideal of {lean}`𝓞 K` with $`\operatorname{conj}(w) = w` and
+$`2 \notin w`, the residue field of $`\mathcal{O} K^+` below {lean}`w` has $`q` elements with
+$`q \equiv 3 (\operatorname{mod}(4))`. -/
 theorem natCard_quotient_under_mod_four_eq_three (w : Ideal (𝓞 K)) [w.IsMaximal]
     (hw : w.map (ringOfIntegersComplexConj K) = w) {i : 𝓞 K} (hi : i ^ 2 = -1)
     (h2 : (2 : 𝓞 K) ∉ w) : Nat.card (𝓞 K⁺ ⧸ w.under (𝓞 K⁺)) % 4 = 3 := by
@@ -222,12 +239,13 @@ theorem natCard_quotient_under_mod_four_eq_three (w : Ideal (𝓞 K)) [w.IsMaxim
     linear_combination -h - i * hi
   rwa [(hi4.isOfFinOrder four_ne_zero).pow_inj_mod, ← hi4.eq_orderOf] at hpow
 
-/-- **The residue fields of a CM field with fourth and seventh roots of unity at the primes fixed
-by conjugation.** Let `K` be a CM field containing a primitive fourth and a primitive seventh root
-of unity, for instance a CM field containing a primitive `5040`-th root of unity. Then the residue
-field `𝓞 K ⧸ w` at every maximal ideal `w` fixed by complex conjugation has `r ^ 2` elements for an
-integer `r ≡ 3 (mod 4)`. One can take for `r` the cardinality of the residue field of `𝓞 K⁺`
-below `w` (`natCard_quotient_eq_sq`, `natCard_quotient_under_mod_four_eq_three`). -/
+/-- *The residue fields of a CM field with fourth and seventh roots of unity at the primes fixed by
+conjugation.* Let {lean}`K` be a CM field containing a primitive fourth and a primitive seventh root
+of unity, for instance a CM field containing a primitive $`5040`-th root of unity. Then the residue
+field {lean}`𝓞 K ⧸ w` at every maximal ideal {lean}`w` fixed by complex conjugation has $`r^2`
+elements for an integer $`r \equiv 3 (\operatorname{mod}(4))`. One can take for $`r` the cardinality
+of the residue field of $`\mathcal{O} K^+` below {lean}`w` ({name}`natCard_quotient_eq_sq`,
+{name}`natCard_quotient_under_mod_four_eq_three`). -/
 theorem exists_natCard_quotient_eq_sq_and_mod_four_eq_three {ζ₄ ζ₇ : K}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) (w : Ideal (𝓞 K)) [w.IsMaximal]
     (hw : w.map (ringOfIntegersComplexConj K) = w) :

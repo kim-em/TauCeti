@@ -15,35 +15,43 @@ import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Inertia.Image
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Transitivity
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quadratic characters of `G_ℚ` at Frobenius elements
+# Quadratic characters of $`G_{\mathbb{Q}}` at Frobenius elements
 
-Let `ε : G_ℚ → {±1}` be a character with open kernel, and let `q ≡ 1 (mod 8)` be a prime at
-which `ε` is unramified. If every prime `s` at which `ε` ramifies satisfies `q ≡ 1 (mod s)`, then
-`ε` is trivial at every arithmetic Frobenius element above `q`.
+Let $`\varepsilon : G_{\mathbb{Q}} \to \{\pm 1\}` be a character with open kernel, and let
+$`q \equiv 1 (\operatorname{mod}(8))` be a prime at which $`\varepsilon` is unramified. If every
+prime $`s` at which $`\varepsilon` ramifies satisfies $`q \equiv 1 (\operatorname{mod}(s))`, then
+$`\varepsilon` is trivial at every arithmetic Frobenius element above $`q`.
 
-Indeed, a nontrivial `ε` cuts out a quadratic field `E = ℚ(√d)` with `d` squarefree; its odd
-ramified primes are the primes dividing `d`, so `q ≡ 1` modulo every odd prime factor of `d`, and
-`q ∤ d` since `q` is unramified. As `q ≡ 1 (mod 8)`, quadratic reciprocity makes `d` a square
-modulo `q` (`TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`), so a Frobenius element at
-`q` fixes `√d` and hence `E`, which says `ε` is trivial on it.
+Indeed, a nontrivial $`\varepsilon` cuts out a quadratic field $`E = \mathbb{Q}(\sqrt{d})` with $`d`
+squarefree; its odd ramified primes are the primes dividing $`d`, so $`q \equiv 1` modulo every odd
+prime factor of $`d`, and $`q \nmid d` since $`q` is unramified. As
+$`q \equiv 1 (\operatorname{mod}(8))`, quadratic reciprocity makes $`d` a square modulo $`q`
+({name (scope := "TauCeti.NumberTheory.LegendreSymbol.CongruentToOne")}`TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`),
+so a Frobenius element at $`q` fixes $`\sqrt{d}` and hence $`E`, which says $`\varepsilon` is
+trivial on it.
 
 Khare and Wintenberger use this to show that the image of a residual representation with a
-good-dihedral prime `q` is not solvable: the congruences they impose on `q` make it split in every
+good-dihedral prime $`q` is not solvable: the congruences they impose on $`q` make it split in every
 quadratic field cut out by the representation in which it does not ramify.
 
 ## Main results
 
-* `TauCeti.GaloisRep.mem_fixingSubgroup_of_isArithFrobAtIntegralPrime_of_isSquare`: a Frobenius
-  element above an odd prime `q ∤ d` modulo which `d` is a square fixes `ℚ(√d) ⊆ ℚ^alg`.
-* `TauCeti.GaloisRep.apply_eq_one_of_isArithFrobAtIntegralPrime_of_mod_eq_one`: a quadratic
-  character of `G_ℚ`, unramified at a prime `q ≡ 1 (mod 8)` and ramified only at primes `s` with
-  `q ≡ 1 (mod s)`, is trivial at every Frobenius element above `q`.
+* {forward}`TauCeti.GaloisRep.mem_fixingSubgroup_of_isArithFrobAtIntegralPrime_of_isSquare`: a
+  Frobenius element above an odd prime $`q \nmid d` modulo which $`d` is a square fixes
+  $`\mathbb{Q}(\sqrt{d}) \subseteq \mathbb{Q}^{\mathrm{alg}}`.
+* {forward}`TauCeti.GaloisRep.apply_eq_one_of_isArithFrobAtIntegralPrime_of_mod_eq_one`: a quadratic
+  character of $`G_{\mathbb{Q}}`, unramified at a prime $`q \equiv 1 (\operatorname{mod}(8))` and
+  ramified only at primes $`s` with $`q \equiv 1 (\operatorname{mod}(s))`, is trivial at every
+  Frobenius element above $`q`.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178
   (2009), proof of Lemma 6.3(i).
 -/
 
@@ -53,10 +61,11 @@ open NumberField IsDedekindDomain IntermediateField Polynomial
 
 namespace TauCeti.GaloisRep
 
-/-- **Frobenius elements fix `ℚ(√d)` above a prime modulo which `d` is a nonzero square.** Let `E`
-be a normal subfield of `ℚ^alg` generated over `ℚ` by a square root `θ` of an integer `d`, and let
-`Q` be a prime of `O` above the place `v` of an odd prime `q` with `q ∤ d` and `d` a square modulo
-`q`. Then every arithmetic Frobenius element at `Q` fixes `E` pointwise. -/
+/-- *Frobenius elements fix $`\mathbb{Q}(\sqrt{d})` above a prime modulo which {lean}`d` is a
+nonzero square.* Let {lean}`E` be a normal subfield of $`\mathbb{Q}^{\mathrm{alg}}` generated over
+$`\mathbb{Q}` by a square root {lean}`θ` of an integer {lean}`d`, and let {lean}`Q` be a prime of
+$`O` above the place {lean}`v` of an odd prime {lean}`q` with $`q \nmid d` and {lean}`d` a square
+modulo {lean}`q`. Then every arithmetic Frobenius element at {lean}`Q` fixes {lean}`E` pointwise. -/
 theorem mem_fixingSubgroup_of_isArithFrobAtIntegralPrime_of_isSquare
     {E : IntermediateField ℚ (AlgebraicClosure ℚ)} [Normal ℚ E] {θ : E} {d : ℤ}
     (hθ : θ ^ 2 = algebraMap ℤ E d) (hgen : Algebra.adjoin ℚ {θ} = ⊤)
@@ -82,11 +91,13 @@ theorem mem_fixingSubgroup_of_isArithFrobAtIntegralPrime_of_isSquare
     rw [Set.mem_singleton_iff.1 hx]
     exact hθσ)
 
-/-- **A quadratic character at a Frobenius element.** Let `ε : G_ℚ →* ℤˣ` have open kernel, let
-`v` be the place of `ℚ` of a prime `q ≡ 1 (mod 8)`, and `Q` a prime ideal of `O` above `v`
-whose inertia group lies in the kernel of `ε`. Suppose that at every other place `w` at which `ε`
-ramifies (some inertia group above `w` is not in the kernel), `q ≡ 1` modulo the prime `N(w)`.
-Then `ε σ = 1` for every arithmetic Frobenius element `σ` at `Q`. -/
+/-- *A quadratic character at a Frobenius element.* Let $`\varepsilon`, a monoid homomorphism from
+$`G_{\mathbb{Q}}` to $`\mathbb{Z}^\times`, have open kernel, let {lean}`v` be the place of
+$`\mathbb{Q}` of a prime $`q \equiv 1 (\operatorname{mod}(8))`, and {lean}`Q` a prime ideal of $`O`
+above {lean}`v` whose inertia group lies in the kernel of {lean}`ε`. Suppose that at every other
+place $`w` at which {lean}`ε` ramifies (some inertia group above $`w` is not in the kernel),
+$`q \equiv 1` modulo the prime $`N(w)`. Then {lean}`ε σ = 1` for every arithmetic Frobenius element
+{lean}`σ` at {lean}`Q`. -/
 theorem apply_eq_one_of_isArithFrobAtIntegralPrime_of_mod_eq_one
     {ε : Field.absoluteGaloisGroup ℚ →* ℤˣ}
     (hε : IsOpen (ε.ker : Set (Field.absoluteGaloisGroup ℚ))) {q : ℕ} (hq : q % 8 = 1)

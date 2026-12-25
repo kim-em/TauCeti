@@ -9,39 +9,45 @@ public import TauCeti.Data.ZMod.IntUnitsPower
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.ElementaryTwoQuotient
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Independence
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.TwoRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal genus theorem
 
-Let `K = ℚ(√d)` with `d` squarefree and let `D = ∏ P ∈ s, P` be the prime-discriminant
-factorization of the fundamental discriminant of `d`, so that `t = #s` is the number of rational
-primes ramifying in `K`. The `t` genus characters `χ_P` assemble into a `ZMod 2`-linear map
+Let $`K = \mathbb{Q}(\sqrt{d})` with $`d` squarefree and let $`D = \prod_{P \in s} P` be the
+prime-discriminant factorization of the fundamental discriminant of $`d`, so that $`t = \#s` is the
+number of rational primes ramifying in $`K`. The $`t` genus characters $`\chi_P` assemble into a
+{lean}`ZMod 2`-linear map
 
-`Φ : Cl⁺(K) / Cl⁺(K)² → (P ∈ s) → {±1}`
+$`\Phi : \operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2 \to \prod_{P \in s} \{\pm 1\}`
 
-(`genusCharFunElementaryTwoQuotientFamilyLinearMap`). Two facts about `Φ` are already available:
-its image contains every sign vector whose coordinates sum to zero
-(`exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`, the Dirichlet-theorem input), and
-the source has dimension exactly `t - 1` (`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`). Since
-the sum-zero hyperplane has the same dimension `t - 1`, no room is left over: `Φ` is **injective**
-and its image is **exactly** that hyperplane.
+({forward}`TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientFamilyLinearMap`). Two facts
+about $`\Phi` are already available: its image contains every sign vector whose coordinates sum to
+zero
+({name (full := TauCeti.Multiquadratic.exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq)}`exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`,
+the Dirichlet-theorem input), and the source has dimension exactly $`t - 1`
+({name (full := TauCeti.Multiquadratic.narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one)}`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`).
+Since the sum-zero hyperplane has the same dimension $`t - 1`, no room is left over: $`\Phi` is
+*injective* and its image is *exactly* that hyperplane.
 
-Injectivity is the **principal genus theorem**: a narrow ideal class on which every genus character
+Injectivity is the *principal genus theorem*: a narrow ideal class on which every genus character
 is trivial — a class in the principal genus — is a square. Together with the description of the
 image it says that the genus characters are a complete and independent system of invariants for
 narrow ideal classes modulo squares.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §3.B (Theorem 3.15 and its corollaries), and
-F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+See D. A. Cox, _Primes of the Form x² + ny²_, §3.B (Theorem 3.15 and its corollaries), and
+F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`: the
-  sign vectors realized by the genus characters are exactly those of coordinate sum zero.
-* `TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientFamilyLinearMap_injective`: the genus
-  characters separate the classes of `Cl⁺(K)/Cl⁺(K)²`.
-* `TauCeti.Multiquadratic.isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`: **the
-  principal genus theorem**, a narrow ideal class is a square exactly when all its genus
+* {forward}`TauCeti.Multiquadratic.mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`:
+  the sign vectors realized by the genus characters are exactly those of coordinate sum zero.
+* {forward}`TauCeti.Multiquadratic.genusCharFunElementaryTwoQuotientFamilyLinearMap_injective`: the
+  genus characters separate the classes of $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`.
+* {forward}`TauCeti.Multiquadratic.isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`: *the
+  principal genus theorem*, a narrow ideal class is a square exactly when all its genus
   characters are trivial.
 -/
 
@@ -56,7 +62,8 @@ variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
 /-! ### The image and the kernel of the genus-character family -/
 
-/-- The dimension of `Cl⁺(K)/Cl⁺(K)²` is `#s - 1`, read off the narrow `2`-rank formula. -/
+/-- The dimension of $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` is {lean}`s.card - 1`, read
+off the narrow $`2`-rank formula. -/
 private theorem finrank_narrowElementaryTwoQuotient_eq {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (hprod : ∏ P ∈ s, P = fundamentalDiscriminant d)
@@ -66,15 +73,17 @@ private theorem finrank_narrowElementaryTwoQuotient_eq {s : Finset ℤ}
   rw [← NarrowClassGroup.twoRank_def, narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one hmin hgen hsf,
     ncard_ramifiedPrimes_eq_card hmin hgen hsf hs hprod]
 
-/-- **The genus characters realize exactly the sign vectors of product one.** For `K = ℚ(√d)` with
-`d` squarefree and `∏ P ∈ s, P = fundamentalDiscriminant d` a prime-discriminant factorization, a
-sign vector indexed by `s` is a value of the family of singleton genus characters on
-`Cl⁺(K)/Cl⁺(K)²` exactly when its coordinates sum to zero — that is, exactly when the product of
-its signs is `1`.
+/-- *The genus characters realize exactly the sign vectors of product one.* For
+$`K = \mathbb{Q}(\sqrt{d})` with {lean}`d` squarefree and
+{lean}`∏ P ∈ s, P = fundamentalDiscriminant d` a prime-discriminant factorization, a sign vector
+indexed by {lean}`s` is a value of the family of singleton genus characters on
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` exactly when its coordinates sum to zero — that
+is, exactly when the product of its signs is $`1`.
 
 The inclusion "⊇" is the Dirichlet-theorem input
-`exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`; the inclusion "⊆" holds because
-`Cl⁺(K)/Cl⁺(K)²` has dimension `#s - 1`, leaving no room beyond the hyperplane. -/
+{name}`exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`; the inclusion "⊆" holds because
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` has dimension {lean}`s.card - 1`, leaving no room
+beyond the hyperplane. -/
 theorem mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -105,9 +114,10 @@ theorem mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff {s : Fins
           (finrank_narrowElementaryTwoQuotient_eq hs hprod hmin hgen hsf).le
     rw [hrange, LinearMap.mem_ker, TauCeti.additiveIntUnitsCoordinateSum_apply]
 
-/-- **The genus characters separate narrow classes modulo squares.** The `ZMod 2`-linear family of
-singleton genus characters is injective on `Cl⁺(K)/Cl⁺(K)²`. Equivalently, the `#s` genus
-characters span the full dual of `Cl⁺(K)/Cl⁺(K)²`. -/
+/-- *The genus characters separate narrow classes modulo squares.* The {lean}`ZMod 2`-linear family
+of singleton genus characters is injective on $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`.
+Equivalently, the {lean}`s.card` genus characters span the full dual of
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`. -/
 theorem genusCharFunElementaryTwoQuotientFamilyLinearMap_injective {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -140,12 +150,13 @@ theorem genusCharFunElementaryTwoQuotientFamilyLinearMap_injective {s : Finset �
 
 /-! ### The principal genus theorem -/
 
-/-- **The principal genus theorem.** Let `K = ℚ(√d)` with `d` squarefree and let
-`∏ P ∈ s, P = fundamentalDiscriminant d` be the prime-discriminant factorization of its
-discriminant. A narrow ideal class of `K` is a square exactly when every genus character is
+/-- *The principal genus theorem.* Let $`K = \mathbb{Q}(\sqrt{d})` with {lean}`d` squarefree and let
+{lean}`∏ P ∈ s, P = fundamentalDiscriminant d` be the prime-discriminant factorization of its
+discriminant. A narrow ideal class of {lean}`K` is a square exactly when every genus character is
 trivial on it; that is, the principal genus is the group of squares.
 
-This is the classical statement that the genus characters cut out `Cl⁺(K)²` inside `Cl⁺(K)`. -/
+This is the classical statement that the genus characters cut out $`\operatorname{Cl}^+(K)^2` inside
+$`\operatorname{Cl}^+(K)`. -/
 theorem isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')

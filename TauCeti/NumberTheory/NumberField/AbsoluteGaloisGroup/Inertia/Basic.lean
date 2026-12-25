@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.ValuationSubr
 public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 
+set_option doc.verso true
+
 /-!
 # Inertia groups of the absolute Galois group and finite subextensions
 
@@ -50,7 +52,7 @@ restriction to `E`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean at commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`, file
   `src/Lib/ClassField/Places/ValuationSubrings.lean` (declaration `New.finite_ramified`);
   Apache 2.0, Copyright 2026 Anthropic, PBC. `eventually_inertiaGroup_le_of_isOpen` and
@@ -68,8 +70,8 @@ namespace TauCeti.GaloisRep
 
 variable {F : Type*} [Field F]
 
-/-- The inclusion of `𝓞 E` into the integral closure of `𝓞 F` in `F^alg`, for an intermediate field
-`E` of `F^alg / F`, as a map of `𝓞 F`-algebras. -/
+/-- The inclusion of {lean}`𝓞 E` into the integral closure of {lean}`𝓞 F` in $`F^{\mathrm{alg}}`,
+for an intermediate field {lean}`E` of $`F^{\mathrm{alg}} / F`, as a map of {lean}`𝓞 F`-algebras. -/
 def ringOfIntegersToIntegralClosure (E : IntermediateField F (AlgebraicClosure F)) :
     𝓞 E →ₐ[𝓞 F] integralClosure (𝓞 F) (AlgebraicClosure F) :=
   ((E.val.restrictScalars (𝓞 F)).comp (IsScalarTower.toAlgHom (𝓞 F) (𝓞 E) E)).codRestrict
@@ -83,7 +85,7 @@ theorem coe_ringOfIntegersToIntegralClosure (E : IntermediateField F (AlgebraicC
     (ringOfIntegersToIntegralClosure E y : AlgebraicClosure F) = ((y : E) : AlgebraicClosure F) :=
   (rfl)
 
-/-- The inclusion `𝓞 E → O` is injective. -/
+/-- The inclusion $`\mathcal{O} E \to O` is injective. -/
 theorem ringOfIntegersToIntegralClosure_injective (E : IntermediateField F (AlgebraicClosure F)) :
     Function.Injective (ringOfIntegersToIntegralClosure E) := fun x y h ↦ by
   have h' := congrArg (fun z : integralClosure (𝓞 F) (AlgebraicClosure F) ↦
@@ -91,8 +93,9 @@ theorem ringOfIntegersToIntegralClosure_injective (E : IntermediateField F (Alge
   simp only [coe_ringOfIntegersToIntegralClosure] at h'
   exact RingOfIntegers.ext (Subtype.val_injective h')
 
-/-- For `E` normal over `F`, the inclusion `𝓞 E → O` intertwines the action on `𝓞 E` of the
-restriction of `σ ∈ G_F` to `E` (`AlgEquiv.restrictNormalHom`) with the action of `σ` on `O`. -/
+/-- For {lean}`E` normal over {lean}`F`, the inclusion $`\mathcal{O} E \to O` intertwines the action
+on {lean}`𝓞 E` of the restriction of $`\sigma \in G_F` to {lean}`E`
+({name}`AlgEquiv.restrictNormalHom`) with the action of {lean}`σ` on $`O`. -/
 @[simp]
 theorem ringOfIntegersToIntegralClosure_smul (E : IntermediateField F (AlgebraicClosure F))
     [Normal F E] (σ : Field.absoluteGaloisGroup F) (y : 𝓞 E) :
@@ -105,9 +108,9 @@ theorem ringOfIntegersToIntegralClosure_smul (E : IntermediateField F (Algebraic
     -- `G_F` is defined as `Gal(F^alg/F)`, so `σ` is an argument of `restrictNormalHom_apply`
     exact AlgEquiv.restrictNormalHom_apply E σ _
 
-/-- **Restriction of a Frobenius lift.** If `σ ∈ G_F` is an arithmetic Frobenius at an ideal `Q`
-of `O`, its restriction to a normal subextension `E` of `F^alg / F` is an arithmetic Frobenius
-at `Q ∩ 𝓞 E`. -/
+/-- *Restriction of a Frobenius lift.* If $`\sigma \in G_F` is an arithmetic Frobenius at an ideal
+{lean}`Q` of $`O`, its restriction to a normal subextension {lean}`E` of $`F^{\mathrm{alg}} / F` is
+an arithmetic Frobenius at $`Q \cap \mathcal{O} E`. -/
 theorem IsArithFrobAtIntegralPrime.restrictNormalHom (E : IntermediateField F (AlgebraicClosure F))
     [Normal F E] {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))}
     (hσ : IsArithFrobAtIntegralPrime σ Q) :
@@ -124,10 +127,11 @@ theorem IsArithFrobAtIntegralPrime.restrictNormalHom (E : IntermediateField F (A
 
 variable [NumberField F]
 
-/-- **Inertia fixes unramified subextensions.** Let `E` be a finite normal subextension of
-`F^alg / F` and `Q` a prime of the integral closure `O` of `𝓞 F` in `F^alg` lying over a finite
-place `v` of `F` that is unramified in `E`. Then `I_Q` fixes `E` pointwise: an element of `I_Q`
-restricts to an element of the inertia group of `Q ∩ 𝓞 E` in `Gal(E/F)`, which is trivial. -/
+/-- *Inertia fixes unramified subextensions.* Let {lean}`E` be a finite normal subextension of
+$`F^{\mathrm{alg}} / F` and {lean}`Q` a prime of the integral closure $`O` of {lean}`𝓞 F` in
+$`F^{\mathrm{alg}}` lying over a finite place {lean}`v` of {lean}`F` that is unramified in
+{lean}`E`. Then $`I_Q` fixes {lean}`E` pointwise: an element of $`I_Q` restricts to an element of
+the inertia group of $`Q \cap \mathcal{O} E` in $`\operatorname{Gal}(E/F)`, which is trivial. -/
 theorem inertiaGroup_le_fixingSubgroup (E : IntermediateField F (AlgebraicClosure F))
     [NumberField E] [Normal F E]
     {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} [Q.IsPrime]
@@ -158,9 +162,9 @@ theorem inertiaGroup_le_fixingSubgroup (E : IntermediateField F (AlgebraicClosur
   refine (IntermediateField.mem_fixingSubgroup_iff E σ).2 fun x hx ↦ ?_
   rw [← AlgEquiv.restrictNormalHom_apply E σ ⟨x, hx⟩, ← hτ, hτP, AlgEquiv.one_apply]
 
-/-- **Inertia groups lie in an open subgroup above almost all places.** For an open subgroup `U`
-of `G_F`, for all but finitely many finite places `v` of `F`, the inertia group `I_Q` of every
-prime `Q` of `O` above `v` lies in `U`. -/
+/-- *Inertia groups lie in an open subgroup above almost all places.* For an open subgroup {lean}`U`
+of $`G_F`, for all but finitely many finite places $`v` of {lean}`F`, the inertia group $`I_Q` of
+every prime $`Q` of $`O` above $`v` lies in {lean}`U`. -/
 theorem eventually_inertiaGroup_le_of_isOpen {U : Subgroup (Field.absoluteGaloisGroup F)}
     (hU : IsOpen (U : Set (Field.absoluteGaloisGroup F))) :
     ∀ᶠ v : HeightOneSpectrum (𝓞 F) in Filter.cofinite,
@@ -174,9 +178,10 @@ theorem eventually_inertiaGroup_le_of_isOpen {U : Subgroup (Field.absoluteGalois
     with v hv Q _ hQv
   exact (inertiaGroup_le_fixingSubgroup E hQv hv).trans hE
 
-/-- **Inertia groups of places lie in an open subgroup above almost all places.** For an open
-subgroup `U` of `G_F`, for all but finitely many finite places `v` of `F`, the inertia group
-`I_A ≤ G_F` of every valuation subring `A` of `F^alg` centred at `v` lies in `U`. -/
+/-- *Inertia groups of places lie in an open subgroup above almost all places.* For an open subgroup
+{lean}`U` of $`G_F`, for all but finitely many finite places $`v` of {lean}`F`, the inertia group
+$`I_A \le G_F` of every valuation subring $`A` of $`F^{\mathrm{alg}}` centred at $`v` lies in
+{lean}`U`. -/
 theorem eventually_map_inertiaSubgroup_le_of_isOpen {U : Subgroup (Field.absoluteGaloisGroup F)}
     (hU : IsOpen (U : Set (Field.absoluteGaloisGroup F))) :
     ∀ᶠ v : HeightOneSpectrum (𝓞 F) in Filter.cofinite,
@@ -191,11 +196,11 @@ theorem eventually_map_inertiaSubgroup_le_of_isOpen {U : Subgroup (Field.absolut
   exact hv _ this (hQ.under.unique hA)
 
 
-/-- **Frobenius lifts above an unramified place restrict uniformly.** Let `E` be a finite normal
-subextension of `F^alg / F` and `Q` an ideal of `O` above a place `v` unramified in `E`. Two
-arithmetic Frobenius lifts at `Q` differ by an element of the inertia group `I_Q`, which lies in
-the inertia group of a maximal ideal containing `Q` and therefore fixes `E`; so they have the same
-restriction to `E`. -/
+/-- *Frobenius lifts above an unramified place restrict uniformly.* Let {lean}`E` be a finite normal
+subextension of $`F^{\mathrm{alg}} / F` and {lean}`Q` an ideal of $`O` above a place {lean}`v`
+unramified in {lean}`E`. Two arithmetic Frobenius lifts at {lean}`Q` differ by an element of the
+inertia group $`I_Q`, which lies in the inertia group of a maximal ideal containing {lean}`Q` and
+therefore fixes {lean}`E`; so they have the same restriction to {lean}`E`. -/
 theorem restrictNormalHom_eq_of_isArithFrobAtIntegralPrime
     (E : IntermediateField F (AlgebraicClosure F)) [NumberField E] [Normal F E]
     {Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))}

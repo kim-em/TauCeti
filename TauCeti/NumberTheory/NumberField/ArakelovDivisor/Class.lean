@@ -12,55 +12,66 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Line
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.TensorProduct
 
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of a hermitian line in the compactified Picard group
 
-Every hermitian line `(E, h)` over the ring of integers `𝓞 K` of a number field (a hermitian
-metric on an invertible `𝓞 K`-module) is isometric to the line `O(D)` of an Arakelov divisor `D`
-(`TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`), and `O(D)`, `O(D')` are isometric
-exactly when `D` and `D'` have the same class
-(`TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`). So the class of `D` in the
-compactified Picard group `Pic^(𝓞 K) = Div^(𝓞 K) / {principal}` depends only on `(E, h)`; this
-file names it `TauCeti.HermitianMetric.arakelovClass h`.
+Every hermitian line $`(E, h)` over the ring of integers $`\mathcal{O} K` of a number field (a
+hermitian metric on an invertible $`\mathcal{O} K`-module) is isometric to the line $`O(D)` of an
+Arakelov divisor $`D` ({name}`TauCeti.ArakelovDivisor.exists_isometryEquiv_hermitianMetric`), and
+$`O(D)`, $`O(D')` are isometric exactly when $`D` and $`D'` have the same class
+({name}`TauCeti.ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv`). So the class of $`D` in
+the compactified Picard group
+$`\operatorname{Pic}^{\mathcal{O} K} = \operatorname{Div}^{\mathcal{O} K} / \{\text{principal}\}`
+depends only on $`(E, h)`; this file names it {forward}`TauCeti.HermitianMetric.arakelovClass` of
+$`h`.
 
-The map `(E, h) ↦ [D]` identifies isometry classes of hermitian lines with `Pic^(𝓞 K)`: two lines
-have the same class exactly when they are isometric
-(`TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`), every class is the class of a line
-(`TauCeti.ArakelovDivisor.arakelovClass_hermitianMetric`), and the degree of the class is the
-Arakelov degree of the line (`TauCeti.HermitianMetric.degree_arakelovClass`). The group law of
-`Pic^(𝓞 K)` is the tensor product of lines (`TauCeti.HermitianMetric.arakelovClass_tmul`), with
-the trivial line `Ō_K` as identity (`TauCeti.HermitianMetric.arakelovClass_trivial`) and the dual
-line as inverse (`TauCeti.HermitianMetric.arakelovClass_dual`).
+The map $`(E, h) \mapsto [D]` identifies isometry classes of hermitian lines with
+$`\operatorname{Pic}^{\mathcal{O} K}`: two lines have the same class exactly when they are isometric
+({forward}`TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`), every class is the class of
+a line ({forward}`TauCeti.ArakelovDivisor.arakelovClass_hermitianMetric`), and the degree of the
+class is the Arakelov degree of the line ({forward}`TauCeti.HermitianMetric.degree_arakelovClass`).
+The group law of $`\operatorname{Pic}^{\mathcal{O} K}` is the tensor product of lines
+({forward}`TauCeti.HermitianMetric.arakelovClass_tmul`), with the trivial line $`\overline{O}_K` as
+identity ({forward}`TauCeti.HermitianMetric.arakelovClass_trivial`) and the dual line as inverse
+({forward}`TauCeti.HermitianMetric.arakelovClass_dual`).
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.arakelovClass`: the class in `Pic^(𝓞 K)` of a hermitian line.
+* {forward}`TauCeti.HermitianMetric.arakelovClass`: the class in
+  $`\operatorname{Pic}^{\mathcal{O} K}` of a hermitian line.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.arakelovClass_eq_mk_of_isometryEquiv`: if `(E, h) ≃ O(D)`, its class
-  is `[D]`.
-* `TauCeti.HermitianMetric.arakelovClass_eq_mk_iff`: for a hermitian line, `[(E, h)] = [D]` iff
-  `(E, h) ≃ O(D)`.
-* `TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`: two hermitian lines have the same
-  class iff they are isometric.
-* `TauCeti.HermitianMetric.IsometryEquiv.arakelovClass_eq`: isometric lines have the same class.
-* `TauCeti.ArakelovDivisor.arakelovClass_hermitianMetric`: the class of `O(D)` is `[D]`; hence
-  every class is the class of a hermitian line.
-* `TauCeti.HermitianMetric.degree_arakelovClass`: the degree of the class of `(E, h)` is the
-  Arakelov degree `deg^(E, h)` of the line.
-* `TauCeti.HermitianMetric.degree_arakelovClass_eq_sectionDegree`: the same degree, computed with
-  any nonzero section.
-* `TauCeti.ArakelovDivisor.nonempty_isometryEquiv_tmul_hermitianMetric`:
-  `O(D) ⊗ O(D') ≅ O(D + D')`, by multiplication.
-* `TauCeti.HermitianMetric.arakelovClass_tmul`: the class of `L ⊗ M` is the sum of the classes.
-* `TauCeti.HermitianMetric.arakelovClass_trivial`: the class of the trivial line `Ō_K` is `0`.
-* `TauCeti.HermitianMetric.arakelovClass_dual`: the class of the dual line `Ē^∨` is `-[Ē]`.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_eq_mk_of_isometryEquiv`: if $`(E, h) \simeq O(D)`,
+  its class is $`[D]`.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_eq_mk_iff`: for a hermitian line,
+  $`[(E, h)] = [D]` iff $`(E, h) \simeq O(D)`.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`: two hermitian lines have
+  the same class iff they are isometric.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.arakelovClass_eq`: isometric lines have the same
+  class.
+* {forward}`TauCeti.ArakelovDivisor.arakelovClass_hermitianMetric`: the class of $`O(D)` is $`[D]`;
+  hence every class is the class of a hermitian line.
+* {forward}`TauCeti.HermitianMetric.degree_arakelovClass`: the degree of the class of $`(E, h)` is
+  the Arakelov degree $`\deg^{E, h}` of the line.
+* {forward}`TauCeti.HermitianMetric.degree_arakelovClass_eq_sectionDegree`: the same degree,
+  computed with any nonzero section.
+* {forward}`TauCeti.ArakelovDivisor.nonempty_isometryEquiv_tmul_hermitianMetric`:
+  $`O(D) \otimes O(D') \cong O(D + D')`, by multiplication.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_tmul`: the class of $`L \otimes M` is the sum of
+  the classes.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_trivial`: the class of the trivial line
+  $`\overline{O}_K` is $`0`.
+* {forward}`TauCeti.HermitianMetric.arakelovClass_dual`: the class of the dual line
+  $`\overline{E}^\vee` is $`-[\overline{E}]`.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.1–1.2,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.1–1.2,
   Proposition 1.1 and Corollaire.
 -/
 
@@ -77,17 +88,17 @@ variable {K : Type*} [Field K] [NumberField K] {E F : Type*} [AddCommGroup E] [M
   [AddCommGroup F] [Module (𝓞 K) F] (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
 open Classical in
-/-- The **class of a hermitian line in the compactified Picard group**: the class `[D]` of any
-Arakelov divisor `D` with `(E, h)` isometric to `O(D)`. It does not depend on `D`
-(`TauCeti.HermitianMetric.arakelovClass_eq_mk_of_isometryEquiv`); every hermitian metric on an
-invertible module is isometric to some `O(D)`. If there is no such `D`, the value is `0`. -/
+/-- The *class of a hermitian line in the compactified Picard group*: the class $`[D]` of any
+Arakelov divisor $`D` with $`(E, h)` isometric to $`O(D)`. It does not depend on $`D`
+({forward}`TauCeti.HermitianMetric.arakelovClass_eq_mk_of_isometryEquiv`); every hermitian metric on
+an invertible module is isometric to some $`O(D)`. If there is no such $`D`, the value is $`0`. -/
 def arakelovClass : ArakelovPicardGroup K :=
   if hD : ∃ D : ArakelovDivisor K, Nonempty (IsometryEquiv h D.hermitianMetric) then
     ArakelovPicardGroup.mk K hD.choose
   else 0
 
 variable {h} in
-/-- If `(E, h)` is isometric to `O(D)`, its class is `[D]`. -/
+/-- If $`(E, h)` is isometric to $`O(D)`, its class is $`[D]`. -/
 theorem arakelovClass_eq_mk_of_isometryEquiv {D : ArakelovDivisor K}
     (e : IsometryEquiv h D.hermitianMetric) : h.arakelovClass = ArakelovPicardGroup.mk K D := by
   have hD : ∃ D : ArakelovDivisor K, Nonempty (IsometryEquiv h D.hermitianMetric) := ⟨D, ⟨e⟩⟩
@@ -95,14 +106,14 @@ theorem arakelovClass_eq_mk_of_isometryEquiv {D : ArakelovDivisor K}
   rw [ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv]
   exact ⟨hD.choose_spec.some.symm.trans e⟩
 
-/-- A hermitian line is isometric to `O(D)` for `D` any divisor in its class. -/
+/-- A hermitian line is isometric to $`O(D)` for $`D` any divisor in its class. -/
 theorem exists_isometryEquiv_arakelovClass [Module.Invertible (𝓞 K) E] :
     ∃ D : ArakelovDivisor K, h.arakelovClass = ArakelovPicardGroup.mk K D ∧
       Nonempty (IsometryEquiv h D.hermitianMetric) := by
   obtain ⟨D, ⟨e⟩⟩ := ArakelovDivisor.exists_isometryEquiv_hermitianMetric h
   exact ⟨D, arakelovClass_eq_mk_of_isometryEquiv e, ⟨e⟩⟩
 
-/-- For a hermitian line, `[(E, h)] = [D]` exactly when `(E, h)` is isometric to `O(D)`. -/
+/-- For a hermitian line, $`[(E, h)] = [D]` exactly when $`(E, h)` is isometric to $`O(D)`. -/
 theorem arakelovClass_eq_mk_iff [Module.Invertible (𝓞 K) E] {D : ArakelovDivisor K} :
     h.arakelovClass = ArakelovPicardGroup.mk K D ↔
       Nonempty (IsometryEquiv h D.hermitianMetric) := by
@@ -111,7 +122,7 @@ theorem arakelovClass_eq_mk_iff [Module.Invertible (𝓞 K) E] {D : ArakelovDivi
   obtain ⟨e⟩ := ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv.mp (hD₀.symm.trans hD)
   exact ⟨e₀.trans e⟩
 
-/-- **Two hermitian lines have the same class exactly when they are isometric.** -/
+/-- *Two hermitian lines have the same class exactly when they are isometric.* -/
 theorem arakelovClass_eq_arakelovClass_iff [Module.Invertible (𝓞 K) E]
     [Module.Invertible (𝓞 K) F] :
     h.arakelovClass = h'.arakelovClass ↔ Nonempty (IsometryEquiv h h') := by
@@ -140,7 +151,7 @@ theorem degree_arakelovClass_eq_sectionDegree [Module.Invertible (𝓞 K) E] {s 
   rw [hD, ArakelovPicardGroup.degree_mk, ← D.sectionDegree_hermitianMetric hes,
     IsometryEquiv.sectionDegree_map h e s]
 
-/-- **The degree of the class of a hermitian line is its Arakelov degree** `deg^(Ē)`. -/
+/-- *The degree of the class of a hermitian line is its Arakelov degree* $`\deg^{\overline{E}}`. -/
 @[simp]
 theorem degree_arakelovClass [Module.Invertible (𝓞 K) E] :
     ArakelovPicardGroup.degree K h.arakelovClass = h.lineDegree := by
@@ -154,8 +165,9 @@ namespace ArakelovDivisor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **`O(D) ⊗ O(D') ≅ O(D + D')`**: multiplication `x ⊗ y ↦ x y` is an isometry from the tensor
-product of the hermitian lines of two Arakelov divisors to the line of their sum. -/
+/-- *$`O(D) \otimes O(D') \cong O(D + D')`*: multiplication $`x \otimes y \mapsto x y` is an
+isometry from the tensor product of the hermitian lines of two Arakelov divisors to the line of
+their sum. -/
 theorem nonempty_isometryEquiv_tmul_hermitianMetric (D D' : ArakelovDivisor K) :
     Nonempty (HermitianMetric.IsometryEquiv (D.hermitianMetric.tmul D'.hermitianMetric)
       (D + D').hermitianMetric) := by
@@ -194,14 +206,14 @@ theorem nonempty_isometryEquiv_tmul_hermitianMetric (D D' : ArakelovDivisor K) :
     ring
   exact ⟨hg ▸ g.isometryEquivComap ψ.symm⟩
 
-/-- **The class of `O(D)` is `[D]`.** In particular every class in the compactified Picard group
+/-- *The class of $`O(D)` is $`[D]`.* In particular every class in the compactified Picard group
 is the class of a hermitian line. -/
 @[simp]
 theorem arakelovClass_hermitianMetric (D : ArakelovDivisor K) :
     D.hermitianMetric.arakelovClass = ArakelovPicardGroup.mk K D :=
   HermitianMetric.arakelovClass_eq_mk_of_isometryEquiv (HermitianMetric.IsometryEquiv.refl _)
 
-/-- Every class in the compactified Picard group is the class of the hermitian line `O(D)` of an
+/-- Every class in the compactified Picard group is the class of the hermitian line $`O(D)` of an
 Arakelov divisor. -/
 theorem exists_arakelovClass_hermitianMetric_eq (c : ArakelovPicardGroup K) :
     ∃ D : ArakelovDivisor K, D.hermitianMetric.arakelovClass = c := by
@@ -215,7 +227,7 @@ namespace HermitianMetric
 variable {K : Type*} [Field K] [NumberField K] {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   [AddCommGroup F] [Module (𝓞 K) F] (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- **The class of a tensor product of hermitian lines is the sum of the classes.** -/
+/-- *The class of a tensor product of hermitian lines is the sum of the classes.* -/
 @[simp]
 theorem arakelovClass_tmul [Module.Invertible (𝓞 K) E] [Module.Invertible (𝓞 K) F] :
     (h.tmul h').arakelovClass = h.arakelovClass + h'.arakelovClass := by
@@ -225,14 +237,15 @@ theorem arakelovClass_tmul [Module.Invertible (𝓞 K) E] [Module.Invertible (�
   rw [arakelovClass_eq_mk_of_isometryEquiv ((e.tmul e').trans t), hD, hD', map_add]
 
 variable (K) in
-/-- **The class of the trivial hermitian line `Ō_K` is `0`.** -/
+/-- *The class of the trivial hermitian line $`\overline{O}_K` is $`0`.* -/
 @[simp]
 theorem arakelovClass_trivial : (trivial K).arakelovClass = 0 := by
   have h := (tensorLId (trivial K)).arakelovClass_eq
   rwa [arakelovClass_tmul, add_eq_right] at h
 
-/-- **The class of the dual line is the inverse class**: `[Ē^∨] = -[Ē]` in `Pic^(𝓞 K)`, since the
-contraction `Ē^∨ ⊗ Ē ≃ Ō_K` is an isometry. -/
+/-- *The class of the dual line is the inverse class*: $`[\overline{E}^\vee] = -[\overline{E}]` in
+$`\operatorname{Pic}^{\mathcal{O} K}`, since the contraction
+$`\overline{E}^\vee \otimes \overline{E} \simeq \overline{O}_K` is an isometry. -/
 @[simp]
 theorem arakelovClass_dual [Module.Invertible (𝓞 K) E] :
     h.dual.arakelovClass = -h.arakelovClass := by

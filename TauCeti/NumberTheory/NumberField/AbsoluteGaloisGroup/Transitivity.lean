@@ -11,31 +11,35 @@ public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Decomposition
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.RingTheory.Invariant.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the absolute Galois group on primes above a prime
 
-Let `F` be a perfect field (for instance a number field), `G_F = Field.absoluteGaloisGroup F` and
-`O` the integral closure of `𝓞 F` in `F^alg = AlgebraicClosure F`. The elements of `O` fixed by
-all of `G_F` are exactly those of `𝓞 F` (`TauCeti.GaloisRep.isInvariant_integralClosure`), and
-`O` with the discrete topology is a continuous `G_F`-module, since the stabilizer of an algebraic
-element is open in the Krull topology. Mathlib's transitivity theorem for profinite groups,
-`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite`, then says that `G_F` acts transitively
-on the prime ideals of `O` lying over a given prime of `𝓞 F`
-(`TauCeti.GaloisRep.exists_smul_eq_of_under_eq`).
+Let $`F` be a perfect field (for instance a number field), $`G_F = `
+{name}`Field.absoluteGaloisGroup` $`F` and $`O` the integral closure of $`\mathcal{O} F` in
+$`F^{\mathrm{alg}} = ` {name}`AlgebraicClosure` $`F`. The elements of $`O` fixed by all of $`G_F`
+are exactly those of $`\mathcal{O} F` ({forward}`TauCeti.GaloisRep.isInvariant_integralClosure`),
+and $`O` with the discrete topology is a continuous $`G_F`-module, since the stabilizer of an
+algebraic element is open in the Krull topology. Mathlib's transitivity theorem for profinite
+groups, {name}`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite`, then says that $`G_F` acts
+transitively on the prime ideals of $`O` lying over a given prime of $`\mathcal{O} F`
+({forward}`TauCeti.GaloisRep.exists_smul_eq_of_under_eq`).
 
-Combined with `I_{σQ} = σ I_Q σ⁻¹` (Mathlib's `Ideal.inertia_smul`), the inertia groups at the
-primes of `O` above a prime of `𝓞 F` form a single conjugacy class of subgroups of `G_F`
-(`TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`).
+Combined with $`I_{\sigma Q} = \sigma I_Q \sigma^{-1}` (Mathlib's {name}`Ideal.inertia_smul`), the
+inertia groups at the primes of $`O` above a prime of $`\mathcal{O} F` form a single conjugacy class
+of subgroups of $`G_F` ({forward}`TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`).
 
 ## Main results
 
-* `TauCeti.GaloisRep.isInvariant_integralClosure`: `O^{G_F} = 𝓞 F`.
-* `TauCeti.GaloisRep.exists_smul_eq_of_under_eq`: two primes of `O` over the same prime of `𝓞 F`
-  are `G_F`-conjugate.
-* `TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`: their inertia groups are conjugate.
-* `TauCeti.GaloisRep.inertiaGroup_le_of_under_eq`: so a normal subgroup containing one of them
-  contains them all.
+* {forward}`TauCeti.GaloisRep.isInvariant_integralClosure`: $`O^{G_F} = \mathcal{O} F`.
+* {forward}`TauCeti.GaloisRep.exists_smul_eq_of_under_eq`: two primes of $`O` over the same prime of
+  $`\mathcal{O} F` are $`G_F`-conjugate.
+* {forward}`TauCeti.GaloisRep.exists_inertiaGroup_eq_map_conj`: their inertia groups are conjugate.
+* {forward}`TauCeti.GaloisRep.inertiaGroup_le_of_under_eq`: so a normal subgroup containing one of
+  them contains them all.
 -/
 
 public section
@@ -48,7 +52,7 @@ namespace TauCeti.GaloisRep
 
 variable {F : Type*} [Field F]
 
-/-- For a perfect field `F`, the elements of `O` fixed by `G_F` are those of `𝓞 F`. -/
+/-- For a perfect field {lean}`F`, the elements of $`O` fixed by $`G_F` are those of {lean}`𝓞 F`. -/
 instance isInvariant_integralClosure [PerfectField F] :
     Algebra.IsInvariant (𝓞 F) (integralClosure (𝓞 F) (AlgebraicClosure F))
       (Field.absoluteGaloisGroup F) :=
@@ -56,15 +60,15 @@ instance isInvariant_integralClosure [PerfectField F] :
     (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F)
 
 variable (F) in
-/-- The action of `G_F` on `O` is continuous for the discrete topology on `O`. -/
+/-- The action of $`G_F` on $`O` is continuous for the discrete topology on $`O`. -/
 theorem continuousSMul_integralClosure
     [TopologicalSpace (integralClosure (𝓞 F) (AlgebraicClosure F))]
     [DiscreteTopology (integralClosure (𝓞 F) (AlgebraicClosure F))] :
     ContinuousSMul (Field.absoluteGaloisGroup F) (integralClosure (𝓞 F) (AlgebraicClosure F)) :=
   InfiniteGalois.continuousSMul_integralClosure (𝓞 F) F (AlgebraicClosure F)
 
-/-- For a perfect field `F`, `G_F` acts transitively on the prime ideals of the integral closure
-`O` of `𝓞 F` in `F^alg` lying over a given prime of `𝓞 F`. -/
+/-- For a perfect field {lean}`F`, $`G_F` acts transitively on the prime ideals of the integral
+closure $`O` of {lean}`𝓞 F` in $`F^{\mathrm{alg}}` lying over a given prime of {lean}`𝓞 F`. -/
 theorem exists_smul_eq_of_under_eq [PerfectField F]
     (P Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))) [P.IsPrime] [Q.IsPrime]
     (hPQ : P.under (𝓞 F) = Q.under (𝓞 F)) :
@@ -74,8 +78,8 @@ theorem exists_smul_eq_of_under_eq [PerfectField F]
   have := continuousSMul_integralClosure F
   exact Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite P Q hPQ
 
-/-- For a perfect field `F`, the inertia groups at two primes of `O` over the same prime of `𝓞 F`
-are conjugate in `G_F`. -/
+/-- For a perfect field {lean}`F`, the inertia groups at two primes of $`O` over the same prime of
+{lean}`𝓞 F` are conjugate in $`G_F`. -/
 theorem exists_inertiaGroup_eq_map_conj [PerfectField F]
     (P Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))) [P.IsPrime] [Q.IsPrime]
     (hPQ : P.under (𝓞 F) = Q.under (𝓞 F)) :
@@ -84,9 +88,9 @@ theorem exists_inertiaGroup_eq_map_conj [PerfectField F]
   obtain ⟨σ, rfl⟩ := exists_smul_eq_of_under_eq P Q hPQ
   exact ⟨σ, Ideal.inertia_smul σ P⟩
 
-/-- For a perfect field `F`, a normal subgroup of `G_F` that contains the inertia group at one
-prime of `O` contains the inertia group at every prime of `O` over the same prime of `𝓞 F`, since
-these inertia groups are conjugate. -/
+/-- For a perfect field {lean}`F`, a normal subgroup of $`G_F` that contains the inertia group at
+one prime of $`O` contains the inertia group at every prime of $`O` over the same prime of
+{lean}`𝓞 F`, since these inertia groups are conjugate. -/
 theorem inertiaGroup_le_of_under_eq [PerfectField F]
     {P Q : Ideal (integralClosure (𝓞 F) (AlgebraicClosure F))} [P.IsPrime] [Q.IsPrime]
     (hPQ : P.under (𝓞 F) = Q.under (𝓞 F)) {N : Subgroup (Field.absoluteGaloisGroup F)}

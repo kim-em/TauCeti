@@ -16,62 +16,75 @@ import TauCeti.FieldTheory.KrullTopology
 import TauCeti.NumberTheory.NumberField.Embeddings
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Decomposition groups of places above `p` as subgroups of `Gal(ℚ_pᵃˡᵍ/ℚ_p)`
+# Decomposition groups of places above $`p` as subgroups of
+$`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)`
 
-Let `K` be a field, `Ω` an algebraic closure of `K`, `e : Ω →+* PadicAlgCl p` an embedding, and
-`A = e⁻¹(𝒪_{ℚ_pᵃˡᵍ})` the place of `Ω` it induces. For a number field `K`, every place of `Ω`
-above a prime of `K` over `p` is of this form
-(`ValuationSubring.LiesOver.exists_comap_integerValuationSubring_eq`). Write `D_A ≤ Gal(Ω/K)` for
-the decomposition group of `A` and `U ≤ Gal(ℚ_pᵃˡᵍ/ℚ_p)` for the subgroup fixing `ℚ_p(e(K))`: the
-Galois group of `ℚ_pᵃˡᵍ` over the closure of `e(K)`, which for a number field `K` is the completion
-of `K` at the prime induced by `e`.
+Let $`K` be a field, $`\Omega` an algebraic closure of $`K`, a ring homomorphism $`e` from $`\Omega`
+to {name}`PadicAlgCl` $`p` an embedding, and $`A = e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})` the
+place of $`\Omega` it induces. For a number field $`K`, every place of $`\Omega` above a prime of
+$`K` over $`p` is of this form
+({name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Place.Padic.Embedding")}`ValuationSubring.LiesOver.exists_comap_integerValuationSubring_eq`).
+Write $`D_A \le \operatorname{Gal}(\Omega/K)` for the decomposition group of $`A` and
+$`U \le \operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` for the subgroup fixing
+$`\mathbb{Q}_p(e(K))`: the Galois group of $`\mathbb{Q}_p^{alg}` over the closure of $`e(K)`, which
+for a number field $`K` is the completion of $`K` at the prime induced by $`e`.
 
-An element `g ∈ U` maps `e(Ω)` to itself, because `Ω/K` is normal, and so restricts along `e` to
-`TauCeti.PadicAlgCl.restrictFixingSubgroup K e g ∈ Gal(Ω/K)`; it lies in `D_A` because `g`
-preserves the norm of `ℚ_pᵃˡᵍ`. Restriction is injective because `e(Ω)` is dense in `ℚ_pᵃˡᵍ`, and
-it is onto `D_A`: an element of `D_A` fixes every point of `Ω` whose image lies in the closure of
-`e(K)`, and the fixed field of the image of `U` consists of such points. As `U` is compact,
-restriction is an isomorphism of topological groups, and its inverse
-`j = TauCeti.PadicAlgCl.decompositionSubgroupEquiv K e` satisfies `j(g)(e x) = e(g x)`. For a
-number field `K`, `U` is open, so `j` is an open embedding of `D_A` in `Gal(ℚ_pᵃˡᵍ/ℚ_p)` with image
-the Galois group over the completion: `D_A` acts on `ℚ_pᵃˡᵍ` as the absolute Galois group of the
-completion, compatibly with `e`.
+An element $`g \in U` maps $`e(\Omega)` to itself, because $`\Omega/K` is normal, and so restricts
+along $`e` to $`\operatorname{restrictFixingSubgroup}(K, e, g) \in \operatorname{Gal}(\Omega/K)`
+({forward}`TauCeti.PadicAlgCl.restrictFixingSubgroup`); it lies in $`D_A` because $`g` preserves
+the norm of $`\mathbb{Q}_p^{alg}`. Restriction is injective because
+$`e(\Omega)` is dense in $`\mathbb{Q}_p^{alg}`, and it is onto $`D_A`: an element of $`D_A` fixes
+every point of $`\Omega` whose image lies in the closure of $`e(K)`, and the fixed field of the
+image of $`U` consists of such points. As $`U` is compact, restriction is an isomorphism of
+topological groups, and its inverse $`j` = {forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv`
+applied to $`K` and $`e` satisfies $`j(g)(e(x)) = e(g(x))`. For a number field $`K`, $`U` is open,
+so $`j` is an open embedding of $`D_A` in $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)`
+with image the Galois group over the completion: $`D_A` acts on $`\mathbb{Q}_p^{alg}` as the
+absolute Galois group of the completion, compatibly with $`e`.
 
 ## Main definitions
 
-* `TauCeti.PadicAlgCl.restrictFixingSubgroup K e`: restriction along `e` from the subgroup of
-  `Gal(ℚ_pᵃˡᵍ/ℚ_p)` fixing `e(K)` to `Gal(Ω/K)`.
-* `TauCeti.PadicAlgCl.decompositionSubgroupEquiv K e`: the decomposition group of the place
-  induced by `e` is isomorphic, as a topological group, to the subgroup of `Gal(ℚ_pᵃˡᵍ/ℚ_p)`
-  fixing `e(K)`.
+* {forward}`TauCeti.PadicAlgCl.restrictFixingSubgroup` applied to $`K` and $`e`: restriction along
+  $`e` from the subgroup of $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` fixing $`e(K)` to
+  $`\operatorname{Gal}(\Omega/K)`.
+* {forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv` applied to $`K` and $`e`: the
+  decomposition group of the place induced by $`e` is isomorphic, as a topological group, to the
+  subgroup of $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` fixing $`e(K)`.
 
 ## Main results
 
-* `RingHom.apply_eq_self_of_mem_decompositionSubgroup_of_mem_closure`: an element of the
-  decomposition group fixes every point whose image lies in the closure of `e(K)`.
-* `TauCeti.PadicAlgCl.range_restrictFixingSubgroup`: restriction is onto the decomposition group.
-* `TauCeti.PadicAlgCl.decompositionSubgroupEquiv_apply_apply`: `j(g)(e x) = e(g x)`.
-* `TauCeti.PadicAlgCl.isOpenEmbedding_decompositionSubgroupEquiv`: for a number field `K`, `j` is
-  an open embedding into `Gal(ℚ_pᵃˡᵍ/ℚ_p)`.
-* `TauCeti.PadicAlgCl.mem_fixingSubgroup_adjoin_range_iff` and
-  `TauCeti.PadicAlgCl.mem_fixingSubgroup_adjoin_range_iff_of_denseRange`: the image of `j` consists
-  of the automorphisms fixing `e(K)` pointwise, equivalently the image of any continuous map from a
-  space in which `K` is dense, such as the completion `K_v`, that extends `e` on `K`.
+* {forward}`RingHom.apply_eq_self_of_mem_decompositionSubgroup_of_mem_closure`: an element of the
+  decomposition group fixes every point whose image lies in the closure of $`e(K)`.
+* {forward}`TauCeti.PadicAlgCl.range_restrictFixingSubgroup`: restriction is onto the decomposition
+  group.
+* {forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_apply_apply`: $`j(g)(e(x)) = e(g(x))`.
+* {forward}`TauCeti.PadicAlgCl.isOpenEmbedding_decompositionSubgroupEquiv`: for a number field $`K`,
+  $`j` is an open embedding into $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)`.
+* {forward}`TauCeti.PadicAlgCl.mem_fixingSubgroup_adjoin_range_iff` and
+  {forward}`TauCeti.PadicAlgCl.mem_fixingSubgroup_adjoin_range_iff_of_denseRange`: the image of $`j`
+  consists of the automorphisms fixing $`e(K)` pointwise, equivalently the image of any continuous
+  map from a space in which $`K` is dense, such as the completion $`K_v`, that extends $`e` on $`K`.
 
 ## Provenance
 
 The statements are the counterparts, for Mathlib's decomposition subgroups
-`ValuationSubring.decompositionSubgroup` and for any algebraic closure of any field, of
-`New.exists_inducesPlace`, `New.GaloisRep.InducesPlace` and
-`New.smul_eq_self_of_mem_decompGroup_of_mem_closure` in
+{name}`ValuationSubring.decompositionSubgroup` and for any algebraic closure of any field, of the
+source's existence lemma for induced places, its predicate for a Galois representation inducing a
+place and its lemma that elements of the decomposition group fix points of the closure in
 leanprover-community/riemann-hypothesis at commit bc0e48a9c6
-(`src/Lib/ClassField/Places/DecompositionCompletion.lean`), which descends from grh-lean
+([src/Lib/ClassField/Places/DecompositionCompletion.lean][DecompositionCompletion]), which descends
+from grh-lean
 (https://github.com/lsernau/grh-lean), Apache 2.0, Copyright 2026 Anthropic, PBC. The restriction
-map is built here from Tau Ceti's `AlgHom.restrictNormalHom`, and the decomposition group is
-compared with `U` through a comparison of norms against powers of `p` rather than through
+map is built here from Tau Ceti's {name}`AlgHom.restrictNormalHom`, and the decomposition group is
+compared with $`U` through a comparison of norms against powers of $`p` rather than through
 equivalence of valuations.
+
+[DecompositionCompletion]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Places/DecompositionCompletion.lean
 -/
 
 public section
@@ -86,9 +99,10 @@ namespace RingHom
 
 variable {K}
 
-/-- **The decomposition group fixes the closure of `K`.** Let `σ ∈ Gal(Ω/K)` lie in the
-decomposition group of the place of `Ω` induced by `e : Ω →+* PadicAlgCl p`. If `e x` lies in the
-closure of `e(K)`, then `σ x = x`. -/
+/-- *The decomposition group fixes the closure of {lean}`K`.* Let
+$`\sigma \in \operatorname{Gal}(\Omega/K)` lie in the decomposition group of the place of {lean}`Ω`
+induced by {lean}`e : Ω →+* PadicAlgCl p`. If {lean}`e x` lies in the closure of $`e(K)`, then
+{lean}`σ x = x`. -/
 theorem apply_eq_self_of_mem_decompositionSubgroup_of_mem_closure (e : Ω →+* PadicAlgCl p)
     {σ : Ω ≃ₐ[K] Ω} (hσ : σ ∈ ((integerValuationSubring p).comap e).decompositionSubgroup K)
     {x : Ω} (hx : e x ∈ closure (Set.range (e.comp (algebraMap K Ω)))) : σ x = x := by
@@ -120,8 +134,8 @@ end RingHom
 
 namespace TauCeti.PadicAlgCl
 
-/-- An automorphism of `ℚ_pᵃˡᵍ` fixes `ℚ_p(e(K))` pointwise exactly when it fixes `e(K)`
-pointwise. -/
+/-- An automorphism of $`\mathbb{Q}_p^{alg}` fixes $`\mathbb{Q}_p(e(K))` pointwise exactly when it
+fixes $`e(K)` pointwise. -/
 theorem mem_fixingSubgroup_adjoin_range_iff (e : Ω →+* PadicAlgCl p)
     {g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p} :
     g ∈ (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup ↔
@@ -132,10 +146,11 @@ section Restrict
 
 variable [Normal K Ω]
 
-/-- **Restriction along an embedding in `ℚ_pᵃˡᵍ`.** An automorphism `g` of `ℚ_pᵃˡᵍ` over `ℚ_p` that
-fixes `e(K)` pointwise maps `e(Ω)` to itself, because `Ω/K` is normal, and so restricts along `e`
-to an automorphism of `Ω` over `K`, with `e (restrictFixingSubgroup K e g x) = g (e x)`
-(`TauCeti.PadicAlgCl.restrictFixingSubgroup_apply`). -/
+/-- *Restriction along an embedding in $`\mathbb{Q}_p^{alg}`.* An automorphism $`g` of
+$`\mathbb{Q}_p^{alg}` over $`\mathbb{Q}_p` that fixes $`e(K)` pointwise maps $`e(\Omega)` to itself,
+because $`\Omega/K` is normal, and so restricts along {lean}`e` to an automorphism of {lean}`Ω` over
+{lean}`K`, with $`e(\operatorname{restrictFixingSubgroup}(K, e, g, x)) = g(e(x))`
+({forward}`TauCeti.PadicAlgCl.restrictFixingSubgroup_apply`). -/
 noncomputable def restrictFixingSubgroup (e : Ω →+* PadicAlgCl p) :
     (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup →* Ω ≃ₐ[K] Ω :=
   letI : Algebra K (PadicAlgCl p) := (e.comp (algebraMap K Ω)).toAlgebra
@@ -148,7 +163,7 @@ noncomputable def restrictFixingSubgroup (e : Ω →+* PadicAlgCl p) :
       map_mul' _ _ := rfl }
   (AlgHom.restrictNormalHom { e with commutes' := fun _ ↦ rfl }).comp toAlgEquiv
 
-/-- The restriction of `g` along `e` is intertwined with `g` by `e`. -/
+/-- The restriction of {lean}`g` along {lean}`e` is intertwined with {lean}`g` by {lean}`e`. -/
 @[simp]
 theorem restrictFixingSubgroup_apply (e : Ω →+* PadicAlgCl p)
     (g : (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup) (x : Ω) :
@@ -159,8 +174,8 @@ theorem restrictFixingSubgroup_apply (e : Ω →+* PadicAlgCl p)
   -- automorphism of `ℚ_pᵃˡᵍ` has `g` as its underlying function
   exact AlgHom.restrictNormalHom_commutes { e with commutes' := fun _ ↦ rfl } _ x
 
-/-- The restriction of `g` along `e` lies in the decomposition group of the place induced by `e`,
-since `g` preserves the norm of `ℚ_pᵃˡᵍ`. -/
+/-- The restriction of {lean}`g` along {lean}`e` lies in the decomposition group of the place
+induced by {lean}`e`, since {lean}`g` preserves the norm of $`\mathbb{Q}_p^{alg}`. -/
 theorem restrictFixingSubgroup_mem_decompositionSubgroup (e : Ω →+* PadicAlgCl p)
     (g : (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup) :
     restrictFixingSubgroup K e g ∈ ((integerValuationSubring p).comap e).decompositionSubgroup K :=
@@ -177,8 +192,8 @@ theorem restrictFixingSubgroup_injective [IsAlgClosed Ω] (e : Ω →+* PadicAlg
     (AlgEquiv.continuous_padicAlgCl _) (funext fun x ↦ ?_)) y)
   simp only [Function.comp_apply, ← restrictFixingSubgroup_apply, h]
 
-/-- Restriction along `e` is continuous for the Krull topologies: an automorphism near `1` fixes
-the images of a basis of a given finite extension of `K` inside `Ω`. -/
+/-- Restriction along {lean}`e` is continuous for the Krull topologies: an automorphism near $`1`
+fixes the images of a basis of a given finite extension of {lean}`K` inside {lean}`Ω`. -/
 theorem continuous_restrictFixingSubgroup (e : Ω →+* PadicAlgCl p) :
     Continuous (restrictFixingSubgroup K e) := by
   let : Algebra K (PadicAlgCl p) := (e.comp (algebraMap K Ω)).toAlgebra
@@ -196,8 +211,9 @@ theorem continuous_restrictFixingSubgroup (e : Ω →+* PadicAlgCl p) :
   exact hg (AlgEquiv.ofCommutes (g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p).toRingEquiv
     ((mem_fixingSubgroup_adjoin_range_iff K e).mp g.property)) (fun _ ↦ rfl) ⟨x, hx⟩
 
-/-- **Restriction is onto the decomposition group.** Every element of the decomposition group of
-the place of `Ω` induced by `e` is the restriction of an automorphism of `ℚ_pᵃˡᵍ` fixing `e(K)`. -/
+/-- *Restriction is onto the decomposition group.* Every element of the decomposition group of the
+place of {lean}`Ω` induced by {lean}`e` is the restriction of an automorphism of
+$`\mathbb{Q}_p^{alg}` fixing $`e(K)`. -/
 theorem range_restrictFixingSubgroup (e : Ω →+* PadicAlgCl p) :
     (restrictFixingSubgroup K e).range =
       ((integerValuationSubring p).comap e).decompositionSubgroup K := by
@@ -239,13 +255,15 @@ section Decomposition
 
 variable [IsAlgClosed Ω]
 
-/-- **The decomposition group at a place of `Ω` above `p` as a subgroup of `Gal(ℚ_pᵃˡᵍ/ℚ_p)`.**
-For an embedding `e : Ω →+* PadicAlgCl p` of an algebraic closure `Ω` of `K` (a normal,
-algebraically closed extension), the decomposition group of the place `e⁻¹(𝒪_{ℚ_pᵃˡᵍ})` is
-isomorphic, as a topological group, to the subgroup of `Gal(ℚ_pᵃˡᵍ/ℚ_p)` fixing `e(K)`; the
-isomorphism `j` satisfies `j(g)(e x) = e(g x)`
-(`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_apply_apply`). It is the inverse of
-`TauCeti.PadicAlgCl.restrictFixingSubgroup`. -/
+/-- *The decomposition group at a place of {lean}`Ω` above {lean}`p` as a subgroup of
+$`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)`.* For an embedding
+{lean}`e : Ω →+* PadicAlgCl p` of an algebraic closure {lean}`Ω` of {lean}`K` (a normal,
+algebraically closed extension), the decomposition group of the place
+$`e^{-1}(\mathcal{O}_{\mathbb{Q}_p^{alg}})` is isomorphic, as a topological group, to the subgroup
+of $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` fixing $`e(K)`; the isomorphism $`j`
+satisfies $`j(g)(e(x)) = e(g(x))`
+({forward}`TauCeti.PadicAlgCl.decompositionSubgroupEquiv_apply_apply`). It is the inverse of
+{name}`TauCeti.PadicAlgCl.restrictFixingSubgroup`. -/
 noncomputable def decompositionSubgroupEquiv (e : Ω →+* PadicAlgCl p) :
     ((integerValuationSubring p).comap e).decompositionSubgroup K ≃ₜ*
       (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup :=
@@ -265,7 +283,7 @@ noncomputable def decompositionSubgroupEquiv (e : Ω →+* PadicAlgCl p) :
       continuous_toFun := h.continuous
       continuous_invFun := h.symm.continuous }
 
-/-- The inverse of `decompositionSubgroupEquiv K e` is restriction along `e`. -/
+/-- The inverse of {lean}`decompositionSubgroupEquiv K e` is restriction along {lean}`e`. -/
 @[simp]
 theorem coe_decompositionSubgroupEquiv_symm_apply (e : Ω →+* PadicAlgCl p)
     (g : (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))).fixingSubgroup) :
@@ -273,7 +291,7 @@ theorem coe_decompositionSubgroupEquiv_symm_apply (e : Ω →+* PadicAlgCl p)
   -- the inverse is the codomain restriction of `restrictFixingSubgroup K e`, by construction
   (rfl)
 
-/-- `decompositionSubgroupEquiv K e g` is intertwined with `g` by `e`. -/
+/-- {lean}`decompositionSubgroupEquiv K e g` is intertwined with {lean}`g` by {lean}`e`. -/
 @[simp]
 theorem decompositionSubgroupEquiv_apply_apply (e : Ω →+* PadicAlgCl p)
     (g : ((integerValuationSubring p).comap e).decompositionSubgroup K) (x : Ω) :
@@ -282,14 +300,14 @@ theorem decompositionSubgroupEquiv_apply_apply (e : Ω →+* PadicAlgCl p)
   rw [← restrictFixingSubgroup_apply, ← coe_decompositionSubgroupEquiv_symm_apply,
     ContinuousMulEquiv.symm_apply_apply]
 
-/-- For a number field `K`, `ℚ_p(e(K))` is finite over `ℚ_p`, as the image of a number field
-generates it. -/
+/-- For a number field {lean}`K`, $`\mathbb{Q}_p(e(K))` is finite over $`\mathbb{Q}_p`, as the image
+of a number field generates it. -/
 instance finiteDimensional_adjoin_range [NumberField K] (e : Ω →+* PadicAlgCl p) :
     FiniteDimensional ℚ_[p] (adjoin ℚ_[p] (Set.range (e ∘ algebraMap K Ω))) :=
   (e.comp (algebraMap K Ω)).finiteDimensional_intermediateFieldAdjoin_range
 
-/-- For a number field `K`, the decomposition group of the place induced by `e` embeds in
-`Gal(ℚ_pᵃˡᵍ/ℚ_p)` as an open subgroup. -/
+/-- For a number field {lean}`K`, the decomposition group of the place induced by {lean}`e` embeds
+in $`\operatorname{Gal}(\mathbb{Q}_p^{alg}/\mathbb{Q}_p)` as an open subgroup. -/
 theorem isOpenEmbedding_decompositionSubgroupEquiv [NumberField K] (e : Ω →+* PadicAlgCl p) :
     IsOpenEmbedding fun g ↦
       (decompositionSubgroupEquiv K e g : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :=
@@ -300,10 +318,12 @@ end Decomposition
 
 end Restrict
 
-/-- **The image of `decompositionSubgroupEquiv K e` is the Galois group over the completion.**
-If a continuous map `φ` from a space in which `K` is dense, such as the completion `K_v`, extends
-`e` on `K`, then an automorphism of `ℚ_pᵃˡᵍ` fixes `e(K)` pointwise exactly when it fixes the image
-of `φ` pointwise. -/
+/-- *The image of
+{name (full := TauCeti.PadicAlgCl.decompositionSubgroupEquiv)}`decompositionSubgroupEquiv` applied
+to {lean}`K` and {lean}`e` is the Galois group over the completion.* If a continuous map {lean}`φ`
+from a space in which {lean}`K` is dense, such as the completion $`K_v`, extends {lean}`e` on
+{lean}`K`, then an automorphism of $`\mathbb{Q}_p^{alg}` fixes $`e(K)` pointwise exactly when it
+fixes the image of {lean}`φ` pointwise. -/
 theorem mem_fixingSubgroup_adjoin_range_iff_of_denseRange (e : Ω →+* PadicAlgCl p)
     {X : Type*} [TopologicalSpace X] {i : K → X} (hi : DenseRange i) {φ : X → PadicAlgCl p}
     (hφ : Continuous φ) (hφi : ∀ x, φ (i x) = e (algebraMap K Ω x))

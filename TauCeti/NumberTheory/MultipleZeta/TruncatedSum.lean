@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.MultipleZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated multiple zeta sums
 
-The *truncated multiple zeta sum* of an index `k = [k₁, …, k_r]` at the bound `N` is the finite sum
-```text
+The _truncated multiple zeta sum_ of an index $`k = [k_1, \ldots, k_r]` at the bound $`N` is the
+finite sum
+```
 ζ_N(k) = ∑_{N ≥ n₁ > ⋯ > n_r > 0} n₁^(-k₁) ⋯ n_r^(-k_r)
 ```
-over the strictly decreasing tuples of positive integers bounded by `N`. It is defined for every
+over the strictly decreasing tuples of positive integers bounded by $`N`. It is defined for every
 index, with no convergence hypothesis, and satisfies the recursion
-`ζ_{N+1}(a :: u) = ζ_N(a :: u) + (N + 1)^(-a) ζ_N(u)` obtained by splitting off the terms whose
-largest variable is `N + 1`. For an admissible index the truncated sums converge to the multiple
-zeta value `ζ(k)`.
+$`\zeta_{N+1}(a :: u) = \zeta_N(a :: u) + (N + 1)^{-a} \zeta_N(u)` obtained by splitting off the
+terms whose largest variable is $`N + 1`. For an admissible index the truncated sums converge to the
+multiple zeta value $`\zeta(k)`.
 
 ## Main definitions
 
-* `TauCeti.MultipleZeta.truncatedTuples N r`: the strictly decreasing `r`-tuples of positive
-  integers bounded by `N`.
-* `TauCeti.MultipleZeta.truncatedSum N k`: the truncated multiple zeta sum
-  `ζ_N(k) = ∑_{N ≥ n₁ > ⋯ > n_r > 0} ∏ n_i^(-k_i)`.
+* {forward_lean}`TauCeti.MultipleZeta.truncatedTuples N r`: the strictly decreasing $`r`-tuples of
+  positive integers bounded by $`N`.
+* {forward_lean}`TauCeti.MultipleZeta.truncatedSum N k`: the truncated multiple zeta sum
+  $`\zeta_N(k) = \sum_{N \ge n_1 > \cdots > n_r > 0} \prod n_i^{-k_i}`.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.truncatedSum_succ_cons`: the recursion
-  `ζ_{N+1}(a :: u) = ζ_N(a :: u) + (N + 1)^(-a) ζ_N(u)`.
-* `TauCeti.MultipleZeta.tendsto_truncatedSum`: for an admissible index, `ζ_N(k) → ζ(k)`.
+* {forward}`TauCeti.MultipleZeta.truncatedSum_succ_cons`: the recursion
+  $`\zeta_{N+1}(a :: u) = \zeta_N(a :: u) + (N + 1)^{-a} \zeta_N(u)`.
+* {forward}`TauCeti.MultipleZeta.tendsto_truncatedSum`: for an admissible index,
+  $`\zeta_N(k) \to \zeta(k)`.
 
 ## References
 
 * K. Ihara, M. Kaneko, D. Zagier, *Derivation and double shuffle relations for multiple zeta
   values*, Compositio Math. 142 (2006), §1.
-* M. E. Hoffman, *The algebra of multiple harmonic series*, J. Algebra 194 (1997), 477–495.
+* M. E. Hoffman, _The algebra of multiple harmonic series_, J. Algebra 194 (1997), 477–495.
 -/
 
 public section
@@ -51,8 +56,8 @@ namespace TauCeti
 namespace MultipleZeta
 
 open Classical in
-/-- The strictly decreasing `r`-tuples `N ≥ n₀ > n₁ > ⋯ > n_{r-1} > 0` of positive integers
-bounded by `N`: the summation range of the truncated multiple zeta sum. -/
+/-- The strictly decreasing {lean}`r`-tuples $`N \ge n_0 > n_1 > \cdots > n_{r-1} > 0` of positive
+integers bounded by {lean}`N`: the summation range of the truncated multiple zeta sum. -/
 def truncatedTuples (N r : ℕ) : Finset (Fin r → ℕ) :=
   {n ∈ Fintype.piFinset fun _ ↦ Finset.Iic N | n ∈ descendingTuples r}
 
@@ -61,13 +66,13 @@ theorem mem_truncatedTuples {N r : ℕ} {n : Fin r → ℕ} :
     n ∈ truncatedTuples N r ↔ n ∈ descendingTuples r ∧ ∀ i, n i ≤ N := by
   simp [truncatedTuples, and_comm]
 
-/-- The only tuple of length `0` is the empty tuple. -/
+/-- The only tuple of length $`0` is the empty tuple. -/
 @[simp]
 theorem truncatedTuples_zero_right (N : ℕ) : truncatedTuples N 0 = {Fin.elim0} := by
   ext n
   simp [Subsingleton.elim n Fin.elim0, Subsingleton.strictAnti]
 
-/-- There are no nonempty strictly decreasing tuples of positive integers bounded by `0`. -/
+/-- There are no nonempty strictly decreasing tuples of positive integers bounded by $`0`. -/
 @[simp]
 theorem truncatedTuples_zero_succ (r : ℕ) : truncatedTuples 0 (r + 1) = ∅ := by
   ext n
@@ -75,7 +80,8 @@ theorem truncatedTuples_zero_succ (r : ℕ) : truncatedTuples 0 (r + 1) = ∅ :=
   rintro ⟨⟨hpos, -⟩, hle⟩
   exact (hpos 0).ne' (Nat.le_zero.mp (hle 0))
 
-/-- Splitting `truncatedTuples (N + 1) (r + 1)` according to whether the first entry is `N + 1`. -/
+/-- Splitting {lean}`truncatedTuples (N + 1) (r + 1)` according to whether the first entry is
+$`N + 1`. -/
 private theorem sum_truncatedTuples_succ_succ (N r : ℕ) (f : (Fin (r + 1) → ℕ) → ℝ) :
     ∑ n ∈ truncatedTuples (N + 1) (r + 1), f n =
       ∑ n ∈ truncatedTuples N (r + 1), f n + ∑ t ∈ truncatedTuples N r, f (Fin.cons (N + 1) t) := by
@@ -106,8 +112,9 @@ private theorem sum_truncatedTuples_succ_succ (N r : ℕ) (f : (Fin (r + 1) → 
       | zero => simp [e]
       | succ i => simpa [e] using (hle i).trans N.le_succ
 
-/-- The *truncated multiple zeta sum* `ζ_N(k) = ∑_{N ≥ n₁ > ⋯ > n_r > 0} ∏ i, n_i ^ (-k_i)`, the
-finite partial sum of the multiple zeta series of `k` over the tuples bounded by `N`. -/
+/-- The _truncated multiple zeta sum_
+$`\zeta_N(k) = \sum_{N \ge n_1 > \cdots > n_r > 0} \prod_i n_i^{-k_i}`, the finite partial sum of
+the multiple zeta series of {lean}`k` over the tuples bounded by {lean}`N`. -/
 def truncatedSum (N : ℕ) (k : List ℕ) : ℝ := ∑ n ∈ truncatedTuples N k.length, term k n
 
 theorem truncatedSum_def (N : ℕ) (k : List ℕ) :
@@ -122,8 +129,8 @@ theorem truncatedSum_nil (N : ℕ) : truncatedSum N [] = 1 := by
 theorem truncatedSum_zero_cons (a : ℕ) (u : List ℕ) : truncatedSum 0 (a :: u) = 0 := by
   simp [truncatedSum_def]
 
-/-- Splitting off the terms whose largest variable is `N + 1`:
-`ζ_{N+1}(a :: u) = ζ_N(a :: u) + (N + 1)^(-a) ζ_N(u)`. -/
+/-- Splitting off the terms whose largest variable is $`N + 1`:
+$`\zeta_{N+1}(a :: u) = \zeta_N(a :: u) + (N + 1)^{-a} \zeta_N(u)`. -/
 theorem truncatedSum_succ_cons (N a : ℕ) (u : List ℕ) :
     truncatedSum (N + 1) (a :: u) =
       truncatedSum N (a :: u) + (((N + 1 : ℕ) : ℝ) ^ a)⁻¹ * truncatedSum N u := by

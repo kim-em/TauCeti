@@ -8,22 +8,27 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.Ramification
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.NumberTheory.LegendreSymbol.CongruentToOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radicands of a quadratic field modulo a prime congruent to one modulo the ramified primes
 
-Let `K = ℚ(√d)` with `d` squarefree, and let `q ≡ 1 (mod 8)` be a prime with `q ≡ 1 (mod s)` for
-every other prime `s` ramifying in `K`. The odd prime factors of `d` ramify in `K`, so `q` is
-congruent to one modulo each of them other than itself, and `d` is a square modulo `q`
-(`TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`). When moreover `q ∤ d`, a Frobenius element
-at `q` then fixes `√d` (`NumberField.isArithFrobAt_apply_sqrt_eq_self_iff`), so `q` splits
-completely in `K`.
+Let $`K = \mathbb{Q}(\sqrt{d})` with $`d` squarefree, and let $`q \equiv 1 (\operatorname{mod}(8))`
+be a prime with $`q \equiv 1 (\operatorname{mod}(s))` for every other prime $`s` ramifying in $`K`.
+The odd prime factors of $`d` ramify in $`K`, so $`q` is congruent to one modulo each of them other
+than itself, and $`d` is a square modulo $`q`
+({name}`TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`). When moreover $`q \nmid d`, a
+Frobenius element at $`q` then fixes $`\sqrt{d}`
+({name (scope := "TauCeti.NumberTheory.NumberField.Frobenius")}`NumberField.isArithFrobAt_apply_sqrt_eq_self_iff`),
+so $`q` splits completely in $`K`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.isSquare_intCast_zmod_of_forall_mem_ramifiedPrimes`: for a prime
-  `q ≡ 1 (mod 8)` with `q ≡ 1 (mod s)` for every other prime `s` ramified in `ℚ(√d)`, `d` is a
-  square modulo `q`.
+* {forward}`TauCeti.Multiquadratic.isSquare_intCast_zmod_of_forall_mem_ramifiedPrimes`: for a prime
+  $`q \equiv 1 (\operatorname{mod}(8))` with $`q \equiv 1 (\operatorname{mod}(s))` for every other
+  prime $`s` ramified in $`\mathbb{Q}(\sqrt{d})`, $`d` is a square modulo $`q`.
 -/
 
 public section
@@ -35,9 +40,10 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The radicand modulo a prime congruent to one modulo the ramified primes.** Let
-`K = ℚ(√d)` with `d` squarefree, and let `q` be a prime with `q ≡ 1 (mod 8)` and `q ≡ 1 (mod s)`
-for every prime `s ≠ q` ramified in `K`. Then `d` is a square modulo `q`. -/
+/-- *The radicand modulo a prime congruent to one modulo the ramified primes.* Let
+$`K = \mathbb{Q}(\sqrt{d})` with {lean}`d` squarefree, and let {lean}`q` be a prime with
+$`q \equiv 1 (\operatorname{mod}(8))` and $`q \equiv 1 (\operatorname{mod}(s))` for every prime
+$`s \ne q` ramified in {lean}`K`. Then {lean}`d` is a square modulo {lean}`q`. -/
 theorem isSquare_intCast_zmod_of_forall_mem_ramifiedPrimes (hmin : minpoly ℤ θ = X ^ 2 - C d)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hsf : Squarefree d) {q : ℕ} [Fact q.Prime]
     (hq : q % 8 = 1) (hram : ∀ s ∈ NumberField.ramifiedPrimes K, s ≠ q → q % s = 1) :

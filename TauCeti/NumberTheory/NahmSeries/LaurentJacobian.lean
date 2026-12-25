@@ -8,66 +8,78 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.ZPow
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import TauCeti.NumberTheory.NahmSeries.CoordinateRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent Jacobian of the signed Nahm equations
 
-For an integral matrix `A` indexed by a finite type `ι` and signs `ε : ι → ℤˣ`, the signed Nahm
-equations `1 - zᵢ = εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ` say that the Laurent polynomials
+For an integral matrix $`A` indexed by a finite type $`\iota` and signs
+$`\varepsilon : \iota \to \mathbb{Z}^x`, the signed Nahm equations
+$`1 - z_i = \varepsilon_i \prod_j z_j^{A_{ij}}` say that the Laurent polynomials
 
-`Fᵢ(z) = 1 - zᵢ - εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ`
+$`F_i(z) = 1 - z_i - \varepsilon_i \prod_j z_j^{A_{ij}}`
 
-vanish at a point `z` of the torus. Their Jacobian matrix at `z` is
+vanish at a point $`z` of the torus. Their Jacobian matrix at $`z` is
 
-`Jᵢⱼ = ∂Fᵢ/∂zⱼ = -[i = j] - εᵢ Aᵢⱼ zⱼ⁻¹ ∏ₖ zₖ ^ Aᵢₖ`,
+$`J_{ij} = \partial F_i / \partial z_j = -[i = j] - \varepsilon_i A_{ij} z_j^{-1} \prod_k z_k^{A_{ik}}`,
 
 which makes sense in any commutative ring once the coordinates are units; this is
-`TauCeti.nahmLaurentJacobian A ε z`. Over a nontrivially normed field it is the Fréchet derivative
-of the map `z ↦ (Fᵢ(z))ᵢ` (`TauCeti.nahmLaurentMap`) at every point with nonzero coordinates
-(`TauCeti.hasStrictFDerivAt_nahmLaurentMap`, `TauCeti.toMatrix'_fderiv_nahmLaurentMap`). At a
-solution in any commutative ring it is related to the Jacobian of the clearing polynomials of
-`TauCeti.NumberTheory.Nahm.Clearing` (with denominator `1`): clearing the negative powers in the
-`i`-th equation multiplies the `i`-th row of the Jacobian by the unit `∏ₖ zₖ ^ max(-Aᵢₖ, 0)`
-(`TauCeti.SignedNahmEq.aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul`).
+{forward}`TauCeti.nahmLaurentJacobian` applied to $`A`, $`\varepsilon` and $`z`. Over a nontrivially
+normed field it is the Fréchet derivative of the map $`z \mapsto (F_i(z))_i`
+({forward}`TauCeti.nahmLaurentMap`) at every point with nonzero coordinates
+({forward}`TauCeti.hasStrictFDerivAt_nahmLaurentMap`,
+{forward}`TauCeti.toMatrix'_fderiv_nahmLaurentMap`). At a solution in any commutative ring it is
+related to the Jacobian of the clearing polynomials of {module}`TauCeti.NumberTheory.Nahm.Clearing`
+(with denominator $`1`): clearing the negative powers in the $`i`-th equation multiplies the $`i`-th
+row of the Jacobian by the unit $`\prod_k z_k^{\max(-A_{ik}, 0)}`
+({forward}`TauCeti.SignedNahmEq.aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul`).
 
-At a solution, `εᵢ ∏ₖ zₖ ^ Aᵢₖ = 1 - zᵢ`, so
-`J = -(diag (1 - z) A + diag z) diag (z⁻¹)`. Comparing with the definition of the Nahm
-discriminant `δ_A(z) = (∏ⱼ zⱼ ^ (-Aⱼⱼ)) det (diag (1 - z) A + diag z)` gives
+At a solution, $`\varepsilon_i \prod_k z_k^{A_{ik}} = 1 - z_i`, so
+$`J = -(\operatorname{diag}(1 - z) A + \operatorname{diag}(z)) \operatorname{diag}(z^{-1})`.
+Comparing with the definition of the Nahm discriminant
+$`\delta_A(z) = \left(\prod_j z_j^{-A_{jj}}\right) \det(\operatorname{diag}(1 - z) A + \operatorname{diag}(z))`
+gives
 
-`δ_A(z) = (-1) ^ N (∏ⱼ zⱼ ^ (1 - Aⱼⱼ)) det J`,
+$`\delta_A(z) = (-1)^N \left(\prod_j z_j^{1 - A_{jj}}\right) \det J`,
 
-where `N` is the number of coordinates
-(`TauCeti.SignedNahmEq.nahmDiscriminant_eq_mul_det_nahmLaurentJacobian`). So the discriminant
-differs from the Laurent Jacobian determinant by an explicit unit, and a solution is
-nondegenerate exactly when it is a simple zero of the Laurent system, in the sense that its
-Jacobian determinant is a unit (`TauCeti.SignedNahmEq.isUnit_nahmDiscriminant_iff`). Thus the
-nondegeneracy condition of `TauCeti.NondegenerateNahmSolution` is a simplicity condition on the
-zero of the Laurent system, not an extra assumption on top of it.
+where $`N` is the number of coordinates
+({forward}`TauCeti.SignedNahmEq.nahmDiscriminant_eq_mul_det_nahmLaurentJacobian`). So the
+discriminant differs from the Laurent Jacobian determinant by an explicit unit, and a solution is
+nondegenerate exactly when it is a simple zero of the Laurent system, in the sense that its Jacobian
+determinant is a unit ({forward}`TauCeti.SignedNahmEq.isUnit_nahmDiscriminant_iff`). Thus the
+nondegeneracy condition of {name}`TauCeti.NondegenerateNahmSolution` is a simplicity condition on
+the zero of the Laurent system, not an extra assumption on top of it.
 
 ## Main definitions
 
-* `TauCeti.nahmLaurentMap A ε`: the map `z ↦ (1 - zᵢ - εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ)ᵢ` on `K ^ ι`, for a field
-  `K`.
-* `TauCeti.nahmLaurentJacobian A ε z`: its Jacobian matrix at a point with unit coordinates, in
-  any commutative ring.
+* {forward}`TauCeti.nahmLaurentMap` applied to $`A` and $`\varepsilon`: the map
+  $`z \mapsto \left(1 - z_i - \varepsilon_i \prod_j z_j^{A_{ij}}\right)_i` on $`K^{\iota}`, for a
+  field $`K`.
+* {forward}`TauCeti.nahmLaurentJacobian` applied to $`A`, $`\varepsilon` and $`z`: its Jacobian
+  matrix at a point with unit coordinates, in any commutative ring.
 
 ## Main results
 
-* `TauCeti.nahmLaurentMap_eq_zero_iff`: the zeros of the Laurent map on the torus are the
+* {forward}`TauCeti.nahmLaurentMap_eq_zero_iff`: the zeros of the Laurent map on the torus are the
   solutions of the signed Nahm equations.
-* `TauCeti.hasStrictFDerivAt_nahmLaurentMap`, `TauCeti.toMatrix'_fderiv_nahmLaurentMap`: over a
-  nontrivially normed field the Laurent Jacobian is the derivative of the Laurent map.
-* `TauCeti.SignedNahmEq.aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul`,
-  `TauCeti.SignedNahmEq.aeval_jacobian_nahmClearingPolynomial_eq_mul_det`: comparison with the
-  Jacobian of the clearing polynomials at a solution.
-* `TauCeti.SignedNahmEq.det_nahmLaurentJacobian`: the Laurent Jacobian determinant at a solution.
-* `TauCeti.SignedNahmEq.nahmDiscriminant_eq_mul_det_nahmLaurentJacobian`:
-  `δ_A(z) = (-1) ^ N (∏ⱼ zⱼ ^ (1 - Aⱼⱼ)) det J`.
-* `TauCeti.SignedNahmEq.isUnit_nahmDiscriminant_iff`: `δ_A(z)` is a unit exactly when `det J` is.
+* {forward}`TauCeti.hasStrictFDerivAt_nahmLaurentMap`,
+  {forward}`TauCeti.toMatrix'_fderiv_nahmLaurentMap`: over a nontrivially normed field the Laurent
+  Jacobian is the derivative of the Laurent map.
+* {forward}`TauCeti.SignedNahmEq.aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul`,
+  {forward}`TauCeti.SignedNahmEq.aeval_jacobian_nahmClearingPolynomial_eq_mul_det`: comparison with
+  the Jacobian of the clearing polynomials at a solution.
+* {forward}`TauCeti.SignedNahmEq.det_nahmLaurentJacobian`: the Laurent Jacobian determinant at a
+  solution.
+* {forward}`TauCeti.SignedNahmEq.nahmDiscriminant_eq_mul_det_nahmLaurentJacobian`:
+  $`\delta_A(z) = (-1)^N \left(\prod_j z_j^{1 - A_{jj}}\right) \det J`.
+* {forward}`TauCeti.SignedNahmEq.isUnit_nahmDiscriminant_iff`: $`\delta_A(z)` is a unit exactly when
+  $`\det J` is.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241, §1.6, equation (36) and the hypotheses before Theorem 5.
 -/
 
@@ -85,9 +97,10 @@ section Map
 
 variable {K : Type*} [Field K]
 
-/-- The Laurent map `z ↦ (1 - zᵢ - εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ)ᵢ` of the signed Nahm equations of an integral
-matrix `A` with signs `ε`, on `K ^ ι` for a field `K`. Its zeros with nonzero coordinates are the
-solutions of the signed Nahm equations (`TauCeti.nahmLaurentMap_eq_zero_iff`). -/
+/-- The Laurent map $`z \mapsto \left(1 - z_i - \varepsilon_i \prod_j z_j^{A_{ij}}\right)_i` of the
+signed Nahm equations of an integral matrix {lean}`A` with signs {lean}`ε`, on $`K^{\iota}` for a
+field {lean}`K`. Its zeros with nonzero coordinates are the solutions of the signed Nahm equations
+({forward}`TauCeti.nahmLaurentMap_eq_zero_iff`). -/
 def nahmLaurentMap (A : Matrix ι ι ℤ) (ε : ι → ℤˣ) (z : ι → K) : ι → K :=
   fun i ↦ 1 - z i - ((ε i : ℤ) : K) * ∏ j, z j ^ A i j
 
@@ -116,10 +129,11 @@ section Jacobian
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The Jacobian matrix `Jᵢⱼ = -[i = j] - εᵢ Aᵢⱼ zⱼ⁻¹ ∏ₖ zₖ ^ Aᵢₖ` of the Laurent polynomials
-`1 - zᵢ - εᵢ ∏ⱼ zⱼ ^ Aᵢⱼ` of the signed Nahm equations, at a point `z` with unit coordinates in a
-commutative ring. Over a nontrivially normed field it is the derivative of
-`TauCeti.nahmLaurentMap A ε` (`TauCeti.toMatrix'_fderiv_nahmLaurentMap`). -/
+/-- The Jacobian matrix $`J_{ij} = -[i = j] - \varepsilon_i A_{ij} z_j^{-1} \prod_k z_k^{A_{ik}}` of
+the Laurent polynomials $`1 - z_i - \varepsilon_i \prod_j z_j^{A_{ij}}` of the signed Nahm
+equations, at a point {lean}`z` with unit coordinates in a commutative ring. Over a nontrivially
+normed field it is the derivative of {name}`TauCeti.nahmLaurentMap` applied to {lean}`A` and
+{lean}`ε` ({forward}`TauCeti.toMatrix'_fderiv_nahmLaurentMap`). -/
 def nahmLaurentJacobian (A : Matrix ι ι ℤ) (ε : ι → ℤˣ) (z : ι → Rˣ) : Matrix ι ι R :=
   -1 - of fun i j ↦ ((ε i : ℤ) : R) * A i j * ((∏ k, z k ^ A i k) * (z j)⁻¹ : Rˣ)
 
@@ -143,7 +157,7 @@ theorem nahmLaurentJacobian_map (f : R →+* S) (A : Matrix ι ι ℤ) (ε : ι 
   simp [apply_ite f, ← map_zpow, ← map_prod, ← map_inv]
 
 /-- The Laurent Jacobian is covariant under a simultaneous permutation of the rows and columns of
-`A` and of the coordinates of `ε` and `z`. -/
+{lean}`A` and of the coordinates of {lean}`ε` and {lean}`z`. -/
 @[simp]
 theorem nahmLaurentJacobian_reindex (e : ι ≃ κ) (A : Matrix ι ι ℤ) (ε : ι → ℤˣ) (z : ι → Rˣ) :
     nahmLaurentJacobian (A.submatrix e.symm e.symm) (ε ∘ e.symm) (z ∘ e.symm) =
@@ -161,9 +175,10 @@ section Derivative
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- **The Laurent Jacobian is the derivative of the Laurent map.** Over a nontrivially normed
-field, at a point `z` with nonzero coordinates, the `i`-th component of the strict Fréchet
-derivative of `TauCeti.nahmLaurentMap A ε` is `∑ⱼ Jᵢⱼ dzⱼ`, where `J` is the Laurent Jacobian. -/
+/-- *The Laurent Jacobian is the derivative of the Laurent map.* Over a nontrivially normed field,
+at a point {lean}`z` with nonzero coordinates, the $`i`-th component of the strict Fréchet
+derivative of {lean}`TauCeti.nahmLaurentMap (K := 𝕜) A ε` is $`\sum_j J_{ij} \, dz_j`, where $`J` is
+the Laurent Jacobian. -/
 theorem hasStrictFDerivAt_nahmLaurentMap (A : Matrix ι ι ℤ) (ε : ι → ℤˣ) (z : ι → 𝕜ˣ) :
     HasStrictFDerivAt (nahmLaurentMap A ε)
       (ContinuousLinearMap.pi fun i ↦
@@ -193,9 +208,9 @@ theorem hasStrictFDerivAt_nahmLaurentMap (A : Matrix ι ι ℤ) (ε : ι → ℤ
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   linear_combination ((ε i : ℤ) : 𝕜) * (A i j : 𝕜) * v j * hcoeff i j
 
-/-- **The Jacobian matrix of the Laurent map is the Laurent Jacobian.** Over a nontrivially
-normed field, at a point `z` with nonzero coordinates, the matrix of the Fréchet derivative of
-`TauCeti.nahmLaurentMap A ε` is `TauCeti.nahmLaurentJacobian A ε z`. -/
+/-- *The Jacobian matrix of the Laurent map is the Laurent Jacobian.* Over a nontrivially
+normed field, at a point {lean}`z` with nonzero coordinates, the matrix of the Fréchet derivative of
+{lean}`TauCeti.nahmLaurentMap (K := 𝕜) A ε` is {lean}`TauCeti.nahmLaurentJacobian A ε z`. -/
 theorem toMatrix'_fderiv_nahmLaurentMap (A : Matrix ι ι ℤ) (ε : ι → ℤˣ) (z : ι → 𝕜ˣ) :
     LinearMap.toMatrix'
         (fderiv 𝕜 (nahmLaurentMap A ε) (fun j ↦ (z j : 𝕜)) : (ι → 𝕜) →ₗ[𝕜] ι → 𝕜) =
@@ -213,8 +228,9 @@ namespace SignedNahmEq
 variable {R : Type*} [CommRing R] {A : Matrix ι ι ℤ} {ε : ι → ℤˣ} {z : ι → Rˣ}
 
 /-- At a solution of the signed Nahm equations,
-`J = -(diag (1 - z) A + diag z) diag (z⁻¹)`, where `diag (1 - z) A + diag z` is the cleared matrix
-`TauCeti.nahmClearedMatrix A 1 z`. -/
+$`J = -(\operatorname{diag}(1 - z) A + \operatorname{diag}(z)) \operatorname{diag}(z^{-1})`, where
+$`\operatorname{diag}(1 - z, A) + \operatorname{diag}(z)` is the cleared matrix
+{lean}`TauCeti.nahmClearedMatrix A 1 (fun i ↦ (z i : R))`. -/
 theorem nahmLaurentJacobian_eq (h : SignedNahmEq A ε z) :
     nahmLaurentJacobian A ε z =
       -(nahmClearedMatrix A 1 (fun i ↦ (z i : R)) * diagonal fun j ↦ ((z j)⁻¹ : Rˣ).val) := by
@@ -232,10 +248,11 @@ theorem nahmLaurentJacobian_eq (h : SignedNahmEq A ε z) :
     ring
   · ring
 
-/-- **The Laurent Jacobian determinant at a solution.** At a solution of the signed Nahm
-equations, `det J = (-1) ^ N (∏ᵢ zᵢ⁻¹) det (diag (1 - z) A + diag z)`, where `N` is the number of
-coordinates and `diag (1 - z) A + diag z` is the cleared matrix
-`TauCeti.nahmClearedMatrix A 1 z`. -/
+/-- *The Laurent Jacobian determinant at a solution.* At a solution of the signed Nahm equations,
+$`\det J = (-1)^N \left(\prod_i z_i^{-1}\right) \det(\operatorname{diag}(1 - z) A + \operatorname{diag}(z))`,
+where $`N` is the number of coordinates and
+$`\operatorname{diag}(1 - z, A) + \operatorname{diag}(z)` is the cleared matrix
+{lean}`TauCeti.nahmClearedMatrix A 1 (fun i ↦ (z i : R))`. -/
 theorem det_nahmLaurentJacobian (h : SignedNahmEq A ε z) :
     (nahmLaurentJacobian A ε z).det =
       (-1) ^ Fintype.card ι * ((∏ i, (z i)⁻¹ : Rˣ) : R) *
@@ -243,9 +260,10 @@ theorem det_nahmLaurentJacobian (h : SignedNahmEq A ε z) :
   rw [h.nahmLaurentJacobian_eq, det_neg, det_mul, det_diagonal, Units.coe_prod]
   ring
 
-/-- **The Nahm discriminant and the Laurent Jacobian.** At a solution of the signed Nahm
-equations, the Nahm discriminant differs from the Laurent Jacobian determinant by an explicit
-unit: `δ_A(z) = (-1) ^ N (∏ⱼ zⱼ ^ (1 - Aⱼⱼ)) det J`, where `N` is the number of coordinates. -/
+/-- *The Nahm discriminant and the Laurent Jacobian.* At a solution of the signed Nahm equations,
+the Nahm discriminant differs from the Laurent Jacobian determinant by an explicit unit:
+$`\delta_A(z) = (-1)^N \left(\prod_j z_j^{1 - A_{jj}}\right) \det J`, where $`N` is the number of
+coordinates. -/
 theorem nahmDiscriminant_eq_mul_det_nahmLaurentJacobian (h : SignedNahmEq A ε z) :
     nahmDiscriminant A z =
       (-1) ^ Fintype.card ι * ((∏ j, z j ^ (1 - A j j) : Rˣ) : R) *
@@ -263,7 +281,7 @@ theorem nahmDiscriminant_eq_mul_det_nahmLaurentJacobian (h : SignedNahmEq A ε z
   linear_combination (-(((∏ j, z j ^ (1 - A j j) : Rˣ) : R) * ((∏ i, (z i)⁻¹ : Rˣ) : R) *
     (nahmClearedMatrix A 1 fun i ↦ (z i : R)).det)) * h1
 
-/-- **Nondegeneracy is simplicity.** A solution of the signed Nahm equations has a unit Nahm
+/-- *Nondegeneracy is simplicity.* A solution of the signed Nahm equations has a unit Nahm
 discriminant exactly when its Laurent Jacobian determinant is a unit. -/
 theorem isUnit_nahmDiscriminant_iff (h : SignedNahmEq A ε z) :
     IsUnit (nahmDiscriminant A z) ↔ IsUnit (nahmLaurentJacobian A ε z).det := by
@@ -273,10 +291,11 @@ theorem isUnit_nahmDiscriminant_iff (h : SignedNahmEq A ε z) :
 
 variable {k : Type*} [CommRing k] [Algebra k R]
 
-/-- **Clearing and the Laurent Jacobian.** At a solution of the signed Nahm equations, the
-Jacobian matrix of the clearing polynomials `(1 - Xᵢ) ∏ⱼ Xⱼ ^ max(-Aᵢⱼ, 0) - εᵢ ∏ⱼ Xⱼ ^ max(Aᵢⱼ, 0)`
-is `diag (∏ⱼ zⱼ ^ max(-Aᵢⱼ, 0)) J`: clearing the negative powers in the `i`-th equation multiplies
-the `i`-th row of the Laurent Jacobian `J` by a unit. -/
+/-- *Clearing and the Laurent Jacobian.* At a solution of the signed Nahm equations, the Jacobian
+matrix of the clearing polynomials
+$`(1 - X_i) \prod_j X_j^{\max(-A_{ij}, 0)} - \varepsilon_i \prod_j X_j^{\max(A_{ij}, 0)}` is
+$`\operatorname{diag}\left(\prod_j z_j^{\max(-A_{ij}, 0)}\right) J`: clearing the negative powers in
+the $`i`-th equation multiplies the $`i`-th row of the Laurent Jacobian $`J` by a unit. -/
 theorem aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul (h : SignedNahmEq A ε z) :
     (of fun i j ↦ aeval (fun k ↦ (z k : R))
         (pderiv j (nahmClearingPolynomial A 1 (fun i ↦ ((ε i : ℤ) : k)) i))) =
@@ -288,8 +307,9 @@ theorem aeval_pderiv_nahmClearingPolynomial_eq_diagonal_mul (h : SignedNahmEq A 
   rw [aeval_pderiv_nahmClearingPolynomial A 1 _ hzero, h.nahmLaurentJacobian_eq, Matrix.mul_neg,
     Matrix.mul_assoc]
 
-/-- At a solution of the signed Nahm equations, the Jacobian determinant of the clearing
-polynomials is `(∏ᵢ ∏ⱼ zⱼ ^ max(-Aᵢⱼ, 0)) det J`, where `J` is the Laurent Jacobian. -/
+/-- At a solution of the signed Nahm equations, the Jacobian determinant of the clearing polynomials
+is $`\left(\prod_i \prod_j z_j^{\max(-A_{ij}, 0)}\right) \det J`, where $`J` is the Laurent
+Jacobian. -/
 theorem aeval_jacobian_nahmClearingPolynomial_eq_mul_det (h : SignedNahmEq A ε z) :
     aeval (fun k ↦ (z k : R)) (jacobian (nahmClearingPolynomial A 1 (fun i ↦ ((ε i : ℤ) : k)))) =
       (∏ i, ∏ j, (z j : R) ^ (-A i j).toNat) * (nahmLaurentJacobian A ε z).det := by

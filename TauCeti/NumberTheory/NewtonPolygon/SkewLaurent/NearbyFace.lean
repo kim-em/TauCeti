@@ -8,27 +8,31 @@ module
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.DenselyOrdered
 public import TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton faces at nearby geometric slopes
 
-Let `P` be a skew Laurent operator with a coefficient of finite valuation. Tilting the lower
-supporting line at a geometric slope `σ` slightly about one of its contact points leaves that
-point as the only contact point. At every geometric slope slightly above `σ`, the Newton face of
-`P` is therefore the last contact index of its face at `σ`, and at every geometric slope slightly
-below `σ` it is the first. In particular a slope with a face of positive length is isolated, and
-its multiplicity can be read off from the faces just above and just below it.
+Let $`P` be a skew Laurent operator with a coefficient of finite valuation. Tilting the lower
+supporting line at a geometric slope $`\sigma` slightly about one of its contact points leaves that
+point as the only contact point. At every geometric slope slightly above $`\sigma`, the Newton face
+of $`P` is therefore the last contact index of its face at $`\sigma`, and at every geometric slope
+slightly below $`\sigma` it is the first. In particular a slope with a face of positive length is
+isolated, and its multiplicity can be read off from the faces just above and just below it.
 
 ## Main results
 
-* `SkewMonoidAlgebra.eventually_nhdsGT_newtonFace_eq_singleton_csSup` and
-  `SkewMonoidAlgebra.eventually_nhdsLT_newtonFace_eq_singleton_csInf`: at geometric slopes just
-  above (below) `σ`, the Newton face is the last (first) contact index of the face at `σ`.
+* {forward}`SkewMonoidAlgebra.eventually_nhdsGT_newtonFace_eq_singleton_csSup` and
+  {forward}`SkewMonoidAlgebra.eventually_nhdsLT_newtonFace_eq_singleton_csInf`: at geometric slopes
+  just above (below) $`\sigma`, the Newton face is the last (first) contact index of the face at
+  $`\sigma`.
 
 ## References
 
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), §2.2.1.
+  equations*, Astérisque *355* (2013), §2.2.1.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace SkewMonoidAlgebra
 variable {K : Type*} [Ring K] {P : SkewMonoidAlgebra K (Multiplicative ℤ)}
   {v : AddValuation K (WithTop ℝ)} {σ : ℝ}
 
-/-- Tilting the supporting line at `σ` about the contact point `a` to the slope `γ` leaves `a` as
-the only contact point, provided the tilt moves the other contact points of the face at `σ`
-strictly upwards and does not reach any other coefficient point. -/
+/-- Tilting the supporting line at {lean}`σ` about the contact point {lean}`a` to the slope
+{lean}`γ` leaves {lean}`a` as the only contact point, provided the tilt moves the other contact
+points of the face at {lean}`σ` strictly upwards and does not reach any other coefficient point. -/
 private theorem newtonFace_eq_singleton_of_tilt {γ c : ℝ} {a : ℤ}
     (hc : intSupportingValue (fun n ↦ v (P.coeff (ofAdd n))) σ = c)
     (ha : a ∈ P.newtonFace v σ)
@@ -73,8 +77,8 @@ private theorem newtonFace_eq_singleton_of_tilt {γ c : ℝ} {a : ℤ}
     linarith [hface i hiF hia]
   · exact (hout i hiF (by rw [hi]; exact WithTop.coe_ne_top)).ne hi.symm
 
-/-- Near `σ`, the tilted supporting line through a fixed point `a` stays strictly below every
-coefficient point of finite height off the face at `σ`. -/
+/-- Near {lean}`σ`, the tilted supporting line through a fixed point {lean}`a` stays strictly below
+every coefficient point of finite height off the face at {lean}`σ`. -/
 private theorem eventually_forall_lt_of_notMem_newtonFace {c : ℝ}
     (hc : intSupportingValue (fun n ↦ v (P.coeff (ofAdd n))) σ = c) (a : ℤ) :
     ∀ᶠ γ in 𝓝 σ, ∀ i ∉ P.newtonFace v σ, v (P.coeff (ofAdd i)) ≠ ⊤ →
@@ -100,8 +104,8 @@ private theorem eventually_forall_lt_of_notMem_newtonFace {c : ℝ}
   filter_upwards [hev] with γ hγ i hiF htop
   exact hγ i ⟨htop, hiF⟩
 
-/-- At every geometric slope slightly above `σ`, the Newton face of an operator with a coefficient
-of finite valuation is the last contact index of its face at `σ`. -/
+/-- At every geometric slope slightly above {lean}`σ`, the Newton face of an operator with a
+coefficient of finite valuation is the last contact index of its face at {lean}`σ`. -/
 theorem eventually_nhdsGT_newtonFace_eq_singleton_csSup (hP : ∃ i, v (P.coeff i) ≠ ⊤)
     (σ : ℝ) : ∀ᶠ γ in 𝓝[>] σ, P.newtonFace v γ = {sSup (P.newtonFace v σ)} := by
   obtain ⟨-, hu⟩ := isLeast_csInf_and_isGreatest_csSup_newtonFace_of_exists_ne_top hP σ
@@ -112,8 +116,8 @@ theorem eventually_nhdsGT_newtonFace_eq_singleton_csSup (hP : ∃ i, v (P.coeff 
   exact mul_neg_of_pos_of_neg (sub_pos.mpr hσγ)
     (sub_neg.mpr (Int.cast_lt.mpr (lt_of_le_of_ne (hu.2 hi) hne)))
 
-/-- At every geometric slope slightly below `σ`, the Newton face of an operator with a coefficient
-of finite valuation is the first contact index of its face at `σ`. -/
+/-- At every geometric slope slightly below {lean}`σ`, the Newton face of an operator with a
+coefficient of finite valuation is the first contact index of its face at {lean}`σ`. -/
 theorem eventually_nhdsLT_newtonFace_eq_singleton_csInf (hP : ∃ i, v (P.coeff i) ≠ ⊤)
     (σ : ℝ) : ∀ᶠ γ in 𝓝[<] σ, P.newtonFace v γ = {sInf (P.newtonFace v σ)} := by
   obtain ⟨hl, -⟩ := isLeast_csInf_and_isGreatest_csSup_newtonFace_of_exists_ne_top hP σ

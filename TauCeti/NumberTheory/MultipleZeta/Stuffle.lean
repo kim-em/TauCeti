@@ -6,43 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.MultipleZeta.TruncatedSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stuffle product of multiple zeta values
 
-The *stuffle* (or *harmonic*, or *quasi-shuffle*) product of two indices is defined recursively
-by `[] * l = l`, `k * [] = k` and
-```text
+The _stuffle_ (or _harmonic_, or _quasi-shuffle_) product of two indices is defined recursively
+by $`[] \cdot l = l`, $`k \cdot [] = k` and
+```
 (a :: u) * (b :: v) = a :: (u * (b :: v)) + b :: ((a :: u) * v) + (a + b) :: (u * v),
 ```
-a formal sum of indices recorded here, with multiplicity, as the list `stuffles k l`. It describes
-how a product of two nested sums `∑_{n₁ > ⋯ > n_r > 0}` splits according to the relative order of
-the two sets of summation variables, the merge term `(a + b) :: (u * v)` accounting for the case
-where the two largest variables coincide. For example `[2] * [2] = 2 · [2, 2] + [4]`.
+a formal sum of indices recorded here, with multiplicity, as the list
+{forward_lean (ns := TauCeti.MultipleZeta.PositiveIndex)}`stuffles k l`. It describes how a product
+of two nested sums $`\sum_{n_1 > \cdots > n_r > 0}` splits according to the relative order of the
+two sets of summation variables, the merge term $`(a + b) :: (u \cdot v)` accounting for the case
+where the two largest variables coincide. For example $`[2] \cdot [2] = 2 \cdot [2, 2] + [4]`.
 
-The identity holds already for the truncated sums `ζ_N(k) = ∑_{N ≥ n₁ > ⋯ > n_r > 0} ∏ n_i^(-k_i)`
-(`TauCeti.MultipleZeta.truncatedSum`), for all indices and without any convergence hypothesis;
-passing to the limit gives the stuffle relation `ζ(k) ζ(l) = ∑_{w ∈ k * l} ζ(w)` between
-convergent multiple zeta values. Together with the shuffle relation coming from iterated
-integrals, these are the double shuffle relations of Ihara, Kaneko and Zagier.
+The identity holds already for the truncated sums
+$`\zeta_N(k) = \sum_{N \ge n_1 > \cdots > n_r > 0} \prod_i n_i^{-k_i}`
+({name}`TauCeti.MultipleZeta.truncatedSum`), for all indices and without any convergence hypothesis;
+passing to the limit gives the stuffle relation
+$`\zeta(k) \zeta(l) = \sum_{w \in k \cdot l} \zeta(w)` between convergent multiple zeta values.
+Together with the shuffle relation coming from iterated integrals, these are the double shuffle
+relations of Ihara, Kaneko and Zagier.
 
 ## Main definitions
 
-* `TauCeti.MultipleZeta.stuffles k l`: the terms of the stuffle product `k * l`, with multiplicity.
+* {forward_lean}`TauCeti.MultipleZeta.stuffles k l`: the terms of the stuffle product $`k \cdot l`,
+  with multiplicity.
 
 ## Main statements
 
-* `TauCeti.MultipleZeta.truncatedSum_mul`: the stuffle relation for truncated sums, for all
+* {forward}`TauCeti.MultipleZeta.truncatedSum_mul`: the stuffle relation for truncated sums, for all
   indices.
-* `TauCeti.multipleZeta_mul_eq_sum_stuffles`: the stuffle relation
-  `ζ(k) ζ(l) = ∑_{w ∈ k * l} ζ(w)` for admissible `k` and `l`.
-* `TauCeti.multipleZeta_two_two`: `ζ(2, 2) = π⁴ / 120`, from `ζ(2)² = 2 ζ(2, 2) + ζ(4)`.
+* {forward}`TauCeti.multipleZeta_mul_eq_sum_stuffles`: the stuffle relation
+  $`\zeta(k) \zeta(l) = \sum_{w \in k \cdot l} \zeta(w)` for admissible $`k` and $`l`.
+* {forward}`TauCeti.multipleZeta_two_two`: $`\zeta(2, 2) = \pi^4 / 120`, from
+  $`\zeta(2)^2 = 2 \zeta(2, 2) + \zeta(4)`.
 
 ## References
 
 * K. Ihara, M. Kaneko, D. Zagier, *Derivation and double shuffle relations for multiple zeta
   values*, Compositio Math. 142 (2006), §1.
-* M. E. Hoffman, *The algebra of multiple harmonic series*, J. Algebra 194 (1997), 477–495.
+* M. E. Hoffman, _The algebra of multiple harmonic series_, J. Algebra 194 (1997), 477–495.
 -/
 
 public section
@@ -57,9 +65,10 @@ namespace MultipleZeta
 
 /-! ### The stuffle product of indices -/
 
-/-- The terms, with multiplicity, of the *stuffle product* `k * l` of two indices, defined by
-`[] * l = l`, `k * [] = k` and
-`(a :: u) * (b :: v) = a :: (u * (b :: v)) + b :: ((a :: u) * v) + (a + b) :: (u * v)`. -/
+/-- The terms, with multiplicity, of the _stuffle product_ $`k \cdot l` of two indices, defined by
+$`[] \cdot l = l`, $`k \cdot [] = k` and
+$`(a :: u) \cdot (b :: v) = a :: (u \cdot (b :: v)) + b :: ((a :: u) \cdot v) + (a + b) :: (u \cdot v)`.
+-/
 def stuffles : List ℕ → List ℕ → List (List ℕ)
   | [], l => [l]
   | a :: u, [] => [a :: u]
@@ -109,8 +118,8 @@ theorem Admissible.of_mem_stuffles {k l w : List ℕ} (hk : Admissible k) (hl : 
   rcases hw with (⟨x, -, rfl⟩ | ⟨x, -, rfl⟩) | ⟨x, -, rfl⟩ <;>
     exact admissible_cons.mpr ⟨by omega, (positiveIndex_cons.mp hw').2⟩
 
-/-- The stuffle product is homogeneous for the weight: every term of `k * l` has weight
-`k.sum + l.sum`. -/
+/-- The stuffle product is homogeneous for the weight: every term of $`k \cdot l` has weight
+{lean}`k.sum + l.sum`. -/
 theorem sum_eq_of_mem_stuffles {k l w : List ℕ} (hw : w ∈ stuffles k l) :
     w.sum = k.sum + l.sum := by
   induction k, l using stuffles.induct generalizing w with
@@ -126,8 +135,8 @@ theorem sum_eq_of_mem_stuffles {k l w : List ℕ} (hw : w ∈ stuffles k l) :
     · simp [ih₃ hx]
       omega
 
-/-- **Stuffle relation for truncated sums.** For all indices `k` and `l` and every bound `N`,
-`ζ_N(k) ζ_N(l) = ∑_{w ∈ k * l} ζ_N(w)`. -/
+/-- *Stuffle relation for truncated sums.* For all indices {lean}`k` and {lean}`l` and every bound
+{lean}`N`, $`\zeta_N(k) \zeta_N(l) = \sum_{w \in k \cdot l} \zeta_N(w)`. -/
 theorem truncatedSum_mul (N : ℕ) (k l : List ℕ) :
     truncatedSum N k * truncatedSum N l = ((stuffles k l).map (truncatedSum N)).sum := by
   induction N generalizing k l with
@@ -157,9 +166,10 @@ end MultipleZeta
 
 open MultipleZeta
 
-/-- **Stuffle relation.** For admissible indices `k` and `l`, the product of their multiple zeta
-values is the sum of the multiple zeta values of the terms of the stuffle product:
-`ζ(k) ζ(l) = ∑_{w ∈ k * l} ζ(w)`. For example `ζ(2)² = 2 ζ(2, 2) + ζ(4)`. -/
+/-- *Stuffle relation.* For admissible indices {lean}`k` and {lean}`l`, the product of their
+multiple zeta values is the sum of the multiple zeta values of the terms of the stuffle product:
+$`\zeta(k) \zeta(l) = \sum_{w \in k \cdot l} \zeta(w)`. For example
+$`\zeta(2)^2 = 2 \zeta(2, 2) + \zeta(4)`. -/
 theorem multipleZeta_mul_eq_sum_stuffles {k l : List ℕ} (hk : Admissible k) (hl : Admissible l) :
     multipleZeta k * multipleZeta l = ((stuffles k l).map multipleZeta).sum := by
   refine tendsto_nhds_unique ((tendsto_truncatedSum hk).mul (tendsto_truncatedSum hl)) ?_
@@ -167,7 +177,8 @@ theorem multipleZeta_mul_eq_sum_stuffles {k l : List ℕ} (hk : Admissible k) (h
     tendsto_truncatedSum (hk.of_mem_stuffles hl hw)).congr fun N ↦ ?_
   exact (truncatedSum_mul N k l).symm
 
-/-- `ζ(2, 2) = π⁴ / 120`, from the stuffle relation `ζ(2)² = 2 ζ(2, 2) + ζ(4)`. -/
+/-- $`\zeta(2, 2) = \pi^4 / 120`, from the stuffle relation
+$`\zeta(2)^2 = 2 \zeta(2, 2) + \zeta(4)`. -/
 theorem multipleZeta_two_two : multipleZeta [2, 2] = π ^ 4 / 120 := by
   have h := multipleZeta_mul_eq_sum_stuffles (k := [2]) (l := [2]) (by simp) (by simp)
   have hs : stuffles [2] [2] = [[2, 2], [2, 2], [4]] := by simp [stuffles_cons_cons]

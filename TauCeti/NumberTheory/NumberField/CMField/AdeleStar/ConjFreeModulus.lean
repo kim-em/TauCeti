@@ -7,37 +7,43 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ProjectPlaces
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation-free moduli of a CM field
 
-A ray-class modulus `𝔪` of a CM field `E` is conjugation-free if no finite place in its support
-has its conjugate in the support, that is, no finite place divides both `𝔪` and its conjugate. A
-CM field is totally imaginary, so it has no real places and only the finite part of `𝔪` matters.
-The support `A` of a conjugation-free modulus is a finite set disjoint from its conjugate, the
-setting for lifting functions modulo `𝔪`.
+A ray-class modulus $`\mathfrak{m}` of a CM field $`E` is conjugation-free if no finite place in its
+support has its conjugate in the support, that is, no finite place divides both $`\mathfrak{m}` and
+its conjugate. A CM field is totally imaginary, so it has no real places and only the finite part of
+$`\mathfrak{m}` matters. The support $`A` of a conjugation-free modulus is a finite set disjoint
+from its conjugate, the setting for lifting functions modulo $`\mathfrak{m}`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.Modulus.IsConjFree`: no place of the support of `𝔪` has its
-  conjugate in the support.
+* {forward}`TauCeti.GlobalNumberFields.Modulus.IsConjFree`: no place of the support of
+  $`\mathfrak{m}` has its conjugate in the support.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.Modulus.isConjFree_def`,
-  `TauCeti.GlobalNumberFields.Modulus.IsConjFree.conjPlace_notMem`: unfolding and using the
+* {forward}`TauCeti.GlobalNumberFields.Modulus.isConjFree_def`,
+  {forward}`TauCeti.GlobalNumberFields.Modulus.IsConjFree.conjPlace_notMem`: unfolding and using the
   definition.
-* `TauCeti.GlobalNumberFields.Modulus.isConjFree_iff`: `𝔪` is conjugation-free exactly when no
-  finite place divides both the finite part of `𝔪` and its conjugate.
-* `TauCeti.GlobalNumberFields.Modulus.IsConjFree.indicatorOne_support_mul_star_eq_zero`: for the
-  support `A` of a conjugation-free modulus, `e_A · conj e_A = 0`; conversely
-  `TauCeti.GlobalNumberFields.Modulus.isConjFree_iff_indicatorOne_support_mul_star_eq_zero`.
+* {forward}`TauCeti.GlobalNumberFields.Modulus.isConjFree_iff`: $`\mathfrak{m}` is conjugation-free
+  exactly when no finite place divides both the finite part of $`\mathfrak{m}` and its conjugate.
+* {forward}`TauCeti.GlobalNumberFields.Modulus.IsConjFree.indicatorOne_support_mul_star_eq_zero`:
+  for the support $`A` of a conjugation-free modulus, $`e_A \cdot \operatorname{conj}(e_A) = 0`;
+  conversely
+  {forward}`TauCeti.GlobalNumberFields.Modulus.isConjFree_iff_indicatorOne_support_mul_star_eq_zero`.
 
 ## References
 
-The modulus follows `New.Modulus` in
+The modulus follows the source's structure New.Modulus in
 [Defs.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Defs.lean)
-of lsernau/grh-lean at `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+of lsernau/grh-lean at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,12 +54,12 @@ namespace TauCeti.GlobalNumberFields.Modulus
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- A modulus `𝔪` of a CM field is **conjugation-free** if no finite place in its support has its
-conjugate in the support. -/
+/-- A modulus {lean}`𝔪` of a CM field is *conjugation-free* if no finite place in its support has
+its conjugate in the support. -/
 def IsConjFree (𝔪 : Modulus E) : Prop :=
   ∀ w ∈ 𝔪.support, HeightOneSpectrum.conjPlace w ∉ 𝔪.support
 
-/-- Unfolding `Modulus.IsConjFree`. -/
+/-- Unfolding {name}`Modulus.IsConjFree`. -/
 theorem isConjFree_def {𝔪 : Modulus E} :
     𝔪.IsConjFree ↔ ∀ w ∈ 𝔪.support, HeightOneSpectrum.conjPlace w ∉ 𝔪.support :=
   Iff.rfl
@@ -78,14 +84,15 @@ theorem IsConjFree.of_finitePart_le {𝔪 𝔫 : Modulus E} (hn : 𝔫.IsConjFre
   isConjFree_iff.mpr fun w hw hw' ↦
     isConjFree_iff.mp hn w (h.trans hw) (h.trans hw')
 
-/-- A modulus is conjugation-free exactly when its support `A` satisfies `e_A · conj e_A = 0`. -/
+/-- A modulus is conjugation-free exactly when its support $`A` satisfies
+$`e_A \cdot \operatorname{conj}(e_A) = 0`. -/
 theorem isConjFree_iff_indicatorOne_support_mul_star_eq_zero {𝔪 : Modulus E} :
     𝔪.IsConjFree ↔ indicatorOne (K := E) (𝔪.support : Set (HeightOneSpectrum (𝓞 E))) *
       star (indicatorOne (K := E) (𝔪.support : Set (HeightOneSpectrum (𝓞 E)))) = 0 :=
   indicatorOne_mul_star_eq_zero_iff.symm
 
-/-- The support `A` of a conjugation-free modulus is disjoint from its conjugate:
-`e_A · conj e_A = 0`. -/
+/-- The support $`A` of a conjugation-free modulus is disjoint from its conjugate:
+$`e_A \cdot \operatorname{conj}(e_A) = 0`. -/
 theorem IsConjFree.indicatorOne_support_mul_star_eq_zero {𝔪 : Modulus E} (h : 𝔪.IsConjFree) :
     indicatorOne (K := E) (𝔪.support : Set (HeightOneSpectrum (𝓞 E))) *
       star (indicatorOne (K := E) (𝔪.support : Set (HeightOneSpectrum (𝓞 E)))) = 0 :=

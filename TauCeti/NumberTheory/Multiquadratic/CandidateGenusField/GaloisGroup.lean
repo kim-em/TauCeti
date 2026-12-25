@@ -7,45 +7,55 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Degree
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.GaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois group of the candidate genus field
 
-For a squarefree integer `d`, `candidateGenusField hd` is generated over `ℚ` by the chosen square
-roots of the radicands of the prime discriminants in `genusPrimeDiscriminants hd`. This file proves
-that the resulting extension is abelian Galois and identifies its Galois group with
+For a squarefree integer $`d`, $`\operatorname{candidateGenusField}(hd)` is generated over
+$`\mathbb{Q}` by the chosen square roots of the radicands of the prime discriminants in
+$`\operatorname{genusPrimeDiscriminants}(hd)`. This file proves that the resulting extension is
+abelian Galois and identifies its Galois group with
 
-`Multiplicative ({P // P ∈ genusPrimeDiscriminants hd} → ZMod 2)`.
+$`\operatorname{Multiplicative}(\{P \mid P \in \operatorname{genusPrimeDiscriminants}(hd)\} \to \operatorname{ZMod}(2))`.
 
 The isomorphism records the sign by which an automorphism acts on each chosen root. The
 prime-discriminant factorization contains at most one even prime discriminant, so the radicands
 are square-class independent and all sign patterns occur. In particular, the Galois group has
-order `2 ^ (genusPrimeDiscriminants hd).card`.
+order $`2^{\#\operatorname{genusPrimeDiscriminants}(hd)}`.
 
-This supplies the Galois and abelian parts of the multiquadratic description of the candidate
-genus field. For negative `d`, `isGenusField_candidateGenusField` identifies this candidate with
-the maximal extension satisfying the genus-field ramification conditions. For positive nonsquare
-`d`, `isGenusField_candidateGenusFieldReal` identifies the genus field with the maximal totally
-real subfield `candidateGenusFieldReal hd` of this candidate instead.
+This supplies the Galois and abelian parts of the multiquadratic description of the candidate genus
+field. For negative $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`isGenusField_candidateGenusField`
+identifies this candidate with the maximal extension satisfying the genus-field ramification
+conditions. For positive nonsquare $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`isGenusField_candidateGenusFieldReal`
+identifies the genus field with the maximal totally real subfield
+$`\operatorname{candidateGenusFieldReal}(hd)` of this candidate instead.
 
-For nonsquare `d`, the Galois group of the candidate over its quadratic base `K = ℚ(√d)` is
-identified with `Cl⁺(K)/Cl⁺(K)²` by `autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`, and
-for negative `d` with `Cl(K)/Cl(K)²` by `autCandidateGenusFieldEquivElementaryTwoQuotient`, both in
-`CandidateGenusField/Relative/GenusCharacter`. For positive nonsquare `d`,
-`autCandidateGenusFieldRealEquivElementaryTwoQuotient` in `CandidateGenusField/Relative/Real`
-identifies the Galois group of the real subfield over `K` with `Cl(K)/Cl(K)²`.
+For nonsquare $`d`, the Galois group of the candidate over its quadratic base
+$`K = \mathbb{Q}(\sqrt{d})` is identified with $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`,
+and for negative $`d` with $`\operatorname{Cl}(K)/\operatorname{Cl}(K)^2` by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`autCandidateGenusFieldEquivElementaryTwoQuotient`,
+both in the module CandidateGenusField/Relative/GenusCharacter. For positive nonsquare $`d`,
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Real")}`autCandidateGenusFieldRealEquivElementaryTwoQuotient`
+in the module CandidateGenusField/Relative/Real identifies the Galois group of the real subfield
+over $`K` with $`\operatorname{Cl}(K)/\operatorname{Cl}(K)^2`.
 
 The prime-discriminant description of the genus field is classical; see D. A. Cox,
-*Primes of the Form x² + ny²*, and F. Lemmermeyer, *Reciprocity Laws*.
+_Primes of the Form x² + ny²_, and F. Lemmermeyer, _Reciprocity Laws_.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.isAbelianGalois_candidateGenusField`: the candidate genus field is an
-  abelian Galois extension of `ℚ`.
-* `TauCeti.Multiquadratic.galoisGroupEquivCandidateGenusField`: its Galois group is the group of
-  sign patterns on the chosen prime-discriminant roots.
-* `TauCeti.Multiquadratic.card_aut_candidateGenusField`: the Galois group has order `2` to the
-  number of prime discriminants in the chosen factorization.
+* {forward}`TauCeti.Multiquadratic.isAbelianGalois_candidateGenusField`: the candidate genus field
+  is an abelian Galois extension of $`\mathbb{Q}`.
+* {forward}`TauCeti.Multiquadratic.galoisGroupEquivCandidateGenusField`: its Galois group is the
+  group of sign patterns on the chosen prime-discriminant roots.
+* {forward}`TauCeti.Multiquadratic.card_aut_candidateGenusField`: the Galois group has order $`2` to
+  the number of prime discriminants in the chosen factorization.
 -/
 
 public section
@@ -96,7 +106,7 @@ private theorem candidateGenusField_autCongr_fixes_gen_iff {d : ℤ} (hd : Squar
     (candidateGenusFieldEquivAdjoin hd).injective.eq_iff]
 
 /-- The sign pattern of an automorphism of the candidate genus field, obtained by transporting
-the automorphism to the presentation generated by `genusFieldRoot` and recording its action on
+the automorphism to the presentation generated by {name}`genusFieldRoot` and recording its action on
 each chosen root. -/
 noncomputable def candidateGenusFieldSignPattern {d : ℤ} (hd : Squarefree d)
     (σ : candidateGenusField hd ≃ₐ[ℚ] candidateGenusField hd) :
@@ -104,7 +114,7 @@ noncomputable def candidateGenusFieldSignPattern {d : ℤ} (hd : Squarefree d)
   signPattern (genusFieldRoot hd)
     (AlgEquiv.autCongr (candidateGenusFieldEquivAdjoin hd) σ)
 
-/-- The sign recorded at `P` is zero exactly when the automorphism fixes the corresponding
+/-- The sign recorded at {lean}`P` is zero exactly when the automorphism fixes the corresponding
 chosen generator. -/
 @[simp] theorem candidateGenusFieldSignPattern_apply {d : ℤ} (hd : Squarefree d)
     (σ : candidateGenusField hd ≃ₐ[ℚ] candidateGenusField hd)
@@ -115,7 +125,7 @@ chosen generator. -/
   congr 1
   exact propext (candidateGenusField_autCongr_fixes_gen_iff hd σ P)
 
-/-- **The Galois group of the candidate genus field is the group of sign patterns.** An
+/-- *The Galois group of the candidate genus field is the group of sign patterns.* An
 automorphism is sent to the function recording whether it fixes or negates each chosen
 prime-discriminant root. Square-class independence makes this map bijective. -/
 noncomputable def galoisGroupEquivCandidateGenusField {d : ℤ} (hd : Squarefree d) :
@@ -166,7 +176,7 @@ chosen prime-discriminant roots. -/
     (AlgEquiv.autCongr (candidateGenusFieldEquivAdjoin hd) σ)
 
 /-- The inverse candidate-genus-field Galois equivalence realizes a sign pattern by sending each
-chosen generator to `(-1)^(ε P)` times that generator. -/
+chosen generator to $`(-1)^{\varepsilon P}` times that generator. -/
 @[simp] theorem galoisGroupEquivCandidateGenusField_symm_apply_gen {d : ℤ}
     (hd : Squarefree d) (ε : {P // P ∈ genusPrimeDiscriminants hd} → ZMod 2)
     (P : {P // P ∈ genusPrimeDiscriminants hd}) :
@@ -181,8 +191,8 @@ chosen generator to `(-1)^(ε P)` times that generator. -/
     Subtype.val_injective (genusPrimeDiscriminants_not_all_three_even hd)
     (genusFieldRoot hd) (genusFieldRoot_sq_algebraMap hd) ε P
 
-/-- **The candidate genus field is abelian Galois over `ℚ`.** It is generated by square roots of
-rational elements, so the field-generic multiquadratic abelian-Galois theorem applies. -/
+/-- *The candidate genus field is abelian Galois over $`\mathbb{Q}`.* It is generated by square
+roots of rational elements, so the field-generic multiquadratic abelian-Galois theorem applies. -/
 noncomputable instance isAbelianGalois_candidateGenusField {d : ℤ} {hd : Squarefree d} :
     IsAbelianGalois ℚ (candidateGenusField hd) := by
   let : IsAbelianGalois ℚ (adjoin ℚ (Set.range (genusFieldRoot hd))) :=
@@ -200,8 +210,8 @@ noncomputable instance isAbelianGalois_candidateGenusField {d : ℤ} {hd : Squar
           (AlgEquiv.autCongr (candidateGenusFieldEquivAdjoin hd) τ)
   }
 
-/-- **Cardinality of the candidate-genus-field Galois group.** Its order is `2` to the number of
-prime discriminants in the chosen factorization of `fundamentalDiscriminant d`. -/
+/-- *Cardinality of the candidate-genus-field Galois group.* Its order is $`2` to the number of
+prime discriminants in the chosen factorization of {lean}`fundamentalDiscriminant d`. -/
 theorem card_aut_candidateGenusField {d : ℤ} (hd : Squarefree d) :
     Nat.card (candidateGenusField hd ≃ₐ[ℚ] candidateGenusField hd) =
       2 ^ (genusPrimeDiscriminants hd).card := by

@@ -14,17 +14,21 @@ import TauCeti.NumberTheory.Cyclotomic.CoprimeCompositum
 import TauCeti.NumberTheory.Cyclotomic.RootsOfUnity
 import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.FundamentalDiscriminant
 
+set_option doc.verso true
+
 /-!
 # Roots of unity in quadratic composita with even cyclotomic fields
 
-Adjoining the square root of an odd prime discriminant of absolute value `p > 3` to an even
+Adjoining the square root of an odd prime discriminant of absolute value $`p > 3` to an even
 cyclotomic field does not enlarge its group of roots of unity. This identifies the possible
 torsion elements when testing whether a character of a norm-one torus is trivial on global
 integral points.
 
-The degree argument follows `New.Parameters.exists_zeta_pow_eq` in
-`New/Reduction/Data/FieldsAndPlaces.lean` of lsernau/grh-lean at `72fead1`. The cyclotomic field
-facts are those of Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+The degree argument follows the source's lemma on the existence of a root of unity whose power gives
+the required value in
+[New/Reduction/Data/FieldsAndPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/Data/FieldsAndPlaces.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The cyclotomic
+field facts are those of Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public section
@@ -34,9 +38,10 @@ open TauCeti.Cyclotomic TauCeti.Multiquadratic
 
 namespace IsPrimitiveRoot
 
-/-- For an even positive `n` and a prime `p > 3`, the roots of unity in the compositum
-`ℚ(ζ, √D)` are exactly the powers of `ζ`, where `ζ` is primitive of order `n` and `D` is the
-odd prime discriminant of `p`. In particular, `D = -p` when `p ≡ 3 (mod 4)`. -/
+/-- For an even positive {lean}`n` and a prime $`p > 3`, the roots of unity in the compositum
+$`\mathbb{Q}(\zeta, \sqrt{D})` are exactly the powers of {lean}`ζ`, where {lean}`ζ` is primitive of
+order {lean}`n` and $`D` is the odd prime discriminant of {lean}`p`. In particular, $`D = -p` when
+$`p \equiv 3 (\operatorname{mod}(4))`. -/
 theorem eq_pow_of_mem_sup_adjoin_of_sq_eq_oddPrimeDiscriminant {n p : ℕ} [NeZero n]
     {ζ x z : ℂ} (hζ : IsPrimitiveRoot ζ n) (hn : Even n) (hp : p.Prime) (hp3 : 3 < p)
     (hx : x ^ 2 = (oddPrimeDiscriminant p : ℂ)) (hz : IsOfFinOrder z)

@@ -14,68 +14,86 @@ import Mathlib.NumberTheory.MulChar.Duality
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameterising multiplicative characters of a finite field by its units
 
-Let `k` be a finite field, `K` a nontrivial commutative `k`-algebra, and `T : MulChar K ℂ` a
-multiplicative character whose restriction to `kˣ` has trivial kernel
-(`∀ a : kˣ, T (algebraMap k K a) = 1 → a = 1`). Sending a unit `a ∈ kˣ` to the restriction of
-`T.thetaChar (|k| - 1) (algebraMap k K a)` to `k` defines a group homomorphism
-`MulChar.thetaCharHom T : kˣ →* MulChar k ℂ`. When `T` has trivial kernel on `kˣ`, this
-homomorphism is injective (`MulChar.thetaCharHom_injective`) and hence bijective
-(`MulChar.thetaCharHom_bijective`) between finite groups of the same cardinality. Its inverse is
-`MulChar.thetaCharMulEquiv T hT : MulChar k ℂ ≃* kˣ`, attaching to each multiplicative character `χ`
-of `k` the unique unit `x_χ ∈ kˣ` whose `thetaChar` restricts to `χ` on `k`. Along a finite-field
-extension `k ⊆ k'`, base change of `thetaCharHom` corresponds to lifting characters through the
-field norm (`MulChar.thetaCharHom_algebraMap_eq_liftNorm`).
+Let $`k` be a finite field, $`K` a nontrivial commutative $`k`-algebra, and
+$`T \colon \operatorname{MulChar}(K, \mathbb{C})` a multiplicative character whose restriction to
+$`k^x` has trivial kernel
+($`\forall a \in k^x,\ T(\operatorname{algebraMap}(a)) = 1 \Rightarrow a = 1`). Sending a unit
+$`a \in k^x` to the restriction of
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(a))` to $`k` defines a group
+homomorphism {forward}`MulChar.thetaCharHom` of $`T`, from $`k^x` to
+$`\operatorname{MulChar}(k, \mathbb{C})`. When $`T` has trivial kernel on $`k^x`, this homomorphism
+is injective ({forward}`MulChar.thetaCharHom_injective`) and hence bijective
+({forward}`MulChar.thetaCharHom_bijective`) between finite groups of the same cardinality. Its
+inverse is the isomorphism {forward}`MulChar.thetaCharMulEquiv` built from $`T` and $`hT`, a group
+isomorphism from the multiplicative characters of $`k` with values in $`\mathbb{C}` to $`k^x`,
+attaching to each multiplicative character $`\chi` of $`k` the unique unit $`x_{\chi} \in k^x` whose
+{name (full := MulChar.thetaChar)}`thetaChar` restricts to $`\chi` on $`k`. Along a finite-field
+extension $`k \subseteq k'`, base change of {forward (full := MulChar.thetaCharHom)}`thetaCharHom`
+corresponds to lifting characters through the field norm
+({forward}`MulChar.thetaCharHom_algebraMap_eq_liftNorm`).
 
 ## Main definitions
 
-* `MulChar.thetaCharHom`: the group homomorphism `kˣ →* MulChar k ℂ` sending `a` to
-  `(T.thetaChar (|k| - 1) (algebraMap k K a)) ∘ algebraMap k K`.
-* `MulChar.thetaCharMulEquiv`: the group isomorphism `MulChar k ℂ ≃* kˣ` inverse to
-  `MulChar.thetaCharHom T`.
+* {forward}`MulChar.thetaCharHom`: the group homomorphism from $`k^x` to the multiplicative
+  characters of $`k` with values in $`\mathbb{C}` sending $`a` to
+  $`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(a)) \circ \operatorname{algebraMap}`.
+* {forward}`MulChar.thetaCharMulEquiv`: the group isomorphism from the multiplicative characters of
+  $`k` with values in $`\mathbb{C}` to $`k^x` inverse to {forward}`MulChar.thetaCharHom` of $`T`.
 
 ## Main results
 
-* `MulChar.eq_one_of_thetaChar_algebraMap_eq_one`: if `T.thetaChar (|k| - 1) (algebraMap k K a)`
-  is trivial on `kˣ`, then `a = 1`.
-* `MulChar.eq_one_of_injOn_rootsOfUnity`: a character `T` injective on the `(|k| - 1)`-th roots of
-  unity has trivial kernel on `kˣ`.
-* `MulChar.thetaCharHom_apply`:
-  `T.thetaCharHom a y = T.thetaChar (|k| - 1) (algebraMap k K a) (algebraMap k K y)`.
-* `MulChar.thetaCharHom_injective`, `MulChar.thetaCharHom_bijective`: injectivity and bijectivity
-  of `MulChar.thetaCharHom T` when `T` has trivial kernel on `kˣ`.
-* `MulChar.coe_thetaCharMulEquiv_symm`: `⇑(T.thetaCharMulEquiv hT).symm = ⇑T.thetaCharHom`.
-* `MulChar.thetaCharHom_thetaCharMulEquiv`: `T.thetaCharHom (T.thetaCharMulEquiv hT χ) = χ`.
-* `MulChar.thetaChar_thetaCharMulEquiv`:
-  `T.thetaChar (|k| - 1) (algebraMap k K (T.thetaCharMulEquiv hT χ)) (algebraMap k K y) = χ y`
-  for every `y ∈ k`.
-* `MulChar.thetaCharHom_algebraMap_eq_liftNorm`: along a finite-field extension `k ⊆ k'`,
-  `T.thetaCharHom (Units.map (algebraMap k k').toMonoidHom a)` equals
-  `(T.thetaCharHom a).liftNorm k'`.
+* {forward}`MulChar.eq_one_of_thetaChar_algebraMap_eq_one`: if the character
+  {name}`MulChar.thetaChar` of $`T` at $`(|k| - 1, \operatorname{algebraMap}(a))` is trivial on
+  $`k^x`, then $`a = 1`.
+* {forward}`MulChar.eq_one_of_injOn_rootsOfUnity`: a character $`T` injective on the $`(|k| - 1)`-th
+  roots of unity has trivial kernel on $`k^x`.
+* {forward}`MulChar.thetaCharHom_apply`:
+  $`\operatorname{thetaCharHom}(T)(a)(y) = \operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(a))(\operatorname{algebraMap}(y))`.
+* {forward}`MulChar.thetaCharHom_injective`, {forward}`MulChar.thetaCharHom_bijective`: injectivity
+  and bijectivity of {forward}`MulChar.thetaCharHom` of $`T` when $`T` has trivial kernel on $`k^x`.
+* {forward}`MulChar.coe_thetaCharMulEquiv_symm`:
+  $`\operatorname{thetaCharMulEquiv}(T, hT)^{-1} = \operatorname{thetaCharHom}(T)` as functions.
+* {forward}`MulChar.thetaCharHom_thetaCharMulEquiv`:
+  $`\operatorname{thetaCharHom}(T)(\operatorname{thetaCharMulEquiv}(T, hT)(\chi)) = \chi`.
+* {forward}`MulChar.thetaChar_thetaCharMulEquiv`:
+  $`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(\operatorname{thetaCharMulEquiv}(T, hT)(\chi)))(\operatorname{algebraMap}(y)) = \chi(y)`
+  for every $`y \in k`.
+* {forward}`MulChar.thetaCharHom_algebraMap_eq_liftNorm`: along a finite-field extension
+  $`k \subseteq k'`, $`\operatorname{thetaCharHom}(T)` over $`k'` at the image
+  $`\operatorname{algebraMap}(a) \in k'^x` equals
+  $`\operatorname{liftNorm}(\operatorname{thetaCharHom}(T)(a), k')`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.eq_one_of_thetaChar_algebraMap_eq_one`,
-  `New.charName`, `New.thetaChar_charName`, `New.charName_pow_eq_one`), generalised from a globally
-  faithful character `IsFaithfulMulChar K T` on an algebraically closed field to a character
-  injective on `kˣ` on a nontrivial commutative `k`-algebra.
+  PBC), file
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  (the source's version of {forward}`MulChar.eq_one_of_thetaChar_algebraMap_eq_one`, the source's
+  character-naming definition, the source's lemma recovering a character from the theta character of
+  its name, the source's lemma on the order of the named unit), generalised from a globally faithful
+  character on an algebraically closed field to a character injective on $`k^x` on a nontrivial
+  commutative $`k`-algebra.
 -/
 
 public section
 
 namespace MulChar
 
-/-- If `T : MulChar K ℂ` has trivial kernel on `kˣ` and `a ∈ kˣ` satisfies
-`T.thetaChar (|k| - 1) (algebraMap k K a) (algebraMap k K y) = 1` for all `y ∈ kˣ`, then `a = 1`. -/
+/-- If {lean}`T : MulChar K ℂ` has trivial kernel on $`k^x` and $`a \in k^x` satisfies
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(a))(\operatorname{algebraMap}(y)) = 1`
+for all $`y \in k^x`, then $`a = 1`. -/
 theorem eq_one_of_thetaChar_algebraMap_eq_one {k K : Type*} [Field k] [Finite k]
     [CommRing K] [Algebra k K] (T : MulChar K ℂ)
     (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1) {a : kˣ}
@@ -103,8 +121,9 @@ section Nontrivial
 variable {k K : Type*} [Field k] [Finite k] [CommRing K] [Nontrivial K] [Algebra k K]
   (T : MulChar K ℂ)
 
-/-- For a character `T : MulChar K ℂ`, the group homomorphism `kˣ →* MulChar k ℂ` sending a unit
-`a ∈ kˣ` to the restriction of `T.thetaChar (|k| - 1) (algebraMap k K a)` to `k`. -/
+/-- For a character {lean}`T : MulChar K ℂ`, the group homomorphism {lean}`kˣ →* MulChar k ℂ`
+sending a unit $`a \in k^x` to the restriction of
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(a))` to {lean}`k`. -/
 noncomputable def thetaCharHom : kˣ →* MulChar k ℂ :=
   MonoidHom.mk'
     (fun a ↦
@@ -119,8 +138,8 @@ noncomputable def thetaCharHom : kˣ →* MulChar k ℂ :=
           (((algebraMap k K : k →* K).comp (Units.coeHom k)).apply_pow_eq_one_of_card_eq
             (Nat.card_units k) y))
 
-/-- Evaluating `T.thetaCharHom a` at `y ∈ k` gives
-`T.thetaChar (|k| - 1) (algebraMap k K a) (algebraMap k K y)`. -/
+/-- Evaluating {lean}`T.thetaCharHom a` at $`y \in k` gives
+{lean}`T.thetaChar (Nat.card k - 1) (algebraMap k K a) (algebraMap k K y)`. -/
 @[simp]
 theorem thetaCharHom_apply (a : kˣ) (y : k) :
     T.thetaCharHom a y =
@@ -129,8 +148,8 @@ theorem thetaCharHom_apply (a : kˣ) (y : k) :
 
 omit [Finite k] in
 variable {T} in
-/-- A character `T : MulChar K ℂ` injective on the `(|k| - 1)`-th roots of unity has trivial
-kernel on `kˣ`. -/
+/-- A character {lean}`T : MulChar K ℂ` injective on the $`(|k| - 1)`-th roots of unity has trivial
+kernel on $`k^x`. -/
 theorem eq_one_of_injOn_rootsOfUnity (hT : Set.InjOn T {x | x ^ (Nat.card k - 1) = 1}) (x : kˣ)
     (hx : T (algebraMap k K x) = 1) : x = 1 := by
   let f : kˣ →* K := (algebraMap k K : k →* K).comp (Units.coeHom k)
@@ -140,34 +159,37 @@ theorem eq_one_of_injOn_rootsOfUnity (hT : Set.InjOn T {x | x ^ (Nat.card k - 1)
     ((Set.InjOn.injective_iff _ hT hf_sub).mpr
       ((algebraMap k K).injective.comp Units.val_injective)) x hx
 
-/-- When `T : MulChar K ℂ` has trivial kernel on `kˣ`, `T.thetaCharHom` is injective. -/
+/-- When {lean}`T : MulChar K ℂ` has trivial kernel on $`k^x`, {lean}`T.thetaCharHom (k := k)` is
+injective. -/
 theorem thetaCharHom_injective (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1) :
     Function.Injective (T.thetaCharHom (k := k)) :=
   (injective_iff_map_eq_one _).mpr fun _ ha ↦
     T.eq_one_of_thetaChar_algebraMap_eq_one hT fun y ↦ by
       simpa [thetaCharHom_apply] using DFunLike.congr_fun ha (y : k)
 
-/-- When `T : MulChar K ℂ` has trivial kernel on `kˣ`, `T.thetaCharHom` is bijective. -/
+/-- When {lean}`T : MulChar K ℂ` has trivial kernel on $`k^x`, {lean}`T.thetaCharHom (k := k)` is
+bijective. -/
 theorem thetaCharHom_bijective (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1) :
     Function.Bijective (T.thetaCharHom (k := k)) := by
   have : NeZero (Monoid.exponent kˣ) := ⟨Monoid.exponent_ne_zero_of_finite⟩
   exact (T.thetaCharHom_injective hT).bijective_of_nat_card_le
     (MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity k ℂ).le
 
-/-- For a character `T : MulChar K ℂ` with trivial kernel on `kˣ`, the group isomorphism
-`MulChar k ℂ ≃* kˣ` inverse to `MulChar.thetaCharHom T`. -/
+/-- For a character {lean}`T : MulChar K ℂ` with trivial kernel on $`k^x`, the group isomorphism
+{lean}`MulChar k ℂ ≃* kˣ` inverse to {forward}`MulChar.thetaCharHom` of $`T`. -/
 noncomputable def thetaCharMulEquiv (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1) :
     MulChar k ℂ ≃* kˣ :=
   (MulEquiv.ofBijective (T.thetaCharHom (k := k)) (T.thetaCharHom_bijective hT)).symm
 
-/-- The inverse of `T.thetaCharMulEquiv hT` coerces to `T.thetaCharHom`. -/
+/-- The inverse of {lean}`T.thetaCharMulEquiv hT` coerces to {lean}`T.thetaCharHom (k := k)`. -/
 @[simp]
 theorem coe_thetaCharMulEquiv_symm (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1) :
     ⇑(T.thetaCharMulEquiv hT).symm = ⇑(T.thetaCharHom (k := k)) := by
   ext a
   rw [thetaCharMulEquiv, MulEquiv.symm_symm, MulEquiv.ofBijective_apply]
 
-/-- Applying `T.thetaCharHom` to `T.thetaCharMulEquiv hT χ` recovers `χ`. -/
+/-- Applying {lean}`T.thetaCharHom (k := k)` to {lean}`T.thetaCharMulEquiv hT χ` recovers {lean}`χ`.
+-/
 @[simp]
 theorem thetaCharHom_thetaCharMulEquiv (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1)
     (χ : MulChar k ℂ) :
@@ -175,8 +197,8 @@ theorem thetaCharHom_thetaCharMulEquiv (hT : ∀ x : kˣ, T (algebraMap k K x) =
   rw [← T.coe_thetaCharMulEquiv_symm hT]
   exact (T.thetaCharMulEquiv hT).symm_apply_apply χ
 
-/-- Every multiplicative character `χ` of `k` is the restriction of
-`T.thetaChar (|k| - 1) (algebraMap k K (T.thetaCharMulEquiv hT χ))` to `k`. -/
+/-- Every multiplicative character {lean}`χ` of {lean}`k` is the restriction of
+{lean}`T.thetaChar (Nat.card k - 1) (algebraMap k K (T.thetaCharMulEquiv hT χ))` to {lean}`k`. -/
 @[simp]
 theorem thetaChar_thetaCharMulEquiv (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 → x = 1)
     (χ : MulChar k ℂ) (y : k) :
@@ -187,8 +209,8 @@ theorem thetaChar_thetaCharMulEquiv (hT : ∀ x : kˣ, T (algebraMap k K x) = 1 
     (by simpa only [coe_thetaCharMulEquiv_symm] using (T.thetaCharMulEquiv hT).symm_apply_apply χ)
     y
 
-/-- Base change of `MulChar.thetaCharHom` along an extension `k ⊆ k'` of finite fields equals
-lifting the character through the field norm (`MulChar.liftNorm`). -/
+/-- Base change of {name}`MulChar.thetaCharHom` along an extension $`k \subseteq k'` of finite
+fields equals lifting the character through the field norm ({name}`MulChar.liftNorm`). -/
 theorem thetaCharHom_algebraMap_eq_liftNorm {k' : Type*} [Field k'] [Finite k']
     [Algebra k k'] [Algebra k' K] [IsScalarTower k k' K] (a : kˣ) :
     T.thetaCharHom (k := k') (Units.map (algebraMap k k').toMonoidHom a) =

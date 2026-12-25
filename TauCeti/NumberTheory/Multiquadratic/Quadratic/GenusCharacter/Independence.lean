@@ -7,34 +7,41 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.SplitPrime
 import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Dirichlet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the genus characters of a quadratic field
 
-Let `K = ℚ(√d)` with `d` squarefree, and let `D = P₁ ⋯ P_t` be the prime-discriminant
-factorization of its fundamental discriminant. The genus characters `χ_{P_i}` are characters of the
-narrow class group `Cl⁺(K)` (`genusCharFunNarrowClassGroupHom`), and their product over all `i` is
-trivial on every class. This file proves that this is the **only** relation among them: every
-assignment of signs `ε_i = ±1` with `∏ ε_i = 1` is the vector of values `(χ_{P_i}(A))_i` at some
-narrow class `A`. In other words the map `Cl⁺(K) → {±1}^t` they define hits the whole
-product-one hyperplane, which has `2^(t-1)` elements.
+Let $`K = \mathbb{Q}(\sqrt{d})` with $`d` squarefree, and let $`D = P_1 \cdots P_t` be the
+prime-discriminant factorization of its fundamental discriminant. The genus characters $`\chi_{P_i}`
+are characters of the narrow class group $`\operatorname{Cl}^+(K)`
+({name}`TauCeti.Multiquadratic.genusCharFunNarrowClassGroupHom`), and their product over all $`i` is
+trivial on every class. This file proves that this is the *only* relation among them: every
+assignment of signs $`\varepsilon_i = \pm1` with $`\prod_i \varepsilon_i = 1` is the vector of
+values $`(\chi_{P_i}(A))_i` at some narrow class $`A`. In other words the map
+$`\operatorname{Cl}^+(K) \to \{\pm1\}^t` they define hits the whole product-one hyperplane, which
+has $`2^{t-1}` elements.
 
-This is the lower bound half of the genus-theoretic `2`-rank formula for the narrow class group,
-`rank₂ Cl⁺(K) ≥ t - 1`; the matching upper bound is
-`TauCeti.Multiquadratic.narrowTwoRank_le_ncard_ramifiedPrimes_sub_one`. See D. A. Cox, *Primes of
-the Form x² + ny²*, §3.B and §6.A, and F. Lemmermeyer, *Reciprocity Laws: From Euler to
-Eisenstein*, §2.2.
+This is the lower bound half of the genus-theoretic $`2`-rank formula for the narrow class group,
+$`\operatorname{rank}_2 \operatorname{Cl}^+(K) \ge t - 1`; the matching upper bound is
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.Quadratic.TwoRank")}`TauCeti.Multiquadratic.narrowTwoRank_le_ncard_ramifiedPrimes_sub_one`.
+See D. A. Cox, *Primes of the Form x² + ny²*, §3.B and §6.A, and F. Lemmermeyer, *Reciprocity Laws:
+From Euler to Eisenstein*, §2.2.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`: every sign
-  pattern of product `1` on the prime discriminants of `D` is the value vector of the singleton
-  genus characters at some narrow class.
-* `TauCeti.Multiquadratic.exists_forall_genusCharFunNarrowClassGroupHom_subset_eq`: the same class
-  has the prescribed product of signs as the value of every subset-indexed genus character.
-* `TauCeti.Multiquadratic.exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`: the same
-  statement for the `ZMod 2`-linear family on `Cl⁺(K)/Cl⁺(K)²`, where the product-one condition
-  becomes the vanishing of the coordinate sum.
+* {forward}`TauCeti.Multiquadratic.exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`:
+  every sign pattern of product $`1` on the prime discriminants of $`D` is the value vector of the
+  singleton genus characters at some narrow class.
+* {forward}`TauCeti.Multiquadratic.exists_forall_genusCharFunNarrowClassGroupHom_subset_eq`: the
+  same class has the prescribed product of signs as the value of every subset-indexed genus
+  character.
+* {forward}`TauCeti.Multiquadratic.exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`: the
+  same statement for the {lean}`ZMod 2`-linear family on
+  $`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`, where the product-one condition becomes the
+  vanishing of the coordinate sum.
 -/
 
 public section
@@ -48,10 +55,11 @@ open _root_.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **Every sign pattern of product one is attained by a narrow class.** Let `K = ℚ(√d)` with `d`
-squarefree, let `∏ P ∈ s, P = fundamentalDiscriminant d` be the prime-discriminant factorization,
-and let `ε` assign a sign to each `P ∈ s` with `∏ P ∈ s, ε P = 1`. Then some narrow class `A` has
-`χ_P(A) = ε P` for every `P ∈ s`. -/
+/-- *Every sign pattern of product one is attained by a narrow class.* Let
+$`K = \mathbb{Q}(\sqrt{d})` with {lean}`d` squarefree, let
+{lean}`∏ P ∈ s, P = fundamentalDiscriminant d` be the prime-discriminant factorization, and let
+{lean}`ε` assign a sign to each $`P \in s` with {lean}`∏ P ∈ s, ε P = 1`. Then some narrow class
+$`A` has $`\chi_P(A) = \varepsilon P` for every $`P \in s`. -/
 theorem exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq
     {s : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -72,9 +80,10 @@ theorem exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq
   refine ⟨A, fun P hP => Units.ext ?_⟩
   rw [hA P hP, hqε P hP]
 
-/-- **Every sign pattern of product one is attained, on all subset characters at once.** Under the
-hypotheses of `exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`, some narrow class `A`
-has `χ_t(A) = ∏ P ∈ t, ε P` for every subset `t ⊆ s` simultaneously. -/
+/-- *Every sign pattern of product one is attained, on all subset characters at once.* Under the
+hypotheses of {name}`exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`, some narrow class
+$`A` has $`\chi_t(A) = \prod_{P \in t} \varepsilon(P)` for every subset $`t \subseteq s`
+simultaneously. -/
 theorem exists_forall_genusCharFunNarrowClassGroupHom_subset_eq
     {s : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -90,10 +99,11 @@ theorem exists_forall_genusCharFunNarrowClassGroupHom_subset_eq
     MonoidHom.finsetProd_apply, ← Finset.prod_coe_sort t]
   exact Finset.prod_congr rfl fun P _ => hA P (hts P.property)
 
-/-- **Every sign vector of coordinate sum zero is a value of the genus characters.** The linear
-form of `exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`: writing the sign group
-additively, the family of singleton genus characters on `Cl⁺(K)/Cl⁺(K)²` takes every value whose
-coordinates sum to zero. -/
+/-- *Every sign vector of coordinate sum zero is a value of the genus characters.* The linear form
+of {name}`exists_forall_genusCharFunNarrowClassGroupHom_singleton_eq`: writing the sign group
+additively, the family of singleton genus characters on
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` takes every value whose coordinates sum to zero.
+-/
 theorem exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq
     {s : Finset ℤ} (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')

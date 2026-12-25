@@ -8,29 +8,35 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
 public import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on the square root of a prime-discriminant radicand
 
-Let `P` be a prime discriminant and `x` a square root of its radicand in a number field. At every
-rational prime `q` not dividing `P`, an arithmetic Frobenius fixes `x` exactly when the character
-`primeDiscriminantCharFun P` attached to `P` takes the value `1` at `q`. This is the form in which
-the genus characters of a quadratic field meet the Galois action on its genus field.
+Let $`P` be a prime discriminant and $`x` a square root of its radicand in a number field. At every
+rational prime $`q` not dividing $`P`, an arithmetic Frobenius fixes $`x` exactly when the character
+{forward_lean (ns := TauCeti.Multiquadratic)}`primeDiscriminantCharFun P` attached to $`P` takes the
+value $`1` at $`q`. This is the form in which the genus characters of a quadratic field meet the
+Galois action on its genus field.
 
-The statement makes no parity assumption on `q`. At an odd prime it is the Legendre-symbol action
-`NumberField.isArithFrobAt_apply_sqrt_eq_self_iff` together with the identification
-`primeDiscriminantCharFun_eq_legendreSym`. At `q = 2` the discriminant `P` is odd, hence congruent
-to `1` modulo `4` and equal to its own radicand, and the dyadic action
-`TauCeti.isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight` combines with the supplementary law
-`primeDiscriminantCharFun_two`.
+The statement makes no parity assumption on $`q`. At an odd prime it is the Legendre-symbol action
+{name}`NumberField.isArithFrobAt_apply_sqrt_eq_self_iff` together with the identification
+{name (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_legendreSym)}`primeDiscriminantCharFun_eq_legendreSym`.
+At $`q = 2` the discriminant $`P` is odd, hence congruent to $`1` modulo $`4` and equal to its own
+radicand, and the dyadic action {name}`TauCeti.isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight`
+combines with the supplementary law
+{name (full := TauCeti.Multiquadratic.primeDiscriminantCharFun_two)}`primeDiscriminantCharFun_two`.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §5.A and §6.A.
+See D. A. Cox, _Primes of the Form x² + ny²_, §5.A and §6.A.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.isArithFrobAt_apply_sqrt_primeDiscriminantRadicand_eq_self_iff`: a
-  Frobenius at a prime `q ∤ P` fixes `√(primeDiscriminantRadicand P)` exactly when the character
-  of `P` is `1` at `q`.
+* {forward}`TauCeti.Multiquadratic.isArithFrobAt_apply_sqrt_primeDiscriminantRadicand_eq_self_iff`:
+  a Frobenius at a prime $`q \nmid P` fixes
+  {forward_lean (ns := TauCeti.Multiquadratic)}`√(primeDiscriminantRadicand P)` exactly when the
+  character of $`P` is $`1` at $`q`.
 -/
 
 public section
@@ -39,11 +45,12 @@ open NumberField Ideal
 
 namespace TauCeti.Multiquadratic
 
-/-- **Frobenius acts on the square root of the radicand of `P` by the character of the prime
-discriminant `P`.** Let `K` be a number field, `P` a prime discriminant, and `x ∈ K` a square root
-of the radicand of `P`. For a rational prime `q` not dividing `P` (including `q = 2` when `P` is
-odd), an arithmetic Frobenius `σ` at an ideal of `𝓞 K` above `q` fixes `x` exactly when
-`primeDiscriminantCharFun P q = 1`. -/
+/-- *Frobenius acts on the square root of the radicand of {lean}`P` by the character of the prime
+discriminant {lean}`P`.* Let {lean}`K` be a number field, {lean}`P` a prime discriminant, and
+$`x \in K` a square root of the radicand of {lean}`P`. For a rational prime {lean}`q` not dividing
+{lean}`P` (including $`q = 2` when {lean}`P` is odd), an arithmetic Frobenius {lean}`σ` at an ideal
+of {lean}`𝓞 K` above {lean}`q` fixes {lean}`x` exactly when
+{lean}`primeDiscriminantCharFun P q = 1`. -/
 theorem isArithFrobAt_apply_sqrt_primeDiscriminantRadicand_eq_self_iff
     {K : Type*} [Field K] [NumberField K] {P : ℤ} (hP : IsPrimeDiscriminant P)
     {q : ℕ} [Fact q.Prime] (hq : ¬ (q : ℤ) ∣ P)

@@ -8,23 +8,28 @@ module
 public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive character of a fundamental discriminant
 
-A fundamental discriminant `D` determines a primitive integer-valued Dirichlet character
-`fundamentalDiscriminantChar` of level `|D|`: the Kronecker character `TauCeti.kroneckerChar` of
-`D`, whose side conditions `D ≡ 0, 1 (mod 4)` and `D ≠ 0` a fundamental discriminant satisfies. It
-is the product of the characters of the prime discriminants in any factorization of `D`, which is
-how it is shown to be primitive. At an odd prime `q` its value is `legendreSym q D`, including the
-value zero when `q` divides `D`, and at `2` it is `χ₈(D)`. It is nontrivial unless `D = 1`.
+A fundamental discriminant $`D` determines a primitive integer-valued Dirichlet character
+{forward (full := TauCeti.Multiquadratic.fundamentalDiscriminantChar)}`fundamentalDiscriminantChar`
+of level $`|D|`: the Kronecker character {name}`TauCeti.kroneckerChar` of $`D`, whose side
+conditions $`D \equiv 0, 1 (\operatorname{mod}(4))` and $`D \ne 0` a fundamental discriminant
+satisfies. It is the product of the characters of the prime discriminants in any factorization of
+$`D`, which is how it is shown to be primitive. At an odd prime $`q` its value is
+$`\operatorname{legendreSym}(q, D)`, including the value zero when $`q` divides $`D`, and at $`2` it
+is $`\chi_8(D)`. It is nontrivial unless $`D = 1`.
 
 This identifies the conductor of the quadratic splitting character, which is needed to
 determine the least cyclotomic field containing the associated quadratic field. The case
-`D = 1` is included and gives the trivial character at level one.
+$`D = 1` is included and gives the trivial character at level one.
 
-See K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 6,
-and D. A. Cox, *Primes of the Form x² + ny²*, §3.B.
+See K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 6,
+and D. A. Cox, _Primes of the Form x² + ny²_, §3.B.
 -/
 
 public section
@@ -33,14 +38,14 @@ namespace TauCeti.Multiquadratic
 
 open DirichletCharacter
 
-/-- The quadratic Dirichlet character of a fundamental discriminant, at level `|D|`: the
-Kronecker character `(D / ·)`. -/
+/-- The quadratic Dirichlet character of a fundamental discriminant, at level $`|D|`: the
+Kronecker character $`(D / \cdot)`. -/
 def fundamentalDiscriminantChar (D : ℤ) (hD : Int.IsFundamentalDiscr D) :
     DirichletCharacter ℤ D.natAbs :=
   kroneckerChar ℤ D (hD.emod_four_eq_zero_or_one.imp id id) hD.ne_zero
 
-/-- The fundamental-discriminant character at the class of an integer `n` is the Kronecker symbol
-`(D / n)`. -/
+/-- The fundamental-discriminant character at the class of an integer {lean}`n` is the Kronecker
+symbol $`(D / n)`. -/
 @[simp]
 theorem fundamentalDiscriminantChar_intCast {D : ℤ} (hD : Int.IsFundamentalDiscr D) (n : ℤ) :
     fundamentalDiscriminantChar D hD n = kroneckerSym D n :=
@@ -72,7 +77,7 @@ theorem fundamentalDiscriminantChar_eq_genusChar {D : ℤ} (hD : Int.IsFundament
   obtain ⟨n, rfl⟩ := ZMod.intCast_surjective x
   rw [fundamentalDiscriminantChar_apply_int hD hs rfl, genusChar_apply_int]
 
-/-- The fundamental-discriminant character at `-1` is the sign of the discriminant. -/
+/-- The fundamental-discriminant character at $`-1` is the sign of the discriminant. -/
 theorem fundamentalDiscriminantChar_neg_one {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     fundamentalDiscriminantChar D hD (-1) = D.sign :=
   kroneckerChar_neg_one _ _
@@ -83,12 +88,12 @@ theorem fundamentalDiscriminantChar_isQuadratic {D : ℤ}
     (fundamentalDiscriminantChar D hD).IsQuadratic :=
   kroneckerChar_isQuadratic _ _
 
-/-- The character of a fundamental discriminant takes values at most `1`. -/
+/-- The character of a fundamental discriminant takes values at most $`1`. -/
 theorem fundamentalDiscriminantChar_le_one {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (x : ZMod D.natAbs) : fundamentalDiscriminantChar D hD x ≤ 1 := by
   rcases fundamentalDiscriminantChar_isQuadratic hD x with h | h | h <;> simp [h]
 
-/-- The character of a fundamental discriminant has conductor exactly `|D|`. -/
+/-- The character of a fundamental discriminant has conductor exactly $`|D|`. -/
 theorem isPrimitive_fundamentalDiscriminantChar {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     IsPrimitive (fundamentalDiscriminantChar D hD) := by
   obtain ⟨s, hs, heven, hprod⟩ := hD.exists_finset_primeDiscriminant
@@ -102,31 +107,34 @@ theorem fundamentalDiscriminantChar_natCast_eq_legendreSym {D : ℤ}
     fundamentalDiscriminantChar D hD (q : ℤ) = legendreSym q D := by
   rw [fundamentalDiscriminantChar_intCast, kroneckerSym_eq_legendreSym D q hq]
 
-/-- **The fundamental-discriminant character at `2` is `χ₈` of the discriminant.** It vanishes
-for even `D`, and for odd `D`, which is `1` modulo `4`, it is `1` when `D ≡ 1 (mod 8)` and `-1`
-when `D ≡ 5 (mod 8)`. This is the value of the Kronecker symbol `(D / 2)`. -/
+/-- *The fundamental-discriminant character at $`2` is $`\chi_8` of the discriminant.* It vanishes
+for even {lean}`D`, and for odd {lean}`D`, which is $`1` modulo $`4`, it is $`1` when
+$`D \equiv 1 (\operatorname{mod}(8))` and $`-1` when $`D \equiv 5 (\operatorname{mod}(8))`. This is
+the value of the Kronecker symbol $`(D / 2)`. -/
 @[simp]
 theorem fundamentalDiscriminantChar_two {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     fundamentalDiscriminantChar D hD 2 = ZMod.χ₈ (D : ZMod 8) := by
   simpa using fundamentalDiscriminantChar_intCast hD 2
 
-/-- The fundamental-discriminant character is `1` at `2` iff `D ≡ 1 (mod 8)`, that is, iff `2`
-splits in the associated quadratic field. -/
+/-- The fundamental-discriminant character is $`1` at $`2` iff
+$`D \equiv 1 (\operatorname{mod}(8))`, that is, iff $`2` splits in the associated quadratic field.
+-/
 theorem fundamentalDiscriminantChar_two_eq_one_iff {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     fundamentalDiscriminantChar D hD 2 = 1 ↔ D % 8 = 1 := by
   have := hD.emod_four_eq_zero_or_one
   rw [fundamentalDiscriminantChar_two, ZMod.χ₈_int_eq_if_mod_eight]
   split_ifs <;> simp <;> omega
 
-/-- The fundamental-discriminant character is `-1` at `2` iff `D ≡ 5 (mod 8)`, that is, iff `2`
-is inert in the associated quadratic field. -/
+/-- The fundamental-discriminant character is $`-1` at $`2` iff
+$`D \equiv 5 (\operatorname{mod}(8))`, that is, iff $`2` is inert in the associated quadratic field.
+-/
 theorem fundamentalDiscriminantChar_two_eq_neg_one_iff {D : ℤ} (hD : Int.IsFundamentalDiscr D) :
     fundamentalDiscriminantChar D hD 2 = -1 ↔ D % 8 = 5 := by
   have := hD.emod_four_eq_zero_or_one
   rw [fundamentalDiscriminantChar_two, ZMod.χ₈_int_eq_if_mod_eight]
   split_ifs <;> simp <;> omega
 
-/-- **The character of a fundamental discriminant `D ≠ 1` is nontrivial.** -/
+/-- *The character of a fundamental discriminant $`D \ne 1` is nontrivial.* -/
 theorem fundamentalDiscriminantChar_ne_one {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (h1 : D ≠ 1) : fundamentalDiscriminantChar D hD ≠ 1 := by
   have := hD.neZero_natAbs

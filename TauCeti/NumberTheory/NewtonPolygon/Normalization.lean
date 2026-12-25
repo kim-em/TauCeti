@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NewtonPolygon.Slopes
 public import TauCeti.RingTheory.Valuation.NormNormalization
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 
+set_option doc.verso true
+
 /-!
 # Newton polygons under a change of valuation normalisation
 
@@ -17,15 +19,15 @@ Changing the additive scale of coefficient valuations changes the polygon by the
 same map on its heights, leaving its finite domain unchanged. For polynomials the
 finite slope multiset is mapped by that scale as well.
 
-In particular, if valuations `v` and `w` recover one norm using bases `b > 1` and
-`b' > 1`, then the heights and slopes for `w` are those for `v` multiplied by
-`log b / log b'`. Zero inputs and missing coefficients are included: infinity
+In particular, if valuations $`v` and $`w` recover one norm using bases $`b > 1` and
+$`b' > 1`, then the heights and slopes for $`w` are those for $`v` multiplied by
+$`\log b / \log b'`. Zero inputs and missing coefficients are included: infinity
 remains infinity and the zero polynomial has no finite slopes. No completeness
 or discreteness hypothesis is needed.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, Chapter IV §§3–4.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, Chapter IV §§3–4.
 -/
 
 public section
@@ -57,8 +59,8 @@ theorem newtonPolygon_eq_map_of_forall_eq_map {R : Type*} [Ring R] (f : R⟦X⟧
   simp only [newtonPolygon_def, hvw]
   exact lowerConvexEnvelope_map e
 
-/-- Replacing a norm-recovery base `b` by `b'` multiplies Newton heights by
-`log b / log b'`. Infinity is preserved, even for vertical coefficient sequences. -/
+/-- Replacing a norm-recovery base {lean}`b` by {lean}`b'` multiplies Newton heights by
+$`\log b / \log b'`. Infinity is preserved, even for vertical coefficient sequences. -/
 theorem newtonPolygon_eq_map_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K]
     (f : K⟦X⟧) (v w : AddValuation K (WithTop ℝ))
     {b b' : ℝ} (hb : 1 < b) (hb' : 1 < b')
@@ -94,8 +96,8 @@ theorem newtonSlopes_eq_map_of_forall_eq_map {R : Type*} [Ring R] (f : R[X])
     (by rw [hpoly, finiteEdges_map, Set.image_id])
     (fun n _ => by rw [hpoly, id, unitSlope_map])
 
-/-- Replacing a norm-recovery base `b` by `b'` multiplies polynomial Newton heights
-by `log b / log b'`. -/
+/-- Replacing a norm-recovery base {lean}`b` by {lean}`b'` multiplies polynomial Newton heights
+by $`\log b / \log b'`. -/
 theorem newtonPolygon_eq_map_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K]
     (f : K[X]) (v w : AddValuation K (WithTop ℝ))
     {b b' : ℝ} (hb : 1 < b) (hb' : 1 < b')
@@ -106,8 +108,8 @@ theorem newtonPolygon_eq_map_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K]
   simpa only [newtonPolygon_coe] using
     (f : PowerSeries K).newtonPolygon_eq_map_of_norm_eq_rpow v w hb hb' hv hw
 
-/-- Replacing a norm-recovery base `b` by `b'` multiplies every finite polynomial
-slope by `log b / log b'`, preserving multiplicities and the empty slope multiset. -/
+/-- Replacing a norm-recovery base {lean}`b` by {lean}`b'` multiplies every finite polynomial
+slope by $`\log b / \log b'`, preserving multiplicities and the empty slope multiset. -/
 theorem newtonSlopes_eq_map_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K]
     (f : K[X]) (v w : AddValuation K (WithTop ℝ))
     {b b' : ℝ} (hb : 1 < b) (hb' : 1 < b')

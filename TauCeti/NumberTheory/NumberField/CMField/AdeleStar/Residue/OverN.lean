@@ -7,25 +7,35 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.ResidueOverN
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugate of the finite adele `y / N`
+# The conjugate of the finite adele $`y / N`
 
-Let `E` be a CM field and `y / N` the finite adele `TauCeti.residueOverN P N y`, supported on a
-finite set `P` of finite places. Its conjugate vanishes at every place whose conjugate is not in
-`P`, and at the conjugate of a place `w` of `P` it is `y_w / N`, since `y_w / N` is rational.
+Let $`E` be a CM field and $`y / N` the finite adele {forward}`TauCeti.residueOverN` applied to
+$`P`, $`N` and $`y`, supported on a finite set $`P` of finite places. Its conjugate vanishes at
+every place whose conjugate is not in $`P`, and at the conjugate of a place $`w` of $`P` it is
+$`y_w / N`, since $`y_w / N` is rational.
 
 ## Main results
 
-* `TauCeti.star_residueOverN_apply_of_notMem`: the conjugate vanishes off the conjugates of `P`.
-* `TauCeti.star_residueOverN_apply_conjPlace`: its value at the conjugate of a place of `P`.
+* {forward}`TauCeti.star_residueOverN_apply_of_notMem`: the conjugate vanishes off the conjugates of
+  $`P`.
+* {forward}`TauCeti.star_residueOverN_apply_conjPlace`: its value at the conjugate of a place of
+  $`P`.
 
 ## Provenance
 
-Adapted from `New.residueOverN` in
-`grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's definition New.residueOverN in
+[grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean][LiftLawsModuloN] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[LiftLawsModuloN]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftLawsModuloN.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,14 +48,14 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 variable {P : Finset (HeightOneSpectrum (𝓞 E))} {N : ℕ}
 
-/-- The conjugate of `y / N` vanishes at every place whose conjugate is not in `P`. -/
+/-- The conjugate of $`y / N` vanishes at every place whose conjugate is not in {lean}`P`. -/
 @[simp]
 theorem star_residueOverN_apply_of_notMem (y : P → ZMod N) {v : HeightOneSpectrum (𝓞 E)}
     (hv : HeightOneSpectrum.conjPlace v ∉ P) : star (residueOverN P N y) v = 0 := by
   rw [star_apply_eq_adicCompletionCongr (w := HeightOneSpectrum.conjPlace v)
     (HeightOneSpectrum.valuation_complexConj v), residueOverN_apply_of_notMem _ hv, map_zero]
 
-/-- At the conjugate of a place `w` of `P`, the conjugate of `y / N` is `y_w / N`. -/
+/-- At the conjugate of a place {lean}`w` of {lean}`P`, the conjugate of $`y / N` is $`y_w / N`. -/
 @[simp]
 theorem star_residueOverN_apply_conjPlace (y : P → ZMod N) (w : P) :
     star (residueOverN P N y) (w : HeightOneSpectrum (𝓞 E)).conjPlace =

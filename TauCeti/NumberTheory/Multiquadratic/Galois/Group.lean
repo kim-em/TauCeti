@@ -11,28 +11,35 @@ public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import TauCeti.NumberTheory.Multiquadratic.Degree
 public import TauCeti.NumberTheory.Multiquadratic.Galois.Basic
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Galois group of a multiquadratic field is `(ℤ/2)ⁿ`
+# The Galois group of a multiquadratic field is $`(\mathbb{Z}/2)^n`
 
-Over a field `K` in which `2 ≠ 0`, a multiquadratic field `M = K(rootᵢ : i)` (with
-`rootᵢ ^ 2 = dᵢ ∈ K`) is Galois (`TauCeti.NumberTheory.Multiquadratic.Galois.Basic`). Each
-automorphism sends every generator to `± rootᵢ`, so it is determined by a *sign pattern* `ι → ℤ/2`;
-this assignment is an injective group homomorphism. When the radicands are square-class independent
-the degree is `2ⁿ` (`TauCeti.NumberTheory.Multiquadratic.Degree`), so counting forces the
-homomorphism to be an isomorphism: `Gal(M/K) ≃ (ℤ/2)ⁿ`.
+Over a field $`K` in which $`2 \ne 0`, a multiquadratic field $`M = K(\operatorname{root}_i : i)`
+(with $`\operatorname{root}_i^2 = d_i \in K`) is Galois
+({module}`TauCeti.NumberTheory.Multiquadratic.Galois.Basic`). Each automorphism sends every
+generator to $`\pm \operatorname{root}_i`, so it is determined by a _sign pattern_
+$`\iota \to \mathbb{Z}/2`; this assignment is an injective group homomorphism. When the radicands
+are square-class independent the degree is $`2^n`
+({module}`TauCeti.NumberTheory.Multiquadratic.Degree`), so counting forces the homomorphism to be an
+isomorphism: $`\operatorname{Gal}(M/K) \simeq (\mathbb{Z}/2)^n`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.signHom`: the injective sign-pattern homomorphism `Gal(M/K) →* (ℤ/2)ⁿ`.
-* `TauCeti.Multiquadratic.galoisGroupEquiv`: for square-class independent radicands, the explicit
-  isomorphism `Gal(M/K) ≃* Multiplicative (ι → ℤ/2)`.
-* `TauCeti.Multiquadratic.aut_nontrivial`: under square-class independence over a nonempty index
-  type, `Gal(M/K)` is nontrivial.
-* `TauCeti.Multiquadratic.card_aut_adjoin_range`: the cardinality reading
-  `|Gal(M/K)| = 2^|ι|` of that isomorphism.
-* `TauCeti.Multiquadratic.nonempty_mulEquiv_gal_definingPolynomial`: the same group read as the
-  Galois group `Polynomial.Gal` of the defining polynomial `∏ᵢ (X² - dᵢ)`.
+* {forward}`TauCeti.Multiquadratic.signHom`: the injective sign-pattern homomorphism
+  from $`\operatorname{Gal}(M/K)` to $`(\mathbb{Z}/2)^n`.
+* {forward}`TauCeti.Multiquadratic.galoisGroupEquiv`: for square-class independent radicands, the
+  explicit isomorphism
+  $`\operatorname{Gal}(M/K) \simeq_{*} \operatorname{Multiplicative}(\iota \to \mathbb{Z}/2)`.
+* {forward}`TauCeti.Multiquadratic.aut_nontrivial`: under square-class independence over a nonempty
+  index type, $`\operatorname{Gal}(M/K)` is nontrivial.
+* {forward}`TauCeti.Multiquadratic.card_aut_adjoin_range`: the cardinality reading
+  $`|\operatorname{Gal}(M/K)| = 2^{|\iota|}` of that isomorphism.
+* {forward}`TauCeti.Multiquadratic.nonempty_mulEquiv_gal_definingPolynomial`: the same group read as
+  the Galois group {name}`Polynomial.Gal` of the defining polynomial $`\prod_i (X^2 - d_i)`.
 
 ## Provenance
 
@@ -55,8 +62,9 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] {ι : Type*}
   {d : ι → K} {root : ι → L}
 
 variable (root) in
-/-- The sign pattern of an automorphism: `0` where it fixes a generator and `1` otherwise.
-When `gen root i ≠ -gen root i`, the `1` case says that the automorphism negates the generator. -/
+/-- The sign pattern of an automorphism: $`0` where it fixes a generator and $`1` otherwise. When
+$`\operatorname{gen}(\operatorname{root}, i) \ne -\operatorname{gen}(\operatorname{root}, i)`, the
+$`1` case says that the automorphism negates the generator. -/
 @[expose] noncomputable def signPattern
     (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) (i : ι) : ZMod 2 :=
   if σ (gen root i) = gen root i then 0 else 1
@@ -74,11 +82,13 @@ theorem aut_gen_eq_signPattern (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i)
       have hval : (1 : ZMod 2).val = 1 := rfl
       simp [h', hval]
 
-/-- **Read the sign pattern off a generator-wise sign.** If `σ (gen root i) = ε • gen root i`
-with `ε = ±1` (in `ℤ`) and `d i ≠ 0`, then `signPattern root σ i` is `0` when `ε = 1` and `1`
-when `ε = -1`. This bridges a generator-wise sign — for instance a Frobenius acting on `√dᵢ` by
-a Legendre symbol (`NumberField.isArithFrobAt_apply_sqrt`) — to the `(ℤ/2)ⁿ`
-identification, so it composes with `TauCeti.Multiquadratic.galoisGroupEquiv_apply`. -/
+/-- *Read the sign pattern off a generator-wise sign.* If {lean}`σ (gen root i) = ε • gen root i`
+with $`\varepsilon = \pm1` (in $`\mathbb{Z}`) and {lean}`d i ≠ 0`, then {lean}`signPattern root σ i`
+is $`0` when $`\varepsilon = 1` and $`1` when $`\varepsilon = -1`. This bridges a generator-wise
+sign — for instance a Frobenius acting on $`\sqrt{d}_i` by a Legendre symbol
+({name (scope := "TauCeti.NumberTheory.NumberField.Frobenius")}`NumberField.isArithFrobAt_apply_sqrt`)
+— to the $`(\mathbb{Z}/2)^n` identification, so it composes with
+{forward}`TauCeti.Multiquadratic.galoisGroupEquiv_apply`. -/
 theorem signPattern_eq_ite_of_zsmul_gen [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) {i : ι} {ε : ℤ}
@@ -103,26 +113,26 @@ theorem signPattern_injective (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     rw [aut_gen_eq_signPattern hroot, aut_gen_eq_signPattern hroot, h]
   exact hgen
 
-/-- The sign is `0` exactly where the automorphism fixes the generator. -/
+/-- The sign is $`0` exactly where the automorphism fixes the generator. -/
 theorem signPattern_eq_zero (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) (i : ι)
     (h : σ (gen root i) = gen root i) : signPattern root σ i = 0 := by
   simp [signPattern, h]
 
-/-- The sign is `0` iff the automorphism fixes the generator. -/
+/-- The sign is $`0` iff the automorphism fixes the generator. -/
 @[simp] theorem signPattern_eq_zero_iff
     (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) (i : ι) :
     signPattern root σ i = 0 ↔ σ (gen root i) = gen root i := by
   rw [signPattern]
   by_cases h : σ (gen root i) = gen root i <;> simp [h]
 
-/-- The sign is `1` where the automorphism negates a generator that differs from its negation. -/
+/-- The sign is $`1` where the automorphism negates a generator that differs from its negation. -/
 theorem signPattern_eq_one (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) (i : ι)
     (hne : gen (K := K) root i ≠ -gen root i)
     (h : σ (gen root i) = -gen root i) : signPattern root σ i = 1 := by
   have hni : σ (gen root i) ≠ gen root i := fun hh => hne (h ▸ hh.symm)
   simp [signPattern, hni]
 
-/-- The sign is `1` iff the automorphism negates a generator that differs from its negation. -/
+/-- The sign is $`1` iff the automorphism negates a generator that differs from its negation. -/
 @[simp]
 theorem signPattern_eq_one_iff (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) (i : ι)
@@ -180,7 +190,7 @@ theorem signPattern_mul_apply (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     -- All three signs are `0`, so the goal is `(0 : ZMod 2) = 0 + 0`.
     rfl
 
-/-- The sign pattern is additive: it is a group homomorphism to `ι → ℤ/2`. -/
+/-- The sign pattern is additive: it is a group homomorphism to $`\iota \to \mathbb{Z}/2`. -/
 @[simp]
 theorem signPattern_mul (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (σ τ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) :
@@ -189,7 +199,7 @@ theorem signPattern_mul (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
   exact signPattern_mul_apply hroot σ τ i
 
 variable (root) in
-/-- The Galois group of `M / K` maps to the sign patterns `(ℤ/2)ⁱ`. -/
+/-- The Galois group of $`M / K` maps to the sign patterns $`(\mathbb{Z}/2)^i`. -/
 @[expose] noncomputable def signHom (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     : (adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) →*
       Multiplicative (ι → ZMod 2) where
@@ -197,7 +207,7 @@ variable (root) in
   map_one' := by simp
   map_mul' σ τ := by simp [signPattern_mul hroot, ofAdd_add]
 
-/-- Evaluation rule for `signHom`: it is the multiplicative form of `signPattern`. -/
+/-- Evaluation rule for {name}`signHom`: it is the multiplicative form of {name}`signPattern`. -/
 @[simp] theorem signHom_apply (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)) :
     -- Applying the bundled `MonoidHom` unfolds to its `toFun`, which is `ofAdd ∘ signPattern`.
@@ -223,8 +233,8 @@ private theorem signHom_bijective [Finite ι] [NeZero (2 : K)]
     finrank_adjoin_range hroot hindep]
   simp [ZMod.card]
 
-/-- **For square-class independent radicands, the Galois group of a multiquadratic field is
-`(ℤ/2)ⁿ`.** -/
+/-- *For square-class independent radicands, the Galois group of a multiquadratic field is
+$`(\mathbb{Z}/2)^n`.* -/
 noncomputable def galoisGroupEquiv [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -232,8 +242,8 @@ noncomputable def galoisGroupEquiv [Finite ι] [NeZero (2 : K)]
       Multiplicative (ι → ZMod 2) :=
   MulEquiv.ofBijective (signHom root hroot) (signHom_bijective hroot hindep)
 
-/-- **A multiquadratic field over a nonempty family of independent radicands has a nontrivial Galois
-group.** -/
+/-- *A multiquadratic field over a nonempty family of independent radicands has a nontrivial Galois
+group.* -/
 theorem aut_nontrivial [Finite ι] [NeZero (2 : K)] [Nonempty ι]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -248,8 +258,9 @@ theorem aut_nontrivial [Finite ι] [NeZero (2 : K)] [Nonempty ι]
     galoisGroupEquiv hroot hindep σ = Multiplicative.ofAdd (signPattern root σ) := by
   rw [galoisGroupEquiv, MulEquiv.ofBijective_apply, signHom_apply]
 
-/-- The inverse of `galoisGroupEquiv` realizes a sign pattern `ε` as the automorphism sending each
-generator `rootᵢ` to `(-1)^(εᵢ) · rootᵢ`. -/
+/-- The inverse of {name}`galoisGroupEquiv` realizes a sign pattern {lean}`ε` as the automorphism
+sending each generator $`\operatorname{root}_i` to
+$`(-1)^{\varepsilon_i} \cdot \operatorname{root}_i`. -/
 @[simp] theorem galoisGroupEquiv_symm_apply_gen [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) (ε : ι → ZMod 2) (i : ι) :
@@ -262,10 +273,11 @@ generator `rootᵢ` to `(-1)^(εᵢ) · rootᵢ`. -/
     exact Multiplicative.ofAdd.injective happ
   rw [aut_gen_eq_signPattern hroot, hσ]
 
-/-- **Cardinality of the Galois group of a multiquadratic field.** If no nonempty subset product
-of the radicands `d i` is a square in `K` (and `2 ≠ 0` in `K`), then the multiquadratic field
-`M = K(rootᵢ : i)` has `|Gal(M/K)| = 2^|ι|`. This is the cardinality reading of the explicit
-isomorphism `galoisGroupEquiv`. -/
+/-- *Cardinality of the Galois group of a multiquadratic field.* If no nonempty subset product of
+the radicands $`d(i)` is a square in {lean}`K` (and $`2 \ne 0` in {lean}`K`), then the
+multiquadratic field $`M = K(\operatorname{root}_i : i)` has
+$`|\operatorname{Gal}(M/K)| = 2^{|\iota|}`. This is the cardinality reading of the explicit
+isomorphism {name}`galoisGroupEquiv`. -/
 theorem card_aut_adjoin_range [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
@@ -277,10 +289,11 @@ theorem card_aut_adjoin_range [Finite ι] [NeZero (2 : K)]
     Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_pi]
   simp [ZMod.card]
 
-/-- **For square-class independent radicands, `∏ᵢ (X² - dᵢ)` has Galois group `(ℤ/2)ⁿ`.** The
-splitting field of the defining polynomial contains a square root of every radicand, and it is the
-multiquadratic field they generate, so `galoisGroupEquiv` applies to it. The isomorphism depends
-on the choice of those square roots, which is why only its existence is stated. -/
+/-- *For square-class independent radicands, $`\prod_i (X^2 - d_i)` has Galois group
+$`(\mathbb{Z}/2)^n`.* The splitting field of the defining polynomial contains a square root of every
+radicand, and it is the multiquadratic field they generate, so {name}`galoisGroupEquiv` applies to
+it. The isomorphism depends on the choice of those square roots, which is why only its existence is
+stated. -/
 theorem nonempty_mulEquiv_gal_definingPolynomial [Finite ι] [NeZero (2 : K)]
     (hindep : ∀ S : Finset ι, S.Nonempty → ¬ IsSquare (∏ i ∈ S, d i)) :
     Nonempty ((definingPolynomial d).Gal ≃* Multiplicative (ι → ZMod 2)) := by

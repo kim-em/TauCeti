@@ -10,75 +10,93 @@ public import TauCeti.NumberTheory.NumberField.CMField.AddChar
 public import TauCeti.Algebra.Star.SelfAdjoint
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.MulVec
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Heisenberg datum of a CM field
 
-Let `E` be a CM field with complex conjugation `x ↦ conj x`, `E_∞` its infinite adeles, `𝔸_f` its
-finite adeles, with the conjugation transported to both, and let `ψ_∞`, `ψ_f` be the standard
-additive characters of `E_∞` and `𝔸_f` (`TauCeti.GlobalNumberFields.infiniteAdeleAddChar`,
-`TauCeti.GlobalNumberFields.finiteAdeleAddChar`), whose product is the standard character `ψ` of
-`𝔸 = E_∞ × 𝔸_f`.
+Let $`E` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)`, $`E_{\infty}`
+its infinite adeles, $`\mathbb{A}_f` its finite adeles, with the conjugation transported to both,
+and let $`\psi_{\infty}`, $`\psi_f` be the standard additive characters of $`E_{\infty}` and
+$`\mathbb{A}_f` ({name}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar`,
+{name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar`), whose product is the standard character
+$`\psi` of $`\mathbb{A} = E_{\infty} \times \mathbb{A}_f`.
 
 Both characters are invariant under conjugation: at an infinite place, conjugation is complex
-conjugation in `E_w ≅ ℂ` and preserves the real part, and on `𝔸_f` it is the transport of finite
-adeles along an automorphism of `E`, which preserves `Tr_{E/ℚ}` and `Ô`. Hence both are trivial on
-the skew-adjoint adeles (`conj t = -t`), and for a skew-adjoint `t` and signs `s ∈ {±1}^n`,
+conjugation in $`E_w \cong \mathbb{C}` and preserves the real part, and on $`\mathbb{A}_f` it is the
+transport of finite adeles along an automorphism of $`E`, which preserves
+$`\operatorname{Tr}_{E/\mathbb{Q}}` and {forward_lean}`Ô`. Hence both are trivial on the
+skew-adjoint adeles ($`\operatorname{conj}(t) = -t`), and for a skew-adjoint $`t` and signs
+$`s \in \{\pm 1\}^n`,
 
-* `β_∞ (x, y) = ψ_∞ (t · y* ε_s x)` on `E_∞^n`, with `ε_s = diag(s)`, and
-* `β_f (x, y) = ψ_f (t · y* x)` on `𝔸_f^n`
+* $`\beta_{\infty} (x, y) = \psi_{\infty} (t \cdot y^* \varepsilon_s x)` on $`E_{\infty}^n`, with
+  $`\varepsilon_s = \operatorname{diag}(s)`, and
+* $`\beta_f (x, y) = \psi_f (t \cdot y^* x)` on $`\mathbb{A}_f^n`
 
-are Heisenberg data (`TauCeti.HeisenbergDatum.ofSkewHermitian`). For `t ∈ E` with
-`conj t = -t`, the **adelic Heisenberg datum** of signature `s` is their product,
+are Heisenberg data ({name}`TauCeti.HeisenbergDatum.ofSkewHermitian`). For $`t \in E` with
+$`\operatorname{conj}(t) = -t`, the *adelic Heisenberg datum* of signature $`s` is their product,
 
-`β_s ((x_∞, x_f), (y_∞, y_f)) = ψ_∞ (t · y_∞* ε_s x_∞) · ψ_f (t · y_f* x_f)`,
+$`\beta_s ((x_{\infty}, x_f), (y_{\infty}, y_f)) = \psi_{\infty} (t \cdot y_{\infty}^* \varepsilon_s x_{\infty}) \cdot \psi_f (t \cdot y_f^* x_f)`,
 
-that is `β_s (x, y) = ψ (t · y* ε_s x)` on `𝔸^n = E_∞^n × 𝔸_f^n`, where `ε_s` is `diag(s)` at the
-infinite places and `1` at the finite places. For `t = ½ j` with `j ∈ E` purely imaginary, this is
-the Heisenberg datum `ψ (½ j · y* ε_s x)` of the reproducing model on which the adelic Weil
-representation of a hermitian space of signature `s` acts.
+that is $`\beta_s(x, y) = \psi(t \cdot y^* \varepsilon_s x)` on
+$`\mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n`, where $`\varepsilon_s` is
+$`\operatorname{diag}(s)` at the infinite places and $`1` at the finite places. For
+$`t = \tfrac{1}{2} j` with $`j \in E` purely imaginary, this is the Heisenberg datum
+$`\psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)` of the reproducing model on which the adelic Weil
+representation of a hermitian space of signature $`s` acts.
 
-In finite coordinates `x_f = α z` for a finite adele `α`, the finite datum of `t` becomes the
-finite datum of `α t (conj α)` (`TauCeti.finiteHeisenbergDatum_smul_smul`); for `t = ½ j`, this
-is the datum `ψ_f (½ j α (conj α) · y* x)` on `𝔸_f^n`.
+In finite coordinates $`x_f = \alpha z` for a finite adele $`\alpha`, the finite datum of $`t`
+becomes the finite datum of $`\alpha(t, \operatorname{conj}(\alpha))`
+({forward}`TauCeti.finiteHeisenbergDatum_smul_smul`); for $`t = \tfrac{1}{2} j`, this is the datum
+$`\psi_f(\tfrac{1}{2} j \alpha \operatorname{conj}(\alpha) \cdot y^* x)` on $`\mathbb{A}_f^n`.
 
 ## Main definitions
 
-* `TauCeti.infiniteHeisenbergDatum ι t s`: the datum `ψ_∞ (t · y* ε_s x)` on `E_∞^ι`.
-* `TauCeti.finiteHeisenbergDatum ι t`: the datum `ψ_f (t · y* x)` on `𝔸_f^ι`.
-* `TauCeti.adelicHeisenbergDatum ι t s`: the adelic Heisenberg datum `ψ (t · y* ε_s x)` on
-  `E_∞^ι × 𝔸_f^ι`.
-* `TauCeti.adelicSplitEquiv`: the splitting `𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n` of adelic vectors along a
-  bijection `e : n₁ ⊕ n₂ ≃ n`.
+* {forward}`TauCeti.infiniteHeisenbergDatum` ι t s: the datum
+  $`\psi_{\infty} (t \cdot y^* \varepsilon_s x)` on $`E_{\infty}^{\iota}`.
+* {forward}`TauCeti.finiteHeisenbergDatum` ι t: the datum $`\psi_f (t \cdot y^* x)` on
+  $`\mathbb{A}_f^{\iota}`.
+* {forward}`TauCeti.adelicHeisenbergDatum` ι t s: the adelic Heisenberg datum
+  $`\psi(t \cdot y^* \varepsilon_s x)` on $`E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`.
+* {forward}`TauCeti.adelicSplitEquiv`: the splitting
+  $`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` of adelic vectors along a
+  bijection $`e : n_1 \oplus n_2 \simeq n`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_star`,
-  `TauCeti.GlobalNumberFields.infiniteAdeleAddChar_star`: the standard characters are invariant
-  under conjugation, and
-  `TauCeti.GlobalNumberFields.finiteAdeleAddChar_eq_one_of_mem_skewAdjoint`,
-  `TauCeti.GlobalNumberFields.infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint`: they are trivial on
-  the skew-adjoint adeles (see `TauCeti.NumberTheory.NumberField.CMField.AddChar`).
-* `TauCeti.isLocallyConstant_finiteHeisenbergDatum`: the finite datum is jointly locally constant.
-* `TauCeti.finiteHeisenbergDatum_smul_smul`: the finite datum in finite coordinates.
-* `TauCeti.adelicHeisenbergDatum_adelicSplitEquiv`: if `e` carries the signs `s` to `s₁` followed
-  by `s₂`, the adelic datum of `s` along the splitting is the product of those of `s₁` and `s₂`.
-* `TauCeti.adelicHeisenbergDatum_adelicMulVec_eq_one`,
-  `TauCeti.adelicHeisenbergDatum_adelicMulVec`: for adelic matrices `M`, `N` with
-  `N_∞* diag(s) M_∞ = 0` and `N_f* M_f = 0`, the datum `β_s(M u, N v)` is `1`; if instead
-  `N_∞* diag(s) M_∞ = diag(σ)` and `N_f* M_f = 1`, it is `β_σ(u, v)`.
+* {name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_star`,
+  {name}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar_star`: the standard characters are
+  invariant under conjugation, and
+  {name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_eq_one_of_mem_skewAdjoint`,
+  {name}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint`: they are
+  trivial on the skew-adjoint adeles (see
+  {module}`TauCeti.NumberTheory.NumberField.CMField.AddChar`).
+* {forward}`TauCeti.isLocallyConstant_finiteHeisenbergDatum`: the finite datum is jointly locally
+  constant.
+* {forward}`TauCeti.finiteHeisenbergDatum_smul_smul`: the finite datum in finite coordinates.
+* {forward}`TauCeti.adelicHeisenbergDatum_adelicSplitEquiv`: if $`e` carries the signs $`s` to
+  $`s_1` followed by $`s_2`, the adelic datum of $`s` along the splitting is the product of those of
+  $`s_1` and $`s_2`.
+* {forward}`TauCeti.adelicHeisenbergDatum_adelicMulVec_eq_one`,
+  {forward}`TauCeti.adelicHeisenbergDatum_adelicMulVec`: for adelic matrices $`M`, $`N` with
+  $`N_{\infty}^* \operatorname{diag}(s) M_{\infty} = 0` and $`N_f^* M_f = 0`, the datum
+  $`\beta_s(M u, N v)` is $`1`; if instead
+  $`N_{\infty}^* \operatorname{diag}(s) M_{\infty} = \operatorname{diag}(\sigma)` and
+  $`N_f^* M_f = 1`, it is $`\beta_{\sigma}(u, v)`.
 
 ## Provenance
 
-The adelic Heisenberg datum corresponds to `New.adelicHeisenberg` in grh-lean
+The adelic Heisenberg datum corresponds to the source's definition New.adelicHeisenberg in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Weil/Construction/WeilData.lean`. The construction here, through the Heisenberg datum of
+src/Lib/Weil/Construction/WeilData.lean. The construction here, through the Heisenberg datum of
 a skew-hermitian matrix and the conjugation invariance of the standard characters, was written
 independently.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
 -/
 
 public section
@@ -98,8 +116,9 @@ variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
 /-! ### The infinite and finite data -/
 
-/-- The Heisenberg datum `β (x, y) = ψ_∞ (t · y* ε_s x)` on `E_∞^ι` of a skew-adjoint infinite
-adele `t` and signs `s`, with `ε_s = diag(s)`. -/
+/-- The Heisenberg datum $`\beta (x, y) = \psi_{\infty} (t \cdot y^* \varepsilon_s x)` on
+$`E_{\infty}^{\iota}` of a skew-adjoint infinite adele {lean}`t` and signs {lean}`s`, with
+$`\varepsilon_s = \operatorname{diag}(s)`. -/
 def infiniteHeisenbergDatum (t : InfiniteAdeleRing E) (ht : t ∈ skewAdjoint (InfiniteAdeleRing E))
     (s : ι → ℤˣ) : HeisenbergDatum (ι → InfiniteAdeleRing E) :=
   HeisenbergDatum.ofSkewHermitian (infiniteAdeleAddChar E) continuous_infiniteAdeleAddChar
@@ -119,8 +138,8 @@ theorem infiniteHeisenbergDatum_apply (t : InfiniteAdeleRing E)
     dotProduct_smul, smul_eq_mul]
 
 variable (ι) in
-/-- The Heisenberg datum `β (x, y) = ψ_f (t · y* x)` on `𝔸_f^ι` of a skew-adjoint finite adele
-`t`. -/
+/-- The Heisenberg datum $`\beta (x, y) = \psi_f (t \cdot y^* x)` on $`\mathbb{A}_f^{\iota}` of a
+skew-adjoint finite adele {lean}`t`. -/
 def finiteHeisenbergDatum (t : 𝔸ᶠ[E]) (ht : t ∈ skewAdjoint 𝔸ᶠ[E]) :
     HeisenbergDatum (ι → 𝔸ᶠ[E]) :=
   HeisenbergDatum.ofSkewHermitian (finiteAdeleAddChar E) continuous_finiteAdeleAddChar
@@ -143,8 +162,8 @@ theorem isLocallyConstant_finiteHeisenbergDatum (t : 𝔸ᶠ[E]) (ht : t ∈ ske
     continuous_const.mul (continuous_snd.star.dotProduct continuous_fst)
   exact (isLocallyConstant_finiteAdeleAddChar.comp_continuous h).comp ((↑) : Circle → ℂ)
 
-/-- In finite coordinates `x = c z`, the finite datum of `t` is the finite datum of
-`c t (conj c)`: `β_t (c x, c y) = β_{c t (conj c)} (x, y)`. -/
+/-- In finite coordinates $`x = c z`, the finite datum of {lean}`t` is the finite datum of
+$`c(t, \operatorname{conj}(c))`: $`\beta_t(c x, c y) = \beta_{c t \operatorname{conj}(c)}(x, y)`. -/
 theorem finiteHeisenbergDatum_smul_smul (t : 𝔸ᶠ[E]) (ht : t ∈ skewAdjoint 𝔸ᶠ[E]) (c : 𝔸ᶠ[E])
     (x y : ι → 𝔸ᶠ[E]) :
     finiteHeisenbergDatum ι t ht (c • x) (c • y) =
@@ -157,11 +176,14 @@ theorem finiteHeisenbergDatum_smul_smul (t : 𝔸ᶠ[E]) (ht : t ∈ skewAdjoint
 /-! ### The adelic Heisenberg datum -/
 
 variable (ι) in
-/-- The **adelic Heisenberg datum** of signature `s` attached to `t ∈ E` with `conj t = -t`: the
-Heisenberg datum `β_s (x, y) = ψ (t · y* ε_s x)` on `𝔸^ι = E_∞^ι × 𝔸_f^ι`, where `ψ` is the
-standard character of the adeles and `ε_s` is `diag(s)` at the infinite places and `1` at the
-finite places. It is the product of the infinite datum and the finite datum of `t`. For a purely
-imaginary `j ∈ E`, the datum `ψ (½ j · y* ε_s x)` is the case `t = ½ j`. -/
+/-- The *adelic Heisenberg datum* of signature {lean}`s` attached to $`t \in E` with
+$`\operatorname{conj}(t) = -t`: the Heisenberg datum
+$`\beta_s(x, y) = \psi(t \cdot y^* \varepsilon_s x)` on
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`, where $`\psi` is the
+standard character of the adeles and $`\varepsilon_s` is $`\operatorname{diag}(s)` at the infinite
+places and $`1` at the finite places. It is the product of the infinite datum and the finite datum
+of {lean}`t`. For a purely imaginary $`j \in E`, the datum
+$`\psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)` is the case $`t = \tfrac{1}{2} j`. -/
 def adelicHeisenbergDatum (t : E) (ht : t ∈ skewAdjoint E) (s : ι → ℤˣ) :
     HeisenbergDatum ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) :=
   (infiniteHeisenbergDatum ι (algebraMap E _ t) (algebraMap_mem_skewAdjoint ht) s).prod
@@ -196,9 +218,10 @@ omit [IsCMField E]
 
 variable (E) (e : n₁ ⊕ n₂ ≃ n)
 
-/-- The splitting `𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n` of adelic vectors along `e : n₁ ⊕ n₂ ≃ n`, in the
-infinite and finite components: the coordinate at `e (inl i)` is that of the first part at `i`,
-and the coordinate at `e (inr i)` is that of the second part at `i`. -/
+/-- The splitting $`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` of adelic vectors
+along $`e : n_1 \oplus n_2 \simeq n`, in the infinite and finite components: the coordinate at
+$`e(\operatorname{inl}(i))` is that of the first part at $`i`, and the coordinate at
+$`e(\operatorname{inr}(i))` is that of the second part at $`i`. -/
 def adelicSplitEquiv :
     ((n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E])) × ((n₂ → InfiniteAdeleRing E) × (n₂ → 𝔸ᶠ[E])) ≃ₜ+
       (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]) :=
@@ -229,9 +252,9 @@ end Equiv
 variable [Fintype n] [Fintype n₁] [Fintype n₂] [DecidableEq n] [DecidableEq n₁] [DecidableEq n₂]
   {s : n → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {e : n₁ ⊕ n₂ ≃ n}
 
-/-- **The adelic Heisenberg datum along a splitting.** If `e : n₁ ⊕ n₂ ≃ n` carries the signs
-`s` to `s₁` followed by `s₂`, then along the splitting of adelic vectors the adelic datum of
-the signs `s` is the product of those of `s₁` and `s₂`. -/
+/-- *The adelic Heisenberg datum along a splitting.* If $`e : n_1 \oplus n_2 \simeq n` carries the
+signs {lean}`s` to {lean}`s₁` followed by {lean}`s₂`, then along the splitting of adelic vectors the
+adelic datum of the signs {lean}`s` is the product of those of {lean}`s₁` and {lean}`s₂`. -/
 theorem adelicHeisenbergDatum_adelicSplitEquiv (t : E) (ht : t ∈ skewAdjoint E)
     (hs : s ∘ e = Sum.elim s₁ s₂)
     (x y : ((n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E])) ×
@@ -253,8 +276,10 @@ section MulVec
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- The datum `β_s(M u, N v)` through the matrices `N_∞* diag(s) M_∞` and `N_f* M_f`:
-it is `ψ_∞(t · v_∞* (N_∞* diag(s) M_∞) u_∞) · ψ_f(t · v_f* (N_f* M_f) u_f)`. -/
+/-- The datum $`\beta_s(M u, N v)` through the matrices
+$`N_{\infty}^* \operatorname{diag}(s) M_{\infty}` and $`N_f^* M_f`: it is
+$`\psi_{\infty}(t \cdot v_{\infty}^* (N_{\infty}^* \operatorname{diag}(s) M_{\infty}) u_{\infty}) \cdot \psi_f(t \cdot v_f^* (N_f^* M_f) u_f)`.
+-/
 private theorem adelicHeisenbergDatum_adelicMulVec_apply {m' : Type*} [Fintype m'] (t : E)
     (ht : t ∈ skewAdjoint E) (s : n → ℤˣ)
     (M : Matrix n m (InfiniteAdeleRing E) × Matrix n m 𝔸ᶠ[E])
@@ -268,8 +293,8 @@ private theorem adelicHeisenbergDatum_adelicMulVec_apply {m' : Type*} [Fintype m
   rw [adelicHeisenbergDatum_apply, Prod.adelicMulVec_apply, Prod.adelicMulVec_apply,
     star_dotProduct_conjTranspose_mul_mul_mulVec, star_dotProduct_conjTranspose_mul_mulVec]
 
-/-- **Orthogonal adelic matrices**: if `N_∞* diag(s) M_∞ = 0` and `N_f* M_f = 0`, then
-`β_s(M u, N v) = 1`. -/
+/-- *Orthogonal adelic matrices*: if $`N_{\infty}^* \operatorname{diag}(s) M_{\infty} = 0` and
+$`N_f^* M_f = 0`, then $`\beta_s(M u, N v) = 1`. -/
 theorem adelicHeisenbergDatum_adelicMulVec_eq_one {m' : Type*} [Fintype m'] (t : E)
     (ht : t ∈ skewAdjoint E) {s : n → ℤˣ} {M : Matrix n m (InfiniteAdeleRing E) × Matrix n m 𝔸ᶠ[E]}
     {N : Matrix n m' (InfiniteAdeleRing E) × Matrix n m' 𝔸ᶠ[E]}
@@ -282,8 +307,9 @@ theorem adelicHeisenbergDatum_adelicMulVec_eq_one {m' : Type*} [Fintype m'] (t :
 
 variable [DecidableEq m]
 
-/-- **The adelic datum through adelic matrices**: if `N_∞* diag(s) M_∞ = diag(σ)` and
-`N_f* M_f = 1`, then `β_s(M u, N v) = β_σ(u, v)`. -/
+/-- *The adelic datum through adelic matrices*: if
+$`N_{\infty}^* \operatorname{diag}(s) M_{\infty} = \operatorname{diag}(\sigma)` and
+$`N_f^* M_f = 1`, then $`\beta_s(M u, N v) = \beta_{\sigma}(u, v)`. -/
 theorem adelicHeisenbergDatum_adelicMulVec (t : E) (ht : t ∈ skewAdjoint E) {s : n → ℤˣ}
     {σ : m → ℤˣ} {M N : Matrix n m (InfiniteAdeleRing E) × Matrix n m 𝔸ᶠ[E]}
     (h₁ : N.1ᴴ * diagonal (fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) * M.1 =
@@ -293,8 +319,8 @@ theorem adelicHeisenbergDatum_adelicMulVec (t : E) (ht : t ∈ skewAdjoint E) {s
       adelicHeisenbergDatum m t ht σ u v := by
   rw [adelicHeisenbergDatum_adelicMulVec_apply, h₁, h₂, one_mulVec, adelicHeisenbergDatum_apply]
 
-/-- The datum `β_1` of the standard signs on `𝔸^n` is invariant under `(u, v) ↦ ((t⁻¹)* u, t v)`
-for `t ∈ GL_n(𝔸)`. -/
+/-- The datum $`\beta_1` of the standard signs on $`\mathbb{A}^n` is invariant under
+$`(u, v) \mapsto ((t^{-1})^* u, t v)` for $`t \in \operatorname{GL}_n(\mathbb{A})`. -/
 theorem adelicHeisenbergDatum_adelicMulVec_conjTranspose_inv (c : E) (hc : c ∈ skewAdjoint E)
     (t : GL n (InfiniteAdeleRing E) × GL n 𝔸ᶠ[E]) (u v : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     adelicHeisenbergDatum n c hc 1 (((↑t.1⁻¹ : Matrix n n (InfiniteAdeleRing E))ᴴ,

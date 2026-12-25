@@ -8,22 +8,30 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Gram data for counting definite Hermitian lattices
 
 If two families of rational columns become integral after the same finite adelic unitary
 change of coordinates, their mixed Gram matrix has algebraic-integer entries
-(`Matrix.isIntegral_conjTranspose_mul_apply_of_adelic`). This uses the intersection of the
+({forward}`Matrix.isIntegral_conjTranspose_mul_apply_of_adelic`). This uses the intersection of the
 integral finite adeles with the diagonal field.
 
-For a short basis `Y` and a rational approximation `X` to its inverse change of coordinates,
-the genus count records `Yᴴ * Y` and `Yᴴ * Y * X`. These are integral by
-`Matrix.isIntegral_conjTranspose_mul_self_apply_and_conjTranspose_mul_self_mul_apply_of_adelic`.
-The bound `Matrix.max_norm_conjTranspose_mul_self_apply_norm_conjTranspose_mul_self_mul_apply_le`
-uses the entrywise matrix product bound.
-These are the Gram data in `grh/src/New/UpperBound/Size/ClassCount.lean` of lsernau/grh-lean,
-revision `72fead1` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+For a short basis $`Y` and a rational approximation $`X` to its inverse change of coordinates, the
+genus count records $`Y^H Y` and $`Y^H Y X`. These are integral by
+{forward}`Matrix.isIntegral_conjTranspose_mul_self_apply_and_conjTranspose_mul_self_mul_apply_of_adelic`.
+The bound
+{forward}`Matrix.max_norm_conjTranspose_mul_self_apply_norm_conjTranspose_mul_self_mul_apply_le`
+uses the entrywise matrix product bound. These are the Gram data in
+[grh/src/New/UpperBound/Size/ClassCount.lean][ClassCount] of lsernau/grh-lean, revision
+[72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[ClassCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ClassCount.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,9 +66,9 @@ theorem isIntegral_conjTranspose_mul_apply_of_adelic {n ι κ : Type*} [Fintype 
   rw [← hz]
   exact RingOfIntegers.isIntegral_coe z
 
-/-- If the columns of `Y` are integral in the finite adelic unitary frame `g`, and `X`
-approximates a right inverse of `g * Y` modulo integral finite adeles, both `Yᴴ * Y`
-and `Yᴴ * Y * X` have algebraic-integer entries. -/
+/-- If the columns of {lean}`Y` are integral in the finite adelic unitary frame {lean}`g`, and
+{lean}`X` approximates a right inverse of $`g \cdot Y` modulo integral finite adeles, both
+{lean}`Yᴴ * Y` and {lean}`Yᴴ * Y * X` have algebraic-integer entries. -/
 theorem isIntegral_conjTranspose_mul_self_apply_and_conjTranspose_mul_self_mul_apply_of_adelic
     {n : Type*} [Fintype n] [DecidableEq n]
     (g : Matrix n n 𝔸ᶠ[E]) (hg : gᴴ * g = 1)
@@ -89,10 +97,10 @@ theorem isIntegral_conjTranspose_mul_self_apply_and_conjTranspose_mul_self_mul_a
   rw [Matrix.mul_assoc]
   exact isIntegral_conjTranspose_mul_apply_of_adelic g hg i j (hY · i) hYX
 
-/-- Let `f` be the number of infinite places, `r` the number of columns, and
-`c = 6 * N * (f * r)^2`. If under the embedding the entries of `Y` are bounded by `c`
-and those of `X` by `(2 * f)^2 * N`, the two matrices `Yᴴ * Y` and
-`Yᴴ * Y * X` used for the genus count have entries bounded by `c^3`. -/
+/-- Let $`f` be the number of infinite places, $`r` the number of columns, and
+$`c = 6 \cdot N \cdot (f \cdot r)^2`. If under the embedding the entries of {lean}`Y` are bounded by
+$`c` and those of {lean}`X` by $`(2 \cdot f)^2 \cdot N`, the two matrices {lean}`Yᴴ * Y` and
+{lean}`Yᴴ * Y * X` used for the genus count have entries bounded by $`c^3`. -/
 theorem max_norm_conjTranspose_mul_self_apply_norm_conjTranspose_mul_self_mul_apply_le
     {n : Type*} [Fintype n] (Y X : Matrix n n E)
     (φ : E →+* ℂ) {N : ℕ} (i j : n)

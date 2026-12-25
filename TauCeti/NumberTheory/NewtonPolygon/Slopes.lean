@@ -11,95 +11,99 @@ public import TauCeti.NumberTheory.NewtonPolygon.Basic
 public import TauCeti.RingTheory.Valuation.AddValuation
 import TauCeti.Analysis.Convex.Sequence.Rationality
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite slopes of the Newton polygon of a polynomial
 
-The Newton polygon of a polynomial has finitely many finite unit edges. Its *finite slope
-multiset* `Polynomial.newtonSlopes f v` lists the slopes of these edges, with multiplicity.
-With the orientation of `Polynomial.newtonPolygon`, a slope `m` corresponds to a nonzero root
-of valuation `-m`; for a linear polynomial `X - C α` with `v α` finite this is
-`Polynomial.newtonSlopes_X_sub_C`. These multisets are the invariants in which the slopes of
-products and of split polynomials are stated.
+The Newton polygon of a polynomial has finitely many finite unit edges. Its *finite slope multiset*
+{forward}`Polynomial.newtonSlopes` of $`f` and $`v` lists the slopes of these edges, with
+multiplicity. With the orientation of {name}`Polynomial.newtonPolygon`, a slope $`m` corresponds to
+a nonzero root of valuation $`-m`; for a linear polynomial $`X - C \alpha` with $`v \alpha` finite
+this is {forward}`Polynomial.newtonSlopes_X_sub_C`. These multisets are the invariants in which the
+slopes of products and of split polynomials are stated.
 
-A polynomial `f` is *pure of slope `m`* when every finite slope of its Newton polygon equals
-`m`. Write `a` for the order of vanishing of `f` at zero and `d` for its degree. If the trailing
-and leading coefficients have finite valuation, the polygon runs from the trailing point
-`(a, v (coeff a f))` to the leading point `(d, v (coeff d f))`, so purity says that the polygon is
-the segment joining these two points. Purity of slope `m` is therefore equivalent to two
-conditions on the coefficients: the line of slope `m` through the trailing point passes through
-the leading point, and every coefficient point lies on or above that line. Interior coefficient
-points may lie on the line; for instance `1 + p X + p ^ 2 X ^ 2` is pure of slope `1` for the
-`p`-adic valuation. The basic example is an Eisenstein polynomial: if the leading coefficient of
-`f` has valuation zero, its constant coefficient has valuation one and its other coefficients
-below the degree have valuation at least one, then its polygon is the segment from `(0, 1)` to
-`(d, 0)` and every finite slope equals `-1 / d`.
+A polynomial $`f` is _pure of slope $`m`_ when every finite slope of its Newton polygon equals $`m`.
+Write $`a` for the order of vanishing of $`f` at zero and $`d` for its degree. If the trailing and
+leading coefficients have finite valuation, the polygon runs from the trailing point
+$`(a, v(\operatorname{coeff}(a, f)))` to the leading point $`(d, v(\operatorname{coeff}(d, f)))`, so
+purity says that the polygon is the segment joining these two points. Purity of slope $`m` is
+therefore equivalent to two conditions on the coefficients: the line of slope $`m` through the
+trailing point passes through the leading point, and every coefficient point lies on or above that
+line. Interior coefficient points may lie on the line; for instance $`1 + p X + p^2 X^2` is pure of
+slope $`1` for the $`p`-adic valuation. The basic example is an Eisenstein polynomial: if the
+leading coefficient of $`f` has valuation zero, its constant coefficient has valuation one and its
+other coefficients below the degree have valuation at least one, then its polygon is the segment
+from $`(0, 1)` to $`(d, 0)` and every finite slope equals $`-1 / d`.
 
 The multiset depends only on the polygon. Whenever the polygon is nonempty it is represented
 by finite slope data, and the finite slope multiset is the slope multiset of that
-presentation, so the geometric results about `TauCeti.FiniteSlopeData.slopeMultiset` apply.
+presentation, so the geometric results about {name}`TauCeti.FiniteSlopeData.slopeMultiset` apply.
 
 ## Main definitions
 
-* `Polynomial.newtonSlopes f v`: the multiset of the slopes of the finite unit edges of
-  `f.newtonPolygon v`.
+* {forward}`Polynomial.newtonSlopes` of $`f` and $`v`: the multiset of the slopes of the finite unit
+  edges of $`\operatorname{newtonPolygon}(f, v)`.
 
 ## Main results
 
-* `Polynomial.newtonSlopes_eq_slopeMultiset`: the finite slope multiset is the slope multiset
-  of any finite slope data representing the Newton polygon, and by
-  `Polynomial.exists_finiteSlopeData_heights_eq_iff` such data exists exactly when the
+* {forward}`Polynomial.newtonSlopes_eq_slopeMultiset`: the finite slope multiset is the slope
+  multiset of any finite slope data representing the Newton polygon, and by
+  {forward}`Polynomial.exists_finiteSlopeData_heights_eq_iff` such data exists exactly when the
   polygon is nonempty.
-* `Polynomial.card_newtonSlopes`: if only zero has infinite valuation, a polynomial of degree
-  `d` and order of vanishing `a` at zero has `d - a` finite slopes.
-* `Polynomial.newtonSlopes_eq_replicate_of_forall_eq`: a polynomial of degree `d` with nonzero
-  constant coefficient and a single finite slope `m` has slope multiset `d` copies of `m`.
-* `Polynomial.sum_newtonSlopes`: the sum of the finite slopes is the difference between the
+* {forward}`Polynomial.card_newtonSlopes`: if only zero has infinite valuation, a polynomial of
+  degree $`d` and order of vanishing $`a` at zero has $`d - a` finite slopes.
+* {forward}`Polynomial.newtonSlopes_eq_replicate_of_forall_eq`: a polynomial of degree $`d` with
+  nonzero constant coefficient and a single finite slope $`m` has slope multiset $`d` copies of
+  $`m`.
+* {forward}`Polynomial.sum_newtonSlopes`: the sum of the finite slopes is the difference between the
   valuations of the leading and trailing coefficients.
-* `Polynomial.den_dvd_card_newtonSlopes`: for a valuation taking integer values on nonzero
-  elements, if every finite slope equals the rational `q`, then the denominator of `q` divides
+* {forward}`Polynomial.den_dvd_card_newtonSlopes`: for a valuation taking integer values on nonzero
+  elements, if every finite slope equals the rational $`q`, then the denominator of $`q` divides
   the number of finite slopes.
-* `Polynomial.exists_rat_of_mem_newtonSlopes`: if every finite value of `v` is rational, every
-  finite slope of `f.newtonPolygon v` is rational.
-* `Polynomial.exists_isFiniteFace_newtonPolygon`: a nonempty Newton polygon has a finite face
-  of every real slope.
-* `Polynomial.count_newtonSlopes_of_isFiniteFace`: the multiplicity of a slope `σ` is the
-  width of the face of slope `σ`.
-* `Polynomial.left_eq_natTrailingDegree_add_card_filter_newtonSlopes_lt` and
-  `Polynomial.right_eq_natTrailingDegree_add_card_filter_newtonSlopes_le`: the absolute
-  endpoints of the face of slope `σ` are the order of vanishing at zero plus the number of
-  finite slopes below `σ`, respectively at most `σ`.
-* `Polynomial.newtonSlopes_C_mul`, `Polynomial.newtonSlopes_X_pow_mul`,
-  `Polynomial.newtonSlopes_comp_C_mul_X` and `Polynomial.newtonSlopes_map`: multiplication by
-  a scalar of finite valuation and by `X ^ k` preserves the slopes, the substitution
-  `X ↦ c X` adds the valuation of `c` to every slope, and an extension of coefficients
-  compatible with the valuations preserves them. By `Polynomial.newtonSlopes_map_eq_map_mul`,
-  an extension of coefficients multiplying the valuations by a positive real factor multiplies
-  the slopes by that factor.
-* `Polynomial.newtonSlopes_reflect` and `Polynomial.newtonSlopes_reverse`: reversing the
-  coefficients negates the finite slopes.
-* `Polynomial.newtonSlopes_monomial`: a monomial, in particular a constant, has no finite
+* {forward}`Polynomial.exists_rat_of_mem_newtonSlopes`: if every finite value of $`v` is rational,
+  every finite slope of $`\operatorname{newtonPolygon}(f, v)` is rational.
+* {forward}`Polynomial.exists_isFiniteFace_newtonPolygon`: a nonempty Newton polygon has a finite
+  face of every real slope.
+* {forward}`Polynomial.count_newtonSlopes_of_isFiniteFace`: the multiplicity of a slope $`\sigma` is
+  the width of the face of slope $`\sigma`.
+* {forward}`Polynomial.left_eq_natTrailingDegree_add_card_filter_newtonSlopes_lt` and
+  {forward}`Polynomial.right_eq_natTrailingDegree_add_card_filter_newtonSlopes_le`: the absolute
+  endpoints of the face of slope $`\sigma` are the order of vanishing at zero plus the number of
+  finite slopes below $`\sigma`, respectively at most $`\sigma`.
+* {forward}`Polynomial.newtonSlopes_C_mul`, {forward}`Polynomial.newtonSlopes_X_pow_mul`,
+  {forward}`Polynomial.newtonSlopes_comp_C_mul_X` and {forward}`Polynomial.newtonSlopes_map`:
+  multiplication by a scalar of finite valuation and by $`X^k` preserves the slopes, the
+  substitution $`X \mapsto c X` adds the valuation of $`c` to every slope, and an extension of
+  coefficients compatible with the valuations preserves them. By
+  {forward}`Polynomial.newtonSlopes_map_eq_map_mul`, an extension of coefficients multiplying the
+  valuations by a positive real factor multiplies the slopes by that factor.
+* {forward}`Polynomial.newtonSlopes_reflect` and {forward}`Polynomial.newtonSlopes_reverse`:
+  reversing the coefficients negates the finite slopes.
+* {forward}`Polynomial.newtonSlopes_monomial`: a monomial, in particular a constant, has no finite
   slopes.
-* `Polynomial.forall_mem_newtonSlopes_eq_iff`: the purity criterion. If the trailing and leading
-  coefficients have finite valuation, every finite slope equals `m` exactly when the leading
-  point lies on the line of slope `m` through the trailing point and no coefficient point lies
-  below that line.
-* `Polynomial.newtonSlopes_eq_replicate_of_eisenstein`: an Eisenstein polynomial of degree `d`
-  has `d` finite slopes, all equal to `-1 / d`.
-* `Polynomial.newtonSlopes_X_pow_sub_C` and `Polynomial.newtonSlopes_X_sub_C`: for `c` of finite
-  valuation, `X ^ n - C c` has `n` finite slopes all equal to `-v c / n`, and in particular
-  `X - C α` has the single finite slope `-v α`.
-* `Polynomial.newtonSlopes_one_sub_C_mul_X`: for `c` of finite valuation, `1 - C c * X` has the
-  single finite slope `v c`.
-* `PowerSeries.finite_finiteEdges_newtonPolygon_iff`: for a power series with
-  admissible coefficient heights under a valuation that takes `⊤` only at `0`, the Newton polygon
-  has finitely many finite unit edges if and only if the series is a polynomial.
+* {forward}`Polynomial.forall_mem_newtonSlopes_eq_iff`: the purity criterion. If the trailing and
+  leading coefficients have finite valuation, every finite slope equals $`m` exactly when the
+  leading point lies on the line of slope $`m` through the trailing point and no coefficient point
+  lies below that line.
+* {forward}`Polynomial.newtonSlopes_eq_replicate_of_eisenstein`: an Eisenstein polynomial of degree
+  $`d` has $`d` finite slopes, all equal to $`-1 / d`.
+* {forward}`Polynomial.newtonSlopes_X_pow_sub_C` and {forward}`Polynomial.newtonSlopes_X_sub_C`: for
+  $`c` of finite valuation, $`X^n - C c` has $`n` finite slopes all equal to $`-v(c) / n`, and in
+  particular $`X - C \alpha` has the single finite slope $`-v \alpha`.
+* {forward}`Polynomial.newtonSlopes_one_sub_C_mul_X`: for $`c` of finite valuation,
+  $`1 - C(c) \cdot X` has the single finite slope $`v(c)`.
+* {forward}`PowerSeries.finite_finiteEdges_newtonPolygon_iff`: for a power series with admissible
+  coefficient heights under a valuation that takes {lean}`(⊤ : WithTop ℝ)` only at $`0`, the Newton
+  polygon has finitely many finite unit edges if and only if the series is a polynomial.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II §6,
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II §6,
   Proposition 6.3 and its corollary.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 
@@ -194,16 +198,16 @@ theorem exists_finiteSlopeData_heights_eq_iff :
   · exact (Set.finite_Iic f.natDegree).subset fun n hn =>
       Set.mem_Iic.mpr (le_of_not_gt fun h => hn (f.newtonPolygon_eq_top_of_natDegree_lt v h))
 
-/-- A nonempty Newton polygon of a polynomial has a finite face of every real slope `σ`. The
+/-- A nonempty Newton polygon of a polynomial has a finite face of every real slope {lean}`σ`. The
 endpoints are absolute indices. -/
 theorem exists_isFiniteFace_newtonPolygon (hf : f.newtonPolygon v ≠ ⊤) (σ : ℝ) :
     ∃ l u : ℕ, IsFiniteFace (f.newtonPolygon v) σ l u := by
   obtain ⟨d, hd⟩ := (exists_finiteSlopeData_heights_eq_iff f v).2 hf
   exact hd ▸ d.exists_isFiniteFace_heights σ
 
-/-- The multiplicity of a real slope `σ` among the finite slopes is the width `u - l` of the
-finite face of slope `σ`. The endpoints `l` and `u` are absolute indices, and a singleton face
-contributes multiplicity zero. -/
+/-- The multiplicity of a real slope {lean}`σ` among the finite slopes is the width $`u - l` of the
+finite face of slope {lean}`σ`. The endpoints {lean}`l` and {lean}`u` are absolute indices, and a
+singleton face contributes multiplicity zero. -/
 theorem count_newtonSlopes_of_isFiniteFace {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) : (f.newtonSlopes v).count σ = u - l := by
   obtain ⟨d, hd⟩ := (exists_finiteSlopeData_heights_eq_iff f v).2 fun h =>
@@ -223,8 +227,8 @@ theorem card_filter_newtonSlopes (p : ℝ → Prop) [DecidablePred p] :
   ext i
   simp
 
-/-- If only zero has infinite valuation, the left endpoint of the finite face of slope `σ` is
-the order of vanishing at zero plus the number of finite slopes strictly less than `σ`. The
+/-- If only zero has infinite valuation, the left endpoint of the finite face of slope {lean}`σ` is
+the order of vanishing at zero plus the number of finite slopes strictly less than {lean}`σ`. The
 endpoint is an absolute index. -/
 theorem left_eq_natTrailingDegree_add_card_filter_newtonSlopes_lt (hv : ∀ x, v x = ⊤ → x = 0)
     {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
@@ -237,9 +241,9 @@ theorem left_eq_natTrailingDegree_add_card_filter_newtonSlopes_lt (hv : ∀ x, v
     ((newtonPolygon_ne_top_iff v hv hf).mpr ⟨le_rfl, natTrailingDegree_le_natDegree f⟩)
     fun n hn => ((newtonPolygon_ne_top_iff v hv hf).mp hn).1
 
-/-- If only zero has infinite valuation, the right endpoint of the finite face of slope `σ` is
-the order of vanishing at zero plus the number of finite slopes at most `σ`. The endpoint is an
-absolute index. -/
+/-- If only zero has infinite valuation, the right endpoint of the finite face of slope {lean}`σ` is
+the order of vanishing at zero plus the number of finite slopes at most {lean}`σ`. The endpoint is
+an absolute index. -/
 theorem right_eq_natTrailingDegree_add_card_filter_newtonSlopes_le (hv : ∀ x, v x = ⊤ → x = 0)
     {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     u = f.natTrailingDegree + ((f.newtonSlopes v).filter (· ≤ σ)).card := by
@@ -255,8 +259,8 @@ theorem right_eq_natTrailingDegree_add_card_filter_newtonSlopes_le (hv : ∀ x, 
 
 variable (f v)
 
-/-- If only zero has infinite valuation, a polynomial of degree `d` and order of vanishing `a`
-at zero has exactly `d - a` finite slopes, counted with multiplicity. -/
+/-- If only zero has infinite valuation, a polynomial of degree $`d` and order of vanishing $`a`
+at zero has exactly $`d - a` finite slopes, counted with multiplicity. -/
 theorem card_newtonSlopes (hv : ∀ x, v x = ⊤ → x = 0) :
     (f.newtonSlopes v).card = f.natDegree - f.natTrailingDegree := by
   rw [newtonSlopes_def, Multiset.card_map, Finset.card_val,
@@ -281,8 +285,9 @@ theorem sum_newtonSlopes (hv : ∀ x, v x = ⊤ → x = 0) :
     newtonPolygon_natTrailingDegree]
 
 variable {f v} in
-/-- If only zero has infinite valuation, a polynomial of degree `d` with nonzero constant
-coefficient whose finite slopes all equal `m` has the slope `m` with multiplicity `d`. -/
+/-- If only zero has infinite valuation, a polynomial of degree $`d` with nonzero constant
+coefficient whose finite slopes all equal {lean}`m` has the slope {lean}`m` with multiplicity $`d`.
+-/
 theorem newtonSlopes_eq_replicate_of_forall_eq (hv : ∀ x, v x = ⊤ → x = 0)
     (hf : f.coeff 0 ≠ 0) {m : ℝ} (hm : ∀ s ∈ f.newtonSlopes v, s = m) :
     f.newtonSlopes v = Multiset.replicate f.natDegree m := by
@@ -291,9 +296,9 @@ theorem newtonSlopes_eq_replicate_of_forall_eq (hv : ∀ x, v x = ⊤ → x = 0)
     natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by simpa using hf), Nat.sub_zero]
 
 variable {f v} in
-/-- If the valuation takes integer values on nonzero elements and every finite slope of `f`
-equals the rational number `q`, then the denominator of `q` divides the number of finite slopes
-of `f`, that is, the horizontal length of its Newton polygon. -/
+/-- If the valuation takes integer values on nonzero elements and every finite slope of {lean}`f`
+equals the rational number {lean}`q`, then the denominator of {lean}`q` divides the number of finite
+slopes of {lean}`f`, that is, the horizontal length of its Newton polygon. -/
 theorem den_dvd_card_newtonSlopes (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = ((n : ℝ) : WithTop ℝ))
     {q : ℚ} (hf : ∀ m ∈ f.newtonSlopes v, m = q) :
     q.den ∣ (f.newtonSlopes v).card := by
@@ -311,8 +316,8 @@ theorem den_dvd_card_newtonSlopes (hint : ∀ x, x ≠ 0 → ∃ n : ℤ, v x = 
   exact Int.natCast_dvd_natCast.mp (Rat.den_dvd_of_intCast_eq_mul_intCast q hq)
 
 variable {f v} in
-/-- If every finite value of `v` is rational, then every height of `f.newtonPolygon v` is
-rational, where `WithTop.untop₀` reads an infinite height as `0`. -/
+/-- If every finite value of {lean}`v` is rational, then every height of {lean}`f.newtonPolygon v`
+is rational, where {name}`WithTop.untop₀` reads an infinite height as $`0`. -/
 theorem exists_rat_untop₀_newtonPolygon
     (hrat : ∀ x : R, v x ≠ ⊤ → ∃ q : ℚ, v x = ((q : ℝ) : WithTop ℝ)) (n : ℕ) :
     ∃ q : ℚ, (f.newtonPolygon v n).untop₀ = q := by
@@ -326,8 +331,8 @@ theorem exists_rat_untop₀_newtonPolygon
   exact ⟨q, by rw [hq, WithTop.untop₀_coe]⟩
 
 variable {f v} in
-/-- If every finite value of `v` is rational, then every finite slope of `f.newtonPolygon v` is
-rational. -/
+/-- If every finite value of {lean}`v` is rational, then every finite slope of
+{lean}`f.newtonPolygon v` is rational. -/
 theorem exists_rat_of_mem_newtonSlopes
     (hrat : ∀ x : R, v x ≠ ⊤ → ∃ q : ℚ, v x = ((q : ℝ) : WithTop ℝ))
     {s : ℝ} (hs : s ∈ f.newtonSlopes v) : ∃ q : ℚ, s = q := by
@@ -371,15 +376,15 @@ theorem newtonSlopes_smul {c : R} (hc : v c ≠ ⊤) :
     (c • f).newtonSlopes v = f.newtonSlopes v := by
   rw [smul_eq_C_mul, newtonSlopes_C_mul f v hc]
 
-/-- Multiplying by `X ^ k` preserves the finite slopes. -/
+/-- Multiplying by $`X^k` preserves the finite slopes. -/
 @[simp]
 theorem newtonSlopes_X_pow_mul (k : ℕ) : (X ^ k * f).newtonSlopes v = f.newtonSlopes v := by
   rw [newtonSlopes_eq_map (f := f) (v := v) (φ := (· + k)) (add_left_injective k).injOn (t := id)
     (by rw [newtonPolygon_X_pow_mul, finiteEdges_shift])
     (fun n _ => by rw [newtonPolygon_X_pow_mul, unitSlope_shift, id]), Multiset.map_id]
 
-/-- Substituting `c X` for `X` adds the valuation of `c` to every finite slope, provided that
-valuation is finite. -/
+/-- Substituting $`c X` for {name}`X` adds the valuation of {lean}`c` to every finite slope,
+provided that valuation is finite. -/
 theorem newtonSlopes_comp_C_mul_X {c : R} (hc : v c ≠ ⊤) :
     (f.comp (C c * X)).newtonSlopes v = (f.newtonSlopes v).map (· + (v c).untop₀) := by
   obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.mp hc
@@ -391,7 +396,7 @@ theorem newtonSlopes_comp_C_mul_X {c : R} (hc : v c ≠ ⊤) :
     (by rw [hpoly, finiteEdges_add_affine, Set.image_id]) fun n hn => ?_
   rw [hpoly, id, unitSlope_add_affine hn, ← hr, WithTop.untop₀_coe]
 
-/-- Reflecting the coefficients in an index `N` at least the degree negates the finite slopes.
+/-- Reflecting the coefficients in an index {lean}`N` at least the degree negates the finite slopes.
 The order of the slopes is reversed, which a multiset does not record. -/
 theorem newtonSlopes_reflect {N : ℕ} (hN : f.natDegree ≤ N) :
     (reflect N f).newtonSlopes v = (f.newtonSlopes v).map Neg.neg := by
@@ -436,9 +441,9 @@ section Pure
 
 variable {f v}
 
-/-- If the trailing and leading coefficients of `f` have finite valuation and every finite slope
-of `f` equals `m`, the Newton polygon of `f` lies on the line of slope `m` through the trailing
-point, between the order of vanishing at zero and the degree. -/
+/-- If the trailing and leading coefficients of {lean}`f` have finite valuation and every finite
+slope of {lean}`f` equals {lean}`m`, the Newton polygon of {lean}`f` lies on the line of slope
+{lean}`m` through the trailing point, between the order of vanishing at zero and the degree. -/
 private theorem newtonPolygon_eq_of_forall_mem_newtonSlopes_eq (htr : v f.trailingCoeff ≠ ⊤)
     (hld : v f.leadingCoeff ≠ ⊤) {m : ℝ} (hm : ∀ s ∈ f.newtonSlopes v, s = m) {n : ℕ}
     (han : f.natTrailingDegree ≤ n) (hnd : n ≤ f.natDegree) :
@@ -456,9 +461,9 @@ private theorem newtonPolygon_eq_of_forall_mem_newtonSlopes_eq (htr : v f.traili
     Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub han]
   ring_nf
 
-/-- The reverse direction of the purity criterion: if the line of slope `m` through the trailing
-point passes through the leading point and lies on or below every coefficient point, every finite
-slope of `f` equals `m`. -/
+/-- The reverse direction of the purity criterion: if the line of slope {lean}`m` through the
+trailing point passes through the leading point and lies on or below every coefficient point, every
+finite slope of {lean}`f` equals {lean}`m`. -/
 private theorem forall_mem_newtonSlopes_eq_of_forall_le (htr : v f.trailingCoeff ≠ ⊤)
     (hld : v f.leadingCoeff ≠ ⊤) {m : ℝ}
     (hlead : (v f.leadingCoeff).untop₀ =
@@ -489,10 +494,10 @@ private theorem forall_mem_newtonSlopes_eq_of_forall_le (htr : v f.trailingCoeff
   push_cast
   ring
 
-/-- **Purity criterion.** If the trailing and leading coefficients of `f` have finite valuation,
-every finite slope of `f` equals `m` exactly when the line of slope `m` through the trailing point
-`(a, v (coeff a f))`, where `a` is the order of vanishing of `f` at zero, passes through the
-leading point and lies on or below every coefficient point. -/
+/-- *Purity criterion.* If the trailing and leading coefficients of {lean}`f` have finite valuation,
+every finite slope of {lean}`f` equals {lean}`m` exactly when the line of slope {lean}`m` through
+the trailing point $`(a, v(\operatorname{coeff}(a, f)))`, where $`a` is the order of vanishing of
+{lean}`f` at zero, passes through the leading point and lies on or below every coefficient point. -/
 theorem forall_mem_newtonSlopes_eq_iff (htr : v f.trailingCoeff ≠ ⊤)
     (hld : v f.leadingCoeff ≠ ⊤) {m : ℝ} :
     (∀ s ∈ f.newtonSlopes v, s = m) ↔
@@ -516,7 +521,7 @@ theorem forall_mem_newtonSlopes_eq_iff (htr : v f.trailingCoeff ≠ ⊤)
   · rintro ⟨hlead, hle⟩
     exact forall_mem_newtonSlopes_eq_of_forall_le htr hld hlead hle
 
-/-- The line from `(0, 1)` to `(d, 0)` lies on or below every coefficient point of an Eisenstein
+/-- The line from $`(0, 1)` to $`(d, 0)` lies on or below every coefficient point of an Eisenstein
 polynomial. -/
 private theorem one_add_neg_inv_natDegree_mul_le_addValuation_coeff_of_eisenstein
     (hlead : v f.leadingCoeff = 0) (h0 : v (f.coeff 0) = 1)
@@ -535,10 +540,10 @@ private theorem one_add_neg_inv_natDegree_mul_le_addValuation_coeff_of_eisenstei
   · rw [coeff_eq_zero_of_natDegree_lt hnd, v.map_zero]
     exact le_top
 
-/-- **Eisenstein polygons.** If `f` has leading coefficient of valuation zero, constant
-coefficient of valuation one, and all other coefficients below the degree of valuation at least
-one, then the Newton polygon of `f` is the segment from `(0, 1)` to `(d, 0)`, where `d` is the
-degree of `f`: it has `d` finite slopes, all equal to `-1 / d`. -/
+/-- *Eisenstein polygons.* If {lean}`f` has leading coefficient of valuation zero, constant
+coefficient of valuation one, and all other coefficients below the degree of valuation at least one,
+then the Newton polygon of {lean}`f` is the segment from $`(0, 1)` to $`(d, 0)`, where $`d` is the
+degree of {lean}`f`: it has $`d` finite slopes, all equal to $`-1 / d`. -/
 theorem newtonSlopes_eq_replicate_of_eisenstein (hlead : v f.leadingCoeff = 0)
     (h0 : v (f.coeff 0) = 1) (hmem : ∀ n, 0 < n → n < f.natDegree → 1 ≤ v (f.coeff n)) :
     f.newtonSlopes v = Multiset.replicate f.natDegree (-(f.natDegree : ℝ)⁻¹) := by
@@ -570,8 +575,8 @@ end Pure
 
 /-! ### Binomials and linear polynomials -/
 
-/-- For any `c : R` of finite valuation and `n : ℕ`, the binomial `X ^ n - C c` has `n` finite
-slopes with respect to `v`, all equal to `-(v c).untop₀ / n`. -/
+/-- For any $`c : R` of finite valuation and $`n : \mathbb{N}`, the binomial {lean}`X ^ n - C c` has
+{lean}`n` finite slopes with respect to {lean}`v`, all equal to {lean}`-(v c).untop₀ / n`. -/
 theorem newtonSlopes_X_pow_sub_C (n : ℕ) {c : R} (hc : v c ≠ ⊤) :
     ((X : R[X]) ^ n - C c).newtonSlopes v = Multiset.replicate n (-(v c).untop₀ / n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -615,14 +620,14 @@ theorem newtonSlopes_X_pow_sub_C (n : ℕ) {c : R} (hc : v c ≠ ⊤) :
     rw [hcoeff, v.map_zero]
     exact le_top
 
-/-- The polynomial `X - C α`, whose root `α` has finite valuation, has the single finite slope
-`-v α`. -/
+/-- The polynomial {lean}`X - C α`, whose root {lean}`α` has finite valuation, has the single finite
+slope $`-v \alpha`. -/
 theorem newtonSlopes_X_sub_C {α : R} (hα : v α ≠ ⊤) :
     (X - C α).newtonSlopes v = {-(v α).untop₀} := by
   simpa using newtonSlopes_X_pow_sub_C v 1 hα
 
-/-- The polynomial `1 - C c * X`, whose coefficient `c` has finite valuation, has the single
-finite slope `v c`; over a field its root `c⁻¹` has valuation `-v c`. -/
+/-- The polynomial {lean}`1 - C c * X`, whose coefficient {lean}`c` has finite valuation, has the
+single finite slope {lean}`v c`; over a field its root $`c^{-1}` has valuation {lean}`-v c`. -/
 theorem newtonSlopes_one_sub_C_mul_X {c : R} (hc : v c ≠ ⊤) :
     (1 - C c * X).newtonSlopes v = {(v c).untop₀} := by
   have h₁ : (1 - X : R[X]).newtonSlopes v = {0} := by
@@ -639,8 +644,8 @@ namespace PowerSeries
 variable {R : Type*} [Ring R] {v : AddValuation R (WithTop ℝ)}
 
 /-- For a power series with admissible coefficient heights under an additive valuation that takes
-`⊤` only at `0`, the Newton polygon has only finitely many finite unit edges if and only if the
-series is a polynomial. -/
+{lean}`(⊤ : WithTop ℝ)` only at $`0`, the Newton polygon has only finitely many finite unit edges if
+and only if the series is a polynomial. -/
 theorem finite_finiteEdges_newtonPolygon_iff (hv0 : ∀ x, v x = ⊤ → x = 0) {f : R⟦X⟧}
     (ha : IsAdmissible fun n => v (f.coeff n)) :
     (finiteEdges (f.newtonPolygon v)).Finite ↔ ∃ P : Polynomial R, (P : R⟦X⟧) = f := by

@@ -7,40 +7,48 @@ module
 
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Basic
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hermitian line of an Arakelov divisor
 
-An Arakelov divisor `D = (𝔞, λ)` of a number field `K` defines the hermitian line
-`O(D) = (𝔞⁻¹, ‖x‖_v = e^{-λ_v / mult(v)} |x|_v)` over `Spec 𝓞 K`
-(`TauCeti.ArakelovDivisor.hermitianMetric`). Its Arakelov degree, computed with any nonzero
-section, is the degree `log N(𝔞) + Σ_v λ_v` of `D`
-(`TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`).
+An Arakelov divisor $`D = (\mathfrak{a}, \lambda)` of a number field $`K` defines the hermitian line
+$`O(D) = (\mathfrak{a}^{-1}, \|x\|_v = e^{-\lambda_v / \operatorname{mult}(v)} |x|_v)` over
+$`\operatorname{Spec} \mathcal{O} K` ({forward}`TauCeti.ArakelovDivisor.hermitianMetric`). Its
+Arakelov degree, computed with any nonzero section, is the degree
+$`\log N(\mathfrak{a}) + \sum_v \lambda_v` of $`D`
+({forward}`TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`).
 
-Changing `D` by a principal divisor does not change `O(D)` up to isometry: multiplication by `f`
-is an isometry `O(D + (f)) ≃ O(D)` (`TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`). For
-`D = 0` this says that `O((f))`, the line `f⁻¹ 𝓞 K` with the norms `|f|_v |x|_v`, is trivialized
-isometrically by its section `f⁻¹`, not `f`
-(`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`). Consequently `D ↦ O(D)`
-descends to isometry classes on the compactified Picard group, compatibly with the degree.
+Changing $`D` by a principal divisor does not change $`O(D)` up to isometry: multiplication by $`f`
+is an isometry $`O(D + (f)) \simeq O(D)`
+({forward}`TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`). For $`D = 0` this says that
+$`O((f))`, the line $`f^{-1} \mathcal{O} K` with the norms $`|f|_v |x|_v`, is trivialized
+isometrically by its section $`f^{-1}`, not $`f`
+({forward}`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`). Consequently
+$`D \mapsto O(D)` descends to isometry classes on the compactified Picard group, compatibly with the
+degree.
 
 ## Main definitions
 
-* `TauCeti.ArakelovDivisor.hermitianMetric`: the hermitian line `O(D)` on `𝔞⁻¹`.
-* `TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`: the isometry `O(D + (f)) ≃ O(D)`,
-  `x ↦ f x`.
+* {forward}`TauCeti.ArakelovDivisor.hermitianMetric`: the hermitian line $`O(D)` on
+  $`\mathfrak{a}^{-1}`.
+* {forward}`TauCeti.ArakelovDivisor.isometryEquivAddPrincipal`: the isometry
+  $`O(D + (f)) \simeq O(D)`, $`x \mapsto f x`.
 
 ## Main results
 
-* `TauCeti.ArakelovDivisor.placeNorm_hermitianMetric`: `‖x‖_v = e^{-λ_v / mult(v)} |x|_v`.
-* `TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`: the Arakelov degree of `O(D)` is the
-  degree of `D`.
-* `TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`: the section `f⁻¹` of
-  `O((f))` has norm one at every infinite place.
+* {forward}`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric`:
+  $`\|x\|_v = e^{-\lambda_v / \operatorname{mult}(v)} |x|_v`.
+* {forward}`TauCeti.ArakelovDivisor.sectionDegree_hermitianMetric`: the Arakelov degree of $`O(D)`
+  is the degree of $`D`.
+* {forward}`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`: the section $`f^{-1}`
+  of $`O((f))` has norm one at every infinite place.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.1–1.2,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.1–1.2,
   Proposition 1.1 and Corollaire.
 -/
 
@@ -53,8 +61,9 @@ namespace TauCeti.ArakelovDivisor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The **hermitian line `O(D)` of an Arakelov divisor** `D = (𝔞, λ)`: the fractional ideal
-`𝔞⁻¹` with the norms `‖x‖_v = e^{-λ_v / mult(v)} |x|_v` at the infinite places. -/
+/-- The *hermitian line $`O(D)` of an Arakelov divisor* $`D = (\mathfrak{a}, \lambda)`: the
+fractional ideal $`\mathfrak{a}^{-1}` with the norms
+$`\|x\|_v = e^{-\lambda_v / \operatorname{mult}(v)} |x|_v` at the infinite places. -/
 def hermitianMetric (D : ArakelovDivisor K) :
     HermitianMetric K ((D.finitePart⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
       FractionalIdeal (𝓞 K)⁰ K) :=
@@ -65,15 +74,15 @@ theorem hermitianMetric_def (D : ArakelovDivisor K) :
       HermitianMetric.fractionalIdeal _ (Units.ne_zero _) fun v ↦ D.infinitePart v / v.mult :=
   (rfl)
 
-/-- The norms of `O(D)`: `‖x‖_v = e^{-λ_v / mult(v)} |x|_v`. -/
+/-- The norms of $`O(D)`: $`\|x\|_v = e^{-\lambda_v / \operatorname{mult}(v)} |x|_v`. -/
 @[simp]
 theorem placeNorm_hermitianMetric (D : ArakelovDivisor K) (v : InfinitePlace K)
     (x : ((D.finitePart⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K)) :
     D.hermitianMetric.placeNorm v x = Real.exp (-(D.infinitePart v / v.mult)) * v x :=
   HermitianMetric.placeNorm_fractionalIdeal _ _ v x
 
-/-- **The Arakelov degree of `O(D)` is the degree of `D`**: computed with any nonzero section,
-the degree of the hermitian line `O(D)` is `log N(𝔞) + Σ_v λ_v`. -/
+/-- *The Arakelov degree of $`O(D)` is the degree of {lean}`D`*: computed with any nonzero section,
+the degree of the hermitian line $`O(D)` is $`\log N(\mathfrak{a}) + \sum_v \lambda_v`. -/
 theorem sectionDegree_hermitianMetric (D : ArakelovDivisor K)
     {s : (((D.finitePart⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K) :
       Submodule (𝓞 K) K)}
@@ -81,7 +90,7 @@ theorem sectionDegree_hermitianMetric (D : ArakelovDivisor K)
   rw [hermitianMetric_def, HermitianMetric.sectionDegree_fractionalIdeal _ _ hs, degree_apply]
   simp [mul_div_cancel₀]
 
-/-- The finite part of `-(D + (f))` is `f⁻¹` times that of `-D`. -/
+/-- The finite part of $`-(D + (f))` is $`f^{-1}` times that of $`-D`. -/
 theorem coe_finitePart_add_principal_inv (D : ArakelovDivisor K) (f : Kˣ) :
     (((D + principal K (Additive.ofMul f)).finitePart⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
         FractionalIdeal (𝓞 K)⁰ K) =
@@ -90,9 +99,9 @@ theorem coe_finitePart_add_principal_inv (D : ArakelovDivisor K) (f : Kˣ) :
   simp only [finitePart_add, finitePart_principal, toMul_ofMul, mul_inv, Units.val_mul,
     Units.val_inv_eq_inv_val, coe_toPrincipalIdeal, spanSingleton_inv, mul_comm]
 
-/-- **Principal divisors give isometric lines**: multiplication by `f` is an isometry
-`O(D + (f)) ≃ O(D)`. The module of `O(D + (f))` is `f⁻¹ 𝔞⁻¹`, and its norm at `v` is
-`e^{-λ_v / mult(v)} |f|_v |x|_v`, the norm of `f x` in `O(D)`. -/
+/-- *Principal divisors give isometric lines*: multiplication by {lean}`f` is an isometry
+$`O(D + (f)) \simeq O(D)`. The module of $`O(D + (f))` is $`f^{-1} \mathfrak{a}^{-1}`, and its norm
+at $`v` is $`e^{-\lambda_v / \operatorname{mult}(v)} |f|_v |x|_v`, the norm of $`f x` in $`O(D)`. -/
 def isometryEquivAddPrincipal (D : ArakelovDivisor K) (f : Kˣ) :
     HermitianMetric.IsometryEquiv (D + principal K (Additive.ofMul f)).hermitianMetric
       D.hermitianMetric :=
@@ -114,8 +123,8 @@ theorem coe_isometryEquivAddPrincipal_symm_apply (D : ArakelovDivisor K) (f : K�
     ((isometryEquivAddPrincipal D f).symm y : K) = (f : K)⁻¹ * y :=
   HermitianMetric.coe_isometryEquivFractionalIdealMul_symm_apply _ _ _ _ _ y
 
-/-- **The section `f⁻¹` trivializes `O((f))`**: the line `O((f))` is `f⁻¹ 𝓞 K` with the norms
-`|f|_v |x|_v`, and its section `f⁻¹` has norm one at every infinite place. -/
+/-- *The section $`f^{-1}` trivializes $`O((f))`*: the line $`O((f))` is $`f^{-1} \mathcal{O} K`
+with the norms $`|f|_v |x|_v`, and its section $`f^{-1}` has norm one at every infinite place. -/
 theorem placeNorm_hermitianMetric_principal_inv (f : Kˣ) (v : InfinitePlace K) :
     (principal K (Additive.ofMul f)).hermitianMetric.placeNorm v
       ⟨(f : K)⁻¹, by

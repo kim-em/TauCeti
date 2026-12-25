@@ -8,16 +8,19 @@ module
 public import Mathlib.NumberTheory.MulChar.Basic
 public import TauCeti.RingTheory.Polynomial.PowerReduction
 
+set_option doc.verso true
+
 /-!
 # Reducing a polynomial inside a multiplicative character
 
-Extracting a maximal scalar power from a polynomial lowers the character order and preserves
-the radical. Over a perfect field, `TauCeti.Polynomial.exists_map_eq_C_mul_pow_iff` also carries
+Extracting a maximal scalar power from a polynomial lowers the character order and preserves the
+radical. Over a perfect field, {name}`TauCeti.Polynomial.exists_map_eq_C_mul_pow_iff` also carries
 the resulting power exclusions to the algebraic closure.
 
-If `f` is not a scalar times an `orderOf χ`-th power, some irreducible factor has multiplicity
-`m` with `χ ^ m ≠ 1`. In the power case `f = C c * h ^ d`, when `d > 0` and `χ ^ d = 1`, the
-sum of `χ (f.eval x)` over a finite set is `χ c` times the number of points where `h.eval x ≠ 0`.
+If $`f` is not a scalar times an $`\operatorname{orderOf}(\chi)`-th power, some irreducible factor
+has multiplicity $`m` with $`\chi^m \ne 1`. In the power case $`f = C(c) \cdot h^d`, when $`d > 0`
+and $`\chi^d = 1`, the sum of $`\chi(f(x))` over a finite set is $`\chi c` times the number of
+points where $`h(x) \ne 0`.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace MulChar
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-- At each input, `χ (f.eval x) = χ a * (χ ^ r) (g.eval x)`. The order of `χ ^ r` is
-`orderOf χ / r > 1`, the radicals of `f` and `g` agree, and `g` is not a scalar times an
-`e`th power for any nontrivial divisor `e` of the reduced order. -/
+/-- At each input, $`\chi(f(x)) = \chi(a) \cdot \chi^r(g(x))`. The order of $`\chi^r` is
+$`\operatorname{orderOf}(\chi) / r > 1`, the radicals of {lean}`f` and $`g` agree, and $`g` is not a
+scalar times an $`e`th power for any nontrivial divisor $`e` of the reduced order. -/
 theorem exists_apply_eval_eq_mul_pow_apply_eval {T : Type*} [CommMonoidWithZero T]
     (χ : MulChar F T) (hχ : 0 < orderOf χ) {f : F[X]}
     (hf : ¬ ∃ a : F, ∃ g : F[X], f = C a * g ^ orderOf χ) :
@@ -57,8 +60,8 @@ theorem exists_pow_count_ne_one_of_not_exists_eq_C_mul_pow
     orderOf_dvd_iff_pow_eq_one.mpr (hall P hP)
   exact h ⟨f.leadingCoeff, q, hq⟩
 
-/-- If `d` is positive and `χ ^ d` is trivial, the character sum for `C c * h ^ d` over `s`
-equals `χ c` times the number of points `x ∈ s` with `h.eval x ≠ 0`. -/
+/-- If {lean}`d` is positive and $`\chi^d` is trivial, the character sum for {lean}`C c * h ^ d`
+over {lean}`s` equals {lean}`χ c` times the number of points $`x \in s` with $`h(x) \ne 0`. -/
 theorem sum_apply_eval_C_mul_pow {F T : Type*} [Semifield F] [DecidableEq F] [CommSemiring T]
     (χ : MulChar F T) (s : Finset F) (c : F) (h : F[X]) {d : ℕ} (hd : d ≠ 0) (hχ : χ ^ d = 1) :
     ∑ x ∈ s, χ ((C c * h ^ d).eval x) = χ c * (s.filter fun x => h.eval x ≠ 0).card := by

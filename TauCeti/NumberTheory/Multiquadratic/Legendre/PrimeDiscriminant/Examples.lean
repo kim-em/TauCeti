@@ -7,35 +7,38 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminants
 public import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Examples.Lists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete Legendre criteria for the first genus-field examples
 
-The genus-field worked examples begin with the prime-discriminant
-lists `[-4, 5]` for `ℚ(√-5)` and `[-4, -3, -7]` for `ℚ(√-21)`. This file records the
-corresponding concrete Legendre-character criteria, so later worked-example code can consume
-the familiar congruence and reciprocal-symbol conditions directly.
+The genus-field worked examples begin with the prime-discriminant lists $`[-4, 5]` for
+$`\mathbb{Q}(\sqrt{-}5)` and $`[-4, -3, -7]` for $`\mathbb{Q}(\sqrt{-}21)`. This file records the
+corresponding concrete Legendre-character criteria, so later worked-example code can consume the
+familiar congruence and reciprocal-symbol conditions directly.
 
-The prime-discriminant convention follows Cox's *Primes of the Form x² + ny²* and
-Lemmermeyer's *Reciprocity Laws*, as in the prime-discriminant splitting API this file reuses.
+The prime-discriminant convention follows Cox's _Primes of the Form x² + ny²_ and
+Lemmermeyer's _Reciprocity Laws_, as in the prime-discriminant splitting API this file reuses.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.forall_legendreSym_neg_four_five_eq_one_iff`: the `-5`
-  genus-field character list `[-4, 5]` is trivial at an odd prime `p` exactly when
-  `p ≡ 1 (mod 4)` and `(p / 5) = 1`.
-* `TauCeti.Multiquadratic.forall_legendreSym_neg_four_neg_three_neg_seven_eq_one_iff`: the
-  `-21` genus-field character list `[-4, -3, -7]` is trivial exactly when
-  `p ≡ 1 (mod 4)`, `(p / 3) = 1`, and `(p / 7) = 1`.
+* {forward}`TauCeti.Multiquadratic.forall_legendreSym_neg_four_five_eq_one_iff`: the $`-5`
+  genus-field character list $`[-4, 5]` is trivial at an odd prime $`p` exactly when
+  $`p \equiv 1 (\operatorname{mod}(4))` and $`(p / 5) = 1`.
+* {forward}`TauCeti.Multiquadratic.forall_legendreSym_neg_four_neg_three_neg_seven_eq_one_iff`: the
+  $`-21` genus-field character list $`[-4, -3, -7]` is trivial exactly when
+  $`p \equiv 1 (\operatorname{mod}(4))`, $`(p / 3) = 1`, and $`(p / 7) = 1`.
 -/
 
 public section
 
 namespace TauCeti.Multiquadratic
 
-/-- **The `ℚ(√-5)` genus-field character condition.** For an odd prime `p`, the Legendre
-symbols of the prime-discriminant list `[-4, 5]` are all `1` exactly when
-`p ≡ 1 (mod 4)` and the reciprocal symbol `(p / 5)` is `1`. -/
+/-- *The $`\mathbb{Q}(\sqrt{-}5)` genus-field character condition.* For an odd prime {lean}`p`, the
+Legendre symbols of the prime-discriminant list $`[-4, 5]` are all $`1` exactly when
+$`p \equiv 1 (\operatorname{mod}(4))` and the reciprocal symbol $`(p / 5)` is $`1`. -/
 theorem forall_legendreSym_neg_four_five_eq_one_iff {p : ℕ} [Fact p.Prime] (hodd : p ≠ 2) :
     (∀ i, legendreSym p (negFourFivePrimeDiscriminants i) = 1) ↔
       p % 4 = 1 ∧ @legendreSym 5 ⟨by decide⟩ (p : ℤ) = 1 := by
@@ -58,9 +61,9 @@ theorem forall_legendreSym_neg_four_five_eq_one_iff {p : ℕ} [Fact p.Prime] (ho
         (legendreSym_oddPrimeDiscriminant_eq_one_iff
           (p := 5) (q := p) (by norm_num) hodd).mpr hfive
 
-/-- **The `ℚ(√-21)` genus-field character condition.** For an odd prime `p`, the Legendre
-symbols of the prime-discriminant list `[-4, -3, -7]` are all `1` exactly when
-`p ≡ 1 (mod 4)`, `(p / 3) = 1`, and `(p / 7) = 1`. -/
+/-- *The $`\mathbb{Q}(\sqrt{-}21)` genus-field character condition.* For an odd prime {lean}`p`, the
+Legendre symbols of the prime-discriminant list $`[-4, -3, -7]` are all $`1` exactly when
+$`p \equiv 1 (\operatorname{mod}(4))`, $`(p / 3) = 1`, and $`(p / 7) = 1`. -/
 @[simp]
 theorem forall_legendreSym_neg_four_neg_three_neg_seven_eq_one_iff {p : ℕ}
     [Fact p.Prime] (hodd : p ≠ 2) :

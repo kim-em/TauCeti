@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.NumberField.CMField.SelfAdjointFiniteAdele.Em
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 import TauCeti.Algebra.Group.AddChar.Star
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard additive characters of the adeles of a CM field
@@ -20,23 +23,25 @@ on the finite adeles it follows from invariance under transport along field isom
 Consequently, both characters are trivial on skew-adjoint adeles. These properties supply the
 character identities used to construct adelic Heisenberg data from skew-hermitian forms.
 
-For `β` in the maximal real subfield `E⁺`, the character `z ↦ ψ(zβ/2)` of the self-adjoint adeles
-`ℝ^f × 𝔸_f⁺`, with `ψ = ψ_∞ ψ_f` the standard character of the adeles of `E`, is
-`TauCeti.selfAdjointAdeleAddChar`. It is trivial on the image of `E⁺`
-(`TauCeti.selfAdjointAdeleEmbedding`), as both of its factors there are `exp(∓2πi Tr_{E/ℚ}(aβ/2))`.
+For $`\beta` in the maximal real subfield $`E^+`, the character $`z \mapsto \psi(z\beta/2)` of the
+self-adjoint adeles $`\mathbb{R}^f \times \mathbb{A}_f^+`, with $`\psi = \psi_{\infty} \psi_f` the
+standard character of the adeles of $`E`, is {forward}`TauCeti.selfAdjointAdeleAddChar`. It is
+trivial on the image of $`E^+` ({name}`TauCeti.selfAdjointAdeleEmbedding`), as both of its factors
+there are $`\exp(\mp 2\pi i \operatorname{Tr}_{E/\mathbb{Q}}(a\beta/2))`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_star` and
-  `TauCeti.GlobalNumberFields.infiniteAdeleAddChar_star`: conjugation invariance of the standard
-  characters.
-* `TauCeti.GlobalNumberFields.infiniteAdeleTrace_star`: conjugation invariance of the infinite
-  adelic trace.
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_eq_one_of_mem_skewAdjoint` and
-  `TauCeti.GlobalNumberFields.infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint`: triviality on
-  skew-adjoint adeles.
-* `TauCeti.selfAdjointAdeleAddChar`: the character `z ↦ ψ(zβ/2)` of the self-adjoint adeles.
-* `TauCeti.selfAdjointAdeleAddChar_selfAdjointAdeleEmbedding`: it is trivial on `E⁺`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_star` and
+  {forward}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar_star`: conjugation invariance of the
+  standard characters.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleTrace_star`: conjugation invariance of the
+  infinite adelic trace.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_eq_one_of_mem_skewAdjoint` and
+  {forward}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint`: triviality
+  on skew-adjoint adeles.
+* {forward}`TauCeti.selfAdjointAdeleAddChar`: the character $`z \mapsto \psi(z\beta/2)` of the
+  self-adjoint adeles.
+* {forward}`TauCeti.selfAdjointAdeleAddChar_selfAdjointAdeleEmbedding`: it is trivial on $`E^+`.
 -/
 
 public section
@@ -52,7 +57,7 @@ namespace TauCeti.GlobalNumberFields
 
 /-! ### Invariance of the standard characters under conjugation -/
 
-/-- The standard character `ψ_f` of the finite adeles of a CM field is invariant under
+/-- The standard character $`\psi_f` of the finite adeles of a CM field is invariant under
 conjugation. -/
 @[simp]
 theorem finiteAdeleAddChar_star (a : 𝔸ᶠ[E]) :
@@ -60,8 +65,8 @@ theorem finiteAdeleAddChar_star (a : 𝔸ᶠ[E]) :
   rw [← IsCMField.finiteAdeleConj_apply, IsCMField.finiteAdeleConj_def,
     finiteAdeleAddChar_finiteAdeleEquiv]
 
-/-- The standard character `ψ_f` of the finite adeles of a CM field is trivial on the skew-adjoint
-finite adeles. -/
+/-- The standard character $`\psi_f` of the finite adeles of a CM field is trivial on the
+skew-adjoint finite adeles. -/
 theorem finiteAdeleAddChar_eq_one_of_mem_skewAdjoint {a : 𝔸ᶠ[E]} (ha : a ∈ skewAdjoint 𝔸ᶠ[E]) :
     finiteAdeleAddChar E a = 1 :=
   letI : Invertible (2 : E) := invertibleOfNonzero two_ne_zero
@@ -74,14 +79,14 @@ theorem infiniteAdeleTrace_star (a : InfiniteAdeleRing E) :
   simp only [infiniteAdeleTrace_apply, InfiniteAdeleRing.extensionEmbedding_star_apply,
     Complex.conj_re]
 
-/-- The standard character `ψ_∞` of the infinite adeles of a CM field is invariant under
+/-- The standard character $`\psi_{\infty}` of the infinite adeles of a CM field is invariant under
 conjugation. -/
 @[simp]
 theorem infiniteAdeleAddChar_star (a : InfiniteAdeleRing E) :
     infiniteAdeleAddChar E (star a) = infiniteAdeleAddChar E a := by
   rw [infiniteAdeleAddChar_apply, infiniteAdeleAddChar_apply, infiniteAdeleTrace_star]
 
-/-- The standard character `ψ_∞` of the infinite adeles of a CM field is trivial on the
+/-- The standard character $`\psi_{\infty}` of the infinite adeles of a CM field is trivial on the
 skew-adjoint infinite adeles. -/
 theorem infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint {a : InfiniteAdeleRing E}
     (ha : a ∈ skewAdjoint (InfiniteAdeleRing E)) : infiniteAdeleAddChar E a = 1 :=
@@ -90,7 +95,7 @@ theorem infiniteAdeleAddChar_eq_one_of_mem_skewAdjoint {a : InfiniteAdeleRing E}
 
 end TauCeti.GlobalNumberFields
 
-/-! ### The character `z ↦ ψ(zβ/2)` of the self-adjoint adeles -/
+/-! ### The character $`z \mapsto \psi(z\beta/2)` of the self-adjoint adeles -/
 
 open NumberField.IsCMField TauCeti.GlobalNumberFields
 
@@ -99,10 +104,13 @@ namespace TauCeti
 local notation3 "E⁺" => maximalRealSubfield E
 
 variable (E) in
-/-- For `β ∈ E⁺`, the character `z ↦ ψ(zβ/2)` of the self-adjoint adeles `ℝ^f × 𝔸_f⁺` of a CM
-field, with `ψ = ψ_∞ ψ_f` the standard character of the adeles of `E`: at a self-adjoint adele with
-real components `x_v` and finite part `y` it is `exp(-2πi ∑_v x_v Re Φ_v(β)) · ψ_f(β y / 2)`, the
-local trace at the complex place `v` of `x_v Φ_v(β) / 2` being `x_v Re Φ_v(β)`. -/
+/-- For $`\beta \in E^+`, the character $`z \mapsto \psi(z\beta/2)` of the self-adjoint adeles
+$`\mathbb{R}^f \times \mathbb{A}_f^+` of a CM field, with $`\psi = \psi_{\infty} \psi_f` the
+standard character of the adeles of {lean}`E`: at a self-adjoint adele with real components $`x_v`
+and finite part $`y` it is
+$`\exp(-2\pi i \sum_v x_v \operatorname{Re} \Phi_v(\beta)) \cdot \psi_f(\beta y / 2)`, the local
+trace at the complex place $`v` of $`x_v \Phi_v(\beta) / 2` being
+$`x_v \operatorname{Re} \Phi_v(\beta)`. -/
 def selfAdjointAdeleAddChar (β : E⁺) :
     AddChar ((InfinitePlace E → ℝ) × selfAdjoint 𝔸ᶠ[E]) Circle where
   toFun z := Real.fourierChar (-∑ v, z.1 v * (v.embedding (β : E)).re) *
@@ -113,20 +121,20 @@ def selfAdjointAdeleAddChar (β : E⁺) :
       AddChar.map_add_eq_mul, Prod.snd_add, AddMemClass.coe_add, mul_add]
     exact mul_mul_mul_comm _ _ _ _
 
-/-- The defining formula of `selfAdjointAdeleAddChar`. -/
+/-- The defining formula of {name}`selfAdjointAdeleAddChar`. -/
 theorem selfAdjointAdeleAddChar_apply (β : E⁺) (z : (InfinitePlace E → ℝ) × selfAdjoint 𝔸ᶠ[E]) :
     selfAdjointAdeleAddChar E β z = Real.fourierChar (-∑ v, z.1 v * (v.embedding (β : E)).re) *
       finiteAdeleAddChar E (algebraMap E 𝔸ᶠ[E] (2⁻¹ * β) * z.2) :=
   (rfl)
 
-/-- For `β = 0` the character `z ↦ ψ(zβ/2)` is trivial. -/
+/-- For $`\beta = 0` the character $`z \mapsto \psi(z\beta/2)` is trivial. -/
 @[simp]
 theorem selfAdjointAdeleAddChar_zero : selfAdjointAdeleAddChar E 0 = 1 := by
   ext z
   simp [selfAdjointAdeleAddChar_apply]
 
-/-- **`z ↦ ψ(zβ/2)` is trivial on `E⁺`**: at `a ∈ E⁺` its two factors are
-`exp(∓2πi Tr_{E/ℚ}(aβ/2))`. -/
+/-- *$`z \mapsto \psi(z\beta/2)` is trivial on $`E^+`*: at $`a \in E^+` its two factors are
+$`\exp(\mp 2\pi i \operatorname{Tr}_{E/\mathbb{Q}}(a\beta/2))`. -/
 @[simp]
 theorem selfAdjointAdeleAddChar_selfAdjointAdeleEmbedding (β a : E⁺) :
     selfAdjointAdeleAddChar E β (selfAdjointAdeleEmbedding E a) = 1 := by

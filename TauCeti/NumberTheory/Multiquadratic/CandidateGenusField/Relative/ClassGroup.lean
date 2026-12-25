@@ -10,38 +10,53 @@ public import TauCeti.NumberTheory.Multiquadratic.Quadratic.TwoRank
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.RamifiedPrimes
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Quadratic
 import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative candidate-genus-field Galois group has the same order as `Cl⁺ / Cl⁺²`
+# The relative candidate-genus-field Galois group has the same order as
+$`\operatorname{Cl}^+ / \operatorname{Cl}^{+2}`
 
-For a quadratic field `K = ℚ(√d)` (`d` squarefree, not a rational square) let `K_gen` be its
-candidate genus field, the narrow genus field of `K` (`isNarrowGenusField_candidateGenusField`) and,
-for `d < 0`, its genus field (`isGenusField_candidateGenusField`). This file records that the
-relative Galois group `Gal(K_gen/K)` has the same order as the maximal elementary-`2` quotient
-`Cl⁺(K) / Cl⁺(K)²` of the narrow class group, and, for imaginary `K`, as `Cl(K) / Cl(K)²`: all equal
-`2 ^ (t - 1)`, where `t` is the number of rational primes ramifying in `K`.
+For a quadratic field $`K = \mathbb{Q}(\sqrt{d})` ($`d` squarefree, not a rational square) let
+$`K_{\mathrm{gen}}` be its candidate genus field, the narrow genus field of $`K`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.Unramified.NarrowGenusField")}`TauCeti.Multiquadratic.isNarrowGenusField_candidateGenusField`)
+and, for $`d < 0`, its genus field
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.GenusField")}`TauCeti.Multiquadratic.isGenusField_candidateGenusField`).
+This file records that the relative Galois group $`\operatorname{Gal}(K_{\mathrm{gen}}/K)` has the
+same order as the maximal elementary-$`2` quotient
+$`\operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2` of the narrow class group, and, for imaginary
+$`K`, as $`\operatorname{Cl}(K) / \operatorname{Cl}(K)^2`: all equal $`2^{t - 1}`, where $`t` is the
+number of rational primes ramifying in $`K`.
 
 This is the numerical content of the genus-field isomorphisms
-`Gal(K_gen/K) ≅ Cl⁺(K) / Cl⁺(K)²` and, for imaginary `K`, `Gal(K_gen/K) ≅ Cl(K) / Cl(K)²` — the two
-sides have equal cardinality — established **without class field theory**, by combining the
-field-theoretic relative degree `[K_gen : K] = 2 ^ (t - 1)`
-(`card_aut_candidateGenusField_over_base`) with the `2`-rank theorems `2-rank Cl⁺(K) = t - 1`
-(`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`) and `2-rank Cl(K) = t - 1` for `d < 0`
-(`twoRank_eq_ncard_ramifiedPrimes_sub_one`). The isomorphisms themselves are proved, by matching
-genus characters with sign patterns, in
-`TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter`; the counting
-argument recorded here is independent of them.
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}^+(K) / \operatorname{Cl}^+(K)^2`
+and, for imaginary $`K`,
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}(K) / \operatorname{Cl}(K)^2` — the
+two sides have equal cardinality — established *without class field theory*, by combining the
+field-theoretic relative degree $`[K_{\mathrm{gen}} : K] = 2^{t - 1}`
+({name (full := TauCeti.Multiquadratic.card_aut_candidateGenusField_over_base)}`card_aut_candidateGenusField_over_base`)
+with the $`2`-rank theorems $`2-\operatorname{rank} \operatorname{Cl}^+(K) = t - 1`
+({name (full := TauCeti.Multiquadratic.narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one)}`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`)
+and $`2-\operatorname{rank} \operatorname{Cl}(K) = t - 1` for $`d < 0`
+({name (full := TauCeti.Multiquadratic.twoRank_eq_ncard_ramifiedPrimes_sub_one)}`twoRank_eq_ncard_ramifiedPrimes_sub_one`).
+The isomorphisms themselves are proved, by matching genus characters with sign patterns, in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter`;
+the counting argument recorded here is independent of them.
 
-See D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
+See D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and F. Lemmermeyer, *Reciprocity Laws: From
 Euler to Eisenstein*, §2.2.
 
 ## Main results
 
-* `card_aut_candidateGenusField_over_base_eq_card_narrowElementaryTwoQuotient` (in the namespace
-  `TauCeti.Multiquadratic`) gives `|Gal(K_gen/K)| = |Cl⁺(K)/Cl⁺(K)²|` for `K` of either signature.
-* `card_aut_candidateGenusField_over_base_eq_card_elementaryTwoQuotient` (same namespace) gives
-  `|Gal(K_gen/K)| = |Cl(K)/Cl(K)²|` for imaginary `K`, where the narrow and ordinary class groups
-  coincide.
+* {forward (full := TauCeti.Multiquadratic.card_aut_candidateGenusField_over_base_eq_card_narrowElementaryTwoQuotient)}`card_aut_candidateGenusField_over_base_eq_card_narrowElementaryTwoQuotient`
+  (in the namespace TauCeti.Multiquadratic) gives
+  $`|\operatorname{Gal}(K_{\mathrm{gen}}/K)| = |\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2|`
+  for $`K` of either signature.
+* {forward (full := TauCeti.Multiquadratic.card_aut_candidateGenusField_over_base_eq_card_elementaryTwoQuotient)}`card_aut_candidateGenusField_over_base_eq_card_elementaryTwoQuotient`
+  (same namespace) gives
+  $`|\operatorname{Gal}(K_{\mathrm{gen}}/K)| = |\operatorname{Cl}(K)/\operatorname{Cl}(K)^2|` for
+  imaginary $`K`, where the narrow and ordinary class groups coincide.
 -/
 
 public section
@@ -53,13 +68,16 @@ namespace TauCeti.Multiquadratic
 
 variable {d : ℤ}
 
-/-- **The relative candidate-genus-field Galois group and `Cl⁺(K)/Cl⁺(K)²` have equal order.** For a
-quadratic field `K = ℚ(√d)` of either signature (`d` squarefree, not a rational square),
-`|Gal(K_gen/K)|`
-equals `|Cl⁺(K)/Cl⁺(K)²|` — both are `2 ^ (t - 1)`, where `t` is the number of rational primes
-ramifying in `K`. This is the cardinality shadow of the genus-field isomorphism
-`Gal(K_gen/K) ≅ Cl⁺(K)/Cl⁺(K)²`
-(`autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`), counted here directly. -/
+/-- *The relative candidate-genus-field Galois group and
+$`\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2` have equal order.* For a quadratic field
+$`K = \mathbb{Q}(\sqrt{d})` of either signature ({lean}`d` squarefree, not a rational square),
+$`|\operatorname{Gal}(K_{\mathrm{gen}}/K)|` equals
+$`|\operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2|` — both are $`2^{t - 1}`, where $`t` is the
+number of rational primes ramifying in $`K`. This is the cardinality shadow of the genus-field
+isomorphism
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}^+(K)/\operatorname{Cl}^+(K)^2`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivNarrowElementaryTwoQuotient`),
+counted here directly. -/
 theorem card_aut_candidateGenusField_over_base_eq_card_narrowElementaryTwoQuotient
     (hd : Squarefree d) (hnsq : ¬ IsSquare ((d : ℤ) : ℚ)) :
     Nat.card (candidateGenusField hd ≃ₐ[candidateGenusFieldBase hd] candidateGenusField hd) =
@@ -74,11 +92,15 @@ theorem card_aut_candidateGenusField_over_base_eq_card_narrowElementaryTwoQuotie
     narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one (minpoly_candidateGenusFieldBaseGen hd hnsq)
       (adjoin_candidateGenusFieldBaseGen_eq_top hd) hd]
 
-/-- **The relative candidate-genus-field Galois group and `Cl(K)/Cl(K)²` have equal order.** For an
-imaginary quadratic field `K = ℚ(√d)` (`d < 0` squarefree), `|Gal(K_gen/K)|` equals `|Cl(K)/Cl(K)²|`
-— both are `2 ^ (t - 1)`, where `t` is the number of rational primes ramifying in `K`. This is the
-cardinality shadow of the genus-field isomorphism `Gal(K_gen/K) ≅ Cl(K)/Cl(K)²`
-(`autCandidateGenusFieldEquivElementaryTwoQuotient`), counted here directly. -/
+/-- *The relative candidate-genus-field Galois group and
+$`\operatorname{Cl}(K)/\operatorname{Cl}(K)^2` have equal order.* For an imaginary quadratic field
+$`K = \mathbb{Q}(\sqrt{d})` ($`d < 0` squarefree), $`|\operatorname{Gal}(K_{\mathrm{gen}}/K)|`
+equals $`|\operatorname{Cl}(K)/\operatorname{Cl}(K)^2|` — both are $`2^{t - 1}`, where $`t` is the
+number of rational primes ramifying in $`K`. This is the cardinality shadow of the genus-field
+isomorphism
+$`\operatorname{Gal}(K_{\mathrm{gen}}/K) \cong \operatorname{Cl}(K)/\operatorname{Cl}(K)^2`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.GenusCharacter")}`TauCeti.Multiquadratic.autCandidateGenusFieldEquivElementaryTwoQuotient`),
+counted here directly. -/
 theorem card_aut_candidateGenusField_over_base_eq_card_elementaryTwoQuotient
     (hd : Squarefree d) (hneg : d < 0) :
     Nat.card (candidateGenusField hd ≃ₐ[candidateGenusFieldBase hd] candidateGenusField hd) =

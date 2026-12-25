@@ -8,49 +8,58 @@ module
 public import TauCeti.NumberTheory.NewtonPolygon.Radius
 public import TauCeti.RingTheory.PowerSeries.Convergence
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise convergence radius from the Newton polygon
 
-Fix a real additive valuation `v` on a normed division ring `K` and a base `b > 1` recovering the
-norm via `‖x‖ = b ^ (-(v x).untop₀)` for `x ≠ 0`. By `PowerSeries.radius_eq_exp_linearGrowthInf`,
-the intrinsic coefficient radius of `f = ∑ aₙ Xⁿ` is `b ^ λ`, where
-`λ = liminf_{n → ∞} v (aₙ) / n` is `LinearGrowth.linearGrowthInf`.
+Fix a real additive valuation $`v` on a normed division ring $`K` and a base $`b > 1` recovering the
+norm via $`\|x\| = b^{-\operatorname{untop}_0(v(x))}` for $`x \ne 0`. By
+{name}`PowerSeries.radius_eq_exp_linearGrowthInf`, the intrinsic coefficient radius of
+$`f = \sum a_n X^n` is $`b^{\lambda}`, where $`\lambda = \liminf_{n \to \infty} v(a_n) / n` is
+{name}`LinearGrowth.linearGrowthInf`.
 
-This file relates `λ` and the Newton slopes of `f` to the pointwise convergence radius
-`PowerSeries.convergenceRadius f L` in complete extensions `L` of `K`:
+This file relates $`\lambda` and the Newton slopes of $`f` to the pointwise convergence radius
+$`\operatorname{convergenceRadius}(f, L)` in complete extensions $`L` of $`K`:
 
-* Over *any* complete nontrivially normed field extension `L` (even discretely normed, such as
-  `ℚ_[p]`), `f.convergenceRadius L = 0` if and only if the coefficient heights fail to be
-  admissible (`¬IsAdmissible`), and `f.convergenceRadius L = ⊤` if and only if `λ = ⊤` (for
-  admissible infinitely supported `f`, if and only if the finite Newton slopes are unbounded).
-* When `L` is complete and densely normed (such as `ℂ_[p]`), `f.convergenceRadius L` equals
-  `b ^ λ`, and for admissible infinitely supported `f` it equals `b` raised to the supremum of the
-  finite unit slopes of `f.newtonPolygon v`.
-* Over a discretely normed extension `A` whose nonzero norms are integer powers `b ^ m`, whenever
-  `λ = t ∈ ℝ` is not an integer, the pointwise convergence radius is strictly smaller than
-  `f.radius`, and when `A` is complete and `b ^ ⌊t⌋` is attained in `A`, it equals `b ^ ⌊t⌋`.
+* Over _any_ complete nontrivially normed field extension $`L` (even discretely normed, such as
+  $`\mathbb{Q}_p`), $`\operatorname{convergenceRadius}(f, L) = 0` if and only if the coefficient
+  heights fail to be admissible (not {name}`TauCeti.IsAdmissible`), and
+  $`\operatorname{convergenceRadius}(f, L) = \top` if and only if $`\lambda = \top` (for admissible
+  infinitely supported $`f`, if and only if the finite Newton slopes are unbounded).
+* When $`L` is complete and densely normed (such as $`\mathbb{C}_p`),
+  $`\operatorname{convergenceRadius}(f, L)` equals $`b^{\lambda}`, and for admissible infinitely
+  supported $`f` it equals $`b` raised to the supremum of the finite unit slopes of the Newton
+  polygon {name}`PowerSeries.newtonPolygon` of $`f` with respect to $`v`.
+* Over a discretely normed extension $`A` whose nonzero norms are integer powers $`b^m`, whenever
+  $`\lambda = t \in \mathbb{R}` is not an integer, the pointwise convergence radius is strictly
+  smaller than {name}`PowerSeries.radius` of $`f`, and when $`A` is complete and
+  $`b^{\lfloor t \rfloor}` is attained in $`A`, it equals $`b^{\lfloor t \rfloor}`.
 
 ## Main results
 
-* `PowerSeries.convergenceRadius_eq_zero_iff_not_isAdmissible`,
-  `PowerSeries.convergenceRadius_eq_top_iff_linearGrowthInf_eq_top` and
-  `PowerSeries.convergenceRadius_eq_top_iff_iSup_unitSlope_newtonPolygon_eq_top`: vanishing and
-  finiteness/infinite pointwise convergence radius in any complete nontrivially normed extension.
-* `PowerSeries.convergenceRadius_eq_exp_linearGrowthInf`,
-  `PowerSeries.convergenceRadius_eq_ofReal_rpow` and
-  `PowerSeries.convergenceRadius_eq_exp_iSup_unitSlope_newtonPolygon`: Newton-polygon formulas for
-  `f.convergenceRadius L` in complete densely normed extensions `L`.
-* `PowerSeries.convergenceRadius_eq_ofReal_zpow_floor` and
-  `PowerSeries.convergenceRadius_lt_radius_of_linearGrowthInf`: rounding down to `b ^ ⌊t⌋` in
-  complete extensions and strict inequality `f.convergenceRadius A < f.radius` for non-integral
-  limiting slope `t` when nonzero norms are integer powers of `b`.
+* {forward}`PowerSeries.convergenceRadius_eq_zero_iff_not_isAdmissible`,
+  {forward}`PowerSeries.convergenceRadius_eq_top_iff_linearGrowthInf_eq_top` and
+  {forward}`PowerSeries.convergenceRadius_eq_top_iff_iSup_unitSlope_newtonPolygon_eq_top`: vanishing
+  and finiteness/infinite pointwise convergence radius in any complete nontrivially normed
+  extension.
+* {forward}`PowerSeries.convergenceRadius_eq_exp_linearGrowthInf`,
+  {forward}`PowerSeries.convergenceRadius_eq_ofReal_rpow` and
+  {forward}`PowerSeries.convergenceRadius_eq_exp_iSup_unitSlope_newtonPolygon`: Newton-polygon
+  formulas for $`\operatorname{convergenceRadius}(f, L)` in complete densely normed extensions $`L`.
+* {forward}`PowerSeries.convergenceRadius_eq_ofReal_zpow_floor` and
+  {forward}`PowerSeries.convergenceRadius_lt_radius_of_linearGrowthInf`: rounding down to
+  $`b^{\lfloor t \rfloor}` in complete extensions and strict inequality
+  $`\operatorname{convergenceRadius}(f, A) < \operatorname{radius}(f)` for non-integral limiting
+  slope $`t` when nonzero norms are integer powers of $`b`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition, Graduate
   Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -67,25 +76,25 @@ variable {K : Type*} [NormedDivisionRing K] (f : K⟦X⟧)
 
 include hb hv
 
-/-- **The vertical case in extensions.** Over any complete nontrivially normed field `L` with
-isometric `K`-action, `f.convergenceRadius L = 0` if and only if the coefficient heights of `f`
-have no real affine lower bound. -/
+/-- *The vertical case in extensions.* Over any complete nontrivially normed field {lean}`L` with
+isometric {lean}`K`-action, {lean}`f.convergenceRadius L = 0` if and only if the coefficient heights
+of {lean}`f` have no real affine lower bound. -/
 theorem convergenceRadius_eq_zero_iff_not_isAdmissible (L : Type*) [NontriviallyNormedField L]
     [SMul K L] [NormSMulClass K L] [CompleteSpace L] :
     f.convergenceRadius L = 0 ↔ ¬IsAdmissible fun n ↦ v (coeff n f) := by
   rw [convergenceRadius_eq_zero_iff_radius_eq_zero, radius_eq_zero_iff_not_isAdmissible f v hb hv]
 
-/-- Over any complete nontrivially normed field `L` with isometric `K`-action,
-`f.convergenceRadius L = ⊤` if and only if the lower linear growth of the coefficient heights is
-`⊤`. -/
+/-- Over any complete nontrivially normed field {lean}`L` with isometric {lean}`K`-action,
+{lean}`f.convergenceRadius L = ⊤` if and only if the lower linear growth of the coefficient heights
+is $`\top`. -/
 theorem convergenceRadius_eq_top_iff_linearGrowthInf_eq_top (L : Type*) [NontriviallyNormedField L]
     [SMul K L] [NormSMulClass K L] [CompleteSpace L] :
     f.convergenceRadius L = ⊤ ↔ (linearGrowthInf fun n ↦ (v (coeff n f)).toEReal) = ⊤ := by
   rw [convergenceRadius_eq_top_iff, isEntire_iff_linearGrowthInf_eq_top f v hb hv]
 
-/-- For admissible, infinitely supported `f`, its pointwise convergence radius in any complete
-nontrivially normed extension `L` is `⊤` if and only if the finite unit slopes of
-`f.newtonPolygon v` are unbounded. -/
+/-- For admissible, infinitely supported {lean}`f`, its pointwise convergence radius in any complete
+nontrivially normed extension {lean}`L` is $`\top` if and only if the finite unit slopes of
+{lean}`f.newtonPolygon v` are unbounded. -/
 theorem convergenceRadius_eq_top_iff_iSup_unitSlope_newtonPolygon_eq_top (L : Type*)
     [NontriviallyNormedField L] [SMul K L] [NormSMulClass K L] [CompleteSpace L]
     (hf : IsAdmissible fun n ↦ v (coeff n f)) (hinf : {n | coeff n f ≠ 0}.Infinite) :
@@ -94,25 +103,27 @@ theorem convergenceRadius_eq_top_iff_iSup_unitSlope_newtonPolygon_eq_top (L : Ty
   rw [convergenceRadius_eq_top_iff, isEntire_iff_iSup_unitSlope_newtonPolygon_eq_top f v hb hv
     hf hinf]
 
-/-- **Pointwise convergence radius from coefficient growth** in a complete densely normed extension
-`L` (such as `ℂ_[p]`): `f.convergenceRadius L = b ^ λ` where `λ = liminf v (aₙ) / n`. -/
+/-- *Pointwise convergence radius from coefficient growth* in a complete densely normed extension
+{lean}`L` (such as $`\mathbb{C}_p`): $`\operatorname{convergenceRadius}(f, L) = b^{\lambda}` where
+$`\lambda = \liminf v(a_n) / n`.
+-/
 theorem convergenceRadius_eq_exp_linearGrowthInf (L : Type*) [DenselyNormedField L]
     [SMul K L] [NormSMulClass K L] [CompleteSpace L] :
     f.convergenceRadius L =
       EReal.exp ((linearGrowthInf fun n ↦ (v (coeff n f)).toEReal) * Real.log b) := by
   rw [f.convergenceRadius_eq_radius L, radius_eq_exp_linearGrowthInf f v hb hv]
 
-/-- When the lower linear growth of the coefficient heights is a finite real number `t`, the
-pointwise convergence radius in a complete densely normed extension `L` is `b ^ t`. -/
+/-- When the lower linear growth of the coefficient heights is a finite real number {lean}`t`, the
+pointwise convergence radius in a complete densely normed extension {lean}`L` is $`b^t`. -/
 theorem convergenceRadius_eq_ofReal_rpow (L : Type*) [DenselyNormedField L]
     [SMul K L] [NormSMulClass K L] [CompleteSpace L] {t : ℝ}
     (ht : (linearGrowthInf fun n ↦ (v (coeff n f)).toEReal) = t) :
     f.convergenceRadius L = ENNReal.ofReal (b ^ t) := by
   rw [f.convergenceRadius_eq_radius L, radius_eq_ofReal_rpow f v hb hv ht]
 
-/-- **Pointwise convergence radius from Newton slopes.** For admissible, infinitely supported `f`,
-its pointwise convergence radius in a complete densely normed extension `L` is `b` raised to the
-supremum of the finite unit slopes of `f.newtonPolygon v`. -/
+/-- *Pointwise convergence radius from Newton slopes.* For admissible, infinitely supported
+{lean}`f`, its pointwise convergence radius in a complete densely normed extension {lean}`L` is
+{lean}`b` raised to the supremum of the finite unit slopes of {lean}`f.newtonPolygon v`. -/
 theorem convergenceRadius_eq_exp_iSup_unitSlope_newtonPolygon (L : Type*) [DenselyNormedField L]
     [SMul K L] [NormSMulClass K L] [CompleteSpace L]
     (hf : IsAdmissible fun n ↦ v (coeff n f)) (hinf : {n | coeff n f ≠ 0}.Infinite) :
@@ -137,10 +148,11 @@ private theorem not_isRestricted_zpow_floor_add_one {t : ℝ}
   exact ENNReal.ofReal_lt_ofReal_iff (Real.rpow_pos_of_pos hb0 _) |>.mpr
     (Real.rpow_lt_rpow_left_iff hb |>.mpr (by exact_mod_cast Int.lt_floor_add_one t))
 
-/-- **Discretely normed extensions round non-integral limiting slopes down.** Let `A` be a complete
-extension whose nonzero norms are integer powers of `b`. If the lower linear growth of `v (aₙ)` is
-a non-integral real number `t` (`(⌊t⌋ : ℝ) < t`) and `b ^ ⌊t⌋` is attained as a norm in `A`, then
-`f.convergenceRadius A = ENNReal.ofReal (b ^ ⌊t⌋)`. -/
+/-- *Discretely normed extensions round non-integral limiting slopes down.* Let {lean}`A` be a
+complete extension whose nonzero norms are integer powers of {lean}`b`. If the lower linear growth
+of $`v (a_n)` is a non-integral real number {lean}`t` ($`(\lfloor t\rfloor : \mathbb{R}) < t`) and
+{lean}`b ^ ⌊t⌋` is attained as a norm in {lean}`A`, then
+{lean}`f.convergenceRadius A = ENNReal.ofReal (b ^ ⌊t⌋)`. -/
 theorem convergenceRadius_eq_ofReal_zpow_floor (A : Type*) [SeminormedRing A] [SMul K A]
     [NormSMulClass K A] [NormMulClass A] [CompleteSpace A]
     (hdisc : ∀ y : A, ‖y‖ ≠ 0 → ∃ m : ℤ, ‖y‖ = b ^ m) {t : ℝ}
@@ -153,9 +165,10 @@ theorem convergenceRadius_eq_ofReal_zpow_floor (A : Type*) [SeminormedRing A] [S
     (TauCeti.norm_le_zpow_or_zpow_succ_le_of_disc hb hdisc ⌊t⌋)
     (not_isRestricted_zpow_floor_add_one f v hb hv ht)
 
-/-- If every nonzero norm in `A` is an integer power of `b` and the lower linear growth of `v (aₙ)`
-is a non-integral real number `t` (`(⌊t⌋ : ℝ) < t`), then `f.convergenceRadius A < f.radius`.
-Neither completeness, ultrametricity, nor norm attainment in `A` is needed. -/
+/-- If every nonzero norm in {lean}`A` is an integer power of {lean}`b` and the lower linear growth
+of $`v (a_n)` is a non-integral real number {lean}`t` ($`(\lfloor t\rfloor : \mathbb{R}) < t`), then
+{lean}`f.convergenceRadius A < f.radius`. Neither completeness, ultrametricity, nor norm attainment
+in {lean}`A` is needed. -/
 theorem convergenceRadius_lt_radius_of_linearGrowthInf (A : Type*) [SeminormedRing A] [SMul K A]
     [NormSMulClass K A] [NormMulClass A] (hdisc : ∀ y : A, ‖y‖ ≠ 0 → ∃ m : ℤ, ‖y‖ = b ^ m) {t : ℝ}
     (ht : (linearGrowthInf fun n ↦ (v (coeff n f)).toEReal) = t) (hfloor : (⌊t⌋ : ℝ) < t) :

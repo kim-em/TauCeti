@@ -8,29 +8,35 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Galois.Group
 public import TauCeti.NumberTheory.Multiquadratic.SquareClass.Rank
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of a multiquadratic field with prescribed signs
 
-Let `K` be a field with `2 ≠ 0`, `d₁, …, dᵣ` units of `K` and `M = K(√d₁, …, √dᵣ)`. Every
-automorphism of `M/K` sends each `√dᵢ` to `εᵢ √dᵢ` for a sign `εᵢ = ±1`
-(`TauCeti.Multiquadratic.aut_gen_eq_self_or_eq_neg`). This file characterises the sign patterns
-that occur: an automorphism with `σ(√dᵢ) = εᵢ √dᵢ` for all `i` exists exactly when the **sign
-condition** holds, `∏_{i ∈ J} εᵢ = 1` for every `J` with `∏_{i ∈ J} dᵢ` a square in `K`.
+Let $`K` be a field with $`2 \ne 0`, $`d_1, \ldots, d_r` units of $`K` and
+$`M = K(\sqrt{d}_1, \ldots, \sqrt{d}_r)`. Every automorphism of $`M/K` sends each $`\sqrt{d}_i` to
+$`\varepsilon_i \sqrt{d}_i` for a sign $`\varepsilon_i = \pm1`
+({name}`TauCeti.Multiquadratic.aut_gen_eq_self_or_eq_neg`). This file characterises the sign
+patterns that occur: an automorphism with $`\sigma(\sqrt{d}_i) = \varepsilon_i \sqrt{d}_i` for all
+$`i` exists exactly when the *sign condition* holds, $`\prod_{i \in J} \varepsilon_i = 1` for every
+$`J` with $`\prod_{i \in J} d_i` a square in $`K`.
 
-Necessity: if `∏_{i ∈ J} dᵢ = c²`, then `∏_{i ∈ J} √dᵢ = ±c` lies in `K`, so `σ` fixes it, while
-it multiplies it by `∏_{i ∈ J} εᵢ`. Sufficiency: on a maximal square-class independent subfamily
-`B` any signs are realised (`TauCeti.Multiquadratic.galoisGroupEquiv`), and the roots indexed by
-`B` already generate `M` (`TauCeti.Multiquadratic.mem_adjoin_of_squareClass_mem_span`). Every
-other `dᵢ` times a subproduct over `B` is a square, so by necessity the sign of the automorphism at
-`i` is forced by its signs on `B`, and the sign condition forces `εᵢ` in the same way.
+Necessity: if $`\prod_{i \in J} d_i = c^2`, then $`\prod_{i \in J} \sqrt{d}_i = \pm c` lies in $`K`,
+so $`\sigma` fixes it, while it multiplies it by $`\prod_{i \in J} \varepsilon_i`. Sufficiency: on a
+maximal square-class independent subfamily $`B` any signs are realised
+({name}`TauCeti.Multiquadratic.galoisGroupEquiv`), and the roots indexed by $`B` already generate
+$`M` ({name}`TauCeti.Multiquadratic.mem_adjoin_of_squareClass_mem_span`). Every other $`d_i` times a
+subproduct over $`B` is a square, so by necessity the sign of the automorphism at $`i` is forced by
+its signs on $`B`, and the sign condition forces $`\varepsilon_i` in the same way.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.prod_eq_one_of_aut_gen_eq`: the signs of an automorphism satisfy the
-  sign condition.
-* `TauCeti.Multiquadratic.exists_aut_gen_eq_iff`: an automorphism with prescribed signs exists
-  exactly when the sign condition holds.
+* {forward}`TauCeti.Multiquadratic.prod_eq_one_of_aut_gen_eq`: the signs of an automorphism satisfy
+  the sign condition.
+* {forward}`TauCeti.Multiquadratic.exists_aut_gen_eq_iff`: an automorphism with prescribed signs
+  exists exactly when the sign condition holds.
 -/
 
 public section
@@ -42,9 +48,10 @@ namespace TauCeti.Multiquadratic
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {ι : Type*} {d : ι → Kˣ}
   {root : ι → L}
 
-/-- **The signs of an automorphism satisfy the sign condition.** If an automorphism `σ` of
-`M = K(rootᵢ : i)` sends each generator `rootᵢ` to `εᵢ • rootᵢ`, then the product of the `εᵢ` over
-every finite set of indices on which the product of the radicands is a square is `1`. -/
+/-- *The signs of an automorphism satisfy the sign condition.* If an automorphism {lean}`σ` of
+$`M = K(\operatorname{root}_i : i)` sends each generator $`\operatorname{root}_i` to
+$`\varepsilon_i \cdot \operatorname{root}_i`, then the product of the $`\varepsilon_i` over every
+finite set of indices on which the product of the radicands is a square is $`1`. -/
 theorem prod_eq_one_of_aut_gen_eq [NeZero (2 : K)] (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i))
     {σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root)} {ε : ι → ℤˣ}
     (hσ : ∀ i, σ (gen root i) = (ε i : ℤ) • gen root i) {S : Finset ι}
@@ -70,8 +77,8 @@ theorem prod_eq_one_of_aut_gen_eq [NeZero (2 : K)] (hroot : ∀ i, root i ^ 2 = 
   have hneg : P = -P := by simpa [hfix, h] using hσP
   exact absurd (by linear_combination hneg) (mul_ne_zero h2 hP0)
 
-/-- On a square-class independent subfamily indexed by `s` whose roots generate `M`, any signs are
-realised by an automorphism of `M`. -/
+/-- On a square-class independent subfamily indexed by {lean}`s` whose roots generate $`M`, any
+signs are realised by an automorphism of $`M`. -/
 private theorem exists_aut_gen_eq_on [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i)) {s : Set ι}
     (hs : LinearIndepOn (ZMod 2) (fun i ↦ squareClass (d i)) s)
@@ -93,10 +100,12 @@ private theorem exists_aut_gen_eq_on [Finite ι] [NeZero (2 : K)]
   rw [AlgEquiv.trans_apply, AlgEquiv.trans_apply, he, hτ]
   rcases Int.units_eq_one_or (ε j) with h | h <;> simp [e, h, ZMod.val_one]
 
-/-- **Automorphisms with prescribed signs.** Let `2 ≠ 0` in `K` and `ε₁, …, εᵣ` be signs. An
-automorphism `σ` of `M = K(rootᵢ : i)` with `σ(rootᵢ) = εᵢ • rootᵢ` for all `i` exists exactly when
-the product of the `εᵢ` over every set of indices on which the product of the radicands is a square
-in `K` is `1`. -/
+/-- *Automorphisms with prescribed signs.* Let $`2 \ne 0` in {lean}`K` and
+$`\varepsilon_1, \ldots, \varepsilon_r` be signs. An automorphism $`\sigma` of
+$`M = K(\operatorname{root}_i : i)` with
+$`\sigma(\operatorname{root}_i) = \varepsilon_i \cdot \operatorname{root}_i` for all $`i` exists
+exactly when the product of the $`\varepsilon_i` over every set of indices on which the product of
+the radicands is a square in {lean}`K` is $`1`. -/
 theorem exists_aut_gen_eq_iff [Finite ι] [NeZero (2 : K)]
     (hroot : ∀ i, root i ^ 2 = algebraMap K L (d i)) (ε : ι → ℤˣ) :
     (∃ σ : adjoin K (Set.range root) ≃ₐ[K] adjoin K (Set.range root),

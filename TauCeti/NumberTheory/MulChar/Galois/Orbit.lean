@@ -39,11 +39,12 @@ orbit of a character of order $`m` has $`\varphi(m)` elements.
 
 ## Main definitions
 
-* `MulChar.galoisOrbit χ`: the characters $`\psi` with
+* {forward}`MulChar.galoisOrbit` $`\chi`: the characters $`\psi` with
   $`\operatorname{zpowers}(\psi) = \operatorname{zpowers}(\chi)`.
-* `MulChar.galoisTrace χ x`: the sum of $`\psi x` over the Galois orbit of $`\chi`.
-* `MulChar.restrictValues χ`: $`\chi` as a character with values in the subfield generated over
-  $`\mathbb{Q}` by its values.
+* {forward}`MulChar.galoisTrace` $`\chi` $`x`: the sum of $`\psi x` over the Galois orbit of
+  $`\chi`.
+* {forward}`MulChar.restrictValues` $`\chi`: $`\chi` as a character with values in the subfield
+  generated over $`\mathbb{Q}` by its values.
 
 ## Main results
 

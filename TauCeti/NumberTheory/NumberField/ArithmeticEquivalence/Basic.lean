@@ -11,46 +11,51 @@ public import TauCeti.NumberTheory.NumberField.FixedField
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ResidueDegrees
 import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.SplittingType
 import TauCeti.RepresentationTheory.OfMulAction.QuotientToInvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic equivalence and Gassmann's theorem
 
-Two number fields are *arithmetically equivalent* when they have the same Dedekind zeta function,
+Two number fields are _arithmetically equivalent_ when they have the same Dedekind zeta function,
 equivalently the same number of integral ideals of every absolute norm. By multiplicativity of the
-norm-counting function and its Euler product, the ideal counts at powers of a rational prime `p`
-depend only on the multiset of residue degrees of the primes above `p`
-(`TauCeti.normCoeff_one_apply_prime_pow_eq_prod_ofPowerSeries`,
-`TauCeti.dedekindZetaCoeff_eq_of_forall_map_inertiaDeg_eq`).
+norm-counting function and its Euler product, the ideal counts at powers of a rational prime $`p`
+depend only on the multiset of residue degrees of the primes above $`p`
+({name}`TauCeti.normCoeff_one_apply_prime_pow_eq_prod_ofPowerSeries`,
+{name}`TauCeti.dedekindZetaCoeff_eq_of_forall_map_inertiaDeg_eq`).
 
-For a Galois extension `L / K` of number fields and two almost-conjugate subgroups `H, H' ≤
-Gal(L / K)`, the permutation representations `ℚ[Gal(L / K) ⧸ H]` and `ℚ[Gal(L / K) ⧸ H']`
-agree on fixed-point counts and therefore descend to equivalent permutation representations of
-`D(Q) / I(Q)` on the inertia-orbit spaces `I(Q) \ (Gal(L / K) ⧸ H)` and `I(Q) \ (Gal(L / K) ⧸ H')`
-at every prime `Q` of `𝓞 L` (`TauCeti.fullCycleType_toPerm_orbitRelQuotient_eq`). Comparing full
-cycle types of an arithmetic Frobenius modulo `I(Q)` via
-`Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg` shows that `L ^ H` and `L ^ H'`
-have the same multiset of residue degrees above every maximal ideal of `𝓞 K`, ramified primes
-included (`TauCeti.map_inertiaDeg_fixedField_eq_of_almostConjugate`).
+For a Galois extension $`L / K` of number fields and two almost-conjugate subgroups
+$`H, H' \le \operatorname{Gal}(L / K)`, the permutation representations
+$`\mathbb{Q}[\operatorname{Gal}(L / K) / H]` and $`\mathbb{Q}[\operatorname{Gal}(L / K) / H']` agree
+on fixed-point counts and therefore descend to equivalent permutation representations of
+$`D(Q) / I(Q)` on the inertia-orbit spaces $`I(Q) \backslash (\operatorname{Gal}(L / K) / H)` and
+$`I(Q) \backslash (\operatorname{Gal}(L / K) / H')` at every prime $`Q` of $`\mathcal{O} L`
+({name}`TauCeti.fullCycleType_toPerm_orbitRelQuotient_eq`). Comparing full cycle types of an
+arithmetic Frobenius modulo $`I(Q)` via
+{name}`Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg` shows that $`L^H` and
+$`L^{H'}` have the same multiset of residue degrees above every maximal ideal of $`\mathcal{O} K`,
+ramified primes included ({forward}`TauCeti.map_inertiaDeg_fixedField_eq_of_almostConjugate`).
 
-Over `ℚ` this yields **Gassmann's theorem**: fixed fields of almost-conjugate subgroups have the
-same number of ideals of every norm and the same Dedekind zeta function
-(`Subgroup.dedekindZetaCoeff_fixedField_eq_of_almostConjugate`,
-`Subgroup.dedekindZeta_fixedField_eq_of_almostConjugate`).
+Over $`\mathbb{Q}` this yields *Gassmann's theorem*: fixed fields of almost-conjugate subgroups have
+the same number of ideals of every norm and the same Dedekind zeta function
+({forward}`Subgroup.dedekindZetaCoeff_fixedField_eq_of_almostConjugate`,
+{forward}`Subgroup.dedekindZeta_fixedField_eq_of_almostConjugate`).
 
 ## Main results
 
-* `TauCeti.map_inertiaDeg_fixedField_eq_of_almostConjugate`: almost-conjugate subgroups of
-  `Gal(L / K)` have fixed fields with the same multiset of residue degrees above every maximal
-  ideal of `𝓞 K` (ramified or unramified).
-* `Subgroup.dedekindZetaCoeff_fixedField_eq_of_almostConjugate`: **Gassmann's theorem** for ideal
-  counts.
-* `Subgroup.dedekindZeta_fixedField_eq_of_almostConjugate`: **Gassmann's theorem** for Dedekind
-  zeta functions.
+* {forward}`TauCeti.map_inertiaDeg_fixedField_eq_of_almostConjugate`: almost-conjugate subgroups of
+  $`\operatorname{Gal}(L / K)` have fixed fields with the same multiset of residue degrees above
+  every maximal ideal of $`\mathcal{O} K` (ramified or unramified).
+* {forward}`Subgroup.dedekindZetaCoeff_fixedField_eq_of_almostConjugate`: *Gassmann's theorem* for
+  ideal counts.
+* {forward}`Subgroup.dedekindZeta_fixedField_eq_of_almostConjugate`: *Gassmann's theorem* for
+  Dedekind zeta functions.
 
 ## References
 
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory **9** (1977), 342–360.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory *9* (1977), 342–360.
 -/
 
 public section
@@ -61,10 +66,11 @@ open scoped NumberField Pointwise
 namespace TauCeti
 
 open scoped Classical in
-/-- **Almost-conjugate subgroups have the same residue degrees at every prime.** For a Galois
-extension `L / K` of number fields and almost-conjugate subgroups `H, H' ≤ Gal(L / K)`, the fixed
-fields `L ^ H` and `L ^ H'` have the same multiset of residue degrees above every maximal ideal
-`p` of `𝓞 K`, including primes that ramify in `L`. -/
+/-- *Almost-conjugate subgroups have the same residue degrees at every prime.* For a Galois
+extension $`L / K` of number fields and almost-conjugate subgroups
+$`H, H' \le \operatorname{Gal}(L / K)`, the fixed fields $`L^H` and $`L^{H'}` have the same multiset
+of residue degrees above every maximal ideal {lean}`p` of {lean}`𝓞 K`, including primes that ramify
+in {lean}`L`. -/
 theorem map_inertiaDeg_fixedField_eq_of_almostConjugate
     {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] {H H' : Subgroup (L ≃ₐ[K] L)}
@@ -96,9 +102,9 @@ end TauCeti
 
 namespace Subgroup
 
-/-- **Gassmann's theorem.** If two subgroups `H` and `K` of the Galois group of a Galois number
-field `E / ℚ` are almost conjugate, then their fixed fields have the same number of integral ideals
-of every absolute norm. -/
+/-- *Gassmann's theorem.* If two subgroups {lean}`H` and {lean}`K` of the Galois group of a Galois
+number field $`E / \mathbb{Q}` are almost conjugate, then their fixed fields have the same number of
+integral ideals of every absolute norm. -/
 theorem dedekindZetaCoeff_fixedField_eq_of_almostConjugate
     {E : Type*} [Field E] [NumberField E] [IsGalois ℚ E] (H K : Subgroup (E ≃ₐ[ℚ] E))
     (hHK : H.AlmostConjugate K) (n : ℕ) :
@@ -107,8 +113,9 @@ theorem dedekindZetaCoeff_fixedField_eq_of_almostConjugate
   TauCeti.dedekindZetaCoeff_eq_of_forall_map_inertiaDeg_eq _ _
     (fun v ↦ TauCeti.map_inertiaDeg_fixedField_eq_of_almostConjugate hHK v.asIdeal) n
 
-/-- **Gassmann's theorem for Dedekind zeta functions.** Almost-conjugate subgroups of the Galois
-group of a Galois number field `E / ℚ` have fixed fields with the same Dedekind zeta function. -/
+/-- *Gassmann's theorem for Dedekind zeta functions.* Almost-conjugate subgroups of the Galois group
+of a Galois number field $`E / \mathbb{Q}` have fixed fields with the same Dedekind zeta function.
+-/
 theorem dedekindZeta_fixedField_eq_of_almostConjugate
     {E : Type*} [Field E] [NumberField E] [IsGalois ℚ E] (H K : Subgroup (E ≃ₐ[ℚ] E))
     (hHK : H.AlmostConjugate K) (s : ℂ) :

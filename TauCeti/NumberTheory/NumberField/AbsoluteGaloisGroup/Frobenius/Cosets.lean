@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Chebotarev
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Cosets
 
+set_option doc.verso true
+
 /-!
 # Finitely many places meeting a family of cosets
 
 For any finite family of open subgroups, arithmetic Frobenius lifts at finitely
 many places meet all their right cosets. The places can be taken from any set
-of Dirichlet density one, by `TauCeti.GaloisRep.dense_frobeniusSet`.
+of Dirichlet density one, by {name}`TauCeti.GaloisRep.dense_frobeniusSet`.
 -/
 
 public section

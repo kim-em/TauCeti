@@ -11,60 +11,70 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic and formal Nahm data
 
-A *Nahm sum* is the `q`-series
-`f_{A,B,C}(τ) = ∑_{n ∈ ℕ^N} q^{Q(n)} / ((q)_{n_1} ⋯ (q)_{n_N})` attached to the quadratic exponent
-`Q(n) = ½ nᵀ A n + B ⬝ᵥ n + C`. This file sets up the data such a sum is built from, in the two
-flavours in which it is studied.
+A _Nahm sum_ is the $`q`-series
+$`f_{A,B,C}(\tau) = \sum_{n \in \mathbb{N}^N} q^{Q(n)} / ((q)_{n_1} \cdots (q)_{n_N})` attached to
+the quadratic exponent $`Q(n) = \tfrac{1}{2} n^T A n + B \cdot n + C`. This file sets up the data
+such a sum is built from, in the two flavours in which it is studied.
 
-* An *analytic* datum consists of a positive definite matrix `A`, a vector `B` and a constant `C`.
-  Over `ℝ` this is the input of the convergent sum on the upper half-plane; over `ℚ` it is a
-  *rational* analytic datum, the input of the arithmetic statements, and `NahmDatum.toReal`
+* An _analytic_ datum consists of a positive definite matrix $`A`, a vector
+  {forward (full := TauCeti.NahmDatum.B)}`B` and a constant
+  {forward (full := TauCeti.NahmDatum.C)}`C`. Over $`\mathbb{R}` this is the input of the convergent
+  sum on the upper half-plane; over $`\mathbb{Q}` it is a _rational_ analytic datum, the input of
+  the arithmetic statements, and {forward (full := TauCeti.NahmDatum.toReal)}`NahmDatum.toReal`
   interprets it as a real one.
-* A *formal* datum is only a symmetric integral matrix, possibly singular or indefinite. It is the
-  input of the formal Nahm series over `ℚ(q)`. A positive definite formal matrix gives a rational
-  analytic datum with `B = 0` and `C = 0`, injectively (`FormalNahmDatum.toNahmDatum`).
+* A _formal_ datum is only a symmetric integral matrix, possibly singular or indefinite. It is the
+  input of the formal Nahm series over $`\mathbb{Q}(q)`. A positive definite formal matrix gives a
+  rational analytic datum with $`B = 0` and $`C = 0`, injectively
+  ({forward (full := TauCeti.FormalNahmDatum.toNahmDatum)}`FormalNahmDatum.toNahmDatum`).
 
 Both kinds of data are stable under simultaneous permutation of the coordinates and under block
 diagonal sums, and the quadratic exponent is compatible with both operations.
 
-For rational data the file defines the two notions of period of `Q` used in the arithmetic
-applications: a *denominator* `d > 0` makes `d Q` integer-valued on integer tuples, and a *strong
-period* `D > 0` makes `Q` invariant modulo `ℤ` under coordinatewise congruence modulo `D`. Both
-exist and are stable under positive multiples, permutations and block sums, and twice a
+For rational data the file defines the two notions of period of $`Q` used in the arithmetic
+applications: a _denominator_ $`d > 0` makes $`d Q` integer-valued on integer tuples, and a *strong
+period* $`D > 0` makes $`Q` invariant modulo $`\mathbb{Z}` under coordinatewise congruence modulo
+$`D`. Both exist and are stable under positive multiples, permutations and block sums, and twice a
 denominator is a strong period. A strong period need not be divisible by a denominator: for
-`Q(n) = n² / 4` the least denominator is `4`, while `2` is a strong period.
+$`Q(n) = n^2 / 4` the least denominator is $`4`, while $`2` is a strong period.
 
 ## Main definitions
 
-* `TauCeti.quadraticExponent A B C x`: the quadratic exponent `½ xᵀ A x + B ⬝ᵥ x + C`.
-* `TauCeti.NahmDatum K ι`: an analytic Nahm datum over the ordered ring `K`.
-* `TauCeti.FormalNahmDatum ι`: a formal Nahm datum, a symmetric integral matrix.
-* `TauCeti.IsQuadraticDenominator A B C d`: `d` is a denominator of the quadratic exponent.
-* `TauCeti.IsQuadraticStrongPeriod A B C D`: `D` is a strong period of the quadratic exponent.
+* {forward_lean}`TauCeti.quadraticExponent A B C x`: the quadratic exponent
+  $`\tfrac{1}{2} x^T A x + B \cdot x + C`.
+* {forward_lean}`TauCeti.NahmDatum K ι`: an analytic Nahm datum over the ordered ring $`K`.
+* {forward_lean}`TauCeti.FormalNahmDatum ι`: a formal Nahm datum, a symmetric integral matrix.
+* {forward_lean}`TauCeti.IsQuadraticDenominator A B C d`: $`d` is a denominator of the
+  quadratic exponent.
+* {forward_lean}`TauCeti.IsQuadraticStrongPeriod A B C D`: $`D` is a strong period of
+  the quadratic exponent.
 
 ## Main results
 
-* `TauCeti.quadraticExponent_inv_two_smul_add_transpose`: the quadratic exponent only depends on
-  the symmetric part of `A`.
-* `TauCeti.quadraticExponent_smul_add`: the quadratic exponent on a residue class.
-* `TauCeti.quadraticExponent_fromBlocks`: a block diagonal sum adds quadratic exponents.
-* `TauCeti.exists_isQuadraticDenominator`: every rational quadratic exponent has a denominator.
-* `TauCeti.IsQuadraticDenominator.isQuadraticStrongPeriod_two_mul`: twice a denominator is a
-  strong period, for every rational matrix, symmetric or not.
-* `TauCeti.IsQuadraticDenominator.intCast_num_mul_quadraticExponent`: for a denominator `d` and an
-  integer tuple `n`, the number `d Q(n)` is equal to its numerator.
+* {forward}`TauCeti.quadraticExponent_inv_two_smul_add_transpose`: the quadratic exponent only
+  depends on the symmetric part of $`A`.
+* {forward}`TauCeti.quadraticExponent_smul_add`: the quadratic exponent on a residue class.
+* {forward}`TauCeti.quadraticExponent_fromBlocks`: a block diagonal sum adds quadratic exponents.
+* {forward}`TauCeti.exists_isQuadraticDenominator`: every rational quadratic exponent has a
+  denominator.
+* {forward}`TauCeti.IsQuadraticDenominator.isQuadraticStrongPeriod_two_mul`: twice a denominator is
+  a strong period, for every rational matrix, symmetric or not.
+* {forward}`TauCeti.IsQuadraticDenominator.intCast_num_mul_quadraticExponent`: for a denominator
+  $`d` and an integer tuple $`n`, the number $`d Q(n)` is equal to its numerator.
 
 ## References
 
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, arXiv:1812.07690,
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, arXiv:1812.07690,
   §3 and Remark 3.2.
 * F. Calegari, S. Garoufalidis and D. Zagier, *Bloch groups, algebraic K-theory, units, and
   Nahm's conjecture*, arXiv:1712.04887, §7.1.
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241, §1.6.
 -/
 
@@ -82,9 +92,10 @@ section QuadraticExponent
 
 variable [Fintype ι] [Fintype κ] [Field K]
 
-/-- The quadratic exponent `Q(x) = ½ xᵀ A x + B ⬝ᵥ x + C` of a Nahm sum. Its values at integer
-tuples are the exponents of `q` in the Nahm sum. The matrix `A` need not be symmetric; only its
-symmetric part matters (`quadraticExponent_inv_two_smul_add_transpose`). -/
+/-- The quadratic exponent $`Q(x) = \tfrac{1}{2} x^T A x + B \cdot x + C` of a Nahm sum. Its values
+at integer tuples are the exponents of $`q` in the Nahm sum. The matrix {lean}`A` need not be
+symmetric; only its symmetric part matters
+({forward}`quadraticExponent_inv_two_smul_add_transpose`). -/
 def quadraticExponent (A : Matrix ι ι K) (B : ι → K) (C : K) (x : ι → K) : K :=
   x ⬝ᵥ A *ᵥ x / 2 + B ⬝ᵥ x + C
 
@@ -98,12 +109,13 @@ theorem quadraticExponent_def (x : ι → K) :
 theorem quadraticExponent_zero : quadraticExponent A B C 0 = C := by
   simp [quadraticExponent_def]
 
-/-- Without coordinates the quadratic exponent is the constant `C`. -/
+/-- Without coordinates the quadratic exponent is the constant {lean}`C`. -/
 @[simp]
 theorem quadraticExponent_of_isEmpty [IsEmpty ι] (x : ι → K) : quadraticExponent A B C x = C := by
   simp [quadraticExponent_def, dotProduct]
 
-/-- The quadratic exponent of a sum: `Q(x + y) = Q(x) + Q(y) - C + ½ (xᵀ A y + yᵀ A x)`. -/
+/-- The quadratic exponent of a sum:
+$`Q(x + y) = Q(x) + Q(y) - C + \tfrac{1}{2} (x^T A y + y^T A x)`. -/
 theorem quadraticExponent_add (x y : ι → K) :
     quadraticExponent A B C (x + y) =
       quadraticExponent A B C x + quadraticExponent A B C y - C +
@@ -111,16 +123,16 @@ theorem quadraticExponent_add (x y : ι → K) :
   simp only [quadraticExponent_def, mulVec_add, dotProduct_add, add_dotProduct]
   ring
 
-/-- The quadratic exponent along a line: `Q(c x) = c² (xᵀ A x) / 2 + c (B ⬝ᵥ x) + C`. -/
+/-- The quadratic exponent along a line: $`Q(c x) = c^2 (x^T A x) / 2 + c (B \cdot x) + C`. -/
 theorem quadraticExponent_smul (c : K) (x : ι → K) :
     quadraticExponent A B C (c • x) = c ^ 2 * (x ⬝ᵥ A *ᵥ x) / 2 + c * (B ⬝ᵥ x) + C := by
   simp only [quadraticExponent_def, mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
   ring
 
 omit A in
-/-- The quadratic exponent on a residue class: for a symmetric matrix `A`,
-`Q(c x + y) = c² Q'(x) + Q(y)`, where `Q'` has the same matrix `A`, the linear part
-`c⁻¹ (A y + B)` and the constant `0`. -/
+/-- The quadratic exponent on a residue class: for a symmetric matrix {lean}`A`,
+$`Q(c x + y) = c^2 Q'(x) + Q(y)`, where $`Q'` has the same matrix {lean}`A`, the linear part
+{lean}`c⁻¹ • (A *ᵥ y + B)` and the constant $`0`. -/
 theorem quadraticExponent_smul_add [NeZero (2 : K)] {A : Matrix ι ι K} (hA : A.IsSymm) (c : K)
     (x y : ι → K) :
     quadraticExponent A B C (c • x + y) =
@@ -135,8 +147,9 @@ theorem quadraticExponent_smul_add [NeZero (2 : K)] {A : Matrix ι ι K} (hA : A
   field_simp
   ring
 
-/-- Scaling a quadratic exponent by `c` and subtracting `b` times the coordinate sum gives a
-quadratic exponent again: `c Q(x) - b ∑ i, x i` is the quadratic exponent of `(c A, c B - b, c C)`.
+/-- Scaling a quadratic exponent by {lean}`c` and subtracting {lean}`b` times the coordinate sum
+gives a quadratic exponent again: $`c Q(x) - b \sum_i x_i` is the quadratic exponent of
+$`(c A, c B - b, c C)`.
 -/
 theorem mul_quadraticExponent_sub_mul_sum (c b : K) (x : ι → K) :
     c * quadraticExponent A B C x - b * ∑ i, x i =
@@ -147,13 +160,13 @@ theorem mul_quadraticExponent_sub_mul_sum (c b : K) (x : ι → K) :
   rw [this]
   ring
 
-/-- Transposing `A` does not change the quadratic exponent. -/
+/-- Transposing {lean}`A` does not change the quadratic exponent. -/
 @[simp]
 theorem quadraticExponent_transpose (x : ι → K) :
     quadraticExponent Aᵀ B C x = quadraticExponent A B C x := by
   simp [quadraticExponent_def, dotProduct_transpose_mulVec]
 
-/-- The quadratic exponent only depends on the symmetric part `(A + Aᵀ) / 2` of `A`. -/
+/-- The quadratic exponent only depends on the symmetric part $`(A + A^T) / 2` of {lean}`A`. -/
 theorem quadraticExponent_inv_two_smul_add_transpose (x : ι → K) :
     quadraticExponent ((2 : K)⁻¹ • (A + Aᵀ)) B C x = quadraticExponent A B C x := by
   simp only [quadraticExponent_def, smul_mulVec, add_mulVec, dotProduct_smul, dotProduct_add,
@@ -163,8 +176,8 @@ theorem quadraticExponent_inv_two_smul_add_transpose (x : ι → K) :
   · field_simp
     ring
 
-/-- Simultaneous permutation of the coordinates of `A`, `B` and `x` does not change the quadratic
-exponent. -/
+/-- Simultaneous permutation of the coordinates of {lean}`A`, {lean}`B` and {lean}`x` does not
+change the quadratic exponent. -/
 theorem quadraticExponent_submatrix (e : κ ≃ ι) (x : ι → K) :
     quadraticExponent (A.submatrix e e) (B ∘ e) C (x ∘ e) = quadraticExponent A B C x := by
   simp only [quadraticExponent_def, submatrix_mulVec_equiv, Function.comp_assoc,
@@ -189,11 +202,13 @@ end QuadraticExponent
 
 /-! ### Analytic Nahm data -/
 
-/-- An *analytic Nahm datum* over an ordered ring `K`: a positive definite matrix `A`, a vector `B`
-and a constant `C`, the data of the quadratic exponent `Q(n) = ½ nᵀ A n + B ⬝ᵥ n + C` of a Nahm
-sum. Over `K = ℝ` this is an analytic datum; over `K = ℚ` it is a rational analytic datum, whose
-real interpretation is `NahmDatum.toReal`. Over a ring with trivial star, such as `ℝ` or `ℚ`,
-positive definiteness includes symmetry of `A` (`NahmDatum.isSymm`). -/
+/-- An _analytic Nahm datum_ over an ordered ring {lean}`K`: a positive definite matrix $`A`, a
+vector {forward (full := TauCeti.NahmDatum.B)}`B` and a constant
+{forward (full := TauCeti.NahmDatum.C)}`C`, the data of the quadratic exponent
+$`Q(n) = \tfrac{1}{2} n^T A n + B \cdot n + C` of a Nahm sum. Over $`K = \mathbb{R}` this is an
+analytic datum; over $`K = \mathbb{Q}` it is a rational analytic datum, whose real interpretation is
+{forward}`NahmDatum.toReal`. Over a ring with trivial star, such as $`\mathbb{R}` or $`\mathbb{Q}`,
+positive definiteness includes symmetry of $`A` ({forward}`NahmDatum.isSymm`). -/
 @[ext]
 structure NahmDatum (K ι : Type*) [Ring K] [PartialOrder K] [StarRing K] where
   /-- The matrix of the quadratic part of the exponent. -/
@@ -202,7 +217,7 @@ structure NahmDatum (K ι : Type*) [Ring K] [PartialOrder K] [StarRing K] where
   B : ι → K
   /-- The constant part of the exponent. -/
   C : K
-  /-- The matrix `A` is positive definite. -/
+  /-- The matrix $`A` is positive definite. -/
   posDef : A.PosDef
 
 namespace NahmDatum
@@ -215,7 +230,7 @@ variable [Ring K] [PartialOrder K] [StarRing K]
 theorem isSymm [TrivialStar K] (D : NahmDatum K ι) : D.A.IsSymm :=
   D.posDef.isHermitian.isSymm
 
-/-- Simultaneous permutation of the coordinates of a Nahm datum along `e : ι ≃ κ`. -/
+/-- Simultaneous permutation of the coordinates of a Nahm datum along $`e : \iota \simeq \kappa`. -/
 @[expose, simps -fullyApplied]
 def reindex (e : ι ≃ κ) (D : NahmDatum K ι) : NahmDatum K κ where
   A := Matrix.reindex e e D.A
@@ -232,7 +247,7 @@ theorem reindex_trans {ν : Type*} (e : ι ≃ κ) (e' : κ ≃ ν) (D : NahmDat
   ext <;> simp
 
 /-- The block diagonal sum of two Nahm data, on the disjoint union of their coordinates: its
-matrix is `fromBlocks D.A 0 0 D'.A` and its constant is `D.C + D'.C`. -/
+matrix is {lean}`fromBlocks D.A 0 0 D'.A` and its constant is {lean}`D.C + D'.C`. -/
 @[expose, simps -fullyApplied]
 def blockSum [AddLeftMono K] (D : NahmDatum K ι) (D' : NahmDatum K κ) : NahmDatum K (ι ⊕ κ) where
   A := fromBlocks D.A 0 0 D'.A
@@ -304,19 +319,20 @@ end NahmDatum
 
 /-! ### Formal Nahm data -/
 
-/-- A *formal Nahm datum*: a symmetric integral matrix `A`, the input of the formal Nahm series
-over `ℚ(q)`. Negative entries and singular matrices are allowed; a positive definite formal
-matrix gives a rational analytic datum by `FormalNahmDatum.toNahmDatum`. -/
+/-- A _formal Nahm datum_: a symmetric integral matrix $`A`, the input of the formal Nahm series
+over $`\mathbb{Q}(q)`. Negative entries and singular matrices are allowed; a positive definite
+formal matrix gives a rational analytic datum by {forward}`FormalNahmDatum.toNahmDatum`. -/
 @[ext]
 structure FormalNahmDatum (ι : Type*) where
   /-- The integral matrix of the formal datum. -/
   A : Matrix ι ι ℤ
-  /-- The matrix `A` is symmetric. -/
+  /-- The matrix $`A` is symmetric. -/
   isSymm : A.IsSymm
 
 namespace FormalNahmDatum
 
-/-- Simultaneous permutation of the coordinates of a formal Nahm datum along `e : ι ≃ κ`. -/
+/-- Simultaneous permutation of the coordinates of a formal Nahm datum along
+$`e : \iota \simeq \kappa`. -/
 @[expose, simps -fullyApplied]
 def reindex (e : ι ≃ κ) (F : FormalNahmDatum ι) : FormalNahmDatum κ where
   A := Matrix.reindex e e F.A
@@ -330,14 +346,15 @@ theorem reindex_trans {ν : Type*} (e : ι ≃ κ) (e' : κ ≃ ν) (F : FormalN
     F.reindex (e.trans e') = (F.reindex e).reindex e' := by
   ext; simp
 
-/-- The block diagonal sum of two formal Nahm data, with matrix `fromBlocks F.A 0 0 F'.A`. -/
+/-- The block diagonal sum of two formal Nahm data, with matrix {lean}`fromBlocks F.A 0 0 F'.A`. -/
 @[expose, simps -fullyApplied]
 def blockSum (F : FormalNahmDatum ι) (F' : FormalNahmDatum κ) : FormalNahmDatum (ι ⊕ κ) where
   A := fromBlocks F.A 0 0 F'.A
   isSymm := F.isSymm.fromBlocks (by simp) F'.isSymm
 
-/-- The rational analytic datum with matrix `F.A` and `B = 0`, `C = 0` attached to a positive
-definite formal Nahm datum. There is no such datum for a matrix that is not positive definite. -/
+/-- The rational analytic datum with matrix {lean}`F.A` and $`B = 0`, $`C = 0` attached to a
+positive definite formal Nahm datum. There is no such datum for a matrix that is not positive
+definite. -/
 @[expose, simps -fullyApplied]
 def toNahmDatum (F : FormalNahmDatum ι) (hF : F.A.PosDef) : NahmDatum ℚ ι where
   A := F.A.map (↑)
@@ -371,42 +388,43 @@ section Rational
 
 variable [Fintype ι] [Fintype κ]
 
-/-- `d` is a *denominator* of the rational quadratic exponent `Q = quadraticExponent A B C`:
-`d > 0` and `d Q(n)` is an integer for every integer tuple `n`. Denominators need not be minimal,
-and the matrix `A` need not be symmetric. -/
+/-- {lean}`d` is a _denominator_ of the rational quadratic exponent
+$`Q = \operatorname{quadraticExponent}(A, B, C)`: $`d > 0` and $`d Q(n)` is an integer for every
+integer tuple $`n`. Denominators need not be minimal, and the matrix {lean}`A` need not be
+symmetric. -/
 structure IsQuadraticDenominator (A : Matrix ι ι ℚ) (B : ι → ℚ) (C : ℚ) (d : ℕ) : Prop where
   /-- A denominator is positive. -/
   pos : 0 < d
-  /-- `d Q(n)` is an integer for every integer tuple `n`. -/
+  /-- $`d Q(n)` is an integer for every integer tuple {lean}`n`. -/
   exists_intCast_eq (n : ι → ℤ) : ∃ k : ℤ, (k : ℚ) = d * quadraticExponent A B C (Int.cast ∘ n)
 
-/-- `D` is a *strong period* of the rational quadratic exponent `Q = quadraticExponent A B C`:
-`D > 0` and `Q(n + D u) - Q(n)` is an integer for all integer tuples `n` and `u`, so that `Q`
-modulo `ℤ` only depends on `n` modulo `D`. A strong period need not be divisible by a
-denominator. -/
+/-- {lean}`D` is a _strong period_ of the rational quadratic exponent
+$`Q = \operatorname{quadraticExponent}(A, B, C)`: $`D > 0` and $`Q(n + D u) - Q(n)` is an integer
+for all integer tuples $`n` and $`u`, so that $`Q` modulo $`\mathbb{Z}` only depends on $`n` modulo
+{lean}`D`. A strong period need not be divisible by a denominator. -/
 structure IsQuadraticStrongPeriod (A : Matrix ι ι ℚ) (B : ι → ℚ) (C : ℚ) (D : ℕ) : Prop where
   /-- A strong period is positive. -/
   pos : 0 < D
-  /-- `Q(n + D u) - Q(n)` is an integer for all integer tuples `n` and `u`. -/
+  /-- $`Q(n + D u) - Q(n)` is an integer for all integer tuples {lean}`n` and {lean}`u`. -/
   exists_intCast_eq (n u : ι → ℤ) : ∃ k : ℤ,
     (k : ℚ) = quadraticExponent A B C (Int.cast ∘ (n + D • u)) -
       quadraticExponent A B C (Int.cast ∘ n)
 
 variable {A : Matrix ι ι ℚ} {B : ι → ℚ} {C : ℚ} {d D : ℕ}
 
-/-- If `q.den ∣ m`, then `m q` is an integer. -/
+/-- If {lean}`q.den ∣ m`, then $`m q` is an integer. -/
 private theorem natCast_mul_mem_bot_of_den_dvd {q : ℚ} {m : ℕ} (h : q.den ∣ m) :
     (m : ℚ) * q ∈ (⊥ : Subring ℚ) := by
   obtain ⟨z, hz⟩ := (Rat.den_dvd_iff_exists_mul_intCast_eq q m).1 (Int.natCast_dvd_natCast.2 h)
   exact Subring.mem_bot.2 ⟨z, by rw [← hz]; push_cast; ring⟩
 
-/-- `quadraticExponent_submatrix` at an integer tuple. -/
+/-- {name}`quadraticExponent_submatrix` at an integer tuple. -/
 private theorem quadraticExponent_submatrix_intCast (e : κ ≃ ι) (v : ι → ℤ) :
     quadraticExponent (A.submatrix e e) (B ∘ e) C (Int.cast ∘ v ∘ e) =
       quadraticExponent A B C (Int.cast ∘ v) := by
   rw [← Function.comp_assoc, quadraticExponent_submatrix]
 
-/-- `quadraticExponent_fromBlocks` at an integer tuple on `ι ⊕ κ`. -/
+/-- {name}`quadraticExponent_fromBlocks` at an integer tuple on $`\iota \oplus \kappa`. -/
 private theorem quadraticExponent_fromBlocks_intCast (A' : Matrix κ κ ℚ) (B' : κ → ℚ) (C' : ℚ)
     (v : ι ⊕ κ → ℤ) :
     quadraticExponent (fromBlocks A 0 0 A') (Sum.elim B B') (C + C') (Int.cast ∘ v) =
@@ -515,7 +533,8 @@ theorem fromBlocks {A' : Matrix κ κ ℚ} {B' : κ → ℚ} {C' : ℚ} (h : IsQ
   push_cast
   linear_combination hk + hk'
 
-/-- If `d` is a denominator of `Q`, then the rational number `d Q(n)` is equal to its numerator. -/
+/-- If {lean}`d` is a denominator of $`Q`, then the rational number $`d Q(n)` is equal to its
+numerator. -/
 theorem intCast_num_mul_quadraticExponent (h : IsQuadraticDenominator A B C d) (n : ι → ℤ) :
     ((d * quadraticExponent A B C (Int.cast ∘ n)).num : ℚ) =
       d * quadraticExponent A B C (Int.cast ∘ n) := by
@@ -530,7 +549,7 @@ theorem exists_isQuadraticStrongPeriod (A : Matrix ι ι ℚ) (B : ι → ℚ) (
   let ⟨_, h⟩ := exists_isQuadraticDenominator A B C
   ⟨_, h.isQuadraticStrongPeriod_two_mul⟩
 
-/-- The constant `C` does not affect the strong-period condition. -/
+/-- The constant {lean}`C` does not affect the strong-period condition. -/
 theorem isQuadraticStrongPeriod_congr_const (C' : ℚ) :
     IsQuadraticStrongPeriod A B C D ↔ IsQuadraticStrongPeriod A B C' D := by
   have key (C₁ C₂ : ℚ) (x y : ι → ℚ) :
@@ -582,9 +601,9 @@ theorem fromBlocks {A' : Matrix κ κ ℚ} {B' : κ → ℚ} {C' : ℚ} (h : IsQ
 
 end IsQuadraticStrongPeriod
 
-/-! For `Q(n) = n² / 4` on one coordinate, `2` is a strong period, since
-`Q(n + 2 u) - Q(n) = n u + u²`, but not a denominator, since `2 Q(1) = 1 / 2`; the least
-denominator is `4`. -/
+/-! For $`Q(n) = n^2 / 4` on one coordinate, $`2` is a strong period, since
+$`Q(n + 2 u) - Q(n) = n u + u^2`, but not a denominator, since $`2 Q(1) = 1 / 2`; the least
+denominator is $`4`. -/
 
 example : IsQuadraticStrongPeriod !![(1 / 2 : ℚ)] 0 0 2 :=
   ⟨two_pos, fun n u ↦ ⟨n 0 * u 0 + u 0 ^ 2, by

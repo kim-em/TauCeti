@@ -8,44 +8,51 @@ module
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
 import TauCeti.NumberTheory.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The narrow class of `(√d)` in the principal genus
+# The narrow class of $`(\sqrt{d})` in the principal genus
 
-Let `K = ℚ(√d)` be a real quadratic field, `d > 0` squarefree, presented by `θ² = d`, with
-fundamental discriminant `D`, and let `J = [θ]⁺` be the narrow class of the principal ideal `(θ)`.
-It generates the kernel of the forgetful map `Cl⁺(K) → Cl(K)`. By genus theory `J` is a square
-exactly when every factor in the prime-discriminant factorization of `D` is positive
-(`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff`). This file turns that criterion into
+Let $`K = \mathbb{Q}(\sqrt{d})` be a real quadratic field, $`d > 0` squarefree, presented by
+$`\theta^2 = d`, with fundamental discriminant $`D`, and let $`J = [\theta]^+` be the narrow class
+of the principal ideal $`(\theta)`. It generates the kernel of the forgetful map
+$`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`. By genus theory $`J` is a square exactly when
+every factor in the prime-discriminant factorization of $`D` is positive
+({name}`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff`). This file turns that criterion into
 arithmetic:
 
-`J ∈ Cl⁺(K)²  ↔  no prime p ≡ 3 (mod 4) divides D  ↔  D = x² + y² for some integers x, y`.
+$`J \in \operatorname{Cl}^+(K)^2 \iff \text{no prime } p \equiv 3 \pmod{4} \text{ divides } D \iff D = x^2 + y^2 \text{ for some integers } x, y`.
 
 The first equivalence is the sign rule for prime discriminants
-(`TauCeti.Multiquadratic.forall_pos_iff_forall_prime_dvd_mod_four_ne_three`), the second the
-two-square theorem for fundamental discriminants (`Int.IsFundamentalDiscr.eq_sq_add_sq_iff`).
+({name}`TauCeti.Multiquadratic.forall_pos_iff_forall_prime_dvd_mod_four_ne_three`), the second the
+two-square theorem for fundamental discriminants ({name}`Int.IsFundamentalDiscr.eq_sq_add_sq_iff`).
 
-The criterion says that `J` is a square, not that `J = 1`: for `ℚ(√34)`, `D = 136 = 6² + 10²`,
-yet no unit has norm `-1`, so `J ≠ 1`. If on the other hand some prime `p ≡ 3 (mod 4)` divides `D`,
-then `J` is not a square. In particular `J ≠ 1`, which already follows from any natural number
-`p ≡ 3 (mod 4)` dividing `D`: no unit of `𝓞 K` has norm `-1`, and the narrow class number is
-twice the class number.
+The criterion says that $`J` is a square, not that $`J = 1`: for $`\mathbb{Q}(\sqrt{34})`,
+$`D = 136 = 6^2 + 10^2`, yet no unit has norm $`-1`, so $`J \ne 1`. If on the other hand some prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides $`D`, then $`J` is not a square. In particular
+$`J \ne 1`, which already follows from any natural number $`p \equiv 3 (\operatorname{mod}(4))`
+dividing $`D`: no unit of $`\mathcal{O} K` has norm $`-1`, and the narrow class number is twice the
+class number.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff_forall_prime_dvd_mod_four_ne_three`:
-  `J` is a square exactly when no prime `p ≡ 3 (mod 4)` divides `D`.
-* `TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff_exists_eq_sq_add_sq`: `J` is a square
-  exactly when `D` is a sum of two integer squares.
-* `mkPrincipal_gen_ne_one_of_dvd_of_mod_four_eq_three` and
-  `card_narrowClassGroup_eq_two_mul_card_classGroup_of_dvd_of_mod_four_eq_three`, both in
-  `TauCeti.Multiquadratic`: a natural number `p ≡ 3 (mod 4)` dividing `D` forces `J ≠ 1` and
-  `h⁺ = 2 h`. That no unit then has norm `-1` is
-  `TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`.
+* {forward}`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff_forall_prime_dvd_mod_four_ne_three`:
+  $`J` is a square exactly when no prime $`p \equiv 3 (\operatorname{mod}(4))` divides $`D`.
+* {forward}`TauCeti.Multiquadratic.isSquare_mkPrincipal_gen_iff_exists_eq_sq_add_sq`: $`J` is a
+  square exactly when $`D` is a sum of two integer squares.
+* {forward (full := TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_dvd_of_mod_four_eq_three)}`mkPrincipal_gen_ne_one_of_dvd_of_mod_four_eq_three`
+  and
+  {forward (full := TauCeti.Multiquadratic.card_narrowClassGroup_eq_two_mul_card_classGroup_of_dvd_of_mod_four_eq_three)}`card_narrowClassGroup_eq_two_mul_card_classGroup_of_dvd_of_mod_four_eq_three`,
+  both in the namespace TauCeti.Multiquadratic: a natural number
+  $`p \equiv 3 (\operatorname{mod}(4))` dividing $`D` forces $`J \ne 1` and $`h^+ = 2 h`. That no
+  unit then has norm $`-1` is
+  {name}`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`.
 
 ## References
 
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Geometric invariants for real quadratic fields*, Ann. of
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Geometric invariants for real quadratic fields_, Ann. of
   Math. 184 (2016), §2, p. 951, and §4, p. 960.
 -/
 
@@ -58,10 +65,11 @@ namespace TauCeti.Multiquadratic
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The narrow class of `(√d)` is a square exactly when no prime `p ≡ 3 (mod 4)` divides the
-discriminant.** For a real quadratic field `K = ℚ(√d)`, `d > 0` squarefree, presented by `θ² = d`,
-the narrow class `[θ]⁺` lies in `Cl⁺(K)²` if and only if no prime `p ≡ 3 (mod 4)` divides the
-fundamental discriminant `D` of `K`. -/
+/-- *The narrow class of $`(\sqrt{d})` is a square exactly when no prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides the discriminant.* For a real quadratic field
+$`K = \mathbb{Q}(\sqrt{d})`, $`d > 0` squarefree, presented by $`\theta^2 = d`, the narrow class
+$`[\theta]^+` lies in $`\operatorname{Cl}^+(K)^2` if and only if no prime
+$`p \equiv 3 (\operatorname{mod}(4))` divides the fundamental discriminant $`D` of {lean}`K`. -/
 theorem isSquare_mkPrincipal_gen_iff_forall_prime_dvd_mod_four_ne_three
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : 0 < d) :
@@ -73,12 +81,13 @@ theorem isSquare_mkPrincipal_gen_iff_forall_prime_dvd_mod_four_ne_three
   exact forall_pos_iff_forall_prime_dvd_mod_four_ne_three hs heven hprod
     (fundamentalDiscriminant_pos_iff.mpr hd)
 
-/-- **The narrow class of `(√d)` is a square exactly when the discriminant is a sum of two
-squares.** For a real quadratic field `K = ℚ(√d)`, `d > 0` squarefree, presented by `θ² = d`, the
-narrow class `[θ]⁺` lies in `Cl⁺(K)²` if and only if the fundamental discriminant `D` of `K` is
-`x² + y²` for some integers `x`, `y`. This does not make `[θ]⁺` trivial: for `d = 34`,
-`D = 136 = 6² + 10²` but `[θ]⁺ ≠ 1`
-(`TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four`). -/
+/-- *The narrow class of $`(\sqrt{d})` is a square exactly when the discriminant is a sum of two
+squares.* For a real quadratic field $`K = \mathbb{Q}(\sqrt{d})`, $`d > 0` squarefree, presented by
+$`\theta^2 = d`, the narrow class $`[\theta]^+` lies in $`\operatorname{Cl}^+(K)^2` if and only if
+the fundamental discriminant $`D` of {lean}`K` is $`x^2 + y^2` for some integers $`x`, $`y`. This
+does not make $`[\theta]^+` trivial: for $`d = 34`, $`D = 136 = 6^2 + 10^2` but $`[\theta]^+ \ne 1`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.ThirtyFour.NarrowClassGroup")}`TauCeti.Multiquadratic.mkPrincipal_gen_ne_one_of_minpoly_eq_X_sq_sub_thirty_four`).
+-/
 theorem isSquare_mkPrincipal_gen_iff_exists_eq_sq_add_sq
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : 0 < d) :
@@ -88,11 +97,12 @@ theorem isSquare_mkPrincipal_gen_iff_exists_eq_sq_add_sq
     (isFundamentalDiscr_fundamentalDiscriminant hsf).eq_sq_add_sq_iff,
     and_iff_right (fundamentalDiscriminant_pos_iff.mpr hd)]
 
-/-- **A divisor `p ≡ 3 (mod 4)` of the discriminant makes the narrow class of `(√d)`
-nontrivial.** For a real quadratic field `K = ℚ(√d)`, `d > 0` squarefree, presented by `θ² = d`,
-if some natural number `p ≡ 3 (mod 4)` divides the fundamental discriminant then no unit has norm
-`-1` (`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`), so `[θ]⁺ ≠ 1` and
-`Cl⁺(K) → Cl(K)` is not injective. -/
+/-- *A divisor $`p \equiv 3 (\operatorname{mod}(4))` of the discriminant makes the narrow class of
+$`(\sqrt{d})` nontrivial.* For a real quadratic field $`K = \mathbb{Q}(\sqrt{d})`, $`d > 0`
+squarefree, presented by $`\theta^2 = d`, if some natural number
+$`p \equiv 3 (\operatorname{mod}(4))` divides the fundamental discriminant then no unit has norm
+$`-1` ({name}`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`), so
+$`[\theta]^+ \ne 1` and $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is not injective. -/
 theorem mkPrincipal_gen_ne_one_of_dvd_of_mod_four_eq_three
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : 0 < d) {p : ℕ}
@@ -105,11 +115,12 @@ theorem mkPrincipal_gen_ne_one_of_dvd_of_mod_four_eq_three
   TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd hmin hgen hsf hp3
     ((dvd_fundamentalDiscriminant_iff hcop).mp hpD) u hu
 
-/-- **A divisor `p ≡ 3 (mod 4)` of the discriminant doubles the class number.** For a real
-quadratic field `K = ℚ(√d)`, `d > 0` squarefree, presented by `θ² = d`, if some natural number
-`p ≡ 3 (mod 4)` divides the fundamental discriminant then no unit has norm `-1`
-(`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`), so the narrow class number
-is twice the class number. -/
+/-- *A divisor $`p \equiv 3 (\operatorname{mod}(4))` of the discriminant doubles the class number.*
+For a real quadratic field $`K = \mathbb{Q}(\sqrt{d})`, $`d > 0` squarefree, presented by
+$`\theta^2 = d`, if some natural number $`p \equiv 3 (\operatorname{mod}(4))` divides the
+fundamental discriminant then no unit has norm $`-1`
+({name}`TauCeti.NumberField.norm_ne_neg_one_of_mod_four_eq_three_of_dvd`), so the narrow class
+number is twice the class number. -/
 theorem card_narrowClassGroup_eq_two_mul_card_classGroup_of_dvd_of_mod_four_eq_three
     (hmin : minpoly ℤ θ = X ^ 2 - C d) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree d) (hd : 0 < d) {p : ℕ}

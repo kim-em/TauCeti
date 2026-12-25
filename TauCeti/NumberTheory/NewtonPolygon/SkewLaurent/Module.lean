@@ -9,24 +9,27 @@ public import TauCeti.RingTheory.PrincipalIdealDomain.Cyclic
 public import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.PrincipalIdeal
 public import TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.Basic
 import TauCeti.LinearAlgebra.Quotient.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygon invariants for cyclic skew Laurent presentations
 
-For a coefficient action preserving the valuation, the Newton slope multiplicities
-of skew Laurent operators are independent of their cyclic presentations
-(`newtonSlopeMultiplicity_eq_of_quotientEquiv`) and additive in short exact sequences
-when the middle term is presented by a nonzero operator
-(`newtonSlopeMultiplicity_eq_add_of_exact`). The proof reduces the image of the cyclic
-generator by division and uses `Submodule.quotSpanSingletonEquivOfMulEq` to descend
-on support width.
+For a coefficient action preserving the valuation, the Newton slope multiplicities of skew Laurent
+operators are independent of their cyclic presentations
+({forward (full := SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_quotientEquiv)}`newtonSlopeMultiplicity_eq_of_quotientEquiv`)
+and additive in short exact sequences when the middle term is presented by a nonzero operator
+({forward (full := SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_add_of_exact)}`newtonSlopeMultiplicity_eq_add_of_exact`).
+The proof reduces the image of the cyclic generator by division and uses
+{name}`Submodule.quotSpanSingletonEquivOfMulEq` to descend on support width.
 
 ## References
 
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), §2.2.1 and Theorem 2.2.1.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci.
-  Toulouse Math. (6) **16** (2007), §1.3.
+  equations*, Astérisque *355* (2013), §2.2.1 and Theorem 2.2.1.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci.
+  Toulouse Math. (6) *16* (2007), §1.3.
 -/
 
 public noncomputable section

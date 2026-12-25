@@ -11,53 +11,64 @@ import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Density
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Continuity
 import TauCeti.RepresentationTheory.Semisimple.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing attached Galois representations on open normal subgroups
 
-Let `F` be a number field, `K` a Hausdorff topological field, and `M`, `M'` finite-dimensional
-`K`-vector spaces carrying their `K`-module topologies (`IsModuleTopology K M`,
-`IsModuleTopology K M'`). Suppose `ρ₀` on a normal subgroup `N₀ ≤ G_F` and `ρ t` (`t : ι`) on
-normal subgroups `N t ≤ G_F` are continuous representations over `K` attached
-(`TauCeti.ContinuousRep.IsAttached`) to the same polynomial system `P` along the subgroup
-inclusions (which automatically implies that `N₀` and each `N t` are open in `G_F`, by
-`TauCeti.ContinuousRep.IsAttached.isOpen_subgroup`).
+Let $`F` be a number field, $`K` a Hausdorff topological field, and $`M`, $`M'` finite-dimensional
+$`K`-vector spaces carrying their $`K`-module topologies ({name}`IsModuleTopology` for $`K` and
+$`M`, {name}`IsModuleTopology` for $`K` and $`M'`). Suppose $`\rho_0` on a normal subgroup
+$`N_0 \le G_F` and $`\rho t` ($`t : \iota`) on normal subgroups $`N t \le G_F` are continuous
+representations over $`K` attached ({name}`TauCeti.ContinuousRep.IsAttached`) to the same polynomial
+system $`P` along the subgroup inclusions (which automatically implies that $`N_0` and each $`N t`
+are open in $`G_F`, by {name}`TauCeti.ContinuousRep.IsAttached.isOpen_subgroup`).
 
-* `TauCeti.ContinuousRep.IsAttached.nonempty_equiv_on_inf`: over a Hausdorff topological field `K`,
-  two attached representations on normal subgroups `N₀` and `N₁` on finite-dimensional spaces
-  carrying the `K`-module topology have equivalent restrictions to `N₀ ⊓ N₁`, by Clifford
-  restriction of semisimplicity (`Representation.isSemisimpleRepresentation_comp_inclusion`),
-  equality of Frobenius characteristic polynomials
-  (`TauCeti.ContinuousRep.IsAttached.charpoly_eq`), and Brauer–Nesbitt
-  (`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`).
-* `TauCeti.ContinuousRep.IsAttached.of_locally_equiv`: a continuous semisimple representation `R`
-  of `G_F` that is equivalent on each `N t` to `ρ t` is attached to `P`, provided every Frobenius
-  datum has its Frobenius element in some `N t`.
-* `TauCeti.ContinuousRep.IsAttached.exists_isAttached_of_open_subgroups`: over a Hausdorff
-  topological field `K` and finite-dimensional spaces `M`, `M'` carrying their `K`-module
-  topologies, if
-  `N₀ ⊔ Subgroup.closure I = ⊤`, every conjugate of every `s ∈ I` lies in every `N t` and is
-  killed by `ρ t`, and every Frobenius datum has its Frobenius element in some `N t`, then `ρ₀`
-  extends to a continuous representation `R` of `G_F` attached to `P` with
-  `R.toRepresentation.comp N₀.subtype = ρ₀.toRepresentation`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.nonempty_equiv_on_inf`: over a Hausdorff topological
+  field $`K`, two attached representations on normal subgroups $`N_0` and $`N_1` on
+  finite-dimensional spaces carrying the $`K`-module topology have equivalent restrictions to
+  $`N_0 \sqcap N_1`, by Clifford restriction of semisimplicity
+  ({name}`Representation.isSemisimpleRepresentation_comp_inclusion`), equality of Frobenius
+  characteristic polynomials ({name}`TauCeti.ContinuousRep.IsAttached.charpoly_eq`), and
+  Brauer–Nesbitt
+  ({name}`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`).
+* {forward}`TauCeti.ContinuousRep.IsAttached.of_locally_equiv`: a continuous semisimple
+  representation $`R` of $`G_F` that is equivalent on each $`N t` to $`\rho t` is attached to $`P`,
+  provided every Frobenius datum has its Frobenius element in some $`N t`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.exists_isAttached_of_open_subgroups`: over a Hausdorff
+  topological field $`K` and finite-dimensional spaces $`M`, $`M'` carrying their $`K`-module
+  topologies, if $`N_0 \sqcup \operatorname{closure}(I) = \top`, every conjugate of every $`s \in I`
+  lies in every $`N t` and is killed by $`\rho t`, and every Frobenius datum has its Frobenius
+  element in some $`N t`, then $`\rho_0` extends to a continuous representation $`R` of $`G_F`
+  attached to $`P` with the restriction of $`R` along the inclusion $`N_0 \hookrightarrow G_F` equal
+  to $`\rho_0` as representations.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.IsAttached.nonempty_equiv_on_inf`: attached representations on normal
-  subgroups are equivalent on their intersection.
-* `TauCeti.ContinuousRep.IsAttached.of_locally_equiv`: local equivalence on subgroups covering all
-  Frobenius data implies attachment on `G_F`.
-* `TauCeti.ContinuousRep.IsAttached.exists_isAttached_of_open_subgroups`: gluing attached
-  representations on normal subgroups to an attached representation of `G_F` extending `ρ₀`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.nonempty_equiv_on_inf`: attached representations on
+  normal subgroups are equivalent on their intersection.
+* {forward}`TauCeti.ContinuousRep.IsAttached.of_locally_equiv`: local equivalence on subgroups
+  covering all Frobenius data implies attachment on $`G_F`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.exists_isAttached_of_open_subgroups`: gluing attached
+  representations on normal subgroups to an attached representation of $`G_F` extending $`\rho_0`.
 
 ## Provenance
 
-Adapted and generalized (from `PadicAlgCl ℓ` with `GL n` and `ℕ`-indexed subgroups to arbitrary
-Hausdorff topological fields of arbitrary characteristic, `ContinuousRep`, and arbitrary index types
-`ι`) from `New.GaloisRep.Attached.exists_conj_on_inf`, `New.GaloisRep.attached_of_locally_conj`,
-and `New.GaloisRep.exists_attached_of_open_subgroups` in `src/Lib/GaloisRep/Main/OddRank.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (from $`\operatorname{PadicAlgCl}(\ell)` with $`\operatorname{GL} n` and
+$`\mathbb{N}`-indexed subgroups to arbitrary Hausdorff topological fields of arbitrary
+characteristic, {forward_lean (ns := TauCeti.ContinuousRep.IsAttached)}`ContinuousRep`, and
+arbitrary index types $`\iota`) from the source's lemma Attached.exists_conj_on_inf (in namespace
+New.GaloisRep), the source's lemma attached_of_locally_conj (in namespace New.GaloisRep), and
+[New.GaloisRep.exists_attached_of_open_subgroups][OddRank-328] in
+[src/Lib/GaloisRep/Main/OddRank.lean][OddRank] of grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[OddRank]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean
+[OddRank-328]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L328
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -75,9 +86,10 @@ variable {F K M M' : Type*} [Field F] [NumberField F]
   [AddCommGroup M'] [Module K M'] [FiniteDimensional K M'] [TopologicalSpace M']
   {P : HeightOneSpectrum (𝓞 F) → K[X]}
 
-/-- A continuous semisimple representation `R` of `G_F` that is equivalent on each subgroup `N t`
-to a representation `ρ t` attached to `P` along `(N t).subtype` is attached to `P` on `G_F`,
-provided every Frobenius datum has its Frobenius element in some `N t`. -/
+/-- A continuous semisimple representation {lean}`R` of $`G_F` that is equivalent on each subgroup
+$`N t` to a representation $`\rho t` attached to {lean}`P` along the inclusion
+$`N t \hookrightarrow G_F` is attached to {lean}`P` on $`G_F`, provided every Frobenius datum has
+its Frobenius element in some $`N t`. -/
 theorem of_locally_equiv {ι : Type*} {N : ι → Subgroup (Field.absoluteGaloisGroup F)}
     {ρ : (t : ι) → ContinuousRep (N t) K M'}
     (hρ : ∀ t : ι, (ρ t).IsAttached P (N t).subtype)
@@ -107,9 +119,10 @@ theorem of_locally_equiv {ι : Type*} {N : ι → Subgroup (Field.absoluteGalois
 
 variable [IsTopologicalRing K] [T2Space K] [IsModuleTopology K M] [IsModuleTopology K M']
 
-/-- Two continuous representations on normal subgroups `N₀` and `N₁` of `G_F`, on finite-dimensional
-spaces carrying the `K`-module topology over a Hausdorff topological field `K`, that are attached
-to the same polynomial system `P` have equivalent restrictions to `N₀ ⊓ N₁`. -/
+/-- Two continuous representations on normal subgroups {lean}`N₀` and {lean}`N₁` of $`G_F`, on
+finite-dimensional spaces carrying the {lean}`K`-module topology over a Hausdorff topological field
+{lean}`K`, that are attached to the same polynomial system {lean}`P` have equivalent restrictions to
+$`N_0 \sqcap N_1`. -/
 theorem nonempty_equiv_on_inf {N₀ N₁ : Subgroup (Field.absoluteGaloisGroup F)}
     [N₀.Normal] [N₁.Normal]
     {ρ₀ : ContinuousRep N₀ K M} {ρ₁ : ContinuousRep N₁ K M'}
@@ -130,14 +143,15 @@ theorem nonempty_equiv_on_inf {N₀ N₁ : Subgroup (Field.absoluteGaloisGroup F
         (by simp only [Subgroup.coe_subtype, Subgroup.coe_inclusion])
 
 open Subgroup in
-/-- **Gluing attached representations on open normal subgroups.** Over a Hausdorff topological
-field `K`, let `M`, `M'` be finite-dimensional `K`-vector spaces carrying their `K`-module
-topologies, and let `ρ₀` (on `M`) on a normal subgroup `N₀ ≤ G_F` and `ρ t` (on `M'`) on normal
-subgroups `N t ≤ G_F` be attached to
-`P` along the subgroup inclusions. If `N₀ ⊔ Subgroup.closure I = ⊤`, every conjugate of every
-`s ∈ I` lies in every `N t` and is killed by `ρ t`, and every Frobenius datum has its Frobenius
-element in some `N t`, then `ρ₀` extends to a continuous representation `R` of `G_F` attached to
-`P` with `R.toRepresentation.comp N₀.subtype = ρ₀.toRepresentation`. -/
+/-- *Gluing attached representations on open normal subgroups.* Over a Hausdorff topological field
+{lean}`K`, let {lean}`M`, {lean}`M'` be finite-dimensional {lean}`K`-vector spaces carrying their
+{lean}`K`-module topologies, and let {lean}`ρ₀` (on {lean}`M`) on a normal subgroup $`N_0 \le G_F`
+and $`\rho t` (on {lean}`M'`) on normal subgroups $`N t \le G_F` be attached to {lean}`P` along the
+subgroup inclusions. If {lean}`N₀ ⊔ Subgroup.closure I = ⊤`, every conjugate of every $`s \in I`
+lies in every $`N t` and is killed by $`\rho t`, and every Frobenius datum has its Frobenius element
+in some $`N t`, then {lean}`ρ₀` extends to a continuous representation $`R` of $`G_F` attached to
+{lean}`P` with the restriction of $`R` along the inclusion $`N_0 \hookrightarrow G_F` equal to
+$`\rho_0` as representations. -/
 theorem exists_isAttached_of_open_subgroups {ι : Type*}
     {N₀ : Subgroup (Field.absoluteGaloisGroup F)} [N₀.Normal]
     {ρ₀ : ContinuousRep N₀ K M} (hρ₀ : ρ₀.IsAttached P N₀.subtype)

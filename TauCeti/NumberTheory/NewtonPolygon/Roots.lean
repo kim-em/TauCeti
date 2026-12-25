@@ -15,67 +15,72 @@ import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.NumberTheory.NewtonPolygon.Weierstrass
 import TauCeti.RingTheory.PowerSeries.RootBound
 import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton slopes, root valuations, and root norms
 
-Let `v` be a real additive valuation for which only zero has infinite valuation. If a polynomial
-`f` splits into linear factors, its finite slope multiset `Polynomial.newtonSlopes f v` is the
-image of its multiset of nonzero roots under `α ↦ -v α`. This is the identification of the
-slopes of the Newton polygon with the negatives of the root valuations. The root zero, with
-multiplicity the order of vanishing of `f` at zero, contributes no slope.
+Let $`v` be a real additive valuation for which only zero has infinite valuation. If a polynomial
+$`f` splits into linear factors, its finite slope multiset {name}`Polynomial.newtonSlopes` of $`f`
+and $`v` is the image of its multiset of nonzero roots under $`\alpha \mapsto -v \alpha`. This is
+the identification of the slopes of the Newton polygon with the negatives of the root valuations.
+The root zero, with multiplicity the order of vanishing of $`f` at zero, contributes no slope.
 
-The proof reads the slopes off the factorisation `f = c * ∏ (X - α)`: the slopes of a product
-are the slopes of the factors together, and `X - α` has the single slope `-v α` when `α ≠ 0`
-and no slope when `α = 0`. No completeness of the valuation is used. Applied after an extension
-of coefficients compatible with the valuations, this gives the slopes of a polynomial in terms
-of its roots in any valued extension in which it splits.
+The proof reads the slopes off the factorisation $`f = c \prod (X - \alpha)`: the slopes of a
+product are the slopes of the factors together, and $`X - \alpha` has the single slope $`-v \alpha`
+when $`\alpha \ne 0` and no slope when $`\alpha = 0`. No completeness of the valuation is used.
+Applied after an extension of coefficients compatible with the valuations, this gives the slopes of
+a polynomial in terms of its roots in any valued extension in which it splits.
 
-When `v` comes from an absolute value with `‖x‖ = b ^ (-v x)` for a base `1 < b`, a nonzero root
-`α` has norm `b ^ m` exactly when `-v α = m`, that is, `Real.logb b ‖α‖ = m`. Hence in any normed
-field extension in which `f` splits, `f.newtonSlopes v` is the multiset of `Real.logb b ‖α‖` over
-nonzero roots `α`, the endpoints of the finite face of slope `σ` count the roots (with multiplicity
-and including the root zero) in the open and closed balls of radius `b ^ σ`, and the width of the
-face counts those on the sphere of that radius. Moreover, without assuming that the polynomial
-splits, `Real.logb b ‖α‖` of any nonzero root `α` is a finite slope, and for a nonzero pure
-polynomial of slope `m`, every root in any normed field extension has norm at most `b ^ m` and
-every nonzero root has norm `b ^ m`.
+When $`v` comes from an absolute value with $`\|x\| = b^{-v x}` for a base $`1 < b`, a nonzero root
+$`\alpha` has norm $`b^m` exactly when $`-v \alpha = m`, that is, $`\log_b \|\alpha\| = m`. Hence in
+any normed field extension in which $`f` splits, {name}`Polynomial.newtonSlopes` of $`f` and $`v` is
+the multiset of $`\log_b \|\alpha\|` over nonzero roots $`\alpha`, the endpoints of the finite face
+of slope $`\sigma` count the roots (with multiplicity and including the root zero) in the open and
+closed balls of radius $`b^{\sigma}`, and the width of the face counts those on the sphere of that
+radius. Moreover, without assuming that the polynomial splits, $`\log_b \|\alpha\|` of any nonzero
+root $`\alpha` is a finite slope, and for a nonzero pure polynomial of slope $`m`, every root in any
+normed field extension has norm at most $`b^m` and every nonzero root has norm $`b^m`.
 
 ## Main results
 
-* `Polynomial.newtonSlopes_multiset_prod_X_sub_C`: the finite slopes of `∏ (X - α)` are the
-  negated valuations of the nonzero `α`.
-* `Polynomial.newtonSlopes_eq_map_roots`: the finite slopes of a split polynomial are the
+* {forward}`Polynomial.newtonSlopes_multiset_prod_X_sub_C`: the finite slopes of
+  $`\prod (X - \alpha)` are the negated valuations of the nonzero $`\alpha`.
+* {forward}`Polynomial.newtonSlopes_eq_map_roots`: the finite slopes of a split polynomial are the
   negated valuations of its nonzero roots.
-* `Polynomial.newtonSlopes_eq_map_roots_map`: the same in a valued extension in which the
+* {forward}`Polynomial.newtonSlopes_eq_map_roots_map`: the same in a valued extension in which the
   polynomial splits.
-* `Polynomial.newtonSlopes_eq_replicate`: if all nonzero roots have the same valuation `-m`,
-  every finite slope equals `m`.
-* `Polynomial.neg_untop₀_mem_newtonSlopes_of_isRoot`: the negated valuation of any nonzero root is
-  a finite slope, without assuming that the polynomial splits; dually, the valuation of a nonzero
-  root of the reversal is a finite slope
-  (`Polynomial.untop₀_mem_newtonSlopes_of_isRoot_reverse`).
-* `Polynomial.addValuation_eq_neg_of_forall_mem_newtonSlopes_eq`: if every finite slope equals
-  `q`, every nonzero root in a valued extension has valuation `-q`.
-* `Polynomial.card_filter_roots_lt_addValuation`,
-  `Polynomial.card_filter_roots_le_addValuation` and
-  `Polynomial.card_filter_roots_addValuation_eq`: the left endpoint, the right endpoint and
-  the width of the finite face of slope `σ` count the roots `α` with `-σ < v α`, with
-  `-σ ≤ v α` and with `v α = -σ`.
-* `Polynomial.norm_le_rpow_of_forall_mem_newtonSlopes_eq` and
-  `Polynomial.norm_eq_rpow_of_forall_mem_newtonSlopes_eq`: over a normed field with norm
-  `b ^ (-v x)`, every root of a nonzero pure polynomial of slope `m` in any normed field extension
-  has norm at most `b ^ m`, and every nonzero root has norm `b ^ m`.
-* `Polynomial.logb_norm_mem_newtonSlopes_of_aeval_eq_zero`,
-  `Polynomial.newtonSlopes_eq_map_roots_map_norm`, `Polynomial.card_filter_roots_map_norm_lt`,
-  `Polynomial.card_filter_roots_map_norm_le` and `Polynomial.card_filter_roots_map_norm_eq`:
-  root-norm slope dictionary and open/closed/sphere ball root counts in normed extensions.
+* {forward}`Polynomial.newtonSlopes_eq_replicate`: if all nonzero roots have the same valuation
+  $`-m`, every finite slope equals $`m`.
+* {forward}`Polynomial.neg_untop₀_mem_newtonSlopes_of_isRoot`: the negated valuation of any nonzero
+  root is a finite slope, without assuming that the polynomial splits; dually, the valuation of a
+  nonzero root of the reversal is a finite slope
+  ({forward}`Polynomial.untop₀_mem_newtonSlopes_of_isRoot_reverse`).
+* {forward}`Polynomial.addValuation_eq_neg_of_forall_mem_newtonSlopes_eq`: if every finite slope
+  equals $`q`, every nonzero root in a valued extension has valuation $`-q`.
+* {forward}`Polynomial.card_filter_roots_lt_addValuation`,
+  {forward}`Polynomial.card_filter_roots_le_addValuation` and
+  {forward}`Polynomial.card_filter_roots_addValuation_eq`: the left endpoint, the right endpoint and
+  the width of the finite face of slope $`\sigma` count the roots $`\alpha` with
+  $`-\sigma < v \alpha`, with $`-\sigma \le v \alpha` and with $`v \alpha = -\sigma`.
+* {forward}`Polynomial.norm_le_rpow_of_forall_mem_newtonSlopes_eq` and
+  {forward}`Polynomial.norm_eq_rpow_of_forall_mem_newtonSlopes_eq`: over a normed field with norm
+  $`b^{-v x}`, every root of a nonzero pure polynomial of slope $`m` in any normed field extension
+  has norm at most $`b^m`, and every nonzero root has norm $`b^m`.
+* {forward}`Polynomial.logb_norm_mem_newtonSlopes_of_aeval_eq_zero`,
+  {forward}`Polynomial.newtonSlopes_eq_map_roots_map_norm`,
+  {forward}`Polynomial.card_filter_roots_map_norm_lt`,
+  {forward}`Polynomial.card_filter_roots_map_norm_le` and
+  {forward}`Polynomial.card_filter_roots_map_norm_eq`: root-norm slope dictionary and
+  open/closed/sphere ball root counts in normed extensions.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3, Lemma 4.
-* K. S. Kedlaya, [*Newton polygons*](https://kskedlaya.org/18.787/newton-poly.pdf),
+* K. S. Kedlaya, [_Newton polygons_](https://kskedlaya.org/18.787/newton-poly.pdf),
   MIT 18.787, fall 2007, §1. Kedlaya plots coefficient points at negative indices; our
   convention uses positive indices, so the slopes have the opposite sign.
 -/
@@ -92,7 +97,8 @@ section AddValuation
 variable {R : Type*} [CommRing R] {v : AddValuation R (WithTop ℝ)}
 
 /-- If every nonzero element of a multiset has finite valuation, the finite slopes of
-`∏ (X - α)` are the negated valuations `-v α` of its nonzero elements, with multiplicity. -/
+$`\prod (X - \alpha)` are the negated valuations $`-v \alpha` of its nonzero elements, with
+multiplicity. -/
 theorem newtonSlopes_multiset_prod_X_sub_C [DecidableEq R] (s : Multiset R)
     (hv : ∀ α ∈ s, α ≠ 0 → v α ≠ ⊤) :
     (s.map (X - C ·)).prod.newtonSlopes v =
@@ -109,8 +115,8 @@ theorem newtonSlopes_multiset_prod_X_sub_C [DecidableEq R] (s : Multiset R)
     · simp [newtonSlopes_X_sub_C v (hv a (Multiset.mem_cons_self a s) ha), ha,
         Multiset.singleton_add]
 
-/-- If only zero has infinite valuation, the negated valuation `-v α` of a nonzero root `α` of a
-nonzero polynomial is one of its finite slopes. The polynomial need not split. -/
+/-- If only zero has infinite valuation, the negated valuation $`-v \alpha` of a nonzero root
+{lean}`α` of a nonzero polynomial is one of its finite slopes. The polynomial need not split. -/
 theorem neg_untop₀_mem_newtonSlopes_of_isRoot (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]} (hf : f ≠ 0)
     {α : R} (hα : α ≠ 0) (hroot : f.IsRoot α) : -(v α).untop₀ ∈ f.newtonSlopes v := by
   have hle :=
@@ -118,8 +124,9 @@ theorem neg_untop₀_mem_newtonSlopes_of_isRoot (hv : ∀ x, v x = ⊤ → x = 0
   rw [newtonSlopes_X_sub_C v (mt (hv α) hα)] at hle
   exact Multiset.singleton_le.mp hle
 
-/-- If only zero has infinite valuation, the valuation `v α` of a nonzero root `α` of the reversal
-of a nonzero polynomial is one of its finite slopes. Over a field, `α⁻¹` is a root of `f`. -/
+/-- If only zero has infinite valuation, the valuation {lean}`v α` of a nonzero root {lean}`α` of
+the reversal of a nonzero polynomial is one of its finite slopes. Over a field, $`\alpha^{-1}` is a
+root of {lean}`f`. -/
 theorem untop₀_mem_newtonSlopes_of_isRoot_reverse (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f ≠ 0) {α : R} (hα : α ≠ 0) (hroot : f.reverse.IsRoot α) :
     (v α).untop₀ ∈ f.newtonSlopes v := by
@@ -128,9 +135,10 @@ theorem untop₀_mem_newtonSlopes_of_isRoot_reverse (hv : ∀ x, v x = ⊤ → x
   obtain ⟨s, hs, hsα⟩ := h
   rwa [← neg_neg (v α).untop₀, ← hsα, neg_neg]
 
-/-- If every finite slope of `f` equals `q`, then every nonzero root `α` of `f` in a valued
-extension `L` whose valuation `w` restricts to `v` has valuation `w α = -q`. Only zero may have
-infinite valuation in `L`, and `f` need not split there. -/
+/-- If every finite slope of {lean}`f` equals {lean}`q`, then every nonzero root {lean}`α` of
+{lean}`f` in a valued extension {lean}`L` whose valuation {lean}`w` restricts to {lean}`v` has
+valuation {lean}`w α = -q`. Only zero may have infinite valuation in {lean}`L`, and {lean}`f` need
+not split there. -/
 theorem addValuation_eq_neg_of_forall_mem_newtonSlopes_eq {K L : Type*} [Ring K] [CommRing L]
     {v : AddValuation K (WithTop ℝ)} {w : AddValuation L (WithTop ℝ)}
     (hw : ∀ x, w x = ⊤ → x = 0) (φ : K →+* L) (hφ : ∀ x, w (φ x) = v x) {f : K[X]}
@@ -143,8 +151,8 @@ theorem addValuation_eq_neg_of_forall_mem_newtonSlopes_eq {K L : Type*} [Ring K]
 variable [IsDomain R]
 
 /-- If only zero has infinite valuation, the finite slopes of a split polynomial are the negated
-valuations `-v α` of its nonzero roots `α`, with multiplicity. The root zero contributes no
-slope. -/
+valuations $`-v \alpha` of its nonzero roots $`\alpha`, with multiplicity. The root zero contributes
+no slope. -/
 theorem newtonSlopes_eq_map_roots [DecidableEq R] (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f.Splits) :
     f.newtonSlopes v = (f.roots.filter (· ≠ 0)).map fun α => -(v α).untop₀ := by
@@ -154,9 +162,9 @@ theorem newtonSlopes_eq_map_roots [DecidableEq R] (hv : ∀ x, v x = ⊤ → x =
   rw [newtonSlopes_C_mul _ v (mt (hv _) (leadingCoeff_ne_zero.mpr hf₀)),
     newtonSlopes_multiset_prod_X_sub_C _ (fun α _ hα => mt (hv α) hα)]
 
-/-- If `f` splits over a valued extension `L` whose valuation `w` restricts to `v`, and only
-zero has infinite valuation in `L`, the finite slopes of `f` are the negated valuations `-w α`
-of its nonzero roots `α` in `L`, with multiplicity. -/
+/-- If {lean}`f` splits over a valued extension {lean}`L` whose valuation {lean}`w` restricts to
+{lean}`v`, and only zero has infinite valuation in {lean}`L`, the finite slopes of {lean}`f` are the
+negated valuations $`-w \alpha` of its nonzero roots $`\alpha` in {lean}`L`, with multiplicity. -/
 theorem newtonSlopes_eq_map_roots_map {K L : Type*} [Ring K] [CommRing L] [IsDomain L]
     [DecidableEq L] {v : AddValuation K (WithTop ℝ)} {w : AddValuation L (WithTop ℝ)}
     (hw : ∀ x, w x = ⊤ → x = 0) (φ : K →+* L) (hφ : ∀ x, w (φ x) = v x) {f : K[X]}
@@ -164,9 +172,9 @@ theorem newtonSlopes_eq_map_roots_map {K L : Type*} [Ring K] [CommRing L] [IsDom
     f.newtonSlopes v = ((f.map φ).roots.filter (· ≠ 0)).map fun α => -(w α).untop₀ := by
   rw [← newtonSlopes_map f v φ hφ, newtonSlopes_eq_map_roots hw hf]
 
-/-- If only zero has infinite valuation and all nonzero roots of a split polynomial have the
-same valuation `-m`, then every finite slope equals `m`: a polynomial of degree `d` and order of
-vanishing `a` at zero has the slope `m` with multiplicity `d - a`. -/
+/-- If only zero has infinite valuation and all nonzero roots of a split polynomial have the same
+valuation $`-m`, then every finite slope equals {lean}`m`: a polynomial of degree $`d` and order of
+vanishing $`a` at zero has the slope {lean}`m` with multiplicity $`d - a`. -/
 theorem newtonSlopes_eq_replicate (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]} (hf : f.Splits)
     {m : ℝ} (hm : ∀ α ∈ f.roots, α ≠ 0 → v α = ((-m : ℝ) : WithTop ℝ)) :
     f.newtonSlopes v = Multiset.replicate (f.natDegree - f.natTrailingDegree) m := by
@@ -178,7 +186,7 @@ theorem newtonSlopes_eq_replicate (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]} (
   rw [hm α hα.1 hα.2, WithTop.untop₀_coe, neg_neg]
 
 /-- Counting finite slopes in terms of roots: a predicate holds for a number of finite slopes
-equal to the number of nonzero roots `α` for which it holds at `-v α`. -/
+equal to the number of nonzero roots $`\alpha` for which it holds at $`-v \alpha`. -/
 theorem card_filter_newtonSlopes_eq [DecidableEq R] (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f.Splits) (p : ℝ → Prop) [DecidablePred p] :
     ((f.newtonSlopes v).filter p).card =
@@ -187,10 +195,10 @@ theorem card_filter_newtonSlopes_eq [DecidableEq R] (hv : ∀ x, v x = ⊤ → x
     Multiset.filter_filter]
   exact congrArg _ (Multiset.filter_congr fun _ _ => and_comm)
 
-/-- If only zero has infinite valuation and `f` splits, the left endpoint of the finite face of
-slope `σ` of the Newton polygon is the number of roots `α` with `-σ < v α`, counted with
-multiplicity and including the root zero. For a valuation `‖x‖ = b ^ (-v x)` with `1 < b`, these
-are the roots in the open ball of radius `b ^ σ`. -/
+/-- If only zero has infinite valuation and {lean}`f` splits, the left endpoint of the finite face
+of slope {lean}`σ` of the Newton polygon is the number of roots $`\alpha` with
+$`-\sigma < v \alpha`, counted with multiplicity and including the root zero. For a valuation
+$`\|x\| = b^{-v x}` with $`1 < b`, these are the roots in the open ball of radius $`b^{\sigma}`. -/
 theorem card_filter_roots_lt_addValuation (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f.Splits) {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α => ((-σ : ℝ) : WithTop ℝ) < v α).card = l := by
@@ -202,10 +210,11 @@ theorem card_filter_roots_lt_addValuation (hv : ∀ x, v x = ⊤ → x = 0) {f :
   rw [← WithTop.coe_untop₀_of_ne_top (mt (hv α) hα), WithTop.coe_lt_coe]
   exact neg_lt
 
-/-- If only zero has infinite valuation and `f` splits, the right endpoint of the finite face of
-slope `σ` of the Newton polygon is the number of roots `α` with `-σ ≤ v α`, counted with
-multiplicity and including the root zero. For a valuation `‖x‖ = b ^ (-v x)` with `1 < b`, these
-are the roots in the closed ball of radius `b ^ σ`. -/
+/-- If only zero has infinite valuation and {lean}`f` splits, the right endpoint of the finite face
+of slope {lean}`σ` of the Newton polygon is the number of roots $`\alpha` with
+$`-\sigma \le v \alpha`, counted with multiplicity and including the root zero. For a valuation
+$`\|x\| = b^{-v x}` with $`1 < b`, these are the roots in the closed ball of radius $`b^{\sigma}`.
+-/
 theorem card_filter_roots_le_addValuation (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f.Splits) {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α => ((-σ : ℝ) : WithTop ℝ) ≤ v α).card = u := by
@@ -217,10 +226,10 @@ theorem card_filter_roots_le_addValuation (hv : ∀ x, v x = ⊤ → x = 0) {f :
   rw [← WithTop.coe_untop₀_of_ne_top (mt (hv α) hα), WithTop.coe_le_coe]
   exact neg_le
 
-/-- If only zero has infinite valuation and `f` splits, the width `u - l` of the finite face of
-slope `σ` of the Newton polygon is the number of roots `α` with `v α = -σ`, counted with
-multiplicity. For a valuation `‖x‖ = b ^ (-v x)` with `1 < b`, these are the roots on the sphere
-of radius `b ^ σ`. -/
+/-- If only zero has infinite valuation and {lean}`f` splits, the width $`u - l` of the finite face
+of slope {lean}`σ` of the Newton polygon is the number of roots $`\alpha` with
+$`v \alpha = -\sigma`, counted with multiplicity. For a valuation $`\|x\| = b^{-v x}` with $`1 < b`,
+these are the roots on the sphere of radius $`b^{\sigma}`. -/
 theorem card_filter_roots_addValuation_eq (hv : ∀ x, v x = ⊤ → x = 0) {f : R[X]}
     (hf : f.Splits) {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α => v α = ((-σ : ℝ) : WithTop ℝ)).card = u - l := by
@@ -248,8 +257,8 @@ variable {K L : Type*} [NormedField K]
 
 include hb hv
 
-/-- Every root `x` of a nonzero polynomial pure of slope `m`, in any normed field extension `L` of
-`K`, satisfies `‖x‖ ≤ b ^ m`. -/
+/-- Every root {lean}`x` of a nonzero polynomial pure of slope {lean}`m`, in any normed field
+extension {lean}`L` of {lean}`K`, satisfies $`\|x\| \le b^m`. -/
 theorem norm_le_rpow_of_forall_mem_newtonSlopes_eq {f : K[X]} (hf : f ≠ 0) {m : ℝ}
     (hm : ∀ s ∈ f.newtonSlopes v, s = m) {x : L} (hx : aeval x f = 0) : ‖x‖ ≤ b ^ m := by
   have : IsUltrametricDist K := v.isUltrametricDist hb.le hv
@@ -273,8 +282,8 @@ theorem norm_le_rpow_of_forall_mem_newtonSlopes_eq {f : K[X]} (hf : f ≠ 0) {m 
   exact hPdL.norm_le_of_eval_eq_zero (MulHomClass.isPowMul normHom) hc
     ⟨hmonic.natDegree_map (algebraMap K L), hmonic.map (algebraMap K L)⟩ hroot
 
-/-- Every nonzero root `x` of a nonzero polynomial pure of slope `m`, in any normed field extension
-`L` of `K`, has norm `‖x‖ = b ^ m`. -/
+/-- Every nonzero root {lean}`x` of a nonzero polynomial pure of slope {lean}`m`, in any normed
+field extension {lean}`L` of {lean}`K`, has norm $`\|x\| = b^m`. -/
 theorem norm_eq_rpow_of_forall_mem_newtonSlopes_eq {f : K[X]} (hf : f ≠ 0) {m : ℝ}
     (hm : ∀ s ∈ f.newtonSlopes v, s = m) {x : L} (hx0 : x ≠ 0) (hx : aeval x f = 0) :
     ‖x‖ = b ^ m := by
@@ -303,8 +312,9 @@ private theorem isFiniteFace_map_ofNorm [IsUltrametricDist L] {f : K[X]} {σ : �
     IsFiniteFace ((f.map (algebraMap K L)).newtonPolygon (AddValuation.ofNorm b hb)) σ l u := by
   rwa [newtonPolygon_map f v (algebraMap K L) (AddValuation.ofNorm_algebraMap_eq v hb hv)]
 
-/-- For a nonzero polynomial `f : K[X]` and any nonzero root `α` in a normed field extension `L` of
-`K`, `Real.logb b ‖α‖` is a finite slope of `f`. Neither completeness nor splitting is needed. -/
+/-- For a nonzero polynomial $`f : K[X]` and any nonzero root {lean}`α` in a normed field extension
+{lean}`L` of {lean}`K`, {lean}`Real.logb b ‖α‖` is a finite slope of {lean}`f`. Neither completeness
+nor splitting is needed. -/
 theorem logb_norm_mem_newtonSlopes_of_aeval_eq_zero {f : K[X]} (hf : f ≠ 0) {α : L} (hα : α ≠ 0)
     (hx : aeval α f = 0) : Real.logb b ‖α‖ ∈ f.newtonSlopes v := by
   have : IsUltrametricDist L := isUltrametricDist_of_norm_eq_rpow v hb hv
@@ -315,9 +325,9 @@ theorem logb_norm_mem_newtonSlopes_of_aeval_eq_zero {f : K[X]} (hf : f ≠ 0) {�
   rwa [newtonSlopes_map f v (algebraMap K L) (AddValuation.ofNorm_algebraMap_eq v hb hv),
     AddValuation.untop₀_ofNorm, neg_neg] at hmem
 
-/-- If `f : K[X]` splits in a normed field extension `L` of `K`, its finite slope multiset
-`f.newtonSlopes v` is the multiset of `Real.logb b ‖α‖` over its nonzero roots `α` in `L`, counted
-with multiplicity. No completeness is required. -/
+/-- If $`f : K[X]` splits in a normed field extension {lean}`L` of {lean}`K`, its finite slope
+multiset {lean}`f.newtonSlopes v` is the multiset of $`\log_b \|\alpha\|` over its nonzero roots
+$`\alpha` in {lean}`L`, counted with multiplicity. No completeness is required. -/
 theorem newtonSlopes_eq_map_roots_map_norm [DecidableEq L] {f : K[X]}
     (hf : (f.map (algebraMap K L)).Splits) :
     f.newtonSlopes v =
@@ -328,16 +338,18 @@ theorem newtonSlopes_eq_map_roots_map_norm [DecidableEq L] {f : K[X]}
     (algebraMap K L) (AddValuation.ofNorm_algebraMap_eq v hb hv) hf]
   exact Multiset.map_congr rfl fun α _ ↦ by rw [AddValuation.untop₀_ofNorm, neg_neg]
 
-/-- If `f : K[X]` splits in `K`, its finite slope multiset `f.newtonSlopes v` is the multiset of
-`Real.logb b ‖α‖` over its nonzero roots `α` in `K`, counted with multiplicity. -/
+/-- If $`f : K[X]` splits in {lean}`K`, its finite slope multiset {lean}`f.newtonSlopes v` is the
+multiset of $`\log_b \|\alpha\|` over its nonzero roots $`\alpha` in {lean}`K`, counted with
+multiplicity. -/
 theorem newtonSlopes_eq_map_roots_norm [DecidableEq K] {f : K[X]} (hf : f.Splits) :
     f.newtonSlopes v = (f.roots.filter (· ≠ 0)).map fun α ↦ Real.logb b ‖α‖ := by
   simpa [Algebra.algebraMap_self, Polynomial.map_id] using
     newtonSlopes_eq_map_roots_map_norm (L := K) v hb hv
       (by simpa [Algebra.algebraMap_self, Polynomial.map_id] using hf)
 
-/-- If `f : K[X]` splits in `L` and every nonzero root of `f` in `L` has norm `b ^ m`, then every
-finite slope of `f` equals `m` (with multiplicity `f.natDegree - f.natTrailingDegree`). -/
+/-- If $`f : K[X]` splits in {lean}`L` and every nonzero root of {lean}`f` in {lean}`L` has norm
+$`b^m`, then every finite slope of {lean}`f` equals {lean}`m` (with multiplicity
+{lean}`f.natDegree - f.natTrailingDegree`). -/
 theorem newtonSlopes_eq_replicate_of_norm_eq {f : K[X]}
     (hf : (f.map (algebraMap K L)).Splits) {m : ℝ}
     (hm : ∀ α ∈ (f.map (algebraMap K L)).roots, α ≠ 0 → ‖α‖ = b ^ m) :
@@ -350,8 +362,8 @@ theorem newtonSlopes_eq_replicate_of_norm_eq {f : K[X]}
   rw [Multiset.mem_filter] at hα
   rw [hm α hα.1 hα.2, Real.logb_rpow (zero_lt_one.trans hb) hb.ne']
 
-/-- When `f : K[X]` splits in `L`, every finite slope of `f` equals `m` if and only if every
-nonzero root of `f` in `L` has norm `b ^ m`. -/
+/-- When $`f : K[X]` splits in {lean}`L`, every finite slope of {lean}`f` equals {lean}`m` if and
+only if every nonzero root of {lean}`f` in {lean}`L` has norm $`b^m`. -/
 theorem forall_mem_newtonSlopes_eq_iff_norm_eq {f : K[X]}
     (hf : (f.map (algebraMap K L)).Splits) {m : ℝ} :
     (∀ s ∈ f.newtonSlopes v, s = m) ↔
@@ -365,9 +377,10 @@ theorem forall_mem_newtonSlopes_eq_iff_norm_eq {f : K[X]}
   · rw [newtonSlopes_eq_replicate_of_norm_eq v hb hv hf hm] at hs
     exact Multiset.eq_of_mem_replicate hs
 
-/-- If `f : K[X]` splits in `L`, the left endpoint `l` of the finite face of slope `σ` of
-`f.newtonPolygon v` equals the number of roots `α` of `f` in `L` in the open ball `‖α‖ < b ^ σ`,
-counted with multiplicity and including the root zero. -/
+/-- If $`f : K[X]` splits in {lean}`L`, the left endpoint {lean}`l` of the finite face of slope
+{lean}`σ` of {lean}`f.newtonPolygon v` equals the number of roots $`\alpha` of {lean}`f` in
+{lean}`L` in the open ball $`\|\alpha\| < b^{\sigma}`, counted with multiplicity and including the
+root zero. -/
 theorem card_filter_roots_map_norm_lt {f : K[X]} (hf : (f.map (algebraMap K L)).Splits)
     {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     ((f.map (algebraMap K L)).roots.filter fun α ↦ ‖α‖ < b ^ σ).card = l := by
@@ -378,9 +391,10 @@ theorem card_filter_roots_map_norm_lt {f : K[X]} (hf : (f.map (algebraMap K L)).
   refine congrArg Multiset.card (Multiset.filter_congr fun α _ ↦ ?_)
   rw [AddValuation.coe_lt_ofNorm_iff hb, neg_neg]
 
-/-- If `f : K[X]` splits in `L`, the right endpoint `u` of the finite face of slope `σ` of
-`f.newtonPolygon v` equals the number of roots `α` of `f` in `L` in the closed ball
-`‖α‖ ≤ b ^ σ`, counted with multiplicity and including the root zero. -/
+/-- If $`f : K[X]` splits in {lean}`L`, the right endpoint {lean}`u` of the finite face of slope
+{lean}`σ` of {lean}`f.newtonPolygon v` equals the number of roots $`\alpha` of {lean}`f` in
+{lean}`L` in the closed ball $`\|\alpha\| \le b^{\sigma}`, counted with multiplicity and including
+the root zero. -/
 theorem card_filter_roots_map_norm_le {f : K[X]} (hf : (f.map (algebraMap K L)).Splits)
     {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     ((f.map (algebraMap K L)).roots.filter fun α ↦ ‖α‖ ≤ b ^ σ).card = u := by
@@ -391,9 +405,9 @@ theorem card_filter_roots_map_norm_le {f : K[X]} (hf : (f.map (algebraMap K L)).
   refine congrArg Multiset.card (Multiset.filter_congr fun α _ ↦ ?_)
   rw [AddValuation.coe_le_ofNorm_iff hb, neg_neg]
 
-/-- If `f : K[X]` splits in `L`, the horizontal width `u - l` of the finite face of slope `σ` of
-`f.newtonPolygon v` equals the number of roots `α` of `f` in `L` on the sphere `‖α‖ = b ^ σ`,
-counted with multiplicity. -/
+/-- If $`f : K[X]` splits in {lean}`L`, the horizontal width $`u - l` of the finite face of slope
+{lean}`σ` of {lean}`f.newtonPolygon v` equals the number of roots $`\alpha` of {lean}`f` in
+{lean}`L` on the sphere $`\|\alpha\| = b^{\sigma}`, counted with multiplicity. -/
 theorem card_filter_roots_map_norm_eq {f : K[X]} (hf : (f.map (algebraMap K L)).Splits)
     {σ : ℝ} {l u : ℕ} (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     ((f.map (algebraMap K L)).roots.filter fun α ↦ ‖α‖ = b ^ σ).card = u - l := by
@@ -404,8 +418,9 @@ theorem card_filter_roots_map_norm_eq {f : K[X]} (hf : (f.map (algebraMap K L)).
   refine congrArg Multiset.card (Multiset.filter_congr fun α _ ↦ ?_)
   rw [AddValuation.ofNorm_eq_coe_iff hb, neg_neg]
 
-/-- If `f : K[X]` splits in `K`, the left endpoint `l` of the finite face of slope `σ` counts the
-roots `α` of `f` in `K` in the open ball `‖α‖ < b ^ σ`, with multiplicity. -/
+/-- If $`f : K[X]` splits in {lean}`K`, the left endpoint {lean}`l` of the finite face of slope
+{lean}`σ` counts the roots $`\alpha` of {lean}`f` in {lean}`K` in the open ball
+$`\|\alpha\| < b^{\sigma}`, with multiplicity. -/
 theorem card_filter_roots_norm_lt {f : K[X]} (hf : f.Splits) {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α ↦ ‖α‖ < b ^ σ).card = l := by
@@ -413,8 +428,9 @@ theorem card_filter_roots_norm_lt {f : K[X]} (hf : f.Splits) {σ : ℝ} {l u : �
     card_filter_roots_map_norm_lt (L := K) v hb hv
       (by simpa [Algebra.algebraMap_self, Polynomial.map_id] using hf) hface
 
-/-- If `f : K[X]` splits in `K`, the right endpoint `u` of the finite face of slope `σ` counts the
-roots `α` of `f` in `K` in the closed ball `‖α‖ ≤ b ^ σ`, with multiplicity. -/
+/-- If $`f : K[X]` splits in {lean}`K`, the right endpoint {lean}`u` of the finite face of slope
+{lean}`σ` counts the roots $`\alpha` of {lean}`f` in {lean}`K` in the closed ball
+$`\|\alpha\| \le b^{\sigma}`, with multiplicity. -/
 theorem card_filter_roots_norm_le {f : K[X]} (hf : f.Splits) {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α ↦ ‖α‖ ≤ b ^ σ).card = u := by
@@ -422,8 +438,9 @@ theorem card_filter_roots_norm_le {f : K[X]} (hf : f.Splits) {σ : ℝ} {l u : �
     card_filter_roots_map_norm_le (L := K) v hb hv
       (by simpa [Algebra.algebraMap_self, Polynomial.map_id] using hf) hface
 
-/-- If `f : K[X]` splits in `K`, the width `u - l` of the finite face of slope `σ` counts the
-roots `α` of `f` in `K` on the sphere `‖α‖ = b ^ σ`, with multiplicity. -/
+/-- If $`f : K[X]` splits in {lean}`K`, the width $`u - l` of the finite face of slope {lean}`σ`
+counts the roots $`\alpha` of {lean}`f` in {lean}`K` on the sphere $`\|\alpha\| = b^{\sigma}`, with
+multiplicity. -/
 theorem card_filter_roots_norm_eq {f : K[X]} (hf : f.Splits) {σ : ℝ} {l u : ℕ}
     (hface : IsFiniteFace (f.newtonPolygon v) σ l u) :
     (f.roots.filter fun α ↦ ‖α‖ = b ^ σ).card = u - l := by

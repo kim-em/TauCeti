@@ -8,25 +8,31 @@ module
 public import Mathlib.NumberTheory.NumberField.CMField
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The idelic points of the subtorus `x ι_E(x) ∈ 𝔾_m` for a CM field `E`
+# The idelic points of the subtorus $`x \iota_E(x) \in \mathbb{G}_m` for a CM field $`E`
 
-Let `E` be a CM field with complex conjugation `ι_E`, acting on the adeles `𝔸_E` through the
-action of `Aut(E/ℚ)` (`TauCeti.GlobalNumberFields.adeleGaloisAction`). The ideles `x ∈ 𝔸_Eˣ`
-with `x · ι_E(x) ∈ 𝔸_ℚˣ`, where `𝔸_ℚˣ` is read in `𝔸_Eˣ` through the extension of ideles
-`TauCeti.GlobalNumberFields.ideleExtension`, form the subgroup
-`TauCeti.GlobalNumberFields.ideleCMSubtorus E`: the idelic points of the subtorus of
-`Res_{E/ℚ} 𝔾_m` whose `R`-points are `TauCeti.cmSubtorusUnits E R`.
+Let $`E` be a CM field with complex conjugation $`\iota_E`, acting on the adeles $`\mathbb{A}_E`
+through the action of $`\operatorname{Aut}(E/\mathbb{Q})`
+({name}`TauCeti.GlobalNumberFields.adeleGaloisAction`). The ideles $`x \in \mathbb{A}_E^x` with
+$`x \cdot \iota_E(x) \in \mathbb{A}_{\mathbb{Q}}^x`, where $`\mathbb{A}_{\mathbb{Q}}^x` is read in
+$`\mathbb{A}_E^x` through the extension of ideles {name}`TauCeti.GlobalNumberFields.ideleExtension`,
+form the subgroup {forward}`TauCeti.GlobalNumberFields.ideleCMSubtorus` of $`E`: the idelic points
+of the subtorus of $`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m` whose $`R`-points are
+{forward}`TauCeti.cmSubtorusUnits` of $`E` and $`R`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.ideleCMSubtorus E`: the ideles `x` of `E` with
-  `x · ι_E(x) ∈ 𝔸_ℚˣ`.
+* {forward}`TauCeti.GlobalNumberFields.ideleCMSubtorus` of $`E`: the ideles $`x` of $`E` with
+  $`x \cdot \iota_E(x) \in \mathbb{A}_{\mathbb{Q}}^x`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.mem_ideleCMSubtorus`: membership in `ideleCMSubtorus E`.
+* {forward}`TauCeti.GlobalNumberFields.mem_ideleCMSubtorus`: membership in
+  {forward}`TauCeti.GlobalNumberFields.ideleCMSubtorus` of $`E`.
 -/
 
 public section
@@ -39,9 +45,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable (E : Type*) [Field E] [NumberField E] [IsCMField E]
 
-/-- **The idelic points of the subtorus `x ι_E(x) ∈ 𝔾_m` of `Res_{E/ℚ} 𝔾_m`.** The ideles `x`
-of the CM field `E` for which `x · ι_E(x)` is the extension to `𝔸_E` of an idele of `ℚ`: the
-preimage of the image of `𝔸_ℚˣ` under `x ↦ x · ι_E(x)`. -/
+/-- *The idelic points of the subtorus $`x \iota_E(x) \in \mathbb{G}_m` of
+$`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`.* The ideles $`x` of the CM field {lean}`E` for
+which $`x \cdot \iota_E(x)` is the extension to $`\mathbb{A}_E` of an idele of $`\mathbb{Q}`: the
+preimage of the image of $`\mathbb{A}_{\mathbb{Q}}^x` under $`x \mapsto x \cdot \iota_E(x)`. -/
 def ideleCMSubtorus : Subgroup (IdeleGroup (𝓞 E) E) :=
   (ideleExtension ℚ E).range.comap
     (MonoidHom.id _ * Units.map (adeleGaloisAction ℚ E
@@ -49,8 +56,8 @@ def ideleCMSubtorus : Subgroup (IdeleGroup (𝓞 E) E) :=
 
 variable {E}
 
-/-- An idele `x` of `E` lies in `ideleCMSubtorus E` iff `x · ι_E(x)` is the extension of an
-idele `r` of `ℚ`. -/
+/-- An idele {lean}`x` of {lean}`E` lies in {lean}`ideleCMSubtorus E` iff $`x \cdot \iota_E(x)` is
+the extension of an idele $`r` of $`\mathbb{Q}`. -/
 @[simp]
 theorem mem_ideleCMSubtorus {x : IdeleGroup (𝓞 E) E} :
     x ∈ ideleCMSubtorus E ↔

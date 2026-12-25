@@ -8,39 +8,52 @@ module
 public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Attached.Basic
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 import TauCeti.RepresentationTheory.Semisimple.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of attached Galois representations along open embeddings
 
-Let `E` and `F` be fields, `K` a topological field, and `ρ' : ContinuousRep G_E K M` a
-finite-dimensional continuous representation attached (`TauCeti.ContinuousRep.IsAttached`) to a
-polynomial system `P' : HeightOneSpectrum (𝓞 E) → K[X]` along `id`. Suppose `ι : H →ₜ* G_E` is a
-continuous group homomorphism with normal range, `j : H → G_F` is an open map, `φ : G_E → G_F` is
-an open embedding satisfying `φ (ι s) = j s` for all `s : H`, and
-`π : HeightOneSpectrum (𝓞 E) → HeightOneSpectrum (𝓞 F)` maps places of `E` to places of `F`.
+Let $`E` and $`F` be fields, $`K` a topological field, and
+$`\rho' : \operatorname{ContinuousRep}(G_E, K, M)` a finite-dimensional continuous representation
+attached ({name}`TauCeti.ContinuousRep.IsAttached`) to a polynomial system
+$`P' : \operatorname{HeightOneSpectrum}(\mathcal{O}_E) \to K[X]` along {name}`id`. Suppose $`\iota`
+(a continuous homomorphism from $`H` to $`G_E`) is a continuous group homomorphism with normal
+range, $`j : H \to G_F` is an open map, $`\varphi : G_E \to G_F` is an open embedding satisfying
+$`\varphi(\iota(s)) = j(s)` for all $`s : H`, and
+$`\pi : \operatorname{HeightOneSpectrum}(\mathcal{O}_E) \to \operatorname{HeightOneSpectrum}(\mathcal{O}_F)`
+maps places of $`E` to places of $`F`.
 
-* `TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding` transports attachment along `ι`: if
-  for most Frobenius data `y` over `F` and every `s : H` with `j s = y.frob`, there is a lifted
-  Frobenius datum `x` over `E` with `π x.place = y.place`, `x.frob = ι s`, and
-  `P' x.place = P y.place`, then `ρ'.res ι` is attached to `P` along `j`.
-* `TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding_of_eventually` gives the variant where
-  `P' x.place = P y.place` is deduced from an auxiliary predicate `Q'` holding for most Frobenius
-  data over `E` (such as a base-change eigenform having Hecke polynomial `P' u`).
+* {forward}`TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding` transports attachment along
+  $`\iota`: if for most Frobenius data $`y` over $`F` and every $`s : H` with $`j(s)` equal to the
+  Frobenius element of $`y`, there is a lifted Frobenius datum $`x` over $`E` with $`\pi` mapping
+  the place of $`x` to the place of $`y`, the Frobenius element of $`x` equal to $`\iota(s)`, and
+  the equality of $`P'` at the place of $`x` with $`P` at the place of $`y`, then the restriction of
+  $`\rho'` along $`\iota` is attached to $`P` along $`j`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding_of_eventually` gives the variant
+  where the equality of $`P'` at the place of $`x` with $`P` at the place of $`y` is deduced from an
+  auxiliary predicate $`Q'` holding for most Frobenius data over $`E` (such as a base-change
+  eigenform having Hecke polynomial $`P'(u)`).
 
 ## Main results
 
-* `TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding`: restricting an attached
+* {forward}`TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding`: restricting an attached
   representation along a continuous homomorphism with normal range factoring through an open
   embedding preserves attachment.
-* `TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding_of_eventually`: variant allowing an
-  auxiliary `mostFrobenii E`-eventually valid predicate `Q'` to verify `P' x.place = P y.place`.
+* {forward}`TauCeti.ContinuousRep.IsAttached.res_of_isOpenEmbedding_of_eventually`: variant allowing
+  an auxiliary $`\operatorname{mostFrobenii}(E)`-eventually valid predicate $`Q'` to verify
+  the equality of $`P'` at the place of $`x` with $`P` at the place of $`y`.
 
 ## Provenance
 
-Adapted and generalized from `New.IsWeakBaseChange.attached_comp_stepKerInclusion` in
-`src/Lib/GaloisRep/Main/OddRank.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's base-change attachment lemma for the step kernel inclusion
+in [src/Lib/GaloisRep/Main/OddRank.lean][OddRank] of [grh-lean](https://github.com/lsernau/grh-lean)
+(at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[OddRank]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,13 +69,16 @@ variable {E F H K M : Type*} [Field E] [Field F] [Group H] [TopologicalSpace H]
   [Field K] [TopologicalSpace K]
   [AddCommGroup M] [Module K M] [FiniteDimensional K M] [TopologicalSpace M]
 
-/-- **Pullback of an attached representation along an open embedding (with auxiliary predicate).**
-Let `ρ'` on `G_E` be attached to `P'` along `id`, let `ι : H →ₜ* G_E` have normal range, let
-`j : H → G_F` be an open map, and let `φ : G_E → G_F` be an open embedding with `φ (ι s) = j s`.
-If a predicate `Q'` holds for most Frobenius data over `E`, and for most Frobenius data `y` over
-`F` every `s : H` with `j s = y.frob` lifts to a Frobenius datum `x` over `E` with
-`π x.place = y.place`, `x.frob = ι s`, and `Q' x → P' x.place = P y.place`, then `ρ'.res ι` is
-attached to `P` along `j`. -/
+/-- *Pullback of an attached representation along an open embedding (with auxiliary predicate).* Let
+{lean}`ρ'` on $`G_E` be attached to {lean}`P'` along {name}`id`, let $`\iota` (a continuous
+homomorphism from $`H` to $`G_E`) have normal range, let $`j : H \to G_F` be an open map, and let
+$`\varphi : G_E \to G_F` be an open embedding with $`\varphi(\iota(s)) = j(s)`. If a predicate
+{lean}`Q'` holds for most Frobenius data over {lean}`E`, and for most Frobenius data $`y` over
+{lean}`F` every $`s : H` with $`j(s)` equal to the Frobenius element of $`y` lifts to a Frobenius
+datum $`x` over {lean}`E` with $`\pi` mapping the place of $`x` to the place of $`y`, the Frobenius
+element of $`x` equal to $`\iota(s)`, and $`Q'(x)` implying the equality of $`P'` at the place of
+$`x` with $`P` at the place of $`y`, then {lean}`ρ'.res ι` is attached to {lean}`P` along {lean}`j`.
+-/
 theorem res_of_isOpenEmbedding_of_eventually
     {ρ' : ContinuousRep (Field.absoluteGaloisGroup E) K M}
     {P' : HeightOneSpectrum (𝓞 E) → K[X]} {P : HeightOneSpectrum (𝓞 F) → K[X]}
@@ -90,11 +106,13 @@ theorem res_of_isOpenEmbedding_of_eventually
     rw [← hx_P hx_Q', res_apply, ← hx_frob]
     exact hx_close x.frob rfl i
 
-/-- **Pullback of an attached representation along an open embedding.** Direct version of
-`res_of_isOpenEmbedding_of_eventually` without an auxiliary predicate `Q'`: if for most Frobenius
-data `y` over `F` every `s : H` with `j s = y.frob` lifts to a Frobenius datum `x` over `E` with
-`π x.place = y.place`, `x.frob = ι s`, and `P' x.place = P y.place`, then `ρ'.res ι` is attached
-to `P` along `j`. -/
+/-- *Pullback of an attached representation along an open embedding.* Direct version of
+{name}`res_of_isOpenEmbedding_of_eventually` without an auxiliary predicate $`Q'`: if for most
+Frobenius data $`y` over {lean}`F` every $`s : H` with $`j(s)` equal to the Frobenius element of
+$`y` lifts to a Frobenius datum $`x` over {lean}`E` with $`\pi` mapping the place of $`x` to the
+place of $`y`, the Frobenius element of $`x` equal to $`\iota(s)`, and the equality of $`P'` at the
+place of $`x` with $`P` at the place of $`y`, then {lean}`ρ'.res ι` is attached to {lean}`P` along
+{lean}`j`. -/
 theorem res_of_isOpenEmbedding
     {ρ' : ContinuousRep (Field.absoluteGaloisGroup E) K M}
     {P' : HeightOneSpectrum (𝓞 E) → K[X]} {P : HeightOneSpectrum (𝓞 F) → K[X]}

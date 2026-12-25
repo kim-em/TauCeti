@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.IntegralNormOne
 public import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.RootsOfUnity
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral norm-one points in quadratic cyclotomic composita
 
@@ -17,10 +19,14 @@ value greater than three to an even cyclotomic field, the integral points of the
 torus are precisely the powers of the cyclotomic generator. In particular, triviality of a
 character on the integral principal points can be tested on one root of unity.
 
-This is the integral-point calculation of `New.Data.exists_zeta_pow_eq_of_isIntegral` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean at `72fead1`. It uses
+This is the integral-point calculation of
+[New.Data.exists\_zeta\_pow\_eq\_of\_isIntegral][ChosenPlaces-201] in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). It uses
 Kronecker's theorem and the cyclotomic compositum calculation of
-`IsPrimitiveRoot.eq_pow_of_mem_sup_adjoin_of_sq_eq_oddPrimeDiscriminant`.
+{name}`IsPrimitiveRoot.eq_pow_of_mem_sup_adjoin_of_sq_eq_oddPrimeDiscriminant`.
+
+[ChosenPlaces-201]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L201
 -/
 
 public section
@@ -29,9 +35,10 @@ open IntermediateField NumberField NumberField.IsCMField TauCeti.Multiquadratic
 
 namespace IsPrimitiveRoot
 
-/-- Let `E = ℚ(ζ, √D)` be a CM number field, where `ζ` is primitive of positive even order `n`
-and `D` is the discriminant of absolute value `p` for a prime `p > 3`. Its integral elements
-of norm one to the maximal real subfield are exactly the powers `ζ ^ k` with `k < n`. -/
+/-- Let $`E = \mathbb{Q}(\zeta, \sqrt{D})` be a CM number field, where {lean}`ζ` is primitive of
+positive even order {lean}`n` and $`D` is the discriminant of absolute value {lean}`p` for a prime
+$`p > 3`. Its integral elements of norm one to the maximal real subfield are exactly the powers
+$`\zeta^k` with $`k < n`. -/
 theorem exists_pow_eq_iff_isIntegral_and_mul_complexConj_eq_one
     {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
     {n p : ℕ} [NeZero n]

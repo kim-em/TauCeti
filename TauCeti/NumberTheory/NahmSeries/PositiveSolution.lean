@@ -16,65 +16,74 @@ import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Continuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
 import TauCeti.LinearAlgebra.Matrix.PosDef.CoordinateBound
 import TauCeti.NumberTheory.Real.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive solution of the Nahm equations
 
-For a positive definite real matrix `A` indexed by a finite type `ι`, the unsigned Nahm equations
-`1 - x i = ∏ j, x j ^ A i j` have exactly one solution `x` in the open unit cube `(0, 1) ^ ι`
-(`TauCeti.existsUnique_nahmEq`, a lemma of Vlasenko and Zwegers). The entries of `A` need not be
-rational, and uniqueness only needs `A` positive semidefinite. This *positive solution*
-`TauCeti.nahmSolution A` governs the asymptotics of the Nahm sum of `A` as `q → 1`, and its
-coordinates carry the Bloch class and the dilogarithm value attached to `A`.
+For a positive definite real matrix $`A` indexed by a finite type $`\iota`, the unsigned Nahm
+equations $`1 - x_i = \prod_j x_j^{A_{ij}}` have exactly one solution $`x` in the open unit cube
+$`(0, 1)^{\iota}` ({forward}`TauCeti.existsUnique_nahmEq`, a lemma of Vlasenko and Zwegers). The
+entries of $`A` need not be rational, and uniqueness only needs $`A` positive semidefinite. This
+_positive solution_ {forward}`TauCeti.nahmSolution` of $`A` governs the asymptotics of the Nahm sum
+of $`A` as $`q \to 1`, and its coordinates carry the Bloch class and the dilogarithm value attached
+to $`A`.
 
 ## Main definitions
 
-* `TauCeti.nahmSolution A`: the positive solution of the unsigned Nahm equations of `A`.
+* {forward}`TauCeti.nahmSolution` of $`A`: the positive solution of the unsigned Nahm equations of
+  $`A`.
 
 ## Main results
 
-* `TauCeti.NahmEq.unique`: for positive semidefinite `A` the unsigned Nahm equations have at most
-  one solution.
-* `TauCeti.exists_nahmEq`: for positive definite `A` they have a solution.
-* `TauCeti.existsUnique_nahmEq`: existence and uniqueness together.
-* `TauCeti.nahmEq_nahmSolution`, `TauCeti.NahmEq.eq_nahmSolution`: the positive solution solves
-  the equations, and every solution is the positive solution;
-  `TauCeti.nahmEq_iff_eq_nahmSolution_of_existsUnique` characterises it whenever the equations
-  have exactly one solution.
-* `TauCeti.nahmSolution_reindex`: the positive solution is covariant under permutations of the
-  coordinates.
-* `TauCeti.nahmSolution_one`, `TauCeti.nahmSolution_two`: for the scalar matrices `1` and `2` the
-  positive solution is constant, equal to `1 / 2` and to the inverse `φ⁻¹` of the golden ratio.
-* `TauCeti.nahmSolution_half`, `TauCeti.nahmSolution_map_half`: for the `1 × 1` matrix `1 / 2`,
-  real or rational, the positive solution is `1 - φ⁻¹ = φ⁻²`, and
-  `TauCeti.positiveRootLift_two_nahmSolution_map_half`: its nonnegative square root is `φ⁻¹`.
+* {forward}`TauCeti.NahmEq.unique`: for positive semidefinite $`A` the unsigned Nahm equations have
+  at most one solution.
+* {forward}`TauCeti.exists_nahmEq`: for positive definite $`A` they have a solution.
+* {forward}`TauCeti.existsUnique_nahmEq`: existence and uniqueness together.
+* {forward}`TauCeti.nahmEq_nahmSolution`, {forward}`TauCeti.NahmEq.eq_nahmSolution`: the positive
+  solution solves the equations, and every solution is the positive solution;
+  {forward}`TauCeti.nahmEq_iff_eq_nahmSolution_of_existsUnique` characterises it whenever the
+  equations have exactly one solution.
+* {forward}`TauCeti.nahmSolution_reindex`: the positive solution is covariant under permutations of
+  the coordinates.
+* {forward}`TauCeti.nahmSolution_one`, {forward}`TauCeti.nahmSolution_two`: for the scalar matrices
+  $`1` and $`2` the positive solution is constant, equal to $`1 / 2` and to the inverse
+  $`\varphi^{-1}` of the golden ratio.
+* {forward}`TauCeti.nahmSolution_half`, {forward}`TauCeti.nahmSolution_map_half`: for the
+  $`1 \times 1` matrix $`1 / 2`, real or rational, the positive solution is
+  $`1 - \varphi^{-1} = \varphi^{-2}`, and
+  {forward}`TauCeti.positiveRootLift_two_nahmSolution_map_half`: its nonnegative square root is
+  $`\varphi^{-1}`.
 
 ## Implementation notes
 
-Write `x = exp (-s)` with `s` in the open positive orthant. By
-`TauCeti.nahmEq_iff_log_one_sub_eq` the equations become `A s + log (1 - exp (-s)) = 0`, the
-equations for a critical point of the *Nahm potential*
-`V(s) = sᵀ A s / 2 + ∑ i, Li₂(exp (-s i))`, whose partial derivatives are
-`(A s) i + log (1 - exp (-s i))`.
+Write $`x = \exp (-s)` with $`s` in the open positive orthant. By
+{name}`TauCeti.nahmEq_iff_log_one_sub_eq` the equations become $`A s + \log(1 - \exp(-s)) = 0`, the
+equations for a critical point of the _Nahm potential_
+$`V(s) = s^{T} A s / 2 + \sum_i \operatorname{Li}_2(\exp(-s_i))`, whose partial derivatives are
+$`(A s)_i + \log(1 - \exp(-s_i))`.
 
-* For uniqueness, if `x` and `y` are solutions then `u = log x` and `v = log y` satisfy
-  `(u - v)ᵀ A (u - v) = ∑ i, (u i - v i) (log (1 - x i) - log (1 - y i))`. Every term on the
-  right is at most zero, as `log` is increasing and `t ↦ log (1 - t)` is decreasing, while the
-  left side is at least zero. So every term vanishes, which forces `x i = y i`.
-* For existence, `V` is continuous, since `Li₂` is continuous along the real line, and coercive
-  on the closed orthant `0 ≤ s`, since `Li₂(exp (-t)) ≥ 0` for `t ≥ 0` and
-  `‖s‖ ^ 2 ≤ (sᵀ A s) trace A⁻¹`. So `V` has a minimum on the closed orthant. The derivative
-  `log (1 - exp (-t))` of `t ↦ Li₂(exp (-t))` tends to `-∞` as `t → 0⁺`, so by the strict
-  first-derivative test moving a vanishing coordinate inward decreases `V`: the minimum lies in
-  the open orthant, where the partial derivatives of `V` vanish.
+* For uniqueness, if $`x` and $`y` are solutions then $`u = \log x` and $`v = \log y` satisfy
+  $`(u - v)^{T} A (u - v) = \sum_i (u_i - v_i)(\log(1 - x_i) - \log(1 - y_i))`. Every term on the
+  right is at most zero, as $`\log` is increasing and $`t \mapsto \log (1 - t)` is decreasing, while
+  the left side is at least zero. So every term vanishes, which forces $`x_i = y_i`.
+* For existence, $`V` is continuous, since $`\operatorname{Li}_2` is continuous along the real line,
+  and coercive on the closed orthant $`0 \le s`, since $`\operatorname{Li}_2(\exp(-t)) \ge 0` for
+  $`t \ge 0` and $`\|s\|^2 \le (s^{T} A s) \operatorname{trace}(A^{-1})`. So $`V` has a minimum on
+  the closed orthant. The derivative $`\log (1 - \exp (-t))` of
+  $`t \mapsto \operatorname{Li}_2(\exp(-t))` tends to $`-\infty` as $`t \to 0^+`, so by the strict
+  first-derivative test moving a vanishing coordinate inward decreases $`V`: the minimum lies in the
+  open orthant, where the partial derivatives of $`V` vanish.
 
 ## References
 
-* M. Vlasenko, S. Zwegers, *Nahm's conjecture: asymptotic computations and counterexamples*,
+* M. Vlasenko, S. Zwegers, _Nahm's conjecture: asymptotic computations and counterexamples_,
   Commun. Number Theory Phys. 5 (2011), Lemma 2.1.
 * F. Calegari, S. Garoufalidis, D. Zagier, *Bloch groups, algebraic K-theory, units, and Nahm's
   Conjecture*, Ann. Sci. Éc. Norm. Supér. 56 (2023), §7.1.
-* D. Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry
+* D. Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and Geometry
   II*, Springer (2007), Chapter II, §3A.
 -/
 
@@ -90,7 +99,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {A : Matrix ι ι ℝ} {x y :
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the positive solution.** For a positive semidefinite real matrix `A` the
+/-- *Uniqueness of the positive solution.* For a positive semidefinite real matrix {lean}`A` the
 unsigned Nahm equations have at most one solution in the open unit cube. -/
 theorem NahmEq.unique (hA : A.PosSemidef) (hx : NahmEq A x) (hy : NahmEq A y) : x = y := by
   rw [nahmEq_iff_log_one_sub_eq] at hx hy
@@ -116,7 +125,8 @@ theorem NahmEq.unique (hA : A.PosSemidef) (hx : NahmEq A x) (hy : NahmEq A y) : 
 
 /-! ### The one-variable term of the Nahm potential -/
 
-/-- The function `t ↦ Li₂(exp (-t))`, the one-variable term of the Nahm potential. -/
+/-- The function $`t \mapsto \operatorname{Li}_2(\exp(-t))`, the one-variable term of the Nahm
+potential. -/
 private noncomputable def dilogExpNeg (t : ℝ) : ℝ :=
   (polylog 2 (Real.exp (-t) : ℂ)).re
 
@@ -126,15 +136,18 @@ private lemma continuous_dilogExpNeg : Continuous dilogExpNeg :=
 private lemma dilogExpNeg_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ dilogExpNeg t :=
   polylog_ofReal_re_nonneg 2 (Real.exp_pos _).le (Real.exp_le_one_iff.2 (neg_nonpos.2 ht))
 
-/-- For `t > 0` the derivative of `t ↦ Li₂(exp (-t))` is `log (1 - exp (-t))`. -/
+/-- For $`t > 0` the derivative of $`t \mapsto \operatorname{Li}_2(\exp(-t))` is
+$`\log (1 - \exp (-t))`. -/
 private lemma hasDerivAt_dilogExpNeg {t : ℝ} (ht : 0 < t) :
     HasDerivAt dilogExpNeg (Real.log (1 - Real.exp (-t))) t := by
   refine ((hasDerivAt_polylog_two_ofReal_re (sub_pos.1 (Real.one_sub_exp_neg_pos ht))
     (Real.exp_pos _).ne').comp t (hasDerivAt_neg t).exp).congr_deriv ?_
   field_simp
 
-/-- Where `σ + t > 0`, the increment `t a + t² b / 2 + Li₂(e^{-(σ + t)}) - Li₂(e^{-σ})` of the Nahm
-potential along a coordinate line has derivative `a + t b + log (1 - exp (-(σ + t)))` in `t`. -/
+/-- Where $`\sigma + t > 0`, the increment
+$`t a + t^2 b / 2 + \operatorname{Li}_2(e^{-(\sigma + t)}) - \operatorname{Li}_2(e^{-\sigma})` of
+the Nahm potential along a coordinate line has derivative
+$`a + t b + \log (1 - \exp (-(\sigma + t)))` in {lean}`t`. -/
 private lemma hasDerivAt_increment (a b : ℝ) {σ t : ℝ} (ht : 0 < σ + t) :
     HasDerivAt (fun t ↦ t * a + t ^ 2 * b / 2 + (dilogExpNeg (σ + t) - dilogExpNeg σ))
       (a + t * b + Real.log (1 - Real.exp (-(σ + t)))) t := by
@@ -144,8 +157,9 @@ private lemma hasDerivAt_increment (a b : ℝ) {σ t : ℝ} (ht : 0 < σ + t) :
   push_cast
   ring
 
-/-- If `t = 0` minimises the increment `t a + t² b / 2 + Li₂(e^{-(σ + t)}) - Li₂(e^{-σ})` of the
-Nahm potential along a coordinate line over `t ≥ -σ`, then `σ > 0`. -/
+/-- If $`t = 0` minimises the increment
+$`t a + t^2 b / 2 + \operatorname{Li}_2(e^{-(\sigma + t)}) - \operatorname{Li}_2(e^{-\sigma})` of
+the Nahm potential along a coordinate line over $`t \ge -\sigma`, then $`\sigma > 0`. -/
 private lemma pos_of_forall_nonneg {a b σ : ℝ} (hσ : 0 ≤ σ)
     (h : ∀ t, 0 ≤ σ + t → 0 ≤ t * a + t ^ 2 * b / 2 + (dilogExpNeg (σ + t) - dilogExpNeg σ)) :
     0 < σ := by
@@ -173,9 +187,10 @@ private lemma pos_of_forall_nonneg {a b σ : ℝ} (hσ : 0 ≤ σ)
   norm_num at ht h0
   linarith
 
-/-- If `t = 0` minimises the increment `t a + t² b / 2 + Li₂(e^{-(σ + t)}) - Li₂(e^{-σ})` of the
-Nahm potential along a coordinate line over `t ≥ -σ` and `σ > 0`, then its derivative
-`a + log (1 - exp (-σ))` at `t = 0` vanishes. -/
+/-- If $`t = 0` minimises the increment
+$`t a + t^2 b / 2 + \operatorname{Li}_2(e^{-(\sigma + t)}) - \operatorname{Li}_2(e^{-\sigma})` of
+the Nahm potential along a coordinate line over $`t \ge -\sigma` and $`\sigma > 0`, then its
+derivative $`a + \log (1 - \exp (-\sigma))` at $`t = 0` vanishes. -/
 private lemma add_log_one_sub_exp_neg_eq_zero {a b σ : ℝ} (hσ : 0 < σ)
     (h : ∀ t, 0 ≤ σ + t → 0 ≤ t * a + t ^ 2 * b / 2 + (dilogExpNeg (σ + t) - dilogExpNeg σ)) :
     a + Real.log (1 - Real.exp (-σ)) = 0 := by
@@ -187,9 +202,9 @@ private lemma add_log_one_sub_exp_neg_eq_zero {a b σ : ℝ} (hσ : 0 < σ)
 
 /-! ### The Nahm potential and existence -/
 
-/-- The Nahm potential `V(s) = sᵀ A s / 2 + ∑ i, Li₂(exp (-s i))`. Its critical points in the open
-positive orthant are the points `s = -log x` for the solutions `x` of the unsigned Nahm
-equations. -/
+/-- The Nahm potential $`V(s) = s^{T} A s / 2 + \sum_i \operatorname{Li}_2(\exp(-s_i))`. Its
+critical points in the open positive orthant are the points $`s = -\log x` for the solutions $`x` of
+the unsigned Nahm equations. -/
 private noncomputable def nahmPotential (A : Matrix ι ι ℝ) (s : ι → ℝ) : ℝ :=
   s ⬝ᵥ A *ᵥ s / 2 + ∑ i, dilogExpNeg (s i)
 
@@ -198,7 +213,8 @@ private lemma continuous_nahmPotential (A : Matrix ι ι ℝ) : Continuous (nahm
   unfold nahmPotential
   fun_prop
 
-/-- The Nahm potential along the line through `s` in the direction of the `i`-th coordinate. -/
+/-- The Nahm potential along the line through {lean}`s` in the direction of the {lean}`i`-th
+coordinate. -/
 private lemma nahmPotential_add_smul_single [DecidableEq ι] (hA : A.IsSymm) (s : ι → ℝ) (i : ι)
     (t : ℝ) :
     nahmPotential A (s + t • Pi.single i 1) = nahmPotential A s +
@@ -240,7 +256,7 @@ private lemma exists_isMinOn_nahmPotential (hA : A.PosDef) :
   rw [Real.norm_eq_abs]
   exact Real.abs_le_sqrt ((sq (s i)).trans_le (hsi.trans (hss.trans hqT)))
 
-/-- **Existence of the positive solution.** For a positive definite real matrix `A` the unsigned
+/-- *Existence of the positive solution.* For a positive definite real matrix {lean}`A` the unsigned
 Nahm equations have a solution in the open unit cube. -/
 theorem exists_nahmEq (hA : A.PosDef) : ∃ x, NahmEq A x := by
   classical
@@ -263,9 +279,9 @@ theorem exists_nahmEq (hA : A.PosDef) : ∃ x, NahmEq A x := by
   rw [hAs]
   linarith [add_log_one_sub_exp_neg_eq_zero (hpos i) (key i)]
 
-/-- **Existence and uniqueness of the positive solution** (Vlasenko–Zwegers). For a positive
-definite real matrix `A` the unsigned Nahm equations `1 - x i = ∏ j, x j ^ A i j` have exactly
-one solution in the open unit cube. -/
+/-- *Existence and uniqueness of the positive solution* (Vlasenko–Zwegers). For a positive definite
+real matrix {lean}`A` the unsigned Nahm equations $`1 - x_i = \prod_j x_j^{A_{ij}}` have exactly one
+solution in the open unit cube. -/
 theorem existsUnique_nahmEq (hA : A.PosDef) : ∃! x, NahmEq A x :=
   let ⟨x, hx⟩ := exists_nahmEq hA
   ⟨x, hx, fun _ hy ↦ hy.unique hA.posSemidef hx⟩
@@ -273,41 +289,41 @@ theorem existsUnique_nahmEq (hA : A.PosDef) : ∃! x, NahmEq A x :=
 /-! ### The positive solution -/
 
 open scoped Classical in
-/-- The *positive solution* of the unsigned Nahm equations of a real matrix `A`: the unique point
-`x` of the open unit cube with `1 - x i = ∏ j, x j ^ A i j` when there is exactly one, as for
-positive definite `A` (`TauCeti.nahmEq_nahmSolution`), and `0` otherwise. -/
+/-- The _positive solution_ of the unsigned Nahm equations of a real matrix {lean}`A`: the unique
+point $`x` of the open unit cube with $`1 - x_i = \prod_j x_j^{A_{ij}}` when there is exactly one,
+as for positive definite {lean}`A` ({forward}`TauCeti.nahmEq_nahmSolution`), and $`0` otherwise. -/
 noncomputable def nahmSolution (A : Matrix ι ι ℝ) : ι → ℝ :=
   if h : ∃! x, NahmEq A x then h.exists.choose else 0
 
-/-- When the unsigned Nahm equations of `A` have exactly one solution, `TauCeti.nahmSolution A`
-is that solution. -/
+/-- When the unsigned Nahm equations of {lean}`A` have exactly one solution,
+{lean}`TauCeti.nahmSolution A` is that solution. -/
 theorem nahmEq_nahmSolution_of_existsUnique (h : ∃! x, NahmEq A x) :
     NahmEq A (nahmSolution A) := by
   rw [nahmSolution, dite_eq_left h]
   exact h.exists.choose_spec
 
-/-- When the unsigned Nahm equations of `A` do not have exactly one solution,
-`TauCeti.nahmSolution A` is the junk value `0`. -/
+/-- When the unsigned Nahm equations of {lean}`A` do not have exactly one solution,
+{lean}`TauCeti.nahmSolution A` is the junk value $`0`. -/
 @[simp]
 theorem nahmSolution_of_not_existsUnique (h : ¬∃! x, NahmEq A x) : nahmSolution A = 0 := by
   rw [nahmSolution, dite_eq_right h]
 
-/-- The coordinates of `TauCeti.nahmSolution A` are nonnegative, for every real matrix `A`: they
-lie in the open unit cube or are the junk value `0`. -/
+/-- The coordinates of {lean}`TauCeti.nahmSolution A` are nonnegative, for every real matrix
+{lean}`A`: they lie in the open unit cube or are the junk value $`0`. -/
 theorem nahmSolution_nonneg (A : Matrix ι ι ℝ) (i : ι) : 0 ≤ nahmSolution A i := by
   by_cases h : ∃! x, NahmEq A x
   · exact ((nahmEq_nahmSolution_of_existsUnique h).pos i).le
   · simp [nahmSolution_of_not_existsUnique h]
 
-/-- The coordinates of `TauCeti.nahmSolution A` are less than `1`, for every real matrix `A`: they
-lie in the open unit cube or are the junk value `0`. -/
+/-- The coordinates of {lean}`TauCeti.nahmSolution A` are less than $`1`, for every real matrix
+{lean}`A`: they lie in the open unit cube or are the junk value $`0`. -/
 theorem nahmSolution_lt_one (A : Matrix ι ι ℝ) (i : ι) : nahmSolution A i < 1 := by
   by_cases h : ∃! x, NahmEq A x
   · exact (nahmEq_nahmSolution_of_existsUnique h).lt_one i
   · simp [nahmSolution_of_not_existsUnique h]
 
-/-- When the unsigned Nahm equations of `A` have exactly one solution, a point solves them exactly
-when it is `TauCeti.nahmSolution A`. -/
+/-- When the unsigned Nahm equations of {lean}`A` have exactly one solution, a point solves them
+exactly when it is {lean}`TauCeti.nahmSolution A`. -/
 theorem nahmEq_iff_eq_nahmSolution_of_existsUnique (h : ∃! y, NahmEq A y) :
     NahmEq A x ↔ x = nahmSolution A :=
   ⟨fun hx ↦ h.unique hx (nahmEq_nahmSolution_of_existsUnique h),
@@ -329,7 +345,7 @@ theorem nahmEq_iff_eq_nahmSolution (hA : A.PosDef) : NahmEq A x ↔ x = nahmSolu
   nahmEq_iff_eq_nahmSolution_of_existsUnique (existsUnique_nahmEq hA)
 
 /-- The positive solution is covariant under a simultaneous permutation of the rows and columns
-of `A`. -/
+of {lean}`A`. -/
 @[simp]
 theorem nahmSolution_reindex (e : ι ≃ κ) (A : Matrix ι ι ℝ) :
     nahmSolution (A.submatrix e.symm e.symm) = nahmSolution A ∘ e.symm := by
@@ -344,8 +360,8 @@ theorem nahmSolution_reindex (e : ι ≃ κ) (A : Matrix ι ι ℝ) :
 
 /-! ### Examples -/
 
-/-- For an identity matrix the Nahm equations decouple into `1 - x i = x i`, so the positive
-solution is `1 / 2` in every coordinate. -/
+/-- For an identity matrix the Nahm equations decouple into $`1 - x_i = x_i`, so the positive
+solution is $`1 / 2` in every coordinate. -/
 @[simp]
 theorem nahmSolution_one [DecidableEq ι] : nahmSolution (1 : Matrix ι ι ℝ) = fun _ ↦ 1 / 2 := by
   have h : NahmEq (1 : Matrix ι ι ℝ) fun _ ↦ 1 / 2 := by
@@ -355,8 +371,9 @@ theorem nahmSolution_one [DecidableEq ι] : nahmSolution (1 : Matrix ι ι ℝ) 
   exact (h.eq_nahmSolution PosSemidef.one).symm
 
 open scoped goldenRatio in
-/-- For the scalar matrix `2` the Nahm equations decouple into `1 - x i = x i ^ 2`, so the
-positive solution is the inverse `φ⁻¹ = (√5 - 1) / 2` of the golden ratio in every coordinate. -/
+/-- For the scalar matrix $`2` the Nahm equations decouple into $`1 - x i = x i^2`, so the positive
+solution is the inverse $`\varphi^{-1} = (\sqrt{5} - 1) / 2` of the golden ratio in every
+coordinate. -/
 @[simp]
 theorem nahmSolution_two [DecidableEq ι] : nahmSolution (2 : Matrix ι ι ℝ) = fun _ ↦ φ⁻¹ := by
   have h₁ : 1 - φ⁻¹ = φ⁻¹ ^ (2 : ℝ) := by
@@ -369,15 +386,16 @@ theorem nahmSolution_two [DecidableEq ι] : nahmSolution (2 : Matrix ι ι ℝ) 
   exact (h.eq_nahmSolution (PosSemidef.ofNat 2)).symm
 
 open scoped goldenRatio in
-/-- For the `1 × 1` matrix `A = 1 / 2` the positive solution is `x = 1 - φ⁻¹ = φ⁻² = (3 - √5) / 2`,
-the square of the inverse of the golden ratio. -/
+/-- For the $`1 \times 1` matrix $`A = 1 / 2` the positive solution is
+$`x = 1 - \varphi^{-1} = \varphi^{-2} = (3 - \sqrt{5}) / 2`, the square of the inverse of the golden
+ratio. -/
 theorem nahmSolution_half : nahmSolution !![(1 / 2 : ℝ)] = fun _ ↦ 1 - φ⁻¹ :=
   (nahmEq_half_one_sub_goldenRatio_inv.eq_nahmSolution
     ((Matrix.posDef_fin_one_iff _).2 (by norm_num)).posSemidef).symm
 
 open scoped goldenRatio in
-/-- The rational `1 × 1` matrix `A = 1 / 2` has the positive solution `1 - φ⁻¹ = φ⁻²`
-(`TauCeti.nahmSolution_half`). -/
+/-- The rational $`1 \times 1` matrix $`A = 1 / 2` has the positive solution
+$`1 - \varphi^{-1} = \varphi^{-2}` ({name}`TauCeti.nahmSolution_half`). -/
 theorem nahmSolution_map_half :
     nahmSolution (!![(1 / 2 : ℚ)].map ((↑) : ℚ → ℝ)) = fun _ ↦ 1 - φ⁻¹ := by
   rw [← nahmSolution_half]
@@ -388,8 +406,9 @@ theorem nahmSolution_map_half :
   simp
 
 open scoped goldenRatio in
-/-- For `A = 1 / 2` and `d = 2` the positive root lift of the positive solution `1 - φ⁻¹ = φ⁻²` is
-its nonnegative square root `φ⁻¹`, not `-φ⁻¹`. -/
+/-- For $`A = 1 / 2` and $`d = 2` the positive root lift of the positive solution
+$`1 - \varphi^{-1} = \varphi^{-2}` is its nonnegative square root $`\varphi^{-1}`, not
+$`-\varphi^{-1}`. -/
 theorem positiveRootLift_two_nahmSolution_map_half :
     positiveRootLift 2 (nahmSolution (!![(1 / 2 : ℚ)].map ((↑) : ℚ → ℝ))) = fun _ ↦ φ⁻¹ := by
   rw [nahmSolution_map_half]

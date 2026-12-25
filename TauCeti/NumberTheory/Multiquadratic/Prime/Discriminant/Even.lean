@@ -9,33 +9,36 @@ public import Mathlib.Algebra.Order.Ring.Basic
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.NormNum.IsSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even prime discriminants
 
-The prime discriminants are the fundamental discriminants divisible by exactly one prime: the
-odd ones `p* = (-1)^((p - 1) / 2) p`, developed in
-`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic`, and the three even ones treated
-here. Each even prime discriminant is four times a squarefree radicand:
+The prime discriminants are the fundamental discriminants divisible by exactly one prime: the odd
+ones $`p^* = (-1)^{(p - 1) / 2} p`, developed in
+{module -checked}`TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic`, and the three even
+ones treated here. Each even prime discriminant is four times a squarefree radicand:
 
-* `-4`, represented by the squarefree radicand `-1`;
-* `8`, represented by the squarefree radicand `2`;
-* `-8`, represented by the squarefree radicand `-2`.
+* $`-4`, represented by the squarefree radicand $`-1`;
+* $`8`, represented by the squarefree radicand $`2`;
+* $`-8`, represented by the squarefree radicand $`-2`.
 
-The quotient `D / 4` is the radicand whose square root generates the same quadratic field
-`ℚ(√D)`. These are the `2`-adic factors in the factorization of a fundamental discriminant into
-prime discriminants.
+The quotient $`D / 4` is the radicand whose square root generates the same quadratic field
+$`\mathbb{Q}(\sqrt{D})`. These are the $`2`-adic factors in the factorization of a fundamental
+discriminant into prime discriminants.
 
 ## Main definitions and results
 
-* `TauCeti.Multiquadratic.IsEvenPrimeDiscriminant`: membership in the finite set
-  `{-4, 8, -8}`.
-* `TauCeti.Multiquadratic.evenPrimeDiscriminantRadicand`: the radicand `D / 4`.
-* `TauCeti.Multiquadratic.evenPrimeDiscriminant_eq_four_mul_radicand`: reconstructs `D`
+* {forward}`TauCeti.Multiquadratic.IsEvenPrimeDiscriminant`: membership in the finite set
+  {lean}`({-4, 8, -8} : Finset ℤ)`.
+* {forward}`TauCeti.Multiquadratic.evenPrimeDiscriminantRadicand`: the radicand $`D / 4`.
+* {forward}`TauCeti.Multiquadratic.evenPrimeDiscriminant_eq_four_mul_radicand`: reconstructs $`D`
   from its radicand for the three even prime discriminants.
-* `TauCeti.Multiquadratic.squarefree_evenPrimeDiscriminantRadicand`: the radicand is
+* {forward}`TauCeti.Multiquadratic.squarefree_evenPrimeDiscriminantRadicand`: the radicand is
   squarefree.
-* `TauCeti.Multiquadratic.not_isSquare_evenPrimeDiscriminantRadicand_rat`: the associated
+* {forward}`TauCeti.Multiquadratic.not_isSquare_evenPrimeDiscriminantRadicand_rat`: the associated
   rational radicand is not a square.
 -/
 
@@ -43,11 +46,11 @@ public section
 
 namespace TauCeti.Multiquadratic
 
-/-- The three even prime discriminants: `-4`, `8`, and `-8`. -/
+/-- The three even prime discriminants: $`-4`, $`8`, and $`-8`. -/
 @[expose] def IsEvenPrimeDiscriminant (D : ℤ) : Prop :=
   D = -4 ∨ D = 8 ∨ D = -8
 
-/-- The defining disjunction for `IsEvenPrimeDiscriminant`. -/
+/-- The defining disjunction for {name}`IsEvenPrimeDiscriminant`. -/
 theorem isEvenPrimeDiscriminant_iff {D : ℤ} :
     IsEvenPrimeDiscriminant D ↔ D = -4 ∨ D = 8 ∨ D = -8 :=
   Iff.rfl
@@ -64,8 +67,8 @@ theorem isEvenPrimeDiscriminant_iff {D : ℤ} :
     IsEvenPrimeDiscriminant (-8) :=
   Or.inr (Or.inr rfl)
 
-/-- The squarefree radicand associated to an even prime discriminant. For `D = -4, 8, -8`
-this gives respectively `-1, 2, -2`. -/
+/-- The squarefree radicand associated to an even prime discriminant. For $`D = -4, 8, -8`
+this gives respectively $`-1, 2, -2`. -/
 def evenPrimeDiscriminantRadicand (D : ℤ) : ℤ :=
   D / 4
 
@@ -86,8 +89,8 @@ theorem evenPrimeDiscriminant_eq_four_mul_radicand {D : ℤ} (hD : IsEvenPrimeDi
     D = 4 * evenPrimeDiscriminantRadicand D := by
   rcases hD with rfl | rfl | rfl <;> simp
 
-/-- The associated squarefree radicand of an even prime discriminant is one of `-1`, `2`,
-or `-2`. -/
+/-- The associated squarefree radicand of an even prime discriminant is one of $`-1`, $`2`,
+or $`-2`. -/
 theorem evenPrimeDiscriminantRadicand_eq_neg_one_or_eq_two_or_eq_neg_two {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) :
     evenPrimeDiscriminantRadicand D = -1 ∨
@@ -95,7 +98,7 @@ theorem evenPrimeDiscriminantRadicand_eq_neg_one_or_eq_two_or_eq_neg_two {D : �
         evenPrimeDiscriminantRadicand D = -2 := by
   rcases hD with rfl | rfl | rfl <;> simp
 
-/-- The absolute value of the radicand attached to an even prime discriminant is `1` or `2`. -/
+/-- The absolute value of the radicand attached to an even prime discriminant is $`1` or $`2`. -/
 theorem evenPrimeDiscriminantRadicand_natAbs_eq_one_or_two {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) : (evenPrimeDiscriminantRadicand D).natAbs = 1 ∨
       (evenPrimeDiscriminantRadicand D).natAbs = 2 := by
@@ -115,8 +118,8 @@ theorem squarefree_evenPrimeDiscriminantRadicand {D : ℤ} (hD : IsEvenPrimeDisc
 theorem two_dvd_evenPrimeDiscriminant {D : ℤ} (hD : IsEvenPrimeDiscriminant D) : (2 : ℤ) ∣ D := by
   rcases hD with rfl | rfl | rfl <;> norm_num
 
-/-- The radicand attached to an even prime discriminant is congruent to `-1` or `2`
-modulo `4`. -/
+/-- The radicand attached to an even prime discriminant is congruent to $`-1` or $`2`
+modulo $`4`. -/
 theorem evenPrimeDiscriminantRadicand_mod_four_eq_three_or_two {D : ℤ}
     (hD : IsEvenPrimeDiscriminant D) :
     evenPrimeDiscriminantRadicand D % 4 = 3 ∨
@@ -128,17 +131,17 @@ theorem not_isSquare_evenPrimeDiscriminantRadicand_rat {D : ℤ} (hD : IsEvenPri
     ¬ IsSquare (evenPrimeDiscriminantRadicand D : ℚ) := by
   rcases hD with rfl | rfl | rfl <;> norm_num
 
-/-- The discriminant `-4` gives the radicand `-1`. -/
+/-- The discriminant $`-4` gives the radicand $`-1`. -/
 theorem evenPrimeDiscriminantRadicand_eq_neg_one_iff {D : ℤ} (hD : IsEvenPrimeDiscriminant D) :
     evenPrimeDiscriminantRadicand D = -1 ↔ D = -4 := by
   rcases hD with rfl | rfl | rfl <;> norm_num
 
-/-- The discriminant `8` gives the radicand `2`. -/
+/-- The discriminant $`8` gives the radicand $`2`. -/
 theorem evenPrimeDiscriminantRadicand_eq_two_iff {D : ℤ} (hD : IsEvenPrimeDiscriminant D) :
     evenPrimeDiscriminantRadicand D = 2 ↔ D = 8 := by
   rcases hD with rfl | rfl | rfl <;> norm_num
 
-/-- The discriminant `-8` gives the radicand `-2`. -/
+/-- The discriminant $`-8` gives the radicand $`-2`. -/
 theorem evenPrimeDiscriminantRadicand_eq_neg_two_iff {D : ℤ} (hD : IsEvenPrimeDiscriminant D) :
     evenPrimeDiscriminantRadicand D = -2 ↔ D = -8 := by
   rcases hD with rfl | rfl | rfl <;> norm_num

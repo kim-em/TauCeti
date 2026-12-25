@@ -19,52 +19,61 @@ import TauCeti.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.Analysis.SpecialFunctions.QPochhammer.Bounds
 import TauCeti.LinearAlgebra.Matrix.PosDef.CoordinateBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic Nahm sum
 
-Let `D = (A, B, C)` be a real analytic Nahm datum (`TauCeti.NahmDatum ℝ ι`): `A` is positive
-definite, and `Q(n) = ½ nᵀ A n + B ⬝ᵥ n + C` is its quadratic exponent. The *Nahm sum* of `D` is
+Let $`D = (A, B, C)` be a real analytic Nahm datum ({forward_lean}`TauCeti.NahmDatum ℝ ι`): $`A` is
+positive definite, and $`Q(n) = \frac{1}{2} n^{T} A n + B \cdot n + C` is its quadratic exponent.
+The _Nahm sum_ of $`D` is
 
-  `f_{A,B,C}(τ) = ∑_{n ∈ ℕ^ι} e(Q(n) τ) / ∏ i, (q; q)_{n i}`,  `q = e(τ)`,  `e(s) = exp(2πis)`,
+  $`f_{A,B,C}(\tau) = \sum_{n \in \mathbb{N}^{\iota}} e(Q(n) \tau) / \prod_{i} (q; q)_{n_i}`,
+  $`q = e(\tau)`, $`e(s) = \exp(2\pi i s)`,
 
-for `τ` in the upper half-plane. Its numerators are `e(Q(n) τ)` rather than powers of `q`, since
-`Q(n)` is a real number: `f_{A,B,C}` is a function of `τ` that in general does not factor through
-`q`.
+for $`\tau` in the upper half-plane. Its numerators are $`e(Q(n) \tau)` rather than powers of $`q`,
+since $`Q(n)` is a real number: $`f_{A,B,C}` is a function of $`\tau` that in general does not
+factor through $`q`.
 
-The sum converges absolutely, and normally on every compact subset of the upper half-plane, so it
-is holomorphic there. On a horizontal strip `y₀ ≤ im τ ≤ y₁` with `0 < y₀` the norm `e^{-2π y Q(n)}`
-of the numerator is at most `e^{-2π y₀ Q(n)} + e^{-2π y₁ Q(n)}`, whatever the sign of `Q(n)`, and
-the denominators are bounded below by `(1 - ρ) ^ (∑ i, n i)` with `ρ = e^{-2π y₀} < 1`. Positive
-definiteness of `A` makes `Q(n)` grow quadratically in `n`, so `e^{-c Q(n)}` beats every such
-geometric factor (`TauCeti.summable_exp_neg_quadraticExponent`).
+The sum converges absolutely, and normally on every compact subset of the upper half-plane, so it is
+holomorphic there. On a horizontal strip $`y_0 \le im \tau \le y_1` with $`0 < y_0` the norm
+$`e^{-2\pi y Q(n)}` of the numerator is at most $`e^{-2\pi y_0 Q(n)} + e^{-2\pi y_1 Q(n)}`, whatever
+the sign of $`Q(n)`, and the denominators are bounded below by $`(1 - \rho)^{\sum_{i} n_i}` with
+$`\rho = e^{-2\pi y_0} < 1`. Positive definiteness of $`A` makes $`Q(n)` grow quadratically in $`n`,
+so $`e^{-c Q(n)}` beats every such geometric factor
+({forward}`TauCeti.summable_exp_neg_quadraticExponent`).
 
-The constant `C` only contributes the factor `e(C τ)`, so `f_{A,B,C}(τ) = e(Cτ) f_{A,B,0}(τ)`. In
-rank zero the sum is `e(C τ)`. Simultaneous permutation of the coordinates of `D` does not change
-the sum, and the sum of a block diagonal datum is the product of the sums of the blocks.
+The constant $`C` only contributes the factor $`e(C \tau)`, so
+$`f_{A,B,C}(\tau) = e(C\tau) f_{A,B,0}(\tau)`. In rank zero the sum is $`e(C \tau)`. Simultaneous
+permutation of the coordinates of $`D` does not change the sum, and the sum of a block diagonal
+datum is the product of the sums of the blocks.
 
 ## Main definitions
 
-* `TauCeti.nahmSummand D n τ`: the term `e(Q(n) τ) / ∏ i, (q; q)_{n i}` of the Nahm sum.
-* `TauCeti.analyticNahmSum D τ`: the Nahm sum `f_{A,B,C}(τ)`.
+* {forward_lean}`TauCeti.nahmSummand D n τ`: the term $`e(Q(n) \tau) / \prod_{i} (q; q)_{n_i}`
+  of the Nahm sum.
+* {forward_lean}`TauCeti.analyticNahmSum D τ`: the Nahm sum $`f_{A,B,C}(\tau)`.
 
 ## Main results
 
-* `TauCeti.summable_exp_neg_quadraticExponent`: for positive definite `A`, the Gaussian series
-  `∑_{n ∈ ℕ^ι} e^{-Q(n)}` converges, whatever `B` and `C`.
-* `TauCeti.summable_norm_nahmSummand`, `TauCeti.summable_nahmSummand`,
-  `TauCeti.hasSum_nahmSummand`: the Nahm sum converges absolutely on the upper half-plane.
-* `TauCeti.exists_summable_forall_norm_nahmSummand_le_of_isCompact`: it converges normally on
-  every compact subset of the upper half-plane.
-* `TauCeti.hasSumLocallyUniformlyOn_nahmSummand`, `TauCeti.differentiableOn_analyticNahmSum`: it
-  converges locally uniformly, and its sum is holomorphic on the upper half-plane.
-* `TauCeti.analyticNahmSum_mk_eq_cexp_mul`: `f_{A,B,C}(τ) = e(Cτ) f_{A,B,0}(τ)`.
-* `TauCeti.analyticNahmSum_reindex`, `TauCeti.analyticNahmSum_blockSum`: invariance under
-  permutations, and multiplicativity for block diagonal data.
+* {forward}`TauCeti.summable_exp_neg_quadraticExponent`: for positive definite $`A`, the Gaussian
+  series $`\sum_{n \in \mathbb{N}^{\iota}} e^{-Q(n)}` converges, whatever $`B` and $`C`.
+* {forward}`TauCeti.summable_norm_nahmSummand`, {forward}`TauCeti.summable_nahmSummand`,
+  {forward}`TauCeti.hasSum_nahmSummand`: the Nahm sum converges absolutely on the upper half-plane.
+* {forward}`TauCeti.exists_summable_forall_norm_nahmSummand_le_of_isCompact`: it converges normally
+  on every compact subset of the upper half-plane.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_nahmSummand`,
+  {forward}`TauCeti.differentiableOn_analyticNahmSum`: it converges locally uniformly, and its sum
+  is holomorphic on the upper half-plane.
+* {forward}`TauCeti.analyticNahmSum_mk_eq_cexp_mul`: $`f_{A,B,C}(\tau) = e(C\tau) f_{A,B,0}(\tau)`.
+* {forward}`TauCeti.analyticNahmSum_reindex`, {forward}`TauCeti.analyticNahmSum_blockSum`:
+  invariance under permutations, and multiplicativity for block diagonal data.
 
 ## References
 
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, Ramanujan J. 55
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, Ramanujan J. 55
   (2021), equation (12).
 * F. Calegari, S. Garoufalidis and D. Zagier, *Bloch groups, algebraic K-theory, units, and
   Nahm's conjecture*, Ann. Sci. Éc. Norm. Supér. 56 (2023), §7.1, equation (40).
@@ -82,9 +91,10 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-! ### Gaussian sums of a positive definite quadratic exponent -/
 
-/-- **Gaussian sums of a positive definite quadratic exponent converge.** If `A` is a positive
-definite real matrix, then `∑_{n ∈ ℕ^ι} exp (-Q(n))` converges for the quadratic exponent
-`Q(n) = ½ nᵀ A n + B ⬝ᵥ n + C`, whatever `B` and `C`. -/
+/-- *Gaussian sums of a positive definite quadratic exponent converge.* If {lean}`A` is a positive
+definite real matrix, then $`\sum_{n \in \mathbb{N}^{\iota}} \exp (-Q(n))` converges for the
+quadratic exponent $`Q(n) = \frac{1}{2} n^{T} A n + B \cdot n + C`, whatever {lean}`B` and
+{lean}`C`. -/
 theorem summable_exp_neg_quadraticExponent {A : Matrix ι ι ℝ} (hA : A.PosDef) (B : ι → ℝ)
     (C : ℝ) :
     Summable fun n : ι → ℕ ↦ Real.exp (-quadraticExponent A B C fun i ↦ (n i : ℝ)) := by
@@ -123,8 +133,9 @@ theorem summable_exp_neg_quadraticExponent {A : Matrix ι ι ℝ} (hA : A.PosDef
 
 /-! ### The Nahm summand -/
 
-/-- The term of index `n` of the analytic Nahm sum of `D`: `e(Q(n) τ) / ∏ i, (q; q)_{n i}` with
-`q = e(τ)`, where `e(s) = exp (2πis)` and `Q` is the quadratic exponent of `D`. -/
+/-- The term of index {lean}`n` of the analytic Nahm sum of {lean}`D`:
+$`e(Q(n) \tau) / \prod_{i} (q; q)_{n_i}` with $`q = e(\tau)`, where $`e(s) = \exp(2\pi i s)` and
+$`Q` is the quadratic exponent of {lean}`D`. -/
 noncomputable def nahmSummand (D : NahmDatum ℝ ι) (n : ι → ℕ) (τ : ℂ) : ℂ :=
   cexp (2 * π * I * ((quadraticExponent D.A D.B D.C (fun i ↦ (n i : ℝ)) : ℝ) : ℂ) * τ) /
     ∏ i, qPochhammer (cexp (2 * π * I * τ)) (cexp (2 * π * I * τ)) (n i)
@@ -135,10 +146,11 @@ theorem nahmSummand_def (D : NahmDatum ℝ ι) (n : ι → ℕ) (τ : ℂ) :
         ∏ i, qPochhammer (cexp (2 * π * I * τ)) (cexp (2 * π * I * τ)) (n i) :=
   (rfl)
 
-/-- The analytic Nahm sum `f_{A,B,C}(τ) = ∑_{n ∈ ℕ^ι} e(Q(n) τ) / ∏ i, (q; q)_{n i}` of a real
-analytic Nahm datum, with `q = e(τ)`. It converges for `0 < im τ`
-(`TauCeti.hasSum_nahmSummand`), and is holomorphic there
-(`TauCeti.differentiableOn_analyticNahmSum`). -/
+/-- The analytic Nahm sum
+$`f_{A,B,C}(\tau) = \sum_{n \in \mathbb{N}^{\iota}} e(Q(n) \tau) / \prod_{i} (q; q)_{n_i}` of a real
+analytic Nahm datum, with $`q = e(\tau)`. It converges for {lean}`0 < im τ`
+({forward}`TauCeti.hasSum_nahmSummand`), and is holomorphic there
+({forward}`TauCeti.differentiableOn_analyticNahmSum`). -/
 noncomputable def analyticNahmSum (D : NahmDatum ℝ ι) (τ : ℂ) : ℂ :=
   ∑' n : ι → ℕ, nahmSummand D n τ
 
@@ -146,7 +158,8 @@ theorem analyticNahmSum_def (D : NahmDatum ℝ ι) (τ : ℂ) :
     analyticNahmSum D τ = ∑' n : ι → ℕ, nahmSummand D n τ :=
   (rfl)
 
-/-- The norm of the Nahm summand is `exp (-2π (im τ) Q(n)) / ∏ i, ‖(q; q)_{n i}‖`. -/
+/-- The norm of the Nahm summand is
+$`\exp(-2\pi \operatorname{im}(\tau) Q(n)) / \prod_{i} \|(q; q)_{n_i}\|`. -/
 theorem norm_nahmSummand (D : NahmDatum ℝ ι) (n : ι → ℕ) (τ : ℂ) :
     ‖nahmSummand D n τ‖ =
       Real.exp (-(2 * π * τ.im) * quadraticExponent D.A D.B D.C (fun i ↦ (n i : ℝ))) /
@@ -156,8 +169,8 @@ theorem norm_nahmSummand (D : NahmDatum ℝ ι) (n : ι → ℕ) (τ : ℂ) :
   congr 2
   ring
 
-/-- **A summable majorant on horizontal strips.** For `0 < y₀`, the Nahm summands are dominated,
-uniformly for `y₀ ≤ im τ ≤ y₁`, by a summable family. -/
+/-- *A summable majorant on horizontal strips.* For $`0 < y_0`, the Nahm summands are dominated,
+uniformly for $`y_0 \le im \tau \le y_1`, by a summable family. -/
 theorem exists_summable_forall_norm_nahmSummand_le (D : NahmDatum ℝ ι) {y₀ : ℝ} (hy₀ : 0 < y₀)
     (y₁ : ℝ) :
     ∃ u : (ι → ℕ) → ℝ, Summable u ∧
@@ -206,7 +219,7 @@ theorem exists_summable_forall_norm_nahmSummand_le (D : NahmDatum ℝ ι) {y₀ 
   exact (one_sub_pow_le_qPochhammer (Real.exp_pos _).le hρ₁.le (Real.exp_pos _).le hρ₁.le
     (n i)).trans (qPochhammer_le_norm_of_norm_le hq hρ₁.le hq hρ₁.le (n i))
 
-/-- **Normal convergence on compact sets.** On every compact subset of the upper half-plane, the
+/-- *Normal convergence on compact sets.* On every compact subset of the upper half-plane, the
 Nahm summands are dominated by a summable family. -/
 theorem exists_summable_forall_norm_nahmSummand_le_of_isCompact (D : NahmDatum ℝ ι) {K : Set ℂ}
     (hK : IsCompact K) (hKH : K ⊆ upperHalfPlaneSet) :
@@ -218,7 +231,7 @@ theorem exists_summable_forall_norm_nahmSummand_le_of_isCompact (D : NahmDatum �
   obtain ⟨u, hu, hle⟩ := exists_summable_forall_norm_nahmSummand_le D (hKH h₀) τ₁.im
   exact ⟨u, hu, fun n τ hτ ↦ hle n τ (isMinOn_iff.1 hmin τ hτ) (isMaxOn_iff.1 hmax τ hτ)⟩
 
-/-- **The Nahm sum converges absolutely** on the upper half-plane. -/
+/-- *The Nahm sum converges absolutely* on the upper half-plane. -/
 theorem summable_norm_nahmSummand (D : NahmDatum ℝ ι) {τ : ℂ} (hτ : 0 < τ.im) :
     Summable fun n ↦ ‖nahmSummand D n τ‖ := by
   obtain ⟨u, hu, hle⟩ := exists_summable_forall_norm_nahmSummand_le D hτ τ.im
@@ -234,7 +247,7 @@ theorem hasSum_nahmSummand (D : NahmDatum ℝ ι) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n ↦ nahmSummand D n τ) (analyticNahmSum D τ) :=
   (summable_nahmSummand D hτ).hasSum
 
-/-- **The Nahm sum converges locally uniformly** on the upper half-plane. -/
+/-- *The Nahm sum converges locally uniformly* on the upper half-plane. -/
 theorem hasSumLocallyUniformlyOn_nahmSummand (D : NahmDatum ℝ ι) :
     HasSumLocallyUniformlyOn (nahmSummand D) (analyticNahmSum D) upperHalfPlaneSet := by
   rw [hasSumLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn,
@@ -244,7 +257,7 @@ theorem hasSumLocallyUniformlyOn_nahmSummand (D : NahmDatum ℝ ι) :
   rw [funext (analyticNahmSum_def D)]
   exact tendstoUniformlyOn_tsum hu fun n τ hτ ↦ hle n τ hτ
 
-/-- Each Nahm summand is holomorphic on the upper half-plane, where `‖q‖ < 1`. -/
+/-- Each Nahm summand is holomorphic on the upper half-plane, where $`\|q\| < 1`. -/
 theorem differentiableOn_nahmSummand (D : NahmDatum ℝ ι) (n : ι → ℕ) :
     DifferentiableOn ℂ (nahmSummand D n) upperHalfPlaneSet := by
   rw [funext (nahmSummand_def D n)]
@@ -252,7 +265,7 @@ theorem differentiableOn_nahmSummand (D : NahmDatum ℝ ι) (n : ι → ℕ) :
   have hq : ‖cexp (2 * π * I * τ)‖ < 1 := UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨τ, hτ⟩
   exact Finset.prod_ne_zero_iff.2 fun i _ ↦ qPochhammer_ne_zero_of_norm_lt_one hq hq.le (n i)
 
-/-- **The Nahm sum is holomorphic** on the upper half-plane. -/
+/-- *The Nahm sum is holomorphic* on the upper half-plane. -/
 theorem differentiableOn_analyticNahmSum (D : NahmDatum ℝ ι) :
     DifferentiableOn ℂ (analyticNahmSum D) upperHalfPlaneSet :=
   (hasSumLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn.mp
@@ -262,7 +275,8 @@ theorem differentiableOn_analyticNahmSum (D : NahmDatum ℝ ι) :
 
 /-! ### The constant term, rank zero, permutations and block sums -/
 
-/-- The constant `C` of the quadratic exponent contributes the factor `e(C τ)` to each summand. -/
+/-- The constant {lean}`C` of the quadratic exponent contributes the factor $`e(C \tau)` to each
+summand. -/
 theorem nahmSummand_mk_eq_cexp_mul (A : Matrix ι ι ℝ) (B : ι → ℝ) (C : ℝ) (hA : A.PosDef)
     (n : ι → ℕ) (τ : ℂ) :
     nahmSummand ⟨A, B, C, hA⟩ n τ = cexp (2 * π * I * C * τ) * nahmSummand ⟨A, B, 0, hA⟩ n τ := by
@@ -272,21 +286,22 @@ theorem nahmSummand_mk_eq_cexp_mul (A : Matrix ι ι ℝ) (B : ι → ℝ) (C : 
   congr 2
   ring
 
-/-- **The constant-shift formula** `f_{A,B,C}(τ) = e(C τ) f_{A,B,0}(τ)`. -/
+/-- *The constant-shift formula* $`f_{A,B,C}(\tau) = e(C \tau) f_{A,B,0}(\tau)`. -/
 theorem analyticNahmSum_mk_eq_cexp_mul (A : Matrix ι ι ℝ) (B : ι → ℝ) (C : ℝ) (hA : A.PosDef)
     (τ : ℂ) :
     analyticNahmSum ⟨A, B, C, hA⟩ τ =
       cexp (2 * π * I * C * τ) * analyticNahmSum ⟨A, B, 0, hA⟩ τ := by
   simp only [analyticNahmSum_def, nahmSummand_mk_eq_cexp_mul A B C, tsum_mul_left]
 
-/-- In rank zero the Nahm sum is `e(C τ)`. -/
+/-- In rank zero the Nahm sum is $`e(C \tau)`. -/
 @[simp]
 theorem analyticNahmSum_of_isEmpty [IsEmpty ι] (D : NahmDatum ℝ ι) (τ : ℂ) :
     analyticNahmSum D τ = cexp (2 * π * I * D.C * τ) := by
   rw [analyticNahmSum_def, tsum_eq_single default fun n hn ↦ (hn (Subsingleton.elim _ _)).elim]
   simp [nahmSummand_def]
 
-/-- Permuting the coordinates of `D` amounts to permuting the coordinates of the index `n`. -/
+/-- Permuting the coordinates of {lean}`D` amounts to permuting the coordinates of the index
+{lean}`n`. -/
 @[simp]
 theorem nahmSummand_reindex (e : ι ≃ κ) (D : NahmDatum ℝ ι) (n : κ → ℕ) (τ : ℂ) :
     nahmSummand (D.reindex e) n τ = nahmSummand D (n ∘ e) τ := by
@@ -317,7 +332,7 @@ theorem nahmSummand_blockSum (D : NahmDatum ℝ ι) (D' : NahmDatum ℝ κ) (n :
   congr 2
   ring
 
-/-- **The Nahm sum of a block diagonal datum** is the product of the Nahm sums of the blocks. -/
+/-- *The Nahm sum of a block diagonal datum* is the product of the Nahm sums of the blocks. -/
 theorem analyticNahmSum_blockSum (D : NahmDatum ℝ ι) (D' : NahmDatum ℝ κ) {τ : ℂ}
     (hτ : 0 < τ.im) :
     analyticNahmSum (D.blockSum D') τ = analyticNahmSum D τ * analyticNahmSum D' τ := by

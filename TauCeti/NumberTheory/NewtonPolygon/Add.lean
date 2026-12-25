@@ -7,41 +7,45 @@ module
 
 public import TauCeti.NumberTheory.NewtonPolygon.Basic
 public import TauCeti.RingTheory.PowerSeries.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polygons of sums
 
 The coefficient heights of a sum satisfy the ultrametric inequality
-`min (v (coeff n f)) (v (coeff n g)) ≤ v (coeff n (f + g))`
-(`PowerSeries.min_addValuation_coeff_le_addValuation_coeff_add`). Passing to lower convex
-envelopes, the Newton polygon of `f + g` lies above the lower convex envelope of the pointwise
-minimum of the Newton polygons of `f` and `g`, and hence above every common convex lower bound of
+$`\min(v(\operatorname{coeff}(n, f)), v(\operatorname{coeff}(n, g))) \le v(\operatorname{coeff}(n, f + g))`
+({name}`PowerSeries.min_addValuation_coeff_le_addValuation_coeff_add`). Passing to lower convex
+envelopes, the Newton polygon of $`f + g` lies above the lower convex envelope of the pointwise
+minimum of the Newton polygons of $`f` and $`g`, and hence above every common convex lower bound of
 the two polygons. These are the lower bounds used to control the Newton polygon of a perturbation.
 
 The pointwise minimum of the two polygons is generally not convex, and it is not a lower bound
-for the polygon of the sum. For example, over a field the polygons of `1` and `X ^ 2` are both
-infinite at the index one, while the polygon of `1 + X ^ 2` is finite there.
+for the polygon of the sum. For example, over a field the polygons of $`1` and $`X^2` are both
+infinite at the index one, while the polygon of $`1 + X^2` is finite there.
 
-The inequality cannot be improved to an equality: cancellation in `f + g` can raise any
-coefficient height, as for `f + (-f) = 0`. For power series both summands are assumed to have
+The inequality cannot be improved to an equality: cancellation in $`f + g` can raise any
+coefficient height, as for $`f + (-f) = 0`. For power series both summands are assumed to have
 admissible coefficient heights, and then so does the sum. Without that hypothesis the statement
 fails: an inadmissible summand has the all-infinite fallback polygon, although a sum such as
-`f + (1 - f) = 1` can have a finite polygon.
+$`f + (1 - f) = 1` can have a finite polygon.
 
 ## Main results
 
-* `PowerSeries.isAdmissible_addValuation_coeff_add`: a sum of power series with admissible
+* {forward}`PowerSeries.isAdmissible_addValuation_coeff_add`: a sum of power series with admissible
   coefficient heights has admissible coefficient heights.
-* `PowerSeries.lowerConvexEnvelope_inf_le_newtonPolygon_add` and
-  `Polynomial.lowerConvexEnvelope_inf_le_newtonPolygon_add`: the Newton polygon of a sum lies
-  above the lower convex envelope of the pointwise minimum of the Newton polygons of the
+* {forward}`PowerSeries.lowerConvexEnvelope_inf_le_newtonPolygon_add` and
+  {forward}`Polynomial.lowerConvexEnvelope_inf_le_newtonPolygon_add`: the Newton polygon of a sum
+  lies above the lower convex envelope of the pointwise minimum of the Newton polygons of the
   summands.
-* `PowerSeries.le_newtonPolygon_add` and `Polynomial.le_newtonPolygon_add`: a common convex lower
-  bound of the Newton polygons of two summands lies below the Newton polygon of their sum.
+* {forward}`PowerSeries.le_newtonPolygon_add` and {forward}`Polynomial.le_newtonPolygon_add`: a
+  common convex lower bound of the Newton polygons of two summands lies below the Newton polygon of
+  their sum.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 

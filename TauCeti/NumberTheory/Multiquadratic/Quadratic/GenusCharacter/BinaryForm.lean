@@ -10,39 +10,51 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Reflection
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Dirichlet
 import TauCeti.Data.Int.DivMod
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters attached to fundamental divisors
 
 A product of prime-discriminant characters defines a genus character for forms whose
-discriminant is the product of those factors and a cofactor congruent to `0` or `1` modulo four,
+discriminant is the product of those factors and a cofactor congruent to $`0` or $`1` modulo four,
 provided at most one factor is even. Its value on a form is the character at any represented
 integer coprime to the product. It vanishes precisely when the content obstructs such a
 representation. This applies to imprimitive forms and to square or zero discriminants.
 Invertible substitutions preserve the character, and scaling a form multiplies its character by
 the character of the scalar.
 
-`binaryFormGenusChar` gives a total integer-valued character with the same evaluation rule on
-that domain. Its definition gives precedence to a represented value with character `1`.
+{forward (full := TauCeti.Multiquadratic.binaryFormGenusChar)}`binaryFormGenusChar` gives a total
+integer-valued character with the same evaluation rule on that domain. Its definition gives
+precedence to a represented value with character $`1`.
 
 ## Main results
 
-* `isGenusChar_genusChar`: the bundled product character is a genus character on the
-  fundamental-divisor domain.
-* `binaryFormGenusChar_eq_binaryQuadraticFormGenusChar`: comparison of the total character
-  with the bundled form character.
-* `binaryFormGenusChar_eq_of_represents`: evaluation at any coprime represented integer.
-* `binaryFormGenusChar_eq_zero_iff`: the content criterion for prime-discriminant indices.
-* `binaryFormGenusChar_eq_zero_iff_of_prod_ne_zero`: the criterion for any nonzero product.
-* `binaryFormGenusChar_principalForm`: the character is `1` on every principal form.
-* `binaryFormGenusChar_congr_of_exists_eval_iff`: forms representing the same integers have
-  the same total character, without restrictions on the indices.
-* `binaryFormGenusChar_smul`, `binaryFormGenusChar_reflected`, and `binaryFormGenusChar_smul'`:
+* {forward (full := TauCeti.Multiquadratic.isGenusChar_genusChar)}`isGenusChar_genusChar`: the
+  bundled product character is a genus character on the fundamental-divisor domain.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_eq_binaryQuadraticFormGenusChar)}`binaryFormGenusChar_eq_binaryQuadraticFormGenusChar`:
+  comparison of the total character with the bundled form character.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_eq_of_represents)}`binaryFormGenusChar_eq_of_represents`:
+  evaluation at any coprime represented integer.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_eq_zero_iff)}`binaryFormGenusChar_eq_zero_iff`:
+  the content criterion for prime-discriminant indices.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_eq_zero_iff_of_prod_ne_zero)}`binaryFormGenusChar_eq_zero_iff_of_prod_ne_zero`:
+  the criterion for any nonzero product.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_principalForm)}`binaryFormGenusChar_principalForm`:
+  the character is $`1` on every principal form.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_congr_of_exists_eval_iff)}`binaryFormGenusChar_congr_of_exists_eval_iff`:
+  forms representing the same integers have the same total character, without restrictions on the
+  indices.
+* {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_smul)}`binaryFormGenusChar_smul`,
+  {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_reflected)}`binaryFormGenusChar_reflected`,
+  and
+  {forward (full := TauCeti.Multiquadratic.binaryFormGenusChar_smul')}`binaryFormGenusChar_smul'`:
   proper invariance, reflection invariance, and the scaling law.
 
 ## References
 
-* B. Gross, W. Kohnen, and D. Zagier, *Heegner points and derivatives of L-series. II*,
+* B. Gross, W. Kohnen, and D. Zagier, _Heegner points and derivatives of L-series. II_,
   Ch. I §2, pp. 508–509.
 -/
 
@@ -54,9 +66,9 @@ namespace TauCeti.Multiquadratic
 
 open BinaryQuadraticForm
 
-/-- The product of the characters of the prime discriminants in `t` is a genus character
-for a form of discriminant `(∏ P ∈ t, P) * e` if at most one factor is even and the cofactor
-`e` is a discriminant modulo four. -/
+/-- The product of the characters of the prime discriminants in {lean}`t` is a genus character
+for a form of discriminant {lean}`(∏ P ∈ t, P) * e` if at most one factor is even and the cofactor
+{lean}`e` is a discriminant modulo four. -/
 theorem isGenusChar_genusChar {t : Finset ℤ}
     (ht : ∀ P ∈ t, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ t, ∀ P' ∈ t, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -84,9 +96,9 @@ theorem isGenusChar_genusChar {t : Finset ℤ}
   · rw [← hfactor]
     exact hcop.of_prod_right _ hP
 
-/-- The form character associated to `t` is `1` if the form represents an integer coprime to
-the product with character `1`, `-1` if it represents a coprime integer but none with character
-`1`, and `0` if it represents no coprime integer. -/
+/-- The form character associated to {lean}`t` is $`1` if the form represents an integer coprime to
+the product with character $`1`, $`-1` if it represents a coprime integer but none with character
+$`1`, and $`0` if it represents no coprime integer. -/
 noncomputable def binaryFormGenusChar (t : Finset ℤ) (Q : BinaryQuadraticForm ℤ) : ℤ := by
   classical
   exact if ∃ x y : ℤ, IsCoprime (Q.eval x y) (∏ P ∈ t, P) ∧ genusCharFun t (Q.eval x y) = 1 then 1
@@ -100,8 +112,8 @@ theorem binaryFormGenusChar_def (t : Finset ℤ) (Q : BinaryQuadraticForm ℤ) :
       else if ∃ x y : ℤ, IsCoprime (Q.eval x y) (∏ P ∈ t, P) then -1 else 0 := by
   rfl
 
-/-- The total form character is `1` exactly when the form represents an integer coprime to
-the product of the indices whose character is `1`. -/
+/-- The total form character is $`1` exactly when the form represents an integer coprime to
+the product of the indices whose character is $`1`. -/
 theorem binaryFormGenusChar_eq_one_iff (t : Finset ℤ) (Q : BinaryQuadraticForm ℤ) :
     binaryFormGenusChar t Q = 1 ↔
       ∃ x y : ℤ, IsCoprime (Q.eval x y) (∏ P ∈ t, P) ∧
@@ -110,8 +122,8 @@ theorem binaryFormGenusChar_eq_one_iff (t : Finset ℤ) (Q : BinaryQuadraticForm
   rw [binaryFormGenusChar_def]
   split_ifs <;> simp_all
 
-/-- The total form character is `-1` exactly when the form represents an integer coprime
-to the product of the indices but no such represented integer has character `1`. -/
+/-- The total form character is $`-1` exactly when the form represents an integer coprime
+to the product of the indices but no such represented integer has character $`1`. -/
 theorem binaryFormGenusChar_eq_neg_one_iff (t : Finset ℤ) (Q : BinaryQuadraticForm ℤ) :
     binaryFormGenusChar t Q = -1 ↔
       (∃ x y : ℤ, IsCoprime (Q.eval x y) (∏ P ∈ t, P)) ∧
@@ -121,7 +133,7 @@ theorem binaryFormGenusChar_eq_neg_one_iff (t : Finset ℤ) (Q : BinaryQuadratic
   rw [binaryFormGenusChar_def]
   split_ifs <;> simp_all
 
-/-- The total form character takes only the values `1`, `-1`, and `0`. -/
+/-- The total form character takes only the values $`1`, $`-1`, and $`0`. -/
 theorem binaryFormGenusChar_eq_one_or_eq_neg_one_or_eq_zero
     (t : Finset ℤ) (Q : BinaryQuadraticForm ℤ) :
     binaryFormGenusChar t Q = 1 ∨ binaryFormGenusChar t Q = -1 ∨
@@ -160,8 +172,8 @@ the content and the product have a common nonunit factor. -/
   binaryFormGenusChar_eq_zero_iff_of_prod_ne_zero
     (prod_ne_zero_of_forall_isPrimeDiscriminant ht) Q
 
-/-- The total form character is `1` on every principal form, since it represents `1` at
-`(1, 0)`. -/
+/-- The total form character is $`1` on every principal form, since it represents $`1` at
+$`(1, 0)`. -/
 @[simp] theorem binaryFormGenusChar_principalForm (t : Finset ℤ) (D : ℤ) :
     binaryFormGenusChar t (principalForm D) = 1 := by
   rw [binaryFormGenusChar_eq_one_iff]

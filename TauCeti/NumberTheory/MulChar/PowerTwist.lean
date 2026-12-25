@@ -11,11 +11,13 @@ public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import TauCeti.Algebra.Group.Units.PowEq
 import TauCeti.NumberTheory.MulChar.Real
 
+set_option doc.verso true
+
 /-!
 # Recovering a character sum from twisted power equations
 
-The multiplicative character coefficient of the point counts of the twists of `y^d = f(x)`
-is the character sum of the values of `f`. A common bound on the discrepancies of the
+The multiplicative character coefficient of the point counts of the twists of $`y^d = f(x)`
+is the character sum of the values of $`f`. A common bound on the discrepancies of the
 twists therefore bounds the norm of the character sum.
 -/
 
@@ -43,8 +45,8 @@ private theorem sum_twist_unit_fiber {F K : Type*} [CommGroupWithZero F] [Fintyp
   rw [sum_comm]
   simp only [sum_ite_eq' _ _ _, mem_univ, ite_true, hterm, sum_const, card_univ, nsmul_eq_mul]
 
-/-- For nonzero `d` and nontrivial `χ` with `χ ^ d = 1`, the `χ`-weighted number of
-solutions to `y^d = t⁻¹a` over all unit twists is `#Fˣ * χ a`. -/
+/-- For nonzero {lean}`d` and nontrivial {lean}`χ` with $`\chi^d = 1`, the {lean}`χ`-weighted number
+of solutions to $`y^d = t^{-1}a` over all unit twists is {lean}`(Nat.card Fˣ : K) * χ a`. -/
 theorem sum_mul_natCard_twist_eq_natCard_units_mul {F K : Type*} [CommGroupWithZero F] [Fintype F]
     [DecidableEq F] [CommRing K] [IsDomain K] {d : ℕ} (hd : d ≠ 0) {χ : MulChar F K} (hχ : χ ≠ 1)
     (hdχ : χ ^ d = 1) (a : F) :
@@ -62,8 +64,9 @@ theorem sum_mul_natCard_twist_eq_natCard_units_mul {F K : Type*} [CommGroupWithZ
   simpa only [← Units.val_inv_eq_inv_val, ← Units.val_mul, Units.natCard_pow_eq_val hd] using
     sum_twist_unit_fiber χ hdχ a
 
-/-- For nonzero `d` and nontrivial `χ` with `χ ^ d = 1`, the `χ`-weighted sum of the
-centered point counts of `y^d = t⁻¹ f(x)` is `#Fˣ` times the sum of `χ (f x)`. -/
+/-- For nonzero {lean}`d` and nontrivial {lean}`χ` with $`\chi^d = 1`, the {lean}`χ`-weighted sum of
+the centered point counts of $`y^d = t^{-1} f(x)` is {lean}`Nat.card Fˣ` times the sum of
+$`\chi(f(x))`. -/
 theorem sum_mul_natCard_twist_sub_eq_natCard_units_mul_sum {α F K : Type*} [Fintype α]
     [CommGroupWithZero F] [Fintype F] [DecidableEq F] [CommRing K] [IsDomain K] {d : ℕ}
     (hd : d ≠ 0) {χ : MulChar F K} (hχ : χ ≠ 1) (hdχ : χ ^ d = 1) (f : α → F) :

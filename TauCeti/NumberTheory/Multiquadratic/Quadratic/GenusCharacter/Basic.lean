@@ -7,63 +7,72 @@ module
 
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters of a quadratic discriminant
 
-Genus theory attaches to a fundamental discriminant `D` a family of real quadratic characters, one
-for each prime discriminant occurring in a factorization `D = P₁ ⋯ P_t`
-(`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`); the products of these over subsets
-are the *genus characters* of `D`. The character `primeDiscriminantCharFun P` of a single prime
+Genus theory attaches to a fundamental discriminant $`D` a family of real quadratic characters, one
+for each prime discriminant occurring in a factorization $`D = P_1 \cdots P_t`
+({name (scope := "TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization")}`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`);
+the products of these over subsets are the _genus characters_ of $`D`. The character
+{forward_lean (ns := TauCeti.Multiquadratic)}`primeDiscriminantCharFun P` of a single prime
 discriminant is built in
-`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character`. This file defines the
-genus characters and proves the arithmetic fact that makes them characters of the class group: **an
-integer coprime to `D` and represented by the principal form of discriminant `D` has all its genus
-characters equal to `1`.**
+{module}`TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character`. This file
+defines the genus characters and proves the arithmetic fact that makes them characters of the class
+group: *an integer coprime to $`D` and represented by the principal form of discriminant $`D` has
+all its genus characters equal to $`1`.*
 
-The proof splits along the cases of the definition and is elementary. Write `D = P * Q`. If
-`P = p*` is odd and `4n = x² - D y²`, then `x² ≡ 4n (mod p)`, so `n` is a nonzero quadratic residue
-modulo `p`. If `P` is even, then `Q ≡ 1 (mod 4)` — that congruence is exactly what singles out the
-correct even prime discriminant, `24 = (-8) * (-3)` rather than `8 * 3` — and `n` is odd; dividing
-`x` by `2` turns the hypothesis into `n = u² - (P / 4) * Q * y²`, and a congruence modulo `8` pins
-`n` down to `1 (mod 4)`, to `±1 (mod 8)`, or to `1, 3 (mod 8)` respectively, which is precisely the
-triviality of `χ₄`, `χ₈` or `χ₈'` at `n`.
+The proof splits along the cases of the definition and is elementary. Write $`D = P \cdot Q`. If
+$`P = p^*` is odd and $`4n = x^2 - D y^2`, then $`x^2 \equiv 4n (\operatorname{mod}(p))`, so $`n` is
+a nonzero quadratic residue modulo $`p`. If $`P` is even, then $`Q \equiv 1 (\operatorname{mod}(4))`
+— that congruence is exactly what singles out the correct even prime discriminant,
+$`24 = (-8) \cdot (-3)` rather than $`8 \cdot 3` — and $`n` is odd; dividing $`x` by $`2` turns the
+hypothesis into $`n = u^2 - (P / 4) \cdot Q \cdot y^2`, and a congruence modulo $`8` pins $`n` down
+to $`1 (\operatorname{mod}(4))`, to $`\pm1 (\operatorname{mod}(8))`, or to
+$`1, 3 (\operatorname{mod}(8))` respectively, which is precisely the triviality of $`\chi_4`,
+$`\chi_8` or $`\chi_8'` at $`n`.
 
-Because `4 * N(z) = A² - D * B²` for every algebraic integer `z` of the quadratic field
-`K = ℚ(√d)` with `D = fundamentalDiscriminant d`
-(`exists_sq_sub_fundamentalDiscriminant_mul_sq_eq_four_mul_norm`), the relation says that a genus
-character of `D` is trivial at the norm of any algebraic integer of `K` coprime to the product of
-the prime discriminants indexing it. That is the first step towards reading the genus characters as
-characters of the narrow class group of `K`, whose independence is the lower bound `t - 1` in the
-genus-theoretic `2`-rank formula. Contrapositively, `norm_ne_of_genusCharFun_eq_neg_one` is the
-classical obstruction: an integer with a nontrivial genus character is not a norm.
+Because $`4 \cdot N(z) = A^2 - D \cdot B^2` for every algebraic integer $`z` of the quadratic field
+$`K = \mathbb{Q}(\sqrt{d})` with
+{forward_lean (ns := TauCeti.Multiquadratic)}`D = fundamentalDiscriminant d`
+({name (full := TauCeti.Multiquadratic.exists_sq_sub_fundamentalDiscriminant_mul_sq_eq_four_mul_norm)}`exists_sq_sub_fundamentalDiscriminant_mul_sq_eq_four_mul_norm`),
+the relation says that a genus character of $`D` is trivial at the norm of any algebraic integer of
+$`K` coprime to the product of the prime discriminants indexing it. That is the first step towards
+reading the genus characters as characters of the narrow class group of $`K`, whose independence is
+the lower bound $`t - 1` in the genus-theoretic $`2`-rank formula. Contrapositively,
+{forward (full := TauCeti.Multiquadratic.norm_ne_of_genusCharFun_eq_neg_one)}`norm_ne_of_genusCharFun_eq_neg_one`
+is the classical obstruction: an integer with a nontrivial genus character is not a norm.
 
-The genus characters and this relation are classical; see D. A. Cox, *Primes of the Form x² + ny²*,
-§3.B, and F. Lemmermeyer, *Reciprocity Laws: From Euler to Eisenstein*, §2.2.
+The genus characters and this relation are classical; see D. A. Cox, _Primes of the Form x² + ny²_,
+§3.B, and F. Lemmermeyer, _Reciprocity Laws: From Euler to Eisenstein_, §2.2.
 
 ## Main definitions
 
-* `TauCeti.Multiquadratic.genusCharFun`: the genus character indexed by a finite set of prime
-  discriminants, the product of the characters it contains.
+* {forward}`TauCeti.Multiquadratic.genusCharFun`: the genus character indexed by a finite set of
+  prime discriminants, the product of the characters it contains.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_of_mem_of_four_mul_eq_sq_sub_mul_sq` and
-  `TauCeti.Multiquadratic.genusCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq`: the genus-character
-  relation for a prime discriminant, and for a genus character, of a prime-discriminant
-  factorization of `D`.
-* `TauCeti.Multiquadratic.genusCharFun_mod_right'`: a genus character is a character modulo the
-  absolute value of the product of its indices.
-* `TauCeti.Multiquadratic.genusCharFun_natCast_eq_legendreSym_prod` and
-  `TauCeti.Multiquadratic.genusCharFun_natCast_eq_legendreSym`: at an odd prime a genus character
-  is the Legendre symbol of the product of its indices, and for a prime-discriminant factorization
-  of `fundamentalDiscriminant d` it is the splitting symbol `legendreSym q d`.
-* `TauCeti.Multiquadratic.genusCharFun_norm_eq_one`: a genus character of `D` is trivial at the
-  norm of an algebraic integer of `ℚ(√d)` coprime to the product of its indices, and
-  `TauCeti.Multiquadratic.norm_ne_of_genusCharFun_eq_neg_one` is the resulting obstruction;
-  `TauCeti.Multiquadratic.primeDiscriminantCharFun_norm_eq_one` and
-  `TauCeti.Multiquadratic.norm_ne_of_primeDiscriminantCharFun_eq_neg_one` are the single-index
-  cases.
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_eq_one_of_mem_of_four_mul_eq_sq_sub_mul_sq`
+  and {forward}`TauCeti.Multiquadratic.genusCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq`: the
+  genus-character relation for a prime discriminant, and for a genus character, of a
+  prime-discriminant factorization of $`D`.
+* {forward}`TauCeti.Multiquadratic.genusCharFun_mod_right'`: a genus character is a character modulo
+  the absolute value of the product of its indices.
+* {forward}`TauCeti.Multiquadratic.genusCharFun_natCast_eq_legendreSym_prod` and
+  {forward}`TauCeti.Multiquadratic.genusCharFun_natCast_eq_legendreSym`: at an odd prime a genus
+  character is the Legendre symbol of the product of its indices, and for a prime-discriminant
+  factorization of {forward_lean (ns := TauCeti.Multiquadratic)}`fundamentalDiscriminant d` it is
+  the splitting symbol $`\operatorname{legendreSym}(q, d)`.
+* {forward}`TauCeti.Multiquadratic.genusCharFun_norm_eq_one`: a genus character of $`D` is trivial
+  at the norm of an algebraic integer of $`\mathbb{Q}(\sqrt{d})` coprime to the product of its
+  indices, and {forward}`TauCeti.Multiquadratic.norm_ne_of_genusCharFun_eq_neg_one` is the resulting
+  obstruction; {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_norm_eq_one` and
+  {forward}`TauCeti.Multiquadratic.norm_ne_of_primeDiscriminantCharFun_eq_neg_one` are the
+  single-index cases.
 -/
 
 public section
@@ -76,14 +85,14 @@ namespace TauCeti.Multiquadratic
 
 /-! ### The genus characters of a fundamental discriminant -/
 
-/-- **The genus-character relation.** Let `D = ∏ P ∈ s, P` be a factorization of a discriminant
-into prime discriminants, at most one of them even, as produced by
-`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`. For each `P ∈ s`, every integer `n`
-coprime to `P` and represented by the principal form of discriminant `D`, `4n = x² - D y²`, has
-trivial character at `P`.
+/-- *The genus-character relation.* Let $`D` = {lean}`∏ P ∈ s, P` be a factorization of a
+discriminant into prime discriminants, at most one of them even, as produced by
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization")}`Int.IsFundamentalDiscr.exists_finset_primeDiscriminant`.
+For each $`P \in s`, every integer {lean}`n` coprime to {lean}`P` and represented by the principal
+form of discriminant $`D`, $`4n = x^2 - D y^2`, has trivial character at {lean}`P`.
 
-The hypothesis that at most one member of `s` is even is what makes the complementary factor
-`∏ P' ∈ s.erase P, P'` congruent to `1` modulo `4` when `P` is the even one. -/
+The hypothesis that at most one member of {lean}`s` is even is what makes the complementary factor
+{lean}`∏ P' ∈ s.erase P, P'` congruent to $`1` modulo $`4` when {lean}`P` is the even one. -/
 theorem primeDiscriminantCharFun_eq_one_of_mem_of_four_mul_eq_sq_sub_mul_sq {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -98,9 +107,9 @@ theorem primeDiscriminantCharFun_eq_one_of_mem_of_four_mul_eq_sq_sub_mul_sq {s :
   intro hPeven
   exact prod_erase_primeDiscriminant_mod_four_eq_one hs heven hP hPeven
 
-/-- The genus character indexed by a finite set `s` of prime discriminants: the product of the
-characters they carry. The genus characters of a fundamental discriminant `D` are those indexed by
-the subsets of a prime-discriminant factorization of `D`. -/
+/-- The genus character indexed by a finite set {lean}`s` of prime discriminants: the product of the
+characters they carry. The genus characters of a fundamental discriminant $`D` are those indexed by
+the subsets of a prime-discriminant factorization of $`D`. -/
 def genusCharFun (s : Finset ℤ) (n : ℤ) : ℤ := ∏ P ∈ s, primeDiscriminantCharFun P n
 
 /-- A genus character is the product of its prime-discriminant characters. -/
@@ -124,13 +133,13 @@ theorem genusCharFun_def (s : Finset ℤ) (n : ℤ) :
     genusCharFun s (m * n) = genusCharFun s m * genusCharFun s n := by
   simp [genusCharFun_def, primeDiscriminantCharFun_mul_right, Finset.prod_mul_distrib]
 
-/-- A genus character takes the value `1` at `1`. -/
+/-- A genus character takes the value $`1` at $`1`. -/
 @[simp] theorem genusCharFun_one (s : Finset ℤ) : genusCharFun s 1 = 1 := by
   simp [genusCharFun_def]
 
 /-- A genus character depends only on the residue class modulo the absolute value of the product
-of its prime-discriminant indices: each factor is a character modulo `|P|`
-(`primeDiscriminantCharFun_mod_right'`), and `P` divides that product. -/
+of its prime-discriminant indices: each factor is a character modulo $`|P|`
+({name}`primeDiscriminantCharFun_mod_right'`), and $`P` divides that product. -/
 theorem genusCharFun_mod_right' {s : Finset ℤ} {m n : ℤ}
     (h : m % (∏ P ∈ s, P).natAbs = n % (∏ P ∈ s, P).natAbs) :
     genusCharFun s m = genusCharFun s n := by
@@ -153,7 +162,7 @@ prime-discriminant indices. -/
   · rintro ⟨P, hP, hnotcop⟩
     exact ⟨P, hP, (primeDiscriminantCharFun_eq_zero_iff (hs P hP)).mpr hnotcop⟩
 
-/-- A genus character takes the values `±1` on integers coprime to the product of its
+/-- A genus character takes the values $`\pm1` on integers coprime to the product of its
 prime-discriminant indices. -/
 theorem genusCharFun_eq_one_or_eq_neg_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P) {n : ℤ}
@@ -165,7 +174,7 @@ theorem genusCharFun_eq_one_or_eq_neg_one {s : Finset ℤ}
     (Or.inl rfl)
     fun P hP => primeDiscriminantCharFun_eq_one_or_eq_neg_one (hs P hP) (hcop P hP)
 
-/-- At `-1`, the product character of prime discriminants is the sign of their product. -/
+/-- At $`-1`, the product character of prime discriminants is the sign of their product. -/
 theorem genusCharFun_neg_one_eq_sign_prod {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P) :
     genusCharFun s (-1) = (∏ P ∈ s, P).sign := by
@@ -177,10 +186,10 @@ theorem genusCharFun_neg_one_eq_sign_prod {s : Finset ℤ}
       rw [genusCharFun_def, Finset.prod_insert hP, Finset.prod_insert hP,
         primeDiscriminantCharFun_neg_one hs.1, ← genusCharFun_def, ih hs.2, Int.sign_mul]
 
-/-- **The genus characters are trivial on the values of the principal form.** For a
-prime-discriminant factorization `D = ∏ P ∈ s, P` and any subset `t ⊆ s`, the genus character
-indexed by `t` is trivial at every integer coprime to the product of the factors in `t` that the
-principal form of discriminant `D` represents. This is the arithmetic input for a future proof that
+/-- *The genus characters are trivial on the values of the principal form.* For a prime-discriminant
+factorization $`D` = {lean}`∏ P ∈ s, P` and any subset $`t \subseteq s`, the genus character indexed
+by {lean}`t` is trivial at every integer coprime to the product of the factors in {lean}`t` that the
+principal form of discriminant $`D` represents. This is the arithmetic input for a future proof that
 the genus characters descend to the class group. -/
 theorem genusCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
@@ -194,9 +203,9 @@ theorem genusCharFun_eq_one_of_four_mul_eq_sq_sub_mul_sq {s t : Finset ℤ}
 
 /-! ### Values at an odd prime -/
 
-/-- **A genus character evaluates at an odd prime as a Legendre symbol.** For a set `s` of prime
-discriminants, `genusCharFun s q = legendreSym q (∏ P ∈ s, P)` at every odd prime `q`, since each
-prime-discriminant character is the Legendre symbol of its prime discriminant. -/
+/-- *A genus character evaluates at an odd prime as a Legendre symbol.* For a set {lean}`s` of prime
+discriminants, {lean}`genusCharFun s q = legendreSym q (∏ P ∈ s, P)` at every odd prime {lean}`q`,
+since each prime-discriminant character is the Legendre symbol of its prime discriminant. -/
 theorem genusCharFun_natCast_eq_legendreSym_prod {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P) {q : ℕ} [Fact q.Prime] (hq : q ≠ 2) :
     genusCharFun s (q : ℤ) = legendreSym q (∏ P ∈ s, P) := by
@@ -205,10 +214,11 @@ theorem genusCharFun_natCast_eq_legendreSym_prod {s : Finset ℤ}
   rw [genusCharFun_def, hmap]
   exact Finset.prod_congr rfl fun P hP => primeDiscriminantCharFun_eq_legendreSym (hs P hP) hq
 
-/-- **The genus character of a quadratic discriminant is its splitting symbol.** For
-`K = ℚ(√d)` with discriminant `D = ∏ P ∈ s, P`, the genus character indexed by the whole
-factorization agrees at an odd prime `q` with `legendreSym q d`: the fundamental discriminant
-differs from `d` by the square of `1` or `2`, which the symbol does not see. -/
+/-- *The genus character of a quadratic discriminant is its splitting symbol.* For
+$`K = \mathbb{Q}(\sqrt{d})` with discriminant $`D` = {lean}`∏ P ∈ s, P`, the genus character indexed
+by the whole factorization agrees at an odd prime {lean}`q` with {lean}`legendreSym q d`: the
+fundamental discriminant differs from {lean}`d` by the square of $`1` or $`2`, which the symbol does
+not see. -/
 theorem genusCharFun_natCast_eq_legendreSym {s : Finset ℤ} {d : ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (hprod : ∏ P ∈ s, P = fundamentalDiscriminant d)
@@ -228,10 +238,12 @@ theorem genusCharFun_natCast_eq_legendreSym {s : Finset ℤ} {d : ℤ}
 
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {d : ℤ}
 
-/-- **The genus characters of a quadratic field are trivial on the norms of its integers.** Let
-`K = ℚ(√d)` with `d` squarefree and let `D = fundamentalDiscriminant d` factor as `∏ P ∈ s, P` into
-prime discriminants, at most one even. For a subset `t ⊆ s`, if the norm of an algebraic integer
-`z` of `K` is coprime to `∏ P ∈ t, P`, then the genus character indexed by `t` is trivial at it.
+/-- *The genus characters of a quadratic field are trivial on the norms of its integers.* Let
+$`K = \mathbb{Q}(\sqrt{d})` with {lean}`d` squarefree and let
+{forward_lean}`D = fundamentalDiscriminant d` factor as {lean}`∏ P ∈ s, P` into prime discriminants,
+at most one even. For a subset $`t \subseteq s`, if the norm of an algebraic integer {lean}`z` of
+{lean}`K` is coprime to {lean}`∏ P ∈ t, P`, then the genus character indexed by {lean}`t` is trivial
+at it.
 
 This theorem handles element norms. Applying genus characters to ideal-class representatives will
 require a further argument comparing representatives through principal ideals. -/
@@ -249,8 +261,9 @@ theorem genusCharFun_norm_eq_one {s t : Finset ℤ}
   rw [hprod]
   linear_combination -hAB
 
-/-- The single-index case of `genusCharFun_norm_eq_one`: the character at a prime discriminant
-`P ∈ s` is trivial at the norms of the algebraic integers of `ℚ(√d)` that are coprime to `P`. -/
+/-- The single-index case of {name}`genusCharFun_norm_eq_one`: the character at a prime discriminant
+$`P \in s` is trivial at the norms of the algebraic integers of $`\mathbb{Q}(\sqrt{d})` that are
+coprime to {lean}`P`. -/
 theorem primeDiscriminantCharFun_norm_eq_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -263,10 +276,11 @@ theorem primeDiscriminantCharFun_norm_eq_one {s : Finset ℤ}
   exact genusCharFun_norm_eq_one hs heven hprod hmin hgen hsf
     (Finset.singleton_subset_iff.mpr hP) z (by simpa using hcop)
 
-/-- **Genus characters obstruct norms.** If a genus character of the quadratic field `K = ℚ(√d)`,
-indexed by a subset `t` of a prime-discriminant factorization of its fundamental discriminant,
-takes the value `-1` at an integer `n`, then `n` is not the norm of any algebraic integer of `K`.
-This is the form in which genus theory rules out representations. -/
+/-- *Genus characters obstruct norms.* If a genus character of the quadratic field
+$`K = \mathbb{Q}(\sqrt{d})`, indexed by a subset {lean}`t` of a prime-discriminant factorization of
+its fundamental discriminant, takes the value $`-1` at an integer {lean}`n`, then {lean}`n` is not
+the norm of any algebraic integer of {lean}`K`. This is the form in which genus theory rules out
+representations. -/
 theorem norm_ne_of_genusCharFun_eq_neg_one {s t : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')
@@ -283,9 +297,9 @@ theorem norm_ne_of_genusCharFun_eq_neg_one {s t : Finset ℤ}
   rw [genusCharFun_norm_eq_one hs heven hprod hmin hgen hsf hts z hcop] at hchar
   norm_num at hchar
 
-/-- The single-index case of `norm_ne_of_genusCharFun_eq_neg_one`: an integer at which the
-character of a prime discriminant `P ∈ s` takes the value `-1` is not the norm of an algebraic
-integer of `ℚ(√d)`. -/
+/-- The single-index case of {name}`norm_ne_of_genusCharFun_eq_neg_one`: an integer at which the
+character of a prime discriminant $`P \in s` takes the value $`-1` is not the norm of an algebraic
+integer of $`\mathbb{Q}(\sqrt{d})`. -/
 theorem norm_ne_of_primeDiscriminantCharFun_eq_neg_one {s : Finset ℤ}
     (hs : ∀ P ∈ s, IsPrimeDiscriminant P)
     (heven : ∀ P ∈ s, ∀ P' ∈ s, IsEvenPrimeDiscriminant P → IsEvenPrimeDiscriminant P' → P = P')

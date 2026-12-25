@@ -13,84 +13,91 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.NumberTheory.Multiquadratic.RamifiedPrimes
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inertia and residue degree at an odd ramified prime of a multiquadratic field
 
-Let `K = ℚ(√d₁, …, √dₙ)` be a number field generated over `ℚ` by square roots `r i` of integers
-`d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p`. When `p` divides none of the `d i`
-the inertia group of `Q` is trivial (`TauCeti.Multiquadratic.inertia_eq_bot_of_forall_not_dvd`).
-This file treats the remaining odd primes, those dividing some radicand, assuming `p² ∤ dᵢ` (for
-instance, squarefree radicands). The answer is that ramification at `p` is as small as it can be,
-however many radicands `p` divides:
+Let $`K = \mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` be a number field generated over $`\mathbb{Q}`
+by square roots $`r_i` of integers $`d_i`, and let $`Q` be a prime of $`\mathcal{O} K` above an odd
+prime $`p`. When $`p` divides none of the $`d_i` the inertia group of $`Q` is trivial
+({name}`TauCeti.Multiquadratic.inertia_eq_bot_of_forall_not_dvd`). This file treats the remaining
+odd primes, those dividing some radicand, assuming $`p^2 \nmid d_i` (for instance, squarefree
+radicands). The answer is that ramification at $`p` is as small as it can be, however many radicands
+$`p` divides:
 
-* the inertia group of `Q` has at most two elements, and its only possible nontrivial element is
-  the sign change negating exactly the roots `r i` with `p ∣ dᵢ`;
-* if `p` divides some `dᵢ`, that sign change does lie in the inertia group, which therefore has
-  order `2`, and the ramification index of `Q` over `p` is `2`.
+* the inertia group of $`Q` has at most two elements, and its only possible nontrivial element is
+  the sign change negating exactly the roots $`r_i` with $`p \mid d_i`;
+* if $`p` divides some $`d_i`, that sign change does lie in the inertia group, which therefore has
+  order $`2`, and the ramification index of $`Q` over $`p` is $`2`.
 
 The upper bound is a direct computation in the style of the unramified case. An inertia element
-`τ` fixes every root of a radicand prime to `p`
-(`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`). If `p` divides both `dᵢ = p a` and
-`dⱼ = p b`, then `rᵢ rⱼ / p` squares to `a b`, which is prime to `p`, so `τ` fixes `rᵢ rⱼ / p`
-too: `τ` acts by the same sign on all the roots of radicands divisible by `p`. Hence `τ` is
-determined by that one sign. The lower bound is the ramification of `p` in `K`
-(`TauCeti.Multiquadratic.isUnramifiedIn_iff_forall_not_dvd_of_ne_two`), which forces the
-ramification index, common to all primes above `p` because `K / ℚ` is Galois, to exceed `1`.
+$`\tau` fixes every root of a radicand prime to $`p`
+({name}`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`). If $`p` divides both $`d_i = p a` and
+$`d_j = p b`, then $`r_i r_j / p` squares to $`a b`, which is prime to $`p`, so $`\tau` fixes
+$`r_i r_j / p` too: $`\tau` acts by the same sign on all the roots of radicands divisible by $`p`.
+Hence $`\tau` is determined by that one sign. The lower bound is the ramification of $`p` in $`K`
+({name}`TauCeti.Multiquadratic.isUnramifiedIn_iff_forall_not_dvd_of_ne_two`), which forces the
+ramification index, common to all primes above $`p` because $`K / \mathbb{Q}` is Galois, to exceed
+$`1`.
 
-As a consequence, the number `g` of primes above an odd ramified `p` and their common residue
-degree `f` satisfy `g · f · 2 = [K : ℚ]`.
+As a consequence, the number $`g` of primes above an odd ramified $`p` and their common residue
+degree $`f` satisfy $`g \cdot f \cdot 2 = [K : \mathbb{Q}]`.
 
-The residue degree is read off from a Frobenius `σ` at `Q`, which is determined only up to the
-inertia group: `f = 1` exactly when `σ` lies in the inertia group
-(`Ideal.inertiaDeg_eq_one_iff_mem_inertia`), and otherwise `f = 2`, since `f` divides the order
-of `σ`, which is at most `2` (`TauCeti.Multiquadratic.inertiaDeg_dvd_two`). The Frobenius acts on
-a root `r i` of a radicand prime to `p` by the Legendre symbol `(dᵢ/p)`, and on `rᵢ rⱼ / p` by
-the Legendre symbol of `(dᵢ / p) (dⱼ / p)` when `p` divides `dᵢ` and `dⱼ`. So for squarefree
-radicands, `f = 1` exactly when every radicand prime to `p` is a quadratic residue mod `p` and the
-`p`-free parts `dᵢ / p` of the radicands divisible by `p` all have the same Legendre
-symbol. Without ramification this is the criterion
-`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`.
+The residue degree is read off from a Frobenius $`\sigma` at $`Q`, which is determined only up to
+the inertia group: $`f = 1` exactly when $`\sigma` lies in the inertia group
+({name}`Ideal.inertiaDeg_eq_one_iff_mem_inertia`), and otherwise $`f = 2`, since $`f` divides the
+order of $`\sigma`, which is at most $`2` ({name}`TauCeti.Multiquadratic.inertiaDeg_dvd_two`). The
+Frobenius acts on a root $`r_i` of a radicand prime to $`p` by the Legendre symbol $`(d_i/p)`, and
+on $`r_i r_j / p` by the Legendre symbol of $`(d_i / p) (d_j / p)` when $`p` divides $`d_i` and
+$`d_j`. So for squarefree radicands, $`f = 1` exactly when every radicand prime to $`p` is a
+quadratic residue mod $`p` and the $`p`-free parts $`d_i / p` of the radicands divisible by $`p` all
+have the same Legendre symbol. Without ramification this is the criterion
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.apply_mul_apply_eq_mul_of_mem_inertia`: an inertia element acts by the
-  same sign on the roots of any two radicands divisible by `p`.
-* `TauCeti.Multiquadratic.eq_of_mem_inertia_of_ne_one` and
-  `TauCeti.Multiquadratic.card_inertia_le_two`: the inertia group has at most one nontrivial
-  element, so at most two elements.
-* `TauCeti.Multiquadratic.mem_inertia_iff`: when `p` divides some radicand, the inertia group
-  consists of the identity and the sign change negating exactly the roots of the radicands
-  divisible by `p`.
-* `TauCeti.Multiquadratic.card_inertia_eq_two` and
-  `TauCeti.Multiquadratic.ramificationIdx_eq_two`: the inertia group has order `2`, and the
-  ramification index is `2`, at an odd prime dividing some squarefree radicand.
-* `TauCeti.Multiquadratic.ramificationIdx_eq_two_iff`: for squarefree radicands, the ramification
-  index over an odd prime is `2` exactly when the prime divides some radicand (and it is `1`
-  otherwise).
-* `TauCeti.Multiquadratic.ncard_primesOver_mul_inertiaDeg_mul_two_eq_finrank`: the prime-count
-  formula `g · f · 2 = [K : ℚ]` at an odd ramified prime.
-* `TauCeti.Multiquadratic.isArithFrobAt_apply_mul_apply_eq_mul_iff`: a Frobenius changes the signs
-  of the roots of two radicands divisible by `p` together exactly when their `p`-free parts have
-  the same Legendre symbol.
-* `TauCeti.Multiquadratic.isArithFrobAt_mem_inertia_iff`: at an odd ramified prime, a Frobenius
-  lies in the inertia group exactly when every radicand prime to `p` is a quadratic residue mod `p`
-  and the `p`-free parts of the radicands divisible by `p` have equal Legendre symbols.
-* `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` and
-  `TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_of_squarefree`: the residue degree at any odd
-  prime, ramified or not, in terms of Legendre symbols.
-* `TauCeti.Multiquadratic.ncard_primesOver_mul_two_eq_finrank_iff_of_dvd`: an odd ramified prime
-  has `[K : ℚ] / 2` primes above it exactly when that Legendre-symbol criterion holds.
-* `TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_one_of_dvd` and
-  `TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_two`: under square-class independence
-  of `n` radicands, an odd prime dividing some radicand has `2ⁿ⁻¹` primes above it when that
-  criterion holds, and `2ⁿ⁻²` when it fails, so its decomposition type is `(2, 1, 2ⁿ⁻¹)` or
-  `(2, 2, 2ⁿ⁻²)`.
+* {forward}`TauCeti.Multiquadratic.apply_mul_apply_eq_mul_of_mem_inertia`: an inertia element acts
+  by the same sign on the roots of any two radicands divisible by $`p`.
+* {forward}`TauCeti.Multiquadratic.eq_of_mem_inertia_of_ne_one` and
+  {forward}`TauCeti.Multiquadratic.card_inertia_le_two`: the inertia group has at most one
+  nontrivial element, so at most two elements.
+* {forward}`TauCeti.Multiquadratic.mem_inertia_iff`: when $`p` divides some radicand, the inertia
+  group consists of the identity and the sign change negating exactly the roots of the radicands
+  divisible by $`p`.
+* {forward}`TauCeti.Multiquadratic.card_inertia_eq_two` and
+  {forward}`TauCeti.Multiquadratic.ramificationIdx_eq_two`: the inertia group has order $`2`, and
+  the ramification index is $`2`, at an odd prime dividing some squarefree radicand.
+* {forward}`TauCeti.Multiquadratic.ramificationIdx_eq_two_iff`: for squarefree radicands, the
+  ramification index over an odd prime is $`2` exactly when the prime divides some radicand (and it
+  is $`1` otherwise).
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_mul_inertiaDeg_mul_two_eq_finrank`: the
+  prime-count formula $`g \cdot f \cdot 2 = [K : \mathbb{Q}]` at an odd ramified prime.
+* {forward}`TauCeti.Multiquadratic.isArithFrobAt_apply_mul_apply_eq_mul_iff`: a Frobenius changes
+  the signs of the roots of two radicands divisible by $`p` together exactly when their $`p`-free
+  parts have the same Legendre symbol.
+* {forward}`TauCeti.Multiquadratic.isArithFrobAt_mem_inertia_iff`: at an odd ramified prime, a
+  Frobenius lies in the inertia group exactly when every radicand prime to $`p` is a quadratic
+  residue mod $`p` and the $`p`-free parts of the radicands divisible by $`p` have equal Legendre
+  symbols.
+* {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` and
+  {forward}`TauCeti.Multiquadratic.inertiaDeg_eq_two_iff_of_squarefree`: the residue degree at any
+  odd prime, ramified or not, in terms of Legendre symbols.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_mul_two_eq_finrank_iff_of_dvd`: an odd ramified
+  prime has $`[K : \mathbb{Q}] / 2` primes above it exactly when that Legendre-symbol criterion
+  holds.
+* {forward}`TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_one_of_dvd` and
+  {forward}`TauCeti.Multiquadratic.ncard_primesOver_eq_two_pow_sub_two`: under square-class
+  independence of $`n` radicands, an odd prime dividing some radicand has $`2^{n-1}` primes above it
+  when that criterion holds, and $`2^{n-2}` when it fails, so its decomposition type is
+  $`(2, 1, 2^{n-1})` or $`(2, 2, 2^{n-2})`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.B.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.B.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 -/
 
 public section
@@ -105,11 +112,12 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} {d : ι → ℤ} {r 
 
 /-! ### The action of inertia on the roots -/
 
-/-- **Inertia acts by one sign on the roots of the radicands divisible by `p`.** Let `Q` be a
-prime of `𝓞 K` above an odd prime `p`, and let `r i`, `r j` be square roots of integers `d i`,
-`d j` that are divisible by `p` but not by `p²`. Then every element `τ` of the inertia group of
-`Q` satisfies `τ (r i) * τ (r j) = r i * r j`: the root `r i * r j / p` of the integer
-`(d i / p) * (d j / p)`, which is prime to `p`, is fixed by `τ`. -/
+/-- *Inertia acts by one sign on the roots of the radicands divisible by {lean}`p`.* Let {lean}`Q`
+be a prime of {lean}`𝓞 K` above an odd prime {lean}`p`, and let {lean}`r i`, {lean}`r j` be square
+roots of integers {lean}`d i`, {lean}`d j` that are divisible by {lean}`p` but not by $`p^2`. Then
+every element {lean}`τ` of the inertia group of {lean}`Q` satisfies
+{lean}`τ (r i) * τ (r j) = r i * r j`: the root {lean}`r i * r j / p` of the integer
+{lean}`(d i / p) * (d j / p)`, which is prime to {lean}`p`, is fixed by {lean}`τ`. -/
 theorem apply_mul_apply_eq_mul_of_mem_inertia (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (hodd : p ≠ 2) {i j : ι} (hi : (p : ℤ) ∣ d i) (hi2 : ¬ (p : ℤ) ^ 2 ∣ d i)
     (hj : (p : ℤ) ∣ d j) (hj2 : ¬ (p : ℤ) ^ 2 ∣ d j) (Q : Ideal (𝓞 K)) [Q.IsPrime]
@@ -123,13 +131,14 @@ theorem apply_mul_apply_eq_mul_of_mem_inertia (hr : ∀ i, r i ^ 2 = algebraMap 
   rw [map_div₀, map_mul, map_intCast] at h
   exact (div_left_inj₀ hp0).mp h
 
-/-- **A Frobenius acts by one sign on two ramified roots exactly when their `p`-free parts have
-the same Legendre symbol.** Let `p` be an odd prime, let `r i`, `r j` be square roots of
-integers `d i`, `d j` that are divisible by `p` but not by `p²`, and let `σ` be an arithmetic
-Frobenius at a prime `Q` above `p`. Then `σ (r i) * σ (r j) = r i * r j`, that is, `σ` changes
-the signs of `r i` and `r j` together, exactly when `(d i / p | p) = (d j / p | p)`. Indeed
-`σ` acts on the square root `r i * r j / p` of the `p`-unit `(d i / p) * (d j / p)` by its
-Legendre symbol. -/
+/-- *A Frobenius acts by one sign on two ramified roots exactly when their {lean}`p`-free parts have
+the same Legendre symbol.* Let {lean}`p` be an odd prime, let {lean}`r i`, {lean}`r j` be square
+roots of integers {lean}`d i`, {lean}`d j` that are divisible by {lean}`p` but not by $`p^2`, and
+let {lean}`σ` be an arithmetic Frobenius at a prime {lean}`Q` above {lean}`p`. Then
+{lean}`σ (r i) * σ (r j) = r i * r j`, that is, {lean}`σ` changes the signs of {lean}`r i` and
+{lean}`r j` together, exactly when {lean}`legendreSym p (d i / p) = legendreSym p (d j / p)`. Indeed
+{lean}`σ` acts on the square root {lean}`r i * r j / p` of the {lean}`p`-unit
+{lean}`(d i / p) * (d j / p)` by its Legendre symbol. -/
 theorem isArithFrobAt_apply_mul_apply_eq_mul_iff (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (hodd : p ≠ 2) {i j : ι} (hi : (p : ℤ) ∣ d i) (hi2 : ¬ (p : ℤ) ^ 2 ∣ d i)
     (hj : (p : ℤ) ∣ d j) (hj2 : ¬ (p : ℤ) ^ 2 ∣ d j) (Q : Ideal (𝓞 K))
@@ -158,11 +167,12 @@ variable (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
   (hd : ∀ i, ¬ (p : ℤ) ^ 2 ∣ d i) (Q : Ideal (𝓞 K)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
 include hr htop hodd hd
 
-/-- **A nontrivial inertia element negates the roots of the radicands divisible by `p`.** Let `K`
-be generated over `ℚ` by square roots `r i` of integers `d i` with `p² ∤ d i`, and let `Q` lie over
-the odd prime `p`. A nontrivial element `τ` of the inertia group of `Q` sends `r i` to `-r i`
-whenever `p ∣ d i`. (It fixes `r i` whenever `p ∤ d i`, by
-`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`.) -/
+/-- *A nontrivial inertia element negates the roots of the radicands divisible by {lean}`p`.* Let
+{lean}`K` be generated over $`\mathbb{Q}` by square roots {lean}`r i` of integers {lean}`d i` with
+$`p^2 \nmid d i`, and let {lean}`Q` lie over the odd prime {lean}`p`. A nontrivial element {lean}`τ`
+of the inertia group of {lean}`Q` sends {lean}`r i` to {lean}`-r i` whenever $`p \mid d i`. (It
+fixes {lean}`r i` whenever $`p \nmid d i`, by
+{name}`TauCeti.Multiquadratic.apply_eq_self_of_mem_inertia`.) -/
 theorem apply_eq_neg_of_mem_inertia_of_ne_one {τ : K ≃ₐ[ℚ] K}
     (hτ : τ ∈ Q.inertia (K ≃ₐ[ℚ] K)) (hτ1 : τ ≠ 1) {i : ι} (hi : (p : ℤ) ∣ d i) :
     τ (r i) = -r i := by
@@ -178,10 +188,10 @@ theorem apply_eq_neg_of_mem_inertia_of_ne_one {τ : K ≃ₐ[ℚ] K}
     exact mul_left_cancel₀ hri h
   · exact apply_eq_self_of_mem_inertia (hr j) hodd hj Q hτ
 
-/-- **The inertia group has at most one nontrivial element.** Let `K` be generated over `ℚ` by
-square roots of integers `d i` with `p² ∤ d i`, and let `Q` lie over the odd prime `p`. Any two
-nontrivial elements of the inertia group of `Q` are equal: both negate exactly the roots of the
-radicands divisible by `p`. -/
+/-- *The inertia group has at most one nontrivial element.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of integers $`d_i` with $`p^2 \nmid d i`, and let {lean}`Q` lie over
+the odd prime {lean}`p`. Any two nontrivial elements of the inertia group of {lean}`Q` are equal:
+both negate exactly the roots of the radicands divisible by {lean}`p`. -/
 theorem eq_of_mem_inertia_of_ne_one {σ τ : K ≃ₐ[ℚ] K}
     (hσ : σ ∈ Q.inertia (K ≃ₐ[ℚ] K)) (hτ : τ ∈ Q.inertia (K ≃ₐ[ℚ] K)) (hσ1 : σ ≠ 1)
     (hτ1 : τ ≠ 1) : σ = τ := by
@@ -193,10 +203,10 @@ theorem eq_of_mem_inertia_of_ne_one {σ τ : K ≃ₐ[ℚ] K}
   · rw [apply_eq_self_of_mem_inertia (hr j) hodd hj Q hσ,
       apply_eq_self_of_mem_inertia (hr j) hodd hj Q hτ]
 
-/-- **The inertia group at an odd prime has order at most `2`.** Let `K` be generated over `ℚ` by
-square roots of integers `d i` with `p² ∤ d i`, and let `Q` lie over the odd prime `p`. Then the
-inertia group of `Q` in `Gal(K/ℚ)` has at most two elements, however many of the `d i` are
-divisible by `p`. -/
+/-- *The inertia group at an odd prime has order at most $`2`.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of integers $`d_i` with $`p^2 \nmid d i`, and let {lean}`Q` lie over
+the odd prime {lean}`p`. Then the inertia group of {lean}`Q` in $`\operatorname{Gal}(K/\mathbb{Q})`
+has at most two elements, however many of the $`d_i` are divisible by {lean}`p`. -/
 theorem card_inertia_le_two : Nat.card (Q.inertia (K ≃ₐ[ℚ] K)) ≤ 2 := by
   classical
   -- Recording whether an inertia element is the identity is injective.
@@ -211,17 +221,17 @@ theorem card_inertia_le_two : Nat.card (Q.inertia (K ≃ₐ[ℚ] K)) ≤ 2 := by
           hτ1)
   simpa using Nat.card_le_card_of_injective _ hinj
 
-/-- The ramification index of a prime above an odd prime `p` is at most `2`, when no radicand is
-divisible by `p²`. -/
+/-- The ramification index of a prime above an odd prime {lean}`p` is at most $`2`, when no radicand
+is divisible by $`p^2`. -/
 theorem ramificationIdx_le_two : Q.ramificationIdx ℤ ≤ 2 := by
   have := isGalois_rat hr htop
   rw [← Ideal.card_inertia_eq_ramificationIdx ℤ (K ≃ₐ[ℚ] K) Q]
   exact card_inertia_le_two hr htop hodd hd Q
 
 omit hd in
-/-- An odd prime dividing a squarefree radicand has ramification index greater than `1` at every
-prime above it: it ramifies in `K`, and in the Galois extension `K / ℚ` unramifiedness at one prime
-above `p` would spread to all of them. -/
+/-- An odd prime dividing a squarefree radicand has ramification index greater than $`1` at every
+prime above it: it ramifies in {lean}`K`, and in the Galois extension $`K / \mathbb{Q}`
+unramifiedness at one prime above {lean}`p` would spread to all of them. -/
 private theorem one_lt_ramificationIdx (hsf : ∀ i, Squarefree (d i)) {i : ι}
     (hi : (p : ℤ) ∣ d i) : 1 < Q.ramificationIdx ℤ := by
   have := isGalois_rat hr htop
@@ -232,10 +242,11 @@ private theorem one_lt_ramificationIdx (hsf : ∀ i, Squarefree (d i)) {i : ι}
   exact (isUnramifiedIn_iff_forall_not_dvd_of_ne_two hsf hr htop Fact.out hodd).mp hin i hi
 
 omit hd in
-/-- **The ramification index at an odd ramified prime is `2`.** Let `K` be generated over `ℚ` by
-square roots `r i` of squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd
-prime `p` dividing some `d i`. Then the ramification index of `Q` over `p` is exactly `2`, however
-many of the `d i` are divisible by `p`. -/
+/-- *The ramification index at an odd ramified prime is $`2`.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots {lean}`r i` of squarefree integers {lean}`d i`, and let {lean}`Q` be a
+prime of {lean}`𝓞 K` above an odd prime {lean}`p` dividing some {lean}`d i`. Then the ramification
+index of {lean}`Q` over {lean}`p` is exactly $`2`, however many of the {lean}`d i` are divisible by
+{lean}`p`. -/
 theorem ramificationIdx_eq_two (hsf : ∀ i, Squarefree (d i)) {i : ι}
     (hi : (p : ℤ) ∣ d i) : Q.ramificationIdx ℤ = 2 := by
   have hd (j : ι) : ¬ (p : ℤ) ^ 2 ∣ d j := fun h =>
@@ -245,10 +256,10 @@ theorem ramificationIdx_eq_two (hsf : ∀ i, Squarefree (d i)) {i : ι}
   omega
 
 omit hd in
-/-- **Ramification at an odd prime.** Let `K` be generated over `ℚ` by square roots `r i` of
-squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p`. Then the
-ramification index of `Q` over `p` is `2` if `p` divides some `d i`; otherwise it is `1`
-(`TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd`). -/
+/-- *Ramification at an odd prime.* Let {lean}`K` be generated over $`\mathbb{Q}` by square roots
+$`r_i` of squarefree integers $`d_i`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd prime
+{lean}`p`. Then the ramification index of {lean}`Q` over {lean}`p` is $`2` if {lean}`p` divides some
+$`d_i`; otherwise it is $`1` ({name}`TauCeti.Multiquadratic.isUnramifiedAt_of_forall_not_dvd`). -/
 theorem ramificationIdx_eq_two_iff (hsf : ∀ i, Squarefree (d i)) :
     Q.ramificationIdx ℤ = 2 ↔ ∃ i, (p : ℤ) ∣ d i := by
   refine ⟨fun h2 => ?_, fun ⟨i, hi⟩ => ramificationIdx_eq_two hr htop hodd Q hsf hi⟩
@@ -261,9 +272,10 @@ theorem ramificationIdx_eq_two_iff (hsf : ∀ i, Squarefree (d i)) :
   exact absurd h2 (by decide)
 
 omit hd in
-/-- **The inertia group at an odd ramified prime has order `2`.** Let `K` be generated over `ℚ` by
-square roots of squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p`
-dividing some `d i`. Then the inertia group of `Q` in `Gal(K/ℚ)` has exactly two elements. -/
+/-- *The inertia group at an odd ramified prime has order $`2`.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of squarefree integers {lean}`d i`, and let {lean}`Q` be a prime of
+{lean}`𝓞 K` above an odd prime {lean}`p` dividing some {lean}`d i`. Then the inertia group of
+{lean}`Q` in $`\operatorname{Gal}(K/\mathbb{Q})` has exactly two elements. -/
 theorem card_inertia_eq_two (hsf : ∀ i, Squarefree (d i)) {i : ι}
     (hi : (p : ℤ) ∣ d i) : Nat.card (Q.inertia (K ≃ₐ[ℚ] K)) = 2 := by
   have := isGalois_rat hr htop
@@ -271,10 +283,11 @@ theorem card_inertia_eq_two (hsf : ∀ i, Squarefree (d i)) {i : ι}
   exact ramificationIdx_eq_two hr htop hodd Q hsf hi
 
 omit hd in
-/-- **The inertia group at an odd ramified prime.** Let `K` be generated over `ℚ` by square roots
-`r i` of squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p` dividing
-some `d i`. An automorphism of `K` lies in the inertia group of `Q` exactly when it is the identity
-or the sign change negating `r j` for the `j` with `p ∣ d j` and fixing the other `r j`. -/
+/-- *The inertia group at an odd ramified prime.* Let {lean}`K` be generated over $`\mathbb{Q}` by
+square roots {lean}`r i` of squarefree integers {lean}`d i`, and let {lean}`Q` be a prime of
+{lean}`𝓞 K` above an odd prime {lean}`p` dividing some {lean}`d i`. An automorphism of {lean}`K`
+lies in the inertia group of {lean}`Q` exactly when it is the identity or the sign change negating
+$`r_j` for the $`j` with $`p \mid d j` and fixing the other $`r_j`. -/
 theorem mem_inertia_iff (hsf : ∀ i, Squarefree (d i)) {i : ι} (hi : (p : ℤ) ∣ d i)
     {τ : K ≃ₐ[ℚ] K} :
     τ ∈ Q.inertia (K ≃ₐ[ℚ] K) ↔
@@ -304,10 +317,11 @@ theorem mem_inertia_iff (hsf : ∀ i, Squarefree (d i)) {i : ι} (hi : (p : ℤ)
   exact hστ ▸ hσ
 
 omit hd in
-/-- **The prime-count formula at an odd ramified prime.** Let `K` be generated over `ℚ` by square
-roots of squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p` dividing
-some `d i`. Then the number `g` of primes above `p` and their common residue degree `f` satisfy
-`g · f · 2 = [K : ℚ]`. -/
+/-- *The prime-count formula at an odd ramified prime.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of squarefree integers {lean}`d i`, and let {lean}`Q` be a prime of
+{lean}`𝓞 K` above an odd prime {lean}`p` dividing some {lean}`d i`. Then the number $`g` of primes
+above {lean}`p` and their common residue degree $`f` satisfy
+$`g \cdot f \cdot 2 = [K : \mathbb{Q}]`. -/
 theorem ncard_primesOver_mul_inertiaDeg_mul_two_eq_finrank
     (hsf : ∀ i, Squarefree (d i)) {i : ι} (hi : (p : ℤ) ∣ d i) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard * Q.inertiaDeg ℤ * 2 = finrank ℚ K := by
@@ -322,12 +336,13 @@ end Inertia
 
 /-! ### The residue degree at an odd prime -/
 
-/-- **A Frobenius at an odd ramified prime lies in the inertia group exactly at the residues.**
-Let `K` be generated over `ℚ` by square roots `r i` of squarefree integers `d i`, let `Q` be a
-prime of `𝓞 K` above an odd prime `p` dividing some `d i`, and let `σ` be an arithmetic Frobenius
-at `Q`. Then `σ` lies in the inertia group of `Q` exactly when every radicand prime to `p` is a
-quadratic residue mod `p`, and the `p`-free parts `d j / p` of the radicands divisible by `p` all
-have the same Legendre symbol. -/
+/-- *A Frobenius at an odd ramified prime lies in the inertia group exactly at the residues.* Let
+{lean}`K` be generated over $`\mathbb{Q}` by square roots {lean}`r i` of squarefree integers
+{lean}`d i`, let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd prime {lean}`p` dividing some
+{lean}`d i`, and let {lean}`σ` be an arithmetic Frobenius at {lean}`Q`. Then {lean}`σ` lies in the
+inertia group of {lean}`Q` exactly when every radicand prime to {lean}`p` is a quadratic residue mod
+{lean}`p`, and the {lean}`p`-free parts $`d_j / p` of the radicands divisible by {lean}`p` all have
+the same Legendre symbol. -/
 theorem isArithFrobAt_mem_inertia_iff (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
     (hsf : ∀ i, Squarefree (d i)) (Q : Ideal (𝓞 K)) [Q.IsPrime]
@@ -372,12 +387,13 @@ theorem isArithFrobAt_mem_inertia_iff (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d
         exact mul_left_cancel₀ hri h'
       · exact (hcop hk).mpr (hres k hk)
 
-/-- **The residue degree at an odd prime.** Let `K` be generated over `ℚ` by square roots `r i` of
-squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p`. Then `Q` has
-residue degree `1` exactly when every radicand prime to `p` is a quadratic residue mod `p`, and
-the `p`-free parts `d i / p` of the radicands divisible by `p` all have the same Legendre symbol.
-When `p` divides no radicand the second condition is vacuous, and this is
-`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`. -/
+/-- *The residue degree at an odd prime.* Let {lean}`K` be generated over $`\mathbb{Q}` by square
+roots $`r_i` of squarefree integers $`d_i`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd
+prime {lean}`p`. Then {lean}`Q` has residue degree $`1` exactly when every radicand prime to
+{lean}`p` is a quadratic residue mod {lean}`p`, and the {lean}`p`-free parts $`d_i / p` of the
+radicands divisible by {lean}`p` all have the same Legendre symbol. When {lean}`p` divides no
+radicand the second condition is vacuous, and this is
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_forall_legendreSym_eq_one`. -/
 theorem inertiaDeg_eq_one_iff_of_squarefree (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
     (hsf : ∀ i, Squarefree (d i)) (Q : Ideal (𝓞 K)) [Q.IsPrime]
@@ -396,12 +412,12 @@ theorem inertiaDeg_eq_one_iff_of_squarefree (hr : ∀ i, r i ^ 2 = algebraMap �
     exact ⟨fun h => ⟨fun j _ => h j, fun j _ hj => absurd hj (hram j)⟩,
       fun h j => h.1 j (hram j)⟩
 
-/-- **Residue degree two at an odd prime.** Let `K` be generated over `ℚ` by square roots of
-squarefree integers `d i`, and let `Q` be a prime of `𝓞 K` above an odd prime `p`. Then `Q` has
-residue degree `2` exactly when the criterion of
-`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` fails: some radicand prime to `p` is
-a quadratic non-residue mod `p`, or two radicands divisible by `p` have `p`-free parts with
-different Legendre symbols. -/
+/-- *Residue degree two at an odd prime.* Let {lean}`K` be generated over $`\mathbb{Q}` by square
+roots of squarefree integers $`d_i`, and let {lean}`Q` be a prime of {lean}`𝓞 K` above an odd prime
+{lean}`p`. Then {lean}`Q` has residue degree $`2` exactly when the criterion of
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` fails: some radicand prime to
+{lean}`p` is a quadratic non-residue mod {lean}`p`, or two radicands divisible by {lean}`p` have
+{lean}`p`-free parts with different Legendre symbols. -/
 theorem inertiaDeg_eq_two_iff_of_squarefree (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
     (hsf : ∀ i, Squarefree (d i)) (Q : Ideal (𝓞 K)) [Q.IsPrime]
@@ -413,11 +429,11 @@ theorem inertiaDeg_eq_two_iff_of_squarefree (hr : ∀ i, r i ^ 2 = algebraMap �
   rcases (Nat.dvd_prime Nat.prime_two).mp (inertiaDeg_dvd_two (p := p) hr htop Q) with h | h <;>
     simp [h]
 
-/-- **The number of primes above an odd ramified prime.** Let `K` be generated over `ℚ` by square
-roots of squarefree integers `d i`, and let `p` be an odd prime dividing some `d i`. Then there are
-exactly `[K : ℚ] / 2` primes of `𝓞 K` above `p`, the most possible given that `p` ramifies,
-exactly when the criterion of `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree`
-holds. -/
+/-- *The number of primes above an odd ramified prime.* Let {lean}`K` be generated over
+$`\mathbb{Q}` by square roots of squarefree integers {lean}`d i`, and let {lean}`p` be an odd prime
+dividing some {lean}`d i`. Then there are exactly $`[K : \mathbb{Q}] / 2` primes of {lean}`𝓞 K`
+above {lean}`p`, the most possible given that {lean}`p` ramifies, exactly when the criterion of
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` holds. -/
 theorem ncard_primesOver_mul_two_eq_finrank_iff_of_dvd
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -437,12 +453,13 @@ theorem ncard_primesOver_mul_two_eq_finrank_iff_of_dvd
   · intro h1
     rwa [h1, mul_one] at h
 
-/-- **The number of primes above an odd ramified prime of residue degree one.** Let `K` be
-generated over `ℚ` by square roots of `n` square-class independent squarefree integers `d i` (no
-nonempty subset product is a square), and let `p` be an odd prime dividing some `d i` for which the
-criterion of `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` holds. Then there are
-exactly `2 ^ (n - 1)` primes of `𝓞 K` above `p`: the decomposition type is `e = 2`, `f = 1`,
-`g = 2 ^ (n - 1)`. -/
+/-- *The number of primes above an odd ramified prime of residue degree one.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots of $`n` square-class independent squarefree integers
+{lean}`d i` (no nonempty subset product is a square), and let {lean}`p` be an odd prime dividing
+some {lean}`d i` for which the criterion of
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` holds. Then there are exactly
+$`2^{n - 1}` primes of {lean}`𝓞 K` above {lean}`p`: the decomposition type is $`e = 2`, $`f = 1`,
+$`g = 2^{n - 1}`. -/
 theorem ncard_primesOver_eq_two_pow_sub_one_of_dvd [Finite ι]
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)
@@ -456,12 +473,13 @@ theorem ncard_primesOver_eq_two_pow_sub_one_of_dvd [Finite ι]
     rw [pow_one]
     exact (ncard_primesOver_mul_two_eq_finrank_iff_of_dvd hr htop hodd hsf hi).mpr hres)
 
-/-- **The number of primes above an odd ramified prime of residue degree two.** Let `K` be
-generated over `ℚ` by square roots of `n` square-class independent squarefree integers `d i` (no
-nonempty subset product is a square), and let `p` be an odd prime dividing some `d i` for which the
-criterion of `TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` fails. Then there are
-exactly `2 ^ (n - 2)` primes of `𝓞 K` above `p`: the decomposition type is `e = 2`, `f = 2`,
-`g = 2 ^ (n - 2)`. -/
+/-- *The number of primes above an odd ramified prime of residue degree two.* Let {lean}`K` be
+generated over $`\mathbb{Q}` by square roots of $`n` square-class independent squarefree integers
+{lean}`d i` (no nonempty subset product is a square), and let {lean}`p` be an odd prime dividing
+some {lean}`d i` for which the criterion of
+{name}`TauCeti.Multiquadratic.inertiaDeg_eq_one_iff_of_squarefree` fails. Then there are exactly
+$`2^{n - 2}` primes of {lean}`𝓞 K` above {lean}`p`: the decomposition type is $`e = 2`, $`f = 2`,
+$`g = 2^{n - 2}`. -/
 theorem ncard_primesOver_eq_two_pow_sub_two [Finite ι]
     (hr : ∀ i, r i ^ 2 = algebraMap ℤ K (d i))
     (htop : IntermediateField.adjoin ℚ (Set.range r) = ⊤) (hodd : p ≠ 2)

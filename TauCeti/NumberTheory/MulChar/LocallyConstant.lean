@@ -7,21 +7,25 @@ module
 
 public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of inflated characters
 
-A multiplicative character `χ` of a topological monoid `R` whose inverse on the units of `R` is
-inflated from a character `η` along a local homomorphism `π` is locally constant as soon as `π`
-is (`MulChar.isLocallyConstant_of_comp_eq_inv`). This applies to tame characters of the integers
-`O` of a non-archimedean local field: `χ⁻¹` on `O^×` is inflated from a character of the residue
-ring along the reduction `O → O / ϖ O`, which is constant on the open cosets of `ϖ O`
-(`TauCeti.isLocallyConstant_of_ker_eq_span`).
+A multiplicative character $`\chi` of a topological monoid $`R` whose inverse on the units of $`R`
+is inflated from a character $`\eta` along a local homomorphism $`\pi` is locally constant as soon
+as $`\pi` is ({forward}`MulChar.isLocallyConstant_of_comp_eq_inv`). This applies to tame characters
+of the integers $`O` of a non-archimedean local field: $`\chi^{-1}` on $`O^\times` is inflated from
+a character of the residue ring along the reduction $`O \to O / \varpi O`, which is constant on the
+open cosets of $`\varpi O`
+({name (scope := "TauCeti.Topology.Algebra.Ring.Subring")}`TauCeti.isLocallyConstant_of_ker_eq_span`).
 
 ## References
 
-The hypothesis is the tame condition of `New.TameLocalChar`, in
-grh-lean @72fead1, `grh/src/Lib/Adelic/Adeles/LocalFactors.lean` (Apache 2.0).
+The hypothesis is the tame condition of the source's tame local character structure, in
+grh-lean @72fead1, the file grh/src/Lib/Adelic/Adeles/LocalFactors.lean (Apache 2.0).
 -/
 
 public section

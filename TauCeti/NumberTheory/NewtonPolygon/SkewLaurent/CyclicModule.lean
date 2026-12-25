@@ -11,44 +11,48 @@ import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Division
 import TauCeti.Algebra.SkewMonoidAlgebra.Laurent.Quotient
 import TauCeti.LinearAlgebra.Quotient.SpanSingleton
 import TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.NearbyFace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton slopes of cyclic difference modules
 
-A difference module with a cyclic vector is a cyclic left module `D ⧸ D P` over the skew Laurent
-operator ring `D = L[Φ, Φ⁻¹; σ]`. This file shows that the Newton slope multiplicities of `P`
-depend only on the module and not on the chosen presentation: if `D ⧸ D P` and `D ⧸ D Q` are
-isomorphic left `D`-modules, then `P` and `Q` have the same multiplicity at every geometric
-slope. Here `L` is a division ring with a sequentially complete valuation preserved by the action
-of `ℤ`, as for formal Laurent series with the `q`-rescaling. The slopes of a difference module
-can therefore be read off from any cyclic presentation.
+A difference module with a cyclic vector is a cyclic left module $`D / D P` over the skew Laurent
+operator ring $`D = L[\Phi, \Phi^{-1}; \sigma]`. This file shows that the Newton slope
+multiplicities of $`P` depend only on the module and not on the chosen presentation: if $`D / D P`
+and $`D / D Q` are isomorphic left $`D`-modules, then $`P` and $`Q` have the same multiplicity at
+every geometric slope. Here $`L` is a division ring with a sequentially complete valuation preserved
+by the action of $`\mathbb{Z}`, as for formal Laurent series with the $`q`-rescaling. The slopes of
+a difference module can therefore be read off from any cyclic presentation.
 
-The proof compares the two presentations at a geometric slope `γ` that is not a slope of either
-operator. There the threshold factorization `P = A * R` separates the slopes of `P` above `γ`,
-carried by `A`, from those below `γ`, carried by `R`. The submodule `D R ⧸ D P ≅ D ⧸ D A` is
-preserved by every isomorphism, because no nonzero element of `D ⧸ D R'` is killed by `A` when
-the slopes of `A` lie above `γ` and those of `R'` lie below it. So `D ⧸ D R ≅ D ⧸ D R'`, and the
-support widths of `R` and `R'` agree. This width counts the slopes of `P` below `γ` with
-multiplicity. Taking `γ` just above and just below a given slope recovers its multiplicity.
+The proof compares the two presentations at a geometric slope $`\gamma` that is not a slope of
+either operator. There the threshold factorization $`P = A \cdot R` separates the slopes of $`P`
+above $`\gamma`, carried by $`A`, from those below $`\gamma`, carried by $`R`. The submodule
+$`D R / D P \cong D / D A` is preserved by every isomorphism, because no nonzero element of
+$`D / D R'` is killed by $`A` when the slopes of $`A` lie above $`\gamma` and those of $`R'` lie
+below it. So $`D / D R \cong D / D R'`, and the support widths of $`R` and $`R'` agree. This width
+counts the slopes of $`P` below $`\gamma` with multiplicity. Taking $`\gamma` just above and just
+below a given slope recovers its multiplicity.
 
 ## Main results
 
-* `SkewMonoidAlgebra.mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace`: if every slope of
-  `A` lies above `γ` and every slope of `R` lies below `γ`, then `A * U ∈ D R` forces
-  `U ∈ D R`, that is, `A` kills no nonzero element of `D ⧸ D R`.
-* `SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv`: isomorphic cyclic modules
-  `D ⧸ D P ≅ D ⧸ D Q` give `P` and `Q` the same Newton slope multiplicities.
+* {forward}`SkewMonoidAlgebra.mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace`: if every
+  slope of $`A` lies above $`\gamma` and every slope of $`R` lies below $`\gamma`, then
+  $`A \cdot U \in D(R)` forces $`U \in D R`, that is, $`A` kills no nonzero element of $`D / D R`.
+* {forward}`SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv`: isomorphic cyclic modules
+  $`D / D P \cong D / D Q` give $`P` and $`Q` the same Newton slope multiplicities.
 
-The specialization to formal Laurent series `k⸨X⸩` with the `q`-rescaling is
-`SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv_laurentSeries`, in
-`TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.LaurentSeries`.
+The specialization to formal Laurent series $`k(\!(X)\!)` with the $`q`-rescaling is
+{name (scope := "TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.LaurentSeries")}`SkewMonoidAlgebra.newtonSlopeMultiplicity_eq_of_linearEquiv_laurentSeries`,
+in {module -checked}`TauCeti.NumberTheory.NewtonPolygon.SkewLaurent.LaurentSeries`.
 
 ## References
 
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), §§2.2.1–2.2.2.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci.
-  Toulouse Math. (6) **16** (2007), §1.3.
+  equations*, Astérisque *355* (2013), §§2.2.1–2.2.2.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci.
+  Toulouse Math. (6) *16* (2007), §1.3.
 -/
 
 public section
@@ -64,9 +68,9 @@ variable {L : Type*} [DivisionRing L] [MulSemiringAction (Multiplicative ℤ) L]
 
 local notation "D" => SkewMonoidAlgebra L (Multiplicative ℤ)
 
-/-- An operator with no terms above `d` and Newton face `{d}` at `γ` generates the same left ideal
-as a monic operator supported in `[0, n]` with nonzero constant coefficient and Newton face
-`{n}` at `γ`. -/
+/-- An operator with no terms above {lean}`d` and Newton face {lean}`({d} : Set ℤ)` at {lean}`γ`
+generates the same left ideal as a monic operator supported in $`[0, n]` with nonzero constant
+coefficient and Newton face $`\{n\}` at {lean}`γ`. -/
 private theorem exists_monic_span_singleton_eq
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {R : D} {γ : ℝ} {d : ℤ}
     (hRs : ∀ i : ℤ, d < i → R.coeff (ofAdd i) = 0) (hRf : R.newtonFace v γ = {d}) :
@@ -92,10 +96,11 @@ private theorem exists_monic_span_singleton_eq
   exact ⟨R.degWidth, u * R, Ideal.span_singleton_mul_left_unit u.isUnit R, hmonic, hwin, h₀,
     hd ▸ hface⟩
 
-/-- If `Y * R = A * U`, where `A` and `U` are nonzero without negative terms and `R` has no
-negative terms, a nonzero constant coefficient and Newton face `{n}` at `γ`, then the Newton face
-of `A * U` at `γ` contains an index at least `n`: the last contact index of `Y` is at least the
-least exponent of `Y`, which is nonnegative. -/
+/-- If $`Y \cdot R = A \cdot U`, where {lean}`A` and {lean}`U` are nonzero without negative terms
+and {lean}`R` has no negative terms, a nonzero constant coefficient and Newton face $`\{n\}` at
+{lean}`γ`, then the Newton face of $`A \cdot U` at {lean}`γ` contains an index at least {lean}`n`:
+the last contact index of {lean}`Y` is at least the least exponent of {lean}`Y`, which is
+nonnegative. -/
 private theorem exists_le_mem_newtonFace_of_mul_eq
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {A R U Y : D} {γ : ℝ} {n : ℕ}
     (hAs : ∀ i : ℤ, i < 0 → A.coeff (ofAdd i) = 0) (hA0 : A ≠ 0)
@@ -122,12 +127,13 @@ private theorem exists_le_mem_newtonFace_of_mul_eq
     (coeff_ne_zero_of_mem_newtonFace huY.1)).1
   omega
 
-/-- The core of `mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace`, for `A` with constant
-coefficient one and `R` monic supported in `[0, n]` with nonzero constant coefficient: an operator
-`U` supported in `[0, n)` with `A * U ∈ D R` vanishes. Write `A * U = U + α * U`. The term `α * U`
-lies strictly above the supporting line of `U` at `γ`, so the supporting line of `A * U` is no
-higher than that of `U`. At a contact index `k ≥ n` of `A * U` only `α * U` contributes, which is
-impossible. -/
+/-- The core of {forward}`mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace`, for {lean}`A`
+with constant coefficient one and {lean}`R` monic supported in $`[0, n]` with nonzero constant
+coefficient: an operator {lean}`U` supported in $`[0, n)` with $`A \cdot U \in D(R)` vanishes. Write
+$`A \cdot U = U + \alpha \cdot U`. The term $`\alpha \cdot U` lies strictly above the supporting
+line of {lean}`U` at {lean}`γ`, so the supporting line of $`A \cdot U` is no higher than that of
+{lean}`U`. At a contact index $`k \ge n` of $`A \cdot U` only $`\alpha \cdot U` contributes, which
+is impossible. -/
 private theorem eq_zero_of_mul_mem_span_singleton_of_window
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {A R U : D} {γ : ℝ} {n : ℕ}
     (hAs : ∀ i : ℤ, i < 0 → A.coeff (ofAdd i) = 0) (hA₁ : A.coeff (ofAdd 0) = 1)
@@ -164,12 +170,12 @@ private theorem eq_zero_of_mul_mem_span_singleton_of_window
   push_cast at hαk
   linarith
 
-/-- **No solutions across a slope threshold.** Let every slope of `A` lie above the geometric
-slope `γ` and every slope of `R` below it, in the normalized form produced by threshold
-factorization: `A` has no terms below `0` and Newton face `{0}` at `γ`, and `R` has no terms
-above `d` and Newton face `{d}` at `γ`. If `A * U` lies in the left ideal `D R`, so does `U`.
-Equivalently, `A` kills no nonzero element of `D ⧸ D R`. No completeness of the valuation is
-needed. -/
+/-- *No solutions across a slope threshold.* Let every slope of {lean}`A` lie above the geometric
+slope {lean}`γ` and every slope of {lean}`R` below it, in the normalized form produced by threshold
+factorization: {lean}`A` has no terms below $`0` and Newton face {lean}`({0} : Set ℤ)` at {lean}`γ`,
+and {lean}`R` has no terms above {lean}`d` and Newton face {lean}`({d} : Set ℤ)` at {lean}`γ`. If
+$`A \cdot U` lies in the left ideal $`D R`, so does {lean}`U`. Equivalently, {lean}`A` kills no
+nonzero element of $`D / D R`. No completeness of the valuation is needed. -/
 theorem mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {A R U : D} {γ : ℝ} {d : ℤ}
     (hAs : ∀ i : ℤ, i < 0 → A.coeff (ofAdd i) = 0) (hAf : A.newtonFace v γ = {0})
@@ -195,9 +201,9 @@ theorem mem_span_singleton_of_mul_mem_span_singleton_of_newtonFace
     (fun i hi ↦ hwin i (.inl hi)) h₀ hR'f hU₀ hmem, add_zero] at hXU
   exact hXU ▸ Ideal.mul_mem_left _ X (Ideal.mem_span_singleton_self R')
 
-/-- For a threshold factorization `A * R = P` with `A` of constant coefficient nonzero and no
-negative terms, and `R` with top coefficient at `d`, the support width of `R` is `d` minus the
-least exponent of `P`. -/
+/-- For a threshold factorization $`A \cdot R = P` with {lean}`A` of constant coefficient nonzero
+and no negative terms, and {lean}`R` with top coefficient at {lean}`d`, the support width of
+{lean}`R` is {lean}`d` minus the least exponent of {lean}`P`. -/
 private theorem natCast_degWidth_eq_sub_laurentInfDegree {A R P : D} {d : ℤ} (hAR : A * R = P)
     (hAs : ∀ i : ℤ, i < 0 → A.coeff (ofAdd i) = 0) (hA₀ : A.coeff (ofAdd 0) ≠ 0)
     (hRs : ∀ i : ℤ, d < i → R.coeff (ofAdd i) = 0) (hRd : R.coeff (ofAdd d) = 1) :
@@ -209,9 +215,9 @@ private theorem natCast_degWidth_eq_sub_laurentInfDegree {A R P : D} {d : ℤ} (
   rw [← hAR, laurentInfDegree_mul hA0 hR0, hinf, zero_add, degWidth_eq_toNat_sub, hsup,
     Int.toNat_of_nonneg (sub_nonneg.mpr (hsup ▸ R.laurentInfDegree_le_laurentSupDegree))]
 
-/-- At a geometric slope `γ` that is not a slope of `P` or `Q`, isomorphic cyclic modules
-`D ⧸ D P ≅ D ⧸ D Q` have the same number of slopes below `γ`, counted with multiplicity: the
-contact index at `γ` minus the least exponent. -/
+/-- At a geometric slope {lean}`γ` that is not a slope of {lean}`P` or {lean}`Q`, isomorphic cyclic
+modules $`D / D P \cong D / D Q` have the same number of slopes below {lean}`γ`, counted with
+multiplicity: the contact index at {lean}`γ` minus the least exponent. -/
 private theorem sub_laurentInfDegree_eq_of_linearEquiv (hcomplete : v.IsSeqComplete)
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {P Q : D}
     (e : (D ⧸ Ideal.span {P}) ≃ₗ[D] (D ⧸ Ideal.span {Q})) {γ : ℝ} {d d' : ℤ}
@@ -239,10 +245,10 @@ private theorem sub_laurentInfDegree_eq_of_linearEquiv (hcomplete : v.IsSeqCompl
     ← natCast_degWidth_eq_sub_laurentInfDegree hAR' hA's
       (coeff_ne_zero_of_newtonFace_eq_singleton hA'f) hR's hR'd, hw]
 
-/-- **Slopes of a cyclic module do not depend on its presentation.** Over a division ring with a
-sequentially complete valuation preserved by the action of `ℤ`, if the cyclic left modules
-`D ⧸ D P` and `D ⧸ D Q` over the skew Laurent operator ring are isomorphic, then `P` and `Q` have
-the same multiplicity at every geometric slope. -/
+/-- *Slopes of a cyclic module do not depend on its presentation.* Over a division ring with a
+sequentially complete valuation preserved by the action of $`\mathbb{Z}`, if the cyclic left modules
+$`D / D P` and $`D / D Q` over the skew Laurent operator ring are isomorphic, then {lean}`P` and
+{lean}`Q` have the same multiplicity at every geometric slope. -/
 theorem newtonSlopeMultiplicity_eq_of_linearEquiv (hcomplete : v.IsSeqComplete)
     (hv : ∀ (a : Multiplicative ℤ) (x : L), v (a • x) = v x) {P Q : D}
     (e : (D ⧸ Ideal.span {P}) ≃ₗ[D] (D ⧸ Ideal.span {Q})) (σ : ℝ) :
