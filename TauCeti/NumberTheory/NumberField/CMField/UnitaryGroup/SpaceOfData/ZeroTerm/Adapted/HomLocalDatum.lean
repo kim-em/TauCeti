@@ -10,44 +10,53 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ReadsAt
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.BaseAdapted
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.Hom.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.LocalDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of local data standard in an integral frame
 
-Let `D = (k, l, ι)` be a base-adapted isotropic splitting of `V` over `V₀` along `p`, so that its
-finite adelic frames `(x⁻¹ k, x⁻¹ ι x₀, x⁻¹ l)` are integral, let `π : 𝔸_f → F` read a set `A` of
-finite places disjoint from its conjugate (`TauCeti.ReadsAt O A π`), and let `U` be a framed
-hermitian space on `n′`. Read through `π`, the finite frames of `D` and their coordinates form an
-integral frame over `O` (`TauCeti.IsotropicSplitting.adaptedFrame`).
+Let $`D = (k, l, \iota)` be a base-adapted isotropic splitting of $`V` over $`V_0` along $`p`, so
+that its finite adelic frames $`(x^{-1} k, x^{-1} \iota x_0, x^{-1} l)` are integral, let
+$`\pi : \mathbb{A}_f \to F` read a set $`A` of finite places disjoint from its conjugate
+($`\operatorname{ReadsAt}(O, A, \pi)`), and let $`U` be a framed hermitian space on $`n'`. Read
+through $`\pi`, the finite frames of $`D` and their coordinates form an integral frame over $`O`
+({forward}`TauCeti.IsotropicSplitting.adaptedFrame`).
 
-The induced splitting of `Hom(V, U)` over `Hom(V₀, U)` is adapted at `1` to `t = (x_U*)⁻¹ ⊗ 1`
-(`TauCeti.IsotropicSplitting.isAdapted_homSource`). If the function `Ψ` on `n′ × n` matrices over
-`F` agrees with the standard datum of `G` for the adapted frame on the matrices `X` with
-`X K = π z`, then the slice of the local datum `v ⊗ ((Ψ ∘ π)·vac)` at the point `κ(a, z)` is `c`
-times the local datum of the real slice `v[a]` and of `y ↦ G(π z | y)` on integral `y`, where `c`
-is the vacuum constant of the slices if `z` is integral and `0` otherwise. The integrals over the
-frame variable are evaluated by orthogonality of characters on `O`
-(`TauCeti.ReadsAt.setIntegral_addChar_mul`).
+The induced splitting of $`\operatorname{Hom}(V, U)` over $`\operatorname{Hom}(V_0, U)` is adapted
+at $`1` to $`t = (x_U^*)^{-1} \otimes 1` ({name}`TauCeti.IsotropicSplitting.isAdapted_homSource`).
+If the function $`\Psi` on $`n' \times n` matrices over $`F` agrees with the standard datum of $`G`
+for the adapted frame on the matrices $`X` with $`X K = \pi z`, then the slice of the local datum
+$`v \otimes ((\Psi \circ \pi) \cdot \operatorname{vac})` at the point $`\kappa(a, z)` is $`c` times
+the local datum of the real slice $`v[a]` and of $`y \mapsto G(\pi z | y)` on integral $`y`, where
+$`c` is the vacuum constant of the slices if $`z` is integral and $`0` otherwise. The integrals over
+the frame variable are evaluated by orthogonality of characters on $`O`
+({name}`TauCeti.ReadsAt.setIntegral_addChar_mul`).
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.adaptedFrame`: the integral frame over `O` of a base-adapted
-  splitting, read through `π`.
+* {forward}`TauCeti.IsotropicSplitting.adaptedFrame`: the integral frame over $`O` of a base-adapted
+  splitting, read through $`\pi`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsBaseAdapted.apply_localDatum_homSource`: the slice of a local
-  datum standard in the adapted frame.
+* {forward}`TauCeti.IsotropicSplitting.IsBaseAdapted.apply_localDatum_homSource`: the slice of a
+  local datum standard in the adapted frame.
 
 ## References
 
-Ported from `New.Exchange.adaptedFrame` and `New.Exchange.ReadsAt.homSlice_localDatum` in
-`src/Lib/Weil/MixedModel/Slices.lean` of https://github.com/leanprover-community/riemann-hypothesis
-at commit `bc0e48a9c6` (Apache 2.0, descended from https://github.com/lsernau/grh-lean). The source
-states the result for the slices of the theta functional and the fixed volume on a semilocal
-field; here `T` is any family with the mixed law of the induced splitting, and the integrals over
-`O` are taken against the Haar measure on `F` giving `O` mass one, which exists since `O` is
-compact (`TauCeti.ReadsAt.isCompact`).
+Ported from the source's analogue of {forward}`TauCeti.IsotropicSplitting.adaptedFrame` and the
+source's lemma on the local datum of the hom slices in [src/Lib/Weil/MixedModel/Slices.lean][Slices]
+of https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source states the result for the slices of the theta
+functional and the fixed volume on a semilocal field; here $`T` is any family with the mixed law of
+the induced splitting, and the integrals over $`O` are taken against the Haar measure on $`F` giving
+$`O` mass one, which exists since $`O` is compact ({name}`TauCeti.ReadsAt.isCompact`).
+
+[Slices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/Slices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -74,9 +83,10 @@ section AdaptedFrame
 
 variable (hD : IsBaseAdapted V V₀ D) (h : ReadsAt O A π)
 
-/-- The **adapted frame** of a base-adapted splitting `D`, read through `π`: the images under `π`
-of the finite frames `K = x⁻¹ k`, `I = x⁻¹ ι x₀`, `L = x⁻¹ l` and of their coordinates
-`kCoord x`, `x₀⁻¹ ιCoord x`, `lCoord x`, an integral frame over `O`. -/
+/-- The *adapted frame* of a base-adapted splitting {lean}`D`, read through {lean}`π`: the images
+under {lean}`π` of the finite frames $`K = x^{-1} k`, $`I = x^{-1} \iota x_0`, $`L = x^{-1} l` and
+of their coordinates $`\operatorname{kCoord}(x)`, $`x_0^{-1} \operatorname{\iota Coord}(x)`,
+$`\operatorname{lCoord}(x)`, an integral frame over {lean}`O`. -/
 def adaptedFrame : IntegralFrame O n n₀ p where
   K := D.finiteSplitting.k.map π
   I := D.finiteSplitting.ι.map π
@@ -131,14 +141,16 @@ variable {Φ : CMType E} (W : WeilData Φ) {ζ₄ ζ₇ : E} (h₄ : IsPrimitive
 
 include h₄ h₇ in
 open scoped Classical in
-/-- **The slice of a local datum standard in the adapted frame.** Let `D` be base-adapted, `T`
-have the mixed law of the induced splitting of `Hom(V, U)` over `Hom(V₀, U)`, `T_0 ≠ 0`, and
-`T_0 vac = c vac₀`. Let `π` read `A`, with `A` disjoint from its conjugate. If `Ψ` agrees with
-the standard datum of `G` for the adapted frame on the matrices `X` with `X K = π z`, and
-`Ψ₀ y = G(π z | y)` on integral `y` and `0` elsewhere, then `T_{(t⁻¹)* κ(a, z)}(v ⊗ (Ψ ∘ π)·vac)`
-is `c` times the local datum `v[a] ⊗ (Ψ₀ ∘ π)·vac₀` if `z` is integral, and `0` otherwise; here
-`t = (x_U*)⁻¹ ⊗ 1` and `v[a]` is the value of `v` at `a` in the real mixed model of the induced
-splitting. -/
+/-- *The slice of a local datum standard in the adapted frame.* Let {lean}`D` be base-adapted,
+{lean}`T` have the mixed law of the induced splitting of $`\operatorname{Hom}(V, U)` over
+$`\operatorname{Hom}(V_0, U)`, $`T_0 \ne 0`, and $`T_0 \operatorname{vac} = c \operatorname{vac}_0`.
+Let {lean}`π` read {lean}`A`, with {lean}`A` disjoint from its conjugate. If {lean}`Ψ` agrees with
+the standard datum of {lean}`G` for the adapted frame on the matrices $`X` with $`X K = \pi z`, and
+$`\Psi_0 y = G(\pi z | y)` on integral $`y` and $`0` elsewhere, then
+$`T_{(t^{-1})^* \kappa(a, z)}(v \otimes (\Psi \circ \pi) \cdot \operatorname{vac})` is {lean}`c`
+times the local datum $`v[a] \otimes (\Psi_0 \circ \pi) \cdot \operatorname{vac}_0` if {lean}`z` is
+integral, and $`0` otherwise; here $`t = (x_U^*)^{-1} \otimes 1` and $`v[a]` is the value of
+{lean}`v` at {lean}`a` in the real mixed model of the induced splitting. -/
 theorem IsBaseAdapted.apply_localDatum_homSource [DecidableEq (InfinitePlace E)]
     (hD : IsBaseAdapted V V₀ D) (hT : (D.homSource U).IsMixedLaw W T) (hT0 : T 0 ≠ 0)
     (hc : indicatorOne (K := E) A * star (indicatorOne (K := E) A) = 0) (h : ReadsAt O A π)

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum.Hom
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.Products
+
+set_option doc.verso true
 public import
   TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ProductsAndTransport.WeilRep
 
@@ -86,7 +88,7 @@ section Datum
 
 variable [DecidableEq (InfinitePlace E)]
 
-/-- **The relabelled datum** is the old datum times the vacuum of the empty coordinates:
+/-- *The relabelled datum* is the old datum times the vacuum of the empty coordinates:
 `v_P ⊗ (lift Ψ · vac) ⊠ vac = v_{P₁} ⊗ (lift Ψ₁ · vac)`, with `Ψ₁(r) = Ψ(r ∘ (e′ × e))` and `P₁`
 the renaming of `P` along `e′ × e`. -/
 theorem boxProd_modDatum_dataVacuum
@@ -134,7 +136,7 @@ theorem boxProd_modDatum_dataVacuum
 
 end Datum
 
-/-- **The relabelled Weil operators act on the first factor**:
+/-- *The relabelled Weil operators act on the first factor*:
 `ω_{a,b}(g₁, h₁)(f ⊠ vac) = ω_{a,b}(g, h) f ⊠ vac` for `g₁`, `h₁` the relabellings of `g`, `h`. -/
 theorem pairWeilRep_reindexEquiv_boxProd
     (hg : (g₁ : GL n₁ (InfiniteAdeleRing E) × GL n₁ 𝔸ᶠ[E]) =
@@ -159,7 +161,7 @@ theorem pairWeilRep_reindexEquiv_boxProd
 
 variable [DecidableEq (InfinitePlace E)] (θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ)
 
-/-- **Relabelling the kernel**: relabelling the rows and columns along `e′ × e` changes `Ψ` and
+/-- *Relabelling the kernel*: relabelling the rows and columns along `e′ × e` changes `Ψ` and
 `P` accordingly, `θ₁^{a,b}[Ψ₁, P₁](g₁, h₁) = θ^{a,b}[Ψ, P](g, h)` with `Ψ₁(r) = Ψ(r ∘ (e′ × e))`,
 `P₁` the renaming of `P` along `e′ × e` and `g₁`, `h₁` the relabellings of `g`, `h`, for linear
 forms with `θ₁(f ⊠ vac) = θ(f)`. -/

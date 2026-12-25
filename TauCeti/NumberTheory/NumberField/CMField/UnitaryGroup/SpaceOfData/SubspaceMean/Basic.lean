@@ -10,55 +10,76 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.Subspace
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means of invariant forms over the adelic points of an isotropic subspace
 
-Let `V = (J, x)` be a hermitian space over a CM field `E` with an adelic frame of signs `s`, and
-let `Z` be a subspace of `E^ι` that is isotropic for `J`. Its adelic points `Z(𝔸)` modulo its
-rational points `Z(E)` form a compact group (`Submodule.compactSpace_adelicPoints_quotient`). In
-the coordinates `x⁻¹ a = V.frameCoords.symm a` the adelic Heisenberg datum `β_s` is trivial on
-`Z(𝔸)` (`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_adelicPointsFrameCoords_eq_one`), so
-for a bounded form `Λ` on the space of data `𝒮(V)` with `Λ (ϱ (x⁻¹ γ) f) = Λ f` for `γ ∈ Z` and
-a finite measure on `Z(𝔸) / Z(E)` for a measurable structure in which open sets are measurable,
-the mean `Λ₀ f` of `Λ (ϱ (x⁻¹ a) f)` over `a ∈ Z(𝔸) / Z(E)` is again a bounded form. When the
-translations of `Z(𝔸) / Z(E)` are measurable and the measure is right-invariant (for instance the
-Haar probability), `Λ₀` is invariant under the operators `ϱ (x⁻¹ a)` for all `a ∈ Z(𝔸)`.
+Let $`V = (J, x)` be a hermitian space over a CM field $`E` with an adelic frame of signs $`s`, and
+let $`Z` be a subspace of $`E^{\iota}` that is isotropic for $`J`. Its adelic points
+$`Z(\mathbb{A})` modulo its rational points $`Z(E)` form a compact group
+({name}`Submodule.compactSpace_adelicPoints_quotient`). In the coordinates
+$`x^{-1} a = \operatorname{frameCoords}_V^{-1}(a)` the adelic Heisenberg datum $`\beta_s` is trivial
+on $`Z(\mathbb{A})`
+({name}`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_adelicPointsFrameCoords_eq_one`), so for
+a bounded form $`\Lambda` on the space of data $`\mathcal{S}(V)` with
+$`\Lambda (\varrho (x^{-1} \gamma) f) = \Lambda f` for $`\gamma \in Z` and a finite measure on
+$`Z(\mathbb{A}) / Z(E)` for a measurable structure in which open sets are measurable, the mean
+$`\Lambda_0 f` of $`\Lambda (\varrho (x^{-1} a) f)` over $`a \in Z(\mathbb{A}) / Z(E)` is again a
+bounded form. When the translations of $`Z(\mathbb{A}) / Z(E)` are measurable and the measure is
+right-invariant (for instance the Haar probability), $`\Lambda_0` is invariant under the operators
+$`\varrho (x^{-1} a)` for all $`a \in Z(\mathbb{A})`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.subspaceMean`: the mean `Λ₀` of an invariant form over
-  `Z(𝔸) / Z(E)`, a bounded form on the space of data.
+* {forward}`TauCeti.FramedHermitianSpace.subspaceMean`: the mean $`\Lambda_0` of an invariant form
+  over $`Z(\mathbb{A}) / Z(E)`, a bounded form on the space of data.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.integrable_apply_dataHeisenbergRep_out`: the integrand
-  `Λ (ϱ (x⁻¹ a) f)` of the mean, `a` a representative of each class, is integrable.
-* `TauCeti.FramedHermitianSpace.apply_dataHeisenbergRep_out_mk`: the integrand at the class of
-  an adelic point `a` is `Λ (ϱ (x⁻¹ a) f)`.
-* `TauCeti.FramedHermitianSpace.apply_dataHeisenbergRep_frameCoords_symm_algebraMap_comp_add`:
-  `Λ (ϱ (x⁻¹ (γ + a)) f) = Λ (ϱ (x⁻¹ a) f)` for `γ ∈ Z` and `a ∈ Z(𝔸)`.
-* `TauCeti.FramedHermitianSpace.norm_subspaceMean_le`: `‖Λ₀‖ ≤ ν(Z(𝔸) / Z(E)) ‖Λ‖`.
-* `TauCeti.FramedHermitianSpace.subspaceMean_apply_dataHeisenbergRep`: for measurable
-  translations and a right-invariant measure, `Λ₀ (ϱ (x⁻¹ a) f) = Λ₀ f` for `a ∈ Z(𝔸)`.
-* `TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le`: for a probability measure,
-  `|(Λ - Λ₀) f|` is at most any bound of the differences `|Λ f - Λ (ϱ (x⁻¹ a) f)|`, `a ∈ Z(𝔸)`.
+* {forward}`TauCeti.FramedHermitianSpace.integrable_apply_dataHeisenbergRep_out`: the integrand
+  $`\Lambda (\varrho (x^{-1} a) f)` of the mean, $`a` a representative of each class, is integrable.
+* {forward}`TauCeti.FramedHermitianSpace.apply_dataHeisenbergRep_out_mk`: the integrand at the class
+  of an adelic point $`a` is $`\Lambda (\varrho (x^{-1} a) f)`.
+* {forward}`TauCeti.FramedHermitianSpace.apply_dataHeisenbergRep_frameCoords_symm_algebraMap_comp_add`:
+  $`\Lambda (\varrho (x^{-1} (\gamma + a)) f) = \Lambda (\varrho (x^{-1} a) f)` for $`\gamma \in Z`
+  and $`a \in Z(\mathbb{A})`.
+* {forward}`TauCeti.FramedHermitianSpace.norm_subspaceMean_le`:
+  $`\|\Lambda_0\| \le \nu(Z(\mathbb{A}) / Z(E)) \|\Lambda\|`.
+* {forward}`TauCeti.FramedHermitianSpace.subspaceMean_apply_dataHeisenbergRep`: for measurable
+  translations and a right-invariant measure, $`\Lambda_0 (\varrho (x^{-1} a) f) = \Lambda_0 f` for
+  $`a \in Z(\mathbb{A})`.
+* {forward}`TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le`: for a probability measure,
+  $`|(\Lambda - \Lambda_0) f|` is at most any bound of the differences
+  $`|\Lambda f - \Lambda (\varrho (x^{-1} a) f)|`, $`a \in Z(\mathbb{A})`.
 
 ## Provenance
 
 Ported from the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), file
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean`, lines 253-412 (`New.Space.ratPoints`,
-`New.Space.compactSpace_adelicPoints_quotient`, `New.Space.subspaceMean`,
-`New.Space.exists_eq_subspaceMean`, `New.Space.subspaceMean_rho`) and lines 575-584 (the
-mean-of-differences step `h_as_mean`, `h_shifts` in the proof of
-`New.Space.exists_norm_sub_subspaceMean_le`, which is `norm_sub_subspaceMean_apply_le` here).
-There the adelic points carry the factor `x⁻¹`; here they are Tau Ceti's `Submodule.adelicPoints`,
-the factor `x⁻¹` is `FramedHermitianSpace.frameCoords.symm`, the isotropy of `Z(𝔸)` in these
-coordinates is in `AdelicFrame/Subspace.lean`, the mean is taken for any finite measure on the
-quotient for a measurable structure in which open sets are measurable, and the analytic part is
-`TauCeti.HeisenbergDatum.Representation.isotropicMean`.
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), file
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors], lines 253-412 (the
+source's rational points of a subspace, the source's compactness instance (here
+{name}`Submodule.compactSpace_adelicPoints_quotient`), the source's subspace mean (here
+{forward}`TauCeti.FramedHermitianSpace.subspaceMean`), the source's lemma computing the subspace
+mean as an integral, the source's invariance lemma for the subspace mean) and lines 575-584 (the
+mean-of-differences step expressing the difference as a mean, bounding the shifted differences in
+the proof of the source's lemma bounding the difference between a form and its subspace mean, which
+is
+{forward (full := TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le)}`norm_sub_subspaceMean_apply_le`
+here). There the adelic points carry the factor $`x^{-1}`; here they are Tau Ceti's
+{name}`Submodule.adelicPoints`, the factor $`x^{-1}` is the inverse of
+{name (full := TauCeti.FramedHermitianSpace.frameCoords)}`FramedHermitianSpace.frameCoords`, the
+isotropy of $`Z(\mathbb{A})` in these coordinates is in
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.Subspace`, the mean is
+taken for any finite measure on the quotient for a measurable structure in which open sets are
+measurable, and the analytic part is {name}`TauCeti.HeisenbergDatum.Representation.isotropicMean`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
 -/
 
 public section
@@ -76,8 +97,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   (hℓ : ∀ γ ∈ Z, ∀ f, ℓ (W.dataHeisenbergRep s (V.rationalVectors γ) f) = ℓ f)
 
 include hℓ in
-/-- The invariance of `Λ` under the rational points, in the form taken by
-`HeisenbergDatum.Representation.isotropicMean`. -/
+/-- The invariance of $`\Lambda` under the rational points, in the form taken by
+{name}`HeisenbergDatum.Representation.isotropicMean`. -/
 private theorem apply_dataHeisenbergRep_adelicPointsFrameCoords_of_mem {γ : Z.adelicPoints}
     (hγ : γ ∈ Z.rationalPoints) (f : W.spaceOfData s) :
     ℓ (W.dataHeisenbergRep s (V.adelicPointsFrameCoords Z γ) f) = ℓ f := by
@@ -86,8 +107,9 @@ private theorem apply_dataHeisenbergRep_adelicPointsFrameCoords_of_mem {γ : Z.a
   simpa [rationalVectors_eq_frameCoords_symm, Function.comp_def] using hℓ z hz f
 
 include hZ hℓ in
-/-- The integrand of the mean over `Z(𝔸) / Z(E)` at the class of an adelic point `a` of `Z` is
-`Λ (ϱ (x⁻¹ a) f)`, whichever representative of the class is chosen. -/
+/-- The integrand of the mean over $`Z(\mathbb{A}) / Z(E)` at the class of an adelic point {lean}`a`
+of {lean}`Z` is $`\Lambda (\varrho (x^{-1} a) f)`, whichever representative of the class is chosen.
+-/
 theorem apply_dataHeisenbergRep_out_mk (a : Z.adelicPoints) (f : W.spaceOfData s) :
     ℓ (W.dataHeisenbergRep s
         (V.frameCoords.symm (Quotient.out (a : Z.adelicPoints ⧸ Z.rationalPoints) :
@@ -101,8 +123,9 @@ theorem apply_dataHeisenbergRep_out_mk (a : Z.adelicPoints) (f : W.spaceOfData s
       (fun _ hγ ↦ V.apply_dataHeisenbergRep_adelicPointsFrameCoords_of_mem W hℓ hγ) f b hγ) a
 
 include hZ hℓ in
-/-- An invariant form does not see the rational part of a translation along `Z(𝔸)`:
-`Λ (ϱ (x⁻¹ (γ + a)) f) = Λ (ϱ (x⁻¹ a) f)` for `γ ∈ Z` and an adelic point `a` of `Z`. -/
+/-- An invariant form does not see the rational part of a translation along $`Z(\mathbb{A})`:
+$`\Lambda (\varrho (x^{-1} (\gamma + a)) f) = \Lambda (\varrho (x^{-1} a) f)` for $`\gamma \in Z`
+and an adelic point {lean}`a` of {lean}`Z`. -/
 theorem apply_dataHeisenbergRep_frameCoords_symm_algebraMap_comp_add {γ : ι → E} (hγ : γ ∈ Z)
     {a : ι → 𝔸[E]} (ha : a ∈ Z.adelicPoints) (f : W.spaceOfData s) :
     ℓ (W.dataHeisenbergRep s (V.frameCoords.symm (algebraMap E 𝔸[E] ∘ γ + a)) f) =
@@ -124,12 +147,12 @@ section IsFiniteMeasure
 variable [IsFiniteMeasure ν]
 
 include hZ hℓ in
-/-- The **mean of an invariant form over the adelic points of an isotropic subspace**: for `Z`
-isotropic for the form of `J`, a bounded form `Λ` on the space of data with
-`Λ (ϱ (x⁻¹ γ) f) = Λ f` for `γ ∈ Z`, and a finite measure `ν` on `Z(𝔸) / Z(E)`, for a
-measurable structure in which open sets are measurable, the bounded form
-`f ↦ ∫ Λ (ϱ (x⁻¹ a) f) dν(a)`, the integrand being evaluated at a representative `a` of each
-class. -/
+/-- The *mean of an invariant form over the adelic points of an isotropic subspace*: for {lean}`Z`
+isotropic for the form of $`J`, a bounded form $`\Lambda` on the space of data with
+$`\Lambda (\varrho (x^{-1} \gamma) f) = \Lambda f` for $`\gamma \in Z`, and a finite measure
+{lean}`ν` on $`Z(\mathbb{A}) / Z(E)`, for a measurable structure in which open sets are measurable,
+the bounded form $`f \mapsto \int \Lambda (\varrho (x^{-1} a) f) \, d\nu(a)`, the integrand being
+evaluated at a representative $`a` of each class. -/
 def subspaceMean : W.spaceOfData s →L[ℂ] ℂ :=
   (W.dataHeisenbergRep s).isotropicMean (Γ := Z.rationalPoints) (ℓ := ℓ)
     (φ := V.adelicPointsFrameCoords Z) ν
@@ -137,8 +160,8 @@ def subspaceMean : W.spaceOfData s →L[ℂ] ℂ :=
     (fun _ hγ ↦ V.apply_dataHeisenbergRep_adelicPointsFrameCoords_of_mem W hℓ hγ)
 
 include hZ hℓ in
-/-- The integrand `q ↦ Λ (ϱ (x⁻¹ a) f)` of the mean over `Z(𝔸) / Z(E)`, `a` the representative
-of `q`, is integrable for a finite measure. -/
+/-- The integrand $`q \mapsto \Lambda (\varrho (x^{-1} a) f)` of the mean over
+$`Z(\mathbb{A}) / Z(E)`, $`a` the representative of $`q`, is integrable for a finite measure. -/
 theorem integrable_apply_dataHeisenbergRep_out (f : W.spaceOfData s) :
     Integrable (fun q : Z.adelicPoints ⧸ Z.rationalPoints ↦
       ℓ (W.dataHeisenbergRep s (V.frameCoords.symm (Quotient.out q : Z.adelicPoints)) f)) ν := by
@@ -147,7 +170,9 @@ theorem integrable_apply_dataHeisenbergRep_out (f : W.spaceOfData s) :
       (V.adelicHeisenbergDatum_adelicPointsFrameCoords_eq_one _ _ hZ)
       (fun _ hγ ↦ V.apply_dataHeisenbergRep_adelicPointsFrameCoords_of_mem W hℓ hγ) f
 
-/-- The mean of an invariant form over `Z(𝔸) / Z(E)` is the integral of `Λ (ϱ (x⁻¹ a) f)`. -/
+/-- The mean of an invariant form over $`Z(\mathbb{A}) / Z(E)` is the integral of
+$`\Lambda (\varrho (x^{-1} a) f)`.
+-/
 @[simp]
 theorem subspaceMean_apply (f : W.spaceOfData s) :
     V.subspaceMean W hZ hℓ ν f =
@@ -156,13 +181,14 @@ theorem subspaceMean_apply (f : W.spaceOfData s) :
   simp only [← adelicPointsFrameCoords_apply]
   exact HeisenbergDatum.Representation.isotropicMean_apply _ _ _ _ f
 
-/-- The mean of an invariant form over `Z(𝔸) / Z(E)` has norm at most `ν(Z(𝔸) / Z(E)) ‖Λ‖`. -/
+/-- The mean of an invariant form over $`Z(\mathbb{A}) / Z(E)` has norm at most
+$`\nu(Z(\mathbb{A}) / Z(E)) \|\Lambda\|`. -/
 theorem norm_subspaceMean_le : ‖V.subspaceMean W hZ hℓ ν‖ ≤ ν.real Set.univ * ‖ℓ‖ :=
   HeisenbergDatum.Representation.norm_isotropicMean_le _ _ _ _
 
-/-- For measurable translations of `Z(𝔸) / Z(E)` and a right-invariant measure, such as the Haar
-probability, the mean `Λ₀` of an invariant form satisfies `Λ₀ (ϱ (x⁻¹ a) f) = Λ₀ f` for every
-adelic point `a` of `Z`. -/
+/-- For measurable translations of $`Z(\mathbb{A}) / Z(E)` and a right-invariant measure, such as
+the Haar probability, the mean $`\Lambda_0` of an invariant form satisfies
+$`\Lambda_0 (\varrho (x^{-1} a) f) = \Lambda_0 f` for every adelic point {lean}`a` of {lean}`Z`. -/
 theorem subspaceMean_apply_dataHeisenbergRep [MeasurableAdd (Z.adelicPoints ⧸ Z.rationalPoints)]
     [ν.IsAddRightInvariant] {a : ι → 𝔸[E]} (ha : a ∈ Z.adelicPoints) (f : W.spaceOfData s) :
     V.subspaceMean W hZ hℓ ν (W.dataHeisenbergRep s (V.frameCoords.symm a) f) =
@@ -172,10 +198,11 @@ theorem subspaceMean_apply_dataHeisenbergRep [MeasurableAdd (Z.adelicPoints ⧸ 
 
 end IsFiniteMeasure
 
-/-- For a probability measure, the difference `Λ - Λ₀` between an invariant form and its mean is
-bounded at `f` by any bound `B` of the norms `‖Λ f - Λ (ϱ (x⁻¹ a) f)‖`, `a ∈ Z(𝔸)`: the complex
-number `(Λ - Λ₀) f` is the mean of the complex differences `Λ f - Λ (ϱ (x⁻¹ a) f)`, so its norm is
-at most the mean of their norms. -/
+/-- For a probability measure, the difference $`\Lambda - \Lambda_0` between an invariant form and
+its mean is bounded at {lean}`f` by any bound {lean}`B` of the norms
+$`\|\Lambda f - \Lambda (\varrho (x^{-1} a) f)\|`, $`a \in Z(\mathbb{A})`: the complex number
+$`(\Lambda - \Lambda_0) f` is the mean of the complex differences
+$`\Lambda f - \Lambda (\varrho (x^{-1} a) f)`, so its norm is at most the mean of their norms. -/
 theorem norm_sub_subspaceMean_apply_le [IsProbabilityMeasure ν] (f : W.spaceOfData s) {B : ℝ}
     (hB : ∀ a ∈ Z.adelicPoints,
       ‖ℓ f - ℓ (W.dataHeisenbergRep s (V.frameCoords.symm a) f)‖ ≤ B) :

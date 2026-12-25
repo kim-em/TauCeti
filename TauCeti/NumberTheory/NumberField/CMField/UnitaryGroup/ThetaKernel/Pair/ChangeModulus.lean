@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ConjFreeModulus
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.Refinement
 
+set_option doc.verso true
+
 /-!
 # Change of modulus for the theta kernel of a unitary pair
 
@@ -18,9 +20,13 @@ even when the refinement introduces new places.
 
 ## Attribution
 
-Adapted from `New.modKernel_factor` in `grh/src/Lib/Weil/DualPair/KernelLaws.lean` of
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's kernel factorization lemma for the change of modulus in
+[grh/src/Lib/Weil/DualPair/KernelLaws.lean][KernelLaws] of https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[KernelLaws]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/KernelLaws.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section

@@ -9,33 +9,38 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The archimedean factor `d^×x_∞` of the idele measure
+# The archimedean factor $`d^\times x_\infty` of the idele measure
 
-For a number field `K`, the archimedean factor `d^×x_∞` of the normalized Haar measure on the
-ideles is the product over the infinite places of `dx / |x|` at the real places and of
-`2 dx dy / (x² + y²)` at the complex places (`TauCeti.realMultHaar`, `TauCeti.complexMultHaar`).
-This file defines it on the mixed space `ℝ^{r₁} × ℂ^{r₂}` of `K` (`TauCeti.mixedMultHaar`) and
-proves:
+For a number field $`K`, the archimedean factor $`d^\times x_\infty` of the normalized Haar measure
+on the ideles is the product over the infinite places of $`dx / |x|` at the real places and of
+$`2 dx dy / (x^2 + y^2)` at the complex places ({name}`TauCeti.realMultHaar`,
+{name}`TauCeti.complexMultHaar`). This file defines it on the mixed space
+$`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` of $`K` ({forward}`TauCeti.mixedMultHaar`) and proves:
 
-* `TauCeti.mixedMultHaar_eq_withDensity`: `d^×x_∞` as a density against `μ_∞`. It is the
-  additive measure `μ_∞` (`dx` at real places, `2 dx dy` at complex places, that is `2 ^ r₂` times
-  `volume`) with density `N(x)⁻¹`, the inverse of the product of the normalized absolute values
-  `mixedEmbedding.norm x`, which is squared at complex places. In particular `d^×x_∞` does not
-  charge the non-units `N(x) = 0` (`TauCeti.mixedMultHaar_setOf_norm_eq_zero`).
-* `TauCeti.map_mixedMultHaar_mul_left`: `d^×x_∞` is invariant under multiplication by every unit
-  `c` of the mixed space, `N(c) ≠ 0`.
-* `TauCeti.mixedMultHaar_prod_pi`: the mass of a box is the product of the archimedean masses of
-  its sides.
-* `TauCeti.mixedMultHaar_box_one_exp_one`: the box with `[1, e]` at every real place and the
-  annulus `1 ≤ |z| ≤ e` at every complex place has mass `(4π) ^ r₂`. Over `ℚ` this is the
-  archimedean factor `[1, e]` of mass `1`, and at the complex place of an imaginary quadratic
-  field it is the annulus of mass `4π`.
+* {forward}`TauCeti.mixedMultHaar_eq_withDensity`: $`d^\times x_\infty` as a density against
+  $`\mu_{\infty}`. It is the additive measure $`\mu_{\infty}` ($`dx` at real places, $`2 dx dy` at
+  complex places, that is $`2^r_2` times {name (full := MeasureTheory.MeasureSpace.volume)}`volume`)
+  with density $`N(x)^{-1}`, the inverse of the product of the normalized absolute values
+  {name (full := NumberField.mixedEmbedding.norm)}`mixedEmbedding.norm` of $`x`, which is squared at
+  complex places. In particular $`d^\times x_\infty` does not charge the non-units $`N(x) = 0`
+  ({forward}`TauCeti.mixedMultHaar_setOf_norm_eq_zero`).
+* {forward}`TauCeti.map_mixedMultHaar_mul_left`: $`d^\times x_\infty` is invariant under
+  multiplication by every unit $`c` of the mixed space, $`N(c) \ne 0`.
+* {forward}`TauCeti.mixedMultHaar_prod_pi`: the mass of a box is the product of the archimedean
+  masses of its sides.
+* {forward}`TauCeti.mixedMultHaar_box_one_exp_one`: the box with $`[1, e]` at every real place and
+  the annulus $`1 \le |z| \le e` at every complex place has mass $`(4\pi)^r_2`. Over $`\mathbb{Q}`
+  this is the archimedean factor $`[1, e]` of mass $`1`, and at the complex place of an imaginary
+  quadratic field it is the annulus of mass $`4\pi`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.3.
 -/
 
 public section
@@ -48,16 +53,16 @@ namespace TauCeti
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- The archimedean factor `d^×x_∞` of the normalized Haar measure on the ideles of a number field
-`K`, as a measure on the mixed space `ℝ^{r₁} × ℂ^{r₂}`: the product of `dx / |x|` over the real
-places and of `2 dx dy / (x² + y²)` over the complex places. It does not charge the non-units
-(`TauCeti.mixedMultHaar_setOf_norm_eq_zero`). -/
+/-- The archimedean factor $`d^\times x_\infty` of the normalized Haar measure on the ideles of a
+number field {lean}`K`, as a measure on the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`:
+the product of $`dx / |x|` over the real places and of $`2 dx dy / (x^2 + y^2)` over the complex
+places. It does not charge the non-units ({forward}`TauCeti.mixedMultHaar_setOf_norm_eq_zero`). -/
 noncomputable def mixedMultHaar : Measure (mixedSpace K) :=
   (Measure.pi fun _ : {w : InfinitePlace K // IsReal w} ↦ realMultHaar).prod
     (Measure.pi fun _ : {w : InfinitePlace K // IsComplex w} ↦ complexMultHaar)
 
 open scoped Classical in
-/-- The defining formula of `d^×x_∞`, as a product measure over the infinite places. -/
+/-- The defining formula of $`d^\times x_\infty`, as a product measure over the infinite places. -/
 theorem mixedMultHaar_def : mixedMultHaar K =
     (Measure.pi fun _ : {w : InfinitePlace K // IsReal w} ↦ realMultHaar).prod
       (Measure.pi fun _ : {w : InfinitePlace K // IsComplex w} ↦ complexMultHaar) := (rfl)
@@ -70,8 +75,8 @@ instance : SigmaFinite (mixedMultHaar K) := by
 variable {K}
 
 open scoped Classical in
-/-- **The box formula.** `d^×x_∞` gives a box the product of the archimedean masses of its sides:
-`dx / |x|` at the real places and `2 dx dy / (x² + y²)` at the complex places. -/
+/-- *The box formula.* $`d^\times x_\infty` gives a box the product of the archimedean masses of its
+sides: $`dx / |x|` at the real places and $`2 dx dy / (x^2 + y^2)` at the complex places. -/
 theorem mixedMultHaar_prod_pi (s : {w : InfinitePlace K // IsReal w} → Set ℝ)
     (t : {w : InfinitePlace K // IsComplex w} → Set ℂ) :
     mixedMultHaar K (univ.pi s ×ˢ univ.pi t) =
@@ -79,8 +84,8 @@ theorem mixedMultHaar_prod_pi (s : {w : InfinitePlace K // IsReal w} → Set ℝ
   rw [mixedMultHaar_def, prod_prod, pi_pi, pi_pi]
 
 open scoped Classical in
-/-- **Invariance.** `d^×x_∞` is invariant under multiplication by a unit of the mixed space, that
-is by every `c` with `N(c) ≠ 0`. -/
+/-- *Invariance.* $`d^\times x_\infty` is invariant under multiplication by a unit of the mixed
+space, that is by every {lean}`c` with $`N(c) \ne 0`. -/
 theorem map_mixedMultHaar_mul_left {c : mixedSpace K} (hc : mixedEmbedding.norm c ≠ 0) :
     (mixedMultHaar K).map (c * ·) = mixedMultHaar K := by
   have hc' := (mixedEmbedding.norm_ne_zero_iff).mp hc
@@ -103,9 +108,10 @@ theorem map_mixedMultHaar_mul_left {c : mixedSpace K} (hc : mixedEmbedding.norm 
   simp_rw [map_realMultHaar_mul_left (h1 _), map_complexMultHaar_mul_left (h2 _)]
 
 open scoped Classical in
-/-- **The defining equation of `d^×x_∞`.** It is the additive measure `μ_∞ = 2 ^ r₂ • volume`
-(`dx` at the real places, `2 dx dy` at the complex places) with density `N(x)⁻¹`, the inverse of
-the product of the normalized absolute values. -/
+/-- *The defining equation of $`d^\times x_\infty`.* It is the additive measure
+$`\mu_\infty = 2^{r_2}` times {name (full := MeasureTheory.MeasureSpace.volume)}`volume` ($`dx` at
+the real places, $`2 dx dy` at the complex places) with density $`N(x)^{-1}`, the inverse of the
+product of the normalized absolute values. -/
 theorem mixedMultHaar_eq_withDensity :
     mixedMultHaar K = volume.withDensity fun x ↦
       ENNReal.ofReal (2 ^ nrComplexPlaces K * (mixedEmbedding.norm x)⁻¹) := by
@@ -123,7 +129,8 @@ theorem mixedMultHaar_eq_withDensity :
   ring
 
 open scoped Classical in
-/-- `d^×x_∞` does not charge the non-units of the mixed space, the points with `N(x) = 0`. -/
+/-- $`d^\times x_\infty` does not charge the non-units of the mixed space, the points with
+$`N(x) = 0`. -/
 theorem mixedMultHaar_setOf_norm_eq_zero :
     mixedMultHaar K {x | mixedEmbedding.norm x = 0} = 0 := by
   rw [mixedMultHaar_eq_withDensity, withDensity_apply_eq_zero' (by fun_prop)]
@@ -132,10 +139,11 @@ theorem mixedMultHaar_setOf_norm_eq_zero :
   simp [hx.2] at hx
 
 open scoped Classical in
-/-- **Mass of the unit box.** The box with `[1, e]` at every real place and the annulus
-`1 ≤ |z| ≤ e` at every complex place has `d^×x_∞` mass `(4π) ^ r₂`: each real side has mass
-`log e = 1` and each complex side has mass `2 · 2π · log e = 4π`. Over `ℚ` the box is `[1, e]` of
-mass `1`; at the complex place of an imaginary quadratic field it is the annulus of mass `4π`. -/
+/-- *Mass of the unit box.* The box with $`[1, e]` at every real place and the annulus
+$`1 \le |z| \le e` at every complex place has $`d^\times x_\infty` mass $`(4\pi)^r_2`: each real
+side has mass $`\log e = 1` and each complex side has mass $`2 \cdot 2\pi \cdot \log e = 4\pi`. Over
+$`\mathbb{Q}` the box is $`[1, e]` of mass $`1`; at the complex place of an imaginary quadratic
+field it is the annulus of mass $`4\pi`. -/
 theorem mixedMultHaar_box_one_exp_one :
     mixedMultHaar K (univ.pi (fun _ ↦ Icc 1 (Real.exp 1)) ×ˢ
       univ.pi fun _ ↦ {z : ℂ | ‖z‖ ∈ Icc 1 (Real.exp 1)}) =

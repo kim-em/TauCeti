@@ -7,34 +7,49 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Splitting.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A scalar determined by its modulus and phase
 
-For Weil data with splitting character `υ` and adelic character `χ_𝔸 = υ |·|^{−1/2}`, a complex
-number `c` with `|c|² = |d|` at an idele class `d`, and `c conj m > 0` for some `m` with
-`m υ(d) ≥ 0`, is `χ_𝔸(d)⁻¹`.
+For Weil data with splitting character $`\upsilon` and adelic character
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}`, a complex number $`c` with $`|c|^2 = |d|` at an
+idele class $`d`, and $`c \operatorname{conj}(m) > 0` for some $`m` with $`m \upsilon(d) \ge 0`, is
+$`\chi_{\mathbb{A}}(d)^{-1}`.
 
 ## Main results
 
-* `TauCeti.WeilData.eq_inv_adelicChar_of_norm_sq_of_phase`.
-* `TauCeti.WeilData.infinityType_adelicChar`: the infinity type of `χ_𝔸 = υ |·|^{−1/2}` is
-  algebraic, with exponent `0` on `Φ` and `−1` on the conjugate embeddings.
-* `TauCeti.WeilData.adelicChar_mk`: at the class of an idele `d`, `χ_𝔸(d) = υ(d) / √|d|`.
-* `TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`: on the norm-one ideles, `χ_𝔸 = υ`.
+* {forward}`TauCeti.WeilData.eq_inv_adelicChar_of_norm_sq_of_phase`.
+* {forward}`TauCeti.WeilData.infinityType_adelicChar`: the infinity type of
+  $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is algebraic, with exponent $`0` on $`\Phi` and
+  $`-1` on the conjugate embeddings.
+* {forward}`TauCeti.WeilData.adelicChar_mk`: at the class of an idele $`d`,
+  $`\chi_{\mathbb{A}}(d) = \upsilon(d) / \sqrt{|}d|`.
+* {forward}`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`: on the norm-one ideles,
+  $`\chi_{\mathbb{A}} = \upsilon`.
 
 ## References
 
-Ported from `New.Space.Splitting.eq_inv_chiAdelic_of_norm_sq_of_phase` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The algebraic infinity type
-`TauCeti.WeilData.infinityType_adelicChar` adapts `New.WeilData.chiFinAlgebraic` and
-`New.WeilData.chiFinAlgebraic_exponent` in grh-lean. The evaluations
-`TauCeti.WeilData.adelicChar_mk` and `TauCeti.WeilData.adelicChar_of_mem_normOneIdeles` are steps
-of the proofs of `New.Space.Splitting.homSource_zeroTerm_pairWeil` and
-`New.Space.Splitting.homTarget_zeroTerm_pairWeil` in `src/Lib/Weil/DualPair/MixedModel.lean` of the
-riemann-hypothesis repository at commit `bc0e48a9c6`.
+Ported from the source's lemma determining a scalar by its modulus and phase in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The algebraic infinity type
+{forward}`TauCeti.WeilData.infinityType_adelicChar` adapts the source's algebraic finite-idele
+character and the source's lemma on its exponent in grh-lean. The evaluations
+{forward}`TauCeti.WeilData.adelicChar_mk` and
+{forward}`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles` are steps of the proofs of
+[New.Space.Splitting.homSource_zeroTerm_pairWeil][MixedModel-309] and the source's zero-term
+lemma for the target side of the Weil pairing in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of the riemann-hypothesis repository at
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a].
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[MixedModel-309]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L309
 -/
 
 public section
@@ -47,9 +62,10 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
 
 open GlobalNumberFields in
-/-- **A scalar determined by its modulus and phase.** Let `d` be an idele class and `c`, `m`
-complex numbers with `|c|² = |d|`, `m υ(d) ≥ 0` and `c conj m > 0`. Then `c = χ_𝔸(d)⁻¹`, where
-`χ_𝔸 = υ |·|^{−1/2}`. -/
+/-- *A scalar determined by its modulus and phase.* Let {lean}`d` be an idele class and {lean}`c`,
+{lean}`m` complex numbers with $`|c|^2 = |d|`, $`m \upsilon(d) \ge 0` and
+$`c \operatorname{conj}(m) > 0`. Then $`c = \chi_{\mathbb{A}}(d)^{-1}`, where
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}`. -/
 theorem eq_inv_adelicChar_of_norm_sq_of_phase {c m : ℂ} (d : IdeleClassGroup (𝓞 E) E)
     (h_abs : ‖c‖ ^ 2 = ((ideleClassNorm d : NNReal) : ℝ)) (h_phase : 0 < c * conj m)
     (h_sign : 0 ≤ m * W.υ d) :
@@ -95,8 +111,8 @@ theorem eq_inv_adelicChar_of_norm_sq_of_phase {c m : ℂ} (d : IdeleClassGroup (
   rw [← mul_assoc, hcu, ← Complex.ofReal_mul, mul_inv_cancel₀ hs.ne', Complex.ofReal_one]
 
 open scoped Classical in
-/-- The infinity type of `χ_𝔸 = υ |·|^{−1/2}` is algebraic, with exponent `0` on `Φ` and `−1` on
-the conjugate embeddings. -/
+/-- The infinity type of $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is algebraic, with exponent
+$`0` on {lean}`Φ` and $`-1` on the conjugate embeddings. -/
 @[simp]
 theorem infinityType_adelicChar :
     W.adelicChar.infinityType =
@@ -105,7 +121,7 @@ theorem infinityType_adelicChar :
   exact W.isSplitting.infinityType_mul_normPow_neg_half
 
 open GlobalNumberFields in
-/-- At the class of an idele `d`, `χ_𝔸(d) = υ(d) / √|d|`. -/
+/-- At the class of an idele {lean}`d`, $`\chi_{\mathbb{A}}(d) = \upsilon(d) / \sqrt{|}d|`. -/
 theorem adelicChar_mk (d : IdeleGroup (𝓞 E) E) :
     (W.adelicChar (d : IdeleClassGroup (𝓞 E) E) : ℂ) =
       W.υ d * ((√((ideleNorm d : NNReal) : ℝ) : ℝ) : ℂ)⁻¹ := by
@@ -116,8 +132,8 @@ theorem adelicChar_mk (d : IdeleGroup (𝓞 E) E) :
   norm_num
 
 open GlobalNumberFields _root_.NumberField.IsCMField in
-/-- On a norm-one idele `d`, one whose norm to the maximal real subfield is `1`, the character
-`χ_𝔸 = υ |·|^{−1/2}` is the splitting character `υ`. -/
+/-- On a norm-one idele {lean}`d`, one whose norm to the maximal real subfield is $`1`, the
+character $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the splitting character {name}`υ`. -/
 theorem adelicChar_of_mem_normOneIdeles {d : IdeleGroup (𝓞 E) E}
     (hd : d ∈ normOneIdeles (maximalRealSubfield E) E) :
     (W.adelicChar (d : IdeleClassGroup (𝓞 E) E) : ℂ) = W.υ d := by

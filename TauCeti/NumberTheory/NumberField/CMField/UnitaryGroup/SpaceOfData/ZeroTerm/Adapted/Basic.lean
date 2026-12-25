@@ -9,45 +9,59 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.AdaptedPoint
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ProjectPlaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed law at adapted points
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `g` a point
-of the adelic unitary group `G(s)`, `t ∈ GL_p(𝔸)`, and `F` the adelic frames of `D` seen from `g`
-and scaled by `t`, `F(a, b, w) = g⁻¹ x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`
-(`TauCeti.IsotropicSplitting.adelicFramesAt`). Let `T_ξ : 𝒮(V) → 𝒮(V₀)`, `ξ ∈ 𝔸^p`, be a family
-of bounded maps with the mixed law of `D` (`TauCeti.IsotropicSplitting.IsMixedLaw`), for instance
-the slices. Moving `ϱ(F(a, b, w))` past the Weil operator `ω(g)` turns the mixed law into a law for
-the maps `T_{(t⁻¹)* ξ} ∘ ω(g)` in the coordinates of `F`. For `g` adapted to `t` the finite frames
-are integral, and this law computes the values `T_{(t⁻¹)* y}(ω(g) P^S f)` on the image of the
-vacuum projection `P^S` above a set `S` of finite places.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, $`g` a
+point of the adelic unitary group $`G(s)`, $`t \in \operatorname{GL}_p(\mathbb{A})`, and $`F` the
+adelic frames of $`D` seen from $`g` and scaled by $`t`,
+$`F(a, b, w) = g^{-1} x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`
+({name}`TauCeti.IsotropicSplitting.adelicFramesAt`). Let
+$`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)`, $`\xi \in \mathbb{A}^p`, be a family of bounded
+maps with the mixed law of $`D` ({name}`TauCeti.IsotropicSplitting.IsMixedLaw`), for instance the
+slices. Moving $`\varrho(F(a, b, w))` past the Weil operator $`\omega(g)` turns the mixed law into a
+law for the maps $`T_{(t^{-1})^* \xi} \circ \omega(g)` in the coordinates of $`F`. For $`g` adapted
+to $`t` the finite frames are integral, and this law computes the values
+$`T_{(t^{-1})^* y}(\omega(g) P^S f)` on the image of the vacuum projection $`P^S` above a set $`S`
+of finite places.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_adelicFramesAt`:
-  `T_{(t⁻¹)* ξ}(ω(g) ϱ(F(a, b, w)) f) = β_1(ξ + (ξ + a), b) · ϱ(w) T_{(t⁻¹)*(ξ + a)}(ω(g) f)`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_finVec_finFrameVector`:
-  the same law at the finite frame vectors `F_f(a, w, b)`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_finHeisenbergOp_finFrameVector`: the
-  same law for the finite Heisenberg operators `ϱ_f(F_f(a, w, b))` when `a* b + b* a = 0`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projOn_eq_smul`: for `g` adapted to `t`,
-  the law at the finite frame vectors integral above `S ∪ conj S` evaluated on the image of `P^S`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projOn_eq_ite`: for `g` adapted
-  to `t`, `T_{(t⁻¹)* y}(ω(g) P^S f)` is `0` unless `α⁻¹ y_f` is integral at every place of
-  `S ∪ conj S`, and then it is
-  `P^S_{V₀} T_{(t⁻¹)*(y − finVec(e_{S ∪ conj S} α⁻¹ y_f))}(ω(g) P^S f)`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_adelicFramesAt`:
+  $`T_{(t^{-1})^* \xi}(\omega(g) \varrho(F(a, b, w)) f) = \beta_1(\xi + (\xi + a), b) \cdot \varrho(w) T_{(t^{-1})\cdot(\xi + a)}(\omega(g) f)`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_finVec_finFrameVector`:
+  the same law at the finite frame vectors $`F_f(a, w, b)`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_finHeisenbergOp_finFrameVector`:
+  the same law for the finite Heisenberg operators $`\varrho_f(F_f(a, w, b))` when
+  {forward_lean}`a* b + b* a = 0`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projOn_eq_smul`: for $`g` adapted
+  to $`t`, the law at the finite frame vectors integral above $`S \cup \operatorname{conj}(S)`
+  evaluated on the image of $`P^S`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projOn_eq_ite`: for $`g` adapted
+  to $`t`, $`T_{(t^{-1})^* y}(\omega(g) P^S f)` is $`0` unless $`\alpha^{-1} y_f` is integral at
+  every place of $`S \cup \operatorname{conj}(S)`, and then it is
+  $`P^S_{V_0} T_{(t^{-1})^*(y - \operatorname{finVec}(e_{S \cup \operatorname{conj}(S)} \alpha^{-1} y_f))}(\omega(g) P^S f)`.
 
 ## References
 
-Ported from `New.Space.Splitting.IsMixedLaw.apply_omega_rho_frameAt_mulVec` in
-`src/Lib/Weil/MixedModel/RealTheta.lean` and from
-`New.Space.Splitting.IsMixedLaw.apply_omega_rho_finFrameVector` and
-`New.Space.Splitting.IsAdapted.omega_projOn_of_isMixedLaw` in
-`src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source states the vacuum projection law at
-finite points `y = finVec x`; here `y` is any adelic vector.
+Ported from the source's mixed-law lemma for the adelic frame vectors in
+[src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] and from the source's mixed-law lemma for the
+finite frame vectors ([its lemma][ZeroTerm-435] in the source's namespace
+New.Space.Splitting.IsMixedLaw) and the source's vacuum projection lemma for adapted elements in
+[src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source states the vacuum projection law at finite points
+$`y = \operatorname{finVec}(x)`; here $`y` is any adelic vector.
+
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[ZeroTerm-435]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean#L435
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -74,9 +88,10 @@ variable {Φ : CMType E} (W : WeilData Φ) {ζ₄ ζ₇ : E} (h₄ : IsPrimitive
   {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
 
 include h₄ h₇ in
-/-- **The mixed law in the frames seen from `g`**: if `T` has the mixed law of `D`, then for the
-adelic frames `F` of `D` seen from `g` and scaled by `t`,
-`T_{(t⁻¹)* ξ}(ω(g) ϱ(F(a, b, w)) f) = β_1(ξ + (ξ + a), b) · ϱ(w) T_{(t⁻¹)*(ξ + a)}(ω(g) f)`. -/
+/-- *The mixed law in the frames seen from {lean}`g`*: if {lean}`T` has the mixed law of {lean}`D`,
+then for the adelic frames $`F` of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`,
+$`T_{(t^{-1})^* \xi}(\omega(g) \varrho(F(a, b, w)) f) = \beta_1(\xi + (\xi + a), b) \cdot \varrho(w) T_{(t^{-1})\cdot(\xi + a)}(\omega(g) f)`.
+-/
 theorem IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_adelicFramesAt (hT : D.IsMixedLaw W T)
     (ξ a b : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
     (w : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
@@ -90,10 +105,10 @@ theorem IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_adelicFramesAt (hT : D.Is
     ← map_add, ← map_add, adelicHeisenbergDatum_adelicMulVec_conjTranspose_inv]
 
 include h₄ h₇ in
-/-- **The mixed law at finite frame vectors**: if `T` has the mixed law of `D`, then
-`T_{(t⁻¹)* ξ}(ω(g) ϱ(finVec(F_f(a, w, b))) f) =
-β_1(ξ + (ξ + finVec a), finVec b) · ϱ(finVec w) T_{(t⁻¹)*(ξ + finVec a)}(ω(g) f)`, for the finite
-frame vector `F_f(a, w, b) = g⁻¹ x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`. -/
+/-- *The mixed law at finite frame vectors*: if {lean}`T` has the mixed law of {lean}`D`, then
+$`T_{(t^{-1})^* \xi}(\omega(g) \varrho(\operatorname{finVec}(F_f(a, w, b))) f) = \beta_1(\xi + (\xi + \operatorname{finVec}(a)), \operatorname{finVec}(b)) \cdot \varrho(\operatorname{finVec}(w)) T_{(t^{-1})^*(\xi + \operatorname{finVec}(a))}(\omega(g) f)`,
+for the finite frame vector $`F_f(a, w, b) = g^{-1} x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`.
+-/
 theorem IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_finVec_finFrameVector
     (hT : D.IsMixedLaw W T) (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (a : p → 𝔸ᶠ[E])
     (w : n₀ → 𝔸ᶠ[E]) (b : p → 𝔸ᶠ[E]) (f : W.spaceOfData s) :
@@ -109,10 +124,10 @@ theorem IsMixedLaw.apply_dataWeilRep_dataHeisenbergRep_finVec_finFrameVector
 
 variable {D g t} in
 include h₄ h₇ in
-/-- **The mixed law at finite Heisenberg operators of frame vectors**: if `T` has the mixed law of
-`D` and `a* b + b* a = 0`, then
-`T_{(t⁻¹)* ξ}(ω(g) ϱ_f(F_f(a, w, b)) f) =
-β_1(ξ + (ξ + finVec a), finVec b) · ϱ_f(w) T_{(t⁻¹)*(ξ + finVec a)}(ω(g) f)`. -/
+/-- *The mixed law at finite Heisenberg operators of frame vectors*: if {lean}`T` has the mixed law
+of {lean}`D` and {lean}`a* b + b* a = 0`, then
+$`T_{(t^{-1})^* \xi}(\omega(g) \varrho_f(F_f(a, w, b)) f) = \beta_1(\xi + (\xi + \operatorname{finVec}(a)), \operatorname{finVec}(b)) \cdot \varrho_f(w) T_{(t^{-1})^*(\xi + \operatorname{finVec}(a))}(\omega(g) f)`.
+-/
 theorem IsMixedLaw.apply_dataWeilRep_finHeisenbergOp_finFrameVector (hT : D.IsMixedLaw W T)
     (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) {a : p → 𝔸ᶠ[E]} (w : n₀ → 𝔸ᶠ[E])
     {b : p → 𝔸ᶠ[E]} (h : star a ⬝ᵥ b + star b ⬝ᵥ a = 0) (f : W.spaceOfData s) :
@@ -129,11 +144,10 @@ theorem IsMixedLaw.apply_dataWeilRep_finHeisenbergOp_finFrameVector (hT : D.IsMi
 
 variable {D g t} in
 include h₄ h₇ in
-/-- For `g` adapted to `t` and `T` with the mixed law of `D`, translating `P^S f` by a finite frame
-vector `F_f(e_U a, e_U w, e_U b)` with parts integral above `U = S ∪ conj S` and
-`(e_U a)* (e_U b) + (e_U b)* (e_U a) = 0` gives
-`T_{(t⁻¹)* ξ}(ω(g) P^S f) =
-β_1(ξ + (ξ + finVec(e_U a)), finVec(e_U b)) · ϱ_f(e_U w) T_{(t⁻¹)*(ξ + finVec(e_U a))}(ω(g) P^S f)`.
+/-- For {lean}`g` adapted to {lean}`t` and {lean}`T` with the mixed law of {lean}`D`, translating
+$`P^S f` by a finite frame vector $`F_f(e_U a, e_U w, e_U b)` with parts integral above
+$`U = S \cup \operatorname{conj}(S)` and $`(e_U a)^* (e_U b) + (e_U b)^* (e_U a) = 0` gives
+$`T_{(t^{-1})^* \xi}(\omega(g) P^S f) = \beta_1(\xi + (\xi + \operatorname{finVec}(e_U a)), \operatorname{finVec}(e_U b)) \cdot \varrho_f(e_U w) T_{(t^{-1})^*(\xi + \operatorname{finVec}(e_U a))}(\omega(g) P^S f)`.
 -/
 theorem IsAdapted.apply_dataWeilRep_projOn_eq_smul (hg : D.IsAdapted g t) (hT : D.IsMixedLaw W T)
     {S : Set (HeightOneSpectrum (𝓞 E))} (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
@@ -159,10 +173,12 @@ theorem IsAdapted.apply_dataWeilRep_projOn_eq_smul (hg : D.IsAdapted g t) (hT : 
 variable {D g t} in
 include h₄ h₇ in
 open scoped Classical in
-/-- **The mixed law on vacua above `S`**: let `T` have the mixed law of `D`, `g` be adapted to
-`t`, and `S` be a set of finite places. For `y ∈ 𝔸^p`, the value
-`T_{(t⁻¹)* y}(ω(g) P^S f)` vanishes unless `α⁻¹ y_f` is integral at every place of `S ∪ conj S`,
-and then it is `P^S_{V₀} T_{(t⁻¹)*(y − finVec(e_{S ∪ conj S} α⁻¹ y_f))}(ω(g) P^S f)`. -/
+/-- *The mixed law on vacua above {lean}`S`*: let {lean}`T` have the mixed law of {lean}`D`,
+{lean}`g` be adapted to {lean}`t`, and {lean}`S` be a set of finite places. For
+$`y \in \mathbb{A}^p`, the value $`T_{(t^{-1})^* y}(\omega(g) P^S f)` vanishes unless
+$`\alpha^{-1} y_f` is integral at every place of $`S \cup \operatorname{conj}(S)`, and then it is
+$`P^S_{V_0} T_{(t^{-1})^*(y - \operatorname{finVec}(e_{S \cup \operatorname{conj}(S)} \alpha^{-1} y_f))}(\omega(g) P^S f)`.
+-/
 theorem IsAdapted.apply_dataWeilRep_projOn_eq_ite (hg : D.IsAdapted g t)
     (hT : D.IsMixedLaw W T) (S : Set (HeightOneSpectrum (𝓞 E)))
     (y : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import TauCeti.Analysis.Normed.Module.AffinePacking
 
+set_option doc.verso true
+
 /-!
 # Archimedean packing of number-field tuples
 
@@ -18,9 +20,13 @@ is controlled by the house of the denominator and the inverse operator norm of t
 change. In a bounded affine family of frame vectors, this gives a packing bound with the
 dimension of the space of frame differences, rather than the number of ambient coordinates.
 
-The separation and packing argument for frame images is from
-`New.Filling.encard_image_frameImage_le` in `grh/src/New/Spanning/Unfolding/Packing.lean` of
+The separation and packing argument for frame images is from the source's lemma on the cardinality
+of frame images ([New.Filling.encard\_image\_frameImage\_le][Packing-359]) in
+[grh/src/New/Spanning/Unfolding/Packing.lean][Packing] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[Packing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Packing.lean
+[Packing-359]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Packing.lean#L359
 -/
 
 public section
@@ -33,9 +39,9 @@ variable {K E ι : Type*} [Field K] [NumberField K] [Fintype ι]
   [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
 open scoped Classical in
-/-- If a nonzero `d` clears the denominators of the coordinate differences of two distinct
+/-- If a nonzero {lean}`d` clears the denominators of the coordinate differences of two distinct
 number-field tuples, their distance after the mixed embedding and a real change of coordinates,
-times the house of `d` and the inverse operator norm, is at least one. -/
+times the house of {lean}`d` and the inverse operator norm, is at least one. -/
 theorem one_le_house_mul_norm_symm_mul_dist_of_isIntegral_sub
     (e : (ι → mixedSpace K) ≃L[ℝ] E) {d : K} (hd : d ≠ 0) {x y : ι → K} (hxy : x ≠ y)
     (hint : ∀ i, IsIntegral ℤ (d * (x i - y i))) :
@@ -61,9 +67,10 @@ theorem one_le_house_mul_norm_symm_mul_dist_of_isIntegral_sub
     _ = _ := by rw [dist_eq_norm, mul_assoc]
 
 open scoped Classical in
-/-- Count number-field tuples of bounded archimedean diameter after a real change of coordinates.
-A common multiplier `d ≠ 0` makes every coordinate of every pairwise difference integral. If the
-transformed differences lie in `V`, the packing bound uses only the real dimension of `V`. -/
+/-- Count number-field tuples of bounded archimedean diameter after a real change of coordinates. A
+common multiplier $`d \ne 0` makes every coordinate of every pairwise difference integral. If the
+transformed differences lie in {lean}`V`, the packing bound uses only the real dimension of
+{lean}`V`. -/
 theorem finite_and_ncard_le_of_isIntegral_sub
     (e : (ι → mixedSpace K) ≃L[ℝ] E) (V : Submodule ℝ E)
     {S : Set (ι → K)} {d : K} (hd : d ≠ 0) (R : NNReal)

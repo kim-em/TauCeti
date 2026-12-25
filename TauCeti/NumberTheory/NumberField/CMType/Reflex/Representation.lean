@@ -15,58 +15,66 @@ import Mathlib.RingTheory.Unramified.Pi
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.SelectedFactor
 import TauCeti.RingTheory.Etale.Trace
 import TauCeti.RingTheory.Unramified.TraceRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations with the type trace
 
-Let `Φ` be a CM type on a commutative ring `E` with finitely many complex embeddings, with type
-trace `typeTrace_Φ(a) = ∑_{φ ∈ Φ} φ(a)`. The reflex norm of `Φ` with values in a subfield
-`k ⊆ ℂ` is built from a finite-dimensional representation `V` of `E` over `k` whose trace is the
-type trace, `Tr_k(a | V) = typeTrace_Φ(a)`. Such a representation exists exactly when `k`
-contains the reflex field `E*`, and it is then unique up to isomorphism (Milne, *Complex
-Multiplication*, Proposition 1.21, p.15).
+Let $`\Phi` be a CM type on a commutative ring $`E` with finitely many complex embeddings, with type
+trace $`\operatorname{typeTrace}_\Phi(a) = \sum_{\varphi \in \Phi} \varphi(a)`. The reflex norm of
+$`\Phi` with values in a subfield $`k \subseteq \mathbb{C}` is built from a finite-dimensional
+representation $`V` of $`E` over $`k` whose trace is the type trace,
+$`\operatorname{Tr}_k(a \mid V) = \operatorname{typeTrace}_\Phi(a)`. Such a representation exists
+exactly when $`k` contains the reflex field $`E^*`, and it is then unique up to isomorphism (Milne,
+*Complex Multiplication*, Proposition 1.21, p.15).
 
-This file proves that statement when `E` is a finite-dimensional formally unramified `ℚ`-algebra,
-such as a finite product of CM fields. Necessity holds for every `E` with finitely many complex
-embeddings.
+This file proves that statement when $`E` is a finite-dimensional formally unramified
+$`\mathbb{Q}`-algebra, such as a finite product of CM fields. Necessity holds for every $`E` with
+finitely many complex embeddings.
 
-* **Necessity.** If such a representation exists over `k`, then every type trace lies in `k`, so
-  `E* ⊆ k` (`TauCeti.CMType.reflexField_le_of_trace_eq`).
-* **Existence.** When `E` is a finite-dimensional formally unramified `ℚ`-algebra and `E* ⊆ k`,
-  such a representation exists (`TauCeti.CMType.exists_trace_eq_typeTrace`). The complex
-  embeddings of `E` are the `k`-algebra maps `k ⊗_ℚ E → ℂ`; those in `Φ` have `k`-valued partial
-  trace, so they are cut out by an idempotent `c` of the étale `k`-algebra `k ⊗_ℚ E`, and the
-  ideal `c (k ⊗_ℚ E)` is the representation.
-* **Uniqueness.** When `E` is a finite-dimensional formally unramified `ℚ`-algebra, such as a
-  finite product of CM fields, two representations with the type trace are isomorphic
-  (`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`).
-* **Existence over `ℂ`.** `E` acts on `ℂ^Φ` through the embeddings in `Φ`, with trace the type
-  trace (`TauCeti.CMType.typeRepresentation`, `TauCeti.CMType.trace_typeRepresentation`).
+* *Necessity.* If such a representation exists over $`k`, then every type trace lies in $`k`, so
+  $`E^* \subseteq k` ({forward}`TauCeti.CMType.reflexField_le_of_trace_eq`).
+* *Existence.* When $`E` is a finite-dimensional formally unramified $`\mathbb{Q}`-algebra and
+  $`E^* \subseteq k`, such a representation exists
+  ({forward}`TauCeti.CMType.exists_trace_eq_typeTrace`). The complex embeddings of $`E` are the
+  $`k`-algebra maps $`k \otimes_{\mathbb{Q}} E \to \mathbb{C}`; those in $`\Phi` have $`k`-valued
+  partial trace, so they are cut out by an idempotent $`c` of the étale $`k`-algebra
+  $`k \otimes_{\mathbb{Q}} E`, and the ideal $`c (k \otimes_{\mathbb{Q}} E)` is the representation.
+* *Uniqueness.* When $`E` is a finite-dimensional formally unramified $`\mathbb{Q}`-algebra, such as
+  a finite product of CM fields, two representations with the type trace are isomorphic
+  ({forward}`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`).
+* *Existence over $`\mathbb{C}`.* $`E` acts on $`\mathbb{C}^{\Phi}` through the embeddings in
+  $`\Phi`, with trace the type trace ({forward}`TauCeti.CMType.typeRepresentation`,
+  {forward}`TauCeti.CMType.trace_typeRepresentation`).
 
 ## Main definitions
 
-* `TauCeti.CMType.typeRepresentation Φ`: the representation of `E` on `ℂ^Φ`,
-  `a ↦ diag (φ a)_{φ ∈ Φ}`.
+* {forward}`TauCeti.CMType.typeRepresentation` applied to Φ ($`\Phi`): the representation of $`E` on
+  $`\mathbb{C}^{\Phi}`, $`a \mapsto \operatorname{diag}(\varphi(a))_{\varphi \in \Phi}`.
 
 ## Main results
 
-* `TauCeti.CMType.reflexField_le_of_trace_eq`: a representation over `k` with the type trace
-  forces `E* ⊆ k`.
-* `TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`: representations with the type trace
-  are unique up to isomorphism; `TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace_pi`
-  states it for a finite product of number fields.
-* `TauCeti.CMType.exists_trace_eq_typeTrace`: a representation with the type trace exists over
-  every `k ⊇ E*`.
-* `TauCeti.CMType.exists_trace_eq_typeTrace_iff`: a representation over `k` with the type trace
-  exists iff `E* ⊆ k`; `TauCeti.CMType.exists_trace_eq_typeTrace_iff_pi` states it for a finite
+* {forward}`TauCeti.CMType.reflexField_le_of_trace_eq`: a representation over $`k` with the type
+  trace forces $`E^* \subseteq k`.
+* {forward}`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`: representations with the type
+  trace are unique up to isomorphism;
+  {forward}`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace_pi` states it for a finite
   product of number fields.
-* `TauCeti.CMType.trace_typeRepresentation`: `ℂ^Φ` has the type trace.
-* `TauCeti.CMType.finrank_mul_two_eq_finrank`: for a number field `K` and `k` of finite degree, a
-  representation of `K` over `k` with the type trace has dimension `[k : ℚ] / 2` over `K`.
+* {forward}`TauCeti.CMType.exists_trace_eq_typeTrace`: a representation with the type trace exists
+  over every $`k \supseteq E^*`.
+* {forward}`TauCeti.CMType.exists_trace_eq_typeTrace_iff`: a representation over $`k` with the type
+  trace exists iff $`E^* \subseteq k`; {forward}`TauCeti.CMType.exists_trace_eq_typeTrace_iff_pi`
+  states it for a finite product of number fields.
+* {forward}`TauCeti.CMType.trace_typeRepresentation`: $`\mathbb{C}^{\Phi}` has the type trace.
+* {forward}`TauCeti.CMType.finrank_mul_two_eq_finrank`: for a number field $`K` and $`k` of finite
+  degree, a representation of $`K` over $`k` with the type trace has dimension
+  $`[k : \mathbb{Q}] / 2` over $`K`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Proposition 1.21, p.15.
+* J. S. Milne, _Complex Multiplication_, §1, Proposition 1.21, p.15.
 -/
 
 public section
@@ -81,17 +89,17 @@ section Finite
 
 variable [Finite (E →+* ℂ)]
 
-/-- **Necessity of `E* ⊆ k`.** If `E` has a representation on a `k`-vector space whose trace is
-the type trace of `Φ`, then the reflex field of `Φ` lies in `k`. -/
+/-- *Necessity of $`E^* \subseteq k`.* If {lean}`E` has a representation on a {lean}`k`-vector space
+whose trace is the type trace of {lean}`Φ`, then the reflex field of {lean}`Φ` lies in {lean}`k`. -/
 theorem reflexField_le_of_trace_eq (Φ : CMType E) (k : IntermediateField ℚ ℂ)
     {V : Type*} [AddCommGroup V] [Module k V] (ρ : E →+* Module.End k V)
     (h : ∀ a, (LinearMap.trace k V (ρ a) : ℂ) = Φ.typeTrace a) : Φ.reflexField ≤ k :=
   reflexField_le_iff.mpr fun a ↦ h a ▸ (LinearMap.trace k V (ρ a)).prop
 
-/-- **Uniqueness of the representation with the type trace.** Let `E` be a finite-dimensional
-formally unramified `ℚ`-algebra, such as a finite product of CM fields. Two representations of
-`E` on finite-dimensional vector spaces over a subfield `k ⊆ ℂ`, both with trace the type trace of
-`Φ`, are isomorphic. -/
+/-- *Uniqueness of the representation with the type trace.* Let {lean}`E` be a finite-dimensional
+formally unramified $`\mathbb{Q}`-algebra, such as a finite product of CM fields. Two
+representations of {lean}`E` on finite-dimensional vector spaces over a subfield
+$`k \subseteq \mathbb{C}`, both with trace the type trace of {lean}`Φ`, are isomorphic. -/
 theorem exists_linearEquiv_of_trace_eq_typeTrace [Algebra ℚ E] [Module.Finite ℚ E]
     [Algebra.FormallyUnramified ℚ E] (Φ : CMType E) (k : IntermediateField ℚ ℂ)
     {V W : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
@@ -107,9 +115,9 @@ theorem exists_linearEquiv_of_trace_eq_typeTrace [Algebra ℚ E] [Module.Finite 
   exact exists_linearEquiv_of_trace_eq ρ.toRatAlgHom ρ'.toRatAlgHom fun a ↦
     Subtype.ext ((h a).trans (h' a).symm)
 
-/-- **Uniqueness of the representation with the type trace, for a product of number fields**,
-such as a CM algebra `E = ∏ Fᵢ`: two representations of `E` over a subfield `k ⊆ ℂ`, both with
-trace the type trace of `Φ`, are isomorphic. -/
+/-- *Uniqueness of the representation with the type trace, for a product of number fields*, such as
+a CM algebra $`E = \prod_i F_i`: two representations of $`E` over a subfield
+$`k \subseteq \mathbb{C}`, both with trace the type trace of {lean}`Φ`, are isomorphic. -/
 theorem exists_linearEquiv_of_trace_eq_typeTrace_pi {ι : Type*} [Finite ι] (F : ι → Type*)
     [∀ i, Field (F i)] [∀ i, NumberField (F i)] (Φ : CMType (∀ i, F i))
     (k : IntermediateField ℚ ℂ) {V W : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
@@ -128,10 +136,11 @@ section Existence
 
 variable [Algebra ℚ E] [Module.Finite ℚ E]
 
-/-- **Existence of the representation with the type trace.** Let `E` be a finite-dimensional
-formally unramified `ℚ`-algebra, such as a finite product of CM fields, and `k ⊆ ℂ` a subfield
-containing the reflex field of `Φ`. Then `E` has a representation on a finite-dimensional
-`k`-vector space whose trace is the type trace of `Φ`. -/
+/-- *Existence of the representation with the type trace.* Let {lean}`E` be a finite-dimensional
+formally unramified $`\mathbb{Q}`-algebra, such as a finite product of CM fields, and
+$`k \subseteq \mathbb{C}` a subfield containing the reflex field of {lean}`Φ`. Then {lean}`E` has a
+representation on a finite-dimensional {lean}`k`-vector space whose trace is the type trace of
+{lean}`Φ`. -/
 theorem exists_trace_eq_typeTrace [Algebra.FormallyUnramified ℚ E] (Φ : CMType E)
     {k : IntermediateField ℚ ℂ} (hk : Φ.reflexField ≤ k) :
     ∃ (n : ℕ) (ρ : E →+* Module.End k (Fin n → k)),
@@ -149,21 +158,21 @@ theorem exists_trace_eq_typeTrace [Algebra.FormallyUnramified ℚ E] (Φ : CMTyp
   rw [finsum_mem_image (ratTensorProductAlgHomEquiv k E ℂ).injective.injOn] at h
   simpa [typeTrace_apply] using h
 
-/-- **Representations with the type trace (Milne, *Complex Multiplication*, Proposition 1.21).**
-Let `E` be a finite-dimensional formally unramified `ℚ`-algebra, such as a finite product of CM
-fields, and `k ⊆ ℂ` a subfield. Then `E` has a representation on a finite-dimensional `k`-vector
-space whose trace is the type trace of `Φ` exactly when `k` contains the reflex field of `Φ`. Such
-a representation is unique up to isomorphism
-(`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`). -/
+/-- *Representations with the type trace (Milne, _Complex Multiplication_, Proposition 1.21).* Let
+{lean}`E` be a finite-dimensional formally unramified $`\mathbb{Q}`-algebra, such as a finite
+product of CM fields, and $`k \subseteq \mathbb{C}` a subfield. Then {lean}`E` has a representation
+on a finite-dimensional {lean}`k`-vector space whose trace is the type trace of {lean}`Φ` exactly
+when {lean}`k` contains the reflex field of {lean}`Φ`. Such a representation is unique up to
+isomorphism ({name}`TauCeti.CMType.exists_linearEquiv_of_trace_eq_typeTrace`). -/
 theorem exists_trace_eq_typeTrace_iff [Algebra.FormallyUnramified ℚ E] (Φ : CMType E)
     (k : IntermediateField ℚ ℂ) :
     (∃ (n : ℕ) (ρ : E →+* Module.End k (Fin n → k)),
       ∀ a, (LinearMap.trace k (Fin n → k) (ρ a) : ℂ) = Φ.typeTrace a) ↔ Φ.reflexField ≤ k :=
   ⟨fun ⟨_, ρ, h⟩ ↦ Φ.reflexField_le_of_trace_eq k ρ h, Φ.exists_trace_eq_typeTrace⟩
 
-/-- **Representations with the type trace, for a product of number fields**, such as a CM algebra
-`E = ∏ Fᵢ`: `E` has a representation over a subfield `k ⊆ ℂ` with the type trace of `Φ` exactly
-when `k` contains the reflex field of `Φ`. -/
+/-- *Representations with the type trace, for a product of number fields*, such as a CM algebra
+$`E = \prod_i F_i`: $`E` has a representation over a subfield $`k \subseteq \mathbb{C}` with the
+type trace of {lean}`Φ` exactly when {lean}`k` contains the reflex field of {lean}`Φ`. -/
 theorem exists_trace_eq_typeTrace_iff_pi {ι : Type*} [Finite ι] (F : ι → Type*)
     [∀ i, Field (F i)] [∀ i, NumberField (F i)] (Φ : CMType (∀ i, F i))
     (k : IntermediateField ℚ ℂ) :
@@ -175,10 +184,10 @@ theorem exists_trace_eq_typeTrace_iff_pi {ι : Type*} [Finite ι] (F : ι → Ty
 
 end Existence
 
-/-- **Dimension of the representation with the type trace.** For a CM type `Φ` on a number field
-`K` and a subfield `k ⊆ ℂ` of finite degree, a representation `V` of `K` over `k` with the type
-trace has dimension `[k : ℚ] / 2` over `K`: it has dimension `|Φ|` over `k`, and
-`2 |Φ| = [K : ℚ]`. -/
+/-- *Dimension of the representation with the type trace.* For a CM type {lean}`Φ` on a number field
+{lean}`K` and a subfield $`k \subseteq \mathbb{C}` of finite degree, a representation {lean}`V` of
+{lean}`K` over {lean}`k` with the type trace has dimension $`[k : \mathbb{Q}] / 2` over {lean}`K`:
+it has dimension $`|\Phi|` over {lean}`k`, and $`2 |\Phi| = [K : \mathbb{Q}]`. -/
 theorem finrank_mul_two_eq_finrank {K : Type*} [Field K] [NumberField K] (Φ : CMType K)
     {k : IntermediateField ℚ ℂ} [FiniteDimensional ℚ k] {V : Type*} [AddCommGroup V] [Module K V]
     [Module k V] [SMulCommClass K k V] [FiniteDimensional k V] [Module ℚ V] [IsScalarTower ℚ K V]
@@ -202,8 +211,9 @@ theorem finrank_mul_two_eq_finrank {K : Type*} [Field K] [NumberField K] (Φ : C
   refine Nat.eq_of_mul_eq_mul_left hpos ?_
   linarith
 
-/-- **The representation of `E` on `ℂ^Φ`**: `a` acts by the diagonal matrix
-`diag (φ a)_{φ ∈ Φ}`. Its trace is the type trace (`TauCeti.CMType.trace_typeRepresentation`). -/
+/-- *The representation of {lean}`E` on $`\mathbb{C}^{\Phi}`*: $`a` acts by the diagonal matrix
+$`\operatorname{diag}(\varphi(a))_{\varphi \in \Phi}`. Its trace is the type trace
+({forward}`TauCeti.CMType.trace_typeRepresentation`). -/
 noncomputable def typeRepresentation (Φ : CMType E) : E →+* Module.End ℂ (Φ → ℂ) :=
   (Algebra.lmul ℂ (Φ → ℂ)).toRingHom.comp Φ.evaluation
 
@@ -212,7 +222,8 @@ theorem typeRepresentation_apply (Φ : CMType E) (a : E) (v : Φ → ℂ) (φ : 
     Φ.typeRepresentation a v φ = (φ : E →+* ℂ) a * v φ := by
   simp [typeRepresentation]
 
-/-- **`ℂ^Φ` has the type trace**: the trace of `a` on `ℂ^Φ` is `∑_{φ ∈ Φ} φ a`. -/
+/-- *$`\mathbb{C}^{\Phi}` has the type trace*: the trace of {lean}`a` on $`\mathbb{C}^{\Phi}` is
+$`\sum_{\varphi \in \Phi} \varphi a`. -/
 @[simp]
 theorem trace_typeRepresentation [Finite (E →+* ℂ)] (Φ : CMType E) (a : E) :
     LinearMap.trace ℂ (Φ → ℂ) (Φ.typeRepresentation a) = Φ.typeTrace a := by

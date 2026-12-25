@@ -9,38 +9,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.WeilRep
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.PadicNorm
 
+set_option doc.verso true
+
 /-!
 # Stability of standard data under the finite Weil representation
 
-Let `W` be Weil data of a CM field `E` containing primitive fourth and seventh roots of unity,
-`v` a valuation of `ℂ`, `δ ∈ 𝒪_E`, `S` a set of finite places of `E`, and `c ∈ ℂ`. If a finite
-adelic unitary point `g ∈ G_f` has entries integral outside `S` (`sIntegralAdeles (𝓞 E) E S`) and
-its inverse finite multiplier satisfies `v (Δ_f(g⁻¹)⁻¹) ≤ 1`, then the finite Weil operator
-`ω_V(1, g)` maps the standard data `𝒟(V, δ)` into itself
-(`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData`).
+Let $`W` be Weil data of a CM field $`E` containing primitive fourth and seventh roots of unity,
+$`v` a valuation of $`\mathbb{C}`, $`\delta \in \mathcal{O}_E`, $`S` a set of finite places of
+$`E`, and $`c \in \mathbb{C}`. If a finite adelic unitary point $`g \in G_f` has entries integral
+outside $`S` (entries in
+{name (full := IsDedekindDomain.FiniteAdeleRing.sIntegralAdeles)}`sIntegralAdeles` of
+$`\mathcal{O}_E`, $`E` and $`S`) and its inverse finite multiplier satisfies
+$`v(\Delta_f(g^{-1})^{-1}) \le 1`, then the finite Weil operator
+$`\omega_V(1, g)` maps the standard data $`\mathcal{D}(V, \delta)` into itself
+({forward}`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData`).
 
-When `v` is the pullback of the ultrametric valuation of a normed `ℚ_[p]`-algebra field `F` along
-`ι : ℂ →+* F` and `S` is the set of places not above `p`, every `g ∈ G_f` integral at the places
-above `p` has `‖ι (Δ_f(g⁻¹))‖ = 1` (`TauCeti.WeilData.norm_map_finMultiplier_eq_one`), so
-`ω_V(1, g)` stabilizes the standard data of level `δ` at `p`
-(`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData_padic`).
+When $`v` is the pullback of the ultrametric valuation of a normed $`\mathbb{Q}_p`-algebra field
+$`F` along a ring homomorphism $`\iota : \mathbb{C} \to F` and $`S` is the set of places not above
+$`p`, every $`g \in G_f` integral at the places above $`p` has
+$`\|\iota(\Delta_f(g^{-1}))\| = 1` ({name}`TauCeti.WeilData.norm_map_finMultiplier_eq_one`), so
+$`\omega_V(1, g)` stabilizes the standard data of level $`\delta` at $`p`
+({forward}`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData_padic`).
 
 ## Main results
 
-* `TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData`: stability of `standardData` under
-  `ω_V(1, g)` for any valuation `v`, any set of places `S`, and `g ∈ G_f` with entries in
-  `sIntegralAdeles (𝓞 E) E S` and `v (Δ_f(g⁻¹)⁻¹) ≤ 1`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData_padic`: stability of the `p`-adic
-  standard data under `ω_V(1, g)` for every `g ∈ G_f` integral above `p`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData`: stability of
+  {name (full := TauCeti.WeilData.standardData)}`standardData` under $`\omega_V(1, g)` for any
+  valuation $`v`, any set of places $`S`, and $`g \in G_f` with entries in
+  {name (full := IsDedekindDomain.FiniteAdeleRing.sIntegralAdeles)}`sIntegralAdeles`
+  of $`\mathcal{O}_E`, $`E` and $`S` and $`v(\Delta_f(g^{-1})^{-1}) \le 1`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_mem_standardData_padic`: stability of the
+  $`p`-adic standard data under $`\omega_V(1, g)` for every $`g \in G_f` integral above $`p`.
 
 ## Provenance
 
-Adapted from `New.Parameters.omega_mem_standardData` in
-`grh/src/New/Derivatives/Vacuum/JetIntegrality.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized from `ℂ_[p]` to any valuation `v` of `ℂ` and any ultrametric normed
-`ℚ_[p]`-algebra field `F`, from `δ ∈ 𝒪_K` to `δ ∈ 𝒪_E`, and from the integral vacuum to any
+Adapted from [New.Parameters.omega\_mem\_standardData][JetIntegrality-307] in
+[grh/src/New/Derivatives/Vacuum/JetIntegrality.lean][JetIntegrality] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1] (Apache
+2.0, Copyright 2026 Anthropic, PBC), generalized from $`\mathbb{C}_p` to any valuation $`v` of
+$`\mathbb{C}` and any ultrametric normed $`\mathbb{Q}_p`-algebra field $`F`, from
+$`\delta \in \mathcal{O}_K` to $`\delta \in \mathcal{O}_E`, and from the integral vacuum to any
 multiple of the vacuum.
+
+[JetIntegrality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/JetIntegrality.lean
+[JetIntegrality-307]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/JetIntegrality.lean#L307
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -55,9 +68,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {ζ₄ ζ₇ : E}
   (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- **Stability of standard data under the finite Weil representation.** For any valuation `v` of
-`ℂ`, if every entry of `g ∈ G_f` is integral outside `S` and `v (Δ_f(g⁻¹)⁻¹) ≤ 1`, then `ω_V(1, g)`
-maps `W.standardData v s δ S c` into itself. -/
+/-- *Stability of standard data under the finite Weil representation.* For any valuation {lean}`v`
+of $`\mathbb{C}`, if every entry of $`g \in G_f` is integral outside {lean}`S` and
+$`v (\Delta_f(g^{-1})^{-1}) \le 1`, then $`\omega_V(1, g)` maps {lean}`W.standardData v s δ S c`
+into itself. -/
 theorem dataWeilRep_ofFinite_mem_standardData {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation ℂ Γ₀} {δ : 𝓞 E} {S : Set (HeightOneSpectrum (𝓞 E))} {c : ℂ}
     {g : finiteAdelicUnitaryGroup E n}
@@ -82,9 +96,10 @@ theorem dataWeilRep_ofFinite_mem_standardData {Γ₀ : Type*} [LinearOrderedComm
     W.finHeisenbergOp_smul_dataVacuum_mem_standardData
       (hsmul (piIntegralAdeles_le_integralAfter (𝓞 E) E n δ S q.out.property))
 
-/-- **Stability of `p`-adic standard data under the finite Weil representation.** For a prime `p`,
-an ultrametric normed `ℚ_[p]`-algebra field `F`, and `ι : ℂ →+* F`, every finite unitary point
-`g ∈ G_f` integral at the places above `p` stabilizes the standard data of level `δ` at `p`. -/
+/-- *Stability of {lean}`p`-adic standard data under the finite Weil representation.* For a prime
+{lean}`p`, an ultrametric normed $`\mathbb{Q}_p`-algebra field {lean}`F`, and {lean}`ι : ℂ →+* F`,
+every finite unitary point $`g \in G_f` integral at the places above {lean}`p` stabilizes the
+standard data of level {lean}`δ` at {lean}`p`. -/
 theorem dataWeilRep_ofFinite_mem_standardData_padic {F : Type*} [NormedField F]
     [IsUltrametricDist F] (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F] (ι : ℂ →+* F)
     {δ : 𝓞 E} {c : ℂ} {g : finiteAdelicUnitaryGroup E n}

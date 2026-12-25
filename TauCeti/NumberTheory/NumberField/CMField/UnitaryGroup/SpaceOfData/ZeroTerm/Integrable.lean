@@ -12,50 +12,66 @@ import TauCeti.MeasureTheory.Measure.Haar.Quotient
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint.WeilData
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Periodization
 import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices are integrable
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p` and let
-`T_ξ : 𝒮(V) → 𝒮(V₀)`, `ξ ∈ 𝔸^p`, be a family of bounded maps with the mixed law of `D`, for
-instance the slices `f ↦ f[ξ]`. Then `ξ ↦ T_ξ f` is continuous
-(`TauCeti.IsotropicSplitting.IsMixedLaw.continuous_apply`), and when `E` contains primitive
-fourth and seventh roots of unity it is integrable for every Haar measure `ν` on `𝔸^p`: the
-integral of `‖T_ξ f‖` over `𝔸^p` is at most the integral over a compact set of representatives
-of `𝔸^p / E^p` of the sums of `‖T_ξ f‖` over the translates by `E^p`, which Wiener's bound
-controls. The form `∫ ⟨T_ξ f, T_ξ f'⟩ dν(ξ)` is then invariant under
-the Heisenberg operators of `V`, so it is a multiple of `⟨f, f'⟩`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p` and let
+$`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)`, $`\xi \in \mathbb{A}^p`, be a family of bounded
+maps with the mixed law of $`D`, for instance the slices $`f \mapsto f[\xi]`. Then
+$`\xi \mapsto T_{\xi} f` is continuous
+({name}`TauCeti.IsotropicSplitting.IsMixedLaw.continuous_apply`), and when $`E` contains primitive
+fourth and seventh roots of unity it is integrable for every Haar measure $`\nu` on $`\mathbb{A}^p`:
+the integral of $`\|T_{\xi} f\|` over $`\mathbb{A}^p` is at most the integral over a compact set of
+representatives of $`\mathbb{A}^p / E^p` of the sums of $`\|T_{\xi} f\|` over the translates by
+$`E^p`, which Wiener's bound controls. The form
+$`\int \langle T_{\xi} f, T_{\xi} f'\rangle \, d\nu(\xi)` is then invariant under the Heisenberg
+operators of $`V`, so it is a multiple of $`\langle f, f'\rangle`.
 
-For the slices themselves, the integral `∫ f[ξ] dν(ξ)` against a Haar measure `ν` on `𝔸^p` is
-the zero term of the splitting with `k` and `l` exchanged, times the covolume of `E^p`.
+For the slices themselves, the integral $`\int f[\xi] \, d\nu(\xi)` against a Haar measure $`\nu` on
+$`\mathbb{A}^p` is the zero term of the splitting with $`k` and $`l` exchanged, times the covolume
+of $`E^p`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsMixedLaw.integrable_apply`: `ξ ↦ T_ξ f` is integrable for every
-  Haar measure on `𝔸^p`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.integrable_innerSL_apply`: `ξ ↦ ⟨T_ξ f, T_ξ f'⟩` is
-  integrable.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_integral_innerSL_apply_eq_mul`: there is `C` with
-  `∫ ⟨T_ξ f, T_ξ f'⟩ dν(ξ) = C ⟨f, f'⟩` for all `f, f'`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_pos_integral_innerSL_apply_eq_mul`: if `T_0 ≠ 0`,
-  then `C > 0`.
-* `TauCeti.IsotropicSplitting.measureReal_smul_zeroTerm_swap`: for a Haar measure `ν` on `𝔸^p` and
-  a fundamental domain `𝓕` of `E^p`, `ν(𝓕) · ev_{D'} f = ∫ f[ξ] dν(ξ)`, where `D'` is `D` with `k`
-  and `l` exchanged.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.integrable_apply`: $`\xi \mapsto T_{\xi} f` is
+  integrable for every Haar measure on $`\mathbb{A}^p`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.integrable_innerSL_apply`:
+  $`\xi \mapsto \langle T_{\xi} f, T_{\xi} f'\rangle` is integrable.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_integral_innerSL_apply_eq_mul`: there is
+  $`C` with $`\int \langle T_{\xi} f, T_{\xi} f'\rangle \, d\nu(\xi) = C \langle f, f'\rangle` for
+  all $`f, f'`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_pos_integral_innerSL_apply_eq_mul`: if
+  $`T_0 \ne 0`, then $`C > 0`.
+* {forward}`TauCeti.IsotropicSplitting.measureReal_smul_zeroTerm_swap`: for a Haar measure $`\nu` on
+  $`\mathbb{A}^p` and a fundamental domain $`\mathcal{F}` of $`E^p`,
+  $`\nu(\mathcal{F}) \cdot \operatorname{ev}_{D'} f = \int f[\xi] \, d\nu(\xi)`, where $`D'` is $`D`
+  with $`k` and $`l` exchanged.
 
 ## References
 
-Ported from `New.Space.Splitting.continuous_slice`, `New.Space.Splitting.integrable_slice`,
-`New.Space.Splitting.integrable_dataInner_slice` and
-`New.Space.Splitting.integral_dataInner_slice` in `src/Lib/Weil/MixedModel/ThetaInvariance.lean`
-of https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), and the positivity of `C` from the private
-`New.Space.Splitting.exists_norm_sq_and_phase_of_zeroTerm_omega_levi` there. The source states
-these for the slices and the Haar measure of `𝔸^p`; here they hold for every family with the
-mixed law and every Haar measure. `measureReal_smul_zeroTerm_swap` is ported from the private
-`New.Space.Splitting.symm_zeroTerm_eq_integral` in `src/Lib/Weil/DualPair/MixedModel.lean` of the
-same repository, which takes the Haar measure for which `E^p` has covolume one; here `ν` is any
-Haar measure and the covolume `ν(𝓕)` appears as a factor.
+Ported from the source's lemma on the continuity of the slices, its lemma on the integrability of
+the slices, its lemma on the integrability of the scalar product of slices and its lemma computing
+the integral of the scalar product of slices in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), and the positivity of $`C` from the private lemma on the norm
+square and phase of the zero term under the Levi action there. The source states these for the
+slices and the Haar measure of $`\mathbb{A}^p`; here they hold for every family with the mixed law
+and every Haar measure.
+{forward (full := TauCeti.IsotropicSplitting.measureReal_smul_zeroTerm_swap)}`measureReal_smul_zeroTerm_swap`
+is ported from the private lemma identifying the zero term of the exchanged splitting with an
+integral of the slices in [src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of the same
+repository, which takes the Haar measure for which $`E^p` has covolume one; here $`\nu` is any Haar
+measure and the covolume $`\nu(\mathcal{F})` appears as a factor.
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
 -/
 
 public section
@@ -81,8 +97,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
 variable [ν.IsAddHaarMeasure]
 
 include h₄ h₇ in
-/-- **Slices are integrable.** Let `E` contain primitive fourth and seventh roots of unity and let
-`T` have the mixed law of `D`. For every Haar measure `ν` on `𝔸^p`, `∫ ‖T_ξ f‖ dν(ξ) < ∞`. -/
+/-- *Slices are integrable.* Let {lean}`E` contain primitive fourth and seventh roots of unity and
+let {lean}`T` have the mixed law of {lean}`D`. For every Haar measure {lean}`ν` on $`\mathbb{A}^p`,
+$`\int \|T_{\xi} f\| \, d\nu(\xi) < \infty`. -/
 theorem IsMixedLaw.lintegral_enorm_lt_top (hT : D.IsMixedLaw W T) (f : W.spaceOfData s) :
     ∫⁻ ξ, ‖T ξ f‖ₑ ∂ν < ∞ := by
   set Γ := (FramedHermitianSpace.standard E p).rationalVectors
@@ -108,16 +125,17 @@ theorem IsMixedLaw.lintegral_enorm_lt_top (hT : D.IsMixedLaw W T) (f : W.spaceOf
       exact ENNReal.mul_lt_top (by finiteness) hK.measure_lt_top
 
 include h₄ h₇ in
-/-- **Slices are integrable.** Let `E` contain primitive fourth and seventh roots of unity and let
-`T` have the mixed law of `D`, for instance the slices. For every `f` and every Haar measure `ν`
-on `𝔸^p`, `ξ ↦ T_ξ f` is integrable. -/
+/-- *Slices are integrable.* Let {lean}`E` contain primitive fourth and seventh roots of unity and
+let {lean}`T` have the mixed law of {lean}`D`, for instance the slices. For every {lean}`f` and
+every Haar measure {lean}`ν` on $`\mathbb{A}^p`, $`\xi \mapsto T_{\xi} f` is integrable. -/
 theorem IsMixedLaw.integrable_apply (hT : D.IsMixedLaw W T) (f : W.spaceOfData s) :
     Integrable (fun ξ ↦ T ξ f) ν :=
   ⟨(hT.continuous_apply f).aestronglyMeasurable, hT.lintegral_enorm_lt_top W h₄ h₇ ν f⟩
 
 include h₄ h₇ in
-/-- Let `E` contain primitive fourth and seventh roots of unity and let `T` have the mixed law of
-`D`. For every Haar measure `ν` on `𝔸^p`, `ξ ↦ ⟨T_ξ f, T_ξ f'⟩` is integrable. -/
+/-- Let {lean}`E` contain primitive fourth and seventh roots of unity and let {lean}`T` have the
+mixed law of {lean}`D`. For every Haar measure {lean}`ν` on $`\mathbb{A}^p`,
+$`\xi \mapsto \langle T_{\xi} f, T_{\xi} f'\rangle` is integrable. -/
 theorem IsMixedLaw.integrable_innerSL_apply (hT : D.IsMixedLaw W T) (f f' : W.spaceOfData s) :
     Integrable (fun ξ ↦ innerSL (T ξ f) (T ξ f')) ν := by
   refine ((hT.integrable_apply W h₄ h₇ ν f').norm.const_mul
@@ -135,10 +153,11 @@ theorem IsMixedLaw.integrable_innerSL_apply (hT : D.IsMixedLaw W T) (f f' : W.sp
       exact hT.norm_apply_le ξ f
 
 include h₄ h₇ in
-/-- **The form of the slices is a multiple of the scalar product.** Let `E` contain primitive
-fourth and seventh roots of unity and let `T` have the mixed law of `D`, for instance the slices.
-For every Haar measure `ν` on `𝔸^p` there is `C` with `∫ ⟨T_ξ f, T_ξ f'⟩ dν(ξ) = C ⟨f, f'⟩` for
-all `f, f' ∈ 𝒮(V)`. -/
+/-- *The form of the slices is a multiple of the scalar product.* Let {lean}`E` contain primitive
+fourth and seventh roots of unity and let {lean}`T` have the mixed law of {lean}`D`, for instance
+the slices. For every Haar measure {lean}`ν` on $`\mathbb{A}^p` there is $`C` with
+$`\int \langle T_{\xi} f, T_{\xi} f'\rangle \, d\nu(\xi) = C \langle f, f'\rangle` for all
+$`f, f' \in \mathcal{S}(V)`. -/
 theorem IsMixedLaw.exists_integral_innerSL_apply_eq_mul (hT : D.IsMixedLaw W T) :
     ∃ C : ℂ, ∀ f f' : W.spaceOfData s,
       ∫ ξ, innerSL (T ξ f) (T ξ f') ∂ν = C * innerSL f f' := by
@@ -162,10 +181,12 @@ theorem IsMixedLaw.exists_integral_innerSL_apply_eq_mul (hT : D.IsMixedLaw W T) 
     (integral_add_right_eq_self (fun ξ ↦ innerSL (T ξ f) (T ξ f')) a)
 
 include h₄ h₇ in
-/-- **The form of a nonzero mixed law is a positive multiple of the scalar product.** Let `E`
-contain primitive fourth and seventh roots of unity and let `T` have the mixed law of `D` with
-`T_0 ≠ 0`, for instance the slices of a nonzero zero term. For every Haar measure `ν` on `𝔸^p`
-there is `C > 0` with `∫ ⟨T_ξ f, T_ξ f'⟩ dν(ξ) = C ⟨f, f'⟩` for all `f, f' ∈ 𝒮(V)`. -/
+/-- *The form of a nonzero mixed law is a positive multiple of the scalar product.* Let {lean}`E`
+contain primitive fourth and seventh roots of unity and let {lean}`T` have the mixed law of
+{lean}`D` with $`T_0 \ne 0`, for instance the slices of a nonzero zero term. For every Haar measure
+{lean}`ν` on $`\mathbb{A}^p` there is $`C > 0` with
+$`\int \langle T_{\xi} f, T_{\xi} f'\rangle \, d\nu(\xi) = C \langle f, f'\rangle` for all
+$`f, f' \in \mathcal{S}(V)`. -/
 theorem IsMixedLaw.exists_pos_integral_innerSL_apply_eq_mul (hT : D.IsMixedLaw W T)
     (hT0 : T 0 ≠ 0) :
     ∃ C : ℝ, 0 < C ∧ ∀ f f' : W.spaceOfData s,
@@ -217,14 +238,15 @@ variable (D) (μ : Measure (((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) 
   {𝓕 : Set ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))}
 
 include h₄ h₇ hθ hθ₀ in
-/-- **The zero term of the exchanged splitting is the integral of the slices**:
-`ν(𝓕) · ev_{D'} f = ∫ f[ξ] dν(ξ)`, where `D'` is `D` with the frames `k` and `l` exchanged, `ν` is
-a Haar measure on `𝔸^p` and `𝓕` is a fundamental domain of the rational vectors `E^p` (one exists
-by `TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`). Here `E`
-contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational vectors
-of `V`, `θ₀` is a theta functional of `V₀` for a right-invariant probability measure on the core
-quotient, and the zero terms are taken against the Haar probability measure `μ` on
-`𝔸^p / E^p`. -/
+/-- *The zero term of the exchanged splitting is the integral of the slices*:
+$`\nu(\mathcal{F}) \cdot \operatorname{ev}_{D'} f = \int f[\xi] \, d\nu(\xi)`, where $`D'` is
+{lean}`D` with the frames {name}`k` and {name}`l` exchanged, {lean}`ν` is a Haar measure on
+$`\mathbb{A}^p` and {lean}`𝓕` is a fundamental domain of the rational vectors $`E^p` (one exists by
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors.FundamentalDomain")}`TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`).
+Here {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant under
+the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a
+right-invariant probability measure on the core quotient, and the zero terms are taken against the
+Haar probability measure {lean}`μ` on $`\mathbb{A}^p / E^p`. -/
 theorem measureReal_smul_zeroTerm_swap
     (h𝓕 : IsAddFundamentalDomain (FramedHermitianSpace.standard E p).rationalVectors.range.op
       𝓕 ν) (f : W.spaceOfData s) :

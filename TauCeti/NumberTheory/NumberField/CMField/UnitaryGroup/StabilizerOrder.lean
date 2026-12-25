@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FreeLevel.Ba
 import TauCeti.GroupTheory.DoubleCoset.Reduction
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Orders of class stabilizers at integral unitary levels
 
@@ -19,7 +21,7 @@ clears all the stabilizer denominators in an integral-level class sum. For a pro
 primes one can use the product of the general linear group orders over their residue fields.
 
 The reduction argument follows Minkowski's congruence method and the calculation of
-`New.Data.card_classAut_dvd_chosenGroupOrder` in [lsernau/grh-lean][short-proof].
+the source's auxiliary divisibility lemma in [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
 -/
@@ -34,10 +36,11 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If the stabilizer at the principal level of `I` is trivial, `Nat.card` of the stabilizer at
-any integral level divides `Nat.card` of the general linear group modulo the completed ideal.
-For `I ≠ ⊥` the reduction group and the stabilizer are finite, so this is divisibility of group
-orders. At `I = ⊥` the statement uses the `Nat.card` convention that infinite types have card `0`.
+/-- If the stabilizer at the principal level of {lean}`I` is trivial, {name}`Nat.card` of the
+stabilizer at any integral level divides {name}`Nat.card` of the general linear group modulo the
+completed ideal. For $`I \ne \bot` the reduction group and the stabilizer are finite, so this is
+divisibility of group orders. At $`I = \bot` the statement uses the {name}`Nat.card` convention that
+infinite types have card $`0`.
 -/
 theorem natCard_mackeySubgroup_dvd_card_GL_quotient_completedIdeal
     {signs : ι → ℤˣ} (V : FramedHermitianSpace E signs) {I : Ideal (𝓞 E)}

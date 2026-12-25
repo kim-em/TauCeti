@@ -6,29 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a reflection-invariant subset of the mixed space at a finset of real places
 
-Let `S` be a finset of real places and `A` a subset of the mixed space preserved by the reflection
-`negAt {w}` of the real coordinate at each single place `w` of `S`.  The `2 ^ S.card` sign patterns
-along `S` then cut `A` into pieces of equal volume, exhausting `A` up to the null set where some
-coordinate of `S` vanishes.
+Let $`S` be a finset of real places and $`A` a subset of the mixed space preserved by the reflection
+{name}`NumberField.mixedEmbedding.negAt` $`\{w\}` of the real coordinate at each single place $`w`
+of $`S`. The $`2^{|S|}` sign patterns along $`S` then cut $`A` into pieces of equal volume,
+exhausting $`A` up to the null set where some coordinate of $`S` vanishes.
 
-Cutting `A` down to the points that are positive at every place of `S` therefore divides its
-volume by `2 ^ S.card`, the real coordinates outside `S` staying free.  A set whose membership
+Cutting $`A` down to the points that are positive at every place of $`S` therefore divides its
+volume by $`2^{|S|}`, the real coordinates outside $`S` staying free.  A set whose membership
 depends on the real coordinates only through their absolute values is invariant at every real
-place, and for `S` all of the real places the statement recovers Mathlib's
-`NumberField.mixedEmbedding.volume_eq_two_pow_mul_volume_plusPart`, here without its
-measurability hypothesis on `A`.
+place, and for $`S` all of the real places the statement recovers Mathlib's
+{name}`NumberField.mixedEmbedding.volume_eq_two_pow_mul_volume_plusPart`, here without its
+measurability hypothesis on $`A`.
 
 ## Main results
 
-* `TauCeti.NumberField.mixedEmbedding.isOpen_setOfPred_forall_mem_pos`: the points positive at
-  every place of a finset of real places form an open set.
-* `TauCeti.NumberField.mixedEmbedding.volume_eq_two_pow_mul_volume_inter_pos`: for a set invariant
-  under reflection at each place of `S`, the volume is `2 ^ S.card` times the volume of the part
-  that is positive at every place of `S`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.isOpen_setOfPred_forall_mem_pos`: the points positive
+  at every place of a finset of real places form an open set.
+* {forward}`TauCeti.NumberField.mixedEmbedding.volume_eq_two_pow_mul_volume_inter_pos`: for a set
+  invariant under reflection at each place of $`S`, the volume is $`2^{|S|}` times the volume of
+  the part that is positive at every place of $`S`.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace TauCeti.NumberField.mixedEmbedding
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- A set stable under reflecting the real coordinate at the place `w` has twice the volume of its
-part where that coordinate is positive. -/
+/-- A set stable under reflecting the real coordinate at the place {lean}`w` has twice the volume of
+its part where that coordinate is positive. -/
 private theorem volume_eq_two_mul_volume_inter_pos_at {B : Set (mixedSpace K)}
     {w : {w : InfinitePlace K // w.IsReal}}
     (hB : ∀ x : mixedSpace K, negAt ({w} : Set _) x ∈ B ↔ x ∈ B) :
@@ -67,7 +70,7 @@ private theorem volume_eq_two_mul_volume_inter_pos_at {B : Set (mixedSpace K)}
     two_mul]
 
 omit [NumberField K] in
-/-- The points positive at every place of `S` form an open set: it is a finite intersection of
+/-- The points positive at every place of {lean}`S` form an open set: it is a finite intersection of
 open half spaces. -/
 theorem isOpen_setOfPred_forall_mem_pos (S : Finset {w : InfinitePlace K // w.IsReal}) :
     IsOpen {x : mixedSpace K | ∀ w ∈ S, 0 < x.1 w} := by
@@ -75,9 +78,9 @@ theorem isOpen_setOfPred_forall_mem_pos (S : Finset {w : InfinitePlace K // w.Is
   exact isOpen_biInter_finset fun w _ ↦ isOpen_lt continuous_const (by fun_prop)
 
 open scoped Classical in
-/-- **The volume of a sign cut at a finset of real places.**  If reflecting the real coordinate at
-any one place of `S` preserves `A`, then prescribing a positive sign at each place of `S` divides
-the volume of `A` by `2 ^ S.card`. -/
+/-- *The volume of a sign cut at a finset of real places.* If reflecting the real coordinate at any
+one place of {lean}`S` preserves {lean}`A`, then prescribing a positive sign at each place of
+{lean}`S` divides the volume of {lean}`A` by {lean}`2 ^ S.card`. -/
 theorem volume_eq_two_pow_mul_volume_inter_pos (S : Finset {w : InfinitePlace K // w.IsReal})
     {A : Set (mixedSpace K)}
     (hA : ∀ w ∈ S, ∀ x : mixedSpace K, negAt ({w} : Set _) x ∈ A ↔ x ∈ A) :

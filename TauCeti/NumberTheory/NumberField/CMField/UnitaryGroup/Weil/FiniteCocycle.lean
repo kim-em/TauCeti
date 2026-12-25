@@ -22,70 +22,86 @@ import TauCeti.NumberTheory.NumberField.CMField.ResidueField
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Generation
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite cocycle is a Gauss sum and is trivial
 
-Let `E` be a CM field with Weil data, `ψ₀` the character of `𝔸_f` for which `Ô` is self-dual,
-`c₀ = (1 − j⁻¹)/2`, `β_f` the finite Heisenberg datum, `e_f` the finite vacuum and `λ` the Haar
-measure on `𝔸_fⁿ`. For `g`, `s ∈ G_f` the finite cocycle of the multiplier `Δ_f` is
-`Δ_f(g) Δ_f(s) Δ_f((gs)⁻¹)` times `I = ∫∫ e_f(s x) e_f(g s y) β_f(x, y) e_f(x + y) dλ(x) dλ(y)`.
-The integrand of `I` is `ψ₀(conj c₀ · y* x)` on the compact `Ô`-module `M` of the `(x, y)` with
-`x + y`, `s x`, `g s y ∈ Ôⁿ`, so `I` is a volume times a Gauss sum over `M / (M ∩ (Ôⁿ × Ôⁿ))`.
+Let $`E` be a CM field with Weil data, $`\psi_0` the character of $`\mathbb{A}_f` for which
+{forward_lean}`Ô` is self-dual, $`c_0 = (1 - j^{-1})/2`, $`\beta_f` the finite Heisenberg datum,
+$`e_f` the finite vacuum and $`\lambda` the Haar measure on $`\mathbb{A}_f^n`. For $`g`,
+$`s \in G_f` the finite cocycle of the multiplier $`\Delta_f` is
+$`\Delta_f(g) \Delta_f(s) \Delta_f((gs)^{-1})` times
+$`I = \int\int e_f(s x) e_f(g s y) \beta_f(x, y) e_f(x + y) \, d\lambda(x) \, d\lambda(y)`. The
+integrand of $`I` is $`\psi_0(\operatorname{conj}(c_0) \cdot y^*(x))` on the compact
+{forward_lean}`Ô`-module $`M` of the $`(x, y)` with $`x + y`, $`s x`, $`g s y \in \hat{O}^n`, so
+$`I` is a volume times a Gauss sum over $`M / (M \cap (\hat{O}^n \times \hat{O}^n))`.
 
-`G_f` keeps `β_f` and `λ`, so the restriction of `Δ_f` to `G_f` is a multiplier
-`TauCeti.WeilData.unitaryFinMultiplier` for the action of `G_f` on `𝔸_fⁿ`, whose cocycle on `e_f`
-is `c_f`. It is `1` when `s ∈ K₀`, as the Gauss sum then has one term; it has modulus one, as the
-Weil operators of `G_f` are isometries; and it is trivial once `c_f(·, s) = 1` for the `s`
-supported on each pair `{w, w.conjPlace}` of places, as these and `K₀` generate `G_f`.
+$`G_f` keeps $`\beta_f` and $`\lambda`, so the restriction of $`\Delta_f` to $`G_f` is a multiplier
+{forward}`TauCeti.WeilData.unitaryFinMultiplier` for the action of $`G_f` on $`\mathbb{A}_f^n`,
+whose cocycle on $`e_f` is $`c_f`. It is $`1` when $`s \in K_0`, as the Gauss sum then has one term;
+it has modulus one, as the Weil operators of $`G_f` are isometries; and it is trivial once
+$`c_f(\cdot, s) = 1` for the $`s` supported on each pair $`\{w, \operatorname{conjPlace}(w)\}` of
+places, as these and $`K_0` generate $`G_f`.
 
-If `E` contains a primitive fourth and a primitive seventh root of unity, then `c_f = 1`. For `s`
-supported on `{w, conj w}` and `g = a b` with `a` supported on `{w, conj w}` and `b` off it, the
-Gauss sum identity reads `c_f(g, s) Δ_f(s⁻¹) Δ_f(a s) = (Σ_q ψ₀(γ(q))) Δ_f(a)`, with `Q` living
-at `conj w` once `s⁻¹` is integral at `w`, which can be arranged at a split place by multiplying
-`s` by an element of `GL_n(E_w)` embedded in `G_f`
-(`TauCeti.finiteAdelicUnitaryGroup.supportedOn_pair_le_of_forall_proj_inv_mem`). At a place with
-`conj w ≠ w` every term of the sum is `1` and `Δ_f(a) / Δ_f(a s) / Δ_f(s⁻¹) ≥ 0`; at a place
-with `conj w = w` the residue field has `r²` elements with `r ≡ 3 (mod 4)` and the multipliers
-are powers of `-r`. In both cases the sign lemmas of
-`TauCeti/NumberTheory/NumberField/CMField/FiniteAdeleGaussSum.lean` give `c_f(g, s) = 1`.
+If $`E` contains a primitive fourth and a primitive seventh root of unity, then $`c_f = 1`. For $`s`
+supported on $`\{w, \operatorname{conj}(w)\}` and $`g = a b` with $`a` supported on
+$`\{w, \operatorname{conj}(w)\}` and $`b` off it, the Gauss sum identity reads
+$`c_f(g, s) \Delta_f(s^{-1}) \Delta_f(a s) = (\Sigma_q \psi_0(\gamma(q))) \Delta_f(a)`, with $`Q`
+living at $`\operatorname{conj}(w)` once $`s^{-1}` is integral at $`w`, which can be arranged at a
+split place by multiplying $`s` by an element of $`\operatorname{GL}_n(E_w)` embedded in $`G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.supportedOn_pair_le_of_forall_proj_inv_mem`). At a place
+with $`\operatorname{conj}(w) \ne w` every term of the sum is $`1` and
+$`\Delta_f(a) / \Delta_f(a s) / \Delta_f(s^{-1}) \ge 0`; at a place with
+$`\operatorname{conj}(w) = w` the residue field has $`r^2` elements with
+$`r \equiv 3 (\operatorname{mod}(4))` and the multipliers are powers of $`-r`. In both cases the
+sign lemmas of {module}`TauCeti.NumberTheory.NumberField.CMField.FiniteAdeleGaussSum` give
+$`c_f(g, s) = 1`.
 
 ## Main results
 
-* `TauCeti.WeilData.exists_integral_finiteVacuum_eq_smul_sum`: the double integral is a volume
-  times a Gauss sum.
-* `TauCeti.WeilData.unitaryFinMultiplier`: `Δ_f` as a multiplier of `G_f`.
-* `TauCeti.WeilData.exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul`: the cocycle is a Gauss
-  sum after multipliers.
-* `TauCeti.WeilData.unitaryFinMultiplier_cocycle_eq_one_of_mem`,
-  `TauCeti.WeilData.norm_unitaryFinMultiplier_cocycle`: `c_f(g, s) = 1` for `s ∈ K₀`, and
-  `|c_f(g, s)| = 1`.
-* `TauCeti.WeilData.exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut`: the same identity with
-  `g` replaced by its cut along a conjugation-stable set supporting `s`.
-* `TauCeti.WeilData.unitaryFinMultiplier_cocycle_eq_one`: `c_f(g, s) = 1` for all `g`, `s ∈ G_f`
-  when `E` contains a primitive fourth and a primitive seventh root of unity.
+* {forward}`TauCeti.WeilData.exists_integral_finiteVacuum_eq_smul_sum`: the double integral is a
+  volume times a Gauss sum.
+* {forward}`TauCeti.WeilData.unitaryFinMultiplier`: $`\Delta_f` as a multiplier of $`G_f`.
+* {forward}`TauCeti.WeilData.exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul`: the cocycle is a
+  Gauss sum after multipliers.
+* {forward}`TauCeti.WeilData.unitaryFinMultiplier_cocycle_eq_one_of_mem`,
+  {forward}`TauCeti.WeilData.norm_unitaryFinMultiplier_cocycle`: $`c_f(g, s) = 1` for $`s \in K_0`,
+  and $`|c_f(g, s)| = 1`.
+* {forward}`TauCeti.WeilData.exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut`: the same
+  identity with $`g` replaced by its cut along a conjugation-stable set supporting $`s`.
+* {forward}`TauCeti.WeilData.unitaryFinMultiplier_cocycle_eq_one`: $`c_f(g, s) = 1` for all $`g`,
+  $`s \in G_f` when $`E` contains a primitive fourth and a primitive seventh root of unity.
 
 ## Attribution
 
-Follows `New.stdLattice.cocycleIntegrand_eq`, `New.stdLattice.selfDualAddChar_traceOne_dot_congr`,
-`New.stdLattice.exists_gauss_sum_finProjAction`, `New.stdLattice.finProjAction`,
-`New.stdLattice.finProjAction_cocycle_eq_one_of_mem`, `New.stdLattice.norm_cocycle_eq_one` and the
-first step of `New.stdLattice.mem_cocycleRadical` in `grh/src/Lib/Weil/Construction/
-FiniteCocycle.lean` of grh-lean at revision `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+Follows the source's lemma on the cocycle integrand, its congruence lemma for the self-dual
+character of the trace-one pairing, its lemma giving the Gauss sum of the projected finite action,
+its projected finite action, its lemma that the cocycle of the projected finite action is one on
+members, its lemma that the cocycle has norm one and the first step of the source's lemma on the
+cocycle radical in the file grh/src/Lib/Weil/Construction/FiniteCocycle.lean of grh-lean at revision
+72fead1 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
-`exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut` and
-`unitaryFinMultiplier_cocycle_eq_one` are ported from `New.stdLattice.mem_cocycleRadical` and
-`New.finAction` in `src/Lib/Weil/Construction/FiniteCocycle.lean` of
-leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0),
-which descends from grh-lean (https://github.com/lsernau/grh-lean). There the roots of unity come
-from a primitive `5040`-th root of unity assumed of `E`; here they are hypotheses.
+{forward (full := TauCeti.WeilData.exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut)}`exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut`
+and
+{forward (full := TauCeti.WeilData.unitaryFinMultiplier_cocycle_eq_one)}`unitaryFinMultiplier_cocycle_eq_one`
+are ported from the source's lemma on the cocycle radical and the source's finite action in
+[src/Lib/Weil/Construction/FiniteCocycle.lean][FiniteCocycle] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0), which descends from grh-lean
+(https://github.com/lsernau/grh-lean). There the roots of unity come from a primitive $`5040`-th
+root of unity assumed of $`E`; here they are hypotheses.
 
 ## References
 
-* S. S. Kudla, *Splitting metaplectic covers of dual reductive pairs*, Israel J. Math. 87 (1994).
-* M. Harris, S. S. Kudla and W. J. Sweet, *Theta dichotomy for unitary groups*, J. Amer. Math. Soc.
+* S. S. Kudla, _Splitting metaplectic covers of dual reductive pairs_, Israel J. Math. 87 (1994).
+* M. Harris, S. S. Kudla and W. J. Sweet, _Theta dichotomy for unitary groups_, J. Amer. Math. Soc.
   9 (1996).
+
+[FiniteCocycle]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteCocycle.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -106,13 +122,14 @@ variable {E : Type u} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W
 local notation3 "Ô" => integralAdeles (𝓞 E) E
 local notation3 "Ôⁿ" => piIntegralAdeles (𝓞 E) E n
 
-/-- An element of `G_f` keeps the hermitian pairing `y* x`. -/
+/-- An element of $`G_f` keeps the hermitian pairing $`y^* x`. -/
 private theorem star_unitary_smul_dotProduct (h : finiteAdelicUnitaryGroup E n)
     (a b : n → 𝔸ᶠ[E]) : star (h • a) ⬝ᵥ (h • b) = star a ⬝ᵥ b :=
   star_mulVec_dotProduct_mulVec_of_mem_unitaryGroup
     (mem_unitarySubgroup_GL_iff_mem_unitaryGroup.mp h.property) a b
 
-/-- The finite adelic unitary group keeps the semicharacter: `semi(h z) = semi(z)`. -/
+/-- The finite adelic unitary group keeps the semicharacter:
+$`\operatorname{semi}(h(z)) = \operatorname{semi}(z)`. -/
 @[simp↓]
 theorem semichar_unitary_smul (h : finiteAdelicUnitaryGroup E n) (z : n → 𝔸ᶠ[E]) :
     W.semichar (h • z) = W.semichar z := by
@@ -120,7 +137,8 @@ theorem semichar_unitary_smul (h : finiteAdelicUnitaryGroup E n) (z : n → 𝔸
     congrArg (W.selfDualAddChar <| algebraMap E _ (W.traceOne / 2) * ·)
       (star_unitary_smul_dotProduct h z z)
 
-/-- The `Ô`-module `M` of the pairs `(x, y)` with `x + y`, `s x` and `g s y` in `Ôⁿ`. -/
+/-- The {forward_lean}`Ô`-module $`M` of the pairs $`(x, y)` with $`x + y`, $`s x` and $`g s y` in
+$`\hat{O}^n`. -/
 private def cocyclePairs (g s : finiteAdelicUnitaryGroup E n) :
     Submodule Ô ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])) where
   carrier := {p | p.1 + p.2 ∈ Ôⁿ ∧ s • p.1 ∈ Ôⁿ ∧ (g * s) • p.2 ∈ Ôⁿ}
@@ -136,13 +154,14 @@ private def cocyclePairs (g s : finiteAdelicUnitaryGroup E n) :
     exact ⟨smul_add t p.1 p.2 ▸ ht hp.1, (hs s p.1).symm ▸ ht hp.2.1,
       (hs (g * s) p.2).symm ▸ ht hp.2.2⟩
 
-/-- `M` is the set of the pairs `(x, y)` with `x + y`, `s x` and `g s y` in `Ôⁿ`. -/
+/-- $`M` is the set of the pairs $`(x, y)` with $`x + y`, $`s x` and $`g s y` in $`\hat{O}^n`. -/
 private theorem coe_cocyclePairs (g s : finiteAdelicUnitaryGroup E n) :
     (cocyclePairs g s : Set ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]))) =
       {p | p.1 + p.2 ∈ Ôⁿ ∧ s • p.1 ∈ Ôⁿ ∧ (g * s) • p.2 ∈ Ôⁿ} :=
   rfl
 
-/-- **The integrand of the finite cocycle** is `ψ₀(conj c₀ · y* x)` on `M` and `0` off it. -/
+/-- *The integrand of the finite cocycle* is $`\psi_0(\operatorname{conj}(c_0) \cdot y^*(x))` on
+$`M` and $`0` off it. -/
 theorem finiteVacuum_mul_finiteVacuum_mul_finiteDatum_mul_finiteVacuum
     (g s : finiteAdelicUnitaryGroup E n) (x y : n → 𝔸ᶠ[E]) :
     W.finiteVacuum n (s • x) * W.finiteVacuum n ((g * s) • y) * W.finiteDatum n x y *
@@ -160,7 +179,8 @@ theorem finiteVacuum_mul_finiteVacuum_mul_finiteDatum_mul_finiteVacuum
   · simp only [Set.mem_ofPred_eq, not_and_or] at h
     rcases h with h | h | h <;> simp [W.finiteVacuum_of_notMem h]
 
-/-- Pairs of `M` that differ by an element of `Ôⁿ × Ôⁿ` have the same `ψ₀(conj c₀ · y* x)`. -/
+/-- Pairs of $`M` that differ by an element of $`\hat{O}^n \times \hat{O}^n` have the same
+$`\psi_0(\operatorname{conj}(c_0) \cdot y^*(x))`. -/
 private theorem selfDualAddChar_eq_of_sub_mem {g s : finiteAdelicUnitaryGroup E n}
     {p p' : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])} (hp : p ∈ cocyclePairs g s) (hp' : p' ∈ cocyclePairs g s)
     (hd₁ : (p' - p).1 ∈ Ôⁿ) (hd₂ : (p' - p).2 ∈ Ôⁿ) :
@@ -185,7 +205,8 @@ private theorem selfDualAddChar_eq_of_sub_mem {g s : finiteAdelicUnitaryGroup E 
     (by simpa [algebraMap_star_comm] using W.algebraMap_traceOne_mem_integralAdeles)
     (add_mem (sub_mem (hdot hp'.1 hd₁) hB) (sub_mem (hdot hd₂ hp.1) hD))), mul_one]
 
-/-- The module `M` of the pairs `(x, y)` with `x + y`, `s x` and `g s y` in `Ôⁿ` is compact. -/
+/-- The module $`M` of the pairs $`(x, y)` with $`x + y`, $`s x` and $`g s y` in $`\hat{O}^n` is
+compact. -/
 private theorem isCompact_cocyclePairs (g s : finiteAdelicUnitaryGroup E n) :
     IsCompact (cocyclePairs g s : Set ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]))) := by
   have hP : IsCompact (Ôⁿ : Set (n → 𝔸ᶠ[E])) :=
@@ -201,7 +222,8 @@ private theorem isCompact_cocyclePairs (g s : finiteAdelicUnitaryGroup E n) :
     ((AddSubgroup.isClosed_of_isOpen _ (isOpen_piIntegralAdeles _ _ _)).preimage continuous_add)
 
 omit [DecidableEq n] in
-/-- The pairing `conj c₀ · y* x` is hermitian: scaling by `t ∈ Ô` multiplies it by `conj t · t`. -/
+/-- The pairing $`\operatorname{conj}(c_0) \cdot y^*(x)` is hermitian: scaling by $`t \in \hat{O}`
+multiplies it by $`\operatorname{conj}(t) \cdot t`. -/
 private theorem pairing_smul (t : Ô) (p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])) :
     algebraMap E 𝔸ᶠ[E] (star W.traceOne) * (star (t • p).2 ⬝ᵥ (t • p).1) =
       star (t : 𝔸ᶠ[E]) * t * (algebraMap E 𝔸ᶠ[E] (star W.traceOne) * (star p.2 ⬝ᵥ p.1)) := by
@@ -209,7 +231,7 @@ private theorem pairing_smul (t : Ô) (p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[
     dotProduct_smul, smul_eq_mul]
   ring
 
-/-- If `t s⁻¹` is integral, then `t` carries `M` into `Ôⁿ × Ôⁿ`. -/
+/-- If $`t s^{-1}` is integral, then {lean}`t` carries $`M` into $`\hat{O}^n \times \hat{O}^n`. -/
 private theorem smul_mem_prod_of_mem_cocyclePairs {g s : finiteAdelicUnitaryGroup E n} {t : Ô}
     {p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])} (hp : p ∈ cocyclePairs g s)
     (ht : ∀ i j, (t : 𝔸ᶠ[E]) * (((s : GL n 𝔸ᶠ[E])⁻¹ : GL n 𝔸ᶠ[E]) : Matrix n n 𝔸ᶠ[E]) i j ∈ Ô) :
@@ -223,8 +245,8 @@ private theorem smul_mem_prod_of_mem_cocyclePairs {g s : finiteAdelicUnitaryGrou
     (mem_piIntegralAdeles.mp hp.2.1))
   exact ⟨h₁, by simpa [smul_add] using sub_mem ((cocyclePairs g s).smul_mem t hp).1 h₁⟩
 
-/-- `M ⧸ (K ∩ M)`, as a quotient of additive groups, is finite for an open submodule `K`, as `M`
-is compact. -/
+/-- $`M / (K \cap M)`, as a quotient of additive groups, is finite for an open submodule {lean}`K`,
+as $`M` is compact. -/
 private theorem finite_addSubgroup_quotient_inf_cocyclePairs (g s : finiteAdelicUnitaryGroup E n)
     {K : Submodule Ô ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]))}
     (hK : IsOpen (K : Set ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])))) :
@@ -234,7 +256,8 @@ private theorem finite_addSubgroup_quotient_inf_cocyclePairs (g s : finiteAdelic
     K.toAddSubgroup _).trans_ne
       (AddSubgroup.relIndex_ne_zero_of_isOpen_of_isCompact hK (isCompact_cocyclePairs g s))⟩
 
-/-- The `Ô`-module `M ⧸ (K ∩ M)` is finite for an open submodule `K`, as `M` is compact. -/
+/-- The {forward_lean}`Ô`-module $`M / (K \cap M)` is finite for an open submodule {lean}`K`, as
+$`M` is compact. -/
 private theorem finite_quotient_inf_cocyclePairs (g s : finiteAdelicUnitaryGroup E n)
     {K : Submodule Ô ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]))}
     (hK : IsOpen (K : Set ((n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])))) :
@@ -247,7 +270,8 @@ private theorem finite_quotient_inf_cocyclePairs (g s : finiteAdelicUnitaryGroup
     rwa [Submodule.toAddSubgroup_submoduleOf]
   exact this
 
-/-- `ψ₀(conj c₀ · y* x)` is constant on the classes of `M ⧸ N`, for `N` inside `Ôⁿ × Ôⁿ`. -/
+/-- $`\psi_0(\operatorname{conj}(c_0) \cdot y^*(x))` is constant on the classes of $`M / N`, for
+{lean}`N` inside $`\hat{O}^n \times \hat{O}^n`. -/
 private theorem selfDualAddChar_eq_of_mk_eq {g s : finiteAdelicUnitaryGroup E n}
     {N : Submodule Ô (cocyclePairs g s)}
     (hN : ∀ p ∈ N, (p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E])).1 ∈ Ôⁿ ∧
@@ -261,9 +285,11 @@ private theorem selfDualAddChar_eq_of_mk_eq {g s : finiteAdelicUnitaryGroup E n}
   have hd := hN _ ((Submodule.Quotient.eq N).mp h)
   W.selfDualAddChar_eq_of_sub_mem p'.property p.property hd.1 hd.2
 
-/-- **The double integral of the finite cocycle is a volume times a Gauss sum**: it is
-`λ(Ôⁿ ∩ s⁻¹Ôⁿ) λ(Ôⁿ ∩ (g s)⁻¹Ôⁿ)` times a sum `Σ_q ψ₀(γ q)` over a finite `Ô`-module `Q`, for a
-`γ : Q → 𝔸_f` hermitian modulo `ker ψ₀`, with `t Q = 0` whenever `t s⁻¹` is integral. -/
+/-- *The double integral of the finite cocycle is a volume times a Gauss sum*: it is
+$`\lambda(\hat{O}^n \cap s^{-1}\hat{O}^n) \lambda(\hat{O}^n \cap (g s)^{-1}\hat{O}^n)` times a sum
+$`\Sigma_q \psi_0(\gamma q)` over a finite {forward_lean}`Ô`-module $`Q`, for a
+$`\gamma : Q \to \mathbb{A}_f` hermitian modulo $`\ker \psi_0`, with $`t Q = 0` whenever $`t s^{-1}`
+is integral. -/
 theorem exists_integral_finiteVacuum_eq_smul_sum (g s : finiteAdelicUnitaryGroup E n) :
     ∃ (Q : Type (max u v)) (_ : AddCommGroup Q) (_ : Module Ô Q) (_ : Fintype Q)
       (γ : Q → 𝔸ᶠ[E]),
@@ -328,10 +354,10 @@ theorem exists_integral_finiteVacuum_eq_smul_sum (g s : finiteAdelicUnitaryGroup
     have h := smul_mem_prod_of_mem_cocyclePairs p.property ht
     exact ⟨⟨(hL _).mpr h.1, (hL _).mpr h.2⟩, (t • p).property⟩
 
-/-! ### The multiplier of `G_f` and its cocycle -/
+/-! ### The multiplier of $`G_f` and its cocycle -/
 
-/-- `G_f` preserves the Haar measure `λ` on `𝔸_fⁿ`: the Haar character of `g` is that of the
-unitary scalar `det g`, which is `1`. -/
+/-- $`G_f` preserves the Haar measure $`\lambda` on $`\mathbb{A}_f^n`: the Haar character of
+{lean}`g` is that of the unitary scalar $`\det g`, which is $`1`. -/
 private theorem measurePreserving_unitary_smul (g : finiteAdelicUnitaryGroup E n) :
     MeasurePreserving (g • · : (n → 𝔸ᶠ[E]) → n → 𝔸ᶠ[E]) (finiteVectorMeasure (𝓞 E) E n)
       (finiteVectorMeasure (𝓞 E) E n) := by
@@ -351,8 +377,9 @@ private theorem measurePreserving_unitary_smul (g : finiteAdelicUnitaryGroup E n
     MeasurePreserving ((g : GL n 𝔸ᶠ[E]) • ·) _ _)
 
 variable (n) in
-/-- **The finite multiplier on `G_f`**: the restriction of `Δ_f` (`finMultiplier`) to `G_f`, bundled
-as a multiplier for the action of `G_f` on `𝔸_fⁿ`, which keeps `β_f` and `λ`. -/
+/-- *The finite multiplier on $`G_f`*: the restriction of $`\Delta_f` ({name}`finMultiplier`) to
+$`G_f`, bundled as a multiplier for the action of $`G_f` on $`\mathbb{A}_f^n`, which keeps
+$`\beta_f` and $`\lambda`. -/
 def unitaryFinMultiplier : (W.finiteDatum n).Multiplier (finiteVectorMeasure (𝓞 E) E n)
     (finiteAdelicUnitaryGroup E n) where
   toFun g := W.finMultiplier g.val
@@ -362,12 +389,13 @@ def unitaryFinMultiplier : (W.finiteDatum n).Multiplier (finiteVectorMeasure (�
   map_one' := W.finMultiplier_one
   map_inv' := W.finMultiplier_coe_inv
 
-/-- `Δ_f` as a multiplier of `G_f` is `finMultiplier` of the underlying matrix. -/
+/-- $`\Delta_f` as a multiplier of $`G_f` is {name}`finMultiplier` of the underlying matrix. -/
 @[simp]
 theorem unitaryFinMultiplier_apply (g : finiteAdelicUnitaryGroup E n) :
     W.unitaryFinMultiplier n g = W.finMultiplier g.val := (rfl)
 
-/-- **The finite cocycle is a Gauss sum**: `c_f(g, s) Δ_f(s⁻¹) Δ_f(g s) = (Σ_q ψ₀(γ(q))) Δ_f(g)`. -/
+/-- *The finite cocycle is a Gauss sum*:
+$`c_f(g, s) \Delta_f(s^{-1}) \Delta_f(g s) = (\Sigma_q \psi_0(\gamma(q))) \Delta_f(g)`. -/
 theorem exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul (g s : finiteAdelicUnitaryGroup E n) :
     ∃ (Q : Type (max u v)) (_ : AddCommGroup Q) (_ : Module Ô Q) (_ : Fintype Q) (γ : Q → 𝔸ᶠ[E]),
       (W.unitaryFinMultiplier n).cocycle (W.finiteVacuum n) g s * W.finMultiplier (s⁻¹).val *
@@ -392,8 +420,8 @@ theorem exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul (g s : finiteAdelicUn
   linear_combination (W.finMultiplier g.val * ∑ q, (W.selfDualAddChar (γ q) : ℂ)) *
     congrArg₂ HMul.hMul (hn s) (hn (g * s))
 
-/-- **The finite cocycle is `1` on `K₀`**: `c_f(g, s) = 1` for `s ∈ K₀`, as the Gauss sum then has
-the single term `1`. -/
+/-- *The finite cocycle is $`1` on $`K_0`*: $`c_f(g, s) = 1` for $`s \in K_0`, as the Gauss sum then
+has the single term $`1`. -/
 theorem unitaryFinMultiplier_cocycle_eq_one_of_mem {s : finiteAdelicUnitaryGroup E n}
     (hs : s ∈ integralAdelicUnitaryGroup E n) (g : finiteAdelicUnitaryGroup E n) :
     (W.unitaryFinMultiplier n).cocycle (W.finiteVacuum n) g s = 1 := by
@@ -410,8 +438,8 @@ theorem unitaryFinMultiplier_cocycle_eq_one_of_mem {s : finiteAdelicUnitaryGroup
   exact mul_right_cancel₀ (W.finMultiplier_ne_zero _) (h.trans (one_mul _).symm)
 
 open ReproducingModel in
-/-- **The finite cocycle has modulus one**: `|c_f(g, s)| = 1`, as the Weil operators of `G_f` are
-isometries and `ω((g s)⁻¹) ω(g) ω(s) = c_f(g, s)`. -/
+/-- *The finite cocycle has modulus one*: $`|c_f(g, s)| = 1`, as the Weil operators of $`G_f` are
+isometries and $`\omega((g s)^{-1}) \omega(g) \omega(s) = c_f(g, s)`. -/
 theorem norm_unitaryFinMultiplier_cocycle (g s : finiteAdelicUnitaryGroup E n) :
     ‖(W.unitaryFinMultiplier n).cocycle (W.finiteVacuum n) g s‖ = 1 := by
   set Δ := W.unitaryFinMultiplier n
@@ -431,9 +459,9 @@ theorem norm_unitaryFinMultiplier_cocycle (g s : finiteAdelicUnitaryGroup E n) :
     simpa [← Complex.mul_conj', mul_comm] using h2.symm
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp (mod_cast h3)
 
-/-- **Reduction of the triviality of `c_f` to pairs of places**: if `c_f(g, s) = 1` for every `g`
-and every `s` supported on `{w, w.conjPlace}` for a finite place `w`, then `c_f = 1`, as `K₀`
-and these elements generate `G_f`. -/
+/-- *Reduction of the triviality of $`c_f` to pairs of places*: if $`c_f(g, s) = 1` for every
+{lean}`g` and every {lean}`s` supported on $`\{w, \operatorname{conjPlace}(w)\}` for a finite place
+$`w`, then $`c_f = 1`, as $`K_0` and these elements generate $`G_f`. -/
 theorem unitaryFinMultiplier_cocycle_eq_one_of_forall_supportedOn
     (h : ∀ w : HeightOneSpectrum (𝓞 E),
       ∀ s ∈ finiteAdelicUnitaryGroup.supportedOn E n {w, w.conjPlace},
@@ -450,10 +478,12 @@ theorem unitaryFinMultiplier_cocycle_eq_one_of_forall_supportedOn
   exact (ReproducingModel.mem_cocycleRadical _ hc s).mp (hR ▸ Subgroup.mem_top s) g
 
 open finiteAdelicUnitaryGroup HeightOneSpectrum in
-/-- **The Gauss sum identity along the support of `s`.** Let `S` be a set of finite places stable
-under conjugation, `s ∈ G_f` supported on `S`, and `a` the cut of `g ∈ G_f` along `S`. Then
-`c_f(g, s) Δ_f(s⁻¹) Δ_f(a s) = (Σ_q ψ₀(γ(q))) Δ_f(a)` for a finite `Ô`-module `Q` and a
-`γ : Q → 𝔸_f` hermitian modulo `ker ψ₀`, with `t Q = 0` whenever `t s⁻¹` is integral. -/
+/-- *The Gauss sum identity along the support of {lean}`s`.* Let {lean}`S` be a set of finite places
+stable under conjugation, $`s \in G_f` supported on {lean}`S`, and $`a` the cut of $`g \in G_f`
+along {lean}`S`. Then
+$`c_f(g, s) \Delta_f(s^{-1}) \Delta_f(a s) = (\Sigma_q \psi_0(\gamma(q))) \Delta_f(a)` for a finite
+{forward_lean}`Ô`-module $`Q` and a $`\gamma : Q \to \mathbb{A}_f` hermitian modulo $`\ker \psi_0`,
+with $`t Q = 0` whenever $`t s^{-1}` is integral. -/
 theorem exists_unitaryFinMultiplier_cocycle_mul_eq_sum_mul_cut {S : Set (HeightOneSpectrum (𝓞 E))}
     (hS : conjPlace ⁻¹' S = S) {s : finiteAdelicUnitaryGroup E n} (hs : s ∈ supportedOn E n S)
     (g : finiteAdelicUnitaryGroup E n) :
@@ -497,9 +527,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
 
 open finiteAdelicUnitaryGroup HeightOneSpectrum
 
-/-- The finite cocycle `c_f(g, s)` is `1` for `s` supported on `{w, conj w}` whose inverse is
-integral at every place other than `conj w`, if `E` contains a primitive fourth and a primitive
-seventh root of unity. -/
+/-- The finite cocycle $`c_f(g, s)` is $`1` for {lean}`s` supported on
+$`\{w, \operatorname{conj}(w)\}` whose inverse is integral at every place other than
+$`\operatorname{conj}(w)`, if {lean}`E` contains a primitive fourth and a primitive seventh root of
+unity. -/
 private theorem unitaryFinMultiplier_cocycle_eq_one_of_forall_proj_inv_mem {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) {w : HeightOneSpectrum (𝓞 E)}
     {s : finiteAdelicUnitaryGroup E n} (hs : s ∈ supportedOn E n {w, w.conjPlace})
@@ -550,9 +581,10 @@ private theorem unitaryFinMultiplier_cocycle_eq_one_of_forall_proj_inv_mem {ζ�
       (W.finMultiplier_ne_zero _) (W.finMultiplier_ne_zero _)
       (W.finMultiplier_div_nonneg_of_mem_supportedOn hS ha hs) h_eq
 
-/-- **The finite cocycle is trivial** (Kudla's splitting at the finite places): if `E` contains a
-primitive fourth and a primitive seventh root of unity, then `c_f(g, s) = 1` for all `g`,
-`s ∈ G_f`, so the action of `G_f` on `𝔸_fⁿ` with multiplier `Δ_f` has trivial cocycle. -/
+/-- *The finite cocycle is trivial* (Kudla's splitting at the finite places): if {lean}`E` contains
+a primitive fourth and a primitive seventh root of unity, then $`c_f(g, s) = 1` for all {lean}`g`,
+$`s \in G_f`, so the action of $`G_f` on $`\mathbb{A}_f^n` with multiplier $`\Delta_f` has trivial
+cocycle. -/
 theorem unitaryFinMultiplier_cocycle_eq_one {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) (g s : finiteAdelicUnitaryGroup E n) :
     (W.unitaryFinMultiplier n).cocycle (W.finiteVacuum n) g s = 1 := by

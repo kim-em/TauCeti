@@ -9,23 +9,27 @@ public import TauCeti.NumberTheory.NumberField.ComplexConjugation.Friendly.Basic
 public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
 import TauCeti.RingTheory.RamificationInertia.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Friendliness is invariant under isomorphisms of number fields
 
-Let `σ : K ≃+* K'` be an isomorphism of number fields. It carries the maximal real subfield `K⁺`
-onto `K'⁺` (`NumberField.map_maximalRealSubfield`) and the largest totally real or CM subfield
-`E_K` onto `E_{K'}` (`TauCeti.NumberField.map_maximalRealOrCMSubfield`), so it induces
-isomorphisms of their rings of integers compatible with `𝓞 K ≃+* 𝓞 K'`
-(`NumberField.RingOfIntegers.subfieldMapRingEquiv`). Ramification indices and inertia degrees over
-`ℤ` are invariant under ring isomorphisms (`Ideal.ramificationIdx_map_algEquiv`,
-`Ideal.inertiaDeg_map_algEquiv`), so a place `v` of `K` is friendly exactly when its image in `K'`
-is.
+Let $`\sigma \colon K \simeq_{+*} K'` be an isomorphism of number fields. It carries the maximal
+real subfield $`K^+` onto $`K'^+` ({name}`NumberField.map_maximalRealSubfield`) and the largest
+totally real or CM subfield $`E_K` onto $`E_{K'}`
+({name}`TauCeti.NumberField.map_maximalRealOrCMSubfield`), so it induces isomorphisms of their rings
+of integers compatible with $`\mathcal{O}_K \simeq_{+*} \mathcal{O}_{K'}`
+({name}`NumberField.RingOfIntegers.subfieldMapRingEquiv`). Ramification indices and inertia degrees
+over $`\mathbb{Z}` are invariant under ring isomorphisms
+({name}`Ideal.ramificationIdx_map_algEquiv`, {name}`Ideal.inertiaDeg_map_algEquiv`), so a place $`v`
+of $`K` is friendly exactly when its image in $`K'` is.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_equivOfRingEquiv_iff`: the image of a place `v`
-  of `K` under `σ` is friendly if and only if `v` is.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_equivOfRingEquiv_iff`: the image of a
+  place $`v` of $`K` under $`\sigma` is friendly if and only if $`v` is.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable [NumberField K] [NumberField K']
 
-/-- **Friendliness is invariant under isomorphisms of number fields.** For `σ : K ≃+* K'`, the
-image of a place `v` of `K` in `K'` is friendly if and only if `v` is. -/
+/-- *Friendliness is invariant under isomorphisms of number fields.* For {lean}`σ : K ≃+* K'`, the
+image of a place {lean}`v` of {lean}`K` in {lean}`K'` is friendly if and only if {lean}`v` is. -/
 theorem isFriendly_equivOfRingEquiv_iff (σ : K ≃+* K') (v : HeightOneSpectrum (𝓞 K)) :
     IsFriendly (equivOfRingEquiv (RingOfIntegers.mapRingEquiv σ) v) ↔ IsFriendly v := by
   set τ := RingOfIntegers.mapRingEquiv σ

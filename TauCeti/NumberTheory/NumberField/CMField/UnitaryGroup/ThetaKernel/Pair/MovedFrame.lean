@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.MovedFrame
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair
 
+set_option doc.verso true
+
 /-!
 # Moving the frames of a pair theta kernel
 
@@ -17,13 +19,17 @@ functionals introduce a single phase, uniform in the characters and the datum.
 
 ## Attribution
 
-For the compatibility of splittings underlying the change of frame, see
-Harris, Kudla and Sweet, *Theta dichotomy for unitary groups* (JAMS 1996), §1.
-Compare `New.Space.pairTheta_move` in `src/Lib/Weil/DualPair/FiniteAction.lean` of
-https://github.com/leanprover-community/riemann-hypothesis (commit `bc0e48a9c6`, Apache 2.0,
-from https://github.com/lsernau/grh-lean at `72fead1`). These proofs were derived independently
-from the pair character and transport API. Here the functional is a parameter, and uniqueness
-up to phase allows independent choices on the two spaces.
+For the compatibility of splittings underlying the change of frame, see Harris, Kudla and Sweet,
+_Theta dichotomy for unitary groups_ (JAMS 1996), §1. Compare the source's lemma on moving the pair
+theta functional in
+[src/Lib/Weil/DualPair/FiniteAction.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/DualPair/FiniteAction.lean)
+of https://github.com/leanprover-community/riemann-hypothesis (commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, from https://github.com/lsernau/grh-lean at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). These proofs were derived
+independently from the pair character and transport API. Here the functional is a parameter, and
+uniqueness up to phase allows independent choices on the two spaces.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section

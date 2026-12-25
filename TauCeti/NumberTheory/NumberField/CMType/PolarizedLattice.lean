@@ -13,71 +13,91 @@ public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.Algebra.Module.Submodule.Pointwise
 public import TauCeti.NumberTheory.NumberField.CMType.RealTensor
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarized CM lattices
 
-Let `E` be a CM algebra, a finite product of CM fields, with complex conjugation `x ↦ conj x`
-given by the star operation, and let `Φ` be a CM type on `E`. For `ξ ∈ E` the **trace Riemann form**
+Let $`E` be a CM algebra, a finite product of CM fields, with complex conjugation
+$`x \mapsto \operatorname{conj}(x)` given by the star operation, and let $`\Phi` be a CM type on
+$`E`. For $`\xi \in E` the *trace Riemann form*
 
-  `E_ξ(x, y) = Tr_{E/ℚ}(ξ x conj y)`
+  $`E_{\xi}(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(\xi x \operatorname{conj}(y))`
 
-is a rational bilinear form on `E` (`TauCeti.traceRiemannForm`). When `conj ξ = -ξ` it is
-alternating. Through the type coordinates `ℝ ⊗[ℚ] E ≅ ℂ^Φ` of `TauCeti.CMType.realTensorEquiv`,
-its real scalar extension is `E_ξ(u, v) = 2 ∑_{φ ∈ Φ} Re(φ(ξ) u_φ conj v_φ)`. For the complex
-structure `J` of `Φ` (multiplication by `i` in every coordinate) this gives
-`E_ξ(u, J u) = 2 ∑_{φ ∈ Φ} Im φ(ξ) |u_φ|²`. So `E_ξ(u, J u) > 0` for every `u ≠ 0` exactly when
-`Im φ(ξ) > 0` for every `φ ∈ Φ`. This is the positivity condition of Milne's criterion for `E_ξ`
-to be a Riemann form on the complex torus `ℂ^Φ / Φ(I)` attached to a lattice `I ⊆ E`.
+is a rational bilinear form on $`E` ({forward}`TauCeti.traceRiemannForm`). When
+$`\operatorname{conj}(\xi) = -\xi` it is alternating. Through the type coordinates
+$`\mathbb{R} \otimes_{\mathbb{Q}} E \cong \mathbb{C}^{\Phi}` of
+{name}`TauCeti.CMType.realTensorEquiv`, its real scalar extension is
+$`E_{\xi}(u, v) = 2 \sum_{\varphi \in \Phi} \operatorname{Re}(\varphi(\xi) u_{\varphi} \operatorname{conj}(v_{\varphi}))`.
+For the complex structure $`J` of $`\Phi` (multiplication by $`i` in every coordinate) this gives
+$`E_{\xi}(u, J u) = 2 \sum_{\varphi \in \Phi} \operatorname{Im} \varphi(\xi) |u_{\varphi}|^2`. So
+$`E_{\xi}(u, J u) > 0` for every $`u \ne 0` exactly when $`\operatorname{Im} \varphi(\xi) > 0` for
+every $`\varphi \in \Phi`. This is the positivity condition of Milne's criterion for $`E_{\xi}` to
+be a Riemann form on the complex torus $`\mathbb{C}^{\Phi} / \Phi(I)` attached to a lattice
+$`I \subseteq E`.
 
-**Polarized CM lattice data** of type `Φ` for a subring `O ⊆ E` consist of a full `ℤ`-lattice
-`I ⊆ E` stable under `O`, and an element `ξ` with `conj ξ = -ξ`, `Im φ(ξ) > 0` for `φ ∈ Φ`, and
-`E_ξ(I, I) ⊆ ℤ` (`TauCeti.CMType.PolarizedLattice`). The datum also records that the star
-operation of `E` is complex conjugation at every complex embedding, `φ(conj x) = conj φ(x)`, which
-is what makes `E_ξ` positive. Integrality says that `I` lies in its dual
-lattice `I^# = {x | E_ξ(x, I) ⊆ ℤ}`, Mathlib's `LinearMap.BilinForm.dualSubmodule`. The datum is
-*principal* when `I = I^#`. The units of `E` act on polarized CM lattice data by homotheties: `u`
-carries `(I, ξ)` to `(u I, ξ / (u conj u))` without changing the form,
-`E_{ξ / (u conj u)}(u x, u y) = E_ξ(x, y)` (`TauCeti.CMType.PolarizedLattice.lattice_smul`,
-`TauCeti.CMType.PolarizedLattice.ξ_smul`). Polarized CM lattice data are considered up to
+*Polarized CM lattice data* of type $`\Phi` for a subring $`O \subseteq E` consist of a full
+$`\mathbb{Z}`-lattice $`I \subseteq E` stable under $`O`, and an element
+{forward (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` with $`\operatorname{conj}(\xi) = -\xi`,
+$`\operatorname{Im} \varphi(\xi) > 0` for $`\varphi \in \Phi`, and
+$`E_{\xi}(I, I) \subseteq \mathbb{Z}` ({forward}`TauCeti.CMType.PolarizedLattice`). The datum also
+records that the star operation of $`E` is complex conjugation at every complex embedding,
+$`\varphi(\operatorname{conj}(x)) = \operatorname{conj}(\varphi(x))`, which is what makes $`E_{\xi}`
+positive. Integrality says that $`I` lies in its dual lattice
+$`I^{\#} = \{x \mid E_{\xi}(x, I) \subseteq \mathbb{Z}\}`, Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule`. The datum is _principal_ when $`I = I^{\#}`. The units of
+$`E` act on polarized CM lattice data by homotheties: $`u` carries $`(I, \xi)` to
+$`(u I, \xi / (u \operatorname{conj}(u)))` without changing the form,
+$`E_{\xi / (u \operatorname{conj}(u))}(u x, u y) = E_{\xi}(x, y)`
+({forward}`TauCeti.CMType.PolarizedLattice.lattice_smul`,
+{forward}`TauCeti.CMType.PolarizedLattice.ξ_smul`). Polarized CM lattice data are considered up to
 these homotheties, and they preserve principality.
 
 ## Main definitions
 
-* `TauCeti.traceRiemannForm ξ`: the bilinear form `E_ξ(x, y) = Tr_{E/ℚ}(ξ x conj y)`.
-* `TauCeti.CMType.PolarizedLattice Φ O`: polarized CM lattice data `(I, ξ)` of type `Φ` for `O`.
-* `TauCeti.CMType.PolarizedLattice.IsPrincipallyPolarized`: the datum is principally polarized,
-  `I = I^#`.
-* The action `MulAction Eˣ (TauCeti.CMType.PolarizedLattice Φ O)` by the homotheties
-  `u • (I, ξ) = (u I, ξ / (u conj u))`.
+* {forward}`TauCeti.traceRiemannForm` ξ: the bilinear form
+  $`E_{\xi}(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(\xi x \operatorname{conj}(y))`.
+* {forward}`TauCeti.CMType.PolarizedLattice` Φ O: polarized CM lattice data $`(I, \xi)` of type
+  $`\Phi` for $`O`.
+* {forward}`TauCeti.CMType.PolarizedLattice.IsPrincipallyPolarized`: the datum is principally
+  polarized, $`I = I^{\#}`.
+* The action {name}`MulAction` of Eˣ on {forward}`TauCeti.CMType.PolarizedLattice` Φ O by the
+  homotheties $`u \cdot (I, \xi) = (u I, \xi / (u \operatorname{conj}(u)))`.
 
 ## Main results
 
-* `TauCeti.traceRiemannForm_self`, `TauCeti.traceRiemannForm_swap`: `E_ξ` is alternating when
-  `conj ξ = -ξ`.
-* `TauCeti.traceRiemannForm_mul_mul`: `E_ξ(u x, u y) = E_{ξ u conj u}(x, y)`.
-* `TauCeti.traceRiemannForm_mul_inv_mul_star_inv`: `E_{ξ / (u conj u)}(u x, u y) = E_ξ(x, y)`.
-* `TauCeti.dualSubmodule_traceRiemannForm_units_smul`: the dual lattice of `u I` for
-  `E_{ξ / (u conj u)}` is `u I^#`.
-* `TauCeti.nondegenerate_traceRiemannForm`: `E_ξ` is nondegenerate for a unit `ξ` of an étale
-  algebra.
-* `TauCeti.CMType.baseChange_traceRiemannForm_apply`: the real scalar extension of `E_ξ` in the
-  coordinates of `Φ`.
-* `TauCeti.CMType.forall_pos_baseChange_traceRiemannForm_iff`: `E_ξ(u, J u) > 0` for all `u ≠ 0`
-  if and only if `Im φ(ξ) > 0` for all `φ ∈ Φ`.
-* `TauCeti.CMType.PolarizedLattice.isPrincipallyPolarized_smul_iff`: homothety preserves
+* {forward}`TauCeti.traceRiemannForm_self`, {forward}`TauCeti.traceRiemannForm_swap`: $`E_{\xi}` is
+  alternating when $`\operatorname{conj}(\xi) = -\xi`.
+* {forward}`TauCeti.traceRiemannForm_mul_mul`:
+  $`E_{\xi}(u x, u y) = E_{\xi u \operatorname{conj}(u)}(x, y)`.
+* {forward}`TauCeti.traceRiemannForm_mul_inv_mul_star_inv`:
+  $`E_{\xi / (u \operatorname{conj}(u))}(u x, u y) = E_{\xi}(x, y)`.
+* {forward}`TauCeti.dualSubmodule_traceRiemannForm_units_smul`: the dual lattice of $`u I` for
+  $`E_{\xi / (u \operatorname{conj}(u))}` is $`u I^{\#}`.
+* {forward}`TauCeti.nondegenerate_traceRiemannForm`: $`E_{\xi}` is nondegenerate for a unit
+  {forward (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` of an étale algebra.
+* {forward}`TauCeti.CMType.baseChange_traceRiemannForm_apply`: the real scalar extension of
+  $`E_{\xi}` in the coordinates of $`\Phi`.
+* {forward}`TauCeti.CMType.forall_pos_baseChange_traceRiemannForm_iff`: $`E_{\xi}(u, J u) > 0` for
+  all $`u \ne 0` if and only if $`\operatorname{Im} \varphi(\xi) > 0` for all $`\varphi \in \Phi`.
+* {forward}`TauCeti.CMType.PolarizedLattice.isPrincipallyPolarized_smul_iff`: homothety preserves
   principality.
 
 ## Conventions
 
-The form is `E_ξ(x, y) = Tr(ξ x conj y)` with positivity `E_ξ(x, J x) > 0`. Streng uses
-`Tr(ξ conj x y) = -E_ξ(x, y)` with the same `ξ`. The Riemann forms `E(i u, u) > 0` of
-`ContinuousLinearMap.HasPositiveRiemannForm` have the opposite sign convention.
+The form is $`E_{\xi}(x, y) = \operatorname{Tr}(\xi x \operatorname{conj}(y))` with positivity
+$`E_{\xi}(x, J x) > 0`. Streng uses
+$`\operatorname{Tr}(\xi \operatorname{conj}(x) y) = -E_{\xi}(x, y)` with the same
+{forward (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ`. The Riemann forms $`E(i u, u) > 0` of
+{name (scope := "TauCeti.Analysis.Complex.AppellHumbert.Positive")}`ContinuousLinearMap.HasPositiveRiemannForm`
+have the opposite sign convention.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §2, Example 2.9, pp.25–26, and Proposition 3.17, p.31.
-* M. Streng, *An explicit version of Shimura's reciprocity law for Siegel modular functions*,
+* J. S. Milne, _Complex Multiplication_, §2, Example 2.9, pp.25–26, and Proposition 3.17, p.31.
+* M. Streng, _An explicit version of Shimura's reciprocity law for Siegel modular functions_,
   §2.5.
 -/
 
@@ -91,11 +111,12 @@ section Form
 
 variable {E : Type*} [CommRing E] [StarRing E] [Algebra ℚ E]
 
-/-- The **trace Riemann form** `E_ξ(x, y) = Tr_{E/ℚ}(ξ x conj y)` of an element `ξ` of a rational
-algebra with conjugation. For a CM algebra `E` and a CM type `Φ`, its real scalar extension
-satisfies `E_ξ(u, J u) > 0` for every nonzero `u`, where `J` is the complex structure of `Φ`,
-exactly when `Im φ(ξ) > 0` for every `φ ∈ Φ`
-(`TauCeti.CMType.forall_pos_baseChange_traceRiemannForm_iff`). -/
+/-- The *trace Riemann form*
+$`E_{\xi}(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(\xi x \operatorname{conj}(y))` of an element
+{lean}`ξ` of a rational algebra with conjugation. For a CM algebra {lean}`E` and a CM type $`\Phi`,
+its real scalar extension satisfies $`E_{\xi}(u, J u) > 0` for every nonzero $`u`, where $`J` is the
+complex structure of $`\Phi`, exactly when $`\operatorname{Im} \varphi(\xi) > 0` for every
+$`\varphi \in \Phi` ({forward}`TauCeti.CMType.forall_pos_baseChange_traceRiemannForm_iff`). -/
 noncomputable def traceRiemannForm (ξ : E) : LinearMap.BilinForm ℚ E :=
   (Algebra.traceForm ℚ E).compl₁₂ (LinearMap.mulLeft ℚ ξ)
     (starRingAut (R := E)).toRatAlgEquiv.toLinearMap
@@ -105,7 +126,7 @@ theorem traceRiemannForm_apply (ξ x y : E) :
     traceRiemannForm ξ x y = Algebra.trace ℚ E (ξ * x * star y) := by
   simp [traceRiemannForm, Algebra.traceForm_apply, starRingAut_apply]
 
-/-- **The trace Riemann form is alternating** when `conj ξ = -ξ`. -/
+/-- *The trace Riemann form is alternating* when {lean}`conj ξ = -ξ`. -/
 theorem traceRiemannForm_self {ξ : E} (hξ : star ξ = -ξ) (x : E) : traceRiemannForm ξ x x = 0 := by
   -- The trace is invariant under the conjugation of `E`.
   have h := Algebra.trace_eq_of_algEquiv (starRingAut : E ≃+* E).toRatAlgEquiv (ξ * x * star x)
@@ -115,13 +136,14 @@ theorem traceRiemannForm_self {ξ : E} (hξ : star ξ = -ξ) (x : E) : traceRiem
   rw [traceRiemannForm_apply]
   linarith
 
-/-- The trace Riemann form is antisymmetric when `conj ξ = -ξ`. -/
+/-- The trace Riemann form is antisymmetric when {lean}`conj ξ = -ξ`. -/
 theorem traceRiemannForm_swap {ξ : E} (hξ : star ξ = -ξ) (x y : E) :
     traceRiemannForm ξ y x = -traceRiemannForm ξ x y :=
   (LinearMap.IsAlt.neg (B := traceRiemannForm ξ) (traceRiemannForm_self hξ) x y).symm
 
-/-- **Homothety of the trace Riemann form**: `E_ξ(u x, u y) = E_{ξ u conj u}(x, y)`. In particular
-`E_{ξ / (u conj u)}(u x, u y) = E_ξ(x, y)` for a unit `u`. -/
+/-- *Homothety of the trace Riemann form*:
+$`E_{\xi}(u x, u y) = E_{\xi u \operatorname{conj}(u)}(x, y)`. In particular
+$`E_{\xi / (u \operatorname{conj}(u))}(u x, u y) = E_{\xi}(x, y)` for a unit {lean}`u`. -/
 theorem traceRiemannForm_mul_mul (ξ u x y : E) :
     traceRiemannForm ξ (u * x) (u * y) = traceRiemannForm (ξ * u * star u) x y := by
   simp only [traceRiemannForm_apply, star_mul']
@@ -139,19 +161,19 @@ theorem traceRiemannForm_algebraMap_mul_right (ξ : E) (q : ℚ) (x y : E) :
   rw [← Algebra.smul_def, map_smul, smul_eq_mul]
 
 omit [Algebra ℚ E] in
-/-- The rescaled parameter `ξ / (u conj u)` of a homothety. -/
+/-- The rescaled parameter $`\xi / (u \operatorname{conj}(u))` of a homothety. -/
 private theorem mul_inv_mul_star_inv_mul_mul_star (ξ : E) (u : Eˣ) :
     ξ * ↑u⁻¹ * star (↑u⁻¹ : E) * u * star (u : E) = ξ := by
   have h : star (↑u⁻¹ : E) * star (u : E) = 1 := by rw [← star_mul', Units.inv_mul, star_one]
   linear_combination (ξ * ↑u⁻¹ * u) * h + ξ * (u.inv_mul)
 
-/-- **Homothety of the trace Riemann form** by a unit:
-`E_{ξ / (u conj u)}(u x, u y) = E_ξ(x, y)`. -/
+/-- *Homothety of the trace Riemann form* by a unit:
+$`E_{\xi / (u \operatorname{conj}(u))}(u x, u y) = E_{\xi}(x, y)`. -/
 theorem traceRiemannForm_mul_inv_mul_star_inv (ξ : E) (u : Eˣ) (x y : E) :
     traceRiemannForm (ξ * ↑u⁻¹ * star (↑u⁻¹ : E)) (u * x) (u * y) = traceRiemannForm ξ x y := by
   rw [traceRiemannForm_mul_mul, mul_inv_mul_star_inv_mul_mul_star]
 
-/-- The dual lattice of `u I` for `E_{ξ / (u conj u)}` is `u I^#`. -/
+/-- The dual lattice of $`u I` for $`E_{\xi / (u \operatorname{conj}(u))}` is $`u I^{\#}`. -/
 theorem dualSubmodule_traceRiemannForm_units_smul (ξ : E) (u : Eˣ) (I : Submodule ℤ E) :
     (traceRiemannForm (ξ * ↑u⁻¹ * star (↑u⁻¹ : E))).dualSubmodule (u • I) =
       u • (traceRiemannForm ξ).dualSubmodule I := by
@@ -168,8 +190,8 @@ theorem dualSubmodule_traceRiemannForm_units_smul (ξ : E) (u : Eˣ) (I : Submod
     rwa [← traceRiemannForm_mul_inv_mul_star_inv ξ u, ← mul_assoc, ← mul_assoc, Units.mul_inv,
       one_mul, one_mul] at this
 
-/-- **The trace Riemann form of a unit is nondegenerate** on an algebra whose trace form is
-nondegenerate, such as an étale algebra over `ℚ`. -/
+/-- *The trace Riemann form of a unit is nondegenerate* on an algebra whose trace form is
+nondegenerate, such as an étale algebra over $`\mathbb{Q}`. -/
 theorem nondegenerate_traceRiemannForm (hE : (Algebra.traceForm ℚ E).Nondegenerate) {ξ : E}
     (hξ : IsUnit ξ) : (traceRiemannForm ξ).Nondegenerate := by
   obtain ⟨u, rfl⟩ := hξ
@@ -189,8 +211,10 @@ section RealForm
 
 variable {E : Type*} [CommRing E] [Algebra ℚ E] [Module.Finite ℚ E] [IsReduced E] [StarRing E]
 
-/-- **The trace Riemann form through a CM type**: if every complex embedding of `E` carries the
-conjugation of `E` to complex conjugation, then `E_ξ(x, y) = 2 Re ∑_{φ ∈ Φ} φ(ξ) φ(x) conj φ(y)`. -/
+/-- *The trace Riemann form through a CM type*: if every complex embedding of {lean}`E` carries the
+conjugation of {lean}`E` to complex conjugation, then
+$`E_{\xi}(x, y) = 2 \operatorname{Re} \sum_{\varphi \in \Phi} \varphi(\xi) \varphi(x) \operatorname{conj}(\varphi(y))`.
+-/
 theorem algebraMap_traceRiemannForm_apply (Φ : CMType E)
     (hstar : ∀ (φ : E →+* ℂ) (x : E), φ (star x) = conj (φ x)) (ξ x y : E) :
     algebraMap ℚ ℝ (traceRiemannForm ξ x y) =
@@ -199,9 +223,11 @@ theorem algebraMap_traceRiemannForm_apply (Φ : CMType E)
     ← finsum_set_coe_eq_finsum_mem]
   simp only [map_mul, hstar, ← SetLike.coe_sort_coe]
 
-/-- **The real Riemann form in the coordinates of a CM type.** Under the type coordinates
-`ℝ ⊗[ℚ] E ≅ ℂ^Φ`, the real scalar extension of `E_ξ` is
-`E_ξ(u, v) = 2 Re ∑_{φ ∈ Φ} φ(ξ) u_φ conj v_φ`. -/
+/-- *The real Riemann form in the coordinates of a CM type.* Under the type coordinates
+$`\mathbb{R} \otimes_{\mathbb{Q}} E \cong \mathbb{C}^{\Phi}`, the real scalar extension of
+$`E_{\xi}` is
+$`E_{\xi}(u, v) = 2 \operatorname{Re} \sum_{\varphi \in \Phi} \varphi(\xi) u_{\varphi} \operatorname{conj}(v_{\varphi})`.
+-/
 theorem baseChange_traceRiemannForm_apply (Φ : CMType E)
     (hstar : ∀ (φ : E →+* ℂ) (x : E), φ (star x) = conj (φ x)) (ξ : E) (u v : ℝ ⊗[ℚ] E) :
     (traceRiemannForm ξ).baseChange ℝ u v =
@@ -232,7 +258,9 @@ theorem baseChange_traceRiemannForm_apply (Φ : CMType E)
       ring
 
 /-- The real Riemann form evaluated on a vector and its image under the complex structure of
-`Φ`: `E_ξ(u, J u) = 2 ∑_{φ ∈ Φ} Im φ(ξ) |u_φ|²`, where `J u = i u` in the type coordinates. -/
+{lean}`Φ`:
+$`E_{\xi}(u, J u) = 2 \sum_{\varphi \in \Phi} \operatorname{Im} \varphi(\xi) |u_{\varphi}|^2`, where
+$`J u = i u` in the type coordinates. -/
 theorem baseChange_traceRiemannForm_complexScalarHom_I_mul (Φ : CMType E)
     (hstar : ∀ (φ : E →+* ℂ) (x : E), φ (star x) = conj (φ x)) (ξ : E) (u : ℝ ⊗[ℚ] E) :
     (traceRiemannForm ξ).baseChange ℝ u (Φ.complexScalarHom Complex.I * u) =
@@ -248,9 +276,10 @@ theorem baseChange_traceRiemannForm_complexScalarHom_I_mul (Φ : CMType E)
     Complex.I_im, Complex.normSq_apply]
   ring
 
-/-- **Positivity of the CM Riemann form** (Milne, *Complex Multiplication*, Example 2.9). The real
-scalar extension of `E_ξ` satisfies `E_ξ(u, J u) > 0` for every nonzero `u ∈ ℝ ⊗[ℚ] E`, where `J`
-is the complex structure of `Φ`, exactly when `Im φ(ξ) > 0` for every `φ ∈ Φ`. -/
+/-- *Positivity of the CM Riemann form* (Milne, _Complex Multiplication_, Example 2.9). The real
+scalar extension of $`E_{\xi}` satisfies $`E_{\xi}(u, J u) > 0` for every nonzero
+$`u \in \mathbb{R} \otimes_{\mathbb{Q}} E`, where $`J` is the complex structure of {lean}`Φ`,
+exactly when $`\operatorname{Im} \varphi(\xi) > 0` for every $`\varphi \in \Phi`. -/
 theorem forall_pos_baseChange_traceRiemannForm_iff (Φ : CMType E)
     (hstar : ∀ (φ : E →+* ℂ) (x : E), φ (star x) = conj (φ x)) (ξ : E) :
     (∀ u : ℝ ⊗[ℚ] E, u ≠ 0 →
@@ -280,30 +309,36 @@ section PolarizedLattice
 
 variable {E : Type*} [CommRing E] [StarRing E] [Algebra ℚ E]
 
-/-- **Polarized CM lattice data** of type `Φ` for a subring `O` of a CM algebra `E`, whose star
-operation is complex conjugation at every complex embedding: a full `ℤ`-lattice `I ⊆ E` stable
-under `O`, and an element `ξ` with `conj ξ = -ξ` and `Im φ(ξ) > 0` for every `φ ∈ Φ`, such that the
-trace Riemann form `E_ξ(x, y) = Tr_{E/ℚ}(ξ x conj y)` is integral on `I`. Integrality says that
-`I` lies in its dual lattice `I^#` for `E_ξ`. The sign conditions make the real scalar extension
-of `E_ξ` positive, `E_ξ(u, J u) > 0` for every nonzero `u ∈ ℝ ⊗[ℚ] E`, where `J` is the complex
-structure of `Φ` (`TauCeti.CMType.PolarizedLattice.baseChange_traceRiemannForm_pos`). -/
+/-- *Polarized CM lattice data* of type {lean}`Φ` for a subring {lean}`O` of a CM algebra {lean}`E`,
+whose star operation is complex conjugation at every complex embedding: a full $`\mathbb{Z}`-lattice
+$`I \subseteq E` stable under {lean}`O`, and an element
+{forward (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` with {forward_lean}`conj ξ = -ξ` and
+$`\operatorname{Im} \varphi(\xi) > 0` for every $`\varphi \in \Phi`, such that the trace Riemann
+form $`E_{\xi}(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(\xi x \operatorname{conj}(y))` is integral
+on $`I`. Integrality says that $`I` lies in its dual lattice $`I^{\#}` for $`E_{\xi}`. The sign
+conditions make the real scalar extension of $`E_{\xi}` positive, $`E_{\xi}(u, J u) > 0` for every
+nonzero $`u \in \mathbb{R} \otimes_{\mathbb{Q}} E`, where $`J` is the complex structure of {lean}`Φ`
+({forward}`TauCeti.CMType.PolarizedLattice.baseChange_traceRiemannForm_pos`). -/
 @[ext]
 structure PolarizedLattice (Φ : CMType E) (O : Subring E) where
-  /-- The star operation of `E` is complex conjugation at every complex embedding. -/
+  /-- The star operation of {lean}`E` is complex conjugation at every complex embedding. -/
   map_star : ∀ (φ : E →+* ℂ) (x : E), φ (star x) = conj (φ x)
-  /-- The lattice `I ⊆ E`. -/
+  /-- The lattice $`I \subseteq E`. -/
   lattice : Submodule ℤ E
-  /-- The lattice is full: finitely generated, with `ℚ`-span `E`. -/
+  /-- The lattice is full: finitely generated, with $`\mathbb{Q}`-span {lean}`E`. -/
   isFullLattice : lattice.IsFullLattice ℚ
-  /-- The lattice is stable under multiplication by the subring `O`. -/
+  /-- The lattice is stable under multiplication by the subring {lean}`O`. -/
   mul_mem : ∀ a ∈ O, ∀ x ∈ lattice, a * x ∈ lattice
-  /-- The parameter `ξ` of the Riemann form `E_ξ(x, y) = Tr_{E/ℚ}(ξ x conj y)`. -/
+  /-- The parameter {forward (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` of the Riemann form
+  $`E_{\xi}(x, y) = \operatorname{Tr}_{E/\mathbb{Q}}(\xi x \operatorname{conj}(y))`. -/
   ξ : E
-  /-- `ξ` is totally imaginary: `conj ξ = -ξ`. -/
+  /-- {name (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` is totally imaginary:
+  {forward_lean}`conj ξ = -ξ`. -/
   star_ξ : star ξ = -ξ
-  /-- `ξ` has positive imaginary part at every embedding of the CM type. -/
+  /-- {name (full := TauCeti.CMType.PolarizedLattice.ξ)}`ξ` has positive imaginary part at every
+  embedding of the CM type. -/
   im_pos : ∀ φ ∈ Φ, 0 < (φ ξ).im
-  /-- The Riemann form is integral on the lattice: `I ⊆ I^#`. -/
+  /-- The Riemann form is integral on the lattice: $`I \subseteq I^{\#}`. -/
   le_dualSubmodule : lattice ≤ (traceRiemannForm ξ).dualSubmodule lattice
 
 namespace PolarizedLattice
@@ -319,15 +354,16 @@ theorem traceRiemannForm_mem_one {x y : E} (hx : x ∈ D.lattice) (hy : y ∈ D.
 theorem traceRiemannForm_self (x : E) : traceRiemannForm D.ξ x x = 0 :=
   TauCeti.traceRiemannForm_self D.star_ξ x
 
-/-- **The polarization is positive**: the real scalar extension of `E_ξ` satisfies
-`E_ξ(u, J u) > 0` for `u ≠ 0`, where `J` is the complex structure of `Φ`. -/
+/-- *The polarization is positive*: the real scalar extension of $`E_{\xi}` satisfies
+$`E_{\xi}(u, J u) > 0` for $`u \ne 0`, where $`J` is the complex structure of {lean}`Φ`. -/
 theorem baseChange_traceRiemannForm_pos [Module.Finite ℚ E] [IsReduced E] {u : ℝ ⊗[ℚ] E}
     (hu : u ≠ 0) :
     0 < (traceRiemannForm D.ξ).baseChange ℝ u (Φ.complexScalarHom Complex.I * u) :=
   (forall_pos_baseChange_traceRiemannForm_iff Φ D.map_star D.ξ).mpr D.im_pos u hu
 
-/-- Polarized CM lattice data are **principally polarized** when the lattice is its own dual for
-the Riemann form, `I = I^#`; equivalently, the polarization of `ℂ^Φ / Φ(I)` is principal. -/
+/-- Polarized CM lattice data are *principally polarized* when the lattice is its own dual for the
+Riemann form, $`I = I^{\#}`; equivalently, the polarization of $`\mathbb{C}^{\Phi} / \Phi(I)` is
+principal. -/
 def IsPrincipallyPolarized : Prop :=
   (traceRiemannForm D.ξ).dualSubmodule D.lattice = D.lattice
 
@@ -339,18 +375,19 @@ theorem isPrincipallyPolarized_iff_dualSubmodule_le :
     D.IsPrincipallyPolarized ↔ (traceRiemannForm D.ξ).dualSubmodule D.lattice ≤ D.lattice :=
   ⟨le_of_eq, fun h ↦ le_antisymm h D.le_dualSubmodule⟩
 
-/-- Elementwise form of principality: polarized CM lattice data are principal when every `x`
-with `E_ξ(x, I) ⊆ ℤ` lies in `I`. -/
+/-- Elementwise form of principality: polarized CM lattice data are principal when every $`x`
+with $`E_{\xi}(x, I) \subseteq \mathbb{Z}` lies in $`I`. -/
 theorem isPrincipallyPolarized_iff :
     D.IsPrincipallyPolarized ↔
       ∀ x, (∀ y ∈ D.lattice, traceRiemannForm D.ξ x y ∈ (1 : Submodule ℤ ℚ)) → x ∈ D.lattice := by
   rw [isPrincipallyPolarized_iff_dualSubmodule_le, le_iff_mem_imp_mem]
   simp only [LinearMap.BilinForm.mem_dualSubmodule]
 
-/-- **Homothety of polarized CM lattice data**: a unit `u` carries `(I, ξ)` to
-`(u I, ξ / (u conj u))`. It preserves the Riemann form,
-`E_{ξ / (u conj u)}(u x, u y) = E_ξ(x, y)` (`TauCeti.traceRiemannForm_mul_inv_mul_star_inv`), and
-polarized CM lattice data are considered up to these homotheties. -/
+/-- *Homothety of polarized CM lattice data*: a unit $`u` carries $`(I, \xi)` to
+$`(u I, \xi / (u \operatorname{conj}(u)))`. It preserves the Riemann form,
+$`E_{\xi / (u \operatorname{conj}(u))}(u x, u y) = E_{\xi}(x, y)`
+({name}`TauCeti.traceRiemannForm_mul_inv_mul_star_inv`), and polarized CM lattice data are
+considered up to these homotheties. -/
 noncomputable instance : SMul Eˣ (PolarizedLattice Φ O) where
   smul u D :=
     { map_star := D.map_star
@@ -391,8 +428,8 @@ noncomputable instance : MulAction Eˣ (PolarizedLattice Φ O) where
     · simp only [ξ_smul, mul_inv_rev, Units.val_mul, star_mul']
       ring
 
-/-- **Homothety preserves principality**: `(u I, ξ / (u conj u))` is principal exactly when `(I, ξ)`
-is, since the dual lattice of `u I` is `u I^#`. -/
+/-- *Homothety preserves principality*: $`(u I, \xi / (u \operatorname{conj}(u)))` is principal
+exactly when $`(I, \xi)` is, since the dual lattice of $`u I` is $`u I^{\#}`. -/
 @[simp]
 theorem isPrincipallyPolarized_smul_iff (u : Eˣ) :
     (u • D).IsPrincipallyPolarized ↔ D.IsPrincipallyPolarized := by

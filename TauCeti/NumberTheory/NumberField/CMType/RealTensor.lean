@@ -13,18 +13,21 @@ import TauCeti.RingTheory.Etale.Reduced
 import TauCeti.RingTheory.Etale.Splitting
 import TauCeti.RingTheory.TensorProduct.Conjugation
 
+set_option doc.verso true
+
 /-!
 # The real algebra of a CM type
 
-Let `Φ` be a CM type on a finite reduced rational algebra `E`, for example a product of CM
-fields. Evaluation at its selected embeddings identifies `ℝ ⊗[ℚ] E` with `Φ → ℂ`.
-The diagonal copy of the complex scalars in these coordinates defines a real algebra map
-`ℂ →ₐ[ℝ] ℝ ⊗[ℚ] E`. In this map a selected embedding sees `z` and its conjugate sees
-`conj z`. It gives the complex structure on the real algebra used in the CM torus.
+Let $`\Phi` be a CM type on a finite reduced rational algebra $`E`, for example a product of CM
+fields. Evaluation at its selected embeddings identifies $`\mathbb{R} \otimes_{\mathbb{Q}} E` with
+$`\Phi \to \mathbb{C}`. The diagonal copy of the complex scalars in these coordinates defines a real
+algebra map from $`\mathbb{C}` to $`\mathbb{R} \otimes_{\mathbb{Q}} E`. In this map a selected
+embedding sees $`z` and its conjugate sees $`\operatorname{conj}(z)`. It gives the complex structure
+on the real algebra used in the CM torus.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Definition 1.8 and the following paragraph.
+* J. S. Milne, _Complex Multiplication_, §1, Definition 1.8 and the following paragraph.
 -/
 
 public section
@@ -74,7 +77,7 @@ private theorem bijective_pi_liftEquiv (Φ : CMType E) :
       Φ.finrank_realTensor_eq).mp Φ.injective_pi_liftEquiv⟩
 
 /-- The decomposition of the real scalar extension into the complex coordinates selected by a
-CM type. Its coordinate at `φ` sends `r ⊗ a` to `r * φ(a)`. -/
+CM type. Its coordinate at $`\varphi` sends $`r \otimes a` to $`r \cdot \varphi(a)`. -/
 noncomputable def realTensorEquiv (Φ : CMType E) : ℝ ⊗[ℚ] E ≃ₐ[ℝ] (Φ → ℂ) :=
   AlgEquiv.ofBijective (AlgHom.pi fun φ : Φ ↦ AlgHom.liftEquiv ℚ ℝ E ℂ φ.val.toRatAlgHom)
     (bijective_pi_liftEquiv Φ)
@@ -90,7 +93,7 @@ theorem realTensorEquiv_tmul (Φ : CMType E) (r : ℝ) (a : E) (φ : Φ) :
   simp [realTensorEquiv_apply, Algebra.smul_def]
 
 /-- The complex scalar action on the real CM algebra. Under the type coordinates it is the
-diagonal map from `ℂ`. -/
+diagonal map from $`\mathbb{C}`. -/
 noncomputable def complexScalarHom (Φ : CMType E) : ℂ →ₐ[ℝ] ℝ ⊗[ℚ] E :=
   Φ.realTensorEquiv.symm.toAlgHom.comp (Pi.constAlgHom ℝ Φ ℂ)
 

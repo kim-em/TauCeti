@@ -8,35 +8,40 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.Inertia
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.Friendly.Basic
 import TauCeti.RingTheory.RamificationInertia.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Friendly places through complex conjugation
 
-Let `K` be a number field, `E_K` its largest totally real or CM subfield and `K⁺` its maximal real
-subfield. A place `v` of `K` is friendly when it is unramified over `ℚ` and, if `E_K` is CM, the
-place of `K⁺` below `v` is inert in `E_K` (`IsDedekindDomain.HeightOneSpectrum.IsFriendly`).
+Let $`K` be a number field, $`E_K` its largest totally real or CM subfield and $`K^+` its maximal
+real subfield. A place $`v` of $`K` is friendly when it is unramified over $`\mathbb{Q}` and, if
+$`E_K` is CM, the place of $`K^+` below $`v` is inert in $`E_K`
+({name}`IsDedekindDomain.HeightOneSpectrum.IsFriendly`).
 
-The maximal real subfield `E_K⁺` of `E_K` is `K⁺`
-(`TauCeti.NumberField.map_maximalRealSubfield_maximalRealOrCMSubfield`), so the place of `E_K⁺`
-below the place `u` of `E_K` under `v` has the inertia degree over `ℤ` of the place of `K⁺` below
-`v`. For `v` unramified over `ℚ`, so is `u`, and by
-`NumberField.IsCMField.inertiaDeg_eq_two_mul_iff_complexConj_smul_eq` applied to the CM field
-`E_K`, the inertness condition says that the complex conjugation of `E_K` fixes `u`. This is the
+The maximal real subfield $`E_K^+` of $`E_K` is $`K^+`
+({name}`TauCeti.NumberField.map_maximalRealSubfield_maximalRealOrCMSubfield`), so the place of
+$`E_K^+` below the place $`u` of $`E_K` under $`v` has the inertia degree over $`\mathbb{Z}` of the
+place of $`K^+` below $`v`. For $`v` unramified over $`\mathbb{Q}`, so is $`u`, and by
+{name}`NumberField.IsCMField.inertiaDeg_eq_two_mul_iff_complexConj_smul_eq` applied to the CM field
+$`E_K`, the inertness condition says that the complex conjugation of $`E_K` fixes $`u`. This is the
 form of friendliness through decomposition groups (Lawrence–Venkatesh, §2.4, Definition 2.7),
-relative to `E_K / K⁺`: the decomposition group of `u` in `Gal(E_K / K⁺) = {1, c}` is all of it.
+relative to $`E_K / K^+`: the decomposition group of $`u` in
+$`\operatorname{Gal}(E_K / K^+) = \{1, c\}` is all of it.
 
 ## Main results
 
-* `Ideal.inertiaDeg_under_maximalRealSubfield_maximalRealOrCMSubfield`:
-  for an ideal `P` of `𝓞 K`, the ideals below `P` in `𝓞 E_K⁺` and in `𝓞 K⁺` have the same
-  inertia degree over `ℤ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_complexConj_smul_eq`: `v` is friendly if and
-  only if it is unramified over `ℚ` and, when `E_K` is CM, the complex conjugation of `E_K` fixes
-  the place of `E_K` below `v`.
+* {forward}`Ideal.inertiaDeg_under_maximalRealSubfield_maximalRealOrCMSubfield`: for an ideal $`P`
+  of $`\mathcal{O} K`, the ideals below $`P` in $`\mathcal{O} E_K^+` and in $`\mathcal{O} K^+` have
+  the same inertia degree over $`\mathbb{Z}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_complexConj_smul_eq`: $`v` is friendly
+  if and only if it is unramified over $`\mathbb{Q}` and, when $`E_K` is CM, the complex conjugation
+  of $`E_K` fixes the place of $`E_K` below $`v`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4,
   Definition 2.7.
 -/
 
@@ -50,9 +55,10 @@ variable {K : Type*} [Field K] [NumberField K]
 
 namespace Ideal
 
-/-- **The places of `E_K⁺` and `K⁺` below an ideal have the same inertia degree.** For an ideal
-`P` of `𝓞 K`, the ideal of `𝓞 E_K⁺` below the ideal of `𝓞 E_K` under `P` corresponds to the
-ideal of `𝓞 K⁺` under `P` through `E_K⁺ ≃+* K⁺`, so both have the same inertia degree over `ℤ`. -/
+/-- *The places of $`E_K^+` and $`K^+` below an ideal have the same inertia degree.* For an ideal
+{lean}`P` of {lean}`𝓞 K`, the ideal of $`\mathcal{O} E_K^+` below the ideal of $`\mathcal{O} E_K`
+under {lean}`P` corresponds to the ideal of $`\mathcal{O} K^+` under {lean}`P` through
+$`E_K^+ \simeq_{+*} K^+`, so both have the same inertia degree over $`\mathbb{Z}`. -/
 theorem inertiaDeg_under_maximalRealSubfield_maximalRealOrCMSubfield (P : Ideal (𝓞 K)) :
     ((P.under (𝓞 (maximalRealOrCMSubfield K))).under
         (𝓞 (maximalRealSubfield (maximalRealOrCMSubfield K)))).inertiaDeg ℤ =
@@ -76,10 +82,10 @@ end Ideal
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- **Friendly places through complex conjugation.** A place `v` of a number field `K` is friendly
-if and only if it is unramified over `ℚ` and, when the largest totally real or CM subfield `E_K`
-is CM, the complex conjugation of `E_K` fixes the place of `E_K` below `v` (Lawrence–Venkatesh,
-§2.4, Definition 2.7, relative to `E_K / K⁺`). -/
+/-- *Friendly places through complex conjugation.* A place {lean}`v` of a number field {lean}`K` is
+friendly if and only if it is unramified over $`\mathbb{Q}` and, when the largest totally real or CM
+subfield $`E_K` is CM, the complex conjugation of $`E_K` fixes the place of $`E_K` below {lean}`v`
+(Lawrence–Venkatesh, §2.4, Definition 2.7, relative to $`E_K / K^+`). -/
 theorem isFriendly_iff_complexConj_smul_eq (v : HeightOneSpectrum (𝓞 K)) :
     IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 ∧
       ∀ [IsCMField (maximalRealOrCMSubfield K)],

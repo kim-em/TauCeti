@@ -9,39 +9,49 @@ public import Mathlib.GroupTheory.DoubleCoset
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralOn
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.WeakApproximation
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation into the levels at finitely many places
 
-Let `E` be a CM field, `V` a hermitian space with an adelic frame, `G_f` the finite adelic
-unitary group and `Γ_{V,f} ⊆ G_f` the finite rational points of `V`. For a finite set `A` of
-finite places, the level `K_A` (`TauCeti.finiteAdelicUnitaryGroup.integralOn E ι A`) is open, so
-for `g, h ∈ G_f` the `x ∈ G_f` with `x g ∈ K_A` and `h x g h⁻¹ ∈ K_A` form a nonempty open set.
-By weak approximation (`TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`) it contains an
-element `γ_f k` with `γ_f ∈ Γ_{V,f}` and `k` trivial at the places of `A`; since membership in
-`K_A` only depends on the components at the places of `A`
-(`TauCeti.finiteAdelicUnitaryGroup.mul_mul_mem_integralOn_iff`), `γ_f` itself lies in it. No
-definiteness of `V` is needed. With `A` the places above a prime `p`, this moves any `g ∈ G_f`
-by a rational point into `G_f^{(p)} = K_A`, compatibly with conjugation by `h`.
+Let $`E` be a CM field, $`V` a hermitian space with an adelic frame, $`G_f` the finite adelic
+unitary group and $`\Gamma_{V,f} \subseteq G_f` the finite rational points of $`V`. For a finite set
+$`A` of finite places, the level $`K_A` ({name}`TauCeti.finiteAdelicUnitaryGroup.integralOn` at
+$`A`) is open, so for $`g, h \in G_f` the $`x \in G_f` with $`x g \in K_A` and
+$`h x g h^{-1} \in K_A` form a nonempty open set. By weak approximation
+({name}`TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`) it contains an element $`\gamma_f k`
+with $`\gamma_f \in \Gamma_{V,f}` and $`k` trivial at the places of $`A`; since membership in $`K_A`
+only depends on the components at the places of $`A`
+({name}`TauCeti.finiteAdelicUnitaryGroup.mul_mul_mem_integralOn_iff`), $`\gamma_f` itself lies in
+it. No definiteness of $`V` is needed. With $`A` the places above a prime $`p`, this moves any
+$`g \in G_f` by a rational point into $`G_f^{(p)} = K_A`, compatibly with conjugation by $`h`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_mem_finiteRationalPoints_mul_mem_integralOn`: for a finite
-  set `A` of places and `g, h ∈ G_f` there is `γ ∈ Γ_{V,f}` with `γ g ∈ K_A` and
-  `h (γ g) h⁻¹ ∈ K_A`.
-* `TauCeti.FramedHermitianSpace.exists_mem_finiteRationalPoints_mul_mem_integralOn_natCast`: the
-  same for `A` the places above a nonzero natural number `p`.
-* `TauCeti.FramedHermitianSpace.exists_rep_mem_integralOn`: the classes `Γ_{V,f} \ G_f / J` have
-  representatives in `K_A`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_mem_finiteRationalPoints_mul_mem_integralOn`: for a
+  finite set $`A` of places and $`g, h \in G_f` there is $`\gamma \in \Gamma_{V,f}` with
+  $`\gamma g \in K_A` and $`h (\gamma g) h^{-1} \in K_A`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_mem_finiteRationalPoints_mul_mem_integralOn_natCast`:
+  the same for $`A` the places above a nonzero natural number $`p`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_rep_mem_integralOn`: the classes
+  $`\Gamma_{V,f} \backslash G_f / J` have representatives in $`K_A`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean`, declarations `New.exists_mul_mem_integralAbove`
-and `New.exists_reps_integralAbove` (the counterpart of `exists_rep_mem_integralOn`), which are
-stated for definite spaces and the places above a prime; here they hold for any framed space and
-any finite set of places.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge], declarations the source's
+lemma on moving an element into the level above a prime and
+[New.exists_reps_integralAbove][PAdicGauge-232] (the counterpart of
+{forward (full := TauCeti.FramedHermitianSpace.exists_rep_mem_integralOn)}`exists_rep_mem_integralOn`),
+which are stated for definite spaces and the places above a prime; here they hold for any framed
+space and any finite set of places.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[PAdicGauge-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L232
 -/
 
 public section
@@ -59,9 +69,9 @@ open finiteAdelicUnitaryGroup
 
 variable {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- **Weak approximation into the level at finitely many places.** For a finite set `A` of finite
-places and `g, h ∈ G_f`, there is a finite rational point `γ ∈ Γ_{V,f}` with `γ g ∈ K_A` and
-`h (γ g) h⁻¹ ∈ K_A`. -/
+/-- *Weak approximation into the level at finitely many places.* For a finite set {lean}`A` of
+finite places and $`g, h \in G_f`, there is a finite rational point $`\gamma \in \Gamma_{V,f}` with
+$`\gamma g \in K_A` and $`h (\gamma g) h^{-1} \in K_A`. -/
 theorem exists_mem_finiteRationalPoints_mul_mem_integralOn {A : Set (HeightOneSpectrum (𝓞 E))}
     (hA : A.Finite) (g h : finiteAdelicUnitaryGroup E ι) :
     ∃ γ ∈ V.finiteRationalPoints,
@@ -94,9 +104,9 @@ theorem exists_mem_finiteRationalPoints_mul_mem_integralOn {A : Set (HeightOneSp
   simpa only [mul_assoc] using (mul_mul_mem_integralOn_iff (a := h * f γ) (b := g * h⁻¹) hk).1
     (by simpa only [mul_assoc] using h₂)
 
-/-- **Weak approximation above `p`.** For a nonzero natural number `p` and `g, h ∈ G_f`, there is
-a finite rational point `γ ∈ Γ_{V,f}` such that `γ g` and `h (γ g) h⁻¹` lie in the level at the
-places above `p`. -/
+/-- *Weak approximation above {lean}`p`.* For a nonzero natural number {lean}`p` and
+$`g, h \in G_f`, there is a finite rational point $`\gamma \in \Gamma_{V,f}` such that $`\gamma g`
+and $`h (\gamma g) h^{-1}` lie in the level at the places above {lean}`p`. -/
 theorem exists_mem_finiteRationalPoints_mul_mem_integralOn_natCast {p : ℕ} (hp : p ≠ 0)
     (g h : finiteAdelicUnitaryGroup E ι) :
     ∃ γ ∈ V.finiteRationalPoints,
@@ -105,9 +115,9 @@ theorem exists_mem_finiteRationalPoints_mul_mem_integralOn_natCast {p : ℕ} (hp
   V.exists_mem_finiteRationalPoints_mul_mem_integralOn
     (finite_setOf_mem_asIdeal (Nat.cast_ne_zero.2 hp)) g h
 
-/-- **Representatives integral at finitely many places.** For a finite set `A` of finite places
-and a subgroup `J` of `G_f`, the classes `Γ_{V,f} \ G_f / J` have a family of representatives in
-`K_A`. -/
+/-- *Representatives integral at finitely many places.* For a finite set {lean}`A` of finite places
+and a subgroup {lean}`J` of $`G_f`, the classes $`\Gamma_{V,f} \backslash G_f / J` have a family of
+representatives in $`K_A`. -/
 theorem exists_rep_mem_integralOn (J : Subgroup (finiteAdelicUnitaryGroup E ι))
     {A : Set (HeightOneSpectrum (𝓞 E))} (hA : A.Finite) :
     ∃ c : DoubleCoset.Quotient (V.finiteRationalPoints : Set (finiteAdelicUnitaryGroup E ι))

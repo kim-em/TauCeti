@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting real coordinates preserves the fundamental cone
 
-Membership in Mathlib's `NumberField.mixedEmbedding.fundamentalCone K` depends on a point only
-through its norms at the infinite places, and so does its mixed norm. Reflecting the real
-coordinates at a set of real places with `negAt` changes none of these norms, so it preserves the
-fundamental cone and every unit translate of the norm-≤-one region `normLeOne K`.
+Membership in Mathlib's {name}`NumberField.mixedEmbedding.fundamentalCone` of $`K` depends on a
+point only through its norms at the infinite places, and so does its mixed norm. Reflecting the real
+coordinates at a set of real places with {name (full := NumberField.mixedEmbedding.negAt)}`negAt`
+changes none of these norms, so it preserves the fundamental cone and every unit translate of the
+norm-≤-one region $`\operatorname{normLeOne}(K)`.
 
 ## Main results
 
-* `TauCeti.NumberField.mixedEmbedding.negAt_mem_fundamentalCone_iff`: `negAt s x` lies in the
-  fundamental cone exactly when `x` does.
-* `TauCeti.NumberField.mixedEmbedding.negAt_mem_unit_smul_normLeOne_iff`: the same for the
-  translate `u • normLeOne K` by a unit `u`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.negAt_mem_fundamentalCone_iff`:
+  $`\operatorname{negAt}(s, x)` lies in the fundamental cone exactly when $`x` does.
+* {forward}`TauCeti.NumberField.mixedEmbedding.negAt_mem_unit_smul_normLeOne_iff`: the same for the
+  translate $`u \cdot \operatorname{normLeOne}(K)` by a unit $`u`.
 -/
 
 public section
@@ -39,8 +43,8 @@ theorem negAt_mem_fundamentalCone_iff (s : Set {w : InfinitePlace K // w.IsReal}
   ⟨fun h ↦ fundamentalCone.mem_of_normAtPlace_eq h fun w ↦ (normAtPlace_negAt s x w).symm,
     fun h ↦ fundamentalCone.mem_of_normAtPlace_eq h (normAtPlace_negAt s x)⟩
 
-/-- Reflecting real coordinates preserves each unit translate `u • normLeOne K` of the
-norm-≤-one region. -/
+/-- Reflecting real coordinates preserves each unit translate $`u \cdot \operatorname{normLeOne}(K)`
+of the norm-≤-one region. -/
 @[simp]
 theorem negAt_mem_unit_smul_normLeOne_iff (s : Set {w : InfinitePlace K // w.IsReal})
     (u : (𝓞 K)ˣ) (x : mixedSpace K) :

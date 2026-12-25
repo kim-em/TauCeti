@@ -14,66 +14,88 @@ public import TauCeti.NumberTheory.NumberField.SubspaceIntegerPoints
 
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean span and lattice of integral points of a number-field subspace
 
-Let `K` be a number field of degree `D = [K : ℚ]` and `ι` a finite coordinate type. A `K`-subspace
-`W` of `ι → K` of dimension `m` embeds coordinatewise into the Euclidean Minkowski space
-`PiLp 2 fun _ : ι ↦ NumberField.mixedEmbedding.euclidean.mixedSpace K`, where each complex place
-of `K` contributes a single `(Re, Im)` plane with its standard real inner product. Unlike the
-sup-normed product `ι → mixedSpace K`, this ambient space is a real inner product space, so the
-real span `W.euclideanSpan` of `W` inherits an inner product and canonical Euclidean Haar measure.
+Let $`K` be a number field of degree $`D = [K : \mathbb{Q}]` and $`\iota` a finite coordinate type.
+A $`K`-subspace $`W` of $`\iota \to K` of dimension $`m` embeds coordinatewise into the Euclidean
+Minkowski space $`\operatorname{PiLp}(2, \iota \to \operatorname{mixedSpace}(K))`, where each
+complex place of $`K` contributes a single $`(\operatorname{Re}, \operatorname{Im})` plane with its
+standard real inner product. Unlike the sup-normed product
+$`\iota \to \operatorname{mixedSpace}(K)`, this ambient space is a real inner product space, so the
+real span {forward}`Submodule.euclideanSpan` of $`W` inherits an inner product and canonical
+Euclidean Haar measure.
 
-Within `W.euclideanSpan`, the points whose coordinates lie in
-`NumberField.mixedEmbedding.euclidean.integerLattice K` form a `ℤ`-submodule `W.integerLattice`,
-canonically `ℤ`-linearly equivalent to the saturated `𝓞 K`-submodule `W.integerPoints` of tuples in
-`ι → 𝓞 K` whose image in `ι → K` belongs to `W`. Even when `W.integerPoints` is not free over
-`𝓞 K`, choosing a Steinitz pseudo-basis `W ∩ 𝓞_K^ι = ⊕ k, J k • b k`
-(`Submodule.exists_pseudoBasis_integerPoints`) and `ℤ`-bases of the coefficient ideals `J k`
-(`Ideal.mixedLatticeBasis`) produces an explicit `ℤ`-basis of `W.integerLattice` that is also an
-`ℝ`-basis of `W.euclideanSpan`. In particular, `W.euclideanSpan` has real dimension `D * m` and
-`W.integerLattice` is a discrete full `ℤ`-lattice in `W.euclideanSpan`.
+Within {forward}`Submodule.euclideanSpan` of $`W`, the points whose coordinates lie in
+{name}`NumberField.mixedEmbedding.euclidean.integerLattice` $`K` form a $`\mathbb{Z}`-submodule
+{forward}`Submodule.integerLattice` of $`W`, canonically $`\mathbb{Z}`-linearly equivalent to the
+saturated $`\mathcal{O} K`-submodule {name}`Submodule.integerPoints` of $`W`, consisting of tuples
+in $`\iota \to \mathcal{O} K` whose image in $`\iota \to K` belongs to $`W`. Even when
+{name}`Submodule.integerPoints` of $`W` is not free over $`\mathcal{O} K`, choosing a Steinitz
+pseudo-basis $`W \cap \mathcal{O}_K^{\iota} = \oplus k, J k \cdot b k`
+({name}`Submodule.exists_pseudoBasis_integerPoints`) and $`\mathbb{Z}`-bases of the coefficient
+ideals $`J(k)` ({name}`Ideal.mixedLatticeBasis`) produces an explicit $`\mathbb{Z}`-basis of
+{forward}`Submodule.integerLattice` of $`W` that is also an $`\mathbb{R}`-basis of
+{forward}`Submodule.euclideanSpan` of $`W`. In particular,
+{forward}`Submodule.euclideanSpan` of $`W` has real dimension $`D \cdot m` and
+{forward}`Submodule.integerLattice` of $`W` is a discrete full $`\mathbb{Z}`-lattice in
+{forward}`Submodule.euclideanSpan` of $`W`.
 
-Over `ℚ`, the linear isometry
-`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal` carries `V.euclideanSpan`
-isometrically onto `V.realSpan` (`Submodule.euclideanSpanEquivRealSpan`) and pulls `V.intLattice`
-back to `V.integerLattice` (`Submodule.comap_intLattice_euclideanSpanEquivRealSpan`).
+Over $`\mathbb{Q}`, the linear isometry
+{name}`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal` carries
+{forward}`Submodule.euclideanSpan` of $`V` isometrically onto {name}`Submodule.realSpan` of $`V`
+({forward}`Submodule.euclideanSpanEquivRealSpan`) and pulls {name}`Submodule.intLattice` of $`V`
+back to {forward}`Submodule.integerLattice` of $`V`
+({forward}`Submodule.comap_intLattice_euclideanSpanEquivRealSpan`).
 
 ## Main definitions
 
-* `Submodule.euclideanSpan W`: the real span of `W` inside
-  `PiLp 2 fun _ : ι ↦ NumberField.mixedEmbedding.euclidean.mixedSpace K`, with defining equation
-  `Submodule.euclideanSpan_def` and universal property `Submodule.euclideanSpan_le_iff`.
-* `Submodule.integerLattice W`: the `ℤ`-submodule of points of `W.euclideanSpan` with coordinates
-  in `NumberField.mixedEmbedding.euclidean.integerLattice K`.
-* `Submodule.integerPointsEquivIntegerLattice W`: the `ℤ`-linear equivalence
-  `W.integerPoints ≃ₗ[ℤ] W.integerLattice`.
-* `Submodule.euclideanSpanBasisOfPseudoBasis`, `Submodule.integerLatticeBasisOfPseudoBasis`: the
-  `ℝ`-basis of `W.euclideanSpan` and `ℤ`-basis of `W.integerLattice` attached to a pseudo-basis
-  `(b, J)` of `W.integerPoints`.
-* `Submodule.integerPointsEquivIntPoints`, `Submodule.euclideanSpanEquivRealSpan`: identifications
-  of the `K = ℚ` constructions with `Submodule.intPoints` and `Submodule.realSpan`.
+* {forward}`Submodule.euclideanSpan` $`W`: the real span of $`W` inside
+  $`\operatorname{PiLp}(2, \iota \to \operatorname{mixedSpace}(K))`, with defining equation
+  {forward}`Submodule.euclideanSpan_def` and universal property
+  {forward}`Submodule.euclideanSpan_le_iff`.
+* {forward}`Submodule.integerLattice` $`W`: the $`\mathbb{Z}`-submodule of points of
+  {forward}`Submodule.euclideanSpan` of $`W` with coordinates in
+  {name}`NumberField.mixedEmbedding.euclidean.integerLattice` $`K`.
+* {forward}`Submodule.integerPointsEquivIntegerLattice` $`W`: the $`\mathbb{Z}`-linear equivalence
+  from {name}`Submodule.integerPoints` of $`W` to {forward}`Submodule.integerLattice` of $`W`.
+* {forward}`Submodule.euclideanSpanBasisOfPseudoBasis`,
+  {forward}`Submodule.integerLatticeBasisOfPseudoBasis`: the $`\mathbb{R}`-basis of
+  {forward}`Submodule.euclideanSpan` of $`W` and $`\mathbb{Z}`-basis of
+  {forward}`Submodule.integerLattice` of $`W` attached to a pseudo-basis $`(b, J)` of
+  {name}`Submodule.integerPoints` of $`W`.
+* {forward}`Submodule.integerPointsEquivIntPoints`, {forward}`Submodule.euclideanSpanEquivRealSpan`:
+  identifications of the $`K = \mathbb{Q}` constructions with {name}`Submodule.intPoints` and
+  {name}`Submodule.realSpan`.
 
 ## Main results
 
-* `Submodule.toLp_mem_euclideanSpan_iff`: the `K`-points of `W.euclideanSpan` are precisely the
-  points of `W`.
-* `Submodule.finrank_euclideanSpan`, `Submodule.finrank_integerLattice`: `W.euclideanSpan` and
-  `W.integerLattice` have rank `[K : ℚ] * finrank K W`.
-* The instances `BorelSpace W.euclideanSpan`, `MeasureSpace W.euclideanSpan`,
-  `DiscreteTopology W.integerLattice`, and `IsZLattice ℝ W.integerLattice`.
-* `Submodule.comap_intLattice_euclideanSpanEquivRealSpan`: over `ℚ`, pulling `V.intLattice` back
-  along `V.euclideanSpanEquivRealSpan` gives `V.integerLattice`.
+* {forward}`Submodule.toLp_mem_euclideanSpan_iff`: the $`K`-points of
+  {forward}`Submodule.euclideanSpan` of $`W` are precisely the points of $`W`.
+* {forward}`Submodule.finrank_euclideanSpan`, {forward}`Submodule.finrank_integerLattice`:
+  {forward}`Submodule.euclideanSpan` of $`W` and {forward}`Submodule.integerLattice` of $`W` have
+  rank $`[K : \mathbb{Q}] \cdot \operatorname{finrank}(K, W)`.
+* The instances {name}`BorelSpace` on {forward}`Submodule.euclideanSpan` of $`W`,
+  {name (full := MeasureTheory.MeasureSpace)}`MeasureSpace` on
+  {forward}`Submodule.euclideanSpan` of $`W`, {name}`DiscreteTopology` on
+  {forward}`Submodule.integerLattice` of $`W`, and {name}`IsZLattice` over $`\mathbb{R}` on
+  {forward}`Submodule.integerLattice` of $`W`.
+* {forward}`Submodule.comap_intLattice_euclideanSpanEquivRealSpan`: over $`\mathbb{Q}`, pulling
+  {name}`Submodule.intLattice` of $`V` back along {forward}`Submodule.euclideanSpanEquivRealSpan` of
+  $`V` gives {forward}`Submodule.integerLattice` of $`V`.
 
 ## References
 
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of Math.
-  **85** (1967), 430–472, §3.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of Math.
+  *85* (1967), 430–472, §3.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.8 and Appendix C.2.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §6.1.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §6.1.
 -/
 
 public section
@@ -89,28 +111,29 @@ section EuclideanSpan
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*}
 
-/-- The real span of a `K`-subspace `W` of `ι → K` inside the Euclidean Minkowski space
-`PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K`. -/
+/-- The real span of a {lean}`K`-subspace {lean}`W` of $`\iota \to K` inside the Euclidean Minkowski
+space {lean}`PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K`. -/
 def euclideanSpan (W : Submodule K (ι → K)) :
     Submodule ℝ (PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) :=
   span ℝ ((fun v : ι → K ↦ WithLp.toLp 2 fun i ↦
     (euclidean.toMixed K).symm (mixedEmbedding K (v i))) '' W)
 
-/-- `W.euclideanSpan` is the `ℝ`-span of the Euclidean Minkowski embeddings of points of `W`. -/
+/-- {lean}`W.euclideanSpan` is the $`\mathbb{R}`-span of the Euclidean Minkowski embeddings of
+points of {lean}`W`. -/
 theorem euclideanSpan_def (W : Submodule K (ι → K)) :
     W.euclideanSpan =
       span ℝ ((fun v : ι → K ↦ WithLp.toLp 2 fun i ↦
         (euclidean.toMixed K).symm (mixedEmbedding K (v i))) '' W) :=
   (rfl)
 
-/-- Every point of `W` embeds into `W.euclideanSpan`. -/
+/-- Every point of {lean}`W` embeds into {lean}`W.euclideanSpan`. -/
 theorem toLp_mem_euclideanSpan {W : Submodule K (ι → K)} {v : ι → K} (hv : v ∈ W) :
     (WithLp.toLp 2 fun i ↦ (euclidean.toMixed K).symm (mixedEmbedding K (v i))) ∈
       W.euclideanSpan :=
   subset_span ⟨v, hv, rfl⟩
 
-/-- `W.euclideanSpan` is contained in a real submodule `U` if and only if the Euclidean Minkowski
-embedding of every vector of `W` belongs to `U`. -/
+/-- {lean}`W.euclideanSpan` is contained in a real submodule {lean}`U` if and only if the Euclidean
+Minkowski embedding of every vector of {lean}`W` belongs to {lean}`U`. -/
 @[simp]
 theorem euclideanSpan_le_iff {W : Submodule K (ι → K)}
     {U : Submodule ℝ (PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K)} :
@@ -127,15 +150,15 @@ theorem euclideanSpan_bot : (⊥ : Submodule K (ι → K)).euclideanSpan = ⊥ :
   ext1 i
   simp
 
-/-- `Submodule.euclideanSpan` is monotone in the subspace. -/
+/-- {name}`Submodule.euclideanSpan` is monotone in the subspace. -/
 @[gcongr]
 theorem euclideanSpan_mono {W₁ W₂ : Submodule K (ι → K)} (h : W₁ ≤ W₂) :
     W₁.euclideanSpan ≤ W₂.euclideanSpan :=
   euclideanSpan_le_iff.2 fun _ hv ↦ toLp_mem_euclideanSpan (h hv)
 
 open Classical in
-/-- `mixedSpace K`-linear extension of a `K`-linear form `f : (ι → K) →ₗ[K] K` to the Euclidean
-Minkowski space `PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K`. -/
+/-- {lean}`mixedSpace K`-linear extension of a {lean}`K`-linear form {lean}`f : (ι → K) →ₗ[K] K` to
+the Euclidean Minkowski space {lean}`PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K`. -/
 private def mixedExtend [Fintype ι] (f : (ι → K) →ₗ[K] K) :
     (PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) →ₗ[ℝ] mixedSpace K where
   toFun z := ∑ i : ι, mixedEmbedding K (f (Pi.single i 1)) * euclidean.toMixed K (z i)
@@ -158,7 +181,7 @@ private theorem mixedExtend_toLp [Fintype ι] (f : (ι → K) →ₗ[K] K) (u : 
       mixedEmbedding K (f u) := by
   simpa using mixedExtend_toLp_mul f 1 u
 
-/-- **The `K`-points of `W.euclideanSpan` are precisely the points of `W`.** -/
+/-- *The {lean}`K`-points of {lean}`W.euclideanSpan` are precisely the points of {lean}`W`.* -/
 @[simp]
 theorem toLp_mem_euclideanSpan_iff [Finite ι] {W : Submodule K (ι → K)} {v : ι → K} :
     (WithLp.toLp 2 fun i ↦ (euclidean.toMixed K).symm (mixedEmbedding K (v i))) ∈
@@ -175,8 +198,8 @@ theorem toLp_mem_euclideanSpan_iff [Finite ι] {W : Submodule K (ι → K)} {v :
   have hgv : mixedEmbedding K (f v) = 0 := (mixedExtend_toLp f v).symm.trans (hle h)
   exact hfv ((map_eq_zero_iff (mixedEmbedding K) (mixedEmbedding_injective K)).1 hgv)
 
-/-- The integral points of `W` as a `ℤ`-submodule of `W.euclideanSpan`: the points of
-`W.euclideanSpan` whose coordinates belong to `euclidean.integerLattice K`. -/
+/-- The integral points of {lean}`W` as a $`\mathbb{Z}`-submodule of {lean}`W.euclideanSpan`: the
+points of {lean}`W.euclideanSpan` whose coordinates belong to {lean}`euclidean.integerLattice K`. -/
 def integerLattice (W : Submodule K (ι → K)) : Submodule ℤ W.euclideanSpan where
   carrier := {w | ∀ i, (w : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i ∈
     euclidean.integerLattice K}
@@ -184,8 +207,8 @@ def integerLattice (W : Submodule K (ι → K)) : Submodule ℤ W.euclideanSpan 
   zero_mem' _ := zero_mem _
   smul_mem' c _ hw i := smul_mem _ c (hw i)
 
-/-- A point of `W.euclideanSpan` lies in `W.integerLattice` when every coordinate lies in
-`euclidean.integerLattice K`. -/
+/-- A point of {lean}`W.euclideanSpan` lies in {lean}`W.integerLattice` when every coordinate lies
+in {lean}`euclidean.integerLattice K`. -/
 @[simp]
 theorem mem_integerLattice {W : Submodule K (ι → K)} {w : W.euclideanSpan} :
     w ∈ W.integerLattice ↔
@@ -196,7 +219,7 @@ section Equiv
 
 variable [Finite ι]
 
-/-- Every point of `W.integerLattice` comes from an integral point of `W`. -/
+/-- Every point of {lean}`W.integerLattice` comes from an integral point of {lean}`W`. -/
 private theorem exists_mem_integerPoints_of_mem_integerLattice {W : Submodule K (ι → K)}
     {w : W.euclideanSpan} (hw : w ∈ W.integerLattice) :
     ∃ z ∈ W.integerPoints, (w : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) =
@@ -214,8 +237,8 @@ private theorem exists_mem_integerPoints_of_mem_integerLattice {W : Submodule K 
   exact w.property
 
 open Classical in
-/-- The `ℤ`-linear map sending an integral point of `W` to the corresponding point of
-`W.integerLattice`. -/
+/-- The $`\mathbb{Z}`-linear map sending an integral point of {lean}`W` to the corresponding point
+of {lean}`W.integerLattice`. -/
 private def integerPointsToIntegerLattice (W : Submodule K (ι → K)) :
     W.integerPoints →ₗ[ℤ] W.integerLattice where
   toFun z := ⟨⟨WithLp.toLp 2 fun i ↦
@@ -242,14 +265,15 @@ private theorem bijective_integerPointsToIntegerLattice (W : Submodule K (ι →
   · obtain ⟨z, hzW, hwz⟩ := exists_mem_integerPoints_of_mem_integerLattice w.property
     exact ⟨⟨z, hzW⟩, Subtype.ext (Subtype.ext hwz.symm)⟩
 
-/-- The `ℤ`-linear equivalence between `W.integerPoints` and `W.integerLattice`. -/
+/-- The $`\mathbb{Z}`-linear equivalence between {lean}`W.integerPoints` and
+{lean}`W.integerLattice`. -/
 def integerPointsEquivIntegerLattice (W : Submodule K (ι → K)) :
     W.integerPoints ≃ₗ[ℤ] W.integerLattice :=
   LinearEquiv.ofBijective (integerPointsToIntegerLattice W)
     (bijective_integerPointsToIntegerLattice W)
 
-/-- `integerPointsEquivIntegerLattice` embeds coordinates via
-`(toMixed K).symm ∘ mixedEmbedding`. -/
+/-- {name}`integerPointsEquivIntegerLattice` embeds coordinates via
+{lean}`(euclidean.toMixed K).symm ∘ mixedEmbedding K`. -/
 @[simp]
 theorem coe_integerPointsEquivIntegerLattice_apply (W : Submodule K (ι → K))
     (z : W.integerPoints) :
@@ -258,7 +282,8 @@ theorem coe_integerPointsEquivIntegerLattice_apply (W : Submodule K (ι → K))
       WithLp.toLp 2 fun i ↦ (euclidean.toMixed K).symm (mixedEmbedding K ((z : ι → 𝓞 K) i)) := by
   simp [integerPointsEquivIntegerLattice, integerPointsToIntegerLattice]
 
-/-- The inverse of `integerPointsEquivIntegerLattice` recovers the mixed-embedded coordinates. -/
+/-- The inverse of {name}`integerPointsEquivIntegerLattice` recovers the mixed-embedded coordinates.
+-/
 @[simp]
 theorem mixedEmbedding_integerPointsEquivIntegerLattice_symm_apply (W : Submodule K (ι → K))
     (w : W.integerLattice) (i : ι) :
@@ -279,8 +304,8 @@ section GivenPseudoBasis
 variable {W : Submodule K (ι → K)} {κ : Type*} (b : Basis κ K W) {J : κ → Ideal (𝓞 K)}
   (hJ : ∀ k, J k ≠ ⊥)
 
-/-- The coordinatewise evaluation map `(PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) →ₗ[ℝ]
-mixedSpace K` at `i : ι`. -/
+/-- The coordinatewise evaluation map
+{lean}`(PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) →ₗ[ℝ] mixedSpace K` at $`i : \iota`. -/
 private def evalMixedLinear (i : ι) :
     (PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) →ₗ[ℝ] mixedSpace K :=
   (euclidean.toMixed K).toLinearMap ∘ₗ
@@ -290,7 +315,8 @@ private theorem evalMixedLinear_apply (x : PiLp 2 fun _ : ι ↦ euclidean.mixed
     evalMixedLinear i x = euclidean.toMixed K (x i) := by
   simp [evalMixedLinear]
 
-/-- The family of vectors in `PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K` attached to `(b, J)`. -/
+/-- The family of vectors in {lean}`PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K` attached to
+$`(b, J)`. -/
 private def pseudoBasisVec (p : κ × index K) :
     PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K :=
   WithLp.toLp 2 fun i ↦
@@ -326,8 +352,9 @@ private theorem linearIndependent_pseudoBasisVec [Finite ι] [Finite κ] :
     (fun ν ↦ c (k₀, ν)) hsum ν₀
 
 open Classical in
-/-- Expand the Euclidean Minkowski embedding of `v ∈ W` in `pseudoBasisVec b hJ` by expanding
-`⟨v, hv⟩` in `b` and each `K`-coordinate in `(J k).mixedLatticeBasis (hJ k)`. -/
+/-- Expand the Euclidean Minkowski embedding of $`v \in W` in {lean}`pseudoBasisVec b hJ` by
+expanding $`\langle v, hv\rangle` in {lean}`b` and each {lean}`K`-coordinate in
+{lean}`fun k ↦ (J k).mixedLatticeBasis (hJ k)`. -/
 private theorem toLp_eq_sum_repr_smul_pseudoBasisVec [Fintype κ] {v : ι → K} (hv : v ∈ W) :
     (WithLp.toLp 2 fun i ↦ (euclidean.toMixed K).symm (mixedEmbedding K (v i))) =
       ∑ p : κ × index K,
@@ -355,14 +382,14 @@ private theorem span_range_pseudoBasisVec [Finite κ] :
   · rw [toLp_eq_sum_repr_smul_pseudoBasisVec b hJ hv]
     exact sum_mem fun p _ ↦ smul_mem _ _ (subset_span ⟨p, rfl⟩)
 
-/-- The `ℝ`-basis of `W.euclideanSpan` attached to a `K`-basis `b` of `W` and nonzero ideals `J k`
-of `𝓞 K`. -/
+/-- The $`\mathbb{R}`-basis of {lean}`W.euclideanSpan` attached to a {lean}`K`-basis {lean}`b` of
+{lean}`W` and nonzero ideals $`J(k)` of {lean}`𝓞 K`. -/
 def euclideanSpanBasisOfPseudoBasis [Finite ι] [Finite κ] :
     Basis (κ × index K) ℝ W.euclideanSpan :=
   (Basis.span (linearIndependent_pseudoBasisVec b hJ)).map
     (LinearEquiv.ofEq _ _ (span_range_pseudoBasisVec b hJ))
 
-/-- Coordinates of `euclideanSpanBasisOfPseudoBasis b hJ` in the ambient Euclidean Minkowski
+/-- Coordinates of {lean}`euclideanSpanBasisOfPseudoBasis b hJ` in the ambient Euclidean Minkowski
 space. -/
 @[simp]
 theorem coe_euclideanSpanBasisOfPseudoBasis_apply [Finite ι] [Finite κ] (p : κ × index K) :
@@ -372,8 +399,8 @@ theorem coe_euclideanSpanBasisOfPseudoBasis_apply [Finite ι] [Finite κ] (p : �
         (mixedEmbedding K ((J p.1).mixedBasisElem (hJ p.1) p.2 * (b p.1 : ι → K) i)) := by
   simp [euclideanSpanBasisOfPseudoBasis, Basis.span_apply, pseudoBasisVec]
 
-/-- When `(b, J)` is a pseudo-basis of the integral points of `W`, the `ℤ`-span of
-`euclideanSpanBasisOfPseudoBasis b hJ` is `W.integerLattice`. -/
+/-- When $`(b, J)` is a pseudo-basis of the integral points of {lean}`W`, the $`\mathbb{Z}`-span of
+{lean}`euclideanSpanBasisOfPseudoBasis b hJ` is {lean}`W.integerLattice`. -/
 theorem span_int_euclideanSpanBasisOfPseudoBasis [Finite ι] [Finite κ]
     (hW : W.IsIntegerPseudoBasis b J) :
     span ℤ (range (euclideanSpanBasisOfPseudoBasis b hJ)) = W.integerLattice := by
@@ -410,15 +437,16 @@ theorem span_int_euclideanSpanBasisOfPseudoBasis [Finite ι] [Finite κ]
     rw [hweq]
     exact sum_mem fun p _ ↦ zsmul_mem (subset_span (mem_range_self p)) _
 
-/-- The `ℤ`-basis of `W.integerLattice` attached to a pseudo-basis `(b, J)` of `W.integerPoints`. -/
+/-- The $`\mathbb{Z}`-basis of {lean}`W.integerLattice` attached to a pseudo-basis $`(b, J)` of
+{lean}`W.integerPoints`. -/
 def integerLatticeBasisOfPseudoBasis [Finite ι] [Finite κ]
     (hW : W.IsIntegerPseudoBasis b J) :
     Basis (κ × index K) ℤ W.integerLattice :=
   ((euclideanSpanBasisOfPseudoBasis b hJ).restrictScalars ℤ).map
     (LinearEquiv.ofEq _ _ (span_int_euclideanSpanBasisOfPseudoBasis b hJ hW))
 
-/-- Coordinates of `integerLatticeBasisOfPseudoBasis b hJ hW` in the ambient Euclidean Minkowski
-space. -/
+/-- Coordinates of {lean}`integerLatticeBasisOfPseudoBasis b hJ hW` in the ambient Euclidean
+Minkowski space. -/
 @[simp]
 theorem coe_integerLatticeBasisOfPseudoBasis_apply [Finite ι] [Finite κ]
     (hW : W.IsIntegerPseudoBasis b J) (p : κ × index K) :
@@ -434,8 +462,8 @@ section Instances
 
 variable [Finite ι] (W : Submodule K (ι → K))
 
-/-- The real span of `W` in the Euclidean Minkowski space has real dimension
-`[K : ℚ] * finrank K W`. -/
+/-- The real span of {lean}`W` in the Euclidean Minkowski space has real dimension
+$`[K : \mathbb{Q}] \cdot \operatorname{finrank}(K, W)`. -/
 theorem finrank_euclideanSpan :
     finrank ℝ W.euclideanSpan = finrank ℚ K * finrank K W := by
   classical
@@ -444,7 +472,7 @@ theorem finrank_euclideanSpan :
   rw [finrank_eq_card_basis (euclideanSpanBasisOfPseudoBasis b hJ), Fintype.card_prod,
     Fintype.card_fin, ← finrank_eq_card_basis (stdBasis K), mixedEmbedding.finrank, mul_comm]
 
-/-- The real span of `⊤ : Submodule K (ι → K)` is the whole Euclidean Minkowski space. -/
+/-- The real span of {lean}`⊤ : Submodule K (ι → K)` is the whole Euclidean Minkowski space. -/
 @[simp]
 theorem euclideanSpan_top : (⊤ : Submodule K (ι → K)).euclideanSpan = ⊤ := by
   classical
@@ -456,7 +484,7 @@ theorem euclideanSpan_top : (⊤ : Submodule K (ι → K)).euclideanSpan = ⊤ :
     mul_comm]
 
 open Classical in
-/-- The integral lattice of `W` is discrete in `W.euclideanSpan`. -/
+/-- The integral lattice of {lean}`W` is discrete in {lean}`W.euclideanSpan`. -/
 instance instDiscreteTopologyIntegerLattice : DiscreteTopology W.integerLattice := by
   cases nonempty_fintype ι
   obtain ⟨b, J, hJ, hW⟩ := W.exists_pseudoBasis_integerPoints
@@ -466,25 +494,26 @@ instance instDiscreteTopologyIntegerLattice : DiscreteTopology W.integerLattice 
 end Instances
 
 open Classical in
-/-- The Borel measurable structure on `W.euclideanSpan`. Declared explicitly because instance
-search through `PiLp.borelSpace` and `euclidean.mixedSpace` times out when resolving
-`MeasureSpace W.euclideanSpan`. -/
+/-- The Borel measurable structure on {lean}`W.euclideanSpan`. Declared explicitly because instance
+search through {name}`PiLp.borelSpace` and {name}`euclidean.mixedSpace` times out when resolving
+{lean}`MeasureSpace W.euclideanSpan`. -/
 instance instBorelSpaceEuclideanSpan [Countable ι] (W : Submodule K (ι → K)) :
     BorelSpace W.euclideanSpan :=
   Subtype.borelSpace _
 
 open Classical in
-/-- The canonical Euclidean Haar `MeasureSpace` on `W.euclideanSpan`. Declared explicitly so
-`volume` resolves without hitting the `priority := 100` search depth of
-`measureSpaceOfInnerProductSpace`. -/
+/-- The canonical Euclidean Haar {name}`MeasureSpace` on {lean}`W.euclideanSpan`. Declared
+explicitly so {name}`volume` resolves without hitting the {lit}`priority := 100` search depth of
+{name}`measureSpaceOfInnerProductSpace`. -/
 instance instMeasureSpaceEuclideanSpan [Fintype ι] (W : Submodule K (ι → K)) :
     MeasureSpace W.euclideanSpan :=
   measureSpaceOfInnerProductSpace
 
 open Classical in
-/-- The integral lattice of `W` spans `W.euclideanSpan` over `ℝ`: it is a full `ℤ`-lattice.
-Note that `[Fintype ι]` is required in the statement because `IsZLattice ℝ W.integerLattice` takes
-`[NormedAddCommGroup W.euclideanSpan]` via `PiLp.normedAddCommGroup`. -/
+/-- The integral lattice of {lean}`W` spans {lean}`W.euclideanSpan` over $`\mathbb{R}`: it is a full
+$`\mathbb{Z}`-lattice. Note that {lean}`[Fintype ι]` is required in the statement because
+{lean}`IsZLattice ℝ W.integerLattice` takes {lean}`[NormedAddCommGroup W.euclideanSpan]` via
+{name}`PiLp.normedAddCommGroup`. -/
 instance instIsZLatticeIntegerLattice [Fintype ι] (W : Submodule K (ι → K)) :
     IsZLattice ℝ W.integerLattice where
   span_top := by
@@ -492,7 +521,8 @@ instance instIsZLatticeIntegerLattice [Fintype ι] (W : Submodule K (ι → K)) 
     rw [← span_int_euclideanSpanBasisOfPseudoBasis b hJ hW]
     exact ZSpan.span_top _
 
-/-- The integral lattice of `W` is free over `ℤ` of rank `[K : ℚ] * finrank K W`. -/
+/-- The integral lattice of {lean}`W` is free over $`\mathbb{Z}` of rank
+$`[K : \mathbb{Q}] \cdot \operatorname{finrank}(K, W)`. -/
 theorem finrank_integerLattice [Finite ι] (W : Submodule K (ι → K)) :
     finrank ℤ W.integerLattice = finrank ℚ K * finrank K W := by
   classical
@@ -509,8 +539,8 @@ open TauCeti.NumberField.mixedEmbedding.euclidean
 
 variable {ι : Type*}
 
-/-- Over `ℚ`, `V.integerPoints` is canonically `ℤ`-linearly equivalent to `V.intPoints` via
-`Rat.ringOfIntegersEquiv : 𝓞 ℚ ≃+* ℤ`. -/
+/-- Over $`\mathbb{Q}`, {lean}`V.integerPoints` is canonically $`\mathbb{Z}`-linearly equivalent to
+{lean}`V.intPoints` via {lean}`Rat.ringOfIntegersEquiv : 𝓞 ℚ ≃+* ℤ`. -/
 def integerPointsEquivIntPoints (V : Submodule ℚ (ι → ℚ)) :
     V.integerPoints ≃ₗ[ℤ] V.intPoints where
   toFun z := ⟨fun i ↦ Rat.ringOfIntegersEquiv ((z : ι → 𝓞 ℚ) i), by
@@ -526,14 +556,14 @@ def integerPointsEquivIntPoints (V : Submodule ℚ (ι → ℚ)) :
   left_inv z := by ext i; simp
   right_inv z := by ext i; simp
 
-/-- Coordinates of `V.integerPointsEquivIntPoints z`. -/
+/-- Coordinates of {lean}`V.integerPointsEquivIntPoints z`. -/
 @[simp]
 theorem coe_integerPointsEquivIntPoints_apply (V : Submodule ℚ (ι → ℚ)) (z : V.integerPoints)
     (i : ι) :
     (V.integerPointsEquivIntPoints z : ι → ℤ) i = Rat.ringOfIntegersEquiv ((z : ι → 𝓞 ℚ) i) := by
   simp [integerPointsEquivIntPoints]
 
-/-- Coordinates of `V.integerPointsEquivIntPoints.symm z`. -/
+/-- Coordinates of {lean}`V.integerPointsEquivIntPoints.symm z`. -/
 @[simp]
 theorem coe_integerPointsEquivIntPoints_symm_apply (V : Submodule ℚ (ι → ℚ)) (z : V.intPoints)
     (i : ι) :
@@ -563,8 +593,8 @@ private theorem map_euclideanSpan_rat [Fintype ι] (V : Submodule ℚ (ι → �
   exact eq_of_le_of_finrank_eq hle hdim
 
 open Classical in
-/-- Over `ℚ`, `V.euclideanSpan` is canonically linearly isometric to `V.realSpan` coordinatewise
-via `mixedSpaceRatEquivReal`. -/
+/-- Over $`\mathbb{Q}`, {lean}`V.euclideanSpan` is canonically linearly isometric to
+{lean}`V.realSpan` coordinatewise via {name}`mixedSpaceRatEquivReal`. -/
 def euclideanSpanEquivRealSpan [Fintype ι] (V : Submodule ℚ (ι → ℚ)) :
     V.euclideanSpan ≃ₗᵢ[ℝ] V.realSpan :=
   (LinearIsometryEquiv.submoduleMap V.euclideanSpan
@@ -572,7 +602,7 @@ def euclideanSpanEquivRealSpan [Fintype ι] (V : Submodule ℚ (ι → ℚ)) :
     (LinearIsometryEquiv.ofEq _ _ (map_euclideanSpan_rat V))
 
 open Classical in
-/-- Ambient coordinates of `V.euclideanSpanEquivRealSpan w`. -/
+/-- Ambient coordinates of {lean}`V.euclideanSpanEquivRealSpan w`. -/
 @[simp]
 theorem coe_euclideanSpanEquivRealSpan_apply [Fintype ι] (V : Submodule ℚ (ι → ℚ))
     (w : V.euclideanSpan) (i : ι) :
@@ -583,8 +613,8 @@ theorem coe_euclideanSpanEquivRealSpan_apply [Fintype ι] (V : Submodule ℚ (ι
   simp [-mixedSpaceRatEquivReal_apply]
 
 open Classical in
-/-- Over `ℚ`, pulling `V.intLattice` back along `V.euclideanSpanEquivRealSpan` recovers
-`V.integerLattice`. -/
+/-- Over $`\mathbb{Q}`, pulling {lean}`V.intLattice` back along {lean}`V.euclideanSpanEquivRealSpan`
+recovers {lean}`V.integerLattice`. -/
 @[simp]
 theorem comap_intLattice_euclideanSpanEquivRealSpan [Fintype ι] (V : Submodule ℚ (ι → ℚ)) :
     ZLattice.comap ℝ V.intLattice V.euclideanSpanEquivRealSpan.toLinearMap = V.integerLattice := by

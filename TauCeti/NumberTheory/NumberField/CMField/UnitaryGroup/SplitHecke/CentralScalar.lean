@@ -7,31 +7,41 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Polynomial.Basic
 import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizer scalars at split places and the constant Hecke coefficient
 
-At a split place `w`, the Hecke operator `T_{w,j}` with `j ≥ n` is the double coset operator of the
-central scalar matrix `π` for a uniformizer `π` of `E_w`. That double coset is a single left coset,
-so on vectors spherical at `w` the operator is right translation by `ι_w(π)`. Reading this off
-through the constant coefficient of the Hecke polynomial `P_w` of `v`, `P_w(0)` acts on `v` as
-`(-1)^n q_w^{n(n-1)/2} ι_w(π)`, where `q_w = Nat.card (𝓞 E ⧸ w.asIdeal)`. In rank one this reads
-`ι_w(π) v = -P_w(0) v` for every uniformizer `π`.
+At a split place $`w`, the Hecke operator $`T_{w,j}` with $`j \ge n` is the double coset operator of
+the central scalar matrix $`\pi` for a uniformizer $`\pi` of $`E_w`. That double coset is a single
+left coset, so on vectors spherical at $`w` the operator is right translation by $`\iota_w(\pi)`.
+Reading this off through the constant coefficient of the Hecke polynomial $`P_w` of $`v`, $`P_w(0)`
+acts on $`v` as $`(-1)^n q_w^{n(n-1)/2} \iota_w(\pi)`, where $`q_w` is the cardinality of the
+residue field $`\mathcal{O}_E / \mathfrak{p}_w` of $`w`. In rank one this reads
+$`\iota_w(\pi) v = -P_w(0) v` for every uniformizer $`\pi`.
 
 ## Main results
 
-* `Representation.splitHeckeOperator_apply_of_le`: for `n ≤ j`, `T_{w,j} v = ι_w(π) v` on
-  spherical `v`.
-* `Representation.HasSplitHeckePolynomialAt.coeff_zero_smul`: `P_w(0) v` in terms of `ι_w(π) v`.
-* `Representation.HasSplitHeckePolynomialAt.apply_ofSplitPlace_scalar_fin_one`: for `n = 1`,
-  `ι_w(π) v = -P_w(0) v`.
+* {forward}`Representation.splitHeckeOperator_apply_of_le`: for $`n \le j`,
+  $`T_{w,j} v = \iota_w(\pi) v` on spherical $`v`.
+* {forward}`Representation.HasSplitHeckePolynomialAt.coeff_zero_smul`: $`P_w(0) v` in terms of
+  $`\iota_w(\pi) v`.
+* {forward}`Representation.HasSplitHeckePolynomialAt.apply_ofSplitPlace_scalar_fin_one`: for
+  $`n = 1`, $`\iota_w(\pi) v = -P_w(0) v`.
 
 ## References
 
-Adapted and generalized from `New.HasHeckePolyAt.rightRegular_ofSplitPlace_scalar` in
-`grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), from functions on `U(1)` to
-arbitrary representations over a commutative ring, with the statement in every rank added.
+Adapted and generalized from the source's lemma on the right regular action of split-place scalars
+for Hecke polynomials in
+[grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean][AttachedRepresentations] of
+https://github.com/lsernau/grh-lean (commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), from functions on $`U(1)` to arbitrary representations over a commutative ring,
+with the statement in every rank added.
+
+[AttachedRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,8 +58,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
   {ϖ : w.adicCompletionIntegers E} {π : (w.adicCompletion E)ˣ}
 
-/-- On vectors spherical at `w`, the Hecke operator `T_{w,j}` with `n ≤ j` is right translation by
-the scalar matrix `ι_w(π)`, for any uniformizer `π` of `E_w`. -/
+/-- On vectors spherical at {lean}`w`, the Hecke operator $`T_{w,j}` with $`n \le j` is right
+translation by the scalar matrix $`\iota_w(\pi)`, for any uniformizer {lean}`π` of $`E_w`. -/
 theorem splitHeckeOperator_apply_of_le (hϖ : Irreducible ϖ)
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) {j : ℕ} (hj : n ≤ j)
     (hv : v ∈ ρ.splitSphericalVectors w hw) :
@@ -74,9 +84,11 @@ section Polynomial
 variable {B : Type*} [CommRing B] [Module B W]
   {τ : Representation B (finiteAdelicUnitaryGroup E (Fin n)) W} {P : Polynomial B}
 
-/-- If `v` has Hecke polynomial `P` at the split place `w`, its constant coefficient acts on `v`
-as `(-1)^n q_w^{n(n-1)/2}` times right translation by the scalar `ι_w(π)`, for any uniformizer
-`π` of `E_w`, where `q_w = Nat.card (𝓞 E ⧸ w.asIdeal)`. -/
+/-- If {lean}`v` has Hecke polynomial {lean}`P` at the split place {lean}`w`, its constant
+coefficient acts on {lean}`v` as $`(-1)^n q_w^{n(n-1)/2}` times right translation by the scalar
+$`\iota_w(\pi)`, for any uniformizer {lean}`π` of $`E_w`, where $`q_w` is the cardinality of the
+residue field $`\mathcal{O}_E / \mathfrak{p}_w` of $`w`.
+-/
 theorem HasSplitHeckePolynomialAt.coeff_zero_smul (hP : τ.HasSplitHeckePolynomialAt w hw v P)
     (hϖ : Irreducible ϖ) (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) :
     P.coeff 0 • v = ((-1) ^ n * (Nat.card (𝓞 E ⧸ w.asIdeal) : B) ^ n.choose 2) •
@@ -84,8 +96,9 @@ theorem HasSplitHeckePolynomialAt.coeff_zero_smul (hP : τ.HasSplitHeckePolynomi
   rw [← splitHeckeOperator_apply_of_le hϖ hπ le_rfl hP.mem_splitSphericalVectors]
   simpa using hP.coeff_smul (Fin.last n)
 
-/-- In rank one, if `v` has Hecke polynomial `P` at the split place `w`, then right translation
-by the scalar `ι_w(π)` multiplies `v` by `-P(0)`, for any uniformizer `π` of `E_w`. -/
+/-- In rank one, if {lean}`v` has Hecke polynomial {lean}`P` at the split place {lean}`w`, then
+right translation by the scalar $`\iota_w(\pi)` multiplies {lean}`v` by $`-P(0)`, for any
+uniformizer {lean}`π` of $`E_w`. -/
 theorem HasSplitHeckePolynomialAt.apply_ofSplitPlace_scalar_fin_one
     {τ : Representation B (finiteAdelicUnitaryGroup E (Fin 1)) W}
     (hP : τ.HasSplitHeckePolynomialAt w hw v P) (hϖ : Irreducible ϖ)

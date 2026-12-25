@@ -9,37 +9,46 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 import TauCeti.Analysis.HeisenbergModel.Fock.GaussianGrowth
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates.Matrix
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ProductsAndTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real vacuum in a mixed model
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, let `g` be
-adapted to `t ∈ GL_p(𝔸)`, and let `T_ξ : 𝒮(V) → 𝒮(V₀)`, `ξ ∈ 𝔸^p`, be a family of bounded maps
-with the mixed law of `D`, for instance the slices. The real projection `pr_∞` integrates the
-Heisenberg translates `ϱ(y) f` against the Gaussian `e` over the real vectors `y`. Since `g` is
-adapted, the real frames of `D` seen from `g` are unitary, so this integral can be taken in the
-frame coordinates `(c, b, w)`. Under the mixed law, the `b`-integral is a Gaussian Fourier integral
-and the `w`-integral is the real projection of `V₀`, so the real vacuum becomes a Gaussian in the
-mixed model:
-`T_{(t⁻¹)* a}(ω(g) pr_∞ f) = e(a)² pr_∞(T_0(ω(g) pr_∞ f))` for real vectors `a`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, let $`g`
+be adapted to $`t \in \operatorname{GL}_p(\mathbb{A})`, and let
+$`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)`, $`\xi \in \mathbb{A}^p`, be a family of bounded
+maps with the mixed law of $`D`, for instance the slices. The real projection $`pr_{\infty}`
+integrates the Heisenberg translates $`\varrho(y) f` against the Gaussian $`e` over the real vectors
+$`y`. Since $`g` is adapted, the real frames of $`D` seen from $`g` are unitary, so this integral
+can be taken in the frame coordinates $`(c, b, w)`. Under the mixed law, the $`b`-integral is a
+Gaussian Fourier integral and the $`w`-integral is the real projection of $`V_0`, so the real vacuum
+becomes a Gaussian in the mixed model:
+$`T_{(t^{-1})^* a}(\omega(g) pr_{\infty} f) = e(a)^2 pr_{\infty}(T_0(\omega(g) pr_{\infty} f))` for
+real vectors $`a`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsAdapted.map_projReal_eq_integral`: the real projection in the
-  coordinates of the adapted frames.
-* `TauCeti.IsotropicSplitting.IsAdapted.map_apply_dataWeilRep_projReal_eq_integral`:
-  `M(T_{(t⁻¹)* x}(ω(g) pr_∞ f)) = e(x)² ∫ 2^N e(c)² M(pr_∞ T_{(t⁻¹)* c}(ω(g) f)) dc`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projReal_eq_smul`: the real vacuum
-  is a Gaussian in the mixed model.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.map_projReal_eq_integral`: the real projection in
+  the coordinates of the adapted frames.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.map_apply_dataWeilRep_projReal_eq_integral`:
+  $`M(T_{(t^{-1})^* x}(\omega(g)\, \operatorname{pr}_\infty f)) = e(x)^2 \int 2^N e(c)^2 M(\operatorname{pr}_\infty T_{(t^{-1})^* c}(\omega(g) f))\, dc`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_projReal_eq_smul`: the real
+  vacuum is a Gaussian in the mixed model.
 
 ## References
 
-Ported from `New.Space.Splitting.IsAdapted.map_projReal_eq_integral_frameAt`,
-`New.Space.Splitting.IsAdapted.map_apply_omega_projReal_eq_integral` and
-`New.Space.Splitting.IsAdapted.omega_projReal_of_isMixedLaw` in
-`src/Lib/Weil/MixedModel/RealTheta.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the source's lemma on the real projection in the frames of an adapted splitting,
+the source's lemma on the real projection under the Weil representation and
+the source's lemma on the real projection under a mixed law in
+[src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -61,10 +70,11 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {g : adelicUnitaryGroup E s} {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
   {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
 
-/-- **The real projection in the adapted frames.** Let `g` be adapted to `t` and `F` the frames
-of `D` seen from `g` and scaled by `t`. For a bounded map `S` from the space of data to a Banach
-space, `S(pr_∞ f) = ∫∫∫ e(c) e(b) e(w) S(ϱ(F(realVec c, realVec b, realVec w)) f) dw db dc`, for the
-Gaussian `e` and the measures of the Fock models of the real coordinates. -/
+/-- *The real projection in the adapted frames.* Let {lean}`g` be adapted to {lean}`t` and $`F` the
+frames of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`. For a bounded map {lean}`S` from
+the space of data to a Banach space,
+$`S(\operatorname{pr}_\infty f) = \iiint e(c)\, e(b)\, e(w)\, S(\varrho(F(\operatorname{realVec}(c), \operatorname{realVec}(b), \operatorname{realVec}(w)))\, f)\, dw\, db\, dc`,
+for the Gaussian $`e` and the measures of the Fock models of the real coordinates. -/
 theorem IsAdapted.map_projReal_eq_integral (hg : D.IsAdapted g t)
     (S : W.spaceOfData s →L[ℂ] Y) (f : W.spaceOfData s) :
     S (W.projReal s f) = ∫ c, ∫ b, ∫ w,
@@ -115,11 +125,13 @@ theorem IsAdapted.map_projReal_eq_integral (hg : D.IsAdapted g t)
 variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
   {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
 
-/-- **The real projection under a mixed law.** Let `E` contain primitive fourth and seventh roots
-of unity, let `T` obey the law of a mixed model for `D`, let `g` be adapted to `t`, and let `M` be
-a bounded map from the space of data of `V₀` to a Banach space. Then
-`M(T_{t⁻* x}(ω(g) pr_∞ f)) = e(x)² ∫ 2^N e(c)² M(pr_∞ T_{t⁻* c}(ω(g) f)) dc` for real vectors
-`x` and `c`, the Gaussian `e` and `N` the number of real coordinates of `c`. -/
+/-- *The real projection under a mixed law.* Let {lean}`E` contain primitive fourth and seventh
+roots of unity, let {lean}`T` obey the law of a mixed model for {lean}`D`, let {lean}`g` be adapted
+to {lean}`t`, and let {lean}`M` be a bounded map from the space of data of {lean}`V₀` to a Banach
+space. Then
+$`M(T_{t^{-*} x}(\omega(g)\, \operatorname{pr}_\infty f)) = e(x)^2 \int 2^N e(c)^2 M(\operatorname{pr}_\infty T_{t^{-*} c}(\omega(g) f))\, dc`
+for real vectors {lean}`x` and $`c`, the Gaussian $`e` and $`N` the number of real coordinates of
+$`c`. -/
 theorem IsAdapted.map_apply_dataWeilRep_projReal_eq_integral (hT : D.IsMixedLaw W T)
     (hg : D.IsAdapted g t) (x : InfinitePlace E × p → ℂ) (M : W.spaceOfData s₀ →L[ℂ] Y)
     (f : W.spaceOfData s) :
@@ -175,10 +187,11 @@ theorem IsAdapted.map_apply_dataWeilRep_projReal_eq_integral (hT : D.IsMixedLaw 
     (2 ^ Fintype.card (InfinitePlace E × p) * Fock.gaussian _ c ^ 2) •
       M (W.projReal s₀ (T (tInv.adelicMulVec (W.realVec c)) (W.dataWeilRep s h₄ h₇ g f)))) x)
 
-/-- **The real vacuum is Gaussian in a mixed model.** Let `E` contain primitive fourth and seventh
-roots of unity, let `T` obey the law of a mixed model for `D` and let `g` be adapted to `t`. Then
-`T_{t⁻* a}(ω(g) pr_∞ f) = e(a)² pr_∞(T_0(ω(g) pr_∞ f))` for real vectors `a` and the Gaussian
-`e`. -/
+/-- *The real vacuum is Gaussian in a mixed model.* Let {lean}`E` contain primitive fourth and
+seventh roots of unity, let {lean}`T` obey the law of a mixed model for {lean}`D` and let {lean}`g`
+be adapted to {lean}`t`. Then
+$`T_{t^{-*} a}(\omega(g)\, \operatorname{pr}_\infty f) = e(a)^2 \operatorname{pr}_\infty(T_0(\omega(g)\, \operatorname{pr}_\infty f))`
+for real vectors {lean}`a` and the Gaussian $`e`. -/
 theorem IsAdapted.apply_dataWeilRep_projReal_eq_smul (hT : D.IsMixedLaw W T)
     (hg : D.IsAdapted g t) (a : InfinitePlace E × p → ℂ) (f : W.spaceOfData s) :
     T (((↑t.1⁻¹ : Matrix p p (InfiniteAdeleRing E))ᴴ, (↑t.2⁻¹ : Matrix p p 𝔸ᶠ[E])ᴴ).adelicMulVec

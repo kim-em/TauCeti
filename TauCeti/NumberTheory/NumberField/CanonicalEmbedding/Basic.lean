@@ -8,54 +8,68 @@ module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import Mathlib.NumberTheory.NumberField.House
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise embeddings, sup norm, and the integer lattice in the mixed space
 
-Mathlib's `NumberField.mixedEmbedding K : K →+* mixedSpace K` sends a single field element `x : K`
-to its tuple of archimedean embeddings `(φ_w x)_w` across the real and complex infinite places of
-`K`. When a family `(g w)_w : InfinitePlace K → K` varies with the infinite place — for example,
+Mathlib's {name}`NumberField.mixedEmbedding` of $`K`, a ring homomorphism from $`K` to
+$`\operatorname{mixedSpace}(K)`, sends a single field element $`x : K` to its tuple of archimedean
+embeddings $`(\varphi_w x)_w` across the real and complex infinite places of $`K`. When a family
+$`(g(w))_w : \operatorname{InfinitePlace}(K) \to K` varies with the infinite place — for example,
 the coefficients of place-dependent linear forms in Diophantine approximation — the ring
-homomorphism `TauCeti.NumberField.mixedEmbedding.mixedDiag K` assembles `(g w)_w` into the element
-of `mixedSpace K` whose `w`-coordinate agrees with `mixedEmbedding K (g w)`.
+homomorphism {forward}`TauCeti.NumberField.mixedEmbedding.mixedDiag` of $`K` assembles $`(g w)_w`
+into the element of $`\operatorname{mixedSpace}(K)` whose $`w`-coordinate agrees with
+$`\operatorname{mixedEmbedding}(K, g(w))`.
 
-For a number field `K`, the sup norm of `mixedEmbedding K x` on `mixedSpace K` equals the house of
-`x` (`TauCeti.NumberField.norm_mixedEmbedding`), and `mixedEmbedding K` embeds `𝓞 K` injectively
-onto `NumberField.mixedEmbedding.integerLattice K ⊆ mixedSpace K`, packaged here as a `ℤ`-linear
-equivalence `TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv K`.
+For a number field $`K`, the sup norm of $`\operatorname{mixedEmbedding}(K, x)` on
+$`\operatorname{mixedSpace}(K)` equals the house of $`x`
+({forward}`TauCeti.NumberField.norm_mixedEmbedding`), and $`\operatorname{mixedEmbedding}(K)` embeds
+$`\mathcal{O} K` injectively onto {name}`NumberField.mixedEmbedding.integerLattice` of $`K` (a
+subset of $`\operatorname{mixedSpace}(K)`), packaged here as a $`\mathbb{Z}`-linear equivalence
+{forward}`TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv` of $`K`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.mixedEmbedding.mixedDiag`: the ring homomorphism
-  `(InfinitePlace K → K) →+* mixedSpace K` taking `g` to
-  `((φ_w (g w))_{w real}, (φ_w (g w))_{w complex})`.
-* `TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv K`: the `ℤ`-linear equivalence
-  `𝓞 K ≃ₗ[ℤ] mixedEmbedding.integerLattice K` induced by `mixedEmbedding K`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedDiag`: the ring homomorphism
+  from $`(\operatorname{InfinitePlace}(K) \to K)` to $`\operatorname{mixedSpace}(K)` taking $`g` to
+  $`((\varphi_w(g(w)))_{w \text{ real}}, (\varphi_w(g(w)))_{w \text{ complex}})`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv` of $`K`: the
+  $`\mathbb{Z}`-linear equivalence from $`\mathcal{O} K` to
+  {name}`NumberField.mixedEmbedding.integerLattice` of $`K` induced by
+  $`\operatorname{mixedEmbedding}(K)`.
 
 ## Main results
 
-* `TauCeti.NumberField.mixedEmbedding.mixedDiag_apply_isReal` and
-  `TauCeti.NumberField.mixedEmbedding.mixedDiag_apply_isComplex`: real and complex coordinates of
-  `mixedDiag K g`.
-* `TauCeti.NumberField.mixedEmbedding.mixedDiag_const`: on a constant family `fun _ ↦ x`,
-  `mixedDiag K` agrees with `mixedEmbedding K x`.
-* `TauCeti.NumberField.mixedEmbedding.normAtPlace_congr`: `normAtPlace w x` depends only on the
-  `w`-coordinate of `x`.
-* `TauCeti.NumberField.mixedEmbedding.normAtPlace_mixedDiag`:
-  `normAtPlace w (mixedDiag K g) = w (g w)`.
-* `TauCeti.NumberField.mixedEmbedding.abs_normAtPlace_sub_normAtPlace_le`:
-  `|normAtPlace w x - normAtPlace w y| ≤ normAtPlace w (x - y)`.
-* `TauCeti.NumberField.mixedEmbedding.normAtPlace_le_norm`: `normAtPlace w x ≤ ‖x‖`.
-* `TauCeti.NumberField.mixedEmbedding.abs_normAtPlace_sub_normAtPlace_le_norm`:
-  `|normAtPlace w x - normAtPlace w y| ≤ ‖x - y‖`.
-* `TauCeti.NumberField.norm_mixedEmbedding`: `‖mixedEmbedding K x‖ = house x`.
-* `TauCeti.NumberField.mixedEmbedding.coe_integerLatticeEquiv` and
-  `TauCeti.NumberField.mixedEmbedding.mixedEmbedding_integerLatticeEquiv_symm`: coercing
-  `integerLatticeEquiv K x` and `(integerLatticeEquiv K).symm y` into `mixedSpace K`.
-* `NumberField.mixedEmbedding.norm_eq_prod_mul_prod`: `mixedEmbedding.norm x` is the product of
-  `‖x.1 w‖` over the real places times the product of `‖x.2 w‖ ^ 2` over the complex places.
-* `NumberField.mixedEmbedding.mixedSpace.norm_eq_prod_norm_sq`: only the complex factors remain
-  over a totally complex field.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedDiag_apply_isReal` and
+  {forward}`TauCeti.NumberField.mixedEmbedding.mixedDiag_apply_isComplex`: real and complex
+  coordinates of $`\operatorname{mixedDiag}(K, g)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedDiag_const`: on a constant family
+  {forward_lean}`fun _ ↦ x`, $`\operatorname{mixedDiag}(K)` agrees with
+  $`\operatorname{mixedEmbedding}(K, x)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.normAtPlace_congr`:
+  $`\operatorname{normAtPlace}(w, x)` depends only on the $`w`-coordinate of $`x`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.normAtPlace_mixedDiag`:
+  $`\operatorname{normAtPlace}(w, \operatorname{mixedDiag}(K, g)) = w(g(w))`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.abs_normAtPlace_sub_normAtPlace_le`:
+  $`|\operatorname{normAtPlace}(w, x) - \operatorname{normAtPlace}(w, y)| \le \operatorname{normAtPlace}(w, x - y)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.normAtPlace_le_norm`:
+  $`\operatorname{normAtPlace}(w, x) \le \|x\|`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.abs_normAtPlace_sub_normAtPlace_le_norm`:
+  $`|\operatorname{normAtPlace}(w, x) - \operatorname{normAtPlace}(w, y)| \le \|x - y\|`.
+* {forward}`TauCeti.NumberField.norm_mixedEmbedding`:
+  $`\|\operatorname{mixedEmbedding}(K, x)\| = \operatorname{house}(x)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.coe_integerLatticeEquiv` and
+  {forward}`TauCeti.NumberField.mixedEmbedding.mixedEmbedding_integerLatticeEquiv_symm`: coercing
+  $`\operatorname{integerLatticeEquiv}(K, x)` and $`\operatorname{integerLatticeEquiv}(K)^{-1}(y)`
+  into $`\operatorname{mixedSpace}(K)`.
+* {forward}`NumberField.mixedEmbedding.norm_eq_prod_mul_prod`:
+  {name}`NumberField.mixedEmbedding.norm` of $`x` is the product of $`\|x_1(w)\|` over the real
+  places times the product of $`\|x_2(w)\|^2` over the complex places.
+* {forward}`NumberField.mixedEmbedding.mixedSpace.norm_eq_prod_norm_sq`: only the complex factors
+  remain over a totally complex field.
 -/
 
 public section
@@ -66,8 +80,9 @@ namespace TauCeti.NumberField.mixedEmbedding
 
 variable (K : Type*) [Field K]
 
-/-- The ring homomorphism assembling a family `(g w)_w` indexed by the infinite places of `K` into
-an element of `mixedSpace K` whose `w`-coordinate agrees with `mixedEmbedding K (g w)`. -/
+/-- The ring homomorphism assembling a family $`(g w)_w` indexed by the infinite places of {lean}`K`
+into an element of {lean}`mixedSpace K` whose $`w`-coordinate agrees with
+$`\operatorname{mixedEmbedding}(K, g(w))`. -/
 noncomputable def mixedDiag : (InfinitePlace K → K) →+* mixedSpace K :=
   RingHom.prod
     (RingHom.pi fun w ↦ (embedding_of_isReal w.property).comp (Pi.evalRingHom _ w.val))
@@ -75,27 +90,29 @@ noncomputable def mixedDiag : (InfinitePlace K → K) →+* mixedSpace K :=
 
 variable {K}
 
-/-- Real coordinate of `mixedDiag K g` at a real infinite place `w`. -/
+/-- Real coordinate of {lean}`mixedDiag K g` at a real infinite place {lean}`w`. -/
 @[simp]
 theorem mixedDiag_apply_isReal (g : InfinitePlace K → K)
     (w : {w : InfinitePlace K // IsReal w}) :
     (mixedDiag K g).1 w = embedding_of_isReal w.property (g w.val) := by
   rfl
 
-/-- Complex coordinate of `mixedDiag K g` at a complex infinite place `w`. -/
+/-- Complex coordinate of {lean}`mixedDiag K g` at a complex infinite place {lean}`w`. -/
 @[simp]
 theorem mixedDiag_apply_isComplex (g : InfinitePlace K → K)
     (w : {w : InfinitePlace K // IsComplex w}) :
     (mixedDiag K g).2 w = w.val.embedding (g w.val) := by
   rfl
 
-/-- On a constant family `fun _ ↦ x`, `mixedDiag K` reduces to `mixedEmbedding K x`. -/
+/-- On a constant family {lean}`fun _ ↦ x`, {lean}`mixedDiag K` reduces to
+{lean}`mixedEmbedding K x`. -/
 @[simp]
 theorem mixedDiag_const (x : K) :
     mixedDiag K (fun _ ↦ x) = mixedEmbedding K x := by
   ext <;> simp
 
-/-- `normAtPlace w` depends only on the `w`-coordinate of an element of `mixedSpace K`. -/
+/-- {lean}`normAtPlace w` depends only on the {lean}`w`-coordinate of an element of
+{lean}`mixedSpace K`. -/
 theorem normAtPlace_congr (w : InfinitePlace K) {x y : mixedSpace K}
     (h₁ : ∀ hw : IsReal w, x.1 ⟨w, hw⟩ = y.1 ⟨w, hw⟩)
     (h₂ : ∀ hw : IsComplex w, x.2 ⟨w, hw⟩ = y.2 ⟨w, hw⟩) :
@@ -105,15 +122,15 @@ theorem normAtPlace_congr (w : InfinitePlace K) {x y : mixedSpace K}
   · have hwc : IsComplex w := not_isReal_iff_isComplex.mp hw
     simp [normAtPlace_apply_of_isComplex hwc, h₂ hwc]
 
-/-- At any infinite place `w`, the norm of `mixedDiag K g` is `w (g w)`. -/
+/-- At any infinite place {lean}`w`, the norm of {lean}`mixedDiag K g` is {lean}`w (g w)`. -/
 @[simp]
 theorem normAtPlace_mixedDiag (w : InfinitePlace K) (g : InfinitePlace K → K) :
     normAtPlace w (mixedDiag K g) = w (g w) := by
   rw [← normAtPlace_apply]
   exact normAtPlace_congr w (fun hw ↦ by simp) (fun hwc ↦ by simp)
 
-/-- Reverse triangle inequality for `normAtPlace w`: the absolute difference of local norms at `w`
-is at most the local norm of the difference. -/
+/-- Reverse triangle inequality for {lean}`normAtPlace w`: the absolute difference of local norms at
+{lean}`w` is at most the local norm of the difference. -/
 theorem abs_normAtPlace_sub_normAtPlace_le (w : InfinitePlace K) (x y : mixedSpace K) :
     |normAtPlace w x - normAtPlace w y| ≤ normAtPlace w (x - y) := by
   rcases w.isReal_or_isComplex with hw | hw
@@ -123,23 +140,23 @@ theorem abs_normAtPlace_sub_normAtPlace_le (w : InfinitePlace K) (x y : mixedSpa
       abs_norm_sub_norm_le (x.2 ⟨w, hw⟩) (y.2 ⟨w, hw⟩)
 
 open scoped Classical in
-/-- At every infinite place `w`, the local norm `normAtPlace w x` is at most the sup norm `‖x‖` on
-`mixedSpace K`. -/
+/-- At every infinite place {lean}`w`, the local norm {lean}`normAtPlace w x` is at most the sup
+norm $`\|x\|` on {lean}`mixedSpace K`. -/
 theorem normAtPlace_le_norm [NumberField K] (w : InfinitePlace K) (x : mixedSpace K) :
     normAtPlace w x ≤ ‖x‖ := by
   rw [norm_eq_sup'_normAtPlace]
   exact Finset.le_sup' (fun u ↦ normAtPlace u x) (Finset.mem_univ w)
 
 open scoped Classical in
-/-- At every infinite place `w`, `normAtPlace w` is 1-Lipschitz with respect to the sup norm on
-`mixedSpace K`: `|normAtPlace w x - normAtPlace w y| ≤ ‖x - y‖`. -/
+/-- At every infinite place {lean}`w`, {lean}`normAtPlace w` is 1-Lipschitz with respect to the sup
+norm on {lean}`mixedSpace K`: {lean}`|normAtPlace w x - normAtPlace w y| ≤ ‖x - y‖`. -/
 theorem abs_normAtPlace_sub_normAtPlace_le_norm [NumberField K]
     (w : InfinitePlace K) (x y : mixedSpace K) :
     |normAtPlace w x - normAtPlace w y| ≤ ‖x - y‖ :=
   (abs_normAtPlace_sub_normAtPlace_le w x y).trans (normAtPlace_le_norm w (x - y))
 
-/-- The `ℤ`-linear equivalence `𝓞 K ≃ₗ[ℤ] mixedEmbedding.integerLattice K` induced by
-`mixedEmbedding K`. -/
+/-- The $`\mathbb{Z}`-linear equivalence {lean}`𝓞 K ≃ₗ[ℤ] mixedEmbedding.integerLattice K` induced
+by {lean}`mixedEmbedding K`. -/
 noncomputable def integerLatticeEquiv (K : Type*) [Field K] [NumberField K] :
     𝓞 K ≃ₗ[ℤ] mixedEmbedding.integerLattice K :=
   LinearEquiv.ofInjective
@@ -147,13 +164,15 @@ noncomputable def integerLatticeEquiv (K : Type*) [Field K] [NumberField K] :
       ((Algebra.linearMap (𝓞 K) K).restrictScalars ℤ))
     (fun _ _ hxy ↦ RingOfIntegers.ext <| mixedEmbedding_injective K (by simpa using hxy))
 
-/-- Coercing `integerLatticeEquiv K x` to `mixedSpace K` evaluates `mixedEmbedding K` at `x`. -/
+/-- Coercing {lean}`integerLatticeEquiv K x` to {lean}`mixedSpace K` evaluates
+{lean}`mixedEmbedding K` at {lean}`x`. -/
 @[simp]
 theorem coe_integerLatticeEquiv [NumberField K] (x : 𝓞 K) :
     (integerLatticeEquiv K x : mixedSpace K) = mixedEmbedding K (x : K) :=
   (rfl)
 
-/-- Applying `mixedEmbedding K` to `(integerLatticeEquiv K).symm y` recovers `(y : mixedSpace K)`.
+/-- Applying {lean}`mixedEmbedding K` to {lean}`(integerLatticeEquiv K).symm y` recovers
+{lean}`(y : mixedSpace K)`.
 -/
 @[simp]
 theorem mixedEmbedding_integerLatticeEquiv_symm [NumberField K]
@@ -166,7 +185,8 @@ end TauCeti.NumberField.mixedEmbedding
 namespace TauCeti.NumberField
 
 open Classical in
-/-- On `mixedSpace K`, the sup norm of `mixedEmbedding K x` is the house of `x`. -/
+/-- On {lean}`mixedSpace K`, the sup norm of {lean}`mixedEmbedding K x` is the house of {lean}`x`.
+-/
 @[simp]
 theorem norm_mixedEmbedding {K : Type*} [Field K] [NumberField K] (x : K) :
     ‖mixedEmbedding K x‖ = house x := by
@@ -185,7 +205,7 @@ end TauCeti.NumberField
 namespace NumberField.mixedEmbedding
 
 open scoped Classical in
-/-- The norm `N(x)` of a point of the mixed space is the product of the absolute values of its
+/-- The norm $`N(x)` of a point of the mixed space is the product of the absolute values of its
 real coordinates and of the squared absolute values of its complex coordinates. -/
 protected theorem norm_eq_prod_mul_prod {K : Type*} [Field K] [NumberField K]
     (x : mixedSpace K) :

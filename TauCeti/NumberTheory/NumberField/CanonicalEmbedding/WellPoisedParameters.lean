@@ -11,21 +11,24 @@ public import TauCeti.RingTheory.MvPolynomial.JetInterpolation.UniversalMinor
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Algebra.MvPolynomial.Funext
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ShortBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded integral parameters for first-jet interpolation
 
 A nonzero universal first-jet minor remains nonzero after substitution by a surjective
-`TauCeti.NumberField.conjugateConfiguration`. Its degree does not increase under this linear
+{name}`TauCeti.NumberField.conjugateConfiguration`. Its degree does not increase under this linear
 substitution, so it remains nonzero at some bounded integer parameter matrix.
 
-`TauCeti.NumberField.exists_bounded_firstJet_parameters_of_selectedMinor_ne_zero` combines this
-specialization with a short integral rational basis to bound the houses of a tuple whose
+{forward}`TauCeti.NumberField.exists_bounded_firstJet_parameters_of_selectedMinor_ne_zero` combines
+this specialization with a short integral rational basis to bound the houses of a tuple whose
 conjugates are distinct and well poised.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3,
   pp. 491–492.
 -/
 
@@ -39,9 +42,9 @@ variable {K : Type*} [Field K] [NumberField K] [DecidableEq (K →+* ℂ)]
   {ι σ : Type*} [Fintype σ] [DecidableEq σ]
   {d : ℕ} {cols : (K →+* ℂ) × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}}
 
-/-- If the complex configuration map of a family of algebraic integers is surjective and a
-universal first-jet minor is nonzero, there is a tuple with distinct, well-poised conjugates
-whose natural parameters are at most `[K : ℚ] * (|σ| + 1) * d` (Couveignes, §3). -/
+/-- If the complex configuration map of a family of algebraic integers is surjective and a universal
+first-jet minor is nonzero, there is a tuple with distinct, well-poised conjugates whose natural
+parameters are at most $`[K : \mathbb{Q}] \cdot (|\sigma| + 1) \cdot d` (Couveignes, §3). -/
 theorem exists_bounded_parameterTuple_wellPoised_of_selectedMinor_ne_zero [Fintype ι]
     (α : ι → 𝓞 K)
     (hsurj : Function.Surjective (conjugateConfiguration (σ := σ) (fun i ↦ (α i : K))))
@@ -89,9 +92,11 @@ theorem exists_bounded_parameterTuple_wellPoised_of_selectedMinor_ne_zero [Finty
   simpa only [RingHom.id_apply, hQ] using And.intro hinj hwp
 
 /-- If the universal first-jet matrix has a nonzero maximal minor, there is a short integral
-rational basis `α` and a bounded natural parameter matrix `u` for which the conjugates of
-`parameterTuple α (u.map Nat.cast)` are distinct and well poised. The tuple has houses at most
-`[K : ℚ]^2 * (|σ| + 1) * d * rootDiscr K ^ 2` (Couveignes, §3). -/
+rational basis $`\alpha` and a bounded natural parameter matrix $`u` for which the conjugates of
+the tuple {name}`parameterTuple` of $`\alpha` and $`u` (with the entries of $`u` cast from
+{name}`Nat`) are distinct and well poised. The tuple has houses at most
+$`[K : \mathbb{Q}]^2 \cdot (|\sigma| + 1) \cdot d \cdot \operatorname{rootDiscr}(K)^2` (Couveignes,
+§3). -/
 theorem exists_bounded_firstJet_parameters_of_selectedMinor_ne_zero
     (hΔ : selectedMinor ℂ d cols ≠ 0) :
     ∃ (α : Fin (finrank ℚ K) → 𝓞 K) (u : Matrix (Fin (finrank ℚ K)) σ ℕ),

@@ -9,68 +9,87 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mixed image of an `𝓞 K`-module
+# The mixed image of an $`\mathcal{O} K`-module
 
-Let `K` be a number field and `ι` a finite type. An `𝓞 K`-submodule `Λ` of `ι → K` is carried
-into `ι → mixedSpace K` by applying the mixed embedding in every coordinate. Its image
-`Submodule.mixedImage Λ` is a `ℤ`-submodule of a finite-dimensional real vector space, and it is a
-full lattice there, a `ZLattice` in the sense of Mathlib, as soon as `Λ` is finitely generated and
-spans `ι → K` over `K`. This is how a finitely generated `𝓞 K`-module of `Kⁿ` becomes a lattice
-to which the real geometry of numbers applies: covolumes, successive minima and Minkowski's
-theorems for `Λ` are those of `Λ.mixedImage`.
+Let $`K` be a number field and $`\iota` a finite type. An $`\mathcal{O} K`-submodule $`\Lambda` of
+$`\iota \to K` is carried into $`\iota \to \operatorname{mixedSpace}(K)` by applying the mixed
+embedding in every coordinate. Its image {forward}`Submodule.mixedImage` Λ is a
+$`\mathbb{Z}`-submodule of a finite-dimensional real vector space, and it is a full lattice there, a
+ZLattice in the sense of Mathlib, as soon as $`\Lambda` is finitely generated and spans
+$`\iota \to K` over $`K`. This is how a finitely generated $`\mathcal{O} K`-module of $`K^n` becomes
+a lattice to which the real geometry of numbers applies: covolumes, successive minima and
+Minkowski's theorems for $`\Lambda` are those of {forward}`Submodule.mixedImage` Λ.
 
-The two hypotheses split, and each is also necessary: the mixed image is discrete exactly when `Λ`
-is finitely generated, and it spans over `ℝ` exactly when `Λ` spans over `K`.
+The two hypotheses split, and each is also necessary: the mixed image is discrete exactly when
+$`\Lambda` is finitely generated, and it spans over $`\mathbb{R}` exactly when $`\Lambda` spans over
+$`K`.
 
 ## Main definitions
 
-* `Submodule.mixedImage Λ`: the image of `Λ` in `ι → mixedSpace K` under the coordinatewise mixed
-  embedding, as a `ℤ`-submodule.
-* `Submodule.mixedImageEquiv Λ`: the `ℤ`-linear equivalence `Λ ≃ₗ[ℤ] Λ.mixedImage`.
+* {forward}`Submodule.mixedImage` Λ: the image of $`\Lambda` in
+  $`\iota \to \operatorname{mixedSpace}(K)` under the coordinatewise mixed embedding, as a
+  $`\mathbb{Z}`-submodule.
+* {forward}`Submodule.mixedImageEquiv` Λ: the $`\mathbb{Z}`-linear equivalence
+  $`\Lambda \simeq_{\mathbb{Z}} \operatorname{mixedImage}(\Lambda)`.
 
 ## Main results
 
-* `NumberField.mixedEmbedding.mem_span_pi_latticeBasis`: the `ℤ`-span of
-  `Pi.basis fun _ ↦ latticeBasis K` is the coordinatewise image of `ι → 𝓞 K`.
-* `NumberField.mixedEmbedding.mem_span_pi_fractionalIdealLatticeBasis`: the same for products of
-  the lattice bases of invertible fractional ideals `J i`, with the coefficients in `J i`.
-* `NumberField.mixedEmbedding.finrank_pi`, `NumberField.mixedEmbedding.linearIndependent_pi`:
-  `ι → mixedSpace K` has real dimension `[K : ℚ] * #ι`, and tuples independent over `ℚ` have
-  coordinatewise mixed embeddings independent over `ℝ`.
-* `NumberField.mixedEmbedding.sum_mixedEmbedding_mul_mixedEmbedding`: a `K`-linear form on
-  `ι → K`, acting on `ι → mixedSpace K` through its coefficients as `z ↦ ∑ j, l eⱼ * zⱼ`, sends the
-  image of `x` to the image of `l x`; `sum_mixedEmbedding_mul_sum_smul`,
-  `sum_mixedEmbedding_sum_smul_mul`, and `sum_mixedEmbedding_proj_mul` record that this action
-  commutes with finite `ℝ`-linear combinations of embedded vectors, is linear in the form, and reads
-  off coordinates on coordinate forms.
-* `NumberField.mixedEmbedding.linearIndependent_real_mixedEmbedding_mul`: `K`-linear independence of
-  vectors in `ι → K` lifts to `ℝ`-linear independence of their scalar multiples by any family in `K`
-  with `ℝ`-linearly independent mixed embeddings.
-* `Submodule.discreteTopology_mixedImage_iff`: the mixed image is discrete exactly when the
-  module is finitely generated; the instance form takes `[Module.Finite (𝓞 K) Λ]`.
-* `Submodule.span_real_mixedImage_eq_top_iff`: the mixed image spans `ι → mixedSpace K` over `ℝ`
-  exactly when the module spans `ι → K` over `K`.
-* `Submodule.isZLattice_mixedImage`, `Submodule.isZLattice_mixedImage_iff`: a discrete mixed
-  image is a full lattice exactly when the module spans `ι → K` over `K`.
+* {forward}`NumberField.mixedEmbedding.mem_span_pi_latticeBasis`: the $`\mathbb{Z}`-span of
+  the product basis {name}`Pi.basis` of copies of
+  {name}`NumberField.mixedEmbedding.latticeBasis` is the coordinatewise image
+  of $`\iota \to \mathcal{O} K`.
+* {forward}`NumberField.mixedEmbedding.mem_span_pi_fractionalIdealLatticeBasis`: the same for
+  products of the lattice bases of invertible fractional ideals $`J(i)`, with the coefficients in
+  $`J(i)`.
+* {forward}`NumberField.mixedEmbedding.finrank_pi`,
+  {forward}`NumberField.mixedEmbedding.linearIndependent_pi`:
+  $`\iota \to \operatorname{mixedSpace}(K)` has real dimension $`[K : \mathbb{Q}] \cdot \#\iota`,
+  and tuples independent over $`\mathbb{Q}` have coordinatewise mixed embeddings independent over
+  $`\mathbb{R}`.
+* {forward}`NumberField.mixedEmbedding.sum_mixedEmbedding_mul_mixedEmbedding`: a $`K`-linear form on
+  $`\iota \to K`, acting on $`\iota \to \operatorname{mixedSpace}(K)` through its coefficients as
+  $`z \mapsto \sum_j l(e_j) \cdot z_j`, sends the image of $`x` to the image of $`l(x)`;
+  {forward (full := NumberField.mixedEmbedding.sum_mixedEmbedding_mul_sum_smul)}`sum_mixedEmbedding_mul_sum_smul`,
+  {forward (full := NumberField.mixedEmbedding.sum_mixedEmbedding_sum_smul_mul)}`sum_mixedEmbedding_sum_smul_mul`,
+  and
+  {forward (full := NumberField.mixedEmbedding.sum_mixedEmbedding_proj_mul)}`sum_mixedEmbedding_proj_mul`
+  record that this action commutes with finite $`\mathbb{R}`-linear combinations of embedded
+  vectors, is linear in the form, and reads off coordinates on coordinate forms.
+* {forward}`NumberField.mixedEmbedding.linearIndependent_real_mixedEmbedding_mul`: $`K`-linear
+  independence of vectors in $`\iota \to K` lifts to $`\mathbb{R}`-linear independence of their
+  scalar multiples by any family in $`K` with $`\mathbb{R}`-linearly independent mixed embeddings.
+* {forward}`Submodule.discreteTopology_mixedImage_iff`: the mixed image is discrete exactly when the
+  module is finitely generated; the instance form takes a {name}`Module.Finite` instance for
+  $`\Lambda` over $`\mathcal{O} K`.
+* {forward}`Submodule.span_real_mixedImage_eq_top_iff`: the mixed image spans
+  $`\iota \to \operatorname{mixedSpace}(K)` over $`\mathbb{R}` exactly when the module spans
+  $`\iota \to K` over $`K`.
+* {forward}`Submodule.isZLattice_mixedImage`, {forward}`Submodule.isZLattice_mixedImage_iff`: a
+  discrete mixed image is a full lattice exactly when the module spans $`\iota \to K` over $`K`.
 
 ## Implementation notes
 
-For finite generation, the generators of `Λ` have a common integer denominator `y`, so
-multiplication by `y` sends the mixed image into the span of the `ℤ`-basis
-`Pi.basis fun _ ↦ latticeBasis K` of the image of `(𝓞 K)^ι`, which is discrete. For the spanning
-condition, every `c ∈ K` is `a / n` with `a ∈ 𝓞 K` and `n` a nonzero integer, so the image of
-`c • x` for `x ∈ Λ` is a real multiple of the image of `a • x ∈ Λ`; hence the real span of the
-mixed image contains the image of all of `ι → K`, and in particular the basis above. Conversely,
-a nonzero `K`-linear functional `f` vanishing on `Λ` gives the real-linear map
-`z ↦ ∑ i, f eᵢ * zᵢ` to `mixedSpace K`, which vanishes on the mixed image but not everywhere;
-and a discrete subgroup of a finite-dimensional real space is finitely generated.
+For finite generation, the generators of $`\Lambda` have a common integer denominator $`y`, so
+multiplication by $`y` sends the mixed image into the span of the $`\mathbb{Z}`-basis
+of the image of $`(\mathcal{O} K)^{\iota}` given by {name}`Pi.basis` of copies of
+{name}`NumberField.mixedEmbedding.latticeBasis`, which is discrete. For
+the spanning condition, every $`c \in K` is $`a / n` with $`a \in \mathcal{O} K` and $`n` a nonzero
+integer, so the image of $`c \cdot x` for $`x \in \Lambda` is a real multiple of the image of
+$`a \cdot x \in \Lambda`; hence the real span of the mixed image contains the image of all of
+$`\iota \to K`, and in particular the basis above. Conversely, a nonzero $`K`-linear functional $`f`
+vanishing on $`\Lambda` gives the real-linear map $`z \mapsto \sum_i f(e_i) \cdot z_i` to
+$`\operatorname{mixedSpace}(K)`, which vanishes on the mixed image but not everywhere; and a
+discrete subgroup of a finite-dimensional real space is finitely generated.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
-  Appendix C.2 (the lattice of an `𝓞 K`-module in the Minkowski space).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
+  Appendix C.2 (the lattice of an $`\mathcal{O} K`-module in the Minkowski space).
 -/
 
 public section
@@ -82,9 +101,9 @@ variable {K : Type*} [Field K] {ι : Type*}
 
 namespace NumberField.mixedEmbedding
 
-/-- The `ℤ`-span of the basis `Pi.basis fun _ ↦ latticeBasis K` of `ι → mixedSpace K` is the image
-of `ι → 𝓞 K` under the mixed embedding applied in every coordinate; the coordinatewise form of
-`NumberField.mixedEmbedding.mem_span_latticeBasis`. -/
+/-- The $`\mathbb{Z}`-span of the basis {lean}`Pi.basis fun _ : ι ↦ latticeBasis K` of
+{lean}`ι → mixedSpace K` is the image of {lean}`ι → 𝓞 K` under the mixed embedding applied in every
+coordinate; the coordinatewise form of {name}`NumberField.mixedEmbedding.mem_span_latticeBasis`. -/
 theorem mem_span_pi_latticeBasis [NumberField K] [Fintype ι] {z : ι → mixedSpace K} :
     z ∈ Submodule.span ℤ (Set.range (Pi.basis fun _ : ι ↦ latticeBasis K)) ↔
       ∃ x : ι → 𝓞 K, (fun i ↦ mixedEmbedding K (x i)) = z := by
@@ -96,9 +115,10 @@ theorem mem_span_pi_latticeBasis [NumberField K] [Fintype ι] {z : ι → mixedS
   exact ⟨x, funext fun i ↦ by simpa using hx i⟩
 
 open scoped Classical in
-/-- The `ℤ`-span of the product of the lattice bases of invertible fractional ideals `J i` consists
-of the images `(mixedEmbedding K (c i))ᵢ` of the families `c` with `c i ∈ J i`; the coordinatewise
-form of `NumberField.mixedEmbedding.mem_span_fractionalIdealLatticeBasis`. -/
+/-- The $`\mathbb{Z}`-span of the product of the lattice bases of invertible fractional ideals
+$`J(i)` consists of the images $`(\operatorname{mixedEmbedding}(K, c(i)))_i` of the families $`c`
+with $`c i \in J i`; the coordinatewise form of
+{name}`NumberField.mixedEmbedding.mem_span_fractionalIdealLatticeBasis`. -/
 theorem mem_span_pi_fractionalIdealLatticeBasis [NumberField K] [Fintype ι]
     {J : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ} (z : ι → mixedSpace K) :
     z ∈ Submodule.span ℤ (Set.range (Pi.basis fun i ↦ fractionalIdealLatticeBasis K (J i))) ↔
@@ -116,13 +136,13 @@ theorem mem_span_pi_fractionalIdealLatticeBasis [NumberField K] [Fintype ι]
   · rintro ⟨c, hc, rfl⟩ i
     exact ⟨c i, hc i, rfl⟩
 
-/-- The real dimension of `ι → mixedSpace K` is `[K : ℚ] * #ι`. -/
+/-- The real dimension of {lean}`ι → mixedSpace K` is $`[K : \mathbb{Q}] \cdot \#\iota`. -/
 theorem finrank_pi [NumberField K] [Fintype ι] :
     finrank ℝ (ι → mixedSpace K) = finrank ℚ K * Fintype.card ι := by
   rw [Module.finrank_pi_fintype, Finset.sum_const, mixedEmbedding.finrank, Finset.card_univ,
     smul_eq_mul, mul_comm]
 
-/-- **Tuples independent over `ℚ` have mixed embeddings independent over `ℝ`.** -/
+/-- *Tuples independent over $`\mathbb{Q}` have mixed embeddings independent over $`\mathbb{R}`.* -/
 theorem linearIndependent_pi [NumberField K] [Finite ι] {κ : Type*} {x : κ → ι → K}
     (hx : LinearIndependent ℚ x) :
     LinearIndependent ℝ fun k j ↦ mixedEmbedding K (x k j) := by
@@ -144,8 +164,8 @@ section Fintype
 
 variable [Fintype ι]
 
-/-- A `K`-linear form on `ι → K` acting through its coefficients on the coordinatewise mixed
-embedding of a point is the mixed embedding of its value there. -/
+/-- A {lean}`K`-linear form on $`\iota \to K` acting through its coefficients on the coordinatewise
+mixed embedding of a point is the mixed embedding of its value there. -/
 theorem sum_mixedEmbedding_mul_mixedEmbedding (l : (ι → K) →ₗ[K] K) (x : ι → K) :
     ∑ j, mixedEmbedding K (l (Pi.basisFun K ι j)) * mixedEmbedding K (x j) =
       mixedEmbedding K (l x) := by
@@ -153,8 +173,9 @@ theorem sum_mixedEmbedding_mul_mixedEmbedding (l : (ι → K) →ₗ[K] K) (x : 
   conv_rhs => rw [← (Pi.basisFun K ι).sum_repr x]
   simp [mul_comm]
 
-/-- A `K`-linear form on `ι → K` acting through its coefficients on a finite `ℝ`-linear
-combination of coordinatewise mixed embeddings evaluates the form on each summand. -/
+/-- A {lean}`K`-linear form on $`\iota \to K` acting through its coefficients on a finite
+$`\mathbb{R}`-linear combination of coordinatewise mixed embeddings evaluates the form on each
+summand. -/
 theorem sum_mixedEmbedding_mul_sum_smul {α : Type*} (l : (ι → K) →ₗ[K] K) (s : Finset α)
     (c : α → ℝ) (x : α → ι → K) :
     ∑ i, mixedEmbedding K (l (Pi.basisFun K ι i)) * ∑ a ∈ s, c a • mixedEmbedding K (x a i) =
@@ -164,8 +185,8 @@ theorem sum_mixedEmbedding_mul_sum_smul {α : Type*} (l : (ι → K) →ₗ[K] K
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [← Finset.smul_sum, sum_mixedEmbedding_mul_mixedEmbedding]
 
-/-- The action through coefficients of `K`-linear forms on `ι → mixedSpace K` is linear in the
-form. -/
+/-- The action through coefficients of {lean}`K`-linear forms on {lean}`ι → mixedSpace K` is linear
+in the form. -/
 theorem sum_mixedEmbedding_sum_smul_mul {κ : Type*} [Fintype κ] (a : κ → K)
     (l : κ → (ι → K) →ₗ[K] K) (z : ι → mixedSpace K) :
     ∑ j, mixedEmbedding K ((∑ k, a k • l k) (Pi.basisFun K ι j)) * z j =
@@ -174,7 +195,7 @@ theorem sum_mixedEmbedding_sum_smul_mul {κ : Type*} [Fintype κ] (a : κ → K)
     map_mul, Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
-/-- A coordinate form acting through its coefficients on `ι → mixedSpace K` reads off the
+/-- A coordinate form acting through its coefficients on {lean}`ι → mixedSpace K` reads off the
 coordinate. -/
 theorem sum_mixedEmbedding_proj_mul (j₀ : ι) (z : ι → mixedSpace K) :
     ∑ j, mixedEmbedding K (LinearMap.proj (R := K) (φ := fun _ : ι ↦ K) j₀ (Pi.basisFun K ι j)) *
@@ -184,10 +205,11 @@ theorem sum_mixedEmbedding_proj_mul (j₀ : ι) (z : ι → mixedSpace K) :
 
 end Fintype
 
-/-- **Lifting `K`-linear independence to `ℝ`-linear independence of scalar multiples.** If
-`v : κ → ι → K` is linearly independent over `K` and `ω : α → K` has `ℝ`-linearly independent
-images in `mixedSpace K`, then the coordinatewise mixed embeddings of `ω a • v j` are linearly
-independent over `ℝ` in `ι → mixedSpace K`. -/
+/-- *Lifting {lean}`K`-linear independence to $`\mathbb{R}`-linear independence of scalar
+multiples.* If $`v : \kappa \to \iota \to K` is linearly independent over {lean}`K` and
+$`\omega : \alpha \to K` has $`\mathbb{R}`-linearly independent images in {lean}`mixedSpace K`, then
+the coordinatewise mixed embeddings of $`\omega a \cdot v j` are linearly independent over
+$`\mathbb{R}` in {lean}`ι → mixedSpace K`. -/
 theorem linearIndependent_real_mixedEmbedding_mul [Finite ι] {α κ : Type*}
     {ω : α → K} (hω : LinearIndependent ℝ fun a ↦ mixedEmbedding K (ω a))
     {v : κ → ι → K} (hv : LinearIndependent K v) :
@@ -223,8 +245,9 @@ end NumberField.mixedEmbedding
 
 namespace Submodule
 
-/-- The **mixed image** of an `𝓞 K`-submodule `Λ` of `ι → K`: its image in `ι → mixedSpace K`
-under the mixed embedding applied in every coordinate, as a `ℤ`-submodule. -/
+/-- The *mixed image* of an {lean}`𝓞 K`-submodule {lean}`Λ` of $`\iota \to K`: its image in
+{lean}`ι → mixedSpace K` under the mixed embedding applied in every coordinate, as a
+$`\mathbb{Z}`-submodule. -/
 noncomputable def mixedImage (Λ : Submodule (𝓞 K) (ι → K)) :
     Submodule ℤ (ι → mixedSpace K) :=
   (Λ.restrictScalars ℤ).map (LinearMap.piMap fun _ ↦ (mixedEmbedding K).toIntAlgHom.toLinearMap)
@@ -241,8 +264,8 @@ theorem mixedImage_mono {Λ Λ' : Submodule (𝓞 K) (ι → K)} (h : Λ ≤ Λ'
 
 variable [NumberField K]
 
-/-- The `ℤ`-linear equivalence between an `𝓞 K`-submodule `Λ` of `ι → K` and its mixed image,
-given by the mixed embedding in every coordinate. -/
+/-- The $`\mathbb{Z}`-linear equivalence between an {lean}`𝓞 K`-submodule {lean}`Λ` of
+$`\iota \to K` and its mixed image, given by the mixed embedding in every coordinate. -/
 noncomputable def mixedImageEquiv (Λ : Submodule (𝓞 K) (ι → K)) :
     Λ.restrictScalars ℤ ≃ₗ[ℤ] Λ.mixedImage :=
   equivMapOfInjective _ (Function.Injective.piMap fun _ ↦ mixedEmbedding_injective K) _
@@ -294,8 +317,8 @@ private theorem discreteTopology_mixedImage_of_fg {Λ : Submodule (𝓞 K) (ι �
   have hy0' : (y : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hy0
   exact Subtype.ext (smul_right_injective _ hy0' (congrArg Subtype.val h))
 
-/-- **The mixed image of an `𝓞 K`-module is discrete exactly when the module is finitely
-generated.** -/
+/-- *The mixed image of an {lean}`𝓞 K`-module is discrete exactly when the module is finitely
+generated.* -/
 theorem discreteTopology_mixedImage_iff {Λ : Submodule (𝓞 K) (ι → K)} :
     DiscreteTopology Λ.mixedImage ↔ Λ.FG := by
   refine ⟨fun _ ↦ ?_, discreteTopology_mixedImage_of_fg⟩
@@ -308,7 +331,7 @@ theorem discreteTopology_mixedImage_iff {Λ : Submodule (𝓞 K) (ι → K)} :
     (fg_of_fg_map_injective _ hinj (Module.Finite.iff_fg.mp (inferInstance :
       Module.Finite ℤ Λ.mixedImage)))
 
-/-- The mixed image of a finitely generated `𝓞 K`-module is discrete. -/
+/-- The mixed image of a finitely generated {lean}`𝓞 K`-module is discrete. -/
 instance (Λ : Submodule (𝓞 K) (ι → K)) [Module.Finite (𝓞 K) Λ] :
     DiscreteTopology Λ.mixedImage :=
   discreteTopology_mixedImage_iff.mpr (Module.Finite.iff_fg.mp ‹_›)
@@ -346,8 +369,8 @@ private theorem span_real_mixedImage_of_span_eq_top {Λ : Submodule (𝓞 K) (ι
   rw [this]
   exact hall _
 
-/-- **The mixed image of an `𝓞 K`-module spans `ι → mixedSpace K` over `ℝ` exactly when the
-module spans `ι → K` over `K`.** -/
+/-- *The mixed image of an {lean}`𝓞 K`-module spans {lean}`ι → mixedSpace K` over $`\mathbb{R}`
+exactly when the module spans $`\iota \to K` over {lean}`K`.* -/
 theorem span_real_mixedImage_eq_top_iff {Λ : Submodule (𝓞 K) (ι → K)} :
     span ℝ (Λ.mixedImage : Set (ι → mixedSpace K)) = ⊤ ↔ span K (Λ : Set (ι → K)) = ⊤ := by
   refine ⟨fun h ↦ ?_, span_real_mixedImage_of_span_eq_top⟩
@@ -377,16 +400,17 @@ end Finite
 variable [Fintype ι]
 
 open scoped Classical in
-/-- **The mixed image of an `𝓞 K`-module spanning `ι → K` is a full lattice** whenever it is
-discrete, in particular when the module is finitely generated
-(`Submodule.discreteTopology_mixedImage_iff`). -/
+/-- *The mixed image of an {lean}`𝓞 K`-module spanning $`\iota \to K` is a full lattice* whenever it
+is discrete, in particular when the module is finitely generated
+({name}`Submodule.discreteTopology_mixedImage_iff`). -/
 theorem isZLattice_mixedImage {Λ : Submodule (𝓞 K) (ι → K)} [DiscreteTopology Λ.mixedImage]
     (hΛ : span K (Λ : Set (ι → K)) = ⊤) :
     IsZLattice ℝ Λ.mixedImage :=
   ⟨span_real_mixedImage_eq_top_iff.mpr hΛ⟩
 
 open scoped Classical in
-/-- A discrete mixed image is a full lattice exactly when the module spans `ι → K` over `K`. -/
+/-- A discrete mixed image is a full lattice exactly when the module spans $`\iota \to K` over
+{lean}`K`. -/
 theorem isZLattice_mixedImage_iff {Λ : Submodule (𝓞 K) (ι → K)} [DiscreteTopology Λ.mixedImage] :
     IsZLattice ℝ Λ.mixedImage ↔ span K (Λ : Set (ι → K)) = ⊤ :=
   ⟨fun h ↦ span_real_mixedImage_eq_top_iff.mp h.span_top, isZLattice_mixedImage⟩

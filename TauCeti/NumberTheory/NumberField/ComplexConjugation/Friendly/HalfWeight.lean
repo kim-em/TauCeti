@@ -10,30 +10,34 @@ public import TauCeti.NumberTheory.NumberField.ComplexConjugation.HalfWeight
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Embedding
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.Friendly.Decomposition
 import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half the weight at a self-conjugate finite place
 
-Fix a normal extension `Ω/ℚ` and an embedding `ιp` into a normed division algebra over `ℚ_[p]`.
-Write `v(τ)` for the prime induced by `ιp ∘ τ` on a number field `K`. Suppose the weights satisfy
-`m(c ∘ τ) + m(τ) = w` for all embeddings `τ` and complex conjugations `c`. Fix a self-conjugate
-prime. If `m` is constant on the embeddings inducing this prime, their common value doubles to `w`.
-Friendly places are self-conjugate by
-`IsDedekindDomain.HeightOneSpectrum.IsFriendly.isSelfConjugate`.
+Fix a normal extension $`\Omega/\mathbb{Q}` and an embedding $`\iota_p` into a normed division
+algebra over $`\mathbb{Q}_p`. Write $`v(\tau)` for the prime induced by $`\iota_p \circ \tau` on a
+number field $`K`. Suppose the weights satisfy $`m(c \circ \tau) + m(\tau) = w` for all embeddings
+$`\tau` and complex conjugations $`c`. Fix a self-conjugate prime. If $`m` is constant on the
+embeddings inducing this prime, their common value doubles to $`w`. Friendly places are
+self-conjugate by {name}`IsDedekindDomain.HeightOneSpectrum.IsFriendly.isSelfConjugate`.
 
-When the largest totally real or CM subfield of `K` is CM, we work in the finite normal
-closure of `τ(K)`. There a decomposition group supplies an automorphism acting on this
-subfield by complex conjugation. Its lift to `Ω` preserves the prime on `K`, which suffices
+When the largest totally real or CM subfield of $`K` is CM, we work in the finite normal
+closure of $`\tau(K)`. There a decomposition group supplies an automorphism acting on this
+subfield by complex conjugation. Its lift to $`\Omega` preserves the prime on $`K`, which suffices
 for the abstract half-weight criterion. The argument does not require the prime to be unramified.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_padicPrime_comp_eq_and_comp_eq_complexConj` constructs the lift.
-* `TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate` gives the weight formula.
+* {forward}`TauCeti.NumberField.exists_padicPrime_comp_eq_and_comp_eq_complexConj` constructs the
+  lift.
+* {forward}`TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate` gives the weight formula.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4,
   proof of Lemma 2.8.
 -/
 
@@ -49,9 +53,9 @@ variable {K : Type*} [Field K] [NumberField K]
   {F : Type*} [NormedDivisionRing F] (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
   (ιp : Ω →+* F)
 
-/-- If the prime induced by `ιp ∘ τ` is self-conjugate and the largest totally real or CM
-subfield of `K` is CM, some automorphism of `Ω/ℚ` preserves that prime on `K` and acts by
-complex conjugation on the image of the subfield. -/
+/-- If the prime induced by {lean}`ιp ∘ τ` is self-conjugate and the largest totally real or CM
+subfield of {lean}`K` is CM, some automorphism of $`\Omega/\mathbb{Q}` preserves that prime on
+{lean}`K` and acts by complex conjugation on the image of the subfield. -/
 theorem exists_padicPrime_comp_eq_and_comp_eq_complexConj
     [IsCMField (maximalRealOrCMSubfield K)] (τ : K →+* Ω)
     (hv : ((ιp.comp τ).padicPrime p).IsSelfConjugate) :
@@ -96,9 +100,9 @@ theorem exists_padicPrime_comp_eq_and_comp_eq_complexConj
   · intro x
     rw [hd, hg', ← IsScalarTower.algebraMap_apply K N Ω, τ.algebraMap_toAlgebra]
 
-/-- **Half the weight at a self-conjugate place.** If the weights on embeddings sum to `w`
+/-- *Half the weight at a self-conjugate place.* If the weights on embeddings sum to {lean}`w`
 on every complex-conjugate pair and are constant on the embeddings inducing the same prime
-as `τ`, then `2 • m τ = w` whenever this prime is self-conjugate. -/
+as {lean}`τ`, then {lean}`2 • m τ = w` whenever this prime is self-conjugate. -/
 theorem two_nsmul_eq_of_isSelfConjugate {A : Type*} [AddRightCancelMonoid A]
     {m : (K →+* Ω) → A} {w : A}
     (hm : ∀ c ∈ complexConjugations Ω, ∀ τ, m ((c : Ω →+* Ω).comp τ) + m τ = w)

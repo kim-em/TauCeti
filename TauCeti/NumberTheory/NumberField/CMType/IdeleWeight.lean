@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMType.InfinitePlace
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Archimedean
 
+set_option doc.verso true
+
 /-!
 # Weights on norm-one ideles relative to a CM type
 
@@ -26,8 +28,8 @@ open GlobalNumberFields
 
 variable {E : Type*} [Field E]
 
-/-- Convert weights from the CM type `Φ` to the default infinite-place embeddings, negating
-exactly the coordinates for which `Φ` chooses the conjugate embedding. -/
+/-- Convert weights from the CM type {lean}`Φ` to the default infinite-place embeddings, negating
+exactly the coordinates for which {lean}`Φ` chooses the conjugate embedding. -/
 noncomputable def weightToDefault (Φ : CMType E) :
     (InfinitePlace E → ℤ) ≃+ (InfinitePlace E → ℤ) :=
   open scoped Classical in
@@ -44,13 +46,13 @@ variable [NumberField E] [IsCMField E]
 local notation "U" => MonoidHom.ker
   (ContinuousMonoidHom.toMonoidHom (ideleNormMap (maximalRealSubfield E) E))
 
-/-- The weight character using the embeddings of `Φ` rather than the default representatives
+/-- The weight character using the embeddings of {lean}`Φ` rather than the default representatives
 of the infinite places. Conjugation on a circle coordinate negates its exponent. -/
 noncomputable def normOneWeightCharacter (Φ : CMType E) (e : InfinitePlace E → ℤ) : U →ₜ* Circle :=
   GlobalNumberFields.normOneWeightCharacter (Φ.weightToDefault e)
 
 /-- A CM-type weight character is the default weight character with signs adjusted by
-`Φ.weightToDefault`. -/
+{lean}`Φ.weightToDefault`. -/
 theorem normOneWeightCharacter_def (Φ : CMType E) (e : InfinitePlace E → ℤ) :
     Φ.normOneWeightCharacter e = GlobalNumberFields.normOneWeightCharacter (Φ.weightToDefault e) :=
   (rfl)

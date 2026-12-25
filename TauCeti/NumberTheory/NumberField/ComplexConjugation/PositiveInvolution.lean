@@ -11,50 +11,63 @@ import TauCeti.NumberTheory.NumberField.ComplexEmbedding.IsReal
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
 import TauCeti.NumberTheory.NumberField.SignApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive involutions of number fields
 
-Let `K` be a number field and `σ : K →+* K` a ring endomorphism such that the trace form
-`x ↦ Tr_{K/ℚ}(x σ(x))` is positive semidefinite: `0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x`. This holds in
-particular for a positive involution, where `0 < Tr_{K/ℚ}(x σ(x))` for every `x ≠ 0`. Then every
-complex embedding `φ` of `K` satisfies `φ ∘ σ = conj ∘ φ`
-(`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`). Consequently either `σ` is the
-identity and `K` is totally real, or `σ` is not the identity, `K` is a CM field and `σ` is its
-complex conjugation; in both cases the fixed field of `σ` is totally real. This is the field case
-of the classification of positive involutions: on the centre of a simple algebra with positive
-involution, the involution is the identity of a totally real field or the conjugation of a CM
-field.
+Let $`K` be a number field and $`\sigma : K \to K` a ring endomorphism such that the trace form
+$`x \mapsto \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` is positive semidefinite:
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every $`x`. This holds in particular for
+a positive involution, where $`0 < \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every
+$`x \ne 0`. Then every complex embedding $`\varphi` of $`K` satisfies
+$`\varphi \circ \sigma = \operatorname{conj} \circ \varphi`
+({forward}`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`). Consequently either
+$`\sigma` is the identity and $`K` is totally real, or $`\sigma` is not the identity, $`K` is a CM
+field and $`\sigma` is its complex conjugation; in both cases the fixed field of $`\sigma` is
+totally real. This is the field case of the classification of positive involutions: on the centre of
+a simple algebra with positive involution, the involution is the identity of a totally real field or
+the conjugation of a CM field.
 
 The proof uses weak approximation at the infinite places
-(`NumberField.exists_forall_infinitePlace_sub_lt`). Write
-`Tr(x σ(x)) = ∑_ψ ψ(x) ψ(σ x)` over the complex embeddings `ψ`. Approximating a family of
-targets `a_v`, one for each infinite place `v`, gives a sequence along which the traces converge
-to `∑_ψ ψ(a_{|ψ|}) (ψ ∘ σ)(a_{|ψ ∘ σ|})`, whose real part is therefore nonnegative. If
-`φ ∘ σ` and `φ` define different places, the targets `1` at `|φ|` and `-1` at `|φ ∘ σ|` make that
-real part at most `-1`. If they define the same place but `φ ∘ σ ≠ conj ∘ φ`, then `σ = id` and `φ`
-is not real, and a target `β` with `Re ((φ β)²) < 0` at `|φ|` makes it negative.
+({name}`NumberField.exists_forall_infinitePlace_sub_lt`). Write
+$`\operatorname{Tr}(x \sigma(x)) = \sum_{\psi} \psi(x) \psi(\sigma x)` over the complex embeddings
+$`\psi`. Approximating a family of targets $`a_v`, one for each infinite place $`v`, gives a
+sequence along which the traces converge to
+$`\sum_{\psi} \psi(a_{|\psi|}) (\psi \circ \sigma)(a_{|\psi \circ \sigma|})`, whose real part is
+therefore nonnegative. If $`\varphi \circ \sigma` and $`\varphi` define different places, the
+targets $`1` at $`|\varphi|` and $`-1` at $`|\varphi \circ \sigma|` make that real part at most
+$`-1`. If they define the same place but
+$`\varphi \circ \sigma \ne \operatorname{conj} \circ \varphi`, then $`\sigma = id` and $`\varphi` is
+not real, and a target $`\beta` with $`\operatorname{Re} ((\varphi \beta)^2) < 0` at $`|\varphi|`
+makes it negative.
 
 ## Main results
 
-* `TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`: `φ ∘ σ = conj ∘ φ` for every
-  complex embedding `φ`, with pointwise form
-  `TauCeti.NumberField.apply_eq_conj_of_trace_mul_nonneg`: `φ (σ x) = conj (φ x)`.
-* `TauCeti.NumberField.apply_apply_of_trace_mul_nonneg`: `σ` is an involution.
-* `TauCeti.NumberField.isTotallyReal_eqLocusField_of_trace_mul_nonneg`: the fixed field of `σ` is
-  totally real.
-* `TauCeti.NumberField.isTotallyReal_of_trace_mul_self_nonneg`: if `Tr(x²) ≥ 0` for every `x`, then
-  `K` is totally real.
-* `TauCeti.NumberField.isCMField_of_trace_mul_nonneg`: if `σ ≠ id`, then `K` is a CM field.
-* `TauCeti.NumberField.apply_eq_complexConj_apply_of_trace_mul_nonneg`: on a field with an
-  `IsCMField` instance, `σ x = IsCMField.complexConj K x` for every `x`.
-* `isTotallyReal_and_eq_id_or_isCMField_and_eq_complexConj_of_trace_mul_nonneg` (in
-  `TauCeti.NumberField`): the dichotomy.
+* {forward}`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`:
+  $`\varphi \circ \sigma = \operatorname{conj} \circ \varphi` for every complex embedding
+  $`\varphi`, with pointwise form {forward}`TauCeti.NumberField.apply_eq_conj_of_trace_mul_nonneg`:
+  $`\varphi(\sigma(x)) = \operatorname{conj}(\varphi(x))`.
+* {forward}`TauCeti.NumberField.apply_apply_of_trace_mul_nonneg`: $`\sigma` is an involution.
+* {forward}`TauCeti.NumberField.isTotallyReal_eqLocusField_of_trace_mul_nonneg`: the fixed field of
+  $`\sigma` is totally real.
+* {forward}`TauCeti.NumberField.isTotallyReal_of_trace_mul_self_nonneg`: if
+  $`\operatorname{Tr}(x^2) \ge 0` for every $`x`, then $`K` is totally real.
+* {forward}`TauCeti.NumberField.isCMField_of_trace_mul_nonneg`: if $`\sigma \ne id`, then $`K` is a
+  CM field.
+* {forward}`TauCeti.NumberField.apply_eq_complexConj_apply_of_trace_mul_nonneg`: on a field with an
+  {name (full := NumberField.IsCMField)}`IsCMField` instance, $`\sigma(x)` equals
+  {name (full := NumberField.IsCMField.complexConj)}`IsCMField.complexConj` applied to $`K` and $`x`
+  for every $`x`.
+* {forward (full := TauCeti.NumberField.isTotallyReal_and_eq_id_or_isCMField_and_eq_complexConj_of_trace_mul_nonneg)}`isTotallyReal_and_eq_id_or_isCMField_and_eq_complexConj_of_trace_mul_nonneg`
+  (in the namespace TauCeti.NumberField): the dichotomy.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, Proposition 8.10 and Definition 8.11.
-* D. Mumford, *Abelian varieties*, §21.
+* J. S. Milne, _Introduction to Shimura varieties_, Proposition 8.10 and Definition 8.11.
+* D. Mumford, _Abelian varieties_, §21.
 -/
 
 public section
@@ -65,9 +78,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {σ : K →+* K}
 
-/-- **The approximation step.** If the trace form `x ↦ Tr(x σ(x))` is nonnegative, then for every
-family of targets `a_v`, one for each infinite place, the real part of
-`∑_ψ ψ(a_{|ψ|}) (ψ ∘ σ)(a_{|ψ ∘ σ|})` is nonnegative. -/
+/-- *The approximation step.* If the trace form $`x \mapsto \operatorname{Tr}(x \sigma(x))` is
+nonnegative, then for every family of targets $`a_v`, one for each infinite place, the real part of
+$`\sum_{\psi} \psi(a_{|\psi|}) (\psi \circ \sigma)(a_{|\psi \circ \sigma|})` is nonnegative. -/
 private theorem re_sum_nonneg (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x))
     (a : InfinitePlace K → K) :
     0 ≤ (∑ ψ : K →+* ℂ, ψ (a (mk ψ)) * (ψ.comp σ) (a (mk (ψ.comp σ)))).re := by
@@ -86,9 +99,10 @@ private theorem re_sum_nonneg (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * �
     ← algebraMap_trace_eq_sum_embeddings]
   simpa using hσ (x n)
 
-/-- The case of `TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg` where `φ` and `φ ∘ σ`
-define the same place: then `σ = id`, `φ` is not real, and a target `β` with `Re ((φ β)²) < 0` at
-`|φ|` makes the approximated trace negative. -/
+/-- The case of {forward}`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg` where {lean}`φ`
+and $`\varphi \circ \sigma` define the same place: then $`\sigma = id`, {lean}`φ` is not real, and a
+target $`\beta` with $`\operatorname{Re} ((\varphi \beta)^2) < 0` at $`|\varphi|` makes the
+approximated trace negative. -/
 private theorem false_of_mk_comp_eq (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x))
     {φ : K →+* ℂ} (hne : φ.comp σ ≠ conjugate φ) (hw : mk (φ.comp σ) = mk φ) : False := by
   classical
@@ -113,9 +127,9 @@ private theorem false_of_mk_comp_eq (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K 
     · rw [← sq, conjugate_coe_eq, ← map_pow, Complex.conj_re]; exact hβ.le
   · simp
 
-/-- The case of `TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg` where `φ` and `φ ∘ σ`
-define different places: the targets `1` at `|φ|` and `-1` at `|φ ∘ σ|` make the approximated
-trace at most `-1`. -/
+/-- The case of {forward}`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg` where {lean}`φ`
+and $`\varphi \circ \sigma` define different places: the targets $`1` at $`|\varphi|` and $`-1` at
+$`|\varphi \circ \sigma|` make the approximated trace at most $`-1`. -/
 private theorem false_of_mk_comp_ne (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x))
     {φ : K →+* ℂ} (hw : mk (φ.comp σ) ≠ mk φ) : False := by
   classical
@@ -146,9 +160,10 @@ private theorem false_of_mk_comp_ne (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K 
   · rw [ha, ha (φ.comp σ)]
     simp [hw]
 
-/-- **A positive involution is complex conjugation in every embedding.** If
-`0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x` of a number field `K`, as for a positive involution, then
-`φ ∘ σ = conj ∘ φ` for every complex embedding `φ` of `K`. -/
+/-- *A positive involution is complex conjugation in every embedding.* If
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every $`x` of a number field {lean}`K`,
+as for a positive involution, then $`\varphi \circ \sigma = \operatorname{conj} \circ \varphi` for
+every complex embedding {lean}`φ` of {lean}`K`. -/
 theorem comp_eq_conjugate_of_trace_mul_nonneg
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) (φ : K →+* ℂ) :
     φ.comp σ = conjugate φ := by
@@ -157,17 +172,18 @@ theorem comp_eq_conjugate_of_trace_mul_nonneg
   · exact false_of_mk_comp_eq hσ hne hw
   · exact false_of_mk_comp_ne hσ hw
 
-/-- The pointwise form of `TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`: if
-`0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x`, then `φ (σ x) = conj (φ x)` for every complex embedding
-`φ`. -/
+/-- The pointwise form of {name}`TauCeti.NumberField.comp_eq_conjugate_of_trace_mul_nonneg`: if
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every {lean}`x`, then
+$`\varphi(\sigma(x)) = \operatorname{conj}(\varphi(x))` for every complex embedding {lean}`φ`. -/
 theorem apply_eq_conj_of_trace_mul_nonneg
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) (φ : K →+* ℂ) (x : K) :
     φ (σ x) = (starRingEnd ℂ) (φ x) := by
   simpa only [RingHom.comp_apply, conjugate_coe_eq] using
     RingHom.congr_fun (comp_eq_conjugate_of_trace_mul_nonneg hσ φ) x
 
-/-- **A positive involution is an involution**: if `0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x`, then
-`σ (σ x) = x`. -/
+/-- *A positive involution is an involution*: if
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every {lean}`x`, then
+{lean}`σ (σ x) = x`. -/
 @[simp]
 theorem apply_apply_of_trace_mul_nonneg
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) (x : K) : σ (σ x) = x := by
@@ -176,7 +192,7 @@ theorem apply_apply_of_trace_mul_nonneg
   rw [apply_eq_conj_of_trace_mul_nonneg hσ, apply_eq_conj_of_trace_mul_nonneg hσ,
     Complex.conj_conj]
 
-/-- **The fixed field of a positive involution is totally real.** -/
+/-- *The fixed field of a positive involution is totally real.* -/
 theorem isTotallyReal_eqLocusField_of_trace_mul_nonneg
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) :
     IsTotallyReal (σ.eqLocusField (RingHom.id K)) := by
@@ -186,8 +202,9 @@ theorem isTotallyReal_eqLocusField_of_trace_mul_nonneg
   intro φ
   rw [RCLike.star_def, ← apply_eq_conj_of_trace_mul_nonneg hσ, hx]
 
-/-- **A positive semidefinite trace form implies total reality.** If `0 ≤ Tr_{K/ℚ}(x²)` for every
-`x` of a number field `K`, then `K` is totally real. -/
+/-- *A positive semidefinite trace form implies total reality.* If
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x^2)` for every $`x` of a number field {lean}`K`, then
+{lean}`K` is totally real. -/
 theorem isTotallyReal_of_trace_mul_self_nonneg
     (h : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * x)) : IsTotallyReal K where
   isReal w := by
@@ -195,9 +212,9 @@ theorem isTotallyReal_of_trace_mul_self_nonneg
     exact ((comp_eq_conjugate_of_trace_mul_nonneg (σ := RingHom.id K)
       (fun x => by simpa using h x) _).symm.trans (RingHom.comp_id _))
 
-/-- **A positive involution other than the identity makes `K` a CM field.** If
-`0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x` and `σ ≠ id`, then `K` is a CM field. No Galois hypothesis on
-`K / ℚ` is needed. -/
+/-- *A positive involution other than the identity makes {lean}`K` a CM field.* If
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every $`x` and $`\sigma \ne id`, then
+{lean}`K` is a CM field. No Galois hypothesis on $`K / \mathbb{Q}` is needed. -/
 theorem isCMField_of_trace_mul_nonneg (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x))
     (hne : σ ≠ RingHom.id K) : IsCMField K := by
   -- This adapts the fixed-field argument of Mathlib's `IsCMField.of_forall_isConj`, which assumes
@@ -231,10 +248,10 @@ theorem isCMField_of_trace_mul_nonneg (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ 
     ⟨by rw [← IsGaloisGroup.card_eq_finrank (Subgroup.zpowers τ) F K, hcard]⟩
   exact IsCMField.ofCMExtension F K
 
-/-- **A positive involution is the complex conjugation of a CM field.** If `K` has an
-`IsCMField` instance and `0 ≤ Tr_{K/ℚ}(x σ(x))` for every `x`, then
-`σ x = IsCMField.complexConj K x` for every `x`. With `σ ≠ id`,
-`TauCeti.NumberField.isCMField_of_trace_mul_nonneg` provides the instance. -/
+/-- *A positive involution is the complex conjugation of a CM field.* If {lean}`K` has an
+{name}`IsCMField` instance and $`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every
+{lean}`x`, then {lean}`σ x = IsCMField.complexConj K x` for every {lean}`x`. With $`\sigma \ne id`,
+{name}`TauCeti.NumberField.isCMField_of_trace_mul_nonneg` provides the instance. -/
 theorem apply_eq_complexConj_apply_of_trace_mul_nonneg [IsCMField K]
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) (x : K) :
     σ x = IsCMField.complexConj K x := by
@@ -242,9 +259,10 @@ theorem apply_eq_complexConj_apply_of_trace_mul_nonneg [IsCMField K]
   refine φ.injective ?_
   rw [apply_eq_conj_of_trace_mul_nonneg hσ, IsCMField.complexEmbedding_complexConj]
 
-/-- **Classification of positive involutions of a number field.** If `0 ≤ Tr_{K/ℚ}(x σ(x))` for
-every `x`, then either `K` is totally real and `σ` is the identity, or `K` is a CM field and `σ`
-is its complex conjugation. -/
+/-- *Classification of positive involutions of a number field.* If
+$`0 \le \operatorname{Tr}_{K/\mathbb{Q}}(x \sigma(x))` for every $`x`, then either {lean}`K` is
+totally real and {lean}`σ` is the identity, or {lean}`K` is a CM field and {lean}`σ` is its complex
+conjugation. -/
 theorem isTotallyReal_and_eq_id_or_isCMField_and_eq_complexConj_of_trace_mul_nonneg
     (hσ : ∀ x : K, 0 ≤ Algebra.trace ℚ K (x * σ x)) :
     (IsTotallyReal K ∧ σ = RingHom.id K) ∨

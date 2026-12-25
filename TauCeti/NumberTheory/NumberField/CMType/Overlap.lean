@@ -10,59 +10,72 @@ public import Mathlib.Data.Rat.Defs
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.GroupTheory.GroupAction.Orbit.Finsum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlap characters of CM types
 
-For a CM type `Φ` on `E` and an automorphism `σ` of `ℂ`, the **overlap**
-`a_Φ(σ) = #(Φ ∩ σΦ)` counts the embeddings that `Φ` shares with its translate
-`σΦ = {σ ∘ φ : φ ∈ Φ}`. Its conjugacy average `a⁰_Φ` is a rational class function on `Aut(ℂ)`,
-the class function through which Colmez expresses the Faltings height of an abelian variety with
-complex multiplication of type `Φ`: the conjectural height `h_Col(E, Φ)` is obtained from `a⁰_Φ`
+For a CM type $`\Phi` on $`E` and an automorphism $`\sigma` of $`\mathbb{C}`, the *overlap*
+$`a_{\Phi}(\sigma) = \#(\Phi \cap \sigma\Phi)` counts the embeddings that $`\Phi` shares with its
+translate $`\sigma\Phi = \{\sigma \circ \varphi : \varphi \in \Phi\}`. Its conjugacy average
+$`a^0_{\Phi}` is a rational class function on $`\operatorname{Aut}(\mathbb{C})`, the class function
+through which Colmez expresses the Faltings height of an abelian variety with complex multiplication
+of type $`\Phi`: the conjectural height $`h_{\mathrm{Col}}(E, \Phi)` is obtained from $`a^0_{\Phi}`
 by expanding it in Artin characters and replacing each character by the logarithmic derivative of
-its Artin L-function at `0`.
+its Artin L-function at $`0`.
 
-The action of `Aut(ℂ)` on the CM types of `E` has finite orbits when `E` has finitely many
-complex embeddings, and we define `a⁰_Φ(σ)` as the mean of `a_Ψ(σ)` over the `Aut(ℂ)`-orbit of
-`Φ`. Since `a_Φ(τστ⁻¹) = a_{τ⁻¹Φ}(σ)` (`TauCeti.CMType.overlap_conj`), this is the normalised
-sum `|G|⁻¹ ∑_{τ ∈ G} a_Φ(τστ⁻¹)` over any finite Galois quotient `G` through which the action on
-the embeddings factors (`TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`), without choosing
-such a quotient in the definition.
+The action of $`\operatorname{Aut}(\mathbb{C})` on the CM types of $`E` has finite orbits when $`E`
+has finitely many complex embeddings, and we define $`a^0_{\Phi}(\sigma)` as the mean of
+$`a_{\Psi}(\sigma)` over the $`\operatorname{Aut}(\mathbb{C})`-orbit of $`\Phi`. Since
+$`a_{\Phi}(\tau\sigma\tau^{-1}) = a_{\tau^{-1}\Phi}(\sigma)`
+({forward}`TauCeti.CMType.overlap_conj`), this is the normalised sum
+$`|G|^{-1} \sum_{\tau \in G} a_{\Phi}(\tau\sigma\tau^{-1})` over any finite Galois quotient $`G`
+through which the action on the embeddings factors
+({forward}`TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`), without choosing such a quotient in
+the definition.
 
 ## Main definitions
 
-* `TauCeti.CMType.overlap Φ σ`: the overlap `a_Φ(σ) = #(Φ ∩ σΦ)`.
-* `TauCeti.CMType.averageOverlap Φ σ`: its conjugacy average `a⁰_Φ(σ)`, the mean of `a_Ψ(σ)`
-  over the `Aut(ℂ)`-orbit of `Φ`.
+* {forward}`TauCeti.CMType.overlap` of Φ and σ: the overlap
+  $`a_{\Phi}(\sigma) = \#(\Phi \cap \sigma\Phi)`.
+* {forward}`TauCeti.CMType.averageOverlap` of Φ and σ: its conjugacy average $`a^0_{\Phi}(\sigma)`,
+  the mean of $`a_{\Psi}(\sigma)` over the $`\operatorname{Aut}(\mathbb{C})`-orbit of $`\Phi`.
 
 ## Main results
 
-* `TauCeti.CMType.overlap_eq_ncard`: `a_Φ(σ)` counts the `φ ∈ Φ` with `σ ∘ φ ∈ Φ`.
-* `TauCeti.CMType.overlap_add_overlap_starRingAut_mul` and
-  `TauCeti.CMType.averageOverlap_add_averageOverlap_starRingAut_mul`: the complement identity
-  `a(σ) + a(cσ) = d` for complex conjugation `c` and `d = #Φ`.
-* `TauCeti.CMType.overlap_inv`, `TauCeti.CMType.averageOverlap_inv`: invariance under
-  `σ ↦ σ⁻¹`; `TauCeti.CMType.overlap_starRingAut`, `TauCeti.CMType.averageOverlap_starRingAut`:
-  vanishing at `c`; `TauCeti.CMType.averageOverlap_one`: the value `d` at `1`.
-* `TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`: `a⁰_Φ(σ)` is the normalised conjugacy
-  sum `|G|⁻¹ ∑_{τ ∈ G} a_Φ(τστ⁻¹)` over any finite quotient `G` of `Aut(ℂ)` through which the
-  action on the embeddings factors.
-* `TauCeti.CMType.averageOverlap_conj`: `a⁰_Φ` is a class function, and
-  `TauCeti.CMType.averageOverlap_smul`: it depends only on the orbit of `Φ`.
-* `TauCeti.CMType.finsum_averageOverlap`: **the average CM character.** If `E` has `2d`
+* {forward}`TauCeti.CMType.overlap_eq_ncard`: $`a_{\Phi}(\sigma)` counts the $`\varphi \in \Phi`
+  with $`\sigma \circ \varphi \in \Phi`.
+* {forward}`TauCeti.CMType.overlap_add_overlap_starRingAut_mul` and
+  {forward}`TauCeti.CMType.averageOverlap_add_averageOverlap_starRingAut_mul`: the complement
+  identity $`a(\sigma) + a(c\sigma) = d` for complex conjugation $`c` and $`d = \#\Phi`.
+* {forward}`TauCeti.CMType.overlap_inv`, {forward}`TauCeti.CMType.averageOverlap_inv`: invariance
+  under $`\sigma \mapsto \sigma^{-1}`; {forward}`TauCeti.CMType.overlap_starRingAut`,
+  {forward}`TauCeti.CMType.averageOverlap_starRingAut`: vanishing at $`c`;
+  {forward}`TauCeti.CMType.averageOverlap_one`: the value $`d` at $`1`.
+* {forward}`TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`: $`a^0_{\Phi}(\sigma)` is the
+  normalised conjugacy sum $`|G|^{-1} \sum_{\tau \in G} a_{\Phi}(\tau\sigma\tau^{-1})` over any
+  finite quotient $`G` of $`\operatorname{Aut}(\mathbb{C})` through which the action on the
+  embeddings factors.
+* {forward}`TauCeti.CMType.averageOverlap_conj`: $`a^0_{\Phi}` is a class function, and
+  {forward}`TauCeti.CMType.averageOverlap_smul`: it depends only on the orbit of $`\Phi`.
+* {forward}`TauCeti.CMType.finsum_averageOverlap`: *the average CM character.* If $`E` has $`2d`
   complex embeddings and a CM type, then
-  `∑_Φ a⁰_Φ(σ) = 2^(d-2) (2d + fix(σ) - swap(σ))`, the sum running over all `2^d` CM types,
-  where `fix(σ)` counts the embeddings `φ` with `σ ∘ φ = φ` and `swap(σ)` those with
-  `σ ∘ φ = conj ∘ φ`. For a CM field `E` with maximal real subfield `F`,
-  `(fix(σ) - swap(σ)) / 2` is the value at `σ` of the character `Ind_F^ℚ χ_{E/F}` induced from the
-  quadratic character of `E / F`, so this is the identity
-  `(2d)⁻¹ ∑_Φ a⁰_Φ = 2^(d-2) (1 + d⁻¹ Ind χ_{E/F})`.
+  $`\sum_{\Phi} a^0_{\Phi}(\sigma) = 2^{d-2} (2d + \operatorname{fix}(\sigma) - \operatorname{swap}(\sigma))`,
+  the sum running over all $`2^d` CM types, where $`\operatorname{fix}(\sigma)` counts the
+  embeddings $`\varphi` with $`\sigma \circ \varphi = \varphi` and $`\operatorname{swap}(\sigma)`
+  those with $`\sigma \circ \varphi = \operatorname{conj} \circ \varphi`. For a CM field $`E` with
+  maximal real subfield $`F`, $`(\operatorname{fix}(\sigma) - \operatorname{swap}(\sigma)) / 2` is
+  the value at $`\sigma` of the character $`\operatorname{Ind}_F^{\mathbb{Q}} \chi_{E/F}` induced
+  from the quadratic character of $`E / F`, so this is the identity
+  $`(2d)^{-1} \sum_{\Phi} a^0_{\Phi} = 2^{d-2} (1 + d^{-1} \operatorname{Ind} \chi_{E/F})`.
 
 ## References
 
 * F. Andreatta, E. Z. Goren, B. Howard, K. Madapusi Pera, *Faltings heights of abelian varieties
   with complex multiplication*, Ann. of Math. 187 (2018), Definition 9.1.1 and Proposition 9.3.1.
-* P. Colmez, *Périodes des variétés abéliennes à multiplication complexe*, Ann. of Math. 138
+* P. Colmez, _Périodes des variétés abéliennes à multiplication complexe_, Ann. of Math. 138
   (1993), §0.
 -/
 
@@ -76,7 +89,7 @@ open _root_.MulAction
 
 variable {E : Type*} [CommRing E] [StarCompCommute E]
 
-/-- Translating two CM types by the same automorphism of `ℂ` preserves the size of their
+/-- Translating two CM types by the same automorphism of $`\mathbb{C}` preserves the size of their
 intersection. -/
 private theorem ncard_smul_inter_smul (τ : RingAut ℂ) (Ψ₁ Ψ₂ : CMType E) :
     (((τ • Ψ₁ : CMType E) : Set (E →+* ℂ)) ∩ (τ • Ψ₂ : CMType E)).ncard =
@@ -87,8 +100,9 @@ private theorem ncard_smul_inter_smul (τ : RingAut ℂ) (Ψ₁ Ψ₂ : CMType E
 
 /-! ### The overlap -/
 
-/-- The **overlap** `a_Φ(σ) = #(Φ ∩ σΦ)` of a CM type `Φ` with its translate
-`σΦ = {σ ∘ φ : φ ∈ Φ}` by an automorphism `σ` of `ℂ`. -/
+/-- The *overlap* $`a_{\Phi}(\sigma) = \#(\Phi \cap \sigma\Phi)` of a CM type {lean}`Φ` with its
+translate $`\sigma\Phi = \{\sigma \circ \varphi : \varphi \in \Phi\}` by an automorphism {lean}`σ`
+of $`\mathbb{C}`. -/
 noncomputable def overlap (Φ : CMType E) (σ : RingAut ℂ) : ℕ :=
   ((Φ : Set (E →+* ℂ)) ∩ (σ • Φ : CMType E)).ncard
 
@@ -97,19 +111,19 @@ theorem overlap_def (Φ : CMType E) (σ : RingAut ℂ) :
   (rfl)
 
 /-- Translating the type conjugates the argument of its overlap:
-`a_{τΦ}(σ) = a_Φ(τ⁻¹στ)`. -/
+$`a_{\tau\Phi}(\sigma) = a_{\Phi}(\tau^{-1}\sigma\tau)`. -/
 theorem overlap_smul (τ σ : RingAut ℂ) (Φ : CMType E) :
     overlap (τ • Φ) σ = overlap Φ (τ⁻¹ * σ * τ) := by
   have h : σ • τ • Φ = τ • (τ⁻¹ * σ * τ) • Φ := by simp [smul_smul, mul_assoc]
   rw [overlap_def, h, ncard_smul_inter_smul, overlap_def]
 
 /-- The overlap at a conjugate is the overlap of a translated type:
-`a_Φ(τστ⁻¹) = a_{τ⁻¹Φ}(σ)`. -/
+$`a_{\Phi}(\tau\sigma\tau^{-1}) = a_{\tau^{-1}\Phi}(\sigma)`. -/
 theorem overlap_conj (τ σ : RingAut ℂ) (Φ : CMType E) :
     overlap Φ (τ * σ * τ⁻¹) = overlap (τ⁻¹ • Φ) σ := by
   rw [overlap_smul, inv_inv]
 
-/-- The overlap is invariant under inversion: `a_Φ(σ⁻¹) = a_Φ(σ)`. -/
+/-- The overlap is invariant under inversion: $`a_{\Phi}(\sigma^{-1}) = a_{\Phi}(\sigma)`. -/
 @[simp]
 theorem overlap_inv (Φ : CMType E) (σ : RingAut ℂ) : overlap Φ σ⁻¹ = overlap Φ σ := by
   have h : ((Φ : Set (E →+* ℂ)) ∩ (σ⁻¹ • Φ : CMType E)) =
@@ -117,7 +131,8 @@ theorem overlap_inv (Φ : CMType E) (σ : RingAut ℂ) : overlap Φ σ⁻¹ = ov
     rw [inv_smul_smul]
   rw [overlap_def, h, ncard_smul_inter_smul, Set.inter_comm, overlap_def]
 
-/-- The overlap `a_Φ(σ)` counts the embeddings `φ ∈ Φ` with `σ ∘ φ ∈ Φ`. -/
+/-- The overlap $`a_{\Phi}(\sigma)` counts the embeddings $`\varphi \in \Phi` with
+$`\sigma \circ \varphi \in \Phi`. -/
 theorem overlap_eq_ncard (Φ : CMType E) (σ : RingAut ℂ) :
     overlap Φ σ = {φ : E →+* ℂ | φ ∈ Φ ∧ (σ : ℂ →+* ℂ).comp φ ∈ Φ}.ncard := by
   rw [← overlap_inv, overlap_def]
@@ -126,26 +141,28 @@ theorem overlap_eq_ncard (Φ : CMType E) (σ : RingAut ℂ) :
   rw [Set.mem_inter_iff, SetLike.mem_coe, SetLike.mem_coe,
     ← comp_mem_smul_iff (σ := σ) (Φ := σ⁻¹ • Φ), smul_inv_smul, Set.mem_ofPred_eq]
 
-/-- The overlap at the identity is the number `d = #Φ` of embeddings in the type. -/
+/-- The overlap at the identity is the number $`d = \#\Phi` of embeddings in the type. -/
 @[simp]
 theorem overlap_one (Φ : CMType E) : overlap Φ 1 = Nat.card Φ := by
   rw [overlap_def, one_smul, Set.inter_self]
   exact (Nat.card_coe_set_eq _).symm
 
-/-- The overlap vanishes at complex conjugation, which sends `Φ` to its complement. -/
+/-- The overlap vanishes at complex conjugation, which sends {lean}`Φ` to its complement. -/
 @[simp]
 theorem overlap_starRingAut (Φ : CMType E) : overlap Φ starRingAut = 0 := by
   simp [overlap_def]
 
-/-- **The complement identity.** For complex conjugation `c`,
-`a_Φ(σ) + a_Φ(cσ) = #Φ`: the type `cσΦ` is the complement of `σΦ`. -/
+/-- *The complement identity.* For complex conjugation $`c`,
+$`a_{\Phi}(\sigma) + a_{\Phi}(c\sigma) = \#\Phi`: the type $`c\sigma\Phi` is the complement of
+$`\sigma\Phi`. -/
 theorem overlap_add_overlap_starRingAut_mul [Finite (E →+* ℂ)] (Φ : CMType E)
     (σ : RingAut ℂ) : overlap Φ σ + overlap Φ (starRingAut * σ) = Nat.card Φ := by
   rw [overlap_def, overlap_def, mul_smul, starRingAut_smul, coe_star, ← Set.sdiff_eq,
     Set.ncard_inter_add_ncard_sdiff_eq_ncard]
   exact (Nat.card_coe_set_eq _).symm
 
-/-- Complex conjugation commutes with every `σ` in the overlap: `a_Φ(σc) = a_Φ(cσ)`. -/
+/-- Complex conjugation commutes with every {lean}`σ` in the overlap:
+$`a_{\Phi}(\sigma c) = a_{\Phi}(c\sigma)`. -/
 theorem overlap_mul_starRingAut (Φ : CMType E) (σ : RingAut ℂ) :
     overlap Φ (σ * starRingAut) = overlap Φ (starRingAut * σ) := by
   rw [overlap_def, overlap_def, mul_smul, mul_smul, starRingAut_smul, starRingAut_smul,
@@ -153,14 +170,15 @@ theorem overlap_mul_starRingAut (Φ : CMType E) (σ : RingAut ℂ) :
 
 /-! ### The conjugacy average -/
 
-/-- The **conjugacy-averaged overlap** `a⁰_Φ(σ)`: the mean of `a_Ψ(σ)` over the CM types `Ψ` in
-the `Aut(ℂ)`-orbit of `Φ`. This is the normalised conjugacy sum `|G|⁻¹ ∑_{τ ∈ G} a_Φ(τστ⁻¹)`
-over any finite Galois quotient `G` of `Aut(ℂ)` through which the action on the embeddings of `E`
-factors (`TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`). -/
+/-- The *conjugacy-averaged overlap* $`a^0_{\Phi}(\sigma)`: the mean of $`a_{\Psi}(\sigma)` over the
+CM types $`\Psi` in the $`\operatorname{Aut}(\mathbb{C})`-orbit of {lean}`Φ`. This is the normalised
+conjugacy sum $`|G|^{-1} \sum_{\tau \in G} a_{\Phi}(\tau\sigma\tau^{-1})` over any finite Galois
+quotient $`G` of $`\operatorname{Aut}(\mathbb{C})` through which the action on the embeddings of
+{lean}`E` factors ({forward}`TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum`). -/
 noncomputable def averageOverlap (Φ : CMType E) (σ : RingAut ℂ) : ℚ :=
   (∑ᶠ Ψ ∈ orbit (RingAut ℂ) Φ, (overlap Ψ σ : ℚ)) / (orbit (RingAut ℂ) Φ).ncard
 
-/-- The `Aut(ℂ)`-orbit of a CM type is a nonempty finite set. -/
+/-- The $`\operatorname{Aut}(\mathbb{C})`-orbit of a CM type is a nonempty finite set. -/
 private theorem ncard_orbit_ne_zero [Finite (E →+* ℂ)] (Φ : CMType E) :
     ((orbit (RingAut ℂ) Φ).ncard : ℚ) ≠ 0 :=
   Nat.cast_ne_zero.mpr (Set.ncard_ne_zero_of_mem (mem_orbit_self Φ))
@@ -208,13 +226,14 @@ theorem averageOverlap_induced_ringEquiv {F : Type*} [CommRing F] [StarCompCommu
     Set.ncard_image_of_injective _ hinj, finsum_mem_image hinj.injOn]
   simp only [hcard]
 
-/-- The averaged overlap depends only on the orbit of the type: `a⁰_{τΦ} = a⁰_Φ`. -/
+/-- The averaged overlap depends only on the orbit of the type: $`a^0_{\tau\Phi} = a^0_{\Phi}`. -/
 @[simp]
 theorem averageOverlap_smul (τ : RingAut ℂ) (Φ : CMType E) (σ : RingAut ℂ) :
     averageOverlap (τ • Φ) σ = averageOverlap Φ σ := by
   rw [averageOverlap_def, orbit_smul, averageOverlap_def]
 
-/-- The averaged overlap is a class function: `a⁰_Φ(τστ⁻¹) = a⁰_Φ(σ)`. -/
+/-- The averaged overlap is a class function:
+$`a^0_{\Phi}(\tau\sigma\tau^{-1}) = a^0_{\Phi}(\sigma)`. -/
 @[simp]
 theorem averageOverlap_conj (τ σ : RingAut ℂ) (Φ : CMType E) :
     averageOverlap Φ (τ * σ * τ⁻¹) = averageOverlap Φ σ := by
@@ -224,10 +243,11 @@ theorem averageOverlap_conj (τ σ : RingAut ℂ) (Φ : CMType E) :
   simp_rw [overlap_conj]
   exact MulAction.finsum_mem_orbit_smul τ⁻¹ Φ fun Ψ ↦ (overlap Ψ σ : ℚ)
 
-/-- **The conjugacy average over a finite Galois quotient.** Let `π` map `Aut(ℂ)` to a finite
-group `G` such that every automorphism in the kernel of `π` fixes each embedding of `E`, and let
-`s g` be a lift of each `g ∈ G`. Then `a⁰_Φ(σ) = |G|⁻¹ ∑_{g ∈ G} a_Φ(s(g) σ s(g)⁻¹)`. In
-particular the right side does not depend on the choice of the quotient `G` or of the lifts. -/
+/-- *The conjugacy average over a finite Galois quotient.* Let {lean}`π` map
+$`\operatorname{Aut}(\mathbb{C})` to a finite group {lean}`G` such that every automorphism in the
+kernel of {lean}`π` fixes each embedding of {lean}`E`, and let $`s(g)` be a lift of each $`g \in G`.
+Then $`a^0_{\Phi}(\sigma) = |G|^{-1} \sum_{g \in G} a_{\Phi}(s(g) \sigma s(g)^{-1})`. In particular
+the right side does not depend on the choice of the quotient {lean}`G` or of the lifts. -/
 theorem averageOverlap_eq_inv_card_mul_sum {G : Type*} [Group G] [Fintype G]
     (π : RingAut ℂ →* G) (hπ : ∀ τ, π τ = 1 → ∀ φ : E →+* ℂ, (τ : ℂ →+* ℂ).comp φ = φ)
     {s : G → RingAut ℂ} (hs : ∀ g, π (s g) = g) (Φ : CMType E) (σ : RingAut ℂ) :
@@ -272,7 +292,8 @@ theorem averageOverlap_eq_inv_card_mul_sum {G : Type*} [Group G] [Fintype G]
   field_simp
   linarith [key]
 
-/-- The averaged overlap is invariant under inversion: `a⁰_Φ(σ⁻¹) = a⁰_Φ(σ)`. -/
+/-- The averaged overlap is invariant under inversion:
+$`a^0_{\Phi}(\sigma^{-1}) = a^0_{\Phi}(\sigma)`. -/
 @[simp]
 theorem averageOverlap_inv (Φ : CMType E) (σ : RingAut ℂ) :
     averageOverlap Φ σ⁻¹ = averageOverlap Φ σ := by
@@ -283,7 +304,8 @@ theorem averageOverlap_inv (Φ : CMType E) (σ : RingAut ℂ) :
 theorem averageOverlap_starRingAut (Φ : CMType E) : averageOverlap Φ starRingAut = 0 := by
   simp [averageOverlap_def]
 
-/-- **The complement identity** for the averaged overlap: `a⁰_Φ(σ) + a⁰_Φ(cσ) = #Φ`. -/
+/-- *The complement identity* for the averaged overlap:
+$`a^0_{\Phi}(\sigma) + a^0_{\Phi}(c\sigma) = \#\Phi`. -/
 theorem averageOverlap_add_averageOverlap_starRingAut_mul [Finite (E →+* ℂ)] (Φ : CMType E)
     (σ : RingAut ℂ) :
     averageOverlap Φ σ + averageOverlap Φ (starRingAut * σ) = Nat.card Φ := by
@@ -296,7 +318,7 @@ theorem averageOverlap_add_averageOverlap_starRingAut_mul [Finite (E →+* ℂ)]
         rw [finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _), Finset.sum_const,
           ← Set.ncard_eq_toFinset_card _, nsmul_eq_mul, mul_comm]
 
-/-- The averaged overlap at the identity is `d = #Φ`. -/
+/-- The averaged overlap at the identity is $`d = \#\Phi`. -/
 @[simp]
 theorem averageOverlap_one [Finite (E →+* ℂ)] (Φ : CMType E) :
     averageOverlap Φ 1 = Nat.card Φ := by
@@ -305,7 +327,7 @@ theorem averageOverlap_one [Finite (E →+* ℂ)] (Φ : CMType E) :
 /-! ### The average over all CM types -/
 
 /-- Averaging over orbits does not change the total over all CM types:
-`∑_Φ a⁰_Φ(σ) = ∑_Φ a_Φ(σ)`. -/
+$`\sum_{\Phi} a^0_{\Phi}(\sigma) = \sum_{\Phi} a_{\Phi}(\sigma)`. -/
 theorem finsum_averageOverlap_eq_finsum_overlap [Finite (E →+* ℂ)] (σ : RingAut ℂ) :
     ∑ᶠ Φ : CMType E, averageOverlap Φ σ = ∑ᶠ Φ : CMType E, (overlap Φ σ : ℚ) := by
   classical
@@ -334,9 +356,10 @@ theorem finsum_averageOverlap_eq_finsum_overlap [Finite (E →+* ℂ)] (σ : Rin
 
 omit [StarCompCommute E] in
 open scoped Classical in
-/-- The number of CM types containing two embeddings `φ` and `ψ`, uniformly in the relative
-position of `ψ`: a quarter of all types when `ψ ∉ {φ, star φ}`, half when `ψ = φ`, none when
-`ψ = star φ`. -/
+/-- The number of CM types containing two embeddings {lean}`φ` and {lean}`ψ`, uniformly in the
+relative position of {lean}`ψ`: a quarter of all types when
+{lean}`ψ ∉ ({φ, star φ} : Set (E →+* ℂ))`, half when $`\psi = \varphi`, none when
+{lean}`ψ = star φ`. -/
 private theorem four_mul_ncard_mem_and_mem_eq [Finite (E →+* ℂ)] (Φ : CMType E)
     (φ ψ : E →+* ℂ) :
     (4 * {Ψ : CMType E | φ ∈ Ψ ∧ ψ ∈ Ψ}.ncard : ℚ) =
@@ -360,9 +383,10 @@ private theorem four_mul_ncard_mem_and_mem_eq [Finite (E →+* ℂ)] (Φ : CMTyp
       push_cast
       ring
 
-/-- The total overlap `∑_Φ a_Φ(σ)` over all `2^d` CM types of a ring with `2d` complex
-embeddings, in terms of the number `fix(σ)` of embeddings fixed by `σ` and the number
-`swap(σ)` of embeddings that `σ` sends to their conjugate. -/
+/-- The total overlap $`\sum_{\Phi} a_{\Phi}(\sigma)` over all $`2^d` CM types of a ring with $`2d`
+complex embeddings, in terms of the number $`\operatorname{fix}(\sigma)` of embeddings fixed by
+{lean}`σ` and the number $`\operatorname{swap}(\sigma)` of embeddings that {lean}`σ` sends to their
+conjugate. -/
 theorem finsum_overlap [Finite (E →+* ℂ)] [Nonempty (CMType E)] {d : ℕ}
     (hd : Nat.card (E →+* ℂ) = 2 * d) (σ : RingAut ℂ) :
     ∑ᶠ Φ : CMType E, (overlap Φ σ : ℚ) =
@@ -396,12 +420,15 @@ theorem finsum_overlap [Finite (E →+* ℂ)] [Nonempty (CMType E)] {d : ℕ}
   simp [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_boole, Nat.card_eq_fintype_card,
     Fintype.card_subtype, hd]
 
-/-- **The average CM character.** For a ring `E` with `2d` complex embeddings and a CM type,
-such as a CM field of degree `2d`, the averaged overlaps of all `2^d` CM types sum to
-`2^(d-2) (2d + fix(σ) - swap(σ))`, where `fix(σ)` counts the embeddings `φ` with `σ ∘ φ = φ` and
-`swap(σ)` those with `σ ∘ φ = conj ∘ φ`. For a CM field `E` with maximal real subfield `F`,
-`(fix(σ) - swap(σ)) / 2` is the induced character `Ind_F^ℚ χ_{E/F}` at `σ`, so this reads
-`(2d)⁻¹ ∑_Φ a⁰_Φ = 2^(d-2) (1 + d⁻¹ Ind χ_{E/F})`. -/
+/-- *The average CM character.* For a ring {lean}`E` with $`2d` complex embeddings and a CM type,
+such as a CM field of degree $`2d`, the averaged overlaps of all $`2^d` CM types sum to
+$`2^{d-2} (2d + \operatorname{fix}(\sigma) - \operatorname{swap}(\sigma))`, where
+$`\operatorname{fix}(\sigma)` counts the embeddings $`\varphi` with
+$`\sigma \circ \varphi = \varphi` and $`\operatorname{swap}(\sigma)` those with
+$`\sigma \circ \varphi = \operatorname{conj} \circ \varphi`. For a CM field {lean}`E` with maximal
+real subfield $`F`, $`(\operatorname{fix}(\sigma) - \operatorname{swap}(\sigma)) / 2` is the induced
+character $`\operatorname{Ind}_F^{\mathbb{Q}} \chi_{E/F}` at {lean}`σ`, so this reads
+$`(2d)^{-1} \sum_{\Phi} a^0_{\Phi} = 2^{d-2} (1 + d^{-1} \operatorname{Ind} \chi_{E/F})`. -/
 theorem finsum_averageOverlap [Finite (E →+* ℂ)] [Nonempty (CMType E)] {d : ℕ}
     (hd : Nat.card (E →+* ℂ) = 2 * d) (σ : RingAut ℂ) :
     ∑ᶠ Φ : CMType E, averageOverlap Φ σ =

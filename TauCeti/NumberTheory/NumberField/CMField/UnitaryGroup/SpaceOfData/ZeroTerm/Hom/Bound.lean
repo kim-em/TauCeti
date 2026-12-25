@@ -8,27 +8,34 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Hom
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Vacuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute sums of theta values of rational matrix slices
 
-Let `D` split `V` over `V₀` along `p`, let `T` be a framed hermitian space, and write `ω` for
-the pair Weil representation on the space of data of `Hom(V, T)`. Wiener's bound for the
-induced splitting gives a uniform estimate for the sum of absolute values of the theta
-terms of `ω(g, h) f` over any family of distinct rational matrices. The estimate uses only the
-operator norm of the representation for the trivial characters. Its constant is independent
-of both points and of the choice of characters and family.
+Let $`D` split $`V` over $`V_0` along $`p`, let $`T` be a framed hermitian space, and write
+$`\omega` for the pair Weil representation on the space of data of $`\operatorname{Hom}(V, T)`.
+Wiener's bound for the induced splitting gives a uniform estimate for the sum of absolute values of
+the theta terms of $`\omega(g, h) f` over any family of distinct rational matrices. The estimate
+uses only the operator norm of the representation for the trivial characters. Its constant is
+independent of both points and of the choice of characters and family.
 
-The estimate in `TauCeti.IsotropicSplitting.exists_tsum_enorm_apply_homSlice_pairWeilRep_le`
-allows the reindexing `x ↦ δ x` when moving the target point by a rational isometry `δ`.
+The estimate in
+{forward}`TauCeti.IsotropicSplitting.exists_tsum_enorm_apply_homSlice_pairWeilRep_le` allows the
+reindexing $`x \mapsto \delta x` when moving the target point by a rational isometry $`\delta`.
 
 ## Attribution
 
-Adapted from the estimate for the moved datum in
-`New.Space.Splitting.exists_tsum_thetaTerm_le` in `src/Lib/Weil/DualPair/ThetaIntegrals.lean`
-(lines 142–162) of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Adapted from the estimate for the moved datum in the source's lemma bounding the sum of theta terms
+in [src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals] (lines 142–162) of the community
+Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -50,12 +57,11 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ n' p : Type*
   {θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ} {θ₀ : W.spaceOfData (pairSigns s' s₀) →L[ℂ] ℂ}
   {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- If the slices of the induced splitting obey the mixed law, the sum of the absolute theta
-values of the slices of `ω(g,h) f` at `x_T⁻¹ ξ`, over any family of distinct rational matrices
-`ξ`, is at most `C ‖ω_{1,1}(g,h)‖ ‖f‖`. Here `ω_{1,1}` uses the trivial characters.
-One may take the family to be all rational matrices.
-The mixed law for theta functionals is supplied by
-`TauCeti.IsotropicSplitting.isMixedLaw_slice`. -/
+/-- If the slices of the induced splitting obey the mixed law, the sum of the absolute theta values
+of the slices of $`\omega(g,h) f` at $`x_T^{-1} \xi`, over any family of distinct rational matrices
+$`\xi`, is at most $`C \|\omega_{1,1}(g,h)\| \|f\|`. Here $`\omega_{1,1}` uses the trivial
+characters. One may take the family to be all rational matrices. The mixed law for theta functionals
+is supplied by {name}`TauCeti.IsotropicSplitting.isMixedLaw_slice`. -/
 theorem exists_tsum_enorm_apply_homSlice_pairWeilRep_le
     (hD : (D.homSource T).IsMixedLaw W ((D.homSource T).slice W μ θ θ₀)) :
     ∃ C : NNReal, ∀ {ι : Type*} (X : ι ↪ Matrix n' p E)

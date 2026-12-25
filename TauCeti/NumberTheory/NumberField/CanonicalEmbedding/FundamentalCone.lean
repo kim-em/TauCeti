@@ -8,49 +8,61 @@ module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
 import TauCeti.RingTheory.ClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit orbits and fundamental-cone points of ideal lattices
 
-Let `I` be an invertible fractional ideal of a number field `K`. Every nonzero ideal `𝔟` of `𝓞 K`
-in the inverse ideal class `[I]⁻¹` has `𝔟 * I` principal, with a generator whose image under
-`mixedEmbedding K` lies in Mathlib's `NumberField.mixedEmbedding.fundamentalCone K`; since the cone
-is a fundamental domain for the units of `𝓞 K` modulo torsion, each such `𝔟` contributes one
-`(𝓞 K)ˣ`-orbit of nonzero lattice points and `w = #μ(K)` points in the cone. Mathlib records the
-integral-ideal cone correspondence fibre by fibre of the norm
-(`NumberField.mixedEmbedding.fundamentalCone.idealSetEquivNorm`).
+Let $`I` be an invertible fractional ideal of a number field $`K`. Every nonzero ideal
+$`\mathfrak{b}` of $`\mathcal{O} K` in the inverse ideal class $`[I]^{-1}` has
+$`\mathfrak{b} \cdot I` principal, with a generator whose image under
+$`\operatorname{mixedEmbedding}(K)` lies in Mathlib's
+{name}`NumberField.mixedEmbedding.fundamentalCone` of $`K`; since the cone is a fundamental domain
+for the units of $`\mathcal{O} K` modulo torsion, each such $`\mathfrak{b}` contributes one
+$`(\mathcal{O} K)^x`-orbit of nonzero lattice points and $`w = \#\mu(K)` points in the cone. Mathlib
+records the integral-ideal cone correspondence fibre by fibre of the norm
+({name}`NumberField.mixedEmbedding.fundamentalCone.idealSetEquivNorm`).
 
 This file records the norm-unrestricted unit-orbit and fundamental-cone parametrizations for the
-lattice `idealLattice K I` of any invertible fractional ideal `I`, together with the bridge to
-Mathlib's `idealSet K J` for a nonzero integral ideal `J`:
+lattice $`\operatorname{idealLattice}(K, I)` of any invertible fractional ideal $`I`, together with
+the bridge to Mathlib's $`\operatorname{idealSet}(K, J)` for a nonzero integral ideal $`J`:
 
-* `coneGen I 𝔟`: for a nonzero integral ideal `𝔟` of class `(ClassGroup.mk K I)⁻¹`, a chosen
-  nonzero generator of `𝔟 * I` lying in `I` whose canonical embedding lies in `fundamentalCone K`.
-* `idealLatticeNeZeroEquiv I`: bijection between `{𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 =
-  (ClassGroup.mk K I)⁻¹} × (𝓞 K)ˣ` and `{x : idealLattice K I // x ≠ 0}` parametrizing the nonzero
-  points of `σ(I)` by unit orbits of cone generators.
-* `idealLatticeFundamentalConeEquiv I`: bijection between `{𝔟 : (Ideal (𝓞 K))⁰ //
-  ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹} × torsion K` and `{x : idealLattice K I //
-  (x : mixedSpace K) ∈ fundamentalCone K}` parametrizing the fundamental-cone points of `σ(I)`.
-* `idealSetEquivIdealLatticeFundamentalCone K J`: identification of `idealSet K J` with the
-  fundamental-cone points of `idealLattice K (FractionalIdeal.mk0 K J)`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.coneGen` I 𝔟: for a nonzero integral ideal
+  $`\mathfrak{b}` of class $`[I]^{-1}`, a chosen nonzero generator of $`\mathfrak{b} \cdot I` lying
+  in $`I` whose canonical embedding lies in $`\operatorname{fundamentalCone}(K)`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.idealLatticeNeZeroEquiv` I: bijection between
+  $`\{\mathfrak{b} \in (\operatorname{Ideal}(\mathcal{O} K))^0 \mid [\mathfrak{b}] = [I]^{-1}\}
+  \times (\mathcal{O} K)^\times` and
+  $`\{x \in \operatorname{idealLattice}(K, I) \mid x \ne 0\}` parametrizing the nonzero points of
+  $`\sigma(I)` by unit orbits of cone generators.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.idealLatticeFundamentalConeEquiv` I:
+  bijection between
+  $`\{\mathfrak{b} \in (\operatorname{Ideal}(\mathcal{O} K))^0 \mid [\mathfrak{b}] = [I]^{-1}\}
+  \times \operatorname{torsion}(K)`
+  and $`\{x \in \operatorname{idealLattice}(K, I) \mid x \in \operatorname{fundamentalCone}(K)\}`
+  parametrizing the fundamental-cone points of $`\sigma(I)`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.idealSetEquivIdealLatticeFundamentalCone` K
+  J: identification of $`\operatorname{idealSet}(K, J)` with the fundamental-cone points of
+  $`\operatorname{idealLattice}(K, \operatorname{FractionalIdeal.mk0}(K, J))`.
 
 ## Main declarations
 
-* `NumberField.mixedEmbedding.fundamentalCone.coneGen`,
-  `NumberField.mixedEmbedding.fundamentalCone.idealLatticeNeZeroEquiv`,
-  `NumberField.mixedEmbedding.fundamentalCone.idealLatticeFundamentalConeEquiv`,
-  `NumberField.mixedEmbedding.fundamentalCone.idealSetEquivIdealLatticeFundamentalCone`.
-* `NumberField.mixedEmbedding.fundamentalCone.natCard_unitSMul_eq_torsionOrder`: a point of
-  nonzero norm is `u • a`, with `a` a point of the cone and `u` a unit, for exactly `w` pairs
-  `(a, u)`.
-* `NumberField.mixedEmbedding.fundamentalCone.mem_iff_norm_ne_zero_of_rank_eq_zero`: in unit
-  rank `0`, as for `ℚ` and the imaginary quadratic fields, the cone is the set of points of nonzero
-  norm.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.coneGen`,
+  {forward}`NumberField.mixedEmbedding.fundamentalCone.idealLatticeNeZeroEquiv`,
+  {forward}`NumberField.mixedEmbedding.fundamentalCone.idealLatticeFundamentalConeEquiv`,
+  {forward}`NumberField.mixedEmbedding.fundamentalCone.idealSetEquivIdealLatticeFundamentalCone`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.natCard_unitSMul_eq_torsionOrder`: a point of
+  nonzero norm is $`u \cdot a`, with $`a` a point of the cone and $`u` a unit, for exactly $`w`
+  pairs $`(a, u)`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.mem_iff_norm_ne_zero_of_rank_eq_zero`: in
+  unit rank $`0`, as for $`\mathbb{Q}` and the imaginary quadratic fields, the cone is the set of
+  points of nonzero norm.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, (5.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, (5.3).
 -/
 
 public section
@@ -63,8 +75,8 @@ namespace NumberField.mixedEmbedding.fundamentalCone
 
 variable {K : Type*} [Field K] [NumberField K] {J : (Ideal (𝓞 K))⁰}
 
-/-- `idealSet K J` is canonically equivalent to the subtype of points of
-`idealLattice K (FractionalIdeal.mk0 K J)` lying in `fundamentalCone K`. -/
+/-- {lean}`idealSet K J` is canonically equivalent to the subtype of points of
+{lean}`idealLattice K (FractionalIdeal.mk0 K J)` lying in {lean}`fundamentalCone K`. -/
 noncomputable def idealSetEquivIdealLatticeFundamentalCone (K : Type*) [Field K] [NumberField K]
     (J : (Ideal (𝓞 K))⁰) :
     idealSet K J ≃
@@ -75,7 +87,8 @@ noncomputable def idealSetEquivIdealLatticeFundamentalCone (K : Type*) [Field K]
       (fun x : mixedSpace K ↦ x ∈ idealLattice K (FractionalIdeal.mk0 K J))
       (fun x : mixedSpace K ↦ x ∈ fundamentalCone K)).symm
 
-/-- `idealSetEquivIdealLatticeFundamentalCone` preserves the underlying point of `mixedSpace K`. -/
+/-- {name}`idealSetEquivIdealLatticeFundamentalCone` preserves the underlying point of
+{lean}`mixedSpace K`. -/
 @[simp]
 theorem coe_idealSetEquivIdealLatticeFundamentalCone (a : idealSet K J) :
     ((idealSetEquivIdealLatticeFundamentalCone K J a :
@@ -84,8 +97,9 @@ theorem coe_idealSetEquivIdealLatticeFundamentalCone (a : idealSet K J) :
 
 /-! ### Unit-orbit parametrization of a fractional-ideal lattice -/
 
-/-- Every nonzero integral ideal `𝔟` in the inverse class `[I]⁻¹` admits a nonzero generator `a` of
-`𝔟 * I` lying in `I` whose canonical embedding lies in `fundamentalCone K`. -/
+/-- Every nonzero integral ideal {lean}`𝔟` in the inverse class $`[I]^{-1}` admits a nonzero
+generator $`a` of $`\mathfrak{b} \cdot I` lying in {lean}`I` whose canonical embedding lies in
+{lean}`fundamentalCone K`. -/
 theorem exists_coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     ∃ a : K, a ≠ 0 ∧ a ∈ (I : FractionalIdeal (𝓞 K)⁰ K) ∧
@@ -108,38 +122,38 @@ theorem exists_coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
       (hspan ▸ mul_le_of_le_one_left' FractionalIdeal.coeIdeal_le_one)
   · rwa [mixedEmbedding_units_smul]
 
-/-- For `𝔟` in `[I]⁻¹`, a chosen nonzero generator of `𝔟 * I` in `I` whose canonical embedding lies
-in `fundamentalCone K`. -/
+/-- For {lean}`𝔟` in $`[I]^{-1}`, a chosen nonzero generator of $`\mathfrak{b} \cdot I` in {lean}`I`
+whose canonical embedding lies in {lean}`fundamentalCone K`. -/
 noncomputable def coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) : K :=
   (exists_coneGen I 𝔟).choose
 
-/-- `coneGen I 𝔟` is nonzero. -/
+/-- {lean}`coneGen I 𝔟` is nonzero. -/
 theorem coneGen_ne_zero (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     coneGen I 𝔟 ≠ 0 :=
   (exists_coneGen I 𝔟).choose_spec.1
 
-/-- `coneGen I 𝔟` belongs to `I`. -/
+/-- {lean}`coneGen I 𝔟` belongs to {lean}`I`. -/
 theorem coneGen_mem (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     coneGen I 𝔟 ∈ (I : FractionalIdeal (𝓞 K)⁰ K) :=
   (exists_coneGen I 𝔟).choose_spec.2.1
 
-/-- `𝔟 * I` is the principal fractional ideal generated by `coneGen I 𝔟`. -/
+/-- $`\mathfrak{b} \cdot I` is the principal fractional ideal generated by {lean}`coneGen I 𝔟`. -/
 theorem mul_eq_spanSingleton_coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     (𝔟.val.val : FractionalIdeal (𝓞 K)⁰ K) * (I : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.spanSingleton (𝓞 K)⁰ (coneGen I 𝔟) :=
   (exists_coneGen I 𝔟).choose_spec.2.2.1
 
-/-- The canonical embedding of `coneGen I 𝔟` lies in `fundamentalCone K`. -/
+/-- The canonical embedding of {lean}`coneGen I 𝔟` lies in {lean}`fundamentalCone K`. -/
 theorem mixedEmbedding_coneGen_mem (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     mixedEmbedding K (coneGen I 𝔟) ∈ fundamentalCone K :=
   (exists_coneGen I 𝔟).choose_spec.2.2.2
 
-/-- The mixed norm of `mixedEmbedding K (coneGen I 𝔟)` is `N(𝔟) * N(I)`. -/
+/-- The mixed norm of {lean}`mixedEmbedding K (coneGen I 𝔟)` is $`N(\mathfrak{b}) \cdot N(I)`. -/
 theorem norm_mixedEmbedding_coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}) :
     mixedEmbedding.norm (mixedEmbedding K (coneGen I 𝔟)) =
@@ -150,7 +164,8 @@ theorem norm_mixedEmbedding_coneGen (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     rw [mul_eq_spanSingleton_coneGen, FractionalIdeal.absNorm_span_singleton]
   rw [norm_eq_norm, hq, map_mul, FractionalIdeal.coeIdeal_absNorm, Rat.cast_mul, Rat.cast_natCast]
 
-/-- Every nonzero element `a ∈ I` is a unit multiple `u • coneGen I 𝔟` for some `𝔟` in `[I]⁻¹`. -/
+/-- Every nonzero element $`a \in I` is a unit multiple
+$`u \cdot \operatorname{coneGen}(I, \mathfrak{b})` for some $`\mathfrak{b}` in $`[I]^{-1}`. -/
 theorem exists_unit_smul_coneGen_eq (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {a : K}
     (ha : a ∈ (I : FractionalIdeal (𝓞 K)⁰ K)) (ha0 : a ≠ 0) :
     ∃ 𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹},
@@ -175,8 +190,9 @@ theorem exists_unit_smul_coneGen_eq (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {a :
     rw [← mul_eq_spanSingleton_coneGen, ← hmul]
   exact ⟨𝔟, FractionalIdeal.spanSingleton_eq_spanSingleton.mp hspan⟩
 
-/-- **Unit-orbit parametrization of `idealLattice K I`.** Bijection between pairs `(𝔟, u)` with
-`𝔟` in `[I]⁻¹` and `u : (𝓞 K)ˣ` and the nonzero points of `idealLattice K I`. -/
+/-- *Unit-orbit parametrization of {lean}`idealLattice K I`.* Bijection between pairs
+$`(\mathfrak{b}, u)` with $`\mathfrak{b}` in $`[I]^{-1}` and $`u : (\mathcal{O} K)^x` and the
+nonzero points of {lean}`idealLattice K I`. -/
 noncomputable def idealLatticeNeZeroEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹} × (𝓞 K)ˣ ≃
       {x : idealLattice K I // x ≠ 0} := by
@@ -215,7 +231,8 @@ noncomputable def idealLatticeNeZeroEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ
     refine ⟨(𝔟, u), Subtype.ext (Subtype.ext ?_)⟩
     simp only [← mixedEmbedding_units_smul, hu]
 
-/-- `idealLatticeNeZeroEquiv` sends `(𝔟, u)` to `u • mixedEmbedding K (coneGen I 𝔟)`. -/
+/-- {name}`idealLatticeNeZeroEquiv` sends $`(\mathfrak{b}, u)` to
+$`u \cdot \operatorname{mixedEmbedding}(K, \operatorname{coneGen}(I, \mathfrak{b}))`. -/
 @[simp]
 theorem coe_idealLatticeNeZeroEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (p : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹} × (𝓞 K)ˣ) :
@@ -223,9 +240,9 @@ theorem coe_idealLatticeNeZeroEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
       p.2 • mixedEmbedding K (coneGen I p.1) :=
   (rfl)
 
-/-- **Fundamental-cone parametrization of `idealLattice K I`.** Bijection between pairs `(𝔟, ζ)`
-with `𝔟` in `[I]⁻¹` and `ζ : Units.torsion K` and the points of `idealLattice K I` lying in
-`fundamentalCone K`. -/
+/-- *Fundamental-cone parametrization of {lean}`idealLattice K I`.* Bijection between pairs
+$`(\mathfrak{b}, \zeta)` with $`\mathfrak{b}` in $`[I]^{-1}` and $`\zeta` in {lean}`Units.torsion K`
+and the points of {lean}`idealLattice K I` lying in {lean}`fundamentalCone K`. -/
 noncomputable def idealLatticeFundamentalConeEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹} × Units.torsion K ≃
       {x : idealLattice K I // (x : mixedSpace K) ∈ fundamentalCone K} where
@@ -249,7 +266,8 @@ noncomputable def idealLatticeFundamentalConeEquiv (I : (FractionalIdeal (𝓞 K
     dsimp only
     simp only [Prod.mk.eta, Equiv.apply_symm_apply, Subtype.coe_eta]
 
-/-- `idealLatticeFundamentalConeEquiv` sends `(𝔟, ζ)` to `ζ • mixedEmbedding K (coneGen I 𝔟)`. -/
+/-- {name}`idealLatticeFundamentalConeEquiv` sends $`(\mathfrak{b}, \zeta)` to
+$`\zeta \cdot \operatorname{mixedEmbedding}(K, \operatorname{coneGen}(I, \mathfrak{b}))`. -/
 @[simp]
 theorem coe_idealLatticeFundamentalConeEquiv (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (p : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹} × Units.torsion K) :
@@ -257,9 +275,9 @@ theorem coe_idealLatticeFundamentalConeEquiv (I : (FractionalIdeal (𝓞 K)⁰ K
       (p.2 : (𝓞 K)ˣ) • mixedEmbedding K (coneGen I p.1) := by
   simp only [idealLatticeFundamentalConeEquiv, Equiv.coe_fn_mk, coe_idealLatticeNeZeroEquiv]
 
-/-- **The unit multiples of the points of the cone.** A point `x` of nonzero norm is `u • a`, with
-`a` a point of the fundamental cone and `u` a unit, for exactly `w = #μ(K)` pairs `(a, u)`: the
-units `u` with `u⁻¹ • x` in the cone form a coset of the torsion. -/
+/-- *The unit multiples of the points of the cone.* A point {lean}`x` of nonzero norm is
+$`u \cdot a`, with $`a` a point of the fundamental cone and $`u` a unit, for exactly $`w = \#\mu(K)`
+pairs $`(a, u)`: the units $`u` with $`u^{-1} \cdot x` in the cone form a coset of the torsion. -/
 theorem natCard_unitSMul_eq_torsionOrder {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) :
     Nat.card {p : fundamentalCone K × (𝓞 K)ˣ // p.2 • (p.1 : mixedSpace K) = x} =
       torsionOrder K := by
@@ -279,7 +297,7 @@ theorem natCard_unitSMul_eq_torsionOrder {x : mixedSpace K} (hx : mixedEmbedding
     refine ⟨⟨_, hζ⟩, Subtype.ext (Prod.ext (Subtype.ext ?_) ?_)⟩ <;>
       simp only [inv_mul_cancel_right, ← hp, inv_smul_smul, inv_inv]
 
-/-- **The cone in unit rank `0`.** When the unit rank is `0`, as for `ℚ` and the imaginary
+/-- *The cone in unit rank $`0`.* When the unit rank is $`0`, as for $`\mathbb{Q}` and the imaginary
 quadratic fields, there is no logarithmic condition to impose, and the fundamental cone is the set
 of points of nonzero norm. -/
 theorem mem_iff_norm_ne_zero_of_rank_eq_zero (hr : Units.rank K = 0) (x : mixedSpace K) :

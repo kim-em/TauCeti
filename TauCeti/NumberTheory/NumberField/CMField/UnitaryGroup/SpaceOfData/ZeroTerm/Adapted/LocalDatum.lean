@@ -13,52 +13,67 @@ import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.HasLaw
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.Analysis.Complex.Circle.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of local data at an adapted point
 
-Let `E` be a CM field with Weil data `W`, `A` a set of finite places disjoint from its conjugate,
-and `π : 𝔸_f → F` a ring homomorphism reading `A` (`TauCeti.ReadsAt O A π`), for instance the
-projection to the product `F` of the completions at a finite set `A`, with integers `O`. For a
-Fock vector `v` of the real coordinates and a locally constant function `Ψ` with compact support on
-`Fⁿ`, the **local datum** `v ⊗ ((Ψ ∘ π)·vac)` (`TauCeti.WeilData.localDatum`) is the real
-insertion of `v` into the vacuum named by `x ↦ Ψ (π ∘ x)` above `A`.
+Let $`E` be a CM field with Weil data $`W`, $`A` a set of finite places disjoint from its conjugate,
+and $`\pi : \mathbb{A}_f \to F` a ring homomorphism reading $`A`
+($`\operatorname{ReadsAt}(O, A, \pi)`), for instance the projection to the product $`F` of the
+completions at a finite set $`A`, with integers $`O`. For a Fock vector $`v` of the real coordinates
+and a locally constant function $`\Psi` with compact support on $`F^n`, the *local datum*
+$`v \otimes ((\Psi \circ \pi) \cdot \mathrm{vac})` ({forward}`TauCeti.WeilData.localDatum`) is the
+real insertion of $`v` into the vacuum named by $`x \mapsto \Psi (\pi \circ x)` above $`A`.
 
-Let `D` be an isotropic splitting of `V` over `V₀` along `p`, `g` adapted to `t ∈ GL_p(𝔸)` with
-frames `F` seen from `g` and scaled by `t`, and `T_ξ` a family with the mixed law of `D`, `T_0 ≠ 0`,
-with `T_0(ω(g) vac) = c vac₀`. If `Ψ` factors in the finite frames read through `π`, that is
-`Ψ(F_f^π(π z, w, y)) = Π_i 1_O(w_i) f_i(w_i) · Ψ₀(y)`, then the slice of the local datum at the
-point `κ(a, z)` of `𝔸^p` is a scalar times the local datum of `Ψ₀` and of the value `v[a]` of `v` in
-the real mixed model of `g`:
+Let $`D` be an isotropic splitting of $`V` over $`V_0` along $`p`, $`g` adapted to
+$`t \in \operatorname{GL}_p(\mathbb{A})` with frames $`F` seen from $`g` and scaled by $`t`, and
+$`T_{\xi}` a family with the mixed law of $`D`, $`T_0 \ne 0`, with
+$`T_0(\omega(g)\,\mathrm{vac}) = c\,\mathrm{vac}_0`. If $`\Psi` factors in the finite frames read
+through $`\pi`, that is $`\Psi(F_f^{\pi}(\pi z, w, y)) = \Pi_i 1_O(w_i) f_i(w_i) \cdot \Psi_0(y)`,
+then the slice of the local datum at the point $`\kappa(a, z)` of $`\mathbb{A}^p` is a scalar times
+the local datum of $`\Psi_0` and of the value $`v[a]` of $`v` in the real mixed model of $`g`:
 
-`T_{(t⁻¹)* κ(a, z)}(ω(g)(v ⊗ (Ψ ∘ π)·vac)) =
-  c_z Π_i ∫_O ψ_F(π(star z_i) w) f_i(w) dμ(w) · v[a] ⊗ (Ψ₀ ∘ π)·vac₀`,
+$`T_{(t^{-1})^* \kappa(a, z)}(\omega(g)(v \otimes (\Psi \circ \pi) \cdot \mathrm{vac})) = c_z \Pi_i \int_O \psi_F(\pi(\operatorname{star}(z_i)) w) f_i(w)\, d\mu(w) \cdot v[a] \otimes (\Psi_0 \circ \pi) \cdot \mathrm{vac}_0`,
 
-where `c_z = c` if `z` is integral at every place outside `A ∪ conj A` and `0` otherwise,
-`ψ_F = ψ₀ ∘ σ` is the character of `F` induced by `π` (`TauCeti.ReadsAt.addChar`), and `μ` is any
-left invariant measure on `F` with `μ O = 1`. The integral over the frame variable in the
-slice of a named datum (`TauCeti.IsotropicSplitting.sliceDatum`) is carried to `F^p` by `π`
-(`TauCeti.ReadsAt.measurePreserving_comp`), where it factors over the coordinates.
+where $`c_z = c` if $`z` is integral at every place outside $`A \cup \operatorname{conj}(A)` and
+$`0` otherwise, $`\psi_F = \psi_0 \circ \sigma` is the character of $`F` induced by $`\pi`
+({name}`TauCeti.ReadsAt.addChar`), and $`\mu` is any left invariant measure on $`F` with
+$`\mu O = 1`. The integral over the frame variable in the slice of a named datum
+({name}`TauCeti.IsotropicSplitting.sliceDatum`) is carried to $`F^p` by $`\pi`
+({name}`TauCeti.ReadsAt.measurePreserving_comp`), where it factors over the coordinates.
 
 ## Main definitions
 
-* `TauCeti.WeilData.localDatum`: the local datum `v ⊗ ((Ψ ∘ π)·vac)`.
+* {forward}`TauCeti.WeilData.localDatum`: the local datum
+  $`v \otimes ((\Psi \circ \pi) \cdot \mathrm{vac})`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.sliceDatum_comp_eq_prod_setIntegral_smul`: the slice of the function
-  `x ↦ Ψ (π ∘ x)` is `Π_i ∫_O ψ_F(π(star z_i) w) f_i(w) dμ(w)` times `x ↦ Ψ₀ (π ∘ x)`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_localDatum`: the slice of a local datum.
+* {forward}`TauCeti.IsotropicSplitting.sliceDatum_comp_eq_prod_setIntegral_smul`: the slice of the
+  function $`x \mapsto \Psi (\pi \circ x)` is
+  $`\Pi_i \int_O \psi_F(\pi(\operatorname{star}(z_i)) w) f_i(w)\, d\mu(w)` times
+  $`x \mapsto \Psi_0 (\pi \circ x)`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_localDatum`: the slice of a local
+  datum.
 
 ## References
 
-Ported from `New.Exchange.localDatum` in `src/Lib/Weil/DualPair/ThetaIntegrals.lean` and
-`New.Exchange.ReadsAt.sliceDatum_eq_prod_setIntegral_smul` and `New.Exchange.slice_localDatum` in
-`src/Lib/Weil/MixedModel/Slices.lean` of https://github.com/leanprover-community/riemann-hypothesis
-at commit `bc0e48a9c6` (Apache 2.0, descended from https://github.com/lsernau/grh-lean). The source
-treats the slices at the point `1` for the fixed volume on a semilocal field; here `T` is any family
-with the mixed law at any adapted point, and `μ` any left invariant measure with
-`μ O = 1`.
+Ported from the source's definition of the local datum in
+[src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals] and the source's lemma on the slice of a
+function read at a set of places and the source's lemma on the slice of the local datum in
+[src/Lib/Weil/MixedModel/Slices.lean][Slices] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source treats the slices at the point $`1` for the fixed
+volume on a semilocal field; here $`T` is any family with the mixed law at any adapted point, and
+$`\mu` any left invariant measure with $`\mu O = 1`.
+
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[Slices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/Slices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -78,9 +93,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   {π : 𝔸ᶠ[E] →+* F}
 
 variable (s : n → ℤˣ) in
-/-- The **local datum** `v ⊗ ((Ψ ∘ π)·vac)`: the real insertion of the Fock vector `v` into the
-vacuum named by the function `x ↦ Ψ (π ∘ x)` above `A`, for `π` reading `A`, `A` disjoint from
-its conjugate and `Ψ` locally constant with compact support on `Fⁿ`. -/
+/-- The *local datum* $`v \otimes ((\Psi \circ \pi) \cdot \mathrm{vac})`: the real insertion of the
+Fock vector {lean}`v` into the vacuum named by the function $`x \mapsto \Psi (\pi \circ x)` above
+{lean}`A`, for {lean}`π` reading {lean}`A`, {lean}`A` disjoint from its conjugate and {lean}`Ψ`
+locally constant with compact support on $`F^n`. -/
 def localDatum (hc : indicatorOne (K := E) A * star (indicatorOne (K := E) A) = 0)
     (h : ReadsAt O A π) (Ψ : LocallyConstant.compactlySupported ℂ (n → F) ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s)) : W.spaceOfData s :=
@@ -90,7 +106,7 @@ def localDatum (hc : indicatorOne (K := E) A * star (indicatorOne (K := E) A) = 
         (LocallyConstant.mem_compactlySupported.1 Ψ.property))⟩ (W.dataVacuum s))
 
 variable (s : n → ℤˣ) in
-/-- The defining formula of `TauCeti.WeilData.localDatum`. -/
+/-- The defining formula of {name}`TauCeti.WeilData.localDatum`. -/
 theorem localDatum_def (hc : indicatorOne (K := E) A * star (indicatorOne (K := E) A) = 0)
     (h : ReadsAt O A π) (Ψ : LocallyConstant.compactlySupported ℂ (n → F) ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s)) :
@@ -116,12 +132,15 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {π : 𝔸ᶠ[E] →+* F} (μ : Measure F) [μ.IsAddLeftInvariant]
 
 open scoped Classical in
-/-- **The slice of a function read through `π`.** Let `π` read `A`, and `μ` be a left invariant
-measure on `F` with `μ O = 1`. Suppose that the continuous function `Ψ` on `Fⁿ` factors
-in the finite frames `F_f` of `D` seen from `g` and scaled by `t`, read through `π`, at the points
-with first part `π ∘ x`: `Ψ(F_f^π(π ∘ x, w, y)) = Π_i 1_O(w_i) f_i(w_i) · Ψ₀(y)`. Then the slice
-of `u ↦ Ψ (π ∘ u)` at `x` is `Π_i ∫_O ψ_F(π(star x_i) w) f_i(w) dμ(w)` times `y ↦ Ψ₀ (π ∘ y)`, with
-`ψ_F` the character of `F` induced by `π`. -/
+/-- *The slice of a function read through {lean}`π`.* Let {lean}`π` read {lean}`A`, and {lean}`μ` be
+a left invariant measure on {lean}`F` with {lean}`μ O = 1`. Suppose that the continuous function
+{lean}`Ψ` on $`F^n` factors in the finite frames $`F_f` of {lean}`D` seen from {lean}`g` and scaled
+by {lean}`t`, read through {lean}`π`, at the points with first part $`\pi \circ x`:
+$`\Psi(F_f^{\pi}(\pi \circ x, w, y)) = \Pi_i 1_O(w_i) f_i(w_i) \cdot \Psi_0(y)`. Then the slice of
+$`u \mapsto \Psi (\pi \circ u)` at {lean}`x` is
+$`\Pi_i \int_O \psi_F(\pi(\operatorname{star}(x_i)) w) f_i(w)\, d\mu(w)` times
+$`y \mapsto \Psi_0 (\pi \circ y)`, with $`\psi_F` the character of {lean}`F` induced by {lean}`π`.
+-/
 theorem sliceDatum_comp_eq_prod_setIntegral_smul (h : ReadsAt O A π) (hμ : μ O = 1)
     {Ψ : (n → F) → ℂ} (hΨ : Continuous Ψ) (Ψ₀ : (n₀ → F) → ℂ) (f : p → F → ℂ) (x : p → 𝔸ᶠ[E])
     (h_prod : ∀ (y : n₀ → F) (w : p → F),
@@ -185,16 +204,19 @@ variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveR
 
 include h₄ h₇ in
 open scoped Classical in
-/-- **The slice of a local datum.** Let `T` have the mixed law of `D`, `T_0 ≠ 0`, `g` be adapted to
-`t`, and `T_0(ω(g) vac) = c vac₀`. Let `π` read `A`, with `A` disjoint from its conjugate, and `μ`
-be a left invariant measure on `F` with `μ O = 1`. Suppose that `Ψ` factors in the finite
-frames `F_f` of `D` seen from `g` and scaled by `t`, read through `π`, at the points with first
-part `π ∘ z`: `Ψ(F_f^π(π ∘ z, w, y)) = Π_i 1_O(w_i) f_i(w_i) · Ψ₀(y)`. Then
-`T_{(t⁻¹)* κ(a, z)}(ω(g)(v ⊗ (Ψ ∘ π)·vac))` is
-`c_z Π_i ∫_O ψ_F(π(star z_i) w) f_i(w) dμ(w)` times the local datum `v[a] ⊗ (Ψ₀ ∘ π)·vac₀`, where
-`c_z = c` if `z` is integral at every place outside `A ∪ conj A` and `0` otherwise, `ψ_F` is the
-character of `F` induced by `π`, and `v[a]` is the value of `v` at `a` in the real mixed model
-of `g`. -/
+/-- *The slice of a local datum.* Let {lean}`T` have the mixed law of {lean}`D`, $`T_0 \ne 0`,
+{lean}`g` be adapted to {lean}`t`, and $`T_0(\omega(g)\,\mathrm{vac}) = c\,\mathrm{vac}_0`. Let
+{lean}`π` read {lean}`A`, with {lean}`A` disjoint from its conjugate, and {lean}`μ` be a left
+invariant measure on {lean}`F` with {lean}`μ O = 1`. Suppose that {lean}`Ψ` factors in the finite
+frames $`F_f` of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`, read through {lean}`π`, at
+the points with first part $`\pi \circ z`:
+$`\Psi(F_f^{\pi}(\pi \circ z, w, y)) = \Pi_i 1_O(w_i) f_i(w_i) \cdot \Psi_0(y)`. Then
+$`T_{(t^{-1})^* \kappa(a, z)}(\omega(g)(v \otimes (\Psi \circ \pi) \cdot \mathrm{vac}))` is
+$`c_z \Pi_i \int_O \psi_F(\pi(\operatorname{star}(z_i)) w) f_i(w)\, d\mu(w)` times the local datum
+$`v[a] \otimes (\Psi_0 \circ \pi) \cdot \mathrm{vac}_0`, where $`c_z = c` if {lean}`z` is integral
+at every place outside $`A \cup \operatorname{conj}(A)` and $`0` otherwise, $`\psi_F` is the
+character of {lean}`F` induced by {lean}`π`, and $`v[a]` is the value of {lean}`v` at {lean}`a` in
+the real mixed model of {lean}`g`. -/
 theorem IsAdapted.apply_dataWeilRep_localDatum [DecidableEq (InfinitePlace E)]
     (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0)
     (hc : indicatorOne (K := E) A * star (indicatorOne (K := E) A) = 0) (h : ReadsAt O A π)

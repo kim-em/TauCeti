@@ -9,26 +9,39 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Identification of the Euclidean Minkowski space of `ℚ` with `ℝ`
+# Identification of the Euclidean Minkowski space of $`\mathbb{Q}` with $`\mathbb{R}`
 
-The field `ℚ` has a unique infinite place `Rat.infinitePlace`, which is real, and no complex places.
-Evaluating at `Rat.infinitePlace` identifies `NumberField.mixedEmbedding.euclidean.mixedSpace ℚ`
-isometrically with `ℝ` (`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal`),
-sending the canonical embedding of `q : ℚ` to `(q : ℝ)` and identifying
-`NumberField.mixedEmbedding.euclidean.integerLattice ℚ` with `ℤ`.
+The field $`\mathbb{Q}` has a unique infinite place {name}`Rat.infinitePlace`, which is real, and no
+complex places. Evaluating at {name}`Rat.infinitePlace` identifies
+{lean}`NumberField.mixedEmbedding.euclidean.mixedSpace ℚ` isometrically with $`\mathbb{R}`
+({forward}`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal`), sending the
+canonical embedding of $`q : \mathbb{Q}` to $`(q : \mathbb{R})` and identifying
+{lean}`NumberField.mixedEmbedding.euclidean.integerLattice ℚ` with $`\mathbb{Z}`.
 
 ## Main definitions and results
 
-* `TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal`: the canonical linear
-  isometry `NumberField.mixedEmbedding.euclidean.mixedSpace ℚ ≃ₗᵢ[ℝ] ℝ`, with evaluation lemmas
-  `mixedSpaceRatEquivReal_apply` and `mixedSpaceRatEquivReal_symm_apply`.
-* `TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal_toMixed_symm_mixedEmbedding`:
-  `mixedSpaceRatEquivReal` sends `(toMixed ℚ).symm (mixedEmbedding ℚ q)` to `(q : ℝ)`.
-* `TauCeti.NumberField.mixedEmbedding.euclidean.mem_integerLattice_rat_iff`: a point of
-  `euclidean.mixedSpace ℚ` belongs to `euclidean.integerLattice ℚ` iff its image under
-  `mixedSpaceRatEquivReal` is an integer.
+* {forward}`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal`: the canonical
+  $`\mathbb{R}`-linear isometric equivalence from
+  {lean}`NumberField.mixedEmbedding.euclidean.mixedSpace ℚ` to $`\mathbb{R}`, with evaluation
+  lemmas
+  {forward (full := TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal_apply)}`mixedSpaceRatEquivReal_apply`
+  and
+  {forward (full := TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal_symm_apply)}`mixedSpaceRatEquivReal_symm_apply`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal_toMixed_symm_mixedEmbedding`:
+  {forward (full := TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal)}`mixedSpaceRatEquivReal`
+  sends
+  {forward_lean (ns := NumberField.mixedEmbedding.euclidean)}`(toMixed ℚ).symm (mixedEmbedding ℚ q)`
+  to $`(q : \mathbb{R})`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.euclidean.mem_integerLattice_rat_iff`: a point of
+  {forward_lean (ns := NumberField.mixedEmbedding)}`euclidean.mixedSpace ℚ` belongs to
+  {forward_lean (ns := NumberField.mixedEmbedding)}`euclidean.integerLattice ℚ` iff its image under
+  {forward (full := TauCeti.NumberField.mixedEmbedding.euclidean.mixedSpaceRatEquivReal)}`mixedSpaceRatEquivReal`
+  is an integer.
 -/
 
 public section
@@ -40,7 +53,8 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti.NumberField.mixedEmbedding.euclidean
 
-/-- The linear equivalence `mixedSpace ℚ ≃ₗ[ℝ] ℝ` given by evaluation at `Rat.infinitePlace`. -/
+/-- The linear equivalence {lean}`mixedSpace ℚ ≃ₗ[ℝ] ℝ` given by evaluation at
+{name}`Rat.infinitePlace`. -/
 private def mixedRatEquivReal : mixedSpace ℚ ≃ₗ[ℝ] ℝ where
   toFun x := x.1 ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩
   map_add' _ _ := rfl
@@ -53,8 +67,8 @@ private def mixedRatEquivReal : mixedSpace ℚ ≃ₗ[ℝ] ℝ where
   right_inv _ := rfl
 
 open Classical in
-/-- The canonical linear isometry identifying `euclidean.mixedSpace ℚ` with `ℝ` via the unique
-infinite place of `ℚ`. -/
+/-- The canonical linear isometry identifying {lean}`euclidean.mixedSpace ℚ` with $`\mathbb{R}` via
+the unique infinite place of $`\mathbb{Q}`. -/
 def mixedSpaceRatEquivReal : NumberField.mixedEmbedding.euclidean.mixedSpace ℚ ≃ₗᵢ[ℝ] ℝ :=
   { (NumberField.mixedEmbedding.euclidean.toMixed ℚ).toLinearEquiv.trans mixedRatEquivReal with
     norm_map' x := by
@@ -72,7 +86,7 @@ def mixedSpaceRatEquivReal : NumberField.mixedEmbedding.euclidean.mixedSpace ℚ
       simp [mixedRatEquivReal] }
 
 open Classical in
-/-- `mixedSpaceRatEquivReal` evaluates the real coordinate at `Rat.infinitePlace`. -/
+/-- {name}`mixedSpaceRatEquivReal` evaluates the real coordinate at {name}`Rat.infinitePlace`. -/
 @[simp]
 theorem mixedSpaceRatEquivReal_apply (x : NumberField.mixedEmbedding.euclidean.mixedSpace ℚ) :
     mixedSpaceRatEquivReal x =
@@ -81,8 +95,8 @@ theorem mixedSpaceRatEquivReal_apply (x : NumberField.mixedEmbedding.euclidean.m
   simp [mixedSpaceRatEquivReal, mixedRatEquivReal]
 
 open Classical in
-/-- The inverse of `mixedSpaceRatEquivReal` embeds `r : ℝ` with mixed-space coordinates
-`(fun _ ↦ r, isEmptyElim)`. -/
+/-- The inverse of {name}`mixedSpaceRatEquivReal` embeds $`r : \mathbb{R}` with mixed-space
+coordinates {lean}`((fun _ ↦ r, isEmptyElim) : NumberField.mixedEmbedding.mixedSpace ℚ)`. -/
 @[simp]
 theorem mixedSpaceRatEquivReal_symm_apply (r : ℝ) :
     mixedSpaceRatEquivReal.symm r =
@@ -90,15 +104,16 @@ theorem mixedSpaceRatEquivReal_symm_apply (r : ℝ) :
   mixedSpaceRatEquivReal.injective (by simp)
 
 open Classical in
-/-- `mixedSpaceRatEquivReal` sends the canonical embedding of `q : ℚ` to `(q : ℝ)`. -/
+/-- {name}`mixedSpaceRatEquivReal` sends the canonical embedding of $`q : \mathbb{Q}` to
+$`(q : \mathbb{R})`. -/
 theorem mixedSpaceRatEquivReal_toMixed_symm_mixedEmbedding (q : ℚ) :
     mixedSpaceRatEquivReal
         ((NumberField.mixedEmbedding.euclidean.toMixed ℚ).symm (mixedEmbedding ℚ q)) = (q : ℝ) := by
   simp
 
 open Classical in
-/-- A point of `euclidean.mixedSpace ℚ` lies in `euclidean.integerLattice ℚ` if and only if its
-image in `ℝ` under `mixedSpaceRatEquivReal` is an integer. -/
+/-- A point of {lean}`euclidean.mixedSpace ℚ` lies in {lean}`euclidean.integerLattice ℚ` if and only
+if its image in $`\mathbb{R}` under {name}`mixedSpaceRatEquivReal` is an integer. -/
 theorem mem_integerLattice_rat_iff (x : NumberField.mixedEmbedding.euclidean.mixedSpace ℚ) :
     x ∈ NumberField.mixedEmbedding.euclidean.integerLattice ℚ ↔
       ∃ z : ℤ, mixedSpaceRatEquivReal x = z := by

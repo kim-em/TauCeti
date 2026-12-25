@@ -7,26 +7,31 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of nonreal complex embeddings
 
-A complex embedding `φ : K →+* ℂ` of a field that is not real
-(`NumberField.ComplexEmbedding.IsReal`) takes a value whose square has negative real part. A real
-embedding has no such value, since then every `φ β` is real. For the same reason the image of a
-`ℚ`-basis `v₀, v₁` of `K` under a nonreal embedding is an `ℝ`-basis of `ℂ`: otherwise all of `φ(K)`,
-which contains `1`, would lie on one real line through `0`. This is how a fractional ideal of an
-imaginary quadratic order becomes a lattice in `ℂ`.
+A complex embedding $`\varphi`, a ring homomorphism from $`K` to $`\mathbb{C}`, of a field that is
+not real ({name}`NumberField.ComplexEmbedding.IsReal`) takes a value whose square has negative real
+part. A real embedding has no such value, since then every $`\varphi \beta` is real. For the same
+reason the image of a $`\mathbb{Q}`-basis $`v_0, v_1` of $`K` under a nonreal embedding is an
+$`\mathbb{R}`-basis of $`\mathbb{C}`: otherwise all of $`\varphi(K)`, which contains $`1`, would lie
+on one real line through $`0`. This is how a fractional ideal of an imaginary quadratic order
+becomes a lattice in $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_re_sq_neg_of_not_isReal`: a complex embedding that is not real takes
-  a value whose square has negative real part.
-* `TauCeti.NumberField.exists_im_algebraMap_ne_zero_of_not_isReal`: a nonreal embedding takes a
-  nonreal value on every ring `A` whose fraction field is `K`, for instance on every order of a
-  number field `K`.
-* `TauCeti.NumberField.linearIndependent_real_of_span_rat_eq_top`: a nonreal embedding sends two
-  elements spanning `K` over `ℚ` to two `ℝ`-linearly independent complex numbers.
+* {forward}`TauCeti.NumberField.exists_re_sq_neg_of_not_isReal`: a complex embedding that is not
+  real takes a value whose square has negative real part.
+* {forward}`TauCeti.NumberField.exists_im_algebraMap_ne_zero_of_not_isReal`: a nonreal embedding
+  takes a nonreal value on every ring $`A` whose fraction field is $`K`, for instance on every order
+  of a number field $`K`.
+* {forward}`TauCeti.NumberField.linearIndependent_real_of_span_rat_eq_top`: a nonreal embedding
+  sends two elements spanning $`K` over $`\mathbb{Q}` to two $`\mathbb{R}`-linearly independent
+  complex numbers.
 -/
 
 public section
@@ -57,9 +62,9 @@ theorem exists_re_sq_neg_of_not_isReal {φ : K →+* ℂ} (hφ : ¬ ComplexEmbed
     Complex.sub_im, Complex.ratCast_im, sub_zero]
   nlinarith [sq_abs ((φ γ).re - q), sq_abs (φ γ).im]
 
-/-- A nonreal embedding takes a nonreal value on every ring `A` whose fraction field is `K`: if `φ`
-were real on `A`, it would be real on the quotients `a / b` of elements of `A`, which are all of
-`K`. -/
+/-- A nonreal embedding takes a nonreal value on every ring {lean}`A` whose fraction field is
+{lean}`K`: if {lean}`φ` were real on {lean}`A`, it would be real on the quotients $`a / b` of
+elements of {lean}`A`, which are all of {lean}`K`. -/
 theorem exists_im_algebraMap_ne_zero_of_not_isReal (A : Type*) [CommRing A] [Algebra A K]
     [IsFractionRing A K] {φ : K →+* ℂ} (hφ : ¬ ComplexEmbedding.IsReal φ) :
     ∃ a : A, (φ (algebraMap A K a)).im ≠ 0 := by
@@ -69,8 +74,9 @@ theorem exists_im_algebraMap_ne_zero_of_not_isReal (A : Type*) [CommRing A] [Alg
   rw [ComplexEmbedding.conjugate_coe_eq, Complex.conj_eq_iff_im]
   simp [Complex.div_im, h a, h b]
 
-/-- **A `ℚ`-basis of `K` gives an `ℝ`-basis of `ℂ`.** If `σ` is not real and `v₀, v₁` span `K`
-over `ℚ`, then `σ v₀` and `σ v₁` are linearly independent over `ℝ`. -/
+/-- *A $`\mathbb{Q}`-basis of {lean}`K` gives an $`\mathbb{R}`-basis of $`\mathbb{C}`.* If {lean}`σ`
+is not real and $`v_0, v_1` span {lean}`K` over $`\mathbb{Q}`, then {lean}`σ v₀` and {lean}`σ v₁`
+are linearly independent over $`\mathbb{R}`. -/
 theorem linearIndependent_real_of_span_rat_eq_top [CharZero K] {σ : K →+* ℂ}
     (hσ : ¬ ComplexEmbedding.IsReal σ) {v₀ v₁ : K} (hv : Submodule.span ℚ {v₀, v₁} = ⊤) :
     LinearIndependent ℝ ![σ v₀, σ v₁] := by

@@ -22,7 +22,7 @@ normalized theta functional for the new frame for any right-invariant probabilit
 
 Compare the source's composition lemma for theta functionals, New.Space.IsThetaFunctional.comp, in
 [src/Lib/Weil/Construction/AdelicRepresentation.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Construction/AdelicRepresentation.lean)
-and the source's theta-moving lemma, New.Space.theta_move, in
+and the source's theta-moving lemma, [New.Space.theta\_move][CanonicalTheta-170], in
 [src/Lib/Weil/Construction/CanonicalTheta.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Construction/CanonicalTheta.lean)
 of https://github.com/leanprover-community/riemann-hypothesis (commit
 [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, from https://github.com/lsernau/grh-lean at
@@ -32,6 +32,7 @@ independently by applying
 to the frame coordinates.
 
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[CanonicalTheta-170]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/CanonicalTheta.lean#L170
 -/
 
 public section

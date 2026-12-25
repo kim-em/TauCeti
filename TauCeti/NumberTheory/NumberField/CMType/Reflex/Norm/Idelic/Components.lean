@@ -9,25 +9,30 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Basic
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Finite
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Infinite
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite and finite components of the idelic reflex norm
 
-Let `Φ` be a CM type on a number field `E` and `k ⊆ ℂ` a number field containing the reflex
-field. The idelic reflex norm `𝔸_kˣ → 𝔸_Eˣ` (`TauCeti.CMType.idelicReflexNorm`) is the product of
-the reflex norm on infinite ideles (`TauCeti.CMType.infiniteIdelicReflexNorm`) and the reflex norm
-on finite ideles (`TauCeti.CMType.finiteIdelicReflexNorm`) along `𝔸_L = 𝔸_{L,∞} × 𝔸_{L,f}`,
-because the transported reflex norm is natural in `R` (`TauCeti.CMType.reflexNormUnitsCongr_map`)
-and the base change of adeles is the product of the base changes of infinite and finite adeles
-(`TauCeti.GlobalNumberFields.fst_adeleBaseChangeAlgEquiv_ofCommRight`,
-`TauCeti.GlobalNumberFields.snd_adeleBaseChangeAlgEquiv_ofCommRight`).
+Let $`\Phi` be a CM type on a number field $`E` and $`k \subseteq \mathbb{C}` a number field
+containing the reflex field. The idelic reflex norm $`\mathbb{A}_k^x \to \mathbb{A}_E^x`
+({name}`TauCeti.CMType.idelicReflexNorm`) is the product of the reflex norm on infinite ideles
+({name}`TauCeti.CMType.infiniteIdelicReflexNorm`) and the reflex norm on finite ideles
+({name}`TauCeti.CMType.finiteIdelicReflexNorm`) along
+$`\mathbb{A}_L = \mathbb{A}_{L,\infty} \times \mathbb{A}_{L,f}`, because the transported reflex norm
+is natural in $`R` ({name}`TauCeti.CMType.reflexNormUnitsCongr_map`) and the base change of adeles
+is the product of the base changes of infinite and finite adeles
+({name}`TauCeti.GlobalNumberFields.fst_adeleBaseChangeAlgEquiv_ofCommRight`,
+{name}`TauCeti.GlobalNumberFields.snd_adeleBaseChangeAlgEquiv_ofCommRight`).
 
 ## Main results
 
-* `TauCeti.CMType.fst_idelicReflexNorm`: the infinite component of the idelic reflex norm is the
-  reflex norm on infinite ideles of the infinite component.
-* `TauCeti.CMType.toFiniteIdele_idelicReflexNorm`: the finite component of the idelic reflex norm
-  is the reflex norm on finite ideles of the finite component.
+* {forward}`TauCeti.CMType.fst_idelicReflexNorm`: the infinite component of the idelic reflex norm
+  is the reflex norm on infinite ideles of the infinite component.
+* {forward}`TauCeti.CMType.toFiniteIdele_idelicReflexNorm`: the finite component of the idelic
+  reflex norm is the reflex norm on finite ideles of the finite component.
 -/
 
 public section
@@ -48,9 +53,9 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ} [
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The infinite component of the idelic reflex norm.** The infinite component of
-`N_{k,Φ}(a)` for an idele `a` of `k` is the reflex norm on infinite ideles of the infinite
-component of `a`. -/
+/-- *The infinite component of the idelic reflex norm.* The infinite component of $`N_{k,\Phi}(a)`
+for an idele {lean}`a` of {lean}`k` is the reflex norm on infinite ideles of the infinite component
+of {lean}`a`. -/
 @[simp]
 theorem fst_idelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) (a : IdeleGroup (𝓞 k) k) :
     (Φ.idelicReflexNorm hk a : AdeleRing (𝓞 E) E).1 =
@@ -64,8 +69,9 @@ theorem fst_idelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) (a : Id
   rw [coe_reflexNormUnitsCongr_apply, coe_reflexNormUnitsCongr_apply, MonoidHom.coe_fst] at h
   rw [coe_idelicReflexNorm_apply, coe_infiniteIdelicReflexNorm_apply, h]
 
-/-- **The finite component of the idelic reflex norm.** The finite component of `N_{k,Φ}(a)` for
-an idele `a` of `k` is the reflex norm on finite ideles of the finite component of `a`. -/
+/-- *The finite component of the idelic reflex norm.* The finite component of $`N_{k,\Phi}(a)` for
+an idele {lean}`a` of {lean}`k` is the reflex norm on finite ideles of the finite component of
+{lean}`a`. -/
 @[simp]
 theorem toFiniteIdele_idelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : IdeleGroup (𝓞 k) k) :

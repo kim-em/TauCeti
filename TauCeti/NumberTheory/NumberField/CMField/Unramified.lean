@@ -13,39 +13,46 @@ import TauCeti.NumberTheory.NumberField.CMField.ResidueField
 import TauCeti.RingTheory.Ideal.Inertia
 import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of a CM field over its maximal real subfield
 
-Let `K` be a CM field with maximal real subfield `K⁺` and complex conjugation `x ↦ conj x`. The
-Galois group of `K / K⁺` is `{1, conj}`, so `K / K⁺` is unramified at a prime `w` of `𝓞 K` exactly
-when `conj` is not in the inertia group of `w`, that is when `conj x - x ∉ w` for some `x ∈ 𝓞 K`
-(`NumberField.IsCMField.isUnramifiedAt_iff_exists_sub_notMem`). This holds at every prime not fixed
-by conjugation (`Ideal.exists_sub_notMem_of_map_ne`), since the inertia group lies
+Let $`K` be a CM field with maximal real subfield $`K^+` and complex conjugation
+$`x \mapsto \operatorname{conj}(x)`. The Galois group of $`K / K^+` is
+$`\{1, \operatorname{conj}\}`, so $`K / K^+` is unramified at a prime $`w` of $`\mathcal{O} K`
+exactly when $`\operatorname{conj}` is not in the inertia group of $`w`, that is when
+$`\operatorname{conj}(x) - x \notin w` for some $`x \in \mathcal{O} K`
+({forward}`NumberField.IsCMField.isUnramifiedAt_iff_exists_sub_notMem`). This holds at every prime
+not fixed by conjugation ({name}`Ideal.exists_sub_notMem_of_map_ne`), since the inertia group lies
 in the decomposition group.
 
-When `K` contains a primitive fourth and a primitive seventh root of unity, for instance a
-primitive `5040`-th root of unity, conjugation acts nontrivially on the residue field of every
-prime it fixes (`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`).
-So then `K / K⁺` is unramified at every finite place
-(`NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`). This is what makes every unit of a
-completion of `K⁺` a local norm from `K`.
+When $`K` contains a primitive fourth and a primitive seventh root of unity, for instance a
+primitive $`5040`-th root of unity, conjugation acts nontrivially on the residue field of every
+prime it fixes ({name}`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`).
+So then $`K / K^+` is unramified at every finite place
+({forward}`NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`). This is what makes every unit
+of a completion of $`K^+` a local norm from $`K`.
 
-For a cyclotomic field `K = ℚ(ζ)` it suffices to test `ζ`, since `ζ` generates `𝓞 K`
-(`NumberField.IsCMField.isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot`). In particular a
-prime-power cyclotomic field ramifies over `K⁺` at the prime `(ζ - 1)` above `p`
-(`NumberField.IsCMField.not_isUnramifiedAt_span_zeta_sub_one`).
+For a cyclotomic field $`K = \mathbb{Q}(\zeta)` it suffices to test $`\zeta`, since $`\zeta`
+generates $`\mathcal{O} K`
+({forward}`NumberField.IsCMField.isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot`). In particular a
+prime-power cyclotomic field ramifies over $`K^+` at the prime $`(\zeta - 1)` above $`p`
+({forward}`NumberField.IsCMField.not_isUnramifiedAt_span_zeta_sub_one`).
 
 ## Main results
 
-* `NumberField.IsCMField.isUnramifiedAt_iff_exists_sub_notMem`: `K / K⁺` is unramified at `w`
-  exactly when conjugation moves some integer modulo `w`.
-* `NumberField.IsCMField.isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot`: for `K = ℚ(ζ)` it is
-  enough to test `x = ζ`.
-* `NumberField.IsCMField.not_isUnramifiedAt_span_zeta_sub_one`: `ℚ(ζ_{p^(k+1)})` ramifies over its
-  maximal real subfield at `(ζ - 1)`.
-* `NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`: a CM field containing a primitive
-  fourth and a primitive seventh root of unity is unramified over `K⁺` at every finite place.
+* {forward}`NumberField.IsCMField.isUnramifiedAt_iff_exists_sub_notMem`: $`K / K^+` is unramified at
+  $`w` exactly when conjugation moves some integer modulo $`w`.
+* {forward}`NumberField.IsCMField.isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot`: for
+  $`K = \mathbb{Q}(\zeta)` it is enough to test $`x = \zeta`.
+* {forward}`NumberField.IsCMField.not_isUnramifiedAt_span_zeta_sub_one`:
+  $`\mathbb{Q}(\zeta_{p^{k+1}})` ramifies over its maximal real subfield at $`(\zeta - 1)`.
+* {forward}`NumberField.IsCMField.isUnramifiedAt_of_isPrimitiveRoot`: a CM field containing a
+  primitive fourth and a primitive seventh root of unity is unramified over $`K^+` at every finite
+  place.
 -/
 
 public section
@@ -58,9 +65,9 @@ variable {K : Type*} [Field K] [NumberField K] [IsCMField K]
 
 local notation3 "K⁺" => maximalRealSubfield K
 
-/-- **Unramifiedness of a CM field over `K⁺`.** A CM field `K` is unramified over its maximal real
-subfield at a prime `w` of `𝓞 K` exactly when complex conjugation moves some integer modulo `w`:
-`conj x - x ∉ w` for some `x ∈ 𝓞 K`. -/
+/-- *Unramifiedness of a CM field over $`K^+`.* A CM field {lean}`K` is unramified over its maximal
+real subfield at a prime {lean}`w` of {lean}`𝓞 K` exactly when complex conjugation moves some
+integer modulo {lean}`w`: $`\operatorname{conj}(x) - x \notin w` for some $`x \in \mathcal{O} K`. -/
 theorem isUnramifiedAt_iff_exists_sub_notMem (w : Ideal (𝓞 K)) [w.IsPrime] :
     Algebra.IsUnramifiedAt (𝓞 K⁺) w ↔ ∃ x, ringOfIntegersComplexConj K x - x ∉ w := by
   -- conjugation acts on `𝓞 K` by `ringOfIntegersComplexConj`
@@ -77,9 +84,9 @@ theorem isUnramifiedAt_iff_exists_sub_notMem (w : Ideal (𝓞 K)) [w.IsPrime] :
     rintro rfl
     exact hx (hmem.1 hσ x)
 
-/-- **A CM field with fourth and seventh roots of unity is unramified over `K⁺`.** If the CM field
-`K` contains a primitive fourth and a primitive seventh root of unity, for instance a primitive
-`5040`-th root of unity, then `K / K⁺` is unramified at every prime of `𝓞 K`. -/
+/-- *A CM field with fourth and seventh roots of unity is unramified over $`K^+`.* If the CM field
+{lean}`K` contains a primitive fourth and a primitive seventh root of unity, for instance a
+primitive $`5040`-th root of unity, then $`K / K^+` is unramified at every prime of {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_of_isPrimitiveRoot {ζ₄ ζ₇ : K} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) (w : Ideal (𝓞 K)) [w.IsPrime] :
     Algebra.IsUnramifiedAt (𝓞 K⁺) w := by
@@ -88,9 +95,9 @@ theorem isUnramifiedAt_of_isPrimitiveRoot {ζ₄ ζ₇ : K} (h₄ : IsPrimitiveR
   · exact (two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot h₄ h₇ w hw).2
   · exact Ideal.exists_sub_notMem_of_map_ne (σ := (ringOfIntegersComplexConj K).toRingEquiv) hw
 
-/-- **Unramifiedness of a cyclotomic CM field over `K⁺`.** If `K = ℚ(ζ)` for a primitive `n`-th
-root of unity `ζ`, then `K / K⁺` is unramified at a prime `w` of `𝓞 K` exactly when
-`conj ζ - ζ ∉ w`. -/
+/-- *Unramifiedness of a cyclotomic CM field over $`K^+`.* If $`K = \mathbb{Q}(\zeta)` for a
+primitive {lean}`n`-th root of unity {lean}`ζ`, then $`K / K^+` is unramified at a prime {lean}`w`
+of {lean}`𝓞 K` exactly when $`\operatorname{conj}(\zeta) - \zeta \notin w`. -/
 theorem isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot {n : ℕ} [NeZero n]
     [IsCyclotomicExtension {n} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ n) (w : Ideal (𝓞 K))
     [w.IsPrime] :
@@ -112,9 +119,9 @@ theorem isUnramifiedAt_iff_sub_notMem_of_isPrimitiveRoot {n : ℕ} [NeZero n]
   rintro rfl
   exact h hσ
 
-/-- **A prime-power cyclotomic field ramifies over `K⁺` above `p`.** For a primitive
-`p ^ (k + 1)`-th root of unity `ζ` generating `K`, the prime `(ζ - 1)` of `𝓞 K` is ramified over
-`K⁺`. -/
+/-- *A prime-power cyclotomic field ramifies over $`K^+` above {lean}`p`.* For a primitive
+$`p^{k + 1}`-th root of unity {lean}`ζ` generating {lean}`K`, the prime $`(\zeta - 1)` of
+{lean}`𝓞 K` is ramified over $`K^+`. -/
 theorem not_isUnramifiedAt_span_zeta_sub_one {p k : ℕ} [Fact p.Prime]
     [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ (k + 1))) :
     ¬ Algebra.IsUnramifiedAt (𝓞 K⁺) (Ideal.span {hζ.toInteger - 1}) := by

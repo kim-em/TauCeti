@@ -7,41 +7,54 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Levi
 import TauCeti.LinearAlgebra.Matrix.CoordinateSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero term along a coordinate frame
 
-Let `V = (J, x)` be a framed hermitian space of signs `s` on `n`, `p` a decidable predicate on `n`,
-and `D` an isotropic splitting of `V` over `V₀ = (J₀, x₀)` whose isotropic frame `k` is the
-inclusion of the coordinate vectors `{i // p i}`. An element `g ∈ G(s)` is read in rational
-coordinates `x g x⁻¹` (`TauCeti.FramedHermitianSpace.rationalCoords`), at the infinite and at the
-finite places. If these coordinates preserve the span of `k` and agree with `ι (x₀ g₀ x₀⁻¹)` on
-the core modulo that span, then `g` maps the adelic frame `x⁻¹ k` to `x⁻¹ k a`, with `a` the block
-of `x g x⁻¹` on `{i // p i}`, and acts on the core modulo `k` by `g₀`
-(`TauCeti.IsotropicSplitting.smul_kVec_of_k_eq_submatrix_one`,
-`TauCeti.IsotropicSplitting.exists_smul_coreVec_eq_of_k_eq_submatrix_one`). The parabolic law of the
-zero term then gives `ev_D(ω(g) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, with `χ_𝔸 = υ |·|^{−1/2}`
-the adelic character of the Weil data. For integer weights `wt` and the coordinates of positive
-weight: if `x g x⁻¹` agrees in the columns of positive weight with a matrix `C` that is the
-identity at the entries `(i, l)` with `wt i ≤ min 0 (wt l)`, then `det a = det C`.
+Let $`V = (J, x)` be a framed hermitian space of signs $`s` on $`n`, $`p` a decidable predicate on
+$`n`, and $`D` an isotropic splitting of $`V` over $`V_0 = (J_0, x_0)` whose isotropic frame $`k` is
+the inclusion of the coordinate vectors $`\{i \mid p(i)\}`. An element $`g \in G(s)` is read in
+rational coordinates $`x g x^{-1}` ({name}`TauCeti.FramedHermitianSpace.rationalCoords`), at the
+infinite and at the finite places. If these coordinates preserve the span of $`k` and agree with
+$`\iota(x_0 g_0 x_0^{-1})` on the core modulo that span, then $`g` maps the adelic frame $`x^{-1} k`
+to $`x^{-1} k a`, with $`a` the block of $`x g x^{-1}` on $`\{i \mid p(i)\}`, and acts on the core
+modulo $`k` by $`g_0` ({name}`TauCeti.IsotropicSplitting.smul_kVec_of_k_eq_submatrix_one`,
+{name}`TauCeti.IsotropicSplitting.exists_smul_coreVec_eq_of_k_eq_submatrix_one`). The parabolic law
+of the zero term then gives
+$`ev_D(\omega(g) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`, with
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` the adelic character of the Weil data. For integer
+weights $`wt` and the coordinates of positive weight: if $`x g x^{-1}` agrees in the columns of
+positive weight with a matrix $`C` that is the identity at the entries $`(i, l)` with
+$`wt i \le \min 0 (wt l)`, then $`\det a = \det C`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_k_eq_submatrix_one`: the transformation
-  law `ev_D(ω(g) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_posWeight_of_eq_one_of_wt_le_min`: for the
-  coordinates of positive weight, the same law with `det a` replaced by `det C`, for `C` as above.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_k_eq_submatrix_one`: the
+  transformation law
+  $`ev_D(\omega(g) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_posWeight_of_eq_one_of_wt_le_min`:
+  for the coordinates of positive weight, the same law with $`\det a` replaced by $`\det C`, for
+  $`C` as above.
 
 ## References
 
-Ported from `New.Seesaw.zeroTerm_omega_of_inclMatrix` in `src/Lib/Weil/Periods/ConstantTerm.lean`
-of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). The source takes the coordinates of positive
-weight, asks `det C` to be a norm-one idele `u` and writes the scalar as `υ(u)⁻¹`; here `det C` is
-any idele `u` and the scalar is `χ_𝔸(u)⁻¹`, which is `υ(u)⁻¹` when `u` has norm one
-(`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`). As in `TauCeti.IsotropicSplitting.zeroTerm`,
-`θ` is any form invariant under the rational vectors of `V` and `θ₀` any theta functional of `V₀`.
+Ported from the source's lemma on the zero term of the Weil representation along an inclusion matrix
+in [src/Lib/Weil/Periods/ConstantTerm.lean][ConstantTerm] of the community Riemann Hypothesis
+repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). The source takes the coordinates of positive weight, asks
+$`\det C` to be a norm-one idele $`u` and writes the scalar as $`\upsilon(u)^{-1}`; here $`\det C`
+is any idele $`u` and the scalar is $`\chi_{\mathbb{A}}(u)^{-1}`, which is $`\upsilon(u)^{-1}` when
+$`u` has norm one
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data.AdelicChar")}`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`).
+As in {name}`TauCeti.IsotropicSplitting.zeroTerm`, $`\theta` is any form invariant under the
+rational vectors of $`V` and $`\theta_0` any theta functional of $`V_0`.
+
+[ConstantTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Periods/ConstantTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -73,14 +86,16 @@ variable {Φ : CMType E} (W : WeilData Φ)
   (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term along a coordinate frame**: let the frame `k` of `D` be the coordinate vectors
-`{i // p i}`, and let the rational coordinates `x g x⁻¹` of `g` preserve their span and agree with
-`ι (x₀ g₀ x₀⁻¹)` on the core modulo that span, at the infinite and at the finite places. If the
-invertible matrices `a` are the blocks of `x g x⁻¹` on `{i // p i}`, then
-`ev_D(ω(g) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, where `χ_𝔸 = υ |·|^{−1/2}` is the adelic
-character of the Weil data. Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a
-theta functional of `V₀` for a finite right-invariant measure on the core quotient, `μ` is a
-right-invariant measure on `𝔸^{p} / E^{p}`, for the coordinates `{i // p i}`, and `E` contains
+/-- *The zero term along a coordinate frame*: let the frame {name}`k` of {lean}`D` be the coordinate
+vectors {lean}`{i // p i}`, and let the rational coordinates $`x g x^{-1}` of {lean}`g` preserve
+their span and agree with $`\iota(x_0 g_0 x_0^{-1})` on the core modulo that span, at the infinite
+and at the finite places. If the invertible matrices {lean}`a` are the blocks of $`x g x^{-1}` on
+{lean}`{i // p i}`, then
+$`ev_D(\omega(g) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`, where
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data. Here
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a finite right-invariant measure on the core quotient, {lean}`μ` is a right-invariant
+measure on $`\mathbb{A}^p / E^p`, for the coordinates {lean}`{i // p i}`, and {lean}`E` contains
 primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_of_k_eq_submatrix_one
     (hD : D.k = (1 : Matrix n n E).submatrix id Subtype.val)
@@ -109,17 +124,19 @@ theorem zeroTerm_dataWeilRep_of_k_eq_submatrix_one
 
 omit [DecidablePred p] [μ.IsAddRightInvariant] in
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term along the coordinates of positive weight**: let the frame `k` of `D` be the
-coordinate vectors of positive weight `wt`. Let the rational coordinates
-`x g x⁻¹` of `g` agree in the columns of positive weight with a matrix `C` that is the identity at
-the entries `(i, l)` with `wt i ≤ min 0 (wt l)`, with `det C = u`, and let them agree with
-`ι (x₀ g₀ x₀⁻¹)` on the core modulo the span of `k`, at the infinite and at the finite places. Then
-`ev_D(ω(g) f) = χ_𝔸(u)⁻¹ · ω₀(g₀) ev_D(f)`, where `χ_𝔸 = υ |·|^{−1/2}` is the adelic character of
-the Weil data; for a norm-one idele `u` this is `υ(u)⁻¹`
-(`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`). Here `θ` is invariant under the rational
-vectors of `V`, `θ₀` is a theta functional of `V₀` for a finite right-invariant measure on the core
-quotient, `μ` is a right-invariant measure on the quotient of the adelic by the rational vectors
-of positive weight, and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The zero term along the coordinates of positive weight*: let the frame {name}`k` of {lean}`D`
+be the coordinate vectors of positive weight {lean}`wt`. Let the rational coordinates $`x g x^{-1}`
+of {lean}`g` agree in the columns of positive weight with a matrix {lean}`C` that is the identity at
+the entries $`(i, l)` with $`wt i \le \min 0 (wt l)`, with $`\det C = u`, and let them agree with
+$`\iota(x_0 g_0 x_0^{-1})` on the core modulo the span of {name}`k`, at the infinite and at the
+finite places. Then $`ev_D(\omega(g) f) = \chi_{\mathbb{A}}(u)^{-1} \cdot \omega_0(g_0) ev_D(f)`,
+where $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data; for a
+norm-one idele {lean}`u` this is $`\upsilon(u)^{-1}`
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data.AdelicChar")}`TauCeti.WeilData.adelicChar_of_mem_normOneIdeles`).
+Here {lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta
+functional of {lean}`V₀` for a finite right-invariant measure on the core quotient, {lean}`μ` is a
+right-invariant measure on the quotient of the adelic by the rational vectors of positive weight,
+and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_of_posWeight_of_eq_one_of_wt_le_min {wt : n → ℤ}
     (D : IsotropicSplitting V.gram V₀.gram {i // 0 < wt i})
     (μ : Measure ((({i // 0 < wt i} → InfiniteAdeleRing E) × ({i // 0 < wt i} → 𝔸ᶠ[E])) ⧸

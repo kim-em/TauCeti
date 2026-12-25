@@ -13,81 +13,99 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import TauCeti.Analysis.HeisenbergModel.ThetaFunctional.OrthogonalSum
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint.WeilData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero terms and slices along an isotropic splitting
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` of signs `s` over a framed
-hermitian space `V₀` of signs `s₀`, with isotropic frames `k, l` of rank `p` and core `ι`. Let `θ`
-be a bounded form on the space of data `𝒮(V)` invariant under the rational vectors of `V`, `μ` a
-measure on `𝔸^p / E^p`, and `θ₀` a theta functional of `V₀` for a measure `ν₀` on the core
-quotient `𝔸^{n₀} / E^{n₀}`. The **zero term** `ev_D : 𝒮(V) → 𝒮(V₀)` is the bounded map determined
-by its theta values `θ₀(ϱ(y) ev_D f) = ∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)`, the integral running
-over `b ∈ 𝔸^p / E^p`. Its translates `f[ξ] = ev_D(ϱ(x⁻¹ l ξ) f)`, `ξ ∈ 𝔸^p`, along the frame `l`
-are the **slices** of `f`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` of signs $`s` over a framed
+hermitian space $`V_0` of signs $`s_0`, with isotropic frames $`k, l` of rank $`p` and core
+$`\iota`. Let $`\theta` be a bounded form on the space of data $`\mathcal{S}(V)` invariant under the
+rational vectors of $`V`, $`\mu` a measure on $`\mathbb{A}^p / E^p`, and $`\theta_0` a theta
+functional of $`V_0` for a measure $`\nu_0` on the core quotient $`\mathbb{A}^{n_0} / E^{n_0}`. The
+*zero term* $`ev_D : \mathcal{S}(V) \to \mathcal{S}(V_0)` is the bounded map determined by its theta
+values
+$`\theta_0(\varrho(y)\, ev_D f) = \int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)`,
+the integral running over $`b \in \mathbb{A}^p / E^p`. Its translates
+$`f[\xi] = ev_D(\varrho(x^{-1} l \xi) f)`, $`\xi \in \mathbb{A}^p`, along the frame $`l` are the
+*slices* of $`f`.
 
-The zero term exists when `θ` is invariant under the rational vectors of `V`, `μ` is finite, `ν₀`
-is a right-invariant probability measure and `E` contains primitive fourth and seventh roots of
-unity. Its uniqueness, its equivariance along the core and, for a right-invariant `μ` and `θ`
-invariant under the rational vectors of `V`, its invariance along `k` hold whenever `ν₀` is finite
-and right-invariant, without the roots of unity and without `μ` finite.
+The zero term exists when $`\theta` is invariant under the rational vectors of $`V`, $`\mu` is
+finite, $`\nu_0` is a right-invariant probability measure and $`E` contains primitive fourth and
+seventh roots of unity. Its uniqueness, its equivariance along the core and, for a right-invariant
+$`\mu` and $`\theta` invariant under the rational vectors of $`V`, its invariance along $`k` hold
+whenever $`\nu_0` is finite and right-invariant, without the roots of unity and without $`\mu`
+finite.
 
-The adelic vectors `x⁻¹ l a`, `x⁻¹ k b` and `x⁻¹ ι x₀ w` of the splitting
-(`TauCeti.IsotropicSplitting.lVec`, `TauCeti.IsotropicSplitting.kVec`,
-`TauCeti.IsotropicSplitting.coreVec`) and the Heisenberg datum of `V` on them come from
-`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicVectors`.
+The adelic vectors $`x^{-1} l a`, $`x^{-1} k b` and $`x^{-1} \iota x_0 w` of the splitting
+({name}`TauCeti.IsotropicSplitting.lVec`, {name}`TauCeti.IsotropicSplitting.kVec`,
+{name}`TauCeti.IsotropicSplitting.coreVec`) and the Heisenberg datum of $`V` on them come from
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicVectors`.
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.kMean`: the mean `ℓ_D` of `θ` along the frame `k`.
-* `TauCeti.IsotropicSplitting.HasZeroTermValues`: a bounded map `𝒮(V) → 𝒮(V₀)` has the theta
-  values of the zero term.
-* `TauCeti.IsotropicSplitting.zeroTerm`: the zero term `ev_D`.
-* `TauCeti.IsotropicSplitting.slice`: the slices `f ↦ f[ξ]`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw`: the transformation law of a family of slices under the
-  Heisenberg operators of `l`, the core and `k`.
+* {forward}`TauCeti.IsotropicSplitting.kMean`: the mean $`\mathcal{l}_D` of $`\theta` along the
+  frame $`k`.
+* {forward}`TauCeti.IsotropicSplitting.HasZeroTermValues`: a bounded map
+  $`\mathcal{S}(V) \to \mathcal{S}(V_0)` has the theta values of the zero term.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm`: the zero term $`ev_D`.
+* {forward}`TauCeti.IsotropicSplitting.slice`: the slices $`f \mapsto f[\xi]`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw`: the transformation law of a family of slices
+  under the Heisenberg operators of $`l`, the core and $`k`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_hasZeroTermValues`,
-  `TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm`,
-  `TauCeti.IsotropicSplitting.existsUnique_hasZeroTermValues`: for `E` containing primitive
-  fourth and seventh roots of unity, `θ` invariant under the rational vectors of `V`, a finite `μ`
-  and a right-invariant probability measure `ν₀`, the zero term exists, is unique, and has the
-  stated theta values.
-* `TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm_of_exists`,
-  `TauCeti.IsotropicSplitting.zeroTerm_eq_zero_of_not_exists`: for any `θ`, `θ₀` and `μ`, `ev_D`
-  has the stated theta values whenever some bounded map has them, and is `0` otherwise.
-* `TauCeti.IsotropicSplitting.zeroTerm_of_isEmpty`,
-  `TauCeti.IsotropicSplitting.zeroTerm_evalCLM_zero`: over the zero space, for a finite `μ` and a
-  nonzero `θ₀`, the zero term is `f ↦ θ₀(vac)⁻¹ ℓ_D(f) · vac`; for evaluation at the point it is
-  `f ↦ ℓ_D(f) · vac`.
-* `TauCeti.IsotropicSplitting.apply_zeroTerm_dataHeisenbergRep_kVec_add_coreVec`: for any
-  `μ` and `θ₀` and lattice-invariant `θ`, the value `θ₀(ev_D f)` is invariant under rational
-  translations in the span of `k` and the core.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataHeisenbergRep_coreVec`,
-  `TauCeti.IsotropicSplitting.zeroTerm_dataHeisenbergRep_kVec`: for a finite right-invariant
-  `ν₀`, `ev_D` is equivariant along the core and, for a right-invariant `μ` and `θ` invariant
-  under the rational vectors of `V`, invariant along `k`.
-* `TauCeti.IsotropicSplitting.isMixedLaw_slice`: for a right-invariant `μ`, `θ` invariant under
-  the rational vectors of `V` and a finite right-invariant `ν₀`, the slices satisfy the mixed law.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_zero_dataHeisenbergRep_lVec`: a family with the
-  mixed law is determined by its value at `0`, `T_ξ f = T_0(ϱ(x⁻¹ l ξ) f)`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_add`,
-  `TauCeti.IsotropicSplitting.IsMixedLaw.continuous_apply`,
-  `TauCeti.IsotropicSplitting.IsMixedLaw.norm_apply_le`: a family with the mixed law moves along
-  `l`, `T_{ξ+a} f = T_ξ(ϱ(x⁻¹ l a) f)`, so `ξ ↦ T_ξ f` is continuous and `‖T_ξ f‖ ≤ ‖T_0‖ ‖f‖`.
-* `TauCeti.IsotropicSplitting.isMixedLaw_comp_dataHeisenbergRep_lVec`: the translates along `l`
-  of a bounded map invariant along `k` and equivariant along the core have the mixed law.
+* {forward}`TauCeti.IsotropicSplitting.exists_hasZeroTermValues`,
+  {forward}`TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm`,
+  {forward}`TauCeti.IsotropicSplitting.existsUnique_hasZeroTermValues`: for $`E` containing
+  primitive fourth and seventh roots of unity, $`\theta` invariant under the rational vectors of
+  $`V`, a finite $`\mu` and a right-invariant probability measure $`\nu_0`, the zero term exists, is
+  unique, and has the stated theta values.
+* {forward}`TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm_of_exists`,
+  {forward}`TauCeti.IsotropicSplitting.zeroTerm_eq_zero_of_not_exists`: for any $`\theta`,
+  $`\theta_0` and $`\mu`, $`ev_D` has the stated theta values whenever some bounded map has them,
+  and is $`0` otherwise.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_of_isEmpty`,
+  {forward}`TauCeti.IsotropicSplitting.zeroTerm_evalCLM_zero`: over the zero space, for a finite
+  $`\mu` and a nonzero $`\theta_0`, the zero term is
+  $`f \mapsto \theta_0(vac)^{-1} \ell_D(f) \cdot vac`; for evaluation at the point it is
+  $`f \mapsto \ell_D(f) \cdot vac`.
+* {forward}`TauCeti.IsotropicSplitting.apply_zeroTerm_dataHeisenbergRep_kVec_add_coreVec`: for any
+  $`\mu` and $`\theta_0` and lattice-invariant $`\theta`, the value $`\theta_0(ev_D f)` is invariant
+  under rational translations in the span of $`k` and the core.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataHeisenbergRep_coreVec`,
+  {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataHeisenbergRep_kVec`: for a finite
+  right-invariant $`\nu_0`, $`ev_D` is equivariant along the core and, for a right-invariant $`\mu`
+  and $`\theta` invariant under the rational vectors of $`V`, invariant along $`k`.
+* {forward}`TauCeti.IsotropicSplitting.isMixedLaw_slice`: for a right-invariant $`\mu`, $`\theta`
+  invariant under the rational vectors of $`V` and a finite right-invariant $`\nu_0`, the slices
+  satisfy the mixed law.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_zero_dataHeisenbergRep_lVec`: a family with
+  the mixed law is determined by its value at $`0`, $`T_{\xi} f = T_0(\varrho(x^{-1} l \xi) f)`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_add`,
+  {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.continuous_apply`,
+  {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.norm_apply_le`: a family with the mixed law moves
+  along $`l`, $`T_{\xi+a} f = T_{\xi}(\varrho(x^{-1} l a) f)`, so $`\xi \mapsto T_{\xi} f` is
+  continuous and $`\|T_{\xi} f\| \le \|T_0\| \|f\|`.
+* {forward}`TauCeti.IsotropicSplitting.isMixedLaw_comp_dataHeisenbergRep_lVec`: the translates along
+  $`l` of a bounded map invariant along $`k` and equivariant along the core have the mixed law.
 
 ## References
 
-Ported from `src/Lib/Weil/MixedModel/ZeroTerm.lean` (the zero term and the slices) and
-`IsMixedLaw` in `src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source fixes `θ` to be the theta
-functional of `V` and the measure to be the Haar probability measure; here `θ` is any lattice
-invariant form and `μ` any measure, finite or right-invariant where needed.
+Ported from [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] (the zero term and the slices) and
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw)}`IsMixedLaw` in
+[src/Lib/Weil/MixedModel/IsotropicSplitting.lean][IsotropicSplitting] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source fixes $`\theta` to be the theta functional of $`V`
+and the measure to be the Haar probability measure; here $`\theta` is any lattice invariant form and
+$`\mu` any measure, finite or right-invariant where needed.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[IsotropicSplitting]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/IsotropicSplitting.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -110,10 +128,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
     (FramedHermitianSpace.standard E p).rationalVectors.range))
   {θ : W.spaceOfData s →L[ℂ] ℂ} {θ₀ : W.spaceOfData s₀ →L[ℂ] ℂ}
 
-/-! ### The mean along the frame `k` -/
+/-! ### The mean along the frame {name}`k` -/
 
-/-- A form invariant under the rational vectors of `V` is invariant under the rational vectors
-`x⁻¹ k γ`, `γ ∈ E^p`, of the frame `k`. -/
+/-- A form invariant under the rational vectors of {lean}`V` is invariant under the rational vectors
+$`x^{-1} k \gamma`, $`\gamma \in E^p`, of the frame {name}`k`. -/
 theorem apply_dataHeisenbergRep_kVec_of_mem
     (hθ : IsLatticeInvariant V.rationalVectors θ) :
     ∀ γ ∈ (FramedHermitianSpace.standard E p).rationalVectors.range, ∀ f,
@@ -125,15 +143,17 @@ theorem apply_dataHeisenbergRep_kVec_of_mem
 /-! ### The zero term -/
 
 variable (θ θ₀) in
-/-- A bounded map `L : 𝒮(V) → 𝒮(V₀)` **has the theta values of the zero term** if its theta values
-`θ₀(ϱ(y) L f)` are the means `∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)` of the theta values of `f`
-along the frame `k`, the integral running over `b ∈ 𝔸^p / E^p`. -/
+/-- A bounded map $`L : \mathcal{S}(V) \to \mathcal{S}(V_0)` *has the theta values of the zero term*
+if its theta values $`\theta_0(\varrho(y) L f)` are the means
+$`\int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)` of the theta values of $`f`
+along the frame {name}`k`, the integral running over $`b \in \mathbb{A}^p / E^p`. -/
 def HasZeroTermValues (L : W.spaceOfData s →L[ℂ] W.spaceOfData s₀) : Prop :=
   ∀ f y, θ₀ (W.dataHeisenbergRep s₀ y (L f)) =
     ∫ q, θ (W.dataHeisenbergRep s (D.coreVec y + D.kVec (Quotient.out q)) f) ∂μ
 
-/-- A bounded map `L` has the theta values of the zero term iff
-`θ₀(ϱ(y) L f) = ∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)` for all `f` and `y`. -/
+/-- A bounded map {lean}`L` has the theta values of the zero term iff
+$`\theta_0(\varrho(y) L f) = \int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)` for
+all $`f` and $`y`. -/
 theorem hasZeroTermValues_iff {L : W.spaceOfData s →L[ℂ] W.spaceOfData s₀} :
     D.HasZeroTermValues W μ θ θ₀ L ↔ ∀ f y, θ₀ (W.dataHeisenbergRep s₀ y (L f)) =
       ∫ q, θ (W.dataHeisenbergRep s (D.coreVec y + D.kVec (Quotient.out q)) f) ∂μ :=
@@ -141,23 +161,26 @@ theorem hasZeroTermValues_iff {L : W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
 
 variable (θ θ₀) in
 open scoped Classical in
-/-- The **zero term** `ev_D : 𝒮(V) → 𝒮(V₀)` of a splitting `D`, for forms `θ` on `𝒮(V)` and `θ₀`
-on `𝒮(V₀)` and a measure `μ` on `𝔸^p / E^p`: the bounded map whose theta values
-`θ₀(ϱ(y) ev_D f)` are the means `∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)` of the theta values of `f`
-along the frame `k` (`TauCeti.IsotropicSplitting.HasZeroTermValues`). It is a map with these theta
-values if one exists, and `0` otherwise
-(`TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm_of_exists`,
-`TauCeti.IsotropicSplitting.zeroTerm_eq_zero_of_not_exists`). Such a map exists and is unique
-when `E` contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational
-vectors of `V`, `μ` is finite, and `θ₀` is a theta functional of `V₀` for a right-invariant
-probability measure `ν₀` on the core quotient `𝔸^{n₀} / E^{n₀}`
-(`TauCeti.IsotropicSplitting.existsUnique_hasZeroTermValues`). Uniqueness alone needs only `ν₀`
-finite and right-invariant (`TauCeti.IsotropicSplitting.eq_zeroTerm`). -/
+/-- The *zero term* $`ev_D : \mathcal{S}(V) \to \mathcal{S}(V_0)` of a splitting {lean}`D`, for
+forms {lean}`θ` on $`\mathcal{S}(V)` and {lean}`θ₀` on $`\mathcal{S}(V_0)` and a measure {lean}`μ`
+on $`\mathbb{A}^p / E^p`: the bounded map whose theta values $`\theta_0(\varrho(y) ev_D f)` are the
+means $`\int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)` of the theta values of
+$`f` along the frame {name}`k` ({name}`TauCeti.IsotropicSplitting.HasZeroTermValues`). It is a map
+with these theta values if one exists, and $`0` otherwise
+({forward}`TauCeti.IsotropicSplitting.apply_dataHeisenbergRep_zeroTerm_of_exists`,
+{forward}`TauCeti.IsotropicSplitting.zeroTerm_eq_zero_of_not_exists`). Such a map exists and is
+unique when {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant
+under the rational vectors of {lean}`V`, {lean}`μ` is finite, and {lean}`θ₀` is a theta functional
+of {lean}`V₀` for a right-invariant probability measure $`\nu_0` on the core quotient
+$`\mathbb{A}^{n_0} / E^{n_0}`
+({forward}`TauCeti.IsotropicSplitting.existsUnique_hasZeroTermValues`). Uniqueness alone needs only
+$`\nu_0` finite and right-invariant ({forward}`TauCeti.IsotropicSplitting.eq_zeroTerm`). -/
 def zeroTerm : W.spaceOfData s →L[ℂ] W.spaceOfData s₀ :=
   if h : ∃ L, D.HasZeroTermValues W μ θ θ₀ L then h.choose else 0
 
 /-- If some bounded map has the theta values of the zero term, so does the zero term:
-`θ₀(ϱ(y) ev_D f) = ∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)`. -/
+$`\theta_0(\varrho(y)\, ev_D f) = \int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)`.
+-/
 theorem apply_dataHeisenbergRep_zeroTerm_of_exists (h : ∃ L, D.HasZeroTermValues W μ θ θ₀ L)
     (f : W.spaceOfData s) (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) :
     θ₀ (W.dataHeisenbergRep s₀ y (D.zeroTerm W μ θ θ₀ f)) =
@@ -165,14 +188,15 @@ theorem apply_dataHeisenbergRep_zeroTerm_of_exists (h : ∃ L, D.HasZeroTermValu
   simp only [zeroTerm, h, ↓reduceDIte]
   exact h.choose_spec f y
 
-/-- If no bounded map has the theta values of the zero term, the zero term is `0`. -/
+/-- If no bounded map has the theta values of the zero term, the zero term is $`0`. -/
 theorem zeroTerm_eq_zero_of_not_exists (h : ¬∃ L, D.HasZeroTermValues W μ θ θ₀ L) :
     D.zeroTerm W μ θ θ₀ = 0 := by
   rw [zeroTerm, dite_eq_right h]
 
 variable (θ₀) in
-/-- If `θ` is lattice-invariant, translating by `x⁻¹ (k a + ι b)` for rational vectors `a` and
-`b` preserves `θ₀(ev_D f)` for any measure `μ` and any bounded form `θ₀` on the core. -/
+/-- If {lean}`θ` is lattice-invariant, translating by $`x^{-1} (k a + \iota b)` for rational vectors
+{lean}`a` and {lean}`b` preserves $`\theta_0(ev_D f)` for any measure {lean}`μ` and any bounded form
+{lean}`θ₀` on the core. -/
 theorem apply_zeroTerm_dataHeisenbergRep_kVec_add_coreVec
     (hθ : IsLatticeInvariant V.rationalVectors θ) (a : p → E) (b : n₀ → E) (f : W.spaceOfData s) :
     θ₀ (D.zeroTerm W μ θ θ₀ (W.dataHeisenbergRep s
@@ -197,8 +221,8 @@ theorem apply_zeroTerm_dataHeisenbergRep_kVec_add_coreVec
     exact hθ.apply_heisenbergRep _ _
   · simp [D.zeroTerm_eq_zero_of_not_exists W μ h]
 
-/-- The core and the frame `k` are orthogonal, so their operators compose without a phase:
-`ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) = ϱ(x⁻¹ k b) ϱ(x⁻¹ ι x₀ y)`. -/
+/-- The core and the frame {name}`k` are orthogonal, so their operators compose without a phase:
+$`\varrho(x^{-1} \iota x_0 y + x^{-1} k b) = \varrho(x^{-1} k b) \varrho(x^{-1} \iota x_0 y)`. -/
 theorem dataHeisenbergRep_coreVec_add_kVec
     (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) (b : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
     (f : W.spaceOfData s) :
@@ -210,35 +234,38 @@ theorem dataHeisenbergRep_coreVec_add_kVec
 /-! ### Slices and the mixed law -/
 
 variable (θ θ₀) in
-/-- The **slice** `f ↦ f[ξ] = ev_D(ϱ(x⁻¹ l ξ) f)` at `ξ ∈ 𝔸^p`, a bounded map `𝒮(V) → 𝒮(V₀)`. -/
+/-- The *slice* $`f \mapsto f[\xi] = ev_D(\varrho(x^{-1} l \xi) f)` at $`\xi \in \mathbb{A}^p`, a
+bounded map $`\mathcal{S}(V) \to \mathcal{S}(V_0)`. -/
 def slice (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) :
     W.spaceOfData s →L[ℂ] W.spaceOfData s₀ :=
   D.zeroTerm W μ θ θ₀ ∘L W.dataHeisenbergRep s (D.lVec ξ)
 
-/-- The slice at `ξ` is the zero term of the translate by `x⁻¹ l ξ`. -/
+/-- The slice at {lean}`ξ` is the zero term of the translate by $`x^{-1} l \xi`. -/
 theorem slice_apply (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
     D.slice W μ θ θ₀ ξ f = D.zeroTerm W μ θ θ₀ (W.dataHeisenbergRep s (D.lVec ξ) f) :=
   (rfl)
 
-/-- The slice at `0` is the zero term. -/
+/-- The slice at $`0` is the zero term. -/
 @[simp]
 theorem slice_zero : D.slice W μ θ θ₀ 0 = D.zeroTerm W μ θ θ₀ := by
   ext1 f
   rw [slice_apply, map_zero, HeisenbergDatum.Representation.zero_apply]
 
-/-- A family `T_ξ : 𝒮(V) → 𝒮(V₀)`, `ξ ∈ 𝔸^p`, of bounded maps has the **mixed law** of the
-splitting `D` if `T_ξ(ϱ(x⁻¹(l a + ι x₀ w + k b)) f) = ψ(½ j · b*(2ξ + a)) · ϱ(w) T_{ξ+a} f` for
-all `a, b ∈ 𝔸^p`, adelic vectors `w` of `V₀` and `f`. The phase is the datum
-`β_1(2ξ + a, b)` of the standard signs on `𝔸^p`, written with `2ξ + a = ξ + (ξ + a)`. -/
+/-- A family $`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)`, $`\xi \in \mathbb{A}^p`, of bounded
+maps has the *mixed law* of the splitting {lean}`D` if
+$`T_{\xi}(\varrho(x^{-1}(l a + \iota x_0 w + k b)) f) = \psi(\tfrac{1}{2} j \cdot b^*(2\xi + a)) \cdot \varrho(w) T_{\xi+a} f`
+for all $`a, b \in \mathbb{A}^p`, adelic vectors $`w` of {lean}`V₀` and $`f`. The phase is the datum
+$`\beta_1(2\xi + a, b)` of the standard signs on $`\mathbb{A}^p`, written with
+$`2\xi + a = \xi + (\xi + a)`. -/
 def IsMixedLaw (T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) →
     W.spaceOfData s →L[ℂ] W.spaceOfData s₀) : Prop :=
   ∀ ξ a w b f, T ξ (W.dataHeisenbergRep s (D.lVec a + D.coreVec w + D.kVec b) f) =
     adelicHeisenbergDatum p (W.j / 2) W.half_j_mem_skewAdjoint 1 (ξ + (ξ + a)) b •
       W.dataHeisenbergRep s₀ w (T (ξ + a) f)
 
-/-- A family `T_ξ` has the mixed law of `D` iff
-`T_ξ(ϱ(x⁻¹(l a + ι x₀ w + k b)) f) = β_1(ξ + (ξ + a), b) · ϱ(w) T_{ξ+a} f` for all
-`ξ, a, w, b` and `f`. -/
+/-- A family $`T_{\xi}` has the mixed law of {lean}`D` iff
+$`T_{\xi}(\varrho(x^{-1}(l a + \iota x_0 w + k b)) f) = \beta_1(\xi + (\xi + a), b) \cdot \varrho(w) T_{\xi+a} f`
+for all $`\xi, a, w, b` and $`f`. -/
 theorem isMixedLaw_iff {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) →
     W.spaceOfData s →L[ℂ] W.spaceOfData s₀} :
     D.IsMixedLaw W T ↔ ∀ ξ a w b f,
@@ -248,7 +275,8 @@ theorem isMixedLaw_iff {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) 
   Iff.rfl
 
 variable {D W} in
-/-- A family with the mixed law is the translate of its value at `0`: `T_ξ f = T_0(ϱ(x⁻¹ l ξ) f)`.
+/-- A family with the mixed law is the translate of its value at $`0`:
+$`T_{\xi} f = T_0(\varrho(x^{-1} l \xi) f)`.
 -/
 @[simp]
 theorem IsMixedLaw.apply_zero_dataHeisenbergRep_lVec
@@ -258,7 +286,8 @@ theorem IsMixedLaw.apply_zero_dataHeisenbergRep_lVec
   simpa using (isMixedLaw_iff D W).1 hT 0 ξ 0 0 f
 
 variable {D W} in
-/-- A family with the mixed law moves along `l`: `T_{ξ+a} f = T_ξ(ϱ(x⁻¹ l a) f)`. -/
+/-- A family with the mixed law moves along {name}`l`:
+$`T_{\xi+a} f = T_{\xi}(\varrho(x^{-1} l a) f)`. -/
 theorem IsMixedLaw.apply_add
     {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hT : D.IsMixedLaw W T) (ξ a : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
@@ -266,7 +295,7 @@ theorem IsMixedLaw.apply_add
   simpa using ((isMixedLaw_iff D W).1 hT ξ a 0 0 f).symm
 
 variable {D W} in
-/-- For a family with the mixed law, `ξ ↦ T_ξ f` is continuous. -/
+/-- For a family with the mixed law, $`\xi \mapsto T_{\xi} f` is continuous. -/
 theorem IsMixedLaw.continuous_apply
     {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hT : D.IsMixedLaw W T) (f : W.spaceOfData s) :
@@ -276,7 +305,7 @@ theorem IsMixedLaw.continuous_apply
     (map_continuous D.lVec) continuous_const)
 
 variable {D W} in
-/-- For a family with the mixed law, `‖T_ξ f‖ ≤ ‖T_0‖ ‖f‖`. -/
+/-- For a family with the mixed law, $`\|T_{\xi} f\| \le \|T_0\| \|f\|`. -/
 theorem IsMixedLaw.norm_apply_le
     {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hT : D.IsMixedLaw W T)
@@ -286,9 +315,10 @@ theorem IsMixedLaw.norm_apply_le
   exact ((T 0).le_opNorm _).trans_eq (by rw [HeisenbergDatum.Representation.norm_apply])
 
 variable {D W} in
-/-- A bounded map `L : 𝒮(V) → 𝒮(V₀)` invariant along the frame `k`,
-`L(ϱ(x⁻¹ k b) f) = L f`, and equivariant along the core, `L(ϱ(x⁻¹ ι x₀ w) f) = ϱ(w) L f`, has
-translates `ξ ↦ L ∘ ϱ(x⁻¹ l ξ)` with the mixed law. -/
+/-- A bounded map $`L : \mathcal{S}(V) \to \mathcal{S}(V_0)` invariant along the frame {name}`k`,
+$`L(\varrho(x^{-1} k b) f) = L f`, and equivariant along the core,
+$`L(\varrho(x^{-1} \iota x_0 w) f) = \varrho(w) L f`, has translates
+$`\xi \mapsto L \circ \varrho(x^{-1} l \xi)` with the mixed law. -/
 theorem isMixedLaw_comp_dataHeisenbergRep_lVec {L : W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hk : ∀ b f, L (W.dataHeisenbergRep s (D.kVec b) f) = L f)
     (hcore : ∀ w f, L (W.dataHeisenbergRep s (D.coreVec w) f) = W.dataHeisenbergRep s₀ w (L f)) :
@@ -325,30 +355,33 @@ theorem isMixedLaw_comp_dataHeisenbergRep_lVec {L : W.spaceOfData s →L[ℂ] W.
 
 variable [IsFiniteMeasure μ]
 
-/-- The **mean along the frame `k`** of a form `θ` invariant under the rational vectors of `V`,
-for a finite measure `μ`: the bounded form `ℓ_D(f) = ∫ θ(ϱ(x⁻¹ k b) f) dμ(b)` over
-`b ∈ 𝔸^p / E^p`, the integrand being evaluated at a representative `b` of each class. -/
+/-- The *mean along the frame {name}`k`* of a form {lean}`θ` invariant under the rational vectors of
+{lean}`V`, for a finite measure {lean}`μ`: the bounded form
+$`\ell_D(f) = \int \theta(\varrho(x^{-1} k b) f) \, d\mu(b)` over $`b \in \mathbb{A}^p / E^p`, the
+integrand being evaluated at a representative $`b` of each class.
+-/
 def kMean (hθ : IsLatticeInvariant V.rationalVectors θ) : W.spaceOfData s →L[ℂ] ℂ :=
   (W.dataHeisenbergRep s).isotropicMean μ (D.adelicHeisenbergDatum_kVec_kVec _ _)
     (D.apply_dataHeisenbergRep_kVec_of_mem W hθ)
 
 variable (hθ : IsLatticeInvariant V.rationalVectors θ)
 
-/-- The mean along the frame `k` is `ℓ_D(f) = ∫ θ(ϱ(x⁻¹ k b) f) dμ(b)`. -/
+/-- The mean along the frame {name}`k` is
+$`\ell_D(f) = \int \theta(\varrho(x^{-1} k b) f) \, d\mu(b)`. -/
 theorem kMean_apply (f : W.spaceOfData s) :
     D.kMean W μ hθ f = ∫ q, θ (W.dataHeisenbergRep s (D.kVec (Quotient.out q)) f) ∂μ :=
   HeisenbergDatum.Representation.isotropicMean_apply _ _ _ _ f
 
-/-- The mean of the theta values of `f` along the frame `k`, read at `x⁻¹ ι x₀ y`, is the mean
-along `k` of `ϱ(x⁻¹ ι x₀ y) f`. -/
+/-- The mean of the theta values of {lean}`f` along the frame {name}`k`, read at
+$`x^{-1} \iota x_0 y`, is the mean along {name}`k` of $`\varrho(x^{-1} \iota x_0 y) f`. -/
 theorem integral_apply_dataHeisenbergRep_coreVec_add_kVec (f : W.spaceOfData s)
     (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) :
     ∫ q, θ (W.dataHeisenbergRep s (D.coreVec y + D.kVec (Quotient.out q)) f) ∂μ =
       D.kMean W μ hθ (W.dataHeisenbergRep s (D.coreVec y) f) := by
   simp only [kMean_apply, dataHeisenbergRep_coreVec_add_kVec]
 
-/-- The mean along the frame `k` is invariant under the rational vectors of the core:
-`ℓ_D(ϱ(x⁻¹ ι γ) f) = ℓ_D(f)` for `γ ∈ E^{n₀}`. -/
+/-- The mean along the frame {name}`k` is invariant under the rational vectors of the core:
+$`\mathcal{l}_D(\varrho(x^{-1} \iota \gamma) f) = \mathcal{l}_D(f)` for $`\gamma \in E^{n_0}`. -/
 theorem kMean_dataHeisenbergRep_coreVec_rationalVectors (γ : n₀ → E) (f : W.spaceOfData s) :
     D.kMean W μ hθ (W.dataHeisenbergRep s (D.coreVec (V₀.rationalVectors γ)) f) =
       D.kMean W μ hθ f := by
@@ -359,17 +392,17 @@ theorem kMean_dataHeisenbergRep_coreVec_rationalVectors (γ : n₀ → E) (f : W
     one_pow, one_smul, coreVec_rationalVectors, dataHeisenbergRep_eq]
   exact hθ.apply_heisenbergRep _ _
 
-/-- For a finite right-invariant measure `μ`, the mean along the frame `k` is invariant along `k`:
-`ℓ_D(ϱ(x⁻¹ k b) f) = ℓ_D(f)`. -/
+/-- For a finite right-invariant measure {lean}`μ`, the mean along the frame {name}`k` is invariant
+along {name}`k`: $`\mathcal{l}_D(\varrho(x^{-1} k b) f) = \mathcal{l}_D(f)`. -/
 theorem kMean_dataHeisenbergRep_kVec [μ.IsAddRightInvariant]
     (b : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
     D.kMean W μ hθ (W.dataHeisenbergRep s (D.kVec b) f) = D.kMean W μ hθ f :=
   HeisenbergDatum.Representation.isotropicMean_apply_map _ _ _ _ b f
 
-/-- **Over the zero space the zero term is a multiple of the mean along `k`**: when the core `V₀`
-is the zero space (`n₀` empty), for a finite measure `μ`, a form `θ` invariant under the rational
-vectors of `V` and a nonzero form `θ₀` on `𝒮(V₀)`, the zero term is
-`ev_D f = θ₀(vac)⁻¹ ℓ_D(f) · vac`. -/
+/-- *Over the zero space the zero term is a multiple of the mean along {name}`k`*: when the core
+{lean}`V₀` is the zero space ({lean}`n₀` empty), for a finite measure {lean}`μ`, a form {lean}`θ`
+invariant under the rational vectors of {lean}`V` and a nonzero form {lean}`θ₀` on
+$`\mathcal{S}(V_0)`, the zero term is $`ev_D f = \theta_0(vac)^{-1} \ell_D(f) \cdot vac`. -/
 theorem zeroTerm_of_isEmpty [IsEmpty n₀] (hθ₀ : θ₀ ≠ 0) :
     D.zeroTerm W μ θ θ₀ =
       ((θ₀ (W.dataVacuum s₀))⁻¹ • D.kMean W μ hθ).smulRight (W.dataVacuum s₀) := by
@@ -397,10 +430,10 @@ theorem zeroTerm_of_isEmpty [IsEmpty n₀] (hθ₀ : θ₀ ≠ 0) :
   rw [hv (D.zeroTerm W μ θ θ₀ f), mul_right_cancel₀ hc ((hθv _).symm.trans (h.trans (hθv _)))]
   exact (hv _).symm
 
-/-- **Over the zero space the zero term is the mean along `k`**: when the core `V₀` is the zero
-space (`n₀` empty), for a finite measure `μ`, a form `θ` invariant under the rational vectors of
-`V`, and evaluation at the point as the form on `𝒮(V₀)`, the zero term is
-`ev_D f = ℓ_D(f) · vac`. -/
+/-- *Over the zero space the zero term is the mean along {name}`k`*: when the core {lean}`V₀` is the
+zero space ({lean}`n₀` empty), for a finite measure {lean}`μ`, a form {lean}`θ` invariant under the
+rational vectors of {lean}`V`, and evaluation at the point as the form on $`\mathcal{S}(V_0)`, the
+zero term is $`ev_D f = \ell_D(f) \cdot vac`. -/
 theorem zeroTerm_evalCLM_zero [IsEmpty n₀] :
     D.zeroTerm W μ θ (evalCLM 0) = (D.kMean W μ hθ).smulRight (W.dataVacuum s₀) := by
   have h : evalCLM 0 (W.dataVacuum s₀) = 1 := by
@@ -415,9 +448,11 @@ variable {ν₀ : Measure (((n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[
 
 omit [IsFiniteMeasure μ] in
 include hθ₀ in
-/-- **The zero term is unique**: for `θ₀` a theta functional of `V₀` for a finite right-invariant
-measure `ν₀` on the core quotient, a bounded map whose theta values `θ₀(ϱ(y) L f)` are the means
-`∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)` is the zero term. -/
+/-- *The zero term is unique*: for {lean}`θ₀` a theta functional of {lean}`V₀` for a finite
+right-invariant measure {lean}`ν₀` on the core quotient, a bounded map whose theta values
+$`\theta_0(\varrho(y) L f)` are the means
+$`\int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)` is the zero term.
+-/
 theorem eq_zeroTerm [IsFiniteMeasure ν₀] {L : W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hL : D.HasZeroTermValues W μ θ θ₀ L) : L = D.zeroTerm W μ θ θ₀ := by
   ext1 f
@@ -427,8 +462,9 @@ theorem eq_zeroTerm [IsFiniteMeasure ν₀] {L : W.spaceOfData s →L[ℂ] W.spa
 
 omit [IsFiniteMeasure μ] in
 include hθ₀ in
-/-- The zero term is equivariant along the core: `ev_D(ϱ(x⁻¹ ι x₀ w) f) = ϱ(w) ev_D f`, for `θ₀`
-a theta functional of `V₀` for a finite right-invariant measure `ν₀` on the core quotient. -/
+/-- The zero term is equivariant along the core:
+$`ev_D(\varrho(x^{-1} \iota x_0 w) f) = \varrho(w) ev_D f`, for {lean}`θ₀` a theta functional of
+{lean}`V₀` for a finite right-invariant measure {lean}`ν₀` on the core quotient. -/
 theorem zeroTerm_dataHeisenbergRep_coreVec [IsFiniteMeasure ν₀]
     (w : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
     D.zeroTerm W μ θ θ₀ (W.dataHeisenbergRep s (D.coreVec w) f) =
@@ -449,9 +485,10 @@ theorem zeroTerm_dataHeisenbergRep_coreVec [IsFiniteMeasure ν₀]
 
 omit [IsFiniteMeasure μ] in
 include hθ hθ₀ in
-/-- The zero term is invariant along the frame `k`: `ev_D(ϱ(x⁻¹ k b) f) = ev_D f`, for a
-right-invariant measure `μ`, `θ` invariant under the rational vectors of `V` and `θ₀` a theta
-functional of `V₀` for a finite right-invariant measure `ν₀` on the core quotient. -/
+/-- The zero term is invariant along the frame {name}`k`: $`ev_D(\varrho(x^{-1} k b) f) = ev_D f`,
+for a right-invariant measure {lean}`μ`, {lean}`θ` invariant under the rational vectors of {lean}`V`
+and {lean}`θ₀` a theta functional of {lean}`V₀` for a finite right-invariant measure {lean}`ν₀` on
+the core quotient. -/
 theorem zeroTerm_dataHeisenbergRep_kVec [μ.IsAddRightInvariant] [IsFiniteMeasure ν₀]
     (b : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
     D.zeroTerm W μ θ θ₀ (W.dataHeisenbergRep s (D.kVec b) f) = D.zeroTerm W μ θ θ₀ f := by
@@ -469,10 +506,11 @@ theorem zeroTerm_dataHeisenbergRep_kVec [μ.IsAddRightInvariant] [IsFiniteMeasur
 
 omit [IsFiniteMeasure μ] in
 include hθ hθ₀ in
-/-- **The slices have the mixed law**: for a right-invariant measure `μ`, `θ` invariant under the
-rational vectors of `V` and `θ₀` a theta functional of `V₀` for a finite right-invariant measure
-`ν₀` on the core quotient,
-`(ϱ(x⁻¹(l a + ι x₀ w + k b)) f)[ξ] = ψ(½ j · b*(2ξ + a)) · ϱ(w) f[ξ + a]`. -/
+/-- *The slices have the mixed law*: for a right-invariant measure {lean}`μ`, {lean}`θ` invariant
+under the rational vectors of {lean}`V` and {lean}`θ₀` a theta functional of {lean}`V₀` for a finite
+right-invariant measure {lean}`ν₀` on the core quotient,
+$`(\varrho(x^{-1}(l a + \iota x_0 w + k b)) f)[\xi] = \psi(\tfrac{1}{2} j \cdot b^*(2\xi + a)) \cdot \varrho(w) f[\xi + a]`.
+-/
 theorem isMixedLaw_slice [μ.IsAddRightInvariant] [IsFiniteMeasure ν₀] :
     D.IsMixedLaw W (D.slice W μ θ θ₀) :=
   isMixedLaw_comp_dataHeisenbergRep_lVec (D.zeroTerm_dataHeisenbergRep_kVec W μ hθ hθ₀)
@@ -483,13 +521,15 @@ theorem isMixedLaw_slice [μ.IsAddRightInvariant] [IsFiniteMeasure ν₀] :
 variable [IsProbabilityMeasure ν₀]
 
 include hθ₀ in
-/-- **The mean along `k` factors over products.** Let `E` contain primitive fourth and seventh
-roots of unity, let `θ` be invariant under the rational vectors of `V` and `μ` be finite, let `θ₀`
-be a theta functional of `V₀` for a right-invariant probability measure `ν₀` on the core quotient,
-let `e : n₁ ⊕ n₀ ≃ n` split the signs `s` into `s₁` and `s₀`, and let `g ∈ G(s)` carry the core
-coordinates `(0, y)` of `e` to `x⁻¹ ι x₀ y`, that is `g • (0, y) = x⁻¹ ι x₀ y`. Then there is a
-bounded form `c` on the space of data of `s₁` with `ℓ_D(ω(g)(w ⊠ v)) = c(w) · θ₀(v)` for
-`w ∈ 𝒮(s₁)` and `v ∈ 𝒮(V₀)`. -/
+/-- *The mean along {name}`k` factors over products.* Let {lean}`E` contain primitive fourth and
+seventh roots of unity, let {lean}`θ` be invariant under the rational vectors of {lean}`V` and
+{lean}`μ` be finite, let {lean}`θ₀` be a theta functional of {lean}`V₀` for a right-invariant
+probability measure {lean}`ν₀` on the core quotient, let $`e : n_1 \oplus n_0 \simeq n` split the
+signs {lean}`s` into {lean}`s₁` and {lean}`s₀`, and let $`g \in G(s)` carry the core coordinates
+$`(0, y)` of {lean}`e` to $`x^{-1} \iota x_0 y`, that is $`g \cdot (0, y) = x^{-1} \iota x_0 y`.
+Then there is a bounded form $`c` on the space of data of {lean}`s₁` with
+$`\mathcal{l}_D(\omega(g)(w \boxtimes v)) = c(w) \cdot \theta_0(v)` for $`w \in \mathcal{S}(s_1)`
+and $`v \in \mathcal{S}(V_0)`. -/
 theorem exists_kMean_dataWeilRep_boxProd_eq_mul {n₁ : Type*} [Fintype n₁] [DecidableEq n₁]
     {s₁ : n₁ → ℤˣ} {e : n₁ ⊕ n₀ ≃ n} (hs : s ∘ e = Sum.elim s₁ s₀) {g : adelicUnitaryGroup E s}
     (hg : ∀ y, g • adelicSplitEquiv E e (0, y) = D.coreVec y) :
@@ -526,11 +566,12 @@ theorem exists_kMean_dataWeilRep_boxProd_eq_mul {n₁ : Type*} [Fintype n₁] [D
   rw [h₁, h₂]
 
 include h₄ h₇ hθ hθ₀ in
-/-- The zero term exists: if `E` contains primitive fourth and seventh roots of unity, `θ` is
-invariant under the rational vectors of `V`, `μ` is finite and `θ₀` is a theta functional of `V₀`
-for a right-invariant probability measure `ν₀` on the core quotient, there is a bounded map
-`L : 𝒮(V) → 𝒮(V₀)` whose theta values `θ₀(ϱ(y) L f)` are the means
-`∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)`. -/
+/-- The zero term exists: if {lean}`E` contains primitive fourth and seventh roots of unity,
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`μ` is finite and {lean}`θ₀`
+is a theta functional of {lean}`V₀` for a right-invariant probability measure {lean}`ν₀` on the core
+quotient, there is a bounded map $`L : \mathcal{S}(V) \to \mathcal{S}(V_0)` whose theta values
+$`\theta_0(\varrho(y) L f)` are the means
+$`\int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)`. -/
 theorem exists_hasZeroTermValues : ∃ L, D.HasZeroTermValues W μ θ θ₀ L := by
   simp_rw [hasZeroTermValues_iff, D.integral_apply_dataHeisenbergRep_coreVec_add_kVec W μ hθ]
   -- A point `g` adapted to `1` carries the coordinates of `H_p ⊕ V₀` to the adelic frames.
@@ -572,11 +613,11 @@ theorem exists_hasZeroTermValues : ∃ L, D.HasZeroTermValues W μ θ θ₀ L :=
 
 include h₄ h₇ hθ hθ₀
 
-/-- The theta values of the zero term are the means of the theta values along the frame `k`:
-`θ₀(ϱ(y) ev_D f) = ∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)`, if `E` contains primitive fourth and
-seventh roots of unity, `θ` is invariant under the rational vectors of `V`, `μ` is finite and `θ₀`
-is a theta functional of `V₀` for a right-invariant probability measure `ν₀` on the core
-quotient. -/
+/-- The theta values of the zero term are the means of the theta values along the frame {name}`k`:
+$`\theta_0(\varrho(y)\, ev_D f) = \int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)`,
+if {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the
+rational vectors of {lean}`V`, {lean}`μ` is finite and {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a right-invariant probability measure {lean}`ν₀` on the core quotient. -/
 theorem apply_dataHeisenbergRep_zeroTerm (f : W.spaceOfData s)
     (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) :
     θ₀ (W.dataHeisenbergRep s₀ y (D.zeroTerm W μ θ θ₀ f)) =
@@ -584,19 +625,22 @@ theorem apply_dataHeisenbergRep_zeroTerm (f : W.spaceOfData s)
   D.apply_dataHeisenbergRep_zeroTerm_of_exists W μ
     (D.exists_hasZeroTermValues W μ hθ h₄ h₇ hθ₀) f y
 
-/-- **Existence and uniqueness of the zero term**: if `E` contains primitive fourth and seventh
-roots of unity, `θ` is invariant under the rational vectors of `V`, `μ` is finite and `θ₀` is a
-theta functional of `V₀` for a right-invariant probability measure `ν₀` on the core quotient, there
-is exactly one bounded linear map `ev_D : 𝒮(V) → 𝒮(V₀)` whose theta values `θ₀(ϱ(y) ev_D f)` are
-the means `∫ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f) dμ(b)` over `b ∈ 𝔸^p / E^p`. -/
+/-- *Existence and uniqueness of the zero term*: if {lean}`E` contains primitive fourth and seventh
+roots of unity, {lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`μ` is finite
+and {lean}`θ₀` is a theta functional of {lean}`V₀` for a right-invariant probability measure
+{lean}`ν₀` on the core quotient, there is exactly one bounded linear map
+$`ev_D : \mathcal{S}(V) \to \mathcal{S}(V_0)` whose theta values $`\theta_0(\varrho(y) ev_D f)` are
+the means $`\int \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f) \, d\mu(b)` over
+$`b \in \mathbb{A}^p / E^p`. -/
 theorem existsUnique_hasZeroTermValues : ∃! L, D.HasZeroTermValues W μ θ θ₀ L :=
   ⟨_, D.apply_dataHeisenbergRep_zeroTerm W μ hθ h₄ h₇ hθ₀,
     fun _ hL ↦ D.eq_zeroTerm W μ hθ₀ hL⟩
 
-/-- The theta values of the zero term are the mean `ℓ_D` of `θ` along the frame `k` at
-`ϱ(x⁻¹ ι x₀ y) f`, if `E` contains primitive fourth and seventh roots of unity, `θ` is invariant
-under the rational vectors of `V`, `μ` is finite and `θ₀` is a theta functional of `V₀` for a
-right-invariant probability measure `ν₀` on the core quotient. -/
+/-- The theta values of the zero term are the mean $`\mathcal{l}_D` of {lean}`θ` along the frame
+{name}`k` at $`\varrho(x^{-1} \iota x_0 y) f`, if {lean}`E` contains primitive fourth and seventh
+roots of unity, {lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`μ` is finite
+and {lean}`θ₀` is a theta functional of {lean}`V₀` for a right-invariant probability measure
+{lean}`ν₀` on the core quotient. -/
 theorem apply_dataHeisenbergRep_zeroTerm_eq_kMean (f : W.spaceOfData s)
     (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) :
     θ₀ (W.dataHeisenbergRep s₀ y (D.zeroTerm W μ θ θ₀ f)) =

@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.HeckeRing.GLn.ValuationSubring
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Commute
 import TauCeti.RepresentationTheory.HeckeAlgebra.Level
 
+set_option doc.verso true
+
 /-!
 # Adjointness of split Hecke operators
 
@@ -19,10 +21,13 @@ coset. Consequently the two Hecke operators are adjoint for any invariant sesqui
 on spherical vectors. This identifies the adjoints used to prove normality and then simultaneous
 diagonalization in unitary representations.
 
-The statements follow `New.heckeSplit_star` and `New.heckeSplit_adjoint` in
-`Lib/Weil/Unramified/SplitHecke.lean` of lsernau/grh-lean at `72fead1`. Here the inverse coset
-identity is obtained by transporting the operator through the two embeddings, and adjointness
-uses the local Gelfand trick (`Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL`).
+The statements follow the source's lemma on the star of the split Hecke operator and the source's
+lemma on the adjoint of the split Hecke operator in
+[Lib/Weil/Unramified/SplitHecke.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/Weil/Unramified/SplitHecke.lean)
+of lsernau/grh-lean at [commit 72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). Here
+the inverse coset identity is obtained by transporting the operator through the two embeddings, and
+adjointness uses the local Gelfand trick
+({name}`Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL`).
 -/
 
 public section
@@ -39,7 +44,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W} {v : W}
 
 /-- On spherical vectors the operator at the conjugate place is the operator of the inverse
-minuscule double coset, computed in the local group at `w`. -/
+minuscule double coset, computed in the local group at {lean}`w`. -/
 theorem splitHeckeOperator_conjPlace_apply {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) (j : ℕ)
@@ -69,7 +74,7 @@ theorem splitHeckeOperator_conjPlace_apply {ϖ : w.adicCompletionIntegers E}
     doubleCosetOperator_comp_ofSplitPlace_apply hw hv, ← hη,
     ofSplitPlace_proj_conjPlace_ofSplitPlace, sphericalSubgroup_conjPlace hw hw']
 
-/-- At split places, the minuscule Hecke operators at `w` and at its conjugate are adjoint on
+/-- At split places, the minuscule Hecke operators at {lean}`w` and at its conjugate are adjoint on
 spherical vectors for any sesquilinear pairing invariant under the local action, between
 possibly different representations. -/
 theorem splitHeckeOperator_adjoint {W' Z : Type*} [AddCommMonoid W'] [Module A W']

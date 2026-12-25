@@ -7,32 +7,38 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.Norm
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reflex norm on `R`-points through the norm to the reflex field
+# The reflex norm on $`R`-points through the norm to the reflex field
 
-Let `Φ` be a CM type on a number field `E` with reflex field `E*`, and `k ⊆ ℂ` a subfield of finite
-degree containing `E*`. Milne's type-norm identity (a), `N_{k,Φ} = N_Φ ∘ Nm_{k/E*}` with
-`N_Φ = N_{E*,Φ}` (Milne, *Complex Multiplication*, Proposition 1.23), holds on rational points by
-`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. This file proves it on `R`-points for every
-commutative `ℚ`-algebra `R`:
+Let $`\Phi` be a CM type on a number field $`E` with reflex field $`E^*`, and
+$`k \subseteq \mathbb{C}` a subfield of finite degree containing $`E^*`. Milne's type-norm identity
+(a), $`N_{k,\Phi} = N_{\Phi} \circ \operatorname{Nm}_{k/E^*}` with $`N_{\Phi} = N_{E^*,\Phi}`
+(Milne, _Complex Multiplication_, Proposition 1.23), holds on rational points by
+{name}`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. This file proves it on $`R`-points for
+every commutative $`\mathbb{Q}`-algebra $`R`:
 
-`N_{k,Φ}(a) = N_Φ(Nm_{k ⊗_ℚ R / E* ⊗_ℚ R}(a))`, for `a ∈ k ⊗_ℚ R`,
+$`N_{k,\Phi}(a) = N_{\Phi}(\operatorname{Nm}_{k \otimes_{\mathbb{Q}} R / E^* \otimes_{\mathbb{Q}} R}(a))`,
+for $`a \in k \otimes_{\mathbb{Q}} R`,
 
-where `k ⊗_ℚ R` is an `E* ⊗_ℚ R`-algebra through the inclusion `E* ⊆ k`
-(`TauCeti.baseChangeTensorAlgebra`). If `V` is the representation of `E` over `E*` with the type
-trace, then `k ⊗_{E*} V` is one over `k` (`TauCeti.CMType.trace_baseChangeModule_eq_typeTrace`), and
-`TauCeti.smulDetBaseChange_baseChange` compares the determinants on them after base change to
-`R`.
+where $`k \otimes_{\mathbb{Q}} R` is an $`E^* \otimes_{\mathbb{Q}} R`-algebra through the inclusion
+$`E^* \subseteq k` ({name}`TauCeti.baseChangeTensorAlgebra`). If $`V` is the representation of $`E`
+over $`E^*` with the type trace, then $`k \otimes_{E^*} V` is one over $`k`
+({name}`TauCeti.CMType.trace_baseChangeModule_eq_typeTrace`), and
+{name}`TauCeti.smulDetBaseChange_baseChange` compares the determinants on them after base change to
+$`R`.
 
 ## Main results
 
-* `TauCeti.CMType.reflexNormBaseChange_apply_eq_reflexNormBaseChange_norm`: identity (a) on
-  `R`-points.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_apply_eq_reflexNormBaseChange_norm`: identity (a) on
+  $`R`-points.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Proposition 1.23, p.16.
+* J. S. Milne, _Complex Multiplication_, §1, Proposition 1.23, p.16.
 -/
 
 public section
@@ -51,11 +57,12 @@ attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 attribute [local instance 100] baseChangeModule
 attribute [local instance] smulCommClass_baseChangeModule isScalarTower_baseChangeModule
 
-/-- **The reflex norm on `R`-points through the norm to the reflex field.** For a subfield
-`k ⊆ ℂ` of finite degree containing the reflex field `E*`, a commutative `ℚ`-algebra `R` and
-`a ∈ k ⊗_ℚ R`, `N_{k,Φ}(a) = N_Φ(Nm_{k ⊗_ℚ R / E* ⊗_ℚ R}(a))`, where `N_Φ = N_{E*,Φ}` (Milne,
-*Complex Multiplication*, Proposition 1.23). On `R = ℚ` this is
-`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. -/
+/-- *The reflex norm on {lean}`R`-points through the norm to the reflex field.* For a subfield
+$`k \subseteq \mathbb{C}` of finite degree containing the reflex field $`E^*`, a commutative
+$`\mathbb{Q}`-algebra {lean}`R` and $`a \in k \otimes_{\mathbb{Q}} R`,
+$`N_{k,\Phi}(a) = N_{\Phi}(\operatorname{Nm}_{k \otimes_{\mathbb{Q}} R / E^* \otimes_{\mathbb{Q}} R}(a))`,
+where $`N_{\Phi} = N_{E^*,\Phi}` (Milne, _Complex Multiplication_, Proposition 1.23). On
+$`R = \mathbb{Q}` this is {name}`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. -/
 theorem reflexNormBaseChange_apply_eq_reflexNormBaseChange_norm (Φ : CMType E)
     {k : IntermediateField ℚ ℂ} [FiniteDimensional ℚ k] (hk : Φ.reflexField ≤ k) (R : Type*)
     [CommRing R] [Algebra ℚ R] (a : k ⊗[ℚ] R) :

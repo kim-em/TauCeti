@@ -9,61 +9,73 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.Hom
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.BaseChange
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil representation of a pair of unitary groups
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, containing a primitive fourth and a
-primitive seventh root of unity, `s`, `s′` sign vectors on `n`, `n′`, and `a`, `b` automorphic
-characters of `U(1)` (`TauCeti.GlobalNumberFields.HeckeCharacter.normOneAutomorphicCharacters`).
-The pair `G(s) × G(s′)` acts on `n′ × n` matrices by `x ↦ h x g⁻¹`
-(`TauCeti.adelicUnitaryGroup.onHom`), which preserves the form of signs `(i, j) ↦ s′_i s_j`. The
-**Weil representation of the pair** on the space of data of these signs is
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, containing a primitive fourth and
+a primitive seventh root of unity, $`s`, $`s'` sign vectors on $`n`, $`n'`, and $`a`, $`b`
+automorphic characters of $`U(1)`
+({name}`TauCeti.GlobalNumberFields.HeckeCharacter.normOneAutomorphicCharacters`). The pair
+$`G(s) \times G(s')` acts on $`n' \times n` matrices by $`x \mapsto h x g^{-1}`
+({name}`TauCeti.adelicUnitaryGroup.onHom`), which preserves the form of signs
+$`(i, j) \mapsto s'_i s_j`. The *Weil representation of the pair* on the space of data of these
+signs is
 
-`ω_{a,b}(g, h) = a(det h) · b(det g)⁻¹ · ω(x ↦ h x g⁻¹)`,
+$`\omega_{a,b}(g, h) = a(\det h) \cdot b(\det g)^{-1} \cdot \omega(x \mapsto h x g^{-1})`,
 
-with `ω` the adelic Weil representation (`TauCeti.WeilData.dataWeilRep`) and `det g` the norm-one
-idele with components `det g_∞` and `det g_f` (`TauCeti.adelicUnitaryGroup.det`). The scalar
-`a(det h) · b(det g)⁻¹` has modulus one, since automorphic characters of `U(1)` are unitary
-(`TauCeti.GlobalNumberFields.HeckeCharacter.norm_val_apply_normOneAutomorphicCharacters`), so
-`ω_{a,b}` preserves the inner product. The theta kernels of the pair are built from `ω_{a,b}` in
-`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair`.
+with $`\omega` the adelic Weil representation ({name}`TauCeti.WeilData.dataWeilRep`) and $`\det g`
+the norm-one idele with components $`\det g_{\infty}` and $`\det g_f`
+({name}`TauCeti.adelicUnitaryGroup.det`). The scalar $`a(\det h) \cdot b(\det g)^{-1}` has modulus
+one, since automorphic characters of $`U(1)` are unitary
+({name}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_val_apply_normOneAutomorphicCharacters`), so
+$`\omega_{a,b}` preserves the inner product. The theta kernels of the pair are built from
+$`\omega_{a,b}` in
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.pairCharacter`: the continuous character `(g, h) ↦ a(det h) · b(det g)⁻¹`.
-* `TauCeti.WeilData.pairWeilRep`: the Weil representation `ω_{a,b}` of the pair, as a jointly
-  continuous representation: `ω` as a `TauCeti.ContinuousRep`
-  (`TauCeti.ContinuousRep.ofContRepresentation`), restricted along `x ↦ h x g⁻¹`
-  (`TauCeti.ContinuousRep.res`) and twisted by the character of the pair
-  (`TauCeti.ContinuousRep.twist`).
+* {forward}`TauCeti.WeilData.pairCharacter`: the continuous character
+  $`(g, h) \mapsto a(\det h) \cdot b(\det g)^{-1}`.
+* {forward}`TauCeti.WeilData.pairWeilRep`: the Weil representation $`\omega_{a,b}` of the pair, as a
+  jointly continuous representation: $`\omega` as a {name}`TauCeti.ContinuousRep`
+  ({name}`TauCeti.ContinuousRep.ofContRepresentation`), restricted along $`x \mapsto h x g^{-1}`
+  ({name}`TauCeti.ContinuousRep.res`) and twisted by the character of the pair
+  ({name}`TauCeti.ContinuousRep.twist`).
 
 ## Main results
 
-* `TauCeti.WeilData.norm_pairCharacter`: the character of the pair has modulus one.
-* `TauCeti.WeilData.pairWeilRep_apply`: `ω_{a,b}(g, h)` is `a(det h) · b(det g)⁻¹` times the
-  Weil operator of `x ↦ h x g⁻¹`.
-* `TauCeti.WeilData.innerSL_pairWeilRep`: `ω_{a,b}` preserves the inner product.
-* `TauCeti.WeilData.pairWeilRep_dataHeisenbergRep`,
-  `TauCeti.WeilData.pairWeilRep_dataHeisenbergRep_adelicUncurry`: `ω_{a,b}(g, h)` moves the
-  Heisenberg operator of `y` to that of `h y g⁻¹`.
-* `TauCeti.WeilData.pairCharacter_mul`, `TauCeti.WeilData.pairWeilRep_mul_mul`,
-  `TauCeti.WeilData.pairWeilRep_twist`: the character of the pair is multiplicative in `(a, b)`,
-  so `ω_{a μ, b μ′}` is `ω_{a,b}` twisted by the character of `(μ, μ′)`:
-  `ω_{a μ, b μ′}(g, h) = μ(det h) μ′(det g)⁻¹ ω_{a,b}(g, h)`.
+* {forward}`TauCeti.WeilData.norm_pairCharacter`: the character of the pair has modulus one.
+* {forward}`TauCeti.WeilData.pairWeilRep_apply`: $`\omega_{a,b}(g, h)` is
+  $`a(\det h) \cdot b(\det g)^{-1}` times the Weil operator of $`x \mapsto h x g^{-1}`.
+* {forward}`TauCeti.WeilData.innerSL_pairWeilRep`: $`\omega_{a,b}` preserves the inner product.
+* {forward}`TauCeti.WeilData.pairWeilRep_dataHeisenbergRep`,
+  {forward}`TauCeti.WeilData.pairWeilRep_dataHeisenbergRep_adelicUncurry`: $`\omega_{a,b}(g, h)`
+  moves the Heisenberg operator of $`y` to that of $`h y g^{-1}`.
+* {forward}`TauCeti.WeilData.pairCharacter_mul`, {forward}`TauCeti.WeilData.pairWeilRep_mul_mul`,
+  {forward}`TauCeti.WeilData.pairWeilRep_twist`: the character of the pair is multiplicative in
+  $`(a, b)`, so $`\omega_{a \mu, b \mu'}` is $`\omega_{a,b}` twisted by the character of
+  $`(\mu, \mu')`:
+  $`\omega_{a \mu, b \mu'}(g, h) = \mu(\det h) \mu'(\det g)^{-1} \omega_{a,b}(g, h)`.
 
 ## Attribution
 
-Ported from `New.pairChar` and `New.pairWeil` in `src/Lib/Weil/DualPair/Defs.lean`, and from
-`New.pairChar_apply`, `New.pairWeil_apply`, `New.continuous_pairWeil` and `New.dataInner_pairWeil`
-in `src/Lib/Weil/DualPair/WeilAction.lean`, and from `New.Seesaw.pairWeil_homHeisenbergOp` in
-`src/Lib/Weil/Periods/ConstantTerm.lean`, of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). `pairWeilRep_twist` is adapted from
-`New.pairWeil_twist` in
-`grh/src/Lib/Weil/DualPair/KernelLaws.lean` of grh-lean
+Ported from New.pairChar and New.pairWeil in src/Lib/Weil/DualPair/Defs.lean, and from
+New.pairChar_apply, New.pairWeil_apply, New.continuous_pairWeil and New.dataInner_pairWeil
+in src/Lib/Weil/DualPair/WeilAction.lean, and from New.Seesaw.pairWeil_homHeisenbergOp in
+src/Lib/Weil/Periods/ConstantTerm.lean, of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean).
+{forward (full := TauCeti.WeilData.pairWeilRep_twist)}`pairWeilRep_twist` is adapted from
+New.pairWeil_twist in grh/src/Lib/Weil/DualPair/KernelLaws.lean of grh-lean
 (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
 Copyright 2026 Anthropic, PBC).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -83,15 +95,15 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   {n n' : Type*} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   (s : n → ℤˣ) (s' : n' → ℤˣ) (a b : normOneAutomorphicCharacters E)
 
-/-- The **character of the pair** `(g, h) ↦ a(det h) · b(det g)⁻¹` of `G(s) × G(s′)`, a continuous
-character. -/
+/-- The *character of the pair* $`(g, h) \mapsto a(\det h) \cdot b(\det g)^{-1}` of
+$`G(s) \times G(s')`, a continuous character. -/
 def pairCharacter : adelicUnitaryGroup E s × adelicUnitaryGroup E s' →ₜ* ℂˣ :=
   ((a.val.comp ⟨adelicUnitaryGroup.det E s', adelicUnitaryGroup.continuous_det⟩).coprod
       ((b.val⁻¹).comp ⟨adelicUnitaryGroup.det E s, adelicUnitaryGroup.continuous_det⟩)).comp
     (ContinuousMonoidHom.swap _ _)
 
 variable {s s'} in
-/-- The character of the pair at `(g, h)` is `a(det h) · b(det g)⁻¹`, by definition. -/
+/-- The character of the pair at $`(g, h)` is $`a(\det h) \cdot b(\det g)^{-1}`, by definition. -/
 @[simp]
 theorem pairCharacter_apply (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') :
     pairCharacter s s' a b p =
@@ -106,8 +118,8 @@ theorem norm_pairCharacter (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s
   simp
 
 variable {s s'} in
-/-- The character of the pair is multiplicative in the characters `a`, `b`: the character of
-`(a a', b b')` is the product of those of `(a, b)` and `(a', b')`. -/
+/-- The character of the pair is multiplicative in the characters {lean}`a`, {lean}`b`: the
+character of $`(a a', b b')` is the product of those of $`(a, b)` and $`(a', b')`. -/
 theorem pairCharacter_mul (a' b' : normOneAutomorphicCharacters E) :
     pairCharacter s s' (a * a') (b * b') = pairCharacter s s' a b * pairCharacter s s' a' b' := by
   ext p : 1
@@ -123,10 +135,11 @@ theorem pairCharacter_one :
 
 variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- The **Weil representation of the pair** `G(s) × G(s′)` on the space of data of the signs
-`(i, j) ↦ s′_i s_j` on `n′ × n`: `ω_{a,b}(g, h) = a(det h) · b(det g)⁻¹ · ω(x ↦ h x g⁻¹)`, the
-restriction of the adelic Weil representation `ω` along `x ↦ h x g⁻¹`, twisted by the character of
-the pair. It is a jointly continuous representation. -/
+/-- The *Weil representation of the pair* $`G(s) \times G(s')` on the space of data of the signs
+$`(i, j) \mapsto s'_i s_j` on $`n' \times n`:
+$`\omega_{a,b}(g, h) = a(\det h) \cdot b(\det g)^{-1} \cdot \omega(x \mapsto h x g^{-1})`, the
+restriction of the adelic Weil representation $`\omega` along $`x \mapsto h x g^{-1}`, twisted by
+the character of the pair. It is a jointly continuous representation. -/
 def pairWeilRep : ContinuousRep (adelicUnitaryGroup E s × adelicUnitaryGroup E s') ℂ
     (W.spaceOfData (pairSigns s' s)) :=
   ((ContinuousRep.ofContRepresentation (.ofMonoidHom (W.dataWeilRep (pairSigns s' s) h₄ h₇))
@@ -136,7 +149,8 @@ def pairWeilRep : ContinuousRep (adelicUnitaryGroup E s × adelicUnitaryGroup E 
 
 variable {s s'}
 
-/-- `ω_{a,b}(g, h)` is `a(det h) · b(det g)⁻¹` times the Weil operator of `x ↦ h x g⁻¹`. -/
+/-- $`\omega_{a,b}(g, h)` is $`a(\det h) \cdot b(\det g)^{-1}` times the Weil operator of
+$`x \mapsto h x g^{-1}`. -/
 theorem pairWeilRep_apply (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s')
     (f : W.spaceOfData (pairSigns s' s)) :
     W.pairWeilRep s s' a b h₄ h₇ p f = (pairCharacter s s' a b p : ℂ) •
@@ -146,23 +160,25 @@ theorem pairWeilRep_apply (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s'
   simp [pairWeilRep, ContinuousRep.ofContRepresentation_apply,
     ← ContRepresentation.toMonoidHom_apply]
 
-/-- **Twisting the characters of the pair**: `ω_{a μ, b μ′}` is `ω_{a,b}` twisted by the character
-`(g, h) ↦ μ(det h) μ′(det g)⁻¹` of the pair, for automorphic characters `μ`, `μ′` of `U(1)`. -/
+/-- *Twisting the characters of the pair*: $`\omega_{a \mu, b \mu'}` is $`\omega_{a,b}` twisted by
+the character $`(g, h) \mapsto \mu(\det h) \mu'(\det g)^{-1}` of the pair, for automorphic
+characters {lean}`μ`, $`\mu'` of $`U(1)`. -/
 theorem pairWeilRep_mul_mul (μ μ' : normOneAutomorphicCharacters E) :
     W.pairWeilRep s s' (a * μ) (b * μ') h₄ h₇ =
       (W.pairWeilRep s s' a b h₄ h₇).twist (pairCharacter s s' μ μ') := by
   rw [pairWeilRep, pairWeilRep, ContinuousRep.twist_twist, pairCharacter_mul,
     mul_comm (pairCharacter s s' μ μ')]
 
-/-- **Twisting the characters of the pair**, pointwise:
-`ω_{a μ, b μ′}(g, h) = μ(det h) μ′(det g)⁻¹ ω_{a,b}(g, h)`. -/
+/-- *Twisting the characters of the pair*, pointwise:
+$`\omega_{a \mu, b \mu'}(g, h) = \mu(\det h) \mu'(\det g)^{-1} \omega_{a,b}(g, h)`. -/
 theorem pairWeilRep_twist (μ μ' : normOneAutomorphicCharacters E)
     (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') (f : W.spaceOfData (pairSigns s' s)) :
     W.pairWeilRep s s' (a * μ) (b * μ') h₄ h₇ p f =
       (pairCharacter s s' μ μ' p : ℂ) • W.pairWeilRep s s' a b h₄ h₇ p f := by
   rw [pairWeilRep_mul_mul, ContinuousRep.twist_apply]
 
-/-- **`ω_{a,b}` preserves the inner product**: `⟨ω_{a,b}(p) f, ω_{a,b}(p) f'⟩ = ⟨f, f'⟩`. -/
+/-- *$`\omega_{a,b}` preserves the inner product*:
+$`\langle\omega_{a,b}(p) f, \omega_{a,b}(p) f'\rangle = \langle f, f'\rangle`. -/
 @[simp]
 theorem innerSL_pairWeilRep (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s')
     (f f' : W.spaceOfData (pairSigns s' s)) :
@@ -173,8 +189,9 @@ theorem innerSL_pairWeilRep (p : adelicUnitaryGroup E s × adelicUnitaryGroup E 
     smul_smul, RingHom.id_apply, RCLike.mul_conj, norm_pairCharacter, RCLike.ofReal_one,
     one_pow, one_smul]
 
-/-- **`ω_{a,b}` normalises the Heisenberg operators**: `ω_{a,b}(p) ϱ(y) f = ϱ(p y) ω_{a,b}(p) f`,
-where `p = (g, h)` acts on `Hom` by `y ↦ h y g⁻¹`. -/
+/-- *$`\omega_{a,b}` normalises the Heisenberg operators*:
+$`\omega_{a,b}(p) \varrho(y) f = \varrho(p y) \omega_{a,b}(p) f`, where $`p = (g, h)` acts on
+$`\operatorname{Hom}` by $`y \mapsto h y g^{-1}`. -/
 theorem pairWeilRep_dataHeisenbergRep (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s')
     (y : (n' × n → InfiniteAdeleRing E) × (n' × n → 𝔸ᶠ[E])) (f : W.spaceOfData (pairSigns s' s)) :
     W.pairWeilRep s s' a b h₄ h₇ p (W.dataHeisenbergRep (pairSigns s' s) y f) =
@@ -182,8 +199,9 @@ theorem pairWeilRep_dataHeisenbergRep (p : adelicUnitaryGroup E s × adelicUnita
         (W.pairWeilRep s s' a b h₄ h₇ p f) := by
   rw [pairWeilRep_apply, pairWeilRep_apply, dataWeilRep_dataHeisenbergRep, map_smul]
 
-/-- **`ω_{a,b}` normalises the Heisenberg operators**, on the adelic vector of an adelic `n′ × n`
-matrix `X`: `ω_{a,b}(g, h) ϱ(X) f = ϱ(h X g⁻¹) ω_{a,b}(g, h) f`, componentwise. -/
+/-- *$`\omega_{a,b}` normalises the Heisenberg operators*, on the adelic vector of an adelic
+$`n' \times n` matrix {lean}`X`:
+$`\omega_{a,b}(g, h) \varrho(X) f = \varrho(h X g^{-1}) \omega_{a,b}(g, h) f`, componentwise. -/
 theorem pairWeilRep_dataHeisenbergRep_adelicUncurry
     (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s')
     (X : Matrix n' n (InfiniteAdeleRing E) × Matrix n' n 𝔸ᶠ[E])

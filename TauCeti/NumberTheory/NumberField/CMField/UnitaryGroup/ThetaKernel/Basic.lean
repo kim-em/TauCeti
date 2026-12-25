@@ -9,50 +9,73 @@ public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Growth
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MahlerCriterion.Reduction
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta kernels and their moderate growth
 
-Let `E` be a CM field and `S`, `T` hermitian spaces with adelic frames of signs `s` and `t`, with
-adelic unitary groups `G(s)`, `G(t)` and rational points `Γ_S`, `Γ_T`. A *theta kernel* for `S`
-and `T` on a complex normed space `X` is a representation `ω` of `G(s) × G(t)` on `X` whose action
-`(p, φ) ↦ ω p φ` is jointly continuous (a `TauCeti.ContinuousRep`), together with a continuous
-linear form `θ` such that `θ (ω (γ g, γ' h) φ) = θ (ω (g, h) φ)` for `γ ∈ Γ_S` and `γ' ∈ Γ_T`.
+Let $`E` be a CM field and $`S`, $`T` hermitian spaces with adelic frames of signs $`s` and $`t`,
+with adelic unitary groups $`G(s)`, $`G(t)` and rational points $`\Gamma_S`, $`\Gamma_T`. A _theta
+kernel_ for $`S` and $`T` on a complex normed space $`X` is a representation
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.ω)}`ω` of $`G(s) \times G(t)` on $`X`
+whose action $`(p, \varphi) \mapsto \omega p \varphi` is jointly continuous (a
+{name}`TauCeti.ContinuousRep`), together with a continuous linear form
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.θ)}`θ` such that
+$`\theta(\omega(\gamma g, \gamma' h)\varphi) = \theta(\omega(g, h)\varphi)` for
+$`\gamma \in \Gamma_S` and $`\gamma' \in \Gamma_T`.
 
-Joint continuity of the action bounds the operators `ω p` uniformly on compact sets, without
-completeness of `X` (`ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod`).
-Reduction theory writes a rational translate `γ h` as a point of a compact set times at most
-`log₂ ht_T(h)` archimedean points from a fixed compact set, which bounds `‖ω (g₀, γ h)‖` by
-`(2 ht_T(h)) ^ a` for all large `a`; this uses only the joint continuity of `ω`. With the
-invariance of `θ`, the kernel `θ (ω (g, h) φ)` then grows at most like `‖φ‖ (ht_S(g) ht_T(h)) ^ A`.
+Joint continuity of the action bounds the operators $`\omega p` uniformly on compact sets, without
+completeness of $`X`
+({name}`ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod`). Reduction theory
+writes a rational translate $`\gamma h` as a point of a compact set times at most $`\log_2 ht_T(h)`
+archimedean points from a fixed compact set, which bounds $`\|\omega (g_0, \gamma h)\|` by
+$`(2 ht_T(h))^a` for all large $`a`; this uses only the joint continuity of
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.ω)}`ω`. With the invariance of
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.θ)}`θ`, the kernel
+$`\theta (\omega (g, h) \varphi)` then grows at most like $`\|\varphi\| (ht_S(g) ht_T(h))^A`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.ThetaKernel S T X`: a theta kernel for `S` and `T` on `X`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.swap`: the kernel for `T` and `S`, with the two groups
-  exchanged; `TauCeti.FramedHermitianSpace.ThetaKernel.swap_swap` says it is an involution.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel` $`S` $`T` $`X`: a theta kernel for $`S` and
+  $`T` on $`X`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.swap`: the kernel for $`T` and $`S`, with the
+  two groups exchanged; {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.swap_swap` says it is an
+  involution.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.eventually_exists_norm_le_two_pow_mul_height_pow`:
-  for a jointly continuous representation `ρ` of `G(s) × G(t)`, fixed `g₀` and all large `a`,
-  every `h` has `γ ∈ Γ_T` with `‖ρ (g₀, γ h)‖ ≤ 2 ^ a ht_T(h) ^ a`; for instance for the Weil
-  representation `ω_{a,b}` of a pair (`TauCeti.WeilData.pairWeilRep`), with no theta functional.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.exists_norm_theta_omega_le`: moderate growth,
-  `|θ (ω (g, h) φ)| ≤ C ‖φ‖ (ht_S(g) ht_T(h)) ^ A`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.hasModerateGrowth_theta_omega`: for fixed `h` and `φ`,
-  the kernel has moderate growth on `G(s)`.
+* {forward}`TauCeti.FramedHermitianSpace.eventually_exists_norm_le_two_pow_mul_height_pow`: for a
+  jointly continuous representation $`\rho` of $`G(s) \times G(t)`, fixed $`g_0` and all large $`a`,
+  every $`h` has $`\gamma \in \Gamma_T` with $`\|\rho (g_0, \gamma h)\| \le 2^a ht_T(h)^a`; for
+  instance for the Weil representation $`\omega_{a,b}` of a pair
+  ({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Basic")}`TauCeti.WeilData.pairWeilRep`),
+  with no theta functional.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.exists_norm_theta_omega_le`: moderate growth,
+  $`|\theta (\omega (g, h) \varphi)| \le C \|\varphi\| (ht_S(g) ht_T(h))^A`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.hasModerateGrowth_theta_omega`: for fixed $`h`
+  and $`\varphi`, the kernel has moderate growth on $`G(s)`.
 
 ## Attribution
 
-Ported from `New.ThetaKernel` in `src/Lib/Adelic/AutomorphicForms/Basic.lean` and from
-`New.ThetaKernel.eventually_exists_norm_omega_le_mul_height_pow`, `New.ThetaKernel.swap`,
-`New.ThetaKernel.moderate_growth` and `New.ThetaKernel.isModerate` in
-`src/Lib/Weil/DualPair/ThetaLiftConvergence.lean`, and, for the bound for representations without
-a theta functional, from `New.exists_mem_norm_pairWeil_le_mul_height_pow` in
-`src/Lib/Weil/DualPair/ThetaIntegrals.lean`, of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean).
+Ported from the source's theta kernel structure in
+[src/Lib/Adelic/AutomorphicForms/Basic.lean][Basic] and from the source's lemma bounding the norm of
+the kernel's representation by a power of the height, the source's swap construction (ported as
+{forward}`TauCeti.FramedHermitianSpace.ThetaKernel.swap`), the source's moderate growth lemma and
+the source's moderateness lemma in
+[src/Lib/Weil/DualPair/ThetaLiftConvergence.lean][ThetaLiftConvergence], and, for the bound for
+representations without a theta functional, from the source's lemma bounding the norm of the pair
+Weil representation by a power of the height in
+[src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals], of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[Basic]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/AutomorphicForms/Basic.lean
+[ThetaLiftConvergence]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -66,9 +89,9 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι κ : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
   [Fintype κ] [DecidableEq κ] {s : ι → ℤˣ} {t : κ → ℤˣ}
 
-/-- **Bounds along reduction.** Let `ρ` be a representation of `G(s) × G(t)` on `X` with jointly
-continuous action, and fix `g₀ ∈ G(s)`. For all large `a`, every `h ∈ G(t)` has a rational point
-`γ ∈ Γ_T` with `‖ρ (g₀, γ h)‖ ≤ 2 ^ a ht_T(h) ^ a`. -/
+/-- *Bounds along reduction.* Let {lean}`ρ` be a representation of $`G(s) \times G(t)` on {lean}`X`
+with jointly continuous action, and fix $`g_0 \in G(s)`. For all large $`a`, every $`h \in G(t)` has
+a rational point $`\gamma \in \Gamma_T` with $`\|\rho (g_0, \gamma h)\| \le 2^a ht_T(h)^a`. -/
 theorem eventually_exists_norm_le_two_pow_mul_height_pow
     (T : FramedHermitianSpace E t) {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
     (ρ : ContinuousRep (adelicUnitaryGroup E s × adelicUnitaryGroup E t) ℂ X)
@@ -106,15 +129,18 @@ theorem eventually_exists_norm_le_two_pow_mul_height_pow
     _ = 2 ^ a * (2 ^ l.length) ^ a := by ring
     _ ≤ 2 ^ a * T.height h ^ a := by gcongr
 
-/-- A **theta kernel** `(g, h, φ) ↦ θ (ω (g, h) φ)` for hermitian spaces `S` and `T` on a complex
-normed space `X`: a representation `ω` of `G(s) × G(t)` on `X` with jointly continuous action and
-a continuous linear form `θ` on `X`, such that the kernel is left invariant under the rational
-points `Γ_S × Γ_T`. -/
+/-- A *theta kernel* $`(g, h, \varphi) \mapsto \theta (\omega (g, h) \varphi)` for hermitian spaces
+{lean}`S` and {lean}`T` on a complex normed space {lean}`X`: a representation
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.ω)}`ω` of $`G(s) \times G(t)` on
+{lean}`X` with jointly continuous action and a continuous linear form
+{forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.θ)}`θ` on {lean}`X`, such that the kernel
+is left invariant under the rational points $`\Gamma_S \times \Gamma_T`. -/
 structure ThetaKernel (S : FramedHermitianSpace E s) (T : FramedHermitianSpace E t) (X : Type*)
     [NormedAddCommGroup X] [NormedSpace ℂ X] where
-  /-- The jointly continuous representation of `G(s) × G(t)` on `X`. -/
+  /-- The jointly continuous representation of $`G(s) \times G(t)` on {lean}`X`. -/
   ω : ContinuousRep (adelicUnitaryGroup E s × adelicUnitaryGroup E t) ℂ X
-  /-- The linear form `θ` on `X`. -/
+  /-- The linear form {forward (full := TauCeti.FramedHermitianSpace.ThetaKernel.θ)}`θ` on
+  {lean}`X`. -/
   θ : X →L[ℂ] ℂ
   /-- The kernel is invariant under left multiplication by rational points of both groups. -/
   theta_rationalPoints_mul : ∀ γ ∈ S.rationalPoints, ∀ γ' ∈ T.rationalPoints,
@@ -134,8 +160,8 @@ theorem ext {Θ Θ' : ThetaKernel S T X} (hω : Θ.ω = Θ'.ω) (hθ : Θ.θ = �
   subst hω hθ
   rfl
 
-/-- The theta kernel for `T` and `S`: the representation `(h, g) ↦ ω (g, h)` with the same linear
-form `θ`. -/
+/-- The theta kernel for {lean}`T` and {lean}`S`: the representation $`(h, g) \mapsto \omega (g, h)`
+with the same linear form {name}`θ`. -/
 def swap : ThetaKernel T S X where
   ω := Θ.ω.res (ContinuousMonoidHom.swap _ _)
   θ := Θ.θ
@@ -159,8 +185,9 @@ theorem swap_swap : Θ.swap.swap = Θ := by
     simp
   · simp
 
-/-- **Moderate growth of theta kernels.** There are `C` and `A` with
-`|θ (ω (g, h) φ)| ≤ C ‖φ‖ (ht_S(g) ht_T(h)) ^ A` for all `g`, `h` and `φ`. -/
+/-- *Moderate growth of theta kernels.* There are $`C` and $`A` with
+$`|\theta (\omega (g, h) \varphi)| \le C \|\varphi\| (ht_S(g) ht_T(h))^A` for all $`g`, $`h` and
+$`\varphi`. -/
 theorem exists_norm_theta_omega_le :
     ∃ (C : ℝ) (A : ℕ), ∀ (g : adelicUnitaryGroup E s) (h : adelicUnitaryGroup E t) (φ : X),
       ‖Θ.θ (Θ.ω (g, h) φ)‖ ≤ C * ‖φ‖ * (S.height g * T.height h) ^ A := by
@@ -188,21 +215,23 @@ theorem exists_norm_theta_omega_le :
               (mul_nonneg (by positivity) (pow_nonneg (S.height_pos g).le A)))) (norm_nonneg _))
     _ = ‖Θ.θ‖ * 2 ^ A * 2 ^ A * ‖φ‖ * (S.height g * T.height h) ^ A := by ring
 
-/-- For fixed `h` and `φ`, the kernel `g ↦ θ (ω (g, h) φ)` has moderate growth on `G(s)`. -/
+/-- For fixed {lean}`h` and {lean}`φ`, the kernel $`g \mapsto \theta (\omega (g, h) \varphi)` has
+moderate growth on $`G(s)`. -/
 theorem hasModerateGrowth_theta_omega (φ : X) (h : adelicUnitaryGroup E t) :
     S.HasModerateGrowth fun g ↦ Θ.θ (Θ.ω (g, h) φ) := by
   obtain ⟨C, A, hgrowth⟩ := Θ.exists_norm_theta_omega_le
   exact S.hasModerateGrowth_iff.2
     ⟨C * ‖φ‖ * T.height h ^ A, A, fun g ↦ (hgrowth g h φ).trans_eq (by ring)⟩
 
-/-- The kernel is left invariant under the rational points of `S` alone. -/
+/-- The kernel is left invariant under the rational points of {lean}`S` alone. -/
 theorem theta_omega_rationalPoints_mul {γ : adelicUnitaryGroup E s} (hγ : γ ∈ S.rationalPoints)
     (g : adelicUnitaryGroup E s) (h : adelicUnitaryGroup E t) (φ : X) :
     Θ.θ (Θ.ω (γ * g, h) φ) = Θ.θ (Θ.ω (g, h) φ) := by
   simpa using Θ.theta_rationalPoints_mul γ hγ 1 (one_mem _) g h φ
 
-/-- For `y` of rapid decay on `G(s)`, `‖θ (ω (g, h) φ) y(g)‖ ≤ C ‖φ‖ ht_T(h) ^ A` for all `g`, `h`
-and `φ`. -/
+/-- For {lean}`y` of rapid decay on $`G(s)`,
+$`\|\theta (\omega (g, h) \varphi) y(g)\| \le C \|\varphi\| ht_T(h)^A` for all $`g`, $`h` and
+$`\varphi`. -/
 theorem exists_norm_theta_omega_mul_le {y : adelicUnitaryGroup E s → ℂ}
     (hy : S.HasRapidDecay y) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ A : ℕ, ∀ (φ : X) g h,

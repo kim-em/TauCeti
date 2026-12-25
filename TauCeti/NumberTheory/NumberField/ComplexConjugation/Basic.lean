@@ -7,61 +7,73 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical element at a ramified real place
 
-Let `L / K` be a Galois extension and `w` a complex place of `L` lying above a real place of `K`,
-that is a place with `w.IsRamified K`. Exactly one nonidentity automorphism of `L / K` conjugates
-the embedding attached to `w`, and this file names it `complexConjugationAt K w hw`.
+Let $`L / K` be a Galois extension and $`w` a complex place of $`L` lying above a real place of
+$`K`, that is a place with {name}`NumberField.InfinitePlace.IsRamified` of $`w` over $`K`. Exactly
+one nonidentity automorphism of $`L / K` conjugates the embedding attached to $`w`, and this file
+names it {forward}`TauCeti.NumberField.complexConjugationAt` applied to $`K`, $`w` and the
+ramification hypothesis $`hw`.
 
 The place is part of the input. In a general Galois extension there is no place-independent
-conjugation element: Mathlib's `IsCMField.complexConj` picks one by choosing an embedding once
-and for all, which is available only for a CM field. Indexing by the place is what makes the
-element canonical in general, and the indexing is exactly what the API below records.
+conjugation element: Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.CMField")}`NumberField.IsCMField.complexConj`
+picks one by choosing an embedding once and for all, which is available only for a CM field.
+Indexing by the place is what makes the element canonical in general, and the indexing is exactly
+what the API below records.
 
-Everything here rests on Mathlib's embedding-level theory of `ComplexEmbedding.IsConj`, which
-already supplies existence at a ramified place (`exists_isConj_of_isRamified`), uniqueness
-(`ComplexEmbedding.IsConj.ext`), order two, and the description of the stabilizer. This file
-transports that theory to the place `w` itself and gives the resulting element a name; it does
-not restate any of it.
+Everything here rests on Mathlib's embedding-level theory of
+{name (full := NumberField.ComplexEmbedding.IsConj)}`ComplexEmbedding.IsConj`, which already
+supplies existence at a ramified place
+({name (full := NumberField.InfinitePlace.exists_isConj_of_isRamified)}`exists_isConj_of_isRamified`),
+uniqueness ({name (full := NumberField.ComplexEmbedding.IsConj.ext)}`ComplexEmbedding.IsConj.ext`),
+order two, and the description of the stabilizer. This file transports that theory to the place $`w`
+itself and gives the resulting element a name; it does not restate any of it.
 
-⚠ This element is not a Frobenius. At an infinite place the local Galois group is `Gal(ℂ/ℝ)`:
-there is no residue field, and no congruence `σ x ≡ x ^ q`.
+⚠ This element is not a Frobenius. At an infinite place the local Galois group is
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})`: there is no residue field, and no congruence
+$`\sigma x \equiv x^q`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.complexConjugationAt`: the conjugation attached to a ramified place.
+* {forward}`TauCeti.NumberField.complexConjugationAt`: the conjugation attached to a ramified place.
 
 ## Main results
 
-* `TauCeti.NumberField.isConj_complexConjugationAt`: it conjugates `w.embedding`.
-* `TauCeti.NumberField.eq_complexConjugationAt`: it is the only automorphism that does, so the
-  name is justified.
-* `TauCeti.NumberField.complexConjugationAt_ne_one` and
-  `TauCeti.NumberField.orderOf_complexConjugationAt`: it is nontrivial, of order two.
-* `TauCeti.NumberField.coe_stabilizer_eq_pair`: the stabilizer of `w` is exactly the pair
-  `{1, c}`, with `TauCeti.NumberField.complexConjugationAt_mem_stabilizer` recording the
-  membership, `TauCeti.NumberField.complexConjugationAt_smul_self` the same fact as the equation
-  `c • w = w`, and `TauCeti.NumberField.eq_complexConjugationAt_of_mem_stabilizer_of_ne_one` the
-  resulting uniqueness among nonidentity elements.
-* `TauCeti.NumberField.complexConjugationAt_smul`: the conjugation transforms by conjugacy,
-  `c (σ • w) = σ * c w * σ⁻¹`.
-* `TauCeti.NumberField.complexConjugationAt_restrictNormal_of_isComplex` and
-  `TauCeti.NumberField.complexConjugationAt_restrictNormal_eq_one_of_isReal`: restriction to an
-  intermediate field, in both branches. The restriction is the conjugation at the induced place
-  when that place stays complex, and is trivial when the induced place is real.
-* `TauCeti.NumberField.isTotallyComplex_fixedField_of_complexConjugationAt_notMem`: the fixed field
-  of a subgroup of the Galois group of a totally complex field, containing no complex
+* {forward}`TauCeti.NumberField.isConj_complexConjugationAt`: it conjugates
+  {name}`NumberField.InfinitePlace.embedding` of $`w`.
+* {forward}`TauCeti.NumberField.eq_complexConjugationAt`: it is the only automorphism that does, so
+  the name is justified.
+* {forward}`TauCeti.NumberField.complexConjugationAt_ne_one` and
+  {forward}`TauCeti.NumberField.orderOf_complexConjugationAt`: it is nontrivial, of order two.
+* {forward}`TauCeti.NumberField.coe_stabilizer_eq_pair`: the stabilizer of $`w` is exactly the pair
+  $`\{1, c\}`, with {forward}`TauCeti.NumberField.complexConjugationAt_mem_stabilizer` recording the
+  membership, {forward}`TauCeti.NumberField.complexConjugationAt_smul_self` the same fact as the
+  equation $`c \cdot w = w`, and
+  {forward}`TauCeti.NumberField.eq_complexConjugationAt_of_mem_stabilizer_of_ne_one` the resulting
+  uniqueness among nonidentity elements.
+* {forward}`TauCeti.NumberField.complexConjugationAt_smul`: the conjugation transforms by conjugacy,
+  $`c(\sigma \cdot w) = \sigma \cdot c(w) \cdot \sigma^{-1}`.
+* {forward}`TauCeti.NumberField.complexConjugationAt_restrictNormal_of_isComplex` and
+  {forward}`TauCeti.NumberField.complexConjugationAt_restrictNormal_eq_one_of_isReal`: restriction
+  to an intermediate field, in both branches. The restriction is the conjugation at the induced
+  place when that place stays complex, and is trivial when the induced place is real.
+* {forward}`TauCeti.NumberField.isTotallyComplex_fixedField_of_complexConjugationAt_notMem`: the
+  fixed field of a subgroup of the Galois group of a totally complex field, containing no complex
   conjugation, is totally complex.
 
 The general tower facts these rest on — equivariance of the action along the tower, and the
 ramification of a complex induced place — are in
-`TauCeti/NumberTheory/NumberField/InfinitePlace/Tower.lean`.
+{module}`TauCeti.NumberTheory.NumberField.InfinitePlace.Tower`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §3.
 -/
 
 public section
@@ -72,23 +84,24 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] {L : Type*} [Field L] [Algebra K L] [IsGalois K L]
 
-/-- **The canonical conjugation at a ramified place.** For `w` a place of `L` ramified over `K`,
-this is the unique nonidentity element of `Gal(L/K)` conjugating the embedding of `w`.
+/-- *The canonical conjugation at a ramified place.* For {lean}`w` a place of {lean}`L` ramified
+over {lean}`K`, this is the unique nonidentity element of $`\operatorname{Gal}(L/K)` conjugating the
+embedding of {lean}`w`.
 
-The hypothesis `hw` is data of the statement, not decoration: at an unramified place any
+The hypothesis {lean}`hw` is data of the statement, not decoration: at an unramified place any
 automorphism conjugating the embedding would have to be the identity, and there is nothing to
 name. -/
 noncomputable def complexConjugationAt (w : InfinitePlace L) (hw : w.IsRamified K) : L ≃ₐ[K] L :=
   (exists_isConj_of_isRamified (k := K) (φ := w.embedding) (by rwa [mk_embedding])).choose
 
-/-- `complexConjugationAt K w hw` conjugates the embedding attached to `w`. -/
+/-- {lean}`complexConjugationAt K w hw` conjugates the embedding attached to {lean}`w`. -/
 @[simp]
 theorem isConj_complexConjugationAt (w : InfinitePlace L) (hw : w.IsRamified K) :
     ComplexEmbedding.IsConj w.embedding (complexConjugationAt K w hw) :=
   (exists_isConj_of_isRamified (k := K) (φ := w.embedding) (by rwa [mk_embedding])).choose_spec
 
-/-- **Uniqueness.** Any automorphism conjugating the embedding of `w` is `complexConjugationAt`,
-so the definition does not depend on the choice made to produce it. -/
+/-- *Uniqueness.* Any automorphism conjugating the embedding of {lean}`w` is
+{name}`complexConjugationAt`, so the definition does not depend on the choice made to produce it. -/
 theorem eq_complexConjugationAt {w : InfinitePlace L} (hw : w.IsRamified K) {σ : L ≃ₐ[K] L}
     (hσ : ComplexEmbedding.IsConj w.embedding σ) : σ = complexConjugationAt K w hw :=
   hσ.ext (isConj_complexConjugationAt K w hw)
@@ -101,14 +114,15 @@ theorem complexConjugationAt_ne_one (w : InfinitePlace L) (hw : w.IsRamified K) 
   rw [ne_eq, ← (isConj_complexConjugationAt K w hw).isUnramified_mk_iff, mk_embedding]
   exact hw
 
-/-- **The conjugation at a ramified place has order two**, matching `Gal(ℂ/ℝ)`. -/
+/-- *The conjugation at a ramified place has order two*, matching
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})`. -/
 @[simp]
 theorem orderOf_complexConjugationAt (w : InfinitePlace L) (hw : w.IsRamified K) :
     orderOf (complexConjugationAt K w hw) = 2 :=
   ComplexEmbedding.orderOf_isConj_two_of_ne_one (isConj_complexConjugationAt K w hw)
     (complexConjugationAt_ne_one K w hw)
 
-/-- **The stabilizer of a ramified place is the pair `{1, c}`**, for `c` the conjugation at that
+/-- *The stabilizer of a ramified place is the pair $`\{1, c\}`*, for $`c` the conjugation at that
 place. -/
 theorem coe_stabilizer_eq_pair (w : InfinitePlace L) (hw : w.IsRamified K) :
     (MulAction.stabilizer (L ≃ₐ[K] L) w : Set (L ≃ₐ[K] L)) =
@@ -116,21 +130,21 @@ theorem coe_stabilizer_eq_pair (w : InfinitePlace L) (hw : w.IsRamified K) :
   have h := (isConj_complexConjugationAt K w hw).coe_stabilizer_mk
   rwa [mk_embedding] at h
 
-/-- The conjugation at `w` fixes `w`. -/
+/-- The conjugation at {lean}`w` fixes {lean}`w`. -/
 theorem complexConjugationAt_mem_stabilizer (w : InfinitePlace L) (hw : w.IsRamified K) :
     complexConjugationAt K w hw ∈ MulAction.stabilizer (L ≃ₐ[K] L) w := by
   rw [← SetLike.mem_coe, coe_stabilizer_eq_pair K w hw]
   exact Set.mem_insert_of_mem _ rfl
 
-/-- **The conjugation at `w` fixes `w`**, as an equation. This is the `simp` normal form of
-`complexConjugationAt_mem_stabilizer`: `MulAction.mem_stabilizer_iff` rewrites that membership to
-this equation, so this is the shape `simp` can discharge. -/
+/-- *The conjugation at {lean}`w` fixes {lean}`w`*, as an equation. This is the {tactic}`simp`
+normal form of {name}`complexConjugationAt_mem_stabilizer`: {name}`MulAction.mem_stabilizer_iff`
+rewrites that membership to this equation, so this is the shape {tactic}`simp` can discharge. -/
 @[simp]
 theorem complexConjugationAt_smul_self (w : InfinitePlace L) (hw : w.IsRamified K) :
     complexConjugationAt K w hw • w = w :=
   MulAction.mem_stabilizer_iff.mp (complexConjugationAt_mem_stabilizer K w hw)
 
-/-- **Uniqueness among nonidentity stabilizer elements.** An automorphism fixing a ramified place
+/-- *Uniqueness among nonidentity stabilizer elements.* An automorphism fixing a ramified place
 is either the identity or the conjugation at that place. -/
 theorem eq_complexConjugationAt_of_mem_stabilizer_of_ne_one (w : InfinitePlace L)
     (hw : w.IsRamified K) {σ : L ≃ₐ[K] L}
@@ -142,7 +156,7 @@ theorem eq_complexConjugationAt_of_mem_stabilizer_of_ne_one (w : InfinitePlace L
   · exact absurd h1 hne
   · exact h2
 
-/-- **Conjugacy covariance.** Moving the place by `σ` conjugates the element by `σ`. -/
+/-- *Conjugacy covariance.* Moving the place by {lean}`σ` conjugates the element by {lean}`σ`. -/
 theorem complexConjugationAt_smul (w : InfinitePlace L) (hw : w.IsRamified K)
     (σ : L ≃ₐ[K] L) :
     complexConjugationAt K (σ • w) ((not_congr isUnramified_smul_iff).mpr hw)
@@ -162,7 +176,7 @@ section Tower
 
 variable {F : Type*} [Field F] [Algebra K F] [Algebra F L] [IsScalarTower K F L]
 
-/-- The conjugation at `w` restricts trivially when the induced place on `F` is real. -/
+/-- The conjugation at {lean}`w` restricts trivially when the induced place on {lean}`F` is real. -/
 @[simp]
 theorem complexConjugationAt_restrictNormal_eq_one_of_isReal [Normal K F] (w : InfinitePlace L)
     (hw : w.IsRamified K) (hv : (w.comap (algebraMap F L)).IsReal) :
@@ -173,7 +187,8 @@ theorem complexConjugationAt_restrictNormal_eq_one_of_isReal [Normal K F] (w : I
       complexConjugationAt_smul_self]
   rwa [(hv.isUnramified (k := K)).stabilizer_eq_bot, Subgroup.mem_bot] at hmem
 
-/-- The conjugation at `w` restricts to the conjugation at the induced complex place on `F`. -/
+/-- The conjugation at {lean}`w` restricts to the conjugation at the induced complex place on
+{lean}`F`. -/
 @[simp]
 theorem complexConjugationAt_restrictNormal_of_isComplex [Normal K F] (w : InfinitePlace L)
     (hw : w.IsRamified K) (hv : (w.comap (algebraMap F L)).IsComplex) :
@@ -194,9 +209,9 @@ theorem complexConjugationAt_restrictNormal_of_isComplex [Normal K F] (w : Infin
       (eq_one_of_restrictNormal_eq_one K (isUnramified_iff.mpr (Or.inr hv))
         (complexConjugationAt_smul_self K w hw) h1)
 
-/-- The fixed field of a subgroup of the Galois group of a totally complex number field `L`
-over `K` is totally complex as soon as the subgroup contains no complex conjugation of a place of
-`L` ramified over `K`. -/
+/-- The fixed field of a subgroup of the Galois group of a totally complex number field {lean}`L`
+over {lean}`K` is totally complex as soon as the subgroup contains no complex conjugation of a place
+of {lean}`L` ramified over {lean}`K`. -/
 theorem isTotallyComplex_fixedField_of_complexConjugationAt_notMem [NumberField L]
     [IsTotallyComplex L] (H : Subgroup (L ≃ₐ[K] L))
     (hH : ∀ (w : InfinitePlace L) (hw : w.IsRamified K), complexConjugationAt K w hw ∉ H) :

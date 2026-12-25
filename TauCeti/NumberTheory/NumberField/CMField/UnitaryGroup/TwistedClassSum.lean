@@ -13,42 +13,54 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.ResidueReducti
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.GroupTheory.Divisible.Extension
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted class sums on the finite adelic points of `U(1)`
+# Twisted class sums on the finite adelic points of $`U(1)`
 
-Let `E` be a CM field, `S` a finite set of finite places of `E` and `G_f = U(1)(𝔸_f)` the finite
-adelic unitary group of rank one, which is commutative. Let `Γ ≤ G_f` contain the rational points
-`U(1)(E)`, let `K ≤ G_f` contain the principal level `K(∏_{v ∈ S} v)`, and suppose that
-`Γ \ G_f / K = G_f ⧸ (Γ ⊔ K)` is finite. For every function `s` on `G_f`, every ultrametric place
-`ι` of `ℂ` and every choice of representatives `g` of the classes, there are a point `z` and a
-weight-zero tame character `χ` of `[U(1)]` with tame part trivial off `S` such that
-`|ι(s(1))| ≤ |ι(Σ_g χ(det(g z)) s(g z) / #(Γ \ G_f / K))|`.
+Let $`E` be a CM field, $`S` a finite set of finite places of $`E` and $`G_f = U(1)(\mathbb{A}_f)`
+the finite adelic unitary group of rank one, which is commutative. Let $`\Gamma \le G_f` contain the
+rational points $`U(1)(E)`, let $`K \le G_f` contain the principal level $`K(\prod_{v \in S} v)`,
+and suppose that $`\Gamma \backslash G_f / K = G_f / (\Gamma \sqcup K)` is finite. For every
+function $`s` on $`G_f`, every ultrametric place $`\iota` of $`\mathbb{C}` and every choice of
+representatives $`g` of the classes, there are a point $`z` and a weight-zero tame character $`\chi`
+of $`[U(1)]` with tame part trivial off $`S` such that
+$`|\iota(s(1))| \le \left|\iota\left(\sum_g \chi(\det(g z)) s(g z) / \#(\Gamma \backslash G_f / K)\right)\right|`.
 
-The abstract pigeonhole is `Subgroup.exists_norm_le_norm_twistedClassSum`. The character it
-produces is a character of the finite group `G_f ⧸ (Γ ⊔ K)`; the finite part `u ↦ u_f` of a
-norm-one idele (`TauCeti.finiteAdelicUnitaryGroup.ofNormOne`) pulls it back to `[U(1)]`. The
-pullback is trivial on the principal ideles, as `Γ` contains the rational points, and continuous,
-as `K` contains the open principal level. On integral ideles it is trivial on the kernel of
-reduction at `S`, so it is the product of residue characters at the places of `S`
-(`MonoidHom.exists_comp_eq_iff_ker_le_ker_of_isRootableBy`).
+The abstract pigeonhole is {name}`Subgroup.exists_norm_le_norm_twistedClassSum`. The character it
+produces is a character of the finite group $`G_f / (\Gamma \sqcup K)`; the finite part
+$`u \mapsto u_f` of a norm-one idele ({name}`TauCeti.finiteAdelicUnitaryGroup.ofNormOne`) pulls it
+back to $`[U(1)]`. The pullback is trivial on the principal ideles, as $`\Gamma` contains the
+rational points, and continuous, as $`K` contains the open principal level. On integral ideles it is
+trivial on the kernel of reduction at $`S`, so it is the product of residue characters at the places
+of $`S` ({name}`MonoidHom.exists_comp_eq_iff_ker_le_ker_of_isRootableBy`).
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.exists_normOneTameCharacter_apply_detNormOneIdele`: a
-  character of `U(1)(𝔸_f)` trivial on `H ⊇ U(1)(E) K(∏_{v ∈ S} v)` with `H` of finite index is
-  `χ ∘ det` for a weight-zero tame character `χ` at `S`.
-* `TauCeti.finiteAdelicUnitaryGroup.exists_norm_le_norm_twistedClassSum`: the twisted class-sum
-  bound.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_normOneTameCharacter_apply_detNormOneIdele`: a
+  character of $`U(1)(\mathbb{A}_f)` trivial on $`H \supseteq U(1)(E) K(\prod_{v \in S} v)` with
+  $`H` of finite index is $`\chi \circ \det` for a weight-zero tame character $`\chi` at $`S`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_norm_le_norm_twistedClassSum`: the twisted
+  class-sum bound.
 
 ## References
 
-This follows `New.exists_norm_le_norm_twisted_classSum` and
-`New.rationalU1_sup_integralU1_le_comap` in
-`grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean`, and `New.AutChar.exists_mem_tameChars`
-in `grh/src/Lib/ClassField/HeckeCharacter/Basic.lean`, of
+This follows the source's lemma on the norm of the twisted class sum and
+[New.rationalU1_sup_integralU1_le_comap][TwistedValueHeights-74] in
+[grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean][TwistedValueHeights], and
+[New.AutChar.exists_mem_tameChars][Basic-637] in
+[grh/src/Lib/ClassField/HeckeCharacter/Basic.lean][Basic], of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TwistedValueHeights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TwistedValueHeights-74]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean#L74
+[Basic-637]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L637
 -/
 
 public section
@@ -63,10 +75,11 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- **Characters of the classes of `U(1)(𝔸_f)` come from tame characters.** Let `H ≤ U(1)(𝔸_f)` be
-of finite index, contain the rational points and the principal level `K(∏_{v ∈ S} v)`, and let `χ`
-be a character trivial on `H`. Then `χ = ξ ∘ det` for a weight-zero tame character `ξ` of `[U(1)]`
-whose tame part is trivial off `S`. -/
+/-- *Characters of the classes of $`U(1)(\mathbb{A}_f)` come from tame characters.* Let
+$`H \le U(1)(\mathbb{A}_f)` be of finite index, contain the rational points and the principal level
+$`K(\prod_{v \in S} v)`, and let {lean}`χ` be a character trivial on {lean}`H`. Then
+$`\chi = \xi \circ \det` for a weight-zero tame character $`\xi` of $`[U(1)]` whose tame part is
+trivial off {lean}`S`. -/
 theorem exists_normOneTameCharacter_apply_detNormOneIdele
     {S : Finset (HeightOneSpectrum (𝓞 E))}
     {H : Subgroup (finiteAdelicUnitaryGroup E Unit)} [Finite (finiteAdelicUnitaryGroup E Unit ⧸ H)]
@@ -119,13 +132,14 @@ theorem exists_normOneTameCharacter_apply_detNormOneIdele
   · -- `ξ` evaluates as `χ₀`, being built from it above.
     exact (hχ₀_apply (detNormOneIdele E g)).trans (by rw [ofNormOne_detNormOneIdele])
 
-/-- **The twisted class-sum bound for `U(1)`.**
-Let `Γ ≤ U(1)(𝔸_f)` contain the rational points, let `K` contain the principal level
-`K(∏_{v ∈ S} v)`, and let `rep` choose representatives of the finitely many classes
-`Γ \ U(1)(𝔸_f) / K = U(1)(𝔸_f) ⧸ (Γ ⊔ K)`. For every function `s` and every ring homomorphism
-`ι` from `ℂ` to an ultrametric field, there are a point `z` and a weight-zero tame character `ξ` at
-`S` such that the class sum of `g ↦ ξ(det(g z)) s(g z)`, divided by the number of classes, has
-norm under `ι` at least `‖ι (s 1)‖`. -/
+/-- *The twisted class-sum bound for $`U(1)`.* Let $`\Gamma \le U(1)(\mathbb{A}_f)` contain the
+rational points, let {lean}`K` contain the principal level $`K(\prod_{v \in S} v)`, and let
+{lean}`rep` choose representatives of the finitely many classes
+$`\Gamma \backslash U(1)(\mathbb{A}_f) / K = U(1)(\mathbb{A}_f) / (\Gamma \sqcup K)`. For every
+function {lean}`s` and every ring homomorphism {lean}`ι` from $`\mathbb{C}` to an ultrametric field,
+there are a point $`z` and a weight-zero tame character $`\xi` at {lean}`S` such that the class sum
+of $`g \mapsto \xi(\det(g z)) s(g z)`, divided by the number of classes, has norm under {lean}`ι` at
+least {lean}`‖ι (s 1)‖`. -/
 theorem exists_norm_le_norm_twistedClassSum {F : Type*} [NormedField F] [IsUltrametricDist F]
     (ι : ℂ →+* F) (S : Finset (HeightOneSpectrum (𝓞 E)))
     {Γ K : Subgroup (finiteAdelicUnitaryGroup E Unit)}

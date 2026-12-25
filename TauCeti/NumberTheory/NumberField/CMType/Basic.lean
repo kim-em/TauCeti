@@ -11,79 +11,101 @@ public import TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField
 import Mathlib.Data.Sym.Sym2
 import TauCeti.Algebra.Algebra.Pi
 import TauCeti.Algebra.Algebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CM types
 
-A **CM type** on a commutative ring `E` is a set `Φ` of ring homomorphisms `E → ℂ` containing
-exactly one embedding from each conjugate pair `{φ, conj ∘ φ}`: the conjugate `star φ` of an
-embedding lies in `Φ` exactly when `φ` does not. On a CM field, or a finite product of CM fields,
-a CM type is the choice of one complex extension of each real embedding of the maximal totally
-real subalgebra; for an abelian variety with complex multiplication by `E` it records the
-characters through which `E` acts on the tangent space.
+A *CM type* on a commutative ring $`E` is a set $`\Phi` of ring homomorphisms $`E \to \mathbb{C}`
+containing exactly one embedding from each conjugate pair
+$`\{\varphi, \operatorname{conj} \circ \varphi\}`: the conjugate $`\operatorname{star}(\varphi)` of
+an embedding lies in $`\Phi` exactly when $`\varphi` does not. On a CM field, or a finite product of
+CM fields, a CM type is the choice of one complex extension of each real embedding of the maximal
+totally real subalgebra; for an abelian variety with complex multiplication by $`E` it records the
+characters through which $`E` acts on the tangent space.
 
-Imposing the partition condition on an arbitrary commutative ring keeps the definition free of
-the structure of `E`. It already forces every embedding to differ from its conjugate
-(`TauCeti.CMType.ringHom_star_ne_self`), and CM types exist exactly when no embedding is real
-(`TauCeti.CMType.nonempty_iff`), so a number field carries a CM type exactly when it is totally
-complex. In particular `ℚ` has no CM type.
+Imposing the partition condition on an arbitrary commutative ring keeps the definition free of the
+structure of $`E`. It already forces every embedding to differ from its conjugate
+({forward}`TauCeti.CMType.ringHom_star_ne_self`), and CM types exist exactly when no embedding is
+real ({forward}`TauCeti.CMType.nonempty_iff`), so a number field carries a CM type exactly when it
+is totally complex. In particular $`\mathbb{Q}` has no CM type.
 
 ## Main definitions
 
-* `TauCeti.CMType E`: the CM types on `E`, a `SetLike` family of sets of embeddings `E →+* ℂ`.
-* `star Φ`: the complementary CM type `ιΦ = {conj ∘ φ : φ ∈ Φ}`, whose embeddings are those not in
-  `Φ`; this makes `CMType E` an `InvolutiveStar`.
-* `TauCeti.CMType.evaluation Φ`: simultaneous evaluation `E →+* (Φ → ℂ)`,
-  `a ↦ (φ(a))_{φ ∈ Φ}`, at the embeddings of `Φ`.
-* `TauCeti.CMType.ofPair φ`: the CM type `{φ}` when the embeddings are exactly `φ` and its
-  distinct conjugate, as for an imaginary quadratic field.
-* `TauCeti.CMType.induced Φ₀ f`: the CM type induced along `f : E₀ →+* E` by a CM type `Φ₀` on
-  `E₀`, consisting of the embeddings `φ` with `φ ∘ f ∈ Φ₀`.
-* `TauCeti.CMType.StarCompCommute E`: every ring endomorphism of `ℂ` commutes with complex
-  conjugation on the embeddings of `E`, as on a CM field.
-* The action `σΦ = {σ ∘ φ : φ ∈ Φ}` of `Aut(ℂ)` on the CM types of such an `E`.
-* `TauCeti.CMType.embedding Φ w`: for a field `E`, the embedding `Φ_w` of `Φ` inducing the
-  infinite place `w`, so that `Φ` amounts to a choice of complex embedding above each place.
-* `TauCeti.CMType.equivInfinitePlace Φ`: the equivalence between the embeddings of `Φ` and all
-  infinite places, with inverse given by `Φ.embedding`.
+* {forward}`TauCeti.CMType` $`E`: the CM types on $`E`, a {name}`SetLike` family of sets of
+  embeddings $`E \to \mathbb{C}`.
+* $`\operatorname{star}(\Phi)`: the complementary CM type
+  $`\iota\Phi = \{\operatorname{conj} \circ \varphi : \varphi \in \Phi\}`, whose embeddings are
+  those not in $`\Phi`; this makes {forward (full := TauCeti.CMType)}`CMType` $`E` an
+  {name}`InvolutiveStar`.
+* {forward}`TauCeti.CMType.evaluation` $`\Phi`: simultaneous evaluation a ring homomorphism from
+  $`E` to $`\Phi \to \mathbb{C}`, $`a \mapsto (\varphi(a))_{\varphi \in \Phi}`, at the embeddings
+  of $`\Phi`.
+* {forward}`TauCeti.CMType.ofPair` $`\varphi`: the CM type $`\{\varphi\}` when the embeddings are
+  exactly $`\varphi` and its distinct conjugate, as for an imaginary quadratic field.
+* {forward}`TauCeti.CMType.induced` $`\Phi_0` $`f`: the CM type induced along a ring homomorphism
+  $`f` from $`E_0` to $`E` by a CM type $`\Phi_0` on $`E_0`, consisting of the embeddings
+  $`\varphi` with $`\varphi \circ f \in \Phi_0`.
+* {forward}`TauCeti.CMType.StarCompCommute` $`E`: every ring endomorphism of $`\mathbb{C}` commutes
+  with complex conjugation on the embeddings of $`E`, as on a CM field.
+* The action $`\sigma\Phi = \{\sigma \circ \varphi : \varphi \in \Phi\}` of
+  $`\operatorname{Aut}(\mathbb{C})` on the CM types of such an $`E`.
+* {forward}`TauCeti.CMType.embedding` $`\Phi` $`w`: for a field $`E`, the embedding $`\Phi_w` of
+  $`\Phi` inducing the infinite place $`w`, so that $`\Phi` amounts to a choice of complex
+  embedding above each place.
+* {forward}`TauCeti.CMType.equivInfinitePlace` $`\Phi`: the equivalence between the embeddings of
+  $`\Phi` and all infinite places, with inverse given by
+  {forward}`TauCeti.CMType.embedding` $`\Phi`.
 
 ## Main results
 
-* `TauCeti.CMType.star_mem_iff`: `star φ ∈ Φ ↔ φ ∉ Φ`.
-* `TauCeti.CMType.coe_ne_univ`, `TauCeti.CMType.coe_ne_empty`: when `E` has an embedding, a CM
-  type is neither the full set of embeddings nor empty.
-* `TauCeti.CMType.coe_star_eq_image`: `ιΦ` is the image of `Φ` under conjugation.
-* `TauCeti.CMType.card_ringHom_eq_two_mul`: `#Hom(E, ℂ) = 2 * #Φ`, so all CM types on `E` have
-  the same size (`TauCeti.CMType.card_eq_card`), and
-  `TauCeti.CMType.two_mul_card_eq_finrank`: `2 * #Φ = [E : ℚ]` for a number field `E`.
-* `TauCeti.CMType.equivSet`, `TauCeti.CMType.card_eq_two_pow`: relative to a reference type
-  `Φ₀`, CM types correspond to subsets of `Φ₀`, so there are `2 ^ #Φ₀` of them.
-* `TauCeti.CMType.two_mul_ncard_mem`, `TauCeti.CMType.four_mul_ncard_mem_and_mem`: half of the CM
-  types contain a given embedding, and a quarter contain two embeddings from different conjugate
-  pairs (when there are infinitely many CM types, both counts are `0`).
-* `TauCeti.CMType.nonempty_iff`: `E` has a CM type iff no embedding `E →+* ℂ` is real, and
-  `TauCeti.CMType.nonempty_iff_isTotallyComplex`: a field has a CM type iff it is totally
-  complex. In particular every CM field has a CM type.
-* `TauCeti.CMType.induced_induced`, `TauCeti.CMType.star_induced`: inducing is transitive and
-  commutes with conjugation.
-* `TauCeti.CMType.induced_algebraMap_injective`: inducing along an algebraic extension of fields
-  is injective, since every complex embedding extends (`NumberField.ComplexEmbedding.lift`).
-* `TauCeti.CMType.exists_induced_algebraMap_eq_iff`: the fibre criterion, a CM type on `E` is
-  induced from the subextension `F` exactly when membership depends only on the restriction
-  to `F`.
-* `TauCeti.CMType.instStarCompCommutePi`: a finite product of rings with `StarCompCommute`, such
-  as a finite product of CM fields, has it.
-* `TauCeti.CMType.instStarCompCommuteProd`: a binary product of rings with `StarCompCommute` has
-  it, by `RingHom.exists_eq_comp_fst_or_snd`.
-* `TauCeti.CMType.coe_smul`: `σΦ` is the image of `Φ` under `φ ↦ σ ∘ φ`, so an automorphism
-  fixing every embedding acts trivially (`TauCeti.CMType.smul_eq_self_of_forall_comp_eq`), and
-  `TauCeti.CMType.star_smul`: `ι(σΦ) = σ(ιΦ)`; complex conjugation acts as `Φ ↦ ιΦ`
-  (`TauCeti.CMType.starRingAut_smul`).
-* `TauCeti.CMType.embedding_eq_iff`: `Φ_w` is the unique embedding of `Φ` inducing `w`.
+* {forward}`TauCeti.CMType.star_mem_iff`:
+  $`\operatorname{star}(\varphi) \in \Phi \leftrightarrow \varphi \notin \Phi`.
+* {forward}`TauCeti.CMType.coe_ne_univ`, {forward}`TauCeti.CMType.coe_ne_empty`: when $`E` has an
+  embedding, a CM type is neither the full set of embeddings nor empty.
+* {forward}`TauCeti.CMType.coe_star_eq_image`: $`\iota\Phi` is the image of $`\Phi` under
+  conjugation.
+* {forward}`TauCeti.CMType.card_ringHom_eq_two_mul`:
+  $`\#\operatorname{Hom}(E, \mathbb{C}) = 2 \cdot \#\Phi`, so all CM types on $`E` have the same
+  size ({forward}`TauCeti.CMType.card_eq_card`), and
+  {forward}`TauCeti.CMType.two_mul_card_eq_finrank`: $`2 \cdot \#\Phi = [E : \mathbb{Q}]` for a
+  number field $`E`.
+* {forward}`TauCeti.CMType.equivSet`, {forward}`TauCeti.CMType.card_eq_two_pow`: relative to a
+  reference type $`\Phi_0`, CM types correspond to subsets of $`\Phi_0`, so there are
+  $`2^{\#\Phi_0}` of them.
+* {forward}`TauCeti.CMType.two_mul_ncard_mem`, {forward}`TauCeti.CMType.four_mul_ncard_mem_and_mem`:
+  half of the CM types contain a given embedding, and a quarter contain two embeddings from
+  different conjugate pairs (when there are infinitely many CM types, both counts are $`0`).
+* {forward}`TauCeti.CMType.nonempty_iff`: $`E` has a CM type iff no embedding $`E \to \mathbb{C}` is
+  real, and {forward}`TauCeti.CMType.nonempty_iff_isTotallyComplex`: a field has a CM type iff it is
+  totally complex. In particular every CM field has a CM type.
+* {forward}`TauCeti.CMType.induced_induced`, {forward}`TauCeti.CMType.star_induced`: inducing is
+  transitive and commutes with conjugation.
+* {forward}`TauCeti.CMType.induced_algebraMap_injective`: inducing along an algebraic extension of
+  fields is injective, since every complex embedding extends
+  ({name}`NumberField.ComplexEmbedding.lift`).
+* {forward}`TauCeti.CMType.exists_induced_algebraMap_eq_iff`: the fibre criterion, a CM type on $`E`
+  is induced from the subextension $`F` exactly when membership depends only on the restriction to
+  $`F`.
+* {forward}`TauCeti.CMType.instStarCompCommutePi`: a finite product of rings with
+  {forward (full := TauCeti.CMType.StarCompCommute)}`StarCompCommute`, such as a finite product of
+  CM fields, has it.
+* {forward}`TauCeti.CMType.instStarCompCommuteProd`: a binary product of rings with
+  {forward (full := TauCeti.CMType.StarCompCommute)}`StarCompCommute` has it, by
+  {name}`RingHom.exists_eq_comp_fst_or_snd`.
+* {forward}`TauCeti.CMType.coe_smul`: $`\sigma\Phi` is the image of $`\Phi` under
+  $`\varphi \mapsto \sigma \circ \varphi`, so an automorphism fixing every embedding acts trivially
+  ({forward}`TauCeti.CMType.smul_eq_self_of_forall_comp_eq`), and
+  {forward}`TauCeti.CMType.star_smul`: $`\iota(\sigma\Phi) = \sigma(\iota\Phi)`; complex conjugation
+  acts as $`\Phi \mapsto \iota\Phi` ({forward}`TauCeti.CMType.starRingAut_smul`).
+* {forward}`TauCeti.CMType.embedding_eq_iff`: $`\Phi_w` is the unique embedding of $`\Phi` inducing
+  $`w`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Definition 1.8 and the paragraph after it, p.11, and
+* J. S. Milne, _Complex Multiplication_, §1, Definition 1.8 and the paragraph after it, p.11, and
   p.13, footnote 3.
 -/
 
@@ -93,10 +115,11 @@ open NumberField
 
 namespace TauCeti
 
-/-- A **CM type** on a commutative ring `E`: a set of ring homomorphisms `E →+* ℂ` containing
-exactly one embedding from each conjugate pair `{φ, star φ}`, where `star φ = conj ∘ φ`. On a CM
-algebra this is the choice of one complex extension of each real embedding of its maximal totally
-real subalgebra. -/
+/-- A *CM type* on a commutative ring {lean}`E`: a set of ring homomorphisms {lean}`E →+* ℂ`
+containing exactly one embedding from each conjugate pair
+$`\{\varphi, \operatorname{star}(\varphi)\}`, where
+$`\operatorname{star}(\varphi) = \operatorname{conj} \circ \varphi`. On a CM algebra this is the
+choice of one complex extension of each real embedding of its maximal totally real subalgebra. -/
 structure CMType (E : Type*) [CommRing E] where
   /-- The complex embeddings selected by the type. -/
   carrier : Set (E →+* ℂ)
@@ -130,11 +153,11 @@ theorem ext {Φ Ψ : CMType E} (h : ∀ φ, φ ∈ Φ ↔ φ ∈ Ψ) : Φ = Ψ :
 theorem star_mem_iff (Φ : CMType E) (φ : E →+* ℂ) : star φ ∈ Φ ↔ φ ∉ Φ :=
   Φ.star_mem_iff' φ
 
-/-- No embedding is its own conjugate when `E` carries a CM type. -/
+/-- No embedding is its own conjugate when {lean}`E` carries a CM type. -/
 theorem ringHom_star_ne_self (Φ : CMType E) (φ : E →+* ℂ) : star φ ≠ φ := fun h ↦
   iff_not_self (h ▸ Φ.star_mem_iff φ)
 
-/-- A CM type is not the full set of embeddings when `E` has an embedding: it would contain a
+/-- A CM type is not the full set of embeddings when {lean}`E` has an embedding: it would contain a
 whole conjugate pair. -/
 theorem coe_ne_univ [Nonempty (E →+* ℂ)] (Φ : CMType E) : (Φ : Set (E →+* ℂ)) ≠ Set.univ :=
   fun hΦ ↦ by
@@ -142,15 +165,15 @@ theorem coe_ne_univ [Nonempty (E →+* ℂ)] (Φ : CMType E) : (Φ : Set (E →+
     have h := Φ.star_mem_iff φ
     simp [← SetLike.mem_coe, hΦ] at h
 
-/-- A CM type is not empty when `E` has an embedding: it would miss a whole conjugate pair. -/
+/-- A CM type is not empty when {lean}`E` has an embedding: it would miss a whole conjugate pair. -/
 theorem coe_ne_empty [Nonempty (E →+* ℂ)] (Φ : CMType E) : (Φ : Set (E →+* ℂ)) ≠ ∅ :=
   fun hΦ ↦ by
     obtain ⟨φ⟩ := ‹Nonempty (E →+* ℂ)›
     have h := Φ.star_mem_iff φ
     simp [← SetLike.mem_coe, hΦ] at h
 
-/-- If the embeddings of `E` are exactly an embedding `φ` and its distinct conjugate, then the
-singleton `{φ}` is a CM type. -/
+/-- If the embeddings of {lean}`E` are exactly an embedding {lean}`φ` and its distinct conjugate,
+then the singleton $`\{\varphi\}` is a CM type. -/
 def ofPair (φ : E →+* ℂ) (hφ : star φ ≠ φ) (h : ∀ ψ : E →+* ℂ, ψ = φ ∨ ψ = star φ) :
     CMType E where
   carrier := {φ}
@@ -169,7 +192,7 @@ theorem mem_ofPair {φ : E →+* ℂ} {hφ : star φ ≠ φ} {h : ∀ ψ : E →
     {ψ : E →+* ℂ} : ψ ∈ ofPair φ hφ h ↔ ψ = φ :=
   Iff.rfl
 
-/-- **Existence of CM types.** A commutative ring carries a CM type exactly when no complex
+/-- *Existence of CM types.* A commutative ring carries a CM type exactly when no complex
 embedding is its own conjugate: choose one embedding from each conjugate pair. -/
 theorem nonempty_iff : Nonempty (CMType E) ↔ ∀ φ : E →+* ℂ, star φ ≠ φ := by
   refine ⟨fun ⟨Φ⟩ ↦ Φ.ringHom_star_ne_self, fun h ↦ ?_⟩
@@ -201,25 +224,28 @@ theorem nonempty_iff_isTotallyComplex {K : Type*} [Field K] :
 instance {K : Type*} [Field K] [IsTotallyComplex K] : Nonempty (CMType K) :=
   nonempty_iff_isTotallyComplex.mpr inferInstance
 
-/-- `ℚ` has no CM type: its only complex embedding is real. -/
+/-- $`\mathbb{Q}` has no CM type: its only complex embedding is real. -/
 instance : IsEmpty (CMType ℚ) :=
   ⟨fun Φ ↦ Φ.ringHom_star_ne_self (Rat.castHom ℂ) (Subsingleton.elim _ _)⟩
 
 /-! ### Simultaneous evaluation -/
 
-/-- Simultaneous evaluation `a ↦ (φ(a))_{φ ∈ Φ}` of `E` at the embeddings of the CM type `Φ`. -/
+/-- Simultaneous evaluation $`a \mapsto (\varphi(a))_{\varphi \in \Phi}` of {lean}`E` at the
+embeddings of the CM type {lean}`Φ`. -/
 noncomputable def evaluation (Φ : CMType E) : E →+* Φ → ℂ :=
   RingHom.pi fun φ : Φ ↦ (φ : E →+* ℂ)
 
-/-- The coordinates of the evaluation of `a` are the values `φ(a)`. -/
+/-- The coordinates of the evaluation of {lean}`a` are the values $`\varphi(a)`. -/
 @[simp]
 theorem evaluation_apply (Φ : CMType E) (a : E) (φ : Φ) : Φ.evaluation a φ = (φ : E →+* ℂ) a :=
   (rfl)
 
 /-! ### The complementary type -/
 
-/-- The **complementary CM type** `ιΦ = {conj ∘ φ : φ ∈ Φ}`: its embeddings are exactly those not
-in `Φ` (`TauCeti.CMType.mem_star`, `TauCeti.CMType.coe_star_eq_image`). -/
+/-- The *complementary CM type*
+$`\iota\Phi = \{\operatorname{conj} \circ \varphi : \varphi \in \Phi\}`: its embeddings are exactly
+those not in $`\Phi` ({forward}`TauCeti.CMType.mem_star`,
+{forward}`TauCeti.CMType.coe_star_eq_image`). -/
 instance : InvolutiveStar (CMType E) where
   star Φ := ⟨(Φ : Set (E →+* ℂ))ᶜ, fun φ ↦ by simp⟩
   star_involutive Φ := SetLike.coe_injective (compl_compl _)
@@ -232,7 +258,9 @@ theorem coe_star (Φ : CMType E) : ((star Φ : CMType E) : Set (E →+* ℂ)) = 
 theorem mem_star {Φ : CMType E} {φ : E →+* ℂ} : φ ∈ star Φ ↔ φ ∉ Φ :=
   Iff.rfl
 
-/-- The complementary type is the image of `Φ` under conjugation, `ιΦ = {conj ∘ φ : φ ∈ Φ}`. -/
+/-- The complementary type is the image of {lean}`Φ` under conjugation,
+$`\iota\Phi = \{\operatorname{conj} \circ \varphi : \varphi \in \Phi\}`.
+-/
 theorem coe_star_eq_image (Φ : CMType E) :
     ((star Φ : CMType E) : Set (E →+* ℂ)) = star '' (Φ : Set (E →+* ℂ)) := by
   ext φ
@@ -240,7 +268,8 @@ theorem coe_star_eq_image (Φ : CMType E) :
   rintro ⟨ψ, hψ, rfl⟩
   simpa using hψ
 
-/-- The complement of the CM type `{φ}` is the CM type `{star φ}`. -/
+/-- The complement of the CM type $`\{\varphi\}` is the CM type $`\{\operatorname{star}(\varphi)\}`.
+-/
 @[simp]
 theorem star_ofPair (φ : E →+* ℂ) (hφ : star φ ≠ φ) (h : ∀ ψ : E →+* ℂ, ψ = φ ∨ ψ = star φ) :
     star (ofPair φ hφ h) =
@@ -248,7 +277,7 @@ theorem star_ofPair (φ : E →+* ℂ) (hφ : star φ ≠ φ) (h : ∀ ψ : E �
   ext ψ
   rcases h ψ with rfl | rfl <;> simp [hφ.symm]
 
-/-- A CM type and its complement are different whenever `E` has a complex embedding. -/
+/-- A CM type and its complement are different whenever {lean}`E` has a complex embedding. -/
 theorem star_ne_self [Nonempty (E →+* ℂ)] (Φ : CMType E) : star Φ ≠ Φ := fun h ↦ by
   obtain ⟨φ⟩ := ‹Nonempty (E →+* ℂ)›
   have := SetLike.ext_iff.mp h φ
@@ -256,8 +285,9 @@ theorem star_ne_self [Nonempty (E →+* ℂ)] (Φ : CMType E) : star Φ ≠ Φ :
 
 /-! ### Counting -/
 
-/-- A CM type contains half of the complex embeddings: `#Hom(E, ℂ) = 2 * #Φ`. Both sides vanish
-when there are infinitely many embeddings. -/
+/-- A CM type contains half of the complex embeddings:
+$`\#\operatorname{Hom}(E, \mathbb{C}) = 2 \cdot \#\Phi`. Both sides vanish when there are infinitely
+many embeddings. -/
 theorem card_ringHom_eq_two_mul (Φ : CMType E) : Nat.card (E →+* ℂ) = 2 * Nat.card Φ := by
   classical
   -- The complement of `Φ` is in bijection with `Φ` through conjugation.
@@ -270,18 +300,20 @@ theorem card_ringHom_eq_two_mul (Φ : CMType E) : Nat.card (E →+* ℂ) = 2 * N
     ← Nat.card_congr (Equiv.boolProdEquivSum Φ), Nat.card_prod,
     Nat.card_eq_fintype_card (α := Bool), Fintype.card_bool]
 
-/-- All CM types on `E` have the same number `#Hom(E, ℂ) / 2` of embeddings. -/
+/-- All CM types on {lean}`E` have the same number $`\#\operatorname{Hom}(E, \mathbb{C}) / 2` of
+embeddings. -/
 theorem card_eq_card (Φ Ψ : CMType E) : Nat.card Φ = Nat.card Ψ := by
   have := Φ.card_ringHom_eq_two_mul.symm.trans Ψ.card_ringHom_eq_two_mul
   omega
 
-/-- A CM type on a number field `K` has `[K : ℚ] / 2` embeddings. -/
+/-- A CM type on a number field {lean}`K` has $`[K : \mathbb{Q}] / 2` embeddings. -/
 theorem two_mul_card_eq_finrank {K : Type*} [Field K] [NumberField K] (Φ : CMType K) :
     2 * Nat.card Φ = Module.finrank ℚ K := by
   rw [← Φ.card_ringHom_eq_two_mul, Nat.card_eq_fintype_card, Embeddings.card]
 
-/-- Relative to a reference CM type `Φ₀`, a CM type `Φ` is determined by the embeddings of `Φ₀`
-it contains: an embedding `ψ ∉ Φ₀` lies in `Φ` exactly when `star ψ ∈ Φ₀` does not. -/
+/-- Relative to a reference CM type {lean}`Φ₀`, a CM type $`\Phi` is determined by the embeddings of
+{lean}`Φ₀` it contains: an embedding $`\psi \notin \Phi_0` lies in $`\Phi` exactly when
+$`\operatorname{star}(\psi) \in \Phi_0` does not. -/
 def equivSet (Φ₀ : CMType E) : CMType E ≃ Set Φ₀ where
   toFun Φ := {x | x.val ∈ Φ}
   invFun s :=
@@ -305,7 +337,7 @@ theorem mem_equivSet_symm {Φ₀ : CMType E} {s : Set Φ₀} {x : Φ₀} :
     x.val ∈ Φ₀.equivSet.symm s ↔ x ∈ s :=
   Set.ext_iff.mp (Φ₀.equivSet.apply_symm_apply s) x
 
-/-- **There are `2 ^ d` CM types** on a ring with `2 * d` complex embeddings, one for each choice
+/-- *There are $`2^d` CM types* on a ring with $`2 \cdot d` complex embeddings, one for each choice
 of an embedding in every conjugate pair. -/
 theorem card_eq_two_pow [Finite (E →+* ℂ)] (Φ : CMType E) :
     Nat.card (CMType E) = 2 ^ Nat.card Φ := by
@@ -322,9 +354,9 @@ private theorem infinite_setOf_mem [Infinite (CMType E)] (φ : E →+* ℂ) :
     rw [← Set.union_compl_self {Ψ : CMType E | φ ∈ Ψ}]
     exact hS.union ((hS.image star).subset fun Ψ hΨ ↦ ⟨star Ψ, by simpa using hΨ, star_star Ψ⟩)
 
-/-- Exactly half of the CM types contain a given embedding: taking the complementary type
-exchanges those containing `φ` with those omitting it. If there are infinitely many CM types, both
-sides are `0`. -/
+/-- Exactly half of the CM types contain a given embedding: taking the complementary type exchanges
+those containing {lean}`φ` with those omitting it. If there are infinitely many CM types, both sides
+are $`0`. -/
 theorem two_mul_ncard_mem (φ : E →+* ℂ) :
     2 * {Ψ : CMType E | φ ∈ Ψ}.ncard = Nat.card (CMType E) := by
   by_cases hfin : Finite (CMType E)
@@ -335,7 +367,8 @@ theorem two_mul_ncard_mem (φ : E →+* ℂ) :
   · have := not_finite_iff_infinite.1 hfin
     rw [Nat.card_eq_zero_of_infinite, (infinite_setOf_mem φ).ncard, mul_zero]
 
-/-- The CM type obtained from `Φ` by exchanging its choice in the conjugate pair `{φ, star φ}`. -/
+/-- The CM type obtained from {lean}`Φ` by exchanging its choice in the conjugate pair
+$`\{\varphi, \operatorname{star}(\varphi)\}`. -/
 private def flipPair (Φ : CMType E) (φ : E →+* ℂ) : CMType E where
   carrier := {ψ | ψ ∈ Φ ↔ ¬(ψ = φ ∨ ψ = star φ)}
   star_mem_iff' ψ := by
@@ -354,8 +387,9 @@ private theorem flipPair_flipPair (Φ : CMType E) (φ : E →+* ℂ) :
   tauto
 
 /-- A quarter of the CM types contain two given embeddings from different conjugate pairs:
-exchanging the choice in the pair of `ψ` matches the types containing `φ` and `ψ` with those
-containing `φ` but not `ψ`. If there are infinitely many CM types, both sides are `0`. -/
+exchanging the choice in the pair of {lean}`ψ` matches the types containing {lean}`φ` and {lean}`ψ`
+with those containing {lean}`φ` but not {lean}`ψ`. If there are infinitely many CM types, both sides
+are $`0`. -/
 theorem four_mul_ncard_mem_and_mem {φ ψ : E →+* ℂ} (h₁ : ψ ≠ φ) (h₂ : ψ ≠ star φ) :
     4 * {Ψ : CMType E | φ ∈ Ψ ∧ ψ ∈ Ψ}.ncard = Nat.card (CMType E) := by
   have h₃ : φ ≠ star ψ := fun h ↦ h₂ (by rw [h, star_star])
@@ -386,9 +420,9 @@ theorem four_mul_ncard_mem_and_mem {φ ψ : E →+* ℂ} (h₁ : ψ ≠ φ) (h�
 
 variable {E₀ E₁ : Type*} [CommRing E₀] [CommRing E₁]
 
-/-- The CM type **induced** along `f : E₀ →+* E` by a CM type `Φ₀` on `E₀`: the embeddings of `E`
-whose composite with `f` lies in `Φ₀`. For a subalgebra `E₀ ⊆ E` these are the embeddings
-restricting into `Φ₀`. -/
+/-- The CM type *induced* along {lean}`f : E₀ →+* E` by a CM type {lean}`Φ₀` on {lean}`E₀`: the
+embeddings of {lean}`E` whose composite with {lean}`f` lies in {lean}`Φ₀`. For a subalgebra
+$`E_0 \subseteq E` these are the embeddings restricting into {lean}`Φ₀`. -/
 def induced (Φ₀ : CMType E₀) (f : E₀ →+* E) : CMType E where
   carrier := {φ | φ.comp f ∈ Φ₀}
   star_mem_iff' φ := by
@@ -403,7 +437,7 @@ theorem mem_induced {Φ₀ : CMType E₀} {f : E₀ →+* E} {φ : E →+* ℂ} 
 theorem induced_id (Φ : CMType E) : Φ.induced (RingHom.id E) = Φ := by
   ext; simp
 
-/-- Inducing along `E₀ → E₁ → E` in two steps is inducing along the composite. -/
+/-- Inducing along $`E_0 \to E_1 \to E` in two steps is inducing along the composite. -/
 @[simp]
 theorem induced_induced (Φ₀ : CMType E₀) (f : E₀ →+* E₁) (g : E₁ →+* E) :
     (Φ₀.induced f).induced g = Φ₀.induced (g.comp f) := by
@@ -415,13 +449,15 @@ theorem star_induced (Φ₀ : CMType E₀) (f : E₀ →+* E) :
     star (Φ₀.induced f) = (star Φ₀).induced f := by
   ext; simp
 
-/-! ### The action of `Aut(ℂ)` -/
+/-! ### The action of $`\operatorname{Aut}(\mathbb{C})` -/
 
-/-- Every ring endomorphism `σ` of `ℂ` commutes with complex conjugation on the complex embeddings
-of `E`: `conj ∘ σ ∘ φ = σ ∘ conj ∘ φ`. This holds on a CM field
-(`TauCeti.CMType.instStarCompCommuteOfIsCMField`) and makes `Aut(ℂ)` act on CM types. -/
+/-- Every ring endomorphism $`\sigma` of $`\mathbb{C}` commutes with complex conjugation on the
+complex embeddings of {lean}`E`:
+$`\operatorname{conj} \circ \sigma \circ \varphi = \sigma \circ \operatorname{conj} \circ \varphi`.
+This holds on a CM field ({forward}`TauCeti.CMType.instStarCompCommuteOfIsCMField`) and makes
+$`\operatorname{Aut}(\mathbb{C})` act on CM types. -/
 class StarCompCommute (E : Type*) [CommRing E] : Prop where
-  /-- Complex conjugation commutes with `σ` on embeddings. -/
+  /-- Complex conjugation commutes with {lean}`σ` on embeddings. -/
   star_comp (σ : ℂ →+* ℂ) (φ : E →+* ℂ) : star (σ.comp φ) = σ.comp (star φ)
 
 /-- The commutation of complex conjugation with endomorphisms on embeddings is preserved
@@ -431,22 +467,22 @@ theorem StarCompCommute.of_ringEquiv [StarCompCommute E] (e : E ≃+* E₀) : St
     simp only [RingHom.comp_assoc, ← RingHom.star_comp_right]
     exact StarCompCommute.star_comp σ (φ.comp e.toRingHom)
 
-/-- Postcomposing with an endomorphism of `ℂ` keeps an embedding non-real. -/
+/-- Postcomposing with an endomorphism of $`\mathbb{C}` keeps an embedding non-real. -/
 theorem StarCompCommute.star_comp_ne [StarCompCommute E] (σ : ℂ →+* ℂ) {φ : E →+* ℂ}
     (hφ : star φ ≠ φ) : star (σ.comp φ) ≠ σ.comp φ := by
   rw [star_comp]
   exact fun h ↦ hφ (RingHom.ext fun x ↦ σ.injective (RingHom.congr_fun h x))
 
-/-- On a CM field, complex conjugation commutes with every ring endomorphism of `ℂ` on
-embeddings (`RingHom.star_comp`). -/
+/-- On a CM field, complex conjugation commutes with every ring endomorphism of $`\mathbb{C}` on
+embeddings ({name}`RingHom.star_comp`). -/
 instance instStarCompCommuteOfIsCMField {K : Type*} [Field K] [CharZero K]
     [Algebra.IsIntegral ℚ K] [IsCMField K] : StarCompCommute K :=
   ⟨RingHom.star_comp⟩
 
-/-- A finite product of rings on whose complex embeddings every endomorphism of `ℂ` commutes with
-complex conjugation has the same property, since every complex embedding of the product factors
-through a projection (`AlgHom.exists_eq_comp_piEvalAlgHom`). In particular this holds for a
-finite product of CM fields. -/
+/-- A finite product of rings on whose complex embeddings every endomorphism of $`\mathbb{C}`
+commutes with complex conjugation has the same property, since every complex embedding of the
+product factors through a projection ({name}`AlgHom.exists_eq_comp_piEvalAlgHom`). In particular
+this holds for a finite product of CM fields. -/
 instance instStarCompCommutePi {ι : Type*} [Finite ι] (F : ι → Type*) [∀ i, CommRing (F i)]
     [∀ i, StarCompCommute (F i)] : StarCompCommute (∀ i, F i) where
   star_comp σ φ := by
@@ -470,20 +506,22 @@ section StarCompCommute
 
 variable [StarCompCommute E]
 
-/-- `σ ∈ Aut(ℂ)` sends a CM type `Φ` to `σΦ = {σ ∘ φ : φ ∈ Φ}`, written as
-`{ψ | σ⁻¹ ∘ ψ ∈ Φ}`. -/
+/-- $`\sigma \in \operatorname{Aut}(\mathbb{C})` sends a CM type $`\Phi` to
+$`\sigma\Phi = \{\sigma \circ \varphi : \varphi \in \Phi\}`, written as
+$`\{\psi \mid \sigma^{-1} \circ \psi \in \Phi\}`. -/
 instance : SMul (RingAut ℂ) (CMType E) where
   smul σ Φ :=
     { carrier := {ψ | (σ.symm : ℂ →+* ℂ).comp ψ ∈ Φ}
       star_mem_iff' ψ := by
         rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, ← StarCompCommute.star_comp, star_mem_iff] }
 
-/-- `ψ ∈ σΦ` exactly when `σ⁻¹ ∘ ψ ∈ Φ`. -/
+/-- $`\psi \in \sigma\Phi` exactly when $`\sigma^{-1} \circ \psi \in \Phi`. -/
 theorem mem_smul {σ : RingAut ℂ} {Φ : CMType E} {ψ : E →+* ℂ} :
     ψ ∈ σ • Φ ↔ (σ.symm : ℂ →+* ℂ).comp ψ ∈ Φ :=
   Iff.rfl
 
-/-- The action `σΦ = {σ ∘ φ : φ ∈ Φ}` of `Aut(ℂ)` on CM types. -/
+/-- The action $`\sigma\Phi = \{\sigma \circ \varphi : \varphi \in \Phi\}` of
+$`\operatorname{Aut}(\mathbb{C})` on CM types. -/
 instance : MulAction (RingAut ℂ) (CMType E) where
   one_smul Φ := ext fun ψ ↦ by simp [mem_smul, RingAut.one_eq_refl]
   mul_smul σ τ Φ := ext fun ψ ↦ by
@@ -492,14 +530,15 @@ instance : MulAction (RingAut ℂ) (CMType E) where
       ext; simp [← RingAut.inv_apply]
     rw [mem_smul, mem_smul, mem_smul, h]
 
-/-- `σ ∘ φ ∈ σΦ` exactly when `φ ∈ Φ`. -/
+/-- $`\sigma \circ \varphi \in \sigma\Phi` exactly when $`\varphi \in \Phi`. -/
 @[simp]
 theorem comp_mem_smul_iff {σ : RingAut ℂ} {Φ : CMType E} {φ : E →+* ℂ} :
     (σ : ℂ →+* ℂ).comp φ ∈ σ • Φ ↔ φ ∈ Φ := by
   rw [mem_smul, ← RingHom.comp_assoc]
   simp
 
-/-- As a set, `σΦ` is the image of `Φ` under `φ ↦ σ ∘ φ`. -/
+/-- As a set, $`\sigma\Phi` is the image of {lean}`Φ` under $`\varphi \mapsto \sigma \circ \varphi`.
+-/
 theorem coe_smul (σ : RingAut ℂ) (Φ : CMType E) :
     ((σ • Φ : CMType E) : Set (E →+* ℂ)) = RingHom.comp (σ : ℂ →+* ℂ) '' (Φ : Set (E →+* ℂ)) := by
   ext ψ
@@ -507,13 +546,15 @@ theorem coe_smul (σ : RingAut ℂ) (Φ : CMType E) :
   rintro ⟨φ, hφ, rfl⟩
   exact comp_mem_smul_iff.mpr hφ
 
-/-- An automorphism of `ℂ` fixing every complex embedding of `E` acts trivially on CM types. -/
+/-- An automorphism of $`\mathbb{C}` fixing every complex embedding of {lean}`E` acts trivially on
+CM types. -/
 theorem smul_eq_self_of_forall_comp_eq {σ : RingAut ℂ}
     (h : ∀ φ : E →+* ℂ, (σ : ℂ →+* ℂ).comp φ = φ) (Φ : CMType E) : σ • Φ = Φ :=
   SetLike.coe_injective <| by
     rw [coe_smul, show RingHom.comp (σ : ℂ →+* ℂ) = id from funext h, Set.image_id]
 
-/-- Taking the complementary type commutes with the action of `Aut(ℂ)`: `ι(σΦ) = σ(ιΦ)`. -/
+/-- Taking the complementary type commutes with the action of $`\operatorname{Aut}(\mathbb{C})`:
+$`\iota(\sigma\Phi) = \sigma(\iota\Phi)`. -/
 theorem star_smul (σ : RingAut ℂ) (Φ : CMType E) : star (σ • Φ) = σ • star Φ := by
   ext ψ
   simp only [mem_star, mem_smul]
@@ -536,23 +577,26 @@ namespace CMType
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E] [Algebra.IsAlgebraic F E]
 
-/-- Inducing along an algebraic extension of fields is injective: a CM type on `F` is recovered
-from the type it induces on `E`, since every embedding of `F` extends to `E`. -/
+/-- Inducing along an algebraic extension of fields is injective: a CM type on {lean}`F` is
+recovered from the type it induces on {lean}`E`, since every embedding of {lean}`F` extends to
+{lean}`E`. -/
 theorem induced_algebraMap_injective :
     Function.Injective fun Φ₀ : CMType F ↦ Φ₀.induced (algebraMap F E) := by
   intro Φ₀ Φ₁ h
   ext φ₀
   simpa using SetLike.ext_iff.1 h (ComplexEmbedding.lift E φ₀)
 
-/-- Two CM types on `F` inducing the same type along an algebraic extension `E / F` are equal. -/
+/-- Two CM types on {lean}`F` inducing the same type along an algebraic extension $`E / F` are
+equal. -/
 @[simp]
 theorem induced_algebraMap_inj {Φ₀ Φ₁ : CMType F} :
     Φ₀.induced (algebraMap F E) = Φ₁.induced (algebraMap F E) ↔ Φ₀ = Φ₁ :=
   induced_algebraMap_injective.eq_iff
 
-/-- **The fibre criterion.** A CM type `Φ` on `E` is induced from a CM type on the subextension
-`F` exactly when membership in `Φ` depends only on the restriction to `F`: two embeddings of `E`
-agreeing on `F` are both in `Φ` or both outside it. -/
+/-- *The fibre criterion.* A CM type {lean}`Φ` on {lean}`E` is induced from a CM type on the
+subextension {lean}`F` exactly when membership in {lean}`Φ` depends only on the restriction to
+{lean}`F`: two embeddings of {lean}`E` agreeing on {lean}`F` are both in {lean}`Φ` or both outside
+it. -/
 theorem exists_induced_algebraMap_eq_iff (Φ : CMType E) :
     (∃ Φ₀ : CMType F, Φ₀.induced (algebraMap F E) = Φ) ↔
       ∀ φ ψ : E →+* ℂ, (∀ x : F, φ (algebraMap F E x) = ψ (algebraMap F E x)) →
@@ -584,28 +628,31 @@ namespace CMType
 variable {E : Type*} [Field E] (Φ : CMType E)
 
 open scoped Classical in
-/-- The **embedding of a CM type `Φ` above an infinite place `w`**: of the two complex embeddings
-inducing `w`, `w.embedding` and its conjugate, the one that lies in `Φ`. -/
+/-- The *embedding of a CM type {lean}`Φ` above an infinite place {lean}`w`*: of the two complex
+embeddings inducing {lean}`w`, {lean}`w.embedding` and its conjugate, the one that lies in
+{lean}`Φ`. -/
 noncomputable def embedding (w : InfinitePlace E) : E →+* ℂ :=
   if w.embedding ∈ Φ then w.embedding else star w.embedding
 
-/-- The embedding of `Φ` above `w` is `w.embedding` when that lies in `Φ`. -/
+/-- The embedding of {lean}`Φ` above {lean}`w` is {lean}`w.embedding` when that lies in {lean}`Φ`.
+-/
 theorem embedding_of_mem {w : InfinitePlace E} (h : w.embedding ∈ Φ) :
     Φ.embedding w = w.embedding :=
   ite_eq_left h
 
-/-- The embedding of `Φ` above `w` is the conjugate of `w.embedding` when that is not in `Φ`. -/
+/-- The embedding of {lean}`Φ` above {lean}`w` is the conjugate of {lean}`w.embedding` when that is
+not in {lean}`Φ`. -/
 theorem embedding_of_notMem {w : InfinitePlace E} (h : w.embedding ∉ Φ) :
     Φ.embedding w = star w.embedding :=
   ite_eq_right h
 
-/-- The embedding of `Φ` above `w` lies in `Φ`. -/
+/-- The embedding of {lean}`Φ` above {lean}`w` lies in {lean}`Φ`. -/
 theorem embedding_mem (w : InfinitePlace E) : Φ.embedding w ∈ Φ := by
   by_cases h : w.embedding ∈ Φ
   · rwa [Φ.embedding_of_mem h]
   · rwa [Φ.embedding_of_notMem h, star_mem_iff]
 
-/-- The embedding of `Φ` above `w` induces `w`. -/
+/-- The embedding of {lean}`Φ` above {lean}`w` induces {lean}`w`. -/
 @[simp]
 theorem mk_embedding (w : InfinitePlace E) : InfinitePlace.mk (Φ.embedding w) = w := by
   by_cases h : w.embedding ∈ Φ
@@ -613,8 +660,8 @@ theorem mk_embedding (w : InfinitePlace E) : InfinitePlace.mk (Φ.embedding w) =
   · rw [Φ.embedding_of_notMem h, ← ComplexEmbedding.conjugate, InfinitePlace.mk_conjugate_eq,
       InfinitePlace.mk_embedding]
 
-/-- **The embedding of `Φ` above `w` is unique**: it is the only embedding of `Φ` inducing `w`,
-since the other embedding inducing `w` is its conjugate. -/
+/-- *The embedding of {lean}`Φ` above {lean}`w` is unique*: it is the only embedding of {lean}`Φ`
+inducing {lean}`w`, since the other embedding inducing {lean}`w` is its conjugate. -/
 theorem embedding_eq_iff {w : InfinitePlace E} {φ : E →+* ℂ} :
     Φ.embedding w = φ ↔ φ ∈ Φ ∧ InfinitePlace.mk φ = w := by
   refine ⟨fun h ↦ h ▸ ⟨Φ.embedding_mem w, Φ.mk_embedding w⟩, fun ⟨hφ, hw⟩ ↦ ?_⟩
@@ -634,13 +681,13 @@ underlying place in the base CM type. -/
   exact Φ.embedding_eq_iff.mpr ⟨mem_induced.mp ((Φ.induced f).embedding_mem w), by
     rw [← InfinitePlace.comap_mk, mk_embedding]⟩
 
-/-- An embedding of `Φ` is the embedding of `Φ` above the place it induces. -/
+/-- An embedding of {lean}`Φ` is the embedding of {lean}`Φ` above the place it induces. -/
 @[simp]
 theorem embedding_mk {φ : E →+* ℂ} (hφ : φ ∈ Φ) : Φ.embedding (InfinitePlace.mk φ) = φ :=
   Φ.embedding_eq_iff.2 ⟨hφ, rfl⟩
 
-/-- Passing to the associated infinite place identifies the embeddings of `Φ` with all
-infinite places. The inverse chooses the representative in `Φ`. -/
+/-- Passing to the associated infinite place identifies the embeddings of {lean}`Φ` with all
+infinite places. The inverse chooses the representative in {lean}`Φ`. -/
 noncomputable def equivInfinitePlace : Φ ≃ InfinitePlace E where
   toFun φ := InfinitePlace.mk φ.val
   invFun w := ⟨Φ.embedding w, Φ.embedding_mem w⟩
@@ -652,18 +699,18 @@ noncomputable def equivInfinitePlace : Φ ≃ InfinitePlace E where
 theorem equivInfinitePlace_apply (φ : Φ) :
     Φ.equivInfinitePlace φ = InfinitePlace.mk φ.val := (rfl)
 
-/-- The inverse recovers the member of `Φ` that gives the place. -/
+/-- The inverse recovers the member of {lean}`Φ` that gives the place. -/
 @[simp]
 theorem equivInfinitePlace_symm_mk (φ : Φ) :
     Φ.equivInfinitePlace.symm (InfinitePlace.mk φ.val) = φ :=
   Φ.equivInfinitePlace.symm_apply_apply φ
 
-/-- The inverse is the chosen embedding above the place, viewed as a member of `Φ`. -/
+/-- The inverse is the chosen embedding above the place, viewed as a member of {lean}`Φ`. -/
 @[simp]
 theorem coe_equivInfinitePlace_symm_apply (w : InfinitePlace E) :
     (Φ.equivInfinitePlace.symm w).val = Φ.embedding w := (rfl)
 
-/-- The absolute value of `Φ_w x` is `|x|_w`. -/
+/-- The absolute value of $`\Phi_w x` is $`|x|_w`. -/
 @[simp]
 theorem norm_embedding_apply (w : InfinitePlace E) (x : E) : ‖Φ.embedding w x‖ = w x := by
   rw [← InfinitePlace.apply, mk_embedding]

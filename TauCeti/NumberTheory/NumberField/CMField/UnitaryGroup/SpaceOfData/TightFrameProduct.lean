@@ -11,39 +11,48 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordina
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.RealTheta
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FinImageApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolution products of CM theta sections along a tight frame
 
-Let `E` be a CM field with CM type `Φ` and Weil data `W`, and let `w : I → E` be a tight frame
-with multiplicities `m : I → ℕ` for `Φ`. We package the resolution-product relation
-(`TauCeti.WeilData.IsResolutionProduct`) for a vector `F ∈ W.finitePart 1` whose rational
-translates have entire theta functions equal to products of twisted translates of entire functions
-along `W.frameMatrix`, and prove that its rational theta values are products of the translated
-values at `0` (`TauCeti.WeilData.IsResolutionProduct.theta_translate`), that uniform factor-norm
-bounds at rational translates imply norm bounds at all finite adelic vectors
-(`TauCeti.WeilData.IsResolutionProduct.norm_map_apply_finVec_le_one`), and that for monomial
-sections of weighted degree `m i.1` of a normalised pointed lattice `(L, t, a₁)` along a frame
-whose rows map every rational real image into torsion points of `L.lattice`, all finite adelic
-values of `F` are integral at every ultrametric place where `‖ι a₁ ^ 4 - 64‖ = 1`
-(`TauCeti.WeilData.IsResolutionProduct.norm_map_apply_finVec_le_one_of_monomialSection`).
+Let $`E` be a CM field with CM type $`\Phi` and Weil data $`W`, and let $`w : I \to E` be a tight
+frame with multiplicities $`m : I \to \mathbb{N}` for $`\Phi`. We package the resolution-product
+relation ({forward}`TauCeti.WeilData.IsResolutionProduct`) for a vector $`F` in
+{name}`TauCeti.WeilData.finitePart` of $`W` at $`1` whose rational translates have entire theta
+functions equal to products of twisted translates of entire functions along
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates.FrameMatrix")}`TauCeti.WeilData.frameMatrix`
+of $`W`, and prove that its rational theta values are products of the translated values at $`0`
+({forward}`TauCeti.WeilData.IsResolutionProduct.theta_translate`), that uniform factor-norm bounds
+at rational translates imply norm bounds at all finite adelic vectors
+({forward}`TauCeti.WeilData.IsResolutionProduct.norm_map_apply_finVec_le_one`), and that for
+monomial sections of weighted degree $`m(i_1)` of a normalised pointed lattice $`(L, t, a_1)` along
+a frame whose rows map every rational real image into torsion points of the lattice
+{name}`PeriodPair.lattice` of $`L`, all finite adelic values of $`F` are integral at every
+ultrametric place where $`\|\iota a_1^4 - 64\| = 1`
+({forward}`TauCeti.WeilData.IsResolutionProduct.norm_map_apply_finVec_le_one_of_monomialSection`).
 
 ## Provenance
 
-Adapted from `New.Parameters.IsResolutionProduct`,
-`New.Parameters.IsResolutionProduct.theta_translate`, and
-`New.Parameters.IsResolutionProduct.norm_iota_apply_le_one` in
-`grh/src/New/Derivatives/Vacuum/TightFrames.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `New.Parameters` and `ℂ_[p]` to arbitrary
-`WeilData`, `PeriodPair`, and seminormed / ultrametric rings.
+Adapted from the source's resolution-product structure, the source's theta-translate lemma, and the
+source's integrality lemma for the norm of $`\iota`-images in
+[grh/src/New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), generalized from the source's parameter namespace and
+$`\mathbb{C}_p` to arbitrary {name}`TauCeti.WeilData`, {name}`PeriodPair`, and seminormed /
+ultrametric rings.
 
 ## References
 
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices V*, Proc. Roy. Soc. London Ser. A 426
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices V_, Proc. Roy. Soc. London Ser. A 426
   (1989), 211–232.
 * T. Finis, *Divisibility of anticyclotomic L-functions and theta functions with complex
   multiplication*, Ann. of Math. 163 (2006), 767–807.
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,28 +71,31 @@ section ResolutionProduct
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {I : Type*} [Fintype I]
 
-/-- A vector `F ∈ W.finitePart 1` is a **resolution product** of the entire functions `f i` along
-the frame `w : I → E` with multiplicities `m : I → ℕ` at scale `b` for the lattice `L` (read
-through the continuous linear functional `θ`) if for every rational vector `γ : n → E`, the entire
-theta function of the finite translate `ϱ(finVec (α⁻¹ γ)) F` is the product of the degree-`m i.1`
-twisted translates of `f i` by `-(W.frameMatrix n b w *ᵥ W.realImage γ) i`, evaluated along the
-rows of `W.frameMatrix n b w`. -/
+/-- A vector {lean}`F ∈ W.finitePart 1` is a *resolution product* of the entire functions $`f(i)`
+along the frame $`w : I \to E` with multiplicities $`m : I \to \mathbb{N}` at scale {lean}`b` for
+the lattice {lean}`L` (read through the continuous linear functional {lean}`θ`) if for every
+rational vector $`\gamma : n \to E`, the entire theta function of the finite translate
+$`\varrho(\operatorname{finVec}(\alpha^{-1} \gamma)) F` is the product of the degree-$`m(i_1)`
+twisted translates of $`f(i)` by
+$`-\bigl(\operatorname{frameMatrix}_W(n, b, w) \cdot \operatorname{realImage}_W(\gamma)\bigr)_i`,
+evaluated along the rows of {lean}`W.frameMatrix n b w`. -/
 structure IsResolutionProduct (L : PeriodPair) (b : ℂ) (w : I → E) (m : I → ℕ)
     (θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ) (f : I × n → ℂ → ℂ)
     (F : W.spaceOfData (1 : n → ℤˣ)) : Prop where
-  /-- `F` lies in the finite part of the space of data. -/
+  /-- {lean}`F` lies in the finite part of the space of data. -/
   mem_finitePart : F ∈ W.finitePart 1
-  /-- Each factor `f i` is an entire function. -/
+  /-- Each factor {lean}`f i` is an entire function. -/
   differentiable (i : I × n) : Differentiable ℂ (f i)
-  /-- The entire theta function of every rational finite translate factors along `frameMatrix`. -/
+  /-- The entire theta function of every rational finite translate factors along
+  {name}`frameMatrix`. -/
   entireTheta_translate (γ : n → E) (z : InfinitePlace E × n → ℂ) :
     W.entireTheta θ (W.dataHeisenbergRep 1 (W.finVec (W.finImage γ)) F) z =
       ∏ i : I × n,
         (m i.1 • ZLattice.sigmaSignData L.lattice).twistedTranslate
           (-(W.frameMatrix n b w *ᵥ W.realImage γ) i) (f i) ((W.frameMatrix n b w *ᵥ z) i)
 
-/-- The theta value of a rational finite translate of a resolution product `F` is the product of
-the translated factor values at `0`. -/
+/-- The theta value of a rational finite translate of a resolution product {lean}`F` is the product
+of the translated factor values at $`0`. -/
 theorem IsResolutionProduct.theta_translate {W : WeilData Φ} {L : PeriodPair} {b : ℂ}
     {w : I → E} {m : I → ℕ} {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ} {f : I × n → ℂ → ℂ}
     {F : W.spaceOfData (1 : n → ℤˣ)} (hF : W.IsResolutionProduct L b w m θ f F) (γ : n → E) :
@@ -96,9 +108,10 @@ theorem IsResolutionProduct.theta_translate {W : WeilData Φ} {L : PeriodPair} {
   simpa only [Pi.zero_apply, norm_zero, ofReal_zero, zero_pow two_ne_zero, Finset.sum_const_zero,
     zero_div, Complex.exp_zero, mul_one, mulVec_zero] using h0
 
-/-- **Norm bound for finite values of a resolution product.** If every twisted-translated factor
-at a rational vector has image of norm at most `1` under `ι : ℂ →+* K`, then `‖ι (θ (ϱ(finVec y)
-F))‖ ≤ 1` for every finite adelic vector `y ∈ 𝔸_f^n`. -/
+/-- *Norm bound for finite values of a resolution product.* If every twisted-translated factor at a
+rational vector has image of norm at most $`1` under {lean}`ι : ℂ →+* K`, then
+$`\|\iota(\theta(\varrho(\operatorname{finVec}(y)) F))\| \le 1` for every finite adelic vector
+$`y \in \mathbb{A}_f^n`. -/
 theorem IsResolutionProduct.norm_map_apply_finVec_le_one {W : WeilData Φ} {L : PeriodPair} {b : ℂ}
     {w : I → E} {m : I → ℕ} {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ} {f : I × n → ℂ → ℂ}
     {F : W.spaceOfData (1 : n → ℤˣ)} (hF : W.IsResolutionProduct L b w m θ f F)
@@ -112,12 +125,14 @@ theorem IsResolutionProduct.norm_map_apply_finVec_le_one {W : WeilData Φ} {L : 
   rw [← hγ, hF.theta_translate γ, map_prod]
   exact TauCeti.norm_prod_le_one fun i _ ↦ hbound γ i
 
-/-- **Ultrametric integrality of finite values of a monomial resolution product.** If `F` is a
-resolution product of monomial sections of weighted degree `m i.1` of a normalised pointed lattice
-`(L, t, a₁)` along a frame `w` whose rows carry every rational real image into torsion points of
-`L.lattice`, then for every ultrametric normed field `K` and ring homomorphism `ι : ℂ →+* K` with
-`‖ι a₁ ^ 4 - 64‖ = 1`, the value `θ (ϱ(finVec y) F)` is integral (`‖ι (θ (ϱ(finVec y) F))‖ ≤ 1`)
-for every `y ∈ 𝔸_f^n`. -/
+/-- *Ultrametric integrality of finite values of a monomial resolution product.* If {lean}`F` is a
+resolution product of monomial sections of weighted degree $`m(i_1)` of a normalised pointed lattice
+$`(L, t, a_1)` along a frame {lean}`w` whose rows carry every rational real image into torsion
+points of {lean}`L.lattice`, then for every ultrametric normed field {lean}`K` and ring homomorphism
+{lean}`ι : ℂ →+* K` with {lean}`‖ι a₁ ^ 4 - 64‖ = 1`, the value
+$`\theta(\varrho(\operatorname{finVec}(y)) F)` is integral
+($`\|\iota(\theta(\varrho(\operatorname{finVec}(y)) F))\| \le 1`) for every $`y \in \mathbb{A}_f^n`.
+-/
 theorem IsResolutionProduct.norm_map_apply_finVec_le_one_of_monomialSection {W : WeilData Φ}
     {L : PeriodPair} {t a₁ b : ℂ} {w : I → E} {m : I → ℕ}
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ} {F : W.spaceOfData (1 : n → ℤˣ)}

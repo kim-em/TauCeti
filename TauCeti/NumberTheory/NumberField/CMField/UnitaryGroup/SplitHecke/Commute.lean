@@ -8,46 +8,55 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.DisjointPlaces
 import TauCeti.NumberTheory.HeckeRing.GLn.ValuationSubring
 import TauCeti.RepresentationTheory.HeckeOperator.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutation of the split Hecke operators
 
-Let `w` be a split finite place of a CM field `E`, `ι_w : GL_n(E_w) → G_f` the embedding into the
-finite adelic unitary group (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) and `T_{w,j}` the
-Hecke operators (`Representation.splitHeckeOperator`) of a representation `ρ` of `G_f`. On vectors
-`v` spherical at `w`:
+Let $`w` be a split finite place of a CM field $`E`, $`\iota_w : \operatorname{GL}_n(E_w) \to G_f`
+the embedding into the finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) and $`T_{w,j}` the Hecke operators
+({name}`Representation.splitHeckeOperator`) of a representation $`\rho` of $`G_f`. On vectors $`v`
+spherical at $`w`:
 
-* the double coset operators of `ρ ∘ ι_w` for `GL_n(𝒪_w)` commute with each other (Gelfand's trick,
-  `Representation.doubleCosetOperator_apply_comm_integralGL`);
-* `T_{w,i} T_{u,j} v = T_{u,j} T_{w,i} v` for every split place `u`. For `u ∈ {w, conj w}` both
-  operators are double coset operators of `ρ ∘ ι_w`, since `ι_w` and `ι_{conj w}` have the same
-  image and `K_w = K_{conj w}`; for `u` outside `{w, conj w}` the operators commute on all of `W`
-  (`Representation.commute_splitHeckeOperator_of_disjoint`).
+* the double coset operators of $`\rho \circ \iota_w` for $`\operatorname{GL}_n(\mathcal{O}_w)`
+  commute with each other (Gelfand's trick,
+  {name}`Representation.doubleCosetOperator_apply_comm_integralGL`);
+* $`T_{w,i} T_{u,j} v = T_{u,j} T_{w,i} v` for every split place $`u`. For
+  $`u \in \{w, \operatorname{conj}(w)\}` both operators are double coset operators of
+  $`\rho \circ \iota_w`, since $`\iota_w` and $`\iota_{\operatorname{conj}(w)}` have the same image
+  and $`K_w = K_{\operatorname{conj}(w)}`; for $`u` outside $`\{w, \operatorname{conj}(w)\}` the
+  operators commute on all of $`W` ({name}`Representation.commute_splitHeckeOperator_of_disjoint`).
 
 ## Main results
 
-* `Representation.splitSphericalVectors_eq_of_pair_eq`
-* `Representation.doubleCosetOperator_comp_ofSplitPlace_apply`
-* `Representation.doubleCosetOperator_comp_ofSplitPlace_apply_comm`
-* `Representation.exists_splitHeckeOperator_apply_eq_doubleCosetOperator_of_pair_eq`
-* `Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm`
-* `Representation.commute_splitHeckeOperatorRestrict`: the operators `T_{w,j}` restricted to the
-  vectors of a level `K` that contains `K_w` and is integral at `w` and `conj w`
-  (`Representation.splitHeckeOperatorRestrict`) commute.
+* {forward}`Representation.splitSphericalVectors_eq_of_pair_eq`
+* {forward}`Representation.doubleCosetOperator_comp_ofSplitPlace_apply`
+* {forward}`Representation.doubleCosetOperator_comp_ofSplitPlace_apply_comm`
+* {forward}`Representation.exists_splitHeckeOperator_apply_eq_doubleCosetOperator_of_pair_eq`
+* {forward}`Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm`
+* {forward}`Representation.commute_splitHeckeOperatorRestrict`: the operators $`T_{w,j}` restricted
+  to the vectors of a level $`K` that contains $`K_w` and is integral at $`w` and
+  $`\operatorname{conj}(w)` ({name}`Representation.splitHeckeOperatorRestrict`) commute.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.2.
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), 3.3.3.
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), 3.3.3.
 
 ## Attribution
 
-`Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm` is ported from
-`New.heckeSplit_comm` in `src/Lib/Weil/Unramified/SplitHecke.lean` of
-leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+{forward}`Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm` is ported from
+the source's lemma New.heckeSplit\_comm in [src/Lib/Weil/Unramified/SplitHecke.lean][SplitHecke] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
 https://github.com/lsernau/grh-lean).
+
+[SplitHecke]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Unramified/SplitHecke.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -62,15 +71,17 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W} {v : W}
 
-/-- The vectors spherical at `u` and at `w` agree when `{u, conj u} = {w, conj w}`. -/
+/-- The vectors spherical at {lean}`u` and at {lean}`w` agree when
+$`\{u, \operatorname{conj}(u)\} = \{w, \operatorname{conj}(w)\}`. -/
 theorem splitSphericalVectors_eq_of_pair_eq {u : HeightOneSpectrum (𝓞 E)} (hu : u.conjPlace ≠ u)
     (hP : ({u, u.conjPlace} : Set (HeightOneSpectrum (𝓞 E))) = {w, w.conjPlace}) :
     ρ.splitSphericalVectors u hu = ρ.splitSphericalVectors w hw := by
   ext x
   simp only [mem_splitSphericalVectors_iff, sphericalSubgroup_eq, hP]
 
-/-- On vectors spherical at `w`, the double coset operator `[K g K]` of `ρ ∘ ι_w`, for
-`K = GL_n(𝒪_w)`, is the double coset operator `[K_w ι_w(g) K_w]` of `ρ`. -/
+/-- On vectors spherical at {lean}`w`, the double coset operator $`[K g K]` of
+$`\rho \circ \iota_w`, for $`K = \operatorname{GL}_n(\mathcal{O}_w)`, is the double coset operator
+$`[K_w \iota_w(g) K_w]` of {lean}`ρ`. -/
 theorem doubleCosetOperator_comp_ofSplitPlace_apply (hv : v ∈ ρ.splitSphericalVectors w hw)
     (g : GL (Fin n) (w.adicCompletion E)) :
     doubleCosetOperator (ρ.comp (ofSplitPlace E (Fin n) w hw))
@@ -88,8 +99,9 @@ theorem doubleCosetOperator_comp_ofSplitPlace_apply (hv : v ∈ ρ.splitSpherica
   rw [← hK]
   exact doubleCosetOperator_comp_apply _ hrange g hv'
 
-/-- **Gelfand's trick at a split place.** On vectors spherical at `w`, the double coset operators
-`[K g K]` and `[K g' K]` of `ρ ∘ ι_w`, for `K = GL_n(𝒪_w)`, commute. -/
+/-- *Gelfand's trick at a split place.* On vectors spherical at {lean}`w`, the double coset
+operators $`[K g K]` and $`[K g' K]` of $`\rho \circ \iota_w`, for
+$`K = \operatorname{GL}_n(\mathcal{O}_w)`, commute. -/
 theorem doubleCosetOperator_comp_ofSplitPlace_apply_comm (hv : v ∈ ρ.splitSphericalVectors w hw)
     (g g' : GL (Fin n) (w.adicCompletion E)) :
     doubleCosetOperator (ρ.comp (ofSplitPlace E (Fin n) w hw))
@@ -104,9 +116,11 @@ theorem doubleCosetOperator_comp_ofSplitPlace_apply_comm (hv : v ∈ ρ.splitSph
     (fun _ hk ↦ (mem_splitSphericalVectors_iff hw).1 hv _
       ((ofSplitPlace_mem_sphericalSubgroup_iff hw).2 hk)) g g'
 
-/-- **`T_{u,j}` at a place of the pair of `w`.** If `{u, conj u} = {w, conj w}`, then on vectors
-spherical at `w` the operator `T_{u,j}` is a double coset operator of `ρ ∘ ι_w` for
-`GL_n(𝒪_w)`: `K_u = K_w`, and `ι_u` has the same image as `ι_w`. -/
+/-- *$`T_{u,j}` at a place of the pair of {lean}`w`.* If
+$`\{u, \operatorname{conj}(u)\} = \{w, \operatorname{conj}(w)\}`, then on vectors spherical at
+{lean}`w` the operator $`T_{u,j}` is a double coset operator of $`\rho \circ \iota_w` for
+$`\operatorname{GL}_n(\mathcal{O}_w)`: $`K_u = K_w`, and $`\iota_u` has the same image as
+$`\iota_w`. -/
 theorem exists_splitHeckeOperator_apply_eq_doubleCosetOperator_of_pair_eq
     {u : HeightOneSpectrum (𝓞 E)} (hu : u.conjPlace ≠ u)
     (hP : ({u, u.conjPlace} : Set (HeightOneSpectrum (𝓞 E))) = {w, w.conjPlace}) (j : ℕ) :
@@ -127,8 +141,8 @@ theorem exists_splitHeckeOperator_apply_eq_doubleCosetOperator_of_pair_eq
     doubleCosetOperator_comp_ofSplitPlace_apply hu hx', hK, ← hg',
     doubleCosetOperator_comp_ofSplitPlace_apply hw hx]
 
-/-- **Commutation of split Hecke operators.** For split places `w` and `u` and a vector `v`
-spherical at `w`, `T_{w,i} T_{u,j} v = T_{u,j} T_{w,i} v`. -/
+/-- *Commutation of split Hecke operators.* For split places {lean}`w` and {lean}`u` and a vector
+{lean}`v` spherical at {lean}`w`, $`T_{w,i} T_{u,j} v = T_{u,j} T_{w,i} v`. -/
 theorem splitHeckeOperator_apply_splitHeckeOperator_apply_comm {u : HeightOneSpectrum (𝓞 E)}
     (hu : u.conjPlace ≠ u) (hv : v ∈ ρ.splitSphericalVectors w hw) (i j : ℕ) :
     ρ.splitHeckeOperator w hw i (ρ.splitHeckeOperator u hu j v) =
@@ -159,8 +173,9 @@ theorem splitHeckeOperator_apply_splitHeckeOperator_apply_comm {u : HeightOneSpe
 
 variable {K : Subgroup (finiteAdelicUnitaryGroup E (Fin n))}
 
-/-- The split Hecke operators at two split places commute on the vectors of a level `K` that
-contains `K_w` and `K_u` and is integral at `w`, `conj w`, `u` and `conj u`. -/
+/-- The split Hecke operators at two split places commute on the vectors of a level {lean}`K` that
+contains $`K_w` and $`K_u` and is integral at {lean}`w`, $`\operatorname{conj}(w)`, {lean}`u` and
+$`\operatorname{conj}(u)`. -/
 theorem commute_splitHeckeOperatorRestrict {u : HeightOneSpectrum (𝓞 E)} (hu : u.conjPlace ≠ u)
     (hKw : sphericalSubgroup E (Fin n) w hw ≤ K) (hK : K ≤ integralOn E (Fin n) {w, w.conjPlace})
     (hKu : sphericalSubgroup E (Fin n) u hu ≤ K) (hK' : K ≤ integralOn E (Fin n) {u, u.conjPlace})

@@ -12,49 +12,56 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.RingTheory.MvPolynomial.Map
 import TauCeti.RingTheory.MvPolynomial.RestrictSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Jacobian minor of polynomial relations that is nonzero at every conjugate
 
-Let `K` be a number field of degree `n`, `x : σ → K` a tuple and `E : κ → MvPolynomial σ R` a
-family of polynomials, for instance integer relations satisfied by `x`. For each complex
-embedding `τ : K →+* ℂ`, the gradients of the `E a` at the conjugate point `τ ∘ x` are the vectors
-`(τ (∂(E a)/∂X_j (x)))_j ∈ ℂ^σ`; taken together over the `n` embeddings they are vectors in
-`Π_τ ℂ^σ`.
+Let $`K` be a number field of degree $`n`, $`x : \sigma \to K` a tuple and
+$`E : \kappa \to \operatorname{MvPolynomial}(\sigma, R)` a family of polynomials, for instance
+integer relations satisfied by $`x`. For each complex embedding $`\tau`, a ring homomorphism from
+$`K` to $`\mathbb{C}`, the gradients of the $`E(a)` at the conjugate point $`\tau \circ x` are the
+vectors $`(\tau (\partial(E a)/\partial X_j (x)))_j \in \mathbb{C}^{\sigma}`; taken together over
+the $`n` embeddings they are vectors in $`\Pi_{\tau} \mathbb{C}^{\sigma}`.
 
-Suppose these joint gradient vectors span a subspace that contains the image of a subspace `W`
-of codimension less than `n` under a surjective linear map onto `Π_τ ℂ^σ`. Then one embedding
-block is entirely covered (`Submodule.exists_map_proj_comp_eq_top_of_rank_quotient_lt`): the
-gradients at that conjugate span `ℂ^σ`. Selecting `|σ|` of the equations whose gradients there
-are independent gives a square subsystem whose Jacobian determinant at `x` is a nonzero element of
-`K` (`TauCeti.exists_map_aeval_jacobian_comp_ne_zero`). Since field embeddings are injective, the
-same determinant is then nonzero at every conjugate of `x`; no normality of `K` is needed.
+Suppose these joint gradient vectors span a subspace that contains the image of a subspace $`W` of
+codimension less than $`n` under a surjective linear map onto $`\Pi_{\tau} \mathbb{C}^{\sigma}`.
+Then one embedding block is entirely covered
+({name}`Submodule.exists_map_proj_comp_eq_top_of_rank_quotient_lt`): the gradients at that conjugate
+span $`\mathbb{C}^{\sigma}`. Selecting $`|\sigma|` of the equations whose gradients there are
+independent gives a square subsystem whose Jacobian determinant at $`x` is a nonzero element of $`K`
+({name}`TauCeti.exists_map_aeval_jacobian_comp_ne_zero`). Since field embeddings are injective, the
+same determinant is then nonzero at every conjugate of $`x`; no normality of $`K` is needed.
 
-In Couveignes' construction of small models of number fields, `V` is the space of complex
-polynomials of total degree at most `d` vanishing at every conjugate point of `x`, and the
+In Couveignes' construction of small models of number fields, $`V` is the space of complex
+polynomials of total degree at most $`d` vanishing at every conjugate point of $`x`, and the
 surjection is the map taking such a polynomial to its gradients at all conjugate points. It is onto
-when the conjugate points are well poised in degree `d`, that is, when values and first partial
-derivatives at them can be prescribed (`TauCeti.WellPoised.firstJetDerivMap_surjective`); `V` then
-has dimension `M - n`, where `M = (d + |σ| choose |σ|)`. For `W` one takes the complex span of
-integer polynomials of total degree at most `d` vanishing at `x` and linearly independent over `ℤ`,
-for instance the shortest such relations; independent over `ℤ`, they stay independent over `ℂ`
-(`LinearIndependent.mvPolynomial_map_algebraMap`). If there are more than `M - 2n` of them, `W` has
-codimension less than `n` (`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`).
-The selected subsystem has the same number of equations as variables, vanishes at `x`, and has
-nonzero Jacobian there, as required to present `K` as a factor of the Jacobian-open algebra of the
-subsystem.
+when the conjugate points are well poised in degree $`d`, that is, when values and first partial
+derivatives at them can be prescribed ({name}`TauCeti.WellPoised.firstJetDerivMap_surjective`); $`V`
+then has dimension $`M - n`, where $`M = \binom{d + |\sigma|}{|\sigma|}`. For $`W` one takes the
+complex span of integer polynomials of total degree at most $`d` vanishing at $`x` and linearly
+independent over $`\mathbb{Z}`, for instance the shortest such relations; independent over
+$`\mathbb{Z}`, they stay independent over $`\mathbb{C}`
+({name}`LinearIndependent.mvPolynomial_map_algebraMap`). If there are more than $`M - 2n` of them,
+$`W` has codimension less than $`n`
+({forward}`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`). The selected
+subsystem has the same number of equations as variables, vanishes at $`x`, and has nonzero Jacobian
+there, as required to present $`K` as a factor of the Jacobian-open algebra of the subsystem.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_rank_quotient_lt`: some `|σ|` of
-  the equations have Jacobian determinant at `x` nonzero in `K`.
-* `TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`: the same for integer
-  relations of total degree at most `d`, linearly independent over `ℤ` and spanning a subspace of
-  codimension less than `n` among the relations at conjugate points well poised in degree `d`.
+* {forward}`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_rank_quotient_lt`: some
+  $`|\sigma|` of the equations have Jacobian determinant at $`x` nonzero in $`K`.
+* {forward}`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`: the same for
+  integer relations of total degree at most $`d`, linearly independent over $`\mathbb{Z}` and
+  spanning a subspace of codimension less than $`n` among the relations at conjugate points well
+  poised in degree $`d`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3,
   pp. 494–495.
 -/
 
@@ -67,13 +74,14 @@ namespace TauCeti.NumberField
 variable {K R σ κ : Type*} [Field K] [NumberField K] [CommRing R] [Algebra R K] [Fintype σ]
   [DecidableEq σ]
 
-/-- **A common nonzero Jacobian minor.** Let `x : σ → K` be a tuple in a number field `K` of
-degree `n`, and `E` a family of polynomials. Let `g` be a surjective linear map from a complex
-vector space `V` onto `Π_τ ℂ^σ`, indexed by the complex embeddings `τ` of `K`, and `W` a subspace
-of `V` of codimension less than `n` whose image under `g` lies in the span of the joint gradient
-vectors `(τ (∂(E a)/∂X_j (x)))_{τ, j}` of the `E a`. Then some `|σ|` of the equations, selected by
-`e : σ ↪ κ`, have Jacobian determinant at `x` nonzero in `K`, so its image under every embedding
-`K →+* ℂ` is nonzero too. -/
+/-- *A common nonzero Jacobian minor.* Let $`x : \sigma \to K` be a tuple in a number field
+{lean}`K` of degree $`n`, and {lean}`E` a family of polynomials. Let {lean}`g` be a surjective
+linear map from a complex vector space {lean}`V` onto $`\Pi_{\tau} \mathbb{C}^{\sigma}`, indexed by
+the complex embeddings $`\tau` of {lean}`K`, and {lean}`W` a subspace of {lean}`V` of codimension
+less than $`n` whose image under {lean}`g` lies in the span of the joint gradient vectors
+$`(\tau (\partial(E a)/\partial X_j (x)))_{\tau, j}` of the $`E(a)`. Then some $`|\sigma|` of the
+equations, selected by $`e : \sigma \hookrightarrow \kappa`, have Jacobian determinant at {lean}`x`
+nonzero in {lean}`K`, so its image under every embedding {lean}`K →+* ℂ` is nonzero too. -/
 theorem exists_aeval_jacobian_comp_ne_zero_of_rank_quotient_lt (x : σ → K)
     (E : κ → MvPolynomial σ R) {V : Type*} [AddCommGroup V] [Module ℂ V]
     {g : V →ₗ[ℂ] (K →+* ℂ) → σ → ℂ} (hg : Function.Surjective g) {W : Submodule ℂ V}
@@ -90,15 +98,17 @@ theorem exists_aeval_jacobian_comp_ne_zero_of_rank_quotient_lt (x : σ → K)
   obtain ⟨e, he⟩ := exists_map_aeval_jacobian_comp_ne_zero τ x E hspan
   exact ⟨e, fun h ↦ he (by rw [h, map_zero])⟩
 
-/-- **A common nonzero Jacobian minor of integer relations.** Let `x : σ → K` be a tuple in a
-number field `K` of degree `n` whose conjugate points `(τ (x j))_j`, `τ : K →+* ℂ`, are well poised
-in degree `d`, and let `M = (d + |σ| choose |σ|)`. The complex polynomials of total degree at most
-`d` vanishing at every conjugate point then form a space of dimension `M - n`, onto whose gradients
-at all conjugate points `Π_τ ℂ^σ` it maps. Let `F` be a finite family of integer polynomials of
-total degree at most `d` vanishing at `x`, linearly independent over `ℤ`, with `M - n < |κ| + n`,
-so that they span a subspace of that space of codimension less than `n`. Then some `|σ|` of them,
-selected by `e : σ ↪ κ`, have Jacobian determinant at `x` nonzero in `K`, so its image under every
-embedding `K →+* ℂ` is nonzero too. -/
+/-- *A common nonzero Jacobian minor of integer relations.* Let $`x : \sigma \to K` be a tuple in a
+number field {lean}`K` of degree $`n` whose conjugate points $`(\tau (x j))_j`, $`\tau`, a ring
+homomorphism from $`K` to $`\mathbb{C}`, are well poised in degree {lean}`d`, and let
+$`M = \binom{d + |\sigma|}{|\sigma|}`. The complex polynomials of total degree at most {lean}`d`
+vanishing at every conjugate point then form a space of dimension $`M - n`, onto whose gradients at
+all conjugate points $`\Pi_{\tau} \mathbb{C}^{\sigma}` it maps. Let {lean}`F` be a finite family of
+integer polynomials of total degree at most {lean}`d` vanishing at {lean}`x`, linearly independent
+over $`\mathbb{Z}`, with $`M - n < |\kappa| + n`, so that they span a subspace of that space of
+codimension less than $`n`. Then some $`|\sigma|` of them, selected by
+$`e : \sigma \hookrightarrow \kappa`, have Jacobian determinant at {lean}`x` nonzero in {lean}`K`,
+so its image under every embedding {lean}`K →+* ℂ` is nonzero too. -/
 theorem exists_aeval_jacobian_comp_ne_zero_of_wellPoised [Fintype κ] {x : σ → K} {d : ℕ}
     (hx : WellPoised (fun (τ : K →+* ℂ) j ↦ τ (x j)) d) {F : κ → MvPolynomial σ ℤ}
     (hF : LinearIndependent ℤ F) (hdeg : ∀ a, (F a).totalDegree ≤ d)

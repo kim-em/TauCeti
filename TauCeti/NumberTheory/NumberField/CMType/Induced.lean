@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.ComplexExtension
 
+set_option doc.verso true
+
 /-!
 # Infinite-place representatives in an induced CM type
 
@@ -24,8 +26,8 @@ namespace TauCeti.CMType
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- At a place above the place of `σ`, the representative in the induced CM type is the
-unique embedding at that place extending the selected base embedding `σ`. -/
+/-- At a place above the place of {lean}`σ`, the representative in the induced CM type is the
+unique embedding at that place extending the selected base embedding {lean}`σ`. -/
 theorem embedding_induced_of_mem_placesOver (Φ : CMType K) {σ : K →+* ℂ} (hσ : σ ∈ Φ)
     (w : InfinitePlace.placesOver L (InfinitePlace.mk σ)) :
     (Φ.induced (algebraMap K L)).embedding w.val =
@@ -35,7 +37,7 @@ theorem embedding_induced_of_mem_placesOver (Φ : CMType K) {σ : K →+* ℂ} (
 
 variable [Subsingleton (InfinitePlace K)]
 
-/-- For an induced CM type, the representative at `w` is the unique embedding at `w`
+/-- For an induced CM type, the representative at {lean}`w` is the unique embedding at {lean}`w`
 extending the selected base embedding, when the base has only one infinite place. -/
 theorem embedding_induced (Φ : CMType K) {σ : K →+* ℂ} (hσ : σ ∈ Φ) (w : InfinitePlace L) :
     (Φ.induced (algebraMap K L)).embedding w =

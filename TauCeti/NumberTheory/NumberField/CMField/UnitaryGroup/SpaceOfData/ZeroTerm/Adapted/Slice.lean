@@ -8,46 +8,60 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.RationalSlices
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Fourier
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.MulVec.Uncurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational slices sum to the theta value, and slices of a moved vacuum
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `θ` a
-bounded form on `𝒮(V)` invariant under the rational vectors of `V`, `θ₀` a theta functional of
-`V₀` for a right-invariant probability measure on the core quotient, and `μ` a right-invariant
-probability measure on `𝔸^p / E^p`, with `E` containing primitive fourth and seventh roots of
-unity. Wiener's bound for the slices makes the family `θ₀(f[ξ])`, `ξ ∈ E^p`, summable, so its sum
-is `θ(f)`. For `g` adapted to `t`, the slices of `ω(g) vac` are `c |vac(t* x)|² vac₀`, and `c ≠ 0`
-when `θ ≠ 0`, since otherwise the zero term would vanish on all translates of `ω(g) vac`.
-Superposing translates of the vacuum gives the slices of `ω(g) f` for every `f`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`,
+$`\theta` a bounded form on $`\mathcal{S}(V)` invariant under the rational vectors of $`V`,
+$`\theta_0` a theta functional of $`V_0` for a right-invariant probability measure on the core
+quotient, and $`\mu` a right-invariant probability measure on $`\mathbb{A}^p / E^p`, with $`E`
+containing primitive fourth and seventh roots of unity. Wiener's bound for the slices makes the
+family $`\theta_0(f[\xi])`, $`\xi \in E^p`, summable, so its sum is $`\theta(f)`. For $`g` adapted
+to $`t`, the slices of $`\omega(g) \operatorname{vac}` are
+$`c |\operatorname{vac}(t^* x)|^2 \operatorname{vac}_0`, and $`c \ne 0` when $`\theta \ne 0`, since
+otherwise the zero term would vanish on all translates of $`\omega(g) \operatorname{vac}`.
+Superposing translates of the vacuum gives the slices of $`\omega(g) f` for every $`f`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.hasSum_apply_slice_rationalVectors`:
-  `θ(f) = ∑_{ξ ∈ E^p} θ₀(f[ξ])`.
-* `TauCeti.IsotropicSplitting.hasSum_apply_slice_adelicUncurry_map`: for a splitting along
-  `q × p`, the same expansion over the rational `q × p` matrices,
-  `θ(f) = ∑_{ξ ∈ M_{q×p}(E)} θ₀(f[ξ])`.
-* `TauCeti.IsotropicSplitting.IsAdapted.exists_ne_zero_slice_dataWeilRep_dataVacuum`: for `g`
-  adapted to `t` and `θ ≠ 0` there is `c ≠ 0` with `(ω(g) vac)[x] = c |vac(t* x)|² vac₀`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.eq_slice_iff_hasSum`: the theta sum on a single vector
-  with nonzero theta value characterizes the slices among families satisfying the mixed law.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul_slice`: for `θ ≠ 0`, every family with the
-  mixed law is a multiple of the slices.
-* `TauCeti.IsotropicSplitting.IsAdapted.exists_ne_zero_slice_dataWeilRep_eq_integral`: for `g`
-  adapted to `t` and `θ ≠ 0` there is `c ≠ 0` with
-  `(ω(g) f)[x] = c ∫ ⟨ϱ(y) vac, f⟩ β_1(x + (x + a_y), b_y) |vac(t*(x + a_y))|² ϱ(w_y) vac₀ dλ(y)`,
-  where `a_y`, `w_y`, `b_y` are the coordinates of `g y` in the splitting and `λ` is the measure
-  `W.vacuumMeasure n` of the adelic vacuum on `𝔸^n`.
+* {forward}`TauCeti.IsotropicSplitting.hasSum_apply_slice_rationalVectors`:
+  $`\theta(f) = \sum_{\xi \in E^p} \theta_0(f[\xi])`.
+* {forward}`TauCeti.IsotropicSplitting.hasSum_apply_slice_adelicUncurry_map`: for a splitting along
+  $`q \times p`, the same expansion over the rational $`q \times p` matrices,
+  $`\theta(f) = \sum_{\xi \in M_{q \times p}(E)} \theta_0(f[\xi])`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.exists_ne_zero_slice_dataWeilRep_dataVacuum`: for
+  $`g` adapted to $`t` and $`\theta \ne 0` there is $`c \ne 0` with
+  $`(\omega(g) \operatorname{vac})[x] = c |\operatorname{vac}(t^* x)|^2 \operatorname{vac}_0`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.eq_slice_iff_hasSum`: the theta sum on a single
+  vector with nonzero theta value characterizes the slices among families satisfying the mixed law.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul_slice`: for $`\theta \ne 0`, every
+  family with the mixed law is a multiple of the slices.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.exists_ne_zero_slice_dataWeilRep_eq_integral`: for
+  $`g` adapted to $`t` and $`\theta \ne 0` there is $`c \ne 0` with
+  $`(\omega(g) f)[x] = c \int \langle \varrho(y) \operatorname{vac}, f \rangle \beta_1(x + (x + a_y), b_y) |\operatorname{vac}(t^*(x + a_y))|^2 \varrho(w_y) \operatorname{vac}_0 \, d\lambda(y)`,
+  where $`a_y`, $`w_y`, $`b_y` are the coordinates of $`g(y)` in the splitting and $`\lambda` is the
+  measure {name (full := TauCeti.WeilData.vacuumMeasure)}`WeilData.vacuumMeasure` of the adelic
+  vacuum on $`\mathbb{A}^n`.
 
 ## References
 
-Ported from `New.Space.Splitting.hasSum_theta_slice` and
-`New.Space.Splitting.IsAdapted.slice_omega_vacElem` in `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). `IsMixedLaw.exists_eq_smul_slice` is the
-first step of `New.Space.Splitting.exists_zeroTerm_omega_eq_smul` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of the same repository.
+Ported from the source's theta expansion lemma for slices and the source's lemma on the slices of a
+moved vacuum vector in [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul_slice)}`IsMixedLaw.exists_eq_smul_slice`
+is the first step of [New.Space.Splitting.exists_zeroTerm_omega_eq_smul][ThetaInvariance-250] in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of the same repository.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[ThetaInvariance-250]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean#L250
 -/
 
 public section
@@ -77,11 +91,12 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The theta value is the sum of the theta values of the rational slices**:
-`θ(f) = ∑_{ξ ∈ E^p} θ₀(f[ξ])`. Here `E` contains primitive fourth and seventh roots of unity, `θ`
-is invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-right-invariant probability measure on the core quotient, and the slices are taken against a
-right-invariant probability measure `μ` on `𝔸^p / E^p`. -/
+/-- *The theta value is the sum of the theta values of the rational slices*:
+$`\theta(f) = \sum_{\xi \in E^p} \theta_0(f[\xi])`. Here {lean}`E` contains primitive fourth and
+seventh roots of unity, {lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀`
+is a theta functional of {lean}`V₀` for a right-invariant probability measure on the core quotient,
+and the slices are taken against a right-invariant probability measure {lean}`μ` on
+$`\mathbb{A}^p / E^p`. -/
 theorem hasSum_apply_slice_rationalVectors (f : W.spaceOfData s) :
     HasSum (fun ξ : p → E ↦
       θ₀ (D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ) f)) (θ f) :=
@@ -104,11 +119,13 @@ theorem eq_comp_tsumCLM_rationalSlices :
     (D.hasSum_apply_slice_rationalVectors W μ hθ h₄ h₇ hθ₀ f).tsum_eq.symm
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The slices of a moved vacuum.** Let `g` be adapted to `t` and `θ ≠ 0`. There is `c ≠ 0`
-with `(ω(g) vac)[x] = c |vac(t* x)|² vac₀` for all `x ∈ 𝔸^p`. Here `E` contains primitive fourth
-and seventh roots of unity, `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta
-functional of `V₀` for a right-invariant probability measure on the core quotient, and the slices
-are taken against a right-invariant probability measure `μ` on `𝔸^p / E^p`. -/
+/-- *The slices of a moved vacuum.* Let {lean}`g` be adapted to {lean}`t` and $`\theta \ne 0`. There
+is $`c \ne 0` with
+$`(\omega(g) \operatorname{vac})[x] = c |\operatorname{vac}(t^* x)|^2 \operatorname{vac}_0` for all
+$`x \in \mathbb{A}^p`. Here {lean}`E` contains primitive fourth and seventh roots of unity,
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a right-invariant probability measure on the core quotient, and the slices are taken
+against a right-invariant probability measure {lean}`μ` on $`\mathbb{A}^p / E^p`. -/
 theorem IsAdapted.exists_ne_zero_slice_dataWeilRep_dataVacuum {g : adelicUnitaryGroup E s}
     {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} (hg : D.IsAdapted g t) (h_ne : θ ≠ 0) :
     ∃ c ≠ (0 : ℂ), ∀ x, D.slice W μ θ θ₀ x (W.dataWeilRep s h₄ h₇ g (W.dataVacuum s)) =
@@ -121,15 +138,15 @@ theorem IsAdapted.exists_ne_zero_slice_dataWeilRep_dataVacuum {g : adelicUnitary
     (by rw [slice_zero]; exact D.zeroTerm_ne_zero W μ hθ h₄ h₇ hθ₀ h_ne) hc, hc⟩
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The slices of a moved vector.** Let `g` be adapted to `t`, `θ ≠ 0`, and write
-`g y = x⁻¹(l a_y + ι x₀ w_y + k b_y)` in the coordinates `lCoordVec`, `ιCoordVec` and
-`kCoordVec` of the splitting. There is `c ≠ 0` with
-`(ω(g) f)[x] = c ∫ ⟨ϱ(y) vac, f⟩ β_1(x + (x + a_y), b_y) |vac(t*(x + a_y))|² ϱ(w_y) vac₀ dλ(y)`
-for all `x` and `f`, where `λ` is the measure `W.vacuumMeasure n` of the adelic vacuum on `𝔸^n`.
-Here `E` contains primitive fourth and seventh roots of unity, `θ` is
-invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-right-invariant probability measure on the core quotient, and the slices are taken against a
-right-invariant probability measure `μ` on `𝔸^p / E^p`. -/
+/-- *The slices of a moved vector.* Let {lean}`g` be adapted to {lean}`t`, $`\theta \ne 0`, and
+write $`g y = x^{-1}(l a_y + \iota x_0 w_y + k b_y)` in the coordinates {name}`lCoordVec`,
+{name}`ιCoordVec` and {name}`kCoordVec` of the splitting. There is $`c \ne 0` with
+$`(\omega(g) f)[x] = c \int \langle \varrho(y) \operatorname{vac}, f \rangle \beta_1(x + (x + a_y), b_y) |\operatorname{vac}(t^*(x + a_y))|^2 \varrho(w_y) \operatorname{vac}_0 \, d\lambda(y)`
+for all $`x` and $`f`, where $`\lambda` is the measure {lean}`W.vacuumMeasure n` of the adelic
+vacuum on $`\mathbb{A}^n`. Here {lean}`E` contains primitive fourth and seventh roots of unity,
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a right-invariant probability measure on the core quotient, and the slices are taken
+against a right-invariant probability measure {lean}`μ` on $`\mathbb{A}^p / E^p`. -/
 theorem IsAdapted.exists_ne_zero_slice_dataWeilRep_eq_integral {g : adelicUnitaryGroup E s}
     {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} (hg : D.IsAdapted g t) (h_ne : θ ≠ 0) :
     ∃ c ≠ (0 : ℂ), ∀ x f, D.slice W μ θ θ₀ x (W.dataWeilRep s h₄ h₇ g f) = c • ∫ y,
@@ -151,12 +168,12 @@ theorem IsAdapted.exists_ne_zero_slice_dataWeilRep_eq_integral {g : adelicUnitar
   ring
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The mixed law determines the slices up to a scalar**: for `θ ≠ 0`, every family of bounded
-maps `T_ξ : 𝒮(V) → 𝒮(V₀)` with the mixed law is `c` times the slices. Here `E` contains
-primitive fourth and seventh roots of unity, `θ` is invariant under the rational vectors of `V`,
-`θ₀` is a theta functional of `V₀` for a right-invariant probability measure on the core
-quotient, and the slices are taken against a right-invariant probability measure `μ` on
-`𝔸^p / E^p`. -/
+/-- *The mixed law determines the slices up to a scalar*: for $`\theta \ne 0`, every family of
+bounded maps $`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)` with the mixed law is $`c` times the
+slices. Here {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant
+under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a
+right-invariant probability measure on the core quotient, and the slices are taken against a
+right-invariant probability measure {lean}`μ` on $`\mathbb{A}^p / E^p`. -/
 theorem IsMixedLaw.exists_eq_smul_slice (h_ne : θ ≠ 0)
     {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hT : D.IsMixedLaw W T) : ∃ c : ℂ, T = c • D.slice W μ θ θ₀ :=
@@ -201,12 +218,13 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p q : Type*}
   (h₇ : IsPrimitiveRoot ζ₇ 7) (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The theta expansion along rational matrices**: for a splitting along `q × p`,
-`θ(f) = ∑_{ξ ∈ M_{q×p}(E)} θ₀(f[ξ])`, the slice at `ξ` being taken at the adelic vector of `ξ`.
-Here `E` contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational
-vectors of `V`, `θ₀` is a theta functional of `V₀` for a right-invariant probability measure on the
-core quotient, and the slices are taken against a right-invariant probability measure `μ` on
-`𝔸^{q × p} / E^{q × p}`. -/
+/-- *The theta expansion along rational matrices*: for a splitting along $`q \times p`,
+$`\theta(f) = \sum_{\xi \in M_{q \times p}(E)} \theta_0(f[\xi])`, the slice at $`\xi` being taken at
+the adelic vector of $`\xi`. Here {lean}`E` contains primitive fourth and seventh roots of unity,
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a right-invariant probability measure on the core quotient, and the slices are taken
+against a right-invariant probability measure {lean}`μ` on
+$`\mathbb{A}^{q \times p} / E^{q \times p}`. -/
 theorem hasSum_apply_slice_adelicUncurry_map (f : W.spaceOfData s) :
     HasSum (fun ξ : Matrix q p E ↦ θ₀ (D.slice W μ θ θ₀
       (adelicUncurry E q p (ξ.map (algebraMap E _), ξ.map (algebraMap E _))) f)) (θ f) := by

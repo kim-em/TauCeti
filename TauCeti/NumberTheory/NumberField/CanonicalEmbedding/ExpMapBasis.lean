@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra of the logarithmic unit coordinates
 
-Mathlib's `NumberField.mixedEmbedding.fundamentalCone.expMapBasis` parametrizes the positive
-orthant of `realSpace K` by `z ↦ e^(z_{w₀}) ∏_i |η_i|^(z_i)`, where `η_i` runs over the fundamental
-system of units `NumberField.Units.fundSystem K`. It is the exponential of a linear change of
-coordinates, so it turns addition and scalar multiplication of coordinates into the coordinatewise
-product and powers of positive vectors. It maps the points with integral coordinates and vanishing
-`w₀`-coordinate to the vectors of absolute values of the units, so multiplying a positive vector by
-the absolute values of a unit translates its coordinates.
+Mathlib's {name}`NumberField.mixedEmbedding.fundamentalCone.expMapBasis` parametrizes the positive
+orthant of $`\operatorname{realSpace}(K)` by $`z \mapsto e^{z_{w_0}} \prod_i |\eta_i|^{z_i}`, where
+$`\eta_i` runs over the fundamental system of units {name}`NumberField.Units.fundSystem` of $`K`. It
+is the exponential of a linear change of coordinates, so it turns addition and scalar multiplication
+of coordinates into the coordinatewise product and powers of positive vectors. It maps the points
+with integral coordinates and vanishing $`w_0`-coordinate to the vectors of absolute values of the
+units, so multiplying a positive vector by the absolute values of a unit translates its coordinates.
 
 ## Main results
 
-* `NumberField.mixedEmbedding.fundamentalCone.expMapBasis_add`: `expMapBasis (z + z')` is the
-  coordinatewise product of `expMapBasis z` and `expMapBasis z'`.
-* `NumberField.mixedEmbedding.fundamentalCone.expMapBasis_smul`: `expMapBasis (c • z)` is the
-  coordinatewise `c`-th power of `expMapBasis z`.
-* `NumberField.mixedEmbedding.fundamentalCone.expMapBasis_intCoord`: the integral point with
-  coordinates `c_i` is the vector of absolute values of the unit `∏_i η_i ^ c_i`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.expMapBasis_add`:
+  $`\operatorname{expMapBasis}(z + z')` is the coordinatewise product of
+  $`\operatorname{expMapBasis}(z)` and $`\operatorname{expMapBasis}(z')`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.expMapBasis_smul`:
+  $`\operatorname{expMapBasis}(c \cdot z)` is the coordinatewise $`c`-th power of
+  $`\operatorname{expMapBasis}(z)`.
+* {forward}`NumberField.mixedEmbedding.fundamentalCone.expMapBasis_intCoord`: the integral point
+  with coordinates $`c_i` is the vector of absolute values of the unit $`\prod_i \eta_i^{c_i}`.
 -/
 
 public section
@@ -37,20 +42,21 @@ namespace NumberField.mixedEmbedding.fundamentalCone
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- `expMapBasis` turns the addition of coordinates into the coordinatewise product. -/
+/-- {name}`expMapBasis` turns the addition of coordinates into the coordinatewise product. -/
 theorem expMapBasis_add (z z' : realSpace K) :
     expMapBasis (z + z') = expMapBasis z * expMapBasis z' := by
   rw [expMapBasis_apply, expMapBasis_apply, expMapBasis_apply, map_add, expMap_add]
 
-/-- `expMapBasis` turns the scaling of coordinates by `c` into the coordinatewise `c`-th power. -/
+/-- {name}`expMapBasis` turns the scaling of coordinates by {lean}`c` into the coordinatewise
+{lean}`c`-th power. -/
 theorem expMapBasis_smul (c : ℝ) (z : realSpace K) :
     expMapBasis (c • z) = expMapBasis z ^ c := by
   rw [expMapBasis_apply, expMapBasis_apply, map_smul, expMap_smul]
 
 open scoped Classical in
-/-- The point of `realSpace K` with `w₀`-coordinate `0` and coordinate `c w` at every other
-infinite place `w`: the integral points of the coordinates of `expMapBasis` in the hyperplane
-`z_{w₀} = 0`, as an additive homomorphism. -/
+/-- The point of {lean}`realSpace K` with {name}`w₀`-coordinate $`0` and coordinate $`c(w)` at every
+other infinite place $`w`: the integral points of the coordinates of {name}`expMapBasis` in the
+hyperplane $`z_{w_0} = 0`, as an additive homomorphism. -/
 noncomputable def intCoord : ({w : InfinitePlace K // w ≠ w₀} → ℤ) →+ realSpace K where
   toFun c w := if h : w = w₀ then 0 else (c ⟨w, h⟩ : ℝ)
   map_zero' := by
@@ -70,9 +76,9 @@ theorem intCoord_apply (c : {w : InfinitePlace K // w ≠ w₀} → ℤ)
   simp [intCoord, w.property]
 
 open scoped Classical in
-/-- The integral point `intCoord c` of the coordinates of `expMapBasis` is mapped to the vector of
-absolute values of the unit `∏_i η_i ^ c_i`, where `η_i` runs over the fundamental system of
-units. -/
+/-- The integral point {lean}`intCoord c` of the coordinates of {name}`expMapBasis` is mapped to the
+vector of absolute values of the unit $`\prod_i \eta_i^{c_i}`, where $`\eta_i` runs over the
+fundamental system of units. -/
 theorem expMapBasis_intCoord (c : {w : InfinitePlace K // w ≠ w₀} → ℤ) :
     expMapBasis (intCoord c) =
       fun w ↦ w ((∏ i, fundSystem K ((NumberField.Units.equivFinRank K).symm i) ^ c i :

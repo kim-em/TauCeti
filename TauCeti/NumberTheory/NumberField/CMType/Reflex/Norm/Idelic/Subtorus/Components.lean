@@ -11,35 +11,41 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Basic
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Components
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Subtorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milne's identity (b) on finite and on infinite ideles
 
-Let `Φ` be a CM type on a CM field `E` with complex conjugation `ι_E`, and `k ⊆ ℂ` a number field
-containing the reflex field. The identity `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = N_{k/ℚ}(a)` on ideles
-(`TauCeti.CMType.coe_idelicReflexNorm_mul_complexConj_idelicReflexNorm`) holds separately on finite
-and on infinite ideles: for `a ∈ 𝔸_{k,f}ˣ`,
+Let $`\Phi` be a CM type on a CM field $`E` with complex conjugation $`\iota_E`, and
+$`k \subseteq \mathbb{C}` a number field containing the reflex field. The identity
+$`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = N_{k/\mathbb{Q}}(a)` on ideles
+({name}`TauCeti.CMType.coe_idelicReflexNorm_mul_complexConj_idelicReflexNorm`) holds separately on
+finite and on infinite ideles: for $`a \in \mathbb{A}_{k,f}^x`,
 
-`N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = N_{k/ℚ}(a)`,
+$`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = N_{k/\mathbb{Q}}(a)`,
 
-with `ι_E` acting on `𝔸_{E,f}` by `TauCeti.GlobalNumberFields.finiteAdeleGaloisAction` and the
-finite adele norm `𝔸_{k,f} → 𝔸_{ℚ,f}` (`TauCeti.GlobalNumberFields.finiteAdeleNorm`) on the right,
-read in `𝔸_{E,f}`; and the same on `𝔸_{k,∞}ˣ` with the infinite adele norm. Both follow from the
-idelic identity by taking components (`TauCeti.CMType.toFiniteIdele_idelicReflexNorm`,
-`TauCeti.CMType.fst_idelicReflexNorm`). This is Milne's identity (b) (*Complex Multiplication*,
-Remark 1.24(b), p.16) on the finite ideles, which carry the reflex norm of the reciprocity laws,
-and on the infinite ideles.
+with $`\iota_E` acting on $`\mathbb{A}_{E,f}` by
+{name}`TauCeti.GlobalNumberFields.finiteAdeleGaloisAction` and the finite adele norm
+$`\mathbb{A}_{k,f} \to \mathbb{A}_{\mathbb{Q},f}`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleNorm`) on the right, read in $`\mathbb{A}_{E,f}`; and
+the same on $`\mathbb{A}_{k,\infty}^x` with the infinite adele norm. Both follow from the idelic
+identity by taking components ({name}`TauCeti.CMType.toFiniteIdele_idelicReflexNorm`,
+{name}`TauCeti.CMType.fst_idelicReflexNorm`). This is Milne's identity (b) (_Complex
+Multiplication_, Remark 1.24(b), p.16) on the finite ideles, which carry the reflex norm of the
+reciprocity laws, and on the infinite ideles.
 
 ## Main results
 
-* `TauCeti.CMType.coe_finiteIdelicReflexNorm_mul_complexConj_finiteIdelicReflexNorm`:
-  `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = N_{k/ℚ}(a)` on finite ideles.
-* `TauCeti.CMType.coe_infiniteIdelicReflexNorm_mul_complexConj_infiniteIdelicReflexNorm`:
-  `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = N_{k/ℚ}(a)` on infinite ideles.
+* {forward}`TauCeti.CMType.coe_finiteIdelicReflexNorm_mul_complexConj_finiteIdelicReflexNorm`:
+  $`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = N_{k/\mathbb{Q}}(a)` on finite ideles.
+* {forward}`TauCeti.CMType.coe_infiniteIdelicReflexNorm_mul_complexConj_infiniteIdelicReflexNorm`:
+  $`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = N_{k/\mathbb{Q}}(a)` on infinite ideles.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, Remark 1.24(b), p.16.
+* J. S. Milne, _Complex Multiplication_, Remark 1.24(b), p.16.
 -/
 
 public section
@@ -60,9 +66,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {k : IntermediateFi
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **Milne's identity (b) on finite ideles.** For a finite idele `a ∈ 𝔸_{k,f}ˣ`,
-`N_{k,Φ}(a) · ι_E(N_{k,Φ}(a))` is the finite adele norm `N_{k/ℚ}(a) ∈ 𝔸_{ℚ,f}`, extended to
-`𝔸_{E,f}`. -/
+/-- *Milne's identity (b) on finite ideles.* For a finite idele $`a \in \mathbb{A}_{k,f}^x`,
+$`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a))` is the finite adele norm
+$`N_{k/\mathbb{Q}}(a) \in \mathbb{A}_{\mathbb{Q},f}`, extended to $`\mathbb{A}_{E,f}`. -/
 theorem coe_finiteIdelicReflexNorm_mul_complexConj_finiteIdelicReflexNorm (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (a : (FiniteAdeleRing (𝓞 k) k)ˣ) :
     (Φ.finiteIdelicReflexNorm hk a : FiniteAdeleRing (𝓞 E) E) *
@@ -79,9 +85,10 @@ theorem coe_finiteIdelicReflexNorm_mul_complexConj_finiteIdelicReflexNorm (Φ : 
     (coe_idelicReflexNorm_mul_complexConj_idelicReflexNorm Φ hk b)).trans ?_
   simp [b]
 
-/-- **Milne's identity (b) on infinite ideles.** For an infinite idele `a ∈ 𝔸_{k,∞}ˣ`,
-`N_{k,Φ}(a) · ι_E(N_{k,Φ}(a))` is the infinite adele norm `N_{k/ℚ}(a) ∈ 𝔸_{ℚ,∞}`, extended to
-`𝔸_{E,∞}`. -/
+/-- *Milne's identity (b) on infinite ideles.* For an infinite idele
+$`a \in \mathbb{A}_{k,\infty}^x`, $`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a))` is the infinite
+adele norm $`N_{k/\mathbb{Q}}(a) \in \mathbb{A}_{\mathbb{Q},\infty}`, extended to
+$`\mathbb{A}_{E,\infty}`. -/
 theorem coe_infiniteIdelicReflexNorm_mul_complexConj_infiniteIdelicReflexNorm (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (a : (InfiniteAdeleRing k)ˣ) :
     (Φ.infiniteIdelicReflexNorm hk a : InfiniteAdeleRing E) *

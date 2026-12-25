@@ -12,66 +12,83 @@ import TauCeti.LinearAlgebra.Dimension.BaseChange
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.CubeSlice
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean place decomposition and convex slices of a number-field subspace
 
-Let `K` be a number field of degree `D = [K : ℚ]` with `r₁` real places and `r₂` complex places, and
-let `W` be a `K`-subspace of `ι → K` of dimension `k`. Inside the Euclidean Minkowski space
-`PiLp 2 fun _ : ι ↦ NumberField.mixedEmbedding.euclidean.mixedSpace K`, the real span
-`W.euclideanSpan` has dimension `D * k`. Regrouping coordinates by infinite place rather than by `ι`
-decomposes `W.euclideanSpan` orthogonally into local subspaces:
+Let $`K` be a number field of degree $`D = [K : \mathbb{Q}]` with $`r_1` real places and $`r_2`
+complex places, and let $`W` be a $`K`-subspace of $`\iota \to K` of dimension $`k`. Inside the
+Euclidean Minkowski space $`\operatorname{PiLp}(2, \iota \mapsto \operatorname{mixedSpace}(K))`, the
+real span {name}`Submodule.euclideanSpan` of $`W` has dimension $`D \cdot k`. Regrouping coordinates
+by infinite place rather than by $`\iota` decomposes {name}`Submodule.euclideanSpan` of $`W`
+orthogonally into local subspaces:
 
-* at each real place `w`, the real span `W.realPlaceSpan w` of `(φ_w ∘ v)_{v ∈ W}` in
-  `EuclideanSpace ℝ ι`, of real dimension `k`;
-* at each complex place `w`, the complex span `W.complexPlaceSpan w` of `(φ_w ∘ v)_{v ∈ W}` in
-  `EuclideanSpace ℂ ι`, of complex dimension `k` and real dimension `2 * k`.
+* at each real place $`w`, the real span {forward}`Submodule.realPlaceSpan` $`W` $`w` of
+  $`(\varphi_w \circ v)_{v \in W}` in {forward_lean}`EuclideanSpace ℝ ι`, of real dimension $`k`;
+* at each complex place $`w`, the complex span {forward}`Submodule.complexPlaceSpan` $`W` $`w` of
+  $`(\varphi_w \circ v)_{v \in W}` in {forward_lean}`EuclideanSpace ℂ ι`, of complex dimension $`k`
+  and real dimension $`2 \cdot k`.
 
-Because `r₁ * k + 2 * r₂ * k = D * k`, the natural `ℝ`-linear isometry from `W.euclideanSpan` into
-the `L²` product `W.placeSpanProd` of these local subspaces is surjective, giving a canonical linear
-isometric equivalence `W.euclideanSpanEquivPlaceSpanProd`.
+Because $`r_1 \cdot k + 2 \cdot r_2 \cdot k = D \cdot k`, the natural $`\mathbb{R}`-linear isometry
+from {name}`Submodule.euclideanSpan` of $`W` into the $`L^2` product
+$`\operatorname{placeSpanProd}(W)` of these local subspaces is surjective, giving a canonical linear
+isometric equivalence {forward}`Submodule.euclideanSpanEquivPlaceSpanProd` of $`W`.
 
-Transporting product bodies across `W.euclideanSpanEquivPlaceSpanProd` yields two origin-symmetric
-convex bodies in `W.euclideanSpan` whose gauges bound the projective sup and Euclidean heights of
-integral points of `W`:
+Transporting product bodies across {forward}`Submodule.euclideanSpanEquivPlaceSpanProd` of $`W`
+yields two origin-symmetric convex bodies in {name}`Submodule.euclideanSpan` of $`W` whose gauges
+bound the projective sup and Euclidean heights of integral points of $`W`:
 
-* `W.supSlice`: `{x ∈ W.euclideanSpan | ∀ w i, |x_i|_w ≤ 1}`, factoring into central cube slices at
-  real places and central polydisc slices at complex places, of volume at least
-  `2 ^ (r₁ * k) * π ^ (r₂ * k)` by Vaaler's theorem and its complex counterpart.
-* `W.euclideanBallSlice`: `{x ∈ W.euclideanSpan | ∀ w, ∑ i, |x_i|_w ^ 2 ≤ 1}`, factoring into unit
-  Euclidean balls of dimensions `k` and `2 * k`, of exact volume `ω_k ^ r₁ * ω_{2k} ^ r₂`.
+* {forward}`Submodule.supSlice` of $`W`:
+  $`\{x \in \operatorname{euclideanSpan}(W) \mid \forall w, i,\ |x_i|_w \le 1\}`, factoring into
+  central cube slices at real places and central polydisc slices at complex places, of volume at
+  least $`2^{r_1 \cdot k} \cdot \pi^{r_2 \cdot k}` by Vaaler's theorem and its complex counterpart.
+* {forward}`Submodule.euclideanBallSlice` of $`W`:
+  $`\{x \in \operatorname{euclideanSpan}(W) \mid \forall w,\ \sum_i |x_i|_w^2 \le 1\}`, factoring
+  into unit Euclidean balls of dimensions $`k` and $`2 \cdot k`, of exact volume
+  $`\omega_k^{r_1} \cdot \omega_{2k}^{r_2}`.
 
 ## Main definitions
 
-* `Submodule.realPlaceSpan W w`, `Submodule.complexPlaceSpan W w`: the local `ℝ`- and `ℂ`-spans of
-  `W` in `EuclideanSpace ℝ ι` and `EuclideanSpace ℂ ι` at real and complex places `w`, with
-  universal properties `Submodule.realPlaceSpan_le_iff` and `Submodule.complexPlaceSpan_le_iff`.
-* `Submodule.placeSpanProd W`: the `L²` product of the local place spans across all infinite places.
-* `Submodule.euclideanSpanEquivPlaceSpanProd W`: `W.euclideanSpan ≃ₗᵢ[ℝ] W.placeSpanProd`.
-* `Submodule.supSlice W`, `Submodule.euclideanBallSlice W`: the local sup-norm and local Euclidean
-  unit-ball slices in `W.euclideanSpan`, packaged as `ConvexBody W.euclideanSpan`.
+* {forward}`Submodule.realPlaceSpan` $`W` $`w`, {forward}`Submodule.complexPlaceSpan` $`W` $`w`: the
+  local $`\mathbb{R}`- and $`\mathbb{C}`-spans of $`W` in {forward_lean}`EuclideanSpace ℝ ι` and
+  {forward_lean}`EuclideanSpace ℂ ι` at real and complex places $`w`, with universal properties
+  {forward}`Submodule.realPlaceSpan_le_iff` and {forward}`Submodule.complexPlaceSpan_le_iff`.
+* {forward}`Submodule.placeSpanProd` $`W`: the $`L^2` product of the local place spans across all
+  infinite places.
+* {forward}`Submodule.euclideanSpanEquivPlaceSpanProd` $`W`: a linear isometric equivalence over
+  $`\mathbb{R}` from {name}`Submodule.euclideanSpan` of $`W` to {forward}`Submodule.placeSpanProd`
+  of $`W`.
+* {forward}`Submodule.supSlice` $`W`, {forward}`Submodule.euclideanBallSlice` $`W`: the local
+  sup-norm and local Euclidean unit-ball slices in {name}`Submodule.euclideanSpan` of $`W`, packaged
+  as {name}`ConvexBody` in {name}`Submodule.euclideanSpan` of $`W`.
 
 ## Main results
 
-* `Submodule.finrank_realPlaceSpan`, `Submodule.finrank_complexPlaceSpan`,
-  `Submodule.finrank_restrictScalars_complexPlaceSpan`: dimensions of the local place spans.
-* `Submodule.two_pow_mul_pi_pow_le_volume_real_supSlice`: the volume of `W.supSlice` is at least
-  `2 ^ (nrRealPlaces K * finrank K W) * π ^ (nrComplexPlaces K * finrank K W)`.
-* `Submodule.volume_real_euclideanBallSlice`: the volume of `W.euclideanBallSlice` equals the
-  product of the unit-ball volumes in dimensions `finrank K W` and `2 * finrank K W`.
-* `Submodule.normAtPlace_le_gauge_supSlice`,
-  `Submodule.sum_normAtPlace_sq_le_gauge_euclideanBallSlice_sq`: local archimedean norm bounds on
-  `W.euclideanSpan` in terms of the two gauges.
+* {forward}`Submodule.finrank_realPlaceSpan`, {forward}`Submodule.finrank_complexPlaceSpan`,
+  {forward}`Submodule.finrank_restrictScalars_complexPlaceSpan`: dimensions of the local place
+  spans.
+* {forward}`Submodule.two_pow_mul_pi_pow_le_volume_real_supSlice`: the volume of
+  $`\operatorname{supSlice}(W)` is at least
+  $`2^{\operatorname{nrRealPlaces}(K) \cdot \operatorname{finrank}(K, W)} \cdot \pi^{\operatorname{nrComplexPlaces}(K) \cdot \operatorname{finrank}(K, W)}`.
+* {forward}`Submodule.volume_real_euclideanBallSlice`: the volume of
+  $`\operatorname{euclideanBallSlice}(W)` equals the product of the unit-ball volumes in dimensions
+  $`\operatorname{finrank}(K, W)` and $`2 \cdot \operatorname{finrank}(K, W)`.
+* {forward}`Submodule.normAtPlace_le_gauge_supSlice`,
+  {forward}`Submodule.sum_normAtPlace_sq_le_gauge_euclideanBallSlice_sq`: local archimedean norm
+  bounds on {name}`Submodule.euclideanSpan` of $`W` in terms of the two gauges.
 
 ## References
 
-* J. D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math.
-  **83** (1979), 543–553.
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math.
+  *83* (1979), 543–553.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.9 and Appendix C.3.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §6.1 and §13.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §6.1 and §13.
 -/
 
 public section
@@ -88,32 +105,32 @@ section PlaceSpan
 
 variable {K : Type*} [Field K] {ι : Type*}
 
-/-- The `ℝ`-span in `EuclideanSpace ℝ ι` of a `K`-subspace `W` of `ι → K` along a real infinite
-place `w`. -/
+/-- The $`\mathbb{R}`-span in {lean}`EuclideanSpace ℝ ι` of a {lean}`K`-subspace {lean}`W` of
+$`\iota \to K` along a real infinite place {lean}`w`. -/
 def realPlaceSpan (W : Submodule K (ι → K)) (w : {w : InfinitePlace K // w.IsReal}) :
     Submodule ℝ (EuclideanSpace ℝ ι) :=
   span ℝ ((fun v : ι → K ↦ WithLp.toLp 2 fun i ↦ embedding_of_isReal w.property (v i)) '' W)
 
-/-- The `ℂ`-span in `EuclideanSpace ℂ ι` of a `K`-subspace `W` of `ι → K` along a complex infinite
-place `w`. -/
+/-- The $`\mathbb{C}`-span in {lean}`EuclideanSpace ℂ ι` of a {lean}`K`-subspace {lean}`W` of
+$`\iota \to K` along a complex infinite place {lean}`w`. -/
 def complexPlaceSpan (W : Submodule K (ι → K)) (w : {w : InfinitePlace K // w.IsComplex}) :
     Submodule ℂ (EuclideanSpace ℂ ι) :=
   span ℂ ((fun v : ι → K ↦ WithLp.toLp 2 fun i ↦ w.val.embedding (v i)) '' W)
 
-/-- Every vector of `W` embeds into `W.realPlaceSpan w`. -/
+/-- Every vector of {lean}`W` embeds into {lean}`W.realPlaceSpan w`. -/
 theorem toLp_mem_realPlaceSpan {W : Submodule K (ι → K)} (w : {w : InfinitePlace K // w.IsReal})
     {v : ι → K} (hv : v ∈ W) :
     (WithLp.toLp 2 fun i ↦ embedding_of_isReal w.property (v i)) ∈ W.realPlaceSpan w :=
   subset_span ⟨v, hv, rfl⟩
 
-/-- Every vector of `W` embeds into `W.complexPlaceSpan w`. -/
+/-- Every vector of {lean}`W` embeds into {lean}`W.complexPlaceSpan w`. -/
 theorem toLp_mem_complexPlaceSpan {W : Submodule K (ι → K)}
     (w : {w : InfinitePlace K // w.IsComplex}) {v : ι → K} (hv : v ∈ W) :
     (WithLp.toLp 2 fun i ↦ w.val.embedding (v i)) ∈ W.complexPlaceSpan w :=
   subset_span ⟨v, hv, rfl⟩
 
-/-- `W.realPlaceSpan w` is contained in an `ℝ`-submodule `U` if and only if the image of every
-vector of `W` under `w` belongs to `U`. -/
+/-- {lean}`W.realPlaceSpan w` is contained in an $`\mathbb{R}`-submodule {lean}`U` if and only if
+the image of every vector of {lean}`W` under {lean}`w` belongs to {lean}`U`. -/
 @[simp]
 theorem realPlaceSpan_le_iff {W : Submodule K (ι → K)} {w : {w : InfinitePlace K // w.IsReal}}
     {U : Submodule ℝ (EuclideanSpace ℝ ι)} :
@@ -122,8 +139,8 @@ theorem realPlaceSpan_le_iff {W : Submodule K (ι → K)} {w : {w : InfinitePlac
   rw [realPlaceSpan, span_le, image_subset_iff, subset_def]
   simp only [mem_preimage, SetLike.mem_coe]
 
-/-- `W.complexPlaceSpan w` is contained in a `ℂ`-submodule `U` if and only if the image of every
-vector of `W` under `w` belongs to `U`. -/
+/-- {lean}`W.complexPlaceSpan w` is contained in a $`\mathbb{C}`-submodule {lean}`U` if and only if
+the image of every vector of {lean}`W` under {lean}`w` belongs to {lean}`U`. -/
 @[simp]
 theorem complexPlaceSpan_le_iff {W : Submodule K (ι → K)}
     {w : {w : InfinitePlace K // w.IsComplex}} {U : Submodule ℂ (EuclideanSpace ℂ ι)} :
@@ -144,7 +161,8 @@ theorem complexPlaceSpan_bot (w : {w : InfinitePlace K // w.IsComplex}) :
     (⊥ : Submodule K (ι → K)).complexPlaceSpan w = ⊥ := by
   rw [complexPlaceSpan, bot_coe, image_singleton, span_singleton_eq_bot]; ext1; simp
 
-/-- At each real place `w`, `W.realPlaceSpan w` has real dimension `finrank K W`. -/
+/-- At each real place {lean}`w`, {lean}`W.realPlaceSpan w` has real dimension {lean}`finrank K W`.
+-/
 @[simp]
 theorem finrank_realPlaceSpan [Finite ι] (W : Submodule K (ι → K))
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -157,7 +175,8 @@ theorem finrank_realPlaceSpan [Finite ι] (W : Submodule K (ι → K))
   rw [realPlaceSpan, himg, ← Submodule.map_span, LinearEquiv.finrank_map_eq,
     W.finrank_span_image_comp]
 
-/-- At each complex place `w`, `W.complexPlaceSpan w` has complex dimension `finrank K W`. -/
+/-- At each complex place {lean}`w`, {lean}`W.complexPlaceSpan w` has complex dimension
+{lean}`finrank K W`. -/
 @[simp]
 theorem finrank_complexPlaceSpan [Finite ι] (W : Submodule K (ι → K))
     (w : {w : InfinitePlace K // w.IsComplex}) :
@@ -170,7 +189,8 @@ theorem finrank_complexPlaceSpan [Finite ι] (W : Submodule K (ι → K))
   rw [complexPlaceSpan, himg, ← Submodule.map_span, LinearEquiv.finrank_map_eq,
     W.finrank_span_image_comp]
 
-/-- Viewed over `ℝ`, `W.complexPlaceSpan w` has real dimension `2 * finrank K W`. -/
+/-- Viewed over $`\mathbb{R}`, {lean}`W.complexPlaceSpan w` has real dimension
+{lean}`2 * finrank K W`. -/
 @[simp]
 theorem finrank_restrictScalars_complexPlaceSpan [Finite ι] (W : Submodule K (ι → K))
     (w : {w : InfinitePlace K // w.IsComplex}) :
@@ -178,20 +198,20 @@ theorem finrank_restrictScalars_complexPlaceSpan [Finite ι] (W : Submodule K (�
   rw [((Submodule.restrictScalarsEquiv ℝ ℂ _ _).restrictScalars ℝ).finrank_eq,
     ← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex, finrank_complexPlaceSpan]
 
-/-- Shortcut Borel structure on `(W.complexPlaceSpan w).restrictScalars ℝ`. -/
+/-- Shortcut Borel structure on {lean}`(W.complexPlaceSpan w).restrictScalars ℝ`. -/
 instance instBorelSpaceRestrictScalarsComplexPlaceSpan [Countable ι] (W : Submodule K (ι → K))
     (w : {w : InfinitePlace K // w.IsComplex}) :
     BorelSpace ((W.complexPlaceSpan w).restrictScalars ℝ) :=
   Subtype.borelSpace _
 
-/-- Shortcut Haar `MeasureSpace` on `(W.complexPlaceSpan w).restrictScalars ℝ`. -/
+/-- Shortcut Haar {name}`MeasureSpace` on {lean}`(W.complexPlaceSpan w).restrictScalars ℝ`. -/
 instance instMeasureSpaceRestrictScalarsComplexPlaceSpan [Fintype ι] (W : Submodule K (ι → K))
     (w : {w : InfinitePlace K // w.IsComplex}) :
     MeasureSpace ((W.complexPlaceSpan w).restrictScalars ℝ) :=
   measureSpaceOfInnerProductSpace
 
-/-- The `L²` product of the local real and complex place spans of `W` across all infinite places of
-`K`. -/
+/-- The $`L^2` product of the local real and complex place spans of {lean}`W` across all infinite
+places of {lean}`K`. -/
 abbrev placeSpanProd (W : Submodule K (ι → K)) : Type _ :=
   WithLp 2
     ((PiLp 2 fun w : {w : InfinitePlace K // w.IsReal} ↦ W.realPlaceSpan w) ×
@@ -199,7 +219,8 @@ abbrev placeSpanProd (W : Submodule K (ι → K)) : Type _ :=
         (W.complexPlaceSpan w).restrictScalars ℝ))
 
 open scoped Classical in
-/-- `W.placeSpanProd` has real dimension `[K : ℚ] * finrank K W`. -/
+/-- {lean}`W.placeSpanProd` has real dimension
+$`[K : \mathbb{Q}] \cdot \operatorname{finrank}(K, W)`. -/
 theorem finrank_placeSpanProd [NumberField K] [Finite ι] (W : Submodule K (ι → K)) :
     finrank ℝ W.placeSpanProd = finrank ℚ K * finrank K W := by
   cases nonempty_fintype ι
@@ -310,8 +331,8 @@ private theorem norm_toPlaceSpanProdLinear (W : Submodule K (ι → K)) (x : W.e
      rw [PiLp.norm_sq_eq_of_L2]; rfl)
 
 open scoped Classical in
-/-- The canonical `ℝ`-linear isometric equivalence between `W.euclideanSpan` and the `L²` product
-`W.placeSpanProd` of its local real and complex place spans. -/
+/-- The canonical $`\mathbb{R}`-linear isometric equivalence between {lean}`W.euclideanSpan` and the
+$`L^2` product {lean}`W.placeSpanProd` of its local real and complex place spans. -/
 def euclideanSpanEquivPlaceSpanProd (W : Submodule K (ι → K)) :
     W.euclideanSpan ≃ₗᵢ[ℝ] W.placeSpanProd := by
   let f : W.euclideanSpan →ₗᵢ[ℝ] W.placeSpanProd :=
@@ -321,7 +342,7 @@ def euclideanSpanEquivPlaceSpanProd (W : Submodule K (ι → K)) :
       (W.finrank_euclideanSpan.trans W.finrank_placeSpanProd.symm)).1 f.injective
 
 open scoped Classical in
-/-- Real-place coordinates of `W.euclideanSpanEquivPlaceSpanProd x`. -/
+/-- Real-place coordinates of {lean}`W.euclideanSpanEquivPlaceSpanProd x`. -/
 @[simp]
 theorem coe_euclideanSpanEquivPlaceSpanProd_fst_apply (W : Submodule K (ι → K))
     (x : W.euclideanSpan) (w : {w : InfinitePlace K // w.IsReal}) (i : ι) :
@@ -330,7 +351,7 @@ theorem coe_euclideanSpanEquivPlaceSpanProd_fst_apply (W : Submodule K (ι → K
   rw [euclideanSpanEquivPlaceSpanProd, LinearIsometryEquiv.coe_ofSurjective]; rfl
 
 open scoped Classical in
-/-- Complex-place coordinates of `W.euclideanSpanEquivPlaceSpanProd x`. -/
+/-- Complex-place coordinates of {lean}`W.euclideanSpanEquivPlaceSpanProd x`. -/
 @[simp]
 theorem coe_euclideanSpanEquivPlaceSpanProd_snd_apply (W : Submodule K (ι → K))
     (x : W.euclideanSpan) (w : {w : InfinitePlace K // w.IsComplex}) (i : ι) :
@@ -345,7 +366,7 @@ section Slices
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-! ### The sup-norm slice `W.supSlice` -/
+/-! ### The sup-norm slice {forward}`Submodule.supSlice` of $`W` -/
 
 private def supCoords (W : Submodule K (ι → K)) : W.euclideanSpan →ₗ[ℝ] (ι → mixedSpace K) :=
   (LinearMap.pi fun i ↦ evalMixed i).comp W.euclideanSpan.subtype
@@ -368,8 +389,8 @@ private theorem setOf_supSlice_eq_preimage (W : Submodule K (ι → K)) :
   exact forall_comm
 
 open scoped Classical in
-/-- The symmetric convex body in `W.euclideanSpan` consisting of points `x` whose local coordinates
-satisfy `|x_i|_w ≤ 1` at every infinite place `w` and every coordinate `i`. -/
+/-- The symmetric convex body in {lean}`W.euclideanSpan` consisting of points $`x` whose local
+coordinates satisfy $`|x_i|_w \le 1` at every infinite place $`w` and every coordinate $`i`. -/
 def supSlice (W : Submodule K (ι → K)) : ConvexBody W.euclideanSpan where
   carrier := {x : W.euclideanSpan | ∀ (w : InfinitePlace K) (i : ι),
     normAtPlace w (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ≤ 1}
@@ -382,7 +403,7 @@ def supSlice (W : Submodule K (ι → K)) : ConvexBody W.euclideanSpan where
       (isCompact_closedBall 0 1)
   nonempty' := ⟨0, by rw [setOf_supSlice_eq_preimage]; simp⟩
 
-/-- Carrier of `W.supSlice`. -/
+/-- Carrier of {lean}`W.supSlice`. -/
 @[simp]
 theorem coe_supSlice (W : Submodule K (ι → K)) :
     (W.supSlice : Set W.euclideanSpan) =
@@ -391,7 +412,7 @@ theorem coe_supSlice (W : Submodule K (ι → K)) :
           (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ≤ 1} :=
   (rfl)
 
-/-- Membership in `W.supSlice`. -/
+/-- Membership in {lean}`W.supSlice`. -/
 @[simp]
 theorem mem_supSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan} :
     x ∈ W.supSlice ↔ ∀ (w : InfinitePlace K) (i : ι),
@@ -399,14 +420,14 @@ theorem mem_supSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan} :
         (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ≤ 1 :=
   Iff.rfl
 
-/-- `W.supSlice` is symmetric about the origin. -/
+/-- {lean}`W.supSlice` is symmetric about the origin. -/
 theorem neg_mem_supSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan} :
     -x ∈ W.supSlice ↔ x ∈ W.supSlice := by
   classical
   simp only [← SetLike.mem_coe, coe_supSlice, setOf_supSlice_eq_preimage, mem_preimage, map_neg,
     mem_closedBall_zero_iff, norm_neg]
 
-/-- `0` lies in the interior of `W.supSlice`. -/
+/-- $`0` lies in the interior of {lean}`W.supSlice`. -/
 theorem zero_mem_interior_supSlice (W : Submodule K (ι → K)) :
     (0 : W.euclideanSpan) ∈ interior (W.supSlice : Set W.euclideanSpan) := by
   classical
@@ -415,8 +436,8 @@ theorem zero_mem_interior_supSlice (W : Submodule K (ι → K)) :
     ((isOpen_ball.preimage (supCoords W).continuous_of_finiteDimensional).mem_nhds (by simp))
     (preimage_mono ball_subset_closedBall)
 
-/-- At every infinite place `w` and coordinate `i`, the local norm of `x ∈ W.euclideanSpan` is at
-most `gauge W.supSlice x`. -/
+/-- At every infinite place {lean}`w` and coordinate {lean}`i`, the local norm of
+{lean}`(x : W.euclideanSpan)` is at most {lean}`gauge W.supSlice x`. -/
 theorem normAtPlace_le_gauge_supSlice {W : Submodule K (ι → K)} (x : W.euclideanSpan)
     (w : InfinitePlace K) (i : ι) :
     normAtPlace w (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ≤
@@ -446,10 +467,11 @@ private theorem measurePreserving_placeCoords (W : Submodule K (ι → K)) :
     (LinearIsometryEquiv.measurePreserving
       (E := W.euclideanSpan) (F := W.placeSpanProd) W.euclideanSpanEquivPlaceSpanProd)
 
-/-- **Volume bound for `W.supSlice`.** Decomposing `W.supSlice` place by place and applying
-Vaaler's cube-slicing theorem at real places and polydisc slicing at complex places bounds its
-Euclidean volume below by
-`2 ^ (nrRealPlaces K * finrank K W) * π ^ (nrComplexPlaces K * finrank K W)`. -/
+/-- *Volume bound for {lean}`W.supSlice`.* Decomposing {lean}`W.supSlice` place by place and
+applying Vaaler's cube-slicing theorem at real places and polydisc slicing at complex places bounds
+its Euclidean volume below by
+$`2^{\operatorname{nrRealPlaces}(K) \cdot \operatorname{finrank}(K, W)} \cdot \pi^{\operatorname{nrComplexPlaces}(K) \cdot \operatorname{finrank}(K, W)}`.
+-/
 theorem two_pow_mul_pi_pow_le_volume_real_supSlice (W : Submodule K (ι → K)) :
     (2 : ℝ) ^ (nrRealPlaces K * finrank K W) *
         Real.pi ^ (nrComplexPlaces K * finrank K W) ≤
@@ -513,7 +535,7 @@ theorem two_pow_mul_pi_pow_le_volume_real_supSlice (W : Submodule K (ι → K)) 
     (mul_nonneg (pow_nonneg zero_le_two _) (pow_nonneg Real.pi_pos.le _))]
   exact ENNReal.toReal_mono W.supSlice.isCompact.measure_lt_top.ne hle_enn
 
-/-! ### The local Euclidean unit-ball slice `W.euclideanBallSlice` -/
+/-! ### The local Euclidean unit-ball slice {forward}`Submodule.euclideanBallSlice` of $`W` -/
 
 open scoped Classical in
 private def ballCoords (W : Submodule K (ι → K)) :
@@ -572,8 +594,8 @@ private theorem setOf_euclideanBallSlice_eq_preimage (W : Submodule K (ι → K)
     if hw : w.IsReal then h₁ ⟨w, hw⟩ else h₂ ⟨w, not_isReal_iff_isComplex.mp hw⟩⟩
 
 open scoped Classical in
-/-- The symmetric convex body in `W.euclideanSpan` consisting of points `x` whose local Euclidean
-norms satisfy `∑ i, |x_i|_w ^ 2 ≤ 1` at every infinite place `w`. -/
+/-- The symmetric convex body in {lean}`W.euclideanSpan` consisting of points $`x` whose local
+Euclidean norms satisfy $`\sum_i |x_i|_w^2 \le 1` at every infinite place $`w`. -/
 def euclideanBallSlice (W : Submodule K (ι → K)) : ConvexBody W.euclideanSpan where
   carrier := {x : W.euclideanSpan | ∀ w : InfinitePlace K,
     ∑ i : ι,
@@ -589,7 +611,7 @@ def euclideanBallSlice (W : Submodule K (ι → K)) : ConvexBody W.euclideanSpan
       (isCompact_closedBall 0 1)
   nonempty' := ⟨0, by rw [setOf_euclideanBallSlice_eq_preimage]; simp⟩
 
-/-- Carrier of `W.euclideanBallSlice`. -/
+/-- Carrier of {lean}`W.euclideanBallSlice`. -/
 @[simp]
 theorem coe_euclideanBallSlice (W : Submodule K (ι → K)) :
     (W.euclideanBallSlice : Set W.euclideanSpan) =
@@ -599,7 +621,7 @@ theorem coe_euclideanBallSlice (W : Submodule K (ι → K)) :
             (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ^ 2 ≤ 1} :=
   (rfl)
 
-/-- Membership in `W.euclideanBallSlice`. -/
+/-- Membership in {lean}`W.euclideanBallSlice`. -/
 @[simp]
 theorem mem_euclideanBallSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan} :
     x ∈ W.euclideanBallSlice ↔ ∀ w : InfinitePlace K,
@@ -608,14 +630,14 @@ theorem mem_euclideanBallSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan
           (euclidean.toMixed K ((x : PiLp 2 fun _ : ι ↦ euclidean.mixedSpace K) i)) ^ 2 ≤ 1 :=
   Iff.rfl
 
-/-- `W.euclideanBallSlice` is symmetric about the origin. -/
+/-- {lean}`W.euclideanBallSlice` is symmetric about the origin. -/
 theorem neg_mem_euclideanBallSlice {W : Submodule K (ι → K)} {x : W.euclideanSpan} :
     -x ∈ W.euclideanBallSlice ↔ x ∈ W.euclideanBallSlice := by
   classical
   simp only [← SetLike.mem_coe, coe_euclideanBallSlice, setOf_euclideanBallSlice_eq_preimage,
     mem_preimage, map_neg, mem_closedBall_zero_iff, norm_neg]
 
-/-- `0` lies in the interior of `W.euclideanBallSlice`. -/
+/-- $`0` lies in the interior of {lean}`W.euclideanBallSlice`. -/
 theorem zero_mem_interior_euclideanBallSlice (W : Submodule K (ι → K)) :
     (0 : W.euclideanSpan) ∈ interior (W.euclideanBallSlice : Set W.euclideanSpan) := by
   classical
@@ -625,8 +647,8 @@ theorem zero_mem_interior_euclideanBallSlice (W : Submodule K (ι → K)) :
       (by simp))
     (preimage_mono ball_subset_closedBall)
 
-/-- At every infinite place `w`, the squared local Euclidean norm of `x ∈ W.euclideanSpan` is at
-most `(gauge W.euclideanBallSlice x) ^ 2`. -/
+/-- At every infinite place {lean}`w`, the squared local Euclidean norm of
+{lean}`(x : W.euclideanSpan)` is at most {lean}`(gauge W.euclideanBallSlice x) ^ 2`. -/
 theorem sum_normAtPlace_sq_le_gauge_euclideanBallSlice_sq {W : Submodule K (ι → K)}
     (x : W.euclideanSpan) (w : InfinitePlace K) :
     (∑ i : ι,
@@ -645,9 +667,9 @@ theorem sum_normAtPlace_sq_le_gauge_euclideanBallSlice_sq {W : Submodule K (ι �
     exact pow_le_pow_left₀ (norm_nonneg _)
       ((norm_le_pi_norm (ballCoords W x).2 ⟨w, hwc⟩).trans (le_max_right _ _)) 2
 
-/-- **Exact volume of `W.euclideanBallSlice`.** Decomposing `W.euclideanBallSlice` across the `r₁`
-real and `r₂` complex places expresses its Euclidean volume as the product of unit-ball volumes in
-dimensions `finrank K W` and `2 * finrank K W`. -/
+/-- *Exact volume of {lean}`W.euclideanBallSlice`.* Decomposing {lean}`W.euclideanBallSlice` across
+the $`r_1` real and $`r_2` complex places expresses its Euclidean volume as the product of unit-ball
+volumes in dimensions {lean}`finrank K W` and {lean}`2 * finrank K W`. -/
 theorem volume_real_euclideanBallSlice (W : Submodule K (ι → K)) :
     volume.real (W.euclideanBallSlice : Set W.euclideanSpan) =
       volume.real (ball (0 : EuclideanSpace ℝ (Fin (finrank K W))) 1) ^ nrRealPlaces K *

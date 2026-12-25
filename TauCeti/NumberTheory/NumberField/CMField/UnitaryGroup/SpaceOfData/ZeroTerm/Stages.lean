@@ -8,39 +8,50 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors.Mean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero terms in stages and along another frame
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, and `D'` a
-splitting of `V₀` over `V₁` along `q`. The zero term of the composite splitting `D ∘ D'` of `V`
-over `V₁` along `p ⊕ q` is `ev_{D'} ∘ ev_D`
-(`TauCeti.IsotropicSplitting.zeroTerm_comp`): the mean over `𝔸^{p ⊕ q} / E^{p ⊕ q}` is the mean
-over `𝔸^q / E^q` of the mean over `𝔸^p / E^p`. The zero term depends only on the core embedding
-`ι` and on the span of the frame `k`: a splitting `D'` of `V` over `V₀` along `q` with the same `ι`
-and `kᴴ J k' = 0` has the same zero term (`TauCeti.IsotropicSplitting.zeroTerm_eq_of_ι_eq`), since
-then `k' = kC` for a rational matrix `C` with a right inverse, and the mean over `𝔸^p / E^p` can be
-computed on `𝔸^q / E^q` through `C`. All means are taken against the invariant probability measures
-of the quotients; the two mean computations are `TauCeti.integral_out_adelicSplitEquiv` and
-`TauCeti.integral_out_adelicMulVec`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, and
+$`D'` a splitting of $`V_0` over $`V_1` along $`q`. The zero term of the composite splitting
+$`D \circ D'` of $`V` over $`V_1` along $`p \oplus q` is $`ev_{D'} \circ ev_D`
+({forward}`TauCeti.IsotropicSplitting.zeroTerm_comp`): the mean over
+$`\mathbb{A}^{p \oplus q} / E^{p \oplus q}` is the mean over $`\mathbb{A}^q / E^q` of the mean over
+$`\mathbb{A}^p / E^p`. The zero term depends only on the core embedding $`\iota` and on the span of
+the frame $`k`: a splitting $`D'` of $`V` over $`V_0` along $`q` with the same $`\iota` and
+$`k^{\mathsf{H}} J k' = 0` has the same zero term
+({forward}`TauCeti.IsotropicSplitting.zeroTerm_eq_of_ι_eq`), since then $`k' = kC` for a rational
+matrix $`C` with a right inverse, and the mean over $`\mathbb{A}^p / E^p` can be computed on
+$`\mathbb{A}^q / E^q` through $`C`. All means are taken against the invariant probability measures
+of the quotients; the two mean computations are {name}`TauCeti.integral_out_adelicSplitEquiv` and
+{name}`TauCeti.integral_out_adelicMulVec`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.zeroTerm_comp`: zero terms can be taken in stages.
-* `TauCeti.IsotropicSplitting.zeroTerm_eq_of_ι_eq`: the zero term depends only on `ι` and the
-  span of `k`.
-* `TauCeti.IsotropicSplitting.kMean_eq_of_range_k_eq`: the mean along `k` depends only on the span
-  of `k`, for splittings over any cores.
-* `TauCeti.IsotropicSplitting.zeroTerm_comp_slice_eq_slice_comp_zeroTerm`: for two factorizations
-  `D ∘ D'` and `P ∘ R` with the same `ι` and orthogonal frames `k`, a slice of `D` followed by the
-  zero term of `D'` is the zero term of `P` followed by a slice of `R`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_comp`: zero terms can be taken in stages.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_eq_of_ι_eq`: the zero term depends only on $`\iota`
+  and the span of $`k`.
+* {forward}`TauCeti.IsotropicSplitting.kMean_eq_of_range_k_eq`: the mean along $`k` depends only on
+  the span of $`k`, for splittings over any cores.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_comp_slice_eq_slice_comp_zeroTerm`: for two
+  factorizations $`D \circ D'` and $`P \circ R` with the same $`\iota` and orthogonal frames $`k`, a
+  slice of $`D` followed by the zero term of $`D'` is the zero term of $`P` followed by a slice of
+  $`R`.
 
 ## References
 
-Ported from `New.Space.Splitting.zeroTerm_comp` and `New.Space.Splitting.zeroTerm_congr` in
-`src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the source's composition theorem for zero terms of splittings (zeroTerm comp in the
+namespace New.Space.Splitting) and the source's congruence theorem for zero terms of splittings in
+[src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -81,8 +92,8 @@ variable (D : IsotropicSplitting V.gram V₀.gram p) (f : W.spaceOfData s)
   (y : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E]))
 
 include hθ in
-/-- For a form `θ` invariant under the rational vectors of `V`, the theta values
-`b ↦ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f)` are periodic under `E^p`. -/
+/-- For a form {lean}`θ` invariant under the rational vectors of {lean}`V`, the theta values
+$`b \mapsto \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f)` are periodic under $`E^p`. -/
 theorem apply_dataHeisenbergRep_coreVec_add_kVec_add_of_mem
     (c : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) {γ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])}
     (hγ : γ ∈ (FramedHermitianSpace.standard E p).rationalVectors.range) :
@@ -92,7 +103,8 @@ theorem apply_dataHeisenbergRep_coreVec_add_kVec_add_of_mem
   exact (W.dataHeisenbergRep s).apply_map_add_of_mem (D.adelicHeisenbergDatum_kVec_kVec _ _)
     (D.apply_dataHeisenbergRep_kVec_of_mem W hθ) _ c hγ
 
-/-- The theta values `b ↦ θ(ϱ(x⁻¹ ι x₀ y + x⁻¹ k b) f)` are continuous. -/
+/-- The theta values $`b \mapsto \theta(\varrho(x^{-1} \iota x_0 y + x^{-1} k b) f)` are continuous.
+-/
 theorem continuous_apply_dataHeisenbergRep_coreVec_add_kVec :
     Continuous fun c ↦ θ (W.dataHeisenbergRep s (D.coreVec y + D.kVec c) f) :=
   θ.continuous.comp ((W.dataHeisenbergRep s).continuous_apply_apply
@@ -101,10 +113,12 @@ theorem continuous_apply_dataHeisenbergRep_coreVec_add_kVec :
 end Integrand
 
 include hθ in
-/-- **The mean along `k` depends only on the span of `k`**: for a splitting `D'` of `V` over any
-core `V₀'` along `q` whose frame `k'` spans the same subspace as the frame `k` of `D`, and a form
-`θ` invariant under the rational vectors of `V`, the means `ℓ_{D'}` and `ℓ_D` of `θ` along `k'` and
-`k` agree, for right-invariant probability measures `μ'` on `𝔸^q / E^q` and `μ` on `𝔸^p / E^p`. -/
+/-- *The mean along {name}`k` depends only on the span of {name}`k`*: for a splitting {lean}`D'` of
+{lean}`V` over any core {lean}`V₀'` along {lean}`q` whose frame $`k'` spans the same subspace as the
+frame {name}`k` of {lean}`D`, and a form {lean}`θ` invariant under the rational vectors of
+{lean}`V`, the means $`\mathcal{l}_{D'}` and $`\mathcal{l}_D` of {lean}`θ` along $`k'` and {name}`k`
+agree, for right-invariant probability measures {lean}`μ'` on $`\mathbb{A}^q / E^q` and {lean}`μ` on
+$`\mathbb{A}^p / E^p`. -/
 theorem kMean_eq_of_range_k_eq {n₀' : Type*} [Fintype n₀'] [DecidableEq n₀'] {s₀' : n₀' → ℤˣ}
     {V₀' : FramedHermitianSpace E s₀'} (D : IsotropicSplitting V.gram V₀.gram p)
     {D' : IsotropicSplitting V.gram V₀'.gram q}
@@ -133,12 +147,13 @@ variable {ν₀ : Measure (((n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[
   (hθ₁ : IsThetaFunctional V₁.rationalVectors ν₁ θ₁)
 
 include hθ h₄ h₇ hθ₀ hθ₁ in
-/-- **Zero terms in stages**: for splittings `D` of `V` over `V₀` and `D'` of `V₀` over `V₁`, the
-zero term of the composite splitting is `ev_{D'} ∘ ev_D`. Here `E` contains primitive fourth and
-seventh roots of unity, `θ` is invariant under the rational vectors of `V`, `θ₀` and `θ₁` are
-theta functionals of `V₀` and `V₁` for right-invariant probability measures on their core
-quotients, and the means are taken against right-invariant probability measures `μ`, `μ'`, `μ''`
-on `𝔸^p / E^p`, `𝔸^q / E^q` and `𝔸^{p ⊕ q} / E^{p ⊕ q}`. -/
+/-- *Zero terms in stages*: for splittings {lean}`D` of {lean}`V` over {lean}`V₀` and {lean}`D'` of
+{lean}`V₀` over {lean}`V₁`, the zero term of the composite splitting is $`ev_{D'} \circ ev_D`. Here
+{lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the
+rational vectors of {lean}`V`, {lean}`θ₀` and {lean}`θ₁` are theta functionals of {lean}`V₀` and
+{lean}`V₁` for right-invariant probability measures on their core quotients, and the means are taken
+against right-invariant probability measures {lean}`μ`, {lean}`μ'`, {lean}`μ''` on
+$`\mathbb{A}^p / E^p`, $`\mathbb{A}^q / E^q` and $`\mathbb{A}^{p \oplus q} / E^{p \oplus q}`. -/
 theorem zeroTerm_comp (D : IsotropicSplitting V.gram V₀.gram p)
     (D' : IsotropicSplitting V₀.gram V₁.gram q)
     (μ'' : Measure (((p ⊕ q → InfiniteAdeleRing E) × (p ⊕ q → 𝔸ᶠ[E])) ⧸
@@ -159,12 +174,13 @@ theorem zeroTerm_comp (D : IsotropicSplitting V.gram V₀.gram p)
   rw [coreVec_comp, kVec_comp, map_add, add_right_comm, add_assoc]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term depends only on `ι` and the span of `k`**: a splitting `D'` of `V` over `V₀`
-along `q` with the same core embedding as `D` and `kᴴ J k' = 0` has the same zero term. Here `E`
-contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational vectors
-of `V`, `θ₀` is a theta functional of `V₀` for a right-invariant probability measure on the core
-quotient, and the means are taken against right-invariant probability measures `μ` on
-`𝔸^p / E^p` and `μ'` on `𝔸^q / E^q`. -/
+/-- *The zero term depends only on {name}`ι` and the span of {name}`k`*: a splitting {lean}`D'` of
+{lean}`V` over {lean}`V₀` along {lean}`q` with the same core embedding as {lean}`D` and
+$`k^{\mathsf{H}} J k' = 0` has the same zero term. Here {lean}`E` contains primitive fourth and
+seventh roots of unity, {lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀`
+is a theta functional of {lean}`V₀` for a right-invariant probability measure on the core quotient,
+and the means are taken against right-invariant probability measures {lean}`μ` on
+$`\mathbb{A}^p / E^p` and {lean}`μ'` on $`\mathbb{A}^q / E^q`. -/
 theorem zeroTerm_eq_of_ι_eq (D : IsotropicSplitting V.gram V₀.gram p)
     {D' : IsotropicSplitting V.gram V₀.gram q} (hι : D'.ι = D.ι)
     (hk : D.kᴴ * V.gram * D'.k = 0) :
@@ -196,16 +212,19 @@ variable {nU p' q' : Type*} [Fintype nU] [DecidableEq nU] [Fintype p'] [Decidabl
   (hθU : IsThetaFunctional U.rationalVectors νU θU)
 
 include hθ h₄ h₇ hθ₀ hθ₁ hθU in
-/-- **A slice in stages is a slice of another zero term**: let `D` split `V` over `V₀` and `D'`
-split `V₀` over `V₁`, and `P` split `V` over `U` and `R` split `U` over `V₁`, such that `D ∘ D'`
-and `P ∘ R` have the same core embedding and `kᴴ J k' = 0` for their frames `k`, `k'`. If the
-vector `x⁻¹ l_R x` of `U` embeds by `P` as the vector `x⁻¹ l_D y` of `V`, then the slice of `D` at
-`y` followed by the zero term of `D'` is the zero term of `P` followed by the slice of `R` at `x`.
-Here `E` contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational
-vectors of `V`, `θ₀`, `θ₁` and `θ_U` are theta functionals of `V₀`, `V₁` and `U` for
-right-invariant probability measures on their core quotients, and the means are taken against
-right-invariant probability measures `μ`, `μ'`, `μ_P`, `μ_R` on `𝔸^p / E^p`, `𝔸^q / E^q`,
-`𝔸^{p'} / E^{p'}` and `𝔸^{q'} / E^{q'}`. -/
+/-- *A slice in stages is a slice of another zero term*: let {lean}`D` split {lean}`V` over
+{lean}`V₀` and {lean}`D'` split {lean}`V₀` over {lean}`V₁`, and {lean}`P` split {lean}`V` over
+{lean}`U` and {lean}`R` split {lean}`U` over {lean}`V₁`, such that $`D \circ D'` and $`P \circ R`
+have the same core embedding and $`k^{\mathsf{H}} J k' = 0` for their frames {name}`k`, $`k'`. If
+the vector $`x^{-1} l_R x` of {lean}`U` embeds by {lean}`P` as the vector $`x^{-1} l_D y` of
+{lean}`V`, then the slice of {lean}`D` at {lean}`y` followed by the zero term of {lean}`D'` is the
+zero term of {lean}`P` followed by the slice of {lean}`R` at {lean}`x`. Here {lean}`E` contains
+primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the rational vectors of
+{lean}`V`, {lean}`θ₀`, {lean}`θ₁` and $`\theta_U` are theta functionals of {lean}`V₀`, {lean}`V₁`
+and {lean}`U` for right-invariant probability measures on their core quotients, and the means are
+taken against right-invariant probability measures {lean}`μ`, {lean}`μ'`, $`\mu_P`, $`\mu_R` on
+$`\mathbb{A}^p / E^p`, $`\mathbb{A}^q / E^q`, $`\mathbb{A}^{p'} / E^{p'}` and
+$`\mathbb{A}^{q'} / E^{q'}`. -/
 theorem zeroTerm_comp_slice_eq_slice_comp_zeroTerm (D : IsotropicSplitting V.gram V₀.gram p)
     (D' : IsotropicSplitting V₀.gram V₁.gram q) (P : IsotropicSplitting V.gram U.gram p')
     (R : IsotropicSplitting U.gram V₁.gram q') (hι : (P.comp R).ι = (D.comp D').ι)

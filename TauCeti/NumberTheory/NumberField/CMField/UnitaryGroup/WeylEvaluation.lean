@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.DetTwist
 
+set_option doc.verso true
+
 /-!
 # Integral Weyl evaluations at finite adelic points
 
@@ -25,10 +27,10 @@ open scoped MatrixGroups NumberField.AdeleRing
 
 namespace TauCeti.DualWeylModule
 
-/-- In the standard Hermitian space, rational columns in the lattice at `g` give
-integral determinant-corrected Weyl coefficients after applying the inverse Schur action at `g`.
-The test array is over the ring of integers; neither it nor the matrix of columns needs to be
-invertible for the integrality assertion. -/
+/-- In the standard Hermitian space, rational columns in the lattice at {lean}`g` give integral
+determinant-corrected Weyl coefficients after applying the inverse Schur action at {lean}`g`. The
+test array is over the ring of integers; neither it nor the matrix of columns needs to be invertible
+for the integrality assertion. -/
 theorem schurRep_inv_mulVec_detTwistEvalVector_mem_integralAdeles
     {E : Type*} [Field E] [NumberField E] [IsCMField E] {N n : ℕ} (μ : YoungDiagram)
     [DecidableEq (BoundedSSYT N μ)] (e : ℤ) (hμ : μ.colLen 0 ≤ n)

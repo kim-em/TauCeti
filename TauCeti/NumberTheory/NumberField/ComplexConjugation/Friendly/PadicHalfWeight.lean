@@ -13,16 +13,19 @@ import Mathlib.Algebra.AlgebraicCard
 import TauCeti.NumberTheory.NumberField.Embeddings
 import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.AlgClEmbedding
 import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-weight and the local norm at a self-conjugate place
 
-The product of weighted local norms is indexed by the p-adic embeddings of a number field
-in `TauCeti.NumberField.algebraMap_prod_norm_adicCompletion_eq_prod_embeddings`. Thus the
-integer weight at a place above `p` determines the exponent on every embedding inducing
+The product of weighted local norms is indexed by the p-adic embeddings of a number field in
+{name (scope := "TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Norm")}`TauCeti.NumberField.algebraMap_prod_norm_adicCompletion_eq_prod_embeddings`.
+Thus the integer weight at a place above $`p` determines the exponent on every embedding inducing
 that place. The conjugation relation on these exponents gives twice the local weight at a
 self-conjugate place, by transporting conjugations and using the existing theorem
-`TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate`.
+{name}`TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate`.
 
 If the arithmetic Artin pullback of a local Galois character has logarithmic derivative
 that local weight times the trace, it agrees with the half-weight power of the norm on
@@ -32,12 +35,12 @@ relation and the local logarithmic derivative identity as hypotheses.
 
 ## Main results
 
-* `TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate_padicAlgCl`
-* `TauCeti.NumberField.exists_openSubgroup_artinMap_eq_norm_zpow_of_isSelfConjugate`
+* {forward}`TauCeti.NumberField.two_nsmul_eq_of_isSelfConjugate_padicAlgCl`
+* {forward}`TauCeti.NumberField.exists_openSubgroup_artinMap_eq_norm_zpow_of_isSelfConjugate`
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4,
   proof of Lemma 2.8.
 -/
 
@@ -55,9 +58,10 @@ section HalfWeight
 
 variable {K : Type*} [Field K] [NumberField K] {A : Type*} [AddRightCancelMonoid A]
 
-/-- If `m (c ∘ σ) + m σ = w` for every complex conjugation `c` of the p-adic algebraic closure,
-and `m` is constant on embeddings inducing the same prime as `σ`, then `2 • m σ = w` whenever
-that prime is self-conjugate, in particular when it is friendly. -/
+/-- If $`m (c \circ \sigma) + m \sigma = w` for every complex conjugation $`c` of the p-adic
+algebraic closure, and {lean}`m` is constant on embeddings inducing the same prime as {lean}`σ`,
+then {lean}`2 • m σ = w` whenever that prime is self-conjugate, in particular when it is friendly.
+-/
 theorem two_nsmul_eq_of_isSelfConjugate_padicAlgCl
     {m : (K →+* PadicAlgCl p) → A} {w : A}
     (hm : ∀ c ∈ complexConjugations (PadicAlgCl p), ∀ σ, m ((c : _ →+* _).comp σ) + m σ = w)
@@ -100,11 +104,11 @@ local notation "𝒱" => {v : HeightOneSpectrum (𝓞 K) //
 
 attribute [local instance] IsDedekindDomain.HeightOneSpectrum.finitePadicExtensionOfLiesOver
 
-/-- Suppose the integer weights at places above `p` satisfy the complex-conjugation relation
-on the p-adic embeddings of `K`. At a self-conjugate place `v`, if the arithmetic Artin
-pullback of a local Galois character has logarithmic derivative `k v` times the local trace,
-then the global weight `w` is even, `k v = w / 2`, and this pullback agrees with the
-`(w / 2)`-th power of the local norm on an open subgroup of the units. -/
+/-- Suppose the integer weights at places above {lean}`p` satisfy the complex-conjugation relation
+on the p-adic embeddings of {lean}`K`. At a self-conjugate place {lean}`v`, if the arithmetic Artin
+pullback of a local Galois character has logarithmic derivative {lean}`k v` times the local trace,
+then the global weight {lean}`w` is even, {lean}`k v = w / 2`, and this pullback agrees with the
+$`(w / 2)`-th power of the local norm on an open subgroup of the units. -/
 theorem exists_openSubgroup_artinMap_eq_norm_zpow_of_isSelfConjugate
     (k : 𝒱 → ℤ) (w : ℤ) (v : 𝒱) (hv : v.val.IsSelfConjugate)
     (hm : ∀ c ∈ complexConjugations (PadicAlgCl p), ∀ σ : K →+* PadicAlgCl p,

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 
+set_option doc.verso true
+
 /-!
 # Embeddings at roots over a CM type
 
-Embeddings obtained by lifting a CM type to distinct roots give distinct infinite places.
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/Adelic/TraceFormula/ChangingSigns.lean`,
-`New.Variety.eq_of_mk_lift_numberedRoots_eq`.
+Embeddings obtained by lifting a CM type to distinct roots give distinct infinite places. Adapted
+from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
+[src/Lib/Adelic/TraceFormula/ChangingSigns.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Adelic/TraceFormula/ChangingSigns.lean),
+the source's lemma on equality of lifts to numbered roots.
 -/
 
 public section

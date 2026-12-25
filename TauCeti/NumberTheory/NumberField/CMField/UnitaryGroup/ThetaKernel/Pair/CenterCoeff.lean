@@ -11,60 +11,71 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RationalFram
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.CentralPhase
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Hom.Unipotent
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.MatrixQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of theta lifts along the centre of a radical
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` (signs `s`) over `V₀` along `p`,
-`T` a framed hermitian space (signs `s′` on `n′`) with Gram matrix `J_T`, and `W` Weil data with
-imaginary unit `j`. For a datum `f` of `Hom(V, T)` and a weight `y` on `G(s′)`, the theta lift
-`F(g) = ∫ θ(ω_{a,b}(g, h) f) y(h) dν(h)` is a function on `G(s)`. Its Fourier coefficient along the
-centre of the unipotent radical of `D` at `T₀ ∈ M_p(E)` (`TauCeti.IsotropicSplitting.centerCoeff`)
-is the mean over `M ∈ M_p(𝔸) / M_p(E)` of `ψ(tr(T₀ M)) F(z_D(M) g)`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` (signs $`s`) over $`V_0` along
+$`p`, $`T` a framed hermitian space (signs $`s'` on $`n'`) with Gram matrix $`J_T`, and $`W` Weil
+data with imaginary unit $`j`. For a datum $`f` of $`\operatorname{Hom}(V, T)` and a weight $`y` on
+$`G(s')`, the theta lift $`F(g) = \int \theta(\omega_{a,b}(g, h) f) y(h) \, d\nu(h)` is a function
+on $`G(s)`. Its Fourier coefficient along the centre of the unipotent radical of $`D` at
+$`T_0 \in M_p(E)` ({name}`TauCeti.IsotropicSplitting.centerCoeff`) is the mean over
+$`M \in M_p(\mathbb{A}) / M_p(E)` of $`\psi(tr(T_0 M)) F(z_D(M) g)`.
 
-The central element `z_D(M)` acts on the term `θ_ξ(f; g, h)` of the kernel at a rational
-`n′ × p` matrix `ξ` (`TauCeti.IsotropicSplitting.thetaTerm`) by the character `ψ(tr(-j β M))` of
-the Gram matrix `β = ξ* J_T ξ`. Hence the coefficient at `j β` keeps exactly the terms with Gram
-matrix `β`, and when `β` is invertible these form one orbit of the rational unitary group of `J_T`
-(Witt), whose sum unfolds to a single integral over the quotient by the rational stabiliser of
-`ξ`. This computes the Fourier coefficients of theta lifts as periods over stabilisers.
+The central element $`z_D(M)` acts on the term $`\theta_\xi(f; g, h)` of the kernel at a rational
+$`n' \times p` matrix $`\xi` ({name}`TauCeti.IsotropicSplitting.thetaTerm`) by the character
+$`\psi(tr(-j \beta M))` of the Gram matrix $`\beta = \xi^* J_T \xi`. Hence the coefficient at
+$`j \beta` keeps exactly the terms with Gram matrix $`\beta`, and when $`\beta` is invertible these
+form one orbit of the rational unitary group of $`J_T` (Witt), whose sum unfolds to a single
+integral over the quotient by the rational stabiliser of $`\xi`. This computes the Fourier
+coefficients of theta lifts as periods over stabilisers.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.thetaTerm_adelicCenter_mul`:
-  `θ_ξ(f; z_D(M) g, h) = ψ(tr(-j ξ* J_T ξ M)) θ_ξ(f; g, h)`.
-* `TauCeti.IsotropicSplitting.HasIntegrableTerms.adelicCenter_mul`: integrability of the terms is
-  preserved by `g ↦ z_D(M) g`.
-* `TauCeti.IsotropicSplitting.integral_mul_adelicCenter_mul_eq_tsum`: for data with integrable
-  terms against an a.e. strongly measurable weight `y`,
-  `F(z_D(M) g) = ∑_ξ ψ(tr(-j ξ* J_T ξ M)) ∫ θ_ξ(f; g, h) y(h) dν(h)`.
-* `TauCeti.IsotropicSplitting.centerCoeff_integral_eq_tsum`: for such data and weight, the
-  coefficient of `F` at `j β` is `∑_{ξ* J_T ξ = β} ∫ θ_ξ(f; g, h) y(h) dν(h)`.
-* `TauCeti.IsotropicSplitting.centerCoeff_eq_integral_rationalFrameStabilizer`: for `y` measurable
-  and left invariant under `Γ_T`, `ν` the measure of `[T]` and `ξ* J_T ξ` invertible, the term of
-  `ξ` times `y` is integrable over `Stab(ξ)(E) \ G(s′)`, and the coefficient at `j ξ* J_T ξ` is its
+* {forward}`TauCeti.IsotropicSplitting.thetaTerm_adelicCenter_mul`:
+  $`\theta_\xi(f; z_D(M) g, h) = \psi(\operatorname{tr}(-j \xi^* J_T \xi M)) \theta_\xi(f; g, h)`.
+* {forward}`TauCeti.IsotropicSplitting.HasIntegrableTerms.adelicCenter_mul`: integrability of the
+  terms is preserved by $`g \mapsto z_D(M) g`.
+* {forward}`TauCeti.IsotropicSplitting.integral_mul_adelicCenter_mul_eq_tsum`: for data with
+  integrable terms against an a.e. strongly measurable weight $`y`,
+  $`F(z_D(M) g) = \sum_\xi \psi(\operatorname{tr}(-j \xi^* J_T \xi M)) \int \theta_\xi(f; g, h) y(h) \, d\nu(h)`.
+* {forward}`TauCeti.IsotropicSplitting.centerCoeff_integral_eq_tsum`: for such data and weight, the
+  coefficient of $`F` at $`j \beta` is
+  $`\sum_{\xi^* J_T \xi = \beta} \int \theta_\xi(f; g, h) y(h) \, d\nu(h)`.
+* {forward}`TauCeti.IsotropicSplitting.centerCoeff_eq_integral_rationalFrameStabilizer`: for $`y`
+  measurable and left invariant under $`\Gamma_T`, $`\nu` the measure of $`[T]` and $`\xi^* J_T \xi`
+  invertible, the term of $`\xi` times $`y` is integrable over
+  $`\operatorname{Stab}(\xi)(E) \backslash G(s')`, and the coefficient at $`j \xi^* J_T \xi` is its
   integral there.
 
 ## References
 
 * P. Walls, *The theta correspondence, periods of automorphic forms and special values of standard
   automorphic L-functions*, arXiv:1501.01565 (2015), Section 2.1 and Proposition 2.1.1.
-* S. Rallis, *On the Howe duality conjecture*, Compositio Math. 51 (1984), 333-399, Section 1.1.
+* S. Rallis, _On the Howe duality conjecture_, Compositio Math. 51 (1984), 333-399, Section 1.1.
 
 ## Attribution
 
-Ported from `New.Space.Splitting.thetaTerm_radicalCentre_mul`,
-`New.Space.Splitting.integral_pairTheta_radicalCentre_mul`,
-`New.Space.Splitting.centreCoeff_integral_eq_tsum` and
-`New.Space.Splitting.centreCoeff_eq_integral_ratStabilizer` in
-`src/Lib/Weil/Periods/DescentVanishing.lean` of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There the subgroup of `G(s′)` in the unfolding may
-also be given by a membership criterion (`centreCoeff_eq_integral_stabilizer`); here it is
-`TauCeti.FramedHermitianSpace.rationalFrameStabilizer`, characterized by
-`TauCeti.FramedHermitianSpace.mem_rationalFrameStabilizer_iff`. The centre law is derived from the
-zero slice of a unipotent translate (`homSlice_zero_dataHeisenbergRep_unipotent`), with core
-parameter `0`.
+Ported from the source's centre law for the terms of the theta kernel, the source's centre law for
+the integrated pair theta kernel, the source's expression of the centre coefficient as a sum over a
+Gram fibre and the source's unfolding of the centre coefficient over the rational stabiliser in
+[src/Lib/Weil/Periods/DescentVanishing.lean][DescentVanishing] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the subgroup of $`G(s')` in the unfolding may also be
+given by a membership criterion (the source's variant of the unfolding for a general stabiliser
+subgroup); here it is {name}`TauCeti.FramedHermitianSpace.rationalFrameStabilizer`, characterized by
+{name}`TauCeti.FramedHermitianSpace.mem_rationalFrameStabilizer_iff`. The centre law is derived from
+the zero slice of a unipotent translate
+({name (full := TauCeti.IsotropicSplitting.homSlice_zero_dataHeisenbergRep_unipotent)}`homSlice_zero_dataHeisenbergRep_unipotent`),
+with core parameter $`0`.
+
+[DescentVanishing]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Periods/DescentVanishing.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -91,8 +102,8 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ n' p : Type*
   (h₇ : IsPrimitiveRoot ζ₇ 7)
 
 omit [NumberField E] [IsCMField E] [DecidableEq p] in
-/-- Half the trace of `(-2 j N) β` is the trace of `(-j β) N`, in any commutative algebra over `E`
-in which `2` is invertible. -/
+/-- Half the trace of $`(-2 j N) \beta` is the trace of $`(-j \beta) N`, in any commutative algebra
+over {lean}`E` in which $`2` is invertible. -/
 private theorem invOf_two_mul_trace_smul_mul_map {R : Type*} [CommRing R] [Algebra E R]
     [Invertible (2 : R)] (j : E) (β : Matrix p p E) (N : Matrix p p R) :
     ⅟2 * ((algebraMap E R (-(2 * j)) • N) * β.map (algebraMap E R)).trace =
@@ -115,13 +126,15 @@ variable [μ.IsAddRightInvariant] (hθ : IsLatticeInvariant (V.hom T).rationalVe
   (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ hθ₀ in
-/-- **The centre law of the terms of the theta kernel.** Translating `g` by the central element
-`z_D(M)` multiplies the term of the rational matrix `ξ` by the standard additive character of
-`tr(-j β M)`, where `β = ξ* J_T ξ` is the Gram matrix of `ξ` and `j` the imaginary unit of the Weil
-data: `θ_ξ(f; z_D(M) g, h) = ψ(tr(-j β M)) θ_ξ(f; g, h)`. Here the trace pairs with the archimedean
-and the finite components of `M`; `θ` is invariant under the rational vectors of `Hom(V, T)`, `θ₀`
-is a theta functional of `Hom(V₀, T)` for a finite right-invariant measure on its core quotient,
-and `μ` is right-invariant. -/
+/-- *The centre law of the terms of the theta kernel.* Translating {lean}`g` by the central element
+$`z_D(M)` multiplies the term of the rational matrix {lean}`ξ` by the standard additive character of
+$`tr(-j \beta M)`, where $`\beta = \xi^* J_T \xi` is the Gram matrix of {lean}`ξ` and {name}`j` the
+imaginary unit of the Weil data:
+$`\theta_\xi(f; z_D(M) g, h) = \psi(\operatorname{tr}(-j \beta M)) \theta_\xi(f; g, h)`. Here the
+trace pairs with the archimedean and the finite components of {lean}`M`; {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core quotient, and
+{lean}`μ` is right-invariant. -/
 theorem thetaTerm_adelicCenter_mul (M : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E])
     (f : W.spaceOfData (pairSigns s' s)) (g : adelicUnitaryGroup E s) (ξ : Matrix n' p E)
     (h : adelicUnitaryGroup E s') :
@@ -165,9 +178,9 @@ theorem thetaTerm_adelicCenter_mul (M : Matrix p p (InfiniteAdeleRing E) × Matr
     adeleAddChar_apply, Circle.coe_mul]
 
 include hθ hθ₀ in
-/-- Translating `g` by the central element `z_D(M)` preserves integrability of the terms: the terms
-at `z_D(M) g` differ from those at `g` by factors of modulus one
-(`TauCeti.IsotropicSplitting.thetaTerm_adelicCenter_mul`). -/
+/-- Translating {lean}`g` by the central element $`z_D(M)` preserves integrability of the terms: the
+terms at $`z_D(M) g` differ from those at {lean}`g` by factors of modulus one
+({name}`TauCeti.IsotropicSplitting.thetaTerm_adelicCenter_mul`). -/
 theorem HasIntegrableTerms.adelicCenter_mul [MeasurableSpace (adelicUnitaryGroup E s')]
     {ν : Measure (adelicUnitaryGroup E s')} {f : W.spaceOfData (pairSigns s' s)}
     {g : adelicUnitaryGroup E s} {y : adelicUnitaryGroup E s' → ℂ}
@@ -190,11 +203,11 @@ variable [IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
   [MeasurableSpace (adelicUnitaryGroup E s')] [OpensMeasurableSpace (adelicUnitaryGroup E s')]
 
 include hθ hθ₀ in
-/-- **The theta lift at a central translate.** If `f` has integrable terms at `g` against an a.e.
-strongly measurable weight `y`, then
-`∫ θ(ω_{a,b}(z_D(M) g, h) f) y(h) dν(h) = ∑_ξ ψ(tr(-j ξ* J_T ξ M)) ∫ θ_ξ(f; g, h) y(h) dν(h)`,
-the sum running over the rational `n′ × p` matrices `ξ`. The hypotheses on `θ`, `θ₀` and `μ` are
-those of `TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
+/-- *The theta lift at a central translate.* If {lean}`f` has integrable terms at {lean}`g` against
+an a.e. strongly measurable weight {lean}`y`, then
+$`\int \theta(\omega_{a,b}(z_D(M) g, h) f) y(h) \, d\nu(h) = \sum_\xi \psi(\operatorname{tr}(-j \xi^* J_T \xi M)) \int \theta_\xi(f; g, h) y(h) \, d\nu(h)`,
+the sum running over the rational $`n' \times p` matrices $`\xi`. The hypotheses on {lean}`θ`,
+{lean}`θ₀` and {lean}`μ` are those of {name}`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
 theorem integral_mul_adelicCenter_mul_eq_tsum {ν : Measure (adelicUnitaryGroup E s')}
     {f : W.spaceOfData (pairSigns s' s)} {g : adelicUnitaryGroup E s}
     {y : adelicUnitaryGroup E s' → ℂ} (hf : D.HasIntegrableTerms T W μ θ θ₀ a b h₄ h₇ ν f g y)
@@ -209,14 +222,14 @@ theorem integral_mul_adelicCenter_mul_eq_tsum {ν : Measure (adelicUnitaryGroup 
   simp only [D.thetaTerm_adelicCenter_mul T W μ a b h₄ h₇ hθ hθ₀, mul_assoc, integral_const_mul]
 
 include hθ hθ₀ in
-/-- **Fourier coefficients of theta lifts along the centre as sums over a Gram fibre.** Let `f`
-have integrable terms at `g` against an a.e. strongly measurable weight `y` on `G(s′)`, for a
-measure `ν`. Then for every
-`β ∈ M_p(E)`, the Fourier coefficient at `j β` of the theta lift
-`k ↦ ∫ θ(ω_{a,b}(k, h) f) y(h) dν(h)`, at `g`, is the sum, over the rational `n′ × p` matrices `ξ`
-with `ξ* J_T ξ = β`, of `∫ θ_ξ(f; g, h) y(h) dν(h)`. Here `j` is the imaginary unit of the Weil
-data, and the hypotheses on `θ`, `θ₀` and `μ` are those of
-`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
+/-- *Fourier coefficients of theta lifts along the centre as sums over a Gram fibre.* Let {lean}`f`
+have integrable terms at {lean}`g` against an a.e. strongly measurable weight {lean}`y` on $`G(s')`,
+for a measure {lean}`ν`. Then for every $`\beta \in M_p(E)`, the Fourier coefficient at $`j \beta`
+of the theta lift $`k \mapsto \int \theta(\omega_{a,b}(k, h) f) y(h) \, d\nu(h)`, at {lean}`g`, is
+the sum, over the rational $`n' \times p` matrices $`\xi` with $`\xi^* J_T \xi = \beta`, of
+$`\int \theta_\xi(f; g, h) y(h) \, d\nu(h)`. Here {name}`j` is the imaginary unit of the Weil data,
+and the hypotheses on {lean}`θ`, {lean}`θ₀` and {lean}`μ` are those of
+{name}`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
 theorem centerCoeff_integral_eq_tsum {ν : Measure (adelicUnitaryGroup E s')}
     {f : W.spaceOfData (pairSigns s' s)} {g : adelicUnitaryGroup E s}
     {y : adelicUnitaryGroup E s' → ℂ} (hf : D.HasIntegrableTerms T W μ θ θ₀ a b h₄ h₇ ν f g y)
@@ -257,15 +270,17 @@ variable [IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
   (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ hθ₀ in
-/-- **Fourier coefficients of theta lifts along the centre as periods over stabilisers.** Let `ν`
-be a Haar measure on `G(s′)`, `y` a measurable function on `G(s′)` left invariant under the rational
-points `Γ_T`, and `f` a datum with integrable terms at `g` against `y` for the measure of `[T]`
-(the cutoff measure of `Γ_T`). Let `ξ` be a rational `n′ × p` matrix with invertible Gram matrix
-`ξ* J_T ξ`. Then `h ↦ θ_ξ(f; g, h) y(h)` is integrable for the measure of
-`Stab(ξ)(E) \ G(s′)` (the cutoff measure of the rational stabiliser of `ξ`), and the Fourier
-coefficient at `j ξ* J_T ξ` of the theta lift `k ↦ ∫_{[T]} θ(ω_{a,b}(k, h) f) y(h) dh`, at `g`, is
-its integral there. The hypotheses on `θ`, `θ₀` and `μ` are those of
-`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
+/-- *Fourier coefficients of theta lifts along the centre as periods over stabilisers.* Let
+{lean}`ν` be a Haar measure on $`G(s')`, {lean}`y` a measurable function on $`G(s')` left invariant
+under the rational points $`\Gamma_T`, and {lean}`f` a datum with integrable terms at {lean}`g`
+against {lean}`y` for the measure of $`[T]` (the cutoff measure of $`\Gamma_T`). Let {lean}`ξ` be a
+rational $`n' \times p` matrix with invertible Gram matrix $`\xi^* J_T \xi`. Then
+$`h \mapsto \theta_\xi(f; g, h) y(h)` is integrable for the measure of
+$`\operatorname{Stab}(\xi)(E) \backslash G(s')` (the cutoff measure of the rational stabiliser of
+{lean}`ξ`), and the Fourier coefficient at $`j \xi^* J_T \xi` of the theta lift
+$`k \mapsto \int_{[T]} \theta(\omega_{a,b}(k, h) f) y(h) dh`, at {lean}`g`, is its integral there.
+The hypotheses on {lean}`θ`, {lean}`θ₀` and {lean}`μ` are those of
+{name}`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
 theorem centerCoeff_eq_integral_rationalFrameStabilizer
     {ν : Measure (adelicUnitaryGroup E s')} [ν.IsHaarMeasure]
     {f : W.spaceOfData (pairSigns s' s)} {g : adelicUnitaryGroup E s}

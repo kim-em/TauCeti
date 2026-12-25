@@ -12,75 +12,96 @@ import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
 import TauCeti.MeasureTheory.Integral.AddChar
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ProjectPlaces
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place.PiIntegralAdeles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vacuum projections on the space of data
 
-Let `E` be a CM field with Weil data `W`, let `s` be signs on a finite set `n`, and let `𝒮(V)` be
-the space of data `W.spaceOfData s`, with its Heisenberg operators `ϱ`, its vacuum `vac`, its
-inner product `⟨·, ·⟩` and its finite Heisenberg operators `ϱ_f(z) = semi(z) · ϱ(finVec z)`,
-`z ∈ 𝔸_fⁿ`. Write `Ô` for the integral finite adeles, `λ` for the Haar measure on `𝔸_fⁿ` giving
-`Ôⁿ` mass one, and `ψ₀` for the self-dual character of `𝔸_f`.
+Let $`E` be a CM field with Weil data $`W`, let $`s` be signs on a finite set $`n`, and let
+$`\mathcal{S}(V)` be the space of data {name}`TauCeti.WeilData.spaceOfData` of $`W` and $`s`, with
+its Heisenberg operators $`\varrho`, its vacuum $`\mathrm{vac}`, its inner product
+$`\langle \cdot, \cdot \rangle` and its finite Heisenberg operators
+$`\varrho_f(z) = \operatorname{semi}(z) \cdot \varrho(\operatorname{finVec}(z))`,
+$`z \in \mathbb{A}_f^n`. Write {forward_lean}`Ô` for the integral finite adeles, $`\lambda` for the
+Haar measure on $`\mathbb{A}_f^n` giving $`\hat{O}^n` mass one, and $`\psi_0` for the self-dual
+character of $`\mathbb{A}_f`.
 
-For a set `S` of finite places of `E`, let `e_{S ∪ conj S} y` be the vector equal to `y` at the
-places of `S ∪ conj S` and to `0` elsewhere (`projectPlaces`). The **vacuum projection** above `S`
-is the mean
+For a set $`S` of finite places of $`E`, let $`e_{S \cup \operatorname{conj}(S)}(y)` be the vector
+equal to $`y` at the places of $`S \cup \operatorname{conj}(S)` and to $`0` elsewhere
+({name}`IsDedekindDomain.FiniteAdeleRing.projectPlaces`). The *vacuum projection* above $`S` is the
+mean
 
-`P^S f = ∫_{Ôⁿ} ϱ_f(e_{S ∪ conj S} y) f dλ(y)`.
+$`P^S f = \int_{\hat{O}^n} \varrho_f(e_{S \cup \operatorname{conj}(S)}(y))\, f \, d\lambda(y)`.
 
-On `Ôⁿ` the operators `ϱ_f` form a representation of the compact group `Ôⁿ`
-(`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_of_mem`), by unitary operators, so their mean
-`P^S` is a bounded self-adjoint idempotent. As a function on `𝔸ⁿ`, `P^S f` is `f` times the
-indicator of the vectors `x` whose finite coordinate `α⁻¹ x_f` is integral at every place of
-`S ∪ conj S`.
+On $`\hat{O}^n` the operators $`\varrho_f` form a representation of the compact group $`\hat{O}^n`
+({name}`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_of_mem`), by unitary operators, so their
+mean $`P^S` is a bounded self-adjoint idempotent. As a function on $`\mathbb{A}^n`, $`P^S f` is $`f`
+times the indicator of the vectors $`x` whose finite coordinate $`\alpha^{-1} x_f` is integral at
+every place of $`S \cup \operatorname{conj}(S)`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.projOn`: the vacuum projection `P^S`.
+* {forward}`TauCeti.WeilData.projOn`: the vacuum projection $`P^S`.
 
 ## Main results
 
-* `TauCeti.WeilData.innerSL_projOn`: `P^S` is self-adjoint.
-* `TauCeti.WeilData.projOn_apply_apply`: `(P^S f)(x) = f(x)` if `α⁻¹ x_f` is integral at every
-  place of `S ∪ conj S`, and `0` otherwise.
-* `TauCeti.WeilData.isIdempotentElem_projOn`, `TauCeti.WeilData.projOn_projOn_apply`,
-  `TauCeti.WeilData.projOn_union`, `TauCeti.WeilData.projOn_empty`: `P^S` is idempotent,
-  `P^S (P^S f) = P^S f`, `P^{S ∪ S'} = P^S P^{S'}`, and `P^∅ = 1`.
-* `TauCeti.WeilData.projOn_finHeisenbergOp_of_projOn_eq`: if `P^S f = f`, then `P^S ϱ_f(z) f` is
-  `ϱ_f(z) f` when `z` is integral at every place of `S ∪ conj S`, and `0` otherwise.
-* `TauCeti.WeilData.innerSL_dataVacuum_smul_dataVacuum`: `⟨vac, f⟩ · vac = pr_∞ (P^{all} f)`,
-  for the real projection `pr_∞` and the set `all` of all finite places.
-* `TauCeti.WeilData.setIntegral_selfDualAddChar_mul_ite_add_mem_integralBox`: the partial
-  Fourier transform `∫ ψ₀(e_S z* b) 1_{B_S}(b + c) db = ψ₀(−e_S z* c) 1_{B_{conj S}}(z)` of a
-  translated box, over the `b` integral outside `S`.
-* `TauCeti.WeilData.projOn_mem_finitePart`: the finite part `𝒮_f(V)` is stable under `P^S`.
-* `TauCeti.WeilData.projOn_dataHeisenbergRep_finVec`,
-  `TauCeti.WeilData.projOn_finHeisenbergOp_of_projectPlaces_eq_zero`: `P^S` commutes with
-  `ϱ(finVec v)` and with `ϱ_f(v)` for `v` zero above `S ∪ conj S`.
-* `TauCeti.WeilData.projOn_congr`: `P^S` depends only on `S ∪ conj S`.
-* `TauCeti.WeilData.projOn_realIntegrated`, `TauCeti.WeilData.projReal_projOn`: `P^S` commutes
-  with the real insertion `v ⊗ ·` and with the real projection `pr_∞`.
-* `TauCeti.WeilData.map_eq_zero_of_map_realIntegrated_polyVector_eq_zero`: a bounded linear map
-  vanishing on the vectors `v_P ⊗ ϱ_f(y) vac`, for polynomial vectors `v_P` and `y` zero above
-  `S ∪ conj S`, vanishes on the image of `P^S`.
+* {forward}`TauCeti.WeilData.innerSL_projOn`: $`P^S` is self-adjoint.
+* {forward}`TauCeti.WeilData.projOn_apply_apply`: $`(P^S f)(x) = f(x)` if $`\alpha^{-1} x_f` is
+  integral at every place of $`S \cup \operatorname{conj}(S)`, and $`0` otherwise.
+* {forward}`TauCeti.WeilData.isIdempotentElem_projOn`,
+  {forward}`TauCeti.WeilData.projOn_projOn_apply`, {forward}`TauCeti.WeilData.projOn_union`,
+  {forward}`TauCeti.WeilData.projOn_empty`: $`P^S` is idempotent, $`P^S (P^S f) = P^S f`,
+  $`P^{S \cup S'} = P^S P^{S'}`, and $`P^{\emptyset} = 1`.
+* {forward}`TauCeti.WeilData.projOn_finHeisenbergOp_of_projOn_eq`: if $`P^S f = f`, then
+  $`P^S \varrho_f(z) f` is $`\varrho_f(z) f` when $`z` is integral at every place of
+  $`S \cup \operatorname{conj}(S)`, and $`0` otherwise.
+* {forward}`TauCeti.WeilData.innerSL_dataVacuum_smul_dataVacuum`:
+  $`\langle \mathrm{vac}, f \rangle \cdot \mathrm{vac} = pr_{\infty}(P^{\mathrm{all}} f)`, for the
+  real projection $`pr_{\infty}` and the set $`\mathrm{all}` of all finite places.
+* {forward}`TauCeti.WeilData.setIntegral_selfDualAddChar_mul_ite_add_mem_integralBox`: the partial
+  Fourier transform
+  $`\int \psi_0(e_S z^* b)\, 1_{B_S}(b + c)\, db = \psi_0(-e_S z^* c)\, 1_{B_{\operatorname{conj}(S)}}(z)`
+  of a translated box, over the $`b` integral outside $`S`.
+* {forward}`TauCeti.WeilData.projOn_mem_finitePart`: the finite part $`\mathcal{S}_f(V)` is stable
+  under $`P^S`.
+* {forward}`TauCeti.WeilData.projOn_dataHeisenbergRep_finVec`,
+  {forward}`TauCeti.WeilData.projOn_finHeisenbergOp_of_projectPlaces_eq_zero`: $`P^S` commutes with
+  $`\varrho(\operatorname{finVec}(v))` and with $`\varrho_f(v)` for $`v` zero above
+  $`S \cup \operatorname{conj}(S)`.
+* {forward}`TauCeti.WeilData.projOn_congr`: $`P^S` depends only on $`S \cup \operatorname{conj}(S)`.
+* {forward}`TauCeti.WeilData.projOn_realIntegrated`, {forward}`TauCeti.WeilData.projReal_projOn`:
+  $`P^S` commutes with the real insertion $`v \otimes \cdot` and with the real projection
+  $`pr_{\infty}`.
+* {forward}`TauCeti.WeilData.map_eq_zero_of_map_realIntegrated_polyVector_eq_zero`: a bounded linear
+  map vanishing on the vectors $`v_P \otimes \varrho_f(y)\, \mathrm{vac}`, for polynomial vectors
+  $`v_P` and $`y` zero above $`S \cup \operatorname{conj}(S)`, vanishes on the image of $`P^S`.
 
 ## Attribution
 
-The projections and their laws are ported from `New.Space.projOn` in
-`src/Lib/Weil/Construction/AdelicRepresentation.lean` and from `New.Space.dataInner_projOn`,
-`New.Space.projOn_val`, `New.Space.projOn_projOn`, `New.Space.projOn_union`,
-`New.Space.dataInner_vacElem_smul_vacElem`, `New.Space.map_eq_zero_of_map_integrated_eq_zero`,
-`New.Space.projOn_mem_finitePart`, `New.Space.projOn_integrated` and their neighbours
-in `src/Lib/Weil/Construction/VacuumProjections.lean`, and `New.fourier_boxIndicator` in
-`src/Lib/Weil/MixedModel/NamedData.lean`, of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). There the elements of the space of data are
-read as functions through the theta functional; here they are functions on `𝔸ⁿ`, and the value
-formula is a statement about those functions.
+The projections and their laws are ported from the source's vacuum projection in
+[src/Lib/Weil/Construction/AdelicRepresentation.lean][AdelicRepresentation] and from the source's
+self-adjointness lemma for it, the source's value formula, the source's idempotence lemma, the
+source's union law, the source's vacuum coefficient lemma, the source's vanishing lemma for
+integrated vectors, the source's finite-part stability lemma, the source's commutation lemma with
+the real insertion and their neighbours in
+[src/Lib/Weil/Construction/VacuumProjections.lean][VacuumProjections], and the source's Fourier
+transform of a box indicator in [src/Lib/Weil/MixedModel/NamedData.lean][NamedData], of the
+community Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis,
+revision [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the elements of the space of data are read as functions
+through the theta functional; here they are functions on $`\mathbb{A}^n`, and the value formula is a
+statement about those functions.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[AdelicRepresentation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean
+[VacuumProjections]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/VacuumProjections.lean
+[NamedData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -98,7 +119,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 
 /-! ### The vacuum projection above a set of places -/
 
-/-- The finite Heisenberg translates `y ↦ ϱ_f(e_T y) f` are integrable on `Ôⁿ`. -/
+/-- The finite Heisenberg translates $`y \mapsto \varrho_f(e_T y) f` are integrable on $`\hat{O}^n`.
+-/
 theorem integrableOn_finHeisenbergOp_projectPlaces (T : Set (HeightOneSpectrum (𝓞 E)))
     (f : W.spaceOfData s) :
     IntegrableOn (fun y ↦ W.finHeisenbergOp s (projectPlaces T y) f)
@@ -109,9 +131,10 @@ theorem integrableOn_finHeisenbergOp_projectPlaces (T : Set (HeightOneSpectrum (
       (continuous_projectPlaces T)).aestronglyMeasurable
     (Filter.Eventually.of_forall fun _ ↦ (W.norm_finHeisenbergOp_apply s _ f).le)
 
-/-- The **vacuum projection** `P^S` above a set `S` of finite places: the mean
-`P^S f = ∫_{Ôⁿ} ϱ_f(e_{S ∪ conj S} y) f dλ(y)` of the finite Heisenberg operators at the parts above
-`S ∪ conj S` of the integral vectors. -/
+/-- The *vacuum projection* $`P^S` above a set {lean}`S` of finite places: the mean
+$`P^S f = \int_{\hat{O}^n} \varrho_f(e_{S \cup \operatorname{conj}(S)}(y))\, f \, d\lambda(y)` of
+the finite Heisenberg operators at the parts above $`S \cup \operatorname{conj}(S)` of the integral
+vectors. -/
 def projOn (S : Set (HeightOneSpectrum (𝓞 E))) : W.spaceOfData s →L[ℂ] W.spaceOfData s :=
   LinearMap.mkContinuous
     { toFun f := ∫ y in (piIntegralAdeles (𝓞 E) E n : Set (n → 𝔸ᶠ[E])),
@@ -133,7 +156,8 @@ def projOn (S : Set (HeightOneSpectrum (𝓞 E))) : W.spaceOfData s →L[ℂ] W.
 variable {s} {S : Set (HeightOneSpectrum (𝓞 E))}
   {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- The vacuum projection is the mean of the finite Heisenberg operators above `S ∪ conj S`. -/
+/-- The vacuum projection is the mean of the finite Heisenberg operators above
+$`S \cup \operatorname{conj}(S)`. -/
 theorem projOn_apply (f : W.spaceOfData s) :
     W.projOn s S f = ∫ y in (piIntegralAdeles (𝓞 E) E n : Set (n → 𝔸ᶠ[E])),
       W.finHeisenbergOp s (projectPlaces (S ∪ conjPlace ⁻¹' S) y) f
@@ -147,8 +171,8 @@ theorem map_projOn [CompleteSpace Y] (L : W.spaceOfData s →L[ℂ] Y) (f : W.sp
         ∂finiteVectorMeasure (𝓞 E) E n := by
   rw [projOn_apply, L.integral_comp_comm (W.integrableOn_finHeisenbergOp_projectPlaces s _ f)]
 
-/-- If a bounded linear map `L` takes a constant value `c` on the vectors `ϱ_f(e_{S ∪ conj S} y) f`,
-`y ∈ Ôⁿ`, then `L (P^S f) = c`. -/
+/-- If a bounded linear map {lean}`L` takes a constant value {lean}`c` on the vectors
+$`\varrho_f(e_{S \cup \operatorname{conj}(S)}(y))\, f`, $`y \in \hat{O}^n`, then $`L(P^S f) = c`. -/
 theorem map_projOn_eq_const (L : W.spaceOfData s →L[ℂ] Y) {f : W.spaceOfData s} {c : Y}
     (hc : ∀ y ∈ piIntegralAdeles (𝓞 E) E n,
       L (W.finHeisenbergOp s (projectPlaces (S ∪ conjPlace ⁻¹' S) y) f) = c) :
@@ -161,8 +185,8 @@ theorem map_projOn_eq_const (L : W.spaceOfData s →L[ℂ] Y) {f : W.spaceOfData
       simp only [ContinuousLinearMap.comp_apply, UniformSpace.Completion.coe_toComplL, hc y hy]
   simpa using h
 
-/-- The image of `P^S` is fixed by the finite Heisenberg operators of the integral vectors above
-`S ∪ conj S`. -/
+/-- The image of $`P^S` is fixed by the finite Heisenberg operators of the integral vectors above
+$`S \cup \operatorname{conj}(S)`. -/
 theorem finHeisenbergOp_projOn {y : n → 𝔸ᶠ[E]} (hy : y ∈ piIntegralAdeles (𝓞 E) E n)
     (f : W.spaceOfData s) :
     W.finHeisenbergOp s (projectPlaces (S ∪ conjPlace ⁻¹' S) y) (W.projOn s S f) =
@@ -180,7 +204,8 @@ theorem finHeisenbergOp_projOn {y : n → 𝔸ᶠ[E]} (hy : y ∈ piIntegralAdel
     _ = _ := setIntegral_add_left_eq_self_of_mem
           (fun x ↦ W.finHeisenbergOp s (projectPlaces T x) f) hy
 
-/-- **The vacuum projection is self-adjoint**: `⟨P^S f, f'⟩ = ⟨f, P^S f'⟩`. -/
+/-- *The vacuum projection is self-adjoint*: $`\langle P^S f, f'\rangle = \langle f, P^S f'\rangle`.
+-/
 theorem innerSL_projOn (f f' : W.spaceOfData s) :
     ReproducingModel.innerSL (W.projOn s S f) f' =
       ReproducingModel.innerSL f (W.projOn s S f') := by
@@ -207,8 +232,8 @@ theorem projOn_dataHeisenbergRep_realVec (y : InfinitePlace E × n → ℂ) (f :
   refine setIntegral_congr_fun (isOpen_piIntegralAdeles _ _ _).measurableSet fun x _ ↦ ?_
   simp only [finHeisenbergOp_apply, map_smul, W.dataHeisenbergRep_realVec_finVec_comm]
 
-/-- The vacuum projection `P^S` commutes with the Heisenberg operator of a finite vector `v` that
-vanishes at every place of `S ∪ conj S`. -/
+/-- The vacuum projection $`P^S` commutes with the Heisenberg operator of a finite vector {lean}`v`
+that vanishes at every place of $`S \cup \operatorname{conj}(S)`. -/
 theorem projOn_dataHeisenbergRep_finVec {v : n → 𝔸ᶠ[E]}
     (hv : projectPlaces (S ∪ conjPlace ⁻¹' S) v = 0) (f : W.spaceOfData s) :
     W.projOn s S (W.dataHeisenbergRep s (W.finVec v) f) =
@@ -221,8 +246,8 @@ theorem projOn_dataHeisenbergRep_finVec {v : n → 𝔸ᶠ[E]}
     finHeisenbergOp_finHeisenbergOp_eq_smul_swap, star_dotProduct_projectPlaces, hv]
   simp
 
-/-- The vacuum projection `P^S` commutes with the finite Heisenberg operator of a vector `y` that
-vanishes at every place of `S ∪ conj S`. -/
+/-- The vacuum projection $`P^S` commutes with the finite Heisenberg operator of a vector {lean}`y`
+that vanishes at every place of $`S \cup \operatorname{conj}(S)`. -/
 theorem projOn_finHeisenbergOp_of_projectPlaces_eq_zero {y : n → 𝔸ᶠ[E]}
     (hy : projectPlaces (S ∪ conjPlace ⁻¹' S) y = 0) (f : W.spaceOfData s) :
     W.projOn s S (W.finHeisenbergOp s y f) = W.finHeisenbergOp s y (W.projOn s S f) := by
@@ -231,8 +256,9 @@ theorem projOn_finHeisenbergOp_of_projectPlaces_eq_zero {y : n → 𝔸ᶠ[E]}
 
 omit [DecidableEq n] in
 open scoped Classical in
-/-- **The mean of a character of `Ôⁿ`**: the mean over `Ôⁿ` of `x ↦ ψ₀(z* e_{S ∪ conj S} x)` is `1`
-if `z` is integral at every place of `S ∪ conj S`, and `0` otherwise. -/
+/-- *The mean of a character of $`\hat{O}^n`*: the mean over $`\hat{O}^n` of
+$`x \mapsto \psi_0(z^* e_{S \cup \operatorname{conj}(S)}(x))` is $`1` if {lean}`z` is integral at
+every place of $`S \cup \operatorname{conj}(S)`, and $`0` otherwise. -/
 theorem setIntegral_selfDualAddChar_star_dotProduct_projectPlaces
     (z : n → 𝔸ᶠ[E]) :
     ∫ x in (piIntegralAdeles (𝓞 E) E n : Set (n → 𝔸ᶠ[E])),
@@ -264,9 +290,10 @@ theorem setIntegral_selfDualAddChar_star_dotProduct_projectPlaces
 
 omit [DecidableEq n] in
 open scoped Classical in
-/-- **The partial Fourier transform of a translated box.** For `z, c ∈ 𝔸_fⁿ`,
-`∫ ψ₀(e_S z* b) 1_{B_S}(b + c) db = ψ₀(−e_S z* c) 1_{B_{conj S}}(z)`, the integral running over
-the `b` integral at every place outside `S`, for the Haar measure giving `Ôⁿ` mass one. -/
+/-- *The partial Fourier transform of a translated box.* For $`z, c \in \mathbb{A}_f^n`,
+$`\int \psi_0(e_S z^* b)\, 1_{B_S}(b + c)\, db = \psi_0(-e_S z^* c)\, 1_{B_{\operatorname{conj}(S)}}(z)`,
+the integral running over the $`b` integral at every place outside {lean}`S`, for the Haar measure
+giving $`\hat{O}^n` mass one. -/
 theorem setIntegral_selfDualAddChar_mul_ite_add_mem_integralBox (z c : n → 𝔸ᶠ[E]) :
     ∫ b in (integralBox (K := E) (ι := n) Sᶜ : Set (n → 𝔸ᶠ[E])),
         (W.selfDualAddChar (indicatorOne S * (star z ⬝ᵥ b)) : ℂ) *
@@ -315,8 +342,8 @@ theorem setIntegral_selfDualAddChar_mul_ite_add_mem_integralBox (z c : n → �
 
 
 open scoped Classical in
-/-- On the image of `P^S`, `P^S ϱ_f(z)` is `ϱ_f(z)` if `z` is integral at every place of
-`S ∪ conj S`, and `0` otherwise. -/
+/-- On the image of $`P^S`, $`P^S \varrho_f(z)` is $`\varrho_f(z)` if {lean}`z` is integral at every
+place of $`S \cup \operatorname{conj}(S)`, and $`0` otherwise. -/
 theorem projOn_finHeisenbergOp_of_projOn_eq {f : W.spaceOfData s} (hf : W.projOn s S f = f)
     (z : n → 𝔸ᶠ[E]) :
     W.projOn s S (W.finHeisenbergOp s z f) =
@@ -336,8 +363,8 @@ theorem projOn_finHeisenbergOp_of_projOn_eq {f : W.spaceOfData s} (hf : W.projOn
   rw [finHeisenbergOp_finHeisenbergOp_eq_smul_swap, ← hf, W.finHeisenbergOp_projOn hy]
 
 open scoped Classical in
-/-- The vacuum projection fixes `ϱ_f(z) vac` if `z` is integral at every place of `S ∪ conj S`,
-and kills it otherwise. -/
+/-- The vacuum projection fixes $`\varrho_f(z)\, \mathrm{vac}` if {lean}`z` is integral at every
+place of $`S \cup \operatorname{conj}(S)`, and kills it otherwise. -/
 theorem projOn_finHeisenbergOp_dataVacuum (z : n → 𝔸ᶠ[E]) :
     W.projOn s S (W.finHeisenbergOp s z (W.dataVacuum s)) =
       if z ∈ integralBox (S ∪ conjPlace ⁻¹' S) then W.finHeisenbergOp s z (W.dataVacuum s)
@@ -345,8 +372,9 @@ theorem projOn_finHeisenbergOp_dataVacuum (z : n → 𝔸ᶠ[E]) :
   W.projOn_finHeisenbergOp_of_projOn_eq W.projOn_dataVacuum z
 
 open scoped Classical in
-/-- **The values of the vacuum projection**: `(P^S f)(x) = f(x)` if the finite coordinate
-`α⁻¹ x_f` is integral at every place of `S ∪ conj S`, and `0` otherwise. -/
+/-- *The values of the vacuum projection*: $`(P^S f)(x) = f(x)` if the finite coordinate
+$`\alpha^{-1} x_f` is integral at every place of $`S \cup \operatorname{conj}(S)`, and $`0`
+otherwise. -/
 theorem projOn_apply_apply (f : W.spaceOfData s) (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     W.projOn s S f x =
       if W.α⁻¹ • x.2 ∈ integralBox (S ∪ conjPlace ⁻¹' S) then f x else 0 := by
@@ -360,7 +388,7 @@ theorem projOn_apply_apply (f : W.spaceOfData s) (x : (n → InfiniteAdeleRing E
   · rw [← hx, innerSL_dataHeisenbergRep_dataVacuum]
   · simp
 
-/-- **The vacuum projections compose**: `P^{S ∪ S'} = P^S P^{S'}`. -/
+/-- *The vacuum projections compose*: $`P^{S \cup S'} = P^S P^{S'}`. -/
 theorem projOn_union (S' : Set (HeightOneSpectrum (𝓞 E))) (f : W.spaceOfData s) :
     W.projOn s (S ∪ S') f = W.projOn s S (W.projOn s S' f) := by
   classical
@@ -369,13 +397,13 @@ theorem projOn_union (S' : Set (HeightOneSpectrum (𝓞 E))) (f : W.spaceOfData 
     Set.mem_union, Set.mem_preimage]
   split_ifs <;> grind
 
-/-- The vacuum projection fixes its values: `P^S (P^S f) = P^S f`. -/
+/-- The vacuum projection fixes its values: $`P^S (P^S f) = P^S f`. -/
 @[simp]
 theorem projOn_projOn_apply (f : W.spaceOfData s) :
     W.projOn s S (W.projOn s S f) = W.projOn s S f := by
   rw [← projOn_union, Set.union_self]
 
-/-- **The vacuum projection is idempotent**: `P^S P^S = P^S`. -/
+/-- *The vacuum projection is idempotent*: $`P^S P^S = P^S`. -/
 theorem isIdempotentElem_projOn : IsIdempotentElem (W.projOn s S) :=
   ContinuousLinearMap.ext fun f ↦ by
     rw [mul_apply_eq_comp, projOn_projOn_apply]
@@ -387,12 +415,13 @@ theorem projOn_empty : W.projOn s ∅ = 1 :=
     classical
     simp [projOn_apply_apply]
 
-/-- The vacuum projection depends only on `S ∪ conj S`. -/
+/-- The vacuum projection depends only on $`S \cup \operatorname{conj}(S)`. -/
 theorem projOn_congr {S' : Set (HeightOneSpectrum (𝓞 E))}
     (h : S ∪ conjPlace ⁻¹' S = S' ∪ conjPlace ⁻¹' S') : W.projOn s S = W.projOn s S' :=
   ContinuousLinearMap.ext fun f ↦ by rw [projOn_apply, projOn_apply, h]
 
-/-- The vacuum projection commutes with the real insertion: `P^S (v ⊗ f) = v ⊗ P^S f`. -/
+/-- The vacuum projection commutes with the real insertion: $`P^S (v \otimes f) = v \otimes P^S f`.
+-/
 theorem projOn_realIntegrated [DecidableEq (InfinitePlace E)]
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
       (Fock.measure (InfinitePlace E × n)) (Fock.gaussian (InfinitePlace E × n)))
@@ -402,7 +431,8 @@ theorem projOn_realIntegrated [DecidableEq (InfinitePlace E)]
   exact setIntegral_congr_fun (isOpen_piIntegralAdeles _ _ _).measurableSet fun y _ ↦
     (W.realIntegrated_finHeisenbergOp s v _ f).symm
 
-/-- The vacuum projection commutes with the real projection: `pr_∞ (P^S f) = P^S (pr_∞ f)`. -/
+/-- The vacuum projection commutes with the real projection:
+$`pr_{\infty} (P^S f) = P^S (pr_{\infty} f)`. -/
 theorem projReal_projOn (f : W.spaceOfData s) :
     W.projReal s (W.projOn s S f) = W.projOn s S (W.projReal s f) := by
   classical
@@ -410,8 +440,8 @@ theorem projReal_projOn (f : W.spaceOfData s) :
 
 /-! ### The finite part -/
 
-/-- **The finite part is stable under the vacuum projections**: `P^S f ∈ 𝒮_f(V)` for
-`f ∈ 𝒮_f(V)`. -/
+/-- *The finite part is stable under the vacuum projections*: $`P^S f \in \mathcal{S}_f(V)` for
+$`f \in \mathcal{S}_f(V)`. -/
 theorem projOn_mem_finitePart {f : W.spaceOfData s} (hf : f ∈ W.finitePart s) :
     W.projOn s S f ∈ W.finitePart s := by
   classical
@@ -425,8 +455,9 @@ theorem projOn_mem_finitePart {f : W.spaceOfData s} (hf : f ∈ W.finitePart s) 
   · exact W.finHeisenbergOp_vacuum_mem_finitePart s z
   · exact zero_mem _
 
-/-- **The vacuum coefficient through the projections**: `⟨vac, f⟩ · vac = pr_∞ (P^{all} f)`,
-where `all` is the set of all finite places. -/
+/-- *The vacuum coefficient through the projections*:
+$`\langle \mathrm{vac}, f \rangle \cdot \mathrm{vac} = pr_{\infty}(P^{\mathrm{all}} f)`, where
+$`\mathrm{all}` is the set of all finite places. -/
 theorem innerSL_dataVacuum_smul_dataVacuum (f : W.spaceOfData s) :
     ReproducingModel.innerSL (W.dataVacuum s) f • W.dataVacuum s =
       W.projReal s (W.projOn s Set.univ f) := by
@@ -468,10 +499,11 @@ theorem innerSL_dataVacuum_smul_dataVacuum (f : W.spaceOfData s) :
   · rw [W.finHeisenbergOp_dataVacuum s (hbox.1 hz), hreal]
   · rw [map_zero, map_zero, map_zero, zero_smul]
 
-/-- **A bounded map vanishing on the polynomial translates vanishes on the image of `P^S`**: let
-`f = P^S f`, and let `L` be a bounded linear map that vanishes on every `v_P ⊗ ϱ_f(y) vac`, where
-`v_P` is the polynomial vector of a polynomial `P` in the real coordinates, `⊗` is the real
-insertion and `y ∈ 𝔸_fⁿ` is zero at the places of `S ∪ conj S`. Then `L f = 0`. -/
+/-- *A bounded map vanishing on the polynomial translates vanishes on the image of $`P^S`*: let
+$`f = P^S f`, and let {lean}`L` be a bounded linear map that vanishes on every
+$`v_P \otimes \varrho_f(y)\, \mathrm{vac}`, where $`v_P` is the polynomial vector of a polynomial
+$`P` in the real coordinates, $`\otimes` is the real insertion and $`y \in \mathbb{A}_f^n` is zero
+at the places of $`S \cup \operatorname{conj}(S)`. Then {lean}`L f = 0`. -/
 theorem map_eq_zero_of_map_realIntegrated_polyVector_eq_zero [DecidableEq (InfinitePlace E)]
     {f : W.spaceOfData s} (hf : W.projOn s S f = f) {L : W.spaceOfData s →L[ℂ] Y}
     (hL : ∀ (P : MvPolynomial (InfinitePlace E × n) ℂ) (y : n → 𝔸ᶠ[E]),

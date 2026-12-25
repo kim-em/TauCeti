@@ -9,38 +9,47 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.B
 
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.RepresentationTheory.HeckeOperator.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke polynomials at split places have no small roots on bounded vectors
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` its finite adelic unitary group and `w` a split finite
-place of `E` with residue cardinality `q = q_w`. For a representation `ρ` of `G_f` on a normed
-space `W` and a vector `v` spherical at `w` whose translates `ρ g v` have norm at most `‖v‖` (for
-instance a bounded function with the sup norm, under right translation), each Hecke operator
-`T_{w,j}` (`Representation.splitHeckeOperator`) is a sum of `[n, j]_q` translates of `v`, so
-`‖T_{w,j} v‖ ≤ [n, j]_q ‖v‖` (`Representation.norm_doubleCosetOperator_apply_le` with
-`HeckeRing.GLn.natCard_quotient_conjAct_minusculeDiag`).
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` its finite adelic unitary group and $`w` a
+split finite place of $`E` with residue cardinality $`q = q_w`. For a representation $`\rho` of
+$`G_f` on a normed space $`W` and a vector $`v` spherical at $`w` whose translates $`\rho g v` have
+norm at most $`\|v\|` (for instance a bounded function with the sup norm, under right translation),
+each Hecke operator $`T_{w,j}` ({name}`Representation.splitHeckeOperator`) is a sum of $`[n, j]_q`
+translates of $`v`, so $`\|T_{w,j} v\| \le [n, j]_q \|v\|`
+({name}`Representation.norm_doubleCosetOperator_apply_le` with
+{name}`HeckeRing.GLn.natCard_quotient_conjAct_minusculeDiag`).
 
-If `v` is killed by the Hecke polynomial operator
-`H_w(X) = ∑_{0 ≤ j ≤ n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point `X`, the term `j = 0` is `v`, so
-Cauchy's `q`-binomial theorem (`TauCeti.prod_one_add_pow_mul_eq_sum_gaussianBinomial`) gives
-`‖v‖ ≤ (∏_{i<n} (1 + q^i ‖X‖) - 1) ‖v‖`. Hence `v = 0` as soon as the product is less than `2`,
-in particular when `q^{n+1} ‖X‖ ≤ 1`.
+If $`v` is killed by the Hecke polynomial operator
+$`H_w(X) = \sum_{0 \le j \le n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point $`X`, the term $`j = 0` is
+$`v`, so Cauchy's $`q`-binomial theorem
+({name}`TauCeti.prod_one_add_pow_mul_eq_sum_gaussianBinomial`) gives
+$`\|v\| \le (\prod_{i<n} (1 + q^i \|X\|) - 1) \|v\|`. Hence $`v = 0` as soon as the product is less
+than $`2`, in particular when $`q^{n+1} \|X\| \le 1`.
 
 ## Main results
 
-* `Representation.norm_splitHeckeOperator_apply_le`: `‖T_{w,j} v‖ ≤ [n, j]_q ‖v‖` for `j ≤ n` and
-  `v` spherical at `w` with `‖ρ g v‖ ≤ ‖v‖` for all `g`.
-* `Representation.eq_zero_of_sum_smul_splitHeckeOperator_eq_zero_of_prod_lt_two`: such a `v`
-  killed by `H_w(X)` is zero when `∏_{i<n} (1 + q^i ‖X‖) < 2`.
-* `Representation.eq_zero_of_sum_smul_splitHeckeOperator_eq_zero`: such a `v` killed by `H_w(X)`
-  is zero when `q^{n+1} ‖X‖ ≤ 1`.
+* {forward}`Representation.norm_splitHeckeOperator_apply_le`: $`\|T_{w,j} v\| \le [n, j]_q \|v\|`
+  for $`j \le n` and $`v` spherical at $`w` with $`\|\rho g v\| \le \|v\|` for all $`g`.
+* {forward}`Representation.eq_zero_of_sum_smul_splitHeckeOperator_eq_zero_of_prod_lt_two`: such a
+  $`v` killed by $`H_w(X)` is zero when $`\prod_{i<n} (1 + q^i \|X\|) < 2`.
+* {forward}`Representation.eq_zero_of_sum_smul_splitHeckeOperator_eq_zero`: such a $`v` killed by
+  $`H_w(X)` is zero when $`q^{n+1} \|X\| \le 1`.
 
 ## References
 
-* Compare the formal statement `New.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero` in
-  `New/OneLift/FalseLifts/HyperbolicPlaneStep.lean` of the folder `grh` of
+* Compare the formal statement
+  [New.SiegelWeil.eq\_zero\_of\_heckePolyOp\_eq\_zero][HyperbolicPlaneStep-64] in
+  [New/OneLift/FalseLifts/HyperbolicPlaneStep.lean][HyperbolicPlaneStep] of the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[HyperbolicPlaneStep]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean
+[HyperbolicPlaneStep-64]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean#L64
 -/
 
 public section
@@ -58,10 +67,10 @@ section Norm
 variable {A W : Type*} [CommSemiring A] [SeminormedAddCommGroup W] [Module A W]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W} {v : W}
 
-/-- **`T_{w,j}` has norm at most `[n, j]_q` on vectors with non-expanding translates.** If `v` is
-spherical at the split place `w` and `‖ρ g v‖ ≤ ‖v‖` for every `g`, then for `j ≤ n` the Hecke
-operator `T_{w,j}`, a sum of `[n, j]_q` translates of `v`, satisfies
-`‖T_{w,j} v‖ ≤ [n, j]_q ‖v‖`, where `q = Nat.card (𝓞 E ⧸ w.asIdeal)`. -/
+/-- *$`T_{w,j}` has norm at most $`[n, j]_q` on vectors with non-expanding translates.* If {lean}`v`
+is spherical at the split place {lean}`w` and $`\|\rho g v\| \le \|v\|` for every $`g`, then for
+$`j \le n` the Hecke operator $`T_{w,j}`, a sum of $`[n, j]_q` translates of {lean}`v`, satisfies
+$`\|T_{w,j} v\| \le [n, j]_q \|v\|`, where $`q` is {lean}`Nat.card (𝓞 E ⧸ w.asIdeal)`. -/
 theorem norm_splitHeckeOperator_apply_le (hv : v ∈ ρ.splitSphericalVectors w hw)
     (hρv : ∀ g, ‖ρ g v‖ ≤ ‖v‖) {j : ℕ} (hj : j ≤ n) :
     ‖ρ.splitHeckeOperator w hw j v‖ ≤
@@ -79,10 +88,11 @@ end Norm
 variable {𝕜 W : Type*} [NormedField 𝕜] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   {ρ : Representation 𝕜 (finiteAdelicUnitaryGroup E (Fin n)) W} {v : W}
 
-/-- **Hecke polynomials have no small roots on vectors with non-expanding translates.** Let `v`
-be spherical at the split place `w`, with `‖ρ g v‖ ≤ ‖v‖` for every `g`, and killed by the Hecke
-polynomial operator `∑_{0 ≤ j ≤ n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point `X`, where
-`q = Nat.card (𝓞 E ⧸ w.asIdeal)`. If `∏_{i<n} (1 + q^i ‖X‖) < 2`, then `v = 0`. -/
+/-- *Hecke polynomials have no small roots on vectors with non-expanding translates.* Let {lean}`v`
+be spherical at the split place {lean}`w`, with $`\|\rho g v\| \le \|v\|` for every $`g`, and killed
+by the Hecke polynomial operator $`\sum_{0 \le j \le n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point
+{lean}`X`, where $`q` is {lean}`Nat.card (𝓞 E ⧸ w.asIdeal)`. If $`\prod_{i<n} (1 + q^i \|X\|) < 2`,
+then $`v = 0`. -/
 theorem eq_zero_of_sum_smul_splitHeckeOperator_eq_zero_of_prod_lt_two
     (hv : v ∈ ρ.splitSphericalVectors w hw) (hρv : ∀ g, ‖ρ g v‖ ≤ ‖v‖) {X : 𝕜}
     (hX : ∏ i ∈ range n, (1 + (Nat.card (𝓞 E ⧸ w.asIdeal) : ℝ) ^ i * ‖X‖) < 2)
@@ -117,11 +127,11 @@ theorem eq_zero_of_sum_smul_splitHeckeOperator_eq_zero_of_prod_lt_two
   rw [hprod] at hX
   exact norm_le_zero_iff.1 (by nlinarith [norm_nonneg v])
 
-/-- **Small roots of Hecke polynomials.** Let `v` be spherical at the split place `w`, with
-`‖ρ g v‖ ≤ ‖v‖` for every `g` (for instance a bounded function with the sup norm, under right
-translation), and killed by the Hecke polynomial operator
-`∑_{0 ≤ j ≤ n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point `X` with `q^{n+1} ‖X‖ ≤ 1`, where
-`q = Nat.card (𝓞 E ⧸ w.asIdeal)`. Then `v = 0`. -/
+/-- *Small roots of Hecke polynomials.* Let {lean}`v` be spherical at the split place {lean}`w`,
+with $`\|\rho g v\| \le \|v\|` for every $`g` (for instance a bounded function with the sup norm,
+under right translation), and killed by the Hecke polynomial operator
+$`\sum_{0 \le j \le n} (-X)^j q^{j(j-1)/2} T_{w,j}` at a point {lean}`X` with
+$`q^{n+1} \|X\| \le 1`, where $`q` is {lean}`Nat.card (𝓞 E ⧸ w.asIdeal)`. Then $`v = 0`. -/
 theorem eq_zero_of_sum_smul_splitHeckeOperator_eq_zero
     (hv : v ∈ ρ.splitSphericalVectors w hw) (hρv : ∀ g, ‖ρ g v‖ ≤ ‖v‖) {X : 𝕜}
     (hX : (Nat.card (𝓞 E ⧸ w.asIdeal) : ℝ) ^ (n + 1) * ‖X‖ ≤ 1)

@@ -10,73 +10,97 @@ public import TauCeti.RepresentationTheory.HeckeOperator.Retraction
 import TauCeti.Algebra.Group.Subgroup.Indicator
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Commute
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting families of local and spherical Hecke operators
 
-For a CM field `E`, let `G_f = finiteAdelicUnitaryGroup E (Fin n)`. Given a local retraction
-`(a, r)` at `S` (`TauCeti.finiteAdelicUnitaryGroup.IsLocalRetraction`), a representation `ρ` of
-`G_f`, subgroups `L ≤ G_f` and `L₀ ≤ H` with `L₀ ≤ L.comap a`, `L ≤ L₀.comap r`, and `L`
-integral at `{u x, (u x).conjPlace}`, a family of `L₀`-bi-invariant functions `F_j : H → A` whose
-Hecke operators commute on the `L`-fixed vectors of `ρ`, and split places `u_x` outside
-`S ∪ conjPlace ⁻¹' S` with `K_{u_x} ≤ L`:
+For a CM field $`E`, let $`G_f` = {name}`TauCeti.finiteAdelicUnitaryGroup` $`E`
+$`(\operatorname{Fin}(n))`. Given a local retraction $`(a, r)` at $`S`
+({name}`TauCeti.finiteAdelicUnitaryGroup.IsLocalRetraction`), a representation $`\rho` of $`G_f`,
+subgroups $`L \le G_f` and $`L_0 \le H` with $`L_0 \le a^{-1}(L)`, $`L \le r^{-1}(L_0)`, and $`L`
+integral at $`\{u(x), \operatorname{conjPlace}(u(x))\}`, a family of $`L_0`-bi-invariant functions
+$`F_j : H \to A` whose Hecke operators commute on the $`L`-fixed vectors of $`\rho`, and split
+places $`u_x` outside $`S \cup \operatorname{conjPlace}^{-1}(S)` with $`K_{u_x} \le L`:
 
-* The local operators `heckeOperator (ρ.comp a) L₀ (F j)` and the spherical split Hecke operators
-  `ρ.splitHeckeOperator (u x) (hu x) i` preserve the `L`-fixed vectors and commute pairwise there
-  (`Representation.isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`).
-* Given a stability witness `hmaps` for `localSplitHeckeFamily` when `L = L₀.comap r ⊓ (B ⊓ C)`
-  with `a(H) ≤ B ⊓ C` and each `F_j` right `L₀`-invariant with finite coset support, there is a
-  relation `Rel k t φ` recording operators `t` on the `L`-fixed vectors realized by
-  `(F k ∘ r) * (φ * 1_C)`, containing the base restricted local operators with `φ = 1_B`, closed
-  under left composition with the restricted local operators `T_{F i}` (moving `k` to `j` whenever
-  `family (.inl i) * family (.inl k) = family (.inl j)`), and closed under left composition with
-  the restricted split operators `T_{u x, m}` whenever `supportedOn {u x, (u x).conjPlace} ≤ C`
-  (`Representation.exists_isLocalSplitHeckeRelation_of_mapsTo`, and combined with
-  `IsCommutingLocalSplitHeckeFamily` in `Representation.exists_isLocalSplitHeckeRelation`).
+* The local operators $`\operatorname{heckeOperator}(\rho \circ a, L_0, F(j))` and the spherical
+  split Hecke operators $`\operatorname{splitHeckeOperator}(\rho, u(x), \mathit{hu}(x), i)` preserve
+  the $`L`-fixed vectors and commute pairwise there
+  ({forward}`Representation.isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`).
+* Given a stability witness hmaps for
+  {forward (full := Representation.localSplitHeckeFamily)}`localSplitHeckeFamily` when
+  $`L = r^{-1}(L_0) \sqcap (B \sqcap C)` with $`a(H) \le B \sqcap C` and each $`F_j` right
+  $`L_0`-invariant with finite coset support, there is a relation
+  $`\operatorname{Rel}(k, t, \varphi)` recording operators $`t` on the $`L`-fixed vectors realized
+  by $`(F(k) \circ r) \cdot (\varphi \cdot 1_C)`, containing the base restricted local operators
+  with $`\varphi = 1_B`, closed under left composition with the restricted local operators
+  $`T_{F i}` (moving $`k` to $`j` whenever
+  $`\operatorname{family}(\operatorname{inl}(i)) \cdot \operatorname{family}(\operatorname{inl}(k)) = \operatorname{family}(\operatorname{inl}(j))`),
+  and closed under left composition with the restricted split operators $`T_{u x, m}` whenever
+  $`\operatorname{supportedOn}(\{u(x), \operatorname{conjPlace}(u(x))\}) \le C`
+  ({forward}`Representation.exists_isLocalSplitHeckeRelation_of_mapsTo`, and combined with
+  {forward (full := Representation.IsCommutingLocalSplitHeckeFamily)}`IsCommutingLocalSplitHeckeFamily`
+  in {forward}`Representation.exists_isLocalSplitHeckeRelation`).
 
 ## Main definitions
 
-* `Representation.localSplitHeckeFamily`: combined family of local Hecke operators and split
-  spherical Hecke operators.
-* `Representation.restrictLocalSplitHeckeFamily`: restriction of `localSplitHeckeFamily` to the
-  `L`-fixed vectors given a stability witness.
-* `Representation.IsCommutingLocalSplitHeckeFamily`: stability and pairwise commutation of
-  `localSplitHeckeFamily` on `L`-fixed vectors.
-* `Representation.IsLocalSplitHeckeRelation`: predicate on a relation `Rel` asserting that, for the
-  restricted `localSplitHeckeFamily` determined by a stability witness `hmaps`, `Rel` contains the
-  base restricted local operators, every related triple is realized by `(F k ∘ r) * (φ * 1_C)`,
-  `Rel` is closed under left composition with the restricted `T_{F i}` (moving `k` to `j` when
-  `family (.inl i) * family (.inl k) = family (.inl j)`), and `Rel` is closed under left
-  composition with the restricted `T_{u x, m}` when `supportedOn {u x, (u x).conjPlace} ≤ C`.
+* {forward}`Representation.localSplitHeckeFamily`: combined family of local Hecke operators and
+  split spherical Hecke operators.
+* {forward}`Representation.restrictLocalSplitHeckeFamily`: restriction of
+  {forward (full := Representation.localSplitHeckeFamily)}`localSplitHeckeFamily` to the $`L`-fixed
+  vectors given a stability witness.
+* {forward}`Representation.IsCommutingLocalSplitHeckeFamily`: stability and pairwise commutation of
+  {forward (full := Representation.localSplitHeckeFamily)}`localSplitHeckeFamily` on $`L`-fixed
+  vectors.
+* {forward}`Representation.IsLocalSplitHeckeRelation`: predicate on a relation {name}`Rel` asserting
+  that, for the restricted
+  {forward (full := Representation.localSplitHeckeFamily)}`localSplitHeckeFamily` determined by a
+  stability witness hmaps, {name}`Rel` contains the base restricted local operators, every related
+  triple is realized by $`(F(k) \circ r) \cdot (\varphi \cdot 1_C)`, {name}`Rel` is closed under
+  left composition with the restricted $`T_{F i}` (moving $`k` to $`j` when
+  $`\operatorname{family}(\operatorname{inl}(i)) \cdot \operatorname{family}(\operatorname{inl}(k)) = \operatorname{family}(\operatorname{inl}(j))`),
+  and {name}`Rel` is closed under left composition with the restricted $`T_{u x, m}` when
+  $`\operatorname{supportedOn}(\{u(x), \operatorname{conjPlace}(u(x))\}) \le C`.
 
 ## Main results
 
-* `Representation.localSplitHeckeFamily_inl` and `Representation.localSplitHeckeFamily_inr`:
-  evaluation of `localSplitHeckeFamily` on local and split indices.
-* `Representation.mapsTo_heckeOperator_of_mapsTo_localSplitHeckeFamily` and
-  `Representation.mapsTo_splitHeckeOperator_of_mapsTo_localSplitHeckeFamily`: specialization of a
-  family stability witness to individual local and split operators.
-* `Representation.coe_restrictLocalSplitHeckeFamily_apply`,
-  `Representation.restrictLocalSplitHeckeFamily_inl`,
-  `Representation.restrictLocalSplitHeckeFamily_inr`, and
-  `Representation.restrictLocalSplitHeckeFamily_inr_eq_splitHeckeOperatorRestrict`: evaluation and
-  endomorphism-level identifications of `restrictLocalSplitHeckeFamily`.
-* `Representation.isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`: local and spherical
-  split Hecke operators preserve `L`-fixed vectors and commute there.
-* `Representation.exists_isLocalSplitHeckeRelation_of_mapsTo`: existence of a relation `Rel`
-  satisfying `IsLocalSplitHeckeRelation` from a stability witness without assuming local
-  commutation.
-* `Representation.exists_isLocalSplitHeckeRelation`: combined existence of
-  `IsCommutingLocalSplitHeckeFamily` and `IsLocalSplitHeckeRelation`.
+* {forward}`Representation.localSplitHeckeFamily_inl` and
+  {forward}`Representation.localSplitHeckeFamily_inr`: evaluation of
+  {forward (full := Representation.localSplitHeckeFamily)}`localSplitHeckeFamily` on local and split
+  indices.
+* {forward}`Representation.mapsTo_heckeOperator_of_mapsTo_localSplitHeckeFamily` and
+  {forward}`Representation.mapsTo_splitHeckeOperator_of_mapsTo_localSplitHeckeFamily`:
+  specialization of a family stability witness to individual local and split operators.
+* {forward}`Representation.coe_restrictLocalSplitHeckeFamily_apply`,
+  {forward}`Representation.restrictLocalSplitHeckeFamily_inl`,
+  {forward}`Representation.restrictLocalSplitHeckeFamily_inr`, and
+  {forward}`Representation.restrictLocalSplitHeckeFamily_inr_eq_splitHeckeOperatorRestrict`:
+  evaluation and endomorphism-level identifications of
+  {forward (full := Representation.restrictLocalSplitHeckeFamily)}`restrictLocalSplitHeckeFamily`.
+* {forward}`Representation.isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`: local and
+  spherical split Hecke operators preserve $`L`-fixed vectors and commute there.
+* {forward}`Representation.exists_isLocalSplitHeckeRelation_of_mapsTo`: existence of a relation
+  {name}`Rel` satisfying
+  {forward (full := Representation.IsLocalSplitHeckeRelation)}`IsLocalSplitHeckeRelation` from a
+  stability witness without assuming local commutation.
+* {forward}`Representation.exists_isLocalSplitHeckeRelation`: combined existence of
+  {forward (full := Representation.IsCommutingLocalSplitHeckeFamily)}`IsCommutingLocalSplitHeckeFamily`
+  and {forward (full := Representation.IsLocalSplitHeckeRelation)}`IsLocalSplitHeckeRelation`.
 
 ## Provenance
 
-Adapted and generalized from `New.heckeFamily`, `New.IsCommutingHeckeFamily`,
-`New.IsHeckeFunctionRelation`, `New.isCommutingHeckeFamily_of_isLocalRetraction`, and
-`New.exists_isHeckeFunctionRelation` in
-`src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from New.heckeFamily, New.IsCommutingHeckeFamily,
+New.IsHeckeFunctionRelation, New.isCommutingHeckeFamily\_of\_isLocalRetraction, and
+New.exists\_isHeckeFunctionRelation in
+[src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean][CommutingHeckeFamilies] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[CommutingHeckeFamilies]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -90,8 +114,9 @@ open TauCeti TauCeti.finiteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 variable {A W H J X : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W] [Group H]
 
-/-- The combined family of local Hecke operators `heckeOperator (ρ.comp a) L₀ (F j)` and split
-spherical Hecke operators `ρ.splitHeckeOperator (u x) (hu x) i`. -/
+/-- The combined family of local Hecke operators
+$`\operatorname{heckeOperator}(\rho \circ a, L_0, F(j))` and split spherical Hecke operators
+$`\operatorname{splitHeckeOperator}(\rho, u(x), \mathit{hu}(x), i)`. -/
 noncomputable def localSplitHeckeFamily
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n)) (L₀ : Subgroup H) (F : J → H → A)
@@ -100,7 +125,7 @@ noncomputable def localSplitHeckeFamily
   Sum.elim (fun j ↦ heckeOperator (ρ.comp a) L₀ (F j))
     (fun ⟨x, i⟩ ↦ ρ.splitHeckeOperator (u x) (hu x) i)
 
-/-- Evaluation of `localSplitHeckeFamily` at a local index `.inl j`. -/
+/-- Evaluation of {name}`localSplitHeckeFamily` at a local index {name}`Representation`. -/
 @[simp]
 theorem localSplitHeckeFamily_inl
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
@@ -109,7 +134,8 @@ theorem localSplitHeckeFamily_inl
     localSplitHeckeFamily ρ a L₀ F hu (.inl j) = heckeOperator (ρ.comp a) L₀ (F j) :=
   (rfl)
 
-/-- Evaluation of `localSplitHeckeFamily` at a split spherical index `.inr (x, i)`. -/
+/-- Evaluation of {name}`localSplitHeckeFamily` at a split spherical index {name}`Representation`.
+-/
 @[simp]
 theorem localSplitHeckeFamily_inr
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
@@ -118,8 +144,8 @@ theorem localSplitHeckeFamily_inr
     localSplitHeckeFamily ρ a L₀ F hu (.inr (x, i)) = ρ.splitHeckeOperator (u x) (hu x) i :=
   (rfl)
 
-/-- Restriction of `localSplitHeckeFamily` to the `L`-fixed vectors of `ρ`, given a stability
-witness `hmaps`. -/
+/-- Restriction of {name}`localSplitHeckeFamily` to the {lean}`L`-fixed vectors of {lean}`ρ`, given
+a stability witness {lean}`hmaps`. -/
 noncomputable def restrictLocalSplitHeckeFamily
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n))
@@ -131,7 +157,7 @@ noncomputable def restrictLocalSplitHeckeFamily
     (idx : J ⊕ X × ℕ) : Module.End A (weightSpace (ρ.comp L.subtype) 1) :=
   (localSplitHeckeFamily ρ a L₀ F hu idx).restrict (fun _ hv ↦ hmaps idx hv)
 
-/-- Evaluation of `restrictLocalSplitHeckeFamily` at any index `idx`. -/
+/-- Evaluation of {name}`restrictLocalSplitHeckeFamily` at any index {lean}`idx`. -/
 @[simp]
 theorem coe_restrictLocalSplitHeckeFamily_apply
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
@@ -146,7 +172,8 @@ theorem coe_restrictLocalSplitHeckeFamily_apply
       localSplitHeckeFamily ρ a L₀ F hu idx v := by
   rw [restrictLocalSplitHeckeFamily, LinearMap.coe_restrict_apply]
 
-/-- Specialize a stability witness for `localSplitHeckeFamily` to a local operator `.inl j`. -/
+/-- Specialize a stability witness for {name}`localSplitHeckeFamily` to a local operator
+{name}`Representation`. -/
 theorem mapsTo_heckeOperator_of_mapsTo_localSplitHeckeFamily
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
     {a : H →* finiteAdelicUnitaryGroup E (Fin n)}
@@ -160,7 +187,8 @@ theorem mapsTo_heckeOperator_of_mapsTo_localSplitHeckeFamily
       heckeOperator (ρ.comp a) L₀ (F j) v ∈ weightSpace (ρ.comp L.subtype) 1 :=
   fun _ hv ↦ localSplitHeckeFamily_inl ρ a L₀ F hu j ▸ hmaps (.inl j) hv
 
-/-- Specialize a stability witness for `localSplitHeckeFamily` to a split operator `.inr (x, i)`.
+/-- Specialize a stability witness for {name}`localSplitHeckeFamily` to a split operator
+{name}`Representation`.
 -/
 theorem mapsTo_splitHeckeOperator_of_mapsTo_localSplitHeckeFamily
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
@@ -175,7 +203,8 @@ theorem mapsTo_splitHeckeOperator_of_mapsTo_localSplitHeckeFamily
       ρ.splitHeckeOperator (u x) (hu x) i v ∈ weightSpace (ρ.comp L.subtype) 1 :=
   fun _ hv ↦ localSplitHeckeFamily_inr ρ a L₀ F hu x i ▸ hmaps (.inr (x, i)) hv
 
-/-- Endomorphism-level identification of `restrictLocalSplitHeckeFamily` at a local index `.inl j`.
+/-- Endomorphism-level identification of {name}`restrictLocalSplitHeckeFamily` at a local index
+{name}`Representation`.
 -/
 theorem restrictLocalSplitHeckeFamily_inl
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
@@ -193,8 +222,8 @@ theorem restrictLocalSplitHeckeFamily_inl
     simp only [coe_restrictLocalSplitHeckeFamily_apply, localSplitHeckeFamily_inl,
       LinearMap.coe_restrict_apply])
 
-/-- Endomorphism-level identification of `restrictLocalSplitHeckeFamily` at a split spherical index
-`.inr (x, i)`. -/
+/-- Endomorphism-level identification of {name}`restrictLocalSplitHeckeFamily` at a split spherical
+index {name}`Representation`. -/
 theorem restrictLocalSplitHeckeFamily_inr
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n))
@@ -211,8 +240,9 @@ theorem restrictLocalSplitHeckeFamily_inr
     simp only [coe_restrictLocalSplitHeckeFamily_apply, localSplitHeckeFamily_inr,
       LinearMap.coe_restrict_apply])
 
-/-- On a level `L` containing `K_{u x}` and integral at `{u x, (u x).conjPlace}`, the restricted
-split family operator at `.inr (x, i)` equals `ρ.splitHeckeOperatorRestrict`. -/
+/-- On a level {lean}`L` containing $`K_{u x}` and integral at
+$`\{u(x), \operatorname{conjPlace}(u(x))\}`, the restricted split family operator at
+$`\operatorname{inr}(x, i)` equals {lean}`ρ.splitHeckeOperatorRestrict`. -/
 theorem restrictLocalSplitHeckeFamily_inr_eq_splitHeckeOperatorRestrict
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n))
@@ -227,28 +257,31 @@ theorem restrictLocalSplitHeckeFamily_inr_eq_splitHeckeOperatorRestrict
       ρ.splitHeckeOperatorRestrict (hu x) h_sph hK i :=
   LinearMap.ext fun v ↦ Subtype.ext (by simp [coe_splitHeckeOperatorRestrict_apply])
 
-/-- Stability and pairwise commutation of `localSplitHeckeFamily` on the `L`-fixed vectors of
-`ρ`. -/
+/-- Stability and pairwise commutation of {name}`localSplitHeckeFamily` on the {lean}`L`-fixed
+vectors of {lean}`ρ`. -/
 structure IsCommutingLocalSplitHeckeFamily
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n))
     (L : Subgroup (finiteAdelicUnitaryGroup E (Fin n))) (L₀ : Subgroup H) (F : J → H → A)
     {u : X → HeightOneSpectrum (𝓞 E)} (hu : ∀ x : X, (u x).conjPlace ≠ u x) : Prop where
-  /-- Every operator in `localSplitHeckeFamily` preserves the `L`-fixed vectors. -/
+  /-- Every operator in {name}`localSplitHeckeFamily` preserves the {lean}`L`-fixed vectors. -/
   mapsTo_family (idx : J ⊕ X × ℕ) :
     Set.MapsTo (localSplitHeckeFamily ρ a L₀ F hu idx)
       (weightSpace (ρ.comp L.subtype) 1) (weightSpace (ρ.comp L.subtype) 1)
-  /-- The restrictions of `localSplitHeckeFamily` to the `L`-fixed vectors commute pairwise. -/
+  /-- The restrictions of {name}`localSplitHeckeFamily` to the {lean}`L`-fixed vectors commute
+  pairwise. -/
   commute_restrict (idx₁ idx₂ : J ⊕ X × ℕ) :
     Commute (restrictLocalSplitHeckeFamily ρ a L L₀ F hu mapsTo_family idx₁)
       (restrictLocalSplitHeckeFamily ρ a L L₀ F hu mapsTo_family idx₂)
 
-/-- Predicate on a relation `Rel` asserting that, for the restricted `localSplitHeckeFamily`
-determined by `hmaps`, `Rel` contains the base restricted local operators (with `φ = 1_B`), every
-related triple `(k, t, φ)` realizes `t` on `L`-fixed vectors by `(F k ∘ r) * (φ * 1_C)`, `Rel` is
-closed under left composition with the restricted local operator `T_{F i}` (moving `k` to `j` when
-`family (.inl i) * family (.inl k) = family (.inl j)`), and `Rel` is closed under left composition
-with the restricted split operator `T_{u x, m}` when `supportedOn {u x, (u x).conjPlace} ≤ C`. -/
+/-- Predicate on a relation {name}`Rel` asserting that, for the restricted
+{name}`localSplitHeckeFamily` determined by {lean}`hmaps`, {name}`Rel` contains the base restricted
+local operators (with $`\varphi = 1_B`), every related triple $`(k, t, \varphi)` realizes $`t` on
+{lean}`L`-fixed vectors by $`(F(k) \circ r) \cdot (\varphi \cdot 1_C)`, {name}`Rel` is closed under
+left composition with the restricted local operator $`T_{F i}` (moving $`k` to $`j` when
+$`\operatorname{family}(\operatorname{inl}(i)) \cdot \operatorname{family}(\operatorname{inl}(k)) = \operatorname{family}(\operatorname{inl}(j))`),
+and {name}`Rel` is closed under left composition with the restricted split operator $`T_{u x, m}`
+when $`\operatorname{supportedOn}(\{u(x), \operatorname{conjPlace}(u(x))\}) \le C`. -/
 structure IsLocalSplitHeckeRelation
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (a : H →* finiteAdelicUnitaryGroup E (Fin n))
@@ -261,27 +294,31 @@ structure IsLocalSplitHeckeRelation
         (weightSpace (ρ.comp L.subtype) 1) (weightSpace (ρ.comp L.subtype) 1))
     (Rel : J → Module.End A (weightSpace (ρ.comp L.subtype) 1) →
       (finiteAdelicUnitaryGroup E (Fin n) → A) → Prop) : Prop where
-  /-- The restricted local operator of index `k` is related to the indicator of `B`. -/
+  /-- The restricted local operator of index {lean}`k` is related to the indicator of {lean}`B`. -/
   base (k : J) :
     Rel k (restrictLocalSplitHeckeFamily ρ a L L₀ F hu hmaps (.inl k))
       ((B : Set (finiteAdelicUnitaryGroup E (Fin n))).indicator 1)
-  /-- Every related triple realizes `t` as the Hecke operator of `(F k ∘ r) * (φ * 1_C)`. -/
+  /-- Every related triple realizes {lean}`t` as the Hecke operator of
+  $`(F(k) \circ r) \cdot (\varphi \cdot 1_C)`. -/
   isHeckeOperatorOf {k : J} {t : Module.End A (weightSpace (ρ.comp L.subtype) 1)}
       {φ : finiteAdelicUnitaryGroup E (Fin n) → A} (h : Rel k t φ) :
     IsHeckeOperatorOf ρ L t
       ((F k ∘ r) * (φ * (C : Set (finiteAdelicUnitaryGroup E (Fin n))).indicator 1))
-  /-- Composing with a restricted local operator `T_{F i}` updates the local index whenever the
-  restricted family satisfies `family (.inl i) * family (.inl k) = family (.inl j)`. -/
+  /-- Composing with a restricted local operator $`T_{F i}` updates the local index whenever the
+  restricted family satisfies
+  $`\operatorname{family}(\operatorname{inl}(i)) \cdot \operatorname{family}(\operatorname{inl}(k)) = \operatorname{family}(\operatorname{inl}(j))`.
+-/
   mul_local {k : J} {t : Module.End A (weightSpace (ρ.comp L.subtype) 1)}
       {φ : finiteAdelicUnitaryGroup E (Fin n) → A} (h : Rel k t φ) {i j : J}
       (hprod : restrictLocalSplitHeckeFamily ρ a L L₀ F hu hmaps (.inl i) *
         restrictLocalSplitHeckeFamily ρ a L L₀ F hu hmaps (.inl k) =
         restrictLocalSplitHeckeFamily ρ a L L₀ F hu hmaps (.inl j)) :
     Rel j (restrictLocalSplitHeckeFamily ρ a L L₀ F hu hmaps (.inl i) * t) φ
-  /-- Composing with the restricted split operator `T_{u x, m}` updates `φ` to `T_{u x, m} φ` in
-  the `funLeft` representation (the sum of left translates over the chosen `q.out` local coset
-  representatives, as in `IsHeckeOperatorOf.splitHeckeOperator_mul`), provided every element
-  supported on `{u x, (u x).conjPlace}` lies in `C`. -/
+  /-- Composing with the restricted split operator $`T_{u x, m}` updates {lean}`φ` to
+  $`T_{u x, m} \varphi` in the {name}`funLeft` representation (the sum of left translates over the
+  chosen {name}`Quotient.out` of $`q` local coset representatives, as in
+  {name}`IsHeckeOperatorOf.splitHeckeOperator_mul`), provided every element supported on
+  $`\{u(x), \operatorname{conjPlace}(u(x))\}` lies in {lean}`C`. -/
   mul_split {k : J} {t : Module.End A (weightSpace (ρ.comp L.subtype) 1)}
       {φ : finiteAdelicUnitaryGroup E (Fin n) → A} (h : Rel k t φ) (x : X) (m : ℕ)
       (hC : supportedOn E (Fin n) {u x, (u x).conjPlace} ≤ C) :
@@ -313,12 +350,12 @@ private lemma commute_restrictLocalSplitHeckeFamily_inr_inl
     (commute_splitHeckeOperator_heckeOperator_of_mem_supportedOn ρ (hu x)
       (fun h _ ↦ supportedOn_mono h_sub_compl (h_retract.map_mem_supportedOn h)) m) _ _
 
-/-- **Commuting local and spherical Hecke family.** Given a local retraction `(a, r)` at `S`,
-subgroups `L ≤ G_f` and `L₀ ≤ H` with `L₀ ≤ L.comap a`, `L ≤ L₀.comap r`, and `L` integral at
-`{u x, (u x).conjPlace}`, `L₀`-bi-invariant functions `F j` whose local Hecke operators commute
-on `L`-fixed vectors, and split places `u x` outside `S ∪ conjPlace ⁻¹' S` with `K_{u x} ≤ L`,
-the local and spherical split Hecke operators preserve the `L`-fixed vectors and commute pairwise
-there. -/
+/-- *Commuting local and spherical Hecke family.* Given a local retraction $`(a, r)` at {lean}`S`,
+subgroups $`L \le G_f` and $`L_0 \le H` with {lean}`L₀ ≤ L.comap a`, {lean}`L ≤ L₀.comap r`, and
+{lean}`L` integral at $`\{u(x), \operatorname{conjPlace}(u(x))\}`, {lean}`L₀`-bi-invariant functions
+$`F(j)` whose local Hecke operators commute on {lean}`L`-fixed vectors, and split places $`u(x)`
+outside {lean}`S ∪ conjPlace ⁻¹' S` with $`K_{u x} \le L`, the local and spherical split Hecke
+operators preserve the {lean}`L`-fixed vectors and commute pairwise there. -/
 theorem isCommutingLocalSplitHeckeFamily_of_isLocalRetraction
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
     {S : Set (HeightOneSpectrum (𝓞 E))}
@@ -369,12 +406,13 @@ theorem isCommutingLocalSplitHeckeFamily_of_isLocalRetraction
     exact commute_splitHeckeOperatorRestrict (hu x) (hu y) (h_sph x) (hK x) (h_sph y)
       (hK y) m m'
 
-/-- **Existence of the Hecke function realization relation from stability.** Given a local
-retraction `(a, r)` at `S`, `L = L₀.comap r ⊓ (B ⊓ C)` with `a(H) ≤ B ⊓ C`, right `L₀`-invariant
-functions `F j` of finite coset support, split places `u x ∉ S ∪ conjPlace ⁻¹' S`, and a
-stability witness `hmaps` for `localSplitHeckeFamily` on `L`-fixed vectors (with no assumption that
-the local operators commute with one another), there is a relation `Rel` satisfying
-`IsLocalSplitHeckeRelation`. -/
+/-- *Existence of the Hecke function realization relation from stability.* Given a local retraction
+$`(a, r)` at {lean}`S`, {lean}`L = L₀.comap r ⊓ (B ⊓ C)` with $`a(H) \le B \sqcap C`, right
+{lean}`L₀`-invariant functions $`F(j)` of finite coset support, split places
+$`u(x) \notin S \cup \operatorname{conjPlace}^{-1}(S)`, and a stability witness {lean}`hmaps` for
+{name}`localSplitHeckeFamily` on {lean}`L`-fixed vectors (with no assumption that the local
+operators commute with one another), there is a relation {name}`Rel` satisfying
+{name}`IsLocalSplitHeckeRelation`. -/
 theorem exists_isLocalSplitHeckeRelation_of_mapsTo
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
     {S : Set (HeightOneSpectrum (𝓞 E))}
@@ -428,12 +466,12 @@ theorem exists_isLocalSplitHeckeRelation_of_mapsTo
     rw [mul_assoc, mul_comm ((C : Set (finiteAdelicUnitaryGroup E (Fin n))).indicator 1)] at hstep
     exact hstep
 
-/-- **Existence of a commuting family and Hecke function realization relation.** Under the
-hypotheses of `isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`, with `L₀ ≤ L.comap a` and
-`L ≤ L₀.comap r` replaced by `L = L₀.comap r ⊓ (B ⊓ C)` and `a(H) ≤ B ⊓ C` and assuming each
-`F j` has finite coset support, there is a commuting family witness `hfam` and a relation `Rel`
-satisfying `IsLocalSplitHeckeRelation` for the restricted `localSplitHeckeFamily` on the
-`L`-fixed vectors of `ρ`. -/
+/-- *Existence of a commuting family and Hecke function realization relation.* Under the hypotheses
+of {name}`isCommutingLocalSplitHeckeFamily_of_isLocalRetraction`, with {lean}`L₀ ≤ L.comap a` and
+{lean}`L ≤ L₀.comap r` replaced by {lean}`L = L₀.comap r ⊓ (B ⊓ C)` and $`a(H) \le B \sqcap C` and
+assuming each $`F(j)` has finite coset support, there is a commuting family witness hfam and a
+relation {name}`Rel` satisfying {name}`IsLocalSplitHeckeRelation` for the restricted
+{name}`localSplitHeckeFamily` on the {lean}`L`-fixed vectors of {lean}`ρ`. -/
 theorem exists_isLocalSplitHeckeRelation
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
     {S : Set (HeightOneSpectrum (𝓞 E))}

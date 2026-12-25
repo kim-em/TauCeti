@@ -7,32 +7,42 @@ module
 
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.Analysis.Real.Pi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class number one from a small discriminant
 
 Minkowski's bound, in the form of Mathlib's
-`NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt`, makes `𝓞 K` a principal ideal
-domain as soon as `|discr K| < (2 (π/4)^{r₂} nⁿ/n!)²`, where `n = [K : ℚ]` and `r₂` is the
-number of complex places. In degree two the right-hand side is `16` for `r₂ = 0` and `π² > 9`
-for `r₂ = 1`; in degree three it is `81` for `r₂ = 0` and `(9π/4)² > 49` for `r₂ = 1`. This
-file records the integer thresholds: a quadratic field with `|discr K| ≤ 9`, a real quadratic
-field with `|discr K| ≤ 15`, and a cubic field with `|discr K| ≤ 49` have class number `1`.
+{name}`NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt`, makes $`\mathcal{O} K` a
+principal ideal domain as soon as
+$`|\operatorname{discr} K| < \left(2 (\pi/4)^{r_2} n^n/n!\right)^2`, where $`n = [K : \mathbb{Q}]`
+and $`r_2` is the number of complex places. In degree two the right-hand side is $`16` for
+$`r_2 = 0` and $`\pi^2 > 9` for $`r_2 = 1`; in degree three it is $`81` for $`r_2 = 0` and
+$`(9\pi/4)^2 > 49` for $`r_2 = 1`. This file records the integer thresholds: a quadratic field with
+$`|\operatorname{discr} K| \le 9`, a real quadratic field with $`|\operatorname{discr} K| \le 15`,
+and a cubic field with $`|\operatorname{discr} K| \le 49` have class number $`1`.
 
-The proofs follow the pattern of Mathlib's `IsCyclotomicExtension.Rat.three_pid` and `five_pid`
-in `Mathlib.NumberTheory.NumberField.Cyclotomic.PID`, with the discriminant bounded by an
-integer instead of computed; the two signature-independent results split into the cases
-`r₂ = 0` and `r₂ = 1`, and the real quadratic result fixes `r₂ = 0`.
+The proofs follow the pattern of Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.PID")}`IsCyclotomicExtension.Rat.three_pid`
+and
+{name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.PID") (full := IsCyclotomicExtension.Rat.five_pid)}`five_pid`
+in {module -checked}`Mathlib.NumberTheory.NumberField.Cyclotomic.PID`, with the discriminant bounded
+by an integer instead of computed; the two signature-independent results split into the cases
+$`r_2 = 0` and $`r_2 = 1`, and the real quadratic result fixes $`r_2 = 0`.
 
 ## Main results
 
-* `TauCeti.NumberField.isPrincipalIdealRing_of_finrank_eq_two_of_natAbs_discr_le_nine`: a
-  quadratic field with `|discr K| ≤ 9` has `𝓞 K` a principal ideal domain.
-* `isPrincipalIdealRing_of_finrank_eq_two_of_nrComplexPlaces_eq_zero_of_natAbs_discr_le_fifteen`
-  (in the same namespace): a real quadratic field with `|discr K| ≤ 15` has `𝓞 K` a principal
-  ideal domain.
-* `TauCeti.NumberField.isPrincipalIdealRing_of_finrank_eq_three_of_natAbs_discr_le_forty_nine`:
-  a cubic field with `|discr K| ≤ 49` has `𝓞 K` a principal ideal domain.
+* {forward}`TauCeti.NumberField.isPrincipalIdealRing_of_finrank_eq_two_of_natAbs_discr_le_nine`: a
+  quadratic field with $`|\operatorname{discr} K| \le 9` has $`\mathcal{O} K` a principal ideal
+  domain.
+* {forward (full := TauCeti.NumberField.isPrincipalIdealRing_of_finrank_eq_two_of_nrComplexPlaces_eq_zero_of_natAbs_discr_le_fifteen)}`isPrincipalIdealRing_of_finrank_eq_two_of_nrComplexPlaces_eq_zero_of_natAbs_discr_le_fifteen`
+  (in the same namespace): a real quadratic field with $`|\operatorname{discr} K| \le 15` has
+  $`\mathcal{O} K` a principal ideal domain.
+* {forward}`TauCeti.NumberField.isPrincipalIdealRing_of_finrank_eq_three_of_natAbs_discr_le_forty_nine`:
+  a cubic field with $`|\operatorname{discr} K| \le 49` has $`\mathcal{O} K` a principal ideal
+  domain.
 -/
 
 public section
@@ -43,9 +53,10 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Quadratic fields of discriminant at most `9` in absolute value have class number `1`.**
-Minkowski's bound `(4/π)^{r₂} · √|discr K| / 2` is below `2` when `|discr K| < 16` for real `K`
-and when `|discr K| < π²` for imaginary `K`; `9` is below both thresholds. -/
+/-- *Quadratic fields of discriminant at most $`9` in absolute value have class number $`1`.*
+Minkowski's bound $`(4/\pi)^{r_2} \cdot \sqrt{|\operatorname{discr} K|} / 2` is below $`2` when
+{lean}`|discr K| < 16` for real {lean}`K` and when $`|\operatorname{discr} K| < \pi^2` for imaginary
+{lean}`K`; $`9` is below both thresholds. -/
 theorem isPrincipalIdealRing_of_finrank_eq_two_of_natAbs_discr_le_nine
     (hfin : Module.finrank ℚ K = 2) (hdisc : (discr K).natAbs ≤ 9) :
     IsPrincipalIdealRing (𝓞 K) := by
@@ -58,8 +69,8 @@ theorem isPrincipalIdealRing_of_finrank_eq_two_of_natAbs_discr_le_nine
   · rw [hfin, hr]
     exact h9.trans_lt (by norm_num [Nat.factorial]; nlinarith [pi_gt_three])
 
-/-- **Real quadratic fields of discriminant at most `15` have class number `1`.** Minkowski's
-bound `√|discr K| / 2` is below `2` when `|discr K| < 16`. -/
+/-- *Real quadratic fields of discriminant at most $`15` have class number $`1`.* Minkowski's
+bound {lean}`√|discr K| / 2` is below $`2` when {lean}`|discr K| < 16`. -/
 theorem isPrincipalIdealRing_of_finrank_eq_two_of_nrComplexPlaces_eq_zero_of_natAbs_discr_le_fifteen
     (hfin : Module.finrank ℚ K = 2) (hr : nrComplexPlaces K = 0)
     (hdisc : (discr K).natAbs ≤ 15) : IsPrincipalIdealRing (𝓞 K) := by
@@ -68,9 +79,10 @@ theorem isPrincipalIdealRing_of_finrank_eq_two_of_nrComplexPlaces_eq_zero_of_nat
   rw [hfin, hr]
   exact h15.trans_lt (by norm_num)
 
-/-- **Cubic fields of discriminant at most `49` in absolute value have class number `1`.**
-Minkowski's bound `(4/π)^{r₂} · (2/9) · √|discr K|` is below `2` when `|discr K| < 81` for
-totally real `K` and when `|discr K| < (9π/4)²` for `K` with a complex place; `49` is below both
+/-- *Cubic fields of discriminant at most $`49` in absolute value have class number $`1`.*
+Minkowski's bound $`(4/\pi)^{r_2} \cdot (2/9) \cdot \sqrt{|\operatorname{discr} K|}` is below $`2`
+when {lean}`|discr K| < 81` for totally real {lean}`K` and when
+$`|\operatorname{discr} K| < (9\pi/4)^2` for {lean}`K` with a complex place; $`49` is below both
 thresholds. -/
 theorem isPrincipalIdealRing_of_finrank_eq_three_of_natAbs_discr_le_forty_nine
     (hfin : Module.finrank ℚ K = 3) (hdisc : (discr K).natAbs ≤ 49) :

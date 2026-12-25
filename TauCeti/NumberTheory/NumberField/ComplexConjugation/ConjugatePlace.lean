@@ -11,61 +11,67 @@ import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 import TauCeti.NumberTheory.NumberField.CMField.Extension
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate and self-conjugate places
 
-Let `K` be a number field. Two finite places `v, v'` of `K` are **conjugate** if, for every CM
-subfield `E` of `K`, the complex conjugation `c_E` of `E` carries the place of `E` below `v` to
-the place of `E` below `v'`; a place is **self-conjugate** if it is conjugate to itself (Betts–Stix,
-Definition 2.17). This is the condition on a place `v` above `p` under which the Hodge–Tate weight
-of a `ℚₚ^×`-valued character of `G_K`, pure of weight `n`, is forced to be `n / 2`.
+Let $`K` be a number field. Two finite places $`v, v'` of $`K` are *conjugate* if, for every CM
+subfield $`E` of $`K`, the complex conjugation $`c_E` of $`E` carries the place of $`E` below $`v`
+to the place of $`E` below $`v'`; a place is *self-conjugate* if it is conjugate to itself
+(Betts–Stix, Definition 2.17). This is the condition on a place $`v` above $`p` under which the
+Hodge–Tate weight of a $`\mathbb{Q}_p^\times`-valued character of $`G_K`, pure of weight $`n`, is
+forced to be $`n / 2`.
 
 Conjugacy is tested on every CM subfield, but it suffices to test it on the largest one: the CM
-subfields of `K` lie in the largest totally real or CM subfield `E_K`
-(`TauCeti.NumberField.maximalRealOrCMSubfield`), and contracting a prime from a CM field to a CM
-subfield intertwines the two complex conjugations (`NumberField.IsCMField.under_complexConj_smul`).
-So if `K` has no CM subfield, any two finite places are conjugate, and otherwise `v, v'` are
-conjugate exactly when `c_{E_K}` carries the place of `E_K` below `v` to the one below `v'`
-(Betts–Stix, Remark 2.18). Combined with the description of friendly places through complex
-conjugation (`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_complexConj_smul_eq`), the friendly
-places of Lawrence–Venkatesh are exactly the self-conjugate places unramified over `ℚ`.
+subfields of $`K` lie in the largest totally real or CM subfield $`E_K`
+({name}`TauCeti.NumberField.maximalRealOrCMSubfield`), and contracting a prime from a CM field to a
+CM subfield intertwines the two complex conjugations
+({name}`NumberField.IsCMField.under_complexConj_smul`). So if $`K` has no CM subfield, any two
+finite places are conjugate, and otherwise $`v, v'` are conjugate exactly when $`c_{E_K}` carries
+the place of $`E_K` below $`v` to the one below $`v'` (Betts–Stix, Remark 2.18). Combined with the
+description of friendly places through complex conjugation
+({name}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_complexConj_smul_eq`), the friendly places
+of Lawrence–Venkatesh are exactly the self-conjugate places unramified over $`\mathbb{Q}`.
 
-Conjugacy is symmetric but not reflexive: in `ℚ(i)` the two places above `5` are exchanged by
-complex conjugation, so they are conjugate to each other while neither is self-conjugate.
+Conjugacy is symmetric but not reflexive: in $`\mathbb{Q}(i)` the two places above $`5` are
+exchanged by complex conjugation, so they are conjugate to each other while neither is
+self-conjugate.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.IsConjugate v v'`: the finite places `v, v'` of `K` are
-  conjugate.
-* `IsDedekindDomain.HeightOneSpectrum.IsSelfConjugate v`: the finite place `v` of `K` is
-  self-conjugate.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsConjugate` $`v` $`v'`: the finite places $`v, v'`
+  of $`K` are conjugate.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsSelfConjugate` $`v`: the finite place $`v` of $`K`
+  is self-conjugate.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.IsConjugate.symm`: conjugacy of places is symmetric.
-* `IsDedekindDomain.HeightOneSpectrum.isConjugate_of_forall_not_isCMField`: if `K` has no CM
-  subfield, any two places are conjugate, so every place is self-conjugate; in particular this
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsConjugate.symm`: conjugacy of places is symmetric.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isConjugate_of_forall_not_isCMField`: if $`K` has no
+  CM subfield, any two places are conjugate, so every place is self-conjugate; in particular this
   holds for totally real fields and fields of odd degree.
-* `IsDedekindDomain.HeightOneSpectrum.isConjugate_iff_complexConj_smul_eq`: if `E_K` is CM,
-  conjugacy is tested on `E_K` alone, and
-  `IsDedekindDomain.HeightOneSpectrum.isSelfConjugate_iff_complexConj_smul_eq`: `v` is
-  self-conjugate exactly when `c_{E_K}` fixes the place of `E_K` below `v`.
-* `IsDedekindDomain.HeightOneSpectrum.isConjugate_iff_complexConj_smul_eq_of_isCMField`: in a CM
-  field `K`, `v, v'` are conjugate exactly when `c_K v = v'`.
-* `IsDedekindDomain.HeightOneSpectrum.infinite_setOf_isSelfConjugate`: every number field has
-  infinitely many self-conjugate places, by the Chebotarev density theorem when it has a CM
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isConjugate_iff_complexConj_smul_eq`: if $`E_K` is
+  CM, conjugacy is tested on $`E_K` alone, and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.isSelfConjugate_iff_complexConj_smul_eq`: $`v` is
+  self-conjugate exactly when $`c_{E_K}` fixes the place of $`E_K` below $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isConjugate_iff_complexConj_smul_eq_of_isCMField`: in
+  a CM field $`K`, $`v, v'` are conjugate exactly when $`c_K v = v'`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.infinite_setOf_isSelfConjugate`: every number field
+  has infinitely many self-conjugate places, by the Chebotarev density theorem when it has a CM
   subfield.
-* `IsDedekindDomain.HeightOneSpectrum.IsConjugate.of_liesOver`: conjugacy descends along any
-  extension of number fields `F → K`, and so does self-conjugacy.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_ramificationIdx_eq_one_and_isSelfConjugate`:
-  a place is friendly exactly when it is unramified over `ℚ` and self-conjugate.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsConjugate.of_liesOver`: conjugacy descends along
+  any extension of number fields $`F \to K`, and so does self-conjugacy.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_ramificationIdx_eq_one_and_isSelfConjugate`:
+  a place is friendly exactly when it is unramified over $`\mathbb{Q}` and self-conjugate.
 
 ## References
 
-* L. A. Betts and J. Stix, *Galois sections and p-adic period mappings*, Definition 2.17 and
+* L. A. Betts and J. Stix, _Galois sections and p-adic period mappings_, Definition 2.17 and
   Remark 2.18.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4,
   Definition 2.7.
 -/
 
@@ -79,21 +85,21 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Two finite places `v, v'` of a number field `K` are **conjugate** if, for every CM subfield
-`E` of `K`, the complex conjugation of `E` carries the place of `E` below `v` to the place of `E`
-below `v'` (Betts–Stix, Definition 2.17). If `K` has no CM subfield, any two places are
-conjugate. -/
+/-- Two finite places $`v, v'` of a number field {lean}`K` are *conjugate* if, for every CM subfield
+$`E` of {lean}`K`, the complex conjugation of $`E` carries the place of $`E` below {lean}`v` to the
+place of $`E` below {lean}`v'` (Betts–Stix, Definition 2.17). If {lean}`K` has no CM subfield, any
+two places are conjugate. -/
 def IsConjugate (v v' : HeightOneSpectrum (𝓞 K)) : Prop :=
   ∀ (E : Subfield K) [IsCMField E],
     IsCMField.complexConj E • v.asIdeal.under (𝓞 E) = v'.asIdeal.under (𝓞 E)
 
-/-- A finite place `v` of a number field `K` is **self-conjugate** if it is conjugate to itself:
-for every CM subfield `E` of `K`, the complex conjugation of `E` fixes the place of `E` below
-`v` (Betts–Stix, Definition 2.17). -/
+/-- A finite place {lean}`v` of a number field {lean}`K` is *self-conjugate* if it is conjugate to
+itself: for every CM subfield $`E` of {lean}`K`, the complex conjugation of $`E` fixes the place of
+$`E` below {lean}`v` (Betts–Stix, Definition 2.17). -/
 def IsSelfConjugate (v : HeightOneSpectrum (𝓞 K)) : Prop :=
   IsConjugate v v
 
-/-- Unfolding lemma for `IsConjugate`. -/
+/-- Unfolding lemma for {name}`IsConjugate`. -/
 theorem isConjugate_iff {v v' : HeightOneSpectrum (𝓞 K)} :
     IsConjugate v v' ↔ ∀ (E : Subfield K) [IsCMField E],
       IsCMField.complexConj E • v.asIdeal.under (𝓞 E) = v'.asIdeal.under (𝓞 E) :=
@@ -104,7 +110,7 @@ theorem isSelfConjugate_iff_isConjugate {v : HeightOneSpectrum (𝓞 K)} :
     IsSelfConjugate v ↔ IsConjugate v v :=
   Iff.rfl
 
-/-- **Conjugacy of places is symmetric.** -/
+/-- *Conjugacy of places is symmetric.* -/
 @[symm]
 theorem IsConjugate.symm {v v' : HeightOneSpectrum (𝓞 K)} (h : IsConjugate v v') :
     IsConjugate v' v := fun E _ ↦ by
@@ -115,24 +121,25 @@ theorem IsConjugate.symm {v v' : HeightOneSpectrum (𝓞 K)} (h : IsConjugate v 
 theorem isConjugate_comm {v v' : HeightOneSpectrum (𝓞 K)} : IsConjugate v v' ↔ IsConjugate v' v :=
   ⟨IsConjugate.symm, IsConjugate.symm⟩
 
-/-- **Fields without CM subfields.** If `K` has no CM subfield, any two finite places of `K` are
-conjugate. -/
+/-- *Fields without CM subfields.* If {lean}`K` has no CM subfield, any two finite places of
+{lean}`K` are conjugate. -/
 theorem isConjugate_of_forall_not_isCMField (hK : ∀ E : Subfield K, ¬IsCMField E)
     (v v' : HeightOneSpectrum (𝓞 K)) : IsConjugate v v' :=
   fun E hE ↦ (hK E hE).elim
 
-/-- If `K` has no CM subfield, every finite place of `K` is self-conjugate. -/
+/-- If {lean}`K` has no CM subfield, every finite place of {lean}`K` is self-conjugate. -/
 theorem isSelfConjugate_of_forall_not_isCMField (hK : ∀ E : Subfield K, ¬IsCMField E)
     (v : HeightOneSpectrum (𝓞 K)) : IsSelfConjugate v :=
   isConjugate_of_forall_not_isCMField hK v v
 
-/-- If `E_K` is not CM, then `K` has no CM subfield, so any two finite places are conjugate. -/
+/-- If $`E_K` is not CM, then {lean}`K` has no CM subfield, so any two finite places are conjugate.
+-/
 theorem isConjugate_of_not_isCMField (hK : ¬IsCMField (maximalRealOrCMSubfield K))
     (v v' : HeightOneSpectrum (𝓞 K)) : IsConjugate v v' :=
   isConjugate_of_forall_not_isCMField
     (fun E hE ↦ hK (isCMField_maximalRealOrCMSubfield_iff_exists.mpr ⟨E, hE⟩)) v v'
 
-/-- **Totally real fields.** In a totally real field any two finite places are conjugate. -/
+/-- *Totally real fields.* In a totally real field any two finite places are conjugate. -/
 @[simp]
 theorem isConjugate_of_isTotallyReal [IsTotallyReal K] (v v' : HeightOneSpectrum (𝓞 K)) :
     IsConjugate v v' := by
@@ -141,34 +148,34 @@ theorem isConjugate_of_isTotallyReal [IsTotallyReal K] (v v' : HeightOneSpectrum
     IsTotallyReal.maximalRealSubfield_eq_top] at h
   exact h maximalRealOrCMSubfield_eq_top_of_isTotallyReal
 
-/-- **Fields of odd degree.** A number field of odd degree over `ℚ`, for instance `ℚ(2^(1/3))`,
-has no CM subfield, so any two of its finite places are conjugate. -/
+/-- *Fields of odd degree.* A number field of odd degree over $`\mathbb{Q}`, for instance
+$`\mathbb{Q}(2^{1/3})`, has no CM subfield, so any two of its finite places are conjugate. -/
 theorem isConjugate_of_odd_finrank (h : Odd (Module.finrank ℚ K))
     (v v' : HeightOneSpectrum (𝓞 K)) : IsConjugate v v' :=
   isConjugate_of_not_isCMField (fun hK ↦
     isCMField_maximalRealOrCMSubfield_iff_ne_maximalRealSubfield.mp hK
       (maximalRealOrCMSubfield_eq_maximalRealSubfield_of_odd h)) v v'
 
-/-- If `E_K` is not CM, every finite place of `K` is self-conjugate. -/
+/-- If $`E_K` is not CM, every finite place of {lean}`K` is self-conjugate. -/
 theorem isSelfConjugate_of_not_isCMField (hK : ¬IsCMField (maximalRealOrCMSubfield K))
     (v : HeightOneSpectrum (𝓞 K)) : IsSelfConjugate v :=
   isConjugate_of_not_isCMField hK v v
 
-/-- In a totally real field, for instance `ℚ`, every finite place is self-conjugate. -/
+/-- In a totally real field, for instance $`\mathbb{Q}`, every finite place is self-conjugate. -/
 @[simp]
 theorem isSelfConjugate_of_isTotallyReal [IsTotallyReal K] (v : HeightOneSpectrum (𝓞 K)) :
     IsSelfConjugate v :=
   isConjugate_of_isTotallyReal v v
 
-/-- In a number field of odd degree over `ℚ`, every finite place is self-conjugate. -/
+/-- In a number field of odd degree over $`\mathbb{Q}`, every finite place is self-conjugate. -/
 theorem isSelfConjugate_of_odd_finrank (h : Odd (Module.finrank ℚ K))
     (v : HeightOneSpectrum (𝓞 K)) : IsSelfConjugate v :=
   isConjugate_of_odd_finrank h v v
 
-/-- **Conjugacy is tested on the largest CM subfield.** If the largest totally real or CM
-subfield `E_K` of `K` is CM, two finite places `v, v'` of `K` are conjugate exactly when the
-complex conjugation of `E_K` carries the place of `E_K` below `v` to the place below `v'`
-(Betts–Stix, Remark 2.18). -/
+/-- *Conjugacy is tested on the largest CM subfield.* If the largest totally real or CM subfield
+$`E_K` of {lean}`K` is CM, two finite places $`v, v'` of {lean}`K` are conjugate exactly when the
+complex conjugation of $`E_K` carries the place of $`E_K` below {lean}`v` to the place below
+{lean}`v'` (Betts–Stix, Remark 2.18). -/
 theorem isConjugate_iff_complexConj_smul_eq [IsCMField (maximalRealOrCMSubfield K)]
     {v v' : HeightOneSpectrum (𝓞 K)} :
     IsConjugate v v' ↔ IsCMField.complexConj (maximalRealOrCMSubfield K) •
@@ -180,9 +187,9 @@ theorem isConjugate_iff_complexConj_smul_eq [IsCMField (maximalRealOrCMSubfield 
   have : IsScalarTower E (maximalRealOrCMSubfield K) K := .of_algebraMap_eq fun _ ↦ rfl
   exact IsCMField.complexConj_smul_under_eq_of_isScalarTower h
 
-/-- **Self-conjugacy through the largest CM subfield.** If `E_K` is CM, a finite place `v` of `K`
-is self-conjugate exactly when the complex conjugation of `E_K` fixes the place of `E_K` below
-`v` (Betts–Stix, Remark 2.18). -/
+/-- *Self-conjugacy through the largest CM subfield.* If $`E_K` is CM, a finite place {lean}`v` of
+{lean}`K` is self-conjugate exactly when the complex conjugation of $`E_K` fixes the place of $`E_K`
+below {lean}`v` (Betts–Stix, Remark 2.18). -/
 theorem isSelfConjugate_iff_complexConj_smul_eq [IsCMField (maximalRealOrCMSubfield K)]
     {v : HeightOneSpectrum (𝓞 K)} :
     IsSelfConjugate v ↔ IsCMField.complexConj (maximalRealOrCMSubfield K) •
@@ -190,9 +197,9 @@ theorem isSelfConjugate_iff_complexConj_smul_eq [IsCMField (maximalRealOrCMSubfi
         v.asIdeal.under (𝓞 (maximalRealOrCMSubfield K)) :=
   isConjugate_iff_complexConj_smul_eq
 
-/-- **Every number field has infinitely many self-conjugate finite places** (Betts–Stix,
-Remark 2.18). If `K` has a CM subfield, this comes from the Chebotarev density theorem for
-`E_K / E_K⁺`. -/
+/-- *Every number field has infinitely many self-conjugate finite places* (Betts–Stix,
+Remark 2.18). If {lean}`K` has a CM subfield, this comes from the Chebotarev density theorem for
+$`E_K / E_K^+`. -/
 theorem infinite_setOf_isSelfConjugate :
     {v : HeightOneSpectrum (𝓞 K) | IsSelfConjugate v}.Infinite := by
   -- Without a CM subfield every place is self-conjugate. Otherwise, by the Chebotarev density
@@ -227,8 +234,8 @@ theorem infinite_setOf_isSelfConjugate :
     rw [← Ideal.under_under (B := 𝓞 E) P, ← Ideal.LiesOver.over (P := P) (p := Q),
       ← Ideal.LiesOver.over (P := Q) (p := 𝔭.asIdeal)]
 
-/-- **Conjugate places of a CM field.** In a CM field `K`, two finite places `v, v'` are
-conjugate exactly when complex conjugation carries `v` to `v'`. -/
+/-- *Conjugate places of a CM field.* In a CM field {lean}`K`, two finite places $`v, v'` are
+conjugate exactly when complex conjugation carries {lean}`v` to {lean}`v'`. -/
 theorem isConjugate_iff_complexConj_smul_eq_of_isCMField [IsCMField K]
     {v v' : HeightOneSpectrum (𝓞 K)} :
     IsConjugate v v' ↔ IsCMField.complexConj K • v.asIdeal = v'.asIdeal := by
@@ -238,15 +245,16 @@ theorem isConjugate_iff_complexConj_smul_eq_of_isCMField [IsCMField K]
     (RingOfIntegers.algebraMap_surjective_of_eq_top maximalRealOrCMSubfield_eq_top_of_isCMField) ?_
   exact (IsCMField.under_complexConj_smul v.asIdeal).trans (h _)
 
-/-- **Self-conjugate places of a CM field.** In a CM field `K`, a finite place is self-conjugate
+/-- *Self-conjugate places of a CM field.* In a CM field {lean}`K`, a finite place is self-conjugate
 exactly when complex conjugation fixes it. -/
 theorem isSelfConjugate_iff_complexConj_smul_eq_of_isCMField [IsCMField K]
     {v : HeightOneSpectrum (𝓞 K)} :
     IsSelfConjugate v ↔ IsCMField.complexConj K • v.asIdeal = v.asIdeal :=
   isConjugate_iff_complexConj_smul_eq_of_isCMField
 
-/-- **Conjugacy descends to subfields.** Let `F → K` be an extension of number fields and
-`w, w'` the places of `F` below conjugate places `v, v'` of `K`. Then `w, w'` are conjugate. -/
+/-- *Conjugacy descends to subfields.* Let $`F \to K` be an extension of number fields and $`w, w'`
+the places of {lean}`F` below conjugate places $`v, v'` of {lean}`K`. Then $`w, w'` are conjugate.
+-/
 theorem IsConjugate.of_liesOver {F : Type*} [Field F] [NumberField F] [Algebra F K]
     {v v' : HeightOneSpectrum (𝓞 K)} (h : IsConjugate v v') (w w' : HeightOneSpectrum (𝓞 F))
     [v.asIdeal.LiesOver w.asIdeal] [v'.asIdeal.LiesOver w'.asIdeal] : IsConjugate w w' := by
@@ -265,16 +273,16 @@ theorem IsConjugate.of_liesOver {F : Type*} [Field F] [NumberField F] [Algebra F
     Ideal.LiesOver.over (P := v'.asIdeal) (p := w'.asIdeal), Ideal.under_under, Ideal.under_under]
   exact IsCMField.complexConj_smul_under_eq_of_isScalarTower (h E')
 
-/-- **Self-conjugacy descends to subfields.** For an extension of number fields `F → K`, the
-place of `F` below a self-conjugate place of `K` is self-conjugate. -/
+/-- *Self-conjugacy descends to subfields.* For an extension of number fields $`F \to K`, the
+place of {lean}`F` below a self-conjugate place of {lean}`K` is self-conjugate. -/
 theorem IsSelfConjugate.of_liesOver {F : Type*} [Field F] [NumberField F] [Algebra F K]
     {v : HeightOneSpectrum (𝓞 K)} (h : IsSelfConjugate v) (w : HeightOneSpectrum (𝓞 F))
     [v.asIdeal.LiesOver w.asIdeal] : IsSelfConjugate w :=
   IsConjugate.of_liesOver h w w
 
-/-- **Friendly places are the self-conjugate places unramified over `ℚ`.** A finite place `v` of
-`K` is friendly in the sense of Lawrence–Venkatesh if and only if it is unramified over `ℚ` and
-self-conjugate (Betts–Stix, Remark 2.18). -/
+/-- *Friendly places are the self-conjugate places unramified over $`\mathbb{Q}`.* A finite place
+{lean}`v` of {lean}`K` is friendly in the sense of Lawrence–Venkatesh if and only if it is
+unramified over $`\mathbb{Q}` and self-conjugate (Betts–Stix, Remark 2.18). -/
 theorem isFriendly_iff_ramificationIdx_eq_one_and_isSelfConjugate (v : HeightOneSpectrum (𝓞 K)) :
     IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 ∧ IsSelfConjugate v := by
   rw [isFriendly_iff_complexConj_smul_eq]

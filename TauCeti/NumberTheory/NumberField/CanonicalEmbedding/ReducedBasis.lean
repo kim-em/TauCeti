@@ -10,47 +10,57 @@ public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IntegerLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An integral basis of bounded house
 
-For a number field `K` of degree `d = [K : ℚ]`, each successive minimum of
-`mixedEmbedding.integerLattice K` with respect to the closed unit ball of `mixedSpace K` is bounded
-between `1` and `√|discr K|`
-(`TauCeti.NumberField.mixedEmbedding.one_le_successiveMin_integerLattice` and
-`TauCeti.NumberField.mixedEmbedding.successiveMin_integerLattice_le`). Applying
-`ZLattice.exists_basis_mem_smul_successiveMin` on `ConvexBody.closedBall 0 1 zero_le_one` and
-pulling back along `TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv K` turns those minima
-into a `ℤ`-basis `TauCeti.NumberField.reducedIntegralBasis K` of `𝓞 K` whose `i`-th element has
-house at most `max 1 ((i + 1) / 2) * √|discr K|`.
+For a number field $`K` of degree $`d = [K : \mathbb{Q}]`, each successive minimum of
+$`\operatorname{integerLattice}(K)` with respect to the closed unit ball of
+$`\operatorname{mixedSpace}(K)` is bounded between $`1` and $`\sqrt{|\operatorname{discr}(K)|}`
+({name}`TauCeti.NumberField.mixedEmbedding.one_le_successiveMin_integerLattice` and
+{name}`TauCeti.NumberField.mixedEmbedding.successiveMin_integerLattice_le`). Applying
+{name}`ZLattice.exists_basis_mem_smul_successiveMin` on the closed unit ball
+{name}`ConvexBody.closedBall` of radius $`1` about $`0` and pulling
+back along {name}`TauCeti.NumberField.mixedEmbedding.integerLatticeEquiv` of $`K` turns
+those minima into a $`\mathbb{Z}`-basis {forward}`TauCeti.NumberField.reducedIntegralBasis` $`K` of
+$`\mathcal{O} K` whose $`i`-th element has house at most
+$`\max(1, (i + 1) / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`.
 
-Its largest house `TauCeti.NumberField.integralBasisHouse K` satisfies `1 ≤ integralBasisHouse K`
-and `integralBasisHouse K ≤ max 1 (d / 2) * √|discr K|`, with `integralBasisHouse ℚ = 1`; it bounds
-the local norm at every infinite place of all members of `reducedIntegralBasis K`.
+Its largest house {forward}`TauCeti.NumberField.integralBasisHouse` $`K` satisfies
+$`1 \le \operatorname{integralBasisHouse}(K)` and
+$`\operatorname{integralBasisHouse}(K) \le \max(1, d / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`,
+with {forward_lean (ns := TauCeti.NumberField)}`integralBasisHouse ℚ = 1`; it bounds the local norm
+at every infinite place of all members of {forward}`TauCeti.NumberField.reducedIntegralBasis` $`K`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.reducedIntegralBasis K`: a `ℤ`-basis of `𝓞 K` indexed by
-  `Fin (finrank ℚ K)` with house bounded via successive minima in terms of `[K : ℚ]` and
-  `|discr K|`.
-* `TauCeti.NumberField.integralBasisHouse K`: the largest house among the members of
-  `reducedIntegralBasis K`.
+* {forward}`TauCeti.NumberField.reducedIntegralBasis` $`K`: a $`\mathbb{Z}`-basis of
+  $`\mathcal{O} K` indexed by $`\operatorname{Fin}(\operatorname{finrank}(\mathbb{Q}, K))` with
+  house bounded via successive minima in terms of $`[K : \mathbb{Q}]` and
+  $`|\operatorname{discr}(K)|`.
+* {forward}`TauCeti.NumberField.integralBasisHouse` $`K`: the largest house among the members of
+  {forward}`TauCeti.NumberField.reducedIntegralBasis` $`K`.
 
 ## Main results
 
-* `TauCeti.NumberField.house_reducedIntegralBasis_le_mul_sqrt_discr`:
-  `house (reducedIntegralBasis K i : K) ≤ max 1 ((i + 1) / 2) * √|(discr K : ℝ)|`.
-* `TauCeti.NumberField.integralBasisHouse_le_iff`:
-  `integralBasisHouse K ≤ c ↔ ∀ i, house (reducedIntegralBasis K i : K) ≤ c`.
-* `TauCeti.NumberField.one_le_integralBasisHouse` and `TauCeti.NumberField.integralBasisHouse_le`:
-  `1 ≤ integralBasisHouse K ≤ max 1 ([K : ℚ] / 2) * √|(discr K : ℝ)|`.
-* `TauCeti.NumberField.integralBasisHouse_rat`: `integralBasisHouse ℚ = 1`.
+* {forward}`TauCeti.NumberField.house_reducedIntegralBasis_le_mul_sqrt_discr`:
+  $`\operatorname{house}(\operatorname{reducedIntegralBasis}(K, i)) \le \max(1, (i + 1) / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`.
+* {forward}`TauCeti.NumberField.integralBasisHouse_le_iff`:
+  $`\operatorname{integralBasisHouse}(K) \le c \iff \forall i,\ \operatorname{house}(\operatorname{reducedIntegralBasis}(K, i)) \le c`.
+* {forward}`TauCeti.NumberField.one_le_integralBasisHouse` and
+  {forward}`TauCeti.NumberField.integralBasisHouse_le`:
+  $`1 \le \operatorname{integralBasisHouse}(K) \le \max(1, [K : \mathbb{Q}] / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`.
+* {forward}`TauCeti.NumberField.integralBasisHouse_rat`:
+  {forward_lean (ns := TauCeti.NumberField)}`integralBasisHouse ℚ = 1`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Appendix C.2.
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer (1959), Chapter V,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer (1959), Chapter V,
   Lemma 8, and Chapter VIII.
 -/
 
@@ -70,10 +80,10 @@ section Construction
 
 variable (K)
 
-/-- **Existence of an integral basis of bounded house.** Every number field `K` has a `ℤ`-basis
-`b` of `𝓞 K` indexed by `Fin (finrank ℚ K)` such that `b i` has house at most
-`max 1 ((i + 1) / 2) * √|discr K|` and the embedded images `mixedEmbedding K (b i)` are linearly
-independent over `ℝ`. -/
+/-- *Existence of an integral basis of bounded house.* Every number field {lean}`K` has a
+$`\mathbb{Z}`-basis $`b` of {lean}`𝓞 K` indexed by {lean}`Fin (finrank ℚ K)` such that $`b(i)` has
+house at most $`\max(1, (i + 1) / 2) \cdot \sqrt{|\operatorname{discr}(K)|}` and the embedded images
+$`\operatorname{mixedEmbedding}(K, b(i))` are linearly independent over $`\mathbb{R}`. -/
 theorem exists_basis_ringOfIntegers_house_le :
     ∃ b : Basis (Fin (finrank ℚ K)) ℤ (𝓞 K),
       LinearIndependent ℝ (fun i ↦ mixedEmbedding K (b i : K)) ∧
@@ -113,32 +123,33 @@ theorem exists_basis_ringOfIntegers_house_le :
     exact hnorm.trans (mul_le_mul_of_nonneg_left (successiveMin_integerLattice_le K j)
       (le_trans zero_le_one (le_max_left _ _)))
 
-/-- **An integral basis of bounded house** of `𝓞 K`, indexed by `Fin (finrank ℚ K)`, constructed
-from successive minima so that its `i`-th element has house at most
-`max 1 ((i + 1) / 2) * √|discr K|`. -/
+/-- *An integral basis of bounded house* of {lean}`𝓞 K`, indexed by {lean}`Fin (finrank ℚ K)`,
+constructed from successive minima so that its $`i`-th element has house at most
+$`\max(1, (i + 1) / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`. -/
 def reducedIntegralBasis : Basis (Fin (finrank ℚ K)) ℤ (𝓞 K) :=
   (exists_basis_ringOfIntegers_house_le K).choose
 
-/-- The images of `reducedIntegralBasis K` under `mixedEmbedding K` are linearly independent over
-`ℝ`. -/
+/-- The images of {lean}`reducedIntegralBasis K` under {lean}`mixedEmbedding K` are linearly
+independent over $`\mathbb{R}`. -/
 theorem linearIndependent_real_mixedEmbedding_reducedIntegralBasis :
     LinearIndependent ℝ fun i ↦ mixedEmbedding K (reducedIntegralBasis K i : K) :=
   (exists_basis_ringOfIntegers_house_le K).choose_spec.1
 
-/-- The `i`-th member of `reducedIntegralBasis K` has house at most
-`max 1 ((i + 1) / 2) * √|discr K|`. -/
+/-- The {lean}`i`-th member of {lean}`reducedIntegralBasis K` has house at most
+$`\max(1, (i + 1) / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`. -/
 theorem house_reducedIntegralBasis_le_mul_sqrt_discr (i : Fin (finrank ℚ K)) :
     house (reducedIntegralBasis K i : K) ≤
       max 1 ((((i : ℕ) : ℝ) + 1) / 2) * √|(discr K : ℝ)| :=
   (exists_basis_ringOfIntegers_house_le K).choose_spec.2 i
 
-/-- **The house of `reducedIntegralBasis K`**: the largest house among the members of
-`reducedIntegralBasis K`. -/
+/-- *The house of {lean}`reducedIntegralBasis K`*: the largest house among the members of
+{lean}`reducedIntegralBasis K`. -/
 def integralBasisHouse : ℝ :=
   have : Nonempty (Fin (finrank ℚ K)) := Fin.pos_iff_nonempty.1 Module.finrank_pos
   Finset.univ.sup' Finset.univ_nonempty fun i ↦ house (reducedIntegralBasis K i : K)
 
-/-- Unfolds `integralBasisHouse K` as the supremum of the houses of `reducedIntegralBasis K`. -/
+/-- Unfolds {lean}`integralBasisHouse K` as the supremum of the houses of
+{lean}`reducedIntegralBasis K`. -/
 theorem integralBasisHouse_def :
     integralBasisHouse K =
       have : Nonempty (Fin (finrank ℚ K)) := Fin.pos_iff_nonempty.1 Module.finrank_pos
@@ -147,20 +158,21 @@ theorem integralBasisHouse_def :
 
 end Construction
 
-/-- `integralBasisHouse K` is bounded above by `c` if and only if every member of
-`reducedIntegralBasis K` has house at most `c`. -/
+/-- {lean}`integralBasisHouse K` is bounded above by {lean}`c` if and only if every member of
+{lean}`reducedIntegralBasis K` has house at most {lean}`c`. -/
 @[simp]
 theorem integralBasisHouse_le_iff {c : ℝ} :
     integralBasisHouse K ≤ c ↔ ∀ i, house (reducedIntegralBasis K i : K) ≤ c := by
   simp [integralBasisHouse_def]
 
-/-- Every member of `reducedIntegralBasis K` has house at most `integralBasisHouse K`. -/
+/-- Every member of {lean}`reducedIntegralBasis K` has house at most {lean}`integralBasisHouse K`.
+-/
 theorem house_reducedIntegralBasis_le (i : Fin (finrank ℚ K)) :
     house (reducedIntegralBasis K i : K) ≤ integralBasisHouse K :=
   integralBasisHouse_le_iff.1 le_rfl i
 
-/-- At every infinite place `w`, the embedded basis element `reducedIntegralBasis K i` has local
-norm at most `integralBasisHouse K`. -/
+/-- At every infinite place {lean}`w`, the embedded basis element {lean}`reducedIntegralBasis K i`
+has local norm at most {lean}`integralBasisHouse K`. -/
 theorem normAtPlace_mixedEmbedding_reducedIntegralBasis_le (w : InfinitePlace K)
     (i : Fin (finrank ℚ K)) :
     normAtPlace w (mixedEmbedding K (reducedIntegralBasis K i : K)) ≤ integralBasisHouse K := by
@@ -168,7 +180,7 @@ theorem normAtPlace_mixedEmbedding_reducedIntegralBasis_le (w : InfinitePlace K)
   exact (normAtPlace_le_norm w _).trans
     ((norm_mixedEmbedding _).trans_le (house_reducedIntegralBasis_le i))
 
-/-- `integralBasisHouse K` is at least `1`. -/
+/-- {lean}`integralBasisHouse K` is at least $`1`. -/
 theorem one_le_integralBasisHouse : 1 ≤ integralBasisHouse K := by
   let i₀ : Fin (finrank ℚ K) := ⟨0, Module.finrank_pos⟩
   have hi₀ : (reducedIntegralBasis K i₀ : K) ≠ 0 :=
@@ -176,12 +188,12 @@ theorem one_le_integralBasisHouse : 1 ≤ integralBasisHouse K := by
   exact (one_le_house_of_isIntegral (reducedIntegralBasis K i₀).property hi₀).trans
     (house_reducedIntegralBasis_le i₀)
 
-/-- `integralBasisHouse K` is positive. -/
+/-- {lean}`integralBasisHouse K` is positive. -/
 theorem integralBasisHouse_pos : 0 < integralBasisHouse K :=
   zero_lt_one.trans_le one_le_integralBasisHouse
 
-/-- **Upper bound on `integralBasisHouse K` in terms of the degree and discriminant**:
-`integralBasisHouse K ≤ max 1 ([K : ℚ] / 2) * √|discr K|`. -/
+/-- *Upper bound on {lean}`integralBasisHouse K` in terms of the degree and discriminant*:
+{lean}`integralBasisHouse K ≤ max 1 ((finrank ℚ K : ℝ) / 2) * √|(discr K : ℝ)|`. -/
 theorem integralBasisHouse_le :
     integralBasisHouse K ≤ max 1 ((finrank ℚ K : ℝ) / 2) * √|(discr K : ℝ)| := by
   rw [integralBasisHouse_le_iff]
@@ -191,7 +203,8 @@ theorem integralBasisHouse_le :
   have hi : (i : ℕ) + 1 ≤ finrank ℚ K := i.isLt
   exact_mod_cast hi
 
-/-- `integralBasisHouse K` is at most `[K : ℚ] * √|discr K|`. -/
+/-- {lean}`integralBasisHouse K` is at most
+$`[K : \mathbb{Q}] \cdot \sqrt{|\operatorname{discr}(K)|}`. -/
 theorem integralBasisHouse_le_finrank_mul_sqrt_discr :
     integralBasisHouse K ≤ finrank ℚ K * √|(discr K : ℝ)| := by
   refine integralBasisHouse_le.trans ?_
@@ -199,7 +212,7 @@ theorem integralBasisHouse_le_finrank_mul_sqrt_discr :
   have hd : (1 : ℝ) ≤ finrank ℚ K := by exact_mod_cast (Module.finrank_pos (R := ℚ) (M := K))
   exact max_le hd (by linarith)
 
-/-- Over `ℚ`, `integralBasisHouse ℚ` equals `1`. -/
+/-- Over $`\mathbb{Q}`, {lean}`integralBasisHouse ℚ` equals $`1`. -/
 @[simp]
 theorem integralBasisHouse_rat : integralBasisHouse ℚ = 1 := by
   refine le_antisymm (integralBasisHouse_le.trans ?_) one_le_integralBasisHouse

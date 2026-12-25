@@ -53,9 +53,10 @@ $`\operatorname{thetaDatum}(W, n)`:
 Adapted from the source's lemma translating entire theta functions by finite images in
 [grh/src/Lib/Weil/Construction/ThetaJets.lean][ThetaJets] and the source's lemma on the
 representation action on entire theta functions, the source's lemma identifying the finite-vector
-values with the rational-shift values of the entire theta function,
-`New.Space.entireTheta_finHeisenbergOp`, the source's lemma that the vacuum element gives a theta
-function, and the source's characterization of theta functions in
+values with the rational-shift values of the entire theta function, the source's
+[lemma on finite Heisenberg operators and entire theta functions][ThetaDictionary-499], the source's
+lemma that the vacuum element gives a theta function, and the source's characterization of theta
+functions in
 [grh/src/Lib/Weil/Construction/ThetaDictionary.lean][ThetaDictionary] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
 2.0, Copyright 2026 Anthropic, PBC). Here $`\theta` is an arbitrary lattice-invariant continuous
@@ -69,6 +70,7 @@ $`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`.
 
 [ThetaJets]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaJets.lean
 [ThetaDictionary]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaDictionary.lean
+[ThetaDictionary-499]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaDictionary.lean#L499
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 

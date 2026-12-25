@@ -16,16 +16,18 @@ set_option doc.verso true
 # Data named by Schwartz–Bruhat functions
 
 Let $`E` be a CM field with Weil data $`W`, let $`s` be signs on a finite set $`n`, and let
-$`\mathcal{S}(V)` be the space of data `W.spaceOfData s`, with its Heisenberg operators $`\varrho`,
-its inner product `⟨·, ·⟩` and the vacuum projections $`P^S`. Let $`S` be a set of finite places
-disjoint from its conjugate, `e_{S ∪ conj S} y` the part of $`y \in \mathbb{A}_f^n` above
-$`S \cup \operatorname{conj}(S)`, $`B_S` the box of the vectors integral at every place of $`S`, and
-$`\rho(y)` the Schrödinger operators above $`S` ({name}`TauCeti.WeilData.schrodingerAct`). The
-Schwartz–Bruhat functions above $`S` are the finite combinations
-$`\Psi = \Sigma_y c_y \rho(y) 1_{B_S}` ({name}`TauCeti.WeilData.mem_range_schrodingerCombination`).
-For such a $`\Psi` and $`f \in \mathcal{S}(V)` put
+$`\mathcal{S}(V)` be the space of data {name}`TauCeti.WeilData.spaceOfData` of $`W` and $`s`
+(written W.spaceOfData s), with its Heisenberg operators $`\varrho`, its inner product
+$`\langle\cdot, \cdot\rangle` and the vacuum projections $`P^S`. Let $`S` be a set of finite places
+disjoint from its conjugate, $`e_{S \cup \operatorname{conj}(S)}(y)` the part of
+$`y \in \mathbb{A}_f^n` above $`S \cup \operatorname{conj}(S)`, $`B_S` the box of the vectors
+integral at every place of $`S`, and $`\rho(y)` the Schrödinger operators above $`S`
+({name}`TauCeti.WeilData.schrodingerAct`). The Schwartz–Bruhat functions above $`S` are the finite
+combinations $`\Psi = \Sigma_y c_y \rho(y) 1_{B_S}`
+({name}`TauCeti.WeilData.mem_range_schrodingerCombination`). For such a $`\Psi` and
+$`f \in \mathcal{S}(V)` put
 
-`Ψ·f = Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S f`.
+$`\Psi\cdot f = \Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S f`.
 
 This does not depend on the choice of the coefficients $`c`, and the inner product of two named
 vectors is given by the local inner product $`\langle\Psi, \Psi'\rangle_S` of the functions naming
@@ -40,7 +42,8 @@ Schwartz–Bruhat functions above $`S`.
 ## Main definitions
 
 * {forward}`TauCeti.WeilData.heisenbergCombination`: the operator
-  `Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S` of finitely supported coefficients $`c`.
+  $`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S` of
+  finitely supported coefficients $`c`.
 * {forward}`TauCeti.WeilData.schrodingerOp`: the operator $`\Psi\cdot` on $`\mathcal{S}(V)` named by
   a Schwartz–Bruhat function $`\Psi` above $`S`.
 
@@ -55,9 +58,10 @@ Schwartz–Bruhat functions above $`S`.
 * {forward}`TauCeti.WeilData.schrodingerOp_indicator`: the box names $`P^S`, naming ignores $`P^S`
   ({forward}`TauCeti.WeilData.schrodingerOp_projOn`), and
   {forward}`TauCeti.WeilData.schrodingerOp_schrodingerAct_indicator`: its translate
-  $`\rho(y) 1_{B_S}` names `ϱ(finVec(e_{S ∪ conj S} y)) P^S`.
+  $`\rho(y) 1_{B_S}` names
+  $`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`.
 * {forward}`TauCeti.WeilData.dataHeisenbergRep_schrodingerOp`:
-  `ϱ(finVec(e_{S ∪ conj S} y)) (Ψ·f) = (ρ(y) Ψ)·f`.
+  $`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y)))(\Psi\cdot f) = (\rho(y) \Psi)\cdot f`.
 * {forward}`TauCeti.WeilData.innerSL_schrodingerOp`:
   $`\langle\Psi\cdot f, \Psi'\cdot f'\rangle = \langle\Psi, \Psi'\rangle_S \cdot \langle P^S f, P^S f'\rangle`,
   and {forward}`TauCeti.WeilData.projOn_schrodingerOp`:
@@ -67,26 +71,33 @@ Schwartz–Bruhat functions above $`S`.
 * {forward}`TauCeti.WeilData.realIntegrated_schrodingerOp`: the real insertion commutes with naming,
   $`v \otimes (\Psi\cdot f) = \Psi\cdot(v \otimes f)`.
 * {forward}`TauCeti.WeilData.schrodingerOp_mul`: for disjoint $`S`, $`T` with $`S \cup T` disjoint
-  from its conjugate, $`\Psi` above $`S` and $`\Psi'` above $`T`, `(ΨΨ')·f = Ψ·(Ψ'·f)`; its two
-  cases for translates of boxes are
+  from its conjugate, $`\Psi` above $`S` and $`\Psi'` above $`T`,
+  $`(\Psi\Psi')\cdot f = \Psi\cdot(\Psi'\cdot f)`; its two cases for translates of boxes are
   {forward}`TauCeti.WeilData.schrodingerAct_indicator_mul_schrodingerAct_indicator` (on the function
   side) and {forward}`TauCeti.WeilData.dataHeisenbergRep_projOn_dataHeisenbergRep_projOn` (on the
   data side).
 
 ## Attribution
 
-Ported from `New.Space.heisenbergCombination`, `New.Space.schrodingerOp`,
-`New.Space.dataInner_heisenbergCombination`, `New.Space.schrodingerOp_schrodingerCombination`,
-`New.Space.schrodingerOp_schrodingerAct_boxIndicator`, `New.Space.schrodingerOp_boxIndicator`,
-`New.Space.rho_schrodingerOp`, `New.Space.dataInner_schrodingerOp`,
-`New.Space.schrodingerOp_mem_finitePart`, `New.Space.schrodingerOp_projOn` and
-`New.Space.schrodingerOp_union` (with its private single-translate case) in
-[src/Lib/Weil/MixedModel/NamedData.lean][NamedData] of the community Riemann Hypothesis repository
+Ported from [New.Space.heisenbergCombination][NamedData-77],
+[New.Space.schrodingerOp][NamedData-84],
+[New.Space.dataInner\_heisenbergCombination][NamedData-221],
+[New.Space.schrodingerOp\_schrodingerCombination][NamedData-270],
+[New.Space.schrodingerOp\_schrodingerAct\_boxIndicator][NamedData-284],
+[New.Space.schrodingerOp\_boxIndicator][NamedData-291],
+[New.Space.rho\_schrodingerOp][NamedData-299],
+[New.Space.dataInner\_schrodingerOp][NamedData-313],
+[New.Space.schrodingerOp\_mem\_finitePart][NamedData-393],
+[New.Space.schrodingerOp\_projOn][NamedData-123] and
+[New.Space.schrodingerOp\_union][NamedData-482] (with its private
+[single-translate case][NamedData-447]) in [src/Lib/Weil/MixedModel/NamedData.lean][NamedData] of
+the community Riemann Hypothesis repository
 (https://github.com/leanprover-community/riemann-hypothesis, revision
 [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
 https://github.com/lsernau/grh-lean). {forward}`TauCeti.WeilData.projOn_schrodingerOp` generalizes
-the step `h_proj_v` of `New.Space.omega_schrodingerOp_of_mem_supportedOn` in the same file from the
-transported box to every Schwartz–Bruhat function.
+the step on the vacuum projection of
+[New.Space.omega\_schrodingerOp\_of\_mem\_supportedOn][NamedData-566] in the same
+file from the transported box to every Schwartz–Bruhat function.
 
 ## References
 
@@ -94,6 +105,19 @@ transported box to every Schwartz–Bruhat function.
 
 [NamedData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[NamedData-77]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L77
+[NamedData-84]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L84
+[NamedData-123]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L123
+[NamedData-221]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L221
+[NamedData-270]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L270
+[NamedData-284]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L284
+[NamedData-291]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L291
+[NamedData-299]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L299
+[NamedData-313]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L313
+[NamedData-393]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L393
+[NamedData-447]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L447
+[NamedData-482]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L482
+[NamedData-566]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L566
 -/
 
 public section
@@ -111,8 +135,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 
 /-! ### Combinations of Heisenberg translates of the vacuum projection -/
 
-/-- The operator `Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S` on the space of data, for finitely
-supported coefficients $`c` on $`\mathbb{A}_f^n`. -/
+/-- The operator
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S` on the
+space of data, for finitely supported coefficients $`c` on $`\mathbb{A}_f^n`. -/
 def heisenbergCombination (S : Set (HeightOneSpectrum (𝓞 E))) :
     ((n → 𝔸ᶠ[E]) →₀ ℂ) →ₗ[ℂ] W.spaceOfData s →L[ℂ] W.spaceOfData s :=
   Finsupp.lift (W.spaceOfData s →L[ℂ] W.spaceOfData s) ℂ (n → 𝔸ᶠ[E]) fun y ↦
@@ -121,7 +146,9 @@ def heisenbergCombination (S : Set (HeightOneSpectrum (𝓞 E))) :
 
 variable {s}
 
-/-- The combination `Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S` applied to {lean}`f`, as a finite sum.
+/-- The combination
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S` applied to
+{lean}`f`, as a finite sum.
 -/
 theorem heisenbergCombination_apply (c : (n → 𝔸ᶠ[E]) →₀ ℂ) (f : W.spaceOfData s) :
     W.heisenbergCombination s S c f =
@@ -129,7 +156,8 @@ theorem heisenbergCombination_apply (c : (n → 𝔸ᶠ[E]) →₀ ℂ) (f : W.s
         (W.projOn s S f) := by
   simp [heisenbergCombination, Finsupp.lift_apply, Finsupp.sum]
 
-/-- A single coefficient {lean}`a` at {lean}`y` gives `a · ϱ(finVec(e_{S ∪ conj S} y)) P^S`. -/
+/-- A single coefficient {lean}`a` at {lean}`y` gives
+$`a \cdot \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`. -/
 @[simp]
 theorem heisenbergCombination_single_apply (y : n → 𝔸ᶠ[E]) (a : ℂ) (f : W.spaceOfData s) :
     W.heisenbergCombination s S (Finsupp.single y a) f =
@@ -138,7 +166,8 @@ theorem heisenbergCombination_single_apply (y : n → 𝔸ᶠ[E]) (a : ℂ) (f :
   simp [heisenbergCombination]
 
 /-- A combination ignores the vacuum projection:
-`Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S (P^S f) = Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S f`. -/
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S (P^S f) = \Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S f`.
+-/
 @[simp]
 theorem heisenbergCombination_projOn (c : (n → 𝔸ᶠ[E]) →₀ ℂ) (f : W.spaceOfData s) :
     W.heisenbergCombination s S c (W.projOn s S f) = W.heisenbergCombination s S c f := by
@@ -146,8 +175,8 @@ theorem heisenbergCombination_projOn (c : (n → 𝔸ᶠ[E]) →₀ ℂ) (f : W.
 
 /-- *The Heisenberg law of the translates.* Let {lean}`S` be disjoint from its conjugate and
 $`e' = e_S + \operatorname{conj}(e_S)`. Then
-`ϱ(finVec(e' y)) ϱ(finVec(e' z)) = ψ₀(½ (e' z)* (e' y)) ϱ(finVec(e' (y + z)))`, with the factor of
-the law {name}`TauCeti.WeilData.schrodingerAct_mul_schrodingerAct` of the
+$`\varrho(\operatorname{finVec}(e'(y))) \varrho(\operatorname{finVec}(e'(z))) = \psi_0(\tfrac{1}{2} (e'(z))^* (e'(y))) \varrho(\operatorname{finVec}(e'(y + z)))`,
+with the factor of the law {name}`TauCeti.WeilData.schrodingerAct_mul_schrodingerAct` of the
 Schrödinger operators above {lean}`S`. -/
 theorem dataHeisenbergRep_finVec_projectPlaces_apply
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (y z : n → 𝔸ᶠ[E])
@@ -165,7 +194,8 @@ theorem dataHeisenbergRep_finVec_projectPlaces_apply
 
 /-- On the image of $`P^S`, the inner product with a Heisenberg translate is the pairing of the box
 with the Schrödinger translate:
-`⟨P^S f, ϱ(finVec(e_{S ∪ conj S} z)) P^S f'⟩ = ⟨1_{B_S}, ρ(z) 1_{B_S}⟩_S · ⟨P^S f, P^S f'⟩`. -/
+$`\langle P^S f, \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(z))) P^S f'\rangle = \langle 1_{B_S}, \rho(z) 1_{B_S}\rangle_S \cdot \langle P^S f, P^S f'\rangle`.
+-/
 theorem innerSL_projOn_dataHeisenbergRep_projOn
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (z : n → 𝔸ᶠ[E])
     (f f' : W.spaceOfData s) :
@@ -195,8 +225,9 @@ theorem innerSL_projOn_dataHeisenbergRep_projOn
   · simp
 
 /-- *The pairing of two translates.* Let {lean}`S` be disjoint from its conjugate. Then
-`⟨ϱ(finVec(e_{S ∪ conj S} y)) P^S f, ϱ(finVec(e_{S ∪ conj S} y')) P^S f'⟩` is the local inner
-product $`\langle\rho(y) 1_{B_S}, \rho(y') 1_{B_S}\rangle_S` times $`\langle P^S f, P^S f'\rangle`.
+$`\langle \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S f, \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y'))) P^S f'\rangle`
+is the local inner product $`\langle\rho(y) 1_{B_S}, \rho(y') 1_{B_S}\rangle_S` times
+$`\langle P^S f, P^S f'\rangle`.
 -/
 theorem innerSL_dataHeisenbergRep_projOn
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (y y' : n → 𝔸ᶠ[E])
@@ -240,7 +271,8 @@ theorem innerSL_dataHeisenbergRep_projOn
 
 /-- *The inner product of two combinations.* Let {lean}`S` be disjoint from its conjugate. For
 finitely supported coefficients {lean}`c`, {lean}`c'`, the inner product of the vectors
-`Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S f` and `Σ_y c'_y ϱ(finVec(e_{S ∪ conj S} y)) P^S f'` is the
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S f` and
+$`\Sigma_y c'_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S f'` is the
 local inner product of the functions $`\Sigma_y c_y \rho(y) 1_{B_S}` and
 $`\Sigma_y c'_y \rho(y) 1_{B_S}` times $`\langle P^S f, P^S f'\rangle`. -/
 theorem innerSL_heisenbergCombination
@@ -285,8 +317,9 @@ theorem heisenbergCombination_eq_zero
 variable (s) in
 /-- The operator $`\Psi\cdot` on the space of data named by a function
 $`\Psi = \Sigma_y c_y \rho(y) 1_{B_S}` in the range of the coefficient map, for {lean}`S` disjoint
-from its conjugate: the combination `Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S`. This range consists
-exactly of the Schwartz–Bruhat functions above {lean}`S`
+from its conjugate: the combination
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`. This range
+consists exactly of the Schwartz–Bruhat functions above {lean}`S`
 ({name}`TauCeti.WeilData.mem_range_schrodingerCombination_iff`), and the operator does not depend on
 the coefficients $`c` ({forward}`TauCeti.WeilData.schrodingerOp_schrodingerCombination`).
 -/
@@ -299,7 +332,7 @@ def schrodingerOp (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S)
 
 /-- *Naming does not depend on the coefficients.* Let {lean}`S` be disjoint from its conjugate. The
 function $`\Sigma_y c_y \rho(y) 1_{B_S}` names the operator
-`Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S`. -/
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`. -/
 @[simp]
 theorem schrodingerOp_schrodingerCombination
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
@@ -312,7 +345,7 @@ theorem schrodingerOp_schrodingerCombination
 /-- *The operator $`\Psi\cdot` is determined by its values on combinations.* Let {lean}`S` be
 disjoint from its conjugate. A linear map on the range of the coefficient map is
 $`\Psi \mapsto \Psi\cdot` exactly when it sends each $`\Sigma_y c_y \rho(y) 1_{B_S}` to
-`Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S`. -/
+$`\Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`. -/
 theorem eq_schrodingerOp_iff
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {L : LinearMap.range (W.schrodingerCombination (n := n) S) →ₗ[ℂ]
@@ -325,7 +358,7 @@ theorem eq_schrodingerOp_iff
   rw [h, schrodingerOp_schrodingerCombination]
 
 /-- Let {lean}`S` be disjoint from its conjugate. The Schrödinger translate $`\rho(y) 1_{B_S}` of
-the box names `ϱ(finVec(e_{S ∪ conj S} y)) P^S`. -/
+the box names $`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y))) P^S`. -/
 @[simp]
 theorem schrodingerOp_schrodingerAct_indicator
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (y : n → 𝔸ᶠ[E])
@@ -364,7 +397,9 @@ theorem schrodingerOp_projOn (hc : indicatorOne (K := E) S * star (indicatorOne 
   rw [schrodingerOp_schrodingerCombination, heisenbergCombination_projOn]
 
 /-- *Heisenberg translates of named vectors.* Let {lean}`S` be disjoint from its conjugate and
-{lean}`Ψ` Schwartz–Bruhat above {lean}`S`. Then `ϱ(finVec(e_{S ∪ conj S} y)) (Ψ·f) = (ρ(y) Ψ)·f`. -/
+{lean}`Ψ` Schwartz–Bruhat above {lean}`S`. Then
+$`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y)))(\Psi\cdot f) = (\rho(y) \Psi)\cdot f`.
+-/
 theorem dataHeisenbergRep_schrodingerOp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (y : n → 𝔸ᶠ[E])
@@ -403,7 +438,8 @@ theorem dataHeisenbergRep_schrodingerOp
 {lean}`Ψ`, {lean}`Ψ'` Schwartz–Bruhat above {lean}`S`. Then
 $`\langle\Psi\cdot f, \Psi'\cdot f'\rangle = \langle\Psi, \Psi'\rangle_S \cdot \langle P^S f, P^S f'\rangle`,
 for the local inner product $`\langle\Psi, \Psi'\rangle_S` of
-{name}`IsDedekindDomain.FiniteAdeleRing.localInner` with the Haar measure giving `Ôⁿ` mass one. -/
+{name}`IsDedekindDomain.FiniteAdeleRing.localInner` with the Haar measure giving $`\hat{O}^n` mass
+one. -/
 theorem innerSL_schrodingerOp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ Ψ' : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (hΨ' : IsSchwartzBruhatAbove S Ψ')
@@ -479,11 +515,11 @@ theorem realIntegrated_schrodingerOp [DecidableEq (InfinitePlace E)]
 /-! ### Names over disjoint sets of places -/
 
 /-- *The phase of a product of translates, coordinatewise.* Let {lean}`a`, {lean}`b` be orthogonal
-idempotents of a commutative `*`-ring that are also orthogonal to {lean}`star a` and {lean}`star b`,
-and let $`w = (a + \operatorname{star}(a))(z) + (b + \operatorname{star}(b))(y)`. Then
-`h a (z* (2x + z)) + h b (y* (2x + y)) = h (a + b) (w* (2x + w))`: the idempotent $`a + b` sees
-{lean}`a + star a` as {lean}`a` and {lean}`b + star b` as {lean}`b`, while {lean}`a` sees only the
-part {lean}`z` of {lean}`w` and {lean}`b` only the part {lean}`y`. -/
+idempotents of a commutative $`*`-ring that are also orthogonal to {lean}`star a` and
+{lean}`star b`, and let $`w = (a + \operatorname{star}(a))(z) + (b + \operatorname{star}(b))(y)`.
+Then $`h a (z^* (2x + z)) + h b (y^* (2x + y)) = h (a + b) (w^* (2x + w))`: the idempotent $`a + b`
+sees {lean}`a + star a` as {lean}`a` and {lean}`b + star b` as {lean}`b`, while {lean}`a` sees only
+the part {lean}`z` of {lean}`w` and {lean}`b` only the part {lean}`y`. -/
 private theorem mul_star_mul_add_mul_star_mul_eq {A : Type*} [CommRing A] [StarRing A]
     {a b : A} (ha : IsIdempotentElem a) (hb : IsIdempotentElem b) (hab : a * b = 0)
     (haa : a * star a = 0) (hbb : b * star b = 0) (hab' : a * star b = 0) (h x z y : A) {w : A}
@@ -511,7 +547,8 @@ omit [DecidableEq n] in
 /-- *Products of translates of boxes.* Let {lean}`S`, {lean}`T` be disjoint sets of finite places
 with $`S \cup T` disjoint from its conjugate. Then the product of $`\rho_S(z) 1_{B_S}` and
 $`\rho_T(y) 1_{B_T}` is the translate
-`ρ_{S ∪ T}(e_{S ∪ conj S} z + e_{T ∪ conj T} y) 1_{B_{S ∪ T}}`. -/
+$`\rho_{S \cup T}(e_{S \cup \operatorname{conj}(S)}(z) + e_{T \cup \operatorname{conj}(T)}(y)) 1_{B_{S \cup T}}`.
+-/
 theorem schrodingerAct_indicator_mul_schrodingerAct_indicator {T : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) (S ∪ T) * star (indicatorOne (K := E) (S ∪ T)) = 0)
     (hST : Disjoint S T) (z y : n → 𝔸ᶠ[E]) :
@@ -565,8 +602,10 @@ theorem schrodingerAct_indicator_mul_schrodingerAct_indicator {T : Set (HeightOn
 
 /-- *Composing named translates over disjoint sets of places.* Let {lean}`S`, {lean}`T` be disjoint
 sets of finite places with $`S \cup T` disjoint from its conjugate. Then
-`ϱ(finVec(e_{S ∪ conj S} z)) P^S ϱ(finVec(e_{T ∪ conj T} y)) P^T f` is
-`ϱ(finVec(e_{S ∪ conj S} z + e_{T ∪ conj T} y)) P^{S ∪ T} f`. -/
+$`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(z))) P^S \varrho(\operatorname{finVec}(e_{T \cup \operatorname{conj}(T)}(y))) P^T f`
+is
+$`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(z) + e_{T \cup \operatorname{conj}(T)}(y))) P^{S \cup T} f`.
+-/
 theorem dataHeisenbergRep_projOn_dataHeisenbergRep_projOn {T : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) (S ∪ T) * star (indicatorOne (K := E) (S ∪ T)) = 0)
     (hST : Disjoint S T) (z y : n → 𝔸ᶠ[E]) (f : W.spaceOfData s) :
@@ -586,9 +625,9 @@ theorem dataHeisenbergRep_projOn_dataHeisenbergRep_projOn {T : Set (HeightOneSpe
 
 /-- *Names over disjoint sets of places.* Let {lean}`S`, {lean}`T` be disjoint sets of finite places
 with $`S \cup T` disjoint from its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`S` and
-{lean}`Ψ'` Schwartz–Bruhat above {lean}`T`. Then the product `ΨΨ'`, which is Schwartz–Bruhat above
-$`S \cup T`, names the composite of the operators named by {lean}`Ψ` and {lean}`Ψ'`:
-`(ΨΨ')·f = Ψ·(Ψ'·f)`. -/
+{lean}`Ψ'` Schwartz–Bruhat above {lean}`T`. Then the product $`\Psi\Psi'`, which is Schwartz–Bruhat
+above $`S \cup T`, names the composite of the operators named by {lean}`Ψ` and {lean}`Ψ'`:
+$`(\Psi\Psi')\cdot f = \Psi\cdot(\Psi'\cdot f)`. -/
 theorem schrodingerOp_mul {T : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) (S ∪ T) * star (indicatorOne (K := E) (S ∪ T)) = 0)
     (hST : Disjoint S T) {Ψ Ψ' : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ)

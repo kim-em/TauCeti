@@ -15,39 +15,45 @@ import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace pairing in signed archimedean frames
 
 Taking the rational trace of the Hermitian pairing counts two embeddings at each complex place.
-Scale the coordinates by `√2` and put the frame signs on the first argument of the real inner
+Scale the coordinates by $`\sqrt{2}` and put the frame signs on the first argument of the real inner
 product. This gives the trace pairing without changing the Euclidean lengths of the scaled
-coordinates. For an integer submodule spanning over `ℚ`, the Euclidean dual of its image is
-exactly the signed image of its trace dual, including for indefinite frames. This identifies
-the vectors whose lengths enter Euclidean transference inequalities.
+coordinates. For an integer submodule spanning over $`\mathbb{Q}`, the Euclidean dual of its image
+is exactly the signed image of its trace dual, including for indefinite frames. This identifies the
+vectors whose lengths enter Euclidean transference inequalities.
 
 At each infinite place the Hermitian pairing is bounded by the lengths of the archimedean
-coordinates (`TauCeti.FramedHermitianSpace.infinitePlace_gram_le`). Lattice vectors of bounded
-length therefore have integral pairings bounded at every infinite place, so matrices `Y* J Y` whose
-columns are such vectors take finitely many values
-(`TauCeti.FramedHermitianSpace.exists_finite_forall_gram_mem`), and lattice vectors whose lengths
-have product below `1` are orthogonal
-(`TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_vectorLength_mul_lt_one`).
+coordinates ({forward}`TauCeti.FramedHermitianSpace.infinitePlace_gram_le`). Lattice vectors of
+bounded length therefore have integral pairings bounded at every infinite place, so matrices
+$`Y^* J Y` whose columns are such vectors take finitely many values
+({forward}`TauCeti.FramedHermitianSpace.exists_finite_forall_gram_mem`), and lattice vectors whose
+lengths have product below $`1` are orthogonal
+({forward}`TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_vectorLength_mul_lt_one`).
 
-The trace coordinates of a rational basis form a real basis, so the image
-of a full rational lattice is a discrete `ℤ`-lattice spanning the Euclidean space, whose real
-dimension is `[E : ℚ]` times the Hermitian rank.
+The trace coordinates of a rational basis form a real basis, so the image of a full rational lattice
+is a discrete $`\mathbb{Z}`-lattice spanning the Euclidean space, whose real dimension is
+$`[E : \mathbb{Q}]` times the Hermitian rank.
 
-The trace normalization is the one used in `New.Space.exists_norm_sub_archCoords_le` and
-`New.Space.exists_short_basis_stdSpace` in
-`grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of
+The trace normalization is the one used in the source's lemma bounding the distance from a vector to
+its archimedean coordinates and the source's lemma producing a short basis of the standard space in
+[grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
+of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
-`TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_vectorLength_mul_lt_one` is ported from
-`New.Space.form_eq_zero_of_norm_mul_lt_one` in
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of leanprover-community/riemann-hypothesis
-at `bc0e48a9c6`
+{forward}`TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_vectorLength_mul_lt_one` is ported from
+the source's lemma that the form vanishes when the product of the norms is below one in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
+of leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
 lsernau/grh-lean).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -60,9 +66,9 @@ namespace TauCeti.FramedHermitianSpace
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- At a single infinite place `w`, the complex embedding `w.embedding` of the Hermitian pairing is
-the complex Euclidean inner product of the local archimedean coordinates with the frame signs
-applied to the second argument. -/
+/-- At a single infinite place {lean}`w`, the complex embedding {lean}`w.embedding` of the Hermitian
+pairing is the complex Euclidean inner product of the local archimedean coordinates with the frame
+signs applied to the second argument. -/
 theorem embedding_gram_eq_inner_sign {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
     (w : InfinitePlace E) (x y : ι → E) :
     w.embedding (star x ⬝ᵥ V.gram *ᵥ y) =
@@ -81,7 +87,7 @@ theorem embedding_gram_eq_inner_sign {s : ι → ℤˣ} (V : FramedHermitianSpac
       Pi.evalRingHom_apply, InfiniteAdeleRing.extensionEmbedding_star_apply, archCoordsAt_apply,
       archCoords_apply, RCLike.star_def, φ]
 
-/-- Local Cauchy–Schwarz bound for the Hermitian pairing at a single infinite place `w`. -/
+/-- Local Cauchy–Schwarz bound for the Hermitian pairing at a single infinite place {lean}`w`. -/
 theorem infinitePlace_gram_le {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
     (w : InfinitePlace E) (x y : ι → E) :
     w (star x ⬝ᵥ V.gram *ᵥ y) ≤ ‖V.archCoordsAt w x‖ * ‖V.archCoordsAt w y‖ := by
@@ -91,8 +97,9 @@ theorem infinitePlace_gram_le {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
         norm_inner_le_norm _ _
     _ = ‖V.archCoordsAt w x‖ * ‖V.archCoordsAt w y‖ := by rw [LinearIsometryEquiv.norm_map]
 
-/-- **Short lattice vectors are orthogonal.** If `y` and `y'` lie in the lattice of `V` and the
-product of their lengths is less than `1`, their hermitian pairing `h_J(y', y)` is `0`. -/
+/-- *Short lattice vectors are orthogonal.* If {lean}`y` and {lean}`y'` lie in the lattice of
+{lean}`V` and the product of their lengths is less than $`1`, their hermitian pairing $`h_J(y', y)`
+is $`0`. -/
 theorem gramForm_eq_zero_of_vectorLength_mul_lt_one {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
     {y y' : ι → E} (hy : y ∈ V.lattice) (hy' : y' ∈ V.lattice)
     (h : V.vectorLength y' * V.vectorLength y < 1) :
@@ -112,9 +119,10 @@ theorem gramForm_eq_zero_of_vectorLength_mul_lt_one {s : ι → ℤˣ} (V : Fram
   have ha : a ≠ 0 := fun ha ↦ hne (congrArg ((↑) : 𝓞 E → E) ha)
   exact (hlt w).not_ge (InfinitePlace.one_le_of_lt_one ha fun z _ ↦ hlt z)
 
-/-- **Short lattice vectors have finitely many Gram matrices.** For every `r` there is a finite set
-`S` of matrices over `E` that contains `Y* J Y` whenever the columns of `Y` lie in the lattice `Λ_W`
-of a space `W` of signs `s` and have length at most `r`, `J` being the matrix of `W`. -/
+/-- *Short lattice vectors have finitely many Gram matrices.* For every {lean}`r` there is a finite
+set $`S` of matrices over {lean}`E` that contains $`Y^* J Y` whenever the columns of $`Y` lie in the
+lattice $`\Lambda_W` of a space $`W` of signs {lean}`s` and have length at most {lean}`r`,
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` being the matrix of $`W`. -/
 theorem exists_finite_forall_gram_mem {s : ι → ℤˣ} (r : ℝ) :
     ∃ S : Set (Matrix ι ι E), S.Finite ∧ ∀ (W : FramedHermitianSpace E s) (Y : Matrix ι ι E),
       (∀ j, Y.col j ∈ W.lattice ∧ W.vectorLength (Y.col j) ≤ r) → Yᴴ * W.gram * Y ∈ S := by
@@ -172,16 +180,16 @@ section Signed
 
 variable {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- Archimedean coordinates scaled by `√2` to account for the two embeddings at each
+/-- Archimedean coordinates scaled by $`\sqrt{2}` to account for the two embeddings at each
 complex place. -/
 noncomputable def traceCoords : (ι → E) →ₗ[ℚ] EuclideanSpace ℂ (ι × InfinitePlace E) :=
   √(2 : ℝ) • V.archCoordsLinearMap
 
-/-- The trace coordinates are the archimedean frame coordinates scaled by `√2`. -/
+/-- The trace coordinates are the archimedean frame coordinates scaled by $`\sqrt{2}`. -/
 theorem traceCoords_apply (x : ι → E) : V.traceCoords x = √(2 : ℝ) • V.archCoords x := by
   rw [traceCoords, LinearMap.smul_apply, archCoordsLinearMap_apply]
 
-/-- The trace length of a vector is `√2` times its length. -/
+/-- The trace length of a vector is $`\sqrt{2}` times its length. -/
 @[simp] theorem norm_traceCoords (x : ι → E) : ‖V.traceCoords x‖ = √2 * V.vectorLength x := by
   rw [traceCoords_apply, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), vectorLength_def]
 
@@ -365,7 +373,8 @@ noncomputable def traceCoordsBasis {κ : Type*} (b : Basis κ ℚ (ι → E)) :
   simp only [traceCoordsBasis, Basis.mk_apply, Function.comp_apply]
 
 include V in
-/-- The real dimension of the Euclidean space of a frame is `[E : ℚ]` times the Hermitian rank. -/
+/-- The real dimension of the Euclidean space of a frame is $`[E : \mathbb{Q}]` times the Hermitian
+rank. -/
 theorem finrank_euclideanSpace_eq_finrank_mul_card :
     finrank ℝ (EuclideanSpace ℂ (ι × InfinitePlace E)) = finrank ℚ E * Fintype.card ι := by
   rw [finrank_eq_card_basis (V.traceCoordsBasis (Module.finBasis ℚ (ι → E))), Fintype.card_fin,
@@ -373,8 +382,8 @@ theorem finrank_euclideanSpace_eq_finrank_mul_card :
   simp [mul_comm]
 
 include V in
-/-- The real dimension `[E : ℚ] · k` of the Euclidean space of a frame is at least two once it is
-positive, since a CM field has degree at least two. -/
+/-- The real dimension $`[E : \mathbb{Q}] \cdot k` of the Euclidean space of a frame is at least two
+once it is positive, since a CM field has degree at least two. -/
 theorem two_le_finrank_euclideanSpace
     (h : 0 < finrank ℝ (EuclideanSpace ℂ (ι × InfinitePlace E))) :
     2 ≤ finrank ℝ (EuclideanSpace ℂ (ι × InfinitePlace E)) := by
@@ -404,8 +413,8 @@ instance discreteTopology_map_traceCoords (L : Submodule ℤ (ι → E)) [L.IsFu
   rw [V.map_traceCoords_eq_span_basis (Module.Free.chooseBasis ℤ L)]
   infer_instance
 
-/-- The trace-coordinate image of a full rational lattice is a `ℤ`-lattice in the Euclidean
-space. -/
+/-- The trace-coordinate image of a full rational lattice is a $`\mathbb{Z}`-lattice in the
+Euclidean space. -/
 instance isZLattice_map_traceCoords (L : Submodule ℤ (ι → E)) [L.IsFullLattice ℚ] :
     IsZLattice ℝ (L.map (V.traceCoords.restrictScalars ℤ)) where
   span_top := by

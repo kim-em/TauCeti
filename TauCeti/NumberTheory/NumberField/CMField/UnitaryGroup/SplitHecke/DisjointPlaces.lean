@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutation of Hecke operators on disjoint split pairs
 
-The split-place operator uses two adelic components, one at the place and one at its
-conjugate. Operators attached to disjoint pairs commute, even on the ambient representation
-rather than just the spherical vectors. They also preserve the weight spaces of subgroups
-supported away from their pair, so taking such a level does not obstruct the commutation.
-Moreover, `T_{w, i}` commutes with any local Hecke operator `heckeOperator (ρ.comp a) L₀ f`
-whose function's support maps under `a` into elements supported off `{w, conj w}`
-(`Representation.commute_splitHeckeOperator_heckeOperator_of_mem_supportedOn`).
+The split-place operator uses two adelic components, one at the place and one at its conjugate.
+Operators attached to disjoint pairs commute, even on the ambient representation rather than just
+the spherical vectors. They also preserve the weight spaces of subgroups supported away from their
+pair, so taking such a level does not obstruct the commutation. Moreover, $`T_{w, i}` commutes with
+any local Hecke operator $`\operatorname{heckeOperator}(\rho \circ a, L_0, f)` whose function's
+support maps under $`a` into elements supported off $`\{w, \operatorname{conj}(w)\}`
+({forward}`Representation.commute_splitHeckeOperator_heckeOperator_of_mem_supportedOn`).
 
 The double-coset convention is that of Shimura, *Introduction to the arithmetic theory of
-automorphic functions*, §3.2, as implemented by `Representation.splitHeckeOperator`.
+automorphic functions*, §3.2, as implemented by {name}`Representation.splitHeckeOperator`.
 -/
 
 public section
@@ -47,8 +50,9 @@ theorem mapsTo_splitHeckeOperator_weightSpace_of_le_supportedOn
   rw [commute_iff_eq]
   exact LinearMap.ext (splitHeckeOperator_apply_comm hw (hJ g.property) j)
 
-/-- A split-place Hecke operator at `w` commutes with any local Hecke operator along `a` whose
-function's support maps into elements supported off `{w, w.conjPlace}`. -/
+/-- A split-place Hecke operator at {lean}`w` commutes with any local Hecke operator along {lean}`a`
+whose function's support maps into elements supported off
+{lean}`({w, w.conjPlace} : Set (HeightOneSpectrum (𝓞 E)))`. -/
 theorem commute_splitHeckeOperator_heckeOperator_of_mem_supportedOn
     {H : Type*} [Group H] {a : H →* finiteAdelicUnitaryGroup E (Fin n)}
     {L₀ : Subgroup H} {f : H → A}

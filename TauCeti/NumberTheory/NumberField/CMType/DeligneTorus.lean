@@ -10,18 +10,22 @@ public import TauCeti.NumberTheory.NumberField.CMType.RealTensor
 import Mathlib.Algebra.Module.Rat
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
 
+set_option doc.verso true
+
 /-!
 # The Deligne homomorphism of a CM type on points
 
-For a CM type `Φ` on `E`, its complex scalar map `ℂ → ℝ ⊗[ℚ] E` induces the homomorphism from
-the Deligne torus to the real extension of `Res_{E/ℚ} 𝔾ₘ`. On points over a real algebra `R`
-the target is `(R ⊗[ℚ] E)ˣ`. Over a complex algebra the `φ`-coordinate is the first Deligne
-coordinate for `φ ∈ Φ` and the second for `φ ∉ Φ`. Thus the associated cocharacter has exponent
-one at precisely the embeddings in the type and zero elsewhere.
+For a CM type $`\Phi` on $`E`, its complex scalar map
+$`\mathbb{C} \to \mathbb{R} \otimes_{\mathbb{Q}} E` induces the homomorphism from the Deligne torus
+to the real extension of $`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`. On points over a real
+algebra $`R` the target is $`(R \otimes_{\mathbb{Q}} E)^x`. Over a complex algebra the
+$`\varphi`-coordinate is the first Deligne coordinate for $`\varphi \in \Phi` and the second for
+$`\varphi \notin \Phi`. Thus the associated cocharacter has exponent one at precisely the embeddings
+in the type and zero elsewhere.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, Example 12.4(b).
+* J. S. Milne, _Introduction to Shimura varieties_, Example 12.4(b).
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace TauCeti.CMType
 variable {E : Type*} [CommRing E] [Algebra ℚ E] [Module.Finite ℚ E] [IsReduced E]
 variable (Φ : CMType E) (R : Type*) [CommRing R] [Algebra ℝ R] [Algebra ℚ R]
 
-/-- Extension of the complex scalar map of `Φ` to a real algebra `R`, on the algebras whose
-units give the two tori. -/
+/-- Extension of the complex scalar map of {lean}`Φ` to a real algebra {lean}`R`, on the algebras
+whose units give the two tori. -/
 noncomputable def deligneScalarHom : ℂ ⊗[ℝ] R →ₐ[ℝ] R ⊗[ℚ] E :=
   productMap ((rTensor E (Algebra.ofId ℝ R)).comp Φ.complexScalarHom) includeLeft
 
@@ -45,7 +49,7 @@ theorem deligneScalarHom_tmul (z : ℂ) (r : R) :
       rTensor E (Algebra.ofId ℝ R) (Φ.complexScalarHom z) * (r ⊗ₜ[ℚ] 1) := by
   rw [deligneScalarHom, productMap_apply_tmul, AlgHom.comp_apply, includeLeft_apply]
 
-/-- The CM homomorphism `h_Φ` on points with values in a real algebra. -/
+/-- The CM homomorphism $`h_{\Phi}` on points with values in a real algebra. -/
 noncomputable def delignePoints :
     WithConv (DeligneTorus.S →ₐ[ℝ] R) →* (R ⊗[ℚ] E)ˣ :=
   (Units.map (Φ.deligneScalarHom R).toMonoidHom).comp (DeligneTorus.pointsMulEquiv R).toMonoidHom
@@ -56,8 +60,8 @@ theorem coe_delignePoints (f : WithConv (DeligneTorus.S →ₐ[ℝ] R)) :
       Φ.deligneScalarHom R (DeligneTorus.pointsMulEquiv R f) :=
   (rfl)
 
-/-- Under the identification of real Deligne points with `ℂˣ`, the CM map is induced by the
-complex scalar homomorphism. -/
+/-- Under the identification of real Deligne points with $`\mathbb{C}^x`, the CM map is induced by
+the complex scalar homomorphism. -/
 @[simp]
 theorem delignePoints_realPointsMulEquiv_symm (z : ℂˣ) :
     Φ.delignePoints ℝ (DeligneTorus.realPointsMulEquiv.symm z) =
@@ -108,8 +112,8 @@ theorem liftEquiv_comp_deligneScalarHom (φ : E →+* ℂ) [Decidable (φ ∈ Φ
   split_ifs with hφ <;> apply Algebra.TensorProduct.ext' <;> intro z r <;>
     simp [Algebra.smul_def, hbase, hφ]
 
-/-- In split coordinates `h_Φ(z₁,z₂)` has component `z₁` at a selected embedding and `z₂` at
-an unselected one. -/
+/-- In split coordinates $`h_{\Phi}(z_1,z_2)` has component $`z_1` at a selected embedding and
+$`z_2` at an unselected one. -/
 @[simp↓]
 theorem liftEquiv_delignePoints (φ : E →+* ℂ) [Decidable (φ ∈ Φ)]
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] R)) :

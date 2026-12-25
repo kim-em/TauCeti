@@ -14,8 +14,9 @@ set_option doc.verso true
 /-!
 # Theta values at finite points bound the norm
 
-Let $`\mathcal{S}(V)` be the space of data `W.spaceOfData s` of signs $`s` on $`n`, with Heisenberg
-operators $`\varrho` and finite vectors $`\operatorname{finVec}(z) = (0, \alpha(z))`,
+Let $`\mathcal{S}(V)` be the space of data {name}`TauCeti.WeilData.spaceOfData` of a Weil datum
+$`W` and signs $`s` on $`n`, with Heisenberg operators $`\varrho`
+and finite vectors $`\operatorname{finVec}(z) = (0, \alpha(z))`,
 $`z \in \mathbb{A}_f^n`. Let $`V` be a hermitian space with an adelic frame of signs $`s` and
 rational vectors $`\Lambda_V = x^{-1} E^n`. A vector $`f` is read through its values
 $`\theta(\varrho(y) f)` under a bounded form $`\theta` invariant under $`\Lambda_V`, typically a

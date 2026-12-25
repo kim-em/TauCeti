@@ -8,73 +8,100 @@ module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import TauCeti.Algebra.Module.ZLattice.Covolume
 public import TauCeti.Analysis.Fourier.Poisson.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation on the mixed space of a number field
 
-The mixed space `mixedSpace K = ℝ^r₁ × ℂ^r₂` of a number field `K` carries Mathlib's product sup
-norm, so it is not an inner product space and Poisson summation for a lattice in a Euclidean
-space does not apply to it as it stands. This file fixes the Euclidean structure on it once:
+The mixed space $`\operatorname{mixedSpace}(K) = \mathbb{R}^r_1 \times \mathbb{C}^r_2` of a number
+field $`K` carries Mathlib's product sup norm, so it is not an inner product space and Poisson
+summation for a lattice in a Euclidean space does not apply to it as it stands. This file fixes the
+Euclidean structure on it once:
 
-`mixedInner K x y = ∑_{w real} x_w y_w + ∑_{w complex} Re (x_w * conj y_w)`,
+$`\operatorname{mixedInner}(K, x, y) = \sum_{w \text{ real}} x_w y_w + \sum_{w \text{ complex}} \operatorname{Re}(x_w \overline{y_w})`,
 
 in which a complex coordinate counts once. It is the inner product of Mathlib's Euclidean model
-`NumberField.mixedEmbedding.euclidean.mixedSpace K`, carried to the mixed space by the continuous
-linear equivalence `euclidean.toMixed` (`mixedInner_toMixed`). That equivalence also carries
-`volume` to `volume` (Mathlib's `euclidean.volumePreserving_toMixed`), so every Euclidean notion
-can be read on the mixed space:
+{name}`NumberField.mixedEmbedding.euclidean.mixedSpace` of $`K`, carried to the mixed space by the
+continuous linear equivalence
+{name (full := NumberField.mixedEmbedding.euclidean.toMixed)}`euclidean.toMixed`
+({forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner_toMixed)}`mixedInner_toMixed`).
+That equivalence also carries {name (full := MeasureTheory.MeasureSpace.volume)}`volume` to
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` (Mathlib's
+{name (full := NumberField.mixedEmbedding.euclidean.volumePreserving_toMixed)}`euclidean.volumePreserving_toMixed`),
+so every Euclidean notion can be read on the mixed space:
 
-* the Fourier transform `mixedFourier K f w = ∫ x, 𝐞 (-mixedInner K x w) • f x`, with Mathlib's
-  additive character `Real.fourierChar`, Mathlib's sign convention and the measure `volume`, is
-  Mathlib's `𝓕` read through `euclidean.toMixed` (`mixedFourier_toMixed`);
-* the dual `mixedDual K L` of a `ℤ`-submodule `L` of the mixed space, the points pairing
-  integrally with every point of `L` under `mixedInner`, is the dual lattice `ZLattice.dual` of
-  the pulled-back lattice (`comap_mixedDual`). Hence the dual of a full lattice is a full
-  lattice, the dual of the dual is the lattice, and the covolume of the dual is the inverse
-  covolume.
+* the Fourier transform
+  $`\operatorname{mixedFourier}(K, f)(w) = \int \mathbf{e}(-\operatorname{mixedInner}(K, x, w)) \, f(x) \, dx`,
+  with Mathlib's additive character {name}`Real.fourierChar`, Mathlib's sign convention and the
+  measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, is Mathlib's $`\mathcal{F}`
+  read through {name (full := NumberField.mixedEmbedding.euclidean.toMixed)}`euclidean.toMixed`
+  ({forward (full := TauCeti.NumberField.mixedEmbedding.mixedFourier_toMixed)}`mixedFourier_toMixed`);
+* the dual $`\operatorname{mixedDual}(K, L)` of a $`\mathbb{Z}`-submodule $`L` of the mixed space,
+  the points pairing integrally with every point of $`L` under
+  {forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner)}`mixedInner`, is the dual lattice
+  {name}`ZLattice.dual` of the pulled-back lattice
+  ({forward (full := TauCeti.NumberField.mixedEmbedding.comap_mixedDual)}`comap_mixedDual`). Hence
+  the dual of a full lattice is a full lattice, the dual of the dual is the lattice, and the
+  covolume of the dual is the inverse covolume.
 
-Poisson summation for a full lattice of a Euclidean space (`SchwartzMap.tsum_eq_tsum_dual_fourier`)
-then reads, for a full lattice `L` of the mixed space, a Schwartz function `f` and `v` in the mixed
-space (`tsum_eq_tsum_mixedDual_mixedFourier`),
+Poisson summation for a full lattice of a Euclidean space
+({name}`SchwartzMap.tsum_eq_tsum_dual_fourier`) then reads, for a full lattice $`L` of the mixed
+space, a Schwartz function $`f` and $`v` in the mixed space
+({forward (full := TauCeti.NumberField.mixedEmbedding.tsum_eq_tsum_mixedDual_mixedFourier)}`tsum_eq_tsum_mixedDual_mixedFourier`),
 
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, mixedFourier K f m * exp (2πi ⟨v, m⟩)`,
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \operatorname{mixedFourier}(K, f)(m) \exp(2\pi i \langle v, m\rangle)`,
 
-where `L^∨ = mixedDual K L` and `⟨v, m⟩ = mixedInner K v m`. Its instance at the lattice
-`σ(I) = mixedEmbedding.idealLattice K I` of a fractional ideal `I` is the form of Poisson summation
-behind the theta transformation of Hecke's proof of the functional equation of the Dedekind zeta
-function (`tsum_idealLattice_eq_tsum_mixedDual_mixedFourier`); the covolume of `σ(I)` is
-evaluated by Mathlib's `NumberField.mixedEmbedding.covolume_idealLattice`.
+where $`L^\vee = \operatorname{mixedDual}(K, L)` and
+$`\langle v, m\rangle = \operatorname{mixedInner}(K, v, m)`. Its instance at the lattice
+$`\sigma(I)` (that is,
+{name (full := NumberField.mixedEmbedding.idealLattice)}`mixedEmbedding.idealLattice` applied to
+$`K` and $`I`) of a fractional ideal $`I` is the form of Poisson summation behind the theta
+transformation of Hecke's proof of the functional equation of the Dedekind zeta function
+({forward (full := TauCeti.NumberField.mixedEmbedding.tsum_idealLattice_eq_tsum_mixedDual_mixedFourier)}`tsum_idealLattice_eq_tsum_mixedDual_mixedFourier`);
+the covolume of $`\sigma(I)` is evaluated by Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Discriminant.Basic")}`NumberField.mixedEmbedding.covolume_idealLattice`.
 
-The Euclidean pairing rather than the trace form is used because the trace form is not positive
-at a complex place (`Tr (i * i) = -2` over `ℚ(i)`), so it carries no Gaussian.
+The Euclidean pairing rather than the trace form is used because the trace form is not positive at a
+complex place ($`\operatorname{Tr} (i \cdot i) = -2` over $`\mathbb{Q}(i)`), so it carries no
+Gaussian.
 
 ## Main definitions
 
-* `TauCeti.NumberField.mixedEmbedding.mixedInner`: the Euclidean pairing of the mixed space.
-* `TauCeti.NumberField.mixedEmbedding.mixedInnerBilin`: the same pairing as a bilinear form.
-* `TauCeti.NumberField.mixedEmbedding.mixedFourier`: the Fourier transform of the mixed space.
-* `TauCeti.NumberField.mixedEmbedding.mixedDual`: the dual of a `ℤ`-submodule of the mixed space.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner`: the Euclidean pairing of the mixed
+  space.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInnerBilin`: the same pairing as a bilinear
+  form.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedFourier`: the Fourier transform of the mixed
+  space.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedDual`: the dual of a $`\mathbb{Z}`-submodule of
+  the mixed space.
 
 ## Main statements
 
-* `TauCeti.NumberField.mixedEmbedding.mixedInner_def`: the coordinate formula for `mixedInner`.
-* `TauCeti.NumberField.mixedEmbedding.mixedInner_eq_sum_stdBasis_repr`: `mixedInner` is the
-  standard dot product in the coordinates of `NumberField.mixedEmbedding.stdBasis K`.
-* `TauCeti.NumberField.mixedEmbedding.mixedInner_toMixed`: `euclidean.toMixed` carries the inner
-  product to `mixedInner`.
-* `TauCeti.NumberField.mixedEmbedding.eq_of_forall_mixedInner_eq`: a point of the mixed space is
-  determined by its pairings against a basis.
-* `TauCeti.NumberField.mixedEmbedding.mixedFourier_toMixed`: `mixedFourier` is Mathlib's `𝓕` in
-  the Euclidean model.
-* `TauCeti.NumberField.mixedEmbedding.mixedDual_mixedDual`,
-  `TauCeti.NumberField.mixedEmbedding.covolume_mixedDual`: biduality of a discrete lattice and the
-  covolume of the dual of a full lattice.
-* `TauCeti.NumberField.mixedEmbedding.tsum_eq_tsum_mixedDual_mixedFourier`: Poisson summation
-  over a full lattice of the mixed space.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner_def`: the coordinate formula for
+  {forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner)}`mixedInner`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner_eq_sum_stdBasis_repr`:
+  {forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner)}`mixedInner` is the standard dot
+  product in the coordinates of $`\operatorname{stdBasis}(K)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner_toMixed`:
+  {name (full := NumberField.mixedEmbedding.euclidean.toMixed)}`euclidean.toMixed` carries the inner
+  product to {forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner)}`mixedInner`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.eq_of_forall_mixedInner_eq`: a point of the mixed
+  space is determined by its pairings against a basis.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedFourier_toMixed`:
+  {forward (full := TauCeti.NumberField.mixedEmbedding.mixedFourier)}`mixedFourier` is Mathlib's
+  $`\mathcal{F}` in the Euclidean model.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedDual_mixedDual`,
+  {forward}`TauCeti.NumberField.mixedEmbedding.covolume_mixedDual`: biduality of a discrete lattice
+  and the covolume of the dual of a full lattice.
+* {forward}`TauCeti.NumberField.mixedEmbedding.tsum_eq_tsum_mixedDual_mixedFourier`: Poisson
+  summation over a full lattice of the mixed space.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -91,24 +118,25 @@ variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
 /-- The Euclidean pairing of the mixed space,
-`∑_{w real} x_w y_w + ∑_{w complex} Re (x_w * conj y_w)`, in which a complex coordinate counts
-once. It is the inner product of Mathlib's Euclidean model of the mixed space
-(`mixedInner_toMixed`). -/
+$`\sum_{w \text{ real}} x_w y_w + \sum_{w \text{ complex}} \operatorname{Re}(x_w \overline{y_w})`,
+in which a complex coordinate counts once. It is the inner product of Mathlib's Euclidean model of
+the mixed space ({forward}`mixedInner_toMixed`). -/
 noncomputable def mixedInner (x y : mixedSpace K) : ℝ :=
   ∑ w : {w : InfinitePlace K // w.IsReal}, x.1 w * y.1 w +
     ∑ w : {w : InfinitePlace K // w.IsComplex}, (x.2 w * (starRingEnd ℂ) (y.2 w)).re
 
 open scoped Classical in
 /-- The coordinate formula for the Euclidean pairing: the sum of the products of the real
-coordinates plus the sum of the real parts `Re (x_w * conj y_w)` over the complex coordinates. -/
+coordinates plus the sum of the real parts $`\operatorname{Re}(x_w \cdot \operatorname{conj}(y_w))`
+over the complex coordinates. -/
 theorem mixedInner_def (x y : mixedSpace K) :
     mixedInner K x y = ∑ w : {w : InfinitePlace K // w.IsReal}, x.1 w * y.1 w +
       ∑ w : {w : InfinitePlace K // w.IsComplex}, (x.2 w * (starRingEnd ℂ) (y.2 w)).re := by
   rw [mixedInner]
 
 open scoped Classical in
-/-- In the coordinates of `NumberField.mixedEmbedding.stdBasis K`, the Euclidean pairing
-`mixedInner` is the standard dot product. -/
+/-- In the coordinates of {lean}`NumberField.mixedEmbedding.stdBasis K`, the Euclidean pairing
+{name}`mixedInner` is the standard dot product. -/
 theorem mixedInner_eq_sum_stdBasis_repr (x y : mixedSpace K) :
     mixedInner K x y = ∑ c : index K, (stdBasis K).repr x c * (stdBasis K).repr y c := by
   rw [mixedInner_def, Fintype.sum_sum_type]
@@ -126,8 +154,8 @@ theorem mixedInner_comm (x y : mixedSpace K) : mixedInner K x y = mixedInner K y
   congr 1
   exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- Multiplication by a point with real coordinates, `mixedSpaceOfRealSpace r`, is symmetric for
-the Euclidean pairing: its coordinates are fixed by complex conjugation. -/
+/-- Multiplication by a point with real coordinates, {lean}`mixedSpaceOfRealSpace r`, is symmetric
+for the Euclidean pairing: its coordinates are fixed by complex conjugation. -/
 theorem mixedInner_mixedSpaceOfRealSpace_mul (r : realSpace K) (x y : mixedSpace K) :
     mixedInner K (mixedSpaceOfRealSpace r * x) y =
       mixedInner K x (mixedSpaceOfRealSpace r * y) := by
@@ -195,8 +223,9 @@ theorem exists_pos_le_mixedInner (L : Submodule ℤ (mixedSpace K)) [DiscreteTop
   exact (pow_le_pow_left₀ hε.le hεx 2).trans (norm_sq_le_mixedInner_self K x)
 
 open scoped Classical in
-/-- **The Euclidean model carries `mixedInner`**: Mathlib's continuous linear equivalence
-`euclidean.toMixed` carries the inner product of `euclidean.mixedSpace K` to `mixedInner`. -/
+/-- *The Euclidean model carries {name}`mixedInner`*: Mathlib's continuous linear equivalence
+{name}`euclidean.toMixed` carries the inner product of {lean}`euclidean.mixedSpace K` to
+{name}`mixedInner`. -/
 @[simp]
 theorem mixedInner_toMixed (x y : euclidean.mixedSpace K) :
     mixedInner K (euclidean.toMixed K x) (euclidean.toMixed K y) = ⟪x, y⟫ := by
@@ -209,8 +238,8 @@ theorem mixedInner_toMixed (x y : euclidean.mixedSpace K) :
   congr 1 <;> exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
 open scoped Classical in
-/-- The Euclidean pairing `mixedInner` as a bilinear form: the inner product of Mathlib's
-Euclidean model of the mixed space, read through `euclidean.toMixed`. -/
+/-- The Euclidean pairing {name}`mixedInner` as a bilinear form: the inner product of Mathlib's
+Euclidean model of the mixed space, read through {name}`euclidean.toMixed`. -/
 noncomputable def mixedInnerBilin : mixedSpace K →ₗ[ℝ] mixedSpace K →ₗ[ℝ] ℝ :=
   (innerₗ (euclidean.mixedSpace K)).compl₁₂ (euclidean.toMixed K).symm.toLinearMap
     (euclidean.toMixed K).symm.toLinearMap
@@ -245,10 +274,11 @@ theorem eq_of_forall_mixedInner_eq {ι : Type*} (b : Module.Basis ι ℝ (mixedS
 /-! ### The Fourier transform -/
 
 open scoped Classical in
-/-- **The Fourier transform of the mixed space**,
-`mixedFourier K f w = ∫ x, 𝐞 (-mixedInner K x w) • f x`, taken with Mathlib's additive character
-`Real.fourierChar`, the Euclidean pairing `mixedInner` and the measure `volume`. It is Mathlib's
-`𝓕` in the Euclidean model (`mixedFourier_toMixed`). -/
+/-- *The Fourier transform of the mixed space*,
+$`\operatorname{mixedFourier}(K, f)(w) = \int \mathbf{e}(-\operatorname{mixedInner}(K, x, w)) \, f(x) \, dx`,
+taken with Mathlib's additive character {name}`Real.fourierChar`, the Euclidean pairing
+{name}`mixedInner` and the measure {name}`volume`. It is Mathlib's $`\mathcal{F}` in the Euclidean
+model ({forward}`mixedFourier_toMixed`). -/
 noncomputable def mixedFourier (f : mixedSpace K → ℂ) : mixedSpace K → ℂ :=
   VectorFourier.fourierIntegral Real.fourierChar volume (mixedInnerBilin K) f
 
@@ -258,9 +288,10 @@ theorem mixedFourier_apply (f : mixedSpace K → ℂ) (w : mixedSpace K) :
   simp [mixedFourier, VectorFourier.fourierIntegral]
 
 open scoped Classical in
-/-- **The Fourier transform transports along the change of model**: read through
-`euclidean.toMixed`, which carries `mixedInner` to the inner product (`mixedInner_toMixed`) and
-`volume` to `volume` (`euclidean.volumePreserving_toMixed`), `mixedFourier` is Mathlib's `𝓕`. -/
+/-- *The Fourier transform transports along the change of model*: read through
+{name}`euclidean.toMixed`, which carries {name}`mixedInner` to the inner product
+({name}`mixedInner_toMixed`) and {name}`volume` to {name}`volume`
+({name}`euclidean.volumePreserving_toMixed`), {name}`mixedFourier` is Mathlib's $`\mathcal{F}`. -/
 theorem mixedFourier_toMixed (f : mixedSpace K → ℂ) (y : euclidean.mixedSpace K) :
     mixedFourier K f (euclidean.toMixed K y) = 𝓕 (fun x ↦ f (euclidean.toMixed K x)) y := by
   rw [mixedFourier_apply, Real.fourier_eq,
@@ -271,10 +302,11 @@ theorem mixedFourier_toMixed (f : mixedSpace K → ℂ) (y : euclidean.mixedSpac
 /-! ### The dual of a lattice -/
 
 open scoped Classical in
-/-- The dual of a `ℤ`-submodule `L` of the mixed space for the Euclidean pairing: the points `y`
-with `mixedInner K x y ∈ ℤ` for every `x ∈ L` (`mem_mixedDual`). It is Mathlib's
-`BilinForm.dualSubmodule` of `mixedInnerBilin`, and the dual lattice `ZLattice.dual` read on the
-mixed space (`comap_mixedDual`). -/
+/-- The dual of a $`\mathbb{Z}`-submodule {lean}`L` of the mixed space for the Euclidean pairing:
+the points $`y` with $`\operatorname{mixedInner}(K, x, y) \in \mathbb{Z}` for every $`x \in L`
+({forward}`mem_mixedDual`). It is Mathlib's {name}`BilinForm.dualSubmodule` of
+{name}`mixedInnerBilin`, and the dual lattice {name}`ZLattice.dual` read on the mixed space
+({forward}`comap_mixedDual`). -/
 noncomputable def mixedDual (L : Submodule ℤ (mixedSpace K)) : Submodule ℤ (mixedSpace K) :=
   BilinForm.dualSubmodule (mixedInnerBilin K) L
 
@@ -286,8 +318,9 @@ theorem mem_mixedDual {L : Submodule ℤ (mixedSpace K)} {y : mixedSpace K} :
     algebraMap_int_eq, eq_intCast, eq_comm, mixedInner_comm K y]
 
 open scoped Classical in
-/-- **The dual on the mixed space is the Euclidean dual lattice**: pulled back along
-`euclidean.toMixed`, the dual `mixedDual K L` is the dual lattice of the pulled-back lattice. -/
+/-- *The dual on the mixed space is the Euclidean dual lattice*: pulled back along
+{name}`euclidean.toMixed`, the dual {lean}`mixedDual K L` is the dual lattice of the pulled-back
+lattice. -/
 theorem comap_mixedDual (L : Submodule ℤ (mixedSpace K)) :
     ZLattice.comap ℝ (mixedDual K L) (euclidean.toMixed K).toLinearMap =
       ZLattice.dual (ZLattice.comap ℝ L (euclidean.toMixed K).toLinearMap) := by
@@ -303,7 +336,7 @@ theorem comap_mixedDual (L : Submodule ℤ (mixedSpace K)) :
 
 open scoped Classical in
 /-- The dual on the mixed space is the image of the Euclidean dual lattice of the pulled-back
-lattice under `euclidean.toMixed`. -/
+lattice under {name}`euclidean.toMixed`. -/
 theorem mixedDual_eq_comap (L : Submodule ℤ (mixedSpace K)) :
     mixedDual K L = ZLattice.comap ℝ
       (ZLattice.dual (ZLattice.comap ℝ L (euclidean.toMixed K).toLinearMap))
@@ -326,7 +359,7 @@ instance (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ
     exact IsZLattice.span_top
 
 open scoped Classical in
-/-- **Biduality**: the dual of the dual of a discrete lattice of the mixed space is the lattice. -/
+/-- *Biduality*: the dual of the dual of a discrete lattice of the mixed space is the lattice. -/
 @[simp]
 theorem mixedDual_mixedDual (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] :
     mixedDual K (mixedDual K L) = L := by
@@ -346,12 +379,13 @@ theorem covolume_mixedDual (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology 
 /-! ### Poisson summation -/
 
 open scoped Classical in
-/-- **Poisson summation over a full lattice of the mixed space**: for a Schwartz function `f` and
-`v` in the mixed space,
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, mixedFourier K f m * exp (2πi ⟨v, m⟩)`,
-with `L^∨ = mixedDual K L` and `⟨v, m⟩ = mixedInner K v m`.
-It is `SchwartzMap.tsum_eq_tsum_dual_fourier` in Mathlib's Euclidean model, read back through
-`mixedFourier_toMixed` and `euclidean.volumePreserving_toMixed`. -/
+/-- *Poisson summation over a full lattice of the mixed space*: for a Schwartz function {lean}`f`
+and {lean}`v` in the mixed space,
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \operatorname{mixedFourier}(K, f)(m) \exp(2\pi i \langle v, m\rangle)`,
+with $`L^\vee = \operatorname{mixedDual}(K, L)` and
+$`\langle v, m\rangle = \operatorname{mixedInner}(K, v, m)`. It is
+{name}`SchwartzMap.tsum_eq_tsum_dual_fourier` in Mathlib's Euclidean model, read back through
+{name}`mixedFourier_toMixed` and {name}`euclidean.volumePreserving_toMixed`. -/
 theorem tsum_eq_tsum_mixedDual_mixedFourier (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L]
     [IsZLattice ℝ L] (f : 𝓢(mixedSpace K, ℂ)) (v : mixedSpace K) :
     ∑' ℓ : L, f (v + ℓ) = (ZLattice.covolume L : ℂ)⁻¹ *
@@ -380,9 +414,11 @@ theorem tsum_eq_tsum_mixedDual_mixedFourier (L : Submodule ℤ (mixedSpace K)) [
     simp [g, e, Function.comp_def]
 
 open scoped Classical in
-/-- **Poisson summation over an ideal lattice**: the lattice `σ(I)` of a fractional ideal `I` in
-the mixed space, at `v = 0`. Its covolume `ZLattice.covolume (idealLattice K I)` is
-`N(I) * 2 ^ (-r₂) * √|d_K|` by Mathlib's `NumberField.mixedEmbedding.covolume_idealLattice`. -/
+/-- *Poisson summation over an ideal lattice*: the lattice $`\sigma(I)` of a fractional ideal
+{name}`I` in the mixed space, at $`v = 0`. Its covolume {lean}`ZLattice.covolume (idealLattice K I)`
+is $`N(I) \cdot 2^{-r_2} \cdot \sqrt{|d_K|}` by Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Discriminant.Basic")}`NumberField.mixedEmbedding.covolume_idealLattice`.
+-/
 theorem tsum_idealLattice_eq_tsum_mixedDual_mixedFourier (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (f : 𝓢(mixedSpace K, ℂ)) :
     ∑' x : idealLattice K I, f x = (ZLattice.covolume (idealLattice K I) : ℂ)⁻¹ *

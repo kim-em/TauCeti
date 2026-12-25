@@ -7,49 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reflex norm on points in a `ℚ`-algebra
+# The reflex norm on points in a $`\mathbb{Q}`-algebra
 
-Let `E` be a finite-dimensional formally unramified `ℚ`-algebra, such as a number field or a
-finite product of CM fields, `Φ` a CM type on `E`, and `k ⊆ ℂ` a subfield containing the reflex
-field `E*`. Let `V` be the representation of `E` over `k` with the type trace
-(`TauCeti.CMType.exists_trace_eq_typeTrace`). For a commutative `ℚ`-algebra `R`, Milne defines
-the reflex norm on `R`-points
+Let $`E` be a finite-dimensional formally unramified $`\mathbb{Q}`-algebra, such as a number field
+or a finite product of CM fields, $`\Phi` a CM type on $`E`, and $`k \subseteq \mathbb{C}` a
+subfield containing the reflex field $`E^*`. Let $`V` be the representation of $`E` over $`k` with
+the type trace ({name}`TauCeti.CMType.exists_trace_eq_typeTrace`). For a commutative
+$`\mathbb{Q}`-algebra $`R`, Milne defines the reflex norm on $`R`-points
 
-`N_{k,Φ}(a) = det_{E ⊗_ℚ R}(a | V ⊗_ℚ R)`, for `a ∈ (k ⊗_ℚ R)ˣ`,
+$`N_{k,\Phi}(a) = \det_{E \otimes_{\mathbb{Q}} R}(a \mid V \otimes_{\mathbb{Q}} R)`, for
+$`a \in (k \otimes_{\mathbb{Q}} R)^\times`,
 
-a homomorphism `(k ⊗_ℚ R)ˣ → (E ⊗_ℚ R)ˣ`, functorial in `R` and independent of `V`, hence a
-morphism of tori `Res_{k/ℚ} 𝔾_m → Res_{E/ℚ} 𝔾_m` (Milne, *Complex Multiplication*, p.16). Here
-`V ⊗_ℚ R` is written `(E ⊗_ℚ R) ⊗_E V`, on which `k ⊗_ℚ R` acts through
-`TauCeti.baseChangeSMulAlgHom`.
+a homomorphism $`(k \otimes_{\mathbb{Q}} R)^\times \to (E \otimes_{\mathbb{Q}} R)^\times`,
+functorial in $`R` and independent of $`V`, hence a morphism of tori
+$`\operatorname{Res}_{k/\mathbb{Q}} \mathbb{G}_m \to \operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`
+(Milne, _Complex Multiplication_, p.16). Here $`V \otimes_{\mathbb{Q}} R` is written
+$`(E \otimes_{\mathbb{Q}} R) \otimes_E V`, on which $`k \otimes_{\mathbb{Q}} R` acts through
+{name}`TauCeti.baseChangeSMulAlgHom`.
 
 ## Main definitions
 
-* `TauCeti.CMType.reflexNormBaseChange Φ hk R`: `N_{k,Φ} : k ⊗_ℚ R →* E ⊗_ℚ R`, the determinant
-  `TauCeti.smulDetBaseChange` on the representation with the type trace chosen by
-  `TauCeti.CMType.exists_trace_eq_typeTrace`.
-* `TauCeti.CMType.reflexNormUnits Φ hk R`: its restriction `(k ⊗_ℚ R)ˣ →* (E ⊗_ℚ R)ˣ`.
-* `TauCeti.CMType.reflexNormUnitsCongr Φ hk eK eE`: the restriction to units transported along
-  identifications `eK : k ⊗_ℚ R ≃ S` and `eE : E ⊗_ℚ R ≃ T`, such as the base changes of adeles.
+* {forward}`TauCeti.CMType.reflexNormBaseChange` Φ hk R: $`N_{k,\Phi}`, a monoid homomorphism from
+  $`k \otimes_{\mathbb{Q}} R` to $`E \otimes_{\mathbb{Q}} R`, the determinant
+  {name}`TauCeti.smulDetBaseChange` on the representation with the type trace chosen by
+  {name}`TauCeti.CMType.exists_trace_eq_typeTrace`.
+* {forward}`TauCeti.CMType.reflexNormUnits` Φ hk R: its restriction a monoid homomorphism from
+  $`(k \otimes_{\mathbb{Q}} R)^\times` to $`(E \otimes_{\mathbb{Q}} R)^\times`.
+* {forward}`TauCeti.CMType.reflexNormUnitsCongr` Φ hk eK eE: the restriction to units transported
+  along identifications $`\mathit{eK} : k \otimes_{\mathbb{Q}} R \simeq S` and
+  $`\mathit{eE} : E \otimes_{\mathbb{Q}} R \simeq T`, such as the base changes of adeles.
 
 ## Main results
 
-* `TauCeti.CMType.reflexNormBaseChange_eq_smulDetBaseChange`: `N_{k,Φ}` is the determinant on
-  `(E ⊗_ℚ R) ⊗_E V` for every finite-dimensional representation `V` with the type trace, so it
-  does not depend on the choice of `V`.
-* `TauCeti.CMType.reflexNormBaseChange_tmul_one`: for a number field `E` and `k` of finite degree,
-  `N_{k,Φ}(a ⊗ 1) = N_{k,Φ}(a) ⊗ 1`, so on `R = ℚ` it is the reflex norm on rational points
-  `TauCeti.CMType.reflexNorm`.
-* `TauCeti.CMType.reflexNormBaseChange_map`, `TauCeti.CMType.reflexNormUnits_map`: for a number
-  field `E` and `k` of finite degree, `N_{k,Φ}` is natural in `R`.
-* `TauCeti.CMType.reflexNormUnitsCongr_algebraMap`: on the image of `a ∈ kˣ` the transported
-  reflex norm is the image of `N_{k,Φ}(a)`.
-* `TauCeti.CMType.reflexNormUnitsCongr_map`: the transported reflex norm is natural in `R`.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_eq_smulDetBaseChange`: $`N_{k,\Phi}` is the
+  determinant on $`(E \otimes_{\mathbb{Q}} R) \otimes_E V` for every finite-dimensional
+  representation $`V` with the type trace, so it does not depend on the choice of $`V`.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_tmul_one`: for a number field $`E` and $`k` of
+  finite degree, $`N_{k,\Phi}(a \otimes 1) = N_{k,\Phi}(a) \otimes 1`, so on $`R = \mathbb{Q}` it is
+  the reflex norm on rational points {name}`TauCeti.CMType.reflexNorm`.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_map`, {forward}`TauCeti.CMType.reflexNormUnits_map`:
+  for a number field $`E` and $`k` of finite degree, $`N_{k,\Phi}` is natural in $`R`.
+* {forward}`TauCeti.CMType.reflexNormUnitsCongr_algebraMap`: on the image of $`a \in k^x` the
+  transported reflex norm is the image of $`N_{k,\Phi}(a)`.
+* {forward}`TauCeti.CMType.reflexNormUnitsCongr_map`: the transported reflex norm is natural in
+  $`R`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.16.
+* J. S. Milne, _Complex Multiplication_, §1, p.16.
 -/
 
 public section
@@ -63,9 +73,9 @@ section FormallyUnramified
 variable {E : Type*} [CommRing E] [Finite (E →+* ℂ)] [Algebra ℚ E] [Module.Finite ℚ E]
   [Algebra.FormallyUnramified ℚ E] {k : IntermediateField ℚ ℂ}
 
-/-- **Uniqueness of the determinant after base change.** Any two finite-dimensional
-representations of `E` over `k ⊆ ℂ` with the type trace of `Φ` have the same determinant of the
-scalar action after base change to a commutative `ℚ`-algebra `R`. -/
+/-- *Uniqueness of the determinant after base change.* Any two finite-dimensional representations of
+{lean}`E` over $`k \subseteq \mathbb{C}` with the type trace of {lean}`Φ` have the same determinant
+of the scalar action after base change to a commutative $`\mathbb{Q}`-algebra {lean}`R`. -/
 theorem smulDetBaseChange_eq_of_trace_eq (Φ : CMType E)
     {V W : Type*} [AddCommGroup V] [Module E V] [Module k V] [SMulCommClass E k V]
     [FiniteDimensional k V] [Module ℚ V] [IsScalarTower ℚ E V] [IsScalarTower ℚ k V]
@@ -80,11 +90,14 @@ theorem smulDetBaseChange_eq_of_trace_eq (Φ : CMType E)
     (Module.toModuleEnd k W) hV hW
   exact smulDetBaseChange_congr e he
 
-/-- **The reflex norm on `R`-points** `N_{k,Φ} : k ⊗_ℚ R → E ⊗_ℚ R` of a CM type `Φ` on `E`, for a
-subfield `k ⊆ ℂ` containing the reflex field and a commutative `ℚ`-algebra `R`:
-`a ↦ det_{E ⊗_ℚ R}(a | V ⊗_ℚ R)` on the representation `V` of `E` over `k` with the type trace
-chosen by `TauCeti.CMType.exists_trace_eq_typeTrace`. It is the determinant on every such
-representation (`TauCeti.CMType.reflexNormBaseChange_eq_smulDetBaseChange`). -/
+/-- *The reflex norm on {lean}`R`-points*
+$`N_{k,\Phi} : k \otimes_{\mathbb{Q}} R \to E \otimes_{\mathbb{Q}} R` of a CM type {lean}`Φ` on
+{lean}`E`, for a subfield $`k \subseteq \mathbb{C}` containing the reflex field and a commutative
+$`\mathbb{Q}`-algebra {lean}`R`:
+$`a \mapsto \det_{E \otimes_{\mathbb{Q}} R}(a \mid V \otimes_{\mathbb{Q}} R)` on the representation
+$`V` of {lean}`E` over {lean}`k` with the type trace chosen by
+{name}`TauCeti.CMType.exists_trace_eq_typeTrace`. It is the determinant on every such representation
+({forward}`TauCeti.CMType.reflexNormBaseChange_eq_smulDetBaseChange`). -/
 noncomputable def reflexNormBaseChange (Φ : CMType E) (hk : Φ.reflexField ≤ k) (R : Type*)
     [CommRing R] [Algebra ℚ R] : k ⊗[ℚ] R →* E ⊗[ℚ] R :=
   let n := (Φ.exists_trace_eq_typeTrace hk).choose
@@ -93,9 +106,10 @@ noncomputable def reflexNormBaseChange (Φ : CMType E) (hk : Φ.reflexField ≤ 
   haveI := SMul.comp.smulCommClass (α := Fin n → k) (β := k) ρ
   smulDetBaseChange ℚ E k (Fin n → k) R
 
-/-- **The reflex norm on `R`-points is the determinant on any representation with the type
-trace.** For every finite-dimensional representation `V` of `E` over `k` with
-`Tr_k(c | V) = typeTrace_Φ(c)`, `N_{k,Φ}(a) = det_{E ⊗_ℚ R}(a | V ⊗_ℚ R)`. -/
+/-- *The reflex norm on {lean}`R`-points is the determinant on any representation with the type
+trace.* For every finite-dimensional representation {lean}`V` of {lean}`E` over {lean}`k` with
+$`\operatorname{Tr}_k(c \mid V) = \operatorname{typeTrace}_\Phi(c)`,
+$`N_{k,\Phi}(a) = \det_{E \otimes_{\mathbb{Q}} R}(a \mid V \otimes_{\mathbb{Q}} R)`. -/
 theorem reflexNormBaseChange_eq_smulDetBaseChange (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (R : Type*) [CommRing R] [Algebra ℚ R]
     (V : Type*) [AddCommGroup V] [Module E V] [Module k V] [SMulCommClass E k V]
@@ -114,8 +128,9 @@ theorem reflexNormBaseChange_eq_smulDetBaseChange (Φ : CMType E) (hk : Φ.refle
   rw [DistribSMul.toLinearMap_compHom]
   exact hρ c
 
-/-- **The reflex norm on `R`-points of units** `N_{k,Φ} : (k ⊗_ℚ R)ˣ → (E ⊗_ℚ R)ˣ`, the
-restriction of `TauCeti.CMType.reflexNormBaseChange` to units. -/
+/-- *The reflex norm on {lean}`R`-points of units*
+$`N_{k,\Phi} : (k \otimes_{\mathbb{Q}} R)^\times \to (E \otimes_{\mathbb{Q}} R)^\times`, the
+restriction of {name}`TauCeti.CMType.reflexNormBaseChange` to units. -/
 noncomputable def reflexNormUnits (Φ : CMType E) (hk : Φ.reflexField ≤ k) (R : Type*)
     [CommRing R] [Algebra ℚ R] : (k ⊗[ℚ] R)ˣ →* (E ⊗[ℚ] R)ˣ :=
   Units.map (Φ.reflexNormBaseChange hk R)
@@ -126,17 +141,18 @@ theorem coe_reflexNormUnits_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k) (R
     (Φ.reflexNormUnits hk R a : E ⊗[ℚ] R) = Φ.reflexNormBaseChange hk R a :=
   (rfl)
 
-/-- **The reflex norm on `R`-points, transported along identifications** `k ⊗_ℚ R ≃ S` and
-`E ⊗_ℚ R ≃ T`: the map `Sˣ →* Tˣ` conjugate to `TauCeti.CMType.reflexNormUnits Φ hk R`. With
-`R` the adeles, infinite adeles or finite adeles of `ℚ` and `S`, `T` those of `k` and `E`, it is
-the reflex norm on ideles, infinite ideles or finite ideles. -/
+/-- *The reflex norm on {lean}`R`-points, transported along identifications*
+$`k \otimes_{\mathbb{Q}} R \simeq S` and $`E \otimes_{\mathbb{Q}} R \simeq T`: the map
+{lean}`Sˣ →* Tˣ` conjugate to {lean}`TauCeti.CMType.reflexNormUnits Φ hk R`. With {lean}`R` the
+adeles, infinite adeles or finite adeles of $`\mathbb{Q}` and {lean}`S`, {lean}`T` those of
+{lean}`k` and {lean}`E`, it is the reflex norm on ideles, infinite ideles or finite ideles. -/
 noncomputable def reflexNormUnitsCongr (Φ : CMType E) (hk : Φ.reflexField ≤ k) {R S T : Type*}
     [CommRing R] [Algebra ℚ R] [CommRing S] [Algebra k S] [CommRing T] [Algebra E T]
     (eK : k ⊗[ℚ] R ≃ₐ[k] S) (eE : E ⊗[ℚ] R ≃ₐ[E] T) : Sˣ →* Tˣ :=
   (Units.mapEquiv eE.toMulEquiv).toMonoidHom.comp
     ((Φ.reflexNormUnits hk R).comp (Units.mapEquiv eK.symm.toMulEquiv).toMonoidHom)
 
-/-- The transported reflex norm is the reflex norm on `R`-points, conjugated by the
+/-- The transported reflex norm is the reflex norm on {lean}`R`-points, conjugated by the
 identifications. -/
 theorem coe_reflexNormUnitsCongr_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     {R S T : Type*} [CommRing R] [Algebra ℚ R] [CommRing S] [Algebra k S] [CommRing T]
@@ -153,8 +169,9 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ}
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The reflex norm on `R`-points extends the reflex norm on rational points.** For a number
-field `E` and `k` of finite degree, `N_{k,Φ}(a ⊗ 1) = N_{k,Φ}(a) ⊗ 1` for `a ∈ k`. -/
+/-- *The reflex norm on {lean}`R`-points extends the reflex norm on rational points.* For a number
+field {lean}`E` and {lean}`k` of finite degree, $`N_{k,\Phi}(a \otimes 1) = N_{k,\Phi}(a) \otimes 1`
+for $`a \in k`. -/
 @[simp]
 theorem reflexNormBaseChange_tmul_one [FiniteDimensional ℚ k] (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (R : Type*) [CommRing R] [Algebra ℚ R] (a : k) :
@@ -163,8 +180,9 @@ theorem reflexNormBaseChange_tmul_one [FiniteDimensional ℚ k] (Φ : CMType E)
   have := hfin.2 ‹_›
   rw [reflexNormBaseChange_eq_smulDetBaseChange Φ hk R V hV, hN, smulDetBaseChange_tmul_one]
 
-/-- **Naturality of the reflex norm on `R`-points.** For a number field `E`, `k` of finite degree
-and a `ℚ`-algebra homomorphism `φ : R → S`, `(id ⊗ φ)(N_{k,Φ}(a)) = N_{k,Φ}((id ⊗ φ)(a))`. -/
+/-- *Naturality of the reflex norm on {lean}`R`-points.* For a number field {lean}`E`, {lean}`k` of
+finite degree and a $`\mathbb{Q}`-algebra homomorphism $`\varphi : R \to S`,
+$`(id \otimes \varphi)(N_{k,\Phi}(a)) = N_{k,\Phi}((id \otimes \varphi)(a))`. -/
 theorem reflexNormBaseChange_map [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     {R S : Type*} [CommRing R] [Algebra ℚ R] [CommRing S] [Algebra ℚ S] (φ : R →ₐ[ℚ] S)
     (a : k ⊗[ℚ] R) :
@@ -175,9 +193,10 @@ theorem reflexNormBaseChange_map [FiniteDimensional ℚ k] (Φ : CMType E) (hk :
   rw [reflexNormBaseChange_eq_smulDetBaseChange Φ hk R V hV,
     reflexNormBaseChange_eq_smulDetBaseChange Φ hk S V hV, smulDetBaseChange_map]
 
-/-- **Naturality of the reflex norm on units.** For a number field `E`, `k` of finite degree and a
-`ℚ`-algebra homomorphism `φ : R → S`, the reflex norms on `(k ⊗_ℚ R)ˣ` and `(k ⊗_ℚ S)ˣ` are
-intertwined by `id ⊗ φ`. -/
+/-- *Naturality of the reflex norm on units.* For a number field {lean}`E`, {lean}`k` of finite
+degree and a $`\mathbb{Q}`-algebra homomorphism $`\varphi : R \to S`, the reflex norms on
+$`(k \otimes_{\mathbb{Q}} R)^\times` and $`(k \otimes_{\mathbb{Q}} S)^\times` are intertwined by
+$`id \otimes \varphi`. -/
 theorem reflexNormUnits_map [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     {R S : Type*} [CommRing R] [Algebra ℚ R] [CommRing S] [Algebra ℚ S] (φ : R →ₐ[ℚ] S) :
     (Units.map (Algebra.TensorProduct.map (AlgHom.id ℚ E) φ).toMonoidHom).comp
@@ -187,8 +206,8 @@ theorem reflexNormUnits_map [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.r
   ext a
   simpa using reflexNormBaseChange_map Φ hk φ a
 
-/-- **The transported reflex norm on rational points.** For `a ∈ kˣ`, the transported reflex
-norm of the image of `a` in `S` is the image of `N_{k,Φ}(a)` in `T`. -/
+/-- *The transported reflex norm on rational points.* For $`a \in k^x`, the transported reflex
+norm of the image of {lean}`a` in {lean}`S` is the image of $`N_{k,\Phi}(a)` in {lean}`T`. -/
 @[simp]
 theorem reflexNormUnitsCongr_algebraMap [FiniteDimensional ℚ k] (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) {R S T : Type*} [CommRing R] [Algebra ℚ R] [CommRing S]
@@ -204,10 +223,12 @@ theorem reflexNormUnitsCongr_algebraMap [FiniteDimensional ℚ k] (Φ : CMType E
   rw [coe_reflexNormUnitsCongr_apply, Units.coe_map, MonoidHom.coe_ofClass, hK,
     reflexNormBaseChange_tmul_one, h]
 
-/-- **Naturality of the transported reflex norm.** Let `φ : R → R'` be a `ℚ`-algebra
-homomorphism and `fK : S → S'`, `fE : T → T'` monoid homomorphisms that the identifications
-`k ⊗_ℚ R ≃ S`, `k ⊗_ℚ R' ≃ S'` and `E ⊗_ℚ R ≃ T`, `E ⊗_ℚ R' ≃ T'` carry to `id ⊗ φ`. Then the
-transported reflex norms on `Sˣ` and `S'ˣ` are intertwined by `fK` and `fE`. -/
+/-- *Naturality of the transported reflex norm.* Let $`\varphi : R \to R'` be a
+$`\mathbb{Q}`-algebra homomorphism and {lean}`fK : S → S'`, {lean}`fE : T → T'` monoid homomorphisms
+that the identifications $`k \otimes_{\mathbb{Q}} R \simeq S`,
+$`k \otimes_{\mathbb{Q}} R' \simeq S'` and $`E \otimes_{\mathbb{Q}} R \simeq T`,
+$`E \otimes_{\mathbb{Q}} R' \simeq T'` carry to $`id \otimes \varphi`. Then the transported reflex
+norms on $`S^x` and $`S'^x` are intertwined by {lean}`fK` and {lean}`fE`. -/
 theorem reflexNormUnitsCongr_map [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     {R S T R' S' T' : Type*} [CommRing R] [Algebra ℚ R] [CommRing S] [Algebra k S] [CommRing T]
     [Algebra E T] [CommRing R'] [Algebra ℚ R'] [CommRing S'] [Algebra k S'] [CommRing T']

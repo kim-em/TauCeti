@@ -9,75 +9,95 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 public import TauCeti.Analysis.HeisenbergModel.ThetaFunctional
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.HeisenbergModel.Fock.PolynomialVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta values at real points and the entire theta function
 
-Let `𝒮(V)` be the space of data `W.spaceOfData s` of signs `s` on `n`, with Heisenberg operators
-`ϱ` and real vectors `realVec y = (κ y, 0)`, `y ∈ ℂ^{Φ × n}`. A vector `f` is read through its
-values `θ(ϱ(x) f)` under a bounded linear form `θ`, typically a theta functional of the rational
-vectors `Λ_V` of a hermitian space `V` with an adelic frame.
+Let $`\mathcal{S}(V)` be the space of data $`\operatorname{spaceOfData}(W, s)` of signs $`s` on
+$`n`, with Heisenberg operators $`\varrho` and real vectors
+$`\operatorname{realVec}(y) = (\kappa(y), 0)`, $`y \in \mathbb{C}^{\Phi \times n}`. A vector $`f` is
+read through its values $`\theta(\varrho(x) f)` under a bounded linear form $`\theta`, typically a
+theta functional of the rational vectors $`\Lambda_V` of a hermitian space $`V` with an adelic
+frame.
 
 * A vector whose theta values vanish at every real point vanishes: the zero set of
-  `x ↦ θ(ϱ(x) f)` is closed, invariant under `Λ_V` by quasi-periodicity, and contains the real
-  points, so it contains the dense set `Λ_V + (real points)`; and a theta functional determines
-  the vector.
-* For signs all `+1` and `pr_∞ f = f`, the function `Θ(y) = θ(ϱ(realVec y) f) · exp(|y|² / 2)` is
-  `∫ exp(Σ_p y_p conj w_p) e(w) θ(ϱ(realVec w) f) dμ_∞(w)`, for the Gaussian `e` and the measure
-  `μ_∞` of the Fock model: write `f = e ⊗ f`, move `ϱ(realVec y)` onto the Gaussian, and expand
-  the translated Gaussian. The integrand is entire in `y`, so `Θ` is entire. This holds for every
-  bounded form `θ`.
-* The map `f ↦ Θ_f` is linear. For a theta functional `θ` of `Λ_V` it is injective by the first
-  point, since the exponential factor does not vanish; the vacuum is nonzero, so `Θ_vac ≠ 0`.
-* For every `f` and every polynomial `P` in the Fock coordinates `ζ`, the theta value of the real
-  insertion of the polynomial vector `v_P(y) = P(ζ(y)) e(y)` is
-  `θ(v_P ⊗ f) = ∫ P(ζ(y)) Θ(y) exp(-|y|²) dμ_∞(y)`: insert `θ` into the integral of `v_P ⊗ f` and
-  split `e(y) = exp(|y|² / 2) exp(-|y|²)`.
+  $`x \mapsto \theta(\varrho(x) f)` is closed, invariant under $`\Lambda_V` by quasi-periodicity,
+  and contains the real points, so it contains the dense set $`\Lambda_V + (\text{real points})`;
+  and a theta functional determines the vector.
+* For signs all $`+1` and $`pr_{\infty} f = f`, the function
+  $`\Theta(y) = \theta(\varrho(\operatorname{realVec}(y)) f) \cdot \exp(|y|^2 / 2)` is
+  $`\int \exp\left(\sum_p y_p \operatorname{conj}(w_p)\right) e(w) \theta(\varrho(\operatorname{realVec}(w)) f) \, d\mu_{\infty}(w)`,
+  for the Gaussian $`e` and the measure $`\mu_{\infty}` of the Fock model: write $`f = e \otimes f`,
+  move $`\varrho(\operatorname{realVec}(y))` onto the Gaussian, and expand the translated Gaussian.
+  The integrand is entire in $`y`, so $`\Theta` is entire. This holds for every bounded form
+  $`\theta`.
+* The map $`f \mapsto \Theta_f` is linear. For a theta functional $`\theta` of $`\Lambda_V` it is
+  injective by the first point, since the exponential factor does not vanish; the vacuum is nonzero,
+  so $`\Theta_{\mathrm{vac}} \ne 0`.
+* For every $`f` and every polynomial $`P` in the Fock coordinates $`\zeta`, the theta value of the
+  real insertion of the polynomial vector $`v_P(y) = P(\zeta(y)) e(y)` is
+  $`\theta(v_P \otimes f) = \int P(\zeta(y)) \Theta(y) \exp(-|y|^2) \, d\mu_{\infty}(y)`: insert
+  $`\theta` into the integral of $`v_P \otimes f` and split $`e(y) = \exp(|y|^2 / 2) \exp(-|y|^2)`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.entireTheta`: `Θ(y) = θ(ϱ(realVec y) f) · exp(|y|² / 2)`.
-* `TauCeti.WeilData.entireThetaHom`: the linear map `f ↦ Θ_f`.
+* {forward}`TauCeti.WeilData.entireTheta`:
+  $`\Theta(y) = \theta(\varrho(\operatorname{realVec}(y)) f) \cdot \exp(|y|^2 / 2)`.
+* {forward}`TauCeti.WeilData.entireThetaHom`: the linear map $`f \mapsto \Theta_f`.
 
 ## Main results
 
-* `TauCeti.WeilData.eq_zero_of_apply_dataHeisenbergRep_realVec_eq_zero`: if
-  `θ(ϱ(realVec y) f) = 0` for every `y`, for a theta functional `θ` of `Λ_V`, then `f = 0`.
-* `TauCeti.WeilData.entireTheta_zero`: `Θ(0) = θ(f)`.
-* `TauCeti.WeilData.entireTheta_eq_integral`: the integral formula for `Θ`.
-* `TauCeti.WeilData.differentiable_entireTheta`: `Θ` is entire.
-* `TauCeti.WeilData.entireThetaHom_injective`: `f ↦ Θ_f` is injective for a theta functional.
-* `TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`: `Θ_vac ≠ 0` for a theta functional.
-* `TauCeti.WeilData.map_realIntegrated_polyVector_eq_integral_entireTheta`: the theta value of
-  the real insertion of a polynomial vector, `θ(v_P ⊗ f) = ∫ P(ζ(y)) Θ(y) exp(-|y|²) dμ_∞(y)`.
+* {forward}`TauCeti.WeilData.eq_zero_of_apply_dataHeisenbergRep_realVec_eq_zero`: if
+  $`\theta(\varrho(\operatorname{realVec}(y)) f) = 0` for every $`y`, for a theta functional
+  $`\theta` of $`\Lambda_V`, then $`f = 0`.
+* {forward}`TauCeti.WeilData.entireTheta_zero`: $`\Theta(0) = \theta(f)`.
+* {forward}`TauCeti.WeilData.entireTheta_eq_integral`: the integral formula for $`\Theta`.
+* {forward}`TauCeti.WeilData.differentiable_entireTheta`: $`\Theta` is entire.
+* {forward}`TauCeti.WeilData.entireThetaHom_injective`: $`f \mapsto \Theta_f` is injective for a
+  theta functional.
+* {forward}`TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`: $`\Theta_{\mathrm{vac}} \ne 0` for a
+  theta functional.
+* {forward}`TauCeti.WeilData.map_realIntegrated_polyVector_eq_integral_entireTheta`: the theta value
+  of the real insertion of a polynomial vector,
+  $`\theta(v_P \otimes f) = \int P(\zeta(y)) \Theta(y) \exp(-|y|^2) \, d\mu_{\infty}(y)`.
 
 ## Attribution
 
-The statements adapt `New.Space.eq_zero_of_apply_realVec_eq_zero`, `New.Space.entireTheta`,
-`New.Space.entireTheta_eq_integral`, `New.Space.differentiable_entireTheta` and
-`New.Space.theta_integrated_polyVector_eq_integral_entireTheta` in
-`grh/src/Lib/Weil/MixedModel/RealTheta.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-revision 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
-There the vectors are read through a fixed theta functional; here the theta functional, or any
-bounded form, is a parameter, and the formula for polynomial vectors is stated for every sign
-vector, with `ζ` in place of the conjugate coordinates. The proofs were written independently.
-`TauCeti.WeilData.entireTheta_zero` and `TauCeti.WeilData.apply_eq_prod_of_entireTheta_smul`
-are adapted from `New.Space.entireTheta_zero` and `New.Space.theta_eq_prod_of_entireTheta_smul` in
-`grh/src/New/Derivatives/Vacuum/TightFrames.lean` at the same revision.
+The statements adapt the source's vanishing lemma for real theta values, the source's entire theta
+function, the source's integral formula for the entire theta function, the source's holomorphy lemma
+for the entire theta function and the source's formula for theta values of integrated polynomial
+vectors in [grh/src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] of grh-lean
+(https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC). There the vectors are read through a fixed theta functional; here
+the theta functional, or any bounded form, is a parameter, and the formula for polynomial vectors is
+stated for every sign vector, with $`\zeta` in place of the conjugate coordinates. The proofs were
+written independently. {forward}`TauCeti.WeilData.entireTheta_zero` and
+{forward}`TauCeti.WeilData.apply_eq_prod_of_entireTheta_smul` are adapted from the source's value of
+the entire theta function at $`0` and the source's product lemma for the entire theta function in
+[grh/src/New/Derivatives/Vacuum/TightFrames.lean][TightFrames] at the same revision.
 
-The statements `TauCeti.WeilData.entireThetaHom`, `TauCeti.WeilData.entireThetaHom_injective`
-and `TauCeti.WeilData.entireTheta_dataVacuum_ne_zero` adapt `New.Space.entireThetaHom`,
-`New.Space.injective_entireThetaHom` and `New.Space.entireTheta_vacElem_ne_zero` in
-`grh/src/Lib/Weil/Construction/ThetaDictionary.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207,
-Apache 2.0, Copyright 2026 Anthropic, PBC), with the theta functional as a parameter. There the
-vacuum is shown nonzero through its norm; here through its value `1` at `0`.
+The statements {forward}`TauCeti.WeilData.entireThetaHom`,
+{forward}`TauCeti.WeilData.entireThetaHom_injective` and
+{forward}`TauCeti.WeilData.entireTheta_dataVacuum_ne_zero` adapt the source's linear map
+$`f \mapsto \Theta_f`, the source's injectivity lemma for that map and the source's nonvanishing
+lemma for the entire theta function of the vacuum in
+[grh/src/Lib/Weil/Construction/ThetaDictionary.lean][ThetaDictionary] of grh-lean
+(https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC), with the theta functional as a parameter. There the vacuum is shown
+nonzero through its norm; here through its value $`1` at $`0`.
 
 ## References
 
 * V. Bargmann, *On a Hilbert space of analytic functions and an associated integral transform,
   part I*, Comm. Pure Appl. Math. 14 (1961), 187–214.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[RealTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/MixedModel/RealTheta.lean
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[ThetaDictionary]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaDictionary.lean
 -/
 
 public section
@@ -94,8 +114,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 
 /-! ### Vanishing at the real points -/
 
-/-- **A vector with vanishing real theta values vanishes**: for a theta functional `θ` of the
-rational vectors `Λ_V`, if `θ(ϱ(realVec y) f) = 0` for every `y ∈ ℂ^{Φ × n}`, then `f = 0`. -/
+/-- *A vector with vanishing real theta values vanishes*: for a theta functional {lean}`θ` of the
+rational vectors $`\Lambda_V`, if $`\theta(\varrho(\operatorname{realVec}(y)) f) = 0` for every
+$`y \in \mathbb{C}^{\Phi \times n}`, then $`f = 0`. -/
 theorem eq_zero_of_apply_dataHeisenbergRep_realVec_eq_zero {s : n → ℤˣ}
     (V : FramedHermitianSpace E s)
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)}
@@ -121,9 +142,10 @@ theorem eq_zero_of_apply_dataHeisenbergRep_realVec_eq_zero {s : n → ℤˣ}
 
 variable {s : n → ℤˣ}
 
-/-- The **entire theta function** `Θ(y) = θ(ϱ(realVec y) f) · exp(|y|² / 2)` of a vector `f` of
-the space of data, read through a bounded form `θ`. It is entire for signs all `+1` and
-`pr_∞ f = f` (`TauCeti.WeilData.differentiable_entireTheta`). -/
+/-- The *entire theta function*
+$`\Theta(y) = \theta(\varrho(\operatorname{realVec}(y)) f) \cdot \exp(|y|^2 / 2)` of a vector
+{lean}`f` of the space of data, read through a bounded form {lean}`θ`. It is entire for signs all
+$`+1` and $`pr_{\infty} f = f` ({forward}`TauCeti.WeilData.differentiable_entireTheta`). -/
 def entireTheta (θ : W.spaceOfData s →L[ℂ] ℂ) (f : W.spaceOfData s)
     (y : InfinitePlace E × n → ℂ) : ℂ :=
   θ (W.dataHeisenbergRep s (W.realVec y) f) * cexp ((∑ p, (‖y p‖ : ℂ) ^ 2) / 2)
@@ -134,13 +156,14 @@ theorem entireTheta_apply (θ : W.spaceOfData s →L[ℂ] ℂ) (f : W.spaceOfDat
       θ (W.dataHeisenbergRep s (W.realVec y) f) * cexp ((∑ p, (‖y p‖ : ℂ) ^ 2) / 2) :=
   (rfl)
 
-/-- **The theta function at `0`** is the value of `θ`: `Θ_f(0) = θ(f)`. -/
+/-- *The theta function at $`0`* is the value of {lean}`θ`: $`\Theta_f(0) = \theta(f)`. -/
 @[simp]
 theorem entireTheta_zero (θ : W.spaceOfData s →L[ℂ] ℂ) (f : W.spaceOfData s) :
     W.entireTheta θ f 0 = θ f := by
   simp [entireTheta_apply, realVec_zero, HeisenbergDatum.Representation.zero_apply]
 
-/-- If `Θ_f(c z) = ∏ᵢ Gᵢ(μᵢ ⬝ᵥ z)` for all `z`, then `θ(f) = ∏ᵢ Gᵢ(0)`. -/
+/-- If $`\Theta_f(c z) = \prod_i G_i(\mu_i \cdot_{v} z)` for all $`z`, then
+$`\theta(f) = \prod_i G_i(0)`. -/
 theorem apply_eq_prod_of_entireTheta_smul (θ : W.spaceOfData s →L[ℂ] ℂ)
     {f : W.spaceOfData s} {ι : Type*} [Fintype ι] {G : ι → ℂ → ℂ} {c : ℂ}
     {μ : ι → InfinitePlace E × n → ℂ}
@@ -149,13 +172,15 @@ theorem apply_eq_prod_of_entireTheta_smul (θ : W.spaceOfData s →L[ℂ] ℂ)
   simpa using h 0
 
 omit [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n] in
-/-- For signs all `+1`, the holomorphic coordinates are the complex conjugates. -/
+/-- For signs all $`+1`, the holomorphic coordinates are the complex conjugates. -/
 private theorem holomorphicCoord_one (x : InfinitePlace E × n → ℂ) (p : InfinitePlace E × n) :
     Fock.holomorphicCoord (Fock.blockSign (InfinitePlace E) (1 : n → ℤˣ)) x p = conj (x p) :=
   Fock.holomorphicCoord_apply_of_eq_one rfl
 
-/-- **The integral formula for the entire theta function**: for signs all `+1` and
-`pr_∞ f = f`, `Θ(y) = ∫ exp(Σ_p y_p conj w_p) e(w) θ(ϱ(realVec w) f) dμ_∞(w)`. -/
+/-- *The integral formula for the entire theta function*: for signs all $`+1` and
+$`pr_{\infty} f = f`,
+$`\Theta(y) = \int \exp\left(\sum_p y_p \operatorname{conj}(w_p)\right) e(w) \theta(\varrho(\operatorname{realVec}(w)) f) \, d\mu_{\infty}(w)`.
+-/
 theorem entireTheta_eq_integral (θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ)
     {f : W.spaceOfData 1} (hf : W.projReal 1 f = f) (y : InfinitePlace E × n → ℂ) :
     W.entireTheta θ f y = ∫ w, cexp (∑ p, y p * conj (w p)) *
@@ -173,8 +198,9 @@ theorem entireTheta_eq_integral (θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] 
   linear_combination (cexp (∑ p, y p * conj (w p)) * Fock.gaussian (InfinitePlace E × n) w *
     θ (W.dataHeisenbergRep 1 (W.realVec w) f)) * Fock.cexp_mul_gaussian y
 
-/-- The integrand of `TauCeti.WeilData.entireTheta_eq_integral`, for `y` within distance `1` of
-`y₀`, is bounded by `‖θ‖ ‖f‖ exp(|Φ × n| (‖y₀‖ + 1) ‖w‖) |e(w)|`. -/
+/-- The integrand of {name}`TauCeti.WeilData.entireTheta_eq_integral`, for {lean}`y` within distance
+$`1` of {lean}`y₀`, is bounded by
+$`\|\theta\| \|f\| \exp(|\Phi \times n| (\|y_0\| + 1) \|w\|) |e(w)|`. -/
 private theorem norm_entireTheta_integrand_le (θ : W.spaceOfData s →L[ℂ] ℂ)
     (f : W.spaceOfData s) {y₀ y : InfinitePlace E × n → ℂ} (hy : y ∈ Metric.ball y₀ 1)
     (w : InfinitePlace E × n → ℂ) :
@@ -192,8 +218,10 @@ private theorem norm_entireTheta_integrand_le (θ : W.spaceOfData s →L[ℂ] �
   refine (re_le_norm _).trans (hsum.trans ?_)
   gcongr
 
-/-- **The entire theta function is entire**: for signs all `+1` and `pr_∞ f = f`, the function
-`Θ(y) = θ(ϱ(realVec y) f) · exp(|y|² / 2)` is holomorphic on `ℂ^{Φ × n}`. -/
+/-- *The entire theta function is entire*: for signs all $`+1` and $`pr_{\infty} f = f`, the
+function $`\Theta(y) = \theta(\varrho(\operatorname{realVec}(y)) f) \cdot \exp(|y|^2 / 2)` is
+holomorphic on $`\mathbb{C}^{\Phi \times n}`.
+-/
 theorem differentiable_entireTheta (θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ)
     {f : W.spaceOfData 1} (hf : W.projReal 1 f = f) :
     Differentiable ℂ (W.entireTheta θ f) := by
@@ -210,8 +238,8 @@ theorem differentiable_entireTheta (θ : W.spaceOfData (1 : n → ℤˣ) →L[�
 
 /-! ### Injectivity of the entire theta map -/
 
-/-- The **entire theta map** `f ↦ Θ_f` on the space of data, for a bounded form `θ`, as a linear
-map to functions on `ℂ^{Φ × n}`. -/
+/-- The *entire theta map* $`f \mapsto \Theta_f` on the space of data, for a bounded form {lean}`θ`,
+as a linear map to functions on $`\mathbb{C}^{\Phi \times n}`. -/
 def entireThetaHom (θ : W.spaceOfData s →L[ℂ] ℂ) :
     W.spaceOfData s →ₗ[ℂ] (InfinitePlace E × n → ℂ) → ℂ where
   toFun := W.entireTheta θ
@@ -221,15 +249,15 @@ def entireThetaHom (θ : W.spaceOfData s →L[ℂ] ℂ) :
     simp only [entireTheta_apply, map_smul, smul_eq_mul, mul_assoc, Pi.smul_apply,
       RingHom.id_apply]
 
-/-- The entire theta map sends `f` to its entire theta function `Θ_f`. -/
+/-- The entire theta map sends {lean}`f` to its entire theta function $`\Theta_f`. -/
 @[simp]
 theorem entireThetaHom_apply (θ : W.spaceOfData s →L[ℂ] ℂ) (f : W.spaceOfData s) :
     W.entireThetaHom θ f = W.entireTheta θ f :=
   (rfl)
 
-/-- **The entire theta map is injective**: for a theta functional `θ` of the rational vectors
-`Λ_V` of a hermitian space `V` with an adelic frame, a vector `f` of the space of data is
-determined by its entire theta function `Θ_f`. -/
+/-- *The entire theta map is injective*: for a theta functional {lean}`θ` of the rational vectors
+$`\Lambda_V` of a hermitian space {lean}`V` with an adelic frame, a vector $`f` of the space of data
+is determined by its entire theta function $`\Theta_f`. -/
 theorem entireThetaHom_injective (V : FramedHermitianSpace E s)
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)}
     [MeasurableAdd (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)]
@@ -242,8 +270,9 @@ theorem entireThetaHom_injective (V : FramedHermitianSpace E s)
   rw [entireThetaHom_apply, entireTheta_apply, Pi.zero_apply] at hy
   exact (mul_eq_zero.1 hy).resolve_right (Complex.exp_ne_zero _)
 
-/-- **The entire theta function of the vacuum is nonzero**: for a theta functional `θ` of the
-rational vectors `Λ_V` of a hermitian space `V` with an adelic frame, `Θ_vac ≠ 0`. -/
+/-- *The entire theta function of the vacuum is nonzero*: for a theta functional {lean}`θ` of the
+rational vectors $`\Lambda_V` of a hermitian space {lean}`V` with an adelic frame,
+$`\Theta_{\mathrm{vac}} \ne 0`. -/
 theorem entireTheta_dataVacuum_ne_zero (V : FramedHermitianSpace E s)
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)}
     [MeasurableAdd (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)]
@@ -255,11 +284,12 @@ theorem entireTheta_dataVacuum_ne_zero (V : FramedHermitianSpace E s)
 
 /-! ### Theta values of polynomial vectors -/
 
-/-- **Theta values of polynomial vectors through the entire theta function**: for a polynomial
-`P` in the Fock coordinates `ζ` of the real places, the theta value of the real insertion
-`v_P ⊗ f` of the polynomial vector `v_P(y) = P(ζ(y)) e(y)` is
-`θ(v_P ⊗ f) = ∫ P(ζ(y)) Θ(y) exp(-|y|²) dμ_∞(y)`. For signs all `+1`, `ζ(y) = conj y`
-(`TauCeti.Fock.holomorphicCoord_apply_of_eq_one`). -/
+/-- *Theta values of polynomial vectors through the entire theta function*: for a polynomial
+{lean}`P` in the Fock coordinates $`\zeta` of the real places, the theta value of the real insertion
+$`v_P \otimes f` of the polynomial vector $`v_P(y) = P(\zeta(y)) e(y)` is
+$`\theta(v_P \otimes f) = \int P(\zeta(y)) \Theta(y) \exp(-|y|^2) \, d\mu_{\infty}(y)`. For signs
+all $`+1`, $`\zeta(y) = \operatorname{conj}(y)`
+({name}`TauCeti.Fock.holomorphicCoord_apply_of_eq_one`). -/
 theorem map_realIntegrated_polyVector_eq_integral_entireTheta [DecidableEq (InfinitePlace E)]
     (θ : W.spaceOfData s →L[ℂ] ℂ) (P : MvPolynomial (InfinitePlace E × n) ℂ)
     (f : W.spaceOfData s) :

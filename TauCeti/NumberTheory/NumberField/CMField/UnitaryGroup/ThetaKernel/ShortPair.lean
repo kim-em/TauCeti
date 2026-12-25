@@ -10,53 +10,69 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.SupportCondition
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Basic
 public import TauCeti.MeasureTheory.Measure.Haar.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short pairs and the decay estimate for the Weil representation of a pair
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, containing a primitive fourth and a
-primitive seventh root of unity, `S`, `T` hermitian spaces with adelic frames of signs `s` on `n`
-and `s′` on `n′`, `a`, `b` automorphic characters of `U(1)`, and `ω_{a,b}` the Weil representation
-of `G(s) × G(s′)` on the space of data of `Hom(S, T)` (`TauCeti.WeilData.pairWeilRep`).
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, containing a primitive fourth and
+a primitive seventh root of unity, $`S`, $`T` hermitian spaces with adelic frames of signs $`s` on
+$`n` and $`s'` on $`n'`, $`a`, $`b` automorphic characters of $`U(1)`, and $`\omega_{a,b}` the Weil
+representation of $`G(s) \times G(s')` on the space of data of $`\operatorname{Hom}(S, T)`
+({name}`TauCeti.WeilData.pairWeilRep`).
 
-A **short pair** at `(g, h)` for a bounded linear form `ℓ` and a function `Ψ` on finite adelic
-maps, of size `(x, y, t)`, consists of rational vectors `d_i ∈ E^{n′}` (`i ∈ p`) and
-`c_j ∈ E^n` (`j ∈ q`), lattice vectors of `T · h` and `S · g` of lengths at most `x` and `y`, with
-`x y ≤ t`, such that the `d_i` or the `c_j` span an isotropic subspace, `ℓ` is invariant under the
-Heisenberg operators of the maps `∑_j z_j ⟨c_j, ·⟩_S`, and either `d′* u c′ ≠ 0` whenever
-`Ψ(u) ≠ 0`, where `d′` and `c′` are the matrices of the finite coordinates `(x_T h)_f⁻¹ d_i` and
-`(x_S g)_f⁻¹ c_j`, or the mean of `ℓ ∘ ϱ` over the adelic points of the span of the rank-one maps
-`d_i ⟨c_j, ·⟩_S` vanishes (`TauCeti.WeilData.IsShortPair`).
+A *short pair* at $`(g, h)` for a bounded linear form $`\mathcal{l}` and a function $`\Psi` on
+finite adelic maps, of size $`(x, y, t)`, consists of rational vectors $`d_i \in E^{n'}`
+($`i \in p`) and $`c_j \in E^n` ($`j \in q`), lattice vectors of $`T \cdot h` and $`S \cdot g` of
+lengths at most $`x` and $`y`, with $`x y \le t`, such that the $`d_i` or the $`c_j` span an
+isotropic subspace, $`\mathcal{l}` is invariant under the Heisenberg operators of the maps
+$`\sum_j z_j \langle c_j, \cdot\rangle_S`, and either $`d'^* u c' \ne 0` whenever $`\Psi(u) \ne 0`,
+where $`d'` and $`c'` are the matrices of the finite coordinates $`(x_T h)_f^{-1} d_i` and
+$`(x_S g)_f^{-1} c_j`, or the mean of $`\mathcal{l} \circ \varrho` over the adelic points of the
+span of the rank-one maps $`d_i \langle c_j, \cdot\rangle_S` vanishes
+({forward}`TauCeti.WeilData.IsShortPair`).
 
-Along a short pair the rank-one maps `d_i ⟨c_j, ·⟩` are lattice vectors of `Hom(S, T)` moved by
-`x ↦ h x g⁻¹`, of length at most `t`, spanning an isotropic subspace `Z`. The support condition,
-or the vanishing of the mean of `ℓ`, makes the mean `Λ₀` over `Z(𝔸) / Z(E)` of
-`Λ = a(det h) b(det g)⁻¹ ℓ` vanish on `ω(x ↦ h x g⁻¹) (v ⊗ Ψ·f₀)`, and the approximation of `Λ`
-by `Λ₀` then bounds `ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))` by `C ‖ℓ ∘ ω_{a,b}(g, h)‖ |t|^l M_l(v)`. When `ℓ`
-grows at most like `(ρ H) ^ A` and short pairs of size `Z ρ (2 / H)` exist for `H > 2`, the gain
-`H ^ (-N - A)` beats the growth: `|ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))| H ^ N ≤ C M_{N+A}(v) ρ^{N+2A}`.
+Along a short pair the rank-one maps $`d_i \langle c_j, \cdot\rangle` are lattice vectors of
+$`\operatorname{Hom}(S, T)` moved by $`x \mapsto h x g^{-1}`, of length at most $`t`, spanning an
+isotropic subspace $`Z`. The support condition, or the vanishing of the mean of $`\mathcal{l}`,
+makes the mean $`\Lambda_0` over $`Z(\mathbb{A}) / Z(E)` of
+$`\Lambda = a(\det h) b(\det g)^{-1} \mathcal{l}` vanish on
+$`\omega(x \mapsto h x g^{-1}) (v \otimes \Psi\cdot f_0)`, and the approximation of $`\Lambda` by
+$`\Lambda_0` then bounds $`\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))` by
+$`C \|\mathcal{l} \circ \omega_{a,b}(g, h)\| |t|^l M_l(v)`. When $`\mathcal{l}` grows at most like
+$`(\rho H)^A` and short pairs of size $`Z \rho (2 / H)` exist for $`H > 2`, the gain $`H^{-N - A}`
+beats the growth:
+$`|\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))| H^N \le C M_{N+A}(v) \rho^{N+2A}`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.IsShortPair`: the short pairs at `(g, h)` for `ℓ` and `Ψ`.
+* {forward}`TauCeti.WeilData.IsShortPair`: the short pairs at $`(g, h)` for $`\mathcal{l}` and
+  $`\Psi`.
 
 ## Main results
 
-* `TauCeti.WeilData.exists_norm_apply_pairWeilRep_le_of_isShortPair`: the estimate along one short
-  pair, `‖ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))‖ ≤ C ‖ℓ ∘ ω_{a,b}(g, h)‖ |t|^l M_l(v)`.
-* `TauCeti.WeilData.exists_norm_apply_pairWeilRep_mul_pow_le`: the abstract decay estimate
-  `‖ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))‖ H^N ≤ C M_{N+A}(v) ρ^{N+2A}`.
+* {forward}`TauCeti.WeilData.exists_norm_apply_pairWeilRep_le_of_isShortPair`: the estimate along
+  one short pair,
+  $`\|\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))\| \le C \|\mathcal{l} \circ \omega_{a,b}(g, h)\| |t|^l M_l(v)`.
+* {forward}`TauCeti.WeilData.exists_norm_apply_pairWeilRep_mul_pow_le`: the abstract decay estimate
+  $`\|\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))\| H^N \le C M_{N+A}(v) \rho^{N+2A}`.
 
 ## Attribution
 
-Ported from `New.IsShortPair`, `New.exists_norm_schrodingerOp_le_of_isShortPair` and
-`New.exists_norm_pairWeil_schrodingerOp_mul_pow_le` (with the steps
-`New.IsShortPair.invariant_span`, `New.Space.mem_adelicPoints_span_col_iff`,
-`norm_le_fockMoment_toReal` and `norm_apply_le_of_large_bound`) in
-`src/Lib/Weil/DualPair/KernelDecay.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). There the short pair is a pair of matrices; here
-the vectors are families, and the mean is taken for the Haar probability on `Z(𝔸) / Z(E)`.
+Ported from the source's structure for short pairs, the source's norm bound for the Schrödinger
+operator on short pairs and the source's power-weighted norm bound for the pair Weil representation
+(with the steps the source's span-invariance lemma for short pairs, the source's characterization of
+adelic points of a column span, the source's Fock-moment norm bound and the source's pointwise bound
+for large parameters) in [src/Lib/Weil/DualPair/KernelDecay.lean][KernelDecay] of the community
+Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the short pair is a pair of matrices; here the vectors
+are families, and the mean is taken for the Haar probability on $`Z(\mathbb{A}) / Z(E)`.
+
+[KernelDecay]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/KernelDecay.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -80,43 +96,48 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
 variable {n n' : Type*} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {s : n → ℤˣ} {s' : n' → ℤˣ}
 
-/-- A **short pair** at `(g, h) ∈ G(s) × G(s′)` for a bounded linear form `ℓ` on the space of data
-of `Hom(S, T)` and a function `Ψ` on finite adelic `n′ × n` maps, of size `(x, y, t)`: rational
-vectors `d_i ∈ E^{n′}` and `c_j ∈ E^n` such that
+/-- A *short pair* at $`(g, h) \in G(s) \times G(s')` for a bounded linear form {lean}`ℓ` on the
+space of data of $`\operatorname{Hom}(S, T)` and a function {lean}`Ψ` on finite adelic
+$`n' \times n` maps, of size $`(x, y, t)`: rational vectors $`d_i \in E^{n'}` and $`c_j \in E^n`
+such that
 
-* each `d_i` lies in the lattice of `T · h` with length at most `x`;
-* each `c_j` lies in the lattice of `S · g` with length at most `y`;
-* `x y ≤ t`;
-* the `d_i` are pairwise orthogonal for the form of `T`, or the `c_j` for that of `S`;
-* `ℓ` is invariant under the Heisenberg operators `ϱ(x⁻¹ γ)` of `Hom(S, T)` of the maps
-  `γ = ∑_j z_j ⟨c_j, ·⟩_S`, `z_j ∈ E^{n′}`;
-* either `d′* u c′ ≠ 0` whenever `Ψ(u) ≠ 0`, where `d′` and `c′` are the matrices with columns the
-  finite coordinates `(x_T h)_f⁻¹ d_i` and `(x_S g)_f⁻¹ c_j` (`u` read as an `n′ × n` matrix), or
-  the mean `∫ ℓ(ϱ(x⁻¹ a) f) da` over `Z(𝔸) / Z(E)` vanishes for every `f`, where `Z` is the span of
-  the rank-one maps `d_i ⟨c_j, ·⟩_S` and `da` is the Haar probability. -/
+* each $`d_i` lies in the lattice of $`T \cdot h` with length at most {lean}`x`;
+* each $`c_j` lies in the lattice of $`S \cdot g` with length at most {lean}`y`;
+* $`x y \le t`;
+* the $`d_i` are pairwise orthogonal for the form of {lean}`T`, or the $`c_j` for that of {lean}`S`;
+* {lean}`ℓ` is invariant under the Heisenberg operators $`\varrho(x^{-1} \gamma)` of
+  $`\operatorname{Hom}(S, T)` of the maps $`\gamma = \sum_j z_j \langle c_j, \cdot\rangle_S`,
+  $`z_j \in E^{n'}`;
+* either $`d'^* u c' \ne 0` whenever $`\Psi(u) \ne 0`, where $`d'` and $`c'` are the matrices with
+  columns the finite coordinates $`(x_T h)_f^{-1} d_i` and $`(x_S g)_f^{-1} c_j` ($`u` read as an
+  $`n' \times n` matrix), or the mean $`\int \ell(\varrho(x^{-1} a) f) \, da` over
+  $`Z(\mathbb{A}) / Z(E)` vanishes for every $`f`, where $`Z` is the span of the rank-one maps
+  $`d_i \langle c_j, \cdot\rangle_S` and $`da` is the Haar probability. -/
 structure IsShortPair (S : FramedHermitianSpace E s) (T : FramedHermitianSpace E s')
     (g : adelicUnitaryGroup E s) (h : adelicUnitaryGroup E s')
     (ℓ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ) (Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ) {p q : Type*}
     [Fintype q] (d : p → n' → E) (c : q → n → E) (x y t : ℝ) : Prop where
-  /-- The `d_i` are lattice vectors of `T · h`. -/
+  /-- The $`d_i` are lattice vectors of $`T \cdot h`. -/
   mem_lattice_target : ∀ i, d i ∈ (MulOpposite.op h • T).lattice
-  /-- The `d_i` have length at most `x` in `T · h`. -/
+  /-- The $`d_i` have length at most {lean}`x` in $`T \cdot h`. -/
   vectorLength_target_le : ∀ i, (MulOpposite.op h • T).vectorLength (d i) ≤ x
-  /-- The `c_j` are lattice vectors of `S · g`. -/
+  /-- The $`c_j` are lattice vectors of $`S \cdot g`. -/
   mem_lattice_source : ∀ j, c j ∈ (MulOpposite.op g • S).lattice
-  /-- The `c_j` have length at most `y` in `S · g`. -/
+  /-- The $`c_j` have length at most {lean}`y` in $`S \cdot g`. -/
   vectorLength_source_le : ∀ j, (MulOpposite.op g • S).vectorLength (c j) ≤ y
-  /-- The product of the two length bounds is at most `t`. -/
+  /-- The product of the two length bounds is at most {lean}`t`. -/
   mul_le : x * y ≤ t
-  /-- The `d_i`, or the `c_j`, are pairwise orthogonal. -/
+  /-- The $`d_i`, or the $`c_j`, are pairwise orthogonal. -/
   isotropic : (∀ i i', T.gramForm (d i) (d i') = 0) ∨ ∀ j j', S.gramForm (c j) (c j') = 0
-  /-- `ℓ` is invariant under the Heisenberg operators of the maps `∑_j z_j ⟨c_j, ·⟩_S`. -/
+  /-- {lean}`ℓ` is invariant under the Heisenberg operators of the maps
+  $`\sum_j z_j \langle c_j, \cdot\rangle_S`. -/
   invariant : ∀ (z : q → n' → E) (f : W.spaceOfData (pairSigns s' s)),
     ℓ (W.dataHeisenbergRep (pairSigns s' s)
       ((S.hom T).rationalVectors (∑ j, S.rankOneMap (z j) (c j))) f) = ℓ f
-  /-- Either `d′* u c′ ≠ 0` whenever `Ψ(u) ≠ 0`, or the mean of `ℓ ∘ ϱ` over the adelic points of
-  the span `Z` of the rank-one maps `d_i ⟨c_j, ·⟩_S` vanishes, for the Haar probability on the
-  compact group `Z(𝔸) / Z(E)` (`AddSubgroup.quotientMean`). -/
+  /-- Either $`d'^* u c' \ne 0` whenever $`\Psi(u) \ne 0`, or the mean of
+  $`\mathcal{l} \circ \varrho` over the adelic points of the span $`Z` of the rank-one maps
+  $`d_i \langle c_j, \cdot\rangle_S` vanishes, for the Haar probability on the compact group
+  $`Z(\mathbb{A}) / Z(E)` ({name}`AddSubgroup.quotientMean`). -/
   support_or_mean_eq_zero : (∀ u, Ψ u ≠ 0 →
     (of fun k i ↦ ((MulOpposite.op h • T).rationalVectors (d i)).2 k)ᴴ * of (Function.curry u) *
       of (fun l j ↦ ((MulOpposite.op g • S).rationalVectors (c j)).2 l) ≠ 0) ∨
@@ -125,8 +146,9 @@ structure IsShortPair (S : FramedHermitianSpace E s) (T : FramedHermitianSpace E
       ℓ (W.dataHeisenbergRep (pairSigns s' s) ((S.hom T).frameCoords.symm a) f)) = 0
 
 variable {W} in
-/-- Along a short pair, `ℓ` is invariant under the Heisenberg operators of `Hom(S, T)` of all the
-vectors `γ` of the span of the rank-one maps `d_i ⟨c_j, ·⟩_S`. -/
+/-- Along a short pair, {lean}`ℓ` is invariant under the Heisenberg operators of
+$`\operatorname{Hom}(S, T)` of all the vectors {lean}`γ` of the span of the rank-one maps
+$`d_i \langle c_j, \cdot\rangle_S`. -/
 theorem IsShortPair.apply_dataHeisenbergRep_of_mem_span {S : FramedHermitianSpace E s}
     {T : FramedHermitianSpace E s'} {g : adelicUnitaryGroup E s} {h : adelicUnitaryGroup E s'}
     {ℓ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ} {Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ} {p q : Type*}
@@ -166,9 +188,9 @@ variable [DecidableEq (InfinitePlace E)] {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRo
   {P : Set (HeightOneSpectrum (𝓞 E))}
 
 omit [DecidableEq (InfinitePlace E)] in
-/-- Under the support condition of a short pair, a form `A` invariant under the Heisenberg
-operators of `Hom(S, T)` of the adelic points of the span `Z` of the rank-one maps
-`d_i ⟨c_j, ·⟩_S` kills `ω(x ↦ h x g⁻¹) (Ψ·f)`. -/
+/-- Under the support condition of a short pair, a form {lean}`A` invariant under the Heisenberg
+operators of $`\operatorname{Hom}(S, T)` of the adelic points of the span $`Z` of the rank-one maps
+$`d_i \langle c_j, \cdot\rangle_S` kills $`\omega(x \mapsto h x g^{-1}) (\Psi\cdot f)`. -/
 private theorem apply_dataWeilRep_schrodingerOp_eq_zero
     (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
     {Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove P Ψ) {S : FramedHermitianSpace E s}
@@ -231,12 +253,14 @@ private theorem apply_dataWeilRep_schrodingerOp_eq_zero
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **The estimate along a short pair.** Let `P` be disjoint from its conjugate, `Ψ`
-Schwartz–Bruhat above `P` on finite adelic `n′ × n` maps, `f₀` in the finite part of the space of
-data of `Hom(S, T)`, `l ∈ ℕ` and `p`, `q` finite. There is `C ≥ 0` such that for all spaces `S`,
-`T` of signs `s`, `s′`, every short pair `d`, `c` at `(g, h)` for `ℓ` and `Ψ` of size `(x, y, t)`
-(`TauCeti.WeilData.IsShortPair`) and every Fock vector `v` of finite moment `M_l(v)`,
-`‖ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))‖ ≤ C ‖ℓ ∘ ω_{a,b}(g, h)‖ |t|^l M_l(v)`. -/
+/-- *The estimate along a short pair.* Let {lean}`P` be disjoint from its conjugate, {lean}`Ψ`
+Schwartz–Bruhat above {lean}`P` on finite adelic $`n' \times n` maps, {lean}`f₀` in the finite part
+of the space of data of $`\operatorname{Hom}(S, T)`, $`l \in \mathbb{N}` and {lean}`p`, {lean}`q`
+finite. There is $`C \ge 0` such that for all spaces $`S`, $`T` of signs {lean}`s`, $`s'`, every
+short pair $`d`, $`c` at $`(g, h)` for $`\mathcal{l}` and {lean}`Ψ` of size $`(x, y, t)`
+({name}`TauCeti.WeilData.IsShortPair`) and every Fock vector $`v` of finite moment $`M_l(v)`,
+$`\|\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))\| \le C \|\mathcal{l} \circ \omega_{a,b}(g, h)\| |t|^l M_l(v)`.
+-/
 theorem exists_norm_apply_pairWeilRep_le_of_isShortPair
     (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
     {Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove P Ψ)
@@ -313,13 +337,16 @@ theorem exists_norm_apply_pairWeilRep_le_of_isShortPair
   rwa [_root_.sub_apply, h_zero, sub_zero, hΛω, ← ContinuousLinearMap.comp_apply,
     hΛω, ContinuousLinearMap.comp_apply, ContinuousRep.toContRepresentation_apply] at h_bound
 
-/-- **The abstract decay estimate.** Let `P` be disjoint from its conjugate, `Ψ` Schwartz–Bruhat
-above `P` on finite adelic `n′ × n` maps, `f₀` in the finite part of the space of data of
-`Hom(S, T)`, `N, A ∈ ℕ`, `Y, Z ∈ ℝ` and `p`, `q` finite. There is `C` such that for all spaces `S`,
-`T` of signs `s`, `s′`, all `g`, `h`, `ℓ`, `ρ ≥ 1`, `H > 0` and Fock vectors `v` with finite moment
-`M_{N+A}(v)`: if `‖ℓ(ω_{a,b}(g, h) f)‖ ≤ Y ‖f‖ (ρ H)^A` for all `f`, and for `H > 2` there is a
-short pair `d`, `c` at `(g, h)` for `ℓ` and `Ψ` of size `(x, y, Z ρ (2 / H))`, then
-`‖ℓ(ω_{a,b}(g, h) (v ⊗ Ψ·f₀))‖ H^N ≤ C M_{N+A}(v) ρ^{N+2A}`. -/
+/-- *The abstract decay estimate.* Let {lean}`P` be disjoint from its conjugate, {lean}`Ψ`
+Schwartz–Bruhat above {lean}`P` on finite adelic $`n' \times n` maps, {lean}`f₀` in the finite part
+of the space of data of $`\operatorname{Hom}(S, T)`, $`N, A \in \mathbb{N}`, $`Y, Z \in \mathbb{R}`
+and {lean}`p`, {lean}`q` finite. There is $`C` such that for all spaces $`S`, $`T` of signs
+{lean}`s`, $`s'`, all $`g`, $`h`, $`\mathcal{l}`, $`\rho \ge 1`, $`H > 0` and Fock vectors $`v` with
+finite moment $`M_{N+A}(v)`: if $`\|\mathcal{l}(\omega_{a,b}(g, h) f)\| \le Y \|f\| (\rho H)^A` for
+all $`f`, and for $`H > 2` there is a short pair $`d`, $`c` at $`(g, h)` for $`\mathcal{l}` and
+{lean}`Ψ` of size $`(x, y, Z \rho (2 / H))`, then
+$`\|\mathcal{l}(\omega_{a,b}(g, h) (v \otimes \Psi\cdot f_0))\| H^N \le C M_{N+A}(v) \rho^{N+2A}`.
+-/
 theorem exists_norm_apply_pairWeilRep_mul_pow_le
     (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
     {Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove P Ψ)

@@ -8,24 +8,32 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Hom
 import TauCeti.Algebra.Ring.Invertible
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.UnipotentPhase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unipotent law of the matrix slices of `Hom(V, T)`
+# The unipotent law of the matrix slices of $`\operatorname{Hom}(V, T)`
 
-In the mixed model of Hom(V, T), the lift of a matrix X is X times the coordinate map
-along the isotropic frame. Moving a unipotent element across the Heisenberg operator multiplies this
-lift on the right by the unipotent matrix.
-`TauCeti.IsotropicSplitting.homSlice_zero_dataHeisenbergRep_unipotent` evaluates the zero slice of
-the translated lift using `TauCeti.IsotropicSplitting.homSlice_dataHeisenbergRep` and
-`TauCeti.IsotropicSplitting.map_trace_unipotent_slice`.
-`TauCeti.IsotropicSplitting.homSlice_pairWeilRep_adelicUnipotent` combines it with the invariance
-of the zero term under the unipotent elements to give the unipotent law of the matrix slices,
-`(ω_{a,b}(n(c, z), 1) f)[X] = ψ(½ tr(z X* ε′ X)) · ϱ(X c* ε₀) f[X]`.
+In the mixed model of Hom(V, T), the lift of a matrix X is X times the coordinate map along the
+isotropic frame. Moving a unipotent element across the Heisenberg operator multiplies this lift on
+the right by the unipotent matrix.
+{forward}`TauCeti.IsotropicSplitting.homSlice_zero_dataHeisenbergRep_unipotent` evaluates the zero
+slice of the translated lift using {name}`TauCeti.IsotropicSplitting.homSlice_dataHeisenbergRep` and
+{name}`TauCeti.IsotropicSplitting.map_trace_unipotent_slice`.
+{forward}`TauCeti.IsotropicSplitting.homSlice_pairWeilRep_adelicUnipotent` combines it with the
+invariance of the zero term under the unipotent elements to give the unipotent law of the matrix
+slices,
+$`(\omega_{a,b}(n(c, z), 1) f)[X] = \psi(\tfrac{1}{2} \operatorname{tr}(z X^* \varepsilon' X)) \cdot \varrho(X c^* \varepsilon_0) f[X]`.
 
-This is `New.Space.Splitting.homSlice_radicalElement` in `src/Lib/Weil/DualPair/MixedModel.lean`
-of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+This is the source's lemma on the slice of a radical element in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -75,10 +83,11 @@ private theorem adelicHeisenbergDatum_matrix_trace (s' : n' → ℤˣ)
     Matrix.trace_mul_comm _ Z.2ᴴ]
 
 include hθ hθ₀ in
-/-- At the zero matrix, the Heisenberg translate by the lift of `X` multiplied on the right
-by the unipotent `n(c,b)` has slice equal to the slice at `X` translated on the core by
-`X cᴴ ε₀` and scaled by the character of `tr(b Xᴴ ε′ X) / 2`. The two character factors
-are the infinite and finite parts of the adelic character. -/
+/-- At the zero matrix, the Heisenberg translate by the lift of {lean}`X` multiplied on the right by
+the unipotent $`n(c,b)` has slice equal to the slice at {lean}`X` translated on the core by
+$`X c^{H} \varepsilon_0` and scaled by the character of
+$`\operatorname{tr}(b X^{H} \varepsilon' X) / 2`. The two character factors are the infinite and
+finite parts of the adelic character. -/
 theorem homSlice_zero_dataHeisenbergRep_unipotent
     (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E])
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
@@ -139,14 +148,16 @@ variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveR
   (a b : normOneAutomorphicCharacters E)
 
 include hθ hθ₀ in
-/-- **The unipotent law of the matrix slices of `Hom(V, T)`**: for the adelic unipotent element
-`n(c, z)` of `D` for the unit `j` of the Weil data,
-`(ω_{a,b}(n(c, z), 1) f)[X] = ψ(½ tr(z X* ε′ X)) · ϱ(X c* ε₀) f[X]`, where `ψ` is the standard
-character `ψ_∞ ψ_f` of the adeles, `ε′ = diag(s′)` and `ε₀ = diag(s₀)` at the infinite places and
-`ε′ = ε₀ = 1` at the finite places. Here `θ` is invariant under the rational vectors of
-`Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)` for a finite right-invariant measure on its
-core quotient, `μ` is a right-invariant measure on `𝔸^{n′ × p} / E^{n′ × p}` and `E` contains
-primitive fourth and seventh roots of unity. -/
+/-- *The unipotent law of the matrix slices of $`\operatorname{Hom}(V, T)`*: for the adelic
+unipotent element $`n(c, z)` of {lean}`D` for the unit {name}`j` of the Weil data,
+$`(\omega_{a,b}(n(c, z), 1) f)[X] = \psi(\tfrac{1}{2} \operatorname{tr}(z X^* \varepsilon' X)) \cdot \varrho(X c^* \varepsilon_0) f[X]`,
+where $`\psi` is the standard character $`\psi_{\infty} \psi_f` of the adeles,
+$`\varepsilon' = \operatorname{diag}(s')` and $`\varepsilon_0 = \operatorname{diag}(s_0)` at the
+infinite places and $`\varepsilon' = \varepsilon_0 = 1` at the finite places. Here {lean}`θ` is
+invariant under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta
+functional of $`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core
+quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^{n' \times p} / E^{n' \times p}`
+and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem homSlice_pairWeilRep_adelicUnipotent
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (z : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E])

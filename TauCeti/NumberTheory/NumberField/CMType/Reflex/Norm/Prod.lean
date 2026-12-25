@@ -12,47 +12,54 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.BaseChange
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Basic
 public import TauCeti.RingTheory.Etale.Field
 public import TauCeti.RingTheory.Etale.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflex norm of a product of CM types
 
-Let `Φ₁` and `Φ₂` be CM types on number fields `E₁` and `E₂`, and `k ⊆ ℂ` a subfield of finite
-degree containing both reflex fields, so that it contains the reflex field `E₁* ⊔ E₂*` of the
-product type `Φ = Φ₁ × Φ₂` on the CM algebra `E₁ × E₂` (`TauCeti.CMType.reflexField_prod`). The
-reflex norm of `Φ` is the pair of the reflex norms of its components
-(`TauCeti.CMType.reflexNorm_prod`):
+Let $`\Phi_1` and $`\Phi_2` be CM types on number fields $`E_1` and $`E_2`, and
+$`k \subseteq \mathbb{C}` a subfield of finite degree containing both reflex fields, so that it
+contains the reflex field $`E_1^* \sqcup E_2^*` of the product type $`\Phi = \Phi_1 \times \Phi_2`
+on the CM algebra $`E_1 \times E_2` ({name}`TauCeti.CMType.reflexField_prod`). The reflex norm of
+$`\Phi` is the pair of the reflex norms of its components
+({forward}`TauCeti.CMType.reflexNorm_prod`):
 
-`N_{k,Φ}(a) = (N_{k,Φ₁}(a), N_{k,Φ₂}(a))`, for `a ∈ k`,
+$`N_{k,\Phi}(a) = (N_{k,\Phi_1}(a), N_{k,\Phi_2}(a))`, for $`a \in k`,
 
-as Milne states for `E = ∏ E_j` (*Complex Multiplication*, p.16).
+as Milne states for $`E = \prod_j E_j` (_Complex Multiplication_, p.16).
 
-If `V_j` is the representation of `E_j` over `k` with the type trace of `Φ_j`, then `V₁ × V₂`, with
-`E₁ × E₂` acting componentwise, has the type trace of `Φ`. Both `V_j` have dimension `[k : ℚ] / 2`
-over `E_j`: `V_j` has dimension `|Φ_j|` over `k` and `2 |Φ_j| = [E_j : ℚ]`
-(`TauCeti.CMType.finrank_mul_two_eq_finrank`). So `V₁ × V₂` is free over `E₁ × E₂` and its
-determinant is computed componentwise (`TauCeti.smulDet_prodModule`).
+If $`V_j` is the representation of $`E_j` over $`k` with the type trace of $`\Phi_j`, then
+$`V_1 \times V_2`, with $`E_1 \times E_2` acting componentwise, has the type trace of $`\Phi`. Both
+$`V_j` have dimension $`[k : \mathbb{Q}] / 2` over $`E_j`: $`V_j` has dimension $`|\Phi_j|` over
+$`k` and $`2 |\Phi_j| = [E_j : \mathbb{Q}]` ({name}`TauCeti.CMType.finrank_mul_two_eq_finrank`). So
+$`V_1 \times V_2` is free over $`E_1 \times E_2` and its determinant is computed componentwise
+({name}`TauCeti.smulDet_prodModule`).
 
-The same holds on `R`-points for every commutative `ℚ`-algebra `R`
-(`TauCeti.CMType.prodLeft_reflexNormBaseChange_prod`): under
-`(E₁ × E₂) ⊗_ℚ R ≃ (E₁ ⊗_ℚ R) × (E₂ ⊗_ℚ R)`, for `a ∈ k ⊗_ℚ R`,
+The same holds on $`R`-points for every commutative $`\mathbb{Q}`-algebra $`R`
+({forward}`TauCeti.CMType.prodLeft_reflexNormBaseChange_prod`): under
+$`(E_1 \times E_2) \otimes_{\mathbb{Q}} R \simeq (E_1 \otimes_{\mathbb{Q}} R) \times (E_2 \otimes_{\mathbb{Q}} R)`,
+for $`a \in k \otimes_{\mathbb{Q}} R`,
 
-`N_{k,Φ}(a) = (N_{k,Φ₁}(a), N_{k,Φ₂}(a))`,
+$`N_{k,\Phi}(a) = (N_{k,\Phi_1}(a), N_{k,\Phi_2}(a))`,
 
-since the determinant after base change on `V₁ × V₂` is computed componentwise
-(`TauCeti.prodLeft_smulDetBaseChange_prodModule`).
+since the determinant after base change on $`V_1 \times V_2` is computed componentwise
+({name}`TauCeti.prodLeft_smulDetBaseChange_prodModule`).
 
 ## Main results
 
-* `TauCeti.CMType.trace_prodModule_eq_typeTrace_prod`: `V₁ × V₂` has the type trace of the product
-  type.
-* `TauCeti.CMType.finrank_eq_finrank_of_trace_eq_typeTrace`: `V₁` and `V₂` have the same rank.
-* `TauCeti.CMType.reflexNorm_prod`: the reflex norm of a product type is the pair of the reflex
-  norms of its components.
-* `TauCeti.CMType.prodLeft_reflexNormBaseChange_prod`: the same on `R`-points.
+* {forward}`TauCeti.CMType.trace_prodModule_eq_typeTrace_prod`: $`V_1 \times V_2` has the type trace
+  of the product type.
+* {forward}`TauCeti.CMType.finrank_eq_finrank_of_trace_eq_typeTrace`: $`V_1` and $`V_2` have the
+  same rank.
+* {forward}`TauCeti.CMType.reflexNorm_prod`: the reflex norm of a product type is the pair of the
+  reflex norms of its components.
+* {forward}`TauCeti.CMType.prodLeft_reflexNormBaseChange_prod`: the same on $`R`-points.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.16.
+* J. S. Milne, _Complex Multiplication_, §1, p.16.
 -/
 
 public section
@@ -74,9 +81,9 @@ variable {E₁ E₂ : Type*} [Field E₁] [NumberField E₁] [Field E₂] [Numbe
   {V₁ V₂ : Type*} [AddCommGroup V₁] [Module E₁ V₁] [Module k V₁] [SMulCommClass E₁ k V₁]
   [AddCommGroup V₂] [Module E₂ V₂] [Module k V₂] [SMulCommClass E₂ k V₂]
 
-/-- If `V₁` and `V₂` are representations of `E₁` and `E₂` over `k` with the type traces of `Φ₁`
-and `Φ₂`, then `V₁ × V₂`, with `E₁ × E₂` acting componentwise, has the type trace of
-`Φ₁ × Φ₂`. -/
+/-- If {lean}`V₁` and {lean}`V₂` are representations of {lean}`E₁` and {lean}`E₂` over {lean}`k`
+with the type traces of {lean}`Φ₁` and {lean}`Φ₂`, then $`V_1 \times V_2`, with $`E_1 \times E_2`
+acting componentwise, has the type trace of $`\Phi_1 \times \Phi_2`. -/
 theorem trace_prodModule_eq_typeTrace_prod [Module.Finite k V₁] [Module.Free k V₁]
     [Module.Finite k V₂] [Module.Free k V₂]
     (hV₁ : ∀ c : E₁, (LinearMap.trace k V₁ (DistribSMul.toLinearMap k V₁ c) : ℂ) = Φ₁.typeTrace c)
@@ -90,8 +97,9 @@ theorem trace_prodModule_eq_typeTrace_prod [Module.Finite k V₁] [Module.Free k
     LinearMap.ext fun v ↦ prodModule_smul (c₁, c₂) v
   simp [h, LinearMap.trace_prodMap', typeTrace_prod, hV₁, hV₂]
 
-/-- Representations `V₁` and `V₂` of `E₁` and `E₂` over the same `k` of finite degree, with the
-type traces of `Φ₁` and `Φ₂`, have the same rank `[k : ℚ] / 2` over `E₁` and `E₂`. -/
+/-- Representations {lean}`V₁` and {lean}`V₂` of {lean}`E₁` and {lean}`E₂` over the same {lean}`k`
+of finite degree, with the type traces of {lean}`Φ₁` and {lean}`Φ₂`, have the same rank
+$`[k : \mathbb{Q}] / 2` over {lean}`E₁` and {lean}`E₂`. -/
 theorem finrank_eq_finrank_of_trace_eq_typeTrace [FiniteDimensional ℚ k] [FiniteDimensional k V₁]
     [Module ℚ V₁] [IsScalarTower ℚ E₁ V₁] [IsScalarTower ℚ k V₁] [FiniteDimensional k V₂]
     [Module ℚ V₂] [IsScalarTower ℚ E₂ V₂] [IsScalarTower ℚ k V₂]
@@ -104,9 +112,10 @@ theorem finrank_eq_finrank_of_trace_eq_typeTrace [FiniteDimensional ℚ k] [Fini
 
 end Representation
 
-/-- **The reflex norm of a product of CM types** is the pair of the reflex norms of the
-components: for CM types `Φ₁`, `Φ₂` on number fields and a subfield `k ⊆ ℂ` of finite degree
-containing the reflex field of `Φ₁ × Φ₂`, `N_{k,Φ₁×Φ₂}(a) = (N_{k,Φ₁}(a), N_{k,Φ₂}(a))`. -/
+/-- *The reflex norm of a product of CM types* is the pair of the reflex norms of the components:
+for CM types {lean}`Φ₁`, {lean}`Φ₂` on number fields and a subfield $`k \subseteq \mathbb{C}` of
+finite degree containing the reflex field of $`\Phi_1 \times \Phi_2`,
+$`N_{k,\Phi_1\times\Phi_2}(a) = (N_{k,\Phi_1}(a), N_{k,\Phi_2}(a))`. -/
 theorem reflexNorm_prod {E₁ E₂ : Type*} [Field E₁] [NumberField E₁] [Field E₂] [NumberField E₂]
     (Φ₁ : CMType E₁) (Φ₂ : CMType E₂) {k : IntermediateField ℚ ℂ} [FiniteDimensional ℚ k]
     (hk : (prod Φ₁ Φ₂).reflexField ≤ k) (a : k) :
@@ -124,12 +133,13 @@ theorem reflexNorm_prod {E₁ E₂ : Type*} [Field E₁] [NumberField E₁] [Fie
   rw [reflexNorm_eq_smulDet _ hk (V₁ × V₂) (trace_prodModule_eq_typeTrace_prod hV₁ hV₂),
     smulDet_prodModule (finrank_eq_finrank_of_trace_eq_typeTrace hV₁ hV₂), hN₁, hN₂]
 
-/-- **The reflex norm of a product of CM types on `R`-points** is the pair of the reflex norms of
-the components: for CM types `Φ₁`, `Φ₂` on number fields, a subfield `k ⊆ ℂ` of finite degree
-containing the reflex field of `Φ₁ × Φ₂`, a commutative `ℚ`-algebra `R` and `a ∈ k ⊗_ℚ R`,
-`N_{k,Φ₁×Φ₂}(a) = (N_{k,Φ₁}(a), N_{k,Φ₂}(a))` under
-`(E₁ × E₂) ⊗_ℚ R ≃ (E₁ ⊗_ℚ R) × (E₂ ⊗_ℚ R)`. On `R = ℚ` this is
-`TauCeti.CMType.reflexNorm_prod`. -/
+/-- *The reflex norm of a product of CM types on {lean}`R`-points* is the pair of the reflex norms
+of the components: for CM types {lean}`Φ₁`, {lean}`Φ₂` on number fields, a subfield
+$`k \subseteq \mathbb{C}` of finite degree containing the reflex field of $`\Phi_1 \times \Phi_2`, a
+commutative $`\mathbb{Q}`-algebra {lean}`R` and $`a \in k \otimes_{\mathbb{Q}} R`,
+$`N_{k,\Phi_1\times\Phi_2}(a) = (N_{k,\Phi_1}(a), N_{k,\Phi_2}(a))` under
+$`(E_1 \times E_2) \otimes_{\mathbb{Q}} R \simeq (E_1 \otimes_{\mathbb{Q}} R) \times (E_2 \otimes_{\mathbb{Q}} R)`.
+On $`R = \mathbb{Q}` this is {name}`TauCeti.CMType.reflexNorm_prod`. -/
 theorem prodLeft_reflexNormBaseChange_prod {E₁ E₂ : Type*} [Field E₁] [NumberField E₁]
     [Field E₂] [NumberField E₂] (Φ₁ : CMType E₁) (Φ₂ : CMType E₂) {k : IntermediateField ℚ ℂ}
     [FiniteDimensional ℚ k] (hk : (prod Φ₁ Φ₂).reflexField ≤ k) (R : Type*) [CommRing R]

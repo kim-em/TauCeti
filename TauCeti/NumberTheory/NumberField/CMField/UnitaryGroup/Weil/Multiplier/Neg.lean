@@ -8,36 +8,45 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Determinant
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier
 import TauCeti.Analysis.HeisenbergModel.Fock.NegBlock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic multiplier under negation of the signs
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `(j, α, υ)`, and let `s` be signs on a
-finite set `ι`. The groups `G(s)` and `G(-s)` have the same elements
-(`TauCeti.adelicUnitaryGroup_neg`); write `g⁻ ∈ G(-s)` for `g ∈ G(s)`
-(`TauCeti.adelicUnitaryGroup.negEquiv`). Then the adelic
-multiplier of `g⁻` is the conjugate of that of `g`, twisted by the splitting character at the
-determinant: `conj Δ(g⁻) = υ(det g) Δ(g)`.
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`(j, \alpha, \upsilon)`, and let $`s`
+be signs on a finite set $`\iota`. The groups $`G(s)` and $`G(-s)` have the same elements
+({name}`TauCeti.adelicUnitaryGroup_neg`); write $`g^- \in G(-s)` for $`g \in G(s)`
+({name}`TauCeti.adelicUnitaryGroup.negEquiv`). Then the adelic multiplier of $`g^-` is the conjugate
+of that of $`g`, twisted by the splitting character at the determinant:
+$`\operatorname{conj} \Delta(g^-) = \upsilon(\det g)\, \Delta(g)`.
 
-At an infinite place `w`, the Fock multiplier of `g⁻` is `conj (det g₊₊)`, the conjugate
-determinant of the block `g₊₊` of sign `+1`, and Jacobi's identity gives
-`det g₊₊ = det g_w · conj (det g₋₋)` (`TauCeti.Fock.det_negBlock_neg`,
-`TauCeti.Fock.det_posBlock`). At the finite places the multiplier
-is kept and `conj Δ_f(g) = υ_f(det g) Δ_f(g)`
-(`TauCeti.WeilData.finitePart_upsilon_det_mul_finMultiplier`). The infinite factors `det g_w` have
-modulus one, so their product with `υ_f(det g)` is `υ(det g)`.
+At an infinite place $`w`, the Fock multiplier of $`g^-` is $`\operatorname{conj}(\det g_{++})`, the
+conjugate determinant of the block $`g_{++}` of sign $`+1`, and Jacobi's identity gives
+$`\det g_{++} = \det g_w \cdot \operatorname{conj}(\det g_{--})`
+({name}`TauCeti.Fock.det_negBlock_neg`, {name}`TauCeti.Fock.det_posBlock`). At the finite places the
+multiplier is kept and $`\operatorname{conj} \Delta_f(g) = \upsilon_f(\det g)\, \Delta_f(g)`
+({name}`TauCeti.WeilData.finitePart_upsilon_det_mul_finMultiplier`). The infinite factors
+$`\det g_w` have modulus one, so their product with $`\upsilon_f(\det g)` is $`\upsilon(\det g)`.
 
 ## Main results
 
-* `TauCeti.WeilData.conj_weilMultiplier_of_eq_neg`: `conj Δ(g′) = υ(det g) Δ(g)` for `g ∈ G(s)`
-  and `g′ ∈ G(t)` with `t = -s` and the same matrices.
-* `TauCeti.WeilData.conj_weilMultiplier_negEquiv`: `conj Δ(g⁻) = υ(det g) Δ(g)`.
+* {forward}`TauCeti.WeilData.conj_weilMultiplier_of_eq_neg`:
+  $`\operatorname{conj} \Delta(g') = \upsilon(\det g)\, \Delta(g)` for $`g \in G(s)` and
+  $`g' \in G(t)` with $`t = -s` and the same matrices.
+* {forward}`TauCeti.WeilData.conj_weilMultiplier_negEquiv`:
+  $`\operatorname{conj} \Delta(g^-) = \upsilon(\det g)\, \Delta(g)`.
 
 ## Attribution
 
-Adapted from `New.conj_weilMultiplier_of_eq_neg` in `grh/src/Lib/Weil/DualPair/FiniteAction.lean`
-of https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on the conjugate Weil multiplier under negation in
+[grh/src/Lib/Weil/DualPair/FiniteAction.lean][FiniteAction] of https://github.com/lsernau/grh-lean
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[FiniteAction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/FiniteAction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,8 +59,9 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {Φ : CMType E} (W : WeilData Φ) {s : ι → ℤˣ}
 
-/-- **The multiplier under negation of the signs**: for `g ∈ G(s)`, `conj Δ(g⁻) = υ(det g) Δ(g)`,
-where `g⁻ ∈ G(-s)` has the matrices of `g`. -/
+/-- *The multiplier under negation of the signs*: for $`g \in G(s)`,
+$`\operatorname{conj} \Delta(g^-) = \upsilon(\det g)\, \Delta(g)`, where $`g^- \in G(-s)` has the
+matrices of {lean}`g`. -/
 theorem conj_weilMultiplier_negEquiv (g : adelicUnitaryGroup E s) :
     conj (W.weilMultiplier (adelicUnitaryGroup.negEquiv E s g)) =
       (W.υ (adelicUnitaryGroup.det E s g : IdeleGroup (𝓞 E) E) : ℂ) * W.weilMultiplier g := by
@@ -101,8 +111,9 @@ theorem conj_weilMultiplier_negEquiv (g : adelicUnitaryGroup E s) :
     adelicUnitaryGroup.coe_finitePart]
   ring
 
-/-- **The multiplier under negation of the signs**, for `g ∈ G(s)` and `g′ ∈ G(t)` with `t = -s`
-and the same matrices: `conj Δ(g′) = υ(det g) Δ(g)`. -/
+/-- *The multiplier under negation of the signs*, for $`g \in G(s)` and $`g' \in G(t)` with
+$`t = -s` and the same matrices: $`\operatorname{conj} \Delta(g') = \upsilon(\det g)\, \Delta(g)`.
+-/
 theorem conj_weilMultiplier_of_eq_neg {t : ι → ℤˣ} (hst : t = -s) {g : adelicUnitaryGroup E s}
     {g' : adelicUnitaryGroup E t}
     (hg : (g' : GL ι (InfiniteAdeleRing E) × GL ι 𝔸ᶠ[E]) = g) :

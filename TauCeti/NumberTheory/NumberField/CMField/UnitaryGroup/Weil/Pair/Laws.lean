@@ -11,46 +11,56 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.WeilR
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.RealPair
 public import TauCeti.NumberTheory.NumberField.CMType.IdeleWeight
 import TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real points and levels of the Weil representation of a pair
 
-Let `E` be a CM field with a CM type `Φ` and Weil data, containing a primitive fourth and a
-primitive seventh root of unity, `s`, `s′` sign vectors on `n`, `n′`, and `a`, `b` automorphic
-characters of `U(1)`. The Weil representation of the pair is
-`ω_{a,b}(g, h) = a(det h) · b(det g)⁻¹ · ω(x ↦ h x g⁻¹)` (`TauCeti.WeilData.pairWeilRep`). For a
-Fock vector `v` of the real coordinates and a datum `f`, write `v ⊗ f` for the real insertion
-(`TauCeti.WeilData.realIntegrated`).
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data, containing a primitive fourth and a
+primitive seventh root of unity, $`s`, $`s'` sign vectors on $`n`, $`n'`, and $`a`, $`b` automorphic
+characters of $`U(1)`. The Weil representation of the pair is
+$`\omega_{a,b}(g, h) = a(\det h) \cdot b(\det g)^{-1} \cdot \omega(x \mapsto h x g^{-1})`
+({name}`TauCeti.WeilData.pairWeilRep`). For a Fock vector $`v` of the real coordinates and a datum
+$`f`, write $`v \otimes f` for the real insertion ({name}`TauCeti.WeilData.realIntegrated`).
 
-If `a` has weight `γ` and `b` has weight `γ′`, that is, on norm-one ideles with trivial finite
-part `a` and `b` are the weight characters of `γ` and `γ′`, then the real points act on `v` by
-the real Weil action `ω_∞` of the pair with these weights (`TauCeti.realPairWeil`), and the finite
-points act on `f`:
+If $`a` has weight $`\gamma` and $`b` has weight $`\gamma'`, that is, on norm-one ideles with
+trivial finite part $`a` and $`b` are the weight characters of $`\gamma` and $`\gamma'`, then the
+real points act on $`v` by the real Weil action $`\omega_{\infty}` of the pair with these weights
+({name}`TauCeti.realPairWeil`), and the finite points act on $`f`:
 
-`ω_{a,b}((x, k), (y, k′))(v ⊗ f) = (ω_∞(x, y) v) ⊗ ω_{a,b}(k, k′) f`.
+$`\omega_{a,b}((x, k), (y, k'))(v \otimes f) = (\omega_{\infty}(x, y) v) \otimes \omega_{a,b}(k, k') f`.
 
 A datum of the finite part (the span of the finite Heisenberg translates of the vacuum) is fixed
-by `ω_{a,b}(k, k′)` for `k`, `k′` in open subgroups of the finite unitary groups.
+by $`\omega_{a,b}(k, k')` for $`k`, $`k'` in open subgroups of the finite unitary groups.
 
 ## Main results
 
-* `TauCeti.fockBlockUnitary_infinitePart_onHom`: the Fock element of the real part of
-  `x ↦ h x g⁻¹` is the block diagonal element of the actions `x ↦ h_w x g_w⁻¹` at the places.
-* `TauCeti.WeilData.pairWeilRep_ofFinite_realIntegrated`,
-  `TauCeti.WeilData.pairWeilRep_ofInfinite_realIntegrated`: finite points act on `f`, and real
-  points act on `v` by `ω_∞`.
-* `TauCeti.WeilData.pairWeilRep_realIntegrated`: the tensor law above.
-* `TauCeti.WeilData.exists_openSubgroup_pairWeilRep_ofFinite_eq_self`: levels of finite data.
+* {forward}`TauCeti.fockBlockUnitary_infinitePart_onHom`: the Fock element of the real part of
+  $`x \mapsto h x g^{-1}` is the block diagonal element of the actions $`x \mapsto h_w x g_w^{-1}`
+  at the places.
+* {forward}`TauCeti.WeilData.pairWeilRep_ofFinite_realIntegrated`,
+  {forward}`TauCeti.WeilData.pairWeilRep_ofInfinite_realIntegrated`: finite points act on $`f`, and
+  real points act on $`v` by $`\omega_{\infty}`.
+* {forward}`TauCeti.WeilData.pairWeilRep_realIntegrated`: the tensor law above.
+* {forward}`TauCeti.WeilData.exists_openSubgroup_pairWeilRep_ofFinite_eq_self`: levels of finite
+  data.
 
 ## Attribution
 
-Ported from `New.pairWeil_integrated`, `New.pairWeil_integrated_fin`,
-`New.pairWeil_integrated_all` and `New.exists_level_pairWeil` in
-`src/Lib/Weil/DualPair/WeilAction.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). There the weights are a class `HasWeight` of
-the characters, with a tame part; here they are a hypothesis on the ideles with trivial finite
-part, which is all that the real points see.
+Ported from the source's integrated pair Weil action lemma, its finite-part variant, its all-places
+variant and the source's lemma on the existence of a level for the pair Weil action in
+[src/Lib/Weil/DualPair/WeilAction.lean][WeilAction] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the weights are a class
+[HasWeight][HeckeCharacter-150] of the characters, with a tame part; here they are a hypothesis on
+the ideles with trivial finite part, which is all that the real points see.
+
+[WeilAction]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/WeilAction.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeCharacter-150]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeCharacter/Basic.lean#L150
 -/
 
 public section
@@ -70,8 +80,9 @@ section Components
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- At an infinite place `w`, the action `x ↦ h x g⁻¹` of a pair read through `Φ_w` is the action
-`TauCeti.Fock.pairHom` of the components `(Φ_w h_w, Φ_w g_w)`. -/
+/-- At an infinite place {lean}`w`, the action $`x \mapsto h x g^{-1}` of a pair read through
+$`\Phi_w` is the action {name}`TauCeti.Fock.pairHom` of the components $`(\Phi_w h_w, \Phi_w g_w)`.
+-/
 theorem fockUnitaryAt_infinitePart_onHom (Φ : CMType E) (w : InfinitePlace E)
     (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') :
     fockUnitaryAt Φ w (pairSigns s' s) (infinitePart E _ (onHom E s s' p)) =
@@ -86,9 +97,9 @@ theorem fockUnitaryAt_infinitePart_onHom (Φ : CMType E) (w : InfinitePlace E)
   rw [Matrix.map_kronecker, Matrix.transpose_map]
 
 variable [DecidableEq (InfinitePlace E)] in
-/-- The Fock element of the real part of `x ↦ h x g⁻¹` is the block diagonal element of the
-actions `x ↦ h_w x g_w⁻¹` of the components read through `Φ_w`
-(`TauCeti.Fock.piPairHom`). -/
+/-- The Fock element of the real part of $`x \mapsto h x g^{-1}` is the block diagonal element of
+the actions $`x \mapsto h_w x g_w^{-1}` of the components read through $`\Phi_w`
+({name}`TauCeti.Fock.piPairHom`). -/
 theorem fockBlockUnitary_infinitePart_onHom (Φ : CMType E)
     (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') :
     fockBlockUnitary Φ (pairSigns s' s) (infinitePart E _ (onHom E s s' p)) =
@@ -109,8 +120,8 @@ section Tensor
 
 variable [DecidableEq (InfinitePlace E)]
 
-/-- **Finite points act through the datum**: for finite points `k`, `k′`,
-`ω_{a,b}((1, k), (1, k′))(v ⊗ f) = v ⊗ ω_{a,b}((1, k), (1, k′)) f`. -/
+/-- *Finite points act through the datum*: for finite points {lean}`k`, $`k'`,
+$`\omega_{a,b}((1, k), (1, k'))(v \otimes f) = v \otimes \omega_{a,b}((1, k), (1, k')) f`. -/
 theorem pairWeilRep_ofFinite_realIntegrated (k : finiteAdelicUnitaryGroup E n)
     (k' : finiteAdelicUnitaryGroup E n')
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) (pairSigns s' s)))
@@ -125,12 +136,13 @@ theorem pairWeilRep_ofFinite_realIntegrated (k : finiteAdelicUnitaryGroup E n)
 
 variable {γ γ' : InfinitePlace E → ℤ}
 
-/-- **Real points act through the Fock vector**: suppose `a` has weight `γ` and `b` has weight
-`γ′`, in the sense that `a(u) = ∏_w Φ_w(u_w)^{γ_w}` and `b(u) = ∏_w Φ_w(u_w)^{γ′_w}` (the weight
-characters `Φ.normOneWeightCharacter γ`, `Φ.normOneWeightCharacter γ′`) for every norm-one idele `u`
-with trivial finite part. Then for real points `x`, `y`,
-`ω_{a,b}((x, 1), (y, 1))(v ⊗ f) = (ω_∞(x, y) v) ⊗ f`, with `ω_∞` the real Weil action of the
-pair with weights `γ`, `γ′`. -/
+/-- *Real points act through the Fock vector*: suppose {lean}`a` has weight {lean}`γ` and {lean}`b`
+has weight $`\gamma'`, in the sense that $`a(u) = \prod_w \Phi_w(u_w)^{\gamma_w}` and
+$`b(u) = \prod_w \Phi_w(u_w)^{\gamma'_w}` (the weight characters {lean}`Φ.normOneWeightCharacter γ`,
+{lean}`Φ.normOneWeightCharacter γ'`) for every norm-one idele $`u` with trivial finite part. Then
+for real points {lean}`x`, {lean}`y`,
+$`\omega_{a,b}((x, 1), (y, 1))(v \otimes f) = (\omega_{\infty}(x, y) v) \otimes f`, with
+$`\omega_{\infty}` the real Weil action of the pair with weights {lean}`γ`, $`\gamma'`. -/
 theorem pairWeilRep_ofInfinite_realIntegrated
     (ha : ∀ u : normOneIdeles (maximalRealSubfield E) E,
       IdeleGroup.toFiniteIdele (𝓞 E) E u.val = 1 → (a.val u : ℂ) = Φ.normOneWeightCharacter γ u)
@@ -165,11 +177,12 @@ theorem pairWeilRep_ofInfinite_realIntegrated
     Fock.piPairWeil_def]
   simp
 
-/-- **The tensor law of the Weil representation of a pair**: suppose `a` has weight `γ` and `b` has
-weight `γ′`, in the sense that `a(u) = ∏_w Φ_w(u_w)^{γ_w}` and `b(u) = ∏_w Φ_w(u_w)^{γ′_w}` for
-every norm-one idele `u` with trivial finite part. Then for `g = (x, k)` and
-`h = (y, k′)`, `ω_{a,b}(g, h)(v ⊗ f) = (ω_∞(x, y) v) ⊗ ω_{a,b}((1, k), (1, k′)) f`, with `ω_∞` the
-real Weil action of the pair with weights `γ`, `γ′`. -/
+/-- *The tensor law of the Weil representation of a pair*: suppose {lean}`a` has weight {lean}`γ`
+and {lean}`b` has weight $`\gamma'`, in the sense that $`a(u) = \prod_w \Phi_w(u_w)^{\gamma_w}` and
+$`b(u) = \prod_w \Phi_w(u_w)^{\gamma'_w}` for every norm-one idele $`u` with trivial finite part.
+Then for $`g = (x, k)` and $`h = (y, k')`,
+$`\omega_{a,b}(g, h)(v \otimes f) = (\omega_{\infty}(x, y) v) \otimes \omega_{a,b}((1, k), (1, k')) f`,
+with $`\omega_{\infty}` the real Weil action of the pair with weights {lean}`γ`, $`\gamma'`. -/
 theorem pairWeilRep_realIntegrated
     (ha : ∀ u : normOneIdeles (maximalRealSubfield E) E,
       IdeleGroup.toFiniteIdele (𝓞 E) E u.val = 1 → (a.val u : ℂ) = Φ.normOneWeightCharacter γ u)
@@ -193,9 +206,9 @@ theorem pairWeilRep_realIntegrated
 
 end Tensor
 
-/-- **Levels of finite data**: for `f` in the finite part of the space of data, there are open
-subgroups `K`, `K′` of the finite unitary groups with `ω_{a,b}((1, k), (1, k′)) f = f` for all
-`k ∈ K`, `k′ ∈ K′`. -/
+/-- *Levels of finite data*: for {lean}`f` in the finite part of the space of data, there are open
+subgroups $`K`, $`K'` of the finite unitary groups with $`\omega_{a,b}((1, k), (1, k')) f = f` for
+all $`k \in K`, $`k' \in K'`. -/
 theorem exists_openSubgroup_pairWeilRep_ofFinite_eq_self {f : W.spaceOfData (pairSigns s' s)}
     (hf : f ∈ W.finitePart (pairSigns s' s)) :
     ∃ (K : OpenSubgroup (finiteAdelicUnitaryGroup E n))

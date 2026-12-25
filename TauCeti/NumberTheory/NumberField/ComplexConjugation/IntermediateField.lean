@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import TauCeti.FieldTheory.IsAlgClosed.AlgebraicEmbedding
 
+set_option doc.verso true
+
 /-!
 # Complex conjugation restricted to a subfield of ℂ
 

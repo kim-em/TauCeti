@@ -12,52 +12,61 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Prod
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Prod
 public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.WeakApproximation
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation for the adelic unitary group
 
-Let `E` be a CM field, `V = (J, x)` a hermitian space with an adelic frame of signs `s`
-(`TauCeti.FramedHermitianSpace`), `G(s) = G_∞(s) × G_f` its adelic unitary group and
-`Γ_V ⊆ G(s)` its rational points, and let `S` be a finite set of finite places of `E`, with
-`T = S ∪ conj S` (`NumberField.IsCMField.conjClosure`). This file proves **weak approximation**
-(`TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`): the products `γ * (1, h)` with
-`γ ∈ Γ_V` and `h ∈ G_f` trivial at the places of `T` are dense in `G(s)`. Equivalently
-(`NumberField.IsCMField.CompletionsAt.topologicalClosure_map_unitaryGroupOf_eq`), the rational
-points `U(J)(E)` are dense in the unitary group of `J` over the product `E_∞ × E_T` of the
-infinite adeles and the completions at the places of `T` (`NumberField.IsCMField.CompletionsAt`).
+Let $`E` be a CM field, $`V = (J, x)` a hermitian space with an adelic frame of signs $`s`
+({name}`TauCeti.FramedHermitianSpace`), $`G(s) = G_{\infty}(s) \times G_f` its adelic unitary group
+and $`\Gamma_V \subseteq G(s)` its rational points, and let $`S` be a finite set of finite places of
+$`E`, with $`T = S \cup \operatorname{conj}(S)` ({name}`NumberField.IsCMField.conjClosure`). This
+file proves *weak approximation* ({forward}`TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`):
+the products $`\gamma \cdot (1, h)` with $`\gamma \in \Gamma_V` and $`h \in G_f` trivial at the
+places of $`T` are dense in $`G(s)`. Equivalently
+({forward}`NumberField.IsCMField.CompletionsAt.topologicalClosure_map_unitaryGroupOf_eq`), the
+rational points $`U(J)(E)` are dense in the unitary group of $`J` over the product
+$`E_{\infty} \times E_T` of the infinite adeles and the completions at the places of $`T`
+({name}`NumberField.IsCMField.CompletionsAt`).
 
 The equivalent form is the approximation theorem for unitary groups by Cayley coordinates,
-`Matrix.unitaryGroupOf.topologicalClosure_map_eq_of_exists_star_ne`, applied to the dense
-embedding `E → E_∞ × E_T` into a finite product of fields. To pass to `G(s)`, read `g ∈ G(s)`
-through the frame, `g ↦ x g x⁻¹ ∈ U(J)`, at the infinite places and at `T`, and carry the
-approximating rational points back with the extension by the identity matrix outside `T`
-(`NumberField.IsCMField.CompletionsAt.extendGL`). This approximates the truncation of `g` that
-keeps its components at infinity and at `T` and is `1` elsewhere
-(`TauCeti.FramedHermitianSpace.prodMap_cutGL_mem_closure`), and an element of `G_f` trivial on `T`
-corrects the remaining components.
+{name}`Matrix.unitaryGroupOf.topologicalClosure_map_eq_of_exists_star_ne`, applied to the dense
+embedding $`E \to E_{\infty} \times E_T` into a finite product of fields. To pass to $`G(s)`, read
+$`g \in G(s)` through the frame, $`g \mapsto x g x^{-1} \in U(J)`, at the infinite places and at
+$`T`, and carry the approximating rational points back with the extension by the identity matrix
+outside $`T` ({name}`NumberField.IsCMField.CompletionsAt.extendGL`). This approximates the
+truncation of $`g` that keeps its components at infinity and at $`T` and is $`1` elsewhere
+({forward}`TauCeti.FramedHermitianSpace.prodMap_cutGL_mem_closure`), and an element of $`G_f`
+trivial on $`T` corrects the remaining components.
 
 ## Main results
 
-* `NumberField.IsCMField.CompletionsAt.topologicalClosure_map_unitaryGroupOf_eq`: `U(J)(E)` is
-  dense in `U(J)(E_∞ × E_T)`.
-* `TauCeti.FramedHermitianSpace.prodMap_cutGL_mem_closure`: the rational points of `V` are dense
-  in `G(s)` at the infinite places and at the places of `T`.
-* `TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`: weak approximation, the density of the
-  products `γ * (1, h)` in `G(s)`.
+* {forward}`NumberField.IsCMField.CompletionsAt.topologicalClosure_map_unitaryGroupOf_eq`:
+  $`U(J)(E)` is dense in $`U(J)(E_{\infty} \times E_T)`.
+* {forward}`TauCeti.FramedHermitianSpace.prodMap_cutGL_mem_closure`: the rational points of $`V` are
+  dense in $`G(s)` at the infinite places and at the places of $`T`.
+* {forward}`TauCeti.FramedHermitianSpace.denseRange_mul_ofFinite`: weak approximation, the density
+  of the products $`\gamma \cdot (1, h)` in $`G(s)`.
 
 ## References
 
-* V. Platonov and A. Rapinchuk, *Algebraic Groups and Number Theory*, Academic Press (1994),
+* V. Platonov and A. Rapinchuk, _Algebraic Groups and Number Theory_, Academic Press (1994),
   Chapter 7.
 
 ## Attribution
 
-Weak approximation is `New.Space.weak_approximation` in [ShortProof], grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, file `src/Lib/Adelic/Unitary/WeakApproximation.lean`.
-That proof works with continuous ring homomorphisms from the adeles to normed fields; the
-formalization here is independent of that code and instead goes through the ring `E_∞ × E_T` and
-the matrix-group approximation theorem already in Tau Ceti.
+Weak approximation is the source's weak approximation theorem for unitary groups in \[ShortProof\],
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+[src/Lib/Adelic/Unitary/WeakApproximation.lean][WeakApproximation]. That proof works with continuous
+ring homomorphisms from the adeles to normed fields; the formalization here is independent of that
+code and instead goes through the ring $`E_{\infty} \times E_T` and the matrix-group approximation
+theorem already in Tau Ceti.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[WeakApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/WeakApproximation.lean
 -/
 
 public section
@@ -72,10 +81,10 @@ namespace NumberField.IsCMField.CompletionsAt
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-/-- **Weak approximation at infinity and at finitely many places**, for the unitary group of a
-nondegenerate hermitian matrix `J` over a CM field `E`: the rational points `U(J)(E)` are dense in
-the unitary group `U(J)(E_∞ × E_T)` over the product of the infinite adeles and the completions at
-the places of `T = S ∪ conj S`. -/
+/-- *Weak approximation at infinity and at finitely many places*, for the unitary group of a
+nondegenerate hermitian matrix {name}`J` over a CM field {lean}`E`: the rational points $`U(J)(E)`
+are dense in the unitary group $`U(J)(E_{\infty} \times E_T)` over the product of the infinite
+adeles and the completions at the places of $`T = S \cup \operatorname{conj}(S)`. -/
 theorem topologicalClosure_map_unitaryGroupOf_eq (S : Finset (HeightOneSpectrum (𝓞 E)))
     {J : Matrix ι ι E} (hJ : J.IsHermitian) (hJ' : IsUnit J) :
     ((unitaryGroupOf J).map (GeneralLinearGroup.map
@@ -98,10 +107,10 @@ namespace FramedHermitianSpace
 
 variable {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The conjugate `x h x⁻¹` of an element `h` of `G(s)` by the frame `x` of `V`, read at the
-infinite places and at the places of `T = S ∪ conj S`, preserves the form of the Gram matrix `J`
-of `V` over `E_∞ × E_T`: the frame pulls `J` back to `diag(s)` at infinity and to `1_n` at the
-finite places. -/
+/-- The conjugate $`x h x^{-1}` of an element {lean}`h` of $`G(s)` by the frame $`x` of {lean}`V`,
+read at the infinite places and at the places of $`T = S \cup \operatorname{conj}(S)`, preserves the
+form of the Gram matrix {name}`J` of {lean}`V` over $`E_{\infty} \times E_T`: the frame pulls
+{name}`J` back to $`\operatorname{diag}(s)` at infinity and to $`1_n` at the finite places. -/
 theorem prodEquivGL_symm_conj_mem_unitaryGroupOf (S : Finset (HeightOneSpectrum (𝓞 E)))
     (h : adelicUnitaryGroup E s) :
     (prodEquivGL ι (InfiniteAdeleRing E) (CompletionsAt E S)).symm
@@ -133,8 +142,9 @@ theorem prodEquivGL_symm_conj_mem_unitaryGroupOf (S : Finset (HeightOneSpectrum 
   · simpa only [inv_inv] using inv_mul_mul_mem_unitaryGroupOf hx₁.symm h.property.1
   · simpa only [inv_inv] using inv_mul_mul_mem_unitaryGroupOf hx₂.symm hg₂
 
-/-- The rational points of `V`, read through the frame at the infinite places and at the places
-of `T = S ∪ conj S`, are the rational points of `U(J)` over `E_∞ × E_T`. -/
+/-- The rational points of {lean}`V`, read through the frame at the infinite places and at the
+places of $`T = S \cup \operatorname{conj}(S)`, are the rational points of $`U(J)` over
+$`E_{\infty} \times E_T`. -/
 theorem prodEquivGL_symm_conj_rationalEmbedding (S : Finset (HeightOneSpectrum (𝓞 E)))
     (γ : unitaryGroupOf V.gram) :
     (prodEquivGL ι (InfiniteAdeleRing E) (CompletionsAt E S)).symm
@@ -150,11 +160,11 @@ theorem prodEquivGL_symm_conj_rationalEmbedding (S : Finset (HeightOneSpectrum (
     coe_prodEquivGL_symm_apply, Matrix.of_apply, GeneralLinearGroup.map_apply]
   rw [Prod.algebraMap_apply, CompletionsAt.algebraMap_def]
 
-/-- **The rational points are dense at infinity and at `T = S ∪ conj S`.** For `g ∈ G(s)`, the
-element with the components of `g` at the infinite places and at the places of `T`, and `1`
-elsewhere, is a limit of the same truncations of the rational points of `V`. The truncation is
-`(g_∞, g_f) ↦ (g_∞, e_T • g_f + (1 - e_T) • 1)`, the cut along the idempotent `e_T ∈ 𝔸_f` with
-component `1` on `T` and `0` elsewhere. -/
+/-- *The rational points are dense at infinity and at $`T = S \cup \operatorname{conj}(S)`.* For
+$`g \in G(s)`, the element with the components of {lean}`g` at the infinite places and at the places
+of $`T`, and $`1` elsewhere, is a limit of the same truncations of the rational points of {lean}`V`.
+The truncation is $`(g_{\infty}, g_f) \mapsto (g_{\infty}, e_T \cdot g_f + (1 - e_T) \cdot 1)`, the
+cut along the idempotent $`e_T \in \mathbb{A}_f` with component $`1` on $`T` and $`0` elsewhere. -/
 theorem prodMap_cutGL_mem_closure (S : Finset (HeightOneSpectrum (𝓞 E)))
     (g : adelicUnitaryGroup E s) :
     Prod.map id (FiniteAdeleRing.isIdempotentElem_indicatorOne (conjClosure S)).cutGL
@@ -190,11 +200,12 @@ theorem prodMap_cutGL_mem_closure (S : Finset (HeightOneSpectrum (𝓞 E)))
   dsimp only
   rw [← hΨc, prodEquivGL_symm_conj_rationalEmbedding]
 
-/-- **Weak approximation** for the adelic unitary group of a hermitian space `V` with an adelic
-frame over a CM field `E`. For a finite set `S` of finite places, the products `γ * (1, h)`, with
-`γ` a rational point of `V` (`Γ_V`) and `h ∈ G_f` with component `1` at every place of
-`S ∪ conj S`, are dense in `G(s) = G_∞(s) × G_f`. So the rational points of `V` are dense at the
-infinite places and at the places of `S` together. -/
+/-- *Weak approximation* for the adelic unitary group of a hermitian space {lean}`V` with an adelic
+frame over a CM field {lean}`E`. For a finite set {lean}`S` of finite places, the products
+$`\gamma \cdot (1, h)`, with $`\gamma` a rational point of {lean}`V` ($`\Gamma_V`) and $`h \in G_f`
+with component $`1` at every place of $`S \cup \operatorname{conj}(S)`, are dense in
+$`G(s) = G_{\infty}(s) \times G_f`. So the rational points of {lean}`V` are dense at the infinite
+places and at the places of {lean}`S` together. -/
 theorem denseRange_mul_ofFinite (S : Finset (HeightOneSpectrum (𝓞 E))) :
     DenseRange fun p : V.rationalPoints ×
         finiteAdelicUnitaryGroup.supportedOn E ι (conjClosure S)ᶜ ↦

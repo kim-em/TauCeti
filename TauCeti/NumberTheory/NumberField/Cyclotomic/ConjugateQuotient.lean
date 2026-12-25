@@ -12,14 +12,17 @@ public import TauCeti.NumberTheory.NumberField.CMField.Basic
 
 import TauCeti.NumberTheory.Cyclotomic.NormRelation
 
+set_option doc.verso true
+
 /-!
 # Roots of unity as quotients of relative norm-one units
 
-In a CM cyclotomic extension `E/K` with irreducible cyclotomic polynomial of order `n`,
-where `4 ∣ n` and `n` is not a prime power, every `n`-th root of unity is `u / conj u` for
-an algebraic integer unit of relative norm `1`. This supplies the unit condition used in
-constructing splitting characters. For a primitive root `ζ`, use `ζ^(n/4) * (ζ - 1)`: its factors
-have conjugate quotients `-1` and `-ζ`, so its quotient is `ζ`.
+In a CM cyclotomic extension $`E/K` with irreducible cyclotomic polynomial of order $`n`, where
+$`4 \mid n` and $`n` is not a prime power, every $`n`-th root of unity is
+$`u / \operatorname{conj}(u)` for an algebraic integer unit of relative norm $`1`. This supplies the
+unit condition used in constructing splitting characters. For a primitive root $`\zeta`, use
+$`\zeta^{n/4} \cdot (\zeta - 1)`: its factors have conjugate quotients $`-1` and $`-\zeta`, so its
+quotient is $`\zeta`.
 
 ## References
 
@@ -33,9 +36,10 @@ open NumberField Polynomial
 
 namespace NumberField.IsCMField
 
-/-- If `4 ∣ n` and `n` is not a prime power, every `n`-th root of unity in an `n`-th cyclotomic
-extension that is CM is a quotient `u / conj u` with `u` a unit of the ring of integers of
-relative norm `1`, provided `Φₙ` is irreducible over the base. -/
+/-- If $`4 \mid n` and {lean}`n` is not a prime power, every {lean}`n`-th root of unity in an
+{lean}`n`-th cyclotomic extension that is CM is a quotient $`u / \operatorname{conj}(u)` with $`u` a
+unit of the ring of integers of relative norm $`1`, provided $`\Phi_n` is irreducible over the base.
+-/
 theorem exists_unit_norm_eq_one_and_div_complexConj_eq {K E : Type*} [Field K] [Field E]
     [Algebra K E] [CharZero E] [IsCMField E] [Algebra.IsIntegral ℚ E]
     {n : ℕ} [IsCyclotomicExtension {n} K E] {x : E}

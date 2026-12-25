@@ -12,6 +12,9 @@ import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.NumberTheory.NumberField.CMType.Induced
 import TauCeti.NumberTheory.NumberField.ComplexEmbedding.Extension
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative norms and induced CM types
@@ -21,12 +24,15 @@ extensions of the representative selected at that place. Their product evaluates
 relative norm. Multiplying over all base places gives the norm formula for an induced
 CM type, in the infinite-place coordinates used in archimedean character factors.
 At a single place over a CM type, the local norm of completions read in the CM
-coordinates is the identity (`TauCeti.CMType.completionEmbedding_norm_induced`).
+coordinates is the identity ({forward}`TauCeti.CMType.completionEmbedding_norm_induced`).
 
-The one-place formula is `New.Parameters.prod_phi_eq_norm` in
-`New/Reduction/Data/FieldsAndPlaces.lean` of [lsernau/grh-lean][short-proof].
+The one-place formula is the source's lemma expressing the product of the $`\varphi`-values as a
+norm in [New/Reduction/Data/FieldsAndPlaces.lean][FieldsAndPlaces] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/FieldsAndPlaces.lean
+
+[FieldsAndPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace TauCeti.CMType
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- The product of the induced CM representatives over `placesOver L v` evaluates the
-relative norm at the chosen embedding of `v`. -/
+/-- The product of the induced CM representatives over {lean}`placesOver L v` evaluates the
+relative norm at the chosen embedding of {lean}`v`. -/
 theorem finprod_mem_placesOver_embedding_induced_eq_norm [FiniteDimensional K L] (Φ : CMType K)
     (v : InfinitePlace K) (x : L) :
     (∏ᶠ w ∈ placesOver L v, (Φ.induced (algebraMap K L)).embedding w x) =
@@ -55,7 +61,7 @@ theorem finprod_mem_placesOver_embedding_induced_eq_norm [FiniteDimensional K L]
 
 /-- The product over all representatives of an induced CM type equals the product over the
 base CM type evaluated on the relative norm. If there are infinitely many places, both
-finitary products are `1`. -/
+finitary products are $`1`. -/
 theorem finprod_embedding_induced_eq_finprod_norm [FiniteDimensional K L] (Φ : CMType K) (x : L) :
     (∏ᶠ w : InfinitePlace L, (Φ.induced (algebraMap K L)).embedding w x) =
       ∏ᶠ v : InfinitePlace K, Φ.embedding v (Algebra.norm K x) := by
@@ -98,9 +104,10 @@ theorem finprod_embedding_induced_eq_norm_of_subsingleton [Subsingleton (Infinit
   exact ComplexEmbedding.Extension.prod_equivInfinitePlace_symm_apply
     (Φ.ringHom_star_ne_self σ) x
 
-/-- **The local norm at an infinite place, in CM coordinates.** For `w` over `v`, the local norm
-`N_{L_w/K_v}` read through `Φ_v` is the coordinate `Ψ_w` of the induced CM type `Ψ`: both places
-are complex, so `L_w = K_v`, and `Ψ_w` restricts to `Φ_v` on `K`. -/
+/-- *The local norm at an infinite place, in CM coordinates.* For {lean}`w` over {lean}`v`, the
+local norm $`N_{L_w/K_v}` read through $`\Phi_v` is the coordinate $`\Psi_w` of the induced CM type
+$`\Psi`: both places are complex, so $`L_w = K_v`, and $`\Psi_w` restricts to $`\Phi_v` on
+{lean}`K`. -/
 theorem completionEmbedding_norm_induced (Φ : CMType K) {v : InfinitePlace K}
     {w : InfinitePlace L} [w.LiesOver v] (z : w.Completion) :
     Φ.completionEmbedding v (Algebra.norm v.Completion z) =

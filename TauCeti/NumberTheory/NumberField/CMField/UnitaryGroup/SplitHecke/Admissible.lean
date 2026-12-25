@@ -9,39 +9,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.L
 public import TauCeti.RepresentationTheory.Smooth.Admissible
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissibility of local finitely generated subrepresentations at a split place
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` its finite adelic unitary group
-(`TauCeti.finiteAdelicUnitaryGroup`), and `w` a split finite place (`hw : w.conjPlace ≠ w`).
-For a representation `ρ` of `G_f` on an `A`-module `W`, elements supported off `{w, w.conjPlace}`
-commute with `ι_w` and therefore fix any `GL_n(E_w)`-subrepresentation of `ρ.atSplitPlace w hw`
-once they fix a generating set. Combining this with the split-place factorization
-`ofSplitPlace_proj_mul_cut_compl`, when `A` is noetherian and `ρ` is admissible, every finitely
-generated (in particular cyclic) `GL_n(E_w)`-subrepresentation of `ρ.atSplitPlace w hw` is
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` its finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup`), and $`w` a split finite place (hypothesis hw that
+{name}`IsDedekindDomain.HeightOneSpectrum.conjPlace` of $`w` is not $`w`). For a representation
+$`\rho` of $`G_f` on an $`A`-module $`W`, elements supported off
+$`\{w, \operatorname{conjPlace}(w)\}` commute with $`\iota_w` and therefore fix any
+$`\operatorname{GL}_n(E_w)`-subrepresentation of $`\operatorname{atSplitPlace}(\rho, w, hw)` once
+they fix a generating set. Combining this with the split-place factorization
+{name (full := TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace_proj_mul_cut_compl)}`ofSplitPlace_proj_mul_cut_compl`,
+when $`A` is noetherian and $`\rho` is admissible, every finitely generated (in particular cyclic)
+$`\operatorname{GL}_n(E_w)`-subrepresentation of $`\operatorname{atSplitPlace}(\rho, w, hw)` is
 admissible.
 
 ## Main results
 
-* `Representation.apply_eq_self_of_mem_subrepresentation_atSplitPlace`: an element of `G_f`
-  supported off `{w, w.conjPlace}` fixing a generating set of `S` fixes all of `S`.
-* `Representation.invariants_subrepresentation_atSplitPlace_le`: `U`-invariants in `S` lie in
-  `K`-invariants whenever `K` projects into `U` at `w` and fixes a generating set off
-  `{w, w.conjPlace}`.
-* `Representation.isAdmissible_of_fg_atSplitPlace`,
-  `Representation.instIsAdmissibleCyclicSubrepresentationAtSplitPlace`: over a noetherian ring,
-  finitely generated and cyclic `GL_n(E_w)`-subrepresentations of `ρ.atSplitPlace w hw` are
-  admissible when `ρ` is admissible.
+* {forward}`Representation.apply_eq_self_of_mem_subrepresentation_atSplitPlace`: an element of
+  $`G_f` supported off $`\{w, \operatorname{conjPlace}(w)\}` fixing a generating set of $`S` fixes
+  all of $`S`.
+* {forward}`Representation.invariants_subrepresentation_atSplitPlace_le`: $`U`-invariants in $`S`
+  lie in $`K`-invariants whenever $`K` projects into $`U` at $`w` and fixes a generating set off
+  $`\{w, \operatorname{conjPlace}(w)\}`.
+* {forward}`Representation.isAdmissible_of_fg_atSplitPlace`,
+  {forward}`Representation.instIsAdmissibleCyclicSubrepresentationAtSplitPlace`: over a noetherian
+  ring, finitely generated and cyclic $`\operatorname{GL}_n(E_w)`-subrepresentations of
+  $`\operatorname{atSplitPlace}(\rho, w, hw)` are admissible when $`\rho` is admissible.
 
 ## Provenance
 
-Adapted and generalized (from finite-dimensionality of pro-`p` Iwahori invariants in the
-`GL_n(E_w)`-cyclic span of an algebraic modular form over `ℂ`) from the `Module.Finite` instance on
-`(cyclicSpan (localFormRep V κ hw).ρ x).submoduleOf (levelSpace (localFormRep V κ hw).ρ proIwahori)`
-in `grh/src/Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (from finite-dimensionality of pro-$`p` Iwahori invariants in the
+$`\operatorname{GL}_n(E_w)`-cyclic span of an algebraic modular form over $`\mathbb{C}`) from the
+{name}`Module.Finite` instance on the intersection of the cyclic span of $`x` with the pro-Iwahori
+level space, for the source's local form representation built from $`V`, $`\kappa` and hw in
+[grh/src/Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean][LocalFormTypes] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[LocalFormTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,8 +70,9 @@ variable {E A W : Type*} [Field E] [NumberField E] [IsCMField E]
   [CommRing A] [AddCommGroup W] [Module A W] {n : ℕ}
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
 
-/-- Any element of `G_f` supported off `{w, w.conjPlace}` that fixes every vector in a generating
-set of a `GL_n(E_w)`-subrepresentation `S` fixes every vector in `S`. -/
+/-- Any element of $`G_f` supported off $`\{w, \operatorname{conjPlace}(w)\}` that fixes every
+vector in a generating set of a $`\operatorname{GL}_n(E_w)`-subrepresentation {lean}`S` fixes every
+vector in {lean}`S`. -/
 theorem apply_eq_self_of_mem_subrepresentation_atSplitPlace
     {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w)
     {k : finiteAdelicUnitaryGroup E (Fin n)}
@@ -81,9 +94,10 @@ theorem apply_eq_self_of_mem_subrepresentation_atSplitPlace
       (hle (Subrepresentation.mem_asSubmodule_iff (v := y).mpr hy))
   exact LinearMap.mem_eqLocus.mp hyE
 
-/-- If `K_off` fixes a generating set of a `GL_n(E_w)`-subrepresentation `S` and `K ≤ G_f` has
-`w`-component in `U` and off-`{w, w.conjPlace}` cut in `K_off`, then every `U`-invariant vector in
-`S` is `K`-invariant. -/
+/-- If {lean}`K_off` fixes a generating set of a $`\operatorname{GL}_n(E_w)`-subrepresentation
+{lean}`S` and $`K \le G_f` has {lean}`w`-component in {lean}`U` and
+off-$`\{w, \operatorname{conjPlace}(w)\}` cut in {lean}`K_off`, then every {lean}`U`-invariant
+vector in {lean}`S` is {lean}`K`-invariant. -/
 theorem invariants_subrepresentation_atSplitPlace_le
     {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w)
     {S : Subrepresentation (ρ.atSplitPlace w hw)}
@@ -112,8 +126,9 @@ theorem invariants_subrepresentation_atSplitPlace_le
   rw [MonoidHom.comp_apply, Subgroup.coe_subtype, ← ofSplitPlace_proj_mul_cut_compl hw k.val,
     map_mul, mul_apply_eq_comp, hk_y, hk_w]
 
-/-- Over a noetherian commutative ring, if `ρ` is an admissible representation of `G_f`, then every
-finitely generated `GL_n(E_w)`-subrepresentation of `ρ.atSplitPlace w hw` is admissible. -/
+/-- Over a noetherian commutative ring, if {lean}`ρ` is an admissible representation of $`G_f`, then
+every finitely generated $`\operatorname{GL}_n(E_w)`-subrepresentation of
+{lean}`ρ.atSplitPlace w hw` is admissible. -/
 theorem isAdmissible_of_fg_atSplitPlace [IsNoetherianRing A] [IsAdmissible ρ]
     {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w)
     {S : Subrepresentation (ρ.atSplitPlace w hw)} (hS : S.asSubmodule.FG) :
@@ -152,8 +167,9 @@ theorem isAdmissible_of_fg_atSplitPlace [IsNoetherianRing A] [IsAdmissible ρ]
     ((Submodule.inclusion hsub).comp e.toLinearMap)
     ((Submodule.inclusion_injective hsub).comp e.injective)
 
-/-- Over a noetherian commutative ring, if `ρ` is an admissible representation of `G_f`, then the
-`GL_n(E_w)`-cyclic subrepresentation generated by any vector `v : W` is admissible. -/
+/-- Over a noetherian commutative ring, if {lean}`ρ` is an admissible representation of $`G_f`, then
+the $`\operatorname{GL}_n(E_w)`-cyclic subrepresentation generated by any vector $`v : W` is
+admissible. -/
 instance instIsAdmissibleCyclicSubrepresentationAtSplitPlace [IsNoetherianRing A]
     [IsAdmissible ρ] {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w) (v : W) :
     IsAdmissible ((ρ.atSplitPlace w hw).cyclicSubrepresentation v).toRepresentation :=

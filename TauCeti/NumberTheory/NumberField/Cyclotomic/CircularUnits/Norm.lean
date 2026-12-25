@@ -13,42 +13,47 @@ import TauCeti.NumberTheory.Cyclotomic.Basic
 import TauCeti.NumberTheory.Cyclotomic.DistributionRelation
 import TauCeti.RingTheory.Norm.Basic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of circular numbers and circular units
 
-Let `K = F(μ_m) ⊆ L = F(μ_{mℓ})` be cyclotomic extensions of a field `F` over which `Φ_{mℓ}` is
-irreducible (for instance `F = ℚ`), with `ℓ ∣ m`. Let `ζ ∈ L` be a primitive `mℓ`-th root of
-unity and `η = ζ ^ ℓ ∈ K`. This file shows that the relative norm `N_{L/K}` carries the circular
-numbers and circular units of level `mℓ` to those of level `m`, generator by generator:
+Let $`K = F(\mu_m) \subseteq L = F(\mu_{m\ell})` be cyclotomic extensions of a field $`F` over which
+$`\Phi_{m\ell}` is irreducible (for instance $`F = \mathbb{Q}`), with $`\mathcal{l} \mid m`. Let
+$`\zeta \in L` be a primitive $`m\ell`-th root of unity and $`\eta = \zeta^{\mathcal{l}} \in K`.
+This file shows that the relative norm $`N_{L/K}` carries the circular numbers and circular units of
+level $`m\ell` to those of level $`m`, generator by generator:
 
 * the cyclotomic ratio goes to the cyclotomic ratio with the same exponent,
-  `N_{L/K}((ζ ^ b - 1) / (ζ - 1)) = (η ^ b - 1) / (η - 1)` for `b` prime to `ℓ`;
-* for odd `mℓ`, the smoothed circular unit goes to the smoothed circular unit with the same
-  exponent, `N_{L/K}(γ_{ζ, mℓ}(b)) = γ_{η, m}(b)`.
+  $`N_{L/K}((\zeta^b - 1) / (\zeta - 1)) = (\eta^b - 1) / (\eta - 1)` for $`b` prime to
+  $`\mathcal{l}`;
+* for odd $`m\ell`, the smoothed circular unit goes to the smoothed circular unit with the same
+  exponent, $`N_{L/K}(\gamma_{\zeta, m\ell}(b)) = \gamma_{\eta, m}(b)`.
 
-For a prime `ℓ ∣ m` the norm maps the circular numbers of level `mℓ` into those of level `m`, and
-the circular units into the circular units. At an odd prime-power level `p ^ (a + 1) → p ^ a` with
-`a ≥ 1` both maps are onto: every generator of level `p ^ a` is the norm of the generator with the
-same exponent one level up. These are the norm relations that make the circular units of the
-tower `F(μ_{p ^ ∞})` a norm-coherent system.
+For a prime $`\mathcal{l} \mid m` the norm maps the circular numbers of level $`m\ell` into those of
+level $`m`, and the circular units into the circular units. At an odd prime-power level
+$`p^{a + 1} \to p^a` with $`a \ge 1` both maps are onto: every generator of level $`p^a` is the norm
+of the generator with the same exponent one level up. These are the norm relations that make the
+circular units of the tower $`F(\mu_{p^{\infty}})` a norm-coherent system.
 
 ## Main results
 
-* `TauCeti.norm_cyclotomicRatio_of_dvd`: the norm of the cyclotomic ratio.
-* `TauCeti.norm_smoothedCyclotomicUnit_of_dvd`: the norm of the smoothed circular unit.
-* `TauCeti.map_norm_cyclotomicNumbers_le`, `TauCeti.map_norm_cyclotomicUnits_le`: for a prime
-  `ℓ ∣ m`, the norm maps circular numbers and circular units of level `mℓ` into those of level
-  `m`.
-* `TauCeti.map_norm_cyclotomicNumbers`, `TauCeti.map_norm_cyclotomicUnits`: for an odd prime `p`
-  and `a ≥ 1`, the norm maps the circular numbers, and in characteristic zero the circular units,
-  of level `p ^ (a + 1)` onto those of level `p ^ a`.
+* {forward}`TauCeti.norm_cyclotomicRatio_of_dvd`: the norm of the cyclotomic ratio.
+* {forward}`TauCeti.norm_smoothedCyclotomicUnit_of_dvd`: the norm of the smoothed circular unit.
+* {forward}`TauCeti.map_norm_cyclotomicNumbers_le`, {forward}`TauCeti.map_norm_cyclotomicUnits_le`:
+  for a prime $`\mathcal{l} \mid m`, the norm maps circular numbers and circular units of level
+  $`m\ell` into those of level $`m`.
+* {forward}`TauCeti.map_norm_cyclotomicNumbers`, {forward}`TauCeti.map_norm_cyclotomicUnits`: for an
+  odd prime $`p` and $`a \ge 1`, the norm maps the circular numbers, and in characteristic zero the
+  circular units, of level $`p^{a + 1}` onto those of level $`p^a`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   arXiv:2309.15692v2, §10.2 and §§12.3–12.4.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, §8.1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, §8.1.
 -/
 
 public section
@@ -65,9 +70,10 @@ section Dvd
 variable {m ℓ : ℕ} [NeZero m] [IsCyclotomicExtension {m} F K] [IsCyclotomicExtension {m * ℓ} F L]
   {ζ : L} {η : K}
 
-/-- **The norm of the cyclotomic ratio.** For `K = F(μ_m) ⊆ L = F(μ_{mℓ})` with `ℓ ∣ m`, a
-primitive `mℓ`-th root of unity `ζ ∈ L` and `η = ζ ^ ℓ`,
-`N_{L/K}((ζ ^ b - 1) / (ζ - 1)) = (η ^ b - 1) / (η - 1)` for every `b` prime to `ℓ`. -/
+/-- *The norm of the cyclotomic ratio.* For $`K = F(\mu_m) \subseteq L = F(\mu_{m\ell})` with
+$`\mathcal{l} \mid m`, a primitive $`m\ell`-th root of unity $`\zeta \in L` and
+$`\eta = \zeta^{\mathcal{l}}`, $`N_{L/K}((\zeta^b - 1) / (\zeta - 1)) = (\eta^b - 1) / (\eta - 1)`
+for every {lean}`b` prime to {lean}`ℓ`. -/
 theorem norm_cyclotomicRatio_of_dvd (hirr : Irreducible (cyclotomic (m * ℓ) F))
     (hζ : IsPrimitiveRoot ζ (m * ℓ)) (hη : algebraMap K L η = ζ ^ ℓ) (hdvd : ℓ ∣ m) {b : ℕ}
     (hb : b.Coprime ℓ) : Algebra.norm K (cyclotomicRatio ζ b) = cyclotomicRatio η b := by
@@ -77,9 +83,10 @@ theorem norm_cyclotomicRatio_of_dvd (hirr : Irreducible (cyclotomic (m * ℓ) F)
     Algebra.norm_inv, hζ.norm_one_sub_pow_of_dvd hirr hη hdvd hb,
     hζ.norm_one_sub_of_dvd hirr hη hdvd, div_eq_mul_inv]
 
-/-- **The norm of the smoothed circular unit.** For `K = F(μ_m) ⊆ L = F(μ_{mℓ})` with `ℓ ∣ m` and
-`mℓ` odd, a primitive `mℓ`-th root of unity `ζ ∈ L` and `η = ζ ^ ℓ`, the norm of the smoothed
-circular unit `γ_{ζ, mℓ}(b)` is `γ_{η, m}(b)` for every `b` prime to `ℓ`. -/
+/-- *The norm of the smoothed circular unit.* For $`K = F(\mu_m) \subseteq L = F(\mu_{m\ell})` with
+$`\mathcal{l} \mid m` and $`m\ell` odd, a primitive $`m\ell`-th root of unity $`\zeta \in L` and
+$`\eta = \zeta^{\mathcal{l}}`, the norm of the smoothed circular unit $`\gamma_{\zeta, m\ell}(b)` is
+$`\gamma_{\eta, m}(b)` for every {lean}`b` prime to {lean}`ℓ`. -/
 theorem norm_smoothedCyclotomicUnit_of_dvd (hirr : Irreducible (cyclotomic (m * ℓ) F))
     (hζ : IsPrimitiveRoot ζ (m * ℓ)) (hη : algebraMap K L η = ζ ^ ℓ) (hdvd : ℓ ∣ m)
     (hodd : Odd (m * ℓ)) {b : ℕ} (hb : b.Coprime ℓ) :
@@ -96,9 +103,10 @@ theorem norm_smoothedCyclotomicUnit_of_dvd (hirr : Irreducible (cyclotomic (m * 
     Algebra.norm_zpow, hζ.norm_of_dvd_of_odd hirr hη hdvd (Nat.odd_mul.1 hodd).2,
     norm_cyclotomicRatio_of_dvd hirr hζ hη hdvd hb]
 
-/-- **The norm maps circular numbers to circular numbers.** For `K = F(μ_m) ⊆ L = F(μ_{mℓ})` with
-`ℓ` a prime dividing `m`, a primitive `mℓ`-th root of unity `ζ ∈ L` and `η = ζ ^ ℓ`, the norm
-`N_{L/K}` maps the circular numbers of `ζ` into those of `η`. -/
+/-- *The norm maps circular numbers to circular numbers.* For
+$`K = F(\mu_m) \subseteq L = F(\mu_{m\ell})` with {lean}`ℓ` a prime dividing {lean}`m`, a primitive
+$`m\ell`-th root of unity $`\zeta \in L` and $`\eta = \zeta^{\mathcal{l}}`, the norm $`N_{L/K}` maps
+the circular numbers of {lean}`ζ` into those of {lean}`η`. -/
 theorem map_norm_cyclotomicNumbers_le [hℓ : Fact ℓ.Prime]
     (hirr : Irreducible (cyclotomic (m * ℓ) F)) (hζ : IsPrimitiveRoot ζ (m * ℓ))
     (hη : algebraMap K L η = ζ ^ ℓ) (hdvd : ℓ ∣ m) :
@@ -137,9 +145,10 @@ theorem map_norm_cyclotomicNumbers_le [hℓ : Fact ℓ.Prime]
       exact mem_cyclotomicNumbers_of_val_eq_one_sub_pow hηm (b := b)
         (by simp [hu, hζ.norm_one_sub_pow_of_dvd hirr hη hdvd hb])
 
-/-- **The norm maps circular units to circular units.** For `K = F(μ_m) ⊆ L = F(μ_{mℓ})` with
-`ℓ` a prime dividing `m`, a primitive `mℓ`-th root of unity `ζ ∈ L` and `η = ζ ^ ℓ`, the norm
-`𝓞 L → 𝓞 K` maps the circular units of `ζ` into those of `η`. -/
+/-- *The norm maps circular units to circular units.* For
+$`K = F(\mu_m) \subseteq L = F(\mu_{m\ell})` with {lean}`ℓ` a prime dividing {lean}`m`, a primitive
+$`m\ell`-th root of unity $`\zeta \in L` and $`\eta = \zeta^{\mathcal{l}}`, the norm
+{lean}`𝓞 L → 𝓞 K` maps the circular units of {lean}`ζ` into those of {lean}`η`. -/
 theorem map_norm_cyclotomicUnits_le [Fact ℓ.Prime]
     (hirr : Irreducible (cyclotomic (m * ℓ) F)) (hζ : IsPrimitiveRoot ζ (m * ℓ))
     (hη : algebraMap K L η = ζ ^ ℓ) (hdvd : ℓ ∣ m) :
@@ -151,10 +160,11 @@ theorem map_norm_cyclotomicUnits_le [Fact ℓ.Prime]
     ⟨Units.map (algebraMap (𝓞 L) L).toMonoidHom v, mem_cyclotomicUnits_iff.1 hv,
       Units.ext (by simp)⟩
 
-/-- For odd `ℓ ∣ m`, the generators `-1`, `η` and `cyclotomicRatio η c` (`c` prime to `ℓ`) of
-level `m` are the norms of `-1`, `ζ` and `cyclotomicRatio ζ c` of level `mℓ`. This is the shared
-step of `map_norm_cyclotomicNumbers` and `map_norm_cyclotomicUnits`, whose generating sets are
-these. -/
+/-- For odd $`\mathcal{l} \mid m`, the generators $`-1`, {lean}`η` and
+$`\operatorname{cyclotomicRatio}(\eta, c)` ($`c` prime to {lean}`ℓ`) of level {lean}`m` are the
+norms of $`-1`, {lean}`ζ` and $`\operatorname{cyclotomicRatio}(\zeta, c)` of level $`m\ell`. This is
+the shared step of {forward}`map_norm_cyclotomicNumbers` and {forward}`map_norm_cyclotomicUnits`,
+whose generating sets are these. -/
 private theorem closure_le_map_norm_closure (hirr : Irreducible (cyclotomic (m * ℓ) F))
     (hζ : IsPrimitiveRoot ζ (m * ℓ)) (hη : algebraMap K L η = ζ ^ ℓ) (hdvd : ℓ ∣ m)
     (hodd : Odd ℓ) :
@@ -188,9 +198,10 @@ section PrimePow
 variable {p a : ℕ} [hp : Fact p.Prime] [IsCyclotomicExtension {p ^ a} F K]
   [IsCyclotomicExtension {p ^ (a + 1)} F L] {ζ : L} {η : K}
 
-/-- **Norm surjectivity onto the circular numbers of odd prime-power level.** For an odd prime `p`,
-`a ≥ 1`, `K = F(μ_{p ^ a}) ⊆ L = F(μ_{p ^ (a + 1)})`, a primitive `p ^ (a + 1)`-th root of unity
-`ζ ∈ L` and `η = ζ ^ p`, the norm `N_{L/K}` maps the circular numbers of `ζ` onto those of `η`. -/
+/-- *Norm surjectivity onto the circular numbers of odd prime-power level.* For an odd prime
+{lean}`p`, $`a \ge 1`, $`K = F(\mu_{p^a}) \subseteq L = F(\mu_{p^{a + 1}})`, a primitive
+$`p^{a + 1}`-th root of unity $`\zeta \in L` and $`\eta = \zeta^p`, the norm $`N_{L/K}` maps the
+circular numbers of {lean}`ζ` onto those of {lean}`η`. -/
 theorem map_norm_cyclotomicNumbers (hirr : Irreducible (cyclotomic (p ^ (a + 1)) F))
     (hζ : IsPrimitiveRoot ζ (p ^ (a + 1))) (hη : algebraMap K L η = ζ ^ p) (hp2 : p ≠ 2)
     (ha : a ≠ 0) :
@@ -214,10 +225,10 @@ theorem map_norm_cyclotomicNumbers (hirr : Irreducible (cyclotomic (p ^ (a + 1))
     Subgroup.mem_sup_right (Subgroup.subset_closure (by simp [hv]))) ?_
   rw [hζ'.norm_one_sub_of_dvd hirr' hη hdvd, hu]
 
-/-- **Norm surjectivity onto the circular units of odd prime-power level.** For an odd prime `p`,
-`a ≥ 1`, `K = F(μ_{p ^ a}) ⊆ L = F(μ_{p ^ (a + 1)})` of characteristic zero, a primitive
-`p ^ (a + 1)`-th root of unity `ζ ∈ L` and `η = ζ ^ p`, the norm `𝓞 L → 𝓞 K` maps the circular
-units of `ζ` onto those of `η`. -/
+/-- *Norm surjectivity onto the circular units of odd prime-power level.* For an odd prime
+{lean}`p`, $`a \ge 1`, $`K = F(\mu_{p^a}) \subseteq L = F(\mu_{p^{a + 1}})` of characteristic zero,
+a primitive $`p^{a + 1}`-th root of unity $`\zeta \in L` and $`\eta = \zeta^p`, the norm
+{lean}`𝓞 L → 𝓞 K` maps the circular units of {lean}`ζ` onto those of {lean}`η`. -/
 theorem map_norm_cyclotomicUnits [CharZero K] (hirr : Irreducible (cyclotomic (p ^ (a + 1)) F))
     (hζ : IsPrimitiveRoot ζ (p ^ (a + 1))) (hη : algebraMap K L η = ζ ^ p) (hp2 : p ≠ 2)
     (ha : a ≠ 0) :

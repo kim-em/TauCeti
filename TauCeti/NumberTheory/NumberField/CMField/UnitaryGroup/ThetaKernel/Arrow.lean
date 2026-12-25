@@ -7,48 +7,69 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Lift
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AutomorphicFunction.FormOfType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrows of a theta kernel: lifts of forms
 
-Let `Θ = (ω, θ)` be a theta kernel for hermitian spaces `S` and `T`, with theta lift
-`L_φ y (h) = ∫ θ (ω (g, h) φ) y(g) dν(g)` (`TauCeti.FramedHermitianSpace.ThetaKernel.lift`). A
-datum `φ` is an *arrow* from `e` to `e'` if every form `y` of type `e` on `S` has rapid decay and
-`L_φ y` is (the function of) a form of type `e'` on `T`. The lift by an arrow is then a linear map
-from forms of type `e` to forms of type `e'`, and the transposition and adjointness of theta lifts
-hold for forms of a type. On a subspace of arrows, the lift is bilinear in the datum and the form.
+Let $`\Theta = (\omega, \theta)` be a theta kernel for hermitian spaces $`S` and $`T`, with theta
+lift $`L_{\varphi} y(h) = \int \theta(\omega(g, h) \varphi) \, y(g) \, d\nu(g)`
+({name}`TauCeti.FramedHermitianSpace.ThetaKernel.lift`). A datum $`\varphi` is an _arrow_ from $`e`
+to $`e'` if every form $`y` of type $`e` on $`S` has rapid decay and $`L_{\varphi} y` is (the
+function of) a form of type $`e'` on $`T`. The lift by an arrow is then a linear map from forms of
+type $`e` to forms of type $`e'`, and the transposition and adjointness of theta lifts hold for
+forms of a type. On a subspace of arrows, the lift is bilinear in the datum and the form.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow`: `φ` is an arrow from `e` to `e'`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.formLift`: the lift `y ↦ L_φ y` by an arrow,
-  as a linear map between spaces of forms of a type.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.formLiftLinear`: on a subspace `M` of arrows,
-  the bilinear map `(φ, y) ↦ L_φ y` from `M` and forms of type `e` to forms of type `e'`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow`: $`\varphi` is an arrow from $`e` to
+  $`e'`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.formLift`: the lift
+  $`y \mapsto L_{\varphi} y` by an arrow, as a linear map between spaces of forms of a type.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.formLiftLinear`: on a subspace $`M` of
+  arrows, the bilinear map $`(\varphi, y) \mapsto L_{\varphi} y` from $`M` and forms of type $`e` to
+  forms of type $`e'`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.omega_ofFinite`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.toRepresentation_formLift`: over
-  `Γ_S \ G(s)`, `ω (k, k') φ` is an arrow for finite points `k`, `k'`, and right translation of
-  `L_φ y` by `k'` is `L_{ω (k, k') φ}` of the right translate of `y` by `k`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.toRepresentation_formLift_of_eq_smul`:
-  if `ω (k, k') φ = c • φ`, right translation of `L_φ y` by `k'` gives `c` times the lift by `φ`
-  of the right translate of `y` by `k`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.integral_mul_formLift_swap`: if `φ` is also
-  an arrow from `ε'` to `ε` for the kernel with the groups exchanged, `∫ z · L_φ y = ∫ y · L^t_φ z`
-  for forms `y` of type `e` and `z` of type `ε'`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.peterssonForm_formLift`: if moreover
-  `ε' = conj e'` and `e = conj ε`, then `⟨L_φ y, x⟩ = ⟨y, conj (L^t_φ (conj x))⟩` for forms `x` of
-  type `e'`: the adjoint of the lift is the descent.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.omega_ofFinite`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.toRepresentation_formLift`: over
+  $`\Gamma_S \backslash G(s)`, $`\omega (k, k') \varphi` is an arrow for finite points $`k`, $`k'`,
+  and right translation of $`L_{\varphi} y` by $`k'` is $`L_{\omega (k, k') \varphi}` of the right
+  translate of $`y` by $`k`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.toRepresentation_formLift_of_eq_smul`:
+  if $`\omega (k, k') \varphi = c \cdot \varphi`, right translation of $`L_{\varphi} y` by $`k'`
+  gives $`c` times the lift by $`\varphi` of the right translate of $`y` by $`k`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.integral_mul_formLift_swap`: if
+  $`\varphi` is also an arrow from $`\varepsilon'` to $`\varepsilon` for the kernel with the groups
+  exchanged, $`\int z \cdot L_{\varphi} y = \int y \cdot L^t_{\varphi} z` for forms $`y` of type
+  $`e` and $`z` of type $`\varepsilon'`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.IsArrow.peterssonForm_formLift`: if moreover
+  $`\varepsilon' = \operatorname{conj}(e')` and $`e = \operatorname{conj}(\varepsilon)`, then
+  $`\langle L_{\varphi} y, x \rangle = \langle y, \operatorname{conj}(L^t_{\varphi}(\operatorname{conj}(x))) \rangle`
+  for forms $`x` of type $`e'`: the adjoint of the lift is the descent.
 
 ## Attribution
 
-Ported from `New.formLift`, `New.IsArrow`, `New.conjForm`, `New.IsArrow.coe_formLift`,
-`New.IsArrow.formRep_formLift`, `New.IsArrow.integral_mul_formLift_swap` and
-`New.IsArrow.inner_formLift_adjoint` in `src/Lib/Weil/Lift.lean` of grh-lean at `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0). Here the lift of forms is defined for each
-arrow, rather than for all data through left inverses, and the measures are parameters.
+Ported from [New.formLift][Lift-767], [New.IsArrow][Lift-773], [New.conjForm][Lift-780],
+[New.IsArrow.coe\_formLift][Lift-927], [New.IsArrow.formRep\_formLift][Lift-933],
+[New.IsArrow.integral\_mul\_formLift\_swap][Lift-950] and
+[New.IsArrow.inner\_formLift\_adjoint][Lift-960] in [src/Lib/Weil/Lift.lean][Lift] of grh-lean at
+[72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0). Here the lift of forms
+is defined for each arrow, rather than for all data through left inverses, and the measures are
+parameters.
+
+[Lift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean
+[Lift-767]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L767
+[Lift-773]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L773
+[Lift-780]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L780
+[Lift-927]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L927
+[Lift-933]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L933
+[Lift-950]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L950
+[Lift-960]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean#L960
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -77,9 +98,9 @@ variable {S : FramedHermitianSpace E s} {T : FramedHermitianSpace E t} {X : Type
   (μs : Measure (infiniteAdelicUnitaryGroup E s)) (μt : Measure (infiniteAdelicUnitaryGroup E t))
   (e : infiniteAdelicUnitaryGroup E s → ℂ) (e' : infiniteAdelicUnitaryGroup E t → ℂ)
 
-/-- The datum `φ` is an **arrow** from `e` to `e'` for the theta kernel `Θ` and the measure `ν`:
-every form `y` of type `e` on `S` has rapid decay, and its lift `L_φ y` is the function of a form
-of type `e'` on `T`. -/
+/-- The datum {lean}`φ` is an *arrow* from {lean}`e` to {lean}`e'` for the theta kernel {lean}`Θ`
+and the measure {lean}`ν`: every form $`y` of type {lean}`e` on {lean}`S` has rapid decay, and its
+lift $`L_{\varphi} y` is the function of a form of type {lean}`e'` on {lean}`T`. -/
 def IsArrow (φ : X) : Prop :=
   ∀ y : (S.formsOfType μs e).toSubmodule, S.HasRapidDecay (y.val : adelicUnitaryGroup E s → ℂ) ∧
     ∃ z : (T.formsOfType μt e').toSubmodule,
@@ -91,7 +112,7 @@ namespace IsArrow
 
 variable [OpensMeasurableSpace (adelicUnitaryGroup E s)] [IsFiniteMeasure ν]
 
-/-- The theta lift by an arrow is additive on forms of type `e`. -/
+/-- The theta lift by an arrow is additive on forms of type {lean}`e`. -/
 private theorem lift_add (hφ : Θ.IsArrow ν μs μt e e' φ) (y y' : (S.formsOfType μs e).toSubmodule)
     (h : adelicUnitaryGroup E t) :
     Θ.lift ν φ (y + y').val h = Θ.lift ν φ y.val h + Θ.lift ν φ y'.val h := by
@@ -100,8 +121,9 @@ private theorem lift_add (hφ : Θ.IsArrow ν μs μt e e' φ) (y y' : (S.formsO
     (Θ.integrable_theta_omega_mul ν (hφ y).left y.val.continuous.aestronglyMeasurable φ h)
     (Θ.integrable_theta_omega_mul ν (hφ y').left y'.val.continuous.aestronglyMeasurable φ h)
 
-/-- **The lift of forms by an arrow** `φ` from `e` to `e'`: the linear map `y ↦ L_φ y` from forms
-of type `e` on `S` to forms of type `e'` on `T`. -/
+/-- *The lift of forms by an arrow* {lean}`φ` from {lean}`e` to {lean}`e'`: the linear map
+$`y \mapsto L_{\varphi} y` from forms of type {lean}`e` on {lean}`S` to forms of type {lean}`e'` on
+{lean}`T`. -/
 def formLift (hφ : Θ.IsArrow ν μs μt e e' φ) :
     (S.formsOfType μs e).toSubmodule →ₗ[ℂ] (T.formsOfType μt e').toSubmodule where
   toFun y := (hφ y).right.choose
@@ -116,7 +138,8 @@ def formLift (hφ : Θ.IsArrow ν μs μt e e' φ) :
       Submodule.coe_smul, FunLike.coe_smul]
     exact Θ.lift_smul ν φ c _ h
 
-/-- The function of the lift `hφ.formLift y` of a form by an arrow is the theta lift `L_φ y`. -/
+/-- The function of the lift {lean}`hφ.formLift y` of a form by an arrow is the theta lift
+$`L_{\varphi} y`. -/
 @[simp]
 theorem coe_formLift (hφ : Θ.IsArrow ν μs μt e e' φ) (y : (S.formsOfType μs e).toSubmodule) :
     ((hφ.formLift y).val : adelicUnitaryGroup E t → ℂ) = Θ.lift ν φ y.val :=
@@ -157,8 +180,9 @@ omit [MeasurableSpace (infiniteAdelicUnitaryGroup E s)]
   [OpensMeasurableSpace (infiniteAdelicUnitaryGroup E s)]
   [MeasurableSpace (infiniteAdelicUnitaryGroup E t)]
   [OpensMeasurableSpace (infiniteAdelicUnitaryGroup E t)] in
-/-- The lift by `ω (k, k') φ` of the right translate of `y` by a finite point `k` is the right
-translate by `k'` of the lift of `y` by `φ`, over `Γ_S \ G(s)`. -/
+/-- The lift by $`\omega (k, k') \varphi` of the right translate of {lean}`y` by a finite point
+{lean}`k` is the right translate by {lean}`k'` of the lift of {lean}`y` by {lean}`φ`, over
+$`\Gamma_S \backslash G(s)`. -/
 theorem lift_omega_ofFinite (y : S.BoundedAutomorphicFunction) (k : finiteAdelicUnitaryGroup E ι)
     (k' : finiteAdelicUnitaryGroup E κ) (φ : X) (h : adelicUnitaryGroup E t) :
     Θ.lift (S.rationalPoints.cutoffMeasure μ)
@@ -174,8 +198,8 @@ theorem lift_omega_ofFinite (y : S.BoundedAutomorphicFunction) (k : finiteAdelic
 
 namespace IsArrow
 
-/-- If `φ` is an arrow from `e` to `e'` over `Γ_S \ G(s)`, then so is `ω (k, k') φ` for finite
-points `k` and `k'`. -/
+/-- If {lean}`φ` is an arrow from {lean}`e` to {lean}`e'` over $`\Gamma_S \backslash G(s)`, then so
+is $`\omega (k, k') \varphi` for finite points {lean}`k` and {lean}`k'`. -/
 theorem omega_ofFinite (hφ : Θ.IsArrow (S.rationalPoints.cutoffMeasure μ) μs μt e e' φ)
     (k : finiteAdelicUnitaryGroup E ι) (k' : finiteAdelicUnitaryGroup E κ) :
     Θ.IsArrow (S.rationalPoints.cutoffMeasure μ) μs μt e e'
@@ -192,9 +216,9 @@ theorem omega_ofFinite (hφ : Θ.IsArrow (S.rationalPoints.cutoffMeasure μ) μs
   rw [Subrepresentation.coe_toRepresentation_apply, boundedAutomorphicRepresentation_apply, hz,
     ← lift_omega_ofFinite, hY]
 
-/-- **Equivariance of the lift of forms.** For an arrow `φ` over `Γ_S \ G(s)` and finite points
-`k`, `k'`, the right translate by `k'` of `L_φ y` is `L_{ω (k, k') φ}` of the right translate of
-`y` by `k`. -/
+/-- *Equivariance of the lift of forms.* For an arrow {lean}`φ` over $`\Gamma_S \backslash G(s)` and
+finite points {lean}`k`, {lean}`k'`, the right translate by {lean}`k'` of $`L_{\varphi} y` is
+$`L_{\omega (k, k') \varphi}` of the right translate of {lean}`y` by {lean}`k`. -/
 theorem toRepresentation_formLift [IsFiniteMeasure (S.rationalPoints.cutoffMeasure μ)]
     (hφ : Θ.IsArrow (S.rationalPoints.cutoffMeasure μ) μs μt e e' φ)
     (k : finiteAdelicUnitaryGroup E ι) (k' : finiteAdelicUnitaryGroup E κ)
@@ -233,9 +257,10 @@ variable [OpensMeasurableSpace (adelicUnitaryGroup E s)] [IsFiniteMeasure ν]
   {ν' : Measure (adelicUnitaryGroup E t)} [IsFiniteMeasure ν']
   {ε : infiniteAdelicUnitaryGroup E s → ℂ} {ε' : infiniteAdelicUnitaryGroup E t → ℂ}
 
-/-- **Transposition for forms.** If `φ` is an arrow from `e` to `e'` and, for the kernel with the
-groups exchanged, an arrow from `ε'` to `ε`, then `∫ z · L_φ y dν' = ∫ y · L^t_φ z dν` for forms
-`y` of type `e` and `z` of type `ε'`. -/
+/-- *Transposition for forms.* If {lean}`φ` is an arrow from {lean}`e` to {lean}`e'` and, for the
+kernel with the groups exchanged, an arrow from {lean}`ε'` to {lean}`ε`, then
+$`\int z \cdot L_{\varphi} y \, d\nu' = \int y \cdot L^t_{\varphi} z \, d\nu` for forms {lean}`y` of
+type {lean}`e` and {lean}`z` of type {lean}`ε'`. -/
 theorem integral_mul_formLift_swap (hφ : Θ.IsArrow ν μs μt e e' φ)
     (hφ' : Θ.swap.IsArrow ν' μt μs ε' ε φ) (y : (S.formsOfType μs e).toSubmodule)
     (z : (T.formsOfType μt ε').toSubmodule) :
@@ -244,10 +269,12 @@ theorem integral_mul_formLift_swap (hφ : Θ.IsArrow ν μs μt e e' φ)
   exact Θ.integral_mul_lift_eq_integral_mul_swap_lift ν ν' (hφ y).left
     y.val.continuous.aestronglyMeasurable (hφ' z).left z.val.continuous.aestronglyMeasurable φ
 
-/-- **The adjoint of the lift of forms is the descent.** If `φ` is an arrow from `e` to `e'` and,
-for the kernel with the groups exchanged, an arrow from `ε' = conj e'` to `ε` with
-`e = conj ε`, then `⟨L_φ y, x⟩ = ⟨y, conj (L^t_φ (conj x))⟩` for the Petersson products of `ν'`
-and `ν`, for forms `y` of type `e` and `x` of type `e'`. -/
+/-- *The adjoint of the lift of forms is the descent.* If {lean}`φ` is an arrow from {lean}`e` to
+{lean}`e'` and, for the kernel with the groups exchanged, an arrow from {lean}`ε' = conj e'` to
+{lean}`ε` with {lean}`e = conj ε`, then
+$`\langle L_{\varphi} y, x \rangle = \langle y, \operatorname{conj}(L^t_{\varphi}(\operatorname{conj}(x))) \rangle`
+for the Petersson products of {lean}`ν'` and {lean}`ν`, for forms {lean}`y` of type {lean}`e` and
+{lean}`x` of type {lean}`e'`. -/
 theorem peterssonForm_formLift (hφ : Θ.IsArrow ν μs μt e e' φ)
     (hφ' : Θ.swap.IsArrow ν' μt μs ε' ε φ) (hε' : ε' = star e') (he : e = star ε)
     (y : (S.formsOfType μs e).toSubmodule) (x : (T.formsOfType μt e').toSubmodule) :

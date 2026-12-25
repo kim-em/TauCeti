@@ -12,36 +12,45 @@ import TauCeti.Algebra.Algebra.ProductSpan
 import TauCeti.Algebra.Order.BigOperators.Fin
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IntegerLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A rational basis of short algebraic integers
 
-Let `K` be a number field of degree `n` with root discriminant `δ = |discr K| ^ (1 / n)`. This file
-shows that `K` has a basis over `ℚ` made of algebraic integers whose houses are at most `δ ^ 2`
-(`TauCeti.NumberField.exists_basis_isIntegral_house_le_rootDiscr_sq`). The basis need not be a
-`ℤ`-basis of `𝓞 K`: house bounds do not control the index of its `ℤ`-span.
+Let $`K` be a number field of degree $`n` with root discriminant
+$`\delta = |\operatorname{discr}(K)|^{1 / n}`. This file shows that $`K` has a basis over
+$`\mathbb{Q}` made of algebraic integers whose houses are at most $`\delta^2`
+({forward}`TauCeti.NumberField.exists_basis_isIntegral_house_le_rootDiscr_sq`). The basis need not
+be a $`\mathbb{Z}`-basis of $`\mathcal{O} K`: house bounds do not control the index of its
+$`\mathbb{Z}`-span.
 
-The first step applies Minkowski's second theorem to the lattice `𝓞 K` in the mixed space and the
-closed unit ball of its sup norm, whose gauge at `x : K` is the house of `x`. Independent lattice
-vectors attaining the successive minima give `ℚ`-linearly independent algebraic integers
-`ω 0, …, ω (n - 1)` with nondecreasing houses, each at least `1`, whose product is at most
-`√|discr K| = δ ^ (n / 2)` (`TauCeti.NumberField.exists_linearIndependent_house_le_rootDiscr`).
-Since `house (ω i) ^ (n - i)` is at most that product, every `ω i` with `2 * i ≤ n` has house at
-most `δ`. There are `n / 2 + 1 > n / 2` such elements, so the products `ω i * ω j` of two of them
-span `K` over `ℚ` (`Submodule.mul_eq_top_of_finrank_lt_add`). These products are algebraic integers
-of house at most `δ ^ 2`, and a basis of `K` can be extracted from them.
+The first step applies Minkowski's second theorem to the lattice $`\mathcal{O} K` in the mixed space
+and the closed unit ball of its sup norm, whose gauge at $`x : K` is the house of $`x`. Independent
+lattice vectors attaining the successive minima give $`\mathbb{Q}`-linearly independent algebraic
+integers $`\omega 0, \ldots, \omega (n - 1)` with nondecreasing houses, each at least $`1`, whose
+product is at most $`\sqrt{|\operatorname{discr}(K)|} = \delta^{n / 2}`
+({forward}`TauCeti.NumberField.exists_linearIndependent_house_le_rootDiscr`). Since
+$`\operatorname{house}(\omega(i))^{n - i}` is at most that product, every $`\omega i` with
+$`2 \cdot i \le n` has house at most $`\delta`. There are $`n / 2 + 1 > n / 2` such elements, so the
+products $`\omega(i) \cdot \omega(j)` of two of them span $`K` over $`\mathbb{Q}`
+({name}`Submodule.mul_eq_top_of_finrank_lt_add`). These products are algebraic integers of house at
+most $`\delta^2`, and a basis of $`K` can be extracted from them.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_linearIndependent_house_le_rootDiscr`: `ℚ`-linearly independent
-  algebraic integers `ω 0, …, ω (n - 1)` with nondecreasing houses, product of houses at most
-  `√|discr K|`, and `house (ω i) ≤ rootDiscr K` whenever `2 * i ≤ n`.
-* `TauCeti.NumberField.exists_basis_isIntegral_house_le_rootDiscr_sq`: a `ℚ`-basis of `K` made of
-  algebraic integers of house at most `rootDiscr K ^ 2`.
+* {forward}`TauCeti.NumberField.exists_linearIndependent_house_le_rootDiscr`: $`\mathbb{Q}`-linearly
+  independent algebraic integers $`\omega 0, \ldots, \omega (n - 1)` with nondecreasing houses,
+  product of houses at most $`\sqrt{|\operatorname{discr}(K)|}`, and
+  $`\operatorname{house}(\omega(i)) \le \operatorname{rootDiscr}(K)` whenever $`2 \cdot i \le n`.
+* {forward}`TauCeti.NumberField.exists_basis_isIntegral_house_le_rootDiscr_sq`: a
+  $`\mathbb{Q}`-basis of $`K` made of algebraic integers of house at most
+  $`\operatorname{rootDiscr}(K)^2`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. (2) **192** (2020), no. 2,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. (2) *192* (2020), no. 2,
   487–497, §2, Proposition 1 and its proof.
 -/
 
@@ -55,11 +64,12 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **Short independent algebraic integers.** A number field `K` of degree `n` contains
-`ℚ`-linearly independent algebraic integers `ω 0, …, ω (n - 1)` whose houses are nondecreasing,
-whose product of houses is at most `√|discr K|`, and such that `house (ω i) ≤ rootDiscr K` for every
-`i` with `2 * i ≤ n`, that is, for the first `n / 2 + 1` of them. The family need not be a
-`ℤ`-basis of `𝓞 K`. -/
+/-- *Short independent algebraic integers.* A number field {lean}`K` of degree $`n` contains
+$`\mathbb{Q}`-linearly independent algebraic integers $`\omega 0, \ldots, \omega (n - 1)` whose
+houses are nondecreasing, whose product of houses is at most {lean}`√|discr K|`, and such that
+$`\operatorname{house}(\omega(i)) \le \operatorname{rootDiscr}(K)` for every $`i` with
+$`2 \cdot i \le n`, that is, for the first $`n / 2 + 1` of them. The family need not be a
+$`\mathbb{Z}`-basis of {lean}`𝓞 K`. -/
 theorem exists_linearIndependent_house_le_rootDiscr :
     ∃ ω : Fin (finrank ℚ K) → 𝓞 K,
       LinearIndependent ℚ (fun i ↦ (ω i : K)) ∧
@@ -109,9 +119,10 @@ theorem exists_linearIndependent_house_le_rootDiscr :
       Real.rpow_natCast, Int.cast_abs]
     exact hpow
 
-/-- **A rational basis of short algebraic integers** (Couveignes). Every number field `K` has a
-basis over `ℚ` made of algebraic integers whose houses are at most `rootDiscr K ^ 2`. Its members
-are `ℤ`-linearly independent, but their `ℤ`-span need not be `𝓞 K`. -/
+/-- *A rational basis of short algebraic integers* (Couveignes). Every number field {lean}`K` has a
+basis over $`\mathbb{Q}` made of algebraic integers whose houses are at most
+{lean}`rootDiscr K ^ 2`. Its members are $`\mathbb{Z}`-linearly independent, but their
+$`\mathbb{Z}`-span need not be {lean}`𝓞 K`. -/
 theorem exists_basis_isIntegral_house_le_rootDiscr_sq :
     ∃ b : Basis (Fin (finrank ℚ K)) ℚ K,
       (∀ i, IsIntegral ℤ (b i)) ∧ ∀ i, house (b i) ≤ rootDiscr K ^ 2 := by

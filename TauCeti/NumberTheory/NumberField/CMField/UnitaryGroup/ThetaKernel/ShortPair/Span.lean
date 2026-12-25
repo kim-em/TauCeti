@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.ShortPair
 
+set_option doc.verso true
+
 /-!
 # Linear combinations with a common short pair
 

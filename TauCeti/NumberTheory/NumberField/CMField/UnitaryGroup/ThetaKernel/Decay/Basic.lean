@@ -13,51 +13,69 @@ import TauCeti.LinearAlgebra.Matrix.MapLeftInverse
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors.Basis
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis.Signed
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortIsotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid decay of theta kernels of a pair under support conditions
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, containing a primitive fourth and a
-primitive seventh root of unity, `S`, `T` hermitian spaces with adelic frames of signs `s` on `n`
-and `s′` on `n′`, `a`, `b` automorphic characters of `U(1)`, `ω_{a,b}` the Weil representation of
-`G(s) × G(s′)` on the space of data of `Hom(S, T)` and `θ_{a,b}(f; g, h) = θ(ω_{a,b}(g, h) f)` its
-theta kernel (`TauCeti.WeilData.pairTheta`), for a bounded form `θ` invariant under the rational
-vectors of `Hom(S, T)`, for instance a theta functional of `Hom(S, T)`.
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, containing a primitive fourth and
+a primitive seventh root of unity, $`S`, $`T` hermitian spaces with adelic frames of signs $`s` on
+$`n` and $`s'` on $`n'`, $`a`, $`b` automorphic characters of $`U(1)`, $`\omega_{a,b}` the Weil
+representation of $`G(s) \times G(s')` on the space of data of $`\operatorname{Hom}(S, T)` and
+$`\theta_{a,b}(f; g, h) = \theta(\omega_{a,b}(g, h) f)` its theta kernel
+({name}`TauCeti.WeilData.pairTheta`), for a bounded form $`\theta` invariant under the rational
+vectors of $`\operatorname{Hom}(S, T)`, for instance a theta functional of
+$`\operatorname{Hom}(S, T)`.
 
-Let `φ : 𝔸_f → R` be a ring homomorphism to a nonzero semiring, `P` a set of finite places disjoint
-from its conjugate, `Ψ` Schwartz–Bruhat above `P` on finite adelic `n′ × n` maps and `f₀` a finite
-datum, for instance the vacuum. If `φ(y)ᵀ` has a left inverse for every `y` with `Ψ(y) ≠ 0`, the
-theta kernel of `v ⊗ Ψ·f₀` decays rapidly in `h`:
-`|θ_{a,b}(v ⊗ Ψ·f₀; g, h)| ht(h)^N ≤ C M_M(v) ht(g)^B`. If instead `φ(y)` has a left inverse for
-every such `y`, it decays rapidly in `g`. In the first case, for `v` of finite moments, the datum
-`v ⊗ Ψ·f₀` is target-bounded for the theta kernel of the pair.
+Let $`\varphi : \mathbb{A}_f \to R` be a ring homomorphism to a nonzero semiring, $`P` a set of
+finite places disjoint from its conjugate, $`\Psi` Schwartz–Bruhat above $`P` on finite adelic
+$`n' \times n` maps and $`f_0` a finite datum, for instance the vacuum. If $`\varphi(y)^T` has a
+left inverse for every $`y` with $`\Psi(y) \ne 0`, the theta kernel of $`v \otimes \Psi\cdot f_0`
+decays rapidly in $`h`:
+$`|\theta_{a,b}(v \otimes \Psi\cdot f_0; g, h)| \operatorname{ht}(h)^N \le C M_M(v) \operatorname{ht}(g)^B`.
+If instead $`\varphi(y)` has a left inverse for every such $`y`, it decays rapidly in $`g`. In the
+first case, for $`v` of finite moments, the datum $`v \otimes \Psi\cdot f_0` is target-bounded for
+the theta kernel of the pair.
 
 ## Main results
 
-* `TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_onto`: rapid decay in `h` for data
-  supported on maps `y` with `φ(y)ᵀ` left invertible.
-* `TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_injective`: rapid decay in `g` for
-  data supported on maps `y` with `φ(y)` left invertible.
-* `TauCeti.WeilData.isTargetBounded_realIntegrated_schrodingerOp_of_onto`: data supported on maps
-  `y` with `φ(y)ᵀ` left invertible, with a Fock vector of finite moments, are target-bounded.
+* {forward}`TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_onto`: rapid decay in $`h`
+  for data supported on maps $`y` with $`\varphi(y)^T` left invertible.
+* {forward}`TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_injective`: rapid decay in
+  $`g` for data supported on maps $`y` with $`\varphi(y)` left invertible.
+* {forward}`TauCeti.WeilData.isTargetBounded_realIntegrated_schrodingerOp_of_onto`: data supported
+  on maps $`y` with $`\varphi(y)^T` left invertible, with a Fock vector of finite moments, are
+  target-bounded.
 
 ## References
 
-* S. S. Kudla and S. Rallis, *A regularized Siegel–Weil formula: the first term identity*, Ann. of
+* S. S. Kudla and S. Rallis, _A regularized Siegel–Weil formula: the first term identity_, Ann. of
   Math. (2) 140 (1994), 1–80. The decay statements adapt their regularisation of theta integrals
   to data on the space of data, with short pairs of rational vectors in place of Siegel sets.
 
 ## Attribution
 
-Ported from `New.pairTheta_decay_of_onto` and `New.pairTheta_decay_of_injective` in
-`src/Lib/Weil/DualPair/KernelDecay.lean`, with the support steps `New.Space.coordMatrix_mul_ne_zero`
-and `New.Space.mul_coordMatrix_ne_zero` of `src/Lib/Weil/DualPair/ShortIsotropicVectors.lean`, of
-the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean), and target-boundedness from
-`New.Exchange.ReadsAt.isTargetBounded` in `src/Lib/Weil/DualPair/ThetaIntegrals.lean` there. There
-`θ` is the theta functional of `Hom(S, T)`; here it is any bounded form invariant under the rational
+Ported from the source's decay theorem for the pair theta kernel in the onto case and
+[New.pairTheta\_decay\_of\_injective][KernelDecay-465] in
+[src/Lib/Weil/DualPair/KernelDecay.lean][KernelDecay], with the support steps the source's lemma
+that a coordinate matrix times a map is nonzero and the source's lemma that a map times a coordinate
+matrix is nonzero of
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors], of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), and target-boundedness from the source's target-boundedness
+lemma for exchange data read at a point in
+[src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals] there. There $`\theta` is the theta
+functional of $`\operatorname{Hom}(S, T)`; here it is any bounded form invariant under the rational
 vectors.
+
+[KernelDecay]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/KernelDecay.lean
+[KernelDecay-465]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/KernelDecay.lean#L465
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
 -/
 
 public section
@@ -87,13 +105,14 @@ variable [DecidableEq (InfinitePlace E)] {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRo
 variable {S : FramedHermitianSpace E s} {T : FramedHermitianSpace E s'}
   {θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ}
 
-/-- **Rapid decay in `h` for data on maps `y` with `φ(y)ᵀ` left invertible.** Let `θ` be a bounded
-form invariant under the rational vectors of `Hom(S, T)`, `φ : 𝔸_f → R` a ring homomorphism to a
-nonzero semiring, `P` disjoint from its conjugate, `Ψ` Schwartz–Bruhat above `P` on finite
-adelic `n′ × n` maps such that `φ(y)ᵀ` has a left inverse whenever `Ψ(y) ≠ 0`, and `f₀` a finite
-datum. For every `N` there are `B`, `M`, `C` with
-`|θ_{a,b}(v ⊗ Ψ·f₀; g, h)| ht_T(h)^N ≤ C M_M(v) ht_S(g)^B` for all `g`, `h` and all Fock
-vectors `v` of finite moment `M_M(v)`. -/
+/-- *Rapid decay in $`h` for data on maps $`y` with $`\varphi(y)^T` left invertible.* Let {lean}`θ`
+be a bounded form invariant under the rational vectors of $`\operatorname{Hom}(S, T)`,
+$`\varphi : \mathbb{A}_f \to R` a ring homomorphism to a nonzero semiring, {lean}`P` disjoint from
+its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`P` on finite adelic $`n' \times n` maps such
+that $`\varphi(y)^T` has a left inverse whenever $`\Psi(y) \ne 0`, and {lean}`f₀` a finite datum.
+For every {lean}`N` there are $`B`, $`M`, $`C` with
+$`|\theta_{a,b}(v \otimes \Psi\cdot f_0; g, h)| \operatorname{ht}_T(h)^N \le C M_M(v) \operatorname{ht}_S(g)^B`
+for all $`g`, $`h` and all Fock vectors $`v` of finite moment $`M_M(v)`. -/
 theorem exists_norm_pairTheta_mul_height_pow_le_of_onto
     (hθ : IsLatticeInvariant (S.hom T).rationalVectors θ)
     (φ : 𝔸ᶠ[E] →+* R) (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
@@ -140,11 +159,12 @@ theorem exists_norm_pairTheta_mul_height_pow_le_of_onto
     rw [IsUnit.unit_spec] at h_supp
     simpa only [FramedHermitianSpace.rationalVectors_apply, replicateCol] using h_supp
 
-/-- **Data supported on maps with left invertible transpose are target-bounded.** Let `θ`, `φ`,
-`P`, `Ψ` and `f₀` be as in
-`TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_onto`. For a Fock vector `v` of finite
-moments, there are `C` and `B` with `|θ_{a,b}(v ⊗ Ψ·f₀; g, h)| ≤ C ht_S(g)^B` for all `g` and `h`:
-the datum `v ⊗ Ψ·f₀` is target-bounded for the theta kernel of the pair. -/
+/-- *Data supported on maps with left invertible transpose are target-bounded.* Let {lean}`θ`,
+{lean}`φ`, {lean}`P`, {lean}`Ψ` and {lean}`f₀` be as in
+{name}`TauCeti.WeilData.exists_norm_pairTheta_mul_height_pow_le_of_onto`. For a Fock vector
+{lean}`v` of finite moments, there are $`C` and $`B` with
+$`|\theta_{a,b}(v \otimes \Psi\cdot f_0; g, h)| \le C \operatorname{ht}_S(g)^B` for all $`g` and
+$`h`: the datum $`v \otimes \Psi\cdot f_0` is target-bounded for the theta kernel of the pair. -/
 theorem isTargetBounded_realIntegrated_schrodingerOp_of_onto
     (hθ : IsLatticeInvariant (S.hom T).rationalVectors θ)
     (φ : 𝔸ᶠ[E] →+* R) (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
@@ -165,13 +185,14 @@ theorem isTargetBounded_realIntegrated_schrodingerOp_of_onto
   · simpa only [pairThetaKernel_omega, pairThetaKernel_theta, pairTheta_apply, pow_zero, mul_one]
       using h_decay v g h (hv.moment_ne_top M)
 
-/-- **Rapid decay in `g` for data on maps `y` with `φ(y)` left invertible.** Let `θ` be a bounded
-form invariant under the rational vectors of `Hom(S, T)`, `φ : 𝔸_f → R` a ring homomorphism to a
-nonzero semiring, `P` disjoint from its conjugate, `Ψ` Schwartz–Bruhat above `P` on finite
-adelic `n′ × n` maps such that `φ(y)` has a left inverse whenever `Ψ(y) ≠ 0`, and `f₀` a finite
-datum. For every `N` there are `B`, `M`, `C` with
-`|θ_{a,b}(v ⊗ Ψ·f₀; g, h)| ht_S(g)^N ≤ C M_M(v) ht_T(h)^B` for all `g`, `h` and all Fock
-vectors `v` of finite moment `M_M(v)`. -/
+/-- *Rapid decay in $`g` for data on maps $`y` with $`\varphi(y)` left invertible.* Let {lean}`θ` be
+a bounded form invariant under the rational vectors of $`\operatorname{Hom}(S, T)`,
+$`\varphi : \mathbb{A}_f \to R` a ring homomorphism to a nonzero semiring, {lean}`P` disjoint from
+its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`P` on finite adelic $`n' \times n` maps such
+that $`\varphi(y)` has a left inverse whenever $`\Psi(y) \ne 0`, and {lean}`f₀` a finite datum. For
+every {lean}`N` there are $`B`, $`M`, $`C` with
+$`|\theta_{a,b}(v \otimes \Psi\cdot f_0; g, h)| \operatorname{ht}_S(g)^N \le C M_M(v) \operatorname{ht}_T(h)^B`
+for all $`g`, $`h` and all Fock vectors $`v` of finite moment $`M_M(v)`. -/
 theorem exists_norm_pairTheta_mul_height_pow_le_of_injective
     (hθ : IsLatticeInvariant (S.hom T).rationalVectors θ)
     (φ : 𝔸ᶠ[E] →+* R) (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)

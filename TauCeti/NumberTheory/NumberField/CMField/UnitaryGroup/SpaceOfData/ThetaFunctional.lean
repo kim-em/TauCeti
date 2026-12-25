@@ -11,56 +11,73 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSu
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum.RationalVectors
 public import TauCeti.Analysis.HeisenbergModel.ThetaFunctional
 import TauCeti.Analysis.HeisenbergModel.ThetaFunctional.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functionals on the space of data
 
-Let `V = (J, x)` be a hermitian space with an adelic frame of signs `s` over a CM field `E`
-(`TauCeti.FramedHermitianSpace`), with rational vectors `Λ_V = x⁻¹ E^ι` in `𝔸^ι = E_∞^ι × 𝔸_f^ι`
-(`TauCeti.FramedHermitianSpace.rationalVectors`). On the space of data `𝒮(V)`
-(`TauCeti.WeilData.spaceOfData`) the Heisenberg datum is the adelic datum
-`β_s(x, y) = ψ(½ j · y* ε_s x)` of `t = j/2`, and `Λ_V` is a self-dual lattice of it.
+Let $`V = (J, x)` be a hermitian space with an adelic frame of signs $`s` over a CM field $`E`
+({name}`TauCeti.FramedHermitianSpace`), with rational vectors $`\Lambda_V = x^{-1} E^{\iota}` in
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`
+({name}`TauCeti.FramedHermitianSpace.rationalVectors`). On the space of data $`\mathcal{S}(V)`
+({name}`TauCeti.WeilData.spaceOfData`) the Heisenberg datum is the adelic datum
+$`\beta_s(x, y) = \psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)` of $`t = j/2`, and $`\Lambda_V` is
+a self-dual lattice of it.
 
-So the abstract theory of theta functionals of `TauCeti.Analysis.HeisenbergModel.ThetaFunctional`
-applies to `Λ_V` on `𝒮(V)`: after rewriting with `TauCeti.WeilData.dataHeisenbergRep_eq` and
-`TauCeti.WeilData.dataVacuum_eq`, theta functionals exist
-(`TauCeti.ReproducingModel.exists_isThetaFunctional`) and every invariant bounded form is a
-multiple of one (`TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`), the summation formula holds
-(`TauCeti.ReproducingModel.IsLatticeInvariant.hasSum_mul_innerSL`,
-`TauCeti.ReproducingModel.IsThetaFunctional.hasSum_innerSL`), the inner product is the mean of the
-theta functions (`TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral`), and a vector is
-determined by its theta function
-(`TauCeti.ReproducingModel.IsThetaFunctional.injective_apply_heisenbergRep`), each with
-`TauCeti.WeilData.isSelfDualLattice_rationalVectors` supplying the self-duality.
+So the abstract theory of theta functionals of
+{module}`TauCeti.Analysis.HeisenbergModel.ThetaFunctional` applies to $`\Lambda_V` on
+$`\mathcal{S}(V)`: after rewriting with {name}`TauCeti.WeilData.dataHeisenbergRep_eq` and
+{name}`TauCeti.WeilData.dataVacuum_eq`, theta functionals exist
+({name}`TauCeti.ReproducingModel.exists_isThetaFunctional`) and every invariant bounded form is a
+multiple of one ({name}`TauCeti.ReproducingModel.IsThetaFunctional.eq_smul`), the summation formula
+holds ({name}`TauCeti.ReproducingModel.IsLatticeInvariant.hasSum_mul_innerSL`,
+{name}`TauCeti.ReproducingModel.IsThetaFunctional.hasSum_innerSL`), the inner product is the mean of
+the theta functions ({name}`TauCeti.ReproducingModel.IsThetaFunctional.innerSL_eq_integral`), and a
+vector is determined by its theta function
+({name}`TauCeti.ReproducingModel.IsThetaFunctional.injective_apply_heisenbergRep`), each with
+{forward}`TauCeti.WeilData.isSelfDualLattice_rationalVectors` supplying the self-duality.
 
-Theta functionals factor over products of data `f₁ ⊠ f₂` (`TauCeti.WeilData.boxProd`): if the
-splitting `𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n` carries `Λ_{V₁} × 0` and `0 × Λ_{V₂}` into a lattice `Λ` of
-`𝔸^n` (only this inclusion is assumed), then for theta functionals `θ`, `θ₁`, `θ₂` of `Λ`,
-`Λ_{V₁}`, `Λ_{V₂}` there is `c ≠ 0` with `θ(f₁ ⊠ f₂) = c · θ₁(f₁) · θ₂(f₂)`, by the abstract
-`TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_tmul`. For the orthogonal sum
-`V₁ ⊕ V₂` (`TauCeti.FramedHermitianSpace.sum`), whose rational vectors are `Λ_{V₁} × Λ_{V₂}`
-(`TauCeti.FramedHermitianSpace.rationalVectors_sum`), moreover `‖c‖ = 1`.
+Theta functionals factor over products of data $`f_1 \boxtimes f_2`
+({name}`TauCeti.WeilData.boxProd`): if the splitting
+$`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` carries $`\Lambda_{V_1} \times 0`
+and $`0 \times \Lambda_{V_2}` into a lattice $`\Lambda` of $`\mathbb{A}^n` (only this inclusion is
+assumed), then for theta functionals $`\theta`, $`\theta_1`, $`\theta_2` of $`\Lambda`,
+$`\Lambda_{V_1}`, $`\Lambda_{V_2}` there is $`c \ne 0` with
+$`\theta(f_1 \boxtimes f_2) = c \cdot \theta_1(f_1) \cdot \theta_2(f_2)`, by the abstract
+{name}`TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_tmul`. For the orthogonal sum
+$`V_1 \oplus V_2` ({name}`TauCeti.FramedHermitianSpace.sum`), whose rational vectors are
+$`\Lambda_{V_1} \times \Lambda_{V_2}` ({name}`TauCeti.FramedHermitianSpace.rationalVectors_sum`),
+moreover $`\|c\| = 1`.
 
 ## Main results
 
-* `TauCeti.WeilData.isSelfDualLattice_rationalVectors`: `Λ_V` is a self-dual lattice of the
-  Heisenberg datum of the space of data.
-* `TauCeti.WeilData.exists_isProbabilityMeasure_isThetaFunctional`: `𝒮(V)` has a theta functional
-  for some right-invariant probability measure on `𝔸^ι / Λ_V`.
-* `TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_boxProd`,
-  `TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd`,
-  `TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd_sum`: theta
+* {forward}`TauCeti.WeilData.isSelfDualLattice_rationalVectors`: $`\Lambda_V` is a self-dual lattice
+  of the Heisenberg datum of the space of data.
+* {forward}`TauCeti.WeilData.exists_isProbabilityMeasure_isThetaFunctional`: $`\mathcal{S}(V)` has a
+  theta functional for some right-invariant probability measure on
+  $`\mathbb{A}^{\iota} / \Lambda_V`.
+* {forward}`TauCeti.ReproducingModel.IsThetaFunctional.exists_apply_boxProd`,
+  {forward}`TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd`,
+  {forward}`TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd_sum`: theta
   functionals factor over products of data.
 
 ## Attribution
 
-The factorisation is adapted from `New.Space.theta_boxProd` in
-`src/Lib/Weil/Construction/CanonicalTheta.lean` and from `New.theta_boxProd_target` and
-`New.theta_boxProd_source` in `src/Lib/Weil/DualPair/FiniteAction.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There it is an exact equality for the canonical theta
+The factorisation is adapted from the source's lemma on the theta functional of a box product of
+spaces in [src/Lib/Weil/Construction/CanonicalTheta.lean][CanonicalTheta] and from the source's
+box-product theta lemmas for the target and the source side in
+[src/Lib/Weil/DualPair/FiniteAction.lean][FiniteAction] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There it is an exact equality for the canonical theta
 functionals, stated for spaces and spaces of maps; here the theta functionals are arbitrary, so
-uniqueness gives a constant `c`.
+uniqueness gives a constant $`c`.
+
+[CanonicalTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/CanonicalTheta.lean
+[FiniteAction]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/FiniteAction.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -73,15 +90,15 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {Φ : CMType E} (W : WeilData Φ) {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The rational vectors `Λ_V` are a self-dual lattice of the Heisenberg datum
-`β_s(x, y) = ψ(½ j · y* ε_s x)` of the space of data. -/
+/-- The rational vectors $`\Lambda_V` are a self-dual lattice of the Heisenberg datum
+$`\beta_s(x, y) = \psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)` of the space of data. -/
 theorem isSelfDualLattice_rationalVectors :
     (adelicHeisenbergDatum ι (W.j / 2) W.half_j_mem_skewAdjoint s).IsSelfDualLattice
       V.rationalVectors :=
   V.isSelfDualLattice_rationalVectors _ _ (div_ne_zero W.j_ne_zero two_ne_zero)
 
-/-- The space of data `𝒮(V)` has a theta functional for some right-invariant probability measure
-on `𝔸^ι / Λ_V`. -/
+/-- The space of data $`\mathcal{S}(V)` has a theta functional for some right-invariant probability
+measure on $`\mathbb{A}^{\iota} / \Lambda_V`. -/
 theorem exists_isProbabilityMeasure_isThetaFunctional :
     ∃ (ν : Measure (((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range))
       (θ : W.spaceOfData s →L[ℂ] ℂ), IsProbabilityMeasure ν ∧ ν.IsAddRightInvariant ∧
@@ -109,10 +126,12 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} {W 
   [IsProbabilityMeasure ν₁] [ν₁.IsAddRightInvariant] [IsProbabilityMeasure ν₂]
   [ν₂.IsAddRightInvariant] {θ₁ : W.spaceOfData s₁ →L[ℂ] ℂ} {θ₂ : W.spaceOfData s₂ →L[ℂ] ℂ}
 
-/-- **Theta functionals factor over products of data.** If the splitting `𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n`
-of `e` carries `Λ_{V₁} × 0` and `0 × Λ_{V₂}` into the lattice `Λ = φ(I)`, and `θ`, `θ₁`, `θ₂`
-are theta functionals of `Λ`, `Λ_{V₁}`, `Λ_{V₂}`, then `θ(f₁ ⊠ f₂) = c · θ₁(f₁) · θ₂(f₂)` for a
-nonzero constant `c`. -/
+/-- *Theta functionals factor over products of data.* If the splitting
+$`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` of {lean}`e` carries
+$`\Lambda_{V_1} \times 0` and $`0 \times \Lambda_{V_2}` into the lattice $`\Lambda = \varphi(I)`,
+and {lean}`θ`, {lean}`θ₁`, {lean}`θ₂` are theta functionals of $`\Lambda`, $`\Lambda_{V_1}`,
+$`\Lambda_{V_2}`, then $`\theta(f_1 \boxtimes f_2) = c \cdot \theta_1(f_1) \cdot \theta_2(f_2)` for
+a nonzero constant $`c`. -/
 theorem exists_apply_boxProd {I : Type*} [AddCommGroup I]
     {φ : I →+ (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])}
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ φ.range)}
@@ -126,10 +145,13 @@ theorem exists_apply_boxProd {I : Type*} [AddCommGroup I]
   simpa only [boxProd_eq] using hθ.exists_apply_tmul (W.splitOrthogonalSum hs) h₁ h₂
     (W.isSelfDualLattice_rationalVectors V₁) (W.isSelfDualLattice_rationalVectors V₂) hθ₁ hθ₂
 
-/-- **Theta functionals factor with a unit constant over a matching splitting.** If the splitting
-`𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n` of `e` identifies `Λ_{V₁} × Λ_{V₂}` with the lattice `Λ = φ(I)` via an
-equivalence `ψ`, and `θ`, `θ₁`, `θ₂` are theta functionals of `Λ`, `Λ_{V₁}`, `Λ_{V₂}`, then
-`θ(f₁ ⊠ f₂) = c · θ₁(f₁) · θ₂(f₂)` for a constant `c` with `‖c‖ = 1`. -/
+/-- *Theta functionals factor with a unit constant over a matching splitting.* If the splitting
+$`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` of {lean}`e` identifies
+$`\Lambda_{V_1} \times \Lambda_{V_2}` with the lattice $`\Lambda = \varphi(I)` via an equivalence
+{lean}`ψ`, and {lean}`θ`, {lean}`θ₁`, {lean}`θ₂` are theta functionals of $`\Lambda`,
+$`\Lambda_{V_1}`, $`\Lambda_{V_2}`, then
+$`\theta(f_1 \boxtimes f_2) = c \cdot \theta_1(f_1) \cdot \theta_2(f_2)` for a constant $`c` with
+$`\|c\| = 1`. -/
 theorem exists_norm_eq_one_apply_boxProd {I : Type*} [AddCommGroup I]
     {φ : I →+ (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])}
     [CompactSpace (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ φ.range)]
@@ -147,9 +169,10 @@ theorem exists_norm_eq_one_apply_boxProd {I : Type*} [AddCommGroup I]
   simpa only [boxProd_eq] using hθ.exists_norm_eq_one_apply_tmul (W.splitOrthogonalSum hs) ψ hψ
     (W.isSelfDualLattice_rationalVectors V₁) (W.isSelfDualLattice_rationalVectors V₂) hθ₁ hθ₂
 
-/-- **Theta functionals factor over the orthogonal sum of spaces**, with a unit constant: for
-theta functionals `θ`, `θ₁`, `θ₂` of the rational vectors of `V₁ ⊕ V₂`, `V₁`, `V₂`,
-`θ(f₁ ⊠ f₂) = c · θ₁(f₁) · θ₂(f₂)` with `‖c‖ = 1`. -/
+/-- *Theta functionals factor over the orthogonal sum of spaces*, with a unit constant: for theta
+functionals {lean}`θ`, {lean}`θ₁`, {lean}`θ₂` of the rational vectors of $`V_1 \oplus V_2`,
+{lean}`V₁`, {lean}`V₂`, $`\theta(f_1 \boxtimes f_2) = c \cdot \theta_1(f_1) \cdot \theta_2(f_2)`
+with $`\|c\| = 1`. -/
 theorem exists_norm_eq_one_apply_boxProd_sum
     {ν : Measure (((n₁ ⊕ n₂ → InfiniteAdeleRing E) × (n₁ ⊕ n₂ → 𝔸ᶠ[E])) ⧸
       (V₁.sum V₂).rationalVectors.range)} [IsProbabilityMeasure ν] [ν.IsAddRightInvariant]

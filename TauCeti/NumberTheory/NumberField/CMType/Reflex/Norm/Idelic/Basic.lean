@@ -9,29 +9,36 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BaseChange
 public import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idelic reflex norm
 
-Let `Φ` be a CM type on a number field `E` and `k ⊆ ℂ` a number field containing the reflex
-field. The reflex norm on `R`-points `N_{k,Φ} : (k ⊗_ℚ R)ˣ → (E ⊗_ℚ R)ˣ`
-(`TauCeti.CMType.reflexNormUnits`) with `R = 𝔸_ℚ` the adeles of `ℚ` gives the **idelic reflex
-norm** `𝔸_kˣ → 𝔸_Eˣ` between the idele groups (Milne, *Complex Multiplication*, p.16), through
-the base change of adeles `𝔸_ℚ ⊗_ℚ L ≃ 𝔸_L` (`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`),
-with its factors swapped by `AlgEquiv.ofCommRight`, for `L = k` and `L = E`. On the principal
-ideles `kˣ ⊆ 𝔸_kˣ` it is the reflex norm `N_{k,Φ} : k → E` on rational points.
+Let $`\Phi` be a CM type on a number field $`E` and $`k \subseteq \mathbb{C}` a number field
+containing the reflex field. The reflex norm on $`R`-points
+$`N_{k,\Phi} : (k \otimes_{\mathbb{Q}} R)^\times \to (E \otimes_{\mathbb{Q}} R)^\times`
+({name}`TauCeti.CMType.reflexNormUnits`) with $`R = \mathbb{A}_{\mathbb{Q}}` the adeles of
+$`\mathbb{Q}` gives the *idelic reflex norm* $`\mathbb{A}_k^x \to \mathbb{A}_E^x` between the idele
+groups (Milne, _Complex Multiplication_, p.16), through the base change of adeles
+$`\mathbb{A}_{\mathbb{Q}} \otimes_{\mathbb{Q}} L \simeq \mathbb{A}_L`
+({name}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`), with its factors swapped by
+{name}`AlgEquiv.ofCommRight`, for $`L = k` and $`L = E`. On the principal ideles
+$`k^x \subseteq \mathbb{A}_k^x` it is the reflex norm $`N_{k,\Phi} : k \to E` on rational points.
 
 ## Main definitions
 
-* `TauCeti.CMType.idelicReflexNorm Φ hk`: the idelic reflex norm `𝔸_kˣ →* 𝔸_Eˣ`.
+* {forward}`TauCeti.CMType.idelicReflexNorm` applied to Φ and hk: the idelic reflex norm the monoid
+  homomorphism from $`\mathbb{A}_k^\times` to $`\mathbb{A}_E^\times`.
 
 ## Main results
 
-* `TauCeti.CMType.coe_idelicReflexNorm_apply`: the idelic reflex norm is the reflex norm on
-  `𝔸_ℚ`-points, transported by the base change of adeles.
-* `TauCeti.CMType.idelicReflexNorm_unitEmbedding`: on a principal idele `a ∈ kˣ` it is the
-  principal idele `N_{k,Φ}(a) ∈ Eˣ`.
-* `TauCeti.CMType.continuous_idelicReflexNorm`: the idelic reflex norm is continuous.
+* {forward}`TauCeti.CMType.coe_idelicReflexNorm_apply`: the idelic reflex norm is the reflex norm on
+  $`\mathbb{A}_{\mathbb{Q}}`-points, transported by the base change of adeles.
+* {forward}`TauCeti.CMType.idelicReflexNorm_unitEmbedding`: on a principal idele $`a \in k^x` it is
+  the principal idele $`N_{k,\Phi}(a) \in E^x`.
+* {forward}`TauCeti.CMType.continuous_idelicReflexNorm`: the idelic reflex norm is continuous.
 -/
 
 public section
@@ -52,17 +59,20 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ} [
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The idelic reflex norm** `𝔸_kˣ → 𝔸_Eˣ` of a CM type `Φ` on `E`, for a number field
-`k ⊆ ℂ` containing the reflex field: the reflex norm `N_{k,Φ}` on `𝔸_ℚ`-points, transported
-(`TauCeti.CMType.reflexNormUnitsCongr`) by `k ⊗_ℚ 𝔸_ℚ ≃ 𝔸_k` and `E ⊗_ℚ 𝔸_ℚ ≃ 𝔸_E`. -/
+/-- *The idelic reflex norm* $`\mathbb{A}_k^x \to \mathbb{A}_E^x` of a CM type {lean}`Φ` on
+{lean}`E`, for a number field $`k \subseteq \mathbb{C}` containing the reflex field: the reflex norm
+$`N_{k,\Phi}` on $`\mathbb{A}_{\mathbb{Q}}`-points, transported
+({name}`TauCeti.CMType.reflexNormUnitsCongr`) by
+$`k \otimes_{\mathbb{Q}} \mathbb{A}_{\mathbb{Q}} \simeq \mathbb{A}_k` and
+$`E \otimes_{\mathbb{Q}} \mathbb{A}_{\mathbb{Q}} \simeq \mathbb{A}_E`. -/
 def idelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     IdeleGroup (𝓞 k) k →* IdeleGroup (𝓞 E) E :=
   Φ.reflexNormUnitsCongr hk
     ((adeleBaseChangeAlgEquiv ℚ k).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul ℚ k))
     ((adeleBaseChangeAlgEquiv ℚ E).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul ℚ E))
 
-/-- The idelic reflex norm is the reflex norm on `𝔸_ℚ`-points, transported by the base change of
-adeles. -/
+/-- The idelic reflex norm is the reflex norm on $`\mathbb{A}_{\mathbb{Q}}`-points, transported by
+the base change of adeles. -/
 theorem coe_idelicReflexNorm_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : IdeleGroup (𝓞 k) k) :
     (Φ.idelicReflexNorm hk a : AdeleRing (𝓞 E) E) =
@@ -72,8 +82,8 @@ theorem coe_idelicReflexNorm_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
             (adeleBaseChangeAlgEquiv_one_tmul ℚ k)).symm a)) :=
   coe_reflexNormUnitsCongr_apply ..
 
-/-- **The idelic reflex norm on principal ideles.** For `a ∈ kˣ`, the idelic reflex norm of the
-principal idele `a` is the principal idele `N_{k,Φ}(a)`. -/
+/-- *The idelic reflex norm on principal ideles.* For $`a \in k^x`, the idelic reflex norm of the
+principal idele {lean}`a` is the principal idele $`N_{k,\Phi}(a)`. -/
 @[simp]
 theorem idelicReflexNorm_unitEmbedding (Φ : CMType E) (hk : Φ.reflexField ≤ k) (a : kˣ) :
     Φ.idelicReflexNorm hk (IdeleGroup.unitEmbedding (𝓞 k) k a) =
@@ -81,8 +91,8 @@ theorem idelicReflexNorm_unitEmbedding (Φ : CMType E) (hk : Φ.reflexField ≤ 
   ext
   exact reflexNormUnitsCongr_algebraMap ..
 
-/-- **Continuity of the idelic reflex norm.** The idelic reflex norm `𝔸_kˣ → 𝔸_Eˣ` is continuous
-for the topologies of the idele groups. -/
+/-- *Continuity of the idelic reflex norm.* The idelic reflex norm
+$`\mathbb{A}_k^x \to \mathbb{A}_E^x` is continuous for the topologies of the idele groups. -/
 theorem continuous_idelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     Continuous (Φ.idelicReflexNorm hk) := by
   let A := AdeleRing (𝓞 ℚ) ℚ

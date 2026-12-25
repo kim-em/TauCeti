@@ -8,89 +8,105 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData
 public import TauCeti.Analysis.HeisenbergModel.Transport
 import TauCeti.Analysis.Complex.RingHomIsometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of data and changes of coordinates
 
-Let `E` be a CM field with Weil data `(j, α, υ)`. This file treats two constructions on the spaces
-of data `𝒮(V)` (`TauCeti.WeilData.spaceOfData`).
+Let $`E` be a CM field with Weil data $`(j, \alpha, \upsilon)`. This file treats two constructions
+on the spaces of data $`\mathcal{S}(V)` ({name}`TauCeti.WeilData.spaceOfData`).
 
-**Products.** A bijection `e : n₁ ⊕ n₂ ≃ n` with `s ∘ e = s₁ ⊔ s₂` splits `𝔸^n` as `𝔸^{n₁} × 𝔸^{n₂}`
-(`TauCeti.adelicSplitEquiv`), along which the adelic Heisenberg datum of the signs `s` is the
-product of those of `s₁` and `s₂` (`TauCeti.adelicHeisenbergDatum_adelicSplitEquiv`); both are in
-`TauCeti.NumberTheory.NumberField.CMField.HeisenbergDatum`. The adelic vacuum splits in the same
-way (`TauCeti.WeilData.adelicVacuum_adelicSplitEquiv`), so the adelic datum and vacuum of `s` are
-the orthogonal sum of those of `s₁` and `s₂` (`TauCeti.WeilData.splitOrthogonalSum`). The tensor
-product of the orthogonal sum is the product of data `(f₁ ⊠ f₂)(x) = f₁(x₁) f₂(x₂)`
-(`TauCeti.WeilData.boxProd`), a bounded bilinear map
-`𝒮(V₁) × 𝒮(V₂) → 𝒮(V)` with `vac ⊠ vac = vac`, `ϱ(x)(f₁ ⊠ f₂) = ϱ(x₁) f₁ ⊠ ϱ(x₂) f₂`,
-`‖f₁ ⊠ f₂‖ = ‖f₁‖ ‖f₂‖` and `⟨f₁ ⊠ f₂, f₁′ ⊠ f₂′⟩ = ⟨f₁, f₁′⟩ ⟨f₂, f₂′⟩`. It is compatible with the
-real insertion: `(v₁ ⊗ f₁) ⊠ (v₂ ⊗ f₂) = (v₁ ⊠ v₂) ⊗ (f₁ ⊠ f₂)`, where `v₁ ⊠ v₂` is the external
-product `TauCeti.Fock.boxProd` of Fock vectors along the induced splitting
-`TauCeti.Fock.blockSplitEquiv` of the real coordinates.
+*Products.* A bijection $`e : n_1 \oplus n_2 \simeq n` with $`s \circ e = s_1 \sqcup s_2` splits
+$`\mathbb{A}^n` as $`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2}` ({name}`TauCeti.adelicSplitEquiv`),
+along which the adelic Heisenberg datum of the signs $`s` is the product of those of $`s_1` and
+$`s_2` ({name}`TauCeti.adelicHeisenbergDatum_adelicSplitEquiv`); both are in
+{module}`TauCeti.NumberTheory.NumberField.CMField.HeisenbergDatum`. The adelic vacuum splits in the
+same way ({forward}`TauCeti.WeilData.adelicVacuum_adelicSplitEquiv`), so the adelic datum and vacuum
+of $`s` are the orthogonal sum of those of $`s_1` and $`s_2`
+({forward}`TauCeti.WeilData.splitOrthogonalSum`). The tensor product of the orthogonal sum is the
+product of data $`(f_1 \boxtimes f_2)(x) = f_1(x_1) f_2(x_2)` ({forward}`TauCeti.WeilData.boxProd`),
+a bounded bilinear map $`\mathcal{S}(V_1) \times \mathcal{S}(V_2) \to \mathcal{S}(V)` with
+$`\operatorname{vac} \boxtimes \operatorname{vac} = \operatorname{vac}`,
+$`\varrho(x)(f_1 \boxtimes f_2) = \varrho(x_1) f_1 \boxtimes \varrho(x_2) f_2`,
+$`\|f_1 \boxtimes f_2\| = \|f_1\| \|f_2\|` and
+$`\langle f_1 \boxtimes f_2, f_1' \boxtimes f_2'\rangle = \langle f_1, f_1'\rangle \langle f_2, f_2'\rangle`.
+It is compatible with the real insertion:
+$`(v_1 \otimes f_1) \boxtimes (v_2 \otimes f_2) = (v_1 \boxtimes v_2) \otimes (f_1 \boxtimes f_2)`,
+where $`v_1 \boxtimes v_2` is the external product {name}`TauCeti.Fock.boxProd` of Fock vectors
+along the induced splitting {name}`TauCeti.Fock.blockSplitEquiv` of the real coordinates.
 
-**Changes of coordinates.** Let `σ` be an isometric ring endomorphism of `ℂ` (in the uses, the
-identity or complex conjugation). A change of coordinates `TauCeti.WeilData.CoordChange` is a
-pair of a change `A` of the real coordinates that keeps the Gaussian and keeps the Fock datum up
-to `σ`, and an additive homeomorphism `B` of the finite coordinates that keeps the finite vacuum
-and keeps the finite datum `ψ₀(½ y* x)` up to `σ`; the finite vacuum is kept when
-`B(Ô^n) = Ô^{n₁}` and `B(x)* B(x) = −x* x`. Read in the real and finite
-coordinates it is an isomorphism `φ : 𝔸^n ≃ 𝔸^{n₁}` that keeps the adelic vacuum and the adelic
-Heisenberg datum up to `σ`, and `D_φ f = σ ∘ f ∘ φ` (`TauCeti.WeilData.CoordChange.map`) is a
-norm-preserving bijective `σ`-semilinear map `𝒮(V₁) → 𝒮(V)` with `D_φ(ϱ(φ x) f) = ϱ(x) D_φ f`
-and `D_φ vac = vac`, compatible with the real insertion.
+*Changes of coordinates.* Let $`\sigma` be an isometric ring endomorphism of $`\mathbb{C}` (in the
+uses, the identity or complex conjugation). A change of coordinates
+{forward}`TauCeti.WeilData.CoordChange` is a pair of a change $`A` of the real coordinates that
+keeps the Gaussian and keeps the Fock datum up to $`\sigma`, and an additive homeomorphism $`B` of
+the finite coordinates that keeps the finite vacuum and keeps the finite datum
+$`\psi_0(\tfrac{1}{2} y^* x)` up to $`\sigma`; the finite vacuum is kept when
+$`B(\hat{O}^n) = \hat{O}^{n_1}` and $`B(x)^* B(x) = -x^* x`. Read in the real and finite coordinates
+it is an isomorphism $`\varphi : \mathbb{A}^n \simeq \mathbb{A}^{n_1}` that keeps the adelic vacuum
+and the adelic Heisenberg datum up to $`\sigma`, and $`D_{\varphi} f = \sigma \circ f \circ \varphi`
+({forward}`TauCeti.WeilData.CoordChange.map`) is a norm-preserving bijective $`\sigma`-semilinear
+map $`\mathcal{S}(V_1) \to \mathcal{S}(V)` with
+$`D_{\varphi}(\varrho(\varphi x) f) = \varrho(x) D_{\varphi} f` and
+$`D_{\varphi} \operatorname{vac} = \operatorname{vac}`, compatible with the real insertion.
 
 ## Main definitions
 
-* `TauCeti.WeilData.splitOrthogonalSum`: the adelic datum as an orthogonal sum along the
+* {forward}`TauCeti.WeilData.splitOrthogonalSum`: the adelic datum as an orthogonal sum along the
   splitting.
-* `TauCeti.WeilData.boxProd`: the product `f₁ ⊠ f₂` of data.
-* `TauCeti.WeilData.CoordChange`: a change of coordinates, with its isomorphism
-  `TauCeti.WeilData.CoordChange.equiv` of adelic vectors.
-* `TauCeti.WeilData.CoordChange.map`, `TauCeti.WeilData.CoordChange.realMap`: the transport of
-  data and of Fock vectors of the real coordinates along a change of coordinates.
+* {forward}`TauCeti.WeilData.boxProd`: the product $`f_1 \boxtimes f_2` of data.
+* {forward}`TauCeti.WeilData.CoordChange`: a change of coordinates, with its isomorphism
+  {forward}`TauCeti.WeilData.CoordChange.equiv` of adelic vectors.
+* {forward}`TauCeti.WeilData.CoordChange.map`, {forward}`TauCeti.WeilData.CoordChange.realMap`: the
+  transport of data and of Fock vectors of the real coordinates along a change of coordinates.
 
 ## Main results
 
-* `TauCeti.WeilData.adelicVacuum_adelicSplitEquiv`: the adelic vacuum along a splitting.
-* `TauCeti.WeilData.boxProd_apply`, `TauCeti.WeilData.boxProd_dataVacuum`,
-  `TauCeti.WeilData.dataHeisenbergRep_boxProd`, `TauCeti.WeilData.norm_boxProd`,
-  `TauCeti.WeilData.innerSL_boxProd`, `TauCeti.WeilData.boxProd_realIntegrated`: the product of
-  data.
-* `TauCeti.WeilData.CoordChange.map_adelicHeisenbergDatum_equiv`,
-  `TauCeti.WeilData.CoordChange.adelicVacuum_equiv`: a change of coordinates keeps the adelic
-  datum up to `σ` and the adelic vacuum.
-* `TauCeti.WeilData.CoordChange.map_apply`, `TauCeti.WeilData.CoordChange.norm_map`,
-  `TauCeti.WeilData.CoordChange.map_dataVacuum`,
-  `TauCeti.WeilData.CoordChange.map_dataHeisenbergRep`,
-  `TauCeti.WeilData.CoordChange.innerSL_map`, `TauCeti.WeilData.CoordChange.map_bijective`,
-  `TauCeti.WeilData.CoordChange.map_realIntegrated`: the transport of data.
-* `TauCeti.WeilData.CoordChange.norm_realMap`, `TauCeti.WeilData.CoordChange.innerSL_realMap`,
-  `TauCeti.WeilData.CoordChange.realMap_bijective`: the transport of Fock vectors.
+* {forward}`TauCeti.WeilData.adelicVacuum_adelicSplitEquiv`: the adelic vacuum along a splitting.
+* {forward}`TauCeti.WeilData.boxProd_apply`, {forward}`TauCeti.WeilData.boxProd_dataVacuum`,
+  {forward}`TauCeti.WeilData.dataHeisenbergRep_boxProd`, {forward}`TauCeti.WeilData.norm_boxProd`,
+  {forward}`TauCeti.WeilData.innerSL_boxProd`, {forward}`TauCeti.WeilData.boxProd_realIntegrated`:
+  the product of data.
+* {forward}`TauCeti.WeilData.CoordChange.map_adelicHeisenbergDatum_equiv`,
+  {forward}`TauCeti.WeilData.CoordChange.adelicVacuum_equiv`: a change of coordinates keeps the
+  adelic datum up to $`\sigma` and the adelic vacuum.
+* {forward}`TauCeti.WeilData.CoordChange.map_apply`,
+  {forward}`TauCeti.WeilData.CoordChange.norm_map`,
+  {forward}`TauCeti.WeilData.CoordChange.map_dataVacuum`,
+  {forward}`TauCeti.WeilData.CoordChange.map_dataHeisenbergRep`,
+  {forward}`TauCeti.WeilData.CoordChange.innerSL_map`,
+  {forward}`TauCeti.WeilData.CoordChange.map_bijective`,
+  {forward}`TauCeti.WeilData.CoordChange.map_realIntegrated`: the transport of data.
+* {forward}`TauCeti.WeilData.CoordChange.norm_realMap`,
+  {forward}`TauCeti.WeilData.CoordChange.innerSL_realMap`,
+  {forward}`TauCeti.WeilData.CoordChange.realMap_bijective`: the transport of Fock vectors.
 
-The adelic Weil representations of block diagonal elements on products and of intertwined
-elements under transport are in
-`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ProductsAndTransport.WeilRep`.
+The adelic Weil representations of block diagonal elements on products and of intertwined elements
+under transport are in
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ProductsAndTransport.WeilRep`.
 
 ## Attribution
 
 Ported from leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, revision bc0e48a9c6, Apache 2.0),
-file `src/Lib/Weil/Construction/ProductsAndTransport.lean` (`New.Space.boxProd`,
-`New.Space.boxProd_val`, `New.Space.rho_boxProd`, `New.Space.boxProd_rho`,
-`New.Space.boxProd_vacElem`, `New.Space.boxProd_integrated`, `New.CoordChange`,
-`New.CoordChange.beta_phi`, `New.CoordChange.vacuumFn_apply`, `New.CoordChange.map`,
-`New.CoordChange.map_rho`, `New.CoordChange.map_vacElem`, `New.CoordChange.realMap`,
-`New.CoordChange.map_integrated`). That repository descends from grh-lean
+(https://github.com/leanprover-community/riemann-hypothesis, revision bc0e48a9c6, Apache 2.0), file
+[src/Lib/Weil/Construction/ProductsAndTransport.lean][ProductsAndTransport] (New.Space.boxProd,
+New.Space.boxProd_val, New.Space.rho_boxProd, New.Space.boxProd_rho,
+New.Space.boxProd_vacElem, New.Space.boxProd_integrated, New.CoordChange,
+New.CoordChange.beta_phi, New.CoordChange.vacuumFn_apply, New.CoordChange.map,
+New.CoordChange.map_rho, New.CoordChange.map_vacElem, New.CoordChange.realMap,
+New.CoordChange.map_integrated). That repository descends from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here both
 constructions are instances of the abstract orthogonal sums and transport of reproducing models,
-`TauCeti.HeisenbergDatum.OrthogonalSum.tmul` and `TauCeti.ReproducingModel.transport`, and a
-change of coordinates is given by its real and finite parts, the isomorphism of adelic vectors
+{name}`TauCeti.HeisenbergDatum.OrthogonalSum.tmul` and {name}`TauCeti.ReproducingModel.transport`,
+and a change of coordinates is given by its real and finite parts, the isomorphism of adelic vectors
 being derived from them.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[ProductsAndTransport]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/ProductsAndTransport.lean
 -/
 
 public section
@@ -149,8 +165,9 @@ namespace WeilData
 
 variable [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
 
-/-- **The adelic vacuum along a splitting**: the adelic vacuum of `𝔸^n` at the vector with parts
-`x₁ ∈ 𝔸^{n₁}` and `x₂ ∈ 𝔸^{n₂}` is the product of the adelic vacua of `x₁` and `x₂`. -/
+/-- *The adelic vacuum along a splitting*: the adelic vacuum of $`\mathbb{A}^n` at the vector with
+parts $`x_1 \in \mathbb{A}^{n_1}` and $`x_2 \in \mathbb{A}^{n_2}` is the product of the adelic vacua
+of $`x_1` and $`x_2`. -/
 theorem adelicVacuum_adelicSplitEquiv
     (x : ((n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E])) ×
       ((n₂ → InfiniteAdeleRing E) × (n₂ → 𝔸ᶠ[E]))) :
@@ -175,9 +192,10 @@ variable [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
 
 section Product
 
-/-- **The adelic datum along a splitting as an orthogonal sum**: if `e : n₁ ⊕ n₂ ≃ n` carries
-the signs `s` to `s₁` followed by `s₂`, the adelic datum and the adelic vacuum of `s` are the
-orthogonal sum of those of `s₁` and `s₂` along the splitting of adelic vectors. -/
+/-- *The adelic datum along a splitting as an orthogonal sum*: if $`e : n_1 \oplus n_2 \simeq n`
+carries the signs {lean}`s` to {lean}`s₁` followed by {lean}`s₂`, the adelic datum and the adelic
+vacuum of {lean}`s` are the orthogonal sum of those of {lean}`s₁` and {lean}`s₂` along the splitting
+of adelic vectors. -/
 def splitOrthogonalSum (hs : s ∘ e = Sum.elim s₁ s₂) :
     (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s).OrthogonalSum
       (adelicHeisenbergDatum n₁ (W.j / 2) W.half_j_mem_skewAdjoint s₁)
@@ -194,20 +212,21 @@ theorem splitOrthogonalSum_equiv (hs : s ∘ e = Sum.elim s₁ s₂) :
 
 variable (hs : s ∘ e = Sum.elim s₁ s₂)
 
-/-- The **product of data** `f₁ ⊠ f₂` along a splitting `e : n₁ ⊕ n₂ ≃ n` compatible with the
-signs: the bounded bilinear map `𝒮(V₁) × 𝒮(V₂) → 𝒮(V)` with `(f₁ ⊠ f₂)(x) = f₁(x₁) f₂(x₂)`
-(`TauCeti.WeilData.boxProd_apply`), the tensor product of the orthogonal sum
-`TauCeti.WeilData.splitOrthogonalSum`. -/
+/-- The *product of data* $`f_1 \boxtimes f_2` along a splitting $`e : n_1 \oplus n_2 \simeq n`
+compatible with the signs: the bounded bilinear map
+$`\mathcal{S}(V_1) \times \mathcal{S}(V_2) \to \mathcal{S}(V)` with
+$`(f_1 \boxtimes f_2)(x) = f_1(x_1) f_2(x_2)` ({forward}`TauCeti.WeilData.boxProd_apply`), the
+tensor product of the orthogonal sum {name}`TauCeti.WeilData.splitOrthogonalSum`. -/
 def boxProd : W.spaceOfData s₁ →L[ℂ] W.spaceOfData s₂ →L[ℂ] W.spaceOfData s :=
   (W.splitOrthogonalSum hs).tmul (W.vacuumMeasure n)
 
 /-- The product of data is the tensor product of the orthogonal sum
-`TauCeti.WeilData.splitOrthogonalSum`. -/
+{name}`TauCeti.WeilData.splitOrthogonalSum`. -/
 theorem boxProd_eq : W.boxProd hs = (W.splitOrthogonalSum hs).tmul (W.vacuumMeasure n) :=
   (rfl)
 
-/-- The product of data is the product of functions: `(f₁ ⊠ f₂)(x) = f₁(x₁) f₂(x₂)`, where
-`x₁` and `x₂` are the two parts of `x`. -/
+/-- The product of data is the product of functions: $`(f_1 \boxtimes f_2)(x) = f_1(x_1) f_2(x_2)`,
+where $`x_1` and $`x_2` are the two parts of {lean}`x`. -/
 @[simp]
 theorem boxProd_apply (f₁ : W.spaceOfData s₁) (f₂ : W.spaceOfData s₂)
     (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
@@ -215,21 +234,23 @@ theorem boxProd_apply (f₁ : W.spaceOfData s₁) (f₂ : W.spaceOfData s₂)
       f₁ ((adelicSplitEquiv E e).symm x).1 * f₂ ((adelicSplitEquiv E e).symm x).2 :=
   HeisenbergDatum.OrthogonalSum.tmul_apply _ f₁ f₂ x
 
-/-- The product of data at the vector with parts `x₁` and `x₂` is `f₁(x₁) f₂(x₂)`. -/
+/-- The product of data at the vector with parts $`x_1` and $`x_2` is $`f_1(x_1) f_2(x_2)`. -/
 theorem boxProd_apply_adelicSplitEquiv (f₁ : W.spaceOfData s₁) (f₂ : W.spaceOfData s₂)
     (x : ((n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E])) ×
       ((n₂ → InfiniteAdeleRing E) × (n₂ → 𝔸ᶠ[E]))) :
     W.boxProd hs f₁ f₂ (adelicSplitEquiv E e x) = f₁ x.1 * f₂ x.2 := by
   rw [boxProd_apply, ContinuousAddEquiv.symm_apply_apply]
 
-/-- The product of the vacua is the vacuum: `vac ⊠ vac = vac`. -/
+/-- The product of the vacua is the vacuum:
+$`\operatorname{vac} \boxtimes \operatorname{vac} = \operatorname{vac}`. -/
 @[simp]
 theorem boxProd_dataVacuum : W.boxProd hs (W.dataVacuum s₁) (W.dataVacuum s₂) = W.dataVacuum s := by
   rw [dataVacuum_eq, dataVacuum_eq, dataVacuum_eq]
   exact HeisenbergDatum.OrthogonalSum.tmul_vacuum _
 
-/-- The Heisenberg operators act factorwise on products: `ϱ(x)(f₁ ⊠ f₂) = ϱ(x₁) f₁ ⊠ ϱ(x₂) f₂`,
-where `x₁` and `x₂` are the two parts of `x`. -/
+/-- The Heisenberg operators act factorwise on products:
+$`\varrho(x)(f_1 \boxtimes f_2) = \varrho(x_1) f_1 \boxtimes \varrho(x_2) f_2`, where $`x_1` and
+$`x_2` are the two parts of {lean}`x`. -/
 theorem dataHeisenbergRep_boxProd (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]))
     (f₁ : W.spaceOfData s₁) (f₂ : W.spaceOfData s₂) :
     W.dataHeisenbergRep s x (W.boxProd hs f₁ f₂) =
@@ -239,7 +260,8 @@ theorem dataHeisenbergRep_boxProd (x : (n → InfiniteAdeleRing E) × (n → �
   exact HeisenbergDatum.OrthogonalSum.heisenbergRep_tmul _ f₁ f₂ x
 
 /-- A product of Heisenberg translates is a Heisenberg translate of the product:
-`ϱ(y₁) f₁ ⊠ ϱ(y₂) f₂ = ϱ(y)(f₁ ⊠ f₂)`, where `y` is the vector with parts `y₁` and `y₂`. -/
+$`\varrho(y_1) f_1 \boxtimes \varrho(y_2) f_2 = \varrho(y)(f_1 \boxtimes f_2)`, where $`y` is the
+vector with parts {lean}`y₁` and {lean}`y₂`. -/
 theorem boxProd_dataHeisenbergRep (y₁ : (n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E]))
     (y₂ : (n₂ → InfiniteAdeleRing E) × (n₂ → 𝔸ᶠ[E])) (f₁ : W.spaceOfData s₁)
     (f₂ : W.spaceOfData s₂) :
@@ -247,21 +269,25 @@ theorem boxProd_dataHeisenbergRep (y₁ : (n₁ → InfiniteAdeleRing E) × (n�
       W.dataHeisenbergRep s (adelicSplitEquiv E e (y₁, y₂)) (W.boxProd hs f₁ f₂) := by
   rw [dataHeisenbergRep_boxProd, ContinuousAddEquiv.symm_apply_apply]
 
-/-- The norm of a product of data is the product of the norms: `‖f₁ ⊠ f₂‖ = ‖f₁‖ ‖f₂‖`. -/
+/-- The norm of a product of data is the product of the norms:
+$`\|f_1 \boxtimes f_2\| = \|f_1\| \|f_2\|`. -/
 theorem norm_boxProd (f₁ : W.spaceOfData s₁) (f₂ : W.spaceOfData s₂) :
     ‖W.boxProd hs f₁ f₂‖ = ‖f₁‖ * ‖f₂‖ :=
   HeisenbergDatum.OrthogonalSum.norm_tmul _ f₁ f₂
 
 /-- The product of data is multiplicative for the inner product:
-`⟨f₁ ⊠ f₂, f₁′ ⊠ f₂′⟩ = ⟨f₁, f₁′⟩ ⟨f₂, f₂′⟩`. -/
+$`\langle f_1 \boxtimes f_2, f_1' \boxtimes f_2'\rangle = \langle f_1, f_1'\rangle \langle f_2, f_2'\rangle`.
+-/
 theorem innerSL_boxProd (f₁ f₁' : W.spaceOfData s₁) (f₂ f₂' : W.spaceOfData s₂) :
     ReproducingModel.innerSL (W.boxProd hs f₁ f₂) (W.boxProd hs f₁' f₂') =
       ReproducingModel.innerSL f₁ f₁' * ReproducingModel.innerSL f₂ f₂' :=
   HeisenbergDatum.OrthogonalSum.innerSL_tmul _ f₁ f₁' f₂ f₂'
 
-/-- **Real insertion into products**: `(v₁ ⊗ f₁) ⊠ (v₂ ⊗ f₂) = (v₁ ⊠ v₂) ⊗ (f₁ ⊠ f₂)`, where
-`v ⊗ f` is the real insertion of a Fock vector `v` of the real coordinates and `v₁ ⊠ v₂` is the
-external product of Fock vectors along the induced splitting of the real coordinates. -/
+/-- *Real insertion into products*:
+$`(v_1 \otimes f_1) \boxtimes (v_2 \otimes f_2) = (v_1 \boxtimes v_2) \otimes (f_1 \boxtimes f_2)`,
+where $`v \otimes f` is the real insertion of a Fock vector $`v` of the real coordinates and
+$`v_1 \boxtimes v_2` is the external product of Fock vectors along the induced splitting of the real
+coordinates. -/
 theorem boxProd_realIntegrated [DecidableEq (InfinitePlace E)]
     (v₁ : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁))
     (v₂ : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₂)) (f₁ : W.spaceOfData s₁)
@@ -309,17 +335,19 @@ section CoordChange
 variable [DecidableEq (InfinitePlace E)]
 
 variable (s s₁) in
-/-- A **change of coordinates** from the signs `s` on `n` to the signs `s₁` on `n₁`, with twist a
-ring endomorphism `σ` of `ℂ` (in the uses, the identity or complex conjugation): a change `A` of
-the real coordinates that keeps the Gaussian and carries `σ` of the Fock datum of the signs
-`(w, i) ↦ s₁ i` to that of `(w, i) ↦ s i`, and an additive homeomorphism `B` of the finite
-coordinates that keeps the finite vacuum and carries `σ` of the finite datum to the finite
-datum, `σ(ψ₀(½ B(y)* B(x))) = ψ₀(½ y* x)`. The finite vacuum is kept when `B(Ô^n) = Ô^{n₁}` and
-`B(x)* B(x) = −x* x` (`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg`). -/
+/-- A *change of coordinates* from the signs {lean}`s` on {lean}`n` to the signs {lean}`s₁` on
+{lean}`n₁`, with twist a ring endomorphism {lean}`σ` of $`\mathbb{C}` (in the uses, the identity or
+complex conjugation): a change $`A` of the real coordinates that keeps the Gaussian and carries
+{lean}`σ` of the Fock datum of the signs $`(w, i) \mapsto s_1 i` to that of $`(w, i) \mapsto s i`,
+and an additive homeomorphism $`B` of the finite coordinates that keeps the finite vacuum and
+carries {lean}`σ` of the finite datum to the finite datum,
+$`\sigma(\psi_0(\tfrac{1}{2} B(y)^* B(x))) = \psi_0(\tfrac{1}{2} y^* x)`. The finite vacuum is kept
+when $`B(\hat{O}^n) = \hat{O}^{n_1}` and $`B(x)^* B(x) = -x^* x`
+({name}`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg`). -/
 structure CoordChange (σ : ℂ →+* ℂ) where
-  /-- The change `A` of the real coordinates. -/
+  /-- The change $`A` of the real coordinates. -/
   realEquiv : (InfinitePlace E × n → ℂ) ≃ₜ+ (InfinitePlace E × n₁ → ℂ)
-  /-- The change `B` of the finite coordinates. -/
+  /-- The change $`B` of the finite coordinates. -/
   finEquiv : (n → 𝔸ᶠ[E]) ≃ₜ+ (n₁ → 𝔸ᶠ[E])
   map_heisenbergDatum_realEquiv (x y : InfinitePlace E × n → ℂ) :
     σ (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s₁) (realEquiv x) (realEquiv y)) =
@@ -334,8 +362,8 @@ namespace CoordChange
 
 variable {W} {σ : ℂ →+* ℂ} (D : W.CoordChange s s₁ σ)
 
-/-- The isomorphism `φ : 𝔸^n ≃ 𝔸^{n₁}` of a change of coordinates: the product `A × B` of its real
-and finite parts, read in the real and finite coordinates. -/
+/-- The isomorphism $`\varphi : \mathbb{A}^n \simeq \mathbb{A}^{n_1}` of a change of coordinates:
+the product $`A \times B` of its real and finite parts, read in the real and finite coordinates. -/
 def equiv :
     (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]) ≃ₜ+ (n₁ → InfiniteAdeleRing E) × (n₁ → 𝔸ᶠ[E]) :=
   W.coordEquiv.symm.trans
@@ -343,12 +371,13 @@ def equiv :
       fun x y ↦ Prod.ext (map_add D.realEquiv x.1 y.1) (map_add D.finEquiv x.2 y.2)).trans
         W.coordEquiv)
 
-/-- In the real and finite coordinates, `φ` is `A × B`: `φ(κ y, α z) = (κ A(y), α B(z))`. -/
+/-- In the real and finite coordinates, $`\varphi` is $`A \times B`:
+$`\varphi(\kappa y, \alpha z) = (\kappa A(y), \alpha B(z))`. -/
 theorem equiv_coordEquiv (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     D.equiv (W.coordEquiv (y, z)) = W.coordEquiv (D.realEquiv y, D.finEquiv z) := by
   simp [equiv, ContinuousAddEquiv.mk']
 
-/-- `φ` carries the real vector of `y` to the real vector of `A(y)`. -/
+/-- $`\varphi` carries the real vector of {lean}`y` to the real vector of $`A(y)`. -/
 @[simp]
 theorem equiv_realVec (y : InfinitePlace E × n → ℂ) :
     D.equiv (W.realVec y) = W.realVec (D.realEquiv y) := by
@@ -356,15 +385,15 @@ theorem equiv_realVec (y : InfinitePlace E × n → ℂ) :
   simp only [coordEquiv_apply, map_zero] at h
   rwa [realVec_apply, realVec_apply]
 
-/-- `φ` carries the finite vector of `z` to the finite vector of `B(z)`. -/
+/-- $`\varphi` carries the finite vector of {lean}`z` to the finite vector of $`B(z)`. -/
 @[simp]
 theorem equiv_finVec (z : n → 𝔸ᶠ[E]) : D.equiv (W.finVec z) = W.finVec (D.finEquiv z) := by
   have h := D.equiv_coordEquiv 0 z
   simp only [coordEquiv_apply, map_zero] at h
   rwa [finVec_apply, finVec_apply, ← finCoord_apply, ← finCoord_apply]
 
-/-- A change of coordinates keeps the adelic Heisenberg datum up to `σ`:
-`σ(β_{s₁}(φ x, φ y)) = β_s(x, y)`. -/
+/-- A change of coordinates keeps the adelic Heisenberg datum up to {lean}`σ`:
+$`\sigma(\beta_{s_1}(\varphi x, \varphi y)) = \beta_s(x, y)`. -/
 theorem map_adelicHeisenbergDatum_equiv (x y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     σ (adelicHeisenbergDatum n₁ (W.j / 2) W.half_j_mem_skewAdjoint s₁ (D.equiv x) (D.equiv y)) =
       adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s x y := by
@@ -375,7 +404,8 @@ theorem map_adelicHeisenbergDatum_equiv (x y : (n → InfiniteAdeleRing E) × (n
   exact (map_mul σ _ _).trans (congrArg₂ (· * ·) (D.map_heisenbergDatum_realEquiv x y)
     (D.map_finiteDatum_finEquiv z z'))
 
-/-- A change of coordinates keeps the adelic vacuum: `vac(φ x) = vac(x)`. -/
+/-- A change of coordinates keeps the adelic vacuum:
+$`\operatorname{vac}(\varphi(x)) = \operatorname{vac}(x)`. -/
 @[simp]
 theorem adelicVacuum_equiv (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     W.adelicVacuum n₁ (D.equiv x) = W.adelicVacuum n x := by
@@ -385,19 +415,19 @@ theorem adelicVacuum_equiv (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]
 
 variable [RingHomIsometric σ]
 
-/-- The **transport of data** along a change of coordinates: the norm-preserving `σ`-semilinear
-map `𝒮(V₁) → 𝒮(V)`, `D_φ f = σ ∘ f ∘ φ`. -/
+/-- The *transport of data* along a change of coordinates: the norm-preserving {lean}`σ`-semilinear
+map $`\mathcal{S}(V_1) \to \mathcal{S}(V)`, $`D_{\varphi} f = \sigma \circ f \circ \varphi`. -/
 def map : W.spaceOfData s₁ →SL[σ] W.spaceOfData s :=
   ReproducingModel.transport (W.vacuumMeasure n₁) (W.vacuumMeasure n)
     D.map_adelicHeisenbergDatum_equiv D.adelicVacuum_equiv
 
-/-- The transport of data is the transport of reproducing models along `φ`. -/
+/-- The transport of data is the transport of reproducing models along $`\varphi`. -/
 theorem map_eq :
     D.map = ReproducingModel.transport (W.vacuumMeasure n₁) (W.vacuumMeasure n)
       D.map_adelicHeisenbergDatum_equiv D.adelicVacuum_equiv :=
   (rfl)
 
-/-- The transport of data is `D_φ f = σ ∘ f ∘ φ`. -/
+/-- The transport of data is $`D_{\varphi} f = \sigma \circ f \circ \varphi`. -/
 @[simp]
 theorem map_apply (f : W.spaceOfData s₁) (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     D.map f x = σ (f (D.equiv x)) :=
@@ -414,7 +444,8 @@ theorem map_dataVacuum : D.map (W.dataVacuum s₁) = W.dataVacuum s := by
   rw [dataVacuum_eq, dataVacuum_eq]
   exact ReproducingModel.transport_vacuum _ _
 
-/-- The transport of data intertwines the Heisenberg operators: `D_φ(ϱ(φ x) f) = ϱ(x) D_φ f`. -/
+/-- The transport of data intertwines the Heisenberg operators:
+$`D_{\varphi}(\varrho(\varphi x) f) = \varrho(x) D_{\varphi} f`. -/
 @[simp]
 theorem map_dataHeisenbergRep (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]))
     (f : W.spaceOfData s₁) :
@@ -422,7 +453,7 @@ theorem map_dataHeisenbergRep (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ
   rw [dataHeisenbergRep_eq, dataHeisenbergRep_eq]
   exact ReproducingModel.transport_heisenbergRep _ _ x f
 
-/-- The transport of data transforms the inner product by `σ`. -/
+/-- The transport of data transforms the inner product by {lean}`σ`. -/
 @[simp]
 theorem innerSL_map (f g : W.spaceOfData s₁) :
     ReproducingModel.innerSL (D.map f) (D.map g) = σ (ReproducingModel.innerSL f g) :=
@@ -432,20 +463,20 @@ theorem innerSL_map (f g : W.spaceOfData s₁) :
 theorem map_bijective : Function.Bijective D.map :=
   ReproducingModel.transport_bijective _ _
 
-/-- The **transport of Fock vectors** of the real coordinates along the real part `A` of a change
-of coordinates: the norm-preserving `σ`-semilinear map `v ↦ σ ∘ v ∘ A`. -/
+/-- The *transport of Fock vectors* of the real coordinates along the real part $`A` of a change
+of coordinates: the norm-preserving {lean}`σ`-semilinear map $`v \mapsto \sigma \circ v \circ A`. -/
 def realMap : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁) →SL[σ]
     Fock.FockSpace (Fock.blockSign (InfinitePlace E) s) :=
   ReproducingModel.transport (Fock.measure (InfinitePlace E × n₁))
     (Fock.measure (InfinitePlace E × n)) D.map_heisenbergDatum_realEquiv D.gaussian_realEquiv
 
-/-- The transport of Fock vectors is the transport of reproducing models along `A`. -/
+/-- The transport of Fock vectors is the transport of reproducing models along $`A`. -/
 theorem realMap_eq :
     D.realMap = ReproducingModel.transport (Fock.measure (InfinitePlace E × n₁))
       (Fock.measure (InfinitePlace E × n)) D.map_heisenbergDatum_realEquiv D.gaussian_realEquiv :=
   (rfl)
 
-/-- The transport of Fock vectors is `v ↦ σ ∘ v ∘ A`. -/
+/-- The transport of Fock vectors is $`v \mapsto \sigma \circ v \circ A`. -/
 @[simp]
 theorem realMap_apply (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁))
     (y : InfinitePlace E × n → ℂ) : D.realMap v y = σ (v (D.realEquiv y)) :=
@@ -457,7 +488,7 @@ theorem norm_realMap (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁)
     ‖D.realMap v‖ = ‖v‖ :=
   ReproducingModel.norm_transport _ _ v
 
-/-- The transport of Fock vectors transforms the inner product by `σ`. -/
+/-- The transport of Fock vectors transforms the inner product by {lean}`σ`. -/
 @[simp]
 theorem innerSL_realMap (v w : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁)) :
     ReproducingModel.innerSL (D.realMap v) (D.realMap w) = σ (ReproducingModel.innerSL v w) :=
@@ -467,7 +498,8 @@ theorem innerSL_realMap (v w : Fock.FockSpace (Fock.blockSign (InfinitePlace E) 
 theorem realMap_bijective : Function.Bijective D.realMap :=
   ReproducingModel.transport_bijective _ _
 
-/-- The transport of data respects the real insertion: `D_φ(v ⊗ f) = (σ ∘ v ∘ A) ⊗ D_φ f`. -/
+/-- The transport of data respects the real insertion:
+$`D_{\varphi}(v \otimes f) = (\sigma \circ v \circ A) \otimes D_{\varphi} f`. -/
 theorem map_realIntegrated (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₁))
     (f : W.spaceOfData s₁) :
     D.map (W.realIntegrated s₁ v f) = W.realIntegrated s (D.realMap v) (D.map f) := by

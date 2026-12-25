@@ -11,39 +11,45 @@ import TauCeti.FieldTheory.Galois.FixedField
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the primitive pair
 
-A CM type `Φ` on a number field `E` that is induced from two subfields `F₁` and `F₂` is induced
-from their intersection `F₁ ⊓ F₂`. Hence the primitive pair inducing `Φ` is unique: if `Φ` is
-induced from primitive types on `F` and on `F'`, it is induced from `F ⊓ F'`, and then the type
-on `F` is induced from `F ⊓ F'`, which forces `F ⊓ F' = F` by primitivity, and symmetrically.
+A CM type $`\Phi` on a number field $`E` that is induced from two subfields $`F_1` and $`F_2` is
+induced from their intersection $`F_1 \sqcap F_2`. Hence the primitive pair inducing $`\Phi` is
+unique: if $`\Phi` is induced from primitive types on $`F` and on $`F'`, it is induced from
+$`F \sqcap F'`, and then the type on $`F` is induced from $`F \sqcap F'`, which forces
+$`F \sqcap F' = F` by primitivity, and symmetrically.
 
-The intersection is handled in a Galois closure `N` of `E / ℚ`. Extend the embeddings of `E` to
-`N`, and fix one extension `φ'` of an embedding `φ`; the others are `φ' ∘ τ` for `τ ∈ Gal(N/ℚ)`.
-That `Φ` is induced from `F` says that whether `(φ' ∘ τ)|_E` lies in `Φ` does not change when `τ`
-is multiplied on the right by the fixing subgroup `H_F` of `F`. The set of right multipliers
-preserving membership is a subgroup, so it contains `H_{F₁} ⊔ H_{F₂}`, which is the fixing
-subgroup of `F₁ ⊓ F₂` by the Galois correspondence (`IntermediateField.fixingSubgroup_inf`). Two
-embeddings of `E` agreeing on `F₁ ⊓ F₂` have extensions differing by an element of
-`H_{F₁ ⊓ F₂}`, so they are both in `Φ` or both out.
+The intersection is handled in a Galois closure $`N` of $`E / \mathbb{Q}`. Extend the embeddings of
+$`E` to $`N`, and fix one extension $`\varphi'` of an embedding $`\varphi`; the others are
+$`\varphi' \circ \tau` for $`\tau \in \operatorname{Gal}(N/\mathbb{Q})`. That $`\Phi` is induced
+from $`F` says that whether $`(\varphi' \circ \tau)|_E` lies in $`\Phi` does not change when $`\tau`
+is multiplied on the right by the fixing subgroup $`H_F` of $`F`. The set of right multipliers
+preserving membership is a subgroup, so it contains $`H_{F_1} \sqcup H_{F_2}`, which is the fixing
+subgroup of $`F_1 \sqcap F_2` by the Galois correspondence
+({name}`IntermediateField.fixingSubgroup_inf`). Two embeddings of $`E` agreeing on $`F_1 \sqcap F_2`
+have extensions differing by an element of $`H_{F_1 \sqcap F_2}`, so they are both in $`\Phi` or
+both out.
 
 ## Main results
 
-* `TauCeti.CMType.comp_mem_iff_of_mem_fixingSubgroup_inf`: the Galois step, in a finite Galois
-  extension of `ℚ` containing `E`.
-* `TauCeti.CMType.exists_induced_inf_eq`: a CM type induced from `F₁` and from `F₂` is induced
-  from `F₁ ⊓ F₂`.
-* `TauCeti.CMType.le_of_isPrimitive_of_exists_induced_eq`: a subfield carrying a primitive type
-  that induces `Φ` lies in every subfield from which `Φ` is induced.
-* `TauCeti.CMType.existsUnique_isPrimitive_induced_eq`: the subfield of the primitive pair
+* {forward}`TauCeti.CMType.comp_mem_iff_of_mem_fixingSubgroup_inf`: the Galois step, in a finite
+  Galois extension of $`\mathbb{Q}` containing $`E`.
+* {forward}`TauCeti.CMType.exists_induced_inf_eq`: a CM type induced from $`F_1` and from $`F_2` is
+  induced from $`F_1 \sqcap F_2`.
+* {forward}`TauCeti.CMType.le_of_isPrimitive_of_exists_induced_eq`: a subfield carrying a primitive
+  type that induces $`\Phi` lies in every subfield from which $`\Phi` is induced.
+* {forward}`TauCeti.CMType.existsUnique_isPrimitive_induced_eq`: the subfield of the primitive pair
   inducing a CM type is unique; the primitive type on it is then unique by
-  `TauCeti.CMType.induced_algebraMap_injective`.
+  {name}`TauCeti.CMType.induced_algebraMap_injective`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.11, and Proposition 1.9, p.12.
+* J. S. Milne, _Complex Multiplication_, §1, p.11, and Proposition 1.9, p.12.
 -/
 
 public section
@@ -54,10 +60,11 @@ namespace TauCeti.CMType
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- **The Galois step.** Let `N / ℚ` be a finite Galois extension containing `E`, and `φ'` a
-complex embedding of `N`. If a CM type `Φ` on `E` is induced from `F₁` and from `F₂`, then an
-automorphism `σ` of `N` fixing the image of `F₁ ⊓ F₂` does not change whether the restriction of
-`φ' ∘ σ` to `E` lies in `Φ`. -/
+/-- *The Galois step.* Let $`N / \mathbb{Q}` be a finite Galois extension containing {lean}`E`, and
+{lean}`φ'` a complex embedding of {lean}`N`. If a CM type {lean}`Φ` on {lean}`E` is induced from
+{lean}`F₁` and from {lean}`F₂`, then an automorphism {lean}`σ` of {lean}`N` fixing the image of
+$`F_1 \sqcap F_2` does not change whether the restriction of $`\varphi' \circ \sigma` to {lean}`E`
+lies in {lean}`Φ`. -/
 theorem comp_mem_iff_of_mem_fixingSubgroup_inf {N : Type*} [Field N] [Algebra ℚ N] [Algebra E N]
     [IsScalarTower ℚ E N] [FiniteDimensional ℚ N] [IsGalois ℚ N] (Φ : CMType E)
     {F₁ F₂ : IntermediateField ℚ E} (h₁ : ∃ Φ₁ : CMType F₁, Φ₁.induced (algebraMap F₁ E) = Φ)
@@ -88,7 +95,7 @@ theorem comp_mem_iff_of_mem_fixingSubgroup_inf {N : Type*} [Field N] [Algebra �
   rw [one_mul] at key
   exact key
 
-/-- **A CM type induced from two subfields is induced from their intersection.** -/
+/-- *A CM type induced from two subfields is induced from their intersection.* -/
 theorem exists_induced_inf_eq (Φ : CMType E) {F₁ F₂ : IntermediateField ℚ E}
     (h₁ : ∃ Φ₁ : CMType F₁, Φ₁.induced (algebraMap F₁ E) = Φ)
     (h₂ : ∃ Φ₂ : CMType F₂, Φ₂.induced (algebraMap F₂ E) = Φ) :
@@ -122,8 +129,8 @@ theorem exists_induced_inf_eq (Φ : CMType E) {F₁ F₂ : IntermediateField ℚ
   rw [hσ, hψ', hφ'] at key
   exact key.symm
 
-/-- If `Φ` is induced from a subfield `F'` of `E`, a type on a subfield `F` inducing `Φ` is
-induced from `F ⊓ F'`, viewed as a subfield of `F`. -/
+/-- If {lean}`Φ` is induced from a subfield {lean}`F'` of {lean}`E`, a type on a subfield {lean}`F`
+inducing {lean}`Φ` is induced from $`F \sqcap F'`, viewed as a subfield of {lean}`F`. -/
 theorem exists_induced_restrict_inf_eq {Φ : CMType E} {F F' : IntermediateField ℚ E}
     {Φ₀ : CMType F} (hΦ₀ : Φ₀.induced (algebraMap F E) = Φ)
     (h' : ∃ Φ₁ : CMType F', Φ₁.induced (algebraMap F' E) = Φ) :
@@ -143,8 +150,8 @@ theorem exists_induced_restrict_inf_eq {Φ : CMType E} {F F' : IntermediateField
   rw [← hΦ₀, mem_induced, mem_induced, hφ, hψ] at key
   exact key
 
-/-- A subfield carrying a primitive CM type that induces `Φ` lies in every subfield from which
-`Φ` is induced. -/
+/-- A subfield carrying a primitive CM type that induces {lean}`Φ` lies in every subfield from which
+{lean}`Φ` is induced. -/
 theorem le_of_isPrimitive_of_exists_induced_eq {Φ : CMType E} {F F' : IntermediateField ℚ E}
     {Φ₀ : CMType F} (hΦ₀ : Φ₀.induced (algebraMap F E) = Φ) (hprim : Φ₀.IsPrimitive)
     (h' : ∃ Φ₁ : CMType F', Φ₁.induced (algebraMap F' E) = Φ) : F ≤ F' := by
@@ -155,9 +162,9 @@ theorem le_of_isPrimitive_of_exists_induced_eq {Φ : CMType E} {F F' : Intermedi
     htop ▸ IntermediateField.mem_top
   exact (IntermediateField.mem_inf.mp ((IntermediateField.mem_restrict _ _).mp this)).2
 
-/-- **Uniqueness of the primitive pair.** A CM type on a number field is induced from a primitive
+/-- *Uniqueness of the primitive pair.* A CM type on a number field is induced from a primitive
 CM type on exactly one subfield. The primitive type on that subfield is unique as well, by
-`TauCeti.CMType.induced_algebraMap_injective`. -/
+{name}`TauCeti.CMType.induced_algebraMap_injective`. -/
 theorem existsUnique_isPrimitive_induced_eq (Φ : CMType E) :
     ∃! F : IntermediateField ℚ E, ∃ Φ₀ : CMType F,
       Φ₀.induced (algebraMap F E) = Φ ∧ Φ₀.IsPrimitive := by

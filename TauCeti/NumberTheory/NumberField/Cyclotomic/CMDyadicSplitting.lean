@@ -15,18 +15,20 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Coset
 import TauCeti.Data.ZMod.Units
 
+set_option doc.verso true
+
 /-!
 # A dyadic criterion for splitting in CM cyclotomic subfields
 
-An odd character taking the value `-1` at a prime `p` forces any Frobenius power representing
+An odd character taking the value $`-1` at a prime $`p` forces any Frobenius power representing
 complex conjugation to have odd exponent. If the field also contains the real cyclotomic
-subfield at a dyadic level, such a power cannot represent conjugation unless `p` is a sign at
-that dyadic level. This argument permits ramification at `p` in the CM field.
+subfield at a dyadic level, such a power cannot represent conjugation unless $`p` is a sign at
+that dyadic level. This argument permits ramification at $`p` in the CM field.
 
 For the cyclic-host splitting argument see Levent Alpöge's formalization of the Riemann
-hypothesis for Dirichlet L-functions, `UpperTheory.Top.IsChiField` in
-`Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+hypothesis for Dirichlet L-functions, the external declaration UpperTheory.Top.IsChiField in
+the file Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -36,8 +38,8 @@ open scoped Pointwise
 
 namespace TauCeti.IsCyclotomicExtension.Rat
 
-/-- An odd character `χ` of level `m` with `χ p = -1` is trivial on the class of `-u`, for a unit
-`u` reducing to `p ^ i` at level `m`, only when `i` is odd. -/
+/-- An odd character {lean}`χ` of level {lean}`m` with {lean}`χ p = -1` is trivial on the class of
+$`-u`, for a unit {lean}`u` reducing to $`p^i` at level {lean}`m`, only when {lean}`i` is odd. -/
 private theorem odd_of_changeLevel_neg_eq_one {N m p i : ℕ} (hm : m ∣ N) (hpm : p.Coprime m)
     (χ : DirichletCharacter ℂ m) (hodd : χ (-1) = -1) (hpχ : χ p = -1) {u : (ZMod N)ˣ}
     (hu : ZMod.unitsMap hm u = ZMod.unitOfCoprime p hpm ^ i)
@@ -54,10 +56,11 @@ private theorem odd_of_changeLevel_neg_eq_one {N m p i : ℕ} (hm : m ∣ N) (hp
 variable {N : ℕ} [NeZero N] {L : Type*} [Field L] [NumberField L]
   [_root_.IsCyclotomicExtension {N} ℚ L]
 
-/-- Suppose `E` contains the real cyclotomic subfield of level `2^(n+1)` and its character group
-contains the lift of a character of level `m` taking the value `-1` at both `-1` and `p`. Then
-the prime below `Q` in the maximal real subfield of `E` splits in `E` whenever `p` is not a sign
-modulo `2^(n+1)`. The prime `p` need not be prime to the ambient cyclotomic level. -/
+/-- Suppose {lean}`E` contains the real cyclotomic subfield of level $`2^{n+1}` and its character
+group contains the lift of a character of level {lean}`m` taking the value $`-1` at both $`-1` and
+{lean}`p`. Then the prime below {lean}`Q` in the maximal real subfield of {lean}`E` splits in
+{lean}`E` whenever {lean}`p` is not a sign modulo $`2^{n+1}`. The prime {lean}`p` need not be prime
+to the ambient cyclotomic level. -/
 theorem ncard_primesOver_under_eq_two_of_dyadic_of_odd_character
     {n m p : ℕ} [Fact p.Prime] (h₂ : 2 ^ (n + 1) ∣ N) (hm : m ∣ N)
     (hp₂ : p ≠ 2) (E : IntermediateField ℚ L)

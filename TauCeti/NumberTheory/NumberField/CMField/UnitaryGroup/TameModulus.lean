@@ -9,32 +9,43 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Determinant
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Basic
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.TameModulus
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters of the CM norm-one torus on determinants of `K₀`
+# Characters of the CM norm-one torus on determinants of $`K_0`
 
-Let `E` be a CM field with CM type `Φ`, `U` the ideles of `E` of norm one to the maximal real
-subfield, and `K₀ = G_f ∩ GL_n(Ô)` the integral points of the finite adelic unitary group. The
-determinant of `g ∈ G_f`, with infinite components `1`, is a point of `U`
-(`TauCeti.finiteAdelicUnitaryGroup.detNormOne`).
+Let $`E` be a CM field with CM type $`\Phi`, $`U` the ideles of $`E` of norm one to the maximal real
+subfield, and $`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` the integral points of the finite
+adelic unitary group. The determinant of $`g \in G_f`, with infinite components $`1`, is a point of
+$`U` ({name}`TauCeti.finiteAdelicUnitaryGroup.detNormOne`).
 
-If `ν : U → S¹` has weight `e` and tame part `ψ` on a finite set `Q` of places, then for `k ∈ K₀`,
-`ν(det k) = ∏_{v ∈ Q} ψ_v(det(k mod v))`. If `ν` is tame for an ideal `𝔪` with character `χ`
-(`TauCeti.CMType.IsTameFor`), then `ν(det k) = χ(det(k mod 𝔪))`.
+If $`\nu : U \to S^1` has weight $`e` and tame part $`\psi` on a finite set $`Q` of places, then for
+$`k \in K_0`, $`\nu(\det k) = \prod_{v \in Q} \psi_v(\det(k \bmod v))`. If $`\nu` is tame for an
+ideal $`\mathfrak{m}` with character $`\chi` ({name}`TauCeti.CMType.IsTameFor`), then
+$`\nu(\det k) = \chi(\det(k \bmod \mathfrak{m}))`.
 
 ## Main results
 
-* `TauCeti.CMType.HasWeightTamePart.apply_detNormOne`: `ν(det k) = ∏_{v ∈ Q} ψ_v(det(k mod v))`.
-* `TauCeti.CMType.IsTameFor.apply_detNormOne`: `ν(det k) = χ(det(k mod 𝔪))`.
+* {forward}`TauCeti.CMType.HasWeightTamePart.apply_detNormOne`:
+  $`\nu(\det k) = \prod_{v \in Q} \psi_v(\det(k \bmod v))`.
+* {forward}`TauCeti.CMType.IsTameFor.apply_detNormOne`:
+  $`\nu(\det k) = \chi(\det(k \bmod \mathfrak{m}))`.
 
 ## References
 
-* Ported from `New.AutChar.HasWeight.apply_det_eq_charOfTamePart` and
-  `New.Exchange.IsTameFor.apply_det` in `src/Lib/ClassField/HeckeCharacter/TameModulus.lean`,
-  with the determinant formula of `New.AutChar.HasWeight.apply_det_eq_prod` in
-  `src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean`, of
+* Ported from the source's lemma expressing a weighted automorphic character on determinants through
+  the character of its tame part and the source's lemma on tame characters applied to determinants
+  in [src/Lib/ClassField/HeckeCharacter/TameModulus.lean][TameModulus], with the determinant formula
+  of the source's lemma writing a weighted automorphic character on determinants as a product over
+  places in [src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean][SplitTameCharacters], of
   [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
-  at `bc0e48a9c6` (Apache 2.0), which descends from lsernau/grh-lean.
+  at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from lsernau/grh-lean.
+
+[TameModulus]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeCharacter/TameModulus.lean
+[SplitTameCharacters]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -54,8 +65,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
 local notation "U" => MonoidHom.ker
   (ContinuousMonoidHom.toMonoidHom (ideleNormMap (maximalRealSubfield E) E))
 
-/-- **Characters on determinants of `K₀`.** If `ν` has weight `e` and tame part `ψ` on `Q`, then
-for `k ∈ K₀`, `ν(det k) = ∏_{v ∈ Q} ψ_v(det(k mod v))`. -/
+/-- *Characters on determinants of $`K_0`.* If {lean}`ν` has weight {lean}`e` and tame part
+{lean}`ψ` on {lean}`Q`, then for $`k \in K_0`,
+$`\nu(\det k) = \prod_{v \in Q} \psi_v(\det(k \bmod v))`. -/
 theorem HasWeightTamePart.apply_detNormOne {Q : Finset (HeightOneSpectrum (𝓞 E))}
     {e : InfinitePlace E → ℤ}
     {ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle}
@@ -83,9 +95,10 @@ variable {𝔪 : Ideal (𝓞 E)}
     Circle} {d : InfinitePlace E → ℤ}
   {χ : (𝓞 E ⧸ 𝔪)ˣ →* Circle}
 
-/-- **Tame characters on determinants of `K₀`.** If `ν` is tame for `𝔪` with character `χ`, then
-`ν(det k) = χ(det(k mod 𝔪))` for `k ∈ K₀`, where `k mod 𝔪` is read in `GL_n(𝓞_E ⧸ 𝔪)` through
-`𝓞_E ⧸ 𝔪 ≃ Ô ⧸ 𝔪Ô`. -/
+/-- *Tame characters on determinants of $`K_0`.* If {lean}`ν` is tame for {lean}`𝔪` with character
+{lean}`χ`, then $`\nu(\det k) = \chi(\det(k \bmod \mathfrak{m}))` for $`k \in K_0`, where
+$`k \bmod \mathfrak{m}` is read in $`\operatorname{GL}_n(\mathcal{O}_E / \mathfrak{m})` through
+$`\mathcal{O}_E / \mathfrak{m} \simeq \hat{O} / \mathfrak{m}\hat{O}`. -/
 theorem apply_detNormOne (h : Φ.IsTameFor 𝔪 ν d χ) (k : integralAdelicUnitaryGroup E ι) :
     ν (detNormOne E ι k) =
       χ (Units.map (FiniteAdeleRing.quotientEquivQuotientCompletedIdeal E h.ne_bot).symm.toMonoidHom

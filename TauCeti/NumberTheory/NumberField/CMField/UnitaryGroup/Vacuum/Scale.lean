@@ -8,78 +8,97 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.Combination
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FiniteThetaBound
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.StandardTheta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vacuum scales
 
-Let `W` be Weil data for a CM type of a CM field `E`, `s : n → ℤˣ` a signature, `vac` the vacuum
-of the space of data `𝒮(V)` and `θ : 𝒮(V) → ℂ` a continuous complex-linear functional, in the
-construction a theta functional. The *values* of a datum `f` are its theta values
-`θ(ϱ(finVec x) f)` at the finite points `finVec x` (archimedean part `0`, finite part `α x`). A
-*vacuum scale* for `θ` with constants `C` and `q₁` is a nonzero `c : ℂ` such that every value
-`c * θ(ϱ(finVec x) vac)` is an algebraic integer whose conjugates under the automorphisms of `ℂ`
-all have absolute value at most `exp (C * q₁ ^ 2)`. `IsVacuumScale` accepts any continuous
-complex-linear `θ`; only the nonvanishing theorem requires `θ` to be a theta functional
-(`ReproducingModel.IsThetaFunctional`), and for `θ = 0` every nonzero `c` is a scale.
+Let $`W` be Weil data for a CM type of a CM field $`E`, $`s : n \to \mathbb{Z}^x` a signature,
+$`\operatorname{vac}` the vacuum of the space of data $`\mathcal{S}(V)` and
+$`\theta : \mathcal{S}(V) \to \mathbb{C}` a continuous complex-linear functional, in the
+construction a theta functional. The _values_ of a datum $`f` are its theta values
+$`\theta(\varrho(\operatorname{finVec}(x)) f)` at the finite points $`\operatorname{finVec}(x)`
+(archimedean part $`0`, finite part $`\alpha x`). A _vacuum scale_ for $`\theta` with constants $`C`
+and $`q_1` is a nonzero $`c : \mathbb{C}` such that every value
+$`c \cdot \theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac})` is an algebraic integer
+whose conjugates under the automorphisms of $`\mathbb{C}` all have absolute value at most
+$`\exp (C \cdot q_1^2)`. {forward (full := TauCeti.WeilData.IsVacuumScale)}`IsVacuumScale` accepts
+any continuous complex-linear $`\theta`; only the nonvanishing theorem requires $`\theta` to be a
+theta functional
+({name (full := TauCeti.ReproducingModel.IsThetaFunctional)}`ReproducingModel.IsThetaFunctional`),
+and for $`\theta = 0` every nonzero $`c` is a scale.
 
-`IsVacuumScale` checks one level `q₁` at a time. The construction that uses it fixes a theta
-functional of the standard line and needs, at every level `q₁`, a vacuum scale for one common
-constant `C`, depending only on the fixed parameters; a vacuum scale at each level, each for its
-own constant, does not by itself give such a common constant. A theta functional
-is unique only up to a scalar, and the scalar changes which `c` are scales, so `θ` is part of the
-data. In rank one the values of the integral vacuum `vac° = c • vac` are exactly the values
-`c * θ(ϱ(finVec x) vac)`, so a vacuum scale makes them integral and bounded.
+{forward (full := TauCeti.WeilData.IsVacuumScale)}`IsVacuumScale` checks one level $`q_1` at a time.
+The construction that uses it fixes a theta functional of the standard line and needs, at every
+level $`q_1`, a vacuum scale for one common constant $`C`, depending only on the fixed parameters; a
+vacuum scale at each level, each for its own constant, does not by itself give such a common
+constant. A theta functional is unique only up to a scalar, and the scalar changes which $`c` are
+scales, so $`\theta` is part of the data. In rank one the values of the integral vacuum
+$`\operatorname{vac}^\circ = c \bullet \operatorname{vac}` are exactly the values
+$`c \cdot \theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac})`, so a vacuum scale makes
+them integral and bounded.
 
-Requiring the bound for every automorphism of `ℂ` implies it over the reflex field; the two
-conditions agree when that field has a single infinite place, as every automorphism of `ℂ` then has
-the absolute values of one over it (`RingEquiv.exists_algEquiv_complex_norm_eq`). The values are
-required to be algebraic integers (`IsIntegral ℤ`); for an algebraic number `z` this is
-integrality of `z` under every embedding of `ℚ(z)` into an algebraic closure of `ℚ_p`, for every
-prime `p`.
+Requiring the bound for every automorphism of $`\mathbb{C}` implies it over the reflex field; the
+two conditions agree when that field has a single infinite place, as every automorphism of
+$`\mathbb{C}` then has the absolute values of one over it
+({name (scope := "TauCeti.NumberTheory.NumberField.InfinitePlace.NormPreservingLift")}`RingEquiv.exists_algEquiv_complex_norm_eq`).
+The values are required to be algebraic integers ({lean}`IsIntegral ℤ (A := ℂ)`); for an algebraic
+number $`z` this is integrality of $`z` under every embedding of $`\mathbb{Q}(z)` into an algebraic
+closure of $`\mathbb{Q}_p`, for every prime $`p`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.IsVacuumScale W θ C q₁ c`: `c` is a vacuum scale for `θ` with constants `C`
-  and `q₁`.
+* {forward_lean}`TauCeti.WeilData.IsVacuumScale W θ C q₁ c`: $`c` is a vacuum scale for
+  $`\theta` with constants $`C` and $`q_1`.
 
 ## Main results
 
-* `TauCeti.WeilData.IsVacuumScale.mono`: the bound can be raised.
-* `TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum`: every translate `θ(ϱ(y) vac°)` of the
-  integral vacuum is `c ^ #n` times that of the vacuum; in rank one
-  (`TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum_of_card_eq_one`) they are the scaled
-  values.
-* `TauCeti.WeilData.exists_apply_dataHeisenbergRep_finVec_integralVacuum_ne_zero`: for a theta
-  functional and `c ≠ 0`, some value of the integral vacuum is nonzero, in every rank.
-* `TauCeti.WeilData.isVacuumScale_iff_of_card_eq_one`: in rank one, a vacuum scale is a nonzero `c`
-  for which the values of the integral vacuum are integral, with bounded conjugates.
-* `TauCeti.WeilData.IsVacuumScale.isIntegral_integralVacuum`,
-  `TauCeti.WeilData.IsVacuumScale.norm_integralVacuum_le`: in rank one the values of the integral
-  vacuum of a vacuum scale are integral, with conjugates at most `exp (C * q₁ ^ 2)`.
-* `TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum_eq_prod`,
-  `TauCeti.WeilData.IsVacuumScale.isIntegral_integralVacuum_of_eq_prod`,
-  `TauCeti.WeilData.IsVacuumScale.norm_integralVacuum_le_of_eq_prod`: when `θ(ϱ(y) vac)` factors as
-  a product `∏ i, f i`, `θ(ϱ(y) vac°)` factors as `∏ i, c * f i`; in particular, when the values
-  at `finVec x` factor coordinatewise over a functional `θ₁` with vacuum scale `c`, the values of
-  `vac°` are algebraic integers with conjugates at most `exp (C * q₁ ^ 2) ^ #n`.
-* `TauCeti.WeilData.IsVacuumScale.exists_isThetaFunctional_standard_integralVacuum`: on the
-  standard space of rank `#n`, a rank-one vacuum scale gives a theta functional for which the
-  integral vacuum has product values, integral values, conjugate bound `exp (C * q₁ ^ 2) ^ #n`,
+* {forward}`TauCeti.WeilData.IsVacuumScale.mono`: the bound can be raised.
+* {forward}`TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum`: every translate
+  $`\theta(\varrho(y) \operatorname{vac}^\circ)` of the integral vacuum is $`c^{\#n}` times that of
+  the vacuum; in rank one
+  ({forward}`TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum_of_card_eq_one`) they are the
+  scaled values.
+* {forward}`TauCeti.WeilData.exists_apply_dataHeisenbergRep_finVec_integralVacuum_ne_zero`: for a
+  theta functional and $`c \ne 0`, some value of the integral vacuum is nonzero, in every rank.
+* {forward}`TauCeti.WeilData.isVacuumScale_iff_of_card_eq_one`: in rank one, a vacuum scale is a
+  nonzero $`c` for which the values of the integral vacuum are integral, with bounded conjugates.
+* {forward}`TauCeti.WeilData.IsVacuumScale.isIntegral_integralVacuum`,
+  {forward}`TauCeti.WeilData.IsVacuumScale.norm_integralVacuum_le`: in rank one the values of the
+  integral vacuum of a vacuum scale are integral, with conjugates at most $`\exp (C \cdot q_1^2)`.
+* {forward}`TauCeti.WeilData.apply_dataHeisenbergRep_integralVacuum_eq_prod`,
+  {forward}`TauCeti.WeilData.IsVacuumScale.isIntegral_integralVacuum_of_eq_prod`,
+  {forward}`TauCeti.WeilData.IsVacuumScale.norm_integralVacuum_le_of_eq_prod`: when
+  $`\theta(\varrho(y) \operatorname{vac})` factors as a product $`\prod_i f(i)`,
+  $`\theta(\varrho(y) \operatorname{vac}^\circ)` factors as $`\prod_i c \cdot f(i)`; in particular,
+  when the values at $`\operatorname{finVec}(x)` factor coordinatewise over a functional $`\theta_1`
+  with vacuum scale $`c`, the values of $`\operatorname{vac}^\circ` are algebraic integers with
+  conjugates at most $`\exp(C \cdot q_1^2)^{\#n}`.
+* {forward}`TauCeti.WeilData.IsVacuumScale.exists_isThetaFunctional_standard_integralVacuum`: on the
+  standard space of rank $`\#n`, a rank-one vacuum scale gives a theta functional for which the
+  integral vacuum has product values, integral values, conjugate bound $`\exp(C \cdot q_1^2)^{\#n}`,
   and a nonzero value.
 
 ## Provenance
 
-Adapted from `New.Parameters.IsVacuumScale`, `New.Parameters.intVacuum`,
-`New.Parameters.intVacuum_finVec_eq_prod`, `New.Parameters.norm_intVacuum_le_one`,
-`New.Parameters.norm_ringEquiv_intVacuum_le`, and `New.Parameters.exists_intVacuum_ne_zero` in
-`grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), where the last four declarations are the sources of the
-rank-`n` product, integrality, conjugate-bound, and nonvanishing results here. There the theta
-functional of the standard line is fixed, integrality is stated through `p`-adic embeddings and
-conjugates are taken over the reflex field; here the theta functional and the signature are
-parameters, integrality is `IsIntegral ℤ` and conjugates are taken under all automorphisms of `ℂ`.
-The existence of a vacuum scale with `C` independent of the level is not proved here.
+Adapted from the source's vacuum-scale predicate, the source's integral vacuum, the source's product
+formula for the integral vacuum at finite points, the source's integrality bound for the integral
+vacuum, the source's bound on the conjugates of the integral vacuum, and the source's nonvanishing
+lemma for the integral vacuum in
+[grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean][IntegralVacuum] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), where the last four declarations are the sources of the rank-$`n` product, integrality,
+conjugate-bound, and nonvanishing results here. There the theta functional of the standard line is
+fixed, integrality is stated through $`p`-adic embeddings and conjugates are taken over the reflex
+field; here the theta functional and the signature are parameters, integrality is
+{lean}`IsIntegral ℤ (A := ℂ)` and conjugates are taken under all automorphisms of $`\mathbb{C}`. The
+existence of a vacuum scale with $`C` independent of the level is not proved here.
+
+[IntegralVacuum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -94,10 +113,11 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
 
-/-- **Vacuum scales.** `c` is a vacuum scale for the functional `θ` with constants `C` and `q₁`
-if `c ≠ 0` and every value `c * θ(ϱ(finVec x) vac)` of the scaled vacuum at a finite point is an
-algebraic integer whose conjugates under all automorphisms of `ℂ` have absolute value at most
-`exp (C * q₁ ^ 2)`. -/
+/-- *Vacuum scales.* {lean}`c` is a vacuum scale for the functional {lean}`θ` with constants
+{lean}`C` and {lean}`q₁` if $`c \ne 0` and every value
+$`c \cdot \theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac})` of the scaled vacuum at a
+finite point is an algebraic integer whose conjugates under all automorphisms of $`\mathbb{C}` have
+absolute value at most $`\exp (C \cdot q_1^2)`. -/
 structure IsVacuumScale (θ : W.spaceOfData s →L[ℂ] ℂ) (C q₁ : ℝ) (c : ℂ) : Prop where
   ne_zero : c ≠ 0
   isIntegral (x : n → 𝔸ᶠ[E]) :
@@ -107,7 +127,7 @@ structure IsVacuumScale (θ : W.spaceOfData s →L[ℂ] ℂ) (C q₁ : ℝ) (c :
 
 variable {W} {θ : W.spaceOfData s →L[ℂ] ℂ} {C q₁ : ℝ} {c : ℂ}
 
-/-- A vacuum scale with constant `C` is one with any larger constant `C'`. -/
+/-- A vacuum scale with constant {lean}`C` is one with any larger constant {lean}`C'`. -/
 theorem IsVacuumScale.mono (hc : W.IsVacuumScale θ C q₁ c) {C' : ℝ} (hC : C ≤ C') :
     W.IsVacuumScale θ C' q₁ c where
   ne_zero := hc.ne_zero
@@ -116,8 +136,10 @@ theorem IsVacuumScale.mono (hc : W.IsVacuumScale θ C q₁ c) {C' : ℝ} (hC : C
     mul_le_mul_of_nonneg_right hC (sq_nonneg q₁)
 
 variable (W) in
-/-- **The translates of the integral vacuum**: for every adelic vector `y`, the value
-`θ(ϱ(y) vac°)` of the integral vacuum `vac° = c ^ #n • vac` is `c ^ #n * θ(ϱ(y) vac)`. -/
+/-- *The translates of the integral vacuum*: for every adelic vector {lean}`y`, the value
+$`\theta(\varrho(y) \operatorname{vac}^\circ)` of the integral vacuum
+$`\operatorname{vac}^\circ = c^{\#n} \bullet \operatorname{vac}` is
+$`c^{\#n} \cdot \theta(\varrho(y) \operatorname{vac})`. -/
 @[simp]
 theorem apply_dataHeisenbergRep_integralVacuum (θ : W.spaceOfData s →L[ℂ] ℂ) (c : ℂ)
     (y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
@@ -126,17 +148,19 @@ theorem apply_dataHeisenbergRep_integralVacuum (θ : W.spaceOfData s →L[ℂ] �
   simp only [integralVacuum_def, map_smul, smul_eq_mul]
 
 variable (W) in
-/-- **The translates of the integral vacuum in rank one**: for a signature of rank one and every
-adelic vector `y`, the value `θ(ϱ(y) vac°)` of the integral vacuum `vac° = c • vac` is
-`c * θ(ϱ(y) vac)`. -/
+/-- *The translates of the integral vacuum in rank one*: for a signature of rank one and every
+adelic vector {lean}`y`, the value $`\theta(\varrho(y) \operatorname{vac}^\circ)` of the integral
+vacuum $`\operatorname{vac}^\circ = c \bullet \operatorname{vac}` is
+$`c \cdot \theta(\varrho(y) \operatorname{vac})`. -/
 theorem apply_dataHeisenbergRep_integralVacuum_of_card_eq_one (hn : Fintype.card n = 1)
     (θ : W.spaceOfData s →L[ℂ] ℂ) (c : ℂ) (y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
     θ (W.dataHeisenbergRep s y (W.integralVacuum c s)) =
       c * θ (W.dataHeisenbergRep s y (W.dataVacuum s)) := by
   simp only [apply_dataHeisenbergRep_integralVacuum, hn, pow_one]
 
-/-- **The integral vacuum has a nonzero value**: for `c ≠ 0` and a theta functional `θ` of `Λ_V`,
-some value `θ(ϱ(finVec x) vac°)` of the integral vacuum `vac° = c ^ #n • vac` is nonzero. -/
+/-- *The integral vacuum has a nonzero value*: for $`c \ne 0` and a theta functional {lean}`θ` of
+$`\Lambda_V`, some value $`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac}^\circ)` of
+the integral vacuum $`\operatorname{vac}^\circ = c^{\#n} \bullet \operatorname{vac}` is nonzero. -/
 theorem exists_apply_dataHeisenbergRep_finVec_integralVacuum_ne_zero (hc : c ≠ 0)
     {V : FramedHermitianSpace E s}
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)}
@@ -153,7 +177,7 @@ theorem IsVacuumScale.isIntegral_integralVacuum (hn : Fintype.card n = 1)
   exact hc.isIntegral x
 
 /-- In rank one, the conjugates of the values of the integral vacuum of a vacuum scale have
-absolute value at most `exp (C * q₁ ^ 2)`. -/
+absolute value at most $`\exp (C \cdot q_1^2)`. -/
 theorem IsVacuumScale.norm_integralVacuum_le (hn : Fintype.card n = 1)
     (hc : W.IsVacuumScale θ C q₁ c) (σ : ℂ ≃+* ℂ) (x : n → 𝔸ᶠ[E]) :
     ‖σ (θ (W.dataHeisenbergRep s (W.finVec x) (W.integralVacuum c s)))‖ ≤
@@ -161,9 +185,10 @@ theorem IsVacuumScale.norm_integralVacuum_le (hn : Fintype.card n = 1)
   rw [apply_dataHeisenbergRep_integralVacuum_of_card_eq_one W hn]
   exact hc.norm_le σ x
 
-/-- **Vacuum scales in rank one**: for a signature of rank one, `c` is a vacuum scale for `θ` if
-and only if `c ≠ 0` and the values `θ(ϱ(finVec x) vac°)` of the integral vacuum are algebraic
-integers whose conjugates have absolute value at most `exp (C * q₁ ^ 2)`. -/
+/-- *Vacuum scales in rank one*: for a signature of rank one, {lean}`c` is a vacuum scale for
+{lean}`θ` if and only if $`c \ne 0` and the values
+$`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac}^\circ)` of the integral vacuum are
+algebraic integers whose conjugates have absolute value at most $`\exp (C \cdot q_1^2)`. -/
 theorem isVacuumScale_iff_of_card_eq_one (hn : Fintype.card n = 1) :
     W.IsVacuumScale θ C q₁ c ↔ c ≠ 0 ∧
       (∀ x, IsIntegral ℤ (θ (W.dataHeisenbergRep s (W.finVec x) (W.integralVacuum c s)))) ∧
@@ -175,7 +200,8 @@ theorem isVacuumScale_iff_of_card_eq_one (hn : Fintype.card n = 1) :
 
 /-! ### Product functionals and standard spaces of arbitrary rank -/
 
-/-- If `θ(ϱ(y) vac)` factors as a product `∏ i, f i`, then `θ(ϱ(y) vac°)` is `∏ i, c * f i`. -/
+/-- If $`\theta(\varrho(y) \operatorname{vac})` factors as a product {lean}`∏ i, f i`, then
+$`\theta(\varrho(y) \operatorname{vac}^\circ)` is {lean}`∏ i, c * f i`. -/
 theorem apply_dataHeisenbergRep_integralVacuum_eq_prod
     {y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])} {f : n → ℂ}
     (hprod : θ (W.dataHeisenbergRep s y (W.dataVacuum s)) = ∏ i : n, f i) :
@@ -188,8 +214,9 @@ section Product
 variable {k : Type*} [Fintype k] [DecidableEq k] {s₁ : k → ℤˣ}
   {θ₁ : W.spaceOfData s₁ →L[ℂ] ℂ}
 
-/-- If `θ(ϱ(finVec x) vac)` factors coordinatewise over a functional `θ₁` with vacuum scale `c`,
-then `θ(ϱ(finVec x) vac°)` is an algebraic integer. -/
+/-- If $`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac})` factors coordinatewise over a
+functional {lean}`θ₁` with vacuum scale {lean}`c`, then
+$`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac}^\circ)` is an algebraic integer. -/
 theorem IsVacuumScale.isIntegral_integralVacuum_of_eq_prod (hc : W.IsVacuumScale θ₁ C q₁ c)
     {x : n → 𝔸ᶠ[E]}
     (hprod : θ (W.dataHeisenbergRep s (W.finVec x) (W.dataVacuum s)) =
@@ -198,9 +225,10 @@ theorem IsVacuumScale.isIntegral_integralVacuum_of_eq_prod (hc : W.IsVacuumScale
   rw [apply_dataHeisenbergRep_integralVacuum_eq_prod hprod]
   exact IsIntegral.prod _ fun i _ ↦ hc.isIntegral _
 
-/-- If `θ(ϱ(finVec x) vac)` factors coordinatewise over a functional `θ₁` with vacuum scale `c`,
-then every conjugate of `θ(ϱ(finVec x) vac°)` has absolute value at most
-`exp (C * q₁ ^ 2) ^ #n`. -/
+/-- If $`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac})` factors coordinatewise over a
+functional {lean}`θ₁` with vacuum scale {lean}`c`, then every conjugate of
+$`\theta(\varrho(\operatorname{finVec}(x)) \operatorname{vac}^\circ)` has absolute value at most
+$`\exp(C \cdot q_1^2)^{\#n}`. -/
 theorem IsVacuumScale.norm_integralVacuum_le_of_eq_prod (hc : W.IsVacuumScale θ₁ C q₁ c)
     {x : n → 𝔸ᶠ[E]}
     (hprod : θ (W.dataHeisenbergRep s (W.finVec x) (W.dataVacuum s)) =
@@ -214,12 +242,14 @@ theorem IsVacuumScale.norm_integralVacuum_le_of_eq_prod (hc : W.IsVacuumScale θ
 
 end Product
 
-/-- **The integral vacuum on the standard space of rank `#n`**: for a vacuum scale `c` of a
-rank-one theta functional `θ₁` of `FramedHermitianSpace.standard E k` (`#k = 1`), there is a
-theta functional `θ` of `FramedHermitianSpace.standard E n` for which the values of the integral
-vacuum `vac° = c ^ #n • vac` at finite points factor as
-`∏ i, c * θ₁(ϱ(finVec (x i)) vac₁)`, are algebraic integers, have conjugates under all
-automorphisms of `ℂ` bounded by `exp (C * q₁ ^ 2) ^ #n`, and do not all vanish. -/
+/-- *The integral vacuum on the standard space of rank $`\#n`*: for a vacuum scale {lean}`c` of a
+rank-one theta functional {lean}`θ₁` of {lean}`FramedHermitianSpace.standard E k`
+({lean}`Fintype.card k = 1`), there is a theta functional $`\theta` of
+{lean}`FramedHermitianSpace.standard E n` for which the values of the integral vacuum
+$`\operatorname{vac}^\circ = c^{\#n} \bullet \operatorname{vac}` at finite points factor as
+$`\prod_i c \cdot \theta_1(\varrho(\operatorname{finVec}(x(i))) \operatorname{vac}_1)`, are
+algebraic integers, have conjugates under all automorphisms of $`\mathbb{C}` bounded by
+$`\exp(C \cdot q_1^2)^{\#n}`, and do not all vanish. -/
 theorem IsVacuumScale.exists_isThetaFunctional_standard_integralVacuum
     {k : Type*} [Fintype k] [DecidableEq k] (hk : Fintype.card k = 1)
     {ν₁ : Measure (((k → InfiniteAdeleRing E) × (k → 𝔸ᶠ[E])) ⧸

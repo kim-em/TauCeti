@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.ShortPair
 
+set_option doc.verso true
+
 /-!
 # Absolute sums in the short pair estimate
 
@@ -17,12 +19,16 @@ are the theta values of the rational matrix slices.
 
 ## Attribution
 
-The phase argument is motivated by the theta application in
-`New.Space.Splitting.exists_tsum_thetaTerm_schrodingerOp_le` and its short pair construction
-`exists_isShortPair_sum_homSlice` in `src/Lib/Weil/DualPair/ThetaIntegrals.lean` (lines 239–317)
-of https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). Here the family is arbitrary, the short
-pairs are inputs and the bound retains the moment and height exponents of the scalar estimate.
+The phase argument is motivated by the theta application in the source's theta-sum bound for the
+Schrödinger operator and its short pair construction the source's auxiliary lemma constructing a
+short pair from a sum of hom slices in [src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals]
+(lines 239–317) of https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). Here the family is arbitrary, the short pairs are inputs and
+the bound retains the moment and height exponents of the scalar estimate.
+
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -48,13 +54,13 @@ variable [DecidableEq (InfinitePlace E)] {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRo
   (h₇ : IsPrimitiveRoot ζ₇ 7) (a b : normOneAutomorphicCharacters E)
   {P : Set (HeightOneSpectrum (𝓞 E))}
 
-/-- **Short pair decay for a family of linear forms.** Suppose `ρ ≥ 1`, `H > 0`, the moment
-`M_{N+A}(v)` is finite and every finite sum of `‖ℓᵢ(ω(g,h) f)‖` is at most `Y ‖f‖ (ρ H)^A`.
-For `H > 2` suppose each finite combination with coefficients of modulus one admits a short
-pair of size at most `2 Z ρ / H`. The pair may depend on the finite set and the coefficients.
-Then the values are absolutely summable on every input, and
-`(∑ᵢ ‖ℓᵢ(ω(g,h)(v ⊗ Ψ·f₀))‖) H^N ≤ C M_{N+A}(v) ρ^(N+2A)`,
-where `C` is independent of `S, T, v, g, h, ℓ, ρ, H`. -/
+/-- *Short pair decay for a family of linear forms.* Suppose $`\rho \ge 1`, $`H > 0`, the moment
+$`M_{N+A}(v)` is finite and every finite sum of $`\|\mathcal{l}_i(\omega(g,h) f)\|` is at most
+$`Y \|f\| (\rho H)^A`. For $`H > 2` suppose each finite combination with coefficients of modulus one
+admits a short pair of size at most $`2 Z \rho / H`. The pair may depend on the finite set and the
+coefficients. Then the values are absolutely summable on every input, and
+$`\Bigl(\sum_i \|\mathcal{l}_i(\omega(g,h)(v \otimes \Psi \cdot f_0))\|\Bigr) H^N \le C\, M_{N+A}(v)\, \rho^{N+2A}`,
+where $`C` is independent of $`S, T, v, g, h, \mathcal{l}, \rho, H`. -/
 theorem exists_tsum_norm_apply_pairWeilRep_mul_pow_le
     (hc : indicatorOne (K := E) P * star (indicatorOne (K := E) P) = 0)
     {Ψ : (n' × n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove P Ψ)

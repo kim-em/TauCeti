@@ -8,67 +8,76 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AutomorphicFunction.Petersson
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta lifts
 
-Let `Θ = (ω, θ)` be a theta kernel for hermitian spaces `S` and `T` with adelic unitary groups
-`G(s)` and `G(t)`, and let `ν` be a finite measure on `G(s)`. The *theta lift* of a function `y`
-on `G(s)` with datum `φ` is the function
+Let $`\Theta = (\omega, \theta)` be a theta kernel for hermitian spaces $`S` and $`T` with adelic
+unitary groups $`G(s)` and $`G(t)`, and let $`\nu` be a finite measure on $`G(s)`. The _theta lift_
+of a function $`y` on $`G(s)` with datum $`\varphi` is the function
 
-  `L_φ y (h) = ∫ θ (ω (g, h) φ) y(g) dν(g)`
+  $`L_{\varphi} y(h) = \int \theta(\omega(g, h)\varphi)\, y(g)\, d\nu(g)`
 
-on `G(t)`. As for `TauCeti.adelicUnitaryGroup.petersson`, the measure is a parameter; it is meant
-to be the quotient measure of `Γ_S \ G(s)`, the cutoff measure `Γ_S.cutoffMeasure μ` of a Haar
-measure `μ`.
+on $`G(t)`. As for {name}`TauCeti.adelicUnitaryGroup.petersson`, the measure is a parameter; it is
+meant to be the quotient measure of $`\Gamma_S \backslash G(s)`, the cutoff measure
+$`\operatorname{cutoffMeasure}(\Gamma_S, \mu)` of a Haar measure $`\mu`.
 
-The kernel has moderate growth in both variables (`ThetaKernel.exists_norm_theta_omega_le`), so
-for `y` of rapid decay the integrand is bounded by `C ‖φ‖ ht_T(h) ^ A`. This makes the lift
-converge, depend continuously on `φ`, grow moderately in `h`, and lets Fubini's theorem exchange
-the two integrations in `∫ y' · L_φ y`.
+The kernel has moderate growth in both variables
+({name (full := TauCeti.FramedHermitianSpace.ThetaKernel.exists_norm_theta_omega_le)}`ThetaKernel.exists_norm_theta_omega_le`),
+so for $`y` of rapid decay the integrand is bounded by $`C \|\varphi\| ht_T(h)^A`. This makes the
+lift converge, depend continuously on $`\varphi`, grow moderately in $`h`, and lets Fubini's theorem
+exchange the two integrations in $`\int y' \cdot L_{\varphi} y`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.ThetaKernel.lift Θ ν φ y`: the theta lift `L_φ y` for the measure
-  `ν`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift` applied to Θ, ν, φ and y: the theta lift
+  $`L_{\varphi} y` for the measure $`\nu`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.ThetaKernel.lift_add`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.lift_smul`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.lift_add_datum`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.lift_smul_datum`: the lift is linear in the function
-  and in the datum, additivity holding for integrable integrands.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.integrable_theta_omega_mul`: for `y` of rapid decay,
-  the integrand of the lift is integrable.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.exists_continuousLinearMap_lift`: the values of the
-  lift are continuous linear forms `L_h` of the datum.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.continuous_lift`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.lift_rationalPoints_mul`,
-  `TauCeti.FramedHermitianSpace.ThetaKernel.hasModerateGrowth_lift`: the lift is continuous, left
-  invariant under `Γ_T`, and of moderate growth.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.lift_omega_comp_mul_right`: equivariance,
-  `L_{ω (k, k') φ} (g ↦ y (g k)) (h) = L_φ y (h k')` over `Γ_S \ G(s)`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.integrable_mul_theta_omega_mul`: integrability of
-  `(z, g) ↦ w(z) F(z) θ (ω (g, c z) φ) y(g)` for a third space, a function `w` of moderate growth
-  and a map `c` with `ht_T (c z) ≤ C ht_U(z)`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.integral_mul_lift_eq_integral_mul_swap_lift`:
-  transposition, `∫ y' · L_φ y = ∫ y · L^t_φ y'`, where `L^t` is the lift of `Θ.swap`.
-* `TauCeti.FramedHermitianSpace.ThetaKernel.petersson_lift`: the Petersson adjoint of the lift is
-  the descent `y' ↦ conj (L^t_φ (conj y'))`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_add`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_smul`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_add_datum`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_smul_datum`: the lift is linear in the
+  function and in the datum, additivity holding for integrable integrands.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.integrable_theta_omega_mul`: for $`y` of rapid
+  decay, the integrand of the lift is integrable.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.exists_continuousLinearMap_lift`: the values of
+  the lift are continuous linear forms $`L_h` of the datum.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.continuous_lift`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_rationalPoints_mul`,
+  {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.hasModerateGrowth_lift`: the lift is
+  continuous, left invariant under $`\Gamma_T`, and of moderate growth.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.lift_omega_comp_mul_right`: equivariance,
+  $`L_{\omega(k, k')\varphi}(g \mapsto y(g k))(h) = L_{\varphi} y(h k')` over
+  $`\Gamma_S \backslash G(s)`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.integrable_mul_theta_omega_mul`: integrability
+  of $`(z, g) \mapsto w(z) F(z) \theta(\omega(g, c(z))\varphi) y(g)` for a third space, a function
+  $`w` of moderate growth and a map $`c` with $`ht_T(c(z)) \le C\, ht_U(z)`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.integral_mul_lift_eq_integral_mul_swap_lift`:
+  transposition, $`\int y' \cdot L_{\varphi} y = \int y \cdot L^t_{\varphi} y'`, where $`L^t` is the
+  lift of the swapped kernel {name}`TauCeti.FramedHermitianSpace.ThetaKernel.swap` of $`\Theta`.
+* {forward}`TauCeti.FramedHermitianSpace.ThetaKernel.petersson_lift`: the Petersson adjoint of the
+  lift is the descent $`y' \mapsto \operatorname{conj}(L^t_{\varphi}(\operatorname{conj}(y')))`.
 
 ## Attribution
 
-Ported from `New.Space.lift`, `New.Space.ModerateWeight` and from
-`New.ThetaKernel.lift_equivariant`, `New.ThetaKernel.integrable_theta_mul`,
-`New.ThetaKernel.exists_clm_lift`, `New.ThetaKernel.continuous_lift`,
-`New.ThetaKernel.isModerate_lift`,
-`New.ThetaKernel.integrable_prod_weightFn`,
-`New.ThetaKernel.integral_mul_lift_eq_integral_mul_lift_swap` and
-`New.ThetaKernel.petersson_lift_eq_petersson_descent` in
-`src/Lib/Weil/DualPair/ThetaLiftConvergence.lean`, of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). Here the measure is a parameter.
+Ported from the source's definition of the lift, its moderate weight structure and from
+the source's equivariance lemma for the lift, its integrability lemma for the theta integrand,
+its lemma that the lift is a continuous linear map, its continuity lemma for the lift,
+its moderate growth lemma for the lift, its product integrability lemma for weight functions,
+its transposition lemma for the lift and
+its lemma identifying the Petersson adjoint of the lift with the descent in
+[src/Lib/Weil/DualPair/ThetaLiftConvergence.lean][ThetaLiftConvergence], of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). Here the measure is a parameter.
+
+[ThetaLiftConvergence]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -90,9 +99,10 @@ variable {S : FramedHermitianSpace E s} {T : FramedHermitianSpace E t} {X : Type
 
 variable [MeasurableSpace (adelicUnitaryGroup E s)] (ν : Measure (adelicUnitaryGroup E s))
 
-/-- The **theta lift** `L_φ y (h) = ∫ θ (ω (g, h) φ) y(g) dν(g)` of a function `y` on `G(s)` with
-datum `φ`, for a measure `ν` on `G(s)`. For the quotient measure `ν` of `Γ_S \ G(s)` it is the
-theta lift from `S` to `T`. -/
+/-- The *theta lift* $`L_{\varphi} y(h) = \int \theta(\omega(g, h)\varphi)\, y(g)\, d\nu(g)` of a
+function {lean}`y` on $`G(s)` with datum {lean}`φ`, for a measure {lean}`ν` on $`G(s)`. For the
+quotient measure {lean}`ν` of $`\Gamma_S \backslash G(s)` it is the theta lift from {lean}`S` to
+{lean}`T`. -/
 def lift (φ : X) (y : adelicUnitaryGroup E s → ℂ) (h : adelicUnitaryGroup E t) : ℂ :=
   ∫ g, Θ.θ (Θ.ω (g, h) φ) * y g ∂ν
 
@@ -131,14 +141,15 @@ theorem lift_add_datum {φ φ' : X} {y : adelicUnitaryGroup E s → ℂ} {h : ad
   simp only [lift_def, map_add, add_mul]
   exact integral_add hφ hφ'
 
-/-- Right translation of the argument of the lift by `k` is the lift with datum `ω (1, k) φ`. -/
+/-- Right translation of the argument of the lift by {lean}`k` is the lift with datum
+$`\omega (1, k) \varphi`. -/
 theorem lift_mul_right (φ : X) (y : adelicUnitaryGroup E s → ℂ) (h k : adelicUnitaryGroup E t) :
     Θ.lift ν φ y (h * k) = Θ.lift ν (Θ.ω (1, k) φ) y h := by
   have hω (g : adelicUnitaryGroup E s) : Θ.ω (g, h * k) φ = Θ.ω (g, h) (Θ.ω (1, k) φ) := by
     rw [← mul_apply_eq_comp, ← map_mul, Prod.mk_mul_mk, mul_one]
   simp only [lift_def, hω]
 
-/-- The lift is left invariant under the rational points of `T`. -/
+/-- The lift is left invariant under the rational points of {lean}`T`. -/
 theorem lift_rationalPoints_mul (φ : X) (y : adelicUnitaryGroup E s → ℂ)
     {γ : adelicUnitaryGroup E t} (hγ : γ ∈ T.rationalPoints) (h : adelicUnitaryGroup E t) :
     Θ.lift ν φ y (γ * h) = Θ.lift ν φ y h := by
@@ -151,8 +162,8 @@ section Finite
 variable [OpensMeasurableSpace (adelicUnitaryGroup E s)] [IsFiniteMeasure ν]
   {y : adelicUnitaryGroup E s → ℂ}
 
-/-- For `y` of rapid decay and a finite measure `ν`, the integrand `g ↦ θ (ω (g, h) φ) y(g)` of
-the lift is integrable. -/
+/-- For {lean}`y` of rapid decay and a finite measure {lean}`ν`, the integrand
+$`g \mapsto \theta (\omega (g, h) \varphi) y(g)` of the lift is integrable. -/
 theorem integrable_theta_omega_mul (hy : S.HasRapidDecay y) (hym : AEStronglyMeasurable y ν)
     (φ : X) (h : adelicUnitaryGroup E t) :
     Integrable (fun g ↦ Θ.θ (Θ.ω (g, h) φ) * y g) ν := by
@@ -161,15 +172,15 @@ theorem integrable_theta_omega_mul (hy : S.HasRapidDecay y) (hym : AEStronglyMea
     hym) _ (.of_forall fun g ↦ hC φ g h)
 
 omit [OpensMeasurableSpace (adelicUnitaryGroup E s)] in
-/-- For `y` of rapid decay, the lift is bounded by `C ‖φ‖ ht_T(h) ^ A`. -/
+/-- For {lean}`y` of rapid decay, the lift is bounded by $`C \|\varphi\| ht_T(h)^A`. -/
 theorem exists_norm_lift_le (hy : S.HasRapidDecay y) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ A : ℕ, ∀ (φ : X) h, ‖Θ.lift ν φ y h‖ ≤ C * ‖φ‖ * T.height h ^ A := by
   obtain ⟨C, hC₀, A, hC⟩ := Θ.exists_norm_theta_omega_mul_le hy
   refine ⟨ν.real univ * C, by positivity, A, fun φ h ↦ ?_⟩
   exact (norm_integral_le_of_norm_le_const (.of_forall fun g ↦ hC φ g h)).trans_eq (by ring)
 
-/-- For `y` of rapid decay, the values of the lift are continuous linear forms of the datum: there
-are `L_h` with `L_φ y (h) = L_h φ`. -/
+/-- For {lean}`y` of rapid decay, the values of the lift are continuous linear forms of the datum:
+there are $`L_h` with $`L_{\varphi} y (h) = L_h \varphi`. -/
 theorem exists_continuousLinearMap_lift (hy : S.HasRapidDecay y)
     (hym : AEStronglyMeasurable y ν) :
     ∃ L : adelicUnitaryGroup E t → X →L[ℂ] ℂ, ∀ (φ : X) h, Θ.lift ν φ y h = L h φ := by
@@ -184,7 +195,7 @@ theorem exists_continuousLinearMap_lift (hy : S.HasRapidDecay y)
   · rw [LinearMap.mkContinuous_apply]
     simp [L]
 
-/-- For `y` of rapid decay, the lift is continuous. -/
+/-- For {lean}`y` of rapid decay, the lift is continuous. -/
 theorem continuous_lift (hy : S.HasRapidDecay y) (hym : AEStronglyMeasurable y ν) (φ : X) :
     Continuous (Θ.lift ν φ y) := by
   -- `L_φ y (h) = L_1 (ω (1, h) φ)`, a continuous linear form of a continuous orbit map.
@@ -195,7 +206,7 @@ theorem continuous_lift (hy : S.HasRapidDecay y) (hym : AEStronglyMeasurable y �
   fun_prop
 
 omit [OpensMeasurableSpace (adelicUnitaryGroup E s)] in
-/-- For `y` of rapid decay, the lift has moderate growth on `G(t)`. -/
+/-- For {lean}`y` of rapid decay, the lift has moderate growth on $`G(t)`. -/
 theorem hasModerateGrowth_lift (hy : S.HasRapidDecay y) (φ : X) :
     T.HasModerateGrowth (Θ.lift ν φ y) := by
   obtain ⟨C, -, A, hC⟩ := Θ.exists_norm_lift_le ν hy
@@ -203,9 +214,9 @@ theorem hasModerateGrowth_lift (hy : S.HasRapidDecay y) (φ : X) :
 
 end Finite
 
-/-- **Equivariance of the lift.** Over `Γ_S \ G(s)`, for the cutoff measure of a right invariant
-measure `μ`, and `y` left invariant under `Γ_S`:
-`L_{ω (k, k') φ} (g ↦ y (g k)) (h) = L_φ y (h k')`. -/
+/-- *Equivariance of the lift.* Over $`\Gamma_S \backslash G(s)`, for the cutoff measure of a right
+invariant measure {lean}`μ`, and {lean}`y` left invariant under $`\Gamma_S`:
+$`L_{\omega(k, k')\varphi}(g \mapsto y(g k))(h) = L_{\varphi} y(h k')`. -/
 theorem lift_omega_comp_mul_right [OpensMeasurableSpace (adelicUnitaryGroup E s)]
     [MeasurableMul₂ (adelicUnitaryGroup E s)] [Countable S.rationalPoints]
     {μ : Measure (adelicUnitaryGroup E s)} [SFinite μ] [μ.IsMulRightInvariant]
@@ -233,10 +244,12 @@ section Product
 variable [OpensMeasurableSpace (adelicUnitaryGroup E s)] [IsFiniteMeasure ν]
   {y : adelicUnitaryGroup E s → ℂ}
 
-/-- **Integrability against a moderate weight.** Let `U` be a third hermitian space with a finite
-measure `ν'` on `G(u)`, `w` of moderate growth and `F` of rapid decay on `G(u)`, and `c` a
-measurable map `G(u) → G(t)` with `ht_T(c z) ≤ B ht_U(z)`. For `y` of rapid decay on `G(s)`, the
-function `(z, g) ↦ w(z) F(z) θ (ω (g, c z) φ) y(g)` is integrable for `ν' × ν`. -/
+/-- *Integrability against a moderate weight.* Let {lean}`U` be a third hermitian space with a
+finite measure {lean}`ν'` on $`G(u)`, {lean}`w` of moderate growth and {lean}`F` of rapid decay on
+$`G(u)`, and {lean}`c` a measurable map $`G(u) \to G(t)` with $`ht_T(c z) \le B ht_U(z)`. For
+{lean}`y` of rapid decay on $`G(s)`, the function
+$`(z, g) \mapsto w(z) F(z) \theta(\omega(g, c(z))\varphi) y(g)` is integrable for
+$`\nu' \times \nu`. -/
 theorem integrable_mul_theta_omega_mul {m : Type*} [Fintype m] [DecidableEq m] {u : m → ℤˣ}
     {U : FramedHermitianSpace E u} [MeasurableSpace (adelicUnitaryGroup E u)]
     [MeasurableSpace (adelicUnitaryGroup E t)] [OpensMeasurableSpace (adelicUnitaryGroup E t)]
@@ -277,9 +290,9 @@ theorem integrable_mul_theta_omega_mul {m : Type*} [Fintype m] [DecidableEq m] {
 variable [MeasurableSpace (adelicUnitaryGroup E t)] [OpensMeasurableSpace (adelicUnitaryGroup E t)]
   (ν' : Measure (adelicUnitaryGroup E t)) [IsFiniteMeasure ν'] {y' : adelicUnitaryGroup E t → ℂ}
 
-/-- **Transposition of the lift.** For `y` and `y'` of rapid decay on `G(s)` and `G(t)`,
-`∫ y' · L_φ y dν' = ∫ y · L^t_φ y' dν`, where `L^t` is the lift of the kernel `Θ.swap` with the
-groups exchanged. -/
+/-- *Transposition of the lift.* For {lean}`y` and {lean}`y'` of rapid decay on $`G(s)` and $`G(t)`,
+$`\int y' \cdot L_{\varphi} y \, d\nu' = \int y \cdot L^t_{\varphi} y' \, d\nu`, where $`L^t` is the
+lift of the kernel {lean}`Θ.swap` with the groups exchanged. -/
 theorem integral_mul_lift_eq_integral_mul_swap_lift (hy : S.HasRapidDecay y)
     (hym : AEStronglyMeasurable y ν) (hy' : T.HasRapidDecay y') (hy'm : AEStronglyMeasurable y' ν')
     (φ : X) :
@@ -298,8 +311,10 @@ theorem integral_mul_lift_eq_integral_mul_swap_lift (hy : S.HasRapidDecay y)
         congr 1 with h
         ring
 
-/-- **The adjoint of the lift is the descent.** For `y` and `y'` of rapid decay on `G(s)` and
-`G(t)`, `⟨y', L_φ y⟩ = ⟨conj (L^t_φ (conj y')), y⟩` for the Petersson products of `ν'` and `ν`. -/
+/-- *The adjoint of the lift is the descent.* For {lean}`y` and {lean}`y'` of rapid decay on $`G(s)`
+and $`G(t)`,
+$`\langle y', L_{\varphi} y \rangle = \langle \operatorname{conj}(L^t_{\varphi}(\operatorname{conj}(y'))), y \rangle`
+for the Petersson products of {lean}`ν'` and {lean}`ν`. -/
 theorem petersson_lift (hy : S.HasRapidDecay y) (hym : AEStronglyMeasurable y ν)
     (hy' : T.HasRapidDecay y') (hy'm : AEStronglyMeasurable y' ν') (φ : X) :
     adelicUnitaryGroup.petersson ν' y' (Θ.lift ν φ y) =

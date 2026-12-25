@@ -8,66 +8,78 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralOn
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.Modulus
 import TauCeti.Topology.Algebra.InfiniteSum.Walk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vacuum coefficients summed over the cosets of a level
 
-Let `E` be a CM field, `L = Ôⁱ` the standard lattice, `G_f` the finite adelic unitary group and,
-for a set `A` of finite places, `K_A ⊆ G_f` the level at `A`
-(`TauCeti.finiteAdelicUnitaryGroup.integralOn`), with the representatives `r(q)` of its cosets
-supported on `A ∪ conj A` (`TauCeti.finiteAdelicUnitaryGroup.cosetRep`). The modulus of the vacuum
-coefficient of `g ∈ G_f` for the exponent `M` is `[L : L ∩ g⁻¹L]^{-M/2}`
-(`TauCeti.finiteAdelicUnitaryGroup.vacuumCoeffNorm`).
+Let $`E` be a CM field, $`L = \hat{O}^{i}` the standard lattice, $`G_f` the finite adelic unitary
+group and, for a set $`A` of finite places, $`K_A \subseteq G_f` the level at $`A`
+({name}`TauCeti.finiteAdelicUnitaryGroup.integralOn`), with the representatives $`r(q)` of its
+cosets supported on $`A \cup \operatorname{conj}(A)`
+({name}`TauCeti.finiteAdelicUnitaryGroup.cosetRep`). The modulus of the vacuum coefficient of
+$`g \in G_f` for the exponent $`M` is $`[L : L \cap g^{-1}L]^{-M/2}`
+({name}`TauCeti.finiteAdelicUnitaryGroup.vacuumCoeffNorm`).
 
-This file bounds the sum of these moduli over the cosets of `K_A` by Kneser's neighbour method.
-Fix uniformisers `ϖ_w` at the places of `A ∪ conj A`. Every coset `q ≠ K_A` has a *step*: there
-are a place `w ∈ A ∪ conj A`, a step `σ` at `w` (`IsDedekindDomain.HeightOneSpectrum.neighborSteps`)
-and an element `ρ_σ ∈ G_f`, depending only on `σ`, with
-`q_w · [L : L ∩ r(ρ_σ q)⁻¹L] ≤ [L : L ∩ r(q)⁻¹L]`.
-So each step lowers the lattice index, and the modulus before it is at most `q_w^{-M/2}` times
-the modulus after it; summing along these walks down to the trivial coset bounds the sum by
-`(1 - ϱ)⁻¹`, where `ϱ` is the total step weight
-(`IsDedekindDomain.HeightOneSpectrum.stepWeight`) of the places of `A ∪ conj A`. For `ϱ ≤ 1/3`
-this is at most `3/2`. If `2n < M` (`n = Nat.card ι`) and the `ϖ_w` are uniformisers, the
-step weights are summable (`IsDedekindDomain.HeightOneSpectrum.summable_stepWeight`), so
-`ϱ ≤ 1/3` when `A` is the complement of a large enough finite set of places stable under `conj`;
-if moreover `E` contains roots of `X² + X + 1` and `X² + 1`, then `ϱ ≤ 1/3` for a pair
-`A = {w, conj w}` (`IsDedekindDomain.HeightOneSpectrum.sum_stepWeight_pair_le`). Such bounds
-control series of translates over the cosets of a level, whose coefficients are the vacuum
-coefficients.
+This file bounds the sum of these moduli over the cosets of $`K_A` by Kneser's neighbour method. Fix
+uniformisers $`\varpi_w` at the places of $`A \cup \operatorname{conj}(A)`. Every coset $`q \ne K_A`
+has a _step_: there are a place $`w \in A \cup \operatorname{conj}(A)`, a step $`\sigma` at $`w`
+({name}`IsDedekindDomain.HeightOneSpectrum.neighborSteps`) and an element $`\rho_{\sigma} \in G_f`,
+depending only on $`\sigma`, with
+$`q_w \cdot [L : L \cap r(\rho_{\sigma} q)^{-1}L] \le [L : L \cap r(q)^{-1}L]`. So each step lowers
+the lattice index, and the modulus before it is at most $`q_w^{-M/2}` times the modulus after it;
+summing along these walks down to the trivial coset bounds the sum by $`(1 - \varrho)^{-1}`, where
+$`\varrho` is the total step weight ({name}`IsDedekindDomain.HeightOneSpectrum.stepWeight`) of the
+places of $`A \cup \operatorname{conj}(A)`. For $`\varrho \le 1/3` this is at most $`3/2`. If
+$`2n < M` ({forward_lean}`n = Nat.card ι`) and the $`\varpi_w` are uniformisers, the step weights
+are summable ({name}`IsDedekindDomain.HeightOneSpectrum.summable_stepWeight`), so $`\varrho \le 1/3`
+when $`A` is the complement of a large enough finite set of places stable under
+$`\operatorname{conj}`; if moreover $`E` contains roots of $`X^2 + X + 1` and $`X^2 + 1`, then
+$`\varrho \le 1/3` for a pair $`A = \{w, \operatorname{conj}(w)\}`
+({name}`IsDedekindDomain.HeightOneSpectrum.sum_stepWeight_pair_le`). Such bounds control series of
+translates over the cosets of a level, whose coefficients are the vacuum coefficients.
 
-The elements `ρ_σ` are the quasi-reflections of
-`TauCeti.finiteAdelicUnitaryGroup.exists_family_mapsNeighbor`, which need an integral `c₀` with
-`c₀ + conj c₀ = 1` and a unit `ν` of `Ô` with `conj ν = -ν`.
+The elements $`\rho_{\sigma}` are the quasi-reflections of
+{name}`TauCeti.finiteAdelicUnitaryGroup.exists_family_mapsNeighbor`, which need an integral $`c_0`
+with $`c_0 + \operatorname{conj}(c_0) = 1` and a unit $`\nu` of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.relIndexLattice_cosetRep_mk`: an element `u` supported on
-  `A ∪ conj A` and the representative `r(u K_A)` of its coset have the same lattice index.
-* `TauCeti.finiteAdelicUnitaryGroup.exists_steps_absNorm_mul_relIndexLattice_cosetRep_le`: a
-  family `ρ` indexed by the steps at the places of `A ∪ conj A` such that every nontrivial coset
-  `q` has a step `σ` at a place `w` with `q_w · [L : L ∩ r(ρ_σ q)⁻¹L] ≤ [L : L ∩ r(q)⁻¹L]`.
-* `TauCeti.finiteAdelicUnitaryGroup.tsum_ofReal_vacuumCoeffNorm_cosetRep_le_inv`: with `ϱ` the
-  sum of the step weights of the places of `A ∪ conj A`,
-  `∑_{q ∈ G_f/K_A} [L : L ∩ r(q)⁻¹L]^{-M/2} ≤ (1 - ϱ)⁻¹`.
-* `TauCeti.finiteAdelicUnitaryGroup.tsum_ofReal_vacuumCoeffNorm_cosetRep_le`: if the step weights
-  of the places of `A ∪ conj A` add up to at most `1/3`, then
-  `∑_{q ∈ G_f/K_A} [L : L ∩ r(q)⁻¹L]^{-M/2} ≤ 3/2`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.relIndexLattice_cosetRep_mk`: an element $`u` supported
+  on $`A \cup \operatorname{conj}(A)` and the representative $`r(u K_A)` of its coset have the same
+  lattice index.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_steps_absNorm_mul_relIndexLattice_cosetRep_le`:
+  a family $`\rho` indexed by the steps at the places of $`A \cup \operatorname{conj}(A)` such that
+  every nontrivial coset $`q` has a step $`\sigma` at a place $`w` with
+  $`q_w \cdot [L : L \cap r(\rho_{\sigma} q)^{-1}L] \le [L : L \cap r(q)^{-1}L]`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.tsum_ofReal_vacuumCoeffNorm_cosetRep_le_inv`: with
+  $`\varrho` the sum of the step weights of the places of $`A \cup \operatorname{conj}(A)`,
+  $`\sum_{q \in G_f/K_A} [L : L \cap r(q)^{-1}L]^{-M/2} \le (1 - \varrho)^{-1}`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.tsum_ofReal_vacuumCoeffNorm_cosetRep_le`: if the step
+  weights of the places of $`A \cup \operatorname{conj}(A)` add up to at most $`1/3`, then
+  $`\sum_{q \in G_f/K_A} [L : L \cap r(q)^{-1}L]^{-M/2} \le 3/2`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean`, declarations
-`New.SiegelWeil.finMultiplier_cosetRep_mk`,
-`New.SiegelWeil.exists_steps_q_mul_norm_finMultiplier_le` and
-`New.SiegelWeil.tsum_ofReal_norm_vacuumCoeff_le`. The finite multiplier and its squared modulus
-are replaced throughout by the lattice index, and the steps at a place are those for a chosen
-uniformiser.
+[src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean][VacuumCoefficients], declarations the
+source's lemma on the finite multiplier of a coset representative (finMultiplier_cosetRep_mk in the
+namespace New.SiegelWeil), the source's lemma on the existence of steps lowering the finite
+multiplier (exists_steps_q_mul_norm_finMultiplier_le in the namespace New.SiegelWeil) and
+[New.SiegelWeil.tsum_ofReal_norm_vacuumCoeff_le][VacuumCoefficients-624]. The finite multiplier and
+its squared modulus are replaced throughout by the lattice index, and the steps at a place are
+those for a chosen uniformiser.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241–250.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241–250.
+
+[VacuumCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean
+[VacuumCoefficients-624]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean#L624
 -/
 
 public section
@@ -80,9 +92,10 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- **The lattice index of a coset representative.** If `u ∈ G_f` is supported on `A ∪ conj A`,
-the representative `r(u K_A)` of its coset (`cosetRep`) has the same lattice index
-`[L : L ∩ g⁻¹L]` (`relIndexLattice`) as `u`: the two differ by an element of `K₀`. -/
+/-- *The lattice index of a coset representative.* If $`u \in G_f` is supported on
+$`A \cup \operatorname{conj}(A)`, the representative $`r(u K_A)` of its coset ({name}`cosetRep`) has
+the same lattice index $`[L : L \cap g^{-1}L]` ({name}`relIndexLattice`) as {lean}`u`: the two
+differ by an element of $`K_0`. -/
 theorem relIndexLattice_cosetRep_mk {A : Set (HeightOneSpectrum (𝓞 E))}
     {u : finiteAdelicUnitaryGroup E ι} (hu : u ∈ supportedOn E ι (A ∪ conjPlace ⁻¹' A)) :
     relIndexLattice (cosetRep (u : finiteAdelicUnitaryGroup E ι ⧸ integralOn E ι A)) =
@@ -90,21 +103,23 @@ theorem relIndexLattice_cosetRep_mk {A : Set (HeightOneSpectrum (𝓞 E))}
   have h := relIndexLattice_mul_right_of_mem (Subgroup.mem_inf.1 (inv_mul_cosetRep_mem hu)).1 u
   rwa [mul_inv_cancel_left] at h
 
-/-- If `u ∈ G_f` is supported on `A ∪ conj A`, the modulus of the vacuum coefficient of the
-representative `r(u K_A)` is that of `u`. -/
+/-- If $`u \in G_f` is supported on $`A \cup \operatorname{conj}(A)`, the modulus of the vacuum
+coefficient of the representative $`r(u K_A)` is that of {lean}`u`. -/
 theorem vacuumCoeffNorm_cosetRep_mk {A : Set (HeightOneSpectrum (𝓞 E))}
     {u : finiteAdelicUnitaryGroup E ι} (hu : u ∈ supportedOn E ι (A ∪ conjPlace ⁻¹' A)) (M : ℕ) :
     vacuumCoeffNorm M (cosetRep (u : finiteAdelicUnitaryGroup E ι ⧸ integralOn E ι A)) =
       vacuumCoeffNorm M u := by
   rw [vacuumCoeffNorm_def, vacuumCoeffNorm_def, relIndexLattice_cosetRep_mk hu]
 
-/-- **One step towards the trivial coset.** Let `c₀ ∈ Ô` satisfy `c₀ + conj c₀ = 1`, let `ν` be a
-unit of `Ô` with `conj ν = -ν`, and let `ϖ_w` have valuation `exp (-1)` at the places `w` of
-`A ∪ conj A`. There is a family `ρ` of elements of `G_f`, indexed by the pairs of a place
-`w ∈ A ∪ conj A` and a step at `w`, such that every coset `q ≠ K_A` of the level at `A` has a step
-`σ` at a place `w` with `q_w · [L : L ∩ r(ρ_σ q)⁻¹L] ≤ [L : L ∩ r(q)⁻¹L]`, where `r` is the
-representative of a coset (`cosetRep`) and `[L : L ∩ g⁻¹L]` the lattice index
-(`relIndexLattice`). -/
+/-- *One step towards the trivial coset.* Let $`c_0 \in \hat{O}` satisfy
+$`c_0 + \operatorname{conj}(c_0) = 1`, let {lean}`ν` be a unit of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu`, and let $`\varpi_w` have valuation $`\exp (-1)` at the places
+$`w` of $`A \cup \operatorname{conj}(A)`. There is a family $`\rho` of elements of $`G_f`, indexed
+by the pairs of a place $`w \in A \cup \operatorname{conj}(A)` and a step at $`w`, such that every
+coset $`q \ne K_A` of the level at {lean}`A` has a step $`\sigma` at a place $`w` with
+$`q_w \cdot [L : L \cap r(\rho_{\sigma} q)^{-1}L] \le [L : L \cap r(q)^{-1}L]`, where $`r` is the
+representative of a coset ({name}`cosetRep`) and $`[L : L \cap g^{-1}L]` the lattice index
+({name}`relIndexLattice`). -/
 theorem exists_steps_absNorm_mul_relIndexLattice_cosetRep_le {c₀ : 𝔸ᶠ[E]}
     (hc₀ : c₀ ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (hc₀_add : c₀ + star c₀ = 1)
     {ν : (FiniteAdeleRing.integralAdeles (𝓞 E) E)ˣ} (hν : star ν = -ν)
@@ -144,11 +159,13 @@ theorem exists_steps_absNorm_mul_relIndexLattice_cosetRep_le {c₀ : 𝔸ᶠ[E]}
   rw [← hmk, relIndexLattice_cosetRep_mk hsupp]
   exact absNorm_mul_relIndexLattice_le (FiniteAdeleRing.mem_piIntegralAdeles.2 hz) hx hp
 
-/-- **The vacuum coefficients over the cosets of a level.** Let `c₀ ∈ Ô` satisfy
-`c₀ + conj c₀ = 1`, let `ν` be a unit of `Ô` with `conj ν = -ν`, and let `ϖ_w` have valuation
-`exp (-1)` at the places `w` of `A ∪ conj A`. If `ϱ` is the sum of the step weights `s(w)` of these
-places, then the moduli `[L : L ∩ r(q)⁻¹L]^{-M/2}` of the vacuum coefficients at the
-representatives `r(q)` of the cosets `q` of the level at `A` add up to at most `(1 - ϱ)⁻¹`. -/
+/-- *The vacuum coefficients over the cosets of a level.* Let $`c_0 \in \hat{O}` satisfy
+$`c_0 + \operatorname{conj}(c_0) = 1`, let {lean}`ν` be a unit of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu`, and let $`\varpi_w` have valuation $`\exp (-1)` at the places
+$`w` of $`A \cup \operatorname{conj}(A)`. If $`\varrho` is the sum of the step weights $`s(w)` of
+these places, then the moduli $`[L : L \cap r(q)^{-1}L]^{-M/2}` of the vacuum coefficients at the
+representatives $`r(q)` of the cosets $`q` of the level at {lean}`A` add up to at most
+$`(1 - \varrho)^{-1}`. -/
 theorem tsum_ofReal_vacuumCoeffNorm_cosetRep_le_inv {c₀ : 𝔸ᶠ[E]}
     (hc₀ : c₀ ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (hc₀_add : c₀ + star c₀ = 1)
     {ν : (FiniteAdeleRing.integralAdeles (𝓞 E) E)ˣ} (hν : star ν = -ν)
@@ -193,11 +210,13 @@ theorem tsum_ofReal_vacuumCoeffNorm_cosetRep_le_inv {c₀ : 𝔸ᶠ[E]}
   rwa [vacuumCoeffNorm_eq_one_of_mem_integralAdelicUnitaryGroup h_one, ENNReal.ofReal_one,
     h_weights, one_div] at h_walk
 
-/-- **The vacuum coefficients over the cosets of a level, for small step weights.** Let `c₀ ∈ Ô`
-satisfy `c₀ + conj c₀ = 1`, let `ν` be a unit of `Ô` with `conj ν = -ν`, and let `ϖ_w` have
-valuation `exp (-1)` at the places `w` of `A ∪ conj A`. If the step weights `s(w)` of these places
-add up to at most `1/3`, then the moduli `[L : L ∩ r(q)⁻¹L]^{-M/2}` of the vacuum coefficients at
-the representatives `r(q)` of the cosets `q` of the level at `A` add up to at most `3/2`. -/
+/-- *The vacuum coefficients over the cosets of a level, for small step weights.* Let
+$`c_0 \in \hat{O}` satisfy $`c_0 + \operatorname{conj}(c_0) = 1`, let {lean}`ν` be a unit of
+{forward_lean}`Ô` with $`\operatorname{conj}(\nu) = -\nu`, and let $`\varpi_w` have valuation
+$`\exp (-1)` at the places $`w` of $`A \cup \operatorname{conj}(A)`. If the step weights $`s(w)` of
+these places add up to at most $`1/3`, then the moduli $`[L : L \cap r(q)^{-1}L]^{-M/2}` of the
+vacuum coefficients at the representatives $`r(q)` of the cosets $`q` of the level at {lean}`A` add
+up to at most $`3/2`. -/
 theorem tsum_ofReal_vacuumCoeffNorm_cosetRep_le {c₀ : 𝔸ᶠ[E]}
     (hc₀ : c₀ ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (hc₀_add : c₀ + star c₀ = 1)
     {ν : (FiniteAdeleRing.integralAdeles (𝓞 E) E)ˣ} (hν : star ν = -ν)

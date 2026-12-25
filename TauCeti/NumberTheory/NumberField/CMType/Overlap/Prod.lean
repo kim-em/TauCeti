@@ -10,15 +10,21 @@ public import TauCeti.NumberTheory.NumberField.CMType.Prod
 import TauCeti.Algebra.Ring.Aut
 import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlap characters of products of CM types
 
-`CMType.overlap_prod` counts the two disjoint parts of the overlap of a product type.
-`CMType.averageOverlap_prod` uses `CMType.averageOverlap_eq_inv_card_mul_sum` to average over
-one common finite quotient, without assuming the orbit of the product is the product of
-the orbits. `CMType.galoisAverageOverlap_prod` is the resulting sum of CM class functions on
-the absolute Galois group.
+{forward (full := TauCeti.CMType.overlap_prod)}`CMType.overlap_prod` counts the two disjoint parts
+of the overlap of a product type.
+{forward (full := TauCeti.CMType.averageOverlap_prod)}`CMType.averageOverlap_prod` uses
+{name (full := TauCeti.CMType.averageOverlap_eq_inv_card_mul_sum)}`CMType.averageOverlap_eq_inv_card_mul_sum`
+to average over one common finite quotient, without assuming the orbit of the product is the product
+of the orbits.
+{forward (full := TauCeti.CMType.galoisAverageOverlap_prod)}`CMType.galoisAverageOverlap_prod` is
+the resulting sum of CM class functions on the absolute Galois group.
 
 ## References
 

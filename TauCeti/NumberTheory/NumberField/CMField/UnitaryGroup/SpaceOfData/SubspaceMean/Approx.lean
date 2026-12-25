@@ -11,72 +11,97 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ArchimedeanC
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.SubspaceMean.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.MovedSpace
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FinImageApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of an invariant form by its mean over a short isotropic subspace
 
-Let `E` be a CM field containing primitive fourth and seventh roots of unity, `V = (J, x)` a
-hermitian space over `E` with an adelic frame of signs `s`, `W` Weil data, `ω` the adelic Weil
-representation of `G(s)` on the space of data `𝒮(V)` and `f₀ ∈ 𝒮_f(V)` a vector of the finite
-part. Let `z_i` (`i ∈ κ`, a finite set) be vectors of the lattice of `V` moved by `g ∈ G(s)` of
-length at most `δ`, spanning a subspace `Z` that is isotropic for `J`, and let `Λ` be a bounded
-form on `𝒮(V)` invariant under the operators `ϱ (x⁻¹ γ)`, `γ ∈ Z`, with mean `Λ₀` over
-`Z(𝔸) / Z(E)` for a right-invariant probability measure, the measurable structure of the quotient
-making open sets and translations measurable. Then, for Fock vectors `v` of the real coordinates
-with finite moment `M_l(v)`,
-`|(Λ - Λ₀)(ω(g)(v ⊗ f₀))| ≤ C ‖Λ ∘ ω(g)‖ δ ^ l M_l(v)`, with `C` depending only on `W`, `f₀`,
-`l` and `κ`, the same for all spaces `V` of signs `s`
-(`TauCeti.FramedHermitianSpace.exists_norm_sub_subspaceMean_apply_le`).
+Let $`E` be a CM field containing primitive fourth and seventh roots of unity, $`V = (J, x)` a
+hermitian space over $`E` with an adelic frame of signs $`s`, $`W` Weil data, $`\omega` the adelic
+Weil representation of $`G(s)` on the space of data $`\mathcal{S}(V)` and
+$`f_0 \in \mathcal{S}_f(V)` a vector of the finite part. Let $`z_i` ($`i \in \kappa`, a finite set)
+be vectors of the lattice of $`V` moved by $`g \in G(s)` of length at most $`\delta`, spanning a
+subspace $`Z` that is isotropic for $`J`, and let $`\Lambda` be a bounded form on $`\mathcal{S}(V)`
+invariant under the operators $`\varrho(x^{-1} \gamma)`, $`\gamma \in Z`, with mean $`\Lambda_0`
+over $`Z(\mathbb{A}) / Z(E)` for a right-invariant probability measure, the measurable structure of
+the quotient making open sets and translations measurable. Then, for Fock vectors $`v` of the real
+coordinates with finite moment $`M_l(v)`,
+$`|(\Lambda - \Lambda_0)(\omega(g)(v \otimes f_0))| \le C \|\Lambda \circ \omega(g)\| \delta^l M_l(v)`,
+with $`C` depending only on $`W`, $`f_0`, $`l` and $`\kappa`, the same for all spaces $`V` of signs
+$`s` ({forward}`TauCeti.FramedHermitianSpace.exists_norm_sub_subspaceMean_apply_le`).
 
-The key step is that, modulo the rational points of `Z`, every adelic point of `Z` acts on
-`v ⊗ f₀` in the coordinates of a moved space as a Fock translation of `v` of size `O(δ)`
-(`TauCeti.WeilData.exists_dataHeisenbergRep_frameCoords_symm_realIntegrated_eq`): the coefficients
-of an adelic point along the `z i` are reduced modulo `E` to `ρ` times adeles with bounded
-infinite part and integral finite part, for the image `ρ ∈ E` of a nonzero `r ∈ 𝓞_E` such that the
-finite vectors `r Ôⁿ` fix `f₀`
-(`TauCeti.WeilData.exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self`). The estimate then
+The key step is that, modulo the rational points of $`Z`, every adelic point of $`Z` acts on
+$`v \otimes f_0` in the coordinates of a moved space as a Fock translation of $`v` of size
+$`O(\delta)`
+({forward}`TauCeti.WeilData.exists_dataHeisenbergRep_frameCoords_symm_realIntegrated_eq`): the
+coefficients of an adelic point along the $`z_i` are reduced modulo $`E` to $`\rho` times adeles
+with bounded infinite part and integral finite part, for the image $`\rho \in E` of a nonzero
+$`r \in \mathcal{O}_E` such that the finite vectors $`r \hat{O}^n` fix $`f_0`
+({name}`TauCeti.WeilData.exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self`). The estimate then
 follows from the moment bound for linear forms controlled by short Heisenberg differences
-(`TauCeti.Fock.exists_enorm_le_mul_moment_of_norm_sub_le`), as `Λ - Λ₀` is the mean of the
-differences of `Λ` along `Z(𝔸)` (`TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le`)
-and `‖Λ₀ ∘ ω(g)‖ ≤ ‖Λ ∘ ω(g)‖`.
+({name}`TauCeti.Fock.exists_enorm_le_mul_moment_of_norm_sub_le`), as $`\Lambda - \Lambda_0` is the
+mean of the differences of $`\Lambda` along $`Z(\mathbb{A})`
+({name}`TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le`) and
+$`\|\Lambda_0 \circ \omega(g)\| \le \|\Lambda \circ \omega(g)\|`.
 
 ## Main results
 
-* `TauCeti.WeilData.exists_dataHeisenbergRep_frameCoords_symm_realIntegrated_eq`: adelic points of
-  a span of short lattice vectors act on `v ⊗ f₀` as short Fock translations, up to rational
-  points.
-* `TauCeti.FramedHermitianSpace.dataWeilRep_dataHeisenbergRep_frameCoords_smul_symm`:
-  `ω(g) ϱ((x g)⁻¹ a) = ϱ(x⁻¹ a) ω(g)`.
-* `TauCeti.FramedHermitianSpace.norm_subspaceMean_comp_dataWeilRep_le`: `Λ₀ ∘ ω(g)` is the mean of
-  `Λ ∘ ω(g)` for the moved space, so `‖Λ₀ ∘ ω(g)‖ ≤ ν(Z(𝔸) / Z(E)) ‖Λ ∘ ω(g)‖`.
-* `TauCeti.FramedHermitianSpace.exists_norm_sub_subspaceMean_apply_le`: the approximation of `Λ`
-  by its mean `Λ₀`.
+* {forward}`TauCeti.WeilData.exists_dataHeisenbergRep_frameCoords_symm_realIntegrated_eq`: adelic
+  points of a span of short lattice vectors act on $`v \otimes f_0` as short Fock translations, up
+  to rational points.
+* {forward}`TauCeti.FramedHermitianSpace.dataWeilRep_dataHeisenbergRep_frameCoords_smul_symm`:
+  $`\omega(g) \varrho((x g)^{-1} a) = \varrho(x^{-1} a) \omega(g)`.
+* {forward}`TauCeti.FramedHermitianSpace.norm_subspaceMean_comp_dataWeilRep_le`:
+  $`\Lambda_0 \circ \omega(g)` is the mean of $`\Lambda \circ \omega(g)` for the moved space, so
+  $`\|\Lambda_0 \circ \omega(g)\| \le \nu(Z(\mathbb{A}) / Z(E)) \|\Lambda \circ \omega(g)\|`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_norm_sub_subspaceMean_apply_le`: the approximation
+  of $`\Lambda` by its mean $`\Lambda_0`.
 
 ## Provenance
 
 Ported from the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), file
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean`, lines 263-300 and 411-597
-(`New.Space.mem_adelicPoints_span_range_iff`, `New.exists_toAdele_add_eq_nsmul`,
-`New.Space.exists_rho_eq_realHeisenbergOp`, `New.Space.rho_omega`,
-`New.Space.exists_norm_le_of_differences`, `New.Space.exists_norm_sub_subspaceMean_le`). Their
-supporting steps live next to the APIs they extend: the span criterion is
-`Submodule.mem_adelicPoints_span_range_iff` in `Global/Adeles/CompactQuotient/Subspace.lean`, the
-bounded representatives of `New.exists_toAdele_add_eq_nsmul` are
-`TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le` in
-`Global/Adeles/FundamentalDomain.lean`, the moved frame coordinates of `New.Space.rho_omega` are
-`TauCeti.FramedHermitianSpace.frameCoords_smul_symm_apply` in `AdelicFrame/MovedSpace.lean`, the
-action on `v ⊗ f` is `dataHeisenbergRep_realIntegrated` in `SpaceOfData.lean`, the coordinate
-bounds are `norm_inv_frame_mulVec_sum_apply_le` in `ArchimedeanCoordinates.lean` and
-`norm_realCoord_symm_le` in `RealCoordinates.lean`,
-`New.Space.exists_rho_nsmul_eq_self` is `exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self` in
-`SpaceOfData/FinImageApprox.lean`, and the mean of differences is `norm_sub_subspaceMean_apply_le`
-in `SpaceOfData/SubspaceMean/Basic.lean`, the case of the adelic points of `Z` of
-`TauCeti.HeisenbergDatum.Representation.norm_sub_isotropicMean_apply_le`. There the reduction uses
-a natural number `M`; here a nonzero `r ∈ 𝓞_E`. The differences step is part of the proof of
-`exists_norm_sub_subspaceMean_apply_le`, where the mean is
-`TauCeti.FramedHermitianSpace.subspaceMean` for a right-invariant probability measure.
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), file
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors], lines 263-300 and 411-597
+(the source's span criterion for adelic points, the source's lemma on reducing adeles modulo the
+field, the source's lemma expressing the operator as a real Heisenberg translation, the source's
+lemma on the action in moved coordinates, the source's bound from short differences, the source's
+main approximation theorem). Their supporting steps live next to the APIs they extend: the span
+criterion is {name}`Submodule.mem_adelicPoints_span_range_iff` in
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient.Subspace`, the bounded
+representatives of the source's lemma on reducing adeles modulo the field are
+{name}`TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le` in
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.FundamentalDomain`, the moved frame
+coordinates of the source's lemma on the action in moved coordinates are
+{name}`TauCeti.FramedHermitianSpace.frameCoords_smul_symm_apply` in
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.MovedSpace`, the action
+on $`v \otimes f` is
+{name (full := TauCeti.WeilData.dataHeisenbergRep_realIntegrated)}`dataHeisenbergRep_realIntegrated`
+in {module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData`, the coordinate
+bounds are
+{name (full := TauCeti.FramedHermitianSpace.norm_inv_frame_mulVec_sum_apply_le)}`norm_inv_frame_mulVec_sum_apply_le`
+in {module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ArchimedeanCoordinates` and
+{name (full := TauCeti.WeilData.norm_realCoord_symm_le)}`norm_realCoord_symm_le` in
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates`, The source's lemma
+that a multiple of the integral adeles fixes the finite vector is
+{name (full := TauCeti.WeilData.exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self)}`exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self`
+in {module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FinImageApprox`, and
+the mean of differences is
+{name (full := TauCeti.FramedHermitianSpace.norm_sub_subspaceMean_apply_le)}`norm_sub_subspaceMean_apply_le`
+in {module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.SubspaceMean.Basic`,
+the case of the adelic points of $`Z` of
+{name}`TauCeti.HeisenbergDatum.Representation.norm_sub_isotropicMean_apply_le`. There the reduction
+uses a natural number $`M`; here a nonzero $`r \in \mathcal{O}_E`. The differences step is part of
+the proof of
+{forward (full := TauCeti.FramedHermitianSpace.exists_norm_sub_subspaceMean_apply_le)}`exists_norm_sub_subspaceMean_apply_le`,
+where the mean is {name}`TauCeti.FramedHermitianSpace.subspaceMean` for a right-invariant
+probability measure.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
 -/
 
 public section
@@ -94,8 +119,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   {Φ : CMType E} (W : WeilData Φ) {s : ι → ℤˣ} [DecidableEq (InfinitePlace E)]
 
 omit [DecidableEq (InfinitePlace E)] in
-/-- If `ϱ(0, r u)` fixes `f` for every `u ∈ Ôⁿ`, then so does `ϱ(0, x_f⁻¹ ∑ (r w i) • z i)` for
-lattice vectors `z i` of `V` and integral finite adeles `w i`. -/
+/-- If $`\varrho(0, r u)` fixes {lean}`f` for every $`u \in \hat{O}^n`, then so does
+$`\varrho(0, x_f^{-1} \sum_i (r w_i) z_i)` for lattice vectors $`z_i` of {lean}`V` and integral
+finite adeles $`w_i`. -/
 theorem dataHeisenbergRep_inv_frame_mulVec_sum_eq_self (V : FramedHermitianSpace E s)
     {κ : Type*} [Fintype κ] {f : W.spaceOfData s} {r : 𝓞 E}
     (h_fix : ∀ u ∈ FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι,
@@ -116,12 +142,12 @@ theorem dataHeisenbergRep_inv_frame_mulVec_sum_eq_self (V : FramedHermitianSpace
   rw [h_eq]
   exact h_fix _ h_int
 
-/-- Let `f₀` lie in the finite part of the space of data and let `κ` be finite. There is `C ≥ 0`
-such that, for every hermitian space `V` with an adelic frame of signs `s` and lattice vectors
-`z i` (`i ∈ κ`) of `V` of length at most `δ`, every adelic point `a` of the span `Z` of the `z i`
-has a rational translate `γ + a`, `γ ∈ Z`, whose operator `ϱ (x⁻¹ (γ + a))` acts on `v ⊗ f₀` as
-the Fock translation `ϱ(y)` of `v`, for a vector `y` of the real coordinates with
-`‖y‖ ≤ C δ`. -/
+/-- Let {lean}`f₀` lie in the finite part of the space of data and let {lean}`κ` be finite. There is
+$`C \ge 0` such that, for every hermitian space $`V` with an adelic frame of signs {lean}`s` and
+lattice vectors $`z_i` ($`i \in \kappa`) of $`V` of length at most $`\delta`, every adelic point
+$`a` of the span $`Z` of the $`z_i` has a rational translate $`\gamma + a`, $`\gamma \in Z`, whose
+operator $`\varrho (x^{-1} (\gamma + a))` acts on $`v \otimes f_0` as the Fock translation
+$`\varrho(y)` of $`v`, for a vector $`y` of the real coordinates with $`\|y\| \le C \delta`. -/
 theorem exists_dataHeisenbergRep_frameCoords_symm_realIntegrated_eq {f₀ : W.spaceOfData s}
     (hf₀ : f₀ ∈ W.finitePart s) (κ : Type*) [Finite κ] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : FramedHermitianSpace E s) (δ : ℝ) (z : κ → ι → E),
@@ -193,8 +219,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintyp
   (h₇ : IsPrimitiveRoot ζ₇ 7)
 
 omit [DecidableEq (InfinitePlace E)] in
-/-- `ω(g)` carries `ϱ` in the frame coordinates of the moved space `V · g` to `ϱ` in those of `V`:
-`ω(g) ϱ((x g)⁻¹ a) f = ϱ(x⁻¹ a) ω(g) f`. -/
+/-- $`\omega(g)` carries $`\varrho` in the frame coordinates of the moved space $`V \cdot g` to
+$`\varrho` in those of {lean}`V`:
+$`\omega(g) \varrho((x g)^{-1} a) f = \varrho(x^{-1} a) \omega(g) f`. -/
 theorem dataWeilRep_dataHeisenbergRep_frameCoords_smul_symm (g : adelicUnitaryGroup E s)
     (a : ι → 𝔸[E]) (f : W.spaceOfData s) :
     W.dataWeilRep s h₄ h₇ g
@@ -211,8 +238,9 @@ variable {Z : Submodule E (ι → E)} (hZ : ∀ γ ∈ Z, ∀ η ∈ Z, V.gramFo
   (ν : Measure (Z.adelicPoints ⧸ Z.rationalPoints)) [IsFiniteMeasure ν]
 
 omit [DecidableEq (InfinitePlace E)] in
-/-- The mean `Λ₀` of `Λ` composed with `ω(g)` is the mean of `Λ ∘ ω(g)` for the moved space
-`V · g`, so `‖Λ₀ ∘ ω(g)‖ ≤ ν(Z(𝔸) / Z(E)) ‖Λ ∘ ω(g)‖`. -/
+/-- The mean $`\Lambda_0` of $`\Lambda` composed with $`\omega(g)` is the mean of
+$`\Lambda \circ \omega(g)` for the moved space $`V \cdot g`, so
+$`\|\Lambda_0 \circ \omega(g)\| \le \nu(Z(\mathbb{A}) / Z(E)) \|\Lambda \circ \omega(g)\|`. -/
 theorem norm_subspaceMean_comp_dataWeilRep_le (g : adelicUnitaryGroup E s) :
     ‖V.subspaceMean W hZ hℓ ν ∘L W.dataWeilRep s h₄ h₇ g‖ ≤
       ν.real Set.univ * ‖ℓ ∘L W.dataWeilRep s h₄ h₇ g‖ := by
@@ -233,15 +261,18 @@ theorem norm_subspaceMean_comp_dataWeilRep_le (g : adelicUnitaryGroup E s) :
   rw [h_eq]
   exact norm_subspaceMean_le _ _ _ _ _
 
-/-- **Approximation by the mean over a short isotropic subspace.** Let `E` contain primitive
-fourth and seventh roots of unity, `f₀` lie in the finite part of the space of data, `l ∈ ℕ` and
-`κ` finite. There is `C ≥ 0` such that, for every hermitian space `V` with an adelic frame of
-signs `s`, every `g ∈ G(s)`, `δ ≥ 0` and vectors `z i` (`i ∈ κ`) of the lattice of `V · g` of
-length at most `δ` spanning a subspace `Z` isotropic for `J`, every bounded form `Λ` with
-`Λ (ϱ (x⁻¹ γ) f) = Λ f` for `γ ∈ Z`, every right-invariant probability measure on `Z(𝔸) / Z(E)`
-for a measurable structure in which open sets and translations are measurable, with `Λ₀` the mean of
-`Λ` for it, and every Fock vector `v` of the real coordinates with finite moment `M_l(v)`:
-`‖(Λ - Λ₀) (ω(g) (v ⊗ f₀))‖ ≤ C ‖Λ ∘ ω(g)‖ δ ^ l M_l(v)`. -/
+/-- *Approximation by the mean over a short isotropic subspace.* Let {lean}`E` contain primitive
+fourth and seventh roots of unity, {lean}`f₀` lie in the finite part of the space of data,
+$`l \in \mathbb{N}` and {lean}`κ` finite. There is $`C \ge 0` such that, for every hermitian space
+$`V` with an adelic frame of signs {lean}`s`, every $`g \in G(s)`, $`\delta \ge 0` and vectors
+$`z_i` ($`i \in \kappa`) of the lattice of $`V \cdot g` of length at most $`\delta` spanning a
+subspace $`Z` isotropic for {name}`J`, every bounded form $`\Lambda` with
+$`\Lambda(\varrho(x^{-1} \gamma) f) = \Lambda f` for $`\gamma \in Z`, every right-invariant
+probability measure on $`Z(\mathbb{A}) / Z(E)` for a measurable structure in which open sets and
+translations are measurable, with $`\Lambda_0` the mean of $`\Lambda` for it, and every Fock vector
+$`v` of the real coordinates with finite moment $`M_l(v)`:
+$`\|(\Lambda - \Lambda_0) (\omega(g) (v \otimes f_0))\| \le C \|\Lambda \circ \omega(g)\| \delta^l M_l(v)`.
+-/
 theorem exists_norm_sub_subspaceMean_apply_le {f₀ : W.spaceOfData s}
     (hf₀ : f₀ ∈ W.finitePart s) (l : ℕ) (κ : Type*) [Finite κ] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : FramedHermitianSpace E s) (g : adelicUnitaryGroup E s) (δ : ℝ)

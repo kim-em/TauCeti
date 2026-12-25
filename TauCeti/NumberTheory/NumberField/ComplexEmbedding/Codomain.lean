@@ -16,26 +16,36 @@ import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.RingTheory.Flat.Stability
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Module.Torsion.GenericRankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℂ` as an algebra over a number field through a complex embedding
+# $`\mathbb{C}` as an algebra over a number field through a complex embedding
 
-For a complex embedding `σ : K → ℂ`, `NumberField.ComplexEmbedding.Codomain σ` is a copy of `ℂ`
-carrying the `K`-algebra (and `𝓞 K`-algebra) structure given by `σ`, identified with `ℂ` by
-`NumberField.ComplexEmbedding.Codomain.equiv`. This lets the scalar extension
-`Codomain σ ⊗[𝓞 K] E` of an `𝓞 K`-module `E` along `σ`, its complex fibre `E ⊗_{O_K,σ} ℂ`, be
-formed for every `σ` at once. When `E` is torsion-free of generic rank one and `s ≠ 0`, the
-complex fibre is the line spanned by `1 ⊗ s`
-(`NumberField.ComplexEmbedding.Codomain.exists_eq_smul_one_tmul`). The complex fibres
-of `E × F` and of `E ⊗[𝓞 K] F` are the product and the complex tensor product of those of `E` and
-`F` (`Codomain.prodEquiv`, `Codomain.tensorProductEquiv`), and the complex fibre of `⋀ⁿ E` is the
-complex exterior power of that of `E` (`Codomain.exteriorPowerEquiv`). The complex fibre of `E`
-has complex dimension the rank of `E` (`Codomain.finrank_baseChange`).
+For a complex embedding $`\sigma : K \to \mathbb{C}`,
+{forward}`NumberField.ComplexEmbedding.Codomain` σ is a copy of $`\mathbb{C}` carrying the
+$`K`-algebra (and $`\mathcal{O} K`-algebra) structure given by $`\sigma`, identified with
+$`\mathbb{C}` by {forward}`NumberField.ComplexEmbedding.Codomain.equiv`. This lets the scalar
+extension $`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E` of an $`\mathcal{O} K`-module
+$`E` along $`\sigma`, its complex fibre $`E \otimes_{O_K,\sigma} \mathbb{C}`, be formed for every
+$`\sigma` at once. When $`E` is torsion-free of generic rank one and $`s \ne 0`, the complex fibre
+is the line spanned by $`1 \otimes s`
+({forward}`NumberField.ComplexEmbedding.Codomain.exists_eq_smul_one_tmul`). The complex fibres of
+$`E \times F` and of $`E \otimes_{\mathcal{O} K} F` are the product and the complex tensor product
+of those of $`E` and $`F`
+({forward (full := NumberField.ComplexEmbedding.Codomain.prodEquiv)}`Codomain.prodEquiv`,
+{forward (full := NumberField.ComplexEmbedding.Codomain.tensorProductEquiv)}`Codomain.tensorProductEquiv`),
+and the complex fibre of $`\bigwedge^n E` is the complex exterior power of that of $`E`
+({forward (full := NumberField.ComplexEmbedding.Codomain.exteriorPowerEquiv)}`Codomain.exteriorPowerEquiv`).
+The complex fibre of $`E` has complex dimension the rank of $`E`
+({forward (full := NumberField.ComplexEmbedding.Codomain.finrank_baseChange)}`Codomain.finrank_baseChange`).
 
-Complex conjugation is `𝓞 K`-linear from `Codomain σ` to `Codomain (conjugate σ)`
-(`NumberField.ComplexEmbedding.Codomain.conj`), and `Codomain σ` is flat over `𝓞 K` when `K` is a
-number field, so the complex fibres of injective maps are injective
-(`NumberField.ComplexEmbedding.Codomain.baseChange_injective`).
+Complex conjugation is $`\mathcal{O} K`-linear from $`\operatorname{Codomain}(\sigma)` to
+$`\operatorname{Codomain}(\operatorname{conjugate}(\sigma))`
+({forward}`NumberField.ComplexEmbedding.Codomain.conj`), and $`\operatorname{Codomain}(\sigma)` is
+flat over $`\mathcal{O} K` when $`K` is a number field, so the complex fibres of injective maps are
+injective ({forward}`NumberField.ComplexEmbedding.Codomain.baseChange_injective`).
 -/
 
 public noncomputable section
@@ -46,9 +56,10 @@ namespace NumberField.ComplexEmbedding
 
 variable {K : Type*} [Field K]
 
-/-- The field `ℂ`, regarded as an algebra over `K` (and over its ring of integers) through the
-complex embedding `σ`. The complex fibre of an `𝓞 K`-module `E` at `σ` is the scalar extension
-`Codomain σ ⊗[𝓞 K] E`, a complex vector space. -/
+/-- The field $`\mathbb{C}`, regarded as an algebra over {lean}`K` (and over its ring of integers)
+through the complex embedding $`\sigma`. The complex fibre of an {lean}`𝓞 K`-module $`E` at
+$`\sigma` is the scalar extension $`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E`, a
+complex vector space. -/
 @[expose] def Codomain (_σ : K →+* ℂ) : Type := ℂ
 
 namespace Codomain
@@ -72,7 +83,7 @@ instance : FaithfulSMul (𝓞 K) (Codomain σ) :=
   (faithfulSMul_iff_algebraMap_injective _ _).mpr
     (σ.injective.comp (FaithfulSMul.algebraMap_injective (𝓞 K) K))
 
-/-- The identification of `Codomain σ` with `ℂ`, as `ℂ`-algebras. -/
+/-- The identification of {lean}`Codomain σ` with $`\mathbb{C}`, as $`\mathbb{C}`-algebras. -/
 def equiv : Codomain σ ≃ₐ[ℂ] ℂ := AlgEquiv.refl
 
 instance : Module.Finite ℂ (Codomain σ) := .equiv (equiv σ).symm.toLinearEquiv
@@ -87,16 +98,18 @@ theorem equiv_algebraMap (x : K) : equiv σ (algebraMap K (Codomain σ) x) = σ 
 theorem equiv_algebraMap_ringOfIntegers (x : 𝓞 K) :
     equiv σ (algebraMap (𝓞 K) (Codomain σ) x) = σ x := (rfl)
 
-/-- In the complex fibre `Codomain σ ⊗[𝓞 K] E`, a pure tensor `c ⊗ x` is the complex multiple
-`c • (1 ⊗ x)`. -/
+/-- In the complex fibre {lean}`Codomain σ ⊗[𝓞 K] E`, a pure tensor $`c \otimes x` is the complex
+multiple $`c \cdot (1 \otimes x)`. -/
 theorem tmul_eq_smul {E : Type*} [AddCommGroup E] [Module (𝓞 K) E] (c : Codomain σ) (x : E) :
     c ⊗ₜ[𝓞 K] x = equiv σ c • (1 ⊗ₜ[𝓞 K] x : Codomain σ ⊗[𝓞 K] E) := by
   -- `equiv σ` is the identity of `ℂ`, and `ℂ` acts on `Codomain σ` by multiplication.
   rw [TensorProduct.smul_tmul']
   exact congrArg (· ⊗ₜ[𝓞 K] x) (mul_one (M := ℂ) c).symm
 
-/-- Complex conjugation `ℂ → ℂ` from `Codomain σ` to `Codomain (conjugate σ)`; it is `𝓞 K`-linear
-since `conj (σ a * z) = (conj σ) a * conj z`. -/
+/-- Complex conjugation $`\mathbb{C} \to \mathbb{C}` from {lean}`Codomain σ` to
+{lean}`Codomain (conjugate σ)`; it is {lean}`𝓞 K`-linear since
+$`\operatorname{conj}(\sigma(a) \cdot z) = (\operatorname{conj} \sigma)(a) \cdot \operatorname{conj}(z)`.
+-/
 def conj : Codomain σ →ₗ[𝓞 K] Codomain (conjugate σ) where
   toFun z := (equiv (conjugate σ)).symm (starRingEnd ℂ (equiv σ z))
   map_add' z w := by simp only [map_add]
@@ -105,7 +118,7 @@ def conj : Codomain σ →ₗ[𝓞 K] Codomain (conjugate σ) where
     simp only [AlgEquiv.apply_symm_apply, Algebra.smul_def, map_mul, RingHom.id_apply,
       equiv_algebraMap_ringOfIntegers, conjugate_coe_eq]
 
-/-- `Codomain.conj σ` is complex conjugation. -/
+/-- {lean}`Codomain.conj σ` is complex conjugation. -/
 @[simp]
 theorem equiv_conj (z : Codomain σ) :
     equiv (conjugate σ) (conj σ z) = starRingEnd ℂ (equiv σ z) :=
@@ -116,8 +129,8 @@ theorem conj_one : conj σ 1 = 1 := by
   apply (equiv (conjugate σ)).injective
   simp
 
-/-- The complex fibre `f_σ` of an injective `𝓞 K`-linear map is injective, since `ℂ` is flat over
-`𝓞 K`. -/
+/-- The complex fibre $`f_{\sigma}` of an injective {lean}`𝓞 K`-linear map is injective, since
+$`\mathbb{C}` is flat over {lean}`𝓞 K`. -/
 theorem baseChange_injective [NumberField K] {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E]
     [AddCommGroup F] [Module (𝓞 K) F] {f : F →ₗ[𝓞 K] E} (hf : Function.Injective f) :
     Function.Injective (f.baseChange (Codomain σ)) := by
@@ -125,15 +138,16 @@ theorem baseChange_injective [NumberField K] {E F : Type*} [AddCommGroup E] [Mod
   rw [LinearMap.baseChange_eq_lTensor]
   exact Module.Flat.lTensor_preserves_injective_linearMap f hf
 
-/-- A nonzero element of a flat `𝓞 K`-module stays nonzero in the complex fibre at `σ`, since
-`𝓞 K → ℂ` is injective. -/
+/-- A nonzero element of a flat {lean}`𝓞 K`-module stays nonzero in the complex fibre at {lean}`σ`,
+since {lean}`𝓞 K → ℂ` is injective. -/
 theorem one_tmul_ne_zero {E : Type*} [AddCommGroup E] [Module (𝓞 K) E] [Module.Flat (𝓞 K) E]
     {x : E} (hx : x ≠ 0) : (1 : Codomain σ) ⊗ₜ[𝓞 K] x ≠ 0 := fun h =>
   hx (Module.Flat.tensorProduct_mk_injective (𝓞 K) E (Codomain σ) (by simpa using h))
 
 variable {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E] [AddCommGroup F] [Module (𝓞 K) F]
 
-/-- An integer `a` of `K` acts on the complex fibre at `σ` as the complex number `σ a`. -/
+/-- An integer {lean}`a` of {lean}`K` acts on the complex fibre at {lean}`σ` as the complex number
+{lean}`σ a`. -/
 theorem tmul_smul (c : Codomain σ) (a : 𝓞 K) (x : E) :
     c ⊗ₜ[𝓞 K] (a • x) = σ a • (c ⊗ₜ[𝓞 K] x) := by
   -- Both sides are `(σ a * c) ⊗ x`: `𝓞 K` acts on `Codomain σ` through `σ`, and `ℂ` by
@@ -141,8 +155,8 @@ theorem tmul_smul (c : Codomain σ) (a : 𝓞 K) (x : E) :
   rw [← TensorProduct.smul_tmul, TensorProduct.smul_tmul']
   rfl
 
-/-- If `E` is torsion-free of generic rank one and `s ≠ 0`, the complex fibre at `σ` is the line
-spanned by `1 ⊗ s`: every vector is a complex multiple of `1 ⊗ s`. -/
+/-- If {lean}`E` is torsion-free of generic rank one and $`s \ne 0`, the complex fibre at {lean}`σ`
+is the line spanned by $`1 \otimes s`: every vector is a complex multiple of $`1 \otimes s`. -/
 theorem exists_eq_smul_one_tmul [NumberField K] [Module.IsTorsionFree (𝓞 K) E]
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) {s : E} (hs : s ≠ 0) (u : Codomain σ ⊗[𝓞 K] E) :
     ∃ c : ℂ, u = c • (1 ⊗ₜ[𝓞 K] s) := by
@@ -161,7 +175,7 @@ theorem exists_eq_smul_one_tmul [NumberField K] [Module.IsTorsionFree (𝓞 K) E
     obtain ⟨d, rfl⟩ := hv
     exact ⟨c + d, (add_smul c d _).symm⟩
 
-/-- Elements of `Codomain σ` pass between the factors of a complex tensor product of complex
+/-- Elements of {lean}`Codomain σ` pass between the factors of a complex tensor product of complex
 fibres, since they act as complex numbers. -/
 instance compatibleSMul :
     TensorProduct.CompatibleSMul ℂ (Codomain σ) (Codomain σ ⊗[𝓞 K] E) (Codomain σ ⊗[𝓞 K] F) :=
@@ -169,13 +183,14 @@ instance compatibleSMul :
 
 variable (E F)
 
-/-- The complex fibre of `E × F` at `σ` is the product of the complex fibres of `E` and `F`. -/
+/-- The complex fibre of $`E \times F` at {lean}`σ` is the product of the complex fibres of
+{lean}`E` and {lean}`F`. -/
 def prodEquiv :
     Codomain σ ⊗[𝓞 K] (E × F) ≃ₗ[ℂ] (Codomain σ ⊗[𝓞 K] E) × (Codomain σ ⊗[𝓞 K] F) :=
   (TensorProduct.prodRight (𝓞 K) (Codomain σ) (Codomain σ) E F).restrictScalars ℂ
 
-/-- The complex fibre of `E ⊗[𝓞 K] F` at `σ` is the complex tensor product of the complex fibres
-of `E` and `F`. -/
+/-- The complex fibre of {lean}`E ⊗[𝓞 K] F` at {lean}`σ` is the complex tensor product of the
+complex fibres of {lean}`E` and {lean}`F`. -/
 def tensorProductEquiv :
     Codomain σ ⊗[𝓞 K] (E ⊗[𝓞 K] F) ≃ₗ[ℂ] (Codomain σ ⊗[𝓞 K] E) ⊗[ℂ] (Codomain σ ⊗[𝓞 K] F) :=
   ((TensorProduct.AlgebraTensorModule.distribBaseChange (𝓞 K) (Codomain σ) E F).restrictScalars
@@ -193,12 +208,12 @@ theorem tensorProductEquiv_tmul (c : Codomain σ) (x : E) (y : F) :
     tensorProductEquiv σ E F (c ⊗ₜ (x ⊗ₜ y)) = (c ⊗ₜ x) ⊗ₜ (1 ⊗ₜ y) :=
   (rfl)
 
-/-- `ℂ` and `Codomain σ` are the same ring. -/
+/-- $`\mathbb{C}` and {lean}`Codomain σ` are the same ring. -/
 theorem bijective_algebraMap : Function.Bijective (algebraMap ℂ (Codomain σ)) :=
   ⟨(algebraMap ℂ (Codomain σ)).injective, fun c ↦ ⟨equiv σ c, algebraMap_equiv σ c⟩⟩
 
 variable (E) in
-/-- The complex fibre of an `𝓞 K`-module has complex dimension its rank. -/
+/-- The complex fibre of an {lean}`𝓞 K`-module has complex dimension its rank. -/
 theorem finrank_baseChange :
     Module.finrank ℂ (Codomain σ ⊗[𝓞 K] E) = Module.finrank (𝓞 K) E := by
   rw [← (TensorProduct.isBaseChange (𝓞 K) E (Codomain σ)).finrank_eq,
@@ -206,8 +221,10 @@ theorem finrank_baseChange :
     (equiv σ).toLinearEquiv.finrank_eq, Module.finrank_self, one_mul]
 
 variable (E) in
-/-- The complex fibre of `⋀ⁿ E` at `σ` is the `n`-th complex exterior power of the complex fibre
-of `E`, by `c ⊗ (x₁ ∧ ⋯ ∧ xₙ) ↦ c • ((1 ⊗ x₁) ∧ ⋯ ∧ (1 ⊗ xₙ))`. -/
+/-- The complex fibre of $`\bigwedge^n E` at {lean}`σ` is the {lean}`n`-th complex exterior power of
+the complex fibre of {lean}`E`, by
+$`c \otimes (x_1 \land \cdots \land x_n) \mapsto c \cdot ((1 \otimes x_1) \land \cdots \land (1 \otimes x_n))`.
+-/
 def exteriorPowerEquiv (n : ℕ) :
     Codomain σ ⊗[𝓞 K] ⋀[𝓞 K]^n E ≃ₗ[ℂ] ⋀[ℂ]^n (Codomain σ ⊗[𝓞 K] E) :=
   ((exteriorPower.baseChangeEquiv (𝓞 K) E (Codomain σ) n).restrictScalars ℂ).trans

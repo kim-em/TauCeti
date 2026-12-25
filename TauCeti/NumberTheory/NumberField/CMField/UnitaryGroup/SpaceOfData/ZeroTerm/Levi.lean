@@ -13,42 +13,52 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier.Lev
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Haar.Prod
 import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi formula for the zero term and the slices
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `θ` a
-bounded form on `𝒮(V)` invariant under the rational vectors of `V`, `θ₀` a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, and `μ` a right-invariant
-measure on `𝔸^p / E^p`, with `E` containing primitive fourth and seventh roots of unity. The
-adelic Levi element `m(a, g₀)` transforms the zero term by the inverse of the adelic character
-`χ_𝔸 = υ |·|^{−1/2}` of the Weil data at `det a`:
-`ev_D(ω(m(a, g₀)) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, and on the slices
-`(ω(m(a, g₀)) f)[x] = χ_𝔸(det a)⁻¹ · ω₀(g₀)(f[a* x])`. With the unipotent invariance, a parabolic
-element `n(c, b) m(a, g₀)` transforms the zero term in the same way, and so does every `g ∈ G(s)`
-that maps the adelic frame `k` to `k a` and acts on the core modulo `k` by `g₀`, since such a `g`
-is `n(c, b) m(a, g₀)` for some `c`, `b`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`,
+$`\theta` a bounded form on $`\mathcal{S}(V)` invariant under the rational vectors of $`V`,
+$`\theta_0` a theta functional of $`V_0` for a finite right-invariant measure on the core quotient,
+and $`\mu` a right-invariant measure on $`\mathbb{A}^p / E^p`, with $`E` containing primitive fourth
+and seventh roots of unity. The adelic Levi element $`m(a, g_0)` transforms the zero term by the
+inverse of the adelic character $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` of the Weil data at
+$`\det a`:
+$`ev_D(\omega(m(a, g_0)) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`, and on
+the slices
+$`(\omega(m(a, g_0)) f)[x] = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0)(f[a^* x])`. With the
+unipotent invariance, a parabolic element $`n(c, b) m(a, g_0)` transforms the zero term in the same
+way, and so does every $`g \in G(s)` that maps the adelic frame $`k` to $`k a` and acts on the core
+modulo $`k` by $`g_0`, since such a $`g` is $`n(c, b) m(a, g_0)` for some $`c`, $`b`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.norm_sq_eq_ideleNorm_of_zeroTerm_dataWeilRep_adelicLevi`: the scalar
-  `c` of a Levi element has `|c|² = |det a|`.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicLevi`: the Levi formula for the zero
-  term.
-* `TauCeti.IsotropicSplitting.slice_dataWeilRep_adelicLevi`: the Levi formula for the slices.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicUnipotent_mul_adelicLevi`: the formula
-  for the parabolic elements `n(c, b) m(a, g₀)`.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_smul_kVec`: the formula for every element
-  mapping `k` to `k a` with core block `g₀`.
+* {forward}`TauCeti.IsotropicSplitting.norm_sq_eq_ideleNorm_of_zeroTerm_dataWeilRep_adelicLevi`: the
+  scalar $`c` of a Levi element has $`|c|^2 = |\det a|`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicLevi`: the Levi formula for the
+  zero term.
+* {forward}`TauCeti.IsotropicSplitting.slice_dataWeilRep_adelicLevi`: the Levi formula for the
+  slices.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicUnipotent_mul_adelicLevi`: the
+  formula for the parabolic elements $`n(c, b) m(a, g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_of_smul_kVec`: the formula for every
+  element mapping $`k` to $`k a` with core block $`g_0`.
 
 ## References
 
-Ported from `New.Space.Splitting.zeroTerm_omega_levi`, `New.Space.Splitting.slice_omega_levi`,
-`New.Space.Splitting.zeroTerm_omega` and the private
-`New.Space.Splitting.exists_norm_sq_and_phase_of_zeroTerm_omega_levi` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the source's Levi lemma for the zero term, the source's Levi lemma for the slices,
+the source's parabolic lemma for the zero term and the private
+the source's auxiliary lemma on the norm and phase of the Levi scalar in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -80,9 +90,9 @@ variable (μ : Measure (((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) ⧸
 
 omit [μ.IsAddRightInvariant] [IsFiniteMeasure ν₀] [ν₀.IsAddRightInvariant] in
 variable {D W μ} in
-/-- If the adelic Levi element `m(a, g₀)` transforms the zero term by
-`ev_D(ω(m(a, g₀)) f) = c · ω₀(g₀) ev_D(f)`, it acts on the slices by
-`(ω(m(a, g₀)) f)[ξ] = c · ω₀(g₀)(f[a* ξ])`. -/
+/-- If the adelic Levi element $`m(a, g_0)` transforms the zero term by
+$`ev_D(\omega(m(a, g_0)) f) = c \cdot \omega_0(g_0) ev_D(f)`, it acts on the slices by
+$`(\omega(m(a, g_0)) f)[\xi] = c \cdot \omega_0(g_0)(f[a^* \xi])`. -/
 theorem slice_dataWeilRep_adelicLevi_of_zeroTerm
     {x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀} {c : ℂ}
     (hc : ∀ f, D.zeroTerm W μ θ θ₀ (W.dataWeilRep s h₄ h₇ (D.adelicLevi x) f) =
@@ -95,12 +105,12 @@ theorem slice_dataWeilRep_adelicLevi_of_zeroTerm
     adelicLevi_smul_lVec_adelicMulVec_conjTranspose]
 
 include hθ h₄ h₇ hθ₀ in
-/-- If the adelic Levi element `m(a, g₀)` transforms the zero term by
-`ev_D(ω(m(a, g₀)) f) = c · ω₀(g₀) ev_D(f)` and the zero term is nonzero, then `|c|² = |det a|`,
-the norm of the idele `(det a_∞, det a_f)`. Here `θ` is invariant under the rational vectors of
-`V`, `θ₀` is a theta functional of `V₀` for a finite right-invariant measure on the core quotient,
-`μ` is a right-invariant measure on `𝔸^p / E^p` and `E` contains primitive fourth and seventh
-roots of unity. -/
+/-- If the adelic Levi element $`m(a, g_0)` transforms the zero term by
+$`ev_D(\omega(m(a, g_0)) f) = c \cdot \omega_0(g_0) ev_D(f)` and the zero term is nonzero, then
+$`|c|^2 = |\det a|`, the norm of the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`θ` is
+invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀`
+for a finite right-invariant measure on the core quotient, {lean}`μ` is a right-invariant measure on
+$`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem norm_sq_eq_ideleNorm_of_zeroTerm_dataWeilRep_adelicLevi (h_ne : D.zeroTerm W μ θ θ₀ ≠ 0)
     {x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀} {c : ℂ}
     (hc : ∀ f, D.zeroTerm W μ θ θ₀ (W.dataWeilRep s h₄ h₇ (D.adelicLevi x) f) =
@@ -142,10 +152,10 @@ theorem norm_sq_eq_ideleNorm_of_zeroTerm_dataWeilRep_adelicLevi (h_ne : D.zeroTe
 
 
 include hθ h₄ h₇ hθ₀ in
-/-- If the adelic Levi element `m(a, g₀)` transforms the zero term by
-`ev_D(ω(m(a, g₀)) f) = c · ω₀(g₀) ev_D(f)` and the zero term is nonzero, there is `m` with
-`c conj(m) > 0` and `m υ(det a) ≥ 0`, where `υ` is the splitting character of the Weil data and
-`det a` the idele `(det a_∞, det a_f)`. -/
+/-- If the adelic Levi element $`m(a, g_0)` transforms the zero term by
+$`ev_D(\omega(m(a, g_0)) f) = c \cdot \omega_0(g_0) ev_D(f)` and the zero term is nonzero, there is
+$`m` with $`c \overline{m} > 0` and $`m \upsilon(\det a) \ge 0`, where {name}`υ` is the splitting
+character of the Weil data and $`\det a` the idele $`(\det a_{\infty}, \det a_f)`. -/
 private theorem exists_phase_of_zeroTerm_dataWeilRep_adelicLevi (h_ne : D.zeroTerm W μ θ θ₀ ≠ 0)
     {x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀} {c : ℂ}
     (hc : ∀ f, D.zeroTerm W μ θ θ₀ (W.dataWeilRep s h₄ h₇ (D.adelicLevi x) f) =
@@ -203,12 +213,13 @@ private theorem exists_phase_of_zeroTerm_dataWeilRep_adelicLevi (h_ne : D.zeroTe
     (mul_nonneg (by positivity) (integral_nonneg fun ξ ↦ by positivity))) h_sign
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The Levi formula for the zero term**: the adelic Levi element `m(a, g₀)` transforms the zero
-term by `ev_D(ω(m(a, g₀)) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, where `χ_𝔸 = υ |·|^{−1/2}` is the
-adelic character of the Weil data and `det a` the idele `(det a_∞, det a_f)`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-finite right-invariant measure on the core quotient, `μ` is a right-invariant measure on
-`𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The Levi formula for the zero term*: the adelic Levi element $`m(a, g_0)` transforms the zero
+term by $`ev_D(\omega(m(a, g_0)) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`,
+where $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data and
+$`\det a` the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`θ` is invariant under the rational
+vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant
+measure on the core quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and
+{lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_adelicLevi
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀)
     (f : W.spaceOfData s) :
@@ -226,12 +237,13 @@ theorem zeroTerm_dataWeilRep_adelicLevi
   exact D.norm_sq_eq_ideleNorm_of_zeroTerm_dataWeilRep_adelicLevi W μ hθ h₄ h₇ hθ₀ h_ne hc
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The Levi formula for the slices**: the adelic Levi element `m(a, g₀)` acts on the slices by
-`(ω(m(a, g₀)) f)[ξ] = χ_𝔸(det a)⁻¹ · ω₀(g₀)(f[a* ξ])`, where `χ_𝔸 = υ |·|^{−1/2}` is the adelic
-character of the Weil data and `det a` the idele `(det a_∞, det a_f)`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-finite right-invariant measure on the core quotient, `μ` is a right-invariant measure on
-`𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The Levi formula for the slices*: the adelic Levi element $`m(a, g_0)` acts on the slices by
+$`(\omega(m(a, g_0)) f)[\xi] = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0)(f[a^* \xi])`,
+where $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data and
+$`\det a` the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`θ` is invariant under the rational
+vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant
+measure on the core quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and
+{lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem slice_dataWeilRep_adelicLevi
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀)
     (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :
@@ -246,13 +258,14 @@ theorem slice_dataWeilRep_adelicLevi
 variable {j : Eˣ} (hj : star (j : E) = -j)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The parabolic formula for the zero term**: the element `n(c, b) m(a, g₀)` of the parabolic
-subgroup of `D` transforms the zero term by
-`ev_D(ω(n(c, b) m(a, g₀)) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, where `χ_𝔸 = υ |·|^{−1/2}` is the
-adelic character of the Weil data and `det a` the idele `(det a_∞, det a_f)`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-finite right-invariant measure on the core quotient, `μ` is a right-invariant measure on
-`𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The parabolic formula for the zero term*: the element $`n(c, b) m(a, g_0)` of the parabolic
+subgroup of {lean}`D` transforms the zero term by
+$`ev_D(\omega(n(c, b) m(a, g_0)) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`,
+where $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data and
+$`\det a` the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`θ` is invariant under the rational
+vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant
+measure on the core quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and
+{lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_adelicUnipotent_mul_adelicLevi
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (b : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E])
@@ -266,14 +279,16 @@ theorem zeroTerm_dataWeilRep_adelicUnipotent_mul_adelicLevi
     D.zeroTerm_dataWeilRep_adelicLevi W μ hθ h₄ h₇ hθ₀]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The parabolic law for the zero term**: if `g ∈ G(s)` maps the adelic frame `k` to `k a`,
-that is `g (x⁻¹ k v) = x⁻¹ k (a v)` for all `v`, with `a ∈ GL_p(𝔸)`, and acts on the core modulo
-`k` by `g₀`, that is `g (x⁻¹ ι x₀ w) = x⁻¹ ι x₀ (g₀ w)` plus a vector of `k`, then
-`ev_D(ω(g) f) = χ_𝔸(det a)⁻¹ · ω₀(g₀) ev_D(f)`, where `χ_𝔸 = υ |·|^{−1/2}` is the adelic character
-of the Weil data and `det a` the idele `(det a_∞, det a_f)`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a
-finite right-invariant measure on the core quotient, `μ` is a right-invariant measure on
-`𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The parabolic law for the zero term*: if $`g \in G(s)` maps the adelic frame {name}`k` to
+$`k a`, that is $`g(x^{-1} k v) = x^{-1} k (a v)` for all $`v`, with
+$`a \in \operatorname{GL}_p(\mathbb{A})`, and acts on the core modulo {name}`k` by {lean}`g₀`, that
+is $`g(x^{-1} \iota x_0 w) = x^{-1} \iota x_0 (g_0 w)` plus a vector of {name}`k`, then
+$`ev_D(\omega(g) f) = \chi_{\mathbb{A}}(\det a)^{-1} \cdot \omega_0(g_0) ev_D(f)`, where
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}` is the adelic character of the Weil data and
+$`\det a` the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`θ` is invariant under the rational
+vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant
+measure on the core quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and
+{lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_of_smul_kVec {g : adelicUnitaryGroup E s}
     {a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} {g₀ : adelicUnitaryGroup E s₀}
     (hk : ∀ v, g • D.kVec v =

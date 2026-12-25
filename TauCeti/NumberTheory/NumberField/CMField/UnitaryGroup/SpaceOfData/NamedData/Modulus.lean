@@ -16,18 +16,21 @@ set_option doc.verso true
 
 Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, $`\mathfrak{m}` a conjugation-free
 modulus ({name}`TauCeti.GlobalNumberFields.Modulus.IsConjFree`) with support $`A` and residues
-`R_𝔪 = Ô / 𝔪 Ô`, and $`\varepsilon` signs on a finite type $`\iota`. A function $`\Psi` on
-$`R_{\mathfrak{m}}^{\iota}` lifts to a Schwartz–Bruhat function `lift Ψ` above $`A`
-({name}`TauCeti.integralBoxResidueLift`), which names an operator `lift Ψ ·` on the space of data,
-linearly in $`\Psi` ({name}`TauCeti.WeilData.integralBoxResidueLiftRange`). For a vector $`v` of the
-Fock space of the real coordinates, the *datum modulo $`\mathfrak{m}`* is `v ⊗ (lift Ψ · vac)`, the
-real insertion ({name}`TauCeti.WeilData.realIntegrated`) of $`v` into `lift Ψ` applied to the
+$`R_{\mathfrak{m}} = \hat{O} / \mathfrak{m} \hat{O}`, and $`\varepsilon` signs on a finite type
+$`\iota`. A function $`\Psi` on $`R_{\mathfrak{m}}^{\iota}` lifts to a Schwartz–Bruhat function
+$`\operatorname{lift}(\Psi)` above $`A` ({name}`TauCeti.integralBoxResidueLift`), which names an
+operator $`\operatorname{lift}(\Psi) \cdot` on the space of data, linearly in $`\Psi`
+({name}`TauCeti.WeilData.integralBoxResidueLiftRange`). For a vector $`v` of the Fock space of the
+real coordinates, the *datum modulo $`\mathfrak{m}`* is
+$`v \otimes (\operatorname{lift}(\Psi) \cdot \operatorname{vac})`, the real insertion
+({name}`TauCeti.WeilData.realIntegrated`) of $`v` into $`\operatorname{lift}(\Psi)` applied to the
 vacuum. It is complex bilinear in $`(\Psi, v)`, since the lift, the naming of operators and the real
 insertion are linear.
 
 ## Main definitions
 
-* {forward}`TauCeti.WeilData.modDatum`: the datum `v ⊗ (lift Ψ · vac)` modulo $`\mathfrak{m}`.
+* {forward}`TauCeti.WeilData.modDatum`: the datum
+  $`v \otimes (\operatorname{lift}(\Psi) \cdot \operatorname{vac})` modulo $`\mathfrak{m}`.
 
 ## Main results
 
@@ -41,15 +44,17 @@ insertion are linear.
 
 ## Attribution
 
-{forward}`TauCeti.WeilData.modDatum` is ported from `New.modDatum` in
+{forward}`TauCeti.WeilData.modDatum` is ported from [New.modDatum][Defs-280] in
 [src/Lib/Weil/DualPair/Defs.lean][Defs] of the community Riemann Hypothesis repository
 (https://github.com/leanprover-community/riemann-hypothesis, commit
 [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
 https://github.com/lsernau/grh-lean). There the residues are taken in
-$`\mathcal{O}_E / \mathfrak{m}` through a chosen reduction `Ô → 𝒪_E / 𝔪`; here they are `Ô / 𝔪 Ô`,
-as in {name}`TauCeti.integralBoxResidueLift`.
+$`\mathcal{O}_E / \mathfrak{m}` through a chosen reduction
+$`\hat{O} \to \mathcal{O}_E / \mathfrak{m}`; here they are $`\hat{O} / \mathfrak{m} \hat{O}`, as in
+{name}`TauCeti.integralBoxResidueLift`.
 
 [Defs]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/Defs.lean
+[Defs-280]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/Defs.lean#L280
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
@@ -65,10 +70,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
   {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} [DecidableEq (InfinitePlace E)]
   {𝔪 : Modulus E} (h𝔪 : 𝔪.IsConjFree)
 
-/-- The *datum modulo {lean}`𝔪`* `v ⊗ (lift Ψ · vac)` of a function {lean}`Ψ` of residues modulo
-`𝔪 Ô` and a vector {lean}`v` of the Fock space of the real coordinates, for a conjugation-free
-modulus {lean}`𝔪` and signs {lean}`ε`: the real insertion of {lean}`v` into the datum named by the
-lift of {lean}`Ψ` above the support of {lean}`𝔪`, applied to the vacuum. -/
+/-- The *datum modulo {lean}`𝔪`* $`v \otimes (\operatorname{lift}(\Psi) \cdot \operatorname{vac})`
+of a function {lean}`Ψ` of residues modulo $`\mathfrak{m} \hat{O}` and a vector {lean}`v` of the
+Fock space of the real coordinates, for a conjugation-free modulus {lean}`𝔪` and signs {lean}`ε`:
+the real insertion of {lean}`v` into the datum named by the lift of {lean}`Ψ` above the support of
+{lean}`𝔪`, applied to the vacuum. -/
 def modDatum (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) : W.spaceOfData ε :=
   W.realIntegrated ε v

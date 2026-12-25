@@ -13,40 +13,49 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Components
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Star
 import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idelic reflex norm of the complementary CM type
 
-Let `Φ` be a CM type on a CM field `E`, `ιΦ` its complementary type, and `k ⊆ ℂ` a number field
-containing the reflex field `E* = (ιΦ)*`. The idelic reflex norms satisfy
+Let $`\Phi` be a CM type on a CM field $`E`, $`\iota\Phi` its complementary type, and
+$`k \subseteq \mathbb{C}` a number field containing the reflex field $`E^* = (\iota\Phi)^*`. The
+idelic reflex norms satisfy
 
-`N_{k,ιΦ}(a) = ι_E(N_{k,Φ}(a))` for `a ∈ 𝔸_kˣ`,
+$`N_{k,\iota\Phi}(a) = \iota_E(N_{k,\Phi}(a))` for $`a \in \mathbb{A}_k^x`,
 
-where `ι_E` acts on `𝔸_E` through the action of `Aut(E/ℚ)` on the adeles
-(`TauCeti.GlobalNumberFields.adeleGaloisAction`). This is the idelic form of the identity
-`N_{k,ιΦ} = ι_E ∘ N_{k,Φ}` in Milne's identity (b) (*Complex Multiplication*, Remark 1.24(b),
-p.16): on `𝔸_ℚ`-points it is `TauCeti.CMType.reflexNormBaseChange_star_apply_complexConj`, and the
-base change of adeles `𝔸_ℚ ⊗_ℚ E ≃ 𝔸_E` carries `id ⊗ ι_E` to the action of `ι_E`
-(`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_lTensor`).
+where $`\iota_E` acts on $`\mathbb{A}_E` through the action of $`\operatorname{Aut}(E/\mathbb{Q})`
+on the adeles ({name}`TauCeti.GlobalNumberFields.adeleGaloisAction`). This is the idelic form of the
+identity $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}` in Milne's identity (b) (_Complex
+Multiplication_, Remark 1.24(b), p.16): on $`\mathbb{A}_{\mathbb{Q}}`-points it is
+{name}`TauCeti.CMType.reflexNormBaseChange_star_apply_complexConj`, and the base change of adeles
+$`\mathbb{A}_{\mathbb{Q}} \otimes_{\mathbb{Q}} E \simeq \mathbb{A}_E` carries $`id \otimes \iota_E`
+to the action of $`\iota_E` ({name}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_lTensor`).
 
-Taking components (`TauCeti.CMType.toFiniteIdele_idelicReflexNorm`,
-`TauCeti.CMType.fst_idelicReflexNorm`), the identity holds separately on finite and on infinite
-ideles, with `ι_E` acting on `𝔸_{E,f}` by `TauCeti.GlobalNumberFields.finiteAdeleGaloisAction`
-and on `𝔸_{E,∞}` by `TauCeti.GlobalNumberFields.infiniteAdeleGaloisAction`.
+Taking components ({name}`TauCeti.CMType.toFiniteIdele_idelicReflexNorm`,
+{name}`TauCeti.CMType.fst_idelicReflexNorm`), the identity holds separately on finite and on
+infinite ideles, with $`\iota_E` acting on $`\mathbb{A}_{E,f}` by
+{name}`TauCeti.GlobalNumberFields.finiteAdeleGaloisAction` and on $`\mathbb{A}_{E,\infty}` by
+{name}`TauCeti.GlobalNumberFields.infiniteAdeleGaloisAction`.
 
 ## Main results
 
-* `TauCeti.CMType.coe_idelicReflexNorm_star_apply`: `N_{k,ιΦ}(a) = ι_E(N_{k,Φ}(a))` on ideles.
-* `TauCeti.CMType.idelicReflexNorm_star`: the same as an identity of homomorphisms
-  `𝔸_kˣ → 𝔸_Eˣ`.
-* `TauCeti.CMType.coe_finiteIdelicReflexNorm_star_apply`,
-  `TauCeti.CMType.finiteIdelicReflexNorm_star`: `N_{k,ιΦ} = ι_E ∘ N_{k,Φ}` on finite ideles.
-* `TauCeti.CMType.coe_infiniteIdelicReflexNorm_star_apply`,
-  `TauCeti.CMType.infiniteIdelicReflexNorm_star`: `N_{k,ιΦ} = ι_E ∘ N_{k,Φ}` on infinite ideles.
+* {forward}`TauCeti.CMType.coe_idelicReflexNorm_star_apply`:
+  $`N_{k,\iota\Phi}(a) = \iota_E(N_{k,\Phi}(a))` on ideles.
+* {forward}`TauCeti.CMType.idelicReflexNorm_star`: the same as an identity of homomorphisms
+  $`\mathbb{A}_k^x \to \mathbb{A}_E^x`.
+* {forward}`TauCeti.CMType.coe_finiteIdelicReflexNorm_star_apply`,
+  {forward}`TauCeti.CMType.finiteIdelicReflexNorm_star`:
+  $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}` on finite ideles.
+* {forward}`TauCeti.CMType.coe_infiniteIdelicReflexNorm_star_apply`,
+  {forward}`TauCeti.CMType.infiniteIdelicReflexNorm_star`:
+  $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}` on infinite ideles.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, Remark 1.24(b), p.16.
+* J. S. Milne, _Complex Multiplication_, Remark 1.24(b), p.16.
 -/
 
 public section
@@ -68,8 +77,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {k : IntermediateFi
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The idelic reflex norm of the complementary type.** For an idele `a ∈ 𝔸_kˣ`,
-`N_{k,ιΦ}(a)` is the image of `N_{k,Φ}(a)` under complex conjugation `ι_E` acting on `𝔸_E`. -/
+/-- *The idelic reflex norm of the complementary type.* For an idele $`a \in \mathbb{A}_k^x`,
+$`N_{k,\iota\Phi}(a)` is the image of $`N_{k,\Phi}(a)` under complex conjugation $`\iota_E` acting
+on $`\mathbb{A}_E`. -/
 theorem coe_idelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : IdeleGroup (𝓞 k) k) :
     ((star Φ).idelicReflexNorm (reflexField_star Φ ▸ hk) a : AdeleRing (𝓞 E) E) =
@@ -79,8 +89,8 @@ theorem coe_idelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexField ≤
     reflexNormBaseChange_star_apply_complexConj Φ hk, complexConjBaseChange_def]
   exact adeleBaseChangeAlgEquiv_ofCommRight_map ℚ E _ _
 
-/-- **The idelic reflex norm of the complementary type**, as homomorphisms `𝔸_kˣ → 𝔸_Eˣ`:
-`N_{k,ιΦ} = ι_E ∘ N_{k,Φ}`. -/
+/-- *The idelic reflex norm of the complementary type*, as homomorphisms
+$`\mathbb{A}_k^x \to \mathbb{A}_E^x`: $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}`. -/
 theorem idelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     (star Φ).idelicReflexNorm (reflexField_star Φ ▸ hk) =
       (Units.map (adeleGaloisAction ℚ E
@@ -88,9 +98,9 @@ theorem idelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
         (Φ.idelicReflexNorm hk) :=
   MonoidHom.ext fun a ↦ Units.ext (coe_idelicReflexNorm_star_apply Φ hk a)
 
-/-- **The finite idelic reflex norm of the complementary type.** For a finite idele
-`a ∈ 𝔸_{k,f}ˣ`, `N_{k,ιΦ}(a)` is the image of `N_{k,Φ}(a)` under complex conjugation `ι_E`
-acting on `𝔸_{E,f}`. -/
+/-- *The finite idelic reflex norm of the complementary type.* For a finite idele
+$`a \in \mathbb{A}_{k,f}^x`, $`N_{k,\iota\Phi}(a)` is the image of $`N_{k,\Phi}(a)` under complex
+conjugation $`\iota_E` acting on $`\mathbb{A}_{E,f}`. -/
 theorem coe_finiteIdelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : (FiniteAdeleRing (𝓞 k) k)ˣ) :
     ((star Φ).finiteIdelicReflexNorm (reflexField_star Φ ▸ hk) a : FiniteAdeleRing (𝓞 E) E) =
@@ -106,8 +116,8 @@ theorem coe_finiteIdelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexFie
   -- The finite component of the idelic identity at `b = (1, a)`.
   exact congrArg Prod.snd (coe_idelicReflexNorm_star_apply Φ hk b)
 
-/-- **The finite idelic reflex norm of the complementary type**, as homomorphisms
-`𝔸_{k,f}ˣ → 𝔸_{E,f}ˣ`: `N_{k,ιΦ} = ι_E ∘ N_{k,Φ}`. -/
+/-- *The finite idelic reflex norm of the complementary type*, as homomorphisms
+$`\mathbb{A}_{k,f}^x \to \mathbb{A}_{E,f}^x`: $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}`. -/
 theorem finiteIdelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     (star Φ).finiteIdelicReflexNorm (reflexField_star Φ ▸ hk) =
       (Units.map (finiteAdeleGaloisAction ℚ E
@@ -115,9 +125,9 @@ theorem finiteIdelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) 
         (Φ.finiteIdelicReflexNorm hk) :=
   MonoidHom.ext fun a ↦ Units.ext (coe_finiteIdelicReflexNorm_star_apply Φ hk a)
 
-/-- **The infinite idelic reflex norm of the complementary type.** For an infinite idele
-`a ∈ 𝔸_{k,∞}ˣ`, `N_{k,ιΦ}(a)` is the image of `N_{k,Φ}(a)` under complex conjugation `ι_E`
-acting on `𝔸_{E,∞}`. -/
+/-- *The infinite idelic reflex norm of the complementary type.* For an infinite idele
+$`a \in \mathbb{A}_{k,\infty}^x`, $`N_{k,\iota\Phi}(a)` is the image of $`N_{k,\Phi}(a)` under
+complex conjugation $`\iota_E` acting on $`\mathbb{A}_{E,\infty}`. -/
 theorem coe_infiniteIdelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : (InfiniteAdeleRing k)ˣ) :
     ((star Φ).infiniteIdelicReflexNorm (reflexField_star Φ ▸ hk) a : InfiniteAdeleRing E) =
@@ -131,8 +141,9 @@ theorem coe_infiniteIdelicReflexNorm_star_apply (Φ : CMType E) (hk : Φ.reflexF
   rw [adeleGaloisAction_fst, fst_idelicReflexNorm, fst_idelicReflexNorm, hb] at h
   exact h
 
-/-- **The infinite idelic reflex norm of the complementary type**, as homomorphisms
-`𝔸_{k,∞}ˣ → 𝔸_{E,∞}ˣ`: `N_{k,ιΦ} = ι_E ∘ N_{k,Φ}`. -/
+/-- *The infinite idelic reflex norm of the complementary type*, as homomorphisms
+$`\mathbb{A}_{k,\infty}^x \to \mathbb{A}_{E,\infty}^x`:
+$`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}`. -/
 theorem infiniteIdelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     (star Φ).infiniteIdelicReflexNorm (reflexField_star Φ ▸ hk) =
       (Units.map (infiniteAdeleGaloisAction ℚ E

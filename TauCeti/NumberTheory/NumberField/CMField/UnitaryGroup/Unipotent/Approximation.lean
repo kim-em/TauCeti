@@ -10,16 +10,20 @@ public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Unipotent.Approximati
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Strong approximation for a graded unitary unipotent group
 
 A finite adelic unipotent element can be matched by a rational unipotent element modulo
 any open unitary level, even after conjugating the level. This allows one to choose rational
 unipotent representatives for finite adelic Bessel terms. The congruence statement is
-`New.Filling.exists_besselU_approx` in `New/Spanning/Unfolding/BesselLevelStructure.lean`
-of [lsernau/grh-lean at `72fead1`][short-proof].
+[`New.Filling.exists_besselU_approx`][besselU-approx-745] in
+{lit}`New/Spanning/Unfolding/BesselLevelStructure.lean` of
+[lsernau/grh-lean at {lit}`72fead1`][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
+[besselU-approx-745]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean#L745
 -/
 
 public section

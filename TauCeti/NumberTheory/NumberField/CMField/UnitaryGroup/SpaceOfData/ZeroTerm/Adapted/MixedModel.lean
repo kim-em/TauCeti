@@ -7,55 +7,74 @@ module
 
 public import TauCeti.Analysis.HeisenbergModel.Fock.MixedModel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Vacuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real mixed model of an adapted point
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, let `T_ξ`,
-`ξ ∈ 𝔸^p`, be a family of bounded maps `𝒮(V) → 𝒮(V₀)` with the mixed law of `D` (for instance the
-slices), and let `g` be adapted to `t ∈ GL_p(𝔸)`, with `F` the frames of `D` seen from `g` and
-scaled by `t`. Write `v ⊗ f` for the real insertion of a Fock vector `v` of the real coordinates
-into `f ∈ 𝒮(V)` and `pr_∞ f = e ⊗ f` for the real projection.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, let
+$`T_{\xi}`, $`\xi \in \mathbb{A}^p`, be a family of bounded maps
+$`\mathcal{S}(V) \to \mathcal{S}(V_0)` with the mixed law of $`D` (for instance the slices), and let
+$`g` be adapted to $`t \in \operatorname{GL}_p(\mathbb{A})`, with $`F` the frames of $`D` seen from
+$`g` and scaled by $`t`. Write $`v \otimes f` for the real insertion of a Fock vector $`v` of the
+real coordinates into $`f \in \mathcal{S}(V)` and $`pr_{\infty} f = e \otimes f` for the real
+projection.
 
-Since the real part of `F` is unitary, a real vector is `F` applied to its frame coordinates
-(`TauCeti.IsotropicSplitting.IsAdapted.realVec_eq_adelicMulVec_adelicFramesAt`). The
-mixed law in these coordinates and the Gaussian of the real vacuum compute `T_0(ω(g)(ϱ(y) e ⊗ f))`
-for every real `y`, which gives a bounded map `L` between the Fock spaces of the real coordinates of
-`V` and `V₀` with `T_0(ω(g)(v ⊗ f)) = L v ⊗ T_0(ω(g) pr_∞ f)` and `L e = e`. When `T_0 ≠ 0`, the
-maps `v ↦ L(ϱ(Φ(F_l) a) v)` and the real matrices of the blocks of `F` form a mixed model, and in it
-`T_{(t⁻¹)* x}(ω(g)(v ⊗ f)) = v[κ⁻¹ x_∞] ⊗ T_{(t⁻¹)*(0, x_f)}(ω(g) pr_∞ f)`: the slices separate into
-a real part, read in the mixed model, and a finite part.
+Since the real part of $`F` is unitary, a real vector is $`F` applied to its frame coordinates
+({name}`TauCeti.IsotropicSplitting.IsAdapted.realVec_eq_adelicMulVec_adelicFramesAt`). The mixed law
+in these coordinates and the Gaussian of the real vacuum compute
+$`T_0(\omega(g)(\varrho(y) e \otimes f))` for every real $`y`, which gives a bounded map $`L`
+between the Fock spaces of the real coordinates of $`V` and $`V_0` with
+$`T_0(\omega(g)(v \otimes f)) = L v \otimes T_0(\omega(g) pr_{\infty} f)` and $`L e = e`. When
+$`T_0 \ne 0`, the maps $`v \mapsto L(\varrho(\Phi(F_l) a) v)` and the real matrices of the blocks of
+$`F` form a mixed model, and in it
+$`T_{(t^{-1})^* x}(\omega(g)(v \otimes f)) = v[\kappa^{-1} x_{\infty}] \otimes T_{(t^{-1})\cdot(0, x_f)}(\omega(g) pr_{\infty} f)`:
+the slices separate into a real part, read in the mixed model, and a finite part.
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.IsAdapted.mixedModel`: the real mixed model of an adapted point.
-* `TauCeti.IsotropicSplitting.adelicInvStar`: the adelic matrix `(t⁻¹)*` that moves the index of
-  the slices.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.mixedModel`: the real mixed model of an adapted
+  point.
+* {forward}`TauCeti.IsotropicSplitting.adelicInvStar`: the adelic matrix $`(t^{-1})^*` that moves
+  the index of the slices.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_zero_dataWeilRep_dataHeisenbergRep_realVec_projReal`:
-  the mixed law on `ϱ(realVec y) pr_∞ f` in the frame coordinates of `y`.
-* `TauCeti.IsotropicSplitting.IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq`: there is
-  `L` with `L e = e` and `T_0(ω(g)(v ⊗ f)) = L v ⊗ T_0(ω(g) pr_∞ f)`.
-* `TauCeti.IsotropicSplitting.IsAdapted.eq_of_realIntegrated_apply_zero_dataWeilRep_projReal`:
-  for `T_0 ≠ 0`, `v` is determined by `v ⊗ T_0(ω(g) pr_∞ e)` for the vacuum `e`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall`: for any such
-  `L`, `T_{(t⁻¹)* x}(ω(g)(v ⊗ f)) = L(ϱ(Φ(F_l) κ⁻¹ x_∞) v) ⊗ T_{(t⁻¹)*(0, x_f)}(ω(g) pr_∞ f)`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_realIntegrated`,
-  `TauCeti.IsotropicSplitting.IsAdapted.apply_zero_dataWeilRep_realIntegrated`: the slices and the
-  zero point of `v ⊗ f` in the real mixed model.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_zero_dataWeilRep_dataHeisenbergRep_realVec_projReal`:
+  the mixed law on $`\varrho(\operatorname{realVec}(y)) pr_{\infty} f` in the frame coordinates of
+  $`y`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq`:
+  there is $`L` with $`L e = e` and
+  $`T_0(\omega(g)(v \otimes f)) = L v \otimes T_0(\omega(g) pr_{\infty} f)`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.eq_of_realIntegrated_apply_zero_dataWeilRep_projReal`:
+  for $`T_0 \ne 0`, $`v` is determined by $`v \otimes T_0(\omega(g) pr_{\infty} e)` for the vacuum
+  $`e`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall`: for
+  any such $`L`,
+  $`T_{(t^{-1})^* x}(\omega(g)(v \otimes f)) = L(\varrho(\Phi(F_l) \kappa^{-1} x_{\infty}) v) \otimes T_{(t^{-1})\cdot(0, x_f)}(\omega(g) pr_{\infty} f)`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_realIntegrated`,
+  {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_zero_dataWeilRep_realIntegrated`: the slices
+  and the zero point of $`v \otimes f` in the real mixed model.
 
 ## References
 
-Ported from `New.Space.Splitting.IsAdapted.exists_apply_zero_omega_integrated_eq` in
-`src/Lib/Weil/MixedModel/RealTheta.lean` and from `New.Exchange.eq_of_integrated_zeroTerm_eq`,
-`New.Space.Splitting.IsAdapted.mixedModel`, `New.Exchange.zeroTerm_integrated` and
-`New.Exchange.slice_integrated` in `src/Lib/Weil/MixedModel/Slices.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source states the mixed model for the
-slices at the point `1`; here it holds for every family with the mixed law, nonzero at `0`, at
-every adapted point. The equation `L e = e` is added here.
+Ported from the source's lemma on the existence of the real integrated map at the zero point in
+[src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] and from the source's lemma that the vector is
+determined by the integrated zero term, the source's mixed model (here
+{forward}`TauCeti.IsotropicSplitting.IsAdapted.mixedModel`), the source's lemma on the zero term of
+an integrated vector and the source's lemma on the slices of an integrated vector in
+[src/Lib/Weil/MixedModel/Slices.lean][Slices] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source states the mixed model for the slices at the point
+$`1`; here it holds for every family with the mixed law, nonzero at $`0`, at every adapted point.
+The equation $`L e = e` is added here.
+
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
+[Slices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/Slices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -77,8 +96,8 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {g : adelicUnitaryGroup E s} {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
 
 omit [Fintype n] [DecidableEq n] [Fintype n₀] [DecidableEq n₀] [DecidableEq p] in
-/-- The adelic matrix `(t⁻¹)* = ((t_∞⁻¹)ᴴ, (t_f⁻¹)ᴴ)` of `t ∈ GL_p(𝔸)`, which moves the index of the
-slices. -/
+/-- The adelic matrix $`(t^{-1})^* = ((t_{\infty}^{-1})^{H}, (t_f^{-1})^{H})` of
+$`t \in \operatorname{GL}_p(\mathbb{A})`, which moves the index of the slices. -/
 abbrev adelicInvStar (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E] :=
   ((↑t.1⁻¹ : Matrix p p (InfiniteAdeleRing E))ᴴ, (↑t.2⁻¹ : Matrix p p 𝔸ᶠ[E])ᴴ)
@@ -88,8 +107,9 @@ variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveR
   [DecidableEq (InfinitePlace E)]
 
 include h₄ h₇ in
-/-- If `T` has the mixed law of `D`, `g` is adapted to `t` and `T_0 ≠ 0`, then a Fock vector `v`
-is determined by the vector `v ⊗ T_0(ω(g) pr_∞ e)` for the vacuum `e` of `𝒮(V)`. -/
+/-- If {lean}`T` has the mixed law of {lean}`D`, {lean}`g` is adapted to {lean}`t` and $`T_0 \ne 0`,
+then a Fock vector {lean}`v` is determined by the vector $`v \otimes T_0(\omega(g) pr_{\infty} e)`
+for the vacuum $`e` of $`\mathcal{S}(V)`. -/
 theorem IsAdapted.eq_of_realIntegrated_apply_zero_dataWeilRep_projReal (hT : D.IsMixedLaw W T)
     (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0)
     {v v' : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₀)}
@@ -109,11 +129,11 @@ theorem IsAdapted.eq_of_realIntegrated_apply_zero_dataWeilRep_projReal (hT : D.I
     exact sub_eq_zero.2 h
 
 include h₄ h₇ in
-/-- **The mixed law on the real projection.** Let `T` have the mixed law of `D`, let `g` be adapted
-to `t`, and let `c = Φ(F_l)ᴴ y`, `b = Φ(F_k)ᴴ y` and `w = Φ(F_ι)ᴴ y` be the frame coordinates of a
-real vector `y`. Then
-`T_0(ω(g) ϱ(realVec y) pr_∞ f) = β₁(c, b) e(c)² · ϱ(realVec w) pr_∞(T_0(ω(g) pr_∞ f))`, for the
-Gaussian `e`. -/
+/-- *The mixed law on the real projection.* Let {lean}`T` have the mixed law of {lean}`D`, let
+{lean}`g` be adapted to {lean}`t`, and let $`c = \Phi(F_l)^{H} y`, $`b = \Phi(F_k)^{H} y` and
+$`w = \Phi(F_\iota)^{H} y` be the frame coordinates of a real vector {lean}`y`. Then
+$`T_0(\omega(g) \varrho(\operatorname{realVec}(y)) pr_{\infty} f) = \beta_1(c, b) e(c)^2 \cdot \varrho(\operatorname{realVec}(w)) pr_{\infty}(T_0(\omega(g) pr_{\infty} f))`,
+for the Gaussian $`e`. -/
 theorem IsAdapted.apply_zero_dataWeilRep_dataHeisenbergRep_realVec_projReal
     (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (y : InfinitePlace E × n → ℂ)
     (f : W.spaceOfData s) :
@@ -133,9 +153,10 @@ theorem IsAdapted.apply_zero_dataWeilRep_dataHeisenbergRep_realVec_projReal
   rwa [map_zero] at h_law
 
 include h₄ h₇ in
-/-- **The real insertion under a mixed law.** If `T` has the mixed law of `D` and `g` is adapted
-to `t`, there is a bounded map `L` between the Fock spaces of the real coordinates of `V` and `V₀`
-with `L e = e` and `T_0(ω(g)(v ⊗ f)) = L v ⊗ T_0(ω(g) pr_∞ f)` for all `v` and `f`. -/
+/-- *The real insertion under a mixed law.* If {lean}`T` has the mixed law of {lean}`D` and
+{lean}`g` is adapted to {lean}`t`, there is a bounded map $`L` between the Fock spaces of the real
+coordinates of {lean}`V` and {lean}`V₀` with $`L e = e` and
+$`T_0(\omega(g)(v \otimes f)) = L v \otimes T_0(\omega(g) pr_{\infty} f)` for all $`v` and $`f`. -/
 theorem IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq (hT : D.IsMixedLaw W T)
     (hg : D.IsAdapted g t) :
     ∃ L : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s) →L[ℂ]
@@ -187,11 +208,13 @@ theorem IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq (hT : D.IsMixe
   rw [← h_eq, ← projReal_apply, ← projReal_apply, ← h_fix]
 
 include h₄ h₇ in
-/-- **Slices of a real insertion.** Let `T` have the mixed law of `D`, let `g ∈ G(s)` and
-`t ∈ GL_p(𝔸)`, and let `L` be a map with `T_0(ω(g)(v ⊗ f)) = L v ⊗ T_0(ω(g) pr_∞ f)` for all `v`
-and `f`. For `x ∈ 𝔸^p` with real coordinates `a = κ⁻¹ x_∞`,
-`T_{(t⁻¹)* x}(ω(g)(v ⊗ f)) = L(ϱ(Φ(F_l) a) v) ⊗ T_{(t⁻¹)*(0, x_f)}(ω(g) pr_∞ f)`, where `F_l` is the
-`l`-block of the frames of `D` seen from `g` and scaled by `t`. -/
+/-- *Slices of a real insertion.* Let {lean}`T` have the mixed law of {lean}`D`, let $`g \in G(s)`
+and $`t \in \operatorname{GL}_p(\mathbb{A})`, and let {lean}`L` be a map with
+$`T_0(\omega(g)(v \otimes f)) = L v \otimes T_0(\omega(g) pr_{\infty} f)` for all {lean}`v` and
+{lean}`f`. For $`x \in \mathbb{A}^p` with real coordinates $`a = \kappa^{-1} x_{\infty}`,
+$`T_{(t^{-1})^* x}(\omega(g)(v \otimes f)) = L(\varrho(\Phi(F_l) a) v) \otimes T_{(t^{-1})\cdot(0, x_f)}(\omega(g) pr_{\infty} f)`,
+where $`F_l` is the {name}`l`-block of the frames of {lean}`D` seen from {lean}`g` and scaled by
+{lean}`t`. -/
 theorem IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall (hT : D.IsMixedLaw W T)
     {L : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s) →L[ℂ]
         Fock.FockSpace (Fock.blockSign (InfinitePlace E) s₀)}
@@ -258,8 +281,9 @@ theorem IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall (hT : D.IsMixedLaw
 
 include h₄ h₇ in
 /-- The slices of a real insertion at real points: under the hypotheses of
-`IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall`,
-`T_{(t⁻¹)* realVec(a)}(ω(g)(v ⊗ f)) = L(ϱ(Φ(F_l) a) v) ⊗ T_0(ω(g) pr_∞ f)`. -/
+{name}`IsMixedLaw.apply_dataWeilRep_realIntegrated_of_forall`,
+$`T_{(t^{-1})^* \operatorname{realVec}(a)}(\omega(g)(v \otimes f)) = L(\varrho(\Phi(F_l) a) v) \otimes T_0(\omega(g) pr_{\infty} f)`.
+-/
 theorem IsMixedLaw.apply_dataWeilRep_realVec_realIntegrated (hT : D.IsMixedLaw W T)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
     {L : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s) →L[ℂ]
@@ -281,11 +305,12 @@ theorem IsMixedLaw.apply_dataWeilRep_realVec_realIntegrated (hT : D.IsMixedLaw W
   rwa [h_real, h_fin] at h
 
 include h₄ h₇ in
-/-- **The real mixed model of an adapted point.** Let `T` have the mixed law of `D`, `T_0 ≠ 0`, and
-let `g` be adapted to `t`, with `F` the frames of `D` seen from `g` and scaled by `t`. The real
-matrices `Φ(F_l)`, `Φ(F_k)`, `Φ(F_ι)` of the blocks of `F` and the maps `v ↦ L(ϱ(Φ(F_l) a) v)`, with
-`L` as in `IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq`, form a mixed model from the
-Fock space of the real coordinates of `V` to that of `V₀`. -/
+/-- *The real mixed model of an adapted point.* Let {lean}`T` have the mixed law of {lean}`D`,
+$`T_0 \ne 0`, and let {lean}`g` be adapted to {lean}`t`, with $`F` the frames of {lean}`D` seen from
+{lean}`g` and scaled by {lean}`t`. The real matrices $`\Phi(F_l)`, $`\Phi(F_k)`, $`\Phi(F_{\iota})`
+of the blocks of $`F` and the maps $`v \mapsto L(\varrho(\Phi(F_l) a) v)`, with $`L` as in
+{name}`IsAdapted.exists_apply_zero_dataWeilRep_realIntegrated_eq`, form a mixed model from the Fock
+space of the real coordinates of {lean}`V` to that of {lean}`V₀`. -/
 def IsAdapted.mixedModel (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0) :
     Fock.MixedModel (InfinitePlace E × p) (Fock.blockSign (InfinitePlace E) s)
       (Fock.blockSign (InfinitePlace E) s₀) where
@@ -336,7 +361,7 @@ def IsAdapted.mixedModel (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T
       smul_apply, projReal_apply]
 
 /-- The directions of the real mixed model that translate the argument are the real matrix of
-the `l`-block of the frames seen from `g`. -/
+the {name}`l`-block of the frames seen from {lean}`g`. -/
 @[simp]
 theorem IsAdapted.mixedModel_L (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0) :
     (hg.mixedModel W h₄ h₇ hT hT0).L =
@@ -344,7 +369,7 @@ theorem IsAdapted.mixedModel_L (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (h
   (rfl)
 
 /-- The directions of the real mixed model that multiply by a character are the real matrix of
-the `k`-block of the frames seen from `g`. -/
+the {name}`k`-block of the frames seen from {lean}`g`. -/
 @[simp]
 theorem IsAdapted.mixedModel_K (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0) :
     (hg.mixedModel W h₄ h₇ hT hT0).K =
@@ -352,14 +377,14 @@ theorem IsAdapted.mixedModel_K (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (h
   (rfl)
 
 /-- The directions of the real mixed model that act on the values are the real matrix of the
-core block of the frames seen from `g`. -/
+core block of the frames seen from {lean}`g`. -/
 @[simp]
 theorem IsAdapted.mixedModel_I (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0) :
     (hg.mixedModel W h₄ h₇ hT hT0).I =
       Φ.realMatrixI (D.adelicFramesAt g t).1 :=
   (rfl)
 
-/-- The value of the real mixed model at `a` is `v ↦ L(ϱ(Φ(F_l) a) v)`. -/
+/-- The value of the real mixed model at {lean}`a` is $`v \mapsto L(\varrho(\Phi(F_l) a) v)`. -/
 theorem IsAdapted.mixedModel_slice (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0)
     (a : InfinitePlace E × p → ℂ) :
     (hg.mixedModel W h₄ h₇ hT hT0).slice a =
@@ -368,10 +393,11 @@ theorem IsAdapted.mixedModel_slice (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t
           (Φ.realMatrixL (D.adelicFramesAt g t).1 *ᵥ a) :=
   (rfl)
 
-/-- **Slices in the real mixed model.** Let `T` have the mixed law of `D`, `T_0 ≠ 0`, and let `g`
-be adapted to `t`. For `x ∈ 𝔸^p` with real coordinates `a = κ⁻¹ x_∞`,
-`T_{(t⁻¹)* x}(ω(g)(v ⊗ f)) = v[a] ⊗ T_{(t⁻¹)*(0, x_f)}(ω(g) pr_∞ f)`, where `v[a]` is the value at
-`a` of `v` in the real mixed model of `g`. -/
+/-- *Slices in the real mixed model.* Let {lean}`T` have the mixed law of {lean}`D`, $`T_0 \ne 0`,
+and let {lean}`g` be adapted to {lean}`t`. For $`x \in \mathbb{A}^p` with real coordinates
+$`a = \kappa^{-1} x_{\infty}`,
+$`T_{(t^{-1})^* x}(\omega(g)(v \otimes f)) = v[a] \otimes T_{(t^{-1})\cdot(0, x_f)}(\omega(g) pr_{\infty} f)`,
+where $`v[a]` is the value at $`a` of {lean}`v` in the real mixed model of {lean}`g`. -/
 theorem IsAdapted.apply_dataWeilRep_realIntegrated (hT : D.IsMixedLaw W T) (hg : D.IsAdapted g t)
     (hT0 : T 0 ≠ 0) (x : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s)) (f : W.spaceOfData s) :
@@ -384,9 +410,10 @@ theorem IsAdapted.apply_dataWeilRep_realIntegrated (hT : D.IsMixedLaw W T) (hg :
   exact hT.apply_dataWeilRep_realIntegrated_of_forall W h₄ h₇
     (hg.exists_apply_zero_dataWeilRep_realIntegrated_eq W h₄ h₇ hT).choose_spec.2 x v f
 
-/-- **The zero point in the real mixed model.** Let `T` have the mixed law of `D`, `T_0 ≠ 0`, and
-let `g` be adapted to `t`. Then `T_0(ω(g)(v ⊗ f)) = v[0] ⊗ T_0(ω(g) pr_∞ f)`, where `v[0]` is the
-value at `0` of `v` in the real mixed model of `g`. -/
+/-- *The zero point in the real mixed model.* Let {lean}`T` have the mixed law of {lean}`D`,
+$`T_0 \ne 0`, and let {lean}`g` be adapted to {lean}`t`. Then
+$`T_0(\omega(g)(v \otimes f)) = v[0] \otimes T_0(\omega(g) pr_{\infty} f)`, where $`v[0]` is the
+value at $`0` of {lean}`v` in the real mixed model of {lean}`g`. -/
 theorem IsAdapted.apply_zero_dataWeilRep_realIntegrated (hT : D.IsMixedLaw W T)
     (hg : D.IsAdapted g t) (hT0 : T 0 ≠ 0)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) s)) (f : W.spaceOfData s) :

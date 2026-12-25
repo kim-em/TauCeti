@@ -9,38 +9,47 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction.WeilRep
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Weil representation on products of data and under transport
 
-Let `E` be a CM field with Weil data `(j, α, υ)`. The product of data
-(`TauCeti.WeilData.boxProd`) and the transport along a change of coordinates
-(`TauCeti.WeilData.CoordChange.map`) intertwine the adelic Weil representations `ω_V`
-(`TauCeti.WeilData.dataWeilRep`).
+Let $`E` be a CM field with Weil data $`(j, \alpha, \upsilon)`. The product of data
+({name}`TauCeti.WeilData.boxProd`) and the transport along a change of coordinates
+({name}`TauCeti.WeilData.CoordChange.map`) intertwine the adelic Weil representations $`\omega_V`
+({name}`TauCeti.WeilData.dataWeilRep`).
 
-**Products.** Let `e : n₁ ⊕ n₂ ≃ n` be a bijection with `s ∘ e = s₁ ⊔ s₂`. If `g ∈ G(s)` is the
-block-diagonal element `diag(g₁, g₂)` reindexed along `e`, then it acts on the two parts separately
-(`TauCeti.adelicUnitaryGroup.smul_adelicSplitEquiv_of_blocks`) and `Δ(g) = Δ(g₁) Δ(g₂)`
-(`TauCeti.WeilData.weilMultiplier_eq_mul_of_blocks`), so
-`ω_V(g)(f₁ ⊠ f₂) = ω_{V₁}(g₁) f₁ ⊠ ω_{V₂}(g₂) f₂`.
+*Products.* Let $`e : n_1 \oplus n_2 \simeq n` be a bijection with $`s \circ e = s_1 \sqcup s_2`. If
+$`g \in G(s)` is the block-diagonal element $`\operatorname{diag}(g_1, g_2)` reindexed along $`e`,
+then it acts on the two parts separately
+({name}`TauCeti.adelicUnitaryGroup.smul_adelicSplitEquiv_of_blocks`) and
+$`\Delta(g) = \Delta(g_1) \Delta(g_2)` ({name}`TauCeti.WeilData.weilMultiplier_eq_mul_of_blocks`),
+so $`\omega_V(g)(f_1 \boxtimes f_2) = \omega_{V_1}(g_1) f_1 \boxtimes \omega_{V_2}(g_2) f_2`.
 
-**Transport.** Let `φ` be a change of coordinates with twist `σ`. If `φ(g x) = g₁ φ(x)` for all
-`x` and `σ(Δ(g₁)) = c Δ(g)`, then `D_φ(ω(g₁) f) = c ω(g) D_φ(f)`.
+*Transport.* Let $`\varphi` be a change of coordinates with twist $`\sigma`. If
+$`\varphi(g x) = g_1 \varphi(x)` for all $`x` and $`\sigma(\Delta(g_1)) = c \Delta(g)`, then
+$`D_{\varphi}(\omega(g_1) f) = c \omega(g) D_{\varphi}(f)`.
 
 ## Main results
 
-* `TauCeti.WeilData.dataWeilRep_boxProd`, `TauCeti.WeilData.CoordChange.map_dataWeilRep`: the
-  adelic Weil representation on products of data and under transport.
+* {forward}`TauCeti.WeilData.dataWeilRep_boxProd`,
+  {forward}`TauCeti.WeilData.CoordChange.map_dataWeilRep`: the adelic Weil representation on
+  products of data and under transport.
 
 ## Attribution
 
 Ported from leanprover-community/riemann-hypothesis
 (https://github.com/leanprover-community/riemann-hypothesis, revision bc0e48a9c6, Apache 2.0), file
-`src/Lib/Weil/Construction/ProductsAndTransport.lean` (`New.Space.omega_boxProd`,
-`New.CoordChange.map_omega`). That repository descends from grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here both laws
-are the abstract `TauCeti.HeisenbergDatum.OrthogonalSum.weilRep_tmul` and
-`TauCeti.ReproducingModel.transport_weilRep`.
+[src/Lib/Weil/Construction/ProductsAndTransport.lean][ProductsAndTransport] (the source's
+box-product law for the Weil representation, the source's coordinate-change law for the Weil
+representation). That repository descends from grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC). Here both laws are the abstract
+{name}`TauCeti.HeisenbergDatum.OrthogonalSum.weilRep_tmul` and
+{name}`TauCeti.ReproducingModel.transport_weilRep`.
+
+[ProductsAndTransport]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/ProductsAndTransport.lean
 -/
 
 public section
@@ -57,9 +66,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₁ n₂ : Type*
   {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {Φ : CMType E} (W : WeilData Φ) {ζ₄ ζ₇ : E}
   (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- **`ω_V` on products of data**: if `g ∈ G(s)` is the block-diagonal element `diag(g₁, g₂)`
-reindexed along a splitting `e : n₁ ⊕ n₂ ≃ n` with `s ∘ e = s₁ ⊔ s₂`, then
-`ω_V(g)(f₁ ⊠ f₂) = ω_{V₁}(g₁) f₁ ⊠ ω_{V₂}(g₂) f₂`. -/
+/-- *$`\omega_V` on products of data*: if $`g \in G(s)` is the block-diagonal element
+$`\operatorname{diag}(g_1, g_2)` reindexed along a splitting $`e : n_1 \oplus n_2 \simeq n` with
+$`s \circ e = s_1 \sqcup s_2`, then
+$`\omega_V(g)(f_1 \boxtimes f_2) = \omega_{V_1}(g_1) f_1 \boxtimes \omega_{V_2}(g_2) f_2`. -/
 theorem dataWeilRep_boxProd {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = Sum.elim s₁ s₂)
     {g : adelicUnitaryGroup E s} {g₁ : adelicUnitaryGroup E s₁} {g₂ : adelicUnitaryGroup E s₂}
     (hg : (g : GL n (InfiniteAdeleRing E) × GL n 𝔸ᶠ[E]) =
@@ -76,8 +86,9 @@ theorem dataWeilRep_boxProd {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = Sum.elim s
       rw [splitOrthogonalSum_equiv]
       exact adelicUnitaryGroup.smul_adelicSplitEquiv_of_blocks hg x)
 
-/-- **`ω_V` under transport**: for a change of coordinates `φ` with twist `σ`, if
-`φ(g x) = g₁ φ(x)` for all `x` and `σ(Δ(g₁)) = c Δ(g)`, then `D_φ(ω(g₁) f) = c ω(g) D_φ(f)`. -/
+/-- *$`\omega_V` under transport*: for a change of coordinates $`\varphi` with twist {lean}`σ`, if
+$`\varphi(g x) = g_1 \varphi(x)` for all $`x` and $`\sigma(\Delta(g_1)) = c \Delta(g)`, then
+$`D_{\varphi}(\omega(g_1) f) = c \omega(g) D_{\varphi}(f)`. -/
 theorem CoordChange.map_dataWeilRep [DecidableEq (InfinitePlace E)] {σ : ℂ →+* ℂ}
     [RingHomIsometric σ] (D : W.CoordChange s s₁ σ) {g : adelicUnitaryGroup E s}
     {g₁ : adelicUnitaryGroup E s₁} (hφ : ∀ x, D.equiv (g • x) = g₁ • D.equiv x) {c : ℂ}

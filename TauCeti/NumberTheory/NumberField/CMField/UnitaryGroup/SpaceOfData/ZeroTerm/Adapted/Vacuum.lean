@@ -8,55 +8,77 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.RealVacuum
 public import TauCeti.Analysis.HeisenbergModel.Wiener
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint.WeilData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed model of a moved vacuum and Wiener's bound for slices
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p` and let
-`T_ξ : 𝒮(V) → 𝒮(V₀)`, `ξ ∈ 𝔸^p`, be a family of bounded maps with the mixed law of `D`, for
-instance the slices. For `g` adapted to `t`, the vacuum of `V` is fixed by the real projection and
-by the vacuum projection above all finite places. The mixed law turns the first into a Gaussian
-and the second into the indicator of the integral finite vectors, so `T_x(ω(g) vac)` is a multiple
-of `|vac(t* x)|² vac₀`; superposing translates of the vacuum then gives `T_x(ω(g) f)` for
-every `f`. Taking `t = 1`, the norms of `T_0` on the translates of `ω(g) vac` along
-`l` are the translates of an integrable function, which is what Wiener's bound needs: the sums of
-`‖T_ξ f‖` over the rational vectors `ξ ∈ E^p` are bounded by a multiple of `‖f‖`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p` and let
+$`T_{\xi} : \mathcal{S}(V) \to \mathcal{S}(V_0)`, $`\xi \in \mathbb{A}^p`, be a family of bounded
+maps with the mixed law of $`D`, for instance the slices. For $`g` adapted to $`t`, the vacuum of
+$`V` is fixed by the real projection and by the vacuum projection above all finite places. The mixed
+law turns the first into a Gaussian and the second into the indicator of the integral finite
+vectors, so $`T_x(\omega(g)\,\mathrm{vac})` is a multiple of
+$`|\mathrm{vac}(t^* x)|^2 \, \mathrm{vac}_0`; superposing translates of the vacuum then gives
+$`T_x(\omega(g) f)` for every $`f`. Taking $`t = 1`, the norms of $`T_0` on the translates of
+$`\omega(g)\,\mathrm{vac}` along $`l` are the translates of an integrable function, which is what
+Wiener's bound needs: the sums of $`\|T_{\xi} f\|` over the rational vectors $`\xi \in E^p` are
+bounded by a multiple of $`\|f\|`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum`:
-  two mixed families satisfy `T = c • S` for a prescribed scalar `c` if
-  `T_x(ω(g) vac) = c • S_x(ω(g) vac)` at every index `x` for one `g`.
-* `TauCeti.IsotropicSplitting.IsAdapted.exists_apply_dataWeilRep_dataVacuum_of_isMixedLaw`: for
-  `g` adapted to `t` there is `c` with `T_x(ω(g) vac) = c |vac(t* x)|² vac₀` for all `x ∈ 𝔸^p`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_dataVacuum_finVec`: if
-  `T_0(ω(g) vac) = c vac₀`, then `T_{(t⁻¹)* finVec w}(ω(g) vac)` is `c vac₀` for integral `w` and
-  `0` otherwise.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum`: such a `c` is
-  nonzero when `T_0 ≠ 0`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul`: two families with the mixed law are
-  proportional when one of them is nonzero at `0`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_eq_integral`: given the formula for
-  `T_x(ω(g) vac)`, `T_x(ω(g) f)` is an integral over `⟨ϱ(y) vac, f⟩` of translates of `vac₀`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_isCompact_tsum_enorm_le`: there are a compact
-  `B ⊂ 𝔸^p` and `M` with `∑_i ‖T_{φ(i)} f‖ ≤ #φ⁻¹(B) · M · ‖f‖` for every homomorphism `φ` from
-  an additive group to `𝔸^p`.
-* `TauCeti.IsotropicSplitting.IsMixedLaw.exists_tsum_enorm_rationalVectors_le`,
-  `TauCeti.IsotropicSplitting.IsMixedLaw.summable_norm_rationalVectors`: there is `M` with
-  `∑_{ξ ∈ E^p} ‖T_ξ f‖ ≤ M · ‖f‖`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum`: two
+  mixed families satisfy $`T = c \cdot S` for a prescribed scalar $`c` if
+  $`T_x(\omega(g)\,\mathrm{vac}) = c \cdot S_x(\omega(g)\,\mathrm{vac})` at every index $`x` for one
+  $`g`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.exists_apply_dataWeilRep_dataVacuum_of_isMixedLaw`:
+  for $`g` adapted to $`t` there is $`c` with
+  $`T_x(\omega(g)\,\mathrm{vac}) = c\,|\mathrm{vac}(t^* x)|^2\,\mathrm{vac}_0` for all
+  $`x \in \mathbb{A}^p`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_dataVacuum_finVec`: if
+  $`T_0(\omega(g)\,\mathrm{vac}) = c\,\mathrm{vac}_0`, then
+  $`T_{(t^{-1})^* \operatorname{finVec}(w)}(\omega(g)\,\mathrm{vac})` is $`c\,\mathrm{vac}_0` for
+  integral $`w` and $`0` otherwise.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum`: such a
+  $`c` is nonzero when $`T_0 \ne 0`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul`: two families with the mixed law
+  are proportional when one of them is nonzero at $`0`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.apply_dataWeilRep_eq_integral`: given the formula
+  for $`T_x(\omega(g)\,\mathrm{vac})`, $`T_x(\omega(g) f)` is an integral over
+  $`\langle \varrho(y)\,\mathrm{vac}, f\rangle` of translates of $`\mathrm{vac}_0`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_isCompact_tsum_enorm_le`: there are a
+  compact $`B \subset \mathbb{A}^p` and $`M` with
+  $`\sum_i \|T_{\varphi(i)} f\| \le \#\varphi^{-1}(B) \cdot M \cdot \|f\|` for every homomorphism
+  $`\varphi` from an additive group to $`\mathbb{A}^p`.
+* {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.exists_tsum_enorm_rationalVectors_le`,
+  {forward}`TauCeti.IsotropicSplitting.IsMixedLaw.summable_norm_rationalVectors`: there is $`M` with
+  $`\sum_{\xi \in E^p} \|T_{\xi} f\| \le M \cdot \|f\|`.
 
 ## References
 
-Ported from `New.Space.Splitting.IsAdapted.exists_omega_vacElem_of_isMixedLaw`,
-`New.Space.Splitting.exists_tsum_slice_le`, `New.Space.Splitting.tsum_enorm_slice_le` and
-`New.Space.Splitting.summable_norm_slice` in `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source states the bounds for the slices;
-here they hold for every family with the mixed law.
-The criterion `IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum` and its consequences
-`IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum` and `IsMixedLaw.exists_eq_smul`
-follow the first step of `New.Space.Splitting.exists_zeroTerm_omega_eq_smul` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of the same repository.
+Ported from the source's lemma giving the moved vacuum element of an adapted point under a mixed
+law, the source's existence bound for sums over the slices, the source's bound on the sums of
+extended norms of the slices and the source's summability of the norms of the slices in
+[src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source states the bounds for the slices; here they hold
+for every family with the mixed law. The criterion
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum)}`IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum`
+and its consequences
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum)}`IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum`
+and
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.exists_eq_smul)}`IsMixedLaw.exists_eq_smul`
+follow the first step of
+[New.Space.Splitting.exists_zeroTerm_omega_eq_smul][ThetaInvariance-250] in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of the same repository.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[ThetaInvariance-250]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean#L250
 -/
 
 public section
@@ -103,10 +125,11 @@ theorem IsMixedLaw.eq_smul_of_apply_dataWeilRep_dataVacuum (hT : D.IsMixedLaw W 
     ← hT.apply_zero_dataHeisenbergRep_lVec, ← hS.apply_zero_dataHeisenbergRep_lVec, h0,
     _root_.smul_apply]
 
-/-- **The mixed model of a moved vacuum.** Let `E` contain primitive fourth and seventh roots of
-unity, let `T` obey the law of a mixed model for `D` and let `g` be adapted to `t`. Then there is
-`c` with `T_x(ω(g) vac) = c |vac(t* x)|² vac₀` for all `x ∈ 𝔸^p`, for the vacuum `vac` of the
-standard space on `𝔸^p`. -/
+/-- *The mixed model of a moved vacuum.* Let {lean}`E` contain primitive fourth and seventh roots of
+unity, let {lean}`T` obey the law of a mixed model for {lean}`D` and let {lean}`g` be adapted to
+{lean}`t`. Then there is $`c` with
+$`T_x(\omega(g)\,\mathrm{vac}) = c\,|\mathrm{vac}(t^* x)|^2\,\mathrm{vac}_0` for all
+$`x \in \mathbb{A}^p`, for the vacuum $`\mathrm{vac}` of the standard space on $`\mathbb{A}^p`. -/
 theorem IsAdapted.exists_apply_dataWeilRep_dataVacuum_of_isMixedLaw (hg : D.IsAdapted g t)
     (hT : D.IsMixedLaw W T) :
     ∃ c : ℂ, ∀ x, T x (W.dataWeilRep s h₄ h₇ g (W.dataVacuum s)) =
@@ -142,10 +165,11 @@ theorem IsAdapted.exists_apply_dataWeilRep_dataVacuum_of_isMixedLaw (hg : D.IsAd
   · simp [W.finiteVacuum_of_notMem (by simpa using hz_mem)]
 
 open scoped Classical in
-/-- **The moved vacuum at a finite index.** Let `E` contain primitive fourth and seventh roots of
-unity, let `T` obey the law of a mixed model for `D`, let `g` be adapted to `t` and
-`T_0(ω(g) vac) = c vac₀`. Then for `w ∈ 𝔸_f^p`, `T_{(t⁻¹)* finVec w}(ω(g) vac)` is `c vac₀` if
-`w` is integral and `0` otherwise. -/
+/-- *The moved vacuum at a finite index.* Let {lean}`E` contain primitive fourth and seventh roots
+of unity, let {lean}`T` obey the law of a mixed model for {lean}`D`, let {lean}`g` be adapted to
+{lean}`t` and $`T_0(\omega(g)\,\mathrm{vac}) = c\,\mathrm{vac}_0`. Then for $`w \in \mathbb{A}_f^p`,
+$`T_{(t^{-1})^* \operatorname{finVec}(w)}(\omega(g)\,\mathrm{vac})` is $`c\,\mathrm{vac}_0` if
+{lean}`w` is integral and $`0` otherwise. -/
 theorem IsAdapted.apply_dataWeilRep_dataVacuum_finVec (hg : D.IsAdapted g t)
     (hT : D.IsMixedLaw W T) {c : ℂ}
     (hc : T 0 (W.dataWeilRep s h₄ h₇ g (W.dataVacuum s)) = c • W.dataVacuum s₀)
@@ -177,9 +201,10 @@ theorem IsAdapted.apply_dataWeilRep_dataVacuum_finVec (hg : D.IsAdapted g t)
   split_ifs <;> simp
 
 include h₄ h₇ in
-/-- For `T` with the mixed law of `D` and `T_0 ≠ 0`, a constant `c` with
-`T_x(ω(g) vac) = c |vac(t* x)|² vac₀` for all `x` is nonzero, for any `g ∈ G(s)` and `t`. Here
-`E` contains primitive fourth and seventh roots of unity. -/
+/-- For {lean}`T` with the mixed law of {lean}`D` and $`T_0 \ne 0`, a constant {lean}`c` with
+$`T_x(\omega(g)\,\mathrm{vac}) = c\,|\mathrm{vac}(t^* x)|^2\,\mathrm{vac}_0` for all $`x` is
+nonzero, for any $`g \in G(s)` and {lean}`t`. Here {lean}`E` contains primitive fourth and seventh
+roots of unity. -/
 theorem IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum (hT : D.IsMixedLaw W T)
     (hT0 : T 0 ≠ 0) {c : ℂ}
     (hc : ∀ x, T x (W.dataWeilRep s h₄ h₇ g (W.dataVacuum s)) =
@@ -194,9 +219,9 @@ theorem IsMixedLaw.ne_zero_of_apply_dataWeilRep_dataVacuum (hT : D.IsMixedLaw W 
   exact hT0 (congrFun heq 0)
 
 include h₄ h₇ in
-/-- **A family with the mixed law is determined up to a scalar**: if `T` and `S` have the mixed
-law of `D` and `S_0 ≠ 0`, then `T = c • S` for some `c`. Here `E` contains primitive fourth and
-seventh roots of unity. -/
+/-- *A family with the mixed law is determined up to a scalar*: if {lean}`T` and {lean}`S` have the
+mixed law of {lean}`D` and $`S_0 \ne 0`, then $`T = c \cdot S` for some $`c`. Here {lean}`E`
+contains primitive fourth and seventh roots of unity. -/
 theorem IsMixedLaw.exists_eq_smul (hT : D.IsMixedLaw W T)
     {S : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
     (hS : D.IsMixedLaw W S) (hS0 : S 0 ≠ 0) : ∃ c : ℂ, T = c • S := by
@@ -207,11 +232,14 @@ theorem IsMixedLaw.exists_eq_smul (hT : D.IsMixedLaw W T)
   refine ⟨c / c', hT.eq_smul_of_apply_dataWeilRep_dataVacuum W h₄ h₇ hS (g := g) fun x ↦ ?_⟩
   rw [hc, hc', smul_smul, ← mul_assoc, div_mul_cancel₀ _ hc'0]
 
-/-- **The mixed model of a moved vector.** Let `E` contain primitive fourth and seventh roots of
-unity, let `T` obey the law of a mixed model for `D`, let `T_x(ω(g) vac) = c |vac(t* x)|² vac₀`
-for all `x`, and write `g y = x⁻¹(l a_y + ι x₀ w_y + k b_y)` in the coordinates of the splitting,
-`a_y = lCoordVec(g y)`, `w_y = ιCoordVec(g y)` and `b_y = kCoordVec(g y)`. Then
-`T_x(ω(g) f) = ∫ ⟨ϱ(y) vac, f⟩ β_1(x + (x + a_y), b_y) c |vac(t*(x + a_y))|² ϱ(w_y) vac₀ dμ(y)`. -/
+/-- *The mixed model of a moved vector.* Let {lean}`E` contain primitive fourth and seventh roots of
+unity, let {lean}`T` obey the law of a mixed model for {lean}`D`, let
+$`T_x(\omega(g)\,\mathrm{vac}) = c\,|\mathrm{vac}(t^* x)|^2\,\mathrm{vac}_0` for all {lean}`x`, and
+write $`g y = x^{-1}(l a_y + \iota x_0 w_y + k b_y)` in the coordinates of the splitting,
+$`a_y = \operatorname{lCoordVec}(g(y))`, $`w_y = \iota\operatorname{CoordVec}(g(y))` and
+$`b_y = \operatorname{kCoordVec}(g(y))`. Then
+$`T_x(\omega(g) f) = \int \langle \varrho(y)\,\mathrm{vac}, f\rangle \, \beta_1(x + (x + a_y), b_y)\, c\, |\mathrm{vac}(t^*(x + a_y))|^2 \, \varrho(w_y)\,\mathrm{vac}_0 \, d\mu(y)`.
+-/
 theorem IsMixedLaw.apply_dataWeilRep_eq_integral (hT : D.IsMixedLaw W T) {c : ℂ}
     (hc : ∀ x, T x (W.dataWeilRep s h₄ h₇ g (W.dataVacuum s)) =
       (c * ‖W.adelicVacuum p
@@ -239,10 +267,11 @@ theorem IsMixedLaw.apply_dataWeilRep_eq_integral (hT : D.IsMixedLaw W T) {c : �
   simp [smul_smul, mul_assoc]
 
 include h₄ h₇ in
-/-- **Wiener's bound for a mixed law.** Let `E` contain primitive fourth and seventh roots of unity
-and let `T` obey the law of a mixed model for `D`. There are a compact `B ⊂ 𝔸^p` and a constant `M`
-such that `∑_i ‖T_{φ(i)} f‖ ≤ #φ⁻¹(B) · M · ‖f‖` for every homomorphism `φ` from an additive group
-to `𝔸^p` and every `f`. -/
+/-- *Wiener's bound for a mixed law.* Let {lean}`E` contain primitive fourth and seventh roots of
+unity and let {lean}`T` obey the law of a mixed model for {lean}`D`. There are a compact
+$`B \subset \mathbb{A}^p` and a constant $`M` such that
+$`\sum_i \|T_{\varphi(i)} f\| \le \#\varphi^{-1}(B) \cdot M \cdot \|f\|` for every homomorphism
+$`\varphi` from an additive group to $`\mathbb{A}^p` and every $`f`. -/
 theorem IsMixedLaw.exists_isCompact_tsum_enorm_le (hT : D.IsMixedLaw W T) :
     ∃ B : Set ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])), IsCompact B ∧ ∃ M : NNReal,
       ∀ {I : Type*} [AddGroup I] (φ : I →+ (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
@@ -276,9 +305,9 @@ theorem IsMixedLaw.exists_isCompact_tsum_enorm_le (hT : D.IsMixedLaw W T) :
   simpa only [← dataHeisenbergRep_eq, hT.apply_zero_dataHeisenbergRep_lVec] using hM φ f
 
 include h₄ h₇ in
-/-- **The sum over rational vectors is bounded.** Let `E` contain primitive fourth and seventh roots
-of unity and let `T` obey the law of a mixed model for `D`. There is `M` with
-`∑_{ξ ∈ E^p} ‖T_ξ f‖ ≤ M · ‖f‖` for every `f`. -/
+/-- *The sum over rational vectors is bounded.* Let {lean}`E` contain primitive fourth and seventh
+roots of unity and let {lean}`T` obey the law of a mixed model for {lean}`D`. There is $`M` with
+$`\sum_{\xi \in E^p} \|T_{\xi} f\| \le M \cdot \|f\|` for every $`f`. -/
 theorem IsMixedLaw.exists_tsum_enorm_rationalVectors_le (hT : D.IsMixedLaw W T) :
     ∃ M : NNReal, ∀ f : W.spaceOfData s,
       ∑' ξ : p → E, ‖T ((FramedHermitianSpace.standard E p).rationalVectors ξ) f‖ₑ ≤
@@ -290,8 +319,8 @@ theorem IsMixedLaw.exists_tsum_enorm_rationalVectors_le (hT : D.IsMixedLaw W T) 
     simpa [← h_fin.cast_ncard_eq] using hM (FramedHermitianSpace.standard E p).rationalVectors f⟩
 
 include h₄ h₇ in
-/-- The norms `‖T_ξ f‖`, `ξ ∈ E^p`, of a family with the mixed law are summable, when `E` contains
-primitive fourth and seventh roots of unity. -/
+/-- The norms $`\|T_{\xi} f\|`, $`\xi \in E^p`, of a family with the mixed law are summable, when
+{lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem IsMixedLaw.summable_norm_rationalVectors (hT : D.IsMixedLaw W T) (f : W.spaceOfData s) :
     Summable fun ξ : p → E ↦ ‖T ((FramedHermitianSpace.standard E p).rationalVectors ξ) f‖ := by
   obtain ⟨M, hM⟩ := hT.exists_tsum_enorm_rationalVectors_le W h₄ h₇

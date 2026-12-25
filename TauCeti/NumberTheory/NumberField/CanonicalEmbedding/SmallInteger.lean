@@ -7,43 +7,50 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic integers of prescribed size at the infinite places
 
-Let `K` be a number field of degree `d` and discriminant `D_K`. Minkowski's convex body theorem,
-applied to the lattice `𝓞 K` and the box of the mixed space cut out by `‖x w‖ < f w`, produces a
-nonzero algebraic integer `a` with `w a < f w` at every infinite place `w` as soon as the volume
-`∏ w, f w ^ mult w` of the box, up to the factor `convexBodyLTFactor K`, exceeds the Minkowski
-bound of `𝓞 K`. This file fixes the explicit threshold
-`TauCeti.NumberField.unitConst K = 2 ^ d · √|D_K|`, which is at least that bound. A box with
-`unitConst K ≤ ∏ w, f w ^ mult w` therefore suffices: the strict inequality that Minkowski's
-theorem needs comes from `2 ≤ convexBodyLTFactor K`.
+Let $`K` be a number field of degree $`d` and discriminant $`D_K`. Minkowski's convex body theorem,
+applied to the lattice $`\mathcal{O} K` and the box of the mixed space cut out by $`\|x w\| < f w`,
+produces a nonzero algebraic integer $`a` with $`w(a) < f(w)` at every infinite place $`w` as soon
+as the volume $`\prod_w f(w)^{\operatorname{mult}(w)}` of the box, up to the factor
+$`\operatorname{convexBodyLTFactor}(K)`, exceeds the Minkowski bound of $`\mathcal{O} K`. This file
+fixes the explicit threshold {forward}`TauCeti.NumberField.unitConst` $`K = 2^d \cdot \sqrt{|D_K|}`,
+which is at least that bound. A box with
+$`\operatorname{unitConst}(K) \le \prod_w f(w)^{\operatorname{mult}(w)}` therefore suffices: the
+strict inequality that Minkowski's theorem needs comes from
+$`2 \le \operatorname{convexBodyLTFactor}(K)`.
 
-The balanced form moves size from all infinite places to one. Given an infinite place `w₀` and a
-positive real `t`, it produces a nonzero algebraic integer `a` with `w a · t` bounded at every
-`w ≠ w₀` and `w₀ a · t` bounded by a constant times `t ^ (d / mult w₀)`. Multiplying a vector by `a`
-therefore turns a bound `t` at every infinite place into a bound at `w₀` alone, while keeping the
-vector in every `𝓞 K`-module it belonged to. This is how Evertse and Schlickewei concentrate the
+The balanced form moves size from all infinite places to one. Given an infinite place $`w_0` and a
+positive real $`t`, it produces a nonzero algebraic integer $`a` with $`w a \cdot t` bounded at
+every $`w \ne w_0` and $`w_0 a \cdot t` bounded by a constant times
+$`t^{d / \operatorname{mult}(w_0)}`. Multiplying a vector by $`a` therefore turns a bound $`t` at
+every infinite place into a bound at $`w_0` alone, while keeping the vector in every
+$`\mathcal{O} K`-module it belonged to. This is how Evertse and Schlickewei concentrate the
 successive minima of a parallelepiped at one infinite place.
 
 ## Main results
 
-* `TauCeti.NumberField.unitConst`: the threshold `2 ^ d · √|D_K|`, with `2 ≤ unitConst K` and
-  `unitConst ℚ = 2`.
-* `TauCeti.NumberField.minkowskiBound_one_le_ofReal_unitConst`: the Minkowski bound of `𝓞 K` is at
-  most `unitConst K`.
-* `TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_lt`: if `f ≥ 0` and
-  `unitConst K ≤ ∏ w, f w ^ mult w`, some nonzero `a : 𝓞 K` has `w a < f w` at every infinite
-  place `w`.
-* `TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`: the balanced form at one
-  infinite place `w₀`.
+* {forward}`TauCeti.NumberField.unitConst`: the threshold $`2^d \cdot \sqrt{|}D_K|`, with
+  $`2 \le \operatorname{unitConst}(K)` and
+  {forward_lean (ns := TauCeti.NumberField)}`unitConst ℚ = 2`.
+* {forward}`TauCeti.NumberField.minkowskiBound_one_le_ofReal_unitConst`: the Minkowski bound of
+  $`\mathcal{O} K` is at most {forward}`TauCeti.NumberField.unitConst` $`K`.
+* {forward}`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_lt`: if $`f \ge 0` and
+  $`\operatorname{unitConst}(K) \le \prod_w f(w)^{\operatorname{mult}(w)}`, some nonzero
+  $`a : \mathcal{O} K` has $`w(a) < f(w)` at every infinite place $`w`.
+* {forward}`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`: the balanced form at
+  one infinite place $`w_0`.
 
 ## References
 
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute subspace theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute subspace theorem_,
   J. reine angew. Math. 548 (2002), 21–127, §9.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Appendix C.2.
 -/
 
@@ -56,22 +63,23 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The Minkowski threshold for one algebraic integer**: `2 ^ [K : ℚ] · √|D_K|`. A box of the
-mixed space whose nonnegative radii `f w` have `∏ w, f w ^ mult w` at least this value holds a
-nonzero algebraic integer (`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_lt`). -/
+/-- *The Minkowski threshold for one algebraic integer*: $`2^{[K : \mathbb{Q}]} \cdot \sqrt{|D_K|}`.
+A box of the mixed space whose nonnegative radii $`f(w)` have
+$`\prod_w f(w)^{\operatorname{mult}(w)}` at least this value holds a nonzero algebraic integer
+({forward}`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_lt`). -/
 noncomputable def unitConst : ℝ :=
   2 ^ finrank ℚ K * √|(discr K : ℝ)|
 
-/-- `unitConst K` unfolded. -/
+/-- {lean}`unitConst K` unfolded. -/
 theorem unitConst_def : unitConst K = 2 ^ finrank ℚ K * √|(discr K : ℝ)| := (rfl)
 
-/-- `unitConst K` is positive, since the discriminant of a number field is nonzero. -/
+/-- {lean}`unitConst K` is positive, since the discriminant of a number field is nonzero. -/
 theorem unitConst_pos : 0 < unitConst K := by
   have : (0 : ℝ) < |(discr K : ℝ)| := abs_pos.2 (Int.cast_ne_zero.2 (discr_ne_zero K))
   rw [unitConst_def]
   positivity
 
-/-- `unitConst K` is at least `2`, since `[K : ℚ] ≥ 1` and `|D_K| ≥ 1`. -/
+/-- {lean}`unitConst K` is at least $`2`, since $`[K : \mathbb{Q}] \ge 1` and $`|D_K| \ge 1`. -/
 theorem two_le_unitConst : 2 ≤ unitConst K := by
   have hd : 2 ≤ (2 : ℝ) ^ finrank ℚ K := le_self_pow₀ one_le_two finrank_pos.ne'
   have hD : 1 ≤ √|(discr K : ℝ)| :=
@@ -79,16 +87,17 @@ theorem two_le_unitConst : 2 ≤ unitConst K := by
   rw [unitConst_def]
   nlinarith
 
-/-- `unitConst K` is at least `1`. -/
+/-- {lean}`unitConst K` is at least $`1`. -/
 theorem one_le_unitConst : 1 ≤ unitConst K :=
   one_le_two.trans (two_le_unitConst K)
 
-/-- The threshold of `ℚ` is `2`, since `[ℚ : ℚ] = 1` and `D_ℚ = 1`. -/
+/-- The threshold of $`\mathbb{Q}` is $`2`, since $`[\mathbb{Q} : \mathbb{Q}] = 1` and
+$`D_{\mathbb{Q}} = 1`. -/
 @[simp]
 theorem unitConst_rat : unitConst ℚ = 2 := by
   simp [unitConst_def]
 
-/-- The Minkowski bound of `𝓞 K` is at most `unitConst K`. -/
+/-- The Minkowski bound of {lean}`𝓞 K` is at most {lean}`unitConst K`. -/
 theorem minkowskiBound_one_le_ofReal_unitConst :
     minkowskiBound K ↑1 ≤ ENNReal.ofReal (unitConst K) := by
   classical
@@ -106,9 +115,9 @@ theorem minkowskiBound_one_le_ofReal_unitConst :
 
 variable {K}
 
-/-- **Minkowski's theorem for one algebraic integer**: if the radii `f w ≥ 0` at the infinite
-places have `unitConst K ≤ ∏ w, f w ^ mult w`, some nonzero algebraic integer `a` has `w a < f w`
-at every infinite place `w`. -/
+/-- *Minkowski's theorem for one algebraic integer*: if the radii $`f w \ge 0` at the infinite
+places have {lean}`unitConst K ≤ ∏ w, f w ^ mult w`, some nonzero algebraic integer $`a` has
+$`w(a) < f(w)` at every infinite place $`w`. -/
 theorem exists_ne_zero_forall_infinitePlace_lt {f : InfinitePlace K → ℝ} (hf : ∀ w, 0 ≤ f w)
     (h : unitConst K ≤ ∏ w, f w ^ mult w) :
     ∃ a : 𝓞 K, a ≠ 0 ∧ ∀ w : InfinitePlace K, w (a : K) < f w := by
@@ -133,10 +142,11 @@ theorem exists_ne_zero_forall_infinitePlace_lt {f : InfinitePlace K → ℝ} (hf
         exact_mod_cast two_le_convexBodyLTFactor K
   exact ⟨a, ha, fun w ↦ (hlt w).trans_eq (Real.coe_toNNReal _ (hf w))⟩
 
-/-- **Balancing one algebraic integer at an infinite place** (after Evertse–Schlickewei 2002, §9):
-for an infinite place `w₀` and `t > 0` there is a nonzero algebraic integer `a` with
-`w a · t ≤ C` at every infinite place `w ≠ w₀` and `w₀ a · t ≤ C · t ^ (d / mult w₀)`, where
-`d = [K : ℚ]` and `C = unitConst K ^ (1 / d)`. -/
+/-- *Balancing one algebraic integer at an infinite place* (after Evertse–Schlickewei 2002, §9): for
+an infinite place {lean}`w₀` and $`t > 0` there is a nonzero algebraic integer $`a` with
+$`w a \cdot t \le C` at every infinite place $`w \ne w_0` and
+$`w_0(a) \cdot t \le C \cdot t^{d / \operatorname{mult}(w_0)}`, where $`d = [K : \mathbb{Q}]` and
+$`C = \operatorname{unitConst}(K)^{1 / d}`. -/
 theorem exists_ne_zero_forall_infinitePlace_mul_le (w₀ : InfinitePlace K) {t : ℝ} (ht : 0 < t) :
     ∃ a : 𝓞 K, a ≠ 0 ∧
       (∀ w : InfinitePlace K, w ≠ w₀ →

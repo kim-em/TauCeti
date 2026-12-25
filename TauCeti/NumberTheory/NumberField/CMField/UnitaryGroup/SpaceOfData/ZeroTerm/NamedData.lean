@@ -8,59 +8,69 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Basic
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed law on named data at adapted points
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `g` a point
-of the adelic unitary group adapted to `t ∈ GL_p(𝔸)`, and `F_f(a, w, b)` the finite frame vectors
-of `D` seen from `g` and scaled by `t` (`TauCeti.IsotropicSplitting.finFrameVector`). Let `S` be a
-set of finite places disjoint from its conjugate, `e_S` its indicator, `B_S` the box of the vectors
-integral at every place of `S`, and `ρ(y)` the Schrödinger operators above `S`. For a function
-`Ψ` on `𝔸_fⁿ` and `x ∈ 𝔸_f^p` put
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, $`g` a
+point of the adelic unitary group adapted to $`t \in \operatorname{GL}_p(\mathbb{A})`, and
+$`F_f(a, w, b)` the finite frame vectors of $`D` seen from $`g` and scaled by $`t`
+({name}`TauCeti.IsotropicSplitting.finFrameVector`). Let $`S` be a set of finite places disjoint
+from its conjugate, $`e_S` its indicator, $`B_S` the box of the vectors integral at every place of
+$`S`, and $`\rho(y)` the Schrödinger operators above $`S`. For a function $`\Psi` on
+$`\mathbb{A}_f^n` and $`x \in \mathbb{A}_f^p` put
 
-`Ψ_x(y) = ∫ ψ₀(e_S x* b) Ψ(F_f(x, y, b)) db`,
+$`\Psi_x(y) = \int \psi_0(e_S x^* b) \Psi(F_f(x, y, b)) \, db`,
 
-the integral running over the `b ∈ 𝔸_f^p` integral outside `S`, for the Haar measure giving
-`Ô^p` mass one (`TauCeti.IsotropicSplitting.sliceDatum`). If `Ψ` is Schwartz–Bruhat above `S`,
-so is `Ψ_x`, and a family `T` with the mixed law of `D`, for instance the slices, takes the datum
-named by `Ψ` to the datum named by `Ψ_x`:
+the integral running over the $`b \in \mathbb{A}_f^p` integral outside $`S`, for the Haar measure
+giving $`\hat{O}^p` mass one ({forward}`TauCeti.IsotropicSplitting.sliceDatum`). If $`\Psi` is
+Schwartz–Bruhat above $`S`, so is $`\Psi_x`, and a family $`T` with the mixed law of $`D`, for
+instance the slices, takes the datum named by $`\Psi` to the datum named by $`\Psi_x`:
 
-`T_{(t⁻¹)* finVec x}(ω(g)(Ψ·f)) = Ψ_x · T_{(t⁻¹)* finVec(x − e_{S ∪ conj S} x)}(ω(g) P^S f)`.
+$`T_{(t^{-1})^* \operatorname{finVec}(x)}(\omega(g)(\Psi \cdot f)) = \Psi_x \cdot T_{(t^{-1})^* \operatorname{finVec}(x - e_{S \cup \operatorname{conj}(S)} x)}(\omega(g) P^S f)`.
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.sliceDatum`: the function `Ψ_x` on `𝔸_f^{n₀}`.
+* {forward}`TauCeti.IsotropicSplitting.sliceDatum`: the function $`\Psi_x` on $`\mathbb{A}_f^{n_0}`.
 
 ## Main results
 
-* `TauCeti.WeilData.finiteDatum_projectPlaces_eq_mul`: the phase `β_f(x + (x + e_U a), e_U c)`
-  as a product of two characters, for `U = S ∪ conj S`.
-* `TauCeti.IsotropicSplitting.IsAdapted.schrodingerAct_indicator_finFrameVector_apply`: the
-  value of a Schrödinger translate `ρ(F_f(a, w, c)) 1_{B_S}` at a finite frame vector.
-* `IsAdapted.selfDualAddChar_mul_schrodingerAct_indicator_finFrameVector`, in
-  `TauCeti.IsotropicSplitting`: the integrand of `Ψ_x` for such a translate.
-* `TauCeti.IsotropicSplitting.IsAdapted.sliceDatum_schrodingerAct_indicator`: `Ψ_x` for a
-  Schrödinger translate of the box.
-* `TauCeti.IsotropicSplitting.IsAdapted.integrableOn_selfDualAddChar_mul_comp_finFrameVector`,
-  `TauCeti.IsotropicSplitting.sliceDatum_add`, `TauCeti.IsotropicSplitting.sliceDatum_smul`: the
-  integral defining `Ψ_x` converges, and `Ψ ↦ Ψ_x` is linear on Schwartz–Bruhat functions.
-* `TauCeti.IsotropicSplitting.IsAdapted.isSchwartzBruhatAbove_sliceDatum`: `Ψ_x` is
-  Schwartz–Bruhat above `S` when `Ψ` is.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_dataHeisenbergRep_projOn`: the mixed
-  law on a Heisenberg translate of `P^S f`.
-* `TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_schrodingerOp`: the mixed law on the
-  datum named by `Ψ`.
+* {forward}`TauCeti.WeilData.finiteDatum_projectPlaces_eq_mul`: the phase
+  $`\beta_f(x + (x + e_U a), e_U c)` as a product of two characters, for
+  $`U = S \cup \operatorname{conj}(S)`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.schrodingerAct_indicator_finFrameVector_apply`: the
+  value of a Schrödinger translate $`\rho(F_f(a, w, c)) 1_{B_S}` at a finite frame vector.
+* {forward (full := TauCeti.IsotropicSplitting.IsAdapted.selfDualAddChar_mul_schrodingerAct_indicator_finFrameVector)}`IsAdapted.selfDualAddChar_mul_schrodingerAct_indicator_finFrameVector`,
+  in {name}`TauCeti.IsotropicSplitting`: the integrand of $`\Psi_x` for such a translate.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.sliceDatum_schrodingerAct_indicator`: $`\Psi_x` for
+  a Schrödinger translate of the box.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.integrableOn_selfDualAddChar_mul_comp_finFrameVector`,
+  {forward}`TauCeti.IsotropicSplitting.sliceDatum_add`,
+  {forward}`TauCeti.IsotropicSplitting.sliceDatum_smul`: the integral defining $`\Psi_x` converges,
+  and $`\Psi \mapsto \Psi_x` is linear on Schwartz–Bruhat functions.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.isSchwartzBruhatAbove_sliceDatum`: $`\Psi_x` is
+  Schwartz–Bruhat above $`S` when $`\Psi` is.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_dataHeisenbergRep_projOn`: the
+  mixed law on a Heisenberg translate of $`P^S f`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.apply_dataWeilRep_schrodingerOp`: the mixed law on
+  the datum named by $`\Psi`.
 
 ## References
 
-Ported from `New.Space.Splitting.sliceDatum` and
-`New.Space.Splitting.IsAdapted.omega_schrodingerOp_of_isMixedLaw` with its private steps
-`IsAdapted.sliceDatum_schrodingerAct_boxIndicator` and `sliceDatum_sum_smul`, in
-`src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source names data by arbitrary functions;
-here `Ψ_x` is shown to be Schwartz–Bruhat above `S`, as naming requires.
+Ported from the source's definition of the slice datum and the source's theorem on the Weil
+representation of Schrödinger operators under a mixed law with its private steps the source's lemma
+on the slice of a translated box indicator and the source's lemma on slices of sums of scalar
+multiples, in [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source names data by arbitrary functions; here $`\Psi_x`
+is shown to be Schwartz–Bruhat above $`S`, as naming requires.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -77,9 +87,10 @@ namespace WeilData
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {p : Type*} [Fintype p]
   {Φ : CMType E} (W : WeilData Φ) (S : Set (HeightOneSpectrum (𝓞 E)))
 
-/-- **The phase of a translated box.** For `S` disjoint from its conjugate and `U = S ∪ conj S`,
-`β_f(x + (x + e_U a), e_U c) = ψ₀(e_S(c* x + ½(a* c + c* a))) ψ₀(−e_S (x + a)* c)`, where
-`β_f(u, v) = ψ₀(½ v* u)`. -/
+/-- *The phase of a translated box.* For {lean}`S` disjoint from its conjugate and
+$`U = S \cup \operatorname{conj}(S)`,
+$`\beta_f(x + (x + e_U a), e_U c) = \psi_0(e_S(c^* x + \tfrac{1}{2}(a^* c + c^* a))) \psi_0(-e_S (x + a)^* c)`,
+where $`\beta_f(u, v) = \psi_0(\tfrac{1}{2} v^* u)`. -/
 theorem finiteDatum_projectPlaces_eq_mul [DecidableEq p]
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (x a c : p → 𝔸ᶠ[E]) :
     (W.finiteDatum p (x + (x + projectPlaces (S ∪ conjPlace ⁻¹' S) a))
@@ -121,17 +132,18 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   (g : adelicUnitaryGroup E s) (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
   {Φ : CMType E} (W : WeilData Φ) (S : Set (HeightOneSpectrum (𝓞 E)))
 
-/-- The **slice of a named datum**: for a function `Ψ` on `𝔸_fⁿ` and `x ∈ 𝔸_f^p`, the function
-`Ψ_x(y) = ∫ ψ₀(e_S x* b) Ψ(F_f(x, y, b)) db` on `𝔸_f^{n₀}`, the integral running over the
-`b ∈ 𝔸_f^p` integral at every place outside `S`, for the Haar measure giving `Ô^p` mass one. Here
-`F_f` is the finite frame vector of `D` seen from `g` and scaled by `t`
-(`TauCeti.IsotropicSplitting.finFrameVector`). -/
+/-- The *slice of a named datum*: for a function {lean}`Ψ` on $`\mathbb{A}_f^n` and
+$`x \in \mathbb{A}_f^p`, the function $`\Psi_x(y) = \int \psi_0(e_S x^* b) \Psi(F_f(x, y, b)) \, db`
+on $`\mathbb{A}_f^{n_0}`, the integral running over the $`b \in \mathbb{A}_f^p` integral at every
+place outside {lean}`S`, for the Haar measure giving $`\hat{O}^p` mass one. Here $`F_f` is the
+finite frame vector of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`
+({name}`TauCeti.IsotropicSplitting.finFrameVector`). -/
 def sliceDatum (Ψ : (n → 𝔸ᶠ[E]) → ℂ) (x : p → 𝔸ᶠ[E]) (y : n₀ → 𝔸ᶠ[E]) : ℂ :=
   ∫ b in (integralBox (K := E) (ι := p) Sᶜ : Set (p → 𝔸ᶠ[E])),
     W.selfDualAddChar (indicatorOne S * (star x ⬝ᵥ b)) * Ψ (D.finFrameVector g t x y b)
       ∂finiteVectorMeasure (𝓞 E) E p
 
-/-- The defining formula of `TauCeti.IsotropicSplitting.sliceDatum`. -/
+/-- The defining formula of {name}`TauCeti.IsotropicSplitting.sliceDatum`. -/
 theorem sliceDatum_apply (Ψ : (n → 𝔸ᶠ[E]) → ℂ) (x : p → 𝔸ᶠ[E]) (y : n₀ → 𝔸ᶠ[E]) :
     D.sliceDatum g t W S Ψ x y =
       ∫ b in (integralBox (K := E) (ι := p) Sᶜ : Set (p → 𝔸ᶠ[E])),
@@ -141,9 +153,11 @@ theorem sliceDatum_apply (Ψ : (n → 𝔸ᶠ[E]) → ℂ) (x : p → 𝔸ᶠ[E]
 
 open scoped Classical in
 variable {D g t} in
-/-- **Schrödinger translates of the box at frame vectors.** For `g` adapted to `t`, the translate
-`ρ(F_f(a, w, c)) 1_{B_S}` of the box indicator above `S` takes at `F_f(x, v, b)` the value
-`ψ₀(e_S(a* b + c* x + ½(a* c + c* a))) 1_{B_S}(x + a) 1_{B_S}(b + c) (ρ(w) 1_{B_S})(v)`. -/
+/-- *Schrödinger translates of the box at frame vectors.* For {lean}`g` adapted to {lean}`t`, the
+translate $`\rho(F_f(a, w, c)) 1_{B_S}` of the box indicator above {lean}`S` takes at
+$`F_f(x, v, b)` the value
+$`\psi_0(e_S(a^* b + c^* x + \tfrac{1}{2}(a^* c + c^* a))) 1_{B_S}(x + a) 1_{B_S}(b + c) (\rho(w) 1_{B_S})(v)`.
+-/
 theorem IsAdapted.schrodingerAct_indicator_finFrameVector_apply (hg : D.IsAdapted g t)
     (x a : p → 𝔸ᶠ[E]) (v w : n₀ → 𝔸ᶠ[E]) (b c : p → 𝔸ᶠ[E]) :
     W.schrodingerAct (indicatorOne S) (D.finFrameVector g t a w c)
@@ -175,10 +189,10 @@ theorem IsAdapted.schrodingerAct_indicator_finFrameVector_apply (hg : D.IsAdapte
 
 open scoped Classical in
 variable {D g t} in
-/-- **The integrand of `Ψ_x` for a translated box.** For `g` adapted to `t`, the translate
-`Ψ = ρ(F_f(a, w, c)) 1_{B_S}` of the box indicator has
-`ψ₀(e_S x* b) Ψ(F_f(x, v, b)) = ψ₀(e_S(c* x + ½(a* c + c* a))) 1_{B_S}(x + a) (ρ(w) 1_{B_S})(v) ·
-ψ₀(e_S (x + a)* b) 1_{B_S}(b + c)`. -/
+/-- *The integrand of $`\Psi_x` for a translated box.* For {lean}`g` adapted to {lean}`t`, the
+translate $`\Psi = \rho(F_f(a, w, c)) 1_{B_S}` of the box indicator has
+$`\psi_0(e_S x^* b) \Psi(F_f(x, v, b)) = \psi_0(e_S(c^* x + \tfrac{1}{2}(a^* c + c^* a))) 1_{B_S}(x + a) (\rho(w) 1_{B_S})(v) \cdot \psi_0(e_S (x + a)^* b) 1_{B_S}(b + c)`.
+-/
 theorem IsAdapted.selfDualAddChar_mul_schrodingerAct_indicator_finFrameVector
     (hg : D.IsAdapted g t) (x a : p → 𝔸ᶠ[E]) (v w : n₀ → 𝔸ᶠ[E]) (b c : p → 𝔸ᶠ[E]) :
     (W.selfDualAddChar (indicatorOne S * (star x ⬝ᵥ b)) : ℂ) *
@@ -209,13 +223,13 @@ theorem IsAdapted.selfDualAddChar_mul_schrodingerAct_indicator_finFrameVector
       W.schrodingerAct (indicatorOne S) w
         ((integralBox (K := E) (ι := n₀) S : Set (n₀ → 𝔸ᶠ[E])).indicator fun _ ↦ 1) v) * h_mul
 
-/-- The zero function has `0_x = 0`. -/
+/-- The zero function has $`0_x = 0`. -/
 @[simp]
 theorem sliceDatum_zero (x : p → 𝔸ᶠ[E]) : D.sliceDatum g t W S 0 x = 0 := by
   funext y
   simp [sliceDatum_apply]
 
-/-- `Ψ ↦ Ψ_x` is additive on functions whose integrands are integrable. -/
+/-- $`\Psi \mapsto \Psi_x` is additive on functions whose integrands are integrable. -/
 theorem sliceDatum_add {Ψ Ψ' : (n → 𝔸ᶠ[E]) → ℂ} {x : p → 𝔸ᶠ[E]}
     (hΨ : ∀ y, IntegrableOn (fun b ↦ (W.selfDualAddChar (indicatorOne S * (star x ⬝ᵥ b)) : ℂ) *
       Ψ (D.finFrameVector g t x y b)) (integralBox (K := E) (ι := p) Sᶜ : Set (p → 𝔸ᶠ[E]))
@@ -228,7 +242,7 @@ theorem sliceDatum_add {Ψ Ψ' : (n → 𝔸ᶠ[E]) → ℂ} {x : p → 𝔸ᶠ[
   simp only [sliceDatum_apply, Pi.add_apply, mul_add]
   exact integral_add (hΨ y) (hΨ' y)
 
-/-- `Ψ ↦ Ψ_x` is homogeneous. -/
+/-- $`\Psi \mapsto \Psi_x` is homogeneous. -/
 @[simp]
 theorem sliceDatum_smul (r : ℂ) (Ψ : (n → 𝔸ᶠ[E]) → ℂ) (x : p → 𝔸ᶠ[E]) :
     D.sliceDatum g t W S (r • Ψ) x = r • D.sliceDatum g t W S Ψ x := by
@@ -237,10 +251,10 @@ theorem sliceDatum_smul (r : ℂ) (Ψ : (n → 𝔸ᶠ[E]) → ℂ) (x : p → �
 
 open scoped Classical in
 variable {D g t} in
-/-- **The slice of a translated box.** For `g` adapted to `t` and `S` disjoint from its conjugate,
-the translate `Ψ = ρ(F_f(a, w, c)) 1_{B_S}` of the box indicator has
-`Ψ_x = β_f(x + (x + e_{S ∪ conj S} a), e_{S ∪ conj S} c) 1_{B_{S ∪ conj S}}(x + a) ρ(w) 1_{B_S}`,
-where `β_f(u, v) = ψ₀(½ v* u)`. -/
+/-- *The slice of a translated box.* For {lean}`g` adapted to {lean}`t` and {lean}`S` disjoint from
+its conjugate, the translate $`\Psi = \rho(F_f(a, w, c)) 1_{B_S}` of the box indicator has
+$`\Psi_x = \beta_f(x + (x + e_{S \cup \operatorname{conj}(S)} a), e_{S \cup \operatorname{conj}(S)} c) 1_{B_{S \cup \operatorname{conj}(S)}}(x + a) \rho(w) 1_{B_S}`,
+where $`\beta_f(u, v) = \psi_0(\tfrac{1}{2} v^* u)`. -/
 theorem IsAdapted.sliceDatum_schrodingerAct_indicator (hg : D.IsAdapted g t)
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     (x a : p → 𝔸ᶠ[E]) (w : n₀ → 𝔸ᶠ[E]) (c : p → 𝔸ᶠ[E]) :
@@ -280,9 +294,10 @@ theorem IsAdapted.sliceDatum_schrodingerAct_indicator (hg : D.IsAdapted g t)
   ring
 
 variable {D g t} in
-/-- **Integrability of the integrand of `Ψ_x`.** For `g` adapted to `t`, `S` disjoint from its
-conjugate and `Ψ` Schwartz–Bruhat above `S`, the function `b ↦ ψ₀(e_S x* b) Ψ(F_f(x, y, b))` is
-integrable on the vectors integral outside `S`. -/
+/-- *Integrability of the integrand of $`\Psi_x`.* For {lean}`g` adapted to {lean}`t`, {lean}`S`
+disjoint from its conjugate and {lean}`Ψ` Schwartz–Bruhat above {lean}`S`, the function
+$`b \mapsto \psi_0(e_S x^* b) \Psi(F_f(x, y, b))` is integrable on the vectors integral outside
+{lean}`S`. -/
 theorem IsAdapted.integrableOn_selfDualAddChar_mul_comp_finFrameVector (hg : D.IsAdapted g t)
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (x : p → 𝔸ᶠ[E]) (y : n₀ → 𝔸ᶠ[E]) :
@@ -322,8 +337,9 @@ theorem IsAdapted.integrableOn_selfDualAddChar_mul_comp_finFrameVector (hg : D.I
     ring
 
 variable {D g t} in
-/-- **`Ψ_x` is Schwartz–Bruhat.** For `g` adapted to `t`, `S` disjoint from its conjugate and `Ψ`
-Schwartz–Bruhat above `S`, the function `Ψ_x` is Schwartz–Bruhat above `S`. -/
+/-- *$`\Psi_x` is Schwartz–Bruhat.* For {lean}`g` adapted to {lean}`t`, {lean}`S` disjoint from its
+conjugate and {lean}`Ψ` Schwartz–Bruhat above {lean}`S`, the function $`\Psi_x` is Schwartz–Bruhat
+above {lean}`S`. -/
 theorem IsAdapted.isSchwartzBruhatAbove_sliceDatum (hg : D.IsAdapted g t)
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (x : p → 𝔸ᶠ[E]) :
@@ -354,11 +370,14 @@ variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveR
 variable {D g t} in
 include h₄ h₇ in
 open scoped Classical in
-/-- **The mixed law on a translate of `P^S`.** Let `g` be adapted to `t`, `T` a family with the
-mixed law of `D`, `S` a set of finite places and `U = S ∪ conj S`. For `x ∈ 𝔸_f^p`,
-`T_{(t⁻¹)* finVec x}(ω(g) ϱ(finVec(e_U F_f(a, w, c))) P^S f)` is
-`β_f(x + (x + e_U a), e_U c) 1_{B_U}(x + a) ϱ(finVec(e_U w)) P^S T_y(ω(g) P^S f)`, with
-`y = (t⁻¹)* finVec(x − e_U x)` and `β_f(u, v) = ψ₀(½ v* u)`. -/
+/-- *The mixed law on a translate of $`P^S`.* Let {lean}`g` be adapted to {lean}`t`, {lean}`T` a
+family with the mixed law of {lean}`D`, {lean}`S` a set of finite places and
+$`U = S \cup \operatorname{conj}(S)`. For $`x \in \mathbb{A}_f^p`,
+$`T_{(t^{-1})^* \operatorname{finVec}(x)}(\omega(g) \varrho(\operatorname{finVec}(e_U F_f(a, w, c))) P^S f)`
+is
+$`\beta_f(x + (x + e_U a), e_U c) 1_{B_U}(x + a) \varrho(\operatorname{finVec}(e_U w)) P^S T_y(\omega(g) P^S f)`,
+with $`y = (t^{-1})^* \operatorname{finVec}(x - e_U x)` and
+$`\beta_f(u, v) = \psi_0(\tfrac{1}{2} v^* u)`. -/
 theorem IsAdapted.apply_dataWeilRep_dataHeisenbergRep_projOn (hg : D.IsAdapted g t)
     (hT : D.IsMixedLaw W T) (x a : p → 𝔸ᶠ[E]) (w : n₀ → 𝔸ᶠ[E]) (c : p → 𝔸ᶠ[E])
     (f : W.spaceOfData s) :
@@ -403,10 +422,11 @@ theorem IsAdapted.apply_dataWeilRep_dataHeisenbergRep_projOn (hg : D.IsAdapted g
 
 variable {D g t} in
 include h₄ h₇ in
-/-- **The mixed law on named data.** Let `g` be adapted to `t`, `T` a family with the mixed law of
-`D`, `S` a set of finite places disjoint from its conjugate and `Ψ` Schwartz–Bruhat above `S`.
-For `x ∈ 𝔸_f^p`,
-`T_{(t⁻¹)* finVec x}(ω(g)(Ψ·f)) = Ψ_x · T_{(t⁻¹)* finVec(x − e_{S ∪ conj S} x)}(ω(g) P^S f)`. -/
+/-- *The mixed law on named data.* Let {lean}`g` be adapted to {lean}`t`, {lean}`T` a family with
+the mixed law of {lean}`D`, {lean}`S` a set of finite places disjoint from its conjugate and
+{lean}`Ψ` Schwartz–Bruhat above {lean}`S`. For $`x \in \mathbb{A}_f^p`,
+$`T_{(t^{-1})^* \operatorname{finVec}(x)}(\omega(g)(\Psi \cdot f)) = \Psi_x \cdot T_{(t^{-1})^* \operatorname{finVec}(x - e_{S \cup \operatorname{conj}(S)} x)}(\omega(g) P^S f)`.
+-/
 theorem IsAdapted.apply_dataWeilRep_schrodingerOp (hg : D.IsAdapted g t) (hT : D.IsMixedLaw W T)
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (x : p → 𝔸ᶠ[E])

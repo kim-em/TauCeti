@@ -8,27 +8,29 @@ module
 public import TauCeti.Algebra.Order.BigOperators.Dominance
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 
+set_option doc.verso true
+
 /-!
 # Unitary signature dimensions
 
-Write `p τ` for the first entry of the signature at a complex embedding and
-`p (star τ)` for the second. Each pair contributes their product to the complex
+Write $`p \tau` for the first entry of the signature at a complex embedding and
+$`p(\operatorname{star}(\tau))` for the second. Each pair contributes their product to the complex
 dimension of the associated unitary symmetric domain. Summing over a CM type
 counts each pair once, independently of the choice of representatives.
 
-For signatures of constant rank, this dimension is the total pairing with `2ρ`
+For signatures of constant rank, this dimension is the total pairing with $`2\rho`
 of the Hodge cocharacter. The same value is attained by the Frobenius average
 of the dominant inverse cocharacter when Frobenius permutes the factors.
-For any family `ν` having the same totals as that average and prefix sums
+For any family $`\nu` having the same totals as that average and prefix sums
 bounded above by those of the average, the total pairing is at most the
-signature dimension, with equality precisely when `ν` equals the average.
+signature dimension, with equality precisely when $`\nu` equals the average.
 This is the numerical dimension comparison used in the ordinary stratum
 argument of Caraiani and Scholze, *On the generic part of the cohomology of
 compact unitary Shimura varieties*, §§5.5 and 6.3.
 
 The partition of the embeddings follows the type trace calculation in
-`TauCeti.CMType.typeTrace_add_typeTrace_star`. The individual root pairings
-use `TauCeti.twoRhoPairing_ite_lt`.
+{name (scope := "TauCeti.NumberTheory.NumberField.CMType.Reflex.Basic")}`TauCeti.CMType.typeTrace_add_typeTrace_star`.
+The individual root pairings use {name}`TauCeti.twoRhoPairing_ite_lt`.
 -/
 
 public section
@@ -39,7 +41,7 @@ namespace TauCeti.CMType
 
 variable {E : Type*} [CommRing E] [Finite (E →+* ℂ)] (Φ : CMType E) (p : (E →+* ℂ) → ℕ)
 
-/-- The sum of the local dimensions for the signature `(p τ, p (star τ))`. -/
+/-- The sum of the local dimensions for the signature $`(p(\tau), p(\operatorname{star}(\tau)))`. -/
 noncomputable def signatureDim : ℕ :=
   ∑ τ ∈ (Set.toFinite (Φ : Set (E →+* ℂ))).toFinset, p τ * p (star τ)
 
@@ -55,7 +57,7 @@ theorem signatureDim_comp_star : Φ.signatureDim (p ∘ star) = Φ.signatureDim 
   exact Finset.sum_congr rfl fun τ _ ↦ by
     rw [Function.comp_apply, Function.comp_apply, star_star, mul_comm]
 
-/-- Compute the dimension as a `finsum` over the embeddings of the type. -/
+/-- Compute the dimension as a {name}`finsum` over the embeddings of the type. -/
 theorem signatureDim_eq_finsum :
     Φ.signatureDim p = ∑ᶠ τ ∈ (Φ : Set (E →+* ℂ)), p τ * p (star τ) := by
   rw [signatureDim_def, finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _)]
@@ -115,7 +117,7 @@ theorem signatureDim_eq_sum : Φ.signatureDim p = ∑ τ : Φ, p τ * p (star τ
     (f := fun τ ↦ p τ * p (star τ))).symm
 
 include hrank in
-/-- The Hodge vector at `τ` has `p τ` leading ones and the remaining entries zero. -/
+/-- The Hodge vector at $`\tau` has $`p \tau` leading ones and the remaining entries zero. -/
 theorem sum_twoRhoPairing_hodge {M : Type*} [AddCommGroupWithOne M] :
     ∑ τ : Φ, twoRhoPairing (fun i : Fin n ↦ if i.val < p τ then (1 : M) else 0) =
       Φ.signatureDim p := by
@@ -126,8 +128,8 @@ theorem sum_twoRhoPairing_hodge {M : Type*} [AddCommGroupWithOne M] :
 variable {G : Type*} [Fintype G] [Nonempty G] (σ : G → Equiv.Perm Φ)
 
 include hrank in
-/-- The dominant inverse has `p (star τ)` leading zeros followed by `p τ` copies
-of `-1`. Its average over permutations of the factors still pairs to the dimension. -/
+/-- The dominant inverse has $`p(\operatorname{star}(\tau))` leading zeros followed by $`p \tau`
+copies of $`-1`. Its average over permutations of the factors still pairs to the dimension. -/
 theorem sum_twoRhoPairing_expect_dominantInv :
     ∑ τ : Φ, twoRhoPairing (fun i : Fin n ↦
       𝔼 g, if i.val < p (star (σ g τ).val) then (0 : ℚ) else -1) = Φ.signatureDim p := by

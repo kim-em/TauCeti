@@ -17,63 +17,75 @@ import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.MulVolume
 import TauCeti.NumberTheory.NumberField.FinitePlace.Ideal
 import TauCeti.RingTheory.DedekindDomain.PseudoBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The covolume of an `𝓞 K`-module, read at the finite places
+# The covolume of an $`\mathcal{O} K`-module, read at the finite places
 
-Let `K` be a number field and `Λ` a finitely generated `𝓞 K`-submodule of `ι → K` spanning it
-over `K`, so that its mixed image `Λ.mixedImage` is a full lattice in `ι → mixedSpace K`. For a
-finite place `v` let `B v` be the largest value of `v` on the determinants of `card ι` vectors of
-`Λ`. Then
+Let $`K` be a number field and $`\Lambda` a finitely generated $`\mathcal{O} K`-submodule of
+$`\iota \to K` spanning it over $`K`, so that its mixed image $`\operatorname{mixedImage}(\Lambda)`
+is a full lattice in $`\iota \to \operatorname{mixedSpace}(K)`. For a finite place $`v` let $`B(v)`
+be the largest value of $`v` on the determinants of $`\operatorname{card} \iota` vectors of
+$`\Lambda`. Then
 
-```text
-covol Λ.mixedImage  =  (∏ᶠ v, B v)⁻¹ · covol (𝓞 K) ^ card ι.
-```
+$$`\operatorname{covol}(\operatorname{mixedImage}(\Lambda)) = \left(\prod_v B(v)\right)^{-1} \cdot \operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}.`
 
-The factor `(∏ᶠ v, B v)⁻¹` is the generalized index of `Λ` in `(𝓞 K) ^ ι` (generalized because
-`Λ` need not lie in `(𝓞 K) ^ ι`), computed one place at a time: a caller who knows `Λ` only
-through local conditions, such as the approximation modules of the geometry of numbers over `K`,
+The factor $`\left(\prod_v B(v)\right)^{-1}` is the generalized index of $`\Lambda` in
+$`(\mathcal{O} K)^{\iota}` (generalized because $`\Lambda` need not lie in
+$`(\mathcal{O} K)^{\iota}`), computed one place at a time: a caller who knows $`\Lambda` only
+through local conditions, such as the approximation modules of the geometry of numbers over $`K`,
 reads off its covolume from the local largest determinants without forming a quotient, a
 localization or a basis.
 
 ## Main results
 
-* `Submodule.covolume_mixedImage_of_pseudoBasis`: if `Λ = ⊕ i, J i • b i` for a `K`-basis `b` and
-  nonzero ideals `J i`, its covolume is `|N (det b)| · ∏ i, N (J i)` times `covol (𝓞 K) ^ card ι`.
-* `Submodule.isGreatest_apply_det_of_pseudoBasis`: for `Λ = ⊕ i, J i • b i`, the largest value
-  of a finite place `v` on the determinants of `card ι` vectors of `Λ` is
-  `v (det b) · ∏ i, N 𝔭 ^ (-mᵢ)`, `mᵢ` the multiplicity of the prime `𝔭` of `v` in `J i`.
-* `Submodule.exists_isGreatest_apply_det`: the values of a finite place on the determinants of
-  `card ι` vectors of `Λ` have a largest element.
-* `Submodule.covolume_mixedImage`: the display above.
+* {forward}`Submodule.covolume_mixedImage_of_pseudoBasis`: if $`\Lambda = \oplus i, J i \cdot b i`
+  for a $`K`-basis $`b` and nonzero ideals $`J(i)`, its covolume is
+  $`|N(\det b)| \cdot \prod_i N(J(i))` times
+  $`\operatorname{covol}(\mathcal{O} K)^{\operatorname{card} \iota}`.
+* {forward}`Submodule.isGreatest_apply_det_of_pseudoBasis`: for
+  $`\Lambda = \oplus i, J i \cdot b i`, the largest value of a finite place $`v` on the determinants
+  of $`\operatorname{card} \iota` vectors of $`\Lambda` is
+  $`v(\det b) \cdot \prod_i N(\mathfrak{p})^{-m_i}`, $`m_i` the multiplicity of the prime
+  $`\mathfrak{p}` of $`v` in $`J(i)`.
+* {forward}`Submodule.exists_isGreatest_apply_det`: the values of a finite place on the determinants
+  of $`\operatorname{card} \iota` vectors of $`\Lambda` have a largest element.
+* {forward}`Submodule.covolume_mixedImage`: the display above.
 
 ## Implementation notes
 
-The proof goes through a pseudo-basis `Λ = ⊕ i, J i • b i` (`Submodule.exists_pseudoBasis`), which
-appears in the intermediate results but not in the main statement. The coefficient lattices `J i`
-have the `ℤ`-bases of Mathlib's `fractionalIdealLatticeBasis`, of covolume `N (J i) · covol (𝓞 K)`,
-and the change of variables `z ↦ ∑ i, z i • b i` is `mixedSpace K`-linear, so its real determinant
-is one algebra norm, `Algebra.norm ℝ (det b)`, by `LinearMap.det_restrictScalars`; no place is
-looked at separately.
-At a finite place `v` with prime `𝔭`, the largest value on the determinants is
-`v (det b) · ∏ i, N 𝔭 ^ (-mᵢ)`, `mᵢ` the multiplicity of `𝔭` in `J i`: an upper bound by the
-ultrametric inequality on the Leibniz expansion, attained by the vectors `aᵢ • b i` with `aᵢ ∈ J i`
-of largest value. The product formula and the factorization of `J i` into the primes of the finite
-places (`NumberField.FinitePlace.finprod_finitePlace_pow_multiplicity`) then turn the two norms into
-`(∏ᶠ v, B v)⁻¹`.
+The proof goes through a pseudo-basis $`\Lambda = \oplus i, J i \cdot b i`
+({name}`Submodule.exists_pseudoBasis`), which appears in the intermediate results but not in the
+main statement. The coefficient lattices $`J(i)` have the $`\mathbb{Z}`-bases of Mathlib's
+{name}`NumberField.mixedEmbedding.fractionalIdealLatticeBasis`, of covolume
+$`N(J(i)) \cdot \operatorname{covol}(\mathcal{O}(K))`, and the change of variables
+$`z \mapsto \sum_i z(i) \cdot b(i)` is $`\operatorname{mixedSpace}(K)`-linear, so its real
+determinant is one algebra norm, $`\operatorname{N}_{\mathbb{R}}(\det b)`, by
+{name}`LinearMap.det_restrictScalars`; no place is looked at separately. At a finite place $`v` with
+prime $`\mathfrak{p}`, the largest value on the determinants is
+$`v(\det b) \cdot \prod_i N(\mathfrak{p})^{-m_i}`, $`m_i` the multiplicity of $`\mathfrak{p}` in
+$`J(i)`: an upper bound by the ultrametric inequality on the Leibniz expansion, attained by the
+vectors $`a_i \cdot b i` with $`a_i \in J i` of largest value. The product formula and the
+factorization of $`J(i)` into the primes of the finite places
+({name}`NumberField.FinitePlace.finprod_finitePlace_pow_multiplicity`) then turn the two norms into
+$`\left(\prod_v B(v)\right)^{-1}`.
 
-The statements use `open scoped Classical` for the `Fintype` instances of the real and complex
-places that the metric and the measure of `mixedSpace K` need, as Mathlib does.
+The statements use {syntax command}`open scoped Classical` for the {name}`Fintype` instances of
+the real and complex places that the metric and the measure of $`\operatorname{mixedSpace}(K)`
+need, as Mathlib does.
 
 ## References
 
-* E. Steinitz, *Rechteckige Systeme und Moduln in algebraischen Zahlkörpern*, Math. Ann. **71**
+* E. Steinitz, _Rechteckige Systeme und Moduln in algebraischen Zahlkörpern_, Math. Ann. *71*
   (1911), 328–354 (the pseudo-basis).
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
-  Appendix C.2 and Lemma 7.5.7 (the lattice of an `𝓞 K`-module and its covolume).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
+  Appendix C.2 and Lemma 7.5.7 (the lattice of an $`\mathcal{O} K`-module and its covolume).
 
 The shape of the main statement and of its proof follow Ralf Stephan's
-`DiophantineApproximation/ModuleCovolume.lean` in `rwst/Subspace-Theorems` (Apache 2.0).
+DiophantineApproximation/ModuleCovolume.lean in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (Apache 2.0).
 -/
 
 public section
@@ -86,10 +98,11 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 namespace Submodule
 
 open scoped Classical in
-/-- **The covolume of an `𝓞 K`-module with a given pseudo-basis.** If `Λ = ⊕ i, J i • b i`, that
-is, `x ∈ Λ` exactly when the `i`-th coordinate of `x` in the `K`-basis `b` lies in the nonzero
-ideal `J i` for every `i`, then the covolume of `Λ.mixedImage` is
-`|N (det b)| · ∏ i, N (J i)` times the covolume of `(𝓞 K) ^ ι`. -/
+/-- *The covolume of an {lean}`𝓞 K`-module with a given pseudo-basis.* If
+$`\Lambda = \oplus i, J i \cdot b i`, that is, $`x \in \Lambda` exactly when the $`i`-th coordinate
+of $`x` in the {lean}`K`-basis {lean}`b` lies in the nonzero ideal $`J(i)` for every $`i`, then the
+covolume of {lean}`Λ.mixedImage` is $`|N(\det b)| \cdot \prod_i N(J(i))` times the covolume of
+$`(\mathcal{O} K)^{\iota}`. -/
 theorem covolume_mixedImage_of_pseudoBasis [DecidableEq ι] {Λ : Submodule (𝓞 K) (ι → K)}
     (b : Basis ι K (ι → K)) {J : ι → Ideal (𝓞 K)} (hJ : ∀ i, J i ≠ ⊥)
     (hΛ : ∀ x, x ∈ Λ ↔ ∀ i, b.repr x i ∈ IsLocalization.coeSubmodule K (J i)) :
@@ -152,10 +165,11 @@ theorem covolume_mixedImage_of_pseudoBasis [DecidableEq ι] {Λ : Submodule (�
   simp_rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (ZLattice.covolume_pos _ volume).le]
   simp [U, FractionalIdeal.coeIdeal_absNorm, Finset.prod_mul_distrib, mul_assoc]
 
-/-- **The largest local determinant of a pseudo-basis module.** At a finite place `v` with prime
-`𝔭`, the values of `v` on the determinants of `card ι` vectors of `Λ = ⊕ i, J i • b i` have the
-largest element `v (det b) · ∏ i, N 𝔭 ^ (-mᵢ)`, where `mᵢ` is the multiplicity of `𝔭` in
-`J i`. -/
+/-- *The largest local determinant of a pseudo-basis module.* At a finite place {lean}`v` with prime
+$`\mathfrak{p}`, the values of {lean}`v` on the determinants of $`\operatorname{card} \iota` vectors
+of $`\Lambda = \oplus i, J i \cdot b i` have the largest element
+$`v(\det b) \cdot \prod_i N(\mathfrak{p})^{-m_i}`, where $`m_i` is the multiplicity of
+$`\mathfrak{p}` in $`J(i)`. -/
 theorem isGreatest_apply_det_of_pseudoBasis [DecidableEq ι]
     {Λ : Submodule (𝓞 K) (ι → K)} (b : Basis ι K (ι → K)) {J : ι → Ideal (𝓞 K)}
     (hJ : ∀ i, J i ≠ ⊥)
@@ -201,9 +215,10 @@ theorem isGreatest_apply_det_of_pseudoBasis [DecidableEq ι]
     exact Matrix.abv_det_le_prod_of_le' _ v.add_le fun k i ↦
       hle i ((hΛ _).1 (hx k (Set.mem_univ _)) i)
 
-/-- **The largest local determinant of an `𝓞 K`-module.** For a finitely generated `𝓞 K`-module
-`Λ` and a finite place `v`, the values of `v` on the determinants of `card ι` vectors of `Λ` have a
-largest element. If `Λ` does not span `ι → K`, all these determinants vanish. -/
+/-- *The largest local determinant of an {lean}`𝓞 K`-module.* For a finitely generated
+{lean}`𝓞 K`-module {lean}`Λ` and a finite place {lean}`v`, the values of {lean}`v` on the
+determinants of $`\operatorname{card} \iota` vectors of {lean}`Λ` have a largest element. If
+{lean}`Λ` does not span $`\iota \to K`, all these determinants vanish. -/
 theorem exists_isGreatest_apply_det [DecidableEq ι] {Λ : Submodule (𝓞 K) (ι → K)} (hΛ : Λ.FG)
     (v : FinitePlace K) :
     ∃ B, IsGreatest
@@ -227,11 +242,11 @@ theorem exists_isGreatest_apply_det [DecidableEq ι] {Λ : Submodule (𝓞 K) (�
     simp [hdet]
 
 open scoped Classical in
-/-- **The covolume of an `𝓞 K`-module, read at the finite places.** Let `Λ` be a finitely
-generated `𝓞 K`-module spanning `ι → K`, and let `B v` be the largest value of the finite place `v`
-on the determinants of `card ι` vectors of `Λ` (it exists by
-`Submodule.exists_isGreatest_apply_det`). Then the covolume of the mixed image of `Λ` is
-`(∏ᶠ v, B v)⁻¹` times the covolume of `(𝓞 K) ^ ι`. -/
+/-- *The covolume of an {lean}`𝓞 K`-module, read at the finite places.* Let {lean}`Λ` be a finitely
+generated {lean}`𝓞 K`-module spanning $`\iota \to K`, and let $`B(v)` be the largest value of the
+finite place $`v` on the determinants of $`\operatorname{card} \iota` vectors of {lean}`Λ` (it
+exists by {name}`Submodule.exists_isGreatest_apply_det`). Then the covolume of the mixed image of
+{lean}`Λ` is {lean}`(∏ᶠ v, B v)⁻¹` times the covolume of $`(\mathcal{O} K)^{\iota}`. -/
 theorem covolume_mixedImage [DecidableEq ι] {Λ : Submodule (𝓞 K) (ι → K)} (hΛ : Λ.FG)
     (hspan : span K (Λ : Set (ι → K)) = ⊤) {B : FinitePlace K → ℝ}
     (hB : ∀ v, IsGreatest

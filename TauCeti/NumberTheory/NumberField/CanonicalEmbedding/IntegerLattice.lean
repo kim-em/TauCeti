@@ -13,34 +13,40 @@ import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima of the integer lattice of a number field
 
-For a number field `K` of degree `d = [K : ℚ]`, the norm on `mixedSpace K` at `mixedEmbedding K x`
-is the house of `x` (`TauCeti.NumberField.norm_mixedEmbedding`), so the closed unit ball
-`ConvexBody.closedBall (0 : mixedSpace K) 1 zero_le_one` cuts out the elements of `K` whose
-conjugates all have modulus at most `1`. Every nonzero algebraic integer has house at least `1`, so
-every successive minimum of `NumberField.mixedEmbedding.integerLattice K` with respect to the unit
-ball is at least `1`. Combining Minkowski's second theorem
-(`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`) with the volume lower bound
-`TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall` bounds the
-product of those minima — and hence each individual minimum — by `√|discr K|`.
+For a number field $`K` of degree $`d = [K : \mathbb{Q}]`, the norm on
+$`\operatorname{mixedSpace}(K)` at $`\operatorname{mixedEmbedding}(K, x)` is the house of $`x`
+({name}`TauCeti.NumberField.norm_mixedEmbedding`), so the closed unit ball
+$`\overline{B}(0, 1) \subseteq \operatorname{mixedSpace}(K)` cuts out the elements of $`K` whose
+conjugates all have modulus at most $`1`. Every nonzero algebraic integer has house at least $`1`,
+so every successive minimum of $`\operatorname{integerLattice}(K)` with respect to the unit ball is
+at least $`1`. Combining Minkowski's second theorem
+({name}`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`) with the volume lower
+bound {name}`TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall`
+bounds the product of those minima — and hence each individual minimum — by
+$`\sqrt{|\operatorname{discr}(K)|}`.
 
 ## Main results
 
-* `TauCeti.NumberField.mixedEmbedding.one_le_successiveMin_integerLattice`: every successive minimum
-  of `mixedEmbedding.integerLattice K` with respect to the unit ball of `mixedSpace K` is at least
-  `1`.
-* `TauCeti.NumberField.mixedEmbedding.prod_successiveMin_integerLattice_le`: the product of the
-  successive minima of `mixedEmbedding.integerLattice K` with respect to the unit ball is at most
-  `√|(discr K : ℝ)|`.
-* `TauCeti.NumberField.mixedEmbedding.successiveMin_integerLattice_le`: each successive minimum of
-  `mixedEmbedding.integerLattice K` with respect to the unit ball is at most `√|(discr K : ℝ)|`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.one_le_successiveMin_integerLattice`: every
+  successive minimum of $`\operatorname{integerLattice}(K)` with respect to the unit ball of
+  $`\operatorname{mixedSpace}(K)` is at least $`1`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.prod_successiveMin_integerLattice_le`: the product of
+  the successive minima of $`\operatorname{integerLattice}(K)` with respect to the unit ball is at
+  most $`\sqrt{|\operatorname{discr}(K)|}`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.successiveMin_integerLattice_le`: each successive
+  minimum of the lattice {name}`NumberField.mixedEmbedding.integerLattice` of $`K` with respect to
+  the unit ball is at most $`\sqrt{|\operatorname{discr}(K)|}`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Appendix C.2.
 -/
 
@@ -54,9 +60,9 @@ namespace TauCeti.NumberField.mixedEmbedding
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- Every successive minimum of `mixedEmbedding.integerLattice K` with respect to the closed unit
-ball of `mixedSpace K` is at least `1`, because every nonzero algebraic integer has house at least
-`1`. -/
+/-- Every successive minimum of {lean}`mixedEmbedding.integerLattice K` with respect to the closed
+unit ball of {lean}`mixedSpace K` is at least $`1`, because every nonzero algebraic integer has
+house at least $`1`. -/
 theorem one_le_successiveMin_integerLattice (i : Fin (finrank ℝ (mixedSpace K))) :
     1 ≤ ZLattice.successiveMin (mixedEmbedding.integerLattice K)
       (ConvexBody.closedBall (0 : mixedSpace K) 1 zero_le_one) i := by
@@ -79,8 +85,8 @@ theorem one_le_successiveMin_integerLattice (i : Fin (finrank ℝ (mixedSpace K)
           (ConvexBody.closedBall (0 : mixedSpace K) 1 zero_le_one) i := hv0
 
 open scoped Classical in
-/-- The product of the successive minima of `mixedEmbedding.integerLattice K` with respect to the
-closed unit ball of `mixedSpace K` is at most `√|discr K|`. -/
+/-- The product of the successive minima of {lean}`mixedEmbedding.integerLattice K` with respect to
+the closed unit ball of {lean}`mixedSpace K` is at most {lean}`√|discr K|`. -/
 theorem prod_successiveMin_integerLattice_le :
     ∏ i, ZLattice.successiveMin (mixedEmbedding.integerLattice K)
       (ConvexBody.closedBall (0 : mixedSpace K) 1 zero_le_one) i ≤
@@ -112,8 +118,8 @@ theorem prod_successiveMin_integerLattice_le :
         field_simp
 
 open scoped Classical in
-/-- Each successive minimum of `mixedEmbedding.integerLattice K` with respect to the closed unit
-ball of `mixedSpace K` is at most `√|discr K|`. -/
+/-- Each successive minimum of {lean}`mixedEmbedding.integerLattice K` with respect to the closed
+unit ball of {lean}`mixedSpace K` is at most {lean}`√|discr K|`. -/
 theorem successiveMin_integerLattice_le (i : Fin (finrank ℝ (mixedSpace K))) :
     ZLattice.successiveMin (mixedEmbedding.integerLattice K)
       (ConvexBody.closedBall (0 : mixedSpace K) 1 zero_le_one) i ≤

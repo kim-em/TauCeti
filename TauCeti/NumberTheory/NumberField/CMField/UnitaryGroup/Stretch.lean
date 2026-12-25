@@ -11,37 +11,45 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean stretching for rational points pairing short lattice vectors
 
-Let `V = (J, x)` be a framed hermitian space of signs `s` over a CM field `E`, and let `Ω` be a
-compact set in the finite adelic unitary group `G_f`. If `y, y'` are vectors in the lattice of the
-moved space `V·g` whose lengths have product at most `δ`, and `γ ∈ U(J)(E)` is a rational point
-such that the finite component of `g⁻¹ γ g` lies in `Ω` and `⟨y', γ y⟩ ≠ 0`, then the product of
-the `ℓ²` operator norms of the archimedean components of `g⁻¹ γ g` at the infinite places of `E` is
-bounded below by `(c · δ)⁻ᶠ`, where `f = |InfinitePlace E|` and `c > 0` depends only on `Ω`.
+Let $`V = (J, x)` be a framed hermitian space of signs $`s` over a CM field $`E`, and let $`\Omega`
+be a compact set in the finite adelic unitary group $`G_f`. If $`y, y'` are vectors in the lattice
+of the moved space $`V\cdot g` whose lengths have product at most $`\delta`, and
+$`\gamma \in U(J)(E)` is a rational point such that the finite component of $`g^{-1} \gamma g` lies
+in $`\Omega` and $`\langle y', \gamma y\rangle \ne 0`, then the product of the $`\mathcal{l}^2`
+operator norms of the archimedean components of $`g^{-1} \gamma g` at the infinite places of $`E` is
+bounded below by $`(c \cdot \delta)^{-f}`, where $`f = |\operatorname{InfinitePlace}(E)|` and
+$`c > 0` depends only on $`\Omega`.
 
-The proof clears the denominators of `g⁻¹ γ g` using compactness of `Ω`
-(`TauCeti.FramedHermitianSpace.exists_nsmul_mem_lattice_of_mem_lattice_smul`), producing a nonzero
-algebraic integer `N · ⟨y', γ y⟩`
-(`TauCeti.FramedHermitianSpace.isIntegral_star_dotProduct_gram_mulVec`),
-whose norm product across all infinite places is at least `1`
-(`NumberField.RingOfIntegers.one_le_abs_norm`); Cauchy–Schwarz
-(`TauCeti.FramedHermitianSpace.infinitePlace_gram_le`) and the `ℓ²` operator norm bound each local
-factor.
+The proof clears the denominators of $`g^{-1} \gamma g` using compactness of $`\Omega`
+({name}`TauCeti.FramedHermitianSpace.exists_nsmul_mem_lattice_of_mem_lattice_smul`), producing a
+nonzero algebraic integer $`N \cdot \langle y', \gamma y\rangle`
+({name}`TauCeti.FramedHermitianSpace.isIntegral_star_dotProduct_gram_mulVec`), whose norm product
+across all infinite places is at least $`1` ({name}`NumberField.RingOfIntegers.one_le_abs_norm`);
+Cauchy–Schwarz ({name}`TauCeti.FramedHermitianSpace.infinitePlace_gram_le`) and the $`\mathcal{l}^2`
+operator norm bound each local factor.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_one_le_pow_mul_prod_norm`: the archimedean stretching lower
-  bound for rational points pairing short lattice vectors non-trivially.
+* {forward}`TauCeti.FramedHermitianSpace.exists_one_le_pow_mul_prod_norm`: the archimedean
+  stretching lower bound for rational points pairing short lattice vectors non-trivially.
 
 ## Attribution
 
-The statement follows `[ShortProof]`, `src/Lib/Adelic/TraceFormula/Stretch.lean`
-(`New.Space.exists_one_le_pow_mul_prod_norm`) in `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`);
-the formalization here is independent of that code.
+The statement follows ShortProof, [src/Lib/Adelic/TraceFormula/Stretch.lean][Stretch]
+(the source's theorem of the same name) in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]); the formalization here is independent
+of that code.
+
+[Stretch]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/Stretch.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -54,9 +62,9 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
 
-/-- At an infinite place `w`, the local archimedean coordinates of `γ y` have norm at most the
-`ℓ²` operator norm of `adelicUnitaryGroup.archMatrixAt w (V.rationalEmbedding γ)` times those of
-`y`. -/
+/-- At an infinite place {lean}`w`, the local archimedean coordinates of $`\gamma y` have norm at
+most the $`\mathcal{l}^2` operator norm of
+{lean}`adelicUnitaryGroup.archMatrixAt w (V.rationalEmbedding γ)` times those of {lean}`y`. -/
 theorem norm_archCoordsAt_mulVec_le (V : FramedHermitianSpace E s)
     (γ : unitaryGroupOf V.gram) (w : InfinitePlace E) (y : ι → E) :
     ‖V.archCoordsAt w (((γ : GL ι E) : Matrix ι ι E) *ᵥ y)‖ ≤
@@ -73,7 +81,8 @@ theorem norm_archCoordsAt_mulVec_le (V : FramedHermitianSpace E s)
   rw [hvec]
   exact Matrix.l2_opNorm_mulVec _ _
 
-/-- Place-by-place upper bound for the archimedean absolute value of `N * ⟨y', γ y⟩`. -/
+/-- Place-by-place upper bound for the archimedean absolute value of
+$`N \cdot \langle y', \gamma(y)\rangle`. -/
 private theorem infinitePlace_mul_gram_le (V : FramedHermitianSpace E s)
     (γ : unitaryGroupOf V.gram) (y y' : ι → E) (N : ℕ) {δ : ℝ}
     (hδ : V.vectorLength y * V.vectorLength y' ≤ δ) (w : InfinitePlace E) :
@@ -96,12 +105,14 @@ private theorem infinitePlace_mul_gram_le (V : FramedHermitianSpace E s)
           ‖adelicUnitaryGroup.archMatrixAt w (V.rationalEmbedding γ)‖ := by ring
     _ ≤ (N : ℝ) * δ * ‖adelicUnitaryGroup.archMatrixAt w (V.rationalEmbedding γ)‖ := by gcongr
 
-/-- **Archimedean stretching for rational points pairing short lattice vectors.** For a compact
-set `Ω` in the finite adelic unitary group `G_f`, there is `c > 0` such that whenever `y, y'` lie
-in the lattice of a moved framed hermitian space `V·x` with product of lengths at most `δ`, and
-`γ ∈ U(J)(E)` satisfies `(x⁻¹ γ x)_f ∈ Ω` and `⟨y', γ y⟩ ≠ 0`, the product of the `ℓ²` operator
-norms of `(x⁻¹ γ x)_∞` across all infinite places of `E` satisfies
-`1 ≤ (c · δ)^|InfinitePlace E| · ∏_w ‖(x⁻¹ γ x)_w‖`. -/
+/-- *Archimedean stretching for rational points pairing short lattice vectors.* For a compact set
+{lean}`Ω` in the finite adelic unitary group $`G_f`, there is $`c > 0` such that whenever $`y, y'`
+lie in the lattice of a moved framed hermitian space $`V\cdot x` with product of lengths at most
+$`\delta`, and $`\gamma \in U(J)(E)` satisfies $`(x^{-1} \gamma x)_f \in \Omega` and
+$`\langle y', \gamma y\rangle \ne 0`, the product of the $`\mathcal{l}^2` operator norms of
+$`(x^{-1} \gamma x)_{\infty}` across all infinite places of {lean}`E` satisfies
+$`1 \le (c \cdot \delta)^{|\operatorname{InfinitePlace}(E)|} \cdot \prod_w \|(x^{-1} \gamma x)_w\|`.
+-/
 theorem exists_one_le_pow_mul_prod_norm {Ω : Set (finiteAdelicUnitaryGroup E ι)}
     (hΩ : IsCompact Ω) :
     ∃ c : ℝ, 0 < c ∧ ∀ (V : FramedHermitianSpace E s) (x : adelicUnitaryGroup E s)

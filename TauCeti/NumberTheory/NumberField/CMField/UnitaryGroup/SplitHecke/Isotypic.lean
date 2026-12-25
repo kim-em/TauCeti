@@ -9,34 +9,46 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.P
 
 import TauCeti.LinearAlgebra.Eigenspace.Eventual
 import TauCeti.LinearAlgebra.End.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split Hecke isotypic spaces for the finite adelic unitary group
 
-For a CM field `E` and a representation `ρ` of `G_f = U(1_n)(𝔸_f)` on an `A`-module `W`,
-`Representation.splitEigenformsAt ρ w t` collects vectors spherical at `w` with split Hecke
-eigenvalues `t` when `w` is split, and `Representation.splitIsotypicSpace ρ t` collects vectors
-lying in `ρ.splitEigenformsAt w (t w)` at cofinitely many finite places `w`.
+For a CM field $`E` and a representation $`\rho` of $`G_f = U(1_n)(\mathbb{A}_f)` on an $`A`-module
+$`W`, {forward}`Representation.splitEigenformsAt` (applied to ρ, w and t) collects vectors spherical
+at $`w` with split Hecke eigenvalues $`t` when $`w` is split, and
+{forward}`Representation.splitIsotypicSpace` (applied to ρ and t) collects vectors lying in
+{forward}`Representation.splitEigenformsAt` (applied to ρ, w and $`t(w)`) at cofinitely many finite
+places $`w`.
 
 These isotypic spaces isolate the Hecke eigensystems cut out of algebraic modular forms by
 split-place Hecke eigenvalues. The stability, eigenform, and independence results below let spaces
 of algebraic modular forms be decomposed into Hecke-isotypic pieces, each stable under local
-operators supported at finitely many places, to which `ℓ`-adic Galois representations are attached.
+operators supported at finitely many places, to which $`\mathcal{l}`-adic Galois representations are
+attached.
 
 ## Main definitions and results
-* `Representation.splitEigenformsAt`, `Representation.mem_splitEigenformsAt_iff`,
-  `Representation.splitIsotypicSpace`, `Representation.mem_splitIsotypicSpace_iff`,
-  `Representation.splitIsotypicSpace_congr`: local split eigenspaces and eventual isotypic spaces.
-* `Representation.apply_mem_splitIsotypicSpace_of_mem_supportedOn`,
-  `Representation.apply_mem_splitIsotypicSpace_of_mem_adjoin`,
-  `Representation.isSplitHeckeEigenform_of_mem_splitIsotypicSpace`,
-  `Representation.exists_splitIsotypicSpace_of_isSphericalOff`,
-  `Representation.iSupIndep_splitIsotypicSpace`: local stability, eigenforms, and independence.
+* {forward}`Representation.splitEigenformsAt`, {forward}`Representation.mem_splitEigenformsAt_iff`,
+  {forward}`Representation.splitIsotypicSpace`,
+  {forward}`Representation.mem_splitIsotypicSpace_iff`,
+  {forward}`Representation.splitIsotypicSpace_congr`: local split eigenspaces and eventual isotypic
+  spaces.
+* {forward}`Representation.apply_mem_splitIsotypicSpace_of_mem_supportedOn`,
+  {forward}`Representation.apply_mem_splitIsotypicSpace_of_mem_adjoin`,
+  {forward}`Representation.isSplitHeckeEigenform_of_mem_splitIsotypicSpace`,
+  {forward}`Representation.exists_splitIsotypicSpace_of_isSphericalOff`,
+  {forward}`Representation.iSupIndep_splitIsotypicSpace`: local stability, eigenforms, and
+  independence.
 
-## Attribution
-Adapted from `New.Patching.eigenformsAt`, `New.Patching.Isotypic`, and their API in
-`src/Lib/GaloisRep/Main/AllRanks.lean` of https://github.com/lsernau/grh-lean
-(commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+## Attribution Adapted from the source's definition New.Patching.eigenformsAt, the source's
+definition New.Patching.Isotypic, and their API in
+[src/Lib/GaloisRep/Main/AllRanks.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/Main/AllRanks.lean)
+of https://github.com/lsernau/grh-lean (commit [647eeed][grhlean-647eeed], Apache 2.0, Copyright
+2026 Anthropic, PBC).
+
+[grhlean-647eeed]: https://github.com/lsernau/grh-lean/tree/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
 -/
 
 public section
@@ -51,13 +63,14 @@ section CommSemiring
 variable {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
 
-/-- Vectors that, if `w` is split, are spherical at `w` with split Hecke eigenvalues `t`. -/
+/-- Vectors that, if {lean}`w` is split, are spherical at {lean}`w` with split Hecke eigenvalues
+{lean}`t`. -/
 def splitEigenformsAt (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (w : HeightOneSpectrum (𝓞 E)) (t : Fin (n + 1) → A) : Submodule A W :=
   ⨅ hw : w.conjPlace ≠ w, ρ.splitSphericalVectors w hw ⊓
     ⨅ j : Fin (n + 1), (ρ.splitHeckeOperator w hw j).eqLocus (t j • LinearMap.id)
 
-/-- Membership in `splitEigenformsAt`. -/
+/-- Membership in {name}`splitEigenformsAt`. -/
 @[simp, grind =]
 theorem mem_splitEigenformsAt_iff {w : HeightOneSpectrum (𝓞 E)} {t : Fin (n + 1) → A} {v : W} :
     v ∈ ρ.splitEigenformsAt w t ↔ ∀ hw : w.conjPlace ≠ w, v ∈ ρ.splitSphericalVectors w hw ∧
@@ -65,7 +78,8 @@ theorem mem_splitEigenformsAt_iff {w : HeightOneSpectrum (𝓞 E)} {t : Fin (n +
   simp only [splitEigenformsAt, Submodule.mem_iInf, Submodule.mem_inf, LinearMap.mem_eqLocus,
     LinearMap.smul_apply, LinearMap.id_apply]
 
-/-- Vectors lying in `ρ.splitEigenformsAt w (t w)` at cofinitely many finite places `w`. -/
+/-- Vectors lying in {name}`splitEigenformsAt` (applied to {lean}`ρ`, $`w` and $`t(w)`) at
+cofinitely many finite places $`w`. -/
 def splitIsotypicSpace (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
     (t : HeightOneSpectrum (𝓞 E) → Fin (n + 1) → A) : Submodule A W where
   carrier := {v | ∀ᶠ w : HeightOneSpectrum (𝓞 E) in cofinite, v ∈ ρ.splitEigenformsAt w (t w)}
@@ -77,7 +91,7 @@ def splitIsotypicSpace (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n
     simp only [Set.mem_ofPred_eq] at hv ⊢
     exact hv.mono fun w h ↦ (ρ.splitEigenformsAt w (t w)).smul_mem c h
 
-/-- Membership in `splitIsotypicSpace`. -/
+/-- Membership in {name}`splitIsotypicSpace`. -/
 @[simp, grind =]
 theorem mem_splitIsotypicSpace_iff {t : HeightOneSpectrum (𝓞 E) → Fin (n + 1) → A} {v : W} :
     v ∈ ρ.splitIsotypicSpace t ↔ ∀ᶠ w : HeightOneSpectrum (𝓞 E) in cofinite,
@@ -90,7 +104,7 @@ theorem splitIsotypicSpace_congr {t t' : HeightOneSpectrum (𝓞 E) → Fin (n +
   Submodule.ext fun _ ↦ eventually_congr (ht.mono fun _ hw ↦ by
     simp only [mem_splitEigenformsAt_iff]; exact forall_congr' fun h ↦ by rw [hw h])
 
-/-- Elements of `G_f` supported on a finite set of places preserve every split isotypic space. -/
+/-- Elements of $`G_f` supported on a finite set of places preserve every split isotypic space. -/
 theorem apply_mem_splitIsotypicSpace_of_mem_supportedOn
     {t : HeightOneSpectrum (𝓞 E) → Fin (n + 1) → A} {S : Set (HeightOneSpectrum (𝓞 E))}
     (hS : S.Finite) {g : finiteAdelicUnitaryGroup E (Fin n)} (hg : g ∈ supportedOn E (Fin n) S)
@@ -124,7 +138,7 @@ section CommRing
 variable {A W : Type*} [CommRing A] [AddCommMonoid W] [Module A W]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
 
-/-- Every nonzero vector in `splitIsotypicSpace ρ t` is a split Hecke eigenform. -/
+/-- Every nonzero vector in {lean}`splitIsotypicSpace ρ t` is a split Hecke eigenform. -/
 theorem isSplitHeckeEigenform_of_mem_splitIsotypicSpace
     {t : HeightOneSpectrum (𝓞 E) → Fin (n + 1) → A} {v : W} (hv : v ∈ ρ.splitIsotypicSpace t)
     (hv0 : v ≠ 0) :
@@ -139,8 +153,8 @@ theorem isSplitHeckeEigenform_of_mem_splitIsotypicSpace
   obtain ⟨h₁, h₂⟩ := mem_splitEigenformsAt_iff.mp hvw hs
   exact ⟨hs, hasSplitHeckePolynomialAt_glnHeckePolynomial h₁ h₂⟩
 
-/-- A vector spherical off a finite set `S` lies in a split isotypic space whose Hecke polynomials
-match `P` at every split place outside `S ∪ conj(S)`. -/
+/-- A vector spherical off a finite set {lean}`S` lies in a split isotypic space whose Hecke
+polynomials match {lean}`P` at every split place outside $`S \cup \operatorname{conj}(S)`. -/
 theorem exists_splitIsotypicSpace_of_isSphericalOff {S : Set (HeightOneSpectrum (𝓞 E))}
     (hS : S.Finite) {v : W} {P : HeightOneSpectrum (𝓞 E) → A[X]} (hv : ρ.IsSphericalOff S v P) :
     ∃ t : HeightOneSpectrum (𝓞 E) → Fin (n + 1) → A, v ∈ ρ.splitIsotypicSpace t ∧

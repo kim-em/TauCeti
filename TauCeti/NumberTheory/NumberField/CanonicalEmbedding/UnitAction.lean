@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Pi.Units
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of units on the mixed space
@@ -16,20 +19,22 @@ units on the mixed space.
 
 ## Main results
 
-* `SMulCommClass (𝓞 K)ˣ (𝓞 K)ˣ (mixedEmbedding.mixedSpace K)`: two unit actions commute;
-* `SMulCommClass (𝓞 K)ˣ ℝ (mixedEmbedding.mixedSpace K)`: the unit action commutes with real
-  scalar multiplication;
-* `ContinuousConstSMul (𝓞 K)ˣ (mixedEmbedding.mixedSpace K)`: the action of a fixed unit is
-  continuous, hence measurable, so Mathlib's `measurable_const_smul` applies;
-* `NumberField.mixedEmbedding.mixedEmbedding_units_smul`: the mixed embedding is equivariant
-  with respect to the `(𝓞 K)ˣ` action;
-* `TauCeti.NumberField.Units.unitSMul_mixedEmbedding_eq_self_iff`: a unit fixes the image of a
-  nonzero element of `K` exactly when it is the identity.
+* {lean}`open NumberField in ∀ (K : Type) [Field K] [NumberField K], SMulCommClass (𝓞 K)ˣ (𝓞 K)ˣ (mixedEmbedding.mixedSpace K)`:
+  two unit actions commute;
+* {lean}`open NumberField in ∀ (K : Type) [Field K] [NumberField K], SMulCommClass (𝓞 K)ˣ ℝ (mixedEmbedding.mixedSpace K)`:
+  the unit action commutes with real scalar multiplication;
+* {lean}`open NumberField in ∀ (K : Type) [Field K] [NumberField K], ContinuousConstSMul (𝓞 K)ˣ (mixedEmbedding.mixedSpace K)`:
+  the action of a fixed unit is continuous, hence measurable, so Mathlib's
+  {name}`measurable_const_smul` applies;
+* {forward}`NumberField.mixedEmbedding.mixedEmbedding_units_smul`: the mixed embedding is
+  equivariant with respect to the $`(\mathcal{O} K)^x` action;
+* {forward}`TauCeti.NumberField.Units.unitSMul_mixedEmbedding_eq_self_iff`: a unit fixes the image
+  of a nonzero element of $`K` exactly when it is the identity.
 
 It also identifies the units of the mixed space itself:
 
-* `TauCeti.NumberField.mixedEmbedding.isUnit_iff_norm_ne_zero`: a point of the mixed space is a
-  unit exactly when its norm is nonzero.
+* {forward}`TauCeti.NumberField.mixedEmbedding.isUnit_iff_norm_ne_zero`: a point of the mixed space
+  is a unit exactly when its norm is nonzero.
 -/
 
 public section
@@ -40,7 +45,7 @@ namespace NumberField.mixedEmbedding
 
 variable {K : Type*} [Field K]
 
-/-- The mixed embedding is equivariant with respect to multiplication by units of `𝓞 K`. -/
+/-- The mixed embedding is equivariant with respect to multiplication by units of {lean}`𝓞 K`. -/
 theorem mixedEmbedding_units_smul (u : (𝓞 K)ˣ) (a : K) :
     mixedEmbedding K (u • a) = u • mixedEmbedding K a := by
   rw [Units.smul_def, Algebra.smul_def, ← RingOfIntegers.coe_eq_algebraMap, map_mul,
@@ -55,8 +60,8 @@ variable {K : Type*} [Field K]
 /-- The unit action on the mixed space is commutative: it is multiplication by the mixed embedding
 of a unit, and the mixed space is a commutative ring.
 
-This is Mathlib's `smulCommClass_self`, registered explicitly because instance search does not
-find it for this action; with it, `smul_comm` applies to two units. -/
+This is Mathlib's {name}`smulCommClass_self`, registered explicitly because instance search does not
+find it for this action; with it, {name}`smul_comm` applies to two units. -/
 instance : SMulCommClass (𝓞 K)ˣ (𝓞 K)ˣ (mixedEmbedding.mixedSpace K) :=
   smulCommClass_self (𝓞 K)ˣ (mixedEmbedding.mixedSpace K)
 
@@ -69,17 +74,18 @@ instance : SMulCommClass (𝓞 K)ˣ ℝ (mixedEmbedding.mixedSpace K) where
 /-- The action of a fixed unit on the mixed space is continuous: it is multiplication by a fixed
 element of a topological ring.
 
-Through Mathlib's `ContinuousConstSMul.toMeasurableConstSMul` this also provides the
-`MeasurableConstSMul` instance, so `measurable_const_smul` applies and `measurePreserving_smul`
-and the `IsFundamentalDomain` lemmas become available wherever the action is also
-measure-preserving. -/
+Through Mathlib's {name}`ContinuousConstSMul.toMeasurableConstSMul` this also provides the
+{name}`MeasurableConstSMul` instance, so {name}`measurable_const_smul` applies and
+{name (full := MeasureTheory.measurePreserving_smul)}`measurePreserving_smul` and the
+{name (full := MeasureTheory.IsFundamentalDomain)}`IsFundamentalDomain` lemmas become available
+wherever the action is also measure-preserving. -/
 instance : ContinuousConstSMul (𝓞 K)ˣ (mixedEmbedding.mixedSpace K) :=
   ⟨fun u ↦ by
     simpa only [mixedEmbedding.unitSMul_smul] using
       continuous_const_mul (mixedEmbedding K (u : K))⟩
 
-/-- **The unit action on the mixed space is faithful away from zero.**  A unit fixes the image of
-a nonzero element of `K` exactly when it is the identity. -/
+/-- *The unit action on the mixed space is faithful away from zero.*  A unit fixes the image of
+a nonzero element of {lean}`K` exactly when it is the identity. -/
 theorem unitSMul_mixedEmbedding_eq_self_iff [NumberField K] {x : K} (hx : x ≠ 0)
     {u : (𝓞 K)ˣ} : u • mixedEmbedding K x = mixedEmbedding K x ↔ u = 1 := by
   rw [mixedEmbedding.unitSMul_smul, ← map_mul, (mixedEmbedding_injective K).eq_iff,
@@ -129,7 +135,7 @@ namespace TauCeti.NumberField.mixedEmbedding
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The units of the mixed space** are its points of nonzero norm: a point is invertible exactly
+/-- *The units of the mixed space* are its points of nonzero norm: a point is invertible exactly
 when none of its coordinates vanishes. -/
 theorem isUnit_iff_norm_ne_zero {x : mixedSpace K} :
     IsUnit x ↔ mixedEmbedding.norm x ≠ 0 := by

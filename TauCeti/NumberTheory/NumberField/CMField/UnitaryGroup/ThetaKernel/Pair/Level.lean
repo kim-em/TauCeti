@@ -9,37 +9,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLev
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.WeilAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Laws
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral level of the kernel modulo an ideal
 
-For a CM field `E` with Weil data `W`, sign vectors `s`, `s′`, characters `a`, `b` of `U(1)` and a
-conjugation-free modulus `𝔪`, let `θ^{a,b}[Ψ, P]` be the kernel modulo `𝔪`
-(`TauCeti.WeilData.modKernel`), with `Ψ` a function of residues modulo `𝔪 Ô` on `n′ × n`. For
-`k ∈ K₀` write `[k]` for its reduction modulo `𝔪 Ô` (`TauCeti.integralAdelicUnitaryReduction`).
+For a CM field $`E` with Weil data $`W`, sign vectors $`s`, $`s'`, characters $`a`, $`b` of $`U(1)`
+and a conjugation-free modulus $`\mathfrak{m}`, let $`\theta^{a,b}[\Psi, P]` be the kernel modulo
+$`\mathfrak{m}` ({name}`TauCeti.WeilData.modKernel`), with $`\Psi` a function of residues modulo
+$`\mathfrak{m} \hat{O}` on $`n' \times n`. For $`k \in K_0` write $`[k]` for its reduction modulo
+$`\mathfrak{m} \hat{O}` ({name}`TauCeti.integralAdelicUnitaryReduction`).
 
-Integral finite points act on the datum modulo `𝔪` through `Ψ`: for `k ∈ K₀(n)`, `k′ ∈ K₀(n′)`,
-the pair `((1, k), (1, k′))` sends `v ⊗ (lift Ψ · vac)` to `a(det k′) b(det k)⁻¹` times
-`v ⊗ (lift Ψ′ · vac)` with `Ψ′(x) = Ψ([k′]⁻¹ x [k])`. The pair `x ↦ k′ x k⁻¹` is integral, so it
-preserves the box above `𝔪`, commutes with reduction, and fixes the vacuum; no unramifiedness is
-needed. Here `x ↦ [k′]⁻¹ x [k]` is the Kronecker matrix `[k′]⁻¹ ⊗ [k]ᵀ`, as in
-`TauCeti.adelicUnitaryGroup.onHom`. Hence, by equivariance:
+Integral finite points act on the datum modulo $`\mathfrak{m}` through $`\Psi`: for $`k \in K_0(n)`,
+$`k' \in K_0(n')`, the pair $`((1, k), (1, k'))` sends
+$`v \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac})` to $`a(\det k') b(\det k)^{-1}`
+times $`v \otimes (\operatorname{lift} \Psi' \cdot \operatorname{vac})` with
+$`\Psi'(x) = \Psi([k']^{-1} x [k])`. The pair $`x \mapsto k' x k^{-1}` is integral, so it preserves
+the box above $`\mathfrak{m}`, commutes with reduction, and fixes the vacuum; no unramifiedness is
+needed. Here $`x \mapsto [k']^{-1} x [k]` is the Kronecker matrix $`[k']^{-1} \otimes [k]^T`, as in
+{name}`TauCeti.adelicUnitaryGroup.onHom`. Hence, by equivariance:
 
-* `θ^{a,b}[Ψ, P](g (1, k), h) = θ^{a,b}[b(det k)⁻¹ Ψ(· [k]), P](g, h)` for `k ∈ K₀(n)`;
-* `θ^{a,b}[Ψ, P](g, h (1, k)) = θ^{a,b}[a(det k) Ψ([k]⁻¹ ·), P](g, h)` for `k ∈ K₀(n′)`.
+* $`\theta^{a,b}[\Psi, P](g (1, k), h) = \theta^{a,b}[b(\det k)^{-1} \Psi(\cdot [k]), P](g, h)` for
+  $`k \in K_0(n)`;
+* $`\theta^{a,b}[\Psi, P](g, h (1, k)) = \theta^{a,b}[a(\det k) \Psi([k]^{-1} \cdot), P](g, h)` for
+  $`k \in K_0(n')`.
 
 ## Main results
 
-* `TauCeti.WeilData.pairWeilRep_ofFinite_modDatum`: `K₀` acts on the datum modulo `𝔪` through `Ψ`.
-* `TauCeti.WeilData.modKernel_mul_ofFinite_left`, `TauCeti.WeilData.modKernel_mul_ofFinite_right`:
-  right translation by `K₀` in either variable.
+* {forward}`TauCeti.WeilData.pairWeilRep_ofFinite_modDatum`: $`K_0` acts on the datum modulo
+  $`\mathfrak{m}` through $`\Psi`.
+* {forward}`TauCeti.WeilData.modKernel_mul_ofFinite_left`,
+  {forward}`TauCeti.WeilData.modKernel_mul_ofFinite_right`: right translation by $`K_0` in either
+  variable.
 
 ## Attribution
 
-Adapted from `New.pairWeil_modDatum_stdLevel`, `New.modKernel_mul_stdLevel_left` and
-`New.modKernel_mul_stdLevel_right` in `grh/src/Lib/Weil/DualPair/KernelLaws.lean` of grh-lean
-(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on the pair Weil action on the datum modulo $`\mathfrak{m}` at
+standard level, the source's left standard-level multiplication law for the kernel modulo
+$`\mathfrak{m}` and the source's right standard-level multiplication law for the kernel modulo
+$`\mathfrak{m}` in [grh/src/Lib/Weil/DualPair/KernelLaws.lean][KernelLaws] of grh-lean
+(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[KernelLaws]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/KernelLaws.lean
 -/
 
 public noncomputable section
@@ -58,8 +72,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
   {n n' : Type*} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {s : n → ℤˣ} {s' : n' → ℤˣ} {𝔪 : Modulus E}
 
-/-- For integral `k`, `k′`, the inverse of `x ↦ k′ x k⁻¹` is the integral matrix whose reduction
-modulo `𝔪 Ô` is `[k′]⁻¹ ⊗ [k]ᵀ`, that is `x ↦ [k′]⁻¹ x [k]`. -/
+/-- For integral {lean}`k`, $`k'`, the inverse of $`x \mapsto k' x k^{-1}` is the integral matrix
+whose reduction modulo $`\mathfrak{m} \hat{O}` is $`[k']^{-1} \otimes [k]^T`, that is
+$`x \mapsto [k']^{-1} x [k]`. -/
 private theorem adelicUnitaryGroup.exists_integralGL_eq_inv_finitePart_onHom
     {k : finiteAdelicUnitaryGroup E n} (hk : k ∈ integralAdelicUnitaryGroup E n)
     {k' : finiteAdelicUnitaryGroup E n'} (hk' : k' ∈ integralAdelicUnitaryGroup E n') :
@@ -102,9 +117,12 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
   [DecidableEq (InfinitePlace E)] {𝔪 : Modulus E} (h𝔪 : 𝔪.IsConjFree)
 
-/-- **Integral finite points act on the datum modulo `𝔪` through `Ψ`**: for `k ∈ K₀(n)` and
-`k′ ∈ K₀(n′)`, `ω_{a,b}((1, k), (1, k′))(v ⊗ (lift Ψ · vac))` is `a(det k′) b(det k)⁻¹` times
-`v ⊗ (lift Ψ′ · vac)`, with `Ψ′(x) = Ψ(([k′]⁻¹ ⊗ [k]ᵀ) x)`, that is `Ψ([k′]⁻¹ x [k])`. -/
+/-- *Integral finite points act on the datum modulo {lean}`𝔪` through {lean}`Ψ`*: for
+$`k \in K_0(n)` and $`k' \in K_0(n')`,
+$`\omega_{a,b}((1, k), (1, k'))(v \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac}))` is
+$`a(\det k') b(\det k)^{-1}` times
+$`v \otimes (\operatorname{lift} \Psi' \cdot \operatorname{vac})`, with
+$`\Psi'(x) = \Psi(([k']^{-1} \otimes [k]^T) x)`, that is $`\Psi([k']^{-1} x [k])`. -/
 theorem pairWeilRep_ofFinite_modDatum {k : finiteAdelicUnitaryGroup E n}
     (hk : k ∈ integralAdelicUnitaryGroup E n) {k' : finiteAdelicUnitaryGroup E n'}
     (hk' : k' ∈ integralAdelicUnitaryGroup E n')
@@ -168,9 +186,9 @@ theorem pairWeilRep_ofFinite_modDatum {k : finiteAdelicUnitaryGroup E n}
 
 variable (θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ)
 
-/-- **Right translation by `K₀` in the first variable**: for `k ∈ K₀(n)`,
-`θ^{a,b}[Ψ, P](p · ((1, k), 1)) = θ^{a,b}[b(det k)⁻¹ Ψ′, P](p)` with `Ψ′(x) = Ψ((1 ⊗ [k]ᵀ) x)`,
-that is `Ψ(x [k])`. -/
+/-- *Right translation by $`K_0` in the first variable*: for $`k \in K_0(n)`,
+$`\theta^{a,b}[\Psi, P](p \cdot ((1, k), 1)) = \theta^{a,b}[b(\det k)^{-1} \Psi', P](p)` with
+$`\Psi'(x) = \Psi((1 \otimes [k]^T) x)`, that is $`\Psi(x [k])`. -/
 theorem modKernel_mul_ofFinite_left {k : finiteAdelicUnitaryGroup E n}
     (hk : k ∈ integralAdelicUnitaryGroup E n)
     (Ψ : (n' × n → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
@@ -188,9 +206,9 @@ theorem modKernel_mul_ofFinite_left {k : finiteAdelicUnitaryGroup E n}
   -- The trivial factor contributes `a(det 1) = 1`, `b(det 1) = 1` and `[1] = 1`.
   simp only [map_one, Units.val_one, one_mul, Units.val_inv_eq_inv_val]
 
-/-- **Right translation by `K₀` in the second variable**: for `k ∈ K₀(n′)`,
-`θ^{a,b}[Ψ, P](p · (1, (1, k))) = θ^{a,b}[a(det k) Ψ′, P](p)` with `Ψ′(x) = Ψ(([k]⁻¹ ⊗ 1) x)`,
-that is `Ψ([k]⁻¹ x)`. -/
+/-- *Right translation by $`K_0` in the second variable*: for $`k \in K_0(n')`,
+$`\theta^{a,b}[\Psi, P](p \cdot (1, (1, k))) = \theta^{a,b}[a(\det k) \Psi', P](p)` with
+$`\Psi'(x) = \Psi(([k]^{-1} \otimes 1) x)`, that is $`\Psi([k]^{-1} x)`. -/
 theorem modKernel_mul_ofFinite_right {k : finiteAdelicUnitaryGroup E n'}
     (hk : k ∈ integralAdelicUnitaryGroup E n')
     (Ψ : (n' × n → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)

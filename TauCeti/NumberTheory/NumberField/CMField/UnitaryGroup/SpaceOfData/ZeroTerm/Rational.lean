@@ -11,46 +11,61 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ThetaFu
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Slice
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of theta values under rational points of a split space
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`. A rational
-Heisenberg translation by `y` shifts the theta values of the rational slices by `kᴴ J y`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`. A
+rational Heisenberg translation by $`y` shifts the theta values of the rational slices by
+$`k^{H} J y`.
 
-When `E` contains primitive fourth and seventh roots of unity, rational points act on the
-rational slices by substitution. A rational Levi element `m(a, γ₀)` sends `f[ξ]` to
-`ω₀(γ₀)(f[a* ξ])`, and a rational unipotent element `n(0, b)` fixes `f[ξ]` for rational `ξ`.
+When $`E` contains primitive fourth and seventh roots of unity, rational points act on the rational
+slices by substitution. A rational Levi element $`m(a, \gamma_0)` sends $`f[\xi]` to
+$`\omega_0(\gamma_0)(f[a^* \xi])`, and a rational unipotent element $`n(0, b)` fixes $`f[\xi]` for
+rational $`\xi`.
 
-When `V` is split (the core is the standard space on the empty index type), every bounded form
-`θ` on `𝒮(V)` invariant under the rational vectors is the sum `θ(f) = ∑_{ξ ∈ E^p} θ₀(f[ξ])` of its
-rational slices. Rational elements `n(0, b) m(a, 1)` of the Siegel parabolic subgroup of `D`
-permute these terms, so they fix `θ`; as the two opposite Siegel parabolics generate the rational
-unitary group, `θ(ω(γ) f) = θ(f)` for every rational point `γ`.
+When $`V` is split (the core is the standard space on the empty index type), every bounded form
+$`\theta` on $`\mathcal{S}(V)` invariant under the rational vectors is the sum
+$`\theta(f) = \sum_{\xi \in E^p} \theta_0(f[\xi])` of its rational slices. Rational elements
+$`n(0, b)\, m(a, 1)` of the Siegel parabolic subgroup of $`D` permute these terms, so they fix
+$`\theta`; as the two opposite Siegel parabolics generate the rational unitary group,
+$`\theta(\omega(\gamma) f) = \theta(f)` for every rational point $`\gamma`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.apply_slice_rationalVectors_dataHeisenbergRep`:
-  `θ₀((ϱ(y) f)[ξ]) = θ₀(f[ξ + kᴴ J y])` for rational `ξ` and `y`.
-* `TauCeti.IsotropicSplitting.slice_rationalVectors_dataWeilRep_rationalEmbedding_levi`:
-  `(ω(m(a, γ₀)) f)[ξ] = ω₀(γ₀)(f[a* ξ])` for rational `a`, `γ₀` and `ξ`.
-* `TauCeti.IsotropicSplitting.slice_rationalVectors_dataWeilRep_rationalEmbedding_unipotent_zero`:
-  `(ω(n(0, b)) f)[ξ] = f[ξ]` for rational `b` and `ξ`.
-* `TauCeti.IsotropicSplitting.apply_dataWeilRep_rationalEmbedding`: for a split space, every
-  rational point fixes `θ`.
+* {forward}`TauCeti.IsotropicSplitting.apply_slice_rationalVectors_dataHeisenbergRep`:
+  $`\theta_0((\varrho(y) f)[\xi]) = \theta_0(f[\xi + k^{H} J y])` for rational $`\xi` and $`y`.
+* {forward}`TauCeti.IsotropicSplitting.slice_rationalVectors_dataWeilRep_rationalEmbedding_levi`:
+  $`(\omega(m(a, \gamma_0)) f)[\xi] = \omega_0(\gamma_0)(f[a^* \xi])` for rational $`a`, $`\gamma_0`
+  and $`\xi`.
+* {forward}`TauCeti.IsotropicSplitting.slice_rationalVectors_dataWeilRep_rationalEmbedding_unipotent_zero`:
+  $`(\omega(n(0, b)) f)[\xi] = f[\xi]` for rational $`b` and $`\xi`.
+* {forward}`TauCeti.IsotropicSplitting.apply_dataWeilRep_rationalEmbedding`: for a split space,
+  every rational point fixes $`\theta`.
 
 ## References
 
-Ported from `New.Space.thetaStabilizer`, `New.Space.theta_omega_ratEmbed_of_mul_k` and
-`New.Space.theta_omega_ratEmbed_of_splitting` in `src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). There the slices of `ω(γ) f` along `D` are
-compared with those of `f` along the moved splitting `γ D`; here the terms of the slice sum along
-`D` are compared directly, through the Levi and unipotent formulas.
+Ported from the source's theta stabilizer subgroup, its lemma on theta invariance of rational
+embeddings of products with k and its lemma on theta invariance of rational embeddings via a
+splitting in [src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the slices of $`\omega(\gamma) f` along $`D` are
+compared with those of $`f` along the moved splitting $`\gamma D`; here the terms of the slice sum
+along $`D` are compared directly, through the Levi and unipotent formulas.
 
 The rational Heisenberg translation law extends the invariance for matrix slices in
-`New.Space.Splitting.theta_homSlice_rho_ratMap` of `src/Lib/Weil/DualPair/ThetaIntegrals.lean`
-in the same repository to arbitrary splittings and arbitrary shifts.
+[New.Space.Splitting.theta\_homSlice\_rho\_ratMap][ThetaIntegrals-166] of
+[src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals] in the same repository to arbitrary
+splittings and arbitrary shifts.
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[ThetaIntegrals-166]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean#L166
 -/
 
 public section
@@ -86,9 +101,9 @@ variable (D : IsotropicSplitting V.gram V₀.gram p)
 variable (θ₀) in
 omit [μ.IsAddRightInvariant] in
 include hθ in
-/-- A rational Heisenberg translation by `y` shifts the theta values of the rational slices by
-`kᴴ J y`. Here `θ` is lattice-invariant, and the measure `μ` and bounded core form `θ₀` are
-arbitrary. -/
+/-- A rational Heisenberg translation by {lean}`y` shifts the theta values of the rational slices by
+$`k^{H} J y`. Here {lean}`θ` is lattice-invariant, and the measure {lean}`μ` and bounded core form
+{lean}`θ₀` are arbitrary. -/
 theorem apply_slice_rationalVectors_dataHeisenbergRep (ξ : p → E) (y : n → E)
     (f : W.spaceOfData s) :
     θ₀ (D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ)
@@ -112,11 +127,12 @@ theorem apply_slice_rationalVectors_dataHeisenbergRep (ξ : p → E) (y : n → 
     D.apply_zeroTerm_dataHeisenbergRep_kVec_add_coreVec W μ θ₀ hθ]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **Rational Levi elements act on the slices by substitution**: for `a ∈ GL_p(E)`, a rational
-point `γ₀` of `V₀` and `ξ ∈ E^p`, `(ω(m(a, γ₀)) f)[ξ] = ω₀(γ₀)(f[a* ξ])`. Here `θ` is invariant
-under the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a finite right-invariant
-measure on the core quotient, `μ` is a right-invariant measure on `𝔸^p / E^p` and `E` contains
-primitive fourth and seventh roots of unity. -/
+/-- *Rational Levi elements act on the slices by substitution*: for $`a \in \operatorname{GL}_p(E)`,
+a rational point {lean}`γ₀` of {lean}`V₀` and $`\xi \in E^p`,
+$`(\omega(m(a, \gamma_0)) f)[\xi] = \omega_0(\gamma_0)(f[a^* \xi])`. Here {lean}`θ` is invariant
+under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite
+right-invariant measure on the core quotient, {lean}`μ` is a right-invariant measure on
+$`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem slice_rationalVectors_dataWeilRep_rationalEmbedding_levi (a : GL p E)
     (γ₀ : unitaryGroupOf V₀.gram) (ξ : p → E) (f : W.spaceOfData s) :
     D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ)
@@ -132,11 +148,12 @@ theorem slice_rationalVectors_dataWeilRep_rationalEmbedding_levi (a : GL p E)
     conjTranspose_map _ fun x ↦ algebraMap_star_comm x]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **Rational unipotent elements fix the rational slices**: for `b ∈ M_p(E)` and `ξ ∈ E^p`,
-`(ω(n(0, b)) f)[ξ] = f[ξ]`. Here `j` is a unit of `E` with `conj j = −j`, `θ` is invariant under
-the rational vectors of `V`, `θ₀` is a theta functional of `V₀` for a finite right-invariant measure
-on the core quotient, `μ` is a right-invariant measure on `𝔸^p / E^p` and `E` contains primitive
-fourth and seventh roots of unity. -/
+/-- *Rational unipotent elements fix the rational slices*: for $`b \in M_p(E)` and $`\xi \in E^p`,
+$`(\omega(n(0, b)) f)[\xi] = f[\xi]`. Here {name}`j` is a unit of {lean}`E` with
+$`\operatorname{conj}(j) = -j`, {lean}`θ` is invariant under the rational vectors of {lean}`V`,
+{lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant measure on the core
+quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem slice_rationalVectors_dataWeilRep_rationalEmbedding_unipotent_zero {j : Eˣ}
     (hj : star (j : E) = -j) (b : Matrix p p E) (ξ : p → E) (f : W.spaceOfData s) :
     D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ)
@@ -182,8 +199,9 @@ variable {θ : W.spaceOfData s →L[ℂ] ℂ} (hθ : IsLatticeInvariant V.ration
   (D : IsotropicSplitting V.gram (FramedHermitianSpace.standard E Empty).gram p)
 
 include hθ h₄ h₇ in
-/-- If `V` is split by `D` over the empty core, every rational point `γ` of the Siegel parabolic
-subgroup of `D` fixes every bounded form `θ` on `𝒮(V)` invariant under the rational vectors. -/
+/-- If {lean}`V` is split by {lean}`D` over the empty core, every rational point {lean}`γ` of the
+Siegel parabolic subgroup of {lean}`D` fixes every bounded form {lean}`θ` on $`\mathcal{S}(V)`
+invariant under the rational vectors. -/
 private theorem apply_dataWeilRep_rationalEmbedding_of_mem_parabolic {γ : unitaryGroupOf V.gram}
     (hγ : γ ∈ D.parabolic) (f : W.spaceOfData s) :
     θ (W.dataWeilRep s h₄ h₇ (V.rationalEmbedding γ) f) = θ f := by
@@ -218,9 +236,10 @@ private theorem apply_dataWeilRep_rationalEmbedding_of_mem_parabolic {γ : unita
       (D.hasSum_apply_slice_rationalVectors W μ hθ h₄ h₇ hθ₀ f)
 
 include hθ h₄ h₇ D in
-/-- **Rational invariance for a split space**: if `V` is split by `D` over the empty core, every
-rational point `γ` fixes every bounded form `θ` on `𝒮(V)` invariant under the rational vectors:
-`θ(ω(γ) f) = θ(f)`. Here `E` contains primitive fourth and seventh roots of unity. -/
+/-- *Rational invariance for a split space*: if {lean}`V` is split by {lean}`D` over the empty core,
+every rational point {lean}`γ` fixes every bounded form {lean}`θ` on $`\mathcal{S}(V)` invariant
+under the rational vectors: $`\theta(\omega(\gamma) f) = \theta(f)`. Here {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem apply_dataWeilRep_rationalEmbedding (γ : unitaryGroupOf V.gram) (f : W.spaceOfData s) :
     θ (W.dataWeilRep s h₄ h₇ (V.rationalEmbedding γ) f) = θ f := by
   -- The rational points fixing `θ` form a subgroup, which contains both Siegel parabolics.

@@ -14,107 +14,121 @@ import TauCeti.Analysis.Convex.Topology
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.LinearIndependent.Extraction.Basic
 import TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima and Minkowski's second theorem over a number field
 
-Let `K` be a number field of degree `d`, let `ι` be a finite type, and let `Λ` be an
-`𝓞 K`-submodule of `ι → K` whose mixed image `Λ.mixedImage` is a full lattice in
-`ι → mixedSpace K` (`Submodule.isZLattice_mixedImage`). For a convex body `B` in
-`ι → mixedSpace K` with `0` in its interior, the `l`-th **successive minimum of `Λ` over `K`**,
-`Submodule.successiveMinimum Λ B l`, is the infimum of the `t > 0` for which `t • B` contains
-the images of `l + 1` vectors of `Λ` linearly independent over `K`. It is indexed from `0`, like
-`ZLattice.successiveMin`, and it vanishes for `l ≥ #ι`, where no such family exists.
+Let $`K` be a number field of degree $`d`, let $`\iota` be a finite type, and let $`\Lambda` be an
+$`\mathcal{O} K`-submodule of $`\iota \to K` whose mixed image {name}`Submodule.mixedImage` of Λ is
+a full lattice in $`\iota \to \operatorname{mixedSpace}(K)`
+({name}`Submodule.isZLattice_mixedImage`). For a convex body $`B` in
+$`\iota \to \operatorname{mixedSpace}(K)` with $`0` in its interior, the $`l`-th *successive minimum
+of $`\Lambda` over $`K`*, $`\operatorname{successiveMinimum}(\Lambda, B, l)`, is the infimum of the
+$`t > 0` for which $`t \cdot B` contains the images of $`l + 1` vectors of $`\Lambda` linearly
+independent over $`K`. It is indexed from $`0`, like {name}`ZLattice.successiveMin`, and it vanishes
+for $`l \ge \#\iota`, where no such family exists.
 
 These are the minima of Bombieri and Gubler's adelic geometry of numbers, stated for the real
-lattice `Λ.mixedImage` of rank `d * #ι` instead of in the adèles. Writing `μ` for the minima over
-`K` and `λ` for the real minima of `Λ.mixedImage` (`ZLattice.successiveMinNat`), this file proves
-that the minima over `K` are attained, all by a single family of `#ι` vectors independent over
-`K`, compares them with the real minima, and deduces Minkowski's second theorem over `K`.
+lattice $`\operatorname{mixedImage}(\Lambda)` of rank $`d \cdot \#\iota` instead of in the adèles.
+Writing $`\mu` for the minima over $`K` and $`\lambda` for the real minima of
+$`\operatorname{mixedImage}(\Lambda)` ({name}`ZLattice.successiveMinNat`), this file proves that the
+minima over $`K` are attained, all by a single family of $`\#\iota` vectors independent over $`K`,
+compares them with the real minima, and deduces Minkowski's second theorem over $`K`.
 
-Without any balancedness assumption on `B`:
+Without any balancedness assumption on $`B`:
 
-```text
+```
 λ l  ≤  μ l  ≤  λ (d * l)        (l < #ι),
 ```
 
-so in particular `μ 0 = λ 0` when `ι` is nonempty
-(`Submodule.successiveMinimum_zero_eq_successiveMin_mixedImage`).
-The first inequality holds because vectors independent over `K` have images independent over `ℝ`;
-the second extracts, from `d * #ι` real-independent lattice vectors realizing the real minima,
-`#ι` vectors independent over `K` (`TauCeti.exists_linearIndependent_comp_finrank_mul`). When `B`
-is moreover balanced at every infinite place (`∀ z ∈ B, ∀ a, (∀ w, normAtPlace w a ≤ 1) →
-(fun i ↦ a * z i) ∈ B`), multiplying `l + 1` `K`-independent vectors of `Λ` by
-`reducedIntegralBasis K` gives `d * (l + 1)` `ℝ`-independent vectors in `Λ.mixedImage`
-(`NumberField.mixedEmbedding.linearIndependent_real_mixedEmbedding_mul`), yielding
+so in particular $`\mu(0) = \lambda(0)` when $`\iota` is nonempty
+({forward}`Submodule.successiveMinimum_zero_eq_successiveMin_mixedImage`). The first inequality
+holds because vectors independent over $`K` have images independent over $`\mathbb{R}`; the second
+extracts, from $`d \cdot \#\iota` real-independent lattice vectors realizing the real minima,
+$`\#\iota` vectors independent over $`K`
+({name}`TauCeti.exists_linearIndependent_comp_finrank_mul`). When $`B` is moreover balanced at every
+infinite place
+($`\forall z \in B,\ \forall a,\ (\forall w,\ \operatorname{normAtPlace}(w, a) \le 1) \to (i \mapsto a \cdot z(i)) \in B`),
+multiplying $`l + 1` $`K`-independent vectors of $`\Lambda` by
+$`\operatorname{reducedIntegralBasis}(K)` gives $`d \cdot (l + 1)` $`\mathbb{R}`-independent vectors
+in {name}`Submodule.mixedImage` of Λ
+({name}`NumberField.mixedEmbedding.linearIndependent_real_mixedEmbedding_mul`), yielding
 
-```text
+```
 λ (d * (l + 1) - 1)  ≤  c_K * μ l        (l < #ι),
 ```
 
-where `c_K = integralBasisHouse K ≤ max 1 (d / 2) * √|discr K|` and `c_ℚ = 1`. Combining these
-blockwise comparisons with Minkowski's second theorem over `ℝ` yields **Minkowski's second theorem
-over `K`**:
+where
+$`c_K = \operatorname{integralBasisHouse}(K) \le \max(1, d / 2) \cdot \sqrt{|\operatorname{discr}(K)|}`
+and $`c_{\mathbb{Q}} = 1`. Combining these blockwise comparisons with Minkowski's second theorem
+over $`\mathbb{R}` yields *Minkowski's second theorem over $`K`*:
 
-```text
+```
 2 ^ (d n) / ((d n)! · c_K ^ (d n)) · covolume Λ.mixedImage μ
   ≤ (∏ l, μ l ^ d) · μ B
   ≤ 2 ^ (d n) · covolume Λ.mixedImage μ,
 ```
 
-where `n = #ι`, the upper bound holds for any compact symmetric convex set `B`, and the lower bound
-holds for any compact convex neighbourhood `B` of `0` balanced at every infinite place.
+where $`n = \#\iota`, the upper bound holds for any compact symmetric convex set $`B`, and the lower
+bound holds for any compact convex neighbourhood $`B` of $`0` balanced at every infinite place.
 
 ## Main definitions
 
-* `Submodule.successiveMinimum Λ B l`: the `l`-th successive minimum of `Λ` over `K` with
-  respect to `B`.
+* $`\operatorname{successiveMinimum}(\Lambda, B, l)`: the $`l`-th successive minimum of $`\Lambda`
+  over $`K` with respect to $`B`.
 
 ## Main results
 
-* `Submodule.successiveMinimum_of_card_le` and `Submodule.successiveMinimum_smul`: the minima
-  vanish from `#ι` on and scale inversely with positive dilations of `B`.
-* `Submodule.finite_setOf_gauge_le`: only finitely many vectors of `Λ` have image of bounded
-  gauge.
-* `Submodule.successiveMinimum_le_iff`: below `#ι` and for `t > 0`, `μ l ≤ t` exactly when
-  `t • B` contains the images of `l + 1` vectors of `Λ` independent over `K`; in particular each
-  minimum is attained.
-* `Submodule.successiveMinimum_pos`, `Submodule.monotoneOn_successiveMinimum`,
-  `Submodule.successiveMinimum_antitone_body`, `Submodule.successiveMinimum_antitone_lattice`:
-  positivity and monotonicity properties below `#ι`.
-* `Submodule.exists_linearIndependent_mem_smul_successiveMinimum`: there are `#ι` vectors of
-  `Λ`, independent over `K`, the `l`-th of them with image in `μ l • B`.
-* `Submodule.successiveMin_mixedImage_le`,
-  `Submodule.successiveMinimum_le_successiveMin_mixedImage`,
-  `Submodule.successiveMinimum_zero_eq_successiveMin_mixedImage`, and
-  `Submodule.successiveMin_mixedImage_le_mul`: comparisons between `μ` and `λ`.
-* `Submodule.finrank_span_setOf_mem` and `Submodule.span_setOf_mem_eq_span_image`: the rank and
-  initial-segment span of the lattice points in a positive dilate.
-* `Submodule.prod_successiveMinimum_pow_mul_measure_le_two_pow_mul_covolume` and
-  `Submodule.two_pow_div_factorial_mul_covolume_le_prod_successiveMinimum_pow_mul_measure`
-  (together with their `measureReal` counterparts): Minkowski's second theorem over `K`.
+* {forward}`Submodule.successiveMinimum_of_card_le` and {forward}`Submodule.successiveMinimum_smul`:
+  the minima vanish from $`\#\iota` on and scale inversely with positive dilations of $`B`.
+* {forward}`Submodule.finite_setOf_gauge_le`: only finitely many vectors of $`\Lambda` have image of
+  bounded gauge.
+* {forward}`Submodule.successiveMinimum_le_iff`: below $`\#\iota` and for $`t > 0`, $`\mu l \le t`
+  exactly when $`t \cdot B` contains the images of $`l + 1` vectors of $`\Lambda` independent over
+  $`K`; in particular each minimum is attained.
+* {forward}`Submodule.successiveMinimum_pos`, {forward}`Submodule.monotoneOn_successiveMinimum`,
+  {forward}`Submodule.successiveMinimum_antitone_body`,
+  {forward}`Submodule.successiveMinimum_antitone_lattice`: positivity and monotonicity properties
+  below $`\#\iota`.
+* {forward}`Submodule.exists_linearIndependent_mem_smul_successiveMinimum`: there are $`\#\iota`
+  vectors of $`\Lambda`, independent over $`K`, the $`l`-th of them with image in $`\mu l \cdot B`.
+* {forward}`Submodule.successiveMin_mixedImage_le`,
+  {forward}`Submodule.successiveMinimum_le_successiveMin_mixedImage`,
+  {forward}`Submodule.successiveMinimum_zero_eq_successiveMin_mixedImage`, and
+  {forward}`Submodule.successiveMin_mixedImage_le_mul`: comparisons between $`\mu` and $`\lambda`.
+* {forward}`Submodule.finrank_span_setOf_mem` and {forward}`Submodule.span_setOf_mem_eq_span_image`:
+  the rank and initial-segment span of the lattice points in a positive dilate.
+* {forward}`Submodule.prod_successiveMinimum_pow_mul_measure_le_two_pow_mul_covolume` and
+  {forward}`Submodule.two_pow_div_factorial_mul_covolume_le_prod_successiveMinimum_pow_mul_measure`
+  (together with their {name}`MeasureTheory.Measure.real` counterparts):
+  Minkowski's second theorem over $`K`.
 
 ## Implementation notes
 
-Each minimum is attained by finiteness alone: a bounded dilate of `B` holds the images of only
-finitely many vectors of `Λ`, so among the independent families of such vectors one minimizes the
-largest gauge. A single family realizing all the minima is then assembled one vector at a time,
-since `l + 1` independent vectors realizing `μ l` include one outside the span of the `l` already
-chosen; Cassels' greedy construction with its minimality clause is not needed. Positivity and the
-existence of admissible dilations need no comparison with the real minima: a full lattice
-`Λ.mixedImage` forces `Λ` to span `ι → K` over `K` (`Submodule.span_real_mixedImage_eq_top_iff`).
+Each minimum is attained by finiteness alone: a bounded dilate of $`B` holds the images of only
+finitely many vectors of $`\Lambda`, so among the independent families of such vectors one minimizes
+the largest gauge. A single family realizing all the minima is then assembled one vector at a time,
+since $`l + 1` independent vectors realizing $`\mu l` include one outside the span of the $`l`
+already chosen; Cassels' greedy construction with its minimality clause is not needed. Positivity
+and the existence of admissible dilations need no comparison with the real minima: a full lattice
+{name}`Submodule.mixedImage` of Λ forces $`\Lambda` to span $`\iota \to K` over $`K`
+({name}`Submodule.span_real_mixedImage_eq_top_iff`).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Appendix C.2, Definition C.2.9, Remark C.2.10, and Theorem C.2.11.
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter VIII.
-* W. M. Schmidt, *Diophantine Approximation*, Lecture Notes in Mathematics **785**, Springer, 1980,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter VIII.
+* W. M. Schmidt, _Diophantine Approximation_, Lecture Notes in Mathematics *785*, Springer, 1980,
   Chapter IV.
 * The definition and the proofs of attainment and basic comparisons adapt
-  `DiophantineApproximation/FieldMinima.lean` of R. Stephan's `Subspace-Theorems` formalization
-  (Apache 2.0), <https://github.com/rwst/Subspace-Theorems>, to the real successive minima
-  `ZLattice.successiveMin` of Tau Ceti.
+  DiophantineApproximation/FieldMinima.lean of R. Stephan's
+  [Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) formalization (Apache 2.0),
+  {url}`https://github.com/rwst/Subspace-Theorems`, to the real successive minima
+  {name}`ZLattice.successiveMin` of Tau Ceti.
 -/
 
 public section
@@ -127,15 +141,17 @@ namespace Submodule
 
 variable {K : Type*} [Field K] {ι : Type*}
 
-/-- The `l`-th **successive minimum over `K`** of an `𝓞 K`-submodule `Λ` of `ι → K` with respect
-to a set `B` of `ι → mixedSpace K`: the infimum of the `t > 0` for which the dilate `t • B`
-contains the mixed embeddings of `l + 1` vectors of `Λ` linearly independent over `K`. It is
-indexed from `0`, like `ZLattice.successiveMin`.
+/-- The {lean}`l`-th *successive minimum over {lean}`K`* of an {lean}`𝓞 K`-submodule {lean}`Λ` of
+$`\iota \to K` with respect to a set {lean}`B` of {lean}`ι → mixedSpace K`: the infimum of the
+$`t > 0` for which the dilate $`t \cdot B` contains the mixed embeddings of $`l + 1` vectors of
+{lean}`Λ` linearly independent over {lean}`K`. It is indexed from $`0`, like
+{name}`ZLattice.successiveMin`.
 
-From `l = #ι` on there is no such family, and the value is the junk value `sInf ∅ = 0`
-(`Submodule.successiveMinimum_of_card_le`). Below `#ι`, for a full lattice `Λ.mixedImage` and a
-convex body `B` with `0` in its interior, the infimum is attained and positive
-(`Submodule.successiveMinimum_le_iff`, `Submodule.successiveMinimum_pos`). -/
+From $`l = \#\iota` on there is no such family, and the value is the junk value {lean}`sInf ∅ = 0`
+({forward}`Submodule.successiveMinimum_of_card_le`). Below $`\#\iota`, for a full lattice
+{lean}`Λ.mixedImage` and a convex body {lean}`B` with $`0` in its interior, the infimum is attained
+and positive ({forward}`Submodule.successiveMinimum_le_iff`,
+{forward}`Submodule.successiveMinimum_pos`). -/
 noncomputable def successiveMinimum (Λ : Submodule (𝓞 K) (ι → K))
     (B : Set (ι → mixedSpace K)) (l : ℕ) : ℝ :=
   sInf {t : ℝ | 0 < t ∧ ∃ x : Fin (l + 1) → ι → K, LinearIndependent K x ∧
@@ -154,16 +170,17 @@ theorem successiveMinimum_nonneg (Λ : Submodule (𝓞 K) (ι → K))
     (B : Set (ι → mixedSpace K)) (l : ℕ) : 0 ≤ successiveMinimum Λ B l :=
   Real.sInf_nonneg fun _ ht ↦ ht.1.le
 
-/-- A dilate `t • B` containing the images of `l + 1` vectors of `Λ` independent over `K` bounds
-the `l`-th successive minimum by `t`. -/
+/-- A dilate $`t \cdot B` containing the images of $`l + 1` vectors of {lean}`Λ` independent over
+{lean}`K` bounds the {lean}`l`-th successive minimum by {lean}`t`. -/
 theorem successiveMinimum_le {B : Set (ι → mixedSpace K)} {t : ℝ} (ht : 0 < t)
     {x : Fin (l + 1) → ι → K} (hx : LinearIndependent K x) (hxΛ : ∀ k, x k ∈ Λ)
     (hxB : ∀ k, (fun j ↦ mixedEmbedding K (x k j)) ∈ t • B) :
     successiveMinimum Λ B l ≤ t :=
   csInf_le ⟨0, fun _ hs ↦ hs.1.le⟩ ⟨ht, x, hx, fun k ↦ ⟨hxΛ k, hxB k⟩⟩
 
-/-- If the mixed embeddings of a set of module points lie in a positive dilate `t • B` and the
-cardinal rank of their `K`-span exceeds `l`, the `l`-th successive minimum is at most `t`. -/
+/-- If the mixed embeddings of a set of module points lie in a positive dilate $`t \cdot B` and the
+cardinal rank of their {lean}`K`-span exceeds {lean}`l`, the {lean}`l`-th successive minimum is at
+most {lean}`t`. -/
 theorem successiveMinimum_le_of_lt_rank_span {B : Set (ι → mixedSpace K)} {t : ℝ}
     (ht : 0 < t) {s : Set (ι → K)}
     (hsΛ : s ⊆ Λ) (hsB : ∀ x ∈ s, (fun j ↦ mixedEmbedding K (x j)) ∈ t • B)
@@ -175,7 +192,7 @@ theorem successiveMinimum_le_of_lt_rank_span {B : Set (ι → mixedSpace K)} {t 
   exact successiveMinimum_le ht (hb.comp _ e.injective)
     (fun i ↦ hsΛ (hbs (e i).property)) fun i ↦ hsB _ (hbs (e i).property)
 
-/-- Dilating `B` by `c > 0` divides every successive minimum over `K` by `c`. -/
+/-- Dilating {lean}`B` by $`c > 0` divides every successive minimum over {lean}`K` by {lean}`c`. -/
 theorem successiveMinimum_smul (Λ : Submodule (𝓞 K) (ι → K)) (B : Set (ι → mixedSpace K))
     {c : ℝ} (hc : 0 < c) (l : ℕ) :
     successiveMinimum Λ (c • B) l = successiveMinimum Λ B l / c := by
@@ -186,8 +203,8 @@ theorem successiveMinimum_smul (Λ : Submodule (𝓞 K) (ι → K)) (B : Set (ι
   simp only [Set.mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero hc.ne'), inv_inv, smul_eq_mul,
     Set.mem_ofPred_eq, smul_smul, mul_comm t c, mul_pos_iff_of_pos_left hc]
 
-/-- From `#ι` on the successive minima over `K` vanish: `ι → K` holds no `#ι + 1` vectors
-independent over `K`. -/
+/-- From $`\#\iota` on the successive minima over {lean}`K` vanish: $`\iota \to K` holds no
+{lean}`Fintype.card ι + 1` vectors independent over {lean}`K`. -/
 @[simp]
 theorem successiveMinimum_of_card_le [Fintype ι] (Λ : Submodule (𝓞 K) (ι → K))
     (B : Set (ι → mixedSpace K)) (hl : Fintype.card ι ≤ l) :
@@ -203,9 +220,9 @@ theorem successiveMinimum_of_card_le [Fintype ι] (Λ : Submodule (𝓞 K) (ι �
 variable [NumberField K] [Fintype ι]
 
 omit [Fintype ι] in
-/-- **Bounded gauge sublevels of `Λ` are finite.** If the mixed image of `Λ` is discrete and `0`
-lies in the interior of `B`, only finitely many vectors of `Λ` have a mixed embedding of gauge at
-most `r` with respect to `B`. -/
+/-- *Bounded gauge sublevels of {lean}`Λ` are finite.* If the mixed image of {lean}`Λ` is discrete
+and $`0` lies in the interior of {lean}`B`, only finitely many vectors of {lean}`Λ` have a mixed
+embedding of gauge at most {lean}`r` with respect to {lean}`B`. -/
 theorem finite_setOf_gauge_le [Finite ι] (Λ : Submodule (𝓞 K) (ι → K))
     [DiscreteTopology Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)} (hB : 0 ∈ interior (B : Set (ι → mixedSpace K))) (r : ℝ) :
@@ -222,9 +239,9 @@ theorem finite_setOf_gauge_le [Finite ι] (Λ : Submodule (𝓞 K) (ι → K))
 section Lattice
 
 open scoped Classical in
-/-- Below `#ι`, the dilates of `B` contain the images of `l + 1` vectors of `Λ` independent
-over `K`: a full lattice `Λ.mixedImage` forces `Λ` to span `ι → K`, and `B` absorbs any finite
-family. -/
+/-- Below $`\#\iota`, the dilates of {lean}`B` contain the images of $`l + 1` vectors of {lean}`Λ`
+independent over {lean}`K`: a full lattice {lean}`Λ.mixedImage` forces {lean}`Λ` to span
+$`\iota \to K`, and {lean}`B` absorbs any finite family. -/
 private theorem exists_mem_smul [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K)))
@@ -249,9 +266,9 @@ private theorem exists_mem_smul [DiscreteTopology Λ.mixedImage]
   linarith [hg k]
 
 open scoped Classical in
-/-- **Each successive minimum over `K` is attained.** Among the finitely many independent
-families of vectors of `Λ` with image of gauge at most `μ l + 1`, one of least largest gauge has
-largest gauge at most `μ l`. -/
+/-- *Each successive minimum over {lean}`K` is attained.* Among the finitely many independent
+families of vectors of {lean}`Λ` with image of gauge at most $`\mu l + 1`, one of least largest
+gauge has largest gauge at most $`\mu l`. -/
 private theorem exists_gauge_le_successiveMinimum
     [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
@@ -290,7 +307,7 @@ private theorem exists_gauge_le_successiveMinimum
     (Finset.le_sup' (G ∘ x) (Finset.mem_univ k)).trans hgx⟩⟩
 
 open scoped Classical in
-/-- Below `#ι` the successive minima over `K` are positive. -/
+/-- Below $`\#\iota` the successive minima over {lean}`K` are positive. -/
 theorem successiveMinimum_pos [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K)))
@@ -300,9 +317,10 @@ theorem successiveMinimum_pos [DiscreteTopology Λ.mixedImage]
   exact funext fun j ↦ (map_eq_zero_iff _ (mixedEmbedding_injective K)).1 (congrFun h j)
 
 open scoped Classical in
-/-- **The successive minima over `K` as thresholds.** Below `#ι` and for `t > 0`, the `l`-th
-successive minimum over `K` is at most `t` exactly when `t • B` contains the images of `l + 1`
-vectors of `Λ` independent over `K`. In particular, for `t = μ l`, each minimum is attained. -/
+/-- *The successive minima over {lean}`K` as thresholds.* Below $`\#\iota` and for $`t > 0`, the
+{lean}`l`-th successive minimum over {lean}`K` is at most {lean}`t` exactly when $`t \cdot B`
+contains the images of $`l + 1` vectors of {lean}`Λ` independent over {lean}`K`. In particular, for
+$`t = \mu l`, each minimum is attained. -/
 theorem successiveMinimum_le_iff [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K)))
@@ -316,8 +334,10 @@ theorem successiveMinimum_le_iff [DiscreteTopology Λ.mixedImage]
     ⟨(hxB k).1, (ConvexBody.gauge_le_iff_mem_smul hB ht).1 ((hxB k).2.trans h)⟩⟩
 
 open scoped Classical in
-/-- The successive minima over `K` are nondecreasing below `#ι`. They are not monotone on all of
-`ℕ`, since they vanish from `#ι` on (`Submodule.successiveMinimum_of_card_le`). -/
+/-- The successive minima over {lean}`K` are nondecreasing below $`\#\iota`. They are not monotone
+on all of $`\mathbb{N}`, since they vanish from $`\#\iota` on
+({name}`Submodule.successiveMinimum_of_card_le`).
+-/
 theorem monotoneOn_successiveMinimum [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K))) :
@@ -330,7 +350,7 @@ theorem monotoneOn_successiveMinimum [DiscreteTopology Λ.mixedImage]
     fun k ↦ (hxB _).2
 
 open scoped Classical in
-/-- **Enlarging the body decreases the successive minima over `K`.** -/
+/-- *Enlarging the body decreases the successive minima over {lean}`K`.* -/
 theorem successiveMinimum_antitone_body (Λ : Submodule (𝓞 K) (ι → K))
     [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)}
@@ -344,7 +364,7 @@ theorem successiveMinimum_antitone_body (Λ : Submodule (𝓞 K) (ι → K))
     fun k ↦ Set.smul_set_mono hBB' (hxB k).2
 
 open scoped Classical in
-/-- **Enlarging the `𝓞 K`-submodule decreases the successive minima over `K`.** -/
+/-- *Enlarging the {lean}`𝓞 K`-submodule decreases the successive minima over {lean}`K`.* -/
 theorem successiveMinimum_antitone_lattice (Λ : Submodule (𝓞 K) (ι → K))
     [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)}
@@ -356,8 +376,9 @@ theorem successiveMinimum_antitone_lattice (Λ : Submodule (𝓞 K) (ι → K))
   exact successiveMinimum_le hpos hx (fun k ↦ hΛ (hxB k).1) fun k ↦ (hxB k).2
 
 open scoped Classical in
-/-- **The successive minima over `K` are attained by one family**: there are `#ι` vectors of `Λ`,
-linearly independent over `K`, the `l`-th of which has its image in `μ l • B`. -/
+/-- *The successive minima over {lean}`K` are attained by one family*: there are $`\#\iota` vectors
+of {lean}`Λ`, linearly independent over {lean}`K`, the $`l`-th of which has its image in
+$`\mu l \cdot B`. -/
 theorem exists_linearIndependent_mem_smul_successiveMinimum
     [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
@@ -388,8 +409,9 @@ theorem exists_linearIndependent_mem_smul_successiveMinimum
     · simpa using hxB l
 
 open scoped Classical in
-/-- **The real minima are at most the minima over `K`**: below `#ι`, the `l`-th successive minimum
-of the lattice `Λ.mixedImage` is at most the `l`-th successive minimum of `Λ` over `K`. -/
+/-- *The real minima are at most the minima over {lean}`K`*: below $`\#\iota`, the {lean}`l`-th
+successive minimum of the lattice {lean}`Λ.mixedImage` is at most the {lean}`l`-th successive
+minimum of {lean}`Λ` over {lean}`K`. -/
 theorem successiveMin_mixedImage_le [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K)))
@@ -408,9 +430,9 @@ theorem successiveMin_mixedImage_le [DiscreteTopology Λ.mixedImage]
     (fun k ↦ Submodule.mem_mixedImage.2 ⟨x k, (hxB k).1, rfl⟩) fun k ↦ (hxB k).2
 
 open scoped Classical in
-/-- **The minima over `K` are at most real minima of index `[K : ℚ]` times larger**: below `#ι`,
-the `l`-th successive minimum of `Λ` over `K` is at most the `([K : ℚ] * l)`-th successive minimum
-of the lattice `Λ.mixedImage`. -/
+/-- *The minima over {lean}`K` are at most real minima of index $`[K : \mathbb{Q}]` times larger*:
+below $`\#\iota`, the {lean}`l`-th successive minimum of {lean}`Λ` over {lean}`K` is at most the
+$`([K : \mathbb{Q}] \cdot l)`-th successive minimum of the lattice {lean}`Λ.mixedImage`. -/
 theorem successiveMinimum_le_successiveMin_mixedImage
     [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
@@ -445,8 +467,9 @@ theorem successiveMinimum_le_successiveMin_mixedImage
   exact hk.trans (Nat.mul_le_mul_left _ (Nat.lt_succ_iff.1 k.isLt))
 
 open scoped Classical in
-/-- **Bombieri–Gubler Remark C.2.10**: when `ι` is nonempty, the zeroth successive minimum over `K`
-equals the zeroth real successive minimum of `Λ.mixedImage`, without symmetry or balancedness. -/
+/-- *Bombieri–Gubler Remark C.2.10*: when {lean}`ι` is nonempty, the zeroth successive minimum over
+{lean}`K` equals the zeroth real successive minimum of {lean}`Λ.mixedImage`, without symmetry or
+balancedness. -/
 theorem successiveMinimum_zero_eq_successiveMin_mixedImage [Nonempty ι]
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
@@ -456,11 +479,12 @@ theorem successiveMinimum_zero_eq_successiveMin_mixedImage [Nonempty ι]
   simpa using successiveMinimum_le_successiveMin_mixedImage (Λ := Λ) hB Fintype.card_pos
 
 open scoped Classical in
-/-- **Upper bound on the `(d * (l + 1) - 1)`-th real successive minimum**: if `0 ∈ interior B`,
-`B` is balanced at every infinite place (`∀ z ∈ B, ∀ a, (∀ w, normAtPlace w a ≤ 1) →
-(fun i ↦ a * z i) ∈ B`), and `l < Fintype.card ι`, then the `([K : ℚ] * (l + 1) - 1)`-th real
-successive minimum of `Λ.mixedImage` is at most
-`integralBasisHouse K * successiveMinimum Λ B l`. -/
+/-- *Upper bound on the $`(d \cdot (l + 1) - 1)`-th real successive minimum*: if
+{forward_lean}`0 ∈ interior B`, {lean}`B` is balanced at every infinite place
+({lean}`∀ z ∈ B, ∀ a, (∀ w, normAtPlace w a ≤ 1) → (fun i ↦ a * z i) ∈ B`), and
+{lean}`l < Fintype.card ι`, then the $`([K : \mathbb{Q}] \cdot (l + 1) - 1)`-th real successive
+minimum of {lean}`Λ.mixedImage` is at most {lean}`integralBasisHouse K * successiveMinimum Λ B l`.
+-/
 theorem successiveMin_mixedImage_le_mul (Λ : Submodule (𝓞 K) (ι → K))
     [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)}
@@ -511,8 +535,8 @@ theorem successiveMin_mixedImage_le_mul (Λ : Submodule (𝓞 K) (ι → K))
   exact ZLattice.successiveMin_le (mul_pos hcK ht).le hw_lin hw_mem hw_body
 
 open scoped Classical in
-/-- A positive dilate contains lattice points spanning more than `l` dimensions exactly when
-its dilation factor is at least the `l`-th successive minimum. -/
+/-- A positive dilate contains lattice points spanning more than {lean}`l` dimensions exactly when
+its dilation factor is at least the {lean}`l`-th successive minimum. -/
 theorem successiveMinimum_le_iff_lt_finrank_span [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K)))
@@ -545,7 +569,7 @@ theorem finrank_span_setOf_mem [DiscreteTopology Λ.mixedImage]
 
 open scoped Classical in
 /-- Any family realizing the successive minima spans the lattice points in a positive dilate
-with its first `r` vectors, where `r` is the rank of those lattice points. -/
+with its first $`r` vectors, where $`r` is the rank of those lattice points. -/
 theorem span_setOf_mem_eq_span_image [DiscreteTopology Λ.mixedImage]
     [IsZLattice ℝ Λ.mixedImage] {B : ConvexBody (ι → mixedSpace K)}
     (hB : 0 ∈ interior (B : Set (ι → mixedSpace K))) {t : ℝ} (ht : 0 < t)
@@ -590,8 +614,9 @@ section MinkowskiSecond
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- Equivalence `Fin (card ι) × Fin [K : ℚ] ≃ Fin (finrank ℝ (ι → mixedSpace K))` sending `(l, r)`
-to `[K : ℚ] * l + r`. -/
+/-- Equivalence
+{lean}`Fin (Fintype.card ι) × Fin (finrank ℚ K) ≃ Fin (finrank ℝ (ι → mixedSpace K))` sending
+$`(l, r)` to $`[K : \mathbb{Q}] \cdot l + r`. -/
 private noncomputable def blockIndexEquiv :
     Fin (Fintype.card ι) × Fin (finrank ℚ K) ≃ Fin (finrank ℝ (ι → mixedSpace K)) :=
   finProdFinEquiv.trans (finCongr (by rw [mul_comm, mixedEmbedding.finrank_pi]))
@@ -607,8 +632,8 @@ private theorem prod_pow_finrank_eq (g : Fin (Fintype.card ι) → ℝ) :
   simp
 
 open scoped Classical in
-/-- Block-product lower bound on `∏ m, ZLattice.successiveMin Λ.mixedImage B m` in terms of the
-`[K : ℚ]`-th powers of `Λ.successiveMinimum B`. -/
+/-- Block-product lower bound on {lean}`∏ m, ZLattice.successiveMin Λ.mixedImage B m` in terms of
+the $`[K : \mathbb{Q}]`-th powers of {lean}`Λ.successiveMinimum B`. -/
 private theorem prod_successiveMinimum_pow_le_prod_successiveMin
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)}
@@ -627,8 +652,8 @@ private theorem prod_successiveMinimum_pow_le_prod_successiveMin
   exact Nat.le_add_right _ _
 
 open scoped Classical in
-/-- Block-product upper bound on `∏ m, ZLattice.successiveMin Λ.mixedImage B m` for a body balanced
-at every infinite place. -/
+/-- Block-product upper bound on {lean}`∏ m, ZLattice.successiveMin Λ.mixedImage B m` for a body
+balanced at every infinite place. -/
 private theorem prod_successiveMin_le_integralBasisHouse_pow_mul_prod
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     {B : ConvexBody (ι → mixedSpace K)}
@@ -663,10 +688,12 @@ private theorem prod_successiveMin_le_integralBasisHouse_pow_mul_prod
     exact Λ.successiveMin_mixedImage_le_mul hB0 hBbal l.isLt
 
 open scoped Classical in
-/-- **Minkowski's second theorem over `K`, upper bound** (`ENNReal` measure form; Bombieri–Gubler
-Theorem C.2.11, upper inequality): for a full `𝓞 K`-lattice `Λ` in `ι → K`, an additive Haar
-measure `μ` on `ι → mixedSpace K`, and a compact symmetric convex set `B`,
-`(∏ l, μ l ^ [K : ℚ]) * μ B ≤ 2 ^ ([K : ℚ] * card ι) * covolume Λ.mixedImage μ`. -/
+/-- *Minkowski's second theorem over {lean}`K`, upper bound* ({name}`ENNReal` measure form;
+Bombieri–Gubler Theorem C.2.11, upper inequality): for a full {lean}`𝓞 K`-lattice {lean}`Λ` in
+$`\iota \to K`, an additive Haar measure {lean}`μ` on {lean}`ι → mixedSpace K`, and a compact
+symmetric convex set {lean}`B`,
+$`\left(\prod_l \mu(l)^{[K : \mathbb{Q}]}\right) \cdot \mu(B) \le 2^{[K : \mathbb{Q}] \cdot \operatorname{card} \iota} \cdot \operatorname{covolume}(\operatorname{mixedImage}(\Lambda), \mu)`.
+-/
 theorem prod_successiveMinimum_pow_mul_measure_le_two_pow_mul_covolume
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     (μ : Measure (ι → mixedSpace K) := by volume_tac) [μ.IsAddHaarMeasure]
@@ -693,8 +720,9 @@ theorem prod_successiveMinimum_pow_mul_measure_le_two_pow_mul_covolume
           ENNReal.ofReal (ZLattice.covolume Λ.mixedImage μ) := by rw [mixedEmbedding.finrank_pi]
 
 open scoped Classical in
-/-- **Minkowski's second theorem over `K`, upper bound** (`ℝ`-valued measure form):
-`(∏ l, μ l ^ [K : ℚ]) * μ.real B ≤ 2 ^ ([K : ℚ] * card ι) * covolume Λ.mixedImage μ`. -/
+/-- *Minkowski's second theorem over {lean}`K`, upper bound* ($`\mathbb{R}`-valued measure form):
+$`\left(\prod_l \mu(l)^{[K : \mathbb{Q}]}\right) \cdot \mu_{\operatorname{real}}(B) \le 2^{[K : \mathbb{Q}] \cdot \operatorname{card} \iota} \cdot \operatorname{covolume}(\operatorname{mixedImage}(\Lambda), \mu)`.
+-/
 theorem prod_successiveMinimum_pow_mul_measureReal_le_two_pow_mul_covolume
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     (μ : Measure (ι → mixedSpace K) := by volume_tac) [μ.IsAddHaarMeasure]
@@ -711,12 +739,13 @@ theorem prod_successiveMinimum_pow_mul_measureReal_le_two_pow_mul_covolume
     ENNReal.toReal_ofNat, ← measureReal_def] at h
 
 open scoped Classical in
-/-- **Minkowski's second theorem over `K`, lower bound** (`ENNReal` measure form; Bombieri–Gubler
-Theorem C.2.11, lower inequality): for a full `𝓞 K`-lattice `Λ` in `ι → K`, an additive Haar
-measure `μ` on `ι → mixedSpace K`, and a compact convex neighbourhood `B` of `0` balanced at every
-infinite place,
-`2 ^ N / (N! · c_K ^ N) * covolume Λ.mixedImage μ ≤ (∏ l, μ l ^ [K : ℚ]) * μ B`,
-where `N = [K : ℚ] * card ι` and `c_K = integralBasisHouse K`. -/
+/-- *Minkowski's second theorem over {lean}`K`, lower bound* ({name}`ENNReal` measure form;
+Bombieri–Gubler Theorem C.2.11, lower inequality): for a full {lean}`𝓞 K`-lattice {lean}`Λ` in
+$`\iota \to K`, an additive Haar measure {lean}`μ` on {lean}`ι → mixedSpace K`, and a compact convex
+neighbourhood {lean}`B` of $`0` balanced at every infinite place,
+$`\frac{2^N}{N! \cdot c_K^N} \cdot \operatorname{covolume}(\operatorname{mixedImage}(\Lambda), \mu) \le \left(\prod_l \mu(l)^{[K : \mathbb{Q}]}\right) \cdot \mu(B)`,
+where $`N = [K : \mathbb{Q}] \cdot \operatorname{card} \iota` and
+$`c_K = \operatorname{integralBasisHouse}(K)`. -/
 theorem two_pow_div_factorial_mul_covolume_le_prod_successiveMinimum_pow_mul_measure
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     (μ : Measure (ι → mixedSpace K) := by volume_tac) [μ.IsAddHaarMeasure]
@@ -759,9 +788,10 @@ theorem two_pow_div_factorial_mul_covolume_le_prod_successiveMinimum_pow_mul_mea
           rw [ENNReal.ofReal_mul hcK.le, mul_assoc]
 
 open scoped Classical in
-/-- **Minkowski's second theorem over `K`, lower bound** (`ℝ`-valued measure form): for a compact
-convex neighbourhood `B` of `0` balanced at every infinite place,
-`2 ^ N / (N! · c_K ^ N) * covolume Λ.mixedImage μ ≤ (∏ l, μ l ^ [K : ℚ]) * μ.real B`. -/
+/-- *Minkowski's second theorem over {lean}`K`, lower bound* ($`\mathbb{R}`-valued measure form):
+for a compact convex neighbourhood {lean}`B` of $`0` balanced at every infinite place,
+$`\frac{2^N}{N! \cdot c_K^N} \cdot \operatorname{covolume}(\operatorname{mixedImage}(\Lambda), \mu) \le \left(\prod_l \mu(l)^{[K : \mathbb{Q}]}\right) \cdot \mu_{\operatorname{real}}(B)`.
+-/
 theorem two_pow_div_factorial_mul_covolume_le_prod_successiveMinimum_pow_mul_measureReal
     (Λ : Submodule (𝓞 K) (ι → K)) [DiscreteTopology Λ.mixedImage] [IsZLattice ℝ Λ.mixedImage]
     (μ : Measure (ι → mixedSpace K) := by volume_tac) [μ.IsAddHaarMeasure]

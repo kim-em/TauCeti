@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GenusGram
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis.Standard
 import TauCeti.NumberTheory.NumberField.CMField.GramData
 
+set_option doc.verso true
+
 /-!
 # Counting Hermitian genus classes from short bases
 
@@ -21,13 +23,15 @@ A rational basis of each point lattice with small coordinates bounds the entries
 matrix at every infinite place. Rounding the entries of the inverse finite frame in that basis
 gives the additional mixed Gram matrix needed to distinguish classes. This turns coordinate and
 scalar approximation bounds into an explicit count for the standard definite genus. When a
-positive integer `N` lies in the different of `E`, both hypotheses hold, by the short bases of
+positive integer $`N` lies in the different of $`E`, both hypotheses hold, by the short bases of
 definite spaces and the effective approximation of finite adeles.
 
-The counting bound and the use of inverse approximations follow `New.Space.card_stdClasses_le`
-in `New/UpperBound/Size/ClassCount.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src) (Apache 2.0,
-Copyright 2026 Anthropic, PBC). Adapted from Tau Ceti PR #51030 by sqrt-of-2.
+The counting bound and the use of inverse approximations follow the source's standard-class counting
+lemma in [New/UpperBound/Size/ClassCount.lean][ClassCount] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src) (Apache 2.0, Copyright
+2026 Anthropic, PBC). Adapted from Tau Ceti PR #51030 by sqrt-of-2.
+
+[ClassCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ClassCount.lean
 -/
 
 public section
@@ -39,12 +43,13 @@ namespace TauCeti.FramedHermitianSpace
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- **Counting the standard definite genus from short bases.** Let `f` be the number of infinite
-places of `E`, `n` the rank and `c = 6 N (f n)²`. Suppose that for every `g ∈ G_f` the lattice of
-the standard space moved by `(1, g)` has an `E`-basis of vectors whose coordinates `y_i` satisfy
-`w y_i ≤ c` at every infinite place `w`, and that every finite adele is within an integral adele
-of some `a ∈ E` with `w a ≤ (2 f)² N` at every infinite place `w`. Then the double coset space
-`Γ_f \ G_f / K` of the standard genus is finite with at most `(1 + 2 c³) ^ (4 f n²)` elements. -/
+/-- *Counting the standard definite genus from short bases.* Let $`f` be the number of infinite
+places of {lean}`E`, $`n` the rank and $`c = 6 N (f n)^2`. Suppose that for every $`g \in G_f` the
+lattice of the standard space moved by $`(1, g)` has an {lean}`E`-basis of vectors whose coordinates
+$`y_i` satisfy $`w y_i \le c` at every infinite place $`w`, and that every finite adele is within an
+integral adele of some $`a \in E` with $`w a \le (2 f)^2 N` at every infinite place $`w`. Then the
+double coset space $`\Gamma_f \backslash G_f / K` of the standard genus is finite with at most
+$`(1 + 2 c^3)^{4 f n^2}` elements. -/
 theorem finite_and_natCard_doubleCosetQuotient_standard_le_of_short_bases (N : ℕ)
     (hshort : ∀ g : finiteAdelicUnitaryGroup E ι, ∃ b : Module.Basis ι E (ι → E), ∀ j,
       b j ∈ (MulOpposite.op (adelicUnitaryGroup.ofFinite E 1 g) • standard E ι).lattice ∧
@@ -91,10 +96,11 @@ theorem finite_and_natCard_doubleCosetQuotient_standard_le_of_short_bases (N : �
       rw [w.norm_embedding_eq, Matrix.of_apply]
       exact harch k j w
 
-/-- **Counting the standard definite genus at an integer in the different.** If a positive
-integer `N` lies in the different of `E`, then with `f` the number of infinite places of `E`,
-`n` the rank and `c = 6 N (f n)²`, the double coset space `Γ_f \ G_f / K` of the standard genus
-is finite with at most `(1 + 2 c³) ^ (4 f n²)` elements. -/
+/-- *Counting the standard definite genus at an integer in the different.* If a positive integer
+{lean}`N` lies in the different of {lean}`E`, then with $`f` the number of infinite places of
+{lean}`E`, $`n` the rank and $`c = 6 N (f n)^2`, the double coset space
+$`\Gamma_f \backslash G_f / K` of the standard genus is finite with at most $`(1 + 2 c^3)^{4 f n^2}`
+elements. -/
 theorem finite_and_natCard_doubleCosetQuotient_standard_le_of_mem_differentIdeal {N : ℕ}
     (hN : N ≠ 0) (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
     let C := DoubleCoset.Quotient

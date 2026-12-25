@@ -9,35 +9,42 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.FiniteBaseChange
 public import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflex norm on finite ideles
 
-Let `Φ` be a CM type on a number field `E` and `k ⊆ ℂ` a number field containing the reflex
-field. The reflex norm on `R`-points `N_{k,Φ} : (k ⊗_ℚ R)ˣ → (E ⊗_ℚ R)ˣ`
-(`TauCeti.CMType.reflexNormUnits`) with `R = 𝔸_{ℚ,f}` the finite adeles of `ℚ` gives the reflex
-norm on finite ideles `𝔸_{k,f}ˣ → 𝔸_{E,f}ˣ`, through the base change of finite adeles
-`𝔸_{ℚ,f} ⊗_ℚ L ≃ 𝔸_{L,f}` (`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`),
-with its tensor factors swapped by `AlgEquiv.ofCommRight`, for `L = k` and `L = E`. This is the
-form of the reflex norm used in the reciprocity laws of complex multiplication (Milne,
-*Complex Multiplication*, §1, p.16). On the principal finite ideles `kˣ ⊆ 𝔸_{k,f}ˣ` it is the
-reflex norm `N_{k,Φ} : k → E` on rational points.
+Let $`\Phi` be a CM type on a number field $`E` and $`k \subseteq \mathbb{C}` a number field
+containing the reflex field. The reflex norm on $`R`-points
+$`N_{k,\Phi} : (k \otimes_{\mathbb{Q}} R)^\times \to (E \otimes_{\mathbb{Q}} R)^\times`
+({name}`TauCeti.CMType.reflexNormUnits`) with $`R = \mathbb{A}_{\mathbb{Q},f}` the finite adeles of
+$`\mathbb{Q}` gives the reflex norm on finite ideles $`\mathbb{A}_{k,f}^x \to \mathbb{A}_{E,f}^x`,
+through the base change of finite adeles
+$`\mathbb{A}_{\mathbb{Q},f} \otimes_{\mathbb{Q}} L \simeq \mathbb{A}_{L,f}`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`), with its tensor factors swapped
+by {name}`AlgEquiv.ofCommRight`, for $`L = k` and $`L = E`. This is the form of the reflex norm used
+in the reciprocity laws of complex multiplication (Milne, _Complex Multiplication_, §1, p.16). On
+the principal finite ideles $`k^x \subseteq \mathbb{A}_{k,f}^x` it is the reflex norm
+$`N_{k,\Phi} : k \to E` on rational points.
 
 ## Main definitions
 
-* `TauCeti.CMType.finiteIdelicReflexNorm Φ hk`: the reflex norm `𝔸_{k,f}ˣ →* 𝔸_{E,f}ˣ`.
+* {forward}`TauCeti.CMType.finiteIdelicReflexNorm` Φ hk: the reflex norm the monoid homomorphism
+  $`\mathbb{A}_{k,f}^\times \to \mathbb{A}_{E,f}^\times`.
 
 ## Main results
 
-* `TauCeti.CMType.coe_finiteIdelicReflexNorm_apply`: it is the reflex norm on `𝔸_{ℚ,f}`-points,
-  transported by the base change of finite adeles.
-* `TauCeti.CMType.finiteIdelicReflexNorm_algebraMap`: on a principal finite idele `a ∈ kˣ` it is
-  the principal finite idele `N_{k,Φ}(a) ∈ Eˣ`.
-* `TauCeti.CMType.continuous_finiteIdelicReflexNorm`: it is continuous.
+* {forward}`TauCeti.CMType.coe_finiteIdelicReflexNorm_apply`: it is the reflex norm on
+  $`\mathbb{A}_{\mathbb{Q},f}`-points, transported by the base change of finite adeles.
+* {forward}`TauCeti.CMType.finiteIdelicReflexNorm_algebraMap`: on a principal finite idele
+  $`a \in k^x` it is the principal finite idele $`N_{k,\Phi}(a) \in E^x`.
+* {forward}`TauCeti.CMType.continuous_finiteIdelicReflexNorm`: it is continuous.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.16.
+* J. S. Milne, _Complex Multiplication_, §1, p.16.
 -/
 
 public section
@@ -58,18 +65,20 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ} [
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The reflex norm on finite ideles** `𝔸_{k,f}ˣ → 𝔸_{E,f}ˣ` of a CM type `Φ` on `E`, for a
-number field `k ⊆ ℂ` containing the reflex field: the reflex norm `N_{k,Φ}` on
-`𝔸_{ℚ,f}`-points, transported (`TauCeti.CMType.reflexNormUnitsCongr`) by
-`k ⊗_ℚ 𝔸_{ℚ,f} ≃ 𝔸_{k,f}` and `E ⊗_ℚ 𝔸_{ℚ,f} ≃ 𝔸_{E,f}`. -/
+/-- *The reflex norm on finite ideles* $`\mathbb{A}_{k,f}^x \to \mathbb{A}_{E,f}^x` of a CM type
+{lean}`Φ` on {lean}`E`, for a number field $`k \subseteq \mathbb{C}` containing the reflex field:
+the reflex norm $`N_{k,\Phi}` on $`\mathbb{A}_{\mathbb{Q},f}`-points, transported
+({name}`TauCeti.CMType.reflexNormUnitsCongr`) by
+$`k \otimes_{\mathbb{Q}} \mathbb{A}_{\mathbb{Q},f} \simeq \mathbb{A}_{k,f}` and
+$`E \otimes_{\mathbb{Q}} \mathbb{A}_{\mathbb{Q},f} \simeq \mathbb{A}_{E,f}`. -/
 def finiteIdelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     (FiniteAdeleRing (𝓞 k) k)ˣ →* (FiniteAdeleRing (𝓞 E) E)ˣ :=
   Φ.reflexNormUnitsCongr hk
     ((finiteAdeleBaseChangeAlgEquiv ℚ k).ofCommRight (finiteAdeleBaseChangeAlgEquiv_one_tmul ℚ k))
     ((finiteAdeleBaseChangeAlgEquiv ℚ E).ofCommRight (finiteAdeleBaseChangeAlgEquiv_one_tmul ℚ E))
 
-/-- The reflex norm on finite ideles is the reflex norm on `𝔸_{ℚ,f}`-points, transported by the
-base change of finite adeles. -/
+/-- The reflex norm on finite ideles is the reflex norm on $`\mathbb{A}_{\mathbb{Q},f}`-points,
+transported by the base change of finite adeles. -/
 theorem coe_finiteIdelicReflexNorm_apply (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : (FiniteAdeleRing (𝓞 k) k)ˣ) :
     (Φ.finiteIdelicReflexNorm hk a : FiniteAdeleRing (𝓞 E) E) =
@@ -79,8 +88,8 @@ theorem coe_finiteIdelicReflexNorm_apply (Φ : CMType E) (hk : Φ.reflexField �
             (finiteAdeleBaseChangeAlgEquiv_one_tmul ℚ k)).symm a)) :=
   coe_reflexNormUnitsCongr_apply ..
 
-/-- **The reflex norm on principal finite ideles.** For `a ∈ kˣ`, the reflex norm of the
-principal finite idele `a` is the principal finite idele `N_{k,Φ}(a)`. -/
+/-- *The reflex norm on principal finite ideles.* For $`a \in k^x`, the reflex norm of the
+principal finite idele {lean}`a` is the principal finite idele $`N_{k,\Phi}(a)`. -/
 @[simp]
 theorem finiteIdelicReflexNorm_algebraMap (Φ : CMType E) (hk : Φ.reflexField ≤ k) (a : kˣ) :
     (Φ.finiteIdelicReflexNorm hk
@@ -89,8 +98,9 @@ theorem finiteIdelicReflexNorm_algebraMap (Φ : CMType E) (hk : Φ.reflexField �
       algebraMap E (FiniteAdeleRing (𝓞 E) E) (Φ.reflexNorm hk a) :=
   reflexNormUnitsCongr_algebraMap ..
 
-/-- **Continuity of the reflex norm on finite ideles.** The reflex norm `𝔸_{k,f}ˣ → 𝔸_{E,f}ˣ` is
-continuous for the topologies of the finite idele groups. -/
+/-- *Continuity of the reflex norm on finite ideles.* The reflex norm
+$`\mathbb{A}_{k,f}^x \to \mathbb{A}_{E,f}^x` is continuous for the topologies of the finite idele
+groups. -/
 theorem continuous_finiteIdelicReflexNorm (Φ : CMType E) (hk : Φ.reflexField ≤ k) :
     Continuous (Φ.finiteIdelicReflexNorm hk) := by
   let A := FiniteAdeleRing (𝓞 ℚ) ℚ

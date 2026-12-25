@@ -8,38 +8,44 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient
 public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.IsotropicSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational unipotent elements of a splitting are cocompact
 
-Let `E` be a CM field, `V` and `V₀` hermitian spaces with adelic frames, and `D` a rational
-isotropic splitting of `V` over `V₀` along `p`, with adelic unipotent elements `n(c, b)`
-(`TauCeti.IsotropicSplitting.adelicUnipotent`). There is a compact set `K` in the adelic unitary
-group `G(s)` such that every `n(c, b)` is moved into `K` by left multiplication with a rational
-point `n(y, z)` of the unipotent radical
-(`TauCeti.IsotropicSplitting.exists_isCompact_adelicUnipotent_mul_mem`). This is the cocompactness
-of `E^{n₀ × p} × E^{p × p}` in the adelic matrices
-(`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`), transported along the
-group law `n(y, z) n(c, b) = n(y + c, z + j y* ε c + b)` and the continuity of the unipotent
-elements (`TauCeti.IsotropicSplitting.continuous_unipotent`).
+Let $`E` be a CM field, $`V` and $`V_0` hermitian spaces with adelic frames, and $`D` a rational
+isotropic splitting of $`V` over $`V_0` along $`p`, with adelic unipotent elements $`n(c, b)`
+({name}`TauCeti.IsotropicSplitting.adelicUnipotent`). There is a compact set $`K` in the adelic
+unitary group $`G(s)` such that every $`n(c, b)` is moved into $`K` by left multiplication with a
+rational point $`n(y, z)` of the unipotent radical
+({forward}`TauCeti.IsotropicSplitting.exists_isCompact_adelicUnipotent_mul_mem`). This is the
+cocompactness of $`E^{n_0 \times p} \times E^{p \times p}` in the adelic matrices
+({name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`), transported along
+the group law $`n(y, z) n(c, b) = n(y + c, z + j y^* \varepsilon c + b)` and the continuity of the
+unipotent elements ({name}`TauCeti.IsotropicSplitting.continuous_unipotent`).
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.continuous_adelicUnipotent`: the adelic unipotent element `n(c, b)`
-  depends continuously on the adelic matrices `(c, b)`;
-  `TauCeti.IsotropicSplitting.continuous_adelicCenter`: so does the centre element `z_D(M)`;
-  `TauCeti.IsotropicSplitting.continuous_adelicLineShift`: so does the line shift `n_u(a)`.
-* `TauCeti.IsotropicSplitting.exists_isCompact_adelicUnipotent_mul_mem`: the rational unipotent
-  elements are cocompact in the unipotent radical.
+* {forward}`TauCeti.IsotropicSplitting.continuous_adelicUnipotent`: the adelic unipotent element
+  $`n(c, b)` depends continuously on the adelic matrices $`(c, b)`;
+  {forward}`TauCeti.IsotropicSplitting.continuous_adelicCenter`: so does the centre element
+  $`z_D(M)`; {forward}`TauCeti.IsotropicSplitting.continuous_adelicLineShift`: so does the line
+  shift $`n_u(a)`.
+* {forward}`TauCeti.IsotropicSplitting.exists_isCompact_adelicUnipotent_mul_mem`: the rational
+  unipotent elements are cocompact in the unipotent radical.
 
 ## Attribution
 
-Ported from `New.Space.Splitting.exists_isCompact_rat_mul_radicalElement_mem` in
-`src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (Apache 2.0; descended from https://github.com/lsernau/grh-lean), where the adele
-ring is a single ring and the compact sets come from a covolume-one lattice; here they come
-entrywise from the compactness of `𝔸[E] / E`
-(`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_algebraMap_mem`).
+Ported from the source's lemma that compact sets meet rational multiples of a radical element in
+[src/Lib/Weil/MixedModel/IsotropicSplitting.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/MixedModel/IsotropicSplitting.lean)
+of leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0; descended from https://github.com/lsernau/grh-lean), where the adele ring is a single ring and
+the compact sets come from a covolume-one lattice; here they come entrywise from the compactness of
+$`\mathbb{A}[E] / E`
+({name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_algebraMap_mem`).
 -/
 
 public section
@@ -58,7 +64,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Continuity of the adelic unipotent elements -/
 
-/-- The adelic unipotent element `n(c, b)` depends continuously on the adelic matrices `(c, b)`. -/
+/-- The adelic unipotent element $`n(c, b)` depends continuously on the adelic matrices $`(c, b)`.
+-/
 @[fun_prop]
 theorem continuous_adelicUnipotent :
     Continuous fun x : (Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E]) ×
@@ -67,7 +74,7 @@ theorem continuous_adelicUnipotent :
   refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _ <;>
     simp only [adelicUnipotent_fst, adelicUnipotent_snd] <;> fun_prop
 
-/-- `z_D(M)` depends continuously on `M`. -/
+/-- $`z_D(M)` depends continuously on $`M`. -/
 @[fun_prop]
 theorem continuous_adelicCenter : Continuous D.adelicCenter := by
   refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _ <;>
@@ -76,7 +83,7 @@ theorem continuous_adelicCenter : Continuous D.adelicCenter := by
       shear_inv, val_shear] <;>
     fun_prop
 
-/-- The line shift `n_u(a)` depends continuously on the adelic row `a`. -/
+/-- The line shift $`n_u(a)` depends continuously on the adelic row $`a`. -/
 @[fun_prop]
 theorem continuous_adelicLineShift (u : Matrix n₀ Unit E) : Continuous (D.adelicLineShift hj u) :=
   ((D.continuous_adelicUnipotent hj).comp
@@ -86,10 +93,10 @@ theorem continuous_adelicLineShift (u : Matrix n₀ Unit E) : Continuous (D.adel
 
 /-! ### Cocompactness of the rational unipotent elements -/
 
-/-- **The rational unipotent elements are cocompact.** For a rational splitting `D` of `V` over
-`V₀`, there is a compact set `K ⊆ G(s)` such that for every adelic unipotent element `n(c, b)`
-some adelic unipotent element `n(y, z)` that is a rational point of `V` has
-`n(y, z) n(c, b) ∈ K`. -/
+/-- *The rational unipotent elements are cocompact.* For a rational splitting {lean}`D` of {lean}`V`
+over {lean}`V₀`, there is a compact set $`K \subseteq G(s)` such that for every adelic unipotent
+element $`n(c, b)` some adelic unipotent element $`n(y, z)` that is a rational point of {lean}`V`
+has $`n(y, z) n(c, b) \in K`. -/
 theorem exists_isCompact_adelicUnipotent_mul_mem :
     ∃ K : Set (adelicUnitaryGroup E s), IsCompact K ∧
       ∀ (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])

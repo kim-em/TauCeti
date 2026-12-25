@@ -8,46 +8,61 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ProjectPlaces
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant maps kill named data whose support is not orthogonal to the invariance
 
-Let `E` be a CM field with Weil data `W`, let `𝒮(V)` be the space of data of signs `s` on `n`,
-with Heisenberg operators `ϱ(z)` for `z ∈ 𝔸^n` (read in `E_∞^n × 𝔸_f^n` through
-`adelicVectorEquiv`), and let `Ψ·f` be the vector named by a Schwartz–Bruhat function `Ψ` above a
-set `S` of finite places disjoint from its conjugate (`TauCeti.WeilData.schrodingerOp`).
+Let $`E` be a CM field with Weil data $`W`, let $`\mathcal{S}(V)` be the space of data of signs $`s`
+on $`n`, with Heisenberg operators $`\varrho(z)` for $`z \in \mathbb{A}^n` (read in
+$`E_{\infty}^n \times \mathbb{A}_f^n` through
+{forward_lean (ns := TauCeti.WeilData)}`adelicVectorEquiv`), and let $`\Psi\cdot f` be the vector
+named by a Schwartz–Bruhat function $`\Psi` above a set $`S` of finite places disjoint from its
+conjugate ({name}`TauCeti.WeilData.schrodingerOp`).
 
-Let `I` be an `𝔸`-submodule of `𝔸^n` and `A` a linear map on `𝒮(V)` with `A (ϱ(z) f) = A f` for
-`z ∈ I`. If every `y` with `Ψ(y) ≠ 0` has some `z ∈ I` whose finite part satisfies `z_f* y ≠ 0`,
-then `A (Ψ·f) = 0`. Indeed, on a small coset of a box the function `Ψ` is a multiple of an
-indicator, and a Heisenberg operator of `I` at the places conjugate to `S` multiplies the vector
-named by that indicator by a constant `μ ≠ 1`, while `A` is invariant under it. The constant is
-a value of `ψ₀` other than `1`, which exists as `ψ₀` separates the finite adeles
-(`TauCeti.WeilData.exists_selfDualAddChar_mul_ne_one`).
+Let $`I` be an $`\mathbb{A}`-submodule of $`\mathbb{A}^n` and $`A` a linear map on $`\mathcal{S}(V)`
+with $`A (\varrho(z) f) = A f` for $`z \in I`. If every $`y` with $`\Psi(y) \ne 0` has some
+$`z \in I` whose finite part satisfies $`z_f^* y \ne 0`, then $`A (\Psi\cdot f) = 0`. Indeed, on a
+small coset of a box the function $`\Psi` is a multiple of an indicator, and a Heisenberg operator
+of $`I` at the places conjugate to $`S` multiplies the vector named by that indicator by a constant
+$`\mu \ne 1`, while $`A` is invariant under it. The constant is a value of $`\psi_0` other than
+$`1`, which exists as $`\psi_0` separates the finite adeles
+({name}`TauCeti.WeilData.exists_selfDualAddChar_mul_ne_one`).
 
-For matrices, `n` is replaced by `m × n`, and `I` by the maps `z ↦ X z M` with `X` an adelic
-`m × p` matrix and `M` an adelic `q × n` matrix: the support condition becomes
-`X_f* y M_f* ≠ 0`, for `y` read as an `m × n` matrix.
+For matrices, $`n` is replaced by $`m \times n`, and $`I` by the maps $`z \mapsto X z M` with $`X`
+an adelic $`m \times p` matrix and $`M` an adelic $`q \times n` matrix: the support condition
+becomes $`X_f^* y M_f^* \ne 0`, for $`y` read as an $`m \times n` matrix.
 
 ## Main results
 
-* `TauCeti.WeilData.map_schrodingerOp_eq_zero_of_support_not_orthogonal`: `A (Ψ·f) = 0` under the
-  support condition above.
-* `TauCeti.WeilData.map_schrodingerOp_eq_zero_of_mul_mul_invariant`: the version for the maps
-  `z ↦ X z M` on matrices.
+* {forward}`TauCeti.WeilData.map_schrodingerOp_eq_zero_of_support_not_orthogonal`:
+  $`A (\Psi\cdot f) = 0` under the support condition above.
+* {forward}`TauCeti.WeilData.map_schrodingerOp_eq_zero_of_mul_mul_invariant`: the version for the
+  maps $`z \mapsto X z M` on matrices.
 
 ## Attribution
 
-Ported from `New.Space.map_eq_zero_of_support_not_orthogonal`, `New.shiftMatrix` and
-`New.map_schrodingerOp_eq_zero_of_invariant` in `src/Lib/Weil/DualPair/ShortIsotropicVectors.lean`
-of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). There the matrix version is stated on the
-space of `Hom(S, T)` for the maps `z ↦ X z Yᴴ ε` with `ε` the standard form of `S`; here it is
-stated on the space of data of any signs on `m × n` for the maps `z ↦ X z M`, which gives that
-statement for `M = Yᴴ ε`. As in the roadmap, `ε = ε_s` is `diag(s)` at the infinite places and `1`
-at the finite places, so the finite part of `Yᴴ ε` is `Y_f*`, and the condition
-`X_f* y M_f* ≠ 0` reads `X_f* y Y_f ≠ 0`.
+Ported from [New.Space.map\_eq\_zero\_of\_support\_not\_orthogonal][ShortIsotropicVectors-178],
+[New.shiftMatrix][ShortIsotropicVectors-214] and
+[New.map\_schrodingerOp\_eq\_zero\_of\_invariant][ShortIsotropicVectors-224] in
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the matrix version is stated on the space of
+$`\operatorname{Hom}(S, T)` for the maps $`z \mapsto X z Y^{H} \varepsilon` with $`\varepsilon` the
+standard form of $`S`; here it is stated on the space of data of any signs on $`m \times n` for the
+maps $`z \mapsto X z M`, which gives that statement for $`M = Y^{H} \varepsilon`. As in the roadmap,
+$`\varepsilon = \varepsilon_s` is $`\operatorname{diag}(s)` at the infinite places and $`1` at the
+finite places, so the finite part of $`Y^{H} \varepsilon` is $`Y_f^*`, and the condition
+$`X_f^* y M_f^* \ne 0` reads $`X_f^* y Y_f \ne 0`.
+
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
+[ShortIsotropicVectors-178]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean#L178
+[ShortIsotropicVectors-214]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean#L214
+[ShortIsotropicVectors-224]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean#L224
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,10 +80,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 variable {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {S : Set (HeightOneSpectrum (𝓞 E))}
   {F : Type*} [AddCommGroup F] [Module ℂ F]
 
-/-- Let `S` be disjoint from its conjugate, `A` a linear map on the space of data, and `v` a
-finite adelic vector such that `A` is invariant under `ϱ(finVec(conj e_S v))`. If the character
-`x ↦ ψ₀(v* (e_S x))` takes a constant value `μ ≠ 1` on the support of a function `Θ` that is
-Schwartz–Bruhat above `S`, then `A (Θ·f) = 0`. -/
+/-- Let {lean}`S` be disjoint from its conjugate, {lean}`A` a linear map on the space of data, and
+{lean}`v` a finite adelic vector such that {lean}`A` is invariant under
+$`\varrho(\operatorname{finVec}(\operatorname{conj}(e_S, v)))`. If the character
+$`x \mapsto \psi_0(v^* (e_S x))` takes a constant value $`\mu \ne 1` on the support of a function
+{lean}`Θ` that is Schwartz–Bruhat above {lean}`S`, then $`A (\Theta\cdot f) = 0`. -/
 theorem map_schrodingerOp_eq_zero_of_selfDualAddChar_eq
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Θ : (n → 𝔸ᶠ[E]) → ℂ} (hΘ : IsSchwartzBruhatAbove S Θ) {A : W.spaceOfData s →ₗ[ℂ] F}
@@ -99,10 +115,11 @@ theorem map_schrodingerOp_eq_zero_of_selfDualAddChar_eq
   have hμA : μ • A Θf = A Θf := by rw [← map_smul, ← h, hA]
   exact (smul_eq_zero_iff_right (sub_ne_zero.2 hμ)).1 (by rw [sub_smul, hμA, one_smul, sub_self])
 
-/-- **Invariant maps kill named data whose support is not orthogonal to the invariance.** Let `S`
-be disjoint from its conjugate, `Ψ` Schwartz–Bruhat above `S`, `I` an `𝔸`-submodule of `𝔸^n`, and
-`A` a linear map on the space of data with `A (ϱ(z) f) = A f` for `z ∈ I`. If every `y` with
-`Ψ(y) ≠ 0` has some `z ∈ I` with `z_f* y ≠ 0`, then `A (Ψ·f) = 0`. -/
+/-- *Invariant maps kill named data whose support is not orthogonal to the invariance.* Let
+{lean}`S` be disjoint from its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`S`, {lean}`I` an
+$`\mathbb{A}`-submodule of $`\mathbb{A}^n`, and {lean}`A` a linear map on the space of data with
+$`A (\varrho(z) f) = A f` for $`z \in I`. If every $`y` with $`\Psi(y) \ne 0` has some $`z \in I`
+with $`z_f^* y \ne 0`, then $`A (\Psi\cdot f) = 0`. -/
 theorem map_schrodingerOp_eq_zero_of_support_not_orthogonal
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (I : Submodule 𝔸[E] (n → 𝔸[E]))
@@ -151,11 +168,13 @@ theorem map_schrodingerOp_eq_zero_of_support_not_orthogonal
   · rw [← projectPlaces_eq_smul]
     exact congrArg ((↑) : Circle → ℂ) (hU x (Set.mem_of_indicator_ne_zero hx))
 
-/-- **The support condition for maps `z ↦ X z M` on matrices.** Let `S` be disjoint from its
-conjugate, `Ψ` Schwartz–Bruhat above `S` on `m × n` matrices, `X` an adelic `m × p` matrix and `M`
-an adelic `q × n` matrix, and `ℓ` a linear map on the space of data of signs `σ` on `m × n` with
-`ℓ (ϱ(X z M) f) = ℓ f` for every adelic `p × q` matrix `z`. If `X_f* y M_f* ≠ 0` for every `y`
-with `Ψ(y) ≠ 0`, then `ℓ (Ψ·f) = 0`. -/
+/-- *The support condition for maps $`z \mapsto X z M` on matrices.* Let {lean}`S` be disjoint from
+its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`S` on $`m \times n` matrices, {lean}`X` an
+adelic $`m \times p` matrix and {lean}`M` an adelic $`q \times n` matrix, and {lean}`ℓ` a linear map
+on the space of data of signs {lean}`σ` on $`m \times n` with
+$`\mathcal{l} (\varrho(X z M) f) = \mathcal{l} f` for every adelic $`p \times q` matrix $`z`. If
+$`X_f^* y M_f^* \ne 0` for every $`y` with $`\Psi(y) \ne 0`, then $`\mathcal{l} (\Psi\cdot f) = 0`.
+-/
 theorem map_schrodingerOp_eq_zero_of_mul_mul_invariant {m p q : Type*} [Fintype m] [DecidableEq m]
     [Fintype p] [Fintype q] {σ : m × n → ℤˣ}
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)

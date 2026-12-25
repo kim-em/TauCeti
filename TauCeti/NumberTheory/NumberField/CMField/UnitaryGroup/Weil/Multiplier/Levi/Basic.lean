@@ -7,35 +7,44 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.BaseAdapted
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplier of a conjugated adelic Levi element
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` of signs `s` over `V₀` of signs
-`s₀` along `p`, with adelic frames `F = (x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)`, on which the adelic Levi element
-`m(a, g₀)` acts by `diag((a⁻¹)*, a, g₀)`
-(`TauCeti.IsotropicSplitting.adelicLevi_fst_mul_adelicFrames_fst`). If `γ ∈ G(s)` has the columns
-`F diag(X, 1)`, reindexed along `e : (p ⊕ p) ⊕ n₀ ≃ n`, then `γ⁻¹ m(a, g₀) γ` is block diagonal
-with blocks `g₁` and `g₀`, for any `g₁` with `X g₁ = diag((a⁻¹)*, a) X`, so its Weil multiplier is
-`Δ(g₁) Δ(g₀)`. For `X` the frame `x_H` of the hyperbolic space `H_p`, such a `g₁` is the adelic
-Levi element `m(a, 1)` of the hyperbolic splitting of `H_p`
-(`TauCeti.IsotropicSplitting.frame_fst_hyperbolic_mul_adelicLevi_fst`).
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` of signs $`s` over $`V_0` of
+signs $`s_0` along $`p`, with adelic frames $`F = (x^{-1} l, x^{-1} k, x^{-1} \iota x_0)`, on which
+the adelic Levi element $`m(a, g_0)` acts by $`\operatorname{diag}((a^{-1})^*, a, g_0)`
+({name}`TauCeti.IsotropicSplitting.adelicLevi_fst_mul_adelicFrames_fst`). If $`\gamma \in G(s)` has
+the columns $`F \operatorname{diag}(X, 1)`, reindexed along $`e : (p \oplus p) \oplus n_0 \simeq n`,
+then $`\gamma^{-1} m(a, g_0) \gamma` is block diagonal with blocks $`g_1` and $`g_0`, for any $`g_1`
+with $`X g_1 = \operatorname{diag}((a^{-1})^*, a) X`, so its Weil multiplier is
+$`\Delta(g_1) \Delta(g_0)`. For $`X` the frame $`x_H` of the hyperbolic space $`H_p`, such a $`g_1`
+is the adelic Levi element $`m(a, 1)` of the hyperbolic splitting of $`H_p`
+({name}`TauCeti.IsotropicSplitting.frame_fst_hyperbolic_mul_adelicLevi_fst`).
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.weilMultiplier_inv_mul_adelicLevi_mul`:
-  `Δ(γ⁻¹ m(a, g₀) γ) = Δ(g₁) Δ(g₀)`.
-* `TauCeti.IsotropicSplitting.weilMultiplier_inv_mul_adelicLevi_mul_hyperbolic`: for `γ` with
-  the columns `F diag(x_H, 1)`, the same with `g₁` the Levi element `m(a, 1)` of the hyperbolic
-  splitting of `H_p`.
+* {forward}`TauCeti.IsotropicSplitting.weilMultiplier_inv_mul_adelicLevi_mul`:
+  $`\Delta(\gamma^{-1} m(a, g_0) \gamma) = \Delta(g_1) \Delta(g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.weilMultiplier_inv_mul_adelicLevi_mul_hyperbolic`: for
+  $`\gamma` with the columns $`F \operatorname{diag}(x_H, 1)`, the same with $`g_1` the Levi element
+  $`m(a, 1)` of the hyperbolic splitting of $`H_p`.
 
 ## References
 
-Ported from `New.Space.Splitting.weilMultiplier_conj_levi` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), where `g₁` is any element with the matrix
-`x_H⁻¹ diag((a⁻¹)*, a) x_H`; here it is also given as a Levi element of the hyperbolic splitting.
+Ported from the source's lemma on the Weil multiplier of a conjugated Levi element in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), where $`g_1` is any element with the matrix
+$`x_H^{-1} \operatorname{diag}((a^{-1})^*, a) x_H`; here it is also given as a Levi element of the
+hyperbolic splitting.
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -52,10 +61,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 variable {Φ : CMType E} (W : WeilData Φ)
 
-/-- **The multiplier of a conjugated Levi element.** Let `e : (p ⊕ p) ⊕ n₀ ≃ n` carry the signs
-`s` to `σ ⊔ s₀`, and let `γ ∈ G(s)` have the columns `F diag(X, 1)` reindexed along `e`, where `F`
-are the adelic frames of `D`. For `g₁ ∈ G(σ)` with `X g₁ = diag((a⁻¹)*, a) X` in both
-components, `Δ(γ⁻¹ m(a, g₀) γ) = Δ(g₁) Δ(g₀)`. -/
+/-- *The multiplier of a conjugated Levi element.* Let $`e : (p \oplus p) \oplus n_0 \simeq n` carry
+the signs {lean}`s` to $`\sigma \sqcup s_0`, and let $`\gamma \in G(s)` have the columns
+$`F \operatorname{diag}(X, 1)` reindexed along {lean}`e`, where $`F` are the adelic frames of
+{lean}`D`. For $`g_1 \in G(\sigma)` with $`X g_1 = \operatorname{diag}((a^{-1})^*, a) X` in both
+components, $`\Delta(\gamma^{-1} m(a, g_0) \gamma) = \Delta(g_1) \Delta(g_0)`. -/
 theorem weilMultiplier_inv_mul_adelicLevi_mul {γ : adelicUnitaryGroup E s}
     {e : (p ⊕ p) ⊕ n₀ ≃ n} {σ : p ⊕ p → ℤˣ} (hs : s ∘ e = Sum.elim σ s₀)
     {X : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E) × Matrix (p ⊕ p) (p ⊕ p) 𝔸ᶠ[E]}
@@ -84,11 +94,12 @@ theorem weilMultiplier_inv_mul_adelicLevi_mul {γ : adelicUnitaryGroup E s}
 variable {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 1) {m₀ : Type*} [Fintype m₀]
   [DecidableEq m₀] [IsEmpty m₀] {t₀ : m₀ → ℤˣ} (U₀ : FramedHermitianSpace E t₀)
 
-/-- **The multiplier of a Levi element conjugated by a hyperbolic frame.** Let `e` carry the signs
-`s` to those of `H_p ⊕ V₀`, and let `γ ∈ G(s)` have the columns `F diag(x_H, 1)` reindexed along
-`e`, where `F` are the adelic frames of `D` and `x_H` is the frame of the hyperbolic space `H_p`.
-Then `Δ(γ⁻¹ m(a, g₀) γ) = Δ(m_H(a, 1)) Δ(g₀)`, where `m_H` is the adelic Levi homomorphism of the
-hyperbolic splitting of `H_p` over an empty core `U₀`. -/
+/-- *The multiplier of a Levi element conjugated by a hyperbolic frame.* Let {lean}`e` carry the
+signs {lean}`s` to those of $`H_p \oplus V_0`, and let $`\gamma \in G(s)` have the columns
+$`F \operatorname{diag}(x_H, 1)` reindexed along {lean}`e`, where $`F` are the adelic frames of
+{lean}`D` and $`x_H` is the frame of the hyperbolic space $`H_p`. Then
+$`\Delta(\gamma^{-1} m(a, g_0) \gamma) = \Delta(m_H(a, 1)) \Delta(g_0)`, where $`m_H` is the adelic
+Levi homomorphism of the hyperbolic splitting of $`H_p` over an empty core {lean}`U₀`. -/
 theorem weilMultiplier_inv_mul_adelicLevi_mul_hyperbolic {γ : adelicUnitaryGroup E s}
     {e : (p ⊕ p) ⊕ n₀ ≃ n} (hs : s ∘ e = Sum.elim (Sum.elim (1 : p → ℤˣ) (-1)) s₀)
     (hγ₁ : (adelicFrames V V₀ D).1 *

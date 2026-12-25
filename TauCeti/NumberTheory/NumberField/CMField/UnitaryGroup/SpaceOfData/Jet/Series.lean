@@ -37,8 +37,8 @@ in {module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Space
 In the definition, $`J_a(f)` is the series that represents the functional
 $`P \mapsto \theta(v_{P(a \cdot)} \otimes f)` through the jet pairing
 $`\operatorname{jet}_P(F) = (P(\partial) F)(0)` ({name}`MvPolynomial.jetPairingDualEquiv`), where
-$`P(a \cdot)` is `MvPolynomial.rescale (fun _ ↦ a) P`. Its coefficients are the values on monomials
-divided by the factorials $`\mu!`.
+$`P(a \cdot)` is {forward_lean}`MvPolynomial.rescale (fun _ ↦ a) P`. Its coefficients are the
+values on monomials divided by the factorials $`\mu!`.
 
 ## Main definitions
 

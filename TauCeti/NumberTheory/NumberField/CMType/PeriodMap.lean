@@ -8,60 +8,75 @@ module
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.NumberTheory.NumberField.CMType.RealTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period maps for a CM type
 
-Let `Φ` be a CM type on a commutative ring `E`, `φ₀ ∈ Φ` a base embedding and `n` a finite index
-set. Everything here is built on the complex space `Φ → n → ℂ`. When `E` is a CM field, `Φ` holds
-one embedding above each infinite place, and `Φ → n → ℂ` is the real vector space `(E ⊗ ℝ)ⁿ`
-written in the coordinates `ℂ^Φ` of `E ⊗ ℝ`, taken `n` times. For a matrix `J ∈ Mₙ(ℂ)`, the
-*period structure* `𝒥` acts on `Φ → n → ℂ` as `i·J` in the coordinate `φ₀` and as multiplication
-by `i` in every other coordinate. A *period map for `J`* is a real-linear isomorphism
-`Q : (Φ → n → ℂ) ≃ₗ[ℝ] V` onto a complex vector space `V` whose real scalar action is the
-restriction of its complex one, carrying `𝒥` to multiplication by `i`.
+Let $`\Phi` be a CM type on a commutative ring $`E`, $`\varphi_0 \in \Phi` a base embedding and $`n`
+a finite index set. Everything here is built on the complex space $`\Phi \to n \to \mathbb{C}`. When
+$`E` is a CM field, $`\Phi` holds one embedding above each infinite place, and
+$`\Phi \to n \to \mathbb{C}` is the real vector space $`(E \otimes \mathbb{R})^n` written in the
+coordinates $`\mathbb{C}^{\Phi}` of $`E \otimes \mathbb{R}`, taken $`n` times. For a matrix
+$`J \in M_n(\mathbb{C})`, the _period structure_ $`\mathcal{J}` acts on $`\Phi \to n \to \mathbb{C}`
+as $`i\cdot J` in the coordinate $`\varphi_0` and as multiplication by $`i` in every other
+coordinate. A _period map for $`J`_ is a real-linear isomorphism $`Q` from
+$`\Phi \to n \to \mathbb{C}` to $`V` onto a complex vector space $`V` whose real scalar action is
+the restriction of its complex one, carrying $`\mathcal{J}` to multiplication by $`i`.
 
-`𝒥` squares to `-1` exactly when `J² = 1`; so a period map for `J` exists exactly when `J² = 1`,
-the space `V = Φ → n → ℂ` with the complex structure `𝒥` giving one. Transported through period
-maps, a real-linear map between the coordinate spaces is complex-linear exactly when it intertwines
-the period structures. Scalars `c ∈ E`, acting by `φ(c)` in the coordinate `φ`, commute with the
-period structure, so multiplication by `c` carried through a period map is a complex-linear
-endomorphism of `V`, and a ring homomorphism in `c`. The dimension of `V` is computed in
-`TauCeti.NumberTheory.NumberField.CMType.Finrank`: for such a `V` it needs only the real-linear
-isomorphism `Q`, not the period-map equation.
+$`\mathcal{J}` squares to $`-1` exactly when $`J^2 = 1`; so a period map for $`J` exists exactly
+when $`J^2 = 1`, the space $`V = \Phi \to n \to \mathbb{C}` with the complex structure
+$`\mathcal{J}` giving one. Transported through period maps, a real-linear map between the coordinate
+spaces is complex-linear exactly when it intertwines the period structures. Scalars $`c \in E`,
+acting by $`\varphi(c)` in the coordinate $`\varphi`, commute with the period structure, so
+multiplication by $`c` carried through a period map is a complex-linear endomorphism of $`V`, and a
+ring homomorphism in $`c`. The dimension of $`V` is computed in
+{module -checked}`TauCeti.NumberTheory.NumberField.CMType.Finrank`: for such a $`V` it needs only
+the real-linear isomorphism $`Q`, not the period-map equation.
 
 ## Main definitions
 
-* `TauCeti.CMType.vecEmbedding Φ`: the diagonal map `Eⁿ → Φ → n → ℂ`.
-* `TauCeti.CMType.matrixAction Φ z`: the action of `z ∈ Mₙ(E)` on `Φ → n → ℂ`.
-* `TauCeti.CMType.periodStructure Φ φ₀ J`: the complex-linear endomorphism `𝒥` of `Φ → n → ℂ`.
-* `TauCeti.CMType.IsPeriodMap Φ φ₀ J Q`: `Q ∘ 𝒥 = i • Q`.
-* `TauCeti.CMType.IsPeriodMap.scalarAction`: multiplication by `c ∈ E` on `V`, through a period
-  map.
+* {forward}`TauCeti.CMType.vecEmbedding` Φ: the diagonal map $`E^n \to \Phi \to n \to \mathbb{C}`.
+* {forward}`TauCeti.CMType.matrixAction` Φ z: the action of $`z \in M_n(E)` on
+  $`\Phi \to n \to \mathbb{C}`.
+* {forward}`TauCeti.CMType.periodStructure` Φ φ₀ J: the complex-linear endomorphism $`\mathcal{J}`
+  of $`\Phi \to n \to \mathbb{C}`.
+* {forward}`TauCeti.CMType.IsPeriodMap` Φ φ₀ J Q: $`Q \circ \mathcal{J} = i \cdot Q`.
+* {forward}`TauCeti.CMType.IsPeriodMap.scalarAction`: multiplication by $`c \in E` on $`V`, through
+  a period map.
 
 ## Main results
 
-* `TauCeti.CMType.vecEmbedding_injective`, `TauCeti.CMType.span_range_vecEmbedding`: for a field
-  `E` with a complex embedding the diagonal map is injective, and for a finite reduced
-  `ℚ`-algebra `E` the image of `Eⁿ` spans `Φ → n → ℂ` over `ℝ`.
-* `TauCeti.CMType.matrixAction_mul`, `TauCeti.CMType.matrixAction_vecEmbedding`: the action of
-  `Mₙ(E)` is multiplicative and extends its action on `Eⁿ`.
-* `TauCeti.CMType.matrixAction_periodStructure`: `z ∈ GL_n(E)` carries the period structure of
-  `J` to that of `φ₀(z) J φ₀(z)⁻¹`.
-* `TauCeti.CMType.matrixAction_scalar_periodStructure`: scalar matrices commute with the period
-  structure.
-* `TauCeti.CMType.periodStructure_comp_self_eq_neg_id_iff`: `𝒥 ∘ 𝒥 = -1 ↔ J * J = 1`.
-* `TauCeti.CMType.IsPeriodMap.mul_self_eq_one`: a period map for `J` exists only if `J * J = 1`.
-* `TauCeti.CMType.exists_isPeriodMap`: for `J * J = 1` a period map for `J` exists.
-* `TauCeti.CMType.IsPeriodMap.exists_restrictScalars_eq_iff`: for period maps `Q`, `Q'`, the map
-  `Q' ∘ F ∘ Q⁻¹` is complex-linear exactly when `F` intertwines the period structures.
+* {forward}`TauCeti.CMType.vecEmbedding_injective`,
+  {forward}`TauCeti.CMType.span_range_vecEmbedding`: for a field $`E` with a complex embedding the
+  diagonal map is injective, and for a finite reduced $`\mathbb{Q}`-algebra $`E` the image of $`E^n`
+  spans $`\Phi \to n \to \mathbb{C}` over $`\mathbb{R}`.
+* {forward}`TauCeti.CMType.matrixAction_mul`, {forward}`TauCeti.CMType.matrixAction_vecEmbedding`:
+  the action of $`M_n(E)` is multiplicative and extends its action on $`E^n`.
+* {forward}`TauCeti.CMType.matrixAction_periodStructure`: $`z \in \operatorname{GL}_n(E)` carries
+  the period structure of $`J` to that of $`\varphi_0(z) J \varphi_0(z)^{-1}`.
+* {forward}`TauCeti.CMType.matrixAction_scalar_periodStructure`: scalar matrices commute with the
+  period structure.
+* {forward}`TauCeti.CMType.periodStructure_comp_self_eq_neg_id_iff`:
+  $`\mathcal{J} \circ \mathcal{J} = -1 \leftrightarrow J \cdot J = 1`.
+* {forward}`TauCeti.CMType.IsPeriodMap.mul_self_eq_one`: a period map for $`J` exists only if
+  $`J \cdot J = 1`.
+* {forward}`TauCeti.CMType.exists_isPeriodMap`: for $`J \cdot J = 1` a period map for $`J` exists.
+* {forward}`TauCeti.CMType.IsPeriodMap.exists_restrictScalars_eq_iff`: for period maps $`Q`, $`Q'`,
+  the map $`Q' \circ F \circ Q^{-1}` is complex-linear exactly when $`F` intertwines the period
+  structures.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `Lib/Shimura/Uniformisation/AdelicFrames`
-  (`New.Variety.IsPeriodMap`, `New.Variety.toRealVectors`, `New.Variety.realVecAction`,
-  `New.Variety.realVecAction_toRealVectors`, `New.Variety.IsPeriodMap.complexMul`).
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file Lib/Shimura/Uniformisation/AdelicFrames
+  (the source's New.Variety.IsPeriodMap, New.Variety.toRealVectors, New.Variety.realVecAction,
+  [New.Variety.realVecAction\_toRealVectors][AdelicFrames-456],
+  New.Variety.IsPeriodMap.complexMul).
+
+[AdelicFrames-456]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/AdelicFrames.lean#L456
 -/
 
 public section
@@ -77,27 +92,28 @@ namespace TauCeti.CMType
 variable {E : Type u} [CommRing E] (Φ : CMType E) (φ₀ : Φ) {n : Type v} [Fintype n]
 
 open scoped Classical in
-/-- The **period structure** of `J` on `Φ → n → ℂ` (for a CM field `E`, the coordinates of
-`(E ⊗ ℝ)ⁿ` through `Φ`): `y ↦ i • J y` in the coordinate `φ₀` and `y ↦ i • y` in every other
-coordinate. -/
+/-- The *period structure* of {lean}`J` on $`\Phi \to n \to \mathbb{C}` (for a CM field {lean}`E`,
+the coordinates of $`(E \otimes \mathbb{R})^n` through {lean}`Φ`): $`y \mapsto i \cdot J y` in the
+coordinate {lean}`φ₀` and $`y \mapsto i \cdot y` in every other coordinate. -/
 def periodStructure (J : Matrix n n ℂ) : (Φ → n → ℂ) →ₗ[ℂ] Φ → n → ℂ :=
   LinearMap.pi fun φ ↦ I • if φ = φ₀ then J.mulVecLin ∘ₗ LinearMap.proj φ else LinearMap.proj φ
 
 variable {Φ φ₀}
 
-/-- In the base coordinate `φ₀` the period structure of `J` acts as `i·J`. -/
+/-- In the base coordinate {lean}`φ₀` the period structure of {lean}`J` acts as $`i\cdot J`. -/
 @[simp]
 theorem periodStructure_apply_self (J : Matrix n n ℂ) (y : Φ → n → ℂ) :
     Φ.periodStructure φ₀ J y φ₀ = I • J *ᵥ y φ₀ := by
   simp [periodStructure]
 
-/-- In a coordinate `φ ≠ φ₀` the period structure acts as multiplication by `i`. -/
+/-- In a coordinate $`\varphi \ne \varphi_0` the period structure acts as multiplication by $`i`. -/
 @[simp]
 theorem periodStructure_apply_of_ne (J : Matrix n n ℂ) (y : Φ → n → ℂ) {φ : Φ} (h : φ ≠ φ₀) :
     Φ.periodStructure φ₀ J y φ = I • y φ := by
   simp [periodStructure, h]
 
-/-- The period structure of `J` is a complex structure, `𝒥 ∘ 𝒥 = -1`, exactly when `J * J = 1`. -/
+/-- The period structure of {lean}`J` is a complex structure, $`\mathcal{J} \circ \mathcal{J} = -1`,
+exactly when $`J \cdot J = 1`. -/
 @[simp]
 theorem periodStructure_comp_self_eq_neg_id_iff [DecidableEq n] (J : Matrix n n ℂ) :
     Φ.periodStructure φ₀ J ∘ₗ Φ.periodStructure φ₀ J = -LinearMap.id ↔ J * J = 1 := by
@@ -117,8 +133,9 @@ theorem periodStructure_comp_self_eq_neg_id_iff [DecidableEq n] (J : Matrix n n 
 
 omit [Fintype n] in
 variable (Φ) in
-/-- The image `y ↦ (φ(y_i))_{φ, i}` of `Eⁿ` in `Φ → n → ℂ` (for a CM field `E`, the diagonal
-image of `Eⁿ` in `(E ⊗ ℝ)ⁿ`, in the coordinates given by `Φ`). -/
+/-- The image $`y \mapsto (\varphi(y_i))_{\varphi, i}` of $`E^n` in $`\Phi \to n \to \mathbb{C}`
+(for a CM field {lean}`E`, the diagonal image of $`E^n` in $`(E \otimes \mathbb{R})^n`, in the
+coordinates given by {lean}`Φ`). -/
 def vecEmbedding : (n → E) →+ Φ → n → ℂ where
   toFun y φ i := (φ : E →+* ℂ) (y i)
   map_zero' := by ext; simp
@@ -131,8 +148,9 @@ theorem vecEmbedding_apply (y : n → E) (φ : Φ) (i : n) :
   (rfl)
 
 omit [Fintype n] in
-/-- The image of `Kⁿ` in `Φ → n → ℂ` determines the vector, for a field `K` with a complex
-embedding: a CM type on `K` is then nonempty, and its embeddings are injective. -/
+/-- The image of $`K^n` in $`\Phi \to n \to \mathbb{C}` determines the vector, for a field {lean}`K`
+with a complex embedding: a CM type on {lean}`K` is then nonempty, and its embeddings are injective.
+-/
 theorem vecEmbedding_injective {K : Type*} [Field K] [Nonempty (K →+* ℂ)] (Ψ : CMType K) :
     Function.Injective (Ψ.vecEmbedding : (n → K) → Ψ → n → ℂ) := by
   obtain ⟨φ, hφ⟩ := Set.ne_empty_iff_nonempty.mp Ψ.coe_ne_empty
@@ -140,9 +158,10 @@ theorem vecEmbedding_injective {K : Type*} [Field K] [Nonempty (K →+* ℂ)] (�
 
 omit [Fintype n] in
 variable (Φ) in
-/-- **The image of `Eⁿ` spans `Φ → n → ℂ` over `ℝ`** when `E` is a finite reduced `ℚ`-algebra (for
-a CM field, `Eⁿ` spans `(E ⊗ ℝ)ⁿ`): in each coordinate this is the surjectivity of the
-decomposition `ℝ ⊗ E ≃ Φ → ℂ` (`TauCeti.CMType.realTensorEquiv`). -/
+/-- *The image of $`E^n` spans $`\Phi \to n \to \mathbb{C}` over $`\mathbb{R}`* when {lean}`E` is a
+finite reduced $`\mathbb{Q}`-algebra (for a CM field, $`E^n` spans $`(E \otimes \mathbb{R})^n`): in
+each coordinate this is the surjectivity of the decomposition
+$`\mathbb{R} \otimes E \simeq \Phi \to \mathbb{C}` ({name}`TauCeti.CMType.realTensorEquiv`). -/
 theorem span_range_vecEmbedding [Finite n] [Algebra ℚ E] [Module.Finite ℚ E] [IsReduced E] :
     Submodule.span ℝ (Set.range (Φ.vecEmbedding : (n → E) → Φ → n → ℂ)) = ⊤ := by
   classical
@@ -174,8 +193,9 @@ theorem span_range_vecEmbedding [Finite n] [Algebra ℚ E] [Module.Finite ℚ E]
   exact W.sum_mem fun i _ ↦ hcoord i _
 
 variable (Φ) in
-/-- The action of a matrix `z ∈ Mₙ(E)` on `Φ → n → ℂ`: the matrix `φ(z)` in the coordinate `φ`
-(for a CM field `E`, the action of `z` on `(E ⊗ ℝ)ⁿ`). -/
+/-- The action of a matrix $`z \in M_n(E)` on $`\Phi \to n \to \mathbb{C}`: the matrix $`\varphi(z)`
+in the coordinate $`\varphi` (for a CM field {lean}`E`, the action of {lean}`z` on
+$`(E \otimes \mathbb{R})^n`). -/
 def matrixAction (z : Matrix n n E) : (Φ → n → ℂ) →ₗ[ℂ] Φ → n → ℂ :=
   LinearMap.pi fun φ ↦ (z.map (φ : E →+* ℂ)).mulVecLin ∘ₗ LinearMap.proj φ
 
@@ -189,45 +209,46 @@ theorem matrixAction_one [DecidableEq n] : Φ.matrixAction (1 : Matrix n n E) = 
   ext y φ i
   simp
 
-/-- The zero matrix acts on `Φ → n → ℂ` as zero. -/
+/-- The zero matrix acts on $`\Phi \to n \to \mathbb{C}` as zero. -/
 @[simp]
 theorem matrixAction_zero : Φ.matrixAction (0 : Matrix n n E) = 0 := by
   ext y φ i
   simp
 
-/-- The action of `Mₙ(E)` on `Φ → n → ℂ` is additive in the matrix. -/
+/-- The action of $`M_n(E)` on $`\Phi \to n \to \mathbb{C}` is additive in the matrix. -/
 theorem matrixAction_add (z z' : Matrix n n E) :
     Φ.matrixAction (z + z') = Φ.matrixAction z + Φ.matrixAction z' := by
   ext y φ i
   simp [Matrix.map_add, Matrix.add_mulVec]
 
-/-- The action of `Mₙ(E)` on `Φ → n → ℂ` is multiplicative. -/
+/-- The action of $`M_n(E)` on $`\Phi \to n \to \mathbb{C}` is multiplicative. -/
 theorem matrixAction_mul (z z' : Matrix n n E) :
     Φ.matrixAction (z * z') = Φ.matrixAction z ∘ₗ Φ.matrixAction z' := by
   ext y φ i
   simp [Matrix.map_mul]
 
-/-- The action of `Mₙ(E)` on `Φ → n → ℂ` extends its action on `Eⁿ`. -/
+/-- The action of $`M_n(E)` on $`\Phi \to n \to \mathbb{C}` extends its action on $`E^n`. -/
 @[simp]
 theorem matrixAction_vecEmbedding (z : Matrix n n E) (y : n → E) :
     Φ.matrixAction z (Φ.vecEmbedding y) = Φ.vecEmbedding (z *ᵥ y) := by
   ext φ i
   simp [Matrix.mulVec, dotProduct, map_sum]
 
-/-- `matrixAction_mul`, applied to a vector. -/
+/-- {name}`matrixAction_mul`, applied to a vector. -/
 theorem matrixAction_mul_apply (z z' : Matrix n n E) (y : Φ → n → ℂ) :
     Φ.matrixAction (z * z') y = Φ.matrixAction z (Φ.matrixAction z' y) := by
   rw [matrixAction_mul, LinearMap.comp_apply]
 
-/-- The inverse of `z ∈ GL_n(E)` undoes its action on `Φ → n → ℂ`. -/
+/-- The inverse of $`z \in \operatorname{GL}_n(E)` undoes its action on
+$`\Phi \to n \to \mathbb{C}`. -/
 @[simp]
 theorem matrixAction_inv_matrixAction [DecidableEq n] (z : GL n E) (y : Φ → n → ℂ) :
     Φ.matrixAction (z : Matrix n n E)⁻¹ (Φ.matrixAction z y) = y := by
   rw [← matrixAction_mul_apply, ← Matrix.coe_units_inv, Units.inv_mul, matrixAction_one,
     LinearMap.id_apply]
 
-/-- **Change of rational basis for period structures**: `z ∈ GL_n(E)` carries the period
-structure of `J` to that of `φ₀(z) J φ₀(z)⁻¹`. -/
+/-- *Change of rational basis for period structures*: $`z \in \operatorname{GL}_n(E)` carries the
+period structure of {lean}`J` to that of $`\varphi_0(z) J \varphi_0(z)^{-1}`. -/
 theorem matrixAction_periodStructure [DecidableEq n] (z : GL n E) (J : Matrix n n ℂ)
     (y : Φ → n → ℂ) :
     Φ.matrixAction z (Φ.periodStructure φ₀ J y) = Φ.periodStructure φ₀
@@ -243,16 +264,16 @@ theorem matrixAction_periodStructure [DecidableEq n] (z : GL n E) (J : Matrix n 
     simp [ConjAct.units_smul_def, Matrix.mulVec_smul, Matrix.mulVec_mulVec, Matrix.mul_assoc, hz]
   · simp [hφ, Matrix.mulVec_smul]
 
-/-- The scalar matrix `c ∈ E` acts on `Φ → n → ℂ` as the complex number `φ(c)` in the
-coordinate `φ`. -/
+/-- The scalar matrix $`c \in E` acts on $`\Phi \to n \to \mathbb{C}` as the complex number
+$`\varphi(c)` in the coordinate {lean}`φ`. -/
 theorem matrixAction_scalar_apply [DecidableEq n] (c : E) (y : Φ → n → ℂ) (φ : Φ) :
     Φ.matrixAction (scalar n c) y φ = (φ : E →+* ℂ) c • y φ := by
   ext i
   simp [Matrix.mulVec_diagonal]
 
-/-- **Scalars commute with the period structure**: the scalar matrix `c ∈ E` acts on
-`Φ → n → ℂ` as the complex number `φ(c)` in the coordinate `φ`, which commutes with `i • J` and
-with `i`. -/
+/-- *Scalars commute with the period structure*: the scalar matrix $`c \in E` acts on
+$`\Phi \to n \to \mathbb{C}` as the complex number $`\varphi(c)` in the coordinate $`\varphi`, which
+commutes with $`i \cdot J` and with $`i`. -/
 theorem matrixAction_scalar_periodStructure [DecidableEq n] (c : E) (J : Matrix n n ℂ)
     (y : Φ → n → ℂ) :
     Φ.matrixAction (scalar n c) (Φ.periodStructure φ₀ J y) =
@@ -268,31 +289,33 @@ theorem matrixAction_scalar_periodStructure [DecidableEq n] (c : E) (J : Matrix 
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [Module ℂ V]
 
-/-- A **period map for `J`**: a real-linear isomorphism `Q` from `Φ → n → ℂ` (for a CM field `E`,
-the coordinates of `(E ⊗ ℝ)ⁿ` through `Φ`) onto a complex vector space `V` whose real structure
-is the restriction of its complex one, carrying the period structure of `J` (`i·J` at `φ₀`, `i`
-elsewhere) to multiplication by `i`. -/
+/-- A *period map for {lean}`J`*: a real-linear isomorphism {lean}`Q` from
+$`\Phi \to n \to \mathbb{C}` (for a CM field {lean}`E`, the coordinates of
+$`(E \otimes \mathbb{R})^n` through {lean}`Φ`) onto a complex vector space {lean}`V` whose real
+structure is the restriction of its complex one, carrying the period structure of {lean}`J`
+($`i\cdot J` at {lean}`φ₀`, $`i` elsewhere) to multiplication by $`i`. -/
 structure IsPeriodMap (Φ : CMType E) (φ₀ : Φ) (J : Matrix n n ℂ) [IsScalarTower ℝ ℂ V]
     (Q : (Φ → n → ℂ) ≃ₗ[ℝ] V) : Prop where
-  /-- `Q` carries the period structure to multiplication by `i`. -/
+  /-- {lean}`Q` carries the period structure to multiplication by $`i`. -/
   map_periodStructure (y : Φ → n → ℂ) : Q (Φ.periodStructure φ₀ J y) = I • Q y
 
-/-- Unfolding `IsPeriodMap`: `Q (𝒥 y) = i • Q y` for every `y`. -/
+/-- Unfolding {name}`IsPeriodMap`: $`Q(\mathcal{J}(y)) = i \cdot Q(y)` for every $`y`. -/
 @[simp]
 theorem isPeriodMap_iff [IsScalarTower ℝ ℂ V] {J : Matrix n n ℂ} {Q : (Φ → n → ℂ) ≃ₗ[ℝ] V} :
     IsPeriodMap Φ φ₀ J Q ↔ ∀ y, Q (Φ.periodStructure φ₀ J y) = I • Q y :=
   ⟨fun h ↦ h.map_periodStructure, fun h ↦ ⟨h⟩⟩
 
-/-- A period map for `J` exists only if `J * J = 1`: applying it twice, `𝒥 ∘ 𝒥` becomes
-multiplication by `i² = -1`. -/
+/-- A period map for {lean}`J` exists only if $`J \cdot J = 1`: applying it twice,
+$`\mathcal{J} \circ \mathcal{J}` becomes multiplication by $`i^2 = -1`. -/
 theorem IsPeriodMap.mul_self_eq_one [DecidableEq n] [IsScalarTower ℝ ℂ V] {J : Matrix n n ℂ}
     {Q : (Φ → n → ℂ) ≃ₗ[ℝ] V} (hQ : IsPeriodMap Φ φ₀ J Q) : J * J = 1 := by
   refine (periodStructure_comp_self_eq_neg_id_iff (Φ := Φ) (φ₀ := φ₀) J).1 <|
     LinearMap.ext fun y ↦ Q.injective ?_
   simp [hQ.map_periodStructure, smul_smul]
 
-/-- For `J * J = 1` a period map for `J` exists: the identity of `Φ → n → ℂ`, onto the same real
-space with the complex structure in which `i` acts as the period structure of `J`. -/
+/-- For $`J \cdot J = 1` a period map for {lean}`J` exists: the identity of
+$`\Phi \to n \to \mathbb{C}`, onto the same real space with the complex structure in which $`i` acts
+as the period structure of {lean}`J`. -/
 theorem exists_isPeriodMap [DecidableEq n] {J : Matrix n n ℂ} (hJ : J * J = 1) :
     ∃ (W : Type (max u v)) (_ : AddCommGroup W) (_ : Module ℝ W) (_ : Module ℂ W)
       (_ : IsScalarTower ℝ ℂ W) (Q : (Φ → n → ℂ) ≃ₗ[ℝ] W), IsPeriodMap Φ φ₀ J Q := by
@@ -309,10 +332,10 @@ theorem exists_isPeriodMap [DecidableEq n] {J : Matrix n n ℂ} (hJ : J * J = 1)
   refine ⟨Φ → n → ℂ, inferInstance, inferInstance, A.complexModule, this, .refl ℝ _, ⟨fun y ↦ ?_⟩⟩
   rw [LinearEquiv.refl_apply, LinearEquiv.refl_apply, A.complexModule_I_smul, hA]
 
-/-- **Transport through period maps.** For period maps `Q` for `J` and `Q'` for `J'`, a
-real-linear map `F` between the coordinate spaces becomes complex-linear after transport,
-`Q' ∘ F ∘ Q⁻¹ = G` for a complex-linear `G : V →ₗ[ℂ] V'`, exactly when `F` intertwines the two
-period structures. -/
+/-- *Transport through period maps.* For period maps {lean}`Q` for {lean}`J` and {lean}`Q'` for
+{lean}`J'`, a real-linear map {lean}`F` between the coordinate spaces becomes complex-linear after
+transport, $`Q' \circ F \circ Q^{-1} = G` for a complex-linear $`G` in {lean}`V →ₗ[ℂ] V'`, exactly
+when {lean}`F` intertwines the two period structures. -/
 theorem IsPeriodMap.exists_restrictScalars_eq_iff [IsScalarTower ℝ ℂ V] {J : Matrix n n ℂ}
     {Q : (Φ → n → ℂ) ≃ₗ[ℝ] V} {E' : Type*} [CommRing E'] {Φ' : CMType E'} {φ₀' : Φ'}
     {n' : Type*} [Fintype n'] {J' : Matrix n' n' ℂ} {V' : Type*} [AddCommGroup V'] [Module ℝ V']
@@ -336,11 +359,12 @@ theorem IsPeriodMap.exists_restrictScalars_eq_iff [IsScalarTower ℝ ℂ V] {J :
 
 variable [DecidableEq n] [IsScalarTower ℝ ℂ V] {J : Matrix n n ℂ} {Q : (Φ → n → ℂ) ≃ₗ[ℝ] V}
 
-/-- **Multiplication by `c ∈ E` on `V`**, carried through a period map `Q` for `J`: the map
-`Q ∘ c ∘ Q⁻¹`, where `c` acts on `Φ → n → ℂ` as the scalar matrix `c`, that is as `φ(c)` in the
-coordinate `φ` (for a CM field `E`, multiplication by `c` on `(E ⊗ ℝ)ⁿ`). It is complex linear, as
-scalars commute with the period structure (`TauCeti.CMType.matrixAction_scalar_periodStructure`),
-and it is a ring homomorphism in `c`. -/
+/-- *Multiplication by $`c \in E` on {lean}`V`*, carried through a period map {lean}`Q` for
+{lean}`J`: the map $`Q \circ c \circ Q^{-1}`, where $`c` acts on $`\Phi \to n \to \mathbb{C}` as the
+scalar matrix $`c`, that is as $`\varphi(c)` in the coordinate $`\varphi` (for a CM field {lean}`E`,
+multiplication by $`c` on $`(E \otimes \mathbb{R})^n`). It is complex linear, as scalars commute
+with the period structure ({name}`TauCeti.CMType.matrixAction_scalar_periodStructure`), and it is a
+ring homomorphism in $`c`. -/
 def IsPeriodMap.scalarAction (hQ : IsPeriodMap Φ φ₀ J Q) : E →+* Module.End ℂ V where
   toFun c := LinearMap.complexOfMapISmul
     (Q.toLinearMap ∘ₗ (Φ.matrixAction (scalar n c)).restrictScalars ℝ ∘ₗ Q.symm.toLinearMap)
@@ -360,8 +384,8 @@ def IsPeriodMap.scalarAction (hQ : IsPeriodMap Φ φ₀ J Q) : E →+* Module.En
     ext v
     simp [-Matrix.scalar_apply, matrixAction_add]
 
-/-- Multiplication by `c ∈ E` on `V` corresponds under `Q` to the action of the scalar matrix `c`
-on `Φ → n → ℂ`. -/
+/-- Multiplication by $`c \in E` on {lean}`V` corresponds under {lean}`Q` to the action of the
+scalar matrix {lean}`c` on $`\Phi \to n \to \mathbb{C}`. -/
 @[simp]
 theorem IsPeriodMap.scalarAction_apply (hQ : IsPeriodMap Φ φ₀ J Q) (c : E) (y : Φ → n → ℂ) :
     hQ.scalarAction c (Q y) = Q (Φ.matrixAction (scalar n c) y) := by

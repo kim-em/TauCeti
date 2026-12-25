@@ -9,54 +9,65 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.WeilRep
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.GeneralLinearGroup
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place.PiIntegralAdeles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Weil representation on named data
 
-Let `E` be a CM field with Weil data, containing a primitive fourth and a primitive seventh root
-of unity, let `s` be signs on a finite set `n`, and let `ω_V` be the adelic Weil representation of
-`G(s)` on the space of data `𝒮(V)` (`TauCeti.WeilData.dataWeilRep`). Let `S` be a set of finite
-places disjoint from its conjugate, `B_S` the box of the vectors integral at every place of `S`,
-and `Ψ·f` the vector of `𝒮(V)` named by a Schwartz–Bruhat function `Ψ` above `S`
-(`TauCeti.WeilData.schrodingerOp`).
+Let $`E` be a CM field with Weil data, containing a primitive fourth and a primitive seventh root of
+unity, let $`s` be signs on a finite set $`n`, and let $`\omega_V` be the adelic Weil representation
+of $`G(s)` on the space of data $`\mathcal{S}(V)` ({name}`TauCeti.WeilData.dataWeilRep`). Let $`S`
+be a set of finite places disjoint from its conjugate, $`B_S` the box of the vectors integral at
+every place of $`S`, and $`\Psi\cdot f` the vector of $`\mathcal{S}(V)` named by a Schwartz–Bruhat
+function $`\Psi` above $`S` ({name}`TauCeti.WeilData.schrodingerOp`).
 
-For `g ∈ G(s)` with finite component `g_f`, the vector `u = ω_V(g)((1_{B_S} ∘ g_f)·f)` is fixed by
-the vacuum projection `P^S`, and
+For $`g \in G(s)` with finite component $`g_f`, the vector
+$`u = \omega_V(g)((1_{B_S} \circ g_f)\cdot f)` is fixed by the vacuum projection $`P^S`, and
 
-`ω_V(g)(Ψ·f) = (Ψ ∘ g_f⁻¹)·u`.
+$`\omega_V(g)(\Psi\cdot f) = (\Psi \circ g_f^{-1})\cdot u`.
 
-If `g ∈ G_f` is `1` outside `S ∪ conj S`, then `u` is a multiple of `P^S f` and
+If $`g \in G_f` is $`1` outside $`S \cup \operatorname{conj}(S)`, then $`u` is a multiple of
+$`P^S f` and
 
-`ω_V(g)(Ψ·f) = conj χ_𝔸(det_S g) · (Ψ ∘ g⁻¹)·f`,
+$`\omega_V(g)(\Psi\cdot f) = \operatorname{conj}\chi_{\mathbb{A}}(\det_S g) \cdot (\Psi \circ g^{-1})\cdot f`,
 
-where `χ_𝔸` is the adelic character of the Weil data and `det_S g` is the determinant of the
-matrix equal to `g` at the places of `S` and to `1` elsewhere. In the Schrödinger model of the
-places of `S ∪ conj S`, this is the action of `g` by `Ψ ↦ Ψ ∘ g⁻¹` twisted by a character of the
-determinant.
+where $`\chi_{\mathbb{A}}` is the adelic character of the Weil data and $`\det_S g` is the
+determinant of the matrix equal to $`g` at the places of $`S` and to $`1` elsewhere. In the
+Schrödinger model of the places of $`S \cup \operatorname{conj}(S)`, this is the action of $`g` by
+$`\Psi \mapsto \Psi \circ g^{-1}` twisted by a character of the determinant.
 
 ## Main results
 
-* `TauCeti.WeilData.dataWeilRep_schrodingerOp_schrodingerAct_comp`: `ω_V(g)` moves the translate
-  `ρ(y)` of a name to `ϱ(finVec(e_{S ∪ conj S} y))`, and
-  `TauCeti.WeilData.dataWeilRep_schrodingerOp_schrodingerCombination_comp`: its action on
+* {forward}`TauCeti.WeilData.dataWeilRep_schrodingerOp_schrodingerAct_comp`: $`\omega_V(g)` moves
+  the translate $`\rho(y)` of a name to
+  $`\varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj}(S)}(y)))`, and
+  {forward}`TauCeti.WeilData.dataWeilRep_schrodingerOp_schrodingerCombination_comp`: its action on
   combinations of translates of the box.
-* `TauCeti.WeilData.projOn_dataWeilRep_schrodingerOp_comp`: `P^S u = u`.
-* `TauCeti.WeilData.dataWeilRep_schrodingerOp`: `ω_V(g)(Ψ·f) = (Ψ ∘ g_f⁻¹)·u`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_schrodingerOp`: the law for `g ∈ G_f` equal to `1`
-  outside `S ∪ conj S`.
+* {forward}`TauCeti.WeilData.projOn_dataWeilRep_schrodingerOp_comp`: $`P^S u = u`.
+* {forward}`TauCeti.WeilData.dataWeilRep_schrodingerOp`:
+  $`\omega_V(g)(\Psi\cdot f) = (\Psi \circ g_f^{-1})\cdot u`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_schrodingerOp`: the law for $`g \in G_f` equal to
+  $`1` outside $`S \cup \operatorname{conj}(S)`.
 
 ## Attribution
 
-Ported from `New.Space.omega_schrodingerOp` and
-`New.Space.omega_schrodingerOp_of_mem_supportedOn` (with the private map
-`New.Space.omegaSchrodingerMap` and its lemma) in `src/Lib/Weil/MixedModel/NamedData.lean` of the
-community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the source's theorem on the Weil action of the Schrödinger operator and its variant for
+points supported on a set of places (with the private map
+[`New.Space.omegaSchrodingerMap`][NamedData-496] and its lemma) in
+[src/Lib/Weil/MixedModel/NamedData.lean][NamedData] of the community Riemann Hypothesis
+repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[NamedData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean
+[NamedData-496]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L496
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -80,9 +91,10 @@ variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveR
 
 include h₄ h₇
 
-/-- **Transport of translates.** Let `S` be disjoint from its conjugate, `Ψ` Schwartz–Bruhat above
-`S`, and `g ∈ G(s)` with finite component `g_f`. Then
-`ω_V(g)((ρ(y)Ψ ∘ g_f)·f) = ϱ(finVec(e_{S ∪ conj S} y)) ω_V(g)((Ψ ∘ g_f)·f)`. -/
+/-- *Transport of translates.* Let {lean}`S` be disjoint from its conjugate, {lean}`Ψ`
+Schwartz–Bruhat above {lean}`S`, and $`g \in G(s)` with finite component $`g_f`. Then
+$`\omega_V(g)((\rho(y)\Psi \circ g_f)\cdot f) = \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj} S}(y)))\, \omega_V(g)((\Psi \circ g_f)\cdot f)`.
+-/
 theorem dataWeilRep_schrodingerOp_schrodingerAct_comp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (g : adelicUnitaryGroup E s)
@@ -116,9 +128,9 @@ theorem dataWeilRep_schrodingerOp_schrodingerAct_comp
   exact congrArg (W.dataWeilRep s h₄ h₇ g)
     (W.dataHeisenbergRep_schrodingerOp hc (hΨ.comp_smul (k : GL n 𝔸ᶠ[E])) z f).symm
 
-/-- **The box transported by `g` is fixed by `P^S`.** Let `S` be disjoint from its conjugate and
-`g ∈ G(s)` with finite component `g_f`. Then `u = ω_V(g)((1_{B_S} ∘ g_f)·f)` satisfies
-`P^S u = u`. -/
+/-- *The box transported by {lean}`g` is fixed by $`P^S`.* Let {lean}`S` be disjoint from its
+conjugate and $`g \in G(s)` with finite component $`g_f`. Then
+$`u = \omega_V(g)((1_{B_S} \circ g_f)\cdot f)` satisfies $`P^S u = u`. -/
 @[simp]
 theorem projOn_dataWeilRep_schrodingerOp_comp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
@@ -159,10 +171,12 @@ theorem projOn_dataWeilRep_schrodingerOp_comp
     ← W.dataWeilRep_schrodingerOp_schrodingerAct_comp h₄ h₇ hc hB, hT, hrange, map_smul,
     smul_apply, map_smul]
 
-/-- **The Weil action on combinations of translates.** Let `S` be disjoint from its conjugate and
-`g ∈ G(s)` with finite component `g_f`, and put `u = ω_V(g)((1_{B_S} ∘ g_f)·f)`. For coefficients
-`c` with `Ψ = Σ_y c_y ρ(y) 1_{B_S}`,
-`ω_V(g)((Ψ ∘ g_f)·f) = Σ_y c_y ϱ(finVec(e_{S ∪ conj S} y)) P^S u`. -/
+/-- *The Weil action on combinations of translates.* Let {lean}`S` be disjoint from its conjugate
+and $`g \in G(s)` with finite component $`g_f`, and put
+$`u = \omega_V(g)((1_{B_S} \circ g_f)\cdot f)`. For coefficients {lean}`c` with
+$`\Psi = \Sigma_y c_y \rho(y) 1_{B_S}`,
+$`\omega_V(g)((\Psi \circ g_f)\cdot f) = \Sigma_y c_y \varrho(\operatorname{finVec}(e_{S \cup \operatorname{conj} S}(y)))\, P^S u`.
+-/
 theorem dataWeilRep_schrodingerOp_schrodingerCombination_comp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     (g : adelicUnitaryGroup E s) (c : (n → 𝔸ᶠ[E]) →₀ ℂ) (f : W.spaceOfData s) :
@@ -216,9 +230,10 @@ theorem dataWeilRep_schrodingerOp_schrodingerCombination_comp
       W.dataWeilRep_schrodingerOp_schrodingerAct_comp h₄ h₇ hc hB,
       heisenbergCombination_single_apply, hu]
 
-/-- **The Weil action on named data.** Let `S` be disjoint from its conjugate, `Ψ` Schwartz–Bruhat
-above `S`, and `g ∈ G(s)` with finite component `g_f`. With `u = ω_V(g)((1_{B_S} ∘ g_f)·f)`, which
-is fixed by `P^S`, `ω_V(g)(Ψ·f) = (Ψ ∘ g_f⁻¹)·u`. -/
+/-- *The Weil action on named data.* Let {lean}`S` be disjoint from its conjugate, {lean}`Ψ`
+Schwartz–Bruhat above {lean}`S`, and $`g \in G(s)` with finite component $`g_f`. With
+$`u = \omega_V(g)((1_{B_S} \circ g_f)\cdot f)`, which is fixed by $`P^S`,
+$`\omega_V(g)(\Psi\cdot f) = (\Psi \circ g_f^{-1})\cdot u`. -/
 theorem dataWeilRep_schrodingerOp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) (g : adelicUnitaryGroup E s)
@@ -249,10 +264,12 @@ theorem dataWeilRep_schrodingerOp
   rw [hΨc, W.dataWeilRep_schrodingerOp_schrodingerCombination_comp h₄ h₇ hc, hΨc',
     schrodingerOp_schrodingerCombination]
 
-/-- **The Weil action of finite points supported on `S ∪ conj S`.** Let `S` be disjoint from its
-conjugate, `Ψ` Schwartz–Bruhat above `S`, and `g ∈ G_f` equal to `1` outside `S ∪ conj S`. Then
-`ω_V(g)(Ψ·f) = conj χ_𝔸(det g_S) · (Ψ ∘ g⁻¹)·f`, where `χ_𝔸` is the adelic character of the Weil
-data and `g_S` is `g` at the places of `S` and `1` elsewhere. -/
+/-- *The Weil action of finite points supported on $`S \cup \operatorname{conj}(S)`.* Let {lean}`S`
+be disjoint from its conjugate, {lean}`Ψ` Schwartz–Bruhat above {lean}`S`, and $`g \in G_f` equal to
+$`1` outside $`S \cup \operatorname{conj}(S)`. Then
+$`\omega_V(g)(\Psi\cdot f) = \operatorname{conj}\chi_{\mathbb{A}}(\det g_S) \cdot (\Psi \circ g^{-1})\cdot f`,
+where $`\chi_{\mathbb{A}}` is the adelic character of the Weil data and $`g_S` is {lean}`g` at the
+places of {lean}`S` and $`1` elsewhere. -/
 theorem dataWeilRep_ofFinite_schrodingerOp
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → 𝔸ᶠ[E]) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) {g : finiteAdelicUnitaryGroup E n}

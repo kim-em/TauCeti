@@ -15,46 +15,53 @@ public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
 public import TauCeti.NumberTheory.RamificationInertia.Tower
 public import TauCeti.RingTheory.RamificationInertia.Bijective
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Friendly places
 
-Let `K` be a number field, `E_K` its largest totally real or CM subfield
-(`TauCeti.NumberField.maximalRealOrCMSubfield K`) and `K⁺` its maximal real subfield, which is
-also the maximal real subfield of `E_K`. A finite place `v` of `K` is **friendly** when it is
-unramified over `ℚ` and, if `E_K` is CM, the place of `K⁺` below `v` is inert in the quadratic
-extension `E_K / K⁺` (Lawrence–Venkatesh, §2.4, Definition 2.7).
+Let $`K` be a number field, $`E_K` its largest totally real or CM subfield
+({name}`TauCeti.NumberField.maximalRealOrCMSubfield` applied to $`K`) and $`K^+` its maximal real
+subfield, which is also the maximal real subfield of $`E_K`. A finite place $`v` of $`K` is
+*friendly* when it is unramified over $`\mathbb{Q}` and, if $`E_K` is CM, the place of $`K^+` below
+$`v` is inert in the quadratic extension $`E_K / K^+` (Lawrence–Venkatesh, §2.4, Definition 2.7).
 
-Since `[E_K : K⁺] = 2`, the place `w` of `K⁺` below `v` is inert in `E_K` exactly when the place
-`u` of `E_K` below `v` has inertia degree `2` over `w`. By multiplicativity of inertia degrees in
-the tower `ℤ ⊆ 𝓞 K⁺ ⊆ 𝓞 E_K`, this is `f(u | ℤ) = 2 f(w | ℤ)`, which is the form used in the
-definition: it only needs the rings of integers of `E_K` and `K⁺` as algebras under `𝓞 K`.
-Unramified over `ℚ` means ramification index `1` over `ℤ`.
+Since $`[E_K : K^+] = 2`, the place $`w` of $`K^+` below $`v` is inert in $`E_K` exactly when the
+place $`u` of $`E_K` below $`v` has inertia degree $`2` over $`w`. By multiplicativity of inertia
+degrees in the tower $`\mathbb{Z} \subseteq \mathcal{O} K^+ \subseteq \mathcal{O} E_K`, this is
+$`f(u | \mathbb{Z}) = 2 f(w | \mathbb{Z})`, which is the form used in the definition: it only needs
+the rings of integers of $`E_K` and $`K^+` as algebras under $`\mathcal{O} K`. Unramified over
+$`\mathbb{Q}` means ramification index $`1` over $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.IsFriendly v`: the finite place `v` of `K` is friendly.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsFriendly` applied to $`v`: the finite place $`v` of
+  $`K` is friendly.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.IsFriendly.ramificationIdx_eq_one`: a friendly place is
-  unramified over `ℚ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_not_isCMField`,
-  `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_forall_not_isCMField`: if `K` has no CM
-  subfield, a place is friendly exactly when it is unramified over `ℚ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_isTotallyReal`: in particular for totally
-  real `K`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_odd_finrank`: in a field of odd degree,
-  for instance `ℚ(2^(1/3))`, a place is friendly exactly when it is unramified over `ℚ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_rat`: every prime of `ℚ` is friendly.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_inertiaDeg_eq_two`: in an imaginary quadratic
-  field a place is friendly exactly when it is inert over `ℚ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_mod_four_eq_three`: over `ℚ(i)`, a place is
-  friendly exactly when it lies above a prime `p ≡ 3 mod 4`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.IsFriendly.ramificationIdx_eq_one`: a friendly place
+  is unramified over $`\mathbb{Q}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_not_isCMField`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_forall_not_isCMField`: if $`K` has
+  no CM subfield, a place is friendly exactly when it is unramified over $`\mathbb{Q}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_isTotallyReal`: in particular for
+  totally real $`K`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_of_odd_finrank`: in a field of odd
+  degree, for instance $`\mathbb{Q}(2^{1/3})`, a place is friendly exactly when it is unramified
+  over $`\mathbb{Q}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_rat`: every prime of $`\mathbb{Q}` is
+  friendly.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_inertiaDeg_eq_two`: in an imaginary
+  quadratic field a place is friendly exactly when it is inert over $`\mathbb{Q}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFriendly_iff_mod_four_eq_three`: over
+  $`\mathbb{Q}(i)`, a place is friendly exactly when it lies above a prime $`p \equiv 3 \pmod{4}`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4,
   Definition 2.7.
 -/
 
@@ -66,18 +73,19 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A finite place `v` of a number field `K` is **friendly** if it is unramified over `ℚ` and,
-when the largest totally real or CM subfield `E_K` is CM, the place of the maximal real subfield
-`K⁺` below `v` is inert in `E_K`. Inertness is expressed by inertia degrees over `ℤ`: the place
-of `E_K` below `v` has twice the inertia degree of the place of `K⁺` below `v`, which says that
-its relative inertia degree over `K⁺` is `[E_K : K⁺] = 2`. -/
+/-- A finite place {lean}`v` of a number field {lean}`K` is *friendly* if it is unramified over
+$`\mathbb{Q}` and, when the largest totally real or CM subfield $`E_K` is CM, the place of the
+maximal real subfield $`K^+` below {lean}`v` is inert in $`E_K`. Inertness is expressed by inertia
+degrees over $`\mathbb{Z}`: the place of $`E_K` below {lean}`v` has twice the inertia degree of the
+place of $`K^+` below {lean}`v`, which says that its relative inertia degree over $`K^+` is
+$`[E_K : K^+] = 2`. -/
 def IsFriendly (v : HeightOneSpectrum (𝓞 K)) : Prop :=
   v.asIdeal.ramificationIdx ℤ = 1 ∧
     (IsCMField (maximalRealOrCMSubfield K) →
       (v.asIdeal.under (𝓞 (maximalRealOrCMSubfield K))).inertiaDeg ℤ =
         2 * (v.asIdeal.under (𝓞 (maximalRealSubfield K))).inertiaDeg ℤ)
 
-/-- Unfolding lemma for `IsFriendly`. -/
+/-- Unfolding lemma for {name}`IsFriendly`. -/
 theorem isFriendly_iff (v : HeightOneSpectrum (𝓞 K)) :
     IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 ∧
       (IsCMField (maximalRealOrCMSubfield K) →
@@ -85,32 +93,32 @@ theorem isFriendly_iff (v : HeightOneSpectrum (𝓞 K)) :
           2 * (v.asIdeal.under (𝓞 (maximalRealSubfield K))).inertiaDeg ℤ) :=
   Iff.rfl
 
-/-- A friendly place is unramified over `ℚ`. -/
+/-- A friendly place is unramified over $`\mathbb{Q}`. -/
 theorem IsFriendly.ramificationIdx_eq_one {v : HeightOneSpectrum (𝓞 K)} (h : IsFriendly v) :
     v.asIdeal.ramificationIdx ℤ = 1 :=
   h.1
 
-/-- If `E_K` is CM, a friendly place lies over a place of `K⁺` inert in `E_K`, in the form of
-inertia degrees over `ℤ`. -/
+/-- If $`E_K` is CM, a friendly place lies over a place of $`K^+` inert in $`E_K`, in the form of
+inertia degrees over $`\mathbb{Z}`. -/
 theorem IsFriendly.inertiaDeg_eq {v : HeightOneSpectrum (𝓞 K)} (h : IsFriendly v)
     (hK : IsCMField (maximalRealOrCMSubfield K)) :
     (v.asIdeal.under (𝓞 (maximalRealOrCMSubfield K))).inertiaDeg ℤ =
       2 * (v.asIdeal.under (𝓞 (maximalRealSubfield K))).inertiaDeg ℤ :=
   h.2 hK
 
-/-- If `E_K` is not CM, a place is friendly exactly when it is unramified over `ℚ`. -/
+/-- If $`E_K` is not CM, a place is friendly exactly when it is unramified over $`\mathbb{Q}`. -/
 theorem isFriendly_iff_of_not_isCMField (hK : ¬IsCMField (maximalRealOrCMSubfield K))
     (v : HeightOneSpectrum (𝓞 K)) : IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 :=
   ⟨fun h ↦ h.1, fun h ↦ ⟨h, fun h' ↦ (hK h').elim⟩⟩
 
-/-- **Fields without CM subfields.** If `K` has no CM subfield, a place of `K` is friendly
-exactly when it is unramified over `ℚ`. -/
+/-- *Fields without CM subfields.* If {lean}`K` has no CM subfield, a place of {lean}`K` is friendly
+exactly when it is unramified over $`\mathbb{Q}`. -/
 theorem isFriendly_iff_of_forall_not_isCMField (hK : ∀ F : Subfield K, ¬IsCMField F)
     (v : HeightOneSpectrum (𝓞 K)) : IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 :=
   isFriendly_iff_of_not_isCMField (fun h ↦ hK _ h) v
 
-/-- In a totally real field `E_K = K⁺ = K` is not CM, so a place is friendly exactly when it is
-unramified over `ℚ`. -/
+/-- In a totally real field $`E_K = K^+ = K` is not CM, so a place is friendly exactly when it is
+unramified over $`\mathbb{Q}`. -/
 theorem isFriendly_iff_of_isTotallyReal [IsTotallyReal K] (v : HeightOneSpectrum (𝓞 K)) :
     IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 := by
   refine isFriendly_iff_of_not_isCMField (fun h ↦ ?_) v
@@ -118,23 +126,24 @@ theorem isFriendly_iff_of_isTotallyReal [IsTotallyReal K] (v : HeightOneSpectrum
     IsTotallyReal.maximalRealSubfield_eq_top] at h
   exact h maximalRealOrCMSubfield_eq_top_of_isTotallyReal
 
-/-- **Fields of odd degree.** A number field of odd degree over `ℚ` has no CM subfield, so a place
-is friendly exactly when it is unramified over `ℚ`. -/
+/-- *Fields of odd degree.* A number field of odd degree over $`\mathbb{Q}` has no CM subfield, so a
+place is friendly exactly when it is unramified over $`\mathbb{Q}`. -/
 theorem isFriendly_iff_of_odd_finrank (h : Odd (Module.finrank ℚ K))
     (v : HeightOneSpectrum (𝓞 K)) : IsFriendly v ↔ v.asIdeal.ramificationIdx ℤ = 1 :=
   isFriendly_iff_of_not_isCMField (fun hK ↦
     isCMField_maximalRealOrCMSubfield_iff_ne_maximalRealSubfield.mp hK
       (maximalRealOrCMSubfield_eq_maximalRealSubfield_of_odd h)) v
 
-/-- **Every prime of `ℚ` is friendly.** -/
+/-- *Every prime of $`\mathbb{Q}` is friendly.* -/
 @[simp]
 theorem isFriendly_rat (v : HeightOneSpectrum (𝓞 ℚ)) : IsFriendly v := by
   rw [isFriendly_iff_of_isTotallyReal]
   exact Ideal.ramificationIdx_eq_one v.asIdeal ℤ
 
-/-- **Imaginary quadratic fields.** If `K` is CM of degree `2` over `ℚ`, then `E_K = K` and
-`K⁺ = ℚ`, so a place of `K` is friendly exactly when it has inertia degree `2` over `ℚ`, that is,
-when it is inert over `ℚ` (inertia degree `2` forces ramification index `1`). -/
+/-- *Imaginary quadratic fields.* If {lean}`K` is CM of degree $`2` over $`\mathbb{Q}`, then
+$`E_K = K` and $`K^+ = \mathbb{Q}`, so a place of {lean}`K` is friendly exactly when it has inertia
+degree $`2` over $`\mathbb{Q}`, that is, when it is inert over $`\mathbb{Q}` (inertia degree $`2`
+forces ramification index $`1`). -/
 theorem isFriendly_iff_inertiaDeg_eq_two [IsCMField K] (hK : Module.finrank ℚ K = 2)
     (v : HeightOneSpectrum (𝓞 K)) : IsFriendly v ↔ v.asIdeal.inertiaDeg ℤ = 2 := by
   have hKp := NumberField.IsCMField.finrank_maximalRealSubfield_eq_one_of_finrank_eq_two hK
@@ -163,10 +172,11 @@ theorem isFriendly_iff_inertiaDeg_eq_two [IsCMField K] (hK : Module.finrank ℚ 
     omega
   · omega
 
-/-- **`ℚ(i)`: a place is friendly exactly when it lies above a prime `p ≡ 3 mod 4`.** Here `ℚ(i)`
-is any `4`-th cyclotomic extension of `ℚ`. It is imaginary quadratic, so friendly places are the
-places inert over `ℚ` (`isFriendly_iff_inertiaDeg_eq_two`); the place above `2` has inertia
-degree `1`, and for odd `p` the inertia degree is the order of `p` modulo `4`. -/
+/-- *$`\mathbb{Q}(i)`: a place is friendly exactly when it lies above a prime
+$`p \equiv 3 \pmod{4}`.* Here $`\mathbb{Q}(i)` is any $`4`-th cyclotomic extension of $`\mathbb{Q}`.
+It is imaginary quadratic, so friendly places are the places inert over $`\mathbb{Q}`
+({name}`isFriendly_iff_inertiaDeg_eq_two`); the place above $`2` has inertia degree $`1`, and for
+odd {lean}`p` the inertia degree is the order of {lean}`p` modulo $`4`. -/
 theorem isFriendly_iff_mod_four_eq_three [IsCyclotomicExtension {4} ℚ K]
     (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) [hp : Fact p.Prime]
     [v.asIdeal.LiesOver (Ideal.span {(p : ℤ)})] : IsFriendly v ↔ p % 4 = 3 := by

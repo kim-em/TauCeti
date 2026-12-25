@@ -8,46 +8,60 @@ module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-ball boxes and the closed unit ball in the mixed space
 
-Mathlib's `NumberField.mixedEmbedding.convexBodyLT` cuts out the open product of balls
-`‖x w‖ < f w` in `mixedSpace K` and computes its volume in `convexBodyLT_volume`.
+Mathlib's {name}`NumberField.mixedEmbedding.convexBodyLT` cuts out the open product of balls
+$`\|x w\| < f w` in $`\operatorname{mixedSpace}(K)` and computes its volume in
+{name (full := NumberField.mixedEmbedding.convexBodyLT_volume)}`convexBodyLT_volume`.
 Geometry-of-numbers arguments on compact bodies, such as the archimedean halves of approximation
-domains, instead impose closed inequalities `normAtPlace w x ≤ f w` at the infinite places.
+domains, instead impose closed inequalities $`\operatorname{normAtPlace}(w, x) \le f(w)` at the
+infinite places.
 
-Because closed and open balls in `ℝ` and `ℂ` have the same Lebesgue measure at nonnegative radii,
-the closed box `{x : mixedSpace K | ∀ w, normAtPlace w x ≤ f w}` has the same volume formula
-`convexBodyLTFactor K * ∏ w, f w ^ mult w` whenever `f` is nonnegative, and is empty if `f` takes a
-negative value at some infinite place. The proof of `volume_setOf_forall_normAtPlace_le` is adapted
-from Mathlib's `NumberField.mixedEmbedding.convexBodyLT_volume` (Xavier Roblot, Apache 2.0),
-replacing `volume_ball` with `volume_closedBall`.
+Because closed and open balls in $`\mathbb{R}` and $`\mathbb{C}` have the same Lebesgue measure at
+nonnegative radii, the closed box
+$`\{x \in \operatorname{mixedSpace}(K) \mid \forall w, \operatorname{normAtPlace}(w, x) \le f(w)\}`
+has the same volume formula
+$`\operatorname{convexBodyLTFactor}(K) \cdot \prod_w f(w)^{\operatorname{mult}(w)}` whenever $`f` is
+nonnegative, and is empty if $`f` takes a negative value at some infinite place. The proof of
+{forward (full := NumberField.mixedEmbedding.volume_setOf_forall_normAtPlace_le)}`volume_setOf_forall_normAtPlace_le`
+is adapted from Mathlib's {name}`NumberField.mixedEmbedding.convexBodyLT_volume` (Xavier Roblot,
+Apache 2.0), replacing {name}`Real.volume_ball` and {name}`Complex.volume_ball` with
+{name}`Real.volume_closedBall` and {name}`Complex.volume_closedBall`.
 
-When `f` is the constant radius `r`, the box coincides with `Metric.closedBall (0 : mixedSpace K) r`
-(`TauCeti.NumberField.mixedEmbedding.closedBall_zero_eq_setOf_forall_normAtPlace_le`). Specializing
-`r = 1` and using `2 ≤ π` yields the signature lower bound
-`2 ^ r₁ * 2 ^ r₂ ≤ volume.real (Metric.closedBall (0 : mixedSpace K) 1)`.
+When $`f` is the constant radius $`r`, the box coincides with the closed ball
+$`\operatorname{closedBall}(0, r)` of $`\operatorname{mixedSpace}(K)`
+({forward}`TauCeti.NumberField.mixedEmbedding.closedBall_zero_eq_setOf_forall_normAtPlace_le`).
+Specializing $`r = 1` and using $`2 \le \pi` yields the signature lower bound
+$`2^{r_1} \cdot 2^{r_2} \le \operatorname{volume}(\operatorname{closedBall}(0, 1))` (real-valued
+volume, in $`\operatorname{mixedSpace}(K)`).
 
 ## Main results
 
-* `NumberField.mixedEmbedding.setOf_forall_normAtPlace_le_eq_prod`: the set
-  `{x : mixedSpace K | ∀ w : InfinitePlace K, normAtPlace w x ≤ f w}` is the product of the closed
-  balls of radii `f w` at the real and complex places.
-* `NumberField.mixedEmbedding.coe_convexBodyLTFactor`: the coercion of `convexBodyLTFactor K` to `ℝ`
-  is `2 ^ nrRealPlaces K * π ^ nrComplexPlaces K`.
-* `NumberField.mixedEmbedding.two_le_convexBodyLTFactor`: `convexBodyLTFactor K` is at least `2`.
-* `NumberField.mixedEmbedding.volume_setOf_forall_normAtPlace_le` and
-  `NumberField.mixedEmbedding.volume_real_setOf_forall_normAtPlace_le`: its `ℝ≥0∞`-valued volume
-  (unconditionally, since `ENNReal.ofReal` vanishes on negative radii) and its `ℝ`-valued volume for
-  nonnegative `f`.
-* `NumberField.mixedEmbedding.setOf_forall_normAtPlace_le_eq_empty_of_neg`: if `f w < 0` at
-  some infinite place `w`, the box is empty.
-* `TauCeti.NumberField.mixedEmbedding.closedBall_zero_eq_setOf_forall_normAtPlace_le`:
-  `Metric.closedBall (0 : mixedSpace K) r` equals `{x | ∀ w, normAtPlace w x ≤ r}`.
-* `TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall`:
-  `2 ^ nrRealPlaces K * 2 ^ nrComplexPlaces K` is at most
-  `volume.real (Metric.closedBall (0 : mixedSpace K) 1)`.
+* {forward}`NumberField.mixedEmbedding.setOf_forall_normAtPlace_le_eq_prod`: the set
+  $`\{x \in \operatorname{mixedSpace}(K) \mid \forall w \in \operatorname{InfinitePlace}(K), \operatorname{normAtPlace}(w, x) \le f(w)\}`
+  is the product of the closed balls of radii $`f(w)` at the real and complex places.
+* {forward}`NumberField.mixedEmbedding.coe_convexBodyLTFactor`: the coercion of
+  $`\operatorname{convexBodyLTFactor}(K)` to $`\mathbb{R}` is
+  $`2^{\operatorname{nrRealPlaces}(K)} \cdot \pi^{\operatorname{nrComplexPlaces}(K)}`.
+* {forward}`NumberField.mixedEmbedding.two_le_convexBodyLTFactor`:
+  $`\operatorname{convexBodyLTFactor}(K)` is at least $`2`.
+* {forward}`NumberField.mixedEmbedding.volume_setOf_forall_normAtPlace_le` and
+  {forward}`NumberField.mixedEmbedding.volume_real_setOf_forall_normAtPlace_le`: its
+  $`\mathbb{R}\ge0\infty`-valued volume (unconditionally, since {name}`ENNReal.ofReal` vanishes on
+  negative radii) and its $`\mathbb{R}`-valued volume for nonnegative $`f`.
+* {forward}`NumberField.mixedEmbedding.setOf_forall_normAtPlace_le_eq_empty_of_neg`: if $`f(w) < 0`
+  at some infinite place $`w`, the box is empty.
+* {forward}`TauCeti.NumberField.mixedEmbedding.closedBall_zero_eq_setOf_forall_normAtPlace_le`: the
+  closed ball $`\operatorname{closedBall}(0, r)` of $`\operatorname{mixedSpace}(K)` equals
+  $`\{x \mid \forall w, \operatorname{normAtPlace}(w, x) \le r\}`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall`:
+  $`2^{\operatorname{nrRealPlaces}(K)} \cdot 2^{\operatorname{nrComplexPlaces}(K)}` is at most
+  the real-valued volume of $`\operatorname{closedBall}(0, 1)` in $`\operatorname{mixedSpace}(K)`.
 -/
 
 public section
@@ -58,8 +72,8 @@ namespace NumberField.mixedEmbedding
 
 variable {K : Type*} [Field K]
 
-/-- The set of points of `mixedSpace K` bounded at every infinite place `w` by `f w` is the product
-of the closed balls of radii `f w` at the real and complex places. -/
+/-- The set of points of {lean}`mixedSpace K` bounded at every infinite place $`w` by $`f(w)` is the
+product of the closed balls of radii $`f(w)` at the real and complex places. -/
 theorem setOf_forall_normAtPlace_le_eq_prod (f : InfinitePlace K → ℝ) :
     {x : mixedSpace K | ∀ w : InfinitePlace K, normAtPlace w x ≤ f w} =
       (Set.univ.pi fun w : {w : InfinitePlace K // IsReal w} ↦ closedBall 0 (f w.val)) ×ˢ
@@ -75,8 +89,8 @@ theorem setOf_forall_normAtPlace_le_eq_prod (f : InfinitePlace K → ℝ) :
     · have hwc : IsComplex w := not_isReal_iff_isComplex.mp hw
       simpa only [normAtPlace_apply_of_isComplex hwc] using h₂ ⟨w, hwc⟩
 
-/-- If `f w < 0` at some infinite place `w`, the closed-ball box `{x | ∀ w, normAtPlace u x ≤ f u}`
-is empty. -/
+/-- If {lean}`f w < 0` at some infinite place {lean}`w`, the closed-ball box
+$`\{x \mid \forall u, \operatorname{normAtPlace}(u, x) \le f(u)\}` is empty. -/
 theorem setOf_forall_normAtPlace_le_eq_empty_of_neg {f : InfinitePlace K → ℝ}
     {w : InfinitePlace K} (hw : f w < 0) :
     {x : mixedSpace K | ∀ u : InfinitePlace K, normAtPlace u x ≤ f u} = ∅ :=
@@ -85,14 +99,15 @@ theorem setOf_forall_normAtPlace_le_eq_empty_of_neg {f : InfinitePlace K → ℝ
 
 variable [NumberField K]
 
-/-- The coercion of `convexBodyLTFactor K` to `ℝ` is
-`2 ^ nrRealPlaces K * π ^ nrComplexPlaces K`. -/
+/-- The coercion of {lean}`convexBodyLTFactor K` to $`\mathbb{R}` is
+$`2^{\operatorname{nrRealPlaces}(K)} \cdot \pi^{\operatorname{nrComplexPlaces}(K)}`. -/
 theorem coe_convexBodyLTFactor :
     (convexBodyLTFactor K : ℝ) = 2 ^ nrRealPlaces K * Real.pi ^ nrComplexPlaces K := by
   simp [convexBodyLTFactor]
 
 variable (K) in
-/-- `convexBodyLTFactor K` is at least `2`, because `K` has an infinite place and `2 ≤ π`. -/
+/-- {lean}`convexBodyLTFactor K` is at least $`2`, because {lean}`K` has an infinite place and
+$`2 \le \pi`. -/
 theorem two_le_convexBodyLTFactor : 2 ≤ convexBodyLTFactor K := by
   rw [← NNReal.coe_le_coe, coe_convexBodyLTFactor, NNReal.coe_ofNat]
   have hcard : 1 ≤ nrRealPlaces K + nrComplexPlaces K := by
@@ -107,10 +122,10 @@ theorem two_le_convexBodyLTFactor : 2 ≤ convexBodyLTFactor K := by
 
 -- Adapted from `NumberField.mixedEmbedding.convexBodyLT_volume` in Mathlib.
 open scoped Classical in
-/-- **Volume of a closed-ball box in the mixed space.** The set of points `x : mixedSpace K` with
-`normAtPlace w x ≤ f w` at every infinite place has volume
-`convexBodyLTFactor K * ∏ w, ENNReal.ofReal (f w) ^ mult w` (vanishing automatically via
-`ENNReal.ofReal` if `f w < 0` at some place). -/
+/-- *Volume of a closed-ball box in the mixed space.* The set of points
+$`x : \operatorname{mixedSpace}(K)` with $`\operatorname{normAtPlace}(w, x) \le f(w)` at every
+infinite place has volume {lean}`convexBodyLTFactor K * ∏ w, ENNReal.ofReal (f w) ^ mult w`
+(vanishing automatically via {name}`ENNReal.ofReal` if $`f(w) < 0` at some place). -/
 theorem volume_setOf_forall_normAtPlace_le (f : InfinitePlace K → ℝ) :
     volume {x : mixedSpace K | ∀ w : InfinitePlace K, normAtPlace w x ≤ f w} =
       convexBodyLTFactor K * ∏ w, ENNReal.ofReal (f w) ^ mult w := by
@@ -134,9 +149,10 @@ theorem volume_setOf_forall_normAtPlace_le (f : InfinitePlace K → ℝ) :
       simp_rw [prod_eq_prod_mul_prod, mult_isReal, mult_isComplex, pow_one]
 
 open scoped Classical in
-/-- **Real-valued volume of a closed-ball box in the mixed space.** For nonnegative radii `f w`,
-the real volume of `{x : mixedSpace K | ∀ w, normAtPlace w x ≤ f w}` is
-`2 ^ nrRealPlaces K * π ^ nrComplexPlaces K * ∏ w, f w ^ mult w`. -/
+/-- *Real-valued volume of a closed-ball box in the mixed space.* For nonnegative radii $`f(w)`, the
+real volume of {lean}`{x : mixedSpace K | ∀ w, normAtPlace w x ≤ f w}` is
+$`2^{\operatorname{nrRealPlaces}(K)} \cdot \pi^{\operatorname{nrComplexPlaces}(K)} \cdot \prod_w f(w)^{\operatorname{mult}(w)}`.
+-/
 theorem volume_real_setOf_forall_normAtPlace_le {f : InfinitePlace K → ℝ} (hf : ∀ w, 0 ≤ f w) :
     volume.real {x : mixedSpace K | ∀ w : InfinitePlace K, normAtPlace w x ≤ f w} =
       2 ^ nrRealPlaces K * Real.pi ^ nrComplexPlaces K * ∏ w, f w ^ mult w := by
@@ -152,8 +168,8 @@ open NumberField.mixedEmbedding
 namespace TauCeti.NumberField.mixedEmbedding
 
 open scoped Classical in
-/-- In `mixedSpace K`, the closed ball of radius `r` around `0` is the uniform closed-ball box
-`{x | ∀ w, normAtPlace w x ≤ r}`. -/
+/-- In {lean}`mixedSpace K`, the closed ball of radius {lean}`r` around $`0` is the uniform
+closed-ball box $`\{x \mid \forall w, \operatorname{normAtPlace}(w, x) \le r\}`. -/
 theorem closedBall_zero_eq_setOf_forall_normAtPlace_le {K : Type*} [Field K] [NumberField K]
     (r : ℝ) :
     closedBall (0 : mixedSpace K) r =
@@ -162,8 +178,8 @@ theorem closedBall_zero_eq_setOf_forall_normAtPlace_le {K : Type*} [Field K] [Nu
   simp [norm_eq_sup'_normAtPlace]
 
 open scoped Classical in
-/-- The real volume of the closed unit ball of `mixedSpace K` is at least `2 ^ r₁ * 2 ^ r₂`,
-where `(r₁, r₂)` is the signature of `K`. -/
+/-- The real volume of the closed unit ball of {lean}`mixedSpace K` is at least
+$`2^r_1 \cdot 2^r_2`, where $`(r_1, r_2)` is the signature of {lean}`K`. -/
 theorem two_pow_mul_two_pow_le_volume_real_closedBall (K : Type*) [Field K] [NumberField K] :
     (2 : ℝ) ^ nrRealPlaces K * 2 ^ nrComplexPlaces K ≤
       volume.real (closedBall (0 : mixedSpace K) 1) := by

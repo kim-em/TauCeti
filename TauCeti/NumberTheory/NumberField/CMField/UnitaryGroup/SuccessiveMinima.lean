@@ -11,27 +11,33 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RationalDual
 import TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.LastMinimum
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Successive minima of Hermitian trace lattices
 
 Euclidean transference converts the discriminant–index lower bound for the trace dual
 into a length bound for short independent lattice vectors. For a definite Hermitian space of
-rank `k` over a CM field of degree `d`, a full lattice `L` has last squared minimum at most
-`d * k² * (|disc E|² * q) ^ (1 / d)` in trace coordinates, where `q = [Lᵛ : L ∩ Lᵛ]`.
-If `Lᵛ ≤ L` (in particular, if `L` is self-dual), the last minimum is at most `√d * k` times
-the root discriminant.
+rank $`k` over a CM field of degree $`d`, a full lattice $`L` has last squared minimum at most
+$`d k^2 (|\operatorname{disc} E|^2 q)^{1/d}` in trace coordinates, where
+$`q = [L^\vee : L \cap L^\vee]`.
+If $`L^\vee \le L` (in particular, if $`L` is self-dual), the last minimum is at most
+$`\sqrt{d}\, k` times the root discriminant.
 
-For a frame of any signs and a positive integer `N` in the different, the same transference
-applied to the dual length bound `√2 λ(V) / N` bounds every minimum of the frame lattice by
-`d * k * N / (√2 λ(V))`, where `λ(V)` is the first minimum
-(`successiveMin_map_traceCoords_lattice_le`).
+For a frame of any signs and a positive integer $`N` in the different, the same transference
+applied to the dual length bound $`\sqrt{2}\,\lambda(V) / N` bounds every minimum of the frame
+lattice by $`d k N / (\sqrt{2}\,\lambda(V))`, where $`\lambda(V)` is the first minimum
+({forward}`TauCeti.FramedHermitianSpace.successiveMin_map_traceCoords_lattice_le`).
 
 This is the transference step of the short-basis argument, also used in
-`New.Space.exists_short_basis_stdSpace` in `Lib/Adelic/Reduction/FirstMinimumShortBases.lean`
-of [lsernau/grh-lean at `72fead1`][short-proof]. We use the existing Gaussian transference
+[`New.Space.exists_short_basis_stdSpace`][short-892] in
+[Lib/Adelic/Reduction/FirstMinimumShortBases.lean][short-file]
+of [lsernau/grh-lean at 72fead1][short-proof]. We use the existing Gaussian transference
 bound for the last minimum.
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+[short-892]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean#L892
+[short-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
 -/
 
 public section
@@ -44,8 +50,10 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
 /-- For a full lattice in a definite Hermitian space over a CM field, every squared Euclidean
-minimum in trace coordinates is at most `[E : ℚ] * k² * (|disc E|² * q) ^ (1 / [E : ℚ])`,
-where `k` is the Hermitian rank and `q = [Lᵛ : L ∩ Lᵛ]`. In the integral case `q = [Lᵛ : L]`. -/
+minimum in trace coordinates is at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot (|\operatorname{disc} E|^2 \cdot q)^{1 / [E : \mathbb{Q}]}`,
+where $`k` is the Hermitian rank and $`q = [L^v : L \cap L^v]`. In the integral case
+$`q = [L^v : L]`. -/
 theorem successiveMin_traceCoords_sq_le_discr_relIndex
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) (L : Submodule (𝓞 E) (ι → E))
     [(L.restrictScalars ℤ).IsFullLattice ℚ]
@@ -94,7 +102,7 @@ theorem successiveMin_traceCoords_sq_le_discr_relIndex
       ring
 
 /-- If a full lattice contains its Hermitian dual, the squared trace-coordinate minima are
-bounded by `[E : ℚ] * k² * rd(E)²`, since `[Lᵛ : L ∩ Lᵛ] = 1`. -/
+bounded by $`[E : \mathbb{Q}] \cdot k^2 \cdot rd(E)^2`, since $`[L^v : L \cap L^v] = 1`. -/
 theorem successiveMin_traceCoords_sq_le_rootDiscr_of_gramDual_le
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) (L : Submodule (𝓞 E) (ι → E))
     [(L.restrictScalars ℤ).IsFullLattice ℚ] (hdual : V.gramDual L ≤ L)
@@ -105,8 +113,9 @@ theorem successiveMin_traceCoords_sq_le_rootDiscr_of_gramDual_le
   simpa only [V.discr_sq_mul_relIndex_gramDual_rpow_eq_rootDiscr_sq L hdual] using
     V.successiveMin_traceCoords_sq_le_discr_relIndex L i
 
-/-- If a positive integer `N` lies in the different of `E`, every successive minimum of the
-trace-coordinate image of `Λ_V` is at most `[E : ℚ] · n · N / (√2 λ(V))`, where `n` is the rank. -/
+/-- If a positive integer {lean}`N` lies in the different of {lean}`E`, every successive minimum of
+the trace-coordinate image of $`\Lambda_V` is at most
+$`[E : \mathbb{Q}] \cdot n \cdot N / (\sqrt{2}\, \lambda(V))`, where $`n` is the rank. -/
 theorem successiveMin_map_traceCoords_lattice_le {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) {N : ℕ} (hN : N ≠ 0)
     (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))

@@ -9,35 +9,44 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.B
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Adjoint
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Adjoint
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenvectors of the split Hecke operators
 
-Let `ρ` be a representation of the finite adelic unitary group `G_f` of a CM field `E` on a
-vector space `W` over an algebraically closed field with an involution, preserving a sesquilinear
-form `B`. Let `S` be a set of split finite places stable under conjugation, and `p` a
-finite-dimensional subspace on which `B` is definite (`B y y = 0` only for `y = 0`), spherical at
-every `w ∈ S` and stable under every Hecke operator `T_{w,j}`, `w ∈ S`. Then `p` is spanned by
-joint eigenvectors of all these operators.
+Let $`\rho` be a representation of the finite adelic unitary group $`G_f` of a CM field $`E` on a
+vector space $`W` over an algebraically closed field with an involution, preserving a sesquilinear
+form $`B`. Let $`S` be a set of split finite places stable under conjugation, and $`p` a
+finite-dimensional subspace on which $`B` is definite ($`B(y, y) = 0` only for $`y = 0`), spherical
+at every $`w \in S` and stable under every Hecke operator $`T_{w,j}`, $`w \in S`. Then $`p` is
+spanned by joint eigenvectors of all these operators.
 
 The operators commute on spherical vectors
-(`Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm`), and `T_{conj w, j}` is
-the adjoint of `T_{w,j}` for `B` (`Representation.splitHeckeOperator_adjoint`), so each `T_{w,j}`
-is normal on `p` and the spectral theorem
-`TauCeti.iSup_inf_iInf_eigenspace_of_adjoint_of_invariant` applies. Only definiteness of `B` on
-`p` is used: neither hermitian symmetry nor positivity.
+({name}`Representation.splitHeckeOperator_apply_splitHeckeOperator_apply_comm`), and
+$`T_{\operatorname{conj}(w), j}` is the adjoint of $`T_{w,j}` for $`B`
+({name}`Representation.splitHeckeOperator_adjoint`), so each $`T_{w,j}` is normal on $`p` and the
+spectral theorem {name}`TauCeti.iSup_inf_iInf_eigenspace_of_adjoint_of_invariant` applies. Only
+definiteness of $`B` on $`p` is used: neither hermitian symmetry nor positivity.
 
 ## Main results
 
-* `Representation.iSup_inf_iInf_eigenspace_splitHeckeOperator_eq`: `p` is the supremum of its
-  intersections with the joint eigenspaces of the `T_{w,j}`, `w ∈ S`, `j : ℕ`.
+* {forward}`Representation.iSup_inf_iInf_eigenspace_splitHeckeOperator_eq`: $`p` is the supremum of
+  its intersections with the joint eigenspaces of the $`T_{w,j}`, $`w \in S`, $`j : \mathbb{N}`.
 
 ## Attribution
 
-Adapted from `New.IsUnitary.le_span_joint_eigenvectors` and
-`New.IsUnitary.le_span_hecke_eigenvectors` in `grh/src/Lib/Weil/Unramified/SplitHecke.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma that a unitary representation's subspace lies in the span of joint
+eigenvectors and [New.IsUnitary.le\_span\_hecke\_eigenvectors][SplitHecke-345] in
+[grh/src/Lib/Weil/Unramified/SplitHecke.lean][SplitHecke] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[SplitHecke]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Unramified/SplitHecke.lean
+[SplitHecke-345]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Unramified/SplitHecke.lean#L345
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,12 +59,12 @@ namespace Representation
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {𝕜 W : Type*} [Field 𝕜] [StarRing 𝕜] [IsAlgClosed 𝕜] [AddCommGroup W] [Module 𝕜 W]
 
-/-- **Joint eigenvectors of the split Hecke operators.** Let `ρ` preserve a sesquilinear form
-`B`, let `S` be a set of split places stable under conjugation, and let `p` be a
-finite-dimensional subspace on which `B` is definite, spherical at every `w ∈ S` and stable under
-every `T_{w,j}`, `w ∈ S`. Then `p` is spanned by joint eigenvectors of these operators: it is the
-supremum of its intersections with the joint eigenspaces, indexed by eigensystems
-`χ : S × ℕ → 𝕜`. -/
+/-- *Joint eigenvectors of the split Hecke operators.* Let {lean}`ρ` preserve a sesquilinear form
+{lean}`B`, let {lean}`S` be a set of split places stable under conjugation, and let {lean}`p` be a
+finite-dimensional subspace on which {lean}`B` is definite, spherical at every $`w \in S` and stable
+under every $`T_{w,j}`, $`w \in S`. Then {lean}`p` is spanned by joint eigenvectors of these
+operators: it is the supremum of its intersections with the joint eigenspaces, indexed by
+eigensystems $`\chi : S \times \mathbb{N} \to \mathbb{k}`. -/
 theorem iSup_inf_iInf_eigenspace_splitHeckeOperator_eq
     {ρ : Representation 𝕜 (finiteAdelicUnitaryGroup E (Fin n)) W}
     (B : W →ₗ⋆[𝕜] W →ₗ[𝕜] 𝕜) (hρ : ∀ g x y, B (ρ g x) (ρ g y) = B x y)

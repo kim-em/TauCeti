@@ -13,15 +13,19 @@ import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.Normal.Closure
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of the averaged overlap
 
-A CM type determines a rational CM class function on each finite Galois subfield of `ℂ`
-containing the images of all embeddings of the CM algebra. Evaluating it on the restriction of
-a complex automorphism recovers the conjugacy-averaged overlap of the original type. This
-description determines the function on every such subfield and is compatible with refinement.
-The resulting element of CM⁰ on the absolute Galois group is `CMType.galoisAverageOverlap`.
+A CM type determines a rational CM class function on each finite Galois subfield of $`\mathbb{C}`
+containing the images of all embeddings of the CM algebra. Evaluating it on the restriction of a
+complex automorphism recovers the conjugacy-averaged overlap of the original type. This description
+determines the function on every such subfield and is compatible with refinement. The resulting
+element of CM⁰ on the absolute Galois group is
+{forward (full := TauCeti.CMType.galoisAverageOverlap)}`CMType.galoisAverageOverlap`.
 
 ## References
 
@@ -73,7 +77,7 @@ variable [Algebra ℚ E] [FiniteDimensional ℚ E]
 variable (Ω : Type*) [Field Ω] [Algebra ℚ Ω] [IsAlgClosure ℚ Ω] [Algebra Ω ℂ]
 
 /-- The averaged overlap determines a unique element of CM⁰ on the absolute Galois group.
-The embedding of the algebraic closure in `ℂ` fixes the restriction map and the complex
+The embedding of the algebraic closure in $`\mathbb{C}` fixes the restriction map and the complex
 conjugation. The algebra of the CM type may be a product. -/
 theorem existsUnique_averageOverlap_galois (Φ : CMType E) :
     ∃! a : CMClassFunction ℚ ((starRingAut : RingAut ℂ).toRatAlgEquiv.restrictNormal Ω),
@@ -114,7 +118,7 @@ noncomputable def galoisAverageOverlap (Φ : CMType E) :
     CMClassFunction ℚ ((starRingAut : RingAut ℂ).toRatAlgEquiv.restrictNormal Ω) :=
   (existsUnique_averageOverlap_galois Ω Φ).choose
 
-/-- Evaluate the absolute Galois overlap by lifting the automorphism to `ℂ`. -/
+/-- Evaluate the absolute Galois overlap by lifting the automorphism to $`\mathbb{C}`. -/
 @[simp]
 theorem galoisAverageOverlap_restrictNormal (Φ : CMType E) (σ : Gal(ℂ/ℚ)) :
     (galoisAverageOverlap Ω Φ).val.val (σ.restrictNormal Ω) = Φ.averageOverlap σ.toRingEquiv :=

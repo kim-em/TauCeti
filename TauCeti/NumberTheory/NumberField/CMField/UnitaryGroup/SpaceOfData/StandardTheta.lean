@@ -6,45 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ThetaFunctional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization of theta functionals on the standard space
 
-Let `W` be Weil data for a CM type of a CM field `E`, and let `FramedHermitianSpace.standard E n`
-be the standard hermitian space of rank `#n` with signs `1 : n → ℤˣ` and trivial adelic frame.
-Its rational vectors `Λ = E^n` split coordinatewise along any bijection `e : n₁ ⊕ n₂ ≃ n`, so
-`TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd` shows that any theta
-functional `θ` of `FramedHermitianSpace.standard E n` factors over `W.boxProd` with a
-unit-modulus constant (`TauCeti.WeilData.exists_norm_eq_one_apply_boxProd_standard`).
+Let $`W` be Weil data for a CM type of a CM field $`E`, and let
+{name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E` and
+$`n` be the standard hermitian space of rank $`\#n` with signs $`1 : n \to \mathbb{Z}^x` and trivial
+adelic frame. Its rational vectors $`\Lambda = E^n` split coordinatewise along any bijection
+$`e : n_1 \oplus n_2 \simeq n`, so
+{name}`TauCeti.ReproducingModel.IsThetaFunctional.exists_norm_eq_one_apply_boxProd` shows that any
+theta functional $`\theta` of
+{name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E` and
+$`n` factors over {name}`TauCeti.WeilData.boxProd` of $`W` with a unit-modulus constant
+({forward}`TauCeti.WeilData.exists_norm_eq_one_apply_boxProd_standard`).
 
-Inducting on `#n` by peeling off one coordinate at a time shows that `θ` agrees on all Heisenberg
-translates `ϱ(y) vac` of the vacuum with a unit-modulus multiple of the coordinatewise product of
-any rank-one theta functional `θ₁` of `FramedHermitianSpace.standard E k` (`#k = 1`). Rescaling
-by the inverse of that unit-modulus scalar yields a theta functional of
-`FramedHermitianSpace.standard E n` realizing the exact coordinatewise product.
+Inducting on $`\#n` by peeling off one coordinate at a time shows that $`\theta` agrees on all
+Heisenberg translates $`\varrho(y)\,\mathrm{vac}` of the vacuum with a unit-modulus multiple of the
+coordinatewise product of any rank-one theta functional $`\theta_1` of
+{name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E` and
+$`k` ($`\#k = 1`). Rescaling by the inverse of that unit-modulus scalar yields a theta functional
+of {name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E`
+and $`n` realizing the exact coordinatewise product.
 
 ## Main results
 
-* `TauCeti.WeilData.exists_norm_eq_one_apply_boxProd_standard`,
-  `TauCeti.WeilData.exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard_split`: theta
-  functionals of the standard space factor over any splitting `n₁ ⊕ n₂ ≃ n` with a unit-modulus
-  constant, both on `W.boxProd` and on Heisenberg translates of the vacuum.
-* `TauCeti.WeilData.exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard`: every theta
-  functional of `FramedHermitianSpace.standard E n` agrees on Heisenberg translates of the vacuum
-  with a unit-modulus multiple of the coordinatewise product of a rank-one theta functional.
-* `TauCeti.WeilData.exists_isThetaFunctional_standard_apply_dataHeisenbergRep_dataVacuum`:
-  existence of a theta functional of `FramedHermitianSpace.standard E n` whose values on
-  Heisenberg translates of the vacuum are the exact coordinatewise products of those of a rank-one
-  theta functional.
+* {forward}`TauCeti.WeilData.exists_norm_eq_one_apply_boxProd_standard`,
+  {forward}`TauCeti.WeilData.exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard_split`:
+  theta functionals of the standard space factor over any splitting $`n_1 \oplus n_2 \simeq n` with
+  a unit-modulus constant, both on {name}`TauCeti.WeilData.boxProd` of $`W` and on Heisenberg
+  translates of the vacuum.
+* {forward}`TauCeti.WeilData.exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard`: every
+  theta functional of
+  {name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E`
+  and $`n` agrees on Heisenberg translates of the vacuum with a unit-modulus multiple of the
+  coordinatewise product of a rank-one theta functional.
+* {forward}`TauCeti.WeilData.exists_isThetaFunctional_standard_apply_dataHeisenbergRep_dataVacuum`:
+  existence of a theta functional of
+  {name (full := TauCeti.FramedHermitianSpace.standard)}`FramedHermitianSpace.standard` of $`E`
+  and $`n` whose values on Heisenberg translates of the vacuum are the exact coordinatewise
+  products of those of a rank-one theta functional.
 
 ## Provenance
 
-Adapted from the rank-`n` product factorization of the canonical theta functional on standard
-spaces in `New.Parameters.intVacuum_finVec_eq_prod` in
-`grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary rank-one index types
-(`Fintype.card k = 1`) and parameterized theta functionals.
+Adapted from the rank-$`n` product factorization of the canonical theta functional on standard
+spaces in the source's integral-vacuum product lemma for finite vectors in
+[grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean][IntegralVacuum] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to arbitrary rank-one index types ({name}`Fintype.card` of $`k` equal to $`1`) and
+parameterized theta functionals.
+
+[IntegralVacuum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,9 +78,11 @@ open ReproducingModel
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Theta functionals of the standard space factor over any splitting** `e : n₁ ⊕ n₂ ≃ n`,
-with a unit-modulus constant: for theta functionals `θ`, `θ₁`, `θ₂` of the standard spaces on `n`,
-`n₁`, `n₂`, there is `u : ℂ` with `‖u‖ = 1` such that `θ(f₁ ⊠ f₂) = u * θ₁ f₁ * θ₂ f₂`. -/
+/-- *Theta functionals of the standard space factor over any splitting*
+$`e : n_1 \oplus n_2 \simeq n`, with a unit-modulus constant: for theta functionals {lean}`θ`,
+{lean}`θ₁`, {lean}`θ₂` of the standard spaces on {lean}`n`, {lean}`n₁`, {lean}`n₂`, there is
+$`u : \mathbb{C}` with $`\|u\| = 1` such that
+$`\theta(f_1 \boxtimes f_2) = u \cdot \theta_1(f_1) \cdot \theta_2(f_2)`. -/
 theorem exists_norm_eq_one_apply_boxProd_standard
     {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
     (e : n₁ ⊕ n₂ ≃ n)
@@ -100,8 +119,8 @@ theorem exists_norm_eq_one_apply_boxProd_standard
           Equiv.sumArrowEquivProdArrow_symm_apply_inl, Equiv.sumArrowEquivProdArrow_symm_apply_inr]
   exact hθ.exists_norm_eq_one_apply_boxProd Sum.elim_one_one.symm ψ hψ hθ₁ hθ₂
 
-/-- **Theta functionals of the standard space factor on vacuum translates over any splitting**
-`e : n₁ ⊕ n₂ ≃ n`, with a unit-modulus constant. -/
+/-- *Theta functionals of the standard space factor on vacuum translates over any splitting*
+$`e : n_1 \oplus n_2 \simeq n`, with a unit-modulus constant. -/
 theorem exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard_split
     {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
     (e : n₁ ⊕ n₂ ≃ n)
@@ -129,9 +148,9 @@ theorem exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard_split
   rw [← W.boxProd_dataVacuum (e := e) (s₁ := 1) (s₂ := 1) (hs := Sum.elim_one_one.symm),
     W.dataHeisenbergRep_boxProd, hbox]
 
-/-- Every theta functional `θ` of the standard space `FramedHermitianSpace.standard E n` agrees
-on Heisenberg translates of the vacuum with a unit-modulus multiple of the coordinatewise product
-of any rank-one theta functional `θ₁` of `FramedHermitianSpace.standard E k`. -/
+/-- Every theta functional {lean}`θ` of the standard space {lean}`FramedHermitianSpace.standard E n`
+agrees on Heisenberg translates of the vacuum with a unit-modulus multiple of the coordinatewise
+product of any rank-one theta functional {lean}`θ₁` of {lean}`FramedHermitianSpace.standard E k`. -/
 theorem exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard
     {k : Type*} [Fintype k] [DecidableEq k] (hk : Fintype.card k = 1)
     {ν₁ : Measure (((k → InfiniteAdeleRing E) × (k → 𝔸ᶠ[E])) ⧸
@@ -199,10 +218,10 @@ theorem exists_norm_eq_one_apply_dataHeisenbergRep_dataVacuum_standard
     rw [hsplit y, h1, h2, hprod', Fintype.prod_eq_mul_prod_subtype_ne _ i₀]
     ring
 
-/-- **Product theta functional on the standard space**: given a rank-one theta functional `θ₁` of
-`FramedHermitianSpace.standard E k` (`#k = 1`), there is a theta functional `θ` of
-`FramedHermitianSpace.standard E n` whose values on Heisenberg translates of the vacuum are the
-coordinatewise products of those of `θ₁`. -/
+/-- *Product theta functional on the standard space*: given a rank-one theta functional {lean}`θ₁`
+of {lean}`FramedHermitianSpace.standard E k` ($`\#k = 1`), there is a theta functional $`\theta` of
+{lean}`FramedHermitianSpace.standard E n` whose values on Heisenberg translates of the vacuum are
+the coordinatewise products of those of {lean}`θ₁`. -/
 theorem exists_isThetaFunctional_standard_apply_dataHeisenbergRep_dataVacuum
     {k : Type*} [Fintype k] [DecidableEq k] (hk : Fintype.card k = 1)
     {ν₁ : Measure (((k → InfiniteAdeleRing E) × (k → 𝔸ᶠ[E])) ⧸

@@ -8,25 +8,31 @@ module
 public import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.Continuous
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.BaseChange
 public import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the reflex norm on points over a topological ring
 
-Let `Φ` be a CM type on a number field `E` and `k ⊆ ℂ` a number field containing the reflex
-field. For a topological commutative `ℚ`-algebra `R`, the reflex norm on `R`-points
-`N_{k,Φ} : k ⊗_ℚ R → E ⊗_ℚ R` (`TauCeti.CMType.reflexNormBaseChange`), read on
-`R ⊗_ℚ k → R ⊗_ℚ E` by swapping the tensor factors, is continuous for the module topologies
-over `R`. Transported along continuous algebra equivalences `R ⊗_ℚ k ≃ A_k` and
-`R ⊗_ℚ E ≃ A_E`, it is therefore continuous on units `A_kˣ → A_Eˣ`; with `R` the adeles or the
-finite adeles of `ℚ`, this gives the continuity of the idelic reflex norms.
+Let $`\Phi` be a CM type on a number field $`E` and $`k \subseteq \mathbb{C}` a number field
+containing the reflex field. For a topological commutative $`\mathbb{Q}`-algebra $`R`, the reflex
+norm on $`R`-points $`N_{k,\Phi} : k \otimes_{\mathbb{Q}} R \to E \otimes_{\mathbb{Q}} R`
+({name}`TauCeti.CMType.reflexNormBaseChange`), read on
+$`R \otimes_{\mathbb{Q}} k \to R \otimes_{\mathbb{Q}} E` by swapping the tensor factors, is
+continuous for the module topologies over $`R`. Transported along continuous algebra equivalences
+$`R \otimes_{\mathbb{Q}} k \simeq A_k` and $`R \otimes_{\mathbb{Q}} E \simeq A_E`, it is therefore
+continuous on units $`A_k^x \to A_E^x`; with $`R` the adeles or the finite adeles of $`\mathbb{Q}`,
+this gives the continuity of the idelic reflex norms.
 
 ## Main results
 
-* `TauCeti.CMType.continuous_comm_reflexNormBaseChange_comm`: the swapped reflex norm on
-  `R`-points is continuous.
-* `TauCeti.CMType.continuous_units_map_reflexNormBaseChange`: the reflex norm on `R`-points,
-  transported along continuous algebra equivalences `R ⊗_ℚ k ≃ A_k` and `R ⊗_ℚ E ≃ A_E`, is
-  continuous on units `A_kˣ → A_Eˣ`.
+* {forward}`TauCeti.CMType.continuous_comm_reflexNormBaseChange_comm`: the swapped reflex norm on
+  $`R`-points is continuous.
+* {forward}`TauCeti.CMType.continuous_units_map_reflexNormBaseChange`: the reflex norm on
+  $`R`-points, transported along continuous algebra equivalences
+  $`R \otimes_{\mathbb{Q}} k \simeq A_k` and $`R \otimes_{\mathbb{Q}} E \simeq A_E`, is continuous
+  on units $`A_k^x \to A_E^x`.
 -/
 
 public section
@@ -41,9 +47,10 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ} [
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **Continuity of the reflex norm on `R`-points.** For a topological commutative `ℚ`-algebra
-`R`, the reflex norm `N_{k,Φ}` on `R`-points, read on `R ⊗_ℚ k → R ⊗_ℚ E` by swapping the tensor
-factors, is continuous for the module topologies over `R`. -/
+/-- *Continuity of the reflex norm on {lean}`R`-points.* For a topological commutative
+$`\mathbb{Q}`-algebra {lean}`R`, the reflex norm $`N_{k,\Phi}` on {lean}`R`-points, read on
+$`R \otimes_{\mathbb{Q}} k \to R \otimes_{\mathbb{Q}} E` by swapping the tensor factors, is
+continuous for the module topologies over {lean}`R`. -/
 theorem continuous_comm_reflexNormBaseChange_comm (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (R : Type*) [CommRing R] [Algebra ℚ R] [TopologicalSpace R] [IsTopologicalRing R]
     [TopologicalSpace (R ⊗[ℚ] k)] [IsModuleTopology R (R ⊗[ℚ] k)]
@@ -55,11 +62,13 @@ theorem continuous_comm_reflexNormBaseChange_comm (Φ : CMType E) (hk : Φ.refle
   rw [reflexNormBaseChange_eq_smulDetBaseChange Φ hk R V hV]
   exact continuous_comm_smulDetBaseChange_comm ℚ E k V R
 
-/-- **Continuity of the transported reflex norm on units.** For a topological commutative
-`ℚ`-algebra `R` and continuous `R`-algebra equivalences `ek : R ⊗_ℚ k ≃ Ak` and
-`eE : R ⊗_ℚ E ≃ AE` sending `1 ⊗ x` to the image of `x`, the reflex norm `N_{k,Φ}` on
-`R`-points, transported along `ek` and `eE` (with their tensor factors swapped by
-`AlgEquiv.ofCommRight`), is continuous on units `Akˣ → AEˣ`. -/
+/-- *Continuity of the transported reflex norm on units.* For a topological commutative
+$`\mathbb{Q}`-algebra {lean}`R` and continuous {lean}`R`-algebra equivalences
+$`\mathrm{ek} : R \otimes_{\mathbb{Q}} k \simeq \mathrm{Ak}` and
+$`\mathrm{eE} : R \otimes_{\mathbb{Q}} E \simeq \mathrm{AE}` sending $`1 \otimes x` to the image
+of $`x`, the reflex norm $`N_{k,\Phi}` on {lean}`R`-points, transported along {lean}`ek` and
+{lean}`eE` (with their tensor factors swapped by {name}`AlgEquiv.ofCommRight`), is continuous on
+units {lean}`Akˣ → AEˣ`. -/
 theorem continuous_units_map_reflexNormBaseChange (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (R : Type*) [CommRing R] [Algebra ℚ R] [TopologicalSpace R] [IsTopologicalRing R]
     [TopologicalSpace (R ⊗[ℚ] k)] [IsModuleTopology R (R ⊗[ℚ] k)]

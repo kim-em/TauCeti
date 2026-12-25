@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ConjFreeModulus
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.Modulus
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Residue.Factor
 
+set_option doc.verso true
+
 /-!
 # Refining the modulus of a named datum
 
@@ -18,9 +20,13 @@ vacuum, so inserting any real Fock vector gives the same datum before and after 
 
 ## Attribution
 
-Adapted from `New.modDatum_factor` in `grh/src/Lib/Weil/DualPair/KernelLaws.lean` of
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0, Copyright 2026 Anthropic, PBC). Here the residues are taken in `Ô / 𝔪 Ô`.
+Adapted from the source's lemma on factoring the modulus datum in
+[grh/src/Lib/Weil/DualPair/KernelLaws.lean][KernelLaws] of https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC). Here the residues are taken in $`\hat{O} / \mathfrak{m} \hat{O}`.
+
+[KernelLaws]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/KernelLaws.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -84,8 +90,8 @@ theorem schrodingerOp_integralBoxResidueLiftRange_factor (f : W.spaceOfData ε) 
     congrArg F (Subtype.ext hu)
   exact heq.symm.trans he
 
-/-- Pulling a function of residues back from `𝔪` to `𝔫` gives the same datum for every real
-Fock vector. -/
+/-- Pulling a function of residues back from {lean}`𝔪` to {lean}`𝔫` gives the same datum for every
+real Fock vector. -/
 theorem modDatum_factor [DecidableEq (InfinitePlace E)]
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum hn (fun x ↦ Ψ (Ideal.Quotient.factor (completedIdeal_mono E h) ∘ x)) v =

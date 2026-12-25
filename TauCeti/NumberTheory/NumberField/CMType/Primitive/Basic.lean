@@ -7,17 +7,20 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 public import Mathlib.FieldTheory.IntermediateField.Algebraic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive CM types
 
-A CM type `Φ` on a field `E` is induced from a subfield `F` when it is the type
-`TauCeti.CMType.induced` of a CM type `Φ₀` on `F`; the pair `(E, Φ)` is **primitive** when `Φ` is
-induced from no proper subfield. By the fibre criterion
-`TauCeti.CMType.exists_induced_algebraMap_eq_iff`, `Φ` is induced from `F` exactly when membership
-in `Φ` depends only on the restriction to `F`. Choosing a subfield of least degree from which
-`Φ` is induced gives a primitive pair inducing `Φ`
-(`TauCeti.CMType.exists_isPrimitive_induced_eq`).
+A CM type $`\Phi` on a field $`E` is induced from a subfield $`F` when it is the type
+{name}`TauCeti.CMType.induced` of a CM type $`\Phi_0` on $`F`; the pair $`(E, \Phi)` is *primitive*
+when $`\Phi` is induced from no proper subfield. By the fibre criterion
+{name}`TauCeti.CMType.exists_induced_algebraMap_eq_iff`, $`\Phi` is induced from $`F` exactly when
+membership in $`\Phi` depends only on the restriction to $`F`. Choosing a subfield of least degree
+from which $`\Phi` is induced gives a primitive pair inducing $`\Phi`
+({forward}`TauCeti.CMType.exists_isPrimitive_induced_eq`).
 
 A subfield from which a CM type is induced carries a CM type, so it is totally complex; inside a
 CM field it is therefore a CM subfield, and the definition here agrees with "induced from no
@@ -25,16 +28,16 @@ proper CM subfield".
 
 ## Main definitions
 
-* `TauCeti.CMType.IsPrimitive Φ`: `Φ` is induced from no proper subfield.
+* {forward_lean}`TauCeti.CMType.IsPrimitive Φ`: $`\Phi` is induced from no proper subfield.
 
 ## Main results
 
-* `TauCeti.CMType.exists_isPrimitive_induced_eq`: every CM type on a number field is induced from
-  a primitive CM type on a subfield.
+* {forward}`TauCeti.CMType.exists_isPrimitive_induced_eq`: every CM type on a number field is
+  induced from a primitive CM type on a subfield.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.11, and Proposition 1.9, p.12.
+* J. S. Milne, _Complex Multiplication_, §1, p.11, and Proposition 1.9, p.12.
 -/
 
 public section
@@ -47,8 +50,9 @@ section Primitive
 
 variable {E : Type*} [Field E] [CharZero E]
 
-/-- A CM type `Φ` on a field `E` of characteristic zero is **primitive** when it is induced from
-no proper subfield: whenever `Φ` is induced from a CM type on a subfield `F`, then `F = E`. -/
+/-- A CM type {lean}`Φ` on a field {lean}`E` of characteristic zero is *primitive* when it is
+induced from no proper subfield: whenever {lean}`Φ` is induced from a CM type on a subfield $`F`,
+then $`F = E`. -/
 def IsPrimitive (Φ : CMType E) : Prop :=
   ∀ F : IntermediateField ℚ E, (∃ Φ₀ : CMType F, Φ₀.induced (algebraMap F E) = Φ) → F = ⊤
 
@@ -66,8 +70,8 @@ theorem exists_induced_top_eq (Φ : CMType E) :
 
 variable [NumberField E]
 
-/-- **Every CM type is induced from a primitive one.** A CM type `Φ` on a number field `E` is
-induced from a primitive CM type `Φ₀` on a subfield `F`. -/
+/-- *Every CM type is induced from a primitive one.* A CM type {lean}`Φ` on a number field {lean}`E`
+is induced from a primitive CM type $`\Phi_0` on a subfield $`F`. -/
 theorem exists_isPrimitive_induced_eq (Φ : CMType E) :
     ∃ (F : IntermediateField ℚ E) (Φ₀ : CMType F),
       Φ₀.induced (algebraMap F E) = Φ ∧ Φ₀.IsPrimitive := by

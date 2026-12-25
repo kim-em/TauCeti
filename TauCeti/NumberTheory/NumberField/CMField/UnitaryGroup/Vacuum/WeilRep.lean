@@ -11,69 +11,89 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.Proje
 import TauCeti.MeasureTheory.Group.OpenSubgroup.FiniteQuotient
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FinImageApprox
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Weil representation on the vacuum projections and the finite part
 
-Let `E` be a CM field with Weil data, containing a primitive fourth and a primitive seventh root
-of unity, let `s` be signs on a finite set `n`, and let `ω_V` be the adelic Weil representation of
-`G(s)` on the space of data `𝒮(V)` (`TauCeti.WeilData.dataWeilRep`). Write `ϱ_f` for the finite
-Heisenberg operators, `vac` for the vacuum, `P^S` for the vacuum projection above a set `S` of
-finite places (`TauCeti.WeilData.projOn`), `pr_∞` for the real projection, `𝒮_f(V)` for the
-finite part, `Δ_f` for the finite multiplier, `Ôⁿ` for the integral vectors and `K₀` for the
-integral subgroup of the finite unitary group `G_f`. An element `g ∈ G_f` acts as `(1, g) ∈ G(s)`.
+Let $`E` be a CM field with Weil data, containing a primitive fourth and a primitive seventh root of
+unity, let $`s` be signs on a finite set $`n`, and let $`\omega_V` be the adelic Weil representation
+of $`G(s)` on the space of data $`\mathcal{S}(V)` ({name}`TauCeti.WeilData.dataWeilRep`). Write
+$`\varrho_f` for the finite Heisenberg operators, $`\operatorname{vac}` for the vacuum, $`P^S` for
+the vacuum projection above a set $`S` of finite places ({name}`TauCeti.WeilData.projOn`),
+$`pr_{\infty}` for the real projection, $`\mathcal{S}_f(V)` for the finite part, $`\Delta_f` for the
+finite multiplier, $`\hat{O}^n` for the integral vectors and $`K_0` for the integral subgroup of the
+finite unitary group $`G_f`. An element $`g \in G_f` acts as $`(1, g) \in G(s)`.
 
-`ω_V(g)` moves the finite Heisenberg operators: `ω_V(g) ϱ_f(z) = ϱ_f(g_f z) ω_V(g)`
-(`TauCeti.WeilData.dataWeilRep_finHeisenbergOp`). If `g_w` is integral at every place `w ∈ S`,
-then `g_f` permutes the integral vectors above `S ∪ conj S` averaged by `P^S`, so `ω_V(g)` commutes
-with `P^S`. If `g ∈ G_f` is `1` outside `S ∪ conj S`, then on the image of `P^S` the compression
-`P^S ω_V(g)` is computed through the vacuum: it is the scalar `(conj Δ_f(g))⁻¹ = Δ_f(g⁻¹)⁻¹`. If
-moreover `g ∈ K₀`, then `ω_V(g)` itself acts trivially on the image of `P^S`.
+$`\omega_V(g)` moves the finite Heisenberg operators:
+$`\omega_V(g) \varrho_f(z) = \varrho_f(g_f z) \omega_V(g)`
+({name}`TauCeti.WeilData.dataWeilRep_finHeisenbergOp`). If $`g_w` is integral at every place
+$`w \in S`, then $`g_f` permutes the integral vectors above $`S \cup \operatorname{conj}(S)`
+averaged by $`P^S`, so $`\omega_V(g)` commutes with $`P^S`. If $`g \in G_f` is $`1` outside
+$`S \cup \operatorname{conj}(S)`, then on the image of $`P^S` the compression $`P^S \omega_V(g)` is
+computed through the vacuum: it is the scalar
+$`(\operatorname{conj} \Delta_f(g))^{-1} = \Delta_f(g^{-1})^{-1}`. If moreover $`g \in K_0`, then
+$`\omega_V(g)` itself acts trivially on the image of $`P^S`.
 
-Averaging over `y ∈ Ôⁿ` gives `ω_V(g) vac = Δ_f(g) · ∫_{Ôⁿ} ϱ_f(g y) vac`, and the integrand only
-depends on the class of `y` modulo `Ôⁿ ∩ g⁻¹Ôⁿ`, so
-`ω_V(g) vac = (Δ_f(g) / |Δ_f(g)|²) · Σ_q ϱ_f(g y_q) vac` over representatives `y_q` of
-`Ôⁿ / (Ôⁿ ∩ g⁻¹Ôⁿ)`. Hence `𝒮_f(V)` is stable under `G_f`, its vectors are fixed by a
-neighbourhood of `1` in `G_f`, and a vector of `𝒮_f(V)` fixed by every `ϱ_f(g y)`, `y ∈ Ôⁿ`, is a
-multiple of `ω_V(g) vac`.
+Averaging over $`y \in \hat{O}^n` gives
+$`\omega_V(g) \operatorname{vac} = \Delta_f(g) \cdot \int_{\hat{O}^n} \varrho_f(g y) \operatorname{vac}`,
+and the integrand only depends on the class of $`y` modulo $`\hat{O}^n \cap g^{-1}\hat{O}^n`, so
+$`\omega_V(g) \operatorname{vac} = (\Delta_f(g) / |\Delta_f(g)|^2) \cdot \sum_q \varrho_f(g y_q) \operatorname{vac}`
+over representatives $`y_q` of $`\hat{O}^n / (\hat{O}^n \cap g^{-1}\hat{O}^n)`. Hence
+$`\mathcal{S}_f(V)` is stable under $`G_f`, its vectors are fixed by a neighbourhood of $`1` in
+$`G_f`, and a vector of $`\mathcal{S}_f(V)` fixed by every $`\varrho_f(g y)`, $`y \in \hat{O}^n`, is
+a multiple of $`\omega_V(g) \operatorname{vac}`.
 
 ## Main results
 
-* `TauCeti.WeilData.dataWeilRep_projOn`: `ω_V(g) P^S = P^S ω_V(g)` if `g_w ∈ GL_n(𝒪_w)` for
-  every `w ∈ S`.
-* `TauCeti.WeilData.projOn_dataWeilRep_ofFinite`: if `g ∈ G_f` is `1` outside `S ∪ conj S` and
-  `P^S f = f`, then `P^S ω_V(g) f = (conj Δ_f(g))⁻¹ · f`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_eq_self`: if moreover `g ∈ K₀`, then `ω_V(g) f = f`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_dataVacuum_eq_self_of_mem_integralAdelicUnitaryGroup`:
-  `K₀` fixes the vacuum.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_dataVacuum_eq_finsum`: `ω_V(g) vac` as a sum over
-  `Ôⁿ / (Ôⁿ ∩ g⁻¹Ôⁿ)`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum`:
-  `ω_V(g) (ϱ_f(x) (c • vac))` as `Δ_f(g⁻¹)⁻¹ • ϱ_f(g x) (Σ_q ϱ_f(g (r q)) (c • vac))`.
-* `TauCeti.WeilData.dataWeilRep_ofFinite_mem_finitePart`,
-  `TauCeti.WeilData.eventually_dataWeilRep_ofFinite_eq_self`,
-  `TauCeti.WeilData.exists_eq_smul_dataWeilRep_ofFinite_dataVacuum`: `𝒮_f(V)` is stable under
-  `G_f`, its vectors are smooth, and the vectors fixed by `ϱ_f(g Ôⁿ)` are multiples of
-  `ω_V(g) vac`.
+* {forward}`TauCeti.WeilData.dataWeilRep_projOn`: $`\omega_V(g) P^S = P^S \omega_V(g)` if
+  $`g_w \in \operatorname{GL}_n(\mathcal{O}_w)` for every $`w \in S`.
+* {forward}`TauCeti.WeilData.projOn_dataWeilRep_ofFinite`: if $`g \in G_f` is $`1` outside
+  $`S \cup \operatorname{conj}(S)` and $`P^S f = f`, then
+  $`P^S \omega_V(g) f = (\operatorname{conj} \Delta_f(g))^{-1} \cdot f`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_eq_self`: if moreover $`g \in K_0`, then
+  $`\omega_V(g) f = f`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_dataVacuum_eq_self_of_mem_integralAdelicUnitaryGroup`:
+  $`K_0` fixes the vacuum.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_dataVacuum_eq_finsum`:
+  $`\omega_V(g) \operatorname{vac}` as a sum over $`\hat{O}^n / (\hat{O}^n \cap g^{-1}\hat{O}^n)`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum`:
+  $`\omega_V(g) (\varrho_f(x) (c \bullet \operatorname{vac}))` as
+  $`\Delta_f(g^{-1})^{-1} \bullet \varrho_f(g x) \left(\sum_q \varrho_f(g (r(q))) (c \bullet \operatorname{vac})\right)`.
+* {forward}`TauCeti.WeilData.dataWeilRep_ofFinite_mem_finitePart`,
+  {forward}`TauCeti.WeilData.eventually_dataWeilRep_ofFinite_eq_self`,
+  {forward}`TauCeti.WeilData.exists_eq_smul_dataWeilRep_ofFinite_dataVacuum`: $`\mathcal{S}_f(V)` is
+  stable under $`G_f`, its vectors are smooth, and the vectors fixed by $`\varrho_f(g \hat{O}^n)`
+  are multiples of $`\omega_V(g) \operatorname{vac}`.
 
 ## Attribution
 
-Ported from `New.Space.omega_projOn`, `New.Space.projOn_omega`,
-`New.Space.omega_eq_self_of_mem_stdLevel`, `New.Space.omega_vacElem_sum`,
-`New.Space.omega_mem_finitePart`, `New.Space.exists_eq_smul_omega_vacElem` and
-`New.Space.eventually_omega_eq_self`, with their auxiliary lemmas, in
-`src/Lib/Weil/Construction/VacuumProjections.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). There `ω` integral at `S` commutes with `P^S`
-through the component of `g` on `S ∪ conj S`; here through the cut of `g_f` along `S ∪ conj S`
-(`TauCeti.finiteAdelicUnitaryGroup.cut`), and the sum over the cosets is computed with
-`MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum`.
+Ported from the source's lemma that $`\omega` commutes with the vacuum projection, its lemma
+computing the vacuum projection of $`\omega`, its lemma that $`\omega` acts trivially at the
+standard level, its sum formula for $`\omega` on the vacuum, its lemma that $`\omega` preserves the
+finite part, its lemma that fixed vectors are multiples of the moved vacuum and its lemma that
+$`\omega` is eventually trivial near $`1`, with their auxiliary lemmas, in
+[src/Lib/Weil/Construction/VacuumProjections.lean][VacuumProjections] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There $`\omega` integral at $`S` commutes with $`P^S` through
+the component of $`g` on $`S \cup \operatorname{conj}(S)`; here through the cut of $`g_f` along
+$`S \cup \operatorname{conj}(S)` ({name}`TauCeti.finiteAdelicUnitaryGroup.cut`), and the sum over
+the cosets is computed with {name}`MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum`.
 
-`dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum` is adapted from
-`New.Parameters.omega_finHeisenbergOp_intVacuum` in
-`grh/src/New/Derivatives/Vacuum/JetIntegrality.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized from the integral vacuum to any scalar multiple `c • W.dataVacuum s`.
+{forward (full := TauCeti.WeilData.dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum)}`dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum`
+is adapted from the source's lemma on $`\omega` applied to a Heisenberg translate of the integral
+vacuum in [grh/src/New/Derivatives/Vacuum/JetIntegrality.lean][JetIntegrality] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from the integral vacuum to any scalar multiple $`c`
+times {name}`TauCeti.WeilData.dataVacuum` of $`W` and $`s`.
+
+[VacuumProjections]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/VacuumProjections.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[JetIntegrality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/JetIntegrality.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -92,14 +112,15 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
 
 local notation3 "Ôⁿ" => piIntegralAdeles (𝓞 E) E n
 
-/-! ### `ω_V` and the vacuum projections -/
+/-! ### $`\omega_V` and the vacuum projections -/
 
 variable {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
 include h₄ h₇
 
-/-- **`ω_V` commutes with the vacuum projections at integral places**: if `g_w ∈ GL_n(𝒪_w)` for
-every `w ∈ S`, then `ω_V(g) P^S = P^S ω_V(g)`. -/
+/-- *$`\omega_V` commutes with the vacuum projections at integral places*: if
+$`g_w \in \operatorname{GL}_n(\mathcal{O}_w)` for every $`w \in S`, then
+$`\omega_V(g) P^S = P^S \omega_V(g)`. -/
 theorem dataWeilRep_projOn {S : Set (HeightOneSpectrum (𝓞 E))} {g : adelicUnitaryGroup E s}
     (hg : adelicUnitaryGroup.finitePart E s g ∈ finiteAdelicUnitaryGroup.integralOn E n S)
     (f : W.spaceOfData s) :
@@ -132,7 +153,9 @@ theorem dataWeilRep_projOn {S : Set (HeightOneSpectrum (𝓞 E))} {g : adelicUni
     (Homeomorph.smul (α := n → 𝔸ᶠ[E]) (k : GL n 𝔸ᶠ[E])).measurableEmbedding
     (fun y ↦ W.finHeisenbergOp s (projectPlaces T y) (W.dataWeilRep s h₄ h₇ g f)) _
 
-/-- If `g ∈ G_f` is `1` outside `S ∪ conj S`, then `P^S ω_V(g) vac = (conj Δ_f(g))⁻¹ · vac`. -/
+/-- If $`g \in G_f` is $`1` outside $`S \cup \operatorname{conj}(S)`, then
+$`P^S \omega_V(g) \operatorname{vac} = (\operatorname{conj} \Delta_f(g))^{-1} \cdot \operatorname{vac}`.
+-/
 theorem projOn_dataWeilRep_ofFinite_dataVacuum {S : Set (HeightOneSpectrum (𝓞 E))}
     {g : finiteAdelicUnitaryGroup E n}
     (hg : g ∈ finiteAdelicUnitaryGroup.supportedOn E n (S ∪ conjPlace ⁻¹' S)) :
@@ -168,8 +191,10 @@ theorem projOn_dataWeilRep_ofFinite_dataVacuum {S : Set (HeightOneSpectrum (𝓞
     projOn_union, hcompl, hreal] at h
   exact h.symm
 
-/-- **The action on the image of a vacuum projection**: if `g ∈ G_f` is `1` outside `S ∪ conj S`
-and `P^S f = f`, then `P^S ω_V(g) f = (conj Δ_f(g))⁻¹ · f`, where `conj Δ_f(g) = Δ_f(g⁻¹)`. -/
+/-- *The action on the image of a vacuum projection*: if $`g \in G_f` is $`1` outside
+$`S \cup \operatorname{conj}(S)` and $`P^S f = f`, then
+$`P^S \omega_V(g) f = (\operatorname{conj} \Delta_f(g))^{-1} \cdot f`, where
+$`\operatorname{conj} \Delta_f(g) = \Delta_f(g^{-1})`. -/
 theorem projOn_dataWeilRep_ofFinite {S : Set (HeightOneSpectrum (𝓞 E))}
     {g : finiteAdelicUnitaryGroup E n}
     (hg : g ∈ finiteAdelicUnitaryGroup.supportedOn E n (S ∪ conjPlace ⁻¹' S))
@@ -196,8 +221,8 @@ theorem projOn_dataWeilRep_ofFinite {S : Set (HeightOneSpectrum (𝓞 E))}
     W.projOn_finHeisenbergOp_of_projectPlaces_eq_zero hy,
     projOn_dataWeilRep_ofFinite_dataVacuum W h₄ h₇ hg, map_smul, map_smul]
 
-/-- **Integral elements act trivially on the image of a vacuum projection**: if `g ∈ K₀` is `1`
-outside `S ∪ conj S` and `P^S f = f`, then `ω_V(g) f = f`. -/
+/-- *Integral elements act trivially on the image of a vacuum projection*: if $`g \in K_0` is $`1`
+outside $`S \cup \operatorname{conj}(S)` and $`P^S f = f`, then $`\omega_V(g) f = f`. -/
 theorem dataWeilRep_ofFinite_eq_self {S : Set (HeightOneSpectrum (𝓞 E))}
     {g : finiteAdelicUnitaryGroup E n}
     (hg : g ∈ finiteAdelicUnitaryGroup.supportedOn E n (S ∪ conjPlace ⁻¹' S))
@@ -215,7 +240,8 @@ theorem dataWeilRep_ofFinite_eq_self {S : Set (HeightOneSpectrum (𝓞 E))}
         rw [W.projOn_dataWeilRep_ofFinite h₄ h₇ hg hf, W.finMultiplier_eq_one_of_mem hk, map_one,
           inv_one, one_smul]
 
-/-- **`K₀` fixes the vacuum**: `ω_V(g) vac = vac` for `g ∈ K₀`. -/
+/-- *$`K_0` fixes the vacuum*: $`\omega_V(g) \operatorname{vac} = \operatorname{vac}` for
+$`g \in K_0`. -/
 theorem dataWeilRep_ofFinite_dataVacuum_eq_self_of_mem_integralAdelicUnitaryGroup
     {g : finiteAdelicUnitaryGroup E n} (hg : g ∈ integralAdelicUnitaryGroup E n) :
     W.dataWeilRep s h₄ h₇ (adelicUnitaryGroup.ofFinite E s g) (W.dataVacuum s) = W.dataVacuum s :=
@@ -225,8 +251,9 @@ theorem dataWeilRep_ofFinite_dataVacuum_eq_self_of_mem_integralAdelicUnitaryGrou
 
 /-! ### The moved vacuum -/
 
-/-- **The moved vacuum as a mean**: `ω_V(g) vac = Δ_f(g) · ∫_{Ôⁿ} ϱ_f(g y) vac dλ(y)` for
-`g ∈ G_f`. -/
+/-- *The moved vacuum as a mean*:
+$`\omega_V(g) \operatorname{vac} = \Delta_f(g) \cdot \int_{\hat{O}^n} \varrho_f(g y) \operatorname{vac} \, d\lambda(y)`
+for $`g \in G_f`. -/
 theorem dataWeilRep_ofFinite_dataVacuum_eq_integral (g : finiteAdelicUnitaryGroup E n) :
     W.dataWeilRep s h₄ h₇ (adelicUnitaryGroup.ofFinite E s g) (W.dataVacuum s) =
       W.finMultiplier (g : GL n 𝔸ᶠ[E]) •
@@ -247,9 +274,10 @@ theorem dataWeilRep_ofFinite_dataVacuum_eq_integral (g : finiteAdelicUnitaryGrou
   rw [Set.univ_union, projectPlaces_univ, dataWeilRep_finHeisenbergOp,
     adelicUnitaryGroup.finitePart_ofFinite, map_inv, dataWeilRep_dataWeilRep_inv]
 
-/-- **The moved vacuum as a sum over a finite quotient**: for `g ∈ G_f` and representatives
-`r q ∈ Ôⁿ` of the classes `q ∈ Ôⁿ / (Ôⁿ ∩ g⁻¹Ôⁿ)`,
-`ω_V(g) vac = (Δ_f(g) / |Δ_f(g)|²) · Σ_q ϱ_f(g (r q)) vac`. -/
+/-- *The moved vacuum as a sum over a finite quotient*: for $`g \in G_f` and representatives
+$`r(q) \in \hat{O}^n` of the classes $`q \in \hat{O}^n / (\hat{O}^n \cap g^{-1}\hat{O}^n)`,
+$`\omega_V(g) \operatorname{vac} = (\Delta_f(g) / |\Delta_f(g)|^2) \cdot \sum_q \varrho_f(g (r(q))) \operatorname{vac}`.
+-/
 theorem dataWeilRep_ofFinite_dataVacuum_eq_finsum (g : finiteAdelicUnitaryGroup E n)
     {r : Ôⁿ ⧸ (Ôⁿ.comap
       ((g : GL n 𝔸ᶠ[E]) : Matrix n n 𝔸ᶠ[E]).mulVecLin.toAddMonoidHom).addSubgroupOf Ôⁿ → Ôⁿ}
@@ -310,9 +338,11 @@ theorem dataWeilRep_ofFinite_dataVacuum_eq_finsum (g : finiteAdelicUnitaryGroup 
     Complex.ofReal_natCast, div_mul_cancel₀ _
       (Nat.cast_ne_zero.2 (finiteAdelicUnitaryGroup.relIndexLattice_ne_zero g))]
 
-/-- **The Weil operator on a Heisenberg translate of a scaled vacuum**: for `g ∈ G_f`,
-`x ∈ 𝔸_fⁿ`, `c ∈ ℂ`, and representatives `r q ∈ Ôⁿ` of the classes `q ∈ Ôⁿ / (Ôⁿ ∩ g⁻¹Ôⁿ)`,
-`ω_V(g) (ϱ_f(x) (c • vac)) = Δ_f(g⁻¹)⁻¹ • ϱ_f(g x) (Σ_q ϱ_f(g (r q)) (c • vac))`. -/
+/-- *The Weil operator on a Heisenberg translate of a scaled vacuum*: for $`g \in G_f`,
+$`x \in \mathbb{A}_f^n`, $`c \in \mathbb{C}`, and representatives $`r(q) \in \hat{O}^n` of the
+classes $`q \in \hat{O}^n / (\hat{O}^n \cap g^{-1}\hat{O}^n)`,
+$`\omega_V(g) (\varrho_f(x) (c \bullet \operatorname{vac})) = \Delta_f(g^{-1})^{-1} \bullet \varrho_f(g x) \left(\sum_q \varrho_f(g (r(q))) (c \bullet \operatorname{vac})\right)`.
+-/
 theorem dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum
     (g : finiteAdelicUnitaryGroup E n) (x : n → 𝔸ᶠ[E]) (c : ℂ)
     {r : Ôⁿ ⧸ (Ôⁿ.comap
@@ -348,8 +378,8 @@ theorem dataWeilRep_ofFinite_finHeisenbergOp_smul_dataVacuum_eq_finsum
 
 /-! ### The finite part -/
 
-/-- **The finite part is stable under `G_f`**: `ω_V(g) f ∈ 𝒮_f(V)` for `g ∈ G_f` and
-`f ∈ 𝒮_f(V)`. -/
+/-- *The finite part is stable under $`G_f`*: $`\omega_V(g) f \in \mathcal{S}_f(V)` for $`g \in G_f`
+and $`f \in \mathcal{S}_f(V)`. -/
 theorem dataWeilRep_ofFinite_mem_finitePart (g : finiteAdelicUnitaryGroup E n)
     {f : W.spaceOfData s} (hf : f ∈ W.finitePart s) :
     W.dataWeilRep s h₄ h₇ (adelicUnitaryGroup.ofFinite E s g) f ∈ W.finitePart s := by
@@ -369,8 +399,8 @@ theorem dataWeilRep_ofFinite_mem_finitePart (g : finiteAdelicUnitaryGroup E n)
     dataWeilRep_finHeisenbergOp]
   exact W.finHeisenbergOp_mem_finitePart s _ hvac
 
-/-- **The vectors of the finite part are smooth**: for `f ∈ 𝒮_f(V)`, `ω_V(k) f = f` for all `k`
-in a neighbourhood of `1` in `G_f`. -/
+/-- *The vectors of the finite part are smooth*: for $`f \in \mathcal{S}_f(V)`, $`\omega_V(k) f = f`
+for all $`k` in a neighbourhood of $`1` in $`G_f`. -/
 theorem eventually_dataWeilRep_ofFinite_eq_self {f : W.spaceOfData s} (hf : f ∈ W.finitePart s) :
     ∀ᶠ k in 𝓝 (1 : finiteAdelicUnitaryGroup E n),
       W.dataWeilRep s h₄ h₇ (adelicUnitaryGroup.ofFinite E s k) f = f := by
@@ -400,9 +430,9 @@ theorem eventually_dataWeilRep_ofFinite_eq_self {f : W.spaceOfData s} (hf : f �
     filter_upwards [hf] with k hk
     rw [map_smul, hk]
 
-/-- **Vectors fixed by a moved lattice are multiples of the moved vacuum**: if `f ∈ 𝒮_f(V)` is
-fixed by `ϱ_f(g y)` for every `y ∈ Ôⁿ`, where `g ∈ G_f`, then `f = c · ω_V(g) vac` for some
-`c ∈ ℂ`. -/
+/-- *Vectors fixed by a moved lattice are multiples of the moved vacuum*: if
+$`f \in \mathcal{S}_f(V)` is fixed by $`\varrho_f(g y)` for every $`y \in \hat{O}^n`, where
+$`g \in G_f`, then $`f = c \cdot \omega_V(g) \operatorname{vac}` for some $`c \in \mathbb{C}`. -/
 theorem exists_eq_smul_dataWeilRep_ofFinite_dataVacuum {g : finiteAdelicUnitaryGroup E n}
     {f : W.spaceOfData s} (hf : f ∈ W.finitePart s)
     (hfix : ∀ y ∈ Ôⁿ, W.finHeisenbergOp s (g • y) f = f) :

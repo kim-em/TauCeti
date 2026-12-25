@@ -9,63 +9,86 @@ public import Mathlib.RingTheory.DedekindDomain.Different
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummation.Basic
 import Mathlib.LinearAlgebra.Complex.Determinant
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean dual of an ideal lattice is its trace dual
 
-The mixed space `mixedSpace K = ℝ^r₁ × ℂ^r₂` of a number field `K` carries two pairings: the
-Euclidean pairing `mixedInner`, in which a complex coordinate counts once and which is positive
-definite, and the trace form `Tr_{K/ℚ} (x y)`, which is defined on `K` and is not positive at a
-complex place. The linear automorphism `traceToEuclidean K`, the identity on the real coordinates
-and `z ↦ 2 conj z` on the complex coordinates, converts one into the other: for `x y : K`,
+The mixed space $`\operatorname{mixedSpace}(K) = \mathbb{R}^r_1 \times \mathbb{C}^r_2` of a number
+field $`K` carries two pairings: the Euclidean pairing
+{forward_lean (ns := TauCeti.NumberField.mixedEmbedding)}`mixedInner`, in which a complex coordinate
+counts once and which is positive definite, and the trace form
+$`\operatorname{Tr}_{K/\mathbb{Q}} (x y)`, which is defined on $`K` and is not positive at a complex
+place. The linear automorphism
+{forward (full := TauCeti.NumberField.mixedEmbedding.traceToEuclidean)}`traceToEuclidean` applied to
+$`K`, the identity on the real coordinates and $`z \mapsto 2 \operatorname{conj}(z)` on the complex
+coordinates, converts one into the other: for $`x, y \in K`,
 
-`mixedInner K (σ x) (traceToEuclidean K (σ y)) = Tr_{K/ℚ} (x y)`
+$`\operatorname{mixedInner}(K, \sigma(x), \operatorname{traceToEuclidean}(K, \sigma(y))) = \operatorname{Tr}_{K/\mathbb{Q}}(x(y))`
 
-(`mixedInner_mixedEmbedding_traceToEuclidean`), where `σ = mixedEmbedding K`.
+({forward (full := TauCeti.NumberField.mixedEmbedding.mixedInner_mixedEmbedding_traceToEuclidean)}`mixedInner_mixedEmbedding_traceToEuclidean`),
+where $`\sigma = \operatorname{mixedEmbedding}(K)`.
 
-Consequently the Euclidean dual `mixedDual K σ(I)` of the lattice of a fractional ideal `I` is the
-lattice of its trace dual `I^∨ = FractionalIdeal.dual ℤ ℚ I`, which is `(I 𝔡)⁻¹` for the different
-`𝔡` of `K` (Mathlib's `FractionalIdeal.dual_eq_mul_inv`), moved by `traceToEuclidean K`
-(`mixedDual_idealLattice`). One complex coordinate of `traceToEuclidean K` has real determinant
-`-4` (`det_traceToEuclidean`), so comparing covolumes gives
-`covol σ(I^∨) = 4^(-r₂) covol σ(I)⁻¹` (`covolume_idealLattice_dual`). This is the form in which
-the dual lattice enters the theta transformation of Hecke's proof of the functional equation of
-the Dedekind zeta function.
+Consequently the Euclidean dual $`\operatorname{mixedDual}(K, \sigma(I))` of the lattice of a
+fractional ideal $`I` is the lattice of its trace dual $`I^\vee`, given by
+{name}`FractionalIdeal.dual` over $`\mathbb{Z}` and $`\mathbb{Q}` applied to $`I`, which is
+$`(I \mathfrak{d})^{-1}` for the different $`\mathfrak{d}` of $`K` (Mathlib's
+{name}`FractionalIdeal.dual_eq_mul_inv`), moved by
+{forward (full := TauCeti.NumberField.mixedEmbedding.traceToEuclidean)}`traceToEuclidean` applied to
+$`K`
+({forward (full := TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice)}`mixedDual_idealLattice`).
+One complex coordinate of
+{forward (full := TauCeti.NumberField.mixedEmbedding.traceToEuclidean)}`traceToEuclidean` applied to
+$`K` has real determinant $`-4`
+({forward (full := TauCeti.NumberField.mixedEmbedding.det_traceToEuclidean)}`det_traceToEuclidean`),
+so comparing covolumes gives
+$`\operatorname{covol}(\sigma(I^\vee)) = 4^{-r_2} \operatorname{covol}(\sigma(I))^{-1}`
+({forward (full := TauCeti.NumberField.mixedEmbedding.covolume_idealLattice_dual)}`covolume_idealLattice_dual`).
+This is the form in which the dual lattice enters the theta transformation of Hecke's proof of the
+functional equation of the Dedekind zeta function.
 
 ## Main definitions
 
-* `TauCeti.NumberField.mixedEmbedding.traceToEuclidean`: the identity on the real coordinates and
-  `z ↦ 2 conj z` on the complex coordinates of the mixed space.
+* {forward}`TauCeti.NumberField.mixedEmbedding.traceToEuclidean`: the identity on the real
+  coordinates and $`z \mapsto 2 \operatorname{conj}(z)` on the complex coordinates of the mixed
+  space.
 
 ## Main statements
 
-* `TauCeti.NumberField.mixedEmbedding.mixedInner_mixedEmbedding_traceToEuclidean`:
-  `mixedInner K (σ x) (traceToEuclidean K (σ y)) = Tr_{K/ℚ} (x y)`.
-* `TauCeti.NumberField.mixedEmbedding.mixedInner_traceToEuclidean_comm`: `traceToEuclidean K` is
-  symmetric for `mixedInner`.
-* `exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast` (in
-  `TauCeti.NumberField.mixedEmbedding`): a point `y` of the mixed space whose pairings
-  `mixedInner K y (traceToEuclidean K (σ b))`, `b ∈ K`, are all rational is `σ a` for some `a ∈ K`.
-* `TauCeti.NumberField.mixedEmbedding.normAtPlace_traceToEuclidean`: it multiplies the absolute
-  value at `w` by `mult w`.
-* `TauCeti.NumberField.mixedEmbedding.det_traceToEuclidean`: its determinant is `(-4) ^ r₂`.
-* `TauCeti.NumberField.mixedEmbedding.comap_mixedDual_idealLattice`,
-  `TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`: the Euclidean dual of `σ(I)` is
-  `traceToEuclidean K` applied to `σ(I^∨)`.
-* `TauCeti.NumberField.mixedEmbedding.idealLatticeEquivMixedDual`: the same identification as a
-  bijection `σ(I^∨) ≃ mixedDual K σ(I)`.
-* `TauCeti.NumberField.mixedEmbedding.covolume_idealLattice_dual`:
-  `covol σ(I^∨) = (4 ^ r₂)⁻¹ * covol σ(I)⁻¹`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner_mixedEmbedding_traceToEuclidean`:
+  $`\operatorname{mixedInner}(K, \sigma(x), \operatorname{traceToEuclidean}(K, \sigma(y))) = \operatorname{Tr}_{K/\mathbb{Q}}(x(y))`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.mixedInner_traceToEuclidean_comm`:
+  {forward (full := TauCeti.NumberField.mixedEmbedding.traceToEuclidean)}`traceToEuclidean` applied
+  to $`K` is symmetric for {forward_lean (ns := TauCeti.NumberField.mixedEmbedding)}`mixedInner`.
+* {forward (full := TauCeti.NumberField.mixedEmbedding.exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast)}`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast`
+  (in the namespace TauCeti.NumberField.mixedEmbedding): a point $`y` of the mixed space whose
+  pairings $`\operatorname{mixedInner}(K, y, \operatorname{traceToEuclidean}(K, \sigma(b)))`,
+  $`b \in K`, are all rational is $`\sigma a` for some $`a \in K`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.normAtPlace_traceToEuclidean`: it multiplies the
+  absolute value at $`w` by $`\operatorname{mult}(w)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.det_traceToEuclidean`: its determinant is
+  $`(-4)^r_2`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.comap_mixedDual_idealLattice`,
+  {forward}`TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`: the Euclidean dual of
+  $`\sigma(I)` is $`\operatorname{traceToEuclidean}(K)` applied to $`\sigma(I^\vee)`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.idealLatticeEquivMixedDual`: the same identification
+  as a bijection $`\sigma(I^\vee) \simeq \operatorname{mixedDual}(K, \sigma(I))`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.covolume_idealLattice_dual`:
+  $`\operatorname{covol}(\sigma(I^\vee)) = (4^{r_2})^{-1} \cdot \operatorname{covol}(\sigma(I))^{-1}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §5 and Chapter VII, §3.
-* grh-lean (https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC), file
-  `grh/src/Lib/Adelic/Adeles/StrongApproximation.lean`:
-  `exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast` adapts
-  `New.exists_eq_Φ_of_forall_sum_re_rat`, which is stated for totally complex fields through
-  chosen complex embeddings; here it is stated in the mixed space of any number field.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §5 and Chapter VII, §3.
+* grh-lean (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+  Apache 2.0, Copyright 2026 Anthropic PBC), file
+  [grh/src/Lib/Adelic/Adeles/StrongApproximation.lean][StrongApproximation]:
+  {forward (full := TauCeti.NumberField.mixedEmbedding.exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast)}`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast`
+  adapts the source's corresponding lemma, which is stated for totally complex fields through chosen
+  complex embeddings; here it is stated in the mixed space of any number field.
+
+[StrongApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean
 -/
 
 public section
@@ -80,9 +103,10 @@ variable (K : Type*) [Field K]
 /-! ### The change of pairing -/
 
 /-- The linear automorphism of the mixed space that is the identity on the real coordinates and
-`z ↦ 2 conj z` on the complex coordinates. It carries the trace form of `K` to the Euclidean
-pairing: `mixedInner K (σ x) (traceToEuclidean K (σ y)) = Tr_{K/ℚ} (x y)`
-(`mixedInner_mixedEmbedding_traceToEuclidean`). -/
+$`z \mapsto 2 \operatorname{conj}(z)` on the complex coordinates. It carries the trace form of
+{lean}`K` to the Euclidean pairing:
+$`\operatorname{mixedInner}(K, \sigma(x), \operatorname{traceToEuclidean}(K, \sigma(y))) = \operatorname{Tr}_{K/\mathbb{Q}}(x(y))`
+({forward}`mixedInner_mixedEmbedding_traceToEuclidean`). -/
 noncomputable def traceToEuclidean : mixedSpace K ≃L[ℝ] mixedSpace K :=
   (ContinuousLinearEquiv.refl ℝ _).prodCongr
     (ContinuousLinearEquiv.piCongrRight fun _ ↦
@@ -101,7 +125,7 @@ theorem traceToEuclidean_apply_isComplex (x : mixedSpace K)
     (traceToEuclidean K x).2 w = 2 * conj (x.2 w) := by
   simp [traceToEuclidean, Units.smul_def, Complex.real_smul]
 
-/-- `traceToEuclidean K` multiplies the absolute value at each infinite place by its
+/-- {lean}`traceToEuclidean K` multiplies the absolute value at each infinite place by its
 multiplicity: it fixes the real coordinates and doubles the complex ones. -/
 @[simp]
 theorem normAtPlace_traceToEuclidean (x : mixedSpace K) (w : InfinitePlace K) :
@@ -116,8 +140,9 @@ theorem normAtPlace_traceToEuclidean (x : mixedSpace K) (w : InfinitePlace K) :
 variable [NumberField K]
 
 open scoped Classical in
-/-- **The Euclidean pairing against `traceToEuclidean` is the trace form**: for `x y : K`,
-`mixedInner K (σ x) (traceToEuclidean K (σ y)) = Tr_{K/ℚ} (x y)`. -/
+/-- *The Euclidean pairing against {name}`traceToEuclidean` is the trace form*: for $`x, y \in K`,
+$`\operatorname{mixedInner}(K, \sigma(x), \operatorname{traceToEuclidean}(K, \sigma(y))) = \operatorname{Tr}_{K/\mathbb{Q}}(x(y))`.
+-/
 theorem mixedInner_mixedEmbedding_traceToEuclidean (x y : K) :
     mixedInner K (mixedEmbedding K x) (traceToEuclidean K (mixedEmbedding K y)) =
       Algebra.trace ℚ K (x * y) := by
@@ -132,8 +157,8 @@ theorem mixedInner_mixedEmbedding_traceToEuclidean (x y : K) :
     simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
     ring
 
-/-- `traceToEuclidean K` is symmetric for the Euclidean pairing: both sides are the trace form
-`∑_{w real} x_w y_w + ∑_{w complex} 2 Re (x_w y_w)`. -/
+/-- {lean}`traceToEuclidean K` is symmetric for the Euclidean pairing: both sides are the trace form
+$`\sum_{w \text{ real}} x_w y_w + \sum_{w \text{ complex}} 2 \operatorname{Re}(x_w y_w)`. -/
 theorem mixedInner_traceToEuclidean_comm (x y : mixedSpace K) :
     mixedInner K x (traceToEuclidean K y) = mixedInner K y (traceToEuclidean K x) := by
   simp only [mixedInner_def, traceToEuclidean_apply_isReal, traceToEuclidean_apply_isComplex,
@@ -144,9 +169,9 @@ theorem mixedInner_traceToEuclidean_comm (x y : mixedSpace K) :
   · exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
 open scoped Classical in
-/-- **A point of the mixed space with rational trace pairings against `K` lies in `K`**: if
-`mixedInner K y (traceToEuclidean K (σ b))` is rational for every `b : K`, then `y = σ a` for some
-`a : K`. -/
+/-- *A point of the mixed space with rational trace pairings against {lean}`K` lies in {lean}`K`*:
+if $`\operatorname{mixedInner}(K, y, \operatorname{traceToEuclidean}(K, \sigma(b)))` is rational for
+every $`b : K`, then $`y = \sigma a` for some $`a : K`. -/
 theorem exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast
     {y : mixedSpace K}
     (h : ∀ b : K, ∃ q : ℚ, mixedInner K y (traceToEuclidean K (mixedEmbedding K b)) = q) :
@@ -174,8 +199,8 @@ theorem exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCas
 variable (K)
 
 open scoped Classical in
-/-- The determinant of `traceToEuclidean K` is `(-4) ^ r₂`: each complex coordinate
-`z ↦ 2 conj z` has real determinant `2 ^ 2 * (-1) = -4`. -/
+/-- The determinant of {lean}`traceToEuclidean K` is $`(-4)^r_2`: each complex coordinate
+$`z \mapsto 2 \operatorname{conj}(z)` has real determinant $`2^2 \cdot (-1) = -4`. -/
 theorem det_traceToEuclidean :
     LinearMap.det (traceToEuclidean K : mixedSpace K →ₗ[ℝ] mixedSpace K) =
       (-4) ^ nrComplexPlaces K := by
@@ -192,7 +217,7 @@ theorem det_traceToEuclidean :
   norm_num
 
 open scoped Classical in
-/-- The absolute value of the determinant of `traceToEuclidean K` is `4 ^ r₂`. -/
+/-- The absolute value of the determinant of {lean}`traceToEuclidean K` is $`4^r_2`. -/
 theorem abs_det_traceToEuclidean :
     |LinearMap.det (traceToEuclidean K : mixedSpace K →ₗ[ℝ] mixedSpace K)| =
       4 ^ nrComplexPlaces K := by
@@ -203,9 +228,10 @@ theorem abs_det_traceToEuclidean :
 variable {K}
 
 open scoped Classical in
-/-- **The Euclidean dual of an ideal lattice is its trace dual**: pulled back along
-`traceToEuclidean K`, the Euclidean dual `mixedDual K σ(I)` of the lattice of a fractional ideal
-`I` is the lattice `σ(J)` of its trace dual `J = I^∨ = FractionalIdeal.dual ℤ ℚ I`. -/
+/-- *The Euclidean dual of an ideal lattice is its trace dual*: pulled back along
+{lean}`traceToEuclidean K`, the Euclidean dual $`\operatorname{mixedDual}(K, \sigma(I))` of the
+lattice of a fractional ideal {lean}`I` is the lattice $`\sigma(J)` of its trace dual
+$`J = I^\vee =` {lean}`FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)`. -/
 theorem comap_mixedDual_idealLattice {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)) :
@@ -248,10 +274,10 @@ theorem comap_mixedDual_idealLattice {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     simp
 
 open scoped Classical in
-/-- **The Euclidean dual of an ideal lattice is its trace dual**: the Euclidean dual
-`mixedDual K σ(I)` of the lattice of a fractional ideal `I` is the image under
-`traceToEuclidean K` of the lattice `σ(J)` of its trace dual
-`J = I^∨ = FractionalIdeal.dual ℤ ℚ I`. -/
+/-- *The Euclidean dual of an ideal lattice is its trace dual*: the Euclidean dual
+$`\operatorname{mixedDual}(K, \sigma(I))` of the lattice of a fractional ideal {lean}`I` is the
+image under {lean}`traceToEuclidean K` of the lattice $`\sigma(J)` of its trace dual $`J = I^\vee =`
+{lean}`FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)`. -/
 theorem mixedDual_idealLattice {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)) :
@@ -263,8 +289,9 @@ theorem mixedDual_idealLattice {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     _).symm
 
 open scoped Classical in
-/-- `traceToEuclidean K` maps the lattice `σ(J)` of the trace dual `J = I^∨` bijectively onto the
-Euclidean dual `mixedDual K σ(I)` of the lattice of `I`. -/
+/-- {lean}`traceToEuclidean K` maps the lattice $`\sigma(J)` of the trace dual $`J = I^\vee`
+bijectively onto the Euclidean dual $`\operatorname{mixedDual}(K, \sigma(I))` of the lattice of
+{lean}`I`. -/
 noncomputable def idealLatticeEquivMixedDual {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)) :
@@ -282,8 +309,10 @@ theorem coe_idealLatticeEquivMixedDual {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
   (rfl)
 
 open scoped Classical in
-/-- **The covolume of the trace dual**: `covol σ(J) = (4 ^ r₂)⁻¹ * covol σ(I)⁻¹` for the trace
-dual `J = I^∨ = FractionalIdeal.dual ℤ ℚ I` of a fractional ideal `I`. -/
+/-- *The covolume of the trace dual*:
+$`\operatorname{covol}(\sigma(J)) = (4^{r_2})^{-1} \cdot \operatorname{covol}(\sigma(I))^{-1}` for
+the trace dual $`J = I^\vee =` {lean}`FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)` of a
+fractional ideal {lean}`I`. -/
 theorem covolume_idealLattice_dual {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K)) :

@@ -10,30 +10,38 @@ public import TauCeti.RingTheory.ClassGroup.HeightOneSpectrum
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 
 import Mathlib.Analysis.Real.Pi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Minkowski bound for the class group
 
-The Minkowski constant `minkowskiConstant` is positive and at most one. The real ideal-class
-cutoff `minkowskiClassBound` lies between one and the square root of the absolute discriminant
-(`one_le_minkowskiClassBound` and `minkowskiClassBound_le_sqrt_abs_discr`).
+The Minkowski constant {forward (full := TauCeti.NumberField.minkowskiConstant)}`minkowskiConstant`
+is positive and at most one. The real ideal-class cutoff
+{forward (full := TauCeti.NumberField.minkowskiClassBound)}`minkowskiClassBound` lies between one
+and the square root of the absolute discriminant
+({forward (full := TauCeti.NumberField.one_le_minkowskiClassBound)}`one_le_minkowskiClassBound` and
+{forward (full := TauCeti.NumberField.minkowskiClassBound_le_sqrt_abs_discr)}`minkowskiClassBound_le_sqrt_abs_discr`).
 
 Every ideal class of a number field contains a nonzero integral ideal of norm at most the
 Minkowski bound, so the class number is at most the number of such ideals
-(`TauCeti.NumberField.classNumber_le_card_idealsLE`).
+({forward}`TauCeti.NumberField.classNumber_le_card_idealsLE`).
 
-The classes of prime ideals of norm at most the Minkowski bound generate the class group of
-any number field (`closure_classGroupMk_image_absNorm_le_eq_top`). Both the ideal count and
-the generating set can use the square root of the absolute discriminant as a norm cutoff.
+The classes of prime ideals of norm at most the Minkowski bound generate the class group of any
+number field
+({forward (full := TauCeti.NumberField.closure_classGroupMk_image_absNorm_le_eq_top)}`closure_classGroupMk_image_absNorm_le_eq_top`).
+Both the ideal count and the generating set can use the square root of the absolute discriminant as
+a norm cutoff.
 
-The proof uses Mathlib's `NumberField.exists_ideal_in_class_of_norm_le` and the prime-support
-criterion `ClassGroup.mk0_mem_closure_of_count_eq`: every prime factor of a small integral
+The proof uses Mathlib's {name}`NumberField.exists_ideal_in_class_of_norm_le` and the prime-support
+criterion {name}`ClassGroup.mk0_mem_closure_of_count_eq`: every prime factor of a small integral
 ideal has norm at most that of the ideal.
 
 ## References
 
-* W. Stein, *Algebraic Number Theory, a Computational Approach*, §7.3, Lemma 7.3.1.
-* K. Conrad, *Class group calculations by Minkowski bound*, §1.
+* W. Stein, _Algebraic Number Theory, a Computational Approach_, §7.3, Lemma 7.3.1.
+* K. Conrad, _Class group calculations by Minkowski bound_, §1.
 -/
 
 public section
@@ -45,8 +53,8 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The Minkowski constant `(4 / π) ^ r₂ * (n ! / n ^ n)` for a number field of degree
-`n` with `r₂` complex places. -/
+/-- The Minkowski constant $`\left(\frac{4}{\pi}\right)^{r_2} \cdot \frac{n!}{n^n}` for a number
+field of degree $`n` with $`r_2` complex places. -/
 noncomputable def minkowskiConstant : ℝ :=
   (4 / Real.pi) ^ nrComplexPlaces K * ((finrank ℚ K).factorial / (finrank ℚ K : ℝ) ^ finrank ℚ K)
 
@@ -95,7 +103,7 @@ theorem minkowskiConstant_le_one : minkowskiConstant K ≤ 1 := by
 theorem minkowskiConstant_rat : minkowskiConstant ℚ = 1 := by
   simp [minkowskiConstant_def, nrComplexPlaces_eq_zero_of_finrank_eq_one (finrank_self ℚ)]
 
-/-- The real Minkowski bound for an integral ideal representative of an ideal class of `K`.
+/-- The real Minkowski bound for an integral ideal representative of an ideal class of {lean}`K`.
 This is the Minkowski constant times the square root of the absolute discriminant. -/
 noncomputable def minkowskiClassBound : ℝ :=
   minkowskiConstant K * Real.sqrt |(NumberField.discr K : ℝ)|
@@ -116,8 +124,9 @@ theorem minkowskiClassBound_le_sqrt_abs_discr :
   exact mul_le_of_le_one_left (Real.sqrt_nonneg _) (minkowskiConstant_le_one K)
 
 /-- Every ideal class contains a nonzero integral ideal of norm at most
-`minkowskiClassBound K`. This is Mathlib's `NumberField.exists_ideal_in_class_of_norm_le`
-with the cutoff expressed in terms of the Minkowski constant. -/
+{lean}`minkowskiClassBound K`. This is Mathlib's
+{name}`NumberField.exists_ideal_in_class_of_norm_le` with the cutoff expressed in terms of the
+Minkowski constant. -/
 theorem _root_.ClassGroup.exists_ideal_of_absNorm_le_minkowskiClassBound {K : Type*} [Field K]
     [NumberField K] (C : ClassGroup (𝓞 K)) :
     ∃ I : (Ideal (𝓞 K))⁰, ClassGroup.mk0 I = C ∧
@@ -133,11 +142,11 @@ theorem one_le_minkowskiClassBound : 1 ≤ minkowskiClassBound K := by
     Ideal.absNorm_pos_of_nonZeroDivisors I
   exact (Nat.one_le_cast.mpr hnorm).trans hI
 
-/-- **Minkowski's bound as an ideal count.** The class number of `K` is at most the number of
-nonzero integral ideals of `𝓞 K` of norm at most `x`, whenever `x` is at least the Minkowski
-bound.
+/-- *Minkowski's bound as an ideal count.* The class number of {lean}`K` is at most the number of
+nonzero integral ideals of {lean}`𝓞 K` of norm at most {lean}`x`, whenever {lean}`x` is at least the
+Minkowski bound.
 
-In particular, the exact Minkowski bound can be used by taking `hx := le_rfl`. -/
+In particular, the exact Minkowski bound can be used by taking {lean}`hx` to be {name}`le_rfl`. -/
 theorem classNumber_le_card_idealsLE {x : ℝ}
     (hx : minkowskiClassBound K ≤ x) :
     NumberField.classNumber K ≤ (TauCeti.idealsLE K x).card := by
@@ -151,10 +160,10 @@ theorem classNumber_le_card_idealsLE {x : ℝ}
   have hcard := Finset.card_le_card_of_surjOn _ hM
   rwa [Finset.card_univ, ← NumberField.classNumber] at hcard
 
-/-- **Minkowski's class-group generation bound.** The classes of nonzero prime ideals of norm
-at most `B` generate the class group whenever `B` is at least the Minkowski bound.
+/-- *Minkowski's class-group generation bound.* The classes of nonzero prime ideals of norm
+at most {lean}`B` generate the class group whenever {lean}`B` is at least the Minkowski bound.
 
-In particular, the exact Minkowski bound can be used by taking `hB := le_rfl`. -/
+In particular, the exact Minkowski bound can be used by taking {lean}`hB` to be {name}`le_rfl`. -/
 theorem closure_classGroupMk_image_absNorm_le_eq_top {B : ℝ}
     (hB : minkowskiClassBound K ≤ B) :
     Subgroup.closure (HeightOneSpectrum.classGroupMk ''

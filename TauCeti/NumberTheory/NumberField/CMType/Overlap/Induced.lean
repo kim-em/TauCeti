@@ -11,34 +11,39 @@ import TauCeti.Algebra.Ring.Aut
 import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 import TauCeti.NumberTheory.NumberField.ComplexEmbedding.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlap characters of induced CM types
 
-Inducing a CM type `Φ` on `E₀` along `f : E₀ →+* E` (`TauCeti.CMType.induced`) multiplies its
-overlap character by the number of extensions of each complex embedding along `f`. For a finite
-extension of fields `K / F` every complex embedding of `F` has `[K : F]` extensions, so the
-character of the induced type `Φ_K` is `[K : F]` times that of `Φ`:
-`a⁰_{Φ_K} = [K : F] · a⁰_Φ`. Together with product additivity
-(`TauCeti.CMType.galoisAverageOverlap_prod`), this computes the overlap character of a product of
-CM types induced from subfields in terms of the characters of the original types.
+Inducing a CM type $`\Phi` on $`E_0` along $`f`, a ring homomorphism from $`E_0` to $`E`
+({name}`TauCeti.CMType.induced`) multiplies its overlap character by the number of extensions of
+each complex embedding along $`f`. For a finite extension of fields $`K / F` every complex embedding
+of $`F` has $`[K : F]` extensions, so the character of the induced type $`\Phi_K` is $`[K : F]`
+times that of $`\Phi`: $`a^0_{\Phi_K} = [K : F] \cdot a^0_{\Phi}`. Together with product additivity
+({name (scope := "TauCeti.NumberTheory.NumberField.CMType.Overlap.Prod")}`TauCeti.CMType.galoisAverageOverlap_prod`),
+this computes the overlap character of a product of CM types induced from subfields in terms of the
+characters of the original types.
 
 ## Main results
 
-* `TauCeti.CMType.overlap_induced`, `TauCeti.CMType.averageOverlap_induced`: if every complex
-  embedding of `E₀` has exactly `n` extensions along `f`, then `a_{Φ_E} = n · a_Φ` and
-  `a⁰_{Φ_E} = n · a⁰_Φ`.
-* `TauCeti.CMType.overlap_induced_algebraMap`, `TauCeti.CMType.averageOverlap_induced_algebraMap`:
-  for a finite field extension `K / F`, the same with `n = [K : F]`.
-* `TauCeti.CMType.galoisAverageOverlap_induced`,
-  `TauCeti.CMType.galoisAverageOverlap_induced_algebraMap`: the corresponding identities of CM
-  class functions on the absolute Galois group of `ℚ`.
+* {forward}`TauCeti.CMType.overlap_induced`, {forward}`TauCeti.CMType.averageOverlap_induced`: if
+  every complex embedding of $`E_0` has exactly $`n` extensions along $`f`, then
+  $`a_{\Phi_E} = n \cdot a_{\Phi}` and $`a^0_{\Phi_E} = n \cdot a^0_{\Phi}`.
+* {forward}`TauCeti.CMType.overlap_induced_algebraMap`,
+  {forward}`TauCeti.CMType.averageOverlap_induced_algebraMap`: for a finite field extension
+  $`K / F`, the same with $`n = [K : F]`.
+* {forward}`TauCeti.CMType.galoisAverageOverlap_induced`,
+  {forward}`TauCeti.CMType.galoisAverageOverlap_induced_algebraMap`: the corresponding identities of
+  CM class functions on the absolute Galois group of $`\mathbb{Q}`.
 
 ## References
 
 * F. Andreatta, E. Z. Goren, B. Howard, K. Madapusi Pera, *Faltings heights of abelian varieties
   with complex multiplication*, Ann. of Math. 187 (2018), §9.
-* P. Colmez, *Périodes des variétés abéliennes à multiplication complexe*, Ann. of Math. 138
+* P. Colmez, _Périodes des variétés abéliennes à multiplication complexe_, Ann. of Math. 138
   (1993), §0.
 -/
 
@@ -51,9 +56,9 @@ namespace TauCeti.CMType
 variable {E₀ E : Type*} [CommRing E₀] [CommRing E] [StarCompCommute E₀] [StarCompCommute E]
 
 omit [StarCompCommute E₀] [StarCompCommute E] in
-/-- If `E` has finitely many complex embeddings and each complex embedding of `E₀` has exactly
-`n` extensions along `f`, then either `n = 0` and `E` has no complex embeddings, or `E₀` has
-finitely many complex embeddings. -/
+/-- If {lean}`E` has finitely many complex embeddings and each complex embedding of {lean}`E₀` has
+exactly {lean}`n` extensions along {lean}`f`, then either $`n = 0` and {lean}`E` has no complex
+embeddings, or {lean}`E₀` has finitely many complex embeddings. -/
 private theorem isEmpty_or_finite_of_natCard_eq [Finite (E →+* ℂ)] {f : E₀ →+* E} {n : ℕ}
     (hf : ∀ φ : E₀ →+* ℂ, Nat.card {ψ : E →+* ℂ // ψ.comp f = φ} = n) :
     (n = 0 ∧ IsEmpty (E →+* ℂ)) ∨ Finite (E₀ →+* ℂ) := by
@@ -69,9 +74,9 @@ private theorem overlap_eq_zero_of_isEmpty [IsEmpty (E →+* ℂ)] (Ψ : CMType 
     Ψ.overlap σ = 0 := by
   rw [overlap_def, Set.eq_empty_of_isEmpty (_ ∩ _), Set.ncard_empty]
 
-/-- **Overlaps of induced types.** If every complex embedding of `E₀` has exactly `n` extensions
-along `f : E₀ →+* E`, then inducing along `f` multiplies the overlap by `n`:
-`a_{Φ_E}(σ) = n · a_Φ(σ)`. -/
+/-- *Overlaps of induced types.* If every complex embedding of {lean}`E₀` has exactly {lean}`n`
+extensions along {lean}`f : E₀ →+* E`, then inducing along {lean}`f` multiplies the overlap by
+{lean}`n`: $`a_{\Phi_E}(\sigma) = n \cdot a_{\Phi}(\sigma)`. -/
 theorem overlap_induced [Finite (E →+* ℂ)] {f : E₀ →+* E} {n : ℕ}
     (hf : ∀ φ : E₀ →+* ℂ, Nat.card {ψ : E →+* ℂ // ψ.comp f = φ} = n) (Φ : CMType E₀)
     (σ : RingAut ℂ) : (Φ.induced f).overlap σ = n * Φ.overlap σ := by
@@ -89,9 +94,9 @@ theorem overlap_induced [Finite (E →+* ℂ)] {f : E₀ →+* E} {n : ℕ}
     Finset.card_preimage_eq_sum_card_image_eq fun _ _ ↦ Set.toFinite _]
   simp [hf, Set.ncard_eq_toFinset_card', mul_comm]
 
-/-- **Averaged overlaps of induced types.** If every complex embedding of `E₀` has exactly `n`
-extensions along `f : E₀ →+* E`, then inducing along `f` multiplies the conjugacy-averaged
-overlap by `n`: `a⁰_{Φ_E}(σ) = n · a⁰_Φ(σ)`. -/
+/-- *Averaged overlaps of induced types.* If every complex embedding of {lean}`E₀` has exactly
+{lean}`n` extensions along {lean}`f : E₀ →+* E`, then inducing along {lean}`f` multiplies the
+conjugacy-averaged overlap by {lean}`n`: $`a^0_{\Phi_E}(\sigma) = n \cdot a^0_{\Phi}(\sigma)`. -/
 theorem averageOverlap_induced [Finite (E →+* ℂ)] {f : E₀ →+* E} {n : ℕ}
     (hf : ∀ φ : E₀ →+* ℂ, Nat.card {ψ : E →+* ℂ // ψ.comp f = φ} = n) (Φ : CMType E₀)
     (σ : RingAut ℂ) : (Φ.induced f).averageOverlap σ = n * Φ.averageOverlap σ := by
@@ -122,15 +127,15 @@ variable {F K : Type*} [Field F] [Field K] [Algebra F K] [FiniteDimensional F K]
 
 variable [StarCompCommute F] [StarCompCommute K] [Finite (K →+* ℂ)]
 
-/-- Inducing a CM type along a finite field extension `K / F` multiplies its overlap by the
-degree: `a_{Φ_K}(σ) = [K : F] · a_Φ(σ)`. -/
+/-- Inducing a CM type along a finite field extension $`K / F` multiplies its overlap by the
+degree: $`a_{\Phi_K}(\sigma) = [K : F] \cdot a_{\Phi}(\sigma)`. -/
 @[simp]
 theorem overlap_induced_algebraMap (Φ : CMType F) (σ : RingAut ℂ) :
     (Φ.induced (algebraMap F K)).overlap σ = finrank F K * Φ.overlap σ :=
   overlap_induced (ComplexEmbedding.natCard_comp_algebraMap_eq K ·) Φ σ
 
-/-- Inducing a CM type along a finite field extension `K / F` multiplies its conjugacy-averaged
-overlap by the degree: `a⁰_{Φ_K}(σ) = [K : F] · a⁰_Φ(σ)`. -/
+/-- Inducing a CM type along a finite field extension $`K / F` multiplies its conjugacy-averaged
+overlap by the degree: $`a^0_{\Phi_K}(\sigma) = [K : F] \cdot a^0_{\Phi}(\sigma)`. -/
 @[simp]
 theorem averageOverlap_induced_algebraMap (Φ : CMType F) (σ : RingAut ℂ) :
     (Φ.induced (algebraMap F K)).averageOverlap σ = finrank F K * Φ.averageOverlap σ :=
@@ -142,9 +147,9 @@ end Field
 
 variable (Ω : Type*) [Field Ω] [Algebra ℚ Ω] [IsAlgClosure ℚ Ω] [Algebra Ω ℂ]
 
-/-- If every complex embedding of `E₀` has exactly `n` extensions along `f : E₀ →+* E`, the
-overlap character of the induced type on the absolute Galois group of `ℚ` is `n` times that
-of `Φ`. -/
+/-- If every complex embedding of {lean}`E₀` has exactly {lean}`n` extensions along
+{lean}`f : E₀ →+* E`, the overlap character of the induced type on the absolute Galois group of
+$`\mathbb{Q}` is {lean}`n` times that of {lean}`Φ`. -/
 theorem galoisAverageOverlap_induced [Algebra ℚ E₀] [FiniteDimensional ℚ E₀] [Algebra ℚ E]
     [FiniteDimensional ℚ E] {f : E₀ →+* E} {n : ℕ}
     (hf : ∀ φ : E₀ →+* ℂ, Nat.card {ψ : E →+* ℂ // ψ.comp f = φ} = n) (Φ : CMType E₀) :
@@ -156,8 +161,8 @@ theorem galoisAverageOverlap_induced [Algebra ℚ E₀] [FiniteDimensional ℚ E
     Pi.smul_apply, galoisAverageOverlap_restrictNormal, averageOverlap_induced hf,
     nsmul_eq_mul (α := ℚ)]
 
-/-- For number fields `F ⊆ K`, the overlap character of the type induced from `Φ` on the
-absolute Galois group of `ℚ` is `[K : F]` times that of `Φ`. -/
+/-- For number fields $`F \subseteq K`, the overlap character of the type induced from {lean}`Φ` on
+the absolute Galois group of $`\mathbb{Q}` is $`[K : F]` times that of {lean}`Φ`. -/
 @[simp]
 theorem galoisAverageOverlap_induced_algebraMap {F K : Type*} [Field F] [Field K]
     [NumberField F] [NumberField K] [Algebra F K] [StarCompCommute F] [StarCompCommute K]

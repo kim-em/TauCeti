@@ -6,31 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fundamental domain for a number field acting on a product
 
-Let a number field `I` act by translation on a product `V × W` through an additive map
-`j : I →+ V × W` whose first component is the Minkowski embedding of `I`, moved to `V` by a
-measure-preserving real-linear isomorphism. If the elements of `I` whose second component lies in a
-subgroup `O` of `W` form a fractional ideal `J`, and `W` is covered by `O` and the second
-components, then `F × O` is a fundamental domain, with `F` the fundamental parallelotope of `J`.
-Its volume is that of `J` in the Minkowski space, `N(J) · 2^{-r₂} · √|d_I|`.
+Let a number field $`I` act by translation on a product $`V \times W` through an additive map
+$`j \colon I \to V \times W` whose first component is the Minkowski embedding of $`I`, moved to $`V`
+by a measure-preserving real-linear isomorphism. If the elements of $`I` whose second component lies
+in a subgroup $`O` of $`W` form a fractional ideal $`J`, and $`W` is covered by $`O` and the second
+components, then $`F \times O` is a fundamental domain, with $`F` the fundamental parallelotope of
+$`J`. Its volume is that of $`J` in the Minkowski space, $`N(J) \cdot 2^{-r_2} \cdot \sqrt{|}d_I|`.
 
 This is the shape of a fundamental domain for a number field in its adeles, or in parts of them
-such as the self-adjoint adeles of a CM field, with `O` a compact open subgroup of the finite
+such as the self-adjoint adeles of a CM field, with $`O` a compact open subgroup of the finite
 adeles.
 
 ## Main declarations
 
-* `NumberField.mixedEmbedding.exists_existsUnique_add_mem_prod`: a fundamental domain `F × O` for
-  a number field acting on a product, with `F` a parallelotope of a fractional ideal.
+* {forward}`NumberField.mixedEmbedding.exists_existsUnique_add_mem_prod`: a fundamental domain
+  $`F \times O` for a number field acting on a product, with $`F` a parallelotope of a fractional
+  ideal.
 
 ## Provenance
 
-Ported from `New.exists_fundDomain_prod` in `src/Lib/Adelic/Adeles/AdditiveCharacter.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean).
+Ported from the source's fundamental-domain lemma for products in
+[src/Lib/Adelic/Adeles/AdditiveCharacter.lean][AdditiveCharacter] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[AdditiveCharacter]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/AdditiveCharacter.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -43,12 +52,13 @@ namespace NumberField.mixedEmbedding
 
 open ZSpan in
 open scoped Classical in
-/-- Let `j : I →+ V × W` be additive on the number field `I`. Assume that the second component of
-`j a` lies in the subgroup `O` exactly when `a` lies in the fractional ideal `J`, that every `w ∈ W`
-lies in `O` up to a second component of `j`, and that the first component of `j` is the Minkowski
-embedding followed by a measure-preserving real-linear isomorphism `e`. Then there is a bounded
-measurable `F ⊆ V` of volume `N(J) · 2^{-r₂} · √|d_I|` such that every `x ∈ V × W` has exactly one
-translate `j a + x` in `F × O`. -/
+/-- Let {lean}`j : I →+ V × W` be additive on the number field {lean}`I`. Assume that the second
+component of $`j(a)` lies in the subgroup {lean}`O` exactly when $`a` lies in the fractional ideal
+{lean}`J`, that every $`w \in W` lies in {lean}`O` up to a second component of {lean}`j`, and that
+the first component of {lean}`j` is the Minkowski embedding followed by a measure-preserving
+real-linear isomorphism {lean}`e`. Then there is a bounded measurable $`F \subseteq V` of volume
+$`N(J) \cdot 2^{-r_2} \cdot \sqrt{|}d_I|` such that every $`x \in V \times W` has exactly one
+translate $`j(a) + x` in $`F \times O`. -/
 theorem exists_existsUnique_add_mem_prod {I V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [MeasureSpace V] [BorelSpace V] [AddCommGroup W] [Field I] [NumberField I]
     (j : I →+ V × W) (O : AddSubgroup W) (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ)

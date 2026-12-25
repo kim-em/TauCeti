@@ -8,53 +8,67 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Basic
 public import TauCeti.RepresentationTheory.Coset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors with a label at a split place
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` the finite adelic unitary group
-(`TauCeti.finiteAdelicUnitaryGroup E ι`), `ρ` a representation of `G_f` on an `A`-module `W`, and
-`w` a split finite place (`w.conjPlace ≠ w`), with ring of integers `𝒪_w`, residue field `k_w`
-and the embedding `ι_w : GL_n(E_w) → G_f` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`).
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` the finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup`, applied to $`E` and an index type $`\iota` of size
+$`n`), $`\rho` a representation of $`G_f` on an $`A`-module $`W`, and $`w` a split finite place
+($`\operatorname{conj}(w) \ne w`), with ring of integers $`\mathcal{O}_w`, residue field $`k_w`
+and the embedding
+$`\iota_w : \operatorname{GL}_n(E_w) \to G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`).
 
-For `Ξ : GL_n(k_w) → A`, a vector `v` **has the label `Ξ` at `w`**
-(`Representation.HasSplitLabelAt ρ w hw v Ξ`) if `ρ ∘ ι_w` fixes `v` on the kernel of the
-reduction `GL_n(𝒪_w) → GL_n(k_w)`, and the vector
+For $`\Xi : \operatorname{GL}_n(k_w) \to A`, a vector $`v` *has the label $`\Xi` at $`w`*
+({forward}`Representation.HasSplitLabelAt` ρ w hw v Ξ) if $`\rho \circ \iota_w` fixes $`v` on the
+kernel of the reduction $`\operatorname{GL}_n(\mathcal{O}_w) \to \operatorname{GL}_n(k_w)`, and the
+vector
 
-`∑_{x ∈ GL_n(k_w)} conj(Ξ(x)) · ρ(ι_w(ℓ(x))) v`
+$`\sum_{x \in \operatorname{GL}_n(k_w)} \operatorname{conj}(\Xi(x)) \cdot \rho(\iota_w(\mathcal{l}(x))) v`
 
-is nonzero, where `ℓ(x) ∈ GL_n(𝒪_w)` is a lift of `x`. The coefficients `A` carry a `Star`, standing
-for complex conjugation. For functions `f : G_f → M` with `G_f` acting by right translation (for
-instance the algebraic modular forms, inside `Representation.coind`), `ρ(ι_w(ℓ(x))) f` is the
-translate `g ↦ f(g · ι_w(ℓ(x)))`. Given the fixing condition the sum does not depend on the lift:
-the definition asks for one lift, and `Representation.hasSplitLabelAt_iff` and
-`Representation.hasSplitLabelAt_iff_forall` read the condition off any lift.
+is nonzero, where $`\mathcal{l}(x) \in \operatorname{GL}_n(\mathcal{O}_w)` is a lift of $`x`. The
+coefficients $`A` carry a {name}`Star`, standing for complex conjugation. For functions
+$`f : G_f \to M` with $`G_f` acting by right translation (for instance the algebraic modular forms,
+inside the coinduced representation), $`\rho(\iota_w(\mathcal{l}(x))) f` is the translate
+$`g \mapsto f(g \cdot \iota_w(\mathcal{l}(x)))`. Given the fixing condition the sum does not depend
+on the lift: the definition asks for one lift, and {forward}`Representation.hasSplitLabelAt_iff` and
+{forward}`Representation.hasSplitLabelAt_iff_forall` read the condition off any lift.
 
 ## Main definitions
 
-* `Representation.splitLabelSum ρ w hw Ξ ℓ v`: the sum above, for a map `ℓ` choosing the lifts.
-* `Representation.HasSplitLabelAt ρ w hw v Ξ`: `v` has the label `Ξ` at the split place `w`.
+* {forward}`Representation.splitLabelSum` ρ w hw Ξ ℓ v: the sum above, for a map $`\mathcal{l}`
+  choosing the lifts.
+* {forward}`Representation.HasSplitLabelAt` ρ w hw v Ξ: $`v` has the label $`\Xi` at the split place
+  $`w`.
 
 ## Main results
 
-* `Representation.splitLabelSum_congr_lift`: for `v` fixed by the kernel of reduction, the sum
-  does not depend on the lift.
-* `Representation.hasSplitLabelAt_iff`, `Representation.hasSplitLabelAt_iff_forall`: `v` has the
-  label `Ξ` exactly when it is fixed by the kernel of reduction and the sum built with a given
-  lift, respectively with every lift, is nonzero.
-* `Representation.hasSplitLabelAt_iff_of_mem_splitSphericalVectors`: a vector spherical at `w` has
-  the label `Ξ` exactly when `(∑_x conj(Ξ(x))) · v ≠ 0`.
-* `Representation.HasSplitLabelAt.ne_zero`, `Representation.HasSplitLabelAt.smul`,
-  `Representation.HasSplitLabelAt.map`, `Representation.HasSplitLabelAt.apply_of_mem_supportedOn`:
-  a vector with a label is nonzero, and labels pass to scalar multiples by non-zero-divisors, along
-  injective intertwiners of `ρ ∘ ι_w`, and to translates by elements trivial at `{w, conj w}`.
+* {forward}`Representation.splitLabelSum_congr_lift`: for $`v` fixed by the kernel of reduction, the
+  sum does not depend on the lift.
+* {forward}`Representation.hasSplitLabelAt_iff`,
+  {forward}`Representation.hasSplitLabelAt_iff_forall`: $`v` has the label $`\Xi` exactly when it is
+  fixed by the kernel of reduction and the sum built with a given lift, respectively with every
+  lift, is nonzero.
+* {forward}`Representation.hasSplitLabelAt_iff_of_mem_splitSphericalVectors`: a vector spherical at
+  $`w` has the label $`\Xi` exactly when
+  $`\left(\sum_x \operatorname{conj}(\Xi(x))\right) \cdot v \ne 0`.
+* {forward}`Representation.HasSplitLabelAt.ne_zero`, {forward}`Representation.HasSplitLabelAt.smul`,
+  {forward}`Representation.HasSplitLabelAt.map`,
+  {forward}`Representation.HasSplitLabelAt.apply_of_mem_supportedOn`: a vector with a label is
+  nonzero, and labels pass to scalar multiples by non-zero-divisors, along injective intertwiners of
+  $`\rho \circ \iota_w`, and to translates by elements trivial at $`\{w, \operatorname{conj}(w)\}`.
 
 ## References
 
-The definition follows `New.HasLabel` of [ShortProof], grh-lean
+The definition follows the source's definition New.HasLabel of \[ShortProof\], grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/GaloisRep/Main/Defs.lean`, there for the right regular representation on functions
-and with a lift chosen by `Function.surjInv`.
+[grh/src/Lib/GaloisRep/Main/Defs.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/GaloisRep/Main/Defs.lean),
+there for the right regular representation on functions and with a lift chosen by
+{name}`Function.surjInv`.
 -/
 
 public section
@@ -71,19 +85,24 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   (ρ : Representation A (finiteAdelicUnitaryGroup E ι) W) (w : HeightOneSpectrum (𝓞 E))
   (hw : w.conjPlace ≠ w)
 
-/-- The vector `∑_{x ∈ GL_n(k_w)} conj(Ξ(x)) · ρ(ι_w(ℓ(x))) v`, for a map
-`ℓ : GL_n(k_w) → GL_n(𝒪_w)` choosing the lifts. -/
+/-- The vector
+$`\sum_{x \in \operatorname{GL}_n(k_w)} \operatorname{conj}(\Xi(x)) \cdot \rho(\iota_w(\mathcal{l}(x))) v`,
+for a map $`\mathcal{l} : \operatorname{GL}_n(k_w) \to \operatorname{GL}_n(\mathcal{O}_w)` choosing
+the lifts.
+-/
 def splitLabelSum (Ξ : GL ι (ResidueField (w.adicCompletionIntegers E)) → A)
     (ℓ : GL ι (ResidueField (w.adicCompletionIntegers E)) → GL ι (w.adicCompletionIntegers E))
     (v : W) : W :=
   ∑ᶠ x, star (Ξ x) • ρ (ofSplitPlace E ι w hw (GeneralLinearGroup.map
     (algebraMap (w.adicCompletionIntegers E) (w.adicCompletion E)) (ℓ x))) v
 
-/-- A vector `v` **has the label `Ξ` at the split place `w`** if `ρ(ι_w(k)) v = v` for every `k`
-in the kernel of the reduction `GL_n(𝒪_w) → GL_n(k_w)`, and for some lift
-`ℓ : GL_n(k_w) → GL_n(𝒪_w)` the vector `∑_{x ∈ GL_n(k_w)} conj(Ξ(x)) · ρ(ι_w(ℓ(x))) v`
-(`Representation.splitLabelSum`) is nonzero. By `Representation.hasSplitLabelAt_iff`, any lift may
-then be used. -/
+/-- A vector {lean}`v` *has the label {lean}`Ξ` at the split place {lean}`w`* if
+$`\rho(\iota_w(k)) v = v` for every $`k` in the kernel of the reduction
+$`\operatorname{GL}_n(\mathcal{O}_w) \to \operatorname{GL}_n(k_w)`, and for some lift
+$`\mathcal{l} : \operatorname{GL}_n(k_w) \to \operatorname{GL}_n(\mathcal{O}_w)` the vector
+$`\sum_{x \in \operatorname{GL}_n(k_w)} \operatorname{conj}(\Xi(x)) \cdot \rho(\iota_w(\mathcal{l}(x))) v`
+({name}`Representation.splitLabelSum`) is nonzero. By {forward}`Representation.hasSplitLabelAt_iff`,
+any lift may then be used. -/
 def HasSplitLabelAt (v : W) (Ξ : GL ι (ResidueField (w.adicCompletionIntegers E)) → A) : Prop :=
   (∀ k : GL ι (w.adicCompletionIntegers E), GeneralLinearGroup.map (residue _) k = 1 →
     ρ (ofSplitPlace E ι w hw (GeneralLinearGroup.map
@@ -93,7 +112,7 @@ def HasSplitLabelAt (v : W) (Ξ : GL ι (ResidueField (w.adicCompletionIntegers 
 
 variable {ρ w hw} {v : W} {Ξ : GL ι (ResidueField (w.adicCompletionIntegers E)) → A}
 
-/-- The defining formula of `Representation.splitLabelSum`. -/
+/-- The defining formula of {name}`Representation.splitLabelSum`. -/
 theorem splitLabelSum_def
     (ℓ : GL ι (ResidueField (w.adicCompletionIntegers E)) → GL ι (w.adicCompletionIntegers E)) :
     ρ.splitLabelSum w hw Ξ ℓ v = ∑ᶠ x, star (Ξ x) • ρ (ofSplitPlace E ι w hw
@@ -101,8 +120,8 @@ theorem splitLabelSum_def
         (ℓ x))) v := by
   rw [splitLabelSum]
 
-/-- **The label sum does not depend on the lift.** If `ρ ∘ ι_w` fixes `v` on the kernel of
-reduction, any two lifts `ℓ`, `ℓ'` give the same sum. -/
+/-- *The label sum does not depend on the lift.* If $`\rho \circ \iota_w` fixes {lean}`v` on the
+kernel of reduction, any two lifts {lean}`ℓ`, {lean}`ℓ'` give the same sum. -/
 theorem splitLabelSum_congr_lift
     (hinv : ∀ k : GL ι (w.adicCompletionIntegers E), GeneralLinearGroup.map (residue _) k = 1 →
       ρ (ofSplitPlace E ι w hw (GeneralLinearGroup.map
@@ -118,8 +137,9 @@ theorem splitLabelSum_congr_lift
     (fun k ↦ hinv k (MonoidHom.mem_ker.mp k.property)) ?_
   rw [QuotientGroup.eq, MonoidHom.mem_ker, map_mul, map_inv, hℓ, hℓ', inv_mul_cancel]
 
-/-- `v` has the label `Ξ` at `w` exactly when `ρ ∘ ι_w` fixes `v` on the kernel of reduction and,
-for any given lift `ℓ`, the label sum built with `ℓ` is nonzero. -/
+/-- {lean}`v` has the label {lean}`Ξ` at {lean}`w` exactly when $`\rho \circ \iota_w` fixes
+{lean}`v` on the kernel of reduction and, for any given lift {lean}`ℓ`, the label sum built with
+{lean}`ℓ` is nonzero. -/
 theorem hasSplitLabelAt_iff
     {ℓ : GL ι (ResidueField (w.adicCompletionIntegers E)) → GL ι (w.adicCompletionIntegers E)}
     (hℓ : ∀ x, GeneralLinearGroup.map (residue _) (ℓ x) = x) :
@@ -131,8 +151,8 @@ theorem hasSplitLabelAt_iff
   refine ⟨fun ⟨hinv, ℓ', hℓ', h⟩ ↦ ⟨hinv, ?_⟩, fun ⟨hinv, h⟩ ↦ ⟨hinv, ℓ, hℓ, h⟩⟩
   rwa [splitLabelSum_congr_lift hinv hℓ hℓ']
 
-/-- `v` has the label `Ξ` at `w` exactly when `ρ ∘ ι_w` fixes `v` on the kernel of reduction and
-the label sum built with every lift is nonzero. -/
+/-- {lean}`v` has the label {lean}`Ξ` at {lean}`w` exactly when $`\rho \circ \iota_w` fixes
+{lean}`v` on the kernel of reduction and the label sum built with every lift is nonzero. -/
 theorem hasSplitLabelAt_iff_forall :
     ρ.HasSplitLabelAt w hw v Ξ ↔
       (∀ k : GL ι (w.adicCompletionIntegers E), GeneralLinearGroup.map (residue _) k = 1 →
@@ -145,15 +165,17 @@ theorem hasSplitLabelAt_iff_forall :
   exact ⟨fun h ↦ ⟨h.left, fun ℓ hℓ ↦ ((hasSplitLabelAt_iff hℓ).mp h).right⟩,
     fun ⟨hinv, h⟩ ↦ ⟨hinv, _, hℓ, h _ hℓ⟩⟩
 
-/-- A vector with a label at `w` is fixed by `ρ ∘ ι_w` on the kernel of reduction. -/
+/-- A vector with a label at {lean}`w` is fixed by $`\rho \circ \iota_w` on the kernel of reduction.
+-/
 theorem HasSplitLabelAt.apply_ofSplitPlace_eq (hv : ρ.HasSplitLabelAt w hw v Ξ)
     {k : GL ι (w.adicCompletionIntegers E)} (hk : GeneralLinearGroup.map (residue _) k = 1) :
     ρ (ofSplitPlace E ι w hw (GeneralLinearGroup.map
       (algebraMap (w.adicCompletionIntegers E) (w.adicCompletion E)) k)) v = v :=
   hv.left k hk
 
-/-- **Labels of spherical vectors.** A vector spherical at `w` has the label `Ξ` exactly when
-`(∑_{x ∈ GL_n(k_w)} conj(Ξ(x))) · v ≠ 0`. -/
+/-- *Labels of spherical vectors.* A vector spherical at {lean}`w` has the label {lean}`Ξ` exactly
+when
+$`\left(\sum_{x \in \operatorname{GL}_n(k_w)} \operatorname{conj}(\Xi(x))\right) \cdot v \ne 0`. -/
 theorem hasSplitLabelAt_iff_of_mem_splitSphericalVectors (hv : v ∈ ρ.splitSphericalVectors w hw) :
     ρ.HasSplitLabelAt w hw v Ξ ↔ (∑ᶠ x, star (Ξ x)) • v ≠ 0 := by
   have hfix (k : GL ι (w.adicCompletionIntegers E)) : ρ (ofSplitPlace E ι w hw
@@ -172,8 +194,8 @@ theorem HasSplitLabelAt.ne_zero (hv : ρ.HasSplitLabelAt w hw v Ξ) : v ≠ 0 :=
   obtain ⟨-, ℓ, -, h⟩ := hv
   exact h (by simp [splitLabelSum])
 
-/-- Pushing a vector with label `Ξ` along an injective linear map intertwining `ρ ∘ ι_w` and
-`ρ' ∘ ι_w` gives a vector with label `Ξ`. -/
+/-- Pushing a vector with label {lean}`Ξ` along an injective linear map intertwining
+$`\rho \circ \iota_w` and $`\rho' \circ \iota_w` gives a vector with label {lean}`Ξ`. -/
 theorem HasSplitLabelAt.map {W' : Type*} [AddCommMonoid W'] [Module A W']
     {ρ' : Representation A (finiteAdelicUnitaryGroup E ι) W'} (L : W →ₗ[A] W')
     (hL : ∀ (x : GL ι (w.adicCompletion E)) (y : W),
@@ -188,15 +210,15 @@ theorem HasSplitLabelAt.map {W' : Type*} [AddCommMonoid W'] [Module A W']
   rw [hsum]
   exact (map_ne_zero_iff L hLinj).mpr h
 
-/-- A scalar multiple `c • v`, with `c` not a zero divisor on `W`, of a vector with label `Ξ` has
-label `Ξ`. -/
+/-- A scalar multiple $`c \cdot v`, with {lean}`c` not a zero divisor on {lean}`W`, of a vector with
+label {lean}`Ξ` has label {lean}`Ξ`. -/
 theorem HasSplitLabelAt.smul (hv : ρ.HasSplitLabelAt w hw v Ξ) {c : A} (hc : IsSMulRegular W c) :
     ρ.HasSplitLabelAt w hw (c • v) Ξ :=
   hv.map (c • LinearMap.id) (fun x y ↦ (map_smul (ρ _) c y).symm)
     fun _ _ h ↦ hc (by simpa using h)
 
-/-- A translate `ρ(g) v`, with `g` trivial at `w` and `conj w`, of a vector with label `Ξ` has
-label `Ξ`. -/
+/-- A translate $`\rho(g) v`, with {lean}`g` trivial at {lean}`w` and $`\operatorname{conj}(w)`, of
+a vector with label {lean}`Ξ` has label {lean}`Ξ`. -/
 theorem HasSplitLabelAt.apply_of_mem_supportedOn {g : finiteAdelicUnitaryGroup E ι}
     (hg : g ∈ supportedOn E ι ({w, w.conjPlace} : Set (HeightOneSpectrum (𝓞 E)))ᶜ)
     (hv : ρ.HasSplitLabelAt w hw v Ξ) : ρ.HasSplitLabelAt w hw (ρ g v) Ξ :=

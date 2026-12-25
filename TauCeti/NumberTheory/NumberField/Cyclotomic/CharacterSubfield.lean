@@ -7,6 +7,9 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Galois
 public import TauCeti.NumberTheory.DirichletCharacter.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conductors and cyclotomic character subfields
@@ -17,14 +20,14 @@ such an intermediate field with a lower cyclotomic field: containment holds exac
 conductor of its character subgroup divides the lower level.
 
 The result combines Mathlib's character-subgroup correspondence
-`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` with its pointwise criterion
-`IsCyclotomicExtension.Rat.mem_intermediateFieldEquivSubgroupChar_iff_conductor_dvd`.
+{name}`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` with its pointwise criterion
+{name}`IsCyclotomicExtension.Rat.mem_intermediateFieldEquivSubgroupChar_iff_conductor_dvd`.
 
 ## Main results
 
-* `Subgroup.characterSubfield_le_iff_dirichletConductor_dvd`: the field cut out by a character
-  subgroup lies in a lower cyclotomic field exactly when the subgroup conductor divides the lower
-  level.
+* {forward}`Subgroup.characterSubfield_le_iff_dirichletConductor_dvd`: the field cut out by a
+  character subgroup lies in a lower cyclotomic field exactly when the subgroup conductor divides
+  the lower level.
 -/
 
 public section
@@ -39,9 +42,9 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]
 variable {R : Type*} [CommRing R]
   [HasEnoughRootsOfUnity R (Monoid.exponent (ZMod n)ˣ)]
 
-/-- A character subfield of the `n`-th cyclotomic field lies in its cyclotomic subfield of level
-`m` exactly when every character in the group factors through level `m`, equivalently when the
-group conductor divides `m`. -/
+/-- A character subfield of the {lean}`n`-th cyclotomic field lies in its cyclotomic subfield of
+level {lean}`m` exactly when every character in the group factors through level {lean}`m`,
+equivalently when the group conductor divides {lean}`m`. -/
 theorem characterSubfield_le_iff_dirichletConductor_dvd
     (Y : Subgroup (DirichletCharacter R n)) [Finite Y] (F : IntermediateField ℚ K)
     [IsCyclotomicExtension {m} ℚ F] (hmn : m ∣ n) :

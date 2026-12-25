@@ -9,50 +9,62 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Pair.Rational.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Laws
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational equivariance of the kernel modulo an ideal
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, `S`, `T` hermitian spaces with adelic
-frames of signs `s`, `s′`, `a`, `b` automorphic characters of `U(1)` of weights `e`, `e′` (on
-norm-one ideles with trivial finite part they are the weight characters of `e`, `e′`), and `θ` a
-bounded form on the space of data invariant under the rational vectors of `Hom(S, T)`. Write
-`θ^{a,b}[Ψ, P]` for the kernel modulo `𝔪` (`TauCeti.WeilData.modKernel`).
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, $`S`, $`T` hermitian spaces with
+adelic frames of signs $`s`, $`s'`, $`a`, $`b` automorphic characters of $`U(1)` of weights $`e`,
+$`e'` (on norm-one ideles with trivial finite part they are the weight characters of $`e`, $`e'`),
+and $`\theta` a bounded form on the space of data invariant under the rational vectors of
+$`\operatorname{Hom}(S, T)`. Write $`\theta^{a,b}[\Psi, P]` for the kernel modulo $`\mathfrak{m}`
+({name}`TauCeti.WeilData.modKernel`).
 
-Moving the finite parts of finite points by rational points `γ ∈ Γ_S`, `γ′ ∈ Γ_T` is absorbed by
-the invariance of `θ`, up to the real points `(γ_∞⁻¹, γ′_∞⁻¹)`; these act on the Fock vector
-alone, by the real Weil action `ω_∞` of weights `e`, `e′`:
+Moving the finite parts of finite points by rational points $`\gamma \in \Gamma_S`,
+$`\gamma' \in \Gamma_T` is absorbed by the invariance of $`\theta`, up to the real points
+$`(\gamma_{\infty}^{-1}, \gamma'^{-1}_{\infty})`; these act on the Fock vector alone, by the real
+Weil action $`\omega_{\infty}` of weights $`e`, $`e'`:
 
-`θ^{a,b}[Ψ, P]((1, γ_f k), (1, γ′_f k′)) = θ_{a,b}(v ⊗ (lift Ψ · vac); (1, k), (1, k′))` with
-`v = ω_∞(γ_∞⁻¹, γ′_∞⁻¹) v_P`.
+$`\theta^{a,b}[\Psi, P]((1, \gamma_f k), (1, \gamma'_f k')) = \theta_{a,b}(v \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac}); (1, k), (1, k'))`
+with $`v = \omega_{\infty}(\gamma_{\infty}^{-1}, \gamma'^{-1}_{\infty}) v_P`.
 
-If the signs of `S` and `T` are all one sign `ε`, then `ω_∞(γ_∞⁻¹, γ′_∞⁻¹) v_P` is `c · v_{P′}`
-with `c = ∏_τ det τ(γ′⁻¹)^{e(τ)} · det τ(γ⁻¹)^{−e′(τ)}`. Here `τ` runs over the components at the
-infinite places read through `Φ` (`TauCeti.fockUnitaryAt`), and `P′` is `P` with the variables
-`x_τ` (an `n′ × n` matrix at each infinite place) replaced by `τ(γ′⁻¹)ᵀ x_τ τ(γ)ᵀ`
-(`TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints_of_forall_eq`). As
-`det τ(γ′⁻¹)^{e(τ)} = (det τ(γ′))^{−e(τ)}` and `det τ(γ⁻¹)^{−e′(τ)} = (det τ(γ))^{e′(τ)}`, the
-scalar is `∏_τ (det τ(γ′))^{−e(τ)} (det τ(γ))^{e′(τ)}`. For a general frame `τ(γ)` is the
-component of the adelic point `γ`, that is, the rational element conjugated by the frame;
-identifying `det τ(γ)` with `Φ_w(det γ)` for a rational point is not proved here.
+If the signs of $`S` and $`T` are all one sign $`\varepsilon`, then
+$`\omega_{\infty}(\gamma_{\infty}^{-1}, \gamma'^{-1}_{\infty}) v_P` is $`c \cdot v_{P'}` with
+$`c = \prod_{\tau} \det \tau(\gamma'^{-1})^{e(\tau)} \cdot \det \tau(\gamma^{-1})^{-e'(\tau)}`. Here
+$`\tau` runs over the components at the infinite places read through $`\Phi`
+({name}`TauCeti.fockUnitaryAt`), and $`P'` is $`P` with the variables $`x_{\tau}` (an $`n' \times n`
+matrix at each infinite place) replaced by $`\tau(\gamma'^{-1})^T x_{\tau} \tau(\gamma)^T`
+({forward}`TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints_of_forall_eq`).
+As $`\det \tau(\gamma'^{-1})^{e(\tau)} = (\det \tau(\gamma'))^{-e(\tau)}` and
+$`\det \tau(\gamma^{-1})^{-e'(\tau)} = (\det \tau(\gamma))^{e'(\tau)}`, the scalar is
+$`\prod_{\tau} (\det \tau(\gamma'))^{-e(\tau)} (\det \tau(\gamma))^{e'(\tau)}`. For a general frame
+$`\tau(\gamma)` is the component of the adelic point $`\gamma`, that is, the rational element
+conjugated by the frame; identifying $`\det \tau(\gamma)` with $`\Phi_w(\det \gamma)` for a rational
+point is not proved here.
 
 ## Main results
 
-* `TauCeti.WeilData.pairWeilRep_ofInfinite_modDatum`: real points act on the datum modulo `𝔪`
-  through its Fock vector.
-* `TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints`: the law above.
-* `TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints_of_forall_eq`: for
-  signs all equal to one sign, rational points act on the polynomial by a two-sided substitution
+* {forward}`TauCeti.WeilData.pairWeilRep_ofInfinite_modDatum`: real points act on the datum modulo
+  $`\mathfrak{m}` through its Fock vector.
+* {forward}`TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints`: the law
+  above.
+* {forward}`TauCeti.WeilData.modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints_of_forall_eq`:
+  for signs all equal to one sign, rational points act on the polynomial by a two-sided substitution
   and a determinant scalar.
 
 ## Attribution
 
-Adapted from `New.Rows.modKernelStdSpace_embFin_mul` in
-`grh/src/New/UpperBound/Kernels/DefiniteKernelSize.lean` of grh-lean
-(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There the spaces are the standard definite spaces;
-here they are any framed hermitian spaces, the form `θ` is any bounded form invariant under the
-rational vectors, and the general law is stated before specialising to definite signs.
+Adapted from the source's lemma on the kernel of the standard spaces in
+[grh/src/New/UpperBound/Kernels/DefiniteKernelSize.lean][DefiniteKernelSize] of grh-lean
+(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC). There the spaces are the standard definite spaces; here they are any
+framed hermitian spaces, the form $`\theta` is any bounded form invariant under the rational
+vectors, and the general law is stated before specialising to definite signs.
+
+[DefiniteKernelSize]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/DefiniteKernelSize.lean
 -/
 
 public section
@@ -74,8 +86,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   [DecidableEq (InfinitePlace E)] {𝔪 : Modulus E} (h𝔪 : 𝔪.IsConjFree)
   {e e' : InfinitePlace E → ℤ}
 
-/-- **Real points act on the datum modulo `𝔪` through its Fock vector**: if `a`, `b` have weights
-`e`, `e′`, then `ω_{a,b}((x, 1), (y, 1))(v ⊗ (lift Ψ · vac)) = (ω_∞(x, y) v) ⊗ (lift Ψ · vac)`. -/
+/-- *Real points act on the datum modulo {lean}`𝔪` through its Fock vector*: if {lean}`a`, {lean}`b`
+have weights {lean}`e`, $`e'`, then
+$`\omega_{a,b}((x, 1), (y, 1))(v \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac})) = (\omega_{\infty}(x, y) v) \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac})`.
+-/
 theorem pairWeilRep_ofInfinite_modDatum
     (ha : ∀ u : normOneIdeles (maximalRealSubfield E) E,
       IdeleGroup.toFiniteIdele (𝓞 E) E u.val = 1 → (a.val u : ℂ) = Φ.normOneWeightCharacter e u)
@@ -92,11 +106,12 @@ theorem pairWeilRep_ofInfinite_modDatum
 variable {S : FramedHermitianSpace E s} {T : FramedHermitianSpace E s'}
   {θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ}
 
-/-- **Rational equivariance of the kernel modulo `𝔪`**: for a bounded form `θ` invariant under the
-rational vectors of `Hom(S, T)`, characters `a`, `b` of weights `e`, `e′`, rational points
-`γ ∈ Γ_S`, `γ′ ∈ Γ_T` and finite points `k`, `k′`,
-`θ^{a,b}[Ψ, P]((1, γ_f k), (1, γ′_f k′)) = θ_{a,b}(v ⊗ (lift Ψ · vac); (1, k), (1, k′))` with
-`v = ω_∞(γ_∞⁻¹, γ′_∞⁻¹) v_P`. -/
+/-- *Rational equivariance of the kernel modulo {lean}`𝔪`*: for a bounded form {lean}`θ` invariant
+under the rational vectors of $`\operatorname{Hom}(S, T)`, characters {lean}`a`, {lean}`b` of
+weights {lean}`e`, $`e'`, rational points $`\gamma \in \Gamma_S`, $`\gamma' \in \Gamma_T` and finite
+points {lean}`k`, $`k'`,
+$`\theta^{a,b}[\Psi, P]((1, \gamma_f k), (1, \gamma'_f k')) = \theta_{a,b}(v \otimes (\operatorname{lift} \Psi \cdot \operatorname{vac}); (1, k), (1, k'))`
+with $`v = \omega_{\infty}(\gamma_{\infty}^{-1}, \gamma'^{-1}_{\infty}) v_P`. -/
 theorem modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints
     (hθ : IsLatticeInvariant (S.hom T).rationalVectors θ)
     (ha : ∀ u : normOneIdeles (maximalRealSubfield E) E,
@@ -119,11 +134,12 @@ theorem modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints
     W.apply_pairWeilRep_mul_of_mem_rationalPoints hθ hγ hγ',
     ← Prod.mk_mul_mk, map_mul, mul_apply_eq_comp, W.pairWeilRep_ofInfinite_modDatum h𝔪 ha hb]
 
-/-- **Rational equivariance of definite kernels modulo `𝔪`**: if moreover all the signs of `S`
-and `T` are one sign `ε`, then
-`θ^{a,b}[Ψ, P]((1, γ_f k), (1, γ′_f k′)) = c · θ^{a,b}[Ψ, P′]((1, k), (1, k′))` with
-`c = ∏_τ det τ(γ′⁻¹)^{e(τ)} · det τ(γ⁻¹)^{−e′(τ)}`, where `τ` reads the components through `Φ`
-and `P′` is `P` with `x_τ` replaced by `τ(γ′⁻¹)ᵀ x_τ τ(γ)ᵀ`. -/
+/-- *Rational equivariance of definite kernels modulo {lean}`𝔪`*: if moreover all the signs of
+{lean}`S` and {lean}`T` are one sign {lean}`ε`, then
+$`\theta^{a,b}[\Psi, P]((1, \gamma_f k), (1, \gamma'_f k')) = c \cdot \theta^{a,b}[\Psi, P']((1, k), (1, k'))`
+with $`c = \prod_{\tau} \det \tau(\gamma'^{-1})^{e(\tau)} \cdot \det \tau(\gamma^{-1})^{-e'(\tau)}`,
+where $`\tau` reads the components through {lean}`Φ` and $`P'` is {lean}`P` with $`x_{\tau}`
+replaced by $`\tau(\gamma'^{-1})^T x_{\tau} \tau(\gamma)^T`. -/
 theorem modKernel_ofFinite_finitePart_mul_of_mem_rationalPoints_of_forall_eq
     (hθ : IsLatticeInvariant (S.hom T).rationalVectors θ)
     (ha : ∀ u : normOneIdeles (maximalRealSubfield E) E,

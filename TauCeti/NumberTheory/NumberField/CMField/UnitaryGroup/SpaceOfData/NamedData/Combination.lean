@@ -17,26 +17,26 @@ set_option doc.verso true
 
 Let $`W` be Weil data for a CM type of a CM field $`E`, $`S` a set of finite places disjoint from
 its conjugate, $`N \ne \bot` an ideal of $`\mathcal{O}_E`, and $`\Psi` a complex function on
-$`R_N^n`, where `R_N = Ô / N Ô`. By finite Fourier inversion
+$`R_N^n`, where $`R_N = \hat{O} / N \hat{O}`. By finite Fourier inversion
 ({name}`TauCeti.WeilData.schrodingerOp_integralBoxResidueLift`), the datum named by $`\Psi` on the
 integral vacuum is a finite combination of finite Heisenberg translates of the integral vacuum whose
-coefficients are root-of-unity averages of $`\Psi` with denominator `#(R_N^n)`.
+coefficients are root-of-unity averages of $`\Psi` with denominator $`\#(R_N^n)`.
 
 ## Main results
 
-* {forward}`TauCeti.WeilData.isVacuumCombination_schrodingerOp_integralBoxResidueLift_of_sum_le`:
-  if `∑_a ‖σ (Ψ a)‖ ≤ B` for every `σ : ℂ ≃+* ℂ`, the datum on `vac°` is a vacuum combination of
-  size $`B`.
+* {forward}`TauCeti.WeilData.isVacuumCombination_schrodingerOp_integralBoxResidueLift_of_sum_le`: if
+  $`\sum_a \|\sigma (\Psi a)\| \le B` for every $`\sigma : \mathbb{C} \simeq_{+*} \mathbb{C}`, the
+  datum on $`\mathrm{vac}^\circ` is a vacuum combination of size $`B`.
 * {forward}`TauCeti.WeilData.isVacuumCombination_schrodingerOp_integralBoxResidueLift`:
-  a uniform bound $`\|\sigma (\Psi a)\| \le M` gives size `#(R_N^n) * M`.
+  a uniform bound $`\|\sigma (\Psi a)\| \le M` gives size $`\#(R_N^n) \cdot M`.
 * {forward}`TauCeti.WeilData.isVacuumCombination_schrodingerOp_integralBoxResidueLift_single`:
   the point mass at one residue gives a vacuum combination of size $`1`.
 
 ## Provenance
 
-Adapted from `New.Parameters.isAdmissibleCombination_vacuumDatum_of_sum_le`,
-`New.Parameters.isVacuumCombination_vacuumDatum`, and
-`New.Parameters.isAdmissibleCombination_vacuumDatum_indicator` in
+Adapted from the source's admissible-combination lemma for the vacuum datum under a summed bound,
+the source's vacuum-combination lemma for the vacuum datum, and
+the source's admissible-combination lemma for the vacuum datum of an indicator in
 [grh/src/New/UpperBound/Kernels/ThetaLiftGauge.lean][ThetaLiftGauge] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
 [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
@@ -59,8 +59,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 
 local notation "O" => integralAdeles (𝓞 E) E
 
-/-- If `∑_a ‖σ (Ψ a)‖ ≤ B` for every automorphism $`\sigma` of $`\mathbb{C}`, then the datum named
-by the lift of {lean}`Ψ` applied to the integral vacuum is a vacuum combination of size {lean}`B`.
+/-- If $`\sum_a \|\sigma (\Psi a)\| \le B` for every automorphism $`\sigma` of $`\mathbb{C}`, then
+the datum named by the lift of {lean}`Ψ` applied to the integral vacuum is a vacuum combination of
+size {lean}`B`.
 -/
 theorem isVacuumCombination_schrodingerOp_integralBoxResidueLift_of_sum_le
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
@@ -109,7 +110,7 @@ theorem isVacuumCombination_schrodingerOp_integralBoxResidueLift_of_sum_le
 
 /-- If $`\|\sigma (\Psi a)\| \le M` for every automorphism $`\sigma` of $`\mathbb{C}` and every
 residue vector $`a`, then the datum named by the lift of {lean}`Ψ` on the integral vacuum is a
-vacuum combination of size `#(R_N^n) * M`. -/
+vacuum combination of size $`\#(R_N^n) \cdot M`. -/
 theorem isVacuumCombination_schrodingerOp_integralBoxResidueLift
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥) (c : ℂ)

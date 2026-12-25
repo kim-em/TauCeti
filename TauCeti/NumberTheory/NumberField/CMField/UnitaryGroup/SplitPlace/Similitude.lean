@@ -7,35 +7,47 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Similitude
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary similitudes trivial at a split place
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `GU ⊆ GL_n(𝔸_f)` the unitary similitudes with
-rational multipliers (`TauCeti.unitarySimilitudes`), and `w` a split finite place of `E`,
-`conj w ≠ w`. Let `ι_w : GL_n(E_w) → G_f` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) be the
-embedding into the finite adelic unitary group with component `g` at `w`, and
-`j_w(h) = ι_w((hᵀ)⁻¹)` (`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles,
+$`\operatorname{GU} \subseteq \operatorname{GL}_n(\mathbb{A}_f)` the unitary similitudes with
+rational multipliers ({name}`TauCeti.unitarySimilitudes`), and $`w` a split finite place of $`E`,
+$`\operatorname{conj}(w) \ne w`. Let $`\iota_w : \operatorname{GL}_n(E_w) \to G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) be the embedding into the finite adelic
+unitary group with component $`g` at $`w`, and $`j_w(h) = \iota_w((h^T)^{-1})`
+({name}`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`).
 
-An element `g ∈ GU` with `c g* g = ε 1` whose component at `w` is trivial has trivial `g*` at
-`conj w`, so its component at `conj w` is a scalar. Hence it commutes with the image of `ι_w`,
-whose components away from `w` and `conj w` are trivial. Since `κ ↦ (κ_wᵀ)⁻¹` retracts `j_w`
-(`TauCeti.finiteAdelicUnitaryGroup.inverseTranspose_map_proj_dualOfSplitPlace`), the elements of
-`GU` in the kernel of this retraction commute with the image of `j_w`.
+An element $`g \in \operatorname{GU}` with $`c g^* g = \varepsilon 1` whose component at $`w` is
+trivial has trivial $`g^*` at $`\operatorname{conj}(w)`, so its component at
+$`\operatorname{conj}(w)` is a scalar. Hence it commutes with the image of $`\iota_w`, whose
+components away from $`w` and $`\operatorname{conj}(w)` are trivial. Since
+$`\kappa \mapsto (\kappa_w^T)^{-1}` retracts $`j_w`
+({name}`TauCeti.finiteAdelicUnitaryGroup.inverseTranspose_map_proj_dualOfSplitPlace`), the elements
+of $`\operatorname{GU}` in the kernel of this retraction commute with the image of $`j_w`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.commute_ofSplitPlace_of_mem_unitarySimilitudes`: an element of
-  `GU` trivial at `w` commutes with the image of `ι_w`.
-* `TauCeti.finiteAdelicUnitaryGroup.commute_dualOfSplitPlace_of_mem_ker_inf`: an element of `GU`
-  in the kernel of the retraction `κ ↦ (κ_wᵀ)⁻¹` of `j_w` commutes with the image of `j_w`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.commute_ofSplitPlace_of_mem_unitarySimilitudes`: an
+  element of $`\operatorname{GU}` trivial at $`w` commutes with the image of $`\iota_w`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.commute_dualOfSplitPlace_of_mem_ker_inf`: an element of
+  $`\operatorname{GU}` in the kernel of the retraction $`\kappa \mapsto (\kappa_w^T)^{-1}` of $`j_w`
+  commutes with the image of $`j_w`.
 
 ## Attribution
 
-Adapted from `New.Variety.conj_conjAtSplit` and `New.Variety.commute_conjAtSplit` in
-`src/Lib/Shimura/HeckeTower/Model.lean` of the Riemann Hypothesis project of the Lean community
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit `bc0e48a9c6`),
-which descends from grh-lean (https://github.com/lsernau/grh-lean).
+Adapted from the source's conjugation lemma at a split place and the source's commutation lemma at a
+split place in [src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann Hypothesis project of
+the Lean community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,8 +63,9 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable (hw : w.conjPlace ≠ w)
 
-/-- **An element of `GU` trivial at `w` commutes with the image of `ι_w`**: its component at
-`conj w` is a scalar, since `c g* g = ε 1` and `g*` is trivial at `conj w`. -/
+/-- *An element of $`\operatorname{GU}` trivial at {lean}`w` commutes with the image of $`\iota_w`*:
+its component at $`\operatorname{conj}(w)` is a scalar, since $`c g^* g = \varepsilon 1` and $`g^*`
+is trivial at $`\operatorname{conj}(w)`. -/
 theorem commute_ofSplitPlace_of_mem_unitarySimilitudes {g : GL ι 𝔸ᶠ[E]}
     (hg : g ∈ unitarySimilitudes E ι)
     (hgw : GeneralLinearGroup.map (FiniteAdeleRing.proj E w : _ →+* w.adicCompletion E) g = 1)
@@ -83,8 +96,9 @@ theorem commute_ofSplitPlace_of_mem_unitarySimilitudes {g : GL ι 𝔸ᶠ[E]}
   · rw [← proj_eq_map, proj_ofSplitPlace_of_ne hw hv hv']
     exact Commute.one_right _
 
-/-- **An element of `GU` trivial at `w` commutes with the image of `j_w`**: if `κ ∈ GU` lies in
-the kernel of `κ ↦ (κ_wᵀ)⁻¹`, then `κ` commutes with `j_w(h)` for every `h ∈ GL_n(E_w)`. -/
+/-- *An element of $`\operatorname{GU}` trivial at {lean}`w` commutes with the image of $`j_w`*: if
+$`\kappa \in \operatorname{GU}` lies in the kernel of $`\kappa \mapsto (\kappa_w^T)^{-1}`, then
+{lean}`κ` commutes with $`j_w(h)` for every $`h \in \operatorname{GL}_n(E_w)`. -/
 theorem commute_dualOfSplitPlace_of_mem_ker_inf {κ : GL ι 𝔸ᶠ[E]}
     (hκ : κ ∈ (GeneralLinearGroup.inverseTranspose.toMonoidHom.comp (GeneralLinearGroup.map
       (FiniteAdeleRing.proj E w : 𝔸ᶠ[E] →+* w.adicCompletion E))).ker ⊓ unitarySimilitudes E ι)

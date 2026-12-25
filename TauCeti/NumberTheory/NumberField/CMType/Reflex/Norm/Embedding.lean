@@ -7,28 +7,34 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Basic
 import TauCeti.LinearAlgebra.Trace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflex norm as a product over the embeddings of the type
 
-Let `Φ` be a CM type on a number field `E` and `k ⊆ ℂ` a subfield containing the images `φ(E)` of
-the embeddings `φ ∈ Φ`, for instance a finite extension of the reflex field `E*` containing all
-conjugates of `E`. Then `k` contains `E*`, and the reflex norm `N_{k,Φ} : k → E` is
+Let $`\Phi` be a CM type on a number field $`E` and $`k \subseteq \mathbb{C}` a subfield containing
+the images $`\varphi(E)` of the embeddings $`\varphi \in \Phi`, for instance a finite extension of
+the reflex field $`E^*` containing all conjugates of $`E`. Then $`k` contains $`E^*`, and the reflex
+norm $`N_{k,\Phi} : k \to E` is
 
-`N_{k,Φ}(a) = ∏_{φ ∈ Φ} φ⁻¹(Nm_{k/φ(E)}(a))`
+$`N_{k,\Phi}(a) = \prod_{\varphi \in \Phi} \varphi^{-1}(\operatorname{Nm}_{k/\varphi(E)}(a))`
 
-(Milne, *Complex Multiplication*, Proposition 1.26). Indeed, the direct sum over `φ ∈ Φ` of
-copies of `k`, on which `E` acts through `φ`, is a representation of `E` over `k` with the type
-trace. The determinant over `E` of `a` on the copy indexed by `φ` is the norm from `k` to `E`
-acting through `φ`, which `φ` identifies with the norm from `k` to `φ(E)`.
+(Milne, _Complex Multiplication_, Proposition 1.26). Indeed, the direct sum over $`\varphi \in \Phi`
+of copies of $`k`, on which $`E` acts through $`\varphi`, is a representation of $`E` over $`k` with
+the type trace. The determinant over $`E` of $`a` on the copy indexed by $`\varphi` is the norm from
+$`k` to $`E` acting through $`\varphi`, which $`\varphi` identifies with the norm from $`k` to
+$`\varphi(E)`.
 
 ## Main results
 
-* `TauCeti.CMType.reflexNorm_apply_eq_finprod_norm`: `N_{k,Φ}(a) = ∏_{φ ∈ Φ} φ⁻¹(Nm_{k/φ(E)}(a))`.
+* {forward}`TauCeti.CMType.reflexNorm_apply_eq_finprod_norm`:
+  $`N_{k,\Phi}(a) = \prod_{\varphi \in \Phi} \varphi^{-1}(\operatorname{Nm}_{k/\varphi(E)}(a))`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Proposition 1.26, p.17.
+* J. S. Milne, _Complex Multiplication_, §1, Proposition 1.26, p.17.
 -/
 
 public section
@@ -40,13 +46,14 @@ variable {E : Type*} [Field E] [NumberField E]
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The reflex norm as a product of relative norms.** If a subfield `k ⊆ ℂ` contains the image
-`φ(E)` of every embedding `φ ∈ Φ`, then `k` contains the reflex field and
+/-- *The reflex norm as a product of relative norms.* If a subfield $`k \subseteq \mathbb{C}`
+contains the image $`\varphi(E)` of every embedding $`\varphi \in \Phi`, then {lean}`k` contains the
+reflex field and
 
-`N_{k,Φ}(a) = ∏_{φ ∈ Φ} φ⁻¹(Nm_{k/φ(E)}(a))`,
+$`N_{k,\Phi}(a) = \prod_{\varphi \in \Phi} \varphi^{-1}(\operatorname{Nm}_{k/\varphi(E)}(a))`,
 
-where `φ⁻¹ : φ(E) → E` inverts `φ`. If `k` has infinite degree, both sides are the junk value
-`1`. -/
+where $`\varphi^{-1} : \varphi(E) \to E` inverts $`\varphi`. If {lean}`k` has infinite degree, both
+sides are the junk value $`1`. -/
 theorem reflexNorm_apply_eq_finprod_norm (Φ : CMType E) {k : IntermediateField ℚ ℂ}
     (hk : ∀ φ ∈ Φ, φ.toRatAlgHom.fieldRange ≤ k) (a : k) :
     Φ.reflexNorm (reflexField_le_of_forall_fieldRange_le hk) a =

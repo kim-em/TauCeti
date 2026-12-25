@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Parahoric
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Basic
 
+set_option doc.verso true
+
 /-!
 # Split-place Hecke operators in parahoric coordinates
 
@@ -15,10 +17,11 @@ At a split place of a CM unitary group, the minuscule Hecke operator on spherica
 is a sum indexed by the two-block parahoric cosets of the local integral general linear
 group. This form keeps the integral change of basis at each edge explicit.
 
-This indexing is used in `New.Columns.HeckeEdges.heckeSplit_apply_rep` in
-[lsernau/grh-lean, `New/UpperBound/Divisibility/HeckeEdges.lean`][short-proof].
+This indexing is used in [New.Columns.HeckeEdges.heckeSplit_apply_rep][HeckeEdges-459] in
+[lsernau/grh-lean, New/UpperBound/Divisibility/HeckeEdges.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean
+[HeckeEdges-459]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean#L459
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace Representation
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {w : HeightOneSpectrum (𝓞 E)} {A V : Type*} [CommSemiring A] [AddCommMonoid V] [Module A V]
 
-/-- On spherical vectors at `w`, the split-place Hecke operator is the sum over parahoric
-cosets of the translates by `g ηⱼ`, for any choice of integral representatives `g`. -/
+/-- On spherical vectors at {lean}`w`, the split-place Hecke operator is the sum over parahoric
+cosets of the translates by $`g \eta_j`, for any choice of integral representatives {lean}`g`. -/
 theorem splitHeckeOperator_apply_eq_finsum_parahoric
     (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) V) (hw : w.conjPlace ≠ w)
     {ϖ : w.adicCompletionIntegers E} {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)

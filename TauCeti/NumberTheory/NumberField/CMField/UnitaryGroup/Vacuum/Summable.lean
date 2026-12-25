@@ -7,18 +7,28 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.Sum
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summability of the vacuum coefficients over the cosets of any level
 
-If the CM field `E` contains roots of `X² + X + 1` and `X² + 1` and `2n < M`, the moduli
-`[L : L ∩ r(q)⁻¹L]^{-M/2}` of the vacuum coefficients are summable over `G_f/K_A` for every set
-`A` of finite places (`summable_vacuumCoeffNorm_cosetRep`), via `induction_on_stepWeight`.
+If the CM field $`E` contains roots of $`X^2 + X + 1` and $`X^2 + 1` and $`2n < M`, the moduli
+$`[L : L \cap r(q)^{-1}L]^{-M/2}` of the vacuum coefficients are summable over $`G_f/K_A` for every
+set $`A` of finite places
+({forward (full := TauCeti.finiteAdelicUnitaryGroup.summable_vacuumCoeffNorm_cosetRep)}`summable_vacuumCoeffNorm_cosetRep`),
+via
+{name (full := IsDedekindDomain.HeightOneSpectrum.induction_on_stepWeight)}`induction_on_stepWeight`.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`New.SiegelWeil.summable_norm_vacuumCoeff`, `New.SiegelWeil.vacuumCoeff_mul_of_disjoint` and
-`New.SiegelWeil.summable_norm_vacuumCoeff_union` of `src/Lib/SiegelWeil/UnramifiedSeries/`.
+72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC): the source's
+lemma stating that the norms of the vacuum coefficients are summable, the source's lemma stating
+that the vacuum coefficient is multiplicative on disjoint sets and
+[New.SiegelWeil.summable\_norm\_vacuumCoeff\_union][VacuumCoefficients-356] of
+[src/Lib/SiegelWeil/UnramifiedSeries/](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/SiegelWeil/UnramifiedSeries).
+
+[VacuumCoefficients-356]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean#L356
 -/
 
 public section
@@ -32,8 +42,9 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- **Summability at a union.** For `A₂` disjoint from `A₁ ∪ conj A₁`, summability of the moduli
-over `G_f/K_{A₁}` and over `G_f/K_{A₂}` gives summability over `G_f/K_{A₁ ∪ A₂}`. -/
+/-- *Summability at a union.* For {lean}`A₂` disjoint from $`A_1 \cup \operatorname{conj}(A_1)`,
+summability of the moduli over $`G_f/K_{A_1}` and over $`G_f/K_{A_2}` gives summability over
+$`G_f/K_{A_1 \cup A_2}`. -/
 theorem summable_vacuumCoeffNorm_cosetRep_union {A₁ A₂ : Set (HeightOneSpectrum (𝓞 E))}
     (h : Disjoint (A₁ ∪ conjPlace ⁻¹' A₁) A₂) {M : ℕ}
     (h₁ : Summable fun q : finiteAdelicUnitaryGroup E ι ⧸ integralOn E ι A₁ ↦
@@ -59,9 +70,10 @@ theorem summable_vacuumCoeffNorm_cosetRep_union {A₁ A₂ : Set (HeightOneSpect
       (supportedOn_mono h_disj.subset_compl_left (cosetRep_mem_supportedOn _)),
     Nat.cast_mul, Real.mul_rpow (by positivity) (by positivity)]
 
-/-- **The vacuum coefficients are summable over the cosets of any level.** Let `E` contain roots
-`ω` of `X² + X + 1` and `i` of `X² + 1`. If `2n < M` (`n = Nat.card ι`), then for every `A` the
-moduli `[L : L ∩ r(q)⁻¹L]^{-M/2}` are summable over `G_f/K_A`. -/
+/-- *The vacuum coefficients are summable over the cosets of any level.* Let {lean}`E` contain roots
+{lean}`ω` of $`X^2 + X + 1` and {lean}`i` of $`X^2 + 1`. If $`2n < M`
+({forward_lean}`n = Nat.card ι`), then for every {lean}`A` the moduli
+$`[L : L \cap r(q)^{-1}L]^{-M/2}` are summable over $`G_f/K_A`. -/
 theorem summable_vacuumCoeffNorm_cosetRep {ω i : 𝓞 E} (hω : ω ^ 2 + ω + 1 = 0)
     (hi : i ^ 2 + 1 = 0) {M : ℕ} (hM : 2 * Nat.card ι < M) (A : Set (HeightOneSpectrum (𝓞 E))) :
     Summable fun q : finiteAdelicUnitaryGroup E ι ⧸ integralOn E ι A ↦

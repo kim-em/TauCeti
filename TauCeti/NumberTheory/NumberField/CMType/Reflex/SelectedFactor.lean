@@ -12,24 +12,27 @@ import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.Etale.Reduced
 import TauCeti.RingTheory.Etale.Trace
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor factor selected by a CM type
 
-A CM type `Φ` on a finite étale rational algebra `E` selects a factor of `k ⊗[ℚ] E` whenever
-the subfield `k ⊆ ℂ` contains its reflex field. The factor is the image of simultaneous
-evaluation at the embeddings in `Φ` (`TauCeti.CMType.typeFactor`). The two evaluation
-projections give the product decomposition `TauCeti.CMType.typeFactorProdEquiv`.
-`TauCeti.CMType.trace_typeFactor` computes the trace on the selected factor as a coordinate sum.
-`TauCeti.CMType.trace_typeFactor_tmul` gives the type trace formula on pure tensors.
+A CM type $`\Phi` on a finite étale rational algebra $`E` selects a factor of
+$`k \otimes_{\mathbb{Q}} E` whenever the subfield $`k \subseteq \mathbb{C}` contains its reflex
+field. The factor is the image of simultaneous evaluation at the embeddings in $`\Phi`
+({forward}`TauCeti.CMType.typeFactor`). The two evaluation projections give the product
+decomposition {forward}`TauCeti.CMType.typeFactorProdEquiv`.
+{forward}`TauCeti.CMType.trace_typeFactor` computes the trace on the selected factor as a coordinate
+sum. {forward}`TauCeti.CMType.trace_typeFactor_tmul` gives the type trace formula on pure tensors.
 
-The construction uses `TauCeti.ratTensorProductAlgHomEquiv` to extend the embeddings,
-`TauCeti.CMType.typeTrace_mem_reflexField` to descend the partial trace,
-and `TauCeti.Algebra.Etale.exists_isIdempotentElem_algHom_apply_eq_indicator` to separate the two
-sets of embeddings. The trace formula uses
-`TauCeti.Algebra.Etale.algebraMap_trace_eq_finsum`. Over the reflex field, the selected factor
-is the rational algebra in which the reflex order is defined. See Yuan and Zhang,
-*On the averaged Colmez conjecture*, §2.2, p. 546.
+The construction uses {name}`TauCeti.ratTensorProductAlgHomEquiv` to extend the embeddings,
+{name}`TauCeti.CMType.typeTrace_mem_reflexField` to descend the partial trace, and
+{name}`TauCeti.Algebra.Etale.exists_isIdempotentElem_algHom_apply_eq_indicator` to separate the two
+sets of embeddings. The trace formula uses {name}`TauCeti.Algebra.Etale.algebraMap_trace_eq_finsum`.
+Over the reflex field, the selected factor is the rational algebra in which the reflex order is
+defined. See Yuan and Zhang, _On the averaged Colmez conjecture_, §2.2, p. 546.
 -/
 
 public section
@@ -40,13 +43,14 @@ namespace TauCeti.CMType
 
 variable {E : Type*} [CommRing E] [Algebra ℚ E]
 
-/-- Simultaneous evaluation of `k ⊗[ℚ] E` at the complex embeddings selected by `Φ`. -/
+/-- Simultaneous evaluation of $`k \otimes_{\mathbb{Q}} E` at the complex embeddings selected by
+{lean}`Φ`. -/
 noncomputable def typeEvaluation (Φ : CMType E) (k : IntermediateField ℚ ℂ) :
     k ⊗[ℚ] E →ₐ[k] (Φ → ℂ) :=
   AlgHom.pi fun φ ↦ ratTensorProductAlgHomEquiv k E ℂ φ.val
 
 /-- Compute a coordinate using the extended embedding. Keep arbitrary tensors in evaluation
-form in simp, with `typeEvaluation_tmul` handling pure tensors. -/
+form in simp, with {forward}`typeEvaluation_tmul` handling pure tensors. -/
 theorem typeEvaluation_apply (Φ : CMType E) (k : IntermediateField ℚ ℂ)
     (x : k ⊗[ℚ] E) (φ : Φ) :
     Φ.typeEvaluation k x φ = ratTensorProductAlgHomEquiv k E ℂ φ.val x :=
@@ -60,15 +64,16 @@ theorem typeEvaluation_tmul (Φ : CMType E) (k : IntermediateField ℚ ℂ)
   simp only [typeEvaluation_apply, ratTensorProductAlgHomEquiv_tmul,
     IntermediateField.algebraMap_apply]
 
-/-- The evaluation of `1 ⊗ a` is the simultaneous evaluation `(φ(a))_{φ ∈ Φ}` of `a`. -/
+/-- The evaluation of $`1 \otimes a` is the simultaneous evaluation
+$`(\varphi(a))_{\varphi \in \Phi}` of {lean}`a`. -/
 @[simp]
 theorem typeEvaluation_one_tmul (Φ : CMType E) (k : IntermediateField ℚ ℂ) (a : E) :
     Φ.typeEvaluation k (1 ⊗ₜ a) = Φ.evaluation a := by
   funext φ
   simp
 
-/-- The algebra selected by `Φ`, realized as the image of simultaneous evaluation. The map
-onto it is `(Φ.typeEvaluation k).rangeRestrict`. -/
+/-- The algebra selected by {lean}`Φ`, realized as the image of simultaneous evaluation. The map
+onto it is {lean}`(Φ.typeEvaluation k).rangeRestrict`. -/
 noncomputable abbrev typeFactor (Φ : CMType E) (k : IntermediateField ℚ ℂ) : Subalgebra k (Φ → ℂ) :=
   (Φ.typeEvaluation k).range
 
@@ -78,7 +83,7 @@ variable [Finite (E →+* ℂ)]
 
 /-- The partial trace on the base-changed algebra takes values in every field containing the
 reflex field. Here the embeddings of the tensor product are indexed by the embeddings of
-`E` via the tensor product universal property. -/
+{lean}`E` via the tensor product universal property. -/
 theorem finsum_ratTensorProductAlgHomEquiv_image_mem_range (Φ : CMType E)
     {k : IntermediateField ℚ ℂ} (hk : Φ.reflexField ≤ k) (x : k ⊗[ℚ] E) :
     ∑ᶠ ψ ∈ ratTensorProductAlgHomEquiv k E ℂ '' (Φ : Set (E →+* ℂ)), ψ x
@@ -132,7 +137,7 @@ section Finite
 
 variable [Module.Finite ℚ E]
 
-/-- The evaluation image of a finite rational algebra is finite étale over `k`. -/
+/-- The evaluation image of a finite rational algebra is finite étale over {lean}`k`. -/
 instance etale_typeFactor (Φ : CMType E) (k : IntermediateField ℚ ℂ) :
     Algebra.Etale k (Φ.typeFactor k) := by
   refine algebraEtale_iff_finite_and_isReduced.mpr ⟨?_, ?_⟩
@@ -233,7 +238,7 @@ theorem typeFactorProd_bijective (Φ : CMType E)
 
 -- Instance search for the `k`-action on the product times out; it is the algebra action.
 attribute [local instance 2000] Algebra.toSMul in
-/-- The decomposition of the tensor product into the factors selected by `Φ` and its
+/-- The decomposition of the tensor product into the factors selected by {lean}`Φ` and its
 complementary CM type. -/
 noncomputable def typeFactorProdEquiv (Φ : CMType E)
     {k : IntermediateField ℚ ℂ} (hk : Φ.reflexField ≤ k) :

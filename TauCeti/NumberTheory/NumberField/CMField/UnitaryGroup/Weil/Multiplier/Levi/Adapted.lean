@@ -8,27 +8,36 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint.WeilData
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier.Levi.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Multiplier.Levi.Phase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multipliers of Levi elements conjugated by an adapted point
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, for a CM
-field `E` with Weil data `W` containing primitive fourth and seventh roots of unity. There is a
-point `γ` adapted to `D` at `t = 1` such that the Weil multiplier of every conjugated adelic Levi
-element is `Δ(γ⁻¹ m(a, g₀) γ) = r Δ(g₀)` with `r υ(det a) ≥ 0`, where `υ` is the splitting
-character of `W`. This fixes the phase of the scalar by which `m(a, g₀)` acts on the zero term.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, for a CM
+field $`E` with Weil data $`W` containing primitive fourth and seventh roots of unity. There is a
+point $`\gamma` adapted to $`D` at $`t = 1` such that the Weil multiplier of every conjugated adelic
+Levi element is $`\Delta(\gamma^{-1} m(a, g_0) \gamma) = r \Delta(g_0)` with
+$`r \upsilon(\det a) \ge 0`, where $`\upsilon` is the splitting character of $`W`. This fixes the
+phase of the scalar by which $`m(a, g_0)` acts on the zero term.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_isAdapted_one_weilMultiplier_inv_mul_adelicLevi_mul`.
+* {forward}`TauCeti.IsotropicSplitting.exists_isAdapted_one_weilMultiplier_inv_mul_adelicLevi_mul`.
 
 ## References
 
 Ported from the private
-`New.Space.Splitting.exists_norm_sq_and_phase_of_zeroTerm_omega_levi` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+[New.Space.Splitting.exists_norm_sq_and_phase_of_zeroTerm_omega_levi][ThetaInvariance-337] in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[ThetaInvariance-337]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean#L337
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -45,10 +54,12 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} 
   (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
 
 include h₄ h₇ in
-/-- There is an element `γ` of the adelic unitary group adapted to `D` at `t = 1` such that the Weil
-multiplier of every conjugated Levi element is `Δ(γ⁻¹ m(a, g₀) γ) = r Δ(g₀)` for some `r` with
-`r υ(det a) ≥ 0`, where `υ` is the splitting character of the Weil data and `det a` the idele
-`(det a_∞, det a_f)`. Here `E` contains primitive fourth and seventh roots of unity. -/
+/-- There is an element $`\gamma` of the adelic unitary group adapted to {lean}`D` at $`t = 1` such
+that the Weil multiplier of every conjugated Levi element is
+$`\Delta(\gamma^{-1} m(a, g_0) \gamma) = r \Delta(g_0)` for some $`r` with
+$`r \upsilon(\det a) \ge 0`, where $`\upsilon` is the splitting character of the Weil data and
+$`\det a` the idele $`(\det a_{\infty}, \det a_f)`. Here {lean}`E` contains primitive fourth and
+seventh roots of unity. -/
 theorem exists_isAdapted_one_weilMultiplier_inv_mul_adelicLevi_mul :
     ∃ γ : adelicUnitaryGroup E s, D.IsAdapted γ 1 ∧
       ∀ x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀, ∃ r : ℂ,

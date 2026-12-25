@@ -8,41 +8,51 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.ParabolicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Vacuum
 public import TauCeti.GroupTheory.GroupAction.Commutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero term under the parabolic subgroup of a splitting
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `θ` a
-bounded form on `𝒮(V)` invariant under the rational vectors of `V`, `θ₀` a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, and `μ` a right-invariant measure
-on `𝔸^p / E^p`, with `E` containing primitive fourth and seventh roots of unity. An
-element `g` of `G(s)` that preserves the span of the adelic frame `k` and acts on the core modulo
-`k` by `g₀` transforms the zero term by a scalar, `ev_D(ω(g) f) = c · ω₀(g₀) ev_D(f)`: the
-translates of `ω₀(g₀⁻¹) ∘ ev_D ∘ ω(g)` along `l` have the mixed law, so they are a multiple of the
-slices. For the unipotent elements `n(c, b)` the scalar is `1`: they are commutators of the Levi
-element `m(2, 1)` with unipotent elements, and the scalars of a commutator cancel. In particular,
-for `Z` skew-hermitian, `(ω(n(0, j Z)) f)[ξ] = β_1(ξ, Z ξ) f[ξ]`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`,
+$`\theta` a bounded form on $`\mathcal{S}(V)` invariant under the rational vectors of $`V`,
+$`\theta_0` a theta functional of $`V_0` for a finite right-invariant measure on the core quotient,
+and $`\mu` a right-invariant measure on $`\mathbb{A}^p / E^p`, with $`E` containing primitive fourth
+and seventh roots of unity. An element $`g` of $`G(s)` that preserves the span of the adelic frame
+$`k` and acts on the core modulo $`k` by $`g_0` transforms the zero term by a scalar,
+$`ev_D(\omega(g) f) = c \cdot \omega_0(g_0) ev_D(f)`: the translates of
+$`\omega_0(g_0^{-1}) \circ ev_D \circ \omega(g)` along $`l` have the mixed law, so they are a
+multiple of the slices. For the unipotent elements $`n(c, b)` the scalar is $`1`: they are
+commutators of the Levi element $`m(2, 1)` with unipotent elements, and the scalars of a commutator
+cancel. In particular, for $`Z` skew-hermitian,
+$`(\omega(n(0, j Z)) f)[\xi] = \beta_1(\xi, Z \xi) f[\xi]`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_zeroTerm_dataWeilRep_eq_smul`: an element preserving the
-  span of `k` and acting by `g₀` on the core modulo `k` transforms the zero term by a multiple of
-  `ω₀(g₀)`.
-* `TauCeti.IsotropicSplitting.exists_zeroTerm_dataWeilRep_adelicLevi_eq_smul`: the Levi element
-  `m(a, g₀)` transforms the zero term by a multiple of `ω₀(g₀)`.
-* `TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicUnipotent`: the adelic unipotent
+* {forward}`TauCeti.IsotropicSplitting.exists_zeroTerm_dataWeilRep_eq_smul`: an element preserving
+  the span of $`k` and acting by $`g_0` on the core modulo $`k` transforms the zero term by a
+  multiple of $`\omega_0(g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.exists_zeroTerm_dataWeilRep_adelicLevi_eq_smul`: the Levi
+  element $`m(a, g_0)` transforms the zero term by a multiple of $`\omega_0(g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_dataWeilRep_adelicUnipotent`: the adelic unipotent
   elements fix the zero term.
-* `TauCeti.IsotropicSplitting.slice_dataWeilRep_adelicUnipotent_zero`: the unipotent formula
-  `(ω(n(0, j Z)) f)[ξ] = β_1(ξ, Z ξ) f[ξ]` for `Z` skew-hermitian.
+* {forward}`TauCeti.IsotropicSplitting.slice_dataWeilRep_adelicUnipotent_zero`: the unipotent
+  formula $`(\omega(n(0, j Z)) f)[\xi] = \beta_1(\xi, Z \xi) f[\xi]` for $`Z` skew-hermitian.
 
 ## References
 
-Ported from `New.Space.Splitting.exists_zeroTerm_omega_eq_smul`,
-`New.Space.Splitting.zeroTerm_omega` and `New.Space.Splitting.slice_omega_radicalElement_zero` in
-`src/Lib/Weil/MixedModel/ThetaInvariance.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source reads the unipotent scalar off at
-an adapted point; here it is `1` because the unipotent elements are commutators.
+Ported from the source's lemma that the zero term of $`\omega` is a scalar multiple (in its
+namespace New.Space.Splitting), the source's zero-term lemma for $`\omega` (in its namespace
+New.Space.Splitting) and the source's lemma that the slice of $`\omega` at a radical element
+vanishes in [src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source reads the unipotent scalar off at an adapted point;
+here it is $`1` because the unipotent elements are commutators.
+
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -73,12 +83,13 @@ variable (μ : Measure (((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) ⧸
   (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **Schur's lemma for the zero term**: if `g ∈ G(s)` maps every vector `x⁻¹ k b` of the frame
-`k` to a vector of `k`, and every core vector `x⁻¹ ι x₀ w` to `x⁻¹ ι x₀ (g₀ w)` plus a vector of
-`k`, then `ev_D(ω(g) f) = c · ω₀(g₀) ev_D(f)` for some `c` and all `f`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, `μ` is a right-invariant measure
-on `𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *Schur's lemma for the zero term*: if $`g \in G(s)` maps every vector $`x^{-1} k b` of the frame
+{name}`k` to a vector of {name}`k`, and every core vector $`x^{-1} \iota x_0 w` to
+$`x^{-1} \iota x_0 (g_0 w)` plus a vector of {name}`k`, then
+$`ev_D(\omega(g) f) = c \cdot \omega_0(g_0) ev_D(f)` for some $`c` and all $`f`. Here {lean}`θ` is
+invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀`
+for a finite right-invariant measure on the core quotient, {lean}`μ` is a right-invariant measure on
+$`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem exists_zeroTerm_dataWeilRep_eq_smul {g : adelicUnitaryGroup E s}
     {g₀ : adelicUnitaryGroup E s₀} (hk : ∀ b, ∃ b', g • D.kVec b = D.kVec b')
     (hcore : ∀ w, ∃ b, g • D.coreVec w = D.coreVec (g₀ • w) + D.kVec b) :
@@ -110,11 +121,12 @@ theorem exists_zeroTerm_dataWeilRep_eq_smul {g : adelicUnitaryGroup E s}
   rw [← W.dataWeilRep_dataWeilRep_inv h₄ h₇ g₀ (ev _), hf, map_smul]
 
 include hθ h₄ h₇ hθ₀ in
-/-- The adelic Levi element `m(a, g₀)` transforms the zero term by a multiple of `ω₀(g₀)`:
-`ev_D(ω(m(a, g₀)) f) = c · ω₀(g₀) ev_D(f)` for some `c` and all `f`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, `μ` is a right-invariant measure
-on `𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- The adelic Levi element $`m(a, g_0)` transforms the zero term by a multiple of $`\omega_0(g_0)`:
+$`ev_D(\omega(m(a, g_0)) f) = c \cdot \omega_0(g_0) ev_D(f)` for some $`c` and all $`f`. Here
+{lean}`θ` is invariant under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of
+{lean}`V₀` for a finite right-invariant measure on the core quotient, {lean}`μ` is a right-invariant
+measure on $`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity.
+-/
 theorem exists_zeroTerm_dataWeilRep_adelicLevi_eq_smul
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀) :
     ∃ c : ℂ, ∀ f, D.zeroTerm W μ θ θ₀ (W.dataWeilRep s h₄ h₇ (D.adelicLevi x) f) =
@@ -126,11 +138,11 @@ theorem exists_zeroTerm_dataWeilRep_adelicLevi_eq_smul
 variable {j : Eˣ} (hj : star (j : E) = -j)
 
 include hθ h₄ h₇ hθ₀ in
-/-- The adelic unipotent element `n(c, b)` transforms the zero term by a scalar:
-`ev_D(ω(n(c, b)) f) = z · ev_D(f)` for some `z` and all `f`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, `μ` is a right-invariant measure
-on `𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- The adelic unipotent element $`n(c, b)` transforms the zero term by a scalar:
+$`ev_D(\omega(n(c, b)) f) = z \cdot ev_D(f)` for some $`z` and all $`f`. Here {lean}`θ` is invariant
+under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite
+right-invariant measure on the core quotient, {lean}`μ` is a right-invariant measure on
+$`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 private theorem exists_zeroTerm_dataWeilRep_adelicUnipotent_eq_smul
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (b : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]) :
@@ -142,7 +154,7 @@ private theorem exists_zeroTerm_dataWeilRep_adelicUnipotent_eq_smul
   exact ⟨z, fun f ↦ by rw [hz, map_one, one_apply_eq_self]⟩
 
 include hθ h₄ h₇ hθ₀ in
-/-- The commutator `⁅m(2, 1), n(c, b)⁆ = n(2c, 4b) n(-c, -b)` fixes the zero term. -/
+/-- The commutator $`[m(2, 1), n(c, b)] = n(2c, 4b) n(-c, -b)` fixes the zero term. -/
 private theorem zeroTerm_dataWeilRep_adelicUnipotent_two_mul_neg
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (b : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]) (f : W.spaceOfData s) :
@@ -175,11 +187,11 @@ private theorem zeroTerm_dataWeilRep_adelicUnipotent_two_mul_neg
     (h := D.adelicUnipotent hj c b) hzm hz f
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The unipotent elements fix the zero term**: `ev_D(ω(n(c, b)) f) = ev_D(f)` for all adelic
-`c` and `b`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, `μ` is a right-invariant measure
-on `𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The unipotent elements fix the zero term*: $`ev_D(\omega(n(c, b)) f) = ev_D(f)` for all adelic
+{lean}`c` and {lean}`b`. Here {lean}`θ` is invariant under the rational vectors of {lean}`V`,
+{lean}`θ₀` is a theta functional of {lean}`V₀` for a finite right-invariant measure on the core
+quotient, {lean}`μ` is a right-invariant measure on $`\mathbb{A}^p / E^p` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_dataWeilRep_adelicUnipotent
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (b : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]) (f : W.spaceOfData s) :
@@ -233,12 +245,12 @@ theorem zeroTerm_dataWeilRep_adelicUnipotent
   rw [hsplit, map_mul, mul_apply_eq_comp, hc0, hcentre]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The unipotent formula**: for a skew-hermitian adelic matrix `Z` (`Z* = -Z` in both
-components), `(ω(n(0, j Z)) f)[ξ] = β_1(ξ, Z ξ) · f[ξ]`, where `β_1` is the adelic Heisenberg
-datum of the standard signs on `𝔸^p`.
-Here `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta functional of
-`V₀` for a finite right-invariant measure on the core quotient, `μ` is a right-invariant measure
-on `𝔸^p / E^p` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The unipotent formula*: for a skew-hermitian adelic matrix {lean}`Z` ($`Z^* = -Z` in both
+components), $`(\omega(n(0, j Z)) f)[\xi] = \beta_1(\xi, Z \xi) \cdot f[\xi]`, where $`\beta_1` is
+the adelic Heisenberg datum of the standard signs on $`\mathbb{A}^p`. Here {lean}`θ` is invariant
+under the rational vectors of {lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a finite
+right-invariant measure on the core quotient, {lean}`μ` is a right-invariant measure on
+$`\mathbb{A}^p / E^p` and {lean}`E` contains primitive fourth and seventh roots of unity. -/
 theorem slice_dataWeilRep_adelicUnipotent_zero
     {Z : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]} (hZ₁ : Z.1ᴴ = -Z.1)
     (hZ₂ : Z.2ᴴ = -Z.2) (ξ : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) (f : W.spaceOfData s) :

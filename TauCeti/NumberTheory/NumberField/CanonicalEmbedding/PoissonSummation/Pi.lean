@@ -10,44 +10,57 @@ public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummati
 
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ModuleCovolume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation on a power of the mixed space
 
-Let `K` be a number field with mixed space `mixedSpace K = ℝ^r₁ × ℂ^r₂`, let `ι` be a finite type
-and let `Lᵢ` be a full lattice of the mixed space for each `i : ι`. This file proves Poisson
-summation for the product lattice `∏ᵢ Lᵢ` of `(mixedSpace K)^ι`, for the Euclidean pairing
-`⟨u, m⟩ = ∑ᵢ mixedInner K uᵢ mᵢ` and the measure `volume`
-(`tsum_pi_eq_tsum_pi_mixedDual`): for a Schwartz function `f` and `v ∈ (mixedSpace K)^ι`,
+Let $`K` be a number field with mixed space
+$`\operatorname{mixedSpace}(K) = \mathbb{R}^r_1 \times \mathbb{C}^r_2`, let $`\iota` be a finite
+type and let $`L_i` be a full lattice of the mixed space for each $`i : \iota`. This file proves
+Poisson summation for the product lattice $`\prod_i L_i` of $`\operatorname{mixedSpace}(K)^{\iota}`,
+for the Euclidean pairing $`\langle u, m\rangle = \sum_i \operatorname{mixedInner}(K, u_i, m_i)` and
+the measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+({forward (full := TauCeti.NumberField.mixedEmbedding.tsum_pi_eq_tsum_pi_mixedDual)}`tsum_pi_eq_tsum_pi_mixedDual`):
+for a Schwartz function $`f` and $`v \in \operatorname{mixedSpace}(K)^{\iota}`,
 
-`∑_{ℓ ∈ ∏ Lᵢ} f (v + ℓ) = (∏ᵢ covolume Lᵢ)⁻¹ ∑_{m ∈ ∏ Lᵢ^∨} 𝓕 f (m) exp (2πi ⟨v, m⟩)`,
+$`\sum_{\ell \in \prod L_i} f(v + \ell) = \left(\prod_i \operatorname{covolume}(L_i)\right)^{-1} \sum_{m \in \prod L_i^\vee} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`,
 
-where `Lᵢ^∨ = mixedDual K Lᵢ` and `𝓕 f (m) = ∫ 𝐞 (-⟨u, m⟩) f u du`. Both sides converge
-(`summable_pi_poisson_left`, `summable_pi_poisson_right`).
+where $`L_i^\vee = \operatorname{mixedDual}(K, L_i)` and
+$`\mathcal{F} f(m) = \int \mathbf{e}(-\langle u, m\rangle) f(u) \, du`. Both sides converge
+({forward (full := TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_left)}`summable_pi_poisson_left`,
+{forward (full := TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_right)}`summable_pi_poisson_right`).
 
-The space `(mixedSpace K)^ι` carries the sup norm, so Poisson summation for a lattice of a Euclidean
-space (`SchwartzMap.tsum_eq_tsum_dual_fourier`) is applied in the Euclidean model
-`PiLp 2 (fun _ ↦ euclidean.mixedSpace K)`, read on `(mixedSpace K)^ι` through Mathlib's
-`euclidean.toMixed` in each coordinate. That map carries the inner product to `⟨·, ·⟩`, the
-lattice spanned by the product of `ℤ`-bases of the `Lᵢ` to `∏ Lᵢ`, and its dual lattice to
-`∏ Lᵢ^∨`. It carries `volume` to a multiple of `volume`, by uniqueness of Haar measure, and the
-multiple cancels between the covolume and the transform. The covolume of `∏ Lᵢ` is `∏ᵢ covolume Lᵢ`,
-since the fundamental parallelepiped of a product basis is the product of the parallelepipeds.
+The space $`\operatorname{mixedSpace}(K)^{\iota}` carries the sup norm, so Poisson summation for a
+lattice of a Euclidean space ({name}`SchwartzMap.tsum_eq_tsum_dual_fourier`) is applied in the
+Euclidean model $`\prod_{\iota} \operatorname{euclidean.mixedSpace}(K)` with the $`L^2` norm
+({name}`PiLp` with exponent $`2`), read on
+$`\operatorname{mixedSpace}(K)^{\iota}` through Mathlib's
+{name (full := NumberField.mixedEmbedding.euclidean.toMixed)}`euclidean.toMixed` in each coordinate.
+That map carries the inner product to $`\langle \cdot, \cdot \rangle`, the lattice spanned by the
+product of $`\mathbb{Z}`-bases of the $`L_i` to $`\prod L_i`, and its dual lattice to
+$`\prod L_i^\vee`. It carries {name (full := MeasureTheory.MeasureSpace.volume)}`volume` to a
+multiple of {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, by uniqueness of Haar
+measure, and the multiple cancels between the covolume and the transform. The covolume of
+$`\prod L_i` is $`\prod_i \operatorname{covolume}(L_i)`, since the fundamental parallelepiped of a
+product basis is the product of the parallelepipeds.
 
-This is the archimedean input of Poisson summation on `𝔸_K^ι`, where the archimedean factor of a
-Schwartz–Bruhat function is a Schwartz function on `(mixedSpace K)^ι` that need not be a product
-of functions of the coordinates.
+This is the archimedean input of Poisson summation on $`\mathbb{A}_K^{\iota}`, where the archimedean
+factor of a Schwartz–Bruhat function is a Schwartz function on
+$`\operatorname{mixedSpace}(K)^{\iota}` that need not be a product of functions of the coordinates.
 
 ## Main statements
 
-* `TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_left`,
-  `TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_right`: the two sides converge.
-* `TauCeti.NumberField.mixedEmbedding.tsum_pi_eq_tsum_pi_mixedDual`: Poisson summation over
-  `∏ᵢ Lᵢ`.
+* {forward}`TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_left`,
+  {forward}`TauCeti.NumberField.mixedEmbedding.summable_pi_poisson_right`: the two sides converge.
+* {forward}`TauCeti.NumberField.mixedEmbedding.tsum_pi_eq_tsum_pi_mixedDual`: Poisson summation over
+  $`\prod_i L_i`.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Ch. VII,
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Ch. VII,
   Corollary 2.6.
 -/
 
@@ -61,11 +74,12 @@ namespace TauCeti.NumberField.mixedEmbedding
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 
-/-! ### The Euclidean model of `(mixedSpace K)^ι` -/
+/-! ### The Euclidean model of $`\operatorname{mixedSpace}(K)^{\iota}` -/
 
 open scoped Classical in
 variable (K ι) in
-/-- The Euclidean model `PiLp 2 (fun _ ↦ euclidean.mixedSpace K)` of `(mixedSpace K)^ι`. -/
+/-- The Euclidean model {lean}`PiLp 2 (fun _ ↦ euclidean.mixedSpace K)` of
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 private abbrev EucPi : Type _ := PiLp 2 (fun _ : ι ↦ euclidean.mixedSpace K)
 
 open scoped Classical in
@@ -77,8 +91,8 @@ private instance [Finite ι] : BorelSpace (EucPi K ι) :=
 
 open scoped Classical in
 variable (K ι) in
-/-- The Euclidean model `PiLp 2 (fun _ ↦ euclidean.mixedSpace K)`, read on `(mixedSpace K)^ι`
-through `euclidean.toMixed` in each coordinate. -/
+/-- The Euclidean model {lean}`PiLp 2 (fun _ ↦ euclidean.mixedSpace K)`, read on
+$`\operatorname{mixedSpace}(K)^{\iota}` through {name}`euclidean.toMixed` in each coordinate. -/
 private noncomputable def piToMixed : EucPi K ι ≃L[ℝ] (ι → mixedSpace K) :=
   (PiLp.continuousLinearEquiv 2 ℝ _).trans
     (ContinuousLinearEquiv.piCongrRight fun _ ↦ euclidean.toMixed K)
@@ -90,7 +104,8 @@ private theorem piToMixed_apply (x : EucPi K ι) (i : ι) :
   rfl
 
 open scoped Classical in
-/-- The inner product of the Euclidean model is `∑ᵢ mixedInner K uᵢ mᵢ` on `(mixedSpace K)^ι`. -/
+/-- The inner product of the Euclidean model is $`\sum_i \operatorname{mixedInner}(K, u_i, m_i)` on
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 private theorem inner_eq_sum_mixedInner (x y : EucPi K ι) :
     ⟪x, y⟫ = ∑ i, mixedInner K (piToMixed K ι x i) (piToMixed K ι y i) := by
   simp [PiLp.inner_apply, piToMixed_apply]
@@ -98,7 +113,8 @@ private theorem inner_eq_sum_mixedInner (x y : EucPi K ι) :
 /-! ### The product lattice -/
 
 open scoped Classical in
-/-- The product of the `ℝ`-bases of the mixed space given by `ℤ`-bases of the lattices `Lᵢ`. -/
+/-- The product of the $`\mathbb{R}`-bases of the mixed space given by $`\mathbb{Z}`-bases of the
+lattices $`L_i`. -/
 private noncomputable def piBasis
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] :
@@ -106,7 +122,7 @@ private noncomputable def piBasis
   Pi.basis fun i ↦ Basis.ofZLatticeBasis ℝ (L i) (Free.chooseBasis ℤ (L i))
 
 open scoped Classical in
-/-- The `ℤ`-span of the product basis is the product lattice `∏ᵢ Lᵢ`. -/
+/-- The $`\mathbb{Z}`-span of the product basis is the product lattice $`\prod_i L_i`. -/
 private theorem mem_span_piBasis
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] {x : ι → mixedSpace K} :
@@ -119,7 +135,7 @@ private theorem mem_span_piBasis
   exact h.symm
 
 open scoped Classical in
-/-- The product lattice `∏ᵢ Lᵢ`, pulled back to the Euclidean model. -/
+/-- The product lattice $`\prod_i L_i`, pulled back to the Euclidean model. -/
 private noncomputable abbrev piLattice
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] : Submodule ℤ (EucPi K ι) :=
@@ -134,7 +150,7 @@ private theorem mem_piLattice
     ContinuousLinearEquiv.coe_toLinearEquiv]
 
 open scoped Classical in
-/-- **The dual of the product lattice is the product of the duals**. -/
+/-- *The dual of the product lattice is the product of the duals*. -/
 private theorem mem_dual_piLattice
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] {m : EucPi K ι} :
@@ -159,7 +175,7 @@ private theorem mem_dual_piLattice
     exact Finset.sum_congr rfl fun i _ ↦ by rw [mixedInner_comm, hn]
 
 open scoped Classical in
-/-- The product lattice is `∏ᵢ Lᵢ`. -/
+/-- The product lattice is $`\prod_i L_i`. -/
 private noncomputable def piLatticeEquiv
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] : piLattice L ≃ ((i : ι) → L i) :=
@@ -174,7 +190,7 @@ private theorem coe_piLatticeEquiv
   rfl
 
 open scoped Classical in
-/-- The dual of the product lattice is `∏ᵢ Lᵢ^∨`. -/
+/-- The dual of the product lattice is $`\prod_i L_i^\vee`. -/
 private noncomputable def dualPiLatticeEquiv
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] :
@@ -194,7 +210,7 @@ private theorem coe_dualPiLatticeEquiv
 open scoped Classical in
 variable (K ι) in
 /-- The ratio of the image of the volume of the Euclidean model to the volume of
-`(mixedSpace K)^ι`. -/
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 private noncomputable def piScale : NNReal :=
   ((volume : Measure (EucPi K ι)).map (piToMixed K ι)).addHaarScalarFactor volume
 
@@ -231,8 +247,9 @@ private theorem covolume_piLattice
     (ZLattice.isAddFundamentalDomain (Free.chooseBasis ℤ (L _)) volume), measureReal_def]
 
 open scoped Classical in
-/-- The Euclidean transform read on `(mixedSpace K)^ι`: the change of variables carries the volume
-of the Euclidean model to `piScale K ι` times the volume of `(mixedSpace K)^ι`. -/
+/-- The Euclidean transform read on $`\operatorname{mixedSpace}(K)^{\iota}`: the change of variables
+carries the volume of the Euclidean model to {lean}`piScale K ι` times the volume of
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 private theorem fourier_comp_piToMixed (f : 𝓢(ι → mixedSpace K, ℂ)) (m : EucPi K ι) :
     𝓕 (fun x : EucPi K ι ↦ f (piToMixed K ι x)) m = (piScale K ι : ℂ) *
       ∫ u, 𝐞 (-∑ i, mixedInner K (u i) (piToMixed K ι m i)) • f u := by
@@ -246,7 +263,7 @@ private theorem fourier_comp_piToMixed (f : 𝓢(ι → mixedSpace K, ℂ)) (m :
 
 open scoped Classical in
 /-- The summand of the dual side of Poisson summation in the Euclidean model, read on
-`(mixedSpace K)^ι`. -/
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 private theorem fourier_mul_cexp_eq
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] (f : 𝓢(ι → mixedSpace K, ℂ))
@@ -262,7 +279,7 @@ private theorem fourier_mul_cexp_eq
     mul_assoc]
 
 open scoped Classical in
-/-- The left side of Poisson summation over `∏ᵢ Lᵢ` converges. -/
+/-- The left side of Poisson summation over $`\prod_i L_i` converges. -/
 theorem summable_pi_poisson_left
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] (f : 𝓢(ι → mixedSpace K, ℂ))
@@ -276,7 +293,7 @@ theorem summable_pi_poisson_left
     ContinuousLinearEquiv.apply_symm_apply, coe_piLatticeEquiv]
 
 open scoped Classical in
-/-- The dual side of Poisson summation over `∏ᵢ Lᵢ` converges. -/
+/-- The dual side of Poisson summation over $`\prod_i L_i` converges. -/
 theorem summable_pi_poisson_right
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] (f : 𝓢(ι → mixedSpace K, ℂ))
@@ -291,11 +308,14 @@ theorem summable_pi_poisson_right
   exact ((dualPiLatticeEquiv L).summable_iff).1 h
 
 open scoped Classical in
-/-- **Poisson summation over a product of full lattices of the mixed space**: for full lattices
-`Lᵢ` of the mixed space, a Schwartz function `f` on `(mixedSpace K)^ι` and `v ∈ (mixedSpace K)^ι`,
-`∑_{ℓ ∈ ∏ Lᵢ} f (v + ℓ) = (∏ᵢ covolume Lᵢ)⁻¹ ∑_{m ∈ ∏ Lᵢ^∨} 𝓕 f (m) exp (2πi ⟨v, m⟩)`, with
-`Lᵢ^∨ = mixedDual K Lᵢ`, `⟨v, m⟩ = ∑ᵢ mixedInner K vᵢ mᵢ` and
-`𝓕 f (m) = ∫ 𝐞 (-⟨u, m⟩) f u du` for the volume of `(mixedSpace K)^ι`. -/
+/-- *Poisson summation over a product of full lattices of the mixed space*: for full lattices $`L_i`
+of the mixed space, a Schwartz function {lean}`f` on $`\operatorname{mixedSpace}(K)^{\iota}` and
+$`v \in \operatorname{mixedSpace}(K)^{\iota}`,
+$`\sum_{\ell \in \prod L_i} f(v + \ell) = \left(\prod_i \operatorname{covolume}(L_i)\right)^{-1} \sum_{m \in \prod L_i^\vee} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`,
+with $`L_i^\vee = \operatorname{mixedDual}(K, L_i)`,
+$`\langle v, m\rangle = \sum_i \operatorname{mixedInner}(K, v_i, m_i)` and
+$`\mathcal{F} f(m) = \int \mathbf{e}(-\langle u, m\rangle) f(u) \, du` for the volume of
+$`\operatorname{mixedSpace}(K)^{\iota}`. -/
 theorem tsum_pi_eq_tsum_pi_mixedDual
     (L : ι → Submodule ℤ (mixedSpace K)) [∀ i, DiscreteTopology (L i)]
     [∀ i, IsZLattice (E := mixedSpace K) ℝ (L i)] (f : 𝓢(ι → mixedSpace K, ℂ))

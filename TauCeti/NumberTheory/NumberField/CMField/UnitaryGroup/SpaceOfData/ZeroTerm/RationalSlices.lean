@@ -7,16 +7,22 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Vacuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational slices as an absolutely summable family
 
-Let `E` contain primitive fourth and seventh roots of unity. For a family `T` satisfying
-the mixed law, the rational slices of `f` are the values `T_ξ f` at the diagonal images
-of `ξ ∈ E^p`. The Wiener estimate `IsMixedLaw.exists_tsum_enorm_rationalVectors_le`
-makes `IsMixedLaw.rationalSlices` a bounded operator into `ℓ¹(E^p, 𝒮(V₀))`.
-Its norm formula implies `IsMixedLaw.continuous_tsum_norm_rationalVectors`.
-The theta expansion in `Adapted.Slice` factors through this operator.
+Let $`E` contain primitive fourth and seventh roots of unity. For a family $`T` satisfying the mixed
+law, the rational slices of $`f` are the values $`T_{\xi} f` at the diagonal images of
+$`\xi \in E^p`. The Wiener estimate
+{name (full := TauCeti.IsotropicSplitting.IsMixedLaw.exists_tsum_enorm_rationalVectors_le)}`IsMixedLaw.exists_tsum_enorm_rationalVectors_le`
+makes
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.rationalSlices)}`IsMixedLaw.rationalSlices`
+a bounded operator into $`\mathcal{l}^1(E^p, \mathcal{S}(V_0))`. Its norm formula implies
+{forward (full := TauCeti.IsotropicSplitting.IsMixedLaw.continuous_tsum_norm_rationalVectors)}`IsMixedLaw.continuous_tsum_norm_rationalVectors`.
+The theta expansion in the adapted slice module factors through this operator.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
   {T : ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) → W.spaceOfData s →L[ℂ] W.spaceOfData s₀}
 
-/-- The bounded operator into `ℓ¹(E^p, 𝒮(V₀))` taking a datum to its rational slices
-for a mixed model over a field with primitive fourth and seventh roots of unity. -/
+/-- The bounded operator into $`\mathcal{l}^1(E^p, \mathcal{S}(V_0))` taking a datum to its rational
+slices for a mixed model over a field with primitive fourth and seventh roots of unity. -/
 def IsMixedLaw.rationalSlices (hT : D.IsMixedLaw W T) :
     W.spaceOfData s →L[ℂ] lp (fun _ : p → E ↦ W.spaceOfData s₀) 1 :=
   let L : W.spaceOfData s →ₗ[ℂ] lp (fun _ : p → E ↦ W.spaceOfData s₀) 1 :=

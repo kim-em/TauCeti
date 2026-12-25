@@ -9,11 +9,13 @@ public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import Mathlib.Analysis.Normed.Ring.Finite
 
+set_option doc.verso true
+
 /-!
 # Families of algebraic integers of squared norm one
 
 In an abelian number field (in particular a cyclotomic field), if the squared absolute
-values of a finite family of algebraic integers sum to `1` under one complex embedding,
+values of a finite family of algebraic integers sum to $`1` under one complex embedding,
 they do so under every embedding. Thus all conjugates of each entry lie in the closed
 unit disk. By Kronecker's theorem, the nonzero entries are roots of unity, and there must
 be exactly one of them. This is the arithmetic step that singles out one coefficient in
@@ -28,8 +30,8 @@ namespace Finset
 
 open ComplexEmbedding
 
-/-- A rational sum of squared absolute values in an abelian extension of `ℚ` is independent of
-the complex embedding. No integrality of the summands is required. -/
+/-- A rational sum of squared absolute values in an abelian extension of $`\mathbb{Q}` is
+independent of the complex embedding. No integrality of the summands is required. -/
 theorem sum_normSq_eq_ratCast_iff_of_isAbelianGalois {K ι : Type*} [Field K] [Algebra ℚ K]
     [IsAbelianGalois ℚ K] (s : Finset ι) (b : ι → K) (φ ψ : K →+* ℂ) (q : ℚ) :
     (∑ i ∈ s, normSq (φ (b i))) = (q : ℝ) ↔ (∑ i ∈ s, normSq (ψ (b i))) = (q : ℝ) := by
@@ -47,7 +49,7 @@ theorem sum_normSq_eq_ratCast_iff_of_isAbelianGalois {K ι : Type*} [Field K] [A
     simp [hcσ.eq, mul_conj, ofReal_ratCast]
   exact (h φ hcφ).trans (h _ hcψ).symm
 
-/-- In an abelian number field, squared absolute values of algebraic integers sum to `1`
+/-- In an abelian number field, squared absolute values of algebraic integers sum to $`1`
 precisely when one entry is a root of unity and all other entries in the sum are zero. -/
 theorem sum_normSq_eq_one_iff_of_isAbelianGalois {K ι : Type*} [Field K] [NumberField K]
     [IsAbelianGalois ℚ K] (s : Finset ι) (b : ι → 𝓞 K) (φ : K →+* ℂ) :

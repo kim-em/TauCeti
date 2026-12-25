@@ -8,34 +8,45 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Residue.Kernel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Basic
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrality of the conjugate component of `ι_w(γ)`
+# Integrality of the conjugate component of $`\iota_w(\gamma)`
 
-Let `E` be a CM field, `w` a split finite place of `E` (`conj w ≠ w`), and
-`ι_w : GL_n(E_w) → G_f` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) the embedding into the
-finite adelic unitary group whose component at `conj w` is `(σ(g)⁻¹)ᵀ`, for the isomorphism
-`σ : E_w ≃ E_{conj w}` extending the conjugation of `E`.
+Let $`E` be a CM field, $`w` a split finite place of $`E` ($`\operatorname{conj}(w) \ne w`), and
+$`\iota_w : \operatorname{GL}_n(E_w) \to G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) the embedding into the finite adelic unitary
+group whose component at $`\operatorname{conj}(w)` is $`(\sigma(g)^{-1})^T`, for the isomorphism
+$`\sigma : E_w \simeq E_{\operatorname{conj}(w)}` extending the conjugation of $`E`.
 
-For `γ ∈ GL_n(E_w)` the image of an integral matrix `A` with `A B = ϖ 1` for an integral `B`,
-this component is not integral when `ϖ` is not a unit, but it becomes integral after
-multiplication by a scalar `x` with `|x| ≤ |ϖ|`, as `ϖ γ⁻¹` is the image of `B`. When the reduction
-`Ā` of `A` is injective, `A` is invertible over `𝒪_w`, so the component is integral and any `x`
-with `|x| ≤ 1` will do. This bounds the denominators of the Hecke elements `c_w^{-j} j_w(γᵀ)` at
-`conj w`.
+For $`\gamma \in \operatorname{GL}_n(E_w)` the image of an integral matrix $`A` with
+$`A B = \varpi 1` for an integral $`B`, this component is not integral when $`\varpi` is not a unit,
+but it becomes integral after multiplication by a scalar $`x` with $`|x| \le |\varpi|`, as
+$`\varpi \gamma^{-1}` is the image of $`B`. When the reduction {forward_lean}`Ā` of $`A` is
+injective, $`A` is invertible over $`\mathcal{O}_w`, so the component is integral and any $`x` with
+$`|x| \le 1` will do. This bounds the denominators of the Hecke elements $`c_w^{-j} j_w(\gamma^T)`
+at $`\operatorname{conj}(w)`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.proj_conjPlace_ofSplitPlace_apply_mul_mem`: the entries of
-  the component of `ι_w(γ)` at `conj w`, multiplied by `x` with `|x| ≤ |ϖ|`, or with `|x| ≤ 1`
-  when `ker Ā = 0`, are integral.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.proj_conjPlace_ofSplitPlace_apply_mul_mem`: the entries
+  of the component of $`\iota_w(\gamma)` at $`\operatorname{conj}(w)`, multiplied by $`x` with
+  $`|x| \le |\varpi|`, or with $`|x| \le 1` when $`\ker \bar{A} = 0`, are integral.
 
 ## Attribution
 
-Adapted from the integrality at the conjugate place in `New.Variety.invHeckeIsogeny_mem_GUPlus`
-in `src/Lib/Shimura/HeckeTower/Model.lean` of the Riemann Hypothesis project of the Lean
+Adapted from the integrality at the conjugate place in
+[New.Variety.invHeckeIsogeny_mem_GUPlus][Model-472] in
+[src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann Hypothesis project of the Lean
 community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
-`bc0e48a9c6`), which descends from grh-lean (https://github.com/lsernau/grh-lean).
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[Model-472]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean#L472
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -48,10 +59,12 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w)
 
-/-- **The component of `ι_w(γ)` at `conj w`, up to a scalar.** Let `γ ∈ GL_n(E_w)` be the image
-of an integral `A` with `A B = ϖ 1` for an integral `B`. For `x ∈ E_{conj w}` with `|x| ≤ |ϖ|`, or
-with `|x| ≤ 1` when the reduction `Ā` is injective, the entries of the component `(σ(γ)⁻¹)ᵀ` of
-`ι_w(γ)` at `conj w`, multiplied by `x`, are integral. -/
+/-- *The component of $`\iota_w(\gamma)` at $`\operatorname{conj}(w)`, up to a scalar.* Let
+$`\gamma \in \operatorname{GL}_n(E_w)` be the image of an integral {lean}`A` with $`A B = \varpi 1`
+for an integral {lean}`B`. For $`x \in E_{\operatorname{conj}(w)}` with $`|x| \le |\varpi|`, or with
+$`|x| \le 1` when the reduction {forward_lean}`Ā` is injective, the entries of the component
+$`(\sigma(\gamma)^{-1})^T` of $`\iota_w(\gamma)` at $`\operatorname{conj}(w)`, multiplied by
+{lean}`x`, are integral. -/
 theorem proj_conjPlace_ofSplitPlace_apply_mul_mem {ϖ : w.adicCompletionIntegers E}
     {A B : Matrix ι ι (w.adicCompletionIntegers E)} (hAB : A * B = ϖ • 1)
     {γ : GL ι (w.adicCompletion E)} (hγ : A.map (algebraMap _ (w.adicCompletion E)) = γ)

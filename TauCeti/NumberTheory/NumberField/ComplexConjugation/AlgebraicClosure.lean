@@ -10,43 +10,53 @@ public import Mathlib.NumberTheory.NumberField.CMField
 public import TauCeti.FieldTheory.IntermediateField.FieldRange
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField
 public import TauCeti.RingTheory.IntegralClosure.Subfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# CM or totally real fields via the complex conjugations of a normal extension of `ℚ`
+# CM or totally real fields via the complex conjugations of a normal extension of $`\mathbb{Q}`
 
-Let `Ω` be a normal extension of `ℚ`, such as an algebraic closure of `ℚ`. A *complex
-conjugation* of `Ω` is an automorphism `c` of `Ω` such that `ι ∘ c = conj ∘ ι` for some embedding
-`ι : Ω →+* ℂ`; that is, `ComplexEmbedding.IsConj ι c`. Every embedding has exactly one such `c`,
-and the set `complexConjugations Ω` of all of them is stable under conjugation by `Gal(Ω/ℚ)`.
+Let $`\Omega` be a normal extension of $`\mathbb{Q}`, such as an algebraic closure of $`\mathbb{Q}`.
+A *complex conjugation* of $`\Omega` is an automorphism $`c` of $`\Omega` such that
+$`\iota \circ c = \operatorname{conj} \circ \iota` for some embedding $`\iota`, a ring homomorphism
+from $`\Omega` to $`\mathbb{C}`; that is,
+{name (full := NumberField.ComplexEmbedding.IsConj)}`ComplexEmbedding.IsConj` holds for $`\iota`
+and $`c`. Every embedding has exactly one such $`c`, and the set
+{forward (full := TauCeti.NumberField.complexConjugations)}`complexConjugations` $`\Omega` of all of
+them is stable under conjugation by $`\operatorname{Gal}(\Omega/\mathbb{Q})`.
 
-The main result is Milne's characterization of CM fields by complex conjugations: a field `F`,
-algebraic over `ℚ`, with an embedding `τ : F →+* Ω`, is totally real or CM if and only if every
-product `c₁ c₂` of two complex conjugations fixes `τ(F)` pointwise. In that case each complex
-conjugation `c` acts on `τ(F)` through one automorphism of `F`: the identity if `F` is totally
-real, and Mathlib's `NumberField.IsCMField.complexConj F` if `F` is CM.
+The main result is Milne's characterization of CM fields by complex conjugations: a field $`F`,
+algebraic over $`\mathbb{Q}`, with an embedding $`\tau`, a ring homomorphism from $`F` to $`\Omega`,
+is totally real or CM if and only if every product $`c_1 c_2` of two complex conjugations fixes
+$`\tau(F)` pointwise. In that case each complex conjugation $`c` acts on $`\tau(F)` through one
+automorphism of $`F`: the identity if $`F` is totally real, and Mathlib's
+{name}`NumberField.IsCMField.complexConj` of $`F` if $`F` is CM.
 
 ## Main definitions
 
-* `TauCeti.NumberField.complexConjugations Ω`: the set of complex conjugations of `Ω`.
+* {forward}`TauCeti.NumberField.complexConjugations` $`\Omega`: the set of complex conjugations
+  of $`\Omega`.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_isConj`: every embedding `Ω →+* ℂ` has a complex conjugation.
-* `TauCeti.NumberField.inv_mul_mul_mem_complexConjugations` and
-  `TauCeti.NumberField.mul_mul_inv_mem_complexConjugations`: the set of complex conjugations is
-  stable under conjugation.
-* `TauCeti.NumberField.apply_eq_of_isTotallyReal` and
-  `TauCeti.NumberField.apply_eq_complexConj_of_isCMField`: the action of a complex conjugation on
-  a totally real or CM field.
-* `TauCeti.NumberField.isTotallyReal_or_isCMField_iff`: the characterization of fields that are
-  totally real or CM by products of two complex conjugations.
-* `TauCeti.NumberField.existsUnique_forall_mem_complexConjugations_apply_eq`: in that case all
-  complex conjugations act on `τ(F)` through one automorphism of `F`.
+* {forward}`TauCeti.NumberField.exists_isConj`: every embedding ring homomorphism from $`\Omega` to
+  $`\mathbb{C}` has a complex conjugation.
+* {forward}`TauCeti.NumberField.inv_mul_mul_mem_complexConjugations` and
+  {forward}`TauCeti.NumberField.mul_mul_inv_mem_complexConjugations`: the set of complex
+  conjugations is stable under conjugation.
+* {forward}`TauCeti.NumberField.apply_eq_of_isTotallyReal` and
+  {forward}`TauCeti.NumberField.apply_eq_complexConj_of_isCMField`: the action of a complex
+  conjugation on a totally real or CM field.
+* {forward}`TauCeti.NumberField.isTotallyReal_or_isCMField_iff`: the characterization of fields that
+  are totally real or CM by products of two complex conjugations.
+* {forward}`TauCeti.NumberField.existsUnique_forall_mem_complexConjugations_apply_eq`: in that case
+  all complex conjugations act on $`\tau(F)` through one automorphism of $`F`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, Chapter I, Proposition 1.4 and Remark 1.6.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4.
+* J. S. Milne, _Complex Multiplication_, Chapter I, Proposition 1.4 and Remark 1.6.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4.
 -/
 
 public section
@@ -57,15 +67,17 @@ namespace TauCeti.NumberField
 
 variable (Ω : Type*) [Field Ω] [CharZero Ω]
 
-/-- The **complex conjugations** of a field `Ω` of characteristic zero: the automorphisms
-`c = ι⁻¹ ∘ conj ∘ ι` for the embeddings `ι : Ω →+* ℂ`, stated as `ι ∘ c = conj ∘ ι`. -/
+/-- The *complex conjugations* of a field {lean}`Ω` of characteristic zero: the automorphisms
+$`c = \iota^{-1} \circ \operatorname{conj} \circ \iota` for the embeddings $`\iota`, a ring
+homomorphism from $`\Omega` to $`\mathbb{C}`, stated as
+$`\iota \circ c = \operatorname{conj} \circ \iota`. -/
 def complexConjugations : Set Gal(Ω/ℚ) :=
   {c | ∃ ι : Ω →+* ℂ, IsConj ι c}
 
 variable {Ω}
 
-/-- `c` is a complex conjugation exactly when it is the conjugation of some embedding
-`ι : Ω →+* ℂ`. -/
+/-- {lean}`c` is a complex conjugation exactly when it is the conjugation of some embedding
+$`\iota`, a ring homomorphism from $`\Omega` to $`\mathbb{C}`. -/
 theorem mem_complexConjugations_iff {c : Gal(Ω/ℚ)} :
     c ∈ complexConjugations Ω ↔ ∃ ι : Ω →+* ℂ, IsConj ι c :=
   Iff.rfl
@@ -84,12 +96,12 @@ theorem apply_apply_of_mem_complexConjugations {c : Gal(Ω/ℚ)} (hc : c ∈ com
   obtain ⟨ι, hι⟩ := hc
   exact isConj_apply_apply hι x
 
-/-- A complex conjugation sending `x` to `y` sends `y` back to `x`. -/
+/-- A complex conjugation sending {lean}`x` to {lean}`y` sends {lean}`y` back to {lean}`x`. -/
 theorem apply_eq_of_apply_eq_of_mem_complexConjugations {c : Gal(Ω/ℚ)}
     (hc : c ∈ complexConjugations Ω) {x y : Ω} (h : c x = y) : c y = x := by
   rw [← h, apply_apply_of_mem_complexConjugations hc]
 
-/-- The identity is a complex conjugation exactly when `Ω` has a real embedding. -/
+/-- The identity is a complex conjugation exactly when {lean}`Ω` has a real embedding. -/
 theorem one_mem_complexConjugations_iff :
     1 ∈ complexConjugations Ω ↔ ∃ ι : Ω →+* ℂ, IsReal ι := by
   simp only [mem_complexConjugations_iff, isConj_one_iff]
@@ -101,8 +113,8 @@ theorem ne_one_of_mem_complexConjugations [IsTotallyComplex Ω] {c : Gal(Ω/ℚ)
   obtain ⟨ι, hι⟩ := one_mem_complexConjugations_iff.mp hc
   exact IsTotallyComplex.complexEmbedding_not_isReal ι hι
 
-/-- If `Gal(Ω/ℚ)` has order `2` and `Ω` is totally complex, its automorphisms are `1` and any
-complex conjugation. -/
+/-- If $`\operatorname{Gal}(\Omega/\mathbb{Q})` has order $`2` and {lean}`Ω` is totally complex, its
+automorphisms are $`1` and any complex conjugation. -/
 theorem eq_one_or_eq_of_mem_complexConjugations [IsTotallyComplex Ω]
     (hΩ : Nat.card Gal(Ω/ℚ) = 2) {c : Gal(Ω/ℚ)} (hc : c ∈ complexConjugations Ω)
     (σ : Gal(Ω/ℚ)) : σ = 1 ∨ σ = c := by
@@ -110,8 +122,9 @@ theorem eq_one_or_eq_of_mem_complexConjugations [IsTotallyComplex Ω]
   refine or_iff_not_imp_left.mpr fun hσ ↦ ?_
   exact (hy σ hσ).trans (hy c (ne_one_of_mem_complexConjugations hc)).symm
 
-/-- If `Gal(Ω/ℚ)` has order `2` and `Ω` is totally complex and algebraic over `ℚ`, its ring
-endomorphisms are the identity and any complex conjugation. -/
+/-- If $`\operatorname{Gal}(\Omega/\mathbb{Q})` has order $`2` and {lean}`Ω` is totally complex and
+algebraic over $`\mathbb{Q}`, its ring endomorphisms are the identity and any complex conjugation.
+-/
 theorem ringHom_eq_id_or_eq_of_mem_complexConjugations [IsTotallyComplex Ω]
     [Algebra.IsAlgebraic ℚ Ω] (hΩ : Nat.card Gal(Ω/ℚ) = 2) {c : Gal(Ω/ℚ)}
     (hc : c ∈ complexConjugations Ω) (τ : Ω →+* Ω) : τ = RingHom.id Ω ∨ τ = c := by
@@ -120,20 +133,21 @@ theorem ringHom_eq_id_or_eq_of_mem_complexConjugations [IsTotallyComplex Ω]
   refine (eq_one_or_eq_of_mem_complexConjugations hΩ hc σ).imp (fun h ↦ ?_) fun h ↦ ?_ <;>
     ext x <;> simp [← hσ, h]
 
-/-- The set of complex conjugations is stable under conjugation by `Gal(Ω/ℚ)`: if `c` is the
-conjugation of `ι`, then `g⁻¹ c g` is the conjugation of `ι ∘ g`. -/
+/-- The set of complex conjugations is stable under conjugation by
+$`\operatorname{Gal}(\Omega/\mathbb{Q})`: if {lean}`c` is the conjugation of $`\iota`, then
+$`g^{-1} c g` is the conjugation of $`\iota \circ g`. -/
 theorem inv_mul_mul_mem_complexConjugations {c : Gal(Ω/ℚ)} (hc : c ∈ complexConjugations Ω)
     (g : Gal(Ω/ℚ)) : g⁻¹ * c * g ∈ complexConjugations Ω := by
   obtain ⟨ι, hι⟩ := hc
   exact ⟨_, hι.comp g⟩
 
-/-- The set of complex conjugations is stable under conjugation by `Gal(Ω/ℚ)`, in the form
-`g c g⁻¹`. -/
+/-- The set of complex conjugations is stable under conjugation by
+$`\operatorname{Gal}(\Omega/\mathbb{Q})`, in the form $`g c g^{-1}`. -/
 theorem mul_mul_inv_mem_complexConjugations {c : Gal(Ω/ℚ)} (hc : c ∈ complexConjugations Ω)
     (g : Gal(Ω/ℚ)) : g * c * g⁻¹ ∈ complexConjugations Ω := by
   simpa using inv_mul_mul_mem_complexConjugations hc g⁻¹
 
-/-- **Complex conjugations on a totally real field.** Every complex conjugation fixes the image
+/-- *Complex conjugations on a totally real field.* Every complex conjugation fixes the image
 of a totally real field pointwise. -/
 theorem apply_eq_of_isTotallyReal {F : Type*} [Field F] [IsTotallyReal F] {c : Gal(Ω/ℚ)}
     (hc : c ∈ complexConjugations Ω) (τ : F →+* Ω) (x : F) : c (τ x) = τ x := by
@@ -142,8 +156,9 @@ theorem apply_eq_of_isTotallyReal {F : Type*} [Field F] [IsTotallyReal F] {c : G
   rw [hι.eq]
   exact congr($(IsTotallyReal.complexEmbedding_isReal (ι.comp τ)) x)
 
-/-- **Complex conjugations on a CM field.** Every complex conjugation acts on the image of a CM
-field `F` through the complex conjugation `NumberField.IsCMField.complexConj F` of `F`. -/
+/-- *Complex conjugations on a CM field.* Every complex conjugation acts on the image of a CM field
+{lean}`F` through the complex conjugation {lean}`NumberField.IsCMField.complexConj F` of {lean}`F`.
+-/
 theorem apply_eq_complexConj_of_isCMField {F : Type*} [Field F] [CharZero F]
     [Algebra.IsIntegral ℚ F] [IsCMField F]
     {c : Gal(Ω/ℚ)} (hc : c ∈ complexConjugations Ω) (τ : F →+* Ω) (x : F) :
@@ -155,8 +170,8 @@ theorem apply_eq_complexConj_of_isCMField {F : Type*} [Field F] [CharZero F]
 
 variable [Normal ℚ Ω]
 
-/-- **Every embedding of `Ω` into `ℂ` has a complex conjugation.** The image of `Ω` in `ℂ` is
-normal over `ℚ`, hence stable under complex conjugation. -/
+/-- *Every embedding of {lean}`Ω` into $`\mathbb{C}` has a complex conjugation.* The image of
+{lean}`Ω` in $`\mathbb{C}` is normal over $`\mathbb{Q}`, hence stable under complex conjugation. -/
 theorem exists_isConj (ι : Ω →+* ℂ) : ∃ c : Gal(Ω/ℚ), IsConj ι c := by
   let := ι.toAlgebra
   have : IsScalarTower ℚ Ω ℂ := .of_algebraMap_eq fun x ↦ by simp
@@ -166,15 +181,15 @@ theorem exists_isConj (ι : Ω →+* ℂ) : ∃ c : Gal(Ω/ℚ), IsConj ι c := 
   exact (AlgEquiv.restrictNormal_commutes (Complex.conjAe.restrictScalars ℚ) Ω x).symm
 
 variable (Ω) in
-/-- `Ω` has a complex conjugation. -/
+/-- {lean}`Ω` has a complex conjugation. -/
 theorem complexConjugations_nonempty : (complexConjugations Ω).Nonempty :=
   let ι : Ω →ₐ[ℚ] ℂ := IsAlgClosed.lift
   (exists_isConj ι.toRingHom).imp fun _ hc ↦ ⟨_, hc⟩
 
 variable {F : Type*} [Field F] [CharZero F]
 
-/-- If every complex conjugation `d` sends `c (τ x)` back to `τ x`, then the complex conjugation
-`c` maps `τ x` into `τ(F)`. -/
+/-- If every complex conjugation $`d` sends {lean}`c (τ x)` back to {lean}`τ x`, then the complex
+conjugation {lean}`c` maps {lean}`τ x` into $`\tau(F)`. -/
 private theorem apply_mem_fieldRange_of_forall_mul {τ : F →+* Ω} {c : Gal(Ω/ℚ)}
     (hc : c ∈ complexConjugations Ω) {x : F}
     (h : ∀ d ∈ complexConjugations Ω, d (c (τ x)) = τ x) :
@@ -195,7 +210,7 @@ private theorem apply_mem_fieldRange_of_forall_mul {τ : F →+* Ω} {c : Gal(Ω
     _ = c (τ x) := hcx
 
 omit [Normal ℚ Ω] in
-/-- A complex conjugation mapping `τ(F)` into itself maps it onto itself. -/
+/-- A complex conjugation mapping $`\tau(F)` into itself maps it onto itself. -/
 private theorem map_fieldRange_eq (τ : F →+* Ω) {c : Gal(Ω/ℚ)} (hc : c ∈ complexConjugations Ω)
     (hmem : ∀ x, c (τ x) ∈ τ.toRatAlgHom.fieldRange) :
     τ.toRatAlgHom.fieldRange.map c.toAlgHom = τ.toRatAlgHom.fieldRange := by
@@ -206,8 +221,9 @@ private theorem map_fieldRange_eq (τ : F →+* Ω) {c : Gal(Ω/ℚ)} (hc : c �
     exact hmem x
   · exact apply_apply_of_mem_complexConjugations hc y
 
-/-- The automorphism of `F` through which a complex conjugation `c` acts on `τ(F)`, when it maps
-`τ(F)` into itself: the restriction `τ(F) ≃ c(τ(F)) = τ(F)` of `c`, read on `F` through `τ`. -/
+/-- The automorphism of {lean}`F` through which a complex conjugation {lean}`c` acts on $`\tau(F)`,
+when it maps $`\tau(F)` into itself: the restriction $`\tau(F) \simeq c(\tau(F)) = \tau(F)` of
+{lean}`c`, read on {lean}`F` through {lean}`τ`. -/
 private noncomputable def restrictOfApplyMem (τ : F →+* Ω) {c : Gal(Ω/ℚ)}
     (hc : c ∈ complexConjugations Ω) (hmem : ∀ x, c (τ x) ∈ τ.toRatAlgHom.fieldRange) :
     Gal(F/ℚ) :=
@@ -226,9 +242,10 @@ private theorem apply_restrictOfApplyMem (τ : F →+* Ω) {c : Gal(Ω/ℚ)}
     IntermediateField.coe_equivMap_apply, AlgHom.equivFieldRange_apply_coe,
     AlgEquiv.coe_toAlgHom]
 
-/-- **Milne's criterion (Milne, *Complex Multiplication*, I, Proposition 1.4).** A field `F`
-embedded in `Ω` by `τ` (hence algebraic over `ℚ`) is totally real or CM if and only if every
-product `c₁ c₂` of two complex conjugations of `Ω` fixes `τ(F)` pointwise. -/
+/-- *Milne's criterion (Milne, _Complex Multiplication_, I, Proposition 1.4).* A field {lean}`F`
+embedded in {lean}`Ω` by {lean}`τ` (hence algebraic over $`\mathbb{Q}`) is totally real or CM if and
+only if every product $`c_1 c_2` of two complex conjugations of {lean}`Ω` fixes $`\tau(F)`
+pointwise. -/
 theorem isTotallyReal_or_isCMField_iff (τ : F →+* Ω) :
     IsTotallyReal F ∨ IsCMField F ↔
       ∀ c₁ ∈ complexConjugations Ω, ∀ c₂ ∈ complexConjugations Ω, ∀ x, c₁ (c₂ (τ x)) = τ x := by
@@ -260,12 +277,12 @@ theorem isTotallyReal_or_isCMField_iff (τ : F →+* Ω) :
       exact ⟨fun w ↦ isReal_iff.mpr (isConj_one_iff.mp (hs1 ▸ hs _))⟩
     · exact Or.inr (isCMField_of_forall_isConj hs1 hs)
 
-/-- **The common involution of a field fixed by products of complex conjugations.** If every
-product `c₁ c₂` of two complex conjugations of `Ω` fixes `τ(F)` pointwise, there is exactly one
-automorphism `s` of `F` through which every complex conjugation acts on `τ(F)`. By
-`isTotallyReal_or_isCMField_iff` the field `F` is then totally real or CM, and `s` is the identity
-(`apply_eq_of_isTotallyReal`) or `NumberField.IsCMField.complexConj F`
-(`apply_eq_complexConj_of_isCMField`). -/
+/-- *The common involution of a field fixed by products of complex conjugations.* If every product
+$`c_1 c_2` of two complex conjugations of {lean}`Ω` fixes $`\tau(F)` pointwise, there is exactly one
+automorphism $`s` of {lean}`F` through which every complex conjugation acts on $`\tau(F)`. By
+{name}`isTotallyReal_or_isCMField_iff` the field {lean}`F` is then totally real or CM, and $`s` is
+the identity ({name}`apply_eq_of_isTotallyReal`) or {name}`NumberField.IsCMField.complexConj` of
+$`F` ({name}`apply_eq_complexConj_of_isCMField`). -/
 theorem existsUnique_forall_mem_complexConjugations_apply_eq (τ : F →+* Ω)
     (h : ∀ c₁ ∈ complexConjugations Ω, ∀ c₂ ∈ complexConjugations Ω, ∀ x, c₁ (c₂ (τ x)) = τ x) :
     ∃! s : Gal(F/ℚ), ∀ c ∈ complexConjugations Ω, ∀ x, c (τ x) = τ (s x) := by

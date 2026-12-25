@@ -11,65 +11,77 @@ public import Mathlib.NumberTheory.NumberField.House
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import TauCeti.LinearAlgebra.Basis.Submodule
 import TauCeti.RingTheory.Trace.EmbeddingsMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer combinations of a rational basis and their conjugate configurations
 
-Let `K` be a number field and `α : ι → 𝓞 K` a family of algebraic integers. An integer matrix
-`u : Matrix ι σ ℤ` gives the tuple of algebraic integers
+Let $`K` be a number field and $`\alpha : \iota \to \mathcal{O} K` a family of algebraic integers.
+An integer matrix $`u \in \operatorname{Matrix}(\iota, \sigma, \mathbb{Z})` gives the tuple of
+algebraic integers
 
-  `κ_j(u) = ∑ᵢ u i j • α i`,  `j ∈ σ`,
+  $`\kappa_j(u) = \sum_i u(i, j) \cdot \alpha(i)`,  $`j \in \sigma`,
 
-the integral parameter family `TauCeti.NumberField.parameterTuple α u`. Placing the conjugates
-of this tuple side by side gives, for each complex embedding `τ : K →+* ℂ`, a point
-`(τ (κ_j(u)))_j` of `ℂ^σ`. Allowing complex parameters, this is the `ℂ`-linear map
+the integral parameter family the map TauCeti.NumberField.parameterTuple applied to $`\alpha` and
+$`u`. Placing the conjugates of this tuple side by side gives, for each complex embedding $`\tau`, a
+ring homomorphism from $`K` to $`\mathbb{C}`, a point $`(\tau (\kappa_j(u)))_j` of
+$`\mathbb{C}^{\sigma}`. Allowing complex parameters, this is the $`\mathbb{C}`-linear map
 
-  `conjugateConfiguration α : Matrix ι σ ℂ →ₗ[ℂ] ((K →+* ℂ) → σ → ℂ)`,
-  `v ↦ (τ, j) ↦ ∑ᵢ v i j * τ (α i)`,
+  the map {forward}`TauCeti.NumberField.conjugateConfiguration` of $`\alpha`, a $`\mathbb{C}`-linear
+  map from the matrices $`\operatorname{Matrix}(\iota, \sigma, \mathbb{C})` to the functions sending
+  each ring homomorphism from $`K` to $`\mathbb{C}` to a vector in $`\mathbb{C}^{\sigma}`,
+  $`v \mapsto \left((\tau, j) \mapsto \sum_i v(i, j) \cdot \tau(\alpha(i))\right)`,
 
-which transforms each column of `v` by the embedding matrix `(τ (α i))_{τ, i}`.
+which transforms each column of $`v` by the embedding matrix $`(\tau (\alpha i))_{\tau, i}`.
 
-When the `α i` form a `ℚ`-basis of `K`, not necessarily an integral basis, the embedding matrix is
-invertible, so `conjugateConfiguration α` is a linear equivalence between the `[K : ℚ] * |σ|`
-dimensional space of complex parameters and the space of embedding-indexed configurations
-(`conjugateConfigurationEquiv`). Its inverse need not have integral entries. This lets a nonzero
-polynomial condition on configurations be pulled back to a nonzero polynomial in the parameters,
-whose nonvanishing on a box of integers then gives integral generators with that condition. When
-also every `α i` has house at most `c` and every `|u i j|` is at most `D`, each `κ_j(u)` has house
-at most `[K : ℚ] * D * c`.
+When the $`\alpha i` form a $`\mathbb{Q}`-basis of $`K`, not necessarily an integral basis, the
+embedding matrix is invertible, so the map {forward}`TauCeti.NumberField.conjugateConfiguration` of
+$`\alpha` is a linear equivalence between the $`[K : \mathbb{Q}] \cdot |\sigma|` dimensional space
+of complex parameters and the space of embedding-indexed configurations
+({forward (full := TauCeti.NumberField.conjugateConfigurationEquiv)}`conjugateConfigurationEquiv`).
+Its inverse need not have integral entries. This lets a nonzero polynomial condition on
+configurations be pulled back to a nonzero polynomial in the parameters, whose nonvanishing on a box
+of integers then gives integral generators with that condition. When also every $`\alpha i` has
+house at most $`c` and every $`|u(i, j)|` is at most $`D`, each $`\kappa_j(u)` has house at most
+$`[K : \mathbb{Q}] \cdot D \cdot c`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.parameterTuple α`: the `ℤ`-linear map `u ↦ (∑ᵢ u i j • α i)_j`.
-* `TauCeti.NumberField.conjugateConfiguration α`: the `ℂ`-linear map
-  `v ↦ (∑ᵢ v i j * τ (α i))_{τ, j}`.
-* `TauCeti.NumberField.conjugateConfigurationEquiv b`: the same map for a `ℚ`-basis `b` of `K`,
-  as a linear equivalence.
+* {forward}`TauCeti.NumberField.parameterTuple` of $`\alpha`: the $`\mathbb{Z}`-linear map
+  $`u \mapsto \left(\sum_i u(i, j) \cdot \alpha(i)\right)_j`.
+* {forward}`TauCeti.NumberField.conjugateConfiguration` of $`\alpha`: the $`\mathbb{C}`-linear map
+  $`v \mapsto \left(\sum_i v(i, j) \cdot \tau(\alpha(i))\right)_{\tau, j}`.
+* {forward}`TauCeti.NumberField.conjugateConfigurationEquiv` of $`b`: the same map for a
+  $`\mathbb{Q}`-basis $`b` of $`K`, as a linear equivalence.
 
 ## Main results
 
-* `TauCeti.NumberField.map_parameterTuple_apply` and
-  `TauCeti.NumberField.conjugateConfiguration_intCast`: a complex embedding `τ` sends `κ_j(u)` to
-  `∑ᵢ u i j * τ (α i)`, so on integer parameters the configuration map gives the conjugates of the
-  parameter tuple.
-* `TauCeti.NumberField.linearIndependent_canonicalEmbedding_comp_iff`: the conjugate vectors of
-  a family are `ℂ`-linearly independent if and only if the family is `ℚ`-linearly independent.
-* `TauCeti.NumberField.finrank_span_canonicalEmbedding_image` and
-  `TauCeti.NumberField.span_canonicalEmbedding_image_eq_top_iff`: the conjugate vectors of a
-  `ℚ`-subspace `W` of `K` span a complex subspace of dimension `finrank ℚ W`, which is everything
-  if and only if `W = ⊤`.
-* `TauCeti.NumberField.conjugateConfiguration_injective_iff` and
-  `TauCeti.NumberField.conjugateConfiguration_bijective`: the configuration map is injective
-  for a `ℚ`-linearly independent family, and for nonempty `σ` only then, and bijective for a
-  `ℚ`-basis.
-* `TauCeti.NumberField.house_parameterTuple_le_mul`: the bound `house κ_j ≤ |ι| * D * c`.
-* `TauCeti.NumberField.parameterTuple_comp_symm` and
-  `TauCeti.NumberField.parameterTuple_sum_smul_inv`: reindexing and integral changes of the
+* {forward}`TauCeti.NumberField.map_parameterTuple_apply` and
+  {forward}`TauCeti.NumberField.conjugateConfiguration_intCast`: a complex embedding $`\tau` sends
+  $`\kappa_j(u)` to $`\sum_i u(i, j) \cdot \tau(\alpha(i))`, so on integer parameters the
+  configuration map gives the conjugates of the parameter tuple.
+* {forward}`TauCeti.NumberField.linearIndependent_canonicalEmbedding_comp_iff`: the conjugate
+  vectors of a family are $`\mathbb{C}`-linearly independent if and only if the family is
+  $`\mathbb{Q}`-linearly independent.
+* {forward}`TauCeti.NumberField.finrank_span_canonicalEmbedding_image` and
+  {forward}`TauCeti.NumberField.span_canonicalEmbedding_image_eq_top_iff`: the conjugate vectors of
+  a $`\mathbb{Q}`-subspace $`W` of $`K` span a complex subspace of dimension
+  $`\operatorname{finrank}(\mathbb{Q}, W)`, which is everything if and only if $`W = \top`.
+* {forward}`TauCeti.NumberField.conjugateConfiguration_injective_iff` and
+  {forward}`TauCeti.NumberField.conjugateConfiguration_bijective`: the configuration map is
+  injective for a $`\mathbb{Q}`-linearly independent family, and for nonempty $`\sigma` only then,
+  and bijective for a $`\mathbb{Q}`-basis.
+* {forward}`TauCeti.NumberField.house_parameterTuple_le_mul`: the bound
+  $`\operatorname{house}(\kappa_j) \le |\iota| \cdot D \cdot c`.
+* {forward}`TauCeti.NumberField.parameterTuple_comp_symm` and
+  {forward}`TauCeti.NumberField.parameterTuple_sum_smul_inv`: reindexing and integral changes of the
   family.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3,
   pp. 491–492.
 -/
 
@@ -83,8 +95,8 @@ variable {K : Type*} [Field K] {ι ι' σ : Type*} [Fintype ι]
 
 /-! ### The integral parameter family -/
 
-/-- The integral parameter family of a family `α` of algebraic integers: an integer matrix `u`
-gives the tuple `j ↦ ∑ᵢ u i j • α i` of algebraic integers. -/
+/-- The integral parameter family of a family {lean}`α` of algebraic integers: an integer matrix
+$`u` gives the tuple $`j \mapsto \sum_i u(i, j) \cdot \alpha(i)` of algebraic integers. -/
 noncomputable def parameterTuple (α : ι → 𝓞 K) : Matrix ι σ ℤ →ₗ[ℤ] σ → 𝓞 K where
   toFun u j := ∑ i, u i j • α i
   map_add' u v := by ext j; simp [add_smul, Finset.sum_add_distrib]
@@ -98,23 +110,24 @@ theorem coe_parameterTuple_apply (α : ι → 𝓞 K) (u : Matrix ι σ ℤ) (j 
     (parameterTuple α u j : K) = ∑ i, (u i j : K) * α i := by
   simp [zsmul_eq_mul]
 
-/-- A ring homomorphism out of `K`, such as a complex embedding, sends the `j`-th entry of the
-parameter tuple to `∑ᵢ u i j * f (α i)`. -/
+/-- A ring homomorphism out of {lean}`K`, such as a complex embedding, sends the {lean}`j`-th entry
+of the parameter tuple to $`\sum_i u(i, j) \cdot f(\alpha(i))`. -/
 theorem map_parameterTuple_apply {R : Type*} [Ring R] (f : K →+* R) (α : ι → 𝓞 K)
     (u : Matrix ι σ ℤ) (j : σ) :
     f (parameterTuple α u j : K) = ∑ i, (u i j : R) * f (α i) := by
   simp
 
-/-- Reindexing the family `α` and the rows of the parameter matrix `u` together leaves the
-parameter tuple unchanged. -/
+/-- Reindexing the family {lean}`α` and the rows of the parameter matrix {lean}`u` together leaves
+the parameter tuple unchanged. -/
 theorem parameterTuple_comp_symm [Fintype ι'] (α : ι → 𝓞 K) (e : ι ≃ ι') (u : Matrix ι σ ℤ) :
     parameterTuple (α ∘ e.symm) (u.submatrix e.symm id) = parameterTuple α u := by
   funext j
   simp only [parameterTuple_apply, Matrix.submatrix_apply, Function.comp_apply, id_eq]
   exact e.symm.sum_comp fun i ↦ u i j • α i
 
-/-- Changing the family `α` by an integer matrix `A`, to `α' i = ∑ₖ A i k • α k`, changes the
-parameters by the transpose of `A`: the tuple of `α'` at `u` is the tuple of `α` at `Aᵀ * u`. -/
+/-- Changing the family {lean}`α` by an integer matrix {lean}`A`, to
+$`\alpha'(i) = \sum_k A(i, k) \cdot \alpha(k)`, changes the parameters by the transpose of
+{lean}`A`: the tuple of $`\alpha'` at {lean}`u` is the tuple of {lean}`α` at $`A^T \cdot u`. -/
 theorem parameterTuple_sum_smul (α : ι → 𝓞 K) (A : Matrix ι ι ℤ) (u : Matrix ι σ ℤ) :
     parameterTuple (fun i ↦ ∑ k, A i k • α k) u = parameterTuple α (A.transpose * u) := by
   ext j
@@ -123,8 +136,9 @@ theorem parameterTuple_sum_smul (α : ι → 𝓞 K) (A : Matrix ι ι ℤ) (u :
   rw [Finset.sum_comm]
   simp_rw [mul_comm]
 
-/-- An invertible integral change `α' i = ∑ₖ A i k • α k` of the family acts on parameters by the
-inverse transpose: the tuple of `α'` at `(A⁻¹)ᵀ * v` is the tuple of `α` at `v`. -/
+/-- An invertible integral change $`\alpha'(i) = \sum_k A(i, k) \cdot \alpha(k)` of the family acts
+on parameters by the inverse transpose: the tuple of $`\alpha'` at $`(A^{-1})^T \cdot v` is the
+tuple of {lean}`α` at {lean}`v`. -/
 theorem parameterTuple_sum_smul_inv [DecidableEq ι] (α : ι → 𝓞 K) {A : Matrix ι ι ℤ}
     (hA : IsUnit A.det) (v : Matrix ι σ ℤ) :
     parameterTuple (fun i ↦ ∑ k, A i k • α k) (A⁻¹.transpose * v) = parameterTuple α v := by
@@ -135,15 +149,17 @@ theorem parameterTuple_sum_smul_inv [DecidableEq ι] (α : ι → 𝓞 K) {A : M
 
 variable [NumberField K]
 
-/-- The house of `∑ᵢ u i j • α i` is at most `∑ᵢ |u i j| * house (α i)`. -/
+/-- The house of $`\sum_i u(i, j) \cdot \alpha(i)` is at most
+$`\sum_i |u(i, j)| \cdot \operatorname{house}(\alpha(i))`. -/
 theorem house_parameterTuple_le (α : ι → 𝓞 K) (u : Matrix ι σ ℤ) (j : σ) :
     house (parameterTuple α u j : K) ≤ ∑ i, |(u i j : ℝ)| * house (α i : K) := by
   rw [coe_parameterTuple_apply]
   refine (house_sum_le_sum_house _ _).trans (Finset.sum_le_sum fun i _ ↦ ?_)
   simpa using house_mul_le (u i j : K) (α i : K)
 
-/-- If every entry of the column `j` of `u` has absolute value at most `D` and every `α i` has
-house at most `c`, then the `j`-th entry of the parameter tuple has house at most `|ι| * D * c`. -/
+/-- If every entry of the column {lean}`j` of {lean}`u` has absolute value at most {lean}`D` and
+every $`\alpha i` has house at most {lean}`c`, then the {lean}`j`-th entry of the parameter tuple
+has house at most $`|\iota| \cdot D \cdot c`. -/
 theorem house_parameterTuple_le_mul (α : ι → 𝓞 K) {u : Matrix ι σ ℤ} {D c : ℝ} {j : σ}
     (hu : ∀ i, |(u i j : ℝ)| ≤ D) (hα : ∀ i, house (α i : K) ≤ c) :
     house (parameterTuple α u j : K) ≤ Fintype.card ι * D * c := by
@@ -156,9 +172,10 @@ theorem house_parameterTuple_le_mul (α : ι → 𝓞 K) {u : Matrix ι σ ℤ} 
 /-! ### The conjugate configuration map -/
 
 omit [NumberField K] in
-/-- The conjugate configuration map of a family `α` in `K`: a complex parameter matrix `v` goes to
-the configuration whose point at the complex embedding `τ` is `(∑ᵢ v i j * τ (α i))_j`. Each
-column of `v` is transformed by the embedding matrix `(τ (α i))_{τ, i}`. -/
+/-- The conjugate configuration map of a family {lean}`α` in {lean}`K`: a complex parameter matrix
+$`v` goes to the configuration whose point at the complex embedding $`\tau` is
+$`\left(\sum_i v(i, j) \cdot \tau(\alpha(i))\right)_j`. Each column of $`v` is transformed by the
+embedding matrix $`(\tau (\alpha i))_{\tau, i}`. -/
 noncomputable def conjugateConfiguration (α : ι → K) :
     Matrix ι σ ℂ →ₗ[ℂ] (K →+* ℂ) → σ → ℂ :=
   mulLeftLinearMap σ ℂ (Matrix.of fun (τ : K →+* ℂ) i ↦ τ (α i))
@@ -172,15 +189,16 @@ theorem conjugateConfiguration_apply (α : ι → K) (v : Matrix ι σ ℂ) (τ 
 
 omit [NumberField K] in
 /-- On integer parameters, the conjugate configuration map gives the conjugates of the parameter
-tuple: its point at `τ` is `(τ (κ_j(u)))_j`. -/
+tuple: its point at {lean}`τ` is $`(\tau (\kappa_j(u)))_j`. -/
 theorem conjugateConfiguration_intCast (α : ι → 𝓞 K) (u : Matrix ι σ ℤ) (τ : K →+* ℂ) (j : σ) :
     conjugateConfiguration (fun i ↦ (α i : K)) (u.map (Int.cast : ℤ → ℂ)) τ j =
       τ (parameterTuple α u j : K) := by
   simp
 
 omit [Fintype ι] in
-/-- The vectors of conjugates `(τ (α i))_τ` of a family `α` in a number field are linearly
-independent over `ℂ` if and only if `α` is linearly independent over `ℚ`. -/
+/-- The vectors of conjugates $`(\tau (\alpha i))_{\tau}` of a family {lean}`α` in a number field
+are linearly independent over $`\mathbb{C}` if and only if {lean}`α` is linearly independent over
+$`\mathbb{Q}`. -/
 theorem linearIndependent_canonicalEmbedding_comp_iff {α : ι → K} :
     LinearIndependent ℂ (canonicalEmbedding K ∘ α) ↔ LinearIndependent ℚ α := by
   have hcard : Nat.card (K →ₐ[ℚ] ℂ) = finrank ℚ K := by
@@ -194,8 +212,8 @@ theorem linearIndependent_canonicalEmbedding_comp_iff {α : ι → K} :
     simp [e, canonicalEmbedding.apply_at]
   rw [← e.toLinearMap.linearIndependent_iff (LinearEquiv.ker e), LinearEquiv.coe_toLinearMap, he]
 
-/-- The vectors of conjugates `(τ x)_τ` of the elements `x` of a `ℚ`-subspace `W` of a number
-field span a complex subspace of dimension `finrank ℚ W`. -/
+/-- The vectors of conjugates $`(\tau x)_{\tau}` of the elements $`x` of a $`\mathbb{Q}`-subspace
+{lean}`W` of a number field span a complex subspace of dimension {lean}`finrank ℚ W`. -/
 theorem finrank_span_canonicalEmbedding_image {W : Submodule ℚ K} :
     finrank ℂ (Submodule.span ℂ (canonicalEmbedding K '' W)) = finrank ℚ W := by
   let b := Module.finBasis ℚ W
@@ -208,8 +226,8 @@ theorem finrank_span_canonicalEmbedding_image {W : Submodule ℚ K} :
       (b.linearIndependent.map' W.subtype (Submodule.ker_subtype W))
   rw [hspan, finrank_span_eq_card hli, Fintype.card_fin, finrank_eq_card_basis b]
 
-/-- The conjugate vectors of the elements of a `ℚ`-subspace `W` of a number field span the
-complex space of embedding-indexed families if and only if `W` is the whole field. -/
+/-- The conjugate vectors of the elements of a $`\mathbb{Q}`-subspace {lean}`W` of a number field
+span the complex space of embedding-indexed families if and only if {lean}`W` is the whole field. -/
 theorem span_canonicalEmbedding_image_eq_top_iff {W : Submodule ℚ K} :
     Submodule.span ℂ (canonicalEmbedding K '' W) = ⊤ ↔ W = ⊤ := by
   have hK : finrank ℂ ((K →+* ℂ) → ℂ) = finrank ℚ K := by
@@ -218,7 +236,7 @@ theorem span_canonicalEmbedding_image_eq_top_iff {W : Submodule ℚ K} :
   · rw [← finrank_span_canonicalEmbedding_image, h, finrank_top, hK]
   · rw [finrank_span_canonicalEmbedding_image, h, finrank_top, hK]
 
-/-- The conjugate configuration map of a `ℚ`-linearly independent family is injective. -/
+/-- The conjugate configuration map of a $`\mathbb{Q}`-linearly independent family is injective. -/
 theorem conjugateConfiguration_injective {α : ι → K} (hα : LinearIndependent ℚ α) :
     Function.Injective (conjugateConfiguration (σ := σ) α) := by
   have h := Fintype.linearIndependent_iff.mp (linearIndependent_canonicalEmbedding_comp_iff.mpr hα)
@@ -229,8 +247,8 @@ theorem conjugateConfiguration_injective {α : ι → K} (hα : LinearIndependen
   ext τ
   simpa using congr_fun (congr_fun hv τ) j
 
-/-- For a nonempty index type `σ`, the conjugate configuration map of `α` is injective if and only
-if `α` is linearly independent over `ℚ`. -/
+/-- For a nonempty index type {lean}`σ`, the conjugate configuration map of {lean}`α` is injective
+if and only if {lean}`α` is linearly independent over $`\mathbb{Q}`. -/
 theorem conjugateConfiguration_injective_iff [Nonempty σ] {α : ι → K} :
     Function.Injective (conjugateConfiguration (σ := σ) α) ↔ LinearIndependent ℚ α := by
   refine ⟨fun h ↦ ?_, conjugateConfiguration_injective⟩
@@ -244,8 +262,8 @@ theorem conjugateConfiguration_injective_iff [Nonempty σ] {α : ι → K} :
   rw [← map_zero (conjugateConfiguration α)] at hv
   exact congr_fun (congr_fun (h hv) i) (Classical.arbitrary σ)
 
-/-- The conjugate configuration map of a `ℚ`-linearly independent family of `[K : ℚ]` elements is
-bijective. -/
+/-- The conjugate configuration map of a $`\mathbb{Q}`-linearly independent family of
+$`[K : \mathbb{Q}]` elements is bijective. -/
 theorem conjugateConfiguration_bijective {α : ι → K} (hα : LinearIndependent ℚ α)
     (hcard : Fintype.card ι = finrank ℚ K) :
     Function.Bijective (conjugateConfiguration (σ := σ) α) := by
@@ -258,9 +276,9 @@ theorem conjugateConfiguration_bijective {α : ι → K} (hα : LinearIndependen
   ext τ j
   simpa [B, mul_comm] using congr_fun (B.sum_repr fun τ ↦ w τ j) τ
 
-/-- The conjugate configuration map of a `ℚ`-basis `b` of `K`, as a linear equivalence between
-complex parameter matrices and embedding-indexed configurations. The basis need not consist of
-algebraic integers, and the inverse need not have integral entries. -/
+/-- The conjugate configuration map of a $`\mathbb{Q}`-basis {lean}`b` of {lean}`K`, as a linear
+equivalence between complex parameter matrices and embedding-indexed configurations. The basis need
+not consist of algebraic integers, and the inverse need not have integral entries. -/
 noncomputable def conjugateConfigurationEquiv (b : Basis ι ℚ K) :
     Matrix ι σ ℂ ≃ₗ[ℂ] (K →+* ℂ) → σ → ℂ :=
   LinearEquiv.ofBijective (conjugateConfiguration b)

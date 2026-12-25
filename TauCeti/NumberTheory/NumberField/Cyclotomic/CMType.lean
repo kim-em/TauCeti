@@ -8,16 +8,20 @@ module
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic labels of CM type representatives
 
 For a cyclotomic extension of an imaginary quadratic field, choose one base embedding
-and a reference extension of it. The representative at a cyclotomic label `a` is the
-reference embedding precomposed with the automorphism that raises roots of unity to `a`.
+and a reference extension of it. The representative at a cyclotomic label $`a` is the
+reference embedding precomposed with the automorphism that raises roots of unity to $`a`.
 Multiplying the labels corresponds to composing these automorphisms on the right.
 
-The labeling convention follows `New.Parameters.galOfPlace` and `New.Parameters.placeMulEquiv`
-in `New/Reduction/Data/FieldsAndPlaces.lean` of lsernau/grh-lean, revision `72fead1`.
+The labeling convention follows the external declaration New.Parameters.galOfPlace and the external
+declaration New.Parameters.placeMulEquiv in
+[New/Reduction/Data/FieldsAndPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/Data/FieldsAndPlaces.lean)
+of lsernau/grh-lean, revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public noncomputable section
@@ -29,7 +33,7 @@ namespace TauCeti.CMType
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
   [Subsingleton (InfinitePlace K)] {n : ℕ} [IsCyclotomicExtension {n} K L]
 
-/-- Label the embeddings of an induced CM type by cyclotomic units, using `φ` as the
+/-- Label the embeddings of an induced CM type by cyclotomic units, using {lean}`φ` as the
 reference embedding with label one. -/
 def equivUnitsZMod (Φ : CMType K) (φ : Φ.induced (algebraMap K L))
     (h : Irreducible (cyclotomic n K)) : Φ.induced (algebraMap K L) ≃ (ZMod n)ˣ :=
@@ -53,8 +57,8 @@ theorem equivUnitsZMod_self (Φ : CMType K) (φ : Φ.induced (algebraMap K L))
 
 variable [NeZero n]
 
-/-- The embedding at label `a` is the reference embedding precomposed with the
-cyclotomic automorphism of exponent `a`. -/
+/-- The embedding at label {lean}`a` is the reference embedding precomposed with the
+cyclotomic automorphism of exponent {lean}`a`. -/
 @[simp]
 theorem coe_equivUnitsZMod_symm_apply (Φ : CMType K) (φ : Φ.induced (algebraMap K L))
     (h : Irreducible (cyclotomic n K)) (a : (ZMod n)ˣ) :

@@ -9,31 +9,36 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Idelic.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Star
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idelic reflex norms of a CM type and of its complementary type
 
-Let `Φ` be a CM type on a number field `E`, `ιΦ` its complementary type, and `k ⊆ ℂ` a number
-field containing the reflex field `E* = (ιΦ)*`. On ideles `a ∈ 𝔸_kˣ` the idelic reflex norms
-satisfy
+Let $`\Phi` be a CM type on a number field $`E`, $`\iota\Phi` its complementary type, and
+$`k \subseteq \mathbb{C}` a number field containing the reflex field $`E^* = (\iota\Phi)^*`. On
+ideles $`a \in \mathbb{A}_k^x` the idelic reflex norms satisfy
 
-`N_{k,Φ}(a) · N_{k,ιΦ}(a) = N_{k/ℚ}(a)`,
+$`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = N_{k/\mathbb{Q}}(a)`,
 
-where `N_{k/ℚ} : 𝔸_kˣ → 𝔸_ℚˣ` is the norm map of ideles (`TauCeti.GlobalNumberFields.ideleNormMap`)
-and the right side is read in `𝔸_Eˣ` through `𝔸_ℚ → 𝔸_E`. This is the idelic form of Milne's
-identity (b) (*Complex Multiplication*, Remark 1.24(b), p.16): on `𝔸_ℚ`-points it is
-`TauCeti.CMType.reflexNormBaseChange_mul_reflexNormBaseChange_star`, with the norm of
-`𝔸_ℚ ⊗_ℚ k` over `𝔸_ℚ`, and the base change of adeles carries that norm to the norm map of
-adeles (`TauCeti.GlobalNumberFields.adeleNorm_adeleBaseChangeAlgEquiv`).
+where $`N_{k/\mathbb{Q}} : \mathbb{A}_k^x \to \mathbb{A}_{\mathbb{Q}}^x` is the norm map of ideles
+({name}`TauCeti.GlobalNumberFields.ideleNormMap`) and the right side is read in $`\mathbb{A}_E^x`
+through $`\mathbb{A}_{\mathbb{Q}} \to \mathbb{A}_E`. This is the idelic form of Milne's identity (b)
+(_Complex Multiplication_, Remark 1.24(b), p.16): on $`\mathbb{A}_{\mathbb{Q}}`-points it is
+{name}`TauCeti.CMType.reflexNormBaseChange_mul_reflexNormBaseChange_star`, with the norm of
+$`\mathbb{A}_{\mathbb{Q}} \otimes_{\mathbb{Q}} k` over $`\mathbb{A}_{\mathbb{Q}}`, and the base
+change of adeles carries that norm to the norm map of adeles
+({name}`TauCeti.GlobalNumberFields.adeleNorm_adeleBaseChangeAlgEquiv`).
 
 ## Main results
 
-* `TauCeti.CMType.idelicReflexNorm_mul_idelicReflexNorm_star`:
-  `N_{k,Φ}(a) · N_{k,ιΦ}(a) = N_{k/ℚ}(a)` on ideles.
+* {forward}`TauCeti.CMType.idelicReflexNorm_mul_idelicReflexNorm_star`:
+  $`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = N_{k/\mathbb{Q}}(a)` on ideles.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, Remark 1.24(b), p.16.
+* J. S. Milne, _Complex Multiplication_, Remark 1.24(b), p.16.
 -/
 
 public section
@@ -54,8 +59,9 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ} [
 -- A number field is formally unramified over `ℚ`, so its reflex norm is defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **The idelic reflex norms of `Φ` and `ιΦ` multiply to the norm.** For an idele `a ∈ 𝔸_kˣ`,
-`N_{k,Φ}(a) · N_{k,ιΦ}(a)` is the idele norm `N_{k/ℚ}(a) ∈ 𝔸_ℚˣ`, extended to `𝔸_Eˣ`. -/
+/-- *The idelic reflex norms of {lean}`Φ` and $`\iota\Phi` multiply to the norm.* For an idele
+$`a \in \mathbb{A}_k^x`, $`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a)` is the idele norm
+$`N_{k/\mathbb{Q}}(a) \in \mathbb{A}_{\mathbb{Q}}^x`, extended to $`\mathbb{A}_E^x`. -/
 theorem idelicReflexNorm_mul_idelicReflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k)
     (a : IdeleGroup (𝓞 k) k) :
     Φ.idelicReflexNorm hk a * (star Φ).idelicReflexNorm (reflexField_star Φ ▸ hk) a =

@@ -11,18 +11,23 @@ import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.LinearAlgebra.Countable
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 import TauCeti.FieldTheory.Galois.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The span of CM overlap characters
 
-`CMClassFunction.overlapSpan` is the rational span of the `CMType.galoisAverageOverlap`
-of CM types on finite étale rational algebras satisfying `CMType.StarCompCommute`.
-The algebras used to define the span are small, but the overlap of any eligible CM type belongs
-to it. The span is proper: its elements vanish at complex conjugation and are invariant under
-inversion, while the constant function one does not vanish there.
-By `CMClassFunction.overlapSpan_linearMap_ext_iff`, two linear functionals on the span agree if
-they agree on the generators. In particular, the height functional, if it exists, is uniquely
-determined by its values on those overlaps.
+{forward (full := TauCeti.CMClassFunction.overlapSpan)}`CMClassFunction.overlapSpan` is the rational
+span of the {name (full := TauCeti.CMType.galoisAverageOverlap)}`CMType.galoisAverageOverlap` of CM
+types on finite étale rational algebras satisfying
+{name (full := TauCeti.CMType.StarCompCommute)}`CMType.StarCompCommute`. The algebras used to define
+the span are small, but the overlap of any eligible CM type belongs to it. The span is proper: its
+elements vanish at complex conjugation and are invariant under inversion, while the constant
+function one does not vanish there. By
+{forward (full := TauCeti.CMClassFunction.overlapSpan_linearMap_ext_iff)}`CMClassFunction.overlapSpan_linearMap_ext_iff`,
+two linear functionals on the span agree if they agree on the generators. In particular, the height
+functional, if it exists, is uniquely determined by its values on those overlaps.
 
 ## References
 
@@ -42,7 +47,7 @@ local notation "cΩ" => AlgEquiv.restrictNormal (RingEquiv.toRatAlgEquiv (starRi
 namespace CMClassFunction
 
 /-- The conjugacy-averaged overlaps of CM types on small finite étale rational algebras
-satisfying `CMType.StarCompCommute`. -/
+satisfying {name}`CMType.StarCompCommute`. -/
 def overlapGenerators : Set (CMClassFunction ℚ cΩ) :=
   {a | ∃ (E : CommAlgCat.FiniteEtale.{0} ℚ) (_ : CMType.StarCompCommute E) (Φ : CMType E),
     Φ.galoisAverageOverlap Ω = a}
@@ -56,7 +61,7 @@ theorem mem_overlapGenerators_iff {a : CMClassFunction ℚ cΩ} :
         Φ.galoisAverageOverlap Ω = a :=
   (Iff.rfl)
 
-/-- The rational span `H_CM` of the eligible conjugacy-averaged overlaps. -/
+/-- The rational span $`H_{\mathrm{CM}}` of the eligible conjugacy-averaged overlaps. -/
 noncomputable def overlapSpan : Submodule ℚ (CMClassFunction ℚ cΩ) :=
   Submodule.span ℚ (overlapGenerators Ω)
 

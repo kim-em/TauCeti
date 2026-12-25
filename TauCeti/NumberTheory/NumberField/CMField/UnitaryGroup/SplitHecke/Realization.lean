@@ -7,25 +7,32 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Basic
 public import TauCeti.RepresentationTheory.HeckeOperator.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of split Hecke operator compositions
 
-Left-composing a realized Hecke operator `T` of `ψ * φ` on the `L`-fixed vectors `W^L` of a
-representation `ρ` of `G_f = finiteAdelicUnitaryGroup E (Fin n)` with a `W^L`-preserving
-split-place Hecke operator `T_{w, m}` yields a realized Hecke operator whose realizing function is
-`ψ` times `T_{w, m} φ` in the `funLeft` representation — that is, the sum of left translates of `φ`
-over the chosen `q.out` representatives of the left cosets in the local double coset
-`GL_n(𝒪_w) (minusculeDiag π n m) GL_n(𝒪_w)` — provided `ψ` is left-invariant under the embedded
-elements of that double coset.
+Left-composing a realized Hecke operator $`T` of $`\psi \cdot \varphi` on the $`L`-fixed vectors
+$`W^L` of a representation $`\rho` of $`G_f` =
+{forward_lean (ns := TauCeti)}`finiteAdelicUnitaryGroup E (Fin n)` with a $`W^L`-preserving
+split-place Hecke operator $`T_{w, m}` yields a realized Hecke operator whose realizing function is
+$`\psi` times $`T_{w, m} \varphi` in the {name (full := Representation.funLeft)}`funLeft`
+representation — that is, the sum of left translates of $`\varphi` over the chosen
+{name}`Quotient.out` (of $`q`) representatives of the left cosets in the local double coset
+$`\operatorname{GL}_n(\mathcal{O}_w)\, \operatorname{minusculeDiag}(\pi, n, m)\, \operatorname{GL}_n(\mathcal{O}_w)`
+— provided $`\psi` is left-invariant under the embedded elements of that double coset.
 
 ## Main results
 
-* `Representation.IsHeckeOperatorOf.splitHeckeOperator_mul`: left-composing a realized Hecke
-  operator of `ψ * φ` on `W^L` with a `W^L`-preserving split-place Hecke operator `T_{w, m}`
-  realizes `ψ` times `T_{w, m} φ` in the `funLeft` representation (summed over the chosen `q.out`
-  left-coset representatives in the local double coset), provided `ψ` is left-invariant under
-  `ofSplitPlace w hw h` for `h` in that double coset.
+* {forward}`Representation.IsHeckeOperatorOf.splitHeckeOperator_mul`: left-composing a realized
+  Hecke operator of $`\psi \cdot \varphi` on $`W^L` with a $`W^L`-preserving split-place Hecke
+  operator $`T_{w, m}` realizes $`\psi` times $`T_{w, m} \varphi` in the
+  {name (full := Representation.funLeft)}`funLeft` representation (summed over the chosen
+  {name}`Quotient.out` (of $`q`) left-coset representatives in the local double coset), provided
+  $`\psi` is left-invariant under {name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace` applied to
+  $`w`, $`hw` and $`h` for $`h` in that double coset.
 -/
 
 public section
@@ -39,11 +46,13 @@ open TauCeti TauCeti.finiteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 variable {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
 
-/-- Left-composing a realized Hecke operator of `ψ * φ` on `W^L` with a split-place Hecke operator
-`T_{w, m}` that preserves `W^L` realizes `ψ` times `T_{w, m} φ` in the `funLeft` representation
-(summed over the chosen `q.out` representatives of the left cosets in the local double coset
-`GL_n(𝒪_w) (minusculeDiag π n m) GL_n(𝒪_w)`), provided `ψ` is left-invariant under
-`ofSplitPlace E (Fin n) w hw h` for every `h` in that double coset. -/
+/-- Left-composing a realized Hecke operator of $`\psi \cdot \varphi` on $`W^L` with a split-place
+Hecke operator $`T_{w, m}` that preserves $`W^L` realizes {lean}`ψ` times $`T_{w, m} \varphi` in the
+{name}`funLeft` representation (summed over the chosen {name}`Quotient.out` (of $`q`)
+representatives of the left cosets in the local double coset
+$`\operatorname{GL}_n(\mathcal{O}_w)\, \operatorname{minusculeDiag}(\pi, n, m)\, \operatorname{GL}_n(\mathcal{O}_w)`),
+provided {lean}`ψ` is left-invariant under {name}`ofSplitPlace` applied to {lean}`E`, {lean}`Fin n`,
+{lean}`w`, {lean}`hw` and $`h` for every $`h` in that double coset. -/
 theorem IsHeckeOperatorOf.splitHeckeOperator_mul
     {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W}
     {L : Subgroup (finiteAdelicUnitaryGroup E (Fin n))}

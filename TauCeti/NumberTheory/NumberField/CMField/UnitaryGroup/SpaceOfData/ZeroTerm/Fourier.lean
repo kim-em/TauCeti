@@ -7,34 +7,45 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm
 public import TauCeti.Analysis.Fourier.CompactAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta functional as a sum of rational slices
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `θ` a
-bounded form on `𝒮(V)` invariant under the rational vectors of `V`, `θ₀` a theta functional of
-`V₀` and `μ` a right-invariant probability measure on `𝔸^p / E^p`. The numbers `θ₀(f[ξ])`,
-`ξ ∈ E^p`, are the Fourier coefficients of the periodic function `b ↦ θ(ϱ(x⁻¹ k b) f)` on
-`𝔸^p / E^p`. So when they are summable their sum is the value `θ(f)` of that function at `0`,
-and if the zero term vanished, every such function would vanish, and with it `θ`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`,
+$`\theta` a bounded form on $`\mathcal{S}(V)` invariant under the rational vectors of $`V`,
+$`\theta_0` a theta functional of $`V_0` and $`\mu` a right-invariant probability measure on
+$`\mathbb{A}^p / E^p`. The numbers $`\theta_0(f[\xi])`, $`\xi \in E^p`, are the Fourier coefficients
+of the periodic function $`b \mapsto \theta(\varrho(x^{-1} k b) f)` on $`\mathbb{A}^p / E^p`. So
+when they are summable their sum is the value $`\theta(f)` of that function at $`0`, and if the zero
+term vanished, every such function would vanish, and with it $`\theta`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.apply_slice_rationalVectors`: `θ₀(f[ξ])` is the integral against `μ`
-  of `b ↦ θ(ϱ(x⁻¹ k b) f)` times the character of `-ξ`, so for invariant probability `μ` the
-  Fourier coefficient of that function at the character of `-ξ`.
-* `TauCeti.IsotropicSplitting.hasSum_apply_slice`: if the family `θ₀(f[ξ])` is summable, its sum
-  is `θ(f)`.
-* `TauCeti.IsotropicSplitting.zeroTerm_ne_zero`: for `θ ≠ 0` the zero term is not `0`.
+* {forward}`TauCeti.IsotropicSplitting.apply_slice_rationalVectors`: $`\theta_0(f[\xi])` is the
+  integral against $`\mu` of $`b \mapsto \theta(\varrho(x^{-1} k b) f)` times the character of
+  $`-\xi`, so for invariant probability $`\mu` the Fourier coefficient of that function at the
+  character of $`-\xi`.
+* {forward}`TauCeti.IsotropicSplitting.hasSum_apply_slice`: if the family $`\theta_0(f[\xi])` is
+  summable, its sum is $`\theta(f)`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_ne_zero`: for $`\theta \ne 0` the zero term is not
+  $`0`.
 
 ## References
 
-Ported from `New.Space.Splitting.hasSum_theta_slice` and `New.Space.Splitting.zeroTerm_ne_zero`
-in `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The source derives the summability of the
-coefficients from Wiener's bound; here it is a hypothesis of the summation formula, and the
-non-vanishing of the zero term is proved without it, from the uniqueness of Fourier coefficients.
+Ported from the source's summation lemma for theta slices (hasSum for the theta slice) and the
+source's lemma that the zero term does not vanish in
+[src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The source derives the summability of the coefficients from
+Wiener's bound; here it is a hypothesis of the summation formula, and the non-vanishing of the zero
+term is proved without it, from the uniqueness of Fourier coefficients.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,13 +76,14 @@ variable {Φ : CMType E} (W : WeilData Φ)
   (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The rational slices are Fourier coefficients**: `θ₀(f[ξ])` is the integral against `μ`
-over `b ∈ 𝔸^p / E^p` of `χ_{-ξ}(b) · θ(ϱ(x⁻¹ k b) f)`, where `χ_ξ(b) = β₁(ξ, b)²` for the datum
-`β₁` of the standard signs on `𝔸^p`. When `μ` is the invariant probability measure this is the
-Fourier coefficient of `b ↦ θ(ϱ(x⁻¹ k b) f)` at `χ_{-ξ}`. Here `E` contains primitive fourth and
-seventh roots of unity, `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta
-functional of `V₀` for a right-invariant probability measure on the core quotient, and `μ` is a
-finite measure on `𝔸^p / E^p`. -/
+/-- *The rational slices are Fourier coefficients*: $`\theta_0(f[\xi])` is the integral against
+{lean}`μ` over $`b \in \mathbb{A}^p / E^p` of $`\chi_{-\xi}(b) \cdot \theta(\varrho(x^{-1} k b) f)`,
+where $`\chi_{\xi}(b) = \beta_1(\xi, b)^2` for the datum $`\beta_1` of the standard signs on
+$`\mathbb{A}^p`. When {lean}`μ` is the invariant probability measure this is the Fourier coefficient
+of $`b \mapsto \theta(\varrho(x^{-1} k b) f)` at $`\chi_{-\xi}`. Here {lean}`E` contains primitive
+fourth and seventh roots of unity, {lean}`θ` is invariant under the rational vectors of {lean}`V`,
+{lean}`θ₀` is a theta functional of {lean}`V₀` for a right-invariant probability measure on the core
+quotient, and {lean}`μ` is a finite measure on $`\mathbb{A}^p / E^p`. -/
 theorem apply_slice_rationalVectors (f : W.spaceOfData s) (ξ : p → E) :
     θ₀ (D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ) f) =
       ∫ q, ((W.isSelfDualLattice_rationalVectors
@@ -100,11 +112,12 @@ theorem apply_slice_rationalVectors (f : W.spaceOfData s) (ξ : p → E) :
 variable [IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The theta value is the sum of the theta values of the rational slices**: if the family
-`θ₀(f[ξ])`, `ξ ∈ E^p`, is summable, its sum is `θ(f)`. Here `E` contains primitive fourth and
-seventh roots of unity, `θ` is invariant under the rational vectors of `V`, `θ₀` is a theta
-functional of `V₀` for a right-invariant probability measure on the core quotient, and the slices
-are taken against a right-invariant probability measure `μ` on `𝔸^p / E^p`. -/
+/-- *The theta value is the sum of the theta values of the rational slices*: if the family
+$`\theta_0(f[\xi])`, $`\xi \in E^p`, is summable, its sum is $`\theta(f)`. Here {lean}`E` contains
+primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the rational vectors of
+{lean}`V`, {lean}`θ₀` is a theta functional of {lean}`V₀` for a right-invariant probability measure
+on the core quotient, and the slices are taken against a right-invariant probability measure
+{lean}`μ` on $`\mathbb{A}^p / E^p`. -/
 theorem hasSum_apply_slice {f : W.spaceOfData s}
     (hf : Summable fun ξ : p → E ↦
       θ₀ (D.slice W μ θ θ₀ ((FramedHermitianSpace.standard E p).rationalVectors ξ) f)) :
@@ -121,10 +134,10 @@ theorem hasSum_apply_slice {f : W.spaceOfData s}
     h_inv _ ((QuotientAddGroup.eq_zero_iff _).1 (QuotientAddGroup.out_eq' 0))] using h
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term is not zero** for a nonzero form `θ` invariant under the rational vectors of
-`V`, if `E` contains primitive fourth and seventh roots of unity, `θ₀` is a theta functional of
-`V₀` for a right-invariant probability measure on the core quotient, and `μ` is a right-invariant
-probability measure on `𝔸^p / E^p`. -/
+/-- *The zero term is not zero* for a nonzero form {lean}`θ` invariant under the rational vectors of
+{lean}`V`, if {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ₀` is a theta
+functional of {lean}`V₀` for a right-invariant probability measure on the core quotient, and
+{lean}`μ` is a right-invariant probability measure on $`\mathbb{A}^p / E^p`. -/
 theorem zeroTerm_ne_zero (h_ne : θ ≠ 0) : D.zeroTerm W μ θ θ₀ ≠ 0 := by
   intro h_zero
   refine h_ne (ContinuousLinearMap.ext fun f ↦ ?_)

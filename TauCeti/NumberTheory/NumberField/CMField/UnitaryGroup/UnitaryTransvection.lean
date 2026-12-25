@@ -10,29 +10,48 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ArchimedeanC
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.FockUnitary
 import TauCeti.Algebra.Star.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational unitary transvections on framed hermitian spaces
 
-For a framed hermitian space `V` over a CM field `E` with CM type `Φ`, a rational isotropic vector
-`y : ι → E` and a purely imaginary scalar `p ∈ E` (`star p = -p`) define a rational unitary
-transvection in `U(V.gram)(E)`. This file computes the finite and archimedean images of this
-transvection under `V.finiteRationalEmbedding` and `V.infiniteRationalEmbedding`:
+For a framed hermitian space $`V` over a CM field $`E` with CM type $`\Phi`, a rational isotropic
+vector $`y : \iota \to E` and a purely imaginary scalar $`p \in E` ({forward_lean}`star p = -p`)
+define a rational unitary transvection in $`U(\operatorname{gram}(V))(E)`, the group
+{name}`Matrix.unitaryGroupOf` of {name}`TauCeti.FramedHermitianSpace.gram` of $`V` over $`E`. This
+file computes the finite and archimedean images of this transvection under
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame")}`TauCeti.FramedHermitianSpace.finiteRationalEmbedding`
+of $`V` and
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame")}`TauCeti.FramedHermitianSpace.infiniteRationalEmbedding`
+of $`V`:
 
-* `FramedHermitianSpace.finiteRationalEmbedding_unitaryTransvection_mem_principalUnitaryLevel`:
-  for `y ∈ V.lattice` and `p ∈ 𝓞_E`, the finite component lies in the principal congruence subgroup
-  `K(p)`.
-* `FramedHermitianSpace.coe_fockUnitaryAt_infiniteRationalEmbedding_unitaryTransvection`:
-  for arbitrary `p ∈ E` with `star p = -p`, the archimedean component at `w` (read through `Φ`) is
-  the complex unitary transvection along `V.cmArchCoordsAt Φ w y` with parameter `-Φ_w(p)`.
+* {forward (full := TauCeti.FramedHermitianSpace.finiteRationalEmbedding_unitaryTransvection_mem_principalUnitaryLevel)}`FramedHermitianSpace.finiteRationalEmbedding_unitaryTransvection_mem_principalUnitaryLevel`:
+  for $`y` in {name}`TauCeti.FramedHermitianSpace.lattice` of $`V` and $`p \in \mathcal{O}_E`, the
+  finite component lies in the principal congruence subgroup $`K(p)`.
+* {forward (full := TauCeti.FramedHermitianSpace.coe_fockUnitaryAt_infiniteRationalEmbedding_unitaryTransvection)}`FramedHermitianSpace.coe_fockUnitaryAt_infiniteRationalEmbedding_unitaryTransvection`:
+  for arbitrary $`p \in E` with {forward_lean}`star p = -p`, the archimedean component at $`w` (read
+  through $`\Phi`) is the complex unitary transvection along the coordinates
+  {name}`TauCeti.FramedHermitianSpace.cmArchCoordsAt` of $`V` at $`\Phi`, $`w`, $`y` with parameter
+  $`-\Phi_w(p)`.
 
 ## Attribution
 
-Ported and refactored from `src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean` of the
-community Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis,
-commit `6286ac860`, Apache 2.0; it descends from https://github.com/lsernau/grh-lean). Here the
-rational transvection is constructed directly via `Matrix.unitaryGroupOf.unitaryTransvection` on
-`V.gram` and transported through `V.finiteRationalEmbedding` and `V.infiniteRationalEmbedding`.
+Ported and refactored from
+[src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean][PeaksAwayFromCusp] of the community
+Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[6286ac860][riemannhypothesis-6286ac8], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). Here the rational transvection is constructed directly via
+{name}`Matrix.unitaryGroupOf.unitaryTransvection` on {name}`TauCeti.FramedHermitianSpace.gram` of
+$`V` and transported through
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame")}`TauCeti.FramedHermitianSpace.finiteRationalEmbedding`
+of $`V` and
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame")}`TauCeti.FramedHermitianSpace.infiniteRationalEmbedding`
+of $`V`.
+
+[PeaksAwayFromCusp]: https://github.com/leanprover-community/riemann-hypothesis/blob/6286ac8609d92973a2d35a9afb83bdc22e6fbe86/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean
+[riemannhypothesis-6286ac8]: https://github.com/leanprover-community/riemann-hypothesis/tree/6286ac8609d92973a2d35a9afb83bdc22e6fbe86
 -/
 
 public section
@@ -76,8 +95,8 @@ private theorem inv_mul_map_unitaryTransvection_mul {R : Type*} [CommRing R] [St
     Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul,
     Matrix.vecMul_vecMul, hvec]
 
-/-- The **finite component of a rational transvection along an isotropic lattice vector** lies in
-the principal congruence level `K(p)`. -/
+/-- The *finite component of a rational transvection along an isotropic lattice vector* lies in
+the principal congruence level $`K(p)`. -/
 theorem finiteRationalEmbedding_unitaryTransvection_mem_principalUnitaryLevel
     {y : ι → E} {p : 𝓞 E} (hp : star (p : E) = -(p : E))
     (hy : y ∈ V.lattice) (hy_iso : star y ⬝ᵥ V.gram *ᵥ y = 0) :
@@ -109,9 +128,10 @@ theorem finiteRationalEmbedding_unitaryTransvection_mem_principalUnitaryLevel
     rw [hmat, Matrix.add_apply, add_sub_cancel_left]
     simp [ha_coe, hstar_z, z, vecMulVec_apply, -algebraMap_smul]
 
-/-- The archimedean component at `w` (read through `Φ`) of the rational unitary transvection along
-an isotropic vector `y` with purely imaginary parameter `-p` (`p ∈ E`) is the complex unitary
-transvection along `V.cmArchCoordsAt Φ w y` with parameter `-Φ_w(p)`. -/
+/-- The archimedean component at {lean}`w` (read through {lean}`Φ`) of the rational unitary
+transvection along an isotropic vector {lean}`y` with purely imaginary parameter $`-p` ($`p \in E`)
+is the complex unitary transvection along {lean}`V.cmArchCoordsAt Φ w y` with parameter
+$`-\Phi_w(p)`. -/
 theorem coe_fockUnitaryAt_infiniteRationalEmbedding_unitaryTransvection
     (Φ : CMType E) (w : InfinitePlace E) {y : ι → E} {p : E}
     (hp : star p = -p) (hy_iso : star y ⬝ᵥ V.gram *ᵥ y = 0) :

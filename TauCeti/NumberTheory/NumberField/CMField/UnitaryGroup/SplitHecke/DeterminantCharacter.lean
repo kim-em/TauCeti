@@ -11,6 +11,9 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
 import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.GaussianBinomial
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.DiscreteValuationRing.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke polynomials of determinant characters at split places
@@ -19,14 +22,16 @@ On a vector transforming by an unramified determinant character, every left cose
 minuscule double coset acts by the same scalar. Thus the eigenvalue is the degree of the
 coset times the value of the character on the appropriate power of the uniformizer.
 In particular the polynomial for a fixed vector has the geometric progression of roots
-`1, q, …, q^(n-1)` for residue cardinality `q`.
+$`1, q, \ldots, q^{n-1}` for residue cardinality $`q`.
 
 In rank one every invertible matrix is the scalar of its determinant, so a vector on which
-`U(1)(𝔸_f)` acts by a character and which is spherical at `w` has a Hecke polynomial at `w`
-(`Representation.exists_hasSplitHeckePolynomialAt_of_character`).
+$`U(1)(\mathbb{A}_f)` acts by a character and which is spherical at $`w` has a Hecke polynomial at
+$`w` ({forward}`Representation.exists_hasSplitHeckePolynomialAt_of_character`).
 
-This computes the polynomial in `New.SiegelWeil.hasHeckePolynomial_of_apply_eq_smul_det`
-and `New.SiegelWeil.hasHeckePolynomial_qPochhammer` of [lsernau/grh-lean][hecke-transfer].
+This computes the polynomial in the source's lemma giving the Hecke polynomial of a vector on which
+the group acts by a scalar times the determinant (hasHeckePolynomial\_of\_apply\_eq\_smul\_det) and
+the source's $`q`-Pochhammer Hecke polynomial lemma (hasHeckePolynomial\_qPochhammer) of
+[lsernau/grh-lean][hecke-transfer].
 
 [hecke-transfer]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Weil/Unramified/HeckeTransfer.lean
 -/
@@ -44,7 +49,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {w : HeightOneSpectrum (𝓞 E)} {hw : w.conjPlace ≠ w} {v : W}
   (ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W)
 
-/-- A vector transforming by an unramified determinant character is spherical at `w`. -/
+/-- A vector transforming by an unramified determinant character is spherical at {lean}`w`. -/
 theorem mem_splitSphericalVectors_of_det_character
     (χ : (w.adicCompletion E)ˣ →* A)
     (hχ : ∀ u : (w.adicCompletionIntegers E)ˣ, χ (Units.map (algebraMap _ _ :
@@ -59,8 +64,8 @@ theorem mem_splitSphericalVectors_of_det_character
     exact hχ _
   simpa [hdet] using hv k.val
 
-/-- On a vector transforming by an unramified determinant character at `w`, the `j`-th
-split Hecke operator acts by the Gaussian binomial degree times `χ(π)^j`. -/
+/-- On a vector transforming by an unramified determinant character at {lean}`w`, the {lean}`j`-th
+split Hecke operator acts by the Gaussian binomial degree times $`\chi(\pi)^j`. -/
 theorem splitHeckeOperator_apply_of_det_character
     (χ : (w.adicCompletion E)ˣ →* A)
     (hχ : ∀ u : (w.adicCompletionIntegers E)ˣ, χ (Units.map (algebraMap _ _ :
@@ -94,8 +99,8 @@ variable {B : Type*} [CommRing B] [Module B W]
   (τ : Representation B (finiteAdelicUnitaryGroup E (Fin n)) W)
 
 /-- A vector transforming by an unramified determinant character at the split place has
-monic Hecke polynomial `∏ i < n, (X - χ(π) q^i)`. In the reciprocal convention this is
-the finite `q`-Pochhammer polynomial `(χ(π) X; q)_n`. -/
+monic Hecke polynomial $`\prod_{i < n} (X - \chi(\pi) q^i)`. In the reciprocal convention this is
+the finite $`q`-Pochhammer polynomial $`(\chi(\pi) X; q)_n`. -/
 theorem hasSplitHeckePolynomialAt_of_det_character
     (χ : (w.adicCompletion E)ˣ →* B)
     (hχ : ∀ u : (w.adicCompletionIntegers E)ˣ, χ (Units.map (algebraMap _ _ :
@@ -112,7 +117,7 @@ theorem hasSplitHeckePolynomialAt_of_det_character
     τ.splitHeckeOperator_apply_of_det_character χ hχ hv hϖ hπ j.is_le
 
 /-- A vector fixed by the local split general linear group has Hecke polynomial with
-roots `1, q, …, q^(n-1)`, in the monic convention. No uniformizer need be specified. -/
+roots $`1, q, \ldots, q^{n-1}`, in the monic convention. No uniformizer need be specified. -/
 theorem hasSplitHeckePolynomialAt_of_fixed
     (hv : ∀ g, τ (ofSplitPlace E (Fin n) w hw g) v = v) :
     τ.HasSplitHeckePolynomialAt w hw v
@@ -132,8 +137,8 @@ variable {B M : Type*} [CommRing B] [IsDomain B] [AddCommGroup M] [Module B M]
   [Module.IsTorsionFree B M] {τ : Representation B (finiteAdelicUnitaryGroup E (Fin 1)) M}
   {χ : finiteAdelicUnitaryGroup E (Fin 1) →* Bˣ} {m : M}
 
-/-- **Rank-one criterion.** A vector on which `U(1)(𝔸_f)` acts by a character `χ` and
-which is fixed by `K_w` at a split place `w` has a Hecke polynomial at `w`. -/
+/-- *Rank-one criterion.* A vector on which $`U(1)(\mathbb{A}_f)` acts by a character {lean}`χ` and
+which is fixed by $`K_w` at a split place {lean}`w` has a Hecke polynomial at {lean}`w`. -/
 theorem exists_hasSplitHeckePolynomialAt_of_character
     (hχ : ∀ g, τ g m = (χ g : B) • m) (hK : ∀ x ∈ sphericalSubgroup E (Fin 1) w hw, τ x m = m) :
     ∃ P, τ.HasSplitHeckePolynomialAt w hw m P := by

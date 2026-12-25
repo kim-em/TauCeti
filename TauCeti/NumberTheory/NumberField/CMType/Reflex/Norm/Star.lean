@@ -16,53 +16,65 @@ import TauCeti.LinearAlgebra.Determinant.SMul.TensorProduct
 import TauCeti.LinearAlgebra.Determinant.SMul.BaseChange.TensorProduct
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.RingTheory.Unramified.TraceRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflex norms of a CM type and of its complementary type
 
-Let `Φ` be a CM type on a number field `E`, `ιΦ` its complementary type, and `k ⊆ ℂ` a subfield
-containing the reflex field `E* = (ιΦ)*`. The reflex norms satisfy
+Let $`\Phi` be a CM type on a number field $`E`, $`\iota\Phi` its complementary type, and
+$`k \subseteq \mathbb{C}` a subfield containing the reflex field $`E^* = (\iota\Phi)^*`. The reflex
+norms satisfy
 
-`N_{k,Φ}(a) · N_{k,ιΦ}(a) = Nm_{k/ℚ}(a)`
+$`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = \operatorname{Nm}_{k/\mathbb{Q}}(a)`
 
-(`TauCeti.CMType.reflexNorm_mul_reflexNorm_star`); if `k` has infinite degree, both sides are the
-junk value `1`. In finite degree, the direct sum `V ⊕ V'` of the representations
-with the type traces of `Φ` and `ιΦ` has trace `Tr_{E/ℚ}`, as does `k ⊗_ℚ E`, so the two are
-isomorphic (`TauCeti.exists_linearEquiv_of_trace_eq`). The determinant over `E` of `a ∈ k` on
-`V ⊕ V'` is the product of the reflex norms (`TauCeti.smulDet_prod`), and on `k ⊗_ℚ E` it is
-`Nm_{k/ℚ}(a)` (`TauCeti.smulDet_tensorProduct`).
+({forward}`TauCeti.CMType.reflexNorm_mul_reflexNorm_star`); if $`k` has infinite degree, both sides
+are the junk value $`1`. In finite degree, the direct sum $`V \oplus V'` of the representations with
+the type traces of $`\Phi` and $`\iota\Phi` has trace $`\operatorname{Tr}_{E/\mathbb{Q}}`, as does
+$`k \otimes_{\mathbb{Q}} E`, so the two are isomorphic
+({name}`TauCeti.exists_linearEquiv_of_trace_eq`). The determinant over $`E` of $`a \in k` on
+$`V \oplus V'` is the product of the reflex norms ({name}`TauCeti.smulDet_prod`), and on
+$`k \otimes_{\mathbb{Q}} E` it is $`\operatorname{Nm}_{k/\mathbb{Q}}(a)`
+({name}`TauCeti.smulDet_tensorProduct`).
 
-With `N_{k,ιΦ} = ι_E ∘ N_{k,Φ}` (`TauCeti.CMType.reflexNorm_star_apply_complexConj`) this gives
-Milne's identity `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = Nm_{k/ℚ}(a)` on rational points of a CM field
-(`TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`; Milne, *Complex Multiplication*,
-Remark 1.24(b), p.16).
+With $`N_{k,\iota\Phi} = \iota_E \circ N_{k,\Phi}`
+({name}`TauCeti.CMType.reflexNorm_star_apply_complexConj`) this gives Milne's identity
+$`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = \operatorname{Nm}_{k/\mathbb{Q}}(a)` on rational
+points of a CM field ({forward}`TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`; Milne,
+_Complex Multiplication_, Remark 1.24(b), p.16).
 
-The same identities hold on `R`-points, for `k` of finite degree and a commutative `ℚ`-algebra
-`R`, with the reflex norm `N_{k,Φ} : k ⊗_ℚ R → E ⊗_ℚ R` of
-`TauCeti.CMType.reflexNormBaseChange`: the determinant after base change of the scalar action on
-`V × V'` is the product of those on `V` and `V'` (`TauCeti.smulDetBaseChange_prod`), on
-`k ⊗_ℚ E` it is the norm of `R ⊗_ℚ k` over `R` (`TauCeti.smulDetBaseChange_tensorProduct`), and
-the semilinear twist by `σ` becomes `σ⁻¹ ⊗ id`
-(`TauCeti.smulDetBaseChange_eq_map_symm_of_map_smul`).
+The same identities hold on $`R`-points, for $`k` of finite degree and a commutative
+$`\mathbb{Q}`-algebra $`R`, with the reflex norm
+$`N_{k,\Phi} : k \otimes_{\mathbb{Q}} R \to E \otimes_{\mathbb{Q}} R` of
+{name}`TauCeti.CMType.reflexNormBaseChange`: the determinant after base change of the scalar action
+on $`V \times V'` is the product of those on $`V` and $`V'`
+({name}`TauCeti.smulDetBaseChange_prod`), on $`k \otimes_{\mathbb{Q}} E` it is the norm of
+$`R \otimes_{\mathbb{Q}} k` over $`R` ({name}`TauCeti.smulDetBaseChange_tensorProduct`), and the
+semilinear twist by $`\sigma` becomes $`\sigma^{-1} \otimes id`
+({name}`TauCeti.smulDetBaseChange_eq_map_symm_of_map_smul`).
 
 ## Main results
 
-* `TauCeti.CMType.exists_linearEquiv_prod_star`: the representations with the type traces of `Φ`
-  and `ιΦ` add up to `k ⊗_ℚ E`.
-* `TauCeti.CMType.reflexNorm_mul_reflexNorm_star`: `N_{k,Φ}(a) · N_{k,ιΦ}(a) = Nm_{k/ℚ}(a)`.
-* `TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`: on a CM field,
-  `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = Nm_{k/ℚ}(a)`.
-* `TauCeti.CMType.reflexNormBaseChange_mul_reflexNormBaseChange_star`: on `R`-points,
-  `N_{k,Φ}(a) · N_{k,ιΦ}(a) = 1 ⊗ Nm_{R ⊗_ℚ k / R}(a)`.
-* `TauCeti.CMType.reflexNormBaseChange_star_apply`,
-  `TauCeti.CMType.reflexNormBaseChange_star_apply_complexConj`: on `R`-points,
-  `N_{k,ιΦ} = (σ⁻¹ ⊗ id) ∘ N_{k,Φ}`, and `N_{k,ιΦ} = (ι_E ⊗ id) ∘ N_{k,Φ}` on a CM field.
-* `TauCeti.CMType.reflexNormBaseChange_mul_complexConjBaseChange`: on `R`-points of a CM field,
-  `N_{k,Φ}(a) · (ι_E ⊗ id)(N_{k,Φ}(a)) = 1 ⊗ Nm_{R ⊗_ℚ k / R}(a)`.
+* {forward}`TauCeti.CMType.exists_linearEquiv_prod_star`: the representations with the type traces
+  of $`\Phi` and $`\iota\Phi` add up to $`k \otimes_{\mathbb{Q}} E`.
+* {forward}`TauCeti.CMType.reflexNorm_mul_reflexNorm_star`:
+  $`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = \operatorname{Nm}_{k/\mathbb{Q}}(a)`.
+* {forward}`TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`: on a CM field,
+  $`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = \operatorname{Nm}_{k/\mathbb{Q}}(a)`.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_mul_reflexNormBaseChange_star`: on $`R`-points,
+  $`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = 1 \otimes \operatorname{Nm}_{R \otimes_{\mathbb{Q}} k / R}(a)`.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_star_apply`,
+  {forward}`TauCeti.CMType.reflexNormBaseChange_star_apply_complexConj`: on $`R`-points,
+  $`N_{k,\iota\Phi} = (\sigma^{-1} \otimes \operatorname{id}) \circ N_{k,\Phi}`, and
+  $`N_{k,\iota\Phi} = (\iota_E \otimes \operatorname{id}) \circ N_{k,\Phi}` on a CM field.
+* {forward}`TauCeti.CMType.reflexNormBaseChange_mul_complexConjBaseChange`: on $`R`-points of a CM
+  field,
+  $`N_{k,\Phi}(a) \cdot (\iota_E \otimes \operatorname{id})(N_{k,\Phi}(a)) = 1 \otimes \operatorname{Nm}_{R \otimes_{\mathbb{Q}} k / R}(a)`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, Remark 1.24(b), p.16, and Remark 1.25, p.17.
+* J. S. Milne, _Complex Multiplication_, §1, Remark 1.24(b), p.16, and Remark 1.25, p.17.
 -/
 
 public section
@@ -81,10 +93,12 @@ variable {E : Type*} [Field E] [NumberField E] {k : IntermediateField ℚ ℂ}
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
   Algebra.TensorProduct.rightAlgebra
 
-/-- **The representations of a CM type and of its complementary type add up to `k ⊗_ℚ E`.** If
-`V` and `V'` are representations of `E` over `k` with the type traces of `Φ` and `ιΦ`, then
-`V × V'` is isomorphic to `k ⊗_ℚ E`, on which `E` acts through the right factor, by a `k`-linear
-isomorphism intertwining the actions of `E`: both have trace `Tr_{E/ℚ}`. -/
+/-- *The representations of a CM type and of its complementary type add up to
+$`k \otimes_{\mathbb{Q}} E`.* If {lean}`V` and {lean}`V'` are representations of {lean}`E` over
+{lean}`k` with the type traces of {lean}`Φ` and $`\iota\Phi`, then $`V \times V'` is isomorphic to
+$`k \otimes_{\mathbb{Q}} E`, on which {lean}`E` acts through the right factor, by a {lean}`k`-linear
+isomorphism intertwining the actions of {lean}`E`: both have trace
+$`\operatorname{Tr}_{E/\mathbb{Q}}`. -/
 theorem exists_linearEquiv_prod_star (Φ : CMType E)
     {V V' : Type*} [AddCommGroup V] [Module E V] [Module k V] [SMulCommClass E k V]
     [FiniteDimensional k V] [Module ℚ V] [AddCommGroup V'] [Module E V'] [Module k V']
@@ -113,10 +127,10 @@ theorem exists_linearEquiv_prod_star (Φ : CMType E)
   simpa only [RingHom.toRatAlgHom_apply, Module.toModuleEnd_apply,
     DistribSMul.toLinearMap_apply] using he c v
 
-/-- **The reflex norms of a CM type and of its complementary type multiply to the norm.** For a
-CM type `Φ` on a number field `E` and a subfield `k ⊆ ℂ` containing the reflex field,
-`N_{k,Φ}(a) · N_{k,ιΦ}(a) = Nm_{k/ℚ}(a)`. If `k` has infinite degree, both sides are the junk
-value `1`. -/
+/-- *The reflex norms of a CM type and of its complementary type multiply to the norm.* For a CM
+type {lean}`Φ` on a number field {lean}`E` and a subfield $`k \subseteq \mathbb{C}` containing the
+reflex field, $`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = \operatorname{Nm}_{k/\mathbb{Q}}(a)`. If
+{lean}`k` has infinite degree, both sides are the junk value $`1`. -/
 theorem reflexNorm_mul_reflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ k) (a : k) :
     Φ.reflexNorm hk a * (star Φ).reflexNorm (reflexField_star Φ ▸ hk) a =
       algebraMap ℚ E (Algebra.norm ℚ a) := by
@@ -135,11 +149,12 @@ theorem reflexNorm_mul_reflexNorm_star (Φ : CMType E) (hk : Φ.reflexField ≤ 
   have := hV'fin.2 hfin
   rw [hN, hN', ← smulDet_prod, smulDet_congr e he, smulDet_tensorProduct]
 
-/-- **The reflex norms on `R`-points of a CM type and of its complementary type multiply to the
-norm.** For a CM type `Φ` on a number field `E`, a subfield `k ⊆ ℂ` of finite degree containing
-the reflex field and a commutative `ℚ`-algebra `R`,
-`N_{k,Φ}(a) · N_{k,ιΦ}(a) = 1 ⊗ Nm_{R ⊗_ℚ k / R}(a)` in `E ⊗_ℚ R` for `a ∈ k ⊗_ℚ R`, where `a` is
-read in `R ⊗_ℚ k` through `Algebra.TensorProduct.comm`. -/
+/-- *The reflex norms on {lean}`R`-points of a CM type and of its complementary type multiply to the
+norm.* For a CM type {lean}`Φ` on a number field {lean}`E`, a subfield $`k \subseteq \mathbb{C}` of
+finite degree containing the reflex field and a commutative $`\mathbb{Q}`-algebra {lean}`R`,
+$`N_{k,\Phi}(a) \cdot N_{k,\iota\Phi}(a) = 1 \otimes \operatorname{Nm}_{R \otimes_{\mathbb{Q}} k / R}(a)`
+in $`E \otimes_{\mathbb{Q}} R` for $`a \in k \otimes_{\mathbb{Q}} R`, where {lean}`a` is read in
+$`R \otimes_{\mathbb{Q}} k` through {name}`Algebra.TensorProduct.comm`. -/
 theorem reflexNormBaseChange_mul_reflexNormBaseChange_star [FiniteDimensional ℚ k] (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (R : Type*) [CommRing R] [Algebra ℚ R] (a : k ⊗[ℚ] R) :
     Φ.reflexNormBaseChange hk R a * (star Φ).reflexNormBaseChange (reflexField_star Φ ▸ hk) R a =
@@ -155,18 +170,21 @@ theorem reflexNormBaseChange_mul_reflexNormBaseChange_star [FiniteDimensional �
     reflexNormBaseChange_eq_smulDetBaseChange (star Φ) _ R V' hV', ← smulDetBaseChange_prod,
     smulDetBaseChange_congr e he, smulDetBaseChange_tensorProduct]
 
-/-- **Milne's identity for the reflex norm of a CM field.** For a CM type `Φ` on a CM field `E`
-and a subfield `k ⊆ ℂ` containing the reflex field, `N_{k,Φ}(a) · ι_E(N_{k,Φ}(a)) = Nm_{k/ℚ}(a)`,
-where `ι_E` is complex conjugation of `E`. -/
+/-- *Milne's identity for the reflex norm of a CM field.* For a CM type {lean}`Φ` on a CM field
+{lean}`E` and a subfield $`k \subseteq \mathbb{C}` containing the reflex field,
+$`N_{k,\Phi}(a) \cdot \iota_E(N_{k,\Phi}(a)) = \operatorname{Nm}_{k/\mathbb{Q}}(a)`, where
+$`\iota_E` is complex conjugation of {lean}`E`. -/
 theorem reflexNorm_mul_complexConj_reflexNorm [NumberField.IsCMField E] (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (a : k) :
     Φ.reflexNorm hk a * NumberField.IsCMField.complexConj E (Φ.reflexNorm hk a) =
       algebraMap ℚ E (Algebra.norm ℚ a) := by
   rw [← reflexNorm_star_apply_complexConj, reflexNorm_mul_reflexNorm_star]
 
-/-- **The reflex norm on `R`-points of the complementary type.** If a ring automorphism `σ` of a
-number field `E` satisfies `φ ∘ σ = ι ∘ φ` for every complex embedding `φ`, then
-`N_{k,ιΦ}(a) = (σ⁻¹ ⊗ id)(N_{k,Φ}(a))` for `a ∈ k ⊗_ℚ R`, `k` of finite degree. -/
+/-- *The reflex norm on {lean}`R`-points of the complementary type.* If a ring automorphism
+{lean}`σ` of a number field {lean}`E` satisfies $`\varphi \circ \sigma = \iota \circ \varphi` for
+every complex embedding $`\varphi`, then
+$`N_{k,\iota\Phi}(a) = (\sigma^{-1} \otimes \operatorname{id})(N_{k,\Phi}(a))` for
+$`a \in k \otimes_{\mathbb{Q}} R`, {lean}`k` of finite degree. -/
 theorem reflexNormBaseChange_star_apply [FiniteDimensional ℚ k] (Φ : CMType E)
     (hk : Φ.reflexField ≤ k) (σ : E ≃+* E) (hσ : ∀ φ : E →+* ℂ, φ.comp σ.toRingHom = star φ)
     (R : Type*) [CommRing R] [Algebra ℚ R] (a : k ⊗[ℚ] R) :
@@ -188,8 +206,10 @@ theorem reflexNormBaseChange_star_apply [FiniteDimensional ℚ k] (Φ : CMType E
     reflexNormBaseChange_eq_smulDetBaseChange (star Φ) _ R V' hV']
   exact smulDetBaseChange_eq_map_symm_of_map_smul σ.toRatAlgEquiv e he' a
 
-/-- **The reflex norm on `R`-points of the complementary type of a CM field** is the complex
-conjugate of the reflex norm: `N_{k,ιΦ} = (ι_E ⊗ id) ∘ N_{k,Φ}` on `k ⊗_ℚ R`. -/
+/-- *The reflex norm on {lean}`R`-points of the complementary type of a CM field* is the complex
+conjugate of the reflex norm:
+$`N_{k,\iota\Phi} = (\iota_E \otimes \operatorname{id}) \circ N_{k,\Phi}` on
+$`k \otimes_{\mathbb{Q}} R`. -/
 theorem reflexNormBaseChange_star_apply_complexConj [NumberField.IsCMField E]
     [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.reflexField ≤ k) (R : Type*) [CommRing R]
     [Algebra ℚ R] (a : k ⊗[ℚ] R) :
@@ -203,10 +223,11 @@ theorem reflexNormBaseChange_star_apply_complexConj [NumberField.IsCMField E]
   apply (NumberField.IsCMField.complexConj E).injective
   simp
 
-/-- **Milne's identity for the reflex norm of a CM field on `R`-points.** For a CM type `Φ` on a
-CM field `E`, a subfield `k ⊆ ℂ` of finite degree containing the reflex field and a commutative
-`ℚ`-algebra `R`, `N_{k,Φ}(a) · (ι_E ⊗ id)(N_{k,Φ}(a)) = 1 ⊗ Nm_{R ⊗_ℚ k / R}(a)` for
-`a ∈ k ⊗_ℚ R`. -/
+/-- *Milne's identity for the reflex norm of a CM field on {lean}`R`-points.* For a CM type
+{lean}`Φ` on a CM field {lean}`E`, a subfield $`k \subseteq \mathbb{C}` of finite degree containing
+the reflex field and a commutative $`\mathbb{Q}`-algebra {lean}`R`,
+$`N_{k,\Phi}(a) \cdot (\iota_E \otimes \operatorname{id})(N_{k,\Phi}(a)) = 1 \otimes \operatorname{Nm}_{R \otimes_{\mathbb{Q}} k / R}(a)`
+for $`a \in k \otimes_{\mathbb{Q}} R`. -/
 theorem reflexNormBaseChange_mul_complexConjBaseChange [NumberField.IsCMField E]
     [FiniteDimensional ℚ k] (Φ : CMType E) (hk : Φ.reflexField ≤ k) (R : Type*) [CommRing R]
     [Algebra ℚ R] (a : k ⊗[ℚ] R) :

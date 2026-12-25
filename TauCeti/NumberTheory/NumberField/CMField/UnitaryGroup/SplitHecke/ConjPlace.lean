@@ -8,31 +8,39 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Adjoint
 import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Inversion
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.CentralScalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of the split Hecke operators at a place and at its conjugate
 
-Let `w` be a split finite place of a CM field `E` (`conj w ≠ w`), `ρ` a representation of the
-finite adelic unitary group `G_f` of rank `n`, and `T_{w,j}` its Hecke operators at `w`
-(`Representation.splitHeckeOperator`). On vectors spherical at `w`, the operator `T_{conj w, j}` is
-the operator of the inverse double coset `K η_j⁻¹ K` at `w`
-(`Representation.splitHeckeOperator_conjPlace_apply`), and `K η_j⁻¹ K = η_n⁻¹ K η_{n-j} K` with
-`η_n` central, so that `T_{w,n}` acts as `ι_w(η_n)`
-(`Representation.splitHeckeOperator_apply_of_le`). This gives the inversion formula
-`T_{conj w, j} = T_{w,n}⁻¹ T_{w,n-j}`, in the form `T_{w,n} T_{conj w, j} = T_{w,n-j}`, which needs
-no inverse.
+Let $`w` be a split finite place of a CM field $`E` ($`\operatorname{conj}(w) \ne w`), $`\rho` a
+representation of the finite adelic unitary group $`G_f` of rank $`n`, and $`T_{w,j}` its Hecke
+operators at $`w` ({name}`Representation.splitHeckeOperator`). On vectors spherical at $`w`, the
+operator $`T_{\operatorname{conj}(w), j}` is the operator of the inverse double coset
+$`K \eta_j^{-1} K` at $`w` ({name}`Representation.splitHeckeOperator_conjPlace_apply`), and
+$`K \eta_j^{-1} K = \eta_n^{-1} K \eta_{n-j} K` with $`\eta_n` central, so that $`T_{w,n}` acts as
+$`\iota_w(\eta_n)` ({name}`Representation.splitHeckeOperator_apply_of_le`). This gives the inversion
+formula $`T_{\operatorname{conj}(w), j} = T_{w,n}^{-1} T_{w,n-j}`, in the form
+$`T_{w,n} T_{\operatorname{conj}(w), j} = T_{w,n-j}`, which needs no inverse.
 
 ## Main results
 
-* `Representation.splitHeckeOperator_conjPlace_apply_eq_inv`:
-  `T_{conj w, j} = ρ(ι_w(η_n))⁻¹ T_{w,n-j}`.
-* `Representation.splitHeckeOperator_apply_conjPlace_apply`: `T_{w,n} T_{conj w, j} = T_{w,n-j}`.
+* {forward}`Representation.splitHeckeOperator_conjPlace_apply_eq_inv`:
+  $`T_{\operatorname{conj}(w), j} = \rho(\iota_w(\eta_n))^{-1} T_{w,n-j}`.
+* {forward}`Representation.splitHeckeOperator_apply_conjPlace_apply`:
+  $`T_{w,n} T_{\operatorname{conj}(w), j} = T_{w,n-j}`.
 
 ## Attribution
 
-Adapted from `New.Selmer.coeff_zero_mul_coeff_star` of grh-lean
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from [`New.Selmer.coeff_zero_mul_coeff_star`][grhlean-313] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-313]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean#L313
 -/
 
 public section
@@ -47,9 +55,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
   {ρ : Representation A (finiteAdelicUnitaryGroup E (Fin n)) W} {v : W}
 
-/-- **Inversion of the Hecke operators at `conj w`.** On vectors spherical at `w`,
-`T_{conj w, j} = ρ(ι_w(η_n))⁻¹ ∘ T_{w, n-j}`, where `η_n = diag(π, …, π)` for the image `π` of a
-uniformizer `ϖ` of `E_w`. -/
+/-- *Inversion of the Hecke operators at $`\operatorname{conj}(w)`.* On vectors spherical at
+{lean}`w`, $`T_{\operatorname{conj}(w), j} = \rho(\iota_w(\eta_n))^{-1} \circ T_{w, n-j}`, where
+$`\eta_n = \operatorname{diag}(\pi, \ldots, \pi)` for the image {lean}`π` of a uniformizer {lean}`ϖ`
+of $`E_w`. -/
 theorem splitHeckeOperator_conjPlace_apply_eq_inv {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) (hv : v ∈ ρ.splitSphericalVectors w hw)
@@ -62,7 +71,8 @@ theorem splitHeckeOperator_conjPlace_apply_eq_inv {ϖ : w.adicCompletionIntegers
   exact doubleCosetOperator_inv_minusculeDiag_apply _ π j
     ((mem_splitSphericalVectors_iff_mem_weightSpace hw).1 hv)
 
-/-- **`T_{w,n} ∘ T_{conj w, j} = T_{w, n-j}`** on vectors spherical at `w`. -/
+/-- *$`T_{w,n} \circ T_{\operatorname{conj}(w), j} = T_{w, n-j}`* on vectors spherical at {lean}`w`.
+-/
 theorem splitHeckeOperator_apply_conjPlace_apply (hv : v ∈ ρ.splitSphericalVectors w hw)
     (j : ℕ) :
     ρ.splitHeckeOperator w hw n

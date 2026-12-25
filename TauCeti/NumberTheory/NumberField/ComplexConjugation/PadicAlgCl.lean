@@ -9,13 +9,15 @@ public import Mathlib.NumberTheory.Padics.Complex
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.AlgebraicClosure
 import TauCeti.NumberTheory.Padics.Cardinality
 
+set_option doc.verso true
+
 /-!
 # Extension of complex conjugations to p-adic algebraic closures
 
 A complex conjugation of a countable characteristic-zero field extends along an embedding
-into an algebraically closed algebraic extension of `ℚ_p`: extend the complex embedding
+into an algebraically closed algebraic extension of $`\mathbb{Q}_p`: extend the complex embedding
 realizing the conjugation to a field isomorphism and conjugate the complex involution
-through that isomorphism. This applies in particular to `PadicAlgCl p`.
+through that isomorphism. This applies in particular to {name}`PadicAlgCl` at $`p`.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.NumberField
 variable {p : ℕ} [Fact p.Prime]
 
 /-- Every complex conjugation on a countable field of characteristic zero extends along
-an embedding into an algebraically closed algebraic extension of `ℚ_p` to a
+an embedding into an algebraically closed algebraic extension of $`\mathbb{Q}_p` to a
 complex conjugation of that extension. -/
 theorem exists_mem_complexConjugations_forall_apply_eq
     (E : Type*) [Field E] [IsAlgClosed E] [Algebra ℚ_[p] E] [Algebra.IsAlgebraic ℚ_[p] E]

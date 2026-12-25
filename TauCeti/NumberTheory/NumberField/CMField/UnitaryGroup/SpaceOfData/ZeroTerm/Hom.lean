@@ -21,76 +21,98 @@ import TauCeti.NumberTheory.NumberField.Global.Adeles.Haar.Prod
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data.AdelicChar
 import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed models of spaces of maps with a split source or target
 
-Let `D = (k, l, ι)` be an isotropic splitting of a framed hermitian space `V = (J, x)` of signs `s`
-on `n` over `V₀ = (J₀, x₀)` of signs `s₀` on `n₀`, along `p`, and let `T = (J_T, x_T)` be a
-framed hermitian space of signs `s′` on `n′`. The splitting induces a splitting of the space of
-maps `Hom(V, T)` over `Hom(V₀, T)` (`TauCeti.IsotropicSplitting.homSource`), whose adelic vectors
-are adelic `n′ × n` matrices (`TauCeti.adelicUncurry`). We write `yk`, `yι` and `yl` for the
-products of an adelic `n′ × n` matrix `y` with the adelic frames `x⁻¹ k`, `x⁻¹ ι x₀` and `x⁻¹ l`
-of `D`. The **matrix slice** `f[X]` of `f ∈ 𝒮(Hom(V, T))` at an adelic `n′ × p` matrix `X` is the
-slice of the induced splitting at the vector `x_T X`, that is the zero term of `ϱ(X kCoord x) f`.
-The splitting also induces a splitting of `Hom(T, V)` over `Hom(T, V₀)`
-(`TauCeti.IsotropicSplitting.homTarget`).
+Let $`D = (k, l, \iota)` be an isotropic splitting of a framed hermitian space $`V = (J, x)` of
+signs $`s` on $`n` over $`V_0 = (J_0, x_0)` of signs $`s_0` on $`n_0`, along $`p`, and let
+$`T = (J_T, x_T)` be a framed hermitian space of signs $`s'` on $`n'`. The splitting induces a
+splitting of the space of maps $`\operatorname{Hom}(V, T)` over $`\operatorname{Hom}(V_0, T)`
+({name}`TauCeti.IsotropicSplitting.homSource`), whose adelic vectors are adelic $`n' \times n`
+matrices ({name}`TauCeti.adelicUncurry`). We write $`yk`, $`y\iota` and $`yl` for the products of an
+adelic $`n' \times n` matrix $`y` with the adelic frames $`x^{-1} k`, $`x^{-1} \iota x_0` and
+$`x^{-1} l` of $`D`. The *matrix slice* $`f[X]` of $`f \in \mathcal{S}(\operatorname{Hom}(V, T))` at
+an adelic $`n' \times p` matrix $`X` is the slice of the induced splitting at the vector $`x_T X`,
+that is the zero term of $`\varrho(X \operatorname{kCoord} x) f`. The splitting also induces a
+splitting of $`\operatorname{Hom}(T, V)` over $`\operatorname{Hom}(T, V_0)`
+({name}`TauCeti.IsotropicSplitting.homTarget`).
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.homSlice`: the matrix slices `f ↦ f[X]`.
+* {forward}`TauCeti.IsotropicSplitting.homSlice`: the matrix slices $`f \mapsto f[X]`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.homSlice_eq_slice_adelicMulVec`: the matrix slice at `X` is the
-  slice of the induced splitting at `t^{-*} X`, where `t = (x_T⁻¹)* ⊗ 1` is the point to which the
-  induced splitting of a base-adapted `D` is adapted.
-* `TauCeti.IsotropicSplitting.homSlice_zero`: the matrix slice at `0` is the zero term.
-* `TauCeti.IsotropicSplitting.hasSum_apply_homSlice`: the theta expansion
-  `θ(f) = ∑_{ξ ∈ M_{n′×p}(E)} θ₀(f[x_T⁻¹ ξ])`.
-* `TauCeti.IsotropicSplitting.zeroTerm_homSource_swap`: the zero term of `Hom(V, T)` for the
-  splitting of `V` with `k` and `l` exchanged is the zero term of the induced splitting with `k`
-  and `l` exchanged.
-* `TauCeti.IsotropicSplitting.measureReal_smul_zeroTerm_homSource_swap`: that zero term is the
-  integral of the matrix slices, `ν(𝓕) · ev(f) = ∫ f[x] dν(x)` for a Haar measure `ν` on
-  `𝔸^{n′ × p}` and a fundamental domain `𝓕` of `E^{n′ × p}`.
-* `TauCeti.IsotropicSplitting.homSlice_dataHeisenbergRep`: the law of the matrix slices under the
-  Heisenberg operators, `(ϱ(y) f)[X] = ψ(½ j · tr((yl)* ε′ (2X + yk))) · ϱ(yι) f[X + yk]`, the phase
-  being the Heisenberg datum of the signs `(i, c) ↦ s′_i` on `𝔸^{n′ × p}`.
-* `TauCeti.IsotropicSplitting.zeroTerm_homSource_pairWeilRep_of_smul_kVec`: if `g` acts on the
-  `k`-vectors of `D` by `m` with `d = det m` and on the core vectors by `g₀` modulo `k`-vectors,
-  then for the pair Weil representations of the characters `(a υ₁^p, b)` and `(a, b)`
-  `(ω(g, h) f)_k = b_{n′}(d)⁻¹ |d|^{n′/2} ω₀(g₀, h) f_k`, where `b_{n′} = b υ^{-n′}` is the rank
-  twist of the base change of `b`.
-* `TauCeti.IsotropicSplitting.pairCharacter_mul_inv_adelicChar_of_det_eq`: the character
-  identity behind it, for `det g = (d / conj d) det g₀`.
-* `TauCeti.IsotropicSplitting.zeroTerm_homTarget_pairWeilRep_of_smul_kVec`: under the same
-  hypotheses, on `Hom(T, V)`, for the pair Weil representations of the characters `(a, b υ₁^p)`
-  and `(a, b)`, `(ω(h, g) f)_k = a_{n′}(d) |d|^{n′/2} ω₀(h, g₀) f_k`, with
-  `pairCharacter_mul_inv_adelicChar_of_det_eq_right` the character identity behind it.
-* `TauCeti.IsotropicSplitting.homSlice_pairWeilRep`: the matrix slice `(ω(g, h) f)[X]` is the
-  zero term of `ω(g, h) ϱ(h⁻¹ X kCoord x g) f`.
-* `TauCeti.IsotropicSplitting.homSlice_pairWeilRep_adelicLevi`: the Levi law of the matrix slices,
-  `(ω_{a υ₁^p, b}(m(m, g₀), h) f)[X] = b_{n′}(d)⁻¹ |d|^{n′/2} ω₀(g₀, h)(f[h⁻¹ X m])`.
-* `TauCeti.IsotropicSplitting.zeroTerm_homSource_pairWeilRep_adelicUnipotent`: the zero term of
-  `Hom(V, T)` is invariant under the unipotent elements `n(c, z)`.
+* {forward}`TauCeti.IsotropicSplitting.homSlice_eq_slice_adelicMulVec`: the matrix slice at $`X` is
+  the slice of the induced splitting at $`t^{-\cdot} X`, where $`t = (x_T^{-1})^* \otimes 1` is the
+  point to which the induced splitting of a base-adapted $`D` is adapted.
+* {forward}`TauCeti.IsotropicSplitting.homSlice_zero`: the matrix slice at $`0` is the zero term.
+* {forward}`TauCeti.IsotropicSplitting.hasSum_apply_homSlice`: the theta expansion
+  $`\theta(f) = \sum_{\xi \in M_{n' \times p}(E)} \theta_0(f[x_T^{-1} \xi])`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_homSource_swap`: the zero term of
+  $`\operatorname{Hom}(V, T)` for the splitting of $`V` with $`k` and $`l` exchanged is the zero
+  term of the induced splitting with $`k` and $`l` exchanged.
+* {forward}`TauCeti.IsotropicSplitting.measureReal_smul_zeroTerm_homSource_swap`: that zero term is
+  the integral of the matrix slices,
+  $`\nu(\mathcal{F}) \cdot \operatorname{ev}(f) = \int f[x] \, d\nu(x)` for a Haar measure $`\nu` on
+  $`\mathbb{A}^{n' \times p}` and a fundamental domain $`\mathcal{F}` of $`E^{n' \times p}`.
+* {forward}`TauCeti.IsotropicSplitting.homSlice_dataHeisenbergRep`: the law of the matrix slices
+  under the Heisenberg operators,
+  $`(\varrho(y) f)[X] = \psi(\tfrac{1}{2} j \cdot \operatorname{tr}((yl)^* \varepsilon' (2X + yk))) \cdot \varrho(y\iota) f[X + yk]`,
+  the phase being the Heisenberg datum of the signs $`(i, c) \mapsto s'_i` on
+  $`\mathbb{A}^{n' \times p}`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_homSource_pairWeilRep_of_smul_kVec`: if $`g` acts on
+  the $`k`-vectors of $`D` by $`m` with $`d = \det m` and on the core vectors by $`g_0` modulo
+  $`k`-vectors, then for the pair Weil representations of the characters $`(a \upsilon_1^p, b)` and
+  $`(a, b)` $`(\omega(g, h) f)_k = b_{n'}(d)^{-1} |d|^{n'/2} \omega_0(g_0, h) f_k`, where
+  $`b_{n'} = b \upsilon^{-n'}` is the rank twist of the base change of $`b`.
+* {forward}`TauCeti.IsotropicSplitting.pairCharacter_mul_inv_adelicChar_of_det_eq`: the character
+  identity behind it, for $`\det g = (d / \operatorname{conj} d) \det g_0`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_homTarget_pairWeilRep_of_smul_kVec`: under the same
+  hypotheses, on $`\operatorname{Hom}(T, V)`, for the pair Weil representations of the characters
+  $`(a, b \upsilon_1^p)` and $`(a, b)`,
+  $`(\omega(h, g) f)_k = a_{n'}(d) |d|^{n'/2} \omega_0(h, g_0) f_k`, with
+  {forward (full := TauCeti.IsotropicSplitting.pairCharacter_mul_inv_adelicChar_of_det_eq_right)}`pairCharacter_mul_inv_adelicChar_of_det_eq_right`
+  the character identity behind it.
+* {forward}`TauCeti.IsotropicSplitting.homSlice_pairWeilRep`: the matrix slice
+  $`(\omega(g, h) f)[X]` is the zero term of
+  $`\omega(g, h) \varrho(h^{-1} X \operatorname{kCoord} x g) f`.
+* {forward}`TauCeti.IsotropicSplitting.homSlice_pairWeilRep_adelicLevi`: the Levi law of the matrix
+  slices,
+  $`(\omega_{a \upsilon_1^p, b}(m(m, g_0), h) f)[X] = b_{n'}(d)^{-1} |d|^{n'/2} \omega_0(g_0, h)(f[h^{-1} X m])`.
+* {forward}`TauCeti.IsotropicSplitting.zeroTerm_homSource_pairWeilRep_adelicUnipotent`: the zero
+  term of $`\operatorname{Hom}(V, T)` is invariant under the unipotent elements $`n(c, z)`.
 
 ## References
 
-Ported from `New.Space.Splitting.homSlice`, `New.Space.Splitting.homSlice_eq_slice`,
-`New.Space.Splitting.hasSum_theta_homSlice`, `New.Space.Splitting.homSlice_rho`,
-`New.Space.Splitting.homSource_zeroTerm_pairWeil`,
-`New.Space.Splitting.homTarget_zeroTerm_pairWeil`, `New.Space.Splitting.homSlice_levi`, the
-zero term invariance step of `New.Space.Splitting.homSlice_radicalElement` and the first step of
-`New.Space.Splitting.symm_homSource_zeroTerm_eq_integral` in
-`src/Lib/Weil/DualPair/MixedModel.lean`, and from `New.Exchange.homSlice_eq_adapted_slice` in
-`src/Lib/Weil/MixedModel/AdaptedSplitting.lean`, of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). The source fixes `θ` to be the theta
-functional; here `θ` is any lattice invariant form, and the measures are those of
-`TauCeti.IsotropicSplitting.zeroTerm`. The source integrates against the Haar measure for which
-`E^{n′ × p}` has covolume one; here `ν` is any Haar measure and its covolume `ν(𝓕)` appears as a
-factor.
+Ported from the source's definition of the matrix slice, the source's lemma identifying the matrix
+slice with a slice, the source's theta expansion over the matrix slices, the source's Heisenberg law
+of the matrix slices, [homSource\_zeroTerm\_pairWeil][MixedModel-309],
+[homTarget\_zeroTerm\_pairWeil][MixedModel-346], [homSlice\_levi][MixedModel-384], the zero term
+invariance step of [homSlice\_radicalElement][MixedModel-419] and the first step of the
+source's integral formula for the exchanged zero term in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel], and from the source's lemma identifying the
+matrix slice with the adapted slice in
+[src/Lib/Weil/MixedModel/AdaptedSplitting.lean][AdaptedSplitting], of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). The source fixes $`\theta` to be the theta functional; here
+$`\theta` is any lattice invariant form, and the measures are those of
+{name}`TauCeti.IsotropicSplitting.zeroTerm`. The source integrates against the Haar measure for
+which $`E^{n' \times p}` has covolume one; here $`\nu` is any Haar measure and its covolume
+$`\nu(\mathcal{F})` appears as a factor.
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[AdaptedSplitting]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/AdaptedSplitting.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[MixedModel-309]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L309
+[MixedModel-346]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L346
+[MixedModel-384]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L384
+[MixedModel-419]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L419
 -/
 
 public section
@@ -120,24 +142,25 @@ variable {Φ : CMType E} (W : WeilData Φ)
     (FramedHermitianSpace.standard E (n' × p)).rationalVectors.range))
   (θ : W.spaceOfData (pairSigns s' s) →L[ℂ] ℂ) (θ₀ : W.spaceOfData (pairSigns s' s₀) →L[ℂ] ℂ)
 
-/-- The **matrix slice** `f ↦ f[X]` of `Hom(V, T)` at an adelic `n′ × p` matrix `X`: the slice of
-the induced splitting `TauCeti.IsotropicSplitting.homSource` at the vector `x_T X`, that is the
-zero term of `ϱ(X kCoord x) f` (`TauCeti.IsotropicSplitting.homSlice_apply`). -/
+/-- The *matrix slice* $`f \mapsto f[X]` of $`\operatorname{Hom}(V, T)` at an adelic $`n' \times p`
+matrix {lean}`X`: the slice of the induced splitting {name}`TauCeti.IsotropicSplitting.homSource` at
+the vector $`x_T X`, that is the zero term of $`\varrho(X \operatorname{kCoord} x) f`
+({forward}`TauCeti.IsotropicSplitting.homSlice_apply`). -/
 def homSlice (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     W.spaceOfData (pairSigns s' s) →L[ℂ] W.spaceOfData (pairSigns s' s₀) :=
   (D.homSource T).slice W μ θ θ₀ (adelicUncurry E n' p
     ((T.frame.1 : Matrix n' n' _) * X.1, (T.frame.2 : Matrix n' n' _) * X.2))
 
-/-- The matrix slice at `X` is the slice of the induced splitting at the vector `x_T X`. -/
+/-- The matrix slice at {lean}`X` is the slice of the induced splitting at the vector $`x_T X`. -/
 theorem homSlice_def (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     D.homSlice T W μ θ θ₀ X = (D.homSource T).slice W μ θ θ₀ (adelicUncurry E n' p
       ((T.frame.1 : Matrix n' n' _) * X.1, (T.frame.2 : Matrix n' n' _) * X.2)) :=
   (rfl)
 
-/-- **The matrix slice is the slice at the scaled vector**: `f[X]` is the slice of the induced
-splitting at `t^{−*} X`, for the scaling `t = (x_T*)⁻¹ ⊗ 1`
-(`TauCeti.FramedHermitianSpace.homScaling`), to which `1` is adapted when the splitting of `V` is
-base-adapted (`TauCeti.IsotropicSplitting.isAdapted_homSource`). -/
+/-- *The matrix slice is the slice at the scaled vector*: $`f[X]` is the slice of the induced
+splitting at $`t^{-\cdot} X`, for the scaling $`t = (x_T^*)^{-1} \otimes 1`
+({name}`TauCeti.FramedHermitianSpace.homScaling`), to which $`1` is adapted when the splitting of
+{lean}`V` is base-adapted ({name}`TauCeti.IsotropicSplitting.isAdapted_homSource`). -/
 theorem homSlice_eq_slice_adelicMulVec
     (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     D.homSlice T W μ θ θ₀ X = (D.homSource T).slice W μ θ θ₀ (Prod.adelicMulVec
@@ -149,7 +172,7 @@ theorem homSlice_eq_slice_adelicMulVec
     conjTranspose_conjTranspose, conjTranspose_conjTranspose, conjTranspose_one, conjTranspose_one,
     ← adelicUncurry_mul]
 
-/-- The matrix slice at `X` is the zero term of `ϱ(X kCoord x) f`. -/
+/-- The matrix slice at {lean}`X` is the zero term of $`\varrho(X \operatorname{kCoord} x) f`. -/
 theorem homSlice_apply (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E])
     (f : W.spaceOfData (pairSigns s' s)) :
     D.homSlice T W μ θ θ₀ X f = (D.homSource T).zeroTerm W μ θ θ₀
@@ -158,14 +181,15 @@ theorem homSlice_apply (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p �
           X.2 * (D.kCoord.map (algebraMap E _) * (V.frame.2 : Matrix n n _)))) f) := by
   rw [homSlice_def, slice_apply, homSource_lVec]
 
-/-- The matrix slice at `0` is the zero term of the induced splitting of `Hom(V, T)`. -/
+/-- The matrix slice at $`0` is the zero term of the induced splitting of
+$`\operatorname{Hom}(V, T)`. -/
 @[simp]
 theorem homSlice_zero : D.homSlice T W μ θ θ₀ 0 = (D.homSource T).zeroTerm W μ θ θ₀ := by
   rw [homSlice_def, Prod.fst_zero, Prod.snd_zero, Matrix.mul_zero, Matrix.mul_zero,
     Prod.mk_zero_zero, map_zero, slice_zero]
 
-/-- The matrix slice at `x_T⁻¹ ξ`, for a rational matrix `ξ`, is the slice of the induced
-splitting at the rational vector of `ξ`. -/
+/-- The matrix slice at $`x_T^{-1} \xi`, for a rational matrix {lean}`ξ`, is the slice of the
+induced splitting at the rational vector of {lean}`ξ`. -/
 theorem homSlice_inv_frame_mul_map (ξ : Matrix n' p E) :
     D.homSlice T W μ θ θ₀ (((T.frame.1⁻¹ : GL n' _) : Matrix n' n' _) * ξ.map (algebraMap E _),
         ((T.frame.2⁻¹ : GL n' _) : Matrix n' n' _) * ξ.map (algebraMap E _)) =
@@ -186,11 +210,12 @@ variable [IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
   (h₇ : IsPrimitiveRoot ζ₇ 7) (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The theta value is the sum of the theta values of the rational matrix slices**:
-`θ(f) = ∑_{ξ ∈ M_{n′×p}(E)} θ₀(f[x_T⁻¹ ξ])`. Here `E` contains primitive fourth and seventh roots
-of unity, `θ` is invariant under the rational vectors of `Hom(V, T)`, `θ₀` is a theta functional
-of `Hom(V₀, T)` for a right-invariant probability measure on its core quotient, and the slices are
-taken against a right-invariant probability measure `μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The theta value is the sum of the theta values of the rational matrix slices*:
+$`\theta(f) = \sum_{\xi \in M_{n' \times p}(E)} \theta_0(f[x_T^{-1} \xi])`. Here {lean}`E` contains
+primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the rational vectors of
+$`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of $`\operatorname{Hom}(V_0, T)` for a
+right-invariant probability measure on its core quotient, and the slices are taken against a
+right-invariant probability measure {lean}`μ` on $`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem hasSum_apply_homSlice (f : W.spaceOfData (pairSigns s' s)) :
     HasSum (fun ξ : Matrix n' p E ↦ θ₀ (D.homSlice T W μ θ θ₀
       (((T.frame.1⁻¹ : GL n' _) : Matrix n' n' _) * ξ.map (algebraMap E _),
@@ -199,12 +224,14 @@ theorem hasSum_apply_homSlice (f : W.spaceOfData (pairSigns s' s)) :
     (D.homSource T).hasSum_apply_slice_adelicUncurry_map W μ hθ h₄ h₇ hθ₀ f
 
 include hθ h₄ h₇ hθ₀ in
-/-- **Exchanging the frames commutes with inducing the splitting**: the zero term of `Hom(V, T)`
-for the splitting of `V` with `k` and `l` exchanged is the zero term of the induced splitting with
-`k` and `l` exchanged. Here `E` contains primitive fourth and seventh roots of unity, `θ` is
-invariant under the rational vectors of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)`
-for a right-invariant probability measure on its core quotient, and the zero terms are taken
-against a right-invariant probability measure `μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *Exchanging the frames commutes with inducing the splitting*: the zero term of
+$`\operatorname{Hom}(V, T)` for the splitting of {lean}`V` with {name}`k` and {name}`l` exchanged is
+the zero term of the induced splitting with {name}`k` and {name}`l` exchanged. Here {lean}`E`
+contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the rational
+vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a right-invariant probability measure on its core quotient, and
+the zero terms are taken against a right-invariant probability measure {lean}`μ` on
+$`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem zeroTerm_homSource_swap :
     (D.swap.homSource T).zeroTerm W μ θ θ₀ = (D.homSource T).swap.zeroTerm W μ θ θ₀ := by
   refine (D.homSource T).swap.zeroTerm_eq_of_ι_eq W μ μ hθ h₄ h₇ hθ₀ ?_ ?_
@@ -227,16 +254,19 @@ variable [μ.IsAddHaarMeasure] [IsProbabilityMeasure μ]
   {𝓕 : Set ((n' × p → InfiniteAdeleRing E) × (n' × p → 𝔸ᶠ[E]))}
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The exchanged zero term is the integral of the matrix slices**: the zero term `ev` of
-`Hom(V, T)` for the splitting of `V` with `k` and `l` exchanged satisfies
-`ν(𝓕) · ev(f) = ∫ f[x] dν(x)`, the integral running over adelic `n′ × p` matrices `x`, read
-as vectors of `𝔸^{n′ × p}`. Here `ν` is a Haar measure on `𝔸^{n′ × p}`, `𝓕` is a fundamental
-domain of the rational vectors `E^{n′ × p}` (one exists by
-`TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`), `E`
-contains primitive fourth and seventh roots of unity, `θ` is invariant under the rational vectors
-of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)` for a right-invariant probability
-measure on its core quotient, and the zero terms are taken against the Haar probability measure
-`μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The exchanged zero term is the integral of the matrix slices*: the zero term
+$`\operatorname{ev}` of $`\operatorname{Hom}(V, T)` for the splitting of {lean}`V` with {name}`k`
+and {name}`l` exchanged satisfies
+$`\nu(\mathcal{F}) \cdot \operatorname{ev}(f) = \int f[x] \, d\nu(x)`, the integral running over
+adelic $`n' \times p` matrices $`x`, read as vectors of $`\mathbb{A}^{n' \times p}`. Here {lean}`ν`
+is a Haar measure on $`\mathbb{A}^{n' \times p}`, {lean}`𝓕` is a fundamental domain of the rational
+vectors $`E^{n' \times p}` (one exists by
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors.FundamentalDomain")}`TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`),
+{lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant under the
+rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a right-invariant probability measure on its core quotient, and
+the zero terms are taken against the Haar probability measure {lean}`μ` on
+$`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem measureReal_smul_zeroTerm_homSource_swap
     (h𝓕 : IsAddFundamentalDomain
       (FramedHermitianSpace.standard E (n' × p)).rationalVectors.range.op 𝓕 ν)
@@ -273,13 +303,14 @@ variable {Φ : CMType E} (W : WeilData Φ)
   (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ hθ₀ in
-/-- **The Heisenberg law of the matrix slices**: for an adelic `n′ × n` matrix `y`, with
-`yk = y x⁻¹ k`, `yι = y x⁻¹ ι x₀` and `yl = y x⁻¹ l`,
-`(ϱ(y) f)[X] = ψ(½ j · tr((yl)* ε′ (2X + yk))) · ϱ(yι) f[X + yk]`, the phase being the Heisenberg
-datum of the signs `(i, c) ↦ s′_i` on `𝔸^{n′ × p}`. Here `θ` is invariant under the rational
-vectors of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)` for a finite right-invariant
-measure on its core quotient, and the slices are taken against a right-invariant measure `μ` on
-`𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The Heisenberg law of the matrix slices*: for an adelic $`n' \times n` matrix $`y`, with
+$`yk = y x^{-1} k`, $`y\iota = y x^{-1} \iota x_0` and $`yl = y x^{-1} l`,
+$`(\varrho(y) f)[X] = \psi(\tfrac{1}{2} j \cdot \operatorname{tr}((yl)^* \varepsilon' (2X + yk))) \cdot \varrho(y\iota) f[X + yk]`,
+the phase being the Heisenberg datum of the signs $`(i, c) \mapsto s'_i` on
+$`\mathbb{A}^{n' \times p}`. Here {lean}`θ` is invariant under the rational vectors of
+$`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of $`\operatorname{Hom}(V_0, T)` for a
+finite right-invariant measure on its core quotient, and the slices are taken against a
+right-invariant measure {lean}`μ` on $`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem homSlice_dataHeisenbergRep (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E])
     (Y : Matrix n' n (InfiniteAdeleRing E) × Matrix n' n 𝔸ᶠ[E])
     (f : W.spaceOfData (pairSigns s' s)) :
@@ -347,12 +378,14 @@ variable {Φ : CMType E} (W : WeilData Φ)
   (a b : normOneAutomorphicCharacters E)
 
 omit [DecidableEq p] in
-/-- **The characters of the pair on the stabiliser of `k`**: if `det g = (d / conj d) det g₀` for an
-idele `d`, then for every `h ∈ G(s′)` the character of `(a υ_1^{|p|}, b)` at `(g, h)`, divided by
-`χ_𝔸((det h)^{|p|} conj(d)^{|n′|})` with `χ_𝔸 = υ |·|^{−1/2}`, is
-`b_{|n′|}(d)⁻¹ · |d|^{|n′|/2}` times the character of `(a, b)` at `(g₀, h)`, where `υ_1` is the
-restriction of the splitting character `υ` to the norm-one ideles and
-`b_{|n′|} = b(· / conj ·) υ^{−|n′|}`. -/
+/-- *The characters of the pair on the stabiliser of {name}`k`*: if
+$`\det g = (d / \operatorname{conj} d) \det g_0` for an idele {lean}`d`, then for every
+$`h \in G(s')` the character of $`(a \upsilon_1^{|p|}, b)` at $`(g, h)`, divided by
+$`\chi_{\mathbb{A}}((\det h)^{|p|} \operatorname{conj}(d)^{|n'|})` with
+$`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}`, is $`b_{|n'|}(d)^{-1} \cdot |d|^{|n'|/2}` times the
+character of $`(a, b)` at $`(g_0, h)`, where $`\upsilon_1` is the restriction of the splitting
+character {name}`υ` to the norm-one ideles and
+$`b_{|n'|} = b(\cdot / \operatorname{conj} \cdot) \upsilon^{-|n'|}`. -/
 theorem pairCharacter_mul_inv_adelicChar_of_det_eq {g : adelicUnitaryGroup E s}
     {g₀ : adelicUnitaryGroup E s₀} {d : IdeleGroup (𝓞 E) E}
     (hg : adelicUnitaryGroup.det E s g = ideleDivConj d * adelicUnitaryGroup.det E s₀ g₀)
@@ -381,16 +414,19 @@ theorem pairCharacter_mul_inv_adelicChar_of_det_eq {g : adelicUnitaryGroup E s}
   field_simp
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term of `Hom(V, T)` under the stabiliser of `k`**: if `g ∈ G(s)` maps the adelic
-frame `k` to `k m`, that is `g (x⁻¹ k v) = x⁻¹ k (m v)` for all `v`, with `m ∈ GL_p(𝔸)`, and acts
-on the core modulo `k` by `g₀`, then for every `h ∈ G(s′)`
-`ev(ω_{a υ_1^{|p|}, b}(g, h) f) = b_{|n′|}(d)⁻¹ · |d|^{|n′|/2} · ω_{a,b}(g₀, h) ev(f)`,
-where `ev` is the zero term of the induced splitting of `Hom(V, T)`, `d` is the idele
-`(det m_∞, det m_f)`, `υ_1` is the restriction of the splitting character `υ` to the norm-one
-ideles and `b_{|n′|} = b(· / conj ·) υ^{−|n′|}`. Here `θ` is invariant under the rational vectors
-of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)` for a finite right-invariant measure
-on its core quotient, `μ` is a right-invariant measure on `𝔸^{n′ × p} / E^{n′ × p}` and `E`
-contains primitive fourth and seventh roots of unity. -/
+/-- *The zero term of $`\operatorname{Hom}(V, T)` under the stabiliser of {name}`k`*: if
+$`g \in G(s)` maps the adelic frame {name}`k` to $`k m`, that is $`g(x^{-1} k v) = x^{-1} k (m v)`
+for all $`v`, with $`m \in \operatorname{GL}_p(\mathbb{A})`, and acts on the core modulo {name}`k`
+by {lean}`g₀`, then for every $`h \in G(s')`
+$`\operatorname{ev}(\omega_{a \upsilon_1^{|p|}, b}(g, h) f) = b_{|n'|}(d)^{-1} \cdot |d|^{|n'|/2} \cdot \omega_{a,b}(g_0, h) \operatorname{ev}(f)`,
+where $`\operatorname{ev}` is the zero term of the induced splitting of $`\operatorname{Hom}(V, T)`,
+$`d` is the idele $`(\det m_{\infty}, \det m_f)`, $`\upsilon_1` is the restriction of the splitting
+character {name}`υ` to the norm-one ideles and
+$`b_{|n'|} = b(\cdot / \operatorname{conj} \cdot) \upsilon^{-|n'|}`. Here {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core quotient, {lean}`μ`
+is a right-invariant measure on $`\mathbb{A}^{n' \times p} / E^{n' \times p}` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_homSource_pairWeilRep_of_smul_kVec {g : adelicUnitaryGroup E s}
     {m : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} {g₀ : adelicUnitaryGroup E s₀}
     (hk : ∀ v, g • D.kVec v =
@@ -427,9 +463,10 @@ theorem zeroTerm_homSource_pairWeilRep_of_smul_kVec {g : adelicUnitaryGroup E s}
   exact pairCharacter_mul_inv_adelicChar_of_det_eq W a b (D.det_eq_of_smul_kVec hk hcore) h
 
 omit [μ.IsAddRightInvariant] in
-/-- **The matrix slices of a translate**: for `(g, h) ∈ G(s) × G(s′)`, the matrix slice
-`(ω_{a,b}(g, h) f)[X]` is the zero term of the induced splitting of `Hom(V, T)` at
-`ω_{a,b}(g, h) ϱ(h⁻¹ X kCoord x g) f`. -/
+/-- *The matrix slices of a translate*: for $`(g, h) \in G(s) \times G(s')`, the matrix slice
+$`(\omega_{a,b}(g, h) f)[X]` is the zero term of the induced splitting of
+$`\operatorname{Hom}(V, T)` at $`\omega_{a,b}(g, h) \varrho(h^{-1} X \operatorname{kCoord} x g) f`.
+-/
 theorem homSlice_pairWeilRep (g : adelicUnitaryGroup E s) (h : adelicUnitaryGroup E s')
     (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E])
     (f : W.spaceOfData (pairSigns s' s)) :
@@ -461,14 +498,16 @@ theorem homSlice_pairWeilRep (g : adelicUnitaryGroup E s) (h : adelicUnitaryGrou
   simp only [map_smul, ← dataWeilRep_dataHeisenbergRep]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The Levi law of the matrix slices of `Hom(V, T)`**: for the adelic Levi element `m(m, g₀)`
-and `h ∈ G(s′)`, `(ω_{a υ_1^{|p|}, b}(m(m, g₀), h) f)[X]` is
-`b_{|n′|}(d)⁻¹ · |d|^{|n′|/2} · ω_{a,b}(g₀, h)(f[h⁻¹ X m])`, where `d` is the idele
-`(det m_∞, det m_f)`, `υ_1` is the restriction of the splitting character `υ` to the norm-one
-ideles and `b_{|n′|} = b(· / conj ·) υ^{−|n′|}`. Here `θ` is invariant under
-the rational vectors of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)` for a finite
-right-invariant measure on its core quotient, `μ` is a right-invariant measure on
-`𝔸^{n′ × p} / E^{n′ × p}` and `E` contains primitive fourth and seventh roots of unity. -/
+/-- *The Levi law of the matrix slices of $`\operatorname{Hom}(V, T)`*: for the adelic Levi element
+$`m(m, g_0)` and $`h \in G(s')`, $`(\omega_{a \upsilon_1^{|p|}, b}(m(m, g_0), h) f)[X]` is
+$`b_{|n'|}(d)^{-1} \cdot |d|^{|n'|/2} \cdot \omega_{a,b}(g_0, h)(f[h^{-1} X m])`, where $`d` is the
+idele $`(\det m_{\infty}, \det m_f)`, $`\upsilon_1` is the restriction of the splitting character
+{name}`υ` to the norm-one ideles and
+$`b_{|n'|} = b(\cdot / \operatorname{conj} \cdot) \upsilon^{-|n'|}`. Here {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core quotient, {lean}`μ`
+is a right-invariant measure on $`\mathbb{A}^{n' \times p} / E^{n' \times p}` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem homSlice_pairWeilRep_adelicLevi (m : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
     (g₀ : adelicUnitaryGroup E s₀) (h : adelicUnitaryGroup E s')
     (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E])
@@ -503,13 +542,14 @@ theorem homSlice_pairWeilRep_adelicLevi (m : GL p (InfiniteAdeleRing E) × GL p 
   simp only [Matrix.mul_assoc, h₁, h₂]
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term of `Hom(V, T)` is invariant under the unipotent elements**: for a unit `j` of
-`E` with `star j = -j` and the adelic unipotent element `n(c, z)` of `D` for `j`,
-`ev(ω_{a,b}(n(c, z), 1) f) = ev(f)`, where `ev` is the zero term of the induced splitting of
-`Hom(V, T)`. Here `θ` is invariant under the rational vectors of `Hom(V, T)`, `θ₀` is a theta
-functional of `Hom(V₀, T)` for a finite right-invariant measure on its core quotient, `μ` is a
-right-invariant measure on `𝔸^{n′ × p} / E^{n′ × p}` and `E` contains primitive fourth and seventh
-roots of unity. -/
+/-- *The zero term of $`\operatorname{Hom}(V, T)` is invariant under the unipotent elements*: for a
+unit {name}`j` of {lean}`E` with {lean}`star j = -j` and the adelic unipotent element $`n(c, z)` of
+{lean}`D` for {name}`j`, $`ev(\omega_{a,b}(n(c, z), 1) f) = ev(f)`, where $`\operatorname{ev}` is
+the zero term of the induced splitting of $`\operatorname{Hom}(V, T)`. Here {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core quotient, {lean}`μ`
+is a right-invariant measure on $`\mathbb{A}^{n' \times p} / E^{n' \times p}` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_homSource_pairWeilRep_adelicUnipotent {j : Eˣ} (hj : star (j : E) = -j)
     (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (z : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E])
@@ -542,12 +582,13 @@ variable {Φ : CMType E} (W : WeilData Φ)
   (a b : normOneAutomorphicCharacters E)
 
 omit [DecidableEq p] in
-/-- **The characters of the pair on the stabiliser of `k`, acting on the target**: if
-`det g = (d / conj d) det g₀` for an idele `d`, then for every `h ∈ G(s′)` the character of
-`(a, b υ_1^{|p|})` at `(h, g)`, divided by `χ_𝔸(d^{|n′|} (det h)^{−|p|})` with
-`χ_𝔸 = υ |·|^{−1/2}`, is `a_{|n′|}(d) · |d|^{|n′|/2}` times the character of `(a, b)` at
-`(h, g₀)`, where `υ_1` is the restriction of the splitting character `υ` to the norm-one ideles and
-`a_{|n′|} = a(· / conj ·) υ^{−|n′|}`. -/
+/-- *The characters of the pair on the stabiliser of {name}`k`, acting on the target*: if
+$`\det g = (d / \operatorname{conj} d) \det g_0` for an idele {lean}`d`, then for every
+$`h \in G(s')` the character of $`(a, b \upsilon_1^{|p|})` at $`(h, g)`, divided by
+$`\chi_{\mathbb{A}}(d^{|n'|} (\det h)^{-|p|})` with $`\chi_{\mathbb{A}} = \upsilon |\cdot|^{-1/2}`,
+is $`a_{|n'|}(d) \cdot |d|^{|n'|/2}` times the character of $`(a, b)` at $`(h, g_0)`, where
+$`\upsilon_1` is the restriction of the splitting character {name}`υ` to the norm-one ideles and
+$`a_{|n'|} = a(\cdot / \operatorname{conj} \cdot) \upsilon^{-|n'|}`. -/
 theorem pairCharacter_mul_inv_adelicChar_of_det_eq_right {g : adelicUnitaryGroup E s}
     {g₀ : adelicUnitaryGroup E s₀} {d : IdeleGroup (𝓞 E) E}
     (hg : adelicUnitaryGroup.det E s g = ideleDivConj d * adelicUnitaryGroup.det E s₀ g₀)
@@ -575,16 +616,19 @@ theorem pairCharacter_mul_inv_adelicChar_of_det_eq_right {g : adelicUnitaryGroup
   field_simp
 
 include hθ h₄ h₇ hθ₀ in
-/-- **The zero term of `Hom(T, V)` under the stabiliser of `k`**: if `g ∈ G(s)` maps the adelic
-frame `k` to `k m`, that is `g (x⁻¹ k v) = x⁻¹ k (m v)` for all `v`, with `m ∈ GL_p(𝔸)`, and acts
-on the core modulo `k` by `g₀`, then for every `h ∈ G(s′)`
-`ev(ω_{a, b υ_1^{|p|}}(h, g) f) = a_{|n′|}(d) · |d|^{|n′|/2} · ω_{a,b}(h, g₀) ev(f)`,
-where `ev` is the zero term of the induced splitting of `Hom(T, V)`, `d` is the idele
-`(det m_∞, det m_f)`, `υ_1` is the restriction of the splitting character `υ` to the norm-one
-ideles and `a_{|n′|} = a(· / conj ·) υ^{−|n′|}`. Here `θ` is invariant under the rational vectors
-of `Hom(T, V)`, `θ₀` is a theta functional of `Hom(T, V₀)` for a finite right-invariant measure
-on its core quotient, `μ` is a right-invariant measure on `𝔸^{p × n′} / E^{p × n′}` and `E`
-contains primitive fourth and seventh roots of unity. -/
+/-- *The zero term of $`\operatorname{Hom}(T, V)` under the stabiliser of {name}`k`*: if
+$`g \in G(s)` maps the adelic frame {name}`k` to $`k m`, that is $`g(x^{-1} k v) = x^{-1} k (m v)`
+for all $`v`, with $`m \in \operatorname{GL}_p(\mathbb{A})`, and acts on the core modulo {name}`k`
+by {lean}`g₀`, then for every $`h \in G(s')`
+$`\operatorname{ev}(\omega_{a, b \upsilon_1^{|p|}}(h, g) f) = a_{|n'|}(d) \cdot |d|^{|n'|/2} \cdot \omega_{a,b}(h, g_0) \operatorname{ev}(f)`,
+where $`\operatorname{ev}` is the zero term of the induced splitting of $`\operatorname{Hom}(T, V)`,
+$`d` is the idele $`(\det m_{\infty}, \det m_f)`, $`\upsilon_1` is the restriction of the splitting
+character {name}`υ` to the norm-one ideles and
+$`a_{|n'|} = a(\cdot / \operatorname{conj} \cdot) \upsilon^{-|n'|}`. Here {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(T, V)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(T, V_0)` for a finite right-invariant measure on its core quotient, {lean}`μ`
+is a right-invariant measure on $`\mathbb{A}^{p \times n'} / E^{p \times n'}` and {lean}`E` contains
+primitive fourth and seventh roots of unity. -/
 theorem zeroTerm_homTarget_pairWeilRep_of_smul_kVec {g : adelicUnitaryGroup E s}
     {m : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} {g₀ : adelicUnitaryGroup E s₀}
     (hk : ∀ v, g • D.kVec v =

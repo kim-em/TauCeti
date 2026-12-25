@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Slice
 import TauCeti.Topology.Algebra.InfiniteSum.Automorphize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta expansion on the adelic quotient
@@ -17,11 +20,19 @@ integration over a fundamental domain in the formula for the exchanged zero term
 
 ## References
 
-`automorphize_apply_slice` restates the theta expansion step in the private theorem
-`New.Space.Splitting.symm_zeroTerm_eq_integral` in `src/Lib/Weil/DualPair/MixedModel.lean`
-of https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`
-(Apache 2.0, descended from https://github.com/lsernau/grh-lean). The expansion uses
-`New.Space.Splitting.hasSum_theta_slice` via `hasSum_apply_slice_rationalVectors`.
+{forward (full := TauCeti.IsotropicSplitting.automorphize_apply_slice)}`automorphize_apply_slice`
+restates the theta expansion step in the private theorem
+[zero-term integral formula][MixedModel-217] (in the namespace New.Space.Splitting) in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The expansion uses the source's summability lemma for the
+theta values of the slices (in the namespace New.Space.Splitting) via
+{name (full := TauCeti.IsotropicSplitting.hasSum_apply_slice_rationalVectors)}`hasSum_apply_slice_rationalVectors`.
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[MixedModel-217]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L217
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,9 +62,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   (hθ₀ : IsThetaFunctional V₀.rationalVectors ν₀ θ₀)
 
 include hθ h₄ h₇ hθ₀ in
-/-- At the class of `a`, the periodized core theta values of the slices are given by
-`∑_γ θ₀(f[γ + a])` over rational vectors `γ`. This sum equals the theta value of the
-Heisenberg translate of `f` by `l a`. -/
+/-- At the class of {lean}`a`, the periodized core theta values of the slices are given by
+$`\sum_{\gamma} \theta_0(f[\gamma + a])` over rational vectors $`\gamma`. This sum equals the theta
+value of the Heisenberg translate of {lean}`f` by $`l(a)`. -/
 theorem automorphize_apply_slice (f : W.spaceOfData s)
     (a : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) :
     QuotientAddGroup.automorphize
@@ -73,7 +84,7 @@ theorem automorphize_apply_slice (f : W.spaceOfData s)
 
 include hθ h₄ h₇ hθ₀ in
 /-- The periodized core theta values of the slices define a continuous function on
-the adelic quotient `𝔸^p / E^p`. -/
+the adelic quotient $`\mathbb{A}^p / E^p`. -/
 theorem continuous_automorphize_apply_slice (f : W.spaceOfData s) :
     Continuous (QuotientAddGroup.automorphize
       (Γ := (FramedHermitianSpace.standard E p).rationalVectors.range)

@@ -14,54 +14,72 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.Rationa
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ZeroTerm.Adapted.Vacuum
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaKernel.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Pair.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terms of the theta kernel of a pair at rational matrices
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` (signs `s` on `n`) over `V₀`
-(signs `s₀` on `n₀`) along `p`, and `T = (J_T, x_T)` a framed hermitian space of signs `s′` on
-`n′`. For automorphic characters `a`, `b` of `U(1)`, the Weil representation `ω_{a,b}` of the pair
-acts on the space of data of `Hom(V, T)` (`TauCeti.WeilData.pairWeilRep`). The **term** of the
-theta kernel at a rational `n′ × p` matrix `ξ` is
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` (signs $`s` on $`n`) over $`V_0`
+(signs $`s_0` on $`n_0`) along $`p`, and $`T = (J_T, x_T)` a framed hermitian space of signs $`s'`
+on $`n'`. For automorphic characters $`a`, $`b` of $`U(1)`, the Weil representation $`\omega_{a,b}`
+of the pair acts on the space of data of $`\operatorname{Hom}(V, T)`
+({name}`TauCeti.WeilData.pairWeilRep`). The *term* of the theta kernel at a rational $`n' \times p`
+matrix $`\xi` is
 
-  `θ_ξ(f; g, h) = θ₀((ω_{a,b}(g, h) f)[x_T⁻¹ ξ])`,
+  $`\theta_\xi(f; g, h) = \theta_0((\omega_{a,b}(g, h) f)[x_T^{-1} \xi])`,
 
-the theta value of the matrix slice (`TauCeti.IsotropicSplitting.homSlice`) at `x_T⁻¹ ξ`. When
-`θ` is invariant under the rational vectors of `Hom(V, T)` and `θ₀` is a theta functional of
-`Hom(V₀, T)`, the theta kernel `θ(ω_{a,b}(g, h) f)` is the sum of its terms. A datum has
-**integrable terms** at `g` against a weight `y` on `G(s′)` when
-`∫ ∑_ξ |θ_ξ(f; g, h) y(h)| dν(h) < ∞`; then the integral of the kernel against `y` is the sum of
-the integrals of the terms. Rational points `γ ∈ U(J_T)(E)` of the target group permute the
-terms: `θ_{γξ}(f; g, γh) = θ_ξ(f; g, h)`. For fixed `g`, the sum of the absolute values of the
-terms has moderate growth in `h`: `∑_ξ |θ_ξ(f; g, h)| ≤ C ‖f‖ ht_T(h) ^ B`.
+the theta value of the matrix slice ({name}`TauCeti.IsotropicSplitting.homSlice`) at
+$`x_T^{-1} \xi`. When $`\theta` is invariant under the rational vectors of
+$`\operatorname{Hom}(V, T)` and $`\theta_0` is a theta functional of $`\operatorname{Hom}(V_0, T)`,
+the theta kernel $`\theta(\omega_{a,b}(g, h) f)` is the sum of its terms. A datum has *integrable
+terms* at $`g` against a weight $`y` on $`G(s')` when
+$`\int \sum_\xi |\theta_\xi(f; g, h) y(h)| \, d\nu(h) < \infty`; then the integral of the kernel
+against $`y` is the sum of the integrals of the terms. Rational points $`\gamma \in U(J_T)(E)` of
+the target group permute the terms: $`\theta_{\gamma\xi}(f; g, \gamma h) = \theta_\xi(f; g, h)`. For
+fixed $`g`, the sum of the absolute values of the terms has moderate growth in $`h`:
+$`\sum_\xi |\theta_\xi(f; g, h)| \le C \|f\| \operatorname{ht}_T(h)^B`.
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.thetaTerm`: the term `θ_ξ(f; g, h)`.
-* `TauCeti.IsotropicSplitting.HasIntegrableTerms`: integrability of `h ↦ ∑_ξ |θ_ξ(f; g, h) y(h)|`.
+* {forward}`TauCeti.IsotropicSplitting.thetaTerm`: the term $`\theta_\xi(f; g, h)`.
+* {forward}`TauCeti.IsotropicSplitting.HasIntegrableTerms`: integrability of
+  $`h \mapsto \sum_\xi |\theta_\xi(f; g, h) y(h)|`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.hasSum_thetaTerm`: `θ(ω_{a,b}(g, h) f) = ∑_ξ θ_ξ(f; g, h)`.
-* `TauCeti.IsotropicSplitting.HasIntegrableTerms.summable_norm_integral`: for data with integrable
-  terms, `∑_ξ |∫ θ_ξ(f; g, h) y(h) dν(h)| < ∞`.
-* `TauCeti.IsotropicSplitting.HasIntegrableTerms.integral_mul_eq_tsum`:
-  `∫ θ(ω_{a,b}(g, h) f) y(h) dν(h) = ∑_ξ ∫ θ_ξ(f; g, h) y(h) dν(h)` for data with integrable terms.
-* `TauCeti.IsotropicSplitting.thetaTerm_mul_rationalEmbedding_mul`:
-  `θ_{γξ}(f; g, γh) = θ_ξ(f; g, h)` for `γ ∈ U(J_T)(E)`.
-* `TauCeti.IsotropicSplitting.exists_tsum_enorm_thetaTerm_le`:
-  `∑_ξ |θ_ξ(f; g, h)| ≤ C ‖f‖ ht_T(h) ^ B` for fixed `g`.
+* {forward}`TauCeti.IsotropicSplitting.hasSum_thetaTerm`:
+  $`\theta(\omega_{a,b}(g, h) f) = \sum_\xi \theta_\xi(f; g, h)`.
+* {forward}`TauCeti.IsotropicSplitting.HasIntegrableTerms.summable_norm_integral`: for data with
+  integrable terms, $`\sum_\xi \left|\int \theta_\xi(f; g, h) y(h) \, d\nu(h)\right| < \infty`.
+* {forward}`TauCeti.IsotropicSplitting.HasIntegrableTerms.integral_mul_eq_tsum`:
+  $`\int \theta(\omega_{a,b}(g, h) f) y(h) \, d\nu(h) = \sum_\xi \int \theta_\xi(f; g, h) y(h) \, d\nu(h)`
+  for data with integrable terms.
+* {forward}`TauCeti.IsotropicSplitting.thetaTerm_mul_rationalEmbedding_mul`:
+  $`\theta_{\gamma\xi}(f; g, \gamma h) = \theta_\xi(f; g, h)` for $`\gamma \in U(J_T)(E)`.
+* {forward}`TauCeti.IsotropicSplitting.exists_tsum_enorm_thetaTerm_le`:
+  $`\sum_\xi |\theta_\xi(f; g, h)| \le C \|f\| \operatorname{ht}_T(h)^B` for fixed $`g`.
 
 ## Attribution
 
-Ported from `New.Space.Splitting.thetaTerm`, `New.Space.Splitting.HasIntegrableTerms`,
-`New.Space.Splitting.thetaTerm_ratEmbed_mul` and `New.Space.Splitting.exists_tsum_thetaTerm_le` in
-`src/Lib/Weil/DualPair/ThetaIntegrals.lean` of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There `θ` and `θ₀` are the theta functionals and the
-measure on `[T]` is the quotient measure; here they are parameters. The source applies the
+Ported from the source's definition New.Space.Splitting.thetaTerm, the source's definition
+New.Space.Splitting.HasIntegrableTerms, the source's lemma
+[New.Space.Splitting.thetaTerm\_ratEmbed\_mul][ThetaIntegrals-89] and the source's lemma
+[New.Space.Splitting.exists\_tsum\_thetaTerm\_le][ThetaIntegrals-134] in
+[src/Lib/Weil/DualPair/ThetaIntegrals.lean][ThetaIntegrals] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There $`\theta` and $`\theta_0` are the theta functionals and
+the measure on $`[T]` is the quotient measure; here they are parameters. The source applies the
 expansion of the kernel over the terms inside the proofs that use it; here it is stated
-(`hasSum_thetaTerm`, `HasIntegrableTerms.integral_mul_eq_tsum`).
+({forward (full := TauCeti.IsotropicSplitting.hasSum_thetaTerm)}`hasSum_thetaTerm`,
+{forward (full := TauCeti.IsotropicSplitting.HasIntegrableTerms.integral_mul_eq_tsum)}`HasIntegrableTerms.integral_mul_eq_tsum`).
+
+[ThetaIntegrals]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ThetaIntegrals-89]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean#L89
+[ThetaIntegrals-134]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaIntegrals.lean#L134
 -/
 
 public section
@@ -87,9 +105,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ n' p : Type*
   (a b : normOneAutomorphicCharacters E) {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
   (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- The **term** `θ_ξ(f; g, h) = θ₀((ω_{a,b}(g, h) f)[x_T⁻¹ ξ])` of the theta kernel of the pair
-at a rational `n′ × p` matrix `ξ`: the value of `θ₀` at the matrix slice
-(`TauCeti.IsotropicSplitting.homSlice`) at `x_T⁻¹ ξ` of `ω_{a,b}(g, h) f`. -/
+/-- The *term* $`\theta_\xi(f; g, h) = \theta_0((\omega_{a,b}(g, h) f)[x_T^{-1} \xi])` of the theta
+kernel of the pair at a rational $`n' \times p` matrix {lean}`ξ`: the value of {lean}`θ₀` at the
+matrix slice ({name}`TauCeti.IsotropicSplitting.homSlice`) at $`x_T^{-1} \xi` of
+$`\omega_{a,b}(g, h) f`. -/
 def thetaTerm (f : W.spaceOfData (pairSigns s' s)) (g : adelicUnitaryGroup E s) (ξ : Matrix n' p E)
     (h : adelicUnitaryGroup E s') : ℂ :=
   θ₀ (D.homSlice T W μ θ θ₀
@@ -116,10 +135,11 @@ section Integrable
 
 variable [MeasurableSpace (adelicUnitaryGroup E s')]
 
-/-- A datum `f` has **integrable terms** at `g` against a weight `y` on `G(s′)`, for a measure `ν`
-on `G(s′)`, if `∫ ∑_ξ |θ_ξ(f; g, h) y(h)| dν(h) < ∞`, the sum running over the rational `n′ × p`
-matrices `ξ`. For the quotient measure of `Γ_T \ G(s′)` this is integrability of the sum of the
-terms over `[T]`. -/
+/-- A datum {lean}`f` has *integrable terms* at {lean}`g` against a weight {lean}`y` on $`G(s')`,
+for a measure {lean}`ν` on $`G(s')`, if
+$`\int \sum_\xi |\theta_\xi(f; g, h) y(h)| \, d\nu(h) < \infty`, the sum running over the rational
+$`n' \times p` matrices $`\xi`. For the quotient measure of $`\Gamma_T \backslash G(s')` this is
+integrability of the sum of the terms over $`[T]`. -/
 def HasIntegrableTerms (ν : Measure (adelicUnitaryGroup E s')) (f : W.spaceOfData (pairSigns s' s))
     (g : adelicUnitaryGroup E s) (y : adelicUnitaryGroup E s' → ℂ) : Prop :=
   ∫⁻ h, ∑' ξ : Matrix n' p E, ‖D.thetaTerm T W μ θ θ₀ a b h₄ h₇ f g ξ h * y h‖ₑ ∂ν < ∞
@@ -131,9 +151,9 @@ theorem hasIntegrableTerms_iff (ν : Measure (adelicUnitaryGroup E s'))
       ∫⁻ h, ∑' ξ : Matrix n' p E, ‖D.thetaTerm T W μ θ θ₀ a b h₄ h₇ f g ξ h * y h‖ₑ ∂ν < ∞ :=
   Iff.rfl
 
-/-- If `f` has integrable terms at `g` against a measurable weight `y`, the integrals
-`∫ θ_ξ(f; g, h) y(h) dν(h)` of the terms are absolutely summable over the rational `n′ × p`
-matrices `ξ`. -/
+/-- If {lean}`f` has integrable terms at {lean}`g` against a measurable weight {lean}`y`, the
+integrals $`\int \theta_\xi(f; g, h) y(h) \, d\nu(h)` of the terms are absolutely summable over the
+rational $`n' \times p` matrices $`\xi`. -/
 theorem HasIntegrableTerms.summable_norm_integral [OpensMeasurableSpace (adelicUnitaryGroup E s')]
     {ν : Measure (adelicUnitaryGroup E s')} {f : W.spaceOfData (pairSigns s' s)}
     {g : adelicUnitaryGroup E s} {y : adelicUnitaryGroup E s' → ℂ}
@@ -161,11 +181,13 @@ variable {θ θ₀} [IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
   (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ hθ₀ in
-/-- **The theta kernel is the sum of its terms**: `θ(ω_{a,b}(g, h) f) = ∑_ξ θ_ξ(f; g, h)` over the
-rational `n′ × p` matrices `ξ`. Here `E` contains primitive fourth and seventh roots of unity, `θ`
-is invariant under the rational vectors of `Hom(V, T)`, `θ₀` is a theta functional of `Hom(V₀, T)`
-for a right-invariant probability measure on its core quotient, and the slices are taken against a
-right-invariant probability measure `μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The theta kernel is the sum of its terms*:
+$`\theta(\omega_{a,b}(g, h) f) = \sum_\xi \theta_\xi(f; g, h)` over the rational $`n' \times p`
+matrices $`\xi`. Here {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is
+invariant under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta
+functional of $`\operatorname{Hom}(V_0, T)` for a right-invariant probability measure on its core
+quotient, and the slices are taken against a right-invariant probability measure {lean}`μ` on
+$`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem hasSum_thetaTerm (f : W.spaceOfData (pairSigns s' s)) (g : adelicUnitaryGroup E s)
     (h : adelicUnitaryGroup E s') :
     HasSum (fun ξ ↦ D.thetaTerm T W μ θ θ₀ a b h₄ h₇ f g ξ h)
@@ -173,9 +195,11 @@ theorem hasSum_thetaTerm (f : W.spaceOfData (pairSigns s' s)) (g : adelicUnitary
   D.hasSum_apply_homSlice T W μ hθ h₄ h₇ hθ₀ _
 
 include hθ hθ₀ in
-/-- **Integrating the kernel term by term.** If `f` has integrable terms at `g` against a weight
-`y`, then `∫ θ(ω_{a,b}(g, h) f) y(h) dν(h) = ∑_ξ ∫ θ_ξ(f; g, h) y(h) dν(h)`. The hypotheses on `E`,
-`θ`, `θ₀` and `μ` are those of `TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
+/-- *Integrating the kernel term by term.* If {lean}`f` has integrable terms at {lean}`g` against a
+weight {lean}`y`, then
+$`\int \theta(\omega_{a,b}(g, h) f) y(h) \, d\nu(h) = \sum_\xi \int \theta_\xi(f; g, h) y(h) \, d\nu(h)`.
+The hypotheses on {lean}`E`, {lean}`θ`, {lean}`θ₀` and {lean}`μ` are those of
+{name}`TauCeti.IsotropicSplitting.hasSum_thetaTerm`. -/
 theorem HasIntegrableTerms.integral_mul_eq_tsum [MeasurableSpace (adelicUnitaryGroup E s')]
     [OpensMeasurableSpace (adelicUnitaryGroup E s')]
     {ν : Measure (adelicUnitaryGroup E s')} {f : W.spaceOfData (pairSigns s' s)}
@@ -208,11 +232,13 @@ variable {θ θ₀} [μ.IsAddRightInvariant] (hθ : IsLatticeInvariant (V.hom T)
   (hθ₀ : IsThetaFunctional (V₀.hom T).rationalVectors ν₀ θ₀)
 
 include hθ hθ₀ in
-/-- **The terms are invariant under rational points of the target group**:
-`θ_{γξ}(f; g, γh) = θ_ξ(f; g, h)` for `γ ∈ U(J_T)(E)`, where `γh` is the product with the adelic
-point `x_T⁻¹ γ x_T` of `γ`. Here `θ` is invariant under the rational vectors of `Hom(V, T)`, `θ₀`
-is a theta functional of `Hom(V₀, T)` for a finite right-invariant measure on its core quotient,
-and the slices are taken against a right-invariant measure `μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The terms are invariant under rational points of the target group*:
+$`\theta_{\gamma\xi}(f; g, \gamma h) = \theta_\xi(f; g, h)` for $`\gamma \in U(J_T)(E)`, where
+$`\gamma h` is the product with the adelic point $`x_T^{-1} \gamma x_T` of {lean}`γ`. Here {lean}`θ`
+is invariant under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta
+functional of $`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core
+quotient, and the slices are taken against a right-invariant measure {lean}`μ` on
+$`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem thetaTerm_mul_rationalEmbedding_mul (γ : unitaryGroupOf T.gram)
     (f : W.spaceOfData (pairSigns s' s)) (g : adelicUnitaryGroup E s) (ξ : Matrix n' p E)
     (h : adelicUnitaryGroup E s') :
@@ -248,12 +274,14 @@ theorem thetaTerm_mul_rationalEmbedding_mul (γ : unitaryGroupOf T.gram)
     mul_inv_cancel_left, inv_mul_cancel, mul_one]
 
 include hθ hθ₀ in
-/-- **The terms have moderate growth in the target variable**: for each `g ∈ G(s)` there are
-`C ≥ 0` and `B` with `∑_ξ |θ_ξ(f; g, h)| ≤ C ‖f‖ ht_T(h) ^ B` for all data `f` and all
-`h ∈ G(s′)`, the sum running over the rational `n′ × p` matrices `ξ`. Here `E` contains primitive
-fourth and seventh roots of unity, `θ` is invariant under the rational vectors of `Hom(V, T)`, `θ₀`
-is a theta functional of `Hom(V₀, T)` for a finite right-invariant measure on its core quotient,
-and the slices are taken against a right-invariant measure `μ` on `𝔸^{n′ × p} / E^{n′ × p}`. -/
+/-- *The terms have moderate growth in the target variable*: for each $`g \in G(s)` there are
+$`C \ge 0` and $`B` with $`\sum_\xi |\theta_\xi(f; g, h)| \le C \|f\| \operatorname{ht}_T(h)^B` for
+all data $`f` and all $`h \in G(s')`, the sum running over the rational $`n' \times p` matrices
+$`\xi`. Here {lean}`E` contains primitive fourth and seventh roots of unity, {lean}`θ` is invariant
+under the rational vectors of $`\operatorname{Hom}(V, T)`, {lean}`θ₀` is a theta functional of
+$`\operatorname{Hom}(V_0, T)` for a finite right-invariant measure on its core quotient, and the
+slices are taken against a right-invariant measure {lean}`μ` on
+$`\mathbb{A}^{n' \times p} / E^{n' \times p}`. -/
 theorem exists_tsum_enorm_thetaTerm_le (g : adelicUnitaryGroup E s) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ B : ℕ, ∀ (f : W.spaceOfData (pairSigns s' s))
       (h : adelicUnitaryGroup E s'), ∑' ξ : Matrix n' p E,
