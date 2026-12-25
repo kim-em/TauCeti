@@ -8,62 +8,69 @@ module
 public import TauCeti.LowDimTopology.DehnSurgery.Filling
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Isotopy
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.MatrixAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehn fillings with gluings isotopic to linear ones depend only on the slope
 
-A Dehn filling `TauCeti.DehnFilling h s Y` of a knot exterior `E` glues the solid torus
-`V = D² × S¹` to `E` along a homeomorphism `g` of the boundary tori `S¹ × S¹`. Two fillings `Y`,
-`Y'` with gluings `g`, `g'` are homeomorphic, by the identity on `E`, as soon as the torus map
-`g'⁻¹ ∘ g` extends to a homeomorphism `ψ` of `V`: the homeomorphism is `E ∪ V ≅ E ∪ V` given by
-the identity and `ψ` (`TauCeti.DehnFilling.homeomorphOfSolidTorus`).
+A Dehn filling {name}`TauCeti.DehnFilling` $`h`, $`s`, $`Y` of a knot exterior $`E` glues the solid
+torus $`V = D^2 \times S^1` to $`E` along a homeomorphism $`g` of the boundary tori
+$`S^1 \times S^1`. Two fillings $`Y`, $`Y'` with gluings $`g`, $`g'` are homeomorphic, by the
+identity on $`E`, as soon as the torus map $`g'^{-1} \circ g` extends to a homeomorphism $`\psi` of
+$`V`: the homeomorphism is $`E \cup V \cong E \cup V` given by the identity and $`\psi`
+({name}`TauCeti.DehnFilling.homeomorphOfSolidTorus`).
 
-A homeomorphism of `S¹ × S¹` induced by an invertible integral matrix
-(`Matrix.GeneralLinearGroup.torusHomeomorph`) whose matrix fixes the meridian `(1, 0)` up to sign,
-`(a, b) ↦ (a ^ ε * b ^ k, b ^ δ)` with `ε, δ = ±1`, extends to `V` as
-`(z, b) ↦ (z * b ^ k, b ^ δ)`, with `z` replaced by its complex conjugate when `ε = -1`
-(`TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_torusHomeomorph`). Two matrix gluings
+A homeomorphism of $`S^1 \times S^1` induced by an invertible integral matrix
+({name}`Matrix.GeneralLinearGroup.torusHomeomorph`) whose matrix fixes the meridian $`(1, 0)` up to
+sign, $`(a, b) \mapsto (a^{\varepsilon} \cdot b^k, b^{\delta})` with $`\varepsilon, \delta = \pm1`,
+extends to $`V` as $`(z, b) \mapsto (z \cdot b^k, b^{\delta})`, with $`z` replaced by its complex
+conjugate when $`\varepsilon = -1`
+({name}`TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_torusHomeomorph`). Two matrix gluings
 with the same filling slope differ by a matrix of this form
-(`IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq`).
-If two homeomorphisms `g`, `k` of the torus are isotopic, then `g⁻¹ ∘ k` extends over `V` too, the
-isotopy being absorbed into a collar inside `V`
-(`TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_symm_apply_of_isotopic`). Hence:
+({forward (full := TauCeti.IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq)}`IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq`).
+If two homeomorphisms $`g`, $`k` of the torus are isotopic, then $`g^{-1} \circ k` extends over $`V`
+too, the isotopy being absorbed into a collar inside $`V`
+({name}`TauCeti.SolidTorus.exists_homeomorph_boundaryInclusion_symm_apply_of_isotopic`). Hence:
 
-* **Dehn fillings with isotopic gluings are homeomorphic**
-  (`TauCeti.DehnFilling.exists_homeomorph_of_isotopic`);
-* **Dehn fillings whose gluings are isotopic to gluings given by integral matrices depend, up to
-  homeomorphism, only on the slope**
-  (`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`): writing `A`, `A'` for
-  the matrices, `g'⁻¹ ∘ g` is the composite of `g'⁻¹ ∘ A'`, `A'⁻¹ ∘ A` and `A⁻¹ ∘ g`, each of which
-  extends over `V`. The two matrix gluings have the same slope as `g` and `g'`, since homotopic
-  gluings have the same slope (`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`).
+* *Dehn fillings with isotopic gluings are homeomorphic*
+  ({forward}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic`);
+* *Dehn fillings whose gluings are isotopic to gluings given by integral matrices depend, up to
+  homeomorphism, only on the slope*
+  ({forward}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`): writing $`A`,
+  $`A'` for the matrices, $`g'^{-1} \circ g` is the composite of $`g'^{-1} \circ A'`,
+  $`A'^{-1} \circ A` and $`A^{-1} \circ g`, each of which extends over $`V`. The two matrix gluings
+  have the same slope as $`g` and $`g'`, since homotopic gluings have the same slope
+  ({name}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`).
 
-This is the classical well-definedness of Dehn filling (Rolfsen, *Knots and Links*, 9F), except
+This is the classical well-definedness of Dehn filling (Rolfsen, _Knots and Links_, 9F), except
 for one input that is not formalized here: that every homeomorphism of the torus is isotopic to
 one induced by a matrix.
 
 In particular any filling along the meridian whose gluing is isotopic to a matrix gluing is the
-ambient space, the `∞`-surgery (`TauCeti.DehnFilling.nonempty_homeomorph_of_fillingSlope_meridian`).
+ambient space, the $`\infty`-surgery
+({forward}`TauCeti.DehnFilling.nonempty_homeomorph_of_fillingSlope_meridian`).
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.fillingSlope_torusHomeomorph`: the filling slope of the
-  gluing induced by a matrix `A` is the slope of the `(A₀₀, A₁₀)` curve.
-* `TauCeti.IsSolidTorusNeighborhood.fillingSlope_torusHomeomorph_eq_iff`: two matrix gluings
-  have the same filling slope exactly when their first columns agree up to sign.
-* `TauCeti.IsSolidTorusNeighborhood.exists_fillingSlope_torusHomeomorph_eq`: every slope is the
-  filling slope of a matrix gluing.
-* `IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq`:
+* {forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_torusHomeomorph`: the filling slope of the
+  gluing induced by a matrix $`A` is the slope of the $`(A_{00}, A_{10})` curve.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_torusHomeomorph_eq_iff`: two matrix
+  gluings have the same filling slope exactly when their first columns agree up to sign.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.exists_fillingSlope_torusHomeomorph_eq`: every slope is
+  the filling slope of a matrix gluing.
+* {forward (full := TauCeti.IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq)}`IsSolidTorusNeighborhood.exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq`:
   two matrix gluings with the same slope differ by a homeomorphism extending over the solid torus.
-* `TauCeti.DehnFilling.exists_homeomorph_of_isotopic`: two fillings with isotopic gluings are
-  homeomorphic, by the identity on the exterior.
-* `TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`: two fillings along the
-  same slope with gluings isotopic to matrix gluings are homeomorphic, by the identity on the
+* {forward}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic`: two fillings with isotopic gluings
+  are homeomorphic, by the identity on the exterior.
+* {forward}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`: two fillings along
+  the same slope with gluings isotopic to matrix gluings are homeomorphic, by the identity on the
   exterior.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Section 9F (Dehn surgery:
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Section 9F (Dehn surgery:
   the filled manifold depends only on the curve to which the meridian of the filling solid torus is
   sent, since a homeomorphism of the boundary torus preserving the meridian extends over the solid
   torus).
@@ -83,9 +90,10 @@ namespace IsSolidTorusNeighborhood
 
 variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : SolidTorus → X}
 
-/-- **The filling slope of a matrix gluing.** Gluing the solid torus by the homeomorphism induced
-by an invertible integral matrix `A` sends its meridian to the `(A₀₀, A₁₀)` curve, so the filling
-slope is the slope of that curve, of value `A₀₀ / A₁₀` in the framing of `Φ`. -/
+/-- *The filling slope of a matrix gluing.* Gluing the solid torus by the homeomorphism induced by
+an invertible integral matrix {lean}`A` sends its meridian to the $`(A_{00}, A_{10})` curve, so the
+filling slope is the slope of that curve, of value $`A_{00} / A_{10}` in the framing of {lean}`Φ`.
+-/
 theorem fillingSlope_torusHomeomorph (h : IsSolidTorusNeighborhood f Φ) (A : GL (Fin 2) ℤ) :
     h.fillingSlope A.torusHomeomorph =
       Slope.mk (FramedBoundaryTorus.torusCurveClass h.exteriorFrontierHomeomorph (A 0 0) (A 1 0))
@@ -104,10 +112,10 @@ theorem fillingSlope_torusHomeomorph_eq_iff (h : IsSolidTorusNeighborhood f Φ)
     map_neg, FramedBoundaryTorus.coord_torusCurveClass, FramedBoundaryTorus.coord_torusCurveClass,
     Prod.neg_mk, Prod.mk.injEq, Prod.mk.injEq]
 
-/-- **Every slope is the filling slope of a matrix gluing.** A primitive class with coordinates
-`(p, q)` in the framing of `Φ` is the first column of an invertible integral matrix
-`[[p, -b], [q, a]]`, with `a p + b q = 1`, and gluing the solid torus by the homeomorphism of
-`S¹ × S¹` that this matrix induces sends its meridian to the class. -/
+/-- *Every slope is the filling slope of a matrix gluing.* A primitive class with coordinates
+$`(p, q)` in the framing of {lean}`Φ` is the first column of an invertible integral matrix
+$`[[p, -b], [q, a]]`, with $`a p + b q = 1`, and gluing the solid torus by the homeomorphism of
+$`S^1 \times S^1` that this matrix induces sends its meridian to the class. -/
 theorem exists_fillingSlope_torusHomeomorph_eq (h : IsSolidTorusNeighborhood f Φ)
     (s : Slope h.framedBoundaryTorus.H) :
     ∃ A : GL (Fin 2) ℤ, h.fillingSlope A.torusHomeomorph = s := by
@@ -123,10 +131,10 @@ theorem exists_fillingSlope_torusHomeomorph_eq (h : IsSolidTorusNeighborhood f �
     rw [FramedBoundaryTorus.coord_torusCurveClass, ← hc,
       Matrix.SpecialLinearGroup.coe_GL_coe_matrix, hM₀, hM₁]
 
-/-- **Matrix gluings with the same filling slope differ over the solid torus.** If the gluings
-induced by two invertible integral matrices `A`, `A'` have the same filling slope, the
-homeomorphism `A'⁻¹ ∘ A` of the boundary torus extends over the solid torus: its matrix fixes the
-meridian `(1, 0)` up to sign. -/
+/-- *Matrix gluings with the same filling slope differ over the solid torus.* If the gluings induced
+by two invertible integral matrices {lean}`A`, {lean}`A'` have the same filling slope, the
+homeomorphism $`A'^{-1} \circ A` of the boundary torus extends over the solid torus: its matrix
+fixes the meridian $`(1, 0)` up to sign. -/
 theorem exists_homeomorph_boundaryInclusion_symm_apply_of_fillingSlope_eq
     (h : IsSolidTorusNeighborhood f Φ) {A A' : GL (Fin 2) ℤ}
     (hslope : h.fillingSlope A.torusHomeomorph = h.fillingSlope A'.torusHomeomorph) :
@@ -157,17 +165,17 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : So
   {h : IsSolidTorusNeighborhood f Φ} {s s' : Slope h.framedBoundaryTorus.H}
   {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
 
-/-- **Dehn fillings with isotopic gluings are homeomorphic.** If the gluings of two Dehn fillings
-of the same knot exterior are isotopic homeomorphisms of the torus `S¹ × S¹`, the filled spaces
+/-- *Dehn fillings with isotopic gluings are homeomorphic.* If the gluings of two Dehn fillings of
+the same knot exterior are isotopic homeomorphisms of the torus $`S^1 \times S^1`, the filled spaces
 are homeomorphic, by a homeomorphism that is the identity on the exterior. The two fillings then
-have the same slope (`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`). -/
+have the same slope ({name}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`). -/
 theorem exists_homeomorph_of_isotopic (F : DehnFilling h s Y) (F' : DehnFilling h s' Y')
     (hFF' : Isotopic F.gluing.toContinuousMap F'.gluing.toContinuousMap) :
     ∃ e : Y ≃ₜ Y', ∀ x, e (F.exteriorEmbedding x) = F'.exteriorEmbedding x := by
   obtain ⟨ψ, hψ⟩ := SolidTorus.exists_homeomorph_boundaryInclusion_symm_apply_of_isotopic hFF'.symm
   exact ⟨homeomorphOfSolidTorus F F' ψ hψ, homeomorphOfSolidTorus_exteriorEmbedding F F' ψ hψ⟩
 
-/-- **Dehn fillings with gluings isotopic to matrix gluings depend only on the slope.** Two Dehn
+/-- *Dehn fillings with gluings isotopic to matrix gluings depend only on the slope.* Two Dehn
 fillings of the same knot exterior along the same slope, whose gluings are isotopic to
 homeomorphisms induced by invertible integral matrices, are homeomorphic, by a homeomorphism that
 is the identity on the exterior. -/
@@ -191,8 +199,9 @@ theorem exists_homeomorph_of_isotopic_torusHomeomorph (F : DehnFilling h s Y)
       Homeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
   exact ⟨homeomorphOfSolidTorus F F' _ hψ, homeomorphOfSolidTorus_exteriorEmbedding F F' _ hψ⟩
 
-/-- **`∞`-surgery.** A Dehn filling along the meridian whose gluing is isotopic to a homeomorphism
-induced by an invertible integral matrix is homeomorphic to the ambient space of the knot. -/
+/-- *$`\infty`-surgery.* A Dehn filling along the meridian whose gluing is isotopic to a
+homeomorphism induced by an invertible integral matrix is homeomorphic to the ambient space of the
+knot. -/
 theorem nonempty_homeomorph_of_fillingSlope_meridian
     (F : DehnFilling h h.framedBoundaryTorus.meridian Y) {A : GL (Fin 2) ℤ}
     (hA : Isotopic F.gluing.toContinuousMap A.torusHomeomorph.toContinuousMap) :

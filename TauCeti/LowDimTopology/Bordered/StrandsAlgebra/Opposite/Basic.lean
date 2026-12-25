@@ -7,58 +7,67 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra of the reversed matched circle is the opposite algebra
 
-Reversing the orientation of a pointed matched circle `Z` keeps its points and its pairs and
+Reversing the orientation of a pointed matched circle $`Z` keeps its points and its pairs and
 reverses the order of the points. Lipshitz, Ozsváth and Thurston observe that the algebra of the
-reversed circle is the opposite algebra, `A(-Z) ≅ A(Z)ᵒᵖ`, compatibly with the differentials; this
-is what turns a left module over `A(-Z)` into a right module over `A(Z)`. This file proves the
-identification for the matched subalgebra `TauCeti.StrandsAlgebra.matchedSubalgebra R M` of an
-arbitrary matching `M : α → β`.
+reversed circle is the opposite algebra, $`A(-Z) \cong A(Z)^{\mathrm{op}}`, compatibly with the
+differentials; this is what turns a left module over $`A(-Z)` into a right module over $`A(Z)`. This
+file proves the identification for the matched subalgebra
+{name}`TauCeti.StrandsAlgebra.matchedSubalgebra` $`R` $`M` of an arbitrary matching
+$`M : \alpha \to \beta`.
 
-The rotation of strand diagrams by half a turn is an isomorphism of the strands algebra of `α`
-with the opposite of the strands algebra of the reversed order `αᵒᵈ`
-(`TauCeti.StrandsAlgebra.reverseAlgEquiv`), and it commutes with the differential
-(`TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_differential`). It also commutes with moving a
-horizontal strand (`TauCeti.StrandDiagram.reverse_swapHorizontal`) and it reverses sources and
-targets, so it identifies the matched subalgebra of `M` with that of the same matching read on
-`αᵒᵈ`, `M ∘ ofDual`, and it sends the unit `∑ₛ I(s)` to the unit. The same holds for relabelling
-the points along an order isomorphism (`TauCeti.StrandsAlgebra.mapAlgEquiv`).
+The rotation of strand diagrams by half a turn is an isomorphism of the strands algebra of $`\alpha`
+with the opposite of the strands algebra of the reversed order $`\alpha^{od}`
+({name}`TauCeti.StrandsAlgebra.reverseAlgEquiv`), and it commutes with the differential
+({name}`TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_differential`). It also commutes with moving a
+horizontal strand ({forward}`TauCeti.StrandDiagram.reverse_swapHorizontal`) and it reverses sources
+and targets, so it identifies the matched subalgebra of $`M` with that of the same matching read on
+$`\alpha^{od}`, {forward_lean (ns := TauCeti.StrandsAlgebra)}`M ∘ OrderDual.ofDual`, and it sends
+the unit $`\sum_s I(s)` to the unit. The same holds for relabelling the points along an order
+isomorphism ({name}`TauCeti.StrandsAlgebra.mapAlgEquiv`).
 
-For the points `{1, …, n}` of a pointed matched circle `Z`, the reversed order is relabelled by
-`i ↦ n + 1 - i` (`Fin.rev`), and the pairs of `-Z` are the images of the pairs of `Z`
-(`TauCeti.PointedMatchedCircle.reverse_matching_apply`). So if `M` takes the same value exactly on
-the pairs of `Z`, then `M ∘ Fin.rev` does so on the pairs of `-Z`, and
-`TauCeti.StrandsAlgebra.matchedRevAlgEquiv M` is the isomorphism `A(Z) ≅ A(-Z)ᵒᵖ`.
+For the points $`\{1, \ldots, n\}` of a pointed matched circle $`Z`, the reversed order is
+relabelled by $`i \mapsto n + 1 - i` ({name}`Fin.rev`), and the pairs of $`-Z` are the images of the
+pairs of $`Z`
+({name (scope := "TauCeti.LowDimTopology.Bordered.PointedMatchedCircle")}`TauCeti.PointedMatchedCircle.reverse_matching_apply`).
+So if $`M` takes the same value exactly on the pairs of $`Z`, then {forward_lean}`M ∘ Fin.rev` does
+so on the pairs of $`-Z`, and {forward}`TauCeti.StrandsAlgebra.matchedRevAlgEquiv` of $`M` is the
+isomorphism $`A(Z) \cong A(-Z)^{\mathrm{op}}`.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.matchedMapAlgEquiv e hM`: the isomorphism of matched subalgebras
-  induced by an order isomorphism `e` carrying the matching `M` to `M'`.
-* `TauCeti.StrandsAlgebra.matchedReverseAlgEquiv`: the isomorphism of the matched subalgebra of `M`
-  with the opposite of the matched subalgebra of `M ∘ ofDual` on the reversed order.
-* `TauCeti.StrandsAlgebra.matchedRevAlgEquiv M`: for a matching of `{1, …, n}`, the isomorphism
-  `A(Z) ≅ A(-Z)ᵒᵖ`.
+* {forward}`TauCeti.StrandsAlgebra.matchedMapAlgEquiv` of $`e` and hM: the isomorphism of matched
+  subalgebras induced by an order isomorphism $`e` carrying the matching $`M` to $`M'`.
+* {forward}`TauCeti.StrandsAlgebra.matchedReverseAlgEquiv`: the isomorphism of the matched
+  subalgebra of $`M` with the opposite of the matched subalgebra of
+  {forward_lean (ns := TauCeti.StrandsAlgebra)}`M ∘ OrderDual.ofDual` on the reversed order.
+* {forward}`TauCeti.StrandsAlgebra.matchedRevAlgEquiv` of $`M`: for a matching of
+  $`\{1, \ldots, n\}`, the isomorphism $`A(Z) \cong A(-Z)^{\mathrm{op}}`.
 
 ## Main results
 
-* `TauCeti.StrandDiagram.map_swapHorizontal`, `TauCeti.StrandDiagram.reverse_swapHorizontal`:
-  relabelling and rotation commute with moving a horizontal strand.
-* `TauCeti.StrandsAlgebra.mapAlgEquiv_mem_matchedSubalgebra_iff`,
-  `TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_mem_matchedSubalgebra_iff`: relabelling and rotation
-  identify the matched subalgebras.
-* `TauCeti.StrandsAlgebra.matchedMapAlgEquiv_matchedDifferential`,
-  `TauCeti.StrandsAlgebra.unop_matchedReverseAlgEquiv_matchedDifferential`,
-  `TauCeti.StrandsAlgebra.unop_matchedRevAlgEquiv_matchedDifferential`: these isomorphisms
+* {forward}`TauCeti.StrandDiagram.map_swapHorizontal`,
+  {forward}`TauCeti.StrandDiagram.reverse_swapHorizontal`: relabelling and rotation commute with
+  moving a horizontal strand.
+* {forward}`TauCeti.StrandsAlgebra.mapAlgEquiv_mem_matchedSubalgebra_iff`,
+  {forward}`TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_mem_matchedSubalgebra_iff`: relabelling and
+  rotation identify the matched subalgebras.
+* {forward}`TauCeti.StrandsAlgebra.matchedMapAlgEquiv_matchedDifferential`,
+  {forward}`TauCeti.StrandsAlgebra.unop_matchedReverseAlgEquiv_matchedDifferential`,
+  {forward}`TauCeti.StrandsAlgebra.unop_matchedRevAlgEquiv_matchedDifferential`: these isomorphisms
   commute with the differentials.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (the
-  algebra `A(Z)` and the orientation reversal `-Z`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (the
+  algebra $`A(Z)` and the orientation reversal $`-Z`).
 -/
 
 public section
@@ -148,8 +157,8 @@ variable {R α β γ : Type*} [CommSemiring R] [LinearOrder α] [Fintype α] [Li
 
 section Relabel
 
-/-- Relabelling the points along an order isomorphism carrying the matching `M` to `M'` identifies
-the matched subalgebras. -/
+/-- Relabelling the points along an order isomorphism carrying the matching {lean}`M` to {lean}`M'`
+identifies the matched subalgebras. -/
 theorem mapAlgEquiv_mem_matchedSubalgebra_iff (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i)
     {x : StrandsAlgebra R α} :
     mapAlgEquiv e x ∈ matchedSubalgebra R M' ↔ x ∈ matchedSubalgebra R M := by
@@ -168,8 +177,8 @@ theorem mapAlgEquiv_mem_matchedSubalgebra_iff (e : α ≃o γ) (hM : ∀ i, M' (
 
 variable [DecidableEq β]
 
-/-- Relabelling the points along an order isomorphism carrying the matching `M` to `M'` sends the
-idempotent `I(s)` of the matched subalgebra of `M` to that of `M'`. -/
+/-- Relabelling the points along an order isomorphism carrying the matching {lean}`M` to {lean}`M'`
+sends the idempotent $`I(s)` of the matched subalgebra of {lean}`M` to that of {lean}`M'`. -/
 theorem mapAlgEquiv_matchedIdem (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i) (s : Finset β) :
     mapAlgEquiv e (matchedIdem R M s) = matchedIdem R M' s := by
   rw [matchedIdem_def, matchedIdem_def, map_sum]
@@ -179,8 +188,8 @@ theorem mapAlgEquiv_matchedIdem (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i) (s
     simp [Function.comp_def, hM]
   · rw [mapAlgEquiv_idem, Equiv.finsetCongr_apply]
 
-/-- Relabelling the points along an order isomorphism carrying the matching `M` to `M'` sends the
-unit `∑ₛ I(s)` of the matched subalgebra of `M` to that of `M'`. -/
+/-- Relabelling the points along an order isomorphism carrying the matching {lean}`M` to {lean}`M'`
+sends the unit $`\sum_s I(s)` of the matched subalgebra of {lean}`M` to that of {lean}`M'`. -/
 theorem mapAlgEquiv_matchedOne (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i) :
     mapAlgEquiv e (matchedOne R M) = matchedOne R M' := by
   have : univ.image M' = univ.image M := by
@@ -189,8 +198,9 @@ theorem mapAlgEquiv_matchedOne (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i) :
   rw [matchedOne_def, matchedOne_def, map_sum, this]
   simp [mapAlgEquiv_matchedIdem e hM]
 
-/-- The isomorphism of matched subalgebras induced by an order isomorphism `e : α ≃o γ` carrying
-the matching `M` to `M'`, relabelling the points of each strand diagram along `e`. -/
+/-- The isomorphism of matched subalgebras induced by an order isomorphism
+$`e : \alpha \simeq o \gamma` carrying the matching {lean}`M` to {lean}`M'`, relabelling the points
+of each strand diagram along {lean}`e`. -/
 def matchedMapAlgEquiv (e : α ≃o γ) (hM : ∀ i, M' (e i) = M i) :
     matchedSubalgebra R M ≃ₐ[R] matchedSubalgebra R M' where
   toFun x := ⟨mapAlgEquiv e (x : StrandsAlgebra R α),
@@ -223,8 +233,8 @@ end Relabel
 
 section Reverse
 
-/-- Rotation by half a turn identifies the matched subalgebra of `M` with that of the same matching
-on the reversed order. -/
+/-- Rotation by half a turn identifies the matched subalgebra of {lean}`M` with that of the same
+matching on the reversed order. -/
 theorem unop_reverseAlgEquiv_mem_matchedSubalgebra_iff {x : StrandsAlgebra R α} :
     unop (reverseAlgEquiv x) ∈ matchedSubalgebra R (M ∘ ofDual) ↔ x ∈ matchedSubalgebra R M := by
   rw [mem_matchedSubalgebra, mem_matchedSubalgebra, ← reverseEquiv.forall_congr_right,
@@ -243,8 +253,8 @@ theorem unop_reverseAlgEquiv_mem_matchedSubalgebra_iff {x : StrandsAlgebra R α}
 
 variable [DecidableEq β]
 
-/-- Rotation by half a turn sends the idempotent `I(s)` of the matched subalgebra of `M` to that
-of the same matching on the reversed order. -/
+/-- Rotation by half a turn sends the idempotent $`I(s)` of the matched subalgebra of {lean}`M` to
+that of the same matching on the reversed order. -/
 @[simp]
 theorem reverseAlgEquiv_matchedIdem (s : Finset β) :
     reverseAlgEquiv (matchedIdem R M s) = op (matchedIdem R (M ∘ ofDual) s) := by
@@ -255,8 +265,8 @@ theorem reverseAlgEquiv_matchedIdem (s : Finset β) :
     simp [Function.comp_def]
   · rw [reverseAlgEquiv_idem, Equiv.finsetCongr_apply]
 
-/-- Rotation by half a turn sends the unit `∑ₛ I(s)` of the matched subalgebra of `M` to that of
-the same matching on the reversed order. -/
+/-- Rotation by half a turn sends the unit $`\sum_s I(s)` of the matched subalgebra of {lean}`M` to
+that of the same matching on the reversed order. -/
 @[simp]
 theorem reverseAlgEquiv_matchedOne :
     reverseAlgEquiv (matchedOne R M) = op (matchedOne R (M ∘ ofDual)) := by
@@ -266,9 +276,9 @@ theorem reverseAlgEquiv_matchedOne :
   simp
 
 variable (R M) in
-/-- **The algebra of the reversed matched circle is the opposite algebra.** Rotating strand
-diagrams by half a turn is an isomorphism of the matched subalgebra of `M` with the opposite of the
-matched subalgebra of the same matching on the reversed order `αᵒᵈ`. -/
+/-- *The algebra of the reversed matched circle is the opposite algebra.* Rotating strand diagrams
+by half a turn is an isomorphism of the matched subalgebra of {lean}`M` with the opposite of the
+matched subalgebra of the same matching on the reversed order $`\alpha^{od}`. -/
 def matchedReverseAlgEquiv : matchedSubalgebra R M ≃ₐ[R] (matchedSubalgebra R (M ∘ ofDual))ᵐᵒᵖ where
   toFun x := op ⟨unop (reverseAlgEquiv (x : StrandsAlgebra R α)),
     unop_reverseAlgEquiv_mem_matchedSubalgebra_iff.2 x.property⟩
@@ -289,7 +299,7 @@ theorem coe_unop_matchedReverseAlgEquiv (x : matchedSubalgebra R M) :
       unop (reverseAlgEquiv (x : StrandsAlgebra R α)) :=
   (rfl)
 
-/-- **Orientation reversal preserves the differential of the matched subalgebra.** -/
+/-- *Orientation reversal preserves the differential of the matched subalgebra.* -/
 theorem unop_matchedReverseAlgEquiv_matchedDifferential (x : matchedSubalgebra R M) :
     unop (matchedReverseAlgEquiv R M (matchedDifferential R M x)) =
       matchedDifferential R (M ∘ ofDual) (unop (matchedReverseAlgEquiv R M x)) :=
@@ -297,19 +307,19 @@ theorem unop_matchedReverseAlgEquiv_matchedDifferential (x : matchedSubalgebra R
 
 end Reverse
 
-/-! ### The points `{1, …, n}` of a pointed matched circle -/
+/-! ### The points $`\{1, \ldots, n\}` of a pointed matched circle -/
 
 section Fin
 
 variable [DecidableEq β] {n : ℕ}
 
 variable (R) in
-/-- **`A(-Z) ≅ A(Z)ᵒᵖ`.** For a matching `M` of `{1, …, n}`, rotating strand diagrams by half a
-turn and relabelling the reversed order by `i ↦ n + 1 - i` (here `Fin.rev`) is an isomorphism of the
-matched subalgebra of `M` with the opposite of the matched subalgebra of `M ∘ Fin.rev`. When `M`
-takes the same value exactly on the pairs of a pointed matched circle `Z`, the matching
-`M ∘ Fin.rev` does so on the pairs of `-Z`, so this is the isomorphism `A(Z) ≅ A(-Z)ᵒᵖ` of
-Lipshitz, Ozsváth and Thurston. -/
+/-- *$`A(-Z) \cong A(Z)^{\mathrm{op}}`.* For a matching {lean}`M` of $`\{1, \ldots, n\}`, rotating
+strand diagrams by half a turn and relabelling the reversed order by $`i \mapsto n + 1 - i` (here
+{name}`Fin.rev`) is an isomorphism of the matched subalgebra of {lean}`M` with the opposite of the
+matched subalgebra of {lean}`M ∘ Fin.rev`. When {lean}`M` takes the same value exactly on the pairs
+of a pointed matched circle $`Z`, the matching {lean}`M ∘ Fin.rev` does so on the pairs of $`-Z`, so
+this is the isomorphism $`A(Z) \cong A(-Z)^{\mathrm{op}}` of Lipshitz, Ozsváth and Thurston. -/
 def matchedRevAlgEquiv (M : Fin n → β) :
     matchedSubalgebra R M ≃ₐ[R] (matchedSubalgebra R (M ∘ Fin.rev))ᵐᵒᵖ :=
   (matchedReverseAlgEquiv R M).trans
@@ -322,7 +332,7 @@ theorem coe_unop_matchedRevAlgEquiv (M : Fin n → β) (x : matchedSubalgebra R 
       unop (revAlgEquiv n (x : StrandsAlgebra R (Fin n))) := by
   simp [matchedRevAlgEquiv, unop_revAlgEquiv_apply, AlgEquiv.op]
 
-/-- The isomorphism `A(Z) ≅ A(-Z)ᵒᵖ` commutes with the differentials. -/
+/-- The isomorphism $`A(Z) \cong A(-Z)^{\mathrm{op}}` commutes with the differentials. -/
 theorem unop_matchedRevAlgEquiv_matchedDifferential (M : Fin n → β) (x : matchedSubalgebra R M) :
     unop (matchedRevAlgEquiv R M (matchedDifferential R M x)) =
       matchedDifferential R (M ∘ Fin.rev) (unop (matchedRevAlgEquiv R M x)) :=

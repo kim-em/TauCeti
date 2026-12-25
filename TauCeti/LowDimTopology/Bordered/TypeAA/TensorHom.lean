@@ -6,90 +6,102 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.TypeAA.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morphisms of type `AA` box tensor products over the idempotents and homotopy invariance
+# Morphisms of type $`AA` box tensor products over the idempotents and homotopy invariance
 
-Let `M` be a strictly unital type `AA` bimodule `_B M_A` over a ring of characteristic two, whose
-idempotents `ι s` of `A` are cycles, and `N`, `N'` type `D` structures over `A` with generators `X`
-and `X'`. The box tensor product proper is the submodule `M ⊗_I N` of row vectors over the
-idempotents, an `A∞` module over `Bᵐᵒᵖ` (`TauCeti.TypeDStructure.typeAABoxTensorModule`), cut out of
-the module `M ⊠ N` on all row vectors `X → M` (`TauCeti.TypeDStructure.typeAABoxModule`). A
-homomorphism `F` from `N` to `N'` of type `D` structures induces a morphism `id_M ⊠ F` from `M ⊠ N`
-to `M ⊠ N'` (`TauCeti.TypeDStructure.typeAABoxHom`), and a homotopy between homomorphisms induces a
-homotopy (`TauCeti.TypeDStructure.typeAABoxHomotopy`). This file restricts both, and the homotopy
-comparing composites, to the box tensor products over the idempotents, and shows that there the
-identity morphism of `N` induces the identity morphism of `M ⊗_I N`, which fails on all row
-vectors. Together these make `M ⊗_I N` homotopy invariant in the type `D` structure `N`.
+Let $`M` be a strictly unital type $`AA` bimodule $`{}_B M_A` over a ring of characteristic two,
+whose idempotents $`\iota s` of $`A` are cycles, and $`N`, $`N'` type $`D` structures over $`A` with
+generators $`X` and $`X'`. The box tensor product proper is the submodule $`M \otimes_I N` of row
+vectors over the idempotents, an $`A_\infty` module over $`B^{mop}`
+({name}`TauCeti.TypeDStructure.typeAABoxTensorModule`), cut out of the module $`M \boxtimes N` on
+all row vectors $`X \to M` ({name}`TauCeti.TypeDStructure.typeAABoxModule`). A homomorphism $`F`
+from $`N` to $`N'` of type $`D` structures induces a morphism $`id_M \boxtimes F` from
+$`M \boxtimes N` to $`M \boxtimes N'` ({name}`TauCeti.TypeDStructure.typeAABoxHom`), and a homotopy
+between homomorphisms induces a homotopy ({name}`TauCeti.TypeDStructure.typeAABoxHomotopy`). This
+file restricts both, and the homotopy comparing composites, to the box tensor products over the
+idempotents, and shows that there the identity morphism of $`N` induces the identity morphism of
+$`M \otimes_I N`, which fails on all row vectors. Together these make $`M \otimes_I N` homotopy
+invariant in the type $`D` structure $`N`.
 
-**Restriction.** The `z`-component of `f_{i+1}(b, φ)` (`TauCeti.TypeDStructure.typeAABoxMapAct`)
-sums operations of `M` whose last right input is an entry of the column `z` of `F` or of the
-coefficient matrix of `N'`, and these entries are fixed by right multiplication with the idempotent
-of `z`. So `m_{0,1,1}(·, ι (idem z))` fixes that component, for every row vector `φ`
-(`TauCeti.TypeDStructure.typeAABoxMapAct_mem_typeABoxTensor`). The components of `id_M ⊠ F`
-therefore send `M ⊗_I N` into `M ⊗_I N'`, and restrict to a morphism of `A∞` modules over `Bᵐᵒᵖ`
-(`TauCeti.TypeDStructure.typeAABoxTensorHom`), through the restriction of morphisms to submodules
-whose operations are those of the ambient modules
-(`TauCeti.UngradedAInfinityRightModuleHom.restrict`). In the same way a homotopy `∂H = F + G` whose
-matrix `H` is itself a morphism of type `D` structures restricts to a homotopy
-(`TauCeti.TypeDStructure.typeAABoxTensorHomotopy`).
+*Restriction.* The $`z`-component of $`f_{i+1}(b, \varphi)`
+({name}`TauCeti.TypeDStructure.typeAABoxMapAct`) sums operations of $`M` whose last right input is
+an entry of the column $`z` of $`F` or of the coefficient matrix of $`N'`, and these entries are
+fixed by right multiplication with the idempotent of $`z`. So
+$`m_{0,1,1}(\cdot, \iota(\operatorname{idem}(z)))` fixes that component, for every row vector
+$`\varphi` ({forward}`TauCeti.TypeDStructure.typeAABoxMapAct_mem_typeABoxTensor`). The components of
+$`id_M \boxtimes F` therefore send $`M \otimes_I N` into $`M \otimes_I N'`, and restrict to a
+morphism of $`A_\infty` modules over $`B^{mop}`
+({forward}`TauCeti.TypeDStructure.typeAABoxTensorHom`), through the restriction of morphisms to
+submodules whose operations are those of the ambient modules
+({name}`TauCeti.UngradedAInfinityRightModuleHom.restrict`). In the same way a homotopy
+$`\partial H = F + G` whose matrix $`H` is itself a morphism of type $`D` structures restricts to a
+homotopy ({forward}`TauCeti.TypeDStructure.typeAABoxTensorHomotopy`).
 
-**The identity.** For the identity morphism `I` of `N`, the diagonal matrix of the idempotents, the
-components of `id_M ⊠ I` with at least one left input vanish: every path from `X` to the second copy
-of `X` steps through an entry of `I`, which is zero or an idempotent, and a strictly unital bimodule
-kills its operations with a left input and an idempotent right input
-(`TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`). The component without left input is
-the map induced by `I` on the type `A` box tensor products, the action `m_{0,1,1}(φ z, ι (idem z))`
-of the idempotents, which is the identity exactly on `M ⊗_I N`. Hence `id_M ⊠ I` restricts to the
-identity morphism of `M ⊗_I N` (`TauCeti.TypeDStructure.typeAABoxTensorHom_idMorphism`).
+*The identity.* For the identity morphism $`I` of $`N`, the diagonal matrix of the idempotents, the
+components of $`id_M \boxtimes I` with at least one left input vanish: every path from $`X` to the
+second copy of $`X` steps through an entry of $`I`, which is zero or an idempotent, and a strictly
+unital bimodule kills its operations with a left input and an idempotent right input
+({forward}`TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`). The component without left
+input is the map induced by $`I` on the type $`A` box tensor products, the action
+$`m_{0,1,1}(\varphi(z), \iota(\operatorname{idem}(z)))` of the idempotents, which is the identity
+exactly on $`M \otimes_I N`. Hence $`id_M \boxtimes I` restricts to the identity morphism of
+$`M \otimes_I N` ({forward}`TauCeti.TypeDStructure.typeAABoxTensorHom_idMorphism`).
 
-**Composites.** For homomorphisms `F` from `N` to `N'` and `G` from `N'` to `N''`, the homotopy
-between `(id_M ⊠ G) ∘ (id_M ⊠ F)` and `id_M ⊠ (F G)`
-(`TauCeti.TypeDStructure.typeAABoxCompHomotopy`) sums operations of `M` whose last right input is
-an entry of the column `z` of `G` or of the coefficient matrix of `N''`, so it also takes values in
-`M ⊗_I N''` (`TauCeti.TypeDStructure.typeAABoxCompHomotopyAct_mem_typeABoxTensor`). It restricts
-to a homotopy between the composite of the restricted morphisms and the restricted morphism of
-`F G` (`TauCeti.TypeDStructure.typeAABoxTensorCompHomotopy`).
+*Composites.* For homomorphisms $`F` from $`N` to $`N'` and $`G` from $`N'` to $`N''`, the homotopy
+between $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and $`id_M \boxtimes (F G)`
+({name}`TauCeti.TypeDStructure.typeAABoxCompHomotopy`) sums operations of $`M` whose last right
+input is an entry of the column $`z` of $`G` or of the coefficient matrix of $`N''`, so it also
+takes values in $`M \otimes_I N''`
+({forward}`TauCeti.TypeDStructure.typeAABoxCompHomotopyAct_mem_typeABoxTensor`). It restricts to a
+homotopy between the composite of the restricted morphisms and the restricted morphism of $`F G`
+({forward}`TauCeti.TypeDStructure.typeAABoxTensorCompHomotopy`).
 
-**Homotopy invariance.** Let `F` from `N` to `N'` and `G` from `N'` to `N` be homomorphisms and
-`H` a morphism of `N` with `∂H = F G + 1`. Composing the homotopy from
-`(id_M ⊠ G) ∘ (id_M ⊠ F)` to `id_M ⊠ (F G)`, the homotopy from `id_M ⊠ (F G)` to `id_M ⊠ 1` induced
-by `H`, and the identity law, the composite of the morphisms induced by `F` and `G` on the box
-tensor products over the idempotents is homotopic to the identity of `M ⊗_I N`
-(`TauCeti.TypeDStructure.typeAABoxTensorHomotopyId`). With the same statement for `N'`, a homotopy
-equivalence of type `D` structures induces a homotopy equivalence `M ⊗_I N ≃ M ⊗_I N'` of `A∞`
-modules over `Bᵐᵒᵖ`: the type `AA` box tensor product over the idempotents is homotopy invariant
-in its type `D` factor.
+*Homotopy invariance.* Let $`F` from $`N` to $`N'` and $`G` from $`N'` to $`N` be homomorphisms and
+$`H` a morphism of $`N` with $`\partial H = F G + 1`. Composing the homotopy from
+$`(id_M \boxtimes G) \circ (id_M \boxtimes F)` to $`id_M \boxtimes (F G)`, the homotopy from
+$`id_M \boxtimes (F G)` to $`id_M \boxtimes 1` induced by $`H`, and the identity law, the composite
+of the morphisms induced by $`F` and $`G` on the box tensor products over the idempotents is
+homotopic to the identity of $`M \otimes_I N`
+({forward}`TauCeti.TypeDStructure.typeAABoxTensorHomotopyId`). With the same statement for $`N'`, a
+homotopy equivalence of type $`D` structures induces a homotopy equivalence
+$`M \otimes_I N \simeq M \otimes_I N'` of $`A_\infty` modules over $`B^{mop}`: the type $`AA` box
+tensor product over the idempotents is homotopy invariant in its type $`D` factor.
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.typeAABoxTensorHom`: for a homomorphism `F` from `N` to `N'`, the
-  morphism `id_M ⊠ F` from `M ⊗_I N` to `M ⊗_I N'`.
-* `TauCeti.TypeDStructure.typeAABoxTensorHomotopy`: for a morphism `H` with `∂H = F + G`, the
-  homotopy between the restricted morphisms of `F` and `G`.
-* `TauCeti.TypeDStructure.typeAABoxTensorCompHomotopy`: for homomorphisms `F` and `G`, the
-  homotopy between the composite of the restricted morphisms and the restricted morphism of `F G`.
-* `TauCeti.TypeDStructure.typeAABoxTensorHomotopyId`: for homomorphisms `F` and `G` and a morphism
-  `H` with `∂H = F G + 1`, the homotopy between the composite of the restricted morphisms of `F`
-  and `G` and the identity of `M ⊗_I N`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxTensorHom`: for a homomorphism $`F` from $`N` to $`N'`,
+  the morphism $`id_M \boxtimes F` from $`M \otimes_I N` to $`M \otimes_I N'`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxTensorHomotopy`: for a morphism $`H` with
+  $`\partial H = F + G`, the homotopy between the restricted morphisms of $`F` and $`G`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxTensorCompHomotopy`: for homomorphisms $`F` and $`G`,
+  the homotopy between the composite of the restricted morphisms and the restricted morphism of
+  $`F G`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxTensorHomotopyId`: for homomorphisms $`F` and $`G` and a
+  morphism $`H` with $`\partial H = F G + 1`, the homotopy between the composite of the restricted
+  morphisms of $`F` and $`G` and the identity of $`M \otimes_I N`.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.typeAABoxMapAct_mem_typeABoxTensor`: the components of `id_M ⊠ F` take
-  values in `M ⊗_I N'`.
-* `TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`: the components of `id_M ⊠ I` with
-  at least one left input vanish.
-* `TauCeti.TypeDStructure.typeAABoxTensorHom_idMorphism`: the identity morphism of `N` induces the
-  identity morphism of `M ⊗_I N`.
-* `TauCeti.TypeDStructure.typeAABoxCompHomotopyAct_mem_typeABoxTensor`: the components of the
-  homotopy between `(id_M ⊠ G) ∘ (id_M ⊠ F)` and `id_M ⊠ (F G)` take values in `M ⊗_I N''`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxMapAct_mem_typeABoxTensor`: the components of
+  $`id_M \boxtimes F` take values in $`M \otimes_I N'`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`: the components of
+  $`id_M \boxtimes I` with at least one left input vanish.
+* {forward}`TauCeti.TypeDStructure.typeAABoxTensorHom_idMorphism`: the identity morphism of $`N`
+  induces the identity morphism of $`M \otimes_I N`.
+* {forward}`TauCeti.TypeDStructure.typeAABoxCompHomotopyAct_mem_typeABoxTensor`: the components of
+  the homotopy between $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and $`id_M \boxtimes (F G)`
+  take values in $`M \otimes_I N''`.
 
 ## References
 
 * R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer
-  homology*, Geom. Topol. **19** (2015), 525–724,
-  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3 (box tensor products of type `AA`
-  bimodules with type `D` structures, their functoriality and homotopy invariance in the type `D`
+  homology*, Geom. Topol. *19* (2015), 525–724,
+  [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3 (box tensor products of type $`AA`
+  bimodules with type $`D` structures, their functoriality and homotopy invariance in the type $`D`
   structure).
 -/
 
@@ -106,12 +118,14 @@ variable {R A B M : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra
   {T : Type*} {ιB : T → B} {X X' : Type*} [Fintype X] [DecidableEq X] [Fintype X']
   [DecidableEq X']
 
-/-- **The components of `id_M ⊠ F` take values in `M ⊗_I N'`.** Let `M` be a strictly unital type
-`AA` bimodule over a ring of characteristic two whose idempotents `ι s` of `A` are cycles, and `F` a
-morphism from `N` to `N'`. Then for every row vector `φ : X → M`, not necessarily in `M ⊗_I N`, the
-row vector `f_{i+1}(b₁, …, bᵢ, φ)` is fixed by `m_{0,1,1}(·, ι (idem z))` in each component `z`: the
-last right input of each of its terms is an entry of the column `z` of `F` or of the coefficient
-matrix of `N'`, and the idempotent of `z` is a right unit for it. -/
+/-- *The components of $`id_M \boxtimes F` take values in $`M \otimes_I N'`.* Let {lean}`M` be a
+strictly unital type $`AA` bimodule over a ring of characteristic two whose idempotents $`\iota s`
+of {lean}`A` are cycles, and {lean}`F` a morphism from {lean}`N` to {lean}`N'`. Then for every row
+vector $`\varphi : X \to M`, not necessarily in $`M \otimes_I N`, the row vector
+$`f_{i+1}(b_1, \ldots, b_i, \varphi)` is fixed by $`m_{0,1,1}(\cdot, \iota(\operatorname{idem}(z)))`
+in each component $`z`: the last right input of each of its terms is an entry of the column $`z` of
+{lean}`F` or of the coefficient matrix of {lean}`N'`, and the idempotent of $`z` is a right unit for
+it. -/
 theorem typeAABoxMapAct_mem_typeABoxTensor [CharP R 2] (N : TypeDStructure dA ι X)
     (N' : TypeDStructure dA ι X') {Mm : UngradedAInfinityBimodule dB dA M}
     (hMm : Mm.IsStrictlyUnital ιB ι) (hι : ∀ s, dA (ι s) = 0) {F : Matrix X X' A}
@@ -137,12 +151,13 @@ variable (N : TypeDStructure dA ι X) (N' : TypeDStructure dA ι X')
   (hMm : Mm.IsStrictlyUnital ιB ι) (hι : ∀ s, dA (ι s) = 0)
 
 include hC in
-/-- **A homomorphism of type `D` structures induces a morphism of box tensor products over the
-idempotents.** For a strictly unital type `AA` bimodule `M` over a ring of characteristic two whose
-idempotents of `A` are cycles, and a homomorphism `F` from `N` to `N'`, the morphism `id_M ⊠ F` from
-`M ⊠ N` to `M ⊠ N'` (`TauCeti.TypeDStructure.typeAABoxHom`) restricts to a morphism of `A∞`
-modules over `Bᵐᵒᵖ` from `M ⊗_I N` to `M ⊗_I N'`. The boundedness hypotheses are those of
-`TauCeti.TypeDStructure.typeAABoxHom`. -/
+/-- *A homomorphism of type $`D` structures induces a morphism of box tensor products over the
+idempotents.* For a strictly unital type $`AA` bimodule {lean}`M` over a ring of characteristic two
+whose idempotents of {lean}`A` are cycles, and a homomorphism {lean}`F` from {lean}`N` to
+{lean}`N'`, the morphism $`id_M \boxtimes F` from $`M \boxtimes N` to $`M \boxtimes N'`
+({name}`TauCeti.TypeDStructure.typeAABoxHom`) restricts to a morphism of $`A_\infty` modules over
+$`B^{mop}` from $`M \otimes_I N` to $`M \otimes_I N'`. The boundedness hypotheses are those of
+{name}`TauCeti.TypeDStructure.typeAABoxHom`. -/
 noncomputable def typeAABoxTensorHom [CharP R 2] :
     UngradedAInfinityRightModuleHom (N.typeAABoxTensorModule Mm h hMm hι)
       (N'.typeAABoxTensorModule Mm h' hMm hι) :=
@@ -153,8 +168,9 @@ noncomputable def typeAABoxTensorHom [CharP R 2] :
       rw [typeAABoxHom_map]
       exact typeAABoxMapAct_mem_typeABoxTensor N N' hMm hι hF _ φ
 
-/-- The component `f_{n+1}(·, c₁, …, cₙ)` of `id_M ⊠ F` on `M ⊗_I N` is the component
-`f_{n+1}(unop cₙ, …, unop c₁, ·)` with left inputs in `B`. -/
+/-- The component $`f_{n+1}(\cdot, c_1, \ldots, c_n)` of $`id_M \boxtimes F` on $`M \otimes_I N` is
+the component $`f_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)` with
+left inputs in {lean}`B`. -/
 @[simp]
 theorem coe_typeAABoxTensorHom_map_apply [CharP R 2] (n : ℕ) (c : Fin n → Bᵐᵒᵖ)
     (φ : N.typeABoxTensor Mm.toRightModule) :
@@ -163,7 +179,8 @@ theorem coe_typeAABoxTensorHom_map_apply [CharP R 2] (n : ℕ) (c : Fin n → B�
   rw [typeAABoxTensorHom, UngradedAInfinityRightModuleHom.coe_restrict_map_apply,
     typeAABoxHom_map]
 
-/-- The morphism `id_M ⊠ F` on `M ⊗_I N` is strictly unital for the units `op (ιB s)` of `Bᵐᵒᵖ`. -/
+/-- The morphism $`id_M \boxtimes F` on $`M \otimes_I N` is strictly unital for the units
+{lean}`op (ιB s)` of $`B^{mop}`. -/
 theorem isStrictlyUnital_typeAABoxTensorHom [CharP R 2] :
     (typeAABoxTensorHom N N' Mm F hF hF' h h' hC hMm hι).IsStrictlyUnital fun s => op (ιB s) :=
   (isStrictlyUnital_typeAABoxHom N N' Mm F hF hF' h h' hC hMm).restrict _ _ _
@@ -172,12 +189,13 @@ variable {N N' Mm} {F G : Matrix X X' A} {hF : F ∈ morphisms N N'}
   {hF' : morphismDifferential N N' F = 0} {hG : G ∈ morphisms N N'}
   {hG' : morphismDifferential N N' G = 0}
 
-/-- **Homotopic homomorphisms of type `D` structures induce homotopic morphisms of box tensor
-products over the idempotents.** Over a ring of characteristic two, for a strictly unital type `AA`
-bimodule whose idempotents of `A` are cycles, homomorphisms `F` and `G` from `N` to `N'` and a
-morphism `H` from `N` to `N'` with `∂H = F + G`, the homotopy between `id_M ⊠ F` and `id_M ⊠ G`
-(`TauCeti.TypeDStructure.typeAABoxHomotopy`) restricts to a homotopy between the morphisms they
-induce from `M ⊗_I N` to `M ⊗_I N'`. -/
+/-- *Homotopic homomorphisms of type $`D` structures induce homotopic morphisms of box tensor
+products over the idempotents.* Over a ring of characteristic two, for a strictly unital type $`AA`
+bimodule whose idempotents of {lean}`A` are cycles, homomorphisms {lean}`F` and {lean}`G` from
+{lean}`N` to {lean}`N'` and a morphism {lean}`H` from {lean}`N` to {lean}`N'` with
+$`\partial H = F + G`, the homotopy between $`id_M \boxtimes F` and $`id_M \boxtimes G`
+({name}`TauCeti.TypeDStructure.typeAABoxHomotopy`) restricts to a homotopy between the morphisms
+they induce from $`M \otimes_I N` to $`M \otimes_I N'`. -/
 noncomputable def typeAABoxTensorHomotopy [CharP R 2]
     (hCF : (cone N N' F hF hF').IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
     (hCG : (cone N N' G hG hG').IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
@@ -191,8 +209,10 @@ noncomputable def typeAABoxTensorHomotopy [CharP R 2]
     rw [typeAABoxHomotopy_map]
     exact typeAABoxMapAct_mem_typeABoxTensor N N' hMm hι hHm _ φ
 
-/-- The component `h_{n+1}(·, c₁, …, cₙ)` of the homotopy induced by `H` on `M ⊗_I N` is the
-component `h_{n+1}(unop cₙ, …, unop c₁, ·)` of `H` with left inputs in `B`. -/
+/-- The component $`h_{n+1}(\cdot, c_1, \ldots, c_n)` of the homotopy induced by {lean}`H` on
+$`M \otimes_I N` is the component
+$`h_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)` of {lean}`H` with left
+inputs in {lean}`B`. -/
 @[simp]
 theorem coe_typeAABoxTensorHomotopy_map_apply [CharP R 2]
     (hCF : (cone N N' F hF hF').IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
@@ -214,10 +234,10 @@ section Identity
 
 variable (N : TypeDStructure dA ι X) {Mm : UngradedAInfinityBimodule dB dA M}
 
-/-- **The components of `id_M ⊠ I` with a left input vanish**, for the identity morphism `I` of
-`N` and a strictly unital bimodule. A path from the first copy of `X` to the second steps through
-an entry of `I`, which is zero or an idempotent, so each term is an operation of `M` with at least
-one left input and an idempotent right input, which vanishes. -/
+/-- *The components of $`id_M \boxtimes I` with a left input vanish*, for the identity morphism $`I`
+of {lean}`N` and a strictly unital bimodule. A path from the first copy of {lean}`X` to the second
+steps through an entry of $`I`, which is zero or an idempotent, so each term is an operation of
+{lean}`M` with at least one left input and an idempotent right input, which vanishes. -/
 theorem typeAABoxMapAct_idMorphism_eq_zero (hMm : Mm.IsStrictlyUnital ιB ι) {i : ℕ} (hi : i ≠ 0)
     (b : Fin i → B) (φ : X → M) : typeAABoxMapAct N N Mm N.idMorphism i b φ = 0 := by
   funext z
@@ -249,13 +269,13 @@ theorem typeAABoxMapAct_idMorphism_eq_zero (hMm : Mm.IsStrictlyUnital ιB ι) {i
 variable (Mm) (h : N.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
   (hMm : Mm.IsStrictlyUnital ιB ι) (hι : ∀ s, dA (ι s) = 0)
 
-/-- **The identity morphism induces the identity of `M ⊗_I N`.** Over a ring of characteristic
-two, for a strictly unital type `AA` bimodule whose idempotents of `A` are cycles, the morphism
-`id_M ⊠ I` induced by the identity morphism `I` of `N` on the box tensor product over the
-idempotents is the identity morphism. Its first component acts by the idempotents, which fix
-`M ⊗_I N`, and its other components vanish
-(`TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`). On all row vectors `X → M` the first
-component is not the identity, so the restriction is needed. -/
+/-- *The identity morphism induces the identity of $`M \otimes_I N`.* Over a ring of characteristic
+two, for a strictly unital type $`AA` bimodule whose idempotents of {lean}`A` are cycles, the
+morphism $`id_M \boxtimes I` induced by the identity morphism $`I` of {lean}`N` on the box tensor
+product over the idempotents is the identity morphism. Its first component acts by the idempotents,
+which fix $`M \otimes_I N`, and its other components vanish
+({name}`TauCeti.TypeDStructure.typeAABoxMapAct_idMorphism_eq_zero`). On all row vectors $`X \to M`
+the first component is not the identity, so the restriction is needed. -/
 theorem typeAABoxTensorHom_idMorphism [CharP R 2] (hid : N.idMorphism ∈ morphisms N N)
     (hid' : morphismDifferential N N N.idMorphism = 0)
     (hC : (cone N N N.idMorphism hid hid').IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0) :
@@ -283,14 +303,15 @@ section Composition
 
 variable {X'' : Type*} [Fintype X''] [DecidableEq X'']
 
-/-- **The components of the composite homotopy take values in `M ⊗_I N''`.** Let `M` be a strictly
-unital type `AA` bimodule over a ring of characteristic two whose idempotents `ι s` of `A` are
-cycles, `F` any matrix from the generators of `N` to those of `N'` and `G` a morphism from `N'` to
-`N''`. Then for every row vector `φ : X → M` the components
-`TauCeti.TypeDStructure.typeAABoxCompHomotopyAct` of the homotopy between `(id_M ⊠ G) ∘ (id_M ⊠ F)`
-and `id_M ⊠ (F G)` lie in `M ⊗_I N''`: the last right input of each of their terms is an entry of
-the column `z` of `G` or of the coefficient matrix of `N''`, and the idempotent of `z` is a right
-unit for it. -/
+/-- *The components of the composite homotopy take values in $`M \otimes_I N''`.* Let {lean}`M` be a
+strictly unital type $`AA` bimodule over a ring of characteristic two whose idempotents $`\iota s`
+of {lean}`A` are cycles, {lean}`F` any matrix from the generators of {lean}`N` to those of
+{lean}`N'` and {lean}`G` a morphism from {lean}`N'` to {lean}`N''`. Then for every row vector
+$`\varphi : X \to M` the components {name}`TauCeti.TypeDStructure.typeAABoxCompHomotopyAct` of the
+homotopy between $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and $`id_M \boxtimes (F G)` lie in
+$`M \otimes_I N''`: the last right input of each of their terms is an entry of the column $`z` of
+{lean}`G` or of the coefficient matrix of {lean}`N''`, and the idempotent of $`z` is a right unit
+for it. -/
 theorem typeAABoxCompHomotopyAct_mem_typeABoxTensor [CharP R 2] (N : TypeDStructure dA ι X)
     (N' : TypeDStructure dA ι X') (N'' : TypeDStructure dA ι X'')
     {Mm : UngradedAInfinityBimodule dB dA M} (hMm : Mm.IsStrictlyUnital ιB ι)
@@ -311,13 +332,16 @@ variable {N : TypeDStructure dA ι X} {N' : TypeDStructure dA ι X'} {N'' : Type
   {hG' : morphismDifferential N' N'' G = 0} {hFG : F * G ∈ morphisms N N''}
   {hFG' : morphismDifferential N N'' (F * G) = 0}
 
-/-- **Composites of homomorphisms of type `D` structures induce composites of morphisms of box
-tensor products over the idempotents, up to homotopy.** Over a ring of characteristic two, for a
-strictly unital type `AA` bimodule whose idempotents of `A` are cycles and homomorphisms `F` from
-`N` to `N'` and `G` from `N'` to `N''`, the homotopy between `(id_M ⊠ G) ∘ (id_M ⊠ F)` and
-`id_M ⊠ (F G)` (`TauCeti.TypeDStructure.typeAABoxCompHomotopy`) restricts to a homotopy between the
-composite of the morphisms induced by `F` and `G` from `M ⊗_I N` to `M ⊗_I N''` and the morphism
-induced by `F G`. The hypotheses are those of `TauCeti.TypeDStructure.typeAABoxCompHomotopy`. -/
+/-- *Composites of homomorphisms of type $`D` structures induce composites of morphisms of box
+tensor products over the idempotents, up to homotopy.* Over a ring of characteristic two, for a
+strictly unital type $`AA` bimodule whose idempotents of {lean}`A` are cycles and homomorphisms
+{lean}`F` from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N''`, the homotopy
+between $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and $`id_M \boxtimes (F G)`
+({name}`TauCeti.TypeDStructure.typeAABoxCompHomotopy`) restricts to a homotopy between the composite
+of the morphisms induced by {lean}`F` and {lean}`G` from $`M \otimes_I N` to $`M \otimes_I N''` and
+the morphism induced by $`F G`. The hypotheses are those of
+{name}`TauCeti.TypeDStructure.typeAABoxCompHomotopy`.
+-/
 noncomputable def typeAABoxTensorCompHomotopy [CharP R 2]
     (h : N.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
     (h' : N'.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
@@ -347,9 +371,11 @@ noncomputable def typeAABoxTensorCompHomotopy [CharP R 2]
       rw [typeAABoxCompHomotopy_map]
       exact typeAABoxCompHomotopyAct_mem_typeABoxTensor N N' N'' hMm hι F hG _ φ
 
-/-- The component `k_{n+1}(·, c₁, …, cₙ)` of the homotopy between the composite of the morphisms
-induced by `F` and `G` on the box tensor products over the idempotents and the morphism induced by
-`F G` is the component `k_{n+1}(unop cₙ, …, unop c₁, ·)` with left inputs in `B`. -/
+/-- The component $`k_{n+1}(\cdot, c_1, \ldots, c_n)` of the homotopy between the composite of the
+morphisms induced by {lean}`F` and {lean}`G` on the box tensor products over the idempotents and the
+morphism induced by $`F G` is the component
+$`k_{n+1}(\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1), \cdot)` with left inputs in
+{lean}`B`. -/
 @[simp]
 theorem coe_typeAABoxTensorCompHomotopy_map_apply [CharP R 2]
     (h : N.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
@@ -370,7 +396,7 @@ theorem coe_typeAABoxTensorCompHomotopy_map_apply [CharP R 2]
 
 end Composition
 
-/-! ### Homotopy invariance in the type `D` structure -/
+/-! ### Homotopy invariance in the type $`D` structure -/
 
 section Invariance
 
@@ -379,18 +405,21 @@ variable {N : TypeDStructure dA ι X} {N' : TypeDStructure dA ι X'}
   {G : Matrix X' X A} {hF : F ∈ morphisms N N'} {hF' : morphismDifferential N N' F = 0}
   {hG : G ∈ morphisms N' N} {hG' : morphismDifferential N' N G = 0}
 
-/-- **Homotopy invariance of the box tensor product over the idempotents in the type `D`
-structure.** Over a ring of characteristic two, let `A` be a differential algebra whose idempotents
-`ι s` are cycles, `M` a strictly unital type `AA` bimodule, let `F` from `N` to `N'` and
-`G` from `N'` to `N` be homomorphisms of type `D` structures and `H` a morphism from `N` to itself
-with `∂H = F G + 1`. If heights on the generators of `N` and `N'` strictly increase along their
-nonzero coefficients, or if, for each number of left inputs, the operations of `M` vanish from some
-number of right inputs on, then the composite `(id_M ⊠ G) ∘ (id_M ⊠ F)` of the morphisms of `A∞`
-modules over `Bᵐᵒᵖ` induced on the box tensor products over the idempotents is homotopic to the
-identity of `M ⊗_I N`. Applied also with the roles of `N` and `N'` exchanged, a homotopy
-equivalence of type `D` structures induces a homotopy equivalence `M ⊗_I N ≃ M ⊗_I N'` of `A∞`
-modules over `Bᵐᵒᵖ`. The hypotheses `h`, `h'`, `hCF` and `hCG` are those of the box tensor products
-and of the morphisms `TauCeti.TypeDStructure.typeAABoxTensorHom`. -/
+/-- *Homotopy invariance of the box tensor product over the idempotents in the type $`D` structure.*
+Over a ring of characteristic two, let {lean}`A` be a differential algebra whose idempotents
+$`\iota s` are cycles, {lean}`M` a strictly unital type $`AA` bimodule, let {lean}`F` from {lean}`N`
+to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N` be homomorphisms of type $`D` structures
+and {lean}`H` a morphism from {lean}`N` to itself with $`\partial H = F G + 1`. If heights on the
+generators of {lean}`N` and {lean}`N'` strictly increase along their nonzero coefficients, or if,
+for each number of left inputs, the operations of {lean}`M` vanish from some number of right inputs
+on, then the composite $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` of the morphisms of
+$`A_\infty` modules over $`B^{mop}` induced on the box tensor products over the idempotents is
+homotopic to the identity of $`M \otimes_I N`. Applied also with the roles of {lean}`N` and
+{lean}`N'` exchanged, a homotopy equivalence of type $`D` structures induces a homotopy equivalence
+$`M \otimes_I N \simeq M \otimes_I N'` of $`A_\infty` modules over $`B^{mop}`. The hypotheses
+{lean}`h`, {lean}`h'`, {lean}`hCF` and {lean}`hCG` are those of the box tensor products and of the
+morphisms {name}`TauCeti.TypeDStructure.typeAABoxTensorHom`.
+-/
 noncomputable def typeAABoxTensorHomotopyId [CharP R 2] (hd : IsUngradedDGAlgebra dA)
     (h : N.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
     (h' : N'.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)
@@ -425,10 +454,11 @@ noncomputable def typeAABoxTensorHomotopyId [CharP R 2] (hd : IsUngradedDGAlgebr
     UngradedAInfinityRightModuleHom.Homotopy.ofEq
       (typeAABoxTensorHom_idMorphism N Mm h hMm hι hid hid' hC)
 
-/-- The component `h_{n+1}(·, c₁, …, cₙ)` of the homotopy between `(id_M ⊠ G) ∘ (id_M ⊠ F)` and
-the identity of `M ⊗_I N` is the sum of the component of the homotopy between
-`(id_M ⊠ G) ∘ (id_M ⊠ F)` and `id_M ⊠ (F G)` and the component induced by `H`, with left inputs
-`unop cₙ, …, unop c₁` in `B`. -/
+/-- The component $`h_{n+1}(\cdot, c_1, \ldots, c_n)` of the homotopy between
+$`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and the identity of $`M \otimes_I N` is the sum of
+the component of the homotopy between $`(id_M \boxtimes G) \circ (id_M \boxtimes F)` and
+$`id_M \boxtimes (F G)` and the component induced by {lean}`H`, with left inputs
+$`\operatorname{unop}(c_n), \ldots, \operatorname{unop}(c_1)` in {lean}`B`. -/
 @[simp]
 theorem coe_typeAABoxTensorHomotopyId_map_apply [CharP R 2] (hd : IsUngradedDGAlgebra dA)
     (h : N.IsBounded ∨ ∀ i, ∃ K, ∀ n, K ≤ n → Mm.act i n = 0)

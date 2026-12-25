@@ -7,46 +7,49 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting homomorphisms and homotopies of type `DA` bimodules
+# Restricting homomorphisms and homotopies of type DA bimodules
 
-A type `DA` bimodule `P` restricts to the generators satisfying a predicate `p` when no operation
-leads from a generator satisfying `p` to one that does not (`TauCeti.TypeDAStructure.restrict`).
-This file restricts homomorphisms and homotopies along with their source and target. Let `P` and
-`P'` restrict along `p` and `p'`.
+A type DA bimodule $`P` restricts to the generators satisfying a predicate $`p` when no operation
+leads from a generator satisfying $`p` to one that does not
+({name}`TauCeti.TypeDAStructure.restrict`). This file restricts homomorphisms and homotopies along
+with their source and target. Let $`P` and $`P'` restrict along $`p` and $`p'`.
 
-* **The differential of morphisms.** For a family `φ` of coefficient matrices from `P` to `P'` that
-  does not lead from a generator satisfying `p` to one not satisfying `p'`, the differential of
-  morphisms of the restricted family between the restricted bimodules is the restriction of the
-  differential of morphisms of `φ`
-  (`TauCeti.TypeDAStructure.morphismDifferential_restrict`). The composite terms only pass through
-  generators satisfying `p` or `p'`: those through the others vanish by the closure of `P`, or by
-  that of `φ`.
-* **Homomorphisms and homotopies.** Hence a homomorphism `f : P → P'` with this closure property
-  restricts to a homomorphism between the restrictions (`TauCeti.TypeDAHom.restrict`), and so does
-  a homotopy (`TauCeti.TypeDAHom.Homotopy.restrict`).
-* **Composites and identities.** Composites of homomorphisms with this closure property have it
-  too (`TauCeti.TypeDAHom.comp_coeff_eq_zero_of_forall`), and so does the identity, whose
+* *The differential of morphisms.* For a family $`\varphi` of coefficient matrices from $`P` to
+  $`P'` that does not lead from a generator satisfying $`p` to one not satisfying $`p'`, the
+  differential of morphisms of the restricted family between the restricted bimodules is the
+  restriction of the differential of morphisms of $`\varphi`
+  ({forward}`TauCeti.TypeDAStructure.morphismDifferential_restrict`). The composite terms only pass
+  through generators satisfying $`p` or $`p'`: those through the others vanish by the closure of
+  $`P`, or by that of $`\varphi`.
+* *Homomorphisms and homotopies.* Hence a homomorphism $`f : P \to P'` with this closure property
+  restricts to a homomorphism between the restrictions ({forward}`TauCeti.TypeDAHom.restrict`), and
+  so does a homotopy ({forward}`TauCeti.TypeDAHom.Homotopy.restrict`).
+* *Composites and identities.* Composites of homomorphisms with this closure property have it too
+  ({forward}`TauCeti.TypeDAHom.comp_coeff_eq_zero_of_forall`), and so does the identity, whose
   off-diagonal coefficients vanish. Restricting commutes with composites, whose terms through
-  generators not satisfying `p'` vanish (`TauCeti.TypeDAHom.restrict_comp`), and the restriction of
-  the identity is the identity (`TauCeti.TypeDAHom.restrict_id`).
+  generators not satisfying $`p'` vanish ({forward}`TauCeti.TypeDAHom.restrict_comp`), and the
+  restriction of the identity is the identity ({forward}`TauCeti.TypeDAHom.restrict_id`).
 
 This is how the homomorphisms and homotopies induced on box tensor products pass to the box tensor
 products over the idempotents, which are restrictions to the generators with matching idempotents
-(`TauCeti.TypeDAStructure.boxTensorTypeDA`).
+({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Box.Tensor")}`TauCeti.TypeDAStructure.boxTensorTypeDA`).
 
 ## Main definitions
 
-* `TauCeti.TypeDAHom.restrict`: the restriction of a homomorphism of type `DA` bimodules.
-* `TauCeti.TypeDAHom.Homotopy.restrict`: the restriction of a homotopy.
+* {forward}`TauCeti.TypeDAHom.restrict`: the restriction of a homomorphism of type DA bimodules.
+* {forward}`TauCeti.TypeDAHom.Homotopy.restrict`: the restriction of a homotopy.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.morphismDifferential_restrict`: the differential of morphisms of a
-  restricted family.
-* `TauCeti.TypeDAHom.restrict_comp`: restriction commutes with composites.
-* `TauCeti.TypeDAHom.restrict_id`: the restriction of the identity is the identity.
+* {forward}`TauCeti.TypeDAStructure.morphismDifferential_restrict`: the differential of morphisms of
+  a restricted family.
+* {forward}`TauCeti.TypeDAHom.restrict_comp`: restriction commutes with composites.
+* {forward}`TauCeti.TypeDAHom.restrict_id`: the restriction of the identity is the identity.
 -/
 
 public section
@@ -66,11 +69,12 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
 
 namespace TypeDAStructure
 
-/-- **The differential of morphisms of a restricted family.** Let `P` and `P'` restrict to the
-generators satisfying `p` and `p'`, and let `φ` be a family of coefficient matrices from `P` to
-`P'` whose coefficients from a generator satisfying `p` to one not satisfying `p'` vanish. Then
-the differential of morphisms of the restriction of `φ`, between the restrictions of `P` and
-`P'`, is the restriction of the differential of morphisms of `φ`. -/
+/-- *The differential of morphisms of a restricted family.* Let {lean}`P` and {lean}`P'` restrict to
+the generators satisfying {lean}`p` and {lean}`p'`, and let {lean}`φ` be a family of coefficient
+matrices from {lean}`P` to {lean}`P'` whose coefficients from a generator satisfying {lean}`p` to
+one not satisfying {lean}`p'` vanish. Then the differential of morphisms of the restriction of
+{lean}`φ`, between the restrictions of {lean}`P` and {lean}`P'`, is the restriction of the
+differential of morphisms of {lean}`φ`. -/
 theorem morphismDifferential_restrict
     (φ : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (Matrix Y Y' B))
     (hφ : ∀ n a y y', p y → ¬p' y' → φ n a y y' = 0) (n : ℕ) (a : Fin n → A)
@@ -107,10 +111,11 @@ variable {U : TypeDAStructure dA dB ιB {y // p y}} {U' : TypeDAStructure dA dB 
 /-! ### Composites do not leave the restricted generators -/
 
 omit [DecidablePred p] [DecidablePred p'] [DecidablePred p''] in
-/-- **Composites do not leave the restricted generators.** If no coefficient of `f : P → P'` leads
-from a generator satisfying `p` to one not satisfying `p'`, and no coefficient of `g : P' → P''`
-from a generator satisfying `p'` to one not satisfying `p''`, then no coefficient of `g ∘ f` leads
-from a generator satisfying `p` to one not satisfying `p''`. -/
+/-- *Composites do not leave the restricted generators.* If no coefficient of $`f : P \to P'` leads
+from a generator satisfying {lean}`p` to one not satisfying {lean}`p'`, and no coefficient of
+$`g : P' \to P''` from a generator satisfying {lean}`p'` to one not satisfying {lean}`p''`, then no
+coefficient of $`g \circ f` leads from a generator satisfying {lean}`p` to one not satisfying
+{lean}`p''`. -/
 theorem comp_coeff_eq_zero_of_forall [CharP R 2] (hdB : IsUngradedDGAlgebra dB)
     {f : TypeDAHom P P'} {g : TypeDAHom P' P''}
     (hf : ∀ n a y y', p y → ¬p' y' → f.coeff n a y y' = 0)
@@ -128,12 +133,13 @@ section Restrict
 
 variable (f : TypeDAHom P P')
 
-/-- The **restriction of a homomorphism** `f : P → P'` of type `DA` bimodules to the restrictions
-`U` and `U'` of `P` and `P'` to the generators satisfying `p` and `p'`
-(`TauCeti.TypeDAStructure.restrict`), when no coefficient of `f` leads from a generator satisfying
-`p` to one not satisfying `p'`: the coefficients of `f` between the generators satisfying `p` and
-`p'`. The restrictions are given up to equalities `hU` and `hU'`, so that bimodules defined as
-restrictions, such as the box tensor products over the idempotents, can be used directly. -/
+/-- The *restriction of a homomorphism* $`f : P \to P'` of type DA bimodules to the restrictions
+{lean}`U` and {lean}`U'` of {lean}`P` and {lean}`P'` to the generators satisfying {lean}`p` and
+{lean}`p'` ({name}`TauCeti.TypeDAStructure.restrict`), when no coefficient of {lean}`f` leads from a
+generator satisfying {lean}`p` to one not satisfying {lean}`p'`: the coefficients of {lean}`f`
+between the generators satisfying {lean}`p` and {lean}`p'`. The restrictions are given up to
+equalities {lean}`hU` and {lean}`hU'`, so that bimodules defined as restrictions, such as the box
+tensor products over the idempotents, can be used directly. -/
 def restrict (hU : P.restrict p hp = U) (hU' : P'.restrict p' hp' = U')
     (hf : ∀ n a y y', p y → ¬p' y' → f.coeff n a y y' = 0) : TypeDAHom U U' where
   coeff n := (Matrix.submatrixLinearMap R Subtype.val Subtype.val).compMultilinearMap (f.coeff n)
@@ -167,10 +173,10 @@ theorem restrict_coeff_eq_submatrix (n : ℕ) (a : Fin n → A) :
   ext y y'
   rw [restrict_coeff, Matrix.submatrix_apply]
 
-/-- **Restriction commutes with composites.** For homomorphisms `f : P → P'` and `g : P' → P''`
-restricting along `p`, `p'` and `p''`, the composite of the restrictions is the restriction of the
-composite: its terms through generators of `P'` not satisfying `p'` vanish, since `f` does not
-reach them from a generator satisfying `p`. -/
+/-- *Restriction commutes with composites.* For homomorphisms $`f : P \to P'` and $`g : P' \to P''`
+restricting along {lean}`p`, {lean}`p'` and {lean}`p''`, the composite of the restrictions is the
+restriction of the composite: its terms through generators of {lean}`P'` not satisfying {lean}`p'`
+vanish, since {lean}`f` does not reach them from a generator satisfying {lean}`p`. -/
 theorem restrict_comp [CharP R 2] (hdB : IsUngradedDGAlgebra dB) (g : TypeDAHom P' P'')
     (hg : ∀ n a y' y'', p' y' → ¬p'' y'' → g.coeff n a y' y'' = 0) :
     (g.restrict hU' hU'' hg).comp (f.restrict hU hU' hf) hdB =
@@ -182,7 +188,7 @@ theorem restrict_comp [CharP R 2] (hdB : IsUngradedDGAlgebra dB) (g : TypeDAHom 
     ← Matrix.submatrix_val_mul_of_forall _ _ _ fun i j hi hj => hf _ _ i j hi hj,
     Matrix.submatrix_apply]
 
-/-- **The restriction of the identity is the identity.** -/
+/-- *The restriction of the identity is the identity.* -/
 @[simp]
 theorem restrict_id [DecidableEq Y] [CharP R 2] (hι : ∀ s, IsIdempotentElem (ιB s))
     (hdι : ∀ s, dB (ιB s) = 0) :
@@ -206,10 +212,11 @@ variable {f g : TypeDAHom P P'} {hU : P.restrict p hp = U} {hU' : P'.restrict p'
   {hf : ∀ n a y y', p y → ¬p' y' → f.coeff n a y y' = 0}
   {hg : ∀ n a y y', p y → ¬p' y' → g.coeff n a y y' = 0} (H : f.Homotopy g)
 
-/-- The **restriction of a homotopy** `H` between homomorphisms `f` and `g` from `P` to `P'`, when
-no coefficient of `H` leads from a generator satisfying `p` to one not satisfying `p'`: a homotopy
-between the restrictions of `f` and `g` (`TauCeti.TypeDAHom.restrict`), with the coefficients of `H`
-between the generators satisfying `p` and `p'`. -/
+/-- The *restriction of a homotopy* {lean}`H` between homomorphisms {lean}`f` and {lean}`g` from
+{lean}`P` to {lean}`P'`, when no coefficient of {lean}`H` leads from a generator satisfying
+{lean}`p` to one not satisfying {lean}`p'`: a homotopy between the restrictions of {lean}`f` and
+{lean}`g` ({name}`TauCeti.TypeDAHom.restrict`), with the coefficients of {lean}`H` between the
+generators satisfying {lean}`p` and {lean}`p'`. -/
 def restrict (hH : ∀ n a y y', p y → ¬p' y' → H.coeff n a y y' = 0) :
     (f.restrict hU hU' hf).Homotopy (g.restrict hU hU' hg) where
   coeff n := (Matrix.submatrixLinearMap R Subtype.val Subtype.val).compMultilinearMap (H.coeff n)

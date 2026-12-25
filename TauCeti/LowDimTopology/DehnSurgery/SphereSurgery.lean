@@ -8,35 +8,39 @@ module
 public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.LowDimTopology.DehnSurgery.Filling
 public import TauCeti.Topology.Surgery.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surgery on a framed knot is a Dehn filling
 
-A solid torus neighbourhood `Φ : D² × S¹ → X` of a knot is a framed circle: read as
-`(x, y) ↦ Φ (y, x)` on `S¹ × D²` (`TauCeti.solidTorusFramedSphere`), it is a framed sphere in the
-sense of `TauCeti.SphereSurgery`, with `k = 1` and `q = 2`. Its exterior is the knot exterior
-(`TauCeti.sphereExterior_solidTorusFramedSphere`). Surgery along it glues in `D² × S¹` by
-`(x, y) ↦ Φ (y, x)` on the boundary torus, which sends the meridian `∂D² × {y}` of the glued-in
-solid torus to the longitude `x ↦ Φ (y, x)` of `Φ`. So a surgery along this framed
-circle is a Dehn filling of the knot exterior along the longitude of `Φ`, glued by the exchange
-of the two circle factors (`TauCeti.SphereSurgery.toDehnFilling`). This is how general-dimension
-surgery specializes to integral Dehn surgery on a framed knot in a `3`-manifold.
+A solid torus neighbourhood $`\Phi : D^2 \times S^1 \to X` of a knot is a framed circle: read as
+$`(x, y) \mapsto \Phi (y, x)` on $`S^1 \times D^2` ({forward}`TauCeti.solidTorusFramedSphere`), it
+is a framed sphere in the sense of {name}`TauCeti.SphereSurgery`, with $`k = 1` and $`q = 2`. Its
+exterior is the knot exterior ({forward}`TauCeti.sphereExterior_solidTorusFramedSphere`). Surgery
+along it glues in $`D^2 \times S^1` by $`(x, y) \mapsto \Phi (y, x)` on the boundary torus, which
+sends the meridian $`\partial D^2 \times \{y\}` of the glued-in solid torus to the longitude
+$`x \mapsto \Phi (y, x)` of $`\Phi`. So a surgery along this framed circle is a Dehn filling of the
+knot exterior along the longitude of $`\Phi`, glued by the exchange of the two circle factors
+({forward}`TauCeti.SphereSurgery.toDehnFilling`). This is how general-dimension surgery specializes
+to integral Dehn surgery on a framed knot in a $`3`-manifold.
 
 ## Main definitions
 
-* `TauCeti.solidTorusFramedSphere Φ`: the framed circle `S¹ × D² → X` of a solid torus
-  neighbourhood.
-* `TauCeti.SphereSurgery.toDehnFilling`: a surgery along it, as a Dehn filling along the longitude
-  of `Φ`.
+* {forward_lean}`TauCeti.solidTorusFramedSphere Φ`: the framed circle $`S^1 \times D^2 \to X` of a
+  solid torus neighbourhood.
+* {forward}`TauCeti.SphereSurgery.toDehnFilling`: a surgery along it, as a Dehn filling along the
+  longitude of $`\Phi`.
 
 ## Main results
 
-* `TauCeti.sphereExterior_solidTorusFramedSphere`: the exterior of the framed circle is the knot
-  exterior.
+* {forward}`TauCeti.sphereExterior_solidTorusFramedSphere`: the exterior of the framed circle is the
+  knot exterior.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (integral
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (integral
   surgery along a framed knot is the Dehn filling along the framing curve).
 -/
 
@@ -52,13 +56,13 @@ section FramedSphere
 
 variable {X : Type*}
 
-/-- The framed circle `S¹ × D² → X` of a solid torus neighbourhood `Φ : D² × S¹ → X`:
-`(x, y) ↦ Φ (y, x)`. -/
+/-- The framed circle $`S^1 \times D^2 \to X` of a solid torus neighbourhood
+$`\Phi : D^2 \times S^1 \to X`: $`(x, y) \mapsto \Phi (y, x)`. -/
 def solidTorusFramedSphere (Φ : SolidTorus → X)
     (p : sphere (0 : ℂ) 1 × closedBall (0 : ℂ) 1) : X :=
   Φ (p.2, Circle.homeomorphSphere.symm p.1)
 
-/-- The framed circle of `Φ` is `(x, y) ↦ Φ (y, x)`. -/
+/-- The framed circle of {lean}`Φ` is $`(x, y) \mapsto \Phi (y, x)`. -/
 @[simp]
 theorem solidTorusFramedSphere_apply (Φ : SolidTorus → X)
     (p : sphere (0 : ℂ) 1 × closedBall (0 : ℂ) 1) :
@@ -87,8 +91,9 @@ theorem sphereExterior_solidTorusFramedSphere :
 
 end FramedSphere
 
-/-- On the boundary torus, the identification of the solid torus with `D² × S¹ ⊆ ℂ × ℂ` is the
-boundary inclusion of `D² × S¹`. -/
+/-- On the boundary torus, the identification of the solid torus with
+$`D^2 \times S^1 \subseteq \mathbb{C} \times \mathbb{C}` is the boundary inclusion of
+$`D^2 \times S^1`. -/
 theorem SolidTorus.homeomorphBallSphere_boundaryInclusion (q : Circle × Circle) :
     SolidTorus.homeomorphBallSphere (SolidTorus.boundaryInclusion q) =
       ballSphereBoundaryInclusion (Circle.homeomorphSphere q.1, Circle.homeomorphSphere q.2) :=
@@ -99,10 +104,10 @@ namespace SphereSurgery
 variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : SolidTorus → X}
   {Y : Type*} [TopologicalSpace Y]
 
-/-- **Surgery on a framed knot is a Dehn filling.** A surgery along the framed circle of a solid
-torus neighbourhood `Φ` is a Dehn filling of the knot exterior along the longitude of `Φ`: the
-glued-in `D² × S¹` is the filling solid torus, glued by the exchange of the two circle factors,
-which carries its meridian to the longitude of `Φ`. -/
+/-- *Surgery on a framed knot is a Dehn filling.* A surgery along the framed circle of a solid torus
+neighbourhood {lean}`Φ` is a Dehn filling of the knot exterior along the longitude of {lean}`Φ`: the
+glued-in $`D^2 \times S^1` is the filling solid torus, glued by the exchange of the two circle
+factors, which carries its meridian to the longitude of {lean}`Φ`. -/
 def toDehnFilling (h : IsSolidTorusNeighborhood f Φ)
     (S : SphereSurgery (solidTorusFramedSphere_injective h.isEmbedding.injective) Y) :
     DehnFilling h h.framedBoundaryTorus.longitude Y where
@@ -149,7 +154,7 @@ theorem toDehnFilling_exteriorEmbedding_apply (h : IsSolidTorusNeighborhood f Φ
       S.exteriorEmbedding ⟨x, sphereExterior_solidTorusFramedSphere.symm ▸ x.property⟩ :=
   (rfl)
 
-/-- The filling solid torus of the Dehn filling of a surgery is its glued-in `D² × S¹`. -/
+/-- The filling solid torus of the Dehn filling of a surgery is its glued-in $`D^2 \times S^1`. -/
 @[simp]
 theorem toDehnFilling_solidTorusEmbedding_apply (h : IsSolidTorusNeighborhood f Φ)
     (S : SphereSurgery (solidTorusFramedSphere_injective h.isEmbedding.injective) Y)

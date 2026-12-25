@@ -8,89 +8,106 @@ module
 public import TauCeti.LowDimTopology.Heegaard.AlexanderGrading
 public import TauCeti.LowDimTopology.Heegaard.CurveHomology
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class `ε(x, y)` of a pair of generators in the knot complement
+# The class $`\varepsilon(x, y)` of a pair of generators in the knot complement
 
-Let `(Σ, α, β, w, z)` be a doubly pointed Heegaard diagram of a knot `K` in a closed
-`3`-manifold `Y`. Its generators `x`, `y` carry the class `ε(x, y) ∈ H₁(Y)` of
-`TauCeti.LowDimTopology.Heegaard.CurveHomology`: the class of a loop running from `x` to `y`
-along the `α`-curves and back along the `β`-curves. The same loop avoids the knot, so it also has
-a class in `H₁(Y ∖ K)`, finer than its class in `H₁(Y)`. This class is the difference of the
-relative spin^c structures of `x` and `y`, and Ozsváth and Szabó show
-(*Holomorphic disks and knot invariants*, Lemma 2.5) that for a Whitney disk `φ` from `x` to `y`
-it is `(n_z(φ) - n_w(φ))` times the meridian `μ` of the knot. In `S³` the meridian generates
-`H₁(S³ ∖ K) ≅ ℤ`, and this coefficient is the relative Alexander grading.
+Let $`(\Sigma, \alpha, \beta, w, z)` be a doubly pointed Heegaard diagram of a knot $`K` in a closed
+$`3`-manifold $`Y`. Its generators $`x`, $`y` carry the class $`\varepsilon(x, y) \in H_1(Y)` of
+{module}`TauCeti.LowDimTopology.Heegaard.CurveHomology`: the class of a loop running from $`x` to
+$`y` along the $`\alpha`-curves and back along the $`\beta`-curves. The same loop avoids the knot,
+so it also has a class in $`H_1(Y \setminus K)`, finer than its class in $`H_1(Y)`. This class is
+the difference of the relative spin^c structures of $`x` and $`y`, and Ozsváth and Szabó show
+(_Holomorphic disks and knot invariants_, Lemma 2.5) that for a Whitney disk $`\varphi` from $`x` to
+$`y` it is $`(n_z(\varphi) - n_w(\varphi))` times the meridian $`\mu` of the knot. In $`S^3` the
+meridian generates $`H_1(S^3 \setminus K) \cong \mathbb{Z}`, and this coefficient is the relative
+Alexander grading.
 
 This file develops the class in the complement for the incidence data
-`TauCeti.HeegaardRegionSystem`, with two basepoints `w` and `z` singled out among the basepoints.
-The knot meets `Σ` only at `w` and `z`, so the boundaries of the domains with multiplicity zero
-at both basepoints bound in `Y ∖ K`, while the boundary of a domain meeting the basepoints need
-not bound there: its class is `(n_z(D) - n_w(D)) μ`, as computed below. Accordingly
-`TauCeti.HeegaardRegionSystem.KnotCurveHomology w z` is the group of `1`-cycles of `α ∪ β` modulo
-combinations of whole curves and boundaries of domains with multiplicity zero at `w` and at `z`.
-It maps onto `TauCeti.HeegaardRegionSystem.CurveHomology`, which allows the
-boundaries of all domains. The class `TauCeti.HeegaardRegionSystem.knotMeridian w z` of the
-boundary of the region containing `z` plays the role of the meridian: when `w` and `z` lie in
-different regions, in `Σ ∖ {w, z}` the boundary of that region is homologous to a small circle
-around `z`, the boundary of a meridian disk of the knot. That identification with `H₁(Y ∖ K)`
+{name}`TauCeti.HeegaardRegionSystem`, with two basepoints $`w` and $`z` singled out among the
+basepoints. The knot meets $`\Sigma` only at $`w` and $`z`, so the boundaries of the domains with
+multiplicity zero at both basepoints bound in $`Y \setminus K`, while the boundary of a domain
+meeting the basepoints need not bound there: its class is $`(n_z(D) - n_w(D)) \mu`, as computed
+below. Accordingly {forward_lean}`TauCeti.HeegaardRegionSystem.KnotCurveHomology w z` is the group
+of $`1`-cycles of $`\alpha \cup \beta` modulo combinations of whole curves and boundaries of domains
+with multiplicity zero at $`w` and at $`z`. It maps onto
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology`, which allows the boundaries of all domains. The
+class {forward_lean}`TauCeti.HeegaardRegionSystem.knotMeridian w z` of the boundary of the region
+containing $`z` plays the role of the meridian: when $`w` and $`z` lie in different regions, in
+$`\Sigma \setminus \{w, z\}` the boundary of that region is homologous to a small circle around
+$`z`, the boundary of a meridian disk of the knot. That identification with $`H_1(Y \setminus K)`
 and with relative spin^c structures is geometric and is not formalized here; as for
-`CurveHomology`, the group only sees classes carried by `α ∪ β`.
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.IsConnectingChain)}`CurveHomology`, the group only
+sees classes carried by $`\alpha \cup \beta`.
 
-The combinatorial counterpart of Lemma 2.5 holds for every domain `D`: the class of its boundary
-is `(n_z(D) - n_w(D)) μ`, since `D - n_w(D) - (n_z(D) - n_w(D)) R_z` vanishes at both basepoints
-and the whole surface has no boundary. So `ε(x, y) = (n_z(D) - n_w(D)) μ` for every domain `D`
-from `x` to `y`, and `ε(x, y) = A(x, y) μ` in terms of the relative Alexander grading whenever
-`x` and `y` are joined by a domain. The meridian spans the kernel of the map to
-`CurveHomology`, matching the exact sequence `ℤ μ → H₁(Y ∖ K) → H₁(Y) → 0`, and when `w` and `z`
-lie in different regions its multiples `k μ` vanish exactly for the periodic Alexander values
-`k`. So the meridian has infinite order exactly when the periodic Alexander values vanish, that
-is, when the relative Alexander grading is independent of the chosen domain.
+The combinatorial counterpart of Lemma 2.5 holds for every domain $`D`: the class of its boundary is
+$`(n_z(D) - n_w(D)) \mu`, since $`D - n_w(D) - (n_z(D) - n_w(D)) R_z` vanishes at both basepoints
+and the whole surface has no boundary. So $`\varepsilon(x, y) = (n_z(D) - n_w(D)) \mu` for every
+domain $`D` from $`x` to $`y`, and $`\varepsilon(x, y) = A(x, y) \mu` in terms of the relative
+Alexander grading whenever $`x` and $`y` are joined by a domain. The meridian spans the kernel of
+the map to {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsConnectingChain)}`CurveHomology`,
+matching the exact sequence $`\mathbb{Z} \mu \to H_1(Y \setminus K) \to H_1(Y) \to 0`, and when $`w`
+and $`z` lie in different regions its multiples $`k \mu` vanish exactly for the periodic Alexander
+values $`k`. So the meridian has infinite order exactly when the periodic Alexander values vanish,
+that is, when the relative Alexander grading is independent of the chosen domain.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotArcRelations`: boundaries of domains with multiplicity zero
-  at `w` and `z`, plus whole curves.
-* `TauCeti.HeegaardRegionSystem.KnotCurveHomology`: the `1`-cycles of `α ∪ β` modulo
-  `knotArcRelations`, with its class map `KnotCurveHomology.mk`, universal property
-  `KnotCurveHomology.lift` and map `KnotCurveHomology.toCurveHomology` to `CurveHomology`.
-* `TauCeti.HeegaardRegionSystem.knotMeridian`: the meridian class `μ`.
-* `TauCeti.HeegaardRegionSystem.knotEpsilon`: the class `ε(x, y)` in the knot complement.
+* {forward}`TauCeti.HeegaardRegionSystem.knotArcRelations`: boundaries of domains with multiplicity
+  zero at $`w` and $`z`, plus whole curves.
+* {forward}`TauCeti.HeegaardRegionSystem.KnotCurveHomology`: the $`1`-cycles of $`\alpha \cup \beta`
+  modulo {forward (full := TauCeti.HeegaardRegionSystem.knotArcRelations)}`knotArcRelations`, with
+  its class map
+  {forward (full := TauCeti.HeegaardRegionSystem.KnotCurveHomology.mk)}`KnotCurveHomology.mk`,
+  universal property
+  {forward (full := TauCeti.HeegaardRegionSystem.KnotCurveHomology.lift)}`KnotCurveHomology.lift`
+  and map
+  {forward (full := TauCeti.HeegaardRegionSystem.KnotCurveHomology.toCurveHomology)}`KnotCurveHomology.toCurveHomology`
+  to {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsConnectingChain)}`CurveHomology`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotMeridian`: the meridian class $`\mu`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon`: the class $`\varepsilon(x, y)` in the knot
+  complement.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.KnotCurveHomology.mk_domainBoundary`: the boundary of a domain
-  `D` has class `(n_z(D) - n_w(D)) μ`.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.knotEpsilon_eq`: `ε(x, y) = (n_z(D) - n_w(D)) μ`
-  for every domain `D` from `x` to `y`.
-* `TauCeti.HeegaardRegionSystem.knotEpsilon_eq_zero_iff`: `ε(x, y)` vanishes exactly when some
-  domain with multiplicity zero at `w` and `z` connects `x` to `y`.
-* `TauCeti.HeegaardRegionSystem.KnotCurveHomology.toCurveHomology_knotEpsilon`: `ε(x, y)` maps
-  to the class `ε(x, y)` of the closed diagram.
-* `TauCeti.HeegaardRegionSystem.KnotCurveHomology.ker_toCurveHomology`: the kernel of the map to
-  `CurveHomology` is spanned by the meridian.
-* `TauCeti.HeegaardRegionSystem.KnotCurveHomology.exact_zmultiplesHom_toCurveHomology`: the same
-  statement as exactness of `ℤ → KnotCurveHomology w z → CurveHomology`, `k ↦ k μ`.
-* `TauCeti.HeegaardRegionSystem.zsmul_knotMeridian_eq_zero_iff` and
-  `TauCeti.HeegaardRegionSystem.isOfFinAddOrder_knotMeridian_iff`: when `w` and `z` lie in
-  different regions, `k μ = 0` exactly when `k` is a periodic Alexander value, so `μ` has finite
-  order exactly when the periodic Alexander values do not vanish.
-* `TauCeti.HeegaardRegionSystem.knotEpsilon_eq_relativeAlexanderGrading_smul`: when a domain
-  joins `x` to `y`, `ε(x, y) = A(x, y) μ`.
-* `TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_eq_of_knotEpsilon_eq`: when `w` and
-  `z` lie in different regions, `ε(x, y) = k μ` gives `A(x, y) ≡ k` modulo the periodic Alexander
-  values.
-* `TauCeti.HeegaardRegionSystem.knotEpsilon_eq_zero_of_mem_hatDomains`: the domains counted by
-  the hat differential join generators with the same class.
+* {forward}`TauCeti.HeegaardRegionSystem.KnotCurveHomology.mk_domainBoundary`: the boundary of a
+  domain $`D` has class $`(n_z(D) - n_w(D)) \mu`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.knotEpsilon_eq`:
+  $`\varepsilon(x, y) = (n_z(D) - n_w(D)) \mu` for every domain $`D` from $`x` to $`y`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon_eq_zero_iff`: $`\varepsilon(x, y)` vanishes
+  exactly when some domain with multiplicity zero at $`w` and $`z` connects $`x` to $`y`.
+* {forward}`TauCeti.HeegaardRegionSystem.KnotCurveHomology.toCurveHomology_knotEpsilon`:
+  $`\varepsilon(x, y)` maps to the class $`\varepsilon(x, y)` of the closed diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.KnotCurveHomology.ker_toCurveHomology`: the kernel of the
+  map to {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsConnectingChain)}`CurveHomology` is
+  spanned by the meridian.
+* {forward}`TauCeti.HeegaardRegionSystem.KnotCurveHomology.exact_zmultiplesHom_toCurveHomology`: the
+  same statement as exactness of
+  $`\mathbb{Z} \to \operatorname{KnotCurveHomology}(w, z) \to \operatorname{CurveHomology}`,
+  $`k \mapsto k \mu`.
+* {forward}`TauCeti.HeegaardRegionSystem.zsmul_knotMeridian_eq_zero_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.isOfFinAddOrder_knotMeridian_iff`: when $`w` and $`z` lie
+  in different regions, $`k \mu = 0` exactly when $`k` is a periodic Alexander value, so $`\mu` has
+  finite order exactly when the periodic Alexander values do not vanish.
+* {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon_eq_relativeAlexanderGrading_smul`: when a
+  domain joins $`x` to $`y`, $`\varepsilon(x, y) = A(x, y) \mu`.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_eq_of_knotEpsilon_eq`: when
+  $`w` and $`z` lie in different regions, $`\varepsilon(x, y) = k \mu` gives $`A(x, y) \equiv k`
+  modulo the periodic Alexander values.
+* {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon_eq_zero_of_mem_hatDomains`: the domains counted
+  by the hat differential join generators with the same class.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §2.3: relative spin^c structures of
   a doubly pointed diagram and Lemma 2.5.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4: the class `ε(x, y)`.
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4: the class $`\varepsilon(x, y)`.
 -/
 
 public section
@@ -106,8 +123,8 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Relations
 
-/-- The relations defining `KnotCurveHomology w z`: boundaries of domains with multiplicity zero
-at `w` and at `z`, plus combinations of whole curves. -/
+/-- The relations defining {forward_lean}`KnotCurveHomology w z`: boundaries of domains with
+multiplicity zero at {lean}`w` and at {lean}`z`, plus combinations of whole curves. -/
 def knotArcRelations (w z : Basepoint) : AddSubgroup ((Point → ℤ) × (Point → ℤ)) :=
   ((Pi.evalAddMonoidHom (fun _ : Region => ℤ) (H.basepoint w)).ker ⊓
     (Pi.evalAddMonoidHom (fun _ : Region => ℤ) (H.basepoint z)).ker).map H.domainBoundary ⊔
@@ -115,8 +132,8 @@ def knotArcRelations (w z : Basepoint) : AddSubgroup ((Point → ℤ) × (Point 
 
 variable {H} {w z : Basepoint}
 
-/-- A `1`-chain is a relation exactly when it differs from the boundary of a domain with
-multiplicity zero at `w` and at `z` by a combination of whole curves. -/
+/-- A $`1`-chain is a relation exactly when it differs from the boundary of a domain with
+multiplicity zero at {lean}`w` and at {lean}`z` by a combination of whole curves. -/
 theorem mem_knotArcRelations_iff {c : (Point → ℤ) × (Point → ℤ)} :
     c ∈ H.knotArcRelations w z ↔ ∃ D : Region → ℤ, D (H.basepoint w) = 0 ∧
       D (H.basepoint z) = 0 ∧ c - H.domainBoundary D ∈ H.curveCycles := by
@@ -128,7 +145,7 @@ theorem mem_knotArcRelations_iff {c : (Point → ℤ) × (Point → ℤ)} :
   · rintro ⟨D, hw, hz, hD⟩
     exact ⟨_, ⟨D, ⟨hw, hz⟩, rfl⟩, _, hD, add_sub_cancel _ _⟩
 
-/-- The boundary of a domain with multiplicity zero at `w` and at `z` is a relation. -/
+/-- The boundary of a domain with multiplicity zero at {lean}`w` and at {lean}`z` is a relation. -/
 theorem domainBoundary_mem_knotArcRelations {D : Region → ℤ} (hw : D (H.basepoint w) = 0)
     (hz : D (H.basepoint z) = 0) : H.domainBoundary D ∈ H.knotArcRelations w z :=
   mem_knotArcRelations_iff.mpr ⟨D, hw, hz, by simp⟩
@@ -155,10 +172,11 @@ section KnotCurveHomology
 
 variable (w z : Basepoint)
 
-/-- The `1`-cycles of `α ∪ β` modulo boundaries of domains with multiplicity zero at `w` and at
-`z` and combinations of whole curves. For the incidence data of a doubly pointed Heegaard diagram
-of a knot `K ⊆ Y` this models the classes in `H₁(Y ∖ K; ℤ)` carried by `α ∪ β`, the group in
-which the classes `knotEpsilon w z x y` live. -/
+/-- The $`1`-cycles of $`\alpha \cup \beta` modulo boundaries of domains with multiplicity zero at
+{lean}`w` and at {lean}`z` and combinations of whole curves. For the incidence data of a doubly
+pointed Heegaard diagram of a knot $`K \subseteq Y` this models the classes in
+$`H_1(Y \setminus K; \mathbb{Z})` carried by $`\alpha \cup \beta`, the group in which the classes
+{forward_lean}`knotEpsilon w z x y` live. -/
 def KnotCurveHomology : Type u :=
   H.arcCycles ⧸ (H.knotArcRelations w z).addSubgroupOf H.arcCycles
 
@@ -168,11 +186,11 @@ instance : AddCommGroup (H.KnotCurveHomology w z) :=
 
 namespace KnotCurveHomology
 
-/-- The class of a `1`-cycle of `α ∪ β` in `KnotCurveHomology w z`. -/
+/-- The class of a $`1`-cycle of $`\alpha \cup \beta` in {forward_lean}`KnotCurveHomology w z`. -/
 def mk : H.arcCycles →+ H.KnotCurveHomology w z :=
   QuotientAddGroup.mk' _
 
-/-- Every element of `KnotCurveHomology w z` is the class of a cycle. -/
+/-- Every element of {forward_lean}`KnotCurveHomology w z` is the class of a cycle. -/
 theorem mk_surjective : Function.Surjective (mk H w z) :=
   QuotientAddGroup.mk'_surjective _
 
@@ -191,16 +209,16 @@ theorem mk_eq_mk_iff {c d : H.arcCycles} :
       (c - d : (Point → ℤ) × (Point → ℤ)) ∈ H.knotArcRelations w z := by
   rw [← sub_eq_zero, ← map_sub, mk_eq_zero_iff, AddSubgroup.coe_sub]
 
-/-- Two additive homomorphisms out of `KnotCurveHomology w z` agree once they agree on classes of
-cycles. -/
+/-- Two additive homomorphisms out of {forward_lean}`KnotCurveHomology w z` agree once they agree on
+classes of cycles. -/
 @[ext]
 theorem hom_ext {A : Type*} [AddMonoid A] {f g : H.KnotCurveHomology w z →+ A}
     (h : f.comp (mk H w z) = g.comp (mk H w z)) : f = g :=
   QuotientAddGroup.addMonoidHom_ext _ h
 
 variable (H w z) in
-/-- An additive homomorphism on `1`-cycles that vanishes on the relations descends to
-`KnotCurveHomology w z`. -/
+/-- An additive homomorphism on $`1`-cycles that vanishes on the relations descends to
+{forward_lean}`KnotCurveHomology w z`. -/
 def lift {A : Type*} [AddMonoid A] (f : H.arcCycles →+ A)
     (hf : ∀ c : H.arcCycles,
       (c : (Point → ℤ) × (Point → ℤ)) ∈ H.knotArcRelations w z → f c = 0) :
@@ -215,8 +233,9 @@ theorem lift_mk {A : Type*} [AddMonoid A] (f : H.arcCycles →+ A)
   (rfl)
 
 variable (H w z) in
-/-- The map from the knot complement to the closed manifold: a class of `KnotCurveHomology w z`
-is sent to the class of the same cycle in `CurveHomology`. -/
+/-- The map from the knot complement to the closed manifold: a class of
+{forward_lean}`KnotCurveHomology w z` is sent to the class of the same cycle in
+{name}`CurveHomology`. -/
 def toCurveHomology : H.KnotCurveHomology w z →+ H.CurveHomology :=
   lift H w z (CurveHomology.mk H) fun _ hc =>
     (CurveHomology.mk_eq_zero_iff H).mpr (H.knotArcRelations_le_arcRelations w z hc)
@@ -226,7 +245,7 @@ theorem toCurveHomology_mk (c : H.arcCycles) :
     toCurveHomology H w z (mk H w z c) = CurveHomology.mk H c :=
   (rfl)
 
-/-- Every class of `CurveHomology` comes from the knot complement. -/
+/-- Every class of {name}`CurveHomology` comes from the knot complement. -/
 theorem toCurveHomology_surjective : Function.Surjective (toCurveHomology H w z) := by
   intro a
   obtain ⟨c, rfl⟩ := CurveHomology.mk_surjective H a
@@ -239,17 +258,18 @@ end KnotCurveHomology
 section Meridian
 
 open scoped Classical in
-/-- The meridian class `μ` of the knot: the class in `KnotCurveHomology w z` of the boundary of
-the region containing `z`. Every domain `D` with `n_z(D) - n_w(D) = 1` has boundary of class `μ`
-(`TauCeti.HeegaardRegionSystem.knotMeridian_eq_mk_domainBoundary`). -/
+/-- The meridian class $`\mu` of the knot: the class in {forward_lean}`KnotCurveHomology w z` of the
+boundary of the region containing {lean}`z`. Every domain $`D` with $`n_z(D) - n_w(D) = 1` has
+boundary of class $`\mu`
+({forward}`TauCeti.HeegaardRegionSystem.knotMeridian_eq_mk_domainBoundary`). -/
 noncomputable def knotMeridian (w z : Basepoint) : H.KnotCurveHomology w z :=
   KnotCurveHomology.mk H w z
     ⟨H.domainBoundary (Pi.single (H.basepoint z) 1), H.domainBoundary_mem_arcCycles _⟩
 
 variable {H} {w z : Basepoint}
 
-/-- **The boundary of a domain in the knot complement.** The boundary of every domain `D` has
-class `(n_z(D) - n_w(D)) μ` in `KnotCurveHomology w z`. -/
+/-- *The boundary of a domain in the knot complement.* The boundary of every domain {lean}`D` has
+class $`(n_z(D) - n_w(D)) \mu` in {forward_lean}`KnotCurveHomology w z`. -/
 theorem KnotCurveHomology.mk_domainBoundary (D : Region → ℤ) :
     KnotCurveHomology.mk H w z ⟨H.domainBoundary D, H.domainBoundary_mem_arcCycles D⟩ =
       (D (H.basepoint z) - D (H.basepoint w)) • H.knotMeridian w z := by
@@ -265,14 +285,15 @@ theorem KnotCurveHomology.mk_domainBoundary (D : Region → ℤ) :
   have h1 : H.domainBoundary 1 = 0 := by simp
   rwa [map_sub, map_sub, map_zsmul, map_zsmul, h1, smul_zero, sub_zero] at hE
 
-/-- The meridian is the class of the boundary of every domain `D` with `n_z(D) - n_w(D) = 1`. -/
+/-- The meridian is the class of the boundary of every domain {lean}`D` with $`n_z(D) - n_w(D) = 1`.
+-/
 theorem knotMeridian_eq_mk_domainBoundary {D : Region → ℤ}
     (hD : D (H.basepoint z) - D (H.basepoint w) = 1) :
     H.knotMeridian w z =
       KnotCurveHomology.mk H w z ⟨H.domainBoundary D, H.domainBoundary_mem_arcCycles D⟩ := by
   rw [KnotCurveHomology.mk_domainBoundary, hD, one_smul]
 
-/-- When `w` and `z` lie in the same region, the meridian vanishes. -/
+/-- When {lean}`w` and {lean}`z` lie in the same region, the meridian vanishes. -/
 theorem knotMeridian_eq_zero_of_basepoint_eq (h : H.basepoint w = H.basepoint z) :
     H.knotMeridian w z = 0 := by
   classical
@@ -280,16 +301,16 @@ theorem knotMeridian_eq_zero_of_basepoint_eq (h : H.basepoint w = H.basepoint z)
     (Pi.single (H.basepoint z) 1)
   rwa [← knotMeridian, h, sub_self, zero_smul] at hμ
 
-/-- The meridian bounds in the closed manifold: it maps to zero in `CurveHomology`. -/
+/-- The meridian bounds in the closed manifold: it maps to zero in {name}`CurveHomology`. -/
 @[simp]
 theorem KnotCurveHomology.toCurveHomology_knotMeridian :
     KnotCurveHomology.toCurveHomology H w z (H.knotMeridian w z) = 0 := by
   rw [knotMeridian, toCurveHomology_mk, CurveHomology.mk_eq_zero_iff]
   exact H.domainBoundary_mem_arcRelations _
 
-/-- **The meridian spans the kernel.** A class of the knot complement vanishes in the closed
+/-- *The meridian spans the kernel.* A class of the knot complement vanishes in the closed
 manifold exactly when it is a multiple of the meridian, as in the exact sequence
-`ℤ μ → H₁(Y ∖ K) → H₁(Y) → 0`. -/
+$`\mathbb{Z} \mu \to H_1(Y \setminus K) \to H_1(Y) \to 0`. -/
 theorem KnotCurveHomology.ker_toCurveHomology :
     (KnotCurveHomology.toCurveHomology H w z).ker =
       AddSubgroup.zmultiples (H.knotMeridian w z) := by
@@ -308,8 +329,10 @@ theorem KnotCurveHomology.ker_toCurveHomology :
       CurveHomology.mk_eq_zero_iff, mem_arcRelations_iff] at h
     exact h
 
-/-- The sequence `ℤ → KnotCurveHomology w z → CurveHomology`, `k ↦ k μ`, is exact: the meridian
-spans the kernel of `toCurveHomology`. -/
+/-- The sequence
+$`\mathbb{Z} \to \operatorname{KnotCurveHomology}(w, z) \to \operatorname{CurveHomology}`,
+$`k \mapsto k \mu`, is exact: the meridian spans the kernel of
+{name (full := TauCeti.HeegaardRegionSystem.KnotCurveHomology.toCurveHomology)}`toCurveHomology`. -/
 theorem KnotCurveHomology.exact_zmultiplesHom_toCurveHomology :
     Function.Exact (zmultiplesHom _ (H.knotMeridian w z)).toIntLinearMap
       (KnotCurveHomology.toCurveHomology H w z).toIntLinearMap := by
@@ -318,17 +341,17 @@ theorem KnotCurveHomology.exact_zmultiplesHom_toCurveHomology :
   rw [AddMonoidHom.mem_ker, ← AddSubgroup.range_zmultiplesHom, AddMonoidHom.mem_range] at this
   simpa using this
 
-/-- The periodic Alexander values annihilate the meridian: a domain `P` whose boundary is a
-combination of whole curves has `(n_z(P) - n_w(P)) μ = 0`. -/
+/-- The periodic Alexander values annihilate the meridian: a domain $`P` whose boundary is a
+combination of whole curves has $`(n_z(P) - n_w(P)) \mu = 0`. -/
 theorem zsmul_knotMeridian_eq_zero_of_mem_periodicAlexanderValues {k : ℤ}
     (hk : k ∈ H.periodicAlexanderValues w z) : k • H.knotMeridian w z = 0 := by
   obtain ⟨P, hα, hβ, rfl⟩ := mem_periodicAlexanderValues_iff.mp hk
   rw [← KnotCurveHomology.mk_domainBoundary, KnotCurveHomology.mk_eq_zero_iff]
   exact H.curveCycles_le_knotArcRelations w z (mem_curveCycles_iff.mpr (by simpa using ⟨hα, hβ⟩))
 
-/-- **The order of the meridian.** When `w` and `z` lie in different regions, a multiple `k μ`
-of the meridian vanishes exactly when `k` is a periodic Alexander value, the value `n_z - n_w` of
-a domain whose boundary is a combination of whole curves. -/
+/-- *The order of the meridian.* When {lean}`w` and {lean}`z` lie in different regions, a multiple
+$`k \mu` of the meridian vanishes exactly when {lean}`k` is a periodic Alexander value, the value
+$`n_z - n_w` of a domain whose boundary is a combination of whole curves. -/
 theorem zsmul_knotMeridian_eq_zero_iff (hwz : H.basepoint w ≠ H.basepoint z) {k : ℤ} :
     k • H.knotMeridian w z = 0 ↔ k ∈ H.periodicAlexanderValues w z := by
   classical
@@ -348,15 +371,16 @@ theorem zsmul_knotMeridian_eq_zsmul_of_sub_mem {k l : ℤ}
   rw [← sub_eq_zero, sub_eq_add_neg, ← sub_zsmul]
   exact zsmul_knotMeridian_eq_zero_of_mem_periodicAlexanderValues hkl
 
-/-- When `w` and `z` lie in different regions, two multiples `k μ` and `l μ` of the meridian agree
-exactly when `k - l` is a periodic Alexander value. -/
+/-- When {lean}`w` and {lean}`z` lie in different regions, two multiples $`k \mu` and $`l \mu` of
+the meridian agree exactly when $`k - l` is a periodic Alexander value. -/
 theorem zsmul_knotMeridian_eq_zsmul_iff (hwz : H.basepoint w ≠ H.basepoint z) {k l : ℤ} :
     k • H.knotMeridian w z = l • H.knotMeridian w z ↔ k - l ∈ H.periodicAlexanderValues w z := by
   rw [← sub_eq_zero, sub_eq_add_neg, ← sub_zsmul, zsmul_knotMeridian_eq_zero_iff hwz]
 
-/-- When `w` and `z` lie in different regions, the meridian has finite order exactly when the
-periodic Alexander values do not vanish, that is, exactly when the relative Alexander grading is
-only determined modulo a nonzero subgroup of `ℤ` and depends on the chosen domain. -/
+/-- When {lean}`w` and {lean}`z` lie in different regions, the meridian has finite order exactly
+when the periodic Alexander values do not vanish, that is, exactly when the relative Alexander
+grading is only determined modulo a nonzero subgroup of $`\mathbb{Z}` and depends on the chosen
+domain. -/
 theorem isOfFinAddOrder_knotMeridian_iff (hwz : H.basepoint w ≠ H.basepoint z) :
     IsOfFinAddOrder (H.knotMeridian w z) ↔ H.periodicAlexanderValues w z ≠ ⊥ := by
   rw [← not_iff_not, ← injective_zsmul_iff_not_isOfFinAddOrder, not_not]
@@ -371,29 +395,31 @@ section Epsilon
 
 variable (w z : Basepoint)
 
-/-- The class `ε(x, y)` in the knot complement: the class in `KnotCurveHomology w z` of any chain
-connecting `x` to `y` (see `IsConnectingChain.knotEpsilon_eq`). -/
+/-- The class $`\varepsilon(x, y)` in the knot complement: the class in
+{forward_lean}`KnotCurveHomology w z` of any chain connecting {lean}`x` to {lean}`y` (see
+{forward}`IsConnectingChain.knotEpsilon_eq`). -/
 noncomputable def knotEpsilon (x y : H.Generator) : H.KnotCurveHomology w z :=
   KnotCurveHomology.mk H w z
     ⟨_, (H.exists_isConnectingChain x y).choose_spec.mem_arcCycles⟩
 
 variable {H w z} {x y v : H.Generator} {D : Region → ℤ}
 
-/-- `ε(x, y)` is the class of every chain connecting `x` to `y`. -/
+/-- $`\varepsilon(x, y)` is the class of every chain connecting {lean}`x` to {lean}`y`. -/
 theorem IsConnectingChain.knotEpsilon_eq {c : (Point → ℤ) × (Point → ℤ)}
     (hc : H.IsConnectingChain x y c) :
     H.knotEpsilon w z x y = KnotCurveHomology.mk H w z ⟨c, hc.mem_arcCycles⟩ :=
   KnotCurveHomology.mk_eq_mk_iff.mpr <| H.curveCycles_le_knotArcRelations w z <|
     (H.exists_isConnectingChain x y).choose_spec.sub_mem_curveCycles hc
 
-/-- `ε(x, x) = 0`. -/
+/-- $`\varepsilon(x, x) = 0`. -/
 @[simp]
 theorem knotEpsilon_self (x : H.Generator) : H.knotEpsilon w z x x = 0 := by
   rw [(isConnectingChain_self_iff.mpr (zero_mem H.curveCycles)).knotEpsilon_eq,
     KnotCurveHomology.mk_eq_zero_iff]
   exact zero_mem _
 
-/-- The classes `ε` are additive along a chain of generators: `ε(x, y) + ε(y, v) = ε(x, v)`. -/
+/-- The classes $`\varepsilon` are additive along a chain of generators:
+$`\varepsilon(x, y) + \varepsilon(y, v) = \varepsilon(x, v)`. -/
 @[simp]
 theorem knotEpsilon_add_knotEpsilon (x y v : H.Generator) :
     H.knotEpsilon w z x y + H.knotEpsilon w z y v = H.knotEpsilon w z x v := by
@@ -402,28 +428,30 @@ theorem knotEpsilon_add_knotEpsilon (x y v : H.Generator) :
   rw [hc.knotEpsilon_eq, hd.knotEpsilon_eq, (hc.add hd).knotEpsilon_eq, ← map_add]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- Exchanging the generators negates `ε`: `-ε(x, y) = ε(y, x)`. -/
+/-- Exchanging the generators negates $`\varepsilon`: $`-\varepsilon(x, y) = \varepsilon(y, x)`. -/
 @[simp]
 theorem neg_knotEpsilon (x y : H.Generator) : -H.knotEpsilon w z x y = H.knotEpsilon w z y x :=
   neg_eq_of_add_eq_zero_right (by rw [knotEpsilon_add_knotEpsilon, knotEpsilon_self])
 
-/-- The class in the knot complement refines the class of the closed diagram: `ε(x, y)` maps to
-`ε(x, y)` in `CurveHomology`. -/
+/-- The class in the knot complement refines the class of the closed diagram: $`\varepsilon(x, y)`
+maps to $`\varepsilon(x, y)` in {name}`CurveHomology`. -/
 @[simp]
 theorem KnotCurveHomology.toCurveHomology_knotEpsilon (x y : H.Generator) :
     KnotCurveHomology.toCurveHomology H w z (H.knotEpsilon w z x y) = H.epsilon x y := by
   obtain ⟨c, hc⟩ := H.exists_isConnectingChain x y
   rw [hc.knotEpsilon_eq, hc.epsilon_eq, toCurveHomology_mk]
 
-/-- **Relative spin^c structures and multiplicities at the basepoints.** For every domain `D`
-from `x` to `y`, `ε(x, y) = (n_z(D) - n_w(D)) μ`, the combinatorial counterpart of Ozsváth and
-Szabó's formula `s_{w,z}(x) - s_{w,z}(y) = (n_z(φ) - n_w(φ)) PD[μ]` for a Whitney disk `φ`. -/
+/-- *Relative spin^c structures and multiplicities at the basepoints.* For every domain {lean}`D`
+from {lean}`x` to {lean}`y`, $`\varepsilon(x, y) = (n_z(D) - n_w(D)) \mu`, the combinatorial
+counterpart of Ozsváth and Szabó's formula
+$`s_{w,z}(x) - s_{w,z}(y) = (n_z(\varphi) - n_w(\varphi)) \operatorname{PD}[\mu]` for a Whitney disk
+$`\varphi`. -/
 theorem IsDomainBetween.knotEpsilon_eq (hD : H.IsDomainBetween x y D) :
     H.knotEpsilon w z x y = (D (H.basepoint z) - D (H.basepoint w)) • H.knotMeridian w z := by
   rw [hD.isConnectingChain.knotEpsilon_eq, KnotCurveHomology.mk_domainBoundary]
 
-/-- `ε(x, y)` vanishes exactly when some domain with multiplicity zero at `w` and at `z` connects
-`x` to `y`. -/
+/-- $`\varepsilon(x, y)` vanishes exactly when some domain with multiplicity zero at {lean}`w` and
+at {lean}`z` connects {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem knotEpsilon_eq_zero_iff :
     H.knotEpsilon w z x y = 0 ↔
@@ -433,9 +461,9 @@ theorem knotEpsilon_eq_zero_iff :
   exact ⟨fun ⟨D, hw, hz, h⟩ => ⟨D, hc.isDomainBetween_of_sub_mem_curveCycles h, hw, hz⟩,
     fun ⟨D, hD, hw, hz⟩ => ⟨D, hw, hz, hc.sub_mem_curveCycles hD.isConnectingChain⟩⟩
 
-/-- **The class in the knot complement is the Alexander grading times the meridian.** When some
-domain joins `x` to `y`, that is, when `ε(x, y)` vanishes in `CurveHomology`,
-`ε(x, y) = A(x, y) μ` for the relative Alexander grading `A`. -/
+/-- *The class in the knot complement is the Alexander grading times the meridian.* When some domain
+joins {lean}`x` to {lean}`y`, that is, when $`\varepsilon(x, y)` vanishes in {name}`CurveHomology`,
+$`\varepsilon(x, y) = A(x, y) \mu` for the relative Alexander grading $`A`. -/
 theorem knotEpsilon_eq_relativeAlexanderGrading_smul (h : H.epsilon x y = 0) :
     H.knotEpsilon w z x y = H.relativeAlexanderGrading w z x y • H.knotMeridian w z := by
   obtain ⟨D, hD⟩ := epsilon_eq_zero_iff.mp h
@@ -443,9 +471,10 @@ theorem knotEpsilon_eq_relativeAlexanderGrading_smul (h : H.epsilon x y = 0) :
   exact zsmul_knotMeridian_eq_zsmul_of_sub_mem <|
     QuotientAddGroup.eq_iff_sub_mem.mp (hD.coe_relativeAlexanderGrading_eq (w := w) (z := z)).symm
 
-/-- When `w` and `z` lie in different regions, a class `ε(x, y) = k μ` determines the relative
-Alexander grading modulo the periodic Alexander values: `A(x, y) ≡ k`. Such generators are joined
-by a domain, since `ε(x, y)` then vanishes in `CurveHomology`. -/
+/-- When {lean}`w` and {lean}`z` lie in different regions, a class $`\varepsilon(x, y) = k \mu`
+determines the relative Alexander grading modulo the periodic Alexander values: $`A(x, y) \equiv k`.
+Such generators are joined by a domain, since $`\varepsilon(x, y)` then vanishes in
+{name}`CurveHomology`. -/
 theorem coe_relativeAlexanderGrading_eq_of_knotEpsilon_eq (hwz : H.basepoint w ≠ H.basepoint z)
     {k : ℤ} (hk : H.knotEpsilon w z x y = k • H.knotMeridian w z) :
     (H.relativeAlexanderGrading w z x y : ℤ ⧸ H.periodicAlexanderValues w z) = k := by
@@ -455,8 +484,8 @@ theorem coe_relativeAlexanderGrading_eq_of_knotEpsilon_eq (hwz : H.basepoint w �
   rw [knotEpsilon_eq_relativeAlexanderGrading_smul h, zsmul_knotMeridian_eq_zsmul_iff hwz] at hk
   exact QuotientAddGroup.eq_iff_sub_mem.mpr hk
 
-/-- When `w` and `z` lie in different regions and the periodic Alexander values vanish, a class
-`ε(x, y) = k μ` determines the relative Alexander grading `A(x, y) = k`. -/
+/-- When {lean}`w` and {lean}`z` lie in different regions and the periodic Alexander values vanish,
+a class $`\varepsilon(x, y) = k \mu` determines the relative Alexander grading $`A(x, y) = k`. -/
 theorem relativeAlexanderGrading_eq_of_knotEpsilon_eq (hwz : H.basepoint w ≠ H.basepoint z)
     (hA : H.periodicAlexanderValues w z = ⊥) {k : ℤ}
     (hk : H.knotEpsilon w z x y = k • H.knotMeridian w z) :
@@ -468,8 +497,9 @@ section Hat
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
 
-/-- **The hat differential preserves the class in the knot complement.** A domain counted by the
-hat differential avoids `w` and `z`, so it joins generators `x`, `y` with `ε(x, y) = 0`. -/
+/-- *The hat differential preserves the class in the knot complement.* A domain counted by the hat
+differential avoids {lean}`w` and {lean}`z`, so it joins generators {lean}`x`, {lean}`y` with
+$`\varepsilon(x, y) = 0`. -/
 theorem knotEpsilon_eq_zero_of_mem_hatDomains (hD : D ∈ H.hatDomains χ x y) :
     H.knotEpsilon w z x y = 0 := by
   obtain ⟨hD, hb, -⟩ := mem_hatDomains_iff.mp hD

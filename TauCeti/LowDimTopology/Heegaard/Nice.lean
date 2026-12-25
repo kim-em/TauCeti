@@ -8,25 +8,29 @@ module
 public import TauCeti.LowDimTopology.Heegaard.MaslovIndex
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nice Heegaard diagrams and the index of their positive domains
 
-A pointed Heegaard diagram is *nice* (Sarkar–Wang) when every region containing no basepoint is
+A pointed Heegaard diagram is _nice_ (Sarkar–Wang) when every region containing no basepoint is
 a bigon or a square: a disk with two or four corners. In a nice diagram the hat differential
 counts positive domains of Maslov index one avoiding the basepoints, and each of them is an empty
 embedded bigon or an empty embedded rectangle, so the chain complex is computed combinatorially.
 This file proves the index estimate behind this, for the abstract region incidence data
-`TauCeti.HeegaardRegionSystem` with region Euler characteristics `χ`.
+{name}`TauCeti.HeegaardRegionSystem` with region Euler characteristics $`\chi`.
 
-Lipshitz's formula `μ(D) = e(D) + n_x(D) + n_y(D)` (`TauCeti.HeegaardRegionSystem.maslovIndex`)
-splits the index into an Euler measure and two point measures. For a nonnegative domain `D` from
-`x` to `y`, each `α`-curve on which `x` and `y` have different points contributes a corner of `D`
-at the point of `x` and one at the point of `y`, so it contributes at least `1 / 4` to each of
-`n_x(D)` and `n_y(D)`. In a nice diagram a bigon has Euler measure `1 / 2` and a square has Euler
-measure `0`, so `e(D) ≥ 0` when `D` avoids the basepoints. Hence, if `x` and `y` differ on `m`
-curves, then `μ(D) ≥ m / 2`. The point-measure half of this estimate,
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex`,
+Lipshitz's formula $`\mu(D) = e(D) + n_x(D) + n_y(D)`
+({name}`TauCeti.HeegaardRegionSystem.maslovIndex`) splits the index into an Euler measure and two
+point measures. For a nonnegative domain $`D` from $`x` to $`y`, each $`\alpha`-curve on which $`x`
+and $`y` have different points contributes a corner of $`D` at the point of $`x` and one at the
+point of $`y`, so it contributes at least $`1 / 4` to each of $`n_x(D)` and $`n_y(D)`. In a nice
+diagram a bigon has Euler measure $`1 / 2` and a square has Euler measure $`0`, so $`e(D) \ge 0`
+when $`D` avoids the basepoints. Hence, if $`x` and $`y` differ on $`m` curves, then
+$`\mu(D) \ge m / 2`. The point-measure half of this estimate,
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex`,
 holds in every diagram; niceness supplies the sign of the Euler measure.
 
 In particular, in a nice diagram a positive domain of index at most one avoiding the basepoints
@@ -34,70 +38,71 @@ moves at most two points. If the diagram is also weakly admissible, the only suc
 at most zero is zero, so one of index one moves exactly one point, as a bigon does, or exactly
 two, as a rectangle does.
 
-The index budget then pins down such a domain near the points of `x` and `y`. The Euler measure
-of a domain avoiding the basepoints is half its total multiplicity on the bigons
-(`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq`). If the domain moves two points, the
-estimate `μ(D) ≥ e(D) + m / 2` is an equality: the domain has multiplicity zero on every bigon,
-it is a convex corner at each of the four moved points, and it vanishes on the four corners at
-every other point of `x`. These are the corners and the emptiness of a rectangle. If the domain
-moves one point, its total multiplicity on the bigons is at most one, and when it meets a bigon
-the estimate is again an equality, with the same consequences at the two moved points and at the
-other points of `x`, which are those of a bigon. The equality case itself is
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`
-and its companions in `TauCeti.LowDimTopology.Heegaard.MaslovIndex`. That such a domain is an
-embedded rectangle or bigon, with multiplicities zero and one, is a statement about the surface
+The index budget then pins down such a domain near the points of $`x` and $`y`. The Euler measure of
+a domain avoiding the basepoints is half its total multiplicity on the bigons
+({forward}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq`). If the domain moves two points,
+the estimate $`\mu(D) \ge e(D) + m / 2` is an equality: the domain has multiplicity zero on every
+bigon, it is a convex corner at each of the four moved points, and it vanishes on the four corners
+at every other point of $`x`. These are the corners and the emptiness of a rectangle. If the domain
+moves one point, its total multiplicity on the bigons is at most one, and when it meets a bigon the
+estimate is again an equality, with the same consequences at the two moved points and at the other
+points of $`x`, which are those of a bigon. The equality case itself is
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`
+and its companions in {module}`TauCeti.LowDimTopology.Heegaard.MaslovIndex`. That such a domain is
+an embedded rectangle or bigon, with multiplicities zero and one, is a statement about the surface
 and is not proved here; neither is the remaining bigon case of a domain made of squares only.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.IsNice`: every region containing no basepoint is a bigon or a
-  square.
-* `TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`: every region other than a given one containing
-  no basepoint is a bigon or a square.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice`: every region containing no basepoint is a bigon or
+  a square.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`: every region other than a given one
+  containing no basepoint is a bigon or a square.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isNice_iff_isNiceAwayFrom`: a diagram is nice exactly when it is
-  nice away from a region that contains a basepoint or is a bigon or a square.
-* `TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_nonneg`: in a nice diagram, a nonnegative
-  domain avoiding the basepoints has nonnegative Euler measure.
-* `TauCeti.HeegaardRegionSystem.IsNice.hammingDist_le_two_mul_maslovIndex`: in a nice diagram,
-  `m ≤ 2 μ(D)` for a nonnegative domain `D` from `x` to `y` avoiding the basepoints, where `m`
-  is the Hamming distance between the points of `x` and `y`: the number of `α`-curves on which
-  they differ.
-* `TauCeti.HeegaardRegionSystem.IsNice.maslovIndex_nonneg`: in a nice diagram, a nonnegative
-  domain avoiding the basepoints has nonnegative Maslov index between any two generators.
-* `TauCeti.HeegaardRegionSystem.IsNice.hammingDist_le_two_of_maslovIndex_le_one`: in a nice
-  diagram, a nonnegative domain from `x` to `y` avoiding the basepoints of index at most one
+* {forward}`TauCeti.HeegaardRegionSystem.isNice_iff_isNiceAwayFrom`: a diagram is nice exactly when
+  it is nice away from a region that contains a basepoint or is a bigon or a square.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_nonneg`: in a nice diagram, a
+  nonnegative domain avoiding the basepoints has nonnegative Euler measure.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.hammingDist_le_two_mul_maslovIndex`: in a nice
+  diagram, $`m \le 2 \mu(D)` for a nonnegative domain $`D` from $`x` to $`y` avoiding the
+  basepoints, where $`m` is the Hamming distance between the points of $`x` and $`y`: the number of
+  $`\alpha`-curves on which they differ.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.maslovIndex_nonneg`: in a nice diagram, a
+  nonnegative domain avoiding the basepoints has nonnegative Maslov index between any two
+  generators.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.hammingDist_le_two_of_maslovIndex_le_one`: in a nice
+  diagram, a nonnegative domain from $`x` to $`y` avoiding the basepoints of index at most one
   moves at most two points.
-* `TauCeti.HeegaardRegionSystem.IsNice.hammingDist_eq_one_or_eq_two_of_maslovIndex_eq_one`: in
-  a weakly admissible nice diagram, such a domain of index one moves exactly one or two points.
-* `TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`: in a weakly admissible
-  nice diagram, such a domain of index at most zero is zero.
-* `TauCeti.HeegaardRegionSystem.IsNice.setOf_maslovIndex_eq_zero_self` and
-  `TauCeti.HeegaardRegionSystem.IsNice.setOf_maslovIndex_eq_zero_of_ne`: so the only such domain
-  of index zero is the zero domain from a generator to itself.
-* `TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq`: in a nice diagram, the Euler measure of
-  a domain avoiding the basepoints is half its multiplicity on the bigons.
-* `TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_iff`: such a nonnegative domain has
-  Euler measure zero exactly when it avoids the bigons.
-* `IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_hammingDist_eq_two`
-  and `TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two`: a domain
-  of index at most one moving two points attains the index estimate and avoids the bigons.
-* `TauCeti.HeegaardRegionSystem.IsNice.sum_cornerCount_eq_two_le_one_of_ne`: a domain of index
-  at most one between distinct generators has total multiplicity at most one on the bigons.
-* `IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_cornerCount_eq_two`:
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.hammingDist_eq_one_or_eq_two_of_maslovIndex_eq_one`:
+  in a weakly admissible nice diagram, such a domain of index one moves exactly one or two points.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`: in a weakly
+  admissible nice diagram, such a domain of index at most zero is zero.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.setOf_maslovIndex_eq_zero_self` and
+  {forward}`TauCeti.HeegaardRegionSystem.IsNice.setOf_maslovIndex_eq_zero_of_ne`: so the only such
+  domain of index zero is the zero domain from a generator to itself.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq`: in a nice diagram, the Euler
+  measure of a domain avoiding the basepoints is half its multiplicity on the bigons.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_iff`: such a nonnegative domain
+  has Euler measure zero exactly when it avoids the bigons.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_hammingDist_eq_two)}`IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_hammingDist_eq_two`
+  and {forward}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two`: a
+  domain of index at most one moving two points attains the index estimate and avoids the bigons.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.sum_cornerCount_eq_two_le_one_of_ne`: a domain of
+  index at most one between distinct generators has total multiplicity at most one on the bigons.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_cornerCount_eq_two)}`IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_cornerCount_eq_two`:
   a domain of index at most one meeting a bigon attains the index estimate.
 
 ## References
 
-* S. Sarkar and J. Wang, *An algorithm for computing some Heegaard Floer homologies*, Ann. of
-  Math. **171** (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3 (nice
+* S. Sarkar and J. Wang, _An algorithm for computing some Heegaard Floer homologies_, Ann. of
+  Math. *171* (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3 (nice
   diagrams, and the index estimate in the classification of their index-one positive domains).
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4 (the index formula).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
   (nice diagrams with several basepoints).
 -/
 
@@ -119,7 +124,7 @@ section Nice
 variable [Fintype Point] [DecidableEq Region]
 
 variable (H) in
-/-- A pointed Heegaard diagram, with region Euler characteristics `χ`, is *nice* when every
+/-- A pointed Heegaard diagram, with region Euler characteristics {lean}`χ`, is _nice_ when every
 region containing no basepoint is a bigon or a square: a disk, of Euler characteristic one, with
 two or four corners. -/
 def IsNice (χ : Region → ℤ) : Prop :=
@@ -127,22 +132,23 @@ def IsNice (χ : Region → ℤ) : Prop :=
 
 variable {χ : Region → ℤ}
 
-/-- Unfolding `TauCeti.HeegaardRegionSystem.IsNice`. -/
+/-- Unfolding {name}`TauCeti.HeegaardRegionSystem.IsNice`. -/
 theorem isNice_iff : H.IsNice χ ↔
     ∀ r, (∀ z, H.basepoint z ≠ r) → χ r = 1 ∧ (H.cornerCount r = 2 ∨ H.cornerCount r = 4) :=
   Iff.rfl
 
 variable (H) in
-/-- A pointed Heegaard diagram, with region Euler characteristics `χ`, is *nice away from* the
-region `r₀` when every region other than `r₀` containing no basepoint is a bigon or a square.
-When the finger of a nice isotopy is pushed across one `β`-arc after another, the intermediate
-diagrams are nice away from the region the tip of the finger has just entered, which has gained two
-corners; a diagram nice away from a region is nice exactly when that region contains a basepoint or
-is a bigon or a square (`TauCeti.HeegaardRegionSystem.isNice_iff_isNiceAwayFrom`). -/
+/-- A pointed Heegaard diagram, with region Euler characteristics {lean}`χ`, is _nice away from_ the
+region {lean}`r₀` when every region other than {lean}`r₀` containing no basepoint is a bigon or a
+square. When the finger of a nice isotopy is pushed across one $`\beta`-arc after another, the
+intermediate diagrams are nice away from the region the tip of the finger has just entered, which
+has gained two corners; a diagram nice away from a region is nice exactly when that region contains
+a basepoint or is a bigon or a square
+({forward}`TauCeti.HeegaardRegionSystem.isNice_iff_isNiceAwayFrom`). -/
 def IsNiceAwayFrom (χ : Region → ℤ) (r₀ : Region) : Prop :=
   ∀ r, r ≠ r₀ → (∀ z, H.basepoint z ≠ r) → χ r = 1 ∧ (H.cornerCount r = 2 ∨ H.cornerCount r = 4)
 
-/-- Unfolding `TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`. -/
+/-- Unfolding {name}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`. -/
 theorem isNiceAwayFrom_iff {r₀ : Region} : H.IsNiceAwayFrom χ r₀ ↔
     ∀ r, r ≠ r₀ → (∀ z, H.basepoint z ≠ r) →
       χ r = 1 ∧ (H.cornerCount r = 2 ∨ H.cornerCount r = 4) :=
@@ -152,8 +158,8 @@ theorem isNiceAwayFrom_iff {r₀ : Region} : H.IsNiceAwayFrom χ r₀ ↔
 theorem IsNice.isNiceAwayFrom (h : H.IsNice χ) (r₀ : Region) : H.IsNiceAwayFrom χ r₀ :=
   fun r _ hr => h r hr
 
-/-- A diagram is nice exactly when it is nice away from a region `r₀` and `r₀` contains a
-basepoint or is a bigon or a square. -/
+/-- A diagram is nice exactly when it is nice away from a region {lean}`r₀` and {lean}`r₀` contains
+a basepoint or is a bigon or a square. -/
 theorem isNice_iff_isNiceAwayFrom (r₀ : Region) : H.IsNice χ ↔ H.IsNiceAwayFrom χ r₀ ∧
     ((∀ z, H.basepoint z ≠ r₀) → χ r₀ = 1 ∧ (H.cornerCount r₀ = 2 ∨ H.cornerCount r₀ = 4)) := by
   refine ⟨fun h => ⟨h.isNiceAwayFrom r₀, h r₀⟩, fun ⟨h, h₀⟩ r hr => ?_⟩
@@ -164,8 +170,8 @@ theorem isNice_iff_isNiceAwayFrom (r₀ : Region) : H.IsNice χ ↔ H.IsNiceAway
 variable [Fintype Region]
 
 /-- In a nice diagram, the Euler measure of a domain avoiding the basepoints is half its total
-multiplicity on the bigons, the regions with two corners: a bigon has Euler measure `1 / 2` and
-a square has Euler measure `0`. -/
+multiplicity on the bigons, the regions with two corners: a bigon has Euler measure $`1 / 2` and
+a square has Euler measure $`0`. -/
 theorem IsNice.eulerMeasure_eq (h : H.IsNice χ) (hz : ∀ z, D (H.basepoint z) = 0) :
     H.eulerMeasure χ D = (∑ r with H.cornerCount r = 2, (D r : ℚ)) / 2 := by
   rw [eulerMeasure_apply, sum_filter, sum_div]
@@ -180,7 +186,7 @@ theorem IsNice.eulerMeasure_eq (h : H.IsNice χ) (hz : ∀ z, D (H.basepoint z) 
     · simp [hχ, hk]
 
 /-- In a nice diagram, a nonnegative domain avoiding the basepoints has nonnegative Euler
-measure: bigons have Euler measure `1 / 2` and squares have Euler measure `0`. -/
+measure: bigons have Euler measure $`1 / 2` and squares have Euler measure $`0`. -/
 theorem IsNice.eulerMeasure_nonneg (h : H.IsNice χ) (hD0 : 0 ≤ D)
     (hz : ∀ z, D (H.basepoint z) = 0) : 0 ≤ H.eulerMeasure χ D := by
   rw [h.eulerMeasure_eq hz]
@@ -195,8 +201,9 @@ theorem IsNice.eulerMeasure_eq_zero_iff (h : H.IsNice χ) (hD0 : 0 ≤ D)
     sum_eq_zero_iff_of_nonneg fun r _ => by exact_mod_cast hD0 r]
   simp
 
-/-- In a nice diagram, a nonnegative domain from `x` to `y` avoiding the basepoints has Maslov
-index at least half the number of `α`-curves on which `x` and `y` differ. -/
+/-- In a nice diagram, a nonnegative domain from {lean}`x` to {lean}`y` avoiding the basepoints has
+Maslov index at least half the number of $`\alpha`-curves on which {lean}`x` and {lean}`y` differ.
+-/
 theorem IsNice.hammingDist_le_two_mul_maslovIndex [DecidableEq Point] (h : H.IsNice χ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0) :
     (hammingDist (H.point x) (H.point y) : ℚ) ≤ 2 * H.maslovIndex χ x y D := by
@@ -211,8 +218,8 @@ theorem IsNice.maslovIndex_nonneg (h : H.IsNice χ) (hD0 : 0 ≤ D)
   linarith [h.eulerMeasure_nonneg hD0 hz, H.generatorPointMeasure_nonneg hD0 x,
     H.generatorPointMeasure_nonneg hD0 y]
 
-/-- In a nice diagram, a nonnegative domain from `x` to `y` avoiding the basepoints with Maslov
-index at most one moves the points of `x` on at most two `α`-curves. -/
+/-- In a nice diagram, a nonnegative domain from {lean}`x` to {lean}`y` avoiding the basepoints with
+Maslov index at most one moves the points of {lean}`x` on at most two $`\alpha`-curves. -/
 theorem IsNice.hammingDist_le_two_of_maslovIndex_le_one [DecidableEq Point] (h : H.IsNice χ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0)
     (hμ : H.maslovIndex χ x y D ≤ 1) : hammingDist (H.point x) (H.point y) ≤ 2 := by
@@ -220,8 +227,8 @@ theorem IsNice.hammingDist_le_two_of_maslovIndex_le_one [DecidableEq Point] (h :
     linarith [h.hammingDist_le_two_mul_maslovIndex hD hD0 hz]
   exact_mod_cast hcard
 
-/-- In a nice diagram, a nonnegative domain from `x` to `y` avoiding the basepoints with Maslov
-index at most zero connects `x` to itself. -/
+/-- In a nice diagram, a nonnegative domain from {lean}`x` to {lean}`y` avoiding the basepoints with
+Maslov index at most zero connects {lean}`x` to itself. -/
 theorem IsNice.eq_of_maslovIndex_nonpos (h : H.IsNice χ) (hD : H.IsDomainBetween x y D)
     (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0) (hμ : H.maslovIndex χ x y D ≤ 0) :
     x = y := by
@@ -257,9 +264,9 @@ theorem IsNice.setOf_maslovIndex_eq_zero_of_ne (h : H.IsNice χ) (hxy : x ≠ y)
   Set.eq_empty_of_forall_notMem fun _ ⟨hD, hz, hD0, hμ⟩ =>
     hxy (h.eq_of_maslovIndex_nonpos hD hD0 hz hμ.le)
 
-/-- In a weakly admissible nice diagram, a nonnegative domain from `x` to `y` avoiding the
-basepoints with Maslov index one moves the points of `x` on exactly one `α`-curve, as a bigon
-does, or on exactly two, as a rectangle does. -/
+/-- In a weakly admissible nice diagram, a nonnegative domain from {lean}`x` to {lean}`y` avoiding
+the basepoints with Maslov index one moves the points of {lean}`x` on exactly one $`\alpha`-curve,
+as a bigon does, or on exactly two, as a rectangle does. -/
 theorem IsNice.hammingDist_eq_one_or_eq_two_of_maslovIndex_eq_one [DecidableEq Point]
     (h : H.IsNice χ) (hW : H.WeaklyAdmissible) (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D)
     (hz : ∀ z, D (H.basepoint z) = 0) (hμ : H.maslovIndex χ x y D = 1) :
@@ -274,14 +281,15 @@ theorem IsNice.hammingDist_eq_one_or_eq_two_of_maslovIndex_eq_one [DecidableEq P
 
 /-! ### Rectangles and bigons -/
 
-/-- **Rectangles are tight.** In a nice diagram, a nonnegative domain from `x` to `y` avoiding the
-basepoints, with Maslov index at most one, that moves the points of `x` on two `α`-curves has
-`μ(D) ≤ e(D) + m / 2`, the equality case of the index estimate. Hence it has point measure
-`1 / 4` at the four moved points, where it is a convex corner, and point measure zero at the
-other points of `x`
-(`IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
-`IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`,
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`). -/
+/-- *Rectangles are tight.* In a nice diagram, a nonnegative domain from {lean}`x` to {lean}`y`
+avoiding the basepoints, with Maslov index at most one, that moves the points of {lean}`x` on two
+$`\alpha`-curves has $`\mu(D) \le e(D) + m / 2`, the equality case of the index estimate. Hence it
+has point measure $`1 / 4` at the four moved points, where it is a convex corner, and point measure
+zero at the other points of {lean}`x`
+({name}`IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
+{name}`IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`,
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`).
+-/
 theorem IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_hammingDist_eq_two
     [DecidableEq Point] (h : H.IsNice χ) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0)
     (hm : hammingDist (H.point x) (H.point y) = 2) (hμ : H.maslovIndex χ x y D ≤ 1) :
@@ -289,10 +297,10 @@ theorem IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_hammingDist_e
   rw [hm]
   linarith [h.eulerMeasure_nonneg hD0 hz]
 
-/-- In a nice diagram, a nonnegative domain from `x` to `y` avoiding the basepoints, with Maslov
-index at most one, that moves the points of `x` on two `α`-curves has Euler measure zero, so
-multiplicity zero on every bigon
-(`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_iff`): it is made of squares. -/
+/-- In a nice diagram, a nonnegative domain from {lean}`x` to {lean}`y` avoiding the basepoints,
+with Maslov index at most one, that moves the points of {lean}`x` on two $`\alpha`-curves has Euler
+measure zero, so multiplicity zero on every bigon
+({name}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_iff`): it is made of squares. -/
 theorem IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two [DecidableEq Point] (h : H.IsNice χ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0)
     (hm : hammingDist (H.point x) (H.point y) = 2) (hμ : H.maslovIndex χ x y D ≤ 1) :
@@ -301,10 +309,10 @@ theorem IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two [DecidableEq Point] (h
   rw [hm] at this
   linarith [h.eulerMeasure_nonneg hD0 hz]
 
-/-- In a nice diagram, a nonnegative domain from `x` to `y ≠ x` avoiding the basepoints, with
-Maslov index at most one, has total multiplicity at most one on the bigons. When it moves the
-points of `x` on two `α`-curves, this total is zero
-(`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two`). -/
+/-- In a nice diagram, a nonnegative domain from {lean}`x` to $`y \ne x` avoiding the basepoints,
+with Maslov index at most one, has total multiplicity at most one on the bigons. When it moves the
+points of {lean}`x` on two $`\alpha`-curves, this total is zero
+({name}`TauCeti.HeegaardRegionSystem.IsNice.eulerMeasure_eq_zero_of_hammingDist_eq_two`). -/
 theorem IsNice.sum_cornerCount_eq_two_le_one_of_ne (h : H.IsNice χ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0) (hxy : x ≠ y)
     (hμ : H.maslovIndex χ x y D ≤ 1) :
@@ -319,14 +327,15 @@ theorem IsNice.sum_cornerCount_eq_two_le_one_of_ne (h : H.IsNice χ)
     linarith
   exact_mod_cast h1
 
-/-- **Domains through a bigon are tight.** In a nice diagram, a nonnegative domain from `x` to
-`y ≠ x` avoiding the basepoints, with Maslov index at most one, that has nonzero multiplicity on
-some bigon has `μ(D) ≤ e(D) + m / 2`, the equality case of the index estimate. Hence it has point
-measure `1 / 4` at the moved points, where it is a convex corner, and point measure zero at the
-other points of `x`
-(`IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
-`IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`,
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`). -/
+/-- *Domains through a bigon are tight.* In a nice diagram, a nonnegative domain from {lean}`x` to
+$`y \ne x` avoiding the basepoints, with Maslov index at most one, that has nonzero multiplicity on
+some bigon has $`\mu(D) \le e(D) + m / 2`, the equality case of the index estimate. Hence it has
+point measure $`1 / 4` at the moved points, where it is a convex corner, and point measure zero at
+the other points of {lean}`x`
+({name}`IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
+{name}`IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`,
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`).
+-/
 theorem IsNice.maslovIndex_le_eulerMeasure_add_half_hammingDist_of_cornerCount_eq_two
     [DecidableEq Point] (h : H.IsNice χ) (hD0 : 0 ≤ D) (hz : ∀ z, D (H.basepoint z) = 0)
     (hxy : x ≠ y) (hμ : H.maslovIndex χ x y D ≤ 1) {r : Region} (hr : H.cornerCount r = 2)

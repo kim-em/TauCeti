@@ -8,91 +8,105 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import TauCeti.LowDimTopology.Heegaard.ConnectedSum.Flavor
 public import TauCeti.LowDimTopology.Heegaard.ConnectedSum.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The flavored homology and the Maslov gradings of `Y # #ᵏ (S¹ × S²)`
+# The flavored homology and the Maslov gradings of $`Y \# \#^k (S^1 \times S^2)`
 
-The `k`-fold connected sum `Y # (S¹ × S²) # ⋯ # (S¹ × S²)` of a pointed Heegaard diagram with the
-genus-one diagram of `S¹ × S²`, each sum taken in the old region `r₀`
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`), has the generators `(x, ε)` of a
-generator `x` of the original diagram and a choice `ε : Fin k → Fin 2` of one of the two new points
-`p = 0` and `q = 1` on each new `α`-curve
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGeneratorEquiv`), and its minus
-coefficient from `(x, ε)` to `(y, δ)` is that of the original diagram from `x` to `y` when
-`ε = δ`, and zero otherwise
-(`TauCeti.HeegaardRegionSystem.minusCoefficient_iterateSumCircleTimesSphere`). This file draws the
-consequences for the flavored complexes, their homology and their gradings, extending those of a
-single connected sum in `TauCeti.LowDimTopology.Heegaard.ConnectedSum.Flavor` to `k` of them.
+The $`k`-fold connected sum $`Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)` of a pointed
+Heegaard diagram with the genus-one diagram of $`S^1 \times S^2`, each sum taken in the old region
+$`r_0` ({name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`), has the generators
+$`(x, \varepsilon)` of a generator $`x` of the original diagram and a choice
+$`\varepsilon : \operatorname{Fin}(k) \to \operatorname{Fin}(2)` of one of the two new points
+$`p = 0` and $`q = 1` on each new $`\alpha`-curve
+({name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGeneratorEquiv`), and its minus
+coefficient from $`(x, \varepsilon)` to $`(y, \delta)` is that of the original diagram from $`x` to
+$`y` when $`\varepsilon = \delta`, and zero otherwise
+({name}`TauCeti.HeegaardRegionSystem.minusCoefficient_iterateSumCircleTimesSphere`). This file draws
+the consequences for the flavored complexes, their homology and their gradings, extending those of a
+single connected sum in {module}`TauCeti.LowDimTopology.Heegaard.ConnectedSum.Flavor` to $`k` of
+them.
 
-* **The chains.** Splitting a chain of the `k`-fold sum into its components at the generators
-  `(x, ε)`, one for each `ε`
-  (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`), identifies the chains
-  of `CF⁻` and `CF^∞` with `2 ^ k` copies of those of `Y`, and the minus and infinity
-  differentials with those of `Y` on each copy
-  (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv_comp_minusDifferential`,
-  `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDifferential`).
-  The splitting of `CF^∞` carries `CF⁻` onto the copies of `CF⁻(Y)`, so it descends to `CF⁺`
-  (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`), intertwining the
-  plus differentials.
-* **The homology.** When the minus differential of `Y` squares to zero, these splittings induce
-  isomorphisms of `(ZMod 2)[X]`-modules, with `X` acting as `U`,
-  `HF°(Y # #ᵏ (S¹ × S²)) ≅ ((Fin k → Fin 2) → HF°(Y))` for `° = -, ∞, +`
-  (`TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`). This is
-  `HF°(Y) ⊗ W^{⊗ k}`, with `W = 𝔽₂ × 𝔽₂` spanned by `p` and `q`.
-* **The Maslov gradings.** The Maslov gradings of the `k`-fold sum are exactly the gradings
-  `(x, ε) ↦ gr(x) - ∑ᵢ ε i` (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`)
-  for the Maslov gradings `gr` of `Y`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`). So the
-  chain splittings have degree zero when the copy of `CF°(Y)` at `ε` is shifted down by the
-  number of `i` with `ε i = 1`
-  (`isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading`,
-  `isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSpherePlusChainPiEquiv`). For
-  the genus-one diagram of `S³` (`p = 1`), the Maslov gradings of the generators `(x, ε)` of
-  `#ᵏ (S¹ × S²)` place `(x, ε)` exactly `∑ᵢ ε i` degrees below `(x, 0)`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_lensSpace_iff`): the
-  relative degrees of the exterior algebra `Λ^* H¹(#ᵏ (S¹ × S²))` on `k` generators. The
-  homology `HF°(#ᵏ (S¹ × S²))` is then given by the homology equivalences above at the diagram
-  `lensSpace 1 q r`.
+* *The chains.* Splitting a chain of the $`k`-fold sum into its components at the generators
+  $`(x, \varepsilon)`, one for each $`\varepsilon`
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`), identifies the
+  chains of $`CF^-` and $`CF^\infty` with $`2^k` copies of those of $`Y`, and the minus and infinity
+  differentials with those of $`Y` on each copy
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv_comp_minusDifferential`,
+  {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDifferential`).
+  The splitting of $`CF^\infty` carries $`CF^-` onto the copies of $`CF^-(Y)`, so it descends to
+  $`CF^+` ({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`),
+  intertwining the plus differentials.
+* *The homology.* When the minus differential of $`Y` squares to zero, these splittings induce
+  isomorphisms of $`\operatorname{ZMod}(2)[X]`-modules, with $`X` acting as $`U`,
+  $`HF^\circ(Y \# \#^k (S^1 \times S^2)) \cong ((\operatorname{Fin}(k) \to \operatorname{Fin}(2)) \to HF^\circ(Y))`
+  for $`\circ = -, \infty, +`
+  ({forward}`TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`). This is
+  $`HF^\circ(Y) \otimes W^{\otimes k}`, with $`W = \mathbb{F}_2 \times \mathbb{F}_2` spanned by $`p`
+  and $`q`.
+* *The Maslov gradings.* The Maslov gradings of the $`k`-fold sum are exactly the gradings
+  $`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)`
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`) for the Maslov
+  gradings $`\operatorname{gr}` of $`Y`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`).
+  So the chain splittings have degree zero when the copy of $`CF^\circ(Y)` at $`\varepsilon` is
+  shifted down by the number of $`i` with $`\varepsilon i = 1`
+  ({forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading)}`isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading`,
+  {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading)}`isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSpherePlusChainPiEquiv`).
+  For the genus-one diagram of $`S^3` ($`p = 1`), the Maslov gradings of the generators
+  $`(x, \varepsilon)` of $`\#^k (S^1 \times S^2)` place $`(x, \varepsilon)` exactly
+  $`\sum_i \varepsilon(i)` degrees below $`(x, 0)`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_lensSpace_iff`):
+  the relative degrees of the exterior algebra $`\Lambda^* H^1(\#^k (S^1 \times S^2))` on $`k`
+  generators. The homology $`HF^\circ(\#^k (S^1 \times S^2))` is then given by the homology
+  equivalences above at the diagram
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsMaslovGrading)}`lensSpace 1 q r`.
 
-As in `TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains rather than
-of holomorphic disks.
+As in {module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains
+rather than of holomorphic disks.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`,
-  `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`: the splittings of
-  the chains of the `k`-fold connected sum and of the chain group of its `CF⁺`.
-* `TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`: the induced
-  isomorphisms `HF°(Y # #ᵏ (S¹ × S²)) ≅ ((Fin k → Fin 2) → HF°(Y))`.
-* `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`: the grading
-  `(x, ε) ↦ gr(x) - ∑ᵢ ε i` of the `k`-fold connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`: the
+  splittings of the chains of the $`k`-fold connected sum and of the chain group of its $`CF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`: the induced
+  isomorphisms
+  $`HF^\circ(Y \# \#^k (S^1 \times S^2)) \cong ((\operatorname{Fin}(k) \to \operatorname{Fin}(2)) \to HF^\circ(Y))`.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`: the grading
+  $`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)` of the $`k`-fold
+  connected sum.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`: the
-  Maslov gradings of the `k`-fold connected sum.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.iterateSumCircleTimesSphere`: the grading
-  `(x, ε) ↦ gr(x) - ∑ᵢ ε i` is a Maslov grading modulo `Λ` when `gr` is one.
-* `isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading`,
-  `isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSpherePlusChainPiEquiv`: the
-  splittings have degree zero, with the copy at `ε` shifted by `∑ᵢ ε i`.
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`:
+  the Maslov gradings of the $`k`-fold connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.iterateSumCircleTimesSphere`: the
+  grading $`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)` is a Maslov
+  grading modulo $`\Lambda` when $`\operatorname{gr}` is one.
+* {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading)}`isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading`,
+  {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading)}`isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_iterateSumCircleTimesSpherePlusChainPiEquiv`:
+  the splittings have degree zero, with the copy at $`\varepsilon` shifted by
+  $`\sum_i \varepsilon(i)`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes `CF^∞`, `CF⁻`,
-  `CF⁺` and their grading).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes $`CF^\infty`,
+  $`CF^-`, $`CF^+` and their grading).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202) (the connected sum formulas and
-  `HF⁺(#ᵏ (S¹ × S²))`, §3.1).
+  $`HF^+(\#^k (S^1 \times S^2))`, §3.1).
 -/
 
 public section
@@ -114,20 +128,21 @@ section MaslovGrading
 
 variable (r₀ : Region)
 
-/-- The grading of the generators of the `k`-fold connected sum with `S¹ × S²` obtained from a
-grading `gr` of the original generators: the generator `(x, ε)` has degree `gr(x) - ∑ᵢ ε i`, so each
-new point `p = 0` keeps the degree and each new point `q = 1` lowers it by one. It is the `k`-fold
-iterate of `TauCeti.HeegaardRegionSystem.addBasepointGrading`
-(`TauCeti.HeegaardRegionSystem.addBasepointGrading_iterateSumCircleTimesSphereGrading`), and the
-Maslov gradings of the `k`-fold connected sum are exactly these gradings for the Maslov gradings of
-the original diagram
-(`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`). -/
+/-- The grading of the generators of the {lean}`k`-fold connected sum with $`S^1 \times S^2`
+obtained from a grading {lean}`gr` of the original generators: the generator $`(x, \varepsilon)` has
+degree $`\operatorname{gr}(x) - \sum_i \varepsilon(i)`, so each new point $`p = 0` keeps the degree
+and each new point $`q = 1` lowers it by one. It is the {lean}`k`-fold iterate of
+{name}`TauCeti.HeegaardRegionSystem.addBasepointGrading`
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointGrading_iterateSumCircleTimesSphereGrading`),
+and the Maslov gradings of the {lean}`k`-fold connected sum are exactly these gradings for the
+Maslov gradings of the original diagram
+({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_iterateSumCircleTimesSphere_iff_exists`). -/
 noncomputable def iterateSumCircleTimesSphereGrading (gr : H.Generator → ℚ) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).Generator → ℚ :=
   fun g => gr ((H.iterateSumCircleTimesSphereGeneratorEquiv r₀ k).symm g).1 -
     ∑ i, (((H.iterateSumCircleTimesSphereGeneratorEquiv r₀ k).symm g).2 i : ℚ)
 
-/-- The generator `(x, ε)` has degree `gr(x) - ∑ᵢ ε i`. -/
+/-- The generator $`(x, \varepsilon)` has degree $`\operatorname{gr}(x) - \sum_i \varepsilon(i)`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereGrading_generator (gr : H.Generator → ℚ) (k : ℕ)
     (x : H.Generator) (ε : Fin k → Fin 2) :
@@ -135,7 +150,7 @@ theorem iterateSumCircleTimesSphereGrading_generator (gr : H.Generator → ℚ) 
       gr x - ∑ i, (ε i : ℚ) := by
   simp [iterateSumCircleTimesSphereGrading]
 
-/-- On the `0`-fold connected sum, the original diagram, the grading is the original one. -/
+/-- On the $`0`-fold connected sum, the original diagram, the grading is the original one. -/
 @[simp]
 theorem iterateSumCircleTimesSphereGrading_zero (gr : H.Generator → ℚ) :
     H.iterateSumCircleTimesSphereGrading r₀ gr 0 = gr :=
@@ -145,8 +160,8 @@ theorem iterateSumCircleTimesSphereGrading_zero (gr : H.Generator → ℚ) :
       iterateSumCircleTimesSphereGrading_generator, iterateSumCircleTimesSphereGenerator_zero,
       Finset.univ_eq_empty, Finset.sum_empty, sub_zero]
 
-/-- The grading of the `(k + 1)`-fold connected sum is obtained from that of the `k`-fold one by
-the grading `(g, i) ↦ gr(g) - i` of a single connected sum. -/
+/-- The grading of the $`(k + 1)`-fold connected sum is obtained from that of the {lean}`k`-fold one
+by the grading $`(g, i) \mapsto gr(g) - i` of a single connected sum. -/
 theorem addBasepointGrading_iterateSumCircleTimesSphereGrading (gr : H.Generator → ℚ) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).addBasepointGrading (IteratedSum.inl r₀ k)
         (H.iterateSumCircleTimesSphereGrading r₀ gr k) =
@@ -164,9 +179,10 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
 
 variable {H}
 
-/-- **Maslov gradings modulo `Λ` of the `k`-fold connected sum.** If `gr` is a Maslov grading
-modulo `Λ` of a diagram, then `(x, ε) ↦ gr(x) - ∑ᵢ ε i` is a Maslov grading modulo `Λ` of its
-`k`-fold connected sum with `S¹ × S²`. -/
+/-- *Maslov gradings modulo {lean}`Λ` of the {lean}`k`-fold connected sum.* If {lean}`gr` is a
+Maslov grading modulo {lean}`Λ` of a diagram, then
+$`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)` is a Maslov grading modulo
+{lean}`Λ` of its {lean}`k`-fold connected sum with $`S^1 \times S^2`. -/
 theorem IsMaslovGradingMod.iterateSumCircleTimesSphere {gr : H.Generator → ℚ}
     (h : H.IsMaslovGradingMod Λ χ gr) :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).IsMaslovGradingMod Λ
@@ -185,10 +201,11 @@ theorem IsMaslovGradingMod.iterateSumCircleTimesSphere {gr : H.Generator → ℚ
     exact (IsMaslovGradingMod.iterateSumCircleTimesSphere h k).sumCircleTimesSphere
       (IteratedSum.inl r₀ k)
 
-/-- **The Maslov gradings of the `k`-fold connected sum with `S¹ × S²`.** Every Maslov grading of
-the `k`-fold connected sum is `(x, ε) ↦ gr(x) - ∑ᵢ ε i`
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`) for a Maslov grading `gr` of
-the original diagram, and every such grading is a Maslov grading. -/
+/-- *The Maslov gradings of the {lean}`k`-fold connected sum with $`S^1 \times S^2`.* Every Maslov
+grading of the {lean}`k`-fold connected sum is
+$`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)`
+({name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGrading`) for a Maslov grading
+$`\operatorname{gr}` of the original diagram, and every such grading is a Maslov grading. -/
 theorem isMaslovGrading_iterateSumCircleTimesSphere_iff_exists :
     ∀ k {gr' : (H.iterateSumCircleTimesSphere r₀ k).Generator → ℚ},
       (H.iterateSumCircleTimesSphere r₀ k).IsMaslovGrading
@@ -214,16 +231,17 @@ theorem isMaslovGrading_iterateSumCircleTimesSphere_iff_exists :
       exact ⟨_, (isMaslovGrading_iterateSumCircleTimesSphere_iff_exists k).mpr ⟨gr, h, rfl⟩,
         (H.addBasepointGrading_iterateSumCircleTimesSphereGrading r₀ gr k).symm⟩
 
-/-- **Maslov gradings of the `k`-fold connected sum.** If `gr` is a Maslov grading of a diagram,
-then `(x, ε) ↦ gr(x) - ∑ᵢ ε i` is a Maslov grading of its `k`-fold connected sum with `S¹ × S²`. -/
+/-- *Maslov gradings of the {lean}`k`-fold connected sum.* If {lean}`gr` is a Maslov grading of a
+diagram, then $`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)` is a Maslov
+grading of its {lean}`k`-fold connected sum with $`S^1 \times S^2`. -/
 theorem IsMaslovGrading.iterateSumCircleTimesSphere {gr : H.Generator → ℚ}
     (h : H.IsMaslovGrading χ gr) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).IsMaslovGrading (iterateSumCircleTimesSphereEuler χ r₀ k)
       (H.iterateSumCircleTimesSphereGrading r₀ gr k) :=
   (isMaslovGrading_iterateSumCircleTimesSphere_iff_exists r₀ k).mpr ⟨gr, h, rfl⟩
 
-/-- The `k`-fold connected sum with `S¹ × S²` carries a Maslov grading modulo `Λ` exactly when the
-original diagram does. -/
+/-- The {lean}`k`-fold connected sum with $`S^1 \times S^2` carries a Maslov grading modulo
+{lean}`Λ` exactly when the original diagram does. -/
 theorem exists_isMaslovGradingMod_iterateSumCircleTimesSphere_iff :
     ∀ k, (∃ gr', (H.iterateSumCircleTimesSphere r₀ k).IsMaslovGradingMod Λ
         (iterateSumCircleTimesSphereEuler χ r₀ k) gr') ↔ ∃ gr, H.IsMaslovGradingMod Λ χ gr
@@ -237,19 +255,21 @@ theorem exists_isMaslovGradingMod_iterateSumCircleTimesSphere_iff :
       (H := H.iterateSumCircleTimesSphere r₀ k) (IteratedSum.inl r₀ k)).trans
         (exists_isMaslovGradingMod_iterateSumCircleTimesSphere_iff k)
 
-/-- The `k`-fold connected sum with `S¹ × S²` carries a Maslov grading exactly when the original
-diagram does. -/
+/-- The {lean}`k`-fold connected sum with $`S^1 \times S^2` carries a Maslov grading exactly when
+the original diagram does. -/
 theorem exists_isMaslovGrading_iterateSumCircleTimesSphere_iff (k : ℕ) :
     (∃ gr', (H.iterateSumCircleTimesSphere r₀ k).IsMaslovGrading
         (iterateSumCircleTimesSphereEuler χ r₀ k) gr') ↔ ∃ gr, H.IsMaslovGrading χ gr := by
   simp only [← isMaslovGradingMod_bot_iff,
     exists_isMaslovGradingMod_iterateSumCircleTimesSphere_iff]
 
-/-- **The Maslov gradings of `L(p, q) # #ᵏ (S¹ × S²)`.** On the `k`-fold connected sum of the
-genus-one diagram of a lens space with `S¹ × S²`, a grading `gr'` of the generators is a Maslov
-grading exactly when `gr'(x, ε) = gr'(x, 0) - ∑ᵢ ε i` for every generator `x` of the lens space and
-every `ε`. For `p = 1`, the diagram of `#ᵏ (S¹ × S²)`, these are the relative degrees of the
-exterior algebra `Λ^* H¹(#ᵏ (S¹ × S²))` on `k` generators, with the generator `0` on top. -/
+/-- *The Maslov gradings of $`L(p, q) \# \#^k (S^1 \times S^2)`.* On the {lean}`k`-fold connected
+sum of the genus-one diagram of a lens space with $`S^1 \times S^2`, a grading {lean}`gr'` of the
+generators is a Maslov grading exactly when
+$`\operatorname{gr}'(x, \varepsilon) = \operatorname{gr}'(x, 0) - \sum_i \varepsilon(i)` for every
+generator $`x` of the lens space and every $`\varepsilon`. For $`p = 1`, the diagram of
+$`\#^k (S^1 \times S^2)`, these are the relative degrees of the exterior algebra
+$`\Lambda^* H^1(\#^k (S^1 \times S^2))` on {lean}`k` generators, with the generator $`0` on top. -/
 theorem isMaslovGrading_iterateSumCircleTimesSphere_lensSpace_iff {p : ℕ} [NeZero p]
     {q : (ZMod p)ˣ} {r r₀ : ZMod p} (k : ℕ)
     {gr' : ((lensSpace p q r).iterateSumCircleTimesSphere r₀ k).Generator → ℚ} :
@@ -277,9 +297,11 @@ section Chain
 
 variable (R : Type*) [Semiring R] (r₀ : Region)
 
-/-- The splitting of the chains of the `k`-fold connected sum with `S¹ × S²`, with coefficients in
-a semiring `R`, into their components at the generators `(x, ε)`, one chain of the original
-diagram for each choice `ε : Fin k → Fin 2` of a new point on each new `α`-curve. -/
+/-- The splitting of the chains of the {lean}`k`-fold connected sum with $`S^1 \times S^2`, with
+coefficients in a semiring {lean}`R`, into their components at the generators $`(x, \varepsilon)`,
+one chain of the original diagram for each choice
+$`\varepsilon : \operatorname{Fin}(k) \to \operatorname{Fin}(2)` of a new point on each new
+$`\alpha`-curve. -/
 noncomputable def iterateSumCircleTimesSphereChainPiEquiv (k : ℕ) :
     ((H.iterateSumCircleTimesSphere r₀ k).Generator →₀ R) ≃ₗ[R]
       ((Fin k → Fin 2) → H.Generator →₀ R) :=
@@ -287,8 +309,8 @@ noncomputable def iterateSumCircleTimesSphereChainPiEquiv (k : ℕ) :
       (Equiv.prodComm _ _))).trans
     ((Finsupp.curryLinearEquiv R).trans (Finsupp.linearEquivFunOnFinite R _ _))
 
-/-- The component at `ε` of a chain of the `k`-fold connected sum has coefficient at `x` the
-coefficient of the chain at the generator `(x, ε)`. -/
+/-- The component at {lean}`ε` of a chain of the {lean}`k`-fold connected sum has coefficient at
+{lean}`x` the coefficient of the chain at the generator $`(x, \varepsilon)`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereChainPiEquiv_apply (k : ℕ)
     (c : (H.iterateSumCircleTimesSphere r₀ k).Generator →₀ R) (ε : Fin k → Fin 2)
@@ -297,7 +319,8 @@ theorem iterateSumCircleTimesSphereChainPiEquiv_apply (k : ℕ)
       c (H.iterateSumCircleTimesSphereGenerator r₀ x k ε) := by
   simp [iterateSumCircleTimesSphereChainPiEquiv, Finsupp.domLCongr_apply]
 
-/-- The chain with components `c` has coefficient `c ε x` at the generator `(x, ε)`. -/
+/-- The chain with components {lean}`c` has coefficient {lean}`c ε x` at the generator
+$`(x, \varepsilon)`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereChainPiEquiv_symm_apply (k : ℕ)
     (c : (Fin k → Fin 2) → H.Generator →₀ R) (x : H.Generator) (ε : Fin k → Fin 2) :
@@ -305,8 +328,8 @@ theorem iterateSumCircleTimesSphereChainPiEquiv_symm_apply (k : ℕ)
         (H.iterateSumCircleTimesSphereGenerator r₀ x k ε) = c ε x := by
   rw [← iterateSumCircleTimesSphereChainPiEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The splitting of the basis chain `single (x, ε) a` has the single component `single x a`, at
-`ε`. -/
+/-- The splitting of the basis chain $`\operatorname{single}((x, \varepsilon), a)` has the single
+component {lean}`Finsupp.single x a`, at {lean}`ε`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereChainPiEquiv_single (k : ℕ) (x : H.Generator)
     (ε : Fin k → Fin 2) (a : R) :
@@ -328,15 +351,15 @@ theorem iterateSumCircleTimesSphereChainPiEquiv_single (k : ℕ) (x : H.Generato
 
 end Chain
 
-/-! ### The chain group of `CF⁺` -/
+/-! ### The chain group of $`CF^+` -/
 
 section PlusChain
 
 variable (R : Type*) [CommRing R] (r₀ : Region)
 
-/-- The splitting of the chains of `CF^∞` of the `k`-fold connected sum with `S¹ × S²` carries the
-chains with polynomial coefficients, `CF⁻`, onto the families of chains with polynomial
-coefficients. -/
+/-- The splitting of the chains of $`CF^\infty` of the {lean}`k`-fold connected sum with
+$`S^1 \times S^2` carries the chains with polynomial coefficients, $`CF^-`, onto the families of
+chains with polynomial coefficients. -/
 theorem map_minusLattice_iterateSumCircleTimesSphereChainPiEquiv (k : ℕ) :
     ((H.iterateSumCircleTimesSphere r₀ k).minusLattice R).map
         ((H.iterateSumCircleTimesSphereChainPiEquiv R[T;T⁻¹] r₀ k).restrictScalars
@@ -351,9 +374,9 @@ theorem map_minusLattice_iterateSumCircleTimesSphereChainPiEquiv (k : ℕ) :
     iterateSumCircleTimesSphereChainPiEquiv_symm_apply]
   exact forall_comm
 
-/-- The splitting of the chain group of `CF⁺ = CF^∞ ⧸ CF⁻` of the `k`-fold connected sum with
-`S¹ × S²` into `2 ^ k` copies of that of the original diagram, induced by the splitting of `CF^∞`
-into the components at the generators `(x, ε)`. -/
+/-- The splitting of the chain group of $`CF^+ = CF^\infty / CF^-` of the {lean}`k`-fold connected
+sum with $`S^1 \times S^2` into $`2^k` copies of that of the original diagram, induced by the
+splitting of $`CF^\infty` into the components at the generators $`(x, \varepsilon)`. -/
 noncomputable def iterateSumCircleTimesSpherePlusChainPiEquiv (k : ℕ) :
     (((H.iterateSumCircleTimesSphere r₀ k).Generator →₀ R[T;T⁻¹]) ⧸
         (H.iterateSumCircleTimesSphere r₀ k).minusLattice R) ≃ₗ[R[X]]
@@ -363,8 +386,8 @@ noncomputable def iterateSumCircleTimesSpherePlusChainPiEquiv (k : ℕ) :
     (H.map_minusLattice_iterateSumCircleTimesSphereChainPiEquiv R r₀ k)).trans
     (Submodule.quotientPi _)
 
-/-- The splitting of `CF⁺` sends the class of a chain of `CF^∞` to the family of the classes of its
-components. -/
+/-- The splitting of $`CF^+` sends the class of a chain of $`CF^\infty` to the family of the classes
+of its components. -/
 @[simp]
 theorem iterateSumCircleTimesSpherePlusChainPiEquiv_mk (k : ℕ)
     (c : (H.iterateSumCircleTimesSphere r₀ k).Generator →₀ R[T;T⁻¹]) (ε : Fin k → Fin 2) :
@@ -372,8 +395,8 @@ theorem iterateSumCircleTimesSpherePlusChainPiEquiv_mk (k : ℕ)
       Submodule.Quotient.mk (H.iterateSumCircleTimesSphereChainPiEquiv R[T;T⁻¹] r₀ k c ε) := by
   simp [iterateSumCircleTimesSpherePlusChainPiEquiv]
 
-/-- The inverse of the splitting of `CF⁺` sends the family of the classes of chains `c ε` of `CF^∞`
-to the class of the chain with these components. -/
+/-- The inverse of the splitting of $`CF^+` sends the family of the classes of chains
+$`c \varepsilon` of $`CF^\infty` to the class of the chain with these components. -/
 @[simp]
 theorem iterateSumCircleTimesSpherePlusChainPiEquiv_symm_mk (k : ℕ)
     (c : (Fin k → Fin 2) → H.Generator →₀ R[T;T⁻¹]) :
@@ -393,11 +416,12 @@ section Differential
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint] (r₀ : Region)
   (χ : Region → ℤ)
 
-/-- **The minus complex of the `k`-fold connected sum with `S¹ × S²`.** Under the splitting of the
-chains of the `k`-fold connected sum into their components at the generators `(x, ε)`, its minus
-differential is the minus differential of the original diagram on each component. So
-`CF⁻(Y # #ᵏ (S¹ × S²))` is `CF⁻(Y) ⊗_{𝔽₂} W^{⊗ k}`, with `W` the two-dimensional space on `p` and
-`q` carrying the zero differential. -/
+/-- *The minus complex of the {lean}`k`-fold connected sum with $`S^1 \times S^2`.* Under the
+splitting of the chains of the {lean}`k`-fold connected sum into their components at the generators
+$`(x, \varepsilon)`, its minus differential is the minus differential of the original diagram on
+each component. So $`CF^-(Y \# \#^k (S^1 \times S^2))` is
+$`CF^-(Y) \otimes_{\mathbb{F}_2} W^{\otimes k}`, with $`W` the two-dimensional space on $`p` and
+$`q` carrying the zero differential. -/
 theorem iterateSumCircleTimesSphereChainPiEquiv_comp_minusDifferential (k : ℕ) :
     (H.iterateSumCircleTimesSphereChainPiEquiv (ZMod 2)[X] r₀ k).toLinearMap ∘ₗ
         (H.iterateSumCircleTimesSphere r₀ k).minusDifferential
@@ -414,9 +438,10 @@ theorem iterateSumCircleTimesSphereChainPiEquiv_comp_minusDifferential (k : ℕ)
     simp
   · simp [hε]
 
-/-- **The infinity complex of the `k`-fold connected sum with `S¹ × S²`.** Under the splitting of
-the chains of the `k`-fold connected sum into their components at the generators `(x, ε)`, its
-infinity differential is the infinity differential of the original diagram on each component. -/
+/-- *The infinity complex of the {lean}`k`-fold connected sum with $`S^1 \times S^2`.* Under the
+splitting of the chains of the {lean}`k`-fold connected sum into their components at the generators
+$`(x, \varepsilon)`, its infinity differential is the infinity differential of the original diagram
+on each component. -/
 theorem iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDifferential (k : ℕ) :
     (H.iterateSumCircleTimesSphereChainPiEquiv (ZMod 2)[T;T⁻¹] r₀ k).toLinearMap ∘ₗ
         (H.iterateSumCircleTimesSphere r₀ k).infinityDifferential
@@ -433,8 +458,9 @@ theorem iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDifferential (k : �
     simp
   · simp [hε]
 
-/-- The splitting of the chains of the `k`-fold connected sum, with coefficients
-`(ZMod 2)[T;T⁻¹]` and as a `(ZMod 2)[X]`-linear map, intertwines the infinity differentials. -/
+/-- The splitting of the chains of the {lean}`k`-fold connected sum, with coefficients
+{lean}`(ZMod 2)[T;T⁻¹]` and as a {lean}`(ZMod 2)[X]`-linear map, intertwines the infinity
+differentials. -/
 theorem restrictScalars_iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDifferential
     (k : ℕ) :
     ((H.iterateSumCircleTimesSphereChainPiEquiv (ZMod 2)[T;T⁻¹] r₀ k).restrictScalars
@@ -450,10 +476,12 @@ theorem restrictScalars_iterateSumCircleTimesSphereChainPiEquiv_comp_infinityDif
 
 /-! ### The homology -/
 
-/-- **`HF⁻` of the `k`-fold connected sum with `S¹ × S²`**: the splitting of the chains with
-coefficients `(ZMod 2)[X]` (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`)
-induces an isomorphism of `(ZMod 2)[X]`-modules
-`HF⁻(Y # #ᵏ (S¹ × S²)) ≅ ((Fin k → Fin 2) → HF⁻(Y))`. -/
+/-- *$`HF^-` of the {lean}`k`-fold connected sum with $`S^1 \times S^2`*: the splitting of the
+chains with coefficients {lean}`(ZMod 2)[X]`
+({name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv`) induces an
+isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`HF^-(Y \# \#^k (S^1 \times S^2)) \cong ((\operatorname{Fin}(k) \to \operatorname{Fin}(2)) \to HF^-(Y))`.
+-/
 noncomputable def minusHomologyIterateSumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).minusHomology (iterateSumCircleTimesSphereEuler χ r₀ k)
@@ -465,8 +493,9 @@ noncomputable def minusHomologyIterateSumCircleTimesSphereEquiv
       (H.iterateSumCircleTimesSphereChainPiEquiv_comp_minusDifferential r₀ χ k)).trans
     (LinearMap.homologyPiEquiv (fun _ => H.minusDifferential χ) fun _ => hd)
 
-/-- `TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv` sends the class of
-a cycle `z` to the family of the classes of its components at the generators `(x, ε)`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv` sends the
+class of a cycle {lean}`z` to the family of the classes of its components at the generators
+$`(x, \varepsilon)`. -/
 @[simp]
 theorem minusHomologyIterateSumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -481,9 +510,10 @@ theorem minusHomologyIterateSumCircleTimesSphereEquiv_mk
   rw [minusHomologyIterateSumCircleTimesSphereEquiv, LinearEquiv.trans_apply,
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyPiEquiv_mk]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv`
-sends the family of the classes of cycles `z ε` to the class of the cycle with component `z ε` at
-the generators `(x, ε)`. -/
+/-- The inverse of
+{name}`TauCeti.HeegaardRegionSystem.minusHomologyIterateSumCircleTimesSphereEquiv` sends the family
+of the classes of cycles $`z \varepsilon` to the class of the cycle with component $`z \varepsilon`
+at the generators $`(x, \varepsilon)`. -/
 @[simp]
 theorem minusHomologyIterateSumCircleTimesSphereEquiv_symm_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -500,9 +530,11 @@ theorem minusHomologyIterateSumCircleTimesSphereEquiv_symm_mk
   rw [minusHomologyIterateSumCircleTimesSphereEquiv, LinearEquiv.trans_symm,
     LinearEquiv.trans_apply, LinearMap.homologyPiEquiv_symm_mk, LinearEquiv.homologyEquiv_symm_mk]
 
-/-- **`HF^∞` of the `k`-fold connected sum with `S¹ × S²`**: the splitting of the chains with
-coefficients `(ZMod 2)[T;T⁻¹]` induces an isomorphism of `(ZMod 2)[X]`-modules
-`HF^∞(Y # #ᵏ (S¹ × S²)) ≅ ((Fin k → Fin 2) → HF^∞(Y))`. -/
+/-- *$`HF^\infty` of the {lean}`k`-fold connected sum with $`S^1 \times S^2`*: the splitting of the
+chains with coefficients {lean}`(ZMod 2)[T;T⁻¹]` induces an isomorphism of
+{lean}`(ZMod 2)[X]`-modules
+$`HF^\infty(Y \# \#^k (S^1 \times S^2)) \cong ((\operatorname{Fin}(k) \to \operatorname{Fin}(2)) \to HF^\infty(Y))`.
+-/
 noncomputable def infinityHomologyIterateSumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).infinityHomology (iterateSumCircleTimesSphereEuler χ r₀ k)
@@ -517,8 +549,9 @@ noncomputable def infinityHomologyIterateSumCircleTimesSphereEquiv
         k)).trans
     (LinearMap.homologyPiEquiv _ _)
 
-/-- `TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv` sends the class
-of a cycle `z` to the family of the classes of its components at the generators `(x, ε)`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv` sends the
+class of a cycle {lean}`z` to the family of the classes of its components at the generators
+$`(x, \varepsilon)`. -/
 @[simp]
 theorem infinityHomologyIterateSumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -537,9 +570,10 @@ theorem infinityHomologyIterateSumCircleTimesSphereEquiv_mk
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyPiEquiv_mk]
   simp only [LinearEquiv.restrictScalars_apply]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv`
-sends the family of the classes of cycles `z ε` to the class of the cycle with component `z ε` at
-the generators `(x, ε)`. -/
+/-- The inverse of
+{name}`TauCeti.HeegaardRegionSystem.infinityHomologyIterateSumCircleTimesSphereEquiv` sends the
+family of the classes of cycles $`z \varepsilon` to the class of the cycle with component
+$`z \varepsilon` at the generators $`(x, \varepsilon)`. -/
 @[simp]
 theorem infinityHomologyIterateSumCircleTimesSphereEquiv_symm_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -559,9 +593,9 @@ theorem infinityHomologyIterateSumCircleTimesSphereEquiv_symm_mk
     LinearEquiv.trans_apply, LinearMap.homologyPiEquiv_symm_mk, LinearEquiv.homologyEquiv_symm_mk]
   simp only [LinearEquiv.restrictScalars_symm_apply]
 
-/-- **The plus complex of the `k`-fold connected sum with `S¹ × S²`.** Under the splitting of
-`CF⁺`, the plus differential of the `k`-fold connected sum is the plus differential of the original
-diagram on each component. -/
+/-- *The plus complex of the {lean}`k`-fold connected sum with $`S^1 \times S^2`.* Under the
+splitting of $`CF^+`, the plus differential of the {lean}`k`-fold connected sum is the plus
+differential of the original diagram on each component. -/
 theorem iterateSumCircleTimesSpherePlusChainPiEquiv_comp_plusDifferential (k : ℕ) :
     (H.iterateSumCircleTimesSpherePlusChainPiEquiv (ZMod 2) r₀ k).toLinearMap ∘ₗ
         (H.iterateSumCircleTimesSphere r₀ k).plusDifferential
@@ -577,9 +611,11 @@ theorem iterateSumCircleTimesSpherePlusChainPiEquiv_comp_plusDifferential (k : �
     LinearEquiv.coe_toLinearMap, plusDifferential_mk, LinearMap.coe_piMap, Pi.map_apply,
     iterateSumCircleTimesSpherePlusChainPiEquiv_mk, h]
 
-/-- **`HF⁺` of the `k`-fold connected sum with `S¹ × S²`**: the splitting of `CF⁺`
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`) induces an isomorphism
-of `(ZMod 2)[X]`-modules `HF⁺(Y # #ᵏ (S¹ × S²)) ≅ ((Fin k → Fin 2) → HF⁺(Y))`. -/
+/-- *$`HF^+` of the {lean}`k`-fold connected sum with $`S^1 \times S^2`*: the splitting of $`CF^+`
+({name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`) induces an
+isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`HF^+(Y \# \#^k (S^1 \times S^2)) \cong ((\operatorname{Fin}(k) \to \operatorname{Fin}(2)) \to HF^+(Y))`.
+-/
 noncomputable def plusHomologyIterateSumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).plusHomology (iterateSumCircleTimesSphereEuler χ r₀ k)
@@ -591,9 +627,9 @@ noncomputable def plusHomologyIterateSumCircleTimesSphereEquiv
       (H.iterateSumCircleTimesSpherePlusChainPiEquiv_comp_plusDifferential r₀ χ k)).trans
     (LinearMap.homologyPiEquiv _ _)
 
-/-- `TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv` sends the class of a
-cycle `z` of `CF⁺` to the family of the classes of its components under the splitting
-`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv` sends the
+class of a cycle {lean}`z` of $`CF^+` to the family of the classes of its components under the
+splitting {name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`. -/
 @[simp]
 theorem plusHomologyIterateSumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -608,10 +644,10 @@ theorem plusHomologyIterateSumCircleTimesSphereEquiv_mk
   rw [plusHomologyIterateSumCircleTimesSphereEquiv, LinearEquiv.trans_apply,
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyPiEquiv_mk]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`
-sends the family of the classes of cycles `z ε` of `CF⁺` to the class of the cycle with these
-components under the splitting
-`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`. -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.plusHomologyIterateSumCircleTimesSphereEquiv`
+sends the family of the classes of cycles $`z \varepsilon` of $`CF^+` to the class of the cycle with
+these components under the splitting
+{name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv`. -/
 @[simp]
 theorem plusHomologyIterateSumCircleTimesSphereEquiv_symm_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (k : ℕ)
@@ -636,11 +672,12 @@ section ChainGrading
 
 variable (R : Type*) [CommRing R] (r₀ : Region) (gr : H.Generator → ℚ)
 
-/-- **The splitting of `CF⁻` of the `k`-fold connected sum is graded.** Grade the chain group of
-`CF⁻` of the `k`-fold connected sum with `S¹ × S²` by `(x, ε) ↦ gr(x) - ∑ᵢ ε i`, and the copy of
-`CF⁻(Y)` at `ε` by the shift of `gr` by `∑ᵢ ε i`. Then the splitting
-`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv` into the components at the
-generators `(x, ε)` has degree zero. -/
+/-- *The splitting of $`CF^-` of the {lean}`k`-fold connected sum is graded.* Grade the chain group
+of $`CF^-` of the {lean}`k`-fold connected sum with $`S^1 \times S^2` by
+$`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)`, and the copy of $`CF^-(Y)`
+at $`\varepsilon` by the shift of {lean}`gr` by $`\sum_i \varepsilon(i)`. Then the splitting
+{name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv` into the components at
+the generators $`(x, \varepsilon)` has degree zero. -/
 theorem isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading (k : ℕ) :
     LinearMap.IsHomogeneous (H.iterateSumCircleTimesSphereChainPiEquiv R[X] r₀ k).toLinearMap
       ((H.iterateSumCircleTimesSphere r₀ k).minusGrading R
@@ -656,11 +693,12 @@ theorem isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_minusGrading (k : 
   rw [iterateSumCircleTimesSphereGrading_generator] at h
   linarith
 
-/-- **The splitting of `CF^∞` of the `k`-fold connected sum is graded.** Grade the chain group of
-`CF^∞` of the `k`-fold connected sum with `S¹ × S²` by `(x, ε) ↦ gr(x) - ∑ᵢ ε i`, and the copy of
-`CF^∞(Y)` at `ε` by the shift of `gr` by `∑ᵢ ε i`. Then the splitting
-`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv` into the components at the
-generators `(x, ε)` has degree zero. -/
+/-- *The splitting of $`CF^\infty` of the {lean}`k`-fold connected sum is graded.* Grade the chain
+group of $`CF^\infty` of the {lean}`k`-fold connected sum with $`S^1 \times S^2` by
+$`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)`, and the copy of
+$`CF^\infty(Y)` at $`\varepsilon` by the shift of {lean}`gr` by $`\sum_i \varepsilon(i)`. Then the
+splitting {name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereChainPiEquiv` into the
+components at the generators $`(x, \varepsilon)` has degree zero. -/
 theorem isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading (k : ℕ) :
     LinearMap.IsHomogeneous (H.iterateSumCircleTimesSphereChainPiEquiv R[T;T⁻¹] r₀ k).toLinearMap
       ((H.iterateSumCircleTimesSphere r₀ k).infinityGrading R
@@ -676,10 +714,11 @@ theorem isHomogeneous_iterateSumCircleTimesSphereChainPiEquiv_infinityGrading (k
   rw [iterateSumCircleTimesSphereGrading_generator] at h
   linarith
 
-/-- **The splitting of `CF⁺` of the `k`-fold connected sum is graded.** Grade the chain group of
-`CF⁺` of the `k`-fold connected sum with `S¹ × S²` by `(x, ε) ↦ gr(x) - ∑ᵢ ε i`, and the copy of
-`CF⁺(Y)` at `ε` by the shift of `gr` by `∑ᵢ ε i`. Then the splitting
-`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv` has degree zero. -/
+/-- *The splitting of $`CF^+` of the {lean}`k`-fold connected sum is graded.* Grade the chain group
+of $`CF^+` of the {lean}`k`-fold connected sum with $`S^1 \times S^2` by
+$`(x, \varepsilon) \mapsto \operatorname{gr}(x) - \sum_i \varepsilon(i)`, and the copy of $`CF^+(Y)`
+at $`\varepsilon` by the shift of {lean}`gr` by $`\sum_i \varepsilon(i)`. Then the splitting
+{name}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSpherePlusChainPiEquiv` has degree zero. -/
 theorem isHomogeneous_iterateSumCircleTimesSpherePlusChainPiEquiv (k : ℕ) :
     LinearMap.IsHomogeneous (H.iterateSumCircleTimesSpherePlusChainPiEquiv R r₀ k).toLinearMap
       ((H.iterateSumCircleTimesSphere r₀ k).plusGrading R

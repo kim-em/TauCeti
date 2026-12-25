@@ -7,71 +7,79 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.MapRegion
 public import TauCeti.LowDimTopology.Heegaard.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Curve homology and the classes `ε` under a relabelling of the regions
+# Curve homology and the classes $`\varepsilon` under a relabelling of the regions
 
-Relabelling the regions of a Heegaard region system along a surjective map `f : Region → Region'`
-(`TauCeti.HeegaardRegionSystem.mapRegion`) models a move that joins complementary regions, such as
-attaching a tube between them. The curves and their intersection points are unchanged, so the two
-systems have the same `1`-chains on `α ∪ β`, the same cycles, the same combinations of whole curves
-and the same generators. They differ in their domains: a domain `D'` of the relabelled system is
-read on the original one as `D' ∘ f`, so its boundary is the boundary of `D' ∘ f`
-(`TauCeti.HeegaardRegionSystem.domainBoundary_mapRegion`), and the relations defining
-`TauCeti.HeegaardRegionSystem.CurveHomology` can only shrink
-(`TauCeti.HeegaardRegionSystem.arcRelations_mapRegion_le`). This file compares the two curve
-homology groups, in which the classes `ε(x, y)` live.
+Relabelling the regions of a Heegaard region system along a surjective map
+$`f \colon \mathrm{Region} \to \mathrm{Region}'` ({name}`TauCeti.HeegaardRegionSystem.mapRegion`)
+models a move that joins complementary regions, such as attaching a tube between them. The curves
+and their intersection points are unchanged, so the two systems have the same $`1`-chains on
+$`\alpha \cup \beta`, the same cycles, the same combinations of whole curves and the same
+generators. They differ in their domains: a domain $`D'` of the relabelled system is read on the
+original one as $`D' \circ f`, so its boundary is the boundary of $`D' \circ f`
+({forward}`TauCeti.HeegaardRegionSystem.domainBoundary_mapRegion`), and the relations defining
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology` can only shrink
+({forward}`TauCeti.HeegaardRegionSystem.arcRelations_mapRegion_le`). This file compares the two
+curve homology groups, in which the classes $`\varepsilon(x, y)` live.
 
-* **The comparison map.** The identity of `1`-chains induces a surjection from the curve homology
-  of the relabelled system onto that of the original one
-  (`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom`). Its kernel consists of the classes of
-  boundaries of domains of the original system
-  (`TauCeti.HeegaardRegionSystem.mem_ker_mapRegionCurveHomologyHom_iff`). A chain connects two
-  generators in one system exactly when it does in the other, so the map carries `ε(x, y)` to
-  `ε(x, y)` (`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_epsilon`), and generators in
-  the same `ε`-class of the relabelled system lie in the same `ε`-class of the original one.
-* **When nothing is lost.** If the boundary of every domain of the original system is a relation
-  of the relabelled one, the map is an isomorphism, whose inverse identifies the curve homology of
-  the original system with that of the relabelled one
-  (`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyEquiv`), and the two systems have the same
-  `ε`-classes (`TauCeti.HeegaardRegionSystem.mapRegionEpsilonClassEquiv`), with the same
-  differences. The condition is also necessary
-  (`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_injective_iff`).
+* *The comparison map.* The identity of $`1`-chains induces a surjection from the curve homology of
+  the relabelled system onto that of the original one
+  ({forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom`). Its kernel consists of the
+  classes of boundaries of domains of the original system
+  ({forward}`TauCeti.HeegaardRegionSystem.mem_ker_mapRegionCurveHomologyHom_iff`). A chain connects
+  two generators in one system exactly when it does in the other, so the map carries
+  $`\varepsilon(x, y)` to $`\varepsilon(x, y)`
+  ({forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_epsilon`), and generators in the
+  same $`\varepsilon`-class of the relabelled system lie in the same $`\varepsilon`-class of the
+  original one.
+* *When nothing is lost.* If the boundary of every domain of the original system is a relation of
+  the relabelled one, the map is an isomorphism, whose inverse identifies the curve homology of the
+  original system with that of the relabelled one
+  ({forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyEquiv`), and the two systems have
+  the same $`\varepsilon`-classes
+  ({forward}`TauCeti.HeegaardRegionSystem.mapRegionEpsilonClassEquiv`), with the same differences.
+  The condition is also necessary
+  ({forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_injective_iff`).
 
 Geometrically, attaching a tube adds a meridian of the tube to the first homology of the surface;
 the comparison map kills its class. For the diagrams obtained by joining the basepoint regions and
-by the connected sum with `S¹ × S²`, the meridian is homologous to a combination of attaching
-curves, and the condition above holds
-(`TauCeti.LowDimTopology.Heegaard.JoinBasepoints.CurveHomology`,
-`TauCeti.LowDimTopology.Heegaard.ConnectedSum.CurveHomology`).
+by the connected sum with $`S^1 \times S^2`, the meridian is homologous to a combination of
+attaching curves, and the condition above holds
+({module -checked}`TauCeti.LowDimTopology.Heegaard.JoinBasepoints.CurveHomology`,
+{module -checked}`TauCeti.LowDimTopology.Heegaard.ConnectedSum.CurveHomology`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom`: the surjection from the curve homology
-  of the relabelled system onto that of the original one.
-* `TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyEquiv`: the identification of the curve
-  homology of the original system with that of the relabelled one when every boundary of a domain
-  of the original system is a relation of the relabelled one.
-* `TauCeti.HeegaardRegionSystem.mapRegionEpsilonClassEquiv`: the corresponding identification of
-  `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom`: the surjection from the curve
+  homology of the relabelled system onto that of the original one.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyEquiv`: the identification of the
+  curve homology of the original system with that of the relabelled one when every boundary of a
+  domain of the original system is a relation of the relabelled one.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionEpsilonClassEquiv`: the corresponding
+  identification of $`\varepsilon`-classes.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_surjective` and
-  `TauCeti.HeegaardRegionSystem.mem_ker_mapRegionCurveHomologyHom_iff`: the comparison map is onto,
-  with kernel the classes of boundaries of domains of the original system.
-* `TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_epsilon`: it carries `ε(x, y)` to
-  `ε(x, y)`.
-* `TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_injective_iff`: it is injective exactly
-  when every boundary of a domain of the original system is a relation of the relabelled one.
-* `TauCeti.HeegaardRegionSystem.epsilonClass_mapRegion_eq_iff`: under that condition, the two
-  systems have the same `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_surjective` and
+  {forward}`TauCeti.HeegaardRegionSystem.mem_ker_mapRegionCurveHomologyHom_iff`: the comparison map
+  is onto, with kernel the classes of boundaries of domains of the original system.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_epsilon`: it carries
+  $`\varepsilon(x, y)` to $`\varepsilon(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegionCurveHomologyHom_injective_iff`: it is injective
+  exactly when every boundary of a domain of the original system is a relation of the relabelled
+  one.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_mapRegion_eq_iff`: under that condition, the
+  two systems have the same $`\varepsilon`-classes.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`).
 -/
 
 public section
@@ -93,7 +101,7 @@ variable {f : Region → Region'} (hf : Surjective f) (b : Basepoint' → Region
 
 section Chains
 
-/-- The boundary of a `1`-chain does not see the relabelling. -/
+/-- The boundary of a $`1`-chain does not see the relabelling. -/
 @[simp]
 theorem arcBoundary_mapRegion : (H.mapRegion hf b).arcBoundary = H.arcBoundary := by
   ext c q
@@ -104,7 +112,7 @@ theorem domainBoundary_mapRegion (D : Region' → ℤ) :
     (H.mapRegion hf b).domainBoundary D = H.domainBoundary (D ∘ f) := by
   simp only [domainBoundary_apply, alphaBoundary_mapRegion, betaBoundary_mapRegion]
 
-/-- The two systems have the same `1`-cycles. -/
+/-- The two systems have the same $`1`-cycles. -/
 @[simp]
 theorem arcCycles_mapRegion : (H.mapRegion hf b).arcCycles = H.arcCycles := by
   ext c
@@ -117,7 +125,7 @@ theorem curveCycles_mapRegion : (H.mapRegion hf b).curveCycles = H.curveCycles :
   simp
 
 variable {H hf b} in
-/-- A `1`-chain is a relation of the relabelled system exactly when it differs from the boundary
+/-- A $`1`-chain is a relation of the relabelled system exactly when it differs from the boundary
 of the pullback of one of its domains by a combination of whole curves. -/
 theorem mem_arcRelations_mapRegion_iff {c : (Point → ℤ) × (Point → ℤ)} :
     c ∈ (H.mapRegion hf b).arcRelations ↔
@@ -155,7 +163,7 @@ end Chains
 
 section CurveHomology
 
-/-- **The comparison of curve homology groups.** The identity of `1`-chains induces a homomorphism
+/-- *The comparison of curve homology groups.* The identity of $`1`-chains induces a homomorphism
 from the curve homology of the relabelled system to that of the original one, since the two systems
 have the same cycles and the relations can only shrink. -/
 def mapRegionCurveHomologyHom : (H.mapRegion hf b).CurveHomology →+ H.CurveHomology :=
@@ -177,7 +185,7 @@ theorem mapRegionCurveHomologyHom_surjective :
   obtain ⟨c, rfl⟩ := CurveHomology.mk_surjective H a
   exact ⟨CurveHomology.mk _ ⟨c, by simp⟩, mapRegionCurveHomologyHom_mk _ _ _ _⟩
 
-/-- **The kernel of the comparison** consists of the classes of the boundaries of the domains of
+/-- *The kernel of the comparison* consists of the classes of the boundaries of the domains of
 the original system, which are cycles of the relabelled system. -/
 theorem mem_ker_mapRegionCurveHomologyHom_iff {a : (H.mapRegion hf b).CurveHomology} :
     a ∈ (H.mapRegionCurveHomologyHom hf b).ker ↔
@@ -210,9 +218,9 @@ theorem mapRegionCurveHomologyHom_injective_iff :
       rwa [(H.arcRelations_mapRegion_eq_iff hf b).mpr h]
 
 variable {H} in
-/-- **The comparison transports the classes `ε`**: it sends `ε(x, y)` of the relabelled system to
-`ε(x, y)` of the original one, since a chain connecting `x` to `y` in one system connects them in
-the other. -/
+/-- *The comparison transports the classes $`\varepsilon`*: it sends $`\varepsilon(x, y)` of the
+relabelled system to $`\varepsilon(x, y)` of the original one, since a chain connecting {lean}`x` to
+{lean}`y` in one system connects them in the other. -/
 @[simp]
 theorem mapRegionCurveHomologyHom_epsilon (x y : H.Generator) :
     H.mapRegionCurveHomologyHom hf b ((H.mapRegion hf b).epsilon x y) = H.epsilon x y := by
@@ -229,9 +237,9 @@ section Equiv
 variable {H hf b}
 
 variable (H hf b) in
-/-- **The identification of curve homology groups.** When the boundary of every domain of the
+/-- *The identification of curve homology groups.* When the boundary of every domain of the
 original system is a relation of the relabelled one, the two systems have the same cycles and the
-same relations, so the identity of `1`-chains identifies their curve homology groups. -/
+same relations, so the identity of $`1`-chains identifies their curve homology groups. -/
 def mapRegionCurveHomologyEquiv
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) :
     H.CurveHomology ≃+ (H.mapRegion hf b).CurveHomology :=
@@ -264,24 +272,24 @@ theorem mapRegionCurveHomologyEquiv_symm_mk
       CurveHomology.mk H ⟨c, by simpa using c.property⟩ :=
   CurveHomology.mapEquiv_symm_mk _ _ _ _ _ c
 
-/-- The inverse identification sends `ε(x, y)` of the relabelled system to `ε(x, y)` of the
-original one. -/
+/-- The inverse identification sends $`\varepsilon(x, y)` of the relabelled system to
+$`\varepsilon(x, y)` of the original one. -/
 theorem mapRegionCurveHomologyEquiv_symm_epsilon
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) (x y : H.Generator) :
     (H.mapRegionCurveHomologyEquiv hf b h).symm ((H.mapRegion hf b).epsilon x y) =
       H.epsilon x y := by
   simp
 
-/-- The identification sends `ε(x, y)` of the original system to `ε(x, y)` of the relabelled
-one. -/
+/-- The identification sends $`\varepsilon(x, y)` of the original system to $`\varepsilon(x, y)` of
+the relabelled one. -/
 @[simp]
 theorem mapRegionCurveHomologyEquiv_epsilon
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) (x y : H.Generator) :
     H.mapRegionCurveHomologyEquiv hf b h (H.epsilon x y) = (H.mapRegion hf b).epsilon x y := by
   rw [← AddEquiv.eq_symm_apply, mapRegionCurveHomologyEquiv_symm_epsilon]
 
-/-- **The relabelled system has the same `ε`-classes** when the boundary of every domain of the
-original system is a relation of the relabelled one. -/
+/-- *The relabelled system has the same $`\varepsilon`-classes* when the boundary of every domain of
+the original system is a relation of the relabelled one. -/
 theorem epsilonClass_mapRegion_eq_iff
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) {x y : H.Generator} :
     (H.mapRegion hf b).epsilonClass x = (H.mapRegion hf b).epsilonClass y ↔
@@ -291,9 +299,9 @@ theorem epsilonClass_mapRegion_eq_iff
     fun x y => (mapRegionCurveHomologyEquiv_epsilon h x y).symm
 
 variable (H hf b) in
-/-- The identification of the `ε`-classes of the original system with those of the relabelled
-one, when the boundary of every domain of the original system is a relation of the relabelled
-one. -/
+/-- The identification of the $`\varepsilon`-classes of the original system with those of the
+relabelled one, when the boundary of every domain of the original system is a relation of the
+relabelled one. -/
 noncomputable def mapRegionEpsilonClassEquiv
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) :
     H.EpsilonClass ≃ (H.mapRegion hf b).EpsilonClass :=
@@ -315,8 +323,8 @@ theorem mapRegionEpsilonClassEquiv_symm_epsilonClass
       H.epsilonClass x := by
   rw [Equiv.symm_apply_eq, mapRegionEpsilonClassEquiv_epsilonClass]
 
-/-- The identification of `ε`-classes carries the differences of classes to their images under the
-identification of curve homology groups. -/
+/-- The identification of $`\varepsilon`-classes carries the differences of classes to their images
+under the identification of curve homology groups. -/
 @[simp]
 theorem EpsilonClass.epsilon_mapRegionEpsilonClassEquiv
     (h : ∀ D, H.domainBoundary D ∈ (H.mapRegion hf b).arcRelations) (c d : H.EpsilonClass) :

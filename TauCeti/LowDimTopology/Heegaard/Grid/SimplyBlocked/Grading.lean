@@ -9,36 +9,41 @@ public import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 public import TauCeti.KnotTheory.Grid.Homology.Series.FullyBlocked
 public import TauCeti.KnotTheory.Grid.SmallGrid.SimplyBlocked.Series
 public import TauCeti.LowDimTopology.Heegaard.Grid.SimplyBlocked.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigrading of the simply blocked comparison for the Heegaard diagram of a grid
 
-Let `G` be an `n × n` grid diagram with an odd number of components, in particular a knot, and `H`
-its multi-pointed genus-one Heegaard diagram (`TauCeti.GridDiagram.heegaardRegionSystem`). Fix a
-column `i`. The full differential of `H` at the simply blocked values
-(`TauCeti.GridDiagram.simplyBlockedValues`), which sets the variables of the `X`-markings and of
-the `O`-marking of column `i` to `0` and keeps the variable `V_c` of every other `O`-marking, is the
-simply blocked grid differential, and its homology is the homology of the one-variable
-specialization of `GC⁻`, the simply blocked grid homology `G-hat` for a knot grid
-(`TauCeti.LowDimTopology.Heegaard.Grid.SimplyBlocked.Basic`). This file attaches the
-`(O-Maslov, Alexander)` bigrading to that identification.
+Let $`G` be an $`n \times n` grid diagram with an odd number of components, in particular a knot,
+and $`H` its multi-pointed genus-one Heegaard diagram
+({name}`TauCeti.GridDiagram.heegaardRegionSystem`). Fix a column $`i`. The full differential of $`H`
+at the simply blocked values ({name}`TauCeti.GridDiagram.simplyBlockedValues`), which sets the
+variables of the $`X`-markings and of the $`O`-marking of column $`i` to $`0` and keeps the variable
+$`V_c` of every other $`O`-marking, is the simply blocked grid differential, and its homology is the
+homology of the one-variable specialization of $`GC^-`, the simply blocked grid homology
+$`\widehat{GH}` for a knot grid
+({module}`TauCeti.LowDimTopology.Heegaard.Grid.SimplyBlocked.Basic`). This file attaches the
+($`O`-Maslov, Alexander) bigrading to that identification.
 
-* **The bigrading.** The monomial `V^e · x` over `𝔽₂[V_c | c ≠ i]`, for a grid state `x` read as a
-  generator, has bidegree `(M_O(x) - 2|e|, A(x) - |e|)`
-  (`TauCeti.OddComponentGridDiagram.simplyBlockedChainGrading`). The full differential at the
-  simply blocked values has bidegree `(-1, 0)`, so its homology is bigraded
-  (`TauCeti.OddComponentGridDiagram.simplyBlockedHomologyGrading`), and each surviving variable
-  acts in bidegree `(-2, -1)` on chains and on homology classes.
-* **The comparison.** The identification of the homology with `G-hat` respects the bigradings
-  (`TauCeti.OddComponentGridDiagram.map_simplyBlockedHomologyGrading`), so each bigraded piece has
-  the dimension of the corresponding piece of `G-hat`.
-* **Knot grids.** For a knot grid the bigraded dimensions are the coefficients of the bigraded
-  Poincaré series of `G-hat`, so they are invariant under grid moves, whatever the blocked columns.
-  The hat homology of `H`, which also sets the remaining variables to `0`, has in bidegree `p` the
-  binomial sum `∑ₖ (n - 1).choose k · dim_(p + (k, k))` of these dimensions: the bigraded
-  dimensions of the homology at the simply blocked values tensored with `V ^ (n - 1)`, for the
-  two-dimensional `V` with generators in bidegrees `(0, 0)` and `(-1, -1)`. For a grid diagram of
-  the unknot the homology at the simply blocked values is one-dimensional, in bidegree `(0, 0)`.
+* *The bigrading.* The monomial $`V^e \cdot x` over $`\mathbb{F}_2[V_c | c \ne i]`, for a grid state
+  $`x` read as a generator, has bidegree $`(M_O(x) - 2|e|, A(x) - |e|)`
+  ({forward}`TauCeti.OddComponentGridDiagram.simplyBlockedChainGrading`). The full differential at
+  the simply blocked values has bidegree $`(-1, 0)`, so its homology is bigraded
+  ({forward}`TauCeti.OddComponentGridDiagram.simplyBlockedHomologyGrading`), and each surviving
+  variable acts in bidegree $`(-2, -1)` on chains and on homology classes.
+* *The comparison.* The identification of the homology with $`\widehat{GH}` respects the bigradings
+  ({forward}`TauCeti.OddComponentGridDiagram.map_simplyBlockedHomologyGrading`), so each bigraded
+  piece has the dimension of the corresponding piece of $`\widehat{GH}`.
+* *Knot grids.* For a knot grid the bigraded dimensions are the coefficients of the bigraded
+  Poincaré series of $`\widehat{GH}`, so they are invariant under grid moves, whatever the blocked
+  columns. The hat homology of $`H`, which also sets the remaining variables to $`0`, has in
+  bidegree $`p` the binomial sum $`\sum_k \binom{n - 1}{k} \cdot \dim_{p + (k, k)}` of these
+  dimensions: the bigraded dimensions of the homology at the simply blocked values tensored with
+  $`V^{n - 1}`, for the two-dimensional $`V` with generators in bidegrees $`(0, 0)` and $`(-1, -1)`.
+  For a grid diagram of the unknot the homology at the simply blocked values is one-dimensional, in
+  bidegree $`(0, 0)`.
 
 As for the ungraded comparison, the statements are combinatorial: the differentials count index-one
 domains. That each empty rectangle carries exactly one holomorphic disk is analytic and is not
@@ -46,38 +51,41 @@ formalized here.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.simplyBlockedChainGrading`: the `(O-Maslov, Alexander)`
-  bigrading of the chain module over `𝔽₂[V_c | c ≠ i]`.
-* `TauCeti.OddComponentGridDiagram.simplyBlockedHomologyGrading`: the induced bigrading of the
-  homology at the simply blocked values.
+* {forward}`TauCeti.OddComponentGridDiagram.simplyBlockedChainGrading`: the ($`O`-Maslov, Alexander)
+  bigrading of the chain module over $`\mathbb{F}_2[V_c | c \ne i]`.
+* {forward}`TauCeti.OddComponentGridDiagram.simplyBlockedHomologyGrading`: the induced bigrading of
+  the homology at the simply blocked values.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.isHomogeneous_aevalFullDifferential_simplyBlockedChainGrading`:
-  the full differential at the simply blocked values has bidegree `(-1, 0)`.
-* `TauCeti.OddComponentGridDiagram.map_simplyBlockedHomologyGrading`: the identification with
-  `G-hat` respects the bigradings.
-* `TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_coeff` and
-  `IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_of_movesTo`: for knot grids the bigraded
-  dimensions are those of `G-hat`, and they are grid-move invariants.
-* `TauCeti.GridDiagram.IsKnot.finrank_hatHomologyGrading_piece_eq_sum`: the bigraded dimension
-  count of the factor `V ^ (n - 1)` between the hat homology and the homology at the simply blocked
-  values.
-* `IsKnot.finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot`, with its two cases
-  `IsKnot.finrank_simplyBlockedHomologyGrading_piece_zero_of_toGridLink_eq_unknot` and
-  `IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_zero_of_toGridLink_eq_unknot`: for the
-  unknot the homology is one copy of `𝔽₂` in bidegree `(0, 0)`.
+* {forward}`TauCeti.OddComponentGridDiagram.isHomogeneous_aevalFullDifferential_simplyBlockedChainGrading`:
+  the full differential at the simply blocked values has bidegree $`(-1, 0)`.
+* {forward}`TauCeti.OddComponentGridDiagram.map_simplyBlockedHomologyGrading`: the identification
+  with $`\widehat{GH}` respects the bigradings.
+* {forward}`TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_coeff` and
+  {forward (full := TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_of_movesTo)}`IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_of_movesTo`:
+  for knot grids the bigraded dimensions are those of $`\widehat{GH}`, and they are grid-move
+  invariants.
+* {forward}`TauCeti.GridDiagram.IsKnot.finrank_hatHomologyGrading_piece_eq_sum`: the bigraded
+  dimension count of the factor $`V^{n - 1}` between the hat homology and the homology at the simply
+  blocked values.
+* {forward (full := TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot)}`IsKnot.finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot`,
+  with its two cases
+  {forward (full := TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_zero_of_toGridLink_eq_unknot)}`IsKnot.finrank_simplyBlockedHomologyGrading_piece_zero_of_toGridLink_eq_unknot`
+  and
+  {forward (full := TauCeti.GridDiagram.IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_zero_of_toGridLink_eq_unknot)}`IsKnot.finrank_simplyBlockedHomologyGrading_piece_eq_zero_of_toGridLink_eq_unknot`:
+  for the unknot the homology is one copy of $`\mathbb{F}_2` in bidegree $`(0, 0)`.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691),
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691),
   Theorem 1.1 and §2, identifying the complexes of the multi-pointed Heegaard diagram of a grid
   diagram with the grid complexes, with their Maslov and Alexander gradings and the factor
-  `V^{n-1}` in bidegrees `(0, 0)` and `(-1, -1)`.
-* P. Ozsváth, A. Stipsicz and Z. Szabó, *Grid Homology for Knots and Links*, Mathematical Surveys
-  and Monographs **208**, AMS (2015), §4.6, for the bigraded simply blocked grid complex and the
-  relation `GH~ ≅ G-hat ⊗ W^{n-1}`.
+  $`V^{n-1}` in bidegrees $`(0, 0)` and $`(-1, -1)`.
+* P. Ozsváth, A. Stipsicz and Z. Szabó, _Grid Homology for Knots and Links_, Mathematical Surveys
+  and Monographs *208*, AMS (2015), §4.6, for the bigraded simply blocked grid complex and the
+  relation $`\widetilde{GH} \cong \widehat{GH} \otimes W^{n-1}`.
 -/
 
 public section
@@ -103,19 +111,19 @@ local notation "ι" => Finsupp.domLCongr (M := A) (R := A) (gridStateEquivGenera
 
 /-! ### The bigrading of the chain module -/
 
-/-- The **`(O-Maslov, Alexander)` bigrading of the chain module at the simply blocked values** of
-the Heegaard diagram of a grid diagram with an odd number of components, over
-`𝔽₂[V_c | c ≠ i]`: the monomial `V^e · x` at the generator of a grid state `x` lies in bidegree
-`(M_O(x) - 2|e|, A(x) - |e|)`, its bidegree in the simply blocked grid complex. The variables move
-the bidegree, so the pieces are vector spaces over `𝔽₂` and not modules over the polynomial
-ring. -/
+/-- The *($`O`-Maslov, Alexander) bigrading of the chain module at the simply blocked values* of the
+Heegaard diagram of a grid diagram with an odd number of components, over
+$`\mathbb{F}_2[V_c | c \ne i]`: the monomial $`V^e \cdot x` at the generator of a grid state $`x`
+lies in bidegree $`(M_O(x) - 2|e|, A(x) - |e|)`, its bidegree in the simply blocked grid complex.
+The variables move the bidegree, so the pieces are vector spaces over $`\mathbb{F}_2` and not
+modules over the polynomial ring. -/
 noncomputable def simplyBlockedChainGrading :
     InternalGrading 𝔽 (G.val.heegaardRegionSystem.Generator →₀ A) (ℤ × ℤ) :=
   (InternalGrading.mk (G.bigradedChainHatPiece 𝔽 i) (G.isInternal_bigradedChainHatPiece 𝔽 i)).map
     ((ι).restrictScalars 𝔽)
 
-/-- A chain of generators has bidegree `p` exactly when every monomial `V^e · x` occurring in it
-has bidegree `p`. -/
+/-- A chain of generators has bidegree {lean}`p` exactly when every monomial $`V^e \cdot x`
+occurring in it has bidegree {lean}`p`. -/
 @[simp]
 theorem mem_simplyBlockedChainGrading_piece_iff {p : ℤ × ℤ}
     {c : G.val.heegaardRegionSystem.Generator →₀ A} :
@@ -127,17 +135,17 @@ theorem mem_simplyBlockedChainGrading_piece_iff {p : ℤ × ℤ}
     Finsupp.domLCongr_symm, Finsupp.domLCongr_apply, Finsupp.domCongr_apply,
     Finsupp.equivMapDomain_apply, Equiv.symm_symm]
 
-/-- The chain of generators of a chain of grid states has bidegree `p` exactly when the chain of
-grid states has bidegree `p` in the simply blocked grid complex. -/
+/-- The chain of generators of a chain of grid states has bidegree {lean}`p` exactly when the chain
+of grid states has bidegree {lean}`p` in the simply blocked grid complex. -/
 theorem domLCongr_mem_simplyBlockedChainGrading_piece_iff {p : ℤ × ℤ}
     {c : GridChainHat 𝔽 n i} :
     ι c ∈ (G.simplyBlockedChainGrading i).piece p ↔ c ∈ G.bigradedChainHatPiece 𝔽 i p :=
   InternalGrading.apply_mem_map_piece_iff _ ((ι).restrictScalars 𝔽) p c
 
-/-- **The full differential at the simply blocked values has bidegree `(-1, 0)`.** For the
-`(O-Maslov, Alexander)` bigrading of the chain module, the full differential of the Heegaard
-diagram of a grid diagram at the simply blocked values lowers the `O`-Maslov grading by one and
-preserves the Alexander grading. -/
+/-- *The full differential at the simply blocked values has bidegree $`(-1, 0)`.* For the
+($`O`-Maslov, Alexander) bigrading of the chain module, the full differential of the Heegaard
+diagram of a grid diagram at the simply blocked values lowers the {name}`O`-Maslov grading by one
+and preserves the Alexander grading. -/
 theorem isHomogeneous_aevalFullDifferential_simplyBlockedChainGrading :
     (G.val.heegaardRegionSystem.aevalFullDifferential 1 (simplyBlockedValues i)).IsHomogeneous
       (G.simplyBlockedChainGrading i).piece (G.simplyBlockedChainGrading i).piece (-(1, 0)) := by
@@ -148,9 +156,10 @@ theorem isHomogeneous_aevalFullDifferential_simplyBlockedChainGrading :
     domLCongr_mem_simplyBlockedChainGrading_piece_iff, ← sub_eq_add_neg]
   exact G.simplyBlockedDifferential_mem_bigradedChainHatPiece hc
 
-/-- **The surviving variables have bidegree `(-2, -1)`** on the chain module at the simply blocked
-values: multiplying a chain of bidegree `p` by the variable `V_j` of an `O`-marking other than that
-of column `i` lowers its `O`-Maslov grading by two and its Alexander grading by one. -/
+/-- *The surviving variables have bidegree $`(-2, -1)`* on the chain module at the simply blocked
+values: multiplying a chain of bidegree {lean}`p` by the variable $`V_j` of an {name}`O`-marking
+other than that of column {lean}`i` lowers its {name}`O`-Maslov grading by two and its Alexander
+grading by one. -/
 theorem X_smul_mem_simplyBlockedChainGrading_piece (j : {c : Fin n // c ≠ i}) {p : ℤ × ℤ}
     {c : G.val.heegaardRegionSystem.Generator →₀ A}
     (hc : c ∈ (G.simplyBlockedChainGrading i).piece p) :
@@ -162,9 +171,9 @@ theorem X_smul_mem_simplyBlockedChainGrading_piece (j : {c : Fin n // c ≠ i}) 
 
 /-! ### The bigrading of the homology -/
 
-/-- The **bigrading of the homology at the simply blocked values** of the Heegaard diagram of a
-grid diagram with an odd number of components: the piece of bidegree `p` consists of the classes
-of cycles of bidegree `p`. -/
+/-- The *bigrading of the homology at the simply blocked values* of the Heegaard diagram of a
+grid diagram with an odd number of components: the piece of bidegree $`p` consists of the classes
+of cycles of bidegree $`p`. -/
 noncomputable def simplyBlockedHomologyGrading :
     InternalGrading 𝔽
       ((G.val.heegaardRegionSystem.aevalFullDifferential 1 (simplyBlockedValues i)).homology
@@ -173,8 +182,8 @@ noncomputable def simplyBlockedHomologyGrading :
     (G.isHomogeneous_aevalFullDifferential_simplyBlockedChainGrading i)
     (G.val.aevalFullDifferential_simplyBlockedValues_comp_self_eq_zero i)
 
-/-- A homology class at the simply blocked values has bidegree `p` exactly when it is the class
-of a cycle of bidegree `p`. -/
+/-- A homology class at the simply blocked values has bidegree {lean}`p` exactly when it is the
+class of a cycle of bidegree {lean}`p`. -/
 theorem mem_simplyBlockedHomologyGrading_piece_iff {p : ℤ × ℤ}
     {y : (G.val.heegaardRegionSystem.aevalFullDifferential 1 (simplyBlockedValues i)).homology
       (G.val.aevalFullDifferential_simplyBlockedValues_comp_self_eq_zero i)} :
@@ -187,8 +196,8 @@ theorem mem_simplyBlockedHomologyGrading_piece_iff {p : ℤ × ℤ}
             (G.val.aevalFullDifferential_simplyBlockedValues_comp_self_eq_zero i) z = y :=
   InternalGrading.mem_homology_piece_iff _ _ _
 
-/-- **The surviving variables act on the homology at the simply blocked values in bidegree
-`(-2, -1)`.** -/
+/-- *The surviving variables act on the homology at the simply blocked values in bidegree
+$`(-2, -1)`.* -/
 theorem X_smul_mem_simplyBlockedHomologyGrading_piece (j : {c : Fin n // c ≠ i}) {p : ℤ × ℤ}
     {y : (G.val.heegaardRegionSystem.aevalFullDifferential 1 (simplyBlockedValues i)).homology
       (G.val.aevalFullDifferential_simplyBlockedValues_comp_self_eq_zero i)}
@@ -201,10 +210,10 @@ theorem X_smul_mem_simplyBlockedHomologyGrading_piece (j : {c : Fin n // c ≠ i
   rw [← sub_eq_add_neg]
   exact G.X_smul_mem_simplyBlockedChainGrading_piece i j hc
 
-/-! ### The comparison with `G-hat` -/
+/-! ### The comparison with $`\widehat{GH}` -/
 
-/-- A homology class at the simply blocked values has bidegree `p` exactly when its image in the
-homology of the one-variable specialization of `GC⁻` has bidegree `p`. -/
+/-- A homology class at the simply blocked values has bidegree {lean}`p` exactly when its image in
+the homology of the one-variable specialization of $`GC^-` has bidegree {lean}`p`. -/
 theorem simplyBlockedValuesHomologyEquiv_mem_bigradedHatHomologyPiece_iff {p : ℤ × ℤ}
     {y : (G.val.heegaardRegionSystem.aevalFullDifferential 1 (simplyBlockedValues i)).homology
       (G.val.aevalFullDifferential_simplyBlockedValues_comp_self_eq_zero i)} :
@@ -228,11 +237,11 @@ theorem simplyBlockedValuesHomologyEquiv_mem_bigradedHatHomologyPiece_iff {p : �
       LinearEquiv.apply_symm_apply]
     exact hz
 
-/-- **The identification of the homology at the simply blocked values with `G-hat` respects the
-bigradings.** Transported along `TauCeti.GridDiagram.simplyBlockedValuesHomologyEquiv`, the
-`(O-Maslov, Alexander)` bigrading of the homology at the simply blocked values of the Heegaard
+/-- *The identification of the homology at the simply blocked values with $`\widehat{GH}` respects
+the bigradings.* Transported along {name}`TauCeti.GridDiagram.simplyBlockedValuesHomologyEquiv`, the
+($`O`-Maslov, Alexander) bigrading of the homology at the simply blocked values of the Heegaard
 diagram of a grid diagram is the bigrading of the homology of the one-variable specialization of
-`GC⁻`, which is `G-hat` for a knot grid. -/
+$`GC^-`, which is $`\widehat{GH}` for a knot grid. -/
 theorem map_simplyBlockedHomologyGrading :
     (G.simplyBlockedHomologyGrading i).map (G.val.simplyBlockedValuesHomologyEquiv i) =
       G.bigradedHatHomologyGrading 𝔽 i :=
@@ -241,10 +250,10 @@ theorem map_simplyBlockedHomologyGrading :
       ← simplyBlockedValuesHomologyEquiv_mem_bigradedHatHomologyPiece_iff,
       LinearEquiv.apply_symm_apply]
 
-/-- **The bigraded dimensions of the homology at the simply blocked values.** The piece of
-bidegree `p` of the homology at the simply blocked values of the Heegaard diagram of a grid diagram
-has the dimension of the piece of bidegree `p` of the homology of the one-variable specialization of
-`GC⁻`. -/
+/-- *The bigraded dimensions of the homology at the simply blocked values.* The piece of bidegree
+{lean}`p` of the homology at the simply blocked values of the Heegaard diagram of a grid diagram has
+the dimension of the piece of bidegree {lean}`p` of the homology of the one-variable specialization
+of $`GC^-`. -/
 theorem finrank_simplyBlockedHomologyGrading_piece (p : ℤ × ℤ) :
     finrank 𝔽 ((G.simplyBlockedHomologyGrading i).piece p) =
       finrank 𝔽 (G.bigradedHatHomologyPiece 𝔽 i p) := by
@@ -257,10 +266,10 @@ namespace GridDiagram.IsKnot
 
 variable {n m : ℕ} [NeZero n] [NeZero m] {G : GridDiagram n} {G' : GridDiagram m}
 
-/-- **The bigraded homology at the simply blocked values of a knot grid is `G-hat`.** For a knot
-grid diagram, the piece of bidegree `p` of the homology at the simply blocked values of its
-Heegaard diagram has the dimension recorded in bidegree `p` by the Poincaré series of the simply
-blocked grid homology `G-hat`. -/
+/-- *The bigraded homology at the simply blocked values of a knot grid is $`\widehat{GH}`.* For a
+knot grid diagram, the piece of bidegree {lean}`p` of the homology at the simply blocked values of
+its Heegaard diagram has the dimension recorded in bidegree {lean}`p` by the Poincaré series of the
+simply blocked grid homology $`\widehat{GH}`. -/
 theorem finrank_simplyBlockedHomologyGrading_piece_eq_coeff (hG : G.IsKnot) (i : Fin n)
     (p : ℤ × ℤ) :
     finrank (ZMod 2) ((hG.toOddComponentGridDiagram.simplyBlockedHomologyGrading i).piece p) =
@@ -268,10 +277,10 @@ theorem finrank_simplyBlockedHomologyGrading_piece_eq_coeff (hG : G.IsKnot) (i :
   rw [OddComponentGridDiagram.finrank_simplyBlockedHomologyGrading_piece,
     coeff_bigradedSimplyBlockedHomologyPoincareSeries]
 
-/-- **The bigraded homology at the simply blocked values of a knot grid is a knot invariant.** If
+/-- *The bigraded homology at the simply blocked values of a knot grid is a knot invariant.* If
 two knot grid diagrams are related by grid moves, the homologies at the simply blocked values of
-their Heegaard diagrams have the same dimension in every `(O-Maslov, Alexander)` bidegree, for any
-choice of the blocked columns `i` and `i'`. -/
+their Heegaard diagrams have the same dimension in every ($`O`-Maslov, Alexander) bidegree, for any
+choice of the blocked columns {lean}`i` and {lean}`i'`. -/
 theorem finrank_simplyBlockedHomologyGrading_piece_eq_of_movesTo (hG : G.IsKnot)
     (h : G.MovesTo G') (i : Fin n) (i' : Fin m) (p : ℤ × ℤ) :
     finrank (ZMod 2) ((hG.toOddComponentGridDiagram.simplyBlockedHomologyGrading i).piece p) =
@@ -282,13 +291,13 @@ theorem finrank_simplyBlockedHomologyGrading_piece_eq_of_movesTo (hG : G.IsKnot)
     finrank_simplyBlockedHomologyGrading_piece_eq_coeff,
     bigradedSimplyBlockedHomologyPoincareSeries_eq_of_movesTo hG i i' (ZMod 2) h]
 
-/-- **The bigraded dimensions of the hat homology of a knot grid.** For a knot grid
-diagram of size `n` and any blocked column `i`, the piece of bidegree `p` of the hat homology of
-its Heegaard diagram has the dimension `∑ₖ (n - 1).choose k · dim_(p + (k, k))`, where
-`dim_q` is the dimension of the piece of bidegree `q` of the homology at the simply blocked
+/-- *The bigraded dimensions of the hat homology of a knot grid.* For a knot grid diagram of size
+{lean}`n` and any blocked column {lean}`i`, the piece of bidegree {lean}`p` of the hat homology of
+its Heegaard diagram has the dimension $`\sum_k \binom{n - 1}{k} \cdot \dim_{p + (k, k)}`, where
+$`\dim_q` is the dimension of the piece of bidegree $`q` of the homology at the simply blocked
 values. This is the dimension count of the homology at the simply blocked values tensored with
-`V ^ (n - 1)`, for the two-dimensional `V` with generators in bidegrees `(0, 0)` and `(-1, -1)`; no
-such isomorphism is constructed here. -/
+$`V^{n - 1}`, for the two-dimensional $`V` with generators in bidegrees $`(0, 0)` and $`(-1, -1)`;
+no such isomorphism is constructed here. -/
 theorem finrank_hatHomologyGrading_piece_eq_sum (hG : G.IsKnot) (i : Fin n) (p : ℤ × ℤ) :
     finrank (ZMod 2) (hG.toOddComponentGridDiagram.hatHomologyGrading.piece p) =
       ∑ k ∈ Finset.range n, (n - 1).choose k * finrank (ZMod 2)
@@ -300,9 +309,9 @@ theorem finrank_hatHomologyGrading_piece_eq_sum (hG : G.IsKnot) (i : Fin n) (p :
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [finrank_simplyBlockedHomologyGrading_piece_eq_coeff]
 
-/-- **The bigraded homology at the simply blocked values of the unknot.** For a grid diagram of
-the unknot and any blocked column, the piece of bidegree `p` of the homology at the simply blocked
-values of its Heegaard diagram has dimension `1` if `p = (0, 0)` and `0` otherwise. -/
+/-- *The bigraded homology at the simply blocked values of the unknot.* For a grid diagram of the
+unknot and any blocked column, the piece of bidegree {lean}`p` of the homology at the simply blocked
+values of its Heegaard diagram has dimension $`1` if $`p = (0, 0)` and $`0` otherwise. -/
 theorem finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot (hG : G.IsKnot)
     (h : G.toGridLink = GridLink.unknot) (i : Fin n) (p : ℤ × ℤ) :
     finrank (ZMod 2) ((hG.toOddComponentGridDiagram.simplyBlockedHomologyGrading i).piece p) =
@@ -313,9 +322,9 @@ theorem finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot (hG :
     bigradedSimplyBlockedHomologyPoincareSeries_twoByTwo, AddMonoidAlgebra.one_def,
     AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 
-/-- **The homology at the simply blocked values of the unknot is one-dimensional in bidegree
-`(0, 0)`.** For a grid diagram of the unknot and any blocked column, the homology at the simply
-blocked values of its Heegaard diagram is one-dimensional in bidegree `(0, 0)`, matching the hat
+/-- *The homology at the simply blocked values of the unknot is one-dimensional in bidegree
+$`(0, 0)`.* For a grid diagram of the unknot and any blocked column, the homology at the simply
+blocked values of its Heegaard diagram is one-dimensional in bidegree $`(0, 0)`, matching the hat
 knot Floer homology of the unknot. -/
 theorem finrank_simplyBlockedHomologyGrading_piece_zero_of_toGridLink_eq_unknot (hG : G.IsKnot)
     (h : G.toGridLink = GridLink.unknot) (i : Fin n) :
@@ -324,7 +333,7 @@ theorem finrank_simplyBlockedHomologyGrading_piece_zero_of_toGridLink_eq_unknot 
   simp [finrank_simplyBlockedHomologyGrading_piece_of_toGridLink_eq_unknot hG h]
 
 /-- For a grid diagram of the unknot and any blocked column, the homology at the simply blocked
-values of its Heegaard diagram vanishes outside bidegree `(0, 0)`. -/
+values of its Heegaard diagram vanishes outside bidegree $`(0, 0)`. -/
 theorem finrank_simplyBlockedHomologyGrading_piece_eq_zero_of_toGridLink_eq_unknot
     (hG : G.IsKnot) (h : G.toGridLink = GridLink.unknot) (i : Fin n) {p : ℤ × ℤ} (hp : p ≠ 0) :
     finrank (ZMod 2) ((hG.toOddComponentGridDiagram.simplyBlockedHomologyGrading i).piece p) =

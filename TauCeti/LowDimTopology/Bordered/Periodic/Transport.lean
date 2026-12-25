@@ -7,108 +7,137 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.FingerMove.Left
 public import TauCeti.LowDimTopology.Bordered.Winding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting periodic domains of bordered diagrams along finger moves
 
 Lipshitz, Ozsváth and Thurston make a bordered Heegaard diagram admissible, or provincially
-admissible, by winding its `α`-curves along dual curves away from the boundary, as Ozsváth and
+admissible, by winding its $`\alpha`-curves along dual curves away from the boundary, as Ozsváth and
 Szabó do for closed diagrams. The winding is a sequence of finger moves, each pushing an
-`α`-segment across a `β`-arc. The criteria of `TauCeti.LowDimTopology.Bordered.Winding` take the
-result as a hypothesis: a region system `H'` and an additive map from a lattice onto its
-(provincial) periodic domains, with regions on which the transported domains `P` have
-multiplicities `p_i(P) + N aᵢ(P)` and `q_i(P) - N aᵢ(P)`. This file produces such maps from finger
-moves and checks the criteria on them, as `TauCeti.LowDimTopology.Heegaard.Periodic.Transport`
-does for closed diagrams.
+$`\alpha`-segment across a $`\beta`-arc. The criteria of
+{module}`TauCeti.LowDimTopology.Bordered.Winding` take the result as a hypothesis: a region system
+$`H'` and an additive map from a lattice onto its (provincial) periodic domains, with regions on
+which the transported domains $`P` have multiplicities $`p_i(P) + N a_i(P)` and
+$`q_i(P) - N a_i(P)`. This file produces such maps from finger moves and checks the criteria on
+them, as {module -checked}`TauCeti.LowDimTopology.Heegaard.Periodic.Transport` does for closed
+diagrams.
 
-**Periodic transports.** A periodic transport from `H` to `H'`
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`) records what a sequence of finger moves
-does to the periodic domains: an additive equivalence of the periodic domains that keeps their
-border classes, the parts of their boundaries along `∂Σ`. Since the provincial periodic domains are
-the periodic domains with vanishing border class, a periodic transport restricts to an equivalence
-of the provincial periodic domains
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.provincialEquiv`). Periodic transports
-compose (`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.trans`), and a periodic transport
-into `H'` extends along every finger move of `H'`, across a `β`-arc having the finger on its right
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove`) or on its left
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove`). Reversing the
-`β`-circles changes no periodic domain and no border class, so periodic transports also extend
-along it (`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseBeta`).
+*Periodic transports.* A periodic transport from $`H` to $`H'`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`) records what a sequence of
+finger moves does to the periodic domains: an additive equivalence of the periodic domains that
+keeps their border classes, the parts of their boundaries along $`\partial\Sigma`. Since the
+provincial periodic domains are the periodic domains with vanishing border class, a periodic
+transport restricts to an equivalence of the provincial periodic domains
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.provincialEquiv`). Periodic
+transports compose ({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.trans`), and a
+periodic transport into $`H'` extends along every finger move of $`H'`, across a $`\beta`-arc having
+the finger on its right
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove`) or on its left
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove`). Reversing the
+$`\beta`-circles changes no periodic domain and no border class, so periodic transports also extend
+along it ({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseBeta`).
 
-**The tip of a finger.** After a finger move along `F`, a transported periodic domain `P` has its
+*The tip of a finger.* After a finger move along $`F`, a transported periodic domain $`P` has its
 old multiplicities on the old regions, and on the tip of the finger
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one`) it has the
-multiplicity of the region beyond the `β`-arc, lowered by the coefficient `a(P)` of the
-`α`-segment of the finger in the boundary of `P`. The three new `α`-segments carry that same
-coefficient
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_fingerMove_equiv`), and on
-a periodic domain it is the multiplicity of the whole `α`-curve
-(`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`). So pushing
-the finger further, from the `α`-segment around its tip across a `β`-arc beyond which `P` already
-has multiplicity `q(P) - k a(P)`, produces a tip of multiplicity `q(P) - (k + 1) a(P)` (in the
-namespace `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`,
-`fingerMove_equiv_inr_one_eq_sub_mul`, and `fingerMove_provincialEquiv_inr_one_eq_sub_mul` for the
-provincial periodic domains): these are the winding regions of the criteria, one finger move at a
-time. A `β`-arc having the finger on its left ends at `F.betaStart`, and the region beyond it is
-the region `H'.betaRight (H'.betaNext.symm F.betaStart)` to its right
-(`leftFingerMove_equiv_inr_one`); the same step of winding holds
-(`leftFingerMove_equiv_inr_one_eq_sub_mul` and `leftFingerMove_provincialEquiv_inr_one_eq_sub_mul`).
-Symmetrically, if the `α`-segment of the finger has coefficient `-a(P)` and `P` has multiplicity
-`p(P) + k a(P)` beyond the `β`-arc, the tip has multiplicity `p(P) + (k + 1) a(P)`
-(`fingerMove_equiv_inr_one_eq_add_mul` and `fingerMove_provincialEquiv_inr_one_eq_add_mul`).
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one`) it has
+the multiplicity of the region beyond the $`\beta`-arc, lowered by the coefficient $`a(P)` of the
+$`\alpha`-segment of the finger in the boundary of $`P`. The three new $`\alpha`-segments carry that
+same coefficient
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_fingerMove_equiv`),
+and on a periodic domain it is the multiplicity of the whole $`\alpha`-curve
+({name}`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`). So
+pushing the finger further, from the $`\alpha`-segment around its tip across a $`\beta`-arc beyond
+which $`P` already has multiplicity $`q(P) - k a(P)`, produces a tip of multiplicity
+$`q(P) - (k + 1) a(P)` (in the namespace
+{forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`,
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one_eq_sub_mul)}`fingerMove_equiv_inr_one_eq_sub_mul`,
+and
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_provincialEquiv_inr_one_eq_sub_mul)}`fingerMove_provincialEquiv_inr_one_eq_sub_mul`
+for the provincial periodic domains): these are the winding regions of the criteria, one finger move
+at a time. A $`\beta`-arc having the finger on its left ends at
+{name}`TauCeti.BorderedHeegaardRegionSystem.FingerPath.betaStart` of $`F`, and the region beyond it
+is the region
+$`\operatorname{betaRight}_{H'}(\operatorname{betaNext}_{H'}^{-1}(\operatorname{betaStart}(F)))` to
+its right
+({forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_equiv_inr_one)}`leftFingerMove_equiv_inr_one`);
+the same step of winding holds
+({forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_equiv_inr_one_eq_sub_mul)}`leftFingerMove_equiv_inr_one_eq_sub_mul`
+and
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_provincialEquiv_inr_one_eq_sub_mul)}`leftFingerMove_provincialEquiv_inr_one_eq_sub_mul`).
+Symmetrically, if the $`\alpha`-segment of the finger has coefficient $`-a(P)` and $`P` has
+multiplicity $`p(P) + k a(P)` beyond the $`\beta`-arc, the tip has multiplicity
+$`p(P) + (k + 1) a(P)`
+({forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one_eq_add_mul)}`fingerMove_equiv_inr_one_eq_add_mul`
+and
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_provincialEquiv_inr_one_eq_add_mul)}`fingerMove_provincialEquiv_inr_one_eq_add_mul`).
 
-**Admissibility.** For detecting coordinates `aᵢ` on the periodic domains of `H`, there is a single
-winding amount `N₀` such that every diagram `H'` reached by a periodic transport and having winding
-regions with any `N ≥ N₀` is admissible, and likewise for provincial admissibility and coordinates
-on the provincial periodic domains (in the namespace
-`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`, `exists_forall_admissible_of_winding`
-and `exists_forall_provinciallyAdmissible_of_winding`). When `Σ - β` is connected the multiplicities
-of the `α`-curves, respectively of the `α`-circles, are such coordinates.
+*Admissibility.* For detecting coordinates $`a_i` on the periodic domains of $`H`, there is a single
+winding amount $`N_0` such that every diagram $`H'` reached by a periodic transport and having
+winding regions with any $`N \ge N_0` is admissible, and likewise for provincial admissibility and
+coordinates on the provincial periodic domains (in the namespace
+{forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`,
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.exists_forall_admissible_of_winding)}`exists_forall_admissible_of_winding`
+and
+{forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.exists_forall_provinciallyAdmissible_of_winding)}`exists_forall_provinciallyAdmissible_of_winding`).
+When $`\Sigma - \beta` is connected the multiplicities of the $`\alpha`-curves, respectively of the
+$`\alpha`-circles, are such coordinates.
 
-Fingers of `α`-segments into the region to their left, across `β`-arcs having it on either side,
-produce the regions `q(P) - N a(P)` of the criteria. The steps of winding upwards need an
-`α`-segment with coefficient `-a(P)`; reversing `α`-curves provides one, and with it the regions
-`p(P) + N a(P)`, in `TauCeti.LowDimTopology.Bordered.Periodic.Transport.ReverseAlpha`. The choice of
-the finger paths along a curve dual to an `α`-curve, which places the winding regions in an actual
-diagram, is not made here.
+Fingers of $`\alpha`-segments into the region to their left, across $`\beta`-arcs having it on
+either side, produce the regions $`q(P) - N a(P)` of the criteria. The steps of winding upwards need
+an $`\alpha`-segment with coefficient $`-a(P)`; reversing $`\alpha`-curves provides one, and with it
+the regions $`p(P) + N a(P)`, in
+{module -checked}`TauCeti.LowDimTopology.Bordered.Periodic.Transport.ReverseAlpha`. The choice of
+the finger paths along a curve dual to an $`\alpha`-curve, which places the winding regions in an
+actual diagram, is not made here.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`: an identification of periodic domains
-  keeping their border classes.
-* `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.provincialEquiv`: its restriction to the
-  provincial periodic domains.
-* `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove` and
-  `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove`: the extensions along
-  the finger moves across a `β`-arc having the finger on its right and on its left.
-* `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseBeta`: the extension along the
-  reversal of the `β`-circles.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`: an identification of periodic
+  domains keeping their border classes.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.provincialEquiv`: its restriction
+  to the provincial periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove`: the extensions
+  along the finger moves across a $`\beta`-arc having the finger on its right and on its left.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseBeta`: the extension along
+  the reversal of the $`\beta`-circles.
 
 ## Main results
 
-In the namespace `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`:
+In the namespace {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`:
 
-* `fingerMove_equiv_inr_one`: the multiplicity of a transported periodic domain on the tip of the
-  finger.
-* `fingerMove_equiv_inr_one_eq_sub_mul` and `fingerMove_provincialEquiv_inr_one_eq_sub_mul`: one
-  step of winding.
-* `leftFingerMove_equiv_inr_one`, `leftFingerMove_equiv_inr_one_eq_sub_mul` and
-  `leftFingerMove_provincialEquiv_inr_one_eq_sub_mul`: the same across a `β`-arc having the finger
-  on its left.
-* `fingerMove_equiv_inr_one_eq_add_mul` and `fingerMove_provincialEquiv_inr_one_eq_add_mul`: one
-  step of winding upwards, along an `α`-segment with coefficient `-a(P)`.
-* `exists_forall_admissible_of_winding` and `exists_forall_provinciallyAdmissible_of_winding`:
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one)}`fingerMove_equiv_inr_one`:
+  the multiplicity of a transported periodic domain on the tip of the finger.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one_eq_sub_mul)}`fingerMove_equiv_inr_one_eq_sub_mul`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_provincialEquiv_inr_one_eq_sub_mul)}`fingerMove_provincialEquiv_inr_one_eq_sub_mul`:
+  one step of winding.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_equiv_inr_one)}`leftFingerMove_equiv_inr_one`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_equiv_inr_one_eq_sub_mul)}`leftFingerMove_equiv_inr_one_eq_sub_mul`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.leftFingerMove_provincialEquiv_inr_one_eq_sub_mul)}`leftFingerMove_provincialEquiv_inr_one_eq_sub_mul`:
+  the same across a $`\beta`-arc having the finger on its left.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one_eq_add_mul)}`fingerMove_equiv_inr_one_eq_add_mul`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_provincialEquiv_inr_one_eq_add_mul)}`fingerMove_provincialEquiv_inr_one_eq_add_mul`:
+  one step of winding upwards, along an $`\alpha`-segment with coefficient $`-a(P)`.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.exists_forall_admissible_of_winding)}`exists_forall_admissible_of_winding`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.exists_forall_provinciallyAdmissible_of_winding)}`exists_forall_provinciallyAdmissible_of_winding`:
   admissibility and provincial admissibility of diagrams with winding regions reached by a periodic
   transport.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
   admissibility and provincial admissibility of bordered Heegaard diagrams, achieved by isotopies
-  of the `α`-curves.
+  of the $`\alpha`-curves.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §5, Lemma 5.2 (weakly admissible
   diagrams by winding) and §7.3 (isotopies as finger moves).
 -/
@@ -124,8 +153,9 @@ universe u v w r u' v' w' r' u'' v'' w'' r''
 variable {g g' n : ℕ} {Arc : Type u} {AlphaCircle : Type v} {Point : Type w} {Region : Type r}
   {Arc' : Type u'} {AlphaCircle' : Type v'} {Point' : Type w'} {Region' : Type r'}
 
-/-- A **periodic transport** from `H` to `H'`, as produced by a sequence of finger moves: an
-identification of the periodic domains of `H` with those of `H'` keeping their border classes. -/
+/-- A *periodic transport* from {lean}`H` to {lean}`H'`, as produced by a sequence of finger moves:
+an identification of the periodic domains of {lean}`H` with those of {lean}`H'` keeping their border
+classes. -/
 @[ext]
 structure PeriodicTransport (H : BorderedHeegaardRegionSystem g n Arc AlphaCircle Point Region)
     (H' : BorderedHeegaardRegionSystem g' n Arc' AlphaCircle' Point' Region') where
@@ -152,8 +182,8 @@ theorem mem_provincialPeriodicDomains_equiv_iff (P : H.periodicDomains) :
       (P : Region → ℤ) ∈ H.provincialPeriodicDomains := by
   simp only [mem_provincialPeriodicDomains_iff, SetLike.coe_mem, true_and, T.borderClass_equiv]
 
-/-- **The provincial periodic domains** of `H` and `H'` are identified by a periodic transport:
-they are the periodic domains with vanishing border class. -/
+/-- *The provincial periodic domains* of {lean}`H` and {lean}`H'` are identified by a periodic
+transport: they are the periodic domains with vanishing border class. -/
 def provincialEquiv : H.provincialPeriodicDomains ≃+ H'.provincialPeriodicDomains where
   toFun P := ⟨T.equiv ⟨P, provincialPeriodicDomains_le_periodicDomains _ P.property⟩,
     (T.mem_provincialPeriodicDomains_equiv_iff _).mpr P.property⟩
@@ -213,7 +243,7 @@ section FingerMove
 variable [DecidableEq Point'] [DecidableEq Arc'] {F : FingerPath Point' Arc' n}
   (T : PeriodicTransport H H') (hF : H'.IsFingerPath F)
 
-/-- The extension of a periodic transport into `H'` along a finger move of `H'`. -/
+/-- The extension of a periodic transport into {lean}`H'` along a finger move of {lean}`H'`. -/
 def fingerMove : PeriodicTransport H (H'.fingerMove hF) where
   equiv := T.equiv.trans (H'.fingerMovePeriodicDomainsEquiv hF)
   borderClass_equiv P := by
@@ -225,17 +255,17 @@ theorem coe_fingerMove_equiv_apply (P : H.periodicDomains) :
     ((T.fingerMove hF).equiv P : Region' ⊕ Fin 2 → ℤ) = H'.fingerMoveDomain F (T.equiv P) := by
   simp [fingerMove]
 
-/-- **The tip of a finger.** After a finger move, a transported periodic domain has on the tip of
-the finger the multiplicity of the region beyond the `β`-arc, lowered by the coefficient of the
-`α`-segment of the finger in its boundary. -/
+/-- *The tip of a finger.* After a finger move, a transported periodic domain has on the tip of
+the finger the multiplicity of the region beyond the $`\beta`-arc, lowered by the coefficient of the
+$`\alpha`-segment of the finger in its boundary. -/
 theorem fingerMove_equiv_inr_one (P : H.periodicDomains) :
     ((T.fingerMove hF).equiv P : Region' ⊕ Fin 2 → ℤ) (.inr 1) =
       (T.equiv P : Region' → ℤ) (H'.betaLeft F.betaStart) -
         H'.alphaBoundary (T.equiv P) F.alphaStart := by
   rw [coe_fingerMove_equiv_apply, fingerMoveDomain_inr_one_eq_sub_alphaBoundary]
 
-/-- After a finger move, the `α`-boundary of a transported periodic domain is the old one, with the
-coefficient of the `α`-segment of the finger on each of the three new segments. -/
+/-- After a finger move, the $`\alpha`-boundary of a transported periodic domain is the old one,
+with the coefficient of the $`\alpha`-segment of the finger on each of the three new segments. -/
 theorem alphaBoundary_fingerMove_equiv (P : H.periodicDomains) :
     (H'.fingerMove hF).alphaBoundary ((T.fingerMove hF).equiv P) =
       Sum.elim (H'.alphaBoundary (T.equiv P))
@@ -243,10 +273,10 @@ theorem alphaBoundary_fingerMove_equiv (P : H.periodicDomains) :
         fingerMoveNodeEquiv := by
   rw [coe_fingerMove_equiv_apply, alphaBoundary_fingerMove_fingerMoveDomain]
 
-/-- **One step of winding.** If a transported periodic domain `P` has multiplicity
-`q(P) - k a(P)` on the region beyond the `β`-arc of a finger move, and the `α`-segment of the
-finger has coefficient `a(P)` in its boundary, then after the finger move it has multiplicity
-`q(P) - (k + 1) a(P)` on the tip of the finger. -/
+/-- *One step of winding.* If a transported periodic domain {lean}`P` has multiplicity
+$`q(P) - k a(P)` on the region beyond the $`\beta`-arc of a finger move, and the $`\alpha`-segment
+of the finger has coefficient $`a(P)` in its boundary, then after the finger move it has
+multiplicity $`q(P) - (k + 1) a(P)` on the tip of the finger. -/
 theorem fingerMove_equiv_inr_one_eq_sub_mul {q a : H.periodicDomains →+ ℤ} {k : ℤ}
     (hq : ∀ P, (T.equiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = q P - k * a P)
     (ha : ∀ P, H'.alphaBoundary (T.equiv P) F.alphaStart = a P) (P : H.periodicDomains) :
@@ -254,10 +284,10 @@ theorem fingerMove_equiv_inr_one_eq_sub_mul {q a : H.periodicDomains →+ ℤ} {
   rw [fingerMove_equiv_inr_one, hq, ha]
   ring
 
-/-- **One step of winding, for provincial periodic domains.** If a transported provincial periodic
-domain `P` has multiplicity `q(P) - k a(P)` on the region beyond the `β`-arc of a finger move, and
-the `α`-segment of the finger has coefficient `a(P)` in its boundary, then after the finger move it
-has multiplicity `q(P) - (k + 1) a(P)` on the tip of the finger. -/
+/-- *One step of winding, for provincial periodic domains.* If a transported provincial periodic
+domain {lean}`P` has multiplicity $`q(P) - k a(P)` on the region beyond the $`\beta`-arc of a finger
+move, and the $`\alpha`-segment of the finger has coefficient $`a(P)` in its boundary, then after
+the finger move it has multiplicity $`q(P) - (k + 1) a(P)` on the tip of the finger. -/
 theorem fingerMove_provincialEquiv_inr_one_eq_sub_mul {q a : H.provincialPeriodicDomains →+ ℤ}
     {k : ℤ}
     (hq : ∀ P, (T.provincialEquiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = q P - k * a P)
@@ -268,10 +298,10 @@ theorem fingerMove_provincialEquiv_inr_one_eq_sub_mul {q a : H.provincialPeriodi
   rw [coe_provincialEquiv_apply, fingerMove_equiv_inr_one, ← coe_provincialEquiv_apply, hq, ha]
   ring
 
-/-- **One step of winding upwards.** If the `α`-segment of a finger has coefficient `-a(P)` in the
-boundary of a transported periodic domain `P`, which has multiplicity `p(P) + k a(P)` on the region
-beyond the `β`-arc of the finger, then after the finger move it has multiplicity
-`p(P) + (k + 1) a(P)` on the tip of the finger. -/
+/-- *One step of winding upwards.* If the $`\alpha`-segment of a finger has coefficient $`-a(P)` in
+the boundary of a transported periodic domain {lean}`P`, which has multiplicity $`p(P) + k a(P)` on
+the region beyond the $`\beta`-arc of the finger, then after the finger move it has multiplicity
+$`p(P) + (k + 1) a(P)` on the tip of the finger. -/
 theorem fingerMove_equiv_inr_one_eq_add_mul {p a : H.periodicDomains →+ ℤ} {k : ℤ}
     (hp : ∀ P, (T.equiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = p P + k * a P)
     (ha : ∀ P, H'.alphaBoundary (T.equiv P) F.alphaStart = -a P) (P : H.periodicDomains) :
@@ -279,10 +309,11 @@ theorem fingerMove_equiv_inr_one_eq_add_mul {p a : H.periodicDomains →+ ℤ} {
   rw [fingerMove_equiv_inr_one, hp, ha]
   ring
 
-/-- **One step of winding upwards, for provincial periodic domains.** If the `α`-segment of a
-finger has coefficient `-a(P)` in the boundary of a transported provincial periodic domain `P`,
-which has multiplicity `p(P) + k a(P)` on the region beyond the `β`-arc of the finger, then after
-the finger move it has multiplicity `p(P) + (k + 1) a(P)` on the tip of the finger. -/
+/-- *One step of winding upwards, for provincial periodic domains.* If the $`\alpha`-segment of a
+finger has coefficient $`-a(P)` in the boundary of a transported provincial periodic domain
+{lean}`P`, which has multiplicity $`p(P) + k a(P)` on the region beyond the $`\beta`-arc of the
+finger, then after the finger move it has multiplicity $`p(P) + (k + 1) a(P)` on the tip of the
+finger. -/
 theorem fingerMove_provincialEquiv_inr_one_eq_add_mul {p a : H.provincialPeriodicDomains →+ ℤ}
     {k : ℤ}
     (hp : ∀ P, (T.provincialEquiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = p P + k * a P)
@@ -299,8 +330,8 @@ section ReverseBeta
 
 variable (T : PeriodicTransport H H')
 
-/-- A periodic transport into `H'` is one into `H'.reverseBeta`, which has the same periodic domains
-and border classes. -/
+/-- A periodic transport into {lean}`H'` is one into {lean}`H'.reverseBeta`, which has the same
+periodic domains and border classes. -/
 def reverseBeta : PeriodicTransport H H'.reverseBeta where
   equiv := T.equiv.trans (AddEquiv.addSubgroupCongr H'.periodicDomains_reverseBeta.symm)
   borderClass_equiv P := by
@@ -319,8 +350,8 @@ section LeftFingerMove
 variable [DecidableEq Point'] [DecidableEq Arc'] {F : FingerPath Point' Arc' n}
   (T : PeriodicTransport H H') (hF : H'.reverseBeta.IsFingerPath F)
 
-/-- The extension of a periodic transport into `H'` along a finger move of `H'` across a `β`-arc
-having the finger on its left. -/
+/-- The extension of a periodic transport into {lean}`H'` along a finger move of {lean}`H'` across a
+$`\beta`-arc having the finger on its left. -/
 def leftFingerMove : PeriodicTransport H (H'.leftFingerMove hF) where
   equiv := T.equiv.trans (H'.leftFingerMovePeriodicDomainsEquiv hF)
   borderClass_equiv P := by
@@ -333,10 +364,10 @@ theorem coe_leftFingerMove_equiv_apply (P : H.periodicDomains) :
       H'.reverseBeta.fingerMoveDomain F (T.equiv P) := by
   simp [leftFingerMove]
 
-/-- **The tip of a finger across a `β`-arc having the finger on its left.** After the move, a
+/-- *The tip of a finger across a $`\beta`-arc having the finger on its left.* After the move, a
 transported periodic domain has on the tip of the finger the multiplicity of the region beyond the
-`β`-arc, which ends at `F.betaStart` and has that region on its right, lowered by the coefficient
-of the `α`-segment of the finger in its boundary. -/
+$`\beta`-arc, which ends at {lean}`F.betaStart` and has that region on its right, lowered by the
+coefficient of the $`\alpha`-segment of the finger in its boundary. -/
 theorem leftFingerMove_equiv_inr_one (P : H.periodicDomains) :
     ((T.leftFingerMove hF).equiv P : Region' ⊕ Fin 2 → ℤ) (.inr 1) =
       (T.equiv P : Region' → ℤ) (H'.betaRight (H'.betaNext.symm F.betaStart)) -
@@ -344,8 +375,9 @@ theorem leftFingerMove_equiv_inr_one (P : H.periodicDomains) :
   rw [coe_leftFingerMove_equiv_apply, fingerMoveDomain_inr_one_eq_sub_alphaBoundary,
     reverseBeta_betaLeft, alphaBoundary_reverseBeta]
 
-/-- After a left finger move, the `α`-boundary of a transported periodic domain is the old one,
-with the coefficient of the `α`-segment of the finger on each of the three new segments. -/
+/-- After a left finger move, the $`\alpha`-boundary of a transported periodic domain is the old
+one, with the coefficient of the $`\alpha`-segment of the finger on each of the three new segments.
+-/
 theorem alphaBoundary_leftFingerMove_equiv (P : H.periodicDomains) :
     (H'.leftFingerMove hF).alphaBoundary ((T.leftFingerMove hF).equiv P) =
       Sum.elim (H'.alphaBoundary (T.equiv P))
@@ -354,10 +386,10 @@ theorem alphaBoundary_leftFingerMove_equiv (P : H.periodicDomains) :
   rw [coe_leftFingerMove_equiv_apply, leftFingerMove_def, alphaBoundary_reverseBeta,
     alphaBoundary_fingerMove_fingerMoveDomain, alphaBoundary_reverseBeta]
 
-/-- **One step of winding across a `β`-arc having the finger on its left.** If a transported
-periodic domain `P` has multiplicity `q(P) - k a(P)` on the region beyond the `β`-arc, and the
-`α`-segment of the finger has coefficient `a(P)` in its boundary, then after the move it has
-multiplicity `q(P) - (k + 1) a(P)` on the tip of the finger. -/
+/-- *One step of winding across a $`\beta`-arc having the finger on its left.* If a transported
+periodic domain {lean}`P` has multiplicity $`q(P) - k a(P)` on the region beyond the $`\beta`-arc,
+and the $`\alpha`-segment of the finger has coefficient $`a(P)` in its boundary, then after the move
+it has multiplicity $`q(P) - (k + 1) a(P)` on the tip of the finger. -/
 theorem leftFingerMove_equiv_inr_one_eq_sub_mul {q a : H.periodicDomains →+ ℤ} {k : ℤ}
     (hq : ∀ P, (T.equiv P : Region' → ℤ) (H'.betaRight (H'.betaNext.symm F.betaStart)) =
       q P - k * a P)
@@ -366,11 +398,11 @@ theorem leftFingerMove_equiv_inr_one_eq_sub_mul {q a : H.periodicDomains →+ �
   rw [leftFingerMove_equiv_inr_one, hq, ha]
   ring
 
-/-- **One step of winding across a `β`-arc having the finger on its left, for provincial periodic
-domains.** If a transported provincial periodic domain `P` has multiplicity `q(P) - k a(P)` on the
-region beyond the `β`-arc, and the `α`-segment of the finger has coefficient `a(P)` in its
-boundary, then after the move it has multiplicity `q(P) - (k + 1) a(P)` on the tip of the
-finger. -/
+/-- *One step of winding across a $`\beta`-arc having the finger on its left, for provincial
+periodic domains.* If a transported provincial periodic domain {lean}`P` has multiplicity
+$`q(P) - k a(P)` on the region beyond the $`\beta`-arc, and the $`\alpha`-segment of the finger has
+coefficient $`a(P)` in its boundary, then after the move it has multiplicity $`q(P) - (k + 1) a(P)`
+on the tip of the finger. -/
 theorem leftFingerMove_provincialEquiv_inr_one_eq_sub_mul
     {q a : H.provincialPeriodicDomains →+ ℤ} {k : ℤ}
     (hq : ∀ P, (T.provincialEquiv P : Region' → ℤ) (H'.betaRight (H'.betaNext.symm F.betaStart)) =
@@ -390,11 +422,11 @@ section Winding
 variable {ι : Type*} [Finite ι]
 
 variable (H) in
-/-- **Admissibility by winding, along a periodic transport.** Let the coordinates `aᵢ` detect the
-periodic domains of `H`. Then there is `N₀` such that, for every `N ≥ N₀`, a bordered diagram `H'`
-reached from `H` by a periodic transport is admissible as soon as, for each `i`, there are regions
-of `H'` on which the transported periodic domains `P` have multiplicities `p_i(P) + N aᵢ(P)` and
-`q_i(P) - N aᵢ(P)`. -/
+/-- *Admissibility by winding, along a periodic transport.* Let the coordinates $`a_i` detect the
+periodic domains of {lean}`H`. Then there is $`N_0` such that, for every $`N \ge N_0`, a bordered
+diagram $`H'` reached from {lean}`H` by a periodic transport is admissible as soon as, for each
+$`i`, there are regions of $`H'` on which the transported periodic domains $`P` have multiplicities
+$`p_i(P) + N a_i(P)` and $`q_i(P) - N a_i(P)`. -/
 theorem exists_forall_admissible_of_winding {a : ι → H.periodicDomains →+ ℤ}
     (ha : ∀ P, (∀ i, a i P = 0) → P = 0) (p q : ι → H.periodicDomains →+ ℤ) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ {g' : ℕ} {Arc' : Type u'} {AlphaCircle' : Type v'}
@@ -409,11 +441,12 @@ theorem exists_forall_admissible_of_winding {a : ι → H.periodicDomains →+ �
       (fun D hD => ⟨T.equiv.symm ⟨D, hD⟩, by simp⟩) hp hq⟩
 
 variable (H) in
-/-- **Provincial admissibility by winding, along a periodic transport.** Let the coordinates `aᵢ`
-detect the provincial periodic domains of `H`. Then there is `N₀` such that, for every `N ≥ N₀`, a
-bordered diagram `H'` reached from `H` by a periodic transport is provincially admissible as soon
-as, for each `i`, there are regions of `H'` on which the transported provincial periodic domains `P`
-have multiplicities `p_i(P) + N aᵢ(P)` and `q_i(P) - N aᵢ(P)`. -/
+/-- *Provincial admissibility by winding, along a periodic transport.* Let the coordinates $`a_i`
+detect the provincial periodic domains of {lean}`H`. Then there is $`N_0` such that, for every
+$`N \ge N_0`, a bordered diagram $`H'` reached from {lean}`H` by a periodic transport is
+provincially admissible as soon as, for each $`i`, there are regions of $`H'` on which the
+transported provincial periodic domains $`P` have multiplicities $`p_i(P) + N a_i(P)` and
+$`q_i(P) - N a_i(P)`. -/
 theorem exists_forall_provinciallyAdmissible_of_winding
     {a : ι → H.provincialPeriodicDomains →+ ℤ} (ha : ∀ P, (∀ i, a i P = 0) → P = 0)
     (p q : ι → H.provincialPeriodicDomains →+ ℤ) :
@@ -433,12 +466,13 @@ theorem exists_forall_provinciallyAdmissible_of_winding
 variable {s : AlphaCircle → Point}
 
 variable (H) in
-/-- **Admissibility by winding along curves dual to all the `α`-curves, along a periodic
-transport.** Let `Σ - β` be connected in `H`, with a point `s c` on each `α`-circle `c`. Then there
-is `N₀` such that, for every `N ≥ N₀`, a bordered diagram `H'` reached from `H` by a periodic
-transport is admissible as soon as, for each `α`-curve `c` of `H`, there are regions of `H'` on
-which the transported periodic domains `P` have multiplicities `p_c(P) + N a_c(P)` and
-`q_c(P) - N a_c(P)`, where `a_c(P)` is the multiplicity of `c` in the boundary of `P`. -/
+/-- *Admissibility by winding along curves dual to all the $`\alpha`-curves, along a periodic
+transport.* Let $`\Sigma - \beta` be connected in {lean}`H`, with a point $`s(c)` on each
+$`\alpha`-circle $`c`. Then there is $`N_0` such that, for every $`N \ge N_0`, a bordered diagram
+$`H'` reached from {lean}`H` by a periodic transport is admissible as soon as, for each
+$`\alpha`-curve $`c` of {lean}`H`, there are regions of $`H'` on which the transported periodic
+domains $`P` have multiplicities $`p_c(P) + N a_c(P)` and $`q_c(P) - N a_c(P)`, where $`a_c(P)` is
+the multiplicity of $`c` in the boundary of $`P`. -/
 theorem exists_forall_admissible_of_winding_alphaCurve [Finite Arc] [Finite AlphaCircle]
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0))
     (hs : ∀ c, H.alpha (s c) = .inr c) (p q : Arc ⊕ AlphaCircle → H.periodicDomains →+ ℤ) :
@@ -453,13 +487,14 @@ theorem exists_forall_admissible_of_winding_alphaCurve [Finite Arc] [Finite Alph
   exists_forall_admissible_of_winding H (eq_zero_of_periodicAlphaMultiplicity_eq_zero hconn hs) p q
 
 variable (H) in
-/-- **Provincial admissibility by winding along curves dual to the `α`-circles, along a periodic
-transport.** Let `Σ - β` be connected in `H`, with a point `s c` on each `α`-circle `c`. Then there
-is `N₀` such that, for every `N ≥ N₀`, a bordered diagram `H'` reached from `H` by a periodic
-transport is provincially admissible as soon as, for each `α`-circle `c` of `H`, there are regions
-of `H'` on which the transported provincial periodic domains `P` have multiplicities
-`p_c(P) + N a_c(P)` and `q_c(P) - N a_c(P)`, where `a_c(P)` is the multiplicity of `c` in the
-boundary of `P`. No winding along the `α`-arcs is needed. -/
+/-- *Provincial admissibility by winding along curves dual to the $`\alpha`-circles, along a
+periodic transport.* Let $`\Sigma - \beta` be connected in {lean}`H`, with a point $`s(c)` on each
+$`\alpha`-circle $`c`. Then there is $`N_0` such that, for every $`N \ge N_0`, a bordered diagram
+$`H'` reached from {lean}`H` by a periodic transport is provincially admissible as soon as, for each
+$`\alpha`-circle $`c` of {lean}`H`, there are regions of $`H'` on which the transported provincial
+periodic domains $`P` have multiplicities $`p_c(P) + N a_c(P)` and $`q_c(P) - N a_c(P)`, where
+$`a_c(P)` is the multiplicity of $`c` in the boundary of $`P`. No winding along the $`\alpha`-arcs
+is needed. -/
 theorem exists_forall_provinciallyAdmissible_of_winding_alphaCircle [Finite AlphaCircle]
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0))
     (hs : ∀ c, H.alpha (s c) = .inr c) (p q : AlphaCircle → H.provincialPeriodicDomains →+ ℤ) :

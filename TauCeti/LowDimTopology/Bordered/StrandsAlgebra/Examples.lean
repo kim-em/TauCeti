@@ -9,39 +9,46 @@ import Mathlib.Data.ZMod.Defs
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Primitive
 
+set_option doc.verso true
+
 /-!
 # Products, differentials and gradings in small strands algebras
 
-Two products in the strands algebras `A(4, 2)` and `A(3, 1)` of Lipshitz, Ozsváth and Thurston
-over `𝔽₂`, one differential in `A(3, 2)`, the part `A(2, 2)`, one grading, and the
-noncommutativity of the grading group, with points `1, …, n` written `0, …, n - 1`.
+Two products in the strands algebras $`A(4, 2)` and $`A(3, 1)` of Lipshitz, Ozsváth and Thurston
+over $`\mathbb{F}_2`, one differential in $`A(3, 2)`, the part $`A(2, 2)`, one grading, and the
+noncommutativity of the grading group, with points $`1, \ldots, n` written $`0, \ldots, n - 1`.
 
-* In `A(4, 2)` the diagrams `φ = (1 ↦ 3, 2 ↦ 2)` and `ψ = (2 ↦ 4, 3 ↦ 3)` each have one
-  crossing, and their composite `(1 ↦ 3, 2 ↦ 4)` has none. Since `0 ≠ 1 + 1` the concatenation
-  has a double crossing and the product `φ ψ` is zero, although the target of `φ` is the source of
-  `ψ`.
-* In `A(3, 1)` the product of `(1 ↦ 2)` and `(2 ↦ 3)` is `(1 ↦ 3)`: no diagram has a crossing.
-* In `A(3, 2)` the differential of `(1 ↦ 3, 2 ↦ 2)` is `(1 ↦ 2, 2 ↦ 3)`: resolving the only
-  crossing exchanges the end points of the two strands and lowers the number of crossings from `1`
-  to `0`, and the differential of the result is zero.
-* `A(2, 2)` is spanned by the identity `I({1, 2})` alone: two strands starting at both points end
-  at both points, and a crossing would need a strand going downwards
-  (`TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`).
-* In `A(3, 1)` the strand `(1 ↦ 2)` has grading `(-1/2, e₂ - e₁)`: it has no crossing, and the
-  multiplicity of its class at its starting point is `1/2`. This is the grading of the chord `ρ₁`
-  of the torus algebra.
-* The gradings of `(1 ↦ 2)` and `(2 ↦ 3)` do not commute: `gr(1 ↦ 2) gr(2 ↦ 3)` is
-  `λ gr(2 ↦ 3) gr(1 ↦ 2)`. The classes are the segments `[1, 2]` and `[2, 3]`, and the correction
-  terms `L([1, 2], [2, 3]) = 1/2` and `L([2, 3], [1, 2]) = -1/2` differ by one.
+* In $`A(4, 2)` the diagrams $`\varphi = (1 \mapsto 3, 2 \mapsto 2)` and
+  $`\psi = (2 \mapsto 4, 3 \mapsto 3)` each have one crossing, and their composite
+  $`(1 \mapsto 3, 2 \mapsto 4)` has none. Since $`0 \ne 1 + 1` the concatenation has a double
+  crossing and the product $`\varphi \psi` is zero, although the target of $`\varphi` is the source
+  of $`\psi`.
+* In $`A(3, 1)` the product of $`(1 \mapsto 2)` and $`(2 \mapsto 3)` is $`(1 \mapsto 3)`: no diagram
+  has a crossing.
+* In $`A(3, 2)` the differential of $`(1 \mapsto 3, 2 \mapsto 2)` is $`(1 \mapsto 2, 2 \mapsto 3)`:
+  resolving the only crossing exchanges the end points of the two strands and lowers the number of
+  crossings from $`1` to $`0`, and the differential of the result is zero.
+* $`A(2, 2)` is spanned by the identity $`I(\{1, 2\})` alone: two strands starting at both points
+  end at both points, and a crossing would need a strand going downwards
+  ({name}`TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`).
+* In $`A(3, 1)` the strand $`(1 \mapsto 2)` has grading $`(-1/2, e_2 - e_1)`: it has no crossing,
+  and the multiplicity of its class at its starting point is $`1/2`. This is the grading of the
+  chord $`\rho_1` of the torus algebra.
+* The gradings of $`(1 \mapsto 2)` and $`(2 \mapsto 3)` do not commute:
+  $`gr(1 \mapsto 2) gr(2 \mapsto 3)` is
+  $`\lambda \operatorname{gr}(2 \mapsto 3) \operatorname{gr}(1 \mapsto 2)`. The classes are the
+  segments $`[1, 2]` and $`[2, 3]`, and the correction terms $`L([1, 2], [2, 3]) = 1/2` and
+  $`L([2, 3], [1, 2]) = -1/2` differ by one.
 
-Two products in the algebra `A(T²)` of the genus-one pointed matched circle, whose points
-`1, 2, 3, 4` are matched as `{1, 3}` and `{2, 4}`, encoded by the parity of `0, 1, 2, 3`. Its Reeb
-chords `ρ₁ = (1 ↦ 2)`, `ρ₂ = (2 ↦ 3)` and `ρ₁₂ = (1 ↦ 3)` give the generators `a(ρ)` without
-horizontal strands.
+Two products in the algebra $`A(T^2)` of the genus-one pointed matched circle, whose points
+$`1, 2, 3, 4` are matched as $`\{1, 3\}` and $`\{2, 4\}`, encoded by the parity of $`0, 1, 2, 3`.
+Its Reeb chords $`\rho_1 = (1 \mapsto 2)`, $`\rho_2 = (2 \mapsto 3)` and
+$`\rho_{12} = (1 \mapsto 3)` give the generators $`a(\rho)` without horizontal strands.
 
-* `ρ₁ ρ₂ = ρ₁₂`.
-* `ρ₂ ρ₁ = 0`, although the end point `3` of `ρ₂` and the starting point `1` of `ρ₁` are matched:
-  the product of generators needs the actual points to agree, not just their pairs.
+* $`\rho_1 \rho_2 = \rho_{12}`.
+* $`\rho_2 \rho_1 = 0`, although the end point $`3` of $`\rho_2` and the starting point $`1` of
+  $`\rho_1` are matched: the product of generators needs the actual points to agree, not just their
+  pairs.
 -/
 
 open TauCeti StrandsAlgebra StrandDiagram StrandGradingGroup

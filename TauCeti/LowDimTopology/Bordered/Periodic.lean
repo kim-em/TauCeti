@@ -9,74 +9,84 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.LowDimTopology.Bordered.Domain
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `α`-multiplicities detect the periodic domains of a bordered Heegaard diagram
+# The $`\alpha`-multiplicities detect the periodic domains of a bordered Heegaard diagram
 
-Let `H` be a bordered Heegaard diagram of Lipshitz, Ozsváth and Thurston: a surface `Σ` with one
-boundary circle, `α`-arcs with their ends on `∂Σ`, `α`-circles and `β`-circles, and a basepoint on
-`∂Σ`. The boundary of a periodic domain `P` is a combination of whole `α`-arcs, `α`-circles and
-`β`-circles, together with a part along `∂Σ`. This file shows that the multiplicities `a_c(P)` of
-the `α`-curves `c` in that boundary determine `P`, as soon as `Σ - β` is connected, as it is in
-every bordered Heegaard diagram: if they all vanish, then `P` has no `α`-boundary, so it is
-constant on `Σ - β` (`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`), and
-it vanishes at the basepoint.
+Let $`H` be a bordered Heegaard diagram of Lipshitz, Ozsváth and Thurston: a surface $`\Sigma` with
+one boundary circle, $`\alpha`-arcs with their ends on $`\partial\Sigma`, $`\alpha`-circles and
+$`\beta`-circles, and a basepoint on $`\partial\Sigma`. The boundary of a periodic domain $`P` is a
+combination of whole $`\alpha`-arcs, $`\alpha`-circles and $`\beta`-circles, together with a part
+along $`\partial\Sigma`. This file shows that the multiplicities $`a_c(P)` of the $`\alpha`-curves
+$`c` in that boundary determine $`P`, as soon as $`\Sigma - \beta` is connected, as it is in every
+bordered Heegaard diagram: if they all vanish, then $`P` has no $`\alpha`-boundary, so it is
+constant on $`\Sigma - \beta`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`), and it vanishes
+at the basepoint.
 
-For a provincial periodic domain the multiplicities of the `α`-arcs vanish already: the
+For a provincial periodic domain the multiplicities of the $`\alpha`-arcs vanish already: the
 multiplicity of an arc is the border class at its initial end
-(`TauCeti.BorderedHeegaardRegionSystem.alphaMultiplicity_inl`). So the multiplicities of the
-`α`-circles alone detect the provincial periodic domains
-(`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_inr_eq_zero`). The periodic
-domains form a lattice of rank at most the number of `α`-curves, and the provincial ones a lattice
-of rank at most the number of `α`-circles.
+({forward}`TauCeti.BorderedHeegaardRegionSystem.alphaMultiplicity_inl`). So the multiplicities of
+the $`\alpha`-circles alone detect the provincial periodic domains
+({forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_inr_eq_zero`). The
+periodic domains form a lattice of rank at most the number of $`\alpha`-curves, and the provincial
+ones a lattice of rank at most the number of $`\alpha`-circles.
 
-These are the detection hypotheses of the admissibility criteria by winding: crossing an `α`-curve
-`c` changes the multiplicity of `P` by `a_c(P)`, so winding along curves dual to the `α`-circles
-makes a diagram provincially admissible, and winding along curves dual to all the `α`-curves makes
-it admissible (`TauCeti.LowDimTopology.Bordered.Winding`).
+These are the detection hypotheses of the admissibility criteria by winding: crossing an
+$`\alpha`-curve $`c` changes the multiplicity of $`P` by $`a_c(P)`, so winding along curves dual to
+the $`\alpha`-circles makes a diagram provincially admissible, and winding along curves dual to all
+the $`\alpha`-curves makes it admissible
+({module -checked}`TauCeti.LowDimTopology.Bordered.Winding`).
 
-The `α`-part of the boundary of a domain is recorded on the `α`-segments, indexed by their
-starting nodes. On a periodic domain it is constant along each `α`-curve. Each `α`-arc `a` has the
-node `Sum.inr a` at the boundary, at which its multiplicity is read off; for the `α`-circles we
-choose a point `s c` on each `α`-circle `c`, such as the points of a generator.
+The $`\alpha`-part of the boundary of a domain is recorded on the $`\alpha`-segments, indexed by
+their starting nodes. On a periodic domain it is constant along each $`\alpha`-curve. Each
+$`\alpha`-arc $`a` has the node {forward_lean}`Sum.inr a` at the boundary, at which its multiplicity
+is read off; for the $`\alpha`-circles we choose a point $`s(c)` on each $`\alpha`-circle $`c`, such
+as the points of a generator.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.SameBetaComponent`: two regions lie in the same component
-  of `Σ - β`.
-* `TauCeti.BorderedHeegaardRegionSystem.alphaMultiplicity`: the multiplicities `a_c(D)` of the
-  `α`-curves in the boundary of a domain.
-* `TauCeti.BorderedHeegaardRegionSystem.periodicAlphaMultiplicity`,
-  `TauCeti.BorderedHeegaardRegionSystem.provincialAlphaMultiplicity`: the multiplicities of the
-  `α`-curves as coordinates on the periodic domains, and those of the `α`-circles as coordinates on
-  the provincial periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.SameBetaComponent`: two regions lie in the same
+  component of $`\Sigma - \beta`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.alphaMultiplicity`: the multiplicities $`a_c(D)` of
+  the $`\alpha`-curves in the boundary of a domain.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicAlphaMultiplicity`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.provincialAlphaMultiplicity`: the multiplicities of
+  the $`\alpha`-curves as coordinates on the periodic domains, and those of the $`\alpha`-circles as
+  coordinates on the provincial periodic domains.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`: when `Σ - β` is
-  connected, a domain with no `α`-boundary and multiplicity zero at the basepoint vanishes.
-* `TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`: the
-  `α`-boundary of a periodic domain is `∑ a_c(P) c`.
-* `TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_eq_zero` and
-  `TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_periodicAlphaMultiplicity_eq_zero`: the
-  multiplicities of the `α`-curves detect the periodic domains.
-* `TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_inr_eq_zero` and
-  `TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_provincialAlphaMultiplicity_eq_zero`: the
-  multiplicities of the `α`-circles detect the provincial periodic domains.
-* `TauCeti.BorderedHeegaardRegionSystem.finrank_periodicDomains_le` and
-  `TauCeti.BorderedHeegaardRegionSystem.finrank_provincialPeriodicDomains_le`: the rank bounds.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`: when
+  $`\Sigma - \beta` is connected, a domain with no $`\alpha`-boundary and multiplicity zero at the
+  basepoint vanishes.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`: the
+  $`\alpha`-boundary of a periodic domain is $`\sum a_c(P)\, c`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_eq_zero` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_periodicAlphaMultiplicity_eq_zero`: the
+  multiplicities of the $`\alpha`-curves detect the periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_alphaMultiplicity_inr_eq_zero` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.eq_zero_of_provincialAlphaMultiplicity_eq_zero`:
+  the multiplicities of the $`\alpha`-circles detect the provincial periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.finrank_periodicDomains_le` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.finrank_provincialPeriodicDomains_le`: the rank
+  bounds.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4:
-  bordered Heegaard diagrams, in which `Σ - β` is connected, their periodic and provincial periodic
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math. Soc.
+  *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4: bordered
+  Heegaard diagrams, in which $`\Sigma - \beta` is connected, their periodic and provincial periodic
   domains, and admissibility by isotopy.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §5, for the closed-diagram argument,
-  formalized in `TauCeti.LowDimTopology.Heegaard.Periodic.Lattice`, which this file adapts. The
-  components of `Σ - β` adapt `TauCeti.LowDimTopology.Heegaard.BetaComponent`.
+  formalized in {module -checked}`TauCeti.LowDimTopology.Heegaard.Periodic.Lattice`, which this file
+  adapts. The components of $`\Sigma - \beta` adapt
+  {module -checked}`TauCeti.LowDimTopology.Heegaard.BetaComponent`.
 -/
 
 public section
@@ -90,32 +100,33 @@ universe u v w r
 variable {g n : ℕ} {Arc : Type u} {AlphaCircle : Type v} {Point : Type w} {Region : Type r}
   (H : BorderedHeegaardRegionSystem g n Arc AlphaCircle Point Region)
 
-/-! ### The components of `Σ - β` -/
+/-! ### The components of $`\Sigma - \beta` -/
 
 section BetaComponent
 
-/-- Two regions lie in the same component of `Σ - β`: they are joined by a chain of regions,
-consecutive ones on the two sides of an `α`-segment, on an `α`-arc or on an `α`-circle. -/
+/-- Two regions lie in the same component of $`\Sigma - \beta`: they are joined by a chain of
+regions, consecutive ones on the two sides of an $`\alpha`-segment, on an $`\alpha`-arc or on an
+$`\alpha`-circle. -/
 def SameBetaComponent (r r' : Region) : Prop :=
   Relation.EqvGen (fun a b => ∃ v, H.alphaLeft v = a ∧ H.alphaRight v = b) r r'
 
-/-- Two regions lie in the same component of `Σ - β` when they are related by the equivalence
-relation generated by the two sides of the `α`-segments. -/
+/-- Two regions lie in the same component of $`\Sigma - \beta` when they are related by the
+equivalence relation generated by the two sides of the $`\alpha`-segments. -/
 theorem sameBetaComponent_iff {r r' : Region} :
     H.SameBetaComponent r r' ↔
       Relation.EqvGen (fun a b => ∃ v, H.alphaLeft v = a ∧ H.alphaRight v = b) r r' :=
   Iff.rfl
 
-/-- The two sides of an `α`-segment lie in the same component of `Σ - β`. -/
+/-- The two sides of an $`\alpha`-segment lie in the same component of $`\Sigma - \beta`. -/
 theorem sameBetaComponent_alphaLeft_alphaRight (v : Point ⊕ Arc) :
     H.SameBetaComponent (H.alphaLeft v) (H.alphaRight v) :=
   Relation.EqvGen.rel _ _ ⟨v, rfl, rfl⟩
 
 variable {H}
 
-/-- **Elimination principle for components of `Σ - β`.** A function of the regions taking the same
-value on the two sides of every `α`-segment takes the same value on two regions of a common
-component. -/
+/-- *Elimination principle for components of $`\Sigma - \beta`.* A function of the regions taking
+the same value on the two sides of every {lean}`α`-segment takes the same value on two regions of a
+common component. -/
 theorem SameBetaComponent.apply_eq {α : Sort*} {f : Region → α}
     (hf : ∀ v, f (H.alphaLeft v) = f (H.alphaRight v)) {r r' : Region}
     (h : H.SameBetaComponent r r') : f r = f r' :=
@@ -135,9 +146,9 @@ theorem SameBetaComponent.trans {r r' r'' : Region} (h : H.SameBetaComponent r r
     (h' : H.SameBetaComponent r' r'') : H.SameBetaComponent r r'' :=
   Relation.EqvGen.trans r r' r'' h h'
 
-/-- **A domain without `α`-boundary vanishes.** When `Σ - β` is connected, a domain with no
-`α`-boundary and multiplicity zero at the region of the basepoint is zero: it is constant on
-`Σ - β`. -/
+/-- *A domain without $`\alpha`-boundary vanishes.* When $`\Sigma - \beta` is connected, a domain
+with no $`\alpha`-boundary and multiplicity zero at the region of the basepoint is zero: it is
+constant on $`\Sigma - \beta`. -/
 theorem eq_zero_of_alphaBoundary_eq_zero
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) {D : Region → ℤ}
     (h₀ : D (H.borderRegion 0) = 0) (hD : H.alphaBoundary D = 0) : D = 0 := by
@@ -147,16 +158,16 @@ theorem eq_zero_of_alphaBoundary_eq_zero
 
 end BetaComponent
 
-/-! ### The multiplicities of the `α`-curves -/
+/-! ### The multiplicities of the $`\alpha`-curves -/
 
 section Multiplicity
 
-/-- The multiplicities of the `α`-curves in the boundary of a domain: for an `α`-arc `a`, the
-coefficient of the `α`-part of the boundary on its initial segment, and for an `α`-circle `c`, the
-coefficient on the segment starting at the chosen point `s c`. When `s c` lies on `c` for each `c`
-and `P` is a periodic domain, these are the multiplicities `a_c(P)` of the `α`-curves in the
-boundary of `P`
-(`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`). -/
+/-- The multiplicities of the $`\alpha`-curves in the boundary of a domain: for an $`\alpha`-arc
+$`a`, the coefficient of the $`\alpha`-part of the boundary on its initial segment, and for an
+$`\alpha`-circle $`c`, the coefficient on the segment starting at the chosen point $`s(c)`. When
+$`s(c)` lies on $`c` for each $`c` and $`P` is a periodic domain, these are the multiplicities
+$`a_c(P)` of the $`\alpha`-curves in the boundary of $`P`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_eq_alphaMultiplicity_alphaCurve`). -/
 def alphaMultiplicity (s : AlphaCircle → Point) : (Region → ℤ) →+ (Arc ⊕ AlphaCircle → ℤ) where
   toFun D := Sum.elim (fun a => H.alphaBoundary D (.inr a)) fun c => H.alphaBoundary D (.inl (s c))
   map_zero' := by ext (a | c) <;> simp
@@ -164,8 +175,8 @@ def alphaMultiplicity (s : AlphaCircle → Point) : (Region → ℤ) →+ (Arc �
 
 variable {H} {s : AlphaCircle → Point}
 
-/-- The multiplicity of an `α`-arc in the boundary of a domain is its border class at the initial
-end of the arc. -/
+/-- The multiplicity of an $`\alpha`-arc in the boundary of a domain is its border class at the
+initial end of the arc. -/
 @[simp]
 theorem alphaMultiplicity_inl (D : Region → ℤ) (a : Arc) :
     H.alphaMultiplicity s D (.inl a) = H.borderClass D (H.arcEnd (.inl a)) :=
@@ -176,9 +187,10 @@ theorem alphaMultiplicity_inr (D : Region → ℤ) (c : AlphaCircle) :
     H.alphaMultiplicity s D (.inr c) = H.alphaBoundary D (.inl (s c)) :=
   (rfl)
 
-/-- **The `α`-boundary of a periodic domain is a combination of whole `α`-curves.** Its coefficient
-on each `α`-segment is the multiplicity of the `α`-curve containing the segment, read off at the
-initial segment of an arc and at the chosen point `s c ∈ c` of an `α`-circle. -/
+/-- *The $`\alpha`-boundary of a periodic domain is a combination of whole $`\alpha`-curves.* Its
+coefficient on each $`\alpha`-segment is the multiplicity of the $`\alpha`-curve containing the
+segment, read off at the initial segment of an arc and at the chosen point $`s c \in c` of an
+$`\alpha`-circle. -/
 theorem alphaBoundary_eq_alphaMultiplicity_alphaCurve (hs : ∀ c, H.alpha (s c) = .inr c)
     {P : Region → ℤ} (hP : P ∈ H.periodicDomains) (v : Point ⊕ Arc) :
     H.alphaBoundary P v = H.alphaMultiplicity s P (H.alphaCurve v) := by
@@ -189,19 +201,19 @@ theorem alphaBoundary_eq_alphaMultiplicity_alphaCurve (hs : ∀ c, H.alpha (s c)
     · rw [alphaMultiplicity_inr, ha, alphaCurve_inl, hs]
   rw [hm, ha]
 
-/-- **The multiplicities of the `α`-curves detect the periodic domains.** When `Σ - β` is connected
-and `s c` lies on `c` for each `α`-circle `c`, a periodic domain in whose boundary every `α`-curve
-has multiplicity zero vanishes. -/
+/-- *The multiplicities of the $`\alpha`-curves detect the periodic domains.* When $`\Sigma - \beta`
+is connected and $`s(c)` lies on $`c` for each $`\alpha`-circle $`c`, a periodic domain in whose
+boundary every $`\alpha`-curve has multiplicity zero vanishes. -/
 theorem eq_zero_of_alphaMultiplicity_eq_zero
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c)
     {P : Region → ℤ} (hP : P ∈ H.periodicDomains) (h : H.alphaMultiplicity s P = 0) : P = 0 :=
   eq_zero_of_alphaBoundary_eq_zero hconn (H.mem_periodicDomains_iff.mp hP).1 <| funext fun v => by
     rw [alphaBoundary_eq_alphaMultiplicity_alphaCurve hs hP, h, Pi.zero_apply, Pi.zero_apply]
 
-/-- **The multiplicities of the `α`-circles detect the provincial periodic domains.** When `Σ - β`
-is connected and `s c` lies on `c` for each `α`-circle `c`, a provincial periodic domain in whose
-boundary every `α`-circle has multiplicity zero vanishes: its `α`-arcs have multiplicity zero
-anyway. -/
+/-- *The multiplicities of the $`\alpha`-circles detect the provincial periodic domains.* When
+$`\Sigma - \beta` is connected and $`s(c)` lies on $`c` for each $`\alpha`-circle $`c`, a provincial
+periodic domain in whose boundary every $`\alpha`-circle has multiplicity zero vanishes: its
+$`\alpha`-arcs have multiplicity zero anyway. -/
 theorem eq_zero_of_alphaMultiplicity_inr_eq_zero
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c)
     {P : Region → ℤ} (hP : P ∈ H.provincialPeriodicDomains)
@@ -221,11 +233,12 @@ section Lattice
 variable {H}
 
 variable (H) in
-/-- The multiplicity of the `α`-curve `c` in the boundary of a periodic domain `P`, as an additive
-map on the periodic domains: the coefficient of the `α`-part of the boundary on the initial segment
-of an `α`-arc, and at the chosen point `s c` of an `α`-circle. This is `a_c(P)` when `s c` lies on
-`c` for each `α`-circle `c`. These are the coordinates of the admissibility criterion by
-winding of `TauCeti.LowDimTopology.Bordered.Winding`, for the lattice of periodic domains. -/
+/-- The multiplicity of the $`\alpha`-curve {lean}`c` in the boundary of a periodic domain $`P`, as
+an additive map on the periodic domains: the coefficient of the $`\alpha`-part of the boundary on
+the initial segment of an $`\alpha`-arc, and at the chosen point $`s(c)` of an $`\alpha`-circle.
+This is $`a_c(P)` when $`s(c)` lies on {lean}`c` for each $`\alpha`-circle {lean}`c`. These are the
+coordinates of the admissibility criterion by winding of
+{module -checked}`TauCeti.LowDimTopology.Bordered.Winding`, for the lattice of periodic domains. -/
 def periodicAlphaMultiplicity (s : AlphaCircle → Point) (c : Arc ⊕ AlphaCircle) :
     H.periodicDomains →+ ℤ :=
   (Pi.evalAddMonoidHom _ c).comp ((H.alphaMultiplicity s).comp H.periodicDomains.subtype)
@@ -237,11 +250,11 @@ theorem periodicAlphaMultiplicity_apply (s : AlphaCircle → Point) (c : Arc ⊕
   (rfl)
 
 variable (H) in
-/-- The coefficient of the `α`-part of the boundary of a provincial periodic domain `P` on the
-segment starting at the chosen point `s c`, as an additive map on the provincial periodic domains.
-This is the multiplicity `a_c(P)` of the `α`-circle `c` when `s c` lies on `c`. These are the
-coordinates of the provincial admissibility criterion by winding of
-`TauCeti.LowDimTopology.Bordered.Winding`. -/
+/-- The coefficient of the $`\alpha`-part of the boundary of a provincial periodic domain $`P` on
+the segment starting at the chosen point {lean}`s c`, as an additive map on the provincial periodic
+domains. This is the multiplicity $`a_c(P)` of the $`\alpha`-circle {lean}`c` when {lean}`s c` lies
+on {lean}`c`. These are the coordinates of the provincial admissibility criterion by winding of
+{module -checked}`TauCeti.LowDimTopology.Bordered.Winding`. -/
 def provincialAlphaMultiplicity (s : AlphaCircle → Point) (c : AlphaCircle) :
     H.provincialPeriodicDomains →+ ℤ :=
   (Pi.evalAddMonoidHom _ (.inr c)).comp
@@ -255,24 +268,26 @@ theorem provincialAlphaMultiplicity_apply (s : AlphaCircle → Point) (c : Alpha
 
 variable {s : AlphaCircle → Point}
 
-/-- **The multiplicities of the `α`-curves are coordinates detecting the periodic domains**, when
-`Σ - β` is connected and `s c` lies on `c` for each `α`-circle `c`. -/
+/-- *The multiplicities of the $`\alpha`-curves are coordinates detecting the periodic domains*,
+when $`\Sigma - \beta` is connected and $`s(c)` lies on $`c` for each $`\alpha`-circle $`c`. -/
 theorem eq_zero_of_periodicAlphaMultiplicity_eq_zero
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c)
     (P : H.periodicDomains) (h : ∀ c, H.periodicAlphaMultiplicity s c P = 0) : P = 0 :=
   Subtype.ext <| eq_zero_of_alphaMultiplicity_eq_zero hconn hs P.property (funext h)
 
-/-- **The multiplicities of the `α`-circles are coordinates detecting the provincial periodic
-domains**, when `Σ - β` is connected and `s c` lies on `c` for each `α`-circle `c`. -/
+/-- *The multiplicities of the $`\alpha`-circles are coordinates detecting the provincial periodic
+domains*, when $`\Sigma - \beta` is connected and $`s(c)` lies on $`c` for each $`\alpha`-circle
+$`c`.
+-/
 theorem eq_zero_of_provincialAlphaMultiplicity_eq_zero
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c)
     (P : H.provincialPeriodicDomains) (h : ∀ c, H.provincialAlphaMultiplicity s c P = 0) :
     P = 0 :=
   Subtype.ext <| eq_zero_of_alphaMultiplicity_inr_eq_zero hconn hs P.property h
 
-/-- **The periodic domains form a lattice of rank at most the number of `α`-curves**, when `Σ - β`
-is connected and every `α`-circle meets the `β`-circles, as it does when the diagram has a
-generator. -/
+/-- *The periodic domains form a lattice of rank at most the number of $`\alpha`-curves*, when
+$`\Sigma - \beta` is connected and every $`\alpha`-circle meets the $`\beta`-circles, as it does
+when the diagram has a generator. -/
 theorem finrank_periodicDomains_le [Fintype Arc] [Fintype AlphaCircle]
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c) :
     Module.finrank ℤ H.periodicDomains ≤ Fintype.card Arc + Fintype.card AlphaCircle := by
@@ -282,8 +297,9 @@ theorem finrank_periodicDomains_le [Fintype Arc] [Fintype AlphaCircle]
   simpa using LinearMap.finrank_le_finrank_of_injective
     (f := ((H.alphaMultiplicity s).comp H.periodicDomains.subtype).toIntLinearMap) hinj
 
-/-- **The provincial periodic domains form a lattice of rank at most the number of
-`α`-circles**, when `Σ - β` is connected and every `α`-circle meets the `β`-circles. -/
+/-- *The provincial periodic domains form a lattice of rank at most the number of
+$`\alpha`-circles*, when $`\Sigma - \beta` is connected and every $`\alpha`-circle meets the
+$`\beta`-circles. -/
 theorem finrank_provincialPeriodicDomains_le [Fintype AlphaCircle]
     (hconn : ∀ r, H.SameBetaComponent r (H.borderRegion 0)) (hs : ∀ c, H.alpha (s c) = .inr c) :
     Module.finrank ℤ H.provincialPeriodicDomains ≤ Fintype.card AlphaCircle := by

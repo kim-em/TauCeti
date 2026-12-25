@@ -9,43 +9,55 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.LowDimTopology.Heegaard.Quadruple.Admissibility
 public import TauCeti.LowDimTopology.Heegaard.Quadruple.MaslovIndex
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial hat rectangle map of a Heegaard quadruple
 
-Let `(Σ, α, β, γ, δ, z)` be a pointed Heegaard quadruple diagram. The associativity of the
-holomorphic triangle maps of Heegaard Floer homology (Ozsváth–Szabó, §8.4) says that the two
-composites
+Let $`(\Sigma, \alpha, \beta, \gamma, \delta, z)` be a pointed Heegaard quadruple diagram. The
+associativity of the holomorphic triangle maps of Heegaard Floer homology (Ozsváth–Szabó, §8.4) says
+that the two composites
 
-`F_{αγδ}(F_{αβγ}(x ⊗ y) ⊗ v)` and `F_{αβδ}(x ⊗ F_{βγδ}(y ⊗ v))`
+$`F_{\alpha\gamma\delta}(F_{\alpha\beta\gamma}(x \otimes y) \otimes v)` and
+$`F_{\alpha\beta\delta}(x \otimes F_{\beta\gamma\delta}(y \otimes v))`
 
-are chain homotopic, for generators `x ∈ T_α ∩ T_β`, `y ∈ T_β ∩ T_γ` and `v ∈ T_γ ∩ T_δ`. The
-homotopy is the **rectangle map** `H`, sending `x ⊗ y ⊗ v` to the sum over the generators
-`u ∈ T_α ∩ T_δ` and the Whitney rectangles from `x`, `y`, `v` to `u` of Maslov index `-1` of the
-number of holomorphic representatives (with a varying conformal structure on the rectangle); the
-hat version keeps the rectangles with multiplicity zero at the basepoints.
+are chain homotopic, for generators $`x \in T_{\alpha} \cap T_{\beta}`,
+$`y \in T_{\beta} \cap T_{\gamma}` and $`v \in T_{\gamma} \cap T_{\delta}`. The homotopy is the
+*rectangle map* $`H`, sending $`x \otimes y \otimes v` to the sum over the generators
+$`u \in T_{\alpha} \cap T_{\delta}` and the Whitney rectangles from $`x`, $`y`, $`v` to $`u` of
+Maslov index $`-1` of the number of holomorphic representatives (with a varying conformal structure
+on the rectangle); the hat version keeps the rectangles with multiplicity zero at the basepoints.
 
-This file defines the corresponding count of **domains**, as
-`TauCeti.HeegaardTripleRegionSystem.hatTriangleMap` does for triangles, for the incidence data
-`TauCeti.HeegaardQuadrupleRegionSystem` of a quadruple with region Euler characteristics `χ` and
-Sarkar's Maslov index of rectangle domains
-(`TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex`).
+This file defines the corresponding count of *domains*, as
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap")}`TauCeti.HeegaardTripleRegionSystem.hatTriangleMap`
+does for triangles, for the incidence data {name}`TauCeti.HeegaardQuadrupleRegionSystem` of a
+quadruple with region Euler characteristics $`\chi` and Sarkar's Maslov index of rectangle domains
+({name}`TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex`).
 
-* The domains counted by the hat rectangle map from `x`, `y` and `v` to `u`,
-  `Q.hatRectangleDomains χ x y v u`, are the nonnegative rectangle domains with these corners, of
-  Maslov index `-1` and with multiplicity zero at every basepoint.
-* The coefficient `Q.hatRectangleCoefficient χ x y v u : ZMod 2` is their number modulo two.
-* The **hat rectangle map** `Q.hatRectangleMap χ` is the trilinear map
-  `CF(α, β) × CF(β, γ) × CF(γ, δ) → CF(α, δ)` over `ZMod 2` with these coefficients.
+* The domains counted by the hat rectangle map from $`x`, $`y` and $`v` to $`u`,
+  {forward}`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleDomains` of $`Q`, $`χ`, $`x`, $`y`,
+  $`v`, $`u`, are the nonnegative rectangle domains with these corners, of Maslov index $`-1` and
+  with multiplicity zero at every basepoint.
+* The coefficient {forward}`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient` of $`Q`,
+  $`χ`, $`x`, $`y`, $`v`, $`u`, in {lean}`ZMod 2` is their number modulo two.
+* The *hat rectangle map* {forward}`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleMap` of $`Q`
+  and $`χ` is the trilinear map
+  $`\operatorname{CF}(\alpha, \beta) \times \operatorname{CF}(\beta, \gamma) \times \operatorname{CF}(\gamma, \delta) \to \operatorname{CF}(\alpha, \delta)`
+  over {lean}`ZMod 2` with these coefficients.
 
-**Finiteness.** Two rectangle domains with the same corners and basepoint multiplicities differ by
-a quadruply periodic domain (`IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff`). So when
-every quadruply periodic domain is a sum of doubly periodic domains, the nonnegative rectangle
-domains with given corners and basepoint multiplicities lie in one class modulo the doubly
+*Finiteness.* Two rectangle domains with the same corners and basepoint multiplicities differ by a
+quadruply periodic domain
+({name (full := TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff)}`IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff`).
+So when every quadruply periodic domain is a sum of doubly periodic domains, the nonnegative
+rectangle domains with given corners and basepoint multiplicities lie in one class modulo the doubly
 periodic domains, and a weakly admissible quadruple has only finitely many of them
-(`WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg`), whatever their Maslov
-index. In particular the hat count is finite (`WeaklyAdmissible.finite_hatRectangleDomains`).
-Otherwise the count may be infinite, and the coefficient is `0` by the convention of `Set.ncard`.
+({name (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg)}`WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg`),
+whatever their Maslov index. In particular the hat count is finite
+({forward (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_hatRectangleDomains)}`WeaklyAdmissible.finite_hatRectangleDomains`).
+Otherwise the count may be infinite, and the coefficient is $`0` by the convention of
+{name}`Set.ncard`.
 
 As for the triangle maps, these are counts of domains, not of holomorphic rectangles. They agree
 with the holomorphic counts when, for instance, every counted domain carries exactly one
@@ -55,32 +67,41 @@ maps.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `hatRectangleDomains`: the counted rectangle domains.
-* `hatRectangleCoefficient`: their number modulo two.
-* `hatRectangleMap`: the trilinear hat rectangle map with these coefficients.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleDomains)}`hatRectangleDomains`:
+  the counted rectangle domains.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient)}`hatRectangleCoefficient`:
+  their number modulo two.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleMap)}`hatRectangleMap`: the
+  trilinear hat rectangle map with these coefficients.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg` and
-  `WeaklyAdmissible.finite_hatRectangleDomains`: finiteness of the nonnegative rectangle domains
-  with given corners and basepoint multiplicities, and of the hat count.
-* `hatRectangleCoefficient_eq_one_iff_of_quadruplyPeriodicDomains_eq_bot`: without nonzero
-  quadruply periodic domains, a hat coefficient is `1` exactly when a domain is counted.
-* `hatRectangleMap_single_single_single_apply` and `hatRectangleMap_apply`: the coefficients of
-  the hat rectangle map, and `hatRectangleMap_eq_zero_iff`: it vanishes exactly when all of its
-  coefficients vanish.
+* {name (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg)}`WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_hatRectangleDomains)}`WeaklyAdmissible.finite_hatRectangleDomains`:
+  finiteness of the nonnegative rectangle domains with given corners and basepoint multiplicities,
+  and of the hat count.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient_eq_one_iff_of_quadruplyPeriodicDomains_eq_bot)}`hatRectangleCoefficient_eq_one_iff_of_quadruplyPeriodicDomains_eq_bot`:
+  without nonzero quadruply periodic domains, a hat coefficient is $`1` exactly when a domain is
+  counted.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleMap_single_single_single_apply)}`hatRectangleMap_single_single_single_apply`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleMap_apply)}`hatRectangleMap_apply`:
+  the coefficients of the hat rectangle map, and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleMap_eq_zero_iff)}`hatRectangleMap_eq_zero_iff`:
+  it vanishes exactly when all of its coefficients vanish.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8.4 (Heegaard quadruples, the
   rectangle counts and the associativity of the triangle maps).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), for the domains of Whitney rectangles
   and their Maslov index.
 -/
@@ -103,10 +124,11 @@ variable {n : ℕ} {PointAB : Type u₁} {PointBC : Type u₂} {PointCD : Type u
 section Domains
 
 variable (Q) in
-/-- The domains counted by the hat rectangle map from the generators `x ∈ T_α ∩ T_β`,
-`y ∈ T_β ∩ T_γ` and `v ∈ T_γ ∩ T_δ` to `u ∈ T_α ∩ T_δ`: the nonnegative rectangle domains with
-corners `x`, `y`, `v`, `u`, with multiplicity zero at every basepoint and Sarkar's Maslov index
-`-1`, for the region Euler characteristics `χ`. -/
+/-- The domains counted by the hat rectangle map from the generators
+$`x \in T_{\alpha} \cap T_{\beta}`, $`y \in T_{\beta} \cap T_{\gamma}` and
+$`v \in T_{\gamma} \cap T_{\delta}` to $`u \in T_{\alpha} \cap T_{\delta}`: the nonnegative
+rectangle domains with corners {lean}`x`, {lean}`y`, {lean}`v`, {lean}`u`, with multiplicity zero at
+every basepoint and Sarkar's Maslov index $`-1`, for the region Euler characteristics {lean}`χ`. -/
 def hatRectangleDomains (χ : Region → ℤ) (x : Q.alphaBeta.Generator)
     (y : Q.betaGamma.Generator) (v : Q.gammaDelta.Generator) (u : Q.alphaDelta.Generator) :
     Set (Region → ℤ) :=
@@ -133,7 +155,7 @@ theorem subsingleton_hatRectangleDomains_of_quadruplyPeriodicDomains_eq_bot
   rw [hP, AddSubgroup.mem_bot, sub_eq_zero] at h
   exact h.symm
 
-/-- **Finiteness of the hat count.** In a weakly admissible quadruple whose quadruply periodic
+/-- *Finiteness of the hat count.* In a weakly admissible quadruple whose quadruply periodic
 domains are sums of doubly periodic domains, only finitely many domains are counted by the hat
 rectangle map between any generators. -/
 theorem WeaklyAdmissible.finite_hatRectangleDomains (hQ : Q.WeaklyAdmissible)
@@ -148,11 +170,12 @@ end Domains
 section Coefficient
 
 variable (Q) in
-/-- The coefficient of `u` in the image of `x ⊗ y ⊗ v` under the hat rectangle map: the number,
-modulo two, of nonnegative rectangle domains with corners `x`, `y`, `v`, `u`, Maslov index `-1` and
-multiplicity zero at every basepoint. This is meaningful when the set
-`Q.hatRectangleDomains χ x y v u` of these domains is finite
-(`WeaklyAdmissible.finite_hatRectangleDomains`); for an infinite set the coefficient is `0`. -/
+/-- The coefficient of {lean}`u` in the image of $`x \otimes y \otimes v` under the hat rectangle
+map: the number, modulo two, of nonnegative rectangle domains with corners {lean}`x`, {lean}`y`,
+{lean}`v`, {lean}`u`, Maslov index $`-1` and multiplicity zero at every basepoint. This is
+meaningful when the set {lean}`Q.hatRectangleDomains χ x y v u` of these domains is finite
+({name}`WeaklyAdmissible.finite_hatRectangleDomains`); for an infinite set the coefficient is $`0`.
+-/
 noncomputable def hatRectangleCoefficient (χ : Region → ℤ) (x : Q.alphaBeta.Generator)
     (y : Q.betaGamma.Generator) (v : Q.gammaDelta.Generator) (u : Q.alphaDelta.Generator) :
     ZMod 2 :=
@@ -176,7 +199,7 @@ theorem nonempty_hatRectangleDomains_of_hatRectangleCoefficient_ne_zero
   Set.ne_empty_iff_nonempty.mp fun he =>
     h (hatRectangleCoefficient_eq_zero_of_hatRectangleDomains_eq_empty he)
 
-/-- Without nonzero quadruply periodic domains, a hat rectangle coefficient is `1` exactly when
+/-- Without nonzero quadruply periodic domains, a hat rectangle coefficient is $`1` exactly when
 some domain is counted. -/
 theorem hatRectangleCoefficient_eq_one_iff_of_quadruplyPeriodicDomains_eq_bot
     (hP : Q.quadruplyPeriodicDomains = ⊥) :
@@ -192,11 +215,13 @@ end Coefficient
 section Map
 
 variable (Q) in
-/-- The hat rectangle map of a Heegaard quadruple with region Euler characteristics `χ`: the
-`ZMod 2`-trilinear map `CF(α, β) × CF(β, γ) × CF(γ, δ) → CF(α, δ)` on the free modules on
-generators whose coefficient of `u` on `x ⊗ y ⊗ v` is the number, modulo two, of nonnegative
-rectangle domains with corners `x`, `y`, `v`, `u`, Maslov index `-1` and multiplicity zero at every
-basepoint (`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient`). -/
+/-- The hat rectangle map of a Heegaard quadruple with region Euler characteristics {lean}`χ`: the
+{lean}`ZMod 2`-trilinear map
+$`\operatorname{CF}(\alpha, \beta) \times \operatorname{CF}(\beta, \gamma) \times \operatorname{CF}(\gamma, \delta) \to \operatorname{CF}(\alpha, \delta)`
+on the free modules on generators whose coefficient of $`u` on $`x \otimes y \otimes v` is the
+number, modulo two, of nonnegative rectangle domains with corners $`x`, $`y`, $`v`, $`u`, Maslov
+index $`-1` and multiplicity zero at every basepoint
+({name}`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient`). -/
 noncomputable def hatRectangleMap (χ : Region → ℤ) :
     (Q.alphaBeta.Generator →₀ ZMod 2) →ₗ[ZMod 2] (Q.betaGamma.Generator →₀ ZMod 2) →ₗ[ZMod 2]
       (Q.gammaDelta.Generator →₀ ZMod 2) →ₗ[ZMod 2] Q.alphaDelta.Generator →₀ ZMod 2 :=
@@ -213,7 +238,7 @@ theorem hatRectangleMap_def (χ : Region → ℤ) :
 variable {χ : Region → ℤ}
 
 /-- The matrix coefficients of the hat rectangle map are the counts
-`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient`. -/
+{name}`TauCeti.HeegaardQuadrupleRegionSystem.hatRectangleCoefficient`. -/
 @[simp]
 theorem hatRectangleMap_single_single_single_apply (x : Q.alphaBeta.Generator)
     (y : Q.betaGamma.Generator) (v : Q.gammaDelta.Generator) (u : Q.alphaDelta.Generator)
@@ -222,7 +247,7 @@ theorem hatRectangleMap_single_single_single_apply (x : Q.alphaBeta.Generator)
       a * b * c * Q.hatRectangleCoefficient χ x y v u := by
   simp [hatRectangleMap_def, mul_assoc]
 
-/-- The coefficient of `u` in the image of a triple of chains under the hat rectangle map. -/
+/-- The coefficient of {lean}`u` in the image of a triple of chains under the hat rectangle map. -/
 theorem hatRectangleMap_apply (c : Q.alphaBeta.Generator →₀ ZMod 2)
     (d : Q.betaGamma.Generator →₀ ZMod 2) (e : Q.gammaDelta.Generator →₀ ZMod 2)
     (u : Q.alphaDelta.Generator) :

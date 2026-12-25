@@ -7,67 +7,75 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.BoundaryMonotone
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and differentials of chords in the algebra of a matching
 
-Let `M : α → β` be a matching of the points of a finite linear order `α` by the pairs `β`, as for
-the algebra `A(Z)` of a pointed matched circle (`TauCeti.StrandsAlgebra.matchedSubalgebra`). A
-chord from `i` up to `j` has the algebra element `a(i ↦ j)` (`TauCeti.StrandsAlgebra.chordElement`
-of the single strand `i ↦ j`), the sum of the generators `a(i ↦ j, h)` which complete the chord by
-horizontal strands over sets `h` of pairs avoiding its ends. This file computes the products and
-differentials of these elements after an idempotent `I(s)`, which is what the identity type `DD`
+Let $`M : \alpha \to \beta` be a matching of the points of a finite linear order $`\alpha` by the
+pairs $`\beta`, as for the algebra $`A(Z)` of a pointed matched circle
+({name}`TauCeti.StrandsAlgebra.matchedSubalgebra`). A chord from $`i` up to $`j` has the algebra
+element $`a(i \mapsto j)` ({name}`TauCeti.StrandsAlgebra.chordElement` of the single strand
+$`i \mapsto j`), the sum of the generators $`a(i \mapsto j, h)` which complete the chord by
+horizontal strands over sets $`h` of pairs avoiding its ends. This file computes the products and
+differentials of these elements after an idempotent $`I(s)`, which is what the identity type $`DD`
 bimodule needs.
 
-* **A chord after an idempotent.** `I(s) a(i ↦ j)` is the generator `a(i ↦ j, s \ {M i})` when
-  the chord starts at a pair of `s` and ends at a pair which is not among the others, and zero
-  otherwise (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single`).
-* **Abutting chords concatenate**: `I(s) a(i ↦ w) a(w ↦ j) = I(s) a(i ↦ j)` for `i < w < j`, unless
-  a horizontal strand of `I(s)` sits over the pair of `w`
-  (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single`).
-* **Two other chords.** For chords `i ↦ j` and `i' ↦ j'` with `j ≠ i'`, the second can follow the
-  first only if a horizontal strand of the first sits at `i'` and one of the second at `j`; the
-  product `I(s) a(i ↦ j) a(i' ↦ j')` is then the generator of the two chords, provided the two
-  diagrams are composable
-  (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne`).
-  For four distinct points this fails only for overlapping chords `i < i' < j < j'`
-  (`TauCeti.StrandDiagram.composable_single_addHorizontal_iff`), and the resulting diagram of two
-  chords does not depend on their order (`TauCeti.StrandDiagram.single_addHorizontal_trans_comm`).
-* **The differential.** The crossings of a chord `i ↦ j` with its horizontal strands are those at
-  the points `w` between `i` and `j`, and resolving one splits the chord into the abutting chords
-  `i ↦ w` and `w ↦ j` with exactly one crossing fewer, so
-  `d a(i ↦ j, k) = ∑_w a(i ↦ w, w ↦ j, k \ {M w})` over those `w` whose pair lies in `k`
-  (`TauCeti.StrandsAlgebra.differential_horizontalCompletion_single`). When the ends of the chord
-  are not matched this gives `I(s) d a(i ↦ j) = ∑_w I(s) a(w ↦ j) a(i ↦ w)`
-  (`TauCeti.StrandsAlgebra.matchedIdem_mul_differential_chordElement_single`). When they are
-  matched the formula fails: for the genus-one circle, `d a(ρ₁₂)` is nonzero in the summand with
-  two strands, while `a(ρ₂) a(ρ₁) = 0`.
+* *A chord after an idempotent.* $`I(s) a(i \mapsto j)` is the generator
+  $`a(i \mapsto j, s \setminus \{M(i)\})` when the chord starts at a pair of $`s` and ends at a pair
+  which is not among the others, and zero otherwise
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single`).
+* *Abutting chords concatenate*: $`I(s) a(i \mapsto w) a(w \mapsto j) = I(s) a(i \mapsto j)` for
+  $`i < w < j`, unless a horizontal strand of $`I(s)` sits over the pair of $`w`
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single`).
+* *Two other chords.* For chords $`i \mapsto j` and $`i' \mapsto j'` with $`j \ne i'`, the second
+  can follow the first only if a horizontal strand of the first sits at $`i'` and one of the second
+  at $`j`; the product $`I(s) a(i \mapsto j) a(i' \mapsto j')` is then the generator of the two
+  chords, provided the two diagrams are composable
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne`).
+  For four distinct points this fails only for overlapping chords $`i < i' < j < j'`
+  ({name}`TauCeti.StrandDiagram.composable_single_addHorizontal_iff`), and the resulting diagram of
+  two chords does not depend on their order
+  ({name}`TauCeti.StrandDiagram.single_addHorizontal_trans_comm`).
+* *The differential.* The crossings of a chord $`i \mapsto j` with its horizontal strands are those
+  at the points $`w` between $`i` and $`j`, and resolving one splits the chord into the abutting
+  chords $`i \mapsto w` and $`w \mapsto j` with exactly one crossing fewer, so
+  $`d\, a(i \mapsto j, k) = \sum_w a(i \mapsto w, w \mapsto j, k \setminus \{M(w)\})` over those
+  $`w` whose pair lies in $`k`
+  ({forward}`TauCeti.StrandsAlgebra.differential_horizontalCompletion_single`). When the ends of the
+  chord are not matched this gives
+  $`I(s) d a(i \mapsto j) = \sum_w I(s) a(w \mapsto j) a(i \mapsto w)`
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_differential_chordElement_single`). When they
+  are matched the formula fails: for the genus-one circle, $`d a(\rho_{12})` is nonzero in the
+  summand with two strands, while $`a(\rho_2) a(\rho_1) = 0`.
 
 The last section restates these facts in the algebra of the matching itself, with the idempotents
-`TauCeti.StrandsAlgebra.matchedSubalgebraIdem` and the chords
-`TauCeti.StrandsAlgebra.matchedChord`, extended by zero to all pairs of points.
+{name}`TauCeti.StrandsAlgebra.matchedSubalgebraIdem` and the chords
+{forward}`TauCeti.StrandsAlgebra.matchedChord`, extended by zero to all pairs of points.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.matchedChord`: the element `a(i ↦ j)` in the algebra of the matching, and
-  zero unless `i < j`.
+* {forward}`TauCeti.StrandsAlgebra.matchedChord`: the element $`a(i \mapsto j)` in the algebra of
+  the matching, and zero unless $`i < j`.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.differential_horizontalCompletion_single`: the differential of a chord
-  with horizontal strands.
-* `TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single`,
-  `TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne`:
+* {forward}`TauCeti.StrandsAlgebra.differential_horizontalCompletion_single`: the differential of a
+  chord with horizontal strands.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single`,
+  {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne`:
   products of two chords after an idempotent.
-* `TauCeti.StrandsAlgebra.matchedIdem_mul_differential_chordElement_single`: the differential of a
-  chord after an idempotent.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_differential_chordElement_single`: the
+  differential of a chord after an idempotent.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1
   (the strands algebra and its differential) and §3.2 (the algebra of a pointed matched circle and
-  its elements `a(ρ)`).
+  its elements $`a(\rho)`).
 -/
 
 public section
@@ -90,9 +98,9 @@ variable {R α β : Type*} [CommSemiring R] [LinearOrder α] [Fintype α] [Decid
 /-! ### The differential of a chord -/
 
 omit [Fintype β] in
-/-- Regrouping a sum over the choices `U` of points over the pairs `k` and over points `u ∈ U` by
-the point `u`: the choices containing `u` are those of `k` with the pair of `u` removed, with `u`
-added. -/
+/-- Regrouping a sum over the choices $`U` of points over the pairs {lean}`k` and over points
+$`u \in U` by the point $`u`: the choices containing $`u` are those of {lean}`k` with the pair of
+$`u` removed, with $`u` added. -/
 private theorem sum_matchedChoices_sum_filter {γ : Type*} [AddCommMonoid γ] (k : Finset β)
     (P : α → Prop) [DecidablePred P] (G : α → Finset α → γ) :
     ∑ U ∈ matchedChoices M k, ∑ u ∈ U with P u, G u (U.erase u) =
@@ -130,11 +138,12 @@ private theorem sum_matchedChoices_sum_filter {γ : Type*} [AddCommMonoid γ] (k
     exact (mem_matchedChoices.1 hU).1 ▸ mem_image_of_mem M huU
 
 omit [Fintype β] in
-/-- **The differential of a chord with horizontal strands.** The generator `a(i ↦ j, k)` has
-differential the sum, over the points `w` strictly between `i` and `j` whose pair lies in `k`, of
-the generators of the abutting chords `i ↦ w` and `w ↦ j` with horizontal strands over the other
-pairs of `k`: resolving the crossing of the chord with the horizontal strand at `w` splits it
-there. The pair of abutting chords is written as the composite of `w ↦ j` with `i ↦ w`. -/
+/-- *The differential of a chord with horizontal strands.* The generator $`a(i \mapsto j, k)` has
+differential the sum, over the points $`w` strictly between {lean}`i` and {lean}`j` whose pair lies
+in {lean}`k`, of the generators of the abutting chords $`i \mapsto w` and $`w \mapsto j` with
+horizontal strands over the other pairs of {lean}`k`: resolving the crossing of the chord with the
+horizontal strand at $`w` splits it there. The pair of abutting chords is written as the composite
+of $`w \mapsto j` with $`i \mapsto w`. -/
 theorem differential_horizontalCompletion_single {i j : α} (h : i < j) {k : Finset β}
     (hi : M i ∉ k) (hj : M j ∉ k) :
     differential R α (horizontalCompletion M (single i j h.le) k) =
@@ -183,9 +192,9 @@ theorem differential_horizontalCompletion_single {i j : α} (h : i < j) {k : Fin
 
 /-! ### A chord after an idempotent -/
 
-/-- **A chord after an idempotent.** The product `I(s) a(i ↦ j)` is the generator of the chord with
-horizontal strands over the pairs of `s` other than that of `i`, when the chord starts at a pair of
-`s` and ends at a pair which is not among them; otherwise it is zero. -/
+/-- *A chord after an idempotent.* The product $`I(s) a(i \mapsto j)` is the generator of the chord
+with horizontal strands over the pairs of {lean}`s` other than that of {lean}`i`, when the chord
+starts at a pair of {lean}`s` and ends at a pair which is not among them; otherwise it is zero. -/
 theorem matchedIdem_mul_chordElement_single (s : Finset β) {i j : α} (h : i < j) :
     matchedIdem R M s * chordElement R M (single i j h.le) =
       if M i ∈ s ∧ M j ∉ s.erase (M i) then
@@ -196,8 +205,8 @@ theorem matchedIdem_mul_chordElement_single (s : Finset β) {i j : α} (h : i < 
   simp [singleton_subset_iff]
 
 omit [Fintype β] in
-/-- The generator `I(s) a(i ↦ j)` ends at the idempotent of the pairs of `s` with that of `i`
-replaced by that of `j`. -/
+/-- The generator $`I(s) a(i \mapsto j)` ends at the idempotent of the pairs of {lean}`s` with that
+of {lean}`i` replaced by that of {lean}`j`. -/
 private theorem horizontalCompletion_single_eq_mul_matchedIdem {i j : α} (h : i < j)
     {s : Finset β} (hj : M j ∉ s.erase (M i)) :
     (horizontalCompletion M (single i j h.le) (s.erase (M i)) : StrandsAlgebra R α) =
@@ -206,9 +215,10 @@ private theorem horizontalCompletion_single_eq_mul_matchedIdem {i j : α} (h : i
   rw [horizontalCompletion_mul_matchedIdem (isMatchedGenerator_single_erase h hj), ite_eq_left]
   rw [target_single, image_singleton, insert_eq]
 
-/-- **Two abutting chords concatenate.** For `i < w < j`, the chord `i ↦ w` followed by the chord
-`w ↦ j` after the idempotent `I(s)` is the chord `i ↦ j`, unless a horizontal strand of `I(s)`
-sits over the pair of `w`: then the second chord cannot start, and the product vanishes. -/
+/-- *Two abutting chords concatenate.* For $`i < w < j`, the chord $`i \mapsto w` followed by the
+chord $`w \mapsto j` after the idempotent $`I(s)` is the chord $`i \mapsto j`, unless a horizontal
+strand of $`I(s)` sits over the pair of {lean}`w`: then the second chord cannot start, and the
+product vanishes. -/
 theorem matchedIdem_mul_chordElement_single_mul_chordElement_single (s : Finset β) {i w j : α}
     (hiw : i < w) (hwj : w < j) :
     matchedIdem R M s * chordElement R M (single i w hiw.le) *
@@ -236,12 +246,12 @@ theorem matchedIdem_mul_chordElement_single_mul_chordElement_single (s : Finset 
     · exact absurd ⟨h'.1, hw⟩ hv
     · rfl
 
-/-- **Two chords after an idempotent.** For chords `i ↦ j` and `i' ↦ j'` with `j ≠ i'`, the product
-`I(s) a(i ↦ j) a(i' ↦ j')` is the generator of the two chords, completed by horizontal strands over
-the pairs of `s` other than those of `i` and `i'`, when the first chord is a step from `s`, the
-second starts at a pair of `s` other than that of `i` and is a step after the first, and the two
-chords, each completed by a horizontal strand at the start or end of the other, are composable;
-otherwise it is zero. -/
+/-- *Two chords after an idempotent.* For chords $`i \mapsto j` and $`i' \mapsto j'` with
+$`j \ne i'`, the product $`I(s) a(i \mapsto j) a(i' \mapsto j')` is the generator of the two chords,
+completed by horizontal strands over the pairs of {lean}`s` other than those of {lean}`i` and
+{lean}`i'`, when the first chord is a step from {lean}`s`, the second starts at a pair of {lean}`s`
+other than that of {lean}`i` and is a step after the first, and the two chords, each completed by a
+horizontal strand at the start or end of the other, are composable; otherwise it is zero. -/
 theorem matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne (s : Finset β)
     {i j i' j' : α} (h : i < j) (h' : i' < j') (hji : j ≠ i') :
     matchedIdem R M s * chordElement R M (single i j h.le) *
@@ -296,10 +306,11 @@ theorem matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne (s : F
     · exact fun hc ↦ hi' hc.2.2.1
     · exact fun hc ↦ hji (composable_single_single_iff.1 hc.2)
 
-/-- **The differential of a chord after an idempotent.** For a chord `i ↦ j` whose ends are not
-matched, `I(s) d a(i ↦ j)` is the sum over the points `w` strictly between `i` and `j` of
-`I(s) a(w ↦ j) a(i ↦ w)`. The term of `w` vanishes unless the chord starts at a pair of `s`, ends
-at a pair outside `s`, and the pair of `w` lies in `s` other than that of `i`. -/
+/-- *The differential of a chord after an idempotent.* For a chord $`i \mapsto j` whose ends are not
+matched, $`I(s) d a(i \mapsto j)` is the sum over the points $`w` strictly between {lean}`i` and
+{lean}`j` of $`I(s) a(w \mapsto j) a(i \mapsto w)`. The term of $`w` vanishes unless the chord
+starts at a pair of {lean}`s`, ends at a pair outside {lean}`s`, and the pair of $`w` lies in
+{lean}`s` other than that of {lean}`i`. -/
 theorem matchedIdem_mul_differential_chordElement_single [CharP R 2] (s : Finset β) {i j : α}
     (h : i < j) (hij : M i ≠ M j) :
     matchedIdem R M s * differential R α (chordElement R M (single i j h.le)) =
@@ -337,8 +348,8 @@ section Subalgebra
 variable (R : Type*) {α β : Type*} [CommSemiring R] [LinearOrder α] [Fintype α] [DecidableEq β]
   [Fintype β] (M : α → β)
 
-/-- The element `a(i ↦ j)` of a chord from `i` up to `j`, as an element of the algebra of the
-matching, and zero unless `i < j`. -/
+/-- The element $`a(i \mapsto j)` of a chord from {lean}`i` up to {lean}`j`, as an element of the
+algebra of the matching, and zero unless $`i < j`. -/
 def matchedChord (i j : α) : matchedSubalgebra R M :=
   if h : i < j then
     ⟨chordElement R M (single i j h.le),
@@ -347,31 +358,33 @@ def matchedChord (i j : α) : matchedSubalgebra R M :=
 
 variable {R M}
 
-/-- For `i < j`, `matchedChord R M i j` is the element `a(i ↦ j)` of the single strand. -/
+/-- For $`i < j`, {lean}`matchedChord R M i j` is the element $`a(i \mapsto j)` of the single
+strand. -/
 theorem coe_matchedChord_of_lt {i j : α} (h : i < j) :
     (matchedChord R M i j : StrandsAlgebra R α) = chordElement R M (single i j h.le) := by
   rw [matchedChord, dite_eq_left h]
 
-/-- There is no chord from `i` up to `j` unless `i < j`. -/
+/-- There is no chord from {lean}`i` up to {lean}`j` unless $`i < j`. -/
 theorem matchedChord_of_not_lt {i j : α} (h : ¬i < j) : matchedChord R M i j = 0 := by
   rw [matchedChord, dite_eq_right h]
 
-/-- The product of the chords from `i` up to `j` and from `i'` up to `j'` vanishes unless `i < j`
-and `i' < j'`. -/
+/-- The product of the chords from {lean}`i` up to {lean}`j` and from {lean}`i'` up to {lean}`j'`
+vanishes unless $`i < j` and $`i' < j'`. -/
 theorem matchedChord_mul_matchedChord_eq_zero {i j i' j' : α} (h : ¬(i < j ∧ i' < j')) :
     matchedChord R M i j * matchedChord R M i' j' = 0 := by
   rcases not_and_or.1 h with h | h
   · rw [matchedChord_of_not_lt h, zero_mul]
   · rw [matchedChord_of_not_lt h, mul_zero]
 
-/-- The chord from `j` up to `i` of the reversed order is the rotation `-ξ = ξ.reverse` of the
-chord `ξ` from `i` up to `j`, as in `TauCeti.StrandsAlgebra.isBoundaryMonotoneStep_reverse_iff`. -/
+/-- The chord from {lean}`j` up to {lean}`i` of the reversed order is the rotation
+$`-\xi = \operatorname{reverse}(\xi)` of the chord $`\xi` from {lean}`i` up to {lean}`j`, as in
+{name}`TauCeti.StrandsAlgebra.isBoundaryMonotoneStep_reverse_iff`. -/
 theorem coe_matchedChord_toDual {i j : α} (h : i < j) :
     (matchedChord R (M ∘ ofDual) (toDual j) (toDual i) : StrandsAlgebra R αᵒᵈ) =
       chordElement R (M ∘ ofDual) (single i j h.le).reverse := by
   rw [coe_matchedChord_of_lt (α := αᵒᵈ) (toDual_lt_toDual.2 h), reverse_single]
 
-/-- `I(s) a(i ↦ j)` for a chord `i < j`. -/
+/-- $`I(s) a(i \mapsto j)` for a chord $`i < j`. -/
 theorem coe_matchedSubalgebraIdem_mul_matchedChord {s : Finset β} {i j : α} (h : i < j) :
     ((matchedSubalgebraIdem R M s * matchedChord R M i j : matchedSubalgebra R M) :
         StrandsAlgebra R α) =
@@ -381,8 +394,8 @@ theorem coe_matchedSubalgebraIdem_mul_matchedChord {s : Finset β} {i j : α} (h
   rw [MulMemClass.coe_mul, coe_matchedSubalgebraIdem, coe_matchedChord_of_lt h,
     matchedIdem_mul_chordElement_single s h]
 
-/-- `I(s) a(i ↦ j)` vanishes unless `i < j`, the chord starts at a pair of `s` and ends at a pair
-which is not among the others. -/
+/-- $`I(s) a(i \mapsto j)` vanishes unless $`i < j`, the chord starts at a pair of {lean}`s` and
+ends at a pair which is not among the others. -/
 theorem matchedSubalgebraIdem_mul_matchedChord_eq_zero {s : Finset β} {i j : α}
     (h : ¬(i < j ∧ M i ∈ s ∧ M j ∉ s.erase (M i))) :
     matchedSubalgebraIdem R M s * matchedChord R M i j = 0 := by
@@ -392,8 +405,8 @@ theorem matchedSubalgebraIdem_mul_matchedChord_eq_zero {s : Finset β} {i j : α
       ZeroMemClass.coe_zero]
   · rw [matchedChord_of_not_lt hij, mul_zero]
 
-/-- The right idempotent of `I(s) a(i ↦ j)` is that of `s` with the pair of `i` replaced by that of
-`j`. -/
+/-- The right idempotent of $`I(s) a(i \mapsto j)` is that of {lean}`s` with the pair of {lean}`i`
+replaced by that of {lean}`j`. -/
 theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedSubalgebraIdem (s : Finset β)
     (i j : α) :
     matchedSubalgebraIdem R M s * matchedChord R M i j *
@@ -408,7 +421,7 @@ theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedSubalgebraIdem (s : Fi
     simpa [coe_matchedChord_of_lt hij] using this
   · rw [matchedChord_of_not_lt hij, mul_zero, zero_mul]
 
-/-- **Abutting chords concatenate after an idempotent**, unless a horizontal strand of `I(s)` sits
+/-- *Abutting chords concatenate after an idempotent*, unless a horizontal strand of $`I(s)` sits
 over the pair of the common point. -/
 theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord (s : Finset β) {i w j : α}
     (hiw : i < w) (hwj : w < j) :
@@ -421,7 +434,7 @@ theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord (s : Finset β) 
     simpa [coe_matchedChord_of_lt hiw, coe_matchedChord_of_lt hwj,
       coe_matchedChord_of_lt (hiw.trans hwj)] using this
 
-/-- Two chords `i ↦ j` and `i' ↦ j'` with `j ≠ i'` after an idempotent. -/
+/-- Two chords $`i \mapsto j` and $`i' \mapsto j'` with $`j \ne i'` after an idempotent. -/
 theorem coe_matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord_of_ne (s : Finset β)
     {i j i' j' : α} (h : i < j) (h' : i' < j') (hji : j ≠ i') :
     ((matchedSubalgebraIdem R M s * matchedChord R M i j * matchedChord R M i' j' :
@@ -437,8 +450,8 @@ theorem coe_matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord_of_ne (s : F
     coe_matchedChord_of_lt h, coe_matchedChord_of_lt h',
     matchedIdem_mul_chordElement_single_mul_chordElement_single_of_ne s h h' hji]
 
-/-- **Two chords from the same point vanish after an idempotent**: after `I(s) a(i ↦ j)`, no
-horizontal strand sits at `i`, so the chord `i ↦ j'` cannot follow. -/
+/-- *Two chords from the same point vanish after an idempotent*: after $`I(s) a(i \mapsto j)`, no
+horizontal strand sits at {lean}`i`, so the chord $`i \mapsto j'` cannot follow. -/
 theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord_eq_zero (s : Finset β)
     (i j j' : α) :
     matchedSubalgebraIdem R M s * matchedChord R M i j * matchedChord R M i j' = 0 := by
@@ -450,9 +463,9 @@ theorem matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord_eq_zero (s : Fin
     · rw [matchedChord_of_not_lt h', mul_zero]
   · rw [matchedChord_of_not_lt h, mul_zero, zero_mul]
 
-/-- **The differential of a chord after an idempotent**: `I(s) d a(i ↦ j)` is the sum of the
-products `I(s) a(w ↦ j) a(i ↦ w)` over the points `w`, unless the ends of the chord are matched and
-its pair lies in `s`. -/
+/-- *The differential of a chord after an idempotent*: $`I(s) d a(i \mapsto j)` is the sum of the
+products $`I(s) a(w \mapsto j) a(i \mapsto w)` over the points $`w`, unless the ends of the chord
+are matched and its pair lies in {lean}`s`. -/
 theorem matchedSubalgebraIdem_mul_matchedDifferential_matchedChord [CharP R 2] {s : Finset β}
     {i j : α} (h : ¬(M i ∈ s ∧ M j = M i)) :
     matchedSubalgebraIdem R M s * matchedDifferential R M (matchedChord R M i j) =

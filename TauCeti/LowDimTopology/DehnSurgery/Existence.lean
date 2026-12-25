@@ -9,55 +9,63 @@ public import Mathlib.Data.Fintype.Shrink
 public import TauCeti.LowDimTopology.DehnSurgery.Link.Filling
 public import TauCeti.LowDimTopology.DehnSurgery.Uniqueness
 public import TauCeti.Topology.CWComplex.Abstract.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Dehn fillings
 
-A Dehn filling of a knot exterior `E` along a slope `s` (`TauCeti.DehnFilling h s Y`) is recorded
-inside the filled space `Y`. This file constructs such a space for every slope, and likewise for
-the exteriors of links with finitely many components (`TauCeti.LinkDehnFilling`). So every Dehn
-surgery on a knot, or on a link with finitely many components (such as the rational surgeries
-on links in `S³`, `TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope`), exists.
+A Dehn filling of a knot exterior $`E` along a slope $`s` ({name}`TauCeti.DehnFilling` of $`h`, $`s`
+and $`Y`) is recorded inside the filled space $`Y`. This file constructs such a space for every
+slope, and likewise for the exteriors of links with finitely many components
+({name}`TauCeti.LinkDehnFilling`). So every Dehn surgery on a knot, or on a link with finitely many
+components (such as the rational surgeries on links in $`S^3`,
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Link.Surgery")}`TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope`),
+exists.
 
-The filled space is the space obtained from the exterior by attaching solid tori `V = D² × S¹`
-along homeomorphisms `g` of their boundary tori: the pushout in `TopCat` of the boundary
-inclusions `S¹ × S¹ → D² × S¹` and of the parametrized boundary tori of the exterior, precomposed
-with the gluings (`TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace`,
-`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace`). Its properties are those of the
-cobase change of a closed embedding in `TopCat`:
+The filled space is the space obtained from the exterior by attaching solid tori
+$`V = D^2 \times S^1` along homeomorphisms $`g` of their boundary tori: the pushout in
+{name}`TopCat` of the boundary inclusions $`S^1 \times S^1 \to D^2 \times S^1` and of the
+parametrized boundary tori of the exterior, precomposed with the gluings
+({forward}`TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace`,
+{forward}`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace`). Its properties are those of
+the cobase change of a closed embedding in {name}`TopCat`:
 
 * both maps into the pushout are closed embeddings
-  (`TauCeti.TopCat.isClosedEmbedding_of_isPushout`), the boundary torus of the exterior and the
-  boundary tori of the solid tori being compact and embedded;
-* the pushout is Hausdorff, as an attachment of cells `D² × S¹` along their boundary tori
-  (`HomotopicalAlgebra.AttachCells.t2Space`), since the boundary inclusion extends disjoint open
-  sets (`TauCeti.SolidTorus.extendsDisjointOpens_boundaryInclusion`);
+  ({name}`TauCeti.TopCat.isClosedEmbedding_of_isPushout`), the boundary torus of the exterior and
+  the boundary tori of the solid tori being compact and embedded;
+* the pushout is Hausdorff, as an attachment of cells $`D^2 \times S^1` along their boundary tori
+  ({name}`HomotopicalAlgebra.AttachCells.t2Space`), since the boundary inclusion extends disjoint
+  open sets ({name}`TauCeti.SolidTorus.extendsDisjointOpens_boundaryInclusion`);
 * it is compact when the ambient space is.
 
 Every slope is the filling slope of a gluing induced by an invertible integral matrix
-(`TauCeti.IsSolidTorusNeighborhood.exists_fillingSlope_torusHomeomorph_eq`): a primitive class
-with coordinates `(p, q)` extends to a basis, by a matrix `[[p, -b], [q, a]]` with `a p + b q = 1`.
+({name}`TauCeti.IsSolidTorusNeighborhood.exists_fillingSlope_torusHomeomorph_eq`): a primitive class
+with coordinates $`(p, q)` extends to a basis, by a matrix $`[[p, -b], [q, a]]` with
+$`ap + bq = 1`.
 
 ## Main definitions
 
-* `TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace h g`: the knot exterior with a solid torus
-  attached along the gluing `g`.
-* `TauCeti.IsSolidTorusNeighborhood.dehnFillingOfGluing h g`: the Dehn filling of the knot exterior
-  in that space, along the filling slope of `g`.
-* `TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace h g`,
-  `TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingOfGluing h g`: the same for the exterior of
-  a link with finitely many components, with one gluing `g i` for each component.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace` of $`h` and $`g`: the knot exterior
+  with a solid torus attached along the gluing $`g`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.dehnFillingOfGluing` of $`h` and $`g`: the Dehn filling
+  of the knot exterior in that space, along the filling slope of $`g`.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace` and
+  {forward}`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingOfGluing` of $`h` and $`g`: the same
+  for the exterior of a link with finitely many components, with one gluing $`g(i)` for each
+  component.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.exists_dehnFilling`: a knot exterior has a Dehn filling along
-  every slope.
-* `TauCeti.IsSolidTorusLinkNeighborhood.exists_linkDehnFilling`: the exterior of a link with
-  finitely many components has a Dehn filling along every family of slopes.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.exists_dehnFilling`: a knot exterior has a Dehn filling
+  along every slope.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.exists_linkDehnFilling`: the exterior of a link
+  with finitely many components has a Dehn filling along every family of slopes.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (Dehn
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (Dehn
   surgery: a solid torus is sewn to each boundary torus of the exterior, its meridian going to the
   chosen slope).
 -/
@@ -76,7 +84,8 @@ section Attach
 
 variable {ι : Type} {E : Type} [TopologicalSpace E]
 
-/-- The boundary inclusion `S¹ × S¹ → D² × S¹` of a solid torus, as a map of `TopCat`. -/
+/-- The boundary inclusion $`S^1 \times S^1 \to D^2 \times S^1` of a solid torus, as a map of
+{name}`TopCat`. -/
 private abbrev boundaryInclusionHom : TopCat.of (Circle × Circle) ⟶ TopCat.of SolidTorus :=
   TopCat.ofHom SolidTorus.boundaryInclusionContinuousMap
 
@@ -85,19 +94,22 @@ private theorem isClosedEmbedding_boundaryInclusionHom :
   boundaryInclusionHom.hom.continuous.isClosedEmbedding
     SolidTorus.isEmbedding_boundaryInclusion.injective
 
-/-- The boundary inclusions `S¹ × S¹ → D² × S¹` of a family of solid tori, as a map of `TopCat`. -/
+/-- The boundary inclusions $`S^1 \times S^1 \to D^2 \times S^1` of a family of solid tori, as a map
+of {name}`TopCat`. -/
 private def sigmaBoundaryInclusion (ι : Type) :
     TopCat.of (Σ _ : ι, Circle × Circle) ⟶ TopCat.of (Σ _ : ι, SolidTorus) :=
   TopCat.ofHom ⟨Sigma.map id fun _ ↦ SolidTorus.boundaryInclusion,
     Continuous.sigma_map fun _ ↦ SolidTorus.isEmbedding_boundaryInclusion.continuous⟩
 
-/-- Attaching maps `e i` of the boundary tori of a family of solid tori, as a map of `TopCat`. -/
+/-- Attaching maps $`e(i)` of the boundary tori of a family of solid tori, as a map of
+{name}`TopCat`.
+-/
 private def sigmaAttach (e : ι → C(Circle × Circle, E)) :
     TopCat.of (Σ _ : ι, Circle × Circle) ⟶ TopCat.of E :=
   TopCat.ofHom ⟨fun p ↦ e p.1 p.2, continuous_sigma fun i ↦ (e i).continuous⟩
 
-/-- The space obtained from `E` by attaching a solid torus along the map `e i` of its boundary
-torus, for every `i`. -/
+/-- The space obtained from {lean}`E` by attaching a solid torus along the map $`e(i)` of its
+boundary torus, for every $`i`. -/
 private abbrev attach (e : ι → C(Circle × Circle, E)) : TopCat :=
   pushout (sigmaAttach e) (sigmaBoundaryInclusion ι)
 
@@ -121,8 +133,8 @@ private theorem inl_apply_eq_inr (e : ι → C(Circle × Circle, E)) (i : ι) (q
       pushout.inr (sigmaAttach e) (sigmaBoundaryInclusion ι) ⟨i, SolidTorus.boundaryInclusion q⟩ :=
   ConcreteCategory.congr_hom (isPushout_attach e).w ⟨i, q⟩
 
-/-- When the attaching maps are jointly injective, a point of `E` and a point of a solid torus are
-identified exactly when the latter is a point of the boundary torus attached to the former. -/
+/-- When the attaching maps are jointly injective, a point of {lean}`E` and a point of a solid torus
+are identified exactly when the latter is a point of the boundary torus attached to the former. -/
 private theorem inl_eq_inr_iff {e : ι → C(Circle × Circle, E)}
     (he : Injective fun p : Σ _ : ι, Circle × Circle ↦ e p.1 p.2) (x : E)
     (p : Σ _ : ι, SolidTorus) :
@@ -133,8 +145,8 @@ private theorem inl_eq_inr_iff {e : ι → C(Circle × Circle, E)}
   Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
     ((forget TopCat).map_isPushout (isPushout_attach e)).isColimit he x p
 
-/-- The space obtained by attaching solid tori to `E` along the maps `e i`, as an attachment of
-cells `D² × S¹` along their boundary tori. -/
+/-- The space obtained by attaching solid tori to {lean}`E` along the maps $`e(i)`, as an attachment
+of cells $`D^2 \times S^1` along their boundary tori. -/
 private def attachCells (e : ι → C(Circle × Circle, E)) :
     HomotopicalAlgebra.AttachCells.{0} (fun _ : Unit ↦ boundaryInclusionHom)
       (pushout.inl (sigmaAttach e) (sigmaBoundaryInclusion ι)) where
@@ -200,9 +212,9 @@ namespace IsSolidTorusNeighborhood
 
 variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : SolidTorus → X}
 
-/-- The attaching map of the filling solid torus of a knot exterior along a gluing `g`: the point
-`q` of the boundary torus of the solid torus goes to the point `Φ (g q)` of the boundary torus of
-the exterior. -/
+/-- The attaching map of the filling solid torus of a knot exterior along a gluing {lean}`g`: the
+point $`q` of the boundary torus of the solid torus goes to the point $`\Phi(g(q))` of the boundary
+torus of the exterior. -/
 private def fillingAttach (h : IsSolidTorusNeighborhood f Φ)
     (g : Circle × Circle ≃ₜ Circle × Circle) : Unit → C(Circle × Circle, knotExterior (Φ := Φ)) :=
   fun _ ↦ ⟨h.exteriorBoundaryInclusion ∘ g,
@@ -216,10 +228,10 @@ private theorem injective_fillingAttach (h : IsSolidTorusNeighborhood f Φ)
   obtain rfl := g.injective (h.exteriorBoundaryInclusion_injective hq)
   rfl
 
-/-- **The Dehn filling space** of a knot exterior along a gluing `g` of the boundary tori: the
-exterior with a solid torus `D² × S¹` attached, the point `q` of the boundary torus of the solid
-torus being identified with the point `Φ (g q)` of the boundary torus of the exterior. The Dehn
-filling it carries is `TauCeti.IsSolidTorusNeighborhood.dehnFillingOfGluing`. -/
+/-- *The Dehn filling space* of a knot exterior along a gluing {lean}`g` of the boundary tori: the
+exterior with a solid torus $`D^2 \times S^1` attached, the point $`q` of the boundary torus of the
+solid torus being identified with the point $`\Phi(g(q))` of the boundary torus of the exterior. The
+Dehn filling it carries is {forward}`TauCeti.IsSolidTorusNeighborhood.dehnFillingOfGluing`. -/
 def dehnFillingSpace (h : IsSolidTorusNeighborhood f Φ) (g : Circle × Circle ≃ₜ Circle × Circle) :
     TopCat :=
   attach (h.fillingAttach g)
@@ -235,9 +247,9 @@ instance [CompactSpace X] (h : IsSolidTorusNeighborhood f Φ)
   have : CompactSpace (knotExterior (Φ := Φ)) := isCompact_iff_compactSpace.1 h.isCompact_exterior
   compactSpace_attach (h.fillingAttach g)
 
-/-- **The Dehn filling along a gluing.** The knot exterior and the solid torus are closed subsets
-of the Dehn filling space `TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace h g`, glued along
-`g`, so that space is a Dehn filling of the exterior along the filling slope of `g`. -/
+/-- *The Dehn filling along a gluing.* The knot exterior and the solid torus are closed subsets
+of the Dehn filling space {lean}`TauCeti.IsSolidTorusNeighborhood.dehnFillingSpace h g`, glued along
+{lean}`g`, so that space is a Dehn filling of the exterior along the filling slope of {lean}`g`. -/
 def dehnFillingOfGluing (h : IsSolidTorusNeighborhood f Φ)
     (g : Circle × Circle ≃ₜ Circle × Circle) :
     DehnFilling h (h.fillingSlope g) (h.dehnFillingSpace g) where
@@ -269,7 +281,7 @@ theorem dehnFillingOfGluing_gluing (h : IsSolidTorusNeighborhood f Φ)
     (g : Circle × Circle ≃ₜ Circle × Circle) : (h.dehnFillingOfGluing g).gluing = g :=
   (rfl)
 
-/-- **Existence of Dehn fillings.** A knot exterior has a Dehn filling along every slope, with a
+/-- *Existence of Dehn fillings.* A knot exterior has a Dehn filling along every slope, with a
 gluing induced by an invertible integral matrix. -/
 theorem exists_dehnFilling (h : IsSolidTorusNeighborhood f Φ) (s : Slope h.framedBoundaryTorus.H) :
     ∃ A : GL (Fin 2) ℤ, Nonempty (DehnFilling h s (h.dehnFillingSpace A.torusHomeomorph)) := by
@@ -289,9 +301,10 @@ section Small
 
 variable [Small.{0} ι]
 
-/-- The attaching maps of the filling solid tori of a link exterior along gluings `g i`, indexed by
-a copy `Shrink.{0} ι` of the components in `Type`: the point `q` of the boundary torus of the
-`i`-th solid torus goes to the point `Φ i (g i q)` of the `i`-th boundary torus of the exterior. -/
+/-- The attaching maps of the filling solid tori of a link exterior along gluings $`g(i)`, indexed
+by a copy {lean}`Shrink.{0} ι` of the components in {lean}`Type`: the point $`q` of the boundary
+torus of the $`i`-th solid torus goes to the point $`\Phi(i, g(i, q))` of the $`i`-th boundary torus
+of the exterior. -/
 private def fillingAttach (h : IsSolidTorusLinkNeighborhood f Φ)
     (g : ι → Circle × Circle ≃ₜ Circle × Circle) :
     Shrink.{0} ι → C(Circle × Circle, linkExterior Φ) :=
@@ -324,11 +337,11 @@ private theorem injective_fillingAttach (h : IsSolidTorusLinkNeighborhood f Φ)
   obtain rfl := (g i).injective (h.exteriorBoundaryInclusion_injective i hq)
   rfl
 
-/-- **The Dehn filling space** of the exterior of a link with finitely many components along
-gluings `g i` of the boundary tori: the exterior with a solid torus `D² × S¹` attached for each
-component `i`, the point `q` of its boundary torus being identified with the point `Φ i (g i q)`
-of the `i`-th boundary torus of the exterior. The Dehn filling it carries is
-`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingOfGluing`. -/
+/-- *The Dehn filling space* of the exterior of a link with finitely many components along gluings
+$`g(i)` of the boundary tori: the exterior with a solid torus $`D^2 \times S^1` attached for each
+component $`i`, the point $`q` of its boundary torus being identified with the point
+$`\Phi(i, g(i, q))` of the $`i`-th boundary torus of the exterior. The Dehn filling it carries is
+{forward}`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingOfGluing`. -/
 def linkDehnFillingSpace (h : IsSolidTorusLinkNeighborhood f Φ)
     (g : ι → Circle × Circle ≃ₜ Circle × Circle) : TopCat :=
   attach (h.fillingAttach g)
@@ -349,10 +362,11 @@ instance [CompactSpace X] (h : IsSolidTorusLinkNeighborhood f Φ)
   have : CompactSpace (linkExterior Φ) := isCompact_iff_compactSpace.1 h.isCompact_linkExterior
   compactSpace_attach (h.fillingAttach g)
 
-/-- **The Dehn filling of a link exterior along gluings.** The link exterior and the solid tori are
-closed subsets of the Dehn filling space `TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace
-h g`, the `i`-th solid torus being glued along `g i`, so that space is a Dehn filling of the
-exterior along the filling slopes of the `g i`. -/
+/-- *The Dehn filling of a link exterior along gluings.* The link exterior and the solid tori are
+closed subsets of the Dehn filling space
+{lean}`TauCeti.IsSolidTorusLinkNeighborhood.linkDehnFillingSpace h g`, the $`i`-th solid torus being
+glued along $`g(i)`, so that space is a Dehn filling of the exterior along the filling slopes of the
+$`g(i)`. -/
 def linkDehnFillingOfGluing (h : IsSolidTorusLinkNeighborhood f Φ)
     (g : ι → Circle × Circle ≃ₜ Circle × Circle) :
     LinkDehnFilling h (fun i ↦ (h.neighborhood i).fillingSlope (g i))
@@ -396,10 +410,12 @@ theorem linkDehnFillingOfGluing_gluing (h : IsSolidTorusLinkNeighborhood f Φ)
     (g : ι → Circle × Circle ≃ₜ Circle × Circle) : (h.linkDehnFillingOfGluing g).gluing = g :=
   (rfl)
 
-/-- **Existence of Dehn fillings of link exteriors.** The exterior of a link with finitely many
-components has a Dehn filling along every family of slopes, one on each boundary torus, with
-gluings induced by invertible integral matrices. In particular every rational surgery on a link in
-`S³` with finitely many components (`TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope`) exists. -/
+/-- *Existence of Dehn fillings of link exteriors.* The exterior of a link with finitely many
+components has a Dehn filling along every family of slopes, one on each boundary torus, with gluings
+induced by invertible integral matrices. In particular every rational surgery on a link in $`S^3`
+with finitely many components
+({name (scope := "TauCeti.LowDimTopology.DehnSurgery.Link.Surgery")}`TauCeti.IsSolidTorusLinkNeighborhood.surgerySlope`)
+exists. -/
 theorem exists_linkDehnFilling (h : IsSolidTorusLinkNeighborhood f Φ)
     (s : ∀ i, Slope (h.neighborhood i).framedBoundaryTorus.H) :
     ∃ A : ι → GL (Fin 2) ℤ,

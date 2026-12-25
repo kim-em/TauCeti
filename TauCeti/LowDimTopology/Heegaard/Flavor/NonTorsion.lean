@@ -8,79 +8,102 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bottom of the tower and the non-torsion degrees of `HF⁻`
+# The bottom of the tower and the non-torsion degrees of $`\mathit{HF}^-`
 
-Let `H` be a Heegaard diagram, given by its region incidence data `TauCeti.HeegaardRegionSystem`,
-whose combinatorial minus differential squares to zero, let `gr` be a Maslov grading of its
-generators, and let `c` be an `ε`-class of generators (on an actual diagram, a spin^c structure
-`s`). The correction term `d(Y, s)` is defined through `HF⁺(c)`, as the bottom of the image of
-`HF^∞(c)`; this file reads it off `HF⁻(c)` instead, as the top degree of a class of `HF⁻(c)` that
-no power of `U` kills, when `HF⁻(c)` has rank one over `(ZMod 2)[U]`, as for a rational homology
-sphere.
+Let $`H` be a Heegaard diagram, given by its region incidence data
+{name}`TauCeti.HeegaardRegionSystem`, whose combinatorial minus differential squares to zero, let
+$`\operatorname{gr}` be a Maslov grading of its generators, and let $`c` be an $`\varepsilon`-class
+of generators (on an actual diagram, a spin^c structure $`s`). The correction term $`d(Y, s)` is
+defined through $`\mathit{HF}^+(c)`, as the bottom of the image of $`\mathit{HF}^\infty(c)`; this
+file reads it off $`\mathit{HF}^-(c)` instead, as the top degree of a class of $`\mathit{HF}^-(c)`
+that no power of $`U` kills, when $`\mathit{HF}^-(c)` has rank one over $`(\mathbb{Z}/2)[U]`, as for
+a rational homology sphere.
 
-* **The non-torsion degrees.** `IsMaslovGrading.epsilonNonTorsionDegrees` is the set of degrees
-  of the homogeneous classes of `HF⁻(c)` killed by no power of `U`; these are the classes with
-  nonzero image in `HF^∞`
-  (`IsMaslovGrading.mem_epsilonNonTorsionDegrees_iff_minusToInfinity_ne_zero`).
-* **The tower of a class of rank one.** When `HF⁻(c)` has rank one, the degrees of the tower of
-  `c` are exactly `epsilonTowerBottom + 2 k`, `k : ℕ`
-  (`IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`, in
-  `TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`), and a nonzero class of the tower killed
-  by `U ^ N` has degree `epsilonTowerBottom + 2 k` with `k < N`
-  (`IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul`).
-* **Degrees of `HF⁻(c)`.** If `U` kills the bottom class `y = π(b)`, then `U b` comes from `HF⁻(c)`
-  and gives a class of degree `epsilonTowerBottom - 2` that no power of `U` kills. Conversely, a
-  homogeneous class `a` of `HF⁻(c)` no power of `U` kills is `U ^ N b` for a class `b` of `HF^∞(c)`
-  whose degree is too large to come from `HF⁻`, as the degrees of `HF⁻` are bounded above; the
-  image of `b` is then a nonzero class of the tower killed by `U ^ N`. The first argument only needs
-  `HF⁻(c)` to have positive rank
-  (`IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees`). So in rank one the
-  non-torsion degrees are exactly `epsilonTowerBottom - 2 - 2 k`
-  (`IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one`), and
-  `epsilonTowerBottom - 2` is the greatest of them
-  (`IsMaslovGrading.isGreatest_epsilonNonTorsionDegrees`).
+* *The non-torsion degrees.*
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonNonTorsionDegrees)}`IsMaslovGrading.epsilonNonTorsionDegrees`
+  is the set of degrees of the homogeneous classes of $`\mathit{HF}^-(c)` killed by no power of
+  $`U`; these are the classes with nonzero image in $`\mathit{HF}^\infty`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_epsilonNonTorsionDegrees_iff_minusToInfinity_ne_zero)}`IsMaslovGrading.mem_epsilonNonTorsionDegrees_iff_minusToInfinity_ne_zero`).
+* *The tower of a class of rank one.* When $`\mathit{HF}^-(c)` has rank one, the degrees of the
+  tower of $`c` are exactly
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`+ 2k`, $`k : \mathbb{N}`
+  ({name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one)}`IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`,
+  in {module}`TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`), and a nonzero class of the
+  tower killed by $`U^N` has degree
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`+ 2k` with $`k < N`
+  ({name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul)}`IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul`).
+* *Degrees of $`\mathit{HF}^-(c)`.* If $`U` kills the bottom class $`y = \pi(b)`, then $`U b` comes
+  from $`\mathit{HF}^-(c)` and gives a class of degree
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`- 2` that no power of $`U` kills. Conversely, a homogeneous class $`a` of $`\mathit{HF}^-(c)` no
+  power of $`U` kills is $`U^N b` for a class $`b` of $`\mathit{HF}^\infty(c)` whose degree is too
+  large to come from $`\mathit{HF}^-`, as the degrees of $`\mathit{HF}^-` are bounded above; the
+  image of $`b` is then a nonzero class of the tower killed by $`U^N`. The first argument only needs
+  $`\mathit{HF}^-(c)` to have positive rank
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees)}`IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees`).
+  So in rank one the non-torsion degrees are exactly
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`- 2 - 2k`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one)}`IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one`),
+  and
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`- 2` is the greatest of them
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.isGreatest_epsilonNonTorsionDegrees)}`IsMaslovGrading.isGreatest_epsilonNonTorsionDegrees`).
 
-In the conventions of Ozsváth and Szabó the least degree of the tower is `epsilonTowerBottom - 2`
-(see `TauCeti.LowDimTopology.Heegaard.Flavor.Tower`), so `d(Y, s)` is the greatest degree of a
-class of `HF⁻(c)` that is not `U`-torsion, for the `HF⁻` of this library, whose `CF⁻` is spanned by
-the chains `U ^ k x` with `k ≥ 0`. Ozsváth and Szabó's `CF⁻` is spanned by those with `k > 0`
-instead, and multiplication by `U` identifies the two, lowering degrees by two; so in their
-conventions `d(Y, s)` is two more than the greatest degree of a class of `HF⁻(Y, s)` that is not
-`U`-torsion. For `S³`, `d(S³) = 0`, while their `HF⁻(S³)` has its top class in degree `-2`. In this
-form the correction term is computed from `HF⁻`, which is the side that the duality between
-`HF⁺(-Y)` and `HF⁻(Y)` pairs with `HF⁺(-Y)`.
+In the conventions of Ozsváth and Szabó the least degree of the tower is
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2` (see {module}`TauCeti.LowDimTopology.Heegaard.Flavor.Tower`), so $`d(Y, s)` is the greatest
+degree of a class of $`\mathit{HF}^-(c)` that is not $`U`-torsion, for the $`\mathit{HF}^-` of this
+library, whose $`\mathit{CF}^-` is spanned by the chains $`U^k x` with $`k \ge 0`. Ozsváth and
+Szabó's $`\mathit{CF}^-` is spanned by those with $`k > 0` instead, and multiplication by $`U`
+identifies the two, lowering degrees by two; so in their conventions $`d(Y, s)` is two more than the
+greatest degree of a class of $`\mathit{HF}^-(Y, s)` that is not $`U`-torsion. For $`S^3`,
+$`d(S^3) = 0`, while their $`\mathit{HF}^-(S^3)` has its top class in degree $`-2`. In this form the
+correction term is computed from $`\mathit{HF}^-`, which is the side that the duality between
+$`\mathit{HF}^+(-Y)` and $`\mathit{HF}^-(Y)` pairs with $`\mathit{HF}^+(-Y)`.
 
-The hypothesis of rank one is needed. For a graded module `(ZMod 2)[U] ⊕ (ZMod 2)[U]` with the
-units in degrees `0` and `-2`, the two towers of the cokernel of its localization start in degrees
-`2` and `0`, so their bottom is `0`, while the greatest non-torsion degree is `0`, not `-2`.
+The hypothesis of rank one is needed. For a graded module
+$`(\mathbb{Z}/2)[U] \oplus (\mathbb{Z}/2)[U]` with the units in degrees $`0` and $`-2`, the two
+towers of the cokernel of its localization start in degrees $`2` and $`0`, so their bottom is $`0`,
+while the greatest non-torsion degree is $`0`, not $`-2`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonNonTorsionDegrees`: the degrees of the
-  homogeneous classes of `HF⁻(c)` that no power of `U` kills.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonNonTorsionDegrees`: the degrees of
+  the homogeneous classes of $`\mathit{HF}^-(c)` that no power of $`U` kills.
 
 ## Main results
 
-* `IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees`: in positive rank,
-  `epsilonTowerBottom - 2` is a non-torsion degree of `HF⁻(c)`.
-* `IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one`: in rank one, the
-  non-torsion degrees of `HF⁻(c)` are `epsilonTowerBottom - 2 - 2 k`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isGreatest_epsilonNonTorsionDegrees` and
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_isGreatest`: in rank one,
-  the bottom of the tower is two more than the greatest non-torsion degree of `HF⁻(c)`.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees)}`IsMaslovGrading.epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees`:
+  in positive rank,
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`- 2` is a non-torsion degree of $`\mathit{HF}^-(c)`.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one)}`IsMaslovGrading.epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one`:
+  in rank one, the non-torsion degrees of $`\mathit{HF}^-(c)` are
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+  $`- 2 - 2k`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isGreatest_epsilonNonTorsionDegrees` and
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_isGreatest`: in
+  rank one, the bottom of the tower is two more than the greatest non-torsion degree of
+  $`\mathit{HF}^-(c)`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
   [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4, Definition 4.1 (the correction
-  term as the least degree of the image of `HF^∞(Y, s)` in `HF⁺(Y, s)`).
+  term as the least degree of the image of $`\mathit{HF}^\infty(Y, s)` in $`\mathit{HF}^+(Y, s)`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes `CF^∞`, `CF⁻`,
-  `CF⁺` and their long exact sequence).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes
+  $`\mathit{CF}^\infty`, $`\mathit{CF}^-`, $`\mathit{CF}^+` and their long exact sequence).
 -/
 
 public section
@@ -103,23 +126,25 @@ namespace IsMaslovGrading
 section NonTorsion
 
 variable (hd) in
-/-- The **non-torsion degrees of the `ε`-class `c`**: the degrees `q` of the homogeneous classes of
-the summand `HF⁻(c)` that no power of `U` kills. On a graded module over `(ZMod 2)[U]` on which `U`
-lowers the degree, these are the homogeneous classes that are not torsion. -/
+/-- The *non-torsion degrees of the $`\varepsilon`-class {lean}`c`*: the degrees $`q` of the
+homogeneous classes of the summand $`\mathit{HF}^-(c)` that no power of $`U` kills. On a graded
+module over $`(\mathbb{Z}/2)[U]` on which $`U` lowers the degree, these are the homogeneous classes
+that are not torsion. -/
 def epsilonNonTorsionDegrees (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) : Set ℚ :=
   {q | ∃ a ∈ (h.minusHomologyGrading hd).piece q, a ∈ H.minusHomologySummand hd c ∧
     ∀ k : ℕ, (X : (ZMod 2)[X]) ^ k • a ≠ 0}
 
-/-- A degree `q` is a non-torsion degree of `c` exactly when some class of `HF⁻(c)` of degree `q`
-is killed by no power of `U`. -/
+/-- A degree {lean}`q` is a non-torsion degree of {lean}`c` exactly when some class of
+$`\mathit{HF}^-(c)` of degree {lean}`q` is killed by no power of $`U`. -/
 theorem mem_epsilonNonTorsionDegrees_iff (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     {q : ℚ} :
     q ∈ h.epsilonNonTorsionDegrees hd c ↔ ∃ a ∈ (h.minusHomologyGrading hd).piece q,
       a ∈ H.minusHomologySummand hd c ∧ ∀ k : ℕ, (X : (ZMod 2)[X]) ^ k • a ≠ 0 :=
   Iff.rfl
 
-/-- A degree `q` is a non-torsion degree of `c` exactly when some class of `HF⁻(c)` of degree `q`
-has nonzero image in `HF^∞`, as the kernel of `HF⁻ → HF^∞` is the `U`-power torsion. -/
+/-- A degree {lean}`q` is a non-torsion degree of {lean}`c` exactly when some class of
+$`\mathit{HF}^-(c)` of degree {lean}`q` has nonzero image in $`\mathit{HF}^\infty`, as the kernel of
+$`\mathit{HF}^- \to \mathit{HF}^\infty` is the $`U`-power torsion. -/
 theorem mem_epsilonNonTorsionDegrees_iff_minusToInfinity_ne_zero (h : H.IsMaslovGrading χ gr)
     {c : H.EpsilonClass} {q : ℚ} :
     q ∈ h.epsilonNonTorsionDegrees hd c ↔ ∃ a ∈ (h.minusHomologyGrading hd).piece q,
@@ -132,11 +157,15 @@ section NonTorsionDegrees
 
 variable {c : H.EpsilonClass}
 
-/-- **In positive rank, `epsilonTowerBottom - 2` is a non-torsion degree of `c`.** If `HF⁻(c)` has
-positive rank, the tower of `c` is nonempty, and `U` kills a class `y = π(b)` at its bottom, with
-`b` in `HF^∞(c)` of the same degree; so `U b` comes from a class of `HF⁻(c)` of degree
-`epsilonTowerBottom - 2`, which no power of `U` kills since `U` acts injectively on `HF^∞` and
-`b ≠ 0`. -/
+/-- *In positive rank,
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2` is a non-torsion degree of {lean}`c`.* If $`\mathit{HF}^-(c)` has positive rank, the tower of
+{lean}`c` is nonempty, and $`U` kills a class $`y = \pi(b)` at its bottom, with $`b` in
+$`\mathit{HF}^\infty(c)` of the same degree; so $`U b` comes from a class of $`\mathit{HF}^-(c)` of
+degree
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2`, which no power of $`U` kills since $`U` acts injectively on $`\mathit{HF}^\infty` and
+$`b \ne 0`. -/
 theorem epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) ≠ 0) :
     h.epsilonTowerBottom hd c - 2 ∈ h.epsilonNonTorsionDegrees hd c := by
@@ -153,14 +182,17 @@ theorem epsilonTowerBottom_sub_two_mem_epsilonNonTorsionDegrees (h : H.IsMaslovG
     simp only [smul_zero, pow_succ, mul_smul, ← haX, ← map_smul, hk, map_zero]
   rw [hb0, map_zero]
 
-/-- **The non-torsion degrees of a class of rank one.** If `HF⁻(c)` has rank one, the degrees of
-the homogeneous classes of `HF⁻(c)` that no power of `U` kills are exactly
-`epsilonTowerBottom - 2 - 2 k` for `k : ℕ`.
+/-- *The non-torsion degrees of a class of rank one.* If $`\mathit{HF}^-(c)` has rank one, the
+degrees of the homogeneous classes of $`\mathit{HF}^-(c)` that no power of $`U` kills are exactly
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2 - 2k` for $`k : \mathbb{N}`.
 
-A class `a` of degree `p` no power of `U` kills has a nonzero image in `HF^∞(c)`, which is
-`U ^ N b` for a class `b` of `HF^∞(c)` of degree `p + 2 N`. For `N` large this degree exceeds those
-of `HF⁻`, so the image of `b` in `HF⁺` is a nonzero class of the tower killed by `U ^ N`, of degree
-`epsilonTowerBottom + 2 k` with `k < N`. -/
+A class $`a` of degree $`p` no power of $`U` kills has a nonzero image in $`\mathit{HF}^\infty(c)`,
+which is $`U^N b` for a class $`b` of $`\mathit{HF}^\infty(c)` of degree $`p + 2N`. For $`N` large
+this degree exceeds those of $`\mathit{HF}^-`, so the image of $`b` in $`\mathit{HF}^+` is a nonzero
+class of the tower killed by $`U^N`, of degree
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`+ 2k` with $`k < N`. -/
 theorem epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) :
     h.epsilonNonTorsionDegrees hd c =
@@ -198,9 +230,11 @@ theorem epsilonNonTorsionDegrees_eq_range_of_finrank_eq_one (h : H.IsMaslovGradi
     exact ⟨_, h.X_pow_smul_mem_minusHomologyGrading_piece ha k, Submodule.smul_mem _ _ hac,
       fun m hm => hat (m + k) (by rwa [pow_add, mul_smul])⟩
 
-/-- **The bottom of the tower is two more than the greatest non-torsion degree.** If `HF⁻(c)` has
-rank one, `epsilonTowerBottom - 2` is the greatest degree of a homogeneous class of `HF⁻(c)` that
-no power of `U` kills. -/
+/-- *The bottom of the tower is two more than the greatest non-torsion degree.* If
+$`\mathit{HF}^-(c)` has rank one,
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2` is the greatest degree of a homogeneous class of $`\mathit{HF}^-(c)` that no power of $`U`
+kills. -/
 theorem isGreatest_epsilonNonTorsionDegrees (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) :
     IsGreatest (h.epsilonNonTorsionDegrees hd c) (h.epsilonTowerBottom hd c - 2) := by
@@ -210,8 +244,9 @@ theorem isGreatest_epsilonNonTorsionDegrees (h : H.IsMaslovGrading χ gr)
   have : (0 : ℚ) ≤ k := k.cast_nonneg
   linarith
 
-/-- If `HF⁻(c)` has rank one and `m` is the greatest degree of a homogeneous class of `HF⁻(c)`
-that no power of `U` kills, the bottom of the tower of `c` is `m + 2`. -/
+/-- If $`\mathit{HF}^-(c)` has rank one and {lean}`m` is the greatest degree of a homogeneous class
+of $`\mathit{HF}^-(c)` that no power of $`U` kills, the bottom of the tower of {lean}`c` is
+$`m + 2`. -/
 theorem epsilonTowerBottom_eq_of_isGreatest (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) {m : ℚ}
     (hm : IsGreatest (h.epsilonNonTorsionDegrees hd c) m) : h.epsilonTowerBottom hd c = m + 2 := by

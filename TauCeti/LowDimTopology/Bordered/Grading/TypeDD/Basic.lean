@@ -12,93 +12,105 @@ public import TauCeti.LowDimTopology.Bordered.TypeDD
 public import TauCeti.RingTheory.TensorProduct.Grading
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Algebra.GradedMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gradings of type `DD` structures
+# Gradings of type $`DD` structures
 
-A type `DD` structure over differential algebras `(A, d_A)` and `(B, d_B)` is a type `D` structure
-over `A ⊗ B` with the differential `d_A ⊗ 1 + 1 ⊗ d_B` (`TauCeti.TypeDDStructure`). Following
-Lipshitz, Ozsváth and Thurston, when `A` is graded by a group `G_A` with a central element `l_A`
-and `B` by a group `G_B` with a central element `l_B`, each differential shifting degrees by its
-central element, `A ⊗ B` is graded by `G_A ×_λ G_B`, the quotient of `G_A × G_B` identifying
-`(l_A, 1)` with `(1, l_B)`. In that grading `d_A ⊗ 1 + 1 ⊗ d_B` has the single central degree
-`(l_A, 1)`, so the graded type `D` theory of `TauCeti.LowDimTopology.Bordered.Grading.Basic` applies
-to type `DD` structures: a type `DD` structure is graded by a set `U` with an action of
-`G_A × G_B`, and its structure map, morphisms and box tensor products are graded as for any type
-`D` structure, over the parts `TauCeti.tensorGradedPart Ag Bg l_A l_B` of `A ⊗ B` and with the
-central element `(l_A, 1)` (`TauCeti.mul_mem_tensorGradedPart`,
-`TauCeti.ungradedTensorDifferential_mem_tensorGradedPart`, `Set.center_prod`).
+A type $`DD` structure over differential algebras $`(A, d_A)` and $`(B, d_B)` is a type $`D`
+structure over $`A \otimes B` with the differential $`d_A \otimes 1 + 1 \otimes d_B`
+({name}`TauCeti.TypeDDStructure`). Following Lipshitz, Ozsváth and Thurston, when $`A` is graded by
+a group $`G_A` with a central element $`l_A` and $`B` by a group $`G_B` with a central element
+$`l_B`, each differential shifting degrees by its central element, $`A \otimes B` is graded by
+$`G_A \times_\lambda G_B`, the quotient of $`G_A \times G_B` identifying $`(l_A, 1)` with
+$`(1, l_B)`. In that grading $`d_A \otimes 1 + 1 \otimes d_B` has the single central degree
+$`(l_A, 1)`, so the graded type $`D` theory of
+{module}`TauCeti.LowDimTopology.Bordered.Grading.Basic` applies to type $`DD` structures: a type
+$`DD` structure is graded by a set $`U` with an action of $`G_A \times G_B`, and its structure map,
+morphisms and box tensor products are graded as for any type $`D` structure, over the parts
+$`\operatorname{tensorGradedPart}(Ag, Bg, l_A, l_B)` of $`A \otimes B` and with the central element
+$`(l_A, 1)` ({name}`TauCeti.mul_mem_tensorGradedPart`,
+{name}`TauCeti.ungradedTensorDifferential_mem_tensorGradedPart`, {name}`Set.center_prod`).
 
-This file grades the **exterior tensor product** `N ⊗ N'` of a type `D` structure `N` over `A` and
-a type `D` structure `N'` over `B` (`TauCeti.TypeDStructure.tensorProduct`), with coefficient
-matrix `δ ⊗ 1 + 1 ⊗ δ'`. If `N` is graded by a `G_A`-set `T` with structure map of degree `l_A` and
-`N'` by a `G_B`-set `T'` with structure map of degree `l_B`, then `N ⊗ N'` is graded by any
-`G_A × G_B`-set `U` receiving a map `π : T → T' → U` with
-`π (g • t) (h • t') = (g, h) • π t t'`, with structure map of degree `(l_A, 1)`
-(`TauCeti.TypeDStructure.tensorProductCoeff_mem_homogeneousMatrices`). The term `δ ⊗ 1` has degree
-`(l_A, 1)` and the term `1 ⊗ δ'` has degree `(1, l_B)`; these agree because the parts of `A ⊗ B`
-do not distinguish them (`TauCeti.homogeneousMatrices_tensorGradedPart_mul_left_eq`). The grading
-set `U` need not identify `(l_A, 1)` with `(1, l_B)`: for the regular sets `T = G_A` and
-`T' = G_B`, the pairing `π = Prod.mk` into the regular set `G_A × G_B` qualifies. Kronecker
-products `F ⊗ G` of homogeneous morphisms have the product degree
-(`TauCeti.kroneckerTMul_mem_homogeneousMatrices`).
+This file grades the *exterior tensor product* $`N \otimes N'` of a type $`D` structure $`N` over
+$`A` and a type $`D` structure $`N'` over $`B` ({name}`TauCeti.TypeDStructure.tensorProduct`), with
+coefficient matrix $`\delta \otimes 1 + 1 \otimes \delta'`. If $`N` is graded by a $`G_A`-set $`T`
+with structure map of degree $`l_A` and $`N'` by a $`G_B`-set $`T'` with structure map of degree
+$`l_B`, then $`N \otimes N'` is graded by any $`G_A \times G_B`-set $`U` receiving a map
+$`\pi : T \to T' \to U` with $`\pi (g \cdot t) (h \cdot t') = (g, h) \cdot \pi t t'`, with structure
+map of degree $`(l_A, 1)`
+({forward}`TauCeti.TypeDStructure.tensorProductCoeff_mem_homogeneousMatrices`). The term
+$`\delta \otimes 1` has degree $`(l_A, 1)` and the term $`1 \otimes \delta'` has degree $`(1, l_B)`;
+these agree because the parts of $`A \otimes B` do not distinguish them
+({name}`TauCeti.homogeneousMatrices_tensorGradedPart_mul_left_eq`). The grading set $`U` need not
+identify $`(l_A, 1)` with $`(1, l_B)`: for the regular sets $`T = G_A` and $`T' = G_B`, the pairing
+{forward_lean}`π = Prod.mk` into the regular set $`G_A \times G_B` qualifies. Kronecker products
+$`F \otimes G` of homogeneous morphisms have the product degree
+({name}`TauCeti.kroneckerTMul_mem_homogeneousMatrices`).
 
-It also grades the **box tensor product** `P ⊠ N` of a type `DA` bimodule `^B P_A` with a type
-`DD` structure `N` over `A` and `C` (`TauCeti.TypeDAStructure.boxTensorTypeDD`), which is the box
-tensor product of `N`, as a type `D` structure over `A ⊗ C`, with the extension `P ⊗ [I_C]` of `P`
-by the identity bimodule of `C` (`TauCeti.TypeDAStructure.rTensor`).
+It also grades the *box tensor product* $`P \boxtimes N` of a type $`DA` bimodule $`{}^B P_A` with a
+type $`DD` structure $`N` over $`A` and $`C` ({name}`TauCeti.TypeDAStructure.boxTensorTypeDD`),
+which is the box tensor product of $`N`, as a type $`D` structure over $`A \otimes C`, with the
+extension $`P \otimes [I_C]` of $`P` by the identity bimodule of $`C`
+({name}`TauCeti.TypeDAStructure.rTensor`).
 
-* **The extension `P ⊗ [I_C]`.** Let `P` be graded by a set `U` with a left action of `G_B` and a
-  right action of `G_A`, with differentials of degree `l`, where `u · l_A = l • u`
-  (`TauCeti.TypeDAStructure.IsGraded`). Its operations on pure tensors are
-  `δ¹(y ⊗ w, a₁ ⊗ c₁, …, aₙ ⊗ cₙ) = ∑ δ¹(y, a₁, …, aₙ) ⊗ ιC w * c₁ ⋯ cₙ * ιC w'`, so the `C` factor
-  has the product of the degrees of the `cᵢ`. Hence `P ⊗ [I_C]` is graded, over the gradings of
-  `A ⊗ C` and `B ⊗ C` by `G_A × G_C` and `G_B × G_C` identifying `(l_A, 1)` with `(1, l_C)` and
-  `(l, 1)` with `(1, l_C)`, with differentials of degree `(l, 1)`, by any set `U'` with a left
-  action of `G_B × G_C` and a right action of `G_A × G_C` receiving an equivariant map
-  `ρ : U → U'` on whose image the two actions of `G_C` agree
-  (`TauCeti.TypeDAStructure.IsGraded.rTensor`). An input of degree `g` in `A ⊗ C` is a sum of
-  pure tensors of degrees `(l_A ^ m, l_C ^ (-m)) g`; for inputs of the degrees
-  `(l_A ^ mᵢ, l_C ^ (-mᵢ)) gᵢ` the output degree is moved by `(l, l_C⁻¹) ^ (m₀ + ⋯ + mₙ₋₁)`,
-  which the grading of `B ⊗ C` does not see. For the identity bimodule of `A`, graded by `G_A`,
-  the map `g ↦ (g, 1)` into the regular `G_A × G_C`-biset qualifies
-  (`TauCeti.TypeDAStructure.isGraded_rTensor_identity`).
-* **The box tensor product `P ⊠ N`.** If `N` has structure map of degree `(l_A, 1)` for a grading
-  by a `G_A × G_C`-set `T_N`, the grading of `P ⊗ [I_C]` and the theorem
-  `TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices` for type `D` structures over
-  `A ⊗ C` grade `P ⊠ N` by `y ⊗ x ↦ π (gr (y, w)) (grN x)`, with structure map of degree `(l, 1)`,
-  for any balanced equivariant map `π : U' → T_N → V` into a `G_B × G_C`-set identifying `(l_A, 1)`
-  with `(l, 1)` (`TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices`).
-  So `P ⊠ N` is a graded type `DD` structure over `B` and `C`; `[I] ⊠ N` is graded as `N`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff_mem_homogeneousMatrices`).
+* *The extension $`P \otimes [I_C]`.* Let $`P` be graded by a set $`U` with a left action of $`G_B`
+  and a right action of $`G_A`, with differentials of degree $`l`, where $`u \cdot l_A = l \cdot u`
+  ({name}`TauCeti.TypeDAStructure.IsGraded`). Its operations on pure tensors are
+  $`\delta^1(y \otimes w, a_1 \otimes c_1, \ldots, a_n \otimes c_n) = \sum \delta^1(y, a_1, \ldots, a_n) \otimes \iota_C(w) \cdot c_1 \cdots c_n \cdot \iota_C(w')`,
+  so the $`C` factor has the product of the degrees of the $`c_i`. Hence $`P \otimes [I_C]` is
+  graded, over the gradings of $`A \otimes C` and $`B \otimes C` by $`G_A \times G_C` and
+  $`G_B \times G_C` identifying $`(l_A, 1)` with $`(1, l_C)` and $`(l, 1)` with $`(1, l_C)`, with
+  differentials of degree $`(l, 1)`, by any set $`U'` with a left action of $`G_B \times G_C` and a
+  right action of $`G_A \times G_C` receiving an equivariant map $`\rho : U \to U'` on whose image
+  the two actions of $`G_C` agree ({forward}`TauCeti.TypeDAStructure.IsGraded.rTensor`). An input of
+  degree $`g` in $`A \otimes C` is a sum of pure tensors of degrees $`(l_A^m, l_C^{-m}) g`; for
+  inputs of the degrees $`(l_A^{m_i}, l_C^{-m_i}) g_i` the output degree is moved by
+  $`(l, l_C^{-1})^{m_0 + \cdots + m_{n-1}}`, which the grading of $`B \otimes C` does not see. For
+  the identity bimodule of $`A`, graded by $`G_A`, the map $`g \mapsto (g, 1)` into the regular
+  $`G_A \times G_C`-biset qualifies ({forward}`TauCeti.TypeDAStructure.isGraded_rTensor_identity`).
+* *The box tensor product $`P \boxtimes N`.* If $`N` has structure map of degree $`(l_A, 1)` for a
+  grading by a $`G_A \times G_C`-set $`T_N`, the grading of $`P \otimes [I_C]` and the theorem
+  {name}`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices` for type $`D` structures
+  over $`A \otimes C` grade $`P \boxtimes N` by
+  $`y \otimes x \mapsto \pi(\operatorname{gr}(y, w), \operatorname{grN}(x))`, with structure map of
+  degree $`(l, 1)`, for any balanced equivariant map $`\pi : U' \to T_N \to V` into a
+  $`G_B \times G_C`-set identifying $`(l_A, 1)` with $`(l, 1)`
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices`). So
+  $`P \boxtimes N` is a graded type $`DD` structure over $`B` and $`C`; $`[I] \boxtimes N` is graded
+  as $`N`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff_mem_homogeneousMatrices`).
 
-The hypotheses are those satisfied by the matched algebras `A(Z)` of pointed matched circles,
-graded by their strand grading groups with central element `λ⁻¹`
-(`TauCeti.StrandsAlgebra.mul_mem_matchedGradedPart`,
-`TauCeti.StrandsAlgebra.matchedDifferential_mem_matchedGradedPart`,
-`TauCeti.StrandGradingGroup.lambda_mem_center`), over whose tensor products the type `DD`
-bimodules of bordered Heegaard Floer homology are type `D` structures.
+The hypotheses are those satisfied by the matched algebras $`A(Z)` of pointed matched circles,
+graded by their strand grading groups with central element $`\lambda^{-1}`
+({name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Matched")}`TauCeti.StrandsAlgebra.mul_mem_matchedGradedPart`,
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Matched")}`TauCeti.StrandsAlgebra.matchedDifferential_mem_matchedGradedPart`,
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic")}`TauCeti.StrandGradingGroup.lambda_mem_center`),
+over whose tensor products the type $`DD` bimodules of bordered Heegaard Floer homology are type
+$`D` structures.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.tensorProductCoeff_mem_homogeneousMatrices`: the exterior tensor product
-  of graded type `D` structures is a graded type `DD` structure, with structure map of degree
-  `(l_A, 1)`.
-* `TauCeti.TypeDAStructure.IsGraded.rTensor`: the extension `P ⊗ [I_C]` of a graded type `DA`
-  bimodule is graded.
-* `TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices`: the box tensor
-  product `P ⊠ N` of a graded type `DA` bimodule with a graded type `DD` structure is a graded type
-  `DD` structure, with structure map of degree `(l, 1)`.
-* `TauCeti.TypeDAStructure.isGraded_rTensor_identity`,
-  `TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff_mem_homogeneousMatrices`: the gradings of
-  `[I_A] ⊗ [I_C]` and of `[I] ⊠ N`.
+* {forward}`TauCeti.TypeDStructure.tensorProductCoeff_mem_homogeneousMatrices`: the exterior tensor
+  product of graded type $`D` structures is a graded type $`DD` structure, with structure map of
+  degree $`(l_A, 1)`.
+* {forward}`TauCeti.TypeDAStructure.IsGraded.rTensor`: the extension $`P \otimes [I_C]` of a graded
+  type $`DA` bimodule is graded.
+* {forward}`TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices`: the box
+  tensor product $`P \boxtimes N` of a graded type $`DA` bimodule with a graded type $`DD` structure
+  is a graded type $`DD` structure, with structure map of degree $`(l, 1)`.
+* {forward}`TauCeti.TypeDAStructure.isGraded_rTensor_identity`,
+  {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff_mem_homogeneousMatrices`: the
+  gradings of $`[I_A] \otimes [I_C]` and of $`[I] \boxtimes N`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
-  (type `DD` structures), §2.3 (box tensor products of bimodules) and §2.5 (gradings of bimodules
-  by `G_1 ×_λ G_2`-sets).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
+  (type $`DD` structures), §2.3 (box tensor products of bimodules) and §2.5 (gradings of bimodules
+  by $`G_1 \times_\lambda G_2`-sets).
 -/
 
 public section
@@ -116,13 +128,14 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   {lA : GA} {lB : GB} {X X' : Type*} [Fintype X] [Fintype X'] [DecidableEq X] [DecidableEq X']
   {T T' U : Type*} [MulAction GA T] [MulAction GB T'] [MulAction (GA × GB) U]
 
-/-- **The exterior tensor product of graded type `D` structures is graded.** Let the structure map
-of `N` have degree `l_A` for a grading `gr` by a `G_A`-set, the structure map of `N'` degree `l_B`
-for a grading `gr'` by a `G_B`-set, and the idempotents have degree `1`. For a map
-`π : T → T' → U` into a `G_A × G_B`-set with `π (g • t) (h • t') = (g, h) • π t t'`, the
-coefficient matrix `δ ⊗ 1 + 1 ⊗ δ'` of `N ⊗ N'` is homogeneous of degree `(l_A, 1)` for the
-grading `(x, x') ↦ π (gr x) (gr' x')`, over the parts of `A ⊗ B` identifying `(l_A, 1)` with
-`(1, l_B)`. -/
+/-- *The exterior tensor product of graded type $`D` structures is graded.* Let the structure map of
+{lean}`N` have degree $`l_A` for a grading {lean}`gr` by a $`G_A`-set, the structure map of
+{lean}`N'` degree $`l_B` for a grading {lean}`gr'` by a $`G_B`-set, and the idempotents have degree
+$`1`. For a map $`\pi : T \to T' \to U` into a $`G_A \times G_B`-set with
+$`\pi (g \cdot t) (h \cdot t') = (g, h) \cdot \pi t t'`, the coefficient matrix
+$`\delta \otimes 1 + 1 \otimes \delta'` of $`N \otimes N'` is homogeneous of degree $`(l_A, 1)` for
+the grading {lean}`fun ((x, x') : X × X') ↦ π (gr x) (gr' x')`, over the parts of $`A \otimes B`
+identifying $`(l_A, 1)` with $`(1, l_B)`. -/
 theorem tensorProductCoeff_mem_homogeneousMatrices {N : TypeDStructure dA ιA X}
     {N' : TypeDStructure dB ιB X'} (hιA : ∀ s, ιA s ∈ Ag 1) (hιB : ∀ s', ιB s' ∈ Bg 1)
     {gr : X → T} {gr' : X' → T'} (hN : N.coeff ∈ homogeneousMatrices Ag gr gr lA)
@@ -145,7 +158,7 @@ end TypeDStructure
 
 namespace TypeDAStructure
 
-/-! ### The extension `P ⊗ [I_C]` -/
+/-! ### The extension $`P \otimes [I_C]` -/
 
 variable {R A B C : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] [Ring C]
   [Algebra R C] {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {dC : C →ₗ[R] C} {S W : Type*} {ιB : S → B}
@@ -157,11 +170,13 @@ variable {R A B C : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra
   {hC : IsUngradedDGAlgebra dC} {hι : ∀ w, dC (ιC w) = 0} {hιι : ∀ w, ιC w * ιC w = ιC w}
   {hsum : ∑ w, ιC w = 1}
 
-/-- **The degree of an output of `P ⊗ [I_C]`.** For inputs of the degrees
-`(l_A ^ mᵢ gᵢ, l_C ^ (-mᵢ) kᵢ)`, the coefficient of `P ⊗ [I_C]` from `y ⊗ w` to `y' ⊗ w'` is a sum
-of pure tensors `b ⊗ c` with `h • gr y' = l^{1-n} • gr y · (l_A ^ N g₀ ⋯ gₙ₋₁)` for the degree `h`
-of `b` and `c` of degree `l_C ^ (-N) k₀ ⋯ kₙ₋₁`, where `N = m₀ + ⋯ + mₙ₋₁`. Moving that degree by
-`(l, l_C⁻¹) ^ (-N)` gives a degree allowed by the grading `(y, w) ↦ ρ (gr y)`. -/
+/-- *The degree of an output of $`P \otimes [I_C]`.* For inputs of the degrees
+$`(l_A^{m_i} g_i, l_C^{-m_i} k_i)`, the coefficient of $`P \otimes [I_C]` from $`y \otimes w` to
+$`y' \otimes w'` is a sum of pure tensors $`b \otimes c` with
+$`h \cdot gr y' = l^{1-n} \cdot gr y \cdot (l_A^N g_0 \cdots g_{n-1})` for the degree {lean}`h` of
+$`b` and $`c` of degree $`l_C^{-N} k_0 \cdots k_{n-1}`, where $`N = m_0 + \cdots + m_{n-1}`. Moving
+that degree by $`(l, l_C^{-1})^{-N}` gives a degree allowed by the grading
+$`(y, w) \mapsto \rho(\operatorname{gr}(y))`. -/
 private theorem smul_rho_eq {GA GB GC U U' : Type*} [Group GA] [Group GB] [Group GC]
     [MulAction GB U] [MulAction GAᵐᵒᵖ U] [MulAction (GB × GC) U'] [MulAction (GA × GC)ᵐᵒᵖ U']
     {lA : GA} {l : GB} (hlA : lA ∈ Subgroup.center GA) (hl : ∀ u : U, op lA • u = l • u)
@@ -198,16 +213,19 @@ private theorem smul_rho_eq {GA GB GC U U' : Type*} [Group GA] [Group GB] [Group
         congr 2
         group
 
-/-- **The extension `P ⊗ [I_C]` of a graded type `DA` bimodule is graded.** Let `P` be a type `DA`
-bimodule graded by `gr : Y → U` with differentials of degree `l`, where `op l_A • u = l • u` for
-the degree `l_A` of the differential of `A`, and let `C` be graded by `Cg` multiplicatively, with
-idempotents of degree `1`. Let `ρ : U → U'` map into a set with a left action of `G_B × G_C` and
-a right action of `G_A × G_C`, equivariant for the embeddings `h ↦ (h, 1)` and `g ↦ (g, 1)`, whose
-image the two actions of `G_C` move in the same way. Then `P ⊗ [I_C]` is graded by
-`(y, w) ↦ ρ (gr y)` over the gradings of `A ⊗ C` and `B ⊗ C` in which `(l_A, 1)` is identified
-with `(1, l_C)` and `(l, 1)` with `(1, l_C)` (`TauCeti.tensorGradedPart`), with differentials of
-degree `(l, 1)`: on pure tensors `δ¹(y ⊗ w, a₁ ⊗ c₁, …, aₙ ⊗ cₙ)` is `δ¹(y, a₁, …, aₙ)` tensored
-with `ιC w * c₁ ⋯ cₙ * ιC w'`, of degree the product of the degrees of the `cᵢ`. -/
+/-- *The extension $`P \otimes [I_C]` of a graded type $`DA` bimodule is graded.* Let {lean}`P` be a
+type $`DA` bimodule graded by $`gr : Y \to U` with differentials of degree {lean}`l`, where
+$`op l_A \cdot u = l \cdot u` for the degree $`l_A` of the differential of {lean}`A`, and let
+{lean}`C` be graded by {lean}`Cg` multiplicatively, with idempotents of degree $`1`. Let
+$`\rho : U \to U'` map into a set with a left action of $`G_B \times G_C` and a right action of
+$`G_A \times G_C`, equivariant for the embeddings $`h \mapsto (h, 1)` and $`g \mapsto (g, 1)`, whose
+image the two actions of $`G_C` move in the same way. Then $`P \otimes [I_C]` is graded by
+$`(y, w) \mapsto \rho(\operatorname{gr}(y))` over the gradings of $`A \otimes C` and $`B \otimes C`
+in which $`(l_A, 1)` is identified with $`(1, l_C)` and $`(l, 1)` with $`(1, l_C)`
+({name}`TauCeti.tensorGradedPart`), with differentials of degree $`(l, 1)`: on pure tensors
+$`\delta^1(y \otimes w, a_1 \otimes c_1, \ldots, a_n \otimes c_n)` is
+$`\delta^1(y, a_1, \ldots, a_n)` tensored with $`\iota_C(w) \cdot c_1 \cdots c_n \cdot \iota_C(w')`,
+of degree the product of the degrees of the $`c_i`. -/
 theorem IsGraded.rTensor {P : TypeDAStructure dA dB ιB Y} {gr : Y → U} {l : GB}
     (hP : P.IsGraded Ag Bg gr l)
     (hCg : ∀ {g h : GC} {c c' : C}, c ∈ Cg g → c' ∈ Cg h → c * c' ∈ Cg (g * h))
@@ -251,12 +269,12 @@ section Identity
 
 variable {T : Type*} [Fintype T] {ιA : T → A}
 
-/-- **The grading of `[I_A] ⊗ [I_C]`.** Let `A` and `C` be graded multiplicatively by `Ag` and `Cg`,
-with idempotents of degree `1`, and let the degree `l_A` of the differential of `A` be central.
-The extension of the identity bimodule of `A`, graded by `G_A` as in
-`TauCeti.TypeDAStructure.isGraded_identity`, is graded by the regular `G_A × G_C`-biset
-`G_A × G_C`, every generator in degree `1`. This is `TauCeti.TypeDAStructure.IsGraded.rTensor` for
-`ρ g = (g, 1)`. -/
+/-- *The grading of $`[I_A] \otimes [I_C]`.* Let {lean}`A` and {lean}`C` be graded multiplicatively
+by {lean}`Ag` and {lean}`Cg`, with idempotents of degree $`1`, and let the degree $`l_A` of the
+differential of {lean}`A` be central. The extension of the identity bimodule of {lean}`A`, graded by
+$`G_A` as in {name}`TauCeti.TypeDAStructure.isGraded_identity`, is graded by the regular
+$`G_A \times G_C`-biset $`G_A \times G_C`, every generator in degree $`1`. This is
+{name}`TauCeti.TypeDAStructure.IsGraded.rTensor` for $`\rho g = (g, 1)`. -/
 theorem isGraded_rTensor_identity (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t) = 0)
     (hιAι : ∀ t, ιA t * ιA t = ιA t) (hsumA : ∑ t, ιA t = 1)
     (hAg : ∀ {g h : GA} {a b : A}, a ∈ Ag g → b ∈ Ag h → a * b ∈ Ag (g * h))
@@ -274,7 +292,7 @@ theorem isGraded_rTensor_identity (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, 
 
 end Identity
 
-/-! ### The box tensor product with a type `DD` structure -/
+/-! ### The box tensor product with a type $`DD` structure -/
 
 section BoxTensorTypeDD
 
@@ -282,16 +300,19 @@ variable [DecidableEq W] {T : Type*} [DecidableEq T] {ιA : T → A} {idemA : Y 
   {X : Type*} [Fintype X] [DecidableEq X] {TN : Type*} [MulAction (GA × GC) TN]
   {V : Type*} [MulAction (GB × GC) V]
 
-/-- **The box tensor product `P ⊠ N` with a type `DD` structure is graded.** Let `P ⊗ [I_C]` be
-graded by `gr : Y × W → U'` over the gradings of `A ⊗ C` and `B ⊗ C` identifying `(l_A, 1)` with
-`(1, l_C)` and `(l, 1)` with `(1, l_C)`, with differentials of degree `(l, 1)`, as given by
-`TauCeti.TypeDAStructure.IsGraded.rTensor` when `P` is graded. Let the type `DD` structure `N` over
-`A` and `C` have structure map of degree `(l_A, 1)` for a grading `grN : X → T_N` by a
-`G_A × G_C`-set, with `l_A` central. Let `π : U' → T_N → V` into a `G_B × G_C`-set be balanced,
-`π (u · g) t = π u (g • t)`, equivariant, `π (h • u) t = h • π u t`, and identify `(l_A, 1)` with
-`(l, 1)`. Then the structure map of `P ⊠ N` has degree `(l, 1)` for the grading
-`y ⊗ x ↦ π (gr (y, w)) (grN x)`, where `w` is the idempotent of `C` of `x`: `P ⊠ N` is a graded
-type `DD` structure over `B` and `C`. -/
+/-- *The box tensor product $`P \boxtimes N` with a type $`DD` structure is graded.* Let
+$`P \otimes [I_C]` be graded by $`gr : Y \times W \to U'` over the gradings of $`A \otimes C` and
+$`B \otimes C` identifying $`(l_A, 1)` with $`(1, l_C)` and $`(l, 1)` with $`(1, l_C)`, with
+differentials of degree $`(l, 1)`, as given by {name}`TauCeti.TypeDAStructure.IsGraded.rTensor` when
+{lean}`P` is graded. Let the type $`DD` structure {lean}`N` over {lean}`A` and {lean}`C` have
+structure map of degree $`(l_A, 1)` for a grading $`\operatorname{grN} : X \to T_N` by a
+$`G_A \times G_C`-set, with $`l_A` central. Let $`\pi : U' \to T_N \to V` into a
+$`G_B \times G_C`-set be balanced, $`\pi (u \cdot g) t = \pi u (g \cdot t)`, equivariant,
+$`\pi (h \cdot u) t = h \cdot \pi u t`, and identify $`(l_A, 1)` with $`(l, 1)`. Then the structure
+map of $`P \boxtimes N` has degree $`(l, 1)` for the grading
+$`y \otimes x \mapsto \pi(\operatorname{gr}(y, w), \operatorname{grN}(x))`, where $`w` is the
+idempotent of {lean}`C` of {lean}`x`: $`P \boxtimes N` is a graded type $`DD` structure over
+{lean}`B` and {lean}`C`. -/
 theorem IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices {P : TypeDAStructure dA dB ιB Y}
     {gr : Y × W → U'} {l : GB}
     (hP : (P.rTensor ιC hC hι hιι hsum).IsGraded (tensorGradedPart Ag Cg lA lC)
@@ -318,12 +339,13 @@ theorem IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices {P : TypeDAStruct
   rw [boxTensorTypeDD_coeff]
   exact hpq
 
-/-- **The grading of `[I] ⊠ N`.** If the structure map of the type `DD` structure `N` over `A` and
-`C` has degree `(l_A, 1)` for a grading `grN` of its generators by a `G_A × G_C`-set, then so does
-the structure map of `[I] ⊠ N` for the grading `(idem x).1 ⊗ x ↦ grN x`. This is
-`TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices` for the grading
-of `[I_A] ⊗ [I_C]` of `TauCeti.TypeDAStructure.isGraded_rTensor_identity` and the action map
-`(G_A × G_C) × T_N → T_N`. -/
+/-- *The grading of $`[I] \boxtimes N`.* If the structure map of the type $`DD` structure {lean}`N`
+over {lean}`A` and {lean}`C` has degree $`(l_A, 1)` for a grading {lean}`grN` of its generators by a
+$`G_A \times G_C`-set, then so does the structure map of $`[I] \boxtimes N` for the grading
+$`\operatorname{idem}(x)_1 \otimes x \mapsto \operatorname{grN}(x)`. This is
+{name}`TauCeti.TypeDAStructure.IsGraded.boxTensorTypeDD_coeff_mem_homogeneousMatrices` for the
+grading of $`[I_A] \otimes [I_C]` of {name}`TauCeti.TypeDAStructure.isGraded_rTensor_identity` and
+the action map $`(G_A \times G_C) \times T_N \to T_N`. -/
 theorem boxTensorTypeDD_identity_coeff_mem_homogeneousMatrices [Fintype T]
     (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t) = 0) (hιAι : ∀ t, ιA t * ιA t = ιA t)
     (hsumA : ∑ t, ιA t = 1) (hιAo : ∀ s t, s ≠ t → ιA s * ιA t = 0)

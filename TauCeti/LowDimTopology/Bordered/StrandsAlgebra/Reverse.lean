@@ -10,85 +10,99 @@ public import Mathlib.LinearAlgebra.Basis.MulOpposite
 public import Mathlib.Order.Fin.Basic
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Differential
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation reversal of the strands algebra
 
-Reversing the orientation of a pointed matched circle `Z` keeps its points and its matching but
+Reversing the orientation of a pointed matched circle $`Z` keeps its points and its matching but
 reverses the order of the points, and the algebra of the reversed circle is the opposite algebra,
-`A(-Z) ≅ A(Z)ᵒᵖ`; so a left module over `A(-Z)` is the same as a right module over `A(Z)`. At the
-level of the strands algebra the isomorphism rotates a strand diagram by half a turn: a strand
-from `(0, i)` to `(1, j)` becomes a strand from `(0, j)` to `(1, i)` in the reversed order. It
-reverses the order of concatenation and preserves crossings, so it is an algebra isomorphism onto
-the opposite algebra, and it sends the idempotent `I(s)` to the idempotent on the same points.
+$`A(-Z) \cong A(Z)^{\mathrm{op}}`; so a left module over $`A(-Z)` is the same as a right module over
+$`A(Z)`. At the level of the strands algebra the isomorphism rotates a strand diagram by half a
+turn: a strand from $`(0, i)` to $`(1, j)` becomes a strand from $`(0, j)` to $`(1, i)` in the
+reversed order. It reverses the order of concatenation and preserves crossings, so it is an algebra
+isomorphism onto the opposite algebra, and it sends the idempotent $`I(s)` to the idempotent on the
+same points.
 
 This file constructs the rotation on the strands algebra of an arbitrary finite linear order,
-together with the relabelling of a strands algebra along an order isomorphism, which identifies
-the reversed order of `{1, …, n}` with `{1, …, n}`. Both commute with the differential: the
-rotation carries the crossing of the strands from `x` to `a` and from `y` to `b` to the crossing of
-the rotated strands from `a` to `x` and from `b` to `y`, and resolving one crossing and rotating is
-resolving the other (`TauCeti.StrandDiagram.reverse_resolve`). The corresponding statements for the
-algebra `A(Z)` of a pointed matched circle are in
-`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Opposite.Basic`.
+together with the relabelling of a strands algebra along an order isomorphism, which identifies the
+reversed order of $`\{1, \ldots, n\}` with $`\{1, \ldots, n\}`. Both commute with the differential:
+the rotation carries the crossing of the strands from $`x` to $`a` and from $`y` to $`b` to the
+crossing of the rotated strands from $`a` to $`x` and from $`b` to $`y`, and resolving one crossing
+and rotating is resolving the other ({forward}`TauCeti.StrandDiagram.reverse_resolve`). The
+corresponding statements for the algebra $`A(Z)` of a pointed matched circle are in
+{module -checked}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Opposite.Basic`.
 
-Both maps respect the grading of `TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic`,
-through maps of grading groups. Relabelling transports the boundary of a class and keeps the Maslov
-component. Rotation keeps the Maslov component and negates the boundary, since the strands of the
-rotated diagram run from the old end points to the old starting points; the multiplicities of a
-class are unchanged, because the total sum of its boundary vanishes. As the rotation reverses
-products, so does the induced map of grading groups: it is an isomorphism onto the opposite group,
-`R(g h) = R(h) R(g)`, because for the reversed order the form `L` defining the product becomes
-`(β₁, β₂) ↦ L(β₂, β₁)` (`TauCeti.StrandGradingGroup.linking_reverse`). It fixes the central element
-`λ`, so the differential keeps its degree `λ⁻¹`.
+Both maps respect the grading of
+{module}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic`, through maps of grading
+groups. Relabelling transports the boundary of a class and keeps the Maslov component. Rotation
+keeps the Maslov component and negates the boundary, since the strands of the rotated diagram run
+from the old end points to the old starting points; the multiplicities of a class are unchanged,
+because the total sum of its boundary vanishes. As the rotation reverses products, so does the
+induced map of grading groups: it is an isomorphism onto the opposite group, $`R(g h) = R(h) R(g)`,
+because for the reversed order the form $`L` defining the product becomes
+$`(\beta_1, \beta_2) \mapsto L(\beta_2, \beta_1)`
+({forward}`TauCeti.StrandGradingGroup.linking_reverse`). It fixes the central element $`\lambda`, so
+the differential keeps its degree $`\lambda^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.StrandDiagram.map e φ`: the diagram `φ` with its points relabelled along an order
-  isomorphism `e : α ≃o β`.
-* `TauCeti.StrandDiagram.reverse φ`: the diagram `φ` rotated by half a turn, a diagram on the
-  order dual `αᵒᵈ`, with the inverse partial bijection.
-* `TauCeti.StrandsAlgebra.mapAlgEquiv e`: the algebra isomorphism `A(α) ≃ A(β)` induced by `e`.
-* `TauCeti.StrandsAlgebra.reverseAlgEquiv`: the algebra isomorphism `A(α) ≃ A(αᵒᵈ)ᵐᵒᵖ`.
-* `TauCeti.StrandsAlgebra.revAlgEquiv`: the anti-automorphism `A(n) ≃ A(n)ᵐᵒᵖ` of the strands
-  algebra on `{1, …, n}`, rotating diagrams by half a turn.
-* `TauCeti.StrandGradingGroup.map e`: the isomorphism of grading groups induced by `e : α ≃o β`.
-* `TauCeti.StrandGradingGroup.reverse`: the orientation reversal `G(α) ≃ G(αᵒᵈ)ᵐᵒᵖ` of the
-  grading group.
-* `TauCeti.StrandGradingGroup.rev`: the anti-automorphism `G(n) ≃ G(n)ᵐᵒᵖ` of the grading group
-  of the strands algebra on `{1, …, n}`.
-* `TauCeti.StrandGradingGroup.revChain`: the anti-automorphism `R(j, β) = (j, r_*(β))` induced by
-  the identity map `r : Z → -Z`, keeping the boundary of a class as a `0`-chain.
+* {forward}`TauCeti.StrandDiagram.map` e φ: the diagram $`\varphi` with its points relabelled along
+  an order isomorphism $`e : \alpha \simeq o \beta`.
+* {forward}`TauCeti.StrandDiagram.reverse` φ: the diagram $`\varphi` rotated by half a turn, a
+  diagram on the order dual $`\alpha^{od}`, with the inverse partial bijection.
+* {forward}`TauCeti.StrandsAlgebra.mapAlgEquiv` e: the algebra isomorphism
+  $`A(\alpha) \simeq A(\beta)` induced by $`e`.
+* {forward}`TauCeti.StrandsAlgebra.reverseAlgEquiv`: the algebra isomorphism
+  $`A(\alpha) \simeq A(\alpha^{od})^{mop}`.
+* {forward}`TauCeti.StrandsAlgebra.revAlgEquiv`: the anti-automorphism $`A(n) \simeq A(n)^{mop}` of
+  the strands algebra on $`\{1, \ldots, n\}`, rotating diagrams by half a turn.
+* {forward}`TauCeti.StrandGradingGroup.map` e: the isomorphism of grading groups induced by
+  $`e : \alpha \simeq o \beta`.
+* {forward}`TauCeti.StrandGradingGroup.reverse`: the orientation reversal
+  $`G(\alpha) \simeq G(\alpha^{od})^{mop}` of the grading group.
+* {forward}`TauCeti.StrandGradingGroup.rev`: the anti-automorphism $`G(n) \simeq G(n)^{mop}` of the
+  grading group of the strands algebra on $`\{1, \ldots, n\}`.
+* {forward}`TauCeti.StrandGradingGroup.revChain`: the anti-automorphism
+  $`R(j, \beta) = (j, r_*(\beta))` induced by the identity map $`r : Z \to -Z`, keeping the boundary
+  of a class as a $`0`-chain.
 
 ## Main results
 
-* `TauCeti.StrandDiagram.reverse_trans`: rotation reverses concatenation.
-* `TauCeti.StrandDiagram.inversionCount_reverse`: rotation preserves the number of crossings.
-* `TauCeti.StrandDiagram.composable_reverse_iff`: `ψ.reverse` and `φ.reverse` are composable
-  exactly when `φ` and `ψ` are.
-* `TauCeti.StrandsAlgebra.reverseAlgEquiv_of`, `TauCeti.StrandsAlgebra.reverseAlgEquiv_idem`: the
-  rotation on basis elements and on the idempotents `I(s)`.
-* `TauCeti.StrandDiagram.map_resolve`, `TauCeti.StrandDiagram.reverse_resolve`: relabelling and
-  rotation commute with resolving a crossing.
-* `TauCeti.StrandsAlgebra.mapAlgEquiv_differential`,
-  `TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_differential`,
-  `TauCeti.StrandsAlgebra.unop_revAlgEquiv_differential`: relabelling and rotation commute with the
-  differential.
-* `TauCeti.StrandDiagram.grading_map`, `TauCeti.StrandDiagram.grading_reverse`: relabelling and
-  rotation transform the grading of a diagram by `StrandGradingGroup.map` and
-  `StrandGradingGroup.reverse`.
-* `TauCeti.StrandsAlgebra.mapAlgEquiv_mem_gradedPart_iff`,
-  `TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_mem_gradedPart_iff`,
-  `TauCeti.StrandsAlgebra.unop_revAlgEquiv_mem_gradedPart_iff`: the isomorphisms of strands
-  algebras carry the part of grading `g` onto the part of the transformed grading.
-* `TauCeti.StrandGradingGroup.reverse_lambda`,
-  `TauCeti.StrandGradingGroup.unop_reverse_mem_gPrime_iff`: the reversal fixes `λ` and preserves
-  the subgroup `G'(n)`.
+* {forward}`TauCeti.StrandDiagram.reverse_trans`: rotation reverses concatenation.
+* {forward}`TauCeti.StrandDiagram.inversionCount_reverse`: rotation preserves the number of
+  crossings.
+* {forward}`TauCeti.StrandDiagram.composable_reverse_iff`: $`\psi` rotated by
+  {forward}`TauCeti.StrandDiagram.reverse` and $`\varphi` rotated by
+  {forward}`TauCeti.StrandDiagram.reverse` are composable exactly when $`\varphi` and $`\psi` are.
+* {forward}`TauCeti.StrandsAlgebra.reverseAlgEquiv_of`,
+  {forward}`TauCeti.StrandsAlgebra.reverseAlgEquiv_idem`: the rotation on basis elements and on the
+  idempotents $`I(s)`.
+* {forward}`TauCeti.StrandDiagram.map_resolve`, {forward}`TauCeti.StrandDiagram.reverse_resolve`:
+  relabelling and rotation commute with resolving a crossing.
+* {forward}`TauCeti.StrandsAlgebra.mapAlgEquiv_differential`,
+  {forward}`TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_differential`,
+  {forward}`TauCeti.StrandsAlgebra.unop_revAlgEquiv_differential`: relabelling and rotation commute
+  with the differential.
+* {forward}`TauCeti.StrandDiagram.grading_map`, {forward}`TauCeti.StrandDiagram.grading_reverse`:
+  relabelling and rotation transform the grading of a diagram by
+  {forward (full := TauCeti.StrandGradingGroup.map)}`StrandGradingGroup.map` and
+  {forward (full := TauCeti.StrandGradingGroup.reverse)}`StrandGradingGroup.reverse`.
+* {forward}`TauCeti.StrandsAlgebra.mapAlgEquiv_mem_gradedPart_iff`,
+  {forward}`TauCeti.StrandsAlgebra.unop_reverseAlgEquiv_mem_gradedPart_iff`,
+  {forward}`TauCeti.StrandsAlgebra.unop_revAlgEquiv_mem_gradedPart_iff`: the isomorphisms of strands
+  algebras carry the part of grading $`g` onto the part of the transformed grading.
+* {forward}`TauCeti.StrandGradingGroup.reverse_lambda`,
+  {forward}`TauCeti.StrandGradingGroup.unop_reverse_mem_gPrime_iff`: the reversal fixes $`\lambda`
+  and preserves the subgroup $`G'(n)`.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 (the
-  strands algebra), §3.2 (the orientation reversal `-Z` of a pointed matched circle) and §10.4
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 (the
+  strands algebra), §3.2 (the orientation reversal $`-Z` of a pointed matched circle) and §10.4
   (the anti-homomorphism of grading groups induced by orientation reversal).
 -/
 
@@ -106,8 +120,8 @@ variable {α β γ : Type*} [LinearOrder α] [LinearOrder β] [LinearOrder γ]
 
 /-! ### Relabelling along an order isomorphism -/
 
-/-- The strand diagram `φ` with its points relabelled along an order isomorphism `e`: it has a
-strand from `e i` to `e j` for each strand of `φ` from `i` to `j`. -/
+/-- The strand diagram {lean}`φ` with its points relabelled along an order isomorphism {lean}`e`: it
+has a strand from $`e(i)` to $`e(j)` for each strand of {lean}`φ` from $`i` to $`j`. -/
 def map (e : α ≃o β) (φ : StrandDiagram α) : StrandDiagram β where
   toPEquiv := (e.symm.toEquiv.toPEquiv.trans φ.toPEquiv).trans e.toEquiv.toPEquiv
   le_of_mem' i j h := by
@@ -219,9 +233,10 @@ end Finite
 
 /-! ### Rotation by half a turn -/
 
-/-- The strand diagram `φ` rotated by half a turn: a diagram on the order dual `αᵒᵈ` with a strand
-from `j` to `i` for each strand of `φ` from `i` to `j`. Its underlying partial bijection is the
-inverse of that of `φ`, and its strands go upwards for the reversed order. -/
+/-- The strand diagram {lean}`φ` rotated by half a turn: a diagram on the order dual $`\alpha^{od}`
+with a strand from $`j` to $`i` for each strand of {lean}`φ` from $`i` to $`j`. Its underlying
+partial bijection is the inverse of that of {lean}`φ`, and its strands go upwards for the reversed
+order. -/
 def reverse (φ : StrandDiagram α) : StrandDiagram αᵒᵈ where
   toPEquiv := (ofDual.toPEquiv.trans φ.toPEquiv.symm).trans toDual.toPEquiv
   le_of_mem' i j h := by
@@ -260,7 +275,8 @@ theorem reverse_trans (φ ψ : StrandDiagram α) :
   simp only [mem_reverse]
   exact ⟨fun ⟨j, hj, hk⟩ ↦ ⟨toDual j, hk, hj⟩, fun ⟨j, hj, hk⟩ ↦ ⟨ofDual j, hk, hj⟩⟩
 
-/-- Rotating twice by half a turn is the identity, up to the identification `αᵒᵈᵒᵈ ≃o α`. -/
+/-- Rotating twice by half a turn is the identity, up to the identification
+$`\alpha^{odod} \simeq o \alpha`. -/
 theorem reverse_reverse (φ : StrandDiagram α) :
     φ.reverse.reverse = φ.map (OrderIso.dualDual α) := by
   ext i j
@@ -273,8 +289,8 @@ theorem reverse_map (e : α ≃o β) (φ : StrandDiagram α) :
   rw [← Option.mem_def, ← Option.mem_def, mem_reverse, mem_map, mem_map, mem_reverse]
   rfl
 
-/-- Rotation by half a turn, as an equivalence between the strand diagrams of `α` and those of
-`αᵒᵈ`. -/
+/-- Rotation by half a turn, as an equivalence between the strand diagrams of {lean}`α` and those of
+$`\alpha^{od}`. -/
 def reverseEquiv : StrandDiagram α ≃ StrandDiagram αᵒᵈ where
   toFun := reverse
   invFun ψ := ψ.reverse.map (OrderIso.dualDual α).symm
@@ -300,8 +316,8 @@ theorem reverse_idOn (s : Finset α) : (idOn s).reverse = idOn (s.map toDual.toE
   simp only [toDual_symm_eq, ofDual_inj]
   exact ⟨fun ⟨h, hj⟩ ↦ ⟨h.symm, h ▸ hj⟩, fun ⟨h, hi⟩ ↦ ⟨h.symm, h ▸ hi⟩⟩
 
-/-- Rotating a single strand from `i` to `j` by half a turn gives the strand from `j` to `i` of the
-reversed order. -/
+/-- Rotating a single strand from {lean}`i` to {lean}`j` by half a turn gives the strand from
+{lean}`j` to {lean}`i` of the reversed order. -/
 @[simp]
 theorem reverse_single {i j : α} (h : i ≤ j) :
     (single i j h).reverse = single (toDual j) (toDual i) (toDual_le_toDual.2 h) := by
@@ -331,8 +347,8 @@ theorem target_reverse (φ : StrandDiagram α) :
   simp only [mem_source, mem_target, mem_reverse, mem_map_equiv]
   exact ⟨fun ⟨i, hi⟩ ↦ ⟨_, hi⟩, fun ⟨i, hi⟩ ↦ ⟨toDual i, hi⟩⟩
 
-/-- Rotation by half a turn preserves the number of crossings: the strands of `φ` starting at
-`i < j` cross exactly when the rotated strands starting at their end points cross. -/
+/-- Rotation by half a turn preserves the number of crossings: the strands of {lean}`φ` starting at
+$`i < j` cross exactly when the rotated strands starting at their end points cross. -/
 @[simp]
 theorem inversionCount_reverse (φ : StrandDiagram α) :
     φ.reverse.inversionCount = φ.inversionCount := by
@@ -358,8 +374,8 @@ theorem inversionCount_reverse (φ : StrandDiagram α) :
     rw [Option.mem_def] at hx hy
     simp [hx, hy]
 
-/-- The rotated diagrams `ψ.reverse` and `φ.reverse` are composable, in this order, exactly when
-`φ` and `ψ` are. -/
+/-- The rotated diagrams {lean}`ψ.reverse` and {lean}`φ.reverse` are composable, in this order,
+exactly when {lean}`φ` and {lean}`ψ` are. -/
 @[simp]
 theorem composable_reverse_iff {φ ψ : StrandDiagram α} :
     ψ.reverse.Composable φ.reverse ↔ φ.Composable ψ := by
@@ -375,8 +391,8 @@ section Resolve
 
 variable [Fintype α] [Fintype β] {φ : StrandDiagram α}
 
-/-- The strands of `φ` starting at `x` and `y` cross exactly when the relabelled strands starting at
-`e x` and `e y` cross. -/
+/-- The strands of {lean}`φ` starting at {lean}`x` and {lean}`y` cross exactly when the relabelled
+strands starting at {lean}`e x` and {lean}`e y` cross. -/
 theorem mem_inversions_map_iff (e : α ≃o β) {x y : α} :
     (e x, e y) ∈ (φ.map e).inversions ↔ (x, y) ∈ φ.inversions := by
   rw [inversions_map, mem_map_equiv]
@@ -405,8 +421,9 @@ theorem resolvableInversions_map (e : α ≃o β) (φ : StrandDiagram α) :
     inversionCount_map, inversionCount_map]
   simp
 
-/-- The strands of `φ` from `x` to `a` and from `y` to `b` cross exactly when the rotated strands
-from `a` to `x` and from `b` to `y` cross. -/
+/-- The strands of {lean}`φ` from {lean}`x` to {lean}`a` and from {lean}`y` to {lean}`b` cross
+exactly when the rotated strands from {lean}`a` to {lean}`x` and from {lean}`b` to {lean}`y` cross.
+-/
 theorem toDual_mem_inversions_reverse_iff {x y a b : α} (ha : a ∈ φ x) (hb : b ∈ φ y) :
     (toDual a, toDual b) ∈ φ.reverse.inversions ↔ (x, y) ∈ φ.inversions := by
   rw [mem_inversions_iff_of_mem (toDual_mem_reverse_toDual.2 ha)
@@ -414,8 +431,8 @@ theorem toDual_mem_inversions_reverse_iff {x y a b : α} (ha : a ∈ φ x) (hb :
     toDual_lt_toDual, and_comm]
 
 /-- Rotation by half a turn commutes with resolving a crossing: resolving the crossing of the
-strands of `φ` from `x` to `a` and from `y` to `b` and rotating is resolving the crossing of the
-rotated strands, which start at `a` and `b`. -/
+strands of {lean}`φ` from {lean}`x` to {lean}`a` and from {lean}`y` to {lean}`b` and rotating is
+resolving the crossing of the rotated strands, which start at {lean}`a` and {lean}`b`. -/
 theorem reverse_resolve {x y a b : α} (ha : a ∈ φ x) (hb : b ∈ φ y) :
     (φ.resolve (x, y)).reverse = φ.reverse.resolve (toDual a, toDual b) := by
   by_cases h : (x, y) ∈ φ.inversions
@@ -435,7 +452,7 @@ theorem reverse_resolve {x y a b : α} (ha : a ∈ φ x) (hb : b ∈ φ y) :
   · rw [resolve_of_notMem h, resolve_of_notMem (mt (toDual_mem_inversions_reverse_iff ha hb).1 h)]
 
 /-- Rotation by half a turn preserves the resolvable crossings, in the form of
-`TauCeti.StrandDiagram.toDual_mem_inversions_reverse_iff`. -/
+{name}`TauCeti.StrandDiagram.toDual_mem_inversions_reverse_iff`. -/
 theorem toDual_mem_resolvableInversions_reverse_iff {x y a b : α} (ha : a ∈ φ x)
     (hb : b ∈ φ y) :
     (toDual a, toDual b) ∈ φ.reverse.resolvableInversions ↔ (x, y) ∈ φ.resolvableInversions := by
@@ -451,8 +468,9 @@ namespace StrandsAlgebra
 variable {R : Type*} [CommSemiring R]
 variable {α β : Type*} [LinearOrder α] [Fintype α] [LinearOrder β] [Fintype β]
 
-/-- Relabelling the points along an order isomorphism `e : α ≃o β` is an isomorphism of strands
-algebras, sending the basis element of `φ` to that of `φ.map e`. -/
+/-- Relabelling the points along an order isomorphism $`e : \alpha \simeq o \beta` is an isomorphism
+of strands algebras, sending the basis element of $`\varphi` to that of $`\varphi` relabelled along
+$`e` by {name}`TauCeti.StrandDiagram.map`. -/
 def mapAlgEquiv (e : α ≃o β) : StrandsAlgebra R α ≃ₐ[R] StrandsAlgebra R β :=
   AlgEquiv.ofLinearEquiv ((basis R α).equiv (basis R β) (StrandDiagram.mapEquiv e))
     (map_mul_of_basis _ fun φ ψ ↦ by
@@ -499,9 +517,10 @@ theorem mapAlgEquiv_idem (e : α ≃o β) (s : Finset α) :
     mapAlgEquiv e (idem s : StrandsAlgebra R α) = idem (s.map e.toEquiv.toEmbedding) := by
   rw [idem_def, mapAlgEquiv_of, StrandDiagram.map_idOn, idem_def]
 
-/-- **Orientation reversal of the strands algebra.** Rotating strand diagrams by half a turn is an
-isomorphism from the strands algebra of `α` to the opposite of the strands algebra of the reversed
-order `αᵒᵈ`, sending the basis element of `φ` to that of `φ.reverse`. -/
+/-- *Orientation reversal of the strands algebra.* Rotating strand diagrams by half a turn is an
+isomorphism from the strands algebra of {lean}`α` to the opposite of the strands algebra of the
+reversed order $`\alpha^{od}`, sending the basis element of $`\varphi` to that of $`\varphi` rotated
+by {forward}`TauCeti.StrandDiagram.reverse`. -/
 def reverseAlgEquiv : StrandsAlgebra R α ≃ₐ[R] (StrandsAlgebra R αᵒᵈ)ᵐᵒᵖ :=
   AlgEquiv.ofLinearEquiv
     (((basis R α).equiv (basis R αᵒᵈ) StrandDiagram.reverseEquiv).trans (opLinearEquiv R))
@@ -546,8 +565,8 @@ theorem reverseAlgEquiv_idem (s : Finset α) :
     reverseAlgEquiv (idem s : StrandsAlgebra R α) = op (idem (s.map toDual.toEmbedding)) := by
   rw [idem_def, reverseAlgEquiv_of, StrandDiagram.reverse_idOn, idem_def]
 
-/-- The strands algebra on `{1, …, n}` is isomorphic to its opposite: rotate each diagram by half a
-turn and relabel the reversed order by `i ↦ n + 1 - i` (here `Fin.rev`). -/
+/-- The strands algebra on $`\{1, \ldots, n\}` is isomorphic to its opposite: rotate each diagram by
+half a turn and relabel the reversed order by $`i \mapsto n + 1 - i` (here {name}`Fin.rev`). -/
 def revAlgEquiv (n : ℕ) : StrandsAlgebra R (Fin n) ≃ₐ[R] (StrandsAlgebra R (Fin n))ᵐᵒᵖ :=
   reverseAlgEquiv.trans (AlgEquiv.op (mapAlgEquiv Fin.revOrderIso))
 
@@ -556,8 +575,8 @@ theorem revAlgEquiv_of {n : ℕ} (φ : StrandDiagram (Fin n)) :
     revAlgEquiv n (of φ : StrandsAlgebra R (Fin n)) = op (of (φ.reverse.map Fin.revOrderIso)) := by
   simp [revAlgEquiv, AlgEquiv.op]
 
-/-- The anti-automorphism of the strands algebra on `{1, …, n}` is the rotation followed by the
-relabelling of the reversed order. -/
+/-- The anti-automorphism of the strands algebra on $`\{1, \ldots, n\}` is the rotation followed by
+the relabelling of the reversed order. -/
 theorem unop_revAlgEquiv_apply {n : ℕ} (x : StrandsAlgebra R (Fin n)) :
     unop (revAlgEquiv n x) = mapAlgEquiv Fin.revOrderIso (unop (reverseAlgEquiv x)) :=
   (rfl)
@@ -577,7 +596,7 @@ theorem mapAlgEquiv_differential (e : α ≃o β) (x : StrandsAlgebra R α) :
     OrderIso.coe_toEquiv]
 
 open StrandDiagram in
-/-- **Orientation reversal preserves the differential.** Rotating strand diagrams by half a turn
+/-- *Orientation reversal preserves the differential.* Rotating strand diagrams by half a turn
 commutes with the differential, which resolves crossings. -/
 theorem unop_reverseAlgEquiv_differential (x : StrandsAlgebra R α) :
     unop (reverseAlgEquiv (differential R α x)) =
@@ -612,7 +631,8 @@ theorem unop_reverseAlgEquiv_differential (x : StrandsAlgebra R α) :
         endpoint_eq_of_mem (toDual_mem_reverse_toDual.2 (hφ h).2)]
     · simp [endpoint_eq_of_mem (hψ h).1, endpoint_eq_of_mem (hψ h).2]
 
-/-- The anti-automorphism of the strands algebra on `{1, …, n}` commutes with the differential. -/
+/-- The anti-automorphism of the strands algebra on $`\{1, \ldots, n\}` commutes with the
+differential. -/
 theorem unop_revAlgEquiv_differential {n : ℕ} (x : StrandsAlgebra R (Fin n)) :
     unop (revAlgEquiv n (differential R (Fin n) x)) =
       differential R (Fin n) (unop (revAlgEquiv n x)) := by
@@ -638,15 +658,15 @@ theorem pointMultiplicity_comp_symm (e : α ≃o β) (p : α) (δ : α → ℤ) 
     exact Fintype.sum_equiv e.symm.toEquiv _ _ fun y ↦ by simp [e.symm_apply_lt]
   simp only [pointMultiplicity_apply, Function.comp_apply, OrderIso.symm_apply_apply, h]
 
-/-- The form `L` does not change when the points are relabelled along an order isomorphism. -/
+/-- The form $`L` does not change when the points are relabelled along an order isomorphism. -/
 theorem linking_comp_symm (e : α ≃o β) (δ₁ δ₂ : α → ℤ) :
     linking (δ₁ ∘ e.symm) (δ₂ ∘ e.symm) = linking δ₁ δ₂ := by
   rw [linking_apply, linking_apply]
   exact Fintype.sum_equiv e.symm.toEquiv _ _ fun q ↦ by
     simp [← pointMultiplicity_comp_symm e (e.symm q) δ₂]
 
-/-- Relabelling the points along an order isomorphism `e : α ≃o β` is an isomorphism of grading
-groups: it keeps the Maslov component and transports the boundary along `e`. -/
+/-- Relabelling the points along an order isomorphism $`e : \alpha \simeq o \beta` is an isomorphism
+of grading groups: it keeps the Maslov component and transports the boundary along {lean}`e`. -/
 def map (e : α ≃o β) : StrandGradingGroup α ≃* StrandGradingGroup β where
   toFun g := mk g.maslov (g.boundary ∘ e.symm)
   invFun g := mk g.maslov (g.boundary ∘ e)
@@ -687,7 +707,7 @@ theorem map_trans (e : α ≃o β) (e' : β ≃o γ) : map (e.trans e') = (map e
 theorem map_lambda (e : α ≃o β) : map e lambda = lambda := by
   ext <;> simp
 
-/-- Relabelling preserves the subgroup `G'(n)`. -/
+/-- Relabelling preserves the subgroup $`G'(n)`. -/
 @[simp]
 theorem map_mem_gPrime_iff (e : α ≃o β) {g : StrandGradingGroup α} :
     map e g ∈ gPrime ↔ g ∈ gPrime := by
@@ -697,9 +717,9 @@ theorem map_mem_gPrime_iff (e : α ≃o β) {g : StrandGradingGroup α} :
   simp only [mem_gPrime, map_maslov, map_boundary, h]
   rw [Fintype.sum_equiv e.symm.toEquiv (fun y ↦ g.boundary (e.symm y)) g.boundary fun _ ↦ rfl]
 
-/-- The multiplicity of the reversed class, with boundary `x ↦ -δ x`, at `p` for the reversed
-order exceeds `m(β, p)` by the total sum of `δ`. For the classes of diagrams, whose boundaries
-have total sum zero, the two multiplicities agree. -/
+/-- The multiplicity of the reversed class, with boundary $`x \mapsto -\delta x`, at {lean}`p` for
+the reversed order exceeds $`m(\beta, p)` by the total sum of {lean}`δ`. For the classes of
+diagrams, whose boundaries have total sum zero, the two multiplicities agree. -/
 theorem pointMultiplicity_toDual (p : α) (δ : α → ℤ) :
     pointMultiplicity (toDual p) (fun x ↦ -δ (ofDual x)) =
       pointMultiplicity p δ + ∑ x, (δ x : ℚ) := by
@@ -711,8 +731,8 @@ theorem pointMultiplicity_toDual (p : α) (δ : α → ℤ) :
   push_cast
   ring
 
-/-- **Reversal turns `L` around**: for the reversed order and the reversed classes, with
-boundaries `x ↦ -δ x`, the form `L` takes the value `L(β₂, β₁)`. -/
+/-- *Reversal turns $`L` around*: for the reversed order and the reversed classes, with
+boundaries $`x \mapsto -\delta x`, the form $`L` takes the value $`L(\beta_2, \beta_1)`. -/
 theorem linking_reverse (δ₁ δ₂ : α → ℤ) :
     linking (fun x : αᵒᵈ ↦ -δ₁ (ofDual x)) (fun x ↦ -δ₂ (ofDual x)) = linking δ₂ δ₁ := by
   have h : linking (fun x : αᵒᵈ ↦ -δ₁ (ofDual x)) (fun x ↦ -δ₂ (ofDual x)) =
@@ -724,11 +744,11 @@ theorem linking_reverse (δ₁ δ₂ : α → ℤ) :
   simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, ← linking_apply]
   linear_combination (-1 : ℚ) * linking_add_linking_swap δ₁ δ₂
 
-/-- **Orientation reversal of the grading group.** Reversing the order of the points, and with it
-the orientation of the classes, is an isomorphism from the grading group of `α` onto the opposite
-of the grading group of `αᵒᵈ`: it keeps the Maslov component and negates the boundary. So it is an
-anti-isomorphism, `R(g h) = R(h) R(g)`, matching the orientation reversal of the strands algebra
-`TauCeti.StrandsAlgebra.reverseAlgEquiv`. -/
+/-- *Orientation reversal of the grading group.* Reversing the order of the points, and with it the
+orientation of the classes, is an isomorphism from the grading group of {lean}`α` onto the opposite
+of the grading group of $`\alpha^{od}`: it keeps the Maslov component and negates the boundary. So
+it is an anti-isomorphism, $`R(g h) = R(h) R(g)`, matching the orientation reversal of the strands
+algebra {name}`TauCeti.StrandsAlgebra.reverseAlgEquiv`. -/
 def reverse : StrandGradingGroup α ≃* (StrandGradingGroup αᵒᵈ)ᵐᵒᵖ where
   toFun g := op (mk g.maslov fun x ↦ -g.boundary (ofDual x))
   invFun g := mk g.unop.maslov fun x ↦ -g.unop.boundary (toDual x)
@@ -761,26 +781,27 @@ theorem reverse_symm_boundary (g : (StrandGradingGroup αᵒᵈ)ᵐᵒᵖ) (x : 
   simp [reverse]
 
 /-- Reversal commutes with relabelling, which becomes relabelling along the dual order
-isomorphism `e.dual : αᵒᵈ ≃o βᵒᵈ`. -/
+isomorphism {lean}`e.dual : αᵒᵈ ≃o βᵒᵈ`. -/
 theorem reverse_map (e : α ≃o β) (g : StrandGradingGroup α) :
     (reverse (map e g)).unop = map e.dual (reverse g).unop := by
   ext x
   · simp
   · simp
 
-/-- Reversing twice is the identity, up to the identification `α ≃o αᵒᵈᵒᵈ`. -/
+/-- Reversing twice is the identity, up to the identification $`\alpha \simeq o \alpha^{odod}`. -/
 theorem reverse_reverse (g : StrandGradingGroup α) :
     (reverse (reverse g).unop).unop = map (OrderIso.dualDual α) g := by
   ext x
   · simp
   · simp
 
-/-- Reversal fixes the central element `λ`, so the differential keeps its degree `λ⁻¹`. -/
+/-- Reversal fixes the central element $`\lambda`, so the differential keeps its degree
+$`\lambda^{-1}`. -/
 @[simp]
 theorem reverse_lambda : reverse (lambda : StrandGradingGroup α) = op lambda :=
   unop_injective <| by ext <;> simp
 
-/-- Reversal preserves the subgroup `G'(n)`. -/
+/-- Reversal preserves the subgroup $`G'(n)`. -/
 @[simp]
 theorem unop_reverse_mem_gPrime_iff {g : StrandGradingGroup α} :
     (reverse g).unop ∈ gPrime ↔ g ∈ gPrime := by
@@ -793,16 +814,16 @@ theorem unop_reverse_mem_gPrime_iff {g : StrandGradingGroup α} :
 
 variable (n : ℕ)
 
-/-- The orientation reversal of the grading group of the strands algebra on `{1, …, n}`: reverse
-the order and relabel it by `i ↦ n + 1 - i` (here `Fin.rev`). It is the anti-automorphism matching
-`TauCeti.StrandsAlgebra.revAlgEquiv`. -/
+/-- The orientation reversal of the grading group of the strands algebra on $`\{1, \ldots, n\}`:
+reverse the order and relabel it by $`i \mapsto n + 1 - i` (here {name}`Fin.rev`). It is the
+anti-automorphism matching {name}`TauCeti.StrandsAlgebra.revAlgEquiv`. -/
 def rev : StrandGradingGroup (Fin n) ≃* (StrandGradingGroup (Fin n))ᵐᵒᵖ :=
   reverse.trans (MulEquiv.op (map Fin.revOrderIso))
 
 variable {n}
 
-/-- The orientation reversal of the grading group of `{1, …, n}` is the reversal followed by the
-relabelling of the reversed order. -/
+/-- The orientation reversal of the grading group of $`\{1, \ldots, n\}` is the reversal followed by
+the relabelling of the reversed order. -/
 theorem unop_rev_apply (g : StrandGradingGroup (Fin n)) :
     (rev n g).unop = map Fin.revOrderIso (reverse g).unop :=
   (rfl)
@@ -836,13 +857,14 @@ theorem unop_rev_mem_gPrime_iff {g : StrandGradingGroup (Fin n)} :
   simp [rev, MulEquiv.op]
 
 variable (n) in
-/-- **The reversal keeping classes as chains.** The anti-automorphism `R(j, β) = (j, r_*(β))` of
-the grading group induced by the identity map `r : Z → -Z` (Lipshitz, Ozsváth and Thurston,
-(10.19)): reading the points of `{1, …, n}` in the reversed order (`Fin.rev`), it keeps the Maslov
-component and the boundary of a class as a `0`-chain. It differs from
-`TauCeti.StrandGradingGroup.rev`, which follows the rotation of strand diagrams and negates the
-boundary, by `TauCeti.StrandGradingGroup.negBoundary`. The gradings of domains of a bordered
-Heegaard diagram enter the grading of its type `D` structure over `A(-Z)` through this map. -/
+/-- *The reversal keeping classes as chains.* The anti-automorphism $`R(j, \beta) = (j, r_*(\beta))`
+of the grading group induced by the identity map $`r : Z \to -Z` (Lipshitz, Ozsváth and Thurston,
+(10.19)): reading the points of $`\{1, \ldots, n\}` in the reversed order ({name}`Fin.rev`), it
+keeps the Maslov component and the boundary of a class as a $`0`-chain. It differs from
+{name}`TauCeti.StrandGradingGroup.rev`, which follows the rotation of strand diagrams and negates
+the boundary, by {name}`TauCeti.StrandGradingGroup.negBoundary`. The gradings of domains of a
+bordered Heegaard diagram enter the grading of its type $`D` structure over $`A(-Z)` through this
+map. -/
 def revChain : StrandGradingGroup (Fin n) ≃* (StrandGradingGroup (Fin n))ᵐᵒᵖ :=
   (rev n).trans (MulEquiv.op negBoundary)
 
@@ -874,7 +896,7 @@ theorem revChain_symm_boundary (g : (StrandGradingGroup (Fin n))ᵐᵒᵖ) (i : 
 theorem revChain_lambda : revChain n lambda = op lambda :=
   unop_injective <| by ext <;> simp
 
-/-- The reversal keeping classes as chains preserves `G'(n)`. -/
+/-- The reversal keeping classes as chains preserves $`G'(n)`. -/
 @[simp]
 theorem unop_revChain_mem_gPrime_iff {g : StrandGradingGroup (Fin n)} :
     (revChain n g).unop ∈ gPrime ↔ g ∈ gPrime := by
@@ -904,7 +926,7 @@ theorem grading_map (e : α ≃o β) (φ : StrandDiagram α) :
   · simp
 
 /-- The class of a rotated diagram has the negated boundary: its strands run from the end points
-of `φ` to its starting points. -/
+of {lean}`φ` to its starting points. -/
 @[simp]
 theorem boundary_reverse (φ : StrandDiagram α) (x : αᵒᵈ) :
     φ.reverse.boundary x = -φ.boundary (ofDual x) := by
@@ -912,10 +934,10 @@ theorem boundary_reverse (φ : StrandDiagram α) (x : αᵒᵈ) :
     toDual_symm_eq]
   ring
 
-/-- **Rotation reverses the grading.** The grading of a diagram rotated by half a turn is the
+/-- *Rotation reverses the grading.* The grading of a diagram rotated by half a turn is the
 orientation reversal of its grading. Its Maslov component is unchanged: rotation preserves the
 crossings, and the multiplicities of the class of a diagram at its starting points have the same
-sum as its multiplicities at its end points, because `L` vanishes on the class. -/
+sum as its multiplicities at its end points, because $`L` vanishes on the class. -/
 @[simp]
 theorem grading_reverse (φ : StrandDiagram α) :
     φ.reverse.grading = (StrandGradingGroup.reverse φ.grading).unop := by
@@ -933,9 +955,9 @@ theorem grading_reverse (φ : StrandDiagram α) :
     simp [pointMultiplicity_toDual, hsum, hST]
   · simp
 
-/-- The boundary of the product of the gradings of the diagrams of a sequence on `{1, …, n}`,
-each rotated by half a turn and relabelled by `Fin.rev`, is the reversal of minus the sum of the
-boundaries of their classes. -/
+/-- The boundary of the product of the gradings of the diagrams of a sequence on
+$`\{1, \ldots, n\}`, each rotated by half a turn and relabelled by {name}`Fin.rev`, is the reversal
+of minus the sum of the boundaries of their classes. -/
 theorem boundary_prod_grading_reverse_map {n : ℕ} (ρ : List (StrandDiagram (Fin n)))
     (i : Fin n) :
     (ρ.map fun φ : StrandDiagram (Fin n) ↦
@@ -958,8 +980,8 @@ open StrandDiagram StrandGradingGroup
 variable {R : Type*} [CommSemiring R]
 variable {α β : Type*} [LinearOrder α] [Fintype α] [LinearOrder β] [Fintype β]
 
-/-- Relabelling along an order isomorphism `e` carries the part of grading `g` onto the part of
-grading `StrandGradingGroup.map e g`. -/
+/-- Relabelling along an order isomorphism {lean}`e` carries the part of grading {lean}`g` onto the
+part of grading {lean}`StrandGradingGroup.map e g`. -/
 @[simp]
 theorem mapAlgEquiv_mem_gradedPart_iff (e : α ≃o β) {g : StrandGradingGroup α}
     {x : StrandsAlgebra R α} :
@@ -968,8 +990,8 @@ theorem mapAlgEquiv_mem_gradedPart_iff (e : α ≃o β) {g : StrandGradingGroup 
   exact mem_gradedPartBy_iff_of_basis (mapAlgEquiv e).toLinearEquiv (mapEquiv e)
     (StrandGradingGroup.map e).injective (mapAlgEquiv_of e) (grading_map e)
 
-/-- **Orientation reversal of the strands algebra is graded by the reversal of the grading
-group**: it carries the part of grading `g` onto the part of grading `R(g)`. -/
+/-- *Orientation reversal of the strands algebra is graded by the reversal of the grading
+group*: it carries the part of grading {lean}`g` onto the part of grading $`R(g)`. -/
 @[simp]
 theorem unop_reverseAlgEquiv_mem_gradedPart_iff {g : StrandGradingGroup α}
     {x : StrandsAlgebra R α} :
@@ -981,8 +1003,8 @@ theorem unop_reverseAlgEquiv_mem_gradedPart_iff {g : StrandGradingGroup α}
     reverseEquiv (unop_injective.comp StrandGradingGroup.reverse.injective)
     (fun φ ↦ by simp) grading_reverse
 
-/-- The anti-automorphism of the strands algebra on `{1, …, n}` carries the part of grading `g`
-onto the part of grading `TauCeti.StrandGradingGroup.rev n g`. -/
+/-- The anti-automorphism of the strands algebra on $`\{1, \ldots, n\}` carries the part of grading
+{lean}`g` onto the part of grading {lean}`TauCeti.StrandGradingGroup.rev n g`. -/
 @[simp]
 theorem unop_revAlgEquiv_mem_gradedPart_iff {n : ℕ} {g : StrandGradingGroup (Fin n)}
     {x : StrandsAlgebra R (Fin n)} :

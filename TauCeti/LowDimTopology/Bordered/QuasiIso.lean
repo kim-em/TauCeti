@@ -6,55 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.BalancedTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphism invariance of the box tensor product
 
-Let `(A, d)` be a differential algebra over a ring `R` of characteristic two, with idempotent
-cycles `ι s`, and let `N` be a type `D` structure over `A` whose coefficients strictly increase a
-height `h : X → ℕ` on its generators: `coeff x y ≠ 0` only when `h x < h y`. This is the
-hypothesis of `TauCeti.TypeDStructure.isBounded_of_lt`, under which `N` is bounded. This file
-proves that the box tensor product `M ⊠ N` with differential right modules `M` preserves
-quasi-isomorphisms, and hence so does the tensor product `M ⊗_A (A ⊠ N)` with the induced module.
+Let $`(A, d)` be a differential algebra over a ring $`R` of characteristic two, with idempotent
+cycles $`\iota s`, and let $`N` be a type $`D` structure over $`A` whose coefficients strictly
+increase a height $`h : X \to \mathbb{N}` on its generators: $`\operatorname{coeff}(x, y) \ne 0`
+only when $`h(x) < h(y)`. This is the hypothesis of {name}`TauCeti.TypeDStructure.isBounded_of_lt`,
+under which $`N` is bounded. This file proves that the box tensor product $`M \boxtimes N` with
+differential right modules $`M` preserves quasi-isomorphisms, and hence so does the tensor product
+$`M \otimes_A (A \boxtimes N)` with the induced module.
 
-An equivariant map `f : M → M'` acts on box tensor products entrywise,
-`(f ⊠ 1) φ = f ∘ φ` (`TauCeti.TypeDStructure.boxTensorMap`, in
-`TauCeti.LowDimTopology.Bordered.TypeD`), and when `f` commutes with the differentials so does
-`f ⊠ 1`. The main results are:
+An equivariant map $`f : M \to M'` acts on box tensor products entrywise,
+$`(f \boxtimes 1) \varphi = f \circ \varphi` ({name}`TauCeti.TypeDStructure.boxTensorMap`, in
+{module}`TauCeti.LowDimTopology.Bordered.TypeD`), and when $`f` commutes with the differentials so
+does $`f \boxtimes 1`. The main results are:
 
-* **Acyclicity.** If `M` is acyclic, so is `M ⊠ N`
-  (`TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential`). The height filters `M ⊠ N`: the
-  box differential of a row vector supported in heights `≥ k` is again supported there, and on the
-  generators of height exactly `k` it is `dM` entrywise, since no coefficient joins two generators
-  of the same height. So a cycle supported in heights `≥ k` has components of height `k` which are
-  cycles of `M`, hence boundaries; subtracting the box differential of their primitives leaves a
-  cycle supported in heights `≥ k + 1`, and induction on `k` concludes.
-* **Quasi-isomorphism invariance.** If `f` induces a bijection on homology, so does `f ⊠ 1`
-  (`TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`). The mapping cone of `f`, a
-  differential right module (`TauCeti.IsUngradedDGRightModule.mappingCone`), is acyclic, so its
-  box tensor product with `N` is acyclic, and that box tensor product is the mapping cone of
-  `f ⊠ 1`.
-* **The tensor product with the induced module.** Through the identification
-  `M ⊗_A (A ⊠ N) ≅ M ⊠ N` (`TauCeti.TypeDStructure.balancedTensorEquiv`), which is natural in `M`,
-  the functor `M ↦ M ⊗_A (A ⊠ N)` preserves quasi-isomorphisms
-  (`TauCeti.TypeDStructure.homologyMap_balancedTensorProduct_map_bijective`): the induced module
-  `A ⊠ N` is K-flat. This is the property that lets `M ⊗_A (A ⊠ N)`, and so `M ⊠ N`, stand for the
-  derived tensor product of `M` with `A ⊠ N`: replacing `M` by a quasi-isomorphic module does not
-  change its homology.
+* *Acyclicity.* If $`M` is acyclic, so is $`M \boxtimes N`
+  ({forward}`TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential`). The height filters
+  $`M \boxtimes N`: the box differential of a row vector supported in heights $`\ge k` is again
+  supported there, and on the generators of height exactly $`k` it is $`dM` entrywise, since no
+  coefficient joins two generators of the same height. So a cycle supported in heights $`\ge k` has
+  components of height $`k` which are cycles of $`M`, hence boundaries; subtracting the box
+  differential of their primitives leaves a cycle supported in heights $`\ge k + 1`, and induction
+  on $`k` concludes.
+* *Quasi-isomorphism invariance.* If $`f` induces a bijection on homology, so does $`f \boxtimes 1`
+  ({forward}`TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`). The mapping cone of $`f`,
+  a differential right module ({name}`TauCeti.IsUngradedDGRightModule.mappingCone`), is acyclic, so
+  its box tensor product with $`N` is acyclic, and that box tensor product is the mapping cone of
+  $`f \boxtimes 1`.
+* *The tensor product with the induced module.* Through the identification an isomorphism
+  $`M \otimes_A (A \boxtimes N) \to M \boxtimes N`
+  ({name}`TauCeti.TypeDStructure.balancedTensorEquiv`), which is natural in $`M`, the functor
+  $`M \mapsto M \otimes_A (A \boxtimes N)` preserves quasi-isomorphisms
+  ({forward}`TauCeti.TypeDStructure.homologyMap_balancedTensorProduct_map_bijective`): the induced
+  module $`A \boxtimes N` is K-flat. This is the property that lets $`M \otimes_A (A \boxtimes N)`,
+  and so $`M \boxtimes N`, stand for the derived tensor product of $`M` with $`A \boxtimes N`:
+  replacing $`M` by a quasi-isomorphic module does not change its homology.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential`: `M ⊠ N` is acyclic when `M` is.
-* `TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`: `f ⊠ 1` is a quasi-isomorphism when
-  `f` is.
-* `TauCeti.TypeDStructure.homologyMap_balancedTensorProduct_map_bijective`: `f ⊗ 1` on
-  `M ⊗_A (A ⊠ N)` is a quasi-isomorphism when `f` is.
+* {forward}`TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential`: $`M \boxtimes N` is acyclic
+  when $`M` is.
+* {forward}`TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`: $`f \boxtimes 1` is a
+  quasi-isomorphism when $`f` is.
+* {forward}`TauCeti.TypeDStructure.homologyMap_balancedTensorProduct_map_bijective`: $`f \otimes 1`
+  on $`M \otimes_A (A \boxtimes N)` is a quasi-isomorphism when $`f` is.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (boundedness of type `D` structures, and the box tensor product as a model of the
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Chapter 2 (boundedness of type $`D` structures, and the box tensor product as a model of the
   derived tensor product).
 -/
 
@@ -77,8 +84,9 @@ section Acyclic
 
 variable {h : X → ℕ}
 
-/-- The part `φ ⬝ δ` of the box differential vanishes at a generator `y` when `φ` vanishes at every
-generator below `y`, since the coefficients increase the height. -/
+/-- The part $`\varphi \cdot \delta` of the box differential vanishes at a generator {lean}`y` when
+{lean}`φ` vanishes at every generator below {lean}`y`, since the coefficients increase the height.
+-/
 private theorem continuationMap_coeff_apply_eq_zero (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y)
     {φ : X → M} {y : X} (hφ : ∀ x, h x < h y → φ x = 0) :
     continuationMap R M N.coeff φ y = 0 := by
@@ -88,10 +96,10 @@ private theorem continuationMap_coeff_apply_eq_zero (hh : ∀ x y, N.coeff x y �
   · rw [hxy, op_zero, zero_smul]
   · rw [hφ x (hh x y hxy), smul_zero]
 
-/-- **The inductive step.** A cycle of the box differential which vanishes on the generators of
-height `< k` is a boundary, provided every generator has height `< k + n`. Its components of
-height `k` are cycles of `M`; subtracting the box differential of their primitives, placed in the
-summands of the idempotents, leaves a cycle vanishing on the generators of height `< k + 1`. -/
+/-- *The inductive step.* A cycle of the box differential which vanishes on the generators of height
+$`< k` is a boundary, provided every generator has height $`< k + n`. Its components of height
+{lean}`k` are cycles of {lean}`M`; subtracting the box differential of their primitives, placed in
+the summands of the idempotents, leaves a cycle vanishing on the generators of height $`< k + 1`. -/
 private theorem exists_boxDifferential_eq [CharP R 2] (hidem : ∀ s, IsIdempotentElem (ι s))
     (hι : ∀ s, d (ι s) = 0) {dM : M →ₗ[R] M} (hM : IsUngradedDGRightModule d dM)
     (hMex : ker dM ≤ range dM) (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y) (n : ℕ) :
@@ -134,9 +142,9 @@ private theorem exists_boxDifferential_eq [CharP R 2] (hidem : ∀ s, IsIdempote
         · rw [show ψ₀ y = 0 from ite_eq_right hyk, map_zero, hφk y (by omega)]
     exact ⟨ψ₀ + ψ₁, add_mem hψ₀ hψ₁, by rw [map_add, hdψ₁, add_sub_cancel]⟩
 
-/-- **The box tensor product of an acyclic module is acyclic.** If the differential module `M` is
-acyclic and the coefficients of `N` strictly increase a height on its generators, then every
-cycle of `M ⊠ N` is a boundary. -/
+/-- *The box tensor product of an acyclic module is acyclic.* If the differential module {lean}`M`
+is acyclic and the coefficients of {lean}`N` strictly increase a height on its generators, then
+every cycle of $`M \boxtimes N` is a boundary. -/
 theorem ker_le_range_boxTensorDifferential [CharP R 2] (hidem : ∀ s, IsIdempotentElem (ι s))
     (hι : ∀ s, d (ι s) = 0) {dM : M →ₗ[R] M} (hM : IsUngradedDGRightModule d dM)
     (hMex : ker dM ≤ range dM) (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y) :
@@ -158,9 +166,9 @@ section QuasiIso
 
 variable [CharP R 2] {dM : M →ₗ[R] M} {dM' : M' →ₗ[R] M'}
 
-/-- The box differential of the mapping cone of `f`, on a row vector `ξ` of pairs, is the mapping
-cone of `f ⊠ 1` on the pair of row vectors of components of `ξ`; the signs are invisible in
-characteristic two. -/
+/-- The box differential of the mapping cone of {lean}`f`, on a row vector {lean}`ξ` of pairs, is
+the mapping cone of $`f \boxtimes 1` on the pair of row vectors of components of {lean}`ξ`; the
+signs are invisible in characteristic two. -/
 private theorem boxDifferential_mappingCone_apply (f : M →ₗ[R] M') (ξ : X → M × M') (y : X) :
     N.boxDifferential (mappingCone dM dM' f) ξ y =
       (N.boxDifferential dM (fun x => (ξ x).1) y,
@@ -170,10 +178,10 @@ private theorem boxDifferential_mappingCone_apply (f : M →ₗ[R] M') (ξ : X �
       mappingCone_apply, neg_eq_self_of_charTwo R, Prod.fst_add, Prod.snd_add, Prod.fst_sum,
       Prod.snd_sum, Prod.smul_fst, Prod.smul_snd, add_assoc]
 
-/-- **The box tensor product preserves quasi-isomorphisms.** Let `f : M → M'` be an equivariant
-map of differential right modules commuting with the differentials, and suppose that the
-coefficients of `N` strictly increase a height on its generators. If `f` induces a bijection on
-homology, then so does `f ⊠ 1 : M ⊠ N → M' ⊠ N`. -/
+/-- *The box tensor product preserves quasi-isomorphisms.* Let $`f : M \to M'` be an equivariant map
+of differential right modules commuting with the differentials, and suppose that the coefficients of
+{lean}`N` strictly increase a height on its generators. If {lean}`f` induces a bijection on
+homology, then so does $`f \boxtimes 1 : M \boxtimes N \to M' \boxtimes N`. -/
 theorem homologyMap_boxTensorMap_bijective (hidem : ∀ s, IsIdempotentElem (ι s))
     (hι : ∀ s, d (ι s) = 0) (hM : IsUngradedDGRightModule d dM)
     (hM' : IsUngradedDGRightModule d dM') (f : M →ₗ[R] M')
@@ -217,11 +225,12 @@ theorem homologyMap_boxTensorMap_bijective (hidem : ∀ s, IsIdempotentElem (ι 
 
 variable [IsScalarTower R Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M']
 
-/-- **The tensor product with the induced module preserves quasi-isomorphisms.** Let `f : M → M'`
+/-- *The tensor product with the induced module preserves quasi-isomorphisms.* Let $`f : M \to M'`
 be an equivariant map of differential right modules commuting with the differentials, and suppose
-that the coefficients of `N` strictly increase a height on its generators. If `f` induces a
-bijection on homology, then so does `f ⊗ 1 : M ⊗_A (A ⊠ N) → M' ⊗_A (A ⊠ N)`, for the tensor
-differentials `dM ⊗ 1 + 1 ⊗ ∂`. -/
+that the coefficients of {lean}`N` strictly increase a height on its generators. If {lean}`f`
+induces a bijection on homology, then so does
+$`f \otimes 1 : M \otimes_A (A \boxtimes N) \to M' \otimes_A (A \boxtimes N)`, for the tensor
+differentials $`dM \otimes 1 + 1 \otimes \partial`. -/
 theorem homologyMap_balancedTensorProduct_map_bijective (hd : IsUngradedDGAlgebra d)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (hM : IsUngradedDGRightModule d dM) (hM' : IsUngradedDGRightModule d dM') (f : M →ₗ[R] M')

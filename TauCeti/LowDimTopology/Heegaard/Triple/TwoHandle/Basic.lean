@@ -14,157 +14,185 @@ import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Group.AffineSequence
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-one triple of a two-handle
 
-Fix `p ≥ 1`. On the torus `ℝ² / ℤ²` let `α` be the line `y = 0` oriented by increasing `x`, `β`
-the line `x = -1 / (2p)` oriented by decreasing `y`, and `γ` the closed curve `t ↦ (t, -p t)`
-oriented by increasing `t`. Then `α` meets `β` once, at `x = (-1 / (2p), 0)`, `β` meets `γ` once,
-at `y = (-1 / (2p), 1 / 2)`, and `α` meets `γ` in the `p` points `w_m = (m / p, 0)`. So `(α, β)` and
-`(β, γ)` are diagrams of `S³`, and `(α, γ)` is a genus-one diagram of a lens space with `p`
-generators, one in each of its spin^c structures. The triple diagram `(T², α, β, γ)` presents the
-cobordism obtained by attaching a two-handle to `S³ × [0, 1]` along an unknot; its four-manifold
-`X_{αβγ}` with the `S³` end `(β, γ)` filled in is the two-handle cobordism `W` from the first `S³`
-to the lens space. This file computes the triangle domains, the periodic domains, Sarkar's
-Maslov indices and the grading shifts of this triple, compares the shifts with the degree
-`(c₁(𝔰)² - 2 χ(W) - 3 σ(W)) / 4` of the cobordism maps (`LinearMap.cobordismDegree`), and
-computes the domains counted by its triangle maps. This is the two-handle model from which Ozsváth
-and Szabó normalize the absolute grading.
+Fix $`p \ge 1`. On the torus $`\mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the line $`y = 0`
+oriented by increasing $`x`, $`\beta` the line $`x = -1 / (2p)` oriented by decreasing $`y`, and
+$`\gamma` the closed curve $`t \mapsto (t, -p t)` oriented by increasing $`t`. Then $`\alpha` meets
+$`\beta` once, at $`x = (-1 / (2p), 0)`, $`\beta` meets $`\gamma` once, at
+$`y = (-1 / (2p), 1 / 2)`, and $`\alpha` meets $`\gamma` in the $`p` points $`w_m = (m / p, 0)`. So
+$`(\alpha, \beta)` and $`(\beta, \gamma)` are diagrams of $`S^3`, and $`(\alpha, \gamma)` is a
+genus-one diagram of a lens space with $`p` generators, one in each of its spin^c structures. The
+triple diagram $`(T^2, \alpha, \beta, \gamma)` presents the cobordism obtained by attaching a
+two-handle to $`S^3 \times [0, 1]` along an unknot; its four-manifold $`X_{\alpha\beta\gamma}` with
+the $`S^3` end $`(\beta, \gamma)` filled in is the two-handle cobordism $`W` from the first $`S^3`
+to the lens space. This file computes the triangle domains, the periodic domains, Sarkar's Maslov
+indices and the grading shifts of this triple, compares the shifts with the degree
+$`(c_1(\mathfrak{s})^2 - 2 \chi(W) - 3 \sigma(W)) / 4` of the cobordism maps
+({name}`LinearMap.cobordismDegree`), and computes the domains counted by its triangle maps. This is
+the two-handle model from which Ozsváth and Szabó normalize the absolute grading.
 
-**The incidence data.** Along `α` the points are `x, w_0, …, w_{p-1}`, and along `γ` they are
-`y, w_0, …, w_{p-1}`. The three curves cut the torus into `p + 2` discs, labelled `0, …, p + 1`
-so that the `α`-arc starting at the `s`-th point of `α` has the region `s` on its left and the
-region `s + 1` on its right. The regions `0` and `p + 1` are the small triangles with corners
-`x, w_0, y` and `w_{p-1}, x, y` that `β` cuts off the strips between consecutive arcs of `γ`, and
-the regions `1, …, p` are these strips, the regions `1` and `p` without the triangles. The
-basepoint lies in the region `1`.
-`TauCeti.HeegaardTripleRegionSystem.twoHandleTriple p` records this data; for `p = 1` the three
-curves are, up to translation, the three lines of `TauCeti.HeegaardTripleRegionSystem.torusTriple`,
-with `β` and `γ` oriented the other way and the regions labelled differently.
-The labels are those of the complementary regions of the three curves on the torus
-(`TauCeti.LowDimTopology.Heegaard.Triple.TwoHandle.Region`).
+*The incidence data.* Along $`\alpha` the points are $`x, w_0, \ldots, w_{p-1}`, and along $`\gamma`
+they are $`y, w_0, \ldots, w_{p-1}`. The three curves cut the torus into $`p + 2` discs, labelled
+$`0, \ldots, p + 1` so that the $`\alpha`-arc starting at the $`s`-th point of $`\alpha` has the
+region $`s` on its left and the region $`s + 1` on its right. The regions $`0` and $`p + 1` are the
+small triangles with corners $`x, w_0, y` and $`w_{p-1}, x, y` that $`\beta` cuts off the strips
+between consecutive arcs of $`\gamma`, and the regions $`1, \ldots, p` are these strips, the regions
+$`1` and $`p` without the triangles. The basepoint lies in the region $`1`.
+{forward_lean}`TauCeti.HeegaardTripleRegionSystem.twoHandleTriple p` records this data; for $`p = 1`
+the three curves are, up to translation, the three lines of
+{name}`TauCeti.HeegaardTripleRegionSystem.torusTriple`, with $`\beta` and $`\gamma` oriented the
+other way and the regions labelled differently. The labels are those of the complementary regions of
+the three curves on the torus
+({module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.TwoHandle.Region`).
 
-**Triangle domains.** A domain `D : Fin (p + 2) → ℤ` is a triangle domain with corners `x`, `y`,
-`w_i` exactly when its second differences `D(t) - 2 D(t + 1) + D(t + 2)`, `t < p`, vanish except
-for the value `1` at `t = i`; equivalently
-`D(t) = D(0) + σ t + max(0, t - i - 1)` with `σ = D(1) - D(0)`
-(`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_iff`). So the triangle
-classes at `w_i` are the translates of one of them by the whole torus and by the triply periodic
-domain `P₀(t) = t - 1`, which generates all triply periodic domains
-(`TauCeti.HeegaardTripleRegionSystem.triplyPeriodicDomains_twoHandleTriple`); `∂P₀ = α + p β - γ`
-caps off to the core of the two-handle. The nonnegative ones avoiding the basepoint are
-`T_i(t) = max(0, t - i - 1)`, the region `p + 1` for `i = p - 1`, and for `i = 0` also the region
-`0` (`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_and_nonneg_iff`).
+*Triangle domains.* A domain $`D \colon \operatorname{Fin}(p + 2) \to \mathbb{Z}` is a triangle
+domain with corners $`x`, $`y`, $`w_i` exactly when its second differences
+$`D(t) - 2 D(t + 1) + D(t + 2)`, $`t < p`, vanish except for the value $`1` at $`t = i`;
+equivalently $`D(t) = D(0) + \sigma t + \max(0, t - i - 1)` with $`\sigma = D(1) - D(0)`
+({forward}`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_iff`). So the
+triangle classes at $`w_i` are the translates of one of them by the whole torus and by the triply
+periodic domain $`P_0(t) = t - 1`, which generates all triply periodic domains
+({forward}`TauCeti.HeegaardTripleRegionSystem.triplyPeriodicDomains_twoHandleTriple`);
+$`\partial P_0 = \alpha + p \beta - \gamma` caps off to the core of the two-handle. The nonnegative
+ones avoiding the basepoint are $`T_i(t) = \max(0, t - i - 1)`, the region $`p + 1` for
+$`i = p - 1`, and for $`i = 0` also the region $`0`
+({forward}`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_and_nonneg_iff`).
 
-**Maslov index and grading shift.** With all regions discs, Sarkar's Maslov index of a triangle
-domain at `w_i` is `2 D(0) - p σ² + (2 i + 2 - p) σ`
-(`TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple`); in particular the nonnegative
-triangle domains avoiding the basepoint have Maslov index zero
-(`TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple_eq_zero`). The basepoint
-multiplicity of `D` is `D(1)`, so the grading shift for gradings `gr` of the three diagrams is
-`gr(w_i) - gr(x) - gr(y) - p σ² + (2 i - p) σ`. Completing the square, with
-`k = 2 p σ + p - 2 i`, this is
+*Maslov index and grading shift.* With all regions discs, Sarkar's Maslov index of a triangle domain
+at $`w_i` is $`2 D(0) - p \sigma^2 + (2 i + 2 - p) \sigma`
+({forward}`TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple`); in particular the
+nonnegative triangle domains avoiding the basepoint have Maslov index zero
+({forward}`TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple_eq_zero`). The basepoint
+multiplicity of $`D` is $`D(1)`, so the grading shift for gradings $`gr` of the three diagrams is
+$`gr(w_i) - gr(x) - gr(y) - p \sigma^2 + (2 i - p) \sigma`. Completing the square, with
+$`k = 2 p \sigma + p - 2 i`, this is
 
-`gr(w_i) - gr(x) - gr(y) - (p - (p - 2 i)²) / (4 p) + (p - k²) / (4 p)`,
+$`gr(w_i) - gr(x) - gr(y) - (p - (p - 2 i)^2) / (4 p) + (p - k^2) / (4 p)`,
 
-and `(p - k²) / (4 p)` is the degree `(c² - 2 χ - 3 σ) / 4` of a cobordism with Euler characteristic
-`1` and intersection form `⟨-p⟩`, whose first Chern class takes the value `k` on the generator of
-`H₂` (`LinearMap.cobordismDegree_neg_mul_smul_one`): the two-handle cobordism along an unknot of
-framing `-p`. The value `k` is odd exactly when `p` is, as the value of a characteristic class must
-be, and adding `P₀` changes it by `2 p` and the shift by `-k - p`, as twisting by the core class
-changes the degree (`LinearMap.cobordismDegree_add_two_smul`). That `k` is, up to the sign fixed by
-an orientation of the core, the value of the first Chern class of the spin^c structure of the
-triangle class is the geometric content of this identification and is not formalized here. Hence
-every grading shift at `w_i` is the cobordism degree of its class exactly when
-`gr(w_i) = gr(x) + gr(y) + (p - (p - 2 i)²) / (4 p)`
-(`TauCeti.HeegaardTripleRegionSystem.forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff`).
-With the two copies of `S³` in degree `0`, this assigns `w_i` the degree `(p - (p - 2 i)²) / (4 p)`.
-These are the correction terms of the lens space bounding the two-handle of framing `-p` given by
-Ozsváth and Szabó's recursion (Proposition 4.8 with `q = 1`), and the lattice correction terms
-`(p - k₀²) / (4 p)` of the one-vertex plumbing of weight `-p` at `k₀ = p - 2 i`
-(`TauCeti.oneVertexPlumbing_latticeCorrectionTerm`).
+and $`(p - k^2) / (4 p)` is the degree $`(c^2 - 2 \chi - 3 \sigma) / 4` of a cobordism with Euler
+characteristic $`1` and intersection form $`\langle-p\rangle`, whose first Chern class takes the
+value $`k` on the generator of $`H_2` ({name}`LinearMap.cobordismDegree_neg_mul_smul_one`): the
+two-handle cobordism along an unknot of framing $`-p`. The value $`k` is odd exactly when $`p` is,
+as the value of a characteristic class must be, and adding $`P_0` changes it by $`2 p` and the shift
+by $`-k - p`, as twisting by the core class changes the degree
+({name}`LinearMap.cobordismDegree_add_two_smul`). That $`k` is, up to the sign fixed by an
+orientation of the core, the value of the first Chern class of the spin^c structure of the triangle
+class is the geometric content of this identification and is not formalized here. Hence every
+grading shift at $`w_i` is the cobordism degree of its class exactly when
+$`gr(w_i) = gr(x) + gr(y) + (p - (p - 2 i)^2) / (4 p)`
+({forward}`TauCeti.HeegaardTripleRegionSystem.forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff`).
+With the two copies of $`S^3` in degree $`0`, this assigns $`w_i` the degree
+$`(p - (p - 2 i)^2) / (4 p)`. These are the correction terms of the lens space bounding the
+two-handle of framing $`-p` given by Ozsváth and Szabó's recursion (Proposition 4.8 with $`q = 1`),
+and the lattice correction terms $`(p - k_0^2) / (4 p)` of the one-vertex plumbing of weight $`-p`
+at $`k_0 = p - 2 i`
+({name (scope := "TauCeti.LowDimTopology.Plumbing.OneVertex")}`TauCeti.oneVertexPlumbing_latticeCorrectionTerm`).
 
-**Admissibility.** For `p ≥ 1` none of the three diagrams has a nonzero periodic domain, since
-`∂P₀` contains all three curves, so the triple has no nonzero sum of doubly periodic domains and is
-weakly admissible, and strongly admissible at every triangle domain
-(`TauCeti.HeegaardTripleRegionSystem.doublyPeriodicDomains_twoHandleTriple`). But `P₀` itself is
-not such a sum, so the general finiteness theorems for the triangle counts, which assume that every
-triply periodic domain is a sum of doubly periodic domains, do not apply. Two triangle domains at
-`w_i` differ by a sum of doubly periodic domains and copies of the whole surface exactly when they
-have the same `σ` (`sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff`), so the
-classes of triangle domains, which on the geometric triple are the spin^c structures of `W`, are
-indexed by `σ`, or by `k`.
+*Admissibility.* For $`p \ge 1` none of the three diagrams has a nonzero periodic domain, since
+$`\partial P_0` contains all three curves, so the triple has no nonzero sum of doubly periodic
+domains and is weakly admissible, and strongly admissible at every triangle domain
+({forward}`TauCeti.HeegaardTripleRegionSystem.doublyPeriodicDomains_twoHandleTriple`). But $`P_0`
+itself is not such a sum, so the general finiteness theorems for the triangle counts, which assume
+that every triply periodic domain is a sum of doubly periodic domains, do not apply. Two triangle
+domains at $`w_i` differ by a sum of doubly periodic domains and copies of the whole surface exactly
+when they have the same $`\sigma`
+({forward (full := TauCeti.HeegaardTripleRegionSystem.sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff)}`sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff`),
+so the classes of triangle domains, which on the geometric triple are the spin^c structures of $`W`,
+are indexed by $`\sigma`, or by $`k`.
 
-**The triangle counts.** Each class contains exactly one triangle domain of Maslov index zero,
+*The triangle counts.* Each class contains exactly one triangle domain of Maslov index zero,
 
-`D_σ(t) = p σ (σ + 1) / 2 - σ (i + 1) + σ t + max(0, t - i - 1)`
+$`D_{\sigma}(t) = p \sigma (\sigma + 1) / 2 - \sigma (i + 1) + \sigma t + \max(0, t - i - 1)`
 
-(`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain`), and it is nonnegative. So the
-domains counted by the minus triangle map from `x` and `y` to `w_i` are the `D_σ`, `σ ∈ ℤ`
-(`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`): infinitely many,
-with basepoint multiplicities `n_z(D_σ) = σ (p σ + p - 2 i) / 2 = (k² - (p - 2 i)²) / (8 p)`,
-although the triple is strongly admissible. In each class the minus count from `x` and `y` to
-`w_i` is the single term `U^{n_z(D_σ)} w_i`, whose degree `gr(w_i) - 2 n_z(D_σ)` is the cobordism
-degree `(p - k²) / (4 p)` for the gradings above. The count is also finite once the basepoint
+({forward}`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain`), and it is nonnegative. So
+the domains counted by the minus triangle map from $`x` and $`y` to $`w_i` are the $`D_{\sigma}`,
+$`\sigma \in \mathbb{Z}`
+({forward}`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`): infinitely
+many, with basepoint multiplicities
+$`n_z(D_{\sigma}) = \sigma (p \sigma + p - 2 i) / 2 = (k^2 - (p - 2 i)^2) / (8 p)`, although the
+triple is strongly admissible. In each class the minus count from $`x` and $`y` to $`w_i` is the
+single term $`U^{n_z(D_{\sigma})} w_i`, whose degree $`gr(w_i) - 2 n_z(D_{\sigma})` is the cobordism
+degree $`(p - k^2) / (4 p)` for the gradings above. The count is also finite once the basepoint
 multiplicity is fixed: for each Maslov index and each basepoint multiplicity there are only finitely
-many triangle domains, since `σ` is then a root of a quadratic polynomial
-(`TauCeti.HeegaardTripleRegionSystem.finite_setOf_isTriangleDomain_twoHandleTriple`). The hat map
-counts the `D_σ` avoiding the basepoint, `n_z(D_σ) = 0`: `D_0 = T_i`, and for `i = 0` also
-`D_{-1}`, the region `0`. These two classes have `k = ± p` and cancel, so the hat triangle map
-sends `x ⊗ y` to `w_1 + ⋯ + w_{p-1}`
-(`TauCeti.HeegaardTripleRegionSystem.hatTriangleMap_twoHandleTriple_single_single`). These are
-counts of domains; that each counted domain carries exactly one holomorphic triangle is analytic
+many triangle domains, since $`\sigma` is then a root of a quadratic polynomial
+({forward}`TauCeti.HeegaardTripleRegionSystem.finite_setOf_isTriangleDomain_twoHandleTriple`). The
+hat map counts the $`D_{\sigma}` avoiding the basepoint, $`n_z(D_{\sigma}) = 0`: $`D_0 = T_i`, and
+for $`i = 0` also $`D_{-1}`, the region $`0`. These two classes have $`k = \pm p` and cancel, so the
+hat triangle map sends $`x \otimes y` to $`w_1 + \cdots + w_{p-1}`
+({forward}`TauCeti.HeegaardTripleRegionSystem.hatTriangleMap_twoHandleTriple_single_single`). These
+are counts of domains; that each counted domain carries exactly one holomorphic triangle is analytic
 and is not formalized here.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `twoHandleTriple p`: the incidence data of the triple.
-* `twoHandleGenerator p i`: the generator of `(α, γ)` at the point `w_i`.
-* `twoHandleTriangleDomain i σ`: the triangle domain `D_σ` at `w_i` of Maslov index zero.
+* {forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriple p`: the incidence data
+  of the triple.
+* {forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleGenerator p i`: the generator
+  of $`(\alpha, \gamma)` at the point $`w_i`.
+* {forward_lean (ns := TauCeti.HeegaardTripleRegionSystem)}`twoHandleTriangleDomain i σ`: the
+  triangle domain $`D_{\sigma}` at $`w_i` of Maslov index zero.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `isTriangleDomain_twoHandleTriple_iff`: the triangle domains with corners `x`, `y`, `w_i`.
-* `triplyPeriodicDomains_twoHandleTriple`: the triply periodic domains are the multiples of `P₀`.
-* `isTriangleDomain_twoHandleTriple_and_nonneg_iff`: the nonnegative
-  triangle domains at `w_i` avoiding the basepoint.
-* `maslovIndex_twoHandleTriple`: Sarkar's Maslov index of the triangle domains, and
-  `maslovIndex_twoHandleTriple_eq_zero`: it vanishes on the nonnegative ones avoiding the basepoint.
-* `gradingShift_twoHandleTriple`: the grading shift, and
-  `gradingShift_twoHandleTriple_eq_cobordismDegree_add`: the grading shift as a cobordism degree.
-* `forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff`: the grading of `w_i` for which all
-  shifts at `w_i` are cobordism degrees.
-* `doublyPeriodicDomains_twoHandleTriple`, `weaklyAdmissible_twoHandleTriple`,
-  `stronglyAdmissible_twoHandleTriple` and
-  `not_triplyPeriodicDomains_le_doublyPeriodicDomains_twoHandleTriple`: admissibility.
-* `sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff`: the classes of triangle
-  domains are indexed by `σ`.
-* `minusTriangleDomains_twoHandleTriple` and `infinite_minusTriangleDomains_twoHandleTriple`: the
-  domains counted by the minus triangle map are the `D_σ`, infinitely many.
-* `finite_setOf_isTriangleDomain_twoHandleTriple`: finiteness at fixed Maslov index and basepoint
-  multiplicity.
-* `hatTriangleCoefficient_twoHandleTriple` and `hatTriangleMap_twoHandleTriple_single_single`: the
-  hat triangle map sends `x ⊗ y` to `w_1 + ⋯ + w_{p-1}`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_iff)}`isTriangleDomain_twoHandleTriple_iff`:
+  the triangle domains with corners $`x`, $`y`, $`w_i`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.triplyPeriodicDomains_twoHandleTriple)}`triplyPeriodicDomains_twoHandleTriple`:
+  the triply periodic domains are the multiples of $`P_0`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_and_nonneg_iff)}`isTriangleDomain_twoHandleTriple_and_nonneg_iff`:
+  the nonnegative triangle domains at $`w_i` avoiding the basepoint.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple)}`maslovIndex_twoHandleTriple`:
+  Sarkar's Maslov index of the triangle domains, and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.maslovIndex_twoHandleTriple_eq_zero)}`maslovIndex_twoHandleTriple_eq_zero`:
+  it vanishes on the nonnegative ones avoiding the basepoint.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.gradingShift_twoHandleTriple)}`gradingShift_twoHandleTriple`:
+  the grading shift, and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.gradingShift_twoHandleTriple_eq_cobordismDegree_add)}`gradingShift_twoHandleTriple_eq_cobordismDegree_add`:
+  the grading shift as a cobordism degree.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff)}`forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff`:
+  the grading of $`w_i` for which all shifts at $`w_i` are cobordism degrees.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.doublyPeriodicDomains_twoHandleTriple)}`doublyPeriodicDomains_twoHandleTriple`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.weaklyAdmissible_twoHandleTriple)}`weaklyAdmissible_twoHandleTriple`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.stronglyAdmissible_twoHandleTriple)}`stronglyAdmissible_twoHandleTriple`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.not_triplyPeriodicDomains_le_doublyPeriodicDomains_twoHandleTriple)}`not_triplyPeriodicDomains_le_doublyPeriodicDomains_twoHandleTriple`:
+  admissibility.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff)}`sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff`:
+  the classes of triangle domains are indexed by $`\sigma`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple)}`minusTriangleDomains_twoHandleTriple`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.infinite_minusTriangleDomains_twoHandleTriple)}`infinite_minusTriangleDomains_twoHandleTriple`:
+  the domains counted by the minus triangle map are the $`D_{\sigma}`, infinitely many.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.finite_setOf_isTriangleDomain_twoHandleTriple)}`finite_setOf_isTriangleDomain_twoHandleTriple`:
+  finiteness at fixed Maslov index and basepoint multiplicity.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient_twoHandleTriple)}`hatTriangleCoefficient_twoHandleTriple`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleMap_twoHandleTriple_single_single)}`hatTriangleMap_twoHandleTriple_single_single`:
+  the hat triangle map sends $`x \otimes y` to $`w_1 + \cdots + w_{p-1}`.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic triangles and invariants for smooth four-manifolds*,
-  Adv. Math. **202** (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7
+* P. Ozsváth and Z. Szabó, _Holomorphic triangles and invariants for smooth four-manifolds_,
+  Adv. Math. *202* (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7
   (absolute gradings fixed by the degree of the maps of two-handle cobordisms, Theorem 7.1).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8 (admissibility of triples,
   Definition 8.8, and finiteness of the triangle counts, Lemmas 8.9–8.11).
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
   [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), Proposition 4.8 (the correction terms
   of lens spaces, computed from the two-handle cobordisms between them).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673) (the Maslov index of triangle domains).
 -/
 
@@ -178,25 +206,26 @@ namespace HeegaardTripleRegionSystem
 
 variable (p : ℕ)
 
-/-- The intersection data of two closed curves meeting in `p` points. -/
+/-- The intersection data of two closed curves meeting in {lean}`p` points. -/
 private def twoHandleIntersection : HeegaardIntersectionSystem 1 (Fin p) where
   pointFintype := inferInstance
   alpha _ := 0
   beta _ := 0
 
-/-- The points of `α` (or of `γ`) of the two-handle triple in their order along the curve: the
-point of `α ∩ β` (or of `β ∩ γ`) first, then the points `w_0, …, w_{p-1}` of `α ∩ γ`. -/
+/-- The points of $`\alpha` (or of $`\gamma`) of the two-handle triple in their order along the
+curve: the point of $`\alpha \cap \beta` (or of $`\beta \cap \gamma`) first, then the points
+$`w_0, \ldots, w_{p-1}` of $`\alpha \cap \gamma`. -/
 private def twoHandlePointEquiv : Fin (p + 1) ≃ Unit ⊕ Fin p where
   toFun := Fin.cases (.inl ()) .inr
   invFun := Sum.elim (fun _ => 0) Fin.succ
   left_inv s := by cases s using Fin.cases <;> rfl
   right_inv := by rintro (⟨⟩ | m) <;> rfl
 
-/-- The next point along `α` (or along `γ`). -/
+/-- The next point along $`\alpha` (or along $`\gamma`). -/
 private def twoHandleNext : Equiv.Perm (Unit ⊕ Fin p) :=
   (twoHandlePointEquiv p).permCongr (finRotate (p + 1))
 
-/-- All points of `α` (or of `γ`) lie in one cycle of the successor map. -/
+/-- All points of $`\alpha` (or of $`\gamma`) lie in one cycle of the successor map. -/
 private theorem sameCycle_twoHandleNext (a b : Unit ⊕ Fin p) :
     (twoHandleNext p).SameCycle a b := by
   obtain ⟨i, hi⟩ : (finRotate (p + 1)).SameCycle ((twoHandlePointEquiv p).symm a)
@@ -242,13 +271,14 @@ private theorem twoHandleNext_symm_inr (m : Fin p) :
   rw [Equiv.symm_apply_eq, twoHandleNext, Equiv.permCongr_apply, Equiv.symm_apply_apply, h,
     twoHandlePointEquiv_succ]
 
-/-- The incidence data of the lines `α : y = 0` and `β : x = -1 / (2p)` and the curve
-`γ : t ↦ (t, -p t)` on the torus, with the regions labelled `0, …, p + 1` so that the `α`-arc
-starting at the `s`-th point of `α` (in the order `x, w_0, …, w_{p-1}`) has the region `s` on its
-left and the region `s + 1` on its right, and the `γ`-arc starting at the `s`-th point of `γ` (in
-the order `y, w_0, …, w_{p-1}`) has the region `s + 1` on its left and the region `s` on its right.
-The `β`-arc from `x` to `y` separates the regions `1` and `p + 1`, the one from `y` to `x` the
-regions `0` and `p`. The basepoint lies in the region `1`. -/
+/-- The incidence data of the lines $`\alpha : y = 0` and $`\beta : x = -1 / (2p)` and the curve
+$`\gamma : t \mapsto (t, -p t)` on the torus, with the regions labelled $`0, \ldots, p + 1` so that
+the $`\alpha`-arc starting at the $`s`-th point of $`\alpha` (in the order
+$`x, w_0, \ldots, w_{p-1}`) has the region $`s` on its left and the region $`s + 1` on its right,
+and the $`\gamma`-arc starting at the $`s`-th point of $`\gamma` (in the order
+$`y, w_0, \ldots, w_{p-1}`) has the region $`s + 1` on its left and the region $`s` on its right.
+The $`\beta`-arc from $`x` to $`y` separates the regions $`1` and $`p + 1`, the one from $`y` to
+$`x` the regions $`0` and {lean}`p`. The basepoint lies in the region $`1`. -/
 def twoHandleTriple : HeegaardTripleRegionSystem 1 Unit Unit (Fin p) (Fin (p + 2)) Unit where
   alphaBeta := torusIntersection
   betaGamma := torusIntersection
@@ -274,103 +304,104 @@ def twoHandleTriple : HeegaardTripleRegionSystem 1 Unit Unit (Fin p) (Fin (p + 2
       twoHandlePointEquiv_symm_inr]; exact Fin.succ_castSucc m, by simp, by simp⟩
   basepoint _ := 1
 
-/-- The basepoint of `twoHandleTriple p` lies in the region `1`. -/
+/-- The basepoint of {lean}`twoHandleTriple p` lies in the region $`1`. -/
 @[simp]
 theorem twoHandleTriple_basepoint (z : Unit) : (twoHandleTriple p).basepoint z = 1 := by
   simp [twoHandleTriple]
 
-/-- The `α`-arc from `x` to `w_0` has the region `0` on its left. -/
+/-- The $`\alpha`-arc from $`x` to $`w_0` has the region $`0` on its left. -/
 @[simp]
 theorem twoHandleTriple_alphaLeft_inl (u : Unit) : (twoHandleTriple p).alphaLeft (.inl u) = 0 := by
   cases u
   simp [twoHandleTriple]
 
-/-- The `α`-arc starting at `w_m` has the region `m + 1` on its left. -/
+/-- The $`\alpha`-arc starting at $`w_m` has the region $`m + 1` on its left. -/
 @[simp]
 theorem twoHandleTriple_alphaLeft_inr (m : Fin p) :
     (twoHandleTriple p).alphaLeft (.inr m) = m.succ.castSucc := by
   simp [twoHandleTriple]
 
-/-- The `α`-arc from `x` to `w_0` has the region `1` on its right. -/
+/-- The $`\alpha`-arc from $`x` to $`w_0` has the region $`1` on its right. -/
 @[simp]
 theorem twoHandleTriple_alphaRight_inl (u : Unit) :
     (twoHandleTriple p).alphaRight (.inl u) = 1 := by
   cases u
   simp [twoHandleTriple]
 
-/-- The `α`-arc starting at `w_m` has the region `m + 2` on its right. -/
+/-- The $`\alpha`-arc starting at $`w_m` has the region $`m + 2` on its right. -/
 @[simp]
 theorem twoHandleTriple_alphaRight_inr (m : Fin p) :
     (twoHandleTriple p).alphaRight (.inr m) = m.succ.succ := by
   simp [twoHandleTriple]
 
-/-- The `β`-arc from `x` to `y` has the region `1` on its left. -/
+/-- The $`\beta`-arc from $`x` to $`y` has the region $`1` on its left. -/
 @[simp]
 theorem twoHandleTriple_betaLeft_inl (u : Unit) : (twoHandleTriple p).betaLeft (.inl u) = 1 :=
   (rfl)
 
-/-- The `β`-arc from `y` to `x` has the region `0` on its left. -/
+/-- The $`\beta`-arc from $`y` to $`x` has the region $`0` on its left. -/
 @[simp]
 theorem twoHandleTriple_betaLeft_inr (u : Unit) : (twoHandleTriple p).betaLeft (.inr u) = 0 :=
   (rfl)
 
-/-- The `β`-arc from `x` to `y` has the region `p + 1` on its right. -/
+/-- The $`\beta`-arc from $`x` to $`y` has the region $`p + 1` on its right. -/
 @[simp]
 theorem twoHandleTriple_betaRight_inl (u : Unit) :
     (twoHandleTriple p).betaRight (.inl u) = Fin.last (p + 1) :=
   (rfl)
 
-/-- The `β`-arc from `y` to `x` has the region `p` on its right. -/
+/-- The $`\beta`-arc from $`y` to $`x` has the region {lean}`p` on its right. -/
 @[simp]
 theorem twoHandleTriple_betaRight_inr (u : Unit) :
     (twoHandleTriple p).betaRight (.inr u) = (Fin.last p).castSucc :=
   (rfl)
 
-/-- The `γ`-arc from `y` to `w_0` has the region `1` on its left. -/
+/-- The $`\gamma`-arc from $`y` to $`w_0` has the region $`1` on its left. -/
 @[simp]
 theorem twoHandleTriple_gammaLeft_inl (u : Unit) : (twoHandleTriple p).gammaLeft (.inl u) = 1 := by
   cases u
   simp [twoHandleTriple]
 
-/-- The `γ`-arc starting at `w_m` has the region `m + 2` on its left. -/
+/-- The $`\gamma`-arc starting at $`w_m` has the region $`m + 2` on its left. -/
 @[simp]
 theorem twoHandleTriple_gammaLeft_inr (m : Fin p) :
     (twoHandleTriple p).gammaLeft (.inr m) = m.succ.succ := by
   simp [twoHandleTriple]
 
-/-- The `γ`-arc from `y` to `w_0` has the region `0` on its right. -/
+/-- The $`\gamma`-arc from $`y` to $`w_0` has the region $`0` on its right. -/
 @[simp]
 theorem twoHandleTriple_gammaRight_inl (u : Unit) :
     (twoHandleTriple p).gammaRight (.inl u) = 0 := by
   cases u
   simp [twoHandleTriple]
 
-/-- The `γ`-arc starting at `w_m` has the region `m + 1` on its right. -/
+/-- The $`\gamma`-arc starting at $`w_m` has the region $`m + 1` on its right. -/
 @[simp]
 theorem twoHandleTriple_gammaRight_inr (m : Fin p) :
     (twoHandleTriple p).gammaRight (.inr m) = m.succ.castSucc := by
   simp [twoHandleTriple]
 
-/-- The generator of the diagram `(α, γ)` of `twoHandleTriple p` at the point `w_i`. -/
+/-- The generator of the diagram $`(\alpha, \gamma)` of {lean}`twoHandleTriple p` at the point
+$`w_i`. -/
 def twoHandleGenerator (i : Fin p) : (twoHandleTriple p).alphaGamma.Generator :=
   (twoHandleIntersection p).generatorOf 1 (fun _ => i) (fun _ => Subsingleton.elim _ _)
     (fun _ => Subsingleton.elim _ _)
 
-/-- The generator at `w_i` chooses the point `w_i`. -/
+/-- The generator at $`w_i` chooses the point $`w_i`. -/
 @[simp]
 theorem coe_twoHandleGenerator_snd (i : Fin p) (j : Fin 1) :
     ((twoHandleGenerator p i).2 j : Fin p) = i := by
   simp [twoHandleGenerator]
 
-/-- The `0`-chain of the generator at `w_i` is the point `w_i`. -/
+/-- The $`0`-chain of the generator at $`w_i` is the point $`w_i`. -/
 @[simp]
 theorem generatorChain_twoHandleGenerator (i : Fin p) :
     (twoHandleTriple p).alphaGamma.generatorChain (twoHandleGenerator p i) = Pi.single i 1 := by
   funext j
   simp [HeegaardIntersectionSystem.generatorChain_apply, Pi.single_apply, eq_comm]
 
-/-- The generators of the diagram `(α, γ)` of `twoHandleTriple p` are indexed by the points of
-`α ∩ γ`. -/
+/-- The generators of the diagram $`(\alpha, \gamma)` of {lean}`twoHandleTriple p` are indexed by
+the points of $`\alpha \cap \gamma`. -/
 theorem twoHandleGenerator_bijective : Function.Bijective (twoHandleGenerator p) := by
   refine Function.bijective_iff_has_inverse.mpr ⟨fun w => w.2 0, fun _ => by simp, fun w => ?_⟩
   refine HeegaardIntersectionSystem.point_injective _ (funext fun i => ?_)
@@ -448,7 +479,8 @@ private theorem isTriangleDomain_twoHandleTriple_iff_secondDiff (i : Fin p)
   · rintro ⟨h₀, h⟩
     exact ⟨⟨by linarith, h⟩, ⟨by linarith, by linarith⟩, by linarith, h⟩
 
-/-- The second differences of `t ↦ a + σ t + max(0, t - i - 1)` vanish except for `1` at `t = i`. -/
+/-- The second differences of $`t \mapsto a + \sigma t + \max(0, t - i - 1)` vanish except for $`1`
+at $`t = i`. -/
 private theorem secondDiff_closedForm (a σ : ℤ) (i m : Fin p) :
     finSecondDiff (fun t : Fin (p + 2) => a + σ * (t : ℕ) + max 0 ((t : ℕ) - (i : ℤ) - 1)) m =
       if m = i then 1 else 0 := by
@@ -462,8 +494,8 @@ private theorem secondDiff_closedForm (a σ : ℤ) (i m : Fin p) :
   push_cast
   linear_combination key
 
-/-- The multiplicities of a domain `D(t) = D(0) + σ t + max(0, t - i - 1)` in the regions `p` and
-`p + 1`. -/
+/-- The multiplicities of a domain $`D(t) = D(0) + \sigma t + \max(0, t - i - 1)` in the regions
+{lean}`p` and $`p + 1`. -/
 private theorem apply_last_of_forall_eq {i : Fin p} {D : Fin (p + 2) → ℤ}
     (h : ∀ t : Fin (p + 2), D t = D 0 + (D 1 - D 0) * (t : ℕ) + max 0 ((t : ℕ) - (i : ℤ) - 1)) :
     D (Fin.last p).castSucc = D 0 + (D 1 - D 0) * p + (p - i - 1) ∧
@@ -476,8 +508,8 @@ private theorem apply_last_of_forall_eq {i : Fin p} {D : Fin (p + 2) → ℤ}
     push_cast
     rw [show max 0 ((p : ℤ) + 1 - i - 1) = p - i by omega]
 
-/-- The multiplicities of a domain `D(t) = D(0) + σ t + max(0, t - i - 1)` in the regions `i`,
-`i + 1` and `i + 2`. -/
+/-- The multiplicities of a domain $`D(t) = D(0) + \sigma t + \max(0, t - i - 1)` in the regions
+{lean}`i`, $`i + 1` and $`i + 2`. -/
 private theorem apply_corner_of_forall_eq {i : Fin p} {D : Fin (p + 2) → ℤ}
     (h : ∀ t : Fin (p + 2), D t = D 0 + (D 1 - D 0) * (t : ℕ) + max 0 ((t : ℕ) - (i : ℤ) - 1)) :
     D i.castSucc.castSucc = D 0 + (D 1 - D 0) * i ∧
@@ -494,9 +526,9 @@ private theorem apply_corner_of_forall_eq {i : Fin p} {D : Fin (p + 2) → ℤ}
     rw [show max 0 ((i : ℤ) + 1 + 1 - i - 1) = 1 by omega]
     ring
 
-/-- **Triangle domains.** A domain of `twoHandleTriple p` is a triangle domain with corners `x`,
-`y`, `w_i` exactly when `D(t) = D(0) + σ t + max(0, t - i - 1)` for every region `t`, where
-`σ = D(1) - D(0)`. -/
+/-- *Triangle domains.* A domain of {lean}`twoHandleTriple p` is a triangle domain with corners
+{lean}`x`, {lean}`y`, $`w_i` exactly when $`D(t) = D(0) + \sigma t + \max(0, t - i - 1)` for every
+region $`t`, where $`\sigma = D(1) - D(0)`. -/
 theorem isTriangleDomain_twoHandleTriple_iff (i : Fin p) (D : Fin (p + 2) → ℤ) :
     (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D ↔
       ∀ t : Fin (p + 2), D t = D 0 + (D 1 - D 0) * (t : ℕ) + max 0 ((t : ℕ) - (i : ℤ) - 1) := by
@@ -514,9 +546,10 @@ theorem isTriangleDomain_twoHandleTriple_iff (i : Fin p) (D : Fin (p + 2) → �
     rw [hp, hl]
     ring
 
-/-- The nonnegative triangle domains with corners `x`, `y`, `w_i` avoiding the basepoint, which lies
-in the region `1`, so that `D(1) = 0`: the domain `T_i(t) = max(0, t - i - 1)`, and for `i = 0`
-also the small triangle with corners `x`, `w_0`, `y`, the region `0`. -/
+/-- The nonnegative triangle domains with corners {lean}`x`, {lean}`y`, $`w_i` avoiding the
+basepoint, which lies in the region $`1`, so that $`D(1) = 0`: the domain
+$`T_i(t) = \max(0, t - i - 1)`, and for $`i = 0` also the small triangle with corners {lean}`x`,
+$`w_0`, {lean}`y`, the region $`0`. -/
 theorem isTriangleDomain_twoHandleTriple_and_nonneg_iff (i : Fin p) {D : Fin (p + 2) → ℤ}
     (h₁ : D 1 = 0) :
     (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D ∧ 0 ≤ D ↔
@@ -576,8 +609,8 @@ private theorem mem_triplyPeriodicDomains_twoHandleTriple_iff (P : Fin (p + 2) �
   · rintro ⟨h₁, h₀, h⟩
     exact ⟨h₁, ⟨by linarith, h⟩, ⟨by linarith, by linarith⟩, by linarith, h⟩
 
-/-- **Triply periodic domains.** The triply periodic domains of `twoHandleTriple p` are the
-multiples of `P₀(t) = t - 1`, whose boundary is `α + p β - γ`. -/
+/-- *Triply periodic domains.* The triply periodic domains of {lean}`twoHandleTriple p` are the
+multiples of $`P_0(t) = t - 1`, whose boundary is $`\alpha + p \beta - \gamma`. -/
 theorem triplyPeriodicDomains_twoHandleTriple :
     (twoHandleTriple p).triplyPeriodicDomains =
       AddSubgroup.zmultiples (fun t : Fin (p + 2) => ((t : ℕ) : ℤ) - 1) := by
@@ -632,7 +665,7 @@ private theorem betaGammaIntersection_twoHandleTriple :
         (D 1 + D 0 - (D (Fin.last (p + 1)) + D (Fin.last p).castSucc)) : ℤ) : ℚ) / 4 := by
   simp [betaGammaIntersection_apply, twoHandleTriple]
 
-/-- The Euler measure of a domain of `twoHandleTriple p`, all of whose regions are discs. -/
+/-- The Euler measure of a domain of {lean}`twoHandleTriple p`, all of whose regions are discs. -/
 private theorem eulerMeasure_twoHandleTriple :
     (twoHandleTriple p).eulerMeasure 1 D =
       ((D 0 - D 1 - D (Fin.last p).castSucc + D (Fin.last (p + 1)) : ℤ) : ℚ) / 4 := by
@@ -654,8 +687,9 @@ private theorem eulerMeasure_twoHandleTriple :
 
 variable {D}
 
-/-- **The Maslov index.** With all regions discs, Sarkar's Maslov index of a triangle domain `D`
-with corners `x`, `y`, `w_i` is `2 D(0) - p σ² + (2 i + 2 - p) σ`, where `σ = D(1) - D(0)`. -/
+/-- *The Maslov index.* With all regions discs, Sarkar's Maslov index of a triangle domain {lean}`D`
+with corners {lean}`x`, {lean}`y`, $`w_i` is $`2 D(0) - p \sigma^2 + (2 i + 2 - p) \sigma`, where
+$`\sigma = D(1) - D(0)`. -/
 theorem maslovIndex_twoHandleTriple {i : Fin p}
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D) :
     (twoHandleTriple p).maslovIndex 1 x (twoHandleGenerator p i) D =
@@ -672,10 +706,11 @@ theorem maslovIndex_twoHandleTriple {i : Fin p}
   push_cast
   ring
 
-/-- The nonnegative triangle domains with corners `x`, `y`, `w_i` avoiding the basepoint
-(`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_and_nonneg_iff`) have Maslov
-index zero: they are the classes that a triangle map counting Maslov index zero triangles avoiding
-the basepoint sees at `x ⊗ y ↦ w_i`. -/
+/-- The nonnegative triangle domains with corners {lean}`x`, {lean}`y`, $`w_i` avoiding the
+basepoint
+({name}`TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_twoHandleTriple_and_nonneg_iff`) have
+Maslov index zero: they are the classes that a triangle map counting Maslov index zero triangles
+avoiding the basepoint sees at $`x \otimes y \mapsto w_i`. -/
 theorem maslovIndex_twoHandleTriple_eq_zero {i : Fin p}
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D) (hD₀ : 0 ≤ D)
     (hz : D 1 = 0) : (twoHandleTriple p).maslovIndex 1 x (twoHandleGenerator p i) D = 0 := by
@@ -699,9 +734,9 @@ variable {x : (twoHandleTriple p).alphaBeta.Generator} {y : (twoHandleTriple p).
   (grBC : (twoHandleTriple p).betaGamma.Generator → ℚ)
   (grAC : (twoHandleTriple p).alphaGamma.Generator → ℚ)
 
-/-- **The grading shift.** For gradings `gr` of the three diagrams, the grading shift of a triangle
-domain `D` with corners `x`, `y`, `w_i` is `gr(w_i) - gr(x) - gr(y) - p σ² + (2 i - p) σ`, where
-`σ = D(1) - D(0)`. -/
+/-- *The grading shift.* For gradings $`gr` of the three diagrams, the grading shift of a triangle
+domain {lean}`D` with corners {lean}`x`, {lean}`y`, $`w_i` is
+$`gr(w_i) - gr(x) - gr(y) - p \sigma^2 + (2 i - p) \sigma`, where $`\sigma = D(1) - D(0)`. -/
 theorem gradingShift_twoHandleTriple
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D) :
     (twoHandleTriple p).gradingShift 1 grAB grBC grAC x y (twoHandleGenerator p i) D =
@@ -711,13 +746,13 @@ theorem gradingShift_twoHandleTriple
   simp only [twoHandleTriple_basepoint, Fintype.sum_unique]
   ring
 
-/-- **The grading shift is a cobordism degree.** The grading shift of a triangle domain `D` with
-corners `x`, `y`, `w_i` is the degree `(p - k²) / (4 p)` of the two-handle cobordism along an unknot
-of framing `-p` (`LinearMap.cobordismDegree_neg_mul_smul_one`) at `k = 2 p σ + p - 2 i`, where
-`σ = D(1) - D(0)`, plus `gr(w_i) - gr(x) - gr(y) - (p - (p - 2 i)²) / (4 p)`, which depends only on
-the corners. On the geometric triple, `k` is the value of the first Chern class of the spin^c
-structure of the triangle class on the core of the two-handle; this identification is not
-formalized here. -/
+/-- *The grading shift is a cobordism degree.* The grading shift of a triangle domain {lean}`D` with
+corners {lean}`x`, {lean}`y`, $`w_i` is the degree $`(p - k^2) / (4 p)` of the two-handle cobordism
+along an unknot of framing $`-p` ({name}`LinearMap.cobordismDegree_neg_mul_smul_one`) at
+$`k = 2 p \sigma + p - 2 i`, where $`\sigma = D(1) - D(0)`, plus
+$`gr(w_i) - gr(x) - gr(y) - (p - (p - 2 i)^2) / (4 p)`, which depends only on the corners. On the
+geometric triple, $`k` is the value of the first Chern class of the spin^c structure of the triangle
+class on the core of the two-handle; this identification is not formalized here. -/
 theorem gradingShift_twoHandleTriple_eq_cobordismDegree_add
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D) :
     (twoHandleTriple p).gradingShift 1 grAB grBC grAC x y (twoHandleGenerator p i) D =
@@ -730,13 +765,13 @@ theorem gradingShift_twoHandleTriple_eq_cobordismDegree_add
   field_simp
   ring
 
-/-- **The normalization from the two-handle.** Every triangle domain with corners `x`, `y`, `w_i`
-has grading shift equal to the cobordism degree `(p - k²) / (4 p)` of its class, with
-`k = 2 p σ + p - 2 i` as in
-`TauCeti.HeegaardTripleRegionSystem.gradingShift_twoHandleTriple_eq_cobordismDegree_add`,
-exactly when `gr(w_i) = gr(x) + gr(y) + (p - (p - 2 i)²) / (4 p)`. With `x` and `y` in degree `0`,
-as the generators of the two diagrams of `S³`, this is the correction term of the lens space in the
-spin^c structure of `w_i`. -/
+/-- *The normalization from the two-handle.* Every triangle domain with corners {lean}`x`,
+{lean}`y`, $`w_i` has grading shift equal to the cobordism degree $`(p - k^2) / (4 p)` of its class,
+with $`k = 2 p \sigma + p - 2 i` as in
+{name}`TauCeti.HeegaardTripleRegionSystem.gradingShift_twoHandleTriple_eq_cobordismDegree_add`,
+exactly when $`gr(w_i) = gr(x) + gr(y) + (p - (p - 2 i)^2) / (4 p)`. With {lean}`x` and {lean}`y` in
+degree $`0`, as the generators of the two diagrams of $`S^3`, this is the correction term of the
+lens space in the spin^c structure of $`w_i`. -/
 theorem forall_gradingShift_twoHandleTriple_eq_cobordismDegree_iff
     (x : (twoHandleTriple p).alphaBeta.Generator) (y : (twoHandleTriple p).betaGamma.Generator)
     (i : Fin p) :
@@ -760,7 +795,7 @@ end GradingShift
 
 section Admissibility
 
-/-- A triply periodic domain of `twoHandleTriple p` is a multiple of `P₀(t) = t - 1`. -/
+/-- A triply periodic domain of {lean}`twoHandleTriple p` is a multiple of $`P_0(t) = t - 1`. -/
 private theorem exists_eq_zsmul_of_mem_triplyPeriodicDomains {P : Fin (p + 2) → ℤ}
     (hP : P ∈ (twoHandleTriple p).triplyPeriodicDomains) :
     ∃ k : ℤ, P = k • fun t : Fin (p + 2) => ((t : ℕ) : ℤ) - 1 := by
@@ -768,8 +803,9 @@ private theorem exists_eq_zsmul_of_mem_triplyPeriodicDomains {P : Fin (p + 2) �
   obtain ⟨k, rfl⟩ := hP
   exact ⟨k, rfl⟩
 
-/-- The diagram `(α, β)` of `S³` in `twoHandleTriple p` has no nonzero periodic domain: the only
-triply periodic domains are the multiples of `P₀`, whose boundary contains `-γ`. -/
+/-- The diagram $`(\alpha, \beta)` of $`S^3` in {lean}`twoHandleTriple p` has no nonzero periodic
+domain: the only triply periodic domains are the multiples of $`P_0`, whose boundary contains
+$`-\gamma`. -/
 theorem alphaBetaPeriodicDomains_twoHandleTriple :
     (twoHandleTriple p).alphaBetaPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -779,8 +815,9 @@ theorem alphaBetaPeriodicDomains_twoHandleTriple :
   simp [twoHandleTriple] at h
   simp [h]
 
-/-- The diagram `(β, γ)` of `S³` in `twoHandleTriple p` has no nonzero periodic domain: the only
-triply periodic domains are the multiples of `P₀`, whose boundary contains `α`. -/
+/-- The diagram $`(\beta, \gamma)` of $`S^3` in {lean}`twoHandleTriple p` has no nonzero periodic
+domain: the only triply periodic domains are the multiples of $`P_0`, whose boundary contains
+$`\alpha`. -/
 theorem betaGammaPeriodicDomains_twoHandleTriple :
     (twoHandleTriple p).betaGammaPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -790,10 +827,10 @@ theorem betaGammaPeriodicDomains_twoHandleTriple :
   simp [twoHandleTriple] at h
   simp [h]
 
-/-- For `p ≠ 0`, the diagram `(α, γ)` of the lens space in `twoHandleTriple p` has no nonzero
-periodic domain: the only triply periodic domains are the multiples of `P₀`, whose boundary
-contains `p β`. For `p = 0` the curves `α` and `γ` do not meet, and `P₀` is a periodic domain of
-`(α, γ)`. -/
+/-- For $`p \ne 0`, the diagram $`(\alpha, \gamma)` of the lens space in {lean}`twoHandleTriple p`
+has no nonzero periodic domain: the only triply periodic domains are the multiples of $`P_0`, whose
+boundary contains $`p \beta`. For $`p = 0` the curves $`\alpha` and $`\gamma` do not meet, and
+$`P_0` is a periodic domain of $`(\alpha, \gamma)`. -/
 theorem alphaGammaPeriodicDomains_twoHandleTriple (hp : p ≠ 0) :
     (twoHandleTriple p).alphaGammaPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -803,7 +840,8 @@ theorem alphaGammaPeriodicDomains_twoHandleTriple (hp : p ≠ 0) :
   simp [twoHandleTriple] at h
   simp [h.resolve_right hp]
 
-/-- For `p ≠ 0`, the triple `twoHandleTriple p` has no nonzero sum of doubly periodic domains. -/
+/-- For $`p \ne 0`, the triple {lean}`twoHandleTriple p` has no nonzero sum of doubly periodic
+domains. -/
 theorem doublyPeriodicDomains_twoHandleTriple (hp : p ≠ 0) :
     (twoHandleTriple p).doublyPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -813,10 +851,10 @@ theorem doublyPeriodicDomains_twoHandleTriple (hp : p ≠ 0) :
   rw [alphaGammaPeriodicDomains_twoHandleTriple hp, AddSubgroup.mem_bot] at h₃
   simp [h₁, h₂, h₃]
 
-/-- For `p ≠ 0`, the triply periodic domain `P₀` of `twoHandleTriple p` is not a sum of doubly
-periodic domains. So the finiteness theorems for the triangle counts which assume that every
+/-- For $`p \ne 0`, the triply periodic domain $`P_0` of {lean}`twoHandleTriple p` is not a sum of
+doubly periodic domains. So the finiteness theorems for the triangle counts which assume that every
 triply periodic domain is such a sum, such as
-`TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains`, do not
+{name}`TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains`, do not
 apply to this triple. -/
 theorem not_triplyPeriodicDomains_le_doublyPeriodicDomains_twoHandleTriple (hp : p ≠ 0) :
     ¬(twoHandleTriple p).triplyPeriodicDomains ≤ (twoHandleTriple p).doublyPeriodicDomains := by
@@ -825,14 +863,14 @@ theorem not_triplyPeriodicDomains_le_doublyPeriodicDomains_twoHandleTriple (hp :
   intro h
   simpa using congrFun h 0
 
-/-- For `p ≠ 0`, the triple `twoHandleTriple p` is weakly admissible, since it has no nonzero sum
-of doubly periodic domains. For `p = 0` it is not: `-P₀` is the region `0`. -/
+/-- For $`p \ne 0`, the triple {lean}`twoHandleTriple p` is weakly admissible, since it has no
+nonzero sum of doubly periodic domains. For $`p = 0` it is not: $`-P_0` is the region $`0`. -/
 theorem weaklyAdmissible_twoHandleTriple (hp : p ≠ 0) : (twoHandleTriple p).WeaklyAdmissible := by
   rw [weaklyAdmissible_iff, doublyPeriodicDomains_twoHandleTriple hp]
   exact fun P hP _ => AddSubgroup.mem_bot.mp hP
 
-/-- The triple `twoHandleTriple p` is strongly admissible at every triangle domain, since it has no
-nonzero sum of doubly periodic domains. -/
+/-- The triple {lean}`twoHandleTriple p` is strongly admissible at every triangle domain, since it
+has no nonzero sum of doubly periodic domains. -/
 theorem stronglyAdmissible_twoHandleTriple (χ : Fin (p + 2) → ℤ)
     (x : (twoHandleTriple p).alphaBeta.Generator) (w : (twoHandleTriple p).alphaGamma.Generator)
     (E : Fin (p + 2) → ℤ) : (twoHandleTriple p).StronglyAdmissible χ x w E := by
@@ -849,11 +887,12 @@ variable {x : (twoHandleTriple p).alphaBeta.Generator} {y : (twoHandleTriple p).
   {i : Fin p} {D D' : Fin (p + 2) → ℤ}
 
 variable (i) in
-/-- The triangle domain of `twoHandleTriple p` with corners `x`, `y`, `w_i` and Maslov index zero
-with `D(1) - D(0) = σ`:
-`D_σ(t) = p σ (σ + 1) / 2 - σ (i + 1) + σ t + max(0, t - i - 1)`. It is nonnegative, and these
-domains, for `σ ∈ ℤ`, are exactly the domains counted by the minus triangle map from `x` and `y`
-to `w_i` (`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`). -/
+/-- The triangle domain of {lean}`twoHandleTriple p` with corners $`x`, $`y`, $`w_i` and Maslov
+index zero with $`D(1) - D(0) = \sigma`:
+$`D_{\sigma}(t) = p \sigma (\sigma + 1) / 2 - \sigma (i + 1) + \sigma t + \max(0, t - i - 1)`. It is
+nonnegative, and these domains, for $`\sigma \in \mathbb{Z}`, are exactly the domains counted by the
+minus triangle map from $`x` and $`y` to $`w_i`
+({forward}`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`). -/
 def twoHandleTriangleDomain (σ : ℤ) : Fin (p + 2) → ℤ :=
   fun t => p * (σ * (σ + 1) / 2) - σ * (i + 1) + σ * (t : ℕ) + max 0 ((t : ℕ) - (i : ℤ) - 1)
 
@@ -868,9 +907,9 @@ theorem twoHandleTriangleDomain_apply_zero (σ : ℤ) :
   simp only [twoHandleTriangleDomain_apply, Fin.val_zero, Nat.cast_zero, mul_zero, add_zero]
   omega
 
-/-- The basepoint multiplicity `n_z(D_σ) = D_σ(1)` of `D_σ`:
-`2 n_z(D_σ) = σ (p σ + p - 2 i)`.
-In terms of `k = 2 p σ + p - 2 i`, this is `8 p n_z(D_σ) = k² - (p - 2 i)²`. -/
+/-- The basepoint multiplicity $`n_z(D_{\sigma}) = D_{\sigma}(1)` of $`D_{\sigma}`:
+$`2 n_z(D_{\sigma}) = \sigma (p \sigma + p - 2 i)`.
+In terms of $`k = 2 p \sigma + p - 2 i`, this is $`8 p n_z(D_{\sigma}) = k^2 - (p - 2 i)^2`. -/
 theorem two_mul_twoHandleTriangleDomain_apply_one (σ : ℤ) :
     2 * twoHandleTriangleDomain i σ 1 = σ * (p * σ + p - 2 * i) := by
   have h := Int.two_mul_mul_add_one_ediv_two σ
@@ -878,7 +917,7 @@ theorem two_mul_twoHandleTriangleDomain_apply_one (σ : ℤ) :
     show max 0 (((1 : ℕ) : ℤ) - i - 1) = 0 by omega]
   linear_combination (p : ℤ) * h
 
-/-- The difference `D_σ(1) - D_σ(0)` is `σ`. -/
+/-- The difference $`D_{\sigma}(1) - D_{\sigma}(0)` is {lean}`σ`. -/
 theorem twoHandleTriangleDomain_apply_one_sub_apply_zero (σ : ℤ) :
     twoHandleTriangleDomain i σ 1 - twoHandleTriangleDomain i σ 0 = σ := by
   rw [twoHandleTriangleDomain_apply, twoHandleTriangleDomain_apply_zero, Fin.val_one,
@@ -890,13 +929,13 @@ theorem twoHandleTriangleDomain_injective : Function.Injective (twoHandleTriangl
     rw [← twoHandleTriangleDomain_apply_one_sub_apply_zero (i := i) σ, h,
       twoHandleTriangleDomain_apply_one_sub_apply_zero]
 
-/-- The domain `D_0` is `T_i(t) = max(0, t - i - 1)`. -/
+/-- The domain $`D_0` is $`T_i(t) = \max(0, t - i - 1)`. -/
 theorem twoHandleTriangleDomain_zero :
     twoHandleTriangleDomain i 0 = fun t : Fin (p + 2) => max 0 ((t : ℕ) - (i : ℤ) - 1) := by
   funext t
   simp [twoHandleTriangleDomain_apply]
 
-/-- For `i = 0`, the domain `D_{-1}` is the region `0`. -/
+/-- For $`i = 0`, the domain $`D_{-1}` is the region $`0`. -/
 theorem twoHandleTriangleDomain_neg_one (hi : (i : ℕ) = 0) :
     twoHandleTriangleDomain i (-1) = Pi.single 0 1 := by
   funext t
@@ -906,7 +945,7 @@ theorem twoHandleTriangleDomain_neg_one (hi : (i : ℕ) = 0) :
   · rw [Pi.single_eq_of_ne (Fin.succ_ne_zero t), Fin.val_succ]
     norm_num
 
-/-- The domain `D_σ` is a triangle domain with corners `x`, `y`, `w_i`. -/
+/-- The domain $`D_{\sigma}` is a triangle domain with corners {lean}`x`, {lean}`y`, $`w_i`. -/
 theorem isTriangleDomain_twoHandleTriangleDomain (σ : ℤ) :
     (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i)
       (twoHandleTriangleDomain i σ) := by
@@ -915,7 +954,7 @@ theorem isTriangleDomain_twoHandleTriangleDomain (σ : ℤ) :
   intro t
   rw [twoHandleTriangleDomain_apply]
 
-/-- The domain `D_σ` has Maslov index zero. -/
+/-- The domain $`D_{\sigma}` has Maslov index zero. -/
 theorem maslovIndex_twoHandleTriangleDomain (σ : ℤ) :
     (twoHandleTriple p).maslovIndex 1 x (twoHandleGenerator p i) (twoHandleTriangleDomain i σ) =
       0 := by
@@ -932,7 +971,7 @@ theorem maslovIndex_twoHandleTriangleDomain (σ : ℤ) :
   push_cast
   linear_combination (p : ℚ) * h'
 
-/-- The domain `D_σ` is nonnegative. -/
+/-- The domain $`D_{\sigma}` is nonnegative. -/
 theorem twoHandleTriangleDomain_nonneg (σ : ℤ) : 0 ≤ twoHandleTriangleDomain i σ := by
   intro t
   have h := Int.two_mul_mul_add_one_ediv_two σ
@@ -974,8 +1013,8 @@ theorem twoHandleTriangleDomain_nonneg (σ : ℤ) : 0 ≤ twoHandleTriangleDomai
       · nlinarith [mul_nonneg (show 0 ≤ -(σ + 1) by omega)
           (show 0 ≤ -((p : ℤ) * σ + 2 * (τ - ι - 1)) by nlinarith)]
 
-/-- **The triangle domains of Maslov index zero.** A triangle domain `D` with corners `x`, `y`,
-`w_i` of Maslov index zero is `D_σ` for `σ = D(1) - D(0)`. -/
+/-- *The triangle domains of Maslov index zero.* A triangle domain {lean}`D` with corners {lean}`x`,
+{lean}`y`, $`w_i` of Maslov index zero is $`D_{\sigma}` for $`\sigma = D(1) - D(0)`. -/
 theorem eq_twoHandleTriangleDomain_of_maslovIndex_eq_zero
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D)
     (hμ : (twoHandleTriple p).maslovIndex 1 x (twoHandleGenerator p i) D = 0) :
@@ -992,8 +1031,9 @@ theorem eq_twoHandleTriangleDomain_of_maslovIndex_eq_zero
   rw [(isTriangleDomain_twoHandleTriple_iff x y i D).mp hD t, twoHandleTriangleDomain_apply, ← h₀]
 
 variable (x y i) in
-/-- **The minus triangle domains.** The domains counted by the minus triangle map of
-`twoHandleTriple p` from `x` and `y` to `w_i` are the domains `D_σ`, `σ ∈ ℤ`. -/
+/-- *The minus triangle domains.* The domains counted by the minus triangle map of
+{lean}`twoHandleTriple p` from {lean}`x` and {lean}`y` to $`w_i` are the domains $`D_{\sigma}`,
+$`\sigma \in \mathbb{Z}`. -/
 theorem minusTriangleDomains_twoHandleTriple :
     (twoHandleTriple p).minusTriangleDomains 1 x y (twoHandleGenerator p i) =
       Set.range (twoHandleTriangleDomain i) := by
@@ -1007,11 +1047,11 @@ theorem minusTriangleDomains_twoHandleTriple :
       maslovIndex_twoHandleTriangleDomain σ⟩
 
 variable (x y i) in
-/-- The minus triangle map of `twoHandleTriple p` from `x` and `y` to `w_i` counts infinitely many
-domains, although the triple is strongly admissible at each of them
-(`TauCeti.HeegaardTripleRegionSystem.stronglyAdmissible_twoHandleTriple`): the hypothesis
-`T.triplyPeriodicDomains ≤ T.doublyPeriodicDomains` of
-`TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains` cannot be
+/-- The minus triangle map of {lean}`twoHandleTriple p` from {lean}`x` and {lean}`y` to $`w_i`
+counts infinitely many domains, although the triple is strongly admissible at each of them
+({name}`TauCeti.HeegaardTripleRegionSystem.stronglyAdmissible_twoHandleTriple`): the hypothesis
+$`\operatorname{triplyPeriodicDomains}(T) \le \operatorname{doublyPeriodicDomains}(T)` of
+{name}`TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains` cannot be
 dropped. -/
 theorem infinite_minusTriangleDomains_twoHandleTriple :
     ((twoHandleTriple p).minusTriangleDomains 1 x y (twoHandleGenerator p i)).Infinite := by
@@ -1019,10 +1059,11 @@ theorem infinite_minusTriangleDomains_twoHandleTriple :
   exact Set.infinite_range_of_injective twoHandleTriangleDomain_injective
 
 variable (x y i) in
-/-- **Finiteness at fixed Maslov index and basepoint multiplicity.** For each value `m` of the
-Maslov index and each value `k` of the basepoint multiplicity, `twoHandleTriple p` has only
-finitely many triangle domains with corners `x`, `y`, `w_i`, nonnegative or not: such a domain is
-determined by `σ = D(1) - D(0)`, which is a root of `p σ² + (p - 2 i) σ + m - 2 k`. -/
+/-- *Finiteness at fixed Maslov index and basepoint multiplicity.* For each value {lean}`m` of the
+Maslov index and each value {lean}`k` of the basepoint multiplicity, {lean}`twoHandleTriple p` has
+only finitely many triangle domains with corners {lean}`x`, {lean}`y`, $`w_i`, nonnegative or not:
+such a domain is determined by $`\sigma = D(1) - D(0)`, which is a root of
+$`p \sigma^2 + (p - 2 i) \sigma + m - 2 k`. -/
 theorem finite_setOf_isTriangleDomain_twoHandleTriple (m : ℚ) (k : ℤ) :
     {D : Fin (p + 2) → ℤ | (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D ∧
       (twoHandleTriple p).maslovIndex 1 x (twoHandleGenerator p i) D = m ∧ D 1 = k}.Finite := by
@@ -1044,12 +1085,13 @@ theorem finite_setOf_isTriangleDomain_twoHandleTriple (m : ℚ) (k : ℤ) :
   · rw [(isTriangleDomain_twoHandleTriple_iff x y i D).mp hD t, hk]
     ring
 
-/-- **The spin^c classes of triangle domains.** Two triangle domains of `twoHandleTriple p` with
-corners `x`, `y`, `w_i` differ by a sum of doubly periodic domains and copies of the whole surface
-exactly when they have the same `σ = D(1) - D(0)`. So the classes of triangle domains, which on
-the geometric triple are the spin^c structures of the two-handle cobordism, are indexed by `σ`, or
-by `k = 2 p σ + p - 2 i`, and each contains exactly one domain counted by the minus triangle map,
-`D_σ` (`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`). -/
+/-- *The spin^c classes of triangle domains.* Two triangle domains of {lean}`twoHandleTriple p` with
+corners {lean}`x`, {lean}`y`, $`w_i` differ by a sum of doubly periodic domains and copies of the
+whole surface exactly when they have the same $`\sigma = D(1) - D(0)`. So the classes of triangle
+domains, which on the geometric triple are the spin^c structures of the two-handle cobordism, are
+indexed by $`\sigma`, or by $`k = 2 p \sigma + p - 2 i`, and each contains exactly one domain
+counted by the minus triangle map, $`D_{\sigma}`
+({name}`TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_twoHandleTriple`). -/
 theorem sub_mem_doublyPeriodicDomains_sup_zmultiples_one_twoHandleTriple_iff
     (hD : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D)
     (hD' : (twoHandleTriple p).IsTriangleDomain x y (twoHandleGenerator p i) D') :
@@ -1077,10 +1119,12 @@ section HatMap
 variable {x : (twoHandleTriple p).alphaBeta.Generator} {y : (twoHandleTriple p).betaGamma.Generator}
   {i : Fin p} {D : Fin (p + 2) → ℤ}
 
-/-- **The hat triangle domains.** The domains counted by the hat triangle map of
-`twoHandleTriple p` from `x` and `y` to `w_i` are `D_0 = T_i`, `T_i(t) = max(0, t - i - 1)`
-(`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain_zero`), and for `i = 0` also `D_{-1}`,
-the region `0` (`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain_neg_one`). -/
+/-- *The hat triangle domains.* The domains counted by the hat triangle map of
+{lean}`twoHandleTriple p` from {lean}`x` and {lean}`y` to $`w_i` are $`D_0 = T_i`,
+$`T_i(t) = \max(0, t - i - 1)`
+({name}`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain_zero`), and for $`i = 0` also
+$`D_{-1}`, the region $`0`
+({name}`TauCeti.HeegaardTripleRegionSystem.twoHandleTriangleDomain_neg_one`). -/
 theorem mem_hatTriangleDomains_twoHandleTriple_iff :
     D ∈ (twoHandleTriple p).hatTriangleDomains 1 x y (twoHandleGenerator p i) ↔
       D = twoHandleTriangleDomain i 0 ∨
@@ -1105,9 +1149,9 @@ theorem mem_hatTriangleDomains_twoHandleTriple_iff :
     exact ⟨hD, h₁, hD₀, maslovIndex_twoHandleTriple_eq_zero hD hD₀ h₁⟩
 
 variable (x y i) in
-/-- **The hat triangle coefficients.** The coefficient of `w_i` in the image of `x ⊗ y` under the
-hat triangle map of `twoHandleTriple p` is `1`, except for `i = 0`, where the two counted domains
-cancel: `T_0` and the region `0`, whose classes have `k = p` and `k = -p`. -/
+/-- *The hat triangle coefficients.* The coefficient of $`w_i` in the image of $`x \otimes y` under
+the hat triangle map of {lean}`twoHandleTriple p` is $`1`, except for $`i = 0`, where the two
+counted domains cancel: $`T_0` and the region $`0`, whose classes have $`k = p` and $`k = -p`. -/
 theorem hatTriangleCoefficient_twoHandleTriple :
     (twoHandleTriple p).hatTriangleCoefficient 1 x y (twoHandleGenerator p i) =
       if (i : ℕ) = 0 then 0 else 1 := by
@@ -1128,8 +1172,8 @@ theorem hatTriangleCoefficient_twoHandleTriple :
     rw [hset, Set.ncard_singleton, Nat.cast_one]
 
 variable (x y) in
-/-- **The hat triangle map of the two-handle triple.** It sends `x ⊗ y` to
-`w_1 + ⋯ + w_{p-1}`. In particular it vanishes for `p = 1`, the blow-up. -/
+/-- *The hat triangle map of the two-handle triple.* It sends $`x \otimes y` to
+$`w_1 + \cdots + w_{p-1}`. In particular it vanishes for $`p = 1`, the blow-up. -/
 theorem hatTriangleMap_twoHandleTriple_single_single (a b : ZMod 2) :
     (twoHandleTriple p).hatTriangleMap 1 (Finsupp.single x a) (Finsupp.single y b) =
       ∑ i ∈ univ.filter fun i : Fin p => (i : ℕ) ≠ 0,

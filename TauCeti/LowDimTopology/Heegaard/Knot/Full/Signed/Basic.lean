@@ -12,114 +12,130 @@ public import TauCeti.LinearAlgebra.Finsupp.BaseChange
 public import TauCeti.RingTheory.MvPolynomial.Rescale
 import TauCeti.Algebra.BigOperators.Ring.Int
 import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed full multi-pointed differential of a Heegaard diagram
 
 The full complex of a multi-pointed Heegaard diagram
-(`TauCeti.LowDimTopology.Heegaard.Knot.Full.Basic`) has one variable `X_z` for each basepoint `z`,
-and its differential records the multiplicity `n_z(φ)` of each counted Whitney disk `φ` at each
-basepoint as the power `X_z ^ n_z(φ)`. Over the integers the counted disks carry signs from an
-orientation system. This file sets up the signed version for the abstract region incidence data
-`TauCeti.HeegaardRegionSystem`, counting nonnegative domains in place of holomorphic disks as the
-other differentials do. For a sign `ε(x, y, D) ∈ ℤˣ` on domains:
+({module}`TauCeti.LowDimTopology.Heegaard.Knot.Full.Basic`) has one variable $`X_z` for each
+basepoint $`z`, and its differential records the multiplicity $`n_z(\varphi)` of each counted
+Whitney disk $`\varphi` at each basepoint as the power $`X_z^{n_z(\varphi)}`. Over the integers the
+counted disks carry signs from an orientation system. This file sets up the signed version for the
+abstract region incidence data {name}`TauCeti.HeegaardRegionSystem`, counting nonnegative domains in
+place of holomorphic disks as the other differentials do. For a sign
+$`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains:
 
-* the **signed full coefficient** `H.signedFullCoefficient ε χ x y : MvPolynomial Basepoint ℤ` is
-  the sum of `ε(x, y, D) ∏_z X_z ^ n_z(D)` over the domains `D ∈ H.minusDomains χ x y`; its
-  coefficient of a monomial is the signed count of the domains with these multiplicities
-  (`coeff_signedFullCoefficient`);
-* the **signed full differential** `H.signedFullDifferential ε χ` is the endomorphism of the free
-  module on the generators over `ℤ[X_z : z]` with these coefficients.
+* the *signed full coefficient* {forward}`TauCeti.HeegaardRegionSystem.signedFullCoefficient` H ε χ
+  x y, an element of {name}`MvPolynomial` Basepoint ℤ is the sum of
+  $`\varepsilon(x, y, D) \prod_z X_z^{n_z(D)}` over the domains $`D` in
+  {name}`TauCeti.HeegaardRegionSystem.minusDomains` H χ x y; its coefficient of a monomial is the
+  signed count of the domains with these multiplicities
+  ({forward (full := TauCeti.HeegaardRegionSystem.coeff_signedFullCoefficient)}`coeff_signedFullCoefficient`);
+* the *signed full differential* {forward}`TauCeti.HeegaardRegionSystem.signedFullDifferential` of
+  H, ε and χ is the endomorphism of the free module on the generators over $`\mathbb{Z}[X_z : z]`
+  with these coefficients.
 
 The other differentials are its specializations.
 
-* **Reduction modulo two** forgets the signs and gives the full differential
-  (`mapRange_map_signedFullDifferential`).
-* **Setting every variable to `U`** gives the signed minus differential
-  (`mapRange_aeval_X_signedFullDifferential`), which records only the total multiplicity at the
-  basepoints; it is the base change of the signed full differential along this evaluation
-  (`signedMinusDifferential_eq_finsuppBaseChange`).
-* **Setting every variable to `0`** gives the signed hat differential when the counts are finite
-  (`mapRange_constantCoeff_signedFullDifferential`).
+* *Reduction modulo two* forgets the signs and gives the full differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.mapRange_map_signedFullDifferential)}`mapRange_map_signedFullDifferential`).
+* *Setting every variable to $`U`* gives the signed minus differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.mapRange_aeval_X_signedFullDifferential)}`mapRange_aeval_X_signedFullDifferential`),
+  which records only the total multiplicity at the basepoints; it is the base change of the signed
+  full differential along this evaluation
+  ({forward (full := TauCeti.HeegaardRegionSystem.signedMinusDifferential_eq_finsuppBaseChange)}`signedMinusDifferential_eq_finsuppBaseChange`).
+* *Setting every variable to $`0`* gives the signed hat differential when the counts are finite
+  ({forward (full := TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_signedFullDifferential)}`mapRange_constantCoeff_signedFullDifferential`).
 
 If the signed full differential squares to zero, so do these three.
 
-**Dependence on the coherent orientations.** Two orientation systems differ by a coherent sign
-system through the basepoints `s`, an element of `H.unpointed.CoherentSigns`
-(`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Unpointed`), and the signs change from `ε` to
-`ε * s.sign`. Let `A z`, one for each basepoint `z`, be domains from every generator to itself,
-periodic once the basepoints are forgotten, with multiplicity one at `z` and zero at the other
-basepoints, such as the components of `Σ - α` in a diagram whose basepoints lie in distinct
-components (`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Multipointed`). There are two kinds of
-change whose effect on the differential is undone by an invertible change of the chains, which is
-`ℤ[X_z : z]`-linear for the first and only semilinear for the second:
+*Dependence on the coherent orientations.* Two orientation systems differ by a coherent sign system
+through the basepoints $`s`, an element of $`\operatorname{CoherentSigns}(H_{\mathrm{unpointed}})`
+({module}`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Unpointed`), and the signs change from
+$`\varepsilon` to $`\varepsilon` times {name}`TauCeti.HeegaardRegionSystem.CoherentSigns.sign` of
+$`s`. Let $`A(z)`, one for each basepoint $`z`, be domains from every generator to itself, periodic
+once the basepoints are forgotten, with multiplicity one at $`z` and zero at the other basepoints,
+such as the components of $`\Sigma - \alpha` in a diagram whose basepoints lie in distinct
+components ({module}`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Multipointed`). There are two
+kinds of change whose effect on the differential is undone by an invertible change of the chains,
+which is $`\mathbb{Z}[X_z : z]`-linear for the first and only semilinear for the second:
 
-* a **gauge transformation** `coboundary H.unpointed g` multiplies the coefficient from `x` to `y`
-  by `g(x) g(y)`, so it conjugates the differential by the diagonal isomorphism `x ↦ g(x) x`
-  (`signedFullDifferential_mul_coboundary`);
-* the system `extendFamily hA hA' (1, c)` which gives each `A z` the sign `c z` and is trivial on
-  the domains avoiding the basepoints multiplies the term of a domain `D` by `∏_z (c z) ^ n_z(D)`,
-  so it **rescales the variables** `X_z ↦ c z • X_z` (`MvPolynomial.rescale`): the differential
-  changes only by this substitution of the variables, a ring automorphism of `ℤ[X_z : z]`, so the
-  two complexes are isomorphic semilinearly along it rather than `ℤ[X_z : z]`-linearly
-  (`signedFullCoefficient_mul_sign_extendFamily_one`,
-  `signedFullDifferential_mul_sign_extendFamily_one_mapRange`).
+* a *gauge transformation* $`\operatorname{coboundary}(H_{\mathrm{unpointed}}, g)` multiplies the
+  coefficient from $`x` to $`y` by $`g(x) g(y)`, so it conjugates the differential by the diagonal
+  isomorphism $`x \mapsto g(x) x`
+  ({forward (full := TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_coboundary)}`signedFullDifferential_mul_coboundary`);
+* the system {name}`TauCeti.HeegaardRegionSystem.CoherentSigns.extendFamily` hA hA' (1, c) which
+  gives each $`A(z)` the sign $`c(z)` and is trivial on the domains avoiding the basepoints
+  multiplies the term of a domain $`D` by $`\prod_z c(z)^{n_z(D)}`, so it *rescales the variables*
+  $`X_z \mapsto c z \cdot X_z` ({name}`MvPolynomial.rescale`): the differential changes only by this
+  substitution of the variables, a ring automorphism of $`\mathbb{Z}[X_z : z]`, so the two complexes
+  are isomorphic semilinearly along it rather than $`\mathbb{Z}[X_z : z]`-linearly
+  ({forward (full := TauCeti.HeegaardRegionSystem.signedFullCoefficient_mul_sign_extendFamily_one)}`signedFullCoefficient_mul_sign_extendFamily_one`,
+  {forward (full := TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_extendFamily_one_mapRange)}`signedFullDifferential_mul_sign_extendFamily_one_mapRange`).
 
 When every generator is joined by a domain to a fixed generator, two coherent sign systems through
 the basepoints whose restrictions to the domains avoiding the basepoints have the same characters
 differ by a product of these two kinds of change. Hence their signed full differentials are
-intertwined by a gauge transformation following a
-rescaling of the variables (`exists_signedFullDifferential_mul_sign_signEquiv_mapRange`), and one
-squares to zero exactly when the other does
-(`signedFullDifferential_mul_sign_comp_self_eq_zero_iff`). So, up to this semilinear isomorphism,
-the signed full complex depends on the coherent orientations only through the class of their
-restriction, a character of the periodic domains with values in `ℤˣ`
-(`CoherentSigns.quotientRangeCoboundaryFamilySignEquiv`); the signs of the components `A z` are
-absorbed by the variables. For a balanced diagram this applies to the components of `Σ - α`
-(`exists_signedFullDifferential_mul_sign_signEquiv_mapRange_of_alphaComponent`).
+intertwined by a gauge transformation following a rescaling of the variables
+({forward (full := TauCeti.HeegaardRegionSystem.exists_signedFullDifferential_mul_sign_signEquiv_mapRange)}`exists_signedFullDifferential_mul_sign_signEquiv_mapRange`),
+and one squares to zero exactly when the other does
+({forward (full := TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_comp_self_eq_zero_iff)}`signedFullDifferential_mul_sign_comp_self_eq_zero_iff`).
+So, up to this semilinear isomorphism, the signed full complex depends on the coherent orientations
+only through the class of their restriction, a character of the periodic domains with values in
+$`\mathbb{Z}^x`
+({name (full := TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryFamilySignEquiv)}`CoherentSigns.quotientRangeCoboundaryFamilySignEquiv`);
+the signs of the components $`A(z)` are absorbed by the variables. For a balanced diagram this
+applies to the components of $`\Sigma - \alpha`
+({forward (full := TauCeti.HeegaardRegionSystem.exists_signedFullDifferential_mul_sign_signEquiv_mapRange_of_alphaComponent)}`exists_signedFullDifferential_mul_sign_signEquiv_mapRange_of_alphaComponent`).
 
-As for the other signed differentials, no sign `ε` for which the signed full differential squares to
-zero is constructed here: on a genuine diagram it comes from coherent orientations of the moduli
-spaces of holomorphic disks, which are not formalized. The statements hold for every sign `ε`, and
-carry `∂ ∘ ∂ = 0` and the finiteness of the counts as hypotheses where they need them.
+As for the other signed differentials, no sign $`\varepsilon` for which the signed full differential
+squares to zero is constructed here: on a genuine diagram it comes from coherent orientations of the
+moduli spaces of holomorphic disks, which are not formalized. The statements hold for every sign
+$`\varepsilon`, and carry $`\partial \circ \partial = 0` and the finiteness of the counts as
+hypotheses where they need them.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.signedFullCoefficient`: the sum of `ε(x, y, D) ∏_z X_z ^ n_z(D)`
-  over the nonnegative domains of Maslov index one from `x` to `y`.
-* `TauCeti.HeegaardRegionSystem.signedFullDifferential`: the signed full multi-pointed
-  differential over `ℤ[X_z : z]`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullCoefficient`: the sum of
+  $`\varepsilon(x, y, D) \prod_z X_z^{n_z(D)}` over the nonnegative domains of Maslov index one from
+  $`x` to $`y`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullDifferential`: the signed full multi-pointed
+  differential over $`\mathbb{Z}[X_z : z]`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.coeff_signedFullCoefficient`: the coefficients are signed counts of
-  domains by their multiplicities at the basepoints.
-* `TauCeti.HeegaardRegionSystem.exists_mem_minusDomains_of_coeff_signedFullCoefficient_ne_zero`: a
-  nonzero coefficient comes from a counted domain with these multiplicities.
-* `TauCeti.HeegaardRegionSystem.mapRange_map_signedFullDifferential`,
-  `TauCeti.HeegaardRegionSystem.mapRange_aeval_X_signedFullDifferential` and
-  `TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_signedFullDifferential`: the full, signed
-  minus and signed hat differentials are specializations.
-* `TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_coboundary`: gauge transformations
-  conjugate the differential.
-* `TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_extendFamily_one_mapRange`: the
-  signs of the family `A` rescale the variables.
-* `TauCeti.HeegaardRegionSystem.exists_signedFullDifferential_mul_sign_signEquiv_mapRange` and
-  `TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_comp_self_eq_zero_iff`: coherent
-  sign systems whose restrictions have the same characters give signed full complexes that are
-  isomorphic up to the rescaling `X_z ↦ c z • X_z` of the scalars (a semilinear isomorphism).
+* {forward}`TauCeti.HeegaardRegionSystem.coeff_signedFullCoefficient`: the coefficients are signed
+  counts of domains by their multiplicities at the basepoints.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_mem_minusDomains_of_coeff_signedFullCoefficient_ne_zero`:
+  a nonzero coefficient comes from a counted domain with these multiplicities.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRange_map_signedFullDifferential`,
+  {forward}`TauCeti.HeegaardRegionSystem.mapRange_aeval_X_signedFullDifferential` and
+  {forward}`TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_signedFullDifferential`: the full,
+  signed minus and signed hat differentials are specializations.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_coboundary`: gauge
+  transformations conjugate the differential.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_extendFamily_one_mapRange`:
+  the signs of the family $`A` rescale the variables.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_signedFullDifferential_mul_sign_signEquiv_mapRange`
+  and {forward}`TauCeti.HeegaardRegionSystem.signedFullDifferential_mul_sign_comp_self_eq_zero_iff`:
+  coherent sign systems whose restrictions have the same characters give signed full complexes that
+  are isomorphic up to the rescaling $`X_z \mapsto c z \cdot X_z` of the scalars (a semilinear
+  isomorphism).
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §3 (coherent orientation systems and
   their classification).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (multi-pointed diagrams, with one
   variable for each basepoint).
-* I. Zemke, *Link cobordisms and functoriality in link Floer homology*, J. Topol. **12** (2019),
+* I. Zemke, _Link cobordisms and functoriality in link Floer homology_, J. Topol. *12* (2019),
   [arXiv:1610.05207](https://arxiv.org/abs/1610.05207) (the full link Floer complex over the
   integers, with one variable for each basepoint).
 -/
@@ -141,11 +157,12 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Coefficient
 
 variable (H) in
-/-- The coefficient of the generator `y` in the signed full multi-pointed differential of the
-generator `x`, for signs `ε(x, y, D) ∈ ℤˣ` on domains: the sum of `ε(x, y, D) ∏_z X_z ^ n_z(D)` over
-the nonnegative domains `D` of Maslov index one from `x` to `y`
-(`TauCeti.HeegaardRegionSystem.minusDomains`). For an infinite set of domains the coefficient is
-`0`, matching the convention of `TauCeti.HeegaardRegionSystem.fullCoefficient`. -/
+/-- The coefficient of the generator {lean}`y` in the signed full multi-pointed differential of the
+generator {lean}`x`, for signs $`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains: the sum of
+$`\varepsilon(x, y, D) \prod_z X_z^{n_z(D)}` over the nonnegative domains $`D` of Maslov index one
+from {lean}`x` to {lean}`y` ({name}`TauCeti.HeegaardRegionSystem.minusDomains`). For an infinite set
+of domains the coefficient is $`0`, matching the convention of
+{name}`TauCeti.HeegaardRegionSystem.fullCoefficient`. -/
 noncomputable def signedFullCoefficient (ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ)
     (χ : Region → ℤ) (x y : H.Generator) : MvPolynomial Basepoint ℤ :=
   ∑ᶠ D ∈ H.minusDomains χ x y, C (ε x y D : ℤ) * ∏ z, X z ^ (D (H.basepoint z)).toNat
@@ -162,7 +179,7 @@ theorem signedFullCoefficient_eq_sum (hfin : (H.minusDomains χ x y).Finite) :
       ∑ D ∈ hfin.toFinset, C (ε x y D : ℤ) * ∏ z, X z ^ (D (H.basepoint z)).toNat :=
   finsum_mem_eq_finite_toFinset_sum _ hfin
 
-/-- When infinitely many domains are counted, the signed full coefficient is `0`. -/
+/-- When infinitely many domains are counted, the signed full coefficient is $`0`. -/
 theorem signedFullCoefficient_eq_zero_of_infinite (h : (H.minusDomains χ x y).Infinite) :
     H.signedFullCoefficient ε χ x y = 0 :=
   finsum_mem_eq_zero_of_infinite <| by
@@ -170,9 +187,9 @@ theorem signedFullCoefficient_eq_zero_of_infinite (h : (H.minusDomains χ x y).I
       rw [prod_X_pow, C_mul_monomial, mul_one, Ne, monomial_eq_zero]
       exact Units.ne_zero _]
 
-/-- The coefficient of the monomial `∏_z X_z ^ m z` in the signed full coefficient from `x` to `y`
-is the sum of the signs of the counted domains from `x` to `y` with multiplicity `m z` at each
-basepoint `z`. -/
+/-- The coefficient of the monomial $`\prod_z X_z^m z` in the signed full coefficient from {lean}`x`
+to {lean}`y` is the sum of the signs of the counted domains from {lean}`x` to {lean}`y` with
+multiplicity $`m(z)` at each basepoint $`z`. -/
 theorem coeff_signedFullCoefficient (hfin : (H.minusDomains χ x y).Finite)
     (m : Basepoint →₀ ℕ) :
     (H.signedFullCoefficient ε χ x y).coeff m =
@@ -189,8 +206,9 @@ theorem coeff_signedFullCoefficient (hfin : (H.minusDomains χ x y).Finite)
   have := hb z
   omega
 
-/-- A nonzero coefficient of the monomial `∏_z X_z ^ m z` in the signed full coefficient from `x` to
-`y` comes from a counted domain from `x` to `y` with multiplicity `m z` at each basepoint `z`. -/
+/-- A nonzero coefficient of the monomial $`\prod_z X_z^m z` in the signed full coefficient from
+{lean}`x` to {lean}`y` comes from a counted domain from {lean}`x` to {lean}`y` with multiplicity
+$`m(z)` at each basepoint $`z`. -/
 theorem exists_mem_minusDomains_of_coeff_signedFullCoefficient_ne_zero {m : Basepoint →₀ ℕ}
     (h : (H.signedFullCoefficient ε χ x y).coeff m ≠ 0) :
     ∃ D ∈ H.minusDomains χ x y, ∀ z, D (H.basepoint z) = m z := by
@@ -201,8 +219,8 @@ theorem exists_mem_minusDomains_of_coeff_signedFullCoefficient_ne_zero {m : Base
     exact ⟨D, hD⟩
   · simp [signedFullCoefficient_eq_zero_of_infinite hfin] at h
 
-/-- **The signed full coefficient modulo two** is the full coefficient: every sign reduces to
-`1`. -/
+/-- *The signed full coefficient modulo two* is the full coefficient: every sign reduces to
+$`1`. -/
 @[simp]
 theorem map_signedFullCoefficient :
     map (Int.castRingHom (ZMod 2)) (H.signedFullCoefficient ε χ x y) =
@@ -217,9 +235,9 @@ theorem map_signedFullCoefficient :
   · rw [signedFullCoefficient_eq_zero_of_infinite hinf, fullCoefficient_eq_zero_of_infinite hinf,
       map_zero]
 
-/-- **Setting every variable to `U` gives the signed minus coefficient.** Evaluating every variable
-at `X`, the signed full coefficient becomes the signed minus coefficient, which records the total
-multiplicity of a domain at the basepoints. -/
+/-- *Setting every variable to $`U` gives the signed minus coefficient.* Evaluating every variable
+at {name}`X`, the signed full coefficient becomes the signed minus coefficient, which records the
+total multiplicity of a domain at the basepoints. -/
 @[simp]
 theorem aeval_X_signedFullCoefficient :
     aeval (fun _ => Polynomial.X) (H.signedFullCoefficient ε χ x y) =
@@ -232,7 +250,7 @@ theorem aeval_X_signedFullCoefficient :
   · rw [signedFullCoefficient_eq_zero_of_infinite hinf,
       signedMinusCoefficient_eq_zero_of_infinite hinf, map_zero]
 
-/-- **Setting every variable to `0` gives the signed hat coefficient.** When finitely many domains
+/-- *Setting every variable to $`0` gives the signed hat coefficient.* When finitely many domains
 are counted, the constant coefficient of the signed full coefficient is the signed hat coefficient:
 the counted domains with multiplicity zero at every basepoint are those counted by the hat
 differential. -/
@@ -254,10 +272,10 @@ variable {ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ} {χ :
 section Differential
 
 variable (H) in
-/-- The **signed full multi-pointed differential** for signs `ε(x, y, D) ∈ ℤˣ` on domains: the
-linear endomorphism of the free module on the generators over `MvPolynomial Basepoint ℤ` whose
-coefficient from `x` to `y` is the signed full coefficient
-`TauCeti.HeegaardRegionSystem.signedFullCoefficient`. -/
+/-- The *signed full multi-pointed differential* for signs $`\varepsilon(x, y, D) \in \mathbb{Z}^x`
+on domains: the linear endomorphism of the free module on the generators over
+{lean}`MvPolynomial Basepoint ℤ` whose coefficient from $`x` to $`y` is the signed full coefficient
+{name}`TauCeti.HeegaardRegionSystem.signedFullCoefficient`. -/
 noncomputable def signedFullDifferential (ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ)
     (χ : Region → ℤ) :
     (H.Generator →₀ MvPolynomial Basepoint ℤ) →ₗ[MvPolynomial Basepoint ℤ]
@@ -270,7 +288,7 @@ theorem signedFullDifferential_single_apply (x y : H.Generator) (a : MvPolynomia
     H.signedFullDifferential ε χ (Finsupp.single x a) y = a * H.signedFullCoefficient ε χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_single_apply _ x y a
 
-/-- The coefficient of `y` in the signed full differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the signed full differential of a chain {lean}`c`. -/
 theorem signedFullDifferential_apply (c : H.Generator →₀ MvPolynomial Basepoint ℤ)
     (y : H.Generator) :
     H.signedFullDifferential ε χ c y = c.sum fun x a => a * H.signedFullCoefficient ε χ x y :=
@@ -281,10 +299,10 @@ theorem signedFullDifferential_eq_zero_iff :
     H.signedFullDifferential ε χ = 0 ↔ ∀ x y, H.signedFullCoefficient ε χ x y = 0 :=
   Finsupp.linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- **Changing the coefficients of the signed full differential.** Applying a ring homomorphism `f`
-to the coefficients of a chain, the coefficient of `y` in the image of the signed full differential
-is the sum of the coefficients of the image of the chain, multiplied by the images under `f` of the
-signed full coefficients. -/
+/-- *Changing the coefficients of the signed full differential.* Applying a ring homomorphism
+{lean}`f` to the coefficients of a chain, the coefficient of {lean}`y` in the image of the signed
+full differential is the sum of the coefficients of the image of the chain, multiplied by the images
+under {lean}`f` of the signed full coefficients. -/
 theorem mapRange_signedFullDifferential_apply {S F : Type*} [CommSemiring S]
     [FunLike F (MvPolynomial Basepoint ℤ) S] [RingHomClass F (MvPolynomial Basepoint ℤ) S] (f : F)
     (c : H.Generator →₀ MvPolynomial Basepoint ℤ) (y : H.Generator) :
@@ -295,7 +313,7 @@ theorem mapRange_signedFullDifferential_apply {S F : Type*} [CommSemiring S]
     Finsupp.sum_mapRange_index fun _ => zero_mul _]
   simp only [map_mul]
 
-/-- **The signed full differential modulo two is the full differential.** Reducing the
+/-- *The signed full differential modulo two is the full differential.* Reducing the
 coefficients of chains modulo two turns the signed full differential into the full
 differential. -/
 theorem mapRange_map_signedFullDifferential (c : H.Generator →₀ MvPolynomial Basepoint ℤ) :
@@ -306,9 +324,9 @@ theorem mapRange_map_signedFullDifferential (c : H.Generator →₀ MvPolynomial
   rw [mapRange_signedFullDifferential_apply, fullDifferential_apply]
   simp only [map_signedFullCoefficient]
 
-/-- **Setting every variable to `U` gives the signed minus differential.** Evaluating every variable
-at `X` in the coefficients of a chain intertwines the signed full differential with the signed minus
-differential. -/
+/-- *Setting every variable to $`U` gives the signed minus differential.* Evaluating every variable
+at {name}`X` in the coefficients of a chain intertwines the signed full differential with the signed
+minus differential. -/
 theorem mapRange_aeval_X_signedFullDifferential (c : H.Generator →₀ MvPolynomial Basepoint ℤ) :
     Finsupp.mapRange (aeval fun _ => (Polynomial.X : Polynomial ℤ)) (map_zero _)
         (H.signedFullDifferential ε χ c) =
@@ -318,8 +336,8 @@ theorem mapRange_aeval_X_signedFullDifferential (c : H.Generator →₀ MvPolyno
   rw [mapRange_signedFullDifferential_apply, signedMinusDifferential_apply]
   simp only [aeval_X_signedFullCoefficient]
 
-/-- **The signed minus differential is a base change of the signed full differential**, along the
-evaluation `X_z ↦ U` of every variable. -/
+/-- *The signed minus differential is a base change of the signed full differential*, along the
+evaluation $`X_z \mapsto U` of every variable. -/
 theorem signedMinusDifferential_eq_finsuppBaseChange :
     H.signedMinusDifferential ε χ = (H.signedFullDifferential ε χ).finsuppBaseChange
       (aeval fun _ => (Polynomial.X : Polynomial ℤ)).toRingHom := by
@@ -330,7 +348,7 @@ theorem signedMinusDifferential_eq_finsuppBaseChange :
   rw [Finsupp.mapRange_single, map_one] at h
   exact h.symm
 
-/-- **Setting every variable to `0` gives the signed hat differential.** When the counts are finite,
+/-- *Setting every variable to $`0` gives the signed hat differential.* When the counts are finite,
 taking constant coefficients of a chain intertwines the signed full differential with the signed
 hat differential. -/
 theorem mapRange_constantCoeff_signedFullDifferential (hfin : ∀ x y, (H.minusDomains χ x y).Finite)
@@ -347,9 +365,9 @@ end Differential
 
 section SquareZero
 
-/-- **Integral `∂ ∘ ∂ = 0` gives it modulo two.** If the signed full differential squares to zero,
-so does the full differential: every chain modulo two lifts to an integral chain, and reduction
-modulo two intertwines the differentials. -/
+/-- *Integral $`\partial \circ \partial = 0` gives it modulo two.* If the signed full differential
+squares to zero, so does the full differential: every chain modulo two lifts to an integral chain,
+and reduction modulo two intertwines the differentials. -/
 theorem fullDifferential_comp_self_eq_zero_of_signedFullDifferential
     (h : H.signedFullDifferential ε χ ∘ₗ H.signedFullDifferential ε χ = 0) :
     H.fullDifferential χ ∘ₗ H.fullDifferential χ = 0 :=
@@ -357,7 +375,7 @@ theorem fullDifferential_comp_self_eq_zero_of_signedFullDifferential
     (LinearMap.ext fun c => (mapRange_map_signedFullDifferential c).symm) h
 
 /-- If the signed full differential squares to zero, so does the signed minus differential: the
-signed minus differential is its base change along `X_z ↦ U`. -/
+signed minus differential is its base change along $`X_z \mapsto U`. -/
 theorem signedMinusDifferential_comp_self_eq_zero_of_signedFullDifferential
     (h : H.signedFullDifferential ε χ ∘ₗ H.signedFullDifferential ε χ = 0) :
     H.signedMinusDifferential ε χ ∘ₗ H.signedMinusDifferential ε χ = 0 := by
@@ -381,8 +399,8 @@ end SquareZero
 
 section Gauge
 
-/-- A gauge transformation through the basepoints multiplies the signed full coefficient from `x`
-to `y` by `g(x) g(y)`. -/
+/-- A gauge transformation through the basepoints multiplies the signed full coefficient from
+{lean}`x` to {lean}`y` by $`g(x) g(y)`. -/
 theorem signedFullCoefficient_mul_coboundary (g : H.Generator → ℤˣ) (x y : H.Generator) :
     H.signedFullCoefficient (ε * (coboundary H.unpointed g).sign) χ x y =
       C ((g x * g y : ℤˣ) : ℤ) * H.signedFullCoefficient ε χ x y := by
@@ -398,9 +416,9 @@ theorem signedFullCoefficient_mul_coboundary (g : H.Generator → ℤˣ) (x y : 
   · rw [signedFullCoefficient_eq_zero_of_infinite hinf, signedFullCoefficient_eq_zero_of_infinite
       hinf, mul_zero]
 
-/-- **Gauge invariance of the signed full differential.** Changing the signs by the gauge
-transformation of `g` through the basepoints conjugates the signed full differential by the
-diagonal isomorphism `x ↦ g(x) x`. -/
+/-- *Gauge invariance of the signed full differential.* Changing the signs by the gauge
+transformation of {lean}`g` through the basepoints conjugates the signed full differential by the
+diagonal isomorphism $`x \mapsto g(x) x`. -/
 theorem signedFullDifferential_mul_coboundary (g : H.Generator → ℤˣ) :
     H.signedFullDifferential (ε * (coboundary H.unpointed g).sign) χ =
       (Finsupp.signEquiv (MvPolynomial Basepoint ℤ) g).conj (H.signedFullDifferential ε χ) := by
@@ -421,10 +439,10 @@ variable [DecidableEq Basepoint] {A : Basepoint → Region → ℤ}
   (hA' : ∀ z z', A z (H.basepoint z') = if z' = z then 1 else 0)
 include hA hA'
 
-/-- **The signs of the family rescale the variables.** Changing the signs by the coherent sign
-system which is trivial on the domains avoiding the basepoints and gives each domain `A z` of the
-family the sign `c z` multiplies the term of a counted domain `D` by `∏_z (c z) ^ n_z(D)`: it
-substitutes `c z • X_z` for each variable `X_z` in the signed full coefficients. -/
+/-- *The signs of the family rescale the variables.* Changing the signs by the coherent sign
+system which is trivial on the domains avoiding the basepoints and gives each domain $`A(z)` of the
+family the sign $`c(z)` multiplies the term of a counted domain $`D` by $`\prod_z c(z)^{n_z(D)}`: it
+substitutes $`c z \cdot X_z` for each variable $`X_z` in the signed full coefficients. -/
 theorem signedFullCoefficient_mul_sign_extendFamily_one (c : Basepoint → ℤˣ)
     (x y : H.Generator) :
     H.signedFullCoefficient (ε * (extendFamily hA hA' (1, c)).sign) χ x y =
@@ -447,10 +465,12 @@ theorem signedFullCoefficient_mul_sign_extendFamily_one (c : Basepoint → ℤˣ
   · rw [signedFullCoefficient_eq_zero_of_infinite hinf, signedFullCoefficient_eq_zero_of_infinite
       hinf, map_zero]
 
-/-- **The signs of the family rescale the variables of the signed full differential.** Changing the
+/-- *The signs of the family rescale the variables of the signed full differential.* Changing the
 signs by the coherent sign system which is trivial on the domains avoiding the basepoints and gives
-each domain `A z` the sign `c z` intertwines the signed full differentials through the substitution
-`X_z ↦ c z • X_z` in the coefficients of chains, an involution of `ℤ[X_z : z]`. -/
+each domain $`A(z)` the sign $`c(z)` intertwines the signed full differentials through the
+substitution $`X_z \mapsto c z \cdot X_z` in the coefficients of chains, an involution of
+$`\mathbb{Z}[X_z : z]`.
+-/
 theorem signedFullDifferential_mul_sign_extendFamily_one_mapRange (c : Basepoint → ℤˣ)
     (v : H.Generator →₀ MvPolynomial Basepoint ℤ) :
     H.signedFullDifferential (ε * (extendFamily hA hA' (1, c)).sign) χ
@@ -461,13 +481,14 @@ theorem signedFullDifferential_mul_sign_extendFamily_one_mapRange (c : Basepoint
   rw [mapRange_signedFullDifferential_apply, signedFullDifferential_apply]
   simp only [signedFullCoefficient_mul_sign_extendFamily_one hA hA']
 
-/-- **Classification of the signed full complexes by coherent orientations.** Let `s` and `t` be
-coherent sign systems through the basepoints whose restrictions to the domains avoiding the
-basepoints have the same characters, and suppose every generator is joined to `x₀` by a domain.
-Then the signed full differentials for the signs `ε * s.sign` and `ε * t.sign` are intertwined by
-the substitution `X_z ↦ c z • X_z` in the coefficients followed by the diagonal isomorphism
-`x ↦ g(x) x`, for some signs `c z` and `g(x)`: `t` is `s` changed by the gauge transformation of
-`g` and by the system giving the domain `A z` of the family the sign `c z`. -/
+/-- *Classification of the signed full complexes by coherent orientations.* Let {lean}`s` and
+{lean}`t` be coherent sign systems through the basepoints whose restrictions to the domains avoiding
+the basepoints have the same characters, and suppose every generator is joined to {lean}`x₀` by a
+domain. Then the signed full differentials for the signs {lean}`ε * s.sign` and {lean}`ε * t.sign`
+are intertwined by the substitution $`X_z \mapsto c z \cdot X_z` in the coefficients followed by the
+diagonal isomorphism $`x \mapsto g(x) x`, for some signs $`c(z)` and $`g(x)`: {lean}`t` is {lean}`s`
+changed by the gauge transformation of $`g` and by the system giving the domain $`A(z)` of the
+family the sign $`c(z)`. -/
 theorem exists_signedFullDifferential_mul_sign_signEquiv_mapRange
     {s t : H.unpointed.CoherentSigns}
     (h : ∀ x, character x (restrict s) = character x (restrict t)) (x₀ : H.Generator)
@@ -500,10 +521,10 @@ theorem exists_signedFullDifferential_mul_sign_signEquiv_mapRange
     LinearEquiv.conj_apply_apply, Finsupp.signEquiv_symm, Finsupp.signEquiv_signEquiv,
     signedFullDifferential_mul_sign_extendFamily_one_mapRange hA hA']
 
-/-- **The square-zero condition depends on the coherent orientations only through the character
-of their restriction.** Under the hypotheses of
-`exists_signedFullDifferential_mul_sign_signEquiv_mapRange`, the signed full differential for the
-signs `ε * t.sign` squares to zero exactly when the one for `ε * s.sign` does. -/
+/-- *The square-zero condition depends on the coherent orientations only through the character of
+their restriction.* Under the hypotheses of
+{name}`exists_signedFullDifferential_mul_sign_signEquiv_mapRange`, the signed full differential for
+the signs {lean}`ε * t.sign` squares to zero exactly when the one for {lean}`ε * s.sign` does. -/
 theorem signedFullDifferential_mul_sign_comp_self_eq_zero_iff {s t : H.unpointed.CoherentSigns}
     (h : ∀ x, character x (restrict s) = character x (restrict t)) (x₀ : H.Generator)
     (hx : ∀ y, ∃ D, H.IsDomainBetween x₀ y D) :
@@ -527,11 +548,11 @@ theorem signedFullDifferential_mul_sign_comp_self_eq_zero_iff {s t : H.unpointed
 
 end Family
 
-/-- **Classification of the signed full complexes of a balanced diagram.** When distinct basepoints
-lie in distinct components of `Σ - α`, as in a balanced diagram, the family of these components
-applies in `exists_signedFullDifferential_mul_sign_signEquiv_mapRange`: coherent sign systems
-through the basepoints whose restrictions have the same characters give signed full differentials
-intertwined by a rescaling of the variables followed by a gauge transformation. -/
+/-- *Classification of the signed full complexes of a balanced diagram.* When distinct basepoints
+lie in distinct components of $`\Sigma - \alpha`, as in a balanced diagram, the family of these
+components applies in {name}`exists_signedFullDifferential_mul_sign_signEquiv_mapRange`: coherent
+sign systems through the basepoints whose restrictions have the same characters give signed full
+differentials intertwined by a rescaling of the variables followed by a gauge transformation. -/
 theorem exists_signedFullDifferential_mul_sign_signEquiv_mapRange_of_alphaComponent
     (hz : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     {s t : H.unpointed.CoherentSigns}

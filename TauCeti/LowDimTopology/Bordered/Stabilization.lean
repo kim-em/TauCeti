@@ -11,85 +11,92 @@ public import TauCeti.Logic.Equiv.Sum
 public import TauCeti.LowDimTopology.Bordered.CurveHomology
 public import TauCeti.LowDimTopology.Bordered.Grading.Domain
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizing a bordered Heegaard diagram
 
-A bordered Heegaard diagram `(Σ, α, β, z)` of Lipshitz, Ozsváth and Thurston can be stabilized in
-the interior of its surface, exactly as a closed diagram: take the connected sum of `Σ` with a
-torus `T²` at a point of a region `R₀`, and add to the `α`-circles and to the `β`-circles a pair of
-curves `α'` and `β'` on the torus meeting transversally in a single point `x₀`. The boundary circle
-of `Σ`, the `α`-arcs and the pointed matched circle `Z` they cut out on it are untouched, so the
-stabilized diagram has the same boundary and represents the same bordered three-manifold. Its genus
-and its number of `α`-circles both go up by one, so it still has `2k` arcs for a boundary of genus
-`k`. Stabilization is one of the moves relating any two bordered Heegaard diagrams of the same
-bordered three-manifold. The comparison of generators, domains and gradings proved here is the
-combinatorial part of the invariance of the bordered invariants `CFA` and `CFD` under it.
+A bordered Heegaard diagram $`(\Sigma, \alpha, \beta, z)` of Lipshitz, Ozsváth and Thurston can be
+stabilized in the interior of its surface, exactly as a closed diagram: take the connected sum of
+$`\Sigma` with a torus $`T^2` at a point of a region $`R_0`, and add to the $`\alpha`-circles and to
+the $`\beta`-circles a pair of curves $`\alpha'` and $`\beta'` on the torus meeting transversally in
+a single point $`x_0`. The boundary circle of $`\Sigma`, the $`\alpha`-arcs and the pointed matched
+circle $`Z` they cut out on it are untouched, so the stabilized diagram has the same boundary and
+represents the same bordered three-manifold. Its genus and its number of $`\alpha`-circles both go
+up by one, so it still has $`2k` arcs for a boundary of genus $`k`. Stabilization is one of the
+moves relating any two bordered Heegaard diagrams of the same bordered three-manifold. The
+comparison of generators, domains and gradings proved here is the combinatorial part of the
+invariance of the bordered invariants $`\mathit{CFA}` and $`\mathit{CFD}` under it.
 
-This file performs the move on the incidence data `TauCeti.BorderedHeegaardRegionSystem`, as
-`TauCeti.HeegaardRegionSystem.stabilize` does for closed diagrams. The move is
-`TauCeti.BorderedHeegaardRegionSystem.stabilize r₀`. The intersection points become
-`Point ⊕ Unit`, with `x₀ = Sum.inr ()`; the new curves are the last `β`-circle and a new
-`α`-circle `Sum.inr ()`, each made of the single segment from `x₀` back to itself, with the region
-`r₀` on both of its sides; the arcs, the ends of the arcs on the boundary, the regions along the
-boundary and the regions themselves are unchanged. The nodes of the `α`-curves become
-`(Point ⊕ Unit) ⊕ Arc`, the old nodes sitting there through `Sum.map Sum.inl id`, and the successor
-along the `α`-curves is the old one on the old nodes and fixes `x₀`.
+This file performs the move on the incidence data {name}`TauCeti.BorderedHeegaardRegionSystem`, as
+{name}`TauCeti.HeegaardRegionSystem.stabilize` does for closed diagrams. The move is
+{forward_lean}`TauCeti.BorderedHeegaardRegionSystem.stabilize r₀`. The intersection points become
+$`\operatorname{Point} \oplus \operatorname{Unit}`, with {forward_lean}`x₀ = Sum.inr ()`; the new
+curves are the last $`\beta`-circle and a new $`\alpha`-circle {lean}`Sum.inr ()`, each made of the
+single segment from $`x_0` back to itself, with the region $`r_0` on both of its sides; the arcs,
+the ends of the arcs on the boundary, the regions along the boundary and the regions themselves are
+unchanged. The nodes of the $`\alpha`-curves become
+$`(\operatorname{Point} \oplus \operatorname{Unit}) \oplus \operatorname{Arc}`, the old nodes
+sitting there through {lean}`Sum.map Sum.inl id`, and the successor along the $`\alpha`-curves is
+the old one on the old nodes and fixes $`x_0`.
 
-A generator `x` gives the generator `x ∪ {x₀}` of the stabilized diagram, and every generator
-arises in this way exactly once
-(`TauCeti.BorderedHeegaardRegionSystem.stabilizeGeneratorEquiv`), since `x₀` is the only point on
-the new curves. The new point lies on an `α`-circle, so the occupied arcs are those of `x`
-(`TauCeti.BorderedHeegaardRegionSystem.occupied_stabilizeGenerator`), and the idempotents
-`I_A(x ∪ {x₀})` and `I_D(x ∪ {x₀})` of the type `A` module and of the type `D` structure are
-`I_A(x)` and `I_D(x)`.
+A generator $`x` gives the generator $`x \cup \{x_0\}` of the stabilized diagram, and every
+generator arises in this way exactly once
+({forward}`TauCeti.BorderedHeegaardRegionSystem.stabilizeGeneratorEquiv`), since $`x_0` is the only
+point on the new curves. The new point lies on an $`\alpha`-circle, so the occupied arcs are those
+of $`x` ({forward}`TauCeti.BorderedHeegaardRegionSystem.occupied_stabilizeGenerator`), and the
+idempotents $`I_A(x \cup \{x_0\})` and $`I_D(x \cup \{x_0\})` of the type $`A` module and of the
+type $`D` structure are $`I_A(x)` and $`I_D(x)`.
 
-The new segments have the same region on both sides, so they contribute nothing to the boundary
-of a domain, and the point `x₀` lies in every generator of the stabilized diagram: a domain
-connects `x ∪ {x₀}` to `y ∪ {x₀}` exactly when it connects `x` to `y`
-(`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_stabilize_iff`), with the same border class.
-So the `ε`-classes, the periodic and provincial periodic domains, admissibility and provincial
-admissibility are those of the original diagram. In the grading
-`g'(D) = (-e(D) - n_x(D) - n_y(D), ∂^∂ D)` the Euler measure loses `2 D(r₀)`, one for the lost
-Euler characteristic of `r₀` (`TauCeti.HeegaardRegionSystem.stabilizeEuler`) and one for the four
-new quarter corners at `x₀`, while each point measure gains the multiplicity `D(r₀)` of the four
-corners at `x₀`, so the grading of every domain is unchanged
-(`TauCeti.BorderedHeegaardRegionSystem.domainGrading_stabilize`), and so are the gradings `P(x)`
-of the periodic domains, which form the grading sets of the bordered invariants.
+The new segments have the same region on both sides, so they contribute nothing to the boundary of a
+domain, and the point $`x_0` lies in every generator of the stabilized diagram: a domain connects
+$`x \cup \{x_0\}` to $`y \cup \{x_0\}` exactly when it connects $`x` to $`y`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_stabilize_iff`), with the same
+border class. So the $`\varepsilon`-classes, the periodic and provincial periodic domains,
+admissibility and provincial admissibility are those of the original diagram. In the grading
+$`g'(D) = (-e(D) - n_x(D) - n_y(D), \partial^\partial D)` the Euler measure loses $`2 D(r_0)`, one
+for the lost Euler characteristic of $`r_0` ({name}`TauCeti.HeegaardRegionSystem.stabilizeEuler`)
+and one for the four new quarter corners at $`x_0`, while each point measure gains the multiplicity
+$`D(r_0)` of the four corners at $`x_0`, so the grading of every domain is unchanged
+({forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading_stabilize`), and so are the gradings
+$`P(x)` of the periodic domains, which form the grading sets of the bordered invariants.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.stabilize`: the stabilization of a bordered diagram in a
-  region.
-* `TauCeti.BorderedHeegaardRegionSystem.stabilizeGenerator`: the generator `x ∪ {x₀}`.
-* `TauCeti.BorderedHeegaardRegionSystem.stabilizeGeneratorEquiv`: the generators of the stabilized
-  diagram are those of the original one.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.stabilize`: the stabilization of a bordered diagram
+  in a region.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.stabilizeGenerator`: the generator
+  $`x \cup \{x_0\}`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.stabilizeGeneratorEquiv`: the generators of the
+  stabilized diagram are those of the original one.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.occupied_stabilizeGenerator`: the occupied arcs, and so
-  the idempotents, are unchanged.
-* `TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_stabilize_iff`,
-  `TauCeti.BorderedHeegaardRegionSystem.borderClass_stabilize` and
-  `TauCeti.BorderedHeegaardRegionSystem.epsilon_stabilize_eq_zero_iff`: domains, their border
-  classes and the `ε`-classes are unchanged.
-* `TauCeti.BorderedHeegaardRegionSystem.periodicDomains_stabilize`,
-  `TauCeti.BorderedHeegaardRegionSystem.provincialPeriodicDomains_stabilize`,
-  `TauCeti.BorderedHeegaardRegionSystem.admissible_stabilize_iff` and
-  `TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_stabilize_iff`: so are the
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.occupied_stabilizeGenerator`: the occupied arcs,
+  and so the idempotents, are unchanged.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_stabilize_iff`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.borderClass_stabilize` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.epsilon_stabilize_eq_zero_iff`: domains, their
+  border classes and the $`\varepsilon`-classes are unchanged.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicDomains_stabilize`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.provincialPeriodicDomains_stabilize`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.admissible_stabilize_iff` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_stabilize_iff`: so are the
   periodic domains and the two admissibility conditions.
-* `TauCeti.BorderedHeegaardRegionSystem.domainGrading_stabilize` and
-  `TauCeti.BorderedHeegaardRegionSystem.periodicGradings_stabilize`: so are the gradings of
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading_stabilize` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_stabilize`: so are the gradings of
   domains and of periodic domains.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
   (bordered Heegaard diagrams and the moves relating them), Chapters 6 and 7 (the invariance of
-  `CFD` and `CFA` under these moves), and Chapter 10 (the grading of domains).
+  $`\mathit{CFD}` and $`\mathit{CFA}` under these moves), and Chapter 10 (the grading of domains).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §10 (stabilization invariance).
 -/
 
@@ -108,7 +115,7 @@ variable {g n : ℕ} {Arc : Type u} {AlphaCircle : Type v} {Point : Type w} {Reg
 
 section Construction
 
-/-- The successor along the `α`-curves of the stabilized diagram: the old successor on the old
+/-- The successor along the $`\alpha`-curves of the stabilized diagram: the old successor on the old
 nodes, and the new point is its own successor. -/
 private def stabilizeAlphaNext (σ : Equiv.Perm (Point ⊕ Arc)) :
     Equiv.Perm ((Point ⊕ Unit) ⊕ Arc) :=
@@ -132,8 +139,8 @@ private theorem stabilizeAlphaNext_symm_inl_inr (σ : Equiv.Perm (Point ⊕ Arc)
     (stabilizeAlphaNext σ).symm (.inl (.inr u)) = .inl (.inr u) := by
   rw [Equiv.symm_apply_eq, stabilizeAlphaNext_inl_inr]
 
-/-- A labelling of the `α`-segments of the stabilized diagram by regions: the old labels on the
-old nodes, and `r₀` on the new segment. -/
+/-- A labelling of the $`\alpha`-segments of the stabilized diagram by regions: the old labels on
+the old nodes, and {lean}`r₀` on the new segment. -/
 private def stabilizeLabel (f : Point ⊕ Arc → Region) (r₀ : Region) :
     (Point ⊕ Unit) ⊕ Arc → Region :=
   Sum.elim (Sum.elim (f ∘ .inl) fun _ => r₀) (f ∘ .inr)
@@ -142,14 +149,15 @@ private theorem stabilizeLabel_map (f : Point ⊕ Arc → Region) (r₀ : Region
     stabilizeLabel f r₀ (Sum.map Sum.inl id v) = f v := by
   rcases v with p | a <;> rfl
 
-/-- The `α`-curve of an intersection point of the stabilized diagram: the old curve of an old
-point, read in `Arc ⊕ (AlphaCircle ⊕ Unit)`, and the new `α`-circle for the new point. -/
+/-- The {lean}`α`-curve of an intersection point of the stabilized diagram: the old curve of an old
+point, read in {lean}`Arc ⊕ (AlphaCircle ⊕ Unit)`, and the new {lean}`α`-circle for the new point.
+-/
 private def stabilizeAlpha (α : Point → Arc ⊕ AlphaCircle) :
     Point ⊕ Unit → Arc ⊕ (AlphaCircle ⊕ Unit) :=
   Sum.elim (fun p => Sum.map id Sum.inl (α p)) fun _ => .inr (.inr ())
 
 /-- The curve of a node of the original diagram, read among the curves of the stabilized one, and
-the new `α`-circle for the new point. -/
+the new $`\alpha`-circle for the new point. -/
 private def stabilizeNodeCurve : (Point ⊕ Arc) ⊕ Unit → Arc ⊕ (AlphaCircle ⊕ Unit) :=
   Sum.elim (fun v => Sum.map id Sum.inl (H.alphaCurve v)) fun _ => .inr (.inr ())
 
@@ -161,7 +169,7 @@ private theorem map_id_inl_injective :
     Injective (Sum.map id Sum.inl : Arc ⊕ AlphaCircle → Arc ⊕ (AlphaCircle ⊕ Unit)) :=
   Sum.map_injective.2 ⟨injective_id, Sum.inl_injective⟩
 
-/-- The stabilized `α`-successor is one cycle on the nodes of each `α`-curve. -/
+/-- The stabilized $`\alpha`-successor is one cycle on the nodes of each $`\alpha`-curve. -/
 private theorem isCycleOn_stabilizeAlphaNext (c : Arc ⊕ (AlphaCircle ⊕ Unit)) :
     (stabilizeAlphaNext H.alphaNext).IsCycleOn
       {v | Sum.elim (stabilizeAlpha H.alpha) Sum.inl v = c} := by
@@ -185,7 +193,7 @@ private theorem isCycleOn_stabilizeAlphaNext (c : Arc ⊕ (AlphaCircle ⊕ Unit)
     · simp [stabilizeNodeCurve]
 
 /-- The region labels of the stabilized diagram agree around each crossing: around an old one they
-are the old labels, and around the new one they are all `r₀`. -/
+are the old labels, and around the new one they are all {lean}`r₀`. -/
 private theorem isCrossingCompatible_stabilize (r₀ : Region) (p : Point ⊕ Unit) :
     HeegaardRegionSystem.IsCrossingCompatible (stabilizeAlphaNext H.alphaNext)
       (stabilizeLabel H.alphaLeft r₀) (stabilizeLabel H.alphaRight r₀)
@@ -203,12 +211,12 @@ private theorem isCrossingCompatible_stabilize (r₀ : Region) (p : Point ⊕ Un
   · simp [HeegaardRegionSystem.isCrossingCompatible_iff, stabilizeAlphaNext_symm_inl_inr,
       stabilizeLabel]
 
-/-- The stabilization of a bordered diagram in the region `r₀`: the connected sum with a torus
-carrying a new `α`-circle `Sum.inr ()` and a new `β`-circle, the last one, meeting in the single new
-point `Sum.inr ()`. Each new curve is one segment from the new point back to itself, and the region
-on both of its sides is `r₀`, which now stands for the connected sum of `r₀` with the square cut
-out of the torus by the new curves. The arcs, their ends on the boundary, the regions along the
-boundary and the regions are those of the original diagram. -/
+/-- The stabilization of a bordered diagram in the region {lean}`r₀`: the connected sum with a torus
+carrying a new $`\alpha`-circle {lean}`Sum.inr ()` and a new $`\beta`-circle, the last one, meeting
+in the single new point {lean}`Sum.inr ()`. Each new curve is one segment from the new point back to
+itself, and the region on both of its sides is {lean}`r₀`, which now stands for the connected sum of
+{lean}`r₀` with the square cut out of the torus by the new curves. The arcs, their ends on the
+boundary, the regions along the boundary and the regions are those of the original diagram. -/
 def stabilize (r₀ : Region) :
     BorderedHeegaardRegionSystem (g + 1) n Arc (AlphaCircle ⊕ Unit) (Point ⊕ Unit) Region where
   alpha := stabilizeAlpha H.alpha
@@ -242,23 +250,24 @@ def stabilize (r₀ : Region) :
 
 variable (r₀ : Region)
 
-/-- The old points keep their `α`-curves, the `α`-circles now read in `AlphaCircle ⊕ Unit`. -/
+/-- The old points keep their $`\alpha`-curves, the $`\alpha`-circles now read in
+{lean}`AlphaCircle ⊕ Unit`. -/
 @[simp]
 theorem stabilize_alpha_inl (p : Point) :
     (H.stabilize r₀).alpha (.inl p) = Sum.map id Sum.inl (H.alpha p) :=
   (rfl)
 
-/-- The new point lies on the new `α`-circle. -/
+/-- The new point lies on the new $`\alpha`-circle. -/
 @[simp]
 theorem stabilize_alpha_inr (u : Unit) : (H.stabilize r₀).alpha (.inr u) = .inr (.inr ()) :=
   (rfl)
 
-/-- The old points keep their `β`-circles. -/
+/-- The old points keep their $`\beta`-circles. -/
 @[simp]
 theorem stabilize_beta_inl (p : Point) : (H.stabilize r₀).beta (.inl p) = (H.beta p).castSucc :=
   (rfl)
 
-/-- The new point lies on the new last `β`-circle. -/
+/-- The new point lies on the new last $`\beta`-circle. -/
 @[simp]
 theorem stabilize_beta_inr (u : Unit) : (H.stabilize r₀).beta (.inr u) = Fin.last g :=
   (rfl)
@@ -273,26 +282,27 @@ theorem stabilize_arcEnd : (H.stabilize r₀).arcEnd = H.arcEnd :=
 theorem stabilize_borderRegion : (H.stabilize r₀).borderRegion = H.borderRegion :=
   (rfl)
 
-/-- The successor of an old node along the `α`-curves is its old successor. -/
+/-- The successor of an old node along the $`\alpha`-curves is its old successor. -/
 @[simp]
 theorem stabilize_alphaNext_map (v : Point ⊕ Arc) :
     (H.stabilize r₀).alphaNext (Sum.map Sum.inl id v) = Sum.map Sum.inl id (H.alphaNext v) :=
   stabilizeAlphaNext_map _ v
 
-/-- The predecessor of an old node along the `α`-curves is its old predecessor. -/
+/-- The predecessor of an old node along the $`\alpha`-curves is its old predecessor. -/
 @[simp]
 theorem stabilize_alphaNext_symm_map (v : Point ⊕ Arc) :
     (H.stabilize r₀).alphaNext.symm (Sum.map Sum.inl id v) =
       Sum.map Sum.inl id (H.alphaNext.symm v) :=
   stabilizeAlphaNext_symm_map _ v
 
-/-- The successor of an old intersection point along the `α`-curves is its old successor. -/
+/-- The successor of an old intersection point along the $`\alpha`-curves is its old successor. -/
 @[simp]
 theorem stabilize_alphaNext_inl_inl (p : Point) :
     (H.stabilize r₀).alphaNext (.inl (.inl p)) = Sum.map Sum.inl id (H.alphaNext (.inl p)) :=
   H.stabilize_alphaNext_map r₀ (.inl p)
 
-/-- The predecessor of an old intersection point along the `α`-curves is its old predecessor. -/
+/-- The predecessor of an old intersection point along the $`\alpha`-curves is its old predecessor.
+-/
 @[simp]
 theorem stabilize_alphaNext_symm_inl_inl (p : Point) :
     (H.stabilize r₀).alphaNext.symm (.inl (.inl p)) =
@@ -311,37 +321,38 @@ theorem stabilize_alphaNext_symm_inr (a : Arc) :
     (H.stabilize r₀).alphaNext.symm (.inr a) = Sum.map Sum.inl id (H.alphaNext.symm (.inr a)) :=
   H.stabilize_alphaNext_symm_map r₀ (.inr a)
 
-/-- The new point is its own successor on the new `α`-circle. -/
+/-- The new point is its own successor on the new $`\alpha`-circle. -/
 @[simp]
 theorem stabilize_alphaNext_inl_inr (u : Unit) :
     (H.stabilize r₀).alphaNext (.inl (.inr u)) = .inl (.inr u) :=
   stabilizeAlphaNext_inl_inr _ u
 
-/-- The new point is its own predecessor on the new `α`-circle. -/
+/-- The new point is its own predecessor on the new $`\alpha`-circle. -/
 @[simp]
 theorem stabilize_alphaNext_symm_inl_inr (u : Unit) :
     (H.stabilize r₀).alphaNext.symm (.inl (.inr u)) = .inl (.inr u) :=
   stabilizeAlphaNext_symm_inl_inr _ u
 
-/-- The region to the left of an old `α`-segment is unchanged. -/
+/-- The region to the left of an old $`\alpha`-segment is unchanged. -/
 @[simp]
 theorem stabilize_alphaLeft_map (v : Point ⊕ Arc) :
     (H.stabilize r₀).alphaLeft (Sum.map Sum.inl id v) = H.alphaLeft v :=
   stabilizeLabel_map _ r₀ v
 
-/-- The region to the right of an old `α`-segment is unchanged. -/
+/-- The region to the right of an old $`\alpha`-segment is unchanged. -/
 @[simp]
 theorem stabilize_alphaRight_map (v : Point ⊕ Arc) :
     (H.stabilize r₀).alphaRight (Sum.map Sum.inl id v) = H.alphaRight v :=
   stabilizeLabel_map _ r₀ v
 
-/-- The region to the left of the `α`-segment starting at an old intersection point is unchanged. -/
+/-- The region to the left of the $`\alpha`-segment starting at an old intersection point is
+unchanged. -/
 @[simp]
 theorem stabilize_alphaLeft_inl_inl (p : Point) :
     (H.stabilize r₀).alphaLeft (.inl (.inl p)) = H.alphaLeft (.inl p) :=
   (rfl)
 
-/-- The region to the right of the `α`-segment starting at an old intersection point is
+/-- The region to the right of the $`\alpha`-segment starting at an old intersection point is
 unchanged. -/
 @[simp]
 theorem stabilize_alphaRight_inl_inl (p : Point) :
@@ -360,30 +371,30 @@ theorem stabilize_alphaRight_inr (a : Arc) :
     (H.stabilize r₀).alphaRight (.inr a) = H.alphaRight (.inr a) :=
   (rfl)
 
-/-- The new `α`-segment has `r₀` to its left. -/
+/-- The new $`\alpha`-segment has {lean}`r₀` to its left. -/
 @[simp]
 theorem stabilize_alphaLeft_inl_inr (u : Unit) :
     (H.stabilize r₀).alphaLeft (.inl (.inr u)) = r₀ :=
   (rfl)
 
-/-- The new `α`-segment has `r₀` to its right. -/
+/-- The new $`\alpha`-segment has {lean}`r₀` to its right. -/
 @[simp]
 theorem stabilize_alphaRight_inl_inr (u : Unit) :
     (H.stabilize r₀).alphaRight (.inl (.inr u)) = r₀ :=
   (rfl)
 
-/-- The successor along the `β`-circles: the old one on the old points, and the new point is its
-own successor on the new circle. -/
+/-- The successor along the $`\beta`-circles: the old one on the old points, and the new point is
+its own successor on the new circle. -/
 @[simp]
 theorem stabilize_betaNext : (H.stabilize r₀).betaNext = Equiv.Perm.sumCongr H.betaNext 1 :=
   (rfl)
 
-/-- The regions to the left of the `β`-segments: `r₀` for the new segment. -/
+/-- The regions to the left of the $`\beta`-segments: {lean}`r₀` for the new segment. -/
 @[simp]
 theorem stabilize_betaLeft : (H.stabilize r₀).betaLeft = Sum.elim H.betaLeft fun _ => r₀ :=
   (rfl)
 
-/-- The regions to the right of the `β`-segments: `r₀` for the new segment. -/
+/-- The regions to the right of the $`\beta`-segments: {lean}`r₀` for the new segment. -/
 @[simp]
 theorem stabilize_betaRight : (H.stabilize r₀).betaRight = Sum.elim H.betaRight fun _ => r₀ :=
   (rfl)
@@ -401,9 +412,9 @@ section Generator
 
 variable (r₀ : Region)
 
-/-- The generator `x ∪ {x₀}` of the stabilized diagram formed by a generator `x` of the original
-diagram and the new point: the points of `x` on the old `β`-circles, and the new point on the new
-one. -/
+/-- The generator $`x \cup \{x_0\}` of the stabilized diagram formed by a generator {lean}`x` of the
+original diagram and the new point: the points of {lean}`x` on the old $`\beta`-circles, and the new
+point on the new one. -/
 def stabilizeGenerator (x : H.Generator) : (H.stabilize r₀).Generator where
   point := Fin.lastCases (.inr ()) fun j => .inl (x.point j)
   beta_point j := by induction j using Fin.lastCases <;> simp
@@ -420,13 +431,13 @@ def stabilizeGenerator (x : H.Generator) : (H.stabilize r₀).Generator where
       exact ⟨j.castSucc, by simp [hj]⟩
     · exact ⟨Fin.last g, by simp⟩
 
-/-- On an old `β`-circle, `x ∪ {x₀}` has the point of `x`. -/
+/-- On an old $`\beta`-circle, $`x \cup \{x_0\}` has the point of {lean}`x`. -/
 @[simp]
 theorem stabilizeGenerator_point_castSucc (x : H.Generator) (j : Fin g) :
     (H.stabilizeGenerator r₀ x).point j.castSucc = .inl (x.point j) := by
   simp [stabilizeGenerator]
 
-/-- On the new `β`-circle, `x ∪ {x₀}` has the new point. -/
+/-- On the new $`\beta`-circle, $`x \cup \{x_0\}` has the new point. -/
 @[simp]
 theorem stabilizeGenerator_point_last (x : H.Generator) :
     (H.stabilizeGenerator r₀ x).point (Fin.last g) = .inr () := by
@@ -438,8 +449,10 @@ theorem stabilizeGenerator_injective : Injective (H.stabilizeGenerator r₀) := 
   ext j
   simpa using congrArg (fun z : (H.stabilize r₀).Generator => z.point j.castSucc) h
 
-/-- Every generator of the stabilized diagram is `x ∪ {x₀}` for a generator `x` of the original
-diagram: its point on the new `β`-circle is the new point, and its other points are old ones. -/
+/-- Every generator of the stabilized diagram is $`x \cup \{x_0\}` for a generator $`x` of the
+original diagram: its point on the new $`\beta`-circle is the new point, and its other points are
+old ones.
+-/
 theorem stabilizeGenerator_surjective : Surjective (H.stabilizeGenerator r₀) := by
   intro y
   have hold (j : Fin g) : ∃ q, y.point j.castSucc = .inl q := by
@@ -474,7 +487,7 @@ the new intersection point. -/
 noncomputable def stabilizeGeneratorEquiv : H.Generator ≃ (H.stabilize r₀).Generator :=
   Equiv.ofBijective _ ⟨H.stabilizeGenerator_injective r₀, H.stabilizeGenerator_surjective r₀⟩
 
-/-- The equivalence sends `x` to `x ∪ {x₀}`. -/
+/-- The equivalence sends {lean}`x` to $`x \cup \{x_0\}`. -/
 @[simp]
 theorem stabilizeGeneratorEquiv_apply (x : H.Generator) :
     H.stabilizeGeneratorEquiv r₀ x = H.stabilizeGenerator r₀ x :=
@@ -486,8 +499,8 @@ theorem stabilizeGeneratorEquiv_symm_apply (x : H.Generator) :
     (H.stabilizeGeneratorEquiv r₀).symm (H.stabilizeGenerator r₀ x) = x :=
   (H.stabilizeGeneratorEquiv r₀).symm_apply_eq.mpr rfl
 
-/-- **The occupied arcs are unchanged**: the new point of `x ∪ {x₀}` lies on an `α`-circle, and the
-other points are those of `x`. -/
+/-- *The occupied arcs are unchanged*: the new point of $`x \cup \{x_0\}` lies on an
+$`\alpha`-circle, and the other points are those of {lean}`x`. -/
 @[simp]
 theorem occupied_stabilizeGenerator (x : H.Generator) :
     (H.stabilize r₀).occupied (H.stabilizeGenerator r₀ x) = H.occupied x := by
@@ -502,14 +515,16 @@ section Idempotents
 variable [DecidableEq Arc] (R : Type*) [CommSemiring R] {α : Type*} [LinearOrder α] [Fintype α]
   (M : α → Arc)
 
-/-- The idempotent `I_A(x ∪ {x₀})` of the type `A` module of the stabilized diagram is `I_A(x)`. -/
+/-- The idempotent $`I_A(x \cup \{x_0\})` of the type $`A` module of the stabilized diagram is
+$`I_A(x)`.
+-/
 @[simp]
 theorem typeAIdem_stabilizeGenerator (x : H.Generator) :
     (H.stabilize r₀).typeAIdem R M (H.stabilizeGenerator r₀ x) = H.typeAIdem R M x := by
   simp only [BorderedHeegaardIntersectionSystem.typeAIdem_def, occupied_stabilizeGenerator]
 
-/-- The idempotent `I_D(x ∪ {x₀})` of the type `D` structure of the stabilized diagram is
-`I_D(x)`. -/
+/-- The idempotent $`I_D(x \cup \{x_0\})` of the type $`D` structure of the stabilized diagram is
+$`I_D(x)`. -/
 @[simp]
 theorem typeDIdem_stabilizeGenerator [Fintype Arc] (x : H.Generator) :
     (H.stabilize r₀).typeDIdem R M (H.stabilizeGenerator r₀ x) = H.typeDIdem R M x := by
@@ -517,7 +532,7 @@ theorem typeDIdem_stabilizeGenerator [Fintype Arc] (x : H.Generator) :
 
 end Idempotents
 
-/-- The `0`-chain of `x ∪ {x₀}` at the old intersection points is that of `x`. -/
+/-- The $`0`-chain of $`x \cup \{x_0\}` at the old intersection points is that of {lean}`x`. -/
 @[simp]
 theorem generatorChain_stabilizeGenerator_inl (x : H.Generator) (q : Point) :
     (H.stabilize r₀).generatorChain (H.stabilizeGenerator r₀ x) (.inl q) =
@@ -525,7 +540,7 @@ theorem generatorChain_stabilizeGenerator_inl (x : H.Generator) (q : Point) :
   classical
   simp [BorderedHeegaardIntersectionSystem.generatorChain_apply]
 
-/-- The `0`-chain of `x ∪ {x₀}` is `1` at the new intersection point. -/
+/-- The $`0`-chain of $`x \cup \{x_0\}` is $`1` at the new intersection point. -/
 @[simp]
 theorem generatorChain_stabilizeGenerator_inr (x : H.Generator) (u : Unit) :
     (H.stabilize r₀).generatorChain (H.stabilizeGenerator r₀ x) (.inr u) = 1 := by
@@ -544,50 +559,50 @@ theorem borderClass_stabilize : (H.stabilize r₀).borderClass = H.borderClass :
   ext D i
   simp
 
-/-- At an old node, the boundary of the `α`-part of the boundary of a domain in the stabilized
+/-- At an old node, the boundary of the $`\alpha`-part of the boundary of a domain in the stabilized
 diagram is that in the original diagram. -/
 theorem alphaArcBoundary_alphaBoundary_stabilize_map (D : Region → ℤ) (v : Point ⊕ Arc) :
     (H.stabilize r₀).alphaArcBoundary ((H.stabilize r₀).alphaBoundary D) (Sum.map Sum.inl id v) =
       H.alphaArcBoundary (H.alphaBoundary D) v := by
   simp
 
-/-- At an old intersection point, the boundary of the `α`-part of the boundary of a domain in the
-stabilized diagram is that in the original diagram. -/
+/-- At an old intersection point, the boundary of the $`\alpha`-part of the boundary of a domain in
+the stabilized diagram is that in the original diagram. -/
 theorem alphaArcBoundary_alphaBoundary_stabilize_inl_inl (D : Region → ℤ) (p : Point) :
     (H.stabilize r₀).alphaArcBoundary ((H.stabilize r₀).alphaBoundary D) (.inl (.inl p)) =
       H.alphaArcBoundary (H.alphaBoundary D) (.inl p) :=
   H.alphaArcBoundary_alphaBoundary_stabilize_map r₀ D (.inl p)
 
-/-- At the boundary node of an arc, the boundary of the `α`-part of the boundary of a domain in the
-stabilized diagram is that in the original diagram. -/
+/-- At the boundary node of an arc, the boundary of the $`\alpha`-part of the boundary of a domain
+in the stabilized diagram is that in the original diagram. -/
 theorem alphaArcBoundary_alphaBoundary_stabilize_inr (D : Region → ℤ) (a : Arc) :
     (H.stabilize r₀).alphaArcBoundary ((H.stabilize r₀).alphaBoundary D) (.inr a) =
       H.alphaArcBoundary (H.alphaBoundary D) (.inr a) :=
   H.alphaArcBoundary_alphaBoundary_stabilize_map r₀ D (.inr a)
 
-/-- The new `α`-segment has `r₀` on both sides, so the boundary of the `α`-part of the boundary of
-a domain vanishes at the new point. -/
+/-- The new $`\alpha`-segment has {lean}`r₀` on both sides, so the boundary of the $`\alpha`-part of
+the boundary of a domain vanishes at the new point. -/
 theorem alphaArcBoundary_alphaBoundary_stabilize_inl_inr (D : Region → ℤ) (u : Unit) :
     (H.stabilize r₀).alphaArcBoundary ((H.stabilize r₀).alphaBoundary D) (.inl (.inr u)) = 0 := by
   simp
 
-/-- At an old intersection point, the boundary of the `β`-part of the boundary of a domain in the
-stabilized diagram is that in the original diagram. -/
+/-- At an old intersection point, the boundary of the $`\beta`-part of the boundary of a domain in
+the stabilized diagram is that in the original diagram. -/
 theorem betaArcBoundary_betaBoundary_stabilize_inl (D : Region → ℤ) (p : Point) :
     (H.stabilize r₀).betaArcBoundary ((H.stabilize r₀).betaBoundary D) (.inl p) =
       H.betaArcBoundary (H.betaBoundary D) p := by
   simp
 
-/-- The new `β`-segment has `r₀` on both sides, so the boundary of the `β`-part of the boundary of
-a domain vanishes at the new point. -/
+/-- The new $`\beta`-segment has {lean}`r₀` on both sides, so the boundary of the $`\beta`-part of
+the boundary of a domain vanishes at the new point. -/
 theorem betaArcBoundary_betaBoundary_stabilize_inr (D : Region → ℤ) (u : Unit) :
     (H.stabilize r₀).betaArcBoundary ((H.stabilize r₀).betaBoundary D) (.inr u) = 0 := by
   simp
 
 variable {r₀} {x y : H.Generator}
 
-/-- **Domains are unchanged.** A domain connects `x ∪ {x₀}` to `y ∪ {x₀}` in the stabilized
-diagram exactly when it connects `x` to `y` in the original diagram. -/
+/-- *Domains are unchanged.* A domain connects $`x \cup \{x_0\}` to $`y \cup \{x_0\}` in the
+stabilized diagram exactly when it connects {lean}`x` to {lean}`y` in the original diagram. -/
 theorem isDomainBetween_stabilize_iff {D : Region → ℤ} :
     (H.stabilize r₀).IsDomainBetween (H.stabilizeGenerator r₀ x) (H.stabilizeGenerator r₀ y) D ↔
       H.IsDomainBetween x y D := by
@@ -597,8 +612,9 @@ theorem isDomainBetween_stabilize_iff {D : Region → ℤ} :
     betaArcBoundary_betaBoundary_stabilize_inr, generatorChain_stabilizeGenerator_inl,
     generatorChain_stabilizeGenerator_inr, sub_self, forall_const, and_true]
 
-/-- **The `ε`-classes are unchanged.** The generators `x ∪ {x₀}` and `y ∪ {x₀}` of the stabilized
-diagram are in the same `ε`-class exactly when `x` and `y` are. -/
+/-- *The $`\varepsilon`-classes are unchanged.* The generators $`x \cup \{x_0\}` and
+$`y \cup \{x_0\}` of the stabilized diagram are in the same $`\varepsilon`-class exactly when
+{lean}`x` and {lean}`y` are. -/
 theorem epsilon_stabilize_eq_zero_iff [Finite Point] :
     (H.stabilize r₀).epsilon (H.stabilizeGenerator r₀ x) (H.stabilizeGenerator r₀ y) = 0 ↔
       H.epsilon x y = 0 := by
@@ -645,8 +661,8 @@ theorem pointMeasure_stabilize_inl (D : Region → ℤ) (p : Point) :
     (H.stabilize r₀).pointMeasure D (.inl p) = H.pointMeasure D p := by
   simp
 
-/-- All four corners at the new intersection point lie in `r₀`, so the point measure there is the
-multiplicity at `r₀`. -/
+/-- All four corners at the new intersection point lie in {lean}`r₀`, so the point measure there is
+the multiplicity at {lean}`r₀`. -/
 theorem pointMeasure_stabilize_inr (D : Region → ℤ) (u : Unit) :
     (H.stabilize r₀).pointMeasure D (.inr u) = D r₀ := by
   simp only [pointMeasure_apply, stabilize_alphaNext_symm_inl_inr, stabilize_alphaLeft_inl_inr,
@@ -660,8 +676,8 @@ theorem borderPointMultiplicity_stabilize :
   ext D i
   simp
 
-/-- The point measure of a domain at `x ∪ {x₀}` is its point measure at `x` plus its
-multiplicity at `r₀`. -/
+/-- The point measure of a domain at $`x \cup \{x_0\}` is its point measure at {lean}`x` plus its
+multiplicity at {lean}`r₀`. -/
 theorem generatorPointMeasure_stabilizeGenerator (x : H.Generator) (D : Region → ℤ) :
     (H.stabilize r₀).generatorPointMeasure (H.stabilizeGenerator r₀ x) D =
       H.generatorPointMeasure x D + D r₀ := by
@@ -670,9 +686,9 @@ theorem generatorPointMeasure_stabilizeGenerator (x : H.Generator) (D : Region �
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
-/-- The Euler measure of a domain in the stabilized diagram, whose region `r₀` has one less Euler
-characteristic (`TauCeti.HeegaardRegionSystem.stabilizeEuler`) and four more corners, is its Euler
-measure in the original diagram minus `2 D(r₀)`. -/
+/-- The Euler measure of a domain in the stabilized diagram, whose region {lean}`r₀` has one less
+Euler characteristic ({name}`TauCeti.HeegaardRegionSystem.stabilizeEuler`) and four more corners, is
+its Euler measure in the original diagram minus $`2 D(r_0)`. -/
 theorem eulerMeasure_stabilize (χ D : Region → ℤ) :
     (H.stabilize r₀).eulerMeasure (HeegaardRegionSystem.stabilizeEuler χ r₀) D =
       H.eulerMeasure χ D - 2 * D r₀ := by
@@ -684,9 +700,10 @@ theorem eulerMeasure_stabilize (χ D : Region → ℤ) :
     Fintype.sum_unique, borderPointMultiplicity_stabilize, hχ]
   ring
 
-/-- **The grading of domains is unchanged.** The grading `g'(D)` of a domain from `x ∪ {x₀}` to
-`y ∪ {x₀}` in the stabilized diagram is its grading from `x` to `y` in the original diagram: the
-Euler measure loses `2 D(r₀)`, and the point measures at the two generators each gain `D(r₀)`. -/
+/-- *The grading of domains is unchanged.* The grading $`g'(D)` of a domain from $`x \cup \{x_0\}`
+to $`y \cup \{x_0\}` in the stabilized diagram is its grading from {lean}`x` to {lean}`y` in the
+original diagram: the Euler measure loses $`2 D(r_0)`, and the point measures at the two generators
+each gain $`D(r_0)`. -/
 @[simp]
 theorem domainGrading_stabilize (χ : Region → ℤ) (x y : H.Generator) (D : Region → ℤ) :
     (H.stabilize r₀).domainGrading (HeegaardRegionSystem.stabilizeEuler χ r₀)
@@ -697,8 +714,8 @@ theorem domainGrading_stabilize (χ : Region → ℤ) (x y : H.Generator) (D : R
     ring
   · simp only [domainGrading_boundary, borderClass_stabilize]
 
-/-- The gradings `P(x ∪ {x₀})` of the periodic domains at `x ∪ {x₀}` are the gradings `P(x)` of
-the periodic domains at `x`. -/
+/-- The gradings $`P(x \cup \{x_0\})` of the periodic domains at $`x \cup \{x_0\}` are the gradings
+$`P(x)` of the periodic domains at {lean}`x`. -/
 @[simp]
 theorem periodicGradings_stabilize (χ : Region → ℤ) (x : H.Generator) :
     (H.stabilize r₀).periodicGradings (HeegaardRegionSystem.stabilizeEuler χ r₀)

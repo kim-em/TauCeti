@@ -8,86 +8,94 @@ module
 public import Mathlib.Data.Finset.Sum
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy
 public import TauCeti.LowDimTopology.Heegaard.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of bordered Heegaard diagrams and their idempotents
 
-A bordered Heegaard diagram of Lipshitz, Ozsváth and Thurston is a compact surface `Σ` of genus
-`g` with one boundary circle, carrying `g` disjoint `β`-circles and an `α`-system made of `2k`
-disjoint `α`-arcs with their ends on `∂Σ` and `g - k` disjoint `α`-circles in the interior. The
-boundary circle with the ends of the `α`-arcs is a pointed matched circle `Z` with `4k` points,
-the two ends of each arc forming a matched pair. A *generator* is a set of `g` intersection
-points of the `α`- and `β`-curves with exactly one point on each `β`-circle, exactly one on each
-`α`-circle, and at most one on each `α`-arc. Its *occupancy* `o(x)` is the set of `α`-arcs it
-meets; counting points shows that it has `g - (g - k) = k` elements.
+A bordered Heegaard diagram of Lipshitz, Ozsváth and Thurston is a compact surface $`\Sigma` of
+genus $`g` with one boundary circle, carrying $`g` disjoint $`\beta`-circles and an $`\alpha`-system
+made of $`2k` disjoint $`\alpha`-arcs with their ends on $`\partial\Sigma` and $`g - k` disjoint
+$`\alpha`-circles in the interior. The boundary circle with the ends of the $`\alpha`-arcs is a
+pointed matched circle $`Z` with $`4k` points, the two ends of each arc forming a matched pair. A
+_generator_ is a set of $`g` intersection points of the $`\alpha`- and $`\beta`-curves with exactly
+one point on each $`\beta`-circle, exactly one on each $`\alpha`-circle, and at most one on each
+$`\alpha`-arc. Its _occupancy_ $`o(x)` is the set of $`\alpha`-arcs it meets; counting points shows
+that it has $`g - (g - k) = k` elements.
 
-The occupancy decides the idempotent of a generator in the two bordered invariants: in the type
-`A` module `CFA(H)` over the algebra `A(Z)` the generator `x` satisfies `x I_A(x) = x` with
-`I_A(x) = I(o(x))`, and in the type `D` structure `CFD(H)` over `A(-Z)` it satisfies
-`I_D(x) x = x` with `I_D(x) = I(o(x)ᶜ)`, the idempotent of the complementary set of arcs. The
-idempotent `I(s)` of a set `s` of matched pairs only depends on the pairs, and `-Z` has the same
-pairs as `Z`. Both idempotents have `k` strands, so the bordered invariants of a diagram whose
-boundary has genus `k` live over the summands with `k` strands.
+The occupancy decides the idempotent of a generator in the two bordered invariants: in the type $`A`
+module $`\operatorname{CFA}(H)` over the algebra $`A(Z)` the generator $`x` satisfies
+$`x I_A(x) = x` with $`I_A(x) = I(o(x))`, and in the type $`D` structure $`\operatorname{CFD}(H)`
+over $`A(-Z)` it satisfies $`I_D(x) x = x` with $`I_D(x) = I(o(x)^c)`, the idempotent of the
+complementary set of arcs. The idempotent $`I(s)` of a set $`s` of matched pairs only depends on the
+pairs, and $`-Z` has the same pairs as $`Z`. Both idempotents have $`k` strands, so the bordered
+invariants of a diagram whose boundary has genus $`k` live over the summands with $`k` strands.
 
-Gluing a diagram `H₁` with boundary `Z` to a diagram `H₂` with boundary `-Z` along their
-boundaries joins each `α`-arc of `H₁` to the `α`-arc of `H₂` with the same ends into an
-`α`-circle, and gives a closed Heegaard diagram `H₁ ∪ H₂` of genus `g₁ + g₂`. Its generators are
-exactly the pairs `(x₁, x₂)` of generators with complementary occupancies, that is, with
-`I_A(x₁) I_D(x₂) ≠ 0`: these are the generators `x₁ ⊗ x₂` of the box tensor product
-`CFA(H₁) ⊠ CFD(H₂)` over the idempotents. This is the identification of generators in the
-pairing theorem `CF̂(H₁ ∪ H₂) ≃ CFA(H₁) ⊠ CFD(H₂)`.
+Gluing a diagram $`H_1` with boundary $`Z` to a diagram $`H_2` with boundary $`-Z` along their
+boundaries joins each $`\alpha`-arc of $`H_1` to the $`\alpha`-arc of $`H_2` with the same ends into
+an $`\alpha`-circle, and gives a closed Heegaard diagram $`H_1 \cup H_2` of genus $`g_1 + g_2`. Its
+generators are exactly the pairs $`(x_1, x_2)` of generators with complementary occupancies, that
+is, with $`I_A(x_1) I_D(x_2) \ne 0`: these are the generators $`x_1 \otimes x_2` of the box tensor
+product $`\operatorname{CFA}(H_1) \boxtimes \operatorname{CFD}(H_2)` over the idempotents. This is
+the identification of generators in the pairing theorem
+$`\widehat{\operatorname{CF}}(H_1 \cup H_2) \simeq \operatorname{CFA}(H_1) \boxtimes \operatorname{CFD}(H_2)`.
 
 Here a diagram is recorded only by its intersection data, as in
-`TauCeti.LowDimTopology.Heegaard.Generator`: each intersection point has a `β`-circle in `Fin g`
-and an `α`-curve, an arc in `Arc` or a circle in `AlphaCircle`
-(`TauCeti.BorderedHeegaardIntersectionSystem`). For the idempotents the arcs are labelled by the
-pairs of the matched circle through a map `M` from its points to `Arc`, sending each point to the
-arc ending there, as in the matched subalgebra `TauCeti.StrandsAlgebra.matchedSubalgebra R M`;
-for the algebra `A(-Z)` the points are read in the reversed order. The counts `2k` and `g - k` of
-arcs and circles are hypotheses of the results that use them. Both glued diagrams use the same
-labels of the arcs: the ends of an `α`-arc of `H₂` form the same matched pair. The agreement of
-these data with an actual bordered diagram and of the generators with intersection points of the
-tori in the symmetric product is geometric and is not formalized here.
+{module}`TauCeti.LowDimTopology.Heegaard.Generator`: each intersection point has a $`\beta`-circle
+in {forward_lean}`Fin g` and an $`\alpha`-curve, an arc in $`\mathit{Arc}` or a circle in
+$`\mathit{AlphaCircle}` ({forward}`TauCeti.BorderedHeegaardIntersectionSystem`). For the idempotents
+the arcs are labelled by the pairs of the matched circle through a map $`M` from its points to
+$`\mathit{Arc}`, sending each point to the arc ending there, as in the matched subalgebra
+{name}`TauCeti.StrandsAlgebra.matchedSubalgebra` of $`R` and $`M`; for the algebra $`A(-Z)` the
+points are read in the reversed order. The counts $`2k` and $`g - k` of arcs and circles are
+hypotheses of the results that use them. Both glued diagrams use the same labels of the arcs: the
+ends of an $`\alpha`-arc of $`H_2` form the same matched pair. The agreement of these data with an
+actual bordered diagram and of the generators with intersection points of the tori in the symmetric
+product is geometric and is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardIntersectionSystem`: the intersection data of a bordered Heegaard
-  diagram.
-* `TauCeti.BorderedHeegaardIntersectionSystem.Generator`: its generators, one intersection point
-  on each `β`-circle, on distinct `α`-curves, meeting every `α`-circle.
-* `TauCeti.BorderedHeegaardIntersectionSystem.occupied`: the occupancy `o(x)`.
-* `TauCeti.BorderedHeegaardIntersectionSystem.generatorChain`: the `0`-chain of a generator, the
-  indicator of its points.
-* `TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem`,
-  `TauCeti.BorderedHeegaardIntersectionSystem.typeDIdem`: the idempotents `I_A(x)` and `I_D(x)`.
-* `TauCeti.BorderedHeegaardIntersectionSystem.glue`: the intersection data of the closed diagram
-  `H₁ ∪ H₂`.
-* `TauCeti.BorderedHeegaardIntersectionSystem.glueBeta`: the `β`-circles of the intersection
-  points of a diagram glued from two diagrams, and
-  `TauCeti.BorderedHeegaardIntersectionSystem.glueLeftPoint`,
-  `TauCeti.BorderedHeegaardIntersectionSystem.glueRightPoint` the points of the two diagrams in a
-  family of points of the glued diagram with one point on each `β`-circle.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem`: the intersection data of a bordered
+  Heegaard diagram.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.Generator`: its generators, one intersection
+  point on each $`\beta`-circle, on distinct $`\alpha`-curves, meeting every $`\alpha`-circle.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.occupied`: the occupancy $`o(x)`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.generatorChain`: the $`0`-chain of a
+  generator, the indicator of its points.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem`,
+  {forward}`TauCeti.BorderedHeegaardIntersectionSystem.typeDIdem`: the idempotents $`I_A(x)` and
+  $`I_D(x)`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glue`: the intersection data of the closed
+  diagram $`H_1 \cup H_2`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glueBeta`: the $`\beta`-circles of the
+  intersection points of a diagram glued from two diagrams, and
+  {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glueLeftPoint`,
+  {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glueRightPoint` the points of the two
+  diagrams in a family of points of the glued diagram with one point on each $`\beta`-circle.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardIntersectionSystem.card_occupied_add_card`: `#o(x) + (g - k) = g`.
-* `TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem_mem_matchedSummand`,
-  `TauCeti.BorderedHeegaardIntersectionSystem.typeDIdem_mem_matchedSummand`: both idempotents lie
-  in the summand with `k` strands.
-* `TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem_mul_typeDIdem_ne_zero_iff`:
-  `I_A(x₁) I_D(x₂)` is nonzero exactly when `o(x₁) = o(x₂)ᶜ`.
-* `TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquiv`: the generators of `H₁ ∪ H₂` are
-  the pairs of generators with complementary occupancies, and
-  `TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquivTypeAIdem` those with
-  `I_A(x₁) I_D(x₂) ≠ 0`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.card_occupied_add_card`:
+  $`\#o(x) + (g - k) = g`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem_mem_matchedSummand`,
+  {forward}`TauCeti.BorderedHeegaardIntersectionSystem.typeDIdem_mem_matchedSummand`: both
+  idempotents lie in the summand with $`k` strands.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.typeAIdem_mul_typeDIdem_ne_zero_iff`:
+  $`I_A(x_1) I_D(x_2)` is nonzero exactly when $`o(x_1) = o(x_2)^c`.
+* {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquiv`: the generators of
+  $`H_1 \cup H_2` are the pairs of generators with complementary occupancies, and
+  {forward}`TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquivTypeAIdem` those with
+  $`I_A(x_1) I_D(x_2) \ne 0`.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687): Chapter 4
-  (bordered Heegaard diagrams and their generators), the definitions of `CFD` and `CFA` (the
-  idempotents `I_D(x)` and `I_A(x)`), and the proof of the pairing theorem, Theorem 1.3 (the
-  generators of the glued diagram).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math. Soc.
+  *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687): Chapter 4 (bordered
+  Heegaard diagrams and their generators), the definitions of $`\operatorname{CFD}` and
+  $`\operatorname{CFA}` (the idempotents $`I_D(x)` and $`I_A(x)`), and the proof of the pairing
+  theorem, Theorem 1.3 (the generators of the glued diagram).
 -/
 
 public section
@@ -98,16 +106,16 @@ namespace TauCeti
 
 universe u v w
 
-/-- The intersection data of a bordered Heegaard diagram of genus `g`: each intersection point
-lies on one of the `g` `β`-circles and on one `α`-curve, which is either an `α`-arc in `Arc`,
-with ends on the boundary circle, or an `α`-circle in `AlphaCircle`. Geometric surface data are
-additional structure. -/
+/-- The intersection data of a bordered Heegaard diagram of genus {lean}`g`: each intersection point
+lies on one of the {lean}`g` $`\beta`-circles and on one $`\alpha`-curve, which is either an
+$`\alpha`-arc in {lean}`Arc`, with ends on the boundary circle, or an $`\alpha`-circle in
+{lean}`AlphaCircle`. Geometric surface data are additional structure. -/
 @[ext]
 structure BorderedHeegaardIntersectionSystem (g : ℕ) (Arc : Type u) (AlphaCircle : Type v)
     (Point : Type w) where
-  /-- The `α`-arc or `α`-circle containing an intersection point. -/
+  /-- The $`\alpha`-arc or $`\alpha`-circle containing an intersection point. -/
   alpha : Point → Arc ⊕ AlphaCircle
-  /-- The `β`-circle containing an intersection point. -/
+  /-- The $`\beta`-circle containing an intersection point. -/
   beta : Point → Fin g
 
 namespace BorderedHeegaardIntersectionSystem
@@ -115,12 +123,12 @@ namespace BorderedHeegaardIntersectionSystem
 variable {g : ℕ} {Arc : Type u} {AlphaCircle : Type v} {Point : Type w}
   (H : BorderedHeegaardIntersectionSystem g Arc AlphaCircle Point)
 
-/-- A generator of a bordered Heegaard diagram: one intersection point on each `β`-circle, such
-that no two of them lie on the same `α`-curve and every `α`-circle contains one of them. So each
-`α`-circle contains exactly one point and each `α`-arc at most one. -/
+/-- A generator of a bordered Heegaard diagram: one intersection point on each $`\beta`-circle, such
+that no two of them lie on the same $`\alpha`-curve and every $`\alpha`-circle contains one of them.
+So each $`\alpha`-circle contains exactly one point and each $`\alpha`-arc at most one. -/
 @[ext]
 structure Generator where
-  /-- The point of the generator on the `β`-circle `j`. -/
+  /-- The point of the generator on the $`\beta`-circle $`j`. -/
   point : Fin g → Point
   beta_point (j : Fin g) : H.beta (point j) = j
   alpha_comp_point_injective : Function.Injective (H.alpha ∘ point)
@@ -137,7 +145,7 @@ instance [Finite Point] : Finite H.Generator :=
 
 /-! ### The occupancy of a generator -/
 
-/-- The occupancy `o(x)` of a generator: the set of `α`-arcs containing one of its points. -/
+/-- The occupancy $`o(x)` of a generator: the set of $`\alpha`-arcs containing one of its points. -/
 def occupied (x : H.Generator) : Finset Arc :=
   (univ.map ⟨H.alpha ∘ x.point, x.alpha_comp_point_injective⟩).toLeft
 
@@ -147,9 +155,9 @@ theorem mem_occupied {x : H.Generator} {a : Arc} :
     a ∈ H.occupied x ↔ ∃ j, H.alpha (x.point j) = .inl a := by
   simp [occupied]
 
-/-- **The occupancy of a generator** of a diagram of genus `g` with `g - k` `α`-circles has `k`
-elements: the `g` points of a generator lie on distinct `α`-curves, one on each `α`-circle and
-the others on the occupied arcs. -/
+/-- *The occupancy of a generator* of a diagram of genus {lean}`g` with $`g - k` $`\alpha`-circles
+has $`k` elements: the {lean}`g` points of a generator lie on distinct $`\alpha`-curves, one on each
+$`\alpha`-circle and the others on the occupied arcs. -/
 theorem card_occupied_add_card [Fintype AlphaCircle] (x : H.Generator) :
     #(H.occupied x) + Fintype.card AlphaCircle = g := by
   have hright : (univ.map ⟨H.alpha ∘ x.point, x.alpha_comp_point_injective⟩).toRight = univ := by
@@ -159,14 +167,15 @@ theorem card_occupied_add_card [Fintype AlphaCircle] (x : H.Generator) :
     (u := univ.map ⟨H.alpha ∘ x.point, x.alpha_comp_point_injective⟩)
   rwa [hright, card_univ, card_map, card_univ, Fintype.card_fin] at h
 
-/-! ### The `0`-chain of a generator -/
+/-! ### The $`0`-chain of a generator -/
 
-/-- The `0`-chain of a generator: the indicator function of its intersection points. -/
+/-- The $`0`-chain of a generator: the indicator function of its intersection points. -/
 noncomputable def generatorChain (x : H.Generator) : Point → ℤ :=
   (Set.range x.point).indicator 1
 
-/-- The `0`-chain of a generator is the indicator of its points: an intersection point `q` is a
-point of `x` exactly when it is the point of `x` on the `β`-circle through `q`. -/
+/-- The $`0`-chain of a generator is the indicator of its points: an intersection point {lean}`q` is
+a point of {lean}`x` exactly when it is the point of {lean}`x` on the $`\beta`-circle through
+{lean}`q`. -/
 @[simp]
 theorem generatorChain_apply [DecidableEq Point] (x : H.Generator) (q : Point) :
     H.generatorChain x q = if x.point (H.beta q) = q then 1 else 0 := by
@@ -174,12 +183,12 @@ theorem generatorChain_apply [DecidableEq Point] (x : H.Generator) (q : Point) :
     ⟨by rintro ⟨j, rfl⟩; simp, fun h => ⟨_, h⟩⟩
   simp only [generatorChain, Set.indicator_apply, this, Pi.one_apply]
 
-/-- Every coefficient of the `0`-chain of a generator is `0` or `1`. -/
+/-- Every coefficient of the $`0`-chain of a generator is $`0` or $`1`. -/
 theorem generatorChain_eq_zero_or_eq_one (x : H.Generator) (q : Point) :
     H.generatorChain x q = 0 ∨ H.generatorChain x q = 1 :=
   Set.indicator_eq_zero_or_self _ _ _
 
-/-- The `0`-chain of a generator is the sum of the unit chains at its points. -/
+/-- The $`0`-chain of a generator is the sum of the unit chains at its points. -/
 theorem generatorChain_eq_sum_single [DecidableEq Point] (x : H.Generator) :
     H.generatorChain x = ∑ j, Pi.single (x.point j) 1 := by
   funext q
@@ -189,9 +198,9 @@ theorem generatorChain_eq_sum_single [DecidableEq Point] (x : H.Generator) :
     exact Pi.single_eq_of_ne (fun h => hj (by simp [h])) 1
   · simp
 
-/-- Pairing the `0`-chain of a generator with a function on intersection points sums the
-function over the points of the generator. Only the zero and one scalar laws are needed, so
-the values may lie in any commutative additive monoid with a zero-preserving `ℤ`-action. -/
+/-- Pairing the $`0`-chain of a generator with a function on intersection points sums the function
+over the points of the generator. Only the zero and one scalar laws are needed, so the values may
+lie in any commutative additive monoid with a zero-preserving $`\mathbb{Z}`-action. -/
 theorem sum_generatorChain_smul [Fintype Point] {M : Type*} [AddCommMonoid M]
     [MulActionWithZero ℤ M] (x : H.Generator) (f : Point → M) :
     ∑ q, H.generatorChain x q • f q = ∑ j, f (x.point j) := by
@@ -200,7 +209,7 @@ theorem sum_generatorChain_smul [Fintype Point] {M : Type*} [AddCommMonoid M]
     (fun q hq => ?_) fun j => by simp).symm
   simp [show x.point (H.beta q) ≠ q from fun h => hq ⟨_, h⟩]
 
-/-- Pairing the `0`-chain of a generator with a ring-valued function on intersection points sums
+/-- Pairing the $`0`-chain of a generator with a ring-valued function on intersection points sums
 the function over the points of the generator. -/
 theorem sum_generatorChain_mul [Fintype Point] {R : Type*} [Ring R] (x : H.Generator)
     (f : Point → R) : ∑ q, (H.generatorChain x q : R) * f q = ∑ j, f (x.point j) := by
@@ -214,16 +223,16 @@ section Idempotents
 variable [DecidableEq Arc] (R : Type*) [CommSemiring R] {α : Type*} [LinearOrder α]
   [Fintype α] (M : α → Arc)
 
-/-- The idempotent `I_A(x) = I(o(x))` of a generator in the type `A` module of the diagram: the
-idempotent of the matched subalgebra for the matching `M` of the boundary points by the arcs
+/-- The idempotent $`I_A(x) = I(o(x))` of a generator in the type $`A` module of the diagram: the
+idempotent of the matched subalgebra for the matching {lean}`M` of the boundary points by the arcs
 ending at them, at the occupied arcs. -/
 noncomputable def typeAIdem (x : H.Generator) : StrandsAlgebra R α :=
   StrandsAlgebra.matchedIdem R M (H.occupied x)
 
-/-- The idempotent `I_D(x) = I(o(x)ᶜ)` of a generator in the type `D` structure of the diagram:
-the idempotent of the matched subalgebra for the matching `M` at the unoccupied arcs. For a
-diagram with boundary `Z` the type `D` structure lives over `A(-Z)`, whose matching reads the
-points of `Z` in the reversed order. -/
+/-- The idempotent $`I_D(x) = I(o(x)^c)` of a generator in the type $`D` structure of the diagram:
+the idempotent of the matched subalgebra for the matching {lean}`M` at the unoccupied arcs. For a
+diagram with boundary $`Z` the type $`D` structure lives over $`A(-Z)`, whose matching reads the
+points of $`Z` in the reversed order. -/
 noncomputable def typeDIdem [Fintype Arc] (x : H.Generator) : StrandsAlgebra R α :=
   StrandsAlgebra.matchedIdem R M (H.occupied x)ᶜ
 
@@ -242,7 +251,8 @@ theorem isIdempotentElem_typeDIdem [Fintype Arc] (x : H.Generator) :
     IsIdempotentElem (H.typeDIdem R M x) :=
   StrandsAlgebra.isIdempotentElem_matchedIdem M _
 
-/-- In a diagram of genus `g` with `g - k` `α`-circles, the idempotent `I_A(x)` has `k` strands. -/
+/-- In a diagram of genus {lean}`g` with $`g - k` {lean}`α`-circles, the idempotent $`I_A(x)` has
+{lean}`k` strands. -/
 theorem typeAIdem_mem_matchedSummand [Fintype AlphaCircle] {k : ℕ}
     (hk : Fintype.card AlphaCircle + k = g) (x : H.Generator) :
     H.typeAIdem R M x ∈ StrandsAlgebra.matchedSummand R M k := by
@@ -250,8 +260,8 @@ theorem typeAIdem_mem_matchedSummand [Fintype AlphaCircle] {k : ℕ}
   obtain rfl : #(H.occupied x) = k := by omega
   exact StrandsAlgebra.matchedIdem_mem_matchedSummand M _
 
-/-- In a diagram of genus `g` with `2k` `α`-arcs and `g - k` `α`-circles, the idempotent `I_D(x)`
-has `k` strands. -/
+/-- In a diagram of genus {lean}`g` with $`2k` {lean}`α`-arcs and $`g - k` {lean}`α`-circles, the
+idempotent $`I_D(x)` has {lean}`k` strands. -/
 theorem typeDIdem_mem_matchedSummand [Fintype Arc] [Fintype AlphaCircle] {k : ℕ}
     (hk : Fintype.card AlphaCircle + k = g) (hArc : Fintype.card Arc = 2 * k) (x : H.Generator) :
     H.typeDIdem R M x ∈ StrandsAlgebra.matchedSummand R M k := by
@@ -265,17 +275,17 @@ theorem typeDIdem_mem_matchedSummand [Fintype Arc] [Fintype AlphaCircle] {k : �
 variable {g₂ : ℕ} {AlphaCircle₂ : Type*} {Point₂ : Type*}
   (H₂ : BorderedHeegaardIntersectionSystem g₂ Arc AlphaCircle₂ Point₂)
 
-/-- The product `I_A(x₁) I_D(x₂)` of the idempotents of generators of two diagrams with the same
-arcs is `I_A(x₁)` when `o(x₁) = o(x₂)ᶜ`, and zero otherwise. -/
+/-- The product $`I_A(x_1) I_D(x_2)` of the idempotents of generators of two diagrams with the same
+arcs is $`I_A(x_1)` when $`o(x_1) = o(x_2)^c`, and zero otherwise. -/
 theorem typeAIdem_mul_typeDIdem [Fintype Arc] (x₁ : H.Generator) (x₂ : H₂.Generator) :
     H.typeAIdem R M x₁ * H₂.typeDIdem R M x₂ =
       if H.occupied x₁ = (H₂.occupied x₂)ᶜ then H.typeAIdem R M x₁ else 0 :=
   StrandsAlgebra.matchedIdem_mul_matchedIdem M _ _
 
-/-- When every arc has an end and the coefficients are nontrivial, `I_A(x₁) I_D(x₂)` is nonzero
-exactly when the occupancies `o(x₁)` and `o(x₂)` are complementary. These are the pairs giving
-generators `x₁ ⊗ x₂` of the box tensor product of the type `A` module of the first diagram with
-the type `D` structure of the second over the idempotents. -/
+/-- When every arc has an end and the coefficients are nontrivial, $`I_A(x_1) I_D(x_2)` is nonzero
+exactly when the occupancies $`o(x_1)` and $`o(x_2)` are complementary. These are the pairs giving
+generators $`x_1 \otimes x_2` of the box tensor product of the type $`A` module of the first diagram
+with the type $`D` structure of the second over the idempotents. -/
 theorem typeAIdem_mul_typeDIdem_ne_zero_iff [Fintype Arc] [Nontrivial R]
     (hM : Function.Surjective M) (x₁ : H.Generator) (x₂ : H₂.Generator) :
     H.typeAIdem R M x₁ * H₂.typeDIdem R M x₂ ≠ 0 ↔ H.occupied x₁ = (H₂.occupied x₂)ᶜ :=
@@ -290,13 +300,13 @@ section Glue
 variable {g₁ g₂ : ℕ} {AlphaCircle₁ : Type*} {AlphaCircle₂ : Type*} {Point₁ : Type*}
   {Point₂ : Type*}
 
-/-- The `α`-curve of the glued diagram containing an `α`-arc or `α`-circle of the first diagram:
-an arc becomes the circle made of the two arcs with its ends. -/
+/-- The $`\alpha`-curve of the glued diagram containing an $`\alpha`-arc or $`\alpha`-circle of the
+first diagram: an arc becomes the circle made of the two arcs with its ends. -/
 def glueCurveLeft : Arc ⊕ AlphaCircle₁ → (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc :=
   Sum.elim .inr (.inl ∘ .inl)
 
-/-- The `α`-curve of the glued diagram containing an `α`-arc or `α`-circle of the second
-diagram. -/
+/-- The $`\alpha`-curve of the glued diagram containing an $`\alpha`-arc or $`\alpha`-circle of the
+second diagram. -/
 def glueCurveRight : Arc ⊕ AlphaCircle₂ → (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc :=
   Sum.elim .inr (.inl ∘ .inr)
 
@@ -335,8 +345,8 @@ section GluePoint
 variable {Arc₁ Arc₂ : Type*} {H₁ : BorderedHeegaardIntersectionSystem g₁ Arc₁ AlphaCircle₁ Point₁}
   {H₂ : BorderedHeegaardIntersectionSystem g₂ Arc₂ AlphaCircle₂ Point₂}
 
-/-- The points of a pair of generators, one on each `β`-circle of a diagram glued from the two
-diagrams, whose `β`-circles are those of the first followed by those of the second. The two
+/-- The points of a pair of generators, one on each $`\beta`-circle of a diagram glued from the two
+diagrams, whose $`\beta`-circles are those of the first followed by those of the second. The two
 diagrams may have different arcs, as when only some of their boundary circles are glued. -/
 def gluePoint (x₁ : H₁.Generator) (x₂ : H₂.Generator) (j : Fin (g₁ + g₂)) : Point₁ ⊕ Point₂ :=
   Sum.elim (.inl ∘ x₁.point) (.inr ∘ x₂.point) (finSumFinEquiv.symm j)
@@ -352,8 +362,8 @@ theorem gluePoint_natAdd (x₁ : H₁.Generator) (x₂ : H₂.Generator) (j : Fi
   simp [gluePoint]
 
 variable (H₁ H₂) in
-/-- The `β`-circles of the intersection points of a diagram glued from two diagrams, whose
-intersection points are those of the two diagrams and whose `β`-circles are those of the first
+/-- The $`\beta`-circles of the intersection points of a diagram glued from two diagrams, whose
+intersection points are those of the two diagrams and whose $`\beta`-circles are those of the first
 followed by those of the second. -/
 def glueBeta : Point₁ ⊕ Point₂ → Fin (g₁ + g₂) :=
   finSumFinEquiv ∘ Sum.map H₁.beta H₂.beta
@@ -366,8 +376,8 @@ theorem glueBeta_inl (p : Point₁) : glueBeta H₁ H₂ (.inl p) = Fin.castAdd 
 theorem glueBeta_inr (p : Point₂) : glueBeta H₁ H₂ (.inr p) = Fin.natAdd g₁ (H₂.beta p) :=
   (rfl)
 
-/-- The points of the glued diagram on the `β`-circle `j` of the first diagram are the points of
-the first diagram on `j`. -/
+/-- The points of the glued diagram on the $`\beta`-circle {lean}`j` of the first diagram are the
+points of the first diagram on {lean}`j`. -/
 theorem glueBeta_eq_castAdd_iff (q : Point₁ ⊕ Point₂) (j : Fin g₁) :
     glueBeta H₁ H₂ q = Fin.castAdd g₂ j ↔ ∃ p, q = .inl p ∧ H₁.beta p = j := by
   rcases q with p | p
@@ -376,8 +386,8 @@ theorem glueBeta_eq_castAdd_iff (q : Point₁ ⊕ Point₂) (j : Fin g₁) :
       Fin.val_natAdd, Fin.val_castAdd]
     omega
 
-/-- The points of the glued diagram on the `β`-circle `j` of the second diagram are the points of
-the second diagram on `j`. -/
+/-- The points of the glued diagram on the $`\beta`-circle {lean}`j` of the second diagram are the
+points of the second diagram on {lean}`j`. -/
 theorem glueBeta_eq_natAdd_iff (q : Point₁ ⊕ Point₂) (j : Fin g₂) :
     glueBeta H₁ H₂ q = Fin.natAdd g₁ j ↔ ∃ p, q = .inr p ∧ H₂.beta p = j := by
   rcases q with p | p
@@ -392,18 +402,18 @@ theorem glueBeta_gluePoint (x₁ : H₁.Generator) (x₂ : H₂.Generator) (j : 
   obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
   cases j <;> simp
 
-/-- The point on the `β`-circle `j` of the first diagram of a family `q` of intersection points of
-the glued diagram with one point on each `β`-circle, an intersection point of the first
-diagram. -/
+/-- The point on the $`\beta`-circle {lean}`j` of the first diagram of a family {lean}`q` of
+intersection points of the glued diagram with one point on each $`\beta`-circle, an intersection
+point of the first diagram. -/
 def glueLeftPoint (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂) (hq : ∀ j, glueBeta H₁ H₂ (q j) = j)
     (j : Fin g₁) : Point₁ :=
   (q (Fin.castAdd g₂ j)).getLeft (by
     obtain ⟨p, hp, -⟩ := (glueBeta_eq_castAdd_iff _ j).1 (hq _)
     simp [hp])
 
-/-- The point on the `β`-circle `j` of the second diagram of a family `q` of intersection points
-of the glued diagram with one point on each `β`-circle, an intersection point of the second
-diagram. -/
+/-- The point on the $`\beta`-circle {lean}`j` of the second diagram of a family {lean}`q` of
+intersection points of the glued diagram with one point on each $`\beta`-circle, an intersection
+point of the second diagram. -/
 def glueRightPoint (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂) (hq : ∀ j, glueBeta H₁ H₂ (q j) = j)
     (j : Fin g₂) : Point₂ :=
   (q (Fin.natAdd g₁ j)).getRight (by
@@ -434,8 +444,9 @@ theorem beta_glueRightPoint (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
   rw [← inr_glueRightPoint q hq, glueBeta_inr] at h
   exact Fin.natAdd_injective _ _ h
 
-/-- A point `p` of the first diagram in a family `q` of intersection points of the glued diagram
-with one point on each `β`-circle is the point of `q` on the `β`-circle of `p`. -/
+/-- A point {lean}`p` of the first diagram in a family {lean}`q` of intersection points of the glued
+diagram with one point on each $`\beta`-circle is the point of {lean}`q` on the $`\beta`-circle of
+{lean}`p`. -/
 theorem glueLeftPoint_beta (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
     (hq : ∀ j, glueBeta H₁ H₂ (q j) = j) {j : Fin (g₁ + g₂)} {p : Point₁} (hp : q j = .inl p) :
     glueLeftPoint q hq (H₁.beta p) = p := by
@@ -444,8 +455,9 @@ theorem glueLeftPoint_beta (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
   apply Sum.inl_injective (β := Point₂)
   rw [inl_glueLeftPoint, h, hp]
 
-/-- A point `p` of the second diagram in a family `q` of intersection points of the glued diagram
-with one point on each `β`-circle is the point of `q` on the `β`-circle of `p`. -/
+/-- A point {lean}`p` of the second diagram in a family {lean}`q` of intersection points of the
+glued diagram with one point on each $`\beta`-circle is the point of {lean}`q` on the
+$`\beta`-circle of {lean}`p`. -/
 theorem glueRightPoint_beta (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
     (hq : ∀ j, glueBeta H₁ H₂ (q j) = j) {j : Fin (g₁ + g₂)} {p : Point₂} (hp : q j = .inr p) :
     glueRightPoint q hq (H₂.beta p) = p := by
@@ -454,9 +466,10 @@ theorem glueRightPoint_beta (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
   apply Sum.inr_injective (α := Point₁)
   rw [inr_glueRightPoint, h, hp]
 
-/-- The points of the first diagram in a family `q` of intersection points of the glued diagram
-lie on distinct `α`-curves when the points of `q` lie on distinct `α`-curves `F` of the glued
-diagram, provided `F` reads the `α`-curves of the first diagram through a map `φ`. -/
+/-- The points of the first diagram in a family {lean}`q` of intersection points of the glued
+diagram lie on distinct $`\alpha`-curves when the points of {lean}`q` lie on distinct
+$`\alpha`-curves {lean}`F` of the glued diagram, provided {lean}`F` reads the $`\alpha`-curves of
+the first diagram through a map {lean}`φ`. -/
 theorem alpha_comp_glueLeftPoint_injective {Y : Type*} {F : Point₁ ⊕ Point₂ → Y}
     {φ : Arc₁ ⊕ AlphaCircle₁ → Y} (hF : ∀ p, F (.inl p) = φ (H₁.alpha p))
     (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂) (hq : ∀ j, glueBeta H₁ H₂ (q j) = j)
@@ -467,9 +480,10 @@ theorem alpha_comp_glueLeftPoint_injective {Y : Type*} {F : Point₁ ⊕ Point�
     ← inl_glueLeftPoint q hq, hF, hF]
   exact congrArg φ hij
 
-/-- The points of the second diagram in a family `q` of intersection points of the glued diagram
-lie on distinct `α`-curves when the points of `q` lie on distinct `α`-curves `F` of the glued
-diagram, provided `F` reads the `α`-curves of the second diagram through a map `φ`. -/
+/-- The points of the second diagram in a family {lean}`q` of intersection points of the glued
+diagram lie on distinct $`\alpha`-curves when the points of {lean}`q` lie on distinct
+$`\alpha`-curves {lean}`F` of the glued diagram, provided {lean}`F` reads the $`\alpha`-curves of
+the second diagram through a map {lean}`φ`. -/
 theorem alpha_comp_glueRightPoint_injective {Y : Type*} {F : Point₁ ⊕ Point₂ → Y}
     {φ : Arc₂ ⊕ AlphaCircle₂ → Y} (hF : ∀ p, F (.inr p) = φ (H₂.alpha p))
     (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂) (hq : ∀ j, glueBeta H₁ H₂ (q j) = j)
@@ -480,11 +494,11 @@ theorem alpha_comp_glueRightPoint_injective {Y : Type*} {F : Point₁ ⊕ Point�
     ← inr_glueRightPoint q hq, hF, hF]
   exact congrArg φ hij
 
-/-- The points of the first diagram in a family `q` of intersection points of the glued diagram
-meet the `α`-circle `c` of the first diagram when a point of `q` lies on the `α`-curve
-`φ (.inr c)` of the glued diagram and no point of the second diagram does, provided the
-`α`-curves `F` of the glued diagram read those of the first diagram through an injective map
-`φ`. -/
+/-- The points of the first diagram in a family {lean}`q` of intersection points of the glued
+diagram meet the $`\alpha`-circle {lean}`c` of the first diagram when a point of {lean}`q` lies on
+the $`\alpha`-curve {lean}`φ (.inr c)` of the glued diagram and no point of the second diagram does,
+provided the $`\alpha`-curves {lean}`F` of the glued diagram read those of the first diagram through
+an injective map {lean}`φ`. -/
 theorem exists_alpha_glueLeftPoint_eq_inr {Y : Type*} {F : Point₁ ⊕ Point₂ → Y}
     {φ : Arc₁ ⊕ AlphaCircle₁ → Y} (hF : ∀ p, F (.inl p) = φ (H₁.alpha p))
     (hφ : Function.Injective φ) (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
@@ -496,11 +510,11 @@ theorem exists_alpha_glueLeftPoint_eq_inr {Y : Type*} {F : Point₁ ⊕ Point₂
   · exact ⟨H₁.beta p, hφ (by rw [glueLeftPoint_beta q hq hqj, ← hF, hj])⟩
   · exact (hF₂ p hj).elim
 
-/-- The points of the second diagram in a family `q` of intersection points of the glued diagram
-meet the `α`-circle `c` of the second diagram when a point of `q` lies on the `α`-curve
-`φ (.inr c)` of the glued diagram and no point of the first diagram does, provided the
-`α`-curves `F` of the glued diagram read those of the second diagram through an injective map
-`φ`. -/
+/-- The points of the second diagram in a family {lean}`q` of intersection points of the glued
+diagram meet the $`\alpha`-circle {lean}`c` of the second diagram when a point of {lean}`q` lies on
+the $`\alpha`-curve {lean}`φ (.inr c)` of the glued diagram and no point of the first diagram does,
+provided the $`\alpha`-curves {lean}`F` of the glued diagram read those of the second diagram
+through an injective map {lean}`φ`. -/
 theorem exists_alpha_glueRightPoint_eq_inr {Y : Type*} {F : Point₁ ⊕ Point₂ → Y}
     {φ : Arc₂ ⊕ AlphaCircle₂ → Y} (hF : ∀ p, F (.inr p) = φ (H₂.alpha p))
     (hφ : Function.Injective φ) (q : Fin (g₁ + g₂) → Point₁ ⊕ Point₂)
@@ -520,11 +534,12 @@ variable (H₁ : BorderedHeegaardIntersectionSystem g₁ Arc AlphaCircle₁ Poin
 
 variable [Fintype Point₁] [Fintype Point₂]
 
-/-- The intersection data of the closed Heegaard diagram `H₁ ∪ H₂` obtained by gluing two bordered
-diagrams along their boundaries: its intersection points are those of `H₁` and of `H₂`, its
-`β`-circles are those of `H₁` followed by those of `H₂`, and its `α`-circles are those of `H₁`,
-those of `H₂`, and one circle for each arc, made of the arcs of `H₁` and `H₂` with the same ends.
-The `α`-circles are numbered by an equivalence `e`. -/
+/-- The intersection data of the closed Heegaard diagram $`H_1 \cup H_2` obtained by gluing two
+bordered diagrams along their boundaries: its intersection points are those of {lean}`H₁` and of
+{lean}`H₂`, its $`\beta`-circles are those of {lean}`H₁` followed by those of {lean}`H₂`, and its
+$`\alpha`-circles are those of {lean}`H₁`, those of {lean}`H₂`, and one circle for each arc, made of
+the arcs of {lean}`H₁` and {lean}`H₂` with the same ends. The $`\alpha`-circles are numbered by an
+equivalence {lean}`e`. -/
 def glue : HeegaardIntersectionSystem (g₁ + g₂) (Point₁ ⊕ Point₂) where
   pointFintype := inferInstance
   alpha := e ∘ Sum.elim (glueCurveLeft ∘ H₁.alpha) (glueCurveRight ∘ H₂.alpha)
@@ -546,12 +561,12 @@ theorem glue_beta_apply (q : Point₁ ⊕ Point₂) : (glue H₁ H₂ e).beta q 
 
 variable {H₁ H₂}
 
-/-- The points of a generator of the glued diagram, one on each `β`-circle. -/
+/-- The points of a generator of the glued diagram, one on each $`\beta`-circle. -/
 theorem glueBeta_betaPoint (x : (glue H₁ H₂ e).Generator) (j : Fin (g₁ + g₂)) :
     glueBeta H₁ H₂ ((glue H₁ H₂ e).betaPoint x j) = j :=
   (glue H₁ H₂ e).beta_betaPoint x j
 
-/-- The `α`-curves of the points of a pair of generators, read through the two diagrams. -/
+/-- The $`\alpha`-curves of the points of a pair of generators, read through the two diagrams. -/
 private theorem glue_alpha_comp_gluePoint (x₁ : H₁.Generator) (x₂ : H₂.Generator) :
     (glue H₁ H₂ e).alpha ∘ gluePoint x₁ x₂ =
       e ∘ Sum.elim (glueCurveLeft ∘ H₁.alpha ∘ x₁.point) (glueCurveRight ∘ H₂.alpha ∘ x₂.point) ∘
@@ -560,9 +575,9 @@ private theorem glue_alpha_comp_gluePoint (x₁ : H₁.Generator) (x₂ : H₂.G
   obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
   cases j <;> simp
 
-/-- The points of a pair of generators lie on distinct `α`-curves of the glued diagram exactly
-when the occupancies of the two generators are disjoint: the `α`-circles of the two diagrams stay
-apart, and an arc of the glued diagram meets both points only if both generators occupy it. -/
+/-- The points of a pair of generators lie on distinct $`\alpha`-curves of the glued diagram exactly
+when the occupancies of the two generators are disjoint: the $`\alpha`-circles of the two diagrams
+stay apart, and an arc of the glued diagram meets both points only if both generators occupy it. -/
 theorem glue_alpha_comp_gluePoint_injective_iff (x₁ : H₁.Generator) (x₂ : H₂.Generator) :
     Function.Injective ((glue H₁ H₂ e).alpha ∘ gluePoint x₁ x₂) ↔
       Disjoint (H₁.occupied x₁) (H₂.occupied x₂) := by
@@ -583,9 +598,9 @@ theorem glue_alpha_comp_gluePoint_injective_iff (x₁ : H₁.Generator) (x₂ : 
     subst hij
     exact h (mem_occupied.2 ⟨i, hi⟩) (mem_occupied.2 ⟨j, hj⟩)
 
-/-- The points of a pair of generators meet every `α`-curve of the glued diagram exactly when
-every arc is occupied by one of the two generators: each generator already meets every `α`-circle
-of its own diagram. -/
+/-- The points of a pair of generators meet every $`\alpha`-curve of the glued diagram exactly when
+every arc is occupied by one of the two generators: each generator already meets every
+$`\alpha`-circle of its own diagram. -/
 theorem glue_alpha_comp_gluePoint_surjective_iff [Fintype Arc] [DecidableEq Arc]
     (x₁ : H₁.Generator) (x₂ : H₂.Generator) :
     Function.Surjective ((glue H₁ H₂ e).alpha ∘ gluePoint x₁ x₂) ↔
@@ -613,8 +628,8 @@ theorem glue_alpha_comp_gluePoint_surjective_iff [Fintype Arc] [DecidableEq Arc]
       · obtain ⟨j, hj⟩ := mem_occupied.1 ha
         exact ⟨.inr j, by simp [hj]⟩
 
-/-- The points of a pair of generators lie on distinct `α`-curves of the glued diagram exhausting
-all of them exactly when the occupancies of the two generators are complementary. -/
+/-- The points of a pair of generators lie on distinct $`\alpha`-curves of the glued diagram
+exhausting all of them exactly when the occupancies of the two generators are complementary. -/
 theorem glue_alpha_comp_gluePoint_bijective_iff [Fintype Arc] [DecidableEq Arc]
     (x₁ : H₁.Generator) (x₂ : H₂.Generator) :
     Function.Bijective ((glue H₁ H₂ e).alpha ∘ gluePoint x₁ x₂) ↔
@@ -625,7 +640,7 @@ theorem glue_alpha_comp_gluePoint_bijective_iff [Fintype Arc] [DecidableEq Arc]
 /-! ### The generators of the glued diagram -/
 
 /-- The generator of the first diagram cut out of a generator of the glued diagram: its points on
-the `β`-circles of the first diagram. -/
+the $`\beta`-circles of the first diagram. -/
 noncomputable def glueLeft (x : (glue H₁ H₂ e).Generator) : H₁.Generator where
   point := glueLeftPoint _ (glueBeta_betaPoint e x)
   beta_point := beta_glueLeftPoint _ (glueBeta_betaPoint e x)
@@ -639,7 +654,7 @@ noncomputable def glueLeft (x : (glue H₁ H₂ e).Generator) : H₁.Generator w
       (((glue H₁ H₂ e).alpha_comp_betaPoint_bijective x).2 _)
 
 /-- The generator of the second diagram cut out of a generator of the glued diagram: its points on
-the `β`-circles of the second diagram. -/
+the $`\beta`-circles of the second diagram. -/
 noncomputable def glueRight (x : (glue H₁ H₂ e).Generator) : H₂.Generator where
   point := glueRightPoint _ (glueBeta_betaPoint e x)
   beta_point := beta_glueRightPoint _ (glueBeta_betaPoint e x)
@@ -669,7 +684,7 @@ theorem gluePoint_glueLeft_glueRight (x : (glue H₁ H₂ e).Generator) :
   obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
   cases j <;> simp
 
-/-- At an intersection point of the first diagram, the `0`-chain of a generator of the glued
+/-- At an intersection point of the first diagram, the $`0`-chain of a generator of the glued
 diagram is that of the generator of the first diagram cut out of it. -/
 theorem glue_generatorChain_inl (x : (glue H₁ H₂ e).Generator) (p : Point₁) :
     (glue H₁ H₂ e).generatorChain x (.inl p) = H₁.generatorChain (glueLeft e x) p := by
@@ -678,7 +693,7 @@ theorem glue_generatorChain_inl (x : (glue H₁ H₂ e).Generator) (p : Point₁
     ← gluePoint_glueLeft_glueRight, H₁.generatorChain_eq_sum_single, Fin.sum_univ_add]
   simp [Pi.single_apply, -inl_glueLeftPoint, -inr_glueRightPoint]
 
-/-- At an intersection point of the second diagram, the `0`-chain of a generator of the glued
+/-- At an intersection point of the second diagram, the $`0`-chain of a generator of the glued
 diagram is that of the generator of the second diagram cut out of it. -/
 theorem glue_generatorChain_inr (x : (glue H₁ H₂ e).Generator) (p : Point₂) :
     (glue H₁ H₂ e).generatorChain x (.inr p) = H₂.generatorChain (glueRight e x) p := by
@@ -705,9 +720,10 @@ theorem glueRight_generatorOfBetaPoint (x₁ : H₁.Generator) (x₂ : H₂.Gene
 
 variable [Fintype Arc] [DecidableEq Arc]
 
-/-- **The generators of a glued diagram.** The generators of the closed diagram `H₁ ∪ H₂` are the
-pairs of generators of `H₁` and of `H₂` whose occupancies are complementary: a generator of
-`H₁ ∪ H₂` has one point on each `α`-circle made of two arcs, lying on one of the two arcs. -/
+/-- *The generators of a glued diagram.* The generators of the closed diagram $`H_1 \cup H_2` are
+the pairs of generators of {lean}`H₁` and of {lean}`H₂` whose occupancies are complementary: a
+generator of $`H_1 \cup H_2` has one point on each $`\alpha`-circle made of two arcs, lying on one
+of the two arcs. -/
 noncomputable def glueGeneratorEquiv :
     (glue H₁ H₂ e).Generator ≃
       {x : H₁.Generator × H₂.Generator // H₁.occupied x.1 = (H₂.occupied x.2)ᶜ} where
@@ -733,11 +749,11 @@ theorem betaPoint_glueGeneratorEquiv_symm
     (glue H₁ H₂ e).betaPoint ((glueGeneratorEquiv e).symm x) = gluePoint x.val.1 x.val.2 :=
   (glue H₁ H₂ e).betaPoint_generatorOfBetaPoint _ _ _
 
-/-- **The generators of a glued diagram are those of the box tensor product.** When every arc has
-an end and the coefficients are nontrivial, the generators of `H₁ ∪ H₂` are the pairs of
-generators `x₁` of `H₁` and `x₂` of `H₂` with `I_A(x₁) I_D(x₂) ≠ 0`, which index the generators
-`x₁ ⊗ x₂` of the box tensor product of the type `A` module of `H₁` with the type `D` structure of
-`H₂` over the idempotents. -/
+/-- *The generators of a glued diagram are those of the box tensor product.* When every arc has an
+end and the coefficients are nontrivial, the generators of $`H_1 \cup H_2` are the pairs of
+generators $`x_1` of {lean}`H₁` and $`x_2` of {lean}`H₂` with $`I_A(x_1) I_D(x_2) \ne 0`, which
+index the generators $`x_1 \otimes x_2` of the box tensor product of the type $`A` module of
+{lean}`H₁` with the type $`D` structure of {lean}`H₂` over the idempotents. -/
 noncomputable def glueGeneratorEquivTypeAIdem (R : Type*) [CommSemiring R] [Nontrivial R]
     {α : Type*} [LinearOrder α] [Fintype α] {M : α → Arc} (hM : Function.Surjective M) :
     (glue H₁ H₂ e).Generator ≃
@@ -753,8 +769,8 @@ theorem coe_glueGeneratorEquivTypeAIdem (R : Type*) [CommSemiring R] [Nontrivial
       (glueLeft e x, glueRight e x) :=
   (rfl)
 
-/-- The points of the generator of the glued diagram given by a pair of generators `x₁`, `x₂`
-with `I_A(x₁) I_D(x₂) ≠ 0`. -/
+/-- The points of the generator of the glued diagram given by a pair of generators $`x_1`, $`x_2`
+with $`I_A(x_1) I_D(x_2) \ne 0`. -/
 @[simp]
 theorem betaPoint_glueGeneratorEquivTypeAIdem_symm (R : Type*) [CommSemiring R] [Nontrivial R]
     {α : Type*} [LinearOrder α] [Fintype α] {M : α → Arc} (hM : Function.Surjective M)
@@ -769,20 +785,21 @@ end BorderedHeegaardIntersectionSystem
 
 /-! ### Gluing two genus-one diagrams
 
-In the genus-one intersection data `oneArc a`, with two `α`-arcs, no `α`-circle and one
-`β`-circle, the `β`-circle meets the arc `a` in one point and the other arc not at all; this is the
-intersection pattern of the standard bordered diagrams of a solid torus. Its only generator
-occupies `{a}`. Gluing two such diagrams along their boundaries gives a closed diagram of genus
-two whose two `α`-circles are made of the matching arcs. If the two `β`-circles meet different
-arcs the glued diagram has exactly one generator; if they meet the same arc it has none.
+In the genus-one intersection data {forward}`TauCeti.BorderedHeegaardIntersectionSystem.oneArc`
+applied to $`a`, with two $`\alpha`-arcs, no $`\alpha`-circle and one $`\beta`-circle, the
+$`\beta`-circle meets the arc $`a` in one point and the other arc not at all; this is the
+intersection pattern of the standard bordered diagrams of a solid torus. Its only generator occupies
+$`\{a\}`. Gluing two such diagrams along their boundaries gives a closed diagram of genus two whose
+two $`\alpha`-circles are made of the matching arcs. If the two $`\beta`-circles meet different arcs
+the glued diagram has exactly one generator; if they meet the same arc it has none.
 -/
 
 section Examples
 
 open BorderedHeegaardIntersectionSystem
 
-/-- The genus-one intersection data in which the `β`-circle meets the arc `a` once and the other
-arc not at all. -/
+/-- The genus-one intersection data in which the $`\beta`-circle meets the arc {lean}`a` once and
+the other arc not at all. -/
 private abbrev oneArc (a : Fin 2) : BorderedHeegaardIntersectionSystem 1 (Fin 2) Empty Unit :=
   ⟨fun _ ↦ .inl a, fun _ ↦ 0⟩
 
@@ -798,7 +815,7 @@ private theorem occupied_oneArc {a : Fin 2} (x : (oneArc a).Generator) :
   ext b
   simp [eq_comm]
 
-/-- The numbering of the two `α`-circles of a glued genus-two diagram by the two arcs. -/
+/-- The numbering of the two $`\alpha`-circles of a glued genus-two diagram by the two arcs. -/
 private def twoArcs : (Empty ⊕ Empty) ⊕ Fin 2 ≃ Fin (1 + 1) :=
   Equiv.emptySum _ _
 

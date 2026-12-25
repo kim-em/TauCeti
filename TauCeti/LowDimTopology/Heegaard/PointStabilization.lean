@@ -9,88 +9,97 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import TauCeti.LowDimTopology.Heegaard.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.AlphaComponent
 public import TauCeti.LowDimTopology.Heegaard.BetaComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-stabilization periodic domains of a multipointed Heegaard diagram
 
-Let `(Σ, α, β, z₁, …, z_b)` be a balanced multipointed Heegaard diagram of a closed `3`-manifold
-`Y`: each component of `Σ - α` and each component of `Σ - β` contains exactly one basepoint. Its
-periodic domains, the domains with multiplicity zero at every basepoint whose boundary is a
-combination of whole curves, represent `H₂(Y_b; ℤ)`, where `Y_b = Y # (S¹ × S²) # ⋯ # (S¹ × S²)`
-has `b - 1` copies of `S¹ × S²`; this is also the group of periodic domains of the singly pointed
-diagram of `Y_b` obtained by joining the basepoint regions
-(`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`). Besides the classes of
-`H₂(Y; ℤ)`, it contains explicit classes coming from the basepoints. For a basepoint `z`, let
-`A(z)` and `B(z)` be the domains of the components of `Σ - α` and of `Σ - β` containing it
-(`TauCeti.HeegaardRegionSystem.alphaComponentDomain`,
-`TauCeti.HeegaardRegionSystem.betaComponentDomain`). The **point-stabilization domain**
+Let $`(\Sigma, \alpha, \beta, z_1, \ldots, z_b)` be a balanced multipointed Heegaard diagram of a
+closed $`3`-manifold $`Y`: each component of $`\Sigma - \alpha` and each component of
+$`\Sigma - \beta` contains exactly one basepoint. Its periodic domains, the domains with
+multiplicity zero at every basepoint whose boundary is a combination of whole curves, represent
+$`H_2(Y_b; \mathbb{Z})`, where $`Y_b = Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)` has
+$`b - 1` copies of $`S^1 \times S^2`; this is also the group of periodic domains of the singly
+pointed diagram of $`Y_b` obtained by joining the basepoint regions
+({name (scope := "TauCeti.LowDimTopology.Heegaard.JoinBasepoints")}`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`).
+Besides the classes of $`H_2(Y; \mathbb{Z})`, it contains explicit classes coming from the
+basepoints. For a basepoint $`z`, let $`A(z)` and $`B(z)` be the domains of the components of
+$`\Sigma - \alpha` and of $`\Sigma - \beta` containing it
+({name}`TauCeti.HeegaardRegionSystem.alphaComponentDomain`,
+{name}`TauCeti.HeegaardRegionSystem.betaComponentDomain`). The *point-stabilization domain*
 
-`S(z) = A(z) - B(z)`
+$`S(z) = A(z) - B(z)`
 
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`) has boundary a combination of whole
-`α`- and `β`-curves, and multiplicity `1 - 1 = 0` at `z` and `0 - 0 = 0` at every other
-basepoint, so it is a periodic domain
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mem_periodicDomains`). Geometrically,
-capped off by the compression discs, it is the sphere of an `S¹ × S²` summand of `Y_b`; this
-identification is not formalized here. Accordingly it pairs to zero with the first Chern class:
-when both components are spheres with holes, as in a diagram of a closed `3`-manifold, its Maslov
-index vanishes at every generator
-(`TauCeti.HeegaardRegionSystem.maslovIndex_pointStabilizationDomain_eq_zero`). When a basepoint
-is added inside a small `α`-circle and a small `β`-circle, the point-stabilization domain of the
-new basepoint is the difference of the two crescents
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_addBasepoint_inr`), the class by which
-`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv` enlarges the periodic domains.
+({forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`) has boundary a combination of
+whole $`\alpha`- and $`\beta`-curves, and multiplicity $`1 - 1 = 0` at $`z` and $`0 - 0 = 0` at
+every other basepoint, so it is a periodic domain
+({forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mem_periodicDomains`).
+Geometrically, capped off by the compression discs, it is the sphere of an $`S^1 \times S^2` summand
+of $`Y_b`; this identification is not formalized here. Accordingly it pairs to zero with the first
+Chern class: when both components are spheres with holes, as in a diagram of a closed $`3`-manifold,
+its Maslov index vanishes at every generator
+({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_pointStabilizationDomain_eq_zero`). When a
+basepoint is added inside a small $`\alpha`-circle and a small $`\beta`-circle, the
+point-stabilization domain of the new basepoint is the difference of the two crescents
+({forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_addBasepoint_inr`), the class by
+which {name}`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv` enlarges the periodic
+domains.
 
-These classes satisfy exactly one relation. Their sum is the difference of two decompositions of
-the whole surface, `∑ᵢ A(zᵢ) = Σ = ∑ᵢ B(zᵢ)`, so it vanishes
-(`TauCeti.HeegaardRegionSystem.sum_pointStabilizationDomain`). Conversely, when `Σ` is connected,
-that is, when every domain without boundary is a multiple of the whole surface, a combination
-`∑ᵢ cᵢ S(zᵢ)` vanishes only when all the `cᵢ` are equal
-(`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_eq_zero_iff`): the domain
-`∑ᵢ cᵢ A(zᵢ) = ∑ᵢ cᵢ B(zᵢ)` then has no boundary, so it is constant, and its value at `zᵢ` is
-`cᵢ`. Connectedness in this sense follows when any two regions are joined by a chain of regions
-across `α`- and `β`-arcs
-(`TauCeti.HeegaardRegionSystem.IsSurfaceConnected.apply_eq_of_boundary_eq_zero`). So the
+These classes satisfy exactly one relation. Their sum is the difference of two decompositions of the
+whole surface, $`\sum_i A(z_i) = \Sigma = \sum_i B(z_i)`, so it vanishes
+({forward}`TauCeti.HeegaardRegionSystem.sum_pointStabilizationDomain`). Conversely, when $`\Sigma`
+is connected, that is, when every domain without boundary is a multiple of the whole surface, a
+combination $`\sum_i c_i S(z_i)` vanishes only when all the $`c_i` are equal
+({forward}`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_eq_zero_iff`): the domain
+$`\sum_i c_i A(z_i) = \sum_i c_i B(z_i)` then has no boundary, so it is constant, and its value at
+$`z_i` is $`c_i`. Connectedness in this sense follows when any two regions are joined by a chain of
+regions across $`\alpha`- and $`\beta`-arcs
+({name}`TauCeti.HeegaardRegionSystem.IsSurfaceConnected.apply_eq_of_boundary_eq_zero`). So the
 point-stabilization domains of all basepoints but one are linearly independent
-(`TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`), and they span a
-free subgroup of rank `b - 1` of the periodic domains, the classes of the `b - 1` spheres of the
-`S¹ × S²` summands of `Y_b`. On the incidence data this subgroup is named explicitly; the
-complementary classes of `H₂(Y; ℤ)` are not singled out here.
+({forward}`TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`), and they span
+a free subgroup of rank $`b - 1` of the periodic domains, the classes of the $`b - 1` spheres of the
+$`S^1 \times S^2` summands of $`Y_b`. On the incidence data this subgroup is named explicitly; the
+complementary classes of $`H_2(Y; \mathbb{Z})` are not singled out here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.pointStabilizationDomain`: the difference `A(z) - B(z)` of the
-  domains of the components of `Σ - α` and of `Σ - β` containing the basepoint `z`.
+* {forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`: the difference $`A(z) - B(z)` of
+  the domains of the components of $`\Sigma - \alpha` and of $`\Sigma - \beta` containing the
+  basepoint $`z`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.pointStabilizationDomain_swap`: exchanging the two kinds of
-  curves (`TauCeti.HeegaardRegionSystem.swap`) negates it.
-* `TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mem_periodicDomains`: in a diagram whose
-  basepoints lie in distinct components of `Σ - α` and of `Σ - β`, it is a periodic domain.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_pointStabilizationDomain_eq_zero`: its Maslov index
-  vanishes when both components are spheres with holes.
-* `TauCeti.HeegaardRegionSystem.sum_pointStabilizationDomain`: in a balanced diagram the
+* {forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_swap`: exchanging the two kinds of
+  curves ({name}`TauCeti.HeegaardRegionSystem.swap`) negates it.
+* {forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mem_periodicDomains`: in a diagram
+  whose basepoints lie in distinct components of $`\Sigma - \alpha` and of $`\Sigma - \beta`, it is
+  a periodic domain.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_pointStabilizationDomain_eq_zero`: its Maslov
+  index vanishes when both components are spheres with holes.
+* {forward}`TauCeti.HeegaardRegionSystem.sum_pointStabilizationDomain`: in a balanced diagram the
   point-stabilization domains add up to zero.
-* `TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_eq_zero_iff`: on a connected
-  surface this is their only relation.
-* `TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`: the
+* {forward}`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_eq_zero_iff`: on a
+  connected surface this is their only relation.
+* {forward}`TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`: the
   point-stabilization domains of all basepoints but one are linearly independent.
-* `TauCeti.HeegaardRegionSystem.pointStabilizationDomain_addBasepoint_inr`: for an added
+* {forward}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_addBasepoint_inr`: for an added
   basepoint it is the difference of the two crescents.
-* `TauCeti.HeegaardRegionSystem.sameAlphaComponent_addBasepoint_lens_iff`,
-  `TauCeti.HeegaardRegionSystem.sameAlphaComponent_addBasepoint_inl_iff` and their `Σ - β`
-  counterparts: after adding a basepoint, the component of the lens is the disc bounded by the
-  new circle, and two old regions share a component exactly when they did before.
+* {forward}`TauCeti.HeegaardRegionSystem.sameAlphaComponent_addBasepoint_lens_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.sameAlphaComponent_addBasepoint_inl_iff` and their
+  $`\Sigma - \beta` counterparts: after adding a basepoint, the component of the lens is the disc
+  bounded by the new circle, and two old regions share a component exactly when they did before.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
-  (multipointed diagrams of `Y` as singly pointed diagrams of `Y # (S¹ × S²) # ⋯ # (S¹ × S²)`,
-  and the twisted coefficients in `𝔽[H₂]`).
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
+  (multipointed diagrams of $`Y` as singly pointed diagrams of
+  $`Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)`, and the twisted coefficients in
+  $`\mathbb{F}[H_2]`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (multipointed Heegaard diagrams
   and their periodic domains).
 -/
@@ -110,20 +119,22 @@ open Finset
 
 /-! ### Exchanging the two kinds of curves -/
 
-/-- The components of `Σ - α` of the exchanged diagram `H.swap` are the components of `Σ - β`. -/
+/-- The components of $`\Sigma - \alpha` of the exchanged diagram {lean}`H.swap` are the components
+of $`\Sigma - \beta`. -/
 @[simp]
 theorem sameAlphaComponent_swap_iff {r r' : Region} :
     H.swap.SameAlphaComponent r r' ↔ H.SameBetaComponent r r' := by
   simp only [sameAlphaComponent_iff, sameBetaComponent_iff, swap_betaLeft, swap_betaRight]
 
-/-- The components of `Σ - β` of the exchanged diagram `H.swap` are the components of `Σ - α`. -/
+/-- The components of $`\Sigma - \beta` of the exchanged diagram {lean}`H.swap` are the components
+of $`\Sigma - \alpha`. -/
 @[simp]
 theorem sameBetaComponent_swap_iff {r r' : Region} :
     H.swap.SameBetaComponent r r' ↔ H.SameAlphaComponent r r' := by
   simp only [sameAlphaComponent_iff, sameBetaComponent_iff, swap_alphaLeft, swap_alphaRight]
 
-/-- The domain of a component of `Σ - α` of the exchanged diagram is the domain of the component
-of `Σ - β`. -/
+/-- The domain of a component of $`\Sigma - \alpha` of the exchanged diagram is the domain of the
+component of $`\Sigma - \beta`. -/
 @[simp]
 theorem alphaComponentDomain_swap (r₀ : Region) :
     H.swap.alphaComponentDomain r₀ = H.betaComponentDomain r₀ := by
@@ -134,8 +145,8 @@ theorem alphaComponentDomain_swap (r₀ : Region) :
   · rw [alphaComponentDomain_of_not_sameAlphaComponent (mt (H.sameAlphaComponent_swap_iff).1 h),
       betaComponentDomain_of_not_sameBetaComponent h]
 
-/-- The domain of a component of `Σ - β` of the exchanged diagram is the domain of the component
-of `Σ - α`. -/
+/-- The domain of a component of $`\Sigma - \beta` of the exchanged diagram is the domain of the
+component of $`\Sigma - \alpha`. -/
 @[simp]
 theorem betaComponentDomain_swap (r₀ : Region) :
     H.swap.betaComponentDomain r₀ = H.alphaComponentDomain r₀ := by
@@ -143,10 +154,10 @@ theorem betaComponentDomain_swap (r₀ : Region) :
 
 /-! ### The point-stabilization domains -/
 
-/-- The **point-stabilization domain** `S(z) = A(z) - B(z)` at the basepoint `z`: the domain of
-the component of `Σ - α` containing `z` minus the domain of the component of `Σ - β` containing
-it. In a balanced diagram of `Y` it is the periodic domain of the sphere of an `S¹ × S²` summand
-of `Y_b`. -/
+/-- The *point-stabilization domain* $`S(z) = A(z) - B(z)` at the basepoint {lean}`z`: the domain of
+the component of $`\Sigma - \alpha` containing {lean}`z` minus the domain of the component of
+$`\Sigma - \beta` containing it. In a balanced diagram of $`Y` it is the periodic domain of the
+sphere of an $`S^1 \times S^2` summand of $`Y_b`. -/
 noncomputable def pointStabilizationDomain (z : Basepoint) : Region → ℤ :=
   H.alphaComponentDomain (H.basepoint z) - H.betaComponentDomain (H.basepoint z)
 
@@ -155,14 +166,14 @@ theorem pointStabilizationDomain_def (z : Basepoint) :
       H.alphaComponentDomain (H.basepoint z) - H.betaComponentDomain (H.basepoint z) :=
   (rfl)
 
-/-- Exchanging the two kinds of curves negates a point-stabilization domain: `B(z) - A(z)`. -/
+/-- Exchanging the two kinds of curves negates a point-stabilization domain: $`B(z) - A(z)`. -/
 @[simp]
 theorem pointStabilizationDomain_swap (z : Basepoint) :
     H.swap.pointStabilizationDomain z = -H.pointStabilizationDomain z := by
   simp [pointStabilizationDomain_def]
 
-/-- **The point-stabilization domains of a subfamily of the basepoints.** Keeping only the
-basepoints `ι i` of a diagram, by moving its basepoints along the identity relabelling of the
+/-- *The point-stabilization domains of a subfamily of the basepoints.* Keeping only the
+basepoints {lean}`ι i` of a diagram, by moving its basepoints along the identity relabelling of the
 regions, does not change the point-stabilization domains of the kept basepoints. -/
 @[simp]
 theorem pointStabilizationDomain_mapRegion_id {Basepoint' : Type*} (ι : Basepoint' → Basepoint)
@@ -171,13 +182,15 @@ theorem pointStabilizationDomain_mapRegion_id {Basepoint' : Type*} (ι : Basepoi
       H.pointStabilizationDomain (ι i) := by
   simp [pointStabilizationDomain_def]
 
-/-- The `α`-boundary of a point-stabilization domain is a combination of whole `α`-curves. -/
+/-- The $`\alpha`-boundary of a point-stabilization domain is a combination of whole
+$`\alpha`-curves. -/
 @[simp]
 theorem alphaArcBoundary_alphaBoundary_pointStabilizationDomain (z : Basepoint) :
     H.alphaArcBoundary (H.alphaBoundary (H.pointStabilizationDomain z)) = 0 := by
   simp [pointStabilizationDomain_def]
 
-/-- The `β`-boundary of a point-stabilization domain is a combination of whole `β`-curves. -/
+/-- The $`\beta`-boundary of a point-stabilization domain is a combination of whole $`\beta`-curves.
+-/
 @[simp]
 theorem betaArcBoundary_betaBoundary_pointStabilizationDomain (z : Basepoint) :
     H.betaArcBoundary (H.betaBoundary (H.pointStabilizationDomain z)) = 0 := by
@@ -190,9 +203,10 @@ theorem isDomainBetween_pointStabilizationDomain (x : H.Generator) (z : Basepoin
 
 variable {H}
 
-/-- When distinct basepoints lie in distinct components of `Σ - α` and of `Σ - β`, every
-point-stabilization domain has multiplicity zero at every basepoint: at its own basepoint both
-components have multiplicity one, and at the others both have multiplicity zero. -/
+/-- When distinct basepoints lie in distinct components of $`\Sigma - \alpha` and of
+$`\Sigma - \beta`, every point-stabilization domain has multiplicity zero at every basepoint: at its
+own basepoint both components have multiplicity one, and at the others both have multiplicity zero.
+-/
 theorem pointStabilizationDomain_apply_basepoint
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hβ : ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z')
@@ -203,9 +217,10 @@ theorem pointStabilizationDomain_apply_basepoint
   · rw [alphaComponentDomain_of_not_sameAlphaComponent fun h => hzz' (hα _ _ h),
       betaComponentDomain_of_not_sameBetaComponent fun h => hzz' (hβ _ _ h), sub_self]
 
-/-- **Point-stabilization domains are periodic.** When distinct basepoints lie in distinct
-components of `Σ - α` and of `Σ - β`, as in a balanced diagram, the difference of the domains of
-the components of `Σ - α` and of `Σ - β` containing a basepoint is a periodic domain. -/
+/-- *Point-stabilization domains are periodic.* When distinct basepoints lie in distinct components
+of $`\Sigma - \alpha` and of $`\Sigma - \beta`, as in a balanced diagram, the difference of the
+domains of the components of $`\Sigma - \alpha` and of $`\Sigma - \beta` containing a basepoint is a
+periodic domain. -/
 theorem pointStabilizationDomain_mem_periodicDomains
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hβ : ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z')
@@ -217,9 +232,10 @@ section Maslov
 variable [Fintype Point] [Fintype Region] [DecidableEq Region]
 
 variable (H) in
-/-- The Maslov index of a point-stabilization domain is the difference `χ(C) + k(C) - χ(C') - k(C')`
-of the Euler characteristics plus numbers of boundary circles of the components `C` of `Σ` cut
-along the `α`-curves and `C'` of `Σ` cut along the `β`-curves containing the basepoint. -/
+/-- The Maslov index of a point-stabilization domain is the difference
+$`\chi(C) + k(C) - \chi(C') - k(C')` of the Euler characteristics plus numbers of boundary circles
+of the components $`C` of $`\Sigma` cut along the $`\alpha`-curves and $`C'` of $`\Sigma` cut along
+the $`\beta`-curves containing the basepoint. -/
 theorem maslovIndex_pointStabilizationDomain (χ : Region → ℤ) (x y : H.Generator)
     (z : Basepoint) :
     H.maslovIndex χ x y (H.pointStabilizationDomain z) =
@@ -229,10 +245,10 @@ theorem maslovIndex_pointStabilizationDomain (χ : Region → ℤ) (x y : H.Gene
   rw [pointStabilizationDomain_def, map_sub, maslovIndex_alphaComponentDomain,
     maslovIndex_betaComponentDomain]
 
-/-- **Point-stabilization domains have Maslov index zero.** When the components of `Σ` cut along
-the `α`-curves and along the `β`-curves containing the basepoint are spheres with holes, as in a
-balanced diagram of a closed `3`-manifold, both component domains have Maslov index two, so the
-point-stabilization domain has Maslov index zero at any two generators. -/
+/-- *Point-stabilization domains have Maslov index zero.* When the components of $`\Sigma` cut along
+the $`\alpha`-curves and along the $`\beta`-curves containing the basepoint are spheres with holes,
+as in a balanced diagram of a closed $`3`-manifold, both component domains have Maslov index two, so
+the point-stabilization domain has Maslov index zero at any two generators. -/
 theorem maslovIndex_pointStabilizationDomain_eq_zero {χ : Region → ℤ} {z : Basepoint}
     (hχα : H.alphaComponentEuler χ (H.basepoint z) =
       2 - H.alphaComponentBoundaryCount (H.basepoint z))
@@ -249,10 +265,11 @@ section Relation
 
 variable [Fintype Basepoint]
 
-/-- **The relation among the point-stabilization domains.** In a balanced diagram, where every
-region lies in the component of `Σ - α` of exactly one basepoint and in the component of `Σ - β`
-of exactly one basepoint, the point-stabilization domains add up to zero: both the domains of the
-components of `Σ - α` and those of the components of `Σ - β` add up to the whole surface. -/
+/-- *The relation among the point-stabilization domains.* In a balanced diagram, where every region
+lies in the component of $`\Sigma - \alpha` of exactly one basepoint and in the component of
+$`\Sigma - \beta` of exactly one basepoint, the point-stabilization domains add up to zero: both the
+domains of the components of $`\Sigma - \alpha` and those of the components of $`\Sigma - \beta` add
+up to the whole surface. -/
 theorem sum_pointStabilizationDomain
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hαcover : ∀ r, ∃ z, H.SameAlphaComponent r (H.basepoint z))
@@ -264,8 +281,8 @@ theorem sum_pointStabilizationDomain
     sub_self]
 
 /-- On a connected surface, a vanishing combination of the point-stabilization domains has equal
-coefficients, when the basepoints lie in distinct components of `Σ - α`. Connectedness is the
-condition that a domain without boundary is constant. -/
+coefficients, when the basepoints lie in distinct components of $`\Sigma - \alpha`. Connectedness is
+the condition that a domain without boundary is constant. -/
 theorem eq_of_sum_smul_pointStabilizationDomain_eq_zero
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hconn : ∀ D : Region → ℤ, H.alphaBoundary D = 0 → H.betaBoundary D = 0 → ∀ r r', D r = D r')
@@ -288,9 +305,9 @@ theorem eq_of_sum_smul_pointStabilizationDomain_eq_zero
       alphaComponentDomain_self, smul_eq_mul, mul_one]
   rwa [happly, happly] at hconst
 
-/-- **The point-stabilization domains satisfy only one relation.** In a balanced diagram on a
-connected surface, a combination `∑ᵢ cᵢ S(zᵢ)` of the point-stabilization domains vanishes
-exactly when all the coefficients `cᵢ` are equal. Connectedness is the condition that a domain
+/-- *The point-stabilization domains satisfy only one relation.* In a balanced diagram on a
+connected surface, a combination $`\sum_i c_i S(z_i)` of the point-stabilization domains vanishes
+exactly when all the coefficients $`c_i` are equal. Connectedness is the condition that a domain
 without boundary is constant. -/
 theorem sum_smul_pointStabilizationDomain_eq_zero_iff
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
@@ -308,12 +325,12 @@ theorem sum_smul_pointStabilizationDomain_eq_zero_iff
 
 end Relation
 
-/-- **The point-stabilization domains of all basepoints but one are linearly independent.** When
-the basepoints lie in distinct components of `Σ - α` and the surface is connected, that is, a
+/-- *The point-stabilization domains of all basepoints but one are linearly independent.* When the
+basepoints lie in distinct components of $`\Sigma - \alpha` and the surface is connected, that is, a
 domain without boundary is constant, the point-stabilization domains of the basepoints other than
-`z₀` are linearly independent, so they span a free abelian group of rank `b - 1`. When the
-basepoints also lie in distinct components of `Σ - β`, these are periodic domains, the classes of
-the spheres of the `S¹ × S²` summands of `Y_b`. -/
+{lean}`z₀` are linearly independent, so they span a free abelian group of rank $`b - 1`. When the
+basepoints also lie in distinct components of $`\Sigma - \beta`, these are periodic domains, the
+classes of the spheres of the $`S^1 \times S^2` summands of $`Y_b`. -/
 theorem linearIndependent_pointStabilizationDomain [Finite Basepoint]
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hconn : ∀ D : Region → ℤ, H.alphaBoundary D = 0 → H.betaBoundary D = 0 → ∀ r r', D r = D r')
@@ -337,9 +354,9 @@ section AddBasepoint
 
 variable (r₀ : Region)
 
-/-- After adding a basepoint in the lens inside a small `α`-circle and a small `β`-circle, the
-component of `Σ - α` of the lens is the disc bounded by the `α`-circle: the lens and the
-`α`-crescent. -/
+/-- After adding a basepoint in the lens inside a small $`\alpha`-circle and a small
+$`\beta`-circle, the component of $`\Sigma - \alpha` of the lens is the disc bounded by the
+$`\alpha`-circle: the lens and the $`\alpha`-crescent. -/
 theorem sameAlphaComponent_addBasepoint_lens_iff {r : Region ⊕ Fin 3} :
     (H.addBasepoint r₀).SameAlphaComponent r (Sum.inr 2) ↔ r = Sum.inr 0 ∨ r = Sum.inr 2 := by
   refine ⟨fun h => ?_, ?_⟩
@@ -351,8 +368,8 @@ theorem sameAlphaComponent_addBasepoint_lens_iff {r : Region ⊕ Fin 3} :
     · simpa using ((H.addBasepoint r₀).sameAlphaComponent_betaLeft_betaRight (Sum.inr 0)).symm
     · rfl
 
-/-- After adding a basepoint, the component of `Σ - β` of the lens is the disc bounded by the
-`β`-circle: the lens and the `β`-crescent. -/
+/-- After adding a basepoint, the component of $`\Sigma - \beta` of the lens is the disc bounded by
+the $`\beta`-circle: the lens and the $`\beta`-crescent. -/
 theorem sameBetaComponent_addBasepoint_lens_iff {r : Region ⊕ Fin 3} :
     (H.addBasepoint r₀).SameBetaComponent r (Sum.inr 2) ↔ r = Sum.inr 1 ∨ r = Sum.inr 2 := by
   refine ⟨fun h => ?_, ?_⟩
@@ -364,9 +381,9 @@ theorem sameBetaComponent_addBasepoint_lens_iff {r : Region ⊕ Fin 3} :
     · simpa using ((H.addBasepoint r₀).sameBetaComponent_alphaLeft_alphaRight (Sum.inr 1)).symm
     · rfl
 
-/-- After adding a basepoint, two old regions lie in a common component of `Σ - α` exactly when
-they did before. The new `β`-arcs only join the lens to the `α`-crescent and the `β`-crescent to
-the remainder of `r₀`. -/
+/-- After adding a basepoint, two old regions lie in a common component of $`\Sigma - \alpha`
+exactly when they did before. The new $`\beta`-arcs only join the lens to the $`\alpha`-crescent and
+the $`\beta`-crescent to the remainder of {lean}`r₀`. -/
 @[simp]
 theorem sameAlphaComponent_addBasepoint_inl_iff {r r' : Region} :
     (H.addBasepoint r₀).SameAlphaComponent (Sum.inl r) (Sum.inl r') ↔
@@ -384,9 +401,9 @@ theorem sameAlphaComponent_addBasepoint_inl_iff {r r' : Region} :
       · fin_cases k <;> simp
   · simpa using (H.addBasepoint r₀).sameAlphaComponent_betaLeft_betaRight (Sum.inl p)
 
-/-- After adding a basepoint, two old regions lie in a common component of `Σ - β` exactly when
-they did before. The new `α`-arcs only join the lens to the `β`-crescent and the `α`-crescent to
-the remainder of `r₀`. -/
+/-- After adding a basepoint, two old regions lie in a common component of $`\Sigma - \beta` exactly
+when they did before. The new $`\alpha`-arcs only join the lens to the $`\beta`-crescent and the
+$`\alpha`-crescent to the remainder of {lean}`r₀`. -/
 @[simp]
 theorem sameBetaComponent_addBasepoint_inl_iff {r r' : Region} :
     (H.addBasepoint r₀).SameBetaComponent (Sum.inl r) (Sum.inl r') ↔
@@ -404,8 +421,8 @@ theorem sameBetaComponent_addBasepoint_inl_iff {r r' : Region} :
       · fin_cases k <;> simp
   · simpa using (H.addBasepoint r₀).sameBetaComponent_alphaLeft_alphaRight (Sum.inl p)
 
-/-- After adding a basepoint, the domain of the component of `Σ - α` of the lens is the sum of the
-lens and the `α`-crescent. -/
+/-- After adding a basepoint, the domain of the component of $`\Sigma - \alpha` of the lens is the
+sum of the lens and the $`\alpha`-crescent. -/
 theorem alphaComponentDomain_addBasepoint_lens [DecidableEq Region] (r : Region ⊕ Fin 3) :
     (H.addBasepoint r₀).alphaComponentDomain (Sum.inr 2) r =
       if r = Sum.inr 0 ∨ r = Sum.inr 2 then 1 else 0 := by
@@ -416,8 +433,8 @@ theorem alphaComponentDomain_addBasepoint_lens [DecidableEq Region] (r : Region 
       (mt (H.sameAlphaComponent_addBasepoint_lens_iff r₀).1 h)
 
 open scoped Classical in
-/-- After adding a basepoint, the domain of the component of `Σ - β` of the lens is the sum of the
-lens and the `β`-crescent. -/
+/-- After adding a basepoint, the domain of the component of $`\Sigma - \beta` of the lens is the
+sum of the lens and the $`\beta`-crescent. -/
 private theorem betaComponentDomain_addBasepoint_lens (r : Region ⊕ Fin 3) :
     (H.addBasepoint r₀).betaComponentDomain (Sum.inr 2) r =
       if r = Sum.inr 1 ∨ r = Sum.inr 2 then 1 else 0 := by
@@ -427,10 +444,11 @@ private theorem betaComponentDomain_addBasepoint_lens (r : Region ⊕ Fin 3) :
   · exact betaComponentDomain_of_not_sameBetaComponent
       (mt (H.sameBetaComponent_addBasepoint_lens_iff r₀).1 h)
 
-/-- **The point-stabilization domain of an added basepoint** is the difference `C_α - C_β` of the
-`α`-crescent and the `β`-crescent, the class of the sphere bounding the ball around the new
-basepoint, which `TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv` attaches to the
-generator of its `ℤ` factor. -/
+/-- *The point-stabilization domain of an added basepoint* is the difference
+$`C_{\alpha} - C_{\beta}` of the $`\alpha`-crescent and the $`\beta`-crescent, the class of the
+sphere bounding the ball around the new basepoint, which
+{name}`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv` attaches to the generator of
+its $`\mathbb{Z}` factor. -/
 theorem pointStabilizationDomain_addBasepoint_inr :
     (H.addBasepoint r₀).pointStabilizationDomain (Sum.inr ()) =
       H.addBasepointPeriodicDomainsEquiv r₀ (0, 1) := by

@@ -9,54 +9,59 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import TauCeti.Analysis.InnerProductSpace.Hemisphere
 public import TauCeti.LowDimTopology.Handlebody.Basic
 public import TauCeti.Topology.Maps.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heegaard splittings and Heegaard genus
 
-A Heegaard splitting of genus `g` of a closed orientable `3`-manifold `M` writes `M` as the union
-of two handlebodies of genus `g` meeting in their common boundary, a closed surface of genus `g`.
-The Heegaard genus of `M` is the least genus of a Heegaard splitting.
+A Heegaard splitting of genus $`g` of a closed orientable $`3`-manifold $`M` writes $`M` as the
+union of two handlebodies of genus $`g` meeting in their common boundary, a closed surface of genus
+$`g`. The Heegaard genus of $`M` is the least genus of a Heegaard splitting.
 
-Here a splitting is recorded inside `M`, without gluing: `TauCeti.HeegaardSplitting M` consists of
-two subsets `left` and `right` of `M` covering it, each homeomorphic to the standard handlebody
-`TauCeti.handlebody genus`, whose intersection is the frontier of each. The definition makes sense
-for any topological space. When `M` is a `3`-manifold without boundary, invariance of domain
-identifies the frontier of each piece with the image of the manifold boundary of the handlebody,
-so the two pieces meet exactly in their common boundary surface
-(`TauCeti.HeegaardSplitting.coe_mem_right_iff`). The standard handlebodies are
-orientable, so these are the splittings of orientable manifolds.
+Here a splitting is recorded inside $`M`, without gluing: {forward}`TauCeti.HeegaardSplitting` of
+$`M` consists of two subsets {forward (full := TauCeti.HeegaardSplitting.left)}`left` and
+{forward (full := TauCeti.HeegaardSplitting.right)}`right` of $`M` covering it, each homeomorphic to
+the standard handlebody {name}`TauCeti.handlebody` of the given genus, whose intersection is the
+frontier of each. The definition makes sense for any topological space. When $`M` is a $`3`-manifold
+without boundary, invariance of domain identifies the frontier of each piece with the image of the
+manifold boundary of the handlebody, so the two pieces meet exactly in their common boundary surface
+({name (scope := "TauCeti.LowDimTopology.Heegaard.Frontier")}`TauCeti.HeegaardSplitting.coe_mem_right_iff`).
+The standard handlebodies are orientable, so these are the splittings of orientable manifolds.
 
-The Heegaard genus `TauCeti.heegaardGenus M` is defined only under
-`[Nonempty (HeegaardSplitting M)]`, as the least genus of a splitting, so it never silently takes
-a junk value. The unit sphere of a
-four-dimensional real inner product space, split into two closed hemispheres along the equator,
-has a splitting of genus zero, so its Heegaard genus is zero.
+The Heegaard genus {forward}`TauCeti.heegaardGenus` of $`M` is defined only under an instance
+{forward_lean (ns := TauCeti)}`Nonempty (HeegaardSplitting M)`, as the least genus of a splitting,
+so it never silently takes a junk value. The unit sphere of a four-dimensional real inner product
+space, split into two closed hemispheres along the equator, has a splitting of genus zero, so its
+Heegaard genus is zero.
 
 ## Main definitions
 
-* `TauCeti.HeegaardSplitting M`: a Heegaard splitting of a space `M`.
-* `TauCeti.HeegaardSplitting.ofIsClosed`: two closed handlebodies covering a space, whose
+* {forward}`TauCeti.HeegaardSplitting` of $`M`: a Heegaard splitting of a space $`M`.
+* {forward}`TauCeti.HeegaardSplitting.ofIsClosed`: two closed handlebodies covering a space, whose
   intersection lies in the closure of the complement of each.
-* `TauCeti.HeegaardSplitting.symm`: the splitting with its two sides exchanged.
-* `TauCeti.HeegaardSplitting.transHomeomorph`: transport of a splitting along a homeomorphism.
-* `TauCeti.HeegaardSplitting.ofIsOpenQuotientMap`: the image of a splitting with saturated pieces
-  under an open quotient map, when the images of the pieces are handlebodies.
-* `TauCeti.heegaardGenus M`: the least genus of a Heegaard splitting of `M`.
-* `TauCeti.hemisphereHeegaardSplitting p`: the splitting of the `3`-sphere into the closed
-  hemispheres around `p` and `-p`.
+* {forward}`TauCeti.HeegaardSplitting.symm`: the splitting with its two sides exchanged.
+* {forward}`TauCeti.HeegaardSplitting.transHomeomorph`: transport of a splitting along a
+  homeomorphism.
+* {forward}`TauCeti.HeegaardSplitting.ofIsOpenQuotientMap`: the image of a splitting with saturated
+  pieces under an open quotient map, when the images of the pieces are handlebodies.
+* {forward}`TauCeti.heegaardGenus` of $`M`: the least genus of a Heegaard splitting of $`M`.
+* {forward}`TauCeti.hemisphereHeegaardSplitting` at a point $`p`: the splitting of the $`3`-sphere
+  into the closed hemispheres around $`p` and $`-p`.
 
 ## Main results
 
-* `TauCeti.heegaardGenus_le` and `TauCeti.exists_genus_eq_heegaardGenus`: the Heegaard genus is
-  the least genus of a splitting.
-* `TauCeti.heegaardGenus_congr`: homeomorphic spaces have the same Heegaard genus.
-* `TauCeti.heegaardGenus_sphere`: the `3`-sphere has Heegaard genus zero.
+* {forward}`TauCeti.heegaardGenus_le` and {forward}`TauCeti.exists_genus_eq_heegaardGenus`: the
+  Heegaard genus is the least genus of a splitting.
+* {forward}`TauCeti.heegaardGenus_congr`: homeomorphic spaces have the same Heegaard genus.
+* {forward}`TauCeti.heegaardGenus_sphere`: the $`3`-sphere has Heegaard genus zero.
 
 ## References
 
-* M. Scharlemann, *Heegaard splittings of compact 3-manifolds*, in *Handbook of Geometric
+* M. Scharlemann, _Heegaard splittings of compact 3-manifolds_, in *Handbook of Geometric
   Topology*, North-Holland (2002), Section 2.
-* J. Hempel, *3-Manifolds*, Annals of Mathematics Studies 86, Princeton University Press (1976),
+* J. Hempel, _3-Manifolds_, Annals of Mathematics Studies 86, Princeton University Press (1976),
   Chapter 2.
 -/
 
@@ -69,10 +74,12 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- A Heegaard splitting of genus `genus` of a space `M`: two subsets `left` and `right` covering
-`M`, each homeomorphic to the standard handlebody of genus `genus`, whose intersection is the
-frontier of each of them. In a `3`-manifold without boundary this intersection is the common
-boundary surface of the two handlebodies. -/
+/-- A Heegaard splitting of genus {forward (full := TauCeti.HeegaardSplitting.genus)}`genus` of a
+space {lean}`M`: two subsets {forward (full := TauCeti.HeegaardSplitting.left)}`left` and
+{forward (full := TauCeti.HeegaardSplitting.right)}`right` covering {lean}`M`, each homeomorphic to
+the standard handlebody of genus {forward (full := TauCeti.HeegaardSplitting.genus)}`genus`, whose
+intersection is the frontier of each of them. In a $`3`-manifold without boundary this intersection
+is the common boundary surface of the two handlebodies. -/
 @[ext]
 structure HeegaardSplitting (M : Type*) [TopologicalSpace M] where
   /-- The genus of the splitting. -/
@@ -87,9 +94,11 @@ structure HeegaardSplitting (M : Type*) [TopologicalSpace M] where
   inter_eq_frontier_left : left ∩ right = frontier left
   /-- The two handlebodies meet in the frontier of the second. -/
   inter_eq_frontier_right : left ∩ right = frontier right
-  /-- The first piece is a handlebody of genus `genus`. -/
+  /-- The first piece is a handlebody of genus
+  {name (full := TauCeti.HeegaardSplitting.genus)}`genus`. -/
   nonempty_homeomorph_left : Nonempty (left ≃ₜ handlebody genus)
-  /-- The second piece is a handlebody of genus `genus`. -/
+  /-- The second piece is a handlebody of genus
+  {name (full := TauCeti.HeegaardSplitting.genus)}`genus`. -/
   nonempty_homeomorph_right : Nonempty (right ≃ₜ handlebody genus)
 
 namespace HeegaardSplitting
@@ -137,10 +146,10 @@ section OfIsClosed
 
 variable {L R : Set M}
 
-/-- **Two closed handlebodies meeting along their common frontier.** Two closed subsets `L` and
-`R` covering `M`, each homeomorphic to the standard handlebody of genus `g`, form a Heegaard
-splitting as soon as every point of `L ∩ R` is a limit of points outside `L` and of points
-outside `R`; then `L ∩ R` is the frontier of each of them. -/
+/-- *Two closed handlebodies meeting along their common frontier.* Two closed subsets {lean}`L` and
+{lean}`R` covering {lean}`M`, each homeomorphic to the standard handlebody of genus {lean}`g`, form
+a Heegaard splitting as soon as every point of $`L \cap R` is a limit of points outside {lean}`L`
+and of points outside {lean}`R`; then $`L \cap R` is the frontier of each of them. -/
 def ofIsClosed (g : ℕ) (hL : IsClosed L) (hR : IsClosed R) (hLR : L ∪ R = univ)
     (hLc : L ∩ R ⊆ closure Lᶜ) (hRc : L ∩ R ⊆ closure Rᶜ) (eL : Nonempty (L ≃ₜ handlebody g))
     (eR : Nonempty (R ≃ₜ handlebody g)) : HeegaardSplitting M where
@@ -189,9 +198,10 @@ section OpenQuotient
 
 variable {π : M → N}
 
-/-- **Heegaard splittings descend along open quotient maps.** If both pieces of a Heegaard
-splitting of `M` are saturated for an open quotient map `π : M → N`, and their images are
-handlebodies of genus `g`, then the images form a Heegaard splitting of `N` of genus `g`. -/
+/-- *Heegaard splittings descend along open quotient maps.* If both pieces of a Heegaard splitting
+of {lean}`M` are saturated for an open quotient map $`\pi : M \to N`, and their images are
+handlebodies of genus {lean}`g`, then the images form a Heegaard splitting of {lean}`N` of genus
+{lean}`g`. -/
 def ofIsOpenQuotientMap (hπ : IsOpenQuotientMap π) (hl : π ⁻¹' (π '' s.left) = s.left)
     (hr : π ⁻¹' (π '' s.right) = s.right) (g : ℕ) (el : Nonempty (π '' s.left ≃ₜ handlebody g))
     (er : Nonempty (π '' s.right ≃ₜ handlebody g)) : HeegaardSplitting N where
@@ -264,7 +274,7 @@ theorem heegaardGenus_eq_zero_iff :
   refine ⟨fun h0 ↦ h0 ▸ exists_genus_eq_heegaardGenus M, fun ⟨s, hs⟩ ↦ ?_⟩
   exact Nat.eq_zero_of_le_zero (hs ▸ heegaardGenus_le s)
 
-/-- **The Heegaard genus is a topological invariant.** -/
+/-- *The Heegaard genus is a topological invariant.* -/
 theorem heegaardGenus_congr {N : Type*} [TopologicalSpace N] [Nonempty (HeegaardSplitting N)]
     (e : M ≃ₜ N) : heegaardGenus M = heegaardGenus N := by
   refine le_antisymm ?_ ?_
@@ -275,7 +285,7 @@ theorem heegaardGenus_congr {N : Type*} [TopologicalSpace N] [Nonempty (Heegaard
 
 end HeegaardGenus
 
-/-! ### The genus-zero splitting of the `3`-sphere -/
+/-! ### The genus-zero splitting of the $`3`-sphere -/
 
 section Sphere
 
@@ -293,7 +303,7 @@ private theorem nonempty_homeomorph_hemisphere_handlebody_zero (p : sphere (0 : 
   exact ⟨(hemisphereHomeomorph p).trans e⟩
 
 /-- The genus-zero Heegaard splitting of the unit sphere of a four-dimensional real inner product
-space into the closed hemispheres around `p` and `-p`, meeting along the equator. -/
+space into the closed hemispheres around {lean}`p` and $`-p`, meeting along the equator. -/
 def hemisphereHeegaardSplitting (p : sphere (0 : E) 1) : HeegaardSplitting (sphere (0 : E) 1) where
   genus := 0
   left := {x | 0 ≤ ⟪(x : E), (p : E)⟫}
@@ -331,7 +341,7 @@ instance : Nonempty (HeegaardSplitting (sphere (0 : E) 1)) := by
   exact ((NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).2 zero_le_one).to_subtype.map
     hemisphereHeegaardSplitting
 
-/-- **The `3`-sphere has Heegaard genus zero.** -/
+/-- *The $`3`-sphere has Heegaard genus zero.* -/
 theorem heegaardGenus_sphere : heegaardGenus (sphere (0 : E) 1) = 0 := by
   have : Nontrivial E := Module.nontrivial_of_finrank_eq_succ (Fact.out : Module.finrank ℝ E = 4)
   obtain ⟨p, hp⟩ := (NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).2 zero_le_one

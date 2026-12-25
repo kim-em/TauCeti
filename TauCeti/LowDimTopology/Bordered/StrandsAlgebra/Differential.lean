@@ -10,67 +10,71 @@ public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Basic
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Resolution
 import Mathlib.Algebra.CharP.Two
 import TauCeti.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the strands algebra
 
-The strands algebra `A(n)` of Lipshitz, Ozsváth and Thurston is a differential algebra over `𝔽₂`.
-Its differential sends a strand diagram `φ` to the sum of the diagrams obtained from `φ` by
-resolving one crossing, keeping only those resolutions with exactly one crossing fewer than `φ`
-(`TauCeti.StrandsAlgebra.differential`). Pictorially these are the smoothings of a crossing that
-create no pair of strands crossing twice. This file proves that, over a ring of characteristic two,
-the differential squares to zero and satisfies the Leibniz rule
-`d (x * y) = d x * y + x * d y`, so that the strands algebra is an ungraded differential algebra
-(`TauCeti.StrandsAlgebra.isUngradedDGAlgebra_differential`).
+The strands algebra $`A(n)` of Lipshitz, Ozsváth and Thurston is a differential algebra over
+$`\mathbb{F}_2`. Its differential sends a strand diagram $`\varphi` to the sum of the diagrams
+obtained from $`\varphi` by resolving one crossing, keeping only those resolutions with exactly one
+crossing fewer than $`\varphi` ({forward}`TauCeti.StrandsAlgebra.differential`). Pictorially these
+are the smoothings of a crossing that create no pair of strands crossing twice. This file proves
+that, over a ring of characteristic two, the differential squares to zero and satisfies the Leibniz
+rule $`d(x \cdot y) = d(x) \cdot y + x \cdot d(y)`, so that the strands algebra is an ungraded
+differential algebra ({forward}`TauCeti.StrandsAlgebra.isUngradedDGAlgebra_differential`).
 
 ## The Leibniz rule
 
-For basis elements `φ` and `ψ`, with `φ` ending where `ψ` starts, all three terms of the Leibniz
-rule are sums over the pairs `i < j` of starting points of `φ`, each term resolving the crossing of
-the strands starting at `i` and `j`: in the concatenation `φ.trans ψ`, in `φ`, or in `ψ` at the
-pair of their end points in `φ`. Those strands cross in the concatenation exactly when they cross
-in one piece and not the other. Comparing the crossing counts of the diagrams involved shows that,
-pair by pair, the left side has a term exactly when one but not both of the right-hand terms is
-present, all present terms being the same diagram. When both right-hand terms are present the
-strands cross twice in the concatenation, which is then zero, and the two terms cancel in
-characteristic two.
+For basis elements $`\varphi` and $`\psi`, with $`\varphi` ending where $`\psi` starts, all three
+terms of the Leibniz rule are sums over the pairs $`i < j` of starting points of $`\varphi`, each
+term resolving the crossing of the strands starting at $`i` and $`j`: in the concatenation
+$`\operatorname{trans}(\varphi, \psi)`, in $`\varphi`, or in $`\psi` at the pair of their end points
+in $`\varphi`. Those strands cross in the concatenation exactly when they cross in one piece and not
+the other. Comparing the crossing counts of the diagrams involved shows that, pair by pair, the left
+side has a term exactly when one but not both of the right-hand terms is present, all present terms
+being the same diagram. When both right-hand terms are present the strands cross twice in the
+concatenation, which is then zero, and the two terms cancel in characteristic two.
 
-## `d ∘ d = 0`
+## $`d \circ d = 0`
 
-The terms of `d (d φ)` are the two-step resolution chains `(p, q)`: `p` is a resolvable crossing
-of `φ` and `q` a resolvable crossing of its resolution. A chain is determined by its two crossings,
-and it is a chain exactly when both are crossings of the relevant diagrams and the end result has
-two crossings fewer than `φ`, since each resolution strictly lowers the count
-(`TauCeti.StrandDiagram.inversionCount_resolve_lt`). The chains are paired off by an involution
-preserving the end result:
+The terms of $`d(d(\varphi))` are the two-step resolution chains $`(p, q)`: $`p` is a resolvable
+crossing of $`\varphi` and $`q` a resolvable crossing of its resolution. A chain is determined by
+its two crossings, and it is a chain exactly when both are crossings of the relevant diagrams and
+the end result has two crossings fewer than $`\varphi`, since each resolution strictly lowers the
+count ({name}`TauCeti.StrandDiagram.inversionCount_resolve_lt`). The chains are paired off by an
+involution preserving the end result:
 
-* if `p` and `q` involve four distinct strands, the two resolutions commute, and `(p, q)` is
-  paired with `(q, p)`;
-* if they share a strand, say `p = {s, u}` and `q = {s, w}`, then with `r = {u, w}` the end result
-  is also reached by `(q, r)` and by `(r, p)`, by the three-cycle relation
-  `(s u) (s w) = (s w) (u w) = (u w) (s u)` of transpositions; a comparison of the end points of the
-  three strands shows that exactly one of these is again a chain, and `(p, q)` is paired with it.
+* if $`p` and $`q` involve four distinct strands, the two resolutions commute, and $`(p, q)` is
+  paired with $`(q, p)`;
+* if they share a strand, say $`p = \{s, u\}` and $`q = \{s, w\}`, then with $`r = \{u, w\}` the end
+  result is also reached by $`(q, r)` and by $`(r, p)`, by the three-cycle relation
+  $`(s\,u)(s\,w) = (s\,w)(u\,w) = (u\,w)(s\,u)` of transpositions; a comparison of the end points of
+  the three strands shows that exactly one of these is again a chain, and $`(p, q)` is paired with
+  it.
 
-Hence `d (d φ)` is a sum of terms appearing twice, which is zero in characteristic two.
+Hence $`d(d(\varphi))` is a sum of terms appearing twice, which is zero in characteristic two.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.differential`: the differential of the strands algebra.
+* {forward}`TauCeti.StrandsAlgebra.differential`: the differential of the strands algebra.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.differential_of`: the differential of a basis element.
-* `TauCeti.StrandsAlgebra.differential_idem`: the idempotents are cycles.
-* `TauCeti.StrandsAlgebra.differential_mul`: the Leibniz rule.
-* `TauCeti.StrandsAlgebra.differential_differential`: the differential squares to zero.
-* `TauCeti.StrandsAlgebra.isUngradedDGAlgebra_differential`: the strands algebra is an ungraded
-  differential algebra.
+* {forward}`TauCeti.StrandsAlgebra.differential_of`: the differential of a basis element.
+* {forward}`TauCeti.StrandsAlgebra.differential_idem`: the idempotents are cycles.
+* {forward}`TauCeti.StrandsAlgebra.differential_mul`: the Leibniz rule.
+* {forward}`TauCeti.StrandsAlgebra.differential_differential`: the differential squares to zero.
+* {forward}`TauCeti.StrandsAlgebra.isUngradedDGAlgebra_differential`: the strands algebra is an
+  ungraded differential algebra.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the differential of the strands algebra `A(n, k)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the differential of the strands algebra $`A(n, k)`).
 -/
 
 public section
@@ -87,11 +91,12 @@ variable {α : Type*} [LinearOrder α] [Fintype α] {φ ψ : StrandDiagram α}
 
 /-! ### The Leibniz rule -/
 
-/-- **The Leibniz rule for one pair of strands.** Let the strands of `φ` starting at `i < j` end at
-`a` and `b`, where `ψ` starts. Their crossing is a resolvable crossing of the nonzero product
-`φ.trans ψ` exactly when either it is a resolvable crossing of `φ` whose resolution is composable
-with `ψ`, or the crossing of the strands of `ψ` starting at `a` and `b` is a resolvable crossing of
-`ψ` whose resolution is composable with `φ`, but not both. -/
+/-- *The Leibniz rule for one pair of strands.* Let the strands of {lean}`φ` starting at $`i < j`
+end at {lean}`a` and {lean}`b`, where {lean}`ψ` starts. Their crossing is a resolvable crossing of
+the nonzero product {lean}`φ.trans ψ` exactly when either it is a resolvable crossing of {lean}`φ`
+whose resolution is composable with {lean}`ψ`, or the crossing of the strands of {lean}`ψ` starting
+at {lean}`a` and {lean}`b` is a resolvable crossing of {lean}`ψ` whose resolution is composable with
+{lean}`φ`, but not both. -/
 private theorem composable_and_mem_resolvableInversions_trans_iff (hT : φ.target = ψ.source)
     {i j a b : α} (hij : i < j) (ha : a ∈ φ i) (hb : b ∈ φ j) :
     (φ.Composable ψ ∧ (i, j) ∈ (φ.trans ψ).resolvableInversions) ↔
@@ -152,8 +157,8 @@ private theorem composable_and_mem_resolvableInversions_trans_iff (hT : φ.targe
 
 /-! ### Chains of two resolutions -/
 
-/-- The two-step resolution chains of `φ`: a resolvable crossing `p` of `φ` together with a
-resolvable crossing of its resolution. They index the terms of `d (d φ)`. -/
+/-- The two-step resolution chains of {lean}`φ`: a resolvable crossing $`p` of {lean}`φ` together
+with a resolvable crossing of its resolution. They index the terms of $`d(d(\varphi))`. -/
 private def chains (φ : StrandDiagram α) : Finset ((_ : α × α) × (α × α)) :=
   φ.resolvableInversions.sigma fun p ↦ (φ.resolve p).resolvableInversions
 
@@ -185,9 +190,10 @@ private theorem mem_chains_swap {p q : α × α}
   have he := resolve_resolve_comm (φ := φ) (p := p) (q := q) h₁ h₂ h₃ h₄
   exact ⟨mem_chains_iff.2 ⟨hq', hp', he ▸ hc⟩, he.symm⟩
 
-/-- **The three-cycle pairing of chains.** For strands starting at distinct `s`, `u`, `w`, if
-resolving `{s, u}` and then `{s, w}` is a chain, then exactly one of resolving `{s, w}` and then
-`{u, w}`, or `{u, w}` and then `{s, u}`, is a chain, and each of these has the same end result. -/
+/-- *The three-cycle pairing of chains.* For strands starting at distinct {lean}`s`, {lean}`u`,
+{lean}`w`, if resolving $`\{s, u\}` and then $`\{s, w\}` is a chain, then exactly one of resolving
+$`\{s, w\}` and then $`\{u, w\}`, or $`\{u, w\}` and then $`\{s, u\}`, is a chain, and each of these
+has the same end result. -/
 private theorem chains_three_cycle {s u w : α} (hsu : s ≠ u) (hsw : s ≠ w) (huw : u ≠ w)
     (hx : (⟨(min s u, max s u), (min s w, max s w)⟩ : (_ : α × α) × (α × α)) ∈ φ.chains) :
     Xor ((⟨(min s w, max s w), (min u w, max u w)⟩ : (_ : α × α) × (α × α)) ∈ φ.chains)
@@ -269,7 +275,7 @@ private theorem chains_three_cycle {s u w : α} (hsu : s ≠ u) (hsw : s ≠ w) 
   rw [hA', hB']
   exact key
 
-/-- The sorted pair of the two strands of `p` and `q` other than a strand they share. -/
+/-- The sorted pair of the two strands of {lean}`p` and {lean}`q` other than a strand they share. -/
 private def third (p q : α × α) : α × α :=
   (min (if p.1 = q.1 ∨ p.1 = q.2 then p.2 else p.1) (if q.1 = p.1 ∨ q.1 = p.2 then q.2 else q.1),
     max (if p.1 = q.1 ∨ p.1 = q.2 then p.2 else p.1) (if q.1 = p.1 ∨ q.1 = p.2 then q.2 else q.1))
@@ -280,17 +286,17 @@ private theorem third_min_max {s u w : α} (hsu : s ≠ u) (hsw : s ≠ w) (huw 
   rcases lt_or_gt_of_ne hsu with h₁ | h₁ <;> rcases lt_or_gt_of_ne hsw with h₂ | h₂ <;>
     simp [third, h₁.le, h₂.le, hsu, hsw, huw, hsu.symm, hsw.symm, huw.symm]
 
-/-- The chain paired with a chain `(p, q)` in `d (d φ)`: `(q, p)` when `p` and `q` are disjoint,
-and otherwise whichever of `(q, r)` and `(r, p)` is a chain, `r` being the third pair of the three
-strands involved. -/
+/-- The chain paired with a chain $`(p, q)` in $`d(d(\varphi))`: $`(q, p)` when $`p` and $`q` are
+disjoint, and otherwise whichever of $`(q, r)` and $`(r, p)` is a chain, $`r` being the third pair
+of the three strands involved. -/
 private def chainPartner (φ : StrandDiagram α) (x : (_ : α × α) × (α × α)) :
     (_ : α × α) × (α × α) :=
   if x.2.1 ≠ x.1.1 ∧ x.2.1 ≠ x.1.2 ∧ x.2.2 ≠ x.1.1 ∧ x.2.2 ≠ x.1.2 then ⟨x.2, x.1⟩
   else if (⟨x.2, third x.1 x.2⟩ : (_ : α × α) × (α × α)) ∈ φ.chains then ⟨x.2, third x.1 x.2⟩
   else ⟨third x.1 x.2, x.1⟩
 
-/-- `chainPartner φ` is a fixed-point-free involution of the chains of `φ` preserving their end
-result. -/
+/-- {lean}`chainPartner φ` is a fixed-point-free involution of the chains of {lean}`φ` preserving
+their end result. -/
 private theorem chainPartner_spec {x : (_ : α × α) × (α × α)} (hx : x ∈ φ.chains) :
     φ.chainPartner x ∈ φ.chains ∧ φ.chainPartner x ≠ x ∧
       φ.chainPartner (φ.chainPartner x) = x ∧
@@ -349,10 +355,10 @@ open StrandDiagram
 variable {R α : Type*} [CommSemiring R] [LinearOrder α] [Fintype α]
 
 variable (R α) in
-/-- The differential of the strands algebra: on a strand diagram `φ`, the sum of the resolutions of
-the crossings of `φ` that lower the number of crossings by exactly one, extended linearly. For
-`R = ZMod 2` and `α = Fin n` this is the differential of the strands algebra `A(n)` of Lipshitz,
-Ozsváth and Thurston. -/
+/-- The differential of the strands algebra: on a strand diagram $`\varphi`, the sum of the
+resolutions of the crossings of $`\varphi` that lower the number of crossings by exactly one,
+extended linearly. For {forward_lean}`R = ZMod 2` and {forward_lean}`α = Fin n` this is the
+differential of the strands algebra $`A(n)` of Lipshitz, Ozsváth and Thurston. -/
 def differential : StrandsAlgebra R α →ₗ[R] StrandsAlgebra R α :=
   (basis R α).constr R fun φ ↦ ∑ p ∈ φ.resolvableInversions, of (φ.resolve p)
 
@@ -367,8 +373,8 @@ theorem differential_of (φ : StrandDiagram α) :
 theorem differential_idem (s : Finset α) : differential R α (idem s) = 0 := by
   simp [idem_def, differential_of]
 
-/-- The coefficient of `χ` in the differential of `x` is the sum of the coefficients of the
-diagrams having `χ` as the resolution of a resolvable crossing. -/
+/-- The coefficient of {lean}`χ` in the differential of {lean}`x` is the sum of the coefficients of
+the diagrams having {lean}`χ` as the resolution of a resolvable crossing. -/
 theorem repr_differential_apply [Fintype (StrandDiagram α)] (x : StrandsAlgebra R α)
     (χ : StrandDiagram α) :
     (basis R α).repr (differential R α x) χ = ∑ φ, ∑ q : α × α,
@@ -383,7 +389,7 @@ theorem repr_differential_apply [Fintype (StrandDiagram α)] (x : StrandsAlgebra
   rw [← basis_apply, Module.Basis.repr_self, Finsupp.single_apply]
   simp only [eq_comm (a := χ), mul_ite, mul_one, mul_zero]
 
-/-- A sum over the resolvable crossings of `σ` as a sum over all increasing pairs of starting
+/-- A sum over the resolvable crossings of {lean}`σ` as a sum over all increasing pairs of starting
 points. -/
 private theorem sum_resolvableInversions_eq {M : Type*} [AddCommMonoid M] (σ : StrandDiagram α)
     (f : α × α → M) :
@@ -399,8 +405,8 @@ private theorem sum_resolvableInversions_eq {M : Type*} [AddCommMonoid M] (σ : 
   exact ⟨⟨fst_mem_source_of_mem_inversions hp', snd_mem_source_of_mem_inversions hp'⟩,
     (mem_inversions.1 hp').1⟩
 
-/-- When `φ` ends where `ψ` starts, the end points of the strands of `φ` identify the increasing
-pairs of starting points of `φ` with those of `ψ`, after sorting. -/
+/-- When {lean}`φ` ends where {lean}`ψ` starts, the end points of the strands of {lean}`φ` identify
+the increasing pairs of starting points of {lean}`φ` with those of {lean}`ψ`, after sorting. -/
 private theorem sum_filter_lt_source_eq_of_target_eq {M : Type*} [AddCommMonoid M]
     {φ ψ : StrandDiagram α} (hT : φ.target = ψ.source) (f : α × α → M) :
     ∑ q ∈ (ψ.source ×ˢ ψ.source).filter (fun q : α × α ↦ q.1 < q.2), f q =
@@ -445,7 +451,7 @@ private theorem sum_filter_lt_source_eq_of_target_eq {M : Type*} [AddCommMonoid 
     rw [min_apply_min_max, max_apply_min_max, hgg' ht, hgg' ht', min_eq_left htt'.le,
       max_eq_right htt'.le]
 
-/-- **The Leibniz rule for basis elements.** -/
+/-- *The Leibniz rule for basis elements.* -/
 theorem differential_of_mul_of [CharP R 2] (φ ψ : StrandDiagram α) :
     differential R α (of φ * of ψ) =
       differential R α (of φ) * of ψ + of φ * differential R α (of ψ) := by
@@ -514,7 +520,7 @@ theorem differential_of_mul_of [CharP R 2] (φ ψ : StrandDiagram α) :
   · rw [ite_eq_right (by rw [key, eq_false c₁, eq_false c₂]; simp), ite_eq_right c₁,
       ite_eq_right c₂, add_zero]
 
-/-- **The Leibniz rule** for the differential of the strands algebra over a ring of characteristic
+/-- *The Leibniz rule* for the differential of the strands algebra over a ring of characteristic
 two. -/
 theorem differential_mul [CharP R 2] (x y : StrandsAlgebra R α) :
     differential R α (x * y) = differential R α x * y + x * differential R α y := by
@@ -548,7 +554,7 @@ theorem differential_differential_of [CharP R 2] (φ : StrandDiagram α) :
     (fun x hx ↦ (chainPartner_spec hx).2.2.1)
   rw [(chainPartner_spec hx).2.2.2, ← two_smul R, CharTwo.two_eq_zero, zero_smul]
 
-/-- **The differential of the strands algebra squares to zero** over a ring of characteristic two.
+/-- *The differential of the strands algebra squares to zero* over a ring of characteristic two.
 -/
 @[simp]
 theorem differential_differential [CharP R 2] (x : StrandsAlgebra R α) :
@@ -558,8 +564,8 @@ theorem differential_differential [CharP R 2] (x : StrandsAlgebra R α) :
   | add x y hx hy => simp [hx, hy]
   | smul_of r φ => simp [differential_differential_of]
 
-/-- Over a ring of characteristic two, such as `𝔽₂`, the strands algebra with its differential is
-an ungraded differential algebra. -/
+/-- Over a ring of characteristic two, such as $`\mathbb{F}_2`, the strands algebra with its
+differential is an ungraded differential algebra. -/
 theorem isUngradedDGAlgebra_differential {R : Type*} [CommRing R] [CharP R 2] :
     IsUngradedDGAlgebra (differential R α) :=
   ⟨differential_mul, differential_differential⟩

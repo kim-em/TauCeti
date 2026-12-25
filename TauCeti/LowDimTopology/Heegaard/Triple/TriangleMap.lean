@@ -10,60 +10,79 @@ public import TauCeti.Algebra.Polynomial.Coeff.Finsum
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.LowDimTopology.Heegaard.Triple.Grading
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial triangle maps of a Heegaard triple
 
-Let `(Σ, α, β, γ, z)` be a pointed Heegaard triple diagram. Its holomorphic triangle map sends
-`x ⊗ y`, for generators `x ∈ T_α ∩ T_β` and `y ∈ T_β ∩ T_γ`, to the sum over the generators
-`w ∈ T_α ∩ T_γ` and the Whitney triangles `ψ` from `x`, `y` to `w` of Maslov index zero of the
-number of holomorphic representatives of `ψ`, times `U ^ n_z(ψ) w`. The domain of a holomorphic
-triangle is nonnegative. The hat map keeps the triangles with `n_z(ψ) = 0` and sets `U = 0`
-(Ozsváth–Szabó, §8). These maps give the handleslide and isotopy invariance of Heegaard Floer
-homology and the maps induced by cobordisms.
+Let $`(\Sigma, \alpha, \beta, \gamma, z)` be a pointed Heegaard triple diagram. Its holomorphic
+triangle map sends $`x \otimes y`, for generators $`x \in T_{\alpha} \cap T_{\beta}` and
+$`y \in T_{\beta} \cap T_{\gamma}`, to the sum over the generators
+$`w \in T_{\alpha} \cap T_{\gamma}` and the Whitney triangles $`\psi` from $`x`, $`y` to $`w` of
+Maslov index zero of the number of holomorphic representatives of $`\psi`, times $`U^n_z(\psi) w`.
+The domain of a holomorphic triangle is nonnegative. The hat map keeps the triangles with
+$`n_z(\psi) = 0` and sets $`U = 0` (Ozsváth–Szabó, §8). These maps give the handleslide and isotopy
+invariance of Heegaard Floer homology and the maps induced by cobordisms.
 
-This file defines the corresponding counts of **domains**, as
-`TauCeti.HeegaardRegionSystem.hatDifferential` and
-`TauCeti.HeegaardRegionSystem.minusDifferential` do for the differentials, for the incidence data
-`TauCeti.HeegaardTripleRegionSystem` of a triple with region Euler characteristics `χ` and
-Sarkar's Maslov index of triangle domains (`TauCeti.HeegaardTripleRegionSystem.maslovIndex`).
+This file defines the corresponding counts of *domains*, as
+{name (scope := "TauCeti.LowDimTopology.Heegaard.HatDifferential")}`TauCeti.HeegaardRegionSystem.hatDifferential`
+and
+{name (scope := "TauCeti.LowDimTopology.Heegaard.MinusDifferential")}`TauCeti.HeegaardRegionSystem.minusDifferential`
+do for the differentials, for the incidence data {name}`TauCeti.HeegaardTripleRegionSystem` of a
+triple with region Euler characteristics $`\chi` and Sarkar's Maslov index of triangle domains
+({name}`TauCeti.HeegaardTripleRegionSystem.maslovIndex`).
 
-* The domains counted by the hat triangle map from `x` and `y` to `w`,
-  `T.hatTriangleDomains χ x y w`, are the nonnegative triangle domains with these corners, of
-  Maslov index zero and with multiplicity zero at every basepoint; the minus triangle map counts
-  `T.minusTriangleDomains χ x y w`, those with any multiplicities at the basepoints.
-* The coefficient `T.hatTriangleCoefficient χ x y w : ZMod 2` is the number of hat domains modulo
-  two, and `T.minusTriangleCoefficient χ x y w : (ZMod 2)[X]` is the sum of `U ^ n_z(D)`, `U = X`,
-  over the minus domains. Its coefficient of `U ^ k` counts the minus domains with `n_z(D) = k`
-  (`coeff_minusTriangleCoefficient`), and its constant coefficient is the hat coefficient
-  (`coeff_zero_minusTriangleCoefficient`).
-* The **triangle maps** `T.hatTriangleMap χ` and `T.minusTriangleMap χ` are the bilinear maps
-  `CF(α, β) × CF(β, γ) → CF(α, γ)` with these coefficients, over `ZMod 2` and over `(ZMod 2)[X]`.
-  When the counts are finite, setting `U = 0` turns the minus map into the hat map
-  (`mapRange_constantCoeff_minusTriangleMap`).
+* The domains counted by the hat triangle map from $`x` and $`y` to $`w`,
+  $`\operatorname{hatTriangleDomains}(T, \chi, x, y, w)`, are the nonnegative triangle domains with
+  these corners, of Maslov index zero and with multiplicity zero at every basepoint; the minus
+  triangle map counts $`\operatorname{minusTriangleDomains}(T, \chi, x, y, w)`, those with any
+  multiplicities at the basepoints.
+* The coefficient
+  $`\operatorname{hatTriangleCoefficient}(T, \chi, x, y, w) \in \operatorname{ZMod} 2` is the number
+  of hat domains modulo two, and
+  $`\operatorname{minusTriangleCoefficient}(T, \chi, x, y, w) \in (\operatorname{ZMod} 2)[X]` is the
+  sum of $`U^n_z(D)`, $`U = X`, over the minus domains. Its coefficient of $`U^k` counts the minus
+  domains with $`n_z(D) = k`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_minusTriangleCoefficient)}`coeff_minusTriangleCoefficient`),
+  and its constant coefficient is the hat coefficient
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_zero_minusTriangleCoefficient)}`coeff_zero_minusTriangleCoefficient`).
+* The *triangle maps* $`\operatorname{hatTriangleMap}(T, \chi)` and
+  $`\operatorname{minusTriangleMap}(T, \chi)` are the bilinear maps
+  $`\operatorname{CF}(\alpha, \beta) \times \operatorname{CF}(\beta, \gamma) \to \operatorname{CF}(\alpha, \gamma)`
+  with these coefficients, over {lean}`ZMod 2` and over $`(\operatorname{ZMod} 2)[X]`. When the
+  counts are finite, setting $`U = 0` turns the minus map into the hat map
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.mapRange_constantCoeff_minusTriangleMap)}`mapRange_constantCoeff_minusTriangleMap`).
 
-**Finiteness.** Two triangle domains with the same corners and basepoint multiplicities differ by
-a triply periodic domain (`IsTriangleDomain.sub_mem_triplyPeriodicDomains_iff`). The admissibility
-conditions of triples control the sums of doubly periodic domains, which on a geometric triple
-are the differences of triangle classes in one spin^c structure of the four-manifold `X_{αβγ}`.
-So when every triply periodic domain is a sum of doubly periodic domains, as for the push-off
-triple of `TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Torus`, the counts are finite: the hat
-count under weak admissibility (`WeaklyAdmissibleAt.finite_hatTriangleDomains`), and the minus
-count of a singly pointed triple under strong admissibility, which also controls the copies of the
-whole surface by which minus domains can differ (`StronglyAdmissible.finite_minusTriangleDomains`).
-Otherwise the counts may be infinite, and the coefficients are `0` by the convention of
-`Set.ncard` and `finsum`.
+*Finiteness.* Two triangle domains with the same corners and basepoint multiplicities differ by a
+triply periodic domain
+({name (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.sub_mem_triplyPeriodicDomains_iff)}`IsTriangleDomain.sub_mem_triplyPeriodicDomains_iff`).
+The admissibility conditions of triples control the sums of doubly periodic domains, which on a
+geometric triple are the differences of triangle classes in one spin^c structure of the
+four-manifold $`X_{\alpha\beta\gamma}`. So when every triply periodic domain is a sum of doubly
+periodic domains, as for the push-off triple of
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Torus`, the counts are finite: the
+hat count under weak admissibility
+({forward (full := TauCeti.HeegaardTripleRegionSystem.WeaklyAdmissibleAt.finite_hatTriangleDomains)}`WeaklyAdmissibleAt.finite_hatTriangleDomains`),
+and the minus count of a singly pointed triple under strong admissibility, which also controls the
+copies of the whole surface by which minus domains can differ
+({forward (full := TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains)}`StronglyAdmissible.finite_minusTriangleDomains`).
+Otherwise the counts may be infinite, and the coefficients are $`0` by the convention of
+{name}`Set.ncard` and {name}`finsum`.
 
-**Gradings.** For Maslov gradings of the three diagrams, a counted domain `D` contributes the term
-`U ^ n_z(D) w` of degree `gr(w) - 2 n_z(D)` to the image of `x ⊗ y`, so that the map has degree
-`gr(w) - 2 n_z(D) - gr(x) - gr(y)` on it, its grading shift
-(`TauCeti.HeegaardTripleRegionSystem.gradingShift`). When every triply periodic domain is a sum
-of doubly periodic domains, these degrees agree for two counted domains whose corners are joined
-by disk domains `D₁`, `D₂`, `D₃`: for the hat map when the multiplicities of `D₁ + D₂ + D₃` vanish
-at every basepoint (`sub_sub_eq_of_hatTriangleCoefficient_ne_zero`), and for the minus map of a
-singly pointed triple, at terms `U ^ k w` and `U ^ k' w'`, when the total basepoint multiplicity of
-`D₁ + D₂ + D₃` is `k - k'` (`sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero`). In this sense
-the triangle maps are homogeneous.
+*Gradings.* For Maslov gradings of the three diagrams, a counted domain $`D` contributes the term
+$`U^n_z(D) w` of degree $`gr(w) - 2 n_z(D)` to the image of $`x \otimes y`, so that the map has
+degree $`gr(w) - 2 n_z(D) - gr(x) - gr(y)` on it, its grading shift
+({name}`TauCeti.HeegaardTripleRegionSystem.gradingShift`). When every triply periodic domain is a
+sum of doubly periodic domains, these degrees agree for two counted domains whose corners are joined
+by disk domains $`D_1`, $`D_2`, $`D_3`: for the hat map when the multiplicities of
+$`D_1 + D_2 + D_3` vanish at every basepoint
+({forward (full := TauCeti.HeegaardTripleRegionSystem.sub_sub_eq_of_hatTriangleCoefficient_ne_zero)}`sub_sub_eq_of_hatTriangleCoefficient_ne_zero`),
+and for the minus map of a singly pointed triple, at terms $`U^k w` and $`U^{k'} w'`, when the total
+basepoint multiplicity of $`D_1 + D_2 + D_3` is $`k - k'`
+({forward (full := TauCeti.HeegaardTripleRegionSystem.sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero)}`sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero`).
+In this sense the triangle maps are homogeneous.
 
 As for the differentials, these are counts of domains, not of holomorphic triangles. They agree
 with the holomorphic counts when, for instance, every counted domain carries exactly one
@@ -72,36 +91,52 @@ formalized here, and neither is the statement that the maps are chain maps.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `hatTriangleDomains`, `minusTriangleDomains`: the counted triangle domains.
-* `hatTriangleCoefficient`, `minusTriangleCoefficient`: their counts.
-* `hatTriangleMap`, `minusTriangleMap`: the bilinear triangle maps with these coefficients.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleDomains)}`hatTriangleDomains`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains)}`minusTriangleDomains`:
+  the counted triangle domains.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient)}`hatTriangleCoefficient`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleCoefficient)}`minusTriangleCoefficient`:
+  their counts.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleMap)}`hatTriangleMap`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleMap)}`minusTriangleMap`: the
+  bilinear triangle maps with these coefficients.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `WeaklyAdmissibleAt.finite_hatTriangleDomains`, `WeaklyAdmissible.finite_hatTriangleDomains`
-  and `StronglyAdmissible.finite_minusTriangleDomains`: finiteness of the counts.
-* `hatTriangleCoefficient_eq_one_iff_of_triplyPeriodicDomains_eq_bot`: without nonzero triply
-  periodic domains, a hat coefficient is `1` exactly when a domain is counted.
-* `coeff_minusTriangleCoefficient` and `coeff_zero_minusTriangleCoefficient`: the coefficients of
-  the minus count.
-* `hatTriangleMap_single_single_apply`, `minusTriangleMap_single_single_apply`: the matrix
-  coefficients of the triangle maps.
-* `mapRange_constantCoeff_minusTriangleMap`: setting `U = 0` gives the hat triangle map.
-* `sub_sub_eq_of_hatTriangleCoefficient_ne_zero` and
-  `sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero`: homogeneity of the triangle maps.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.WeaklyAdmissibleAt.finite_hatTriangleDomains)}`WeaklyAdmissibleAt.finite_hatTriangleDomains`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.WeaklyAdmissible.finite_hatTriangleDomains)}`WeaklyAdmissible.finite_hatTriangleDomains`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_minusTriangleDomains)}`StronglyAdmissible.finite_minusTriangleDomains`:
+  finiteness of the counts.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient_eq_one_iff_of_triplyPeriodicDomains_eq_bot)}`hatTriangleCoefficient_eq_one_iff_of_triplyPeriodicDomains_eq_bot`:
+  without nonzero triply periodic domains, a hat coefficient is $`1` exactly when a domain is
+  counted.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_minusTriangleCoefficient)}`coeff_minusTriangleCoefficient`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_zero_minusTriangleCoefficient)}`coeff_zero_minusTriangleCoefficient`:
+  the coefficients of the minus count.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleMap_single_single_apply)}`hatTriangleMap_single_single_apply`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_single_single_apply)}`minusTriangleMap_single_single_apply`:
+  the matrix coefficients of the triangle maps.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.mapRange_constantCoeff_minusTriangleMap)}`mapRange_constantCoeff_minusTriangleMap`:
+  setting $`U = 0` gives the hat triangle map.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.sub_sub_eq_of_hatTriangleCoefficient_ne_zero)}`sub_sub_eq_of_hatTriangleCoefficient_ne_zero`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero)}`sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero`:
+  homogeneity of the triangle maps.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8 (Heegaard triples, the triangle
-  maps `F̂` and `F⁻` and the finiteness of their counts in Lemmas 8.9–8.11) and §9
+  maps $`\hat{F}` and $`F^-` and the finiteness of their counts in Lemmas 8.9–8.11) and §9
   (handleslide invariance through the triangle maps).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), for the domains of Whitney triangles
   and their Maslov index.
 -/
@@ -121,19 +156,21 @@ variable {n : ℕ} {PointAB PointBC PointAC Region Basepoint : Type*}
 section Domains
 
 variable (T) in
-/-- The domains counted by the hat triangle map from the generators `x ∈ T_α ∩ T_β` and
-`y ∈ T_β ∩ T_γ` to `w ∈ T_α ∩ T_γ`: the nonnegative triangle domains with corners `x`, `y`, `w`,
-with multiplicity zero at every basepoint and Sarkar's Maslov index zero, for the region Euler
-characteristics `χ`. -/
+/-- The domains counted by the hat triangle map from the generators
+$`x \in T_{\alpha} \cap T_{\beta}` and $`y \in T_{\beta} \cap T_{\gamma}` to
+$`w \in T_{\alpha} \cap T_{\gamma}`: the nonnegative triangle domains with corners {lean}`x`,
+{lean}`y`, {lean}`w`, with multiplicity zero at every basepoint and Sarkar's Maslov index zero, for
+the region Euler characteristics {lean}`χ`. -/
 def hatTriangleDomains (χ : Region → ℤ) (x : T.alphaBeta.Generator) (y : T.betaGamma.Generator)
     (w : T.alphaGamma.Generator) : Set (Region → ℤ) :=
   {D | T.IsTriangleDomain x y w D ∧ (∀ z, D (T.basepoint z) = 0) ∧ 0 ≤ D ∧
     T.maslovIndex χ x w D = 0}
 
 variable (T) in
-/-- The domains counted by the minus triangle map from the generators `x ∈ T_α ∩ T_β` and
-`y ∈ T_β ∩ T_γ` to `w ∈ T_α ∩ T_γ`: the nonnegative triangle domains with corners `x`, `y`, `w`
-and Sarkar's Maslov index zero, with any multiplicities at the basepoints. -/
+/-- The domains counted by the minus triangle map from the generators
+$`x \in T_{\alpha} \cap T_{\beta}` and $`y \in T_{\beta} \cap T_{\gamma}` to
+$`w \in T_{\alpha} \cap T_{\gamma}`: the nonnegative triangle domains with corners {lean}`x`,
+{lean}`y`, {lean}`w` and Sarkar's Maslov index zero, with any multiplicities at the basepoints. -/
 def minusTriangleDomains (χ : Region → ℤ) (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator) : Set (Region → ℤ) :=
   {D | T.IsTriangleDomain x y w D ∧ 0 ≤ D ∧ T.maslovIndex χ x w D = 0}
@@ -170,8 +207,8 @@ theorem basepoint_nonneg_of_mem_minusTriangleDomains (hD : D ∈ T.minusTriangle
     (z : Basepoint) : 0 ≤ D (T.basepoint z) :=
   hD.2.1 _
 
-/-- A domain counted by the hat triangle map of `T` avoids all the basepoints, so it is counted by
-the hat triangle map of the triple that keeps only some of them. -/
+/-- A domain counted by the hat triangle map of {lean}`T` avoids all the basepoints, so it is
+counted by the hat triangle map of the triple that keeps only some of them. -/
 theorem hatTriangleDomains_subset_hatTriangleDomains_withBasepoints {W : Type*}
     (ι : W → Basepoint) (χ : Region → ℤ) (x : T.alphaBeta.Generator) (y : T.betaGamma.Generator)
     (w : T.alphaGamma.Generator) :
@@ -202,9 +239,10 @@ theorem subsingleton_hatTriangleDomains_of_triplyPeriodicDomains_eq_bot
   rw [hP, AddSubgroup.mem_bot, sub_eq_zero] at h
   exact h.symm
 
-/-- **Finiteness of the hat count.** If every triply periodic domain is a sum of doubly periodic
-domains and the triple is weakly admissible at some triangle domain `E` with corners `x`, `y`, `w`,
-then only finitely many domains are counted by the hat triangle map from `x` and `y` to `w`. -/
+/-- *Finiteness of the hat count.* If every triply periodic domain is a sum of doubly periodic
+domains and the triple is weakly admissible at some triangle domain {lean}`E` with corners
+{lean}`x`, {lean}`y`, {lean}`w`, then only finitely many domains are counted by the hat triangle map
+from {lean}`x` and {lean}`y` to {lean}`w`. -/
 theorem WeaklyAdmissibleAt.finite_hatTriangleDomains
     (hle : T.triplyPeriodicDomains ≤ T.doublyPeriodicDomains) (hT : T.WeaklyAdmissibleAt χ x w E)
     (hE : T.IsTriangleDomain x y w E) : (T.hatTriangleDomains χ x y w).Finite := by
@@ -217,7 +255,7 @@ theorem WeaklyAdmissibleAt.finite_hatTriangleDomains
   exact ⟨hD0, hD₀.sub_mem_doublyPeriodicDomains_of_triplyPeriodicDomains_le hle hD
     fun z => by rw [hz z, hz₀ z], hμ⟩
 
-/-- **Finiteness of the hat count in a weakly admissible triple.** If the triple is weakly
+/-- *Finiteness of the hat count in a weakly admissible triple.* If the triple is weakly
 admissible and every triply periodic domain is a sum of doubly periodic domains, then only
 finitely many domains are counted by the hat triangle map between any generators. -/
 theorem WeaklyAdmissible.finite_hatTriangleDomains (hT : T.WeaklyAdmissible)
@@ -229,10 +267,11 @@ theorem WeaklyAdmissible.finite_hatTriangleDomains (hT : T.WeaklyAdmissible)
     exact Set.finite_empty
   exact (hT.weaklyAdmissibleAt χ x w D₀).finite_hatTriangleDomains hle hD₀
 
-/-- **Finiteness of the minus count.** If a singly pointed triple on a closed surface of genus `n`
-is strongly admissible at some triangle domain `E` with corners `x`, `y`, `w`, and every triply
-periodic domain is a sum of doubly periodic domains, then only finitely many domains are counted
-by the minus triangle map from `x` and `y` to `w`, whatever their basepoint multiplicity. -/
+/-- *Finiteness of the minus count.* If a singly pointed triple on a closed surface of genus
+{lean}`n` is strongly admissible at some triangle domain {lean}`E` with corners {lean}`x`,
+{lean}`y`, {lean}`w`, and every triply periodic domain is a sum of doubly periodic domains, then
+only finitely many domains are counted by the minus triangle map from {lean}`x` and {lean}`y` to
+{lean}`w`, whatever their basepoint multiplicity. -/
 theorem StronglyAdmissible.finite_minusTriangleDomains [Subsingleton Basepoint]
     (hχ : ∑ r, χ r - Fintype.card PointAB - Fintype.card PointBC - Fintype.card PointAC =
       2 - 2 * (n : ℤ))
@@ -254,11 +293,12 @@ section Hat
 section Coefficient
 
 variable (T) in
-/-- The coefficient of `w` in the image of `x ⊗ y` under the hat triangle map: the number, modulo
-two, of nonnegative triangle domains with corners `x`, `y`, `w`, Maslov index zero and multiplicity
-zero at every basepoint. This is meaningful when the set `T.hatTriangleDomains χ x y w` of these
-domains is finite (`WeaklyAdmissibleAt.finite_hatTriangleDomains`); for an infinite set the
-coefficient is `0`. -/
+/-- The coefficient of {lean}`w` in the image of $`x \otimes y` under the hat triangle map: the
+number, modulo two, of nonnegative triangle domains with corners {lean}`x`, {lean}`y`, {lean}`w`,
+Maslov index zero and multiplicity zero at every basepoint. This is meaningful when the set
+{lean}`T.hatTriangleDomains χ x y w` of these domains is finite
+({name}`WeaklyAdmissibleAt.finite_hatTriangleDomains`); for an infinite set the coefficient is $`0`.
+-/
 noncomputable def hatTriangleCoefficient (χ : Region → ℤ) (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator) : ZMod 2 :=
   (T.hatTriangleDomains χ x y w).ncard
@@ -281,7 +321,7 @@ theorem nonempty_hatTriangleDomains_of_hatTriangleCoefficient_ne_zero
   Set.ne_empty_iff_nonempty.mp fun he =>
     h (hatTriangleCoefficient_eq_zero_of_hatTriangleDomains_eq_empty he)
 
-/-- Without nonzero triply periodic domains, a hat triangle coefficient is `1` exactly when some
+/-- Without nonzero triply periodic domains, a hat triangle coefficient is $`1` exactly when some
 domain is counted. -/
 theorem hatTriangleCoefficient_eq_one_iff_of_triplyPeriodicDomains_eq_bot
     (hP : T.triplyPeriodicDomains = ⊥) :
@@ -297,11 +337,13 @@ end Coefficient
 section Map
 
 variable (T) in
-/-- The hat triangle map of a Heegaard triple with region Euler characteristics `χ`: the
-`ZMod 2`-bilinear map `CF(α, β) × CF(β, γ) → CF(α, γ)` on the free modules on generators whose
-coefficient of `w` on `x ⊗ y` is the number, modulo two, of nonnegative triangle domains with
-corners `x`, `y`, `w`, Maslov index zero and multiplicity zero at every basepoint
-(`TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient`). -/
+/-- The hat triangle map of a Heegaard triple with region Euler characteristics {lean}`χ`: the
+{lean}`ZMod 2`-bilinear map
+$`\operatorname{CF}(\alpha, \beta) \times \operatorname{CF}(\beta, \gamma) \to \operatorname{CF}(\alpha, \gamma)`
+on the free modules on generators whose coefficient of $`w` on $`x \otimes y` is the number, modulo
+two, of nonnegative triangle domains with corners $`x`, $`y`, $`w`, Maslov index zero and
+multiplicity zero at every basepoint
+({name}`TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient`). -/
 noncomputable def hatTriangleMap (χ : Region → ℤ) :
     (T.alphaBeta.Generator →₀ ZMod 2) →ₗ[ZMod 2] (T.betaGamma.Generator →₀ ZMod 2) →ₗ[ZMod 2]
       T.alphaGamma.Generator →₀ ZMod 2 :=
@@ -317,7 +359,7 @@ theorem hatTriangleMap_def (χ : Region → ℤ) :
 variable {χ : Region → ℤ}
 
 /-- The matrix coefficients of the hat triangle map are the counts
-`TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient`. -/
+{name}`TauCeti.HeegaardTripleRegionSystem.hatTriangleCoefficient`. -/
 @[simp]
 theorem hatTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator) (a b : ZMod 2) :
@@ -325,7 +367,7 @@ theorem hatTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
       a * b * T.hatTriangleCoefficient χ x y w :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_single_single_apply _ x y w a b
 
-/-- The coefficient of `w` in the image of a pair of chains under the hat triangle map. -/
+/-- The coefficient of {lean}`w` in the image of a pair of chains under the hat triangle map. -/
 theorem hatTriangleMap_apply (c : T.alphaBeta.Generator →₀ ZMod 2)
     (d : T.betaGamma.Generator →₀ ZMod 2) (w : T.alphaGamma.Generator) :
     T.hatTriangleMap χ c d w =
@@ -337,8 +379,8 @@ theorem hatTriangleMap_eq_zero_iff :
     T.hatTriangleMap χ = 0 ↔ ∀ x y w, T.hatTriangleCoefficient χ x y w = 0 :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- The hat triangle map sends chains supported on `s` and on `t` to a chain supported on `u` when
-no nonzero coefficient from `s × t` leads out of `u`. -/
+/-- The hat triangle map sends chains supported on {lean}`s` and on {lean}`t` to a chain supported
+on {lean}`u` when no nonzero coefficient from $`s \times t` leads out of {lean}`u`. -/
 theorem hatTriangleMap_mem_supported {s : Set T.alphaBeta.Generator}
     {t : Set T.betaGamma.Generator} {u : Set T.alphaGamma.Generator}
     (h : ∀ x ∈ s, ∀ y ∈ t, ∀ w, T.hatTriangleCoefficient χ x y w ≠ 0 → w ∈ u)
@@ -364,11 +406,12 @@ variable [Fintype Basepoint]
 section Coefficient
 
 variable (T) in
-/-- The coefficient of `w` in the image of `x ⊗ y` under the minus triangle map: the sum of
-`U ^ n_z(D)`, with `U = X`, over the nonnegative triangle domains `D` with corners `x`, `y`, `w`
-and Maslov index zero, where `n_z(D)` is the total multiplicity of `D` at the basepoints. This is
-meaningful when the set `T.minusTriangleDomains χ x y w` of these domains is finite
-(`StronglyAdmissible.finite_minusTriangleDomains`); for an infinite set the coefficient is `0`. -/
+/-- The coefficient of {lean}`w` in the image of $`x \otimes y` under the minus triangle map: the
+sum of $`U^n_z(D)`, with $`U = X`, over the nonnegative triangle domains $`D` with corners
+{lean}`x`, {lean}`y`, {lean}`w` and Maslov index zero, where $`n_z(D)` is the total multiplicity of
+$`D` at the basepoints. This is meaningful when the set {lean}`T.minusTriangleDomains χ x y w` of
+these domains is finite ({name}`StronglyAdmissible.finite_minusTriangleDomains`); for an infinite
+set the coefficient is $`0`. -/
 noncomputable def minusTriangleCoefficient (χ : Region → ℤ) (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator) : (ZMod 2)[X] :=
   ∑ᶠ D ∈ T.minusTriangleDomains χ x y w, X ^ (∑ z, D (T.basepoint z)).toNat
@@ -391,8 +434,8 @@ theorem minusTriangleCoefficient_eq_sum (hfin : (T.minusTriangleDomains χ x y w
       ∑ D ∈ hfin.toFinset, X ^ (∑ z, D (T.basepoint z)).toNat :=
   finsum_mem_eq_finite_toFinset_sum _ hfin
 
-/-- The coefficient of `U ^ k` in the minus triangle coefficient is the number, modulo two, of
-counted domains with total multiplicity `k` at the basepoints. -/
+/-- The coefficient of $`U^k` in the minus triangle coefficient is the number, modulo two, of
+counted domains with total multiplicity {lean}`k` at the basepoints. -/
 theorem coeff_minusTriangleCoefficient (hfin : (T.minusTriangleDomains χ x y w).Finite) (k : ℕ) :
     (T.minusTriangleCoefficient χ x y w).coeff k =
       {D ∈ T.minusTriangleDomains χ x y w | ∑ z, D (T.basepoint z) = k}.ncard :=
@@ -407,7 +450,7 @@ theorem coeff_zero_minusTriangleCoefficient (hfin : (T.minusTriangleDomains χ x
   exact coeff_zero_finsum_mem_X_pow_sum_toNat hfin _
     fun _ hD => basepoint_nonneg_of_mem_minusTriangleDomains hD
 
-/-- When infinitely many domains are counted, the minus triangle coefficient is `0`. -/
+/-- When infinitely many domains are counted, the minus triangle coefficient is $`0`. -/
 theorem minusTriangleCoefficient_eq_zero_of_infinite
     (h : (T.minusTriangleDomains χ x y w).Infinite) : T.minusTriangleCoefficient χ x y w = 0 :=
   finsum_mem_X_pow_eq_zero_of_infinite h _
@@ -417,8 +460,8 @@ theorem minusTriangleCoefficient_eq_zero_of_minusTriangleDomains_eq_empty
     (h : T.minusTriangleDomains χ x y w = ∅) : T.minusTriangleCoefficient χ x y w = 0 := by
   simp [minusTriangleCoefficient_def, h]
 
-/-- A nonzero coefficient of `U ^ k` in the minus triangle coefficient comes from a counted domain
-with total multiplicity `k` at the basepoints. -/
+/-- A nonzero coefficient of $`U^k` in the minus triangle coefficient comes from a counted domain
+with total multiplicity {lean}`k` at the basepoints. -/
 theorem exists_mem_minusTriangleDomains_of_coeff_minusTriangleCoefficient_ne_zero {k : ℕ}
     (h : (T.minusTriangleCoefficient χ x y w).coeff k ≠ 0) :
     ∃ D ∈ T.minusTriangleDomains χ x y w, ∑ z, D (T.basepoint z) = k :=
@@ -430,11 +473,13 @@ end Coefficient
 section Map
 
 variable (T) in
-/-- The minus triangle map of a Heegaard triple with region Euler characteristics `χ`: the
-`(ZMod 2)[X]`-bilinear map `CF⁻(α, β) × CF⁻(β, γ) → CF⁻(α, γ)` on the free `(ZMod 2)[X]`-modules
-on generators whose coefficient of `w` on `x ⊗ y` is the sum of `U ^ n_z(D)`, with `U = X`, over the
-nonnegative triangle domains `D` with corners `x`, `y`, `w` and Maslov index zero
-(`TauCeti.HeegaardTripleRegionSystem.minusTriangleCoefficient`). -/
+/-- The minus triangle map of a Heegaard triple with region Euler characteristics {lean}`χ`: the
+{lean}`(ZMod 2)[X]`-bilinear map
+$`\operatorname{CF}^-(\alpha, \beta) \times \operatorname{CF}^-(\beta, \gamma) \to \operatorname{CF}^-(\alpha, \gamma)`
+on the free {lean}`(ZMod 2)[X]`-modules on generators whose coefficient of $`w` on $`x \otimes y` is
+the sum of $`U^n_z(D)`, with $`U = X`, over the nonnegative triangle domains $`D` with corners $`x`,
+$`y`, $`w` and Maslov index zero
+({name}`TauCeti.HeegaardTripleRegionSystem.minusTriangleCoefficient`). -/
 noncomputable def minusTriangleMap (χ : Region → ℤ) :
     (T.alphaBeta.Generator →₀ (ZMod 2)[X]) →ₗ[(ZMod 2)[X]]
       (T.betaGamma.Generator →₀ (ZMod 2)[X]) →ₗ[(ZMod 2)[X]]
@@ -451,7 +496,7 @@ theorem minusTriangleMap_def (χ : Region → ℤ) :
 variable {χ : Region → ℤ}
 
 /-- The matrix coefficients of the minus triangle map are the polynomials
-`TauCeti.HeegaardTripleRegionSystem.minusTriangleCoefficient`. -/
+{name}`TauCeti.HeegaardTripleRegionSystem.minusTriangleCoefficient`. -/
 @[simp]
 theorem minusTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator) (a b : (ZMod 2)[X]) :
@@ -459,7 +504,7 @@ theorem minusTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
       a * b * T.minusTriangleCoefficient χ x y w :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_single_single_apply _ x y w a b
 
-/-- The coefficient of `w` in the image of a pair of chains under the minus triangle map. -/
+/-- The coefficient of {lean}`w` in the image of a pair of chains under the minus triangle map. -/
 theorem minusTriangleMap_apply (c : T.alphaBeta.Generator →₀ (ZMod 2)[X])
     (d : T.betaGamma.Generator →₀ (ZMod 2)[X]) (w : T.alphaGamma.Generator) :
     T.minusTriangleMap χ c d w =
@@ -471,8 +516,8 @@ theorem minusTriangleMap_eq_zero_iff :
     T.minusTriangleMap χ = 0 ↔ ∀ x y w, T.minusTriangleCoefficient χ x y w = 0 :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- **Setting `U = 0` gives the hat triangle map.** When the counts are finite, reducing the
-coefficients of chains modulo `U` (taking constant coefficients) intertwines the minus triangle map
+/-- *Setting $`U = 0` gives the hat triangle map.* When the counts are finite, reducing the
+coefficients of chains modulo $`U` (taking constant coefficients) intertwines the minus triangle map
 with the hat triangle map. -/
 theorem mapRange_constantCoeff_minusTriangleMap
     (hfin : ∀ x y w, (T.minusTriangleDomains χ x y w).Finite)
@@ -500,12 +545,13 @@ variable [Fintype Basepoint] {χ : Region → ℤ} {grAB : T.alphaBeta.Generator
   {x x' : T.alphaBeta.Generator} {y y' : T.betaGamma.Generator} {w w' : T.alphaGamma.Generator}
   {D₁ D₂ D₃ E E' : Region → ℤ}
 
-/-- **Homogeneity on counted domains.** For Maslov gradings of the three diagrams, when every
-triply periodic domain is a sum of doubly periodic domains, two triangle domains `E` with corners
-`x`, `y`, `w` and `E'` with corners `x'`, `y'`, `w'`, both of Maslov index zero, contribute terms of
-the same degree `gr(w) - 2 n_z(E) - gr(x) - gr(y)` to the triangle maps, provided their corners are
-joined by disk domains `D₁` from `x` to `x'`, `D₂` from `y` to `y'` and `D₃` from `w'` to `w` whose
-basepoint multiplicities make up the difference of those of `E` and `E'`. -/
+/-- *Homogeneity on counted domains.* For Maslov gradings of the three diagrams, when every triply
+periodic domain is a sum of doubly periodic domains, two triangle domains {lean}`E` with corners
+{lean}`x`, {lean}`y`, {lean}`w` and {lean}`E'` with corners {lean}`x'`, {lean}`y'`, {lean}`w'`, both
+of Maslov index zero, contribute terms of the same degree $`gr(w) - 2 n_z(E) - gr(x) - gr(y)` to the
+triangle maps, provided their corners are joined by disk domains {lean}`D₁` from {lean}`x` to
+{lean}`x'`, {lean}`D₂` from {lean}`y` to {lean}`y'` and {lean}`D₃` from {lean}`w'` to {lean}`w`
+whose basepoint multiplicities make up the difference of those of {lean}`E` and {lean}`E'`. -/
 theorem IsTriangleDomain.sub_sub_eq_of_triplyPeriodicDomains_le
     (hle : T.triplyPeriodicDomains ≤ T.doublyPeriodicDomains)
     (hAB : T.IsAlphaBetaMaslovGrading χ grAB) (hBC : T.IsBetaGammaMaslovGrading χ grBC)
@@ -530,11 +576,12 @@ private theorem sum_add_add_add_apply_basepoint (D₁ D₂ E' D₃ : Region → 
       ∑ z, D₂ (T.basepoint z) + ∑ z, E' (T.basepoint z) + ∑ z, D₃ (T.basepoint z) := by
   simp only [Pi.add_apply, Finset.sum_add_distrib]
 
-/-- **Homogeneity of the hat triangle map.** For Maslov gradings of the three diagrams, when every
+/-- *Homogeneity of the hat triangle map.* For Maslov gradings of the three diagrams, when every
 triply periodic domain is a sum of doubly periodic domains, two nonzero coefficients of the hat
-triangle map, on `x ⊗ y` at `w` and on `x' ⊗ y'` at `w'`, have the same degree
-`gr(w) - gr(x) - gr(y)`, provided the corners are joined by disk domains `D₁` from `x` to `x'`, `D₂`
-from `y` to `y'` and `D₃` from `w'` to `w` whose multiplicities add up to zero at every
+triangle map, on $`x \otimes y` at {lean}`w` and on $`x' \otimes y'` at {lean}`w'`, have the same
+degree $`\operatorname{gr}(w) - \operatorname{gr}(x) - \operatorname{gr}(y)`, provided the corners
+are joined by disk domains {lean}`D₁` from {lean}`x` to {lean}`x'`, {lean}`D₂` from {lean}`y` to
+{lean}`y'` and {lean}`D₃` from {lean}`w'` to {lean}`w` whose multiplicities add up to zero at every
 basepoint. -/
 theorem sub_sub_eq_of_hatTriangleCoefficient_ne_zero
     (hle : T.triplyPeriodicDomains ≤ T.doublyPeriodicDomains)
@@ -551,12 +598,14 @@ theorem sub_sub_eq_of_hatTriangleCoefficient_ne_zero
     (fun z => by simp only [Pi.add_apply, hzE z, hzE' z]; linarith [hz z]) hμ hμ'
   simpa [hzE, hzE'] using this
 
-/-- **Homogeneity of the minus triangle map.** For Maslov gradings of the three diagrams, when
-every triply periodic domain is a sum of doubly periodic domains, a nonzero term `U ^ k w` of the
-image of `x ⊗ y` and a nonzero term `U ^ k' w'` of the image of `x' ⊗ y'` under the minus triangle
-map have the same degree relative to their sources, `gr(w) - 2 k - gr(x) - gr(y)`, provided the
-corners are joined by disk domains `D₁` from `x` to `x'`, `D₂` from `y` to `y'` and `D₃` from `w'`
-to `w` whose total multiplicity at the basepoints is `k - k'`, in a singly pointed triple. -/
+/-- *Homogeneity of the minus triangle map.* For Maslov gradings of the three diagrams, when every
+triply periodic domain is a sum of doubly periodic domains, a nonzero term $`U^k w` of the image of
+$`x \otimes y` and a nonzero term $`U^{k'} w'` of the image of $`x' \otimes y'` under the minus
+triangle map have the same degree relative to their sources,
+$`\operatorname{gr}(w) - 2 k - \operatorname{gr}(x) - \operatorname{gr}(y)`, provided the corners
+are joined by disk domains {lean}`D₁` from {lean}`x` to {lean}`x'`, {lean}`D₂` from {lean}`y` to
+{lean}`y'` and {lean}`D₃` from {lean}`w'` to {lean}`w` whose total multiplicity at the basepoints is
+$`k - k'`, in a singly pointed triple. -/
 theorem sub_sub_eq_of_coeff_minusTriangleCoefficient_ne_zero [Subsingleton Basepoint] {k k' : ℕ}
     (hle : T.triplyPeriodicDomains ≤ T.doublyPeriodicDomains)
     (hAB : T.IsAlphaBetaMaslovGrading χ grAB) (hBC : T.IsBetaGammaMaslovGrading χ grBC)

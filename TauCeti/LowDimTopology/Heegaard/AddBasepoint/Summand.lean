@@ -7,71 +7,77 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adding a basepoint, curve homology and the `ε`-classes
+# Adding a basepoint, curve homology and the $`\varepsilon`-classes
 
-Adding a basepoint (`TauCeti.HeegaardRegionSystem.addBasepoint`) draws a small `α`-circle and a
-small `β`-circle inside a region `r₀`, meeting in two new points. Geometrically it does not
-change the three-manifold `Y` presented by the diagram. This file shows that on the incidence data
-it does not change the group `TauCeti.HeegaardRegionSystem.CurveHomology` in which the classes
-`ε(x, y)` live (for an actual diagram, the image of `H₁(α ∪ β)` in `H₁(Y; ℤ)`), nor the classes
-themselves.
+Adding a basepoint ({name}`TauCeti.HeegaardRegionSystem.addBasepoint`) draws a small
+$`\alpha`-circle and a small $`\beta`-circle inside a region $`r_0`, meeting in two new points.
+Geometrically it does not change the three-manifold $`Y` presented by the diagram. This file shows
+that on the incidence data it does not change the group
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology` in which the classes $`\varepsilon(x, y)` live
+(for an actual diagram, the image of $`H_1(\alpha \cup \beta)` in $`H_1(Y; \mathbb{Z})`), nor the
+classes themselves.
 
-**Curve homology.** Extending a `1`-chain on `α ∪ β` by zero on the four new arcs
-(`TauCeti.HeegaardRegionSystem.inlChain`) keeps its boundary, so it carries cycles to cycles.
+*Curve homology.* Extending a $`1`-chain on $`\alpha \cup \beta` by zero on the four new arcs
+({name}`TauCeti.HeegaardRegionSystem.inlChain`) keeps its boundary, so it carries cycles to cycles.
 It carries relations to relations and reflects them: a domain of the new diagram restricts to a
-domain of the old one with the old boundary on the old arcs, and a domain of the old diagram
-extends to the new one by filling the disc enclosed by the new circles with the multiplicity of
-`r₀` (`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_addBasepoint_iff`). Every cycle of
+domain of the old one with the old boundary on the old arcs, and a domain of the old diagram extends
+to the new one by filling the disc enclosed by the new circles with the multiplicity of $`r_0`
+({forward}`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_addBasepoint_iff`). Every cycle of
 the new diagram is homologous to the extension of its restriction to the old arcs: the difference
-lies on the new circles, and a multiple of the boundary of the `α`-crescent, the region inside
-the new `α`-circle only, makes it constant on each of them, a combination of whole curves
-(`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_arcRelations_addBasepoint`). So extension by zero
-identifies the two curve homology groups
-(`TauCeti.HeegaardRegionSystem.addBasepointCurveHomologyEquiv`, an instance of
-`TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`).
+lies on the new circles, and a multiple of the boundary of the $`\alpha`-crescent, the region inside
+the new $`\alpha`-circle only, makes it constant on each of them, a combination of whole curves
+({forward}`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_arcRelations_addBasepoint`). So extension
+by zero identifies the two curve homology groups
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointCurveHomologyEquiv`, an instance of
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`).
 
-**The classes `ε`.** A chain connecting `x` to `y` extends to a chain connecting `(x, k)` to
-`(y, k)`, and `(y, i)` and `(y, j)` are joined by a domain, so `ε((x, i), (y, j))` is the image of
-`ε(x, y)` whatever the new points `i` and `j`
-(`TauCeti.HeegaardRegionSystem.epsilon_addBasepointGenerator`). In particular `(x, 0)` and `(x, 1)`
-lie in the same `ε`-class
-(`TauCeti.HeegaardRegionSystem.epsilonClass_addBasepointGenerator_eq_iff`), so adding a basepoint
-identifies the `ε`-classes (`TauCeti.HeegaardRegionSystem.EpsilonClass`) of the two diagrams
-(`TauCeti.HeegaardRegionSystem.addBasepointEpsilonClassEquiv`), and this identification carries
-the difference `ε(c, d)` of two classes to the image of their difference
-(`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_addBasepointEpsilonClassEquiv`). On an actual
-diagram `ε(x, y)` is the Poincaré dual of `s_z(y) - s_z(x)`, so the `ε`-classes are the spin^c
-structures represented by generators, and these statements are their incidence-level form.
+*The classes $`\varepsilon`.* A chain connecting $`x` to $`y` extends to a chain connecting
+$`(x, k)` to $`(y, k)`, and $`(y, i)` and $`(y, j)` are joined by a domain, so
+$`\varepsilon((x, i), (y, j))` is the image of $`\varepsilon(x, y)` whatever the new points $`i` and
+$`j` ({forward}`TauCeti.HeegaardRegionSystem.epsilon_addBasepointGenerator`). In particular
+$`(x, 0)` and $`(x, 1)` lie in the same $`\varepsilon`-class
+({forward}`TauCeti.HeegaardRegionSystem.epsilonClass_addBasepointGenerator_eq_iff`), so adding a
+basepoint identifies the $`\varepsilon`-classes ({name}`TauCeti.HeegaardRegionSystem.EpsilonClass`)
+of the two diagrams ({forward}`TauCeti.HeegaardRegionSystem.addBasepointEpsilonClassEquiv`), and
+this identification carries the difference $`\varepsilon(c, d)` of two classes to the image of their
+difference
+({forward}`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_addBasepointEpsilonClassEquiv`). On an
+actual diagram $`\varepsilon(x, y)` is the Poincaré dual of $`s_z(y) - s_z(x)`, so the
+$`\varepsilon`-classes are the spin^c structures represented by generators, and these statements are
+their incidence-level form.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.addBasepointCurveHomologyEquiv`: the identification of the curve
-  homology groups of a diagram and of the diagram with an added basepoint.
-* `TauCeti.HeegaardRegionSystem.addBasepointEpsilonClassEquiv`: the identification of the
-  `ε`-classes of a diagram with those of the diagram with an added basepoint.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointCurveHomologyEquiv`: the identification of the
+  curve homology groups of a diagram and of the diagram with an added basepoint.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointEpsilonClassEquiv`: the identification of the
+  $`\varepsilon`-classes of a diagram with those of the diagram with an added basepoint.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_addBasepoint_iff`: an old chain is a
-  relation of the new diagram exactly when it is one of the old diagram.
-* `TauCeti.HeegaardRegionSystem.sub_inlChain_mem_arcRelations_addBasepoint`: every cycle of the new
-  diagram is homologous to an old one.
-* `TauCeti.HeegaardRegionSystem.epsilon_addBasepointGenerator`: `ε((x, i), (y, j))` is the image
-  of `ε(x, y)`.
-* `TauCeti.HeegaardRegionSystem.epsilonClass_addBasepointGenerator_eq_iff`: adding a basepoint
-  preserves and reflects lying in the same `ε`-class, whatever the new points.
-* `TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_addBasepointEpsilonClassEquiv`: the
-  identification of `ε`-classes carries differences to differences.
+* {forward}`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_addBasepoint_iff`: an old chain
+  is a relation of the new diagram exactly when it is one of the old diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_arcRelations_addBasepoint`: every cycle of
+  the new diagram is homologous to an old one.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_addBasepointGenerator`:
+  $`\varepsilon((x, i), (y, j))` is the image of $`\varepsilon(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_addBasepointGenerator_eq_iff`: adding a
+  basepoint preserves and reflects lying in the same $`\varepsilon`-class, whatever the new points.
+* {forward}`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_addBasepointEpsilonClassEquiv`: the
+  identification of $`\varepsilon`-classes carries differences to differences.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
   (multipointed diagrams and the addition of basepoints).
 -/
 
@@ -105,7 +111,7 @@ theorem inlChain_mem_arcCycles_addBasepoint_iff {c : (Point → ℤ) × (Point �
   simp [funext_iff, Sum.forall]
 
 variable {r₀} in
-/-- A `1`-chain of the diagram with an added basepoint that is a combination of whole curves
+/-- A $`1`-chain of the diagram with an added basepoint that is a combination of whole curves
 restricts on the old arcs to a combination of whole old curves. -/
 theorem comp_inl_mem_curveCycles_of_mem_curveCycles_addBasepoint
     {e : (Point ⊕ Fin 2 → ℤ) × (Point ⊕ Fin 2 → ℤ)} (he : e ∈ (H.addBasepoint r₀).curveCycles) :
@@ -126,9 +132,9 @@ theorem inlChain_mem_curveCycles_addBasepoint_iff {c : (Point → ℤ) × (Point
   refine mem_curveCycles_iff_exists.mpr ⟨⟨Fin.lastCases 0 a, ?_⟩, ⟨Fin.lastCases 0 b, ?_⟩⟩ <;>
     rintro (p | k) <;> simp [ha, hb]
 
-/-- Filling the disc enclosed by the two new circles with the multiplicity of `r₀` extends a
-domain `D` of the old diagram to one of the diagram with an added basepoint, whose boundary is
-the old boundary of `D`. -/
+/-- Filling the disc enclosed by the two new circles with the multiplicity of {lean}`r₀` extends a
+domain {lean}`D` of the old diagram to one of the diagram with an added basepoint, whose boundary is
+the old boundary of {lean}`D`. -/
 theorem domainBoundary_addBasepoint_sumElim (D : Region → ℤ) :
     (H.addBasepoint r₀).domainBoundary (Sum.elim D fun _ => D r₀) =
       inlChain (H.domainBoundary D) := by
@@ -142,7 +148,7 @@ variable {r₀} in
 /-- An old chain is a relation of the diagram with an added basepoint exactly when it is a
 relation of the old diagram. A domain of the new diagram restricts to a domain of the old one,
 and a domain of the old diagram extends to the new one by filling the enclosed disc with the
-multiplicity of `r₀`. -/
+multiplicity of {lean}`r₀`. -/
 @[simp]
 theorem inlChain_mem_arcRelations_addBasepoint_iff {c : (Point → ℤ) × (Point → ℤ)} :
     inlChain c ∈ (H.addBasepoint r₀).arcRelations ↔ c ∈ H.arcRelations := by
@@ -171,9 +177,9 @@ theorem comp_inl_mem_arcCycles_of_mem_arcCycles_addBasepoint
   simpa using congrFun he (Sum.inl q)
 
 variable {r₀} in
-/-- **Every cycle of the diagram with an added basepoint is homologous to an old one**: it differs
+/-- *Every cycle of the diagram with an added basepoint is homologous to an old one*: it differs
 from the old chain of its restriction to the old arcs by a relation. That difference lies on the
-two new circles; removing a multiple of the boundary of the `α`-crescent leaves it constant on
+two new circles; removing a multiple of the boundary of the $`\alpha`-crescent leaves it constant on
 each new circle, a combination of whole curves. -/
 theorem sub_inlChain_mem_arcRelations_addBasepoint
     {e : (Point ⊕ Fin 2 → ℤ) × (Point ⊕ Fin 2 → ℤ)} (he : e ∈ (H.addBasepoint r₀).arcCycles) :
@@ -200,9 +206,9 @@ section CurveHomology
 
 variable (r₀ : Region)
 
-/-- **Adding a basepoint does not change curve homology.** Extending old cycles by zero on the two
-new circles (`TauCeti.HeegaardRegionSystem.inlChain`) identifies the group of the old
-diagram in which the classes `ε` live with that of the diagram with an added basepoint. -/
+/-- *Adding a basepoint does not change curve homology.* Extending old cycles by zero on the two new
+circles ({name}`TauCeti.HeegaardRegionSystem.inlChain`) identifies the group of the old diagram in
+which the classes $`\varepsilon` live with that of the diagram with an added basepoint. -/
 noncomputable def addBasepointCurveHomologyEquiv :
     H.CurveHomology ≃+ (H.addBasepoint r₀).CurveHomology :=
   CurveHomology.inlEquiv H (H.addBasepoint r₀)
@@ -244,8 +250,9 @@ theorem IsConnectingChain.addBasepoint {x y : H.Generator} {c : (Point → ℤ) 
   · simpa using congrFun hβ q
   · simp
 
-/-- **Adding a basepoint transports the classes `ε`**: the class `ε((x, i), (y, j))` in the
-diagram with an added basepoint is the image of `ε(x, y)`, whatever the new points `i` and `j`. -/
+/-- *Adding a basepoint transports the classes $`\varepsilon`*: the class
+$`\varepsilon((x, i), (y, j))` in the diagram with an added basepoint is the image of
+$`\varepsilon(x, y)`, whatever the new points {lean}`i` and {lean}`j`. -/
 @[simp]
 theorem epsilon_addBasepointGenerator (x y : H.Generator) (i j : Fin 2) :
     (H.addBasepoint r₀).epsilon (H.addBasepointGenerator r₀ x i)
@@ -264,9 +271,9 @@ section AddBasepoint
 
 variable (r₀ : Region)
 
-/-- Adding a basepoint does not change the `ε`-classes: the generators `(x, i)` and `(y, j)` of
-the diagram with an added basepoint lie in the same class exactly when `x` and `y` lie in the same
-class, whatever the new points `i` and `j`. -/
+/-- Adding a basepoint does not change the $`\varepsilon`-classes: the generators $`(x, i)` and
+$`(y, j)` of the diagram with an added basepoint lie in the same class exactly when {lean}`x` and
+{lean}`y` lie in the same class, whatever the new points {lean}`i` and {lean}`j`. -/
 @[simp]
 theorem epsilonClass_addBasepointGenerator_eq_iff {x y : H.Generator} {i j : Fin 2} :
     (H.addBasepoint r₀).epsilonClass (H.addBasepointGenerator r₀ x i) =
@@ -276,8 +283,8 @@ theorem epsilonClass_addBasepointGenerator_eq_iff {x y : H.Generator} {i j : Fin
   exact ⟨fun ⟨D, hD⟩ => ⟨_, ((H.isDomainBetween_addBasepoint_iff r₀).mp hD).1⟩,
     fun ⟨D, hD⟩ => ⟨_, hD.addBasepoint i j⟩⟩
 
-/-- The identification of the `ε`-classes of a diagram with those of the diagram with an added
-basepoint, sending the class of `x` to the common class of `(x, 0)` and `(x, 1)`. -/
+/-- The identification of the $`\varepsilon`-classes of a diagram with those of the diagram with an
+added basepoint, sending the class of $`x` to the common class of $`(x, 0)` and $`(x, 1)`. -/
 noncomputable def addBasepointEpsilonClassEquiv :
     H.EpsilonClass ≃ (H.addBasepoint r₀).EpsilonClass :=
   EpsilonClass.equivOfSurjective (H.addBasepointGenerator r₀ · 0)
@@ -286,24 +293,24 @@ noncomputable def addBasepointEpsilonClassEquiv :
       obtain ⟨⟨x, k⟩, rfl⟩ := H.addBasepointGenerator_surjective r₀ g
       exact ⟨x, (H.epsilonClass_addBasepointGenerator_eq_iff r₀).mpr rfl⟩
 
-/-- The identification sends the class of `x` to the class of `(x, k)`, for either new point
-`k`. -/
+/-- The identification sends the class of {lean}`x` to the class of $`(x, k)`, for either new point
+{lean}`k`. -/
 theorem addBasepointEpsilonClassEquiv_epsilonClass (x : H.Generator) (k : Fin 2) :
     H.addBasepointEpsilonClassEquiv r₀ (H.epsilonClass x) =
       (H.addBasepoint r₀).epsilonClass (H.addBasepointGenerator r₀ x k) :=
   (EpsilonClass.equivOfSurjective_epsilonClass _ _ _ x).trans
     ((H.epsilonClass_addBasepointGenerator_eq_iff r₀).mpr rfl)
 
-/-- The identification sends the class of `x` to the class of `(x, 0)`. This is the case `k = 0`
-of `addBasepointEpsilonClassEquiv_epsilonClass`, stated for `simp`. -/
+/-- The identification sends the class of {lean}`x` to the class of $`(x, 0)`. This is the case
+$`k = 0` of {name}`addBasepointEpsilonClassEquiv_epsilonClass`, stated for {tactic}`simp`. -/
 @[simp]
 theorem addBasepointEpsilonClassEquiv_epsilonClass_zero (x : H.Generator) :
     H.addBasepointEpsilonClassEquiv r₀ (H.epsilonClass x) =
       (H.addBasepoint r₀).epsilonClass (H.addBasepointGenerator r₀ x 0) :=
   H.addBasepointEpsilonClassEquiv_epsilonClass r₀ x 0
 
-/-- The generator `(x, k)` of the diagram with an added basepoint lies in the class corresponding
-to `c` exactly when `x` lies in `c`. -/
+/-- The generator $`(x, k)` of the diagram with an added basepoint lies in the class corresponding
+to {lean}`c` exactly when {lean}`x` lies in {lean}`c`. -/
 @[simp]
 theorem epsilonClass_addBasepointGenerator_eq_addBasepointEpsilonClassEquiv_iff {x : H.Generator}
     {k : Fin 2} {c : H.EpsilonClass} :
@@ -311,9 +318,9 @@ theorem epsilonClass_addBasepointGenerator_eq_addBasepointEpsilonClassEquiv_iff 
         H.addBasepointEpsilonClassEquiv r₀ c ↔ H.epsilonClass x = c := by
   rw [← H.addBasepointEpsilonClassEquiv_epsilonClass r₀ x k, Equiv.apply_eq_iff_eq]
 
-/-- **Adding a basepoint transports the differences of `ε`-classes**: the difference of the
-images of two `ε`-classes is the image of their difference under the identification of curve
-homology groups. -/
+/-- *Adding a basepoint transports the differences of $`\varepsilon`-classes*: the difference of the
+images of two $`\varepsilon`-classes is the image of their difference under the identification of
+curve homology groups. -/
 @[simp]
 theorem EpsilonClass.epsilon_addBasepointEpsilonClassEquiv (c d : H.EpsilonClass) :
     EpsilonClass.epsilon (H.addBasepoint r₀) (H.addBasepointEpsilonClassEquiv r₀ c)

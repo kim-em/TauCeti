@@ -29,9 +29,10 @@ unsatisfiable exactly when it has a DRAT proof that reaches the empty clause.
 * {forward_lean}`TauCeti.Propositional.ProofStep V`: a step
   {forward_lean (ns := TauCeti.Propositional.ProofStep)}`add C` or
   {forward_lean (ns := TauCeti.Propositional.ProofStep)}`delete C` of a clausal proof.
-* `TauCeti.Propositional.applySteps F π`: the formula obtained from $`F` along the steps $`\pi`.
-* `TauCeti.Propositional.IsDRATProof F π`: every clause that $`\pi` adds has the reverse unit
-  propagation property or is a resolution asymmetric tautology at that point.
+* {forward_lean}`TauCeti.Propositional.applySteps F π`: the formula obtained from $`F` along the
+  steps $`\pi`.
+* {forward_lean}`TauCeti.Propositional.IsDRATProof F π`: every clause that $`\pi` adds has the
+  reverse unit propagation property or is a resolution asymmetric tautology at that point.
 
 ## Main results
 

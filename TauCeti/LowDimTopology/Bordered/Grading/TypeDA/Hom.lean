@@ -8,88 +8,97 @@ module
 public import TauCeti.LowDimTopology.Bordered.Grading.TypeDA.Basic
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence
 import TauCeti.Algebra.BigOperators.Group.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gradings of morphisms and homotopies of type `DA` bimodules
+# Gradings of morphisms and homotopies of type $`DA` bimodules
 
 The bordered algebras of Lipshitz, Ozsváth and Thurston are graded by nonabelian groups with
-distinguished central elements, and type `DA` bimodules `^B P_A` by sets `U` with a left action of
-the grading group `G_B` of `B` and a right action of the grading group `G_A` of `A`, written as a
-left action of `G_Aᵐᵒᵖ`, `u · g = op g • u`
-(`TauCeti.LowDimTopology.Bordered.Grading.TypeDA.Basic`).
-This file grades the homomorphisms and homotopies of type `DA` bimodules of
-`TauCeti.LowDimTopology.Bordered.TypeDA.Hom` and shows that the constructions on them respect the
-gradings: identities, sums, composites, mapping cones and the morphisms they induce on box tensor
-products with a graded type `D` structure. It is the bimodule counterpart of the gradings of
-morphisms and homotopies of type `A` modules in
-`TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic`.
+distinguished central elements, and type $`DA` bimodules $`{}^B P_A` by sets $`U` with a left action
+of the grading group $`G_B` of $`B` and a right action of the grading group $`G_A` of $`A`, written
+as a left action of $`G_A^{mop}`, $`u \cdot g = op g \cdot u`
+({module}`TauCeti.LowDimTopology.Bordered.Grading.TypeDA.Basic`). This file grades the homomorphisms
+and homotopies of type $`DA` bimodules of {module}`TauCeti.LowDimTopology.Bordered.TypeDA.Hom` and
+shows that the constructions on them respect the gradings: identities, sums, composites, mapping
+cones and the morphisms they induce on box tensor products with a graded type $`D` structure. It is
+the bimodule counterpart of the gradings of morphisms and homotopies of type $`A` modules in
+{module -checked}`TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic`.
 
-As there, `l` is the degree of the differentials (`λ⁻¹` in the bordered algebras), and the
-bimodules `P` and `P'` are graded by `gr : Y → U` and `gr' : Y' → U` over the same biset `U`.
+As there, $`l` is the degree of the differentials ($`\lambda^{-1}` in the bordered algebras), and
+the bimodules $`P` and $`P'` are graded by $`gr : Y \to U` and $`gr' : Y' \to U` over the same biset
+$`U`.
 
-* **Homogeneous homomorphisms and homotopies.** A homomorphism `f : P → P'` is homogeneous of
-  degree `c` (`TauCeti.TypeDAHom.IsHomogeneous`) when its coefficients form a homogeneous family of
-  degree `c` (`TauCeti.IsHomogeneousFamily`): `f¹_{n+1}` has degree `c λ^n = c l^{-n}`, so `f¹₁` is
-  a morphism of type `D` structures of degree `c`. A homotopy between homomorphisms of degree `c`
-  is homogeneous (`TauCeti.TypeDAHom.Homotopy.IsHomogeneous`) when `h¹_{n+1}` has degree
-  `l⁻¹ c l^{-n}`, the degree that the relation `∂h = f + g` requires, since `∂` raises degrees by
-  `l`.
-* **Identities, sums and composites.** The identity of a bimodule is homogeneous of degree `1`
-  when the idempotents of `B` have degree `1` (`TauCeti.TypeDAHom.isHomogeneous_id`), sums of
-  homomorphisms of degree `c` have degree `c`, and the composite of homomorphisms of degrees `c`
-  and `c'` has degree `c c'` (`TauCeti.TypeDAHom.IsHomogeneous.comp`) for central `l` and `c'` when
-  the two actions on `U` commute: the term `fᵢ(a₁, …, aᵢ) * gⱼ(aᵢ₊₁, …, aₙ)` has degree
-  `c l^{-i} c' l^{-j} = c c' l^{-n}`. The zero homotopy is homogeneous, and homogeneous homotopies
+* *Homogeneous homomorphisms and homotopies.* A homomorphism $`f : P \to P'` is homogeneous of
+  degree $`c` ({forward}`TauCeti.TypeDAHom.IsHomogeneous`) when its coefficients form a homogeneous
+  family of degree $`c` ({name}`TauCeti.IsHomogeneousFamily`): $`f^1_{n+1}` has degree
+  $`c \lambda^n = c l^{-n}`, so $`f^1_1` is a morphism of type $`D` structures of degree $`c`. A
+  homotopy between homomorphisms of degree $`c` is homogeneous
+  ({forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous`) when $`h^1_{n+1}` has degree
+  $`l^{-1} c l^{-n}`, the degree that the relation $`\partial h = f + g` requires, since $`\partial`
+  raises degrees by $`l`.
+* *Identities, sums and composites.* The identity of a bimodule is homogeneous of degree $`1` when
+  the idempotents of $`B` have degree $`1` ({forward}`TauCeti.TypeDAHom.isHomogeneous_id`), sums of
+  homomorphisms of degree $`c` have degree $`c`, and the composite of homomorphisms of degrees $`c`
+  and $`c'` has degree $`c c'` ({forward}`TauCeti.TypeDAHom.IsHomogeneous.comp`) for central $`l`
+  and $`c'` when the two actions on $`U` commute: the term
+  $`f_i(a_1, \ldots, a_i) \cdot g_j(a_{i+1}, \ldots, a_n)` has degree
+  $`c l^{-i} c' l^{-j} = c c' l^{-n}`. The zero homotopy is homogeneous, and homogeneous homotopies
   can be reversed and concatenated.
-* **Mapping cones.** For central `c`, the mapping cone of `f` (`TauCeti.TypeDAHom.cone`) is graded
-  by `gr` on `Y` and the shifted grading `l c⁻¹ • gr'` on `Y'` exactly when `P` and `P'` are graded
-  and `f` is homogeneous of degree `c` (`TauCeti.TypeDAHom.isGraded_cone_iff`): the shift turns the
-  degree `c l^{-n}` of the corner block into the degree `l^{1-n}` of the operations.
-* **Box tensor products.** Let `N` be a type `D` structure over `A` whose structure map has central
-  degree `l_A`, and let `π : U → T → V` be a map into a left `G_B`-set that grades the box tensor
-  products `P ⊠ N` and `P' ⊠ N` as in
-  `TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices`. Then `f ⊠ N` has degree `c`
-  (`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`) and `H ⊠ N` has degree
-  `l⁻¹ c`
-  (`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`), and likewise for
-  their restrictions `f ⊠_I N` and `H ⊠_I N` to the box tensor products over the idempotents. So
-  the homotopy equivalence of box tensor products induced by a homotopy equivalence of type `DA`
-  bimodules by homomorphisms of degree `1` and homotopies of degree `l⁻¹`
-  (`TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence`) has maps of degree `1` and homotopies of
-  degree `l⁻¹`. Only the coefficients of `f` and `H`
-  enter `f ⊠ N` and `H ⊠ N`, so these statements need no grading of the bimodules themselves, and
-  no boundedness, since an infinite sum is `0` by the convention of `TauCeti.boxMatrix`.
+* *Mapping cones.* For central $`c`, the mapping cone of $`f` ({name}`TauCeti.TypeDAHom.cone`) is
+  graded by $`gr` on $`Y` and the shifted grading $`l c^{-1} \cdot gr'` on $`Y'` exactly when $`P`
+  and $`P'` are graded and $`f` is homogeneous of degree $`c`
+  ({forward}`TauCeti.TypeDAHom.isGraded_cone_iff`): the shift turns the degree $`c l^{-n}` of the
+  corner block into the degree $`l^{1-n}` of the operations.
+* *Box tensor products.* Let $`N` be a type $`D` structure over $`A` whose structure map has central
+  degree $`l_A`, and let $`\pi : U \to T \to V` be a map into a left $`G_B`-set that grades the box
+  tensor products $`P \boxtimes N` and $`P' \boxtimes N` as in
+  {name}`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices`. Then $`f \boxtimes N`
+  has degree $`c` ({forward}`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`)
+  and $`H \boxtimes N` has degree $`l^{-1} c`
+  ({forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`), and
+  likewise for their restrictions $`f \boxtimes_I N` and $`H \boxtimes_I N` to the box tensor
+  products over the idempotents. So the homotopy equivalence of box tensor products induced by a
+  homotopy equivalence of type $`DA` bimodules by homomorphisms of degree $`1` and homotopies of
+  degree $`l^{-1}` ({module}`TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence`) has maps of degree
+  $`1` and homotopies of degree $`l^{-1}`. Only the coefficients of $`f` and $`H` enter
+  $`f \boxtimes N` and $`H \boxtimes N`, so these statements need no grading of the bimodules
+  themselves, and no boundedness, since an infinite sum is $`0` by the convention of
+  {name}`TauCeti.boxMatrix`.
 
 ## Main definitions
 
-* `TauCeti.TypeDAHom.IsHomogeneous`: a homomorphism of graded type `DA` bimodules homogeneous of
-  degree `c`.
-* `TauCeti.TypeDAHom.Homotopy.IsHomogeneous`: a homotopy with `h¹_{n+1}` of degree `l⁻¹ c l^{-n}`.
+* {forward}`TauCeti.TypeDAHom.IsHomogeneous`: a homomorphism of graded type $`DA` bimodules
+  homogeneous of degree $`c`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous`: a homotopy with $`h^1_{n+1}` of degree
+  $`l^{-1} c l^{-n}`.
 
 ## Main results
 
-* `TauCeti.TypeDAHom.isHomogeneous_id`, `TauCeti.TypeDAHom.IsHomogeneous.add` and
-  `TauCeti.TypeDAHom.IsHomogeneous.comp`: identities, sums and composites of homogeneous
+* {forward}`TauCeti.TypeDAHom.isHomogeneous_id`, {forward}`TauCeti.TypeDAHom.IsHomogeneous.add` and
+  {forward}`TauCeti.TypeDAHom.IsHomogeneous.comp`: identities, sums and composites of homogeneous
   homomorphisms.
-* `TauCeti.TypeDAHom.Homotopy.isHomogeneous_refl`, `TauCeti.TypeDAHom.Homotopy.IsHomogeneous.symm`
-  and `TauCeti.TypeDAHom.Homotopy.IsHomogeneous.trans`: homogeneous homotopies form an equivalence
-  relation.
-* `TauCeti.TypeDAHom.isGraded_cone_iff`: the mapping cone is graded exactly when the bimodules are
-  graded and the homomorphism is homogeneous.
-* `TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices` and
-  `TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`: the degrees of
-  `f ⊠ N` and `H ⊠ N`, with their restrictions over the idempotents
-  `TauCeti.TypeDAHom.IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices` and
-  `TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.isHomogeneous_refl`,
+  {forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.symm` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.trans`: homogeneous homotopies form an
+  equivalence relation.
+* {forward}`TauCeti.TypeDAHom.isGraded_cone_iff`: the mapping cone is graded exactly when the
+  bimodules are graded and the homomorphism is homogeneous.
+* {forward}`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`: the
+  degrees of $`f \boxtimes N` and $`H \boxtimes N`, with their restrictions over the idempotents
+  {forward}`TauCeti.TypeDAHom.IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
-  (morphisms and homotopies of type `DA` bimodules, and gradings of bimodules by sets with
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
+  (morphisms and homotopies of type $`DA` bimodules, and gradings of bimodules by sets with
   commuting left and right actions).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
   (gradings by a group with a distinguished central element and of box tensor products).
 -/
 
@@ -111,14 +120,14 @@ namespace TypeDAHom
 
 /-! ### Homogeneous homomorphisms -/
 
-/-- A homomorphism `f : P → P'` of type `DA` bimodules graded by `gr` and `gr'`, with differentials
-of degree `l` (`λ⁻¹` in the bordered algebras), is **homogeneous of degree `c`** when its
-coefficients form a homogeneous family of degree `c` (`TauCeti.IsHomogeneousFamily`): `f¹_{n+1}`
-has degree `c λ^n = c l^{-n}`, so for inputs `aᵢ` of degrees `gᵢ` the matrix `fₙ(a₁, …, aₙ)` from
-`y` to `y'` is a sum of elements of the degrees `h` with
-`h • gr' y' = c l^{-n} • gr y · (g₁ ⋯ gₙ)`. In particular `f¹₁` is a morphism of type `D`
-structures of degree `c`. A grading-preserving homomorphism of graded bimodules is one homogeneous
-of degree `1`. -/
+/-- A homomorphism $`f : P \to P'` of type $`DA` bimodules graded by {lean}`gr` and {lean}`gr'`,
+with differentials of degree {lean}`l` ($`\lambda^{-1}` in the bordered algebras), is *homogeneous
+of degree {lean}`c`* when its coefficients form a homogeneous family of degree {lean}`c`
+({name}`TauCeti.IsHomogeneousFamily`): $`f^1_{n+1}` has degree $`c \lambda^n = c l^{-n}`, so for
+inputs $`a_i` of degrees $`g_i` the matrix $`f_n(a_1, \ldots, a_n)` from $`y` to $`y'` is a sum of
+elements of the degrees $`h` with $`h \cdot gr' y' = c l^{-n} \cdot gr y \cdot (g_1 \cdots g_n)`. In
+particular $`f^1_1` is a morphism of type $`D` structures of degree {lean}`c`. A grading-preserving
+homomorphism of graded bimodules is one homogeneous of degree $`1`. -/
 def IsHomogeneous (f : TypeDAHom P P') (Ag : GA → Submodule R A) (Bg : GB → Submodule R B)
     (gr : Y → U) (gr' : Y' → U) (l c : GB) : Prop :=
   IsHomogeneousFamily f.coeff Ag Bg gr gr' l c
@@ -132,21 +141,22 @@ theorem isHomogeneous_iff :
 
 namespace IsHomogeneous
 
-/-- The matrix `fₙ(a₁, …, aₙ)` of a homomorphism homogeneous of degree `c` has degree
-`c l^{-n}`. -/
+/-- The matrix $`f_n(a_1, \ldots, a_n)` of a homomorphism homogeneous of degree {lean}`c` has degree
+$`c l^{-n}`. -/
 theorem coeff_mem (hf : f.IsHomogeneous Ag Bg gr gr' l c) {n : ℕ} {g : Fin n → GA}
     {a : Fin n → A} (ha : ∀ i, a i ∈ Ag (g i)) :
     f.coeff n a ∈ homogeneousMatrices Bg (fun y ↦ op (List.ofFn g).prod • gr y) gr'
       (c * l ^ (-(n : ℤ))) :=
   IsHomogeneousFamily.coeff_mem hf ha
 
-/-- The component `f¹₁` of a homomorphism homogeneous of degree `c` is a morphism of type `D`
-structures of degree `c`. -/
+/-- The component $`f^1_1` of a homomorphism homogeneous of degree {lean}`c` is a morphism of type
+$`D` structures of degree {lean}`c`. -/
 theorem coeff_zero_mem (hf : f.IsHomogeneous Ag Bg gr gr' l c) (a : Fin 0 → A) :
     f.coeff 0 a ∈ homogeneousMatrices Bg gr gr' c :=
   IsHomogeneousFamily.coeff_zero_mem hf a
 
-/-- The sum of two homomorphisms homogeneous of degree `c` is homogeneous of degree `c`. -/
+/-- The sum of two homomorphisms homogeneous of degree {lean}`c` is homogeneous of degree {lean}`c`.
+-/
 theorem add (hf : f.IsHomogeneous Ag Bg gr gr' l c) (hg : g.IsHomogeneous Ag Bg gr gr' l c) :
     (f + g).IsHomogeneous Ag Bg gr gr' l c := by
   rw [isHomogeneous_iff, show (f + g).coeff = fun n ↦ f.coeff n + g.coeff n from
@@ -160,10 +170,10 @@ theorem isHomogeneous_zero : (0 : TypeDAHom P P').IsHomogeneous Ag Bg gr gr' l c
   rw [isHomogeneous_iff, show (0 : TypeDAHom P P').coeff = fun _ ↦ 0 from funext zero_coeff]
   exact isHomogeneousFamily_zero
 
-/-- **The identity is homogeneous of degree `1`.** Over a ring of characteristic two, when the
-idempotents `ιB s` have degree `1`, the identity homomorphism of a type `DA` bimodule, with
-`f¹₁(y) = ιB (idem y) ⊗ y` and no higher terms, is homogeneous of degree `1` for any grading of
-its generators and any degree `l` of the differentials. -/
+/-- *The identity is homogeneous of degree $`1`.* Over a ring of characteristic two, when the
+idempotents {lean}`ιB` $`s` have degree $`1`, the identity homomorphism of a type $`DA` bimodule,
+with $`f^1_1(y) = \iota_B(\operatorname{idem}(y)) \otimes y` and no higher terms, is homogeneous of
+degree $`1` for any grading of its generators and any degree {lean}`l` of the differentials. -/
 theorem isHomogeneous_id [DecidableEq Y] [CharP R 2] (hι : ∀ s, IsIdempotentElem (ιB s))
     (hdι : ∀ s, dB (ιB s) = 0) (hι1 : ∀ s, ιB s ∈ Bg 1) (l : GB) :
     (id P hι hdι).IsHomogeneous Ag Bg gr gr l 1 := by
@@ -180,11 +190,11 @@ theorem isHomogeneous_id [DecidableEq Y] [CharP R 2] (hι : ∀ s, IsIdempotentE
   · rw [id_coeff_eq_zero P hι hdι hn]
     exact zero_mem _
 
-/-- **Composites of homogeneous homomorphisms.** Over a ring of characteristic two, when the
-grading of `B` is multiplicative, the two actions on `U` commute, and `l` and `c'` are central,
-the composite of homomorphisms homogeneous of degrees `c` and `c'` is homogeneous of degree
-`c c'`: the term `fᵢ(a₁, …, aᵢ) * gⱼ(aᵢ₊₁, …, aₙ)` of `(g ∘ f)ₙ(a₁, …, aₙ)` has degree
-`c l^{-i} c' l^{-j} = c c' l^{-n}`. -/
+/-- *Composites of homogeneous homomorphisms.* Over a ring of characteristic two, when the grading
+of {lean}`B` is multiplicative, the two actions on {lean}`U` commute, and {lean}`l` and {lean}`c'`
+are central, the composite of homomorphisms homogeneous of degrees {lean}`c` and {lean}`c'` is
+homogeneous of degree $`c c'`: the term $`f_i(a_1, \ldots, a_i) \cdot g_j(a_{i+1}, \ldots, a_n)` of
+$`(g \circ f)_n(a_1, \ldots, a_n)` has degree $`c l^{-i} c' l^{-j} = c c' l^{-n}`. -/
 theorem IsHomogeneous.comp [CharP R 2] [SMulCommClass GB GAᵐᵒᵖ U]
     (hB : ∀ {g h : GB} {a b : B}, a ∈ Bg g → b ∈ Bg h → a * b ∈ Bg (g * h))
     (hdB : IsUngradedDGAlgebra dB) {f : TypeDAHom P P'} {f' : TypeDAHom P' P''} {c : GB}
@@ -220,12 +230,13 @@ theorem IsHomogeneous.comp [CharP R 2] [SMulCommClass GB GAᵐᵒᵖ U]
 
 /-! ### Mapping cones -/
 
-/-- **The grading of a mapping cone.** Let the two actions on `U` commute, and let `c` be central.
-The mapping cone of a homomorphism `f : P → P'` (`TauCeti.TypeDAHom.cone`) is graded by `gr` on
-`Y` and the shifted grading `l c⁻¹ • gr'` on `Y'` exactly when `P` is graded by `gr`, `P'` by
-`gr'`, and `f` is homogeneous of degree `c`: the shift by the central element `l c⁻¹` leaves the
-degrees of the operations of `P'` unchanged and turns the degree `c l^{-n}` of the corner block
-into the degree `l^{1-n}` of the operations. -/
+/-- *The grading of a mapping cone.* Let the two actions on {lean}`U` commute, and let {lean}`c` be
+central. The mapping cone of a homomorphism $`f : P \to P'` ({name}`TauCeti.TypeDAHom.cone`) is
+graded by {lean}`gr` on {lean}`Y` and the shifted grading $`l c^{-1} \cdot gr'` on {lean}`Y'`
+exactly when {lean}`P` is graded by {lean}`gr`, {lean}`P'` by {lean}`gr'`, and {lean}`f` is
+homogeneous of degree {lean}`c`: the shift by the central element $`l c^{-1}` leaves the degrees of
+the operations of {lean}`P'` unchanged and turns the degree $`c l^{-n}` of the corner block into the
+degree $`l^{1-n}` of the operations. -/
 theorem isGraded_cone_iff [SMulCommClass GB GAᵐᵒᵖ U] {f : TypeDAHom P P'}
     {l c : Subgroup.center GB} :
     f.cone.IsGraded Ag Bg (Sum.elim gr fun y' ↦ ((l : GB) * (c : GB)⁻¹) • gr' y') l ↔
@@ -272,11 +283,12 @@ theorem isGraded_cone_iff [SMulCommClass GB GAᵐᵒᵖ U] {f : TypeDAHom P P'}
 
 namespace Homotopy
 
-/-- A homotopy `H` between homomorphisms `f` and `g` of graded type `DA` bimodules homogeneous of
-degree `c` is **homogeneous** when its coefficients form a homogeneous family of degree `l⁻¹ c`
-(`TauCeti.IsHomogeneousFamily`): `h¹_{n+1}` has degree `l⁻¹ c l^{-n}`, one `l` below the components
-of `f` and `g`. This is the degree that the homotopy relation `∂h = f + g` requires, since the
-differential of morphisms raises degrees by `l`. -/
+/-- A homotopy {lean}`H` between homomorphisms {lean}`f` and {lean}`g` of graded type $`DA`
+bimodules homogeneous of degree {lean}`c` is *homogeneous* when its coefficients form a homogeneous
+family of degree $`l^{-1} c` ({name}`TauCeti.IsHomogeneousFamily`): $`h^1_{n+1}` has degree
+$`l^{-1} c l^{-n}`, one {lean}`l` below the components of {lean}`f` and {lean}`g`. This is the
+degree that the homotopy relation $`\partial h = f + g` requires, since the differential of
+morphisms raises degrees by {lean}`l`. -/
 def IsHomogeneous (H : f.Homotopy g) (Ag : GA → Submodule R A) (Bg : GB → Submodule R B)
     (gr : Y → U) (gr' : Y' → U) (l c : GB) : Prop :=
   IsHomogeneousFamily H.coeff Ag Bg gr gr' l (l⁻¹ * c)
@@ -288,16 +300,16 @@ theorem isHomogeneous_iff :
     H.IsHomogeneous Ag Bg gr gr' l c ↔ IsHomogeneousFamily H.coeff Ag Bg gr gr' l (l⁻¹ * c) :=
   Iff.rfl
 
-/-- The matrix `hₙ(a₁, …, aₙ)` of a homogeneous homotopy between homomorphisms of degree `c` has
-degree `l⁻¹ c l^{-n}`. -/
+/-- The matrix $`h_n(a_1, \ldots, a_n)` of a homogeneous homotopy between homomorphisms of degree
+{lean}`c` has degree $`l^{-1} c l^{-n}`. -/
 theorem IsHomogeneous.coeff_mem (hH : H.IsHomogeneous Ag Bg gr gr' l c) {n : ℕ}
     {g : Fin n → GA} {a : Fin n → A} (ha : ∀ i, a i ∈ Ag (g i)) :
     H.coeff n a ∈ homogeneousMatrices Bg (fun y ↦ op (List.ofFn g).prod • gr y) gr'
       (l⁻¹ * c * l ^ (-(n : ℤ))) :=
   IsHomogeneousFamily.coeff_mem hH ha
 
-/-- The component `h¹₁` of a homogeneous homotopy between homomorphisms of degree `c` is a morphism
-of type `D` structures of degree `l⁻¹ c`. -/
+/-- The component $`h^1_1` of a homogeneous homotopy between homomorphisms of degree {lean}`c` is a
+morphism of type $`D` structures of degree $`l^{-1} c`. -/
 theorem IsHomogeneous.coeff_zero_mem (hH : H.IsHomogeneous Ag Bg gr gr' l c) (a : Fin 0 → A) :
     H.coeff 0 a ∈ homogeneousMatrices Bg gr gr' (l⁻¹ * c) :=
   IsHomogeneousFamily.coeff_zero_mem hH a
@@ -336,7 +348,7 @@ theorem IsHomogeneous.trans [CharP R 2] {k : TypeDAHom P P'} {H' : g.Homotopy k}
 
 end Homotopy
 
-/-! ### Box tensor products with a type `D` structure -/
+/-! ### Box tensor products with a type $`D` structure -/
 
 section Box
 
@@ -344,12 +356,14 @@ variable {K : Type*} {ιA : K → A} {X : Type*} [Fintype X] [DecidableEq X] {T 
   [MulAction GA T] {V : Type*} [MulAction GB V] {N : TypeDStructure dA ιA X}
   {lA : Subgroup.center GA} {grN : X → T} {π : U → T → V}
 
-/-- **The morphism `f ⊠ N` induced by a homogeneous homomorphism is homogeneous.** Let `f` be
-homogeneous of degree `c`, and `N` a type `D` structure over `A` whose structure map has central
-degree `l_A` for the grading `grN : X → T` by a left `G_A`-set. Let `π : U → T → V` into a left
-`G_B`-set be balanced, `π (u · g) t = π u (g • t)`, `G_B`-equivariant, and identify `l_A` with `l`,
-`π u (l_A • t) = l • π u t`. Then `f ⊠ N` from `P ⊠ N` to `P' ⊠ N` is a morphism of degree `c` for
-the gradings `(y, x) ↦ π (gr y) (grN x)` and `(y', x) ↦ π (gr' y') (grN x)`. -/
+/-- *The morphism $`f \boxtimes N` induced by a homogeneous homomorphism is homogeneous.* Let
+{lean}`f` be homogeneous of degree {lean}`c`, and {lean}`N` a type $`D` structure over {lean}`A`
+whose structure map has central degree $`l_A` for the grading {lean}`grN : X → T` by a left
+$`G_A`-set. Let $`\pi : U \to T \to V` into a left $`G_B`-set be balanced,
+$`\pi (u \cdot g) t = \pi u (g \cdot t)`, $`G_B`-equivariant, and identify $`l_A` with {lean}`l`,
+$`\pi u (l_A \cdot t) = l \cdot \pi u t`. Then $`f \boxtimes N` from $`P \boxtimes N` to
+$`P' \boxtimes N` is a morphism of degree {lean}`c` for the gradings
+$`(y, x) \mapsto \pi(gr(y), grN(x))` and $`(y', x) \mapsto \pi(gr'(y'), grN(x))`. -/
 theorem IsHomogeneous.boxMorphism_mem_homogeneousMatrices
     (hf : f.IsHomogeneous Ag Bg gr gr' l c) (hN : N.coeff ∈ homogeneousMatrices Ag grN grN lA)
     (hπA : ∀ (g : GA) u t, π (op g • u) t = π u (g • t))
@@ -360,11 +374,12 @@ theorem IsHomogeneous.boxMorphism_mem_homogeneousMatrices
   rw [boxMorphism_eq_boxMatrix]
   exact IsHomogeneousFamily.boxMatrix_mem_homogeneousMatrices hf hN hπA hπB hπl
 
-/-- **The homotopy `H ⊠ N` induced by a homogeneous homotopy is homogeneous.** Under the hypotheses
-of `TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`, if `H` is a homogeneous
-homotopy between homomorphisms of degree `c`, then `H ⊠ N` has degree `l⁻¹ c`, one `l` below
-`f ⊠ N` and `g ⊠ N`, as the relation `∂(H ⊠ N) = f ⊠ N + g ⊠ N`
-(`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxMorphism_eq_add`) requires. -/
+/-- *The homotopy $`H \boxtimes N` induced by a homogeneous homotopy is homogeneous.* Under the
+hypotheses of {name}`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`, if
+{lean}`H` is a homogeneous homotopy between homomorphisms of degree {lean}`c`, then $`H \boxtimes N`
+has degree $`l^{-1} c`, one {lean}`l` below $`f \boxtimes N` and $`g \boxtimes N`, as the relation
+$`\partial(H \boxtimes N) = f \boxtimes N + g \boxtimes N`
+({name}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxMorphism_eq_add`) requires. -/
 theorem Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices {H : f.Homotopy g}
     (hH : H.IsHomogeneous Ag Bg gr gr' l c) (hN : N.coeff ∈ homogeneousMatrices Ag grN grN lA)
     (hπA : ∀ (g : GA) u t, π (op g • u) t = π u (g • t))
@@ -377,9 +392,10 @@ theorem Homotopy.IsHomogeneous.boxMorphism_mem_homogeneousMatrices {H : f.Homoto
 
 variable {idemA : Y → K} {idemA' : Y' → K}
 
-/-- **Over the idempotents**, the morphism `f ⊠_I N` from `P ⊠_I N` to `P' ⊠_I N` induced by a
-homomorphism homogeneous of degree `c` has degree `c`, under the hypotheses of
-`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`. -/
+/-- *Over the idempotents*, the morphism $`f \boxtimes_I N` from $`P \boxtimes_I N` to
+$`P' \boxtimes_I N` induced by a homomorphism homogeneous of degree {lean}`c` has degree {lean}`c`,
+under the hypotheses of {name}`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`.
+-/
 theorem IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices
     (hf : f.IsHomogeneous Ag Bg gr gr' l c) (hN : N.coeff ∈ homogeneousMatrices Ag grN grN lA)
     (hπA : ∀ (g : GA) u t, π (op g • u) t = π u (g • t))
@@ -392,9 +408,9 @@ theorem IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices
   exact submatrix_mem_homogeneousMatrices
     (hf.boxMorphism_mem_homogeneousMatrices hN hπA hπB hπl) _ _
 
-/-- **Over the idempotents**, the homotopy `H ⊠_I N` induced by a homogeneous homotopy between
-homomorphisms of degree `c` has degree `l⁻¹ c`, under the hypotheses of
-`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`. -/
+/-- *Over the idempotents*, the homotopy $`H \boxtimes_I N` induced by a homogeneous homotopy
+between homomorphisms of degree {lean}`c` has degree $`l^{-1} c`, under the hypotheses of
+{name}`TauCeti.TypeDAHom.IsHomogeneous.boxMorphism_mem_homogeneousMatrices`. -/
 theorem Homotopy.IsHomogeneous.boxTensorMorphism_mem_homogeneousMatrices {H : f.Homotopy g}
     (hH : H.IsHomogeneous Ag Bg gr gr' l c) (hN : N.coeff ∈ homogeneousMatrices Ag grN grN lA)
     (hπA : ∀ (g : GA) u t, π (op g • u) t = π u (g • t))

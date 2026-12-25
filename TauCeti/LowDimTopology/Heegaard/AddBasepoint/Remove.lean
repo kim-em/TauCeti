@@ -8,79 +8,89 @@ module
 public import TauCeti.LowDimTopology.Heegaard.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.Iso
 import TauCeti.GroupTheory.Perm.Cycle.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing a basepoint from a Heegaard diagram
 
-Adding a basepoint (`TauCeti.HeegaardRegionSystem.addBasepoint`) draws, inside a region `R₀`, a
-small `α`-circle and a small `β`-circle meeting in two points, and puts the new basepoint in the
-lens enclosed by both circles. This file constructs the inverse move: it recognizes this local
-picture in a Heegaard diagram and removes it.
+Adding a basepoint ({name}`TauCeti.HeegaardRegionSystem.addBasepoint`) draws, inside a region
+$`R_0`, a small $`\alpha`-circle and a small $`\beta`-circle meeting in two points, and puts the new
+basepoint in the lens enclosed by both circles. This file constructs the inverse move: it recognizes
+this local picture in a Heegaard diagram and removes it.
 
-**Basepoint discs.** A basepoint disc in a diagram with `n + 1` curves of each family
-(`TauCeti.HeegaardRegionSystem.BasepointDisc`) records the configuration left by adding a
-basepoint, with the labels of `TauCeti.HeegaardRegionSystem.addBasepoint`:
+*Basepoint discs.* A basepoint disc in a diagram with $`n + 1` curves of each family
+({forward}`TauCeti.HeegaardRegionSystem.BasepointDisc`) records the configuration left by adding a
+basepoint, with the labels of {name}`TauCeti.HeegaardRegionSystem.addBasepoint`:
 
-* the last `α`-curve and the last `β`-curve meet each other in two points, `discPoint 0` and
-  `discPoint 1`, and meet no other curve;
-* the arcs of the two circles separate the `α`-crescent `discRegion 0`, the `β`-crescent
-  `discRegion 1`, the lens `discRegion 2` and the surrounding region `outerRegion`, the two circles
-  being oriented as the boundaries of the discs they bound;
-* the three disc regions meet no other arc, and contain no basepoint except `discBasepoint`, which
+* the last $`\alpha`-curve and the last $`\beta`-curve meet each other in two points,
+  $`\operatorname{discPoint}(0)` and $`\operatorname{discPoint}(1)`, and meet no other curve;
+* the arcs of the two circles separate the $`\alpha`-crescent $`\operatorname{discRegion}(0)`, the
+  $`\beta`-crescent $`\operatorname{discRegion}(1)`, the lens $`\operatorname{discRegion}(2)` and
+  the surrounding region
+  {forward (full := TauCeti.HeegaardRegionSystem.BasepointDisc.outerRegion)}`outerRegion`, the two
+  circles being oriented as the boundaries of the discs they bound;
+* the three disc regions meet no other arc, and contain no basepoint except
+  {forward (full := TauCeti.HeegaardRegionSystem.BasepointDisc.discBasepoint)}`discBasepoint`, which
   lies in the lens;
 * the surrounding region meets another arc, unless the two circles are all there is.
 
-The sides of the `α`-arcs and of the `β`-arc starting at `discPoint 0` are required; the sides of
-the two other `β`-arcs follow from the crossing conditions
-(`TauCeti.HeegaardRegionSystem.BasepointDisc.betaLeft_discPoint_one` and its companions). The last
-condition is exactly what the region system obtained by erasing the disc needs, since a region of
-a system with intersection points must meet an arc.
+The sides of the $`\alpha`-arcs and of the $`\beta`-arc starting at $`\operatorname{discPoint}(0)`
+are required; the sides of the two other $`\beta`-arcs follow from the crossing conditions
+({forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.betaLeft_discPoint_one` and its companions).
+The last condition is exactly what the region system obtained by erasing the disc needs, since a
+region of a system with intersection points must meet an arc.
 
-**Removal.** Erasing the two circles, their two points, the three disc regions and the basepoint
-in the lens gives a region system with `n` curves of each family
-(`TauCeti.HeegaardRegionSystem.BasepointDisc.removeBasepoint`), and adding a basepoint back in the
-surrounding region recovers the diagram: the two are isomorphic
-(`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`), by the bijections sending the old points,
-regions and basepoints to themselves and the new ones to those of the disc. Conversely, the disc
-created by adding a basepoint is a basepoint disc
-(`TauCeti.HeegaardRegionSystem.addBasepointDisc`), whose removal gives back the original diagram up
-to isomorphism (`TauCeti.HeegaardRegionSystem.isoRemoveBasepointAddBasepointDisc`). So every
-diagram with a basepoint disc is obtained by adding a basepoint, up to isomorphism, every diagram
-obtained by adding a basepoint has one, and removal undoes addition up to isomorphism.
+*Removal.* Erasing the two circles, their two points, the three disc regions and the basepoint in
+the lens gives a region system with $`n` curves of each family
+({forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.removeBasepoint`), and adding a basepoint back
+in the surrounding region recovers the diagram: the two are isomorphic
+({forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`), by the bijections sending the old
+points, regions and basepoints to themselves and the new ones to those of the disc. Conversely, the
+disc created by adding a basepoint is a basepoint disc
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointDisc`), whose removal gives back the original
+diagram up to isomorphism
+({forward}`TauCeti.HeegaardRegionSystem.isoRemoveBasepointAddBasepointDisc`). So every diagram with
+a basepoint disc is obtained by adding a basepoint, up to isomorphism, every diagram obtained by
+adding a basepoint has one, and removal undoes addition up to isomorphism.
 
-**The hat complex.** When the surrounding region contains another basepoint, the hat complex of a
+*The hat complex.* When the surrounding region contains another basepoint, the hat complex of a
 diagram with a basepoint disc is therefore the hat complex of the diagram with the disc removed,
-tensored with the two-dimensional space `W` with zero differential
-(`TauCeti.HeegaardRegionSystem.BasepointDisc.hatDifferential_comp_hatChainEquiv`). The Euler
-characteristics of the regions are those of the diagram with the disc removed, with the Euler
-characteristic of the surrounding region lowered by one, since it loses an open disc, and the
-three disc regions being discs.
+tensored with the two-dimensional space $`W` with zero differential
+({forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.hatDifferential_comp_hatChainEquiv`). The
+Euler characteristics of the regions are those of the diagram with the disc removed, with the Euler
+characteristic of the surrounding region lowered by one, since it loses an open disc, and the three
+disc regions being discs.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.BasepointDisc`: a basepoint disc in a Heegaard diagram.
-* `TauCeti.HeegaardRegionSystem.BasepointDisc.removeBasepoint`: the diagram with the disc removed.
-* `TauCeti.HeegaardRegionSystem.BasepointDisc.iso`: adding a basepoint back recovers the diagram.
-* `TauCeti.HeegaardRegionSystem.addBasepointDisc`: the basepoint disc created by adding a
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc`: a basepoint disc in a Heegaard diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.removeBasepoint`: the diagram with the disc
+  removed.
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`: adding a basepoint back recovers the
+  diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointDisc`: the basepoint disc created by adding a
   basepoint.
-* `TauCeti.HeegaardRegionSystem.isoRemoveBasepointAddBasepointDisc`: removing it recovers the
-  original diagram.
-* `TauCeti.HeegaardRegionSystem.BasepointDisc.hatChainEquiv`: the identification of the hat chain
-  group with that of the diagram with the disc removed, tensored with `W`.
+* {forward}`TauCeti.HeegaardRegionSystem.isoRemoveBasepointAddBasepointDisc`: removing it recovers
+  the original diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.hatChainEquiv`: the identification of the hat
+  chain group with that of the diagram with the disc removed, tensored with $`W`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.BasepointDisc.alphaNext_discPoint_zero` and its companions: the
-  two points of the disc follow each other along both circles.
-* `TauCeti.HeegaardRegionSystem.BasepointDisc.hatDifferential_comp_hatChainEquiv`: the hat
-  differential of a diagram with a basepoint disc is `∂ ⊗ 1` on `CF̂ ⊗ W`, where `∂` is the hat
-  differential of the diagram with the disc removed.
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.alphaNext_discPoint_zero` and its companions:
+  the two points of the disc follow each other along both circles.
+* {forward}`TauCeti.HeegaardRegionSystem.BasepointDisc.hatDifferential_comp_hatChainEquiv`: the hat
+  differential of a diagram with a basepoint disc is $`\partial \otimes 1` on
+  $`\widehat{CF} \otimes W`, where $`\partial` is the hat differential of the diagram with the disc
+  removed.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
-  Definition 3.5 (stabilizations of type `b`, which add a basepoint, and their inverses).
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  Definition 3.5 (stabilizations of type $`b`, which add a basepoint, and their inverses).
 -/
 
 public section
@@ -99,18 +109,22 @@ section Disc
 
 variable (H : HeegaardRegionSystem (n + 1) Point Region Basepoint)
 
-/-- A basepoint disc in a Heegaard diagram with `n + 1` curves of each family: the local picture
-left by adding a basepoint (`TauCeti.HeegaardRegionSystem.addBasepoint`). The last `α`-curve and
-the last `β`-curve meet each other in the two points `discPoint 0` and `discPoint 1` and no other
-curve. Oriented as the boundaries of the discs they bound, they separate the `α`-crescent
-`discRegion 0`, the `β`-crescent `discRegion 1` and the lens `discRegion 2` from the surrounding
-region `outerRegion`. The three disc regions meet no other arc, and the only basepoint they
-contain is `discBasepoint`, in the lens. The surrounding region meets an arc of another curve,
-unless the two circles are all there is. -/
+/-- A basepoint disc in a Heegaard diagram with $`n + 1` curves of each family: the local picture
+left by adding a basepoint ({name}`TauCeti.HeegaardRegionSystem.addBasepoint`). The last
+$`\alpha`-curve and the last $`\beta`-curve meet each other in the two points
+$`\operatorname{discPoint}(0)` and $`\operatorname{discPoint}(1)` and no other curve. Oriented as
+the boundaries of the discs they bound, they separate the $`\alpha`-crescent
+$`\operatorname{discRegion}(0)`, the $`\beta`-crescent $`\operatorname{discRegion}(1)` and the lens
+$`\operatorname{discRegion}(2)` from the surrounding region
+{forward (full := TauCeti.HeegaardRegionSystem.BasepointDisc.outerRegion)}`outerRegion`. The three
+disc regions meet no other arc, and the only basepoint they contain is
+{forward (full := TauCeti.HeegaardRegionSystem.BasepointDisc.discBasepoint)}`discBasepoint`, in the
+lens. The surrounding region meets an arc of another curve, unless the two circles are all there is.
+-/
 structure BasepointDisc where
-  /-- The two intersection points of the last `α`-curve and the last `β`-curve. -/
+  /-- The two intersection points of the last $`\alpha`-curve and the last $`\beta`-curve. -/
   discPoint : Fin 2 ↪ Point
-  /-- The `α`-crescent, the `β`-crescent and the lens. -/
+  /-- The $`\alpha`-crescent, the $`\beta`-crescent and the lens. -/
   discRegion : Fin 3 ↪ Region
   /-- The region surrounding the two circles. -/
   outerRegion : Region
@@ -149,22 +163,22 @@ abbrev RemainingRegion : Type v := {r : Region // ∀ k, d.discRegion k ≠ r}
 /-- The basepoints of the diagram other than the one in the lens of a basepoint disc. -/
 abbrev RemainingBasepoint : Type w := {z : Basepoint // z ≠ d.discBasepoint}
 
-/-- A point lies off the two circles exactly when it lies off the last `α`-curve. -/
+/-- A point lies off the two circles exactly when it lies off the last $`\alpha`-curve. -/
 theorem forall_discPoint_ne_iff (p : Point) :
     (∀ k, d.discPoint k ≠ p) ↔ H.alpha p ≠ Fin.last n := by
   simp [d.alpha_eq_last_iff]
 
-/-- A point lies off the two circles exactly when it lies off the last `β`-curve. -/
+/-- A point lies off the two circles exactly when it lies off the last $`\beta`-curve. -/
 theorem forall_discPoint_ne_iff_beta (p : Point) :
     (∀ k, d.discPoint k ≠ p) ↔ H.beta p ≠ Fin.last n := by
   simp [d.beta_eq_last_iff]
 
-/-- The points of the disc lie on the last `α`-curve. -/
+/-- The points of the disc lie on the last $`\alpha`-curve. -/
 @[simp]
 theorem alpha_discPoint (k : Fin 2) : H.alpha (d.discPoint k) = Fin.last n :=
   (d.alpha_eq_last_iff _).2 ⟨k, rfl⟩
 
-/-- The points of the disc lie on the last `β`-curve. -/
+/-- The points of the disc lie on the last $`\beta`-curve. -/
 @[simp]
 theorem beta_discPoint (k : Fin 2) : H.beta (d.discPoint k) = Fin.last n :=
   (d.beta_eq_last_iff _).2 ⟨k, rfl⟩
@@ -182,37 +196,37 @@ private theorem range_discPoint : Set.range d.discPoint = {d.discPoint 0, d.disc
 private theorem discPoint_zero_ne_one : d.discPoint 0 ≠ d.discPoint 1 :=
   d.discPoint.injective.ne (by decide)
 
-/-- The `α`-circle of the disc runs through its two points. -/
+/-- The $`\alpha`-circle of the disc runs through its two points. -/
 private theorem isCycleOn_alphaNext : H.alphaNext.IsCycleOn {d.discPoint 0, d.discPoint 1} := by
   simpa only [← d.range_discPoint, d.alpha_eq_last_iff, Set.ofPred_mem_eq] using
     H.alphaNext_isCycleOn (Fin.last n)
 
-/-- The `β`-circle of the disc runs through its two points. -/
+/-- The $`\beta`-circle of the disc runs through its two points. -/
 private theorem isCycleOn_betaNext : H.betaNext.IsCycleOn {d.discPoint 0, d.discPoint 1} := by
   simpa only [← d.range_discPoint, d.beta_eq_last_iff, Set.ofPred_mem_eq] using
     H.betaNext_isCycleOn (Fin.last n)
 
-/-- The second point of the disc follows the first along the `α`-circle. -/
+/-- The second point of the disc follows the first along the $`\alpha`-circle. -/
 @[simp]
 theorem alphaNext_discPoint_zero : H.alphaNext (d.discPoint 0) = d.discPoint 1 :=
   d.isCycleOn_alphaNext.apply_eq_of_pair d.discPoint_zero_ne_one
 
-/-- The first point of the disc follows the second along the `α`-circle. -/
+/-- The first point of the disc follows the second along the $`\alpha`-circle. -/
 @[simp]
 theorem alphaNext_discPoint_one : H.alphaNext (d.discPoint 1) = d.discPoint 0 :=
   (Set.pair_comm _ _ ▸ d.isCycleOn_alphaNext).apply_eq_of_pair d.discPoint_zero_ne_one.symm
 
-/-- The second point of the disc follows the first along the `β`-circle. -/
+/-- The second point of the disc follows the first along the $`\beta`-circle. -/
 @[simp]
 theorem betaNext_discPoint_zero : H.betaNext (d.discPoint 0) = d.discPoint 1 :=
   d.isCycleOn_betaNext.apply_eq_of_pair d.discPoint_zero_ne_one
 
-/-- The first point of the disc follows the second along the `β`-circle. -/
+/-- The first point of the disc follows the second along the $`\beta`-circle. -/
 @[simp]
 theorem betaNext_discPoint_one : H.betaNext (d.discPoint 1) = d.discPoint 0 :=
   (Set.pair_comm _ _ ▸ d.isCycleOn_betaNext).apply_eq_of_pair d.discPoint_zero_ne_one.symm
 
-/-- The four sides of the `β`-arcs of the disc, read off the crossing at its first point. -/
+/-- The four sides of the $`\beta`-arcs of the disc, read off the crossing at its first point. -/
 private theorem betaSides :
     H.betaLeft (d.discPoint 1) = d.discRegion 1 ∧ H.betaRight (d.discPoint 0) = d.discRegion 0 ∧
       H.betaRight (d.discPoint 1) = d.outerRegion := by
@@ -229,29 +243,31 @@ private theorem betaSides :
   · rw [d.alphaRight_discPoint_zero, d.betaLeft_discPoint_zero] at h₄
     exact absurd h₄.symm (d.discRegion_ne_outerRegion 2)
 
-/-- The `β`-crescent lies to the left of the `β`-arc starting at the second point of the disc. -/
+/-- The $`\beta`-crescent lies to the left of the $`\beta`-arc starting at the second point of the
+disc. -/
 @[simp]
 theorem betaLeft_discPoint_one : H.betaLeft (d.discPoint 1) = d.discRegion 1 :=
   d.betaSides.1
 
-/-- The `α`-crescent lies to the right of the `β`-arc starting at the first point of the disc. -/
+/-- The $`\alpha`-crescent lies to the right of the $`\beta`-arc starting at the first point of the
+disc. -/
 @[simp]
 theorem betaRight_discPoint_zero : H.betaRight (d.discPoint 0) = d.discRegion 0 :=
   d.betaSides.2.1
 
-/-- The surrounding region lies to the right of the `β`-arc starting at the second point of the
+/-- The surrounding region lies to the right of the $`\beta`-arc starting at the second point of the
 disc. -/
 @[simp]
 theorem betaRight_discPoint_one : H.betaRight (d.discPoint 1) = d.outerRegion :=
   d.betaSides.2.2
 
-/-- Off the two circles, the predecessor along the `α`-curves stays off them. -/
+/-- Off the two circles, the predecessor along the $`\alpha`-curves stays off them. -/
 private theorem forall_discPoint_ne_alphaNext_symm {p : Point} (hp : ∀ k, d.discPoint k ≠ p) :
     ∀ k, d.discPoint k ≠ H.alphaNext.symm p := by
   rw [d.forall_discPoint_ne_iff] at hp ⊢
   rwa [alpha_alphaNext_symm]
 
-/-- The regions to the left of the `β`-arcs off the two circles are not regions of the disc. -/
+/-- The regions to the left of the $`\beta`-arcs off the two circles are not regions of the disc. -/
 theorem betaLeft_notMem {p : Point} (hp : p ∉ Set.range d.discPoint) :
     H.betaLeft p ∉ Set.range d.discRegion := by
   have hp' : ∀ k, d.discPoint k ≠ H.alphaNext.symm p :=
@@ -261,7 +277,8 @@ theorem betaLeft_notMem {p : Point} (hp : p ∉ Set.range d.discPoint) :
   · exact h₁ ▸ d.alphaLeft_notMem fun ⟨k, hk⟩ => hp' k hk
   · exact h₄ ▸ d.alphaRight_notMem hp
 
-/-- The regions to the right of the `β`-arcs off the two circles are not regions of the disc. -/
+/-- The regions to the right of the $`\beta`-arcs off the two circles are not regions of the disc.
+-/
 theorem betaRight_notMem {p : Point} (hp : p ∉ Set.range d.discPoint) :
     H.betaRight p ∉ Set.range d.discRegion := by
   have hp' : ∀ k, d.discPoint k ≠ H.alphaNext.symm p :=
@@ -273,12 +290,12 @@ theorem betaRight_notMem {p : Point} (hp : p ∉ Set.range d.discPoint) :
 
 section Remove
 
-/-- The successor along the `α`-curves keeps the points off the two circles off them. -/
+/-- The successor along the $`\alpha`-curves keeps the points off the two circles off them. -/
 private theorem forall_discPoint_ne_alphaNext_iff (p : Point) :
     (∀ k, d.discPoint k ≠ H.alphaNext p) ↔ ∀ k, d.discPoint k ≠ p := by
   rw [d.forall_discPoint_ne_iff, d.forall_discPoint_ne_iff, alpha_alphaNext]
 
-/-- The successor along the `β`-curves keeps the points off the two circles off them. -/
+/-- The successor along the $`\beta`-curves keeps the points off the two circles off them. -/
 private theorem forall_discPoint_ne_betaNext_iff (p : Point) :
     (∀ k, d.discPoint k ≠ H.betaNext p) ↔ ∀ k, d.discPoint k ≠ p := by
   rw [d.forall_discPoint_ne_iff_beta, d.forall_discPoint_ne_iff_beta, beta_betaNext]
@@ -291,11 +308,11 @@ private theorem notMem_range_discPoint (p : d.RemainingPoint) :
     (p : Point) ∉ Set.range d.discPoint :=
   fun ⟨k, h⟩ => p.property k h
 
-/-- The `α`-curve through a point off the two circles, among the first `n` curves. -/
+/-- The $`\alpha`-curve through a point off the two circles, among the first {lean}`n` curves. -/
 private def remainingAlpha (p : d.RemainingPoint) : Fin n :=
   (H.alpha p).castPred ((d.forall_discPoint_ne_iff p).1 p.property)
 
-/-- The `β`-curve through a point off the two circles, among the first `n` curves. -/
+/-- The $`\beta`-curve through a point off the two circles, among the first {lean}`n` curves. -/
 private def remainingBeta (p : d.RemainingPoint) : Fin n :=
   (H.beta p).castPred ((d.forall_discPoint_ne_iff_beta p).1 p.property)
 
@@ -307,11 +324,11 @@ private theorem castSucc_remainingBeta (p : d.RemainingPoint) :
     (d.remainingBeta p).castSucc = H.beta p :=
   Fin.castSucc_castPred _ _
 
-/-- The successor along the `α`-curves, on the points off the two circles. -/
+/-- The successor along the $`\alpha`-curves, on the points off the two circles. -/
 private def remainingAlphaNext : Equiv.Perm d.RemainingPoint :=
   H.alphaNext.subtypePerm d.forall_discPoint_ne_alphaNext_iff
 
-/-- The successor along the `β`-curves, on the points off the two circles. -/
+/-- The successor along the $`\beta`-curves, on the points off the two circles. -/
 private def remainingBetaNext : Equiv.Perm d.RemainingPoint :=
   H.betaNext.subtypePerm d.forall_discPoint_ne_betaNext_iff
 
@@ -331,7 +348,8 @@ private theorem coe_remainingBetaNext_symm (p : d.RemainingPoint) :
     (d.remainingBetaNext.symm p : Point) = H.betaNext.symm p :=
   (rfl)
 
-/-- The successor along the `α`-curves is one cycle on each of the first `n` `α`-curves. -/
+/-- The successor along the $`\alpha`-curves is one cycle on each of the first {lean}`n`
+$`\alpha`-curves. -/
 private theorem remainingAlphaNext_isCycleOn (i : Fin n) :
     d.remainingAlphaNext.IsCycleOn {p | d.remainingAlpha p = i} := by
   have hmem (p : d.RemainingPoint) : p ∈ {p | d.remainingAlpha p = i} ↔ H.alpha p = i.castSucc :=
@@ -342,7 +360,8 @@ private theorem remainingAlphaNext_isCycleOn (i : Fin n) :
   · rw [remainingAlphaNext, Equiv.Perm.sameCycle_subtypePerm]
     exact hf.2 ((hmem p).1 hp) ((hmem q).1 hq)
 
-/-- The successor along the `β`-curves is one cycle on each of the first `n` `β`-curves. -/
+/-- The successor along the $`\beta`-curves is one cycle on each of the first {lean}`n`
+$`\beta`-curves. -/
 private theorem remainingBetaNext_isCycleOn (j : Fin n) :
     d.remainingBetaNext.IsCycleOn {p | d.remainingBeta p = j} := by
   have hmem (p : d.RemainingPoint) : p ∈ {p | d.remainingBeta p = j} ↔ H.beta p = j.castSucc :=
@@ -393,7 +412,7 @@ private theorem remainingRegionCovered (r : d.RemainingRegion) :
 
 /-- The Heegaard diagram with a basepoint disc removed: the two circles, their two points, the
 three regions of the disc and the basepoint in the lens are erased, and the surrounding region
-`outerRegion` regains the disc. -/
+{name}`outerRegion` regains the disc. -/
 noncomputable def removeBasepoint :
     HeegaardRegionSystem n d.RemainingPoint d.RemainingRegion d.RemainingBasepoint where
   pointFintype := letI := H.pointFintype; Fintype.ofFinite _
@@ -419,61 +438,61 @@ noncomputable def removeBasepoint :
     simpa [Subtype.ext_iff] using d.remainingRegionCovered r
   basepoint z := ⟨H.basepoint z, forall_discRegion_ne _ (d.basepoint_notMem z.property)⟩
 
-/-- The point keeps its `α`-curve, the last curve being removed. -/
+/-- The point keeps its $`\alpha`-curve, the last curve being removed. -/
 @[simp]
 theorem castSucc_removeBasepoint_alpha (p : d.RemainingPoint) :
     (d.removeBasepoint.alpha p).castSucc = H.alpha p :=
   d.castSucc_remainingAlpha p
 
-/-- The point keeps its `β`-curve, the last curve being removed. -/
+/-- The point keeps its $`\beta`-curve, the last curve being removed. -/
 @[simp]
 theorem castSucc_removeBasepoint_beta (p : d.RemainingPoint) :
     (d.removeBasepoint.beta p).castSucc = H.beta p :=
   d.castSucc_remainingBeta p
 
-/-- The successor along the `α`-curves is the old one. -/
+/-- The successor along the $`\alpha`-curves is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_alphaNext (p : d.RemainingPoint) :
     (d.removeBasepoint.alphaNext p : Point) = H.alphaNext p :=
   (rfl)
 
-/-- The predecessor along the `α`-curves is the old one. -/
+/-- The predecessor along the $`\alpha`-curves is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_alphaNext_symm (p : d.RemainingPoint) :
     (d.removeBasepoint.alphaNext.symm p : Point) = H.alphaNext.symm p :=
   (rfl)
 
-/-- The successor along the `β`-curves is the old one. -/
+/-- The successor along the $`\beta`-curves is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_betaNext (p : d.RemainingPoint) :
     (d.removeBasepoint.betaNext p : Point) = H.betaNext p :=
   (rfl)
 
-/-- The predecessor along the `β`-curves is the old one. -/
+/-- The predecessor along the $`\beta`-curves is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_betaNext_symm (p : d.RemainingPoint) :
     (d.removeBasepoint.betaNext.symm p : Point) = H.betaNext.symm p :=
   (rfl)
 
-/-- The region to the left of an `α`-arc is the old one. -/
+/-- The region to the left of an $`\alpha`-arc is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_alphaLeft (p : d.RemainingPoint) :
     (d.removeBasepoint.alphaLeft p : Region) = H.alphaLeft p :=
   (rfl)
 
-/-- The region to the right of an `α`-arc is the old one. -/
+/-- The region to the right of an $`\alpha`-arc is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_alphaRight (p : d.RemainingPoint) :
     (d.removeBasepoint.alphaRight p : Region) = H.alphaRight p :=
   (rfl)
 
-/-- The region to the left of a `β`-arc is the old one. -/
+/-- The region to the left of a $`\beta`-arc is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_betaLeft (p : d.RemainingPoint) :
     (d.removeBasepoint.betaLeft p : Region) = H.betaLeft p :=
   (rfl)
 
-/-- The region to the right of a `β`-arc is the old one. -/
+/-- The region to the right of a $`\beta`-arc is the old one. -/
 @[simp]
 theorem coe_removeBasepoint_betaRight (p : d.RemainingPoint) :
     (d.removeBasepoint.betaRight p : Region) = H.betaRight p :=
@@ -541,8 +560,8 @@ theorem basepointEquiv_inr (u : Unit) : d.basepointEquiv (Sum.inr u) = d.discBas
   (rfl)
 
 /-- Removing a basepoint disc and adding a basepoint back in the surrounding region recovers the
-diagram, up to the identifications `pointEquiv`, `regionEquiv` and `basepointEquiv` of its points,
-regions and basepoints. -/
+diagram, up to the identifications {name}`pointEquiv`, {name}`regionEquiv` and
+{name}`basepointEquiv` of its points, regions and basepoints. -/
 noncomputable def iso : (d.removeBasepoint.addBasepoint d.remainingOuter).Iso H where
   pointEquiv := d.pointEquiv
   regionEquiv := d.regionEquiv
@@ -578,17 +597,17 @@ noncomputable def iso : (d.removeBasepoint.addBasepoint d.remainingOuter).Iso H 
     · simp
     · simp
 
-/-- The bijection of points of `TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
+/-- The bijection of points of {name}`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
 @[simp]
 theorem iso_pointEquiv : d.iso.pointEquiv = d.pointEquiv :=
   (rfl)
 
-/-- The bijection of regions of `TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
+/-- The bijection of regions of {name}`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
 @[simp]
 theorem iso_regionEquiv : d.iso.regionEquiv = d.regionEquiv :=
   (rfl)
 
-/-- The bijection of basepoints of `TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
+/-- The bijection of basepoints of {name}`TauCeti.HeegaardRegionSystem.BasepointDisc.iso`. -/
 @[simp]
 theorem iso_basepointEquiv : d.iso.basepointEquiv = d.basepointEquiv :=
   (rfl)
@@ -597,17 +616,18 @@ end Iso
 
 section Hat
 
-/-- The identification `CF̂ ⊗ W ≅ CF̂(H)` of the hat chain group of the diagram with a basepoint
-disc removed, tensored with the two-dimensional space `W` on the two points of the disc, with the
-hat chain group of the diagram, sending `x ⊗ k` to the generator formed by the points of `x` and
-the point `discPoint k`. -/
+/-- The identification $`\widehat{CF} \otimes W \simeq \widehat{CF}(H)` (a $`\mathbb{Z}/2`-linear
+isomorphism) of the hat chain group of the diagram with a basepoint disc removed, tensored with the
+two-dimensional space $`W` on the two points of the disc, with the hat chain group of the diagram,
+sending $`x \otimes k` to the generator formed by the points of $`x` and the point
+{forward_lean}`discPoint k`. -/
 noncomputable def hatChainEquiv :
     (d.removeBasepoint.Generator →₀ ZMod 2) ⊗[ZMod 2] (Fin 2 →₀ ZMod 2) ≃ₗ[ZMod 2]
       (H.Generator →₀ ZMod 2) :=
   d.removeBasepoint.addBasepointChainEquiv d.remainingOuter ≪≫ₗ d.iso.chainEquiv (ZMod 2)
 
-/-- The identification sends `x ⊗ k` to the generator formed by the points of `x` and the point
-`discPoint k`. -/
+/-- The identification sends $`x \otimes k` to the generator formed by the points of {lean}`x` and
+the point {forward_lean}`discPoint k`. -/
 @[simp]
 theorem hatChainEquiv_single_tmul_single (x : d.removeBasepoint.Generator) (k : Fin 2)
     (a b : ZMod 2) :
@@ -643,8 +663,9 @@ theorem addBasepointEuler_removeBasepointEuler {χ : Region → ℤ}
 variable [Fintype Point] [Fintype d.RemainingPoint] [Fintype Region]
 
 /-- If the region surrounding a basepoint disc contains another basepoint and the three regions of
-the disc are discs, the hat differential of the diagram is `∂ ⊗ 1` on `CF̂ ⊗ W`, where `∂` is the
-hat differential of the diagram with the disc removed and `W` carries the zero differential. -/
+the disc are discs, the hat differential of the diagram is $`\partial \otimes 1` on
+$`\widehat{CF} \otimes W`, where $`\partial` is the hat differential of the diagram with the disc
+removed and $`W` carries the zero differential. -/
 theorem hatDifferential_comp_hatChainEquiv {χ : Region → ℤ}
     (hz : ∃ z ≠ d.discBasepoint, H.basepoint z = d.outerRegion)
     (hχ : ∀ k, χ (d.discRegion k) = 1) :
@@ -670,8 +691,8 @@ section AddBasepoint
 
 variable (H : HeegaardRegionSystem n Point Region Basepoint) (r₀ : Region)
 
-/-- The basepoint disc created by adding a basepoint in the region `r₀`: the two new points, the
-three new regions, the remainder of `r₀` around them and the new basepoint. -/
+/-- The basepoint disc created by adding a basepoint in the region {lean}`r₀`: the two new points,
+the three new regions, the remainder of {lean}`r₀` around them and the new basepoint. -/
 def addBasepointDisc : (H.addBasepoint r₀).BasepointDisc where
   discPoint := Function.Embedding.inr
   discRegion := Function.Embedding.inr
@@ -721,7 +742,7 @@ theorem addBasepointDisc_discRegion (k : Fin 3) :
     (H.addBasepointDisc r₀).discRegion k = Sum.inr k :=
   (rfl)
 
-/-- The region surrounding the disc is the remainder of `r₀`. -/
+/-- The region surrounding the disc is the remainder of {lean}`r₀`. -/
 @[simp]
 theorem addBasepointDisc_outerRegion : (H.addBasepointDisc r₀).outerRegion = Sum.inl r₀ :=
   (rfl)

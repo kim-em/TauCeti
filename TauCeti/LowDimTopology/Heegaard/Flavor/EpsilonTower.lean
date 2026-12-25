@@ -10,96 +10,114 @@ public import TauCeti.LowDimTopology.Heegaard.Flavor.Summand
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The towers of the `ε`-class summands of `HF⁺`
+# The towers of the $`\varepsilon`-class summands of $`HF^+`
 
-Let `H` be a Heegaard diagram, given by its region incidence data `TauCeti.HeegaardRegionSystem`,
-whose combinatorial minus differential squares to zero. The image of `HF^∞` in `HF⁺` is a direct
-sum of towers `(ZMod 2)[U, U⁻¹] ⧸ (ZMod 2)[U]`, one for each unit of rank of `HF⁻` over
-`(ZMod 2)[U]` (`TauCeti.HeegaardRegionSystem.nonempty_range_infinityToPlus_linearEquiv_pi`). This
-file proves the same statement in the summand of each `ε`-class `c` of generators, which on an
-actual diagram is the spin^c structure `s` represented by `c`: the image of `HF^∞` in `HF⁺(c)` is
-a direct sum of towers, one for each unit of rank of `HF⁻(c)`
-(`HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi`).
-For a rational homology sphere `HF^∞(Y, s)` has rank one, and the least degree of this one tower
-gives the correction term `d(Y, s)`. Its relative version here is
-`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom`: on a diagram whose domain counts
-agree with the holomorphic differential, `d(Y, s)` is `epsilonTowerBottom - 2` for the absolute
-grading, a normalization that is not part of this file.
+Let $`H` be a Heegaard diagram, given by its region incidence data
+{name}`TauCeti.HeegaardRegionSystem`, whose combinatorial minus differential squares to zero. The
+image of $`HF^\infty` in $`HF^+` is a direct sum of towers
+$`(\operatorname{ZMod}(2))[U, U^{-1}] / (\operatorname{ZMod}(2))[U]`, one for each unit of rank of
+$`HF^-` over $`(\operatorname{ZMod}(2))[U]`
+({name}`TauCeti.HeegaardRegionSystem.nonempty_range_infinityToPlus_linearEquiv_pi`). This file
+proves the same statement in the summand of each $`\varepsilon`-class $`c` of generators, which on
+an actual diagram is the spin^c structure $`s` represented by $`c`: the image of $`HF^\infty` in
+$`HF^+(c)` is a direct sum of towers, one for each unit of rank of $`HF^-(c)`
+({forward (full := TauCeti.HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi)}`HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi`).
+For a rational homology sphere $`HF^\infty(Y, s)` has rank one, and the least degree of this one
+tower gives the correction term $`d(Y, s)`. Its relative version here is
+{name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom`: on a diagram whose domain
+counts agree with the holomorphic differential, $`d(Y, s)` is
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`IsMaslovGrading.epsilonTowerBottom`
+minus $`2` for the absolute grading, a normalization that is not part of this file.
 
-* **The maps of a class.** The summands `HF⁻(c)`, `HF^∞(c)` and `HF⁺(c)` are the images of the
-  projections induced by the projection of a chain onto the generators of `c`
-  (`TauCeti.LowDimTopology.Heegaard.Flavor.Summand`). The maps `HF⁻ → HF^∞ → HF⁺` commute with
-  these projections, so they restrict to maps `HF⁻(c) → HF^∞(c) → HF⁺(c)`
-  (`TauCeti.HeegaardRegionSystem.minusToInfinitySummand`,
-  `TauCeti.HeegaardRegionSystem.infinityToPlusSummand`).
-* **Localization and exactness by class.** Since `HF⁻ → HF^∞` is the localization at the powers of
-  `U`, so is its restriction `HF⁻(c) → HF^∞(c)`
-  (`TauCeti.HeegaardRegionSystem.isLocalizedModule_minusToInfinitySummand`, by
-  `IsLocalizedModule.restrict`), and exactness at `HF^∞` restricts to exactness at `HF^∞(c)`
-  (`TauCeti.HeegaardRegionSystem.exact_minusToInfinitySummand_infinityToPlusSummand`).
-* **The towers of a class.** The image of `HF^∞(c) → HF⁺(c)` is the part of the image of `HF^∞`
-  lying in `HF⁺(c)` (`TauCeti.HeegaardRegionSystem.map_range_infinityToPlusSummand`), and by
-  exactness it is the cokernel of the localization `HF⁻(c) → U⁻¹ HF⁻(c)`. Hence it is a direct sum
-  of `r` towers, with `r` the rank of `HF⁻(c)` over `(ZMod 2)[U]`. It vanishes exactly when
-  `HF⁻(c)` has rank zero
-  (`TauCeti.HeegaardRegionSystem.range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff`); so,
-  for a Maslov grading, the tower degrees of `c` are nonempty exactly when `HF⁻(c)` has positive
-  rank
-  (`HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero`),
-  and only then is the bottom `IsMaslovGrading.epsilonTowerBottom` of the tower of `c` the least
-  degree of an actual class.
-* **Rank one.** When `HF⁻(c)` has rank one, as for a rational homology sphere, the image is a
-  single tower, whose classes killed by `U` are `0` and the class of `U⁻¹`
-  (`TauCeti.HeegaardRegionSystem.eq_of_X_smul_eq_zero_of_finrank_eq_one`).
-* **The degrees of the tower.** For a Maslov grading, `U` lowers degrees by two, so it kills the
-  classes of the tower of `c` at its bottom
-  (`IsMaslovGrading.X_smul_eq_zero_of_mem_plusHomologyGrading_piece_epsilonTowerBottom`). In rank
-  one these span the `U`-kernel of the tower, so a nonzero class of the tower killed by `U` lies at
-  the bottom (`IsMaslovGrading.eq_epsilonTowerBottom_of_X_smul_eq_zero`). Every class of the tower
-  is killed by a power of `U`, and the last nonzero power lies at the bottom
-  (`IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul`); so in rank one the tower degrees
-  are exactly `epsilonTowerBottom + 2 k`, `k : ℕ`
-  (`IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`). The non-torsion degrees of
-  `HF⁻(c)` are computed from this in `TauCeti.LowDimTopology.Heegaard.Flavor.NonTorsion`.
+* *The maps of a class.* The summands $`HF^-(c)`, $`HF^\infty(c)` and $`HF^+(c)` are the images of
+  the projections induced by the projection of a chain onto the generators of $`c`
+  ({module}`TauCeti.LowDimTopology.Heegaard.Flavor.Summand`). The maps
+  $`HF^- \to HF^\infty \to HF^+` commute with these projections, so they restrict to maps
+  $`HF^-(c) \to HF^\infty(c) \to HF^+(c)`
+  ({forward}`TauCeti.HeegaardRegionSystem.minusToInfinitySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityToPlusSummand`).
+* *Localization and exactness by class.* Since $`HF^- \to HF^\infty` is the localization at the
+  powers of $`U`, so is its restriction $`HF^-(c) \to HF^\infty(c)`
+  ({forward}`TauCeti.HeegaardRegionSystem.isLocalizedModule_minusToInfinitySummand`, by
+  {name}`IsLocalizedModule.restrict`), and exactness at $`HF^\infty` restricts to exactness at
+  $`HF^\infty(c)`
+  ({forward}`TauCeti.HeegaardRegionSystem.exact_minusToInfinitySummand_infinityToPlusSummand`).
+* *The towers of a class.* The image of $`HF^\infty(c) \to HF^+(c)` is the part of the image of
+  $`HF^\infty` lying in $`HF^+(c)`
+  ({forward}`TauCeti.HeegaardRegionSystem.map_range_infinityToPlusSummand`), and by exactness it is
+  the cokernel of the localization $`HF^-(c) \to U^{-1} HF^-(c)`. Hence it is a direct sum of $`r`
+  towers, with $`r` the rank of $`HF^-(c)` over $`(\operatorname{ZMod}(2))[U]`. It vanishes exactly
+  when $`HF^-(c)` has rank zero
+  ({forward}`TauCeti.HeegaardRegionSystem.range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff`);
+  so, for a Maslov grading, the tower degrees of $`c` are nonempty exactly when $`HF^-(c)` has
+  positive rank
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero)}`HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero`),
+  and only then is the bottom
+  {name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`IsMaslovGrading.epsilonTowerBottom`
+  of the tower of $`c` the least degree of an actual class.
+* *Rank one.* When $`HF^-(c)` has rank one, as for a rational homology sphere, the image is a
+  single tower, whose classes killed by $`U` are $`0` and the class of $`U^{-1}`
+  ({forward}`TauCeti.HeegaardRegionSystem.eq_of_X_smul_eq_zero_of_finrank_eq_one`).
+* *The degrees of the tower.* For a Maslov grading, $`U` lowers degrees by two, so it kills the
+  classes of the tower of $`c` at its bottom
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.X_smul_eq_zero_of_mem_plusHomologyGrading_piece_epsilonTowerBottom)}`IsMaslovGrading.X_smul_eq_zero_of_mem_plusHomologyGrading_piece_epsilonTowerBottom`).
+  In rank one these span the $`U`-kernel of the tower, so a nonzero class of the tower killed by
+  $`U` lies at the bottom
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.eq_epsilonTowerBottom_of_X_smul_eq_zero)}`IsMaslovGrading.eq_epsilonTowerBottom_of_X_smul_eq_zero`).
+  Every class of the tower is killed by a power of $`U`, and the last nonzero power lies at the
+  bottom
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul)}`IsMaslovGrading.exists_lt_eq_epsilonTowerBottom_add_two_mul`);
+  so in rank one the tower degrees are exactly $`\operatorname{epsilonTowerBottom} + 2k`,
+  $`k : \mathbb{N}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one)}`IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`).
+  The non-torsion degrees of $`HF^-(c)` are computed from this in
+  {module -checked}`TauCeti.LowDimTopology.Heegaard.Flavor.NonTorsion`.
 
-As in `TauCeti.LowDimTopology.Heegaard.Flavor.Homology`, the complexes count domains, and
-`∂⁻ ∘ ∂⁻ = 0` is a hypothesis.
+As in {module}`TauCeti.LowDimTopology.Heegaard.Flavor.Homology`, the complexes count domains, and
+$`\partial^- \circ \partial^- = 0` is a hypothesis.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.minusToInfinitySummand`,
-  `TauCeti.HeegaardRegionSystem.infinityToPlusSummand`: the maps `HF⁻(c) → HF^∞(c) → HF⁺(c)`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusToInfinitySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityToPlusSummand`: the maps
+  $`HF^-(c) \to HF^\infty(c) \to HF^+(c)`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isLocalizedModule_minusToInfinitySummand`: `HF^∞(c)` is the
-  localization of `HF⁻(c)` at the powers of `U`.
-* `TauCeti.HeegaardRegionSystem.exact_minusToInfinitySummand_infinityToPlusSummand`: exactness at
-  `HF^∞(c)`.
-* `HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi`:
-  the image of `HF^∞` in `HF⁺(c)` is a direct sum of towers, one for each unit of rank of `HF⁻(c)`.
-* `TauCeti.HeegaardRegionSystem.eq_of_X_smul_eq_zero_of_finrank_eq_one`: when `HF⁻(c)` has rank
-  one, the classes of this tower killed by `U` form a line.
-* `TauCeti.HeegaardRegionSystem.range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff` and
-  `HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero`: the
-  tower of `c` is empty exactly when `HF⁻(c)` has rank zero.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.eq_epsilonTowerBottom_of_X_smul_eq_zero`: in rank
-  one, a nonzero class of the tower killed by `U` lies at the bottom.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`:
-  in rank one, the tower degrees are `epsilonTowerBottom + 2 k`.
+* {forward}`TauCeti.HeegaardRegionSystem.isLocalizedModule_minusToInfinitySummand`: $`HF^\infty(c)`
+  is the localization of $`HF^-(c)` at the powers of $`U`.
+* {forward}`TauCeti.HeegaardRegionSystem.exact_minusToInfinitySummand_infinityToPlusSummand`:
+  exactness at $`HF^\infty(c)`.
+* {forward (full := TauCeti.HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi)}`HeegaardRegionSystem.nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi`:
+  the image of $`HF^\infty` in $`HF^+(c)` is a direct sum of towers, one for each unit of rank of
+  $`HF^-(c)`.
+* {forward}`TauCeti.HeegaardRegionSystem.eq_of_X_smul_eq_zero_of_finrank_eq_one`: when $`HF^-(c)`
+  has rank one, the classes of this tower killed by $`U` form a line.
+* {forward}`TauCeti.HeegaardRegionSystem.range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero)}`HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff_finrank_ne_zero`:
+  the tower of $`c` is empty exactly when $`HF^-(c)` has rank zero.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.eq_epsilonTowerBottom_of_X_smul_eq_zero`:
+  in rank one, a nonzero class of the tower killed by $`U` lies at the bottom.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_eq_range_of_finrank_eq_one`:
+  in rank one, the tower degrees are $`\operatorname{epsilonTowerBottom} + 2k`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the splitting
-  `CF^∞(Y) = ⊕_s CF^∞(Y, s)` along spin^c structures, and its flavors).
+  $`CF^\infty(Y) = \bigoplus_s CF^\infty(Y, s)` along spin^c structures, and its flavors).
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
-  [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4 (the tower `𝒯⁺` in `HF⁺(Y, s)` as
-  the image of `HF^∞(Y, s)`, and Definition 4.1 of `d(Y, s)` as its least grading).
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
+  [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4 (the tower $`\mathcal{T}^+` in
+  $`HF^+(Y, s)` as the image of $`HF^\infty(Y, s)`, and Definition 4.1 of $`d(Y, s)` as its least
+  grading).
 -/
 
 public section
@@ -118,13 +136,15 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 variable (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
 
-/-- The map `HF⁻(c) → HF^∞(c)` restricting `HF⁻ → HF^∞` to the summands of the `ε`-class `c`. -/
+/-- The map $`HF^-(c) \to HF^\infty(c)` restricting $`HF^- \to HF^\infty` to the summands of the
+$`\varepsilon`-class {lean}`c`. -/
 noncomputable def minusToInfinitySummand (c : H.EpsilonClass) :
     H.minusHomologySummand hd c →ₗ[(ZMod 2)[X]] H.infinityHomologySummand hd c :=
   (H.minusToInfinity hd).restrict fun _ ha => mem_infinityHomologySummand_iff.mpr <| by
     rw [← minusToInfinity_minusHomologyProjection, mem_minusHomologySummand_iff.mp ha]
 
-/-- The map `HF^∞(c) → HF⁺(c)` restricting `HF^∞ → HF⁺` to the summands of the `ε`-class `c`. -/
+/-- The map $`HF^\infty(c) \to HF^+(c)` restricting $`HF^\infty \to HF^+` to the summands of the
+$`\varepsilon`-class {lean}`c`. -/
 noncomputable def infinityToPlusSummand (c : H.EpsilonClass) :
     H.infinityHomologySummand hd c →ₗ[(ZMod 2)[X]] H.plusHomologySummand hd c :=
   (H.infinityToPlus hd).restrict fun _ hb => mem_plusHomologySummand_iff.mpr <| by
@@ -141,8 +161,8 @@ theorem coe_infinityToPlusSummand_apply (c : H.EpsilonClass)
     (H.infinityToPlusSummand hd c b : H.plusHomology χ hd) = H.infinityToPlus hd b :=
   (rfl)
 
-/-- **`HF^∞(c)` is the localization of `HF⁻(c)` at the powers of `U`**, as the restriction of the
-localization `HF⁻ → HF^∞` to the images of compatible idempotents. -/
+/-- *$`HF^\infty(c)` is the localization of $`HF^-(c)` at the powers of $`U`*, as the restriction of
+the localization $`HF^- \to HF^\infty` to the images of compatible idempotents. -/
 theorem isLocalizedModule_minusToInfinitySummand (c : H.EpsilonClass) :
     IsLocalizedModule (Submonoid.powers (X : (ZMod 2)[X])) (H.minusToInfinitySummand hd c) := by
   have := isLocalizedModule_minusToInfinity hd
@@ -151,8 +171,8 @@ theorem isLocalizedModule_minusToInfinitySummand (c : H.EpsilonClass) :
     (fun _ hb => mem_infinityHomologySummand_iff.mp hb) _
     (LinearMap.ext (minusToInfinity_minusHomologyProjection hd c))
 
-/-- **Exactness at `HF^∞(c)`.** A class of `HF^∞(c)` vanishes in `HF⁺(c)` exactly when it comes
-from `HF⁻(c)`. -/
+/-- *Exactness at $`HF^\infty(c)`.* A class of $`HF^\infty(c)` vanishes in $`HF^+(c)` exactly when
+it comes from $`HF^-(c)`. -/
 theorem exact_minusToInfinitySummand_infinityToPlusSummand (c : H.EpsilonClass) :
     Function.Exact (H.minusToInfinitySummand hd c) (H.infinityToPlusSummand hd c) := by
   rintro ⟨b, hb⟩
@@ -165,8 +185,8 @@ theorem exact_minusToInfinitySummand_infinityToPlusSummand (c : H.EpsilonClass) 
     exact Subtype.ext ((exact_minusToInfinity_infinityToPlus hd b).mpr
       ⟨a, congrArg Subtype.val ha⟩)
 
-/-- The image of `HF^∞(c) → HF⁺(c)` is the part of the image of `HF^∞ → HF⁺` lying in the summand
-`HF⁺(c)`. -/
+/-- The image of $`HF^\infty(c) \to HF^+(c)` is the part of the image of $`HF^\infty \to HF^+` lying
+in the summand $`HF^+(c)`. -/
 theorem map_range_infinityToPlusSummand (c : H.EpsilonClass) :
     (LinearMap.range (H.infinityToPlusSummand hd c)).map (H.plusHomologySummand hd c).subtype =
       LinearMap.range (H.infinityToPlus hd) ⊓ H.plusHomologySummand hd c := by
@@ -178,10 +198,11 @@ theorem map_range_infinityToPlusSummand (c : H.EpsilonClass) :
     rw [coe_infinityToPlusSummand_apply, infinityToPlus_infinityHomologyProjection, hb]
     exact mem_plusHomologySummand_iff.mp hy
 
-/-- **The image of `HF^∞` in `HF⁺(c)` is a sum of towers.** For each `ε`-class `c`, the classes of
-the summand `HF⁺(c)` coming from `HF^∞` form a `(ZMod 2)[U]`-module isomorphic to the direct sum of
-`r` copies of the tower `(ZMod 2)[U, U⁻¹] ⧸ (ZMod 2)[U]`, where `r` is the rank of the summand
-`HF⁻(c)` over `(ZMod 2)[U]`. -/
+/-- *The image of $`HF^\infty` in $`HF^+(c)` is a sum of towers.* For each $`\varepsilon`-class
+{lean}`c`, the classes of the summand $`HF^+(c)` coming from $`HF^\infty` form a
+$`(\operatorname{ZMod}(2))[U]`-module isomorphic to the direct sum of $`r` copies of the tower
+$`(\operatorname{ZMod}(2))[U, U^{-1}] / (\operatorname{ZMod}(2))[U]`, where $`r` is the rank of the
+summand $`HF^-(c)` over $`(\operatorname{ZMod}(2))[U]`. -/
 theorem nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi (c : H.EpsilonClass) :
     Nonempty (↥(LinearMap.range (H.infinityToPlus hd) ⊓ H.plusHomologySummand hd c) ≃ₗ[(ZMod 2)[X]]
       (Fin (Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c)) →
@@ -193,8 +214,8 @@ theorem nonempty_range_infinityToPlus_inf_plusHomologySummand_linearEquiv_pi (c 
   exact ⟨((Submodule.equivMapOfInjective _ (Submodule.injective_subtype _) _).trans
     (LinearEquiv.ofEq _ _ (map_range_infinityToPlusSummand hd c))).symm.trans e⟩
 
-/-- **The image of `HF^∞` in `HF⁺(c)` vanishes exactly when `HF⁻(c)` has rank zero** over
-`(ZMod 2)[U]`. -/
+/-- *The image of $`HF^\infty` in $`HF^+(c)` vanishes exactly when $`HF^-(c)` has rank zero* over
+$`(\operatorname{ZMod}(2))[U]`. -/
 theorem range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff (c : H.EpsilonClass) :
     LinearMap.range (H.infinityToPlus hd) ⊓ H.plusHomologySummand hd c = ⊥ ↔
       Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 0 := by
@@ -205,10 +226,11 @@ theorem range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff (c : H.EpsilonCl
     (Algebra.linearMap (ZMod 2)[X] (ZMod 2)[T;T⁻¹])
     (exact_minusToInfinitySummand_infinityToPlusSummand hd c)
 
-/-- **The tower of a class of rank one has a one-dimensional `U`-kernel.** If `HF⁻(c)` has rank
-one over `(ZMod 2)[U]`, two nonzero classes of `HF⁺(c)` coming from `HF^∞` and killed by `U` are
-equal: these classes form a single tower `(ZMod 2)[U, U⁻¹] ⧸ (ZMod 2)[U]`, in which the classes
-killed by `U` are the multiples of the class of `U⁻¹`. -/
+/-- *The tower of a class of rank one has a one-dimensional $`U`-kernel.* If $`HF^-(c)` has rank one
+over $`(\operatorname{ZMod}(2))[U]`, two nonzero classes of $`HF^+(c)` coming from $`HF^\infty` and
+killed by $`U` are equal: these classes form a single tower
+$`(\operatorname{ZMod}(2))[U, U^{-1}] / (\operatorname{ZMod}(2))[U]`, in which the classes killed by
+$`U` are the multiples of the class of $`U^{-1}`. -/
 theorem eq_of_X_smul_eq_zero_of_finrank_eq_one {c : H.EpsilonClass}
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1)
     {y₁ y₂ : H.plusHomology χ hd}
@@ -237,10 +259,10 @@ namespace IsMaslovGrading
 
 variable {gr : H.Generator → ℚ} {hd}
 
-/-- **The tower of `c` is nonempty exactly when `HF⁻(c)` has positive rank** over `(ZMod 2)[U]`.
-So the bottom `IsMaslovGrading.epsilonTowerBottom` of the tower of `c` is the least degree of a
-class of `HF⁺(c)` coming from `HF^∞` exactly when `HF⁻(c)` has positive rank, and it is `0` by
-convention otherwise. -/
+/-- *The tower of {lean}`c` is nonempty exactly when $`HF^-(c)` has positive rank* over
+$`(\operatorname{ZMod}(2))[U]`. So the bottom {name}`IsMaslovGrading.epsilonTowerBottom` of the
+tower of {lean}`c` is the least degree of a class of $`HF^+(c)` coming from $`HF^\infty` exactly
+when $`HF^-(c)` has positive rank, and it is $`0` by convention otherwise. -/
 theorem epsilonTowerDegrees_nonempty_iff_finrank_ne_zero (h : H.IsMaslovGrading χ gr)
     (c : H.EpsilonClass) :
     (h.epsilonTowerDegrees hd c).Nonempty ↔
@@ -248,8 +270,8 @@ theorem epsilonTowerDegrees_nonempty_iff_finrank_ne_zero (h : H.IsMaslovGrading 
   rw [h.epsilonTowerDegrees_nonempty_iff, Ne, Ne,
     range_infinityToPlus_inf_plusHomologySummand_eq_bot_iff]
 
-/-- **The bottom of the tower of `c` is killed by `U`.** `U` maps a class of the tower of `c` at
-the bottom into the tower of `c` in degree two lower, where it vanishes. -/
+/-- *The bottom of the tower of {lean}`c` is killed by $`U`.* $`U` maps a class of the tower of
+{lean}`c` at the bottom into the tower of {lean}`c` in degree two lower, where it vanishes. -/
 theorem X_smul_eq_zero_of_mem_plusHomologyGrading_piece_epsilonTowerBottom
     (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {y : H.plusHomology χ hd}
     (hy : y ∈ (h.plusHomologyGrading hd).piece (h.epsilonTowerBottom hd c))
@@ -263,9 +285,10 @@ theorem X_smul_eq_zero_of_mem_plusHomologyGrading_piece_epsilonTowerBottom
 
 variable {c : H.EpsilonClass}
 
-/-- **In rank one, the `U`-kernel of the tower of `c` lies at the bottom.** If `HF⁻(c)` has rank
-one, a nonzero class of the tower of `c` of degree `q` killed by `U` has `q = epsilonTowerBottom`:
-the tower has a one-dimensional `U`-kernel, which contains the nonzero classes at the bottom. -/
+/-- *In rank one, the $`U`-kernel of the tower of {lean}`c` lies at the bottom.* If $`HF^-(c)` has
+rank one, a nonzero class of the tower of {lean}`c` of degree {lean}`q` killed by $`U` has
+{lean}`q = h.epsilonTowerBottom hd c`: the tower has a one-dimensional $`U`-kernel, which contains
+the nonzero classes at the bottom. -/
 theorem eq_epsilonTowerBottom_of_X_smul_eq_zero (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) {q : ℚ}
     {y : H.plusHomology χ hd} (hy : y ∈ (h.plusHomologyGrading hd).piece q)
@@ -279,9 +302,9 @@ theorem eq_epsilonTowerBottom_of_X_smul_eq_zero (h : H.IsMaslovGrading χ gr)
   exact hy0 (by rw [← DirectSum.decompose_of_mem_same _ hy, DirectSum.decompose_of_mem_ne _ hz
     (Ne.symm hq)])
 
-/-- In rank one, a nonzero class of the tower of `c` of degree `q` killed by `U ^ N` has
-`q = epsilonTowerBottom + 2 k` for some `k < N`: if `U ^ (k + 1)` is the least power of `U`
-killing it, then `U ^ k` times it is a nonzero class of degree `q - 2 k` killed by `U`. -/
+/-- In rank one, a nonzero class of the tower of {lean}`c` of degree {lean}`q` killed by $`U^N` has
+$`q = \operatorname{epsilonTowerBottom} + 2k` for some $`k < N`: if $`U^{k + 1}` is the least power
+of $`U` killing it, then $`U^k` times it is a nonzero class of degree $`q - 2k` killed by $`U`. -/
 theorem exists_lt_eq_epsilonTowerBottom_add_two_mul (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) {q : ℚ}
     {y : H.plusHomology χ hd} (hy : y ∈ (h.plusHomologyGrading hd).piece q)
@@ -300,8 +323,8 @@ theorem exists_lt_eq_epsilonTowerBottom_add_two_mul (h : H.IsMaslovGrading χ gr
     (Nat.find_min hex (by omega))
   linarith
 
-/-- **The tower degrees of a class of rank one.** If `HF⁻(c)` has rank one, the degrees of the
-tower of `c` are exactly `epsilonTowerBottom + 2 k` for `k : ℕ`. -/
+/-- *The tower degrees of a class of rank one.* If $`HF^-(c)` has rank one, the degrees of the
+tower of {lean}`c` are exactly $`\operatorname{epsilonTowerBottom} + 2k` for $`k : \mathbb{N}`. -/
 theorem epsilonTowerDegrees_eq_range_of_finrank_eq_one (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) :
     h.epsilonTowerDegrees hd c = Set.range fun k : ℕ => h.epsilonTowerBottom hd c + 2 * k := by

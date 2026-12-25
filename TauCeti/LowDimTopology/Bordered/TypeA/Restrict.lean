@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.TypeA.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Box tensor differentials of module maps, restrictions and relabellings
 
-The box tensor differential `∂` of an `A∞` module `M` with a type `D` structure `N`
-(`TauCeti.TypeDStructure.typeABoxDifferential`) is compatible with the basic operations on its two
-arguments:
+The box tensor differential $`\partial` of an $`A_\infty` module $`M` with a type $`D` structure
+$`N` ({name}`TauCeti.TypeDStructure.typeABoxDifferential`) is compatible with the basic operations
+on its two arguments:
 
-* a linear map `M → M'` intertwining the operations of two `A∞` modules intertwines their box
-  tensor differentials;
-* if no coefficient of `N` leads from the generators satisfying `p` to the others, the box tensor
-  differential of the restriction of `N` to them (`TauCeti.TypeDStructure.restrict`) is that of `N`
-  on row vectors vanishing off them, and such row vectors have differentials vanishing off them;
-* relabelling the generators of `N` along an equivalence (`TauCeti.TypeDStructure.reindex`)
+* a linear map $`M \to M'` intertwining the operations of two $`A_\infty` modules intertwines their
+  box tensor differentials;
+* if no coefficient of $`N` leads from the generators satisfying $`p` to the others, the box tensor
+  differential of the restriction of $`N` to them ({name}`TauCeti.TypeDStructure.restrict`) is that
+  of $`N` on row vectors vanishing off them, and such row vectors have differentials vanishing off
+  them;
+* relabelling the generators of $`N` along an equivalence ({name}`TauCeti.TypeDStructure.reindex`)
   relabels its box tensor differential.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.typeABoxDifferential_comp_apply`: maps of modules intertwining the
-  operations intertwine the box tensor differentials.
-* `TauCeti.TypeDStructure.typeABoxDifferential_restrict_apply_of_act_eq_zero`: the box tensor
-  differential of a restriction.
-* `TauCeti.TypeDStructure.typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero`: the box tensor
-  differential does not leave a closed set of generators.
-* `TauCeti.TypeDStructure.typeABoxDifferential_reindex_apply`: the box tensor differential of a
-  relabelling.
+* {forward}`TauCeti.TypeDStructure.typeABoxDifferential_comp_apply`: maps of modules intertwining
+  the operations intertwine the box tensor differentials.
+* {forward}`TauCeti.TypeDStructure.typeABoxDifferential_restrict_apply_of_act_eq_zero`: the box
+  tensor differential of a restriction.
+* {forward}`TauCeti.TypeDStructure.typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero`: the
+  box tensor differential does not leave a closed set of generators.
+* {forward}`TauCeti.TypeDStructure.typeABoxDifferential_reindex_apply`: the box tensor differential
+  of a relabelling.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `A` modules with type `D` structures).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type $`A` modules with type $`D` structures).
 -/
 
 public section
@@ -52,10 +56,10 @@ variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [M
   {d : A →ₗ[R] A} {S : Type*} {ι : S → A} {X : Type*} [Fintype X] [DecidableEq X]
   (N : TypeDStructure d ι X) (Mm : UngradedAInfinityRightModule d M)
 
-/-- **Box tensor differentials commute with maps of modules.** A linear map `e : M → M'`
-intertwining the operations of two `A∞` modules intertwines their box tensor differentials with
-`N`, applied to the row vectors entrywise, when the operations of both matrix modules along the
-coefficient matrix of `N` vanish from some arity on. -/
+/-- *Box tensor differentials commute with maps of modules.* A linear map $`e : M \to M'`
+intertwining the operations of two $`A_\infty` modules intertwines their box tensor differentials
+with {lean}`N`, applied to the row vectors entrywise, when the operations of both matrix modules
+along the coefficient matrix of {lean}`N` vanish from some arity on. -/
 theorem typeABoxDifferential_comp_apply {M' : Type*} [AddCommGroup M'] [Module R M']
     (Mm' : UngradedAInfinityRightModule d M') (e : M →ₗ[R] M')
     (he : ∀ n a m, Mm'.act n a (e m) = e (Mm.act n a m)) {K : ℕ}
@@ -72,10 +76,10 @@ theorem typeABoxDifferential_comp_apply {M' : Type*} [AddCommGroup M'] [Module R
 variable {p : X → Prop} [DecidablePred p] (hp : ∀ x y, p x → ¬p y → N.coeff x y = 0)
 
 include hp in
-/-- **The box tensor differential of a restriction.** If no coefficient of `N` leads from the
-generators satisfying `p` to the others, the box tensor differential of the restriction of `N` to
-them is that of `N` on row vectors vanishing off them, when the operations of `M` vanish from some
-arity on. -/
+/-- *The box tensor differential of a restriction.* If no coefficient of {lean}`N` leads from the
+generators satisfying {lean}`p` to the others, the box tensor differential of the restriction of
+{lean}`N` to them is that of {lean}`N` on row vectors vanishing off them, when the operations of
+{lean}`M` vanish from some arity on. -/
 theorem typeABoxDifferential_restrict_apply_of_act_eq_zero {K : ℕ}
     (hK : ∀ n, K ≤ n → Mm.act n = 0) {φ : X → M} (hφ : ∀ x, ¬p x → φ x = 0) (z : {x // p x}) :
     (N.restrict p hp).typeABoxDifferential Mm (fun x => φ x) z = N.typeABoxDifferential Mm φ z := by
@@ -95,10 +99,10 @@ theorem typeABoxDifferential_restrict_apply_of_act_eq_zero {K : ℕ}
 
 omit [DecidablePred p] in
 include hp in
-/-- **The box tensor differential does not leave a closed set of generators.** If no coefficient
-of `N` leads from the generators satisfying `p` to the others, the box tensor differential of a
-row vector vanishing off them vanishes off them, when the operations of `M` vanish from some arity
-on. -/
+/-- *The box tensor differential does not leave a closed set of generators.* If no coefficient of
+{lean}`N` leads from the generators satisfying {lean}`p` to the others, the box tensor differential
+of a row vector vanishing off them vanishes off them, when the operations of {lean}`M` vanish from
+some arity on. -/
 theorem typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero {K : ℕ}
     (hK : ∀ n, K ≤ n → Mm.act n = 0) {φ : X → M} (hφ : ∀ x, ¬p x → φ x = 0) {z : X}
     (hz : ¬p z) : N.typeABoxDifferential Mm φ z = 0 := by
@@ -118,8 +122,8 @@ theorem typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero {K : ℕ}
     · rw [hφ _ hx0, map_zero]
   · rfl
 
-/-- **The box tensor differential of a relabelling.** Relabelling the generators of `N` along an
-equivalence `e : X ≃ X'` relabels its box tensor differential. -/
+/-- *The box tensor differential of a relabelling.* Relabelling the generators of {lean}`N` along an
+equivalence $`e : X \simeq X'` relabels its box tensor differential. -/
 theorem typeABoxDifferential_reindex_apply {X' : Type*} [Fintype X'] [DecidableEq X'] (e : X ≃ X')
     (φ : X → M) (z : X) :
     (N.reindex e).typeABoxDifferential Mm (φ ∘ e.symm) (e z) = N.typeABoxDifferential Mm φ z := by

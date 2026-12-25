@@ -8,118 +8,142 @@ module
 public import TauCeti.LowDimTopology.Bordered.Arced
 public import TauCeti.LowDimTopology.Bordered.Domain
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domains and admissibility of arced bordered Heegaard diagrams
 
-An arced bordered Heegaard diagram `H` of Lipshitz, Ozsváth and Thurston has two boundary circles
-`∂_L Σ` and `∂_R Σ`, carrying the ends of the left and of the right `α`-arcs, and in place of a
-basepoint an arc `z` from `∂_L Σ` to `∂_R Σ` in the complement of the `α`- and `β`-curves.
-Lipshitz, Ozsváth and Thurston study its domains through the *drilled* diagram `H_dr`: deleting a
-neighbourhood of `z` leaves a bordered Heegaard diagram with one boundary circle, made of
-`∂_L Σ`, `∂_R Σ` and the two push-offs `z₊` and `z₋` of `z`, whose pointed matched circle is
-`Z_L # Z_R`. With the basepoint on `z₊`, the boundary points are the `l` ends of the left arcs,
-followed by the `r` ends of the right arcs, and the interval between the last left point and the
-first right point runs along `z₋`. The doubly pointed diagram `H_dr2` takes both `z₊` and `z₋` as
-basepoints, and the domains of `H` are the domains of `H_dr` crossing neither of them.
+An arced bordered Heegaard diagram $`H` of Lipshitz, Ozsváth and Thurston has two boundary circles
+$`\partial_L \Sigma` and $`\partial_R \Sigma`, carrying the ends of the left and of the right
+$`\alpha`-arcs, and in place of a basepoint an arc $`z` from $`\partial_L \Sigma` to
+$`\partial_R \Sigma` in the complement of the $`\alpha`- and $`\beta`-curves. Lipshitz, Ozsváth and
+Thurston study its domains through the _drilled_ diagram $`H_{dr}`: deleting a neighbourhood of $`z`
+leaves a bordered Heegaard diagram with one boundary circle, made of $`\partial_L \Sigma`,
+$`\partial_R \Sigma` and the two push-offs $`z_+` and $`z_-` of $`z`, whose pointed matched circle
+is $`Z_L \# Z_R`. With the basepoint on $`z_+`, the boundary points are the $`l` ends of the left
+arcs, followed by the $`r` ends of the right arcs, and the interval between the last left point and
+the first right point runs along $`z_-`. The doubly pointed diagram $`H_{dr2}` takes both $`z_+` and
+$`z_-` as basepoints, and the domains of $`H` are the domains of $`H_{dr}` crossing neither of them.
 
-So this file works with the incidence data `TauCeti.BorderedHeegaardRegionSystem` of a drilled
-diagram with `l + r` boundary points. The region of the first basepoint `z₊` is that of the outer
-intervals, `H.borderRegion 0`, and the region of the second basepoint `z₋` is that of the interval
-`l`, the *junction region* `TauCeti.BorderedHeegaardRegionSystem.junctionRegion`. The border class
-`∂^∂ D` of a domain splits into its left part `∂^∂_L D`, at the points of `Z_L`, and its right part
-`∂^∂_R D`, at the points of `Z_R`
-(`TauCeti.BorderedHeegaardRegionSystem.leftBorderClass`,
-`TauCeti.BorderedHeegaardRegionSystem.rightBorderClass`).
+So this file works with the incidence data {name}`TauCeti.BorderedHeegaardRegionSystem` of a drilled
+diagram with $`l + r` boundary points. The region of the first basepoint $`z_+` is that of the outer
+intervals, {name}`TauCeti.BorderedHeegaardRegionSystem.borderRegion` of $`H` at $`0`, and the region
+of the second basepoint $`z_-` is that of the interval $`l`, the _junction region_
+{forward}`TauCeti.BorderedHeegaardRegionSystem.junctionRegion`. The border class
+$`\partial^\partial D` of a domain splits into its left part $`\partial^\partial_L D`, at the points
+of $`Z_L`, and its right part $`\partial^\partial_R D`, at the points of $`Z_R`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.leftBorderClass`,
+{forward}`TauCeti.BorderedHeegaardRegionSystem.rightBorderClass`).
 
-* **The two basepoints.** The left border class sums to the multiplicity at `z₊` minus that at
-  `z₋`, and the right border class to the multiplicity at `z₋` minus that at `z₊`
-  (`TauCeti.BorderedHeegaardRegionSystem.sum_leftBorderClass`,
-  `TauCeti.BorderedHeegaardRegionSystem.sum_rightBorderClass`). So a domain avoiding `z₊` whose left
-  or right border class vanishes also avoids `z₋`.
-* **Periodic domains.** The periodic domains of `H` are the periodic domains of `H_dr` with
-  multiplicity zero at `z₋` (`TauCeti.BorderedHeegaardRegionSystem.arcedPeriodicDomains`). Among
-  them, the left-provincial ones have vanishing left border class and the right-provincial ones
-  vanishing right border class
-  (`TauCeti.BorderedHeegaardRegionSystem.leftProvincialPeriodicDomains`,
-  `TauCeti.BorderedHeegaardRegionSystem.rightProvincialPeriodicDomains`); by the previous point
-  they are just the periodic domains of `H_dr` with that border class. The periodic domains that are
-  both are the provincial periodic domains of `H_dr` (in the namespace
-  `TauCeti.BorderedHeegaardRegionSystem`,
-  `leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains`).
-* **Admissibility.** `H` is *admissible* when every nonzero periodic domain of `H` has both
-  positive and negative coefficients, *left admissible* when every nonzero right-provincial
-  periodic domain does, and *right admissible* when every nonzero left-provincial periodic domain
-  does; it is *provincially admissible* when `H_dr` is
-  (`TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible`,
-  `TauCeti.BorderedHeegaardRegionSystem.LeftAdmissible`,
-  `TauCeti.BorderedHeegaardRegionSystem.RightAdmissible`). Admissibility of `H_dr` implies
-  admissibility of `H`, which implies left and right admissibility, each of which implies
+* *The two basepoints.* The left border class sums to the multiplicity at $`z_+` minus that at
+  $`z_-`, and the right border class to the multiplicity at $`z_-` minus that at $`z_+`
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.sum_leftBorderClass`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.sum_rightBorderClass`). So a domain avoiding $`z_+`
+  whose left or right border class vanishes also avoids $`z_-`.
+* *Periodic domains.* The periodic domains of $`H` are the periodic domains of $`H_{dr}` with
+  multiplicity zero at $`z_-`
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.arcedPeriodicDomains`). Among them, the
+  left-provincial ones have vanishing left border class and the right-provincial ones vanishing
+  right border class ({forward}`TauCeti.BorderedHeegaardRegionSystem.leftProvincialPeriodicDomains`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.rightProvincialPeriodicDomains`); by the previous
+  point they are just the periodic domains of $`H_{dr}` with that border class. The periodic domains
+  that are both are the provincial periodic domains of $`H_{dr}` (in the namespace
+  {name}`TauCeti.BorderedHeegaardRegionSystem`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains)}`leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains`).
+* *Admissibility.* $`H` is _admissible_ when every nonzero periodic domain of $`H` has both positive
+  and negative coefficients, _left admissible_ when every nonzero right-provincial periodic domain
+  does, and _right admissible_ when every nonzero left-provincial periodic domain does; it is
+  _provincially admissible_ when $`H_{dr}` is
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.LeftAdmissible`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.RightAdmissible`). Admissibility of $`H_{dr}`
+  implies admissibility of $`H`, which implies left and right admissibility, each of which implies
   provincial admissibility.
-* **Finiteness.** Domains from `x` to `y` with prescribed multiplicities at `z₊` and `z₋` form a
-  coset of the periodic domains of `H`; prescribing in addition the right (or left) border class,
+* *Finiteness.* Domains from $`x` to $`y` with prescribed multiplicities at $`z_+` and $`z_-` form a
+  coset of the periodic domains of $`H`; prescribing in addition the right (or left) border class,
   they form a coset of the right-provincial (or left-provincial) periodic domains, and then the
-  multiplicity at `z₋` is determined by the rest. Hence in an admissible diagram there are finitely
-  many nonnegative domains from `x` to `y` with given multiplicities at the two basepoints, in a
-  left admissible one finitely many with given multiplicity at `z₊` and given right border class,
-  and in a right admissible one finitely many with given multiplicity at `z₊` and given left border
-  class. Lipshitz, Ozsváth and Thurston define the bimodules `CFAA(H)`, `CFDD(H)` and `CFDA(H)`
-  of a provincially admissible arced diagram by counts over such nonnegative domains, and show that
+  multiplicity at $`z_-` is determined by the rest. Hence in an admissible diagram there are
+  finitely many nonnegative domains from $`x` to $`y` with given multiplicities at the two
+  basepoints, in a left admissible one finitely many with given multiplicity at $`z_+` and given
+  right border class, and in a right admissible one finitely many with given multiplicity at $`z_+`
+  and given left border class. Lipshitz, Ozsváth and Thurston define the bimodules
+  $`\operatorname{CFAA}(H)`, $`\operatorname{CFDD}(H)` and $`\operatorname{CFDA}(H)` of a
+  provincially admissible arced diagram by counts over such nonnegative domains, and show that
   admissibility, left admissibility and right admissibility make them bounded, left bounded and
   right bounded. Prescribing the border class on one side only, as here, is the finiteness on the
-  other side: in `CFDA(H)`, type `D` on the left and type `A` on the right, the Reeb chords of the
-  type `A` inputs prescribe the right border class, and those of the type `D` outputs are free.
-* **Occupancies.** When the arcs are `ArcL ⊕ ArcR`, with the left arcs exactly those ending at the
-  left points (`TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible`), as in a drilled diagram,
-  the left points are matched by the left arcs and the right points by the right arcs
-  (`TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.leftMatching`,
-  `TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.rightMatching`). Pushed forward along
-  the left matching, the left border class of a domain from `x` to `y` is the indicator of the left
-  occupancy `o_L(y)` minus that of `o_L(x)`, and likewise on the right
-  (`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_leftBorderClass`,
-  `TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_rightBorderClass`).
+  other side: in $`\operatorname{CFDA}(H)`, type $`D` on the left and type $`A` on the right, the
+  Reeb chords of the type $`A` inputs prescribe the right border class, and those of the type $`D`
+  outputs are free.
+* *Occupancies.* When the arcs are $`\mathit{ArcL} \oplus \mathit{ArcR}`, with the left arcs exactly
+  those ending at the left points
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible`), as in a drilled diagram, the
+  left points are matched by the left arcs and the right points by the right arcs
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.leftMatching`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.rightMatching`). Pushed forward
+  along the left matching, the left border class of a domain from $`x` to $`y` is the indicator of
+  the left occupancy $`o_L(y)` minus that of $`o_L(x)`, and likewise on the right
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_leftBorderClass`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_rightBorderClass`).
 
-As in `TauCeti.LowDimTopology.Bordered.Domain`, the data does not assert that it comes from an
-actual arced diagram; that identification is geometric and is not formalized here.
+As in {module}`TauCeti.LowDimTopology.Bordered.Domain`, the data does not assert that it comes from
+an actual arced diagram; that identification is geometric and is not formalized here.
 
 ## Main definitions
 
-In the namespace `TauCeti.BorderedHeegaardRegionSystem`:
+In the namespace {name}`TauCeti.BorderedHeegaardRegionSystem`:
 
-* `junctionRegion`: the region of the second basepoint `z₋`.
-* `leftBorderClass`, `rightBorderClass`: the two parts of the border class.
-* `arcedPeriodicDomains`, `leftProvincialPeriodicDomains`, `rightProvincialPeriodicDomains`: the
-  periodic, left-provincial periodic and right-provincial periodic domains of the arced diagram.
-* `ArcedAdmissible`, `LeftAdmissible`, `RightAdmissible`: the admissibility conditions.
-* `IsSideCompatible`: the left arcs are those ending at the left points.
-* `IsSideCompatible.leftMatching`, `IsSideCompatible.rightMatching`: the matchings of the left and
-  of the right points.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.junctionRegion)}`junctionRegion`: the
+  region of the second basepoint $`z_-`.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.leftBorderClass)}`leftBorderClass`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.rightBorderClass)}`rightBorderClass`: the
+  two parts of the border class.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.arcedPeriodicDomains)}`arcedPeriodicDomains`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.leftProvincialPeriodicDomains)}`leftProvincialPeriodicDomains`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.rightProvincialPeriodicDomains)}`rightProvincialPeriodicDomains`:
+  the periodic, left-provincial periodic and right-provincial periodic domains of the arced diagram.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible)}`ArcedAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.LeftAdmissible)}`LeftAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.RightAdmissible)}`RightAdmissible`: the
+  admissibility conditions.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible)}`IsSideCompatible`: the
+  left arcs are those ending at the left points.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.leftMatching)}`IsSideCompatible.leftMatching`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsSideCompatible.rightMatching)}`IsSideCompatible.rightMatching`:
+  the matchings of the left and of the right points.
 
 ## Main results
 
-In the namespace `TauCeti.BorderedHeegaardRegionSystem`:
+In the namespace {name}`TauCeti.BorderedHeegaardRegionSystem`:
 
-* `sum_leftBorderClass`, `sum_rightBorderClass`: the border classes and the two basepoints.
-* `leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains`: left- and right-provincial
-  means provincial.
-* `Admissible.arcedAdmissible`, `ArcedAdmissible.leftAdmissible`,
-  `ArcedAdmissible.rightAdmissible`, `LeftAdmissible.provinciallyAdmissible`,
-  `RightAdmissible.provinciallyAdmissible`: the implications between the admissibility conditions.
-* `ArcedAdmissible.finite_setOf_isDomainBetween_basepoint_eq_junctionRegion_eq_nonneg`,
-  `LeftAdmissible.finite_setOf_isDomainBetween_basepoint_eq_rightBorderClass_eq_nonneg`,
-  `RightAdmissible.finite_setOf_isDomainBetween_basepoint_eq_leftBorderClass_eq_nonneg`: the
-  finiteness of nonnegative domains.
-* `IsDomainBetween.pushBoundary_leftBorderClass`,
-  `IsDomainBetween.pushBoundary_rightBorderClass`: the border classes and the occupancies.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.sum_leftBorderClass)}`sum_leftBorderClass`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.sum_rightBorderClass)}`sum_rightBorderClass`:
+  the border classes and the two basepoints.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains)}`leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains`:
+  left- and right-provincial means provincial.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.Admissible.arcedAdmissible)}`Admissible.arcedAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible.leftAdmissible)}`ArcedAdmissible.leftAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible.rightAdmissible)}`ArcedAdmissible.rightAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.LeftAdmissible.provinciallyAdmissible)}`LeftAdmissible.provinciallyAdmissible`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.RightAdmissible.provinciallyAdmissible)}`RightAdmissible.provinciallyAdmissible`:
+  the implications between the admissibility conditions.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.ArcedAdmissible.finite_setOf_isDomainBetween_basepoint_eq_junctionRegion_eq_nonneg)}`ArcedAdmissible.finite_setOf_isDomainBetween_basepoint_eq_junctionRegion_eq_nonneg`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.LeftAdmissible.finite_setOf_isDomainBetween_basepoint_eq_rightBorderClass_eq_nonneg)}`LeftAdmissible.finite_setOf_isDomainBetween_basepoint_eq_rightBorderClass_eq_nonneg`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.RightAdmissible.finite_setOf_isDomainBetween_basepoint_eq_leftBorderClass_eq_nonneg)}`RightAdmissible.finite_setOf_isDomainBetween_basepoint_eq_leftBorderClass_eq_nonneg`:
+  the finiteness of nonnegative domains.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_leftBorderClass)}`IsDomainBetween.pushBoundary_leftBorderClass`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.pushBoundary_rightBorderClass)}`IsDomainBetween.pushBoundary_rightBorderClass`:
+  the border classes and the occupancies.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598),
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598),
   Definitions 5.4, 5.5, 5.8, 5.9 and 5.12 and §5.1: arced bordered Heegaard diagrams, drilling,
   their periodic, left- and right-provincial domains and the admissibility conditions.
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
   admissibility and provincial admissibility of bordered diagrams with one boundary circle.
 -/
 
@@ -138,22 +162,24 @@ variable {g l r : ℕ} {Arc AlphaCircle Point Region : Type*}
 
 section BorderClass
 
-/-- The region of the second basepoint `z₋` of a drilled diagram: the region beside the interval
-`l` of the boundary, between the last of the `l` left points and the first of the `r` right
-points. -/
+/-- The region of the second basepoint $`z_-` of a drilled diagram: the region beside the interval
+{lean}`l` of the boundary, between the last of the {lean}`l` left points and the first of the
+{lean}`r` right points. -/
 def junctionRegion : Region :=
   H.borderRegion ⟨l, by omega⟩
 
 theorem junctionRegion_def : H.junctionRegion = H.borderRegion ⟨l, by omega⟩ :=
   (rfl)
 
-/-- The left border class `∂^∂_L D` of a domain: its border class at the `l` left points. -/
+/-- The left border class $`\partial^\partial_L D` of a domain: its border class at the {lean}`l`
+left points. -/
 def leftBorderClass : (Region → ℤ) →+ (Fin l → ℤ) where
   toFun D i := H.borderClass D (Fin.castAdd r i)
   map_zero' := by ext; simp only [map_zero, Pi.zero_apply]
   map_add' D E := by ext; simp only [map_add, Pi.add_apply]
 
-/-- The right border class `∂^∂_R D` of a domain: its border class at the `r` right points. -/
+/-- The right border class $`\partial^\partial_R D` of a domain: its border class at the {lean}`r`
+right points. -/
 def rightBorderClass : (Region → ℤ) →+ (Fin r → ℤ) where
   toFun D i := H.borderClass D (Fin.natAdd l i)
   map_zero' := by ext; simp only [map_zero, Pi.zero_apply]
@@ -183,8 +209,8 @@ theorem borderClass_eq_zero_iff (D : Region → ℤ) :
   simp only [funext_iff, Pi.zero_apply, leftBorderClass_apply, rightBorderClass_apply]
   exact Fin.forall_fin_add _
 
-/-- **The left border class and the two basepoints.** The left border class of a domain sums to
-its multiplicity at the first basepoint `z₊` minus that at the second basepoint `z₋`. -/
+/-- *The left border class and the two basepoints.* The left border class of a domain sums to
+its multiplicity at the first basepoint $`z_+` minus that at the second basepoint $`z_-`. -/
 theorem sum_leftBorderClass (D : Region → ℤ) :
     ∑ i, H.leftBorderClass D i = D (H.borderRegion 0) - D H.junctionRegion := by
   have h := Fin.sum_univ_castSucc_sub_succ fun j : Fin (l + 1) =>
@@ -204,8 +230,8 @@ theorem sum_leftBorderClass (D : Region → ℤ) :
     simp
   simp only [leftBorderClass_apply, borderClass_apply, hcs, hs, h, hzero, hlast, junctionRegion_def]
 
-/-- **The right border class and the two basepoints.** The right border class of a domain sums to
-its multiplicity at the second basepoint `z₋` minus that at the first basepoint `z₊`. -/
+/-- *The right border class and the two basepoints.* The right border class of a domain sums to
+its multiplicity at the second basepoint $`z_-` minus that at the first basepoint $`z_+`. -/
 theorem sum_rightBorderClass (D : Region → ℤ) :
     ∑ i, H.rightBorderClass D i = D H.junctionRegion - D (H.borderRegion 0) := by
   have h := H.sum_borderClass D
@@ -235,7 +261,7 @@ end BorderClass
 section Periodic
 
 /-- The periodic domains of an arced diagram: the periodic domains of its drilled diagram with
-multiplicity zero at the second basepoint `z₋` as well. -/
+multiplicity zero at the second basepoint $`z_-` as well. -/
 def arcedPeriodicDomains : AddSubgroup (Region → ℤ) :=
   H.periodicDomains ⊓ (Pi.evalAddMonoidHom (fun _ => ℤ) H.junctionRegion).ker
 
@@ -304,18 +330,18 @@ theorem leftProvincialPeriodicDomains_inf_rightProvincialPeriodicDomains :
 
 variable {H} [Finite Point] {x y : H.Generator} {D D' : Region → ℤ}
 
-/-- Given a domain `D` connecting `x` to `y`, another domain `D'` connects `x` to `y` with the same
-multiplicities as `D` at the two basepoints exactly when `D' - D` is a periodic domain of the arced
-diagram. -/
+/-- Given a domain {lean}`D` connecting {lean}`x` to {lean}`y`, another domain {lean}`D'` connects
+{lean}`x` to {lean}`y` with the same multiplicities as {lean}`D` at the two basepoints exactly when
+$`D' - D` is a periodic domain of the arced diagram. -/
 theorem IsDomainBetween.sub_mem_arcedPeriodicDomains_iff (hD : H.IsDomainBetween x y D) :
     D' - D ∈ H.arcedPeriodicDomains ↔ H.IsDomainBetween x y D' ∧
       D' (H.borderRegion 0) = D (H.borderRegion 0) ∧ D' H.junctionRegion = D H.junctionRegion := by
   rw [mem_arcedPeriodicDomains_iff, hD.sub_mem_periodicDomains_iff, Pi.sub_apply, sub_eq_zero,
     and_assoc]
 
-/-- Given a domain `D` connecting `x` to `y`, another domain `D'` connects `x` to `y` with the same
-multiplicity as `D` at the first basepoint and the same left border class exactly when `D' - D`
-is a left-provincial periodic domain. -/
+/-- Given a domain {lean}`D` connecting {lean}`x` to {lean}`y`, another domain {lean}`D'` connects
+{lean}`x` to {lean}`y` with the same multiplicity as {lean}`D` at the first basepoint and the same
+left border class exactly when $`D' - D` is a left-provincial periodic domain. -/
 theorem IsDomainBetween.sub_mem_leftProvincialPeriodicDomains_iff
     (hD : H.IsDomainBetween x y D) :
     D' - D ∈ H.leftProvincialPeriodicDomains ↔ H.IsDomainBetween x y D' ∧
@@ -324,9 +350,9 @@ theorem IsDomainBetween.sub_mem_leftProvincialPeriodicDomains_iff
   rw [mem_leftProvincialPeriodicDomains_iff, hD.sub_mem_periodicDomains_iff, map_sub, sub_eq_zero,
     and_assoc]
 
-/-- Given a domain `D` connecting `x` to `y`, another domain `D'` connects `x` to `y` with the same
-multiplicity as `D` at the first basepoint and the same right border class exactly when `D' - D`
-is a right-provincial periodic domain. -/
+/-- Given a domain {lean}`D` connecting {lean}`x` to {lean}`y`, another domain {lean}`D'` connects
+{lean}`x` to {lean}`y` with the same multiplicity as {lean}`D` at the first basepoint and the same
+right border class exactly when $`D' - D` is a right-provincial periodic domain. -/
 theorem IsDomainBetween.sub_mem_rightProvincialPeriodicDomains_iff
     (hD : H.IsDomainBetween x y D) :
     D' - D ∈ H.rightProvincialPeriodicDomains ↔ H.IsDomainBetween x y D' ∧
@@ -393,7 +419,7 @@ theorem rightAdmissible_iff_finite_setOf_mem_leftProvincialPeriodicDomains_nonne
 
 variable {H}
 
-/-- If the drilled diagram is admissible with its single basepoint `z₊`, the arced diagram is
+/-- If the drilled diagram is admissible with its single basepoint $`z_+`, the arced diagram is
 admissible. -/
 theorem Admissible.arcedAdmissible (h : H.Admissible) : H.ArcedAdmissible :=
   H.arcedAdmissible_iff.mpr fun P hP =>
@@ -421,9 +447,9 @@ theorem RightAdmissible.provinciallyAdmissible (h : H.RightAdmissible) :
 
 variable [Finite Point] [Finite Region]
 
-/-- **Finiteness in an admissible arced diagram.** In an admissible arced diagram, there are only
-finitely many nonnegative domains connecting `x` to `y` with given multiplicities at the two
-basepoints. -/
+/-- *Finiteness in an admissible arced diagram.* In an admissible arced diagram, there are only
+finitely many nonnegative domains connecting {lean}`x` to {lean}`y` with given multiplicities at the
+two basepoints. -/
 theorem ArcedAdmissible.finite_setOf_isDomainBetween_basepoint_eq_junctionRegion_eq_nonneg
     (h : H.ArcedAdmissible) (x y : H.Generator) (m m' : ℤ) :
     {D | 0 ≤ D ∧ H.IsDomainBetween x y D ∧ D (H.borderRegion 0) = m ∧
@@ -432,9 +458,9 @@ theorem ArcedAdmissible.finite_setOf_isDomainBetween_basepoint_eq_junctionRegion
     fun _ hD _ hD' => hD.2.1.sub_mem_arcedPeriodicDomains_iff.mpr
       ⟨hD'.2.1, hD'.2.2.1.trans hD.2.2.1.symm, hD'.2.2.2.trans hD.2.2.2.symm⟩
 
-/-- **Finiteness in a left admissible arced diagram.** In a left admissible arced diagram, there
-are only finitely many nonnegative domains connecting `x` to `y` with a given multiplicity at the
-first basepoint and a given right border class. -/
+/-- *Finiteness in a left admissible arced diagram.* In a left admissible arced diagram, there are
+only finitely many nonnegative domains connecting {lean}`x` to {lean}`y` with a given multiplicity
+at the first basepoint and a given right border class. -/
 theorem LeftAdmissible.finite_setOf_isDomainBetween_basepoint_eq_rightBorderClass_eq_nonneg
     (h : H.LeftAdmissible) (x y : H.Generator) (m : ℤ) (δ : Fin r → ℤ) :
     {D | 0 ≤ D ∧ H.IsDomainBetween x y D ∧ D (H.borderRegion 0) = m ∧
@@ -443,9 +469,9 @@ theorem LeftAdmissible.finite_setOf_isDomainBetween_basepoint_eq_rightBorderClas
     fun _ hD _ hD' => hD.2.1.sub_mem_rightProvincialPeriodicDomains_iff.mpr
       ⟨hD'.2.1, hD'.2.2.1.trans hD.2.2.1.symm, hD'.2.2.2.trans hD.2.2.2.symm⟩
 
-/-- **Finiteness in a right admissible arced diagram.** In a right admissible arced diagram, there
-are only finitely many nonnegative domains connecting `x` to `y` with a given multiplicity at the
-first basepoint and a given left border class. -/
+/-- *Finiteness in a right admissible arced diagram.* In a right admissible arced diagram, there are
+only finitely many nonnegative domains connecting {lean}`x` to {lean}`y` with a given multiplicity
+at the first basepoint and a given left border class. -/
 theorem RightAdmissible.finite_setOf_isDomainBetween_basepoint_eq_leftBorderClass_eq_nonneg
     (h : H.RightAdmissible) (x y : H.Generator) (m : ℤ) (δ : Fin l → ℤ) :
     {D | 0 ≤ D ∧ H.IsDomainBetween x y D ∧ D (H.borderRegion 0) = m ∧
@@ -463,10 +489,10 @@ section SideCompatible
 variable {ArcL ArcR : Type*}
   (H : BorderedHeegaardRegionSystem g (l + r) (ArcL ⊕ ArcR) AlphaCircle Point Region)
 
-/-- The left arcs `ArcL` are exactly the arcs ending at the first `l` points of the boundary, and
-so the right arcs `ArcR` are those ending at the last `r` points: both ends of a left arc are left
-points and both ends of a right arc are right points, and no arc runs between the two sides. This
-is the case for the drilled diagram of an arced diagram. -/
+/-- The left arcs {lean}`ArcL` are exactly the arcs ending at the first {lean}`l` points of the
+boundary, and so the right arcs {lean}`ArcR` are those ending at the last {lean}`r` points: both
+ends of a left arc are left points and both ends of a right arc are right points, and no arc runs
+between the two sides. This is the case for the drilled diagram of an arced diagram. -/
 def IsSideCompatible : Prop :=
   ∀ i : Fin (l + r), (H.matching i).isLeft ↔ (i : ℕ) < l
 
@@ -476,12 +502,12 @@ theorem isSideCompatible_iff :
 
 variable {H}
 
-/-- The matching `M_L` of the `l` left points by the left arcs, when the arcs are side
+/-- The matching $`M_L` of the {lean}`l` left points by the left arcs, when the arcs are side
 compatible. -/
 def IsSideCompatible.leftMatching (hH : H.IsSideCompatible) (i : Fin l) : ArcL :=
   (H.matching (Fin.castAdd r i)).getLeft ((hH _).mpr (by simp))
 
-/-- The matching `M_R` of the `r` right points by the right arcs, when the arcs are side
+/-- The matching $`M_R` of the {lean}`r` right points by the right arcs, when the arcs are side
 compatible. -/
 def IsSideCompatible.rightMatching (hH : H.IsSideCompatible) (i : Fin r) : ArcR :=
   (H.matching (Fin.natAdd l i)).getRight
@@ -529,9 +555,10 @@ theorem IsSideCompatible.pushBoundary_rightBorderClass_apply [DecidableEq ArcL] 
   | left i => simpa [hj] using (H.isSideCompatible_iff.mp hH (Fin.castAdd r i)).mpr (by simp)
   | right i => exact ⟨i, rfl⟩
 
-/-- **The left border class and the left occupancies.** When the arcs are side compatible, pushed
-forward along the left matching `M_L`, the left border class of a domain from `x` to `y` is the
-indicator of the left arcs occupied by `y` minus that of the left arcs occupied by `x`. -/
+/-- *The left border class and the left occupancies.* When the arcs are side compatible, pushed
+forward along the left matching $`M_L`, the left border class of a domain from {lean}`x` to
+{lean}`y` is the indicator of the left arcs occupied by {lean}`y` minus that of the left arcs
+occupied by {lean}`x`. -/
 theorem IsDomainBetween.pushBoundary_leftBorderClass [Finite Point] [DecidableEq ArcL]
     (hH : H.IsSideCompatible) {x y : H.Generator} {D : Region → ℤ}
     (hD : H.IsDomainBetween x y D) :
@@ -544,9 +571,10 @@ theorem IsDomainBetween.pushBoundary_leftBorderClass [Finite Point] [DecidableEq
   simp only [← BorderedHeegaardIntersectionSystem.occupiedLeft_disjSum_occupiedRight,
     Finset.inl_mem_disjSum]
 
-/-- **The right border class and the right occupancies.** When the arcs are side compatible,
-pushed forward along the right matching `M_R`, the right border class of a domain from `x` to `y`
-is the indicator of the right arcs occupied by `y` minus that of the right arcs occupied by `x`. -/
+/-- *The right border class and the right occupancies.* When the arcs are side compatible, pushed
+forward along the right matching $`M_R`, the right border class of a domain from {lean}`x` to
+{lean}`y` is the indicator of the right arcs occupied by {lean}`y` minus that of the right arcs
+occupied by {lean}`x`. -/
 theorem IsDomainBetween.pushBoundary_rightBorderClass [Finite Point] [DecidableEq ArcR]
     (hH : H.IsSideCompatible) {x y : H.Generator} {D : Region → ℤ}
     (hD : H.IsDomainBetween x y D) :

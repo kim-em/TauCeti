@@ -11,57 +11,69 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Algebra.Order.ToIntervalMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grid circles on the torus
 
-An `n × n` grid diagram is drawn on the torus `T² = ℝ² / ℤ²` with `n` horizontal circles
-`α_r = {y = r / n}` and `n` vertical circles `β_c = {x = c / n}`, `r, c ∈ Fin n`. This file draws
-these circles, as a system of circles `TauCeti.gridCurveSystem n` in the sense of
-`TauCeti.LowDimTopology.Heegaard.CurveSystem`, and compares the intersection data extracted from
-them with the incidence data of `TauCeti.GridDiagram.heegaardRegionSystem`, on which grid
+An $`n \times n` grid diagram is drawn on the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` with $`n`
+horizontal circles $`\alpha_r = \{y = r / n\}` and $`n` vertical circles $`\beta_c = \{x = c / n\}`,
+$`r, c \in \operatorname{Fin}(n)`. This file draws these circles, as a system of circles
+{forward_lean}`TauCeti.gridCurveSystem n` in the sense of
+{module}`TauCeti.LowDimTopology.Heegaard.CurveSystem`, and compares the intersection data extracted
+from them with the incidence data of {name}`TauCeti.GridDiagram.heegaardRegionSystem`, on which grid
 homology is compared with the Heegaard Floer homology of the multi-pointed diagram.
 
-The circle `α_r` is parametrized by `θ ↦ [(θ, r / n)]` and `β_c` by `θ ↦ [(c / n, θ)]`, for
-`θ ∈ ℝ / ℤ`, so `α_r` is oriented to the right and `β_c` upwards, as in the region system.
+The circle $`\alpha_r` is parametrized by $`\theta \mapsto [(\theta, r / n)]` and $`\beta_c` by
+$`\theta \mapsto [(c / n, \theta)]`, for $`\theta \in \mathbb{R} / \mathbb{Z}`, so $`\alpha_r` is
+oriented to the right and $`\beta_c` upwards, as in the region system.
 
-* **Intersection points.** The circles `α_r` and `β_c` meet in the single point
-  `x_{(c, r)} = [(c / n, r / n)]` (`TauCeti.gridTorusPoint`), and `(c, r) ↦ x_{(c, r)}` is a
-  bijection from `Fin n × Fin n` onto the intersection points (`TauCeti.gridTorusPointEquiv`). It
-  matches the labels: `x_{(c, r)}` lies on the `α`-circle `r` and the `β`-circle `c`
-  (`TauCeti.alpha_gridTorusPointEquiv`, `TauCeti.beta_gridTorusPointEquiv`), as the point `(c, r)`
-  of the region system does.
-* **Successors.** Along the oriented circles, the next intersection point after `x_{(c, r)}` on
-  `α_r` is `x_{(c + 1, r)}`, and on `β_c` it is `x_{(c, r + 1)}`, indices read cyclically
-  (`TauCeti.alphaNext_gridTorusPointEquiv`, `TauCeti.betaNext_gridTorusPointEquiv`). These are the
-  successor maps `alphaNext` and `betaNext` of the region system. The step uses the circular order
-  of `ℝ / ℤ`: the parameters `c' / n` of the intersection points on `α_r` never lie strictly
-  between `c / n` and `c / n + 1 / n` (`QuotientAddGroup.sbtw_coe_add_iff`).
-* **Generators.** A generator of the drawn diagram, one intersection point on each circle, is a
-  grid state (`TauCeti.gridStateEquivCurveGenerator`), and the grid states are the points of
-  `T_α ∩ T_β` in the symmetric power `Sym^n(T²)` (`TauCeti.gridStateEquivPiInter`), the grid state
-  `x` giving the unordered tuple of the points `x_{(x⁻¹ r, r)}`. This is the same identification
-  as `TauCeti.GridDiagram.gridStateEquivGenerator` for the region system.
+* *Intersection points.* The circles $`\alpha_r` and $`\beta_c` meet in the single point
+  $`x_{(c, r)} = [(c / n, r / n)]` ({forward}`TauCeti.gridTorusPoint`), and
+  $`(c, r) \mapsto x_{(c, r)}` is a bijection from {forward_lean}`Fin n × Fin n` onto the
+  intersection points ({forward}`TauCeti.gridTorusPointEquiv`). It matches the labels: $`x_{(c, r)}`
+  lies on the $`\alpha`-circle $`r` and the $`\beta`-circle $`c`
+  ({forward}`TauCeti.alpha_gridTorusPointEquiv`, {forward}`TauCeti.beta_gridTorusPointEquiv`), as
+  the point $`(c, r)` of the region system does.
+* *Successors.* Along the oriented circles, the next intersection point after $`x_{(c, r)}` on
+  $`\alpha_r` is $`x_{(c + 1, r)}`, and on $`\beta_c` it is $`x_{(c, r + 1)}`, indices read
+  cyclically ({forward}`TauCeti.alphaNext_gridTorusPointEquiv`,
+  {forward}`TauCeti.betaNext_gridTorusPointEquiv`). These are the successor maps
+  {name (full := TauCeti.HeegaardRegionSystem.alphaNext)}`alphaNext` and
+  {name (full := TauCeti.HeegaardRegionSystem.betaNext)}`betaNext` of the region system. The step
+  uses the circular order of $`\mathbb{R} / \mathbb{Z}`: the parameters $`c' / n` of the
+  intersection points on $`\alpha_r` never lie strictly between $`c / n` and $`c / n + 1 / n`
+  ({name}`QuotientAddGroup.sbtw_coe_add_iff`).
+* *Generators.* A generator of the drawn diagram, one intersection point on each circle, is a grid
+  state ({forward}`TauCeti.gridStateEquivCurveGenerator`), and the grid states are the points of
+  $`T_{\alpha} \cap T_{\beta}` in the symmetric power $`\operatorname{Sym}^n(T^2)`
+  ({forward}`TauCeti.gridStateEquivPiInter`), the grid state $`x` giving the unordered tuple of the
+  points $`x_{(x^{-1} r, r)}`. This is the same identification as
+  {name}`TauCeti.GridDiagram.gridStateEquivGenerator` for the region system.
 
 The complementary regions of the circles and the markings are compared in
-`TauCeti.LowDimTopology.Heegaard.Grid.Torus.Region`.
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Grid.Torus.Region`.
 
 ## Main definitions
 
-* `TauCeti.gridLineCoord`: the coordinate `c / n` of the `c`-th grid line on the circle, the image
-  of `c` under `ZMod.toAddCircle` (`TauCeti.gridLineCoord_eq_toAddCircle`).
-* `TauCeti.gridCurveSystem`: the horizontal and vertical grid circles on the torus.
-* `TauCeti.gridTorusPoint`, `TauCeti.gridTorusPointEquiv`: the intersection points.
-* `TauCeti.gridStateEquivCurveGenerator`, `TauCeti.gridStateEquivPiInter`: grid states are the
-  generators of the drawn diagram, and the points of `T_α ∩ T_β`.
+* {forward}`TauCeti.gridLineCoord`: the coordinate $`c / n` of the $`c`-th grid line on the circle,
+  the image of $`c` under {name}`ZMod.toAddCircle`
+  ({forward}`TauCeti.gridLineCoord_eq_toAddCircle`).
+* {forward}`TauCeti.gridCurveSystem`: the horizontal and vertical grid circles on the torus.
+* {forward}`TauCeti.gridTorusPoint`, {forward}`TauCeti.gridTorusPointEquiv`: the intersection
+  points.
+* {forward}`TauCeti.gridStateEquivCurveGenerator`, {forward}`TauCeti.gridStateEquivPiInter`: grid
+  states are the generators of the drawn diagram, and the points of $`T_{\alpha} \cap T_{\beta}`.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2, where
-  a grid diagram is drawn on the torus as a multi-pointed Heegaard diagram of `S³`.
-* P. Ozsváth, A. Stipsicz and Z. Szabó, *Grid Homology for Knots and Links*, Mathematical
-  Surveys and Monographs **208**, AMS, 2015, §4.1 (toroidal grid diagrams and grid states).
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2, where
+  a grid diagram is drawn on the torus as a multi-pointed Heegaard diagram of $`S^3`.
+* P. Ozsváth, A. Stipsicz and Z. Szabó, _Grid Homology for Knots and Links_, Mathematical
+  Surveys and Monographs *208*, AMS, 2015, §4.1 (toroidal grid diagrams and grid states).
 -/
 
 public section
@@ -74,8 +86,8 @@ namespace TauCeti
 
 variable (n : ℕ)
 
-/-- The coordinate `c / n` on the circle `ℝ / ℤ` of the `c`-th of `n` equally spaced grid
-lines. -/
+/-- The coordinate $`c / n` on the circle $`\mathbb{R} / \mathbb{Z}` of the {lean}`c`-th of
+{lean}`n` equally spaced grid lines. -/
 def gridLineCoord (c : Fin n) : UnitAddCircle :=
   ((c / n : ℝ) : UnitAddCircle)
 
@@ -84,12 +96,14 @@ theorem gridLineCoord_def (c : Fin n) : gridLineCoord n c = ((c / n : ℝ) : Uni
   (rfl)
 
 variable {n} in
-/-- The grid line coordinate of `c` is the image of `c mod n` under `ZMod.toAddCircle`. -/
+/-- The grid line coordinate of {lean}`c` is the image of $`c \bmod n` under
+{name}`ZMod.toAddCircle`.
+-/
 theorem gridLineCoord_eq_toAddCircle [NeZero n] (c : Fin n) :
     gridLineCoord n c = ZMod.toAddCircle (c : ZMod n) :=
   (ZMod.toAddCircle_natCast _).symm
 
-/-- The grid line coordinates are distinct: `ZMod.toAddCircle` is injective. -/
+/-- The grid line coordinates are distinct: {name}`ZMod.toAddCircle` is injective. -/
 theorem gridLineCoord_injective : Function.Injective (gridLineCoord n) := by
   intro c c' h
   have := c.neZero
@@ -99,10 +113,11 @@ theorem gridLineCoord_injective : Function.Injective (gridLineCoord n) := by
   rw [ZMod.val_cast_of_lt c.isLt, ZMod.val_cast_of_lt c'.isLt] at hv
   exact Fin.ext hv
 
-/-- The horizontal circles `α_r = {y = r / n}`, `θ ↦ [(θ, r / n)]`, and the vertical circles
-`β_c = {x = c / n}`, `θ ↦ [(c / n, θ)]`, of an `n × n` grid on the torus `T² = ℝ² / ℤ²`, as a
-system of attaching circles. Each `α_r` meets each `β_c` in the single point
-`TauCeti.gridTorusPoint n (c, r)`. -/
+/-- The horizontal circles $`\alpha_r = \{y = r / n\}`, $`\theta \mapsto [(\theta, r / n)]`, and the
+vertical circles $`\beta_c = \{x = c / n\}`, $`\theta \mapsto [(c / n, \theta)]`, of an
+$`n \times n` grid on the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2`, as a system of attaching
+circles. Each $`\alpha_r` meets each $`\beta_c` in the single point
+{forward_lean}`TauCeti.gridTorusPoint n (c, r)`. -/
 def gridCurveSystem : HeegaardCurveSystem n UnitAddCircle (UnitAddTorus (Fin 2)) where
   alpha :=
     { curve r θ := ![θ, gridLineCoord n r]
@@ -137,8 +152,8 @@ theorem gridCurveSystem_beta_curve (c : Fin n) (θ : UnitAddCircle) :
 /-! ### The intersection points -/
 
 variable (n) in
-/-- The grid point `x_{(c, r)} = [(c / n, r / n)]` of the torus, where the vertical circle `β_c`
-meets the horizontal circle `α_r`. -/
+/-- The grid point $`x_{(c, r)} = [(c / n, r / n)]` of the torus, where the vertical circle
+$`\beta_c` meets the horizontal circle $`\alpha_r`. -/
 def gridTorusPoint (p : Fin n × Fin n) : UnitAddTorus (Fin 2) :=
   ![gridLineCoord n p.1, gridLineCoord n p.2]
 
@@ -160,19 +175,20 @@ theorem gridTorusPoint_injective : Function.Injective (gridTorusPoint n) := by
     (gridLineCoord_injective n).eq_iff] at h₀ h₁
   exact Prod.ext h₀ h₁
 
-/-- The grid point `x_{(c, r)}` is the point of parameter `c / n` on the horizontal circle
-`α_r`. -/
+/-- The grid point $`x_{(c, r)}` is the point of parameter $`c / n` on the horizontal circle
+$`\alpha_r`. -/
 theorem gridTorusPoint_eq_alpha_curve (p : Fin n × Fin n) :
     gridTorusPoint n p = (gridCurveSystem n).alpha.curve p.2 (gridLineCoord n p.1) :=
   (rfl)
 
-/-- The grid point `x_{(c, r)}` is the point of parameter `r / n` on the vertical circle `β_c`. -/
+/-- The grid point $`x_{(c, r)}` is the point of parameter $`r / n` on the vertical circle
+$`\beta_c`. -/
 theorem gridTorusPoint_eq_beta_curve (p : Fin n × Fin n) :
     gridTorusPoint n p = (gridCurveSystem n).beta.curve p.1 (gridLineCoord n p.2) :=
   (rfl)
 
-/-- A point of the vertical circle `β_c` lies on the horizontal circle `α_r` only at the grid point
-`x_{(c, r)}`, and conversely. -/
+/-- A point of the vertical circle $`\beta_c` lies on the horizontal circle $`\alpha_r` only at the
+grid point $`x_{(c, r)}`, and conversely. -/
 theorem mem_range_alpha_curve_inter_range_beta_curve_iff {r c : Fin n}
     {x : UnitAddTorus (Fin 2)} :
     x ∈ range ((gridCurveSystem n).alpha.curve r) ∩ range ((gridCurveSystem n).beta.curve c) ↔
@@ -188,7 +204,7 @@ theorem mem_range_alpha_curve_inter_range_beta_curve_iff {r c : Fin n}
     exact ⟨⟨gridLineCoord n c, (gridTorusPoint_eq_alpha_curve (c, r)).symm⟩, gridLineCoord n r,
       (gridTorusPoint_eq_beta_curve (c, r)).symm⟩
 
-/-- **The intersection points are the grid points.** -/
+/-- *The intersection points are the grid points.* -/
 theorem mem_intersectionPoints_gridCurveSystem_iff {x : UnitAddTorus (Fin 2)} :
     x ∈ (gridCurveSystem n).intersectionPoints ↔ x ∈ range (gridTorusPoint n) := by
   rw [HeegaardCurveSystem.mem_intersectionPoints_iff_exists]
@@ -200,9 +216,9 @@ theorem gridTorusPoint_mem_intersectionPoints (p : Fin n × Fin n) :
   mem_intersectionPoints_gridCurveSystem_iff.2 ⟨p, rfl⟩
 
 variable (n) in
-/-- **The intersection points of the grid circles are indexed by `Fin n × Fin n`**: `(c, r)`
-corresponds to the grid point `x_{(c, r)}` where `β_c` meets `α_r`, as in
-`TauCeti.GridDiagram.heegaardRegionSystem`. -/
+/-- *The intersection points of the grid circles are indexed by {lean}`Fin n × Fin n`*: $`(c, r)`
+corresponds to the grid point $`x_{(c, r)}` where $`\beta_c` meets $`\alpha_r`, as in
+{name}`TauCeti.GridDiagram.heegaardRegionSystem`. -/
 def gridTorusPointEquiv : Fin n × Fin n ≃ (gridCurveSystem n).intersectionPoints :=
   Equiv.ofBijective (fun p ↦ ⟨gridTorusPoint n p, gridTorusPoint_mem_intersectionPoints p⟩)
     ⟨fun _ _ h ↦ gridTorusPoint_injective (congrArg Subtype.val h), fun x ↦ by
@@ -214,21 +230,21 @@ theorem coe_gridTorusPointEquiv_apply (p : Fin n × Fin n) :
     (gridTorusPointEquiv n p : UnitAddTorus (Fin 2)) = gridTorusPoint n p :=
   (rfl)
 
-/-- The grid point `x_{(c, r)}` lies on the horizontal circle `α_r`. -/
+/-- The grid point $`x_{(c, r)}` lies on the horizontal circle $`\alpha_r`. -/
 @[simp]
 theorem alpha_gridTorusPointEquiv (p : Fin n × Fin n) :
     (gridCurveSystem n).toHeegaardIntersectionSystem.alpha (gridTorusPointEquiv n p) = p.2 :=
   (gridCurveSystem n).toHeegaardIntersectionSystem_alpha_eq_iff.2
     ⟨_, (gridTorusPoint_eq_alpha_curve p).symm⟩
 
-/-- The grid point `x_{(c, r)}` lies on the vertical circle `β_c`. -/
+/-- The grid point $`x_{(c, r)}` lies on the vertical circle $`\beta_c`. -/
 @[simp]
 theorem beta_gridTorusPointEquiv (p : Fin n × Fin n) :
     (gridCurveSystem n).toHeegaardIntersectionSystem.beta (gridTorusPointEquiv n p) = p.1 :=
   (gridCurveSystem n).toHeegaardIntersectionSystem_beta_eq_iff.2
     ⟨_, (gridTorusPoint_eq_beta_curve p).symm⟩
 
-/-- An intersection point is the grid point indexed by its `β`- and `α`-labels. -/
+/-- An intersection point is the grid point indexed by its $`\beta`- and $`\alpha`-labels. -/
 @[simp]
 theorem gridTorusPointEquiv_symm_apply (x : (gridCurveSystem n).intersectionPoints) :
     (gridTorusPointEquiv n).symm x =
@@ -239,8 +255,8 @@ theorem gridTorusPointEquiv_symm_apply (x : (gridCurveSystem n).intersectionPoin
 
 /-! ### The successors along the circles -/
 
-/-- The grid line after the `c`-th is at `c / n + 1 / n` on the circle, also for the last line,
-whose successor is the line `0`. -/
+/-- The grid line after the {lean}`c`-th is at $`c / n + 1 / n` on the circle, also for the last
+line, whose successor is the line $`0`. -/
 theorem gridLineCoord_finRotate (c : Fin n) :
     gridLineCoord n (finRotate n c) = ((c / n + 1 / n : ℝ) : UnitAddCircle) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero c.pos.ne'
@@ -255,8 +271,8 @@ theorem gridLineCoord_finRotate (c : Fin n) :
     simp
   · simp [add_div]
 
-/-- No grid line lies strictly between the `c`-th grid line and the next one, in the circular
-order of `ℝ / ℤ`. -/
+/-- No grid line lies strictly between the {lean}`c`-th grid line and the next one, in the circular
+order of $`\mathbb{R} / \mathbb{Z}`. -/
 private theorem not_sbtw_gridLineCoord (c c' : Fin n) :
     ¬sbtw (gridLineCoord n c) (gridLineCoord n c') (gridLineCoord n (finRotate n c)) := by
   intro h
@@ -283,10 +299,10 @@ private theorem not_sbtw_gridLineCoord (c c' : Fin n) :
   · rw [sub_div, mul_div_cancel_left₀ _ hn.ne']
     linarith
 
-/-- **The next grid line.** Among any set `P` of grid line coordinates, `(c + 1) / n` is the next
-one after `c / n`: when the two coincide there is a single grid line, so `P` has at most one
-element, and no point of `P` lies strictly between them. These are the conditions of
-`TauCeti.HeegaardCurveSystem.coe_alphaNext_curve_eq_curve_iff` and its `β` twin. -/
+/-- *The next grid line.* Among any set {lean}`P` of grid line coordinates, $`(c + 1) / n` is the
+next one after $`c / n`: when the two coincide there is a single grid line, so {lean}`P` has at most
+one element, and no point of {lean}`P` lies strictly between them. These are the conditions of
+{name}`TauCeti.HeegaardCurveSystem.coe_alphaNext_curve_eq_curve_iff` and its $`\beta` twin. -/
 private theorem gridLineCoord_finRotate_isNext {P : Set UnitAddCircle}
     (hP : P ⊆ range (gridLineCoord n)) (c : Fin n) :
     (gridLineCoord n (finRotate n c) = gridLineCoord n c → P.Subsingleton) ∧
@@ -313,9 +329,11 @@ private theorem apply_mem_range_gridLineCoord {x : UnitAddTorus (Fin 2)}
   revert i
   exact Fin.forall_fin_two.2 ⟨⟨p.1, rfl⟩, ⟨p.2, rfl⟩⟩
 
-/-- **The successor along the horizontal circles.** The next intersection point after `x_{(c, r)}`
-along the horizontal circle `α_r`, oriented to the right, is `x_{(c + 1, r)}`, the index `c` read
-cyclically: this is the successor `alphaNext` of `TauCeti.GridDiagram.heegaardRegionSystem`. -/
+/-- *The successor along the horizontal circles.* The next intersection point after $`x_{(c, r)}`
+along the horizontal circle $`\alpha_r`, oriented to the right, is $`x_{(c + 1, r)}`, the index $`c`
+read cyclically: this is the successor
+{name (full := TauCeti.HeegaardRegionSystem.alphaNext)}`alphaNext` of
+{name}`TauCeti.GridDiagram.heegaardRegionSystem`. -/
 @[simp]
 theorem alphaNext_gridTorusPointEquiv (p : Fin n × Fin n) :
     (gridCurveSystem n).alphaNext (gridTorusPointEquiv n p) =
@@ -336,9 +354,10 @@ theorem alphaNext_gridTorusPointEquiv (p : Fin n × Fin n) :
     gridTorusPoint_mem_intersectionPoints _, h₁,
     fun ψ hψ ↦ h₂ ψ ((gridCurveSystem n).alpha.mem_markedParams.2 hψ)⟩
 
-/-- **The successor along the vertical circles.** The next intersection point after `x_{(c, r)}`
-along the vertical circle `β_c`, oriented upwards, is `x_{(c, r + 1)}`, the index `r` read
-cyclically: this is the successor `betaNext` of `TauCeti.GridDiagram.heegaardRegionSystem`. -/
+/-- *The successor along the vertical circles.* The next intersection point after $`x_{(c, r)}`
+along the vertical circle $`\beta_c`, oriented upwards, is $`x_{(c, r + 1)}`, the index $`r` read
+cyclically: this is the successor {name (full := TauCeti.HeegaardRegionSystem.betaNext)}`betaNext`
+of {name}`TauCeti.GridDiagram.heegaardRegionSystem`. -/
 @[simp]
 theorem betaNext_gridTorusPointEquiv (p : Fin n × Fin n) :
     (gridCurveSystem n).betaNext (gridTorusPointEquiv n p) =
@@ -362,10 +381,10 @@ theorem betaNext_gridTorusPointEquiv (p : Fin n × Fin n) :
 /-! ### Generators -/
 
 variable (n) in
-/-- **Grid states are the generators of the drawn diagram.** The grid state `x`, which occupies
-the row `x c` in the column `c`, chooses on the horizontal circle `α_r` the intersection point
-`x_{(x⁻¹ r, r)}`. This matches `TauCeti.GridDiagram.gridStateEquivGenerator` for the region
-system. -/
+/-- *Grid states are the generators of the drawn diagram.* The grid state $`x`, which occupies the
+row $`x(c)` in the column $`c`, chooses on the horizontal circle $`\alpha_r` the intersection point
+$`x_{(x^{-1} r, r)}`. This matches {name}`TauCeti.GridDiagram.gridStateEquivGenerator` for the
+region system. -/
 def gridStateEquivCurveGenerator :
     GridState n ≃ (gridCurveSystem n).toHeegaardIntersectionSystem.Generator where
   toFun x := ⟨x.toPerm.symm, fun r ↦ ⟨gridTorusPointEquiv n (x.toPerm.symm r, r),
@@ -379,15 +398,15 @@ def gridStateEquivCurveGenerator :
         gridTorusPointEquiv_symm_apply, (g.2 r).property.1, (g.2 r).property.2]
       simp only [Equiv.symm_symm]
 
-/-- The generator of a grid state matches the horizontal circle `α_r` with the vertical circle
-`β_{x⁻¹ r}`. -/
+/-- The generator of a grid state matches the horizontal circle $`\alpha_r` with the vertical circle
+$`\beta_{x^{-1} r}`. -/
 @[simp]
 theorem gridStateEquivCurveGenerator_fst (x : GridState n) :
     (gridStateEquivCurveGenerator n x).1 = x.toPerm.symm :=
   (rfl)
 
-/-- The generator of a grid state chooses the grid point `x_{(x⁻¹ r, r)}` on the horizontal
-circle `α_r`. -/
+/-- The generator of a grid state chooses the grid point $`x_{(x^{-1} r, r)}` on the horizontal
+circle $`\alpha_r`. -/
 @[simp]
 theorem coe_gridStateEquivCurveGenerator_snd_apply (x : GridState n) (r : Fin n) :
     ((gridStateEquivCurveGenerator n x).2 r : (gridCurveSystem n).intersectionPoints) =
@@ -404,10 +423,12 @@ theorem gridStateEquivCurveGenerator_symm_toPerm
   simp [gridStateEquivCurveGenerator, HeegaardIntersectionSystem.betaEquiv_eq_fst]
 
 variable (n) in
-/-- **Grid states are the points of `T_α ∩ T_β`.** The grid state `x` corresponds to the
-unordered tuple of the grid points `x_{(x⁻¹ r, r)}`, one on each horizontal circle `α_r` and one
-on each vertical circle, a point of the intersection of the tori `T_α = α₀ × ⋯ × α_{n-1}` and
-`T_β = β₀ × ⋯ × β_{n-1}` in the symmetric power `Sym^n(T²)`. -/
+/-- *Grid states are the points of $`T_{\alpha} \cap T_{\beta}`.* The grid state $`x` corresponds to
+the unordered tuple of the grid points $`x_{(x^{-1} r, r)}`, one on each horizontal circle
+$`\alpha_r` and one on each vertical circle, a point of the intersection of the tori
+$`T_{\alpha} = \alpha_0 \times \cdots \times \alpha_{n-1}` and
+$`T_{\beta} = \beta_0 \times \cdots \times \beta_{n-1}` in the symmetric power
+$`\operatorname{Sym}^n(T^2)`. -/
 def gridStateEquivPiInter :
     GridState n ≃
       ↥(Sym.pi (fun r ↦ range ((gridCurveSystem n).alpha.curve r)) ∩

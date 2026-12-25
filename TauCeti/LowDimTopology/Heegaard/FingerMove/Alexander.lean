@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.AlexanderGrading
 public import TauCeti.LowDimTopology.Heegaard.FingerMove.Left
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alexander gradings after a finger move
@@ -14,48 +17,49 @@ public import TauCeti.LowDimTopology.Heegaard.FingerMove.Left
 An isotopy of the attaching curves of a doubly pointed Heegaard diagram, or of a multi-pointed
 diagram of a link, away from the basepoints is a sequence of finger moves and their inverses. A
 finger move creates two intersection points and keeps the old generators
-(`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`). This file shows that it changes neither the
-periodic values of the relative Alexander multigrading nor the relative Alexander multigrading of
-two old generators, for the finger move across a `β`-arc having the region of the finger to its
-right (`TauCeti.HeegaardRegionSystem.fingerMove`) and for the one across a `β`-arc having it to its
-left (`TauCeti.HeegaardRegionSystem.leftFingerMove`). For a knot these are the periodic Alexander
-values and the relative Alexander grading `A(x) - A(y) = n_z(φ) - n_w(φ)`. The finger move
-changes no basepoint, so the same `w`'s and `z`'s mark the components in both diagrams.
+({name}`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`). This file shows that it changes neither
+the periodic values of the relative Alexander multigrading nor the relative Alexander multigrading
+of two old generators, for the finger move across a $`\beta`-arc having the region of the finger to
+its right ({name}`TauCeti.HeegaardRegionSystem.fingerMove`) and for the one across a $`\beta`-arc
+having it to its left ({name}`TauCeti.HeegaardRegionSystem.leftFingerMove`). For a knot these are
+the periodic Alexander values and the relative Alexander grading
+$`A(x) - A(y) = n_z(\varphi) - n_w(\varphi)`. The finger move changes no basepoint, so the same
+$`w`'s and $`z`'s mark the components in both diagrams.
 
 Both statements come from the transport lemmas of
-`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`. The basepoints stay in the old regions
-(`TauCeti.HeegaardRegionSystem.fingerMove_basepoint`), whose labels now name the pieces of them
-containing the basepoints, so a domain of the new diagram has the multiplicities at the basepoints
-of its restriction to the old regions. Its boundary is a combination of whole curves exactly when
-it is the transport of such a domain of the old diagram
-(`TauCeti.HeegaardRegionSystem.arcBoundary_fingerMove_eq_zero_iff`), so the periodic values agree;
-and it connects two old generators exactly when it is the transport of a domain connecting them in
-the old diagram (`TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`), so the relative
-gradings agree. These are the Alexander counterparts of
-`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove` for the Maslov grading.
+{module}`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`. The basepoints stay in the old regions
+({name}`TauCeti.HeegaardRegionSystem.fingerMove_basepoint`), whose labels now name the pieces of
+them containing the basepoints, so a domain of the new diagram has the multiplicities at the
+basepoints of its restriction to the old regions. Its boundary is a combination of whole curves
+exactly when it is the transport of such a domain of the old diagram
+({name}`TauCeti.HeegaardRegionSystem.arcBoundary_fingerMove_eq_zero_iff`), so the periodic values
+agree; and it connects two old generators exactly when it is the transport of a domain connecting
+them in the old diagram ({name}`TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`), so
+the relative gradings agree. These are the Alexander counterparts of
+{name}`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove` for the Maslov grading.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_fingerMove` and
-  `TauCeti.HeegaardRegionSystem.periodicAlexanderValues_fingerMove`: the periodic values are
-  unchanged.
-* `TauCeti.HeegaardRegionSystem.coe_relativeComponentAlexanderGrading_fingerMove` and
-  `TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_fingerMove`: the relative
+* {forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_fingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.periodicAlexanderValues_fingerMove`: the periodic values
+  are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeComponentAlexanderGrading_fingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_fingerMove`: the relative
   Alexander multigrading of two old generators is unchanged, modulo the periodic values, or exactly
   when they vanish.
-* `TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_fingerMove` and
-  `TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_fingerMove`: the same for the relative
-  Alexander grading of a knot.
-* The same statements for `TauCeti.HeegaardRegionSystem.leftFingerMove`.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_fingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_fingerMove`: the same for the
+  relative Alexander grading of a knot.
+* The same statements for {name}`TauCeti.HeegaardRegionSystem.leftFingerMove`.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §2: doubly pointed diagrams, the
   relative Alexander grading (Lemma 2.5) and the moves relating two diagrams of a knot
   (Proposition 2.2).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3: multi-pointed diagrams of links,
   their Alexander multigrading and their moves.
 -/
@@ -72,7 +76,7 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint) {K : Type*} {ws zs : K → Finset Basepoint}
   {w z : Basepoint}
 
-/-! ### The finger move across a `β`-arc having the region of the finger to its right -/
+/-! ### The finger move across a $`\beta`-arc having the region of the finger to its right -/
 
 section FingerMove
 
@@ -141,7 +145,7 @@ theorem coe_relativeAlexanderGrading_fingerMove (x y : H.Generator) :
     (H.exists_isDomainBetween_fingerMove hP)
     fun _ => H.isDomainBetween_comp_inl_of_fingerMove hP
 
-/-- When the periodic Alexander values vanish, as for a knot in `S³`, a finger move does not
+/-- When the periodic Alexander values vanish, as for a knot in $`S^3`, a finger move does not
 change the relative Alexander grading of two old generators. -/
 theorem relativeAlexanderGrading_fingerMove (hA : H.periodicAlexanderValues w z = ⊥)
     (x y : H.Generator) :
@@ -154,7 +158,7 @@ theorem relativeAlexanderGrading_fingerMove (hA : H.periodicAlexanderValues w z 
 
 end FingerMove
 
-/-! ### The finger move across a `β`-arc having the region of the finger to its left -/
+/-! ### The finger move across a $`\beta`-arc having the region of the finger to its left -/
 
 section LeftFingerMove
 
@@ -226,7 +230,7 @@ theorem coe_relativeAlexanderGrading_leftFingerMove (x y : H.Generator) :
     (H.exists_isDomainBetween_leftFingerMove hP)
     fun _ => H.isDomainBetween_comp_inl_of_leftFingerMove hP
 
-/-- When the periodic Alexander values vanish, as for a knot in `S³`, a finger move does not
+/-- When the periodic Alexander values vanish, as for a knot in $`S^3`, a finger move does not
 change the relative Alexander grading of two old generators. -/
 theorem relativeAlexanderGrading_leftFingerMove (hA : H.periodicAlexanderValues w z = ⊥)
     (x y : H.Generator) :

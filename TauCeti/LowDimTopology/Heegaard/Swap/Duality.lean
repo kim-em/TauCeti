@@ -10,87 +10,94 @@ public import TauCeti.LowDimTopology.Heegaard.Flavor.Tower
 public import TauCeti.LowDimTopology.Heegaard.Swap.Differential
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `CF⁺` of `-Y` is the graded dual of `CF⁻` of `Y`
+# $`\mathit{CF}^+` of $`-Y` is the graded dual of $`\mathit{CF}^-` of $`Y`
 
-Exchanging the `α`- and `β`-curves of a pointed Heegaard diagram of `Y` gives a diagram of `-Y`
-(`TauCeti.HeegaardRegionSystem.swap`) whose differentials are the transposed counts
-(`TauCeti.LowDimTopology.Heegaard.Swap.Differential`). This file shows that the complex `CF⁺` of
-the diagram of `-Y` is the graded dual of the complex `CF⁻` of the diagram of `Y`, and deduces the
-graded form of the duality between `HF⁺(-Y)` and the cohomology of `HF⁻(Y)` (Ozsváth–Szabó,
-*Properties and applications*, Proposition 2.5): degree by degree, over `𝔽₂`,
+Exchanging the $`\alpha`- and $`\beta`-curves of a pointed Heegaard diagram of $`Y` gives a diagram
+of $`-Y` ({name}`TauCeti.HeegaardRegionSystem.swap`) whose differentials are the transposed counts
+({module}`TauCeti.LowDimTopology.Heegaard.Swap.Differential`). This file shows that the complex
+$`\mathit{CF}^+` of the diagram of $`-Y` is the graded dual of the complex $`\mathit{CF}^-` of the
+diagram of $`Y`, and deduces the graded form of the duality between $`\mathit{HF}^+(-Y)` and the
+cohomology of $`\mathit{HF}^-(Y)` (Ozsváth–Szabó, _Properties and applications_, Proposition 2.5):
+degree by degree, over $`\mathbb{F}_2`,
 
-`dim HF⁺_q(-Y) = dim HF⁻_(2 - q)(Y)`
+$`\dim \mathit{HF}^+_q(-Y) = \dim \mathit{HF}^-_{2 - q}(Y)`
 
-(`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_plusHomologyGrading_swap_piece`), where
-`-Y` carries the negated Maslov grading
-(`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`).
+({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_plusHomologyGrading_swap_piece`),
+where $`-Y` carries the negated Maslov grading
+({name}`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`).
 
-**The pairing.** The two diagrams have the same generators, along
-`TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`. Pair a chain `a` of `CF^∞` of the diagram of
-`-Y` with a chain `b` of `CF⁻` of the diagram of `Y` by
+*The pairing.* The two diagrams have the same generators, along
+{name}`TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`. Pair a chain $`a` of $`\mathit{CF}^\infty`
+of the diagram of $`-Y` with a chain $`b` of $`\mathit{CF}^-` of the diagram of $`Y` by
 
-`⟨a, b⟩ = ∑ₓ Res (a x · b x)`,
+$`\langle a, b\rangle = \sum_x \operatorname{Res}(a(x) \cdot b(x))`,
 
-the sum over the generators of the coefficient of `U⁻¹` in the product of the coefficients
-(`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`). A chain of `CF⁻` of the diagram of `-Y`
-has no negative powers of `U`, so it pairs to zero with every `b`, and the pairing descends to
-`CF⁺ = CF^∞ ⧸ CF⁻`
-(`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk`). On the bases it pairs the class of
-`U⁻ᵏ⁻¹ x` with `Uᵏ x` and kills all other pairs of basis chains
-(`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_single`), and `U` is self-adjoint
-for it (`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_smul`), hence so is every power
-`U ^ k` (`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`).
+the sum over the generators of the coefficient of $`U^{-1}` in the product of the coefficients
+({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`). A chain of $`\mathit{CF}^-` of the
+diagram of $`-Y` has no negative powers of $`U`, so it pairs to zero with every $`b`, and the
+pairing descends to $`\mathit{CF}^+ = \mathit{CF}^\infty / \mathit{CF}^-`
+({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk`). On the bases it pairs the class
+of $`U^{-k-1} x` with $`U^k x` and kills all other pairs of basis chains
+({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_single`), and $`U` is
+self-adjoint for it ({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_smul`), hence so
+is every power $`U^k` ({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`).
 
-* **Degrees.** With the negated grading on `-Y`, the class of `U⁻ᵏ⁻¹ x` has degree
-  `-gr(x) + 2 k + 2`, and `Uᵏ x` has degree `gr(x) - 2 k`; their degrees add up to `2`. So the
-  pairing makes the degree-`q` piece of `CF⁺(-Y)` the dual of the degree-`(2 - q)` piece of
-  `CF⁻(Y)`: it is nondegenerate on both sides
-  (`TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left`,
-  `TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_right`), and the
-  pieces of `CF⁻` are finite-dimensional (`TauCeti.HeegaardRegionSystem.finite_minusGradedPiece`).
-* **Adjointness.** Since the differential of `-Y` from `y` to `x` counts the domains of `Y` from
-  `x` to `y`, the plus differential of `-Y` is adjoint to the minus differential of `Y`:
-  `⟨∂⁺ v, b⟩ = ⟨v, ∂⁻ b⟩`
-  (`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusDifferential`).
+* *Degrees.* With the negated grading on $`-Y`, the class of $`U^{-k-1} x` has degree
+  $`-\operatorname{gr}(x) + 2 k + 2`, and $`U^k x` has degree $`\operatorname{gr}(x) - 2 k`; their
+  degrees add up to $`2`. So the pairing makes the degree-$`q` piece of $`\mathit{CF}^+(-Y)` the
+  dual of the degree-$`(2 - q)` piece of $`\mathit{CF}^-(Y)`: it is nondegenerate on both sides
+  ({forward}`TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left`,
+  {forward}`TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_right`), and
+  the pieces of $`\mathit{CF}^-` are finite-dimensional
+  ({name}`TauCeti.HeegaardRegionSystem.finite_minusGradedPiece`).
+* *Adjointness.* Since the differential of $`-Y` from $`y` to $`x` counts the domains of $`Y` from
+  $`x` to $`y`, the plus differential of $`-Y` is adjoint to the minus differential of $`Y`:
+  $`\langle \partial^+ v, b\rangle = \langle v, \partial^- b\rangle`
+  ({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusDifferential`).
 
 The homology statement then follows from the general count for complexes in duality,
-`TauCeti.InternalGrading.finrank_homology_piece_eq_of_pairing`. The shift by `2` is the
-convention of `TauCeti.LowDimTopology.Heegaard.Flavor.Tower`, in which the lowest class of `CF⁺`
-over `x` is `U⁻¹ x`, of degree `gr(x) + 2`. As throughout these files, the differentials count
-domains, and `∂⁻ ∘ ∂⁻ = 0` is a hypothesis.
+{name}`TauCeti.InternalGrading.finrank_homology_piece_eq_of_pairing`. The shift by $`2` is the
+convention of {module}`TauCeti.LowDimTopology.Heegaard.Flavor.Tower`, in which the lowest class of
+$`\mathit{CF}^+` over $`x` is $`U^{-1} x`, of degree $`\operatorname{gr}(x) + 2`. As throughout
+these files, the differentials count domains, and $`\partial^- \circ \partial^- = 0` is a
+hypothesis.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`: the pairing of `CF⁺` of the diagram of
-  `-Y` with `CF⁻` of the diagram of `Y`.
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`: the pairing of $`\mathit{CF}^+` of
+  the diagram of $`-Y` with $`\mathit{CF}^-` of the diagram of $`Y`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk`: the pairing on representatives.
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_X_pow`,
-  `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_T` and
-  `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_single`: the pairing on basis
-  chains, which reads off coefficients.
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_smul` and
-  `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`: `U` and its powers are
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk`: the pairing on representatives.
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_X_pow`,
+  {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_T` and
+  {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_mk_single_single`: the pairing on
+  basis chains, which reads off coefficients.
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_smul` and
+  {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`: $`U` and its powers are
   self-adjoint for the pairing.
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusDifferential`: the plus differential of
-  `-Y` is adjoint to the minus differential of `Y`.
-* `TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left` and
-  `TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_right`: the pairing
-  of the degree-`q` piece of `CF⁺(-Y)` with the degree-`(2 - q)` piece of `CF⁻(Y)` is
-  nondegenerate.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_plusHomologyGrading_swap_piece`:
-  `HF⁺(-Y)` in degree `q` has the dimension of `HF⁻(Y)` in degree `2 - q`.
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusDifferential`: the plus
+  differential of $`-Y` is adjoint to the minus differential of $`Y`.
+* {forward}`TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left` and
+  {forward}`TauCeti.HeegaardRegionSystem.eq_zero_of_forall_swapPlusMinusPairing_eq_zero_right`: the
+  pairing of the degree-$`q` piece of $`\mathit{CF}^+(-Y)` with the degree-$`(2 - q)` piece of
+  $`\mathit{CF}^-(Y)` is nondegenerate.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_plusHomologyGrading_swap_piece`:
+  $`\mathit{HF}^+(-Y)` in degree $`q` has the dimension of $`\mathit{HF}^-(Y)` in degree $`2 - q`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §2 and Proposition 2.5 (the diagram
-  `(Σ, β, α, z)` of `-Y` and the duality between the homology of `-Y` and the cohomology of `Y`).
+  $`(\Sigma, \beta, \alpha, z)` of $`-Y` and the duality between the homology of $`-Y` and the
+  cohomology of $`Y`).
 -/
 
 public section
@@ -111,9 +118,11 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Pairing
 
 variable (H R) in
-/-- The pairing `⟨a, b⟩ = ∑ₓ Res (a x · b x)` of `CF^∞` of the diagram of `-Y` with `CF⁻` of the
-diagram of `Y`, where the residue `Res` is the coefficient of `U⁻¹`. It vanishes on `CF⁻` of the
-diagram of `-Y`, and descends to `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`. -/
+/-- The pairing $`\langle a, b\rangle = \sum_x \operatorname{Res}(a(x) \cdot b(x))` of
+$`\mathit{CF}^\infty` of the diagram of $`-Y` with $`\mathit{CF}^-` of the diagram of $`Y`, where
+the residue $`\operatorname{Res}` is the coefficient of $`U^{-1}`. It vanishes on $`\mathit{CF}^-`
+of the diagram of $`-Y`, and descends to
+{forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`. -/
 private noncomputable def swapInfinityMinusPairing :
     (H.swap.Generator →₀ R[T;T⁻¹]) →ₗ[R] (H.Generator →₀ R[X]) →ₗ[R] R :=
   LinearMap.mk₂ R (fun a b => ∑ x, (a (H.swapGeneratorEquiv x) * toLaurent (b x)).coeff (-1))
@@ -123,8 +132,8 @@ private noncomputable def swapInfinityMinusPairing :
     (fun r a b => by
       simp [Finset.mul_sum, Polynomial.smul_eq_C_mul, ← LaurentPolynomial.smul_eq_C_mul])
 
-/-- A chain of `CF⁻` of the diagram of `-Y` pairs to zero with every chain: the coefficients of its
-products have no negative powers of `U`. -/
+/-- A chain of $`\mathit{CF}^-` of the diagram of $`-Y` pairs to zero with every chain: the
+coefficients of its products have no negative powers of $`U`. -/
 private theorem restrictScalars_minusLattice_le_ker_swapInfinityMinusPairing :
     (H.swap.minusLattice R).restrictScalars R ≤ LinearMap.ker (H.swapInfinityMinusPairing R) := by
   intro a ha
@@ -134,10 +143,11 @@ private theorem restrictScalars_minusLattice_le_ker_swapInfinityMinusPairing :
   exact exists_toLaurent_eq_iff.mp ⟨_, rfl⟩ (-1) (by norm_num)
 
 variable (H R) in
-/-- **The pairing of `CF⁺` of the diagram of `-Y` with `CF⁻` of the diagram of `Y`**: the class of
-a chain `a` of `CF^∞` pairs with a chain `b` of `CF⁻` to `∑ₓ Res (a x · b x)`, the sum over the
-generators of the coefficient of `U⁻¹` in the product of the coefficients. It pairs the class of
-`U⁻ᵏ⁻¹ x` with `Uᵏ x`, and every other pair of basis chains to zero. -/
+/-- *The pairing of $`\mathit{CF}^+` of the diagram of $`-Y` with $`\mathit{CF}^-` of the diagram of
+$`Y`*: the class of a chain $`a` of $`\mathit{CF}^\infty` pairs with a chain $`b` of
+$`\mathit{CF}^-` to $`\sum_x \operatorname{Res}(a(x) \cdot b(x))`, the sum over the generators of
+the coefficient of $`U^{-1}` in the product of the coefficients. It pairs the class of $`U^{-k-1} x`
+with $`U^k x`, and every other pair of basis chains to zero. -/
 noncomputable def swapPlusMinusPairing :
     ((H.swap.Generator →₀ R[T;T⁻¹]) ⧸ H.swap.minusLattice R) →ₗ[R]
       (H.Generator →₀ R[X]) →ₗ[R] R :=
@@ -145,16 +155,17 @@ noncomputable def swapPlusMinusPairing :
       restrictScalars_minusLattice_le_ker_swapInfinityMinusPairing ∘ₗ
     (Submodule.Quotient.restrictScalarsEquiv R (H.swap.minusLattice R)).symm.toLinearMap
 
-/-- The pairing of the class of a chain `a` of `CF^∞` with a chain `b` of `CF⁻` is
-`∑ₓ Res (a x · b x)`. -/
+/-- The pairing of the class of a chain {lean}`a` of $`\mathit{CF}^\infty` with a chain {lean}`b` of
+$`\mathit{CF}^-` is $`\sum_x \operatorname{Res}(a(x) \cdot b(x))`. -/
 @[simp]
 theorem swapPlusMinusPairing_mk (a : H.swap.Generator →₀ R[T;T⁻¹]) (b : H.Generator →₀ R[X]) :
     H.swapPlusMinusPairing R (Submodule.Quotient.mk a) b =
       ∑ x, (a (H.swapGeneratorEquiv x) * toLaurent (b x)).coeff (-1) := by
   simp [swapPlusMinusPairing, swapInfinityMinusPairing]
 
-/-- Pairing the class of a chain `a` of `CF^∞` with the basis chain `Uᵏ y` of `CF⁻` reads off the
-coefficient of `U⁻ᵏ⁻¹` in the coefficient of `a` at `y`. -/
+/-- Pairing the class of a chain {lean}`a` of $`\mathit{CF}^\infty` with the basis chain $`U^k y` of
+$`\mathit{CF}^-` reads off the coefficient of $`U^{-k-1}` in the coefficient of {lean}`a` at
+{lean}`y`. -/
 theorem swapPlusMinusPairing_mk_single_X_pow (a : H.swap.Generator →₀ R[T;T⁻¹]) (y : H.Generator)
     (k : ℕ) :
     H.swapPlusMinusPairing R (Submodule.Quotient.mk a) (Finsupp.single y (X ^ k)) =
@@ -163,8 +174,9 @@ theorem swapPlusMinusPairing_mk_single_X_pow (a : H.swap.Generator →₀ R[T;T�
     (fun x _ hx => by simp [Finsupp.single_eq_of_ne hx]) (by simp)]
   simp [coeff_mul_T, sub_eq_add_neg]
 
-/-- Pairing the class of the basis chain `U⁻ᵏ⁻¹ x` of `CF^∞` with a chain `b` of `CF⁻` reads off
-the coefficient of `Uᵏ` in the coefficient of `b` at `x`. -/
+/-- Pairing the class of the basis chain $`U^{-k-1} x` of $`\mathit{CF}^\infty` with a chain
+{lean}`b` of $`\mathit{CF}^-` reads off the coefficient of $`U^k` in the coefficient of {lean}`b` at
+{lean}`x`. -/
 theorem swapPlusMinusPairing_mk_single_T (x : H.Generator) (k : ℕ) (b : H.Generator →₀ R[X]) :
     H.swapPlusMinusPairing R
         (Submodule.Quotient.mk (Finsupp.single (H.swapGeneratorEquiv x) (T (-1 - k)))) b =
@@ -174,8 +186,8 @@ theorem swapPlusMinusPairing_mk_single_T (x : H.Generator) (k : ℕ) (b : H.Gene
     (by simp)]
   simp only [Finsupp.single_eq_same, T_mul, coeff_mul_T, sub_sub_cancel, coeff_toLaurent_natCast]
 
-/-- **The pairing on the bases.** The class of `Uʲ x` pairs with `Uᵏ y` to `1` when `x = y` and
-`j + k = -1`, and to `0` otherwise. -/
+/-- *The pairing on the bases.* The class of $`U^j x` pairs with $`U^k y` to $`1` when $`x = y` and
+$`j + k = -1`, and to $`0` otherwise. -/
 theorem swapPlusMinusPairing_mk_single_single [DecidableEq H.Generator] (x y : H.Generator)
     (j : ℤ) (k : ℕ) :
     H.swapPlusMinusPairing R
@@ -190,8 +202,9 @@ theorem swapPlusMinusPairing_mk_single_single [DecidableEq H.Generator] (x y : H
     exact propext ⟨fun h => by omega, fun h => by omega⟩
   · simp [hxy, Finsupp.single_eq_of_ne (H.swapGeneratorEquiv.injective.ne hxy).symm]
 
-/-- **`U` is self-adjoint for the pairing**: `⟨U v, b⟩ = ⟨v, U b⟩`, the action of `U` on `CF⁺` of
-`-Y` and on `CF⁻` of `Y` being that of `X`. -/
+/-- *$`U` is self-adjoint for the pairing*: $`\langle U v, b\rangle = \langle v, U b\rangle`, the
+action of $`U` on $`\mathit{CF}^+` of $`-Y` and on $`\mathit{CF}^-` of $`Y` being that of {name}`X`.
+-/
 theorem swapPlusMinusPairing_X_smul (v : (H.swap.Generator →₀ R[T;T⁻¹]) ⧸ H.swap.minusLattice R)
     (b : H.Generator →₀ R[X]) :
     H.swapPlusMinusPairing R ((X : R[X]) • v) b =
@@ -203,7 +216,8 @@ theorem swapPlusMinusPairing_X_smul (v : (H.swap.Generator →₀ R[T;T⁻¹]) �
     Algebra.algebraMap_self, RingHom.id_apply]
   rw [mul_left_comm, mul_assoc]
 
-/-- **`U ^ k` is self-adjoint for the pairing**: `⟨U ^ k v, b⟩ = ⟨v, U ^ k b⟩`. -/
+/-- *$`U^k` is self-adjoint for the pairing*: $`\langle U^k v, b\rangle = \langle v, U^k b\rangle`.
+-/
 theorem swapPlusMinusPairing_X_pow_smul (k : ℕ)
     (v : (H.swap.Generator →₀ R[T;T⁻¹]) ⧸ H.swap.minusLattice R) (b : H.Generator →₀ R[X]) :
     H.swapPlusMinusPairing R ((X : R[X]) ^ k • v) b =
@@ -221,9 +235,10 @@ theorem swapPlusMinusPairing_X_pow_smul (k : ℕ)
 
 variable {gr : H.Generator → ℚ} {q : ℚ}
 
-/-- **The pairing is nondegenerate on `CF⁺` of `-Y`.** Grade the diagram of `-Y` by the negated
-grading. A class of `CF⁺` of degree `q` which pairs to zero with every chain of `CF⁻` of degree
-`2 - q` vanishes: a nonzero class involves some `U⁻ᵏ⁻¹ x`, which pairs with `Uᵏ x`. -/
+/-- *The pairing is nondegenerate on $`\mathit{CF}^+` of $`-Y`.* Grade the diagram of $`-Y` by the
+negated grading. A class of $`\mathit{CF}^+` of degree {lean}`q` which pairs to zero with every
+chain of $`\mathit{CF}^-` of degree $`2 - q` vanishes: a nonzero class involves some $`U^{-k-1} x`,
+which pairs with $`U^k x`. -/
 theorem eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left
     {v : (H.swap.Generator →₀ R[T;T⁻¹]) ⧸ H.swap.minusLattice R}
     (hv : v ∈ (H.swap.plusGrading R fun x' => -gr (H.swapGeneratorEquiv.symm x')).piece q)
@@ -244,9 +259,10 @@ theorem eq_zero_of_forall_swapPlusMinusPairing_eq_zero_left
     linarith)
   rwa [swapPlusMinusPairing_mk_single_X_pow, Equiv.apply_symm_apply] at hpair
 
-/-- **The pairing is nondegenerate on `CF⁻` of `Y`.** Grade the diagram of `-Y` by the negated
-grading. A chain of `CF⁻` of degree `2 - q` which pairs to zero with every class of `CF⁺` of degree
-`q` vanishes: a nonzero chain involves some `Uᵏ x`, which pairs with the class of `U⁻ᵏ⁻¹ x`. -/
+/-- *The pairing is nondegenerate on $`\mathit{CF}^-` of $`Y`.* Grade the diagram of $`-Y` by the
+negated grading. A chain of $`\mathit{CF}^-` of degree $`2 - q` which pairs to zero with every class
+of $`\mathit{CF}^+` of degree {lean}`q` vanishes: a nonzero chain involves some $`U^k x`, which
+pairs with the class of $`U^{-k-1} x`. -/
 theorem eq_zero_of_forall_swapPlusMinusPairing_eq_zero_right {w : H.Generator →₀ R[X]}
     (hw : w ∈ H.minusGradedPiece R gr (2 - q))
     (h : ∀ v ∈ (H.swap.plusGrading R fun x' => -gr (H.swapGeneratorEquiv.symm x')).piece q,
@@ -275,10 +291,10 @@ section Adjoint
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint]
 
-/-- **The plus differential of `-Y` is adjoint to the minus differential of `Y`** for the pairing
-`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`: `⟨∂⁺ v, b⟩ = ⟨v, ∂⁻ b⟩`, since the
-differential of the diagram of `-Y` from `y` to `x` counts the domains of the diagram of `Y` from
-`x` to `y`. -/
+/-- *The plus differential of $`-Y` is adjoint to the minus differential of $`Y`* for the pairing
+{name}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`:
+$`\langle \partial^+ v, b\rangle = \langle v, \partial^- b\rangle`, since the differential of the
+diagram of $`-Y` from $`y` to $`x` counts the domains of the diagram of $`Y` from $`x` to $`y`. -/
 theorem swapPlusMinusPairing_plusDifferential (χ : Region → ℤ)
     (v : (H.swap.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.swap.minusLattice (ZMod 2))
     (b : H.Generator →₀ (ZMod 2)[X]) :
@@ -306,12 +322,14 @@ section Duality
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint]
 
-/-- **`HF⁺` of `-Y` is dual to `HF⁻` of `Y`, degree by degree.** For a Maslov grading `gr` of the
-diagram of `Y` whose minus differential squares to zero, grade the diagram of `-Y` by the negated
-grading (`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`). Then `HF⁺` of the diagram of
-`-Y` in degree `q` has the dimension over `𝔽₂` of `HF⁻` of the diagram of `Y` in degree `2 - q`:
-`CF⁺(-Y)` is the graded dual of `CF⁻(Y)` for `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`,
-which pairs degree `q` with degree `2 - q`. -/
+/-- *$`\mathit{HF}^+` of $`-Y` is dual to $`\mathit{HF}^-` of $`Y`, degree by degree.* For a Maslov
+grading {lean}`gr` of the diagram of $`Y` whose minus differential squares to zero, grade the
+diagram of $`-Y` by the negated grading
+({name}`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`). Then $`\mathit{HF}^+` of the
+diagram of $`-Y` in degree {lean}`q` has the dimension over $`\mathbb{F}_2` of $`\mathit{HF}^-` of
+the diagram of $`Y` in degree $`2 - q`: $`\mathit{CF}^+(-Y)` is the graded dual of
+$`\mathit{CF}^-(Y)` for {name}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`, which pairs
+degree {lean}`q` with degree $`2 - q`. -/
 theorem IsMaslovGrading.finrank_plusHomologyGrading_swap_piece {χ : Region → ℤ}
     (h : H.IsMaslovGrading χ gr) (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
     (q : ℚ) :

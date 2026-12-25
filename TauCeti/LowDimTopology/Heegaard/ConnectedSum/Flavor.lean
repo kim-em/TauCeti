@@ -12,96 +12,106 @@ public import TauCeti.LowDimTopology.Heegaard.ConnectedSum.Minus
 public import TauCeti.LowDimTopology.Heegaard.Flavor.Homology
 public import TauCeti.LowDimTopology.Heegaard.Grading
 public import TauCeti.LowDimTopology.Heegaard.LensSpace.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The flavored homology and the Maslov gradings of connected sums with `S¹ × S²`
+# The flavored homology and the Maslov gradings of connected sums with $`S^1 \times S^2`
 
-The connected sum `Y # (S¹ × S²)` of a pointed Heegaard diagram with the genus-one diagram of
-`S¹ × S²`, taken in a region `r₀` (`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the
-generators `(x, i)` of the original diagram paired with one of the two new intersection points
-`p = 0` and `q = 1`. The file `TauCeti.LowDimTopology.Heegaard.ConnectedSum.Minus` shows that, under
-the splitting of the chains into their components at the generators `(x, p)` and `(x, q)`
-(`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), the minus, infinity and plus
-differentials of the connected sum are two copies of those of `Y`. This file draws the
-consequences for the homology and for the gradings.
+The connected sum $`Y \# (S^1 \times S^2)` of a pointed Heegaard diagram with the genus-one diagram
+of $`S^1 \times S^2`, taken in a region $`r_0`
+({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the generators $`(x, i)` of the
+original diagram paired with one of the two new intersection points $`p = 0` and $`q = 1`. The file
+{module}`TauCeti.LowDimTopology.Heegaard.ConnectedSum.Minus` shows that, under the splitting of the
+chains into their components at the generators $`(x, p)` and $`(x, q)`
+({name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), the minus, infinity and plus
+differentials of the connected sum are two copies of those of $`Y`. This file draws the consequences
+for the homology and for the gradings.
 
-* **The Maslov gradings.** For a domain of the connected sum from `(x, i)` to `(y, j)`, the
-  quantity `μ(D) - 2 ∑ᵢ n_{zᵢ}(D)` recorded by a Maslov grading is that of its restriction to the
-  old regions plus `j - i`
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_sumCircleTimesSphere`). So a grading
-  `gr'` of the generators of the connected sum is a Maslov grading, or a Maslov grading modulo a
-  subgroup `Λ` of `ℚ`, exactly when `x ↦ gr'(x, p)` is one for the original diagram and
-  `gr'(x, q) = gr'(x, p) - 1`, modulo `Λ`, for every `x`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_sumCircleTimesSphere_iff`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff`); the second condition
-  comes from the bigon `B₁` from `(x, p)` to `(x, q)`, of Maslov index one and away from the
-  basepoints. The Maslov gradings of the connected sum are therefore exactly the gradings
-  `(x, i) ↦ gr(x) - i` (`TauCeti.HeegaardRegionSystem.addBasepointGrading`) for the Maslov
-  gradings `gr` of `Y`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff_exists`): the two
-  generators `p` and `q` of the factor `W` lie in degrees `0` and `-1`. For the genus-one
-  diagram of a lens space this pins down the gradings of `L(p, q) # (S¹ × S²)` up to one constant
-  for each generator of `L(p, q)`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_lensSpace_iff`).
-* **The flavored homology.** The splitting carries `CF⁻ ⊆ CF^∞` onto the product of two copies of
-  `CF⁻(Y)` (`TauCeti.HeegaardRegionSystem.map_minusLattice_addBasepointChainProdEquiv`), so it
-  descends to a splitting `CF⁺(Y # (S¹ × S²)) ≅ CF⁺(Y) × CF⁺(Y)`
-  (`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`) intertwining the plus
-  differentials. When the minus differential of `Y` squares to zero, these splittings induce
-  isomorphisms of `(ZMod 2)[X]`-modules, with `X` acting as `U`,
-  `HF°(Y # (S¹ × S²)) ≅ HF°(Y) × HF°(Y)` for `° = -, ∞, +`
-  (`TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv`). This is
-  `HF°(Y # (S¹ × S²)) ≅ HF°(Y) ⊗ W`, with `W = 𝔽₂ × 𝔽₂` spanned by `p` and `q`.
-* **The degrees.** Grade the generators of the connected sum by `(x, i) ↦ gr(x) - i`, the first
-  copy of the chains of `Y` by `gr` and the second by its shift by one. Then the splittings of
-  `CF⁻`, `CF^∞` and `CF⁺` have degree zero
-  (`isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere`,
-  `isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_sumCircleTimesSpherePlusChainProdEquiv`), as the
-  splitting of the hat chains already does
-  (`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv`, which applies to the
-  connected sum because it has the generators of the diagram with an added basepoint). So the
-  copy of `HF°(Y)` at `q` is shifted down by one.
+* *The Maslov gradings.* For a domain of the connected sum from $`(x, i)` to $`(y, j)`, the quantity
+  $`\mu(D) - 2 \sum_i n_{z_i}(D)` recorded by a Maslov grading is that of its restriction to the old
+  regions plus $`j - i`
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_sumCircleTimesSphere`). So a
+  grading $`gr'` of the generators of the connected sum is a Maslov grading, or a Maslov grading
+  modulo a subgroup $`\Lambda` of $`\mathbb{Q}`, exactly when $`x \mapsto gr'(x, p)` is one for the
+  original diagram and $`gr'(x, q) = gr'(x, p) - 1`, modulo $`\Lambda`, for every $`x`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_sumCircleTimesSphere_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff`); the second
+  condition comes from the bigon $`B_1` from $`(x, p)` to $`(x, q)`, of Maslov index one and away
+  from the basepoints. The Maslov gradings of the connected sum are therefore exactly the gradings
+  $`(x, i) \mapsto gr(x) - i` ({name}`TauCeti.HeegaardRegionSystem.addBasepointGrading`) for the
+  Maslov gradings $`gr` of $`Y`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff_exists`): the two
+  generators $`p` and $`q` of the factor $`W` lie in degrees $`0` and $`-1`. For the genus-one
+  diagram of a lens space this pins down the gradings of $`L(p, q) \# (S^1 \times S^2)` up to one
+  constant for each generator of $`L(p, q)`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_lensSpace_iff`).
+* *The flavored homology.* The splitting carries $`\mathit{CF}^- \subseteq \mathit{CF}^\infty` onto
+  the product of two copies of $`\mathit{CF}^-(Y)`
+  ({forward}`TauCeti.HeegaardRegionSystem.map_minusLattice_addBasepointChainProdEquiv`), so it
+  descends to a splitting
+  $`\mathit{CF}^+(Y \# (S^1 \times S^2)) \cong \mathit{CF}^+(Y) \times \mathit{CF}^+(Y)`
+  ({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`) intertwining the
+  plus differentials. When the minus differential of $`Y` squares to zero, these splittings induce
+  isomorphisms of $`(\mathbb{Z}/2)[X]`-modules, with $`X` acting as $`U`,
+  $`\mathit{HF}^\circ(Y \# (S^1 \times S^2)) \cong \mathit{HF}^\circ(Y) \times \mathit{HF}^\circ(Y)`
+  for $`\circ = -, \infty, +`
+  ({forward}`TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv`). This is
+  $`\mathit{HF}^\circ(Y \# (S^1 \times S^2)) \cong \mathit{HF}^\circ(Y) \otimes W`, with
+  $`W = \mathbb{F}_2 \times \mathbb{F}_2` spanned by $`p` and $`q`.
+* *The degrees.* Grade the generators of the connected sum by $`(x, i) \mapsto gr(x) - i`, the first
+  copy of the chains of $`Y` by $`gr` and the second by its shift by one. Then the splittings of
+  $`\mathit{CF}^-`, $`\mathit{CF}^\infty` and $`\mathit{CF}^+` have degree zero
+  ({forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere)}`isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere`,
+  {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere)}`isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_sumCircleTimesSpherePlusChainProdEquiv`), as
+  the splitting of the hat chains already does
+  ({name}`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv`, which applies to
+  the connected sum because it has the generators of the diagram with an added basepoint). So the
+  copy of $`\mathit{HF}^\circ(Y)` at $`q` is shifted down by one.
 
-As in `TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains rather than
-of holomorphic disks.
+As in {module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains
+rather than of holomorphic disks.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`: the splitting of the chain
-  group of `CF⁺` of the connected sum.
-* `TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv`: the induced isomorphisms
-  `HF°(Y # (S¹ × S²)) ≅ HF°(Y) × HF°(Y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`: the splitting of
+  the chain group of $`\mathit{CF}^+` of the connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv`: the induced
+  isomorphisms
+  $`\mathit{HF}^\circ(Y \# (S^1 \times S^2)) \cong \mathit{HF}^\circ(Y) \times \mathit{HF}^\circ(Y)`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isMaslovGradingMod_sumCircleTimesSphere_iff`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff_exists`: the Maslov
-  gradings of the connected sum.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.sumCircleTimesSphere`: `(x, i) ↦ gr(x) - i` is a
-  Maslov grading of the connected sum when `gr` is one of the original diagram.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv_comp_plusDifferential`: the
-  splitting of `CF⁺` intertwines the plus differentials.
-* `isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere`,
-  `isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_sumCircleTimesSpherePlusChainProdEquiv`: the
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_sumCircleTimesSphere_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_sumCircleTimesSphere_iff_exists`: the
+  Maslov gradings of the connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.sumCircleTimesSphere`:
+  $`(x, i) \mapsto gr(x) - i` is a Maslov grading of the connected sum when $`gr` is one of the
+  original diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv_comp_plusDifferential`:
+  the splitting of $`\mathit{CF}^+` intertwines the plus differentials.
+* {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere)}`isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere`,
+  {forward (full := TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere)}`isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_sumCircleTimesSpherePlusChainProdEquiv`: the
   splittings have degree zero.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes `CF^∞`, `CF⁻`,
-  `CF⁺` and their grading).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes
+  $`\mathit{CF}^\infty`, $`\mathit{CF}^-`, $`\mathit{CF}^+` and their grading).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202) (the connected sum formulas and
-  `HF⁺(#ᵏ (S¹ × S²))`).
+  $`\mathit{HF}^+(\#^k (S^1 \times S^2))`).
 -/
 
 public section
@@ -124,11 +134,11 @@ section MaslovGrading
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint] (r₀ : Region)
   {χ : Region → ℤ} {Λ : AddSubgroup ℚ}
 
-/-- **The grading quantity of a domain of the connected sum with `S¹ × S²`.** For a domain `D` of
-the connected sum from `(x, i)` to `(y, j)`, the quantity `μ(D) - 2 ∑ᵢ n_{zᵢ}(D)` is that of its
-restriction to the old regions plus `j - i`: the two bigons and `r₀` enter the Maslov index with
-the signs of the boundary condition `D(B₁) + D(B₂) - 2 D(r₀) = j - i`, and the basepoints are the
-old ones. -/
+/-- *The grading quantity of a domain of the connected sum with $`S^1 \times S^2`.* For a domain
+{lean}`D` of the connected sum from $`(x, i)` to $`(y, j)`, the quantity
+$`\mu(D) - 2 \sum_i n_{z_i}(D)` is that of its restriction to the old regions plus $`j - i`: the two
+bigons and {lean}`r₀` enter the Maslov index with the signs of the boundary condition
+$`D(B_1) + D(B_2) - 2 D(r_0) = j - i`, and the basepoints are the old ones. -/
 theorem maslovIndex_sub_two_mul_sum_sumCircleTimesSphere {x y : H.Generator} {i j : Fin 2}
     {D : Region ⊕ Fin 2 → ℤ}
     (hD : (H.sumCircleTimesSphere r₀).IsDomainBetween (H.addBasepointGenerator r₀ x i)
@@ -146,10 +156,10 @@ theorem maslovIndex_sub_two_mul_sum_sumCircleTimesSphere {x y : H.Generator} {i 
 
 variable {H}
 
-/-- **The Maslov gradings modulo `Λ` of the connected sum with `S¹ × S²`.** A grading `gr'` of the
-generators of the connected sum is a Maslov grading modulo `Λ` exactly when `x ↦ gr'(x, p)` is a
-Maslov grading modulo `Λ` of the original diagram and `gr'(x, q) = gr'(x, p) - 1` modulo `Λ` for
-every `x`. -/
+/-- *The Maslov gradings modulo {lean}`Λ` of the connected sum with $`S^1 \times S^2`.* A grading
+{lean}`gr'` of the generators of the connected sum is a Maslov grading modulo {lean}`Λ` exactly when
+$`x \mapsto gr'(x, p)` is a Maslov grading modulo {lean}`Λ` of the original diagram and
+$`gr'(x, q) = gr'(x, p) - 1` modulo {lean}`Λ` for every $`x`. -/
 theorem isMaslovGradingMod_sumCircleTimesSphere_iff
     {gr' : (H.sumCircleTimesSphere r₀).Generator → ℚ} :
     (H.sumCircleTimesSphere r₀).IsMaslovGradingMod Λ (sumCircleTimesSphereEuler χ r₀) gr' ↔
@@ -185,9 +195,9 @@ theorem isMaslovGradingMod_sumCircleTimesSphere_iff
     convert add_mem (sub_mem (hi x i) (hi y j)) (h.sub_sub_mem hE) using 1
     ring
 
-/-- **The Maslov gradings of the connected sum with `S¹ × S²`.** A grading `gr'` of the generators
-of the connected sum is a Maslov grading exactly when `x ↦ gr'(x, p)` is a Maslov grading of the
-original diagram and `gr'(x, q) = gr'(x, p) - 1` for every `x`. -/
+/-- *The Maslov gradings of the connected sum with $`S^1 \times S^2`.* A grading {lean}`gr'` of the
+generators of the connected sum is a Maslov grading exactly when $`x \mapsto gr'(x, p)` is a Maslov
+grading of the original diagram and $`gr'(x, q) = gr'(x, p) - 1` for every $`x`. -/
 theorem isMaslovGrading_sumCircleTimesSphere_iff
     {gr' : (H.sumCircleTimesSphere r₀).Generator → ℚ} :
     (H.sumCircleTimesSphere r₀).IsMaslovGrading (sumCircleTimesSphereEuler χ r₀) gr' ↔
@@ -196,26 +206,26 @@ theorem isMaslovGrading_sumCircleTimesSphere_iff
   simp only [← isMaslovGradingMod_bot_iff, isMaslovGradingMod_sumCircleTimesSphere_iff,
     QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_bot, sub_eq_zero]
 
-/-- **Maslov gradings modulo `Λ` of the connected sum.** If `gr` is a Maslov grading modulo `Λ` of
-a diagram, then `(x, i) ↦ gr(x) - i` is a Maslov grading modulo `Λ` of its connected sum with
-`S¹ × S²`. -/
+/-- *Maslov gradings modulo {lean}`Λ` of the connected sum.* If {lean}`gr` is a Maslov grading
+modulo {lean}`Λ` of a diagram, then $`(x, i) \mapsto gr(x) - i` is a Maslov grading modulo {lean}`Λ`
+of its connected sum with $`S^1 \times S^2`. -/
 theorem IsMaslovGradingMod.sumCircleTimesSphere {gr : H.Generator → ℚ}
     (h : H.IsMaslovGradingMod Λ χ gr) :
     (H.sumCircleTimesSphere r₀).IsMaslovGradingMod Λ (sumCircleTimesSphereEuler χ r₀)
       (H.addBasepointGrading r₀ gr) :=
   (isMaslovGradingMod_sumCircleTimesSphere_iff r₀).mpr ⟨by simpa using h, fun x => by simp⟩
 
-/-- **Maslov gradings of the connected sum.** If `gr` is a Maslov grading of a diagram, then
-`(x, i) ↦ gr(x) - i` is a Maslov grading of its connected sum with `S¹ × S²`. -/
+/-- *Maslov gradings of the connected sum.* If {lean}`gr` is a Maslov grading of a diagram, then
+$`(x, i) \mapsto gr(x) - i` is a Maslov grading of its connected sum with $`S^1 \times S^2`. -/
 theorem IsMaslovGrading.sumCircleTimesSphere {gr : H.Generator → ℚ}
     (h : H.IsMaslovGrading χ gr) :
     (H.sumCircleTimesSphere r₀).IsMaslovGrading (sumCircleTimesSphereEuler χ r₀)
       (H.addBasepointGrading r₀ gr) :=
   isMaslovGradingMod_bot_iff.mp ((h.isMaslovGradingMod ⊥).sumCircleTimesSphere r₀)
 
-/-- Every Maslov grading of the connected sum with `S¹ × S²` is `(x, i) ↦ gr(x) - i`
-(`TauCeti.HeegaardRegionSystem.addBasepointGrading`) for a Maslov grading `gr` of the original
-diagram. -/
+/-- Every Maslov grading of the connected sum with $`S^1 \times S^2` is $`(x, i) \mapsto gr(x) - i`
+({name}`TauCeti.HeegaardRegionSystem.addBasepointGrading`) for a Maslov grading $`gr` of the
+original diagram. -/
 theorem isMaslovGrading_sumCircleTimesSphere_iff_exists
     {gr' : (H.sumCircleTimesSphere r₀).Generator → ℚ} :
     (H.sumCircleTimesSphere r₀).IsMaslovGrading (sumCircleTimesSphereEuler χ r₀) gr' ↔
@@ -228,26 +238,26 @@ theorem isMaslovGrading_sumCircleTimesSphere_iff_exists
   · simp
   · simp [h₁ x]
 
-/-- The connected sum with `S¹ × S²` carries a Maslov grading modulo `Λ` exactly when the original
-diagram does. -/
+/-- The connected sum with $`S^1 \times S^2` carries a Maslov grading modulo {lean}`Λ` exactly when
+the original diagram does. -/
 theorem exists_isMaslovGradingMod_sumCircleTimesSphere_iff :
     (∃ gr', (H.sumCircleTimesSphere r₀).IsMaslovGradingMod Λ (sumCircleTimesSphereEuler χ r₀)
       gr') ↔ ∃ gr, H.IsMaslovGradingMod Λ χ gr :=
   ⟨fun ⟨_, h⟩ => ⟨_, ((isMaslovGradingMod_sumCircleTimesSphere_iff r₀).mp h).1⟩,
     fun ⟨_, h⟩ => ⟨_, h.sumCircleTimesSphere r₀⟩⟩
 
-/-- The connected sum with `S¹ × S²` carries a Maslov grading exactly when the original diagram
-does. -/
+/-- The connected sum with $`S^1 \times S^2` carries a Maslov grading exactly when the original
+diagram does. -/
 theorem exists_isMaslovGrading_sumCircleTimesSphere_iff :
     (∃ gr', (H.sumCircleTimesSphere r₀).IsMaslovGrading (sumCircleTimesSphereEuler χ r₀) gr') ↔
       ∃ gr, H.IsMaslovGrading χ gr := by
   simp only [← isMaslovGradingMod_bot_iff, exists_isMaslovGradingMod_sumCircleTimesSphere_iff]
 
-/-- **The Maslov gradings of `L(p, q) # (S¹ × S²)`.** On the connected sum of the genus-one diagram
-of a lens space with `S¹ × S²`, a grading `gr'` of the generators is a Maslov grading exactly when
-`gr'(x, q) = gr'(x, p) - 1` for every generator `x` of the lens space: every grading of the lens
-space diagram is a Maslov grading. For `p = 1` this is the diagram of `S¹ × S²` with its two
-generators one degree apart. -/
+/-- *The Maslov gradings of $`L(p, q) \# (S^1 \times S^2)`.* On the connected sum of the genus-one
+diagram of a lens space with $`S^1 \times S^2`, a grading {lean}`gr'` of the generators is a Maslov
+grading exactly when $`gr'(x, q) = gr'(x, p) - 1` for every generator $`x` of the lens space: every
+grading of the lens space diagram is a Maslov grading. For $`p = 1` this is the diagram of
+$`S^1 \times S^2` with its two generators one degree apart. -/
 theorem isMaslovGrading_sumCircleTimesSphere_lensSpace_iff {p : ℕ} [NeZero p] {q : (ZMod p)ˣ}
     {r r₀ : ZMod p} {gr' : ((lensSpace p q r).sumCircleTimesSphere r₀).Generator → ℚ} :
     ((lensSpace p q r).sumCircleTimesSphere r₀).IsMaslovGrading (sumCircleTimesSphereEuler 1 r₀)
@@ -259,14 +269,16 @@ theorem isMaslovGrading_sumCircleTimesSphere_lensSpace_iff {p : ℕ} [NeZero p] 
 
 end MaslovGrading
 
-/-! ### The chain group of `CF⁺` -/
+/-! ### The chain group of $`\mathit{CF}^+` -/
 
 section Chain
 
 variable (R : Type*) [CommRing R] (r₀ : Region)
 
-/-- The splitting of the chains of `CF^∞` of the connected sum with `S¹ × S²` carries the chains
-with polynomial coefficients, `CF⁻`, onto the pairs of chains with polynomial coefficients. -/
+/-- The splitting of the chains of $`\mathit{CF}^\infty` of the connected sum with $`S^1 \times S^2`
+carries the chains with polynomial coefficients, $`\mathit{CF}^-`, onto the pairs of chains with
+polynomial coefficients.
+-/
 theorem map_minusLattice_addBasepointChainProdEquiv :
     ((H.sumCircleTimesSphere r₀).minusLattice R).map
         ((H.addBasepointChainProdEquiv (R := R[T;T⁻¹]) r₀).restrictScalars R[X]).toLinearMap =
@@ -277,9 +289,9 @@ theorem map_minusLattice_addBasepointChainProdEquiv :
   rw [← (H.addBasepointGeneratorEquiv r₀).forall_congr_right]
   simp [Prod.forall, Fin.forall_fin_two, forall_and]
 
-/-- The splitting of the chain group of `CF⁺ = CF^∞ ⧸ CF⁻` of the connected sum with `S¹ × S²`
-into two copies of that of the original diagram, induced by the splitting of `CF^∞` into the
-components at the generators `(x, p)` and `(x, q)`. -/
+/-- The splitting of the chain group of $`\mathit{CF}^+ = \mathit{CF}^\infty / \mathit{CF}^-` of the
+connected sum with $`S^1 \times S^2` into two copies of that of the original diagram, induced by the
+splitting of $`\mathit{CF}^\infty` into the components at the generators $`(x, p)` and $`(x, q)`. -/
 noncomputable def sumCircleTimesSpherePlusChainProdEquiv :
     (((H.sumCircleTimesSphere r₀).Generator →₀ R[T;T⁻¹]) ⧸
         (H.sumCircleTimesSphere r₀).minusLattice R) ≃ₗ[R[X]]
@@ -289,8 +301,8 @@ noncomputable def sumCircleTimesSpherePlusChainProdEquiv :
     (H.map_minusLattice_addBasepointChainProdEquiv R r₀)).trans
     (Submodule.quotientProdEquiv _ _)
 
-/-- The splitting of `CF⁺` sends the class of a chain of `CF^∞` to the classes of its two
-components. -/
+/-- The splitting of $`\mathit{CF}^+` sends the class of a chain of $`\mathit{CF}^\infty` to the
+classes of its two components. -/
 @[simp]
 theorem sumCircleTimesSpherePlusChainProdEquiv_mk
     (c : (H.sumCircleTimesSphere r₀).Generator →₀ R[T;T⁻¹]) :
@@ -299,8 +311,8 @@ theorem sumCircleTimesSpherePlusChainProdEquiv_mk
         Submodule.Quotient.mk (H.addBasepointChainProdEquiv r₀ c).2) := by
   simp [sumCircleTimesSpherePlusChainProdEquiv]
 
-/-- The inverse of the splitting of `CF⁺` sends the classes of two chains of `CF^∞` to the class
-of the chain with these two components. -/
+/-- The inverse of the splitting of $`\mathit{CF}^+` sends the classes of two chains of
+$`\mathit{CF}^\infty` to the class of the chain with these two components. -/
 @[simp]
 theorem sumCircleTimesSpherePlusChainProdEquiv_symm_mk_mk (c₁ c₂ : H.Generator →₀ R[T;T⁻¹]) :
     (H.sumCircleTimesSpherePlusChainProdEquiv R r₀).symm
@@ -318,9 +330,9 @@ section Differential
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint] (r₀ : Region)
   {χ : Region → ℤ}
 
-/-- **The plus complex of the connected sum with `S¹ × S²`.** Under the splitting of `CF⁺`, the
-plus differential of the connected sum is the plus differential of the original diagram on each
-component. -/
+/-- *The plus complex of the connected sum with $`S^1 \times S^2`.* Under the splitting of
+$`\mathit{CF}^+`, the plus differential of the connected sum is the plus differential of the
+original diagram on each component. -/
 theorem sumCircleTimesSpherePlusChainProdEquiv_comp_plusDifferential :
     (H.sumCircleTimesSpherePlusChainProdEquiv (ZMod 2) r₀).toLinearMap ∘ₗ
         (H.sumCircleTimesSphere r₀).plusDifferential (sumCircleTimesSphereEuler χ r₀) =
@@ -333,9 +345,10 @@ theorem sumCircleTimesSpherePlusChainProdEquiv_comp_plusDifferential :
   rw [plusDifferential_sumCircleTimesSphere_mk]
   simp [plusDifferential_mk]
 
-/-- **`HF⁻` of the connected sum with `S¹ × S²`**: the splitting of the chains with coefficients
-`(ZMod 2)[X]` (`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`) induces an isomorphism of
-`(ZMod 2)[X]`-modules `HF⁻(Y # (S¹ × S²)) ≅ HF⁻(Y) × HF⁻(Y)`. -/
+/-- *$`\mathit{HF}^-` of the connected sum with $`S^1 \times S^2`*: the splitting of the chains with
+coefficients {lean}`(ZMod 2)[X]` ({name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`)
+induces an isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`\mathit{HF}^-(Y \# (S^1 \times S^2)) \cong \mathit{HF}^-(Y) \times \mathit{HF}^-(Y)`. -/
 noncomputable def minusHomologySumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).minusHomology (sumCircleTimesSphereEuler χ r₀)
@@ -346,8 +359,8 @@ noncomputable def minusHomologySumCircleTimesSphereEquiv
       (H.addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere r₀)).trans
     ((H.minusDifferential χ).homologyProdEquiv (H.minusDifferential χ) hd hd)
 
-/-- `TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv` sends the class of a cycle
-`z` to the classes of its components at the generators `(x, p)` and `(x, q)`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv` sends the class of a
+cycle {lean}`z` to the classes of its components at the generators $`(x, p)` and $`(x, q)`. -/
 @[simp]
 theorem minusHomologySumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -363,9 +376,9 @@ theorem minusHomologySumCircleTimesSphereEquiv_mk
   rw [minusHomologySumCircleTimesSphereEquiv, LinearEquiv.trans_apply,
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyProdEquiv_mk]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv` sends the
-classes of two cycles `a` and `b` to the class of the cycle with components `a` at the generators
-`(x, p)` and `b` at the generators `(x, q)`. -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.minusHomologySumCircleTimesSphereEquiv` sends
+the classes of two cycles {lean}`a` and {lean}`b` to the class of the cycle with components
+{lean}`a` at the generators $`(x, p)` and {lean}`b` at the generators $`(x, q)`. -/
 @[simp]
 theorem minusHomologySumCircleTimesSphereEquiv_symm_mk_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -381,8 +394,8 @@ theorem minusHomologySumCircleTimesSphereEquiv_symm_mk_mk
   rw [minusHomologySumCircleTimesSphereEquiv, LinearEquiv.trans_symm, LinearEquiv.trans_apply,
     LinearMap.homologyProdEquiv_symm_mk, LinearEquiv.homologyEquiv_symm_mk]
 
-/-- The splitting of the chains of the connected sum, with coefficients `(ZMod 2)[T;T⁻¹]` and as a
-`(ZMod 2)[X]`-linear map, intertwines the infinity differentials. -/
+/-- The splitting of the chains of the connected sum, with coefficients {lean}`(ZMod 2)[T;T⁻¹]` and
+as a {lean}`(ZMod 2)[X]`-linear map, intertwines the infinity differentials. -/
 theorem restrictScalars_addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere :
     ((H.addBasepointChainProdEquiv (R := (ZMod 2)[T;T⁻¹]) r₀).restrictScalars
           (ZMod 2)[X]).toLinearMap ∘ₗ
@@ -395,9 +408,10 @@ theorem restrictScalars_addBasepointChainProdEquiv_comp_infinityDifferential_sum
     simpa using LinearMap.congr_fun
       (H.addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere (χ := χ) r₀) c
 
-/-- **`HF^∞` of the connected sum with `S¹ × S²`**: the splitting of the chains with coefficients
-`(ZMod 2)[T;T⁻¹]` induces an isomorphism of `(ZMod 2)[X]`-modules
-`HF^∞(Y # (S¹ × S²)) ≅ HF^∞(Y) × HF^∞(Y)`. -/
+/-- *$`\mathit{HF}^\infty` of the connected sum with $`S^1 \times S^2`*: the splitting of the chains
+with coefficients {lean}`(ZMod 2)[T;T⁻¹]` induces an isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`\mathit{HF}^\infty(Y \# (S^1 \times S^2)) \cong \mathit{HF}^\infty(Y) \times \mathit{HF}^\infty(Y)`.
+-/
 noncomputable def infinityHomologySumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).infinityHomology (sumCircleTimesSphereEuler χ r₀)
@@ -411,8 +425,8 @@ noncomputable def infinityHomologySumCircleTimesSphereEquiv
         r₀)).trans
     (LinearMap.homologyProdEquiv _ _ _ _)
 
-/-- `TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv` sends the class of a
-cycle `z` to the classes of its components at the generators `(x, p)` and `(x, q)`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv` sends the class
+of a cycle {lean}`z` to the classes of its components at the generators $`(x, p)` and $`(x, q)`. -/
 @[simp]
 theorem infinityHomologySumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -430,9 +444,9 @@ theorem infinityHomologySumCircleTimesSphereEquiv_mk
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyProdEquiv_mk]
   simp only [LinearEquiv.restrictScalars_apply]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv` sends
-the classes of two cycles `a` and `b` to the class of the cycle with components `a` at the
-generators `(x, p)` and `b` at the generators `(x, q)`. -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.infinityHomologySumCircleTimesSphereEquiv`
+sends the classes of two cycles {lean}`a` and {lean}`b` to the class of the cycle with components
+{lean}`a` at the generators $`(x, p)` and {lean}`b` at the generators $`(x, q)`. -/
 @[simp]
 theorem infinityHomologySumCircleTimesSphereEquiv_symm_mk_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -451,9 +465,10 @@ theorem infinityHomologySumCircleTimesSphereEquiv_symm_mk_mk
     LinearMap.homologyProdEquiv_symm_mk, LinearEquiv.homologyEquiv_symm_mk]
   simp only [LinearEquiv.restrictScalars_symm_apply]
 
-/-- **`HF⁺` of the connected sum with `S¹ × S²`**: the splitting of `CF⁺`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`) induces an isomorphism of
-`(ZMod 2)[X]`-modules `HF⁺(Y # (S¹ × S²)) ≅ HF⁺(Y) × HF⁺(Y)`. -/
+/-- *$`\mathit{HF}^+` of the connected sum with $`S^1 \times S^2`*: the splitting of
+$`\mathit{CF}^+` ({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`)
+induces an isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`\mathit{HF}^+(Y \# (S^1 \times S^2)) \cong \mathit{HF}^+(Y) \times \mathit{HF}^+(Y)`. -/
 noncomputable def plusHomologySumCircleTimesSphereEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).plusHomology (sumCircleTimesSphereEuler χ r₀)
@@ -465,9 +480,9 @@ noncomputable def plusHomologySumCircleTimesSphereEquiv
       (H.sumCircleTimesSpherePlusChainProdEquiv_comp_plusDifferential r₀)).trans
     (LinearMap.homologyProdEquiv _ _ _ _)
 
-/-- `TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv` sends the class of a cycle
-`z` of `CF⁺` to the classes of its two components under the splitting
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv` sends the class of a
+cycle {lean}`z` of $`\mathit{CF}^+` to the classes of its two components under the splitting
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`. -/
 @[simp]
 theorem plusHomologySumCircleTimesSphereEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -484,9 +499,10 @@ theorem plusHomologySumCircleTimesSphereEquiv_mk
   rw [plusHomologySumCircleTimesSphereEquiv, LinearEquiv.trans_apply,
     LinearEquiv.homologyEquiv_mk, LinearMap.homologyProdEquiv_mk]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv` sends the
-classes of two cycles `a` and `b` of `CF⁺` to the class of the cycle with components `a` and `b`
-under the splitting `TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`. -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.plusHomologySumCircleTimesSphereEquiv` sends
+the classes of two cycles {lean}`a` and {lean}`b` of $`\mathit{CF}^+` to the class of the cycle with
+components {lean}`a` and {lean}`b` under the splitting
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv`. -/
 @[simp]
 theorem plusHomologySumCircleTimesSphereEquiv_symm_mk_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -511,10 +527,10 @@ section ChainGrading
 
 variable (R : Type*) [CommRing R] (r₀ : Region) (gr : H.Generator → ℚ)
 
-/-- The degrees of the terms of the two components of a chain graded by `(x, k) ↦ gr(x) - k`: if
-every term `U ^ k (x, i)` satisfying `P` has degree `q`, then those of the component at the
-generators `(x, p)` have degree `q` for `gr`, and those of the component at the generators `(x, q)`
-have degree `q + 1` for `gr`. -/
+/-- The degrees of the terms of the two components of a chain graded by $`(x, k) \mapsto gr(x) - k`:
+if every term $`U^k (x, i)` satisfying {lean}`P` has degree {lean}`q`, then those of the component
+at the generators $`(x, p)` have degree {lean}`q` for {lean}`gr`, and those of the component at the
+generators $`(x, q)` have degree $`q + 1` for {lean}`gr`. -/
 private theorem addBasepointGrading_sub_two_mul_eq {K : Type*} (f : K → ℚ)
     {P : (H.sumCircleTimesSphere r₀).Generator → K → Prop} {q : ℚ}
     (h : ∀ g k, P g k → H.addBasepointGrading r₀ gr g - 2 * f k = q) :
@@ -524,11 +540,11 @@ private theorem addBasepointGrading_sub_two_mul_eq {K : Type*} (f : K → ℚ)
     simp only [addBasepointGrading_addBasepointGenerator, Fin.val_zero, Fin.val_one,
       Nat.cast_zero, Nat.cast_one] at hq <;> linarith
 
-/-- **The splitting of `CF⁻` of the connected sum is graded.** Grade the chain group of `CF⁻` of
-the connected sum with `S¹ × S²` by `(x, k) ↦ gr(x) - k`, the first copy of `CF⁻(Y)` by `gr` and
-the second by the shift of this grading by one. Then the splitting
-`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the components at the generators
-`(x, p)` and `(x, q)` has degree zero. -/
+/-- *The splitting of $`\mathit{CF}^-` of the connected sum is graded.* Grade the chain group of
+$`\mathit{CF}^-` of the connected sum with $`S^1 \times S^2` by $`(x, k) \mapsto gr(x) - k`, the
+first copy of $`\mathit{CF}^-(Y)` by {lean}`gr` and the second by the shift of this grading by one.
+Then the splitting {name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the
+components at the generators $`(x, p)` and $`(x, q)` has degree zero. -/
 theorem isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphere :
     LinearMap.IsHomogeneous (H.addBasepointChainProdEquiv (R := R[X]) r₀).toLinearMap
       ((H.sumCircleTimesSphere r₀).minusGrading R (H.addBasepointGrading r₀ gr)).piece
@@ -540,11 +556,11 @@ theorem isHomogeneous_addBasepointChainProdEquiv_minusGrading_sumCircleTimesSphe
     addBasepointChainProdEquiv_apply_fst, addBasepointChainProdEquiv_apply_snd] at hc ⊢
   exact H.addBasepointGrading_sub_two_mul_eq r₀ gr (fun k : ℕ => (k : ℚ)) hc
 
-/-- **The splitting of `CF^∞` of the connected sum is graded.** Grade the chain group of `CF^∞`
-of the connected sum with `S¹ × S²` by `(x, k) ↦ gr(x) - k`, the first copy of `CF^∞(Y)` by `gr`
-and the second by the shift of this grading by one. Then the splitting
-`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the components at the generators
-`(x, p)` and `(x, q)` has degree zero. -/
+/-- *The splitting of $`\mathit{CF}^\infty` of the connected sum is graded.* Grade the chain group
+of $`\mathit{CF}^\infty` of the connected sum with $`S^1 \times S^2` by $`(x, k) \mapsto gr(x) - k`,
+the first copy of $`\mathit{CF}^\infty(Y)` by {lean}`gr` and the second by the shift of this grading
+by one. Then the splitting {name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the
+components at the generators $`(x, p)` and $`(x, q)` has degree zero. -/
 theorem isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesSphere :
     LinearMap.IsHomogeneous (H.addBasepointChainProdEquiv (R := R[T;T⁻¹]) r₀).toLinearMap
       ((H.sumCircleTimesSphere r₀).infinityGrading R (H.addBasepointGrading r₀ gr)).piece
@@ -556,10 +572,11 @@ theorem isHomogeneous_addBasepointChainProdEquiv_infinityGrading_sumCircleTimesS
     addBasepointChainProdEquiv_apply_fst, addBasepointChainProdEquiv_apply_snd] at hc ⊢
   exact H.addBasepointGrading_sub_two_mul_eq r₀ gr (fun k : ℤ => (k : ℚ)) hc
 
-/-- **The splitting of `CF⁺` of the connected sum is graded.** Grade the chain group of `CF⁺` of
-the connected sum with `S¹ × S²` by `(x, k) ↦ gr(x) - k`, the first copy of `CF⁺(Y)` by `gr` and
-the second by the shift of this grading by one. Then the splitting
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv` has degree zero. -/
+/-- *The splitting of $`\mathit{CF}^+` of the connected sum is graded.* Grade the chain group of
+$`\mathit{CF}^+` of the connected sum with $`S^1 \times S^2` by $`(x, k) \mapsto gr(x) - k`, the
+first copy of $`\mathit{CF}^+(Y)` by {lean}`gr` and the second by the shift of this grading by one.
+Then the splitting {name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePlusChainProdEquiv` has
+degree zero. -/
 theorem isHomogeneous_sumCircleTimesSpherePlusChainProdEquiv :
     LinearMap.IsHomogeneous (H.sumCircleTimesSpherePlusChainProdEquiv R r₀).toLinearMap
       ((H.sumCircleTimesSphere r₀).plusGrading R (H.addBasepointGrading r₀ gr)).piece

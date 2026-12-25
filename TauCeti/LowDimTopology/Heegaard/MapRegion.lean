@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Heegaard.MaslovIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the regions and basepoints of a Heegaard region system
 
 Local moves on a Heegaard diagram often change which complementary regions are separate: a tube
 attached to the surface joins the two regions it connects, while the attaching curves and their
-intersection points stay as they were. On the incidence data `TauCeti.HeegaardRegionSystem` such a
-move is a relabelling of the regions along a surjective map `f : Region → Region'`
-(`TauCeti.HeegaardRegionSystem.mapRegion`): the regions on the two sides of every arc are replaced
-by their images under `f`, and the basepoints are placed in prescribed regions of the new system.
-The intersection points, the curves through them and the order of the points along the curves
-are unchanged, so the two systems have the same generators.
+intersection points stay as they were. On the incidence data {name}`TauCeti.HeegaardRegionSystem`
+such a move is a relabelling of the regions along a surjective map
+$`f \colon \operatorname{Region} \to \operatorname{Region}'`
+({forward}`TauCeti.HeegaardRegionSystem.mapRegion`): the regions on the two sides of every arc are
+replaced by their images under $`f`, and the basepoints are placed in prescribed regions of the new
+system. The intersection points, the curves through them and the order of the points along the
+curves are unchanged, so the two systems have the same generators.
 
-A domain `D'` of the relabelled system is read on the original one as `D' ∘ f`, which is
-constant on the fibres of `f`. All local incidence quantities are compatible with this: the
-boundaries of the `α`- and `β`-parts of `D'` are those of `D' ∘ f`, so `D'` connects `x` to `y`
-exactly when `D' ∘ f` does (`TauCeti.HeegaardRegionSystem.isDomainBetween_mapRegion_iff`), and
-the point measures agree. Only the Euler characteristics of the regions, which are external data,
-need not be compatible: a tube joining two regions lowers the Euler characteristic of the union
-by two. The Maslov index of `D'` for Euler characteristics `χ'` of the new regions is therefore
-that of `D' ∘ f` for Euler characteristics `χ` of the old ones, corrected by the difference of
-the two Euler sums (`TauCeti.HeegaardRegionSystem.maslovIndex_mapRegion`).
+A domain $`D'` of the relabelled system is read on the original one as $`D' \circ f`, which is
+constant on the fibres of $`f`. All local incidence quantities are compatible with this: the
+boundaries of the $`\alpha`- and $`\beta`-parts of $`D'` are those of $`D' \circ f`, so $`D'`
+connects $`x` to $`y` exactly when $`D' \circ f` does
+({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_mapRegion_iff`), and the point measures
+agree. Only the Euler characteristics of the regions, which are external data, need not be
+compatible: a tube joining two regions lowers the Euler characteristic of the union by two. The
+Maslov index of $`D'` for Euler characteristics $`\chi'` of the new regions is therefore that of
+$`D' \circ f` for Euler characteristics $`\chi` of the old ones, corrected by the difference of the
+two Euler sums ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_mapRegion`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.mapRegion`: the system with its regions relabelled along a
+* {forward}`TauCeti.HeegaardRegionSystem.mapRegion`: the system with its regions relabelled along a
   surjective map and its basepoints placed in given regions.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_mapRegion_iff`: domains of the relabelled system
-  are those whose pullback is a domain.
-* `TauCeti.HeegaardRegionSystem.mem_periodicDomains_mapRegion_iff`: periodic domains of the
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_mapRegion_iff`: domains of the relabelled
+  system are those whose pullback is a domain.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_mapRegion_iff`: periodic domains of the
   relabelled system are those avoiding its basepoints whose pullback has a boundary made of whole
   curves.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_mapRegion`: the Maslov index of a domain of the
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_mapRegion`: the Maslov index of a domain of the
   relabelled system.
 -/
 
@@ -60,14 +65,14 @@ open Function
 
 variable {f : Region → Region'} (hf : Surjective f) (b : Basepoint' → Region')
 
-/-- The region system with its regions relabelled along a surjective map `f` and its basepoints in
-the regions `b`: the regions on the two sides of each arc are replaced by their images under `f`,
-and the intersection points and curves are kept. Identifying regions in this way models a move
-that joins complementary regions, such as attaching a tube between them; taking `f = id` only
-moves the basepoints.
+/-- The region system with its regions relabelled along a surjective map {lean}`f` and its
+basepoints in the regions {lean}`b`: the regions on the two sides of each arc are replaced by their
+images under {lean}`f`, and the intersection points and curves are kept. Identifying regions in this
+way models a move that joins complementary regions, such as attaching a tube between them; taking
+$`f = \operatorname{id}` only moves the basepoints.
 
-This is an abbreviation so that the relabelled system visibly has the intersection data of `H`,
-and hence the same type of generators, also to `simp` and `rw`. -/
+This is an abbreviation so that the relabelled system visibly has the intersection data of
+{lean}`H`, and hence the same type of generators, also to {tactic}`simp` and {tactic}`rw`. -/
 abbrev mapRegion : HeegaardRegionSystem n Point Region' Basepoint' where
   toHeegaardIntersectionSystem := H.toHeegaardIntersectionSystem
   alphaNext := H.alphaNext
@@ -93,35 +98,37 @@ abbrev mapRegion : HeegaardRegionSystem n Point Region' Basepoint' where
     · exact Or.inr ⟨hP, hf.subsingleton⟩
   basepoint := b
 
-/-- The `α`-part of the boundary of a domain of the relabelled system is that of its pullback. -/
+/-- The $`\alpha`-part of the boundary of a domain of the relabelled system is that of its pullback.
+-/
 @[simp]
 theorem alphaBoundary_mapRegion (D : Region' → ℤ) :
     (H.mapRegion hf b).alphaBoundary D = H.alphaBoundary (D ∘ f) := by
   ext p
   simp
 
-/-- The `β`-part of the boundary of a domain of the relabelled system is that of its pullback. -/
+/-- The $`\beta`-part of the boundary of a domain of the relabelled system is that of its pullback.
+-/
 @[simp]
 theorem betaBoundary_mapRegion (D : Region' → ℤ) :
     (H.mapRegion hf b).betaBoundary D = H.betaBoundary (D ∘ f) := by
   ext p
   simp
 
-/-- The boundary of a `1`-chain on the `α`-arcs does not see the relabelling. -/
+/-- The boundary of a $`1`-chain on the $`\alpha`-arcs does not see the relabelling. -/
 @[simp]
 theorem alphaArcBoundary_mapRegion :
     (H.mapRegion hf b).alphaArcBoundary = H.alphaArcBoundary := by
   ext c q
   simp
 
-/-- The boundary of a `1`-chain on the `β`-arcs does not see the relabelling. -/
+/-- The boundary of a $`1`-chain on the $`\beta`-arcs does not see the relabelling. -/
 @[simp]
 theorem betaArcBoundary_mapRegion : (H.mapRegion hf b).betaArcBoundary = H.betaArcBoundary := by
   ext c q
   simp
 
-/-- A domain of the relabelled system connects `x` to `y` exactly when its pullback along the
-relabelling does. -/
+/-- A domain of the relabelled system connects {lean}`x` to {lean}`y` exactly when its pullback
+along the relabelling does. -/
 theorem isDomainBetween_mapRegion_iff {x y : H.Generator} {D : Region' → ℤ} :
     (H.mapRegion hf b).IsDomainBetween x y D ↔ H.IsDomainBetween x y (D ∘ f) := by
   rw [(H.mapRegion hf b).isDomainBetween_iff, H.isDomainBetween_iff, alphaBoundary_mapRegion,
@@ -160,10 +167,11 @@ theorem generatorPointMeasure_mapRegion (x : H.Generator) (D : Region' → ℤ) 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [DecidableEq Region']
   [Fintype Region']
 
-/-- The Maslov index of a domain `D` of the relabelled system, for Euler characteristics `χ'` of
-the new regions, is that of its pullback `D ∘ f` for Euler characteristics `χ` of the old regions,
-corrected by the difference `∑ χ'(R') D(R') - ∑ χ(R) D(f R)` of the two Euler sums: the point
-measures do not see the relabelling. -/
+/-- The Maslov index of a domain {lean}`D` of the relabelled system, for Euler characteristics
+{lean}`χ'` of the new regions, is that of its pullback $`D \circ f` for Euler characteristics
+{lean}`χ` of the old regions, corrected by the difference
+$`\sum \chi'(R') D(R') - \sum \chi(R) D(f(R))` of the two Euler sums: the point measures do not see
+the relabelling. -/
 theorem maslovIndex_mapRegion (χ : Region → ℤ) (χ' : Region' → ℤ) (x y : H.Generator)
     (D : Region' → ℤ) :
     (H.mapRegion hf b).maslovIndex χ' x y D = H.maslovIndex χ x y (D ∘ f) +

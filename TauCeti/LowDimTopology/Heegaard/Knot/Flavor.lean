@@ -8,93 +8,110 @@ module
 public import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 public import TauCeti.LowDimTopology.Heegaard.Knot.Infinity
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The minus, plus and hat subquotients of `CFK^∞`
+# The minus, plus and hat subquotients of $`CFK^\infty`
 
-Let `(Σ, α, β, w, z)` be a doubly pointed Heegaard diagram with an Alexander grading `A` of its
-generators. The knot complex `CFK^∞` (`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`)
-has basis the cells `[x, i, j]` with `j - i = A(x)`, and its differential does not increase the
-first index `i`, which drops by the multiplicity `n_w` at the basepoint `w` of each counted domain.
-So the chains on the cells with `i ≤ 0` form a subcomplex `C{i ≤ 0}`
-(`TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`), and the quotient by it is the
-complex `C{i > 0}`. Forgetting the second index `j`
-(`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`) identifies `CFK^∞` with `CF^∞` of the
-diagram pointed at `w` alone, sending `[x, i, j]` to `U ^ (-i) x`. This file shows that it carries
-the subquotients of `CFK^∞` cut out by `i` to the flavors of the Heegaard Floer complex of the
-ambient manifold, as complexes:
+Let $`(\Sigma, \alpha, \beta, w, z)` be a doubly pointed Heegaard diagram with an Alexander grading
+$`A` of its generators. The knot complex $`CFK^\infty`
+({name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`) has basis the cells
+$`[x, i, j]` with $`j - i = A(x)`, and its differential does not increase the first index $`i`,
+which drops by the multiplicity $`n_w` at the basepoint $`w` of each counted domain. So the chains
+on the cells with $`i \le 0` form a subcomplex $`C\{i \le 0\}`
+({forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`), and the quotient by it is the
+complex $`C\{i > 0\}`. Forgetting the second index $`j`
+({name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`) identifies $`CFK^\infty` with
+$`CF^\infty` of the diagram pointed at $`w` alone, sending $`[x, i, j]` to $`U^{-i} x`. This file
+shows that it carries the subquotients of $`CFK^\infty` cut out by $`i` to the flavors of the
+Heegaard Floer complex of the ambient manifold, as complexes:
 
-* **`C{i ≤ 0}` is `CF⁻`.** A chain of `CFK^∞` lies in `C{i ≤ 0}` exactly when its image in `CF^∞`
-  has polynomial coefficients (`knotInfinityForget_mem_minusLattice_iff`), so that `C{i ≤ 0}` is
-  carried onto `CF⁻ = TauCeti.HeegaardRegionSystem.minusLattice`
-  (`map_knotInfinityMinusSubmodule`). This gives a linear isomorphism
-  `TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` from `C{i ≤ 0}` onto the chains of `CF⁻`,
-  the free `𝔽₂[U]`-module on the generators, intertwining the restricted differential with the
-  minus differential of the diagram pointed at `w`
-  (`knotInfinityMinusEquiv_restrict_knotInfinityDifferential`).
-* **`C{i > 0}` is `CF⁺`.** Sending a chain to the class of its image defines a surjective map
-  `TauCeti.HeegaardRegionSystem.knotInfinityPlusMap` from `CFK^∞` onto `CF⁺ = CF^∞ / CF⁻`
-  (`knotInfinityPlusMap_surjective`) whose kernel is `C{i ≤ 0}` (`ker_knotInfinityPlusMap`), so
-  that it identifies the quotient `C{i > 0} = CFK^∞ / C{i ≤ 0}` with `CF⁺`. It intertwines the
-  differential of `CFK^∞` with the plus differential of the diagram pointed at `w`
-  (`knotInfinityPlusMap_restrict_knotInfinityDifferential`).
-* **`C{i = 0}` is `CF̂`.** Reading the cells `[x, 0, A(x)]` defines a surjective map
-  `TauCeti.HeegaardRegionSystem.knotInfinityHatMap` from `C{i ≤ 0}` onto the chains of `CF̂`
-  (`knotInfinityHatMap_surjective`), whose kernel is the subcomplex `C{i ≤ -1}`
-  (`mem_ker_knotInfinityHatMap_iff`), so that it identifies the subquotient
-  `C{i = 0} = C{i ≤ 0} / C{i ≤ -1}` with `CF̂`. It is the reduction modulo `U` of the isomorphism
-  with `CF⁻`, and when the counts are finite it intertwines the differentials with the hat
-  differential of the diagram pointed at `w`
-  (`knotInfinityHatMap_restrict_knotInfinityDifferential`).
+* *$`C\{i \le 0\}` is $`CF^-`.* A chain of $`CFK^\infty` lies in $`C\{i \le 0\}` exactly when its
+  image in $`CF^\infty` has polynomial coefficients
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityForget_mem_minusLattice_iff)}`knotInfinityForget_mem_minusLattice_iff`),
+  so that $`C\{i \le 0\}` is carried onto $`CF^-` =
+  {name}`TauCeti.HeegaardRegionSystem.minusLattice`
+  ({forward (full := TauCeti.HeegaardRegionSystem.map_knotInfinityMinusSubmodule)}`map_knotInfinityMinusSubmodule`).
+  This gives a linear isomorphism {forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`
+  from $`C\{i \le 0\}` onto the chains of $`CF^-`, the free $`\mathbb{F}_2[U]`-module on the
+  generators, intertwining the restricted differential with the minus differential of the diagram
+  pointed at $`w`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv_restrict_knotInfinityDifferential)}`knotInfinityMinusEquiv_restrict_knotInfinityDifferential`).
+* *$`C\{i > 0\}` is $`CF^+`.* Sending a chain to the class of its image defines a surjective map
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap` from $`CFK^\infty` onto
+  $`CF^+ = CF^\infty / CF^-`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_surjective)}`knotInfinityPlusMap_surjective`)
+  whose kernel is $`C\{i \le 0\}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap)}`ker_knotInfinityPlusMap`),
+  so that it identifies the quotient $`C\{i > 0\} = CFK^\infty / C\{i \le 0\}` with $`CF^+`. It
+  intertwines the differential of $`CFK^\infty` with the plus differential of the diagram pointed at
+  $`w`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_restrict_knotInfinityDifferential)}`knotInfinityPlusMap_restrict_knotInfinityDifferential`).
+* *$`C\{i = 0\}` is $`\widehat{CF}`.* Reading the cells $`[x, 0, A(x)]` defines a surjective map
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityHatMap` from $`C\{i \le 0\}` onto the chains of
+  $`\widehat{CF}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityHatMap_surjective)}`knotInfinityHatMap_surjective`),
+  whose kernel is the subcomplex $`C\{i \le -1\}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.mem_ker_knotInfinityHatMap_iff)}`mem_ker_knotInfinityHatMap_iff`),
+  so that it identifies the subquotient $`C\{i = 0\} = C\{i \le 0\} / C\{i \le -1\}` with
+  $`\widehat{CF}`. It is the reduction modulo $`U` of the isomorphism with $`CF^-`, and when the
+  counts are finite it intertwines the differentials with the hat differential of the diagram
+  pointed at $`w`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityHatMap_restrict_knotInfinityDifferential)}`knotInfinityHatMap_restrict_knotInfinityDifferential`).
 
-The identifications of `C{i > 0}` and `C{i = 0}` are stated as surjective chain maps with the
+The identifications of $`C\{i > 0\}` and $`C\{i = 0\}` are stated as surjective chain maps with the
 prescribed kernels rather than as isomorphisms out of quotient modules; the isomorphisms are then
-`LinearMap.quotKerEquivOfSurjective`.
+{name}`LinearMap.quotKerEquivOfSurjective`.
 
-In each case the second index `j`, which equals `i + A(x)` on the cell `[x, i, j]`, records the
+In each case the second index $`j`, which equals $`i + A(x)` on the cell $`[x, i, j]`, records the
 knot filtration of the subquotient; the identifications above are those obtained after forgetting
 it.
 
-Ozsváth and Szabó write `CFK⁻` for the subcomplex `C{i < 0}`, onto which the action of `U`, the
-shift by `(1, 1)` (`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift`) sending `[x, i, j]`
-to `[x, i - 1, j - 1]`, carries `C{i ≤ 0}` isomorphically. The convention `i ≤ 0` used here
-matches that of `TauCeti.HeegaardRegionSystem.minusLattice`, in which `CF⁻` is spanned by the
-chains `U ^ k x` with `k ≥ 0`.
+Ozsváth and Szabó write $`CFK^-` for the subcomplex $`C\{i < 0\}`, onto which the action of $`U`,
+the shift by $`(1, 1)` ({name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift`) sending
+$`[x, i, j]` to $`[x, i - 1, j - 1]`, carries $`C\{i \le 0\}` isomorphically. The convention
+$`i \le 0` used here matches that of {name}`TauCeti.HeegaardRegionSystem.minusLattice`, in which
+$`CF^-` is spanned by the chains $`U^k x` with $`k \ge 0`.
 
-As for the other differentials of `TauCeti.HeegaardRegionSystem`, these are counts of domains rather
-than of holomorphic disks, and `∂ ∘ ∂ = 0` is not proved here. The identifications hold for every
-diagram whose Alexander grading satisfies `A(x) - A(y) = n_z(D) - n_w(D)` for the domains `D` from
-`x` to `y`, the condition under which the differential preserves `CFK^∞`.
+As for the other differentials of {name}`TauCeti.HeegaardRegionSystem`, these are counts of domains
+rather than of holomorphic disks, and $`\partial \circ \partial = 0` is not proved here. The
+identifications hold for every diagram whose Alexander grading satisfies
+$`A(x) - A(y) = n_z(D) - n_w(D)` for the domains $`D` from $`x` to $`y`, the condition under which
+the differential preserves $`CFK^\infty`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`: the subcomplex `C{i ≤ 0}` of `CFK^∞`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`: its isomorphism onto the chains of `CF⁻`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityPlusMap`: the map from `CFK^∞` onto `CF⁺`, with kernel
-  `C{i ≤ 0}`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityHatMap`: the map from `C{i ≤ 0}` onto the chains of
-  `CF̂` reading the cells with `i = 0`, with kernel `C{i ≤ -1}`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`: the subcomplex $`C\{i \le 0\}`
+  of $`CFK^\infty`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`: its isomorphism onto the chains of
+  $`CF^-`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap`: the map from $`CFK^\infty` onto
+  $`CF^+`, with kernel $`C\{i \le 0\}`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityHatMap`: the map from $`C\{i \le 0\}` onto the
+  chains of $`\widehat{CF}` reading the cells with $`i = 0`, with kernel $`C\{i \le -1\}`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.knotInfinityForget_mem_minusLattice_iff` and
-  `TauCeti.HeegaardRegionSystem.map_knotInfinityMinusSubmodule`: forgetting `j` carries `C{i ≤ 0}`
-  onto `CF⁻`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv_restrict_knotInfinityDifferential`:
-  `C{i ≤ 0}` and `CF⁻` are isomorphic complexes.
-* `TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap` and
-  `TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_restrict_knotInfinityDifferential`:
-  `C{i > 0}` and `CF⁺` are isomorphic complexes.
-* `TauCeti.HeegaardRegionSystem.mem_ker_knotInfinityHatMap_iff` and
-  `TauCeti.HeegaardRegionSystem.knotInfinityHatMap_restrict_knotInfinityDifferential`: `C{i = 0}`
-  and `CF̂` are isomorphic complexes.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityForget_mem_minusLattice_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.map_knotInfinityMinusSubmodule`: forgetting $`j` carries
+  $`C\{i \le 0\}` onto $`CF^-`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv_restrict_knotInfinityDifferential`:
+  $`C\{i \le 0\}` and $`CF^-` are isomorphic complexes.
+* {forward}`TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap` and
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_restrict_knotInfinityDifferential`:
+  $`C\{i > 0\}` and $`CF^+` are isomorphic complexes.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_ker_knotInfinityHatMap_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityHatMap_restrict_knotInfinityDifferential`:
+  $`C\{i = 0\}` and $`\widehat{CF}` are isomorphic complexes.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §3 (the subcomplexes and quotients
-  `C{i < 0}`, `C{i ≥ 0}` and `C{i = 0}` of `CFK^∞`, and their identification with `CF⁻`, `CF⁺` and
-  `CF̂` after forgetting the filtration by `j`).
+  $`C\{i < 0\}`, $`C\{i \ge 0\}` and $`C\{i = 0\}` of $`CFK^\infty`, and their identification with
+  $`CF^-`, $`CF^+` and $`\widehat{CF}` after forgetting the filtration by $`j`).
 -/
 
 public section
@@ -112,9 +129,9 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Coefficients
 
-/-- The coefficient at the cell `[x, -k, A(x) - k]` of
-`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift` of a chain `d` of `CF^∞` is the coefficient
-of `U ^ k` in the coefficient of `x` in `d`. -/
+/-- The coefficient at the cell $`[x, -k, A(x) - k]` of
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift` of a chain {lean}`d` of $`CF^\infty`
+is the coefficient of $`U^k` in the coefficient of {lean}`x` in {lean}`d`. -/
 @[simp]
 theorem knotInfinityAlexanderLift_apply (d : H.Generator →₀ (ZMod 2)[T;T⁻¹]) (x : H.Generator)
     (k : ℤ) : H.knotInfinityAlexanderLift A d (x, -k, A x - k) = (d x).coeff k := by
@@ -134,18 +151,18 @@ theorem knotInfinityAlexanderLift_apply (d : H.Generator →₀ (ZMod 2)[T;T⁻�
           simp [Ne.symm hm]
       · simp [hy]
 
-/-- **The coefficients of `CFK^∞` in `CF^∞`.** For a chain `c` of `CFK^∞`, the coefficient of
-`U ^ k` in the coefficient of `x` of its image in `CF^∞` is the coefficient of `c` at the cell
-`[x, -k, A(x) - k]`. -/
+/-- *The coefficients of $`CFK^\infty` in $`CF^\infty`.* For a chain {lean}`c` of $`CFK^\infty`, the
+coefficient of $`U^k` in the coefficient of {lean}`x` of its image in $`CF^\infty` is the
+coefficient of {lean}`c` at the cell $`[x, -k, A(x) - k]`. -/
 theorem coeff_knotInfinityForget_apply {c : H.Generator × ℤ × ℤ →₀ ZMod 2}
     (hc : c ∈ H.knotInfinityAlexanderSubmodule A) (x : H.Generator) (k : ℤ) :
     (H.knotInfinityForget c x).coeff k = c (x, -k, A x - k) := by
   conv_rhs => rw [← knotInfinityAlexanderLift_knotInfinityForget hc]
   rw [knotInfinityAlexanderLift_apply]
 
-/-- **`C{i ≤ 0}` is `CF⁻`.** A chain of `CFK^∞` lies over the levels with `i ≤ 0` exactly when
-its image in `CF^∞`, forgetting the second index, has polynomial coefficients, that is, lies in
-`CF⁻`. -/
+/-- *$`C\{i \le 0\}` is $`CF^-`.* A chain of $`CFK^\infty` lies over the levels with $`i \le 0`
+exactly when its image in $`CF^\infty`, forgetting the second index, has polynomial coefficients,
+that is, lies in $`CF^-`. -/
 theorem knotInfinityForget_mem_minusLattice_iff {c : H.Generator × ℤ × ℤ →₀ ZMod 2}
     (hc : c ∈ H.knotInfinityAlexanderSubmodule A) :
     H.knotInfinityForget c ∈ H.minusLattice (ZMod 2) ↔
@@ -170,35 +187,37 @@ end Coefficients
 section Minus
 
 variable (H) in
-/-- The subcomplex `C{i ≤ 0}` of `CFK^∞` for an Alexander grading `A`: the chains of `CFK^∞`
-supported on the cells `[x, i, j]` with `i ≤ 0`. Forgetting the second index identifies it with
-`CF⁻` (`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`). -/
+/-- The subcomplex $`C\{i \le 0\}` of $`CFK^\infty` for an Alexander grading {lean}`A`: the chains
+of $`CFK^\infty` supported on the cells $`[x, i, j]` with $`i \le 0`. Forgetting the second index
+identifies it with $`CF^-` ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`). -/
 noncomputable def knotInfinityMinusSubmodule (A : H.Generator → ℤ) :
     Submodule (ZMod 2) (H.knotInfinityAlexanderSubmodule A) :=
   (H.knotInfinityFiltration {p | p.1 ≤ 0}).comap (H.knotInfinityAlexanderSubmodule A).subtype
 
-/-- A chain of `CFK^∞` lies in the filtration level `C{S}` exactly when every cell `[x, i, j]` of
-its support has `(i, j) ∈ S`. -/
+/-- A chain of $`CFK^\infty` lies in the filtration level $`C\{S\}` exactly when every cell
+$`[x, i, j]` of its support has $`(i, j) \in S`. -/
 theorem mem_comap_knotInfinityFiltration_iff {S : Set (ℤ × ℤ)}
     {c : H.knotInfinityAlexanderSubmodule A} :
     c ∈ (H.knotInfinityFiltration S).comap (H.knotInfinityAlexanderSubmodule A).subtype ↔
       ∀ g ∈ (c : H.Generator × ℤ × ℤ →₀ ZMod 2).support, g.2 ∈ S :=
   mem_knotInfinityFiltration_iff
 
-/-- A chain of `CFK^∞` lies in `C{i ≤ 0}` exactly when it lies over the levels with `i ≤ 0`. -/
+/-- A chain of $`CFK^\infty` lies in $`C\{i \le 0\}` exactly when it lies over the levels with
+$`i \le 0`. -/
 theorem mem_knotInfinityMinusSubmodule_iff {c : H.knotInfinityAlexanderSubmodule A} :
     c ∈ H.knotInfinityMinusSubmodule A ↔
       (c : H.Generator × ℤ × ℤ →₀ ZMod 2) ∈ H.knotInfinityFiltration {p | p.1 ≤ 0} :=
   Iff.rfl
 
-/-- A chain of `CFK^∞` lies in `C{i ≤ 0}` exactly when its image in `CF^∞` lies in `CF⁻`. -/
+/-- A chain of $`CFK^\infty` lies in $`C\{i \le 0\}` exactly when its image in $`CF^\infty` lies in
+$`CF^-`. -/
 theorem knotInfinityAlexanderEquiv_mem_minusLattice_iff {c : H.knotInfinityAlexanderSubmodule A} :
     H.knotInfinityAlexanderEquiv A c ∈ H.minusLattice (ZMod 2) ↔
       c ∈ H.knotInfinityMinusSubmodule A := by
   rw [knotInfinityAlexanderEquiv_apply]
   exact knotInfinityForget_mem_minusLattice_iff c.property
 
-/-- **Forgetting the second index carries `C{i ≤ 0}` onto `CF⁻`.** -/
+/-- *Forgetting the second index carries $`C\{i \le 0\}` onto $`CF^-`.* -/
 theorem map_knotInfinityMinusSubmodule :
     (H.knotInfinityMinusSubmodule A).map
         (H.knotInfinityAlexanderEquiv A :
@@ -209,12 +228,12 @@ theorem map_knotInfinityMinusSubmodule :
     ← knotInfinityAlexanderEquiv_mem_minusLattice_iff, LinearEquiv.apply_symm_apply]
 
 variable (H) in
-/-- **`C{i ≤ 0}` is `CF⁻`.** The linear isomorphism from the subcomplex `C{i ≤ 0}` of `CFK^∞` onto
-the chains of `CF⁻`, the free `𝔽₂[U]`-module on the generators, forgetting the second index: the
-cell `[x, i, j]` goes to `U ^ (-i) x`. It is the restriction of
-`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv` to `C{i ≤ 0}`, whose image is `CF⁻`
-(`TauCeti.HeegaardRegionSystem.map_knotInfinityMinusSubmodule`), followed by the inverse of the
-inclusion of the chains with polynomial coefficients onto `CF⁻`. -/
+/-- *$`C\{i \le 0\}` is $`CF^-`.* The linear isomorphism from the subcomplex $`C\{i \le 0\}` of
+$`CFK^\infty` onto the chains of $`CF^-`, the free $`\mathbb{F}_2[U]`-module on the generators,
+forgetting the second index: the cell $`[x, i, j]` goes to $`U^{-i} x`. It is the restriction of
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv` to $`C\{i \le 0\}`, whose image is
+$`CF^-` ({name}`TauCeti.HeegaardRegionSystem.map_knotInfinityMinusSubmodule`), followed by the
+inverse of the inclusion of the chains with polynomial coefficients onto $`CF^-`. -/
 noncomputable def knotInfinityMinusEquiv (A : H.Generator → ℤ) :
     H.knotInfinityMinusSubmodule A ≃ₗ[ZMod 2] H.Generator →₀ (ZMod 2)[X] :=
   (H.knotInfinityAlexanderEquiv A).submoduleMap (H.knotInfinityMinusSubmodule A) ≪≫ₗ
@@ -224,8 +243,9 @@ noncomputable def knotInfinityMinusEquiv (A : H.Generator → ℤ) :
     (LinearEquiv.ofInjective (Finsupp.mapRange.linearMap (toLaurentAlg (R := ZMod 2)).toLinearMap)
       (Finsupp.mapRange_injective _ (map_zero _) toLaurent_injective)).symm
 
-/-- The isomorphism `TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` is characterized by
-forgetting the second index: the image of `c` in `CF^∞` is its image in `CF⁻`, viewed in `CF^∞`. -/
+/-- The isomorphism {name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` is characterized by
+forgetting the second index: the image of {lean}`c` in $`CF^\infty` is its image in $`CF^-`, viewed
+in $`CF^\infty`. -/
 @[simp]
 theorem mapRange_toLaurent_knotInfinityMinusEquiv (c : H.knotInfinityMinusSubmodule A) :
     Finsupp.mapRange toLaurent (map_zero _) (H.knotInfinityMinusEquiv A c) =
@@ -238,9 +258,9 @@ theorem mapRange_toLaurent_knotInfinityMinusEquiv (c : H.knotInfinityMinusSubmod
   rw [h, LinearEquiv.coe_ofEq_apply, LinearEquiv.submoduleMap_apply,
     knotInfinityAlexanderEquiv_apply]
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` places a chain `d` of
-`CF⁻` in `C{i ≤ 0}`: the image in `CF^∞` of the chain it produces is `d`, viewed in `CF^∞`. So
-`U ^ k x` goes to the cell `[x, -k, A(x) - k]`. -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` places a chain
+{lean}`d` of $`CF^-` in $`C\{i \le 0\}`: the image in $`CF^\infty` of the chain it produces is
+{lean}`d`, viewed in $`CF^\infty`. So $`U^k x` goes to the cell $`[x, -k, A(x) - k]`. -/
 @[simp]
 theorem knotInfinityForget_knotInfinityMinusEquiv_symm_apply (d : H.Generator →₀ (ZMod 2)[X]) :
     H.knotInfinityForget ((H.knotInfinityMinusEquiv A).symm d :
@@ -248,8 +268,9 @@ theorem knotInfinityForget_knotInfinityMinusEquiv_symm_apply (d : H.Generator �
       Finsupp.mapRange toLaurent (map_zero _) d := by
   rw [← mapRange_toLaurent_knotInfinityMinusEquiv, LinearEquiv.apply_symm_apply]
 
-/-- **The coefficients of `C{i ≤ 0}` in `CF⁻`.** The coefficient of `U ^ k` in the coefficient of
-`x` of the image of `c` in `CF⁻` is the coefficient of `c` at the cell `[x, -k, A(x) - k]`. -/
+/-- *The coefficients of $`C\{i \le 0\}` in $`CF^-`.* The coefficient of $`U^k` in the coefficient
+of {lean}`x` of the image of {lean}`c` in $`CF^-` is the coefficient of {lean}`c` at the cell
+$`[x, -k, A(x) - k]`. -/
 @[simp]
 theorem coeff_knotInfinityMinusEquiv_apply (c : H.knotInfinityMinusSubmodule A) (x : H.Generator)
     (k : ℕ) :
@@ -263,8 +284,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The filtration levels of `CFK^∞` over lower sets are subcomplexes.** For a lower set `S` of
-`ℤ × ℤ`, the chains of `CFK^∞` over `S` are preserved by the differential of `CFK^∞`. -/
+/-- *The filtration levels of $`CFK^\infty` over lower sets are subcomplexes.* For a lower set
+{lean}`S` of $`\mathbb{Z} \times \mathbb{Z}`, the chains of $`CFK^\infty` over {lean}`S` are
+preserved by the differential of $`CFK^\infty`. -/
 theorem comap_knotInfinityFiltration_le_comap_knotInfinityDifferential {S : Set (ℤ × ℤ)}
     (hS : IsLowerSet S)
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
@@ -279,7 +301,7 @@ theorem comap_knotInfinityFiltration_le_comap_knotInfinityDifferential {S : Set 
     rw [Submodule.mem_comap, LinearMap.restrict_apply, Submodule.mem_comap, Submodule.coe_subtype]
     exact knotInfinityFiltration_le_comap_knotInfinityDifferential hS hc
 
-/-- **`C{i ≤ 0}` is a subcomplex of `CFK^∞`.** -/
+/-- *$`C\{i \le 0\}` is a subcomplex of $`CFK^\infty`.* -/
 theorem knotInfinityMinusSubmodule_le_comap_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w)) :
@@ -289,10 +311,11 @@ theorem knotInfinityMinusSubmodule_le_comap_knotInfinityDifferential
   comap_knotInfinityFiltration_le_comap_knotInfinityDifferential
     (fun _ _ hpq hq => le_trans hpq.1 hq) hA
 
-/-- **`C{i ≤ 0}` and `CF⁻` are isomorphic complexes.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the isomorphism
-`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` intertwines the differential of `CFK^∞`
-restricted to `C{i ≤ 0}` with the minus differential of the diagram pointed at `w` alone. -/
+/-- *$`C\{i \le 0\}` and $`CF^-` are isomorphic complexes.* For an Alexander grading {lean}`A` with
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, the isomorphism
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv` intertwines the differential of
+$`CFK^\infty` restricted to $`C\{i \le 0\}` with the minus differential of the diagram pointed at
+{lean}`w` alone. -/
 theorem knotInfinityMinusEquiv_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -313,11 +336,11 @@ end Minus
 section Plus
 
 variable (H) in
-/-- The map from `CFK^∞` onto `CF⁺ = CF^∞ / CF⁻` of the diagram pointed at `w` alone, sending a
-chain to the class of its image in `CF^∞`, forgetting the second index. It is onto
-(`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_surjective`) with kernel `C{i ≤ 0}`
-(`TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap`), so it identifies the quotient
-`C{i > 0} = CFK^∞ / C{i ≤ 0}` with `CF⁺`. -/
+/-- The map from $`CFK^\infty` onto $`CF^+ = CF^\infty / CF^-` of the diagram pointed at {lean}`w`
+alone, sending a chain to the class of its image in $`CF^\infty`, forgetting the second index. It is
+onto ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap_surjective`) with kernel
+$`C\{i \le 0\}` ({forward}`TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap`), so it identifies
+the quotient $`C\{i > 0\} = CFK^\infty / C\{i \le 0\}` with $`CF^+`. -/
 noncomputable def knotInfinityPlusMap (A : H.Generator → ℤ) (w : Basepoint) :
     H.knotInfinityAlexanderSubmodule A →ₗ[ZMod 2]
       (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸
@@ -328,14 +351,14 @@ noncomputable def knotInfinityPlusMap (A : H.Generator → ℤ) (w : Basepoint) 
 
 variable {w : Basepoint}
 
-/-- The map `TauCeti.HeegaardRegionSystem.knotInfinityPlusMap` sends a chain of `CFK^∞` to the
-class of its image in `CF^∞`. -/
+/-- The map {name}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap` sends a chain of $`CFK^\infty`
+to the class of its image in $`CF^\infty`. -/
 @[simp]
 theorem knotInfinityPlusMap_apply (c : H.knotInfinityAlexanderSubmodule A) :
     H.knotInfinityPlusMap A w c = Submodule.Quotient.mk (H.knotInfinityForget c) := by
   simp [knotInfinityPlusMap]
 
-/-- The map from `CFK^∞` to `CF⁺` is onto. -/
+/-- The map from $`CFK^\infty` to $`CF^+` is onto. -/
 theorem knotInfinityPlusMap_surjective : Function.Surjective (H.knotInfinityPlusMap A w) := by
   intro d
   induction d using Submodule.Quotient.induction_on with
@@ -344,8 +367,8 @@ theorem knotInfinityPlusMap_surjective : Function.Surjective (H.knotInfinityPlus
     rw [knotInfinityPlusMap_apply, ← knotInfinityAlexanderEquiv_apply,
       LinearEquiv.apply_symm_apply]
 
-/-- **The kernel of the map to `CF⁺` is `C{i ≤ 0}`.** So the map identifies
-`C{i > 0} = CFK^∞ / C{i ≤ 0}` with `CF⁺`. -/
+/-- *The kernel of the map to $`CF^+` is $`C\{i \le 0\}`.* So the map identifies
+$`C\{i > 0\} = CFK^\infty / C\{i \le 0\}` with $`CF^+`. -/
 theorem ker_knotInfinityPlusMap :
     LinearMap.ker (H.knotInfinityPlusMap A w) = H.knotInfinityMinusSubmodule A := by
   ext c
@@ -357,10 +380,11 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {z : Basepoint}
 
-/-- **`C{i > 0}` and `CF⁺` are isomorphic complexes.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the map
-`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap`, whose kernel is `C{i ≤ 0}`, intertwines the
-differential of `CFK^∞` with the plus differential of the diagram pointed at `w` alone. -/
+/-- *$`C\{i > 0\}` and $`CF^+` are isomorphic complexes.* For an Alexander grading {lean}`A` with
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, the map
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap`, whose kernel is $`C\{i \le 0\}`,
+intertwines the differential of $`CFK^\infty` with the plus differential of the diagram pointed at
+{lean}`w` alone. -/
 theorem knotInfinityPlusMap_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -377,31 +401,31 @@ end Plus
 section Hat
 
 variable (H) in
-/-- The map from `C{i ≤ 0}` onto the chains of `CF̂` reading the cells with `i = 0`: a chain goes to
-`∑ₓ c[x, 0, A(x)] x`. It is the reduction modulo `U` of
-`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`; its kernel is `C{i ≤ -1}`
-(`TauCeti.HeegaardRegionSystem.mem_ker_knotInfinityHatMap_iff`), so it identifies the subquotient
-`C{i = 0}` of `CFK^∞` with `CF̂`. -/
+/-- The map from $`C\{i \le 0\}` onto the chains of $`\widehat{CF}` reading the cells with $`i = 0`:
+a chain goes to $`\sum_x c[x, 0, A(x)]\, x`. It is the reduction modulo $`U` of
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`; its kernel is $`C\{i \le -1\}`
+({forward}`TauCeti.HeegaardRegionSystem.mem_ker_knotInfinityHatMap_iff`), so it identifies the
+subquotient $`C\{i = 0\}` of $`CFK^\infty` with $`\widehat{CF}`. -/
 noncomputable def knotInfinityHatMap (A : H.Generator → ℤ) :
     H.knotInfinityMinusSubmodule A →ₗ[ZMod 2] H.Generator →₀ ZMod 2 :=
   Finsupp.mapRange.linearMap (lcoeff (ZMod 2) 0) ∘ₗ (H.knotInfinityMinusEquiv A).toLinearMap
 
-/-- The map `TauCeti.HeegaardRegionSystem.knotInfinityHatMap` is the reduction modulo `U`, setting
-`U = 0`, of the isomorphism of `C{i ≤ 0}` with `CF⁻`. -/
+/-- The map {name}`TauCeti.HeegaardRegionSystem.knotInfinityHatMap` is the reduction modulo $`U`,
+setting $`U = 0`, of the isomorphism of $`C\{i \le 0\}` with $`CF^-`. -/
 theorem knotInfinityHatMap_eq_mapRange_constantCoeff (c : H.knotInfinityMinusSubmodule A) :
     H.knotInfinityHatMap A c =
       Finsupp.mapRange constantCoeff (map_zero _) (H.knotInfinityMinusEquiv A c) := by
   ext x
   simp [knotInfinityHatMap, constantCoeff_apply]
 
-/-- The coefficient of `x` in the image of `c` in `CF̂` is the coefficient of `c` at the cell
-`[x, 0, A(x)]`. -/
+/-- The coefficient of {lean}`x` in the image of {lean}`c` in $`\widehat{CF}` is the coefficient of
+{lean}`c` at the cell $`[x, 0, A(x)]`. -/
 @[simp]
 theorem knotInfinityHatMap_apply (c : H.knotInfinityMinusSubmodule A) (x : H.Generator) :
     H.knotInfinityHatMap A c x = (c : H.Generator × ℤ × ℤ →₀ ZMod 2) (x, 0, A x) := by
   simp [knotInfinityHatMap]
 
-/-- The map from `C{i ≤ 0}` to the chains of `CF̂` is onto. -/
+/-- The map from $`C\{i \le 0\}` to the chains of $`\widehat{CF}` is onto. -/
 theorem knotInfinityHatMap_surjective : Function.Surjective (H.knotInfinityHatMap A) := by
   intro d
   refine ⟨(H.knotInfinityMinusEquiv A).symm (Finsupp.mapRange Polynomial.C (map_zero _) d), ?_⟩
@@ -409,9 +433,9 @@ theorem knotInfinityHatMap_surjective : Function.Surjective (H.knotInfinityHatMa
   ext x
   simp
 
-/-- **The kernel of the map to `CF̂` is `C{i ≤ -1}`.** A chain of `C{i ≤ 0}` goes to zero in `CF̂`
-exactly when it lies over the levels with `i ≤ -1`. So the map identifies
-`C{i = 0} = C{i ≤ 0} / C{i ≤ -1}` with `CF̂`. -/
+/-- *The kernel of the map to $`\widehat{CF}` is $`C\{i \le -1\}`.* A chain of $`C\{i \le 0\}` goes
+to zero in $`\widehat{CF}` exactly when it lies over the levels with $`i \le -1`. So the map
+identifies $`C\{i = 0\} = C\{i \le 0\} / C\{i \le -1\}` with $`\widehat{CF}`. -/
 theorem mem_ker_knotInfinityHatMap_iff {c : H.knotInfinityMinusSubmodule A} :
     c ∈ LinearMap.ker (H.knotInfinityHatMap A) ↔
       (c : H.Generator × ℤ × ℤ →₀ ZMod 2) ∈ H.knotInfinityFiltration {p | p.1 ≤ -1} := by
@@ -436,11 +460,12 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **`C{i = 0}` and `CF̂` are isomorphic complexes.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, and when the counts of the
-diagram pointed at `w` are finite, the map `TauCeti.HeegaardRegionSystem.knotInfinityHatMap`
-intertwines the differential of `CFK^∞` restricted to `C{i ≤ 0}` with the hat differential of the
-diagram pointed at `w` alone. -/
+/-- *$`C\{i = 0\}` and $`\widehat{CF}` are isomorphic complexes.* For an Alexander grading {lean}`A`
+with $`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, and when the counts
+of the diagram pointed at {lean}`w` are finite, the map
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityHatMap` intertwines the differential of
+$`CFK^\infty` restricted to $`C\{i \le 0\}` with the hat differential of the diagram pointed at
+{lean}`w` alone. -/
 theorem knotInfinityHatMap_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))

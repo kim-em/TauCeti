@@ -11,66 +11,71 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import TauCeti.Algebra.Group.AddSubgroup.ToIntSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When the point-stabilization domains span the periodic domains
 
-Let `(Σ, α, β, z₁, …, z_b)` be a balanced multipointed Heegaard diagram of a closed `3`-manifold
-`Y` on a connected surface: each component of `Σ - α` and each component of `Σ - β` contains
-exactly one basepoint. Its periodic domains represent `H₂(Y_b; ℤ) ≅ H₂(Y; ℤ) ⊕ ℤ^(b - 1)`, where
-`Y_b = Y # (S¹ × S²) # ⋯ # (S¹ × S²)` has `b - 1` copies of `S¹ × S²`, and the `ℤ^(b - 1)` summand
-is spanned by the point-stabilization domains `S(z) = A(z) - B(z)`
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`), the differences of the domains of the
-components of `Σ - α` and of `Σ - β` containing the basepoint `z`. So the periodic domains are
-exactly the combinations of the point-stabilization domains when `H₂(Y; ℤ) = 0`, that is, since
-`H₂(Y; ℤ)` is free of rank `b₁(Y)`, when `Y` is a rational homology sphere. This file proves the
-combinatorial form of this equivalence on the incidence data `TauCeti.HeegaardRegionSystem`.
+Let $`(\Sigma, \alpha, \beta, z_1, \ldots, z_b)` be a balanced multipointed Heegaard diagram of a
+closed $`3`-manifold $`Y` on a connected surface: each component of $`\Sigma - \alpha` and each
+component of $`\Sigma - \beta` contains exactly one basepoint. Its periodic domains represent
+$`H_2(Y_b; \mathbb{Z}) \cong H_2(Y; \mathbb{Z}) \oplus \mathbb{Z}^{b - 1}`, where
+$`Y_b = Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)` has $`b - 1` copies of
+$`S^1 \times S^2`, and the $`\mathbb{Z}^{b - 1}` summand is spanned by the point-stabilization
+domains $`S(z) = A(z) - B(z)` ({name}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`), the
+differences of the domains of the components of $`\Sigma - \alpha` and of $`\Sigma - \beta`
+containing the basepoint $`z`. So the periodic domains are exactly the combinations of the
+point-stabilization domains when $`H_2(Y; \mathbb{Z}) = 0`, that is, since $`H_2(Y; \mathbb{Z})` is
+free of rank $`b_1(Y)`, when $`Y` is a rational homology sphere. This file proves the combinatorial
+form of this equivalence on the incidence data {name}`TauCeti.HeegaardRegionSystem`.
 
-* The value of a combination `∑ c_z S(z)` on a region lying in the component of `Σ - α` of `z` and
-  in the component of `Σ - β` of `z'` is `c_z - c_{z'}`
-  (`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_apply`).
-* The subgroup spanned by the point-stabilization domains is **saturated**: if a nonzero multiple
-  `c • P` of a domain is a combination of point-stabilization domains, so is `P`
-  (`TauCeti.HeegaardRegionSystem.mem_closure_range_pointStabilizationDomain_of_smul_mem`). Write
-  `c • P = ∑ a_z S(z)` and divide the coefficients by `c` with remainders `0 ≤ r_z < |c|`. On a
-  region in the components of `z` and `z'`, the combination `∑ r_z S(z)` takes the value
-  `r_z - r_{z'}`, which is a multiple of `c` of absolute value less than `|c|`, so it vanishes.
-* The point-stabilization domains span a lattice of rank `b - 1`
-  (`TauCeti.HeegaardRegionSystem.finrank_closure_range_pointStabilizationDomain`), since all but
-  one of them are linearly independent
-  (`TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`) and they add up to
-  zero.
-* Hence they span the periodic domains exactly when the periodic domains have rank at most
-  `b - 1`
-  (`TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`):
-  when the rank is `b - 1`, every periodic domain has a nonzero multiple in their span, by
-  rank-nullity over `ℤ`, and saturation removes the multiple.
+* The value of a combination $`\sum c_z S(z)` on a region lying in the component of
+  $`\Sigma - \alpha` of $`z` and in the component of $`\Sigma - \beta` of $`z'` is $`c_z - c_{z'}`
+  ({forward}`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_apply`).
+* The subgroup spanned by the point-stabilization domains is *saturated*: if a nonzero multiple
+  $`c \cdot P` of a domain is a combination of point-stabilization domains, so is $`P`
+  ({forward}`TauCeti.HeegaardRegionSystem.mem_closure_range_pointStabilizationDomain_of_smul_mem`).
+  Write $`c \cdot P = \sum a_z S(z)` and divide the coefficients by $`c` with remainders
+  $`0 \le r_z < |c|`. On a region in the components of $`z` and $`z'`, the combination
+  $`\sum r_z S(z)` takes the value $`r_z - r_{z'}`, which is a multiple of $`c` of absolute value
+  less than $`|c|`, so it vanishes.
+* The point-stabilization domains span a lattice of rank $`b - 1`
+  ({forward}`TauCeti.HeegaardRegionSystem.finrank_closure_range_pointStabilizationDomain`), since
+  all but one of them are linearly independent
+  ({name}`TauCeti.HeegaardRegionSystem.linearIndependent_pointStabilizationDomain`) and they add up
+  to zero.
+* Hence they span the periodic domains exactly when the periodic domains have rank at most $`b - 1`
+  ({forward}`TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`):
+  when the rank is $`b - 1`, every periodic domain has a nonzero multiple in their span, by
+  rank-nullity over $`\mathbb{Z}`, and saturation removes the multiple.
 
-For a subfamily of the basepoints, such as the basepoints `w` of a link diagram, the
+For a subfamily of the basepoints, such as the basepoints $`w` of a link diagram, the
 point-stabilization domains of the diagram keeping only these basepoints
-(`TauCeti.HeegaardRegionSystem.mapRegion` along the identity) are those of the original one
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mapRegion_id`), since moving the
-basepoints does not change the components of `Σ - α` and of `Σ - β`.
+({name}`TauCeti.HeegaardRegionSystem.mapRegion` along the identity) are those of the original one
+({name}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain_mapRegion_id`), since moving the
+basepoints does not change the components of $`\Sigma - \alpha` and of $`\Sigma - \beta`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_apply`: the values of a
+* {forward}`TauCeti.HeegaardRegionSystem.sum_smul_pointStabilizationDomain_apply`: the values of a
   combination of point-stabilization domains.
-* `TauCeti.HeegaardRegionSystem.mem_closure_range_pointStabilizationDomain_of_smul_mem`: the span of
-  the point-stabilization domains is saturated.
-* `TauCeti.HeegaardRegionSystem.finrank_closure_range_pointStabilizationDomain`: it has rank
-  `b - 1`.
-* `TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`: it
-  is the whole group of periodic domains exactly when that group has rank at most `b - 1`.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_closure_range_pointStabilizationDomain_of_smul_mem`:
+  the span of the point-stabilization domains is saturated.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_closure_range_pointStabilizationDomain`: it has
+  rank $`b - 1`.
+* {forward}`TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`:
+  it is the whole group of periodic domains exactly when that group has rank at most $`b - 1`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (multi-pointed diagrams, whose
-  periodic domains represent `H₂(Y # (b - 1)(S¹ × S²))`).
+  periodic domains represent $`H_2(Y \# (b - 1)(S^1 \times S^2))`).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §2
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §2
   (balanced multipointed diagrams).
 -/
 
@@ -87,8 +92,9 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 open Finset Function
 
-/-- In a diagram whose basepoints lie in distinct components of `Σ - α` and of `Σ - β`, the
-point-stabilization domains are periodic, so they span a subgroup of the periodic domains. -/
+/-- In a diagram whose basepoints lie in distinct components of $`\Sigma - \alpha` and of
+$`\Sigma - \beta`, the point-stabilization domains are periodic, so they span a subgroup of the
+periodic domains. -/
 theorem closure_range_pointStabilizationDomain_le_periodicDomains
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hβ : ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z') :
@@ -98,10 +104,10 @@ theorem closure_range_pointStabilizationDomain_le_periodicDomains
 
 variable [Fintype Basepoint]
 
-/-- **The values of a combination of point-stabilization domains.** When distinct basepoints lie
-in distinct components of `Σ - α` and of `Σ - β`, the combination `∑ c_z S(z)` takes the value
-`c_z - c_{z'}` on a region lying in the component of `Σ - α` of `z` and in the component of
-`Σ - β` of `z'`. -/
+/-- *The values of a combination of point-stabilization domains.* When distinct basepoints lie in
+distinct components of $`\Sigma - \alpha` and of $`\Sigma - \beta`, the combination $`\sum c_z S(z)`
+takes the value $`c_z - c_{z'}` on a region lying in the component of $`\Sigma - \alpha` of
+{lean}`z` and in the component of $`\Sigma - \beta` of {lean}`z'`. -/
 theorem sum_smul_pointStabilizationDomain_apply
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hβ : ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z')
@@ -116,9 +122,9 @@ theorem sum_smul_pointStabilizationDomain_apply
   simp only [pointStabilizationDomain_def, smul_sub, sum_sub_distrib, Pi.sub_apply, hαr, hβr]
 
 omit [Fintype Basepoint] in
-/-- **The span of the point-stabilization domains is saturated.** In a balanced diagram, if a
-nonzero multiple `c • P` of a domain is a combination of the point-stabilization domains, then so
-is `P`. -/
+/-- *The span of the point-stabilization domains is saturated.* In a balanced diagram, if a nonzero
+multiple $`c \cdot P` of a domain is a combination of the point-stabilization domains, then so is
+{lean}`P`. -/
 theorem mem_closure_range_pointStabilizationDomain_of_smul_mem [Finite Basepoint]
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hαcover : ∀ r, ∃ z, H.SameAlphaComponent r (H.basepoint z))
@@ -157,8 +163,8 @@ theorem mem_closure_range_pointStabilizationDomain_of_smul_mem [Finite Basepoint
   rw [hR0, smul_eq_zero, sub_eq_zero] at hcR
   exact (hcR.resolve_left hc).symm
 
-/-- **The point-stabilization domains span a lattice of rank `b - 1`.** In a balanced diagram on
-a connected surface with `b` basepoints, those of all basepoints but one are linearly independent,
+/-- *The point-stabilization domains span a lattice of rank $`b - 1`.* In a balanced diagram on
+a connected surface with $`b` basepoints, those of all basepoints but one are linearly independent,
 and the last one is minus their sum. -/
 theorem finrank_closure_range_pointStabilizationDomain
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
@@ -191,12 +197,12 @@ theorem finrank_closure_range_pointStabilizationDomain
 
 variable [Finite Region]
 
-/-- **The point-stabilization domains span the periodic domains exactly when these have rank
-`b - 1`.** In a balanced diagram on a connected surface with `b` basepoints, the periodic domains
-are exactly the combinations of the point-stabilization domains when they form a lattice of rank
-at most `b - 1`. This is the combinatorial form of the statement that the periodic domains, which
-represent `H₂(Y; ℤ) ⊕ ℤ^(b - 1)`, reduce to the classes of the `S¹ × S²` summands of `Y_b` exactly
-when the free group `H₂(Y; ℤ)` vanishes. -/
+/-- *The point-stabilization domains span the periodic domains exactly when these have rank
+$`b - 1`.* In a balanced diagram on a connected surface with $`b` basepoints, the periodic domains
+are exactly the combinations of the point-stabilization domains when they form a lattice of rank at
+most $`b - 1`. This is the combinatorial form of the statement that the periodic domains, which
+represent $`H_2(Y; \mathbb{Z}) \oplus \mathbb{Z}^{b - 1}`, reduce to the classes of the
+$`S^1 \times S^2` summands of $`Y_b` exactly when the free group $`H_2(Y; \mathbb{Z})` vanishes. -/
 theorem closure_range_pointStabilizationDomain_eq_periodicDomains_iff
     (hα : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hαcover : ∀ r, ∃ z, H.SameAlphaComponent r (H.basepoint z))

@@ -14,49 +14,52 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.KnotTheory.Grid.Differential.Square.Zero
 import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-one domains of a grid diagram are its empty rectangles
 
-Let `G` be an `n × n` grid diagram, viewed as a multi-pointed genus-one Heegaard diagram
-(`TauCeti.GridDiagram.heegaardRegionSystem`), with every square a region of Euler characteristic
-`1`. The domain of an empty rectangle from `x` to `y` has Maslov index one
-(`TauCeti.GridDiagram.maslovIndex_domain_eq_one_iff`). This file proves the converse, following
-Manolescu, Ozsváth and Sarkar: **every nonnegative domain of Maslov index one from `x` to `y` is
-the domain of an empty rectangle from `x` to `y`**
-(`TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq`). No condition at the
+Let $`G` be an $`n \times n` grid diagram, viewed as a multi-pointed genus-one Heegaard diagram
+({name}`TauCeti.GridDiagram.heegaardRegionSystem`), with every square a region of Euler
+characteristic $`1`. The domain of an empty rectangle from $`x` to $`y` has Maslov index one
+({name}`TauCeti.GridDiagram.maslovIndex_domain_eq_one_iff`). This file proves the converse,
+following Manolescu, Ozsváth and Sarkar: *every nonnegative domain of Maslov index one from $`x` to
+$`y` is the domain of an empty rectangle from $`x` to $`y`*
+({forward}`TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq`). No condition at the
 basepoints is needed.
 
-The argument is a count of corners. Since every region is a square, the Euler measure vanishes
-and `μ(D) = n_x(D) + n_y(D)`, a sum of point measures, each a quarter of the sum of the four
-multiplicities around a grid point. At a grid point `p` the boundary condition says that the
-alternating sum of these four multiplicities is `1` if `p` is a point of `y` only, `-1` if it is
-a point of `x` only, and `0` otherwise. For a nonnegative domain the alternating sum is bounded
-by the sum, so each of the `2k` points at which `x` and `y` differ contributes at least `1 / 4`.
-Two grid states differ in no column or in at least two, so `μ(D) = 1` forces exactly two
-columns `c₁` and `c₂`, the point measure `1 / 4` at the four corners `(c₁, x c₁)`, `(c₂, x c₂)`,
-`(c₁, y c₁)`, `(c₂, y c₂)`, and the point measure `0` at every common point of `x` and `y`. At
-the corner `(c₁, x c₁)` the multiplicity `1` lies either in the square above and to the right,
-the first square of the rectangle with left side `c₁`, or in the square below and to the left, a
-square of the rectangle with left side `c₂`. Let `R` be that rectangle. The difference `D - R`
-is a periodic domain: its multiplicity jumps by a constant across each horizontal and each
-vertical circle. The jumps vanish across the circles through the common points of `x` and `y`,
-around which `D` vanishes, and across the circles through the corner `(c₁, x c₁)`; the jumps
-across the circles of a grid sum to zero, so the remaining jumps vanish too. Hence `D - R` is
-constant, and it vanishes at the square above and to the right of `(c₁, x c₁)`. When `x = y`
-the domain is periodic and its Maslov index is even, so it is never one.
+The argument is a count of corners. Since every region is a square, the Euler measure vanishes and
+$`\mu(D) = n_x(D) + n_y(D)`, a sum of point measures, each a quarter of the sum of the four
+multiplicities around a grid point. At a grid point $`p` the boundary condition says that the
+alternating sum of these four multiplicities is $`1` if $`p` is a point of $`y` only, $`-1` if it is
+a point of $`x` only, and $`0` otherwise. For a nonnegative domain the alternating sum is bounded by
+the sum, so each of the $`2k` points at which $`x` and $`y` differ contributes at least $`1 / 4`.
+Two grid states differ in no column or in at least two, so $`\mu(D) = 1` forces exactly two columns
+$`c_1` and $`c_2`, the point measure $`1 / 4` at the four corners $`(c_1, x c_1)`, $`(c_2, x c_2)`,
+$`(c_1, y c_1)`, $`(c_2, y c_2)`, and the point measure $`0` at every common point of $`x` and $`y`.
+At the corner $`(c_1, x c_1)` the multiplicity $`1` lies either in the square above and to the
+right, the first square of the rectangle with left side $`c_1`, or in the square below and to the
+left, a square of the rectangle with left side $`c_2`. Let $`R` be that rectangle. The difference
+$`D - R` is a periodic domain: its multiplicity jumps by a constant across each horizontal and each
+vertical circle. The jumps vanish across the circles through the common points of $`x` and $`y`,
+around which $`D` vanishes, and across the circles through the corner $`(c_1, x c_1)`; the jumps
+across the circles of a grid sum to zero, so the remaining jumps vanish too. Hence $`D - R` is
+constant, and it vanishes at the square above and to the right of $`(c_1, x c_1)`. When $`x = y` the
+domain is periodic and its Maslov index is even, so it is never one.
 
-Distinct rectangles from `x` to `y` have distinct domains
-(`TauCeti.GridRectangleBetween.toGridRectangle_domain_injective`). So the domains counted by the
-hat differential of the multi-pointed diagram, which also avoid the basepoints, are exactly the
+Distinct rectangles from $`x` to $`y` have distinct domains
+({name}`TauCeti.GridRectangleBetween.toGridRectangle_domain_injective`). So the domains counted by
+the hat differential of the multi-pointed diagram, which also avoid the basepoints, are exactly the
 domains of the fully blocked rectangles
-(`TauCeti.GridDiagram.hatDomains_eq_image_fullyBlockedRectangles`), the coefficients of the hat
-differential are the fully blocked rectangle counts
-(`TauCeti.GridDiagram.hatCoefficient_gridStateEquivGenerator`), and the hat differential is the
-fully blocked grid differential under the identification of grid states with generators
-(`TauCeti.GridDiagram.hatDifferential_comp_domLCongr`). In particular the hat differential of
-the Heegaard diagram of a grid diagram squares to zero
-(`TauCeti.GridDiagram.hatDifferential_comp_self_eq_zero`).
+({forward}`TauCeti.GridDiagram.hatDomains_eq_image_fullyBlockedRectangles`), the coefficients of the
+hat differential are the fully blocked rectangle counts
+({forward}`TauCeti.GridDiagram.hatCoefficient_gridStateEquivGenerator`), and the hat differential is
+the fully blocked grid differential under the identification of grid states with generators
+({forward}`TauCeti.GridDiagram.hatDifferential_comp_domLCongr`). In particular the hat differential
+of the Heegaard diagram of a grid diagram squares to zero
+({forward}`TauCeti.GridDiagram.hatDifferential_comp_self_eq_zero`).
 
 This is the combinatorial half of the identification of the fully blocked grid complex with the
 hat complex of the multi-pointed Heegaard diagram: it excludes every domain other than the empty
@@ -65,24 +68,24 @@ analytic and is not formalized here.
 
 ## Main results
 
-* `TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq`: a nonnegative domain of
-  Maslov index one is the domain of an empty rectangle.
-* `TauCeti.GridDiagram.mem_hatDomains_iff_exists_mem_fullyBlockedRectangles` and
-  `TauCeti.GridDiagram.hatDomains_eq_image_fullyBlockedRectangles`: the domains counted by the hat
-  differential are those of the fully blocked rectangles.
-* `TauCeti.GridDiagram.hatCoefficient_gridStateEquivGenerator`: the coefficients of the hat
+* {forward}`TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq`: a nonnegative domain
+  of Maslov index one is the domain of an empty rectangle.
+* {forward}`TauCeti.GridDiagram.mem_hatDomains_iff_exists_mem_fullyBlockedRectangles` and
+  {forward}`TauCeti.GridDiagram.hatDomains_eq_image_fullyBlockedRectangles`: the domains counted by
+  the hat differential are those of the fully blocked rectangles.
+* {forward}`TauCeti.GridDiagram.hatCoefficient_gridStateEquivGenerator`: the coefficients of the hat
   differential are the fully blocked rectangle counts.
-* `TauCeti.GridDiagram.hatDifferential_comp_domLCongr`: the hat differential is the fully blocked
-  grid differential.
-* `TauCeti.GridDiagram.hatDifferential_comp_self_eq_zero`: it squares to zero.
+* {forward}`TauCeti.GridDiagram.hatDifferential_comp_domLCongr`: the hat differential is the fully
+  blocked grid differential.
+* {forward}`TauCeti.GridDiagram.hatDifferential_comp_self_eq_zero`: it squares to zero.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2,
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2,
   where the positive domains of Maslov index one in a grid diagram are shown to be the empty
   rectangles.
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4, for the index formula.
 -/
 
@@ -102,8 +105,8 @@ section IndexOne
 
 variable {x y : GridState n} {D : Fin n × Fin n → ℤ}
 
-/-- The sum of the multiplicities of `D` in the four squares around the grid point `(c, r)`: four
-times its point measure there. -/
+/-- The sum of the multiplicities of {lean}`D` in the four squares around the grid point $`(c, r)`:
+four times its point measure there. -/
 private def cornerSum (D : Fin n × Fin n → ℤ) (c r : Fin n) : ℤ :=
   D ((finRotate n).symm c, r) + D ((finRotate n).symm c, (finRotate n).symm r) + D (c, r) +
     D (c, (finRotate n).symm r)
@@ -125,8 +128,8 @@ private theorem maslovIndex_eq_sum_cornerSum (x y : GridState n) (D : Fin n × F
   rw [sum_add_distrib, ← sum_div, ← sum_div]
   ring
 
-/-- The corner condition of a domain at a grid point: the alternating sum of the four
-multiplicities around it is `1` at a point of `y` only, `-1` at a point of `x` only, and `0`
+/-- The corner condition of a domain at a grid point: the alternating sum of the four multiplicities
+around it is $`1` at a point of {lean}`y` only, $`-1` at a point of {lean}`x` only, and $`0`
 otherwise. -/
 private theorem corner_of_isDomainBetween
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
@@ -192,8 +195,8 @@ private theorem four_dvd_sum_cornerSum
     Equiv.sum_comp x.toPerm a, hsa]
   ring
 
-/-- A periodic domain whose jumps vanish across all horizontal circles but `r₀` and all vertical
-circles but `c₀`, and which vanishes in one square, is zero. -/
+/-- A periodic domain whose jumps vanish across all horizontal circles but {lean}`r₀` and all
+vertical circles but {lean}`c₀`, and which vanishes in one square, is zero. -/
 private theorem eq_zero_of_periodic {E : Fin n × Fin n → ℤ}
     (hα : G.heegaardRegionSystem.alphaArcBoundary (G.heegaardRegionSystem.alphaBoundary E) = 0)
     (hβ : G.heegaardRegionSystem.betaArcBoundary (G.heegaardRegionSystem.betaBoundary E) = 0)
@@ -256,8 +259,8 @@ private theorem eq_zero_of_cornerSum_eq_zero (hD₀ : 0 ≤ D) {c r : Fin n}
   simp only [cornerSum] at h
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- Across a horizontal circle other than `x c₂`, the difference of `D` and of the domain of a
-rectangle with side columns `c₁` and `c₂` has a column without jump. -/
+/-- Across a horizontal circle other than {lean}`x c₂`, the difference of {lean}`D` and of the
+domain of a rectangle with side columns {lean}`c₁` and {lean}`c₂` has a column without jump. -/
 private theorem exists_sub_domain_eq_of_ne_row (hD₀ : 0 ≤ D) (R : GridRectangleBetween x y)
     {c₁ c₂ : Fin n} (hR : R.left = c₁ ∧ R.right = c₂ ∨ R.left = c₂ ∧ R.right = c₁)
     (hfix : ∀ c, c ≠ c₁ → c ≠ c₂ → cornerSum D c (x c) = 0)
@@ -291,8 +294,8 @@ private theorem exists_sub_domain_eq_of_ne_row (hD₀ : 0 ≤ D) (R : GridRectan
   simp only [Pi.sub_apply, hD₁, hD₂]
   linarith
 
-/-- Across a vertical circle other than `c₂`, the difference of `D` and of the domain of a
-rectangle with side columns `c₁` and `c₂` has a row without jump. -/
+/-- Across a vertical circle other than {lean}`c₂`, the difference of {lean}`D` and of the domain of
+a rectangle with side columns {lean}`c₁` and {lean}`c₂` has a row without jump. -/
 private theorem exists_sub_domain_eq_of_ne_column (hD₀ : 0 ≤ D) (R : GridRectangleBetween x y)
     {c₁ c₂ : Fin n} (hR : R.left = c₁ ∧ R.right = c₂ ∨ R.left = c₂ ∧ R.right = c₁)
     (hfix : ∀ c, c ≠ c₁ → c ≠ c₂ → cornerSum D c (x c) = 0)
@@ -320,9 +323,10 @@ private theorem exists_sub_domain_eq_of_ne_column (hD₀ : 0 ≤ D) (R : GridRec
   simp only [Pi.sub_apply, hD₁, hD₂]
   linarith
 
-/-- A domain from `x` to `y`, nonnegative and vanishing around every common point of `x` and `y`
-off the columns `c₁` and `c₂`, is the domain of a rectangle `R` with side columns `c₁` and `c₂`
-once it has the jumps and the multiplicity of `R` at the corner `(c₁, x c₁)`. -/
+/-- A domain from {lean}`x` to {lean}`y`, nonnegative and vanishing around every common point of
+{lean}`x` and {lean}`y` off the columns {lean}`c₁` and {lean}`c₂`, is the domain of a rectangle
+{lean}`R` with side columns {lean}`c₁` and {lean}`c₂` once it has the jumps and the multiplicity of
+{lean}`R` at the corner {lean}`(c₁, x c₁)`. -/
 private theorem eq_domain_of_corner
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D) (R : GridRectangleBetween x y)
@@ -354,8 +358,8 @@ private theorem one_le_cornerSum_of_abs_eq_one (hD₀ : 0 ≤ D) {c r : Fin n}
   rw [h, G.pointMeasure_eq_cornerSum] at hle
   exact_mod_cast (by linarith : (1 : ℚ) ≤ cornerSum D c r)
 
-/-- At a point of `x` which is not a point of `y`, a nonnegative domain from `x` to `y` has corner
-sum at least one. -/
+/-- At a point of {lean}`x` which is not a point of {lean}`y`, a nonnegative domain from {lean}`x`
+to {lean}`y` has corner sum at least one. -/
 private theorem one_le_cornerSum_source
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D) {c : Fin n} (hc : x c ≠ y c) :
@@ -368,8 +372,8 @@ private theorem one_le_cornerSum_source
   rw [hp, point_gridStateEquivGenerator]
   exact fun h => hc (y.toPerm.symm_apply_eq.1 (Prod.ext_iff.1 h).1.symm)
 
-/-- At a point of `y` which is not a point of `x`, a nonnegative domain from `x` to `y` has corner
-sum at least one. -/
+/-- At a point of {lean}`y` which is not a point of {lean}`x`, a nonnegative domain from {lean}`x`
+to {lean}`y` has corner sum at least one. -/
 private theorem one_le_cornerSum_target
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D) {c : Fin n} (hc : x c ≠ y c) :
@@ -382,10 +386,10 @@ private theorem one_le_cornerSum_target
   rw [hp, point_gridStateEquivGenerator]
   exact fun h => hc (x.toPerm.symm_apply_eq.1 (Prod.ext_iff.1 h).1).symm
 
-/-- **The corner count.** If the corner sums of a nonnegative domain from `x` to `y` at the points
-of `x` and `y` add up to four, and `x` and `y` differ in the distinct columns `c₁` and `c₂`, then
-they agree in every other column, around which the domain vanishes, and the corner sum at
-`(c₁, x c₁)` is one. -/
+/-- *The corner count.* If the corner sums of a nonnegative domain from {lean}`x` to {lean}`y` at
+the points of {lean}`x` and {lean}`y` add up to four, and {lean}`x` and {lean}`y` differ in the
+distinct columns {lean}`c₁` and {lean}`c₂`, then they agree in every other column, around which the
+domain vanishes, and the corner sum at {lean}`(c₁, x c₁)` is one. -/
 private theorem cornerSum_eq_of_sum_eq_four
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D)
@@ -411,9 +415,9 @@ private theorem cornerSum_eq_of_sum_eq_four
   refine ⟨by_contra fun h => ?_, by linarith⟩
   linarith [G.one_le_cornerSum_source hD hD₀ h, G.one_le_cornerSum_target hD hD₀ h]
 
-/-- At the corner `(c₁, x c₁)` with corner sum one, the multiplicity one lies above and to the
-right, and then the domain is that of the rectangle `R` with left side `c₁`, or below and to the
-left, and then it is that of `R.swapSides`. -/
+/-- At the corner $`(c_1, x c_1)` with corner sum one, the multiplicity one lies above and to the
+right, and then the domain is that of the rectangle {lean}`R` with left side $`c_1`, or below and to
+the left, and then it is that of {lean}`R.swapSides`. -/
 private theorem eq_domain_or_eq_domain_swapSides
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D) (R : GridRectangleBetween x y)
@@ -459,9 +463,9 @@ private theorem eq_domain_or_eq_domain_swapSides
     · simp only [GridRectangle.domain_apply_mk, GridRectangleBetween.swapSides_toGridRectangle,
         Grid.right_notMem_cIco, ite_false, zero_mul, hUR]
 
-/-- **Index-one domains of a grid diagram are empty rectangles.** A nonnegative domain of Maslov
-index one from `x` to `y`, for Euler characteristic `1` on every square, is the domain of an
-empty rectangle from `x` to `y`. No condition at the basepoints is needed. -/
+/-- *Index-one domains of a grid diagram are empty rectangles.* A nonnegative domain of Maslov index
+one from {lean}`x` to {lean}`y`, for Euler characteristic $`1` on every square, is the domain of an
+empty rectangle from {lean}`x` to {lean}`y`. No condition at the basepoints is needed. -/
 theorem exists_gridRectangleBetween_isEmpty_domain_eq
     (hD : G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) D) (hD₀ : 0 ≤ D)
@@ -491,9 +495,9 @@ theorem exists_gridRectangleBetween_isEmpty_domain_eq
   subst hS
   exact ⟨S, (G.maslovIndex_domain_eq_one_iff S).1 hμ, rfl⟩
 
-/-- **The domains counted by the hat differential are those of the fully blocked rectangles.** A
-domain from `x` to `y` is counted by the hat differential of the Heegaard diagram of a grid
-diagram exactly when it is the domain of an empty rectangle covering no marking. -/
+/-- *The domains counted by the hat differential are those of the fully blocked rectangles.* A
+domain from {lean}`x` to {lean}`y` is counted by the hat differential of the Heegaard diagram of a
+grid diagram exactly when it is the domain of an empty rectangle covering no marking. -/
 theorem mem_hatDomains_iff_exists_mem_fullyBlockedRectangles :
     D ∈ G.heegaardRegionSystem.hatDomains 1 (G.gridStateEquivGenerator x)
         (G.gridStateEquivGenerator y) ↔
@@ -526,9 +530,9 @@ theorem hatDomains_eq_image_fullyBlockedRectangles :
   rw [mem_hatDomains_iff_exists_mem_fullyBlockedRectangles]
   simp
 
-/-- **The hat differential of a grid diagram counts fully blocked rectangles.** The coefficient of
-the hat differential of the Heegaard diagram of a grid diagram from `x` to `y` is the number,
-modulo two, of empty rectangles from `x` to `y` covering no marking. -/
+/-- *The hat differential of a grid diagram counts fully blocked rectangles.* The coefficient of the
+hat differential of the Heegaard diagram of a grid diagram from {lean}`x` to {lean}`y` is the
+number, modulo two, of empty rectangles from {lean}`x` to {lean}`y` covering no marking. -/
 @[simp]
 theorem hatCoefficient_gridStateEquivGenerator (x y : GridState n) :
     G.heegaardRegionSystem.hatCoefficient 1 (G.gridStateEquivGenerator x)
@@ -543,10 +547,10 @@ end IndexOne
 
 section Differential
 
-/-- **The hat differential of a grid diagram is the fully blocked grid differential.** Under the
+/-- *The hat differential of a grid diagram is the fully blocked grid differential.* Under the
 identification of grid states with the generators of the Heegaard diagram of a grid diagram
-(`TauCeti.GridDiagram.gridStateEquivGenerator`), the hat differential, for Euler characteristic
-`1` on every square, is the fully blocked grid differential. -/
+({name}`TauCeti.GridDiagram.gridStateEquivGenerator`), the hat differential, for Euler
+characteristic $`1` on every square, is the fully blocked grid differential. -/
 theorem hatDifferential_comp_domLCongr :
     G.heegaardRegionSystem.hatDifferential 1 ∘ₗ
         (Finsupp.domLCongr G.gridStateEquivGenerator).toLinearMap =
@@ -557,16 +561,17 @@ theorem hatDifferential_comp_domLCongr :
     hatCoefficient_gridStateEquivGenerator]
 
 /-- The hat differential of the Heegaard diagram of a grid diagram, applied to the chain of grid
-states `c`, is the fully blocked grid differential of `c`, read as a chain of generators. -/
+states {lean}`c`, is the fully blocked grid differential of {lean}`c`, read as a chain of
+generators. -/
 theorem hatDifferential_domLCongr (c : GridChain (ZMod 2) n) :
     G.heegaardRegionSystem.hatDifferential 1
         (Finsupp.domLCongr (R := ZMod 2) G.gridStateEquivGenerator c) =
       Finsupp.domLCongr (R := ZMod 2) G.gridStateEquivGenerator (G.fullyBlockedDifferential c) :=
   LinearMap.congr_fun G.hatDifferential_comp_domLCongr c
 
-/-- **The hat differential of a grid diagram squares to zero.** For the Heegaard diagram of a grid
-diagram, with Euler characteristic `1` on every square, this follows from the fully blocked grid
-complex (`TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero`). -/
+/-- *The hat differential of a grid diagram squares to zero.* For the Heegaard diagram of a grid
+diagram, with Euler characteristic $`1` on every square, this follows from the fully blocked grid
+complex ({name}`TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero`). -/
 theorem hatDifferential_comp_self_eq_zero :
     G.heegaardRegionSystem.hatDifferential 1 ∘ₗ G.heegaardRegionSystem.hatDifferential 1 = 0 := by
   set e := Finsupp.domLCongr (R := ZMod 2) (M := ZMod 2) G.gridStateEquivGenerator

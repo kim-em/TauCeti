@@ -8,91 +8,104 @@ module
 public import TauCeti.LowDimTopology.Bordered.TypeA.Composition
 public import TauCeti.LowDimTopology.Bordered.TypeA.Homology
 public import TauCeti.LowDimTopology.Bordered.TypeA.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of the box tensor product in the type `A` module
+# Homotopy invariance of the box tensor product in the type $`A` module
 
-A morphism `f` of `A∞` modules from `M` to `M'` induces the chain map
-`T_f (m ⊗ x) = ∑_k (f_{k+1} ⊗ 1) (m ⊗ δ^k (x))` of box tensor products with a type `D` structure
-`N` (`TauCeti.TypeDStructure.typeABoxMapOfHom`), and a homotopy `H` between morphisms induces a
-chain homotopy `T_H` (`TauCeti.TypeDStructure.typeABoxHomotopy`). For a homotopy `H` between
-`g ∘ f` and the identity, this file proves the identity `T_g ∘ T_f + id = ∂ ∘ T_H + T_H ∘ ∂` on
-row vectors under either boundedness hypothesis. It also shows that, for strictly unital modules,
-morphisms and homotopies and idempotents that are cycles, `T_f` and `T_H` restrict to the box
-tensor products `M ⊗ N` over the ring of idempotents.
+A morphism $`f` of $`A_\infty` modules from $`M` to $`M'` induces the chain map
+$`T_f (m \otimes x) = \sum_k (f_{k+1} \otimes 1) (m \otimes \delta^k (x))` of box tensor products
+with a type $`D` structure $`N` ({name}`TauCeti.TypeDStructure.typeABoxMapOfHom`), and a homotopy
+$`H` between morphisms induces a chain homotopy $`T_H`
+({name}`TauCeti.TypeDStructure.typeABoxHomotopy`). For a homotopy $`H` between $`g \circ f` and the
+identity, this file proves the identity
+$`T_g \circ T_f + id = \partial \circ T_H + T_H \circ \partial` on row vectors under either
+boundedness hypothesis. It also shows that, for strictly unital modules, morphisms and homotopies
+and idempotents that are cycles, $`T_f` and $`T_H` restrict to the box tensor products
+$`M \otimes N` over the ring of idempotents.
 
-* **Homotopy invariance.** Let `f : M → M'` and `g : M' → M` be morphisms with a homotopy `H`
-  between `g ∘ f` and the identity of `M`. Then on row vectors
+* *Homotopy invariance.* Let $`f : M \to M'` and $`g : M' \to M` be morphisms with a homotopy $`H`
+  between $`g \circ f` and the identity of $`M`. Then on row vectors
 
-  `T_g ∘ T_f + id = ∂ ∘ T_H + T_H ∘ ∂`,
+  $`T_g \circ T_f + id = \partial \circ T_H + T_H \circ \partial`,
 
-  when `N` is bounded (`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded`)
-  or the modules, the morphisms and the homotopy are
-  (`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero`). This combines
-  the three facts `T_{g ∘ f} = T_g ∘ T_f` (`TauCeti.LowDimTopology.Bordered.TypeA.Composition`),
-  `T_{id} = id`, and `T_{g ∘ f} + T_{id} = ∂ ∘ T_H + T_H ∘ ∂`
-  (`TauCeti.LowDimTopology.Bordered.TypeA.Homotopy`). Together with the same identity for a
-  homotopy between `f ∘ g` and the identity of `M'`, which is not stated separately here, one
-  obtains that a homotopy equivalence of type `A` modules induces a homotopy equivalence of the
+  when $`N` is bounded
+  ({forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded`) or the
+  modules, the morphisms and the homotopy are
+  ({forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero`). This
+  combines the three facts $`T_{g \circ f} = T_g \circ T_f`
+  ({module}`TauCeti.LowDimTopology.Bordered.TypeA.Composition`), $`T_{id} = id`, and
+  $`T_{g \circ f} + T_{id} = \partial \circ T_H + T_H \circ \partial`
+  ({module}`TauCeti.LowDimTopology.Bordered.TypeA.Homotopy`). Together with the same identity for a
+  homotopy between $`f \circ g` and the identity of $`M'`, which is not stated separately here, one
+  obtains that a homotopy equivalence of type $`A` modules induces a homotopy equivalence of the
   complexes of row vectors.
-* **The box tensor product over the idempotents.** The box tensor product of a strictly unital
-  module `M` is the submodule `M ⊗ N` of row vectors fixed by the idempotents
-  (`TauCeti.TypeDStructure.typeABoxTensor`). When the idempotents are cycles, the maps `T_f` and
-  homotopies `T_H` induced by strictly unital morphisms and homotopies
-  (`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital`), as in bordered Floer theory, map
-  `M ⊗ N` into `M' ⊗ N` (`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`,
-  `TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`). Here `T_f` is the `M'`-component
-  of the box tensor differential of the mapping cone of `f`, a strictly unital module
-  (`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.cone`). A homotopy between `g ∘ f` and
-  the identity qualifies when `f`, `g` and the homotopy are strictly unital, by
-  `TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.comp` and
-  `TauCeti.UngradedAInfinityRightModuleHom.isStrictlyUnital_id`.
-* **Invariance of the homology.** Restricted to these submodules, `T_f` is a chain map
-  (`TauCeti.TypeDStructure.typeABoxTensorMapOfHom`) and the identity above makes `T_g ∘ T_f`
-  chain homotopic to the identity of `M ⊗ N`. So a homotopy equivalence of strictly unital type `A`
-  modules, given by strictly unital morphisms and homotopies, induces an isomorphism of the
-  homologies of the box tensor products over the idempotents, given by `T_f`: for a bounded type
-  `D` structure (`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded`), and for
-  bounded modules, morphisms and homotopies with any type `D` structure
-  (`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHom`). Together with the invariance in the
-  type `D` structure (`TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`), which needs a bounded
-  module, the homology of the box tensor product over the idempotents is invariant under homotopy
-  equivalences of both factors when the modules, morphisms and homotopies are bounded (operations
-  vanishing from some arity on).
+* *The box tensor product over the idempotents.* The box tensor product of a strictly unital module
+  $`M` is the submodule $`M \otimes N` of row vectors fixed by the idempotents
+  ({name}`TauCeti.TypeDStructure.typeABoxTensor`). When the idempotents are cycles, the maps $`T_f`
+  and homotopies $`T_H` induced by strictly unital morphisms and homotopies
+  ({name}`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital`), as in bordered Floer theory,
+  map $`M \otimes N` into $`M' \otimes N`
+  ({forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`,
+  {forward}`TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`). Here $`T_f` is the
+  $`M'`-component of the box tensor differential of the mapping cone of $`f`, a strictly unital
+  module ({name}`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.cone`). A homotopy between
+  $`g \circ f` and the identity qualifies when $`f`, $`g` and the homotopy are strictly unital, by
+  {name}`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.comp` and
+  {name}`TauCeti.UngradedAInfinityRightModuleHom.isStrictlyUnital_id`.
+* *Invariance of the homology.* Restricted to these submodules, $`T_f` is a chain map
+  ({forward}`TauCeti.TypeDStructure.typeABoxTensorMapOfHom`) and the identity above makes
+  $`T_g \circ T_f` chain homotopic to the identity of $`M \otimes N`. So a homotopy equivalence of
+  strictly unital type $`A` modules, given by strictly unital morphisms and homotopies, induces an
+  isomorphism of the homologies of the box tensor products over the idempotents, given by $`T_f`:
+  for a bounded type $`D` structure
+  ({forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded`), and for bounded
+  modules, morphisms and homotopies with any type $`D` structure
+  ({forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHom`). Together with the invariance
+  in the type $`D` structure ({name}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`), which
+  needs a bounded module, the homology of the box tensor product over the idempotents is invariant
+  under homotopy equivalences of both factors when the modules, morphisms and homotopies are bounded
+  (operations vanishing from some arity on).
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.typeABoxTensorMapOfHom`: the map `T_f : M ⊗ N → M' ⊗ N`.
-* `TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded` and
-  `TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHom`: the isomorphisms of box tensor
-  homologies induced by a homotopy equivalence of type `A` modules.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorMapOfHom`: the map
+  $`T_f : M \otimes N \to M' \otimes N`.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded` and
+  {forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHom`: the isomorphisms of box tensor
+  homologies induced by a homotopy equivalence of type $`A` modules.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.mem_typeABoxTensor_cone_iff`: for a
-  strictly unital morphism, a row vector of its mapping cone lies in the box tensor product over
-  the idempotents exactly when its two components do.
-* `TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`: a strictly unital morphism of
-  strictly unital modules induces a map `M ⊗ N → M' ⊗ N`.
-* `TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`: a strictly unital homotopy between
-  strictly unital morphisms induces a map `M ⊗ N → M' ⊗ N`.
-* `TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded` and
-  `TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero`: homotopy
-  invariance of the box tensor product in the type `A` module, `T_g ∘ T_f + id = ∂ T_H + T_H ∂`.
-* `TauCeti.TypeDStructure.typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_isBounded` and
-  `TauCeti.TypeDStructure.typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_act_eq_zero`:
+* {forward}`TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.mem_typeABoxTensor_cone_iff`:
+  for a strictly unital morphism, a row vector of its mapping cone lies in the box tensor product
+  over the idempotents exactly when its two components do.
+* {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`: a strictly unital morphism
+  of strictly unital modules induces a map $`M \otimes N \to M' \otimes N`.
+* {forward}`TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`: a strictly unital homotopy
+  between strictly unital morphisms induces a map $`M \otimes N \to M' \otimes N`.
+* {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded` and
+  {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero`: homotopy
+  invariance of the box tensor product in the type $`A` module,
+  $`T_g \circ T_f + id = \partial T_H + T_H \partial`.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_isBounded`
+  and
+  {forward}`TauCeti.TypeDStructure.typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_act_eq_zero`:
   strictly unital morphisms induce chain maps of box tensor products over the idempotents.
-* `exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBounded` and
-  `exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_eq_zero`
-  (in `TauCeti.TypeDStructure`): homotopy equivalences of type `A` modules induce chain homotopy
-  equivalences of the box tensor products over the idempotents.
+* {forward (full := TauCeti.TypeDStructure.exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBounded)}`exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBounded`
+  and
+  {forward (full := TauCeti.TypeDStructure.exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_eq_zero)}`exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_eq_zero`
+  (in {name}`TauCeti.TypeDStructure`): homotopy equivalences of type $`A` modules induce chain
+  homotopy equivalences of the box tensor products over the idempotents.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (strictly unital `A∞` modules and morphisms over `𝔽₂`, and the invariance of the box
-  tensor product under homotopy equivalences).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  (strictly unital $`A_\infty` modules and morphisms over $`\mathbb{F}_2`, and the invariance of the
+  box tensor product under homotopy equivalences).
 -/
 
 public section
@@ -109,9 +122,10 @@ variable {R A M M' : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M]
 /-! ### The box tensor product over the idempotents -/
 
 omit [DecidableEq X] in
-/-- **The box tensor product of the mapping cone of a strictly unital morphism.** A row vector of
-the mapping cone of `f` is fixed by the idempotents exactly when its first and second components
-are: the cone acts by `(m, m') ↦ (m₂(m, ι s), m'₂(m', ι s) + f₂(m, ι s))`, and `f₂(·, ι s) = 0`. -/
+/-- *The box tensor product of the mapping cone of a strictly unital morphism.* A row vector of the
+mapping cone of {lean}`f` is fixed by the idempotents exactly when its first and second components
+are: the cone acts by $`(m, m') \mapsto (m_2(m, \iota s), m'_2(m', \iota s) + f_2(m, \iota s))`, and
+$`f_2(\cdot, \iota s) = 0`. -/
 theorem _root_.TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.mem_typeABoxTensor_cone_iff
     {f : UngradedAInfinityRightModuleHom Mm Mm'} (hf : f.IsStrictlyUnital ι) {ψ : X → M × M'} :
     ψ ∈ N.typeABoxTensor f.cone ↔
@@ -121,9 +135,9 @@ theorem _root_.TauCeti.UngradedAInfinityRightModuleHom.IsStrictlyUnital.mem_type
   rw [UngradedAInfinityRightModuleHom.cone_act_apply, hf.map_eq_zero (i := 0) rfl,
     LinearMap.zero_apply, add_zero, Prod.ext_iff]
 
-/-- **A strictly unital morphism induces a map of box tensor products over the idempotents.**
-Over a ring of characteristic two, let `M` and `M'` be strictly unital, the idempotents cycles,
-and `f` a strictly unital morphism. Then `T_f` maps `M ⊗ N` into `M' ⊗ N`. -/
+/-- *A strictly unital morphism induces a map of box tensor products over the idempotents.* Over a
+ring of characteristic two, let {lean}`M` and {lean}`M'` be strictly unital, the idempotents cycles,
+and {lean}`f` a strictly unital morphism. Then $`T_f` maps $`M \otimes N` into $`M' \otimes N`. -/
 theorem typeABoxMapOfHom_mem_typeABoxTensor [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hMm' : Mm'.IsStrictlyUnital ι) (hι : ∀ s, d (ι s) = 0)
     {f : UngradedAInfinityRightModuleHom Mm Mm'} (hf : f.IsStrictlyUnital ι) {φ : X → M}
@@ -134,10 +148,10 @@ theorem typeABoxMapOfHom_mem_typeABoxTensor [CharP R 2] (hMm : Mm.IsStrictlyUnit
       (typeABoxDifferential_mem_typeABoxTensor (hf.cone hMm hMm') hι
         (hf.mem_typeABoxTensor_cone_iff.2 ⟨hφ, zero_mem _⟩))).2 z
 
-/-- **A strictly unital homotopy induces a map of box tensor products over the idempotents.**
-Over a ring of characteristic two, let `M` and `M'` be strictly unital, the idempotents cycles,
-and `H` a strictly unital homotopy between strictly unital morphisms `f` and `g`. Then `T_H` maps
-`M ⊗ N` into `M' ⊗ N`. -/
+/-- *A strictly unital homotopy induces a map of box tensor products over the idempotents.* Over a
+ring of characteristic two, let {lean}`M` and {lean}`M'` be strictly unital, the idempotents cycles,
+and {lean}`H` a strictly unital homotopy between strictly unital morphisms {lean}`f` and {lean}`g`.
+Then $`T_H` maps $`M \otimes N` into $`M' \otimes N`. -/
 theorem typeABoxHomotopy_mem_typeABoxTensor [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hMm' : Mm'.IsStrictlyUnital ι) (hι : ∀ s, d (ι s) = 0)
     {f g : UngradedAInfinityRightModuleHom Mm Mm'} (hf : f.IsStrictlyUnital ι)
@@ -153,14 +167,15 @@ theorem typeABoxHomotopy_mem_typeABoxTensor [CharP R 2] (hMm : Mm.IsStrictlyUnit
 
 /-! ### Homotopy invariance -/
 
-/-- **Homotopy invariance of the box tensor product with a bounded type `D` structure, in the type
-`A` module.** Over a ring of characteristic two, let the iterates `δⁿ` of `N` vanish for all
-large `n`, and let `H` be a homotopy between the composite of morphisms `f : M → M'` and
-`g : M' → M` and the identity of `M`. Then `T_g ∘ T_f + id = ∂ ∘ T_H + T_H ∘ ∂` on row vectors.
-For strictly unital modules, morphisms and homotopies and idempotents that are cycles, the maps
-involved restrict to the box tensor products over the idempotents; see
-`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor` and
-`TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`. -/
+/-- *Homotopy invariance of the box tensor product with a bounded type $`D` structure, in the type
+{lean}`A` module.* Over a ring of characteristic two, let the iterates $`\delta^n` of {lean}`N`
+vanish for all large $`n`, and let {lean}`H` be a homotopy between the composite of morphisms
+$`f : M \to M'` and $`g : M' \to M` and the identity of {lean}`M`. Then
+$`T_g \circ T_f + id = \partial \circ T_H + T_H \circ \partial` on row vectors. For strictly unital
+modules, morphisms and homotopies and idempotents that are cycles, the maps involved restrict to the
+box tensor products over the idempotents; see
+{name}`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor` and
+{name}`TauCeti.TypeDStructure.typeABoxHomotopy_mem_typeABoxTensor`. -/
 theorem typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded [CharP R 2]
     (N : TypeDStructure d ι X) (hN : N.IsBounded) {f : UngradedAInfinityRightModuleHom Mm Mm'}
     {g : UngradedAInfinityRightModuleHom Mm' Mm}
@@ -173,12 +188,13 @@ theorem typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded [CharP R 2]
   rwa [N.typeABoxMapOfHom_comp_of_isBounded g f hN, N.typeABoxMapOfHom_id_of_isBounded hN,
     LinearMap.comp_apply, LinearMap.id_apply] at h
 
-/-- **Homotopy invariance of the box tensor product of bounded type `A` modules.** Over a ring of
-characteristic two, let the operations of `M` and `M'`, the components of morphisms
-`f : M → M'` and `g : M' → M`, and those of a homotopy `H` between `g ∘ f` and the identity of
-`M` vanish from arity `K` on. Then `T_g ∘ T_f + id = ∂ ∘ T_H + T_H ∘ ∂` on row vectors, whatever
-the type `D` structure; see
-`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded`. -/
+/-- *Homotopy invariance of the box tensor product of bounded type {lean}`A` modules.* Over a ring
+of characteristic two, let the operations of {lean}`M` and {lean}`M'`, the components of morphisms
+$`f : M \to M'` and $`g : M' \to M`, and those of a homotopy {lean}`H` between $`g \circ f` and the
+identity of {lean}`M` vanish from arity {lean}`K` on. Then
+$`T_g \circ T_f + id = \partial \circ T_H + T_H \circ \partial` on row vectors, whatever the type
+$`D` structure; see
+{name}`TauCeti.TypeDStructure.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded`. -/
 theorem typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero [CharP R 2]
     (N : TypeDStructure d ι X) {f : UngradedAInfinityRightModuleHom Mm Mm'}
     {g : UngradedAInfinityRightModuleHom Mm' Mm}
@@ -207,10 +223,10 @@ variable [CharP R 2] (hMm : Mm.IsStrictlyUnital ι) (hMm' : Mm'.IsStrictlyUnital
   {g : UngradedAInfinityRightModuleHom Mm' Mm}
 
 variable (N) in
-/-- The map `T_f : M ⊗ N → M' ⊗ N` induced on the box tensor products over the idempotents by a
-strictly unital morphism `f` of strictly unital modules, when the idempotents are cycles: the
-restriction of `TauCeti.TypeDStructure.typeABoxMapOfHom`
-(`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`). -/
+/-- The map $`T_f : M \otimes N \to M' \otimes N` induced on the box tensor products over the
+idempotents by a strictly unital morphism {lean}`f` of strictly unital modules, when the idempotents
+are cycles: the restriction of {name}`TauCeti.TypeDStructure.typeABoxMapOfHom`
+({name}`TauCeti.TypeDStructure.typeABoxMapOfHom_mem_typeABoxTensor`). -/
 noncomputable def typeABoxTensorMapOfHom (hf : f.IsStrictlyUnital ι) :
     N.typeABoxTensor Mm →ₗ[R] N.typeABoxTensor Mm' :=
   (N.typeABoxMapOfHom f).restrict fun _ hφ =>
@@ -221,7 +237,7 @@ theorem coe_typeABoxTensorMapOfHom_apply (hf : f.IsStrictlyUnital ι) (φ : N.ty
     (N.typeABoxTensorMapOfHom hMm hMm' hι hf φ : X → M') = N.typeABoxMapOfHom f φ :=
   (rfl)
 
-/-- `T_f` commutes with the box tensor differentials over the idempotents when it does so on all
+/-- $`T_f` commutes with the box tensor differentials over the idempotents when it does so on all
 row vectors. -/
 private theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_forall
     (hf : f.IsStrictlyUnital ι)
@@ -234,9 +250,9 @@ private theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_forall
       coe_typeABoxTensorDifferential_apply]
     exact (h φ).symm
 
-/-- **A strictly unital morphism induces a chain map of box tensor products over the
-idempotents**, for a bounded type `D` structure: `T_f ∘ ∂ = ∂' ∘ T_f` on `M ⊗ N`, whatever the
-operations of the modules. -/
+/-- *A strictly unital morphism induces a chain map of box tensor products over the idempotents*,
+for a bounded type $`D` structure: $`T_f \circ \partial = \partial' \circ T_f` on $`M \otimes N`,
+whatever the operations of the modules. -/
 theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_isBounded (hN : N.IsBounded)
     (hf : f.IsStrictlyUnital ι) :
     N.typeABoxTensorMapOfHom hMm hMm' hι hf ∘ₗ N.typeABoxTensorDifferential hMm hι =
@@ -244,9 +260,10 @@ theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_isBounded (hN 
   typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_forall hMm hMm' hι hf
     (N.typeABoxDifferential_typeABoxMapOfHom_of_isBounded f hN)
 
-/-- **A strictly unital morphism of bounded modules induces a chain map of box tensor products
-over the idempotents**: if the operations of `M` and `M'` and the components of `f` vanish from
-arity `K` on, then `T_f ∘ ∂ = ∂' ∘ T_f` on `M ⊗ N`, whatever the type `D` structure. -/
+/-- *A strictly unital morphism of bounded modules induces a chain map of box tensor products over
+the idempotents*: if the operations of {lean}`M` and {lean}`M'` and the components of {lean}`f`
+vanish from arity {lean}`K` on, then $`T_f \circ \partial = \partial' \circ T_f` on $`M \otimes N`,
+whatever the type $`D` structure. -/
 theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_act_eq_zero {K : ℕ}
     (hM : ∀ n, K ≤ n → Mm.act n = 0) (hM' : ∀ n, K ≤ n → Mm'.act n = 0)
     (hf : f.IsStrictlyUnital ι) (hfK : ∀ n, K ≤ n → f.map n = 0) :
@@ -255,8 +272,9 @@ theorem typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_act_eq_zero {K
   typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_forall hMm hMm' hι hf
     (N.typeABoxDifferential_typeABoxMapOfHom_of_act_eq_zero f hM hM' hfK)
 
-/-- The restriction of `T_H` to `M ⊗ N` is a chain homotopy between `T_g ∘ T_f` and the identity
-of `M ⊗ N` when the identity `T_g ∘ T_f + id = ∂ ∘ T_H + T_H ∘ ∂` holds on all row vectors. -/
+/-- The restriction of $`T_H` to $`M \otimes N` is a chain homotopy between $`T_g \circ T_f` and the
+identity of $`M \otimes N` when the identity
+$`T_g \circ T_f + id = \partial \circ T_H + T_H \circ \partial` holds on all row vectors. -/
 private theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_forall
     (hf : f.IsStrictlyUnital ι) (hg : g.IsStrictlyUnital ι)
     {H : UngradedAInfinityRightModuleHom.Homotopy (g.comp f)
@@ -277,10 +295,11 @@ private theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id
     coe_typeABoxTensorDifferential_apply, LinearMap.coe_restrict_apply]
   rw [sub_eq_add_neg, neg_eq_self_of_charTwo R (φ : X → M), h]
 
-/-- **Homotopy invariance of the box tensor product over the idempotents in the type `A` module,
-for a bounded type `D` structure.** If `H` is a strictly unital homotopy between the composite of
-strictly unital morphisms `f : M → M'` and `g : M' → M` and the identity of `M`, then
-`T_g ∘ T_f` is chain homotopic to the identity of `M ⊗ N`, by the restriction of `T_H`. -/
+/-- *Homotopy invariance of the box tensor product over the idempotents in the type {lean}`A`
+module, for a bounded type $`D` structure.* If {lean}`H` is a strictly unital homotopy between the
+composite of strictly unital morphisms $`f : M \to M'` and $`g : M' \to M` and the identity of
+{lean}`M`, then $`T_g \circ T_f` is chain homotopic to the identity of $`M \otimes N`, by the
+restriction of $`T_H`. -/
 theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBounded
     (hN : N.IsBounded) (hf : f.IsStrictlyUnital ι) (hg : g.IsStrictlyUnital ι)
     {H : UngradedAInfinityRightModuleHom.Homotopy (g.comp f)
@@ -292,11 +311,12 @@ theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBo
   exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_forall hMm hMm' hι hf hg hH
     (N.typeABoxMapOfHom_typeABoxMapOfHom_add_of_isBounded hN H)
 
-/-- **Homotopy invariance of the box tensor product over the idempotents, for bounded type `A`
-modules.** If the operations of `M` and `M'`, the components of strictly unital morphisms
-`f : M → M'` and `g : M' → M` and those of a strictly unital homotopy `H` between `g ∘ f` and the
-identity of `M` vanish from arity `K` on, then `T_g ∘ T_f` is chain homotopic to the identity of
-`M ⊗ N`, by the restriction of `T_H`, whatever the type `D` structure. -/
+/-- *Homotopy invariance of the box tensor product over the idempotents, for bounded type {lean}`A`
+modules.* If the operations of {lean}`M` and {lean}`M'`, the components of strictly unital morphisms
+$`f : M \to M'` and $`g : M' \to M` and those of a strictly unital homotopy {lean}`H` between
+$`g \circ f` and the identity of {lean}`M` vanish from arity {lean}`K` on, then $`T_g \circ T_f` is
+chain homotopic to the identity of $`M \otimes N`, by the restriction of $`T_H`, whatever the type
+$`D` structure. -/
 theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_eq_zero {K : ℕ}
     (hM : ∀ n, K ≤ n → Mm.act n = 0) (hM' : ∀ n, K ≤ n → Mm'.act n = 0)
     (hf : f.IsStrictlyUnital ι) (hfK : ∀ n, K ≤ n → f.map n = 0) (hg : g.IsStrictlyUnital ι)
@@ -312,13 +332,14 @@ theorem exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_
     (N.typeABoxMapOfHom_typeABoxMapOfHom_add_of_act_eq_zero H hM hM' hfK hgK hHK)
 
 variable (N) in
-/-- **Homotopy equivalent type `A` modules have isomorphic box tensor homologies with a bounded
-type `D` structure.** Over a ring of characteristic two, with idempotents that are cycles, let
-`f : M → M'` and `g : M' → M` be strictly unital morphisms of strictly unital modules, with
-strictly unital homotopies `H` between `g ∘ f` and the identity of `M` and `H'` between `f ∘ g`
-and the identity of `M'`. If the iterates `δⁿ` of `N` vanish for all large `n`, then `T_f` and
-`T_g` induce mutually inverse isomorphisms between the homologies of `M ⊗ N` and `M' ⊗ N`, the
-class of `φ` going to the class of `T_f φ`. -/
+/-- *Homotopy equivalent type {lean}`A` modules have isomorphic box tensor homologies with a bounded
+type $`D` structure.* Over a ring of characteristic two, with idempotents that are cycles, let
+$`f : M \to M'` and $`g : M' \to M` be strictly unital morphisms of strictly unital modules, with
+strictly unital homotopies {lean}`H` between $`g \circ f` and the identity of {lean}`M` and
+{lean}`H'` between $`f \circ g` and the identity of {lean}`M'`. If the iterates $`\delta^n` of
+{lean}`N` vanish for all large $`n`, then $`T_f` and $`T_g` induce mutually inverse isomorphisms
+between the homologies of $`M \otimes N` and $`M' \otimes N`, the class of $`\varphi` going to the
+class of $`T_f \varphi`. -/
 noncomputable def typeABoxTensorHomologyEquivOfHomOfIsBounded (hN : N.IsBounded)
     (hf : f.IsStrictlyUnital ι) (hg : g.IsStrictlyUnital ι)
     {H : UngradedAInfinityRightModuleHom.Homotopy (g.comp f)
@@ -338,8 +359,8 @@ noncomputable def typeABoxTensorHomologyEquivOfHomOfIsBounded (hN : N.IsBounded)
     (exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_isBounded hMm' hMm hι hN
       hg hf hH')
 
-/-- The isomorphism of box tensor homologies with a bounded type `D` structure induced by a
-homotopy equivalence of type `A` modules is the map induced on homology by `T_f`. -/
+/-- The isomorphism of box tensor homologies with a bounded type $`D` structure induced by a
+homotopy equivalence of type {lean}`A` modules is the map induced on homology by $`T_f`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquivOfHomOfIsBounded (hN : N.IsBounded)
     (hf : f.IsStrictlyUnital ι) (hg : g.IsStrictlyUnital ι)
@@ -352,8 +373,9 @@ theorem coe_typeABoxTensorHomologyEquivOfHomOfIsBounded (hN : N.IsBounded)
         (typeABoxTensorMapOfHom_comp_typeABoxTensorDifferential_of_isBounded hMm hMm' hι hN hf) :=
   funext fun c => LinearMap.homologyEquivOfHomotopy_apply _ _ _ _ _ _ _ _ c
 
-/-- The inverse of the isomorphism of box tensor homologies with a bounded type `D` structure
-induced by a homotopy equivalence of type `A` modules is the map induced on homology by `T_g`. -/
+/-- The inverse of the isomorphism of box tensor homologies with a bounded type $`D` structure
+induced by a homotopy equivalence of type {lean}`A` modules is the map induced on homology by
+$`T_g`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquivOfHomOfIsBounded_symm (hN : N.IsBounded)
     (hf : f.IsStrictlyUnital ι) (hg : g.IsStrictlyUnital ι)
@@ -367,14 +389,15 @@ theorem coe_typeABoxTensorHomologyEquivOfHomOfIsBounded_symm (hN : N.IsBounded)
   funext fun c => LinearMap.homologyEquivOfHomotopy_symm_apply _ _ _ _ _ _ _ _ c
 
 variable (N) in
-/-- **Homotopy equivalent bounded type `A` modules have isomorphic box tensor homologies.** Over a
-ring of characteristic two, with idempotents that are cycles, let `f : M → M'` and `g : M' → M` be
-strictly unital morphisms of strictly unital modules, with strictly unital homotopies `H` between
-`g ∘ f` and the identity of `M` and `H'` between `f ∘ g` and the identity of `M'`. If the
-operations of `M` and `M'` and the components of `f`, `g`, `H` and `H'` vanish from arity `K` on,
-then for every type `D` structure `N`, bounded or not, `T_f` and `T_g` induce mutually inverse
-isomorphisms between the homologies of `M ⊗ N` and `M' ⊗ N`, the class of `φ` going to the class
-of `T_f φ`. -/
+/-- *Homotopy equivalent bounded type {lean}`A` modules have isomorphic box tensor homologies.* Over
+a ring of characteristic two, with idempotents that are cycles, let $`f : M \to M'` and
+$`g : M' \to M` be strictly unital morphisms of strictly unital modules, with strictly unital
+homotopies {lean}`H` between $`g \circ f` and the identity of {lean}`M` and {lean}`H'` between
+$`f \circ g` and the identity of {lean}`M'`. If the operations of {lean}`M` and {lean}`M'` and the
+components of {lean}`f`, {lean}`g`, {lean}`H` and {lean}`H'` vanish from arity {lean}`K` on, then
+for every type $`D` structure {lean}`N`, bounded or not, $`T_f` and $`T_g` induce mutually inverse
+isomorphisms between the homologies of $`M \otimes N` and $`M' \otimes N`, the class of $`\varphi`
+going to the class of $`T_f \varphi`. -/
 noncomputable def typeABoxTensorHomologyEquivOfHom {K : ℕ} (hM : ∀ n, K ≤ n → Mm.act n = 0)
     (hM' : ∀ n, K ≤ n → Mm'.act n = 0) (hf : f.IsStrictlyUnital ι)
     (hfK : ∀ n, K ≤ n → f.map n = 0) (hg : g.IsStrictlyUnital ι) (hgK : ∀ n, K ≤ n → g.map n = 0)
@@ -399,8 +422,8 @@ noncomputable def typeABoxTensorHomologyEquivOfHom {K : ℕ} (hM : ∀ n, K ≤ 
     (exists_typeABoxTensorMapOfHom_comp_typeABoxTensorMapOfHom_sub_id_of_act_eq_zero hMm' hMm hι
       hM' hM hg hgK hf hfK hH' hH'K)
 
-/-- The isomorphism of box tensor homologies induced by a homotopy equivalence of bounded type `A`
-modules is the map induced on homology by `T_f`. -/
+/-- The isomorphism of box tensor homologies induced by a homotopy equivalence of bounded type
+{lean}`A` modules is the map induced on homology by $`T_f`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquivOfHom {K : ℕ} (hM : ∀ n, K ≤ n → Mm.act n = 0)
     (hM' : ∀ n, K ≤ n → Mm'.act n = 0) (hf : f.IsStrictlyUnital ι)
@@ -418,7 +441,7 @@ theorem coe_typeABoxTensorHomologyEquivOfHom {K : ℕ} (hM : ∀ n, K ≤ n → 
   funext fun c => LinearMap.homologyEquivOfHomotopy_apply _ _ _ _ _ _ _ _ c
 
 /-- The inverse of the isomorphism of box tensor homologies induced by a homotopy equivalence of
-bounded type `A` modules is the map induced on homology by `T_g`. -/
+bounded type {lean}`A` modules is the map induced on homology by $`T_g`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquivOfHom_symm {K : ℕ} (hM : ∀ n, K ≤ n → Mm.act n = 0)
     (hM' : ∀ n, K ≤ n → Mm'.act n = 0) (hf : f.IsStrictlyUnital ι)

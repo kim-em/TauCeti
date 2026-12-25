@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Logic.Propositional.UnitResolution
 
+set_option doc.verso true
+
 /-!
 # Reverse unit propagation
 
@@ -23,10 +25,10 @@ to input derivations with no distinctness restriction on the resolved variables.
 ## References
 
 * P. Beame, H. Kautz and A. Sabharwal, *Towards understanding and harnessing the potential of
-  clause learning*, J. Artificial Intelligence Res. **22** (2004), 319–351, Proposition 3.
+  clause learning*, J. Artificial Intelligence Res. *22* (2004), 319–351, Proposition 3.
 * N. Wetzler, M. J. H. Heule and W. A. Hunt Jr., *DRAT-trim: efficient checking and trimming
   using expressive clausal proofs*, SAT 2014, Section 2.
-* M. Järvisalo, M. J. H. Heule and A. Biere, *Inprocessing rules*, IJCAR 2012, Section 3.1.
+* M. Järvisalo, M. J. H. Heule and A. Biere, _Inprocessing rules_, IJCAR 2012, Section 3.1.
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace TauCeti.Propositional
 variable {V : Type*} [DecidableEq V]
 
 /-- The reverse unit propagation property: the empty clause is unit derivable after adding
-the unit clauses negating the literals of `C` to `S`. -/
+the unit clauses negating the literals of {lean}`C` to {lean}`S`. -/
 def IsRUP (S : Set (Clause V)) (C : Clause V) : Prop :=
   UnitDerivable (S ∪ (fun l ↦ ({l.negate} : Clause V)) '' (C : Set (Literal V))) ∅
 
@@ -98,16 +100,17 @@ theorem IsRUP.resolve (hD : IsRUP S D) (hC : UnitDerivable S C) (l : Literal V) 
     · exact unitDerivable_negate_of_mem (mem_resolve.mpr (.inr ⟨he, hk⟩))
   · exact hC.isRUP.mono_right (subset_resolve_of_subset_left (Finset.Subset.refl _) hl)
 
-/-- Every clause input-derivable from a reverse unit propagation clause over `S` has
-the reverse unit propagation property over `S` (cf. Beame, Kautz and Sabharwal, Proposition 3). -/
+/-- Every clause input-derivable from a reverse unit propagation clause over {lean}`S` has the
+reverse unit propagation property over {lean}`S` (cf. Beame, Kautz and Sabharwal, Proposition 3). -/
 theorem InputDerivable.isRUP {E : Clause V} (h : InputDerivable S D E) (hD : IsRUP S D) :
     IsRUP S E := by
   induction h with
   | refl => exact hD
   | resolve _ hR _ _ ih => exact ih.resolve (.of_mem hR) _
 
-/-- A member `C` of a resolution derivation from `S` has the reverse unit propagation property
-with respect to `S` together with the members that come after `C` in the list. -/
+/-- A member {lean}`C` of a resolution derivation from {lean}`S` has the reverse unit propagation
+property with respect to {lean}`S` together with the members that come after {lean}`C` in the list.
+-/
 theorem IsDerivation.isRUP {L₁ L₂ : List (Clause V)}
     (h : IsDerivation S (L₁ ++ C :: L₂)) : IsRUP (S ∪ {E | E ∈ L₂}) C := by
   induction L₁ with

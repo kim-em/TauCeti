@@ -16,70 +16,75 @@ import TauCeti.GroupTheory.Perm.ProdCongr
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Count
 import TauCeti.KnotTheory.Grid.StateCardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multi-pointed Heegaard diagram of a grid diagram
 
-An `n × n` grid diagram `G` on the torus `ℝ² / ℤ²` is a Heegaard diagram of genus one with `n`
-`α`-curves, the horizontal grid circles, `n` `β`-curves, the vertical grid circles, and `2n`
-basepoints, the `O`-markings (the `w` basepoints) and the `X`-markings (the `z` basepoints). This
-file records it as abstract region incidence data, `TauCeti.GridDiagram.heegaardRegionSystem`,
-and compares the Heegaard Floer notions of `TauCeti.HeegaardRegionSystem` with the combinatorial
-notions of grid homology.
+An $`n \times n` grid diagram $`G` on the torus $`\mathbb{R}^2 / \mathbb{Z}^2` is a Heegaard diagram
+of genus one with $`n` $`\alpha`-curves, the horizontal grid circles, $`n` $`\beta`-curves, the
+vertical grid circles, and $`2n` basepoints, the $`O`-markings (the $`w` basepoints) and the
+$`X`-markings (the $`z` basepoints). This file records it as abstract region incidence data,
+{forward}`TauCeti.GridDiagram.heegaardRegionSystem`, and compares the Heegaard Floer notions of
+{name}`TauCeti.HeegaardRegionSystem` with the combinatorial notions of grid homology.
 
-The intersection points and the regions are both indexed by `Fin n × Fin n`: the point `(c, r)`
-is where the vertical circle `c` meets the horizontal circle `r`, and the region `(c, r)` is the
-square whose lower-left corner is that point, the convention of `TauCeti.GridDiagram.OSet` and
-`TauCeti.GridRectangle.coveredSquares`. The horizontal circles are oriented to the right and the
-vertical circles upwards, so the square above the arc of the horizontal circle starting at
-`(c, r)` is on its left and the square to the right of the arc of the vertical circle starting at
-`(c, r)` is on its right. Every region is a square, a disk with a corner at each of the four grid
-points around it. With Euler characteristic `1` for every region the four quarter corners cancel
-it, and the Euler measure of every domain is `0`
-(`TauCeti.GridDiagram.heegaardRegionSystem_eulerMeasure_const_one_eq_zero`).
+The intersection points and the regions are both indexed by {forward_lean}`Fin n × Fin n`: the point
+$`(c, r)` is where the vertical circle $`c` meets the horizontal circle $`r`, and the region
+$`(c, r)` is the square whose lower-left corner is that point, the convention of
+{name}`TauCeti.GridDiagram.OSet` and {name}`TauCeti.GridRectangle.coveredSquares`. The horizontal
+circles are oriented to the right and the vertical circles upwards, so the square above the arc of
+the horizontal circle starting at $`(c, r)` is on its left and the square to the right of the arc of
+the vertical circle starting at $`(c, r)` is on its right. Every region is a square, a disk with a
+corner at each of the four grid points around it. With Euler characteristic $`1` for every region
+the four quarter corners cancel it, and the Euler measure of every domain is $`0`
+({forward}`TauCeti.GridDiagram.heegaardRegionSystem_eulerMeasure_const_one_eq_zero`).
 
-* **Generators.** A generator, one intersection point on each horizontal and each vertical
-  circle, is a grid state (`TauCeti.GridDiagram.gridStateEquivGenerator`).
-* **Rectangles.** The domain of a toroidal rectangle (`TauCeti.GridRectangle.domain`) has
-  multiplicity one on the squares it covers, and distinct rectangles from `x` to `y` have
-  distinct domains (`TauCeti.GridRectangleBetween.toGridRectangle_domain_injective`). Its
-  boundary turns at the four corners of the rectangle, so the domain of an oriented rectangle
-  from `x` to `y` is a domain from `x` to `y` (`TauCeti.GridDiagram.isDomainBetween_domain`).
-  Across a horizontal or vertical circle its multiplicity jumps only at the sides of the
-  rectangle (`TauCeti.GridDiagram.alphaBoundary_domain`,
-  `TauCeti.GridDiagram.betaBoundary_domain`).
-* **Maslov index.** The point measure of a rectangle is `1` at an interior grid point, `1 / 2` on
-  a side and `1 / 4` at a corner. Lipshitz's formula therefore gives the domain of a rectangle
-  from `x` to `y` the Maslov index `1 + 2 #(x ∩ Int(r))`
-  (`TauCeti.GridDiagram.maslovIndex_domain`), which is `1` exactly when the rectangle is empty
-  (`TauCeti.GridDiagram.maslovIndex_domain_eq_one_iff`).
-* **Gradings.** The basepoint multiplicities of a rectangle are its numbers of `O`- and
-  `X`-markings (`TauCeti.GridDiagram.sum_domain_basepoint_inl`,
-  `TauCeti.GridDiagram.sum_domain_basepoint_inr`). With the grading formulas of
-  `TauCeti.KnotTheory.Grid.Grading.MarkingCount`, the Heegaard Floer gradings
-  `μ(D) - 2 n_O(D)`, `μ(D) - 2 n_X(D)` and `n_X(D) - n_O(D)` of a rectangle from `x` to `y` are the
-  differences `M_O(x) - M_O(y)`, `M_X(x) - M_X(y)` and `A(x) - A(y)` of the grid gradings
-  (`TauCeti.GridDiagram.maslovIndex_domain_sub_two_mul_sum_basepoint_inl`,
-  `TauCeti.GridDiagram.maslovIndex_domain_sub_two_mul_sum_basepoint_inr`,
-  `TauCeti.GridDiagram.sum_domain_basepoint_inr_sub_sum_domain_basepoint_inl`).
-* **The hat differential.** The domain of an empty rectangle which covers no marking, a
+* *Generators.* A generator, one intersection point on each horizontal and each vertical
+  circle, is a grid state ({forward}`TauCeti.GridDiagram.gridStateEquivGenerator`).
+* *Rectangles.* The domain of a toroidal rectangle ({forward}`TauCeti.GridRectangle.domain`) has
+  multiplicity one on the squares it covers, and distinct rectangles from $`x` to $`y` have distinct
+  domains ({forward}`TauCeti.GridRectangleBetween.toGridRectangle_domain_injective`). Its boundary
+  turns at the four corners of the rectangle, so the domain of an oriented rectangle from $`x` to
+  $`y` is a domain from $`x` to $`y` ({forward}`TauCeti.GridDiagram.isDomainBetween_domain`). Across
+  a horizontal or vertical circle its multiplicity jumps only at the sides of the rectangle
+  ({forward}`TauCeti.GridDiagram.alphaBoundary_domain`,
+  {forward}`TauCeti.GridDiagram.betaBoundary_domain`).
+* *Maslov index.* The point measure of a rectangle is $`1` at an interior grid point, $`1 / 2` on a
+  side and $`1 / 4` at a corner. Lipshitz's formula therefore gives the domain of a rectangle from
+  $`x` to $`y` the Maslov index $`1 + 2 \#(x \cap \operatorname{Int}(r))`
+  ({forward}`TauCeti.GridDiagram.maslovIndex_domain`), which is $`1` exactly when the rectangle is
+  empty ({forward}`TauCeti.GridDiagram.maslovIndex_domain_eq_one_iff`).
+* *Gradings.* The basepoint multiplicities of a rectangle are its numbers of $`O`- and $`X`-markings
+  ({forward}`TauCeti.GridDiagram.sum_domain_basepoint_inl`,
+  {forward}`TauCeti.GridDiagram.sum_domain_basepoint_inr`). With the grading formulas of
+  {module}`TauCeti.KnotTheory.Grid.Grading.MarkingCount`, the Heegaard Floer gradings
+  $`\mu(D) - 2 n_O(D)`, $`\mu(D) - 2 n_X(D)` and $`n_X(D) - n_O(D)` of a rectangle from $`x` to $`y`
+  are the differences $`M_O(x) - M_O(y)`, $`M_X(x) - M_X(y)` and $`A(x) - A(y)` of the grid gradings
+  ({forward}`TauCeti.GridDiagram.maslovIndex_domain_sub_two_mul_sum_basepoint_inl`,
+  {forward}`TauCeti.GridDiagram.maslovIndex_domain_sub_two_mul_sum_basepoint_inr`,
+  {forward}`TauCeti.GridDiagram.sum_domain_basepoint_inr_sub_sum_domain_basepoint_inl`).
+* *The hat differential.* The domain of an empty rectangle which covers no marking, a
   rectangle counted by the fully blocked grid complex, is one of the domains counted by the hat
-  differential of the multi-pointed diagram (`TauCeti.GridDiagram.domain_mem_hatDomains`).
+  differential of the multi-pointed diagram ({forward}`TauCeti.GridDiagram.domain_mem_hatDomains`).
 
-The converse, that every nonnegative domain of Maslov index one is the domain of an empty
-rectangle, is `TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq` in
-`TauCeti.LowDimTopology.Heegaard.Grid.Hat.Differential`. The grading formulas hold for every
-domain, not only for rectangles, by `TauCeti.LowDimTopology.Heegaard.Grid.Grading`.
+The converse, that every nonnegative domain of Maslov index one is the domain of an empty rectangle,
+is
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Grid.Hat.Differential")}`TauCeti.GridDiagram.exists_gridRectangleBetween_isEmpty_domain_eq`
+in {module -checked}`TauCeti.LowDimTopology.Heegaard.Grid.Hat.Differential`. The grading formulas
+hold for every domain, not only for rectangles, by
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Grid.Grading`.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), where
-  a grid diagram is viewed as a multi-pointed Heegaard diagram of `S³` and its index-one domains
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), where
+  a grid diagram is viewed as a multi-pointed Heegaard diagram of $`S^3` and its index-one domains
   are identified with empty rectangles.
-* P. Ozsváth, A. Stipsicz and Z. Szabó, *Grid Homology for Knots and Links*, Mathematical
-  Surveys and Monographs **208**, AMS, 2015, Chapter 4, for rectangles and the grid gradings.
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* P. Ozsváth, A. Stipsicz and Z. Szabó, _Grid Homology for Knots and Links_, Mathematical
+  Surveys and Monographs *208*, AMS, 2015, Chapter 4, for rectangles and the grid gradings.
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4, for the index formula.
 -/
 
@@ -122,8 +127,8 @@ namespace GridRectangleBetween
 
 variable {x y : GridState n}
 
-/-- **Distinct rectangles from `x` to `y` have distinct domains.** The two rectangles from `x` to
-`y` with the same side columns cover the complementary arcs of columns. -/
+/-- *Distinct rectangles from {lean}`x` to {lean}`y` have distinct domains.* The two rectangles from
+{lean}`x` to {lean}`y` with the same side columns cover the complementary arcs of columns. -/
 theorem toGridRectangle_domain_injective :
     Function.Injective fun R : GridRectangleBetween x y => R.toGridRectangle.domain := by
   intro R S h
@@ -148,11 +153,11 @@ section RegionSystem
 variable [NeZero n] (G : GridDiagram n)
 
 /-- The multi-pointed genus-one Heegaard diagram of a grid diagram, as region incidence data. The
-`α`-curves are the horizontal grid circles, oriented to the right, and the `β`-curves the
-vertical grid circles, oriented upwards. The intersection point `(c, r)` lies on the vertical
-circle `c` and the horizontal circle `r`, and the region `(c, r)` is the square whose lower-left
-corner is that point. The basepoints `Sum.inl c` and `Sum.inr c` are the `O`- and `X`-markings in
-the column of squares `c`. -/
+$`\alpha`-curves are the horizontal grid circles, oriented to the right, and the $`\beta`-curves the
+vertical grid circles, oriented upwards. The intersection point $`(c, r)` lies on the vertical
+circle $`c` and the horizontal circle $`r`, and the region $`(c, r)` is the square whose lower-left
+corner is that point. The basepoints {forward_lean}`Sum.inl c` and {forward_lean}`Sum.inr c` are the
+{name}`O`- and {name}`X`-markings in the column of squares $`c`. -/
 def heegaardRegionSystem :
     HeegaardRegionSystem n (Fin n × Fin n) (Fin n × Fin n) (Fin n ⊕ Fin n) where
   pointFintype := inferInstance
@@ -237,7 +242,7 @@ theorem heegaardRegionSystem_basepoint_inr (c : Fin n) :
   (rfl)
 
 /-- Every region of a grid diagram is a square, so the Euler measure vanishes when every region
-has Euler characteristic `1`. -/
+has Euler characteristic $`1`. -/
 @[simp]
 theorem heegaardRegionSystem_eulerMeasure_const_one_eq_zero :
     G.heegaardRegionSystem.eulerMeasure 1 = 0 := by
@@ -261,10 +266,10 @@ section Generators
 
 variable [NeZero n] (G : GridDiagram n)
 
-/-- The grid states of a grid diagram are the generators of its Heegaard diagram: the state `x`
-occupies the intersection point `(c, x c)` of the vertical circle `c` with the horizontal circle
-`x c`, and the generator matches the horizontal circle `r` with the vertical circle
-`x⁻¹ r`. -/
+/-- The grid states of a grid diagram are the generators of its Heegaard diagram: the state $`x`
+occupies the intersection point $`(c, x(c))` of the vertical circle $`c` with the horizontal circle
+$`x(c)`, and the generator matches the horizontal circle $`r` with the vertical circle
+$`x^{-1} r`. -/
 def gridStateEquivGenerator : GridState n ≃ G.heegaardRegionSystem.Generator where
   toFun x := ⟨x.toPerm.symm, fun i => ⟨(x.toPerm.symm i, i), rfl, rfl⟩⟩
   invFun g := ⟨g.1.symm⟩
@@ -273,13 +278,14 @@ def gridStateEquivGenerator : GridState n ≃ G.heegaardRegionSystem.Generator w
     rw [HeegaardIntersectionSystem.point_apply, HeegaardIntersectionSystem.point_apply]
     exact Prod.ext (g.2 i).property.2.symm (g.2 i).property.1.symm
 
-/-- The Heegaard diagram of an `n × n` grid diagram has `n!` generators, one for each grid
+/-- The Heegaard diagram of an $`n \times n` grid diagram has $`n!` generators, one for each grid
 state. -/
 @[simp]
 theorem card_generator : Fintype.card G.heegaardRegionSystem.Generator = n.factorial := by
   rw [← Fintype.card_congr G.gridStateEquivGenerator, GridState.card]
 
-/-- The generator of a grid state chooses the point `(x⁻¹ r, r)` on the horizontal circle `r`. -/
+/-- The generator of a grid state chooses the point $`(x^{-1} r, r)` on the horizontal circle $`r`.
+-/
 @[simp 1100]
 theorem point_gridStateEquivGenerator (x : GridState n) (i : Fin n) :
     G.heegaardRegionSystem.point (G.gridStateEquivGenerator x) i = (x.toPerm.symm i, i) :=
@@ -292,8 +298,8 @@ theorem gridStateEquivGenerator_symm_toPerm (g : G.heegaardRegionSystem.Generato
     (G.gridStateEquivGenerator.symm g).toPerm = (G.heegaardRegionSystem.betaEquiv g).symm := by
   simp [gridStateEquivGenerator, HeegaardIntersectionSystem.betaEquiv_eq_fst]
 
-/-- The generator of a grid state matches the horizontal circle `r` with the vertical circle
-`x⁻¹ r`. -/
+/-- The generator of a grid state matches the horizontal circle $`r` with the vertical circle
+$`x^{-1} r`. -/
 @[simp]
 theorem betaEquiv_gridStateEquivGenerator (x : GridState n) :
     G.heegaardRegionSystem.betaEquiv (G.gridStateEquivGenerator x) = x.toPerm.symm :=
@@ -301,7 +307,7 @@ theorem betaEquiv_gridStateEquivGenerator (x : GridState n) :
     rw [HeegaardIntersectionSystem.betaEquiv_apply, point_gridStateEquivGenerator,
       heegaardRegionSystem_beta]
 
-/-- The `0`-chain of the generator of a grid state is the indicator of its occupied grid
+/-- The $`0`-chain of the generator of a grid state is the indicator of its occupied grid
 points. -/
 @[simp 1100]
 theorem generatorChain_gridStateEquivGenerator (x : GridState n) (p : Fin n × Fin n) :
@@ -331,8 +337,10 @@ section Rectangles
 
 variable [NeZero n] (G : GridDiagram n)
 
-/-- The `α`-part of the boundary of the domain of a rectangle turns at its four corners: as a
-`0`-chain it is `(right, bottom) - (right, top) - (left, bottom) + (left, top)`. -/
+/-- The $`\alpha`-part of the boundary of the domain of a rectangle turns at its four corners: as a
+$`0`-chain it is
+{forward_lean (ns := TauCeti.GridRectangle)}`(right, bottom) - (right, top) - (left, bottom) + (left, top)`.
+-/
 theorem alphaArcBoundary_alphaBoundary_domain (R : GridRectangle n) (q : Fin n × Fin n) :
     G.heegaardRegionSystem.alphaArcBoundary (G.heegaardRegionSystem.alphaBoundary R.domain) q =
       ((if q.1 = R.right then 1 else 0) - if q.1 = R.left then 1 else 0) *
@@ -349,8 +357,10 @@ theorem alphaArcBoundary_alphaBoundary_domain (R : GridRectangle n) (q : Fin n �
       ((if r ∈ Grid.cIco R.bottom R.top then 1 else 0 : ℤ) -
         if (finRotate n).symm r ∈ Grid.cIco R.bottom R.top then 1 else 0) * hc
 
-/-- The `β`-part of the boundary of the domain of a rectangle turns at its four corners: as a
-`0`-chain it is `(right, top) - (right, bottom) - (left, top) + (left, bottom)`. -/
+/-- The $`\beta`-part of the boundary of the domain of a rectangle turns at its four corners: as a
+$`0`-chain it is
+{forward_lean (ns := TauCeti.GridRectangle)}`(right, top) - (right, bottom) - (left, top) + (left, bottom)`.
+-/
 theorem betaArcBoundary_betaBoundary_domain (R : GridRectangle n) (q : Fin n × Fin n) :
     G.heegaardRegionSystem.betaArcBoundary (G.heegaardRegionSystem.betaBoundary R.domain) q =
       ((if q.1 = R.right then 1 else 0) - if q.1 = R.left then 1 else 0) *
@@ -367,8 +377,9 @@ theorem betaArcBoundary_betaBoundary_domain (R : GridRectangle n) (q : Fin n × 
       ((if r ∈ Grid.cIco R.bottom R.top then 1 else 0 : ℤ) -
         if (finRotate n).symm r ∈ Grid.cIco R.bottom R.top then 1 else 0) * hc
 
-/-- The `α`-boundary of the domain of a rectangle: going up across the horizontal circle `r` in a
-covered column enters the rectangle at its bottom side and leaves it at its top side. -/
+/-- The $`\alpha`-boundary of the domain of a rectangle: going up across the horizontal circle
+{lean}`r` in a covered column enters the rectangle at its bottom side and leaves it at its top side.
+-/
 theorem alphaBoundary_domain (R : GridRectangle n) (c r : Fin n) :
     G.heegaardRegionSystem.alphaBoundary R.domain (c, r) =
       (if c ∈ Grid.cIco R.left R.right then 1 else 0) *
@@ -379,8 +390,8 @@ theorem alphaBoundary_domain (R : GridRectangle n) (c r : Fin n) :
     heegaardRegionSystem_alphaRight, GridRectangle.domain_apply_mk]
   linear_combination (if c ∈ Grid.cIco R.left R.right then 1 else 0 : ℤ) * h
 
-/-- The `β`-boundary of the domain of a rectangle: going left across the vertical circle `c` in a
-covered row enters the rectangle at its right side and leaves it at its left side. -/
+/-- The $`\beta`-boundary of the domain of a rectangle: going left across the vertical circle
+{lean}`c` in a covered row enters the rectangle at its right side and leaves it at its left side. -/
 theorem betaBoundary_domain (R : GridRectangle n) (c r : Fin n) :
     G.heegaardRegionSystem.betaBoundary R.domain (c, r) =
       (if r ∈ Grid.cIco R.bottom R.top then 1 else 0) *
@@ -393,8 +404,8 @@ theorem betaBoundary_domain (R : GridRectangle n) (c r : Fin n) :
 
 variable {x y : GridState n}
 
-/-- The domain of an oriented rectangle from `x` to `y` is a domain from the generator of `x` to
-the generator of `y`. -/
+/-- The domain of an oriented rectangle from {lean}`x` to {lean}`y` is a domain from the generator
+of {lean}`x` to the generator of {lean}`y`. -/
 theorem isDomainBetween_domain (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.IsDomainBetween (G.gridStateEquivGenerator x)
       (G.gridStateEquivGenerator y) R.toGridRectangle.domain := by
@@ -428,7 +439,7 @@ theorem isDomainBetween_domain (R : GridRectangleBetween x y) :
     linear_combination hchain q
 
 /-- The point measure of the domain of a nondegenerate rectangle at a grid point is a product of
-a column weight and a row weight, each `2` strictly inside the rectangle, `1` on a side and `0`
+a column weight and a row weight, each $`2` strictly inside the rectangle, $`1` on a side and $`0`
 outside. -/
 theorem pointMeasure_domain (R : GridRectangle n) (hc : R.left ≠ R.right) (hr : R.bottom ≠ R.top)
     (c r : Fin n) :
@@ -447,8 +458,8 @@ theorem pointMeasure_domain (R : GridRectangle n) (hc : R.left ≠ R.right) (hr 
   push_cast
   ring
 
-/-- At a grid point `(c, x c)` of the source state, the point measure of the domain of an
-oriented rectangle is `1` strictly inside the rectangle, `1 / 4` at its two corners and `0`
+/-- At a grid point {lean}`(c, x c)` of the source state, the point measure of the domain of an
+oriented rectangle is $`1` strictly inside the rectangle, $`1 / 4` at its two corners and $`0`
 elsewhere. -/
 private theorem pointMeasure_domain_source (R : GridRectangleBetween x y) (c : Fin n) :
     G.heegaardRegionSystem.pointMeasure R.toGridRectangle.domain (c, x c) =
@@ -473,7 +484,7 @@ private theorem pointMeasure_domain_source (R : GridRectangleBetween x y) (c : F
     simp [hL, hR, hb, ht, h₁, h₂]
 
 /-- The point measure of the domain of an oriented rectangle at the generator of its source is
-the number of source points strictly inside it plus `1 / 2`, a quarter for each of the two
+the number of source points strictly inside it plus $`1 / 2`, a quarter for each of the two
 corners. -/
 theorem generatorPointMeasure_domain_source (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.generatorPointMeasure (G.gridStateEquivGenerator x)
@@ -486,7 +497,7 @@ theorem generatorPointMeasure_domain_source (R : GridRectangleBetween x y) :
   ring
 
 /-- The point measure of the domain of an oriented rectangle at the generator of its target is
-the number of source points strictly inside it plus `1 / 2`: the two states agree away from the
+the number of source points strictly inside it plus $`1 / 2`: the two states agree away from the
 two corners where they differ. -/
 theorem generatorPointMeasure_domain_target (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.generatorPointMeasure (G.gridStateEquivGenerator y)
@@ -508,8 +519,9 @@ theorem generatorPointMeasure_domain_target (R : GridRectangleBetween x y) :
     simp [GridRectangleBetween.bottom_def, GridRectangleBetween.top_def, hLR, hLR.symm]
   rw [R.map_of_ne c hL hR]
 
-/-- **Lipshitz's index of a rectangle.** The domain of an oriented rectangle from `x` to `y` has
-Maslov index `1 + 2 #(x ∩ Int(r))`, for Euler characteristic `1` on every square. -/
+/-- *Lipshitz's index of a rectangle.* The domain of an oriented rectangle from {lean}`x` to
+{lean}`y` has Maslov index $`1 + 2 \#(x \cap \operatorname{Int}(r))`, for Euler characteristic $`1`
+on every square. -/
 theorem maslovIndex_domain (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.maslovIndex 1 (G.gridStateEquivGenerator x)
         (G.gridStateEquivGenerator y) R.toGridRectangle.domain =
@@ -533,8 +545,8 @@ theorem maslovIndex_domain_eq_one_iff (R : GridRectangleBetween x y) :
     rw [h]
     norm_num
 
-/-- The multiplicity of the domain of a rectangle at the `O`-basepoints is the number of
-`O`-markings in the squares it covers. -/
+/-- The multiplicity of the domain of a rectangle at the {name}`O`-basepoints is the number of
+{name}`O`-markings in the squares it covers. -/
 theorem sum_domain_basepoint_inl (R : GridRectangle n) :
     ∑ c, R.domain (G.heegaardRegionSystem.basepoint (Sum.inl c)) =
       #(G.OSet ∩ R.coveredSquares) := by
@@ -542,8 +554,8 @@ theorem sum_domain_basepoint_inl (R : GridRectangle n) :
   rw [← G.O.sum_pointSet fun p => if p ∈ R.coveredSquares then (1 : ℤ) else 0, sum_boole,
     filter_mem_eq_inter, OSet_def]
 
-/-- The multiplicity of the domain of a rectangle at the `X`-basepoints is the number of
-`X`-markings in the squares it covers. -/
+/-- The multiplicity of the domain of a rectangle at the {name}`X`-basepoints is the number of
+{name}`X`-markings in the squares it covers. -/
 theorem sum_domain_basepoint_inr (R : GridRectangle n) :
     ∑ c, R.domain (G.heegaardRegionSystem.basepoint (Sum.inr c)) =
       #(G.XSet ∩ R.coveredSquares) := by
@@ -551,8 +563,8 @@ theorem sum_domain_basepoint_inr (R : GridRectangle n) :
   rw [← G.X.sum_pointSet fun p => if p ∈ R.coveredSquares then (1 : ℤ) else 0, sum_boole,
     filter_mem_eq_inter, XSet_def]
 
-/-- The Heegaard Floer grading `μ(D) - 2 n_O(D)` of the domain of a rectangle from `x` to `y` is
-the difference `M_O(x) - M_O(y)` of the `O`-Maslov gradings of grid homology. -/
+/-- The Heegaard Floer grading $`\mu(D) - 2 n_O(D)` of the domain of a rectangle from {lean}`x` to
+{lean}`y` is the difference $`M_O(x) - M_O(y)` of the {name}`O`-Maslov gradings of grid homology. -/
 theorem maslovIndex_domain_sub_two_mul_sum_basepoint_inl (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.maslovIndex 1 (G.gridStateEquivGenerator x)
           (G.gridStateEquivGenerator y) R.toGridRectangle.domain -
@@ -564,8 +576,8 @@ theorem maslovIndex_domain_sub_two_mul_sum_basepoint_inl (R : GridRectangleBetwe
   push_cast
   ring
 
-/-- The Heegaard Floer grading `μ(D) - 2 n_X(D)` of the domain of a rectangle from `x` to `y` is
-the difference `M_X(x) - M_X(y)` of the `X`-Maslov gradings of grid homology. -/
+/-- The Heegaard Floer grading $`\mu(D) - 2 n_X(D)` of the domain of a rectangle from {lean}`x` to
+{lean}`y` is the difference $`M_X(x) - M_X(y)` of the {name}`X`-Maslov gradings of grid homology. -/
 theorem maslovIndex_domain_sub_two_mul_sum_basepoint_inr (R : GridRectangleBetween x y) :
     G.heegaardRegionSystem.maslovIndex 1 (G.gridStateEquivGenerator x)
           (G.gridStateEquivGenerator y) R.toGridRectangle.domain -
@@ -577,8 +589,9 @@ theorem maslovIndex_domain_sub_two_mul_sum_basepoint_inr (R : GridRectangleBetwe
   push_cast
   ring
 
-/-- The Heegaard Floer Alexander grading `n_X(D) - n_O(D)` of the domain of a rectangle from `x`
-to `y` is the difference `A(x) - A(y)` of the Alexander gradings of grid homology. -/
+/-- The Heegaard Floer Alexander grading $`n_X(D) - n_O(D)` of the domain of a rectangle from
+{lean}`x` to {lean}`y` is the difference $`A(x) - A(y)` of the Alexander gradings of grid homology.
+-/
 theorem sum_domain_basepoint_inr_sub_sum_domain_basepoint_inl (R : GridRectangleBetween x y) :
     ((∑ c, R.toGridRectangle.domain (G.heegaardRegionSystem.basepoint (Sum.inr c)) -
         ∑ c, R.toGridRectangle.domain (G.heegaardRegionSystem.basepoint (Sum.inl c)) : ℤ) : ℚ) =

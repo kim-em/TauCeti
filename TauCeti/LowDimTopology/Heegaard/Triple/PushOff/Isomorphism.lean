@@ -9,59 +9,70 @@ public import TauCeti.LowDimTopology.Heegaard.Triple.Grading
 public import TauCeti.LowDimTopology.Heegaard.Triple.PushOff.SmallTriangle
 public import TauCeti.LowDimTopology.Heegaard.Triple.PushOff.TriangleMap
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The triangle map of the push-off triple at `Θ` is a graded isomorphism
+# The triangle map of the push-off triple at $`\Theta` is a graded isomorphism
 
-Let `(Σ, α, β, γ, z)` be the push-off triple `TauCeti.HeegaardRegionSystem.pushOffTriple` of a
-pointed Heegaard diagram `H = (Σ, α, β, z)`: every `γⱼ` is a small push-off of `βⱼ` with a finger
-back across `βⱼ`, so the generators of `(α, γ)` are copies `x'` of the generators `x` of `H`, and
-`Θ` is the top generator of `(β, γ)`. Ozsváth and Szabó prove the isotopy invariance of `HF̂` by
-showing that the triangle map `x ↦ F̂(x ⊗ Θ)` is an isomorphism `CF̂(α, β) → CF̂(α, γ)`. This file
-proves that statement for the combinatorial counts of domains of
-`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, together with its compatibility with the
-Maslov gradings.
+Let $`(\Sigma, \alpha, \beta, \gamma, z)` be the push-off triple
+{name}`TauCeti.HeegaardRegionSystem.pushOffTriple` of a pointed Heegaard diagram
+$`H = (\Sigma, \alpha, \beta, z)`: every $`\gamma_j` is a small push-off of $`\beta_j` with a finger
+back across $`\beta_j`, so the generators of $`(\alpha, \gamma)` are copies $`x'` of the generators
+$`x` of $`H`, and $`\Theta` is the top generator of $`(\beta, \gamma)`. Ozsváth and Szabó prove the
+isotopy invariance of $`\widehat{HF}` by showing that the triangle map
+$`x \mapsto \hat{F}(x \otimes \Theta)` is an isomorphism
+$`\widehat{CF}(\alpha, \beta) \to \widehat{CF}(\alpha, \gamma)`. This file proves that statement for
+the combinatorial counts of domains of {module}`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`,
+together with its compatibility with the Maslov gradings.
 
-* **Isomorphism.** When `H` is weakly admissible and the pieces of the thin regions between the
-  `β`- and the `γ`-curves are disks (`χ = 1` on them), the map `c ↦ F̂(c ⊗ Θ)` is bijective
-  (`TauCeti.HeegaardRegionSystem.bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero`). It is
-  triangular for an area filtration
-  (`TauCeti.HeegaardRegionSystem.bijective_hatTriangleMap_pushOffTriple_iff`), and its diagonal
-  coefficients, those of `x'` in `F̂(x ⊗ Θ)`, are `1`, counting the small triangle of `x`
-  (`TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`).
-* **Gradings.** Two triangle domains of the push-off triple with corners `x`, `y`, `w` and `x`,
-  `y`, `w'` differ by a domain of `(α, γ)` from `w'` to `w` plus a periodic domain of `(β, γ)`
-  (`exists_isAlphaGammaDomainBetween_of_isTriangleDomain_pushOffTriple`).
-  Comparing with the small triangle, of Maslov index zero, this shows that for
-  Maslov gradings `gr` of `(β, γ)` and of `(α, γ)` every triangle domain `E` with corners `x`, `Θ`,
-  `w` has `μ(E) - 2 n_z(E) = gr(x') - gr(w)`
-  (`maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple`). So
-  every term `w` of `F̂(x ⊗ Θ)` has the grading of `x'`
-  (`eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero`):
-  the map `c ↦ F̂(c ⊗ Θ)` is homogeneous of degree zero for the grading `x ↦ gr(x')` of the
-  generators of `(α, β)`.
+* *Isomorphism.* When $`H` is weakly admissible and the pieces of the thin regions between the
+  $`\beta`- and the $`\gamma`-curves are disks ($`\chi = 1` on them), the map
+  $`c \mapsto \hat{F}(c \otimes \Theta)` is bijective
+  ({forward}`TauCeti.HeegaardRegionSystem.bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero`).
+  It is triangular for an area filtration
+  ({name}`TauCeti.HeegaardRegionSystem.bijective_hatTriangleMap_pushOffTriple_iff`), and its
+  diagonal coefficients, those of $`x'` in $`\hat{F}(x \otimes \Theta)`, are $`1`, counting the
+  small triangle of $`x`
+  ({name}`TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`).
+* *Gradings.* Two triangle domains of the push-off triple with corners $`x`, $`y`, $`w` and $`x`,
+  $`y`, $`w'` differ by a domain of $`(\alpha, \gamma)` from $`w'` to $`w` plus a periodic domain of
+  $`(\beta, \gamma)`
+  ({name (full := TauCeti.HeegaardRegionSystem.exists_isAlphaGammaDomainBetween_of_isTriangleDomain_pushOffTriple)}`exists_isAlphaGammaDomainBetween_of_isTriangleDomain_pushOffTriple`).
+  Comparing with the small triangle, of Maslov index zero, this shows that for Maslov gradings $`gr`
+  of $`(\beta, \gamma)` and of $`(\alpha, \gamma)` every triangle domain $`E` with corners $`x`,
+  $`\Theta`, $`w` has $`\mu(E) - 2 n_z(E) = gr(x') - gr(w)`
+  ({forward (full := TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple)}`maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple`).
+  So every term $`w` of $`\hat{F}(x \otimes \Theta)` has the grading of $`x'`
+  ({forward (full := TauCeti.HeegaardRegionSystem.eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero)}`eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero`):
+  the map $`c \mapsto \hat{F}(c \otimes \Theta)` is homogeneous of degree zero for the grading
+  $`x \mapsto gr(x')` of the generators of $`(\alpha, \beta)`.
 
-As in `TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, these are statements about counts of
-domains, not of holomorphic triangles. The chain map property of the triangle map, which needs the
-counts of the ends of one-dimensional moduli spaces of holomorphic triangles, is not treated here.
+As in {module}`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, these are statements about
+counts of domains, not of holomorphic triangles. The chain map property of the triangle map, which
+needs the counts of the ends of one-dimensional moduli spaces of holomorphic triangles, is not
+treated here.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardRegionSystem`:
 
-* `bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero`: the hat triangle map of the push-off
-  triple at `Θ` is an isomorphism.
-* `maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple`: the quantity `μ(E) - 2 n_z(E)`
-  of a triangle domain `E` at `Θ` is fixed by the gradings of its corners.
-* `eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero`: the hat triangle map at
-  `Θ` sends `x` to terms of the grading of `x'`.
+* {forward (full := TauCeti.HeegaardRegionSystem.bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero)}`bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero`:
+  the hat triangle map of the push-off triple at $`\Theta` is an isomorphism.
+* {forward (full := TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple)}`maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple`:
+  the quantity $`\mu(E) - 2 n_z(E)` of a triangle domain $`E` at $`\Theta` is fixed by the gradings
+  of its corners.
+* {forward (full := TauCeti.HeegaardRegionSystem.eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero)}`eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero`:
+  the hat triangle map at $`\Theta` sends $`x` to terms of the grading of $`x'`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the triple in which `γ` is a small
-  isotopic translate of `β`, and the proof that its triangle map at `Θ` is an isomorphism).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the triple in which $`\gamma` is a
+  small isotopic translate of $`\beta`, and the proof that its triangle map at $`\Theta` is an
+  isomorphism).
 -/
 
 public section
@@ -84,10 +95,11 @@ section Isomorphism
 
 variable [Fintype Point] [Fintype Region]
 
-/-- **The hat triangle map of the push-off triple at `Θ` is an isomorphism.** For a weakly
-admissible `H` whose thin-region pieces are disks (`χ = 1` on them), the map `c ↦ F̂(c ⊗ Θ)` from
-the chains of `(α, β)` to those of `(α, γ)` is bijective: it is triangular for an area filtration
-of the generators, and its diagonal coefficients, those of `x'` in `F̂(x ⊗ Θ)`, are `1`. -/
+/-- *The hat triangle map of the push-off triple at $`\Theta` is an isomorphism.* For a weakly
+admissible {lean}`H` whose thin-region pieces are disks ($`\chi = 1` on them), the map
+$`c \mapsto \hat{F}(c \otimes \Theta)` from the chains of $`(\alpha, \beta)` to those of
+$`(\alpha, \gamma)` is bijective: it is triangular for an area filtration of the generators, and its
+diagonal coefficients, those of $`x'` in $`\hat{F}(x \otimes \Theta)`, are $`1`. -/
 theorem bijective_hatTriangleMap_pushOffTriple_pushOffTheta_zero (hH : H.WeaklyAdmissible)
     {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ} (hχ : ∀ q, χ (.inr (.inl q)) = 1) :
     Function.Bijective fun c =>
@@ -110,10 +122,11 @@ variable [Fintype Point] [Fintype Region] [Fintype Basepoint]
   {x : (H.pushOffTriple p hp).alphaBeta.Generator} {w : (H.pushOffTriple p hp).alphaGamma.Generator}
   {E : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
 
-/-- **The Maslov index of a triangle domain at `Θ`.** For Maslov gradings `gr` of `(β, γ)` and of
-`(α, γ)`, when the pieces of the thin regions are disks (`χ = 1` on them), every triangle domain `E`
-of the push-off triple with corners `x`, `Θ`, `w` has `μ(E) - 2 n_z(E) = gr(x') - gr(w)`, where `x'`
-is the copy of `x`. -/
+/-- *The Maslov index of a triangle domain at $`\Theta`.* For Maslov gradings $`gr` of
+$`(\beta, \gamma)` and of $`(\alpha, \gamma)`, when the pieces of the thin regions are disks
+($`\chi = 1` on them), every triangle domain {lean}`E` of the push-off triple with corners
+{lean}`x`, $`\Theta`, {lean}`w` has $`\mu(E) - 2 n_z(E) = gr(x') - gr(w)`, where $`x'` is the copy
+of {lean}`x`. -/
 theorem maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple
     (hBC : (H.pushOffTriple p hp).IsBetaGammaMaslovGrading χ grBC)
     (hAC : (H.pushOffTriple p hp).IsAlphaGammaMaslovGrading χ grAC)
@@ -143,9 +156,10 @@ theorem maslovIndex_sub_two_mul_eq_of_isTriangleDomain_pushOffTriple
     pushOffSmallTriangle_inl, Int.cast_zero, Finset.sum_const_zero, Pi.zero_apply] at hshift
   linarith
 
-/-- **The hat triangle map at `Θ` preserves the grading of the copy.** For Maslov gradings `gr` of
-`(β, γ)` and of `(α, γ)`, when the pieces of the thin regions are disks (`χ = 1` on them), every
-term `w` of `F̂(x ⊗ Θ)` has the grading `gr(w) = gr(x')` of the copy `x'` of `x`. -/
+/-- *The hat triangle map at $`\Theta` preserves the grading of the copy.* For Maslov gradings $`gr`
+of $`(\beta, \gamma)` and of $`(\alpha, \gamma)`, when the pieces of the thin regions are disks
+($`\chi = 1` on them), every term {lean}`w` of $`\hat{F}(x \otimes \Theta)` has the grading
+$`\operatorname{gr}(w) = \operatorname{gr}(x')` of the copy $`x'` of {lean}`x`. -/
 theorem eq_of_hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero_ne_zero
     (hBC : (H.pushOffTriple p hp).IsBetaGammaMaslovGrading χ grBC)
     (hAC : (H.pushOffTriple p hp).IsAlphaGammaMaslovGrading χ grAC)

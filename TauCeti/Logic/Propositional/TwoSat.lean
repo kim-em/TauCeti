@@ -9,15 +9,20 @@ public import Mathlib.Logic.Relation
 public import TauCeti.Logic.Propositional.Clause
 
 import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The implication relation of a clause set and the 2-SAT criterion
 
-A clause `{¬a, b}` is read as the implication from the literal `a` to the literal `b`. For a clause
-set `S`, the relation `Implies S a b` holds when `{¬a, b} ∈ S`, and a chain from `a` to `b` is an
-instance of `Relation.ReflTransGen (Implies S) a b`. A clause `{l, k}` with `l ≠ k` gives the two
-pairs `(¬l, k)` and `(¬k, l)`, a unit clause `{l}` gives the single pair `(¬l, l)`, and clauses
-with no literal or with more than two literals give none.
+A clause $`\{\neg a, b\}` is read as the implication from the literal $`a` to the literal $`b`. For
+a clause set $`S`, the relation $`\operatorname{Implies}(S, a, b)` holds when
+$`\{\neg a, b\} \in S`, and a chain from $`a` to $`b` is an instance of
+{name}`Relation.ReflTransGen` for the relation {forward}`TauCeti.Propositional.Implies` of $`S`,
+from $`a` to $`b`. A clause $`\{l, k\}` with $`l \ne k` gives the two pairs $`(\neg l, k)` and
+$`(\neg k, l)`, a unit clause $`\{l\}` gives the single pair $`(\neg l, l)`, and
+clauses with no literal or with more than two literals give none.
 
 For a clause set of width at most two, that is, each of whose clauses has at most two literals,
 the chains decide satisfiability: such a set, finite or infinite, is satisfiable exactly when it
@@ -27,38 +32,39 @@ most two entails.
 
 ## Main definitions
 
-* `TauCeti.Propositional.Implies S a b`: the clause `{¬a, b}` belongs to `S`.
+* {forward}`TauCeti.Propositional.Implies` applied to $`S`, $`a` and $`b`: the clause
+  $`\{\neg a, b\}` belongs to $`S`.
 
 ## Main statements
 
-* `TauCeti.Propositional.implies_negate_negate_iff`,
-  `TauCeti.Propositional.reflTransGen_implies_negate_negate_iff`: contraposition, for one
+* {forward}`TauCeti.Propositional.implies_negate_negate_iff`,
+  {forward}`TauCeti.Propositional.reflTransGen_implies_negate_negate_iff`: contraposition, for one
   implication and for chains.
-* `TauCeti.Propositional.Models.apply_eq_of_reflTransGen_implies`: soundness of chains: a model
-  that makes the start of a chain true makes its end true.
-* `TauCeti.Propositional.exists_models_forall_apply_eq`: for a clause set of width at most two
-  without the empty clause and without a literal joined to its negation in both directions, every
-  set of literals that is closed under chains and contains no literal together with its negation
-  is made true by a model.
-* `TauCeti.Propositional.satisfiable_iff_not_reflTransGen_implies`: the criterion of Aspvall,
-  Plass and Tarjan.
-* `TauCeti.Propositional.entails_pair_of_reflTransGen_implies`: the chain conditions for a clause
-  `{¬a, b}` imply its entailment, for every clause set.
-* `TauCeti.Propositional.Satisfiable.entails_pair_iff`,
-  `TauCeti.Propositional.Satisfiable.entails_singleton_iff`: the clauses `{¬a, b}` and `{l}`
-  entailed by a satisfiable clause set of width at most two.
+* {forward}`TauCeti.Propositional.Models.apply_eq_of_reflTransGen_implies`: soundness of chains: a
+  model that makes the start of a chain true makes its end true.
+* {forward}`TauCeti.Propositional.exists_models_forall_apply_eq`: for a clause set of width at most
+  two without the empty clause and without a literal joined to its negation in both directions,
+  every set of literals that is closed under chains and contains no literal together with its
+  negation is made true by a model.
+* {forward}`TauCeti.Propositional.satisfiable_iff_not_reflTransGen_implies`: the criterion of
+  Aspvall, Plass and Tarjan.
+* {forward}`TauCeti.Propositional.entails_pair_of_reflTransGen_implies`: the chain conditions for a
+  clause $`\{\neg a, b\}` imply its entailment, for every clause set.
+* {forward}`TauCeti.Propositional.Satisfiable.entails_pair_iff`,
+  {forward}`TauCeti.Propositional.Satisfiable.entails_singleton_iff`: the clauses $`\{\neg a, b\}`
+  and $`\{l\}` entailed by a satisfiable clause set of width at most two.
 
 ## Implementation notes
 
-The proof of the criterion uses Zorn's lemma, which gives a maximal set `M` of literals that is
-closed under chains and contains no literal together with its negation. Maximality forces `M` to
-contain a literal of every variable, and the assignment that makes the literals of `M` true is
+The proof of the criterion uses Zorn's lemma, which gives a maximal set $`M` of literals that is
+closed under chains and contains no literal together with its negation. Maximality forces $`M` to
+contain a literal of every variable, and the assignment that makes the literals of $`M` true is
 then a model.
 
 ## References
 
 * B. Aspvall, M. F. Plass and R. E. Tarjan, *A linear-time algorithm for testing the truth of
-  certain quantified Boolean formulas*, Inform. Process. Lett. **8** (1979), 121–123.
+  certain quantified Boolean formulas*, Inform. Process. Lett. *8* (1979), 121–123.
 -/
 
 public section
@@ -70,19 +76,21 @@ namespace TauCeti.Propositional
 variable {V : Type*} [DecidableEq V] {S : Set (Clause V)} {C : Clause V} {τ : V → Bool}
   {a b x : Literal V}
 
-/-- The **implication relation** of a clause set: `a` implies `b` when the clause `{¬a, b}`
-belongs to `S`. A unit clause `{b}` gives the single pair `(¬b, b)`. -/
+/-- The *implication relation* of a clause set: {lean}`a` implies {lean}`b` when the clause
+$`\{\neg a, b\}` belongs to {lean}`S`. A unit clause {lean}`({b} : Clause V)` gives the single pair
+$`(\neg b, b)`. -/
 def Implies (S : Set (Clause V)) (a b : Literal V) : Prop :=
   ({a.negate, b} : Clause V) ∈ S
 
-/-- `a` implies `b` exactly when the clause `{¬a, b}` belongs to `S`. -/
+/-- {lean}`a` implies {lean}`b` exactly when the clause $`\{\neg a, b\}` belongs to {lean}`S`. -/
 theorem implies_iff : Implies S a b ↔ ({a.negate, b} : Clause V) ∈ S := Iff.rfl
 
-/-- The negation of `a` implies `b` exactly when the clause `{a, b}` belongs to `S`. -/
+/-- The negation of {lean}`a` implies {lean}`b` exactly when the clause {lean}`({a, b} : Clause V)`
+belongs to {lean}`S`. -/
 theorem implies_negate_left_iff : Implies S a.negate b ↔ ({a, b} : Clause V) ∈ S := by
   rw [implies_iff, Literal.negate_negate]
 
-/-- Contraposition: `¬a` implies `¬b` exactly when `b` implies `a`. -/
+/-- Contraposition: $`\neg a` implies $`\neg b` exactly when {lean}`b` implies {lean}`a`. -/
 @[simp]
 theorem implies_negate_negate_iff : Implies S a.negate b.negate ↔ Implies S b a := by
   rw [implies_negate_left_iff, implies_iff, Finset.pair_comm]
@@ -114,8 +122,8 @@ theorem reflTransGen_implies_mono {T : Set (Clause V)} (hST : S ⊆ T)
     (h : ReflTransGen (Implies S) a b) : ReflTransGen (Implies T) a b :=
   ReflTransGen.mono (fun _ _ ↦ Implies.mono hST) _ _ h
 
-/-- Contraposition for chains: there is a chain from `¬a` to `¬b` exactly when there is a chain
-from `b` to `a`. -/
+/-- Contraposition for chains: there is a chain from $`\neg a` to $`\neg b` exactly when there is a
+chain from {lean}`b` to {lean}`a`. -/
 @[simp]
 theorem reflTransGen_implies_negate_negate_iff :
     ReflTransGen (Implies S) a.negate b.negate ↔ ReflTransGen (Implies S) b a := by
@@ -124,23 +132,24 @@ theorem reflTransGen_implies_negate_negate_iff :
     (reflTransGen_swap.2 h).lift Literal.negate fun _ _ hxy ↦ implies_negate_negate_iff.2 hxy
   exact ⟨fun h ↦ by simpa using key h, key⟩
 
-/-- Soundness of an implication: if `a` implies `b`, a model of `S` that makes `a` true makes `b`
-true. -/
+/-- Soundness of an implication: if {lean}`a` implies {lean}`b`, a model of {lean}`S` that makes
+{lean}`a` true makes {lean}`b` true. -/
 theorem Models.apply_eq_of_implies (hτ : Models τ S) (h : Implies S a b) (ha : τ a.1 = a.2) :
     τ b.1 = b.2 := by
   rcases satisfies_insert.1 (hτ.satisfies (implies_iff.1 h)) with h' | h'
   · exact absurd ha (apply_negate_fst_eq_negate_snd_iff.1 h')
   · exact satisfies_singleton.1 h'
 
-/-- Soundness of chains: if there is a chain from `a` to `b`, a model of `S` that makes `a` true
-makes `b` true. -/
+/-- Soundness of chains: if there is a chain from {lean}`a` to {lean}`b`, a model of {lean}`S` that
+makes {lean}`a` true makes {lean}`b` true. -/
 theorem Models.apply_eq_of_reflTransGen_implies (hτ : Models τ S)
     (h : ReflTransGen (Implies S) a b) (ha : τ a.1 = a.2) : τ b.1 = b.2 := by
   induction h with
   | refl => exact ha
   | tail _ hbc ih => exact hτ.apply_eq_of_implies hbc ih
 
-/-- If there is a chain from `a` to `¬a`, every model of `S` makes `a` false. -/
+/-- If there is a chain from {lean}`a` to $`\neg a`, every model of {lean}`S` makes {lean}`a` false.
+-/
 theorem Models.apply_ne_of_reflTransGen_implies_negate (hτ : Models τ S)
     (h : ReflTransGen (Implies S) a a.negate) : τ a.1 ≠ a.2 := fun ha ↦
   apply_negate_fst_eq_negate_snd_iff.1 (hτ.apply_eq_of_reflTransGen_implies h ha) ha
@@ -154,9 +163,9 @@ theorem Satisfiable.not_reflTransGen_implies_negate (h : Satisfiable S) (l : Lit
   have hl := hτ.apply_ne_of_reflTransGen_implies_negate h₁
   exact hl (hτ.apply_eq_of_reflTransGen_implies h₂ (apply_negate_fst_eq_negate_snd_iff.2 hl))
 
-/-- If a clause `C` of `S` has at most two literals, then for each literal `x` of `C` the
-negation of `x` implies some literal of `C`: the other literal of `C`, or `x` itself when `C` is
-the unit clause `{x}`. -/
+/-- If a clause {lean}`C` of {lean}`S` has at most two literals, then for each literal {lean}`x` of
+{lean}`C` the negation of {lean}`x` implies some literal of {lean}`C`: the other literal of
+{lean}`C`, or {lean}`x` itself when {lean}`C` is the unit clause {lean}`({x} : Clause V)`. -/
 theorem exists_mem_implies_negate_of_mem (hC : C ∈ S) (hC₂ : C.card ≤ 2) (hx : x ∈ C) :
     ∃ y ∈ C, Implies S x.negate y := by
   by_cases h : ∃ y ∈ C, y ≠ x
@@ -170,15 +179,16 @@ theorem exists_mem_implies_negate_of_mem (hC : C ∈ S) (hC₂ : C.card ≤ 2) (
     refine ⟨x, hx, implies_negate_left_iff.2 ?_⟩
     rwa [Finset.pair_eq_singleton, ← hCx]
 
-/-- A set `M` of literals is closed under chains of `S` and contains no literal together with its
-negation. -/
+/-- A set {lean}`M` of literals is closed under chains of {lean}`S` and contains no literal together
+with its negation. -/
 private structure IsClosedConsistent (S : Set (Clause V)) (M : Set (Literal V)) : Prop where
   closed : ∀ a ∈ M, ∀ b, ReflTransGen (Implies S) a b → b ∈ M
   consistent : ∀ a ∈ M, a.negate ∉ M
 
-/-- Adjoining to a set `M` of literals, closed under chains of `S` and without a literal together
-with its negation, all the literals reached by a chain from `j` keeps both properties, provided
-`j.negate ∉ M` and there is no chain from `j` to `j.negate`. -/
+/-- Adjoining to a set {lean}`M` of literals, closed under chains of {lean}`S` and without a literal
+together with its negation, all the literals reached by a chain from {lean}`j` keeps both
+properties, provided {lean}`j.negate ∉ M` and there is no chain from {lean}`j` to {lean}`j.negate`.
+-/
 private theorem union_closed_consistent {M : Set (Literal V)}
     (hM : IsClosedConsistent S M) {j : Literal V} (hj : j.negate ∉ M)
     (hjj : ¬ReflTransGen (Implies S) j j.negate) :
@@ -199,9 +209,9 @@ private theorem union_closed_consistent {M : Set (Literal V)}
     · exact hjj (ReflTransGen.trans ha
         (by simpa using reflTransGen_implies_negate_negate_iff.2 hna))
 
-/-- A maximal set of literals that is closed under chains of `S` and contains no literal together
-with its negation contains `k` or `¬k`, provided `k` and `¬k` are not joined by chains in both
-directions. -/
+/-- A maximal set of literals that is closed under chains of {lean}`S` and contains no literal
+together with its negation contains {lean}`k` or $`\neg k`, provided {lean}`k` and $`\neg k` are not
+joined by chains in both directions. -/
 private theorem mem_or_negate_mem_of_maximal {M : Set (Literal V)}
     (hM : Maximal (IsClosedConsistent S) M) {k : Literal V}
     (hk : ¬(ReflTransGen (Implies S) k k.negate ∧ ReflTransGen (Implies S) k.negate k)) :
@@ -219,10 +229,10 @@ private theorem mem_or_negate_mem_of_maximal {M : Set (Literal V)}
   by_contra! hk'
   exact hk ⟨hext k hk'.1 hk'.2, by simpa using hext k.negate hk'.2 (by simpa using hk'.1)⟩
 
-/-- Let `S` have width at most two, not contain the empty clause, and join no literal to its
-negation by chains in both directions. Then every set `T` of literals that is closed under
-chains of `S` and contains no literal together with its negation is made true by some model of
-`S`. -/
+/-- Let {lean}`S` have width at most two, not contain the empty clause, and join no literal to its
+negation by chains in both directions. Then every set {lean}`T` of literals that is closed under
+chains of {lean}`S` and contains no literal together with its negation is made true by some model of
+{lean}`S`. -/
 theorem exists_models_forall_apply_eq (hS : ∀ C ∈ S, C.card ≤ 2) (h₀ : ∅ ∉ S)
     (hl : ∀ l : Literal V,
       ¬(ReflTransGen (Implies S) l l.negate ∧ ReflTransGen (Implies S) l.negate l))
@@ -255,7 +265,7 @@ theorem exists_models_forall_apply_eq (hS : ∀ C ∈ S, C.card ≤ 2) (h₀ : �
     have hnx := (mem_or_negate_mem_of_maximal hM (hl x)).resolve_left hxM
     exact satisfies_of_mem hy (hlit y (hMc _ hnx _ (.single hxy)))
 
-/-- **The theorem of Aspvall, Plass and Tarjan**: a set of clauses with at most two literals
+/-- *The theorem of Aspvall, Plass and Tarjan*: a set of clauses with at most two literals
 each, finite or infinite, is satisfiable if and only if it does not contain the empty clause and
 no literal is joined to its negation by chains of implications in both directions. -/
 theorem satisfiable_iff_not_reflTransGen_implies (S : Set (Clause V))
@@ -267,8 +277,9 @@ theorem satisfiable_iff_not_reflTransGen_implies (S : Set (Clause V))
   obtain ⟨τ, hτ, -⟩ := exists_models_forall_apply_eq hS h₀ hl (T := ∅) (by simp)
   exact hτ.satisfiable
 
-/-- Soundness of the chain conditions for a clause `{¬a, b}`: a clause set entails `{¬a, b}` when
-there is a chain from `a` to `b`, from `a` to `¬a`, or from `¬b` to `b`. -/
+/-- Soundness of the chain conditions for a clause $`\{\neg a, b\}`: a clause set entails
+$`\{\neg a, b\}` when there is a chain from {lean}`a` to {lean}`b`, from {lean}`a` to $`\neg a`, or
+from $`\neg b` to {lean}`b`. -/
 theorem entails_pair_of_reflTransGen_implies
     (hab : ReflTransGen (Implies S) a b ∨ ReflTransGen (Implies S) a a.negate ∨
       ReflTransGen (Implies S) b.negate b) :
@@ -284,8 +295,9 @@ theorem entails_pair_of_reflTransGen_implies
         (apply_negate_fst_eq_negate_snd_iff.2 hb))
   · exact satisfies_insert.2 (Or.inl (apply_negate_fst_eq_negate_snd_iff.2 ha))
 
-/-- A satisfiable clause set `S` of width at most two entails the clause `{¬a, b}` exactly when
-there is a chain from `a` to `b`, from `a` to `¬a`, or from `¬b` to `b`. -/
+/-- A satisfiable clause set {lean}`S` of width at most two entails the clause $`\{\neg a, b\}`
+exactly when there is a chain from {lean}`a` to {lean}`b`, from {lean}`a` to $`\neg a`, or from
+$`\neg b` to {lean}`b`. -/
 theorem Satisfiable.entails_pair_iff (h : Satisfiable S) (hS : ∀ C ∈ S, C.card ≤ 2)
     (a b : Literal V) :
     Entails S {a.negate, b} ↔ ReflTransGen (Implies S) a b ∨
@@ -309,8 +321,8 @@ theorem Satisfiable.entails_pair_iff (h : Satisfiable S) (hS : ∀ C ∈ S, C.ca
   · exact apply_negate_fst_eq_negate_snd_iff.1 h' ha
   · exact apply_negate_fst_eq_negate_snd_iff.1 hb (satisfies_singleton.1 h')
 
-/-- A satisfiable clause set `S` of width at most two entails the unit clause `{l}` exactly when
-there is a chain from `¬l` to `l`. -/
+/-- A satisfiable clause set {lean}`S` of width at most two entails the unit clause $`\{l\}` exactly
+when there is a chain from $`\neg l` to {lean}`l`. -/
 theorem Satisfiable.entails_singleton_iff (h : Satisfiable S) (hS : ∀ C ∈ S, C.card ≤ 2)
     (l : Literal V) :
     Entails S {l} ↔ ReflTransGen (Implies S) l.negate l := by

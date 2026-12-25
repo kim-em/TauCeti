@@ -10,55 +10,68 @@ public import Mathlib.Data.Fintype.Prod
 public import TauCeti.Data.Finset.Inversions
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strand diagrams
 
-Lipshitz, Ozsváth and Thurston build the algebra of a bordered Heegaard diagram from the
-*strands algebra* `A(n)`. Its basis consists of the partial bijections `φ : S → T` between subsets
-of `{1, …, n}` that only move points upwards, `i ≤ φ i`. One draws `φ` as a diagram of strands in
-`[0, 1] × [1, n]`, the strand starting at `(0, i)` ending at `(1, φ i)`; the *inversions* of `φ`
-are its crossings, the pairs `i < j` in `S` with `φ j < φ i`. The product of two diagrams is their
-concatenation when that concatenation does not create a double crossing, which happens exactly when
-their inversion counts add up to that of the composite.
+Lipshitz, Ozsváth and Thurston build the algebra of a bordered Heegaard diagram from the _strands
+algebra_ $`A(n)`. Its basis consists of the partial bijections $`\varphi : S \to T` between subsets
+of $`\{1, \ldots, n\}` that only move points upwards, $`i \le \varphi i`. One draws $`\varphi` as a
+diagram of strands in $`[0, 1] \times [1, n]`, the strand starting at $`(0, i)` ending at
+$`(1, \varphi i)`; the _inversions_ of $`\varphi` are its crossings, the pairs $`i < j` in $`S` with
+$`\varphi j < \varphi i`. The product of two diagrams is their concatenation when that concatenation
+does not create a double crossing, which happens exactly when their inversion counts add up to that
+of the composite.
 
-This file develops these diagrams for an arbitrary linear order `α` in place of `{1, …, n}`. A
-diagram is a partial equivalence `α ≃. α` (Mathlib's `PEquiv`) together with the upward condition;
-partial equivalences compose by `PEquiv.trans` and are extensional, so a diagram carries no data
-outside its strands. The main result is that inversion counts are subadditive under composition,
-`TauCeti.StrandDiagram.inversionCount_trans_le`. It implies that the condition for a nonzero
-product is associative in the form needed for the associativity of the strands algebra
-(`TauCeti.StrandDiagram.trans_composable_and_composable_iff`).
+This file develops these diagrams for an arbitrary linear order $`\alpha` in place of
+$`\{1, \ldots, n\}`. A diagram is a partial equivalence {forward_lean}`α ≃. α` (Mathlib's
+{name}`PEquiv`) together with the upward condition; partial equivalences compose by
+{name}`PEquiv.trans` and are extensional, so a diagram carries no data outside its strands. The main
+result is that inversion counts are subadditive under composition,
+{forward}`TauCeti.StrandDiagram.inversionCount_trans_le`. It implies that the condition for a
+nonzero product is associative in the form needed for the associativity of the strands algebra
+({forward}`TauCeti.StrandDiagram.trans_composable_and_composable_iff`).
 
 ## Main definitions
 
-* `TauCeti.StrandDiagram α`: an upward partial bijection of the linear order `α`.
-* `TauCeti.StrandDiagram.trans`: the composite of two diagrams, first `φ` and then `ψ`.
-* `TauCeti.StrandDiagram.idOn`: the identity diagram on a finite set, with horizontal strands.
-* `TauCeti.StrandDiagram.single`: the diagram with a single strand.
-* `TauCeti.StrandDiagram.source`, `TauCeti.StrandDiagram.target`: the starting and ending points.
-* `TauCeti.StrandDiagram.endpoint`, `TauCeti.StrandDiagram.startpoint`: the end point of the
-  strand from a point, and the starting point of the strand to a point.
-* `TauCeti.StrandDiagram.inversions`, `TauCeti.StrandDiagram.inversionCount`: the crossings.
-* `TauCeti.StrandDiagram.Composable`: the target of `φ` is the source of `ψ` and the inversion
-  counts add, `inv (φ.trans ψ) = inv φ + inv ψ`; this is when the product of `φ` and `ψ` in the
-  strands algebra is nonzero.
+* {forward_lean}`TauCeti.StrandDiagram α`: an upward partial bijection of the linear order
+  $`\alpha`.
+* {forward}`TauCeti.StrandDiagram.trans`: the composite of two diagrams, first $`\varphi` and then
+  $`\psi`.
+* {forward}`TauCeti.StrandDiagram.idOn`: the identity diagram on a finite set, with horizontal
+  strands.
+* {forward}`TauCeti.StrandDiagram.single`: the diagram with a single strand.
+* {forward}`TauCeti.StrandDiagram.source`, {forward}`TauCeti.StrandDiagram.target`: the starting and
+  ending points.
+* {forward}`TauCeti.StrandDiagram.endpoint`, {forward}`TauCeti.StrandDiagram.startpoint`: the end
+  point of the strand from a point, and the starting point of the strand to a point.
+* {forward}`TauCeti.StrandDiagram.inversions`, {forward}`TauCeti.StrandDiagram.inversionCount`: the
+  crossings.
+* {forward}`TauCeti.StrandDiagram.Composable`: the target of $`\varphi` is the source of $`\psi` and
+  the inversion counts add,
+  $`\operatorname{inv}(\operatorname{trans}(\varphi, \psi)) = \operatorname{inv}(\varphi) + \operatorname{inv}(\psi)`;
+  this is when the product of $`\varphi` and $`\psi` in the strands algebra is nonzero.
 
 ## Main results
 
-* `TauCeti.StrandDiagram.inversionCount_trans_le`: `inv (φ.trans ψ) ≤ inv φ + inv ψ`.
-* `TauCeti.StrandDiagram.trans_composable_and_composable_iff`: the two bracketings of a triple
-  product are nonzero under the same condition.
-* `TauCeti.StrandDiagram.composable_idOn_left_iff`, `TauCeti.StrandDiagram.idOn_trans_of_eq_source`
-  and their right-hand versions: the identity diagrams are the units of composition.
-* `TauCeti.StrandDiagram.trans_eq_idOn_iff_of_target_eq`: an identity diagram factors only as
-  itself composed with itself.
+* {forward}`TauCeti.StrandDiagram.inversionCount_trans_le`:
+  $`\operatorname{inv}(\operatorname{trans}(\varphi, \psi)) \le \operatorname{inv}(\varphi) + \operatorname{inv}(\psi)`.
+* {forward}`TauCeti.StrandDiagram.trans_composable_and_composable_iff`: the two bracketings of a
+  triple product are nonzero under the same condition.
+* {forward}`TauCeti.StrandDiagram.composable_idOn_left_iff`,
+  {forward}`TauCeti.StrandDiagram.idOn_trans_of_eq_source` and their right-hand versions: the
+  identity diagrams are the units of composition.
+* {forward}`TauCeti.StrandDiagram.trans_eq_idOn_iff_of_target_eq`: an identity diagram factors only
+  as itself composed with itself.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the strands algebra `A(n, k)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the strands algebra $`A(n, k)`).
 -/
 
 public section
@@ -67,9 +80,10 @@ open Finset
 
 namespace TauCeti
 
-/-- A strand diagram on a linear order `α`: a partial bijection `φ` of `α` that moves every point
-of its domain upwards, `i ≤ φ i`. It is drawn as strands from `(0, i)` to `(1, φ i)`. These are the
-basis elements of the strands algebra of Lipshitz, Ozsváth and Thurston. -/
+/-- A strand diagram on a linear order {lean}`α`: a partial bijection $`\varphi` of {lean}`α` that
+moves every point of its domain upwards, $`i \le \varphi i`. It is drawn as strands from $`(0, i)`
+to $`(1, \varphi i)`. These are the basis elements of the strands algebra of Lipshitz, Ozsváth and
+Thurston. -/
 structure StrandDiagram (α : Type*) [LinearOrder α] where
   /-- The underlying partial bijection. -/
   toPEquiv : α ≃. α
@@ -118,8 +132,8 @@ theorem ne_of_mem_of_mem_of_ne (φ : StrandDiagram α) {x y a b : α} (ha : a �
   rintro rfl
   exact h (φ.eq_of_mem_of_mem ha hb)
 
-/-- The end point of the strand of `φ` starting at `x`, and `x` itself when no strand starts
-there. -/
+/-- The end point of the strand of {lean}`φ` starting at {lean}`x`, and {lean}`x` itself when no
+strand starts there. -/
 def endpoint (φ : StrandDiagram α) (x : α) : α :=
   (φ x).getD x
 
@@ -130,8 +144,9 @@ theorem endpoint_eq_of_mem {φ : StrandDiagram α} {x a : α} (h : a ∈ φ x) :
   rw [Option.mem_def] at h
   simp [endpoint_def, h]
 
-/-- The starting point of the strand of `φ` ending at `y`, and `y` itself when no strand ends
-there. This inverts `TauCeti.StrandDiagram.endpoint` between the source and the target. -/
+/-- The starting point of the strand of {lean}`φ` ending at {lean}`y`, and {lean}`y` itself when no
+strand ends there. This inverts {name}`TauCeti.StrandDiagram.endpoint` between the source and the
+target. -/
 def startpoint (φ : StrandDiagram α) (y : α) : α :=
   (φ.toPEquiv.symm y).getD y
 
@@ -143,8 +158,8 @@ theorem startpoint_eq_of_mem {φ : StrandDiagram α} {x a : α} (h : a ∈ φ x)
     φ.startpoint a = x := by
   simp [startpoint_def, (PEquiv.eq_some_iff _).2 h]
 
-/-- The composite of two strand diagrams: first `φ`, then `ψ`. In the strands algebra it is the
-concatenation of the diagram of `φ` on the left with that of `ψ` on the right. -/
+/-- The composite of two strand diagrams: first {lean}`φ`, then {lean}`ψ`. In the strands algebra it
+is the concatenation of the diagram of {lean}`φ` on the left with that of {lean}`ψ` on the right. -/
 protected def trans (φ ψ : StrandDiagram α) : StrandDiagram α where
   toPEquiv := φ.toPEquiv.trans ψ.toPEquiv
   le_of_mem' i k h := by
@@ -168,7 +183,8 @@ theorem trans_assoc (φ ψ χ : StrandDiagram α) :
     (φ.trans ψ).trans χ = φ.trans (ψ.trans χ) :=
   toPEquiv_injective (PEquiv.trans_assoc _ _ _)
 
-/-- The identity diagram on a finite set `s`: one horizontal strand at each point of `s`. -/
+/-- The identity diagram on a finite set {lean}`s`: one horizontal strand at each point of
+{lean}`s`. -/
 def idOn (s : Finset α) : StrandDiagram α where
   toPEquiv := PEquiv.ofSet (s : Set α)
   le_of_mem' _ _ h := (PEquiv.mem_ofSet_iff.1 h).1.ge
@@ -181,9 +197,10 @@ theorem mem_idOn {s : Finset α} {i j : α} : j ∈ idOn s i ↔ i = j ∧ i ∈
   rw [Option.mem_def, idOn_apply]
   split_ifs with h <;> simp [h]
 
-/-- The strand diagram with a single strand, from `i` to `j ≥ i`. For `i < j` it is the basis
-element of the strands algebra that Lipshitz, Ozsváth and Thurston associate with the chord
-`[i, j]`; for `i = j` it is the identity diagram on `{i}` (`TauCeti.StrandDiagram.single_self`). -/
+/-- The strand diagram with a single strand, from {lean}`i` to $`j \ge i`. For $`i < j` it is the
+basis element of the strands algebra that Lipshitz, Ozsváth and Thurston associate with the chord
+$`[i, j]`; for $`i = j` it is the identity diagram on {lean}`({i} : Finset α)`
+({forward}`TauCeti.StrandDiagram.single_self`). -/
 def single (i j : α) (h : i ≤ j) : StrandDiagram α where
   toPEquiv := PEquiv.single i j
   le_of_mem' _ _ hk := by
@@ -233,11 +250,13 @@ variable [Fintype α]
 instance : DecidableEq (StrandDiagram α) :=
   fun φ ψ ↦ decidable_of_iff (∀ i, φ i = ψ i) ⟨ext, fun h _ ↦ h ▸ rfl⟩
 
-/-- The starting points of the strands of `φ`, the set `S` of the partial bijection `φ : S → T`. -/
+/-- The starting points of the strands of {lean}`φ`, the set $`S` of the partial bijection
+$`\varphi : S \to T`. -/
 def source (φ : StrandDiagram α) : Finset α :=
   {i | (φ i).isSome}
 
-/-- The end points of the strands of `φ`, the set `T` of the partial bijection `φ : S → T`. -/
+/-- The end points of the strands of {lean}`φ`, the set $`T` of the partial bijection
+$`\varphi : S \to T`. -/
 def target (φ : StrandDiagram α) : Finset α :=
   {j | (φ.toPEquiv.symm j).isSome}
 
@@ -282,12 +301,12 @@ theorem injOn_getD (φ : StrandDiagram α) : Set.InjOn (fun i ↦ (φ i).getD i)
 theorem card_target (φ : StrandDiagram α) : #φ.target = #φ.source := by
   rw [target_eq_image, card_image_of_injOn φ.injOn_getD]
 
-/-- The starting point of a strand of `φ` lies outside any set disjoint from the source. -/
+/-- The starting point of a strand of {lean}`φ` lies outside any set disjoint from the source. -/
 theorem notMem_of_mem_of_disjoint_source {φ : StrandDiagram α} {U : Finset α}
     (hs : Disjoint φ.source U) {i j : α} (hij : j ∈ φ i) : i ∉ U :=
   disjoint_left.1 hs (mem_source.2 ⟨j, hij⟩)
 
-/-- The end point of a strand of `φ` lies outside any set disjoint from the target. -/
+/-- The end point of a strand of {lean}`φ` lies outside any set disjoint from the target. -/
 theorem notMem_of_mem_of_disjoint_target {φ : StrandDiagram α} {U : Finset α}
     (ht : Disjoint φ.target U) {i j : α} (hij : j ∈ φ i) : j ∉ U :=
   disjoint_left.1 ht (mem_target.2 ⟨i, hij⟩)
@@ -304,7 +323,7 @@ theorem target_idOn (s : Finset α) : (idOn s).target = s := by
   simp only [mem_target, mem_idOn]
   simp
 
-/-- If `φ` ends where `ψ` starts, their composite starts where `φ` does. -/
+/-- If {lean}`φ` ends where {lean}`ψ` starts, their composite starts where {lean}`φ` does. -/
 theorem source_trans_of_target_eq {φ ψ : StrandDiagram α} (h : φ.target = ψ.source) :
     (φ.trans ψ).source = φ.source := by
   ext i
@@ -313,7 +332,7 @@ theorem source_trans_of_target_eq {φ ψ : StrandDiagram α} (h : φ.target = ψ
   obtain ⟨k, hk⟩ := mem_source.1 (h ▸ mem_target.2 ⟨i, hj⟩)
   exact ⟨k, j, hj, hk⟩
 
-/-- If `φ` ends where `ψ` starts, their composite ends where `ψ` does. -/
+/-- If {lean}`φ` ends where {lean}`ψ` starts, their composite ends where {lean}`ψ` does. -/
 theorem target_trans_of_target_eq {φ ψ : StrandDiagram α} (h : φ.target = ψ.source) :
     (φ.trans ψ).target = ψ.target := by
   ext k
@@ -334,7 +353,7 @@ theorem endpoint_mem_target {φ : StrandDiagram α} {x : α} (hx : x ∈ φ.sour
 theorem le_endpoint {φ : StrandDiagram α} {x : α} (hx : x ∈ φ.source) : x ≤ φ.endpoint x :=
   φ.le_of_mem (endpoint_mem hx)
 
-/-- A point that is not a starting point of `φ` is its own end point. -/
+/-- A point that is not a starting point of {lean}`φ` is its own end point. -/
 theorem endpoint_of_notMem_source {φ : StrandDiagram α} {x : α} (hx : x ∉ φ.source) :
     φ.endpoint x = x := by
   rw [mem_source, not_exists] at hx
@@ -379,9 +398,9 @@ theorem trans_idOn_of_target_eq {s : Finset α} {φ : StrandDiagram α} (h : φ.
   refine ⟨fun ⟨_, hj, rfl, _⟩ ↦ hj, fun hk ↦ ⟨k, hk, rfl, ?_⟩⟩
   exact h ▸ mem_target.2 ⟨i, hk⟩
 
-/-- **Only identity diagrams factor an identity diagram.** If `φ` ends where `ψ` starts, their
-composite is the identity diagram on `s` exactly when both are. Strands go upwards, so a strand of
-the composite returning to its starting point is horizontal in both factors. -/
+/-- *Only identity diagrams factor an identity diagram.* If {lean}`φ` ends where {lean}`ψ` starts,
+their composite is the identity diagram on {lean}`s` exactly when both are. Strands go upwards, so a
+strand of the composite returning to its starting point is horizontal in both factors. -/
 theorem trans_eq_idOn_iff_of_target_eq {φ ψ : StrandDiagram α} (h : φ.target = ψ.source)
     {s : Finset α} : φ.trans ψ = idOn s ↔ φ = idOn s ∧ ψ = idOn s := by
   refine ⟨fun hφψ ↦ ?_, fun ⟨hφ, hψ⟩ ↦ by
@@ -407,9 +426,9 @@ theorem trans_eq_idOn_iff_of_target_eq {φ ψ : StrandDiagram α} (h : φ.target
   refine ⟨hφ', ?_⟩
   rwa [hφ', idOn_trans_of_eq_source (by rwa [hφ', target_idOn] at h)] at hφψ
 
-/-- The inversions of a strand diagram: the pairs `i < j` of starting points whose strands cross,
-`φ j < φ i`. These are the inversions (`Finset.inversions`) of the end-point map of `φ` on its
-source. -/
+/-- The inversions of a strand diagram: the pairs $`i < j` of starting points whose strands cross,
+$`\varphi j < \varphi i`. These are the inversions ({name}`Finset.inversions`) of the end-point map
+of {lean}`φ` on its source. -/
 def inversions (φ : StrandDiagram α) : Finset (α × α) :=
   φ.source.inversions φ.endpoint
 
@@ -439,8 +458,8 @@ theorem snd_mem_source_of_mem_inversions {φ : StrandDiagram α} {p : α × α}
   obtain ⟨-, -, -, b, hb, -⟩ := mem_inversions.1 h
   exact mem_source.2 ⟨b, hb⟩
 
-/-- The strands of `φ` starting at `x` and `y`, with end points `a` and `b`, cross exactly when
-`x < y` and `b < a`. -/
+/-- The strands of {lean}`φ` starting at {lean}`x` and {lean}`y`, with end points {lean}`a` and
+{lean}`b`, cross exactly when $`x < y` and $`b < a`. -/
 theorem mem_inversions_iff_of_mem {φ : StrandDiagram α} {x y a b : α} (ha : a ∈ φ x)
     (hb : b ∈ φ y) :
     (x, y) ∈ φ.inversions ↔ x < y ∧ b < a := by
@@ -448,8 +467,8 @@ theorem mem_inversions_iff_of_mem {φ : StrandDiagram α} {x y a b : α} (ha : a
   refine ⟨fun ⟨hxy, a', ha', b', hb', h⟩ ↦ ⟨hxy, ?_⟩, fun ⟨hxy, h⟩ ↦ ⟨hxy, a, ha, b, hb, h⟩⟩
   rwa [Option.mem_unique ha' ha, Option.mem_unique hb' hb] at h
 
-/-- For distinct `x` and `y`, the sorted pair `(min x y, max x y)` is a crossing exactly when the
-strands from `x` and `y` reverse their order. -/
+/-- For distinct {lean}`x` and {lean}`y`, the sorted pair {lean}`(min x y, max x y)` is a crossing
+exactly when the strands from {lean}`x` and {lean}`y` reverse their order. -/
 theorem min_max_mem_inversions_iff {φ : StrandDiagram α} {x y a b : α} (hxy : x ≠ y)
     (ha : a ∈ φ x) (hb : b ∈ φ y) : (min x y, max x y) ∈ φ.inversions ↔ (x < y ↔ b < a) := by
   have hab : a ≠ b := φ.ne_of_mem_of_mem_of_ne ha hb hxy
@@ -471,8 +490,8 @@ theorem mem_source_of_min_max_mem_inversions {φ : StrandDiagram α} {x y : α}
   · simp only [min_eq_right hxy, max_eq_left hxy] at h₁ h₂
     exact ⟨h₂, h₁⟩
 
-/-- The number of crossings of a strand diagram, written `inv(φ)` by Lipshitz, Ozsváth and
-Thurston. -/
+/-- The number of crossings of a strand diagram, written $`\operatorname{inv}(\varphi)` by Lipshitz,
+Ozsváth and Thurston. -/
 def inversionCount (φ : StrandDiagram α) : ℕ :=
   #φ.inversions
 
@@ -490,9 +509,9 @@ theorem inversions_idOn (s : Finset α) : (idOn s).inversions = ∅ := by
 theorem inversionCount_idOn (s : Finset α) : (idOn s).inversionCount = 0 := by
   simp [inversionCount_def]
 
-/-- **Inversion counts are subadditive.** Every crossing of the concatenation of two strand
-diagrams comes from a crossing of one of them: either the two strands already cross in `φ`, or
-they run in order through `φ` and cross in `ψ`. -/
+/-- *Inversion counts are subadditive.* Every crossing of the concatenation of two strand
+diagrams comes from a crossing of one of them: either the two strands already cross in {lean}`φ`, or
+they run in order through {lean}`φ` and cross in {lean}`ψ`. -/
 theorem inversionCount_trans_le (φ ψ : StrandDiagram α) :
     (φ.trans ψ).inversionCount ≤ φ.inversionCount + ψ.inversionCount := by
   classical
@@ -526,10 +545,11 @@ theorem inversionCount_trans_le (φ ψ : StrandDiagram α) :
     obtain ⟨rfl, rfl⟩ := he
     exact Prod.ext (φ.toPEquiv.inj ha ha') (φ.toPEquiv.inj hb hb')
 
-/-- Two strand diagrams are composable when the target of `φ` is the source of `ψ` and their
-concatenation has no double crossing, that is, the inversion counts add:
-`inv (φ.trans ψ) = inv φ + inv ψ`. The product of `φ` and `ψ` in the strands algebra is their
-composite when they are composable and zero otherwise. -/
+/-- Two strand diagrams are composable when the target of {lean}`φ` is the source of {lean}`ψ` and
+their concatenation has no double crossing, that is, the inversion counts add:
+$`\operatorname{inv}(\operatorname{trans}(\varphi, \psi)) = \operatorname{inv}(\varphi) + \operatorname{inv}(\psi)`.
+The product of {lean}`φ` and {lean}`ψ` in the strands algebra is their composite when they are
+composable and zero otherwise. -/
 def Composable (φ ψ : StrandDiagram α) : Prop :=
   φ.target = ψ.source ∧ (φ.trans ψ).inversionCount = φ.inversionCount + ψ.inversionCount
 
@@ -550,8 +570,9 @@ theorem Composable.inversionCount_trans {φ ψ : StrandDiagram α} (h : φ.Compo
   h.2
 
 /-- The two bracketings of a triple product in the strands algebra are nonzero under the same
-condition: both say that `φ`, `ψ`, `χ` can be concatenated in turn and that
-`inv (φ.trans ψ).trans χ = inv φ + inv ψ + inv χ`. -/
+condition: both say that {lean}`φ`, {lean}`ψ`, {lean}`χ` can be concatenated in turn and that
+$`\operatorname{inv}(\operatorname{trans}(\operatorname{trans}(\varphi, \psi), \chi)) = \operatorname{inv}(\varphi) + \operatorname{inv}(\psi) + \operatorname{inv}(\chi)`.
+-/
 theorem trans_composable_and_composable_iff (φ ψ χ : StrandDiagram α) :
     (φ.trans ψ).Composable χ ∧ φ.Composable ψ ↔ φ.Composable (ψ.trans χ) ∧ ψ.Composable χ := by
   have h₁ := inversionCount_trans_le φ ψ
@@ -604,8 +625,8 @@ theorem inversions_eq_empty_of_card_source_le_one {φ : StrandDiagram α} (h : #
     Finset.card_le_one.1 h _ (fst_mem_source_of_mem_inversions hp) _
       (snd_mem_source_of_mem_inversions hp)
 
-/-- **The crossings of a diagram with two strands.** If `φ` has the two strands `x ↦ x'` and
-`y ↦ y'` and no others, it has one crossing when the strands cross and none otherwise. -/
+/-- *The crossings of a diagram with two strands.* If {lean}`φ` has the two strands $`x \mapsto x'`
+and $`y \mapsto y'` and no others, it has one crossing when the strands cross and none otherwise. -/
 theorem inversionCount_eq_ite_of_source_eq_pair {φ : StrandDiagram α} {x y x' y' : α}
     (hx : x' ∈ φ x) (hy : y' ∈ φ y) (hs : φ.source = {x, y}) :
     φ.inversionCount = if x < y ∧ y' < x' ∨ y < x ∧ x' < y' then 1 else 0 := by

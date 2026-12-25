@@ -8,85 +8,95 @@ module
 public import TauCeti.Algebra.Module.Submodule.LinearMap.Basic
 public import TauCeti.LowDimTopology.Heegaard.Knot.AlexanderFiltration
 public import TauCeti.LowDimTopology.Heegaard.Knot.BasepointSwap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complexes `A_s` and the maps `v_s` and `h_s` of the knot surgery mapping cone
+# The complexes $`A_s` and the maps $`v_s` and $`h_s` of the knot surgery mapping cone
 
-Let `(Σ, α, β, w, z)` be a doubly pointed Heegaard diagram of a knot `K` in a closed
-three-manifold `Y`, with an Alexander grading `A` of its generators:
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`. The integer surgery formula
-of Ozsváth and Szabó computes the Heegaard Floer homology of the surgeries on `K` as the homology
-of a mapping cone built from the subcomplexes of the knot complex `CFK^∞`, with basis the cells
-`[x, i, j]` with `j - i = A(x)`. In the minus convention these are, for every integer `s`,
+Let $`(\Sigma, \alpha, \beta, w, z)` be a doubly pointed Heegaard diagram of a knot $`K` in a closed
+three-manifold $`Y`, with an Alexander grading $`A` of its generators:
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`. The integer surgery
+formula of Ozsváth and Szabó computes the Heegaard Floer homology of the surgeries on $`K` as the
+homology of a mapping cone built from the subcomplexes of the knot complex $`CFK^\infty`, with basis
+the cells $`[x, i, j]` with $`j - i = A(x)`. In the minus convention these are, for every integer
+$`s`,
 
-`A_s = C{max(i, j - s) ≤ 0}` and `B = C{i ≤ 0}`,
+$`A_s = C\{\max(i, j - s) \le 0\}` and $`B = C\{i \le 0\}`,
 
-(`TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule`, and
-`TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`), both subcomplexes because the
-differential increases neither index, and two maps out of `A_s`:
+({forward}`TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule`, and
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusSubmodule`), both subcomplexes because the
+differential increases neither index, and two maps out of $`A_s`:
 
-* the **vertical map** `v_s : A_s → B`, the inclusion. Forgetting the second index identifies `B`
-  with `CF⁻(Y)` of the diagram pointed at `w`, the cell `[x, i, j]` going to `U ^ (-i) x`, so `v_s`
-  is read as a map to the chains of `CF⁻(Σ, α, β, w)`
-  (`TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap`);
-* the **horizontal map**, the inclusion of `A_s` into `C{j ≤ s}`, followed by the shift by
-  `(s, s)` onto `C{j ≤ 0}` and by the identification of `C{j ≤ 0}` with `CF⁻(Y)` of the diagram
-  pointed at `z`, the cell `[x, i, j]` going to `U ^ (-j) x`. Altogether `[x, i, j]` goes to
-  `U ^ (s - j) x` in the chains of `CF⁻(Σ, α, β, z)`
-  (`TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap`). The identification of `C{j ≤ 0}` is
-  that of `C{i ≤ 0}` for the diagram with the basepoints exchanged
-  (`TauCeti.LowDimTopology.Heegaard.Knot.BasepointSwap`).
+* the *vertical map* $`v_s : A_s \to B`, the inclusion. Forgetting the second index identifies $`B`
+  with $`CF^-(Y)` of the diagram pointed at $`w`, the cell $`[x, i, j]` going to $`U^{-i} x`, so
+  $`v_s` is read as a map to the chains of $`CF^-(\Sigma, \alpha, \beta, w)`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap`);
+* the *horizontal map*, the inclusion of $`A_s` into $`C\{j \le s\}`, followed by the shift by
+  $`(s, s)` onto $`C\{j \le 0\}` and by the identification of $`C\{j \le 0\}` with $`CF^-(Y)` of the
+  diagram pointed at $`z`, the cell $`[x, i, j]` going to $`U^{-j} x`. Altogether $`[x, i, j]` goes
+  to $`U^{s - j} x` in the chains of $`CF^-(\Sigma, \alpha, \beta, z)`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap`). The identification of
+  $`C\{j \le 0\}` is that of $`C\{i \le 0\}` for the diagram with the basepoints exchanged
+  ({module}`TauCeti.LowDimTopology.Heegaard.Knot.BasepointSwap`).
 
-The map `h_s : A_s → B` of the mapping cone is the horizontal map followed by a chain homotopy
-equivalence `CF⁻(Σ, α, β, z) → CF⁻(Σ, α, β, w)` between the two diagrams of `Y`, coming from
-Heegaard moves; this equivalence is not constructed here. The mapping cone of `n`-surgery is that of
-`⊕_s A_s → ⊕_s B_s`, the map `v_s` going to `B_s` and `h_s` to `B_{s + n}`.
+The map $`h_s : A_s \to B` of the mapping cone is the horizontal map followed by a chain homotopy
+equivalence $`CF^-(\Sigma, \alpha, \beta, z) \to CF^-(\Sigma, \alpha, \beta, w)` between the two
+diagrams of $`Y`, coming from Heegaard moves; this equivalence is not constructed here. The mapping
+cone of $`n`-surgery is that of $`\bigoplus_s A_s \to \bigoplus_s B_s`, the map $`v_s` going to
+$`B_s` and $`h_s` to $`B_{s + n}`.
 
 The results of this file are the following.
 
-* `A_s` is a subcomplex of `CFK^∞` contained in `B` and increasing with `s`
-  (`knotInfinitySurgerySubmodule_le_comap_knotInfinityDifferential`,
-  `knotInfinitySurgerySubmodule_le_knotInfinityMinusSubmodule`,
-  `knotInfinitySurgerySubmodule_mono`).
-* Both maps are injective chain maps: the vertical map intertwines the differential of `A_s` with
-  the minus differential of the diagram pointed at `w`
-  (`knotSurgeryVerticalMap_restrict_knotInfinityDifferential`), and the horizontal map with that
-  of the diagram pointed at `z`
-  (`knotSurgeryHorizontalMap_restrict_knotInfinityDifferential`).
-* The image of the vertical map is the level `F_s` of the Alexander filtration of `CF⁻(Y)`
-  (`range_knotSurgeryVerticalMap`), spanned by the chains `U ^ k x` with `A(x) - k ≤ s`. The image
-  of the horizontal map is the level `F_{-s}` of the Alexander filtration for the grading `-A` of
-  the diagram pointed at `z` (`range_knotSurgeryHorizontalMap`), spanned by the chains `U ^ k x`
-  with `-A(x) - k ≤ -s`.
-* **Large and small `s`.** The vertical map is onto exactly when `A(x) ≤ s` for every generator
-  `x` (`knotSurgeryVerticalMap_surjective_iff`), and the horizontal map exactly when `s ≤ A(x)` for
-  every generator `x` (`knotSurgeryHorizontalMap_surjective_iff`). Equivalently `A_s = B` exactly
-  when `s` is at least every Alexander grading, and `A_s = C{j ≤ s}` exactly when `s` is at most
-  every Alexander grading (`knotInfinitySurgerySubmodule_eq_knotInfinityMinusSubmodule_iff`,
-  `knotInfinitySurgerySubmodule_eq_comap_knotInfinityFiltration_iff`). For a diagram with finitely
-  many generators, `v_s` is thus an isomorphism for all large `s` and the horizontal map for all
-  small `s`, which is what truncates the mapping cone to finitely many `s`.
+* $`A_s` is a subcomplex of $`CFK^\infty` contained in $`B` and increasing with $`s`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule_le_comap_knotInfinityDifferential)}`knotInfinitySurgerySubmodule_le_comap_knotInfinityDifferential`,
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule_le_knotInfinityMinusSubmodule)}`knotInfinitySurgerySubmodule_le_knotInfinityMinusSubmodule`,
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule_mono)}`knotInfinitySurgerySubmodule_mono`).
+* Both maps are injective chain maps: the vertical map intertwines the differential of $`A_s` with
+  the minus differential of the diagram pointed at $`w`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap_restrict_knotInfinityDifferential)}`knotSurgeryVerticalMap_restrict_knotInfinityDifferential`),
+  and the horizontal map with that of the diagram pointed at $`z`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap_restrict_knotInfinityDifferential)}`knotSurgeryHorizontalMap_restrict_knotInfinityDifferential`).
+* The image of the vertical map is the level $`F_s` of the Alexander filtration of $`CF^-(Y)`
+  ({forward (full := TauCeti.HeegaardRegionSystem.range_knotSurgeryVerticalMap)}`range_knotSurgeryVerticalMap`),
+  spanned by the chains $`U^k x` with $`A(x) - k \le s`. The image of the horizontal map is the
+  level $`F_{-s}` of the Alexander filtration for the grading $`-A` of the diagram pointed at $`z`
+  ({forward (full := TauCeti.HeegaardRegionSystem.range_knotSurgeryHorizontalMap)}`range_knotSurgeryHorizontalMap`),
+  spanned by the chains $`U^k x` with $`-A(x) - k \le -s`.
+* *Large and small $`s`.* The vertical map is onto exactly when $`A(x) \le s` for every generator
+  $`x`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap_surjective_iff)}`knotSurgeryVerticalMap_surjective_iff`),
+  and the horizontal map exactly when $`s \le A(x)` for every generator $`x`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap_surjective_iff)}`knotSurgeryHorizontalMap_surjective_iff`).
+  Equivalently $`A_s = B` exactly when $`s` is at least every Alexander grading, and
+  $`A_s = C\{j \le s\}` exactly when $`s` is at most every Alexander grading
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule_eq_knotInfinityMinusSubmodule_iff)}`knotInfinitySurgerySubmodule_eq_knotInfinityMinusSubmodule_iff`,
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule_eq_comap_knotInfinityFiltration_iff)}`knotInfinitySurgerySubmodule_eq_comap_knotInfinityFiltration_iff`).
+  For a diagram with finitely many generators, $`v_s` is thus an isomorphism for all large $`s` and
+  the horizontal map for all small $`s`, which is what truncates the mapping cone to finitely many
+  $`s`.
 
-As for the other differentials of `TauCeti.HeegaardRegionSystem`, these are counts of domains rather
-than of holomorphic disks, and `∂ ∘ ∂ = 0` is not proved here.
+As for the other differentials of {name}`TauCeti.HeegaardRegionSystem`, these are counts of domains
+rather than of holomorphic disks, and $`\partial \circ \partial = 0` is not proved here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule`: the subcomplex
-  `A_s = C{max(i, j - s) ≤ 0}` of `CFK^∞`.
-* `TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap`: the vertical map from `A_s` to the chains
-  of `CF⁻` of the diagram pointed at `w`, `[x, i, j] ↦ U ^ (-i) x`.
-* `TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap`: the horizontal map from `A_s` to the
-  chains of `CF⁻` of the diagram pointed at `z`, `[x, i, j] ↦ U ^ (s - j) x`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinitySurgerySubmodule`: the subcomplex
+  $`A_s = C\{\max(i, j - s) \le 0\}` of $`CFK^\infty`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotSurgeryVerticalMap`: the vertical map from $`A_s` to
+  the chains of $`CF^-` of the diagram pointed at $`w`, $`[x, i, j] \mapsto U^{-i} x`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotSurgeryHorizontalMap`: the horizontal map from $`A_s`
+  to the chains of $`CF^-` of the diagram pointed at $`z`, $`[x, i, j] \mapsto U^{s - j} x`.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Knot Floer homology and integer surgeries*, Algebr. Geom. Topol. **8**
-  (2008), [arXiv:math/0410300](https://arxiv.org/abs/math/0410300) (the complexes `A_s` and `B`,
-  the maps `v_s` and `h_s`, and the mapping cone, in the plus convention).
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
+* P. Ozsváth and Z. Szabó, _Knot Floer homology and integer surgeries_, Algebr. Geom. Topol. *8*
+  (2008), [arXiv:math/0410300](https://arxiv.org/abs/math/0410300) (the complexes $`A_s` and $`B`,
+  the maps $`v_s` and $`h_s`, and the mapping cone, in the plus convention).
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
   [arXiv:1011.1317](https://arxiv.org/abs/1011.1317) (the knot case in the minus convention,
-  `A⁻_s = C{max(i, j - s) ≤ 0}`).
+  $`A^-_s = C\{\max(i, j - s) \le 0\}`).
 -/
 
 public section
@@ -105,21 +115,22 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Submodule
 
 variable (H) in
-/-- The subcomplex `A_s = C{max(i, j - s) ≤ 0}` of `CFK^∞` for an Alexander grading `A`: the chains
-of `CFK^∞` supported on the cells `[x, i, j]` with `i ≤ 0` and `j ≤ s`. -/
+/-- The subcomplex $`A_s = C\{\max(i, j - s) \le 0\}` of $`CFK^\infty` for an Alexander grading
+{lean}`A`: the chains of $`CFK^\infty` supported on the cells $`[x, i, j]` with $`i \le 0` and
+$`j \le s`. -/
 noncomputable def knotInfinitySurgerySubmodule (A : H.Generator → ℤ) (s : ℤ) :
     Submodule (ZMod 2) (H.knotInfinityAlexanderSubmodule A) :=
   (H.knotInfinityFiltration {p | p.1 ≤ 0 ∧ p.2 ≤ s}).comap
     (H.knotInfinityAlexanderSubmodule A).subtype
 
-/-- A chain of `CFK^∞` lies in `A_s` exactly when every cell `[x, i, j]` of its support has `i ≤ 0`
-and `j ≤ s`. -/
+/-- A chain of $`CFK^\infty` lies in $`A_s` exactly when every cell $`[x, i, j]` of its support has
+$`i \le 0` and $`j \le s`. -/
 theorem mem_knotInfinitySurgerySubmodule_iff {c : H.knotInfinityAlexanderSubmodule A} :
     c ∈ H.knotInfinitySurgerySubmodule A s ↔
       ∀ g ∈ (c : H.Generator × ℤ × ℤ →₀ ZMod 2).support, g.2.1 ≤ 0 ∧ g.2.2 ≤ s :=
   mem_comap_knotInfinityFiltration_iff
 
-/-- A chain of `A_s` vanishes at every cell `[x, i, j]` with `0 < i` or `s < j`. -/
+/-- A chain of $`A_s` vanishes at every cell $`[x, i, j]` with $`0 < i` or $`s < j`. -/
 theorem apply_eq_zero_of_mem_knotInfinitySurgerySubmodule {c : H.knotInfinityAlexanderSubmodule A}
     (hc : c ∈ H.knotInfinitySurgerySubmodule A s) {x : H.Generator} {i j : ℤ}
     (h : 0 < i ∨ s < j) : (c : H.Generator × ℤ × ℤ →₀ ZMod 2) (x, i, j) = 0 := by
@@ -128,27 +139,27 @@ theorem apply_eq_zero_of_mem_knotInfinitySurgerySubmodule {c : H.knotInfinityAle
   simp only at this
   omega
 
-/-- `A_s` is contained in `B = C{i ≤ 0}`. -/
+/-- $`A_s` is contained in $`B = C\{i \le 0\}`. -/
 theorem knotInfinitySurgerySubmodule_le_knotInfinityMinusSubmodule :
     H.knotInfinitySurgerySubmodule A s ≤ H.knotInfinityMinusSubmodule A := fun _ hc =>
   (mem_knotInfinityMinusSubmodule_iff.trans mem_knotInfinityFiltration_iff).mpr fun g hg =>
     (mem_knotInfinitySurgerySubmodule_iff.mp hc g hg).1
 
-/-- `A_s` is contained in `C{j ≤ s}`. -/
+/-- $`A_s` is contained in $`C\{j \le s\}`. -/
 theorem knotInfinitySurgerySubmodule_le_comap_knotInfinityFiltration :
     H.knotInfinitySurgerySubmodule A s ≤ (H.knotInfinityFiltration {p | p.2 ≤ s}).comap
       (H.knotInfinityAlexanderSubmodule A).subtype := fun _ hc =>
   mem_comap_knotInfinityFiltration_iff.mpr fun g hg =>
     (mem_knotInfinitySurgerySubmodule_iff.mp hc g hg).2
 
-/-- `A_s` increases with `s`. -/
+/-- $`A_s` increases with $`s`. -/
 theorem knotInfinitySurgerySubmodule_mono : Monotone (H.knotInfinitySurgerySubmodule A) :=
   fun _ _ hst _ hc => mem_knotInfinitySurgerySubmodule_iff.mpr fun g hg =>
     ⟨(mem_knotInfinitySurgerySubmodule_iff.mp hc g hg).1,
       (mem_knotInfinitySurgerySubmodule_iff.mp hc g hg).2.trans hst⟩
 
-/-- **Large `s`.** `A_s` is all of `B = C{i ≤ 0}` exactly when `s` is at least the Alexander grading
-of every generator. -/
+/-- *Large {lean}`s`.* $`A_s` is all of $`B = C\{i \le 0\}` exactly when {lean}`s` is at least the
+Alexander grading of every generator. -/
 theorem knotInfinitySurgerySubmodule_eq_knotInfinityMinusSubmodule_iff :
     H.knotInfinitySurgerySubmodule A s = H.knotInfinityMinusSubmodule A ↔ ∀ x, A x ≤ s := by
   refine ⟨fun h x => ?_, fun h => le_antisymm
@@ -171,8 +182,8 @@ theorem knotInfinitySurgerySubmodule_eq_knotInfinityMinusSubmodule_iff :
     dsimp only
     omega
 
-/-- **Small `s`.** `A_s` is all of `C{j ≤ s}` exactly when `s` is at most the Alexander grading of
-every generator. -/
+/-- *Small {lean}`s`.* $`A_s` is all of $`C\{j \le s\}` exactly when {lean}`s` is at most the
+Alexander grading of every generator. -/
 theorem knotInfinitySurgerySubmodule_eq_comap_knotInfinityFiltration_iff :
     H.knotInfinitySurgerySubmodule A s = (H.knotInfinityFiltration {p | p.2 ≤ s}).comap
         (H.knotInfinityAlexanderSubmodule A).subtype ↔ ∀ x, s ≤ A x := by
@@ -200,7 +211,7 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **`A_s` is a subcomplex of `CFK^∞`.** -/
+/-- *$`A_s` is a subcomplex of $`CFK^\infty`.* -/
 theorem knotInfinitySurgerySubmodule_le_comap_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w)) :
@@ -215,18 +226,18 @@ end Submodule
 section Vertical
 
 variable (H) in
-/-- The **vertical map** `v_s` of the knot surgery mapping cone, from `A_s` to the chains of `CF⁻`
-of the diagram pointed at `w`: the inclusion of `A_s` into `B = C{i ≤ 0}`, followed by the
-identification of `B` with `CF⁻` forgetting the second index
-(`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`). It sends the cell `[x, i, j]` to
-`U ^ (-i) x`. -/
+/-- The *vertical map* $`v_s` of the knot surgery mapping cone, from $`A_s` to the chains of $`CF^-`
+of the diagram pointed at $`w`: the inclusion of $`A_s` into $`B = C\{i \le 0\}`, followed by the
+identification of $`B` with $`CF^-` forgetting the second index
+({name}`TauCeti.HeegaardRegionSystem.knotInfinityMinusEquiv`). It sends the cell $`[x, i, j]` to
+$`U^{-i} x`. -/
 noncomputable def knotSurgeryVerticalMap (A : H.Generator → ℤ) (s : ℤ) :
     H.knotInfinitySurgerySubmodule A s →ₗ[ZMod 2] H.Generator →₀ (ZMod 2)[X] :=
   (H.knotInfinityMinusEquiv A).toLinearMap ∘ₗ
     Submodule.inclusion knotInfinitySurgerySubmodule_le_knotInfinityMinusSubmodule
 
-/-- The coefficient of `U ^ k` in the coefficient of `x` of the vertical map of `c` is the
-coefficient of `c` at the cell `[x, -k, A(x) - k]`. -/
+/-- The coefficient of $`U^k` in the coefficient of {lean}`x` of the vertical map of {lean}`c` is
+the coefficient of {lean}`c` at the cell $`[x, -k, A(x) - k]`. -/
 @[simp]
 theorem coeff_knotSurgeryVerticalMap_apply (c : H.knotInfinitySurgerySubmodule A s)
     (x : H.Generator) (k : ℕ) :
@@ -239,8 +250,8 @@ theorem knotSurgeryVerticalMap_injective :
     Function.Injective (H.knotSurgeryVerticalMap A s) :=
   (H.knotInfinityMinusEquiv A).injective.comp (Submodule.inclusion_injective _)
 
-/-- **The image of the vertical map is the Alexander filtration level `F_s` of `CF⁻`**, spanned by
-the chains `U ^ k x` with `A(x) - k ≤ s`. -/
+/-- *The image of the vertical map is the Alexander filtration level $`F_s` of $`CF^-`*, spanned by
+the chains $`U^k x` with $`A(x) - k \le s`. -/
 theorem range_knotSurgeryVerticalMap :
     LinearMap.range (H.knotSurgeryVerticalMap A s) =
       (H.knotMinusAlexanderFiltration A s).restrictScalars (ZMod 2) := by
@@ -258,7 +269,8 @@ theorem range_knotSurgeryVerticalMap :
     knotInfinityMinusEquiv_mem_knotMinusAlexanderFiltration_iff, Submodule.mem_comap,
     Submodule.coe_subtype, hc]
 
-/-- When `A_s ⊆ A_{s'}`, as for `s ≤ s'`, the vertical map `v_{s'}` restricted to `A_s` is `v_s`. -/
+/-- When $`A_s \subseteq A_{s'}`, as for $`s \le s'`, the vertical map $`v_{s'}` restricted to
+$`A_s` is $`v_s`. -/
 @[simp]
 theorem knotSurgeryVerticalMap_inclusion {s' : ℤ}
     (h : H.knotInfinitySurgerySubmodule A s ≤ H.knotInfinitySurgerySubmodule A s')
@@ -268,8 +280,8 @@ theorem knotSurgeryVerticalMap_inclusion {s' : ℤ}
   ext x k
   simp
 
-/-- **The vertical map is onto exactly for large `s`**: exactly when `s` is at least the Alexander
-grading of every generator. -/
+/-- *The vertical map is onto exactly for large {lean}`s`*: exactly when {lean}`s` is at least the
+Alexander grading of every generator. -/
 theorem knotSurgeryVerticalMap_surjective_iff :
     Function.Surjective (H.knotSurgeryVerticalMap A s) ↔ ∀ x, A x ≤ s := by
   rw [knotSurgeryVerticalMap, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
@@ -280,10 +292,10 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The vertical map is a chain map.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the vertical map intertwines
-the differential of `CFK^∞` restricted to `A_s` with the minus differential of the diagram pointed
-at `w` alone. -/
+/-- *The vertical map is a chain map.* For an Alexander grading {lean}`A` with
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, the vertical map
+intertwines the differential of $`CFK^\infty` restricted to $`A_s` with the minus differential of
+the diagram pointed at {lean}`w` alone. -/
 theorem knotSurgeryVerticalMap_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -303,8 +315,8 @@ end Vertical
 
 section Horizontal
 
-/-- Exchanging the indices and shifting by `(s, s)` carries `C{j ≤ s}` for `A` onto `C{i ≤ 0}` for
-`-A`, `[x, i, j] ↦ [x, j - s, i - s]`. -/
+/-- Exchanging the indices and shifting by $`(s, s)` carries $`C\{j \le s\}` for {lean}`A` onto
+$`C\{i \le 0\}` for $`-A`, $`[x, i, j] \mapsto [x, j - s, i - s]`. -/
 private theorem map_comap_knotInfinityFiltration (A : H.Generator → ℤ) (s : ℤ) :
     ((H.knotInfinityFiltration {p | p.2 ≤ s}).comap
         (H.knotInfinityAlexanderSubmodule A).subtype).map
@@ -325,10 +337,10 @@ private theorem map_comap_knotInfinityFiltration (A : H.Generator → ℤ) (s : 
     knotInfinityShift_mem_knotInfinityFiltration_iff, mem_knotInfinityMinusSubmodule_iff]
 
 variable (H) in
-/-- The identification of the chains of `CFK^∞` for `A` in `C{j ≤ s}` with the subcomplex
-`C{i ≤ 0}` of `CFK^∞` for the Alexander grading `-A` of the diagram with the basepoints exchanged,
-`[x, i, j] ↦ [x, j - s, i - s]`: the shift by `(s, s)` onto `C{j ≤ 0}` and the exchange of the
-indices. -/
+/-- The identification of the chains of $`CFK^\infty` for {lean}`A` in $`C\{j \le s\}` with the
+subcomplex $`C\{i \le 0\}` of $`CFK^\infty` for the Alexander grading $`-A` of the diagram with the
+basepoints exchanged, $`[x, i, j] \mapsto [x, j - s, i - s]`: the shift by $`(s, s)` onto
+$`C\{j \le 0\}` and the exchange of the indices. -/
 private noncomputable def knotSurgeryHorizontalEquiv (A : H.Generator → ℤ) (s : ℤ) :
     (H.knotInfinityFiltration {p | p.2 ≤ s}).comap (H.knotInfinityAlexanderSubmodule A).subtype
       ≃ₗ[ZMod 2] H.knotInfinityMinusSubmodule (-A) :=
@@ -348,19 +360,19 @@ private theorem coe_coe_knotSurgeryHorizontalEquiv_apply
     coe_knotInfinityAlexanderShift_apply, LinearEquiv.ofSubmodules_apply]
 
 variable (H) in
-/-- The **horizontal map** of the knot surgery mapping cone, from `A_s` to the chains of `CF⁻` of
-the diagram pointed at `z`: the inclusion of `A_s` into `C{j ≤ s}`, followed by the shift by
-`(s, s)` onto `C{j ≤ 0}` and by the identification of `C{j ≤ 0}` with `CF⁻` of the diagram pointed
-at `z`, forgetting the first index. It sends the cell `[x, i, j]` to `U ^ (s - j) x`. The map `h_s`
-of the mapping cone is this map followed by a homotopy equivalence from `CF⁻` of the diagram pointed
-at `z` to that of the diagram pointed at `w`. -/
+/-- The *horizontal map* of the knot surgery mapping cone, from $`A_s` to the chains of $`CF^-` of
+the diagram pointed at $`z`: the inclusion of $`A_s` into $`C\{j \le s\}`, followed by the shift by
+$`(s, s)` onto $`C\{j \le 0\}` and by the identification of $`C\{j \le 0\}` with $`CF^-` of the
+diagram pointed at $`z`, forgetting the first index. It sends the cell $`[x, i, j]` to
+$`U^{s - j} x`. The map $`h_s` of the mapping cone is this map followed by a homotopy equivalence
+from $`CF^-` of the diagram pointed at $`z` to that of the diagram pointed at $`w`. -/
 noncomputable def knotSurgeryHorizontalMap (A : H.Generator → ℤ) (s : ℤ) :
     H.knotInfinitySurgerySubmodule A s →ₗ[ZMod 2] H.Generator →₀ (ZMod 2)[X] :=
   ((H.knotSurgeryHorizontalEquiv A s).trans (H.knotInfinityMinusEquiv (-A))).toLinearMap ∘ₗ
     Submodule.inclusion knotInfinitySurgerySubmodule_le_comap_knotInfinityFiltration
 
-/-- The coefficient of `U ^ k` in the coefficient of `x` of the horizontal map of `c` is the
-coefficient of `c` at the cell `[x, s - k - A(x), s - k]`. -/
+/-- The coefficient of $`U^k` in the coefficient of {lean}`x` of the horizontal map of {lean}`c` is
+the coefficient of {lean}`c` at the cell $`[x, s - k - A(x), s - k]`. -/
 @[simp]
 theorem coeff_knotSurgeryHorizontalMap_apply (c : H.knotInfinitySurgerySubmodule A s)
     (x : H.Generator) (k : ℕ) :
@@ -378,9 +390,9 @@ theorem knotSurgeryHorizontalMap_injective :
   ((H.knotSurgeryHorizontalEquiv A s).trans (H.knotInfinityMinusEquiv (-A))).injective.comp
     (Submodule.inclusion_injective _)
 
-/-- **The image of the horizontal map is the Alexander filtration level `F_{-s}` of `CF⁻` of the
-diagram pointed at `z`**, for its Alexander grading `-A`: it is spanned by the chains `U ^ k x` with
-`-A(x) - k ≤ -s`. -/
+/-- *The image of the horizontal map is the Alexander filtration level $`F_{-s}` of $`CF^-` of the
+diagram pointed at $`z`*, for its Alexander grading $`-A`: it is spanned by the chains $`U^k x` with
+$`-A(x) - k \le -s`. -/
 theorem range_knotSurgeryHorizontalMap :
     LinearMap.range (H.knotSurgeryHorizontalMap A s) =
       (H.knotMinusAlexanderFiltration (-A) (-s)).restrictScalars (ZMod 2) := by
@@ -409,8 +421,8 @@ theorem range_knotSurgeryHorizontalMap :
     Submodule.restrictScalars_mem, knotInfinityMinusEquiv_mem_knotMinusAlexanderFiltration_iff,
     Submodule.mem_comap, Submodule.coe_subtype, hc]
 
-/-- **The horizontal map is onto exactly for small `s`**: exactly when `s` is at most the Alexander
-grading of every generator. -/
+/-- *The horizontal map is onto exactly for small {lean}`s`*: exactly when {lean}`s` is at most the
+Alexander grading of every generator. -/
 theorem knotSurgeryHorizontalMap_surjective_iff :
     Function.Surjective (H.knotSurgeryHorizontalMap A s) ↔ ∀ x, s ≤ A x := by
   rw [knotSurgeryHorizontalMap, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
@@ -421,10 +433,10 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The horizontal map is a chain map.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the horizontal map
-intertwines the differential of `CFK^∞` restricted to `A_s` with the minus differential of the
-diagram pointed at `z` alone. -/
+/-- *The horizontal map is a chain map.* For an Alexander grading {lean}`A` with
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, the horizontal map
+intertwines the differential of $`CFK^\infty` restricted to $`A_s` with the minus differential of
+the diagram pointed at {lean}`z` alone. -/
 theorem knotSurgeryHorizontalMap_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))

@@ -9,81 +9,89 @@ public import TauCeti.LowDimTopology.Bordered.Grading.EmbeddedIndex
 public import TauCeti.LowDimTopology.Bordered.Grading.TypeDCoefficient
 public import TauCeti.LowDimTopology.Bordered.PointedMatchedCircle
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bordered Heegaard diagram of a solid torus
 
 A solid torus is presented by a bordered Heegaard diagram of genus one: a torus with one disc
-removed, carrying two `α`-arcs with their ends on the boundary circle and one `β`-circle meeting
-one of the arcs in a single point. This file constructs this diagram as incidence data
-(`TauCeti.BorderedHeegaardRegionSystem.solidTorus`) and works out its generator, its periodic
-domains, its admissibility and the possible coefficients of its type `D` structure, which it
-identifies with the coefficient of the algebraic solid-torus structure
-`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`, `δ¹ x = ρ₁₂ ⊗ x`.
+removed, carrying two $`\alpha`-arcs with their ends on the boundary circle and one $`\beta`-circle
+meeting one of the arcs in a single point. This file constructs this diagram as incidence data
+({forward}`TauCeti.BorderedHeegaardRegionSystem.solidTorus`) and works out its generator, its
+periodic domains, its admissibility and the possible coefficients of its type $`D` structure, which
+it identifies with the coefficient of the algebraic solid-torus structure
+{name (scope := "TauCeti.LowDimTopology.Bordered.Torus.TypeD")}`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`,
+$`\delta^1 x = \rho_{12} \otimes x`.
 
-**The diagram.** Draw the punctured torus as the unit square with opposite sides identified and a
-small disc around the corners removed. The `α`-arcs are the bottom side `α₀`, identified with the
-top, and the left side `α₁`, identified with the right; the `β`-circle is the vertical line
-`x = 1/2`, which crosses `α₀` once and misses `α₁`. Going around the boundary circle from the
-basepoint `z` in the lower-left corner, the ends of the arcs are the left end `0` of `α₀`, the top
-end `1` of `α₁`, the right end `2` of `α₀` and the bottom end `3` of `α₁`, so the matched pairs
-`{0, 2}` and `{1, 3}` form the genus-one pointed matched circle. The intervals of the boundary
-circle lie in the lower-left corner (the intervals `0` and `4`, on either side of `z`), the
-upper-left (`1`), the upper-right (`2`) and the lower-right (`3`) corners. The `β`-circle cuts the
-square into two hexagons: the region `0` on its left, containing `z`, and the region `1` on its
-right, which meets the boundary circle along the intervals `2` and `3`. The arc `α₀` runs from
-`0` to `2`, the arc `α₁` from `3` to `1`, and `β` runs upwards.
+*The diagram.* Draw the punctured torus as the unit square with opposite sides identified and a
+small disc around the corners removed. The $`\alpha`-arcs are the bottom side $`\alpha_0`,
+identified with the top, and the left side $`\alpha_1`, identified with the right; the
+$`\beta`-circle is the vertical line $`x = 1/2`, which crosses $`\alpha_0` once and misses
+$`\alpha_1`. Going around the boundary circle from the basepoint $`z` in the lower-left corner, the
+ends of the arcs are the left end $`0` of $`\alpha_0`, the top end $`1` of $`\alpha_1`, the right
+end $`2` of $`\alpha_0` and the bottom end $`3` of $`\alpha_1`, so the matched pairs $`\{0, 2\}` and
+$`\{1, 3\}` form the genus-one pointed matched circle. The intervals of the boundary circle lie in
+the lower-left corner (the intervals $`0` and $`4`, on either side of $`z`), the upper-left ($`1`),
+the upper-right ($`2`) and the lower-right ($`3`) corners. The $`\beta`-circle cuts the square into
+two hexagons: the region $`0` on its left, containing $`z`, and the region $`1` on its right, which
+meets the boundary circle along the intervals $`2` and $`3`. The arc $`\alpha_0` runs from $`0` to
+$`2`, the arc $`\alpha_1` from $`3` to $`1`, and $`\beta` runs upwards.
 
-**Generators and domains.** The diagram has a single generator, the intersection point, which
-occupies the arc `α₀` (`TauCeti.BorderedHeegaardRegionSystem.occupied_solidTorus`). The boundary
-of each region consists of whole curves and a part of the boundary circle, so every domain connects
-the generator to itself (`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_solidTorus`), and
-the periodic domains are the multiples of the region `1`
-(`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_solidTorus_iff`). The border class of
-the region `1` is that of the chord `ρ₂₃` from `1` to `3`, so no nonzero periodic domain is
-provincial: the diagram is provincially admissible
-(`TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_solidTorus`), as the type `D`
-structure requires, but not admissible
-(`TauCeti.BorderedHeegaardRegionSystem.not_admissible_solidTorus`).
+*Generators and domains.* The diagram has a single generator, the intersection point, which occupies
+the arc $`\alpha_0` ({forward}`TauCeti.BorderedHeegaardRegionSystem.occupied_solidTorus`). The
+boundary of each region consists of whole curves and a part of the boundary circle, so every domain
+connects the generator to itself
+({forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_solidTorus`), and the periodic
+domains are the multiples of the region $`1`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_solidTorus_iff`). The border
+class of the region $`1` is that of the chord $`\rho_{23}` from $`1` to $`3`, so no nonzero periodic
+domain is provincial: the diagram is provincially admissible
+({forward}`TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_solidTorus`), as the type
+$`D` structure requires, but not admissible
+({forward}`TauCeti.BorderedHeegaardRegionSystem.not_admissible_solidTorus`).
 
-**The type `D` structure.** Both regions are hexagons with six corners, so the region `1` has
-Euler measure `1 - 6/4 = -1/2` and point measure `1/2` at the generator, and with the chord `ρ₂₃` it
-has embedded index `1` (`TauCeti.BorderedHeegaardRegionSystem.embeddedIndex_solidTorus_single_one`).
-Rotated by half a turn, `ρ₂₃` becomes the chord `ρ₁₂` from `0` to `2` of the reversed matched
-circle, which starts and ends at the type `D` idempotent of the generator, the pair `{0, 2}` after
-reversal (`TauCeti.BorderedHeegaardRegionSystem.typeDChordProduct_solidTorus_single`). Conversely,
-a domain with basepoint multiplicity zero is `c` times the region `1`; the chords of a compatible
-sequence go upwards and have total length `2 c`, and the product of the rotated chords, cut down
-by the idempotent, has a grading whose boundary only the chord `ρ₁₂` has. So the type `D`
-coefficients of index one are exactly the multiples of `ρ₁₂`
-(`TauCeti.BorderedHeegaardRegionSystem.typeDCoefficients_solidTorus`): whatever the counts of
-holomorphic curves, the type `D` structure of the diagram is `δ¹ x = c ρ₁₂ ⊗ x` for some
-coefficient `c`. Counting the curves in the class of the region `1`, which gives `c = 1`, is not
-part of this file.
+*The type $`D` structure.* Both regions are hexagons with six corners, so the region $`1` has Euler
+measure $`1 - 6/4 = -1/2` and point measure $`1/2` at the generator, and with the chord $`\rho_{23}`
+it has embedded index $`1`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.embeddedIndex_solidTorus_single_one`). Rotated by
+half a turn, $`\rho_{23}` becomes the chord $`\rho_{12}` from $`0` to $`2` of the reversed matched
+circle, which starts and ends at the type $`D` idempotent of the generator, the pair $`\{0, 2\}`
+after reversal
+({forward}`TauCeti.BorderedHeegaardRegionSystem.typeDChordProduct_solidTorus_single`). Conversely, a
+domain with basepoint multiplicity zero is $`c` times the region $`1`; the chords of a compatible
+sequence go upwards and have total length $`2c`, and the product of the rotated chords, cut down by
+the idempotent, has a grading whose boundary only the chord $`\rho_{12}` has. So the type $`D`
+coefficients of index one are exactly the multiples of $`\rho_{12}`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.typeDCoefficients_solidTorus`): whatever the counts
+of holomorphic curves, the type $`D` structure of the diagram is
+$`\delta^1 x = c \rho_{12} \otimes x` for some coefficient $`c`. Counting the curves in the class of
+the region $`1`, which gives $`c = 1`, is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.solidTorus`: the bordered Heegaard diagram of the solid
-  torus.
-* `TauCeti.BorderedHeegaardRegionSystem.solidTorusGenerator`: its generator.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.solidTorus`: the bordered Heegaard diagram of the
+  solid torus.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.solidTorusGenerator`: its generator.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_solidTorus_iff`,
-  `TauCeti.BorderedHeegaardRegionSystem.provincialPeriodicDomains_solidTorus`: the periodic and
-  the provincial periodic domains.
-* `TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_solidTorus`,
-  `TauCeti.BorderedHeegaardRegionSystem.not_admissible_solidTorus`: admissibility.
-* `TauCeti.BorderedHeegaardRegionSystem.embeddedIndex_solidTorus_single_one`: the region `1` with
-  the chord `ρ₂₃` has embedded index one.
-* `TauCeti.BorderedHeegaardRegionSystem.typeDCoefficients_solidTorus`: the type `D` coefficients
-  of index one are the multiples of `ρ₁₂`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_solidTorus_iff`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.provincialPeriodicDomains_solidTorus`: the periodic
+  and the provincial periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.provinciallyAdmissible_solidTorus`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.not_admissible_solidTorus`: admissibility.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.embeddedIndex_solidTorus_single_one`: the region
+  $`1` with the chord $`\rho_{23}` has embedded index one.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.typeDCoefficients_solidTorus`: the type $`D`
+  coefficients of index one are the multiples of $`\rho_{12}`.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
-  (bordered Heegaard diagrams, their domains and admissibility), Definition 6.3 (the type `D`
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
+  (bordered Heegaard diagrams, their domains and admissibility), Definition 6.3 (the type $`D`
   structure) and Chapter 11 (solid tori).
 -/
 
@@ -101,19 +109,19 @@ open StrandsAlgebra StrandDiagram
 
 /-! ### The diagram -/
 
-/-- The ends of the two `α`-arcs of the solid-torus diagram on its boundary: the arc `0` runs
-from the point `0` to the point `2`, the arc `1` from the point `3` to the point `1`. -/
+/-- The ends of the two $`\alpha`-arcs of the solid-torus diagram on its boundary: the arc $`0` runs
+from the point $`0` to the point $`2`, the arc $`1` from the point $`3` to the point $`1`. -/
 private def solidTorusArcEnd : Fin 2 ⊕ Fin 2 ≃ Fin 4 where
   toFun := Sum.elim ![0, 3] ![2, 1]
   invFun := ![.inl 0, .inr 1, .inr 0, .inl 1]
   left_inv := by decide
   right_inv := by decide
 
-/-- **The bordered Heegaard diagram of a solid torus**: the punctured torus with the two `α`-arcs
-`0` and `1`, ending at the points `0, 2` and `3, 1` of the genus-one pointed matched circle, and a
-`β`-circle crossing the arc `0` in the single intersection point `()`. Its two regions are the
-region `0` of the basepoint, beside the boundary intervals `0`, `1` and `4`, and the region `1`,
-beside the intervals `2` and `3`. -/
+/-- *The bordered Heegaard diagram of a solid torus*: the punctured torus with the two
+$`\alpha`-arcs $`0` and $`1`, ending at the points $`0, 2` and $`3, 1` of the genus-one pointed
+matched circle, and a $`\beta`-circle crossing the arc $`0` in the single intersection point
+{lean}`()`. Its two regions are the region $`0` of the basepoint, beside the boundary intervals
+$`0`, $`1` and $`4`, and the region $`1`, beside the intervals $`2` and $`3`. -/
 def solidTorus : BorderedHeegaardRegionSystem 1 4 (Fin 2) Empty Unit (Fin 2) where
   alpha _ := .inl 0
   beta _ := 0
@@ -155,65 +163,65 @@ def solidTorus : BorderedHeegaardRegionSystem 1 4 (Fin 2) Empty Unit (Fin 2) whe
     · exact .inl ⟨.inr 0, .inl rfl⟩
     · exact .inl ⟨.inl (), .inl rfl⟩
 
-/-- The intersection point lies on the arc `0`. -/
+/-- The intersection point lies on the arc $`0`. -/
 @[simp]
 theorem solidTorus_alpha (p : Unit) : solidTorus.alpha p = .inl 0 :=
   (rfl)
 
-/-- The arc `0` runs from the point `0` to the point `2`, the arc `1` from the point `3` to the
-point `1`. -/
+/-- The arc $`0` runs from the point $`0` to the point $`2`, the arc $`1` from the point $`3` to the
+point $`1`. -/
 theorem solidTorus_arcEnd : ⇑solidTorus.arcEnd = Sum.elim ![0, 3] ![2, 1] :=
   (rfl)
 
-/-- Along the `α`-curves, the intersection point and the boundary node of the arc `0` follow each
-other, and the arc `1` meets no `β`-circle. -/
+/-- Along the $`\alpha`-curves, the intersection point and the boundary node of the arc $`0` follow
+each other, and the arc $`1` meets no $`\beta`-circle. -/
 theorem solidTorus_alphaNext : solidTorus.alphaNext = Equiv.swap (.inr 0) (.inl ()) :=
   (rfl)
 
-/-- The intersection point is its own successor along the `β`-circle. -/
+/-- The intersection point is its own successor along the $`\beta`-circle. -/
 @[simp]
 theorem solidTorus_betaNext : solidTorus.betaNext = 1 :=
   (rfl)
 
-/-- The regions to the left of the `α`-segments: the segment of the arc `0` ending at the boundary
-and the arc `1` have the region `1` on their left. -/
+/-- The regions to the left of the $`\alpha`-segments: the segment of the arc $`0` ending at the
+boundary and the arc $`1` have the region $`1` on their left. -/
 theorem solidTorus_alphaLeft : solidTorus.alphaLeft = Sum.elim (fun _ ↦ 1) ![0, 1] :=
   (rfl)
 
-/-- The regions to the right of the `α`-segments: only the segment of the arc `0` ending at the
-boundary has the region `1` on its right. -/
+/-- The regions to the right of the $`\alpha`-segments: only the segment of the arc $`0` ending at
+the boundary has the region $`1` on its right. -/
 theorem solidTorus_alphaRight : solidTorus.alphaRight = Sum.elim (fun _ ↦ 1) fun _ ↦ 0 :=
   (rfl)
 
-/-- The `β`-circle has the region `0` on its left. -/
+/-- The $`\beta`-circle has the region $`0` on its left. -/
 @[simp]
 theorem solidTorus_betaLeft (p : Unit) : solidTorus.betaLeft p = 0 :=
   (rfl)
 
-/-- The `β`-circle has the region `1` on its right. -/
+/-- The $`\beta`-circle has the region $`1` on its right. -/
 @[simp]
 theorem solidTorus_betaRight (p : Unit) : solidTorus.betaRight p = 1 :=
   (rfl)
 
-/-- The boundary intervals of the solid-torus diagram lie in the region `0` of the basepoint,
-except the intervals `2` and `3`, which lie in the region `1`. -/
+/-- The boundary intervals of the solid-torus diagram lie in the region $`0` of the basepoint,
+except the intervals $`2` and $`3`, which lie in the region $`1`. -/
 theorem solidTorus_borderRegion : solidTorus.borderRegion = ![0, 0, 1, 1, 0] :=
   (rfl)
 
-/-- The basepoint lies in the region `0`. -/
+/-- The basepoint lies in the region $`0`. -/
 @[simp]
 theorem solidTorus_borderRegion_zero : solidTorus.borderRegion 0 = 0 :=
   (rfl)
 
-/-- The points `0` and `2` are the ends of the arc `0`, the points `1` and `3` those of the
-arc `1`. -/
+/-- The points $`0` and $`2` are the ends of the arc $`0`, the points $`1` and $`3` those of the
+arc $`1`. -/
 theorem solidTorus_matching : solidTorus.matching = ![0, 1, 0, 1] := by
   funext i
   rw [matching_eq_iff, solidTorus_arcEnd]
   fin_cases i <;> decide
 
-/-- **The border class of a domain** of the solid-torus diagram is its multiplicity at the region
-`1` minus that at the region `0` times the class `[3] - [1]` of the chord `ρ₂₃`. -/
+/-- *The border class of a domain* of the solid-torus diagram is its multiplicity at the region
+$`1` minus that at the region $`0` times the class $`[3] - [1]` of the chord $`\rho_{23}`. -/
 theorem borderClass_solidTorus (D : Fin 2 → ℤ) :
     solidTorus.borderClass D = (D 1 - D 0) • (Pi.single 3 1 - Pi.single 1 1) := by
   ext i
@@ -233,20 +241,20 @@ instance : Unique solidTorus.Generator where
   default := solidTorusGenerator
   uniq _ := BorderedHeegaardIntersectionSystem.Generator.ext (Subsingleton.elim _ _)
 
-/-- The generator occupies the arc `0`, through which the `β`-circle passes. -/
+/-- The generator occupies the arc $`0`, through which the $`\beta`-circle passes. -/
 @[simp]
 theorem occupied_solidTorus (x : solidTorus.Generator) : solidTorus.occupied x = {0} := by
   ext a
   simp [eq_comm]
 
-/-- The generator leaves the arc `1` unoccupied. -/
+/-- The generator leaves the arc $`1` unoccupied. -/
 theorem compl_occupied_solidTorus (x : solidTorus.Generator) : (solidTorus.occupied x)ᶜ = {1} := by
   rw [occupied_solidTorus]
   decide
 
 /-! ### Domains -/
 
-/-- **Every domain of the solid-torus diagram connects the generator to itself**: both regions
+/-- *Every domain of the solid-torus diagram connects the generator to itself*: both regions
 are bounded by whole curves and a part of the boundary circle. -/
 theorem isDomainBetween_solidTorus (x y : solidTorus.Generator) (D : Fin 2 → ℤ) :
     solidTorus.IsDomainBetween x y D := by
@@ -256,7 +264,7 @@ theorem isDomainBetween_solidTorus (x y : solidTorus.Generator) (D : Fin 2 → �
   · ext q
     simp
 
-/-- **The periodic domains of the solid-torus diagram** are the multiples of the region `1`: the
+/-- *The periodic domains of the solid-torus diagram* are the multiples of the region $`1`: the
 domains with multiplicity zero at the region of the basepoint. -/
 theorem mem_periodicDomains_solidTorus_iff {P : Fin 2 → ℤ} :
     P ∈ solidTorus.periodicDomains ↔ P 0 = 0 := by
@@ -267,7 +275,7 @@ theorem mem_periodicDomains_solidTorus_iff {P : Fin 2 → ℤ} :
   · fin_cases a <;>
       simp [solidTorus_alphaNext, solidTorus_alphaLeft, solidTorus_alphaRight, Equiv.swap_apply_def]
 
-/-- **The solid-torus diagram has no nonzero provincial periodic domain**: the region `1` meets the
+/-- *The solid-torus diagram has no nonzero provincial periodic domain*: the region $`1` meets the
 boundary circle. -/
 @[simp]
 theorem provincialPeriodicDomains_solidTorus : solidTorus.provincialPeriodicDomains = ⊥ := by
@@ -285,7 +293,7 @@ theorem provinciallyAdmissible_solidTorus : solidTorus.ProvinciallyAdmissible :=
   rw [provinciallyAdmissible_iff, provincialPeriodicDomains_solidTorus]
   exact fun P hP _ ↦ hP
 
-/-- **The solid-torus diagram is not admissible**: the region `1` is a nonzero periodic domain
+/-- *The solid-torus diagram is not admissible*: the region $`1` is a nonzero periodic domain
 with no negative coefficient. -/
 theorem not_admissible_solidTorus : ¬solidTorus.Admissible := by
   rw [admissible_iff]
@@ -296,9 +304,9 @@ theorem not_admissible_solidTorus : ¬solidTorus.Admissible := by
 
 /-! ### The embedded index of the right hexagon -/
 
-/-- **The region `1` with the chord `ρ₂₃` has embedded index one**, both regions being discs:
-its Euler measure is `1 - 6/4`, its point measure at the generator is `1/2`, and the chord
-contributes `1 - 1/2`. -/
+/-- *The region $`1` with the chord $`\rho_{23}` has embedded index one*, both regions being discs:
+its Euler measure is $`1 - 6/4`, its point measure at the generator is $`1/2`, and the chord
+contributes $`1 - 1/2`. -/
 theorem embeddedIndex_solidTorus_single_one (x y : solidTorus.Generator) :
     solidTorus.embeddedIndex (fun _ ↦ 1) x y (Pi.single 1 1)
       [single 1 3 (by decide : (1 : Fin 4) < 3).le] = 1 := by
@@ -318,18 +326,18 @@ theorem embeddedIndex_solidTorus_single_one (x y : solidTorus.Generator) :
   rw [grading_single (by decide : (1 : Fin 4) < 3)]
   norm_num
 
-/-! ### The type `D` coefficients -/
+/-! ### The type $`D` coefficients -/
 
 section TypeD
 
 variable (R : Type*) [CommSemiring R]
 
-/-- **Every possible type `D` coefficient of index one of the solid-torus diagram is a multiple
-of the chord from `0` to `2`.** A domain with basepoint multiplicity zero is `c` times the region
-`1`, with border class `c ([3] - [1])`. The chords go upwards, so their total length `2 c` is
-positive unless there are none, in which case `c = 0` and the index is zero. For `c > 0` the
-product of the rotated chords cut down by the idempotent lies in the summand with one strand, with
-a grading of boundary `c ([2] - [0])`: no idempotent has it, and only the chord from `0` to `2` can.
+/-- *Every possible type $`D` coefficient of index one of the solid-torus diagram is a multiple of
+the chord from $`0` to $`2`.* A domain with basepoint multiplicity zero is $`c` times the region
+$`1`, with border class $`c([3] - [1])`. The chords go upwards, so their total length $`2c` is
+positive unless there are none, in which case $`c = 0` and the index is zero. For $`c > 0` the
+product of the rotated chords cut down by the idempotent lies in the summand with one strand, with a
+grading of boundary $`c([2] - [0])`: no idempotent has it, and only the chord from $`0` to $`2` can.
 -/
 private theorem typeDChordProduct_solidTorus_mem_span {x y : solidTorus.Generator} {B : Fin 2 → ℤ}
     {ρ : List (StrandDiagram (Fin 4))} (hB0 : B (solidTorus.borderRegion 0) = 0)
@@ -386,10 +394,10 @@ private theorem typeDChordProduct_solidTorus_mem_span {x y : solidTorus.Generato
   refine Submodule.mem_span_singleton.2 ⟨r, ?_⟩
   simpa using congrArg Subtype.val hr
 
-/-- **The coefficient of the region `1` with the chord `ρ₂₃`.** Rotated by half a turn, the chord
-`ρ₂₃` from `1` to `3` becomes the chord from `0` to `2` of the reversed matched circle, which
-starts and ends at the pair `{0, 2}` of the type `D` idempotent of the generator, so cutting it
-down by the idempotent leaves it unchanged. -/
+/-- *The coefficient of the region $`1` with the chord $`\rho_{23}`.* Rotated by half a turn, the
+chord $`\rho_{23}` from $`1` to $`3` becomes the chord from $`0` to $`2` of the reversed matched
+circle, which starts and ends at the pair $`\{0, 2\}` of the type $`D` idempotent of the generator,
+so cutting it down by the idempotent leaves it unchanged. -/
 theorem typeDChordProduct_solidTorus_single (x y : solidTorus.Generator) :
     solidTorus.typeDChordProduct R x y [single 1 3 (by decide : (1 : Fin 4) < 3).le] =
       of (single 0 2 (by decide : (0 : Fin 4) < 2).le) := by
@@ -412,11 +420,12 @@ theorem typeDChordProduct_solidTorus_single (x y : solidTorus.Generator) :
     ite_eq_left (by simp [hM1, hM3]), hs, horizontalCompletion_mul_matchedIdem hgen,
     ite_eq_left (by simp [hM1]), horizontalCompletion_empty]
 
-/-- **The type `D` coefficients of index one of the solid-torus diagram** are the multiples of
-the chord `ρ₁₂` from `0` to `2` of the torus algebra, the coefficient of
-`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`, for the Euler characteristic `1` of both regions, which
-are discs. So whatever the counts of holomorphic curves, the type `D` structure of the diagram is
-`δ¹ x = c ρ₁₂ ⊗ x` for a coefficient `c`. -/
+/-- *The type $`D` coefficients of index one of the solid-torus diagram* are the multiples of the
+chord $`\rho_{12}` from $`0` to $`2` of the torus algebra, the coefficient of
+{name (scope := "TauCeti.LowDimTopology.Bordered.Torus.TypeD")}`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`,
+for the Euler characteristic $`1` of both regions, which are discs. So whatever the counts of
+holomorphic curves, the type $`D` structure of the diagram is $`\delta^1 x = c \rho_{12} \otimes x`
+for a coefficient $`c`. -/
 theorem typeDCoefficients_solidTorus (x y : solidTorus.Generator) :
     solidTorus.typeDCoefficients R (fun _ ↦ 1) 1 x y =
       R ∙ (oneStrandChord R PointedMatchedCircle.genusOne.pair

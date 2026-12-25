@@ -8,75 +8,81 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Flavor.Summand
 public import TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor
 public import TauCeti.LowDimTopology.Heegaard.Stabilization.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization does not change the graded flavor homologies or the bottoms of their towers
 
-Stabilizing a Heegaard diagram `D` in a region `r₀` (`TauCeti.HeegaardRegionSystem.stabilize`)
-gives a diagram `D'` whose generators are the `x ∪ {x₀}`, and identifies the flavored homologies
-`HF⁻(D) ≅ HF⁻(D')`, `HF^∞(D) ≅ HF^∞(D')` and `HF⁺(D) ≅ HF⁺(D')`
-(`TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor`). Let `gr'` be a Maslov grading of the
-generators of `D'`, and grade the generators of `D` by `x ↦ gr'(x ∪ {x₀})`, which is a Maslov
-grading of `D` (`TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`). This file shows
-that the identifications respect everything that enters the correction term `d(Y, s)`.
+Stabilizing a Heegaard diagram $`D` in a region $`r_0`
+({name}`TauCeti.HeegaardRegionSystem.stabilize`) gives a diagram $`D'` whose generators are the
+$`x \cup \{x_0\}`, and identifies the flavored homologies $`HF^-(D) \cong HF^-(D')`,
+$`HF^\infty(D) \cong HF^\infty(D')` and $`HF^+(D) \cong HF^+(D')`
+({module}`TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor`). Let $`\operatorname{gr}'` be a
+Maslov grading of the generators of $`D'`, and grade the generators of $`D` by
+$`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`, which is a Maslov grading of $`D`
+({name}`TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`). This file shows that the
+identifications respect everything that enters the correction term $`d(Y, s)`.
 
-* **Gradings.** The three identifications have degree zero
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyStabilizeEquiv` and
-  its two siblings): they are induced by identifications of chain groups of degree zero
-  (`TauCeti.InternalGrading.isHomogeneous_homologyEquiv`). So are their inverses
-  (`LinearMap.IsHomogeneous.linearEquiv_mem_piece_iff`), so a class has degree `q` exactly when
-  its image does.
-* **The map `HF^∞ → HF⁺`.** The identification of `HF⁺` carries the image of `HF^∞(D)` onto that
-  of `HF^∞(D')`
-  (`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff`, in
-  `TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor`).
-* **The `ε`-classes.** The identification of `HF⁺` intertwines the projections onto the summands
-  of corresponding `ε`-classes
-  (`TauCeti.HeegaardRegionSystem.plusHomologyProjection_plusHomologyStabilizeEquiv`), so it
-  carries the summand `HF⁺(D, c)` onto `HF⁺(D', c')` for the class `c'` of `D'` corresponding to
-  `c` (`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`).
-* **The towers.** Hence the tower degrees of `D'` for `gr'` are those of `D`
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerDegrees_stabilize`), and so are the tower
-  degrees of each `ε`-class
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_stabilize`). The bottoms of
-  the towers depend only on the tower degrees, so they are unchanged
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_stabilize`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_stabilize`).
+* *Gradings.* The three identifications have degree zero
+  ({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyStabilizeEquiv`
+  and its two siblings): they are induced by identifications of chain groups of degree zero
+  ({name}`TauCeti.InternalGrading.isHomogeneous_homologyEquiv`). So are their inverses
+  ({name}`LinearMap.IsHomogeneous.linearEquiv_mem_piece_iff`), so a class has degree $`q` exactly
+  when its image does.
+* *The map $`HF^\infty \to HF^+`.* The identification of $`HF^+` carries the image of
+  $`HF^\infty(D)` onto that of $`HF^\infty(D')`
+  ({name}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff`, in
+  {module}`TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor`).
+* *The $`\varepsilon`-classes.* The identification of $`HF^+` intertwines the projections onto the
+  summands of corresponding $`\varepsilon`-classes
+  ({forward}`TauCeti.HeegaardRegionSystem.plusHomologyProjection_plusHomologyStabilizeEquiv`), so it
+  carries the summand $`HF^+(D, c)` onto $`HF^+(D', c')` for the class $`c'` of $`D'` corresponding
+  to $`c` ({name}`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`).
+* *The towers.* Hence the tower degrees of $`D'` for $`\operatorname{gr}'` are those of $`D`
+  ({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerDegrees_stabilize`), and so are the
+  tower degrees of each $`\varepsilon`-class
+  ({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_stabilize`). The
+  bottoms of the towers depend only on the tower degrees, so they are unchanged
+  ({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_stabilize`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_stabilize`).
 
 For a rational homology sphere, on a diagram whose domain counts agree with the holomorphic
-differential, the correction term `d(Y, s)` is `epsilonTowerBottom - 2` for the absolute grading on
-the generators of the spin^c structure `s`. The grading `gr'` here is any
-Maslov grading, and the bottom of a tower shifts with the grading
-(`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_add_const`), so the statements
-say that stabilization does not change the bottom of the tower once the gradings of the two
-diagrams are matched through `x ↦ x ∪ {x₀}`. The absolute normalization of the gradings is not
-part of this file.
+differential, the correction term $`d(Y, s)` is
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+minus $`2` for the absolute grading on the generators of the spin^c structure $`s`. The grading
+$`\operatorname{gr}'` here is any Maslov grading, and the bottom of a tower shifts with the grading
+({name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_add_const`), so the
+statements say that stabilization does not change the bottom of the tower once the gradings of the
+two diagrams are matched through $`x \mapsto x \cup \{x_0\}`. The absolute normalization of the
+gradings is not part of this file.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_infinityHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_plusHomologyStabilizeEquiv`: the
-  identifications of `HF⁻`, `HF^∞` and `HF⁺` have degree zero.
-* `TauCeti.HeegaardRegionSystem.plusHomologyProjection_plusHomologyStabilizeEquiv`: the
-  identification of `HF⁺` intertwines the projections onto the `ε`-class summands.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerDegrees_stabilize`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_stabilize`: the tower degrees and the
-  bottom of the tower are unchanged by stabilization.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_stabilize`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_stabilize`: so are those of
-  each `ε`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_infinityHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_plusHomologyStabilizeEquiv`:
+  the identifications of $`HF^-`, $`HF^\infty` and $`HF^+` have degree zero.
+* {forward}`TauCeti.HeegaardRegionSystem.plusHomologyProjection_plusHomologyStabilizeEquiv`: the
+  identification of $`HF^+` intertwines the projections onto the $`\varepsilon`-class summands.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerDegrees_stabilize`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_stabilize`: the tower degrees
+  and the bottom of the tower are unchanged by stabilization.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_stabilize`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_stabilize`: so are those
+  of each $`\varepsilon`-class.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §10, Theorems 10.1 and 10.2
-  (stabilization invariance of `HF⁻`, `HF^∞` and `HF⁺`).
+  (stabilization invariance of $`HF^-`, $`HF^\infty` and $`HF^+`).
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
   [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4, Definition 4.1 (the correction
-  term as the least grading of the image of `HF^∞` in `HF⁺`).
+  term as the least grading of the image of $`HF^\infty` in $`HF^+`).
 -/
 
 public section
@@ -100,8 +106,8 @@ section Homology
 
 variable (hd) [DecidableEq H.EpsilonClass] [DecidableEq (H.stabilize r₀).EpsilonClass]
 
-/-- **The identification of `HF⁺` by stabilization intertwines the projections onto the
-summands** of corresponding `ε`-classes. -/
+/-- *The identification of $`HF^+` by stabilization intertwines the projections onto the
+summands* of corresponding $`\varepsilon`-classes. -/
 @[simp]
 theorem plusHomologyProjection_plusHomologyStabilizeEquiv (c : H.EpsilonClass)
     (y : H.plusHomology χ hd) :
@@ -117,8 +123,8 @@ theorem plusHomologyProjection_plusHomologyStabilizeEquiv (c : H.EpsilonClass)
     ← epsilonProjection_stabilizeChainEquiv]
 
 variable {hd} in
-/-- The identification of `HF⁺` by stabilization carries the summand of each `ε`-class onto the
-summand of the corresponding class of the stabilized diagram. -/
+/-- The identification of $`HF^+` by stabilization carries the summand of each $`\varepsilon`-class
+onto the summand of the corresponding class of the stabilized diagram. -/
 @[simp]
 theorem plusHomologyStabilizeEquiv_mem_plusHomologySummand_iff {c : H.EpsilonClass}
     {y : H.plusHomology χ hd} :
@@ -141,8 +147,8 @@ variable {gr' : (H.stabilize r₀).Generator → ℚ}
 
 include h'
 
-/-- **The identification of `HF⁻` by stabilization has degree zero**, when the original generators
-are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of $`HF^-` by stabilization has degree zero*, when the original generators
+are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_minusHomologyStabilizeEquiv :
     LinearMap.IsHomogeneous (H.minusHomologyStabilizeEquiv r₀ hd).toLinearMap
       (((isMaslovGrading_stabilize_iff r₀).mp h').minusHomologyGrading hd).piece
@@ -153,8 +159,8 @@ theorem isHomogeneous_minusHomologyStabilizeEquiv :
   rw [minusHomologyStabilizeEquiv_def, minusHomologyGrading_def, minusHomologyGrading_def]
   exact InternalGrading.isHomogeneous_homologyEquiv _ _ _ _ _ _ _ hf
 
-/-- **The identification of `HF^∞` by stabilization has degree zero**, when the original
-generators are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of $`HF^\infty` by stabilization has degree zero*, when the original
+generators are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_infinityHomologyStabilizeEquiv :
     LinearMap.IsHomogeneous (H.infinityHomologyStabilizeEquiv r₀ hd).toLinearMap
       (((isMaslovGrading_stabilize_iff r₀).mp h').infinityHomologyGrading hd).piece
@@ -165,8 +171,8 @@ theorem isHomogeneous_infinityHomologyStabilizeEquiv :
   rw [infinityHomologyStabilizeEquiv_def, infinityHomologyGrading_def, infinityHomologyGrading_def]
   exact InternalGrading.isHomogeneous_homologyEquiv _ _ _ _ _ _ _ (hf.restrictScalars (ZMod 2)[X])
 
-/-- **The identification of `HF⁺` by stabilization has degree zero**, when the original generators
-are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of $`HF^+` by stabilization has degree zero*, when the original generators
+are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_plusHomologyStabilizeEquiv :
     LinearMap.IsHomogeneous (H.plusHomologyStabilizeEquiv r₀ hd).toLinearMap
       (((isMaslovGrading_stabilize_iff r₀).mp h').plusHomologyGrading hd).piece
@@ -175,8 +181,9 @@ theorem isHomogeneous_plusHomologyStabilizeEquiv :
   exact InternalGrading.isHomogeneous_homologyEquiv _ _ _ _ _ _ _
     (H.isHomogeneous_stabilizePlusChainEquiv r₀ gr')
 
-/-- **Stabilization does not change the tower degrees**: the tower degrees of the stabilized
-diagram for a Maslov grading `gr'` are those of the original diagram for `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change the tower degrees*: the tower degrees of the stabilized diagram
+for a Maslov grading {lean}`gr'` are those of the original diagram for
+$`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem towerDegrees_stabilize :
     h'.towerDegrees (H.minusDifferential_stabilize_comp_self_eq_zero r₀ hd) =
       ((isMaslovGrading_stabilize_iff r₀).mp h').towerDegrees hd := by
@@ -187,9 +194,9 @@ theorem towerDegrees_stabilize :
     plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff, ne_eq,
     LinearEquiv.map_eq_zero_iff]
 
-/-- **Stabilization does not change the bottom of the tower**: the bottom of the tower of the
-stabilized diagram for a Maslov grading `gr'` is that of the original diagram for
-`x ↦ gr'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change the bottom of the tower*: the bottom of the tower of the
+stabilized diagram for a Maslov grading {lean}`gr'` is that of the original diagram for
+$`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem towerBottom_stabilize :
     h'.towerBottom (H.minusDifferential_stabilize_comp_self_eq_zero r₀ hd) =
       ((isMaslovGrading_stabilize_iff r₀).mp h').towerBottom hd :=
@@ -197,9 +204,9 @@ theorem towerBottom_stabilize :
 
 variable [DecidableEq H.EpsilonClass] [DecidableEq (H.stabilize r₀).EpsilonClass]
 
-/-- **Stabilization does not change the tower degrees of an `ε`-class**: the tower degrees of the
-class of the stabilized diagram corresponding to `c`, for a Maslov grading `gr'`, are those of `c`
-for `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change the tower degrees of an $`\varepsilon`-class*: the tower degrees
+of the class of the stabilized diagram corresponding to {lean}`c`, for a Maslov grading {lean}`gr'`,
+are those of {lean}`c` for $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem epsilonTowerDegrees_stabilize (c : H.EpsilonClass) :
     h'.epsilonTowerDegrees (H.minusDifferential_stabilize_comp_self_eq_zero r₀ hd)
         (H.stabilizeEpsilonClassEquiv r₀ c) =
@@ -211,9 +218,9 @@ theorem epsilonTowerDegrees_stabilize (c : H.EpsilonClass) :
     plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff,
     plusHomologyStabilizeEquiv_mem_plusHomologySummand_iff, ne_eq, LinearEquiv.map_eq_zero_iff]
 
-/-- **Stabilization does not change the bottom of the tower of an `ε`-class**: the bottom of the
-tower of the class of the stabilized diagram corresponding to `c`, for a Maslov grading `gr'`, is
-that of `c` for `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change the bottom of the tower of an $`\varepsilon`-class*: the bottom
+of the tower of the class of the stabilized diagram corresponding to {lean}`c`, for a Maslov grading
+{lean}`gr'`, is that of {lean}`c` for $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem epsilonTowerBottom_stabilize (c : H.EpsilonClass) :
     h'.epsilonTowerBottom (H.minusDifferential_stabilize_comp_self_eq_zero r₀ hd)
         (H.stabilizeEpsilonClassEquiv r₀ c) =

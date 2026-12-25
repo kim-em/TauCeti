@@ -7,78 +7,83 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
 public import TauCeti.LowDimTopology.Heegaard.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stabilization, curve homology and the `ε`-classes
+# Stabilization, curve homology and the $`\varepsilon`-classes
 
-Stabilization (`TauCeti.HeegaardRegionSystem.stabilize`) takes the connected sum of the Heegaard
-surface with a torus carrying a new `α`-curve and a new `β`-curve that meet in a single new point
-`x₀`. Geometrically it does not change the three-manifold `Y` presented by the diagram. This file
-shows that on the incidence data it does not change the group
-`TauCeti.HeegaardRegionSystem.CurveHomology` in which the classes `ε(x, y)` live (for an actual
-diagram, the image of `H₁(α ∪ β)` in `H₁(Y; ℤ)`), nor the classes themselves, nor the `ε`-classes
-of generators.
+Stabilization ({name}`TauCeti.HeegaardRegionSystem.stabilize`) takes the connected sum of the
+Heegaard surface with a torus carrying a new $`\alpha`-curve and a new $`\beta`-curve that meet in a
+single new point $`x_0`. Geometrically it does not change the three-manifold $`Y` presented by the
+diagram. This file shows that on the incidence data it does not change the group
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology` in which the classes $`\varepsilon(x, y)` live
+(for an actual diagram, the image of $`H_1(\alpha \cup \beta)` in $`H_1(Y; \mathbb{Z})`), nor the
+classes themselves, nor the $`\varepsilon`-classes of generators.
 
-**Curve homology.** Each new curve is a single arc from `x₀` back to itself, with the region `r₀`
-on both of its sides. Extending a `1`-chain on `α ∪ β` by zero on the two new arcs
-(`TauCeti.HeegaardRegionSystem.inlChain`) keeps its boundary, so it carries cycles to cycles.
+*Curve homology.* Each new curve is a single arc from $`x_0` back to itself, with the region $`r_0`
+on both of its sides. Extending a $`1`-chain on $`\alpha \cup \beta` by zero on the two new arcs
+({name}`TauCeti.HeegaardRegionSystem.inlChain`) keeps its boundary, so it carries cycles to cycles.
 The regions are unchanged and the new arcs contribute nothing to the boundary of a domain, so the
 boundary of a domain in the stabilized diagram is the extension of its old boundary
-(`TauCeti.HeegaardRegionSystem.domainBoundary_stabilize`); hence extension by zero carries
+({forward}`TauCeti.HeegaardRegionSystem.domainBoundary_stabilize`); hence extension by zero carries
 relations to relations and reflects them
-(`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_stabilize_iff`). Every `1`-chain of the
-stabilized diagram differs from the extension of its restriction to the old arcs by a chain on the
-two new arcs, that is, by a combination of the two new whole curves
-(`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_curveCycles_stabilize`). So extension by zero
-identifies the two curve homology groups
-(`TauCeti.HeegaardRegionSystem.stabilizeCurveHomologyEquiv`, an instance of
-`TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`).
+({forward}`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_stabilize_iff`). Every $`1`-chain
+of the stabilized diagram differs from the extension of its restriction to the old arcs by a chain
+on the two new arcs, that is, by a combination of the two new whole curves
+({forward}`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_curveCycles_stabilize`). So extension by
+zero identifies the two curve homology groups
+({forward}`TauCeti.HeegaardRegionSystem.stabilizeCurveHomologyEquiv`, an instance of
+{name}`TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`).
 
-**The classes `ε`.** A chain connecting `x` to `y` extends to a chain connecting `x ∪ {x₀}` to
-`y ∪ {x₀}`, so `ε(x ∪ {x₀}, y ∪ {x₀})` is the image of `ε(x, y)`
-(`TauCeti.HeegaardRegionSystem.epsilon_stabilizeGenerator`). Stabilization does not change which
-generators are joined by domains, so it identifies the `ε`-classes
-(`TauCeti.HeegaardRegionSystem.EpsilonClass`) of a diagram with those of its stabilization
-(`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`), compatibly with their differences
-(`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_stabilizeEpsilonClassEquiv`), and its
+*The classes $`\varepsilon`.* A chain connecting $`x` to $`y` extends to a chain connecting
+$`x \cup \{x_0\}` to $`y \cup \{x_0\}`, so $`\varepsilon(x \cup \{x_0\}, y \cup \{x_0\})` is the
+image of $`\varepsilon(x, y)` ({forward}`TauCeti.HeegaardRegionSystem.epsilon_stabilizeGenerator`).
+Stabilization does not change which generators are joined by domains, so it identifies the
+$`\varepsilon`-classes ({name}`TauCeti.HeegaardRegionSystem.EpsilonClass`) of a diagram with those
+of its stabilization ({forward}`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`),
+compatibly with their differences
+({forward}`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_stabilizeEpsilonClassEquiv`), and its
 identification of the hat chain groups carries each summand
-`TauCeti.HeegaardRegionSystem.epsilonSummand` onto the corresponding summand
-(`TauCeti.HeegaardRegionSystem.map_stabilizeChainEquiv_epsilonSummand`). With any coefficients,
-the identification of chain groups intertwines the projections onto the summands
-(`TauCeti.HeegaardRegionSystem.epsilonProjection_stabilizeChainEquiv`). On an actual diagram
-`ε(x, y)` is the Poincaré dual of `s_z(y) - s_z(x)`, so the `ε`-classes are the spin^c structures
-represented by generators, and these statements are their incidence-level form.
+{name}`TauCeti.HeegaardRegionSystem.epsilonSummand` onto the corresponding summand
+({forward}`TauCeti.HeegaardRegionSystem.map_stabilizeChainEquiv_epsilonSummand`). With any
+coefficients, the identification of chain groups intertwines the projections onto the summands
+({forward}`TauCeti.HeegaardRegionSystem.epsilonProjection_stabilizeChainEquiv`). On an actual
+diagram $`\varepsilon(x, y)` is the Poincaré dual of $`s_z(y) - s_z(x)`, so the
+$`\varepsilon`-classes are the spin^c structures represented by generators, and these statements are
+their incidence-level form.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.stabilizeCurveHomologyEquiv`: the identification of the curve
-  homology groups of a diagram and of its stabilization.
-* `TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`: the identification of the
-  `ε`-classes of a diagram with those of its stabilization.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeCurveHomologyEquiv`: the identification of the
+  curve homology groups of a diagram and of its stabilization.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`: the identification of the
+  $`\varepsilon`-classes of a diagram with those of its stabilization.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_stabilize_iff`: an old chain is a
+* {forward}`TauCeti.HeegaardRegionSystem.inlChain_mem_arcRelations_stabilize_iff`: an old chain is a
   relation of the stabilized diagram exactly when it is one of the old diagram.
-* `TauCeti.HeegaardRegionSystem.sub_inlChain_mem_curveCycles_stabilize`: every chain of the
+* {forward}`TauCeti.HeegaardRegionSystem.sub_inlChain_mem_curveCycles_stabilize`: every chain of the
   stabilized diagram is an old one up to whole new curves.
-* `TauCeti.HeegaardRegionSystem.epsilon_stabilizeGenerator`: `ε(x ∪ {x₀}, y ∪ {x₀})` is the image
-  of `ε(x, y)`.
-* `TauCeti.HeegaardRegionSystem.epsilonClass_stabilizeGenerator_eq_iff`: stabilization preserves
-  and reflects lying in the same `ε`-class.
-* `TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_stabilizeEpsilonClassEquiv`: the
-  identification of `ε`-classes carries differences to differences.
-* `TauCeti.HeegaardRegionSystem.map_stabilizeChainEquiv_epsilonSummand`: the identification of
-  the hat chain groups carries summands onto summands.
-* `TauCeti.HeegaardRegionSystem.epsilonProjection_stabilizeChainEquiv`: the identification of
-  the chain groups intertwines the projections onto the summands.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_stabilizeGenerator`:
+  $`\varepsilon(x \cup \{x_0\}, y \cup \{x_0\})` is the image of $`\varepsilon(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_stabilizeGenerator_eq_iff`: stabilization
+  preserves and reflects lying in the same $`\varepsilon`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_stabilizeEpsilonClassEquiv`: the
+  identification of $`\varepsilon`-classes carries differences to differences.
+* {forward}`TauCeti.HeegaardRegionSystem.map_stabilizeChainEquiv_epsilonSummand`: the identification
+  of the hat chain groups carries summands onto summands.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonProjection_stabilizeChainEquiv`: the identification
+  of the chain groups intertwines the projections onto the summands.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`) and
-  §10 (stabilization).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`)
+  and §10 (stabilization).
 -/
 
 public section
@@ -103,7 +108,7 @@ theorem arcBoundary_stabilize_inlChain (c : (Point → ℤ) × (Point → ℤ)) 
   ext (q | u) <;> simp
 
 /-- The boundary of a domain in the stabilized diagram is its old boundary, extended by zero on
-the new arcs, which have `r₀` on both sides. -/
+the new arcs, which have {lean}`r₀` on both sides. -/
 theorem domainBoundary_stabilize (D : Region → ℤ) :
     (H.stabilize r₀).domainBoundary D = inlChain (H.domainBoundary D) := by
   simp [Prod.ext_iff]
@@ -140,7 +145,7 @@ theorem inlChain_mem_arcRelations_stabilize_iff {c : (Point → ℤ) × (Point �
   simp only [mem_arcRelations_iff, domainBoundary_stabilize, ← map_sub,
     inlChain_mem_curveCycles_stabilize_iff]
 
-/-- **Every chain of the stabilized diagram is an old one up to whole new curves**: it differs
+/-- *Every chain of the stabilized diagram is an old one up to whole new curves*: it differs
 from the extension of its restriction to the old arcs by a chain on the two new arcs, each of which
 is a whole curve. -/
 theorem sub_inlChain_mem_curveCycles_stabilize (e : (Point ⊕ Unit → ℤ) × (Point ⊕ Unit → ℤ)) :
@@ -155,9 +160,9 @@ section CurveHomology
 
 variable (r₀ : Region)
 
-/-- **Stabilization does not change curve homology.** Extending old cycles by zero on the two new
-arcs (`TauCeti.HeegaardRegionSystem.inlChain`) identifies the group of the old diagram in
-which the classes `ε` live with that of its stabilization. -/
+/-- *Stabilization does not change curve homology.* Extending old cycles by zero on the two new
+arcs ({name}`TauCeti.HeegaardRegionSystem.inlChain`) identifies the group of the old diagram in
+which the classes $`\varepsilon` live with that of its stabilization. -/
 noncomputable def stabilizeCurveHomologyEquiv :
     H.CurveHomology ≃+ (H.stabilize r₀).CurveHomology :=
   CurveHomology.inlEquiv H (H.stabilize r₀)
@@ -200,8 +205,9 @@ theorem IsConnectingChain.stabilize {x y : H.Generator} {c : (Point → ℤ) × 
   · simpa using congrFun hβ q
   · simp
 
-/-- **Stabilization transports the classes `ε`**: the class `ε(x ∪ {x₀}, y ∪ {x₀})` in the
-stabilized diagram is the image of `ε(x, y)`. -/
+/-- *Stabilization transports the classes $`\varepsilon`*: the class
+$`\varepsilon(x \cup \{x_0\}, y \cup \{x_0\})` in the stabilized diagram is the image of
+$`\varepsilon(x, y)`. -/
 @[simp]
 theorem epsilon_stabilizeGenerator (x y : H.Generator) :
     (H.stabilize r₀).epsilon (H.stabilizeGenerator r₀ x) (H.stabilizeGenerator r₀ y) =
@@ -215,8 +221,9 @@ section Stabilization
 
 variable (r₀ : Region)
 
-/-- Stabilization does not change the `ε`-classes: `x ∪ {x₀}` and `y ∪ {x₀}` lie in the same
-class of the stabilized diagram exactly when `x` and `y` lie in the same class. -/
+/-- Stabilization does not change the $`\varepsilon`-classes: $`x \cup \{x_0\}` and
+$`y \cup \{x_0\}` lie in the same class of the stabilized diagram exactly when {lean}`x` and
+{lean}`y` lie in the same class. -/
 @[simp]
 theorem epsilonClass_stabilizeGenerator_eq_iff {x y : H.Generator} :
     (H.stabilize r₀).epsilonClass (H.stabilizeGenerator r₀ x) =
@@ -224,23 +231,23 @@ theorem epsilonClass_stabilizeGenerator_eq_iff {x y : H.Generator} :
       H.epsilonClass x = H.epsilonClass y := by
   simp only [epsilonClass_eq_epsilonClass_iff_exists_isDomainBetween, isDomainBetween_stabilize_iff]
 
-/-- The identification of the `ε`-classes of a diagram with those of its stabilization, sending
-the class of `x` to the class of `x ∪ {x₀}`. -/
+/-- The identification of the $`\varepsilon`-classes of a diagram with those of its stabilization,
+sending the class of $`x` to the class of $`x \cup \{x_0\}`. -/
 noncomputable def stabilizeEpsilonClassEquiv : H.EpsilonClass ≃ (H.stabilize r₀).EpsilonClass :=
   EpsilonClass.equivOfSurjective (H.stabilizeGenerator r₀)
     (fun _ _ => H.epsilonClass_stabilizeGenerator_eq_iff r₀)
     ((epsilonClass_surjective _).comp (H.stabilizeGenerator_surjective r₀))
 
-/-- The identification sends the class of `x` to the class of `x ∪ {x₀}`. -/
+/-- The identification sends the class of {lean}`x` to the class of $`x \cup \{x_0\}`. -/
 @[simp]
 theorem stabilizeEpsilonClassEquiv_epsilonClass (x : H.Generator) :
     H.stabilizeEpsilonClassEquiv r₀ (H.epsilonClass x) =
       (H.stabilize r₀).epsilonClass (H.stabilizeGenerator r₀ x) :=
   EpsilonClass.equivOfSurjective_epsilonClass _ _ _ x
 
-/-- **Stabilization transports the differences of `ε`-classes**: the difference of the images of
-two `ε`-classes is the image of their difference under the identification of curve homology
-groups. -/
+/-- *Stabilization transports the differences of $`\varepsilon`-classes*: the difference of the
+images of two $`\varepsilon`-classes is the image of their difference under the identification of
+curve homology groups. -/
 @[simp]
 theorem EpsilonClass.epsilon_stabilizeEpsilonClassEquiv (c d : H.EpsilonClass) :
     EpsilonClass.epsilon (H.stabilize r₀) (H.stabilizeEpsilonClassEquiv r₀ c)
@@ -252,7 +259,7 @@ theorem EpsilonClass.epsilon_stabilizeEpsilonClassEquiv (c d : H.EpsilonClass) :
     | h y => simp
 
 /-- The identification of the hat chain groups by stabilization carries the summand of each
-`ε`-class onto the summand of the corresponding class of the stabilized diagram. -/
+$`\varepsilon`-class onto the summand of the corresponding class of the stabilized diagram. -/
 theorem map_stabilizeChainEquiv_epsilonSummand (c : H.EpsilonClass) :
     (H.epsilonSummand (ZMod 2) c).map (H.stabilizeChainEquiv (ZMod 2) r₀).toLinearMap =
       (H.stabilize r₀).epsilonSummand (ZMod 2) (H.stabilizeEpsilonClassEquiv r₀ c) := by
@@ -273,9 +280,9 @@ theorem map_stabilizeChainEquiv_epsilonSummand (c : H.EpsilonClass) :
       exact ⟨x, (H.epsilonClass_stabilizeGenerator_eq_iff r₀).mp hg, rfl⟩
 
 /-- The identification of the chain groups by stabilization, with coefficients in any semiring
-`R`, intertwines the projections onto the summands of corresponding `ε`-classes.
+{lean}`R`, intertwines the projections onto the summands of corresponding $`\varepsilon`-classes.
 
-This is not a simp lemma: `epsilonProjection_apply` already unfolds its left-hand side. -/
+This is not a simp lemma: {name}`epsilonProjection_apply` already unfolds its left-hand side. -/
 theorem epsilonProjection_stabilizeChainEquiv {R S : Type*} [Semiring R] [Semiring S] [Module S R]
     [DecidableEq H.EpsilonClass] [DecidableEq (H.stabilize r₀).EpsilonClass]
     (c : H.EpsilonClass) (v : H.Generator →₀ R) :

@@ -9,60 +9,68 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import TauCeti.AlgebraicTopology.Singular.Torus.FirstHomology
 public import TauCeti.LowDimTopology.Heegaard.CircleTimesSphere
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The genus-one diagram of `S¹ × S²` drawn on the torus
+# The genus-one diagram of $`S^1 \times S^2` drawn on the torus
 
-On the torus `T² = ℝ² / ℤ²` let `α` be the straight circle `y = 0` of direction `(1, 0)`, and for
-a real `ε` let `β` be the graph of `y = ε sin (2π x)` (`TauCeti.circleTimesSphereHeight`), both
-oriented by increasing `x`. This is the genus-one Heegaard diagram of `S¹ × S²` recorded
-combinatorially by `TauCeti.HeegaardRegionSystem.circleTimesSphere`. This file draws it.
+On the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the straight circle $`y = 0` of
+direction $`(1, 0)`, and for a real $`\varepsilon` let $`\beta` be the graph of
+$`y = \varepsilon \sin(2\pi x)` ({forward}`TauCeti.circleTimesSphereHeight`), both oriented by
+increasing $`x`. This is the genus-one Heegaard diagram of $`S^1 \times S^2` recorded
+combinatorially by {name}`TauCeti.HeegaardRegionSystem.circleTimesSphere`. This file draws it.
 
-* **Two generators.** For `0 < |ε| < 1` the circles meet in exactly the two points
-  `p₀ = (0, 0)` and `p₁ = (1/2, 0)` (`TauCeti.circleTimesSphereTorusPoint`,
-  `TauCeti.range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle`,
-  `TauCeti.ncard_range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle`). They meet
-  transversally: at `p_a` the curve `β` has slope `2π ε (-1)ᵃ ≠ 0`
-  (`TauCeti.hasDerivAt_circleTimesSphereHeight_coe_div_two`), so it crosses `α` upwards at one
-  point and downwards at the other.
-* **No generators before the isotopy.** The parallel copy of `α` at height `1/2` does not meet `α`
-  (`TauCeti.range_graphCircleMap_half_inter_straightCircle`), and the graphs of
-  `(1 - s) / 2 + s ε sin (2π x)` form an isotopy of embedded circles from it to `β`
-  (`TauCeti.continuous_circleTimesSphereIsotopy`,
-  `TauCeti.isClosedEmbedding_circleTimesSphereIsotopy`). So the diagram presents the same
+* *Two generators.* For $`0 < |\varepsilon| < 1` the circles meet in exactly the two points
+  $`p_0 = (0, 0)` and $`p_1 = (1/2, 0)` ({forward}`TauCeti.circleTimesSphereTorusPoint`,
+  {forward}`TauCeti.range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle`,
+  {forward}`TauCeti.ncard_range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle`). They
+  meet transversally: at $`p_a` the curve $`\beta` has slope $`2\pi \varepsilon (-1)^a \ne 0`
+  ({forward}`TauCeti.hasDerivAt_circleTimesSphereHeight_coe_div_two`), so it crosses $`\alpha`
+  upwards at one point and downwards at the other.
+* *No generators before the isotopy.* The parallel copy of $`\alpha` at height $`1/2` does not meet
+  $`\alpha` ({forward}`TauCeti.range_graphCircleMap_half_inter_straightCircle`), and the graphs of
+  $`(1 - s) / 2 + s \varepsilon \sin(2\pi x)` form an isotopy of embedded circles from it to
+  $`\beta` ({forward}`TauCeti.continuous_circleTimesSphereIsotopy`,
+  {forward}`TauCeti.isClosedEmbedding_circleTimesSphereIsotopy`). So the diagram presents the same
   manifold with no generator and with two: the set of generators is not an invariant of the
   three-manifold.
-* **First homology.** The circles `α` and `β` both have class `(1, 0)` in `H₁(T²; ℤ) = ℤ²`
-  (`TauCeti.torusFirstHomologyEquiv_loopClass`,
-  `TauCeti.torusFirstHomologyEquiv_graphCircleLoop`), so they span the subgroup `⟨(1, 0)⟩`
-  (`TauCeti.span_classes_circleTimesSphere`), and
-  `H₁(T²) / ⟨[α], [β]⟩ = ℤ² / ⟨(1, 0)⟩ ≅ ℤ` through the second coordinate
-  (`TauCeti.lensQuotientEquiv` for `p = 0`, `q = 1`; `L(0, 1) = S¹ × S²`). This is the first
-  homology of `S¹ × S²`, by the Mayer–Vietoris sequence of the splitting
-  (`TauCeti.circleTimesSphereDiagramQuotientEquiv`).
-* **The class `ε(p₀, p₁)`.** The loop from `p₀` to `p₁` along `α` and back along `β` is
-  null-homologous in the torus (`TauCeti.torusFirstHomologyEquiv_circleTimesSphereLoop`), so the
-  two generators have the same class `ε(p₀, p₁) = 0`: they lie in the same spin^c structure, the
-  torsion one, in agreement with `HF̂(S¹ × S²) ≅ 𝔽₂²` being supported there.
+* *First homology.* The circles $`\alpha` and $`\beta` both have class $`(1, 0)` in
+  $`H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2` ({name}`TauCeti.torusFirstHomologyEquiv_loopClass`,
+  {name}`TauCeti.torusFirstHomologyEquiv_graphCircleLoop`), so they span the subgroup
+  $`\langle(1, 0)\rangle` ({forward}`TauCeti.span_classes_circleTimesSphere`), and
+  $`H_1(T^2) / \langle[\alpha], [\beta]\rangle = \mathbb{Z}^2 / \langle(1, 0)\rangle \cong \mathbb{Z}`
+  through the second coordinate
+  ({name (scope := "TauCeti.LowDimTopology.Heegaard.StraightDiagram")}`TauCeti.lensQuotientEquiv`
+  for $`p = 0`, $`q = 1`; $`L(0, 1) = S^1 \times S^2`). This is the first homology of
+  $`S^1 \times S^2`, by the Mayer–Vietoris sequence of the splitting
+  ({name (scope := "TauCeti.LowDimTopology.Heegaard.DehnFilling.Diagram")}`TauCeti.circleTimesSphereDiagramQuotientEquiv`).
+* *The class $`\varepsilon(p_0, p_1)`.* The loop from $`p_0` to $`p_1` along $`\alpha` and back
+  along $`\beta` is null-homologous in the torus
+  ({forward}`TauCeti.torusFirstHomologyEquiv_circleTimesSphereLoop`), so the two generators have the
+  same class $`\varepsilon(p_0, p_1) = 0`: they lie in the same spin^c structure, the torsion one,
+  in agreement with $`\widehat{HF}(S^1 \times S^2) \cong \mathbb{F}_2^2` being supported there.
 
-The comparison with the incidence data `TauCeti.HeegaardRegionSystem.circleTimesSphere r` reads its
-generators and successor maps off the drawing. The generator at the intersection point `a` is the
-point `p_a` (`TauCeti.circleTimesSphereGeneratorEquiv`,
-`TauCeti.coe_circleTimesSphereGeneratorEquiv`). Moving from `p_a` by `1/2` along `α`, or
-along `β`, reaches `p_{1-a}`, the successor `alphaNext a` or `betaNext a`
-(`TauCeti.circleTimesSphereTorusPoint_add_alphaNext`,
-`TauCeti.graphCircleMap_circleTimesSphereHeight_betaNext`), and the arcs in between contain no
-other intersection point (`TauCeti.circleTimesSphereTorusPoint_add_notMem`,
-`TauCeti.graphCircleMap_circleTimesSphereHeight_add_notMem`). The regions are compared in
-`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere.Torus.Region`; the domain comparison is not
-treated here.
+The comparison with the incidence data
+{forward_lean}`TauCeti.HeegaardRegionSystem.circleTimesSphere r` reads its generators and successor
+maps off the drawing. The generator at the intersection point $`a` is the point $`p_a`
+({forward}`TauCeti.circleTimesSphereGeneratorEquiv`,
+{forward}`TauCeti.coe_circleTimesSphereGeneratorEquiv`). Moving from $`p_a` by $`1/2` along
+$`\alpha`, or along $`\beta`, reaches $`p_{1-a}`, the successor $`\operatorname{alphaNext}(a)` or
+$`\operatorname{betaNext}(a)` ({forward}`TauCeti.circleTimesSphereTorusPoint_add_alphaNext`,
+{forward}`TauCeti.graphCircleMap_circleTimesSphereHeight_betaNext`), and the arcs in between contain
+no other intersection point ({forward}`TauCeti.circleTimesSphereTorusPoint_add_notMem`,
+{forward}`TauCeti.graphCircleMap_circleTimesSphereHeight_add_notMem`). The regions are compared in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere.Torus.Region`; the domain
+comparison is not treated here.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1 (Heegaard diagrams), §2.4
-  (Definition 2.11 of `ε(x, y)`) and §3.1 (the genus-one diagram of `S¹ × S²`).
+  (Definition 2.11 of $`\varepsilon(x, y)`) and §3.1 (the genus-one diagram of $`S^1 \times S^2`).
 -/
 
 public section
@@ -73,11 +81,12 @@ open Real Set
 
 namespace TauCeti
 
-/-! ### The attaching circle `β` -/
+/-! ### The attaching circle $`\beta` -/
 
-/-- The function `θ ↦ ε sin (2π θ)` on the circle `ℝ / ℤ`, whose graph in the torus is the attaching
-circle `β` of the genus-one diagram of `S¹ × S²`: `ε` times the imaginary part of
-`AddCircle.toCircle θ`. -/
+/-- The function $`\theta \mapsto \varepsilon \sin(2\pi \theta)` on the circle
+$`\mathbb{R} / \mathbb{Z}`, whose graph in the torus is the attaching circle $`\beta` of the
+genus-one diagram of $`S^1 \times S^2`: {lean}`ε` times the imaginary part of
+{forward_lean}`AddCircle.toCircle θ`. -/
 def circleTimesSphereHeight (ε : ℝ) : C(UnitAddCircle, ℝ) where
   toFun θ := ε * (AddCircle.toCircle θ : ℂ).im
   continuous_toFun :=
@@ -93,7 +102,7 @@ theorem circleTimesSphereHeight_coe (ε t : ℝ) :
     circleTimesSphereHeight ε (t : UnitAddCircle) = ε * sin (2 * π * t) := by
   rw [circleTimesSphereHeight_apply, AddCircle.im_toCircle_coe, div_one]
 
-/-- The height `ε sin (2π t)` is antisymmetric about `1/2`. -/
+/-- The height $`\varepsilon \sin(2\pi t)` is antisymmetric about $`1/2`. -/
 theorem circleTimesSphereHeight_coe_one_sub (ε t : ℝ) :
     circleTimesSphereHeight ε ((1 - t : ℝ) : UnitAddCircle) = -circleTimesSphereHeight ε t := by
   rw [circleTimesSphereHeight_coe, circleTimesSphereHeight_coe,
@@ -109,23 +118,23 @@ theorem abs_circleTimesSphereHeight_le (ε : ℝ) (θ : UnitAddCircle) :
   rw [circleTimesSphereHeight_coe, abs_mul]
   exact mul_le_of_le_one_right (abs_nonneg ε) (abs_sin_le_one _)
 
-/-- **The zeros of the height.** For `ε ≠ 0`, the function `ε sin (2π θ)` vanishes exactly at the
-points `0` and `1/2` of the circle. -/
+/-- *The zeros of the height.* For $`\varepsilon \ne 0`, the function
+$`\varepsilon \sin(2\pi \theta)` vanishes exactly at the points $`0` and $`1/2` of the circle. -/
 theorem circleTimesSphereHeight_eq_zero_iff {ε : ℝ} (hε : ε ≠ 0) {θ : UnitAddCircle} :
     circleTimesSphereHeight ε θ = 0 ↔ θ = 0 ∨ θ = ((1 / 2 : ℝ) : UnitAddCircle) := by
   rw [circleTimesSphereHeight_apply, mul_eq_zero, or_iff_right hε,
     AddCircle.im_toCircle_eq_zero_iff one_ne_zero]
 
-/-- For `ε > 0` the height `ε sin (2π t)` is positive for `0 < t < 1/2`: there `β` lies above
-`α`. -/
+/-- For $`\varepsilon > 0` the height $`\varepsilon \sin(2\pi t)` is positive for $`0 < t < 1/2`:
+there $`\beta` lies above $`\alpha`. -/
 theorem circleTimesSphereHeight_coe_pos {ε : ℝ} (hε : 0 < ε) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) (1 / 2)) : 0 < circleTimesSphereHeight ε t := by
   rw [circleTimesSphereHeight_coe]
   exact mul_pos hε (sin_pos_of_pos_of_lt_pi (by nlinarith [pi_pos, ht.1])
     (by nlinarith [pi_pos, ht.2]))
 
-/-- For `ε > 0` the height `ε sin (2π t)` is negative for `1/2 < t < 1`: there `β` lies below
-`α`. -/
+/-- For $`\varepsilon > 0` the height $`\varepsilon \sin(2\pi t)` is negative for $`1/2 < t < 1`:
+there $`\beta` lies below $`\alpha`. -/
 theorem circleTimesSphereHeight_coe_neg {ε : ℝ} (hε : 0 < ε) {t : ℝ}
     (ht : t ∈ Ioo (1 / 2 : ℝ) 1) : circleTimesSphereHeight ε t < 0 := by
   rw [circleTimesSphereHeight_coe, show 2 * π * t = 2 * π * (t - 1 / 2) + π by ring, sin_add_pi]
@@ -134,8 +143,8 @@ theorem circleTimesSphereHeight_coe_neg {ε : ℝ} (hε : 0 < ε) {t : ℝ}
 
 /-! ### The two intersection points -/
 
-/-- The intersection points `p₀ = (0, 0)` and `p₁ = (1/2, 0)` of the attaching circles of the
-genus-one diagram of `S¹ × S²`: the point `(a / 2, 0)` of the torus. -/
+/-- The intersection points $`p_0 = (0, 0)` and $`p_1 = (1/2, 0)` of the attaching circles of the
+genus-one diagram of $`S^1 \times S^2`: the point $`(a / 2, 0)` of the torus. -/
 def circleTimesSphereTorusPoint (a : Fin 2) : UnitAddTorus (Fin 2) :=
   ![(((a : ℕ) / 2 : ℝ) : UnitAddCircle), 0]
 
@@ -167,13 +176,13 @@ theorem circleTimesSphereTorusPoint_injective : Function.Injective circleTimesSp
   · exact (AddCircle.coe_half_period_ne_zero one_ne_zero (by simpa using congrFun h 0)).elim
   · rfl
 
-/-- The height `ε sin (2π θ)` vanishes over `a / 2`. -/
+/-- The height $`\varepsilon \sin(2\pi \theta)` vanishes over $`a / 2`. -/
 theorem circleTimesSphereHeight_coe_div_two (ε : ℝ) (a : Fin 2) :
     circleTimesSphereHeight ε (((a : ℕ) / 2 : ℝ) : UnitAddCircle) = 0 := by
   rw [circleTimesSphereHeight_coe, show 2 * π * ((a : ℕ) / 2 : ℝ) = (a : ℕ) * π by ring,
     sin_nat_mul_pi, mul_zero]
 
-/-- The point `p_a` is the point of `β` over `a / 2`. -/
+/-- The point $`p_a` is the point of $`\beta` over $`a / 2`. -/
 theorem graphCircleMap_circleTimesSphereHeight_coe_div_two (ε : ℝ) (a : Fin 2) :
     graphCircleMap (circleTimesSphereHeight ε) (((a : ℕ) / 2 : ℝ) : UnitAddCircle) =
       circleTimesSphereTorusPoint a := by
@@ -181,9 +190,9 @@ theorem graphCircleMap_circleTimesSphereHeight_coe_div_two (ε : ℝ) (a : Fin 2
   ext i
   fin_cases i <;> simp [circleTimesSphereTorusPoint, h, -circleTimesSphereHeight_coe]
 
-/-- **The generators of the diagram of `S¹ × S²`.** For `0 < |ε| < 1`, the graph `β` of
-`ε sin (2π x)` meets the straight circle `α = {y = 0}` exactly in the two points `(0, 0)` and
-`(1/2, 0)`. -/
+/-- *The generators of the diagram of $`S^1 \times S^2`.* For $`0 < |\varepsilon| < 1`, the graph
+$`\beta` of $`\varepsilon \sin(2\pi x)` meets the straight circle $`\alpha = \{y = 0\}` exactly in
+the two points $`(0, 0)` and $`(1/2, 0)`. -/
 theorem range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle {ε : ℝ} (hε : ε ≠ 0)
     (hε₁ : |ε| < 1) :
     range (graphCircleMap (circleTimesSphereHeight ε)) ∩ straightCircle UnitAddCircle ![1, 0] =
@@ -202,7 +211,8 @@ theorem range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle {ε : 
   ext x
   simp [Fin.exists_fin_two, eq_comm]
 
-/-- For `0 < |ε| < 1`, the attaching circles of the diagram of `S¹ × S²` meet in two points. -/
+/-- For $`0 < |\varepsilon| < 1`, the attaching circles of the diagram of $`S^1 \times S^2` meet in
+two points. -/
 theorem ncard_range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle {ε : ℝ}
     (hε : ε ≠ 0) (hε₁ : |ε| < 1) :
     (range (graphCircleMap (circleTimesSphereHeight ε)) ∩
@@ -211,9 +221,9 @@ theorem ncard_range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle 
     ncard_range_of_injective circleTimesSphereTorusPoint_injective, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- **Transversality.** Over `a / 2` the curve `β` has slope `2π ε (-1)ᵃ`, so for `ε ≠ 0` it
-crosses the horizontal circle `α` transversally at `p_a`, upwards at one of the two points and
-downwards at the other. -/
+/-- *Transversality.* Over $`a / 2` the curve $`\beta` has slope $`2\pi \varepsilon (-1)^a`, so for
+$`\varepsilon \ne 0` it crosses the horizontal circle $`\alpha` transversally at $`p_a`, upwards at
+one of the two points and downwards at the other. -/
 theorem hasDerivAt_circleTimesSphereHeight_coe_div_two (ε : ℝ) (a : Fin 2) :
     HasDerivAt (fun t : ℝ ↦ circleTimesSphereHeight ε t) (2 * π * ε * (-1) ^ (a : ℕ))
       ((a : ℕ) / 2) := by
@@ -223,26 +233,28 @@ theorem hasDerivAt_circleTimesSphereHeight_coe_div_two (ε : ℝ) (a : Fin 2) :
   rw [show 2 * π * ((a : ℕ) / 2 : ℝ) = (a : ℕ) * π by ring, cos_nat_mul_pi]
   ring
 
-/-! ### The isotopy from a parallel copy of `α` -/
+/-! ### The isotopy from a parallel copy of $`\alpha` -/
 
-/-- **Before the isotopy there are no generators.** The parallel copy of `α` at height `1/2` does
-not meet `α`. -/
+/-- *Before the isotopy there are no generators.* The parallel copy of $`\alpha` at height $`1/2`
+does not meet $`\alpha`. -/
 theorem range_graphCircleMap_half_inter_straightCircle :
     range (graphCircleMap fun _ ↦ (1 / 2 : ℝ)) ∩ straightCircle UnitAddCircle ![1, 0] = ∅ :=
   range_graphCircleMap_const_inter_straightCircle (AddCircle.coe_half_period_ne_zero one_ne_zero)
 
-/-- The isotopy from the parallel copy of `α` at height `1/2` to the attaching circle `β`: at the
-time `s` it is the graph of `(1 - s) / 2 + s ε sin (2π x)`. -/
+/-- The isotopy from the parallel copy of $`\alpha` at height $`1/2` to the attaching circle
+$`\beta`: at the time {lean}`s` it is the graph of $`(1 - s) / 2 + s \varepsilon \sin(2\pi x)`. -/
 def circleTimesSphereIsotopy (ε s : ℝ) : UnitAddCircle → UnitAddTorus (Fin 2) :=
   graphCircleMap fun θ ↦ AffineMap.lineMap (1 / 2) (circleTimesSphereHeight ε θ) s
 
-/-- At the time `s` the isotopy is the graph of `lineMap (1/2) (ε sin (2π x)) s`. -/
+/-- At the time {lean}`s` the isotopy is the graph of
+$`\operatorname{lineMap}(1/2, \varepsilon \sin(2\pi x), s)`. -/
 theorem circleTimesSphereIsotopy_apply (ε s : ℝ) (θ : UnitAddCircle) :
     circleTimesSphereIsotopy ε s θ =
       graphCircleMap (fun θ ↦ AffineMap.lineMap (1 / 2) (circleTimesSphereHeight ε θ) s) θ :=
   (rfl)
 
-/-- The stages of the isotopy depend jointly continuously on the time `s` and the point `θ`. -/
+/-- The stages of the isotopy depend jointly continuously on the time $`s` and the point $`\theta`.
+-/
 theorem continuous_circleTimesSphereIsotopy (ε : ℝ) :
     Continuous fun p : ℝ × UnitAddCircle ↦ circleTimesSphereIsotopy ε p.1 p.2 :=
   continuous_graphCircleMap_lineMap continuous_const (circleTimesSphereHeight ε).continuous
@@ -252,23 +264,26 @@ theorem isClosedEmbedding_circleTimesSphereIsotopy (ε s : ℝ) :
     Topology.IsClosedEmbedding (circleTimesSphereIsotopy ε s) :=
   isClosedEmbedding_graphCircleMap (by fun_prop)
 
-/-- The isotopy starts at the parallel copy of `α` at height `1/2`. -/
+/-- The isotopy starts at the parallel copy of $`\alpha` at height $`1/2`. -/
 @[simp]
 theorem circleTimesSphereIsotopy_zero (ε : ℝ) :
     circleTimesSphereIsotopy ε 0 = graphCircleMap fun _ ↦ (1 / 2 : ℝ) := by
   simp [circleTimesSphereIsotopy]
 
-/-- The isotopy ends at the attaching circle `β`. -/
+/-- The isotopy ends at the attaching circle $`\beta`. -/
 @[simp]
 theorem circleTimesSphereIsotopy_one (ε : ℝ) :
     circleTimesSphereIsotopy ε 1 = graphCircleMap (circleTimesSphereHeight ε) := by
   simp [circleTimesSphereIsotopy]
 
-/-! ### First homology and the class `ε(p₀, p₁)` -/
+/-! ### First homology and the class $`\varepsilon(p_0, p_1)` -/
 
-/-- **The classes of the attaching circles.** The circles `α` and `β` both have class `(1, 0)` in
-`H₁(T²; ℤ) = ℤ²`, so they span the subgroup `⟨(1, 0)⟩`, and `H₁(T²) / ⟨[α], [β]⟩` is
-`ℤ² / ⟨(1, 0)⟩ ≅ ℤ` (`TauCeti.lensQuotientEquiv 0 1`). -/
+/-- *The classes of the attaching circles.* The circles $`\alpha` and $`\beta` both have class
+$`(1, 0)` in $`H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2`, so they span the subgroup
+$`\langle(1, 0)\rangle`, and $`H_1(T^2) / \langle[\alpha], [\beta]\rangle` is
+$`\mathbb{Z}^2 / \langle(1, 0)\rangle \cong \mathbb{Z}`
+({name (scope := "TauCeti.LowDimTopology.Heegaard.StraightDiagram")}`TauCeti.lensQuotientEquiv` with
+$`p = 0`, $`q = 1`). -/
 theorem span_classes_circleTimesSphere (ε : ℝ) :
     Submodule.span ℤ
         {torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero)
@@ -281,7 +296,8 @@ theorem span_classes_circleTimesSphere (ε : ℝ) :
       Submodule.span ℤ {![1, 0]} := by
   rw [torusFirstHomologyEquiv_loopClass, torusFirstHomologyEquiv_graphCircleLoop, pair_eq_singleton]
 
-/-- The arc of `α` from `p₀ = (0, 0)` to `p₁ = (1/2, 0)`, in the direction of increasing `x`. -/
+/-- The arc of $`\alpha` from $`p_0 = (0, 0)` to $`p_1 = (1/2, 0)`, in the direction of increasing
+$`x`. -/
 def circleTimesSphereAlphaArc :
     Path (0 : UnitAddTorus (Fin 2)) (circleTimesSphereTorusPoint 1) where
   toFun t := ![(((t : ℝ) / 2 : ℝ) : UnitAddCircle), 0]
@@ -296,7 +312,8 @@ theorem circleTimesSphereAlphaArc_apply (t : unitInterval) :
     circleTimesSphereAlphaArc t = ![(((t : ℝ) / 2 : ℝ) : UnitAddCircle), 0] :=
   (rfl)
 
-/-- The arc of `β` from `p₀ = (0, 0)` to `p₁ = (1/2, 0)`, in the direction of increasing `x`. -/
+/-- The arc of $`\beta` from $`p_0 = (0, 0)` to $`p_1 = (1/2, 0)`, in the direction of increasing
+$`x`. -/
 def circleTimesSphereBetaArc (ε : ℝ) :
     Path (0 : UnitAddTorus (Fin 2)) (circleTimesSphereTorusPoint 1) where
   toFun t := graphCircleMap (circleTimesSphereHeight ε) (((t : ℝ) / 2 : ℝ) : UnitAddCircle)
@@ -313,19 +330,20 @@ theorem circleTimesSphereBetaArc_apply (ε : ℝ) (t : unitInterval) :
       graphCircleMap (circleTimesSphereHeight ε) (((t : ℝ) / 2 : ℝ) : UnitAddCircle) :=
   (rfl)
 
-/-- The loop from `p₀` to `p₁` along `α` and back to `p₀` along `β`, whose class modulo the
-classes of `α` and `β` is `ε(p₀, p₁)`. -/
+/-- The loop from $`p_0` to $`p_1` along $`\alpha` and back to $`p_0` along $`\beta`, whose class
+modulo the classes of $`\alpha` and $`\beta` is $`\varepsilon(p_0, p_1)`. -/
 def circleTimesSphereLoop (ε : ℝ) : Path (0 : UnitAddTorus (Fin 2)) 0 :=
   circleTimesSphereAlphaArc.trans (circleTimesSphereBetaArc ε).symm
 
-/-- The loop `TauCeti.circleTimesSphereLoop` is the arc of `α` followed by the arc of `β` run
-backwards. -/
+/-- The loop {name}`TauCeti.circleTimesSphereLoop` is the arc of $`\alpha` followed by the arc of
+$`\beta` run backwards. -/
 theorem circleTimesSphereLoop_def (ε : ℝ) :
     circleTimesSphereLoop ε = circleTimesSphereAlphaArc.trans (circleTimesSphereBetaArc ε).symm :=
   (rfl)
 
-/-- The lift to `ℝ²` of the loop `TauCeti.circleTimesSphereLoop`: the segment from `0` to `(1/2, 0)`
-followed by the arc `t ↦ (t / 2, ε sin (π t))` run backwards. -/
+/-- The lift to $`\mathbb{R}^2` of the loop {name}`TauCeti.circleTimesSphereLoop`: the segment from
+$`0` to $`(1/2, 0)` followed by the arc $`t \mapsto (t / 2, \varepsilon \sin(\pi t))` run backwards.
+-/
 private def circleTimesSphereLoopLift (ε : ℝ) :
     Path (0 : Fin 2 → ℝ) fun i ↦ ((0 : Fin 2 → ℤ) i : ℝ) * 1 :=
   let L₁ : Path (0 : Fin 2 → ℝ) ![1 / 2, 0] :=
@@ -348,9 +366,9 @@ private def circleTimesSphereLoopLift (ε : ℝ) :
         · simp [show (2 : ℝ) * π * 2⁻¹ = π by ring] }
   (L₁.trans L₂.symm).cast rfl (by ext; simp)
 
-/-- **The two generators have the same class.** The loop from `p₀` to `p₁` along `α` and back
-along `β` is null-homologous in the torus. So `ε(p₀, p₁) = 0`: the two generators of the diagram
-of `S¹ × S²` lie in the same spin^c structure. -/
+/-- *The two generators have the same class.* The loop from $`p_0` to $`p_1` along $`\alpha` and
+back along $`\beta` is null-homologous in the torus. So $`\varepsilon(p_0, p_1) = 0`: the two
+generators of the diagram of $`S^1 \times S^2` lie in the same spin^c structure. -/
 theorem torusFirstHomologyEquiv_circleTimesSphereLoop (ε : ℝ) :
     torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero)
         (HurewiczOne.H₁AddEquivHomology ℤ _ (HurewiczOne.loopClass ℤ
@@ -365,9 +383,9 @@ theorem torusFirstHomologyEquiv_circleTimesSphereLoop (ε : ℝ) :
 
 /-! ### Comparison with the incidence data -/
 
-/-- **The generators of the incidence data are the intersection points.** The generator of
-`TauCeti.HeegaardRegionSystem.circleTimesSphere r` at the intersection point `a` corresponds to the
-point `p_a` of the drawn diagram with `0 < |ε| < 1`. -/
+/-- *The generators of the incidence data are the intersection points.* The generator of
+{lean}`TauCeti.HeegaardRegionSystem.circleTimesSphere r` at the intersection point $`a` corresponds
+to the point $`p_a` of the drawn diagram with $`0 < |\varepsilon| < 1`. -/
 def circleTimesSphereGeneratorEquiv (r : Fin 3) {ε : ℝ} (hε : ε ≠ 0) (hε₁ : |ε| < 1) :
     (HeegaardRegionSystem.circleTimesSphere r).Generator ≃
       ↥(range (graphCircleMap (circleTimesSphereHeight ε)) ∩
@@ -377,8 +395,9 @@ def circleTimesSphereGeneratorEquiv (r : Fin 3) {ε : ℝ} (hε : ε ≠ 0) (hε
       (Set.equivOfEq
         (range_graphCircleMap_circleTimesSphereHeight_inter_straightCircle hε hε₁).symm))
 
-/-- The equivalence `TauCeti.circleTimesSphereGeneratorEquiv` sends the generator
-`circleTimesSphereGenerator r a` at the intersection point `a` to the point `p_a = (a / 2, 0)`. -/
+/-- The equivalence {name}`TauCeti.circleTimesSphereGeneratorEquiv` sends the generator
+$`\operatorname{circleTimesSphereGenerator}(r, a)` at the intersection point {lean}`a` to the point
+$`p_a = (a / 2, 0)`. -/
 theorem coe_circleTimesSphereGeneratorEquiv (r : Fin 3) {ε : ℝ} (hε : ε ≠ 0) (hε₁ : |ε| < 1)
     (a : Fin 2) :
     (circleTimesSphereGeneratorEquiv r hε hε₁
@@ -387,8 +406,8 @@ theorem coe_circleTimesSphereGeneratorEquiv (r : Fin 3) {ε : ℝ} (hε : ε ≠
   simp only [circleTimesSphereGeneratorEquiv, Equiv.trans_apply, Equiv.ofBijective_symm_apply_apply,
     Set.equivOfEq_apply, Equiv.ofInjective_apply]
 
-/-- **The successor along `α`.** Moving from `p_a` by `1/2` along `α` reaches the successor
-`alphaNext a` of `a` in the incidence data. -/
+/-- *The successor along $`\alpha`.* Moving from $`p_a` by $`1/2` along $`\alpha` reaches the
+successor $`\operatorname{alphaNext}(a)` of {lean}`a` in the incidence data. -/
 theorem circleTimesSphereTorusPoint_add_alphaNext (r : Fin 3) (a : Fin 2) :
     circleTimesSphereTorusPoint a + ![((1 / 2 : ℝ) : UnitAddCircle), 0] =
       circleTimesSphereTorusPoint ((HeegaardRegionSystem.circleTimesSphere r).alphaNext a) := by
@@ -402,8 +421,9 @@ theorem circleTimesSphereTorusPoint_add_alphaNext (r : Fin 3) (a : Fin 2) :
       norm_num [AddCircle.coe_period]
     fin_cases i <;> simp [h]
 
-/-- **The successor along `β`.** Moving from `p_a` by `1/2` along `β`, the graph of
-`ε sin (2π x)`, reaches the successor `betaNext a` of `a` in the incidence data. -/
+/-- *The successor along $`\beta`.* Moving from $`p_a` by $`1/2` along $`\beta`, the graph of
+$`\varepsilon \sin(2\pi x)`, reaches the successor $`\operatorname{betaNext}(a)` of {lean}`a` in the
+incidence data. -/
 theorem graphCircleMap_circleTimesSphereHeight_betaNext (r : Fin 3) (ε : ℝ) (a : Fin 2) :
     graphCircleMap (circleTimesSphereHeight ε)
         ((((a : ℕ) / 2 + 1 / 2 : ℝ)) : UnitAddCircle) =
@@ -416,7 +436,8 @@ theorem graphCircleMap_circleTimesSphereHeight_betaNext (r : Fin 3) (ε : ℝ) (
     congr 1
     norm_num [AddCircle.coe_period]
 
-/-- For `ε ≠ 0` and `0 < t < 1/2`, the height of `β` over `a / 2 + t` does not vanish. -/
+/-- For $`\varepsilon \ne 0` and $`0 < t < 1/2`, the height of $`\beta` over $`a / 2 + t` does not
+vanish. -/
 theorem circleTimesSphereHeight_add_ne_zero {ε : ℝ} (hε : ε ≠ 0) (a : Fin 2) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) (1 / 2)) :
     circleTimesSphereHeight ε ((((a : ℕ) / 2 + t : ℝ)) : UnitAddCircle) ≠ 0 := by
@@ -426,8 +447,9 @@ theorem circleTimesSphereHeight_add_ne_zero {ε : ℝ} (hε : ε ≠ 0) (a : Fin
     sin_pos_of_pos_of_lt_pi (by nlinarith [pi_pos, ht.1]) (by nlinarith [pi_pos, ht.2])
   exact mul_ne_zero hε (mul_ne_zero (pow_ne_zero _ (by norm_num)) hsin.ne')
 
-/-- **No intersection point inside the arcs of `β`.** For `0 < |ε| < 1` and `0 < t < 1/2`, the
-point of `β` over `a / 2 + t`, strictly between `p_a` and its successor, is not on `α`. -/
+/-- *No intersection point inside the arcs of $`\beta`.* For $`0 < |\varepsilon| < 1` and
+$`0 < t < 1/2`, the point of $`\beta` over $`a / 2 + t`, strictly between $`p_a` and its successor,
+is not on $`\alpha`. -/
 theorem graphCircleMap_circleTimesSphereHeight_add_notMem {ε : ℝ} (hε : ε ≠ 0) (hε₁ : |ε| < 1)
     (a : Fin 2) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) (1 / 2)) :
     graphCircleMap (circleTimesSphereHeight ε) ((((a : ℕ) / 2 + t : ℝ)) : UnitAddCircle) ∉
@@ -436,8 +458,9 @@ theorem graphCircleMap_circleTimesSphereHeight_add_notMem {ε : ℝ} (hε : ε �
     ((abs_circleTimesSphereHeight_le ε _).trans_lt hε₁)]
   exact circleTimesSphereHeight_add_ne_zero hε a ht
 
-/-- **No intersection point inside the arcs of `α`.** For `0 < |ε| < 1` and `0 < t < 1/2`, the
-point `p_a + (t, 0)` of `α`, strictly between `p_a` and its successor, is not on `β`. -/
+/-- *No intersection point inside the arcs of $`\alpha`.* For $`0 < |\varepsilon| < 1` and
+$`0 < t < 1/2`, the point $`p_a + (t, 0)` of $`\alpha`, strictly between $`p_a` and its successor,
+is not on $`\beta`. -/
 theorem circleTimesSphereTorusPoint_add_notMem {ε : ℝ} (hε : ε ≠ 0) (hε₁ : |ε| < 1) (a : Fin 2)
     {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) (1 / 2)) :
     circleTimesSphereTorusPoint a + ![(t : UnitAddCircle), 0] ∉

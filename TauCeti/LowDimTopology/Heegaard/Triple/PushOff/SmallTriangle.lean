@@ -10,76 +10,86 @@ public import TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap
 public import TauCeti.GroupTheory.Perm.Cycle.Enumeration
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small triangles of the push-off triple
 
-Let `(Σ, α, β, γ, z)` be the push-off triple `TauCeti.HeegaardRegionSystem.pushOffTriple` of a
-pointed Heegaard diagram `H = (Σ, α, β, z)`: every `γⱼ` is a push-off of `βⱼ` to its right, with a
-finger back across `βⱼ` just after a chosen point `pⱼ ∈ α ∩ βⱼ`, and `γⱼ` meets `βⱼ` in the two
-points `θⱼ⁰`, `θⱼ¹` of the finger. Ozsváth and Szabó compare the Floer complexes of `(α, β)` and
-`(α, γ)` by the triangle map `x ↦ F(x ⊗ Θ)` at the top generator `Θ = (θ₁⁰, …, θₙ⁰)` of `(β, γ)`,
-and the first step is that every generator `x` of `(α, β)` is joined to its copy `x'` in `(α, γ)`
-by a thin triangle, of index zero when the pieces of the thin regions are disks (`χ = 1` on
-them). This file constructs these triangles on the incidence data and shows that, for a weakly
-admissible `H` whose thin-region pieces are disks, the small triangle is the only domain counted
-by the hat triangle map from `x ⊗ Θ` to `x'`.
+Let $`(\Sigma, \alpha, \beta, \gamma, z)` be the push-off triple
+{name}`TauCeti.HeegaardRegionSystem.pushOffTriple` of a pointed Heegaard diagram
+$`H = (\Sigma, \alpha, \beta, z)`: every $`\gamma_j` is a push-off of $`\beta_j` to its right, with
+a finger back across $`\beta_j` just after a chosen point $`p_j \in \alpha \cap \beta_j`, and
+$`\gamma_j` meets $`\beta_j` in the two points $`\theta_j^0`, $`\theta_j^1` of the finger. Ozsváth
+and Szabó compare the Floer complexes of $`(\alpha, \beta)` and $`(\alpha, \gamma)` by the triangle
+map $`x \mapsto F(x \otimes \Theta)` at the top generator
+$`\Theta = (\theta_1^0, \ldots, \theta_n^0)` of $`(\beta, \gamma)`, and the first step is that every
+generator $`x` of $`(\alpha, \beta)` is joined to its copy $`x'` in $`(\alpha, \gamma)` by a thin
+triangle, of index zero when the pieces of the thin regions are disks ($`\chi = 1` on them). This
+file constructs these triangles on the incidence data and shows that, for a weakly admissible $`H`
+whose thin-region pieces are disks, the small triangle is the only domain counted by the hat
+triangle map from $`x \otimes \Theta` to $`x'`.
 
-* **Positions along the `β`-curves.** The points of `α ∩ βⱼ` are numbered by their position along
-  `βⱼ`, starting after the chosen point `pⱼ`, which comes last
-  (`TauCeti.HeegaardRegionSystem.pushOffBetaPosition`).
-* **The small triangle.** The thin region between `βⱼ` and `γⱼ` is cut into pieces, one starting at
-  each point of `βⱼ`. The small triangle of `x` is the sum, over `j`, of the pieces from the point
-  `xⱼ` of `x` on `βⱼ` forward to `pⱼ`: the pieces starting at the points of position at least that
-  of `xⱼ` (`TauCeti.HeegaardRegionSystem.pushOffSmallTriangle`). Its boundary runs along `α` from
-  `xⱼ` to its copy `xⱼ'`, along `γⱼ` from `xⱼ'` to `θⱼ⁰`, and back along `βⱼ` to `xⱼ`
-  (`TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`).
-* **Its Maslov index.** For a domain carried by the pieces starting at the points of `α ∩ β`,
-  every piece being a disk, Sarkar's Euler measure, point measures and intersection number reduce
-  to the multiplicities of the pieces next to each point. For the small triangle the Euler measure,
-  the point measures at `x` and at `x'` are each `n / 4` and `∂_β D · ∂_γ D = -n / 4`, so its
-  Maslov index is `0` (`TauCeti.HeegaardRegionSystem.maslovIndex_pushOffSmallTriangle`).
-* **Uniqueness.** Two triangle domains with the same corners and basepoint multiplicities differ by
-  a triply periodic domain, which is a periodic domain of `H` plus thin annuli. If `H` is weakly
-  admissible and the other domain is nonnegative, the periodic domain of `H` vanishes, and
-  nonnegativity on the bigon and on the piece starting at `θⱼ¹` kills the annuli, following the
-  annulus argument of `TauCeti.HeegaardRegionSystem.weaklyAdmissible_pushOffTriple_iff`
-  (`TauCeti.HeegaardRegionSystem.eq_zero_of_mem_triplyPeriodicDomains_pushOffTriple`). Hence, when
-  moreover the pieces of the thin regions are disks, the hat triangle domains from `x ⊗ Θ` to `x'`
-  are exactly the small triangle
-  (`TauCeti.HeegaardRegionSystem.hatTriangleDomains_pushOffTriple_pushOffTheta_zero`), and the
-  coefficient of `x'` in `F(x ⊗ Θ)` is `1`
-  (`TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`).
+* *Positions along the $`\beta`-curves.* The points of $`\alpha \cap \beta_j` are numbered by their
+  position along $`\beta_j`, starting after the chosen point $`p_j`, which comes last
+  ({forward}`TauCeti.HeegaardRegionSystem.pushOffBetaPosition`).
+* *The small triangle.* The thin region between $`\beta_j` and $`\gamma_j` is cut into pieces, one
+  starting at each point of $`\beta_j`. The small triangle of $`x` is the sum, over $`j`, of the
+  pieces from the point $`x_j` of $`x` on $`\beta_j` forward to $`p_j`: the pieces starting at the
+  points of position at least that of $`x_j`
+  ({forward}`TauCeti.HeegaardRegionSystem.pushOffSmallTriangle`). Its boundary runs along $`\alpha`
+  from $`x_j` to its copy $`x_j'`, along $`\gamma_j` from $`x_j'` to $`\theta_j^0`, and back along
+  $`\beta_j` to $`x_j`
+  ({forward}`TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`).
+* *Its Maslov index.* For a domain carried by the pieces starting at the points of
+  $`\alpha \cap \beta`, every piece being a disk, Sarkar's Euler measure, point measures and
+  intersection number reduce to the multiplicities of the pieces next to each point. For the small
+  triangle the Euler measure, the point measures at $`x` and at $`x'` are each $`n / 4` and
+  $`\partial_\beta D \cdot \partial_\gamma D = -n / 4`, so its Maslov index is $`0`
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_pushOffSmallTriangle`).
+* *Uniqueness.* Two triangle domains with the same corners and basepoint multiplicities differ by a
+  triply periodic domain, which is a periodic domain of $`H` plus thin annuli. If $`H` is weakly
+  admissible and the other domain is nonnegative, the periodic domain of $`H` vanishes, and
+  nonnegativity on the bigon and on the piece starting at $`\theta_j^1` kills the annuli, following
+  the annulus argument of {name}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_pushOffTriple_iff`
+  ({name}`TauCeti.HeegaardRegionSystem.eq_zero_of_mem_triplyPeriodicDomains_pushOffTriple`). Hence,
+  when moreover the pieces of the thin regions are disks, the hat triangle domains from
+  $`x \otimes \Theta` to $`x'` are exactly the small triangle
+  ({forward}`TauCeti.HeegaardRegionSystem.hatTriangleDomains_pushOffTriple_pushOffTheta_zero`), and
+  the coefficient of $`x'` in $`F(x \otimes \Theta)` is $`1`
+  ({forward}`TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`).
 
-The other coefficients of `F(x ⊗ Θ)`, which Ozsváth and Szabó control by an area filtration, and
-the minus flavor, in which periodic domains of `H` with positive basepoint multiplicity also
-contribute, are not treated here.
+The other coefficients of $`F(x \otimes \Theta)`, which Ozsváth and Szabó control by an area
+filtration, and the minus flavor, in which periodic domains of $`H` with positive basepoint
+multiplicity also contribute, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.pushOffBetaPosition`: the position of a point along its `β`-curve,
-  counted from the point after the chosen point.
-* `TauCeti.HeegaardRegionSystem.pushOffSmallTriangle`: the small triangle of a generator.
+* {forward}`TauCeti.HeegaardRegionSystem.pushOffBetaPosition`: the position of a point along its
+  $`\beta`-curve, counted from the point after the chosen point.
+* {forward}`TauCeti.HeegaardRegionSystem.pushOffSmallTriangle`: the small triangle of a generator.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`: the small triangle of `x`
-  is a triangle domain with corners `x`, `Θ` and `x'`.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_pushOffSmallTriangle`: its Maslov index is zero when
-  the pieces of the thin regions are disks (`χ = 1` on them).
-* `TauCeti.HeegaardRegionSystem.hatTriangleDomains_pushOffTriple_pushOffTheta_zero` and
-  `TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`: for a
-  weakly admissible `H` whose thin-region pieces are disks (`χ = 1` on them), the small triangle is
-  the only hat triangle domain from `x ⊗ Θ` to `x'`, so the coefficient of `x'` in `F(x ⊗ Θ)` is
-  `1`.
+* {forward}`TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`: the small triangle
+  of $`x` is a triangle domain with corners $`x`, $`\Theta` and $`x'`.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_pushOffSmallTriangle`: its Maslov index is zero
+  when the pieces of the thin regions are disks ($`\chi = 1` on them).
+* {forward}`TauCeti.HeegaardRegionSystem.hatTriangleDomains_pushOffTriple_pushOffTheta_zero` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero`:
+  for a weakly admissible $`H` whose thin-region pieces are disks ($`\chi = 1` on them), the small
+  triangle is the only hat triangle domain from $`x \otimes \Theta` to $`x'`, so the coefficient of
+  $`x'` in $`F(x \otimes \Theta)` is $`1`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the small triangles from
-  `x ⊗ Θ` to the nearest generator `x'` when `γ` is a small isotopic translate of `β`).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+  $`x \otimes \Theta` to the nearest generator $`x'` when $`\gamma` is a small isotopic translate of
+  $`\beta`).
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), §2 (the Maslov index of a triangle
   domain from its Euler measure, point measures and boundary intersection number) and Theorem 3.5
   (a domain of a triangle that is a disjoint union of small triangles has Maslov index zero).
@@ -98,44 +108,46 @@ universe u v w
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   {H : HeegaardRegionSystem n Point Region Basepoint} {p : Fin n → Point}
 
-/-! ### Positions along the `β`-curves -/
+/-! ### Positions along the $`\beta`-curves -/
 
 section Position
 
 variable (hp : ∀ j, H.beta (p j) = j)
 
-/-- Every point has positive period under the successor along the `β`-curves. -/
+/-- Every point has positive period under the successor along the $`\beta`-curves. -/
 private theorem minimalPeriod_betaNext_pos (q : Point) :
     0 < Function.minimalPeriod H.betaNext q := by
   have := H.pointFintype
   exact H.betaNext.minimalPeriod_pos q
 
 include hp in
-/-- Every point `q` of `α ∩ β` lies on the cycle of the successor along its `β`-curve through the
-point after the chosen point of that curve. -/
+/-- Every point {lean}`q` of $`\alpha \cap \beta` lies on the cycle of the successor along its
+$`\beta`-curve through the point after the chosen point of that curve. -/
 private theorem sameCycle_betaNext_pushOffStart (q : Point) :
     H.betaNext.SameCycle (H.betaNext (p (H.beta q))) q :=
   H.sameCycle_betaNext_of_beta_eq (by simp [hp])
 
 variable (H p) in
-/-- The position of a point `q` of `α ∩ β` along its `β`-curve `βⱼ`: the number of steps forward
-along `βⱼ` from the point after the chosen point `p j` to `q`, read off the enumeration
-`Equiv.Perm.cycleIterateEquiv` of the cycle of `βⱼ` from that point. The chosen point has the
-largest position on its curve (`TauCeti.HeegaardRegionSystem.pushOffBetaPosition_le`). -/
+/-- The position of a point {lean}`q` of $`\alpha \cap \beta` along its $`\beta`-curve $`\beta_j`:
+the number of steps forward along $`\beta_j` from the point after the chosen point $`p_j` to
+{lean}`q`, read off the enumeration {name}`Equiv.Perm.cycleIterateEquiv` of the cycle of $`\beta_j`
+from that point. The chosen point has the largest position on its curve
+({forward}`TauCeti.HeegaardRegionSystem.pushOffBetaPosition_le`). -/
 noncomputable def pushOffBetaPosition (q : Point) : ℕ :=
   (H.betaNext.cycleIterateEquiv _ (minimalPeriod_betaNext_pos _)).symm
     ⟨q, sameCycle_betaNext_pushOffStart hp q⟩
 
-/-- The position of `q` is its iterate index in the enumeration
-`Equiv.Perm.cycleIterateEquiv` of the cycle of its `β`-curve from the point `a` after the chosen
-point. The point `a` is a variable, so that this equation applies after `a` has been rewritten. -/
+/-- The position of {lean}`q` is its iterate index in the enumeration
+{name}`Equiv.Perm.cycleIterateEquiv` of the cycle of its $`\beta`-curve from the point {lean}`a`
+after the chosen point. The point {lean}`a` is a variable, so that this equation applies after
+{lean}`a` has been rewritten. -/
 theorem pushOffBetaPosition_eq {q a : Point} (ha : H.betaNext (p (H.beta q)) = a)
     (hpos : 0 < Function.minimalPeriod H.betaNext a) (hq : H.betaNext.SameCycle a q) :
     H.pushOffBetaPosition p hp q = (Perm.cycleIterateEquiv H.betaNext a hpos).symm ⟨q, hq⟩ := by
   subst ha
   rfl
 
-/-- Going forward along its `β`-curve from the point after the chosen point, a point is reached
+/-- Going forward along its $`\beta`-curve from the point after the chosen point, a point is reached
 after as many steps as its position. -/
 theorem pow_pushOffBetaPosition_apply (q : Point) :
     (H.betaNext ^ H.pushOffBetaPosition p hp q) (H.betaNext (p (H.beta q))) = q := by
@@ -143,8 +155,8 @@ theorem pow_pushOffBetaPosition_apply (q : Point) :
     (sameCycle_betaNext_pushOffStart hp q)]
   exact H.betaNext.pow_cycleIterateEquiv_symm_apply _ _ _
 
-/-- The position of `q` is at most any number of steps leading to `q` from the point after the
-chosen point. -/
+/-- The position of {lean}`q` is at most any number of steps leading to {lean}`q` from the point
+after the chosen point. -/
 theorem pushOffBetaPosition_le_of_pow_eq {q : Point} {k : ℕ}
     (hk : (H.betaNext ^ k) (H.betaNext (p (H.beta q))) = q) : H.pushOffBetaPosition p hp q ≤ k := by
   rw [pushOffBetaPosition_eq hp rfl (minimalPeriod_betaNext_pos _)
@@ -152,7 +164,7 @@ theorem pushOffBetaPosition_le_of_pow_eq {q : Point} {k : ℕ}
   exact H.betaNext.cycleIterateEquiv_symm_le_of_pow_apply_eq _ _
     ⟨q, sameCycle_betaNext_pushOffStart hp q⟩ hk
 
-/-- Two points of the same `β`-curve with the same position are equal. -/
+/-- Two points of the same $`\beta`-curve with the same position are equal. -/
 theorem eq_of_pushOffBetaPosition_eq {q q' : Point} (h : H.beta q = H.beta q')
     (h' : H.pushOffBetaPosition p hp q = H.pushOffBetaPosition p hp q') : q = q' := by
   have e := pow_pushOffBetaPosition_apply hp q
@@ -166,8 +178,8 @@ theorem pushOffBetaPosition_eq_zero_iff {q : Point} :
     (sameCycle_betaNext_pushOffStart hp q), Perm.cycleIterateEquiv_symm_eq_zero_iff,
     Equiv.eq_symm_apply, eq_comm]
 
-/-- Going one step forward along a `β`-curve increases the position by one, except from the chosen
-point. -/
+/-- Going one step forward along a $`\beta`-curve increases the position by one, except from the
+chosen point. -/
 theorem pushOffBetaPosition_eq_add_one {q : Point} (hq : p (H.beta q) ≠ H.betaNext.symm q) :
     H.pushOffBetaPosition p hp q = H.pushOffBetaPosition p hp (H.betaNext.symm q) + 1 := by
   obtain ⟨r, rfl⟩ := H.betaNext.surjective q
@@ -178,8 +190,8 @@ theorem pushOffBetaPosition_eq_add_one {q : Point} (hq : p (H.beta q) ≠ H.beta
   exact H.betaNext.cycleIterateEquiv_symm_apply_right_val _ _
     ⟨r, sameCycle_betaNext_pushOffStart hp r⟩ fun h => hq (H.betaNext.injective h).symm
 
-/-- The chosen point of a `β`-curve has the largest position on it: going forward from the point
-after it, it is reached last. -/
+/-- The chosen point of a $`\beta`-curve has the largest position on it: going forward from the
+point after it, it is reached last. -/
 theorem pushOffBetaPosition_le (q : Point) :
     H.pushOffBetaPosition p hp q ≤ H.pushOffBetaPosition p hp (p (H.beta q)) := by
   have h := H.betaNext.cycleIterateEquiv_symm_le_symm_apply_symm _ (minimalPeriod_betaNext_pos _)
@@ -189,15 +201,15 @@ theorem pushOffBetaPosition_le (q : Point) :
 
 end Position
 
-/-! ### Domains carried by the pieces starting at the points of `α ∩ β` -/
+/-! ### Domains carried by the pieces starting at the points of $`\alpha \cap \beta` -/
 
 section Thin
 
 variable {hp : ∀ j, H.beta (p j) = j} {D : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
 
-/-- The `α`-boundary of a domain carried by the pieces starting at the points of `α ∩ β`: the short
-`α`-arc between a point `q` and its copy `q'` separates the piece starting at `q` from the piece
-ending at `q`. -/
+/-- The $`\alpha`-boundary of a domain carried by the pieces starting at the points of
+$`\alpha \cap \beta`: the short $`\alpha`-arc between a point $`q` and its copy $`q'` separates the
+piece starting at $`q` from the piece ending at $`q`. -/
 private theorem alphaArcBoundary_alphaBoundary_pushOffTriple (hinl : ∀ r, D (.inl r) = 0) :
     (H.pushOffTriple p hp).alphaArcBoundary ((H.pushOffTriple p hp).alphaBoundary D) =
       Sum.elim (fun q => D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) - D (.inr (.inl q)))
@@ -212,7 +224,8 @@ private theorem alphaArcBoundary_alphaBoundary_pushOffTriple (hinl : ∀ r, D (.
     simp [pushOffAlphaFirst_of_isPositiveCrossing, pushOffAlphaFirst_of_not_isPositiveCrossing,
       pushOffAlphaSecond_of_isPositiveCrossing, pushOffAlphaSecond_of_not_isPositiveCrossing, hq]
 
-/-- The `β`-boundary of a domain carried by the pieces starting at the points of `α ∩ β`. -/
+/-- The $`\beta`-boundary of a domain carried by the pieces starting at the points of
+$`\alpha \cap \beta`. -/
 private theorem betaArcBoundary_betaBoundary_pushOffTriple (hinl : ∀ r, D (.inl r) = 0)
     (hθ : ∀ y, D (.inr (.inr y)) = 0) :
     (H.pushOffTriple p hp).betaArcBoundary ((H.pushOffTriple p hp).betaBoundary D) =
@@ -223,7 +236,8 @@ private theorem betaArcBoundary_betaBoundary_pushOffTriple (hinl : ∀ r, D (.in
   · simp [hinl, neg_add_eq_sub]
   · rcases Fin.exists_fin_two.mp ⟨k, rfl⟩ with rfl | rfl <;> simp [hinl, hθ]
 
-/-- The `γ`-boundary of a domain carried by the pieces starting at the points of `α ∩ β`. -/
+/-- The $`\gamma`-boundary of a domain carried by the pieces starting at the points of
+$`\alpha \cap \beta`. -/
 private theorem gammaArcBoundary_gammaBoundary_pushOffTriple (hinl : ∀ r, D (.inl r) = 0)
     (hθ : ∀ y, D (.inr (.inr y)) = 0) :
     (H.pushOffTriple p hp).gammaArcBoundary ((H.pushOffTriple p hp).gammaBoundary D) =
@@ -235,24 +249,26 @@ private theorem gammaArcBoundary_gammaBoundary_pushOffTriple (hinl : ∀ r, D (.
       simp [hinl, hθ, pushOffGammaNext_symm_inl_zero, pushOffGammaNext_symm_inl_one]
   · simp [hinl]
 
-/-- The point measure at a point `q` of `α ∩ β` of a domain carried by the pieces starting at the
-points of `α ∩ β`: a quarter of the multiplicities of the pieces starting and ending at `q`. -/
+/-- The point measure at a point {lean}`q` of $`\alpha \cap \beta` of a domain carried by the pieces
+starting at the points of $`\alpha \cap \beta`: a quarter of the multiplicities of the pieces
+starting and ending at {lean}`q`. -/
 private theorem alphaBetaPointMeasure_pushOffTriple (hinl : ∀ r, D (.inl r) = 0) (q : Point) :
     (H.pushOffTriple p hp).alphaBetaPointMeasure D q =
       ((D (.inr (.inl q)) + D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) : ℤ) : ℚ) / 4 := by
   rw [HeegaardTripleRegionSystem.alphaBetaPointMeasure_apply_beta]
   simp [hinl, add_comm]
 
-/-- The point measure at the copy `q'` of a point `q` of a domain carried by the pieces starting at
-the points of `α ∩ β`: the same as at `q`. -/
+/-- The point measure at the copy $`q'` of a point {lean}`q` of a domain carried by the pieces
+starting at the points of $`\alpha \cap \beta`: the same as at {lean}`q`. -/
 private theorem alphaGammaPointMeasure_pushOffTriple (hinl : ∀ r, D (.inl r) = 0) (q : Point) :
     (H.pushOffTriple p hp).alphaGammaPointMeasure D q =
       ((D (.inr (.inl q)) + D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) : ℤ) : ℚ) / 4 := by
   rw [HeegaardTripleRegionSystem.alphaGammaPointMeasure_apply_gamma]
   simp [hinl, add_comm]
 
-/-- The point measures at `θⱼ⁰` and `θⱼ¹` of a domain carried by the pieces starting at the points
-of `α ∩ β`: only the piece starting at `pⱼ`, which ends at `θⱼ⁰`, meets them. -/
+/-- The point measures at $`\theta_j^0` and $`\theta_j^1` of a domain carried by the pieces starting
+at the points of $`\alpha \cap \beta`: only the piece starting at $`p_j`, which ends at
+$`\theta_j^0`, meets them. -/
 private theorem betaGammaPointMeasure_pushOffTriple (hinl : ∀ r, D (.inl r) = 0)
     (hθ : ∀ y, D (.inr (.inr y)) = 0) (y : Fin n × Fin 2) :
     (H.pushOffTriple p hp).betaGammaPointMeasure D y =
@@ -261,8 +277,8 @@ private theorem betaGammaPointMeasure_pushOffTriple (hinl : ∀ r, D (.inl r) = 
   rcases Fin.exists_fin_two.mp ⟨k, rfl⟩ with rfl | rfl <;>
     simp [HeegaardTripleRegionSystem.betaGammaPointMeasure_apply, hinl, hθ]
 
-/-- Summing the multiplicities of the pieces ending at the points of `α ∩ β` misses only the
-pieces ending at the points `θⱼ⁰`, which start at the chosen points. -/
+/-- Summing the multiplicities of the pieces ending at the points of $`\alpha \cap \beta` misses
+only the pieces ending at the points $`\theta_j^0`, which start at the chosen points. -/
 private theorem sum_pushOffBetaNext_symm_pushOffTriple [Fintype Point]
     (hθ : ∀ y, D (.inr (.inr y)) = 0) :
     ∑ q, D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) =
@@ -273,9 +289,9 @@ private theorem sum_pushOffBetaNext_symm_pushOffTriple [Fintype Point]
     sum_const_zero] at h
   linarith
 
-/-- The intersection number `∂_β D · ∂_γ D` of a domain carried by the pieces starting at the
-points of `α ∩ β`: its `β`- and `γ`-boundaries meet only at the points `θⱼ⁰`, where the piece
-starting at `pⱼ` has a corner. -/
+/-- The intersection number $`\partial_\beta D \cdot \partial_\gamma D` of a domain carried by the
+pieces starting at the points of $`\alpha \cap \beta`: its $`\beta`- and $`\gamma`-boundaries meet
+only at the points $`\theta_j^0`, where the piece starting at $`p_j` has a corner. -/
 private theorem betaGammaIntersection_pushOffTriple (hinl : ∀ r, D (.inl r) = 0)
     (hθ : ∀ y, D (.inr (.inr y)) = 0) :
     (H.pushOffTriple p hp).betaGammaIntersection D D =
@@ -288,9 +304,9 @@ section Measure
 
 variable [Fintype Point] [Fintype Region]
 
-/-- The Euler measure of a domain carried by the pieces starting at the points of `α ∩ β`, when
-these pieces are disks, is a quarter of the multiplicities of the pieces starting at the chosen
-points: every other piece has four corners. -/
+/-- The Euler measure of a domain carried by the pieces starting at the points of
+$`\alpha \cap \beta`, when these pieces are disks, is a quarter of the multiplicities of the pieces
+starting at the chosen points: every other piece has four corners. -/
 private theorem eulerMeasure_pushOffTriple {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
     (hχ : ∀ q, χ (.inr (.inl q)) = 1) (hinl : ∀ r, D (.inl r) = 0)
     (hθ : ∀ y, D (.inr (.inr y)) = 0) :
@@ -329,19 +345,20 @@ section Triangle
 
 variable {hp : ∀ j, H.beta (p j) = j}
 
-/-- The point of a generator of the diagram `(α, β)` of the push-off triple on the `β`-curve `j`
-lies on `j`. -/
+/-- The point of a generator of the diagram $`(\alpha, \beta)` of the push-off triple on the
+$`\beta`-curve {lean}`j` lies on {lean}`j`. -/
 private theorem beta_betaPoint_pushOffTriple (x : (H.pushOffTriple p hp).alphaBeta.Generator)
     (j : Fin n) : H.beta ((H.pushOffTriple p hp).alphaBeta.betaPoint x j) = j := by
   simpa using (H.pushOffTriple p hp).alphaBeta.beta_betaPoint x j
 
 open scoped Classical in
-/-- **The small triangle** of a generator `x` of the diagram `(α, β)` of the push-off triple: along
-every `β`-curve `βⱼ`, the sum of the pieces of the thin region between `βⱼ` and `γⱼ` from the point
-`xⱼ` of `x` on `βⱼ` forward to the chosen point `pⱼ`, that is of the pieces starting at the points
-of `α ∩ βⱼ` whose position is at least that of `xⱼ`. It is the domain of the thin triangle with
-corners `x`, the top generator `Θ` of `(β, γ)` and the copy `x'` of `x`
-(`TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`). -/
+/-- *The small triangle* of a generator {lean}`x` of the diagram $`(\alpha, \beta)` of the push-off
+triple: along every $`\beta`-curve $`\beta_j`, the sum of the pieces of the thin region between
+$`\beta_j` and $`\gamma_j` from the point $`x_j` of {lean}`x` on $`\beta_j` forward to the chosen
+point $`p_j`, that is of the pieces starting at the points of $`\alpha \cap \beta_j` whose position
+is at least that of $`x_j`. It is the domain of the thin triangle with corners {lean}`x`, the top
+generator $`\Theta` of $`(\beta, \gamma)` and the copy $`x'` of {lean}`x`
+({forward}`TauCeti.HeegaardRegionSystem.isTriangleDomain_pushOffSmallTriangle`). -/
 noncomputable def pushOffSmallTriangle (x : (H.pushOffTriple p hp).alphaBeta.Generator) :
     Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ :=
   Sum.elim 0 (Sum.elim (fun q => if H.pushOffBetaPosition p hp
@@ -381,9 +398,9 @@ theorem pushOffSmallTriangle_inr_inl_self (j : Fin n) :
   rw [beta_betaPoint_pushOffTriple] at h
   simp [pushOffSmallTriangle_inr_inl, hp, h]
 
-/-- **The corners of the small triangle.** The multiplicity of the small triangle of `x` on the
-piece starting at a point `q` of `α ∩ β`, minus that on the piece ending at `q`, is `1` when `q`
-is a point of `x` and `0` otherwise. -/
+/-- *The corners of the small triangle.* The multiplicity of the small triangle of {lean}`x` on the
+piece starting at a point {lean}`q` of $`\alpha \cap \beta`, minus that on the piece ending at
+{lean}`q`, is $`1` when {lean}`q` is a point of {lean}`x` and $`0` otherwise. -/
 theorem pushOffSmallTriangle_inr_inl_sub (q : Point) :
     H.pushOffSmallTriangle x (.inr (.inl q)) -
         H.pushOffSmallTriangle x (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) =
@@ -406,9 +423,10 @@ theorem pushOffSmallTriangle_inr_inl_sub (q : Point) :
 
 variable {x} {x' : (H.pushOffTriple p hp).alphaGamma.Generator}
 
-/-- **The small triangles of the push-off triple.** Let `x` be a generator of `(α, β)` and `x'`
-the generator of `(α, γ)` at the copies of its points. Then the small triangle of `x` is a triangle
-domain with corners `x`, the top generator `Θ` of `(β, γ)` and `x'`. -/
+/-- *The small triangles of the push-off triple.* Let {lean}`x` be a generator of $`(\alpha, \beta)`
+and {lean}`x'` the generator of $`(\alpha, \gamma)` at the copies of its points. Then the small
+triangle of {lean}`x` is a triangle domain with corners {lean}`x`, the top generator $`\Theta` of
+$`(\beta, \gamma)` and {lean}`x'`. -/
 theorem isTriangleDomain_pushOffSmallTriangle
     (hx' : (H.pushOffTriple p hp).alphaGamma.point x' = (H.pushOffTriple p hp).alphaBeta.point x) :
     (H.pushOffTriple p hp).IsTriangleDomain x (H.pushOffTheta p hp 0) x'
@@ -441,8 +459,8 @@ theorem isTriangleDomain_pushOffSmallTriangle
     · simp only [Sum.elim_inr, Pi.neg_apply, hchain, ← hsub]
       ring
 
-/-- At a point of `x`, the small triangle of `x` contains the piece starting at that point but not
-the piece ending there. -/
+/-- At a point of {lean}`x`, the small triangle of {lean}`x` contains the piece starting at that
+point but not the piece ending there. -/
 private theorem pushOffSmallTriangle_add_of_generatorChain_eq_one {q : Point}
     (hq : (H.pushOffTriple p hp).alphaBeta.generatorChain x q = 1) :
     H.pushOffSmallTriangle x (.inr (.inl q)) +
@@ -455,8 +473,9 @@ private theorem pushOffSmallTriangle_add_of_generatorChain_eq_one {q : Point}
   simp only [Pi.zero_apply] at h₀
   omega
 
-/-- **The small triangles have Maslov index zero**, for region Euler characteristics `χ` that are
-`1` on the pieces of the thin regions starting at the points of `α ∩ β`, which are disks. -/
+/-- *The small triangles have Maslov index zero*, for region Euler characteristics {lean}`χ` that
+are $`1` on the pieces of the thin regions starting at the points of $`\alpha \cap \beta`, which are
+disks. -/
 theorem maslovIndex_pushOffSmallTriangle [Fintype Point] [Fintype Region]
     {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ} (hχ : ∀ q, χ (.inr (.inl q)) = 1)
     (hx' : (H.pushOffTriple p hp).alphaGamma.point x' = (H.pushOffTriple p hp).alphaBeta.point x) :
@@ -482,9 +501,9 @@ theorem maslovIndex_pushOffSmallTriangle [Fintype Point] [Fintype Region]
     nsmul_eq_mul, mul_one, Int.cast_natCast]
   ring
 
-/-- **The small triangle is counted by the hat triangle map**: it is a nonnegative triangle domain
-with corners `x`, `Θ`, `x'`, with multiplicity zero at every basepoint and Maslov index zero, when
-the pieces of the thin regions are disks. -/
+/-- *The small triangle is counted by the hat triangle map*: it is a nonnegative triangle domain
+with corners {lean}`x`, $`\Theta`, {lean}`x'`, with multiplicity zero at every basepoint and Maslov
+index zero, when the pieces of the thin regions are disks. -/
 theorem pushOffSmallTriangle_mem_hatTriangleDomains [Fintype Point] [Fintype Region]
     {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ} (hχ : ∀ q, χ (.inr (.inl q)) = 1)
     (hx' : (H.pushOffTriple p hp).alphaGamma.point x' = (H.pushOffTriple p hp).alphaBeta.point x) :
@@ -494,9 +513,9 @@ theorem pushOffSmallTriangle_mem_hatTriangleDomains [Fintype Point] [Fintype Reg
     ⟨isTriangleDomain_pushOffSmallTriangle hx', fun z => by simp, pushOffSmallTriangle_nonneg x,
       maslovIndex_pushOffSmallTriangle hχ hx'⟩
 
-/-- **Uniqueness of the small triangle.** When `H` is weakly admissible, the small triangle of `x`
-is the only nonnegative triangle domain with corners `x`, `Θ`, `x'` and multiplicity zero at every
-basepoint, whatever its Maslov index. -/
+/-- *Uniqueness of the small triangle.* When {lean}`H` is weakly admissible, the small triangle of
+{lean}`x` is the only nonnegative triangle domain with corners {lean}`x`, $`\Theta`, {lean}`x'` and
+multiplicity zero at every basepoint, whatever its Maslov index. -/
 theorem eq_pushOffSmallTriangle_of_isTriangleDomain (hH : H.WeaklyAdmissible)
     (hx' : (H.pushOffTriple p hp).alphaGamma.point x' = (H.pushOffTriple p hp).alphaBeta.point x)
     {D : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
@@ -516,9 +535,10 @@ theorem eq_pushOffSmallTriangle_of_isTriangleDomain (hH : H.WeaklyAdmissible)
       fun r => by simpa using hD₀ (.inl r)) (fun j => ?_) fun j => ?_) <;>
     simpa using hD₀ _
 
-/-- **The hat triangle domains from `x ⊗ Θ` to `x'`.** When `H` is weakly admissible and the pieces
-of the thin regions are disks, the only domain counted by the hat triangle map of the push-off
-triple from `x ⊗ Θ` to the copy `x'` of `x` is the small triangle of `x`. -/
+/-- *The hat triangle domains from $`x \otimes \Theta` to {lean}`x'`.* When {lean}`H` is weakly
+admissible and the pieces of the thin regions are disks, the only domain counted by the hat triangle
+map of the push-off triple from $`x \otimes \Theta` to the copy {lean}`x'` of {lean}`x` is the small
+triangle of {lean}`x`. -/
 theorem hatTriangleDomains_pushOffTriple_pushOffTheta_zero [Fintype Point] [Fintype Region]
     (hH : H.WeaklyAdmissible) {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
     (hχ : ∀ q, χ (.inr (.inl q)) = 1)
@@ -530,9 +550,10 @@ theorem hatTriangleDomains_pushOffTriple_pushOffTheta_zero [Fintype Point] [Fint
       obtain ⟨hD, hz, hD₀, -⟩ := HeegaardTripleRegionSystem.mem_hatTriangleDomains_iff.1 hD
       exact eq_pushOffSmallTriangle_of_isTriangleDomain hH hx' hD hz hD₀⟩
 
-/-- **The coefficient of `x'` in `F(x ⊗ Θ)` is one.** When `H` is weakly admissible and the pieces
-of the thin regions are disks, the hat triangle map of the push-off triple sends `x ⊗ Θ` to the
-copy `x'` of `x` with coefficient `1`, counting the small triangle. -/
+/-- *The coefficient of {lean}`x'` in $`F(x \otimes \Theta)` is one.* When {lean}`H` is weakly
+admissible and the pieces of the thin regions are disks, the hat triangle map of the push-off triple
+sends $`x \otimes \Theta` to the copy {lean}`x'` of {lean}`x` with coefficient $`1`, counting the
+small triangle. -/
 theorem hatTriangleCoefficient_pushOffTriple_pushOffTheta_zero [Fintype Point] [Fintype Region]
     (hH : H.WeaklyAdmissible) {χ : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
     (hχ : ∀ q, χ (.inr (.inl q)) = 1)

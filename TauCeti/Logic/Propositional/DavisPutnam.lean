@@ -15,36 +15,40 @@ set_option doc.verso true
 # Davis–Putnam variable elimination
 
 Eliminating the variable $`v` from a formula $`F` in conjunctive normal form replaces the clauses of
-$`F` in which $`v` occurs by all their resolvents on $`v`. Precisely, `F.eliminate v` consists of
+$`F` in which $`v` occurs by all their resolvents on $`v`. Precisely,
+$`\operatorname{eliminate}(F, v)` consists of
 
 * the clauses of $`F` in which $`v` does not occur, and
-* the resolvents `resolve C D (v, true)` of a clause $`C \in F` containing {forward_lean}`(v, true)`
-  but not {forward_lean}`(v, false)` with a clause $`D \in F` containing {forward_lean}`(v, false)`
-  but not {forward_lean}`(v, true)`.
+* the resolvents $`\operatorname{resolve}(C, D, (v, \mathrm{true}))` of a clause $`C \in F`
+  containing {forward_lean}`(v, true)` but not {forward_lean}`(v, false)` with a clause $`D \in F`
+  containing {forward_lean}`(v, false)` but not {forward_lean}`(v, true)`.
 
 Tautological clauses, which contain both literals of $`v`, are dropped, and no resolvent mentions
-$`v`. The models of `F.eliminate v` are exactly the assignments that become models of $`F` after
-their value at $`v` is changed suitably, so the elimination is equisatisfiable with $`F`. Its
-variables are variables of $`F` other than $`v`, so it has fewer variables than $`F` whenever $`v`
-occurs in $`F`. Each of its clauses is derivable from $`F` by resolution. Iterating the
-elimination over the variables of a finite formula is the classical route to the refutational
+$`v`. The models of $`\operatorname{eliminate}(F, v)` are exactly the assignments that become models
+of $`F` after their value at $`v` is changed suitably, so the elimination is equisatisfiable with
+$`F`. Its variables are variables of $`F` other than $`v`, so it has fewer variables than $`F`
+whenever $`v` occurs in $`F`. Each of its clauses is derivable from $`F` by resolution. Iterating
+the elimination over the variables of a finite formula is the classical route to the refutational
 completeness of resolution: an unsatisfiable formula is reduced to one without variables that
 contains the empty clause.
 
 ## Main definitions
 
-* `TauCeti.Propositional.CNF.eliminate F v`: the elimination of the variable $`v` from $`F`.
+* {forward}`TauCeti.Propositional.CNF.eliminate` of $`F` and $`v`: the elimination of the variable
+  $`v` from $`F`.
 
 ## Main results
 
-* {forward}`TauCeti.Propositional.models_eliminate_iff`: $`\tau` is a model of `F.eliminate v` if
-  and only if `Function.update τ v b` is a model of $`F` for some `b : Bool`.
-* {forward}`TauCeti.Propositional.satisfiable_eliminate_iff`: $`F` and `F.eliminate v` are
-  equisatisfiable.
-* {forward}`TauCeti.Propositional.CNF.vars_eliminate_subset`: the variables of `F.eliminate v` are
-  variables of $`F` other than $`v`.
-* {forward}`TauCeti.Propositional.CNF.derivable_of_mem_eliminate`: every clause of `F.eliminate v`
-  is derivable from $`F` by resolution.
+* {forward}`TauCeti.Propositional.models_eliminate_iff`: $`\tau` is a model of
+  $`\operatorname{eliminate}(F, v)` if and only if
+  {forward_lean (ns := TauCeti.Propositional)}`Function.update τ v b` is a model of $`F` for some
+  {forward_lean (ns := TauCeti.Propositional)}`(b : Bool)`.
+* {forward}`TauCeti.Propositional.satisfiable_eliminate_iff`: $`F` and
+  $`\operatorname{eliminate}(F, v)` are equisatisfiable.
+* {forward}`TauCeti.Propositional.CNF.vars_eliminate_subset`: the variables of
+  $`\operatorname{eliminate}(F, v)` are variables of $`F` other than $`v`.
+* {forward}`TauCeti.Propositional.CNF.derivable_of_mem_eliminate`: every clause of
+  $`\operatorname{eliminate}(F, v)` is derivable from $`F` by resolution.
 
 ## References
 

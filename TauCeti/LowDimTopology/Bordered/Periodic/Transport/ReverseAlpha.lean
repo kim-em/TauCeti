@@ -7,71 +7,83 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.Periodic.Transport
 public import TauCeti.LowDimTopology.Bordered.Reverse.Alpha
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Periodic transports along reversals of `α`-curves, and winding upwards
+# Periodic transports along reversals of $`\alpha`-curves, and winding upwards
 
-The admissibility criteria of `TauCeti.LowDimTopology.Bordered.Winding`, restated along periodic
-transports in `TauCeti.LowDimTopology.Bordered.Periodic.Transport`, ask for two families of regions
-in the wound diagram: regions on which the transported periodic domains `P` have multiplicities
-`q(P) - N a(P)`, and regions on which they have multiplicities `p(P) + N a(P)`, where `a(P)` is the
-multiplicity of an `α`-curve in the boundary of `P`. The finger move
-`TauCeti.BorderedHeegaardRegionSystem.fingerMove` pushes a finger of an `α`-segment into the region
-to its *left*, and the tip of the finger has multiplicity lowered by `a(P)`
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one`): these give the
-first family. This file gives the second.
+The admissibility criteria of {module}`TauCeti.LowDimTopology.Bordered.Winding`, restated along
+periodic transports in {module}`TauCeti.LowDimTopology.Bordered.Periodic.Transport`, ask for two
+families of regions in the wound diagram: regions on which the transported periodic domains $`P`
+have multiplicities $`q(P) - N a(P)`, and regions on which they have multiplicities
+$`p(P) + N a(P)`, where $`a(P)` is the multiplicity of an $`\alpha`-curve in the boundary of $`P`.
+The finger move {name}`TauCeti.BorderedHeegaardRegionSystem.fingerMove` pushes a finger of an
+$`\alpha`-segment into the region to its _left_, and the tip of the finger has multiplicity lowered
+by $`a(P)`
+({name}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one`): these
+give the first family. This file gives the second.
 
-**Reversing `α`-curves.** Reversing the orientations of a set `s` of `α`-curves
-(`TauCeti.BorderedHeegaardRegionSystem.reverseAlpha`) changes neither the periodic domains nor their
-border classes, so a periodic transport into `H'` is one into `H'.reverseAlpha s`
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha`). In the reversed diagram
-the transported periodic domains have the opposite coefficient `-a(P)` on every segment of a
-reversed curve
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_reverseAlpha_equiv`).
+*Reversing $`\alpha`-curves.* Reversing the orientations of a set $`s` of $`\alpha`-curves
+({name}`TauCeti.BorderedHeegaardRegionSystem.reverseAlpha`) changes neither the periodic domains nor
+their border classes, so a periodic transport into $`H'` is one into
+{name}`TauCeti.BorderedHeegaardRegionSystem.reverseAlpha` applied to $`H'` and $`s`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha`). In the reversed
+diagram the transported periodic domains have the opposite coefficient $`-a(P)` on every segment of
+a reversed curve
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_reverseAlpha_equiv`).
 
-**Winding upwards.** The region to the left of a segment of a reversed curve is the region to the
-right of the original segment. So a finger move of `H'.reverseAlpha s` along an `α`-segment of a
-curve of `s` pushes a finger into the region to the *right* of the original `α`-segment, and its
-tip has multiplicity *raised* by `a(P)`
-(`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha_fingerMove_equiv_inr_one`).
+*Winding upwards.* The region to the left of a segment of a reversed curve is the region to the
+right of the original segment. So a finger move of
+{name}`TauCeti.BorderedHeegaardRegionSystem.reverseAlpha` applied to $`H'` and $`s` along an
+$`\alpha`-segment of a curve of $`s` pushes a finger into the region to the _right_ of the original
+$`\alpha`-segment, and its tip has multiplicity _raised_ by $`a(P)`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha_fingerMove_equiv_inr_one`).
 Further finger moves in the new diagram, along the new segments, which carry the coefficient
-`-a(P)` (`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_fingerMove_equiv`),
-raise the multiplicity one step at a time: in a diagram in which the `α`-segment of a finger has
-coefficient `-a(P)`, a finger across a `β`-arc beyond which `P` has multiplicity `p(P) + k a(P)`
-has a tip of multiplicity `p(P) + (k + 1) a(P)` (in
-`TauCeti.LowDimTopology.Bordered.Periodic.Transport`, in the namespace
-`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`, `fingerMove_equiv_inr_one_eq_add_mul`,
-and `fingerMove_provincialEquiv_inr_one_eq_add_mul` for the provincial periodic domains). These are
-the regions `p(P) + N a(P)` of the criteria; reversing the curves of `s` back at the end of the
-winding changes no multiplicity.
+$`-a(P)`
+({name}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_fingerMove_equiv`),
+raise the multiplicity one step at a time: in a diagram in which the $`\alpha`-segment of a finger
+has coefficient $`-a(P)`, a finger across a $`\beta`-arc beyond which $`P` has multiplicity
+$`p(P) + k a(P)` has a tip of multiplicity $`p(P) + (k + 1) a(P)` (in
+{module}`TauCeti.LowDimTopology.Bordered.Periodic.Transport`, in the namespace
+{name}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`,
+{name (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_equiv_inr_one_eq_add_mul)}`fingerMove_equiv_inr_one_eq_add_mul`,
+and
+{name (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.fingerMove_provincialEquiv_inr_one_eq_add_mul)}`fingerMove_provincialEquiv_inr_one_eq_add_mul`
+for the provincial periodic domains). These are the regions $`p(P) + N a(P)` of the criteria;
+reversing the curves of $`s` back at the end of the winding changes no multiplicity.
 
-The choice of the finger paths along a curve dual to an `α`-curve, which places the winding regions
-in an actual diagram, is not made here.
+The choice of the finger paths along a curve dual to an $`\alpha`-curve, which places the winding
+regions in an actual diagram, is not made here.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha`: the extension of a periodic
-  transport along the reversal of some `α`-curves.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha`: the extension of a
+  periodic transport along the reversal of some $`\alpha`-curves.
 
 ## Main results
 
-In the namespace `TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`:
+In the namespace {name}`TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport`:
 
-* `alphaBoundary_reverseAlpha_equiv`: the coefficients of the reversed curves in the boundaries of
-  the transported periodic domains change sign.
-* `reverseAlpha_fingerMove_equiv_inr_one`: the tip of a finger into the region to the right of an
-  `α`-segment.
-* `reverseAlpha_fingerMove_equiv_inr_one_eq_add_mul` and
-  `reverseAlpha_fingerMove_provincialEquiv_inr_one_eq_add_mul`: the first step of winding upwards.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.alphaBoundary_reverseAlpha_equiv)}`alphaBoundary_reverseAlpha_equiv`:
+  the coefficients of the reversed curves in the boundaries of the transported periodic domains
+  change sign.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha_fingerMove_equiv_inr_one)}`reverseAlpha_fingerMove_equiv_inr_one`:
+  the tip of a finger into the region to the right of an $`\alpha`-segment.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha_fingerMove_equiv_inr_one_eq_add_mul)}`reverseAlpha_fingerMove_equiv_inr_one_eq_add_mul`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.PeriodicTransport.reverseAlpha_fingerMove_provincialEquiv_inr_one_eq_add_mul)}`reverseAlpha_fingerMove_provincialEquiv_inr_one_eq_add_mul`:
+  the first step of winding upwards.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §4.4:
   admissibility and provincial admissibility of bordered Heegaard diagrams, achieved by isotopies
-  of the `α`-curves.
+  of the $`\alpha`-curves.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §5, Lemma 5.2 (weakly admissible
   diagrams by winding, with the regions on both sides of the wound curve).
 -/
@@ -96,8 +108,8 @@ section ReverseAlpha
 variable [DecidableEq Arc'] [DecidableEq AlphaCircle'] (T : PeriodicTransport H H')
   (s : Finset (Arc' ⊕ AlphaCircle'))
 
-/-- A periodic transport into `H'` is one into `H'.reverseAlpha s`, which has the same periodic
-domains and border classes. -/
+/-- A periodic transport into {lean}`H'` is one into {lean}`H'.reverseAlpha s`, which has the same
+periodic domains and border classes. -/
 def reverseAlpha : PeriodicTransport H (H'.reverseAlpha s) where
   equiv := T.equiv.trans (AddEquiv.addSubgroupCongr (H'.periodicDomains_reverseAlpha s).symm)
   borderClass_equiv P := by
@@ -109,9 +121,9 @@ theorem coe_reverseAlpha_equiv_apply (P : H.periodicDomains) :
     ((T.reverseAlpha s).equiv P : Region' → ℤ) = T.equiv P := by
   rw [reverseAlpha, AddEquiv.trans_apply, AddEquiv.addSubgroupCongr_apply]
 
-/-- **The `α`-boundary after reversing some `α`-curves.** In `H'.reverseAlpha s`, a transported
-periodic domain has the opposite coefficient on every segment of a reversed curve, and the same
-coefficient on the segments of the other curves. -/
+/-- *The $`\alpha`-boundary after reversing some $`\alpha`-curves.* In {lean}`H'.reverseAlpha s`, a
+transported periodic domain has the opposite coefficient on every segment of a reversed curve, and
+the same coefficient on the segments of the other curves. -/
 theorem alphaBoundary_reverseAlpha_equiv (P : H.periodicDomains) (v : Point' ⊕ Arc') :
     (H'.reverseAlpha s).alphaBoundary ((T.reverseAlpha s).equiv P) v =
       if H'.alphaCurve v ∈ s then -H'.alphaBoundary (T.equiv P) v
@@ -122,11 +134,11 @@ theorem alphaBoundary_reverseAlpha_equiv (P : H.periodicDomains) (v : Point' ⊕
 variable [DecidableEq Point'] {F : FingerPath Point' Arc' n}
   (hF : (H'.reverseAlpha s).IsFingerPath F)
 
-/-- **The tip of a finger into the region to the right of an `α`-segment.** A finger move of
-`H'.reverseAlpha s` along a segment of a reversed curve pushes a finger into the region to the right
-of the original segment. After the move, a transported periodic domain has on the tip of the finger
-the multiplicity of the region beyond the `β`-arc, raised by the coefficient of the original
-`α`-segment in its boundary. -/
+/-- *The tip of a finger into the region to the right of an $`\alpha`-segment.* A finger move of
+{lean}`H'.reverseAlpha s` along a segment of a reversed curve pushes a finger into the region to the
+right of the original segment. After the move, a transported periodic domain has on the tip of the
+finger the multiplicity of the region beyond the $`\beta`-arc, raised by the coefficient of the
+original $`\alpha`-segment in its boundary. -/
 theorem reverseAlpha_fingerMove_equiv_inr_one (hs : H'.alphaCurve F.alphaStart ∈ s)
     (P : H.periodicDomains) :
     (((T.reverseAlpha s).fingerMove hF).equiv P : Region' ⊕ Fin 2 → ℤ) (.inr 1) =
@@ -135,10 +147,11 @@ theorem reverseAlpha_fingerMove_equiv_inr_one (hs : H'.alphaCurve F.alphaStart �
   rw [fingerMove_equiv_inr_one, alphaBoundary_reverseAlpha_equiv, ite_eq_left hs,
     coe_reverseAlpha_equiv_apply, reverseAlpha_betaLeft, sub_neg_eq_add]
 
-/-- **The first step of winding upwards.** If a transported periodic domain `P` has multiplicity
-`p(P) + k a(P)` on the region beyond the `β`-arc of a finger into the region to the right of an
-`α`-segment, and the `α`-segment has coefficient `a(P)` in its boundary, then after the finger move
-of `H'.reverseAlpha s` it has multiplicity `p(P) + (k + 1) a(P)` on the tip of the finger. -/
+/-- *The first step of winding upwards.* If a transported periodic domain {lean}`P` has multiplicity
+$`p(P) + k a(P)` on the region beyond the $`\beta`-arc of a finger into the region to the right of
+an $`\alpha`-segment, and the $`\alpha`-segment has coefficient $`a(P)` in its boundary, then after
+the finger move of {lean}`H'.reverseAlpha s` it has multiplicity $`p(P) + (k + 1) a(P)` on the tip
+of the finger. -/
 theorem reverseAlpha_fingerMove_equiv_inr_one_eq_add_mul {p a : H.periodicDomains →+ ℤ} {k : ℤ}
     (hs : H'.alphaCurve F.alphaStart ∈ s)
     (hp : ∀ P, (T.equiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = p P + k * a P)
@@ -148,11 +161,11 @@ theorem reverseAlpha_fingerMove_equiv_inr_one_eq_add_mul {p a : H.periodicDomain
   rw [reverseAlpha_fingerMove_equiv_inr_one T s hF hs, hp, ha]
   ring
 
-/-- **The first step of winding upwards, for provincial periodic domains.** If a transported
-provincial periodic domain `P` has multiplicity `p(P) + k a(P)` on the region beyond the `β`-arc of
-a finger into the region to the right of an `α`-segment, and the `α`-segment has coefficient `a(P)`
-in its boundary, then after the finger move of `H'.reverseAlpha s` it has multiplicity
-`p(P) + (k + 1) a(P)` on the tip of the finger. -/
+/-- *The first step of winding upwards, for provincial periodic domains.* If a transported
+provincial periodic domain {lean}`P` has multiplicity $`p(P) + k a(P)` on the region beyond the
+$`\beta`-arc of a finger into the region to the right of an $`\alpha`-segment, and the
+$`\alpha`-segment has coefficient $`a(P)` in its boundary, then after the finger move of
+{lean}`H'.reverseAlpha s` it has multiplicity $`p(P) + (k + 1) a(P)` on the tip of the finger. -/
 theorem reverseAlpha_fingerMove_provincialEquiv_inr_one_eq_add_mul
     {p a : H.provincialPeriodicDomains →+ ℤ} {k : ℤ} (hs : H'.alphaCurve F.alphaStart ∈ s)
     (hp : ∀ P, (T.provincialEquiv P : Region' → ℤ) (H'.betaLeft F.betaStart) = p P + k * a P)

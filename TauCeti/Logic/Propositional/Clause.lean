@@ -22,8 +22,8 @@ variables. A literal is an element of {forward_lean}`TauCeti.Propositional.Liter
 {forward_lean}`(v, false)` the negative literal of $`v`; its negation is
 {forward}`TauCeti.Propositional.Literal.negate`. A clause is a finite set of literals and a formula
 in conjunctive normal form is a finite set of clauses, while a clause set is an arbitrary, possibly
-infinite, set of clauses. An assignment `τ : V → Bool` makes the literal $`l` true when
-`τ l.1 = l.2`.
+infinite, set of clauses. An assignment {forward_lean}`(τ : V → Bool)` makes the literal $`l` true
+when $`\tau` maps the variable of $`l` to the polarity of $`l`.
 
 Clause sets are the standard input format for satisfiability procedures such as resolution and unit
 propagation. No hypothesis is placed on $`V` for the semantic notions; decidable equality is assumed
@@ -54,8 +54,8 @@ negation flips the polarity.
   negation.
 * {forward}`TauCeti.Propositional.Clause.vars`, {forward}`TauCeti.Propositional.CNF.vars`: the
   variables occurring in a clause and in a formula.
-* `TauCeti.Propositional.Clause.relabel f C`: the clause obtained by renaming the variables of $`C`
-  along $`f`.
+* {forward}`TauCeti.Propositional.Clause.relabel` of $`f` and $`C`: the clause obtained by renaming
+  the variables of $`C` along $`f`.
 
 ## Main results
 
@@ -181,7 +181,7 @@ theorem cnfOfLists_surjective [DecidableEq V] : Function.Surjective (cnfOfLists 
   simp
 
 /-- The assignment {lean}`τ` *satisfies* the clause {lean}`C` when some literal $`l` of {lean}`C` is
-true under {lean}`τ`, that is `τ l.1 = l.2`. -/
+true under {lean}`τ`, that is $`\tau` maps the variable of $`l` to the polarity of $`l`. -/
 def Satisfies (τ : V → Bool) (C : Clause V) : Prop := ∃ l ∈ C, τ l.1 = l.2
 
 /-- The assignment {lean}`τ` is a *model* of the clause set {lean}`S` when it satisfies every clause
@@ -206,7 +206,7 @@ clauses. -/
 def CNF.vars [DecidableEq V] (F : CNF V) : Finset V := F.biUnion Clause.vars
 
 /-- The *relabelling* of a clause along $`f : V \to W`: each literal $`(v, b)` becomes
-`(f v, b)`. -/
+$`(f(v), b)`. -/
 def Clause.relabel [DecidableEq W] (f : V → W) (C : Clause V) : Clause W :=
   C.image (Prod.map f id)
 
@@ -553,7 +553,7 @@ theorem Models.of_forall_entails (hτ : Models τ S) (h : ∀ D ∈ T, Entails S
 theorem Entails.trans (hC : Entails T C) (h : ∀ D ∈ T, Entails S D) : Entails S C :=
   fun τ hτ ↦ hC τ (hτ.of_forall_entails h)
 
-/-- An assignment is a model of the unit clauses `{¬l}`, $`l \in C`, exactly when it does not
+/-- An assignment is a model of the unit clauses $`\{\neg l\}`, $`l \in C`, exactly when it does not
 satisfy {lean}`C`. -/
 theorem models_image_singleton_negate_iff :
     Models τ ((fun l ↦ ({l.negate} : Clause V)) '' (C : Set (Literal V))) ↔ ¬Satisfies τ C := by
@@ -564,7 +564,7 @@ theorem models_image_singleton_negate_iff :
   exact forall₂_congr fun _ _ ↦ Bool.eq_not
 
 /-- Entailment as refutation: {lean}`S` entails {lean}`C` exactly when {lean}`S` together with the
-unit clauses `{¬l}`, $`l \in C`, is unsatisfiable. -/
+unit clauses $`\{\neg l\}`, $`l \in C`, is unsatisfiable. -/
 theorem entails_iff_not_satisfiable_union :
     Entails S C ↔
       ¬Satisfiable (S ∪ (fun l ↦ ({l.negate} : Clause V)) '' (C : Set (Literal V))) := by
@@ -681,10 +681,11 @@ end TauCeti.Propositional
 /-!
 ## Satisfiability-preserving clause addition
 
-A clause can preserve satisfiability without being entailed. Suppose a literal $`l` belongs to
-$`C`, and $`S` entails `C ∪ D.erase l.negate` for every $`D \in S` containing `l.negate`.
-A model either already satisfies $`C`, or setting the pivot variable to its polarity repairs
-it while preserving all original clauses. This uses the whole $`C`, including its pivot.
+A clause can preserve satisfiability without being entailed. Suppose a literal $`l` belongs to $`C`,
+and $`S` entails $`C \cup (D \setminus \{\neg l\})` for every $`D \in S` containing
+{forward}`TauCeti.Propositional.Literal.negate` of $`l`. A model either already satisfies $`C`, or
+setting the pivot variable to its polarity repairs it while preserving all original clauses. This
+uses the whole $`C`, including its pivot.
 
 References: M. Järvisalo, M. J. H. Heule and A. Biere, _Inprocessing Rules_, IJCAR (2012),
 Proposition 1; N. Wetzler, M. J. H. Heule and W. A. Hunt Jr., *DRAT-trim: Efficient Checking
@@ -697,8 +698,9 @@ variable {V : Type*} [DecidableEq V] {S : Set (Clause V)} {C : Clause V}
   {l : Literal V} {τ : V → Bool}
 
 /-- If $`l \in C` and every clause $`D` of {lean}`S` containing {lean}`l.negate` gives an entailed
-clause `C ∪ D.erase l.negate`, a model of {lean}`S` either already models {lean}`insert C S` or
-becomes a model of it after assigning the polarity of {lean}`l` to its variable. -/
+clause $`C \cup (D \setminus \{\neg l\})`, a model of {lean}`S` either already models
+{lean}`insert C S` or becomes a model of it after assigning the polarity of {lean}`l` to its
+variable. -/
 theorem models_insert_or_models_update (hl : l ∈ C)
     (hR : ∀ D ∈ S, l.negate ∈ D → Entails S (C ∪ D.erase l.negate))
     (hτ : Models τ S) :
@@ -727,9 +729,9 @@ theorem models_insert_or_models_update (hl : l ∈ C)
     exact hkne (Prod.ext hkv hkb)
   exact satisfies_of_mem hk (by simpa [Function.update_apply, hkv] using hτk)
 
-/-- If $`l \in C` and {lean}`S` entails `C ∪ D.erase l.negate` for each $`D \in S` containing
-{lean}`l.negate`, adding {lean}`C` preserves satisfiability. This need not preserve the original
-models: a model may need its pivot variable reassigned. -/
+/-- If $`l \in C` and {lean}`S` entails $`C \cup (D \setminus \{\neg l\})` for each $`D \in S`
+containing {lean}`l.negate`, adding {lean}`C` preserves satisfiability. This need not preserve the
+original models: a model may need its pivot variable reassigned. -/
 theorem satisfiable_insert_iff_of_entails_union_erase (hl : l ∈ C)
     (hR : ∀ D ∈ S, l.negate ∈ D → Entails S (C ∪ D.erase l.negate)) :
     Satisfiable (insert C S) ↔ Satisfiable S := by

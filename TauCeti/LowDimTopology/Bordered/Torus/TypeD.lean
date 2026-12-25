@@ -8,85 +8,104 @@ module
 public import TauCeti.LowDimTopology.Bordered.PointedMatchedCircle
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy
 public import TauCeti.LowDimTopology.Bordered.TypeD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Type `D` structures over the torus algebra
+# Type $`D` structures over the torus algebra
 
-The torus algebra is the summand `A(Z, 0)` with one strand of the algebra of the genus-one pointed
-matched circle `Z`, whose points `0, 1, 2, 3` are matched as `{0, 2}` and `{1, 3}`
-(`TauCeti.PointedMatchedCircle.genusOne`); it is `matchedSummand R genusOne.pair 1`, a differential
-algebra with the restricted differential `matchedSummandDifferential R genusOne.pair 1`, which
-vanishes. Its idempotents are the `I({p})` of the matched pairs `p`
-(`TauCeti.StrandsAlgebra.oneStrandIdem R genusOne.pair p`): `ι₀ = I({0, 2})` and `ι₁ = I({1, 3})`.
-Its chords (`TauCeti.StrandsAlgebra.oneStrandChord R genusOne.pair`) are `ρ₁ = (0 ↦ 1)`,
-`ρ₂ = (1 ↦ 2)`, `ρ₃ = (2 ↦ 3)`, `ρ₁₂ = (0 ↦ 2)`, `ρ₂₃ = (1 ↦ 3)` and `ρ₁₂₃ = (0 ↦ 3)`; a chord
-starts at the idempotent of the pair of its first point and ends at that of its last point.
+The torus algebra is the summand $`A(Z, 0)` with one strand of the algebra of the genus-one pointed
+matched circle $`Z`, whose points $`0, 1, 2, 3` are matched as $`\{0, 2\}` and $`\{1, 3\}`
+({name}`TauCeti.PointedMatchedCircle.genusOne`); it is {name}`TauCeti.StrandsAlgebra.matchedSummand`
+applied to $`R`, {lean}`TauCeti.PointedMatchedCircle.genusOne.pair` and $`1`, a differential algebra
+with the restricted differential {name}`TauCeti.StrandsAlgebra.matchedSummandDifferential` applied
+to $`R`, {lean}`TauCeti.PointedMatchedCircle.genusOne.pair` and $`1`, which vanishes. Its
+idempotents are the $`I(\{p\})` of the matched pairs $`p`
+({name}`TauCeti.StrandsAlgebra.oneStrandIdem` applied to $`R`,
+{lean}`TauCeti.PointedMatchedCircle.genusOne.pair` and $`p`): $`\iota_0 = I(\{0, 2\})` and
+$`\iota_1 = I(\{1, 3\})`. Its chords ({name}`TauCeti.StrandsAlgebra.oneStrandChord` applied to $`R`
+and {lean}`TauCeti.PointedMatchedCircle.genusOne.pair`) are $`\rho_1 = (0 \mapsto 1)`,
+$`\rho_2 = (1 \mapsto 2)`, $`\rho_3 = (2 \mapsto 3)`, $`\rho_{12} = (0 \mapsto 2)`,
+$`\rho_{23} = (1 \mapsto 3)` and $`\rho_{123} = (0 \mapsto 3)`; a chord starts at the idempotent of
+the pair of its first point and ends at that of its last point.
 
-This file constructs the type `D` structures over the torus algebra that the solid tori of the
+This file constructs the type $`D` structures over the torus algebra that the solid tori of the
 genus-one Heegaard splittings give in bordered Floer homology, following Lipshitz, Ozsváth and
-Thurston. A type `D` structure is described by generators with idempotents and the coefficients
-of `δ¹`; an arrow `x → y` labelled `a` below means that `a ⊗ y` is a term of `δ¹ x`.
+Thurston. A type $`D` structure is described by generators with idempotents and the coefficients of
+$`\delta^1`; an arrow $`x \to y` labelled $`a` below means that $`a \otimes y` is a term of
+$`\delta^1 x`.
 
-* **The unbounded structure `δ¹ x = ρ₁₂ ⊗ x`** (`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`), with one
-  generator `x` at `ι₀`, the shape of the type `D` structure of the complement of the unknot with
-  framing `0`. Its structure equation `d ρ₁₂ + ρ₁₂ ρ₁₂ = 0` holds since a single strand has no
-  crossing and `ρ₁₂` ends at `2`, where it does not start. Its iterates are
-  `δᵏ x = ρ₁₂ ⊗ ⋯ ⊗ ρ₁₂ ⊗ x` (`TauCeti.StrandsAlgebra.iteratedCoeff_torusRho₁₂TypeD`), which are
-  nonzero over every nontrivial ring although `ρ₁₂ ρ₁₂ = 0`: the iterates are tensor powers, not
-  products. So the structure is not bounded
-  (`TauCeti.StrandsAlgebra.not_isBounded_torusRho₁₂TypeD`), and paired with a type `A` module whose
-  operations `m_{k+1}(y, ρ₁₂, …, ρ₁₂)` are nonzero for every `k` its box tensor differential would
-  be an infinite sum. A finite set of generators is therefore not a boundedness hypothesis for the
-  box tensor product.
-* **A bounded model of it** (`TauCeti.StrandsAlgebra.torusBoundedRho₁₂TypeD`), with generators
-  `y₁, x, y₂` at `ι₁, ι₀, ι₁` and arrows `y₁ → x` labelled `ρ₂`, `x → y₂` labelled `ρ₁` and
-  `y₁ → y₂` labelled `ι₁`. Cancelling the arrow `y₁ → y₂` with coefficient the idempotent leaves
-  the arrow `x → x` labelled `ρ₁ ρ₂ = ρ₁₂`: the two structures are homotopy equivalent
-  (`TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`), by
-  explicit morphisms `F` and `G` with `F G = 1` and an explicit homotopy `H` with `∂H = G F + 1`
-  over a ring of characteristic two. The model is bounded
-  (`TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`), so it can be paired with type `A`
-  modules whose higher operations never vanish.
-* **The structure `δ¹ y = ρ₂₃ ⊗ y`** (`TauCeti.StrandsAlgebra.torusRho₂₃TypeD`), with one
-  generator `y` at `ι₁`: the same shape with the roles of the two idempotents exchanged, the chord
-  `ρ₂₃` starting and ending at the pair `{1, 3}`. It is the structure `N_∞` of the surgery exact
-  triangle of `TauCeti.LowDimTopology.Bordered.Torus.SurgeryTriangle`.
-* **The chains `torusChainTypeD n`** (`TauCeti.StrandsAlgebra.torusChainTypeD`), with a generator
-  `x` at `ι₀` and generators `γ₀, …, γₙ` at `ι₁`, and arrows `x → γ₀` labelled `ρ₁`, `x → γₙ`
-  labelled `ρ₃` and `γₗ₊₁ → γₗ` labelled `ρ₂₃`. This is the shape of the type `D` structure of the
-  complement of the unknot with framing `-(n + 1)`, the unstable chain of Lipshitz, Ozsváth and
-  Thurston for a knot of genus zero. Its structure equation holds because `ρ₃ ρ₂₃ = ρ₂₃ ρ₂₃ = 0`
-  and the only nonzero product `ρ₁ ρ₂₃` would need an arrow out of `γ₀`. It is bounded
-  (`TauCeti.StrandsAlgebra.isBounded_torusChainTypeD`).
+* *The unbounded structure $`\delta^1 x = \rho_{12} \otimes x`*
+  ({forward}`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`), with one generator $`x` at $`\iota_0`, the
+  shape of the type $`D` structure of the complement of the unknot with framing $`0`. Its structure
+  equation $`d \rho_{12} + \rho_{12} \rho_{12} = 0` holds since a single strand has no crossing and
+  $`\rho_{12}` ends at $`2`, where it does not start. Its iterates are
+  $`\delta^k x = \rho_{12} \otimes \cdots \otimes \rho_{12} \otimes x`
+  ({forward}`TauCeti.StrandsAlgebra.iteratedCoeff_torusRho₁₂TypeD`), which are nonzero over every
+  nontrivial ring although $`\rho_{12} \rho_{12} = 0`: the iterates are tensor powers, not products.
+  So the structure is not bounded ({forward}`TauCeti.StrandsAlgebra.not_isBounded_torusRho₁₂TypeD`),
+  and paired with a type $`A` module whose operations $`m_{k+1}(y, \rho_{12}, \ldots, \rho_{12})`
+  are nonzero for every $`k` its box tensor differential would be an infinite sum. A finite set of
+  generators is therefore not a boundedness hypothesis for the box tensor product.
+* *A bounded model of it* ({forward}`TauCeti.StrandsAlgebra.torusBoundedRho₁₂TypeD`), with
+  generators $`y_1, x, y_2` at $`\iota_1, \iota_0, \iota_1` and arrows $`y_1 \to x` labelled
+  $`\rho_2`, $`x \to y_2` labelled $`\rho_1` and $`y_1 \to y_2` labelled $`\iota_1`. Cancelling the
+  arrow $`y_1 \to y_2` with coefficient the idempotent leaves the arrow $`x \to x` labelled
+  $`\rho_1 \rho_2 = \rho_{12}`: the two structures are homotopy equivalent
+  ({forward}`TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`),
+  by explicit morphisms $`F` and $`G` with $`F G = 1` and an explicit homotopy $`H` with
+  $`\partial H = G F + 1` over a ring of characteristic two. The model is bounded
+  ({forward}`TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`), so it can be paired with
+  type $`A` modules whose higher operations never vanish.
+* *The structure $`\delta^1 y = \rho_{23} \otimes y`*
+  ({forward}`TauCeti.StrandsAlgebra.torusRho₂₃TypeD`), with one generator $`y` at $`\iota_1`: the
+  same shape with the roles of the two idempotents exchanged, the chord $`\rho_{23}` starting and
+  ending at the pair $`\{1, 3\}`. It is the structure $`N_{\infty}` of the surgery exact triangle of
+  {module -checked}`TauCeti.LowDimTopology.Bordered.Torus.SurgeryTriangle`.
+* *The chains {forward}`TauCeti.StrandsAlgebra.torusChainTypeD` $`n`*
+  ({forward}`TauCeti.StrandsAlgebra.torusChainTypeD`), with a generator $`x` at $`\iota_0` and
+  generators $`\gamma_0, \ldots, \gamma_n` at $`\iota_1`, and arrows $`x \to \gamma_0` labelled
+  $`\rho_1`, $`x \to \gamma_n` labelled $`\rho_3` and $`\gamma_{l+1} \to \gamma_l` labelled
+  $`\rho_{23}`. This is the shape of the type $`D` structure of the complement of the unknot with
+  framing $`-(n + 1)`, the unstable chain of Lipshitz, Ozsváth and Thurston for a knot of genus
+  zero. Its structure equation holds because $`\rho_3 \rho_{23} = \rho_{23} \rho_{23} = 0` and the
+  only nonzero product $`\rho_1 \rho_{23}` would need an arrow out of $`\gamma_0`. It is bounded
+  ({forward}`TauCeti.StrandsAlgebra.isBounded_torusChainTypeD`).
 
-These are algebraic structures: identifying them with the type `D` structures defined by
-holomorphic curves is not part of this file. Their pairings with the solid-torus type `A` modules
-are computed in `TauCeti.LowDimTopology.Bordered.Torus.Pairing`.
+These are algebraic structures: identifying them with the type $`D` structures defined by
+holomorphic curves is not part of this file. Their pairings with the solid-torus type $`A` modules
+are computed in {module -checked}`TauCeti.LowDimTopology.Bordered.Torus.Pairing`.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.torusRho₁₂TypeD`: the type `D` structure `δ¹ x = ρ₁₂ ⊗ x`.
-* `TauCeti.StrandsAlgebra.torusRho₂₃TypeD`: the type `D` structure `δ¹ y = ρ₂₃ ⊗ y`.
-* `TauCeti.StrandsAlgebra.torusBoundedRho₁₂TypeD`: its bounded model with three generators.
-* `TauCeti.StrandsAlgebra.torusChainTypeD`: the chain with `n + 2` generators.
+* {forward}`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`: the type $`D` structure
+  $`\delta^1 x = \rho_{12} \otimes x`.
+* {forward}`TauCeti.StrandsAlgebra.torusRho₂₃TypeD`: the type $`D` structure
+  $`\delta^1 y = \rho_{23} \otimes y`.
+* {forward}`TauCeti.StrandsAlgebra.torusBoundedRho₁₂TypeD`: its bounded model with three generators.
+* {forward}`TauCeti.StrandsAlgebra.torusChainTypeD`: the chain with $`n + 2` generators.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.iteratedCoeff_torusRho₁₂TypeD`: `δᵏ x = ρ₁₂^{⊗ k} ⊗ x`.
-* `TauCeti.StrandsAlgebra.not_isBounded_torusRho₁₂TypeD`: over a nontrivial ring the structure
-  `δ¹ x = ρ₁₂ ⊗ x` is not bounded.
-* `TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`: it is
-  homotopy equivalent to its bounded model.
-* `TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`,
-  `TauCeti.StrandsAlgebra.isBounded_torusChainTypeD`: the bounded model and the chains are bounded.
+* {forward}`TauCeti.StrandsAlgebra.iteratedCoeff_torusRho₁₂TypeD`:
+  $`\delta^k x = \rho_{12}^{\otimes k} \otimes x`.
+* {forward}`TauCeti.StrandsAlgebra.not_isBounded_torusRho₁₂TypeD`: over a nontrivial ring the
+  structure $`\delta^1 x = \rho_{12} \otimes x` is not bounded.
+* {forward}`TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`: it
+  is homotopy equivalent to its bounded model.
+* {forward}`TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`,
+  {forward}`TauCeti.StrandsAlgebra.isBounded_torusChainTypeD`: the bounded model and the chains are
+  bounded.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  §2.2 (boundedness of type `D` structures and the box tensor product), §3.2 (the torus
-  algebra), Chapter 11 and Appendix A (the type `D` structures of knot complements, whose case of
-  the unknot gives `torusRho₁₂TypeD` in framing `0` and `torusChainTypeD n` in framing `-(n + 1)`).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.2
+  (boundedness of type $`D` structures and the box tensor product), §3.2 (the torus algebra),
+  Chapter 11 and Appendix A (the type $`D` structures of knot complements, whose case of the unknot
+  gives {forward (full := TauCeti.StrandsAlgebra.torusRho₁₂TypeD)}`torusRho₁₂TypeD` in framing $`0`
+  and {forward}`TauCeti.StrandsAlgebra.torusChainTypeD` $`n` in framing $`-(n + 1)`).
 -/
 
 public section
@@ -101,9 +120,10 @@ open PointedMatchedCircle StrandDiagram
 
 variable (R : Type*) [CommRing R]
 
-/-- **The type `D` structure `δ¹ x = ρ₁₂ ⊗ x`** over the torus algebra: one generator `x` at the
-idempotent `ι₀ = I({0}) + I({2})` of the pair `genusOne.pair 0 = {0, 2}`, whose only coefficient is
-the chord `ρ₁₂` from `0` to `2`. -/
+/-- *The type $`D` structure $`\delta^1 x = \rho_{12} \otimes x`* over the torus algebra: one
+generator $`x` at the idempotent $`\iota_0 = I(\{0\}) + I(\{2\})` of the pair
+{lean}`genusOne.pair 0`, which is $`\{0, 2\}`, whose only coefficient is the chord $`\rho_{12}` from
+$`0` to $`2`. -/
 def torusRho₁₂TypeD :
     TypeDStructure (matchedSummandDifferential R genusOne.pair 1) (oneStrandIdem R genusOne.pair)
       Unit where
@@ -125,7 +145,9 @@ theorem torusRho₁₂TypeD_coeff (x y : Unit) :
     (torusRho₁₂TypeD R).coeff x y = oneStrandChord R genusOne.pair (by decide : (0 : Fin 4) < 2) :=
   (rfl)
 
-/-- **The iterates of `δ¹ x = ρ₁₂ ⊗ x`** are `δᵏ x = ρ₁₂ ⊗ ⋯ ⊗ ρ₁₂ ⊗ x`, with `k` factors `ρ₁₂`. -/
+/-- *The iterates of $`\delta^1 x = \rho_{12} \otimes x`* are
+$`\delta^k x = \rho_{12} \otimes \cdots \otimes \rho_{12} \otimes x`, with {lean}`k` factors
+$`\rho_{12}`. -/
 @[simp]
 theorem iteratedCoeff_torusRho₁₂TypeD (k : ℕ) (x z : Unit) :
     (torusRho₁₂TypeD R).iteratedCoeff k x z = PiTensorProduct.tprod R fun _ ↦
@@ -133,18 +155,20 @@ theorem iteratedCoeff_torusRho₁₂TypeD (k : ℕ) (x z : Unit) :
   (torusRho₁₂TypeD R).iteratedCoeff_self_of_coeff_eq_zero
     (fun y hy ↦ absurd (Subsingleton.elim y x) hy) k
 
-/-- **The type `D` structure `δ¹ x = ρ₁₂ ⊗ x` is not bounded.** Over a nontrivial ring its iterates
-`δᵏ x = ρ₁₂^{⊗ k} ⊗ x` never vanish, although `ρ₁₂ ρ₁₂ = 0` and there is a single generator. -/
+/-- *The type $`D` structure $`\delta^1 x = \rho_{12} \otimes x` is not bounded.* Over a nontrivial
+ring its iterates $`\delta^k x = \rho_{12}^{\otimes k} \otimes x` never vanish, although
+$`\rho_{12} \rho_{12} = 0` and there is a single generator. -/
 theorem not_isBounded_torusRho₁₂TypeD [Nontrivial R] : ¬(torusRho₁₂TypeD R).IsBounded :=
   (torusRho₁₂TypeD R).not_isBounded_of_coeff_eq_zero_of_tprod_ne_zero (x := ())
     (fun y hy ↦ absurd (Subsingleton.elim y ()) hy) fun _ ↦
       tprod_ne_zero_of_forall_eq_oneStrandChord genusOne.pair _ fun _ ↦
         ⟨0, 2, by decide, torusRho₁₂TypeD_coeff R _ _⟩
 
-/-- **The type `D` structure `δ¹ y = ρ₂₃ ⊗ y`** over the torus algebra: one generator `y` at the
-idempotent `ι₁ = I({1}) + I({3})` of the pair `genusOne.pair 1 = {1, 3}`, whose only coefficient is
-the chord `ρ₂₃` from `1` to `3`. Its structure equation `d ρ₂₃ + ρ₂₃ ρ₂₃ = 0` holds since a single
-strand has no crossing and `ρ₂₃` ends at `3`, where it does not start. -/
+/-- *The type $`D` structure $`\delta^1 y = \rho_{23} \otimes y`* over the torus algebra: one
+generator $`y` at the idempotent $`\iota_1 = I(\{1\}) + I(\{3\})` of the pair
+{lean}`genusOne.pair 1`, which is $`\{1, 3\}`, whose only coefficient is the chord $`\rho_{23}` from
+$`1` to $`3`. Its structure equation $`d \rho_{23} + \rho_{23} \rho_{23} = 0` holds since a single
+strand has no crossing and $`\rho_{23}` ends at $`3`, where it does not start. -/
 def torusRho₂₃TypeD :
     TypeDStructure (matchedSummandDifferential R genusOne.pair 1) (oneStrandIdem R genusOne.pair)
       Unit where
@@ -166,14 +190,15 @@ theorem torusRho₂₃TypeD_coeff (y z : Unit) :
     (torusRho₂₃TypeD R).coeff y z = oneStrandChord R genusOne.pair (by decide : (1 : Fin 4) < 3) :=
   (rfl)
 
-/-! ### A bounded model of `δ¹ x = ρ₁₂ ⊗ x` -/
+/-! ### A bounded model of $`\delta^1 x = \rho_{12} \otimes x` -/
 
-/-- **A bounded model of the type `D` structure `δ¹ x = ρ₁₂ ⊗ x`**: generators `y₁, x, y₂` (the
-indices `0, 1, 2`) at the idempotents `ι₁, ι₀, ι₁`, with `δ¹ y₁ = ρ₂ ⊗ x + ι₁ ⊗ y₂`,
-`δ¹ x = ρ₁ ⊗ y₂` and `δ¹ y₂ = 0`. Its structure equation holds since `ρ₂ ρ₁ = 0`. It is homotopy
-equivalent to `torusRho₁₂TypeD`
-(`TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`), and
-bounded (`TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`). -/
+/-- *A bounded model of the type $`D` structure $`\delta^1 x = \rho_{12} \otimes x`*: generators
+$`y_1, x, y_2` (the indices $`0, 1, 2`) at the idempotents $`\iota_1, \iota_0, \iota_1`, with
+$`\delta^1 y_1 = \rho_2 \otimes x + \iota_1 \otimes y_2`, $`\delta^1 x = \rho_1 \otimes y_2` and
+$`\delta^1 y_2 = 0`. Its structure equation holds since $`\rho_2 \rho_1 = 0`. It is homotopy
+equivalent to {name}`torusRho₁₂TypeD`
+({forward}`TauCeti.StrandsAlgebra.exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD`), and
+bounded ({forward}`TauCeti.StrandsAlgebra.isBounded_torusBoundedRho₁₂TypeD`). -/
 def torusBoundedRho₁₂TypeD :
     TypeDStructure (matchedSummandDifferential R genusOne.pair 1) (oneStrandIdem R genusOne.pair)
       (Fin 3) where
@@ -207,15 +232,16 @@ theorem torusBoundedRho₁₂TypeD_coeff :
         0, 0, 0] :=
   (rfl)
 
-/-- **The bounded model is bounded**: its coefficients increase the index of the generators. -/
+/-- *The bounded model is bounded*: its coefficients increase the index of the generators. -/
 theorem isBounded_torusBoundedRho₁₂TypeD : (torusBoundedRho₁₂TypeD R).IsBounded :=
   (torusBoundedRho₁₂TypeD R).isBounded_of_lt (fun x ↦ x) fun x y h ↦ by
     fin_cases x <;> fin_cases y <;> simp_all
 
-/-- **`δ¹ x = ρ₁₂ ⊗ x` is homotopy equivalent to its bounded model**, over a ring of characteristic
-two. The morphisms are `F x = ρ₁ ⊗ y₁ + ι₀ ⊗ x` from `torusRho₁₂TypeD` and `G x = ι₀ ⊗ x`,
-`G y₂ = ρ₂ ⊗ x`, `G y₁ = 0` back; both are cycles, `F G` is the identity, and the morphism `H`
-with the single coefficient `ι₁` from `y₂` to `y₁` satisfies `∂H = G F + 1`. -/
+/-- *$`\delta^1 x = \rho_{12} \otimes x` is homotopy equivalent to its bounded model*, over a ring
+of characteristic two. The morphisms are $`F x = \rho_1 \otimes y_1 + \iota_0 \otimes x` from
+{name}`torusRho₁₂TypeD` and $`G x = \iota_0 \otimes x`, $`G y_2 = \rho_2 \otimes x`, $`G y_1 = 0`
+back; both are cycles, $`F G` is the identity, and the morphism $`H` with the single coefficient
+$`\iota_1` from $`y_2` to $`y_1` satisfies $`\partial H = G F + 1`. -/
 theorem exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD [CharP R 2] :
     ∃ F ∈ (torusRho₁₂TypeD R).morphisms (torusBoundedRho₁₂TypeD R),
     ∃ G ∈ (torusBoundedRho₁₂TypeD R).morphisms (torusRho₁₂TypeD R),
@@ -254,11 +280,13 @@ theorem exists_homotopyEquiv_torusRho₁₂TypeD_torusBoundedRho₁₂TypeD [Cha
 
 /-! ### The chains of the unknot complements with negative framing -/
 
-/-- **The chain `torusChainTypeD n`**: a generator `x = none` at `ι₀` and generators
-`γₗ = some l`, `l ≤ n`, at `ι₁`, with `δ¹ x = ρ₁ ⊗ γ₀ + ρ₃ ⊗ γₙ`, `δ¹ γₗ₊₁ = ρ₂₃ ⊗ γₗ` and
-`δ¹ γ₀ = 0`. It has the shape of the type `D` structure of the complement of the unknot with
-framing `-(n + 1)`. Its structure equation holds since `ρ₃ ρ₂₃ = ρ₂₃ ρ₂₃ = 0`, while `ρ₁` leads to
-`γ₀`, which has no outgoing coefficient. -/
+/-- *The chain {forward}`TauCeti.StrandsAlgebra.torusChainTypeD` $`n`*: a generator
+{forward_lean}`x = none` at $`\iota_0` and generators {forward_lean}`γₗ = some l`, $`l \le n`, at
+$`\iota_1`, with $`\delta^1 x = \rho_1 \otimes \gamma_0 + \rho_3 \otimes \gamma_n`,
+$`\delta^1 \gamma_{l+1} = \rho_{23} \otimes \gamma_l` and $`\delta^1 \gamma_0 = 0`. It has the shape
+of the type $`D` structure of the complement of the unknot with framing $`-(n + 1)`. Its structure
+equation holds since $`\rho_3 \rho_{23} = \rho_{23} \rho_{23} = 0`, while $`\rho_1` leads to
+$`\gamma_0`, which has no outgoing coefficient. -/
 def torusChainTypeD (n : ℕ) :
     TypeDStructure (matchedSummandDifferential R genusOne.pair 1) (oneStrandIdem R genusOne.pair)
       (Option (Fin (n + 1))) where
@@ -323,8 +351,8 @@ theorem torusChainTypeD_coeff_none_right (n : ℕ) (x : Option (Fin (n + 1))) :
     (torusChainTypeD R n).coeff x none = 0 := by
   cases x <;> rfl
 
-/-- **The chains are bounded**: their coefficients increase the height `0` of `x` and `n + 1 - l`
-of `γₗ`. -/
+/-- *The chains are bounded*: their coefficients increase the height $`0` of $`x` and $`n + 1 - l`
+of $`\gamma_l`. -/
 theorem isBounded_torusChainTypeD (n : ℕ) : (torusChainTypeD R n).IsBounded :=
   (torusChainTypeD R n).isBounded_of_lt (fun | none => 0 | some l => n + 1 - l) fun x y h ↦ by
     rcases x with _ | l <;> rcases y with _ | l'

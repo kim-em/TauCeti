@@ -6,61 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Heegaard.MaslovIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exchanging the roles of the `α`- and `β`-curves
+# Exchanging the roles of the $`\alpha`- and $`\beta`-curves
 
-A pointed Heegaard diagram `(Σ, α, β, z)` of `Y` gives the diagram `(Σ, β, α, z)` with the roles
-of the two sets of attaching curves exchanged, a diagram of `-Y`. This file performs the exchange
-on the incidence data `TauCeti.HeegaardRegionSystem` (`TauCeti.HeegaardRegionSystem.swap`): the
-two curve labels of the intersection points, the two successor permutations and the region labels
-along the two kinds of arcs are exchanged, and the regions and the basepoints are kept. The four
-region labels at each crossing stay compatible
-(`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.swap`), with the two local orientations of the
-crossing exchanged.
+A pointed Heegaard diagram $`(\Sigma, \alpha, \beta, z)` of $`Y` gives the diagram
+$`(\Sigma, \beta, \alpha, z)` with the roles of the two sets of attaching curves exchanged, a
+diagram of $`-Y`. This file performs the exchange on the incidence data
+{name}`TauCeti.HeegaardRegionSystem` ({forward}`TauCeti.HeegaardRegionSystem.swap`): the two curve
+labels of the intersection points, the two successor permutations and the region labels along the
+two kinds of arcs are exchanged, and the regions and the basepoints are kept. The four region labels
+at each crossing stay compatible
+({forward}`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.swap`), with the two local orientations
+of the crossing exchanged.
 
-The exchange is an involution (`TauCeti.HeegaardRegionSystem.swap_swap`) and transports the theory
-of domains:
+The exchange is an involution ({forward}`TauCeti.HeegaardRegionSystem.swap_swap`) and transports the
+theory of domains:
 
 * A generator is the same set of intersection points, read along the other curves
-  (`TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`), with the same `0`-chain.
-* The `α`- and `β`-parts of the boundary of a domain are exchanged, so a domain connects `x` to
-  `y` in the exchanged diagram exactly when it connects `y` to `x` in the original one
-  (`TauCeti.HeegaardRegionSystem.isDomainBetween_swap`), and the periodic domains are the same
-  (`TauCeti.HeegaardRegionSystem.periodicDomains_swap`).
+  ({forward}`TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`), with the same $`0`-chain.
+* The $`\alpha`- and $`\beta`-parts of the boundary of a domain are exchanged, so a domain connects
+  $`x` to $`y` in the exchanged diagram exactly when it connects $`y` to $`x` in the original one
+  ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_swap`), and the periodic domains are the
+  same ({forward}`TauCeti.HeegaardRegionSystem.periodicDomains_swap`).
 * The point measures are the same, since the four corners at a crossing can be read along either
-  curve (`TauCeti.HeegaardRegionSystem.pointMeasure_swap`), and so are the Euler measures and the
-  Maslov indices (`TauCeti.HeegaardRegionSystem.maslovIndex_swap`).
+  curve ({forward}`TauCeti.HeegaardRegionSystem.pointMeasure_swap`), and so are the Euler measures
+  and the Maslov indices ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_swap`).
 
-So every statement about the `α`-curves has a `β`-counterpart, obtained by applying it to the
-exchanged diagram. For instance the components of `Σ - β` are the components of `Σ - α` of the
-exchanged diagram.
+So every statement about the $`\alpha`-curves has a $`\beta`-counterpart, obtained by applying it to
+the exchanged diagram. For instance the components of $`\Sigma - \beta` are the components of
+$`\Sigma - \alpha` of the exchanged diagram.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.swap`: the diagram with the roles of the `α`- and `β`-curves
-  exchanged.
-* `TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`: the generators of the two diagrams.
+* {forward}`TauCeti.HeegaardRegionSystem.swap`: the diagram with the roles of the $`\alpha`- and
+  $`\beta`-curves exchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.swapGeneratorEquiv`: the generators of the two diagrams.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_swap`: the domains of the exchanged diagram are
-  the reversed domains of the original one.
-* `TauCeti.HeegaardRegionSystem.periodicDomains_swap`,
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissible_swap`: the periodic domains and weak
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_swap`: the domains of the exchanged diagram
+  are the reversed domains of the original one.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicDomains_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_swap`: the periodic domains and weak
   admissibility are unchanged.
-* `TauCeti.HeegaardRegionSystem.pointMeasure_swap`,
-  `TauCeti.HeegaardRegionSystem.generatorPointMeasure_swap`,
-  `TauCeti.HeegaardRegionSystem.eulerMeasure_swap`,
-  `TauCeti.HeegaardRegionSystem.maslovIndex_swap`: the point measures, the Euler measures and the
-  Maslov indices are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.pointMeasure_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.generatorPointMeasure_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.eulerMeasure_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_swap`: the point measures, the Euler measures
+  and the Maslov indices are unchanged.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
-  [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §2 (the diagram `(Σ, β, α, z)`
-  represents `-Y`).
+  applications*, Ann. of Math. *159* (2004),
+  [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §2 (the diagram
+  $`(\Sigma, \beta, \alpha, z)` represents $`-Y`).
 -/
 
 public section
@@ -90,10 +94,10 @@ end Crossing
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint)
 
-/-- **The diagram `(Σ, β, α, z)`.** The region incidence data with the roles of the `α`- and
-`β`-curves exchanged: the `β`-curves, with their successor permutation and the regions on the two
-sides of their arcs, become the `α`-curves, and conversely. The regions and the basepoints are
-unchanged. For a diagram of `Y` this is a diagram of `-Y`. -/
+/-- *The diagram $`(\Sigma, \beta, \alpha, z)`.* The region incidence data with the roles of the
+$`\alpha`- and $`\beta`-curves exchanged: the $`\beta`-curves, with their successor permutation and
+the regions on the two sides of their arcs, become the $`\alpha`-curves, and conversely. The regions
+and the basepoints are unchanged. For a diagram of $`Y` this is a diagram of $`-Y`. -/
 def swap : HeegaardRegionSystem n Point Region Basepoint where
   pointFintype := H.pointFintype
   alpha := H.beta
@@ -157,8 +161,9 @@ theorem swap_swap : H.swap.swap = H :=
 
 /-! ### Generators -/
 
-/-- **The generators of the exchanged diagram** are those of the original one: the same
-intersection points, indexed by the `β`-curves of `H`, which are the `α`-curves of `H.swap`. -/
+/-- *The generators of the exchanged diagram* are those of the original one: the same intersection
+points, indexed by the $`\beta`-curves of {lean}`H`, which are the $`\alpha`-curves of
+{lean}`H.swap`. -/
 def swapGeneratorEquiv : H.Generator ≃ H.swap.Generator where
   toFun x := ⟨x.1.symm, fun j => ⟨x.2 (x.1.symm j), by simp [swap], by simp [swap]⟩⟩
   invFun y := ⟨y.1.symm, fun i => ⟨y.2 (y.1.symm i),
@@ -170,8 +175,8 @@ def swapGeneratorEquiv : H.Generator ≃ H.swap.Generator where
   right_inv y := HeegaardIntersectionSystem.Generator.ext _ fun j =>
     congrArg (fun i => (y.2 i : Point)) (y.1.symm_apply_apply j)
 
-/-- The point of the exchanged generator on the `α`-curve `j` of `H.swap` is the point of `x` on
-the `β`-curve `j` of `H`. -/
+/-- The point of the exchanged generator on the $`\alpha`-curve {lean}`j` of {lean}`H.swap` is the
+point of {lean}`x` on the $`\beta`-curve {lean}`j` of {lean}`H`. -/
 @[simp]
 theorem coe_swapGeneratorEquiv_snd_apply (x : H.Generator) (j : Fin n) :
     ((H.swapGeneratorEquiv x).2 j : Point) = x.2 (x.1.symm j) :=
@@ -181,8 +186,9 @@ theorem coe_swapGeneratorEquiv_snd_apply (x : H.Generator) (j : Fin n) :
 theorem swapGeneratorEquiv_fst (x : H.Generator) : (H.swapGeneratorEquiv x).1 = x.1.symm :=
   (rfl)
 
-/-- The point of the generator of `H` attached to a generator `y` of the exchanged diagram, on the
-`α`-curve `i` of `H`, is the point of `y` on the `β`-curve `i` of `H.swap`. -/
+/-- The point of the generator of {lean}`H` attached to a generator {lean}`y` of the exchanged
+diagram, on the $`\alpha`-curve {lean}`i` of {lean}`H`, is the point of {lean}`y` on the
+$`\beta`-curve {lean}`i` of {lean}`H.swap`. -/
 @[simp]
 theorem coe_swapGeneratorEquiv_symm_snd_apply (y : H.swap.Generator) (i : Fin n) :
     ((H.swapGeneratorEquiv.symm y).2 i : Point) = y.2 (y.1.symm i) :=
@@ -193,7 +199,7 @@ theorem swapGeneratorEquiv_symm_fst (y : H.swap.Generator) :
     (H.swapGeneratorEquiv.symm y).1 = y.1.symm :=
   (rfl)
 
-/-- The exchanged generator has the same `0`-chain. -/
+/-- The exchanged generator has the same $`0`-chain. -/
 @[simp]
 theorem generatorChain_swapGeneratorEquiv (x : H.Generator) :
     H.swap.generatorChain (H.swapGeneratorEquiv x) = H.generatorChain x := by
@@ -213,14 +219,14 @@ theorem generatorChain_swapGeneratorEquiv (x : H.Generator) :
 
 /-! ### Boundaries and domains -/
 
-/-- The `α`-part of the boundary of a domain in the exchanged diagram is its `β`-part in the
-original one. -/
+/-- The $`\alpha`-part of the boundary of a domain in the exchanged diagram is its $`\beta`-part in
+the original one. -/
 @[simp]
 theorem alphaBoundary_swap : H.swap.alphaBoundary = H.betaBoundary :=
   AddMonoidHom.ext fun D => funext fun p => by simp
 
-/-- The `β`-part of the boundary of a domain in the exchanged diagram is its `α`-part in the
-original one. -/
+/-- The $`\beta`-part of the boundary of a domain in the exchanged diagram is its $`\alpha`-part in
+the original one. -/
 @[simp]
 theorem betaBoundary_swap : H.swap.betaBoundary = H.alphaBoundary :=
   AddMonoidHom.ext fun D => funext fun p => by simp
@@ -233,9 +239,9 @@ theorem alphaArcBoundary_swap : H.swap.alphaArcBoundary = H.betaArcBoundary :=
 theorem betaArcBoundary_swap : H.swap.betaArcBoundary = H.alphaArcBoundary :=
   AddMonoidHom.ext fun c => funext fun q => by simp
 
-/-- **Domains of the exchanged diagram.** A domain connects the generators `x` to `y` in the
-exchanged diagram exactly when it connects `y` to `x` in the original one: the corner conditions on
-the `α`- and on the `β`-part of its boundary are exchanged. -/
+/-- *Domains of the exchanged diagram.* A domain connects the generators {lean}`x` to {lean}`y` in
+the exchanged diagram exactly when it connects {lean}`y` to {lean}`x` in the original one: the
+corner conditions on the $`\alpha`- and on the $`\beta`-part of its boundary are exchanged. -/
 theorem isDomainBetween_swap {x y : H.Generator} {D : Region → ℤ} :
     H.swap.IsDomainBetween (H.swapGeneratorEquiv x) (H.swapGeneratorEquiv y) D ↔
       H.IsDomainBetween y x D := by
@@ -259,7 +265,7 @@ theorem weaklyAdmissible_swap : H.swap.WeaklyAdmissible ↔ H.WeaklyAdmissible :
 /-! ### Point measures and Maslov indices -/
 
 /-- The exchanged diagram has the same point measures: the four corners at a crossing are the
-regions on the two sides of the `α`-arcs and also those of the `β`-arcs there. -/
+regions on the two sides of the $`\alpha`-arcs and also those of the $`\beta`-arcs there. -/
 @[simp]
 theorem pointMeasure_swap : H.swap.pointMeasure = H.pointMeasure :=
   AddMonoidHom.ext fun D => funext fun p => by
@@ -284,7 +290,7 @@ theorem eulerMeasure_swap (χ : Region → ℤ) : H.swap.eulerMeasure χ = H.eul
     rw [eulerMeasure_eq_sub_sum_pointMeasure, eulerMeasure_eq_sub_sum_pointMeasure,
       pointMeasure_swap]
 
-/-- **The Maslov indices of the exchanged diagram.** At the exchanged generators, a domain has the
+/-- *The Maslov indices of the exchanged diagram.* At the exchanged generators, a domain has the
 same Maslov index in the two diagrams. -/
 @[simp]
 theorem maslovIndex_swap (χ : Region → ℤ) (x y : H.Generator) :

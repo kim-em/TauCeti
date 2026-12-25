@@ -9,103 +9,122 @@ public import TauCeti.LowDimTopology.Heegaard.Triple.SpincAdmissibility
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading shift of a triangle domain
 
-The holomorphic triangle map of a pointed Heegaard triple diagram `(Σ, α, β, γ, z)` sends
-`x ⊗ y`, for generators `x ∈ T_α ∩ T_β` and `y ∈ T_β ∩ T_γ`, to the sum over the generators
-`w ∈ T_α ∩ T_γ` and the triangle classes `ψ` from `x`, `y` to `w` of Maslov index zero of the count
-of holomorphic representatives of `ψ` times `U ^ {n_z(ψ)} w`. When the three Heegaard diagrams
-`(α, β)`, `(β, γ)`, `(α, γ)` carry Maslov gradings `gr`, the term `U ^ {n_z(ψ)} w` has degree
-`gr(w) - 2 n_z(ψ)`, so the degree of the map on the class `ψ` is
+The holomorphic triangle map of a pointed Heegaard triple diagram
+$`(\Sigma, \alpha, \beta, \gamma, z)` sends $`x \otimes y`, for generators
+$`x \in T_{\alpha} \cap T_{\beta}` and $`y \in T_{\beta} \cap T_{\gamma}`, to the sum over the
+generators $`w \in T_{\alpha} \cap T_{\gamma}` and the triangle classes $`\psi` from $`x`, $`y` to
+$`w` of Maslov index zero of the count of holomorphic representatives of $`\psi` times
+$`U^{n_z(\psi)} w`. When the three Heegaard diagrams $`(\alpha, \beta)`, $`(\beta, \gamma)`,
+$`(\alpha, \gamma)` carry Maslov gradings $`gr`, the term $`U^{n_z(\psi)} w` has degree
+$`gr(w) - 2 n_z(\psi)`, so the degree of the map on the class $`\psi` is
 
-`Δ(ψ) = gr(w) - gr(x) - gr(y) + μ(ψ) - 2 n_z(ψ)`,
+$`\Delta(\psi) = gr(w) - gr(x) - gr(y) + \mu(\psi) - 2 n_z(\psi)`,
 
 written here for a class of any Maslov index, so that it is defined whether or not the class is
-counted. This is `TauCeti.HeegaardTripleRegionSystem.gradingShift`, for the abstract incidence
-data `TauCeti.HeegaardTripleRegionSystem` of a triple, with Sarkar's Maslov index
-`TauCeti.HeegaardTripleRegionSystem.maslovIndex` of the domain of `ψ` and its multiplicities at the
-basepoints. In Ozsváth and Szabó's construction of absolute gradings, the gradings are fixed by
-requiring that the triangle map of a two-handle cobordism `W` in a spin^c structure `s` shifts
-degree by `(c₁(s)² - 2χ(W) - 3σ(W)) / 4`; this topological value of the shift is not formalized
-here.
+counted. This is {forward}`TauCeti.HeegaardTripleRegionSystem.gradingShift`, for the abstract
+incidence data {name}`TauCeti.HeegaardTripleRegionSystem` of a triple, with Sarkar's Maslov index
+{name}`TauCeti.HeegaardTripleRegionSystem.maslovIndex` of the domain of $`\psi` and its
+multiplicities at the basepoints. In Ozsváth and Szabó's construction of absolute gradings, the
+gradings are fixed by requiring that the triangle map of a two-handle cobordism $`W` in a spin^c
+structure $`s` shifts degree by $`(c_1(s)^2 - 2\chi(W) - 3\sigma(W)) / 4`; this topological value of
+the shift is not formalized here.
 
-The Maslov gradings of the three diagrams are read in the regions of the triple, as the disk
-domains `TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaDomainBetween` and its counterparts are:
-a Maslov grading of `(α, β)` is a function `gr` on its generators with
-`gr(x) - gr(x') = e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` for every disk domain `D` from `x` to `x'`
-(`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading`), where `e(D) + n_x(D) + n_{x'}(D)`
-is Lipshitz's Maslov index of `D`. The triple data records the regions of the triple, which
-refine those of each of its three diagrams, so these gradings are stated directly in the triple.
-Such a grading is one function on *all* generators of its diagram, so it forces every periodic
-domain `P` of the diagram to have Maslov index `e(P) + 2 n_x(P) = 0` at every generator `x`
-(`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`
-and its counterparts). On a geometric diagram `e(P) + 2 n_x(P)` is the pairing of `c₁(s_z(x))`
-with the class of `P`, so a Maslov grading exists only when every generator of the diagram lies in
-a torsion spin^c structure, and the results below say nothing about a diagram with some
-non-torsion generator. The genus-one push-off triple of
-`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Torus`, whose `(β, γ)` diagram is a diagram of
-`S¹ × S²` with both generators in its torsion spin^c structure, carries such gradings.
+The Maslov gradings of the three diagrams are read in the regions of the triple, as the disk domains
+{name}`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaDomainBetween` and its counterparts are: a
+Maslov grading of $`(\alpha, \beta)` is a function $`gr` on its generators with
+$`gr(x) - gr(x') = e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` for every disk domain $`D` from $`x` to
+$`x'` ({forward}`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading`), where
+$`e(D) + n_x(D) + n_{x'}(D)` is Lipshitz's Maslov index of $`D`. The triple data records the regions
+of the triple, which refine those of each of its three diagrams, so these gradings are stated
+directly in the triple. Such a grading is one function on _all_ generators of its diagram, so it
+forces every periodic domain $`P` of the diagram to have Maslov index $`e(P) + 2 n_x(P) = 0` at
+every generator $`x`
+({forward}`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`
+and its counterparts). On a geometric diagram $`e(P) + 2 n_x(P)` is the pairing of $`c_1(s_z(x))`
+with the class of $`P`, so a Maslov grading exists only when every generator of the diagram lies in
+a torsion spin^c structure, and the results below say nothing about a diagram with some non-torsion
+generator. The genus-one push-off triple of
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Torus`, whose $`(\beta, \gamma)`
+diagram is a diagram of $`S^1 \times S^2` with both generators in its torsion spin^c structure,
+carries such gradings.
 
 The additivity of the Maslov index at the three corners of a triangle domain
-(`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaDomainBetween.maslovIndex_add` and its two
-counterparts) shows that `Δ` is unchanged by juxtaposing a disk domain at any corner, and the
-Maslov gradings of the three diagrams kill the Maslov indices of their periodic domains, so `Δ`
-is unchanged by adding sums of doubly periodic domains. Hence `Δ` is the same for any two triangle
-domains related by juxtapositions at the corners and a sum of doubly periodic domains
-(`TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_eq_of_sub_mem`). On a
-geometric triple these are the triangle classes in one spin^c structure of the four-manifold
-`X_{αβγ}` (Ozsváth–Szabó, §8.1), so the triangle map is homogeneous on each spin^c
-structure. Adding a triply periodic domain changes `Δ` by the change of the Maslov index
-(`TauCeti.HeegaardTripleRegionSystem.gradingShift_add_of_mem_triplyPeriodicDomains`), the
+({name}`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaDomainBetween.maslovIndex_add` and its two
+counterparts) shows that $`\Delta` is unchanged by juxtaposing a disk domain at any corner, and the
+Maslov gradings of the three diagrams kill the Maslov indices of their periodic domains, so
+$`\Delta` is unchanged by adding sums of doubly periodic domains. Hence $`\Delta` is the same for
+any two triangle domains related by juxtapositions at the corners and a sum of doubly periodic
+domains ({forward}`TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_eq_of_sub_mem`).
+On a geometric triple these are the triangle classes in one spin^c structure of the four-manifold
+$`X_{\alpha\beta\gamma}` (Ozsváth–Szabó, §8.1), so the triangle map is homogeneous on each spin^c
+structure. Adding a triply periodic domain changes $`\Delta` by the change of the Maslov index
+({forward}`TauCeti.HeegaardTripleRegionSystem.gradingShift_add_of_mem_triplyPeriodicDomains`), the
 combinatorial counterpart of the change of the Chern class pairing.
 
-Conversely, the invariance of `Δ` under juxtaposition at one corner characterizes the Maslov
+Conversely, the invariance of $`\Delta` under juxtaposition at one corner characterizes the Maslov
 gradings of the diagram at that corner, once every generator there is a corner of some triangle
-domain (`TauCeti.HeegaardTripleRegionSystem.isAlphaGammaMaslovGrading_iff` and its two
+domain ({forward}`TauCeti.HeegaardTripleRegionSystem.isAlphaGammaMaslovGrading_iff` and its two
 counterparts). This is the form in which a grading of the third diagram is defined from the
-gradings of the other two and reference triangle classes: the value at `w` is read off from the
-shift of a triangle domain with corner `w`.
+gradings of the other two and reference triangle classes: the value at $`w` is read off from the
+shift of a triangle domain with corner $`w`.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `IsAlphaBetaMaslovGrading`, `IsBetaGammaMaslovGrading`, `IsAlphaGammaMaslovGrading`: Maslov
-  gradings of the three Heegaard diagrams of the triple.
-* `gradingShift`: the grading shift `Δ(E) = gr(w) - gr(x) - gr(y) + μ(E) - 2 n_z(E)` of a triangle
-  domain `E` with corners `x`, `y`, `w`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading)}`IsAlphaBetaMaslovGrading`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsBetaGammaMaslovGrading)}`IsBetaGammaMaslovGrading`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsAlphaGammaMaslovGrading)}`IsAlphaGammaMaslovGrading`:
+  Maslov gradings of the three Heegaard diagrams of the triple.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.gradingShift)}`gradingShift`: the grading
+  shift $`\Delta(E) = gr(w) - gr(x) - gr(y) + \mu(E) - 2 n_z(E)` of a triangle domain $`E` with
+  corners $`x`, $`y`, $`w`.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `IsAlphaBetaDomainBetween.gradingShift_add`, `IsBetaGammaDomainBetween.gradingShift_add` and
-  `IsTriangleDomain.gradingShift_add`: invariance under juxtaposition at the three corners.
-* `gradingShift_add_of_mem_triplyPeriodicDomains` and
-  `IsTriangleDomain.gradingShift_add_of_mem_doublyPeriodicDomains`: the effect of periodic
-  domains.
-* `IsTriangleDomain.gradingShift_zsmul_one_add`: adding copies of the whole surface does not
-  change the shift on a singly pointed triple of genus `n`.
-* `IsTriangleDomain.gradingShift_eq_of_sub_mem`: the shift is the same for triangle domains in one
-  class, and `IsTriangleDomain.sub_sub_eq_of_sub_mem_of_maslovIndex_eq_zero`: the triangle map is
-  homogeneous on each class.
-* `isAlphaBetaMaslovGrading_iff`, `isBetaGammaMaslovGrading_iff` and
-  `isAlphaGammaMaslovGrading_iff`: the Maslov gradings of each diagram are the functions for
-  which juxtaposition at the corresponding corner preserves the shift.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaDomainBetween.gradingShift_add)}`IsAlphaBetaDomainBetween.gradingShift_add`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsBetaGammaDomainBetween.gradingShift_add)}`IsBetaGammaDomainBetween.gradingShift_add`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_add)}`IsTriangleDomain.gradingShift_add`:
+  invariance under juxtaposition at the three corners.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.gradingShift_add_of_mem_triplyPeriodicDomains)}`gradingShift_add_of_mem_triplyPeriodicDomains`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_add_of_mem_doublyPeriodicDomains)}`IsTriangleDomain.gradingShift_add_of_mem_doublyPeriodicDomains`:
+  the effect of periodic domains.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_zsmul_one_add)}`IsTriangleDomain.gradingShift_zsmul_one_add`:
+  adding copies of the whole surface does not change the shift on a singly pointed triple of genus
+  $`n`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_eq_of_sub_mem)}`IsTriangleDomain.gradingShift_eq_of_sub_mem`:
+  the shift is the same for triangle domains in one class, and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.sub_sub_eq_of_sub_mem_of_maslovIndex_eq_zero)}`IsTriangleDomain.sub_sub_eq_of_sub_mem_of_maslovIndex_eq_zero`:
+  the triangle map is homogeneous on each class.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isAlphaBetaMaslovGrading_iff)}`isAlphaBetaMaslovGrading_iff`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.isBetaGammaMaslovGrading_iff)}`isBetaGammaMaslovGrading_iff`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.isAlphaGammaMaslovGrading_iff)}`isAlphaGammaMaslovGrading_iff`:
+  the Maslov gradings of each diagram are the functions for which juxtaposition at the corresponding
+  corner preserves the shift.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8.1 (triangle classes, their spin^c
   structures, and the triangle maps).
-* P. Ozsváth and Z. Szabó, *Holomorphic triangles and invariants for smooth four-manifolds*,
-  Adv. Math. **202** (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7
+* P. Ozsváth and Z. Szabó, _Holomorphic triangles and invariants for smooth four-manifolds_,
+  Adv. Math. *202* (2006), [arXiv:math/0110169](https://arxiv.org/abs/math/0110169), §7
   (absolute gradings defined through triangle classes, and the degree of the cobordism maps in
   Theorem 7.1).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), Theorem 3.3 (additivity of the
   Maslov index of triangle domains).
 -/
@@ -125,49 +144,49 @@ variable {n : ℕ} {PointAB PointBC PointAC Region Basepoint : Type*}
 section MaslovGrading
 
 variable (T) in
-/-- A **Maslov grading** of the Heegaard diagram `(Σ, α, β)` of the triple, read in the regions of
-the triple: a rational grading `gr` of its generators with
-`gr(x) - gr(x') = e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` for every domain `D` from `x` to `x'`, where
-`e(D) + n_x(D) + n_{x'}(D)` is Lipshitz's Maslov index of `D` for the region Euler
-characteristics `χ` and `n_z(D)` is the sum of the multiplicities of `D` at the basepoints.
+/-- A *Maslov grading* of the Heegaard diagram $`(\Sigma, \alpha, \beta)` of the triple, read in the
+regions of the triple: a rational grading {lean}`gr` of its generators with
+$`gr(x) - gr(x') = e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` for every domain $`D` from $`x` to $`x'`,
+where $`e(D) + n_x(D) + n_{x'}(D)` is Lipshitz's Maslov index of $`D` for the region Euler
+characteristics {lean}`χ` and $`n_z(D)` is the sum of the multiplicities of $`D` at the basepoints.
 
-It constrains every generator, so it can hold only when every periodic domain `P` of `(Σ, α, β)`
-has `e(P) + 2 n_x(P) = 0` at every generator `x`
-(`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
+It constrains every generator, so it can hold only when every periodic domain $`P` of
+$`(\Sigma, \alpha, \beta)` has $`e(P) + 2 n_x(P) = 0` at every generator $`x`
+({forward}`TauCeti.HeegaardTripleRegionSystem.IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
 on a geometric diagram, only when every generator lies in a torsion spin^c structure. -/
 structure IsAlphaBetaMaslovGrading (χ : Region → ℤ) (gr : T.alphaBeta.Generator → ℚ) : Prop where
-  /-- The grading drops by `e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` along every domain `D`. -/
+  /-- The grading drops by $`e(D) + n_x(D) + n_{x'}(D) - 2 n_z(D)` along every domain {lean}`D`. -/
   sub_eq {x x' : T.alphaBeta.Generator} {D : Region → ℤ} (hD : T.IsAlphaBetaDomainBetween x x' D) :
     gr x - gr x' = T.eulerMeasure χ D + T.alphaBetaGeneratorPointMeasure x D +
       T.alphaBetaGeneratorPointMeasure x' D - 2 * ∑ z, (D (T.basepoint z) : ℚ)
 
 variable (T) in
-/-- A **Maslov grading** of the Heegaard diagram `(Σ, β, γ)` of the triple, read in the regions of
-the triple: a rational grading `gr` of its generators with
-`gr(y) - gr(y') = e(D) + n_y(D) + n_{y'}(D) - 2 n_z(D)` for every domain `D` from `y` to `y'`.
+/-- A *Maslov grading* of the Heegaard diagram $`(\Sigma, \beta, \gamma)` of the triple, read in the
+regions of the triple: a rational grading {lean}`gr` of its generators with
+$`gr(y) - gr(y') = e(D) + n_y(D) + n_{y'}(D) - 2 n_z(D)` for every domain $`D` from $`y` to $`y'`.
 
-It constrains every generator, so it can hold only when every periodic domain `P` of `(Σ, β, γ)`
-has `e(P) + 2 n_y(P) = 0` at every generator `y`
-(`TauCeti.HeegaardTripleRegionSystem.IsBetaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
+It constrains every generator, so it can hold only when every periodic domain $`P` of
+$`(\Sigma, \beta, \gamma)` has $`e(P) + 2 n_y(P) = 0` at every generator $`y`
+({forward}`TauCeti.HeegaardTripleRegionSystem.IsBetaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
 on a geometric diagram, only when every generator lies in a torsion spin^c structure. -/
 structure IsBetaGammaMaslovGrading (χ : Region → ℤ) (gr : T.betaGamma.Generator → ℚ) : Prop where
-  /-- The grading drops by `e(D) + n_y(D) + n_{y'}(D) - 2 n_z(D)` along every domain `D`. -/
+  /-- The grading drops by $`e(D) + n_y(D) + n_{y'}(D) - 2 n_z(D)` along every domain {lean}`D`. -/
   sub_eq {y y' : T.betaGamma.Generator} {D : Region → ℤ} (hD : T.IsBetaGammaDomainBetween y y' D) :
     gr y - gr y' = T.eulerMeasure χ D + T.betaGammaGeneratorPointMeasure y D +
       T.betaGammaGeneratorPointMeasure y' D - 2 * ∑ z, (D (T.basepoint z) : ℚ)
 
 variable (T) in
-/-- A **Maslov grading** of the Heegaard diagram `(Σ, α, γ)` of the triple, read in the regions of
-the triple: a rational grading `gr` of its generators with
-`gr(w) - gr(w') = e(D) + n_w(D) + n_{w'}(D) - 2 n_z(D)` for every domain `D` from `w` to `w'`.
+/-- A *Maslov grading* of the Heegaard diagram $`(\Sigma, \alpha, \gamma)` of the triple, read in
+the regions of the triple: a rational grading {lean}`gr` of its generators with
+$`gr(w) - gr(w') = e(D) + n_w(D) + n_{w'}(D) - 2 n_z(D)` for every domain $`D` from $`w` to $`w'`.
 
-It constrains every generator, so it can hold only when every periodic domain `P` of `(Σ, α, γ)`
-has `e(P) + 2 n_w(P) = 0` at every generator `w`
-(`TauCeti.HeegaardTripleRegionSystem.IsAlphaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
+It constrains every generator, so it can hold only when every periodic domain $`P` of
+$`(\Sigma, \alpha, \gamma)` has $`e(P) + 2 n_w(P) = 0` at every generator $`w`
+({forward}`TauCeti.HeegaardTripleRegionSystem.IsAlphaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero`):
 on a geometric diagram, only when every generator lies in a torsion spin^c structure. -/
 structure IsAlphaGammaMaslovGrading (χ : Region → ℤ) (gr : T.alphaGamma.Generator → ℚ) :
     Prop where
-  /-- The grading drops by `e(D) + n_w(D) + n_{w'}(D) - 2 n_z(D)` along every domain `D`. -/
+  /-- The grading drops by $`e(D) + n_w(D) + n_{w'}(D) - 2 n_z(D)` along every domain {lean}`D`. -/
   sub_eq {w w' : T.alphaGamma.Generator} {D : Region → ℤ}
     (hD : T.IsAlphaGammaDomainBetween w w' D) :
     gr w - gr w' = T.eulerMeasure χ D + T.alphaGammaGeneratorPointMeasure w D +
@@ -175,8 +194,9 @@ structure IsAlphaGammaMaslovGrading (χ : Region → ℤ) (gr : T.alphaGamma.Gen
 
 variable {χ : Region → ℤ} {P : Region → ℤ}
 
-/-- A Maslov grading of `(Σ, α, β)` forces every periodic domain of `(Σ, α, β)` to have Maslov
-index `e(P) + 2 n_x(P)` zero at every generator `x`. -/
+/-- A Maslov grading of $`(\Sigma, \alpha, \beta)` forces every periodic domain of
+$`(\Sigma, \alpha, \beta)` to have Maslov index $`e(P) + 2 n_x(P)` zero at every generator
+{lean}`x`. -/
 theorem IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero
     {gr : T.alphaBeta.Generator → ℚ} (h : T.IsAlphaBetaMaslovGrading χ gr)
     (hP : P ∈ T.alphaBetaPeriodicDomains) (x : T.alphaBeta.Generator) :
@@ -186,8 +206,9 @@ theorem IsAlphaBetaMaslovGrading.eulerMeasure_add_two_mul_eq_zero
   simp only [hz, Int.cast_zero, sum_const_zero, mul_zero, sub_zero, sub_self] at this
   linarith
 
-/-- A Maslov grading of `(Σ, β, γ)` forces every periodic domain of `(Σ, β, γ)` to have Maslov
-index `e(P) + 2 n_y(P)` zero at every generator `y`. -/
+/-- A Maslov grading of $`(\Sigma, \beta, \gamma)` forces every periodic domain of
+$`(\Sigma, \beta, \gamma)` to have Maslov index $`e(P) + 2 n_y(P)` zero at every generator
+{lean}`y`. -/
 theorem IsBetaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero
     {gr : T.betaGamma.Generator → ℚ} (h : T.IsBetaGammaMaslovGrading χ gr)
     (hP : P ∈ T.betaGammaPeriodicDomains) (y : T.betaGamma.Generator) :
@@ -197,8 +218,9 @@ theorem IsBetaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero
   simp only [hz, Int.cast_zero, sum_const_zero, mul_zero, sub_zero, sub_self] at this
   linarith
 
-/-- A Maslov grading of `(Σ, α, γ)` forces every periodic domain of `(Σ, α, γ)` to have Maslov
-index `e(P) + 2 n_w(P)` zero at every generator `w`. -/
+/-- A Maslov grading of $`(\Sigma, \alpha, \gamma)` forces every periodic domain of
+$`(\Sigma, \alpha, \gamma)` to have Maslov index $`e(P) + 2 n_w(P)` zero at every generator
+{lean}`w`. -/
 theorem IsAlphaGammaMaslovGrading.eulerMeasure_add_two_mul_eq_zero
     {gr : T.alphaGamma.Generator → ℚ} (h : T.IsAlphaGammaMaslovGrading χ gr)
     (hP : P ∈ T.alphaGammaPeriodicDomains) (w : T.alphaGamma.Generator) :
@@ -213,13 +235,15 @@ end MaslovGrading
 section GradingShift
 
 variable (T) in
-/-- The **grading shift** `Δ(E) = gr(w) - gr(x) - gr(y) + μ(E) - 2 n_z(E)` of a domain `E` of a
-triangle with corners `x ∈ T_α ∩ T_β`, `y ∈ T_β ∩ T_γ` and `w ∈ T_α ∩ T_γ`, for gradings `grAB`,
-`grBC`, `grAC` of the generators of the three diagrams of the triple, where `μ` is Sarkar's Maslov
-index for the region Euler characteristics `χ` and `n_z(E)` is the sum of the multiplicities of
-`E` at the basepoints. For a class of Maslov index zero, which contributes `U ^ {n_z(E)} w` to the
-image of `x ⊗ y` under the triangle map, it is the degree `gr(w) - 2 n_z(E) - gr(x) - gr(y)` of that
-contribution (`TauCeti.HeegaardTripleRegionSystem.gradingShift_of_maslovIndex_eq_zero`). -/
+/-- The *grading shift* $`\Delta(E) = gr(w) - gr(x) - gr(y) + \mu(E) - 2 n_z(E)` of a domain
+{lean}`E` of a triangle with corners $`x \in T_{\alpha} \cap T_{\beta}`,
+$`y \in T_{\beta} \cap T_{\gamma}` and $`w \in T_{\alpha} \cap T_{\gamma}`, for gradings
+{lean}`grAB`, {lean}`grBC`, {lean}`grAC` of the generators of the three diagrams of the triple,
+where $`\mu` is Sarkar's Maslov index for the region Euler characteristics {lean}`χ` and $`n_z(E)`
+is the sum of the multiplicities of {lean}`E` at the basepoints. For a class of Maslov index zero,
+which contributes $`U^{n_z(E)} w` to the image of $`x \otimes y` under the triangle map, it is the
+degree $`gr(w) - 2 n_z(E) - gr(x) - gr(y)` of that contribution
+({forward}`TauCeti.HeegaardTripleRegionSystem.gradingShift_of_maslovIndex_eq_zero`). -/
 def gradingShift (χ : Region → ℤ) (grAB : T.alphaBeta.Generator → ℚ)
     (grBC : T.betaGamma.Generator → ℚ) (grAC : T.alphaGamma.Generator → ℚ)
     (x : T.alphaBeta.Generator) (y : T.betaGamma.Generator) (w : T.alphaGamma.Generator)
@@ -236,7 +260,7 @@ theorem gradingShift_def :
   (rfl)
 
 /-- For a domain of Maslov index zero, the grading shift is the degree
-`gr(w) - 2 n_z(E) - gr(x) - gr(y)` of its contribution `U ^ {n_z(E)} w` to the triangle map. -/
+$`gr(w) - 2 n_z(E) - gr(x) - gr(y)` of its contribution $`U^{n_z(E)} w` to the triangle map. -/
 theorem gradingShift_of_maslovIndex_eq_zero (hE : T.maslovIndex χ x w E = 0) :
     T.gradingShift χ grAB grBC grAC x y w E =
       grAC w - 2 * ∑ z, (E (T.basepoint z) : ℚ) - grAB x - grBC y := by
@@ -250,8 +274,9 @@ private theorem sum_add_apply_basepoint (D E : Region → ℤ) :
       ∑ z, (D (T.basepoint z) : ℚ) + ∑ z, (E (T.basepoint z) : ℚ) := by
   simp only [Pi.add_apply, Int.cast_add, sum_add_distrib]
 
-/-- The shift of `D + E` for a disk domain `D` from `x` to `x'` in `(Σ, α, β)` and a triangle domain
-`E` at `x'`, before any grading condition is imposed. -/
+/-- The shift of $`D + E` for a disk domain {lean}`D` from {lean}`x` to {lean}`x'` in
+$`(\Sigma, \alpha, \beta)` and a triangle domain {lean}`E` at {lean}`x'`, before any grading
+condition is imposed. -/
 private theorem IsAlphaBetaDomainBetween.gradingShift_add_eq
     (hD : T.IsAlphaBetaDomainBetween x x' D) (hE : T.IsTriangleDomain x' y w E) :
     T.gradingShift χ grAB grBC grAC x y w (D + E) =
@@ -261,8 +286,9 @@ private theorem IsAlphaBetaDomainBetween.gradingShift_add_eq
   rw [gradingShift_def, gradingShift_def, hD.maslovIndex_add χ hE, sum_add_apply_basepoint]
   ring
 
-/-- The shift of `D + E` for a disk domain `D` from `y` to `y'` in `(Σ, β, γ)` and a triangle domain
-`E` at `y'`, before any grading condition is imposed. -/
+/-- The shift of $`D + E` for a disk domain {lean}`D` from {lean}`y` to {lean}`y'` in
+$`(\Sigma, \beta, \gamma)` and a triangle domain {lean}`E` at {lean}`y'`, before any grading
+condition is imposed. -/
 private theorem IsBetaGammaDomainBetween.gradingShift_add_eq
     (hD : T.IsBetaGammaDomainBetween y y' D) (hE : T.IsTriangleDomain x y' w E) :
     T.gradingShift χ grAB grBC grAC x y w (D + E) =
@@ -272,8 +298,9 @@ private theorem IsBetaGammaDomainBetween.gradingShift_add_eq
   rw [gradingShift_def, gradingShift_def, hD.maslovIndex_add χ hE, sum_add_apply_basepoint]
   ring
 
-/-- The shift of `E + D` for a triangle domain `E` at `w` and a disk domain `D` from `w` to `w'` in
-`(Σ, α, γ)`, before any grading condition is imposed. -/
+/-- The shift of $`E + D` for a triangle domain {lean}`E` at {lean}`w` and a disk domain {lean}`D`
+from {lean}`w` to {lean}`w'` in $`(\Sigma, \alpha, \gamma)`, before any grading condition is
+imposed. -/
 private theorem IsTriangleDomain.gradingShift_add_eq (hE : T.IsTriangleDomain x y w E)
     (hD : T.IsAlphaGammaDomainBetween w w' D) :
     T.gradingShift χ grAB grBC grAC x y w' (E + D) =
@@ -283,9 +310,9 @@ private theorem IsTriangleDomain.gradingShift_add_eq (hE : T.IsTriangleDomain x 
   rw [gradingShift_def, gradingShift_def, hE.maslovIndex_add χ hD, sum_add_apply_basepoint]
   ring
 
-/-- **Invariance at the corner `x`.** For a Maslov grading of `(Σ, α, β)`, juxtaposing a disk domain
-`D` from `x` to `x'` with a triangle domain `E` at the corner `x'` does not change the grading
-shift. -/
+/-- *Invariance at the corner {lean}`x`.* For a Maslov grading of $`(\Sigma, \alpha, \beta)`,
+juxtaposing a disk domain {lean}`D` from {lean}`x` to {lean}`x'` with a triangle domain {lean}`E` at
+the corner {lean}`x'` does not change the grading shift. -/
 theorem IsAlphaBetaDomainBetween.gradingShift_add (h : T.IsAlphaBetaMaslovGrading χ grAB)
     (hD : T.IsAlphaBetaDomainBetween x x' D) (hE : T.IsTriangleDomain x' y w E) :
     T.gradingShift χ grAB grBC grAC x y w (D + E) =
@@ -293,9 +320,9 @@ theorem IsAlphaBetaDomainBetween.gradingShift_add (h : T.IsAlphaBetaMaslovGradin
   rw [hD.gradingShift_add_eq hE, ← h.sub_eq hD]
   ring
 
-/-- **Invariance at the corner `y`.** For a Maslov grading of `(Σ, β, γ)`, juxtaposing a disk domain
-`D` from `y` to `y'` with a triangle domain `E` at the corner `y'` does not change the grading
-shift. -/
+/-- *Invariance at the corner {lean}`y`.* For a Maslov grading of $`(\Sigma, \beta, \gamma)`,
+juxtaposing a disk domain {lean}`D` from {lean}`y` to {lean}`y'` with a triangle domain {lean}`E` at
+the corner {lean}`y'` does not change the grading shift. -/
 theorem IsBetaGammaDomainBetween.gradingShift_add (h : T.IsBetaGammaMaslovGrading χ grBC)
     (hD : T.IsBetaGammaDomainBetween y y' D) (hE : T.IsTriangleDomain x y' w E) :
     T.gradingShift χ grAB grBC grAC x y w (D + E) =
@@ -303,9 +330,9 @@ theorem IsBetaGammaDomainBetween.gradingShift_add (h : T.IsBetaGammaMaslovGradin
   rw [hD.gradingShift_add_eq hE, ← h.sub_eq hD]
   ring
 
-/-- **Invariance at the corner `w`.** For a Maslov grading of `(Σ, α, γ)`, juxtaposing a triangle
-domain `E` at the corner `w` with a disk domain `D` from `w` to `w'` does not change the grading
-shift. -/
+/-- *Invariance at the corner {lean}`w`.* For a Maslov grading of $`(\Sigma, \alpha, \gamma)`,
+juxtaposing a triangle domain {lean}`E` at the corner {lean}`w` with a disk domain {lean}`D` from
+{lean}`w` to {lean}`w'` does not change the grading shift. -/
 theorem IsTriangleDomain.gradingShift_add (h : T.IsAlphaGammaMaslovGrading χ grAC)
     (hE : T.IsTriangleDomain x y w E) (hD : T.IsAlphaGammaDomainBetween w w' D) :
     T.gradingShift χ grAB grBC grAC x y w' (E + D) =
@@ -313,9 +340,9 @@ theorem IsTriangleDomain.gradingShift_add (h : T.IsAlphaGammaMaslovGrading χ gr
   rw [hE.gradingShift_add_eq hD, ← h.sub_eq hD]
   ring
 
-/-- Adding a triply periodic domain `P` changes the grading shift by the change
-`μ(E + P) - μ(E)` of the Maslov index, the combinatorial counterpart of the pairing of the first
-Chern class of the spin^c structure of the class with `P`. -/
+/-- Adding a triply periodic domain {lean}`P` changes the grading shift by the change
+$`\mu(E + P) - \mu(E)` of the Maslov index, the combinatorial counterpart of the pairing of the
+first Chern class of the spin^c structure of the class with {lean}`P`. -/
 theorem gradingShift_add_of_mem_triplyPeriodicDomains (hP : P ∈ T.triplyPeriodicDomains) :
     T.gradingShift χ grAB grBC grAC x y w (E + P) =
       T.gradingShift χ grAB grBC grAC x y w E + T.periodicMaslovIndex χ x w E P := by
@@ -339,8 +366,9 @@ theorem IsTriangleDomain.gradingShift_add_of_mem_doublyPeriodicDomains
   ring
 
 /-- On a singly pointed triple whose regions have the Euler characteristics of a closed surface of
-genus `n`, adding `k` copies of the whole surface to a triangle domain does not change its grading
-shift: the Maslov index rises by `2 k` and the basepoint multiplicity by `k`. -/
+genus {lean}`n`, adding {lean}`k` copies of the whole surface to a triangle domain does not change
+its grading shift: the Maslov index rises by {lean}`2 * k` and the basepoint multiplicity by
+{lean}`k`. -/
 theorem IsTriangleDomain.gradingShift_zsmul_one_add
     (hχ : ∑ r, χ r - Fintype.card PointAB - Fintype.card PointBC - Fintype.card PointAC =
       2 - 2 * (n : ℤ))
@@ -353,13 +381,14 @@ theorem IsTriangleDomain.gradingShift_zsmul_one_add
     sum_add_apply_basepoint, hk]
   ring
 
-/-- **The grading shift of a class.** For Maslov gradings of the three diagrams, two triangle
-domains `E` with corners `x`, `y`, `w` and `E'` with corners `x'`, `y'`, `w'` have the same grading
-shift when `E` differs by a sum of doubly periodic domains from the juxtaposition of `E'` with disk
-domains `D₁` from `x` to `x'`, `D₂` from `y` to `y'` and `D₃` from `w'` to `w`. On a geometric
-triple, these are the triangle classes in one spin^c structure of the four-manifold of the triple
-(Ozsváth–Szabó, §8.1); multiples of the whole surface are disk domains from a generator
-to itself, so they are covered by the `Dᵢ`. -/
+/-- *The grading shift of a class.* For Maslov gradings of the three diagrams, two triangle domains
+{lean}`E` with corners {lean}`x`, {lean}`y`, {lean}`w` and {lean}`E'` with corners {lean}`x'`,
+{lean}`y'`, {lean}`w'` have the same grading shift when {lean}`E` differs by a sum of doubly
+periodic domains from the juxtaposition of {lean}`E'` with disk domains {lean}`D₁` from {lean}`x` to
+{lean}`x'`, {lean}`D₂` from {lean}`y` to {lean}`y'` and {lean}`D₃` from {lean}`w'` to {lean}`w`. On
+a geometric triple, these are the triangle classes in one spin^c structure of the four-manifold of
+the triple (Ozsváth–Szabó, §8.1); multiples of the whole surface are disk domains from a generator
+to itself, so they are covered by the $`D_i`. -/
 theorem IsTriangleDomain.gradingShift_eq_of_sub_mem (hAB : T.IsAlphaBetaMaslovGrading χ grAB)
     (hBC : T.IsBetaGammaMaslovGrading χ grBC) (hAC : T.IsAlphaGammaMaslovGrading χ grAC)
     (hE' : T.IsTriangleDomain x' y' w' E') (hD₁ : T.IsAlphaBetaDomainBetween x x' D₁)
@@ -376,10 +405,10 @@ theorem IsTriangleDomain.gradingShift_eq_of_sub_mem (hAB : T.IsAlphaBetaMaslovGr
   rw [hE, h₁.gradingShift_add_of_mem_doublyPeriodicDomains hAB hBC hAC hP,
     hD₁.gradingShift_add hAB h₂, hD₂.gradingShift_add hBC h₃, hE'.gradingShift_add hAC hD₃]
 
-/-- **Homogeneity of the triangle map on a class.** For Maslov gradings of the three diagrams, two
+/-- *Homogeneity of the triangle map on a class.* For Maslov gradings of the three diagrams, two
 triangle domains of Maslov index zero in one class, in the sense of
-`TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_eq_of_sub_mem`, contribute terms
-of the same degree `gr(w) - 2 n_z(E) - gr(x) - gr(y)` to the triangle map. -/
+{name}`TauCeti.HeegaardTripleRegionSystem.IsTriangleDomain.gradingShift_eq_of_sub_mem`, contribute
+terms of the same degree $`gr(w) - 2 n_z(E) - gr(x) - gr(y)` to the triangle map. -/
 theorem IsTriangleDomain.sub_sub_eq_of_sub_mem_of_maslovIndex_eq_zero
     (hAB : T.IsAlphaBetaMaslovGrading χ grAB) (hBC : T.IsBetaGammaMaslovGrading χ grBC)
     (hAC : T.IsAlphaGammaMaslovGrading χ grAC) (hE' : T.IsTriangleDomain x' y' w' E')
@@ -400,9 +429,9 @@ section Characterization
 variable {χ : Region → ℤ} {grAB : T.alphaBeta.Generator → ℚ} {grBC : T.betaGamma.Generator → ℚ}
   {grAC : T.alphaGamma.Generator → ℚ}
 
-/-- When every generator of `(Σ, α, β)` is the corner `x` of some triangle domain, the Maslov
-gradings of `(Σ, α, β)` are exactly the functions for which juxtaposition at the corner `x`
-preserves the grading shift, whatever the gradings of the other two diagrams. -/
+/-- When every generator of $`(\Sigma, \alpha, \beta)` is the corner $`x` of some triangle domain,
+the Maslov gradings of $`(\Sigma, \alpha, \beta)` are exactly the functions for which juxtaposition
+at the corner $`x` preserves the grading shift, whatever the gradings of the other two diagrams. -/
 theorem isAlphaBetaMaslovGrading_iff (hex : ∀ x, ∃ y w E, T.IsTriangleDomain x y w E) :
     T.IsAlphaBetaMaslovGrading χ grAB ↔
       ∀ x x' y w D E, T.IsAlphaBetaDomainBetween x x' D → T.IsTriangleDomain x' y w E →
@@ -415,9 +444,9 @@ theorem isAlphaBetaMaslovGrading_iff (hex : ∀ x, ∃ y w E, T.IsTriangleDomain
   rw [hD.gradingShift_add_eq hE] at this
   linarith
 
-/-- When every generator of `(Σ, β, γ)` is the corner `y` of some triangle domain, the Maslov
-gradings of `(Σ, β, γ)` are exactly the functions for which juxtaposition at the corner `y`
-preserves the grading shift, whatever the gradings of the other two diagrams. -/
+/-- When every generator of $`(\Sigma, \beta, \gamma)` is the corner $`y` of some triangle domain,
+the Maslov gradings of $`(\Sigma, \beta, \gamma)` are exactly the functions for which juxtaposition
+at the corner $`y` preserves the grading shift, whatever the gradings of the other two diagrams. -/
 theorem isBetaGammaMaslovGrading_iff (hex : ∀ y, ∃ x w E, T.IsTriangleDomain x y w E) :
     T.IsBetaGammaMaslovGrading χ grBC ↔
       ∀ x y y' w D E, T.IsBetaGammaDomainBetween y y' D → T.IsTriangleDomain x y' w E →
@@ -430,9 +459,9 @@ theorem isBetaGammaMaslovGrading_iff (hex : ∀ y, ∃ x w E, T.IsTriangleDomain
   rw [hD.gradingShift_add_eq hE] at this
   linarith
 
-/-- When every generator of `(Σ, α, γ)` is the corner `w` of some triangle domain, the Maslov
-gradings of `(Σ, α, γ)` are exactly the functions for which juxtaposition at the corner `w`
-preserves the grading shift, whatever the gradings of the other two diagrams. -/
+/-- When every generator of $`(\Sigma, \alpha, \gamma)` is the corner $`w` of some triangle domain,
+the Maslov gradings of $`(\Sigma, \alpha, \gamma)` are exactly the functions for which juxtaposition
+at the corner $`w` preserves the grading shift, whatever the gradings of the other two diagrams. -/
 theorem isAlphaGammaMaslovGrading_iff (hex : ∀ w, ∃ x y E, T.IsTriangleDomain x y w E) :
     T.IsAlphaGammaMaslovGrading χ grAC ↔
       ∀ x y w w' D E, T.IsAlphaGammaDomainBetween w w' D → T.IsTriangleDomain x y w E →

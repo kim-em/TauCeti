@@ -8,119 +8,141 @@ module
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.Tensor
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of `P ⊠ Q` in its second factor
+# Homotopy invariance of $`P \boxtimes Q` in its second factor
 
-For type `DA` bimodules `^B P_A`, `^A Q_C` and `^A Q'_C` over a ring of characteristic two, the
-operations of `P` vanishing from some arity on, a homomorphism `g : Q → Q'` (`TauCeti.TypeDAHom`)
-induces a homomorphism `P ⊠ g` from the box tensor product `P ⊠ Q` to `P ⊠ Q'`
-(`TauCeti.TypeDAStructure.boxTypeDA`). This is the action of `P ⊠ –` on homomorphisms in the
-second factor; the first factor is `TauCeti.LowDimTopology.Bordered.TypeDA.Box.Hom`. Restricted to
-the box tensor products over the idempotents `P ⊠_I Q`
-(`TauCeti.TypeDAStructure.boxTensorTypeDA`), these maps send identities to identities, homotopies
-to homotopies and composites to composites up to homotopy, so a homotopy equivalence from `Q` to
-`Q'` induces one from `P ⊠_I Q` to `P ⊠_I Q'`.
+For type DA bimodules $`{}^B P_A`, $`{}^A Q_C` and $`{}^A Q'_C` over a ring of characteristic two,
+the operations of $`P` vanishing from some arity on, a homomorphism $`g : Q \to Q'`
+({name}`TauCeti.TypeDAHom`) induces a homomorphism $`P \boxtimes g` from the box tensor product
+$`P \boxtimes Q` to $`P \boxtimes Q'` ({name}`TauCeti.TypeDAStructure.boxTypeDA`). This is the
+action of $`P \boxtimes -` on homomorphisms in the second factor; the first factor is
+{module -checked}`TauCeti.LowDimTopology.Bordered.TypeDA.Box.Hom`. Restricted to the box tensor
+products over the idempotents $`P \boxtimes_I Q` ({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`),
+these maps send identities to identities, homotopies to homotopies and composites to composites up
+to homotopy, so a homotopy equivalence from $`Q` to $`Q'` induces one from $`P \boxtimes_I Q` to
+$`P \boxtimes_I Q'`.
 
-* **Boxing a mapping cone.** The mapping cone of `g` (`TauCeti.TypeDAHom.cone`) is the type `DA`
-  bimodule on `Z ⊕ Z'` with the coefficient matrices `fromBlocks δₙ gₙ 0 δ'ₙ`, so its block matrix
-  has the blocks of `Q` and `Q'` on the diagonal, those of `g` in the corner and none from `Z'` to
-  `Z` (`TauCeti.TypeDAHom.blockMatrix_cone_inl_inl` and its companions). The coefficients of
-  `P ⊠ cone g`, on the generators `Y × (Z ⊕ Z')`, are sums over paths of generators of the cone
-  (`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`). A path can never return from `Z'` to `Z`, so
-  the paths from `Z` to `Z` stay in `Z`, those from `Z'` to `Z'` stay in `Z'`, and there are none
-  from `Z'` to `Z`: the diagonal blocks of `P ⊠ cone g` are `P ⊠ Q` and `P ⊠ Q'`, and its lower
-  corner vanishes (`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inl_inl`,
-  `TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inr_inr`,
-  `TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inr_inl`).
-* **The homomorphism `P ⊠ g`** (`TauCeti.TypeDAStructure.boxTypeDAHom`) is therefore the corner of
-  `P ⊠ cone g`, a homomorphism by `TauCeti.TypeDAHom.ofCorner`, and `P ⊠ cone g` is, up to the
-  relabelling `Y × (Z ⊕ Z') ≃ (Y × Z) ⊕ (Y × Z')`, the mapping cone of `P ⊠ g`
-  (`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_eq_cone_coeff`). Its coefficient from `(y, z)` to
-  `(y', z')` is the sum, over the cuts of `c₁, …, cₙ` into consecutive blocks and the paths of
-  generators of the cone from `z` to `z'` along them, of the operation of `P` on the entries of
-  the block matrix of the cone (`TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`). Only the
-  paths crossing from `Z` to `Z'` in exactly one step contribute: at that step the operation of
-  `P` reads a coefficient of `g`, and elsewhere coefficients of `Q` and `Q'`. This is the
-  formula `δ¹_{k+1}(y, δ_Q, …, δ_Q, g, δ_{Q'}, …, δ_{Q'})` of Lipshitz, Ozsváth and Thurston.
-* **Sums.** Since the operations of `P` are multilinear and only one input of each contributing
-  term involves `g`, `P ⊠ (g₁ + g₂) = P ⊠ g₁ + P ⊠ g₂`
-  (`TauCeti.TypeDAStructure.boxTypeDAHom_add`) and `P ⊠ 0 = 0`
-  (`TauCeti.TypeDAStructure.boxTypeDAHom_zero`).
-* **The identity.** If `P` is strictly unital (`TauCeti.TypeDAStructure.IsStrictlyUnital`) and the
-  idempotents `ιA s` are idempotent cycles, `P ⊠ id` is the diagonal matrix of the idempotents
-  `ιB (idem y)` on the generators `(y, z)` with `idemA y = idem z`, and zero on the others
-  (`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTypeDAHom_id_coeff_apply`): the identity has only
-  the coefficient `ιA (idem z)` of length zero, an operation of `P` with an idempotent input
-  vanishes unless it is `δ¹₂`, and `δ¹₂(y, ιA s)` is `ιB (idem y) ⊗ y` or zero. So `P ⊠ id` is the
-  identity on the generators with matching idempotents, which span the box tensor product
-  `P ⊠_I Q` over the idempotents (`TauCeti.TypeDAStructure.boxTensorTypeDA`), and zero on the
-  others, as for type `D` structures
-  (`TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply`).
-* **Levels.** The coefficients of the mapping cone of `g` never lower the level `Sum.isRight` of
-  its generators. For a type `DA` bimodule `D` whose coefficients never lower a level `ℓ`, those of
-  `P ⊠ D` never lower it either (`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_zero_of_lt`), and
-  between two generators they only see the generators of `D` whose levels lie in between
-  (`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_boxTypeDACoeff_of_restrict`), both in
-  `TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDA`. This reads off the blocks of `P ⊠ cone g`
-  above, and those of the mapping cones of homomorphisms between mapping cones below.
-* **Over the idempotents.** When `P` is compatible with right idempotents and the idempotents of
-  `A` are orthogonal, the generators of `P ⊠_I cone f` are those of `P ⊠_I Q` and of `P ⊠_I Q'`,
-  and the corner of `P ⊠_I cone f` is the homomorphism `P ⊠_I f`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDAHom`), the restriction of `P ⊠ f`. It is additive, and
-  `P ⊠_I id = id` (`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`).
-* **Homotopies.** A homotopy `H` between `f` and `g` is the homomorphism `(id, h)` from `Q` to the
-  mapping cone of `f + g` (`TauCeti.TypeDAHom.Homotopy.toConeHom`). The generators of `Q` and of
-  the copy of `Q` in `cone (f + g)` span an interval of levels of the mapping cone of `(id, h)`,
-  on which it is the mapping cone of the identity; so the columns of `P ⊠_I (id, h)` on
-  `P ⊠_I Q` are those of `P ⊠_I id`, the identity. Its relation on the columns of `P ⊠_I Q'`
-  (`TauCeti.TypeDAStructure.morphismDifferential_apply_inr`) then says that these columns form a
-  homotopy `P ⊠_I H` between `P ⊠_I f` and `P ⊠_I g`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`).
-* **Composites.** For `f : Q → Q'` and `g : Q' → Q''`, the homomorphism
-  `fromBlocks (g ∘ f) 0 0 g` from the mapping cone of `f` to that of the identity of `Q''`
-  (`TauCeti.TypeDAHom.compConeHom`) induces `P ⊠_I` of it, whose diagonal blocks are
-  `P ⊠_I (g ∘ f)` and `P ⊠_I g`, read off through intervals of levels of its mapping cone. Its
-  corner does not vanish: it feeds the outputs of `f` and `g` to `P` in two different inputs. The
-  relation in the corner (`TauCeti.TypeDAStructure.morphismDifferential_apply_inl_inr`)
-  says that this corner is a homotopy between `(P ⊠_I g) ∘ (P ⊠_I f)` and `P ⊠_I (g ∘ f)`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`). Unlike the first factor, which sees
-  composites exactly, the second factor sees them only up to this homotopy.
-* **Homotopy invariance.** For a homotopy between `g ∘ f` and the identity of `Q`, composing the
-  homotopy above with `P ⊠_I` of it shows that `(P ⊠_I g) ∘ (P ⊠_I f)` is homotopic to the identity
-  of `P ⊠_I Q` (`TauCeti.TypeDAStructure.nonempty_homotopy_comp_boxTensorTypeDAHom_id`).
+* *Boxing a mapping cone.* The mapping cone of $`g` ({name}`TauCeti.TypeDAHom.cone`) is the type
+  DA bimodule on $`Z \oplus Z'` with the coefficient matrices
+  $`\operatorname{fromBlocks}(\delta_n, g_n, 0, \delta'_n)`, so its block matrix has the blocks of
+  $`Q` and $`Q'` on the diagonal, those of $`g` in the corner and none from $`Z'` to $`Z`
+  ({forward}`TauCeti.TypeDAHom.blockMatrix_cone_inl_inl` and its companions). The coefficients of
+  $`P \boxtimes \operatorname{cone}(g)`, on the generators $`Y \times (Z \oplus Z')`, are sums over
+  paths of generators of the cone ({name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`). A path
+  can never return from $`Z'` to $`Z`, so the paths from $`Z` to $`Z` stay in $`Z`, those from $`Z'`
+  to $`Z'` stay in $`Z'`, and there are none from $`Z'` to $`Z`: the diagonal blocks of
+  $`P \boxtimes \operatorname{cone}(g)` are $`P \boxtimes Q` and $`P \boxtimes Q'`, and its lower
+  corner vanishes ({forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inl_inl`,
+  {forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inr_inr`,
+  {forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_inr_inl`).
+* *The homomorphism $`P \boxtimes g`* ({forward}`TauCeti.TypeDAStructure.boxTypeDAHom`) is therefore
+  the corner of $`P \boxtimes \operatorname{cone}(g)`, a homomorphism by
+  {name}`TauCeti.TypeDAHom.ofCorner`, and $`P \boxtimes \operatorname{cone}(g)` is, up to the
+  relabelling $`Y \times (Z \oplus Z') \simeq (Y \times Z) \oplus (Y \times Z')`, the mapping cone
+  of $`P \boxtimes g` ({forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_eq_cone_coeff`). Its
+  coefficient from $`(y, z)` to $`(y', z')` is the sum, over the cuts of $`c_1, \ldots, c_n` into
+  consecutive blocks and the paths of generators of the cone from $`z` to $`z'` along them, of the
+  operation of $`P` on the entries of the block matrix of the cone
+  ({forward}`TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`). Only the paths crossing from $`Z`
+  to $`Z'` in exactly one step contribute: at that step the operation of $`P` reads a coefficient of
+  $`g`, and elsewhere coefficients of $`Q` and $`Q'`. This is the formula
+  $`\delta^1_{k+1}(y, \delta_Q, \ldots, \delta_Q, g, \delta_{Q'}, \ldots, \delta_{Q'})` of Lipshitz,
+  Ozsváth and Thurston.
+* *Sums.* Since the operations of $`P` are multilinear and only one input of each contributing
+  term involves $`g`, $`P \boxtimes (g_1 + g_2) = P \boxtimes g_1 + P \boxtimes g_2`
+  ({forward}`TauCeti.TypeDAStructure.boxTypeDAHom_add`) and $`P \boxtimes 0 = 0`
+  ({forward}`TauCeti.TypeDAStructure.boxTypeDAHom_zero`).
+* *The identity.* If $`P` is strictly unital ({name}`TauCeti.TypeDAStructure.IsStrictlyUnital`) and
+  the idempotents $`\iota_A(s)` are idempotent cycles, $`P \boxtimes id` is the diagonal matrix of
+  the idempotents $`\iota_B(\operatorname{idem}(y))` on the generators $`(y, z)` with
+  $`\operatorname{idemA}(y) = \operatorname{idem}(z)`, and zero on the others
+  ({forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTypeDAHom_id_coeff_apply`): the identity
+  has only the coefficient $`\iota_A(\operatorname{idem}(z))` of length zero, an operation of $`P`
+  with an idempotent input vanishes unless it is $`\delta^1_2`, and $`\delta^1_2(y, \iota_A(s))` is
+  $`\iota_B(\operatorname{idem}(y)) \otimes y` or zero. So $`P \boxtimes id` is the identity on the
+  generators with matching idempotents, which span the box tensor product $`P \boxtimes_I Q` over
+  the idempotents ({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`), and zero on the others, as for
+  type $`D` structures
+  ({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Invariance")}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply`).
+* *Levels.* The coefficients of the mapping cone of $`g` never lower the level {name}`Sum.isRight`
+  of its generators. For a type DA bimodule $`D` whose coefficients never lower a level
+  $`\mathcal{l}`, those of $`P \boxtimes D` never lower it either
+  ({name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_zero_of_lt`), and between two generators they
+  only see the generators of $`D` whose levels lie in between
+  ({name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_boxTypeDACoeff_of_restrict`), both in
+  {module}`TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDA`. This reads off the blocks of
+  $`P \boxtimes \operatorname{cone}(g)` above, and those of the mapping cones of homomorphisms
+  between mapping cones below.
+* *Over the idempotents.* When $`P` is compatible with right idempotents and the idempotents of $`A`
+  are orthogonal, the generators of $`P \boxtimes_I \operatorname{cone}(f)` are those of
+  $`P \boxtimes_I Q` and of $`P \boxtimes_I Q'`, and the corner of
+  $`P \boxtimes_I \operatorname{cone}(f)` is the homomorphism $`P \boxtimes_I f`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom`), the restriction of $`P \boxtimes f`. It
+  is additive, and $`P \boxtimes_I \operatorname{id} = \operatorname{id}`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`).
+* *Homotopies.* A homotopy $`H` between $`f` and $`g` is the homomorphism $`(\operatorname{id}, h)`
+  from $`Q` to the mapping cone of $`f + g` ({name}`TauCeti.TypeDAHom.Homotopy.toConeHom`). The
+  generators of $`Q` and of the copy of $`Q` in $`\operatorname{cone}(f + g)` span an interval of
+  levels of the mapping cone of $`(\operatorname{id}, h)`, on which it is the mapping cone of the
+  identity; so the columns of $`P \boxtimes_I (\operatorname{id}, h)` on $`P \boxtimes_I Q` are
+  those of $`P \boxtimes_I \operatorname{id}`, the identity. Its relation on the columns of
+  $`P \boxtimes_I Q'` ({name}`TauCeti.TypeDAStructure.morphismDifferential_apply_inr`) then says
+  that these columns form a homotopy $`P \boxtimes_I H` between $`P \boxtimes_I f` and
+  $`P \boxtimes_I g` ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`).
+* *Composites.* For $`f : Q \to Q'` and $`g : Q' \to Q''`, the homomorphism
+  $`\operatorname{fromBlocks}(g \circ f, 0, 0, g)` from the mapping cone of $`f` to that of the
+  identity of $`Q''` ({name}`TauCeti.TypeDAHom.compConeHom`) induces $`P \boxtimes_I` of it, whose
+  diagonal blocks are $`P \boxtimes_I (g \circ f)` and $`P \boxtimes_I g`, read off through
+  intervals of levels of its mapping cone. Its corner does not vanish: it feeds the outputs of $`f`
+  and $`g` to $`P` in two different inputs. The relation in the corner
+  ({name}`TauCeti.TypeDAStructure.morphismDifferential_apply_inl_inr`) says that this corner is a
+  homotopy between $`(P \boxtimes_I g) \circ (P \boxtimes_I f)` and $`P \boxtimes_I (g \circ f)`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`). Unlike the first factor,
+  which sees composites exactly, the second factor sees them only up to this homotopy.
+* *Homotopy invariance.* For a homotopy between $`g \circ f` and the identity of $`Q`, composing the
+  homotopy above with $`P \boxtimes_I` of it shows that $`(P \boxtimes_I g) \circ (P \boxtimes_I f)`
+  is homotopic to the identity of $`P \boxtimes_I Q`
+  ({forward}`TauCeti.TypeDAStructure.nonempty_homotopy_comp_boxTensorTypeDAHom_id`).
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.boxTypeDAHom`: the homomorphism `P ⊠ g` from `P ⊠ Q` to `P ⊠ Q'`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDAHom`: its restriction `P ⊠_I f` over the idempotents.
-* `TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`: the homotopy `P ⊠_I H` between `P ⊠_I f` and
-  `P ⊠_I g`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`: the homotopy between
-  `(P ⊠_I g) ∘ (P ⊠_I f)` and `P ⊠_I (g ∘ f)`.
+* {forward}`TauCeti.TypeDAStructure.boxTypeDAHom`: the homomorphism $`P \boxtimes g` from
+  $`P \boxtimes Q` to $`P \boxtimes Q'`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom`: its restriction $`P \boxtimes_I f` over the
+  idempotents.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`: the homotopy $`P \boxtimes_I H`
+  between $`P \boxtimes_I f` and $`P \boxtimes_I g`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`: the homotopy between
+  $`(P \boxtimes_I g) \circ (P \boxtimes_I f)` and $`P \boxtimes_I (g \circ f)`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.boxTypeDACoeff_cone_eq_cone_coeff`: `P ⊠ cone g` is the mapping cone of
-  `P ⊠ g`.
-* `TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`: the coefficients of `P ⊠ g` as sums over
-  cuts and paths.
-* `TauCeti.TypeDAStructure.boxTypeDAHom_add`, `TauCeti.TypeDAStructure.boxTypeDAHom_zero` and
-  `TauCeti.TypeDAStructure.boxTensorTypeDAHom_add`: `P ⊠ –` and `P ⊠_I –` are additive.
-* `TauCeti.TypeDAStructure.IsStrictlyUnital.boxTypeDAHom_id_coeff_apply` and
-  `TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`: `P ⊠ id` for strictly unital `P`, and
-  `P ⊠_I id = id`.
-* `TauCeti.TypeDAStructure.nonempty_homotopy_comp_boxTensorTypeDAHom_id`: homotopy invariance of
-  `P ⊠_I Q` in `Q`.
+* {forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_cone_eq_cone_coeff`:
+  $`P \boxtimes \operatorname{cone}(g)` is the mapping cone of $`P \boxtimes g`.
+* {forward}`TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`: the coefficients of $`P \boxtimes g`
+  as sums over cuts and paths.
+* {forward}`TauCeti.TypeDAStructure.boxTypeDAHom_add`,
+  {forward}`TauCeti.TypeDAStructure.boxTypeDAHom_zero` and
+  {forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_add`: $`P \boxtimes -` and $`P \boxtimes_I -`
+  are additive.
+* {forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTypeDAHom_id_coeff_apply` and
+  {forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`: $`P \boxtimes id` for strictly unital
+  $`P`, and $`P \boxtimes_I \operatorname{id} = \operatorname{id}`.
+* {forward}`TauCeti.TypeDAStructure.nonempty_homotopy_comp_boxTensorTypeDAHom_id`: homotopy
+  invariance of $`P \boxtimes_I Q` in $`Q`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `DA` bimodules, the maps and homotopies they induce, and their
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type DA bimodules, the maps and homotopies they induce, and their
   homotopy invariance).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
   Chapter 2 (functoriality of the box tensor product up to homotopy).
 -/
 
@@ -144,32 +166,33 @@ variable [Fintype Z] [Fintype Z'] {Q : TypeDAStructure dC dA ιA Z}
   {Q' : TypeDAStructure dC dA ιA Z'} (g : TypeDAHom Q Q') {n : ℕ} (c : Fin n → C)
   (x x' : Fin (n + 1))
 
-/-- The block matrix of the mapping cone of `g` has the block matrix of `Q` on the generators of
-`Q`. -/
+/-- The block matrix of the mapping cone of {lean}`g` has the block matrix of {lean}`Q` on the
+generators of {lean}`Q`. -/
 @[simp]
 theorem blockMatrix_cone_inl_inl (z z₁ : Z) :
     g.cone.blockMatrix c x x' (.inl z) (.inl z₁) = Q.blockMatrix c x x' z z₁ := by
   simp only [TypeDAStructure.blockMatrix_apply]
   split_ifs <;> simp
 
-/-- The block matrix of the mapping cone of `g` has the block matrix of `Q'` on the generators of
-`Q'`. -/
+/-- The block matrix of the mapping cone of {lean}`g` has the block matrix of {lean}`Q'` on the
+generators of {lean}`Q'`. -/
 @[simp]
 theorem blockMatrix_cone_inr_inr (z' z₁' : Z') :
     g.cone.blockMatrix c x x' (.inr z') (.inr z₁') = Q'.blockMatrix c x x' z' z₁' := by
   simp only [TypeDAStructure.blockMatrix_apply]
   split_ifs <;> simp
 
-/-- The block matrix of the mapping cone of `g` has no entries from the generators of `Q'` to
-those of `Q`. -/
+/-- The block matrix of the mapping cone of {lean}`g` has no entries from the generators of
+{lean}`Q'` to those of {lean}`Q`. -/
 @[simp]
 theorem blockMatrix_cone_inr_inl (z' : Z') (z : Z) :
     g.cone.blockMatrix c x x' (.inr z') (.inl z) = 0 := by
   simp only [TypeDAStructure.blockMatrix_apply]
   split_ifs <;> simp
 
-/-- The block matrix of the mapping cone of `g`, from the generators of `Q` to those of `Q'`: the
-coefficients of `g` on the blocks of inputs on and above the diagonal, and zero below it. -/
+/-- The block matrix of the mapping cone of {lean}`g`, from the generators of {lean}`Q` to those of
+{lean}`Q'`: the coefficients of {lean}`g` on the blocks of inputs on and above the diagonal, and
+zero below it. -/
 theorem blockMatrix_cone_inl_inr (z : Z) (z' : Z') :
     g.cone.blockMatrix c x x' (.inl z) (.inr z') = if h : (x : ℕ) ≤ x' then
       g.coeff ((x' : ℕ) - x) (fun l => c ⟨x + l, by have := x'.isLt; have := l.isLt; omega⟩) z z'
@@ -177,21 +200,21 @@ theorem blockMatrix_cone_inl_inr (z : Z) (z' : Z') :
   simp only [TypeDAStructure.blockMatrix_apply]
   split_ifs <;> simp
 
-/-- The coefficients of the mapping cone of `g` do not lower the level `Sum.isRight`: there are
-none from the generators of `Q'` to those of `Q`. -/
+/-- The coefficients of the mapping cone of {lean}`g` do not lower the level {name}`Sum.isRight`:
+there are none from the generators of {lean}`Q'` to those of {lean}`Q`. -/
 private theorem cone_coeff_eq_zero_of_isRight_lt {u v : Z ⊕ Z'} (h : v.isRight < u.isRight) :
     g.cone.coeff n c u v = 0 := by
   rcases u with u | u <;> rcases v with v | v <;> simp_all [Bool.lt_iff]
 
-/-- Off the corner from `Z` to `Z'`, the block matrix of the mapping cone of `g` does not depend
-on `g`. -/
+/-- Off the corner from {lean}`Z` to {lean}`Z'`, the block matrix of the mapping cone of $`g` does
+not depend on $`g`. -/
 private theorem blockMatrix_cone_eq_of_not {g₁ g₂ : TypeDAHom Q Q'} {n : ℕ} (c : Fin n → C)
     (x x' : Fin (n + 1)) {u v : Z ⊕ Z'} (h : ¬(u.isLeft ∧ v.isRight)) :
     g₁.cone.blockMatrix c x x' u v = g₂.cone.blockMatrix c x x' u v := by
   rcases u with u | u <;> rcases v with v | v <;> simp_all
 
-/-- In the corner from `Z` to `Z'`, the block matrix of the mapping cone is additive in the
-homomorphism. -/
+/-- In the corner from {lean}`Z` to {lean}`Z'`, the block matrix of the mapping cone is additive in
+the homomorphism. -/
 private theorem blockMatrix_cone_add_of {g₁ g₂ : TypeDAHom Q Q'} {n : ℕ} (c : Fin n → C)
     (x x' : Fin (n + 1)) {u v : Z ⊕ Z'} (h : u.isLeft ∧ v.isRight) :
     (g₁ + g₂).cone.blockMatrix c x x' u v =
@@ -208,8 +231,8 @@ section IdentityBlock
 variable [Fintype Z] [DecidableEq Z] [CharP R 2] (Q : TypeDAStructure dC dA ιA Z)
   (hι : ∀ s, IsIdempotentElem (ιA s)) (hdι : ∀ s, dA (ιA s) = 0)
 
-/-- The block matrix of the mapping cone of the identity, from the generators of the source to
-those of the target, has entries `0` or an idempotent `ιA s`: the identity has only the diagonal
+/-- The block matrix of the mapping cone of the identity, from the generators of the source to those
+of the target, has entries $`0` or an idempotent $`\iota_A(s)`: the identity has only the diagonal
 coefficient of length zero. -/
 private theorem blockMatrix_cone_id_inl_inr_eq_zero_or {n : ℕ} (c : Fin n → C)
     (x x' : Fin (n + 1)) (z z' : Z) :
@@ -241,9 +264,10 @@ variable [Fintype Y] [DecidableEq Y] [Fintype Z] [DecidableEq Z] [Fintype Z'] [D
 section ConeBlocks
 
 include hP in
-/-- **The block of `P ⊠ cone g` on the generators of `P ⊠ Q` is `P ⊠ Q`**: a path of generators of
-the cone from `Z` to `Z` either stays in `Z` or steps back from `Z'` to `Z`, where the block matrix
-of the cone vanishes. -/
+/-- *The block of $`P \boxtimes \operatorname{cone}(g)` on the generators of $`P \boxtimes Q` is
+$`P \boxtimes Q`*: a path of generators of the cone from {lean}`Z` to {lean}`Z` either stays in
+{lean}`Z` or steps back from {lean}`Z'` to {lean}`Z`, where the block matrix of the cone vanishes.
+-/
 theorem boxTypeDACoeff_cone_inl_inl (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z z₁ : Z) :
     P.boxTypeDACoeff g.cone hdB n c (y, .inl z) (y₁, .inl z₁) =
       P.boxTypeDACoeff Q hdB n c (y, z) (y₁, z₁) :=
@@ -253,9 +277,10 @@ theorem boxTypeDACoeff_cone_inl_inl (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z 
     (by rintro (v | v) _ h; exacts [⟨v, rfl⟩, by simp [Bool.le_iff_imp] at h])
 
 include hP in
-/-- **The block of `P ⊠ cone g` on the generators of `P ⊠ Q'` is `P ⊠ Q'`**: a path of generators
-of the cone from `Z'` to `Z'` either stays in `Z'` or steps back from `Z'` to `Z`, where the block
-matrix of the cone vanishes. -/
+/-- *The block of $`P \boxtimes \operatorname{cone}(g)` on the generators of $`P \boxtimes Q'` is
+$`P \boxtimes Q'`*: a path of generators of the cone from {lean}`Z'` to {lean}`Z'` either stays in
+{lean}`Z'` or steps back from {lean}`Z'` to {lean}`Z`, where the block matrix of the cone vanishes.
+-/
 theorem boxTypeDACoeff_cone_inr_inr (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z' z₁' : Z') :
     P.boxTypeDACoeff g.cone hdB n c (y, .inr z') (y₁, .inr z₁') =
       P.boxTypeDACoeff Q' hdB n c (y, z') (y₁, z₁') :=
@@ -265,9 +290,9 @@ theorem boxTypeDACoeff_cone_inr_inr (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z'
     (by rintro (v | v) h _; exacts [by simp [Bool.le_iff_imp] at h, ⟨v, rfl⟩])
 
 include hP in
-/-- **`P ⊠ cone g` has no coefficients from the generators of `P ⊠ Q'` to those of `P ⊠ Q`**: a
-path of generators of the cone from `Z'` to `Z` steps back from `Z'` to `Z`, where the block matrix
-of the cone vanishes. -/
+/-- *$`P \boxtimes \operatorname{cone}(g)` has no coefficients from the generators of
+$`P \boxtimes Q'` to those of $`P \boxtimes Q`*: a path of generators of the cone from {lean}`Z'` to
+{lean}`Z` steps back from {lean}`Z'` to {lean}`Z`, where the block matrix of the cone vanishes. -/
 theorem boxTypeDACoeff_cone_inr_inl (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z' : Z') (z₁ : Z) :
     P.boxTypeDACoeff g.cone hdB n c (y, .inr z') (y₁, .inl z₁) = 0 :=
   P.boxTypeDACoeff_eq_zero_of_lt hdB Sum.isRight
@@ -275,30 +300,31 @@ theorem boxTypeDACoeff_cone_inr_inl (n : ℕ) (c : Fin n → C) (y y₁ : Y) (z'
 
 end ConeBlocks
 
-/-! ### The homomorphism `P ⊠ g` -/
+/-! ### The homomorphism $`P \boxtimes g` -/
 
 section Hom
 
-/-- **The homomorphism `P ⊠ g` induced on box tensor products of type `DA` bimodules** by a
-homomorphism `g : Q → Q'` in the second factor, from `P ⊠ Q` to `P ⊠ Q'`, for `P` with operations
-vanishing from some arity on. It is the corner of the box tensor product of `P` with the mapping
-cone of `g`, whose diagonal blocks are `P ⊠ Q` and `P ⊠ Q'`; its coefficients are the sums over
-cuts and paths of `TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`. -/
+/-- *The homomorphism $`P \boxtimes g` induced on box tensor products of type DA bimodules* by a
+homomorphism $`g : Q \to Q'` in the second factor, from $`P \boxtimes Q` to $`P \boxtimes Q'`, for
+{lean}`P` with operations vanishing from some arity on. It is the corner of the box tensor product
+of {lean}`P` with the mapping cone of {lean}`g`, whose diagonal blocks are $`P \boxtimes Q` and
+$`P \boxtimes Q'`; its coefficients are the sums over cuts and paths of
+{forward}`TauCeti.TypeDAStructure.boxTypeDAHom_coeff_eq_sum`. -/
 noncomputable def boxTypeDAHom : TypeDAHom (P.boxTypeDA Q hdB hP) (P.boxTypeDA Q' hdB hP) :=
   TypeDAHom.ofCorner (P.boxTypeDA g.cone hdB hP) (Equiv.prodSumDistrib Y Z Z').symm
     (fun _ => by simp) (fun _ => by simp)
     (fun n c p p₁ => by simpa using P.boxTypeDACoeff_cone_inl_inl hdB hP g n c p.1 p₁.1 p.2 p₁.2)
     (fun n c p p₁ => by simpa using P.boxTypeDACoeff_cone_inr_inr hdB hP g n c p.1 p₁.1 p.2 p₁.2)
 
-/-- The coefficients of `P ⊠ g` are the corner of `P ⊠ cone g`. -/
+/-- The coefficients of $`P \boxtimes g` are the corner of $`P \boxtimes \operatorname{cone}(g)`. -/
 theorem boxTypeDAHom_coeff_apply (n : ℕ) (c : Fin n → C) (p : Y × Z) (q : Y × Z') :
     (P.boxTypeDAHom hdB hP g).coeff n c p q =
       P.boxTypeDACoeff g.cone hdB n c (p.1, .inl p.2) (q.1, .inr q.2) := by
   simp [boxTypeDAHom]
 
-/-- **`P ⊠ cone g` is the mapping cone of `P ⊠ g`**, up to the relabelling
-`(Y × Z) ⊕ (Y × Z') ≃ Y × (Z ⊕ Z')` of the generators: boxing with `P` commutes with mapping
-cones. -/
+/-- *$`P \boxtimes \operatorname{cone}(g)` is the mapping cone of $`P \boxtimes g`*, up to the
+relabelling $`(Y \times Z) \oplus (Y \times Z') \simeq Y \times (Z \oplus Z')` of the generators:
+boxing with {lean}`P` commutes with mapping cones. -/
 theorem boxTypeDACoeff_cone_eq_cone_coeff (n : ℕ) (c : Fin n → C) (i j : (Y × Z) ⊕ (Y × Z')) :
     P.boxTypeDACoeff g.cone hdB n c ((Equiv.prodSumDistrib Y Z Z').symm i)
         ((Equiv.prodSumDistrib Y Z Z').symm j) =
@@ -309,14 +335,16 @@ theorem boxTypeDACoeff_cone_eq_cone_coeff (n : ℕ) (c : Fin n → C) (i j : (Y 
   · simpa using P.boxTypeDACoeff_cone_inr_inl hdB hP g n c y y₁ z' z₁
   · simpa using P.boxTypeDACoeff_cone_inr_inr hdB hP g n c y y₁ z' z₁'
 
-/-- **The coefficients of `P ⊠ g` as sums over cuts and paths.** If the operations of `P` vanish
-from arity `K` on, the coefficient of `P ⊠ g` on `c₁, …, cₙ` from `(y, z)` to `(y', z')` is the
-sum, over the lengths `k < K`, the paths `0 = x₀ → x₁ → ⋯ → x_k = n` and the paths
-`inl z = w₀ → w₁ → ⋯ → w_k = inr z'` of generators of the mapping cone of `g`, of the entry from
-`y` to `y'` of `δ_k` of `P` on the entries from `wₜ` to `wₜ₊₁` of the block matrix of the cone from
-`xₜ` to `xₜ₊₁`. Only the paths crossing from `Z` to `Z'` in exactly one step contribute, the
-block matrix of the cone giving a coefficient of `g` at that step and coefficients of `Q` and `Q'`
-before and after it (`TauCeti.TypeDAHom.blockMatrix_cone_inl_inl` and its companions). -/
+/-- *The coefficients of $`P \boxtimes g` as sums over cuts and paths.* If the operations of
+{lean}`P` vanish from arity {lean}`K` on, the coefficient of $`P \boxtimes g` on $`c_1, \ldots, c_n`
+from $`(y, z)` to $`(y', z')` is the sum, over the lengths $`k < K`, the paths
+$`0 = x_0 \to x_1 \to \cdots \to x_k = n` and the paths
+$`\operatorname{inl}(z) = w_0 \to w_1 \to \cdots \to w_k = \operatorname{inr}(z')` of generators of
+the mapping cone of {lean}`g`, of the entry from $`y` to $`y'` of $`\delta_k` of {lean}`P` on the
+entries from $`w_t` to $`w_{t+1}` of the block matrix of the cone from $`x_t` to $`x_{t+1}`. Only
+the paths crossing from {lean}`Z` to {lean}`Z'` in exactly one step contribute, the block matrix of
+the cone giving a coefficient of {lean}`g` at that step and coefficients of {lean}`Q` and {lean}`Q'`
+before and after it ({name}`TauCeti.TypeDAHom.blockMatrix_cone_inl_inl` and its companions). -/
 theorem boxTypeDAHom_coeff_eq_sum {K : ℕ} (hK : ∀ k, K ≤ k → P.coeff k = 0) (n : ℕ)
     (c : Fin n → C) (p : Y × Z) (q : Y × Z') :
     (P.boxTypeDAHom hdB hP g).coeff n c p q =
@@ -335,10 +363,10 @@ end Hom
 section Add
 
 omit [DecidableEq Y] [DecidableEq Z] [DecidableEq Z'] [CharP R 2] in
-/-- Along a path of generators of mapping cones from `Z` to `Z'`, the operation of `P` on the
-entries of the block matrix is additive in the homomorphism: either the path steps back from `Z'`
-to `Z` and all three operations vanish, or it crosses from `Z` to `Z'` in exactly one step, the
-only input that depends on the homomorphism. -/
+/-- Along a path of generators of mapping cones from {lean}`Z` to {lean}`Z'`, the operation of
+{lean}`P` on the entries of the block matrix is additive in the homomorphism: either the path steps
+back from {lean}`Z'` to {lean}`Z` and all three operations vanish, or it crosses from {lean}`Z` to
+{lean}`Z'` in exactly one step, the only input that depends on the homomorphism. -/
 private theorem coeff_blockMatrix_cone_add (g₁ g₂ : TypeDAHom Q Q') {n k : ℕ} (c : Fin n → C)
     (x : Fin (k + 1) → Fin (n + 1)) (w : Fin (k + 1) → Z ⊕ Z') (h₀ : (w 0).isLeft)
     (hk : (w (Fin.last k)).isRight) :
@@ -387,7 +415,8 @@ private theorem coeff_blockMatrix_cone_add (g₁ g₂ : TypeDAHom Q Q') {n k : �
   rw [hsum, h₂, MultilinearMap.map_update_add, Function.update_eq_self]
 
 include hP in
-/-- **`P ⊠ –` is additive**: `P ⊠ (g₁ + g₂) = P ⊠ g₁ + P ⊠ g₂`. -/
+/-- *$`P \boxtimes -` is additive*: $`P \boxtimes (g_1 + g_2) = P \boxtimes g_1 + P \boxtimes g_2`.
+-/
 @[simp]
 theorem boxTypeDAHom_add (g₁ g₂ : TypeDAHom Q Q') :
     P.boxTypeDAHom hdB hP (g₁ + g₂) = P.boxTypeDAHom hdB hP g₁ + P.boxTypeDAHom hdB hP g₂ := by
@@ -407,8 +436,8 @@ theorem boxTypeDAHom_add (g₁ g₂ : TypeDAHom Q Q') :
   · rw [add_zero]
 
 include hP in
-/-- **`P ⊠ 0 = 0`**: along each path of generators of the mapping cone of `0` from `Z` to `Z'`,
-the block matrix vanishes at a step crossing from `Z` to `Z'`. -/
+/-- *$`P \boxtimes 0 = 0`*: along each path of generators of the mapping cone of $`0` from {lean}`Z`
+to {lean}`Z'`, the block matrix vanishes at a step crossing from {lean}`Z` to {lean}`Z'`. -/
 @[simp]
 theorem boxTypeDAHom_zero : P.boxTypeDAHom hdB hP (0 : TypeDAHom Q Q') = 0 := by
   obtain ⟨K, hK⟩ := hP
@@ -435,13 +464,15 @@ variable [DecidableEq T] {idemA : Y → T} (hι : ∀ s, IsIdempotentElem (ιA s
   (hdι : ∀ s, dA (ιA s) = 0)
 
 include hP in
-/-- **`P ⊠ id` for a strictly unital bimodule.** If `P` is strictly unital with right idempotents
-`idemA` and the idempotents `ιA s` are idempotent cycles, the coefficient of `P ⊠ id` on
-`c₁, …, cₙ` from `(y, z)` to `(y', z')` is `ιB (idem y)` when `n = 0`, the two generators agree
-and `idemA y = idem z`, and `0` otherwise. A path of generators of the mapping cone of the identity
-crosses to the target in a step whose entry is `0` or an idempotent `ιA s`, which the operations
-`δ¹_{k+1}` of `P` with `k ≥ 2` annihilate; only the single step through `δ¹₂(y, ιA (idem z))`
-survives. So `P ⊠ id` is the identity on the generators with matching idempotents. -/
+/-- *$`P \boxtimes id` for a strictly unital bimodule.* If {lean}`P` is strictly unital with right
+idempotents {lean}`idemA` and the idempotents $`\iota_A(s)` are idempotent cycles, the coefficient
+of $`P \boxtimes id` on $`c_1, \ldots, c_n` from $`(y, z)` to $`(y', z')` is
+$`\iota_B(\operatorname{idem}(y))` when $`n = 0`, the two generators agree and
+$`\operatorname{idemA}(y) = \operatorname{idem}(z)`, and $`0` otherwise. A path of generators of the
+mapping cone of the identity crosses to the target in a step whose entry is $`0` or an idempotent
+$`\iota_A(s)`, which the operations $`\delta^1_{k+1}` of {lean}`P` with $`k \ge 2` annihilate; only
+the single step through $`\delta^1_2(y, \iota_A(\operatorname{idem}(z)))` survives. So
+$`P \boxtimes id` is the identity on the generators with matching idempotents. -/
 theorem IsStrictlyUnital.boxTypeDAHom_id_coeff_apply (hPu : P.IsStrictlyUnital ιA idemA) (n : ℕ)
     (c : Fin n → C) (p q : Y × Z) :
     (P.boxTypeDAHom hdB hP (TypeDAHom.id Q hι hdι)).coeff n c p q =
@@ -511,8 +542,8 @@ variable [Fintype Z] [DecidableEq Z] [Fintype Z'] [DecidableEq Z']
   {Q : TypeDAStructure dC dA ιA Z} {Q' : TypeDAStructure dC dA ιA Z'}
 
 omit [DecidableEq Z] [DecidableEq Z'] in
-/-- The generators of `P ⊠ cone f` with matching idempotents are those of `P ⊠ Q` and of `P ⊠ Q'`
-with matching idempotents. -/
+/-- The generators of $`P \boxtimes \operatorname{cone}(f)` with matching idempotents are those of
+$`P \boxtimes Q` and of $`P \boxtimes Q'` with matching idempotents. -/
 private def boxTensorConeEquiv {Y : Type*} (idemA : Y → T) (f : TypeDAHom Q Q') :
     {p : Y × Z // idemA p.1 = Q.idem p.2} ⊕ {p : Y × Z' // idemA p.1 = Q'.idem p.2} ≃
       {p : Y × (Z ⊕ Z') // idemA p.1 = f.cone.idem p.2} where
@@ -551,7 +582,8 @@ variable {idemA : Y → T}
 variable [DecidableEq T] (hPc : P.IsRightIdemCompatible ιA idemA)
   (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
 
-/-- The block of `P ⊠_I cone f` on the generators of `P ⊠_I Q` is `P ⊠_I Q`. -/
+/-- The block of $`P \boxtimes_I \operatorname{cone}(f)` on the generators of $`P \boxtimes_I Q` is
+$`P \boxtimes_I Q`. -/
 private theorem boxTensorTypeDA_cone_coeff_inl_inl (n : ℕ) (c : Fin n → C)
     (p p' : {p : Y × Z // idemA p.1 = Q.idem p.2}) :
     (P.boxTensorTypeDA f.cone hPc hιA hdB hP).coeff n c (boxTensorConeEquiv idemA f (.inl p))
@@ -559,7 +591,8 @@ private theorem boxTensorTypeDA_cone_coeff_inl_inl (n : ℕ) (c : Fin n → C)
       (P.boxTensorTypeDA Q hPc hιA hdB hP).coeff n c p p' := by
   simpa using P.boxTypeDACoeff_cone_inl_inl hdB hP f n c p.val.1 p'.val.1 p.val.2 p'.val.2
 
-/-- The block of `P ⊠_I cone f` on the generators of `P ⊠_I Q'` is `P ⊠_I Q'`. -/
+/-- The block of $`P \boxtimes_I \operatorname{cone}(f)` on the generators of $`P \boxtimes_I Q'` is
+$`P \boxtimes_I Q'`. -/
 private theorem boxTensorTypeDA_cone_coeff_inr_inr (n : ℕ) (c : Fin n → C)
     (q q' : {p : Y × Z' // idemA p.1 = Q'.idem p.2}) :
     (P.boxTensorTypeDA f.cone hPc hιA hdB hP).coeff n c (boxTensorConeEquiv idemA f (.inr q))
@@ -567,20 +600,21 @@ private theorem boxTensorTypeDA_cone_coeff_inr_inr (n : ℕ) (c : Fin n → C)
       (P.boxTensorTypeDA Q' hPc hιA hdB hP).coeff n c q q' := by
   simpa using P.boxTypeDACoeff_cone_inr_inr hdB hP f n c q.val.1 q'.val.1 q.val.2 q'.val.2
 
-/-- **The homomorphism `P ⊠_I f` of box tensor products over the idempotents** induced by a
-homomorphism `f : Q → Q'` of the second factor, from `P ⊠_I Q` to `P ⊠_I Q'`
-(`TauCeti.TypeDAStructure.boxTensorTypeDA`), when `P` is compatible with right idempotents
-`idemA`, the idempotents of `A` are orthogonal and the operations of `P` vanish from some arity on.
-It is the corner of `P ⊠_I cone f`, whose generators are those of `P ⊠_I Q` and of `P ⊠_I Q'`; its
-coefficients are those of `P ⊠ f` (`TauCeti.TypeDAStructure.boxTensorTypeDAHom_coeff_apply`). -/
+/-- *The homomorphism $`P \boxtimes_I f` of box tensor products over the idempotents* induced by a
+homomorphism $`f : Q \to Q'` of the second factor, from $`P \boxtimes_I Q` to $`P \boxtimes_I Q'`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`), when {lean}`P` is compatible with right
+idempotents {lean}`idemA`, the idempotents of {lean}`A` are orthogonal and the operations of
+{lean}`P` vanish from some arity on. It is the corner of $`P \boxtimes_I \operatorname{cone}(f)`,
+whose generators are those of $`P \boxtimes_I Q` and of $`P \boxtimes_I Q'`; its coefficients are
+those of $`P \boxtimes f` ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_coeff_apply`). -/
 noncomputable def boxTensorTypeDAHom :
     TypeDAHom (P.boxTensorTypeDA Q hPc hιA hdB hP) (P.boxTensorTypeDA Q' hPc hιA hdB hP) :=
   TypeDAHom.ofCorner (P.boxTensorTypeDA f.cone hPc hιA hdB hP) (boxTensorConeEquiv idemA f)
     (fun _ => by simp) (fun _ => by simp) (P.boxTensorTypeDA_cone_coeff_inl_inl hdB hP f hPc hιA)
     (P.boxTensorTypeDA_cone_coeff_inr_inr hdB hP f hPc hιA)
 
-/-- The coefficients of `P ⊠_I f` are those of `P ⊠ f` between the generators with matching
-idempotents. -/
+/-- The coefficients of $`P \boxtimes_I f` are those of $`P \boxtimes f` between the generators with
+matching idempotents. -/
 @[simp]
 theorem boxTensorTypeDAHom_coeff_apply (n : ℕ) (c : Fin n → C)
     (p : {p : Y × Z // idemA p.1 = Q.idem p.2}) (q : {p : Y × Z' // idemA p.1 = Q'.idem p.2}) :
@@ -588,7 +622,8 @@ theorem boxTensorTypeDAHom_coeff_apply (n : ℕ) (c : Fin n → C)
       (P.boxTypeDAHom hdB hP f).coeff n c p q := by
   simp [boxTensorTypeDAHom, boxTypeDAHom_coeff_apply]
 
-/-- **`P ⊠_I –` is additive**: `P ⊠_I (f + g) = P ⊠_I f + P ⊠_I g`. -/
+/-- *$`P \boxtimes_I -` is additive*: $`P \boxtimes_I (f + g) = P \boxtimes_I f + P \boxtimes_I g`.
+-/
 @[simp]
 theorem boxTensorTypeDAHom_add (g : TypeDAHom Q Q') :
     P.boxTensorTypeDAHom hdB hP (f + g) hPc hιA =
@@ -596,16 +631,17 @@ theorem boxTensorTypeDAHom_add (g : TypeDAHom Q Q') :
   ext n c p q
   simp [boxTypeDAHom_add]
 
-/-- `P ⊠_I 0 = 0`. -/
+/-- $`P \boxtimes_I 0 = 0`. -/
 @[simp]
 theorem boxTensorTypeDAHom_zero :
     P.boxTensorTypeDAHom hdB hP (0 : TypeDAHom Q Q') hPc hιA = 0 := by
   ext n c p q
   simp
 
-/-- **The identity induces the identity**: for a strictly unital `P`, idempotents `ιA t` of `A`
-that are idempotent cycles and idempotents `ιB s` of `B` that are idempotent cycles, `P ⊠_I id` is
-the identity homomorphism of `P ⊠_I Q`. -/
+/-- *The identity induces the identity*: for a strictly unital {lean}`P`, idempotents $`\iota_A(t)`
+of {lean}`A` that are idempotent cycles and idempotents $`\iota_B(s)` of {lean}`B` that are
+idempotent cycles, $`P \boxtimes_I \operatorname{id}` is the identity homomorphism of
+$`P \boxtimes_I Q`. -/
 theorem boxTensorTypeDAHom_id (hι : ∀ t, IsIdempotentElem (ιA t)) (hdι : ∀ t, dA (ιA t) = 0)
     (hιB : ∀ s, IsIdempotentElem (ιB s)) (hdιB : ∀ s, dB (ιB s) = 0)
     (hPu : P.IsStrictlyUnital ιA idemA) :
@@ -624,7 +660,8 @@ end BoxTensor
 
 section Homotopy
 
-/-- The coefficients of `P ⊠_I f` are those of the corner of `P ⊠_I cone f`. -/
+/-- The coefficients of $`P \boxtimes_I f` are those of the corner of
+$`P \boxtimes_I \operatorname{cone}(f)`. -/
 private theorem boxTensorTypeDAHom_coeff_eq [DecidableEq T] {idemA : Y → T}
     (hPc : P.IsRightIdemCompatible ιA idemA) (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
     (f : TypeDAHom Q Q') (n : ℕ) (c : Fin n → C)
@@ -634,8 +671,9 @@ private theorem boxTensorTypeDAHom_coeff_eq [DecidableEq T] {idemA : Y → T}
         (boxTensorConeEquiv idemA f (.inr q)) :=
   TypeDAHom.ofCorner_coeff_apply _ _ _ _ _ _ n c p q
 
-/-- The level of the generators of the mapping cone of `(id, h) : Q → cone (f + g)`: `0` on those
-of `Q`, `1` on those of the copy of `Q` in `cone (f + g)`, and `2` on those of `Q'`. -/
+/-- The level of the generators of the mapping cone of
+$`(id, h) : Q \to \operatorname{cone}(f + g)`: $`0` on those of $`Q`, $`1` on those of the copy of
+$`Q` in $`\operatorname{cone}(f + g)`, and $`2` on those of $`Q'`. -/
 private def toConeLevel (Z Z' : Type*) : Z ⊕ (Z ⊕ Z') → ℕ :=
   Sum.elim (fun _ => 0) (Sum.elim (fun _ => 1) fun _ => 2)
 
@@ -644,9 +682,10 @@ variable [DecidableEq T] {idemA : Y → T} (hPc : P.IsRightIdemCompatible ιA id
   (hdι : ∀ t, dA (ιA t) = 0) {f} {g : TypeDAHom Q Q'} (H : f.Homotopy g)
 
 omit [DecidableEq T] in
-/-- **The columns of `P ⊠ (id, h)` on the copy of `Q` are `P ⊠ id`.** The generators of `Q` and of
-the copy of `Q` in `cone (f + g)` span the interval of levels `[0, 1]` of the mapping cone of
-`(id, h)`, on which it is the mapping cone of the identity. -/
+/-- *The columns of $`P \boxtimes (id, h)` on the copy of {lean}`Q` are $`P \boxtimes id`.* The
+generators of {lean}`Q` and of the copy of {lean}`Q` in $`\operatorname{cone}(f + g)` span the
+interval of levels $`[0, 1]` of the mapping cone of $`(\operatorname{id}, h)`, on which it is the
+mapping cone of the identity. -/
 private theorem boxTypeDACoeff_toConeHom_cone_inl (n : ℕ) (c : Fin n → C) (y y' : Y)
     (z z' : Z) :
     P.boxTypeDACoeff (H.toConeHom hι hdι).cone hdB n c (y, .inl z) (y', .inr (.inl z')) =
@@ -661,7 +700,8 @@ private theorem boxTypeDACoeff_toConeHom_cone_inl (n : ℕ) (c : Fin n → C) (y
       · exact ⟨.inr v, rfl⟩
       · simp [toConeLevel] at h)
 
-/-- The columns of `P ⊠_I (id, h)` on the generators of `P ⊠_I Q` are those of the identity. -/
+/-- The columns of $`P \boxtimes_I (\operatorname{id}, h)` on the generators of $`P \boxtimes_I Q`
+are those of the identity. -/
 private theorem boxTensorTypeDAHom_toConeHom_coeff_inl (hPu : P.IsStrictlyUnital ιA idemA)
     (n : ℕ) (c : Fin n → C) (p q : {p : Y × Z // idemA p.1 = Q.idem p.2}) :
     (P.boxTensorTypeDAHom hdB hP (H.toConeHom hι hdι) hPc hιA).coeff n c p
@@ -672,13 +712,16 @@ private theorem boxTensorTypeDAHom_toConeHom_coeff_inl (hPu : P.IsStrictlyUnital
     IsStrictlyUnital.boxTypeDAHom_id_coeff_apply P hdB hP hι hdι hPu]
   simp [Subtype.ext_iff, p.property]
 
-/-- **The homotopy `P ⊠_I H` between `P ⊠_I f` and `P ⊠_I g`** induced by a homotopy `H` between
-homomorphisms `f` and `g` of the second factor, for a strictly unital `P` and idempotents `ιA t`
-of `A` that are idempotent cycles. Its coefficients are the columns on the generators of
-`P ⊠_I Q'` of the homomorphism `P ⊠_I (id, h)` from `P ⊠_I Q` to `P ⊠_I cone (f + g)`
-(`TauCeti.TypeDAHom.Homotopy.toConeHom`). The relation of that homomorphism in these columns reads
-`∂(P ⊠_I H) + (P ⊠_I id) ∘ (P ⊠_I (f + g)) = 0`, and `P ⊠_I id` is the identity
-(`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`). -/
+/-- *The homotopy $`P \boxtimes_I H` between $`P \boxtimes_I f` and $`P \boxtimes_I g`* induced by a
+homotopy {lean}`H` between homomorphisms {lean}`f` and {lean}`g` of the second factor, for a
+strictly unital {lean}`P` and idempotents $`\iota_A(t)` of {lean}`A` that are idempotent cycles. Its
+coefficients are the columns on the generators of $`P \boxtimes_I Q'` of the homomorphism
+$`P \boxtimes_I (\operatorname{id}, h)` from $`P \boxtimes_I Q` to
+$`P \boxtimes_I \operatorname{cone}(f + g)` ({name}`TauCeti.TypeDAHom.Homotopy.toConeHom`). The
+relation of that homomorphism in these columns reads
+$`\partial(P \boxtimes_I H) + (P \boxtimes_I \operatorname{id}) \circ (P \boxtimes_I (f + g)) = 0`,
+and $`P \boxtimes_I \operatorname{id}` is the identity
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`). -/
 noncomputable def boxTensorTypeDAHomotopy (hPu : P.IsStrictlyUnital ιA idemA) :
     (P.boxTensorTypeDAHom hdB hP f hPc hιA).Homotopy (P.boxTensorTypeDAHom hdB hP g hPc hιA) where
   coeff n := (Matrix.submatrixLinearMap R _root_.id
@@ -714,8 +757,8 @@ noncomputable def boxTensorTypeDAHomotopy (hPu : P.IsStrictlyUnital ιA idemA) :
     simp only [U, e, boxTensorTypeDA_idem, coe_boxTensorConeEquiv_inl] at hi ⊢
     rw [hi, ← boxTensorTypeDAHom_coeff_eq, boxTensorTypeDAHom_add, TypeDAHom.add_coeff, add_apply]
 
-/-- The coefficients of `P ⊠_I H` are the coefficients of `P ⊠ (id, h)` into the generators of
-`P ⊠ Q'`. -/
+/-- The coefficients of $`P \boxtimes_I H` are the coefficients of $`P \boxtimes (id, h)` into the
+generators of $`P \boxtimes Q'`. -/
 @[simp]
 theorem boxTensorTypeDAHomotopy_coeff_apply (hPu : P.IsStrictlyUnital ιA idemA) (n : ℕ)
     (c : Fin n → C) (p : {p : Y × Z // idemA p.1 = Q.idem p.2})
@@ -730,9 +773,10 @@ end Homotopy
 
 section Comp
 
-/-- The level of the generators of the mapping cone of `fromBlocks (g ∘ f) 0 0 g`, from the
-mapping cone of `f : Q → Q'` to that of the identity of `Q''`: `0` on those of `Q`, `1` on the first
-copy of `Q''`, `2` on those of `Q'` and `3` on the second copy of `Q''`. -/
+/-- The level of the generators of the mapping cone of
+$`\operatorname{fromBlocks}(g \circ f, 0, 0, g)`, from the mapping cone of $`f : Q \to Q'` to that
+of the identity of $`Q''`: $`0` on those of $`Q`, $`1` on the first copy of $`Q''`, $`2` on those of
+$`Q'` and $`3` on the second copy of $`Q''`. -/
 private def compConeLevel (Z Z' Z'' : Type*) : (Z ⊕ Z') ⊕ (Z'' ⊕ Z'') → ℕ :=
   Sum.elim (Sum.elim (fun _ => 0) fun _ => 2) (Sum.elim (fun _ => 1) fun _ => 3)
 
@@ -741,7 +785,8 @@ variable {Z'' : Type*} [Fintype Z''] [DecidableEq Z''] {Q'' : TypeDAStructure dC
   (g : TypeDAHom Q' Q'')
 
 omit [DecidableEq Y] [DecidableEq Z] [DecidableEq Z'] hP in
-/-- The mapping cone of `fromBlocks (g ∘ f) 0 0 g` does not lower its level. -/
+/-- The mapping cone of $`\operatorname{fromBlocks}(g \circ f, 0, 0, g)` does not lower its level.
+-/
 private theorem compConeHom_cone_coeff_eq_zero_of_lt (n : ℕ) (c : Fin n → C)
     (v v' : (Z ⊕ Z') ⊕ (Z'' ⊕ Z''))
     (h : compConeLevel Z Z' Z'' v' < compConeLevel Z Z' Z'' v) :
@@ -749,9 +794,10 @@ private theorem compConeHom_cone_coeff_eq_zero_of_lt (n : ℕ) (c : Fin n → C)
   rcases v with (v | v) | (v | v) <;> rcases v' with (v' | v') | (v' | v') <;>
     simp_all [compConeLevel]
 
-/-- **The block of `P ⊠ fromBlocks (g ∘ f) 0 0 g` from `Q` to the first copy of `Q''` is
-`P ⊠ (g ∘ f)`.** The generators of `Q` and of the first copy of `Q''` span the interval of levels
-`[0, 1]`, on which the mapping cone is that of `g ∘ f`. -/
+/-- *The block of $`P \boxtimes \operatorname{fromBlocks}(g \circ f, 0, 0, g)` from {lean}`Q` to the
+first copy of {lean}`Q''` is $`P \boxtimes (g \circ f)`.* The generators of {lean}`Q` and of the
+first copy of {lean}`Q''` span the interval of levels $`[0, 1]`, on which the mapping cone is that
+of $`g \circ f`. -/
 private theorem boxTypeDACoeff_compConeHom_cone_inl_inl (n : ℕ) (c : Fin n → C) (y y' : Y) (z : Z)
     (z'' : Z'') :
     P.boxTypeDACoeff (TypeDAHom.compConeHom hdA hι hdι g f).cone hdB n c (y, .inl (.inl z))
@@ -768,9 +814,10 @@ private theorem boxTypeDACoeff_compConeHom_cone_inl_inl (n : ℕ) (c : Fin n →
       · exact ⟨.inr v, rfl⟩
       · simp [compConeLevel] at h)
 
-/-- **The block of `P ⊠ fromBlocks (g ∘ f) 0 0 g` from `Q'` to the second copy of `Q''` is
-`P ⊠ g`.** The generators of `Q'` and of the second copy of `Q''` span the interval of levels
-`[2, 3]`, on which the mapping cone is that of `g`. -/
+/-- *The block of $`P \boxtimes \operatorname{fromBlocks}(g \circ f, 0, 0, g)` from {lean}`Q'` to
+the second copy of {lean}`Q''` is $`P \boxtimes g`.* The generators of {lean}`Q'` and of the second
+copy of {lean}`Q''` span the interval of levels $`[2, 3]`, on which the mapping cone is that of
+{lean}`g`. -/
 private theorem boxTypeDACoeff_compConeHom_cone_inr_inr (n : ℕ) (c : Fin n → C) (y y' : Y)
     (z' : Z') (z'' : Z'') :
     P.boxTypeDACoeff (TypeDAHom.compConeHom hdA hι hdι g f).cone hdB n c (y, .inl (.inr z'))
@@ -791,8 +838,8 @@ variable [DecidableEq T] {idemA : Y → T} (hPc : P.IsRightIdemCompatible ιA id
   (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hιB : ∀ s, IsIdempotentElem (ιB s))
   (hdιB : ∀ s, dB (ιB s) = 0) (hPu : P.IsStrictlyUnital ιA idemA)
 
-/-- The block of `P ⊠_I fromBlocks (g ∘ f) 0 0 g` from `P ⊠_I Q` to the first copy of
-`P ⊠_I Q''` is `P ⊠_I (g ∘ f)`. -/
+/-- The block of $`P \boxtimes_I \operatorname{fromBlocks}(g \circ f, 0, 0, g)` from
+$`P \boxtimes_I Q` to the first copy of $`P \boxtimes_I Q''` is $`P \boxtimes_I (g \circ f)`. -/
 private theorem boxTensorTypeDAHom_compConeHom_coeff_inl_inl (n : ℕ) (c : Fin n → C)
     (p : {p : Y × Z // idemA p.1 = Q.idem p.2}) (q : {p : Y × Z'' // idemA p.1 = Q''.idem p.2}) :
     (P.boxTensorTypeDAHom hdB hP (TypeDAHom.compConeHom hdA hι hdι g f) hPc hιA).coeff n c
@@ -802,8 +849,8 @@ private theorem boxTensorTypeDAHom_compConeHom_coeff_inl_inl (n : ℕ) (c : Fin 
   simp only [boxTensorTypeDAHom_coeff_apply, boxTypeDAHom_coeff_apply, coe_boxTensorConeEquiv_inl]
   exact P.boxTypeDACoeff_compConeHom_cone_inl_inl hdB hP f hdA hι hdι g n c _ _ _ _
 
-/-- The block of `P ⊠_I fromBlocks (g ∘ f) 0 0 g` from `P ⊠_I Q'` to the second copy of
-`P ⊠_I Q''` is `P ⊠_I g`. -/
+/-- The block of $`P \boxtimes_I \operatorname{fromBlocks}(g \circ f, 0, 0, g)` from
+$`P \boxtimes_I Q'` to the second copy of $`P \boxtimes_I Q''` is $`P \boxtimes_I g`. -/
 private theorem boxTensorTypeDAHom_compConeHom_coeff_inr_inr (n : ℕ) (c : Fin n → C)
     (p : {p : Y × Z' // idemA p.1 = Q'.idem p.2}) (q : {p : Y × Z'' // idemA p.1 = Q''.idem p.2}) :
     (P.boxTensorTypeDAHom hdB hP (TypeDAHom.compConeHom hdA hι hdι g f) hPc hιA).coeff n c
@@ -814,15 +861,17 @@ private theorem boxTensorTypeDAHom_compConeHom_coeff_inr_inr (n : ℕ) (c : Fin 
   exact P.boxTypeDACoeff_compConeHom_cone_inr_inr hdB hP f hdA hι hdι g n c _ _ _ _
 
 include hιB hdιB hPu in
-/-- **The homotopy between `(P ⊠_I g) ∘ (P ⊠_I f)` and `P ⊠_I (g ∘ f)`** for homomorphisms
-`f : Q → Q'` and `g : Q' → Q''` of the second factor, for a strictly unital `P`, idempotents `ιA t`
-of `A` and `ιB s` of `B` that are idempotent cycles, and a differential `dA`. The homomorphism
-`fromBlocks (g ∘ f) 0 0 g` from the mapping cone of `f` to that of the identity of `Q''`
-(`TauCeti.TypeDAHom.compConeHom`) induces a homomorphism from `P ⊠_I cone f` to
-`P ⊠_I cone id` whose diagonal blocks are `P ⊠_I (g ∘ f)` and `P ⊠_I g`; the coefficients of the
-homotopy are its corner. Unlike the first factor, the second factor sees composites only up to
-homotopy: `P ⊠_I (g ∘ f)` feeds the outputs of `f` and `g` to one operation of `P`, while
-`(P ⊠_I g) ∘ (P ⊠_I f)` feeds them to two. -/
+/-- *The homotopy between $`(P \boxtimes_I g) \circ (P \boxtimes_I f)` and
+$`P \boxtimes_I (g \circ f)`* for homomorphisms $`f : Q \to Q'` and $`g : Q' \to Q''` of the second
+factor, for a strictly unital {lean}`P`, idempotents $`\iota_A(t)` of {lean}`A` and $`\iota_B(s)` of
+{lean}`B` that are idempotent cycles, and a differential {lean}`dA`. The homomorphism
+$`\operatorname{fromBlocks}(g \circ f, 0, 0, g)` from the mapping cone of {lean}`f` to that of the
+identity of {lean}`Q''` ({name}`TauCeti.TypeDAHom.compConeHom`) induces a homomorphism from
+$`P \boxtimes_I \operatorname{cone}(f)` to $`P \boxtimes_I \operatorname{cone}(\operatorname{id})`
+whose diagonal blocks are $`P \boxtimes_I (g \circ f)` and $`P \boxtimes_I g`; the coefficients of
+the homotopy are its corner. Unlike the first factor, the second factor sees composites only up to
+homotopy: $`P \boxtimes_I (g \circ f)` feeds the outputs of {lean}`f` and {lean}`g` to one operation
+of {lean}`P`, while $`(P \boxtimes_I g) \circ (P \boxtimes_I f)` feeds them to two. -/
 noncomputable def boxTensorTypeDAHomCompHomotopy :
     ((P.boxTensorTypeDAHom hdB hP g hPc hιA).comp (P.boxTensorTypeDAHom hdB hP f hPc hιA)
       hdB).Homotopy (P.boxTensorTypeDAHom hdB hP (g.comp f hdA) hPc hιA) where
@@ -867,9 +916,10 @@ noncomputable def boxTensorTypeDAHomCompHomotopy :
       TypeDAHom.comp_coeff_apply]
     simp only [Matrix.sum_apply, Matrix.mul_apply]
 
-/-- The coefficients of the homotopy between `(P ⊠_I g) ∘ (P ⊠_I f)` and `P ⊠_I (g ∘ f)` are the
-coefficients of `P ⊠ fromBlocks (g ∘ f) 0 0 g` from the generators of `P ⊠ Q` to the second copy
-of those of `P ⊠ Q''`. -/
+/-- The coefficients of the homotopy between $`(P \boxtimes_I g) \circ (P \boxtimes_I f)` and
+$`P \boxtimes_I (g \circ f)` are the coefficients of
+$`P \boxtimes \operatorname{fromBlocks}(g \circ f, 0, 0, g)` from the generators of $`P \boxtimes Q`
+to the second copy of those of $`P \boxtimes Q''`. -/
 @[simp]
 theorem boxTensorTypeDAHomCompHomotopy_coeff_apply (n : ℕ) (c : Fin n → C)
     (p : {p : Y × Z // idemA p.1 = Q.idem p.2}) (q : {p : Y × Z'' // idemA p.1 = Q''.idem p.2}) :
@@ -879,15 +929,19 @@ theorem boxTensorTypeDAHomCompHomotopy_coeff_apply (n : ℕ) (c : Fin n → C)
   simp [boxTensorTypeDAHomCompHomotopy]
 
 include hPu in
-/-- **Homotopy invariance of `P ⊠_I Q` in `Q`.** Let `f : Q → Q'` and `g : Q' → Q` be
-homomorphisms of type `DA` bimodules and `H` a homotopy between `g ∘ f` and the identity of `Q`.
-For a strictly unital `P` compatible with right idempotents, whose operations vanish from some
-arity on, over orthogonal idempotents of `A` that are idempotent cycles and idempotents of `B` that
-are idempotent cycles, `(P ⊠_I g) ∘ (P ⊠_I f)` is homotopic to the identity of `P ⊠_I Q`: compose
-the homotopy to `P ⊠_I (g ∘ f)` (`TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`) with
-`P ⊠_I H` (`TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`), and use `P ⊠_I id = id`
-(`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`). Applied with `Q` and `Q'` in both orders, a
-homotopy equivalence from `Q` to `Q'` induces one from `P ⊠_I Q` to `P ⊠_I Q'`. -/
+/-- *Homotopy invariance of $`P \boxtimes_I Q` in {lean}`Q`.* Let $`f : Q \to Q'` and
+$`g : Q' \to Q` be homomorphisms of type DA bimodules and {lean}`H` a homotopy between $`g \circ f`
+and the identity of {lean}`Q`. For a strictly unital {lean}`P` compatible with right idempotents,
+whose operations vanish from some arity on, over orthogonal idempotents of {lean}`A` that are
+idempotent cycles and idempotents of {lean}`B` that are idempotent cycles,
+$`(P \boxtimes_I g) \circ (P \boxtimes_I f)` is homotopic to the identity of $`P \boxtimes_I Q`:
+compose the homotopy to $`P \boxtimes_I (g \circ f)`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDAHomCompHomotopy`) with $`P \boxtimes_I H`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDAHomotopy`), and use
+$`P \boxtimes_I \operatorname{id} = \operatorname{id}`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDAHom_id`). Applied with {lean}`Q` and {lean}`Q'` in
+both orders, a homotopy equivalence from {lean}`Q` to {lean}`Q'` induces one from $`P \boxtimes_I Q`
+to $`P \boxtimes_I Q'`. -/
 theorem nonempty_homotopy_comp_boxTensorTypeDAHom_id {g : TypeDAHom Q' Q}
     (H : (g.comp f hdA).Homotopy (TypeDAHom.id Q hι hdι)) :
     Nonempty (((P.boxTensorTypeDAHom hdB hP g hPc hιA).comp

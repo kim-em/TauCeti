@@ -7,83 +7,97 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.Torus.TypeD
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The type `D` structures of knot complements
+# The type $`D` structures of knot complements
 
-Lipshitz, Ozsváth and Thurston compute the type `D` structure over the torus algebra of the
-complement of a knot `K` in `S³` with framing `n` from its knot Floer complex `CFK⁻(K)`. Choose a
-vertically simplified basis `ξ` and a horizontally simplified basis `η` of `CFK⁻(K)`: in the first
-the vertical differential pairs the basis elements along *vertical arrows* `ξ s → ξ t` of lengths
-`ℓ ≥ 1`, leaving one element `ξ₀` unpaired, and in the second the horizontal differential pairs
-them along *horizontal arrows* `η s → η t`, leaving `η₀` unpaired. The type `D` structure then has
-the generators `ξ` of the knot complex at the idempotent `ι₀` and the following chains at `ι₁`,
-where an arrow `x → y` labelled `a` means that `a ⊗ y` is a term of `δ¹ x`, the points of the
-genus-one pointed matched circle are `0, 1, 2, 3`, and `ρ₁, ρ₂, ρ₃, ρ₁₂, ρ₂₃, ρ₁₂₃` are the chords
-of `TauCeti.LowDimTopology.Bordered.Torus.TypeD`.
+Lipshitz, Ozsváth and Thurston compute the type $`D` structure over the torus algebra of the
+complement of a knot $`K` in $`S^3` with framing $`n` from its knot Floer complex
+$`\mathit{CFK}^-(K)`. Choose a vertically simplified basis $`\xi` and a horizontally simplified
+basis $`\eta` of $`\mathit{CFK}^-(K)`: in the first the vertical differential pairs the basis
+elements along _vertical arrows_ $`\xi s \to \xi t` of lengths $`\mathcal{l} \ge 1`, leaving one
+element $`\xi_0` unpaired, and in the second the horizontal differential pairs them along
+_horizontal arrows_ $`\eta s \to \eta t`, leaving $`\eta_0` unpaired. The type $`D` structure then
+has the generators $`\xi` of the knot complex at the idempotent $`\iota_0` and the following chains
+at $`\iota_1`, where an arrow $`x \to y` labelled $`a` means that $`a \otimes y` is a term of
+$`\delta^1 x`, the points of the genus-one pointed matched circle are $`0, 1, 2, 3`, and
+$`\rho_1, \rho_2, \rho_3, \rho_{12}, \rho_{23}, \rho_{123}` are the chords of
+{module}`TauCeti.LowDimTopology.Bordered.Torus.TypeD`.
 
-* For each vertical arrow `ξ s → ξ t` of length `ℓ`, generators `κ₀, …, κ_{ℓ-1}` with
-  `ξ s → κ₀` labelled `ρ₁`, `κ_{k+1} → κ_k` labelled `ρ₂₃` and `ξ t → κ_{ℓ-1}` labelled `ρ₁₂₃`.
-* For each horizontal arrow `η s → η t` of length `ℓ`, generators `λ₀, …, λ_{ℓ-1}` with
-  `η s → λ₀` labelled `ρ₃`, `λ_k → λ_{k+1}` labelled `ρ₂₃` and `λ_{ℓ-1} → η t` labelled `ρ₂`.
-* The unstable chain `μ₀, …, μ_{m-1}`, `m = |n - 2τ(K)|`: if `n < 2τ`, arrows `ξ₀ → μ₀` labelled
-  `ρ₁`, `μ_{j+1} → μ_j` labelled `ρ₂₃` and `η₀ → μ_{m-1}` labelled `ρ₃`; if `n = 2τ`, the single
-  arrow `ξ₀ → η₀` labelled `ρ₁₂`; if `2τ < n`, arrows `ξ₀ → μ₀` labelled `ρ₁₂₃`, `μ_j → μ_{j+1}`
-  labelled `ρ₂₃` and `μ_{m-1} → η₀` labelled `ρ₂`.
+* For each vertical arrow $`\xi s \to \xi t` of length $`\mathcal{l}`, generators
+  $`\kappa_0, \ldots, \kappa_{\mathcal{l}-1}` with $`\xi s \to \kappa_0` labelled $`\rho_1`,
+  $`\kappa_{k+1} \to \kappa_k` labelled $`\rho_{23}` and $`\xi t \to \kappa_{\mathcal{l}-1}`
+  labelled $`\rho_{123}`.
+* For each horizontal arrow $`\eta s \to \eta t` of length $`\mathcal{l}`, generators
+  $`\lambda_0, \ldots, \lambda_{\mathcal{l}-1}` with $`\eta s \to \lambda_0` labelled $`\rho_3`,
+  $`\lambda_k \to \lambda_{k+1}` labelled $`\rho_{23}` and $`\lambda_{\mathcal{l}-1} \to \eta t`
+  labelled $`\rho_2`.
+* The unstable chain $`\mu_0, \ldots, \mu_{m-1}`, $`m = |n - 2\tau(K)|`: if $`n < 2\tau`, arrows
+  $`\xi_0 \to \mu_0` labelled $`\rho_1`, $`\mu_{j+1} \to \mu_j` labelled $`\rho_{23}` and
+  $`\eta_0 \to \mu_{m-1}` labelled $`\rho_3`; if $`n = 2\tau`, the single arrow $`\xi_0 \to \eta_0`
+  labelled $`\rho_{12}`; if $`2\tau < n`, arrows $`\xi_0 \to \mu_0` labelled $`\rho_{123}`,
+  $`\mu_j \to \mu_{j+1}` labelled $`\rho_{23}` and $`\mu_{m-1} \to \eta_0` labelled $`\rho_2`.
 
-The two bases span the same module, related by an invertible matrix `P`, `η c = ∑ b, P c b • ξ b`;
-the arrows into and out of the `η c` are written in the basis `ξ` through `P` and `P⁻¹`.
+The two bases span the same module, related by an invertible matrix $`P`,
+$`\eta c = \sum_b P(c, b) \cdot \xi b`; the arrows into and out of the $`\eta c` are written in the
+basis $`\xi` through $`P` and $`P^{-1}`.
 
-This file constructs this type `D` structure from such data (`TauCeti.SimplifiedKnotComplex`),
-over any commutative ring. The data are abstract: they record arrows, a change of basis and an
-integer `τ`, but not a differential, and nothing requires them to be the simplified bases of the
-knot Floer complex of an actual knot or `τ` to be its invariant `τ(K)`. The structure equation
-`δ * δ = 0` holds because the only nonzero products of chords of the torus algebra are
-`ρ₁ ρ₂ = ρ₁₂`, `ρ₂ ρ₃ = ρ₂₃` and `ρ₁ ρ₂₃ = ρ₁₂ ρ₃ = ρ₁₂₃`. The chord `ρ₁` only leads to `κ₀` and
-`μ₀`, out of which no coefficient leads; a coefficient `ρ₂` into some `η t`, or `ρ₁₂` into `η₀`,
-followed by a coefficient `ρ₃` out of some `η s` contributes `(P P⁻¹) t s = 0`, because no
-horizontal arrow ends where another starts and none starts or ends at `η₀`. So the construction
-needs these conditions on the horizontal arrows and none on the vertical ones.
+This file constructs this type $`D` structure from such data
+({forward}`TauCeti.SimplifiedKnotComplex`), over any commutative ring. The data are abstract: they
+record arrows, a change of basis and an integer $`\tau`, but not a differential, and nothing
+requires them to be the simplified bases of the knot Floer complex of an actual knot or $`\tau` to
+be its invariant $`\tau(K)`. The structure equation $`\delta \cdot \delta = 0` holds because the
+only nonzero products of chords of the torus algebra are $`\rho_1 \rho_2 = \rho_{12}`,
+$`\rho_2 \rho_3 = \rho_{23}` and $`\rho_1 \rho_{23} = \rho_{12} \rho_3 = \rho_{123}`. The chord
+$`\rho_1` only leads to $`\kappa_0` and $`\mu_0`, out of which no coefficient leads; a coefficient
+$`\rho_2` into some $`\eta t`, or $`\rho_{12}` into $`\eta_0`, followed by a coefficient $`\rho_3`
+out of some $`\eta s` contributes $`(P P^{-1}) t s = 0`, because no horizontal arrow ends where
+another starts and none starts or ends at $`\eta_0`. So the construction needs these conditions on
+the horizontal arrows and none on the vertical ones.
 
-When the two bases coincide, the coefficients increase a height function, so the type `D`
-structure is bounded and can be paired with any type `A` module, unless `2τ ≤ n` and `ξ₀ = η₀`.
-That exception is genuine: for the unknot, with one generator `ξ₀ = η₀` and `τ = 0`, the framings
-`-(n + 1)` and `0` give the chain `TauCeti.StrandsAlgebra.torusChainTypeD n` and the type `D`
-structure `δ¹ x = ρ₁₂ ⊗ x` (`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`) up to relabelling the
-generators, and the positive framings give a cycle `x → μ₀ → ⋯ → μₙ → x` whose iterates never
-vanish.
+When the two bases coincide, the coefficients increase a height function, so the type $`D` structure
+is bounded and can be paired with any type $`A` module, unless $`2\tau \le n` and $`\xi_0 = \eta_0`.
+That exception is genuine: for the unknot, with one generator $`\xi_0 = \eta_0` and $`\tau = 0`, the
+framings $`-(n + 1)` and $`0` give the chain {name}`TauCeti.StrandsAlgebra.torusChainTypeD` of $`n`
+and the type $`D` structure $`\delta^1 x = \rho_{12} \otimes x`
+({name}`TauCeti.StrandsAlgebra.torusRho₁₂TypeD`) up to relabelling the generators, and the positive
+framings give a cycle $`x \to \mu_0 \to \cdots \to \mu_n \to x` whose iterates never vanish.
 
-These are algebraic structures: identifying them with the type `D` structures of knot complements
+These are algebraic structures: identifying them with the type $`D` structures of knot complements
 defined by holomorphic curves is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.SimplifiedKnotComplex`: abstract simplified arrow data, the vertical and horizontal
-  arrows, a change of basis between the two bases and an integer parameter `τ`, of the shape of a
-  knot Floer complex in simplified bases.
-* `TauCeti.SimplifiedKnotComplex.typeD`: the type `D` structure with framing `n` built from these
-  data, on the generators `TauCeti.SimplifiedKnotComplex.Gen`, the basis of the knot complex
-  together with the generators `TauCeti.SimplifiedKnotComplex.ChainGen` of the chains.
-* `TauCeti.SimplifiedKnotComplex.unknot`: the data of the knot Floer complex of the unknot.
+* {forward}`TauCeti.SimplifiedKnotComplex`: abstract simplified arrow data, the vertical and
+  horizontal arrows, a change of basis between the two bases and an integer parameter $`\tau`, of
+  the shape of a knot Floer complex in simplified bases.
+* {forward}`TauCeti.SimplifiedKnotComplex.typeD`: the type $`D` structure with framing $`n` built
+  from these data, on the generators {forward}`TauCeti.SimplifiedKnotComplex.Gen`, the basis of the
+  knot complex together with the generators {forward}`TauCeti.SimplifiedKnotComplex.ChainGen` of the
+  chains.
+* {forward}`TauCeti.SimplifiedKnotComplex.unknot`: the data of the knot Floer complex of the unknot.
 
 ## Main results
 
-* `TauCeti.SimplifiedKnotComplex.typeD_coeff_inl_inl` and the neighbouring `typeD_coeff_*`
-  lemmas: the coefficients of `δ¹` between the knot complex and the chains.
-* `TauCeti.SimplifiedKnotComplex.isBounded_typeD`: the type `D` structure is bounded when the two
-  bases coincide, unless `2τ ≤ n` and `ξ₀ = η₀`.
-* `TauCeti.SimplifiedKnotComplex.exists_reindex_typeD_unknot_neg_eq_torusChainTypeD`,
-  `TauCeti.SimplifiedKnotComplex.exists_reindex_typeD_unknot_zero_eq_torusRho₁₂TypeD`: the unknot
-  complements with framings `-(n + 1)` and `0` are the existing solid-torus chains.
-* `TauCeti.SimplifiedKnotComplex.not_isBounded_typeD_unknot`: the unknot complements with positive
-  framing are not bounded.
+* {forward}`TauCeti.SimplifiedKnotComplex.typeD_coeff_inl_inl` and the neighbouring coefficient
+  lemmas: the coefficients of $`\delta^1` between the knot complex and the chains.
+* {forward}`TauCeti.SimplifiedKnotComplex.isBounded_typeD`: the type $`D` structure is bounded when
+  the two bases coincide, unless $`2\tau \le n` and $`\xi_0 = \eta_0`.
+* {forward}`TauCeti.SimplifiedKnotComplex.exists_reindex_typeD_unknot_neg_eq_torusChainTypeD`,
+  {forward}`TauCeti.SimplifiedKnotComplex.exists_reindex_typeD_unknot_zero_eq_torusRho₁₂TypeD`: the
+  unknot complements with framings $`-(n + 1)` and $`0` are the existing solid-torus chains.
+* {forward}`TauCeti.SimplifiedKnotComplex.not_isBounded_typeD_unknot`: the unknot complements with
+  positive framing are not bounded.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 11 and Appendix A, Theorem A.11 (the type `D` structures of knot complements).
-* J. Hom, *Bordered Heegaard Floer homology and the tau-invariant of cable knots*, J. Topol. **7**
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Chapter 11 and Appendix A, Theorem A.11 (the type $`D` structures of knot complements).
+* J. Hom, _Bordered Heegaard Floer homology and the tau-invariant of cable knots_, J. Topol. *7*
   (2014), [arXiv:1202.1463](https://arxiv.org/abs/1202.1463), §2.4 (a restatement of the
   construction, whose conventions this file follows).
 -/
@@ -96,21 +110,23 @@ namespace TauCeti
 
 open PointedMatchedCircle StrandsAlgebra
 
-/-- **Simplified arrow data with an integer parameter `τ`**, of the shape of a knot Floer complex in
-simplified bases, from which the type `D` structure of a knot complement is built
-(`TauCeti.SimplifiedKnotComplex.typeD`): a basis `ξ` indexed by `G`, the vertical arrows
-`ξ s → ξ t` indexed by `V` and the horizontal arrows `η s → η t` indexed by `H`, with their
-lengths, the elements `ξ₀` and `η₀`, the change of basis from `η` to `ξ` and an integer `τ`.
+/-- *Simplified arrow data with an integer parameter $`\tau`*, of the shape of a knot Floer complex
+in simplified bases, from which the type $`D` structure of a knot complement is built
+({forward}`TauCeti.SimplifiedKnotComplex.typeD`): a basis $`\xi` indexed by {lean}`G`, the vertical
+arrows $`\xi s \to \xi t` indexed by {lean}`V` and the horizontal arrows $`\eta s \to \eta t`
+indexed by {lean}`H`, with their lengths, the elements $`\xi_0` and $`\eta_0`, the change of basis
+from $`\eta` to $`\xi` and an integer $`\tau`.
 
 The data are abstract: only the conditions on the horizontal arrows that the structure equation of
-the type `D` structure uses are imposed. There is no differential, vertical arrows may share
-endpoints or have length `0`, `ξ₀` may be an endpoint of a vertical arrow, and `τ` is any integer;
-that the data are the simplified bases of the knot Floer complex `CFK⁻(K)` of a knot `K` and that
-`τ = τ(K)` is not encoded. -/
+the type $`D` structure uses are imposed. There is no differential, vertical arrows may share
+endpoints or have length $`0`, $`\xi_0` may be an endpoint of a vertical arrow, and $`\tau` is any
+integer; that the data are the simplified bases of the knot Floer complex $`\mathit{CFK}^-(K)` of a
+knot $`K` and that $`\tau = \tau(K)` is not encoded. -/
 structure SimplifiedKnotComplex (R : Type*) [CommRing R] (G V H : Type*) [Fintype G]
     [DecidableEq G] where
-  /-- The change of basis: the horizontally simplified basis is `η c = ∑ b, basisChange c b • ξ b`
-  in the vertically simplified basis `ξ`. -/
+  /-- The change of basis: the horizontally simplified basis is
+  $`\eta c = \sum_b \operatorname{basisChange}(c, b) \cdot \xi b` in the vertically simplified basis
+  $`\xi`. -/
   basisChange : (Matrix G G R)ˣ
   /-- The source of each vertical arrow. -/
   vertSource : V → G
@@ -124,20 +140,20 @@ structure SimplifiedKnotComplex (R : Type*) [CommRing R] (G V H : Type*) [Fintyp
   horizTarget : H → G
   /-- The length of each horizontal arrow. -/
   horizLength : H → ℕ
-  /-- The element `ξ₀` of the basis `ξ` at which the unstable chain starts; for a knot Floer
+  /-- The element $`\xi_0` of the basis $`\xi` at which the unstable chain starts; for a knot Floer
   complex, the element left unpaired by the vertical arrows. -/
   vertUnpaired : G
-  /-- The element `η₀` of the basis `η` at which the unstable chain ends, left unpaired by the
-  horizontal arrows. -/
+  /-- The element $`\eta_0` of the basis $`\eta` at which the unstable chain ends, left unpaired by
+  the horizontal arrows. -/
   horizUnpaired : G
-  /-- An integer parameter `τ`, which determines the unstable chain; for the knot Floer complex of
-  a knot `K` it is meant to be the invariant `τ(K)`, which is not encoded. -/
+  /-- An integer parameter $`\tau`, which determines the unstable chain; for the knot Floer complex
+  of a knot $`K` it is meant to be the invariant $`\tau(K)`, which is not encoded. -/
   tau : ℤ
   /-- No horizontal arrow ends where a horizontal arrow starts. -/
   horizTarget_ne_horizSource (h h' : H) : horizTarget h ≠ horizSource h'
-  /-- No horizontal arrow starts at `η₀`. -/
+  /-- No horizontal arrow starts at $`\eta_0`. -/
   horizSource_ne_horizUnpaired (h : H) : horizSource h ≠ horizUnpaired
-  /-- No horizontal arrow ends at `η₀`. -/
+  /-- No horizontal arrow ends at $`\eta_0`. -/
   horizTarget_ne_horizUnpaired (h : H) : horizTarget h ≠ horizUnpaired
 
 namespace SimplifiedKnotComplex
@@ -145,26 +161,28 @@ namespace SimplifiedKnotComplex
 variable {R : Type*} [CommRing R] {G V H : Type*} [Fintype G] [DecidableEq G] [Fintype V]
   [DecidableEq V] [Fintype H] [DecidableEq H] (C : SimplifiedKnotComplex R G V H) (n : ℤ)
 
-/-- The generators of the chains of the type `D` structure of the complement with framing `n`,
-those at the idempotent `ι₁`: the chains `κ₀, …, κ_{ℓ-1}` of the vertical arrows and
-`λ₀, …, λ_{ℓ-1}` of the horizontal arrows, and the unstable chain `μ₀, …, μ_{m-1}`,
-`m = |n - 2τ|`. -/
+/-- The generators of the chains of the type $`D` structure of the complement with framing
+{lean}`n`, those at the idempotent $`\iota_1`: the chains
+$`\kappa_0, \ldots, \kappa_{\mathcal{l}-1}` of the vertical arrows and
+$`\lambda_0, \ldots, \lambda_{\mathcal{l}-1}` of the horizontal arrows, and the unstable chain
+$`\mu_0, \ldots, \mu_{m-1}`, $`m = |n - 2\tau|`. -/
 abbrev ChainGen : Type _ :=
   (Σ v, Fin (C.vertLength v)) ⊕ (Σ h, Fin (C.horizLength h)) ⊕ Fin (n - 2 * C.tau).natAbs
 
-/-- The generators of the type `D` structure of the complement with framing `n`: the basis `ξ` of
-the knot complex, at the idempotent `ι₀`, and the generators `C.ChainGen n` of the chains. -/
+/-- The generators of the type $`D` structure of the complement with framing {lean}`n`: the basis
+$`\xi` of the knot complex, at the idempotent $`\iota_0`, and the generators {lean}`C.ChainGen n` of
+the chains. -/
 abbrev Gen : Type _ :=
   G ⊕ C.ChainGen n
 
-/-- The coefficients of `ρ₁`. -/
+/-- The coefficients of $`\rho_1`. -/
 private def mat₁ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inl a, .inr (.inl ⟨v, k⟩) => if a = C.vertSource v ∧ (k : ℕ) = 0 then 1 else 0
   | .inl a, .inr (.inr (.inr j)) =>
     if n < 2 * C.tau ∧ a = C.vertUnpaired ∧ (j : ℕ) = 0 then 1 else 0
   | _, _ => 0
 
-/-- The coefficients of `ρ₂`. -/
+/-- The coefficients of $`\rho_2`. -/
 private def mat₂ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inr (.inr (.inl ⟨h, k⟩)), .inl b =>
     if (k : ℕ) + 1 = C.horizLength h then (C.basisChange : Matrix G G R) (C.horizTarget h) b
@@ -175,7 +193,7 @@ private def mat₂ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
     else 0
   | _, _ => 0
 
-/-- The coefficients of `ρ₃`. -/
+/-- The coefficients of $`\rho_3`. -/
 private def mat₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inl a, .inr (.inr (.inl ⟨h, k⟩)) =>
     if (k : ℕ) = 0 then (↑C.basisChange⁻¹ : Matrix G G R) a (C.horizSource h) else 0
@@ -185,14 +203,14 @@ private def mat₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
     else 0
   | _, _ => 0
 
-/-- The coefficients of `ρ₁₂`. -/
+/-- The coefficients of $`\rho_{12}`. -/
 private def mat₁₂ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inl a, .inl b =>
     if n = 2 * C.tau ∧ a = C.vertUnpaired then (C.basisChange : Matrix G G R) C.horizUnpaired b
     else 0
   | _, _ => 0
 
-/-- The coefficients of `ρ₂₃`. -/
+/-- The coefficients of $`\rho_{23}`. -/
 private def mat₂₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inr (.inl ⟨v, k⟩), .inr (.inl ⟨v', k'⟩) => if v = v' ∧ (k : ℕ) = k' + 1 then 1 else 0
   | .inr (.inr (.inl ⟨h, k⟩)), .inr (.inr (.inl ⟨h', k'⟩)) =>
@@ -201,7 +219,7 @@ private def mat₂₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
     if n < 2 * C.tau ∧ (j : ℕ) = j' + 1 ∨ 2 * C.tau < n ∧ (j' : ℕ) = j + 1 then 1 else 0
   | _, _ => 0
 
-/-- The coefficients of `ρ₁₂₃`. -/
+/-- The coefficients of $`\rho_{123}`. -/
 private def mat₁₂₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | .inl a, .inr (.inl ⟨v, k⟩) =>
     if a = C.vertTarget v ∧ (k : ℕ) + 1 = C.vertLength v then 1 else 0
@@ -210,7 +228,7 @@ private def mat₁₂₃ : Matrix (C.Gen n) (C.Gen n) R := Matrix.of fun
   | _, _ => 0
 
 omit [DecidableEq V] [DecidableEq H] in
-/-- Through a chain generator, `ρ₁` is never followed by `ρ₂`. -/
+/-- Through a chain generator, $`\rho_1` is never followed by $`\rho_2`. -/
 private theorem mat₁_mul_mat₂ : mat₁ C n * mat₂ C n = 0 := by
   ext x z
   refine Finset.sum_eq_zero fun y _ ↦ ?_
@@ -218,7 +236,7 @@ private theorem mat₁_mul_mat₂ : mat₁ C n * mat₂ C n = 0 := by
     rcases z with c | ⟨v'', k''⟩ | ⟨h'', k''⟩ | j'' <;>
     simp only [mat₁, mat₂, Matrix.of_apply] <;> (try split_ifs) <;> first | omega | simp
 
-/-- Through a chain generator, `ρ₁` is never followed by `ρ₂₃`. -/
+/-- Through a chain generator, $`\rho_1` is never followed by $`\rho_{23}`. -/
 private theorem mat₁_mul_mat₂₃ : mat₁ C n * mat₂₃ C n = 0 := by
   ext x z
   refine Finset.sum_eq_zero fun y _ ↦ ?_
@@ -227,15 +245,15 @@ private theorem mat₁_mul_mat₂₃ : mat₁ C n * mat₂₃ C n = 0 := by
     simp only [mat₁, mat₂₃, Matrix.of_apply] <;> (try split_ifs) <;> first | omega | simp
 
 omit [Fintype V] [DecidableEq V] [Fintype H] [DecidableEq H] in
-/-- The products `∑ b, P c b * P⁻¹ b d` of the change of basis with its inverse vanish for
-`c ≠ d`. -/
+/-- The products $`\sum_b P(c, b) \, P^{-1}(b, d)` of the change of basis with its inverse vanish
+for $`c \ne d`. -/
 private theorem sum_basisChange_mul_inv {c d : G} (hcd : c ≠ d) :
     ∑ b, (C.basisChange : Matrix G G R) c b * (↑C.basisChange⁻¹ : Matrix G G R) b d = 0 := by
   rw [← Matrix.mul_apply, Units.mul_inv, Matrix.one_apply_ne hcd]
 
 omit [DecidableEq V] [DecidableEq H] in
-/-- Through a generator of the knot complex, `ρ₁₂` is never followed by `ρ₃`: the unstable chain
-of framing `2τ` ends at `η₀`, where no horizontal arrow starts. -/
+/-- Through a generator of the knot complex, $`\rho_{12}` is never followed by $`\rho_3`: the
+unstable chain of framing $`2\tau` ends at $`\eta_0`, where no horizontal arrow starts. -/
 private theorem mat₁₂_mul_mat₃ : mat₁₂ C n * mat₃ C n = 0 := by
   ext x z
   rw [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.zero_apply]
@@ -254,8 +272,8 @@ private theorem mat₁₂_mul_mat₃ : mat₁₂ C n * mat₃ C n = 0 := by
   · simp [mat₁₂]
 
 omit [DecidableEq V] [DecidableEq H] in
-/-- Through a generator of the knot complex, `ρ₂` is never followed by `ρ₃`: horizontal arrows end
-where no horizontal arrow starts. -/
+/-- Through a generator of the knot complex, $`\rho_2` is never followed by $`\rho_3`: horizontal
+arrows end where no horizontal arrow starts. -/
 private theorem mat₂_mul_mat₃ : mat₂ C n * mat₃ C n = 0 := by
   ext x z
   rw [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.zero_apply]
@@ -283,12 +301,13 @@ private theorem mat₂_mul_mat₃ : mat₂ C n * mat₃ C n = 0 := by
     · simp only [mat₂, mat₃, Matrix.of_apply]
       split_ifs <;> first | omega | simp
 
-/-- **The type `D` structure with framing `n` of the arrow data**, over the torus algebra: the basis
-`ξ` at `ι₀` and the chains at `ι₁`, with the coefficients described in the module docstring and
-computed by the `typeD_coeff_*` lemmas. When the data come from simplified bases of `CFK⁻(K)` with
-`τ = τ(K)`, these are the coefficients of the construction of Lipshitz, Ozsváth and Thurston
-(Theorem A.11); the identification with the type `D` structure of the complement of `K` is not
-proved here. -/
+/-- *The type $`D` structure with framing {lean}`n` of the arrow data*, over the torus algebra: the
+basis $`\xi` at $`\iota_0` and the chains at $`\iota_1`, with the coefficients described in the
+module docstring and computed by {forward}`TauCeti.SimplifiedKnotComplex.typeD_coeff_inl_inl` and
+the coefficient lemmas after it. When the data come from simplified bases of $`\mathit{CFK}^-(K)`
+with $`\tau = \tau(K)`, these are the coefficients of the construction of Lipshitz, Ozsváth and
+Thurston (Theorem A.11); the identification with the type $`D` structure of the complement of
+$`K` is not proved here. -/
 def typeD : TypeDStructure (matchedSummandDifferential R genusOne.pair 1)
     (oneStrandIdem R genusOne.pair) (C.Gen n) where
   idem := Sum.elim (fun _ ↦ Set.rangeFactorization genusOne.pair 0)
@@ -328,7 +347,8 @@ theorem typeD_idem_inr (x : C.ChainGen n) :
     (C.typeD n).idem (.inr x) = Set.rangeFactorization genusOne.pair 1 :=
   (rfl)
 
-/-- The coefficient of `ξ b` in `δ¹ ξ a`: the unstable chain `ξ₀ → ρ₁₂ ⊗ η₀` of framing `2τ`. -/
+/-- The coefficient of $`\xi b` in $`\delta^1 \xi a`: the unstable chain
+$`\xi_0 \to \rho_{12} \otimes \eta_0` of framing $`2\tau`. -/
 @[simp]
 theorem typeD_coeff_inl_inl (a b : G) :
     (C.typeD n).coeff (.inl a) (.inl b) =
@@ -338,8 +358,9 @@ theorem typeD_coeff_inl_inl (a b : G) :
       else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients from the knot complex to the chain of a vertical arrow `ξ s → ξ t` of length
-`ℓ`: `ξ s → ρ₁ ⊗ κ₀` and `ξ t → ρ₁₂₃ ⊗ κ_{ℓ-1}`. -/
+/-- The coefficients from the knot complex to the chain of a vertical arrow $`\xi s \to \xi t` of
+length $`\mathcal{l}`: $`\xi s \to \rho_1 \otimes \kappa_0` and
+$`\xi t \to \rho_{123} \otimes \kappa_{\mathcal{l}-1}`. -/
 @[simp]
 theorem typeD_coeff_inl_vertChain (a : G) (v : V) (k : Fin (C.vertLength v)) :
     (C.typeD n).coeff (.inl a) (.inr (.inl ⟨v, k⟩)) =
@@ -349,7 +370,8 @@ theorem typeD_coeff_inl_vertChain (a : G) (v : V) (k : Fin (C.vertLength v)) :
         oneStrandChord R genusOne.pair (by decide : (0 : Fin 4) < 3) else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients along the chain of a vertical arrow: `κ_{k+1} → ρ₂₃ ⊗ κ_k`. -/
+/-- The coefficients along the chain of a vertical arrow:
+$`\kappa_{k+1} \to \rho_{23} \otimes \kappa_k`. -/
 @[simp]
 theorem typeD_coeff_vertChain_vertChain (v v' : V) (k : Fin (C.vertLength v))
     (k' : Fin (C.vertLength v')) :
@@ -358,8 +380,8 @@ theorem typeD_coeff_vertChain_vertChain (v v' : V) (k : Fin (C.vertLength v))
         oneStrandChord R genusOne.pair (by decide : (1 : Fin 4) < 3) else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients from the knot complex to the chain of a horizontal arrow `η s → η t`:
-`η s → ρ₃ ⊗ λ₀`, written in the vertically simplified basis. -/
+/-- The coefficients from the knot complex to the chain of a horizontal arrow $`\eta s \to \eta t`:
+$`\eta s \to \rho_3 \otimes \lambda_0`, written in the vertically simplified basis. -/
 @[simp]
 theorem typeD_coeff_inl_horizChain (a : G) (h : H) (k : Fin (C.horizLength h)) :
     (C.typeD n).coeff (.inl a) (.inr (.inr (.inl ⟨h, k⟩))) =
@@ -369,7 +391,8 @@ theorem typeD_coeff_inl_horizChain (a : G) (h : H) (k : Fin (C.horizLength h)) :
       else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients along the chain of a horizontal arrow: `λ_k → ρ₂₃ ⊗ λ_{k+1}`. -/
+/-- The coefficients along the chain of a horizontal arrow:
+$`\lambda_k \to \rho_{23} \otimes \lambda_{k+1}`. -/
 @[simp]
 theorem typeD_coeff_horizChain_horizChain (h h' : H) (k : Fin (C.horizLength h))
     (k' : Fin (C.horizLength h')) :
@@ -378,8 +401,9 @@ theorem typeD_coeff_horizChain_horizChain (h h' : H) (k : Fin (C.horizLength h))
         oneStrandChord R genusOne.pair (by decide : (1 : Fin 4) < 3) else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients from the chain of a horizontal arrow `η s → η t` of length `ℓ` to the knot
-complex: `λ_{ℓ-1} → ρ₂ ⊗ η t`, written in the vertically simplified basis. -/
+/-- The coefficients from the chain of a horizontal arrow $`\eta s \to \eta t` of length
+$`\mathcal{l}` to the knot complex: $`\lambda_{\mathcal{l}-1} \to \rho_2 \otimes \eta t`, written in
+the vertically simplified basis. -/
 @[simp]
 theorem typeD_coeff_horizChain_inl (h : H) (k : Fin (C.horizLength h)) (b : G) :
     (C.typeD n).coeff (.inr (.inr (.inl ⟨h, k⟩))) (.inl b) =
@@ -389,8 +413,9 @@ theorem typeD_coeff_horizChain_inl (h : H) (k : Fin (C.horizLength h)) (b : G) :
       else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients from the knot complex to the unstable chain `μ₀, …, μ_{m-1}`, `m = |n - 2τ|`:
-`ξ₀ → ρ₁ ⊗ μ₀` and `η₀ → ρ₃ ⊗ μ_{m-1}` when `n < 2τ`, and `ξ₀ → ρ₁₂₃ ⊗ μ₀` when `2τ < n`. -/
+/-- The coefficients from the knot complex to the unstable chain $`\mu_0, \ldots, \mu_{m-1}`,
+$`m = |n - 2\tau|`: $`\xi_0 \to \rho_1 \otimes \mu_0` and $`\eta_0 \to \rho_3 \otimes \mu_{m-1}`
+when $`n < 2\tau`, and $`\xi_0 \to \rho_{123} \otimes \mu_0` when $`2\tau < n`. -/
 @[simp]
 theorem typeD_coeff_inl_unstableChain (a : G) (j : Fin (n - 2 * C.tau).natAbs) :
     (C.typeD n).coeff (.inl a) (.inr (.inr (.inr j))) =
@@ -404,8 +429,8 @@ theorem typeD_coeff_inl_unstableChain (a : G) (j : Fin (n - 2 * C.tau).natAbs) :
         oneStrandChord R genusOne.pair (by decide : (0 : Fin 4) < 3) else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients along the unstable chain: `μ_{j+1} → ρ₂₃ ⊗ μ_j` when `n < 2τ`, and
-`μ_j → ρ₂₃ ⊗ μ_{j+1}` when `2τ < n`. -/
+/-- The coefficients along the unstable chain: $`\mu_{j+1} \to \rho_{23} \otimes \mu_j` when
+$`n < 2\tau`, and $`\mu_j \to \rho_{23} \otimes \mu_{j+1}` when $`2\tau < n`. -/
 @[simp]
 theorem typeD_coeff_unstableChain_unstableChain (j j' : Fin (n - 2 * C.tau).natAbs) :
     (C.typeD n).coeff (.inr (.inr (.inr j))) (.inr (.inr (.inr j'))) =
@@ -413,8 +438,8 @@ theorem typeD_coeff_unstableChain_unstableChain (j j' : Fin (n - 2 * C.tau).natA
         oneStrandChord R genusOne.pair (by decide : (1 : Fin 4) < 3) else 0 := by
   simp [typeD, mat₁, mat₂, mat₃, mat₁₂, mat₂₃, mat₁₂₃]
 
-/-- The coefficients from the unstable chain to the knot complex: `μ_{m-1} → ρ₂ ⊗ η₀` when
-`2τ < n`. -/
+/-- The coefficients from the unstable chain to the knot complex:
+$`\mu_{m-1} \to \rho_2 \otimes \eta_0` when $`2\tau < n`. -/
 @[simp]
 theorem typeD_coeff_unstableChain_inl (j : Fin (n - 2 * C.tau).natAbs) (b : G) :
     (C.typeD n).coeff (.inr (.inr (.inr j))) (.inl b) =
@@ -473,8 +498,8 @@ theorem typeD_coeff_unstableChain_horizChain (j : Fin (n - 2 * C.tau).natAbs) (h
 open scoped Classical in
 /-- A height function on the generators which the coefficients increase when the two simplified
 bases coincide. In increasing order: the sources of the horizontal arrows, the horizontal chains,
-the other generators of the basis `ξ`, the unstable chain when `2τ < n`, `η₀`, and last the
-vertical chains and the unstable chain when `n < 2τ`. -/
+the other generators of the basis $`\xi`, the unstable chain when $`2\tau < n`, $`\eta_0`, and last
+the vertical chains and the unstable chain when $`n < 2\tau`. -/
 private def height : C.Gen n → ℕ
   | .inl a => if a ∈ Set.range C.horizSource then 0
       else if a = C.horizUnpaired then Finset.univ.sup C.horizLength + (n - 2 * C.tau).natAbs + 2
@@ -519,9 +544,9 @@ private theorem height_inr_lt (hP : C.basisChange = 1) {x y : C.Gen n} (hx : x.i
   all_goals rcases y with b | ⟨v', k'⟩ | ⟨h', k'⟩ | j' <;> simp [hP, Matrix.one_apply] <;>
     grind [height]
 
-/-- **The type `D` structure is bounded** when the vertically and horizontally simplified bases
-coincide, unless the framing is at least `2τ` and the distinguished elements `ξ₀` and `η₀` agree.
-Its coefficients then increase a height function. -/
+/-- *The type $`D` structure is bounded* when the vertically and horizontally simplified bases
+coincide, unless the framing is at least $`2\tau` and the distinguished elements $`\xi_0` and
+$`\eta_0` agree. Its coefficients then increase a height function. -/
 theorem isBounded_typeD (hP : C.basisChange = 1)
     (h : n < 2 * C.tau ∨ C.vertUnpaired ≠ C.horizUnpaired) : (C.typeD n).IsBounded :=
   (C.typeD n).isBounded_of_lt (height C n) fun x _ hxy ↦ by
@@ -532,8 +557,8 @@ theorem isBounded_typeD (hP : C.basisChange = 1)
 /-! ### The unknot -/
 
 variable (R) in
-/-- **The unknot**: the arrow data of its knot Floer complex, with a single generator, which is both
-`ξ₀` and `η₀`, no arrows, and `τ = 0`, the invariant `τ` of the unknot. -/
+/-- *The unknot*: the arrow data of its knot Floer complex, with a single generator, which is both
+$`\xi_0` and $`\eta_0`, no arrows, and $`\tau = 0`, the invariant $`\tau` of the unknot. -/
 def unknot : SimplifiedKnotComplex R Unit Empty Empty where
   basisChange := 1
   vertSource := Empty.elim
@@ -557,7 +582,8 @@ theorem unknot_basisChange : (unknot R).basisChange = 1 :=
 theorem unknot_tau : (unknot R).tau = 0 :=
   (rfl)
 
-/-- **The unknot complement with framing `-(n + 1)`** is the chain `torusChainTypeD n`. -/
+/-- *The unknot complement with framing $`-(n + 1)`* is the chain
+$`\operatorname{torusChainTypeD}(n)`. -/
 theorem exists_reindex_typeD_unknot_neg_eq_torusChainTypeD (n : ℕ) :
     ∃ e : (unknot R).Gen (-(n + 1)) ≃ Option (Fin (n + 1)),
       ((unknot R).typeD (-(n + 1))).reindex e = torusChainTypeD R n := by
@@ -582,7 +608,8 @@ theorem exists_reindex_typeD_unknot_neg_eq_torusChainTypeD (n : ℕ) :
   · cases x <;> simp [f]
   · rcases x with _ | l <;> rcases y with _ | l' <;> simp [f] <;> grind
 
-/-- **The unknot complement with framing `0`** is the type `D` structure `δ¹ x = ρ₁₂ ⊗ x`. -/
+/-- *The unknot complement with framing $`0`* is the type $`D` structure
+$`\delta^1 x = \rho_{12} \otimes x`. -/
 theorem exists_reindex_typeD_unknot_zero_eq_torusRho₁₂TypeD :
     ∃ e : (unknot R).Gen 0 ≃ Unit, ((unknot R).typeD 0).reindex e = torusRho₁₂TypeD R := by
   let f : Unit ≃ (unknot R).Gen 0 :=
@@ -600,8 +627,8 @@ theorem exists_reindex_typeD_unknot_zero_eq_torusRho₁₂TypeD :
   · simp [f]
 
 variable (R) in
-/-- The cycle of generators of the unknot complement with framing `n + 1`: the `i`-th generator is
-`x` when `i ≡ 0` and `μ_{r - 1}` when `i ≡ r ≠ 0` modulo `n + 2`. -/
+/-- The cycle of generators of the unknot complement with framing $`n + 1`: the {lean}`i`-th
+generator is $`x` when $`i \equiv 0` and $`\mu_{r - 1}` when $`i \equiv r \ne 0` modulo $`n + 2`. -/
 private def unknotCycle (n i : ℕ) : (unknot R).Gen (n + 1) :=
   if i % (n + 2) = 0 then .inl ()
   else .inr (.inr (.inr ⟨i % (n + 2) - 1, by
@@ -610,7 +637,8 @@ private def unknotCycle (n i : ℕ) : (unknot R).Gen (n + 1) :=
     omega⟩))
 
 variable (R) in
-/-- The cycle passes from `x` to `μ₀`, from `μ_{r - 1}` to `μ_r` and from `μₙ` back to `x`. -/
+/-- The cycle passes from $`x` to $`\mu_0`, from $`\mu_{r - 1}` to $`\mu_r` and from $`\mu_n` back
+to $`x`. -/
 private theorem unknotCycle_cases (n i : ℕ) :
     (unknotCycle R n i = .inl () ∧
       unknotCycle R n (i + 1) = .inr (.inr (.inr ⟨0, by simp only [unknot_tau]; omega⟩))) ∨
@@ -656,8 +684,8 @@ private theorem coeff_unknotCycle_eq_zero (n i : ℕ) {y : (unknot R).Gen (n + 1
     simp only [typeD_coeff_unstableChain_unstableChain, unknot_tau, mul_zero]
     split_ifs <;> first | omega | rfl
 
-/-- The coefficient from a generator of the cycle to the next one is a chord: `ρ₁₂₃`, `ρ₂₃` or
-`ρ₂`. -/
+/-- The coefficient from a generator of the cycle to the next one is a chord: $`\rho_{123}`,
+$`\rho_{23}` or $`\rho_2`. -/
 private theorem exists_coeff_unknotCycle_eq_oneStrandChord (n i : ℕ) :
     ∃ u v : Fin 4, ∃ huv : u < v,
       ((unknot R).typeD (n + 1)).coeff (unknotCycle R n i) (unknotCycle R n (i + 1)) =
@@ -674,10 +702,12 @@ private theorem exists_coeff_unknotCycle_eq_oneStrandChord (n i : ℕ) :
       sub_zero, Units.val_one, Matrix.one_apply_eq, one_smul]
     split_ifs <;> first | omega | rfl
 
-/-- **The unknot complement with positive framing `n + 1` is not bounded**: its generators form
-the cycle `x → ρ₁₂₃ ⊗ μ₀ → ρ₂₃ ⊗ μ₁ → ⋯ → ρ₂₃ ⊗ μₙ → ρ₂ ⊗ x`, along which the iterates of `δ¹`
-never vanish. So `TauCeti.SimplifiedKnotComplex.isBounded_typeD` needs its hypothesis that the
-framing is below `2τ` when `ξ₀ = η₀`. -/
+/-- *The unknot complement with positive framing $`n + 1` is not bounded*: its generators form the
+cycle
+$`x \to \rho_{123} \otimes \mu_0 \to \rho_{23} \otimes \mu_1 \to \cdots \to \rho_{23} \otimes \mu_n \to \rho_2 \otimes x`,
+along which the iterates of $`\delta^1` never vanish. So
+{name}`TauCeti.SimplifiedKnotComplex.isBounded_typeD` needs its hypothesis that the framing is below
+$`2\tau` when $`\xi_0 = \eta_0`. -/
 theorem not_isBounded_typeD_unknot [Nontrivial R] (n : ℕ) :
     ¬((unknot R).typeD (n + 1)).IsBounded :=
   TypeDStructure.not_isBounded_of_forall_coeff_eq_zero_of_tprod_ne_zero _ (unknotCycle R n)

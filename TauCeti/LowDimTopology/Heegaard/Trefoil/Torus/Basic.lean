@@ -9,61 +9,69 @@ public import TauCeti.LowDimTopology.Heegaard.CircleTimesSphere.Torus.Basic
 public import TauCeti.LowDimTopology.Heegaard.Trefoil
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-one diagram of the trefoil drawn on the torus
 
-On the torus `T² = ℝ² / ℤ²` let `α` be the straight circle `y = 0` of direction `(1, 0)`, and let
-`β` be the image of the curve `t ↦ (t, t - sin (2π t) / 4)` (`TauCeti.trefoilBetaMap`), both
-oriented by increasing `t`. The second coordinate of `β` increases by one along a turn, so `β` is a
-graph over `α` of degree one, an embedded circle of class `(1, 1)`. This is the genus-one doubly
-pointed diagram of the trefoil recorded combinatorially by
-`TauCeti.HeegaardRegionSystem.trefoil`, and this file draws it.
+On the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the straight circle $`y = 0` of
+direction $`(1, 0)`, and let $`\beta` be the image of the curve
+$`t \mapsto (t, t - \sin(2\pi t) / 4)` ({forward}`TauCeti.trefoilBetaMap`), both oriented by
+increasing $`t`. The second coordinate of $`\beta` increases by one along a turn, so $`\beta` is a
+graph over $`\alpha` of degree one, an embedded circle of class $`(1, 1)`. This is the genus-one
+doubly pointed diagram of the trefoil recorded combinatorially by
+{name}`TauCeti.HeegaardRegionSystem.trefoil`, and this file draws it.
 
-* **Three arcs.** Write `h(t) = t - sin (2π t) / 4` for the lifted height of `β`
-  (`t + TauCeti.circleTimesSphereHeight (-1 / 4) t`, the height function of the `S¹ × S²` diagram
-  with `ε = -1/4`). Cutting the torus along `α` leaves an annulus, which `β` meets in three arcs
-  (`TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_zero_quarter`,
-  `TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_quarter_threeQuarters`,
-  `TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_threeQuarters_one`): over
-  `0 < t < 1/4` the height lies in `(-1/4, 0)`, a rainbow just below `α` from `(0, 0)` to
-  `(1/4, 0)`; over `1/4 < t < 3/4` it runs across the annulus from `0` to `1`, the vertical arc
-  from `(1/4, 0)` to `(3/4, 0)`; over `3/4 < t < 1` it lies in `(1, 5/4)`, a rainbow just above
-  `α` from `(3/4, 0)` to `(0, 0)`. This is the shape of the diagram described in
-  `TauCeti.LowDimTopology.Heegaard.Trefoil`, with the rainbows bounding the bigons `B_z` below `α`
-  and `B_w` above it.
-* **Three generators.** The circles meet in exactly the three points `x₀ = (1/4, 0)`,
-  `x₁ = (3/4, 0)` and `x₂ = (0, 0)` (`TauCeti.trefoilTorusPoint`,
-  `TauCeti.range_trefoilBetaMap_inter_straightCircle`,
-  `TauCeti.ncard_range_trefoilBetaMap_inter_straightCircle`). The heights are `0`, `1` and `0`
-  there and the slopes of `h` are `1`, `1` and `1 - π / 2 < 0`
-  (`TauCeti.hasDerivAt_add_circleTimesSphereHeight_neg_quarter_trefoilCrossing`), so `β` crosses
-  `α` transversally, upwards at `x₀` and `x₁` and downwards at `x₂`: the algebraic intersection
-  number is one.
-* **First homology.** The circles `α` and `β` have classes `(1, 0)` and `(1, 1)` in
-  `H₁(T²; ℤ) = ℤ²` (`TauCeti.torusFirstHomologyEquiv_trefoilBetaLoop`), which span it
-  (`TauCeti.span_classes_trefoil`). So `H₁(T²) / ⟨[α], [β]⟩ = 0`, as for any genus-one diagram
-  whose curves meet algebraically once. The identification of this quotient with the first
-  homology of the represented manifold `S³` is not formalized here.
+* *Three arcs.* Write $`h(t) = t - \sin(2\pi t) / 4` for the lifted height of $`\beta`
+  ({forward_lean}`t + TauCeti.circleTimesSphereHeight (-1 / 4) t`, the height function of the
+  $`S^1 \times S^2` diagram with $`\varepsilon = -1/4`). Cutting the torus along $`\alpha` leaves an
+  annulus, which $`\beta` meets in three arcs
+  ({forward}`TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_zero_quarter`,
+  {forward}`TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_quarter_threeQuarters`,
+  {forward}`TauCeti.add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_threeQuarters_one`):
+  over $`0 < t < 1/4` the height lies in $`(-1/4, 0)`, a rainbow just below $`\alpha` from $`(0, 0)`
+  to $`(1/4, 0)`; over $`1/4 < t < 3/4` it runs across the annulus from $`0` to $`1`, the vertical
+  arc from $`(1/4, 0)` to $`(3/4, 0)`; over $`3/4 < t < 1` it lies in $`(1, 5/4)`, a rainbow just
+  above $`\alpha` from $`(3/4, 0)` to $`(0, 0)`. This is the shape of the diagram described in
+  {module}`TauCeti.LowDimTopology.Heegaard.Trefoil`, with the rainbows bounding the bigons $`B_z`
+  below $`\alpha` and $`B_w` above it.
+* *Three generators.* The circles meet in exactly the three points $`x_0 = (1/4, 0)`,
+  $`x_1 = (3/4, 0)` and $`x_2 = (0, 0)` ({forward}`TauCeti.trefoilTorusPoint`,
+  {forward}`TauCeti.range_trefoilBetaMap_inter_straightCircle`,
+  {forward}`TauCeti.ncard_range_trefoilBetaMap_inter_straightCircle`). The heights are $`0`, $`1`
+  and $`0` there and the slopes of $`h` are $`1`, $`1` and $`1 - \pi / 2 < 0`
+  ({forward}`TauCeti.hasDerivAt_add_circleTimesSphereHeight_neg_quarter_trefoilCrossing`), so
+  $`\beta` crosses $`\alpha` transversally, upwards at $`x_0` and $`x_1` and downwards at $`x_2`:
+  the algebraic intersection number is one.
+* *First homology.* The circles $`\alpha` and $`\beta` have classes $`(1, 0)` and $`(1, 1)` in
+  $`H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2`
+  ({forward}`TauCeti.torusFirstHomologyEquiv_trefoilBetaLoop`), which span it
+  ({forward}`TauCeti.span_classes_trefoil`). So $`H_1(T^2) / \langle[\alpha], [\beta]\rangle = 0`,
+  as for any genus-one diagram whose curves meet algebraically once. The identification of this
+  quotient with the first homology of the represented manifold $`S^3` is not formalized here.
 
-The comparison with the incidence data `TauCeti.HeegaardRegionSystem.trefoil b` reads its generators
-and successor maps off the drawing. The generator at the intersection point `a` is the point `x_a`
-(`TauCeti.trefoilTorusGeneratorEquiv`, `TauCeti.coe_trefoilTorusGeneratorEquiv`). Moving from `x_a`
-along `α` or along `β` by the length `ℓ_a` of the arc starting there (`1/2`, `1/4` and `1/4`,
-`TauCeti.trefoilArcLength`) reaches the successor `alphaNext a = betaNext a = a + 1`
-(`TauCeti.trefoilTorusPoint_add_alphaNext`, `TauCeti.trefoilBetaMap_betaNext`), and the arcs in
-between contain no other intersection point (`TauCeti.trefoilTorusPoint_add_notMem`,
-`TauCeti.trefoilBetaMap_add_notMem`). The comparison of the complementary regions with the region
-labels, the placement of the basepoints `w ∈ B_w` and `z ∈ B_z`, and the identification of the
-knot are not treated here.
+The comparison with the incidence data {forward_lean}`TauCeti.HeegaardRegionSystem.trefoil b` reads
+its generators and successor maps off the drawing. The generator at the intersection point $`a` is
+the point $`x_a` ({forward}`TauCeti.trefoilTorusGeneratorEquiv`,
+{forward}`TauCeti.coe_trefoilTorusGeneratorEquiv`). Moving from $`x_a` along $`\alpha` or along
+$`\beta` by the length $`\mathcal{l}_a` of the arc starting there ($`1/2`, $`1/4` and $`1/4`,
+{forward}`TauCeti.trefoilArcLength`) reaches the successor
+$`\operatorname{alphaNext}(a) = \operatorname{betaNext}(a) = a + 1`
+({forward}`TauCeti.trefoilTorusPoint_add_alphaNext`, {forward}`TauCeti.trefoilBetaMap_betaNext`),
+and the arcs in between contain no other intersection point
+({forward}`TauCeti.trefoilTorusPoint_add_notMem`, {forward}`TauCeti.trefoilBetaMap_add_notMem`). The
+comparison of the complementary regions with the region labels, the placement of the basepoints
+$`w \in B_w` and $`z \in B_z`, and the identification of the knot are not treated here.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), for doubly pointed diagrams and the
   trefoil.
-* H. Goda, H. Matsuda and T. Morifuji, *Knot Floer homology of (1,1)-knots*, Geom. Dedicata
-  **112** (2005), 197–214, for genus-one doubly pointed diagrams built from one vertical arc and
+* H. Goda, H. Matsuda and T. Morifuji, _Knot Floer homology of (1,1)-knots_, Geom. Dedicata
+  *112* (2005), 197–214, for genus-one doubly pointed diagrams built from one vertical arc and
   rainbows.
 -/
 
@@ -75,13 +83,15 @@ open Real Set
 
 namespace TauCeti
 
-/-! ### The lifted height of the attaching circle `β`
+/-! ### The lifted height of the attaching circle $`\beta`
 
-The attaching circle `β` is the curve `θ ↦ (θ, θ + circleTimesSphereHeight (-1 / 4) θ)`
-(`TauCeti.trefoilBetaMap`), with the height `-sin (2π θ) / 4` of the `S¹ × S²` diagram for
-`ε = -1/4`. -/
+The attaching circle $`\beta` is the curve
+{lean}`fun θ : UnitAddCircle ↦ (θ, θ + (circleTimesSphereHeight (-1 / 4) θ : UnitAddCircle))`
+({forward}`TauCeti.trefoilBetaMap`), with the height $`-\sin(2\pi \theta) / 4` of the
+$`S^1 \times S^2` diagram for $`\varepsilon = -1/4`. -/
 
-/-- **The rainbow below `α`.** For `0 < t < 1/4` the lifted height of `β` lies in `(-1/4, 0)`. -/
+/-- *The rainbow below $`\alpha`.* For $`0 < t < 1/4` the lifted height of $`\beta` lies in
+$`(-1/4, 0)`. -/
 theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_zero_quarter {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) (1 / 4)) :
     t + circleTimesSphereHeight (-1 / 4) t ∈ Ioo (-1 / 4 : ℝ) 0 := by
@@ -93,7 +103,7 @@ theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_zero_quarter 
   have h₁ := sin_le_one (2 * π * t)
   constructor <;> linarith [ht.1]
 
-/-- For `1/4 < t ≤ 1/2` the lifted height of `β` lies in `(0, 3/4]`. -/
+/-- For $`1/4 < t \le 1/2` the lifted height of $`\beta` lies in $`(0, 3/4]`. -/
 private theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioc_of_mem_Ioc {t : ℝ}
     (ht : t ∈ Ioc (1 / 4 : ℝ) (1 / 2)) :
     t + circleTimesSphereHeight (-1 / 4) t ∈ Ioc (0 : ℝ) (3 / 4) := by
@@ -102,8 +112,8 @@ private theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioc_of_mem_Ioc {t : 
   have h₂ := neg_one_le_sin (2 * π * t)
   constructor <;> linarith [ht.1, ht.2]
 
-/-- **The vertical arc.** For `1/4 < t < 3/4` the lifted height of `β` lies in `(0, 1)`: this arc
-of `β` crosses the annulus obtained by cutting the torus along `α`. -/
+/-- *The vertical arc.* For $`1/4 < t < 3/4` the lifted height of $`\beta` lies in $`(0, 1)`: this
+arc of $`\beta` crosses the annulus obtained by cutting the torus along $`\alpha`. -/
 theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_quarter_threeQuarters {t : ℝ}
     (ht : t ∈ Ioo (1 / 4 : ℝ) (3 / 4)) :
     t + circleTimesSphereHeight (-1 / 4) t ∈ Ioo (0 : ℝ) 1 := by
@@ -115,7 +125,8 @@ theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_quarter_three
     rw [circleTimesSphereHeight_coe_one_sub] at h'
     exact ⟨by linarith [h'.2], by linarith [h'.1]⟩
 
-/-- **The rainbow above `α`.** For `3/4 < t < 1` the lifted height of `β` lies in `(1, 5/4)`. -/
+/-- *The rainbow above $`\alpha`.* For $`3/4 < t < 1` the lifted height of $`\beta` lies in
+$`(1, 5/4)`. -/
 theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_threeQuarters_one {t : ℝ}
     (ht : t ∈ Ioo (3 / 4 : ℝ) 1) :
     t + circleTimesSphereHeight (-1 / 4) t ∈ Ioo (1 : ℝ) (5 / 4) := by
@@ -126,8 +137,8 @@ theorem add_circleTimesSphereHeight_neg_quarter_mem_Ioo_of_mem_Ioo_threeQuarters
 
 /-! ### The three intersection points -/
 
-/-- The parameters `1/4`, `3/4` and `0` of the intersection points `x₀`, `x₁` and `x₂` of the
-attaching circles of the genus-one diagram of the trefoil, in this order along both circles. -/
+/-- The parameters $`1/4`, $`3/4` and $`0` of the intersection points $`x_0`, $`x_1` and $`x_2` of
+the attaching circles of the genus-one diagram of the trefoil, in this order along both circles. -/
 def trefoilCrossing : Fin 3 → ℝ :=
   ![1 / 4, 3 / 4, 0]
 
@@ -146,7 +157,8 @@ theorem trefoilCrossing_two : trefoilCrossing 2 = 0 :=
 theorem trefoilCrossing_mem_Ico (a : Fin 3) : trefoilCrossing a ∈ Ico (0 : ℝ) 1 := by
   fin_cases a <;> norm_num
 
-/-- The lifted height of `β` at the intersection points `x₀`, `x₁`, `x₂` is `0`, `1`, `0`. -/
+/-- The lifted height of $`\beta` at the intersection points $`x_0`, $`x_1`, $`x_2` is $`0`, $`1`,
+$`0`. -/
 theorem add_circleTimesSphereHeight_neg_quarter_trefoilCrossing (a : Fin 3) :
     trefoilCrossing a + circleTimesSphereHeight (-1 / 4) (trefoilCrossing a) = ![0, 1, 0] a := by
   match a with
@@ -162,16 +174,16 @@ theorem add_circleTimesSphereHeight_neg_quarter_trefoilCrossing (a : Fin 3) :
     norm_num
   | 2 => simp
 
-/-- A parameter `s ∈ [0, 1)` represents the same point of the circle as the parameter of `x_a`
+/-- A parameter $`s \in [0, 1)` represents the same point of the circle as the parameter of $`x_a`
 exactly when it equals it. -/
 private theorem coe_eq_coe_trefoilCrossing_iff {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) (a : Fin 3) :
     (s : UnitAddCircle) = (trefoilCrossing a : UnitAddCircle) ↔ s = trefoilCrossing a :=
   AddCircle.coe_eq_coe_iff_of_mem_Ico (p := (1 : ℝ)) (a := 0) (by rw [zero_add]; exact hs)
     (by rw [zero_add]; exact trefoilCrossing_mem_Ico a)
 
-/-- **The intersection parameters.** For `0 ≤ t < 1`, the lifted height `t - sin (2π t) / 4` of
-`β` is an integer exactly when `t` is one of the parameters `1/4`, `3/4`, `0` of the intersection
-points. -/
+/-- *The intersection parameters.* For $`0 \le t < 1`, the lifted height $`t - \sin(2\pi t) / 4` of
+$`\beta` is an integer exactly when {lean}`t` is one of the parameters $`1/4`, $`3/4`, $`0` of the
+intersection points. -/
 theorem exists_add_circleTimesSphereHeight_neg_quarter_eq_int_iff {t : ℝ}
     (ht : t ∈ Ico (0 : ℝ) 1) :
     (∃ n : ℤ, t + circleTimesSphereHeight (-1 / 4) t = n) ↔ ∃ a, t = trefoilCrossing a := by
@@ -206,9 +218,10 @@ theorem exists_add_circleTimesSphereHeight_neg_quarter_eq_int_iff {t : ℝ}
     · exact ⟨1, by simp⟩
     · exact ⟨0, by simp⟩
 
-/-- **Transversality.** The lifted height `t - sin (2π t) / 4` of `β` has slope `1`, `1` and
-`1 - π / 2 < 0` at the intersection points `x₀`, `x₁` and `x₂`, so `β` crosses the horizontal
-circle `α` transversally there, upwards at `x₀` and `x₁` and downwards at `x₂`. -/
+/-- *Transversality.* The lifted height $`t - \sin(2\pi t) / 4` of $`\beta` has slope $`1`, $`1` and
+$`1 - \pi / 2 < 0` at the intersection points $`x_0`, $`x_1` and $`x_2`, so $`\beta` crosses the
+horizontal circle $`\alpha` transversally there, upwards at $`x_0` and $`x_1` and downwards at
+$`x_2`. -/
 theorem hasDerivAt_add_circleTimesSphereHeight_neg_quarter_trefoilCrossing (a : Fin 3) :
     HasDerivAt (fun t : ℝ ↦ t + circleTimesSphereHeight (-1 / 4) t) (![1, 1, 1 - π / 2] a)
       (trefoilCrossing a) := by
@@ -234,11 +247,11 @@ theorem hasDerivAt_add_circleTimesSphereHeight_neg_quarter_trefoilCrossing (a : 
     simp only [Matrix.cons_val]
     ring
 
-/-! ### The attaching circle `β` -/
+/-! ### The attaching circle $`\beta` -/
 
-/-- The attaching circle `β` of the genus-one diagram of the trefoil: the curve
-`θ ↦ (θ, θ - sin (2π θ) / 4)` in the torus `T² = ℝ² / ℤ²`, a graph over the first coordinate of
-degree one. -/
+/-- The attaching circle $`\beta` of the genus-one diagram of the trefoil: the curve
+$`\theta \mapsto (\theta, \theta - \sin(2\pi \theta) / 4)` in the torus
+$`T^2 = \mathbb{R}^2 / \mathbb{Z}^2`, a graph over the first coordinate of degree one. -/
 def trefoilBetaMap (θ : UnitAddCircle) : UnitAddTorus (Fin 2) :=
   ![θ, θ + (circleTimesSphereHeight (-1 / 4) θ : UnitAddCircle)]
 
@@ -251,7 +264,7 @@ theorem trefoilBetaMap_apply_one (θ : UnitAddCircle) :
     trefoilBetaMap θ 1 = θ + (circleTimesSphereHeight (-1 / 4) θ : UnitAddCircle) :=
   (rfl)
 
-/-- The map `β` is injective: its first coordinate is the identity of the circle. -/
+/-- The map $`\beta` is injective: its first coordinate is the identity of the circle. -/
 theorem trefoilBetaMap_injective : Function.Injective trefoilBetaMap :=
   fun θ θ' h ↦ by simpa using congrFun h 0
 
@@ -261,20 +274,20 @@ theorem continuous_trefoilBetaMap : Continuous trefoilBetaMap := by
   unfold trefoilBetaMap
   fun_prop
 
-/-- **`β` is an embedded circle.** -/
+/-- *$`\beta` is an embedded circle.* -/
 theorem isClosedEmbedding_trefoilBetaMap : Topology.IsClosedEmbedding trefoilBetaMap :=
   continuous_trefoilBetaMap.isClosedEmbedding trefoilBetaMap_injective
 
-/-- The point of `β` over the class of `t` lies on `α = {y = 0}` exactly when the lifted height
-`t - sin (2π t) / 4` is an integer. -/
+/-- The point of $`\beta` over the class of {lean}`t` lies on $`\alpha = \{y = 0\}` exactly when the
+lifted height $`t - \sin(2\pi t) / 4` is an integer. -/
 theorem trefoilBetaMap_coe_mem_straightCircle_iff {t : ℝ} :
     trefoilBetaMap t ∈ straightCircle UnitAddCircle ![1, 0] ↔
       ∃ n : ℤ, t + circleTimesSphereHeight (-1 / 4) t = n := by
   rw [mem_straightCircle_one_zero_iff, trefoilBetaMap_apply_one, ← AddCircle.coe_add,
     UnitAddCircle.coe_eq_zero_iff]
 
-/-- **The intersection points on `β`.** A point of `β` lies on `α` exactly when it lies over one of
-the parameters `1/4`, `3/4`, `0`. -/
+/-- *The intersection points on $`\beta`.* A point of $`\beta` lies on $`\alpha` exactly when it
+lies over one of the parameters $`1/4`, $`3/4`, $`0`. -/
 theorem trefoilBetaMap_mem_straightCircle_iff {θ : UnitAddCircle} :
     trefoilBetaMap θ ∈ straightCircle UnitAddCircle ![1, 0] ↔
       ∃ a, θ = (trefoilCrossing a : UnitAddCircle) := by
@@ -286,8 +299,8 @@ theorem trefoilBetaMap_mem_straightCircle_iff {θ : UnitAddCircle} :
     exists_add_circleTimesSphereHeight_neg_quarter_eq_int_iff hmem,
     coe_eq_coe_trefoilCrossing_iff hmem]
 
-/-- The intersection points `x₀ = (1/4, 0)`, `x₁ = (3/4, 0)` and `x₂ = (0, 0)` of the attaching
-circles of the genus-one diagram of the trefoil. -/
+/-- The intersection points $`x_0 = (1/4, 0)`, $`x_1 = (3/4, 0)` and $`x_2 = (0, 0)` of the
+attaching circles of the genus-one diagram of the trefoil. -/
 def trefoilTorusPoint (a : Fin 3) : UnitAddTorus (Fin 2) :=
   ![(trefoilCrossing a : UnitAddCircle), 0]
 
@@ -306,7 +319,7 @@ theorem trefoilTorusPoint_injective : Function.Injective trefoilTorusPoint := by
     (by simpa using congrFun h 0)
   fin_cases a <;> fin_cases b <;> first | rfl | norm_num at h₀
 
-/-- The point `x_a` is the point of `β` over the parameter of `x_a`. -/
+/-- The point $`x_a` is the point of $`\beta` over the parameter of $`x_a`. -/
 theorem trefoilBetaMap_trefoilCrossing (a : Fin 3) :
     trefoilBetaMap (trefoilCrossing a) = trefoilTorusPoint a := by
   ext i
@@ -318,8 +331,8 @@ theorem trefoilBetaMap_trefoilCrossing (a : Fin 3) :
     exact (exists_add_circleTimesSphereHeight_neg_quarter_eq_int_iff
       (trefoilCrossing_mem_Ico a)).2 ⟨a, rfl⟩
 
-/-- **The generators of the diagram of the trefoil.** The attaching circle `β` meets the straight
-circle `α = {y = 0}` exactly in the three points `(1/4, 0)`, `(3/4, 0)` and `(0, 0)`. -/
+/-- *The generators of the diagram of the trefoil.* The attaching circle $`\beta` meets the straight
+circle $`\alpha = \{y = 0\}` exactly in the three points $`(1/4, 0)`, $`(3/4, 0)` and $`(0, 0)`. -/
 theorem range_trefoilBetaMap_inter_straightCircle :
     range trefoilBetaMap ∩ straightCircle UnitAddCircle ![1, 0] = range trefoilTorusPoint := by
   ext x
@@ -340,8 +353,8 @@ theorem ncard_range_trefoilBetaMap_inter_straightCircle :
 
 /-! ### First homology -/
 
-/-- The attaching circle `β` as a loop at `0` in the torus: at the time `t ∈ [0, 1]` it is the
-point `(t, t - sin (2π t) / 4)`. -/
+/-- The attaching circle $`\beta` as a loop at $`0` in the torus: at the time $`t \in [0, 1]` it is
+the point $`(t, t - \sin(2\pi t) / 4)`. -/
 def trefoilBetaLoop : Path (0 : UnitAddTorus (Fin 2)) 0 where
   toFun t := trefoilBetaMap ((t : ℝ) : UnitAddCircle)
   continuous_toFun := continuous_trefoilBetaMap.comp (by fun_prop)
@@ -357,8 +370,8 @@ theorem trefoilBetaLoop_apply (t : unitInterval) :
     trefoilBetaLoop t = trefoilBetaMap ((t : ℝ) : UnitAddCircle) :=
   (rfl)
 
-/-- The lift of the loop `TauCeti.trefoilBetaLoop` to `ℝ²`: the path `t ↦ (t, t - sin (2π t) / 4)`
-from `0` to `(1, 1)`. -/
+/-- The lift of the loop {name}`TauCeti.trefoilBetaLoop` to $`\mathbb{R}^2`: the path
+$`t \mapsto (t, t - \sin(2\pi t) / 4)` from $`0` to $`(1, 1)`. -/
 private def trefoilBetaLift : Path (0 : Fin 2 → ℝ) fun i ↦ ((![1, 1] : Fin 2 → ℤ) i : ℝ) * 1 where
   toFun t := ![(t : ℝ), (t : ℝ) + circleTimesSphereHeight (-1 / 4) ((t : ℝ) : UnitAddCircle)]
   continuous_toFun := by
@@ -373,7 +386,9 @@ private def trefoilBetaLift : Path (0 : Fin 2 → ℝ) fun i ↦ ((![1, 1] : Fin
     ext i
     fin_cases i <;> simp
 
-/-- **The class of `β`.** The attaching circle `β` has class `(1, 1)` in `H₁(T²; ℤ) = ℤ²`. -/
+/-- *The class of $`\beta`.* The attaching circle $`\beta` has class $`(1, 1)` in
+$`H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2`.
+-/
 theorem torusFirstHomologyEquiv_trefoilBetaLoop :
     torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero)
         (HurewiczOne.H₁AddEquivHomology ℤ _ (HurewiczOne.loopClass ℤ
@@ -384,9 +399,10 @@ theorem torusFirstHomologyEquiv_trefoilBetaLoop :
   ext i
   fin_cases i <;> simp [trefoilBetaLift, trefoilBetaMap]
 
-/-- **The classes of `α` and `β` span `H₁(T²; ℤ)`.** The classes `(1, 0)` of `α` and `(1, 1)` of
-`β` span `H₁(T²; ℤ) = ℤ²`, so `H₁(T²) / ⟨[α], [β]⟩ = 0`. The comparison of this quotient with the
-first homology of the represented manifold is not formalized here. -/
+/-- *The classes of $`\alpha` and $`\beta` span $`H_1(T^2; \mathbb{Z})`.* The classes $`(1, 0)` of
+$`\alpha` and $`(1, 1)` of $`\beta` span $`H_1(T^2; \mathbb{Z}) = \mathbb{Z}^2`, so
+$`H_1(T^2) / \langle[\alpha], [\beta]\rangle = 0`. The comparison of this quotient with the first
+homology of the represented manifold is not formalized here. -/
 theorem span_classes_trefoil :
     Submodule.span ℤ
         {torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero)
@@ -402,9 +418,9 @@ theorem span_classes_trefoil :
 
 /-! ### Comparison with the incidence data -/
 
-/-- **The generators of the incidence data are the intersection points.** The generator of
-`TauCeti.HeegaardRegionSystem.trefoil b` at the intersection point `a` corresponds to the point
-`x_a` of the drawn diagram. -/
+/-- *The generators of the incidence data are the intersection points.* The generator of
+{lean}`TauCeti.HeegaardRegionSystem.trefoil b` at the intersection point $`a` corresponds to the
+point $`x_a` of the drawn diagram. -/
 def trefoilTorusGeneratorEquiv {B : Type*} (b : B → Fin 3) :
     (HeegaardRegionSystem.trefoil b).Generator ≃
       ↥(range trefoilBetaMap ∩ straightCircle UnitAddCircle ![1, 0]) :=
@@ -412,8 +428,8 @@ def trefoilTorusGeneratorEquiv {B : Type*} (b : B → Fin 3) :
     ((Equiv.ofInjective _ trefoilTorusPoint_injective).trans
       (Set.equivOfEq range_trefoilBetaMap_inter_straightCircle.symm))
 
-/-- The equivalence `TauCeti.trefoilTorusGeneratorEquiv` sends the generator at the intersection
-point `a` to the point `x_a`. -/
+/-- The equivalence {name}`TauCeti.trefoilTorusGeneratorEquiv` sends the generator at the
+intersection point {lean}`a` to the point $`x_a`. -/
 theorem coe_trefoilTorusGeneratorEquiv {B : Type*} (b : B → Fin 3) (a : Fin 3) :
     (trefoilTorusGeneratorEquiv b (HeegaardRegionSystem.trefoilGenerator b a) :
       UnitAddTorus (Fin 2)) = trefoilTorusPoint a := by
@@ -421,8 +437,8 @@ theorem coe_trefoilTorusGeneratorEquiv {B : Type*} (b : B → Fin 3) (a : Fin 3)
     ← HeegaardRegionSystem.trefoilGeneratorEquiv_apply, Equiv.symm_apply_apply,
     Set.equivOfEq_apply, Equiv.ofInjective_apply]
 
-/-- The lengths `1/2`, `1/4` and `1/4` of the arcs of `α`, and of `β`, from `x₀` to `x₁`, from `x₁`
-to `x₂` and from `x₂` to `x₀`, measured in the first coordinate. -/
+/-- The lengths $`1/2`, $`1/4` and $`1/4` of the arcs of $`\alpha`, and of $`\beta`, from $`x_0` to
+$`x_1`, from $`x_1` to $`x_2` and from $`x_2` to $`x_0`, measured in the first coordinate. -/
 def trefoilArcLength : Fin 3 → ℝ :=
   ![1 / 2, 1 / 4, 1 / 4]
 
@@ -438,7 +454,7 @@ theorem trefoilArcLength_one : trefoilArcLength 1 = 1 / 4 :=
 theorem trefoilArcLength_two : trefoilArcLength 2 = 1 / 4 :=
   (rfl)
 
-/-- The arc starting at `x_a` ends at `x_{a + 1}`. -/
+/-- The arc starting at $`x_a` ends at $`x_{a + 1}`. -/
 theorem coe_trefoilCrossing_add_trefoilArcLength (a : Fin 3) :
     ((trefoilCrossing a + trefoilArcLength a : ℝ) : UnitAddCircle) = trefoilCrossing (a + 1) := by
   fin_cases a
@@ -446,8 +462,8 @@ theorem coe_trefoilCrossing_add_trefoilArcLength (a : Fin 3) :
   · norm_num [AddCircle.coe_period]
   · norm_num
 
-/-- **The successor along `α`.** Moving from `x_a` by `ℓ_a` along `α` reaches the successor
-`alphaNext a` of `a` in the incidence data. -/
+/-- *The successor along $`\alpha`.* Moving from $`x_a` by $`\mathcal{l}_a` along $`\alpha` reaches
+the successor $`\operatorname{alphaNext}(a)` of {lean}`a` in the incidence data. -/
 theorem trefoilTorusPoint_add_alphaNext {B : Type*} (b : B → Fin 3) (a : Fin 3) :
     trefoilTorusPoint a + ![(trefoilArcLength a : UnitAddCircle), 0] =
       trefoilTorusPoint ((HeegaardRegionSystem.trefoil b).alphaNext a) := by
@@ -457,16 +473,16 @@ theorem trefoilTorusPoint_add_alphaNext {B : Type*} (b : B → Fin 3) (a : Fin 3
   · simp [← coe_trefoilCrossing_add_trefoilArcLength]
   · simp
 
-/-- **The successor along `β`.** Moving from `x_a` by `ℓ_a` along `β` reaches the successor
-`betaNext a` of `a` in the incidence data. -/
+/-- *The successor along $`\beta`.* Moving from $`x_a` by $`\mathcal{l}_a` along $`\beta` reaches
+the successor $`\operatorname{betaNext}(a)` of {lean}`a` in the incidence data. -/
 theorem trefoilBetaMap_betaNext {B : Type*} (b : B → Fin 3) (a : Fin 3) :
     trefoilBetaMap ((trefoilCrossing a + trefoilArcLength a : ℝ) : UnitAddCircle) =
       trefoilTorusPoint ((HeegaardRegionSystem.trefoil b).betaNext a) := by
   rw [HeegaardRegionSystem.trefoil_betaNext_apply, coe_trefoilCrossing_add_trefoilArcLength,
     trefoilBetaMap_trefoilCrossing]
 
-/-- The points strictly inside the arc of length `ℓ_a` starting at `x_a` have parameters in `[0, 1)`
-different from those of the intersection points. -/
+/-- The points strictly inside the arc of length $`\mathcal{l}_a` starting at $`x_a` have parameters
+in $`[0, 1)` different from those of the intersection points. -/
 private theorem trefoilCrossing_add_mem_Ico_and_ne {a : Fin 3} {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) (trefoilArcLength a)) :
     trefoilCrossing a + t ∈ Ico (0 : ℝ) 1 ∧ ∀ c, trefoilCrossing a + t ≠ trefoilCrossing c := by
@@ -481,8 +497,9 @@ private theorem trefoilCrossing_add_mem_Ico_and_ne {a : Fin 3} {t : ℝ}
       simp only [trefoilCrossing_zero, trefoilCrossing_one, trefoilCrossing_two] at h
       linarith
 
-/-- **No intersection point inside the arcs of `β`.** For `0 < t < ℓ_a`, the point of `β` over the
-parameter of `x_a` plus `t`, strictly between `x_a` and its successor, is not on `α`. -/
+/-- *No intersection point inside the arcs of $`\beta`.* For $`0 < t < \mathcal{l}_a`, the point of
+$`\beta` over the parameter of $`x_a` plus {lean}`t`, strictly between $`x_a` and its successor, is
+not on $`\alpha`. -/
 theorem trefoilBetaMap_add_notMem (a : Fin 3) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) (trefoilArcLength a)) :
     trefoilBetaMap ((trefoilCrossing a + t : ℝ) : UnitAddCircle) ∉
       straightCircle UnitAddCircle ![1, 0] := by
@@ -492,8 +509,8 @@ theorem trefoilBetaMap_add_notMem (a : Fin 3) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ
   rintro ⟨c, hc⟩
   exact hne c hc
 
-/-- **No intersection point inside the arcs of `α`.** For `0 < t < ℓ_a`, the point `x_a + (t, 0)`
-of `α`, strictly between `x_a` and its successor, is not on `β`. -/
+/-- *No intersection point inside the arcs of $`\alpha`.* For $`0 < t < \mathcal{l}_a`, the point
+$`x_a + (t, 0)` of $`\alpha`, strictly between $`x_a` and its successor, is not on $`\beta`. -/
 theorem trefoilTorusPoint_add_notMem (a : Fin 3) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) (trefoilArcLength a)) :
     trefoilTorusPoint a + ![(t : UnitAddCircle), 0] ∉ range trefoilBetaMap := by

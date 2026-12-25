@@ -8,64 +8,72 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Algebra.Homology.ModuleCat.IsoOfLinearEquiv
 public import TauCeti.LowDimTopology.Heegaard.Knot.Full.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov-graded full complex of a multi-pointed Heegaard diagram and its subcomplexes
 
-Let `H` be a multi-pointed Heegaard diagram with basepoints `z₁, …, z_b` and `gr` a Maslov grading
-of its generators (`TauCeti.HeegaardRegionSystem.IsMaslovGrading`). The full differential, with one
-variable `X_{zᵢ}` for each basepoint, lowers the degree of the full complex by one
-(`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_fullDifferential`), where `X^e x` has
-degree `gr(x) - 2 ∑ᵢ e(zᵢ)`. Whenever the full differential squares to zero, its pieces of integer
-degree, with the restricted differentials, form a chain complex of `𝔽₂`-vector spaces indexed by
-`ℤ` (`TauCeti.HeegaardRegionSystem.fullGradedComplex`). The variables lower the degree by two, so
-its terms are vector spaces over `𝔽₂` and not modules over the polynomial ring.
+Let $`H` be a multi-pointed Heegaard diagram with basepoints $`z_1, \ldots, z_b` and
+$`\operatorname{gr}` a Maslov grading of its generators
+({name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading`). The full differential, with one variable
+$`X_{z_i}` for each basepoint, lowers the degree of the full complex by one
+({name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_fullDifferential`), where
+$`X^e x` has degree $`\operatorname{gr}(x) - 2 \sum_i e(z_i)`. Whenever the full differential
+squares to zero, its pieces of integer degree, with the restricted differentials, form a chain
+complex of $`\mathbb{F}_2`-vector spaces indexed by $`\mathbb{Z}`
+({forward}`TauCeti.HeegaardRegionSystem.fullGradedComplex`). The variables lower the degree by two,
+so its terms are vector spaces over $`\mathbb{F}_2` and not modules over the polynomial ring.
 
-An `𝔽₂`-subspace `F` of the full complex which the full differential maps into itself, such as a
-level of an Alexander filtration, cuts out a subcomplex
-(`TauCeti.HeegaardRegionSystem.fullGradedSubcomplex`) whose term in degree `m` consists of the
-chains of `F` of degree `m`. Inclusions of such subspaces give chain maps between these
-subcomplexes (`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexMap`) and into the full complex
-(`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexι`), compatibly with each other: an increasing
-family of such subspaces is a filtration of the Maslov-graded full complex by subcomplexes.
-A family of `𝔽₂`-linear equivalences of the terms with those of another chain complex which
-intertwines the differentials gives an isomorphism of chain complexes
-(`TauCeti.HeegaardRegionSystem.fullGradedComplexIsoOfLinearEquiv` and
-`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexIsoOfLinearEquiv`), by the general
-`ChainComplex.isoOfLinearEquiv`.
+An $`\mathbb{F}_2`-subspace $`F` of the full complex which the full differential maps into itself,
+such as a level of an Alexander filtration, cuts out a subcomplex
+({forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplex`) whose term in degree $`m` consists of
+the chains of $`F` of degree $`m`. Inclusions of such subspaces give chain maps between these
+subcomplexes ({forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexMap`) and into the full
+complex ({forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexι`), compatibly with each other:
+an increasing family of such subspaces is a filtration of the Maslov-graded full complex by
+subcomplexes. A family of $`\mathbb{F}_2`-linear equivalences of the terms with those of another
+chain complex which intertwines the differentials gives an isomorphism of chain complexes
+({forward}`TauCeti.HeegaardRegionSystem.fullGradedComplexIsoOfLinearEquiv` and
+{forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexIsoOfLinearEquiv`), by the general
+{name}`ChainComplex.isoOfLinearEquiv`.
 
 The construction of these complexes and inclusions follows the grid-side
-`TauCeti.GridDiagram.gradedFilteredComplex` and
-`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplex`, with its inclusions
-`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplexMap` and
-`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplexι`, in
-`TauCeti.KnotTheory.Grid.Filtered.Complex`.
+{name (scope := "TauCeti.KnotTheory.Grid.Filtered.Complex")}`TauCeti.GridDiagram.gradedFilteredComplex`
+and
+{name (scope := "TauCeti.KnotTheory.Grid.Filtered.Complex")}`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplex`,
+with its inclusions
+{name (scope := "TauCeti.KnotTheory.Grid.Filtered.Complex")}`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplexMap`
+and
+{name (scope := "TauCeti.KnotTheory.Grid.Filtered.Complex")}`TauCeti.OddComponentGridDiagram.alexanderFiltrationComplexι`,
+in {module -checked}`TauCeti.KnotTheory.Grid.Filtered.Complex`.
 
 The full differential counts domains rather than holomorphic disks, so that it squares to zero is a
 hypothesis here rather than a theorem. For the Heegaard diagram of a grid diagram pointed at its
-`O`-markings it holds by the filtered grid complex, and the complexes of this file are then the
-filtered grid complexes (`TauCeti.LowDimTopology.Heegaard.Grid.Minus.Filtered`).
+$`O`-markings it holds by the filtered grid complex, and the complexes of this file are then the
+filtered grid complexes ({module -checked}`TauCeti.LowDimTopology.Heegaard.Grid.Minus.Filtered`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.fullGradedComplex`: the full complex as a chain complex of
-  `𝔽₂`-vector spaces graded by the Maslov grading.
-* `TauCeti.HeegaardRegionSystem.fullGradedSubcomplex`: the subcomplex cut out by a subspace
+* {forward}`TauCeti.HeegaardRegionSystem.fullGradedComplex`: the full complex as a chain complex of
+  $`\mathbb{F}_2`-vector spaces graded by the Maslov grading.
+* {forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplex`: the subcomplex cut out by a subspace
   preserved by the full differential.
-* `TauCeti.HeegaardRegionSystem.fullGradedSubcomplexMap` and
-  `TauCeti.HeegaardRegionSystem.fullGradedSubcomplexι`: the inclusions of these subcomplexes in
-  each other and in the full complex.
-* `TauCeti.HeegaardRegionSystem.fullGradedComplexIsoOfLinearEquiv` and
-  `TauCeti.HeegaardRegionSystem.fullGradedSubcomplexIsoOfLinearEquiv`: isomorphisms of these
-  complexes with chain complexes given by explicit linear data.
+* {forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexMap` and
+  {forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexι`: the inclusions of these
+  subcomplexes in each other and in the full complex.
+* {forward}`TauCeti.HeegaardRegionSystem.fullGradedComplexIsoOfLinearEquiv` and
+  {forward}`TauCeti.HeegaardRegionSystem.fullGradedSubcomplexIsoOfLinearEquiv`: isomorphisms of
+  these complexes with chain complexes given by explicit linear data.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §3, for the knot filtration of the
   Maslov-graded complex.
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2, for
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2, for
   the multi-pointed complexes with one variable for each basepoint.
 -/
 
@@ -84,7 +92,7 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint]
   {χ : Region → ℤ} {gr : H.Generator → ℚ}
 
-/-- The full differential maps a chain of integer degree `m + 1` to a chain of degree `m`. -/
+/-- The full differential maps a chain of integer degree $`m + 1` to a chain of degree {lean}`m`. -/
 theorem IsMaslovGrading.fullDifferential_mem_fullGradedPiece (hgr : H.IsMaslovGrading χ gr)
     {m : ℤ} {c : H.Generator →₀ MvPolynomial Basepoint (ZMod 2)}
     (hc : c ∈ H.fullGradedPiece (ZMod 2) gr ((m + 1 : ℤ) : ℚ)) :
@@ -94,8 +102,8 @@ theorem IsMaslovGrading.fullDifferential_mem_fullGradedPiece (hgr : H.IsMaslovGr
 
 /-! ### The Maslov-graded full complex -/
 
-/-- The full differential restricted to the pieces of consecutive integer degrees `m + 1` and `m`
-of the full complex. -/
+/-- The full differential restricted to the pieces of consecutive integer degrees $`m + 1` and
+{lean}`m` of the full complex. -/
 noncomputable def fullGradedDifferential (hgr : H.IsMaslovGrading χ gr) (m : ℤ) :
     H.fullGradedPiece (ZMod 2) gr ((m + 1 : ℤ) : ℚ) →ₗ[ZMod 2]
       H.fullGradedPiece (ZMod 2) gr (m : ℚ) :=
@@ -119,9 +127,10 @@ theorem fullGradedDifferential_comp_eq_zero (hgr : H.IsMaslovGrading χ gr)
   apply Subtype.ext
   simpa using LinearMap.congr_fun hsq (c : H.Generator →₀ MvPolynomial Basepoint (ZMod 2))
 
-/-- The **Maslov-graded full complex** of a multi-pointed Heegaard diagram whose full differential
-squares to zero: the chain complex of `𝔽₂`-vector spaces whose term in degree `m` is the span of
-the chains `X^e x` with `gr(x) - 2 ∑ᵢ e(zᵢ) = m`, with the full differential. -/
+/-- The *Maslov-graded full complex* of a multi-pointed Heegaard diagram whose full differential
+squares to zero: the chain complex of $`\mathbb{F}_2`-vector spaces whose term in degree $`m` is the
+span of the chains $`X^e x` with $`\operatorname{gr}(x) - 2 \sum_i e(z_i) = m`, with the full
+differential. -/
 noncomputable def fullGradedComplex (hgr : H.IsMaslovGrading χ gr)
     (hsq : H.fullDifferential χ ∘ₗ H.fullDifferential χ = 0) :
     ChainComplex (ModuleCat (ZMod 2)) ℤ :=
@@ -132,7 +141,8 @@ noncomputable def fullGradedComplex (hgr : H.IsMaslovGrading χ gr)
 
 variable (hgr : H.IsMaslovGrading χ gr) (hsq : H.fullDifferential χ ∘ₗ H.fullDifferential χ = 0)
 
-/-- The term of degree `m` of the Maslov-graded full complex is the piece of degree `m`. -/
+/-- The term of degree {lean}`m` of the Maslov-graded full complex is the piece of degree {lean}`m`.
+-/
 @[simp]
 theorem fullGradedComplex_X (m : ℤ) :
     (fullGradedComplex hgr hsq).X m =
@@ -155,8 +165,8 @@ theorem fullGradedComplex_d (m : ℤ) :
 
 variable {F F' F'' : Submodule (ZMod 2) (H.Generator →₀ MvPolynomial Basepoint (ZMod 2))}
 
-/-- The full differential restricted to the chains of a subspace `F`, preserved by it, of
-consecutive integer degrees `m + 1` and `m`. -/
+/-- The full differential restricted to the chains of a subspace {lean}`F`, preserved by it, of
+consecutive integer degrees $`m + 1` and {lean}`m`. -/
 noncomputable def fullGradedSubcomplexDifferential (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
     (m : ℤ) :
     ↥(H.fullGradedPiece (ZMod 2) gr ((m + 1 : ℤ) : ℚ) ⊓ F) →ₗ[ZMod 2]
@@ -184,9 +194,10 @@ theorem fullGradedSubcomplexDifferential_comp_eq_zero
   apply Subtype.ext
   simpa using LinearMap.congr_fun hsq (c : H.Generator →₀ MvPolynomial Basepoint (ZMod 2))
 
-/-- The **subcomplex cut out by a subspace** `F` of the full complex preserved by the full
-differential: its term in degree `m` consists of the chains of `F` of degree `m`. For `F` a level
-of an Alexander filtration this is that level of the filtered Maslov-graded complex. -/
+/-- The *subcomplex cut out by a subspace* {lean}`F` of the full complex preserved by the full
+differential: its term in degree $`m` consists of the chains of {lean}`F` of degree $`m`. For
+{lean}`F` a level of an Alexander filtration this is that level of the filtered Maslov-graded
+complex. -/
 noncomputable def fullGradedSubcomplex (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F) :
     ChainComplex (ModuleCat (ZMod 2)) ℤ :=
   ChainComplex.of (fun m => ModuleCat.of (ZMod 2) ↥(H.fullGradedPiece (ZMod 2) gr (m : ℚ) ⊓ F))
@@ -194,15 +205,15 @@ noncomputable def fullGradedSubcomplex (hF : ∀ c ∈ F, H.fullDifferential χ 
       rw [← ModuleCat.ofHom_comp, fullGradedSubcomplexDifferential_comp_eq_zero hgr hsq hF,
         ModuleCat.ofHom_zero]
 
-/-- The term of degree `m` of the subcomplex cut out by `F` consists of the chains of `F` of
-degree `m`. -/
+/-- The term of degree {lean}`m` of the subcomplex cut out by {lean}`F` consists of the chains of
+{lean}`F` of degree {lean}`m`. -/
 @[simp]
 theorem fullGradedSubcomplex_X (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F) (m : ℤ) :
     (fullGradedSubcomplex hgr hsq hF).X m =
       ModuleCat.of (ZMod 2) ↥(H.fullGradedPiece (ZMod 2) gr (m : ℚ) ⊓ F) :=
   (rfl)
 
-/-- The differential of the subcomplex cut out by `F` is the restricted full differential. -/
+/-- The differential of the subcomplex cut out by {lean}`F` is the restricted full differential. -/
 @[simp]
 theorem fullGradedSubcomplex_d (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F) (m : ℤ) :
     (fullGradedSubcomplex hgr hsq hF).d (m + 1) m =
@@ -214,7 +225,8 @@ theorem fullGradedSubcomplex_d (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
   ext c
   rfl
 
-/-- The inclusion of the subcomplex cut out by `F` in the one cut out by a larger subspace `F'`. -/
+/-- The inclusion of the subcomplex cut out by {lean}`F` in the one cut out by a larger subspace
+{lean}`F'`. -/
 noncomputable def fullGradedSubcomplexMap (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
     (hF' : ∀ c ∈ F', H.fullDifferential χ c ∈ F') (h : F ≤ F') :
     fullGradedSubcomplex hgr hsq hF ⟶ fullGradedSubcomplex hgr hsq hF' :=
@@ -225,7 +237,7 @@ noncomputable def fullGradedSubcomplexMap (hF : ∀ c ∈ F, H.fullDifferential 
       -- Both routes apply the full differential to the same chain.
       rfl
 
-/-- The inclusion of the subcomplex cut out by `F` in the Maslov-graded full complex. -/
+/-- The inclusion of the subcomplex cut out by {lean}`F` in the Maslov-graded full complex. -/
 noncomputable def fullGradedSubcomplexι (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F) :
     fullGradedSubcomplex hgr hsq hF ⟶ fullGradedComplex hgr hsq :=
   ChainComplex.ofHom
@@ -272,7 +284,7 @@ instance mono_fullGradedSubcomplexMap (hF : ∀ c ∈ F, H.fullDifferential χ c
     Mono (fullGradedSubcomplexMap hgr hsq hF hF' h) :=
   HomologicalComplex.mono_of_mono_f _ fun _ => inferInstance
 
-/-- The subcomplex cut out by `F` is a subcomplex of the full complex. -/
+/-- The subcomplex cut out by {lean}`F` is a subcomplex of the full complex. -/
 instance mono_fullGradedSubcomplexι (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F) :
     Mono (fullGradedSubcomplexι hgr hsq hF) :=
   HomologicalComplex.mono_of_mono_f _ fun _ => inferInstance
@@ -316,9 +328,11 @@ variable {V : ℤ → Type (max u w)} [∀ m, AddCommGroup (V m)] [∀ m, Module
   (hd : ∀ m, C.d (m + 1) m = eqToHom (hX (m + 1)) ≫ ModuleCat.ofHom (δ m) ≫ eqToHom (hX m).symm)
 
 include hd in
-/-- The isomorphism of the Maslov-graded full complex with a chain complex `C` whose term in degree
-`m` is `V m`, with differentials `δ`, given by `𝔽₂`-linear equivalences `e m` of the pieces of
-degree `m` with `V m` which intertwine the full differential with `δ`. -/
+/-- The isomorphism of the Maslov-graded full complex with a chain complex {lean}`C` whose term in
+degree $`m` is $`V(m)`, with differentials {lean}`δ`, given by $`\mathbb{F}_2`-linear equivalences
+$`e(m)` of the pieces of degree $`m` with $`V(m)` which intertwine the full differential with
+{lean}`δ`.
+-/
 noncomputable def fullGradedComplexIsoOfLinearEquiv
     (e : ∀ m : ℤ, H.fullGradedPiece (ZMod 2) gr (m : ℚ) ≃ₗ[ZMod 2] V m)
     (he : ∀ m c, e m (fullGradedDifferential hgr m c) = δ m (e (m + 1) c)) :
@@ -326,7 +340,7 @@ noncomputable def fullGradedComplexIsoOfLinearEquiv
   ChainComplex.isoOfLinearEquiv (fullGradedComplex_X hgr hsq) (fullGradedComplex_d hgr hsq) hX hd
     e he
 
-/-- The isomorphism with `C` is `e m` in degree `m`. -/
+/-- The isomorphism with {lean}`C` is {lean}`e m` in degree {lean}`m`. -/
 @[simp]
 theorem fullGradedComplexIsoOfLinearEquiv_hom_f
     (e : ∀ m : ℤ, H.fullGradedPiece (ZMod 2) gr (m : ℚ) ≃ₗ[ZMod 2] V m)
@@ -336,7 +350,7 @@ theorem fullGradedComplexIsoOfLinearEquiv_hom_f
         eqToHom (hX m).symm :=
   ChainComplex.isoOfLinearEquiv_hom_f ..
 
-/-- The inverse of the isomorphism with `C` is `(e m).symm` in degree `m`. -/
+/-- The inverse of the isomorphism with {lean}`C` is {lean}`(e m).symm` in degree {lean}`m`. -/
 @[simp]
 theorem fullGradedComplexIsoOfLinearEquiv_inv_f
     (e : ∀ m : ℤ, H.fullGradedPiece (ZMod 2) gr (m : ℚ) ≃ₗ[ZMod 2] V m)
@@ -347,9 +361,10 @@ theorem fullGradedComplexIsoOfLinearEquiv_inv_f
   ChainComplex.isoOfLinearEquiv_inv_f ..
 
 include hd in
-/-- The isomorphism of the subcomplex cut out by `F` with a chain complex `C` whose term in degree
-`m` is `V m`, with differentials `δ`, given by `𝔽₂`-linear equivalences `e m` of the chains of `F`
-of degree `m` with `V m` which intertwine the full differential with `δ`. -/
+/-- The isomorphism of the subcomplex cut out by {lean}`F` with a chain complex {lean}`C` whose term
+in degree $`m` is $`V(m)`, with differentials {lean}`δ`, given by $`\mathbb{F}_2`-linear
+equivalences $`e(m)` of the chains of {lean}`F` of degree $`m` with $`V(m)` which intertwine the
+full differential with {lean}`δ`. -/
 noncomputable def fullGradedSubcomplexIsoOfLinearEquiv (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
     (e : ∀ m : ℤ, ↥(H.fullGradedPiece (ZMod 2) gr (m : ℚ) ⊓ F) ≃ₗ[ZMod 2] V m)
     (he : ∀ m c, e m (fullGradedSubcomplexDifferential hgr hF m c) = δ m (e (m + 1) c)) :
@@ -357,7 +372,7 @@ noncomputable def fullGradedSubcomplexIsoOfLinearEquiv (hF : ∀ c ∈ F, H.full
   ChainComplex.isoOfLinearEquiv (fullGradedSubcomplex_X hgr hsq hF)
     (fullGradedSubcomplex_d hgr hsq hF) hX hd e he
 
-/-- The isomorphism of the subcomplex with `C` is `e m` in degree `m`. -/
+/-- The isomorphism of the subcomplex with {lean}`C` is {lean}`e m` in degree {lean}`m`. -/
 @[simp]
 theorem fullGradedSubcomplexIsoOfLinearEquiv_hom_f (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
     (e : ∀ m : ℤ, ↥(H.fullGradedPiece (ZMod 2) gr (m : ℚ) ⊓ F) ≃ₗ[ZMod 2] V m)
@@ -368,7 +383,8 @@ theorem fullGradedSubcomplexIsoOfLinearEquiv_hom_f (hF : ∀ c ∈ F, H.fullDiff
         eqToHom (hX m).symm :=
   ChainComplex.isoOfLinearEquiv_hom_f ..
 
-/-- The inverse of the isomorphism of the subcomplex with `C` is `(e m).symm` in degree `m`. -/
+/-- The inverse of the isomorphism of the subcomplex with {lean}`C` is {lean}`(e m).symm` in degree
+{lean}`m`. -/
 @[simp]
 theorem fullGradedSubcomplexIsoOfLinearEquiv_inv_f (hF : ∀ c ∈ F, H.fullDifferential χ c ∈ F)
     (e : ∀ m : ℤ, ↥(H.fullGradedPiece (ZMod 2) gr (m : ℚ) ⊓ F) ≃ₗ[ZMod 2] V m)

@@ -10,89 +10,96 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.StrandCount
 import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The occupancy summands of the strands algebra and of the matched subalgebra
 
 Every strand diagram has as many end points as starting points, and the strands product and the
-differential do not change the number of strands. So the strands algebra `A(n)` of Lipshitz,
-Ozsváth and Thurston is the direct sum of the algebras `A(n, k)` spanned by the diagrams with `k`
-strands (`TauCeti.StrandsAlgebra.strandSummand`), and products of elements with different numbers
-of strands vanish. The unit of `A(n, k)` is the sum `∑_{|S| = k} I(S)` of the idempotents on the
-sets with `k` points (`TauCeti.StrandsAlgebra.strandSummandOne`); these sums are orthogonal
-idempotents adding up to the unit of `A(n)`, and each `A(n, k)` is a two-sided ideal.
+differential do not change the number of strands. So the strands algebra $`A(n)` of Lipshitz,
+Ozsváth and Thurston is the direct sum of the algebras $`A(n, k)` spanned by the diagrams with $`k`
+strands ({forward}`TauCeti.StrandsAlgebra.strandSummand`), and products of elements with different
+numbers of strands vanish. The unit of $`A(n, k)` is the sum $`\sum_{|S| = k} I(S)` of the
+idempotents on the sets with $`k` points ({forward}`TauCeti.StrandsAlgebra.strandSummandOne`); these
+sums are orthogonal idempotents adding up to the unit of $`A(n)`, and each $`A(n, k)` is a two-sided
+ideal.
 
-For a matching `M`, the matched subalgebra splits in the same way into the summands
-`TauCeti.StrandsAlgebra.matchedSummand R M k` of its elements with `k` strands. For the matching of
-a pointed matched circle `Z` with `4g` points these are the summands `A(Z, i)` of `A(Z)` with
-`g + i` strands, for `-g ≤ i ≤ g`; the summand `A(Z, 0)` is the algebra of bordered Heegaard Floer
-homology for a connected boundary. The idempotent `I(s)` of a set `s` of pairs has `#s` strands,
-and the unit of the summand with `k` strands is the sum of the `I(s)` over the sets of `k` pairs
-(`TauCeti.StrandsAlgebra.matchedSummandOne`). With this unit each summand is an `R`-algebra, and
-over a ring of characteristic two the restricted differential makes it an ungraded differential
-algebra. On the summands with at most one strand the differential vanishes. As an `R`-algebra the
-matched subalgebra is the product of its summands, compatibly with the differentials.
+For a matching $`M`, the matched subalgebra splits in the same way into the summands
+{forward}`TauCeti.StrandsAlgebra.matchedSummand` applied to $`R`, $`M` and $`k` of its elements with
+$`k` strands. For the matching of a pointed matched circle $`Z` with $`4g` points these are the
+summands $`A(Z, i)` of $`A(Z)` with $`g + i` strands, for $`-g \le i \le g`; the summand $`A(Z, 0)`
+is the algebra of bordered Heegaard Floer homology for a connected boundary. The idempotent $`I(s)`
+of a set $`s` of pairs has $`\#s` strands, and the unit of the summand with $`k` strands is the sum
+of the $`I(s)` over the sets of $`k` pairs ({forward}`TauCeti.StrandsAlgebra.matchedSummandOne`).
+With this unit each summand is an $`R`-algebra, and over a ring of characteristic two the restricted
+differential makes it an ungraded differential algebra. On the summands with at most one strand the
+differential vanishes. As an $`R`-algebra the matched subalgebra is the product of its summands,
+compatibly with the differentials.
 
-The summand with one strand contains the idempotents `I({p})` of the matched pairs `p`
-(`TauCeti.StrandsAlgebra.oneStrandIdem`), which are orthogonal and add up to its unit, and the
-single strands of the chords `i < j` (`TauCeti.StrandsAlgebra.oneStrandChord`). A chord starts at
-the idempotent of the pair of `i` and ends at that of the pair of `j`, and two chords multiply to
-their concatenation when the first ends where the second starts, and to zero otherwise. For the
-genus-one pointed matched circle this summand is the torus algebra.
+The summand with one strand contains the idempotents $`I(\{p\})` of the matched pairs $`p`
+({forward}`TauCeti.StrandsAlgebra.oneStrandIdem`), which are orthogonal and add up to its unit, and
+the single strands of the chords $`i < j` ({forward}`TauCeti.StrandsAlgebra.oneStrandChord`). A
+chord starts at the idempotent of the pair of $`i` and ends at that of the pair of $`j`, and two
+chords multiply to their concatenation when the first ends where the second starts, and to zero
+otherwise. For the genus-one pointed matched circle this summand is the torus algebra.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.strandSummand R α k`: the elements of the strands algebra with `k`
-  strands, the algebra `A(n, k)`.
-* `TauCeti.StrandsAlgebra.strandSummandOne R α k`: the unit `∑_{|S| = k} I(S)` of `A(n, k)`.
-* `TauCeti.StrandsAlgebra.matchedSummand R M k`: the elements of the matched subalgebra with `k`
-  strands.
-* `TauCeti.StrandsAlgebra.matchedSummandOne R M k`: its unit, the sum of the `I(s)` over the sets
-  `s` of `k` pairs.
-* `TauCeti.StrandsAlgebra.matchedSummandDifferential R M k`: the differential restricted to the
-  matched summand.
-* `TauCeti.StrandsAlgebra.oneStrandIdem R M p`, `TauCeti.StrandsAlgebra.oneStrandChord R M h`: the
-  idempotent `I({p})` of a matched pair `p` and the single strand of a chord `i < j`, as elements
-  of the matched summand with one strand.
-* `TauCeti.StrandsAlgebra.oneStrandChordCoord R M h`: the coordinate of the chord `i < j` on the
+* {forward}`TauCeti.StrandsAlgebra.strandSummand` applied to $`R`, $`α` and $`k`: the elements of
+  the strands algebra with $`k` strands, the algebra $`A(n, k)`.
+* {forward}`TauCeti.StrandsAlgebra.strandSummandOne` applied to $`R`, $`α` and $`k`: the unit
+  $`\sum_{|S| = k} I(S)` of $`A(n, k)`.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummand` applied to $`R`, $`M` and $`k`: the elements of
+  the matched subalgebra with $`k` strands.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummandOne` applied to $`R`, $`M` and $`k`: its unit, the
+  sum of the $`I(s)` over the sets $`s` of $`k` pairs.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummandDifferential` applied to $`R`, $`M` and $`k`: the
+  differential restricted to the matched summand.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandIdem` applied to $`R`, $`M` and $`p`,
+  {forward}`TauCeti.StrandsAlgebra.oneStrandChord` applied to $`R`, $`M` and $`h`: the idempotent
+  $`I(\{p\})` of a matched pair $`p` and the single strand of a chord $`i < j`, as elements of the
   matched summand with one strand.
-* `TauCeti.StrandsAlgebra.matchedSummandAlgEquiv R M`: as an `R`-algebra, the matched subalgebra
-  is the product of its summands.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandChordCoord` applied to $`R`, $`M` and $`h`: the
+  coordinate of the chord $`i < j` on the matched summand with one strand.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummandAlgEquiv` applied to $`R` and $`M`: as an
+  $`R`-algebra, the matched subalgebra is the product of its summands.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.mul_eq_zero_of_mem_strandSummand`: products of elements with different
-  numbers of strands vanish.
-* `TauCeti.StrandsAlgebra.differential_mem_strandSummand`: the differential preserves the number of
-  strands.
-* `TauCeti.StrandsAlgebra.isInternal_strandSummand`: the strands algebra is the internal direct
-  sum of the `A(n, k)`.
-* `TauCeti.StrandsAlgebra.iSupIndep_matchedSummand`,
-  `TauCeti.StrandsAlgebra.iSup_matchedSummand`: the matched subalgebra is the internal direct sum
-  of its summands.
-* `TauCeti.StrandsAlgebra.isUngradedDGAlgebra_matchedSummandDifferential`: over a ring of
+* {forward}`TauCeti.StrandsAlgebra.mul_eq_zero_of_mem_strandSummand`: products of elements with
+  different numbers of strands vanish.
+* {forward}`TauCeti.StrandsAlgebra.differential_mem_strandSummand`: the differential preserves the
+  number of strands.
+* {forward}`TauCeti.StrandsAlgebra.isInternal_strandSummand`: the strands algebra is the internal
+  direct sum of the $`A(n, k)`.
+* {forward}`TauCeti.StrandsAlgebra.iSupIndep_matchedSummand`,
+  {forward}`TauCeti.StrandsAlgebra.iSup_matchedSummand`: the matched subalgebra is the internal
+  direct sum of its summands.
+* {forward}`TauCeti.StrandsAlgebra.isUngradedDGAlgebra_matchedSummandDifferential`: over a ring of
   characteristic two, each matched summand is an ungraded differential algebra.
-* `TauCeti.StrandsAlgebra.matchedSummandDifferential_apply_of_le_one`,
-  `Matrix.map_matchedSummandDifferential_of_le_one`: the differential vanishes on the matched
-  summands with at most one strand, and so entrywise on matrices over them.
-* `TauCeti.StrandsAlgebra.oneStrandIdem_mul_oneStrandIdem`,
-  `TauCeti.StrandsAlgebra.sum_oneStrandIdem`: the idempotents `I({p})` are orthogonal and add up
-  to the unit of the matched summand with one strand.
-* `TauCeti.StrandsAlgebra.oneStrandIdem_mul_oneStrandChord`,
-  `TauCeti.StrandsAlgebra.oneStrandChord_mul_oneStrandIdem`,
-  `TauCeti.StrandsAlgebra.oneStrandChord_mul_oneStrandChord`: the products of chords with the
-  idempotents and with each other.
-* `TauCeti.StrandsAlgebra.tprod_ne_zero_of_forall_eq_oneStrandChord`: over a nontrivial ring a
-  tensor product of chords is nonzero.
-* `TauCeti.StrandsAlgebra.matchedSummandAlgEquiv_matchedDifferential`: the decomposition of the
-  matched subalgebra into its summands intertwines the differentials.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummandDifferential_apply_of_le_one`,
+  {forward}`Matrix.map_matchedSummandDifferential_of_le_one`: the differential vanishes on the
+  matched summands with at most one strand, and so entrywise on matrices over them.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandIdem_mul_oneStrandIdem`,
+  {forward}`TauCeti.StrandsAlgebra.sum_oneStrandIdem`: the idempotents $`I(\{p\})` are orthogonal
+  and add up to the unit of the matched summand with one strand.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandIdem_mul_oneStrandChord`,
+  {forward}`TauCeti.StrandsAlgebra.oneStrandChord_mul_oneStrandIdem`,
+  {forward}`TauCeti.StrandsAlgebra.oneStrandChord_mul_oneStrandChord`: the products of chords with
+  the idempotents and with each other.
+* {forward}`TauCeti.StrandsAlgebra.tprod_ne_zero_of_forall_eq_oneStrandChord`: over a nontrivial
+  ring a tensor product of chords is nonzero.
+* {forward}`TauCeti.StrandsAlgebra.matchedSummandAlgEquiv_matchedDifferential`: the decomposition of
+  the matched subalgebra into its summands intertwines the differentials.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the algebras `A(n, k)`), and §3.2 (the summands `A(Z, i)` and the decomposition
-  `A(Z) = ⊕ᵢ A(Z, i)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the algebras $`A(n, k)`), and §3.2 (the summands $`A(Z, i)` and the decomposition
+  $`A(Z) = \bigoplus_i A(Z, i)`).
 -/
 
 public section
@@ -116,11 +123,11 @@ section StrandSummand
 variable {k l : ℕ} {x y : StrandsAlgebra R α}
 
 variable (R α) in
-/-- The summand `A(n, k)` of the strands algebra: the elements all of whose diagrams have `k`
-strands. It is a two-sided ideal (`TauCeti.StrandsAlgebra.mul_mem_strandSummand_left`,
-`TauCeti.StrandsAlgebra.mul_mem_strandSummand_right`), and a unital algebra with unit
-`TauCeti.StrandsAlgebra.strandSummandOne R α k`, which differs from the unit of the strands
-algebra when `R` is nontrivial and `α` is nonempty. -/
+/-- The summand $`A(n, k)` of the strands algebra: the elements all of whose diagrams have {lean}`k`
+strands. It is a two-sided ideal ({forward}`TauCeti.StrandsAlgebra.mul_mem_strandSummand_left`,
+{forward}`TauCeti.StrandsAlgebra.mul_mem_strandSummand_right`), and a unital algebra with unit
+{lean}`TauCeti.StrandsAlgebra.strandSummandOne R α k`, which differs from the unit of the strands
+algebra when {lean}`R` is nontrivial and {lean}`α` is nonempty. -/
 def strandSummand (k : ℕ) : NonUnitalSubalgebra R (StrandsAlgebra R α) where
   carrier := {x | ∀ φ, (basis R α).repr x φ ≠ 0 → #φ.source = k}
   add_mem' {x y} hx hy φ h := by
@@ -136,33 +143,34 @@ def strandSummand (k : ℕ) : NonUnitalSubalgebra R (StrandsAlgebra R α) where
     rw [source_trans_of_target_eq hc.target_eq]
     exact hx φ hφ
 
-/-- An element of the strands algebra lies in `A(n, k)` when every diagram with a nonzero
-coefficient has `k` strands. -/
+/-- An element of the strands algebra lies in $`A(n, k)` when every diagram with a nonzero
+coefficient has {lean}`k` strands. -/
 theorem mem_strandSummand :
     x ∈ strandSummand R α k ↔ ∀ φ, (basis R α).repr x φ ≠ 0 → #φ.source = k :=
   Iff.rfl
 
-/-- A strand diagram with `k` strands lies in `A(n, k)`. -/
+/-- A strand diagram with {lean}`k` strands lies in $`A(n, k)`. -/
 theorem of_mem_strandSummand {φ : StrandDiagram α} (h : #φ.source = k) :
     (of φ : StrandsAlgebra R α) ∈ strandSummand R α k := by
   intro ψ hψ
   rw [basis_repr_of, Finsupp.single_apply] at hψ
   rwa [(ite_ne_right_iff.1 hψ).1]
 
-/-- Over a nontrivial ring, a strand diagram lies in `A(n, k)` exactly when it has `k` strands. -/
+/-- Over a nontrivial ring, a strand diagram lies in $`A(n, k)` exactly when it has {lean}`k`
+strands. -/
 @[simp]
 theorem of_mem_strandSummand_iff [Nontrivial R] {φ : StrandDiagram α} :
     (of φ : StrandsAlgebra R α) ∈ strandSummand R α k ↔ #φ.source = k :=
   ⟨fun h ↦ h φ (by simp), of_mem_strandSummand⟩
 
-/-- The idempotent `I(s)` lies in `A(n, #s)`. -/
+/-- The idempotent $`I(s)` lies in $`A(n, \#s)`. -/
 theorem idem_mem_strandSummand (s : Finset α) :
     (idem s : StrandsAlgebra R α) ∈ strandSummand R α #s := by
   rw [idem_def]
   exact of_mem_strandSummand (by rw [source_idOn])
 
-/-- `A(n, k)` is a right ideal: multiplying an element with `k` strands on the right keeps it in
-`A(n, k)`. -/
+/-- $`A(n, k)` is a right ideal: multiplying an element with {lean}`k` strands on the right keeps it
+in $`A(n, k)`. -/
 theorem mul_mem_strandSummand_left (hx : x ∈ strandSummand R α k) (y : StrandsAlgebra R α) :
     x * y ∈ strandSummand R α k := by
   intro χ hχ
@@ -170,8 +178,8 @@ theorem mul_mem_strandSummand_left (hx : x ∈ strandSummand R α k) (y : Strand
   rw [source_trans_of_target_eq hc.target_eq]
   exact hx φ hφ
 
-/-- `A(n, k)` is a left ideal: multiplying an element with `k` strands on the left keeps it in
-`A(n, k)`, since a composable diagram ends at as many points as the second factor. -/
+/-- $`A(n, k)` is a left ideal: multiplying an element with {lean}`k` strands on the left keeps it
+in $`A(n, k)`, since a composable diagram ends at as many points as the second factor. -/
 theorem mul_mem_strandSummand_right (x : StrandsAlgebra R α) (hy : y ∈ strandSummand R α k) :
     x * y ∈ strandSummand R α k := by
   intro χ hχ
@@ -179,7 +187,7 @@ theorem mul_mem_strandSummand_right (x : StrandsAlgebra R α) (hy : y ∈ strand
   rw [source_trans_of_target_eq hc.target_eq, ← card_target, hc.target_eq]
   exact hy ψ hψ
 
-/-- **The differential preserves the number of strands.** Resolving a crossing keeps the starting
+/-- *The differential preserves the number of strands.* Resolving a crossing keeps the starting
 points of a diagram. -/
 theorem differential_mem_strandSummand (hx : x ∈ strandSummand R α k) :
     differential R α x ∈ strandSummand R α k := by
@@ -194,7 +202,8 @@ theorem differential_mem_strandSummand (hx : x ∈ strandSummand R α k) :
   exact hx φ hq
 
 variable (R α) in
-/-- The unit of `A(n, k)`: the sum of the idempotents `I(S)` over the sets `S` with `k` points. -/
+/-- The unit of $`A(n, k)`: the sum of the idempotents $`I(S)` over the sets $`S` with {lean}`k`
+points. -/
 def strandSummandOne (k : ℕ) : StrandsAlgebra R α :=
   ∑ S with #S = k, idem S
 
@@ -211,21 +220,21 @@ theorem strandSummandOne_mem_strandSummand (k : ℕ) :
 theorem differential_strandSummandOne (k : ℕ) : differential R α (strandSummandOne R α k) = 0 := by
   simp [strandSummandOne_def]
 
-/-- Left multiplication by the unit of `A(n, k)` keeps the diagrams with `k` strands and kills the
-others. -/
+/-- Left multiplication by the unit of $`A(n, k)` keeps the diagrams with {lean}`k` strands and
+kills the others. -/
 @[simp]
 theorem strandSummandOne_mul_of (k : ℕ) (φ : StrandDiagram α) :
     strandSummandOne R α k * of φ = if #φ.source = k then of φ else 0 := by
   simp [strandSummandOne_def, sum_mul, idem_mul_of, sum_ite_eq']
 
-/-- Right multiplication by the unit of `A(n, k)` keeps the diagrams with `k` strands and kills
-the others. -/
+/-- Right multiplication by the unit of $`A(n, k)` keeps the diagrams with {lean}`k` strands and
+kills the others. -/
 @[simp]
 theorem of_mul_strandSummandOne (k : ℕ) (φ : StrandDiagram α) :
     of φ * strandSummandOne R α k = if #φ.source = k then of φ else 0 := by
   simp [strandSummandOne_def, mul_sum, of_mul_idem, sum_ite_eq, card_target]
 
-/-- `TauCeti.StrandsAlgebra.strandSummandOne R α k` is a left identity on `A(n, k)`. -/
+/-- {lean}`TauCeti.StrandsAlgebra.strandSummandOne R α k` is a left identity on $`A(n, k)`. -/
 theorem strandSummandOne_mul_of_mem (hx : x ∈ strandSummand R α k) :
     strandSummandOne R α k * x = x := by
   let := Fintype.ofFinite (StrandDiagram α)
@@ -237,7 +246,7 @@ theorem strandSummandOne_mul_of_mem (hx : x ∈ strandSummand R α k) :
   · simp [hφ]
   · rw [mul_smul_comm, basis_apply, strandSummandOne_mul_of, ite_eq_left (hx φ hφ)]
 
-/-- `TauCeti.StrandsAlgebra.strandSummandOne R α k` is a right identity on `A(n, k)`. -/
+/-- {lean}`TauCeti.StrandsAlgebra.strandSummandOne R α k` is a right identity on $`A(n, k)`. -/
 theorem mul_strandSummandOne_of_mem (hx : x ∈ strandSummand R α k) :
     x * strandSummandOne R α k = x := by
   let := Fintype.ofFinite (StrandDiagram α)
@@ -249,13 +258,13 @@ theorem mul_strandSummandOne_of_mem (hx : x ∈ strandSummand R α k) :
   · simp [hφ]
   · rw [smul_mul_assoc, basis_apply, of_mul_strandSummandOne, ite_eq_left (hx φ hφ)]
 
-/-- An element lies in `A(n, k)` exactly when the unit of `A(n, k)` fixes it. -/
+/-- An element lies in $`A(n, k)` exactly when the unit of $`A(n, k)` fixes it. -/
 theorem mem_strandSummand_iff_strandSummandOne_mul :
     x ∈ strandSummand R α k ↔ strandSummandOne R α k * x = x :=
   ⟨strandSummandOne_mul_of_mem, fun h ↦
     h ▸ mul_mem_strandSummand_left (strandSummandOne_mem_strandSummand k) x⟩
 
-/-- **Products of elements with different numbers of strands vanish.** -/
+/-- *Products of elements with different numbers of strands vanish.* -/
 theorem mul_eq_zero_of_mem_strandSummand (hx : x ∈ strandSummand R α k)
     (hy : y ∈ strandSummand R α l) (hkl : k ≠ l) : x * y = 0 := by
   have := Fintype.ofFinite (StrandDiagram α)
@@ -275,15 +284,15 @@ theorem strandSummandOne_mul_strandSummandOne (k l : ℕ) :
   · exact mul_eq_zero_of_mem_strandSummand (strandSummandOne_mem_strandSummand k)
       (strandSummandOne_mem_strandSummand l) h
 
-/-- The units of the summands add up to the unit of the strands algebra. A set of points of `α`
-has at most `Fintype.card α` points, so the summands with more strands vanish. -/
+/-- The units of the summands add up to the unit of the strands algebra. A set of points of
+{lean}`α` has at most {lean}`Fintype.card α` points, so the summands with more strands vanish. -/
 theorem sum_strandSummandOne :
     ∑ k ∈ range (Fintype.card α + 1), strandSummandOne R α k = 1 := by
   rw [← sum_idem]
   simp only [strandSummandOne_def]
   exact sum_fiberwise_of_maps_to (fun S _ ↦ mem_range.2 (Nat.lt_succ_of_le (card_le_univ S))) _
 
-/-- Left multiplication by the unit of `A(n, k)` projects onto `A(n, k)`. -/
+/-- Left multiplication by the unit of $`A(n, k)` projects onto $`A(n, k)`. -/
 theorem strandSummandOne_mul_mem (k : ℕ) (x : StrandsAlgebra R α) :
     strandSummandOne R α k * x ∈ strandSummand R α k :=
   mul_mem_strandSummand_left (strandSummandOne_mem_strandSummand k) x
@@ -291,13 +300,14 @@ theorem strandSummandOne_mul_mem (k : ℕ) (x : StrandsAlgebra R α) :
 instance : One (strandSummand R α k) :=
   ⟨⟨strandSummandOne R α k, strandSummandOne_mem_strandSummand k⟩⟩
 
-/-- The unit of `A(n, k)` is `TauCeti.StrandsAlgebra.strandSummandOne R α k`. -/
+/-- The unit of $`A(n, k)` is {lean}`TauCeti.StrandsAlgebra.strandSummandOne R α k`. -/
 @[simp]
 theorem coe_strandSummand_one :
     ((1 : strandSummand R α k) : StrandsAlgebra R α) = strandSummandOne R α k :=
   (rfl)
 
-/-- `A(n, k)` is a unital algebra, with unit `TauCeti.StrandsAlgebra.strandSummandOne R α k`. -/
+/-- $`A(n, k)` is a unital algebra, with unit {lean}`TauCeti.StrandsAlgebra.strandSummandOne R α k`.
+-/
 instance : Semiring (strandSummand R α k) where
   __ := (strandSummand R α k).toNonUnitalSemiring
   one_mul x := Subtype.ext (strandSummandOne_mul_of_mem x.property)
@@ -310,7 +320,7 @@ instance {R : Type*} [CommRing R] : Ring (strandSummand R α k) where
 instance : Algebra R (strandSummand R α k) :=
   Algebra.ofModule smul_mul_assoc mul_smul_comm
 
-/-- The summands `A(n, k)` are independent. -/
+/-- The summands $`A(n, k)` are independent. -/
 theorem iSupIndep_strandSummand :
     iSupIndep fun k ↦ (strandSummand R α k).toSubmodule := by
   refine iSupIndep_def.2 fun k ↦ Submodule.disjoint_def.2 fun x hx hx' ↦ ?_
@@ -322,7 +332,7 @@ theorem iSupIndep_strandSummand :
   rw [← strandSummandOne_mul_of_mem hx]
   exact hle hx'
 
-/-- The summands `A(n, k)` span the strands algebra. -/
+/-- The summands $`A(n, k)` span the strands algebra. -/
 theorem iSup_strandSummand :
     ⨆ k, (strandSummand R α k).toSubmodule = ⊤ := by
   refine eq_top_iff.2 fun x _ ↦ ?_
@@ -330,7 +340,7 @@ theorem iSup_strandSummand :
   exact Submodule.sum_mem _ fun k _ ↦
     Submodule.mem_iSup_of_mem k (strandSummandOne_mul_mem k x)
 
-/-- **The strands algebra is the direct sum of the algebras `A(n, k)`.** -/
+/-- *The strands algebra is the direct sum of the algebras $`A(n, k)`.* -/
 theorem isInternal_strandSummand {R : Type*} [CommRing R] :
     DirectSum.IsInternal fun k ↦ (strandSummand R α k).toSubmodule :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top iSupIndep_strandSummand
@@ -345,9 +355,9 @@ section MatchedSummand
 variable {M : α → β} {k : ℕ} {x : StrandsAlgebra R α}
 
 variable (R M) in
-/-- The summand of the matched subalgebra with `k` strands: its elements all of whose diagrams
-have `k` strands. For the matching of a pointed matched circle `Z` with `4g` points this is the
-summand `A(Z, k - g)` of the algebra `A(Z)` of Lipshitz, Ozsváth and Thurston. -/
+/-- The summand of the matched subalgebra with {lean}`k` strands: its elements all of whose diagrams
+have {lean}`k` strands. For the matching of a pointed matched circle $`Z` with $`4g` points this is
+the summand $`A(Z, k - g)` of the algebra $`A(Z)` of Lipshitz, Ozsváth and Thurston. -/
 def matchedSummand (M : α → β) (k : ℕ) : NonUnitalSubalgebra R (StrandsAlgebra R α) :=
   matchedSubalgebra R M ⊓ strandSummand R α k
 
@@ -370,20 +380,21 @@ theorem differential_mem_matchedSummand (hx : x ∈ matchedSummand R M k) :
 
 variable [DecidableEq β]
 
-/-- The idempotent `I(s)` of a set `s` of pairs has `#s` strands. -/
+/-- The idempotent $`I(s)` of a set {lean}`s` of pairs has {lean}`#s` strands. -/
 theorem matchedIdem_mem_strandSummand (M : α → β) (s : Finset β) :
     matchedIdem R M s ∈ strandSummand R α #s := by
   rw [matchedIdem_def]
   exact sum_mem fun S hS ↦ (mem_filter.1 hS).2.2 ▸ idem_mem_strandSummand S
 
-/-- The idempotent `I(s)` of a set `s` of pairs lies in the matched summand with `#s` strands. -/
+/-- The idempotent $`I(s)` of a set {lean}`s` of pairs lies in the matched summand with {lean}`#s`
+strands. -/
 theorem matchedIdem_mem_matchedSummand (M : α → β) (s : Finset β) :
     matchedIdem R M s ∈ matchedSummand R M #s :=
   ⟨matchedIdem_mem_matchedSubalgebra M s, matchedIdem_mem_strandSummand M s⟩
 
 variable (R M) in
-/-- The unit of the matched summand with `k` strands: the sum of the idempotents `I(s)` over the
-sets `s` of `k` pairs. -/
+/-- The unit of the matched summand with {lean}`k` strands: the sum of the idempotents $`I(s)` over
+the sets $`s` of {lean}`k` pairs. -/
 def matchedSummandOne (M : α → β) (k : ℕ) : StrandsAlgebra R α :=
   ∑ s ∈ (univ.image M).powerset with #s = k, matchedIdem R M s
 
@@ -409,8 +420,8 @@ theorem sum_matchedSummandOne (M : α → β) :
   refine sum_fiberwise_of_maps_to (fun s hs ↦ mem_range.2 (Nat.lt_succ_of_le ?_)) _
   exact (card_le_card (mem_powerset.1 hs)).trans (card_image_le.trans (card_univ (α := α)).le)
 
-/-- The unit of the matched summand with `k` strands is the part of the unit of the matched
-subalgebra with `k` strands. -/
+/-- The unit of the matched summand with {lean}`k` strands is the part of the unit of the matched
+subalgebra with {lean}`k` strands. -/
 theorem strandSummandOne_mul_matchedOne (M : α → β) (k : ℕ) :
     strandSummandOne R α k * matchedOne R M = matchedSummandOne R M k := by
   rw [matchedOne_def, mul_sum, matchedSummandOne_def, sum_filter]
@@ -420,8 +431,8 @@ theorem strandSummandOne_mul_matchedOne (M : α → β) (k : ℕ) :
   · exact mul_eq_zero_of_mem_strandSummand (strandSummandOne_mem_strandSummand k)
       (matchedIdem_mem_strandSummand M s) (Ne.symm h)
 
-/-- The unit of the matched summand with `k` strands is the part of the unit of the matched
-subalgebra with `k` strands. -/
+/-- The unit of the matched summand with {lean}`k` strands is the part of the unit of the matched
+subalgebra with {lean}`k` strands. -/
 theorem matchedOne_mul_strandSummandOne (M : α → β) (k : ℕ) :
     matchedOne R M * strandSummandOne R α k = matchedSummandOne R M k := by
   rw [matchedOne_def, sum_mul, matchedSummandOne_def, sum_filter]
@@ -431,22 +442,22 @@ theorem matchedOne_mul_strandSummandOne (M : α → β) (k : ℕ) :
   · exact mul_eq_zero_of_mem_strandSummand (matchedIdem_mem_strandSummand M s)
       (strandSummandOne_mem_strandSummand k) h
 
-/-- `TauCeti.StrandsAlgebra.matchedSummandOne R M k` is a left identity on the matched summand with
-`k` strands. -/
+/-- {lean}`TauCeti.StrandsAlgebra.matchedSummandOne R M k` is a left identity on the matched summand
+with {lean}`k` strands. -/
 theorem matchedSummandOne_mul_of_mem (hx : x ∈ matchedSummand R M k) :
     matchedSummandOne R M k * x = x := by
   rw [← strandSummandOne_mul_matchedOne, mul_assoc, matchedOne_mul_of_mem_matchedSubalgebra hx.1,
     strandSummandOne_mul_of_mem hx.2]
 
-/-- `TauCeti.StrandsAlgebra.matchedSummandOne R M k` is a right identity on the matched summand
-with `k` strands. -/
+/-- {lean}`TauCeti.StrandsAlgebra.matchedSummandOne R M k` is a right identity on the matched
+summand with {lean}`k` strands. -/
 theorem mul_matchedSummandOne_of_mem (hx : x ∈ matchedSummand R M k) :
     x * matchedSummandOne R M k = x := by
   rw [← matchedOne_mul_strandSummandOne, ← mul_assoc,
     mul_matchedOne_of_mem_matchedSubalgebra hx.1, mul_strandSummandOne_of_mem hx.2]
 
-/-- Left multiplication by the unit of the matched summand with `k` strands projects the matched
-subalgebra onto that summand. -/
+/-- Left multiplication by the unit of the matched summand with {lean}`k` strands projects the
+matched subalgebra onto that summand. -/
 theorem matchedSummandOne_mul_mem (hx : x ∈ matchedSubalgebra R M) :
     matchedSummandOne R M k * x ∈ matchedSummand R M k :=
   ⟨mul_mem (matchedSummandOne_mem_matchedSummand M k).1 hx,
@@ -455,15 +466,15 @@ theorem matchedSummandOne_mul_mem (hx : x ∈ matchedSubalgebra R M) :
 instance : One (matchedSummand R M k) :=
   ⟨⟨matchedSummandOne R M k, matchedSummandOne_mem_matchedSummand M k⟩⟩
 
-/-- The unit of the matched summand with `k` strands is
-`TauCeti.StrandsAlgebra.matchedSummandOne R M k`. -/
+/-- The unit of the matched summand with {lean}`k` strands is
+{lean}`TauCeti.StrandsAlgebra.matchedSummandOne R M k`. -/
 @[simp]
 theorem coe_matchedSummand_one :
     ((1 : matchedSummand R M k) : StrandsAlgebra R α) = matchedSummandOne R M k :=
   (rfl)
 
-/-- The matched summand with `k` strands is a unital algebra, with unit
-`TauCeti.StrandsAlgebra.matchedSummandOne R M k`. -/
+/-- The matched summand with {lean}`k` strands is a unital algebra, with unit
+{lean}`TauCeti.StrandsAlgebra.matchedSummandOne R M k`. -/
 instance : Semiring (matchedSummand R M k) where
   __ := (matchedSummand R M k).toNonUnitalSemiring
   one_mul x := Subtype.ext (matchedSummandOne_mul_of_mem x.property)
@@ -507,7 +518,7 @@ section Differential
 variable {M : α → β}
 
 variable (R M) in
-/-- The differential of the strands algebra restricted to the matched summand with `k`
+/-- The differential of the strands algebra restricted to the matched summand with {lean}`k`
 strands. -/
 def matchedSummandDifferential (M : α → β) (k : ℕ) :
     matchedSummand R M k →ₗ[R] matchedSummand R M k :=
@@ -525,8 +536,8 @@ variable [DecidableEq β] in
 theorem matchedSummandDifferential_one (k : ℕ) : matchedSummandDifferential R M k 1 = 0 :=
   Subtype.ext (by simp)
 
-/-- Over a ring of characteristic two, such as `𝔽₂`, each summand of the matched subalgebra with
-the restricted differential is an ungraded differential algebra. -/
+/-- Over a ring of characteristic two, such as $`\mathbb{F}_2`, each summand of the matched
+subalgebra with the restricted differential is an ungraded differential algebra. -/
 theorem isUngradedDGAlgebra_matchedSummandDifferential [DecidableEq β] {R : Type*} [CommRing R]
     [CharP R 2] (k : ℕ) :
     IsUngradedDGAlgebra (matchedSummandDifferential R M k) where
@@ -557,8 +568,8 @@ section OneStrand
 variable (M : α → β)
 
 variable (R) in
-/-- The chord from `i` to `j`, a single strand from `i` to `j` for `i < j`, as an element of the
-matched summand with one strand. -/
+/-- The chord from {lean}`i` to {lean}`j`, a single strand from {lean}`i` to {lean}`j` for $`i < j`,
+as an element of the matched summand with one strand. -/
 def oneStrandChord {i j : α} (h : i < j) : matchedSummand R M 1 :=
   ⟨of (single i j h.le), mem_matchedSummand.2
     ⟨by classical simpa using oneStrandFamily_mem_matchedSubalgebra (R := R) M (.inr ⟨(i, j), h⟩),
@@ -589,25 +600,25 @@ theorem oneStrandChord_ne_zero [Nontrivial R] {i j : α} (h : i < j) : oneStrand
       (by simpa using congrArg Subtype.val h')
 
 variable (R) in
-/-- The coordinate of the chord from `i` to `j` on the matched summand with one strand: the
-coefficient of an element on the strand diagram `i ↦ j`. -/
+/-- The coordinate of the chord from {lean}`i` to {lean}`j` on the matched summand with one strand:
+the coefficient of an element on the strand diagram $`i \mapsto j`. -/
 def oneStrandChordCoord {i j : α} (h : i < j) : Module.Dual R (matchedSummand R M 1) :=
   ((basis R α).coord (single i j h.le)).comp (matchedSummand R M 1).toSubmodule.subtype
 
-/-- The coordinate of the chord from `i` to `j` is the coefficient on the strand diagram
-`i ↦ j`. -/
+/-- The coordinate of the chord from {lean}`i` to {lean}`j` is the coefficient on the strand diagram
+$`i \mapsto j`. -/
 theorem oneStrandChordCoord_apply {i j : α} (h : i < j) (x : matchedSummand R M 1) :
     oneStrandChordCoord R M h x = (basis R α).repr x (single i j h.le) :=
   (rfl)
 
-/-- The coordinate of a chord on a chord is `1` if they agree and `0` otherwise. -/
+/-- The coordinate of a chord on a chord is $`1` if they agree and $`0` otherwise. -/
 @[simp]
 theorem oneStrandChordCoord_oneStrandChord {i j i' j' : α} (h : i < j) (h' : i' < j') :
     oneStrandChordCoord R M h (oneStrandChord R M h') = if i' = i ∧ j' = j then 1 else 0 := by
   simp [oneStrandChordCoord_apply, basis_repr_of, Finsupp.single_apply, single_inj, eq_comm]
 
-/-- **A tensor product of chords is nonzero** over a nontrivial ring, which may have zero divisors:
-the tensor product of the chord coordinates takes the value `1` on it. -/
+/-- *A tensor product of chords is nonzero* over a nontrivial ring, which may have zero divisors:
+the tensor product of the chord coordinates takes the value $`1` on it. -/
 theorem tprod_ne_zero_of_forall_eq_oneStrandChord [Nontrivial R] {ι : Type*} [Finite ι]
     (c : ι → matchedSummand R M 1)
     (hc : ∀ t, ∃ u v : α, ∃ huv : u < v, c t = oneStrandChord R M huv) :
@@ -622,8 +633,8 @@ theorem tprod_ne_zero_of_forall_eq_oneStrandChord [Nontrivial R] {ι : Type*} [F
 variable [DecidableEq β]
 
 variable (R) in
-/-- The idempotent `I({p})` of a matched pair `p` of `M`, as an element of the matched summand with
-one strand. For a pair `p = {a, b}` it is `I({a}) + I({b})`. -/
+/-- The idempotent $`I(\{p\})` of a matched pair {lean}`p` of {lean}`M`, as an element of the
+matched summand with one strand. For a pair $`p = \{a, b\}` it is $`I(\{a\}) + I(\{b\})`. -/
 def oneStrandIdem (p : Set.range M) : matchedSummand R M 1 :=
   ⟨matchedIdem R M {p.val}, by simpa using matchedIdem_mem_matchedSummand (R := R) M {p.val}⟩
 
@@ -632,8 +643,8 @@ theorem coe_oneStrandIdem (p : Set.range M) :
     (oneStrandIdem R M p : StrandsAlgebra R α) = matchedIdem R M {p.val} :=
   (rfl)
 
-/-- The idempotents `I({p})` are orthogonal: `I({p}) I({q})` is `I({p})` when `p = q` and zero
-otherwise. -/
+/-- The idempotents $`I(\{p\})` are orthogonal: $`I(\{p\}) I(\{q\})` is $`I(\{p\})` when $`p = q`
+and zero otherwise. -/
 @[simp]
 theorem oneStrandIdem_mul_oneStrandIdem (p q : Set.range M) :
     oneStrandIdem R M p * oneStrandIdem R M q = if p = q then oneStrandIdem R M p else 0 := by
@@ -642,7 +653,7 @@ theorem oneStrandIdem_mul_oneStrandIdem (p q : Set.range M) :
     apply_ite Subtype.val, coe_oneStrandIdem, ZeroMemClass.coe_zero]
   exact if_congr (by rw [singleton_inj, Subtype.ext_iff]) rfl rfl
 
-/-- The coordinate of a chord on an idempotent is `0`: an idempotent has only horizontal
+/-- The coordinate of a chord on an idempotent is $`0`: an idempotent has only horizontal
 strands. -/
 @[simp]
 theorem oneStrandChordCoord_oneStrandIdem {i j : α} (h : i < j) (p : Set.range M) :
@@ -653,22 +664,22 @@ theorem isIdempotentElem_oneStrandIdem (p : Set.range M) :
     IsIdempotentElem (oneStrandIdem R M p) :=
   (oneStrandIdem_mul_oneStrandIdem M p p).trans (ite_eq_left rfl)
 
-/-- The idempotents `I({p})` of the matched pairs add up to the unit of the matched summand with one
-strand. -/
+/-- The idempotents $`I(\{p\})` of the matched pairs add up to the unit of the matched summand with
+one strand. -/
 theorem sum_oneStrandIdem : ∑ p, oneStrandIdem R M p = 1 := by
   refine Subtype.ext ?_
   rw [coe_matchedSummand_one, matchedSummandOne_def, ← powersetCard_eq_filter, powersetCard_one,
     sum_map, AddSubmonoidClass.coe_finsetSum]
   exact (sum_subtype _ (by simp) fun b ↦ matchedIdem R M {b}).symm
 
-/-- Over a nontrivial ring the idempotents `I({p})` are nonzero. -/
+/-- Over a nontrivial ring the idempotents $`I(\{p\})` are nonzero. -/
 @[simp]
 theorem oneStrandIdem_ne_zero [Nontrivial R] (p : Set.range M) : oneStrandIdem R M p ≠ 0 :=
   fun h ↦ (linearIndependent_oneStrandFamily (R := R) M).ne_zero (.inl p)
     (by simpa using congrArg Subtype.val h)
 
-/-- A chord from `i` starts at the idempotent of the pair of `i`: `I({p})` times the chord is the
-chord when `p` is the pair of `i`, and zero otherwise. -/
+/-- A chord from {lean}`i` starts at the idempotent of the pair of {lean}`i`: $`I(\{p\})` times the
+chord is the chord when {lean}`p` is the pair of {lean}`i`, and zero otherwise. -/
 @[simp]
 theorem oneStrandIdem_mul_oneStrandChord (p : Set.range M) {i j : α} (h : i < j) :
     oneStrandIdem R M p * oneStrandChord R M h = if p.val = M i then oneStrandChord R M h else 0
@@ -680,8 +691,8 @@ theorem oneStrandIdem_mul_oneStrandChord (p : Set.range M) {i j : α} (h : i < j
   refine if_congr ?_ rfl rfl
   rw [source_single, image_singleton, union_empty, singleton_inj]
 
-/-- A chord to `j` ends at the idempotent of the pair of `j`: the chord times `I({p})` is the chord
-when `p` is the pair of `j`, and zero otherwise. -/
+/-- A chord to {lean}`j` ends at the idempotent of the pair of {lean}`j`: the chord times
+$`I(\{p\})` is the chord when {lean}`p` is the pair of {lean}`j`, and zero otherwise. -/
 @[simp]
 theorem oneStrandChord_mul_oneStrandIdem (p : Set.range M) {i j : α} (h : i < j) :
     oneStrandChord R M h * oneStrandIdem R M p = if p.val = M j then oneStrandChord R M h else 0
@@ -701,8 +712,8 @@ section AlgEquiv
 
 variable {M : α → β} [DecidableEq β]
 
-/-- Left multiplication by an element with `k` strands sees only the summand with `k` strands of
-a family of elements, one with each number of strands. -/
+/-- Left multiplication by an element with {lean}`k` strands sees only the summand with {lean}`k`
+strands of a family of elements, one with each number of strands. -/
 theorem mul_sum_eq_mul_of_mem_strandSummand {k : Fin (Fintype.card α + 1)}
     {a : StrandsAlgebra R α} (ha : a ∈ strandSummand R α k)
     {y : Fin (Fintype.card α + 1) → StrandsAlgebra R α}
@@ -719,12 +730,13 @@ theorem sum_matchedSummandOne_mul {x : StrandsAlgebra R α} (hx : x ∈ matchedS
     sum_matchedSummandOne, matchedOne_mul_of_mem_matchedSubalgebra hx]
 
 variable (R M) in
-/-- **The occupancy decomposition of the matched subalgebra.** As an `R`-algebra, the matched
-subalgebra is the product of its summands with `k ≤ Fintype.card α` strands; the component with `k`
-strands of `x` is `TauCeti.StrandsAlgebra.matchedSummandOne R M k * x`. For the matching of a
-pointed matched circle `Z` this is the decomposition `A(Z) = ⊕ᵢ A(Z, i)` of Lipshitz, Ozsváth and
-Thurston as a product of algebras. Its compatibility with the differential is
-`TauCeti.StrandsAlgebra.matchedSummandAlgEquiv_matchedDifferential`. -/
+/-- *The occupancy decomposition of the matched subalgebra.* As an {lean}`R`-algebra, the matched
+subalgebra is the product of its summands with $`k \le \operatorname{card}(\alpha)` strands; the
+component with $`k` strands of $`x` is {name}`TauCeti.StrandsAlgebra.matchedSummandOne` applied to
+$`R`, $`M` and $`k`, times $`x`. For the matching of a pointed matched circle $`Z` this is the
+decomposition $`A(Z) = \bigoplus_i A(Z, i)` of Lipshitz, Ozsváth and Thurston as a product of
+algebras. Its compatibility with the differential is
+{forward}`TauCeti.StrandsAlgebra.matchedSummandAlgEquiv_matchedDifferential`. -/
 def matchedSummandAlgEquiv :
     matchedSubalgebra R M ≃ₐ[R] Π k : Fin (Fintype.card α + 1), matchedSummand R M k where
   toFun x k := ⟨matchedSummandOne R M k * x, matchedSummandOne_mul_mem x.property⟩
@@ -750,7 +762,7 @@ def matchedSummandAlgEquiv :
     dsimp only
     simp
 
-/-- The component of `x` with `k` strands is `matchedSummandOne R M k * x`. -/
+/-- The component of {lean}`x` with {lean}`k` strands is {lean}`matchedSummandOne R M k * x`. -/
 @[simp]
 theorem coe_matchedSummandAlgEquiv_apply (x : matchedSubalgebra R M)
     (k : Fin (Fintype.card α + 1)) :

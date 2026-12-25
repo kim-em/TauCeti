@@ -37,7 +37,8 @@ assignment that falsifies no clause.
   an assignment falsifies a clause $`C` is measurable for the σ-algebra of the coordinates in
   {name}`TauCeti.Propositional.Clause.vars` of $`C`.
 * {forward}`TauCeti.Propositional.infinitePi_uniformOn_univ_real_setOfPred_not_satisfies_le`: a
-  uniformly random assignment falsifies a clause $`C` with probability at most {lean}`2⁻¹ ^ #C.vars`.
+  uniformly random assignment falsifies a clause $`C` with probability at most
+  $`(2^{-1})^{\#\operatorname{vars}(C)}`.
 * {forward}`TauCeti.Propositional.satisfiable_of_card_nbhd_le`: if every clause of $`F` has at least
   $`k` variables and shares a variable with at most $`d` other clauses of $`F`, and
   $`e \cdot (d + 1) \le 2^k`, then $`F` is satisfiable.

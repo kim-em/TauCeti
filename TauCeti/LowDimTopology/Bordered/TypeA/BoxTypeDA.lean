@@ -11,85 +11,95 @@ import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.Matrix.Update
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The box tensor product of a type `A` module with a type `DA` bimodule
+# The box tensor product of a type $`A` module with a type $`DA` bimodule
 
 Gluing a bordered three-manifold with one boundary component to one with two boundary components
-gives a bordered three-manifold whose type `A` module is the box tensor product `M ⊠ P` of the type
-`A` module `M` of the first with the type `DA` bimodule `P` of the second. This file constructs
-`M ⊠ P` for an `A∞` right module `M` over `(B, dB)` whose operations vanish from some arity on,
-and a type `DA` bimodule `P = ^B P_A` (`TauCeti.TypeDAStructure`), over a ring of characteristic
-two. For a differential module `M` this is `TauCeti.TypeDAStructure.boxModule`.
+gives a bordered three-manifold whose type $`A` module is the box tensor product $`M \boxtimes P` of
+the type $`A` module $`M` of the first with the type $`DA` bimodule $`P` of the second. This file
+constructs $`M \boxtimes P` for an $`A_\infty` right module $`M` over $`(B, dB)` whose operations
+vanish from some arity on, and a type $`DA` bimodule $`P = {}^B P_A`
+({name}`TauCeti.TypeDAStructure`), over a ring of characteristic two. For a differential module $`M`
+this is {name}`TauCeti.TypeDAStructure.boxModule`.
 
-In a basis `Y` of generators of `P`, the elements of `M ⊠ P` are the row vectors `ψ : Y → M`,
-standing for `∑ y, ψ y ⊗ y`. The operation `m_{n+1}(ψ, a₁, …, aₙ)` of `M ⊠ P` cuts `a₁, …, aₙ`
-into `k` consecutive, possibly empty, blocks, feeds each block to the operations `δ¹` of `P`, and
-the resulting `k` coefficient matrices to the operation `m_{k+1}` of `M`:
+In a basis $`Y` of generators of $`P`, the elements of $`M \boxtimes P` are the row vectors
+$`\psi : Y \to M`, standing for $`\sum_y \psi(y) \otimes y`. The operation
+$`m_{n+1}(\psi, a_1, \ldots, a_n)` of $`M \boxtimes P` cuts $`a_1, \ldots, a_n` into $`k`
+consecutive, possibly empty, blocks, feeds each block to the operations $`\delta^1` of $`P`, and the
+resulting $`k` coefficient matrices to the operation $`m_{k+1}` of $`M`:
 
-`m_{n+1}(ψ, a₁, …, aₙ) = ∑_k ∑_{0 = x₀ ≤ x₁ ≤ ⋯ ≤ x_k = n}`
-`  m_{k+1}(ψ, δ(a_{x₀+1}, …, a_{x₁}), …, δ(a_{x_{k-1}+1}, …, a_{x_k}))`,
+$`m_{n+1}(\psi, a_1, \ldots, a_n) = \sum_k \sum_{0 = x_0 \le x_1 \le \cdots \le x_k = n}`
+$`\quad m_{k+1}(\psi, \delta(a_{x_0+1}, \ldots, a_{x_1}), \ldots, \delta(a_{x_{k-1}+1}, \ldots, a_{x_k}))`,
 
-where `m_{k+1}` is the operation of the matrix module of `M`
-(`TauCeti.UngradedAInfinityRightModule.matrix`) over `Matrix Y Y B`. Empty blocks contribute the
-coefficient matrix `δ₀` of `δ¹₁`, which may appear any number of times; the sum is finite because
-the operations of `M` vanish from some arity on.
+where $`m_{k+1}` is the operation of the matrix module of $`M`
+({name}`TauCeti.UngradedAInfinityRightModule.matrix`) over {forward_lean}`Matrix Y Y B`. Empty
+blocks contribute the coefficient matrix $`\delta_0` of $`\delta^1_1`, which may appear any number
+of times; the sum is finite because the operations of $`M` vanish from some arity on.
 
-The cuts are the paths from `0` to `n` along the **block matrix** of `a₁, …, aₙ`
-(`TauCeti.TypeDAStructure.blockMatrix`), indexed by `0, …, n`, whose entry from `x` to `x' ≥ x` is
-the coefficient matrix of the block `a_{x+1}, …, a_{x'}`. So `m_{n+1}(ψ, a)` is the component at
-`n` of the differential of the matrix module over `0, …, n` twisted by the block matrix, applied to
-`ψ` placed at `0` (`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`). This is how
-the `A∞` relations are proved, with no bookkeeping of cuts:
+The cuts are the paths from $`0` to $`n` along the *block matrix* of $`a_1, \ldots, a_n`
+({forward}`TauCeti.TypeDAStructure.blockMatrix`), indexed by $`0, \ldots, n`, whose entry from $`x`
+to $`x' \ge x` is the coefficient matrix of the block $`a_{x+1}, \ldots, a_{x'}`. So
+$`m_{n+1}(\psi, a)` is the component at $`n` of the differential of the matrix module over
+$`0, \ldots, n` twisted by the block matrix, applied to $`\psi` placed at $`0`
+({forward}`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`). This is how the
+$`A_\infty` relations are proved, with no bookkeeping of cuts:
 
-* the composite terms of the relation of length `n` are the component at `n` of the square of the
-  twisted differential, since composing the operations on `a₁, …, aᵢ` and on `aᵢ₊₁, …, aₙ` is
-  passing through `i` along the paths from `0` to `n`;
-* the square of a twisted differential inserts the curvature `d Γ + Γ * Γ` of the block matrix `Γ`
-  once (`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`);
-* the entry of `Γ * Γ` from `x` to `x'` cuts the block between them in two, so by the structure
-  relations of `P` the curvature is the matrix of the differential and product terms of the blocks;
+* the composite terms of the relation of length $`n` are the component at $`n` of the square of the
+  twisted differential, since composing the operations on $`a_1, \ldots, a_i` and on
+  $`a_{i+1}, \ldots, a_n` is passing through $`i` along the paths from $`0` to $`n`;
+* the square of a twisted differential inserts the curvature $`d(\Gamma) + \Gamma \cdot \Gamma` of
+  the block matrix $`\Gamma` once
+  ({name}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_twistedDifferential_eq_sum`);
+* the entry of $`\Gamma \cdot \Gamma` from $`x` to $`x'` cuts the block between them in two, so by
+  the structure relations of $`P` the curvature is the matrix of the differential and product terms
+  of the blocks;
 * inserting these once gives the differential and product terms of the relation: a product
-  `aᵢ aᵢ₊₁` inside a block is a product in the contracted tuple, along a path that does not stop
-  at `i + 1`.
+  $`a_i a_{i+1}` inside a block is a product in the contracted tuple, along a path that does not
+  stop at $`i + 1`.
 
-If `P` is compatible with right idempotents `idemA`
-(`TauCeti.TypeDAStructure.IsRightIdemCompatible`), the entries of the block matrix see them: an
-empty block, a coefficient of `δ¹₁`, vanishes between generators with different right idempotents
-(`TauCeti.TypeDAStructure.blockMatrix_self_apply_eq_zero`), and the entry to `y'` of a block ending
-at the last input `aₙ` only sees its summand `aₙ * ιA (idemA y')`
-(`TauCeti.TypeDAStructure.blockMatrix_update_last_mul_apply`).
+If $`P` is compatible with right idempotents $`\operatorname{idemA}`
+({name}`TauCeti.TypeDAStructure.IsRightIdemCompatible`), the entries of the block matrix see them:
+an empty block, a coefficient of $`\delta^1_1`, vanishes between generators with different right
+idempotents ({forward}`TauCeti.TypeDAStructure.blockMatrix_self_apply_eq_zero`), and the entry to
+$`y'` of a block ending at the last input $`a_n` only sees its summand
+$`a_n \cdot \iota_A(\operatorname{idemA}(y'))`
+({forward}`TauCeti.TypeDAStructure.blockMatrix_update_last_mul_apply`).
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.blockMatrix`: the block matrix of a tuple of inputs.
-* `TauCeti.TypeDAStructure.typeABoxAct`: the operations of `M ⊠ P`.
-* `TauCeti.TypeDAStructure.typeABoxModule`: the `A∞` module `M ⊠ P`.
+* {forward}`TauCeti.TypeDAStructure.blockMatrix`: the block matrix of a tuple of inputs.
+* {forward}`TauCeti.TypeDAStructure.typeABoxAct`: the operations of $`M \boxtimes P`.
+* {forward}`TauCeti.TypeDAStructure.typeABoxModule`: the $`A_\infty` module $`M \boxtimes P`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.typeABoxAct_apply`: the operations of `M ⊠ P` as sums over cuts.
-* `TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`: the operations of `M ⊠ P` as
-  a twisted differential along the block matrix.
-* `TauCeti.TypeDAStructure.twistedDifferential_blockMatrix_single_zero_apply` and
-  `TauCeti.TypeDAStructure.twistedDifferential_blockMatrix_single_apply_last`: its components at
-  the intermediate points `j` are the operations on the first `j` inputs, and those starting at `j`
-  are the operations on the last `n - j` inputs.
-* `TauCeti.TypeDAStructure.apply_blockMatrix_eq_zero_of_not_monotone`: a path along the block
-  matrix with a decreasing step contributes nothing.
-* `TauCeti.TypeDAStructure.blockMatrix_mul_blockMatrix_apply_of_le`: products of block matrices
-  are the composite terms of the structure relations of `P`.
-* `TauCeti.TypeDAStructure.blockMatrix_self_apply_eq_zero` and
-  `TauCeti.TypeDAStructure.blockMatrix_update_last_mul_apply`: the block matrix of a bimodule
-  compatible with right idempotents.
-* `TauCeti.TypeDAStructure.typeABoxModule_toUngradedAInfinityRightModule`: for a differential module
-  `M`, `M ⊠ P` is `TauCeti.TypeDAStructure.boxModule`.
+* {forward}`TauCeti.TypeDAStructure.typeABoxAct_apply`: the operations of $`M \boxtimes P` as sums
+  over cuts.
+* {forward}`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`: the operations of
+  $`M \boxtimes P` as a twisted differential along the block matrix.
+* {forward}`TauCeti.TypeDAStructure.twistedDifferential_blockMatrix_single_zero_apply` and
+  {forward}`TauCeti.TypeDAStructure.twistedDifferential_blockMatrix_single_apply_last`: its
+  components at the intermediate points $`j` are the operations on the first $`j` inputs, and those
+  starting at $`j` are the operations on the last $`n - j` inputs.
+* {forward}`TauCeti.TypeDAStructure.apply_blockMatrix_eq_zero_of_not_monotone`: a path along the
+  block matrix with a decreasing step contributes nothing.
+* {forward}`TauCeti.TypeDAStructure.blockMatrix_mul_blockMatrix_apply_of_le`: products of block
+  matrices are the composite terms of the structure relations of $`P`.
+* {forward}`TauCeti.TypeDAStructure.blockMatrix_self_apply_eq_zero` and
+  {forward}`TauCeti.TypeDAStructure.blockMatrix_update_last_mul_apply`: the block matrix of a
+  bimodule compatible with right idempotents.
+* {forward}`TauCeti.TypeDAStructure.typeABoxModule_toUngradedAInfinityRightModule`: for a
+  differential module $`M`, $`M \boxtimes P` is {name}`TauCeti.TypeDAStructure.boxModule`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `A` modules with type `DA` bimodules, and their boundedness
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type $`A` modules with type $`DA` bimodules, and their boundedness
   hypotheses).
 -/
 
@@ -105,10 +115,11 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {S : Type*} {ιB : S → B} {Y : Type*} [Fintype Y]
   (P : TypeDAStructure dA dB ιB Y)
 
-/-- The **block matrix** of a tuple `a₁, …, aₙ`: the matrix indexed by `0, …, n` whose entry
-from `x` to `x' ≥ x` is the coefficient matrix `δ_{x' - x}(a_{x+1}, …, a_{x'})` of the block of
-inputs between `x` and `x'`, and whose entries below the diagonal vanish. A path from `0` to `n`
-along its nonzero entries cuts `a₁, …, aₙ` into consecutive, possibly empty, blocks. -/
+/-- The *block matrix* of a tuple $`a_1, \ldots, a_n`: the matrix indexed by $`0, \ldots, n` whose
+entry from $`x` to $`x' \ge x` is the coefficient matrix $`\delta_{x' - x}(a_{x+1}, \ldots, a_{x'})`
+of the block of inputs between $`x` and $`x'`, and whose entries below the diagonal vanish. A path
+from $`0` to {lean}`n` along its nonzero entries cuts $`a_1, \ldots, a_n` into consecutive, possibly
+empty, blocks. -/
 noncomputable def blockMatrix {n : ℕ} (a : Fin n → A) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) (Matrix Y Y B) := fun x x' =>
   if h : (x : ℕ) ≤ x' then
@@ -128,15 +139,16 @@ theorem blockMatrix_apply_of_lt {n : ℕ} (a : Fin n → A) {x x' : Fin (n + 1)}
     P.blockMatrix a x x' = 0 :=
   dite_eq_right (not_le.mpr h)
 
-/-- The entry of the block matrix from `x` to `x' ≥ x` is the coefficient matrix of the block of
-inputs between `x` and `x'`. -/
+/-- The entry of the block matrix from {lean}`x` to $`x' \ge x` is the coefficient matrix of the
+block of inputs between {lean}`x` and {lean}`x'`. -/
 theorem blockMatrix_apply_of_le {n : ℕ} (a : Fin n → A) {x x' : Fin (n + 1)} (h : (x : ℕ) ≤ x') :
     P.blockMatrix a x x' =
       P.coeff ((x' : ℕ) - x) (fun l => a ⟨x + l, by have := x'.isLt; have := l.isLt; omega⟩) :=
   dite_eq_left h
 
-/-- **Windows of the block matrix.** The entry of the block matrix of `a₁, …, aₙ` from `s + u` to
-`s + u'` is the entry from `u` to `u'` of the block matrix of the window `a_{s+1}, …, a_{s+m}`. -/
+/-- *Windows of the block matrix.* The entry of the block matrix of $`a_1, \ldots, a_n` from
+$`s + u` to $`s + u'` is the entry from {lean}`u` to {lean}`u'` of the block matrix of the window
+$`a_{s+1}, \ldots, a_{s+m}`. -/
 theorem blockMatrix_apply_add {n m : ℕ} (a : Fin n → A) {s : ℕ} (hs : s + m ≤ n)
     (u u' : Fin (m + 1)) :
     P.blockMatrix a ⟨s + u, by omega⟩ ⟨s + u', by omega⟩ =
@@ -147,9 +159,10 @@ theorem blockMatrix_apply_add {n m : ℕ} (a : Fin n → A) {s : ℕ} (hs : s + 
   · rw [P.blockMatrix_apply_of_lt a (Fin.lt_def.mpr (by simp; omega)),
       P.blockMatrix_apply_of_lt _ (Fin.lt_def.mpr (by omega))]
 
-/-- **A cut into few blocks meets a vanishing entry.** If the operations of `P` vanish from arity
-`L` on, every cut `0 = x₀ → x₁ → ⋯ → x_k = n` of `a₁, …, aₙ` with `k * L < n` meets a vanishing
-entry of the block matrix: it has a decreasing step or a block of length at least `L`. -/
+/-- *A cut into few blocks meets a vanishing entry.* If the operations of {lean}`P` vanish from
+arity {lean}`L` on, every cut $`0 = x_0 \to x_1 \to \cdots \to x_k = n` of $`a_1, \ldots, a_n` with
+$`k \cdot L < n` meets a vanishing entry of the block matrix: it has a decreasing step or a block of
+length at least {lean}`L`. -/
 theorem exists_blockMatrix_apply_eq_zero {L : ℕ} (hL : ∀ l, L ≤ l → P.coeff l = 0) {n k : ℕ}
     (a : Fin n → A) {x : Fin (k + 1) → Fin (n + 1)} (hx0 : x 0 = 0)
     (hxl : x (Fin.last k) = Fin.last n) (hn : k * L < n) :
@@ -177,7 +190,7 @@ theorem exists_blockMatrix_apply_eq_zero {L : ℕ} (hL : ∀ l, L ≤ l → P.co
   rw [hxl, Fin.val_last, Fin.val_last] at hlast
   omega
 
-/-- A path along the block matrix of `a` with a decreasing step contributes nothing to a
+/-- A path along the block matrix of {lean}`a` with a decreasing step contributes nothing to a
 multilinear map of its entries. -/
 theorem apply_blockMatrix_eq_zero_of_not_monotone {W : Type*} [AddCommGroup W] [Module R W]
     {n k : ℕ} (a : Fin n → A) (g : MultilinearMap (RingHom.id R) (fun _ : Fin k => Matrix Y Y B) W)
@@ -188,8 +201,8 @@ theorem apply_blockMatrix_eq_zero_of_not_monotone {W : Type*} [AddCommGroup W] [
     exact hx (Fin.monotone_iff_le_succ.mpr h)
   exact g.map_coord_zero t (P.blockMatrix_apply_of_lt a ht)
 
-/-- The entries of the block matrix to `y'` lie in the summand of the idempotent of `y'` on the
-right. -/
+/-- The entries of the block matrix to {lean}`y'` lie in the summand of the idempotent of {lean}`y'`
+on the right. -/
 theorem blockMatrix_apply_mul_idem {n : ℕ} (a : Fin n → A) (x x' : Fin (n + 1)) (y y' : Y) :
     P.blockMatrix a x x' y y' * ιB (P.idem y') = P.blockMatrix a x x' y y' := by
   rw [blockMatrix_apply]
@@ -197,7 +210,7 @@ theorem blockMatrix_apply_mul_idem {n : ℕ} (a : Fin n → A) (x x' : Fin (n + 
   · exact P.coeff_mul_idem _ _ _ _
   · rw [Matrix.zero_apply, zero_mul]
 
-/-- Changing an input outside the block from `x` to `x'` does not change the entry. -/
+/-- Changing an input outside the block from {lean}`x` to {lean}`x'` does not change the entry. -/
 theorem blockMatrix_update_of_not_le_lt {n : ℕ} (a : Fin n → A) {i : Fin n} (u : A)
     {x x' : Fin (n + 1)} (h : ¬ ((x : ℕ) ≤ i ∧ (i : ℕ) < x')) :
     P.blockMatrix (Function.update a i u) x x' = P.blockMatrix a x x' := by
@@ -211,8 +224,8 @@ theorem blockMatrix_update_of_not_le_lt {n : ℕ} (a : Fin n → A) {i : Fin n} 
     omega
   · rfl
 
-/-- Changing an input inside the block from `x` to `x'` changes the corresponding input of the
-coefficient. -/
+/-- Changing an input inside the block from {lean}`x` to {lean}`x'` changes the corresponding input
+of the coefficient. -/
 private theorem blockMatrix_update_of_le_lt {n : ℕ} (a : Fin n → A) {i : Fin n} (u : A)
     {x x' : Fin (n + 1)} (h : (x : ℕ) ≤ i ∧ (i : ℕ) < x') :
     P.blockMatrix (Function.update a i u) x x' =
@@ -229,9 +242,9 @@ private theorem blockMatrix_update_of_le_lt {n : ℕ} (a : Fin n → A) {i : Fin
   · omega
   · rfl
 
-/-- **Empty blocks preserve the right idempotents.** If `P` is compatible with right idempotents
-`idemA`, the entry of an empty block of the block matrix, a coefficient of `δ¹₁`, vanishes between
-generators with different right idempotents. -/
+/-- *Empty blocks preserve the right idempotents.* If {lean}`P` is compatible with right idempotents
+{lean}`idemA`, the entry of an empty block of the block matrix, a coefficient of $`\delta^1_1`,
+vanishes between generators with different right idempotents. -/
 theorem blockMatrix_self_apply_eq_zero {T : Type*} {ιA : T → A} {idemA : Y → T}
     (hP : P.IsRightIdemCompatible ιA idemA) {n : ℕ} (a : Fin n → A) (x : Fin (n + 1)) {y y' : Y}
     (h : idemA y ≠ idemA y') : P.blockMatrix a x x y y' = 0 := by
@@ -239,10 +252,10 @@ theorem blockMatrix_self_apply_eq_zero {T : Type*} {ιA : T → A} {idemA : Y �
     P.coeff_congr (Nat.sub_self _) (a := Fin.elim0) fun l => absurd l.isLt (by simp)]
   exact hP.coeff_zero_eq_zero _ h
 
-/-- **The last block only sees the right idempotent summand of the last input.** If `P` is
-compatible with right idempotents `idemA`, the entry to `y'` of the block of the block matrix of
-`a₁, …, aₙ₊₁` from `x` to `n + 1` does not change when `aₙ₊₁` is replaced by
-`aₙ₊₁ * ιA (idemA y')`. -/
+/-- *The last block only sees the right idempotent summand of the last input.* If {lean}`P` is
+compatible with right idempotents {lean}`idemA`, the entry to {lean}`y'` of the block of the block
+matrix of $`a_1, \ldots, a_{n+1}` from {lean}`x` to $`n + 1` does not change when $`a_{n+1}` is
+replaced by $`a_{n+1} \cdot \iota_A(\operatorname{idemA}(y'))`. -/
 theorem blockMatrix_update_last_mul_apply {T : Type*} {ιA : T → A} {idemA : Y → T}
     (hP : P.IsRightIdemCompatible ιA idemA) {n : ℕ} (a : Fin (n + 1) → A) (x : Fin (n + 2))
     (y y' : Y) :
@@ -281,8 +294,8 @@ private theorem blockMatrix_update_smul {n : ℕ} (a : Fin n → A) {i : Fin n} 
       c • P.blockMatrix (Function.update a i u) x x' := by
   simp only [P.blockMatrix_update_of_le_lt a _ h, MultilinearMap.map_update_smul, RingHom.id_apply]
 
-/-- Along a path from `0` to `n` without decreasing steps, changing the input `aᵢ` changes only
-the entry of the step across `i`. -/
+/-- Along a path from $`0` to {lean}`n` without decreasing steps, changing the input $`a_i` changes
+only the entry of the step across {lean}`i`. -/
 private theorem blockMatrix_update_comp {n k : ℕ} (a : Fin n → A) {i : Fin n} (u : A)
     {x : Fin (k + 1) → Fin (n + 1)} {l : Fin k}
     (huniq : ∀ l' : Fin k, (x l'.castSucc : ℕ) ≤ i ∧ (i : ℕ) < x l'.succ → l' = l) :
@@ -305,8 +318,9 @@ private theorem act_blockMatrix_eq_zero_of_lt {n k : ℕ} (w : Fin n → A)
     (Mm.matrix Y).act k (fun t => P.blockMatrix w (x t.castSucc) (x t.succ)) = 0 :=
   ((Mm.matrix Y).act k).map_coord_zero l (P.blockMatrix_apply_of_lt w hl)
 
-/-- Along a path with a decreasing step `l₀`, the operation of the matrix module along the block
-matrix with the entry of a step `l` replaced by `G` vanishes, provided `G = 0` when `l = l₀`. -/
+/-- Along a path with a decreasing step {lean}`l₀`, the operation of the matrix module along the
+block matrix with the entry of a step {lean}`l` replaced by {lean}`G` vanishes, provided $`G = 0`
+when $`l = l_0`. -/
 private theorem act_update_blockMatrix_eq_zero_of_lt {n k : ℕ} (w : Fin n → A)
     {x : Fin (k + 1) → Fin (n + 1)} {l₀ : Fin k} (hl₀ : x l₀.succ < x l₀.castSucc) (l : Fin k)
     {G : Matrix Y Y B} (hG : l = l₀ → G = 0) :
@@ -317,7 +331,8 @@ private theorem act_update_blockMatrix_eq_zero_of_lt {n k : ℕ} (w : Fin n → 
   · exact ((Mm.matrix Y).act k).map_coord_zero l₀
       (by rw [Function.update_of_ne hl.symm, P.blockMatrix_apply_of_lt w hl₀])
 
-/-- The operation of the matrix module along a path from `0` to `n` is additive in each input. -/
+/-- The operation of the matrix module along a path from $`0` to {lean}`n` is additive in each
+input. -/
 private theorem act_blockMatrix_update_add {n k : ℕ} (a : Fin n → A) (i : Fin n) (u v : A)
     {x : Fin (k + 1) → Fin (n + 1)} (hx0 : x 0 = 0) (hxl : x (Fin.last k) = Fin.last n) :
     (Mm.matrix Y).act k (fun t => P.blockMatrix (Function.update a i (u + v)) (x t.castSucc)
@@ -333,7 +348,7 @@ private theorem act_blockMatrix_update_add {n k : ℕ} (a : Fin n → A) (i : Fi
       P.blockMatrix_update_comp a _ huniq, P.blockMatrix_update_add a u v hl,
       MultilinearMap.map_update_add]
 
-/-- The operation of the matrix module along a path from `0` to `n` is homogeneous in each
+/-- The operation of the matrix module along a path from $`0` to {lean}`n` is homogeneous in each
 input. -/
 private theorem act_blockMatrix_update_smul {n k : ℕ} (a : Fin n → A) (i : Fin n) (c : R) (u : A)
     {x : Fin (k + 1) → Fin (n + 1)} (hx0 : x 0 = 0) (hxl : x (Fin.last k) = Fin.last n) :
@@ -347,9 +362,10 @@ private theorem act_blockMatrix_update_smul {n k : ℕ} (a : Fin n → A) (i : F
   · rw [P.blockMatrix_update_comp a _ huniq, P.blockMatrix_update_comp a _ huniq,
       P.blockMatrix_update_smul a c u hl, MultilinearMap.map_update_smul, RingHom.id_apply]
 
-/-- The part of the operation `m_{n+1}(ψ, a₁, …, aₙ)` of `M ⊠ P` coming from the cuts of
-`a₁, …, aₙ` into `k` consecutive, possibly empty, blocks: the operation `m_{k+1}` of the matrix
-module of `M` applied to `ψ` and the coefficient matrices `δ` of the blocks. -/
+/-- The part of the operation $`m_{n+1}(\psi, a_1, \ldots, a_n)` of $`M \boxtimes P` coming from the
+cuts of $`a_1, \ldots, a_n` into {lean}`k` consecutive, possibly empty, blocks: the operation
+$`m_{k+1}` of the matrix module of {lean}`M` applied to $`\psi` and the coefficient matrices
+$`\delta` of the blocks. -/
 private noncomputable def blockAct (k n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) ((Y → M) →ₗ[R] Y → M) where
   toFun a := LinearMap.proj (Fin.last n) ∘ₗ
@@ -392,11 +408,11 @@ private theorem blockAct_eq_zero {k : ℕ} (h : Mm.act k = 0) (n : ℕ) :
   refine MultilinearMap.ext fun a => LinearMap.ext fun ψ => ?_
   simp [blockAct_apply, h']
 
-/-- The operation `m_{n+1}` of `M ⊠ P`: the sum, over the cuts of `a₁, …, aₙ` into `k`
-consecutive, possibly empty, blocks, of the operation `m_{k+1}` of the matrix module of `M` on `ψ`
-and the coefficient matrices `δ` of the blocks (`TauCeti.TypeDAStructure.typeABoxAct_apply`). The
-sum is finite when the operations of `M` vanish from some arity on; otherwise this `finsum` is `0`
-by convention. -/
+/-- The operation $`m_{n+1}` of $`M \boxtimes P`: the sum, over the cuts of $`a_1, \ldots, a_n` into
+$`k` consecutive, possibly empty, blocks, of the operation $`m_{k+1}` of the matrix module of
+{lean}`M` on $`\psi` and the coefficient matrices $`\delta` of the blocks
+({forward}`TauCeti.TypeDAStructure.typeABoxAct_apply`). The sum is finite when the operations of
+{lean}`M` vanish from some arity on; otherwise this {name}`finsum` is $`0` by convention. -/
 noncomputable def typeABoxAct (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A) ((Y → M) →ₗ[R] Y → M) :=
   ∑ᶠ k, P.blockAct Mm k n
@@ -408,7 +424,7 @@ private theorem typeABoxAct_eq_sum {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k =
   by_contra hlt
   exact hk (P.blockAct_eq_zero Mm (hK k (not_lt.mp hlt)) n)
 
-/-- The operations of the matrix module of the matrix module vanish with those of `M`. -/
+/-- The operations of the matrix module of the matrix module vanish with those of {lean}`M`. -/
 private theorem matrix_matrix_act_eq_zero {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0) (n : ℕ)
     {k : ℕ} (hk : K ≤ k) : ((Mm.matrix Y).matrix (Fin (n + 1))).act k = 0 := by
   rw [UngradedAInfinityRightModule.matrix_act]
@@ -416,9 +432,9 @@ private theorem matrix_matrix_act_eq_zero {K : ℕ} (hK : ∀ k, K ≤ k → Mm.
     rw [UngradedAInfinityRightModule.matrix_act]
     exact Mm.matrixAct_eq_zero_of_act_eq_zero Y (hK k hk))
 
-/-- **The operations of `M ⊠ P` as a twisted differential.** The operation `m_{n+1}(ψ, a)` is the
-component at `n` of the differential of the matrix module over `0, …, n`, twisted by the block
-matrix of `a`, applied to `ψ` placed at `0`. -/
+/-- *The operations of $`M \boxtimes P` as a twisted differential.* The operation
+$`m_{n+1}(\psi, a)` is the component at {lean}`n` of the differential of the matrix module over
+$`0, \ldots, n`, twisted by the block matrix of {lean}`a`, applied to {lean}`ψ` placed at $`0`. -/
 theorem typeABoxAct_apply_eq_twistedDifferential {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0)
     (n : ℕ) (a : Fin n → A) (ψ : Y → M) :
     P.typeABoxAct Mm n a ψ = ((Mm.matrix Y).matrix (Fin (n + 1))).twistedDifferential
@@ -428,9 +444,9 @@ theorem typeABoxAct_apply_eq_twistedDifferential {K : ℕ} (hK : ∀ k, K ≤ k 
   simp only [_root_.sum_apply, LinearMap.sum_apply, Finset.sum_apply,
     blockAct_apply, UngradedAInfinityRightModule.matrix_act]
 
-/-- The paths of the block matrix ending at `j` stay below `j`: the component at `j` of the
-operations along the block matrix of `a₁, …, aₙ`, on a row vector at `0`, are those along the
-block matrix of `a₁, …, aⱼ`. -/
+/-- The paths of the block matrix ending at {lean}`j` stay below {lean}`j`: the component at
+{lean}`j` of the operations along the block matrix of $`a_1, \ldots, a_n`, on a row vector at $`0`,
+are those along the block matrix of $`a_1, \ldots, a_j`. -/
 private theorem matrixAct_blockMatrix_single_apply_castLE {n k : ℕ} (a : Fin n → A)
     (j : Fin (n + 1)) (ψ : Y → M) :
     ((Mm.matrix Y).matrixAct (Fin (n + 1)) k fun _ => P.blockMatrix a) (Pi.single 0 ψ) j =
@@ -454,9 +470,9 @@ private theorem matrixAct_blockMatrix_single_apply_castLE {n k : ℕ} (a : Fin n
     by_contra hxy
     exact hx ⟨⟨x, by have := y.isLt; simp only [Fin.val_castLE] at hxy; omega⟩, Fin.ext rfl⟩
 
-/-- The paths of the block matrix starting at `j` stay above `j`: the component at `n` of the
-operations along the block matrix of `a₁, …, aₙ`, on a row vector at `j`, are those along the
-block matrix of `aⱼ₊₁, …, aₙ`. -/
+/-- The paths of the block matrix starting at {lean}`j` stay above {lean}`j`: the component at
+{lean}`n` of the operations along the block matrix of $`a_1, \ldots, a_n`, on a row vector at
+{lean}`j`, are those along the block matrix of $`a_{j+1}, \ldots, a_n`. -/
 private theorem matrixAct_blockMatrix_single_apply_last {n k : ℕ} (a : Fin n → A)
     (j : Fin (n + 1)) (ψ : Y → M) :
     ((Mm.matrix Y).matrixAct (Fin (n + 1)) k fun _ => P.blockMatrix a) (Pi.single j ψ)
@@ -497,7 +513,8 @@ private theorem matrixAct_blockMatrix_single_apply_last {n k : ℕ} (a : Fin n �
     exact Fin.ext (by simp [he_def])
 
 /-- The twisted differential along the block matrix is the sum of the operations of the matrix
-module over `0, …, n` along it, up to the arity from which the operations of `M` vanish. -/
+module over $`0, \ldots, n` along it, up to the arity from which the operations of {lean}`M` vanish.
+-/
 private theorem twistedDifferential_blockMatrix_eq_sum {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0)
     {n : ℕ} (a : Fin n → A) :
     ((Mm.matrix Y).matrix (Fin (n + 1))).twistedDifferential (P.blockMatrix a) =
@@ -505,10 +522,11 @@ private theorem twistedDifferential_blockMatrix_eq_sum {K : ℕ} (hK : ∀ k, K 
   ((Mm.matrix Y).matrix (Fin (n + 1))).twistedDifferential_eq_sum
     fun k hk => by rw [matrix_matrix_act_eq_zero (Y := Y) Mm hK n hk, zero_apply]
 
-/-- **The operations of `M ⊠ P` on the first inputs.** Along the block matrix of `a₁, …, aₙ`, the
-component at `j` of the twisted differential, on a row vector `ψ` at `0`, is the operation
-`m_{j+1}(ψ, a₁, …, aⱼ)` of `M ⊠ P`: the paths from `0` to `j` only cut the first `j` inputs.
-For `j = n` this is `TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`. -/
+/-- *The operations of $`M \boxtimes P` on the first inputs.* Along the block matrix of
+$`a_1, \ldots, a_n`, the component at {lean}`j` of the twisted differential, on a row vector
+{lean}`ψ` at $`0`, is the operation $`m_{j+1}(\psi, a_1, \ldots, a_j)` of $`M \boxtimes P`: the
+paths from $`0` to {lean}`j` only cut the first {lean}`j` inputs. For $`j = n` this is
+{name}`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential`. -/
 theorem twistedDifferential_blockMatrix_single_zero_apply {K : ℕ}
     (hK : ∀ k, K ≤ k → Mm.act k = 0) {n : ℕ} (a : Fin n → A) (ψ : Y → M) (j : Fin (n + 1)) :
     ((Mm.matrix Y).matrix (Fin (n + 1))).twistedDifferential (P.blockMatrix a) (Pi.single 0 ψ) j =
@@ -518,10 +536,10 @@ theorem twistedDifferential_blockMatrix_single_zero_apply {K : ℕ}
     blockAct_apply, UngradedAInfinityRightModule.matrix_act,
     P.matrixAct_blockMatrix_single_apply_castLE Mm a j]
 
-/-- **The operations of `M ⊠ P` on the last inputs.** Along the block matrix of `a₁, …, aₙ`, the
-component at `n` of the twisted differential, on a row vector `ψ` at `j`, is the operation
-`m_{n-j+1}(ψ, aⱼ₊₁, …, aₙ)` of `M ⊠ P`: the paths from `j` to `n` only cut the last `n - j`
-inputs. -/
+/-- *The operations of $`M \boxtimes P` on the last inputs.* Along the block matrix of
+$`a_1, \ldots, a_n`, the component at {lean}`n` of the twisted differential, on a row vector
+{lean}`ψ` at {lean}`j`, is the operation $`m_{n-j+1}(\psi, a_{j+1}, \ldots, a_n)` of
+$`M \boxtimes P`: the paths from {lean}`j` to {lean}`n` only cut the last $`n - j` inputs. -/
 theorem twistedDifferential_blockMatrix_single_apply_last {K : ℕ}
     (hK : ∀ k, K ≤ k → Mm.act k = 0) {n : ℕ} (a : Fin n → A) (j : Fin (n + 1)) (ψ : Y → M) :
     ((Mm.matrix Y).matrix (Fin (n + 1))).twistedDifferential (P.blockMatrix a) (Pi.single j ψ)
@@ -532,9 +550,10 @@ theorem twistedDifferential_blockMatrix_single_apply_last {K : ℕ}
     blockAct_apply, UngradedAInfinityRightModule.matrix_act,
     P.matrixAct_blockMatrix_single_apply_last Mm a j]
 
-/-- **The composite terms of the `A∞` relations of `M ⊠ P`** are the component at `n` of the
-square of the twisted differential along the block matrix: composing `m_{i+1}` on `a₁, …, aᵢ`
-with `m_{n-i+1}` on `aᵢ₊₁, …, aₙ` is passing through `i` along the paths from `0` to `n`. -/
+/-- *The composite terms of the $`A_\infty` relations of $`M \boxtimes P`* are the component at
+{lean}`n` of the square of the twisted differential along the block matrix: composing $`m_{i+1}` on
+$`a_1, \ldots, a_i` with $`m_{n-i+1}` on $`a_{i+1}, \ldots, a_n` is passing through $`i` along the
+paths from $`0` to {lean}`n`. -/
 private theorem ungradedStasheffComp_typeABoxAct {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0)
     (n : ℕ) (a : Fin n → A) (ψ : Y → M) :
     ungradedStasheffComp (P.typeABoxAct Mm) n a ψ =
@@ -555,9 +574,9 @@ private theorem ungradedStasheffComp_typeABoxAct {K : ℕ} (hK : ∀ k, K ≤ k 
   rw [← Finset.sum_apply, ← map_sum, Finset.univ_sum_single]
 
 omit [DecidableEq Y] in
-/-- **Products of block matrices.** The entry from `x` to `x' ≥ x` of the square of the block
-matrix is the composite term of the type `DA` relation on the block between `x` and `x'`: a path
-`x → y → x'` cuts the block at `y`. -/
+/-- *Products of block matrices.* The entry from {lean}`x` to $`x' \ge x` of the square of the block
+matrix is the composite term of the type $`DA` relation on the block between {lean}`x` and
+{lean}`x'`: a path $`x \to y \to x'` cuts the block at $`y`. -/
 theorem blockMatrix_mul_blockMatrix_apply_of_le {n : ℕ} (a : Fin n → A) {x x' : Fin (n + 1)}
     (h : (x : ℕ) ≤ x') :
     (P.blockMatrix a * P.blockMatrix a) x x' = typeDAComp P.coeff ((x' : ℕ) - x)
@@ -583,9 +602,10 @@ theorem blockMatrix_mul_blockMatrix_apply_of_le {n : ℕ} (a : Fin n → A) {x x
         congrArg a (Fin.ext (by simp; omega))
 
 omit [DecidableEq Y] in
-/-- **The differential terms of a block, indexed by the inputs.** The differential term of the type
-`DA` relation on the block between `x` and `x'` is the sum, over the inputs `aᵢ` of the block, of
-the entries of the block matrix of the tuple with `aᵢ` replaced by `dA aᵢ`. -/
+/-- *The differential terms of a block, indexed by the inputs.* The differential term of the type
+$`DA` relation on the block between {lean}`x` and {lean}`x'` is the sum, over the inputs $`a_i` of
+the block, of the entries of the block matrix of the tuple with $`a_i` replaced by
+$`\operatorname{dA}(a_i)`. -/
 private theorem ungradedStasheffDiff_block {n : ℕ} (a : Fin n → A) {x x' : Fin (n + 1)}
     (h : (x : ℕ) ≤ x') :
     ungradedStasheffDiff P.coeff dA ((x' : ℕ) - x)
@@ -606,10 +626,10 @@ private theorem ungradedStasheffDiff_block {n : ℕ} (a : Fin n → A) {x x' : F
     exact Fin.ext (by simp)
 
 omit [DecidableEq Y] in
-/-- **The product terms of a block, indexed by the inputs.** The product term of the type `DA`
-relation on the block between `x` and `x'` is the sum, over the pairs `aᵢ, aᵢ₊₁` of consecutive
-inputs of the block, of the entries from `x` to `x' - 1` of the block matrix of the tuple with
-`aᵢ` and `aᵢ₊₁` replaced by `aᵢ aᵢ₊₁`. -/
+/-- *The product terms of a block, indexed by the inputs.* The product term of the type $`DA`
+relation on the block between {lean}`x` and {lean}`x'` is the sum, over the pairs $`a_i, a_{i+1}` of
+consecutive inputs of the block, of the entries from {lean}`x` to $`x' - 1` of the block matrix of
+the tuple with $`a_i` and $`a_{i+1}` replaced by $`a_i a_{i+1}`. -/
 private theorem ungradedStasheffMul_block {m : ℕ} (a : Fin (m + 1) → A) {x x' : Fin (m + 2)}
     (h : (x : ℕ) ≤ x') :
     (ungradedStasheffMul P.coeff ((x' : ℕ) - x)
@@ -638,24 +658,24 @@ private theorem ungradedStasheffMul_block {m : ℕ} (a : Fin (m + 1) → A) {x x
       rw [Fin.contractNth_castSucc_window_apply _ a (by omega) j l]
       exact congrArg _ (Fin.ext (by simp))
 
-/-- The entry from `x` to `x'` of the differential terms of the block matrix: on the diagonal and
-above, the differential term of the type `DA` relation on the block between `x` and `x'`. -/
+/-- The entry from $`x` to $`x'` of the differential terms of the block matrix: on the diagonal and
+above, the differential term of the type $`DA` relation on the block between $`x` and $`x'`. -/
 private noncomputable def diffMatrix {n : ℕ} (a : Fin n → A) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) (Matrix Y Y B) := fun x x' =>
   if h : (x : ℕ) ≤ x' then ungradedStasheffDiff P.coeff dA ((x' : ℕ) - x)
     (fun l => a ⟨x + l, by have := x'.isLt; have := l.isLt; omega⟩) else 0
 
-/-- The entry from `x` to `x'` of the product terms of the block matrix: on the diagonal and
-above, the product term of the type `DA` relation on the block between `x` and `x'`. -/
+/-- The entry from $`x` to $`x'` of the product terms of the block matrix: on the diagonal and
+above, the product term of the type $`DA` relation on the block between $`x` and $`x'`. -/
 private noncomputable def mulMatrix {n : ℕ} (a : Fin n → A) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) (Matrix Y Y B) := fun x x' =>
   if h : (x : ℕ) ≤ x' then ungradedStasheffMul P.coeff ((x' : ℕ) - x)
     (fun l => a ⟨x + l, by have := x'.isLt; have := l.isLt; omega⟩) else 0
 
 omit [DecidableEq Y] in
-/-- **The curvature of the block matrix.** Over a ring of characteristic two, the structure
-relations of `P`, one for each block, say that the curvature `d Γ + Γ * Γ` of the block matrix
-`Γ` is the matrix of the differential and product terms of the blocks. -/
+/-- *The curvature of the block matrix.* Over a ring of characteristic two, the structure relations
+of {lean}`P`, one for each block, say that the curvature $`d(\Gamma) + \Gamma \cdot \Gamma` of the
+block matrix $`\Gamma` is the matrix of the differential and product terms of the blocks. -/
 private theorem curvature_blockMatrix [CharP R 2] {n : ℕ} (a : Fin n → A) :
     ((dB.mapMatrix : Matrix Y Y B →ₗ[R] Matrix Y Y B).mapMatrix :
         Matrix (Fin (n + 1)) (Fin (n + 1)) (Matrix Y Y B) →ₗ[R] _) (P.blockMatrix a) +
@@ -687,9 +707,10 @@ private theorem diffMatrix_apply {n : ℕ} (a : Fin n → A) (x x' : Fin (n + 1)
   · rw [diffMatrix, dite_eq_right h]
     exact (Finset.sum_eq_zero fun i _ => ite_eq_right (by omega)).symm
 
-/-- **The differential terms along one path.** Along a path from `0` to `n`, replacing the entry
-of each step by the differential terms of its block and summing over the steps is summing over
-the inputs `aᵢ` the operations along the block matrix with `aᵢ` replaced by `dA aᵢ`. -/
+/-- *The differential terms along one path.* Along a path from $`0` to {lean}`n`, replacing the
+entry of each step by the differential terms of its block and summing over the steps is summing over
+the inputs $`a_i` the operations along the block matrix with $`a_i` replaced by
+$`\operatorname{dA}(a_i)`. -/
 private theorem sum_act_update_diffEntry {n k : ℕ} (a : Fin n → A) (i : Fin n)
     {x : Fin (k + 1) → Fin (n + 1)} (hx0 : x 0 = 0) (hxl : x (Fin.last k) = Fin.last n) :
     ∑ l : Fin k, (Mm.matrix Y).act k (Function.update
@@ -710,7 +731,7 @@ private theorem sum_act_update_diffEntry {n k : ℕ} (a : Fin n → A) (i : Fin 
         (fun h => (h (Finset.mem_univ _)).elim), ite_eq_left hl₀,
       P.blockMatrix_update_comp a _ huniq]
 
-/-- **The differential terms of the `A∞` relations of `M ⊠ P`, of a given length.** -/
+/-- *The differential terms of the $`A_\infty` relations of $`M \boxtimes P`, of a given length.* -/
 private theorem sum_matrixAct_update_diffMatrix {n k : ℕ} (a : Fin n → A) (ψ : Y → M) :
     ∑ l : Fin k, ((Mm.matrix Y).matrixAct (Fin (n + 1)) k
         (Function.update (fun _ => P.blockMatrix a) l (P.diffMatrix a))) (Pi.single 0 ψ)
@@ -749,7 +770,7 @@ private theorem mulMatrix_apply {m : ℕ} (a : Fin (m + 1) → A) (x x' : Fin (m
   · rw [mulMatrix, dite_eq_right h]
     exact (Finset.sum_eq_zero fun i _ => dite_eq_right (by omega)).symm
 
-/-- The values of the embedding of `0, …, m` into `0, …, m + 1` skipping `i + 1`. -/
+/-- The values of the embedding of $`0, \ldots, m` into $`0, \ldots, m + 1` skipping $`i + 1`. -/
 private theorem val_succAbove_of_val_eq {m : ℕ} (i : Fin m) {p : Fin (m + 2)}
     (hp : (p : ℕ) = i + 1) (z : Fin (m + 1)) :
     ((p.succAbove z : Fin (m + 2)) : ℕ) = if (z : ℕ) ≤ i then (z : ℕ) else (z : ℕ) + 1 := by
@@ -758,7 +779,7 @@ private theorem val_succAbove_of_val_eq {m : ℕ} (i : Fin m) {p : Fin (m + 2)}
 
 omit [DecidableEq Y] in
 /-- Away from the contracted pair, the block matrix of the contracted tuple is that of the tuple,
-read through the embedding skipping `i + 1`. -/
+read through the embedding skipping $`i + 1`. -/
 private theorem blockMatrix_contractNth {m : ℕ} (a : Fin (m + 1) → A) (i : Fin m)
     {p : Fin (m + 2)} (hp : (p : ℕ) = i + 1) {z z' : Fin (m + 1)}
     (h : ¬ ((z : ℕ) ≤ i ∧ (i : ℕ) < z')) :
@@ -795,10 +816,10 @@ private theorem blockMatrix_contractNth {m : ℕ} (a : Fin (m + 1) → A) (i : F
   · have hlt := Fin.lt_def.mp ((Fin.strictMono_succAbove p) (Fin.lt_def.mpr (not_le.mp hzz)))
     rw [dite_eq_right hzz, dite_eq_right (by omega)]
 
-/-- **The product terms along one path.** Along a path from `0` to `m` in `0, …, m`, read in
-`0, …, m + 1` through the embedding skipping `i + 1`, replacing the entry of each step by the
-product term contracting `aᵢ` and `aᵢ₊₁` and summing over the steps gives the operation along
-the block matrix of the contracted tuple. -/
+/-- *The product terms along one path.* Along a path from $`0` to {lean}`m` in $`0, \ldots, m`, read
+in $`0, \ldots, m + 1` through the embedding skipping $`i + 1`, replacing the entry of each step by
+the product term contracting $`a_i` and $`a_{i+1}` and summing over the steps gives the operation
+along the block matrix of the contracted tuple. -/
 private theorem sum_act_update_mulEntry {m k : ℕ} (a : Fin (m + 1) → A) (i : Fin m)
     {p : Fin (m + 2)} (hp : (p : ℕ) = i + 1)
     {y : Fin (k + 1) → Fin (m + 1)} (hy0 : y 0 = 0) (hyl : y (Fin.last k) = Fin.last m) :
@@ -844,9 +865,9 @@ private theorem sum_act_update_mulEntry {m k : ℕ} (a : Fin (m + 1) → A) (i :
       · exact Fin.ext (by simp only; omega)
     · rw [Function.update_of_ne ht, P.blockMatrix_contractNth a i hp fun h => ht (huniq t h)]
 
-/-- **Paths through `i + 1` carry no contracted pair at `i`.** Along a path in `0, …, m + 1`
-visiting `i + 1`, no step carries both `aᵢ` and `aᵢ₊₁`, so replacing the entry of a step by the
-product term contracting them gives zero. -/
+/-- *Paths through $`i + 1` carry no contracted pair at {lean}`i`.* Along a path in
+$`0, \ldots, m + 1` visiting $`i + 1`, no step carries both $`a_i` and $`a_{i+1}`, so replacing the
+entry of a step by the product term contracting them gives zero. -/
 private theorem sum_act_update_mulEntry_eq_zero {m k : ℕ} (a : Fin (m + 1) → A) (i : Fin m)
     {p : Fin (m + 2)} (hp : (p : ℕ) = i + 1) {x : Fin (k + 1) → Fin (m + 2)} {q : Fin (k + 1)}
     (hq : x q = p) :
@@ -876,9 +897,9 @@ private theorem sum_act_update_mulEntry_eq_zero {m k : ℕ} (a : Fin (m + 1) →
       rw [hq] at this
       omega
 
-/-- **The product terms of the `A∞` relations of `M ⊠ P`, of a given length.** A path in
-`0, …, m + 1` along which one step carries a contracted pair `aᵢ aᵢ₊₁` does not visit `i + 1`, so
-it is a path in `0, …, m` read through the embedding skipping `i + 1`. -/
+/-- *The product terms of the $`A_\infty` relations of $`M \boxtimes P`, of a given length.* A path
+in $`0, \ldots, m + 1` along which one step carries a contracted pair $`a_i a_{i+1}` does not visit
+$`i + 1`, so it is a path in $`0, \ldots, m` read through the embedding skipping $`i + 1`. -/
 private theorem sum_matrixAct_update_mulMatrix {m k : ℕ} (a : Fin (m + 1) → A) (ψ : Y → M) :
     ∑ l : Fin k, ((Mm.matrix Y).matrixAct (Fin (m + 2)) k
         (Function.update (fun _ => P.blockMatrix a) l (P.mulMatrix a))) (Pi.single 0 ψ)
@@ -920,9 +941,9 @@ private theorem sum_matrixAct_update_mulMatrix {m k : ℕ} (a : Fin (m + 1) → 
         P.sum_act_update_mulEntry Mm a i hp hy.1 hy.2]
     · rw [ite_eq_right hy, ite_eq_right fun h => hy ⟨hc0.mp h.1, hcl.mp h.2⟩]
 
-/-- **The curvature insertions are the differential and product terms.** Inserting the
+/-- *The curvature insertions are the differential and product terms.* Inserting the
 differential and product terms of the blocks once into the operations along the block matrix
-gives the differential and product terms of the `A∞` relations of `M ⊠ P`. -/
+gives the differential and product terms of the $`A_\infty` relations of $`M \boxtimes P`. -/
 private theorem sum_matrixAct_update_curvature {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0)
     (n : ℕ) (a : Fin n → A) (ψ : Y → M) :
     (∑ k ∈ range K, ∑ l : Fin k, ((Mm.matrix Y).matrix (Fin (n + 1))).act k
@@ -949,13 +970,14 @@ private theorem sum_matrixAct_update_curvature {K : ℕ} (hK : ∀ k, K ≤ k �
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun k _ => P.sum_matrixAct_update_mulMatrix Mm a ψ
 
-/-- **The box tensor product `M ⊠ P` of a type `A` module with a type `DA` bimodule.** For an
-`A∞` right module `M` over `(B, dB)` whose operations vanish from some arity on, and a type `DA`
-bimodule `P = ^B P_A`, the row vectors `Y → M`, standing for `∑ y, ψ y ⊗ y`, form an `A∞` right
-module over `(A, dA)`, over a ring of characteristic two. Its operation `m_{n+1}(ψ, a₁, …, aₙ)`
-(`TauCeti.TypeDAStructure.typeABoxAct`) sums, over the ways of cutting `a₁, …, aₙ` into
-consecutive, possibly empty, blocks, the operations of the matrix module of `M` on `ψ` and the
-coefficient matrices `δ` of `P` on the blocks. -/
+/-- *The box tensor product $`M \boxtimes P` of a type {lean}`A` module with a type $`DA` bimodule.*
+For an $`A_\infty` right module {lean}`M` over {lean}`(B, dB)` whose operations vanish from some
+arity on, and a type $`DA` bimodule $`P = {}^B P_A`, the row vectors $`Y \to M`, standing for
+$`\sum_y \psi(y) \otimes y`, form an $`A_\infty` right module over {lean}`(A, dA)`, over a ring of
+characteristic two. Its operation $`m_{n+1}(\psi, a_1, \ldots, a_n)`
+({name}`TauCeti.TypeDAStructure.typeABoxAct`) sums, over the ways of cutting $`a_1, \ldots, a_n`
+into consecutive, possibly empty, blocks, the operations of the matrix module of {lean}`M` on
+$`\psi` and the coefficient matrices $`\delta` of {lean}`P` on the blocks. -/
 noncomputable def typeABoxModule [CharP R 2] (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) :
     UngradedAInfinityRightModule dA (Y → M) where
   act := P.typeABoxAct Mm
@@ -979,11 +1001,11 @@ theorem typeABoxModule_act [CharP R 2] (hM : ∃ K, ∀ k, K ≤ k → Mm.act k 
     (P.typeABoxModule Mm hM).act = P.typeABoxAct Mm :=
   (rfl)
 
-/-- **The operations of `M ⊠ P` as sums over paths.** If the operations of `M` vanish from arity
-`K` on, `m_{n+1}(ψ, a₁, …, aₙ)` is the sum, over the lengths `k < K` and the paths
-`0 = x₀ → x₁ → ⋯ → x_k = n`, of `m_{k+1}` of the matrix module of `M` on `ψ` and the entries of
-the block matrix along the path; only the nondecreasing paths, which cut `a₁, …, aₙ` into the
-blocks between consecutive `xⱼ`, contribute. -/
+/-- *The operations of $`M \boxtimes P` as sums over paths.* If the operations of {lean}`M` vanish
+from arity {lean}`K` on, $`m_{n+1}(\psi, a_1, \ldots, a_n)` is the sum, over the lengths $`k < K`
+and the paths $`0 = x_0 \to x_1 \to \cdots \to x_k = n`, of $`m_{k+1}` of the matrix module of
+{lean}`M` on {lean}`ψ` and the entries of the block matrix along the path; only the nondecreasing
+paths, which cut $`a_1, \ldots, a_n` into the blocks between consecutive $`x_j`, contribute. -/
 theorem typeABoxAct_apply {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0) (n : ℕ) (a : Fin n → A)
     (ψ : Y → M) :
     P.typeABoxAct Mm n a ψ = ∑ k ∈ range K, ∑ x : Fin (k + 1) → Fin (n + 1),
@@ -993,9 +1015,9 @@ theorem typeABoxAct_apply {K : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0) (n : 
   exact Finset.sum_congr rfl fun k _ =>
     (Mm.matrix Y).matrixAct_single_apply (Fin (n + 1)) k _ 0 ψ (Fin.last n)
 
-/-- **Naturality of `M ⊠ P` in `M`.** A linear map `e : M → M'` intertwining the operations of two
-`A∞` modules whose operations vanish from arity `K` on intertwines the operations of `M ⊠ P` and
-`M' ⊠ P`, applied to the row vectors entrywise. -/
+/-- *Naturality of $`M \boxtimes P` in {lean}`M`.* A linear map $`e : M \to M'` intertwining the
+operations of two $`A_\infty` modules whose operations vanish from arity {lean}`K` on intertwines
+the operations of $`M \boxtimes P` and $`M' \boxtimes P`, applied to the row vectors entrywise. -/
 theorem typeABoxAct_comp_apply {M' : Type*} [AddCommGroup M'] [Module R M']
     (Mm' : UngradedAInfinityRightModule dB M') (e : M →ₗ[R] M')
     (he : ∀ n a m, Mm'.act n a (e m) = e (Mm.act n a m)) {K : ℕ}
@@ -1015,10 +1037,11 @@ theorem typeABoxAct_comp_apply {M' : Type*} [AddCommGroup M'] [Module R M']
     · exact (map_zero e).symm
   · exact (map_zero e).symm
 
-/-- **The operations of `M ⊠ P` vanish from some arity on when those of `M` and `P` do.** If the
-operations of `M` vanish from arity `K` on and those of `P` from arity `L` on, those of `M ⊠ P`
-vanish beyond arity `K * L`: a cut of `a₁, …, aₙ` into fewer than `K` blocks has a decreasing step
-or a block of length at least `L` once `n > K * L`. -/
+/-- *The operations of $`M \boxtimes P` vanish from some arity on when those of {lean}`M` and
+{lean}`P` do.* If the operations of {lean}`M` vanish from arity {lean}`K` on and those of {lean}`P`
+from arity {lean}`L` on, those of $`M \boxtimes P` vanish beyond arity $`K \cdot L`: a cut of
+$`a_1, \ldots, a_n` into fewer than {lean}`K` blocks has a decreasing step or a block of length at
+least {lean}`L` once $`n > K \cdot L`. -/
 theorem typeABoxAct_eq_zero_of_mul_lt {K L : ℕ} (hK : ∀ k, K ≤ k → Mm.act k = 0)
     (hL : ∀ l, L ≤ l → P.coeff l = 0) {n : ℕ} (hn : K * L < n) : P.typeABoxAct Mm n = 0 := by
   refine MultilinearMap.ext fun a => LinearMap.ext fun ψ => ?_
@@ -1030,8 +1053,8 @@ theorem typeABoxAct_eq_zero_of_mul_lt {K L : ℕ} (hK : ∀ k, K ≤ k → Mm.ac
     rw [((Mm.matrix Y).act k).map_coord_zero t ht, LinearMap.zero_apply]
   · rfl
 
-/-- The operations of `M ⊠ P` vanish from some arity on when those of `M` and `P` do, so that
-`M ⊠ P` can be paired again. -/
+/-- The operations of $`M \boxtimes P` vanish from some arity on when those of {lean}`M` and
+{lean}`P` do, so that $`M \boxtimes P` can be paired again. -/
 theorem exists_forall_ge_typeABoxModule_act_eq_zero [CharP R 2]
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hP : ∃ L, ∀ l, L ≤ l → P.coeff l = 0) :
     ∃ K, ∀ k, K ≤ k → (P.typeABoxModule Mm hM).act k = 0 :=
@@ -1040,10 +1063,11 @@ theorem exists_forall_ge_typeABoxModule_act_eq_zero [CharP R 2]
   ⟨K * L + 1, fun k hk => by
     rw [typeABoxModule_act, P.typeABoxAct_eq_zero_of_mul_lt Mm hK hL (by omega)]⟩
 
-/-- **For a differential module, `M ⊠ P` is `TauCeti.TypeDAStructure.boxModule`.**
-A differential module, viewed as an `A∞` module, has no operations beyond `m₂`, so only the cuts
-of `a₁, …, aₙ` into at most one block contribute: `m₁ ψ = dM ψ + ψ ⬝ δ₀` and
-`m_{n+1}(ψ, a) = ψ ⬝ δₙ(a)`. -/
+/-- *For a differential module, $`M \boxtimes P` is {name}`TauCeti.TypeDAStructure.boxModule`.* A
+differential module, viewed as an $`A_\infty` module, has no operations beyond $`m_2`, so only the
+cuts of $`a_1, \ldots, a_n` into at most one block contribute:
+$`m_1(\psi) = \operatorname{dM}(\psi) + \psi \cdot \delta_0` and
+$`m_{n+1}(\psi, a) = \psi \cdot \delta_n(a)`. -/
 theorem typeABoxModule_toUngradedAInfinityRightModule [CharP R 2] [Module Bᵐᵒᵖ M]
     [SMulCommClass R Bᵐᵒᵖ M] [IsScalarTower R Bᵐᵒᵖ M] {dM : M →ₗ[R] M}
     (hM : IsUngradedDGRightModule dB dM) :

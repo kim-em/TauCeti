@@ -7,57 +7,65 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDA
 import TauCeti.LinearAlgebra.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Associativity of the box tensor product of type `DA` bimodules
+# Associativity of the box tensor product of type $`DA` bimodules
 
-Gluing three bordered pieces, each with two boundary components, in a row along two surfaces can
-be done in either order, and the bordered invariants reflect this as the associativity
-`(P ⊠ Q) ⊠ U = P ⊠ (Q ⊠ U)` of the box tensor product of type `DA` bimodules `P = ^B P_A`,
-`Q = ^A Q_C` and `U = ^C U_D` (`TauCeti.TypeDAStructure.boxTypeDA`). This file proves it, together
-with the associativity `(M ⊠ Q) ⊠ U = M ⊠ (Q ⊠ U)` for an `A∞` module `M` over `A` from which it
-follows, over a ring of characteristic two. As for the existing box tensor products, the operations
-of `M`, `P` and `Q` vanish from some arity on, which makes every box tensor product involved a
-finite sum; nothing is asked of `U`.
+Gluing three bordered pieces, each with two boundary components, in a row along two surfaces can be
+done in either order, and the bordered invariants reflect this as the associativity
+$`(P \boxtimes Q) \boxtimes U = P \boxtimes (Q \boxtimes U)` of the box tensor product of type $`DA`
+bimodules $`P = {}^B P_A`, $`Q = {}^A Q_C` and $`U = {}^C U_D`
+({name}`TauCeti.TypeDAStructure.boxTypeDA`). This file proves it, together with the associativity
+$`(M \boxtimes Q) \boxtimes U = M \boxtimes (Q \boxtimes U)` for an $`A_\infty` module $`M` over
+$`A` from which it follows, over a ring of characteristic two. As for the existing box tensor
+products, the operations of $`M`, $`P` and $`Q` vanish from some arity on, which makes every box
+tensor product involved a finite sum; nothing is asked of $`U`.
 
-**Associativity with `A∞` modules.** The operation `m_{n+1}(φ, d₁, …, dₙ)` of `(M ⊠ Q) ⊠ U` is the
-component at `n` of the differential of the matrix module of `M ⊠ Q` over `W × {0, …, n}`, twisted
-by the block matrix of `U` on `d₁, …, dₙ`
-(`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential` and
-`TauCeti.UngradedAInfinityRightModule.twistedDifferential_matrix_matrix_apply`). The associativity
-of `TauCeti.LowDimTopology.Bordered.TypeA.Associativity` holds for any twisting matrix, not only for
-the coefficient matrix of a type `D` structure
-(`TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`), so this twisted
-differential is that of the matrix module of `M` over `Z × W × {0, …, n}`, twisted by the
-evaluations of the operations of `Q` along the paths of the block matrix of `U`. Those evaluations
-are the block matrix of `Q ⊠ U`: a path from `(w, x)` to `(w', x')` along the block matrix of `U`
-is a path `w → ⋯ → w'` of generators of `U` together with a cut of the inputs `d_{x+1}, …, d_{x'}`,
-which is exactly what the coefficient of `Q ⊠ U` on `d_{x+1}, …, d_{x'}` sums over
-(`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`); a path with a decreasing step meets a vanishing
-entry of the block matrix. The twisted differential of the matrix module of `M` over
-`Z × W × {0, …, n}` along the block matrix of `Q ⊠ U` is the operation of `M ⊠ (Q ⊠ U)`.
+*Associativity with $`A_\infty` modules.* The operation $`m_{n+1}(\varphi, d_1, \ldots, d_n)` of
+$`(M \boxtimes Q) \boxtimes U` is the component at $`n` of the differential of the matrix module of
+$`M \boxtimes Q` over $`W \times \{0, \ldots, n\}`, twisted by the block matrix of $`U` on
+$`d_1, \ldots, d_n` ({name}`TauCeti.TypeDAStructure.typeABoxAct_apply_eq_twistedDifferential` and
+{name}`TauCeti.UngradedAInfinityRightModule.twistedDifferential_matrix_matrix_apply`). The
+associativity of {module}`TauCeti.LowDimTopology.Bordered.TypeA.Associativity` holds for any
+twisting matrix, not only for the coefficient matrix of a type $`D` structure
+({name}`TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`), so this twisted
+differential is that of the matrix module of $`M` over $`Z \times W \times \{0, \ldots, n\}`,
+twisted by the evaluations of the operations of $`Q` along the paths of the block matrix of $`U`.
+Those evaluations are the block matrix of $`Q \boxtimes U`: a path from $`(w, x)` to $`(w', x')`
+along the block matrix of $`U` is a path $`w \to \cdots \to w'` of generators of $`U` together with
+a cut of the inputs $`d_{x+1}, \ldots, d_{x'}`, which is exactly what the coefficient of
+$`Q \boxtimes U` on $`d_{x+1}, \ldots, d_{x'}` sums over
+({name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`); a path with a decreasing step meets a
+vanishing entry of the block matrix. The twisted differential of the matrix module of $`M` over
+$`Z \times W \times \{0, \ldots, n\}` along the block matrix of $`Q \boxtimes U` is the operation of
+$`M \boxtimes (Q \boxtimes U)`.
 
-**Associativity of three bimodules.** The coefficients of a box tensor product of two type `DA`
-bimodules are read off the operations of the type `A` module `B ⊠ P ⊠ Q` on the unit rows
-(`TauCeti.TypeDAStructure.boxTypeDACoeff_apply`). The type `A` modules `B ⊠ (P ⊠ Q)` and
-`(B ⊠ P) ⊠ Q` have the same operations
-(`TauCeti.TypeDAStructure.typeABoxModule_boxModule_act_apply`), so their box tensor products with
-`U` do too (`TauCeti.TypeDAStructure.typeABoxAct_comp_apply`), and the associativity with the `A∞`
-module `B ⊠ P` identifies `((B ⊠ P) ⊠ Q) ⊠ U` with `(B ⊠ P) ⊠ (Q ⊠ U)`.
+*Associativity of three bimodules.* The coefficients of a box tensor product of two type $`DA`
+bimodules are read off the operations of the type $`A` module $`B \boxtimes P \boxtimes Q` on the
+unit rows ({name}`TauCeti.TypeDAStructure.boxTypeDACoeff_apply`). The type $`A` modules
+$`B \boxtimes (P \boxtimes Q)` and $`(B \boxtimes P) \boxtimes Q` have the same operations
+({name}`TauCeti.TypeDAStructure.typeABoxModule_boxModule_act_apply`), so their box tensor products
+with $`U` do too ({name}`TauCeti.TypeDAStructure.typeABoxAct_comp_apply`), and the associativity
+with the $`A_\infty` module $`B \boxtimes P` identifies $`((B \boxtimes P) \boxtimes Q) \boxtimes U`
+with $`(B \boxtimes P) \boxtimes (Q \boxtimes U)`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.typeABoxAct_typeABoxModule_apply` and
-  `TauCeti.TypeDAStructure.typeABoxModule_typeABoxModule_act_apply`: associativity
-  `(M ⊠ Q) ⊠ U = M ⊠ (Q ⊠ U)` for an `A∞` module `M`.
-* `TauCeti.TypeDAStructure.boxTypeDACoeff_boxTypeDA`: associativity `(P ⊠ Q) ⊠ U = P ⊠ (Q ⊠ U)` of
-  type `DA` bimodules, on the coefficients.
+* {forward}`TauCeti.TypeDAStructure.typeABoxAct_typeABoxModule_apply` and
+  {forward}`TauCeti.TypeDAStructure.typeABoxModule_typeABoxModule_act_apply`: associativity
+  $`(M \boxtimes Q) \boxtimes U = M \boxtimes (Q \boxtimes U)` for an $`A_\infty` module $`M`.
+* {forward}`TauCeti.TypeDAStructure.boxTypeDACoeff_boxTypeDA`: associativity
+  $`(P \boxtimes Q) \boxtimes U = P \boxtimes (Q \boxtimes U)` of type $`DA` bimodules, on the
+  coefficients.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `DA` bimodules, their boundedness hypotheses, and the associativity
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type $`DA` bimodules, their boundedness hypotheses, and the associativity
   of box tensor products).
 -/
 
@@ -74,13 +82,13 @@ variable {R A C D : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring C] [Algebra
   {ιC : V → C} {Z W : Type*} [Fintype Z] [DecidableEq Z] [Fintype W] [DecidableEq W]
   (Q : TypeDAStructure dC dA ιA Z) (U : TypeDAStructure dD dC ιC W)
 
-/-! ### Paths along the block matrix of `U` -/
+/-! ### Paths along the block matrix of $`U` -/
 
 section Paths
 
 omit [DecidableEq Z] [DecidableEq W] in
-/-- A path with a decreasing step meets a vanishing entry of the block matrix of `U`, so the
-operation of `Q` along it vanishes. -/
+/-- A path with a decreasing step meets a vanishing entry of the block matrix of {lean}`U`, so the
+operation of {lean}`Q` along it vanishes. -/
 private theorem coeff_blockMatrix_eq_zero_of_lt {n k : ℕ} (d : Fin n → D)
     (u : Fin (k + 1) → Fin (n + 1)) (v : Fin (k + 1) → W) {t : Fin k}
     (ht : u t.succ < u t.castSucc) (z z' : Z) :
@@ -90,11 +98,11 @@ private theorem coeff_blockMatrix_eq_zero_of_lt {n k : ℕ} (d : Fin n → D)
     Matrix.zero_apply]
 
 omit [DecidableEq Z] [DecidableEq W] in
-/-- **Paths between two cut points are cuts of the window between them.** Along a path
-`w → ⋯ → w'` of generators of `U`, summing the operation of `Q` over the paths `x → ⋯ → x'` of the
-block matrix of `d₁, …, dₙ` sums it over the cuts of the window `d_{x+1}, …, d_{x'}` when
-`x ≤ x'`, and gives `0` when `x' < x`: the paths with a decreasing step contribute nothing, and
-the others stay between `x` and `x'`. -/
+/-- *Paths between two cut points are cuts of the window between them.* Along a path
+$`w \to \cdots \to w'` of generators of {lean}`U`, summing the operation of {lean}`Q` over the paths
+$`x \to \cdots \to x'` of the block matrix of $`d_1, \ldots, d_n` sums it over the cuts of the
+window $`d_{x+1}, \ldots, d_{x'}` when $`x \le x'`, and gives $`0` when $`x' < x`: the paths with a
+decreasing step contribute nothing, and the others stay between {lean}`x` and {lean}`x'`. -/
 private theorem sum_coeff_blockMatrix {n k : ℕ} (d : Fin n → D) (v : Fin (k + 1) → W)
     (x x' : Fin (n + 1)) (z z' : Z) :
     (∑ u : Fin (k + 1) → Fin (n + 1), if u 0 = x ∧ u (Fin.last k) = x' then
@@ -158,11 +166,12 @@ private theorem sum_coeff_blockMatrix {n k : ℕ} (d : Fin n → D) (v : Fin (k 
 
 variable [CharP R 2]
 
-/-- **The operations of `Q` along the paths of the block matrix of `U` are the block matrix of
-`Q ⊠ U`.** Read the block matrix of `U` on `d₁, …, dₙ` as a matrix on `W × {0, …, n}`. If the
-operations of `Q` vanish from arity `L` on, the sum over `len < L` of the evaluations of the
-operations of `Q` along its paths from `(w, x)` to `(w', x')` is the entry from `(z, w)` to
-`(z', w')` of the block matrix of `Q ⊠ U` from `x` to `x'`. -/
+/-- *The operations of {lean}`Q` along the paths of the block matrix of {lean}`U` are the block
+matrix of $`Q \boxtimes U`.* Read the block matrix of {lean}`U` on $`d_1, \ldots, d_n` as a matrix
+on $`W \times \{0, \ldots, n\}`. If the operations of {lean}`Q` vanish from arity {lean}`L` on, the
+sum over $`\operatorname{len} < L` of the evaluations of the operations of {lean}`Q` along its paths
+from $`(w, x)` to $`(w', x')` is the entry from $`(z, w)` to $`(z', w')` of the block matrix of
+$`Q \boxtimes U` from {lean}`x` to {lean}`x'`. -/
 theorem sum_pathCoeff_blockMatrix (hdA : IsUngradedDGAlgebra dA) {L : ℕ}
     (hL : ∀ l, L ≤ l → Q.coeff l = 0) {n : ℕ} (d : Fin n → D) (x x' : Fin (n + 1)) (w w' : W)
     (z z' : Z) :
@@ -212,18 +221,19 @@ theorem sum_pathCoeff_blockMatrix (hdA : IsUngradedDGAlgebra dA) {L : ℕ}
 
 end Paths
 
-/-! ### Associativity with `A∞` modules -/
+/-! ### Associativity with $`A_\infty` modules -/
 
 section Module
 
 variable [CharP R 2] {M : Type*} [AddCommGroup M] [Module R M]
   (Mm : UngradedAInfinityRightModule dA M)
 
-/-- **Associativity `(M ⊠ Q) ⊠ U = M ⊠ (Q ⊠ U)`.** For an `A∞` right module `M` over `A` and type
-`DA` bimodules `^A Q_C` and `^C U_D`, the operations of `M` and of `Q` vanishing from some arity on,
-the operation `m_{n+1}(·, d₁, …, dₙ)` of the type `A` module `(M ⊠ Q) ⊠ U` is that of
-`M ⊠ (Q ⊠ U)`, under the identification of the row vectors `W → Z → M` with the row vectors
-`Z × W → M`. -/
+/-- *Associativity $`(M \boxtimes Q) \boxtimes U = M \boxtimes (Q \boxtimes U)`.* For an $`A_\infty`
+right module {lean}`M` over {lean}`A` and type $`DA` bimodules $`{}^A Q_C` and $`{}^C U_D`, the
+operations of {lean}`M` and of {lean}`Q` vanishing from some arity on, the operation
+$`m_{n+1}(\cdot, d_1, \ldots, d_n)` of the type {lean}`A` module $`(M \boxtimes Q) \boxtimes U` is
+that of $`M \boxtimes (Q \boxtimes U)`, under the identification of the row vectors $`W \to Z \to M`
+with the row vectors $`Z \times W \to M`. -/
 theorem typeABoxAct_typeABoxModule_apply (hdA : IsUngradedDGAlgebra dA)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hQ : ∃ L, ∀ l, L ≤ l → Q.coeff l = 0) (n : ℕ)
     (d : Fin n → D) (φ : W → Z → M) (w' : W) (z' : Z) :
@@ -260,11 +270,12 @@ theorem typeABoxAct_typeABoxModule_apply (hdA : IsUngradedDGAlgebra dA)
     split_ifs <;> rfl
   rw [hΔ, hψ, Equiv.prodAssoc_apply]
 
-/-- **Associativity `(M ⊠ Q) ⊠ U = M ⊠ (Q ⊠ U)` of type `A` modules.** For an `A∞` right module
-`M` over `A` and type `DA` bimodules `^A Q_C` and `^C U_D`, the operations of `M` and of `Q`
-vanishing from some arity on, the operations of the type `A` module `(M ⊠ Q) ⊠ U` are those of
-`M ⊠ (Q ⊠ U)`, under the identification of the row vectors `W → Z → M` with the row vectors
-`Z × W → M`. -/
+/-- *Associativity $`(M \boxtimes Q) \boxtimes U = M \boxtimes (Q \boxtimes U)` of type {lean}`A`
+modules.* For an $`A_\infty` right module {lean}`M` over {lean}`A` and type $`DA` bimodules
+$`{}^A Q_C` and $`{}^C U_D`, the operations of {lean}`M` and of {lean}`Q` vanishing from some arity
+on, the operations of the type {lean}`A` module $`(M \boxtimes Q) \boxtimes U` are those of
+$`M \boxtimes (Q \boxtimes U)`, under the identification of the row vectors $`W \to Z \to M` with
+the row vectors $`Z \times W \to M`. -/
 theorem typeABoxModule_typeABoxModule_act_apply (hdA : IsUngradedDGAlgebra dA)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hQ : ∃ L, ∀ l, L ≤ l → Q.coeff l = 0) (n : ℕ)
     (d : Fin n → D) (φ : W → Z → M) (w' : W) (z' : Z) :
@@ -282,12 +293,16 @@ section Bimodule
 variable {B : Type*} [Ring B] [Algebra R B] {dB : B →ₗ[R] B} {S : Type*} {ιB : S → B} {Y : Type*}
   [Fintype Y] [DecidableEq Y] (P : TypeDAStructure dA dB ιB Y) [CharP R 2]
 
-/-- **Associativity `(P ⊠ Q) ⊠ U = P ⊠ (Q ⊠ U)` of type `DA` bimodules.** For type `DA` bimodules
-`^B P_A`, `^A Q_C` and `^C U_D`, the operations of `P` and of `Q` vanishing from some arity on, the
-coefficient of `δ_n(d₁, …, dₙ)` of `(P ⊠ Q) ⊠ U` from `(y ⊗ z) ⊗ w` to `(y' ⊗ z') ⊗ w'` is that of
-`P ⊠ (Q ⊠ U)` from `y ⊗ (z ⊗ w)` to `y' ⊗ (z' ⊗ w')`. Both are read on the unit rows of the type
-`A` modules `B ⊠ ((P ⊠ Q) ⊠ U)` and `B ⊠ (P ⊠ (Q ⊠ U))`, which are `((B ⊠ P) ⊠ Q) ⊠ U` and
-`(B ⊠ P) ⊠ (Q ⊠ U)`. -/
+/-- *Associativity $`(P \boxtimes Q) \boxtimes U = P \boxtimes (Q \boxtimes U)` of type $`DA`
+bimodules.* For type $`DA` bimodules $`{}^B P_A`, $`{}^A Q_C` and $`{}^C U_D`, the operations of
+{lean}`P` and of {lean}`Q` vanishing from some arity on, the coefficient of
+$`\delta_n(d_1, \ldots, d_n)` of $`(P \boxtimes Q) \boxtimes U` from $`(y \otimes z) \otimes w` to
+$`(y' \otimes z') \otimes w'` is that of $`P \boxtimes (Q \boxtimes U)` from
+$`y \otimes (z \otimes w)` to $`y' \otimes (z' \otimes w')`. Both are read on the unit rows of the
+type {lean}`A` modules $`B \boxtimes ((P \boxtimes Q) \boxtimes U)` and
+$`B \boxtimes (P \boxtimes (Q \boxtimes U))`, which are $`((B \boxtimes P) \boxtimes Q) \boxtimes U`
+and $`(B \boxtimes P) \boxtimes (Q \boxtimes U)`.
+-/
 theorem boxTypeDACoeff_boxTypeDA (hdA : IsUngradedDGAlgebra dA) (hdB : IsUngradedDGAlgebra dB)
     (hP : ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (hQ : ∃ L, ∀ l, L ≤ l → Q.coeff l = 0) (n : ℕ)
     (d : Fin n → D) (y y' : Y) (z z' : Z) (w w' : W) :

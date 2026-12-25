@@ -7,16 +7,22 @@ module
 
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Logic.Small.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smallness of embedding types
 
-The type of embeddings `α ↪ β` injects into `α → β`, or directly into functions via `DFunLike.coe`,
-so it is `w`-small whenever both `α` and `β` are `w`-small.
+The type of embeddings $`\alpha \hookrightarrow \beta` injects into $`\alpha \to \beta`, or directly
+into functions via {name}`DFunLike.coe`, so it is $`w`-small whenever both $`\alpha` and $`\beta`
+are $`w`-small.
 
 ## Main results
 
-* `TauCeti.small_embedding`: the instance `Small.{w} (α ↪ β)` for `w`-small types `α` and `β`.
+* {forward}`TauCeti.small_embedding`: the instance
+  $`\operatorname{Small}_{w}(\alpha \hookrightarrow \beta)` for $`w`-small types $`\alpha` and
+  $`\beta`.
 -/
 
 public section
@@ -25,7 +31,8 @@ universe w u v
 
 namespace TauCeti
 
-/-- If `α` and `β` are `w`-small, so is the type of embeddings `α ↪ β`. -/
+/-- If {lean}`α` and {lean}`β` are $`w`-small, so is the type of embeddings
+$`\alpha \hookrightarrow \beta`. -/
 instance small_embedding {α : Type u} {β : Type v} [Small.{w} α] [Small.{w} β] :
     Small.{w} (α ↪ β) :=
   small_of_injective DFunLike.coe_injective

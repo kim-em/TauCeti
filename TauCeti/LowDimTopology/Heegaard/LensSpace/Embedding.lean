@@ -12,23 +12,30 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp.Sphere
 public import TauCeti.Geometry.Manifold.Instances.LensSpace
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic
 public import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solid-torus parametrizations of lens-space handlebodies
 
-The two pieces `‖x 0‖ ≤ ‖x 1‖` and `‖x 1‖ ≤ ‖x 0‖` in a three-dimensional lens space are
-parametrized by `LensSpace.leftEmbedding` and `LensSpace.rightEmbedding`. For an integer twist
-`e` satisfying `e ℓⱼ = ℓᵢ` modulo `m`, the cover sends `(u, w)` to the unit vector proportional
-to `(u w ^ e, w)` in the corresponding coordinate order. Lens rotations act through the core
-coordinate, so this descends along `(u, w) ↦ (u, w ^ m)` to a closed embedding of `D² × S¹`.
+The two pieces $`\|x 0\| \le \|x 1\|` and $`\|x 1\| \le \|x 0\|` in a three-dimensional lens space
+are parametrized by {forward (full := TauCeti.LensSpace.leftEmbedding)}`LensSpace.leftEmbedding` and
+{forward (full := TauCeti.LensSpace.rightEmbedding)}`LensSpace.rightEmbedding`. For an integer twist
+$`e` satisfying $`e \mathcal{l}_j = \mathcal{l}_i` modulo $`m`, the cover sends $`(u, w)` to the
+unit vector proportional to $`(u w^e, w)` in the corresponding coordinate order. Lens rotations act
+through the core coordinate, so this descends along $`(u, w) \mapsto (u, w^m)` to a closed embedding
+of $`D^2 \times S^1`.
 
-The range lemmas identify the two handlebodies; `leftEmbedding_apply` and `rightEmbedding_apply`
-compute their values on the power-map cover. Their intersection lies on the boundary tori.
-These parametrizations serve both the genus-one Heegaard splitting and surgery on the unknot.
+The range lemmas identify the two handlebodies;
+{forward (full := TauCeti.LensSpace.leftEmbedding_apply)}`leftEmbedding_apply` and
+{forward (full := TauCeti.LensSpace.rightEmbedding_apply)}`rightEmbedding_apply` compute their
+values on the power-map cover. Their intersection lies on the boundary tori. These parametrizations
+serve both the genus-one Heegaard splitting and surgery on the unknot.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Section 9B (lens spaces as unions
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Section 9B (lens spaces as unions
   of two solid tori).
 -/
 
@@ -44,7 +51,7 @@ namespace LensSpace
 
 variable {m : ℕ} [NeZero m] {ℓ : Fin 2 → (ZMod m)ˣ}
 
-/-- The map `(u, w) ↦ (u, w ^ m)` of the solid torus. -/
+/-- The map $`(u, w) \mapsto (u, w^m)` of the solid torus. -/
 private def powCore (m : ℕ) : C(SolidTorus, SolidTorus) :=
   ⟨fun x ↦ (x.1, x.2 ^ m), by fun_prop⟩
 
@@ -59,21 +66,21 @@ private theorem powCore_surjective : Surjective (powCore m) := by
 private theorem isQuotientMap_powCore : IsQuotientMap (powCore m) :=
   .of_surjective_continuous powCore_surjective (powCore m).continuous
 
-/-! #### Descending a cover of a solid torus to the lens space -/
+/-! ### Descending a cover of a solid torus to the lens space -/
 
 section Descend
 
 variable (ψ : C(SolidTorus, sphere (0 : EuclideanSpace ℂ (Fin 2)) 1)) (j : Fin 2)
 
-/-- The rotations of the lens space act on the image of `ψ` through the core circle: the rotation by
-`a` multiplies the core coordinate `w` by `e^{2πi ℓⱼ a / m}`. -/
+/-- The rotations of the lens space act on the image of {lean}`ψ` through the core circle: the
+rotation by $`a` multiplies the core coordinate $`w` by $`e^{2\pi i \ell_j a / m}`. -/
 private def IsRotationCompatible : Prop :=
   ∀ (a : Multiplicative (ZMod m)) (x : SolidTorus),
     lensRotation m ℓ a (ψ x) = ψ (x.1, ZMod.toCircle ((ℓ j : ZMod m) * a.toAdd) * x.2)
 
 variable {ψ j}
 
-/-- The image of `ψ (u, w)` in the lens space depends only on `(u, w ^ m)`. -/
+/-- The image of $`\psi (u, w)` in the lens space depends only on $`(u, w^m)`. -/
 private theorem mk_eq_mk_of_powCore_eq (hψ : IsRotationCompatible (ℓ := ℓ) ψ j) {x y : SolidTorus}
     (hxy : powCore m x = powCore m y) : mk m ℓ (ψ x) = mk m ℓ (ψ y) := by
   simp only [powCore_apply, Prod.mk.injEq] at hxy
@@ -86,8 +93,8 @@ private theorem mk_eq_mk_of_powCore_eq (hψ : IsRotationCompatible (ℓ := ℓ) 
   exact congrArg (fun x ↦ (ψ x : EuclideanSpace ℂ (Fin 2)))
     (Prod.ext h1 rfl)
 
-/-- The map of the solid torus into the lens space sending `(u, w ^ m)` to the image of
-`ψ (u, w)`. -/
+/-- The map of the solid torus into the lens space sending $`(u, w^m)` to the image of
+$`\psi (u, w)`. -/
 private def descend (hψ : IsRotationCompatible (ℓ := ℓ) ψ j) : C(SolidTorus, LensSpace m ℓ) :=
   (isQuotientMap_powCore (m := m)).lift ⟨mk m ℓ ∘ ψ, (continuous_mk m ℓ).comp ψ.continuous⟩
     fun _ _ h ↦ mk_eq_mk_of_powCore_eq hψ h
@@ -122,18 +129,18 @@ end Descend
 
 /-! #### The two solid tori -/
 
-/-- The twist `(u, w) ↦ (u w ^ e, w)` of the solid torus. -/
+/-- The twist $`(u, w) \mapsto (u w^e, w)` of the solid torus. -/
 private def twist (e : ℤ) : SolidTorus ≃ₜ closedBall (0 : ℂ) 1 × sphere (0 : ℂ) 1 :=
   (SolidTorus.twist e).trans (Homeomorph.prodCongr (Homeomorph.refl _) Circle.homeomorphSphere)
 
-/-- The solid torus `‖x 0‖ ≤ ‖x 1‖` of the unit sphere of `ℂ²`, parametrized so that `(u, w)` goes
-to the unit vector proportional to `(u w ^ e, w)`. -/
+/-- The solid torus $`\|x 0\| \le \|x 1\|` of the unit sphere of $`\mathbb{C}^2`, parametrized so
+that $`(u, w)` goes to the unit vector proportional to $`(u w^e, w)`. -/
 def leftCover (e : ℤ) : C(SolidTorus, sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :=
   ⟨fun x ↦ (EuclideanSpace.finTwoEquivProd ℂ).symm.unitSphereIsometryEquiv
       ((sphereProdFstLeHomeomorph ℂ ℂ).symm (twist e x)), by fun_prop⟩
 
-/-- The solid torus `‖x 1‖ ≤ ‖x 0‖` of the unit sphere of `ℂ²`, parametrized so that `(u, w)` goes
-to the unit vector proportional to `(w, u w ^ e)`. -/
+/-- The solid torus $`\|x 1\| \le \|x 0\|` of the unit sphere of $`\mathbb{C}^2`, parametrized so
+that $`(u, w)` goes to the unit vector proportional to $`(w, u w^e)`. -/
 def rightCover (e : ℤ) : C(SolidTorus, sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :=
   ⟨fun x ↦ (EuclideanSpace.finTwoEquivProd ℂ).symm.unitSphereIsometryEquiv
       ((sphereProdSndLeHomeomorph ℂ ℂ).symm (twist e x).swap), by fun_prop⟩
@@ -174,7 +181,8 @@ theorem coe_rightCover_apply_one (e : ℤ) (x : SolidTorus) :
       (√(1 + ‖(x.1 : ℂ)‖ ^ 2))⁻¹ • ((x.1 : ℂ) * (x.2 ^ e : Circle)) := by
   simp [rightCover, twist]
 
-/-- The left cover has image the solid torus `‖x 0‖ ≤ ‖x 1‖` in the unit sphere of `ℂ²`. -/
+/-- The left cover has image the solid torus $`\|x 0\| \le \|x 1\|` in the unit sphere of
+$`\mathbb{C}^2`. -/
 @[simp]
 theorem range_leftCover (e : ℤ) :
     range (leftCover e) = {x : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 |
@@ -190,7 +198,8 @@ theorem range_leftCover (e : ℤ) :
     ext1
     simp [leftCover]
 
-/-- The right cover has image the solid torus `‖x 1‖ ≤ ‖x 0‖` in the unit sphere of `ℂ²`. -/
+/-- The right cover has image the solid torus $`\|x 1\| \le \|x 0\|` in the unit sphere of
+$`\mathbb{C}^2`. -/
 @[simp]
 theorem range_rightCover (e : ℤ) :
     range (rightCover e) = {x : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 |
@@ -206,7 +215,8 @@ theorem range_rightCover (e : ℤ) :
     ext1
     simp [rightCover]
 
-/-- `ζ ^ e = e^{2πi ℓᵢ a / m}` for `ζ = e^{2πi ℓⱼ a / m}` when `e ℓⱼ = ℓᵢ` modulo `m`. -/
+/-- $`\zeta^e = e^{2\pi i \ell_i a / m}` for $`\zeta = e^{2\pi i \ell_j a / m}` when
+$`e \mathcal{l}_j = \mathcal{l}_i` modulo {lean}`m`. -/
 private theorem toCircle_zpow {e : ℤ} {i j : Fin 2} (he : (e : ZMod m) * ℓ j = ℓ i)
     (a : Multiplicative (ZMod m)) :
     ZMod.toCircle ((ℓ j : ZMod m) * a.toAdd) ^ e = ZMod.toCircle ((ℓ i : ZMod m) * a.toAdd) := by
@@ -230,14 +240,16 @@ private theorem isRotationCompatible_rightCover {e : ℤ} (he : (e : ZMod m) * �
     simp only [lensRotation_apply, coe_rightCover_apply_zero, coe_rightCover_apply_one,
       Complex.real_smul, Circle.coe_mul, mul_zpow, hζ, Fin.zero_eta, Fin.mk_one] <;> ring
 
-/-- The closed solid-torus parametrization of the left lens-space handlebody, with twist `e`.
-The relation `e ℓ₁ = ℓ₀` makes its cover invariant under the lens rotations. -/
+/-- The closed solid-torus parametrization of the left lens-space handlebody, with twist {lean}`e`.
+The relation $`e \mathcal{l}_1 = \mathcal{l}_0` makes its cover invariant under the lens rotations.
+-/
 def leftEmbedding {e : ℤ} (he : (e : ZMod m) * ℓ 1 = ℓ 0) :
     C(SolidTorus, LensSpace m ℓ) :=
   descend (isRotationCompatible_leftCover he)
 
-/-- The closed solid-torus parametrization of the right lens-space handlebody, with twist `e`.
-The relation `e ℓ₀ = ℓ₁` makes its cover invariant under the lens rotations. -/
+/-- The closed solid-torus parametrization of the right lens-space handlebody, with twist {lean}`e`.
+The relation $`e \mathcal{l}_0 = \mathcal{l}_1` makes its cover invariant under the lens rotations.
+-/
 def rightEmbedding {e : ℤ} (he : (e : ZMod m) * ℓ 0 = ℓ 1) :
     C(SolidTorus, LensSpace m ℓ) :=
   descend (isRotationCompatible_rightCover he)
@@ -266,22 +278,22 @@ theorem isClosedEmbedding_rightEmbedding {e : ℤ} (he : (e : ZMod m) * ℓ 0 = 
     IsClosedEmbedding (rightEmbedding he) :=
   isClosedEmbedding_descend _ (rightCover_injective _)
 
-/-- The left solid-torus parametrization covers the image of `‖x 0‖ ≤ ‖x 1‖`. -/
+/-- The left solid-torus parametrization covers the image of $`\|x 0\| \le \|x 1\|`. -/
 @[simp]
 theorem range_leftEmbedding {e : ℤ} (he : (e : ZMod m) * ℓ 1 = ℓ 0) :
     range (leftEmbedding he) = mk m ℓ '' {x : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 |
       ‖(x : EuclideanSpace ℂ (Fin 2)) 0‖ ≤ ‖(x : EuclideanSpace ℂ (Fin 2)) 1‖} := by
   rw [leftEmbedding, range_descend, range_leftCover]
 
-/-- The right solid-torus parametrization covers the image of `‖x 1‖ ≤ ‖x 0‖`. -/
+/-- The right solid-torus parametrization covers the image of $`\|x 1\| \le \|x 0\|`. -/
 @[simp]
 theorem range_rightEmbedding {e : ℤ} (he : (e : ZMod m) * ℓ 0 = ℓ 1) :
     range (rightEmbedding he) = mk m ℓ '' {x : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 |
       ‖(x : EuclideanSpace ℂ (Fin 2)) 1‖ ≤ ‖(x : EuclideanSpace ℂ (Fin 2)) 0‖} := by
   rw [rightEmbedding, range_descend, range_rightCover]
 
-/-- Points of the two pieces `‖x 0‖ ≤ ‖x 1‖` and `‖x 1‖ ≤ ‖x 0‖` lie on their common boundary
-torus. -/
+/-- Points of the two pieces $`\|x 0\| \le \|x 1\|` and $`\|x 1\| \le \|x 0\|` lie on their common
+boundary torus. -/
 theorem norm_eq_one_of_leftEmbedding_eq_rightEmbedding {e e' : ℤ} (he : (e : ZMod m) * ℓ 1 = ℓ 0)
     (he' : (e' : ZMod m) * ℓ 0 = ℓ 1) {x y : SolidTorus}
     (hxy : leftEmbedding he x = rightEmbedding he' y) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Logic.Propositional.Resolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Unit resolution
 
@@ -21,7 +23,7 @@ namespace TauCeti.Propositional
 
 variable {V : Type*} [DecidableEq V]
 
-/-- A clause has a unit-resolution derivation from `S` if it is an input clause or follows
+/-- A clause has a unit-resolution derivation from {lean}`S` if it is an input clause or follows
 by deleting the negation of a derived unit literal from a derived clause. -/
 inductive UnitDerivable (S : Set (Clause V)) : Clause V → Prop
   /-- Every input clause is unit derivable. -/

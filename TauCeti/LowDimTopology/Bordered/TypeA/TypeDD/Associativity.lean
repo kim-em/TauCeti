@@ -15,79 +15,90 @@ import TauCeti.LinearAlgebra.Multilinear.TensorProduct
 import TauCeti.LowDimTopology.Bordered.TypeA.Associativity
 import TauCeti.LowDimTopology.Bordered.TypeA.Restrict
 import TauCeti.RingTheory.Idempotents.Corner.Peirce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Associativity of the box tensor product of a type `A` module with a type `DD` structure
+# Associativity of the box tensor product of a type $`A` module with a type $`DD` structure
 
-Gluing a bordered three-manifold with one boundary component, whose type `A` module is `M` over
-`B`, a bordered cobordism, whose type `DA` bimodule is `P = ^B P_A`, and a bordered three-manifold
-with two boundary components, whose type `DD` structure is `N` over `A` and `E`, can be done in
-either order. This file proves the associativity `(M ⊠ P) ⊠ N ≅ M ⊠ (P ⊠ N)` in the following
-form: the reassociation of row vectors embeds those of `M ⊠ (P ⊠ N)` into those of `(M ⊠ P) ⊠ N`
-and intertwines the two box tensor differentials on the row vectors whose entries lie in the
-summands of the idempotents of `E` of their generators. It does so for an `A∞` module `M` whose
-operations vanish from some arity on, over a ring of characteristic two, when `N` is bounded or
-the operations of `P` vanish from some arity on.
+Gluing a bordered three-manifold with one boundary component, whose type $`A` module is $`M` over
+$`B`, a bordered cobordism, whose type $`DA` bimodule is $`P = {}^B P_A`, and a bordered
+three-manifold with two boundary components, whose type $`DD` structure is $`N` over $`A` and $`E`,
+can be done in either order. This file proves the associativity
+$`(M \boxtimes P) \boxtimes N \cong M \boxtimes (P \boxtimes N)` in the following form: the
+reassociation of row vectors embeds those of $`M \boxtimes (P \boxtimes N)` into those of
+$`(M \boxtimes P) \boxtimes N` and intertwines the two box tensor differentials on the row vectors
+whose entries lie in the summands of the idempotents of $`E` of their generators. It does so for an
+$`A_\infty` module $`M` whose operations vanish from some arity on, over a ring of characteristic
+two, when $`N` is bounded or the operations of $`P` vanish from some arity on.
 
-Both sides are type `D` structures over `E`, realized through the differential `E`-modules they
-induce (`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`): for a type `DD` structure `N'` over `B`
-and `E`, the box tensor product `M ⊠ N'` is read on the box tensor differential of the `A∞` module
-`E ⊗ M` over `B ⊗ E` (`TauCeti.UngradedAInfinityRightModule.lTensor`) with `N'`. So
+Both sides are type $`D` structures over $`E`, realized through the differential $`E`-modules they
+induce ({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`): for a type $`DD` structure
+$`N'` over $`B` and $`E`, the box tensor product $`M \boxtimes N'` is read on the box tensor
+differential of the $`A_\infty` module $`E \otimes M` over $`B \otimes E`
+({name}`TauCeti.UngradedAInfinityRightModule.lTensor`) with $`N'`. So
 
-* `(M ⊠ P) ⊠ N` is the box tensor differential of `E ⊗ (M ⊠ P)` with `N`, on the row vectors
-  `X → E ⊗ (Y → M)`, where `M ⊠ P` is `TauCeti.TypeDAStructure.typeABoxModule`;
-* `M ⊠ (P ⊠ N)` is the box tensor differential of `E ⊗ M` with `P ⊠ N`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDD`), on the row vectors over the generators `y ⊗ x` of
-  `P ⊠ N` with matching idempotents of `A`.
+* $`(M \boxtimes P) \boxtimes N` is the box tensor differential of $`E \otimes (M \boxtimes P)` with
+  $`N`, on the row vectors $`X \to E \otimes (Y \to M)`, where $`M \boxtimes P` is
+  {name}`TauCeti.TypeDAStructure.typeABoxModule`;
+* $`M \boxtimes (P \boxtimes N)` is the box tensor differential of $`E \otimes M` with
+  $`P \boxtimes N` ({name}`TauCeti.TypeDAStructure.boxTensorTypeDD`), on the row vectors over the
+  generators $`y \otimes x` of $`P \boxtimes N` with matching idempotents of $`A`.
 
 The second kind of row vectors embeds in the first by reassociation
-(`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`), and the main theorem
-(`TauCeti.TypeDAStructure.typeABoxDifferential_lTensor_typeABoxModule`) says that this embedding
-intertwines the two differentials on the row vectors whose entries lie in the summands of the
-idempotents of `E` of their generators. The proof has three steps.
+({forward}`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`), and the main theorem
+({forward}`TauCeti.TypeDAStructure.typeABoxDifferential_lTensor_typeABoxModule`) says that this
+embedding intertwines the two differentials on the row vectors whose entries lie in the summands of
+the idempotents of $`E` of their generators. The proof has three steps.
 
-* **`E ⊗ (M ⊠ P)` is `(E ⊗ M) ⊠ (P ⊗ [I_E])`.** Sending an element of `E ⊗ (M ⊠ P)`, a row vector
-  over `Y` with entries in `E ⊗ M`, to the row vector over `Y × U` whose entry at `(y, u)` is the
-  entry at `y` multiplied on the right by `ιE u`, carries the operations of `E ⊗ (M ⊠ P)` to those
-  of the box tensor product of `E ⊗ M` with the extension `P ⊗ [I_E]`
-  (`TauCeti.TypeDAStructure.rTensor_typeABoxAct_lTensor_apply`). On pure tensors, along a cut of
-  the inputs `aᵢ ⊗ eᵢ` into `k` blocks, the sum over the paths `v₀ → ⋯ → v_k = u` of idempotents of
-  `E` of `e₀ ιE v₀ (ιE v₀ ε₁ ιE v₁) ⋯ (ιE vₖ₋₁ εₖ ιE vₖ)` is `e₀ ε₁ ⋯ εₖ ιE u`, and along a
-  nondecreasing cut `ε₁ ⋯ εₖ = e₁ ⋯ eₙ`, as for the coefficients of type `DA` bimodules
-  (`TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`).
-* **Associativity over `A ⊗ E`.** The box tensor differential of `(E ⊗ M) ⊠ (P ⊗ [I_E])` with `N`,
-  a type `D` structure over `A ⊗ E`, is that of `E ⊗ M` with `(P ⊗ [I_E]) ⊠ N`
-  (`TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule`).
-* **Restricting to the matching generators.** `P ⊠ N` is the restriction of `(P ⊗ [I_E]) ⊠ N` to
-  the generators with matching idempotents, relabelled; no coefficient leads from them to the
-  others, so the box tensor differential of a row vector supported on them is that of the
-  restriction there and vanishes elsewhere
-  (`TauCeti.TypeDStructure.typeABoxDifferential_restrict_apply_of_act_eq_zero`,
-  `TauCeti.TypeDStructure.typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero`). Cutting each
-  entry of `E ⊗ M` along the idempotents of `E`, which sum to `1`, recovers it.
+* *$`E \otimes (M \boxtimes P)` is $`(E \otimes M) \boxtimes (P \otimes [I_E])`.* Sending an element
+  of $`E \otimes (M \boxtimes P)`, a row vector over $`Y` with entries in $`E \otimes M`, to the row
+  vector over $`Y \times U` whose entry at $`(y, u)` is the entry at $`y` multiplied on the right by
+  $`\iota_E(u)`, carries the operations of $`E \otimes (M \boxtimes P)` to those of the box tensor
+  product of $`E \otimes M` with the extension $`P \otimes [I_E]`
+  ({forward}`TauCeti.TypeDAStructure.rTensor_typeABoxAct_lTensor_apply`). On pure tensors, along a
+  cut of the inputs $`a_i \otimes e_i` into $`k` blocks, the sum over the paths
+  $`v_0 \to \cdots \to v_k = u` of idempotents of $`E` of
+  $`e_0 \iota_E(v_0) (\iota_E(v_0) \varepsilon_1 \iota_E(v_1)) \cdots (\iota_E(v_{k-1}) \varepsilon_k \iota_E(v_k))`
+  is $`e_0 \varepsilon_1 \cdots \varepsilon_k \iota_E(u)`, and along a nondecreasing cut
+  $`\varepsilon_1 \cdots \varepsilon_k = e_1 \cdots e_n`, as for the coefficients of type $`DA`
+  bimodules
+  ({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDD.Associativity")}`TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`).
+* *Associativity over $`A \otimes E`.* The box tensor differential of
+  $`(E \otimes M) \boxtimes (P \otimes [I_E])` with $`N`, a type $`D` structure over $`A \otimes E`,
+  is that of $`E \otimes M` with $`(P \otimes [I_E]) \boxtimes N`
+  ({name}`TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule`).
+* *Restricting to the matching generators.* $`P \boxtimes N` is the restriction of
+  $`(P \otimes [I_E]) \boxtimes N` to the generators with matching idempotents, relabelled; no
+  coefficient leads from them to the others, so the box tensor differential of a row vector
+  supported on them is that of the restriction there and vanishes elsewhere
+  ({name}`TauCeti.TypeDStructure.typeABoxDifferential_restrict_apply_of_act_eq_zero`,
+  {name}`TauCeti.TypeDStructure.typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero`). Cutting
+  each entry of $`E \otimes M` along the idempotents of $`E`, which sum to $`1`, recovers it.
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`: the reassociation of the row vectors of
-  `M ⊠ (P ⊠ N)` as row vectors of `(M ⊠ P) ⊠ N`.
+* {forward}`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`: the reassociation of the row vectors of
+  $`M \boxtimes (P \boxtimes N)` as row vectors of $`(M \boxtimes P) \boxtimes N`.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc_injective`: the reassociation of row vectors is
-  injective.
-* `TauCeti.TypeDAStructure.rTensor_typeABoxAct_lTensor_apply`: the operations of `E ⊗ (M ⊠ P)` are
-  those of `(E ⊗ M) ⊠ (P ⊗ [I_E])`.
-* `TauCeti.TypeDAStructure.typeABoxDifferential_lTensor_typeABoxModule`: associativity; the
-  reassociation `TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc` intertwines the differentials of
-  `M ⊠ (P ⊠ N)` and `(M ⊠ P) ⊠ N` on row vectors whose entries lie in the `E`-idempotent summands
-  of their generators.
+* {forward}`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc_injective`: the reassociation of row
+  vectors is injective.
+* {forward}`TauCeti.TypeDAStructure.rTensor_typeABoxAct_lTensor_apply`: the operations of
+  $`E \otimes (M \boxtimes P)` are those of $`(E \otimes M) \boxtimes (P \otimes [I_E])`.
+* {forward}`TauCeti.TypeDAStructure.typeABoxDifferential_lTensor_typeABoxModule`: associativity; the
+  reassociation {forward}`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc` intertwines the
+  differentials of $`M \boxtimes (P \boxtimes N)` and $`(M \boxtimes P) \boxtimes N` on row vectors
+  whose entries lie in the $`E`-idempotent summands of their generators.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of modules with bimodules and their associativity) and §2.2 (type `DD`
-  structures as type `D` structures over a tensor product of algebras).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of modules with bimodules and their associativity) and §2.2 (type $`DD`
+  structures as type $`D` structures over a tensor product of algebras).
 -/
 
 public section
@@ -108,20 +119,21 @@ variable {R A E M : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring E] [Algebra
   {ιA : T → A} {ιE : U → E} {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y]
   (N : TypeDDStructure dA dE ιA ιE X) (idemA : Y → T)
 
-/-- The **reassociation of row vectors** of box tensor products with a type `DD` structure `N` over
-`A` and `E`, for a type `A` module `M` and generators `Y` with right idempotents `idemA` (those of
-a type `DA` bimodule `P`). A row vector `φ` of `M ⊠ (P ⊠ N)`, over the generators `y ⊗ x` of
-`P ⊠ N` with `idemA y = (idem x).1` and with entries in `E ⊗ M`, goes to the row vector of
-`(M ⊠ P) ⊠ N` over `X` whose entry at `x` is the element of `E ⊗ (M ⊠ P)`, a row vector over `Y`
-with entries in `E ⊗ M`, with the entries `φ (y ⊗ x)` at the `y` matching `x` and `0` at the
-others. -/
+/-- The *reassociation of row vectors* of box tensor products with a type $`DD` structure {lean}`N`
+over {lean}`A` and {lean}`E`, for a type {lean}`A` module {lean}`M` and generators {lean}`Y` with
+right idempotents {lean}`idemA` (those of a type $`DA` bimodule $`P`). A row vector $`\varphi` of
+$`M \boxtimes (P \boxtimes N)`, over the generators $`y \otimes x` of $`P \boxtimes N` with
+$`\operatorname{idemA}(y) = \operatorname{idem}(x)_1` and with entries in $`E \otimes M`, goes to
+the row vector of $`(M \boxtimes P) \boxtimes N` over {lean}`X` whose entry at $`x` is the element
+of $`E \otimes (M \boxtimes P)`, a row vector over {lean}`Y` with entries in $`E \otimes M`, with
+the entries $`\varphi (y \otimes x)` at the $`y` matching $`x` and $`0` at the others. -/
 noncomputable def typeABoxTypeDDRowAssoc :
     ({p : Y × X // idemA p.1 = (N.idem p.2).1} → E ⊗[R] M) →ₗ[R] X → E ⊗[R] (Y → M) :=
   LinearMap.pi fun x => (TensorProduct.piRight R R E fun _ : Y => M).symm.toLinearMap ∘ₗ
     LinearMap.pi fun y => if h : idemA y = (N.idem x).1 then LinearMap.proj ⟨(y, x), h⟩ else 0
 
-/-- The entries of the reassociated row vector: `φ (y ⊗ x)` at `y` in the entry at `x` when `y`
-matches `x`, and `0` otherwise. -/
+/-- The entries of the reassociated row vector: $`\varphi (y \otimes x)` at {lean}`y` in the entry
+at {lean}`x` when {lean}`y` matches {lean}`x`, and $`0` otherwise. -/
 @[simp]
 theorem piRight_typeABoxTypeDDRowAssoc_apply
     (φ : {p : Y × X // idemA p.1 = (N.idem p.2).1} → E ⊗[R] M) (x : X) (y : Y) :
@@ -131,8 +143,8 @@ theorem piRight_typeABoxTypeDDRowAssoc_apply
     LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   split_ifs <;> rfl
 
-/-- The reassociation of row vectors is injective: the entry `φ (y ⊗ x)` is recovered as the
-entry at `y` of the reassociated row vector at `x`. -/
+/-- The reassociation of row vectors is injective: the entry $`\varphi (y \otimes x)` is recovered
+as the entry at $`y` of the reassociated row vector at $`x`. -/
 theorem typeABoxTypeDDRowAssoc_injective :
     Function.Injective (N.typeABoxTypeDDRowAssoc (M := M) idemA) := by
   intro φ ψ h
@@ -153,14 +165,16 @@ variable {R A B E : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra
   (Mm : UngradedAInfinityRightModule dB M) [CharP R 2] {hE : IsUngradedDGAlgebra dE}
   {hι : ∀ u, dE (ιE u) = 0} {hιι : ∀ u, ιE u * ιE u = ιE u} {hsum : ∑ u, ιE u = 1}
 
-/-! ### Extending `M ⊠ P` by a differential algebra -/
+/-! ### Extending $`M \boxtimes P` by a differential algebra -/
 
 section LTensor
 
 variable (ιE) in
-/-- The map from `E ⊗ (M ⊠ P)` to the row vectors of `(E ⊗ M) ⊠ (P ⊗ [I_E])` of
-`rTensor_typeABoxAct_lTensor_apply`: the entry at `(y, u)` is the entry at `y`, multiplied on the
-right by `ιE u` in the factor `E`. -/
+/-- The map from $`E \otimes (M \boxtimes P)` to the row vectors of
+$`(E \otimes M) \boxtimes (P \otimes [I_E])` of {forward}`rTensor_typeABoxAct_lTensor_apply`: the
+entry at $`(y, u)` is the entry at $`y`, multiplied on the right by $`\iota_E(u)` in the factor
+{lean}`E`.
+-/
 private noncomputable def lTensorRow : E ⊗[R] (Y → M) →ₗ[R] Y × U → E ⊗[R] M :=
   LinearMap.pi fun q : Y × U => (LinearMap.mulRight R (ιE q.2)).rTensor M ∘ₗ
     LinearMap.proj q.1 ∘ₗ (TensorProduct.piRight R R E fun _ : Y => M).toLinearMap
@@ -171,11 +185,13 @@ private theorem lTensorRow_apply (ξ : E ⊗[R] (Y → M)) (q : Y × U) :
       (TensorProduct.piRight R R E (fun _ : Y => M) ξ q.1) :=
   (rfl)
 
-/-- One cut of the operations of `(E ⊗ M) ⊠ (P ⊗ [I_E])` on pure tensors: along a cut `x` of the
-inputs `aᵢ ⊗ eᵢ` into `k` blocks, the operation of the matrix module of `E ⊗ M` on the row vector
-`(y, u) ↦ e₀ ιE u ⊗ ψ y` is the operation of the matrix module of `M` on `ψ`, tensored with
-`e₀ ε₁ ⋯ εₖ ιE u`, where `εₜ` is the ordered product of the `eᵢ` in the `t`-th block, plus the
-term `d_E e₀ ιE u ⊗ ψ y` of `m₁` when `k = 0`. -/
+/-- One cut of the operations of $`(E \otimes M) \boxtimes (P \otimes [I_E])` on pure tensors: along
+a cut {lean}`x` of the inputs $`a_i \otimes e_i` into {lean}`k` blocks, the operation of the matrix
+module of $`E \otimes M` on the row vector $`(y, u) \mapsto e_0 \iota_E(u) \otimes \psi(y)` is the
+operation of the matrix module of {lean}`M` on {lean}`ψ`, tensored with
+$`e_0 \varepsilon_1 \cdots \varepsilon_k \iota_E(u)`, where $`\varepsilon_t` is the ordered product
+of the $`e_i` in the $`t`-th block, plus the term $`d_E(e_0 \iota_E(u)) \otimes \psi(y)` of $`m_1`
+when $`k = 0`. -/
 private theorem lTensor_matrix_act_rTensor_blockMatrix_tmul_apply {n k : ℕ} (a : Fin n → A)
     (e : Fin n → E) (x : Fin (k + 1) → Fin (n + 1)) (e₀ : E) (ψ : Y → M) (y : Y) (u : U) :
     ((Mm.lTensor hE).matrix (Y × U)).act k
@@ -211,9 +227,11 @@ private theorem lTensor_matrix_act_rTensor_blockMatrix_tmul_apply {n k : ℕ} (a
       simp [← (Equiv.funUnique (Fin 1) U).symm.sum_comp, hE.map_mul, hι, ite_and]
     · simp
 
-/-- The operations of `E ⊗ (M ⊠ P)` and of `(E ⊗ M) ⊠ (P ⊗ [I_E])` on pure tensors: both sum,
-over the cuts of the inputs `aᵢ ⊗ eᵢ`, the operations of the matrix module of `M` along the blocks
-of `P`, tensored with `e₀ e₁ ⋯ eₙ ιE u`, plus the term `d_E e₀ ιE u ⊗ ψ y` of `m₁`. -/
+/-- The operations of $`E \otimes (M \boxtimes P)` and of
+$`(E \otimes M) \boxtimes (P \otimes [I_E])` on pure tensors: both sum, over the cuts of the inputs
+$`a_i \otimes e_i`, the operations of the matrix module of {lean}`M` along the blocks of {lean}`P`,
+tensored with $`e_0 e_1 \cdots e_n \iota_E(u)`, plus the term $`d_E(e_0 \iota_E(u)) \otimes \psi(y)`
+of $`m_1`. -/
 private theorem rTensor_typeABoxAct_lTensor_tmul_apply (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     {n : ℕ} (a : Fin n → A) (e : Fin n → E) (e₀ : E) (ψ : Y → M) (y : Y) (u : U) :
     (P.rTensor ιE hE hι hιι hsum).typeABoxAct (Mm.lTensor hE) n (fun i => a i ⊗ₜ[R] e i)
@@ -255,14 +273,16 @@ private theorem rTensor_typeABoxAct_lTensor_tmul_apply (hM : ∃ K, ∀ k, K ≤
       simp only [Fin.val_zero, Fin.val_last]
       omega
 
-/-- **The operations of `E ⊗ (M ⊠ P)` are those of `(E ⊗ M) ⊠ (P ⊗ [I_E])`.** Let `M` be an `A∞`
-module over `B` whose operations vanish from some arity on, `^B P_A` a type `DA` bimodule and `E`
-a differential algebra whose idempotents `ιE u` are cycles summing to `1`, over a ring of
-characteristic two. Send an element `ξ` of `E ⊗ (M ⊠ P)`, a row vector over `Y` with entries in
-`E ⊗ M`, to the row vector over `Y × U` whose entry at `(y, u)` is the entry of `ξ` at `y`
-multiplied on the right by `ιE u` in the factor `E`. This map carries the operations of the
-`A∞` module `E ⊗ (M ⊠ P)` over `A ⊗ E` to those of the box tensor product of the `A∞` module
-`E ⊗ M` over `B ⊗ E` with the extension `P ⊗ [I_E]`. -/
+/-- *The operations of $`E \otimes (M \boxtimes P)` are those of
+$`(E \otimes M) \boxtimes (P \otimes [I_E])`.* Let {lean}`M` be an $`A_\infty` module over {lean}`B`
+whose operations vanish from some arity on, $`{}^B P_A` a type $`DA` bimodule and {lean}`E` a
+differential algebra whose idempotents {lean}`ιE u` are cycles summing to $`1`, over a ring of
+characteristic two. Send an element {lean}`ξ` of $`E \otimes (M \boxtimes P)`, a row vector over
+{lean}`Y` with entries in $`E \otimes M`, to the row vector over $`Y \times U` whose entry at
+$`(y, u)` is the entry of {lean}`ξ` at {lean}`y` multiplied on the right by {lean}`ιE u` in the
+factor {lean}`E`. This map carries the operations of the $`A_\infty` module
+$`E \otimes (M \boxtimes P)` over $`A \otimes E` to those of the box tensor product of the
+$`A_\infty` module $`E \otimes M` over $`B \otimes E` with the extension $`P \otimes [I_E]`. -/
 theorem rTensor_typeABoxAct_lTensor_apply (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (n : ℕ)
     (c : Fin n → A ⊗[R] E) (ξ : E ⊗[R] (Y → M)) (y : Y) (u : U) :
     (P.rTensor ιE hE hι hιι hsum).typeABoxAct (Mm.lTensor hE) n c
@@ -301,16 +321,18 @@ section Associativity
 variable {T : Type*} [DecidableEq T] {ιA : T → A} {idemA : Y → T} {X : Type*} [Fintype X]
   [DecidableEq X] (N : TypeDDStructure dA dE ιA ιE X)
 
-/-- The row vector `φ` of `M ⊠ (P ⊠ N)` extended by zero from the generators `y ⊗ x` of `P ⊠ N`
-to all generators `(y ⊗ u) ⊗ x` of `(P ⊗ [I_E]) ⊠ N`. -/
+/-- The row vector {lean}`φ` of $`M \boxtimes (P \boxtimes N)` extended by zero from the generators
+$`y \otimes x` of $`P \boxtimes N` to all generators $`(y \otimes u) \otimes x` of
+$`(P \otimes [I_E]) \boxtimes N`. -/
 private noncomputable def extendRow (φ : {p : Y × X // idemA p.1 = (N.idem p.2).1} → E ⊗[R] M) :
     (Y × U) × X → E ⊗[R] M :=
   fun q => if hq : (idemA q.1.1, q.1.2) = N.idem q.2 then φ (boxTensorTypeDDEquiv N ⟨q, hq⟩)
     else 0
 
 omit [Fintype U] [DecidableEq X] [CharP R 2] in
-/-- `lTensorRow` sends the reassociated row vector of `φ` to the extension of `φ` by zero, when the
-entries of `φ` lie in the summands of the idempotents of `E` of their generators. -/
+/-- {name}`lTensorRow` sends the reassociated row vector of {lean}`φ` to the extension of {lean}`φ`
+by zero, when the entries of {lean}`φ` lie in the summands of the idempotents of {lean}`E` of their
+generators. -/
 private theorem lTensorRow_typeABoxTypeDDRowAssoc (hιo : ∀ u v, u ≠ v → ιE u * ιE v = 0)
     (φ : {p : Y × X // idemA p.1 = (N.idem p.2).1} → E ⊗[R] M)
     (hφ : ∀ q, (LinearMap.mulRight R (ιE (N.idem q.val.2).2)).rTensor M (φ q) = φ q) (x : X)
@@ -335,9 +357,10 @@ private theorem lTensorRow_typeABoxTypeDDRowAssoc (hιo : ∀ u v, u ≠ v → �
   · rw [dite_eq_right hy, dite_eq_right fun hq => hy (congrArg Prod.fst hq), map_zero]
 
 omit [DecidableEq T] in
-/-- The box tensor differentials of `E ⊗ (M ⊠ P)` and of `(E ⊗ M) ⊠ (P ⊗ [I_E])` along `N` are
-finite sums when the operations of `M` vanish from some arity on and `N` is bounded or the
-operations of `P` vanish from some arity on. -/
+/-- The box tensor differentials of $`E \otimes (M \boxtimes P)` and of
+$`(E \otimes M) \boxtimes (P \otimes [I_E])` along {lean}`N` are finite sums when the operations of
+{lean}`M` vanish from some arity on and {lean}`N` is bounded or the operations of {lean}`P` vanish
+from some arity on. -/
 private theorem exists_matrixAct_lTensor_typeABoxModule_eq_zero
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     (hME : ∃ K, ∀ k, K ≤ k → (Mm.lTensor hE).act k = 0)
@@ -362,8 +385,9 @@ private theorem exists_matrixAct_lTensor_typeABoxModule_eq_zero
         _root_.zero_apply]
 
 omit [DecidableEq T] in
-/-- **Associativity before restricting to matching generators**: the box tensor differential of
-`E ⊗ (M ⊠ P)` with `N`, carried by `lTensorRow`, is that of `E ⊗ M` with `(P ⊗ [I_E]) ⊠ N`. -/
+/-- *Associativity before restricting to matching generators*: the box tensor differential of
+$`E \otimes (M \boxtimes P)` with {lean}`N`, carried by {name}`lTensorRow`, is that of
+$`E \otimes M` with $`(P \otimes [I_E]) \boxtimes N`. -/
 private theorem lTensorRow_typeABoxDifferential_apply (hdB : IsUngradedDGAlgebra dB)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hME : ∃ K, ∀ k, K ≤ k → (Mm.lTensor hE).act k = 0)
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -381,9 +405,10 @@ private theorem lTensorRow_typeABoxDifferential_apply (hdB : IsUngradedDGAlgebra
   exact (P.rTensor ιE hE hι hιι hsum).typeABoxDifferential_typeABoxModule N (Mm.lTensor hE)
     (hdB.tensorProduct hE) hME h' _ x q
 
-/-- The box tensor differential of `E ⊗ M` with `(P ⊗ [I_E]) ⊠ N` on the extension of `φ` by zero:
-at a generator `(y ⊗ (idem x).2) ⊗ x` with `idemA y = (idem x).1` it is the box tensor
-differential of `E ⊗ M` with `P ⊠ N` at `y ⊗ x`, and at the other generators it vanishes. -/
+/-- The box tensor differential of $`E \otimes M` with $`(P \otimes [I_E]) \boxtimes N` on the
+extension of {lean}`φ` by zero: at a generator $`(y \otimes \operatorname{idem}(x)_2) \otimes x`
+with $`\operatorname{idemA}(y) = \operatorname{idem}(x)_1` it is the box tensor differential of
+$`E \otimes M` with $`P \boxtimes N` at $`y \otimes x`, and at the other generators it vanishes. -/
 private theorem typeABoxDifferential_extendRow (hdB : IsUngradedDGAlgebra dB)
     (hP : P.IsRightIdemCompatible ιA idemA) (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
     (hιo : ∀ u v, u ≠ v → ιE u * ιE v = 0) (hME : ∃ K, ∀ k, K ≤ k → (Mm.lTensor hE).act k = 0)
@@ -423,17 +448,20 @@ private theorem typeABoxDifferential_extendRow (hdB : IsUngradedDGAlgebra dB)
   · refine TypeDStructure.typeABoxDifferential_apply_eq_zero_of_not_of_act_eq_zero _ _ hp hK hext0
       fun hq => hyu ⟨congrArg Prod.fst hq, congrArg Prod.snd hq⟩
 
-/-- **Associativity of the box tensor product of a type `A` module with a type `DD` structure,
-`(M ⊠ P) ⊠ N ≅ M ⊠ (P ⊠ N)`.** Let `M` be an `A∞` module over `B` whose operations vanish from
-some arity on, `^B P_A` a type `DA` bimodule compatible with right idempotents `idemA` over
-orthogonal idempotents of `A`, and `N` a type `DD` structure over `A` and a differential algebra
-`E` whose idempotents are orthogonal cycles summing to `1`, with `N` bounded or the operations of
-`P` vanishing from some arity on, over a ring of characteristic two. Read `(M ⊠ P) ⊠ N` on the box
-tensor differential of the `A∞` module `E ⊗ (M ⊠ P)` with `N`, and `M ⊠ (P ⊠ N)` on that of
-`E ⊗ M` with the type `DD` structure `P ⊠ N`. Then the reassociation of row vectors
-(`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`) intertwines the two differentials on every row
-vector `φ` of `M ⊠ (P ⊠ N)` whose entry at each generator `y ⊗ x` lies in the summand
-`E ιE u ⊗ M` of the idempotent `u = (idem x).2` of `E` over which `y ⊗ x` lies. -/
+/-- *Associativity of the box tensor product of a type {lean}`A` module with a type $`DD` structure,
+$`(M \boxtimes P) \boxtimes N \cong M \boxtimes (P \boxtimes N)`.* Let {lean}`M` be an $`A_\infty`
+module over {lean}`B` whose operations vanish from some arity on, $`{}^B P_A` a type $`DA` bimodule
+compatible with right idempotents {lean}`idemA` over orthogonal idempotents of {lean}`A`, and
+{lean}`N` a type $`DD` structure over {lean}`A` and a differential algebra {lean}`E` whose
+idempotents are orthogonal cycles summing to $`1`, with {lean}`N` bounded or the operations of
+{lean}`P` vanishing from some arity on, over a ring of characteristic two. Read
+$`(M \boxtimes P) \boxtimes N` on the box tensor differential of the $`A_\infty` module
+$`E \otimes (M \boxtimes P)` with {lean}`N`, and $`M \boxtimes (P \boxtimes N)` on that of
+$`E \otimes M` with the type $`DD` structure $`P \boxtimes N`. Then the reassociation of row vectors
+({name}`TauCeti.TypeDStructure.typeABoxTypeDDRowAssoc`) intertwines the two differentials on every
+row vector {lean}`φ` of $`M \boxtimes (P \boxtimes N)` whose entry at each generator $`y \otimes x`
+lies in the summand $`E \iota_E(u) \otimes M` of the idempotent $`u = \operatorname{idem}(x)_2` of
+{lean}`E` over which $`y \otimes x` lies. -/
 theorem typeABoxDifferential_lTensor_typeABoxModule (hdB : IsUngradedDGAlgebra dB)
     (hP : P.IsRightIdemCompatible ιA idemA) (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
     (hE : IsUngradedDGAlgebra dE) (hι : ∀ u, dE (ιE u) = 0) (hιι : ∀ u, ιE u * ιE u = ιE u)

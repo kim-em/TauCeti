@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Propositional.Formula
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Definitional clauses named by propositional subformulas
 
@@ -23,7 +25,7 @@ three, contains no complementary pair and uses only names of subformulas.
 
 ## References
 
-G. S. Tseitin, *On the complexity of derivation in propositional calculus* (1968).
+G. S. Tseitin, _On the complexity of derivation in propositional calculus_ (1968).
 -/
 
 public section

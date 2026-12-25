@@ -8,67 +8,80 @@ module
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.Hom
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.Tensor
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of `P ⊠_I Q` in its first factor
+# Homotopy invariance of $`P \boxtimes_I Q` in its first factor
 
-For type `DA` bimodules `^B P_A`, `^B P'_A` and `^A Q_C` over a ring of characteristic two, a
-homomorphism `f : P → P'` induces a homomorphism `f ⊠ Q` of box tensor products taken over `R` on
-all the generator pairs (`TauCeti.TypeDAHom.boxTypeDA`), and a homotopy `H` a homotopy `H ⊠ Q`.
-This file passes these maps to the box tensor products `P ⊠_I Q` and `P' ⊠_I Q` over the
-idempotents of `A` (`TauCeti.TypeDAStructure.boxTensorTypeDA`), the bimodules of glued bordered
-three-manifolds, and deduces that `P ⊠_I Q` is invariant under homotopy equivalences of `P` whose
-maps and homotopies are compatible with right idempotents.
+For type DA bimodules $`{}^B P_A`, $`{}^B P'_A` and $`{}^A Q_C` over a ring of characteristic two, a
+homomorphism $`f : P \to P'` induces a homomorphism $`f \boxtimes Q` of box tensor products taken
+over $`R` on all the generator pairs ({name}`TauCeti.TypeDAHom.boxTypeDA`), and a homotopy $`H` a
+homotopy $`H \boxtimes Q`. This file passes these maps to the box tensor products $`P \boxtimes_I Q`
+and $`P' \boxtimes_I Q` over the idempotents of $`A`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`), the bimodules of glued bordered three-manifolds,
+and deduces that $`P \boxtimes_I Q` is invariant under homotopy equivalences of $`P` whose maps and
+homotopies are compatible with right idempotents.
 
-Let `P` and `P'` be compatible with right idempotents `idemA` and `idemA'` of `A`
-(`TauCeti.TypeDAStructure.IsRightIdemCompatible`), and let the idempotents of `A` be orthogonal.
-The box tensor product `P ⊠_I Q` is the restriction of `P ⊠ Q` to the generators `(y, z)` with
-matching idempotents `idemA y = Q.idem z`.
+Let $`P` and $`P'` be compatible with right idempotents $`\operatorname{idemA}` and
+$`\operatorname{idemA'}` of $`A` ({name}`TauCeti.TypeDAStructure.IsRightIdemCompatible`), and let
+the idempotents of $`A` be orthogonal. The box tensor product $`P \boxtimes_I Q` is the restriction
+of $`P \boxtimes Q` to the generators $`(y, z)` with matching idempotents
+$`\operatorname{idemA}(y) = \operatorname{idem}_Q(z)`.
 
-* **Closure.** If the coefficients of `f` are compatible with right idempotents from `idemA` to
-  `idemA'` (`TauCeti.IsRightIdemCompatibleFamily`), then `f ⊠ Q` does not lead from a generator
-  `(y, z)` of `P ⊠ Q` with matching idempotents to a generator `(y', z')` of `P' ⊠ Q` without
-  (`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`): the coefficient of
-  `f ⊠ Q` is a sum over cuts and paths of coefficients of `f`. With no block, the path of generators
-  of `Q` is constant and the length-zero coefficient of `f` preserves the right idempotents.
-  Otherwise the last input of `f` is an entry of `Q` to `z'`, which lies in `A * ιA (Q.idem z')`,
-  and `f` only sees it through its product with `ιA (idemA' y')`, which vanishes. The same holds for
-  `H ⊠ Q` (`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`).
-* **The maps over the idempotents.** Hence `f ⊠ Q` restricts to a homomorphism `f ⊠_I Q` from
-  `P ⊠_I Q` to `P' ⊠_I Q` (`TauCeti.TypeDAHom.boxTensorTypeDA`), and `H ⊠ Q` to a homotopy
-  `H ⊠_I Q` (`TauCeti.TypeDAHom.Homotopy.boxTensorTypeDA`), by the restrictions
-  `TauCeti.TypeDAHom.restrict` and `TauCeti.TypeDAHom.Homotopy.restrict`.
-* **Composites and identities.** Restriction commutes with composites, the terms through
-  generators without matching idempotents vanishing by closure, so
-  `(g ∘ f) ⊠_I Q = (g ⊠_I Q) ∘ (f ⊠_I Q)` (`TauCeti.TypeDAHom.boxTensorTypeDA_comp`), and
-  `id ⊠_I Q` is the identity (`TauCeti.TypeDAHom.boxTensorTypeDA_id`), as for `– ⊠ Q`.
-* **Homotopy invariance.** For a homotopy `H` between `g ∘ f` and the identity of `P`, the homotopy
-  `H ⊠_I Q` is one between `(g ⊠_I Q) ∘ (f ⊠_I Q)` and the identity of `P ⊠_I Q`
-  (`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDA_eq_comp_add_id`).
+* *Closure.* If the coefficients of $`f` are compatible with right idempotents from
+  $`\operatorname{idemA}` to $`\operatorname{idemA'}` ({name}`TauCeti.IsRightIdemCompatibleFamily`),
+  then $`f \boxtimes Q` does not lead from a generator $`(y, z)` of $`P \boxtimes Q` with matching
+  idempotents to a generator $`(y', z')` of $`P' \boxtimes Q` without
+  ({forward}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`): the
+  coefficient of $`f \boxtimes Q` is a sum over cuts and paths of coefficients of $`f`. With no
+  block, the path of generators of $`Q` is constant and the length-zero coefficient of $`f`
+  preserves the right idempotents. Otherwise the last input of $`f` is an entry of $`Q` to $`z'`,
+  which lies in $`A * \iota_A(\operatorname{idem}_Q(z'))`, and $`f` only sees it through its product
+  with $`\iota_A(\operatorname{idemA'}(y'))`, which vanishes. The same holds for $`H \boxtimes Q`
+  ({forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`).
+* *The maps over the idempotents.* Hence $`f \boxtimes Q` restricts to a homomorphism
+  $`f \boxtimes_I Q` from $`P \boxtimes_I Q` to $`P' \boxtimes_I Q`
+  ({forward}`TauCeti.TypeDAHom.boxTensorTypeDA`), and $`H \boxtimes Q` to a homotopy
+  $`H \boxtimes_I Q` ({forward}`TauCeti.TypeDAHom.Homotopy.boxTensorTypeDA`), by the restrictions
+  {name}`TauCeti.TypeDAHom.restrict` and {name}`TauCeti.TypeDAHom.Homotopy.restrict`.
+* *Composites and identities.* Restriction commutes with composites, the terms through generators
+  without matching idempotents vanishing by closure, so
+  $`(g \circ f) \boxtimes_I Q = (g \boxtimes_I Q) \circ (f \boxtimes_I Q)`
+  ({forward}`TauCeti.TypeDAHom.boxTensorTypeDA_comp`), and $`\operatorname{id} \boxtimes_I Q` is the
+  identity ({forward}`TauCeti.TypeDAHom.boxTensorTypeDA_id`), as for $`- \boxtimes Q`.
+* *Homotopy invariance.* For a homotopy $`H` between $`g \circ f` and the identity of $`P`, the
+  homotopy $`H \boxtimes_I Q` is one between $`(g \boxtimes_I Q) \circ (f \boxtimes_I Q)` and the
+  identity of $`P \boxtimes_I Q`
+  ({forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDA_eq_comp_add_id`).
 
-All the statements require the operations of `P` and `P'` and the coefficients of the
-homomorphisms and homotopies to vanish from some arity on, as for `– ⊠ Q`.
+All the statements require the operations of $`P` and $`P'` and the coefficients of the
+homomorphisms and homotopies to vanish from some arity on, as for $`- \boxtimes Q`.
 
 ## Main definitions
 
-* `TauCeti.TypeDAHom.boxTensorTypeDA`: the homomorphism `f ⊠_I Q` from `P ⊠_I Q` to `P' ⊠_I Q`.
-* `TauCeti.TypeDAHom.Homotopy.boxTensorTypeDA`: the homotopy `H ⊠_I Q` between `f ⊠_I Q` and
-  `g ⊠_I Q`.
+* {forward}`TauCeti.TypeDAHom.boxTensorTypeDA`: the homomorphism $`f \boxtimes_I Q` from
+  $`P \boxtimes_I Q` to $`P' \boxtimes_I Q`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.boxTensorTypeDA`: the homotopy $`H \boxtimes_I Q` between
+  $`f \boxtimes_I Q` and $`g \boxtimes_I Q`.
 
 ## Main results
 
-* `TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`: `f ⊠ Q` does not
-  leave the generators with matching idempotents.
-* `TauCeti.TypeDAHom.boxTensorTypeDA_comp`: `(g ∘ f) ⊠_I Q = (g ⊠_I Q) ∘ (f ⊠_I Q)`.
-* `TauCeti.TypeDAHom.boxTensorTypeDA_id`: `id ⊠_I Q = id`.
-* `TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDA_eq_comp_add_id`: homotopy
-  invariance of `P ⊠_I Q` in `P`.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`:
+  $`f \boxtimes Q` does not leave the generators with matching idempotents.
+* {forward}`TauCeti.TypeDAHom.boxTensorTypeDA_comp`:
+  $`(g \circ f) \boxtimes_I Q = (g \boxtimes_I Q) \circ (f \boxtimes_I Q)`.
+* {forward}`TauCeti.TypeDAHom.boxTensorTypeDA_id`:
+  $`\operatorname{id} \boxtimes_I Q = \operatorname{id}`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDA_eq_comp_add_id`:
+  homotopy invariance of $`P \boxtimes_I Q` in $`P`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `DA` bimodules over the idempotents and their invariance under
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type DA bimodules over the idempotents and their invariance under
   homotopy equivalences).
 -/
 
@@ -94,10 +107,11 @@ variable {R A B C : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra
 section Closure
 
 include hιA in
-/-- **`f ⊠ Q` does not leave the generators with matching idempotents.** If the coefficients of
-`f` are compatible with right idempotents from `idemA` to `idemA'` and the idempotents of `A` are
-orthogonal, the coefficient of `f ⊠ Q` from a generator `(y, z)` with `idemA y = Q.idem z` to a
-generator `(y', z')` with `idemA' y' ≠ Q.idem z'` vanishes. -/
+/-- *$`f \boxtimes Q` does not leave the generators with matching idempotents.* If the coefficients
+of {lean}`f` are compatible with right idempotents from {lean}`idemA` to {lean}`idemA'` and the
+idempotents of {lean}`A` are orthogonal, the coefficient of $`f \boxtimes Q` from a generator
+$`(y, z)` with $`\operatorname{idemA}(y) = \operatorname{idem}_Q(z)` to a generator $`(y', z')` with
+$`\operatorname{idemA'}(y') \ne \operatorname{idem}_Q(z')` vanishes. -/
 theorem boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily (f : TypeDAHom P P')
     (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (hfc : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA') (n : ℕ) (c : Fin n → C)
@@ -108,9 +122,10 @@ theorem boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily (f : TypeDAHom P 
   exact Q.sum_blockMatrix_eq_zero_of_isRightIdemCompatibleFamily f.coeff hfc hιA K n c hp hq
 
 include hιA in
-/-- **`H ⊠ Q` does not leave the generators with matching idempotents**, for a homotopy `H` whose
-coefficients are compatible with right idempotents from `idemA` to `idemA'`, as for `f ⊠ Q`
-(`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`). -/
+/-- *$`H \boxtimes Q` does not leave the generators with matching idempotents*, for a homotopy
+{lean}`H` whose coefficients are compatible with right idempotents from {lean}`idemA` to
+{lean}`idemA'`, as for $`f \boxtimes Q`
+({name}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`). -/
 theorem Homotopy.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily {f g : TypeDAHom P P'}
     (H : f.Homotopy g) (hι : ∀ s, IsIdempotentElem (ιB s)) (hdι : ∀ s, dB (ιB s) = 0)
     (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0) (hg : ∃ K, ∀ k, K ≤ k → g.coeff k = 0)
@@ -124,19 +139,20 @@ theorem Homotopy.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily {f g : T
 
 end Closure
 
-/-! ### The homomorphism `f ⊠_I Q` -/
+/-! ### The homomorphism $`f \boxtimes_I Q` -/
 
 variable [DecidableEq T] (hPc : P.IsRightIdemCompatible ιA idemA)
   (hPc' : P'.IsRightIdemCompatible ιA idemA')
 
 section Hom
 
-/-- **The homomorphism `f ⊠_I Q` induced on box tensor products over the idempotents** by a
-homomorphism `f : P → P'` of type `DA` bimodules whose coefficients vanish from some arity on and
-are compatible with right idempotents from `idemA` to `idemA'`, from `P ⊠_I Q` to `P' ⊠_I Q`
-(`TauCeti.TypeDAStructure.boxTensorTypeDA`): the restriction of `f ⊠ Q`
-(`TauCeti.TypeDAHom.boxTypeDA`) to the generators with matching idempotents, which it does not
-leave (`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`). -/
+/-- *The homomorphism $`f \boxtimes_I Q` induced on box tensor products over the idempotents* by a
+homomorphism $`f : P \to P'` of type DA bimodules whose coefficients vanish from some arity on and
+are compatible with right idempotents from {lean}`idemA` to {lean}`idemA'`, from $`P \boxtimes_I Q`
+to $`P' \boxtimes_I Q` ({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`): the restriction of
+$`f \boxtimes Q` ({name}`TauCeti.TypeDAHom.boxTypeDA`) to the generators with matching idempotents,
+which it does not leave
+({name}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily`). -/
 noncomputable def boxTensorTypeDA (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (hfc : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA') :
     TypeDAHom (P.boxTensorTypeDA Q hPc hιA hdB hP) (P'.boxTensorTypeDA Q hPc' hιA hdB hP') :=
@@ -144,8 +160,8 @@ noncomputable def boxTensorTypeDA (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤
     (P'.boxTensorTypeDA_eq_restrict Q).symm fun n c _ _ hp hq =>
       boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily Q hιA hdB hP hP' f hf hfc n c hp hq
 
-/-- The coefficients of `f ⊠_I Q` are those of `f ⊠ Q` between generators with matching
-idempotents. -/
+/-- The coefficients of $`f \boxtimes_I Q` are those of $`f \boxtimes Q` between generators with
+matching idempotents. -/
 @[simp]
 theorem boxTensorTypeDA_coeff (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (hfc : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA') (n : ℕ) (c : Fin n → C)
@@ -154,8 +170,8 @@ theorem boxTensorTypeDA_coeff (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k �
       (f.boxTypeDA Q hdB hP hP' hf).coeff n c p q := by
   rw [boxTensorTypeDA, restrict_coeff]
 
-/-- **The identity induces the identity**: for idempotents `ιB s` that are idempotent cycles,
-`id ⊠_I Q` is the identity homomorphism of `P ⊠_I Q`. -/
+/-- *The identity induces the identity*: for idempotents $`\iota_B(s)` that are idempotent cycles,
+$`\operatorname{id} \boxtimes_I Q` is the identity homomorphism of $`P \boxtimes_I Q`. -/
 @[simp]
 theorem boxTensorTypeDA_id (hι : ∀ s, IsIdempotentElem (ιB s)) (hdι : ∀ s, dB (ιB s) = 0) :
     (id P hι hdι).boxTensorTypeDA Q hιA hdB hP hP hPc hPc
@@ -165,11 +181,12 @@ theorem boxTensorTypeDA_id (hι : ∀ s, IsIdempotentElem (ιB s)) (hdι : ∀ s
   rw [boxTensorTypeDA_coeff, boxTypeDA_id Q hdB hP hι hdι,
     ← restrict_id (hU := (P.boxTensorTypeDA_eq_restrict Q).symm) hι hdι, restrict_coeff]
 
-/-- **Composites go to composites**: `(g ∘ f) ⊠_I Q = (g ⊠_I Q) ∘ (f ⊠_I Q)` for homomorphisms
-`f : P → P'` and `g : P' → P''` whose coefficients vanish from some arity on and are compatible
-with right idempotents, the idempotents `ιB s` being idempotent cycles. The composite of the
-restrictions only passes through generators of `P' ⊠ Q` with matching idempotents, which `f ⊠ Q`
-does not leave. -/
+/-- *Composites go to composites*:
+$`(g \circ f) \boxtimes_I Q = (g \boxtimes_I Q) \circ (f \boxtimes_I Q)` for homomorphisms
+$`f : P \to P'` and $`g : P' \to P''` whose coefficients vanish from some arity on and are
+compatible with right idempotents, the idempotents $`\iota_B(s)` being idempotent cycles. The
+composite of the restrictions only passes through generators of $`P' \boxtimes Q` with matching
+idempotents, which $`f \boxtimes Q` does not leave. -/
 theorem boxTensorTypeDA_comp (hP'' : ∃ K, ∀ k, K ≤ k → P''.coeff k = 0)
     (hPc'' : P''.IsRightIdemCompatible ιA idemA'') (hι : ∀ s, IsIdempotentElem (ιB s))
     (hdι : ∀ s, dB (ιB s) = 0) (g : TypeDAHom P' P'') (f : TypeDAHom P P')
@@ -187,7 +204,7 @@ theorem boxTensorTypeDA_comp (hP'' : ∃ K, ∀ k, K ≤ k → P''.coeff k = 0)
 
 end Hom
 
-/-! ### The homotopy `H ⊠_I Q` -/
+/-! ### The homotopy $`H \boxtimes_I Q` -/
 
 namespace Homotopy
 
@@ -198,11 +215,12 @@ variable {f g : TypeDAHom P P'} (H : f.Homotopy g) (hι : ∀ s, IsIdempotentEle
   (hgc : IsRightIdemCompatibleFamily g.coeff ιA idemA idemA')
   (hHc : IsRightIdemCompatibleFamily H.coeff ιA idemA idemA')
 
-/-- **The homotopy `H ⊠_I Q` between `f ⊠_I Q` and `g ⊠_I Q`** induced by a homotopy `H` between
-homomorphisms `f` and `g` of type `DA` bimodules, for idempotents `ιB s` that are idempotent cycles,
-and coefficients of `f`, `g` and `H` vanishing from some arity on and compatible with right
-idempotents: the restriction of `H ⊠ Q` (`TauCeti.TypeDAHom.Homotopy.boxTypeDA`) to the generators
-with matching idempotents. -/
+/-- *The homotopy $`H \boxtimes_I Q` between $`f \boxtimes_I Q` and $`g \boxtimes_I Q`* induced by a
+homotopy {lean}`H` between homomorphisms {lean}`f` and {lean}`g` of type DA bimodules, for
+idempotents $`\iota_B(s)` that are idempotent cycles, and coefficients of {lean}`f`, {lean}`g` and
+{lean}`H` vanishing from some arity on and compatible with right idempotents: the restriction of
+$`H \boxtimes Q` ({name}`TauCeti.TypeDAHom.Homotopy.boxTypeDA`) to the generators with matching
+idempotents. -/
 noncomputable def boxTensorTypeDA :
     (f.boxTensorTypeDA Q hιA hdB hP hP' hPc hPc' hf hfc).Homotopy
       (g.boxTensorTypeDA Q hιA hdB hP hP' hPc hPc' hg hgc) :=
@@ -210,8 +228,8 @@ noncomputable def boxTensorTypeDA :
     boxTypeDA_coeff_eq_zero_of_isRightIdemCompatibleFamily Q hιA hdB hP hP' H hι hdι hf hg hH hHc
       n c hp hq
 
-/-- The coefficients of `H ⊠_I Q` are those of `H ⊠ Q` between generators with matching
-idempotents. -/
+/-- The coefficients of $`H \boxtimes_I Q` are those of $`H \boxtimes Q` between generators with
+matching idempotents. -/
 @[simp]
 theorem boxTensorTypeDA_coeff (n : ℕ) (c : Fin n → C)
     (p : {p : Y × Z // idemA p.1 = Q.idem p.2}) (q : {q : Y' × Z // idemA' q.1 = Q.idem q.2}) :
@@ -225,14 +243,16 @@ end Homotopy
 
 namespace Homotopy
 
-/-- **Homotopy invariance of `P ⊠_I Q` in `P`.** Let `f : P → P'` and `g : P' → P` be homomorphisms
-of type `DA` bimodules and `H` a homotopy between `g ∘ f` and the identity of `P`, all with
-coefficients vanishing from some arity on and compatible with right idempotents, the idempotents
-`ιB s` being idempotent cycles and those of `A` orthogonal. Then `H ⊠_I Q` is a homotopy between
-`(g ⊠_I Q) ∘ (f ⊠_I Q)` and the identity of `P ⊠_I Q`:
-`∂(H ⊠_I Q) = (g ⊠_I Q) ∘ (f ⊠_I Q) + id`. Applied with `P` and `P'` in both orders, a homotopy
-equivalence from `P` to `P'` whose maps and homotopies are compatible with right idempotents
-induces one from `P ⊠_I Q` to `P' ⊠_I Q`. -/
+/-- *Homotopy invariance of $`P \boxtimes_I Q` in {lean}`P`.* Let $`f : P \to P'` and
+$`g : P' \to P` be homomorphisms of type DA bimodules and {lean}`H` a homotopy between $`g \circ f`
+and the identity of {lean}`P`, all with coefficients vanishing from some arity on and compatible
+with right idempotents, the idempotents $`\iota_B(s)` being idempotent cycles and those of {lean}`A`
+orthogonal. Then $`H \boxtimes_I Q` is a homotopy between
+$`(g \boxtimes_I Q) \circ (f \boxtimes_I Q)` and the identity of $`P \boxtimes_I Q`:
+$`\partial(H \boxtimes_I Q) = (g \boxtimes_I Q) \circ (f \boxtimes_I Q) + \operatorname{id}`.
+Applied with {lean}`P` and {lean}`P'` in both orders, a homotopy equivalence from {lean}`P` to
+{lean}`P'` whose maps and homotopies are compatible with right idempotents induces one from
+$`P \boxtimes_I Q` to $`P' \boxtimes_I Q`. -/
 theorem morphismDifferential_boxTensorTypeDA_eq_comp_add_id (hι : ∀ s, IsIdempotentElem (ιB s))
     (hdι : ∀ s, dB (ιB s) = 0) {f : TypeDAHom P P'} {g : TypeDAHom P' P}
     (H : (g.comp f hdB).Homotopy (id P hι hdι)) (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)

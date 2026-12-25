@@ -10,88 +10,93 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Bas
 public import TauCeti.KnotTheory.TorusKnot
 public import TauCeti.LowDimTopology.DehnSurgery.Orientation
 public import TauCeti.LowDimTopology.DehnSurgery.SeifertFraming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cosmetic surgeries
 
-Let `Φ` be a solid torus neighbourhood of a knot in an oriented `3`-manifold `X`. Two Dehn
-fillings of the knot exterior, along slopes `s₁` and `s₂`, are oriented compatibly with `X` on the
-open exterior (`TauCeti.DehnFilling.IsOrientationCompatible`). Following Bleiler (Kirby's problem
-1.81), the pair of slopes is
+Let $`\Phi` be a solid torus neighbourhood of a knot in an oriented $`3`-manifold $`X`. Two Dehn
+fillings of the knot exterior, along slopes $`s_1` and $`s_2`, are oriented compatibly with $`X` on
+the open exterior ({name}`TauCeti.DehnFilling.IsOrientationCompatible`). Following Bleiler (Kirby's
+problem 1.81), the pair of slopes is
 
-* **purely cosmetic** (`TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`) when the two filled
-  manifolds are homeomorphic by an orientation-preserving homeomorphism, and
-* **chirally cosmetic** (`TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`) when they are
+* *purely cosmetic* ({forward}`TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`) when the two
+  filled manifolds are homeomorphic by an orientation-preserving homeomorphism, and
+* *chirally cosmetic* ({forward}`TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`) when they are
   homeomorphic by an orientation-reversing homeomorphism.
 
 Both are properties of the slope pair on one knot exterior, not of two abstract manifolds. Reversing
-the orientation of `X` changes neither (`TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_neg_iff`,
-`TauCeti.IsSolidTorusNeighborhood.isChirallyCosmetic_neg_iff`), and both are symmetric in the two
-slopes. Every slope with a filling is purely cosmetic with itself; the meridian always is, through
-the trivial filling (`TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_meridian`).
+the orientation of $`X` changes neither
+({forward}`TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_neg_iff`,
+{forward}`TauCeti.IsSolidTorusNeighborhood.isChirallyCosmetic_neg_iff`), and both are symmetric in
+the two slopes. Every slope with a filling is purely cosmetic with itself; the meridian always is,
+through the trivial filling ({forward}`TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_meridian`).
 
-For knots in the unit sphere `S³` of `ℝ⁴`, slopes are read as surgery coefficients in `ℚ ∪ {∞}`
-through the preferred framing (`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`).
-The coefficient depends on whether `Φ` preserves orientation, up to the sign `r ↦ -r`, and every
-statement below is invariant under that sign. They are recorded as propositions, not proved.
+For knots in the unit sphere $`S^3` of $`\mathbb{R}^4`, slopes are read as surgery coefficients in
+$`\mathbb{Q} \cup \{\infty\}` through the preferred framing
+({name}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`). The coefficient depends on
+whether $`\Phi` preserves orientation, up to the sign $`r \mapsto -r`, and every statement below is
+invariant under that sign. They are recorded as propositions, not proved.
 
-* **The cosmetic surgery conjecture** (`TauCeti.CosmeticSurgeryConjecture`), part (A) of Kirby's
-  problem 1.81 in Gordon's form for knots in `S³`: a nontrivial knot has no purely cosmetic pair of
-  distinct slopes. For the unknot the `1 / n`-surgeries are all `S³`, so the nontriviality
-  hypothesis cannot be dropped.
-* **Ni and Wu's theorem** (`TauCeti.NiWuCosmeticSurgeryTheorem`): two distinct purely cosmetic
-  slopes on a nontrivial knot have opposite coefficients `r` and `-r`, and if `r = p / q` in
-  lowest terms then `q² ≡ -1` modulo `p`. Their theorem also asserts the vanishing of the
-  Ozsváth–Szabó invariant `τ`, which is not stated here.
-* **Hanselman's theorem** (`TauCeti.HanselmanCosmeticSurgeryTheorem`): two distinct purely cosmetic
-  slopes on a nontrivial knot have coefficients `{2, -2}` or `{1 / q, -1 / q}` for a positive
-  integer `q`. It implies the two parts of Ni and Wu's theorem stated here
-  (`TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`).
-* **Mathieu's chirally cosmetic surgeries** (`TauCeti.MathieuChirallyCosmeticTheorem`): on the
-  right-handed trefoil either the slopes with coefficients `9` and `9 / 2` or those with
-  coefficients `-9` and `-9 / 2` are chirally cosmetic, depending on the sign the framing of `Φ`
-  introduces. The two coefficients of each pair are distinct and not opposite, so the cosmetic
-  surgery conjecture does not extend to chirally cosmetic pairs.
+* *The cosmetic surgery conjecture* ({forward}`TauCeti.CosmeticSurgeryConjecture`), part (A) of
+  Kirby's problem 1.81 in Gordon's form for knots in $`S^3`: a nontrivial knot has no purely
+  cosmetic pair of distinct slopes. For the unknot the $`1 / n`-surgeries are all $`S^3`, so the
+  nontriviality hypothesis cannot be dropped.
+* *Ni and Wu's theorem* ({forward}`TauCeti.NiWuCosmeticSurgeryTheorem`): two distinct purely
+  cosmetic slopes on a nontrivial knot have opposite coefficients $`r` and $`-r`, and if
+  $`r = p / q` in lowest terms then $`q^2 \equiv -1` modulo $`p`. Their theorem also asserts the
+  vanishing of the Ozsváth–Szabó invariant $`\tau`, which is not stated here.
+* *Hanselman's theorem* ({forward}`TauCeti.HanselmanCosmeticSurgeryTheorem`): two distinct purely
+  cosmetic slopes on a nontrivial knot have coefficients $`\{2, -2\}` or $`\{1 / q, -1 / q\}` for a
+  positive integer $`q`. It implies the two parts of Ni and Wu's theorem stated here
+  ({forward}`TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`).
+* *Mathieu's chirally cosmetic surgeries* ({forward}`TauCeti.MathieuChirallyCosmeticTheorem`): on
+  the right-handed trefoil either the slopes with coefficients $`9` and $`9 / 2` or those with
+  coefficients $`-9` and $`-9 / 2` are chirally cosmetic, depending on the sign the framing of
+  $`\Phi` introduces. The two coefficients of each pair are distinct and not opposite, so the
+  cosmetic surgery conjecture does not extend to chirally cosmetic pairs.
 
 ## Main definitions
 
-* `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`: two slopes have Dehn fillings that are
-  homeomorphic by an orientation-preserving homeomorphism.
-* `TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`: two slopes have Dehn fillings that are
-  homeomorphic by an orientation-reversing homeomorphism.
-* `TauCeti.CosmeticSurgeryConjecture`, `TauCeti.NiWuCosmeticSurgeryTheorem`,
-  `TauCeti.HanselmanCosmeticSurgeryTheorem`, `TauCeti.MathieuChirallyCosmeticTheorem`: the
-  statements above, as propositions.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`: two slopes have Dehn fillings that
+  are homeomorphic by an orientation-preserving homeomorphism.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`: two slopes have Dehn fillings that
+  are homeomorphic by an orientation-reversing homeomorphism.
+* {forward}`TauCeti.CosmeticSurgeryConjecture`, {forward}`TauCeti.NiWuCosmeticSurgeryTheorem`,
+  {forward}`TauCeti.HanselmanCosmeticSurgeryTheorem`,
+  {forward}`TauCeti.MathieuChirallyCosmeticTheorem`: the statements above, as propositions.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic.symm`,
-  `TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic.symm`: both relations are symmetric.
-* `TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_neg_iff`,
-  `TauCeti.IsSolidTorusNeighborhood.isChirallyCosmetic_neg_iff`: they do not depend on the
+* {forward}`TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic.symm`,
+  {forward}`TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic.symm`: both relations are symmetric.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.isPurelyCosmetic_neg_iff`,
+  {forward}`TauCeti.IsSolidTorusNeighborhood.isChirallyCosmetic_neg_iff`: they do not depend on the
   orientation of the ambient manifold.
-* `TauCeti.CosmeticSurgeryConjecture.eq_of_isPurelyCosmetic`,
-  `TauCeti.NiWuCosmeticSurgeryTheorem.exists_value_eq_neg`,
-  `TauCeti.HanselmanCosmeticSurgeryTheorem.exists_value_eq_neg`,
-  `TauCeti.MathieuChirallyCosmeticTheorem.isChirallyCosmetic`: applying the statements.
-* `TauCeti.CosmeticSurgeryConjecture.hanselmanCosmeticSurgeryTheorem` and
-  `TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`: the conjecture implies
-  Hanselman's theorem, which implies Ni and Wu's.
+* {forward}`TauCeti.CosmeticSurgeryConjecture.eq_of_isPurelyCosmetic`,
+  {forward}`TauCeti.NiWuCosmeticSurgeryTheorem.exists_value_eq_neg`,
+  {forward}`TauCeti.HanselmanCosmeticSurgeryTheorem.exists_value_eq_neg`,
+  {forward}`TauCeti.MathieuChirallyCosmeticTheorem.isChirallyCosmetic`: applying the statements.
+* {forward}`TauCeti.CosmeticSurgeryConjecture.hanselmanCosmeticSurgeryTheorem` and
+  {forward}`TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`: the conjecture
+  implies Hanselman's theorem, which implies Ni and Wu's.
 
 ## References
 
-* R. Kirby (ed.), *Problems in Low-Dimensional Topology*, Problem 1.81, in *Geometric Topology*,
+* R. Kirby (ed.), _Problems in Low-Dimensional Topology_, Problem 1.81, in _Geometric Topology_,
   AMS/IP Stud. Adv. Math. 2.2 (1997).
-* C. McA. Gordon, *Dehn surgery on knots*, in *Proceedings of the International Congress of
+* C. McA. Gordon, _Dehn surgery on knots_, in *Proceedings of the International Congress of
   Mathematicians, Kyoto 1990*, Math. Soc. Japan (1991).
-* Y. Ni, Z. Wu, *Cosmetic surgeries on knots in `S³`*, J. Reine Angew. Math. 706 (2015), 1–17,
+* Y. Ni, Z. Wu, _Cosmetic surgeries on knots in $`S^3`_, J. Reine Angew. Math. 706 (2015), 1–17,
   Theorem 1.2.
-* J. Hanselman, *Heegaard Floer homology and cosmetic surgeries in `S³`*, J. Eur. Math. Soc. 25
+* J. Hanselman, _Heegaard Floer homology and cosmetic surgeries in $`S^3`_, J. Eur. Math. Soc. 25
   (2023), Theorem 2.
-* Y. Mathieu, *Closed 3-manifolds unchanged by Dehn surgery*, J. Knot Theory Ramifications 1
+* Y. Mathieu, _Closed 3-manifolds unchanged by Dehn surgery_, J. Knot Theory Ramifications 1
   (1992).
-* K. Ichihara, T. Ito, T. Saito, *Chirally cosmetic surgeries and Casson invariants*, Tokyo J.
-  Math. 44 (2021), for the chirally cosmetic surgeries on the `(2, 2k + 1)` torus knots.
+* K. Ichihara, T. Ito, T. Saito, _Chirally cosmetic surgeries and Casson invariants_, Tokyo J.
+  Math. 44 (2021), for the chirally cosmetic surgeries on the $`(2, 2k + 1)` torus knots.
 -/
 
 public section
@@ -107,10 +112,10 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : So
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E X] {d : ℕ}
 
-/-- Two slopes `s₁`, `s₂` on the boundary torus of the exterior of a knot in a space `X` oriented
-by `o` are **purely cosmetic** when there are Dehn fillings `Y₁`, `Y₂` of the exterior along them,
-oriented by orientations compatible with `o`, and a homeomorphism `Y₁ ≃ₜ Y₂` preserving these
-orientations (Kirby's problem 1.81). -/
+/-- Two slopes {lean}`s₁`, {lean}`s₂` on the boundary torus of the exterior of a knot in a space
+{lean}`X` oriented by {lean}`o` are *purely cosmetic* when there are Dehn fillings $`Y_1`, $`Y_2` of
+the exterior along them, oriented by orientations compatible with {lean}`o`, and a homeomorphism
+$`Y_1 \simeq_t Y_2` preserving these orientations (Kirby's problem 1.81). -/
 def IsPurelyCosmetic (h : IsSolidTorusNeighborhood f Φ) (o : HomologicalOrientation X E d)
     (s₁ s₂ : Slope h.framedBoundaryTorus.H) : Prop :=
   ∃ (Y₁ Y₂ : Type) (_ : TopologicalSpace Y₁) (_ : T2Space Y₁) (_ : ChartedSpace E Y₁)
@@ -120,10 +125,10 @@ def IsPurelyCosmetic (h : IsSolidTorusNeighborhood f Φ) (o : HomologicalOrienta
     F₁.IsOrientationCompatible o o₁ ∧ F₂.IsOrientationCompatible o o₂ ∧
       o₂.comap e.isOpenEmbedding = o₁
 
-/-- Two slopes `s₁`, `s₂` on the boundary torus of the exterior of a knot in a space `X` oriented
-by `o` are **chirally cosmetic** when there are Dehn fillings `Y₁`, `Y₂` of the exterior along them,
-oriented by orientations compatible with `o`, and a homeomorphism `Y₁ ≃ₜ Y₂` reversing these
-orientations (Kirby's problem 1.81). -/
+/-- Two slopes {lean}`s₁`, {lean}`s₂` on the boundary torus of the exterior of a knot in a space
+{lean}`X` oriented by {lean}`o` are *chirally cosmetic* when there are Dehn fillings $`Y_1`, $`Y_2`
+of the exterior along them, oriented by orientations compatible with {lean}`o`, and a homeomorphism
+$`Y_1 \simeq_t Y_2` reversing these orientations (Kirby's problem 1.81). -/
 def IsChirallyCosmetic (h : IsSolidTorusNeighborhood f Φ) (o : HomologicalOrientation X E d)
     (s₁ s₂ : Slope h.framedBoundaryTorus.H) : Prop :=
   ∃ (Y₁ Y₂ : Type) (_ : TopologicalSpace Y₁) (_ : T2Space Y₁) (_ : ChartedSpace E Y₁)
@@ -133,7 +138,7 @@ def IsChirallyCosmetic (h : IsSolidTorusNeighborhood f Φ) (o : HomologicalOrien
     F₁.IsOrientationCompatible o o₁ ∧ F₂.IsOrientationCompatible o o₂ ∧
       o₂.comap e.isOpenEmbedding = -o₁
 
-/-- Unfolding `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`. -/
+/-- Unfolding {name}`TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic`. -/
 theorem isPurelyCosmetic_iff (h : IsSolidTorusNeighborhood f Φ) (o : HomologicalOrientation X E d)
     (s₁ s₂ : Slope h.framedBoundaryTorus.H) :
     h.IsPurelyCosmetic o s₁ s₂ ↔
@@ -145,7 +150,7 @@ theorem isPurelyCosmetic_iff (h : IsSolidTorusNeighborhood f Φ) (o : Homologica
           o₂.comap e.isOpenEmbedding = o₁ :=
   Iff.rfl
 
-/-- Unfolding `TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`. -/
+/-- Unfolding {name}`TauCeti.IsSolidTorusNeighborhood.IsChirallyCosmetic`. -/
 theorem isChirallyCosmetic_iff (h : IsSolidTorusNeighborhood f Φ)
     (o : HomologicalOrientation X E d) (s₁ s₂ : Slope h.framedBoundaryTorus.H) :
     h.IsChirallyCosmetic o s₁ s₂ ↔
@@ -237,16 +242,16 @@ theorem isPurelyCosmetic_meridian (h : IsSolidTorusNeighborhood f Φ)
 
 end IsSolidTorusNeighborhood
 
-/-! ### Cosmetic surgeries on knots in `S³` -/
+/-! ### Cosmetic surgeries on knots in $`S^3` -/
 
-/-- **The cosmetic surgery conjecture** for knots in `S³` (Gordon; part (A) of Kirby's problem
-1.81): a knot `K : S¹ → S³` that is not smoothly ambient isotopic to the unknot has no purely
-cosmetic pair of distinct slopes, whatever its solid torus neighbourhood `Φ` and the orientation
-`o` of `S³`.
+/-- *The cosmetic surgery conjecture* for knots in $`S^3` (Gordon; part (A) of Kirby's problem
+1.81): a knot $`K : S^1 \to S^3` that is not smoothly ambient isotopic to the unknot has no purely
+cosmetic pair of distinct slopes, whatever its solid torus neighbourhood $`\Phi` and the orientation
+$`o` of $`S^3`.
 
-Hanselman's theorem (`TauCeti.HanselmanCosmeticSurgeryTheorem`) restricts the possible pairs to
-those of coefficients `{2, -2}` and `{1 / q, -1 / q}`; the conjecture itself is recorded, not
-proved. -/
+Hanselman's theorem ({forward}`TauCeti.HanselmanCosmeticSurgeryTheorem`) restricts the possible
+pairs to those of coefficients $`\{2, -2\}` and $`\{1 / q, -1 / q\}`; the conjecture itself is
+recorded, not proved. -/
 def CosmeticSurgeryConjecture : Prop :=
   ∀ (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (EuclideanSpace ℝ (Fin 3)) 3)
@@ -255,15 +260,17 @@ def CosmeticSurgeryConjecture : Prop :=
     (s₁ s₂ : Slope h.framedBoundaryTorus.H),
     ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot → h.IsPurelyCosmetic o s₁ s₂ → s₁ = s₂
 
-/-- **Ni and Wu's theorem on cosmetic surgeries**: if two distinct slopes on the exterior of a knot
-`K : S¹ → S³` that is not smoothly ambient isotopic to the unknot are purely cosmetic, then their
-coefficients in the preferred framing are `r` and `-r` for some rational number `r`, and writing
-`r = p / q` in lowest terms, `q² ≡ -1` modulo `p`.
+/-- *Ni and Wu's theorem on cosmetic surgeries*: if two distinct slopes on the exterior of a knot
+$`K : S^1 \to S^3` that is not smoothly ambient isotopic to the unknot are purely cosmetic, then
+their coefficients in the preferred framing are $`r` and $`-r` for some rational number $`r`, and
+writing $`r = p / q` in lowest terms, $`q^2 \equiv -1` modulo $`p`.
 
-The preferred framing is defined because the reduced integral homology of `S³` vanishes in degrees
-`1` and `2` (`TauCeti.isZero_reducedSingularHomologyFunctor_one_sphere_euclideanSpace_fin_four` and
-`TauCeti.isZero_reducedSingularHomologyFunctor_two_sphere_euclideanSpace_fin_four`). Hanselman's
-theorem implies it (`TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`). -/
+The preferred framing is defined because the reduced integral homology of $`S^3` vanishes in degrees
+$`1` and $`2`
+({name}`TauCeti.isZero_reducedSingularHomologyFunctor_one_sphere_euclideanSpace_fin_four` and
+{name}`TauCeti.isZero_reducedSingularHomologyFunctor_two_sphere_euclideanSpace_fin_four`).
+Hanselman's theorem implies it
+({forward}`TauCeti.HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem`). -/
 def NiWuCosmeticSurgeryTheorem : Prop :=
   ∀ (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (EuclideanSpace ℝ (Fin 3)) 3)
@@ -282,11 +289,11 @@ def NiWuCosmeticSurgeryTheorem : Prop :=
             ((-r : ℚ) : OnePoint ℚ) ∧
         (r.den : ℤ) ^ 2 ≡ -1 [ZMOD r.num]
 
-/-- **Hanselman's theorem on cosmetic surgeries**: if two distinct slopes on the exterior of a knot
-`K : S¹ → S³` that is not smoothly ambient isotopic to the unknot are purely cosmetic, then their
-coefficients in the preferred framing are `r` and `-r`, where `r = ±2` or `r = ±1 / q` for a
-positive integer `q`. Hanselman also shows that `K` has genus `2` in the first case, and bounds `q`
-in the second; genus is not available here, so these parts are not stated. -/
+/-- *Hanselman's theorem on cosmetic surgeries*: if two distinct slopes on the exterior of a knot
+$`K : S^1 \to S^3` that is not smoothly ambient isotopic to the unknot are purely cosmetic, then
+their coefficients in the preferred framing are $`r` and $`-r`, where $`r = \pm2` or $`r = \pm1 / q`
+for a positive integer $`q`. Hanselman also shows that $`K` has genus $`2` in the first case, and
+bounds $`q` in the second; genus is not available here, so these parts are not stated. -/
 def HanselmanCosmeticSurgeryTheorem : Prop :=
   ∀ (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (EuclideanSpace ℝ (Fin 3)) 3)
@@ -305,11 +312,12 @@ def HanselmanCosmeticSurgeryTheorem : Prop :=
             ((-r : ℚ) : OnePoint ℚ) ∧
         (|r| = 2 ∨ ∃ q : ℕ, 0 < q ∧ |r| = (q : ℚ)⁻¹)
 
-/-- **Mathieu's chirally cosmetic surgeries on the trefoil**: on the exterior of the right-handed
-trefoil, for every solid torus neighbourhood `Φ` and orientation `o` of `S³`, either the slopes
-with coefficients `9` and `9 / 2` or those with coefficients `-9` and `-9 / 2` in the preferred
-framing are chirally cosmetic. Which pair holds depends on whether `Φ` preserves orientation: the
-pair `-9`, `-9 / 2` gives the coefficients of the same two surgeries for the mirrored framing.
+/-- *Mathieu's chirally cosmetic surgeries on the trefoil*: on the exterior of the right-handed
+trefoil, for every solid torus neighbourhood $`\Phi` and orientation $`o` of $`S^3`, either the
+slopes with coefficients $`9` and $`9 / 2` or those with coefficients $`-9` and $`-9 / 2` in the
+preferred framing are chirally cosmetic. Which pair holds depends on whether $`\Phi` preserves
+orientation: the pair $`-9`, $`-9 / 2` gives the coefficients of the same two surgeries for the
+mirrored framing.
 
 The two coefficients are distinct and not opposite, so these slopes are not identified by any
 symmetry of the knot exterior. -/
@@ -338,7 +346,7 @@ def MathieuChirallyCosmeticTheorem : Prop :=
             ((-9 / 2 : ℚ) : OnePoint ℚ))
 
 /-- Applying the cosmetic surgery conjecture: purely cosmetic slopes on the exterior of a knot in
-`S³` that is not smoothly ambient isotopic to the unknot are equal. -/
+$`S^3` that is not smoothly ambient isotopic to the unknot are equal. -/
 theorem CosmeticSurgeryConjecture.eq_of_isPurelyCosmetic (hC : CosmeticSurgeryConjecture)
     {o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (EuclideanSpace ℝ (Fin 3)) 3}
@@ -363,9 +371,9 @@ variable {o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
 include h₁ h₂
 
 /-- Applying Ni and Wu's theorem: distinct purely cosmetic slopes on the exterior of a knot in
-`S³` that is not smoothly ambient isotopic to the unknot have opposite coefficients `r`, `-r` in
-the preferred framing, defined from any proofs that the reduced integral homology of `S³`
-vanishes in degrees `1` and `2`, and `q² ≡ -1` modulo `p` for `r = p / q` in lowest terms. -/
+$`S^3` that is not smoothly ambient isotopic to the unknot have opposite coefficients $`r`, $`-r` in
+the preferred framing, defined from any proofs that the reduced integral homology of $`S^3` vanishes
+in degrees $`1` and $`2`, and $`q^2 \equiv -1` modulo $`p` for $`r = p / q` in lowest terms. -/
 theorem NiWuCosmeticSurgeryTheorem.exists_value_eq_neg (hNW : NiWuCosmeticSurgeryTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot) (hc : h.IsPurelyCosmetic o s₁ s₂)
     (hne : s₁ ≠ s₂) :
@@ -375,8 +383,8 @@ theorem NiWuCosmeticSurgeryTheorem.exists_value_eq_neg (hNW : NiWuCosmeticSurger
   hNW o K Φ h s₁ s₂ hK hc hne
 
 /-- Applying Hanselman's theorem: distinct purely cosmetic slopes on the exterior of a knot in
-`S³` that is not smoothly ambient isotopic to the unknot have opposite coefficients `r`, `-r` in
-the preferred framing, with `r = ±2` or `r = ±1 / q` for a positive integer `q`. -/
+$`S^3` that is not smoothly ambient isotopic to the unknot have opposite coefficients $`r`, $`-r` in
+the preferred framing, with $`r = \pm2` or $`r = \pm1 / q` for a positive integer $`q`. -/
 theorem HanselmanCosmeticSurgeryTheorem.exists_value_eq_neg
     (hH : HanselmanCosmeticSurgeryTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot) (hc : h.IsPurelyCosmetic o s₁ s₂)
@@ -389,7 +397,7 @@ theorem HanselmanCosmeticSurgeryTheorem.exists_value_eq_neg
 end Applications
 
 /-- Applying Mathieu's theorem: on the exterior of the right-handed trefoil, the slopes with
-coefficients `9` and `9 / 2`, or those with coefficients `-9` and `-9 / 2`, in the preferred
+coefficients $`9` and $`9 / 2`, or those with coefficients $`-9` and $`-9 / 2`, in the preferred
 framing are chirally cosmetic. -/
 theorem MathieuChirallyCosmeticTheorem.isChirallyCosmetic (hM : MathieuChirallyCosmeticTheorem)
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
@@ -413,7 +421,7 @@ theorem CosmeticSurgeryConjecture.hanselmanCosmeticSurgeryTheorem
   fun o K Φ h s₁ s₂ hK hc hne ↦ absurd (hC o K Φ h s₁ s₂ hK hc) hne
 
 /-- Hanselman's theorem implies the two parts of Ni and Wu's theorem stated here: the coefficients
-`±2` and `±1 / q` of a purely cosmetic pair satisfy `q² ≡ -1` modulo `p`. -/
+$`\pm2` and $`\pm1 / q` of a purely cosmetic pair satisfy $`q^2 \equiv -1` modulo $`p`. -/
 theorem HanselmanCosmeticSurgeryTheorem.niWuCosmeticSurgeryTheorem
     (hH : HanselmanCosmeticSurgeryTheorem) : NiWuCosmeticSurgeryTheorem := by
   intro o K Φ h s₁ s₂ hK hc hne

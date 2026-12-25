@@ -7,18 +7,21 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Grading
 public import TauCeti.LowDimTopology.Heegaard.LensSpace.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maslov gradings on the genus-one diagrams of lens spaces
 
-On the genus-one diagram `TauCeti.HeegaardRegionSystem.lensSpace p q r` of `L(p, q)` a domain
-joins only a generator to itself, and is then a multiple of the whole surface. So every function
-of the generators is a Maslov grading.
+On the genus-one diagram {name}`TauCeti.HeegaardRegionSystem.lensSpace` with parameters $`p`, $`q`,
+$`r` of $`L(p, q)` a domain joins only a generator to itself, and is then a multiple of the whole
+surface. So every function of the generators is a Maslov grading.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isMaslovGrading_lensSpace`: every function of the generators of
-  the genus-one diagram of `L(p, q)` is a Maslov grading.
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_lensSpace`: every function of the
+  generators of the genus-one diagram of $`L(p, q)` is a Maslov grading.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace HeegaardRegionSystem
 
 variable {p : ℕ} [NeZero p] {q : (ZMod p)ˣ} {r : ZMod p}
 
-/-- On the genus-one diagram of `L(p, q)` **every function of the generators is a Maslov
-grading**: a domain joins only a generator to itself, and is then a multiple `m Σ` of the whole
-surface, with `μ(m Σ) = 2 m = 2 n_z(m Σ)`. -/
+/-- On the genus-one diagram of $`L(p, q)` *every function of the generators is a Maslov
+grading*: a domain joins only a generator to itself, and is then a multiple $`m \Sigma` of the whole
+surface, with $`\mu(m \Sigma) = 2 m = 2 n_z(m \Sigma)`. -/
 theorem isMaslovGrading_lensSpace (gr : (lensSpace p q r).Generator → ℚ) :
     (lensSpace p q r).IsMaslovGrading 1 gr where
   sub_eq {x y D} hD := by

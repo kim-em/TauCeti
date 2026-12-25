@@ -9,73 +9,85 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.LowDimTopology.Heegaard.Domain
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class `ε(x, y)` of a pair of generators
+# The class $`\varepsilon(x, y)` of a pair of generators
 
-Let `(Σ, α, β, z)` be a pointed Heegaard diagram of a closed `3`-manifold `Y`, with generators
-`x`, `y`. Ozsváth and Szabó attach to them a class `ε(x, y) ∈ H₁(Y; ℤ)`: join the points of `x`
-to those of `y` by paths in the `α`-curves, join the points of `y` back to those of `x` by paths
-in the `β`-curves, and take the class of the resulting loop in
-`H₁(Σ) / ⟨[α₁], …, [β₁], …⟩ ≅ H₁(Y)`. Changing the paths changes the loop by whole curves, so
-the class is well defined. It vanishes exactly when some domain connects `x` to `y`, and
-`s_z(x) - s_z(y)` is the Poincaré dual of `ε(x, y)` (Ozsváth–Szabó, Lemma 2.19). So `ε` sorts
-the generators into the spin^c summands of the Heegaard Floer chain complex, and the differential
-only counts disks between generators in the same summand.
+Let $`(\Sigma, \alpha, \beta, z)` be a pointed Heegaard diagram of a closed $`3`-manifold $`Y`, with
+generators $`x`, $`y`. Ozsváth and Szabó attach to them a class
+$`\varepsilon(x, y) \in H_1(Y; \mathbb{Z})`: join the points of $`x` to those of $`y` by paths in
+the $`\alpha`-curves, join the points of $`y` back to those of $`x` by paths in the $`\beta`-curves,
+and take the class of the resulting loop in
+$`H_1(\Sigma) / \langle[\alpha_1], \ldots, [\beta_1], \ldots\rangle \cong H_1(Y)`. Changing the
+paths changes the loop by whole curves, so the class is well defined. It vanishes exactly when some
+domain connects $`x` to $`y`, and $`s_z(x) - s_z(y)` is the Poincaré dual of $`\varepsilon(x, y)`
+(Ozsváth–Szabó, Lemma 2.19). So $`\varepsilon` sorts the generators into the spin^c summands of the
+Heegaard Floer chain complex, and the differential only counts disks between generators in the same
+summand.
 
-This file develops `ε` for the incidence data `TauCeti.HeegaardRegionSystem`. A `1`-chain on
-`α ∪ β` is a pair of integer functions on intersection points: a coefficient on the `α`-arc and
-one on the `β`-arc starting at each point. The class `ε(x, y)` lives in
-`TauCeti.HeegaardRegionSystem.CurveHomology`, the group of `1`-cycles of `α ∪ β` modulo
-boundaries of domains and the cycles supported on whole curves. For the incidence data of an
-actual diagram in which every attaching curve meets the other family, so that the arcs cover
-`α ∪ β`, the boundaries of domains are exactly the cycles of `α ∪ β` that bound in `Σ`,
-so this group is the image of `H₁(α ∪ β)` in `H₁(Σ) / ⟨[αᵢ], [βⱼ]⟩ ≅ H₁(Y)` and embeds in
-`H₁(Y)`; that identification is geometric and is not formalized here. The embedding need not be
-onto: for the genus-one diagram of `S¹ × S²` in
-`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere`, the core of the annulus is not homologous
-to a cycle in `α ∪ β`, and the group is trivial although `H₁(S¹ × S²) = ℤ`. Since `ε(x, y)` is
-the class of a cycle in `α ∪ β`, nothing is lost for it.
+This file develops $`\varepsilon` for the incidence data {name}`TauCeti.HeegaardRegionSystem`. A
+$`1`-chain on $`\alpha \cup \beta` is a pair of integer functions on intersection points: a
+coefficient on the $`\alpha`-arc and one on the $`\beta`-arc starting at each point. The class
+$`\varepsilon(x, y)` lives in {forward}`TauCeti.HeegaardRegionSystem.CurveHomology`, the group of
+$`1`-cycles of $`\alpha \cup \beta` modulo boundaries of domains and the cycles supported on whole
+curves. For the incidence data of an actual diagram in which every attaching curve meets the other
+family, so that the arcs cover $`\alpha \cup \beta`, the boundaries of domains are exactly the
+cycles of $`\alpha \cup \beta` that bound in $`\Sigma`, so this group is the image of
+$`H_1(\alpha \cup \beta)` in $`H_1(\Sigma) / \langle[\alpha_i], [\beta_j]\rangle \cong H_1(Y)` and
+embeds in $`H_1(Y)`; that identification is geometric and is not formalized here. The embedding need
+not be onto: for the genus-one diagram of $`S^1 \times S^2` in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere`, the core of the annulus is not
+homologous to a cycle in $`\alpha \cup \beta`, and the group is trivial although
+$`H_1(S^1 \times S^2) = \mathbb{Z}`. Since $`\varepsilon(x, y)` is the class of a cycle in
+$`\alpha \cup \beta`, nothing is lost for it.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.arcBoundary`: the boundary of a `1`-chain on `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.domainBoundary`: the boundary of a domain, as a `1`-chain.
-* `TauCeti.HeegaardRegionSystem.arcCycles`: the `1`-cycles of `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.curveCycles`: the `1`-chains that are combinations of whole
-  `α`- and `β`-curves.
-* `TauCeti.HeegaardRegionSystem.arcRelations`: boundaries of domains plus whole curves.
-* `TauCeti.HeegaardRegionSystem.inlChain`: old `1`-chains, extended by zero on the new arcs of
-  a diagram whose intersection points are the old ones plus new ones.
-* `TauCeti.HeegaardRegionSystem.CurveHomology`: the `1`-cycles modulo `arcRelations`, with
-  its class map `CurveHomology.mk` and universal property `CurveHomology.lift`.
-* `TauCeti.HeegaardRegionSystem.CurveHomology.map`: the homomorphism of curve homology groups
-  induced by a map of `1`-chains preserving cycles and relations.
-* `TauCeti.HeegaardRegionSystem.CurveHomology.mapEquiv`: the identification of curve homology
-  groups induced by an identification of `1`-chains matching cycles and relations.
-* `TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`: the identification of curve homology
-  groups by extension by zero, for a diagram with new intersection points whose new cycles are
-  old ones up to relations.
-* `TauCeti.HeegaardRegionSystem.IsConnectingChain`: a `1`-chain made of paths from `x` to `y`
-  along `α` and from `y` to `x` along `β`.
-* `TauCeti.HeegaardRegionSystem.epsilon`: the class `ε(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.arcBoundary`: the boundary of a $`1`-chain on
+  $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.domainBoundary`: the boundary of a domain, as a $`1`-chain.
+* {forward}`TauCeti.HeegaardRegionSystem.arcCycles`: the $`1`-cycles of $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.curveCycles`: the $`1`-chains that are combinations of
+  whole $`\alpha`- and $`\beta`-curves.
+* {forward}`TauCeti.HeegaardRegionSystem.arcRelations`: boundaries of domains plus whole curves.
+* {forward}`TauCeti.HeegaardRegionSystem.inlChain`: old $`1`-chains, extended by zero on the new
+  arcs of a diagram whose intersection points are the old ones plus new ones.
+* {forward}`TauCeti.HeegaardRegionSystem.CurveHomology`: the $`1`-cycles modulo
+  {forward (full := TauCeti.HeegaardRegionSystem.arcRelations)}`arcRelations`, with its class map
+  {forward (full := TauCeti.HeegaardRegionSystem.CurveHomology.mk)}`CurveHomology.mk` and universal
+  property {forward (full := TauCeti.HeegaardRegionSystem.CurveHomology.lift)}`CurveHomology.lift`.
+* {forward}`TauCeti.HeegaardRegionSystem.CurveHomology.map`: the homomorphism of curve homology
+  groups induced by a map of $`1`-chains preserving cycles and relations.
+* {forward}`TauCeti.HeegaardRegionSystem.CurveHomology.mapEquiv`: the identification of curve
+  homology groups induced by an identification of $`1`-chains matching cycles and relations.
+* {forward}`TauCeti.HeegaardRegionSystem.CurveHomology.inlEquiv`: the identification of curve
+  homology groups by extension by zero, for a diagram with new intersection points whose new cycles
+  are old ones up to relations.
+* {forward}`TauCeti.HeegaardRegionSystem.IsConnectingChain`: a $`1`-chain made of paths from $`x` to
+  $`y` along $`\alpha` and from $`y` to $`x` along $`\beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon`: the class $`\varepsilon(x, y)`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.exists_isConnectingChain`: any two generators are joined by a
-  connecting chain.
-* `TauCeti.HeegaardRegionSystem.IsConnectingChain.epsilon_eq`: `ε(x, y)` is the class of every
-  connecting chain.
-* `TauCeti.HeegaardRegionSystem.epsilon_add_epsilon`: `ε(x, y) + ε(y, w) = ε(x, w)`.
-* `TauCeti.HeegaardRegionSystem.epsilon_eq_zero_iff`: `ε(x, y) = 0` exactly when some domain
-  connects `x` to `y`.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_isConnectingChain`: any two generators are joined by
+  a connecting chain.
+* {forward}`TauCeti.HeegaardRegionSystem.IsConnectingChain.epsilon_eq`: $`\varepsilon(x, y)` is the
+  class of every connecting chain.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_add_epsilon`:
+  $`\varepsilon(x, y) + \varepsilon(y, w) = \varepsilon(x, w)`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_eq_zero_iff`: $`\varepsilon(x, y) = 0` exactly when
+  some domain connects $`x` to $`y`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4: Definition 2.11 of `ε(x, y)`,
-  Proposition 2.15 (`π₂(x, y)` is nonempty exactly when `ε(x, y) = 0`) and Lemma 2.19.
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4: Definition 2.11 of
+  $`\varepsilon(x, y)`, Proposition 2.15 ($`\pi_2(x, y)` is nonempty exactly when
+  $`\varepsilon(x, y) = 0`) and Lemma 2.19.
 -/
 
 public section
@@ -91,7 +103,8 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Chains
 
-/-- The boundary of a `1`-chain on `α ∪ β`, given as its `α`-part and its `β`-part. -/
+/-- The boundary of a $`1`-chain on $`\alpha \cup \beta`, given as its $`\alpha`-part and its
+$`\beta`-part. -/
 def arcBoundary : (Point → ℤ) × (Point → ℤ) →+ (Point → ℤ) :=
   H.alphaArcBoundary.coprod H.betaArcBoundary
 
@@ -100,8 +113,8 @@ theorem arcBoundary_apply (c : (Point → ℤ) × (Point → ℤ)) :
     H.arcBoundary c = H.alphaArcBoundary c.1 + H.betaArcBoundary c.2 :=
   (rfl)
 
-/-- The boundary of a domain as a `1`-chain on `α ∪ β`: its `α`-part `∂D ∩ α` and its `β`-part
-`∂D ∩ β`. -/
+/-- The boundary of a domain as a $`1`-chain on $`\alpha \cup \beta`: its $`\alpha`-part
+$`\partial D \cap \alpha` and its $`\beta`-part $`\partial D \cap \beta`. -/
 def domainBoundary : (Region → ℤ) →+ (Point → ℤ) × (Point → ℤ) :=
   H.alphaBoundary.prod H.betaBoundary
 
@@ -114,7 +127,7 @@ theorem domainBoundary_apply (D : Region → ℤ) :
 theorem arcBoundary_domainBoundary (D : Region → ℤ) : H.arcBoundary (H.domainBoundary D) = 0 :=
   by simpa using H.boundary_boundary_eq_zero D
 
-/-- The `1`-cycles of `α ∪ β`. -/
+/-- The $`1`-cycles of $`\alpha \cup \beta`. -/
 def arcCycles : AddSubgroup ((Point → ℤ) × (Point → ℤ)) :=
   H.arcBoundary.ker
 
@@ -124,13 +137,13 @@ theorem mem_arcCycles_iff {c : (Point → ℤ) × (Point → ℤ)} :
     c ∈ H.arcCycles ↔ H.alphaArcBoundary c.1 + H.betaArcBoundary c.2 = 0 := by
   simp [arcCycles]
 
-/-- The `1`-chains that are combinations `∑ aᵢ αᵢ + ∑ bⱼ βⱼ` of whole curves, that is, whose
-`α`- and `β`-parts are both cycles. -/
+/-- The $`1`-chains that are combinations $`\sum a_i \alpha_i + \sum b_j \beta_j` of whole curves,
+that is, whose $`\alpha`- and $`\beta`-parts are both cycles. -/
 def curveCycles : AddSubgroup ((Point → ℤ) × (Point → ℤ)) :=
   H.alphaArcBoundary.ker.prod H.betaArcBoundary.ker
 
 variable {H} in
-/-- A `1`-chain is a combination of whole curves exactly when its `α`- and `β`-parts are
+/-- A $`1`-chain is a combination of whole curves exactly when its $`\alpha`- and $`\beta`-parts are
 cycles. -/
 @[simp]
 theorem mem_curveCycles_iff {c : (Point → ℤ) × (Point → ℤ)} :
@@ -138,20 +151,20 @@ theorem mem_curveCycles_iff {c : (Point → ℤ) × (Point → ℤ)} :
   Iff.rfl
 
 variable {H} in
-/-- A `1`-chain is a combination of whole curves exactly when its `α`-part is constant along
-each `α`-curve and its `β`-part is constant along each `β`-curve. -/
+/-- A $`1`-chain is a combination of whole curves exactly when its $`\alpha`-part is constant along
+each $`\alpha`-curve and its $`\beta`-part is constant along each $`\beta`-curve. -/
 theorem mem_curveCycles_iff_exists {c : (Point → ℤ) × (Point → ℤ)} :
     c ∈ H.curveCycles ↔ (∃ a : Fin n → ℤ, ∀ p, c.1 p = a (H.alpha p)) ∧
       ∃ b : Fin n → ℤ, ∀ p, c.2 p = b (H.beta p) := by
   rw [mem_curveCycles_iff, alphaArcBoundary_eq_zero_iff, betaArcBoundary_eq_zero_iff]
 
-/-- The relations defining `CurveHomology`: boundaries of domains plus combinations of whole
-curves. -/
+/-- The relations defining {forward}`CurveHomology`: boundaries of domains plus combinations of
+whole curves. -/
 def arcRelations : AddSubgroup ((Point → ℤ) × (Point → ℤ)) :=
   H.domainBoundary.range ⊔ H.curveCycles
 
 variable {H} in
-/-- A `1`-chain is a relation exactly when it differs from the boundary of some domain by a
+/-- A $`1`-chain is a relation exactly when it differs from the boundary of some domain by a
 combination of whole curves. -/
 theorem mem_arcRelations_iff {c : (Point → ℤ) × (Point → ℤ)} :
     c ∈ H.arcRelations ↔ ∃ D, c - H.domainBoundary D ∈ H.curveCycles := by
@@ -183,21 +196,21 @@ theorem arcRelations_le_arcCycles : H.arcRelations ≤ H.arcCycles := by
 theorem domainBoundary_mem_arcCycles (D : Region → ℤ) : H.domainBoundary D ∈ H.arcCycles :=
   H.arcBoundary_domainBoundary D
 
-/-- The `1`-chain running once around every `α`-curve is a cycle. -/
+/-- The $`1`-chain running once around every $`\alpha`-curve is a cycle. -/
 theorem one_zero_mem_arcCycles : ((1, 0) : (Point → ℤ) × (Point → ℤ)) ∈ H.arcCycles :=
   H.arcRelations_le_arcCycles <| H.curveCycles_le_arcRelations <|
     mem_curveCycles_iff_exists.mpr ⟨⟨1, fun _ ↦ rfl⟩, ⟨0, fun _ ↦ rfl⟩⟩
 
-/-- The `1`-chain running once around every `β`-curve is a cycle. -/
+/-- The $`1`-chain running once around every $`\beta`-curve is a cycle. -/
 theorem zero_one_mem_arcCycles : ((0, 1) : (Point → ℤ) × (Point → ℤ)) ∈ H.arcCycles :=
   H.arcRelations_le_arcCycles <| H.curveCycles_le_arcRelations <|
     mem_curveCycles_iff_exists.mpr ⟨⟨0, fun _ ↦ rfl⟩, ⟨1, fun _ ↦ rfl⟩⟩
 
-/-- **Old `1`-chains in a diagram with new arcs.** When a move keeps the old intersection points
-as `Sum.inl` and adds new ones indexed by `ι`, a `1`-chain on `α ∪ β`, given by its coefficients
-on the `α`-arcs and on the `β`-arcs indexed by their starting points, becomes the chain with the
-same coefficients on the old arcs and zero on the new arcs. Stabilization and adding a basepoint
-both use it. -/
+/-- *Old $`1`-chains in a diagram with new arcs.* When a move keeps the old intersection points as
+{name}`Sum.inl` and adds new ones indexed by {lean}`ι`, a $`1`-chain on $`\alpha \cup \beta`, given
+by its coefficients on the $`\alpha`-arcs and on the $`\beta`-arcs indexed by their starting points,
+becomes the chain with the same coefficients on the old arcs and zero on the new arcs. Stabilization
+and adding a basepoint both use it. -/
 def inlChain {ι : Type*} :
     (Point → ℤ) × (Point → ℤ) →+ (Point ⊕ ι → ℤ) × (Point ⊕ ι → ℤ) where
   toFun c := (Sum.elim c.1 0, Sum.elim c.2 0)
@@ -220,21 +233,22 @@ end Chains
 
 section CurveHomology
 
-/-- The `1`-cycles of `α ∪ β` modulo boundaries of domains and combinations of whole curves.
-For the incidence data of a pointed Heegaard diagram of `Y` whose arcs cover `α ∪ β`, this is
-the image of `H₁(α ∪ β)` in `H₁(Σ) / ⟨[αᵢ], [βⱼ]⟩ ≅ H₁(Y; ℤ)`, the group in which the classes
-`ε(x, y)` live. -/
+/-- The $`1`-cycles of $`\alpha \cup \beta` modulo boundaries of domains and combinations of whole
+curves. For the incidence data of a pointed Heegaard diagram of $`Y` whose arcs cover
+$`\alpha \cup \beta`, this is the image of $`H_1(\alpha \cup \beta)` in
+$`H_1(\Sigma) / \langle[\alpha_i], [\beta_j]\rangle \cong H_1(Y; \mathbb{Z})`, the group in which
+the classes $`\varepsilon(x, y)` live. -/
 def CurveHomology : Type u :=
   H.arcCycles ⧸ H.arcRelations.addSubgroupOf H.arcCycles
 
 instance : AddCommGroup H.CurveHomology :=
   inferInstanceAs (AddCommGroup (H.arcCycles ⧸ H.arcRelations.addSubgroupOf H.arcCycles))
 
-/-- The class of a `1`-cycle of `α ∪ β` in `CurveHomology`. -/
+/-- The class of a $`1`-cycle of $`\alpha \cup \beta` in {name}`CurveHomology`. -/
 def CurveHomology.mk : H.arcCycles →+ H.CurveHomology :=
   QuotientAddGroup.mk' _
 
-/-- Every element of `CurveHomology` is the class of a cycle. -/
+/-- Every element of {name}`CurveHomology` is the class of a cycle. -/
 theorem CurveHomology.mk_surjective : Function.Surjective (CurveHomology.mk H) :=
   QuotientAddGroup.mk'_surjective _
 
@@ -251,15 +265,15 @@ theorem CurveHomology.mk_eq_mk_iff {c d : H.arcCycles} :
       (c - d : (Point → ℤ) × (Point → ℤ)) ∈ H.arcRelations := by
   rw [← sub_eq_zero, ← map_sub, mk_eq_zero_iff, AddSubgroup.coe_sub]
 
-/-- Two additive homomorphisms out of `CurveHomology` agree once they agree on classes of
+/-- Two additive homomorphisms out of {name}`CurveHomology` agree once they agree on classes of
 cycles. -/
 @[ext]
 theorem CurveHomology.hom_ext {A : Type*} [AddMonoid A] {f g : H.CurveHomology →+ A}
     (h : f.comp (CurveHomology.mk H) = g.comp (CurveHomology.mk H)) : f = g :=
   QuotientAddGroup.addMonoidHom_ext _ h
 
-/-- An additive homomorphism on `1`-cycles that vanishes on the relations descends to
-`CurveHomology`. -/
+/-- An additive homomorphism on $`1`-cycles that vanishes on the relations descends to
+{name}`CurveHomology`. -/
 def CurveHomology.lift {A : Type*} [AddMonoid A] (f : H.arcCycles →+ A)
     (hf : ∀ c : H.arcCycles, (c : (Point → ℤ) × (Point → ℤ)) ∈ H.arcRelations → f c = 0) :
     H.CurveHomology →+ A :=
@@ -279,7 +293,7 @@ variable {n' : ℕ} {Point' : Type*} {Region' : Type*} {Basepoint' : Type*}
   (hcyc : ∀ c ∈ H.arcCycles, f c ∈ H'.arcCycles)
   (hrel : ∀ c ∈ H.arcRelations, f c ∈ H'.arcRelations)
 
-/-- A homomorphism of `1`-chains carrying cycles to cycles and relations to relations, such as
+/-- A homomorphism of $`1`-chains carrying cycles to cycles and relations to relations, such as
 the map of chains induced by a move of diagrams, induces a homomorphism of curve homology
 groups. -/
 def CurveHomology.map : H.CurveHomology →+ H'.CurveHomology :=
@@ -315,7 +329,7 @@ variable {n' : ℕ} {Point' : Type*} {Region' : Type*} {Basepoint' : Type*}
   (hcyc : ∀ c, f c ∈ H'.arcCycles ↔ c ∈ H.arcCycles)
   (hrel : ∀ c, f c ∈ H'.arcRelations ↔ c ∈ H.arcRelations)
 
-/-- An identification of `1`-chains matching the cycles and the relations of two diagrams, such as
+/-- An identification of $`1`-chains matching the cycles and the relations of two diagrams, such as
 the reading of chains after reversing the orientations of some curves, induces an identification
 of their curve homology groups. -/
 def CurveHomology.mapEquiv : H.CurveHomology ≃+ H'.CurveHomology where
@@ -355,13 +369,13 @@ variable {ι : Type*} {n' : ℕ} {Region' : Type*} {Basepoint' : Type*}
   (hres : ∀ e ∈ H'.arcCycles, (e.1 ∘ Sum.inl, e.2 ∘ Sum.inl) ∈ H.arcCycles)
   (hsub : ∀ e ∈ H'.arcCycles, e - inlChain (e.1 ∘ Sum.inl, e.2 ∘ Sum.inl) ∈ H'.arcRelations)
 
-/-- **Extension by zero identifies curve homology groups.** Let `H'` be a diagram whose
-intersection points are those of `H` (as `Sum.inl`) plus new ones indexed by `ι`. If extending
-old chains by zero (`TauCeti.HeegaardRegionSystem.inlChain`) carries cycles to cycles and carries
-and reflects relations, every cycle of `H'` restricts on the old arcs to a cycle of `H`, and
-every cycle of `H'` differs from the extension of its restriction by a relation, then extension
-by zero identifies the two curve homology groups. Adding a basepoint and stabilization are of
-this form. -/
+/-- *Extension by zero identifies curve homology groups.* Let {lean}`H'` be a diagram whose
+intersection points are those of {lean}`H` (as {name}`Sum.inl`) plus new ones indexed by {lean}`ι`.
+If extending old chains by zero ({name}`TauCeti.HeegaardRegionSystem.inlChain`) carries cycles to
+cycles and carries and reflects relations, every cycle of {lean}`H'` restricts on the old arcs to a
+cycle of {lean}`H`, and every cycle of {lean}`H'` differs from the extension of its restriction by a
+relation, then extension by zero identifies the two curve homology groups. Adding a basepoint and
+stabilization are of this form. -/
 noncomputable def CurveHomology.inlEquiv : H.CurveHomology ≃+ H'.CurveHomology :=
   AddEquiv.ofBijective
     (CurveHomology.map H H' inlChain hcyc fun c hc => (hrel c).mpr hc)
@@ -396,15 +410,15 @@ section ConnectingChain
 
 variable {H}
 
-/-- `c` connects the generator `x` to the generator `y`: its `α`-part is a `1`-chain on the
-`α`-arcs with boundary `y - x` and its `β`-part a `1`-chain on the `β`-arcs with boundary
-`x - y`. Concretely, `c` runs from the points of `x` to those of `y` along the `α`-curves and
-back along the `β`-curves. -/
+/-- {lean}`c` connects the generator {lean}`x` to the generator {lean}`y`: its $`\alpha`-part is a
+$`1`-chain on the $`\alpha`-arcs with boundary $`y - x` and its $`\beta`-part a $`1`-chain on the
+$`\beta`-arcs with boundary $`x - y`. Concretely, {lean}`c` runs from the points of {lean}`x` to
+those of {lean}`y` along the $`\alpha`-curves and back along the $`\beta`-curves. -/
 def IsConnectingChain (x y : H.Generator) (c : (Point → ℤ) × (Point → ℤ)) : Prop :=
   H.alphaArcBoundary c.1 = H.generatorChain y - H.generatorChain x ∧
     H.betaArcBoundary c.2 = H.generatorChain x - H.generatorChain y
 
-/-- Unfolding `IsConnectingChain` into its two boundary conditions. -/
+/-- Unfolding {name}`IsConnectingChain` into its two boundary conditions. -/
 @[simp]
 theorem isConnectingChain_iff {x y : H.Generator} {c : (Point → ℤ) × (Point → ℤ)} :
     H.IsConnectingChain x y c ↔
@@ -412,7 +426,7 @@ theorem isConnectingChain_iff {x y : H.Generator} {c : (Point → ℤ) × (Point
         H.betaArcBoundary c.2 = H.generatorChain x - H.generatorChain y :=
   Iff.rfl
 
-/-- The boundary of a domain connects `x` to `y` exactly when the domain does. -/
+/-- The boundary of a domain connects {lean}`x` to {lean}`y` exactly when the domain does. -/
 theorem isConnectingChain_domainBoundary_iff {x y : H.Generator} {D : Region → ℤ} :
     H.IsConnectingChain x y (H.domainBoundary D) ↔ H.IsDomainBetween x y D := by
   rw [isConnectingChain_iff, isDomainBetween_iff, domainBoundary_apply]
@@ -432,25 +446,25 @@ variable {x y w : H.Generator} {c d : (Point → ℤ) × (Point → ℤ)}
 theorem mem_arcCycles (hc : H.IsConnectingChain x y c) : c ∈ H.arcCycles := by
   simp [hc.1, hc.2]
 
-/-- Concatenating a chain from `x` to `y` with one from `y` to `w` gives a chain from `x` to
-`w`. -/
+/-- Concatenating a chain from {lean}`x` to {lean}`y` with one from {lean}`y` to {lean}`w` gives a
+chain from {lean}`x` to {lean}`w`. -/
 theorem add (hc : H.IsConnectingChain x y c) (hd : H.IsConnectingChain y w d) :
     H.IsConnectingChain x w (c + d) := by
   refine ⟨?_, ?_⟩ <;> simp only [Prod.fst_add, Prod.snd_add, map_add, hc.1, hc.2, hd.1, hd.2] <;>
     abel
 
-/-- Reversing a chain from `x` to `y` gives a chain from `y` to `x`. -/
+/-- Reversing a chain from {lean}`x` to {lean}`y` gives a chain from {lean}`y` to {lean}`x`. -/
 theorem neg (hc : H.IsConnectingChain x y c) : H.IsConnectingChain y x (-c) := by
   refine ⟨?_, ?_⟩ <;> simp only [Prod.fst_neg, Prod.snd_neg, map_neg, hc.1, hc.2, neg_sub]
 
-/-- Two chains connecting `x` to `y` differ by a combination of whole curves. -/
+/-- Two chains connecting {lean}`x` to {lean}`y` differ by a combination of whole curves. -/
 theorem sub_mem_curveCycles (hc : H.IsConnectingChain x y c) (hd : H.IsConnectingChain x y d) :
     c - d ∈ H.curveCycles := by
   rw [mem_curveCycles_iff]
   simp [hc.1, hc.2, hd.1, hd.2]
 
-/-- A domain whose boundary differs from a chain connecting `x` to `y` by a combination of whole
-curves connects `x` to `y`. -/
+/-- A domain whose boundary differs from a chain connecting {lean}`x` to {lean}`y` by a combination
+of whole curves connects {lean}`x` to {lean}`y`. -/
 theorem isDomainBetween_of_sub_mem_curveCycles (hc : H.IsConnectingChain x y c)
     {D : Region → ℤ} (h : c - H.domainBoundary D ∈ H.curveCycles) : H.IsDomainBetween x y D := by
   rw [mem_curveCycles_iff] at h
@@ -483,27 +497,28 @@ end ConnectingChain
 
 section Epsilon
 
-/-- The class `ε(x, y)` of Ozsváth and Szabó: the class in `CurveHomology` of any chain
-connecting `x` to `y` (see `IsConnectingChain.epsilon_eq`). -/
+/-- The class $`\varepsilon(x, y)` of Ozsváth and Szabó: the class in {name}`CurveHomology` of any
+chain connecting {lean}`x` to {lean}`y` (see {forward}`IsConnectingChain.epsilon_eq`). -/
 noncomputable def epsilon (x y : H.Generator) : H.CurveHomology :=
   CurveHomology.mk H ⟨_, (H.exists_isConnectingChain x y).choose_spec.mem_arcCycles⟩
 
 variable {H} {x y w : H.Generator}
 
-/-- `ε(x, y)` is the class of every chain connecting `x` to `y`. -/
+/-- $`\varepsilon(x, y)` is the class of every chain connecting {lean}`x` to {lean}`y`. -/
 theorem IsConnectingChain.epsilon_eq {c : (Point → ℤ) × (Point → ℤ)}
     (hc : H.IsConnectingChain x y c) : H.epsilon x y = CurveHomology.mk H ⟨c, hc.mem_arcCycles⟩ :=
   (CurveHomology.mk_eq_mk_iff H).mpr <| H.curveCycles_le_arcRelations <|
     (H.exists_isConnectingChain x y).choose_spec.sub_mem_curveCycles hc
 
-/-- `ε(x, x) = 0`. -/
+/-- $`\varepsilon(x, x) = 0`. -/
 @[simp]
 theorem epsilon_self (x : H.Generator) : H.epsilon x x = 0 := by
   rw [(isConnectingChain_self_iff.mpr (zero_mem H.curveCycles)).epsilon_eq,
     CurveHomology.mk_eq_zero_iff]
   exact zero_mem _
 
-/-- The classes `ε` are additive along a chain of generators: `ε(x, y) + ε(y, w) = ε(x, w)`. -/
+/-- The classes $`\varepsilon` are additive along a chain of generators:
+$`\varepsilon(x, y) + \varepsilon(y, w) = \varepsilon(x, w)`. -/
 @[simp]
 theorem epsilon_add_epsilon (x y w : H.Generator) :
     H.epsilon x y + H.epsilon y w = H.epsilon x w := by
@@ -512,12 +527,12 @@ theorem epsilon_add_epsilon (x y w : H.Generator) :
   rw [hc.epsilon_eq, hd.epsilon_eq, (hc.add hd).epsilon_eq, ← map_add]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- Exchanging the generators negates `ε`: `-ε(x, y) = ε(y, x)`. -/
+/-- Exchanging the generators negates $`\varepsilon`: $`-\varepsilon(x, y) = \varepsilon(y, x)`. -/
 @[simp]
 theorem neg_epsilon (x y : H.Generator) : -H.epsilon x y = H.epsilon y x :=
   neg_eq_of_add_eq_zero_right (by rw [epsilon_add_epsilon, epsilon_self])
 
-/-- `ε(x, y)` vanishes exactly when some domain connects `x` to `y`. -/
+/-- $`\varepsilon(x, y)` vanishes exactly when some domain connects {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem epsilon_eq_zero_iff : H.epsilon x y = 0 ↔ ∃ D, H.IsDomainBetween x y D := by
   obtain ⟨c, hc⟩ := H.exists_isConnectingChain x y
@@ -525,7 +540,7 @@ theorem epsilon_eq_zero_iff : H.epsilon x y = 0 ↔ ∃ D, H.IsDomainBetween x y
   exact exists_congr fun D =>
     ⟨hc.isDomainBetween_of_sub_mem_curveCycles, fun h => hc.sub_mem_curveCycles h.isConnectingChain⟩
 
-/-- If a domain connects `x` to `y`, then `ε(x, y) = 0`. -/
+/-- If a domain connects {lean}`x` to {lean}`y`, then $`\varepsilon(x, y) = 0`. -/
 theorem IsDomainBetween.epsilon_eq_zero {D : Region → ℤ} (hD : H.IsDomainBetween x y D) :
     H.epsilon x y = 0 :=
   epsilon_eq_zero_iff.mpr ⟨D, hD⟩

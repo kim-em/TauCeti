@@ -15,77 +15,86 @@ import TauCeti.LowDimTopology.SolidTorusNeighborhood.Meridian
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
 import TauCeti.Topology.JordanCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The meridian of a knot and its preferred framing
 
-Let `Φ : D² × S¹ → X` be a solid torus neighbourhood of a knot `f : S¹ → X` in a Hausdorff space
-whose first and second integral homology vanish, such as `S³` or an integral homology sphere. The
-boundary torus `T` of the exterior of the knot is framed by `Φ`
-(`TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`), with meridian `μ` and longitude `λ`.
-This file computes the map `H₁(T; ℤ) → H₁(X ∖ K; ℤ)` induced by the inclusion of `T` into the knot
-complement `X ∖ K`, `K` the image of `f`
-(`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap`).
+Let $`\Phi : D^2 \times S^1 \to X` be a solid torus neighbourhood of a knot $`f : S^1 \to X` in a
+Hausdorff space whose first and second integral homology vanish, such as $`S^3` or an integral
+homology sphere. The boundary torus $`T` of the exterior of the knot is framed by $`\Phi`
+({name}`TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`), with meridian $`\mu` and longitude
+$`\lambda`. This file computes the map $`H_1(T; \mathbb{Z}) \to H_1(X \setminus K; \mathbb{Z})`
+induced by the inclusion of $`T` into the knot complement $`X \setminus K`, $`K` the image of $`f`
+({forward}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap`).
 
-* **The meridian generates `H₁(X ∖ K)`.** There is an isomorphism `H₁(X ∖ K; ℤ) ≃ ℤ` sending the
-  class of the meridian to `1` (`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv`). For
-  a knot in `S³` this is the linking number with the knot, oriented so that the meridian of `Φ`
-  has linking number `1`.
-* **The framing number.** The longitude of `Φ` is homologous in `X ∖ K` to `n` times the meridian
-  for a unique integer `n`, the framing number of `Φ`
-  (`TauCeti.IsSolidTorusNeighborhood.framingNumber`); the class with `(μ, λ)`-coordinates
-  `(p, q)` goes to `p + n q`.
-* **The preferred framing.** Replacing the longitude by `λ - n · μ` gives the preferred framing
-  `(μ, λ₀)` of the boundary torus
-  (`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`). The preferred longitude `λ₀`
-  is null-homologous in `X ∖ K`, and it generates the kernel of `H₁(T) → H₁(X ∖ K)`: in the
-  preferred framing a class goes to its meridian coordinate. For a knot in `S³` this is the
-  classical Seifert framing, whose longitude bounds a Seifert surface (`TauCeti.SeifertSurface`,
-  which this file does not use); the `0`-framing of surgery theory and the `ℚ ∪ {∞}` surgery
-  coefficients refer to it.
+* *The meridian generates $`H_1(X \setminus K)`.* There is an isomorphism
+  $`H_1(X \setminus K; \mathbb{Z}) \simeq \mathbb{Z}` sending the class of the meridian to $`1`
+  ({forward}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv`). For a knot in $`S^3` this
+  is the linking number with the knot, oriented so that the meridian of $`\Phi` has linking number
+  $`1`.
+* *The framing number.* The longitude of $`\Phi` is homologous in $`X \setminus K` to $`n` times the
+  meridian for a unique integer $`n`, the framing number of $`\Phi`
+  ({forward}`TauCeti.IsSolidTorusNeighborhood.framingNumber`); the class with
+  $`(\mu, \lambda)`-coordinates $`(p, q)` goes to $`p + n q`.
+* *The preferred framing.* Replacing the longitude by $`\lambda - n \cdot \mu` gives the preferred
+  framing $`(\mu, \lambda_0)` of the boundary torus
+  ({forward}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`). The preferred
+  longitude $`\lambda_0` is null-homologous in $`X \setminus K`, and it generates the kernel of
+  $`H_1(T) \to H_1(X \setminus K)`: in the preferred framing a class goes to its meridian
+  coordinate. For a knot in $`S^3` this is the classical Seifert framing, whose longitude bounds a
+  Seifert surface
+  ({name (scope := "TauCeti.KnotTheory.SeifertSurface.Basic")}`TauCeti.SeifertSurface`, which this
+  file does not use); the $`0`-framing of surgery theory and the $`\mathbb{Q} \cup \{\infty\}`
+  surgery coefficients refer to it.
 
-The homology hypotheses are stated for reduced singular homology in degrees `1` and `2`. For the
+The homology hypotheses are stated for reduced singular homology in degrees $`1` and $`2`. For the
 unit sphere of a four-dimensional real inner product space they are
-`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_of_ne`, and a `C²` knot in it has solid torus
-neighbourhoods by `TauCeti.exists_isSolidTorusNeighborhood_sphere`.
+{name}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_of_ne`, and a $`C^2` knot in it has
+solid torus neighbourhoods by
+{name (scope := "TauCeti.LowDimTopology.SolidTorusNeighborhood.Sphere")}`TauCeti.exists_isSolidTorusNeighborhood_sphere`.
 
-The computation is the Mayer–Vietoris sequence of the cover of `X` by the open solid torus
-`U = Φ (B² × S¹)` and the knot complement `X ∖ K`. Their intersection is the punctured open solid
-torus `Φ ((B² ∖ {0}) × S¹)`, which is homotopy equivalent to the torus `S¹ × S¹` at radius
-`1 / 2`. Since `H₂(X)` and `H₁(X)` vanish, `H₁(U ∩ (X ∖ K)) ≅ H₁(U) ⊕ H₁(X ∖ K)`. The meridian
-dies in `U`, while the longitude survives in `U`, since it maps to a generator of `H₁(S¹)` under
-the projection of `U` to its core. Hence `H₁(X ∖ K)` is freely generated by the meridian at
-radius `1 / 2`, which is homotopic in `X ∖ K` to the meridian on the boundary torus.
+The computation is the Mayer–Vietoris sequence of the cover of $`X` by the open solid torus
+$`U = \Phi (B^2 \times S^1)` and the knot complement $`X \setminus K`. Their intersection is the
+punctured open solid torus $`\Phi((B^2 \setminus \{0\}) \times S^1)`, which is homotopy equivalent
+to the torus $`S^1 \times S^1` at radius $`1 / 2`. Since $`H_2(X)` and $`H_1(X)` vanish,
+$`H_1(U \cap (X \setminus K)) \cong H_1(U) \oplus H_1(X \setminus K)`. The meridian dies in $`U`,
+while the longitude survives in $`U`, since it maps to a generator of $`H_1(S^1)` under the
+projection of $`U` to its core. Hence $`H_1(X \setminus K)` is freely generated by the meridian at
+radius $`1 / 2`, which is homotopic in $`X \setminus K` to the meridian on the boundary torus.
 
 ## Main definitions
 
-* `TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap`: the map `H₁(T) → H₁(X ∖ K)`.
-* `TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv`: the isomorphism `H₁(X ∖ K) ≃ ℤ`
-  sending the meridian to `1`.
-* `TauCeti.IsSolidTorusNeighborhood.framingNumber`: the framing number of `Φ`.
-* `TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`: the preferred framing of the
-  boundary torus.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap`: the map
+  $`H_1(T) \to H_1(X \setminus K)`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv`: the isomorphism
+  $`H_1(X \setminus K) \simeq \mathbb{Z}` sending the meridian to $`1`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.framingNumber`: the framing number of $`\Phi`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`: the preferred framing of
+  the boundary torus.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_basis_one_eq_zero_of_map`: a
+* {forward}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_basis_one_eq_zero_of_map`: a
   null-homologous longitude stays null-homologous under a reparametrization of the core circle
   followed by a map of knot complements.
-* `TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap`: a class with
-  `(μ, λ)`-coordinates `(p, q)` goes to `p + n q`.
-* `TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap_preferred`: a
-  class goes to its meridian coordinate in the preferred framing.
-* `TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_preferredFramedBoundaryTorus_basis_one`:
+* {forward}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap`: a class
+  with $`(\mu, \lambda)`-coordinates $`(p, q)` goes to $`p + n q`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap_preferred`:
+  a class goes to its meridian coordinate in the preferred framing.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_preferredFramedBoundaryTorus_basis_one`:
   the preferred longitude is null-homologous in the knot complement.
-* `TauCeti.IsSolidTorusNeighborhood.ker_boundaryHomologyMap`: the preferred longitude generates the
-  kernel of `H₁(T) → H₁(X ∖ K)`.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.ker_boundaryHomologyMap`: the preferred longitude
+  generates the kernel of $`H_1(T) \to H_1(X \setminus K)`.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Section 2E: meridians and longitudes of
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Section 2E: meridians and longitudes of
   a solid torus, and Exercise 2E7 and Definition 2E8, the preferred framing of a solid torus in
-  `S³`, whose longitude is the unique one homologically trivial in the exterior.
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the Mayer–Vietoris sequence.
+  $`S^3`, whose longitude is the unique one homologically trivial in the exterior.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the Mayer–Vietoris sequence.
 -/
 
 public section
@@ -105,7 +114,7 @@ variable {X : Type} [TopologicalSpace X] {f : Circle → X} {Φ : SolidTorus →
 
 /-! ### The open and the punctured open solid torus -/
 
-/-- The open solid torus `B² × S¹`, mapped by `Φ`. -/
+/-- The open solid torus $`B^2 \times S^1`, mapped by {lean}`Φ`. -/
 private def openSolidTorusMap (Φ : SolidTorus → X) (x : ↥(ball (0 : ℂ) 1) × Circle) : X :=
   Φ (⟨x.1, ball_subset_closedBall x.1.property⟩, x.2)
 
@@ -119,7 +128,7 @@ private theorem range_openSolidTorusMap :
   · rintro ⟨p, hp, rfl⟩
     exact ⟨(⟨p.1, by simpa using hp⟩, p.2), rfl⟩
 
-/-- The punctured open solid torus `(B² ∖ {0}) × S¹`, mapped by `Φ`. -/
+/-- The punctured open solid torus $`(B^2 \setminus \{0\}) \times S^1`, mapped by {lean}`Φ`. -/
 private def puncturedMap (Φ : SolidTorus → X) (x : ↥(ball (0 : ℂ) 1 \ {0}) × Circle) : X :=
   Φ (⟨x.1, ball_subset_closedBall x.1.property.1⟩, x.2)
 
@@ -135,7 +144,7 @@ private theorem range_puncturedMap (h : IsSolidTorusNeighborhood f Φ) :
     rw [mem_compl_iff, h.apply_mem_range_iff] at hpf
     exact ⟨(⟨p.1, by simpa using hp, hpf⟩, p.2), rfl⟩
 
-/-- `Φ` identifies `B² × S¹` with the open solid torus. -/
+/-- {lean}`Φ` identifies $`B^2 \times S^1` with the open solid torus. -/
 private def openSolidTorusHomeomorph (h : IsSolidTorusNeighborhood f Φ) :
     (↥(ball (0 : ℂ) 1) × Circle) ≃ₜ ↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1}) :=
   (h.isEmbedding.comp ((IsEmbedding.inclusion ball_subset_closedBall).prodMap
@@ -145,7 +154,8 @@ private theorem coe_openSolidTorusHomeomorph_apply (h : IsSolidTorusNeighborhood
     (h.openSolidTorusHomeomorph x : X) = openSolidTorusMap Φ x :=
   (rfl)
 
-/-- `Φ` identifies `(B² ∖ {0}) × S¹` with the open solid torus minus the knot. -/
+/-- {lean}`Φ` identifies $`(B^2 \setminus \{0\}) \times S^1` with the open solid torus minus the
+knot. -/
 private def puncturedHomeomorph (h : IsSolidTorusNeighborhood f Φ) :
     (↥(ball (0 : ℂ) 1 \ {0}) × Circle) ≃ₜ ↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1} ∩ (range f)ᶜ) :=
   (h.isEmbedding.comp ((IsEmbedding.inclusion (sdiff_subset.trans ball_subset_closedBall)).prodMap
@@ -155,7 +165,8 @@ private theorem coe_puncturedHomeomorph_apply (h : IsSolidTorusNeighborhood f Φ
     (h.puncturedHomeomorph x : X) = puncturedMap Φ x :=
   (rfl)
 
-/-- The point `(r u, z)` of the solid torus, for `0 ≤ r ≤ 1` and `(u, z) ∈ S¹ × S¹`. -/
+/-- The point $`(r u, z)` of the solid torus, for $`0 \le r \le 1` and $`(u, z) \in S^1 \times S^1`.
+-/
 private def radialPoint (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) (q : Circle × Circle) : SolidTorus :=
   (⟨(r : ℂ) * q.1, mem_closedBall_zero_iff.2 (by simpa [abs_of_nonneg hr.1] using hr.2)⟩, q.2)
 
@@ -197,8 +208,8 @@ private def radialHomotopy (h : IsSolidTorusNeighborhood f Φ) {s : Set X}
   map_zero_left q := Subtype.ext (h₀ q).symm
   map_one_left q := Subtype.ext (h₁ q).symm
 
-/-- The torus at radius `1 / 2` is a deformation retract of the punctured open solid torus: the
-homotopy equivalence `S¹ × S¹ ≃ₕ U ∖ K`, `(u, z) ↦ Φ (u / 2, z)`. -/
+/-- The torus at radius $`1 / 2` is a deformation retract of the punctured open solid torus: the
+homotopy equivalence $`S^1 \times S^1 \simeq_h U \setminus K`, $`(u, z) \mapsto \Phi (u / 2, z)`. -/
 private def torusHomotopyEquiv (h : IsSolidTorusNeighborhood f Φ) :
     ContinuousMap.HomotopyEquiv (Circle × Circle) ↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1} ∩ (range f)ᶜ) :=
   (((sphereCircleHomeomorph (0 : ℂ) one_half_pos).symm.prodCongr
@@ -227,7 +238,8 @@ private abbrev puncturedToComplement (f : Circle → X) (Φ : SolidTorus → X) 
     C(↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1} ∩ (range f)ᶜ), ↥(range f)ᶜ) :=
   ContinuousMap.inclusion inter_subset_right
 
-/-- The solid torus of half the radius inside the open solid torus, `p ↦ Φ (p.1 / 2, p.2)`. -/
+/-- The solid torus of half the radius inside the open solid torus,
+{lean}`fun p : SolidTorus ↦ Φ (SolidTorus.halve p)`. -/
 private def halveMap (h : IsSolidTorusNeighborhood f Φ) :
     C(SolidTorus, ↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1})) :=
   ⟨fun p ↦ ⟨Φ (SolidTorus.halve p), _, by
@@ -240,7 +252,7 @@ private theorem coe_halveMap_apply (h : IsSolidTorusNeighborhood f Φ) (x : Soli
     (h.halveMap x : X) = Φ (SolidTorus.halve x) :=
   (rfl)
 
-/-- The torus at radius `1 / 2`, included in the open solid torus, is the boundary torus of the
+/-- The torus at radius $`1 / 2`, included in the open solid torus, is the boundary torus of the
 half-radius solid torus. -/
 private theorem puncturedToOpen_comp_torusHomotopyEquiv (h : IsSolidTorusNeighborhood f Φ) :
     (puncturedToOpen f Φ).comp h.torusHomotopyEquiv.toFun =
@@ -248,7 +260,7 @@ private theorem puncturedToOpen_comp_torusHomotopyEquiv (h : IsSolidTorusNeighbo
   ContinuousMap.ext fun q ↦ Subtype.ext <| (h.coe_torusHomotopyEquiv_apply q).trans <|
     congrArg Φ (Prod.ext (Subtype.ext (by simp [radialPoint])) (by simp [radialPoint]))
 
-/-- The projection of the open solid torus to its core, followed by `z ↦ (1, z)`. -/
+/-- The projection of the open solid torus to its core, followed by $`z \mapsto (1, z)`. -/
 private def openToTorus (h : IsSolidTorusNeighborhood f Φ) :
     C(↥(Φ '' {p | ‖(p.1 : ℂ)‖ < 1}), Circle × Circle) :=
   ⟨fun y ↦ (1, (h.openSolidTorusHomeomorph.symm y).2), by fun_prop⟩
@@ -260,7 +272,7 @@ private theorem openToTorus_halveMap (h : IsSolidTorusNeighborhood f Φ) (x : So
   exact Prod.ext rfl ((congrArg Prod.snd (h.isEmbedding.injective hx)).trans
     (SolidTorus.halve_snd x))
 
-/-- The meridian at radius `1 / 2` dies in the open solid torus. -/
+/-- The meridian at radius $`1 / 2` dies in the open solid torus. -/
 private theorem singularHomologyMap_puncturedToOpen_torusClass_eq_zero
     (h : IsSolidTorusNeighborhood f Φ) (p : ℤ) :
     singularHomologyMap ℤ 1 (puncturedToOpen f Φ)
@@ -268,7 +280,7 @@ private theorem singularHomologyMap_puncturedToOpen_torusClass_eq_zero
   rw [← singularHomologyMap_comp, puncturedToOpen_comp_torusHomotopyEquiv, singularHomologyMap_comp,
     (SolidTorus.singularHomologyMap_boundaryInclusion_torusClass_eq_zero_iff p 0).2 rfl, map_zero]
 
-/-- A class at radius `1 / 2` with a nonzero longitude coordinate survives in the open solid
+/-- A class at radius $`1 / 2` with a nonzero longitude coordinate survives in the open solid
 torus. -/
 private theorem eq_zero_of_singularHomologyMap_puncturedToOpen_torusClass_eq_zero
     (h : IsSolidTorusNeighborhood f Φ) {p q : ℤ}
@@ -290,7 +302,7 @@ private abbrev frontierToComplement (h : IsSolidTorusNeighborhood f Φ) :
     C(↥(frontier (Φ '' {p | ‖(p.1 : ℂ)‖ < 1})ᶜ), ↥(range f)ᶜ) :=
   ContinuousMap.inclusion h.frontier_subset_compl_range
 
-/-- The radial expansion of the torus at radius `1 / 2` onto the boundary torus, inside the knot
+/-- The radial expansion of the torus at radius $`1 / 2` onto the boundary torus, inside the knot
 complement. -/
 private def expandHomotopy (h : IsSolidTorusNeighborhood f Φ) :
     ((puncturedToComplement f Φ).comp h.torusHomotopyEquiv.toFun).Homotopy
@@ -311,8 +323,8 @@ private def expandHomotopy (h : IsSolidTorusNeighborhood f Φ) :
         (radialPoint_one q _)).symm)
 
 include h₁ h₂ in
-/-- The Mayer–Vietoris consequences for `H₁` of the punctured open solid torus: a class killed in
-both the open solid torus and the knot complement is zero, and every class of the knot complement
+/-- The Mayer–Vietoris consequences for {name}`H₁` of the punctured open solid torus: a class killed
+in both the open solid torus and the knot complement is zero, and every class of the knot complement
 is the image of a class killed in the open solid torus. -/
 private theorem eq_zero_and_exists_of_map_puncturedToOpen_eq_zero
     (h : IsSolidTorusNeighborhood f Φ) :
@@ -331,7 +343,7 @@ private theorem eq_zero_and_exists_of_map_puncturedToOpen_eq_zero
     exact ⟨x, congrArg Prod.fst hx, neg_injective (congrArg Prod.snd hx)⟩
 
 include h₁ h₂ in
-/-- Every class of the knot complement is a multiple of the meridian at radius `1 / 2`. -/
+/-- Every class of the knot complement is a multiple of the meridian at radius $`1 / 2`. -/
 private theorem exists_zsmul_eq (h : IsSolidTorusNeighborhood f Φ)
     (c : ((singularChains ℤ).obj (TopCat.of ↥(range f)ᶜ)).homology 1) :
     ∃ k : ℤ, k • singularHomologyMap ℤ 1 (puncturedToComplement f Φ)
@@ -345,7 +357,7 @@ private theorem exists_zsmul_eq (h : IsSolidTorusNeighborhood f Φ)
   rw [torusClass_eq p 0, zero_smul, add_zero, map_zsmul, map_zsmul]
 
 include h₁ h₂ in
-/-- The meridian at radius `1 / 2` has infinite order in the knot complement. -/
+/-- The meridian at radius $`1 / 2` has infinite order in the knot complement. -/
 private theorem eq_zero_of_zsmul_eq_zero (h : IsSolidTorusNeighborhood f Φ) {k : ℤ}
     (hk : k • singularHomologyMap ℤ 1 (puncturedToComplement f Φ)
       (singularHomologyMap ℤ 1 h.torusHomotopyEquiv.toFun (torusClass 1 0)) = 0) : k = 0 := by
@@ -363,20 +375,21 @@ private theorem eq_zero_of_zsmul_eq_zero (h : IsSolidTorusNeighborhood f Φ) {k 
 
 /-! ### The meridian generates the homology of the knot complement -/
 
-/-- The map `H₁(T; ℤ) → H₁(X ∖ K; ℤ)` induced by the inclusion of the boundary torus `T` of the
-exterior of the knot `K = range f` into the knot complement. -/
+/-- The map $`H_1(T; \mathbb{Z}) \to H_1(X \setminus K; \mathbb{Z})` induced by the inclusion of the
+boundary torus $`T` of the exterior of the knot {forward_lean}`K = range f` into the knot
+complement. -/
 def boundaryHomologyMap (h : IsSolidTorusNeighborhood f Φ) :
     h.framedBoundaryTorus.H →ₗ[ℤ] ((singularChains ℤ).obj (TopCat.of ↥(range f)ᶜ)).homology 1 :=
   singularHomologyMap ℤ 1 h.frontierToComplement
 
-/-- `TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap` is induced by the inclusion of the
+/-- {name}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap` is induced by the inclusion of the
 boundary torus of the exterior into the knot complement. -/
 theorem boundaryHomologyMap_def (h : IsSolidTorusNeighborhood f Φ) :
     h.boundaryHomologyMap = (HomologicalComplex.homologyMap ((singularChains ℤ).map
       (TopCat.ofHom (ContinuousMap.inclusion h.frontier_subset_compl_range))) 1).hom :=
   (rfl)
 
-/-- The boundary longitude is the image of the `(0, 1)` curve under the boundary torus of the
+/-- The boundary longitude is the image of the $`(0, 1)` curve under the boundary torus of the
 exterior, parametrized by the framing and read in the knot complement. -/
 private theorem boundaryHomologyMap_basis_one (h : IsSolidTorusNeighborhood f Φ) :
     h.boundaryHomologyMap (h.framedBoundaryTorus.basis 1) =
@@ -387,12 +400,13 @@ private theorem boundaryHomologyMap_basis_one (h : IsSolidTorusNeighborhood f Φ
     FramedBoundaryTorus.torusCurveClass_eq_singularHomologyMap]
   rfl
 
-/-- A null-homologous longitude stays null-homologous under a reparametrization of the core
-circle followed by a map of knot complements. Let `Φ'` be a solid torus neighbourhood of a loop
-`f'` in a Hausdorff space `Y`, `g` a self-map of the circle and `m` a map from the complement of
-`f` to the complement of `f'` sending `Φ (w, g z)` to `Φ' (w, z)` on the boundary torus. If the
-longitude of `Φ` is null-homologous in the complement of `f`, then the longitude of `Φ'` is
-null-homologous in the complement of `f'`. -/
+/-- A null-homologous longitude stays null-homologous under a reparametrization of the core circle
+followed by a map of knot complements. Let {lean}`Φ'` be a solid torus neighbourhood of a loop
+{lean}`f'` in a Hausdorff space {lean}`Y`, {lean}`g` a self-map of the circle and {lean}`m` a map
+from the complement of {lean}`f` to the complement of {lean}`f'` sending $`\Phi(w, g(z))` to
+$`\Phi' (w, z)` on the boundary torus. If the longitude of {lean}`Φ` is null-homologous in the
+complement of {lean}`f`, then the longitude of {lean}`Φ'` is null-homologous in the complement of
+{lean}`f'`. -/
 theorem boundaryHomologyMap_basis_one_eq_zero_of_map {Y : Type} [TopologicalSpace Y] [T2Space Y]
     {f' : Circle → Y} {Φ' : SolidTorus → Y} (h : IsSolidTorusNeighborhood f Φ)
     (h' : IsSolidTorusNeighborhood f' Φ') (g : C(Circle, Circle))
@@ -415,8 +429,8 @@ theorem boundaryHomologyMap_basis_one_eq_zero_of_map {Y : Type} [TopologicalSpac
     hn, torusClass_eq]
   simp only [zero_smul, zero_add, map_zsmul, hΦ, zsmul_zero, map_zero]
 
-/-- On the boundary torus, the `(p, q)` curve is homologous in the knot complement to the
-`(p, q)` curve at radius `1 / 2`. -/
+/-- On the boundary torus, the $`(p, q)` curve is homologous in the knot complement to the
+$`(p, q)` curve at radius $`1 / 2`. -/
 private theorem boundaryHomologyMap_torusCurveClass (h : IsSolidTorusNeighborhood f Φ)
     (p q : ℤ) :
     h.boundaryHomologyMap (FramedBoundaryTorus.torusCurveClass h.exteriorFrontierHomeomorph p q) =
@@ -428,7 +442,7 @@ private theorem boundaryHomologyMap_torusCurveClass (h : IsSolidTorusNeighborhoo
   rw [FramedBoundaryTorus.torusCurveClass_eq_singularHomologyMap]
   exact hH.symm
 
-/-- The boundary meridian represents the meridian at radius `1 / 2` in the complement. -/
+/-- The boundary meridian represents the meridian at radius $`1 / 2` in the complement. -/
 private theorem boundaryHomologyMap_basis_zero (h : IsSolidTorusNeighborhood f Φ) :
     h.boundaryHomologyMap (h.framedBoundaryTorus.basis 0) =
       singularHomologyMap ℤ 1 (puncturedToComplement f Φ)
@@ -456,27 +470,28 @@ theorem bijective_toSpanSingleton_boundaryHomologyMap_basis_zero
     rw [← hk, ← h.boundaryHomologyMap_basis_zero, ← Int.cast_smul_eq_zsmul ℤ k]
     rfl
 
-/-- **The meridian generates the first homology of the knot complement.** For a knot with a solid
-torus neighbourhood `Φ` in a Hausdorff space `X` with `H₁(X; ℤ) = H₂(X; ℤ) = 0`, the first
-integral homology of the knot complement is infinite cyclic, freely generated by the meridian of
-`Φ`: this isomorphism `H₁(X ∖ K; ℤ) ≃ ℤ` sends the meridian to `1`
-(`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap_basis_zero`).
-For a knot in `S³` it is
-the linking number with the knot, oriented so that the meridian of `Φ` has linking number `1`. -/
+/-- *The meridian generates the first homology of the knot complement.* For a knot with a solid
+torus neighbourhood {lean}`Φ` in a Hausdorff space {lean}`X` with
+$`H_1(X; \mathbb{Z}) = H_2(X; \mathbb{Z}) = 0`, the first integral homology of the knot complement
+is infinite cyclic, freely generated by the meridian of {lean}`Φ`: this isomorphism
+$`H_1(X \setminus K; \mathbb{Z}) \simeq \mathbb{Z}` sends the meridian to $`1`
+({forward}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv_boundaryHomologyMap_basis_zero`).
+For a knot in $`S^3` it is the linking number with the knot, oriented so that the meridian of
+{lean}`Φ` has linking number $`1`. -/
 def complementHomologyEquiv (h : IsSolidTorusNeighborhood f Φ) :
     ((singularChains ℤ).obj (TopCat.of ↥(range f)ᶜ)).homology 1 ≃ₗ[ℤ] ℤ :=
   (LinearEquiv.ofBijective _
     (h.bijective_toSpanSingleton_boundaryHomologyMap_basis_zero h₁ h₂)).symm
 
-/-- The inverse of `TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv` sends `k` to `k`
-times the meridian. -/
+/-- The inverse of {name}`TauCeti.IsSolidTorusNeighborhood.complementHomologyEquiv` sends {lean}`k`
+to {lean}`k` times the meridian. -/
 @[simp]
 theorem complementHomologyEquiv_symm_apply (h : IsSolidTorusNeighborhood f Φ) (k : ℤ) :
     (h.complementHomologyEquiv h₁ h₂).symm k =
       k • h.boundaryHomologyMap (h.framedBoundaryTorus.basis 0) :=
   Int.cast_smul_eq_zsmul ℤ k _
 
-/-- The meridian goes to `1`. -/
+/-- The meridian goes to $`1`. -/
 @[simp]
 theorem complementHomologyEquiv_boundaryHomologyMap_basis_zero (h : IsSolidTorusNeighborhood f Φ) :
     h.complementHomologyEquiv h₁ h₂ (h.boundaryHomologyMap (h.framedBoundaryTorus.basis 0)) =
@@ -484,11 +499,11 @@ theorem complementHomologyEquiv_boundaryHomologyMap_basis_zero (h : IsSolidTorus
   have := (h.complementHomologyEquiv h₁ h₂).apply_symm_apply 1
   rwa [complementHomologyEquiv_symm_apply, one_zsmul] at this
 
-/-- The **framing number** of the solid torus neighbourhood `Φ`: the longitude of `Φ` is
-homologous in the knot complement to `framingNumber` times the meridian. Equivalently, the
-longitude of `Φ` is `λ₀ + n · μ` for the preferred longitude `λ₀`
-(`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus_basis_one`). For a knot in `S³`
-it is the linking number of the longitude of `Φ` with the knot. -/
+/-- The *framing number* of the solid torus neighbourhood {lean}`Φ`: the longitude of {lean}`Φ` is
+homologous in the knot complement to {name}`framingNumber` times the meridian. Equivalently, the
+longitude of {lean}`Φ` is $`\lambda_0 + n \cdot \mu` for the preferred longitude $`\lambda_0`
+({forward}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus_basis_one`). For a knot in
+$`S^3` it is the linking number of the longitude of {lean}`Φ` with the knot. -/
 def framingNumber (h : IsSolidTorusNeighborhood f Φ) : ℤ :=
   h.complementHomologyEquiv h₁ h₂ (h.boundaryHomologyMap (h.framedBoundaryTorus.basis 1))
 
@@ -524,8 +539,8 @@ theorem framingNumber_eq_zero_iff (h : IsSolidTorusNeighborhood f Φ) :
     h.framingNumber h₁ h₂ = 0 ↔ h.boundaryHomologyMap (h.framedBoundaryTorus.basis 1) = 0 := by
   rw [framingNumber_eq_iff, zero_smul]
 
-/-- A class of the boundary torus with `(μ, λ)`-coordinates `(p, q)` is homologous in the knot
-complement to `p + n q` times the meridian, `n` the framing number. -/
+/-- A class of the boundary torus with $`(\mu, \lambda)`-coordinates $`(p, q)` is homologous in the
+knot complement to $`p + n q` times the meridian, $`n` the framing number. -/
 theorem complementHomologyEquiv_boundaryHomologyMap (h : IsSolidTorusNeighborhood f Φ)
     (x : h.framedBoundaryTorus.H) :
     h.complementHomologyEquiv h₁ h₂ (h.boundaryHomologyMap x) =
@@ -537,8 +552,8 @@ theorem complementHomologyEquiv_boundaryHomologyMap (h : IsSolidTorusNeighborhoo
     framingNumber, smul_eq_mul]
   ring
 
-/-- A class of the boundary torus with `(μ, λ)`-coordinates `(p, q)` is null-homologous in the
-knot complement exactly when `p + n q = 0`, `n` the framing number. -/
+/-- A class of the boundary torus with $`(\mu, \lambda)`-coordinates $`(p, q)` is null-homologous in
+the knot complement exactly when $`p + n q = 0`, $`n` the framing number. -/
 theorem boundaryHomologyMap_eq_zero_iff (h : IsSolidTorusNeighborhood f Φ)
     (x : h.framedBoundaryTorus.H) :
     h.boundaryHomologyMap x = 0 ↔
@@ -548,34 +563,34 @@ theorem boundaryHomologyMap_eq_zero_iff (h : IsSolidTorusNeighborhood f Φ)
 
 /-! ### The preferred framing -/
 
-/-- The **preferred framing** of the boundary torus of the exterior: the meridian `μ` of `Φ`
-together with the **preferred longitude** `λ₀ = λ - n · μ`, `n` the framing number of `Φ`. The
-preferred longitude is null-homologous in the knot complement
-(`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_preferredFramedBoundaryTorus_basis_one`)
-and generates the kernel of `H₁(T) → H₁(X ∖ K)`
-(`TauCeti.IsSolidTorusNeighborhood.ker_boundaryHomologyMap`), so up to sign it is the only
-longitude completing `μ` to a basis that is null-homologous in the knot complement. For a knot in
-`S³` this is the Seifert framing of surgery theory.
+/-- The *preferred framing* of the boundary torus of the exterior: the meridian $`\mu` of {lean}`Φ`
+together with the *preferred longitude* $`\lambda_0 = \lambda - n \cdot \mu`, $`n` the framing
+number of {lean}`Φ`. The preferred longitude is null-homologous in the knot complement
+({forward}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_preferredFramedBoundaryTorus_basis_one`)
+and generates the kernel of $`H_1(T) \to H_1(X \setminus K)`
+({forward}`TauCeti.IsSolidTorusNeighborhood.ker_boundaryHomologyMap`), so up to sign it is the only
+longitude completing $`\mu` to a basis that is null-homologous in the knot complement. For a knot in
+$`S^3` this is the Seifert framing of surgery theory.
 
 This is reducible so that its torus is the boundary torus of the exterior for consumers, and hence
-that classes of `h.framedBoundaryTorus.H` are classes of its homology. -/
+that classes of {lean}`h.framedBoundaryTorus.H` are classes of its homology. -/
 abbrev preferredFramedBoundaryTorus (h : IsSolidTorusNeighborhood f Φ) : FramedBoundaryTorus :=
   h.framedBoundaryTorus.shiftLongitude (-h.framingNumber h₁ h₂)
 
-/-- The preferred framing keeps the meridian of `Φ`. -/
+/-- The preferred framing keeps the meridian of {lean}`Φ`. -/
 theorem preferredFramedBoundaryTorus_basis_zero (h : IsSolidTorusNeighborhood f Φ) :
     (h.preferredFramedBoundaryTorus h₁ h₂).basis 0 = h.framedBoundaryTorus.basis 0 :=
   FramedBoundaryTorus.shiftLongitudeBasis_zero _ _
 
-/-- The preferred longitude is `λ - n · μ`, for the longitude `λ` and meridian `μ` of `Φ` and its
-framing number `n`. -/
+/-- The preferred longitude is $`\lambda - n \cdot \mu`, for the longitude $`\lambda` and meridian
+$`\mu` of {lean}`Φ` and its framing number $`n`. -/
 theorem preferredFramedBoundaryTorus_basis_one (h : IsSolidTorusNeighborhood f Φ) :
     (h.preferredFramedBoundaryTorus h₁ h₂).basis 1 =
       h.framedBoundaryTorus.basis 1 - h.framingNumber h₁ h₂ • h.framedBoundaryTorus.basis 0 := by
   rw [FramedBoundaryTorus.shiftLongitudeBasis_one, neg_zsmul, sub_eq_add_neg]
 
-/-- **In the preferred framing a class goes to its meridian coordinate.** A class of the boundary
-torus is homologous in the knot complement to its `μ`-coordinate in the preferred framing times
+/-- *In the preferred framing a class goes to its meridian coordinate.* A class of the boundary
+torus is homologous in the knot complement to its $`\mu`-coordinate in the preferred framing times
 the meridian. -/
 theorem complementHomologyEquiv_boundaryHomologyMap_preferred (h : IsSolidTorusNeighborhood f Φ)
     (x : h.framedBoundaryTorus.H) :
@@ -584,15 +599,15 @@ theorem complementHomologyEquiv_boundaryHomologyMap_preferred (h : IsSolidTorusN
   rw [complementHomologyEquiv_boundaryHomologyMap, FramedBoundaryTorus.coord_shiftLongitude]
   ring
 
-/-- **The preferred longitude is null-homologous in the knot complement.** -/
+/-- *The preferred longitude is null-homologous in the knot complement.* -/
 theorem boundaryHomologyMap_preferredFramedBoundaryTorus_basis_one
     (h : IsSolidTorusNeighborhood f Φ) :
     h.boundaryHomologyMap ((h.preferredFramedBoundaryTorus h₁ h₂).basis 1) = 0 := by
   rw [← (h.complementHomologyEquiv h₁ h₂).map_eq_zero_iff,
     complementHomologyEquiv_boundaryHomologyMap_preferred, FramedBoundaryTorus.coord_basis_one]
 
-/-- **The preferred longitude generates the classes of the boundary torus that are
-null-homologous in the knot complement.** -/
+/-- *The preferred longitude generates the classes of the boundary torus that are
+null-homologous in the knot complement.* -/
 theorem ker_boundaryHomologyMap (h : IsSolidTorusNeighborhood f Φ) :
     LinearMap.ker h.boundaryHomologyMap =
       Submodule.span ℤ {(h.preferredFramedBoundaryTorus h₁ h₂).basis 1} := by

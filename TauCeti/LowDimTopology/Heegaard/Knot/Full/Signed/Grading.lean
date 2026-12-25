@@ -9,86 +9,99 @@ public import TauCeti.LowDimTopology.Heegaard.Flavor.Signed.Grading
 public import TauCeti.LowDimTopology.Heegaard.Knot.Full.Grading
 public import TauCeti.LowDimTopology.Heegaard.Knot.Full.Signed.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov grading of the signed full multi-pointed complex
 
-For signs `ε(x, y, D) ∈ ℤˣ` on domains, standing for an orientation system, the signed full
-differential of a multi-pointed Heegaard diagram
-(`TauCeti.HeegaardRegionSystem.signedFullDifferential`) is an endomorphism of the free module on the
-generators over `ℤ[X_{z₁}, …, X_{z_b}]`, with one variable for each basepoint. A grading `gr` of
-the generators grades this integral chain group (`TauCeti.HeegaardRegionSystem.fullGrading` with
-coefficients in `ℤ`): the chain `X^m x = ∏ᵢ X_{zᵢ} ^ m(zᵢ) · x` has degree `gr(x) - 2 ∑ᵢ m(zᵢ)`, so
-**each variable `X_{zᵢ}` lowers the degree by two**
-(`TauCeti.HeegaardRegionSystem.X_smul_mem_fullGradedPiece`).
+For signs $`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains, standing for an orientation system,
+the signed full differential of a multi-pointed Heegaard diagram
+({name}`TauCeti.HeegaardRegionSystem.signedFullDifferential`) is an endomorphism of the free module
+on the generators over $`\mathbb{Z}[X_{z_1}, \ldots, X_{z_b}]`, with one variable for each
+basepoint. A grading $`\operatorname{gr}` of the generators grades this integral chain group
+({name}`TauCeti.HeegaardRegionSystem.fullGrading` with coefficients in $`\mathbb{Z}`): the chain
+$`X^m x = \prod_i X_{z_i}^{m(z_i)} \cdot x` has degree $`\operatorname{gr}(x) - 2 \sum_i m(z_i)`, so
+*each variable $`X_{z_i}` lowers the degree by two*
+({name}`TauCeti.HeegaardRegionSystem.X_smul_mem_fullGradedPiece`).
 
-* **The signed full differential has degree `-1`.** For a Maslov grading modulo a subgroup `Λ` of
-  `ℚ` (`TauCeti.HeegaardRegionSystem.IsMaslovGradingMod`) it has degree `-1` modulo `Λ`
-  (`IsMaslovGradingMod.isHomogeneous_signedFullDifferential`), and for a Maslov grading
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading`) it has degree `-1`
-  (`IsMaslovGrading.isHomogeneous_signedFullDifferential`). A nonzero coefficient of the monomial
-  `X^m` from `x` to `y` is a sum of signs of counted domains `D` with `n_{zᵢ}(D) = m(zᵢ)`, so
-  there is such a domain; it has Maslov index one, so `gr(x) - gr(y) = 1 - 2 ∑ᵢ m(zᵢ)`. A sum of
-  signs may vanish, but a vanishing coefficient imposes nothing, so the cancellations of an
-  orientation system do not affect the degree.
-* **The integral homology is graded.** When the signed full differential squares to zero, its
-  homology (`TauCeti.HeegaardRegionSystem.signedFullHomology`) is graded by `ℚ`
-  (`IsMaslovGrading.signedFullHomologyGrading`): a class has degree `q` when it is the class of a
-  cycle of degree `q`. Each variable `X_{zᵢ}` lowers the degree of a class by two
-  (`IsMaslovGrading.X_smul_mem_signedFullHomologyGrading_piece`), and a homogeneous polynomial of
-  degree `k` lowers it by `2 k`.
-* **The specializations preserve the degree.** Setting every variable to `U` maps the integral
-  homology of the full complex to the integral `HF⁻`
-  (`TauCeti.HeegaardRegionSystem.signedFullToMinus`), and, when the counts are finite, setting every
-  variable to `0` maps it to the integral `HF̂` (`TauCeti.HeegaardRegionSystem.signedFullToHat`).
-  Both send classes of degree `q` to classes of degree `q`
-  (`IsMaslovGrading.signedFullToMinus_mem_signedMinusHomologyGrading_piece`,
-  `IsMaslovGrading.signedFullToHat_mem_signedHatHomologyGrading_piece`). On chains, reduction
-  modulo two also preserves the degree
-  (`TauCeti.HeegaardRegionSystem.mapRange_map_mem_fullGradedPiece` along `ℤ → ℤ / 2`), and it sends
-  the signed full differential to the full differential, of degree `-1` over `𝔽₂`.
+* *The signed full differential has degree $`-1`.* For a Maslov grading modulo a subgroup $`\Lambda`
+  of $`\mathbb{Q}` ({name}`TauCeti.HeegaardRegionSystem.IsMaslovGradingMod`) it has degree $`-1`
+  modulo $`\Lambda`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.isHomogeneous_signedFullDifferential)}`IsMaslovGradingMod.isHomogeneous_signedFullDifferential`),
+  and for a Maslov grading ({name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading`) it has degree
+  $`-1`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_signedFullDifferential)}`IsMaslovGrading.isHomogeneous_signedFullDifferential`).
+  A nonzero coefficient of the monomial $`X^m` from $`x` to $`y` is a sum of signs of counted
+  domains $`D` with $`n_{z_i}(D) = m(z_i)`, so there is such a domain; it has Maslov index one, so
+  $`\operatorname{gr}(x) - \operatorname{gr}(y) = 1 - 2 \sum_i m(z_i)`. A sum of signs may vanish,
+  but a vanishing coefficient imposes nothing, so the cancellations of an orientation system do not
+  affect the degree.
+* *The integral homology is graded.* When the signed full differential squares to zero, its homology
+  ({forward}`TauCeti.HeegaardRegionSystem.signedFullHomology`) is graded by $`\mathbb{Q}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullHomologyGrading)}`IsMaslovGrading.signedFullHomologyGrading`):
+  a class has degree $`q` when it is the class of a cycle of degree $`q`. Each variable $`X_{z_i}`
+  lowers the degree of a class by two
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.X_smul_mem_signedFullHomologyGrading_piece)}`IsMaslovGrading.X_smul_mem_signedFullHomologyGrading_piece`),
+  and a homogeneous polynomial of degree $`k` lowers it by $`2k`.
+* *The specializations preserve the degree.* Setting every variable to $`U` maps the integral
+  homology of the full complex to the integral $`\mathit{HF}^-`
+  ({forward}`TauCeti.HeegaardRegionSystem.signedFullToMinus`), and, when the counts are finite,
+  setting every variable to $`0` maps it to the integral $`\widehat{\mathit{HF}}`
+  ({forward}`TauCeti.HeegaardRegionSystem.signedFullToHat`). Both send classes of degree $`q` to
+  classes of degree $`q`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullToMinus_mem_signedMinusHomologyGrading_piece)}`IsMaslovGrading.signedFullToMinus_mem_signedMinusHomologyGrading_piece`,
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullToHat_mem_signedHatHomologyGrading_piece)}`IsMaslovGrading.signedFullToHat_mem_signedHatHomologyGrading_piece`).
+  On chains, reduction modulo two also preserves the degree
+  ({name}`TauCeti.HeegaardRegionSystem.mapRange_map_mem_fullGradedPiece` along
+  $`\mathbb{Z} \to \mathbb{Z} / 2`), and it sends the signed full differential to the full
+  differential, of degree $`-1` over $`\mathbb{F}_2`.
 
 The chain-level degree is an instance of the degree computation
-`TauCeti.HeegaardRegionSystem.isHomogeneous_full_of_coeff_apply_single_ne_zero` for any coefficients
-and any matrix, of which the full differential over `𝔽₂` is the other instance. As for the signed
-differentials themselves, the signs `ε` are arbitrary, domains are counted in place of holomorphic
-disks, and `∂ ∘ ∂ = 0` is a hypothesis where it is needed.
+{name}`TauCeti.HeegaardRegionSystem.isHomogeneous_full_of_coeff_apply_single_ne_zero` for any
+coefficients and any matrix, of which the full differential over $`\mathbb{F}_2` is the other
+instance. As for the signed differentials themselves, the signs $`\varepsilon` are arbitrary,
+domains are counted in place of holomorphic disks, and $`\partial \circ \partial = 0` is a
+hypothesis where it is needed.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.signedFullHomology`: the homology of the signed full differential.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullHomologyGrading`: its grading.
-* `TauCeti.HeegaardRegionSystem.signedFullToMinus` and
-  `TauCeti.HeegaardRegionSystem.signedFullToHat`: the maps to the integral `HF⁻` and `HF̂` setting
-  every variable to `U` and to `0`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullHomology`: the homology of the signed full
+  differential.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullHomologyGrading`: its grading.
+* {forward}`TauCeti.HeegaardRegionSystem.signedFullToMinus` and
+  {forward}`TauCeti.HeegaardRegionSystem.signedFullToHat`: the maps to the integral $`\mathit{HF}^-`
+  and $`\widehat{\mathit{HF}}` setting every variable to $`U` and to $`0`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.isHomogeneous_signedFullDifferential` and
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_signedFullDifferential`: the signed
-  full differential has degree `-1`, modulo `Λ` and exactly.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_signedFullHomologyGrading_piece_iff`: a class
-  has degree `q` exactly when it is the class of a cycle of degree `q`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.X_smul_mem_signedFullHomologyGrading_piece`: each
-  variable lowers the degree of the integral homology by two.
-* In the namespace `TauCeti.HeegaardRegionSystem.IsMaslovGrading`,
-  `signedFullToMinus_mem_signedMinusHomologyGrading_piece` and
-  `signedFullToHat_mem_signedHatHomologyGrading_piece`: the specializations to `HF⁻` and `HF̂`
-  preserve the degree.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.isHomogeneous_signedFullDifferential`
+  and {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_signedFullDifferential`:
+  the signed full differential has degree $`-1`, modulo $`\Lambda` and exactly.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_signedFullHomologyGrading_piece_iff`: a
+  class has degree $`q` exactly when it is the class of a cycle of degree $`q`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.X_smul_mem_signedFullHomologyGrading_piece`:
+  each variable lowers the degree of the integral homology by two.
+* In the namespace {name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading`,
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullToMinus_mem_signedMinusHomologyGrading_piece)}`signedFullToMinus_mem_signedMinusHomologyGrading_piece`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.signedFullToHat_mem_signedHatHomologyGrading_piece)}`signedFullToHat_mem_signedHatHomologyGrading_piece`:
+  the specializations to $`\mathit{HF}^-` and $`\widehat{\mathit{HF}}` preserve the degree.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §3 (coherent orientation systems) and
-  §4.1 (the grading `gr([x, i]) = gr(x) + 2 i`).
+  §4.1 (the grading $`\operatorname{gr}([x, i]) = \operatorname{gr}(x) + 2i`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3: multi-pointed complexes with one
   variable for each basepoint.
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830): the
-  Maslov grading `μ - 2 ∑ᵢ n_{zᵢ}` of multi-pointed diagrams.
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830): the
+  Maslov grading $`\mu - 2 \sum_i n_{z_i}` of multi-pointed diagrams.
 -/
 
 public section
@@ -107,13 +120,13 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   {ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ} {χ : Region → ℤ} {gr : H.Generator → ℚ}
   {Λ : AddSubgroup ℚ}
 
-/-! ### The signed full differential has degree `-1` -/
+/-! ### The signed full differential has degree $`-1` -/
 
 namespace IsMaslovGradingMod
 
-/-- **The signed full differential has degree `-1` modulo `Λ`** for a Maslov grading modulo `Λ`,
-for any signs `ε`: a term `X^m y` of the signed full differential of `x` has
-`gr(x) - gr(y) ≡ 1 - 2 ∑_z m z (mod Λ)`. -/
+/-- *The signed full differential has degree $`-1` modulo {lean}`Λ`* for a Maslov grading modulo
+{lean}`Λ`, for any signs {lean}`ε`: a term $`X^m y` of the signed full differential of {lean}`x` has
+$`\operatorname{gr}(x) - \operatorname{gr}(y) \equiv 1 - 2 \sum_z m(z) \pmod{\Lambda}`. -/
 theorem isHomogeneous_signedFullDifferential (h : H.IsMaslovGradingMod Λ χ gr) :
     LinearMap.IsHomogeneous (H.signedFullDifferential ε χ)
       (coarsenGrading (H.fullGradedPiece ℤ gr) (QuotientAddGroup.mk' Λ))
@@ -130,8 +143,8 @@ end IsMaslovGradingMod
 
 namespace IsMaslovGrading
 
-/-- **The signed full differential has degree `-1`** for a Maslov grading, for any signs `ε`: it
-sends the degree-`q` piece of the integral full complex into the degree-`(q - 1)` piece. -/
+/-- *The signed full differential has degree $`-1`* for a Maslov grading, for any signs {lean}`ε`:
+it sends the degree-$`q` piece of the integral full complex into the degree-$`(q - 1)` piece. -/
 theorem isHomogeneous_signedFullDifferential (h : H.IsMaslovGrading χ gr) :
     LinearMap.IsHomogeneous (H.signedFullDifferential ε χ) (H.fullGradedPiece ℤ gr)
       (H.fullGradedPiece ℤ gr) (-1) :=
@@ -143,8 +156,8 @@ end IsMaslovGrading
 /-! ### The graded integral homology -/
 
 variable (H ε χ) in
-/-- The **homology of the signed full differential**, as a module over `ℤ[X_z : z]`, defined when
-the signed full differential squares to zero. -/
+/-- The *homology of the signed full differential*, as a module over $`\mathbb{Z}[X_z : z]`, defined
+when the signed full differential squares to zero. -/
 abbrev signedFullHomology
     (hsq : H.signedFullDifferential ε χ ∘ₗ H.signedFullDifferential ε χ = 0) : Type _ :=
   (H.signedFullDifferential ε χ).homology hsq
@@ -154,16 +167,16 @@ variable {hsq : H.signedFullDifferential ε χ ∘ₗ H.signedFullDifferential �
 namespace IsMaslovGrading
 
 variable (ε hsq) in
-/-- The **grading of the homology of the signed full differential** by a Maslov grading `gr`: its
-piece of degree `q` consists of the classes of cycles of degree `q`, in which `X^m x` has degree
-`gr(x) - 2 ∑_z m z`. -/
+/-- The *grading of the homology of the signed full differential* by a Maslov grading {lean}`gr`:
+its piece of degree $`q` consists of the classes of cycles of degree $`q`, in which $`X^m x` has
+degree $`gr(x) - 2 \sum_z m z`. -/
 noncomputable def signedFullHomologyGrading (h : H.IsMaslovGrading χ gr) :
     InternalGrading ℤ (H.signedFullHomology ε χ hsq) ℚ :=
   (H.fullGrading ℤ gr).homology
     (by rw [fullGrading_piece]; exact h.isHomogeneous_signedFullDifferential) hsq
 
-/-- A class of the homology of the signed full differential has degree `q` exactly when it is the
-class of a cycle of degree `q`. -/
+/-- A class of the homology of the signed full differential has degree {lean}`q` exactly when it is
+the class of a cycle of degree {lean}`q`. -/
 theorem mem_signedFullHomologyGrading_piece_iff (h : H.IsMaslovGrading χ gr) {q : ℚ}
     {y : H.signedFullHomology ε χ hsq} :
     y ∈ (h.signedFullHomologyGrading ε hsq).piece q ↔
@@ -172,16 +185,16 @@ theorem mem_signedFullHomologyGrading_piece_iff (h : H.IsMaslovGrading χ gr) {q
           (H.signedFullDifferential ε χ).homologyπ hsq c = y := by
   rw [signedFullHomologyGrading, InternalGrading.mem_homology_piece_iff, fullGrading_piece]
 
-/-- **A homogeneous polynomial of degree `k` lowers the degree of the homology of the signed full
-differential by `2 k`.** -/
+/-- *A homogeneous polynomial of degree {lean}`k` lowers the degree of the homology of the signed
+full differential by $`2k`.* -/
 theorem smul_mem_signedFullHomologyGrading_piece_of_isHomogeneous (h : H.IsMaslovGrading χ gr)
     {p : MvPolynomial Basepoint ℤ} {k : ℕ} (hp : p.IsHomogeneous k) {q : ℚ}
     {y : H.signedFullHomology ε χ hsq} (hy : y ∈ (h.signedFullHomologyGrading ε hsq).piece q) :
     p • y ∈ (h.signedFullHomologyGrading ε hsq).piece (q - 2 * k) :=
   smul_mem_fullGrading_homology_piece_of_isHomogeneous _ _ hp hy
 
-/-- **Each variable `X_z` lowers the degree of the homology of the signed full differential by
-two.** -/
+/-- *Each variable $`X_z` lowers the degree of the homology of the signed full differential by
+two.* -/
 theorem X_smul_mem_signedFullHomologyGrading_piece (h : H.IsMaslovGrading χ gr) (z : Basepoint)
     {q : ℚ} {y : H.signedFullHomology ε χ hsq}
     (hy : y ∈ (h.signedFullHomologyGrading ε hsq).piece q) :
@@ -190,12 +203,12 @@ theorem X_smul_mem_signedFullHomologyGrading_piece (h : H.IsMaslovGrading χ gr)
 
 end IsMaslovGrading
 
-/-! ### The specializations to `HF⁻` and `HF̂` -/
+/-! ### The specializations to $`\mathit{HF}^-` and $`\widehat{\mathit{HF}}` -/
 
 variable (hsq) in
-/-- The **map from the homology of the signed full differential to the integral `HF⁻`** setting
-every variable to `U`: the class of a cycle `c` goes to the class of the chain obtained by
-evaluating every variable at `U` in the coefficients of `c`. It is semilinear along this
+/-- The *map from the homology of the signed full differential to the integral $`\mathit{HF}^-`*
+setting every variable to $`U`: the class of a cycle $`c` goes to the class of the chain obtained by
+evaluating every variable at $`U` in the coefficients of $`c`. It is semilinear along this
 evaluation. -/
 noncomputable def signedFullToMinus :
     H.signedFullHomology ε χ hsq →ₛₗ[(aeval (R := ℤ) fun _ : Basepoint =>
@@ -207,8 +220,8 @@ noncomputable def signedFullToMinus :
       (aeval fun _ : Basepoint => (Polynomial.X : Polynomial ℤ)).toRingHom.toSemilinearMap)
     hsq _ (LinearMap.ext fun c => mapRange_aeval_X_signedFullDifferential c)
 
-/-- `signedFullToMinus` sends the class of a cycle `c` to the class of the chain obtained by
-evaluating every variable at `U` in the coefficients of `c`. -/
+/-- {name}`signedFullToMinus` sends the class of a cycle {lean}`c` to the class of the chain
+obtained by evaluating every variable at $`U` in the coefficients of {lean}`c`. -/
 theorem signedFullToMinus_homologyπ {c : H.Generator →₀ MvPolynomial Basepoint ℤ}
     (hc : c ∈ LinearMap.ker (H.signedFullDifferential ε χ)) :
     H.signedFullToMinus hsq ((H.signedFullDifferential ε χ).homologyπ hsq ⟨c, hc⟩) =
@@ -219,9 +232,10 @@ theorem signedFullToMinus_homologyπ {c : H.Generator →₀ MvPolynomial Basepo
   LinearMap.homologyMap_homologyπ _ _ _ _ hc
 
 variable (hsq) in
-/-- The **map from the homology of the signed full differential to the integral `HF̂`** setting
-every variable to `0`, when the counts are finite: the class of a cycle `c` goes to the class of the
-chain of constant coefficients of `c`. It is semilinear along the constant coefficient. -/
+/-- The *map from the homology of the signed full differential to the integral
+$`\widehat{\mathit{HF}}`* setting every variable to $`0`, when the counts are finite: the class of a
+cycle $`c` goes to the class of the chain of constant coefficients of $`c`. It is semilinear along
+the constant coefficient. -/
 noncomputable def signedFullToHat (hfin : ∀ x y, (H.minusDomains χ x y).Finite) :
     H.signedFullHomology ε χ hsq →ₛₗ[(constantCoeff : MvPolynomial Basepoint ℤ →+* ℤ)]
       H.signedHatHomology ε χ (signedHatDifferential_comp_self_eq_zero_of_signedFullDifferential
@@ -229,8 +243,8 @@ noncomputable def signedFullToHat (hfin : ∀ x y, (H.minusDomains χ x y).Finit
   LinearMap.homologyMap (Finsupp.mapRange.linearMap (constantCoeff (R := ℤ)).toSemilinearMap)
     hsq _ (LinearMap.ext fun c => mapRange_constantCoeff_signedFullDifferential hfin c)
 
-/-- `signedFullToHat` sends the class of a cycle `c` to the class of the chain of constant
-coefficients of `c`. -/
+/-- {name}`signedFullToHat` sends the class of a cycle {lean}`c` to the class of the chain of
+constant coefficients of {lean}`c`. -/
 theorem signedFullToHat_homologyπ (hfin : ∀ x y, (H.minusDomains χ x y).Finite)
     {c : H.Generator →₀ MvPolynomial Basepoint ℤ}
     (hc : c ∈ LinearMap.ker (H.signedFullDifferential ε χ)) :
@@ -243,9 +257,9 @@ theorem signedFullToHat_homologyπ (hfin : ∀ x y, (H.minusDomains χ x y).Fini
 
 namespace IsMaslovGrading
 
-/-- **Setting every variable to `U` preserves degrees on integral homology**: the map from the
-homology of the signed full differential to the integral `HF⁻` sends classes of degree `q` to
-classes of degree `q`. It is only semilinear, so this is stated on elements. -/
+/-- *Setting every variable to $`U` preserves degrees on integral homology*: the map from the
+homology of the signed full differential to the integral $`\mathit{HF}^-` sends classes of degree
+{lean}`q` to classes of degree {lean}`q`. It is only semilinear, so this is stated on elements. -/
 theorem signedFullToMinus_mem_signedMinusHomologyGrading_piece (h : H.IsMaslovGrading χ gr)
     {q : ℚ} {y : H.signedFullHomology ε χ hsq}
     (hy : y ∈ (h.signedFullHomologyGrading ε hsq).piece q) :
@@ -256,10 +270,10 @@ theorem signedFullToMinus_mem_signedMinusHomologyGrading_piece (h : H.IsMaslovGr
   exact h.mem_signedMinusHomologyGrading_piece_iff.mpr
     ⟨_, mapRange_aeval_X_mem_minusGradedPiece hcq, rfl⟩
 
-/-- **Setting every variable to `0` preserves degrees on integral homology**: when the counts are
-finite, the map from the homology of the signed full differential to the integral `HF̂` sends
-classes of degree `q` to classes of degree `q`. It is only semilinear, so this is stated on
-elements. -/
+/-- *Setting every variable to $`0` preserves degrees on integral homology*: when the counts are
+finite, the map from the homology of the signed full differential to the integral
+$`\widehat{\mathit{HF}}` sends classes of degree {lean}`q` to classes of degree {lean}`q`. It is
+only semilinear, so this is stated on elements. -/
 theorem signedFullToHat_mem_signedHatHomologyGrading_piece (h : H.IsMaslovGrading χ gr)
     (hfin : ∀ x y, (H.minusDomains χ x y).Finite) {q : ℚ} {y : H.signedFullHomology ε χ hsq}
     (hy : y ∈ (h.signedFullHomologyGrading ε hsq).piece q) :

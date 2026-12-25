@@ -7,37 +7,42 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Admissibility
 public import TauCeti.LowDimTopology.Heegaard.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area filtration of a weakly admissible Heegaard diagram
 
 A pointed Heegaard diagram is weakly admissible exactly when its regions carry strictly positive
-areas `A` for which every periodic domain has signed area zero
-(`TauCeti.HeegaardRegionSystem.weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`). Then all
-domains from `x` to `y` avoiding the basepoints have the same area
-(`TauCeti.HeegaardRegionSystem.IsDomainBetween.sum_mul_eq`), and this file turns that area into a
-function `𝒜` on the generators: every domain from `x` to `y` avoiding the basepoints has area
-`𝒜 x - 𝒜 y`. To build it, measure each generator by minus the area of its reference domain
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains`); a domain from `x` to `y` differs from the
-reference domains of `x` and `y` by a periodic domain, its label.
+areas $`A` for which every periodic domain has signed area zero
+({name}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`). Then
+all domains from $`x` to $`y` avoiding the basepoints have the same area
+({name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.sum_mul_eq`), and this file turns that area
+into a function $`\mathcal{A}` on the generators: every domain from $`x` to $`y` avoiding the
+basepoints has area $`\mathcal{A} x - \mathcal{A} y`. To build it, measure each generator by minus
+the area of its reference domain ({name}`TauCeti.HeegaardRegionSystem.ReferenceDomains`); a domain
+from $`x` to $`y` differs from the reference domains of $`x` and $`y` by a periodic domain, its
+label.
 
-Since the areas of the regions are positive, `𝒜` strictly decreases along every nonzero nonnegative
-domain avoiding the basepoints. This is the *area filtration* of Ozsváth and Szabó. The domains
-counted by the differential of `CF̂` are of this kind, and so are the restrictions of the triangle
-domains counted off the diagonal by the triangle map comparing a diagram with a small isotopic
-translate of it (`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.TriangleMap`).
+Since the areas of the regions are positive, $`\mathcal{A}` strictly decreases along every nonzero
+nonnegative domain avoiding the basepoints. This is the _area filtration_ of Ozsváth and Szabó. The
+domains counted by the differential of $`\widehat{CF}` are of this kind, and so are the restrictions
+of the triangle domains counted off the diagonal by the triangle map comparing a diagram with a
+small isotopic translate of it
+({module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.TriangleMap`).
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.exists_sub_eq_sum_mul_of_isDomainBetween`: the areas of the
+* {forward}`TauCeti.HeegaardRegionSystem.exists_sub_eq_sum_mul_of_isDomainBetween`: the areas of the
   generators for an area form vanishing on the periodic domains.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.exists_lt_of_isDomainBetween`: the area
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.exists_lt_of_isDomainBetween`: the area
   filtration of a weakly admissible diagram.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.2 (area forms on weakly admissible
   diagrams) and §9 (the filtration of the generators by area).
 -/
@@ -53,9 +58,9 @@ namespace HeegaardRegionSystem
 variable {n : ℕ} {Point : Type*} {Region : Type*} {Basepoint : Type*}
   {H : HeegaardRegionSystem n Point Region Basepoint}
 
-/-- **The areas of the generators.** If an area form `A` vanishes on the periodic domains, the
-generators carry areas `𝒜` such that every domain from `x` to `y` with multiplicity zero at every
-basepoint has area `𝒜 x - 𝒜 y`. -/
+/-- *The areas of the generators.* If an area form {lean}`A` vanishes on the periodic domains, the
+generators carry areas $`\mathcal{A}` such that every domain from $`x` to $`y` with multiplicity
+zero at every basepoint has area $`\mathcal{A} x - \mathcal{A} y`. -/
 theorem exists_sub_eq_sum_mul_of_isDomainBetween [Fintype Region] {A : Region → ℝ}
     (hA : ∀ P ∈ H.periodicDomains, ∑ r, A r * P r = 0) :
     ∃ 𝒜 : H.Generator → ℝ, ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
@@ -70,10 +75,10 @@ theorem exists_sub_eq_sum_mul_of_isDomainBetween [Fintype Region] {A : Region �
     mul_sub, mul_add, sum_sub_distrib, sum_add_distrib] at h
   linarith
 
-/-- **The area filtration.** The generators of a weakly admissible diagram carry areas `𝒜`,
+/-- *The area filtration.* The generators of a weakly admissible diagram carry areas $`\mathcal{A}`,
 those of a strictly positive area form vanishing on the periodic domains
-(`weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`), which strictly decrease along every
-nonzero nonnegative domain with multiplicity zero at every basepoint. -/
+({name}`weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`), which strictly decrease along
+every nonzero nonnegative domain with multiplicity zero at every basepoint. -/
 theorem WeaklyAdmissible.exists_lt_of_isDomainBetween [Finite Region] (hH : H.WeaklyAdmissible) :
     ∃ 𝒜 : H.Generator → ℝ, ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       (∀ z, D (H.basepoint z) = 0) → 0 ≤ D → D ≠ 0 → 𝒜 y < 𝒜 x := by

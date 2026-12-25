@@ -7,69 +7,79 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Reverse.Alpha
 public import TauCeti.LowDimTopology.Heegaard.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reversing curve orientations and the classes `ε(x, y)`
+# Reversing curve orientations and the classes $`\varepsilon(x, y)`
 
-The orientations of the attaching curves recorded by `TauCeti.HeegaardRegionSystem` are auxiliary
-choices. Reversing those of some `α`-curves (`TauCeti.HeegaardRegionSystem.reverseAlpha`) or of all
-the `β`-curves (`TauCeti.HeegaardRegionSystem.reverseBeta`) keeps the generators, and this file
-shows that it keeps the classes `ε(x, y)` (`TauCeti.HeegaardRegionSystem.epsilon`) of
+The orientations of the attaching curves recorded by {name}`TauCeti.HeegaardRegionSystem` are
+auxiliary choices. Reversing those of some $`\alpha`-curves
+({name}`TauCeti.HeegaardRegionSystem.reverseAlpha`) or of all the $`\beta`-curves
+({name}`TauCeti.HeegaardRegionSystem.reverseBeta`) keeps the generators, and this file shows that it
+keeps the classes $`\varepsilon(x, y)` ({name}`TauCeti.HeegaardRegionSystem.epsilon`) of
 Ozsváth–Szabó as well, which read the spin^c structures of the generators on the incidence data.
 
-**Chains.** A `1`-chain on `α ∪ β` records a coefficient on the arc starting at each point. On a
-reversed curve the arc starting at `p` is the original arc ending at `p`, the one starting at
-`alphaNext⁻¹ p` (or `betaNext⁻¹ p`), traversed backwards. So a chain of the original diagram is read
-in the reversed one by moving each coefficient on a reversed curve to the reversed arc and changing
-its sign (`TauCeti.HeegaardRegionSystem.reverseAlphaChain`,
-`TauCeti.HeegaardRegionSystem.reverseBetaChain`). This identification of chains keeps boundaries,
-so it carries cycles to cycles and combinations of whole curves to combinations of whole curves,
-and it carries the boundary of each domain to the boundary of the same domain in the reversed
-diagram (`TauCeti.HeegaardRegionSystem.domainBoundary_reverseAlpha`,
-`TauCeti.HeegaardRegionSystem.domainBoundary_reverseBeta`). Hence it identifies the groups in which
-the classes `ε` live (`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`,
-`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`).
+*Chains.* A $`1`-chain on $`\alpha \cup \beta` records a coefficient on the arc starting at each
+point. On a reversed curve the arc starting at $`p` is the original arc ending at $`p`, the one
+starting at {forward_lean (ns := TauCeti.HeegaardRegionSystem.EpsilonClass)}`alphaNext⁻¹ p` (or
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.EpsilonClass)}`betaNext⁻¹ p`), traversed
+backwards. So a chain of the original diagram is read in the reversed one by moving each coefficient
+on a reversed curve to the reversed arc and changing its sign
+({forward}`TauCeti.HeegaardRegionSystem.reverseAlphaChain`,
+{forward}`TauCeti.HeegaardRegionSystem.reverseBetaChain`). This identification of chains keeps
+boundaries, so it carries cycles to cycles and combinations of whole curves to combinations of whole
+curves, and it carries the boundary of each domain to the boundary of the same domain in the
+reversed diagram ({forward}`TauCeti.HeegaardRegionSystem.domainBoundary_reverseAlpha`,
+{forward}`TauCeti.HeegaardRegionSystem.domainBoundary_reverseBeta`). Hence it identifies the groups
+in which the classes $`\varepsilon` live
+({forward}`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`,
+{forward}`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`).
 
-**`ε`-classes.** A chain connecting two generators is read as a chain connecting them in the
-reversed diagram, so the identification carries `ε(x, y)` to `ε(x, y)`
-(`TauCeti.HeegaardRegionSystem.epsilon_reverseAlphaGeneratorEquiv`,
-`TauCeti.HeegaardRegionSystem.epsilon_reverseBetaGeneratorEquiv`). The generators of the two
-diagrams are the same, so reversal identifies their `ε`-classes
-(`TauCeti.HeegaardRegionSystem.reverseAlphaEpsilonClassEquiv`,
-`TauCeti.HeegaardRegionSystem.reverseBetaEpsilonClassEquiv`), compatibly with the differences
-`ε(c, d)` of classes.
+*$`\varepsilon`-classes.* A chain connecting two generators is read as a chain connecting them in
+the reversed diagram, so the identification carries $`\varepsilon(x, y)` to $`\varepsilon(x, y)`
+({forward}`TauCeti.HeegaardRegionSystem.epsilon_reverseAlphaGeneratorEquiv`,
+{forward}`TauCeti.HeegaardRegionSystem.epsilon_reverseBetaGeneratorEquiv`). The generators of the
+two diagrams are the same, so reversal identifies their $`\varepsilon`-classes
+({forward}`TauCeti.HeegaardRegionSystem.reverseAlphaEpsilonClassEquiv`,
+{forward}`TauCeti.HeegaardRegionSystem.reverseBetaEpsilonClassEquiv`), compatibly with the
+differences $`\varepsilon(c, d)` of classes.
 
 The moves defined through a reversal, the handle slide over a curve oriented oppositely along the
-region of the slide (`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`) and the finger move across
-a `β`-arc having the finger on its left (`TauCeti.HeegaardRegionSystem.leftFingerMove`), transport
-the classes `ε` by composing these identifications with the transport along the move of the
-reversed diagram.
+region of the slide
+({name (scope := "TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite")}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`)
+and the finger move across a $`\beta`-arc having the finger on its left
+({name (scope := "TauCeti.LowDimTopology.Bordered.FingerMove.Left")}`TauCeti.HeegaardRegionSystem.leftFingerMove`),
+transport the classes $`\varepsilon` by composing these identifications with the transport along the
+move of the reversed diagram.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.reverseAlphaChain`, `TauCeti.HeegaardRegionSystem.reverseBetaChain`:
-  the identifications of `1`-chains on `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`,
-  `TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`: the induced identifications of
-  curve homology groups.
-* `TauCeti.HeegaardRegionSystem.reverseAlphaEpsilonClassEquiv`,
-  `TauCeti.HeegaardRegionSystem.reverseBetaEpsilonClassEquiv`: the identifications of
-  `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlphaChain`,
+  {forward}`TauCeti.HeegaardRegionSystem.reverseBetaChain`: the identifications of $`1`-chains on
+  $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`: the induced identifications
+  of curve homology groups.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlphaEpsilonClassEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.reverseBetaEpsilonClassEquiv`: the identifications of
+  $`\varepsilon`-classes.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.epsilon_reverseAlphaGeneratorEquiv`,
-  `TauCeti.HeegaardRegionSystem.epsilon_reverseBetaGeneratorEquiv`: reversal carries `ε(x, y)` to
-  `ε(x, y)`.
-* `TauCeti.HeegaardRegionSystem.epsilonClass_reverseAlphaGeneratorEquiv_eq_iff`,
-  `TauCeti.HeegaardRegionSystem.epsilonClass_reverseBetaGeneratorEquiv_eq_iff`: reversal preserves
-  and reflects lying in the same `ε`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_reverseAlphaGeneratorEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.epsilon_reverseBetaGeneratorEquiv`: reversal carries
+  $`\varepsilon(x, y)` to $`\varepsilon(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_reverseAlphaGeneratorEquiv_eq_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_reverseBetaGeneratorEquiv_eq_iff`: reversal
+  preserves and reflects lying in the same $`\varepsilon`-class.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`).
 -/
 
 public section
@@ -83,15 +93,16 @@ universe u v w
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint)
 
-/-! ### Reversing some `α`-curves -/
+/-! ### Reversing some $`\alpha`-curves -/
 
 section Alpha
 
 variable (s : Finset (Fin n))
 
-/-- **The `1`-chains on `α ∪ β` after reversing the `α`-curves of `s`.** On a reversed curve the
-arc starting at `p` is the original arc starting at `H.alphaNext.symm p`, traversed backwards, so it
-carries minus the coefficient of that arc. The other coefficients are unchanged. -/
+/-- *The $`1`-chains on $`\alpha \cup \beta` after reversing the $`\alpha`-curves of {lean}`s`.* On
+a reversed curve the arc starting at $`p` is the original arc starting at
+$`\operatorname{alphaNext}^{-1}(p)`, traversed backwards, so it carries minus the coefficient of
+that arc. The other coefficients are unchanged. -/
 def reverseAlphaChain : (Point → ℤ) × (Point → ℤ) ≃+ (Point → ℤ) × (Point → ℤ) where
   toFun e := (fun p => if H.alpha p ∈ s then -e.1 (H.alphaNext.symm p) else e.1 p, e.2)
   invFun e := (fun p => if H.alpha p ∈ s then -e.1 (H.alphaNext p) else e.1 p, e.2)
@@ -102,8 +113,8 @@ def reverseAlphaChain : (Point → ℤ) × (Point → ℤ) ≃+ (Point → ℤ) 
 
 variable {H s} {p : Point}
 
-/-- On a reversed `α`-curve, the coefficient on the reversed arc starting at `p` is minus the
-coefficient on the original arc ending at `p`. -/
+/-- On a reversed $`\alpha`-curve, the coefficient on the reversed arc starting at {lean}`p` is
+minus the coefficient on the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseAlphaChain_fst_of_mem (e : (Point → ℤ) × (Point → ℤ)) (hp : H.alpha p ∈ s) :
     (H.reverseAlphaChain s e).1 p = -e.1 (H.alphaNext.symm p) :=
@@ -114,14 +125,15 @@ theorem reverseAlphaChain_fst_of_notMem (e : (Point → ℤ) × (Point → ℤ))
     (H.reverseAlphaChain s e).1 p = e.1 p :=
   ite_eq_right hp
 
-/-- The coefficients on the `β`-arcs are unchanged. -/
+/-- The coefficients on the $`\beta`-arcs are unchanged. -/
 @[simp]
 theorem reverseAlphaChain_snd (e : (Point → ℤ) × (Point → ℤ)) :
     (H.reverseAlphaChain s e).2 = e.2 :=
   (rfl)
 
-/-- Read back in the original diagram, the coefficient on the original arc starting at `p` of a
-reversed `α`-curve is minus the coefficient on the reversed arc starting at `H.alphaNext p`. -/
+/-- Read back in the original diagram, the coefficient on the original arc starting at {lean}`p` of
+a reversed $`\alpha`-curve is minus the coefficient on the reversed arc starting at
+{lean}`H.alphaNext p`. -/
 @[simp]
 theorem reverseAlphaChain_symm_fst_of_mem (e : (Point → ℤ) × (Point → ℤ)) (hp : H.alpha p ∈ s) :
     ((H.reverseAlphaChain s).symm e).1 p = -e.1 (H.alphaNext p) :=
@@ -132,7 +144,7 @@ theorem reverseAlphaChain_symm_fst_of_notMem (e : (Point → ℤ) × (Point → 
     (hp : H.alpha p ∉ s) : ((H.reverseAlphaChain s).symm e).1 p = e.1 p :=
   ite_eq_right hp
 
-/-- Read back in the original diagram, the coefficients on the `β`-arcs are unchanged. -/
+/-- Read back in the original diagram, the coefficients on the $`\beta`-arcs are unchanged. -/
 @[simp]
 theorem reverseAlphaChain_symm_snd (e : (Point → ℤ) × (Point → ℤ)) :
     ((H.reverseAlphaChain s).symm e).2 = e.2 :=
@@ -140,7 +152,7 @@ theorem reverseAlphaChain_symm_snd (e : (Point → ℤ) × (Point → ℤ)) :
 
 variable (H s)
 
-/-- The boundary of the `α`-part of a chain is the same in the two diagrams. -/
+/-- The boundary of the $`\alpha`-part of a chain is the same in the two diagrams. -/
 @[simp]
 theorem alphaArcBoundary_reverseAlpha_reverseAlphaChain_fst (e : (Point → ℤ) × (Point → ℤ)) :
     (H.reverseAlpha s).alphaArcBoundary (H.reverseAlphaChain s e).1 = H.alphaArcBoundary e.1 := by
@@ -155,7 +167,7 @@ theorem alphaArcBoundary_reverseAlpha_reverseAlphaChain_fst (e : (Point → ℤ)
       alphaArcBoundary_apply, reverseAlphaChain_fst_of_notMem _ hq',
       reverseAlphaChain_fst_of_notMem _ hq]
 
-/-- **The identification of chains keeps boundaries.** -/
+/-- *The identification of chains keeps boundaries.* -/
 theorem arcBoundary_reverseAlpha_reverseAlphaChain (e : (Point → ℤ) × (Point → ℤ)) :
     (H.reverseAlpha s).arcBoundary (H.reverseAlphaChain s e) = H.arcBoundary e := by
   simp
@@ -195,9 +207,9 @@ theorem reverseAlphaChain_mem_arcRelations_reverseAlpha_iff {e : (Point → ℤ)
 
 variable (H s)
 
-/-- **Curve homology after reversing some `α`-curves.** The identification of chains
-`TauCeti.HeegaardRegionSystem.reverseAlphaChain` identifies the groups in which the classes `ε`
-live. -/
+/-- *Curve homology after reversing some $`\alpha`-curves.* The identification of chains
+{name}`TauCeti.HeegaardRegionSystem.reverseAlphaChain` identifies the groups in which the classes
+$`\varepsilon` live. -/
 def reverseAlphaCurveHomologyEquiv : H.CurveHomology ≃+ (H.reverseAlpha s).CurveHomology :=
   CurveHomology.mapEquiv H (H.reverseAlpha s) (H.reverseAlphaChain s)
     (fun _ => reverseAlphaChain_mem_arcCycles_reverseAlpha_iff)
@@ -233,8 +245,9 @@ theorem isConnectingChain_reverseAlpha_reverseAlphaChain_iff {x y : H.Generator}
   simp only [isConnectingChain_iff, alphaArcBoundary_reverseAlpha_reverseAlphaChain_fst,
     reverseAlphaChain_snd, betaArcBoundary_reverseAlpha, generatorChain_reverseAlphaGeneratorEquiv]
 
-/-- **Reversing some `α`-curves transports the classes `ε`**: the class `ε(x, y)` in the reversed
-diagram is the image of the class `ε(x, y)` in the original one. -/
+/-- *Reversing some $`\alpha`-curves transports the classes $`\varepsilon`*: the class
+$`\varepsilon(x, y)` in the reversed diagram is the image of the class $`\varepsilon(x, y)` in the
+original one. -/
 @[simp]
 theorem epsilon_reverseAlphaGeneratorEquiv (x y : H.Generator) :
     (H.reverseAlpha s).epsilon (H.reverseAlphaGeneratorEquiv s x)
@@ -245,8 +258,9 @@ theorem epsilon_reverseAlphaGeneratorEquiv (x y : H.Generator) :
     reverseAlphaCurveHomologyEquiv_mk]
 
 variable {H s} in
-/-- Reversing some `α`-curves does not change the `ε`-classes: two generators lie in the same class
-of the reversed diagram exactly when they lie in the same class of the original one. -/
+/-- Reversing some $`\alpha`-curves does not change the $`\varepsilon`-classes: two generators lie
+in the same class of the reversed diagram exactly when they lie in the same class of the original
+one. -/
 @[simp]
 theorem epsilonClass_reverseAlphaGeneratorEquiv_eq_iff {x y : H.Generator} :
     (H.reverseAlpha s).epsilonClass (H.reverseAlphaGeneratorEquiv s x) =
@@ -255,22 +269,23 @@ theorem epsilonClass_reverseAlphaGeneratorEquiv_eq_iff {x y : H.Generator} :
   epsilonClass_eq_epsilonClass_iff_of_epsilon_eq (H.reverseAlphaCurveHomologyEquiv s).injective
     (H.epsilon_reverseAlphaGeneratorEquiv s)
 
-/-- The identification of the `ε`-classes of a diagram with those of the diagram with some
-`α`-curves reversed, sending the class of `x` to the class of `x`. -/
+/-- The identification of the $`\varepsilon`-classes of a diagram with those of the diagram with
+some $`\alpha`-curves reversed, sending the class of $`x` to the class of $`x`. -/
 noncomputable def reverseAlphaEpsilonClassEquiv :
     H.EpsilonClass ≃ (H.reverseAlpha s).EpsilonClass :=
   EpsilonClass.equivOfSurjective (H.reverseAlphaGeneratorEquiv s)
     (fun _ _ => epsilonClass_reverseAlphaGeneratorEquiv_eq_iff)
     ((epsilonClass_surjective _).comp (H.reverseAlphaGeneratorEquiv s).surjective)
 
-/-- The identification sends the class of `x` to the class of `x` in the reversed diagram. -/
+/-- The identification sends the class of {lean}`x` to the class of {lean}`x` in the reversed
+diagram. -/
 @[simp]
 theorem reverseAlphaEpsilonClassEquiv_epsilonClass (x : H.Generator) :
     H.reverseAlphaEpsilonClassEquiv s (H.epsilonClass x) =
       (H.reverseAlpha s).epsilonClass (H.reverseAlphaGeneratorEquiv s x) :=
   EpsilonClass.equivOfSurjective_epsilonClass _ _ _ x
 
-/-- **Reversing some `α`-curves transports the differences of `ε`-classes.** -/
+/-- *Reversing some $`\alpha`-curves transports the differences of $`\varepsilon`-classes.* -/
 @[simp]
 theorem EpsilonClass.epsilon_reverseAlphaEpsilonClassEquiv (c d : H.EpsilonClass) :
     EpsilonClass.epsilon (H.reverseAlpha s) (H.reverseAlphaEpsilonClassEquiv s c)
@@ -280,13 +295,14 @@ theorem EpsilonClass.epsilon_reverseAlphaEpsilonClassEquiv (c d : H.EpsilonClass
 
 end Alpha
 
-/-! ### Reversing the `β`-curves -/
+/-! ### Reversing the $`\beta`-curves -/
 
 section Beta
 
-/-- **The `1`-chains on `α ∪ β` after reversing the `β`-curves.** The arc starting at `p` of the
-reversed diagram is the original arc starting at `H.betaNext.symm p`, traversed backwards, so it
-carries minus the coefficient of that arc. The coefficients on the `α`-arcs are unchanged. -/
+/-- *The $`1`-chains on $`\alpha \cup \beta` after reversing the $`\beta`-curves.* The arc starting
+at $`p` of the reversed diagram is the original arc starting at $`\operatorname{betaNext}^{-1}(p)`,
+traversed backwards, so it carries minus the coefficient of that arc. The coefficients on the
+$`\alpha`-arcs are unchanged. -/
 def reverseBetaChain : (Point → ℤ) × (Point → ℤ) ≃+ (Point → ℤ) × (Point → ℤ) where
   toFun e := (e.1, fun p => -e.2 (H.betaNext.symm p))
   invFun e := (e.1, fun p => -e.2 (H.betaNext p))
@@ -296,26 +312,26 @@ def reverseBetaChain : (Point → ℤ) × (Point → ℤ) ≃+ (Point → ℤ) �
 
 variable {H}
 
-/-- The coefficients on the `α`-arcs are unchanged. -/
+/-- The coefficients on the $`\alpha`-arcs are unchanged. -/
 @[simp]
 theorem reverseBetaChain_fst (e : (Point → ℤ) × (Point → ℤ)) : (H.reverseBetaChain e).1 = e.1 :=
   (rfl)
 
-/-- The coefficient on the reversed `β`-arc starting at `p` is minus the coefficient on the
-original arc ending at `p`. -/
+/-- The coefficient on the reversed $`\beta`-arc starting at {lean}`p` is minus the coefficient on
+the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseBetaChain_snd_apply (e : (Point → ℤ) × (Point → ℤ)) (p : Point) :
     (H.reverseBetaChain e).2 p = -e.2 (H.betaNext.symm p) :=
   (rfl)
 
-/-- Read back in the original diagram, the coefficients on the `α`-arcs are unchanged. -/
+/-- Read back in the original diagram, the coefficients on the $`\alpha`-arcs are unchanged. -/
 @[simp]
 theorem reverseBetaChain_symm_fst (e : (Point → ℤ) × (Point → ℤ)) :
     (H.reverseBetaChain.symm e).1 = e.1 :=
   (rfl)
 
-/-- Read back in the original diagram, the coefficient on the original `β`-arc starting at `p` is
-minus the coefficient on the reversed arc starting at `H.betaNext p`. -/
+/-- Read back in the original diagram, the coefficient on the original $`\beta`-arc starting at
+{lean}`p` is minus the coefficient on the reversed arc starting at {lean}`H.betaNext p`. -/
 @[simp]
 theorem reverseBetaChain_symm_snd_apply (e : (Point → ℤ) × (Point → ℤ)) (p : Point) :
     (H.reverseBetaChain.symm e).2 p = -e.2 (H.betaNext p) :=
@@ -323,7 +339,7 @@ theorem reverseBetaChain_symm_snd_apply (e : (Point → ℤ) × (Point → ℤ))
 
 variable (H)
 
-/-- The boundary of the `β`-part of a chain is the same in the two diagrams. -/
+/-- The boundary of the $`\beta`-part of a chain is the same in the two diagrams. -/
 @[simp]
 theorem betaArcBoundary_reverseBeta_reverseBetaChain_snd (e : (Point → ℤ) × (Point → ℤ)) :
     H.reverseBeta.betaArcBoundary (H.reverseBetaChain e).2 = H.betaArcBoundary e.2 := by
@@ -332,7 +348,7 @@ theorem betaArcBoundary_reverseBeta_reverseBetaChain_snd (e : (Point → ℤ) ×
     Equiv.symm_apply_apply, betaArcBoundary_apply]
   abel
 
-/-- **The identification of chains keeps boundaries.** -/
+/-- *The identification of chains keeps boundaries.* -/
 theorem arcBoundary_reverseBeta_reverseBetaChain (e : (Point → ℤ) × (Point → ℤ)) :
     H.reverseBeta.arcBoundary (H.reverseBetaChain e) = H.arcBoundary e := by
   simp
@@ -367,9 +383,9 @@ theorem reverseBetaChain_mem_arcRelations_reverseBeta_iff {e : (Point → ℤ) �
 
 variable (H)
 
-/-- **Curve homology after reversing the `β`-curves.** The identification of chains
-`TauCeti.HeegaardRegionSystem.reverseBetaChain` identifies the groups in which the classes `ε`
-live. -/
+/-- *Curve homology after reversing the $`\beta`-curves.* The identification of chains
+{name}`TauCeti.HeegaardRegionSystem.reverseBetaChain` identifies the groups in which the classes
+$`\varepsilon` live. -/
 def reverseBetaCurveHomologyEquiv : H.CurveHomology ≃+ H.reverseBeta.CurveHomology :=
   CurveHomology.mapEquiv H H.reverseBeta H.reverseBetaChain
     (fun _ => reverseBetaChain_mem_arcCycles_reverseBeta_iff)
@@ -403,8 +419,9 @@ theorem isConnectingChain_reverseBeta_reverseBetaChain_iff {x y : H.Generator}
   simp only [isConnectingChain_iff, betaArcBoundary_reverseBeta_reverseBetaChain_snd,
     reverseBetaChain_fst, alphaArcBoundary_reverseBeta, generatorChain_reverseBetaGeneratorEquiv]
 
-/-- **Reversing the `β`-curves transports the classes `ε`**: the class `ε(x, y)` in the reversed
-diagram is the image of the class `ε(x, y)` in the original one. -/
+/-- *Reversing the $`\beta`-curves transports the classes $`\varepsilon`*: the class
+$`\varepsilon(x, y)` in the reversed diagram is the image of the class $`\varepsilon(x, y)` in the
+original one. -/
 @[simp]
 theorem epsilon_reverseBetaGeneratorEquiv (x y : H.Generator) :
     H.reverseBeta.epsilon (H.reverseBetaGeneratorEquiv x) (H.reverseBetaGeneratorEquiv y) =
@@ -414,8 +431,9 @@ theorem epsilon_reverseBetaGeneratorEquiv (x y : H.Generator) :
     reverseBetaCurveHomologyEquiv_mk]
 
 variable {H} in
-/-- Reversing the `β`-curves does not change the `ε`-classes: two generators lie in the same class
-of the reversed diagram exactly when they lie in the same class of the original one. -/
+/-- Reversing the $`\beta`-curves does not change the $`\varepsilon`-classes: two generators lie in
+the same class of the reversed diagram exactly when they lie in the same class of the original one.
+-/
 @[simp]
 theorem epsilonClass_reverseBetaGeneratorEquiv_eq_iff {x y : H.Generator} :
     H.reverseBeta.epsilonClass (H.reverseBetaGeneratorEquiv x) =
@@ -424,21 +442,22 @@ theorem epsilonClass_reverseBetaGeneratorEquiv_eq_iff {x y : H.Generator} :
   epsilonClass_eq_epsilonClass_iff_of_epsilon_eq H.reverseBetaCurveHomologyEquiv.injective
     H.epsilon_reverseBetaGeneratorEquiv
 
-/-- The identification of the `ε`-classes of a diagram with those of the diagram with its
-`β`-curves reversed, sending the class of `x` to the class of `x`. -/
+/-- The identification of the $`\varepsilon`-classes of a diagram with those of the diagram with its
+$`\beta`-curves reversed, sending the class of $`x` to the class of $`x`. -/
 noncomputable def reverseBetaEpsilonClassEquiv : H.EpsilonClass ≃ H.reverseBeta.EpsilonClass :=
   EpsilonClass.equivOfSurjective H.reverseBetaGeneratorEquiv
     (fun _ _ => epsilonClass_reverseBetaGeneratorEquiv_eq_iff)
     ((epsilonClass_surjective _).comp H.reverseBetaGeneratorEquiv.surjective)
 
-/-- The identification sends the class of `x` to the class of `x` in the reversed diagram. -/
+/-- The identification sends the class of {lean}`x` to the class of {lean}`x` in the reversed
+diagram. -/
 @[simp]
 theorem reverseBetaEpsilonClassEquiv_epsilonClass (x : H.Generator) :
     H.reverseBetaEpsilonClassEquiv (H.epsilonClass x) =
       H.reverseBeta.epsilonClass (H.reverseBetaGeneratorEquiv x) :=
   EpsilonClass.equivOfSurjective_epsilonClass _ _ _ x
 
-/-- **Reversing the `β`-curves transports the differences of `ε`-classes.** -/
+/-- *Reversing the $`\beta`-curves transports the differences of $`\varepsilon`-classes.* -/
 @[simp]
 theorem EpsilonClass.epsilon_reverseBetaEpsilonClassEquiv (c d : H.EpsilonClass) :
     EpsilonClass.epsilon H.reverseBeta (H.reverseBetaEpsilonClassEquiv c)

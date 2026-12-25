@@ -12,73 +12,86 @@ import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Algebra.Order.Ring.Cast
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regions of a grid diagram on the torus
 
-The horizontal circles `α_r = {y = r / n}` and the vertical circles `β_c = {x = c / n}` of
-`TauCeti.gridCurveSystem n` cut the torus `T² = ℝ² / ℤ²` into `n²` open squares. This file
-identifies these squares with the regions of `TauCeti.GridDiagram.heegaardRegionSystem`, and the
-`O`- and `X`-markings of a grid diagram with its basepoints.
+The horizontal circles $`\alpha_r = \{y = r / n\}` and the vertical circles
+$`\beta_c = \{x = c / n\}` of {forward_lean}`TauCeti.gridCurveSystem n` cut the torus
+$`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` into $`n^2` open squares. This file identifies these squares
+with the regions of {name}`TauCeti.GridDiagram.heegaardRegionSystem`, and the $`O`- and
+$`X`-markings of a grid diagram with its basepoints.
 
-**The equations of the circles.** A point `[v]` of the torus, `v ∈ ℝ²`, lies on a horizontal
-circle exactly when `n v₁ ∈ ℤ`, and on a vertical circle exactly when `n v₀ ∈ ℤ`
-(`TauCeti.coe_mem_alpha_support_gridCurveSystem_iff`,
-`TauCeti.coe_mem_beta_support_gridCurveSystem_iff`).
+*The equations of the circles.* A point $`[v]` of the torus, $`v \in \mathbb{R}^2`, lies on a
+horizontal circle exactly when $`n v_1 \in \mathbb{Z}`, and on a vertical circle exactly when
+$`n v_0 \in \mathbb{Z}` ({forward}`TauCeti.coe_mem_alpha_support_gridCurveSystem_iff`,
+{forward}`TauCeti.coe_mem_beta_support_gridCurveSystem_iff`).
 
-**The regions.** For `(c, r) ∈ Fin n × Fin n`, `TauCeti.gridTorusRegion n (c, r)` is the image of
-the open square `c < n v₀ < c + 1`, `r < n v₁ < r + 1`, whose lower-left corner is the grid point
-`x_{(c, r)} = [(c / n, r / n)]`. These `n²` sets are open
-(`TauCeti.isOpen_gridTorusRegion`), connected (`TauCeti.isConnected_gridTorusRegion`) and pairwise
-disjoint (`TauCeti.pairwise_disjoint_gridTorusRegion`), and they cover the complement of the
-circles exactly (`TauCeti.iUnion_gridTorusRegion`). So they are its connected components
-(`TauCeti.connectedComponentIn_eq_gridTorusRegion`), and `p ↦ R_p` is a bijection from
-`Fin n × Fin n` onto the components (`TauCeti.gridTorusRegionEquiv`). This is the indexing of the
-regions of the region system, in which the region `(c, r)` is the square with lower-left corner
-`(c, r)`.
+*The regions.* For $`(c, r) \in \operatorname{Fin}(n) \times \operatorname{Fin}(n)`,
+{forward_lean}`TauCeti.gridTorusRegion n (c, r)` is the image of the open square
+$`c < n v_0 < c + 1`, $`r < n v_1 < r + 1`, whose lower-left corner is the grid point
+$`x_{(c, r)} = [(c / n, r / n)]`. These $`n^2` sets are open
+({forward}`TauCeti.isOpen_gridTorusRegion`), connected
+({forward}`TauCeti.isConnected_gridTorusRegion`) and pairwise disjoint
+({forward}`TauCeti.pairwise_disjoint_gridTorusRegion`), and they cover the complement of the circles
+exactly ({forward}`TauCeti.iUnion_gridTorusRegion`). So they are its connected components
+({forward}`TauCeti.connectedComponentIn_eq_gridTorusRegion`), and $`p \mapsto R_p` is a bijection
+from {forward_lean}`Fin n × Fin n` onto the components ({forward}`TauCeti.gridTorusRegionEquiv`).
+This is the indexing of the regions of the region system, in which the region $`(c, r)` is the
+square with lower-left corner $`(c, r)`.
 
-**Incidences.** The arc of `α_r` from `x_p` to the next grid point is `x_p + (s, 0)`,
-`0 < s < 1 / n`, and the arc of `β_c` from `x_p` is `x_p + (0, s)`. Pushed off these arcs to their
-left, in the directions `(0, 1)` and `(-1, 0)`, and to their right, in the directions `(0, -1)`
-and `(1, 0)`, by less than `1 / n`, the points land in the regions recorded as `alphaLeft p`,
-`alphaRight p`, `betaLeft p` and `betaRight p` by the region system
-(`TauCeti.GridDiagram.gridTorusPoint_add_mem_gridTorusRegion_alphaLeft` and its three companions).
-The left normal of a direction `u` is its rotation `(-u₁, u₀)` by a quarter turn, for the standard
-orientation of the torus.
+*Incidences.* The arc of $`\alpha_r` from $`x_p` to the next grid point is $`x_p + (s, 0)`,
+$`0 < s < 1 / n`, and the arc of $`\beta_c` from $`x_p` is $`x_p + (0, s)`. Pushed off these arcs to
+their left, in the directions $`(0, 1)` and $`(-1, 0)`, and to their right, in the directions
+$`(0, -1)` and $`(1, 0)`, by less than $`1 / n`, the points land in the regions recorded as
+$`\operatorname{alphaLeft}(p)`, $`\operatorname{alphaRight}(p)`, $`\operatorname{betaLeft}(p)` and
+$`\operatorname{betaRight}(p)` by the region system
+({forward}`TauCeti.GridDiagram.gridTorusPoint_add_mem_gridTorusRegion_alphaLeft` and its three
+companions). The left normal of a direction $`u` is its rotation $`(-u_1, u_0)` by a quarter turn,
+for the standard orientation of the torus.
 
-**Markings.** The `O`-marking of the column `c` sits at the centre of the square `(c, O c)`, and
-the `X`-marking at the centre of `(c, X c)` (`TauCeti.GridDiagram.torusMarking`). The basepoint
-regions of the region system are the components of the complement of the circles containing
-these markings (`TauCeti.GridDiagram.gridTorusRegionEquiv_symm_mk_torusMarking`).
+*Markings.* The $`O`-marking of the column $`c` sits at the centre of the square
+{forward_lean (ns := TauCeti.GridDiagram)}`(c, O c)`, and the $`X`-marking at the centre of
+{forward_lean (ns := TauCeti.GridDiagram)}`(c, X c)` ({forward}`TauCeti.GridDiagram.torusMarking`).
+The basepoint regions of the region system are the components of the complement of the circles
+containing these markings
+({forward}`TauCeti.GridDiagram.gridTorusRegionEquiv_symm_mk_torusMarking`).
 
 The proofs follow those for the lens-space diagram in
-`TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`.
+{module -checked}`TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`.
 
 ## Main definitions
 
-* `TauCeti.gridTorusRegion`: the open square `R_p` of the torus with lower-left corner `x_p`.
-* `TauCeti.gridTorusRegionEquiv`: `Fin n × Fin n` is the set of connected components of the
-  complement of the grid circles.
-* `TauCeti.GridDiagram.torusMarking`: the `O`- and `X`-markings of a grid diagram on the torus.
+* {forward}`TauCeti.gridTorusRegion`: the open square $`R_p` of the torus with lower-left corner
+  $`x_p`.
+* {forward}`TauCeti.gridTorusRegionEquiv`: {forward_lean}`Fin n × Fin n` is the set of connected
+  components of the complement of the grid circles.
+* {forward}`TauCeti.GridDiagram.torusMarking`: the $`O`- and $`X`-markings of a grid diagram on the
+  torus.
 
 ## Main results
 
-* `TauCeti.iUnion_gridTorusRegion`, `TauCeti.pairwise_disjoint_gridTorusRegion`: the squares
-  partition the complement of the circles.
-* `TauCeti.connectedComponentIn_eq_gridTorusRegion`: the squares are the connected components of
-  the complement of the circles.
-* `TauCeti.GridDiagram.gridTorusPoint_add_mem_gridTorusRegion_alphaLeft` and its three
-  companions: the regions of `G.heegaardRegionSystem` to either side of its arcs are those of the
-  torus.
-* `TauCeti.GridDiagram.gridTorusRegionEquiv_symm_mk_torusMarking`: the basepoints of
-  `G.heegaardRegionSystem` are the regions of the markings.
+* {forward}`TauCeti.iUnion_gridTorusRegion`, {forward}`TauCeti.pairwise_disjoint_gridTorusRegion`:
+  the squares partition the complement of the circles.
+* {forward}`TauCeti.connectedComponentIn_eq_gridTorusRegion`: the squares are the connected
+  components of the complement of the circles.
+* {forward}`TauCeti.GridDiagram.gridTorusPoint_add_mem_gridTorusRegion_alphaLeft` and its three
+  companions: the regions of
+  {name (full := TauCeti.GridDiagram.heegaardRegionSystem)}`heegaardRegionSystem` to either side
+  of its arcs are those of the torus.
+* {forward}`TauCeti.GridDiagram.gridTorusRegionEquiv_symm_mk_torusMarking`: the basepoints of
+  {name (full := TauCeti.GridDiagram.heegaardRegionSystem)}`heegaardRegionSystem` are the regions
+  of the markings.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2.
-* P. Ozsváth, A. Stipsicz and Z. Szabó, *Grid Homology for Knots and Links*, Mathematical
-  Surveys and Monographs **208**, AMS, 2015, §4.1.
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2.
+* P. Ozsváth, A. Stipsicz and Z. Szabó, _Grid Homology for Knots and Links_, Mathematical
+  Surveys and Monographs *208*, AMS, 2015, §4.1.
 -/
 
 public section
@@ -91,22 +104,23 @@ namespace TauCeti
 
 variable (n : ℕ)
 
-/-- The open square `c < n v₀ < c + 1`, `r < n v₁ < r + 1` of `ℝ²`. -/
+/-- The open square $`c < n v_0 < c + 1`, $`r < n v_1 < r + 1` of $`\mathbb{R}^2`. -/
 private def gridSquare (p : Fin n × Fin n) : Set (Fin 2 → ℝ) :=
   (fun v ↦ (n : ℝ) * v 0) ⁻¹' Ioo (p.1 : ℝ) (p.1 + 1) ∩
     (fun v ↦ (n : ℝ) * v 1) ⁻¹' Ioo (p.2 : ℝ) (p.2 + 1)
 
-/-- **The regions of a grid on the torus.** For `p = (c, r)`, the image `R_p` in the torus
-`T² = ℝ² / ℤ²` of the open square `c < n v₀ < c + 1`, `r < n v₁ < r + 1`, whose lower-left corner
-is the grid point `x_p = [(c / n, r / n)]`. These are the connected components of the complement
-of the grid circles (`TauCeti.connectedComponentIn_eq_gridTorusRegion`). -/
+/-- *The regions of a grid on the torus.* For $`p = (c, r)`, the image $`R_p` in the torus
+$`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` of the open square $`c < n v_0 < c + 1`, $`r < n v_1 < r + 1`,
+whose lower-left corner is the grid point $`x_p = [(c / n, r / n)]`. These are the connected
+components of the complement of the grid circles
+({forward}`TauCeti.connectedComponentIn_eq_gridTorusRegion`). -/
 def gridTorusRegion (p : Fin n × Fin n) : Set (UnitAddTorus (Fin 2)) :=
   (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) '' gridSquare n p
 
 variable {n}
 
-/-- A point lies in the region `R_{(c, r)}` exactly when it has a lift `v ∈ ℝ²` with
-`c < n v₀ < c + 1` and `r < n v₁ < r + 1`. -/
+/-- A point lies in the region $`R_{(c, r)}` exactly when it has a lift $`v \in \mathbb{R}^2` with
+$`c < n v_0 < c + 1` and $`r < n v_1 < r + 1`. -/
 theorem mem_gridTorusRegion_iff {p : Fin n × Fin n} {x : UnitAddTorus (Fin 2)} :
     x ∈ gridTorusRegion n p ↔
       ∃ v : Fin 2 → ℝ, (fun i ↦ (v i : UnitAddCircle)) = x ∧
@@ -114,9 +128,9 @@ theorem mem_gridTorusRegion_iff {p : Fin n × Fin n} {x : UnitAddTorus (Fin 2)} 
   simp only [gridTorusRegion, gridSquare, mem_image, mem_inter_iff, mem_preimage, mem_Ioo]
   exact exists_congr fun v ↦ by tauto
 
-/-- **A criterion for membership in `R_{(c, r)}`.** The image of a point `v ∈ ℝ²` lies in the
-region `R_{(c, r)}` when its translate by an integer vector `k` lies in the open square
-`c < n v₀ < c + 1`, `r < n v₁ < r + 1`. -/
+/-- *A criterion for membership in $`R_{(c, r)}`.* The image of a point $`v \in \mathbb{R}^2` lies
+in the region $`R_{(c, r)}` when its translate by an integer vector {lean}`k` lies in the open
+square $`c < n v_0 < c + 1`, $`r < n v_1 < r + 1`. -/
 theorem coe_mem_gridTorusRegion {p : Fin n × Fin n} {v : Fin 2 → ℝ} (k : Fin 2 → ℤ)
     (h₀ : (p.1 : ℝ) < n * (v 0 + k 0)) (h₁ : n * (v 0 + k 0) < p.1 + 1)
     (h₂ : (p.2 : ℝ) < n * (v 1 + k 1)) (h₃ : n * (v 1 + k 1) < p.2 + 1) :
@@ -125,7 +139,7 @@ theorem coe_mem_gridTorusRegion {p : Fin n × Fin n} {v : Fin 2 → ℝ} (k : Fi
     (UnitAddTorus.coe_eq_coe_iff.2 ⟨k, rfl⟩).symm, h₀, h₁, h₂, h₃⟩
 
 /-- The regions are open: each is the image of an open square under the open quotient map
-`ℝ² → T²`. -/
+$`\mathbb{R}^2 \to T^2`. -/
 theorem isOpen_gridTorusRegion (p : Fin n × Fin n) : IsOpen (gridTorusRegion n p) := by
   have h₀ : Continuous fun v : Fin 2 → ℝ ↦ (n : ℝ) * v 0 :=
     continuous_const.mul (continuous_apply 0)
@@ -139,15 +153,15 @@ private theorem convex_gridSquare (p : Fin n × Fin n) : Convex ℝ (gridSquare 
   ((convex_Ioo _ _).is_linear_preimage ((n : ℝ) • LinearMap.proj 0).isLinear).inter
     ((convex_Ioo _ _).is_linear_preimage ((n : ℝ) • LinearMap.proj 1).isLinear)
 
-/-- The grid point `x_{(c, r)}` moved by `(s, t)` is the image of `(c / n + s, r / n + t)`. -/
+/-- The grid point $`x_{(c, r)}` moved by $`(s, t)` is the image of $`(c / n + s, r / n + t)`. -/
 private theorem gridTorusPoint_add_eq (p : Fin n × Fin n) (s t : ℝ) :
     gridTorusPoint n p + ![(s : UnitAddCircle), (t : UnitAddCircle)] =
       fun i ↦ ((![p.1 / n + s, p.2 / n + t] i : ℝ) : UnitAddCircle) := by
   ext i
   fin_cases i <;> simp [gridLineCoord_def]
 
-/-- **The region `R_p` is the square to the upper right of `x_p`.** The grid point `x_p` moved by
-`(s, t)` with `0 < s, t < 1 / n` lies in the region `R_p`. -/
+/-- *The region $`R_p` is the square to the upper right of $`x_p`.* The grid point $`x_p` moved by
+$`(s, t)` with $`0 < s, t < 1 / n` lies in the region $`R_p`. -/
 theorem gridTorusPoint_add_mem_gridTorusRegion (p : Fin n × Fin n) {s t : ℝ} (hs₀ : 0 < s)
     (hs : s < 1 / n) (ht₀ : 0 < t) (ht : t < 1 / n) :
     gridTorusPoint n p + ![(s : UnitAddCircle), (t : UnitAddCircle)] ∈ gridTorusRegion n p := by
@@ -159,7 +173,7 @@ theorem gridTorusPoint_add_mem_gridTorusRegion (p : Fin n × Fin n) {s t : ℝ} 
       add_zero, mul_add, mul_div_cancel₀ _ hn.ne'] <;>
     linarith [mul_pos hn hs₀, mul_pos hn ht₀]
 
-/-- The centre `x_p + (1 / (2 n), 1 / (2 n))` of the square `R_p` lies in it. -/
+/-- The centre $`x_p + (1 / (2 n), 1 / (2 n))` of the square $`R_p` lies in it. -/
 private theorem gridTorusPoint_add_centre_mem_gridTorusRegion (p : Fin n × Fin n) :
     gridTorusPoint n p +
         ![((1 / (2 * n) : ℝ) : UnitAddCircle), ((1 / (2 * n) : ℝ) : UnitAddCircle)] ∈
@@ -171,7 +185,7 @@ private theorem gridTorusPoint_add_centre_mem_gridTorusRegion (p : Fin n × Fin 
     linarith
   exact gridTorusPoint_add_mem_gridTorusRegion p h h' h h'
 
-/-- Each region `R_p` is nonempty. -/
+/-- Each region $`R_p` is nonempty. -/
 theorem gridTorusRegion_nonempty (p : Fin n × Fin n) : (gridTorusRegion n p).Nonempty :=
   ⟨_, gridTorusPoint_add_centre_mem_gridTorusRegion p⟩
 
@@ -180,8 +194,8 @@ theorem isConnected_gridTorusRegion (p : Fin n × Fin n) : IsConnected (gridToru
   ⟨gridTorusRegion_nonempty p, (convex_gridSquare p).isPreconnected.image _
     UnitAddTorus.isOpenQuotientMap_coe.continuous.continuousOn⟩
 
-/-- **The regions are pairwise disjoint.** Two lifts of a common point differ by an integer vector
-`m`, and each coordinate of a lift determines its grid index. -/
+/-- *The regions are pairwise disjoint.* Two lifts of a common point differ by an integer vector
+$`m`, and each coordinate of a lift determines its grid index. -/
 theorem pairwise_disjoint_gridTorusRegion : Pairwise (Disjoint on (gridTorusRegion n)) := by
   intro p q hpq
   refine disjoint_left.2 fun x hp hq ↦ hpq ?_
@@ -195,8 +209,8 @@ theorem pairwise_disjoint_gridTorusRegion : Pairwise (Disjoint on (gridTorusRegi
 
 /-! ### The complement of the circles -/
 
-/-- A real `y` with `n y ∈ ℤ` reduces modulo one to a grid line coordinate `r / n`, and
-conversely. -/
+/-- A real {lean}`y` with $`n y \in \mathbb{Z}` reduces modulo one to a grid line coordinate
+$`r / n`, and conversely. -/
 private theorem exists_intCast_eq_mul_iff [NeZero n] {y : ℝ} :
     (∃ m : ℤ, (m : ℝ) = n * y) ↔ ∃ r : Fin n, gridLineCoord n r = (y : UnitAddCircle) := by
   have h : (∃ m : ℤ, (m : ℝ) = n * y) ↔ n • (y : UnitAddCircle) = 0 := by
@@ -206,8 +220,8 @@ private theorem exists_intCast_eq_mul_iff [NeZero n] {y : ℝ} :
   simp only [gridLineCoord_def, mul_one]
   exact ⟨fun ⟨m, hm, h⟩ ↦ ⟨⟨m, hm⟩, h⟩, fun ⟨r, h⟩ ↦ ⟨r, r.isLt, h⟩⟩
 
-/-- **The equation of the horizontal circles.** A point `[v]` of the torus lies on one of the
-horizontal circles `α_r = {y = r / n}` exactly when `n v₁` is an integer. -/
+/-- *The equation of the horizontal circles.* A point $`[v]` of the torus lies on one of the
+horizontal circles $`\alpha_r = \{y = r / n\}` exactly when $`n v_1` is an integer. -/
 theorem coe_mem_alpha_support_gridCurveSystem_iff [NeZero n] (v : Fin 2 → ℝ) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ (gridCurveSystem n).alpha.support ↔
       ∃ m : ℤ, (m : ℝ) = n * v 1 := by
@@ -219,8 +233,8 @@ theorem coe_mem_alpha_support_gridCurveSystem_iff [NeZero n] (v : Fin 2 → ℝ)
     · simp
     · simpa using h
 
-/-- **The equation of the vertical circles.** A point `[v]` of the torus lies on one of the
-vertical circles `β_c = {x = c / n}` exactly when `n v₀` is an integer. -/
+/-- *The equation of the vertical circles.* A point $`[v]` of the torus lies on one of the
+vertical circles $`\beta_c = \{x = c / n\}` exactly when $`n v_0` is an integer. -/
 theorem coe_mem_beta_support_gridCurveSystem_iff [NeZero n] (v : Fin 2 → ℝ) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ (gridCurveSystem n).beta.support ↔
       ∃ m : ℤ, (m : ℝ) = n * v 0 := by
@@ -232,7 +246,7 @@ theorem coe_mem_beta_support_gridCurveSystem_iff [NeZero n] (v : Fin 2 → ℝ) 
     · simpa using h
     · simp
 
-/-- **The regions cover the complement of the circles.** The union of the regions `R_p` is the
+/-- *The regions cover the complement of the circles.* The union of the regions $`R_p` is the
 complement of the union of the horizontal and the vertical grid circles. -/
 theorem iUnion_gridTorusRegion [NeZero n] :
     ⋃ p, gridTorusRegion n p =
@@ -268,8 +282,9 @@ theorem iUnion_gridTorusRegion [NeZero n] :
     exact ⟨(c, r), coe_mem_gridTorusRegion 0 (by simpa using hc₀) (by simpa using hc₁)
       (by simpa using hr₀) (by simpa using hr₁)⟩
 
-/-- **The regions are the connected components of the complement of the circles.** For `x` in the
-region `R_p`, the connected component of `x` in the complement of the grid circles is `R_p`. -/
+/-- *The regions are the connected components of the complement of the circles.* For {lean}`x` in
+the region $`R_p`, the connected component of {lean}`x` in the complement of the grid circles is
+$`R_p`. -/
 theorem connectedComponentIn_eq_gridTorusRegion [NeZero n] {p : Fin n × Fin n}
     {x : UnitAddTorus (Fin 2)} (hx : x ∈ gridTorusRegion n p) :
     connectedComponentIn ((gridCurveSystem n).alpha.support ∪ (gridCurveSystem n).beta.support)ᶜ
@@ -279,25 +294,26 @@ theorem connectedComponentIn_eq_gridTorusRegion [NeZero n] {p : Fin n × Fin n}
     isOpen_gridTorusRegion pairwise_disjoint_gridTorusRegion hx
 
 variable (n) in
-/-- **The regions are the connected components.** `p ↦ R_p` is a bijection from `Fin n × Fin n`
-onto the connected components of the complement of the grid circles: the component of `p` has the
-carrier `R_p` (`TauCeti.carrierIn_gridTorusRegionEquiv`), and the component of a point of `R_p` is
-that of `p` (`TauCeti.gridTorusRegionEquiv_symm_mk`). -/
+/-- *The regions are the connected components.* $`p \mapsto R_p` is a bijection from
+{lean}`Fin n × Fin n` onto the connected components of the complement of the grid circles: the
+component of $`p` has the carrier $`R_p` ({forward}`TauCeti.carrierIn_gridTorusRegionEquiv`), and
+the component of a point of $`R_p` is that of $`p`
+({forward}`TauCeti.gridTorusRegionEquiv_symm_mk`). -/
 def gridTorusRegionEquiv [NeZero n] :
     Fin n × Fin n ≃ ConnectedComponents
       ↥((gridCurveSystem n).alpha.support ∪ (gridCurveSystem n).beta.support)ᶜ :=
   (ConnectedComponents.equivOfIsOpenOfIsConnected isOpen_gridTorusRegion
     pairwise_disjoint_gridTorusRegion iUnion_gridTorusRegion isConnected_gridTorusRegion).symm
 
-/-- The connected component of the complement of the grid circles corresponding to `p` is the
-region `R_p`. -/
+/-- The connected component of the complement of the grid circles corresponding to {lean}`p` is the
+region $`R_p`. -/
 @[simp]
 theorem carrierIn_gridTorusRegionEquiv [NeZero n] (p : Fin n × Fin n) :
     (gridTorusRegionEquiv n p).carrierIn = gridTorusRegion n p :=
   ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply _ _ _ _ p
 
-/-- A point of the region `R_p` lies in the connected component of the complement of the grid
-circles corresponding to `p`. -/
+/-- A point of the region $`R_p` lies in the connected component of the complement of the grid
+circles corresponding to {lean}`p`. -/
 theorem gridTorusRegionEquiv_symm_mk [NeZero n] {p : Fin n × Fin n}
     (x : ↥((gridCurveSystem n).alpha.support ∪ (gridCurveSystem n).beta.support)ᶜ)
     (hx : (x : UnitAddTorus (Fin 2)) ∈ gridTorusRegion n p) :
@@ -306,8 +322,8 @@ theorem gridTorusRegionEquiv_symm_mk [NeZero n] {p : Fin n × Fin n}
 
 /-! ### The regions to either side of the arcs, and the markings -/
 
-/-- The grid point before `x_{(c, r)}` along a horizontal circle is `x_{(c, r)}` moved by
-`(-1 / n, 0)`. -/
+/-- The grid point before $`x_{(c, r)}` along a horizontal circle is $`x_{(c, r)}` moved by
+$`(-1 / n, 0)`. -/
 private theorem gridTorusPoint_finRotate_symm_fst_add (p : Fin n × Fin n) (s t : ℝ) :
     gridTorusPoint n ((finRotate n).symm p.1, p.2) +
         ![((1 / n + s : ℝ) : UnitAddCircle), (t : UnitAddCircle)] =
@@ -321,8 +337,8 @@ private theorem gridTorusPoint_finRotate_symm_fst_add (p : Fin n × Fin n) (s t 
     abel
   · simp
 
-/-- The grid point before `x_{(c, r)}` along a vertical circle is `x_{(c, r)}` moved by
-`(0, -1 / n)`. -/
+/-- The grid point before $`x_{(c, r)}` along a vertical circle is $`x_{(c, r)}` moved by
+$`(0, -1 / n)`. -/
 private theorem gridTorusPoint_finRotate_symm_snd_add (p : Fin n × Fin n) (s t : ℝ) :
     gridTorusPoint n (p.1, (finRotate n).symm p.2) +
         ![(s : UnitAddCircle), ((1 / n + t : ℝ) : UnitAddCircle)] =
@@ -340,10 +356,11 @@ namespace GridDiagram
 
 variable [NeZero n] (G : GridDiagram n)
 
-/-- **The region to the left of an arc of `α`.** The arc of the horizontal circle `α_r` from the
-grid point `x_p` to the next one consists of the points `x_p + (s, 0)`, `0 < s < 1 / n`. Pushed off
-it in its left normal direction `(0, 1)` by `0 < ε < 1 / n`, they lie in the region `R_k` of the
-torus for the region `k = alphaLeft p` of `G.heegaardRegionSystem`. -/
+/-- *The region to the left of an arc of $`\alpha`.* The arc of the horizontal circle $`\alpha_r`
+from the grid point $`x_p` to the next one consists of the points $`x_p + (s, 0)`, $`0 < s < 1 / n`.
+Pushed off it in its left normal direction $`(0, 1)` by $`0 < \varepsilon < 1 / n`, they lie in the
+region $`R_k` of the torus for the region $`k = \operatorname{alphaLeft}(p)` of
+{lean}`G.heegaardRegionSystem`. -/
 theorem gridTorusPoint_add_mem_gridTorusRegion_alphaLeft (p : Fin n × Fin n) {s ε : ℝ}
     (hs₀ : 0 < s) (hs : s < 1 / n) (hε₀ : 0 < ε) (hε : ε < 1 / n) :
     gridTorusPoint n p + ![(s : UnitAddCircle), (ε : UnitAddCircle)] ∈
@@ -351,10 +368,10 @@ theorem gridTorusPoint_add_mem_gridTorusRegion_alphaLeft (p : Fin n × Fin n) {s
   rw [heegaardRegionSystem_alphaLeft]
   exact gridTorusPoint_add_mem_gridTorusRegion p hs₀ hs hε₀ hε
 
-/-- **The region to the right of an arc of `α`.** The points `x_p + (s, 0)`, `0 < s < 1 / n`, of
-the arc of the horizontal circle `α_r` from the grid point `x_p`, pushed off it in its right normal
-direction `(0, -1)` by `0 < ε < 1 / n`, lie in the region `R_k` of the torus for the region
-`k = alphaRight p` of `G.heegaardRegionSystem`. -/
+/-- *The region to the right of an arc of $`\alpha`.* The points $`x_p + (s, 0)`, $`0 < s < 1 / n`,
+of the arc of the horizontal circle $`\alpha_r` from the grid point $`x_p`, pushed off it in its
+right normal direction $`(0, -1)` by $`0 < \varepsilon < 1 / n`, lie in the region $`R_k` of the
+torus for the region $`k = \operatorname{alphaRight}(p)` of {lean}`G.heegaardRegionSystem`. -/
 theorem gridTorusPoint_add_mem_gridTorusRegion_alphaRight (p : Fin n × Fin n) {s ε : ℝ}
     (hs₀ : 0 < s) (hs : s < 1 / n) (hε₀ : 0 < ε) (hε : ε < 1 / n) :
     gridTorusPoint n p + ![(s : UnitAddCircle), ((-ε : ℝ) : UnitAddCircle)] ∈
@@ -363,10 +380,11 @@ theorem gridTorusPoint_add_mem_gridTorusRegion_alphaRight (p : Fin n × Fin n) {
     ← sub_eq_add_neg]
   exact gridTorusPoint_add_mem_gridTorusRegion _ hs₀ hs (by linarith) (by linarith)
 
-/-- **The region to the left of an arc of `β`.** The arc of the vertical circle `β_c` from the
-grid point `x_p` to the next one consists of the points `x_p + (0, s)`, `0 < s < 1 / n`. Pushed off
-it in its left normal direction `(-1, 0)` by `0 < ε < 1 / n`, they lie in the region `R_k` of the
-torus for the region `k = betaLeft p` of `G.heegaardRegionSystem`. -/
+/-- *The region to the left of an arc of $`\beta`.* The arc of the vertical circle $`\beta_c` from
+the grid point $`x_p` to the next one consists of the points $`x_p + (0, s)`, $`0 < s < 1 / n`.
+Pushed off it in its left normal direction $`(-1, 0)` by $`0 < \varepsilon < 1 / n`, they lie in the
+region $`R_k` of the torus for the region $`k = \operatorname{betaLeft}(p)` of
+{lean}`G.heegaardRegionSystem`. -/
 theorem gridTorusPoint_add_mem_gridTorusRegion_betaLeft (p : Fin n × Fin n) {s ε : ℝ}
     (hs₀ : 0 < s) (hs : s < 1 / n) (hε₀ : 0 < ε) (hε : ε < 1 / n) :
     gridTorusPoint n p + ![((-ε : ℝ) : UnitAddCircle), (s : UnitAddCircle)] ∈
@@ -375,10 +393,10 @@ theorem gridTorusPoint_add_mem_gridTorusRegion_betaLeft (p : Fin n × Fin n) {s 
     ← sub_eq_add_neg]
   exact gridTorusPoint_add_mem_gridTorusRegion _ (by linarith) (by linarith) hs₀ hs
 
-/-- **The region to the right of an arc of `β`.** The points `x_p + (0, s)`, `0 < s < 1 / n`, of
-the arc of the vertical circle `β_c` from the grid point `x_p`, pushed off it in its right normal
-direction `(1, 0)` by `0 < ε < 1 / n`, lie in the region `R_k` of the torus for the region
-`k = betaRight p` of `G.heegaardRegionSystem`. -/
+/-- *The region to the right of an arc of $`\beta`.* The points $`x_p + (0, s)`, $`0 < s < 1 / n`,
+of the arc of the vertical circle $`\beta_c` from the grid point $`x_p`, pushed off it in its right
+normal direction $`(1, 0)` by $`0 < \varepsilon < 1 / n`, lie in the region $`R_k` of the torus for
+the region $`k = \operatorname{betaRight}(p)` of {lean}`G.heegaardRegionSystem`. -/
 theorem gridTorusPoint_add_mem_gridTorusRegion_betaRight (p : Fin n × Fin n) {s ε : ℝ}
     (hs₀ : 0 < s) (hs : s < 1 / n) (hε₀ : 0 < ε) (hε : ε < 1 / n) :
     gridTorusPoint n p + ![(ε : UnitAddCircle), (s : UnitAddCircle)] ∈
@@ -386,20 +404,23 @@ theorem gridTorusPoint_add_mem_gridTorusRegion_betaRight (p : Fin n × Fin n) {s
   rw [heegaardRegionSystem_betaRight]
   exact gridTorusPoint_add_mem_gridTorusRegion p hε₀ hε hs₀ hs
 
-/-- The markings of a grid diagram on the torus: the `O`-marking `Sum.inl c` of the column `c`
-at the centre of the square `(c, O c)`, and the `X`-marking `Sum.inr c` at the centre of the
-square `(c, X c)`. These are the basepoints `w` and `z` of the multi-pointed Heegaard diagram. -/
+/-- The markings of a grid diagram on the torus: the {name}`O`-marking {forward_lean}`Sum.inl c` of
+the column $`c` at the centre of the square {forward_lean}`(c, O c)`, and the {name}`X`-marking
+{forward_lean}`Sum.inr c` at the centre of the square {forward_lean}`(c, X c)`. These are the
+basepoints {lean}`w` and $`z` of the multi-pointed Heegaard diagram. -/
 def torusMarking (w : Fin n ⊕ Fin n) : UnitAddTorus (Fin 2) :=
   gridTorusPoint n (G.heegaardRegionSystem.basepoint w) +
     ![((1 / (2 * n) : ℝ) : UnitAddCircle), ((1 / (2 * n) : ℝ) : UnitAddCircle)]
 
-/-- The `O`-marking of the column `c` lies at the centre of the square `(c, O c)`. -/
+/-- The {name}`O`-marking of the column {lean}`c` lies at the centre of the square
+{forward_lean}`(c, O c)`. -/
 theorem torusMarking_inl (c : Fin n) :
     G.torusMarking (Sum.inl c) = gridTorusPoint n (c, G.O c) +
       ![((1 / (2 * n) : ℝ) : UnitAddCircle), ((1 / (2 * n) : ℝ) : UnitAddCircle)] :=
   by rw [torusMarking, heegaardRegionSystem_basepoint_inl]
 
-/-- The `X`-marking of the column `c` lies at the centre of the square `(c, X c)`. -/
+/-- The {name}`X`-marking of the column {lean}`c` lies at the centre of the square
+{forward_lean}`(c, X c)`. -/
 theorem torusMarking_inr (c : Fin n) :
     G.torusMarking (Sum.inr c) = gridTorusPoint n (c, G.X c) +
       ![((1 / (2 * n) : ℝ) : UnitAddCircle), ((1 / (2 * n) : ℝ) : UnitAddCircle)] :=
@@ -417,10 +438,10 @@ theorem torusMarking_mem_compl (w : Fin n ⊕ Fin n) :
   rw [← iUnion_gridTorusRegion]
   exact mem_iUnion_of_mem _ (G.torusMarking_mem_gridTorusRegion w)
 
-/-- **The basepoints are the regions of the markings.** The connected component of the complement
-of the grid circles containing the marking `w` is the region `basepoint w` of
-`G.heegaardRegionSystem`: the square `(c, O c)` for the `O`-marking of the column `c`, and
-`(c, X c)` for its `X`-marking. -/
+/-- *The basepoints are the regions of the markings.* The connected component of the complement of
+the grid circles containing the marking {lean}`w` is the region $`\operatorname{basepoint}(w)` of
+{lean}`G.heegaardRegionSystem`: the square {forward_lean}`(c, O c)` for the {name}`O`-marking of the
+column $`c`, and {forward_lean}`(c, X c)` for its {name}`X`-marking. -/
 theorem gridTorusRegionEquiv_symm_mk_torusMarking (w : Fin n ⊕ Fin n) :
     (gridTorusRegionEquiv n).symm (.mk ⟨G.torusMarking w, G.torusMarking_mem_compl w⟩) =
       G.heegaardRegionSystem.basepoint w :=

@@ -8,85 +8,107 @@ module
 public import TauCeti.LowDimTopology.Heegaard.FingerMove
 public import TauCeti.LowDimTopology.Heegaard.Triple.Basic
 import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The push-off triple of a Heegaard diagram
 
-Let `(Σ, α, β, z)` be a pointed Heegaard diagram. Push every `β`-curve `βⱼ` off itself to its
-right by a small Hamiltonian isotopy, and let the push-off `γⱼ` make a small finger back across
-`βⱼ` inside the `β`-arc starting at a chosen point `pⱼ ∈ α ∩ βⱼ`. Then `γⱼ` runs parallel to `βⱼ`,
-meets it in exactly two points `θⱼ⁰` and `θⱼ¹`, in this order after `pⱼ` along both curves, and
-every point `q` of `α ∩ β` has a copy `q'` in `α ∩ γ` next to it along the `α`-curve of `q`. This
-is the triple `(Σ, α, β, γ, z)` with which Ozsváth and Szabó compare the Floer complexes of
-`(α, β)` and `(α, γ)` by a triangle map: its diagram `(α, γ)` is a copy of `(α, β)`, its diagram
-`(β, γ)` is the standard diagram of `#ⁿ (S¹ × S²)`, and the comparison is the triangle map
-evaluated at the top generator `Θ = (θ₁⁰, …, θₙ⁰)` of `(β, γ)`.
+Let $`(\Sigma, \alpha, \beta, z)` be a pointed Heegaard diagram. Push every $`\beta`-curve
+$`\beta_j` off itself to its right by a small Hamiltonian isotopy, and let the push-off $`\gamma_j`
+make a small finger back across $`\beta_j` inside the $`\beta`-arc starting at a chosen point
+$`p_j \in \alpha \cap \beta_j`. Then $`\gamma_j` runs parallel to $`\beta_j`, meets it in exactly
+two points $`\theta_j^0` and $`\theta_j^1`, in this order after $`p_j` along both curves, and every
+point $`q` of $`\alpha \cap \beta` has a copy $`q'` in $`\alpha \cap \gamma` next to it along the
+$`\alpha`-curve of $`q`. This is the triple $`(\Sigma, \alpha, \beta, \gamma, z)` with which Ozsváth
+and Szabó compare the Floer complexes of $`(\alpha, \beta)` and $`(\alpha, \gamma)` by a triangle
+map: its diagram $`(\alpha, \gamma)` is a copy of $`(\alpha, \beta)`, its diagram $`(\beta, \gamma)`
+is the standard diagram of $`\#^n (S^1 \times S^2)`, and the comparison is the triangle map
+evaluated at the top generator $`\Theta = (\theta_1^0, \ldots, \theta_n^0)` of $`(\beta, \gamma)`.
 
-This file performs the construction on the incidence data `TauCeti.HeegaardRegionSystem`
-(`TauCeti.HeegaardRegionSystem.pushOffTriple`), in the conventions of the genus-one example
-`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple`, of which it is the generalization.
+This file performs the construction on the incidence data {name}`TauCeti.HeegaardRegionSystem`
+({forward}`TauCeti.HeegaardRegionSystem.pushOffTriple`), in the conventions of the genus-one example
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Torus")}`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple`,
+of which it is the generalization.
 
-* **Points.** The points of `α ∩ β` and of `α ∩ γ` are both indexed by the points of `H`, the copy
-  `q'` of `q` being `q` itself in `α ∩ γ`, and `θⱼᵏ` is `(j, k) : Fin n × Fin 2`.
-* **Order along the curves.** Along `βⱼ` and along `γⱼ` the points `θⱼ⁰`, `θⱼ¹` are inserted
-  after `pⱼ` (`TauCeti.HeegaardRegionSystem.pushOffBetaNext`). Along an `α`-curve the copy `q'`
-  comes after `q` when the crossing at `q` is positive, that is when the `α`-curve crosses `βⱼ`
-  from its left to its right, and before `q` otherwise
-  (`TauCeti.HeegaardRegionSystem.pushOffAlphaFirst`,
-  `TauCeti.HeegaardRegionSystem.pushOffAlphaSecond`).
-* **Regions.** The thin region between `βⱼ` and `γⱼ` is cut by the `α`-curves and the points
-  `θⱼᵏ` into pieces, one starting at each point of `βⱼ`: the piece along the `β`-arc starting at a
-  point `x` of `α ∩ β` or `β ∩ γ` is labelled `Sum.inr x`. It lies to the right of `βⱼ`, except
-  for the bigon starting at `θⱼ⁰`, where the finger of `γⱼ` crosses to the left of `βⱼ`. Every
-  region of `H` keeps its label `Sum.inl r`, and the basepoints stay in their regions.
+* *Points.* The points of $`\alpha \cap \beta` and of $`\alpha \cap \gamma` are both indexed by the
+  points of $`H`, the copy $`q'` of $`q` being $`q` itself in $`\alpha \cap \gamma`, and
+  $`\theta_j^k` is {forward_lean (ns := TauCeti.HeegaardRegionSystem)}`((j, k) : Fin n × Fin 2)`.
+* *Order along the curves.* Along $`\beta_j` and along $`\gamma_j` the points $`\theta_j^0`,
+  $`\theta_j^1` are inserted after $`p_j` ({forward}`TauCeti.HeegaardRegionSystem.pushOffBetaNext`).
+  Along an $`\alpha`-curve the copy $`q'` comes after $`q` when the crossing at $`q` is positive,
+  that is when the $`\alpha`-curve crosses $`\beta_j` from its left to its right, and before $`q`
+  otherwise ({forward}`TauCeti.HeegaardRegionSystem.pushOffAlphaFirst`,
+  {forward}`TauCeti.HeegaardRegionSystem.pushOffAlphaSecond`).
+* *Regions.* The thin region between $`\beta_j` and $`\gamma_j` is cut by the $`\alpha`-curves and
+  the points $`\theta_j^k` into pieces, one starting at each point of $`\beta_j`: the piece along
+  the $`\beta`-arc starting at a point $`x` of $`\alpha \cap \beta` or $`\beta \cap \gamma` is
+  labelled {forward_lean}`Sum.inr x`. It lies to the right of $`\beta_j`, except for the bigon
+  starting at $`\theta_j^0`, where the finger of $`\gamma_j` crosses to the left of $`\beta_j`.
+  Every region of $`H` keeps its label {forward_lean}`Sum.inl r`, and the basepoints stay in their
+  regions.
 
-The crossings of the three kinds are compatible with these labels because every crossing of `H`
+The crossings of the three kinds are compatible with these labels because every crossing of $`H`
 is. As for every region system, the identification of the labels with the complementary regions
 of actual curves is geometric and is not formalized here.
 
-The domains below are combinatorial inputs of the triangle map `x ⊗ Θ ↦ x'`; the small triangles
-from `x ⊗ Θ` to `x'` are in `TauCeti.LowDimTopology.Heegaard.Triple.PushOff.SmallTriangle`.
+The domains below are combinatorial inputs of the triangle map $`x \otimes \Theta \mapsto x'`; the
+small triangles from $`x \otimes \Theta` to $`x'` are in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.SmallTriangle`.
 
-* **The two bigons.** The bigon `Sum.inr (Sum.inr (j, 0))` and the thin region to the right of
-  `βⱼ`, the sum of all the other pieces along `βⱼ`, are both domains of `(β, γ)` from every
-  generator through `θⱼ⁰` to the generator through `θⱼ¹` with the same other points
-  (`TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffBigon`,
-  `TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffStrip`). Both vanish on the
-  regions of `H` (`TauCeti.HeegaardRegionSystem.pushOffBigon_inl`,
-  `TauCeti.HeegaardRegionSystem.pushOffStrip_inl`), which contain the basepoints
-  (`TauCeti.HeegaardRegionSystem.pushOffTriple_basepoint`). Their difference is a periodic domain
-  of `(β, γ)`
-  (`TauCeti.HeegaardRegionSystem.pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains`);
-  geometrically it is the thin annulus between `βⱼ` and `γⱼ`, whose boundary is `βⱼ - γⱼ`, but
-  this boundary is not computed here.
-  So `Θ` is the generator of `(β, γ)` from which all these bigons start, its top generator.
+* *The two bigons.* The bigon {forward_lean}`Sum.inr (Sum.inr (j, 0))` and the thin region to the
+  right of $`\beta_j`, the sum of all the other pieces along $`\beta_j`, are both domains of
+  $`(\beta, \gamma)` from every generator through $`\theta_j^0` to the generator through
+  $`\theta_j^1` with the same other points
+  ({forward}`TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffBigon`,
+  {forward}`TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffStrip`). Both vanish on the
+  regions of $`H` ({forward}`TauCeti.HeegaardRegionSystem.pushOffBigon_inl`,
+  {forward}`TauCeti.HeegaardRegionSystem.pushOffStrip_inl`), which contain the basepoints
+  ({forward}`TauCeti.HeegaardRegionSystem.pushOffTriple_basepoint`). Their difference is a periodic
+  domain of $`(\beta, \gamma)`
+  ({forward}`TauCeti.HeegaardRegionSystem.pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains`);
+  geometrically it is the thin annulus between $`\beta_j` and $`\gamma_j`, whose boundary is
+  $`\beta_j - \gamma_j`, but this boundary is not computed here. So $`\Theta` is the generator of
+  $`(\beta, \gamma)` from which all these bigons start, its top generator.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardRegionSystem`:
 
-* `pushOffAlphaFirst`, `pushOffAlphaSecond`: the first and the second of the points `q`, `q'`
-  along the `α`-curve of `q`.
-* `pushOffAlphaNext`, `pushOffBetaNext`, `pushOffGammaNext`: the successors along the three
-  families of curves.
-* `pushOffTriple`: the incidence data of the triple.
-* `pushOffTheta`: the generators of `(β, γ)`, one for each choice of `θⱼ⁰` or `θⱼ¹` on every curve.
-* `pushOffBigon`, `pushOffStrip`: the two bigons.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffAlphaFirst)}`pushOffAlphaFirst`,
+  {forward (full := TauCeti.HeegaardRegionSystem.pushOffAlphaSecond)}`pushOffAlphaSecond`: the first
+  and the second of the points $`q`, $`q'` along the $`\alpha`-curve of $`q`.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffAlphaNext)}`pushOffAlphaNext`,
+  {forward (full := TauCeti.HeegaardRegionSystem.pushOffBetaNext)}`pushOffBetaNext`,
+  {forward (full := TauCeti.HeegaardRegionSystem.pushOffGammaNext)}`pushOffGammaNext`: the
+  successors along the three families of curves.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffTriple)}`pushOffTriple`: the incidence data
+  of the triple.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffTheta)}`pushOffTheta`: the generators of
+  $`(\beta, \gamma)`, one for each choice of $`\theta_j^0` or $`\theta_j^1` on every curve.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffBigon)}`pushOffBigon`,
+  {forward (full := TauCeti.HeegaardRegionSystem.pushOffStrip)}`pushOffStrip`: the two bigons.
 
 ## Main results
 
-* `pushOffTheta_bijective`: the generators of `(β, γ)` are exactly the `2ⁿ` choices of points.
-* `isBetaGammaDomainBetween_pushOffBigon` and `isBetaGammaDomainBetween_pushOffStrip`: the two
-  bigons from `θⱼ⁰` to `θⱼ¹`.
-* `pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains`: their difference is periodic.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffTheta_bijective)}`pushOffTheta_bijective`:
+  the generators of $`(\beta, \gamma)` are exactly the $`2^n` choices of points.
+* {forward (full := TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffBigon)}`isBetaGammaDomainBetween_pushOffBigon`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.isBetaGammaDomainBetween_pushOffStrip)}`isBetaGammaDomainBetween_pushOffStrip`:
+  the two bigons from $`\theta_j^0` to $`\theta_j^1`.
+* {forward (full := TauCeti.HeegaardRegionSystem.pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains)}`pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains`:
+  their difference is periodic.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the triple `(α, β, γ)` in which
-  `γ` is obtained from `β` by small isotopies, the top generator `Θ` of `(β, γ)` and the small
-  triangles from `x ⊗ Θ` to the nearby generator `x'`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the triple
+  $`(\alpha, \beta, \gamma)` in which $`\gamma` is obtained from $`\beta` by small isotopies, the
+  top generator $`\Theta` of $`(\beta, \gamma)` and the small triangles from $`x \otimes \Theta` to
+  the nearby generator $`x'`).
 -/
 
 public section
@@ -102,19 +124,20 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 open Equiv Equiv.Perm
 
-/-! ### The order along the `α`-curves -/
+/-! ### The order along the $`\alpha`-curves -/
 
 section Alpha
 
 open scoped Classical in
-/-- The first of the two points `q ∈ α ∩ β` and `q' ∈ α ∩ γ` along the `α`-curve of `q`: `q` when
-the crossing at `q` is positive, so that the `α`-curve meets `β` before its push-off `γ`, and `q'`
-otherwise. -/
+/-- The first of the two points $`q \in \alpha \cap \beta` and $`q' \in \alpha \cap \gamma` along
+the $`\alpha`-curve of {lean}`q`: {lean}`q` when the crossing at {lean}`q` is positive, so that the
+$`\alpha`-curve meets $`\beta` before its push-off $`\gamma`, and $`q'` otherwise. -/
 noncomputable def pushOffAlphaFirst (q : Point) : Point ⊕ Point :=
   if H.IsPositiveCrossing q then .inl q else .inr q
 
 open scoped Classical in
-/-- The second of the two points `q ∈ α ∩ β` and `q' ∈ α ∩ γ` along the `α`-curve of `q`. -/
+/-- The second of the two points $`q \in \alpha \cap \beta` and $`q' \in \alpha \cap \gamma` along
+the $`\alpha`-curve of {lean}`q`. -/
 noncomputable def pushOffAlphaSecond (q : Point) : Point ⊕ Point :=
   if H.IsPositiveCrossing q then .inr q else .inl q
 
@@ -136,7 +159,8 @@ theorem pushOffAlphaSecond_of_not_isPositiveCrossing {q : Point} (hq : ¬H.IsPos
     H.pushOffAlphaSecond q = .inl q := by
   simp [pushOffAlphaSecond, hq]
 
-/-- Every point of `α ∩ β` or of `α ∩ γ` is the first or the second point near a point of `H`. -/
+/-- Every point of $`\alpha \cap \beta` or of $`\alpha \cap \gamma` is the first or the second point
+near a point of {lean}`H`. -/
 theorem exists_eq_pushOffAlphaFirst_or_eq_pushOffAlphaSecond (y : Point ⊕ Point) :
     ∃ q, y = H.pushOffAlphaFirst q ∨ y = H.pushOffAlphaSecond q := by
   rcases y with q | q <;> refine ⟨q, ?_⟩ <;> by_cases hq : H.IsPositiveCrossing q <;>
@@ -149,8 +173,9 @@ private theorem pushOffAlphaOrder_involutive :
   rintro (q | q) <;> by_cases hq : H.IsPositiveCrossing q <;>
     simp [pushOffAlphaFirst, pushOffAlphaSecond, hq]
 
-/-- The involution of `α ∩ β ⊕ α ∩ γ` exchanging `Sum.inl q` with the first point near `q` and
-`Sum.inr q` with the second one. -/
+/-- The involution of $`\alpha \cap \beta \oplus \alpha \cap \gamma` exchanging
+{forward_lean}`Sum.inl q` with the first point near $`q` and {forward_lean}`Sum.inr q` with the
+second one. -/
 private noncomputable def pushOffAlphaOrder : Perm (Point ⊕ Point) :=
   Function.Involutive.toPerm _ H.pushOffAlphaOrder_involutive
 
@@ -170,8 +195,8 @@ private theorem pushOffAlphaOrder_inr (q : Point) :
     H.pushOffAlphaOrder (.inr q) = H.pushOffAlphaSecond q :=
   (rfl)
 
-/-- The successor along the `α`-curves of the push-off triple: the first point near `q` is followed
-by the second one, and that by the first point near the old successor of `q`. -/
+/-- The successor along the $`\alpha`-curves of the push-off triple: the first point near $`q` is
+followed by the second one, and that by the first point near the old successor of $`q`. -/
 noncomputable def pushOffAlphaNext : Perm (Point ⊕ Point) :=
   H.pushOffAlphaOrder * (sumCongr H.alphaNext 1 * sumComm Point Point) * H.pushOffAlphaOrder
 
@@ -196,21 +221,22 @@ theorem pushOffAlphaNext_symm_pushOffAlphaFirst (q : Point) :
       H.pushOffAlphaSecond (H.alphaNext.symm q) := by
   rw [Equiv.symm_apply_eq, pushOffAlphaNext_pushOffAlphaSecond, Equiv.apply_symm_apply]
 
-/-- A function of the points of `H`, read on both copies, takes its value at `q` at the first
-point near `q`. -/
+/-- A function of the points of {lean}`H`, read on both copies, takes its value at {lean}`q` at the
+first point near {lean}`q`. -/
 @[simp]
 theorem sumElim_pushOffAlphaFirst {ι : Type*} (f : Point → ι) (q : Point) :
     Sum.elim f f (H.pushOffAlphaFirst q) = f q := by
   by_cases hq : H.IsPositiveCrossing q <;> simp [pushOffAlphaFirst, hq]
 
-/-- A function of the points of `H`, read on both copies, takes its value at `q` at the second
-point near `q`. -/
+/-- A function of the points of {lean}`H`, read on both copies, takes its value at {lean}`q` at the
+second point near {lean}`q`. -/
 @[simp]
 theorem sumElim_pushOffAlphaSecond {ι : Type*} (f : Point → ι) (q : Point) :
     Sum.elim f f (H.pushOffAlphaSecond q) = f q := by
   by_cases hq : H.IsPositiveCrossing q <;> simp [pushOffAlphaSecond, hq]
 
-/-- The successor along the `α`-curves of the push-off triple is one cycle on every `α`-curve. -/
+/-- The successor along the $`\alpha`-curves of the push-off triple is one cycle on every
+$`\alpha`-curve. -/
 theorem pushOffAlphaNext_isCycleOn (i : Fin n) :
     H.pushOffAlphaNext.IsCycleOn {y | Sum.elim H.alpha H.alpha y = i} := by
   refine isCycleOn_fiber_of_forall_sameCycle_apply (e := H.pushOffAlphaFirst) (f := H.alpha)
@@ -225,7 +251,7 @@ theorem pushOffAlphaNext_isCycleOn (i : Fin n) :
 
 end Alpha
 
-/-! ### The order along the `β`- and `γ`-curves -/
+/-! ### The order along the $`\beta`- and $`\gamma`-curves -/
 
 section Beta
 
@@ -260,8 +286,9 @@ private theorem pushOffBetaNextFun_prevFun (x : Point ⊕ Fin n × Fin 2) :
     · simp [pushOffBetaNextFun, pushOffBetaPrevFun, h, H.beta_betaNext_symm]
   · fin_cases k <;> simp [pushOffBetaNextFun, pushOffBetaPrevFun, hp]
 
-/-- The successor along the `β`-curves of the push-off triple: the points `θⱼ⁰ = (j, 0)` and
-`θⱼ¹ = (j, 1)` of `βⱼ ∩ γⱼ` are inserted, in this order, after the chosen point `p j` of `βⱼ`. -/
+/-- The successor along the $`\beta`-curves of the push-off triple: the points
+$`\theta_j^0 = (j, 0)` and $`\theta_j^1 = (j, 1)` of $`\beta_j \cap \gamma_j` are inserted, in this
+order, after the chosen point $`p(j)` of $`\beta_j`. -/
 noncomputable def pushOffBetaNext : Perm (Point ⊕ Fin n × Fin 2) where
   toFun := pushOffBetaNextFun H p
   invFun := pushOffBetaPrevFun H p
@@ -300,14 +327,16 @@ theorem pushOffBetaNext_symm_inr_one (j : Fin n) :
   simp [pushOffBetaNext, pushOffBetaPrevFun]
 
 open scoped Classical in
-/-- The predecessor along its `β`-curve of a point `q` of `α ∩ β` is `θⱼ¹` when the old predecessor
-of `q` is the chosen point `p j`, and the old predecessor otherwise. -/
+/-- The predecessor along its $`\beta`-curve of a point {lean}`q` of $`\alpha \cap \beta` is
+$`\theta_j^1` when the old predecessor of {lean}`q` is the chosen point $`p(j)`, and the old
+predecessor otherwise. -/
 theorem pushOffBetaNext_symm_inl (q : Point) :
     (H.pushOffBetaNext p hp).symm (.inl q) = if p (H.beta q) = H.betaNext.symm q then
       .inr (H.beta q, 1) else .inl (H.betaNext.symm q) :=
   (rfl)
 
-/-- The fibre of the `β`-curves on the points of `α ∩ β` and of `β ∩ γ`. -/
+/-- The fibre of the $`\beta`-curves on the points of $`\alpha \cap \beta` and of
+$`\beta \cap \gamma`. -/
 private theorem sumElim_pushOffBetaNext (x : Point ⊕ Fin n × Fin 2) :
     Sum.elim H.beta Prod.fst (H.pushOffBetaNext p hp x) = Sum.elim H.beta Prod.fst x := by
   rcases x with q | ⟨j, k⟩
@@ -336,7 +365,8 @@ private theorem exists_sameCycle_pushOffBetaNext_inl (x : Point ⊕ Fin n × Fin
     · rw [← pushOffBetaNext_inr_zero hp, ← pushOffBetaNext_inl_self hp, sameCycle_apply_right,
         sameCycle_apply_right]
 
-/-- The successor along the `β`-curves of the push-off triple is one cycle on every `β`-curve. -/
+/-- The successor along the $`\beta`-curves of the push-off triple is one cycle on every
+$`\beta`-curve. -/
 theorem pushOffBetaNext_isCycleOn (j : Fin n) :
     (H.pushOffBetaNext p hp).IsCycleOn {x | Sum.elim H.beta Prod.fst x = j} :=
   isCycleOn_fiber_of_forall_sameCycle_apply (e := Sum.inl) (f := H.beta)
@@ -345,9 +375,9 @@ theorem pushOffBetaNext_isCycleOn (j : Fin n) :
 
 variable (H p)
 
-/-- The successor along the `γ`-curves of the push-off triple. The curve `γⱼ` runs parallel to
-`βⱼ`, so its points are ordered as those of `βⱼ`, with the copy `q'` in place of every point `q`
-of `α ∩ βⱼ`. -/
+/-- The successor along the $`\gamma`-curves of the push-off triple. The curve $`\gamma_j` runs
+parallel to $`\beta_j`, so its points are ordered as those of $`\beta_j`, with the copy $`q'` in
+place of every point $`q` of $`\alpha \cap \beta_j`. -/
 noncomputable def pushOffGammaNext : Perm (Fin n × Fin 2 ⊕ Point) :=
   (sumComm Point (Fin n × Fin 2)).permCongr (H.pushOffBetaNext p hp)
 
@@ -390,13 +420,15 @@ theorem pushOffGammaNext_symm_inl_one (j : Fin n) :
     (H.pushOffGammaNext p hp).symm (.inl (j, 1)) = .inl (j, 0) := by
   simp [pushOffGammaNext_symm_apply]
 
-/-- The predecessor along its `γ`-curve of the copy `q'` of a point `q` is the point of `β ∩ γ` or
-`α ∩ γ` corresponding to the predecessor of `q` along its `β`-curve. -/
+/-- The predecessor along its $`\gamma`-curve of the copy $`q'` of a point {lean}`q` is the point of
+$`\beta \cap \gamma` or $`\alpha \cap \gamma` corresponding to the predecessor of {lean}`q` along
+its $`\beta`-curve. -/
 theorem pushOffGammaNext_symm_inr (q : Point) :
     (H.pushOffGammaNext p hp).symm (.inr q) = ((H.pushOffBetaNext p hp).symm (.inl q)).swap :=
   (rfl)
 
-/-- The fibre of the `γ`-curves on the points of `β ∩ γ` and of `α ∩ γ`. -/
+/-- The fibre of the $`\gamma`-curves on the points of $`\beta \cap \gamma` and of
+$`\alpha \cap \gamma`. -/
 private theorem sumElim_pushOffGammaNext (y : Fin n × Fin 2 ⊕ Point) :
     Sum.elim Prod.fst H.beta (H.pushOffGammaNext p hp y) = Sum.elim Prod.fst H.beta y := by
   have h := sumElim_pushOffBetaNext hp y.swap
@@ -404,8 +436,8 @@ private theorem sumElim_pushOffGammaNext (y : Fin n × Fin 2 ⊕ Point) :
   generalize H.pushOffBetaNext p hp y.swap = z at h
   rcases y with x | q <;> rcases z with z | z <;> simpa using h
 
-/-- Two points in one cycle of the successor along the `β`-curves give, with the summands
-swapped, two points in one cycle of the successor along the `γ`-curves. -/
+/-- Two points in one cycle of the successor along the $`\beta`-curves give, with the summands
+swapped, two points in one cycle of the successor along the $`\gamma`-curves. -/
 private theorem sameCycle_pushOffGammaNext_swap {x x' : Point ⊕ Fin n × Fin 2}
     (h : (H.pushOffBetaNext p hp).SameCycle x x') :
     (H.pushOffGammaNext p hp).SameCycle x.swap x'.swap := by
@@ -414,7 +446,8 @@ private theorem sameCycle_pushOffGammaNext_swap {x x' : Point ⊕ Fin n × Fin 2
   rw [pushOffGammaNext, ← permCongrHom_coe, ← map_zpow, permCongrHom_coe, permCongr_apply]
   simp
 
-/-- The successor along the `γ`-curves of the push-off triple is one cycle on every `γ`-curve. -/
+/-- The successor along the $`\gamma`-curves of the push-off triple is one cycle on every
+$`\gamma`-curve. -/
 theorem pushOffGammaNext_isCycleOn (j : Fin n) :
     (H.pushOffGammaNext p hp).IsCycleOn {y | Sum.elim Prod.fst H.beta y = j} := by
   refine isCycleOn_fiber_of_forall_sameCycle_apply (e := Sum.inr) (f := H.beta)
@@ -432,35 +465,35 @@ section Triple
 
 variable (p : Fin n → Point) (hp : ∀ j, H.beta (p j) = j)
 
-/-- The regions to the left of the `β`-arcs of the push-off triple. -/
+/-- The regions to the left of the $`\beta`-arcs of the push-off triple. -/
 private def pushOffBetaLeft : Point ⊕ Fin n × Fin 2 → Region ⊕ (Point ⊕ Fin n × Fin 2)
   | .inl q => .inl (H.betaLeft q)
   | .inr x => if x.2 = 0 then .inr (.inr x) else .inl (H.betaLeft (p x.1))
 
-/-- The regions to the right of the `β`-arcs of the push-off triple. -/
+/-- The regions to the right of the $`\beta`-arcs of the push-off triple. -/
 private def pushOffBetaRight : Point ⊕ Fin n × Fin 2 → Region ⊕ (Point ⊕ Fin n × Fin 2)
   | .inl q => .inr (.inl q)
   | .inr x => if x.2 = 0 then .inl (H.betaRight (p x.1)) else .inr (.inr x)
 
-/-- The regions to the left of the `γ`-arcs of the push-off triple. -/
+/-- The regions to the left of the $`\gamma`-arcs of the push-off triple. -/
 private def pushOffGammaLeft : Fin n × Fin 2 ⊕ Point → Region ⊕ (Point ⊕ Fin n × Fin 2)
   | .inl x => if x.2 = 0 then .inl (H.betaLeft (p x.1)) else .inr (.inr x)
   | .inr q => .inr (.inl q)
 
-/-- The regions to the right of the `γ`-arcs of the push-off triple. -/
+/-- The regions to the right of the $`\gamma`-arcs of the push-off triple. -/
 private def pushOffGammaRight : Fin n × Fin 2 ⊕ Point → Region ⊕ (Point ⊕ Fin n × Fin 2)
   | .inl x => if x.2 = 0 then .inr (.inr x) else .inl (H.betaRight (p x.1))
   | .inr q => .inl (H.betaRight q)
 
 open scoped Classical in
-/-- The regions to the left of the `α`-arcs of the push-off triple. -/
+/-- The regions to the left of the $`\alpha`-arcs of the push-off triple. -/
 private noncomputable def pushOffAlphaLeft (y : Point ⊕ Point) : Region ⊕ (Point ⊕ Fin n × Fin 2) :=
   Sum.elim (fun q => if H.IsPositiveCrossing q then .inr (.inl q)
       else .inr ((H.pushOffBetaNext p hp).symm (.inl q)))
     (fun q => .inl (H.alphaLeft q)) (H.pushOffAlphaOrder y)
 
 open scoped Classical in
-/-- The regions to the right of the `α`-arcs of the push-off triple. -/
+/-- The regions to the right of the $`\alpha`-arcs of the push-off triple. -/
 private noncomputable def pushOffAlphaRight (y : Point ⊕ Point) :
     Region ⊕ (Point ⊕ Fin n × Fin 2) :=
   Sum.elim (fun q => if H.IsPositiveCrossing q then .inr ((H.pushOffBetaNext p hp).symm (.inl q))
@@ -485,8 +518,8 @@ private theorem pushOffGammaRight_inr (q : Point) :
     pushOffGammaRight H p (.inr q) = .inl (H.betaRight q) :=
   (rfl)
 
-/-- The predecessor of a point `q` of `α ∩ β` along its `β`-curve is either the old predecessor or
-`θⱼ¹`, when the old predecessor is the chosen point. -/
+/-- The predecessor of a point {lean}`q` of $`\alpha \cap \beta` along its $`\beta`-curve is either
+the old predecessor or $`\theta_j^1`, when the old predecessor is the chosen point. -/
 theorem pushOffBetaNext_symm_inl_eq_or (q : Point) :
     ((H.pushOffBetaNext p hp).symm (.inl q) = .inl (H.betaNext.symm q) ∧
         p (H.beta q) ≠ H.betaNext.symm q) ∨
@@ -549,7 +582,7 @@ attribute [local simp] pushOffBetaLeft_inl pushOffBetaRight_inl pushOffGammaLeft
   pushOffAlphaLeft_pushOffAlphaFirst pushOffAlphaRight_pushOffAlphaFirst
   pushOffAlphaLeft_pushOffAlphaSecond pushOffAlphaRight_pushOffAlphaSecond
 
-/-- The crossing of `α` and `β` at a point `q` of the push-off triple. -/
+/-- The crossing of $`\alpha` and $`\beta` at a point {lean}`q` of the push-off triple. -/
 private theorem pushOffCrossing_alphaBeta (q : Point) :
     IsCrossingCompatible H.pushOffAlphaNext (pushOffAlphaLeft H p hp) (pushOffAlphaRight H p hp)
       (H.pushOffBetaNext p hp) (pushOffBetaLeft H p) (pushOffBetaRight H p) (.inl q) (.inl q) := by
@@ -565,7 +598,8 @@ private theorem pushOffCrossing_alphaBeta (q : Point) :
     rw [← pushOffAlphaSecond_of_not_isPositiveCrossing hq]
     simp [hq, h₃, h₄]
 
-/-- The crossing of `α` and `γ` at the copy `q'` of a point `q` in the push-off triple. -/
+/-- The crossing of $`\alpha` and $`\gamma` at the copy $`q'` of a point {lean}`q` in the push-off
+triple. -/
 private theorem pushOffCrossing_alphaGamma (q : Point) :
     IsCrossingCompatible H.pushOffAlphaNext (pushOffAlphaLeft H p hp) (pushOffAlphaRight H p hp)
       (H.pushOffGammaNext p hp) (pushOffGammaLeft H p) (pushOffGammaRight H p) (.inr q)
@@ -582,7 +616,7 @@ private theorem pushOffCrossing_alphaGamma (q : Point) :
     rw [← pushOffAlphaFirst_of_not_isPositiveCrossing hq]
     simp [hq, h₁, h₂]
 
-/-- The crossing of `β` and `γ` at `θⱼᵏ` in the push-off triple. -/
+/-- The crossing of $`\beta` and $`\gamma` at $`\theta_j^k` in the push-off triple. -/
 private theorem pushOffCrossing_betaGamma (x : Fin n × Fin 2) :
     IsCrossingCompatible (H.pushOffBetaNext p hp) (pushOffBetaLeft H p) (pushOffBetaRight H p)
       (H.pushOffGammaNext p hp) (pushOffGammaLeft H p) (pushOffGammaRight H p) (.inr x)
@@ -597,12 +631,13 @@ private theorem pushOffCrossing_betaGamma (x : Fin n × Fin 2) :
 
 variable (H p)
 
-/-- **The push-off triple** of a Heegaard diagram `H`: the triple `(α, β, γ)` in which `γ` is the
-push-off of the `β`-curves of `H` to their right, with a finger crossing back over `βⱼ` after the
-chosen point `p j`. The points of `α ∩ β` and of `α ∩ γ` are those of `H`, the points of
-`βⱼ ∩ γⱼ` are `θⱼ⁰ = (j, 0)` and `θⱼ¹ = (j, 1)`, and the regions are those of `H` together with
-the pieces `Sum.inr x` of the thin region between `β` and `γ`, one starting at every point `x` of
-a `β`-curve. -/
+/-- *The push-off triple* of a Heegaard diagram {lean}`H`: the triple $`(\alpha, \beta, \gamma)` in
+which $`\gamma` is the push-off of the $`\beta`-curves of {lean}`H` to their right, with a finger
+crossing back over $`\beta_j` after the chosen point $`p(j)`. The points of $`\alpha \cap \beta` and
+of $`\alpha \cap \gamma` are those of {lean}`H`, the points of $`\beta_j \cap \gamma_j` are
+$`\theta_j^0 = (j, 0)` and $`\theta_j^1 = (j, 1)`, and the regions are those of {lean}`H` together
+with the pieces {forward_lean}`Sum.inr x` of the thin region between $`\beta` and $`\gamma`, one
+starting at every point $`x` of a $`\beta`-curve. -/
 noncomputable def pushOffTriple :
     HeegaardTripleRegionSystem n Point (Fin n × Fin 2) Point (Region ⊕ (Point ⊕ Fin n × Fin 2))
       Basepoint where
@@ -634,51 +669,54 @@ section API
 
 variable {H} {p : Fin n → Point} {hp : ∀ j, H.beta (p j) = j}
 
-/-- The diagram `(α, β)` of the push-off triple is that of `H`. -/
+/-- The diagram $`(\alpha, \beta)` of the push-off triple is that of {lean}`H`. -/
 theorem pushOffTriple_alphaBeta :
     (H.pushOffTriple p hp).alphaBeta = H.toHeegaardIntersectionSystem :=
   (rfl)
 
-/-- The diagram `(α, γ)` of the push-off triple is a copy of that of `H`. -/
+/-- The diagram $`(\alpha, \gamma)` of the push-off triple is a copy of that of {lean}`H`. -/
 theorem pushOffTriple_alphaGamma :
     (H.pushOffTriple p hp).alphaGamma = H.toHeegaardIntersectionSystem :=
   (rfl)
 
-/-- The generators of the diagram `(α, β)` of the push-off triple are those of `H`. -/
+/-- The generators of the diagram $`(\alpha, \beta)` of the push-off triple are those of {lean}`H`.
+-/
 def pushOffAlphaBetaGeneratorEquiv : (H.pushOffTriple p hp).alphaBeta.Generator ≃ H.Generator :=
   Equiv.refl _
 
-/-- A generator of the diagram `(α, β)` of the push-off triple has the points it has as a
-generator of `H`. -/
+/-- A generator of the diagram $`(\alpha, \beta)` of the push-off triple has the points it has as a
+generator of {lean}`H`. -/
 theorem point_pushOffAlphaBetaGeneratorEquiv (x : (H.pushOffTriple p hp).alphaBeta.Generator)
     (i : Fin n) : H.point (pushOffAlphaBetaGeneratorEquiv x) i =
       (H.pushOffTriple p hp).alphaBeta.point x i :=
   (rfl)
 
-/-- A generator of `H`, as a generator of the diagram `(α, β)` of the push-off triple, has the
-points it has in `H`. -/
+/-- A generator of {lean}`H`, as a generator of the diagram $`(\alpha, \beta)` of the push-off
+triple, has the points it has in {lean}`H`. -/
 theorem point_pushOffAlphaBetaGeneratorEquiv_symm (g : H.Generator) (i : Fin n) :
     (H.pushOffTriple p hp).alphaBeta.point (pushOffAlphaBetaGeneratorEquiv.symm g) i =
       H.point g i :=
   (rfl)
 
-/-- The simp-normal form of `point_pushOffAlphaBetaGeneratorEquiv`, in which `point` is unfolded
-by `TauCeti.HeegaardIntersectionSystem.point_apply`. -/
+/-- The simp-normal form of {name}`point_pushOffAlphaBetaGeneratorEquiv`, in which
+{name}`TauCeti.HeegaardIntersectionSystem.point` is unfolded by
+{name}`TauCeti.HeegaardIntersectionSystem.point_apply`. -/
 @[simp]
 theorem coe_pushOffAlphaBetaGeneratorEquiv_snd (x : (H.pushOffTriple p hp).alphaBeta.Generator)
     (i : Fin n) : ((pushOffAlphaBetaGeneratorEquiv x).2 i : Point) = x.2 i :=
   (rfl)
 
-/-- The simp-normal form of `point_pushOffAlphaBetaGeneratorEquiv_symm`, in which `point` is
-unfolded by `TauCeti.HeegaardIntersectionSystem.point_apply`. -/
+/-- The simp-normal form of {name}`point_pushOffAlphaBetaGeneratorEquiv_symm`, in which
+{name}`TauCeti.HeegaardIntersectionSystem.point` is unfolded by
+{name}`TauCeti.HeegaardIntersectionSystem.point_apply`. -/
 @[simp]
 theorem coe_pushOffAlphaBetaGeneratorEquiv_symm_snd (g : H.Generator) (i : Fin n) :
     ((pushOffAlphaBetaGeneratorEquiv.symm g : (H.pushOffTriple p hp).alphaBeta.Generator).2 i :
       Point) = g.2 i :=
   (rfl)
 
-/-- A generator of the diagram `(α, β)` of the push-off triple has the `0`-chain it has as a
-generator of `H`. -/
+/-- A generator of the diagram $`(\alpha, \beta)` of the push-off triple has the $`0`-chain it has
+as a generator of {lean}`H`. -/
 @[simp]
 theorem generatorChain_pushOffAlphaBetaGeneratorEquiv
     (x : (H.pushOffTriple p hp).alphaBeta.Generator) :
@@ -686,28 +724,28 @@ theorem generatorChain_pushOffAlphaBetaGeneratorEquiv
       (H.pushOffTriple p hp).alphaBeta.generatorChain x :=
   (rfl)
 
-/-- The generators of the diagram `(α, γ)` of the push-off triple are those of `H`: the generator
-`x'` at the copies of the points of a generator `x` of `H` is `x` itself. -/
+/-- The generators of the diagram $`(\alpha, \gamma)` of the push-off triple are those of {lean}`H`:
+the generator $`x'` at the copies of the points of a generator $`x` of {lean}`H` is $`x` itself. -/
 def pushOffAlphaGammaGeneratorEquiv :
     (H.pushOffTriple p hp).alphaGamma.Generator ≃ H.Generator :=
   Equiv.refl _
 
-/-- A generator of the diagram `(α, γ)` of the push-off triple has the points it has as a
-generator of `H`, read at their copies. -/
+/-- A generator of the diagram $`(\alpha, \gamma)` of the push-off triple has the points it has as a
+generator of {lean}`H`, read at their copies. -/
 theorem point_pushOffAlphaGammaGeneratorEquiv (w : (H.pushOffTriple p hp).alphaGamma.Generator)
     (i : Fin n) : H.point (pushOffAlphaGammaGeneratorEquiv w) i =
       (H.pushOffTriple p hp).alphaGamma.point w i :=
   (rfl)
 
-/-- A generator of `H`, as a generator of the diagram `(α, γ)` of the push-off triple, has the
-copies of the points it has in `H`. -/
+/-- A generator of {lean}`H`, as a generator of the diagram $`(\alpha, \gamma)` of the push-off
+triple, has the copies of the points it has in {lean}`H`. -/
 theorem point_pushOffAlphaGammaGeneratorEquiv_symm (g : H.Generator) (i : Fin n) :
     (H.pushOffTriple p hp).alphaGamma.point (pushOffAlphaGammaGeneratorEquiv.symm g) i =
       H.point g i :=
   (rfl)
 
-/-- The copy `x'` of a generator `x` of `(α, β)` of the push-off triple, as a generator of
-`(α, γ)`, has the copies of the points of `x`. -/
+/-- The copy $`x'` of a generator {lean}`x` of $`(\alpha, \beta)` of the push-off triple, as a
+generator of $`(\alpha, \gamma)`, has the copies of the points of {lean}`x`. -/
 theorem point_pushOffAlphaGammaGeneratorEquiv_symm_pushOffAlphaBetaGeneratorEquiv
     (x : (H.pushOffTriple p hp).alphaBeta.Generator) :
     (H.pushOffTriple p hp).alphaGamma.point
@@ -715,23 +753,25 @@ theorem point_pushOffAlphaGammaGeneratorEquiv_symm_pushOffAlphaBetaGeneratorEqui
       (H.pushOffTriple p hp).alphaBeta.point x :=
   (rfl)
 
-/-- The simp-normal form of `point_pushOffAlphaGammaGeneratorEquiv`, in which `point` is unfolded
-by `TauCeti.HeegaardIntersectionSystem.point_apply`. -/
+/-- The simp-normal form of {name}`point_pushOffAlphaGammaGeneratorEquiv`, in which
+{name}`TauCeti.HeegaardIntersectionSystem.point` is unfolded by
+{name}`TauCeti.HeegaardIntersectionSystem.point_apply`. -/
 @[simp]
 theorem coe_pushOffAlphaGammaGeneratorEquiv_snd (w : (H.pushOffTriple p hp).alphaGamma.Generator)
     (i : Fin n) : ((pushOffAlphaGammaGeneratorEquiv w).2 i : Point) = w.2 i :=
   (rfl)
 
-/-- The simp-normal form of `point_pushOffAlphaGammaGeneratorEquiv_symm`, in which `point` is
-unfolded by `TauCeti.HeegaardIntersectionSystem.point_apply`. -/
+/-- The simp-normal form of {name}`point_pushOffAlphaGammaGeneratorEquiv_symm`, in which
+{name}`TauCeti.HeegaardIntersectionSystem.point` is unfolded by
+{name}`TauCeti.HeegaardIntersectionSystem.point_apply`. -/
 @[simp]
 theorem coe_pushOffAlphaGammaGeneratorEquiv_symm_snd (g : H.Generator) (i : Fin n) :
     ((pushOffAlphaGammaGeneratorEquiv.symm g : (H.pushOffTriple p hp).alphaGamma.Generator).2 i :
       Point) = g.2 i :=
   (rfl)
 
-/-- A generator of the diagram `(α, γ)` of the push-off triple has the `0`-chain it has as a
-generator of `H`. -/
+/-- A generator of the diagram $`(\alpha, \gamma)` of the push-off triple has the $`0`-chain it has
+as a generator of {lean}`H`. -/
 @[simp]
 theorem generatorChain_pushOffAlphaGammaGeneratorEquiv
     (w : (H.pushOffTriple p hp).alphaGamma.Generator) :
@@ -749,25 +789,25 @@ theorem pushOffTriple_alphaBeta_beta (q : Point) :
     (H.pushOffTriple p hp).alphaBeta.beta q = H.beta q :=
   (rfl)
 
-/-- The copy `q'` of a point `q` lies on the `α`-curve of `q`. -/
+/-- The copy $`q'` of a point {lean}`q` lies on the $`\alpha`-curve of {lean}`q`. -/
 @[simp]
 theorem pushOffTriple_alphaGamma_alpha (q : Point) :
     (H.pushOffTriple p hp).alphaGamma.alpha q = H.alpha q :=
   (rfl)
 
-/-- The copy `q'` of a point `q` lies on the push-off of the `β`-curve of `q`. -/
+/-- The copy $`q'` of a point {lean}`q` lies on the push-off of the $`\beta`-curve of {lean}`q`. -/
 @[simp]
 theorem pushOffTriple_alphaGamma_beta (q : Point) :
     (H.pushOffTriple p hp).alphaGamma.beta q = H.beta q :=
   (rfl)
 
-/-- The point `θⱼᵏ` lies on `βⱼ`. -/
+/-- The point $`\theta_j^k` lies on $`\beta_j`. -/
 @[simp]
 theorem pushOffTriple_betaGamma_alpha (x : Fin n × Fin 2) :
     (H.pushOffTriple p hp).betaGamma.alpha x = x.1 :=
   (rfl)
 
-/-- The point `θⱼᵏ` lies on `γⱼ`. -/
+/-- The point $`\theta_j^k` lies on $`\gamma_j`. -/
 @[simp]
 theorem pushOffTriple_betaGamma_beta (x : Fin n × Fin 2) :
     (H.pushOffTriple p hp).betaGamma.beta x = x.1 :=
@@ -785,43 +825,44 @@ theorem pushOffTriple_betaNext : (H.pushOffTriple p hp).betaNext = H.pushOffBeta
 theorem pushOffTriple_gammaNext : (H.pushOffTriple p hp).gammaNext = H.pushOffGammaNext p hp :=
   (rfl)
 
-/-- The basepoints of the push-off triple lie in the regions of `H` containing them. -/
+/-- The basepoints of the push-off triple lie in the regions of {lean}`H` containing them. -/
 @[simp]
 theorem pushOffTriple_basepoint (z : Basepoint) :
     (H.pushOffTriple p hp).basepoint z = .inl (H.basepoint z) :=
   (rfl)
 
-/-- At a positive crossing `q`, the `α`-arc from `q` to its copy `q'` has the piece starting at
-`q` on its left. -/
+/-- At a positive crossing {lean}`q`, the $`\alpha`-arc from {lean}`q` to its copy $`q'` has the
+piece starting at {lean}`q` on its left. -/
 theorem pushOffTriple_alphaLeft_pushOffAlphaFirst_of_isPositiveCrossing {q : Point}
     (hq : H.IsPositiveCrossing q) :
     (H.pushOffTriple p hp).alphaLeft (H.pushOffAlphaFirst q) = .inr (.inl q) := by
   simp [pushOffTriple, pushOffAlphaLeft_pushOffAlphaFirst, hq]
 
-/-- At a positive crossing `q`, the `α`-arc from `q` to its copy `q'` has the piece ending at `q`
-on its right. -/
+/-- At a positive crossing {lean}`q`, the $`\alpha`-arc from {lean}`q` to its copy $`q'` has the
+piece ending at {lean}`q` on its right. -/
 theorem pushOffTriple_alphaRight_pushOffAlphaFirst_of_isPositiveCrossing {q : Point}
     (hq : H.IsPositiveCrossing q) :
     (H.pushOffTriple p hp).alphaRight (H.pushOffAlphaFirst q) =
       .inr ((H.pushOffBetaNext p hp).symm (.inl q)) := by
   simp [pushOffTriple, pushOffAlphaRight_pushOffAlphaFirst, hq]
 
-/-- At a negative crossing `q`, the `α`-arc from the copy `q'` to `q` has the piece ending at `q`
-on its left. -/
+/-- At a negative crossing {lean}`q`, the $`\alpha`-arc from the copy $`q'` to {lean}`q` has the
+piece ending at {lean}`q` on its left. -/
 theorem pushOffTriple_alphaLeft_pushOffAlphaFirst_of_not_isPositiveCrossing {q : Point}
     (hq : ¬H.IsPositiveCrossing q) :
     (H.pushOffTriple p hp).alphaLeft (H.pushOffAlphaFirst q) =
       .inr ((H.pushOffBetaNext p hp).symm (.inl q)) := by
   simp [pushOffTriple, pushOffAlphaLeft_pushOffAlphaFirst, hq]
 
-/-- At a negative crossing `q`, the `α`-arc from the copy `q'` to `q` has the piece starting at
-`q` on its right. -/
+/-- At a negative crossing {lean}`q`, the $`\alpha`-arc from the copy $`q'` to {lean}`q` has the
+piece starting at {lean}`q` on its right. -/
 theorem pushOffTriple_alphaRight_pushOffAlphaFirst_of_not_isPositiveCrossing {q : Point}
     (hq : ¬H.IsPositiveCrossing q) :
     (H.pushOffTriple p hp).alphaRight (H.pushOffAlphaFirst q) = .inr (.inl q) := by
   simp [pushOffTriple, pushOffAlphaRight_pushOffAlphaFirst, hq]
 
-/-- The `α`-arc leaving the second point near `q` has the regions of `H` on its two sides. -/
+/-- The $`\alpha`-arc leaving the second point near {lean}`q` has the regions of {lean}`H` on its
+two sides. -/
 @[simp]
 theorem pushOffTriple_alphaLeft_pushOffAlphaSecond (q : Point) :
     (H.pushOffTriple p hp).alphaLeft (H.pushOffAlphaSecond q) = .inl (H.alphaLeft q) :=
@@ -832,8 +873,8 @@ theorem pushOffTriple_alphaRight_pushOffAlphaSecond (q : Point) :
     (H.pushOffTriple p hp).alphaRight (H.pushOffAlphaSecond q) = .inl (H.alphaRight q) :=
   pushOffAlphaRight_pushOffAlphaSecond hp q
 
-/-- The `β`-arc starting at a point `q` of `α ∩ β` has the region of `H` on its left and the piece
-starting at `q` on its right. -/
+/-- The $`\beta`-arc starting at a point {lean}`q` of $`\alpha \cap \beta` has the region of
+{lean}`H` on its left and the piece starting at {lean}`q` on its right. -/
 @[simp]
 theorem pushOffTriple_betaLeft_inl (q : Point) :
     (H.pushOffTriple p hp).betaLeft (.inl q) = .inl (H.betaLeft q) :=
@@ -844,7 +885,7 @@ theorem pushOffTriple_betaRight_inl (q : Point) :
     (H.pushOffTriple p hp).betaRight (.inl q) = .inr (.inl q) :=
   (rfl)
 
-/-- The `β`-arc starting at `θⱼ⁰` has the bigon on its left. -/
+/-- The $`\beta`-arc starting at $`\theta_j^0` has the bigon on its left. -/
 @[simp]
 theorem pushOffTriple_betaLeft_inr_zero (j : Fin n) :
     (H.pushOffTriple p hp).betaLeft (.inr (j, 0)) = .inr (.inr (j, 0)) :=
@@ -860,14 +901,15 @@ theorem pushOffTriple_betaLeft_inr_one (j : Fin n) :
     (H.pushOffTriple p hp).betaLeft (.inr (j, 1)) = .inl (H.betaLeft (p j)) :=
   (rfl)
 
-/-- The `β`-arc starting at `θⱼ¹` has the piece starting at `θⱼ¹` on its right. -/
+/-- The $`\beta`-arc starting at $`\theta_j^1` has the piece starting at $`\theta_j^1` on its right.
+-/
 @[simp]
 theorem pushOffTriple_betaRight_inr_one (j : Fin n) :
     (H.pushOffTriple p hp).betaRight (.inr (j, 1)) = .inr (.inr (j, 1)) :=
   (rfl)
 
-/-- The `γ`-arc starting at the copy `q'` of a point `q` has the piece starting at `q` on its left
-and the region of `H` on its right. -/
+/-- The $`\gamma`-arc starting at the copy $`q'` of a point {lean}`q` has the piece starting at
+{lean}`q` on its left and the region of {lean}`H` on its right. -/
 @[simp]
 theorem pushOffTriple_gammaLeft_inr (q : Point) :
     (H.pushOffTriple p hp).gammaLeft (.inr q) = .inr (.inl q) :=
@@ -883,7 +925,7 @@ theorem pushOffTriple_gammaLeft_inl_zero (j : Fin n) :
     (H.pushOffTriple p hp).gammaLeft (.inl (j, 0)) = .inl (H.betaLeft (p j)) :=
   (rfl)
 
-/-- The `γ`-arc starting at `θⱼ⁰` has the bigon on its right. -/
+/-- The $`\gamma`-arc starting at $`\theta_j^0` has the bigon on its right. -/
 @[simp]
 theorem pushOffTriple_gammaRight_inl_zero (j : Fin n) :
     (H.pushOffTriple p hp).gammaRight (.inl (j, 0)) = .inr (.inr (j, 0)) :=
@@ -899,32 +941,32 @@ theorem pushOffTriple_gammaRight_inl_one (j : Fin n) :
     (H.pushOffTriple p hp).gammaRight (.inl (j, 1)) = .inl (H.betaRight (p j)) :=
   (rfl)
 
-/-- The `β`-arc ending at a point `q` of `α ∩ β` has the piece starting at its start on its
-right. -/
+/-- The $`\beta`-arc ending at a point {lean}`q` of $`\alpha \cap \beta` has the piece starting at
+its start on its right. -/
 @[simp]
 theorem pushOffTriple_betaRight_betaNext_symm_inl (q : Point) :
     (H.pushOffTriple p hp).betaRight ((H.pushOffBetaNext p hp).symm (.inl q)) =
       .inr ((H.pushOffBetaNext p hp).symm (.inl q)) :=
   pushOffBetaRight_betaNext_symm_inl hp q
 
-/-- The `β`-arc ending at a point `q` of `α ∩ β` has the region of `H` to the left of the old arc
-ending at `q` on its left. -/
+/-- The $`\beta`-arc ending at a point {lean}`q` of $`\alpha \cap \beta` has the region of {lean}`H`
+to the left of the old arc ending at {lean}`q` on its left. -/
 @[simp]
 theorem pushOffTriple_betaLeft_betaNext_symm_inl (q : Point) :
     (H.pushOffTriple p hp).betaLeft ((H.pushOffBetaNext p hp).symm (.inl q)) =
       .inl (H.betaLeft (H.betaNext.symm q)) :=
   pushOffBetaLeft_betaNext_symm_inl hp q
 
-/-- The `γ`-arc ending at the copy `q'` of a point `q` has the piece starting at the start of the
-`β`-arc ending at `q` on its left. -/
+/-- The $`\gamma`-arc ending at the copy $`q'` of a point {lean}`q` has the piece starting at the
+start of the $`\beta`-arc ending at {lean}`q` on its left. -/
 @[simp]
 theorem pushOffTriple_gammaLeft_gammaNext_symm_inr (q : Point) :
     (H.pushOffTriple p hp).gammaLeft ((H.pushOffGammaNext p hp).symm (.inr q)) =
       .inr ((H.pushOffBetaNext p hp).symm (.inl q)) :=
   pushOffGammaLeft_betaNext_symm_inl hp q
 
-/-- The `γ`-arc ending at the copy `q'` of a point `q` has the region of `H` to the right of the
-old arc ending at `q` on its right. -/
+/-- The $`\gamma`-arc ending at the copy $`q'` of a point {lean}`q` has the region of {lean}`H` to
+the right of the old arc ending at {lean}`q` on its right. -/
 @[simp]
 theorem pushOffTriple_gammaRight_gammaNext_symm_inr (q : Point) :
     (H.pushOffTriple p hp).gammaRight ((H.pushOffGammaNext p hp).symm (.inr q)) =
@@ -933,21 +975,22 @@ theorem pushOffTriple_gammaRight_gammaNext_symm_inr (q : Point) :
 
 end API
 
-/-! ### The generators of `(β, γ)` -/
+/-! ### The generators of $`(\beta, \gamma)` -/
 
 section Theta
 
 variable (p : Fin n → Point) (hp : ∀ j, H.beta (p j) = j)
 
-/-- The generator of the diagram `(β, γ)` of the push-off triple choosing the point `θⱼ^(a j)` on
-every curve `βⱼ`. The generator `pushOffTheta H p hp 0` is the top generator `Θ`. -/
+/-- The generator of the diagram $`(\beta, \gamma)` of the push-off triple choosing the point
+$`\theta_j^{a j}` on every curve $`\beta_j`. The generator {lean}`pushOffTheta H p hp 0` is the top
+generator $`\Theta`. -/
 noncomputable def pushOffTheta (a : Fin n → Fin 2) : (H.pushOffTriple p hp).betaGamma.Generator :=
   HeegaardIntersectionSystem.generatorOf _ 1 (fun i => (i, a i)) (fun _ => by simp)
     (fun _ => by simp)
 
 variable {H p hp}
 
-/-- The point of `pushOffTheta H p hp a` on `βⱼ` is `θⱼ^(a j)`. -/
+/-- The point of {lean}`pushOffTheta H p hp a` on $`\beta_j` is $`\theta_j^{a j}`. -/
 @[simp]
 theorem coe_pushOffTheta_snd (a : Fin n → Fin 2) (i : Fin n) :
     ((H.pushOffTheta p hp a).2 i : Fin n × Fin 2) = (i, a i) :=
@@ -957,7 +1000,8 @@ theorem point_pushOffTheta (a : Fin n → Fin 2) (i : Fin n) :
     (H.pushOffTriple p hp).betaGamma.point (H.pushOffTheta p hp a) i = (i, a i) := by
   simp
 
-/-- The `0`-chain of `pushOffTheta H p hp a` is the indicator of the points `θⱼ^(a j)`. -/
+/-- The $`0`-chain of {lean}`pushOffTheta H p hp a` is the indicator of the points
+$`\theta_j^{a j}`. -/
 theorem generatorChain_pushOffTheta (a : Fin n → Fin 2) (x : Fin n × Fin 2) :
     (H.pushOffTriple p hp).betaGamma.generatorChain (H.pushOffTheta p hp a) x =
       if a x.1 = x.2 then 1 else 0 := by
@@ -965,8 +1009,8 @@ theorem generatorChain_pushOffTheta (a : Fin n → Fin 2) (x : Fin n × Fin 2) :
   simp [Prod.ext_iff]
 
 variable (H p hp) in
-/-- The generators of the diagram `(β, γ)` of the push-off triple are exactly the `2ⁿ` choices of
-one of the points `θⱼ⁰`, `θⱼ¹` on every curve. -/
+/-- The generators of the diagram $`(\beta, \gamma)` of the push-off triple are exactly the $`2^n`
+choices of one of the points $`\theta_j^0`, $`\theta_j^1` on every curve. -/
 theorem pushOffTheta_bijective : Function.Bijective (H.pushOffTheta p hp) := by
   refine ⟨fun a b h => funext fun i => ?_, fun g => ⟨fun i => (g.2 i : Fin n × Fin 2).2, ?_⟩⟩
   · simpa using congrArg Prod.snd (congrFun (congrArg (H.pushOffTriple p hp).betaGamma.point h) i)
@@ -983,8 +1027,8 @@ section Domains
 variable {H} {p : Fin n → Point} {hp : ∀ j, H.beta (p j) = j}
 
 variable (Point Region) in
-/-- The bigon of the push-off triple between `βⱼ` and the finger of `γⱼ`: the piece starting at
-`θⱼ⁰`, to the left of `βⱼ`. -/
+/-- The bigon of the push-off triple between $`\beta_j` and the finger of $`\gamma_j`: the piece
+starting at $`\theta_j^0`, to the left of $`\beta_j`. -/
 noncomputable def pushOffBigon (j : Fin n) : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ :=
   Sum.elim 0 (Sum.elim 0 fun y => if y = (j, 0) then 1 else 0)
 
@@ -1003,8 +1047,9 @@ theorem pushOffBigon_inr_inr (j : Fin n) (y : Fin n × Fin 2) :
   (rfl)
 
 variable (H) in
-/-- The thin region of the push-off triple to the right of `βⱼ`: the sum of the pieces starting at
-the points of `α ∩ βⱼ` and at `θⱼ¹`, that is of all the pieces along `βⱼ` other than the bigon. -/
+/-- The thin region of the push-off triple to the right of $`\beta_j`: the sum of the pieces
+starting at the points of $`\alpha \cap \beta_j` and at $`\theta_j^1`, that is of all the pieces
+along $`\beta_j` other than the bigon. -/
 noncomputable def pushOffStrip (j : Fin n) : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ :=
   Sum.elim 0
     (Sum.elim (fun q => if H.beta q = j then 1 else 0) fun y => if y = (j, 1) then 1 else 0)
@@ -1023,10 +1068,10 @@ theorem pushOffStrip_inr_inr (j : Fin n) (y : Fin n × Fin 2) :
     H.pushOffStrip j (.inr (.inr y)) = if y = (j, 1) then 1 else 0 :=
   (rfl)
 
-/-- The `α`-arcs of the push-off triple have a region of `H`, a piece starting at a point of
-`α ∩ β`, or the piece ending at such a point on each side; so a domain vanishing on the regions
-of `H`, with equal multiplicities on the two pieces next to every point of `α ∩ β`, has no
-`α`-boundary. -/
+/-- The $`\alpha`-arcs of the push-off triple have a region of {lean}`H`, a piece starting at a
+point of $`\alpha \cap \beta`, or the piece ending at such a point on each side; so a domain
+vanishing on the regions of {lean}`H`, with equal multiplicities on the two pieces next to every
+point of $`\alpha \cap \beta`, has no $`\alpha`-boundary. -/
 private theorem pushOffTriple_alphaBoundary_eq_zero {D : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
     (hinl : ∀ r, D (.inl r) = 0)
     (hprev : ∀ q, D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) = D (.inr (.inl q))) :
@@ -1040,11 +1085,12 @@ private theorem pushOffTriple_alphaBoundary_eq_zero {D : Region ⊕ (Point ⊕ F
         pushOffTriple_alphaRight_pushOffAlphaFirst_of_not_isPositiveCrossing hq, hprev]
   · simp [hinl]
 
-/-- A domain vanishing on the regions of `H`, with equal multiplicities on the two pieces next to
-every point of `α ∩ β`, is a domain of `(β, γ)` from the generator `pushOffTheta H p hp a` through
-`θⱼ⁰` to the one through `θⱼ¹` with the same other points, when along every `βᵢ` both the piece
-starting at `pᵢ` plus the bigon and the bigon plus the piece starting at `θᵢ¹` have multiplicity
-`1` for `i = j` and `0` otherwise. -/
+/-- A domain vanishing on the regions of {lean}`H`, with equal multiplicities on the two pieces next
+to every point of $`\alpha \cap \beta`, is a domain of $`(\beta, \gamma)` from the generator
+{lean}`pushOffTheta H p hp a` through $`\theta_j^0` to the one through $`\theta_j^1` with the same
+other points, when along every $`\beta_i` both the piece starting at $`p_i` plus the bigon and the
+bigon plus the piece starting at $`\theta_i^1` have multiplicity $`1` for $`i = j` and $`0`
+otherwise. -/
 private theorem isBetaGammaDomainBetween_pushOffTheta_update {a : Fin n → Fin 2} {j : Fin n}
     (ha : a j = 0) {D : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ} (hinl : ∀ r, D (.inl r) = 0)
     (hprev : ∀ q, D (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) = D (.inr (.inl q)))
@@ -1068,8 +1114,8 @@ private theorem isBetaGammaDomainBetween_pushOffTheta_update {a : Fin n → Fin 
         simp [hinl, hi, ha, h₀, h₁]
     · simp [hinl, hprev]
 
-/-- **The bigon of the push-off triple** is a domain of `(β, γ)` from every generator through
-`θⱼ⁰` to the generator through `θⱼ¹` with the same other points. -/
+/-- *The bigon of the push-off triple* is a domain of $`(\beta, \gamma)` from every generator
+through $`\theta_j^0` to the generator through $`\theta_j^1` with the same other points. -/
 theorem isBetaGammaDomainBetween_pushOffBigon {a : Fin n → Fin 2} {j : Fin n} (ha : a j = 0) :
     (H.pushOffTriple p hp).IsBetaGammaDomainBetween (H.pushOffTheta p hp a)
       (H.pushOffTheta p hp (Function.update a j 1)) (pushOffBigon Point Region j) := by
@@ -1077,8 +1123,9 @@ theorem isBetaGammaDomainBetween_pushOffBigon {a : Fin n → Fin 2} {j : Fin n} 
     (fun i => by simp) (fun i => by simp)
   rcases pushOffBetaNext_symm_inl_eq_or hp q with ⟨h, -⟩ | ⟨h, -⟩ <;> simp [h]
 
-/-- **The thin region to the right of `βⱼ`** is a domain of `(β, γ)` from every generator through
-`θⱼ⁰` to the generator through `θⱼ¹` with the same other points. -/
+/-- *The thin region to the right of $`\beta_j`* is a domain of $`(\beta, \gamma)` from every
+generator through $`\theta_j^0` to the generator through $`\theta_j^1` with the same other points.
+-/
 theorem isBetaGammaDomainBetween_pushOffStrip {a : Fin n → Fin 2} {j : Fin n} (ha : a j = 0) :
     (H.pushOffTriple p hp).IsBetaGammaDomainBetween (H.pushOffTheta p hp a)
       (H.pushOffTheta p hp (Function.update a j 1)) (H.pushOffStrip j) := by
@@ -1087,9 +1134,9 @@ theorem isBetaGammaDomainBetween_pushOffStrip {a : Fin n → Fin 2} {j : Fin n} 
   rcases pushOffBetaNext_symm_inl_eq_or hp q with ⟨h, -⟩ | ⟨h, -⟩ <;>
     simp [h, H.beta_betaNext_symm]
 
-/-- The difference of the two bigons from `θⱼ⁰` to `θⱼ¹` is a periodic domain of `(β, γ)`.
-Geometrically it is the thin annulus between `βⱼ` and `γⱼ`, whose boundary is `βⱼ - γⱼ`; only
-the membership is stated here. -/
+/-- The difference of the two bigons from $`\theta_j^0` to $`\theta_j^1` is a periodic domain of
+$`(\beta, \gamma)`. Geometrically it is the thin annulus between $`\beta_j` and $`\gamma_j`, whose
+boundary is $`\beta_j - \gamma_j`; only the membership is stated here. -/
 theorem pushOffStrip_sub_pushOffBigon_mem_betaGammaPeriodicDomains (j : Fin n) :
     H.pushOffStrip j - pushOffBigon Point Region j ∈
       (H.pushOffTriple p hp).betaGammaPeriodicDomains :=

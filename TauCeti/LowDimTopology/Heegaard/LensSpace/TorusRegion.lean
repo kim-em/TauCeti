@@ -15,75 +15,87 @@ import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import TauCeti.Topology.Maps.IsOpenMap
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regions of the straight lens space diagram
 
-Fix `p ≥ 1` and an integer `m`. On the torus `T² = ℝ² / ℤ²` the straight circles `α` of direction
-`(1, 0)` and `β` of direction `(m, p)` form the genus-one Heegaard diagram of the lens space
-`L(p, m)` of `TauCeti.LowDimTopology.Heegaard.StraightDiagram`, whose generators were compared with
-those of the incidence data `TauCeti.HeegaardRegionSystem.lensSpace` in
-`TauCeti.LowDimTopology.Heegaard.LensSpace.StraightDiagram`. This file compares their regions.
+Fix $`p \ge 1` and an integer $`m`. On the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` the straight
+circles $`\alpha` of direction $`(1, 0)` and $`\beta` of direction $`(m, p)` form the genus-one
+Heegaard diagram of the lens space $`L(p, m)` of
+{module}`TauCeti.LowDimTopology.Heegaard.StraightDiagram`, whose generators were compared with those
+of the incidence data {name}`TauCeti.HeegaardRegionSystem.lensSpace` in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.LensSpace.StraightDiagram`. This file compares
+their regions.
 
-**The equations of the curves.** A point `[v]` of the torus, `v ∈ ℝ²`, lies on `α` exactly when
-`v₁ ∈ ℤ`, and, for `m` coprime to `p`, on `β` exactly when `p v₀ - m v₁ ∈ ℤ`
-(`TauCeti.coe_mem_straightCircle_iff`). So the complement of `α ∪ β` is cut by the two families of
-lines `v₁ ∈ ℤ` and `p v₀ - m v₁ ∈ ℤ` into the open parallelograms
-`0 < v₁ < 1`, `k < p v₀ - m v₁ < k + 1`, of which those with `k` differing by a multiple of `p`
-are translates of each other by integer vectors.
+*The equations of the curves.* A point $`[v]` of the torus, $`v \in \mathbb{R}^2`, lies on $`\alpha`
+exactly when $`v_1 \in \mathbb{Z}`, and, for $`m` coprime to $`p`, on $`\beta` exactly when
+$`p v_0 - m v_1 \in \mathbb{Z}` ({name}`TauCeti.coe_mem_straightCircle_iff`). So the complement of
+$`\alpha \cup \beta` is cut by the two families of lines $`v_1 \in \mathbb{Z}` and
+$`p v_0 - m v_1 \in \mathbb{Z}` into the open parallelograms $`0 < v_1 < 1`,
+$`k < p v_0 - m v_1 < k + 1`, of which those with $`k` differing by a multiple of $`p` are
+translates of each other by integer vectors.
 
-**The regions.** For `k ∈ ℤ/p`, `TauCeti.lensSpaceTorusRegion p m k` is the image of such a
-parallelogram. These `p` sets are open (`TauCeti.isOpen_lensSpaceTorusRegion`), connected
-(`TauCeti.isConnected_lensSpaceTorusRegion`) and pairwise disjoint
-(`TauCeti.pairwise_disjoint_lensSpaceTorusRegion`), and for `m` coprime to `p` they cover the
-complement of `α ∪ β` exactly (`TauCeti.iUnion_lensSpaceTorusRegion`). So they are its connected
-components (`TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`), and `k ↦ R_k` is a bijection
-from `ℤ/p` onto the components (`TauCeti.lensSpaceTorusRegionEquiv`).
+*The regions.* For $`k \in \mathbb{Z}/p`, {forward_lean}`TauCeti.lensSpaceTorusRegion p m k` is the
+image of such a parallelogram. These $`p` sets are open
+({forward}`TauCeti.isOpen_lensSpaceTorusRegion`), connected
+({forward}`TauCeti.isConnected_lensSpaceTorusRegion`) and pairwise disjoint
+({forward}`TauCeti.pairwise_disjoint_lensSpaceTorusRegion`), and for $`m` coprime to $`p` they cover
+the complement of $`\alpha \cup \beta` exactly ({forward}`TauCeti.iUnion_lensSpaceTorusRegion`). So
+they are its connected components ({forward}`TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`),
+and $`k \mapsto R_k` is a bijection from $`\mathbb{Z}/p` onto the components
+({forward}`TauCeti.lensSpaceTorusRegionEquiv`).
 
-**The regions are discs.** The affine map `(a, b) ↦ ((a + k + m b) / p, b)` sends the open unit
-square onto the parallelogram of `R_k`, and the quotient map `ℝ² → T²` is injective on that
-parallelogram. So `R_k` is homeomorphic to the open unit square
-(`TauCeti.lensSpaceTorusRegionHomeomorph`): every region of the straight lens space diagram is an
-open disc. This is the topology behind the Euler characteristic one assigned to every region of
-`lensSpace p q r` in `TauCeti.HeegaardRegionSystem.isNice_lensSpace`.
+*The regions are discs.* The affine map $`(a, b) \mapsto ((a + k + m b) / p, b)` sends the open unit
+square onto the parallelogram of $`R_k`, and the quotient map $`\mathbb{R}^2 \to T^2` is injective
+on that parallelogram. So $`R_k` is homeomorphic to the open unit square
+({forward}`TauCeti.lensSpaceTorusRegionHomeomorph`): every region of the straight lens space diagram
+is an open disc. This is the topology behind the Euler characteristic one assigned to every region
+of $`\operatorname{lensSpace}(p, q, r)` in {name}`TauCeti.HeegaardRegionSystem.isNice_lensSpace`.
 
-**Incidences.** The region system `lensSpace p q r`, for the unit `q = [m]` of `ℤ/p`, has the
-regions `ℤ/p`, and records to which side of each arc of `α` and `β` each region lies. These labels
-are those of the torus: the points just to the left of the arc of `α` from `x_j = [(j / p, 0)]` to
-`x_{j+1}`, pushed off it in the direction `(0, 1)`, lie in `R_{alphaLeft j}`, and those pushed off
-in the direction `(0, -1)` in `R_{alphaRight j}`
-(`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaLeft`,
-`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaRight`); likewise for the
-arc of `β` from `x_j` to `x_{j+q}`, pushed off in the directions `±(-p, m)`
-(`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_betaLeft`,
-`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_betaRight`). The left normal of a
-direction `u` is its rotation `(-u₁, u₀)` by a quarter turn, for the standard orientation of the
-torus. Points of the arcs are written as in
-`TauCeti.lensSpaceTorusPoint_add_straightCircleHom_one_zero_notMem` and
-`TauCeti.lensSpaceTorusPoint_add_straightCircleHom_notMem`. A basepoint of the torus diagram off
-`α ∪ β` lies in exactly one region `R_r`, and `r` is then the basepoint region of the region
-system `lensSpace p q r`.
+*Incidences.* The region system $`\operatorname{lensSpace}(p, q, r)`, for the unit $`q = [m]` of
+$`\mathbb{Z}/p`, has the regions $`\mathbb{Z}/p`, and records to which side of each arc of $`\alpha`
+and $`\beta` each region lies. These labels are those of the torus: the points just to the left of
+the arc of $`\alpha` from $`x_j = [(j / p, 0)]` to $`x_{j+1}`, pushed off it in the direction
+$`(0, 1)`, lie in $`R_{\operatorname{alphaLeft}(j)}`, and those pushed off in the direction
+$`(0, -1)` in $`R_{\operatorname{alphaRight}(j)}`
+({forward}`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaLeft`,
+{forward}`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaRight`); likewise
+for the arc of $`\beta` from $`x_j` to $`x_{j+q}`, pushed off in the directions $`\pm(-p, m)`
+({forward}`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_betaLeft`,
+{forward}`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_betaRight`). The left
+normal of a direction $`u` is its rotation $`(-u_1, u_0)` by a quarter turn, for the standard
+orientation of the torus. Points of the arcs are written as in
+{name}`TauCeti.lensSpaceTorusPoint_add_straightCircleHom_one_zero_notMem` and
+{name}`TauCeti.lensSpaceTorusPoint_add_straightCircleHom_notMem`. A basepoint of the torus diagram
+off $`\alpha \cup \beta` lies in exactly one region $`R_r`, and $`r` is then the basepoint region of
+the region system $`\operatorname{lensSpace}(p, q, r)`.
 
 ## Main definitions
 
-* `TauCeti.lensSpaceTorusRegion`: the region `R_k` of the straight lens space diagram.
-* `TauCeti.lensSpaceTorusRegionEquiv`: `ℤ/p` is the set of connected components of the complement
-  of `α ∪ β`.
-* `TauCeti.lensSpaceTorusRegionHomeomorph`: each region is homeomorphic to the open unit square.
+* {forward}`TauCeti.lensSpaceTorusRegion`: the region $`R_k` of the straight lens space diagram.
+* {forward}`TauCeti.lensSpaceTorusRegionEquiv`: $`\mathbb{Z}/p` is the set of connected components
+  of the complement of $`\alpha \cup \beta`.
+* {forward}`TauCeti.lensSpaceTorusRegionHomeomorph`: each region is homeomorphic to the open unit
+  square.
 
 ## Main results
 
-* `TauCeti.iUnion_lensSpaceTorusRegion`, `TauCeti.pairwise_disjoint_lensSpaceTorusRegion`: the
-  regions partition the complement of `α ∪ β`.
-* `TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`: the regions are the connected components
-  of the complement of `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaLeft` and its three
-  companions: the regions of `lensSpace p q r` to either side of its arcs are those of the torus.
+* {forward}`TauCeti.iUnion_lensSpaceTorusRegion`,
+  {forward}`TauCeti.pairwise_disjoint_lensSpaceTorusRegion`: the regions partition the complement of
+  $`\alpha \cup \beta`.
+* {forward}`TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`: the regions are the connected
+  components of the complement of $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.eventually_mem_lensSpaceTorusRegion_alphaLeft` and its
+  three companions: the regions of $`\operatorname{lensSpace}(p, q, r)` to either side of its arcs
+  are those of the torus.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1 (pointed Heegaard diagrams and
   their regions) and §3.1 (the genus-one diagrams of lens spaces).
 -/
@@ -98,23 +110,25 @@ namespace TauCeti
 
 variable (p : ℕ) (m : ℤ)
 
-/-- The open parallelogram `0 < v₁ < 1`, `k < p v₀ - m v₁ < k + 1` of `ℝ²`. -/
+/-- The open parallelogram $`0 < v_1 < 1`, $`k < p v_0 - m v_1 < k + 1` of $`\mathbb{R}^2`. -/
 private def lensSpaceParallelogram (k : ℤ) : Set (Fin 2 → ℝ) :=
   (fun v ↦ v 1) ⁻¹' Ioo 0 1 ∩ (fun v ↦ p * v 0 - m * v 1) ⁻¹' Ioo (k : ℝ) (k + 1)
 
-/-- **The regions of the straight lens space diagram.** For `k ∈ ℤ/p`, the image `R_k` in the
-torus `T² = ℝ² / ℤ²` of the open parallelogram `0 < v₁ < 1`, `k < p v₀ - m v₁ < k + 1`, with `k`
-read as its representative in `[0, p)`. For `m` coprime to `p` these are the connected components
-of the complement of the straight circles `α` of direction `(1, 0)` and `β` of direction `(m, p)`
-(`TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`). -/
+/-- *The regions of the straight lens space diagram.* For $`k \in \mathbb{Z}/p`, the image $`R_k` in
+the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` of the open parallelogram $`0 < v_1 < 1`,
+$`k < p v_0 - m v_1 < k + 1`, with {lean}`k` read as its representative in $`[0, p)`. For {lean}`m`
+coprime to {lean}`p` these are the connected components of the complement of the straight circles
+$`\alpha` of direction $`(1, 0)` and $`\beta` of direction $`(m, p)`
+({forward}`TauCeti.connectedComponentIn_eq_lensSpaceTorusRegion`). -/
 def lensSpaceTorusRegion (k : ZMod p) : Set (UnitAddTorus (Fin 2)) :=
   (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) ''
     lensSpaceParallelogram p m (k.val : ℤ)
 
 variable {p m}
 
-/-- A point lies in the region `R_k` exactly when it has a lift `v ∈ ℝ²` with `0 < v₁ < 1` and
-`k < p v₀ - m v₁ < k + 1`, for the representative of `k` in `[0, p)`. -/
+/-- A point lies in the region $`R_k` exactly when it has a lift $`v \in \mathbb{R}^2` with
+$`0 < v_1 < 1` and $`k < p v_0 - m v_1 < k + 1`, for the representative of {lean}`k` in $`[0, p)`.
+-/
 theorem mem_lensSpaceTorusRegion_iff {k : ZMod p} {x : UnitAddTorus (Fin 2)} :
     x ∈ lensSpaceTorusRegion p m k ↔
       ∃ v : Fin 2 → ℝ, (fun i ↦ (v i : UnitAddCircle)) = x ∧ 0 < v 1 ∧ v 1 < 1 ∧
@@ -123,10 +137,10 @@ theorem mem_lensSpaceTorusRegion_iff {k : ZMod p} {x : UnitAddTorus (Fin 2)} :
     mem_Ioo, Int.cast_natCast]
   exact exists_congr fun v ↦ by tauto
 
-/-- **A criterion for membership in `R_k`.** The image of a point `v ∈ ℝ²` with `0 < v₁ < 1` and
-`n < p v₀ - m v₁ < n + 1` for an integer `n` lies in the region `R_k` of the class `k = [n]`: any
-representative of `k` will do, since the parallelograms of `n` and `n + p` differ by the
-translation by `(1, 0)`. -/
+/-- *A criterion for membership in $`R_k`.* The image of a point $`v \in \mathbb{R}^2` with
+$`0 < v_1 < 1` and $`n < p v_0 - m v_1 < n + 1` for an integer {lean}`n` lies in the region $`R_k`
+of the class $`k = [n]`: any representative of $`k` will do, since the parallelograms of {lean}`n`
+and $`n + p` differ by the translation by $`(1, 0)`. -/
 theorem coe_mem_lensSpaceTorusRegion [NeZero p] {v : Fin 2 → ℝ} {n : ℤ} (h₀ : 0 < v 1)
     (h₁ : v 1 < 1) (hn₀ : (n : ℝ) < p * v 0 - m * v 1) (hn₁ : p * v 0 - m * v 1 < n + 1) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ lensSpaceTorusRegion p m (n : ZMod p) := by
@@ -143,7 +157,7 @@ theorem coe_mem_lensSpaceTorusRegion [NeZero p] {v : Fin 2 → ℝ} {n : ℤ} (h
     rw [Int.cast_natCast] at hval
     exact ⟨h₀, h₁, by rw [hval]; linarith, by rw [hval]; linarith⟩
 
-/-- Each region `R_k` is nonempty. -/
+/-- Each region $`R_k` is nonempty. -/
 theorem lensSpaceTorusRegion_nonempty [NeZero p] (k : ZMod p) :
     (lensSpaceTorusRegion p m k).Nonempty := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne p)
@@ -166,7 +180,7 @@ private theorem isOpen_lensSpaceParallelogram (n : ℤ) : IsOpen (lensSpaceParal
   exact (isOpen_Ioo.preimage h₁).inter (isOpen_Ioo.preimage h₂)
 
 /-- The regions are open: each is the image of an open parallelogram under the open quotient map
-`ℝ² → T²`. -/
+$`\mathbb{R}^2 \to T^2`. -/
 theorem isOpen_lensSpaceTorusRegion (k : ZMod p) : IsOpen (lensSpaceTorusRegion p m k) :=
   UnitAddTorus.isOpenQuotientMap_coe.isOpenMap _ (isOpen_lensSpaceParallelogram _)
 
@@ -193,16 +207,16 @@ private theorem false_of_intCast_mem_Ioo {a b : ℤ} (h₀ : (b : ℝ) < a) (h�
   have h₁' : a < b + 1 := by exact_mod_cast h₁
   omega
 
-/-- An integer strictly between `-1` and `1` is `0`. -/
+/-- An integer strictly between $`-1` and $`1` is $`0`. -/
 private theorem eq_zero_of_intCast_mem_Ioo {a : ℤ} (h₀ : (-1 : ℝ) < a) (h₁ : (a : ℝ) < 1) :
     a = 0 := by
   have h₀' : (-1 : ℤ) < a := by exact_mod_cast h₀
   have h₁' : a < 1 := by exact_mod_cast h₁
   omega
 
-/-- **The regions are pairwise disjoint.** Two lifts of a common point differ by an integer
-vector `(n₀, n₁)`; the conditions `0 < v₁ < 1` force `n₁ = 0`, and then `p v₀ - m v₁` moves by
-`p n₀`, which keeps it between consecutive integers of the same class only for `n₀ = 0`. -/
+/-- *The regions are pairwise disjoint.* Two lifts of a common point differ by an integer vector
+$`(n_0, n_1)`; the conditions $`0 < v_1 < 1` force $`n_1 = 0`, and then $`p v_0 - m v_1` moves by
+$`p n_0`, which keeps it between consecutive integers of the same class only for $`n_0 = 0`. -/
 theorem pairwise_disjoint_lensSpaceTorusRegion [NeZero p] :
     Pairwise (Disjoint on (lensSpaceTorusRegion p m)) := by
   intro j k hjk
@@ -218,8 +232,8 @@ theorem pairwise_disjoint_lensSpaceTorusRegion [NeZero p] :
   exact ZMod.val_injective p <| Nat.eq_of_mem_Ioo_of_add_mul_mem_Ioo (ZMod.val_lt j)
     (ZMod.val_lt k) (n 0) ⟨hv₂, hv₃⟩ ⟨by linarith, by linarith⟩
 
-/-- A point `[v]` of the torus lies on `α`, the straight circle of direction `(1, 0)`, exactly when
-`v₁` is an integer. -/
+/-- A point $`[v]` of the torus lies on $`\alpha`, the straight circle of direction $`(1, 0)`,
+exactly when $`v_1` is an integer. -/
 private theorem coe_mem_straightCircle_one_zero_iff' (v : Fin 2 → ℝ) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ range (straightCircleHom UnitAddCircle ![1, 0]) ↔
       ∃ n : ℤ, (n : ℝ) = v 1 := by
@@ -230,17 +244,17 @@ private theorem coe_mem_straightCircle_one_zero_iff' (v : Fin 2 → ℝ) :
   exact ⟨fun ⟨n, hn⟩ ↦ ⟨-n, by rw [Int.cast_neg, hn, neg_neg]⟩,
     fun ⟨n, hn⟩ ↦ ⟨-n, by rw [Int.cast_neg, hn]⟩⟩
 
-/-- For `m` coprime to `p`, a point `[v]` of the torus lies on `β`, the straight circle of
-direction `(m, p)`, exactly when `p v₀ - m v₁` is an integer. -/
+/-- For {lean}`m` coprime to {lean}`p`, a point $`[v]` of the torus lies on $`\beta`, the straight
+circle of direction $`(m, p)`, exactly when $`p v_0 - m v_1` is an integer. -/
 private theorem coe_mem_straightCircle_iff' (hm : IsCoprime m p) (v : Fin 2 → ℝ) :
     (fun i ↦ (v i : UnitAddCircle)) ∈ range (straightCircleHom UnitAddCircle ![m, (p : ℤ)]) ↔
       ∃ n : ℤ, (n : ℝ) = p * v 0 - m * v 1 := by
   rw [← AddMonoidHom.coe_range, SetLike.mem_coe, coe_mem_straightCircle_iff (by simpa using hm)]
   simp [zsmul_eq_mul]
 
-/-- **The regions cover the complement of `α ∪ β`.** For `m` coprime to `p`, the union of the
-regions `R_k` is the complement of the union of the straight circles `α` of direction `(1, 0)` and
-`β` of direction `(m, p)`. -/
+/-- *The regions cover the complement of $`\alpha \cup \beta`.* For {lean}`m` coprime to {lean}`p`,
+the union of the regions $`R_k` is the complement of the union of the straight circles $`\alpha` of
+direction $`(1, 0)` and $`\beta` of direction $`(m, p)`. -/
 theorem iUnion_lensSpaceTorusRegion [NeZero p] (hm : IsCoprime m p) :
     ⋃ k, lensSpaceTorusRegion p m k =
       (range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -275,9 +289,10 @@ theorem iUnion_lensSpaceTorusRegion [NeZero p] (hm : IsCoprime m p) :
     exact ⟨_, coe_mem_lensSpaceTorusRegion hw₀ hw₁ ((Int.floor_le _).lt_of_ne hne)
       (Int.lt_floor_add_one _)⟩
 
-/-- **The regions are the connected components of the complement of `α ∪ β`.** For `m` coprime to
-`p` and `x` in the region `R_k`, the connected component of `x` in the complement of the straight
-circles `α` of direction `(1, 0)` and `β` of direction `(m, p)` is `R_k`. -/
+/-- *The regions are the connected components of the complement of $`\alpha \cup \beta`.* For
+{lean}`m` coprime to {lean}`p` and {lean}`x` in the region $`R_k`, the connected component of
+{lean}`x` in the complement of the straight circles $`\alpha` of direction $`(1, 0)` and $`\beta` of
+direction $`(m, p)` is $`R_k`. -/
 theorem connectedComponentIn_eq_lensSpaceTorusRegion [NeZero p] (hm : IsCoprime m p) {k : ZMod p}
     {x : UnitAddTorus (Fin 2)} (hx : x ∈ lensSpaceTorusRegion p m k) :
     connectedComponentIn (range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -286,11 +301,11 @@ theorem connectedComponentIn_eq_lensSpaceTorusRegion [NeZero p] (hm : IsCoprime 
   exact (isConnected_lensSpaceTorusRegion k).isPreconnected.connectedComponentIn_iUnion_eq
     isOpen_lensSpaceTorusRegion pairwise_disjoint_lensSpaceTorusRegion hx
 
-/-- **The regions are the connected components.** For `m` coprime to `p`, `k ↦ R_k` is a bijection
-from `ℤ/p` onto the connected components of the complement of the straight circles `α` of
-direction `(1, 0)` and `β` of direction `(m, p)`: the component of `k` has the carrier `R_k`
-(`TauCeti.carrierIn_lensSpaceTorusRegionEquiv`), and the component of a point of `R_k` is that of
-`k` (`TauCeti.lensSpaceTorusRegionEquiv_symm_mk`). -/
+/-- *The regions are the connected components.* For {lean}`m` coprime to {lean}`p`, $`k \mapsto R_k`
+is a bijection from $`\mathbb{Z}/p` onto the connected components of the complement of the straight
+circles $`\alpha` of direction $`(1, 0)` and $`\beta` of direction $`(m, p)`: the component of $`k`
+has the carrier $`R_k` ({forward}`TauCeti.carrierIn_lensSpaceTorusRegionEquiv`), and the component
+of a point of $`R_k` is that of $`k` ({forward}`TauCeti.lensSpaceTorusRegionEquiv_symm_mk`). -/
 def lensSpaceTorusRegionEquiv [NeZero p] (hm : IsCoprime m p) :
     ZMod p ≃ ConnectedComponents
       ↥(range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -299,15 +314,15 @@ def lensSpaceTorusRegionEquiv [NeZero p] (hm : IsCoprime m p) :
     pairwise_disjoint_lensSpaceTorusRegion (iUnion_lensSpaceTorusRegion hm)
     isConnected_lensSpaceTorusRegion).symm
 
-/-- The connected component of the complement of `α ∪ β` corresponding to `k ∈ ℤ/p` is the region
-`R_k`. -/
+/-- The connected component of the complement of $`\alpha \cup \beta` corresponding to
+$`k \in \mathbb{Z}/p` is the region $`R_k`. -/
 @[simp]
 theorem carrierIn_lensSpaceTorusRegionEquiv [NeZero p] (hm : IsCoprime m p) (k : ZMod p) :
     (lensSpaceTorusRegionEquiv hm k).carrierIn = lensSpaceTorusRegion p m k :=
   ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply _ _ _ _ k
 
-/-- A point of the region `R_k` lies in the connected component of the complement of `α ∪ β`
-corresponding to `k ∈ ℤ/p`. -/
+/-- A point of the region $`R_k` lies in the connected component of the complement of
+$`\alpha \cup \beta` corresponding to $`k \in \mathbb{Z}/p`. -/
 theorem lensSpaceTorusRegionEquiv_symm_mk [NeZero p] (hm : IsCoprime m p) {k : ZMod p}
     (x : ↥(range (straightCircleHom UnitAddCircle ![1, 0]) ∪
         range (straightCircleHom UnitAddCircle ![m, (p : ℤ)]))ᶜ)
@@ -317,8 +332,8 @@ theorem lensSpaceTorusRegionEquiv_symm_mk [NeZero p] (hm : IsCoprime m p) {k : Z
 
 /-! ### The regions are discs -/
 
-/-- The affine homeomorphism `(a, b) ↦ ((a + n + m b) / p, b)` of `ℝ²`, which maps the open unit
-square onto the parallelogram `0 < v₁ < 1`, `n < p v₀ - m v₁ < n + 1`. -/
+/-- The affine homeomorphism $`(a, b) \mapsto ((a + n + m b) / p, b)` of $`\mathbb{R}^2`, which maps
+the open unit square onto the parallelogram $`0 < v_1 < 1`, $`n < p v_0 - m v_1 < n + 1`. -/
 private def lensSpaceSquareHomeomorph [NeZero p] (n : ℤ) : ℝ × ℝ ≃ₜ (Fin 2 → ℝ) :=
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne p)
   ({ toFun q := ((q.1 + n + m * q.2) / p, q.2)
@@ -367,10 +382,10 @@ private theorem image_lensSpaceSquareHomeomorph [NeZero p] (n : ℤ) :
   · rintro ⟨⟨h₂, h₃⟩, h₀, h₁⟩
     exact ⟨⟨by linarith, by linarith⟩, h₂, h₃⟩
 
-/-- The quotient map `ℝ² → T²` is injective on each open parallelogram: two lifts of a common
-point differ by an integer vector `(n₀, n₁)`, the conditions `0 < v₁ < 1` force `n₁ = 0`, and then
-`p v₀ - m v₁` moves by `p n₀`, which stays between the same consecutive integers only for
-`n₀ = 0`. -/
+/-- The quotient map $`\mathbb{R}^2 \to T^2` is injective on each open parallelogram: two lifts of a
+common point differ by an integer vector $`(n_0, n_1)`, the conditions $`0 < v_1 < 1` force
+$`n_1 = 0`, and then $`p v_0 - m v_1` moves by $`p n_0`, which stays between the same consecutive
+integers only for $`n_0 = 0`. -/
 private theorem injOn_coe_lensSpaceParallelogram [NeZero p] (n : ℤ) :
     InjOn (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) (lensSpaceParallelogram p m n) := by
   rintro v ⟨hv₁, hv₂⟩ w ⟨hw₁, hw₂⟩ h
@@ -384,20 +399,21 @@ private theorem injOn_coe_lensSpaceParallelogram [NeZero p] (n : ℤ) :
   ext i
   fin_cases i <;> simp [hk₀', hk₁]
 
-/-- The region `R_k` is the image of its parallelogram in the torus. -/
+/-- The region $`R_k` is the image of its parallelogram in the torus. -/
 private theorem lensSpaceTorusRegion_eq_image (k : ZMod p) :
     lensSpaceTorusRegion p m k =
       (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) '' lensSpaceParallelogram p m k.val :=
   rfl
 
 variable (m) in
-/-- **The regions of the straight lens space diagram are discs.** For `p ≥ 1`, each region `R_k`
-is homeomorphic to the open unit square. The inverse sends `(a, b)` to the image of
-`((a + k + m b) / p, b)`, for the representative of `k` in `[0, p)`
-(`TauCeti.coe_lensSpaceTorusRegionHomeomorph_symm_apply`): the parallelogram of `R_k` is the
-image of the square under this affine map, and the quotient map to the torus is injective on it.
-The hypothesis `[NeZero p]` is needed: for `p = 0` the parallelogram, when nonempty, is invariant
-under integer translation in the first coordinate, so the quotient map is not injective on it. -/
+/-- *The regions of the straight lens space diagram are discs.* For $`p \ge 1`, each region $`R_k`
+is homeomorphic to the open unit square. The inverse sends $`(a, b)` to the image of
+$`((a + k + m b) / p, b)`, for the representative of {lean}`k` in $`[0, p)`
+({forward}`TauCeti.coe_lensSpaceTorusRegionHomeomorph_symm_apply`): the parallelogram of $`R_k` is
+the image of the square under this affine map, and the quotient map to the torus is injective on it.
+The hypothesis {lean}`[NeZero p]` is needed: for $`p = 0` the parallelogram, when nonempty, is
+invariant under integer translation in the first coordinate, so the quotient map is not injective on
+it. -/
 noncomputable def lensSpaceTorusRegionHomeomorph [NeZero p] (k : ZMod p) :
     lensSpaceTorusRegion p m k ≃ₜ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 :=
   ((((lensSpaceSquareHomeomorph (p := p) (m := m) k.val).image _).trans
@@ -407,8 +423,9 @@ noncomputable def lensSpaceTorusRegionHomeomorph [NeZero p] (k : ZMod p) :
         (isOpen_lensSpaceParallelogram _) (injOn_coe_lensSpaceParallelogram _)).trans
         (Homeomorph.setCongr (lensSpaceTorusRegion_eq_image k).symm))).symm
 
-/-- The inverse of the homeomorphism of `R_k` with the open unit square sends `(a, b)` to the image
-of `((a + k + m b) / p, b)` in the torus, for the representative of `k` in `[0, p)`. -/
+/-- The inverse of the homeomorphism of $`R_k` with the open unit square sends $`(a, b)` to the
+image of $`((a + k + m b) / p, b)` in the torus, for the representative of {lean}`k` in $`[0, p)`.
+-/
 @[simp]
 theorem coe_lensSpaceTorusRegionHomeomorph_symm_apply [NeZero p] (k : ZMod p)
     (q : Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1) :
@@ -427,8 +444,9 @@ namespace HeegaardRegionSystem
 
 variable {p : ℕ} [NeZero p] {q : (ZMod p)ˣ} {r : ZMod p} {m : ℤ}
 
-/-- The point reached from `x_j` by moving `s` along the straight circle of direction `u` and then
-`ε` along that of direction `w` is the image of `(j / p + u₀ s + w₀ ε, u₁ s + w₁ ε)`. -/
+/-- The point reached from $`x_j` by moving {lean}`s` along the straight circle of direction
+{lean}`u` and then {lean}`ε` along that of direction {lean}`w` is the image of
+$`(j / p + u_0 s + w_0 \varepsilon, u_1 s + w_1 \varepsilon)`. -/
 private theorem lensSpaceTorusPoint_add_add_eq (j : ZMod p) (u w : Fin 2 → ℤ) (s ε : ℝ) :
     lensSpaceTorusPoint p j + straightCircleHom UnitAddCircle u (s : UnitAddCircle) +
         straightCircleHom UnitAddCircle w (ε : UnitAddCircle) =
@@ -440,9 +458,10 @@ private theorem lensSpaceTorusPoint_add_add_eq (j : ZMod p) (u w : Fin 2 → ℤ
       Matrix.cons_val_zero, Matrix.cons_val_one, ← AddCircle.coe_zsmul, zsmul_eq_mul,
       AddCircle.coe_add, AddCircle.coe_zero]
 
-/-- The point reached from `x_j` by moving `s` along the straight circle of direction `u` and then
-`ε` along that of direction `w` lies in the region `R_[n]` when its lift
-`(j / p + u₀ s + w₀ ε, u₁ s + w₁ ε + t)`, for some integer `t`, lies in the parallelogram of `n`. -/
+/-- The point reached from $`x_j` by moving {lean}`s` along the straight circle of direction
+{lean}`u` and then {lean}`ε` along that of direction {lean}`w` lies in the region $`R_n` when its
+lift $`(j / p + u_0 s + w_0 \varepsilon, u_1 s + w_1 \varepsilon + t)`, for some integer {lean}`t`,
+lies in the parallelogram of {lean}`n`. -/
 private theorem lensSpaceTorusPoint_add_add_mem (j : ZMod p) (u w : Fin 2 → ℤ) {s ε : ℝ} (t n : ℤ)
     (h₀ : 0 < u 1 * s + w 1 * ε + t) (h₁ : u 1 * s + w 1 * ε + t < 1)
     (h₂ : (n : ℝ) < j.val + p * (u 0 * s + w 0 * ε) - m * (u 1 * s + w 1 * ε + t))
@@ -467,14 +486,15 @@ private theorem lensSpaceTorusPoint_add_add_mem (j : ZMod p) (u w : Fin 2 → �
     field_simp
     ring
 
-/-- For `0 < s < 1 / p`, the point `p s` lies in the interval `(0, 1)`. -/
+/-- For $`0 < s < 1 / p`, the point $`p s` lies in the interval $`(0, 1)`. -/
 private theorem natCast_mul_mem_Ioo {s : ℝ} (hs₀ : 0 < s) (hs : s < (p : ℝ)⁻¹) :
     0 < (p : ℝ) * s ∧ (p : ℝ) * s < 1 := by
   have hp : (0 : ℝ) < p := Nat.cast_pos.2 (NeZero.pos p)
   exact ⟨mul_pos hp hs₀, (mul_lt_mul_of_pos_left hs hp).trans_eq (mul_inv_cancel₀ hp.ne')⟩
 
-/-- Near `ε = 0`, the push-off of a point `x_j + s (1, 0)` of `α`, `0 < s < 1 / p`, by `ε (0, 1)`
-has the lift coordinates `ε ∈ (-1, 1)` and `p s - m ε ∈ (0, 1)`. -/
+/-- Near $`\varepsilon = 0`, the push-off of a point $`x_j + s (1, 0)` of $`\alpha`,
+$`0 < s < 1 / p`, by $`\varepsilon (0, 1)` has the lift coordinates $`\varepsilon \in (-1, 1)` and
+$`p s - m \varepsilon \in (0, 1)`. -/
 private theorem eventually_alpha_pushoff_mem_Ioo {s : ℝ} (hs₀ : 0 < s) (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝 (0 : ℝ), (-1 < ε ∧ ε < 1) ∧ 0 < p * s - m * ε ∧ p * s - m * ε < 1 := by
   obtain ⟨hps₀, hps₁⟩ := natCast_mul_mem_Ioo hs₀ hs
@@ -483,14 +503,15 @@ private theorem eventually_alpha_pushoff_mem_Ioo {s : ℝ} (hs₀ : 0 < s) (hs :
     eventually_add_mul_lt (b := -(m : ℝ)) hps₁] with ε h₁ h₂ h₃ h₄
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-/-- The squared length `p² + m²` of the direction `(m, p)` of `β` is positive. -/
+/-- The squared length $`p^2 + m^2` of the direction $`(m, p)` of $`\beta` is positive. -/
 private theorem natCast_sq_add_sq_pos : (0 : ℝ) < p ^ 2 + m ^ 2 := by
   have hp : (0 : ℝ) < p := Nat.cast_pos.2 (NeZero.pos p)
   positivity
 
-/-- Near `ε = 0`, the push-off of a point `x_j + s (m, p)` of `β`, `0 < s < 1 / p`, by
-`ε (-p, m)` has the lift coordinates `p s + m ε ∈ (0, 1)`, and moves `p v₀ - m v₁` from `j` by
-`-(p² + m²) ε ∈ (-1, 1)`. -/
+/-- Near $`\varepsilon = 0`, the push-off of a point $`x_j + s (m, p)` of $`\beta`,
+$`0 < s < 1 / p`, by $`\varepsilon (-p, m)` has the lift coordinates
+$`p s + m \varepsilon \in (0, 1)`, and moves $`p v_0 - m v_1` from $`j` by
+$`-(p^2 + m^2) \varepsilon \in (-1, 1)`. -/
 private theorem eventually_beta_pushoff_mem_Ioo {s : ℝ} (hs₀ : 0 < s) (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝 (0 : ℝ), (-1 < ((p : ℝ) ^ 2 + m ^ 2) * ε ∧ ((p : ℝ) ^ 2 + m ^ 2) * ε < 1) ∧
       0 < p * s + m * ε ∧ p * s + m * ε < 1 := by
@@ -501,9 +522,10 @@ private theorem eventually_beta_pushoff_mem_Ioo {s : ℝ} (hs₀ : 0 < s) (hs : 
     with ε h₁ h₂ h₃ h₄
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-/-- **The region to the left of an arc of `α`.** The points pushed off the arc of `α` from `x_j` to
-`x_{j+1}` by a small `ε > 0` in its left normal direction `(0, 1)` lie in the region `R_k` of the
-torus for the region `k = alphaLeft j` of `lensSpace p q r`. -/
+/-- *The region to the left of an arc of $`\alpha`.* The points pushed off the arc of $`\alpha` from
+$`x_j` to $`x_{j+1}` by a small $`\varepsilon > 0` in its left normal direction $`(0, 1)` lie in the
+region $`R_k` of the torus for the region {forward_lean}`k = alphaLeft j` of
+{lean}`lensSpace p q r`. -/
 theorem eventually_mem_lensSpaceTorusRegion_alphaLeft (j : ZMod p) {s : ℝ} (hs₀ : 0 < s)
     (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), lensSpaceTorusPoint p j +
@@ -522,10 +544,11 @@ theorem eventually_mem_lensSpaceTorusRegion_alphaLeft (j : ZMod p) {s : ℝ} (hs
       Int.cast_natCast]
     linarith [h₁.2, h₂.1, h₂.2]
 
-/-- **The region to the right of an arc of `α`.** For an integer `m` lifting `q`, the points of the
-arc of `α` from `x_j` to `x_{j+1}` moved by `ε (0, 1)` for a small `ε < 0`, that is, pushed off in
-its right normal direction `(0, -1)`, lie in the region `R_k` of the torus for the region
-`k = alphaRight j` of `lensSpace p q r`. -/
+/-- *The region to the right of an arc of $`\alpha`.* For an integer {lean}`m` lifting {lean}`q`,
+the points of the arc of $`\alpha` from $`x_j` to $`x_{j+1}` moved by $`\varepsilon (0, 1)` for a
+small $`\varepsilon < 0`, that is, pushed off in its right normal direction $`(0, -1)`, lie in the
+region $`R_k` of the torus for the region {forward_lean}`k = alphaRight j` of
+{lean}`lensSpace p q r`. -/
 theorem eventually_mem_lensSpaceTorusRegion_alphaRight (hm : (m : ZMod p) = q) (j : ZMod p) {s : ℝ}
     (hs₀ : 0 < s) (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝[<] (0 : ℝ), lensSpaceTorusPoint p j +
@@ -545,10 +568,11 @@ theorem eventually_mem_lensSpaceTorusRegion_alphaRight (hm : (m : ZMod p) = q) (
       Int.cast_sub, Int.cast_natCast]
     linarith [h₁.1, h₂.1, h₂.2]
 
-/-- **The region to the left of an arc of `β`.** The points pushed off the arc of the straight
-circle `β` of direction `(m, p)` from `x_j` by a small `ε > 0` in its left normal direction
-`(-p, m)` lie in the region `R_k` of the torus for the region `k = betaLeft j` of
-`lensSpace p q r`. For `m` lifting `q`, the arc ends at `x_{j+q}`. -/
+/-- *The region to the left of an arc of $`\beta`.* The points pushed off the arc of the straight
+circle $`\beta` of direction $`(m, p)` from $`x_j` by a small $`\varepsilon > 0` in its left normal
+direction $`(-p, m)` lie in the region $`R_k` of the torus for the region
+{forward_lean}`k = betaLeft j` of {lean}`lensSpace p q r`. For {lean}`m` lifting {lean}`q`, the arc
+ends at $`x_{j+q}`. -/
 theorem eventually_mem_lensSpaceTorusRegion_betaLeft (j : ZMod p) {s : ℝ} (hs₀ : 0 < s)
     (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), lensSpaceTorusPoint p j +
@@ -568,10 +592,10 @@ theorem eventually_mem_lensSpaceTorusRegion_betaLeft (j : ZMod p) {s : ℝ} (hs�
       Int.cast_neg, Int.cast_sub, Int.cast_natCast]
     linarith [h₁.2, h₂.1, h₂.2, mul_pos (natCast_sq_add_sq_pos (p := p) (m := m)) hε]
 
-/-- **The region to the right of an arc of `β`.** The points of the arc of the straight circle `β`
-of direction `(m, p)` from `x_j` moved by `ε (-p, m)` for a small `ε < 0`, that is, pushed off in
-its right normal direction `(p, -m)`, lie in the region `R_k` of the torus for the region
-`k = betaRight j` of `lensSpace p q r`. -/
+/-- *The region to the right of an arc of $`\beta`.* The points of the arc of the straight circle
+$`\beta` of direction $`(m, p)` from $`x_j` moved by $`\varepsilon (-p, m)` for a small
+$`\varepsilon < 0`, that is, pushed off in its right normal direction $`(p, -m)`, lie in the region
+$`R_k` of the torus for the region {forward_lean}`k = betaRight j` of {lean}`lensSpace p q r`. -/
 theorem eventually_mem_lensSpaceTorusRegion_betaRight (j : ZMod p) {s : ℝ} (hs₀ : 0 < s)
     (hs : s < (p : ℝ)⁻¹) :
     ∀ᶠ ε in 𝓝[<] (0 : ℝ), lensSpaceTorusPoint p j +

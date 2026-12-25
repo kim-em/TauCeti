@@ -6,52 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.TypeA.TypeDD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrices of maps of row vectors of `B ⊗ M`
+# Matrices of maps of row vectors of $`B \otimes M`
 
-Let `M` and `M'` be strictly unital type `A` modules over `A`, with bases `(e_x)` and `(e'_{x'})`
-adapted to the idempotents, and `N`, `N'` type `DD` structures over `A` and `B`. The induced module
-`B ⊗ (M ⊠ N)` of the type `D` structure `M ⊠ N` over `B` (`TauCeti.TypeDStructure.typeABoxTypeD`)
-is the box tensor product over the idempotents of the `A∞` module `B ⊗ M` over `A ⊗ B` with `N`,
-written in the basis (`TauCeti.TypeDStructure.toBoxRow`). This file writes maps from row vectors of
-`B ⊗ M` to row vectors of `B ⊗ M'` as matrices over `B` on the generators `e_x ⊗ y` of `M ⊠ N` and
-`e'_{x'} ⊗ y'` of `M' ⊠ N'`. Maps induced by morphisms of type `DD` structures have `M' = M`; maps
-induced by morphisms of type `A` modules have `N' = N`.
+Let $`M` and $`M'` be strictly unital type $`A` modules over $`A`, with bases $`(e_x)` and
+$`(e'_{x'})` adapted to the idempotents, and $`N`, $`N'` type $`DD` structures over $`A` and $`B`.
+The induced module $`B \otimes (M \boxtimes N)` of the type $`D` structure $`M \boxtimes N` over
+$`B` ({name}`TauCeti.TypeDStructure.typeABoxTypeD`) is the box tensor product over the idempotents
+of the $`A_\infty` module $`B \otimes M` over $`A \otimes B` with $`N`, written in the basis
+({name}`TauCeti.TypeDStructure.toBoxRow`). This file writes maps from row vectors of $`B \otimes M`
+to row vectors of $`B \otimes M'` as matrices over $`B` on the generators $`e_x \otimes y` of
+$`M \boxtimes N` and $`e'_{x'} \otimes y'` of $`M' \boxtimes N'`. Maps induced by morphisms of type
+$`DD` structures have $`M' = M`; maps induced by morphisms of type $`A` modules have $`N' = N`.
 
-An `R`-linear map `Φ` from the row vectors of `B ⊗ M` on the generators of `N` to those of `B ⊗ M'`
-on the generators of `N'` has the matrix `TauCeti.TypeDStructure.boxRowMatrix`: its row at
-`e_x ⊗ y` is the coordinate vector of `Φ (ι_t ⊗ e_x)`, where `ι_t ⊗ e_x` sits at `y` and `t` is the
-`B`-idempotent of `y`. The coefficient matrix of `M ⊠ N` is the matrix of the box tensor
-differential (`TauCeti.TypeDStructure.typeABoxTypeD_coeff_eq_boxRowMatrix`). When `Φ` is
-`B`-linear and preserves the box tensor products over the idempotents, its matrix is a morphism of
-type `D` structures from `M ⊠ N` to `M' ⊠ N'`
-(`TauCeti.TypeDStructure.boxRowMatrix_mem_morphisms`) whose action `φ ↦ φ ⬝ boxRowMatrix Φ` on
-induced modules is `Φ` (`TauCeti.TypeDStructure.toBoxRow_continuationMap_boxRowMatrix`). So
-matrices compose as the maps do (`TauCeti.TypeDStructure.boxRowMatrix_mul_boxRowMatrix`), and the
-morphism differential of the matrix of `Φ` is the matrix of `∂' ∘ Φ + Φ ∘ ∂`, with `∂` the box
-tensor differential of `B ⊗ M` with `N` and `∂'` that of `B ⊗ M'` with `N'`
-(`TauCeti.TypeDStructure.morphismDifferential_boxRowMatrix`).
+An $`R`-linear map $`\Phi` from the row vectors of $`B \otimes M` on the generators of $`N` to those
+of $`B \otimes M'` on the generators of $`N'` has the matrix
+{forward}`TauCeti.TypeDStructure.boxRowMatrix`: its row at $`e_x \otimes y` is the coordinate vector
+of $`\Phi (\iota_t \otimes e_x)`, where $`\iota_t \otimes e_x` sits at $`y` and $`t` is the
+$`B`-idempotent of $`y`. The coefficient matrix of $`M \boxtimes N` is the matrix of the box tensor
+differential ({forward}`TauCeti.TypeDStructure.typeABoxTypeD_coeff_eq_boxRowMatrix`). When $`\Phi`
+is $`B`-linear and preserves the box tensor products over the idempotents, its matrix is a morphism
+of type $`D` structures from $`M \boxtimes N` to $`M' \boxtimes N'`
+({forward}`TauCeti.TypeDStructure.boxRowMatrix_mem_morphisms`) whose action
+$`\varphi \mapsto \varphi \cdot \operatorname{boxRowMatrix}(\Phi)` on induced modules is $`\Phi`
+({forward}`TauCeti.TypeDStructure.toBoxRow_continuationMap_boxRowMatrix`). So matrices compose as
+the maps do ({forward}`TauCeti.TypeDStructure.boxRowMatrix_mul_boxRowMatrix`), and the morphism
+differential of the matrix of $`\Phi` is the matrix of
+$`\partial' \circ \Phi + \Phi \circ \partial`, with $`\partial` the box tensor differential of
+$`B \otimes M` with $`N` and $`\partial'` that of $`B \otimes M'` with $`N'`
+({forward}`TauCeti.TypeDStructure.morphismDifferential_boxRowMatrix`).
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.boxRowMatrix`: the matrix over `B` of a map from row vectors of `B ⊗ M`
-  to row vectors of `B ⊗ M'`.
+* {forward}`TauCeti.TypeDStructure.boxRowMatrix`: the matrix over $`B` of a map from row vectors of
+  $`B \otimes M` to row vectors of $`B \otimes M'`.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.boxRowMatrix_mem_morphisms`: the matrix of a `B`-linear map preserving
-  the box tensor products is a morphism.
-* `TauCeti.TypeDStructure.toBoxRow_continuationMap_boxRowMatrix`: its action on induced modules is
-  the map.
-* `TauCeti.TypeDStructure.boxRowMatrix_mul_boxRowMatrix`: matrices compose as the maps do.
-* `TauCeti.TypeDStructure.morphismDifferential_boxRowMatrix`: the morphism differential of the
-  matrix of `Φ` is the matrix of `∂' ∘ Φ + Φ ∘ ∂`.
+* {forward}`TauCeti.TypeDStructure.boxRowMatrix_mem_morphisms`: the matrix of a $`B`-linear map
+  preserving the box tensor products is a morphism.
+* {forward}`TauCeti.TypeDStructure.toBoxRow_continuationMap_boxRowMatrix`: its action on induced
+  modules is the map.
+* {forward}`TauCeti.TypeDStructure.boxRowMatrix_mul_boxRowMatrix`: matrices compose as the maps do.
+* {forward}`TauCeti.TypeDStructure.morphismDifferential_boxRowMatrix`: the morphism differential of
+  the matrix of $`\Phi` is the matrix of $`\partial' \circ \Phi + \Phi \circ \partial`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
   (box tensor products of modules with bimodules).
 -/
 
@@ -75,25 +82,27 @@ variable {R A B M M' : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Alge
   {X X' : Type*} (σ : X → S) (bM : Module.Basis X R M) (σ' : X' → S)
   (bM' : Module.Basis X' R M')
 
-/-- The **matrix over `B` of a map of row vectors**, from those of `B ⊗ M` on the generators of `N`
-to those of `B ⊗ M'` on the generators of `N'`, on the generators `e_x ⊗ y` of `M ⊠ N` and
-`e'_{x'} ⊗ y'` of `M' ⊠ N'` (`TauCeti.TypeDStructure.boxGenerators`): its row at `e_x ⊗ y` is the
-coordinate vector, on the generators of `M' ⊠ N'`, of the image under `Φ` of the row vector
-`ι_t ⊗ e_x` at `y`, where `t` is the `B`-idempotent of `y`. The coefficient matrix of
-`M ⊠ N` is the matrix of the box tensor differential of `B ⊗ M` with `N`
-(`TauCeti.TypeDStructure.typeABoxTypeD_coeff_eq_boxRowMatrix`). -/
+/-- The *matrix over {lean}`B` of a map of row vectors*, from those of $`B \otimes M` on the
+generators of {lean}`N` to those of $`B \otimes M'` on the generators of {lean}`N'`, on the
+generators $`e_x \otimes y` of $`M \boxtimes N` and $`e'_{x'} \otimes y'` of $`M' \boxtimes N'`
+({name}`TauCeti.TypeDStructure.boxGenerators`): its row at $`e_x \otimes y` is the coordinate
+vector, on the generators of $`M' \boxtimes N'`, of the image under {lean}`Φ` of the row vector
+$`\iota_t \otimes e_x` at $`y`, where $`t` is the {lean}`B`-idempotent of $`y`. The coefficient
+matrix of $`M \boxtimes N` is the matrix of the box tensor differential of $`B \otimes M` with
+{lean}`N` ({forward}`TauCeti.TypeDStructure.typeABoxTypeD_coeff_eq_boxRowMatrix`). -/
 noncomputable def boxRowMatrix (Φ : (Y → B ⊗[R] M) →ₗ[R] Y' → B ⊗[R] M') :
     Matrix (N.boxGenerators σ) (N'.boxGenerators σ') B :=
   fun p q => N'.ofBoxRow σ' bM' (Φ (Pi.single p.val.2 (ιB (N.idem p.val.2).2 ⊗ₜ[R] bM p.val.1))) q
 
-/-- The row of the matrix of `Φ` at `e_x ⊗ y` is the coordinate vector of `Φ (ι_t ⊗ e_x)`. -/
+/-- The row of the matrix of {lean}`Φ` at $`e_x \otimes y` is the coordinate vector of
+$`\Phi (\iota_t \otimes e_x)`. -/
 theorem boxRowMatrix_row (Φ : (Y → B ⊗[R] M) →ₗ[R] Y' → B ⊗[R] M') (p : N.boxGenerators σ) :
     boxRowMatrix N N' σ bM σ' bM' Φ p =
       N'.ofBoxRow σ' bM' (Φ (Pi.single p.val.2 (ιB (N.idem p.val.2).2 ⊗ₜ[R] bM p.val.1))) :=
   (rfl)
 
-/-- The entry of the matrix of `Φ` at `(e_x ⊗ y, e'_{x'} ⊗ y')` is the coefficient of `e'_{x'}` in
-the entry at `y'` of `Φ (ι_t ⊗ e_x)`. -/
+/-- The entry of the matrix of {lean}`Φ` at $`(e_x \otimes y, e'_{x'} \otimes y')` is the
+coefficient of $`e'_{x'}` in the entry at $`y'` of $`\Phi (\iota_t \otimes e_x)`. -/
 theorem boxRowMatrix_apply (Φ : (Y → B ⊗[R] M) →ₗ[R] Y' → B ⊗[R] M') (p : N.boxGenerators σ)
     (q : N'.boxGenerators σ') :
     boxRowMatrix N N' σ bM σ' bM' Φ p q = (Algebra.TensorProduct.basis B bM').repr
@@ -117,8 +126,8 @@ theorem boxRowMatrix_zero :
 
 variable {N N' σ bM σ' bM'} [DecidableEq S] [Fintype X]
 
-/-- For a `B`-linear row map `Φ`, multiplication by its matrix gives the coordinates of
-`Φ` on inputs fixed by their `B`-idempotents. The output need not be fixed. -/
+/-- For a {lean}`B`-linear row map {lean}`Φ`, multiplication by its matrix gives the coordinates of
+{lean}`Φ` on inputs fixed by their {lean}`B`-idempotents. The output need not be fixed. -/
 theorem continuationMap_boxRowMatrix {Φ : (Y → B ⊗[R] M) →ₗ[R] Y' → B ⊗[R] M'}
     (hΦ : ∀ (b : B) ψ, Φ (b • ψ) = b • Φ ψ) {φ : N.boxGenerators σ → B}
     (hφ : ∀ p, φ p * ιB (N.idem p.val.2).2 = φ p) :
@@ -149,8 +158,8 @@ variable {R A B M M' M'' : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [
   (hbM' : ∀ x s, Mm'.act 1 (fun _ => ιA s) (bM' x) = if σ' x = s then bM' x else 0)
 
 include hidemB hbM in
-/-- The row vector `ι_t ⊗ e_x` at `y`, for the `B`-idempotent `t` of `y`, lies in the box tensor
-product over the idempotents. -/
+/-- The row vector $`\iota_t \otimes e_x` at $`y`, for the {lean}`B`-idempotent $`t` of $`y`, lies
+in the box tensor product over the idempotents. -/
 theorem single_mem_typeABoxTensor (p : N.boxGenerators σ) :
     Pi.single p.val.2 (ιB (N.idem p.val.2).2 ⊗ₜ[R] bM p.val.1) ∈
       N.typeABoxTensor (Mm.lTensor hB) := by
@@ -171,7 +180,7 @@ variable {Φ : (Y → B ⊗[R] M) →ₗ[R] Y' → B ⊗[R] M'} (hΦ : ∀ (b : 
 
 include hidemB hbM hbM' hΦ' in
 /-- The entries of the matrix of a map preserving the box tensor products over the idempotents are
-fixed by right multiplication by the `B`-idempotents of their columns. -/
+fixed by right multiplication by the {lean}`B`-idempotents of their columns. -/
 theorem boxRowMatrix_mul_idem (p : N.boxGenerators σ) (q : N'.boxGenerators σ') :
     boxRowMatrix N N' σ bM σ' bM' Φ p q * ιB (N'.idem q.val.2).2 =
       boxRowMatrix N N' σ bM σ' bM' Φ p q :=
@@ -179,8 +188,8 @@ theorem boxRowMatrix_mul_idem (p : N.boxGenerators σ) (q : N'.boxGenerators σ'
 
 omit [CharP R 2] [DecidableEq S] in
 include hidemB hΦ in
-/-- The entries of the matrix of a `B`-linear map are fixed by left multiplication by the
-`B`-idempotents of their rows. -/
+/-- The entries of the matrix of a {lean}`B`-linear map are fixed by left multiplication by the
+{lean}`B`-idempotents of their rows. -/
 theorem idem_mul_boxRowMatrix (p : N.boxGenerators σ) (q : N'.boxGenerators σ') :
     ιB (N.idem p.val.2).2 * boxRowMatrix N N' σ bM σ' bM' Φ p q =
       boxRowMatrix N N' σ bM σ' bM' Φ p q := by
@@ -193,8 +202,8 @@ theorem idem_mul_boxRowMatrix (p : N.boxGenerators σ) (q : N'.boxGenerators σ'
 variable [Fintype X] [Fintype X']
 
 include hbM hbM' hΦ hΦ' in
-/-- A `B`-linear map `Φ` preserving the box products acts on supported inputs by multiplication
-by its matrix. -/
+/-- A {lean}`B`-linear map {lean}`Φ` preserving the box products acts on supported inputs by
+multiplication by its matrix. -/
 theorem toBoxRow_continuationMap_boxRowMatrix {φ : N.boxGenerators σ → B}
     (hφ : ∀ p, φ p * ιB (N.idem p.val.2).2 = φ p) :
     N'.toBoxRow σ' bM' (continuationMap R B (boxRowMatrix N N' σ bM σ' bM' Φ) φ) =
@@ -204,8 +213,8 @@ theorem toBoxRow_continuationMap_boxRowMatrix {φ : N.boxGenerators σ → B}
 
 omit [Fintype X] in
 include hbM' in
-/-- The matrix of a composite is the product of the matrices if `Φ` sends the generator rows
-into the intermediate box product and `Ψ` is `B`-linear. -/
+/-- The matrix of a composite is the product of the matrices if {lean}`Φ` sends the generator rows
+into the intermediate box product and {lean}`Ψ` is {lean}`B`-linear. -/
 theorem boxRowMatrix_mul_boxRowMatrix [DecidableEq Y']
     {Ψ : (Y' → B ⊗[R] M') →ₗ[R] Y'' → B ⊗[R] M''}
     (hrow : ∀ p : N.boxGenerators σ,
@@ -224,8 +233,8 @@ variable [DecidableEq X] [DecidableEq X'] (hMm : Mm.IsStrictlyUnital ιA)
   (hιB : ∀ t, dB (ιB t) = 0)
 
 include hΦ hΦ' in
-/-- **The matrix of a `B`-linear map preserving the box tensor products over the idempotents is a
-morphism** from `M ⊠ N` to `M' ⊠ N'`. -/
+/-- *The matrix of a {lean}`B`-linear map preserving the box tensor products over the idempotents is
+a morphism* from $`M \boxtimes N` to $`M' \boxtimes N'`. -/
 theorem boxRowMatrix_mem_morphisms [DecidableEq Y'] {hbd' : N'.LTensorFinite hB Mm'} :
     boxRowMatrix N N' σ bM σ' bM' Φ ∈
       morphisms (N.typeABoxTypeD hB hMm hbd hιA hidemB hιB hbM)
@@ -234,8 +243,8 @@ theorem boxRowMatrix_mem_morphisms [DecidableEq Y'] {hbd' : N'.LTensorFinite hB 
     simp only [typeABoxTypeD_idem]
     exact ⟨idem_mul_boxRowMatrix hidemB hΦ p q, boxRowMatrix_mul_idem hB hidemB hbM hbM' hΦ' p q⟩
 
-/-- The coefficient matrix of `M ⊠ N` is the matrix of the box tensor differential of `B ⊗ M`
-with `N`. -/
+/-- The coefficient matrix of $`M \boxtimes N` is the matrix of the box tensor differential of
+$`B \otimes M` with {lean}`N`. -/
 theorem typeABoxTypeD_coeff_eq_boxRowMatrix :
     (N.typeABoxTypeD hB hMm hbd hιA hidemB hιB hbM).coeff =
       boxRowMatrix N N σ bM σ bM (N.typeABoxDifferential (Mm.lTensor hB)) := by
@@ -243,8 +252,9 @@ theorem typeABoxTypeD_coeff_eq_boxRowMatrix :
   rw [typeABoxTypeD_coeff, boxRowMatrix_apply]
 
 include hΦ hΦ' in
-/-- **The morphism differential of the matrix of `Φ`** is the matrix of `∂' ∘ Φ + Φ ∘ ∂`, where
-`∂` is the box tensor differential of `B ⊗ M` with `N` and `∂'` that of `B ⊗ M'` with `N'`. -/
+/-- *The morphism differential of the matrix of {lean}`Φ`* is the matrix of
+$`\partial' \circ \Phi + \Phi \circ \partial`, where $`\partial` is the box tensor differential of
+$`B \otimes M` with {lean}`N` and $`\partial'` that of $`B \otimes M'` with {lean}`N'`. -/
 theorem morphismDifferential_boxRowMatrix [DecidableEq Y'] {hbd' : N'.LTensorFinite hB Mm'} :
     morphismDifferential (N.typeABoxTypeD hB hMm hbd hιA hidemB hιB hbM)
         (N'.typeABoxTypeD hB hMm' hbd' hιA hidemB hιB hbM') (boxRowMatrix N N' σ bM σ' bM' Φ) =
@@ -284,8 +294,8 @@ theorem morphismDifferential_boxRowMatrix [DecidableEq Y'] {hbd' : N'.LTensorFin
     toBoxRow_single, boxRowMatrix_row, LinearMap.add_apply, LinearMap.comp_apply,
     LinearMap.comp_apply]
 
-/-- **The matrix of a map fixing the box tensor product over the idempotents is the identity
-morphism** of `M ⊠ N`. -/
+/-- *The matrix of a map fixing the box tensor product over the idempotents is the identity
+morphism* of $`M \boxtimes N`. -/
 theorem boxRowMatrix_eq_idMorphism {Φ : (Y → B ⊗[R] M) →ₗ[R] Y → B ⊗[R] M}
     (h : ∀ ψ ∈ N.typeABoxTensor (Mm.lTensor hB), Φ ψ = ψ) :
     boxRowMatrix N N σ bM σ bM Φ =

@@ -10,90 +10,110 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a rectangle domain
 
-The associativity of the holomorphic triangle maps of Heegaard Floer homology is proved by
-counting Whitney rectangles in a Heegaard quadruple diagram `(Σ, α, β, γ, δ, z)`. The rectangles
-of Maslov index `-1` give the homotopy between the two composites of triangle maps, and the ends of
-the one-dimensional moduli spaces of rectangles of index `0` are pairs of triangles of index `0` and
-juxtapositions of a disk of index `1` with a rectangle of index `-1`. Both rest on the additivity
-of the Maslov index under these degenerations. Sarkar computes the Maslov index of a Whitney
-polygon from its domain alone. This file defines his expression for rectangle domains and for the
-triangle domains of the four triples of the quadruple, for the abstract incidence data
-`TauCeti.HeegaardQuadrupleRegionSystem`, and proves its additivity.
+The associativity of the holomorphic triangle maps of Heegaard Floer homology is proved by counting
+Whitney rectangles in a Heegaard quadruple diagram $`(\Sigma, \alpha, \beta, \gamma, \delta, z)`.
+The rectangles of Maslov index $`-1` give the homotopy between the two composites of triangle maps,
+and the ends of the one-dimensional moduli spaces of rectangles of index $`0` are pairs of triangles
+of index $`0` and juxtapositions of a disk of index $`1` with a rectangle of index $`-1`. Both rest
+on the additivity of the Maslov index under these degenerations. Sarkar computes the Maslov index of
+a Whitney polygon from its domain alone. This file defines his expression for rectangle domains and
+for the triangle domains of the four triples of the quadruple, for the abstract incidence data
+{name}`TauCeti.HeegaardQuadrupleRegionSystem`, and proves its additivity.
 
-For a rectangle domain `D` with corners `x ∈ T_α ∩ T_β`, `y ∈ T_β ∩ T_γ`, `v ∈ T_γ ∩ T_δ` and
-`u ∈ T_α ∩ T_δ` (`TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain`), whose boundary runs
-along `α` from `x` to `u`, along `δ` from `u` to `v`, along `γ` from `v` to `y` and along `β`
-from `y` to `x`, the index is
+For a rectangle domain $`D` with corners $`x \in T_{\alpha} \cap T_{\beta}`,
+$`y \in T_{\beta} \cap T_{\gamma}`, $`v \in T_{\gamma} \cap T_{\delta}` and
+$`u \in T_{\alpha} \cap T_{\delta}`
+({name}`TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain`), whose boundary runs along
+$`\alpha` from $`x` to $`u`, along $`\delta` from $`u` to $`v`, along $`\gamma` from $`v` to $`y`
+and along $`\beta` from $`y` to $`x`, the index is
 
-`μ(D) = e(D) + n_x(D) + n_u(D) + ∂_β D · ∂_γ D + ∂_β D · ∂_δ D + ∂_γ D · ∂_δ D - n`
+$`\mu(D) = e(D) + n_x(D) + n_u(D) + \partial_{\beta} D \cdot \partial_{\gamma} D + \partial_{\beta} D \cdot \partial_{\delta} D + \partial_{\gamma} D \cdot \partial_{\delta} D - n`
 
-(`TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex`), with the point measures and
-intersection numbers of `TauCeti.LowDimTopology.Heegaard.Quadruple.Intersection` and the Euler
-measure `e(D)`, in which every corner at each of the six kinds of intersection points contributes a
-quarter. The corners `y` and `v` enter only through the corner conditions on `D`. The triangle
-indices are the same expression for three-sided domains, with `n / 2` in place of `n`; for the
-triple `(α, β, γ)` it is the formula of `TauCeti.HeegaardTripleRegionSystem.maslovIndex`, read in
-the regions of the quadruple, which are also cut by the `δ`-curves.
+({forward}`TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex`), with the point measures and
+intersection numbers of {module}`TauCeti.LowDimTopology.Heegaard.Quadruple.Intersection` and the
+Euler measure $`e(D)`, in which every corner at each of the six kinds of intersection points
+contributes a quarter. The corners $`y` and $`v` enter only through the corner conditions on $`D`.
+The triangle indices are the same expression for three-sided domains, with $`n / 2` in place of
+$`n`; for the triple $`(\alpha, \beta, \gamma)` it is the formula of
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Triple.MaslovIndex")}`TauCeti.HeegaardTripleRegionSystem.maslovIndex`,
+read in the regions of the quadruple, which are also cut by the $`\delta`-curves.
 
 The proofs combine Sarkar's point measure identity (Theorem 3.1) along the edges of the polygons,
 proved below for rectangle, triangle and disk domains from
-`TauCeti.HeegaardQuadrupleRegionSystem.sum_mul_pointMeasure_of_alphaArcBoundary_eq` and its
+{name}`TauCeti.HeegaardQuadrupleRegionSystem.sum_mul_pointMeasure_of_alphaArcBoundary_eq` and its
 counterparts, with the vanishing of the intersection number of the full boundaries of two domains
-(`TauCeti.HeegaardQuadrupleRegionSystem.sum_intersection_comm`). The Euler characteristics `χ(R)`
-of the regions are not determined by the incidence data, so they are an explicit argument, as for
-disks and triangles. The identification of `μ(D)` with the expected dimension of the moduli space
-of holomorphic rectangles with fixed conformal structure in the class with domain `D` is Sarkar's
-Theorem 4.1, and is not formalized here.
+({name}`TauCeti.HeegaardQuadrupleRegionSystem.sum_intersection_comm`). The Euler characteristics
+$`\chi(R)` of the regions are not determined by the incidence data, so they are an explicit
+argument, as for disks and triangles. The identification of $`\mu(D)` with the expected dimension of
+the moduli space of holomorphic rectangles with fixed conformal structure in the class with domain
+$`D` is Sarkar's Theorem 4.1, and is not formalized here.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `eulerMeasure`: the Euler measure `e(D)`.
-* `rectangleMaslovIndex`: Sarkar's Maslov index of a rectangle domain.
-* `alphaBetaGammaMaslovIndex`, `alphaGammaDeltaMaslovIndex`, `alphaBetaDeltaMaslovIndex` and
-  `betaGammaDeltaMaslovIndex`: Sarkar's Maslov index of a triangle domain of each of the four
-  triples of the quadruple.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.eulerMeasure)}`eulerMeasure`: the Euler
+  measure $`e(D)`.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex)}`rectangleMaslovIndex`:
+  Sarkar's Maslov index of a rectangle domain.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.alphaBetaGammaMaslovIndex)}`alphaBetaGammaMaslovIndex`,
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.alphaGammaDeltaMaslovIndex)}`alphaGammaDeltaMaslovIndex`,
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.alphaBetaDeltaMaslovIndex)}`alphaBetaDeltaMaslovIndex`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.betaGammaDeltaMaslovIndex)}`betaGammaDeltaMaslovIndex`:
+  Sarkar's Maslov index of a triangle domain of each of the four triples of the quadruple.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `IsRectangleDomain.alphaDeltaGeneratorPointMeasure_sub` and its three counterparts: Sarkar's
-  point measure identity along the four edges of a rectangle domain.
-* `IsAlphaBetaGammaTriangleDomain.alphaGammaGeneratorPointMeasure_sub` and its eleven
-  counterparts: the same identity along the three edges of the triangle domains of the four
-  triples.
-* `IsAlphaBetaDomainBetween.alphaBetaGeneratorPointMeasure_sub` and its three counterparts: the
-  same identity for the disk domains of the four Heegaard diagrams at the corners of a rectangle.
-* `IsAlphaBetaGammaTriangleDomain.rectangleMaslovIndex_add` and
-  `IsBetaGammaDeltaTriangleDomain.rectangleMaslovIndex_add`: the Maslov index of a rectangle
-  domain that degenerates into a pair of triangle domains is the sum of their Maslov indices.
-* `IsAlphaBetaDomainBetween.rectangleMaslovIndex_add`,
-  `IsBetaGammaDomainBetween.rectangleMaslovIndex_add`,
-  `IsGammaDeltaDomainBetween.rectangleMaslovIndex_add` and
-  `IsRectangleDomain.rectangleMaslovIndex_add`: additivity under juxtaposition with a disk domain
-  at each of the four corners.
-* `rectangleMaslovIndex_add_zsmul_one` and `rectangleMaslovIndex_add_one`: adding `k` copies of
-  the whole surface adds `2 k` to the rectangle Maslov index on a closed surface of genus `n`.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain.alphaDeltaGeneratorPointMeasure_sub)}`IsRectangleDomain.alphaDeltaGeneratorPointMeasure_sub`
+  and its three counterparts: Sarkar's point measure identity along the four edges of a rectangle
+  domain.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsAlphaBetaGammaTriangleDomain.alphaGammaGeneratorPointMeasure_sub)}`IsAlphaBetaGammaTriangleDomain.alphaGammaGeneratorPointMeasure_sub`
+  and its eleven counterparts: the same identity along the three edges of the triangle domains of
+  the four triples.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsAlphaBetaDomainBetween.alphaBetaGeneratorPointMeasure_sub)}`IsAlphaBetaDomainBetween.alphaBetaGeneratorPointMeasure_sub`
+  and its three counterparts: the same identity for the disk domains of the four Heegaard diagrams
+  at the corners of a rectangle.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsAlphaBetaGammaTriangleDomain.rectangleMaslovIndex_add)}`IsAlphaBetaGammaTriangleDomain.rectangleMaslovIndex_add`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsBetaGammaDeltaTriangleDomain.rectangleMaslovIndex_add)}`IsBetaGammaDeltaTriangleDomain.rectangleMaslovIndex_add`:
+  the Maslov index of a rectangle domain that degenerates into a pair of triangle domains is the sum
+  of their Maslov indices.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsAlphaBetaDomainBetween.rectangleMaslovIndex_add)}`IsAlphaBetaDomainBetween.rectangleMaslovIndex_add`,
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsBetaGammaDomainBetween.rectangleMaslovIndex_add)}`IsBetaGammaDomainBetween.rectangleMaslovIndex_add`,
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsGammaDeltaDomainBetween.rectangleMaslovIndex_add)}`IsGammaDeltaDomainBetween.rectangleMaslovIndex_add`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain.rectangleMaslovIndex_add)}`IsRectangleDomain.rectangleMaslovIndex_add`:
+  additivity under juxtaposition with a disk domain at each of the four corners.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex_add_zsmul_one)}`rectangleMaslovIndex_add_zsmul_one`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.rectangleMaslovIndex_add_one)}`rectangleMaslovIndex_add_one`:
+  adding $`k` copies of the whole surface adds $`2k` to the rectangle Maslov index on a closed
+  surface of genus $`n`.
 
 ## References
 
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673): the formula
-  `μ(D) = e(D) + n_{p^{k,1}}(D) + n_{p^{1,2}}(D) + ∑_{k ≥ j > l > 1} ∂_j D · ∂_l D - g(k - 2) / 2`
-  for a `k`-gon in a genus-`g` diagram (§2), the point measure identity (Theorem 3.1) and
-  additivity (Theorem 3.3). For rectangles, with the tori ordered `T_α, T_δ, T_γ, T_β` so that
-  `p^{4,1} = x` and `p^{1,2} = u`, this is the formula above.
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+  $`\mu(D) = e(D) + n_{p^{k,1}}(D) + n_{p^{1,2}}(D) + \sum_{k \ge j > l > 1} \partial_j D \cdot \partial_l D - g(k - 2) / 2`
+  for a $`k`-gon in a genus-$`g` diagram (§2), the point measure identity (Theorem 3.1) and
+  additivity (Theorem 3.3). For rectangles, with the tori ordered
+  $`T_{\alpha}, T_{\delta}, T_{\gamma}, T_{\beta}` so that $`p^{4,1} = x` and $`p^{1,2} = u`, this
+  is the formula above.
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), Corollary 4.10, the index
-  formula `e(D) + n_x(D) + n_y(D)` for disks, added at the corners.
+  formula $`e(D) + n_x(D) + n_y(D)` for disks, added at the corners.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8.4, the associativity of the
   triangle maps by counting rectangles.
 -/
@@ -118,9 +138,10 @@ variable {n : ℕ} {PointAB : Type u₁} {PointBC : Type u₂} {PointCD : Type u
 
 section PointMeasureIdentity
 
-/-- Sarkar's point measure identity along the `α`-edge of a rectangle domain: the boundary of the
-`α`-part of `∂D` runs from `x` to `u`, so for every domain `Y`,
-`n_u(Y) - n_x(Y) = ∂Y · ∂_α D = -∂_α D · ∂_β Y - ∂_α D · ∂_γ Y - ∂_α D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\alpha`-edge of a rectangle domain: the boundary of
+the $`\alpha`-part of $`\partial D` runs from {lean}`x` to {lean}`u`, so for every domain {lean}`Y`,
+$`n_u(Y) - n_x(Y) = \partial Y \cdot \partial_{\alpha} D = -\partial_{\alpha} D \cdot \partial_{\beta} Y - \partial_{\alpha} D \cdot \partial_{\gamma} Y - \partial_{\alpha} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsRectangleDomain.alphaDeltaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointAC] [Fintype PointAD]
     (hD : Q.IsRectangleDomain x y v u D) (Y : Region → ℤ) :
@@ -133,9 +154,10 @@ theorem IsRectangleDomain.alphaDeltaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, alphaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `β`-edge of a rectangle domain: the boundary of the
-`β`-part of `∂D` runs from `y` to `x`, so for every domain `Y`,
-`n_x(Y) - n_y(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\beta`-edge of a rectangle domain: the boundary of
+the $`\beta`-part of $`\partial D` runs from {lean}`y` to {lean}`x`, so for every domain {lean}`Y`,
+$`n_x(Y) - n_y(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsRectangleDomain.alphaBetaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsRectangleDomain x y v u D) (Y : Region → ℤ) :
@@ -148,9 +170,10 @@ theorem IsRectangleDomain.alphaBetaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, betaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `γ`-edge of a rectangle domain: the boundary of the
-`γ`-part of `∂D` runs from `v` to `y`, so for every domain `Y`,
-`n_y(Y) - n_v(Y) = ∂Y · ∂_γ D = ∂_α Y · ∂_γ D + ∂_β Y · ∂_γ D - ∂_γ D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\gamma`-edge of a rectangle domain: the boundary of
+the $`\gamma`-part of $`\partial D` runs from {lean}`v` to {lean}`y`, so for every domain {lean}`Y`,
+$`n_y(Y) - n_v(Y) = \partial Y \cdot \partial_{\gamma} D = \partial_{\alpha} Y \cdot \partial_{\gamma} D + \partial_{\beta} Y \cdot \partial_{\gamma} D - \partial_{\gamma} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsRectangleDomain.betaGammaGeneratorPointMeasure_sub
     [Fintype PointAC] [Fintype PointBC] [Fintype PointCD]
     (hD : Q.IsRectangleDomain x y v u D) (Y : Region → ℤ) :
@@ -163,9 +186,10 @@ theorem IsRectangleDomain.betaGammaGeneratorPointMeasure_sub
     betaGammaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `δ`-edge of a rectangle domain: the boundary of the
-`δ`-part of `∂D` runs from `u` to `v`, so for every domain `Y`,
-`n_v(Y) - n_u(Y) = ∂Y · ∂_δ D = ∂_α Y · ∂_δ D + ∂_β Y · ∂_δ D + ∂_γ Y · ∂_δ D`. -/
+/-- Sarkar's point measure identity along the $`\delta`-edge of a rectangle domain: the boundary of
+the $`\delta`-part of $`\partial D` runs from {lean}`u` to {lean}`v`, so for every domain {lean}`Y`,
+$`n_v(Y) - n_u(Y) = \partial Y \cdot \partial_{\delta} D = \partial_{\alpha} Y \cdot \partial_{\delta} D + \partial_{\beta} Y \cdot \partial_{\delta} D + \partial_{\gamma} Y \cdot \partial_{\delta} D`.
+-/
 theorem IsRectangleDomain.gammaDeltaGeneratorPointMeasure_sub
     [Fintype PointAD] [Fintype PointBD] [Fintype PointCD]
     (hD : Q.IsRectangleDomain x y v u D) (Y : Region → ℤ) :
@@ -178,9 +202,11 @@ theorem IsRectangleDomain.gammaDeltaGeneratorPointMeasure_sub
     alphaDeltaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `α`-edge of a triangle domain of `(α, β, γ)`: the
-boundary of the `α`-part of `∂D` runs from `x` to `w`, so for every domain `Y`,
-`n_w(Y) - n_x(Y) = ∂Y · ∂_α D = -∂_α D · ∂_β Y - ∂_α D · ∂_γ Y - ∂_α D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\alpha`-edge of a triangle domain of
+$`(\alpha, \beta, \gamma)`: the boundary of the $`\alpha`-part of $`\partial D` runs from {lean}`x`
+to {lean}`w`, so for every domain {lean}`Y`,
+$`n_w(Y) - n_x(Y) = \partial Y \cdot \partial_{\alpha} D = -\partial_{\alpha} D \cdot \partial_{\beta} Y - \partial_{\alpha} D \cdot \partial_{\gamma} Y - \partial_{\alpha} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaGammaTriangleDomain.alphaGammaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointAC] [Fintype PointAD]
     (hD : Q.IsAlphaBetaGammaTriangleDomain x y w D) (Y : Region → ℤ) :
@@ -194,9 +220,11 @@ theorem IsAlphaBetaGammaTriangleDomain.alphaGammaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, alphaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `β`-edge of a triangle domain of `(α, β, γ)`: the
-boundary of the `β`-part of `∂D` runs from `y` to `x`, so for every domain `Y`,
-`n_x(Y) - n_y(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\beta`-edge of a triangle domain of
+$`(\alpha, \beta, \gamma)`: the boundary of the $`\beta`-part of $`\partial D` runs from {lean}`y`
+to {lean}`x`, so for every domain {lean}`Y`,
+$`n_x(Y) - n_y(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaGammaTriangleDomain.alphaBetaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsAlphaBetaGammaTriangleDomain x y w D) (Y : Region → ℤ) :
@@ -210,9 +238,11 @@ theorem IsAlphaBetaGammaTriangleDomain.alphaBetaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, betaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `γ`-edge of a triangle domain of `(α, β, γ)`: the
-boundary of the `γ`-part of `∂D` runs from `w` to `y`, so for every domain `Y`,
-`n_y(Y) - n_w(Y) = ∂Y · ∂_γ D = ∂_α Y · ∂_γ D + ∂_β Y · ∂_γ D - ∂_γ D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\gamma`-edge of a triangle domain of
+$`(\alpha, \beta, \gamma)`: the boundary of the $`\gamma`-part of $`\partial D` runs from {lean}`w`
+to {lean}`y`, so for every domain {lean}`Y`,
+$`n_y(Y) - n_w(Y) = \partial Y \cdot \partial_{\gamma} D = \partial_{\alpha} Y \cdot \partial_{\gamma} D + \partial_{\beta} Y \cdot \partial_{\gamma} D - \partial_{\gamma} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaGammaTriangleDomain.betaGammaGeneratorPointMeasure_sub
     [Fintype PointAC] [Fintype PointBC] [Fintype PointCD]
     (hD : Q.IsAlphaBetaGammaTriangleDomain x y w D) (Y : Region → ℤ) :
@@ -226,9 +256,11 @@ theorem IsAlphaBetaGammaTriangleDomain.betaGammaGeneratorPointMeasure_sub
     alphaGammaGeneratorPointMeasure_apply, betaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `α`-edge of a triangle domain of `(α, γ, δ)`: the
-boundary of the `α`-part of `∂D` runs from `w` to `u`, so for every domain `Y`,
-`n_u(Y) - n_w(Y) = ∂Y · ∂_α D = -∂_α D · ∂_β Y - ∂_α D · ∂_γ Y - ∂_α D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\alpha`-edge of a triangle domain of
+$`(\alpha, \gamma, \delta)`: the boundary of the $`\alpha`-part of $`\partial D` runs from {lean}`w`
+to {lean}`u`, so for every domain {lean}`Y`,
+$`n_u(Y) - n_w(Y) = \partial Y \cdot \partial_{\alpha} D = -\partial_{\alpha} D \cdot \partial_{\beta} Y - \partial_{\alpha} D \cdot \partial_{\gamma} Y - \partial_{\alpha} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaGammaDeltaTriangleDomain.alphaDeltaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointAC] [Fintype PointAD]
     (hD : Q.IsAlphaGammaDeltaTriangleDomain w v u D) (Y : Region → ℤ) :
@@ -242,9 +274,11 @@ theorem IsAlphaGammaDeltaTriangleDomain.alphaDeltaGeneratorPointMeasure_sub
     alphaDeltaGeneratorPointMeasure_apply, alphaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `γ`-edge of a triangle domain of `(α, γ, δ)`: the
-boundary of the `γ`-part of `∂D` runs from `v` to `w`, so for every domain `Y`,
-`n_w(Y) - n_v(Y) = ∂Y · ∂_γ D = ∂_α Y · ∂_γ D + ∂_β Y · ∂_γ D - ∂_γ D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\gamma`-edge of a triangle domain of
+$`(\alpha, \gamma, \delta)`: the boundary of the $`\gamma`-part of $`\partial D` runs from {lean}`v`
+to {lean}`w`, so for every domain {lean}`Y`,
+$`n_w(Y) - n_v(Y) = \partial Y \cdot \partial_{\gamma} D = \partial_{\alpha} Y \cdot \partial_{\gamma} D + \partial_{\beta} Y \cdot \partial_{\gamma} D - \partial_{\gamma} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaGammaDeltaTriangleDomain.alphaGammaGeneratorPointMeasure_sub
     [Fintype PointAC] [Fintype PointBC] [Fintype PointCD]
     (hD : Q.IsAlphaGammaDeltaTriangleDomain w v u D) (Y : Region → ℤ) :
@@ -258,9 +292,11 @@ theorem IsAlphaGammaDeltaTriangleDomain.alphaGammaGeneratorPointMeasure_sub
     alphaGammaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `δ`-edge of a triangle domain of `(α, γ, δ)`: the
-boundary of the `δ`-part of `∂D` runs from `u` to `v`, so for every domain `Y`,
-`n_v(Y) - n_u(Y) = ∂Y · ∂_δ D = ∂_α Y · ∂_δ D + ∂_β Y · ∂_δ D + ∂_γ Y · ∂_δ D`. -/
+/-- Sarkar's point measure identity along the $`\delta`-edge of a triangle domain of
+$`(\alpha, \gamma, \delta)`: the boundary of the $`\delta`-part of $`\partial D` runs from {lean}`u`
+to {lean}`v`, so for every domain {lean}`Y`,
+$`n_v(Y) - n_u(Y) = \partial Y \cdot \partial_{\delta} D = \partial_{\alpha} Y \cdot \partial_{\delta} D + \partial_{\beta} Y \cdot \partial_{\delta} D + \partial_{\gamma} Y \cdot \partial_{\delta} D`.
+-/
 theorem IsAlphaGammaDeltaTriangleDomain.gammaDeltaGeneratorPointMeasure_sub
     [Fintype PointAD] [Fintype PointBD] [Fintype PointCD]
     (hD : Q.IsAlphaGammaDeltaTriangleDomain w v u D) (Y : Region → ℤ) :
@@ -274,9 +310,11 @@ theorem IsAlphaGammaDeltaTriangleDomain.gammaDeltaGeneratorPointMeasure_sub
     alphaDeltaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `α`-edge of a triangle domain of `(α, β, δ)`: the
-boundary of the `α`-part of `∂D` runs from `x` to `u`, so for every domain `Y`,
-`n_u(Y) - n_x(Y) = ∂Y · ∂_α D = -∂_α D · ∂_β Y - ∂_α D · ∂_γ Y - ∂_α D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\alpha`-edge of a triangle domain of
+$`(\alpha, \beta, \delta)`: the boundary of the $`\alpha`-part of $`\partial D` runs from {lean}`x`
+to {lean}`u`, so for every domain {lean}`Y`,
+$`n_u(Y) - n_x(Y) = \partial Y \cdot \partial_{\alpha} D = -\partial_{\alpha} D \cdot \partial_{\beta} Y - \partial_{\alpha} D \cdot \partial_{\gamma} Y - \partial_{\alpha} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaDeltaTriangleDomain.alphaDeltaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointAC] [Fintype PointAD]
     (hD : Q.IsAlphaBetaDeltaTriangleDomain x t u D) (Y : Region → ℤ) :
@@ -290,9 +328,11 @@ theorem IsAlphaBetaDeltaTriangleDomain.alphaDeltaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, alphaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `β`-edge of a triangle domain of `(α, β, δ)`: the
-boundary of the `β`-part of `∂D` runs from `t` to `x`, so for every domain `Y`,
-`n_x(Y) - n_t(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\beta`-edge of a triangle domain of
+$`(\alpha, \beta, \delta)`: the boundary of the $`\beta`-part of $`\partial D` runs from {lean}`t`
+to {lean}`x`, so for every domain {lean}`Y`,
+$`n_x(Y) - n_t(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaDeltaTriangleDomain.alphaBetaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsAlphaBetaDeltaTriangleDomain x t u D) (Y : Region → ℤ) :
@@ -306,9 +346,11 @@ theorem IsAlphaBetaDeltaTriangleDomain.alphaBetaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply, betaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `δ`-edge of a triangle domain of `(α, β, δ)`: the
-boundary of the `δ`-part of `∂D` runs from `u` to `t`, so for every domain `Y`,
-`n_t(Y) - n_u(Y) = ∂Y · ∂_δ D = ∂_α Y · ∂_δ D + ∂_β Y · ∂_δ D + ∂_γ Y · ∂_δ D`. -/
+/-- Sarkar's point measure identity along the $`\delta`-edge of a triangle domain of
+$`(\alpha, \beta, \delta)`: the boundary of the $`\delta`-part of $`\partial D` runs from {lean}`u`
+to {lean}`t`, so for every domain {lean}`Y`,
+$`n_t(Y) - n_u(Y) = \partial Y \cdot \partial_{\delta} D = \partial_{\alpha} Y \cdot \partial_{\delta} D + \partial_{\beta} Y \cdot \partial_{\delta} D + \partial_{\gamma} Y \cdot \partial_{\delta} D`.
+-/
 theorem IsAlphaBetaDeltaTriangleDomain.betaDeltaGeneratorPointMeasure_sub
     [Fintype PointAD] [Fintype PointBD] [Fintype PointCD]
     (hD : Q.IsAlphaBetaDeltaTriangleDomain x t u D) (Y : Region → ℤ) :
@@ -322,9 +364,11 @@ theorem IsAlphaBetaDeltaTriangleDomain.betaDeltaGeneratorPointMeasure_sub
     alphaDeltaGeneratorPointMeasure_apply, betaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `β`-edge of a triangle domain of `(β, γ, δ)`: the
-boundary of the `β`-part of `∂D` runs from `y` to `t`, so for every domain `Y`,
-`n_t(Y) - n_y(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\beta`-edge of a triangle domain of
+$`(\beta, \gamma, \delta)`: the boundary of the $`\beta`-part of $`\partial D` runs from {lean}`y`
+to {lean}`t`, so for every domain {lean}`Y`,
+$`n_t(Y) - n_y(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsBetaGammaDeltaTriangleDomain.betaDeltaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsBetaGammaDeltaTriangleDomain y v t D) (Y : Region → ℤ) :
@@ -338,9 +382,11 @@ theorem IsBetaGammaDeltaTriangleDomain.betaDeltaGeneratorPointMeasure_sub
     betaDeltaGeneratorPointMeasure_apply, betaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `γ`-edge of a triangle domain of `(β, γ, δ)`: the
-boundary of the `γ`-part of `∂D` runs from `v` to `y`, so for every domain `Y`,
-`n_y(Y) - n_v(Y) = ∂Y · ∂_γ D = ∂_α Y · ∂_γ D + ∂_β Y · ∂_γ D - ∂_γ D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity along the $`\gamma`-edge of a triangle domain of
+$`(\beta, \gamma, \delta)`: the boundary of the $`\gamma`-part of $`\partial D` runs from {lean}`v`
+to {lean}`y`, so for every domain {lean}`Y`,
+$`n_y(Y) - n_v(Y) = \partial Y \cdot \partial_{\gamma} D = \partial_{\alpha} Y \cdot \partial_{\gamma} D + \partial_{\beta} Y \cdot \partial_{\gamma} D - \partial_{\gamma} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsBetaGammaDeltaTriangleDomain.betaGammaGeneratorPointMeasure_sub
     [Fintype PointAC] [Fintype PointBC] [Fintype PointCD]
     (hD : Q.IsBetaGammaDeltaTriangleDomain y v t D) (Y : Region → ℤ) :
@@ -354,9 +400,11 @@ theorem IsBetaGammaDeltaTriangleDomain.betaGammaGeneratorPointMeasure_sub
     betaGammaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity along the `δ`-edge of a triangle domain of `(β, γ, δ)`: the
-boundary of the `δ`-part of `∂D` runs from `t` to `v`, so for every domain `Y`,
-`n_v(Y) - n_t(Y) = ∂Y · ∂_δ D = ∂_α Y · ∂_δ D + ∂_β Y · ∂_δ D + ∂_γ Y · ∂_δ D`. -/
+/-- Sarkar's point measure identity along the $`\delta`-edge of a triangle domain of
+$`(\beta, \gamma, \delta)`: the boundary of the $`\delta`-part of $`\partial D` runs from {lean}`t`
+to {lean}`v`, so for every domain {lean}`Y`,
+$`n_v(Y) - n_t(Y) = \partial Y \cdot \partial_{\delta} D = \partial_{\alpha} Y \cdot \partial_{\delta} D + \partial_{\beta} Y \cdot \partial_{\delta} D + \partial_{\gamma} Y \cdot \partial_{\delta} D`.
+-/
 theorem IsBetaGammaDeltaTriangleDomain.gammaDeltaGeneratorPointMeasure_sub
     [Fintype PointAD] [Fintype PointBD] [Fintype PointCD]
     (hD : Q.IsBetaGammaDeltaTriangleDomain y v t D) (Y : Region → ℤ) :
@@ -370,9 +418,11 @@ theorem IsBetaGammaDeltaTriangleDomain.gammaDeltaGeneratorPointMeasure_sub
     betaDeltaGeneratorPointMeasure_apply, gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity for a disk domain `D` from `x` to `x'` in `(Σ, α, β)`: the
-boundary of the `β`-part of `∂D` runs from `x'` to `x`, so for every domain `Y`,
-`n_x(Y) - n_{x'}(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity for a disk domain {lean}`D` from {lean}`x` to {lean}`x'` in
+$`(\Sigma, \alpha, \beta)`: the boundary of the $`\beta`-part of $`\partial D` runs from {lean}`x'`
+to {lean}`x`, so for every domain {lean}`Y`,
+$`n_x(Y) - n_{x'}(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaBetaDomainBetween.alphaBetaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsAlphaBetaDomainBetween x x' D) (Y : Region → ℤ) :
@@ -386,9 +436,11 @@ theorem IsAlphaBetaDomainBetween.alphaBetaGeneratorPointMeasure_sub
     alphaBetaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity for a disk domain `D` from `y` to `y'` in `(Σ, β, γ)`: the
-boundary of the `β`-part of `∂D` runs from `y` to `y'`, so for every domain `Y`,
-`n_{y'}(Y) - n_y(Y) = ∂Y · ∂_β D = ∂_α Y · ∂_β D - ∂_β D · ∂_γ Y - ∂_β D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity for a disk domain {lean}`D` from {lean}`y` to {lean}`y'` in
+$`(\Sigma, \beta, \gamma)`: the boundary of the $`\beta`-part of $`\partial D` runs from {lean}`y`
+to {lean}`y'`, so for every domain {lean}`Y`,
+$`n_{y'}(Y) - n_y(Y) = \partial Y \cdot \partial_{\beta} D = \partial_{\alpha} Y \cdot \partial_{\beta} D - \partial_{\beta} D \cdot \partial_{\gamma} Y - \partial_{\beta} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsBetaGammaDomainBetween.betaGammaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointBC] [Fintype PointBD]
     (hD : Q.IsBetaGammaDomainBetween y y' D) (Y : Region → ℤ) :
@@ -401,9 +453,11 @@ theorem IsBetaGammaDomainBetween.betaGammaGeneratorPointMeasure_sub
     betaGammaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity for a disk domain `D` from `v` to `v'` in `(Σ, γ, δ)`: the
-boundary of the `γ`-part of `∂D` runs from `v` to `v'`, so for every domain `Y`,
-`n_{v'}(Y) - n_v(Y) = ∂Y · ∂_γ D = ∂_α Y · ∂_γ D + ∂_β Y · ∂_γ D - ∂_γ D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity for a disk domain {lean}`D` from {lean}`v` to {lean}`v'` in
+$`(\Sigma, \gamma, \delta)`: the boundary of the $`\gamma`-part of $`\partial D` runs from {lean}`v`
+to {lean}`v'`, so for every domain {lean}`Y`,
+$`n_{v'}(Y) - n_v(Y) = \partial Y \cdot \partial_{\gamma} D = \partial_{\alpha} Y \cdot \partial_{\gamma} D + \partial_{\beta} Y \cdot \partial_{\gamma} D - \partial_{\gamma} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsGammaDeltaDomainBetween.gammaDeltaGeneratorPointMeasure_sub
     [Fintype PointAC] [Fintype PointBC] [Fintype PointCD]
     (hD : Q.IsGammaDeltaDomainBetween v v' D) (Y : Region → ℤ) :
@@ -416,9 +470,11 @@ theorem IsGammaDeltaDomainBetween.gammaDeltaGeneratorPointMeasure_sub
     gammaDeltaGeneratorPointMeasure_apply]
   ring
 
-/-- Sarkar's point measure identity for a disk domain `D` from `u` to `u'` in `(Σ, α, δ)`: the
-boundary of the `α`-part of `∂D` runs from `u` to `u'`, so for every domain `Y`,
-`n_{u'}(Y) - n_u(Y) = ∂Y · ∂_α D = -∂_α D · ∂_β Y - ∂_α D · ∂_γ Y - ∂_α D · ∂_δ Y`. -/
+/-- Sarkar's point measure identity for a disk domain {lean}`D` from {lean}`u` to {lean}`u'` in
+$`(\Sigma, \alpha, \delta)`: the boundary of the $`\alpha`-part of $`\partial D` runs from {lean}`u`
+to {lean}`u'`, so for every domain {lean}`Y`,
+$`n_{u'}(Y) - n_u(Y) = \partial Y \cdot \partial_{\alpha} D = -\partial_{\alpha} D \cdot \partial_{\beta} Y - \partial_{\alpha} D \cdot \partial_{\gamma} Y - \partial_{\alpha} D \cdot \partial_{\delta} Y`.
+-/
 theorem IsAlphaDeltaDomainBetween.alphaDeltaGeneratorPointMeasure_sub
     [Fintype PointAB] [Fintype PointAC] [Fintype PointAD]
     (hD : Q.IsAlphaDeltaDomainBetween u u' D) (Y : Region → ℤ) :
@@ -439,11 +495,11 @@ variable [Fintype PointAB] [Fintype PointBC] [Fintype PointCD] [Fintype PointAD]
   [Fintype PointAC] [Fintype PointBD] [Fintype Region]
 
 variable (Q) in
-/-- The Euler measure `e(D) = ∑ χ(R) D(R) - ∑ₚ n_p(D)` of a domain, the second sum running over the
-intersection points of all six kinds, where `χ(R)` is the Euler characteristic of the region `R`,
-supplied as `χ`. Each of the four corners at a point contributes a quarter of the multiplicity of
-its region to the point measure there, so this is `∑ D(R) (χ(R) - k(R) / 4)`, where `k(R)` is the
-number of corners of `R`. -/
+/-- The Euler measure $`e(D) = \sum \chi(R) D(R) - \sum_p n_p(D)` of a domain, the second sum
+running over the intersection points of all six kinds, where $`\chi(R)` is the Euler characteristic
+of the region $`R`, supplied as {lean}`χ`. Each of the four corners at a point contributes a quarter
+of the multiplicity of its region to the point measure there, so this is
+$`\sum D(R) (\chi(R) - k(R) / 4)`, where $`k(R)` is the number of corners of $`R`. -/
 def eulerMeasure (χ : Region → ℤ) : (Region → ℤ) →+ ℚ where
   toFun D := ∑ r, (χ r : ℚ) * D r - ∑ p, Q.alphaBetaPointMeasure D p -
     ∑ p, Q.betaGammaPointMeasure D p - ∑ p, Q.gammaDeltaPointMeasure D p -
@@ -464,9 +520,9 @@ theorem eulerMeasure_apply (χ : Region → ℤ) (D : Region → ℤ) :
   (rfl)
 
 variable (Q) in
-/-- The Euler measure of the whole surface is `∑ χ(R)` minus the number of intersection points of
-all six kinds, the Euler characteristic of the surface assembled from the regions, the arcs and the
-intersection points. -/
+/-- The Euler measure of the whole surface is $`\sum \chi(R)` minus the number of intersection
+points of all six kinds, the Euler characteristic of the surface assembled from the regions, the
+arcs and the intersection points. -/
 theorem eulerMeasure_one (χ : Region → ℤ) :
     Q.eulerMeasure χ 1 = ∑ r, (χ r : ℚ) - Fintype.card PointAB - Fintype.card PointBC -
       Fintype.card PointCD - Fintype.card PointAD - Fintype.card PointAC -
@@ -475,10 +531,11 @@ theorem eulerMeasure_one (χ : Region → ℤ) :
 
 variable (Q) in
 /-- Sarkar's Maslov index
-`μ(D) = e(D) + n_x(D) + n_u(D) + ∂_β D · ∂_γ D + ∂_β D · ∂_δ D + ∂_γ D · ∂_δ D - n` of a domain `D`
-of a rectangle with corners `x ∈ T_α ∩ T_β`, `y ∈ T_β ∩ T_γ`, `v ∈ T_γ ∩ T_δ` and `u ∈ T_α ∩ T_δ`,
-for the Euler characteristics `χ` of the regions. The corners `y` and `v` enter only through the
-corner conditions on `D`. -/
+$`\mu(D) = e(D) + n_x(D) + n_u(D) + \partial_{\beta} D \cdot \partial_{\gamma} D + \partial_{\beta} D \cdot \partial_{\delta} D + \partial_{\gamma} D \cdot \partial_{\delta} D - n`
+of a domain {lean}`D` of a rectangle with corners $`x \in T_{\alpha} \cap T_{\beta}`,
+$`y \in T_{\beta} \cap T_{\gamma}`, $`v \in T_{\gamma} \cap T_{\delta}` and
+$`u \in T_{\alpha} \cap T_{\delta}`, for the Euler characteristics {lean}`χ` of the regions. The
+corners $`y` and $`v` enter only through the corner conditions on {lean}`D`. -/
 def rectangleMaslovIndex (χ : Region → ℤ) (x : Q.alphaBeta.Generator)
     (u : Q.alphaDelta.Generator) (D : Region → ℤ) : ℚ :=
   Q.eulerMeasure χ D + Q.alphaBetaGeneratorPointMeasure x D +
@@ -495,40 +552,49 @@ theorem rectangleMaslovIndex_apply (χ : Region → ℤ) (x : Q.alphaBeta.Genera
   (rfl)
 
 variable (Q) in
-/-- Sarkar's Maslov index `μ(D) = e(D) + n_x(D) + n_w(D) + ∂_β D · ∂_γ D - n / 2` of a domain `D` of
-a triangle of the triple `(α, β, γ)` with corners `x ∈ T_α ∩ T_β`, `y ∈ T_β ∩ T_γ` and
-`w ∈ T_α ∩ T_γ`, read in the regions of the quadruple, as
-`TauCeti.HeegaardTripleRegionSystem.maslovIndex` is for a triple. -/
+/-- Sarkar's Maslov index
+$`\mu(D) = e(D) + n_x(D) + n_w(D) + \partial_{\beta} D \cdot \partial_{\gamma} D - n / 2` of a
+domain {lean}`D` of a triangle of the triple $`(\alpha, \beta, \gamma)` with corners
+$`x \in T_{\alpha} \cap T_{\beta}`, $`y \in T_{\beta} \cap T_{\gamma}` and
+$`w \in T_{\alpha} \cap T_{\gamma}`, read in the regions of the quadruple, as
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Triple.MaslovIndex")}`TauCeti.HeegaardTripleRegionSystem.maslovIndex`
+is for a triple. -/
 def alphaBetaGammaMaslovIndex (χ : Region → ℤ) (x : Q.alphaBeta.Generator)
     (w : Q.alphaGamma.Generator) (D : Region → ℤ) : ℚ :=
   Q.eulerMeasure χ D + Q.alphaBetaGeneratorPointMeasure x D +
     Q.alphaGammaGeneratorPointMeasure w D + Q.betaGammaIntersection D D - n / 2
 
 variable (Q) in
-/-- Sarkar's Maslov index `μ(D) = e(D) + n_w(D) + n_u(D) + ∂_γ D · ∂_δ D - n / 2` of a domain `D` of
-a triangle of the triple `(α, γ, δ)` with corners `w ∈ T_α ∩ T_γ`, `v ∈ T_γ ∩ T_δ` and
-`u ∈ T_α ∩ T_δ`, whose boundary runs along `α` from `w` to `u`, along `δ` from `u` to `v` and along
-`γ` from `v` to `w`. -/
+/-- Sarkar's Maslov index
+$`\mu(D) = e(D) + n_w(D) + n_u(D) + \partial_{\gamma} D \cdot \partial_{\delta} D - n / 2` of a
+domain {lean}`D` of a triangle of the triple $`(\alpha, \gamma, \delta)` with corners
+$`w \in T_{\alpha} \cap T_{\gamma}`, $`v \in T_{\gamma} \cap T_{\delta}` and
+$`u \in T_{\alpha} \cap T_{\delta}`, whose boundary runs along $`\alpha` from {lean}`w` to
+{lean}`u`, along $`\delta` from {lean}`u` to $`v` and along $`\gamma` from $`v` to {lean}`w`. -/
 def alphaGammaDeltaMaslovIndex (χ : Region → ℤ) (w : Q.alphaGamma.Generator)
     (u : Q.alphaDelta.Generator) (D : Region → ℤ) : ℚ :=
   Q.eulerMeasure χ D + Q.alphaGammaGeneratorPointMeasure w D +
     Q.alphaDeltaGeneratorPointMeasure u D + Q.gammaDeltaIntersection D D - n / 2
 
 variable (Q) in
-/-- Sarkar's Maslov index `μ(D) = e(D) + n_x(D) + n_u(D) + ∂_β D · ∂_δ D - n / 2` of a domain `D` of
-a triangle of the triple `(α, β, δ)` with corners `x ∈ T_α ∩ T_β`, `t ∈ T_β ∩ T_δ` and
-`u ∈ T_α ∩ T_δ`, whose boundary runs along `α` from `x` to `u`, along `δ` from `u` to `t` and along
-`β` from `t` to `x`. -/
+/-- Sarkar's Maslov index
+$`\mu(D) = e(D) + n_x(D) + n_u(D) + \partial_{\beta} D \cdot \partial_{\delta} D - n / 2` of a
+domain {lean}`D` of a triangle of the triple $`(\alpha, \beta, \delta)` with corners
+$`x \in T_{\alpha} \cap T_{\beta}`, $`t \in T_{\beta} \cap T_{\delta}` and
+$`u \in T_{\alpha} \cap T_{\delta}`, whose boundary runs along $`\alpha` from {lean}`x` to
+{lean}`u`, along $`\delta` from {lean}`u` to $`t` and along $`\beta` from $`t` to {lean}`x`. -/
 def alphaBetaDeltaMaslovIndex (χ : Region → ℤ) (x : Q.alphaBeta.Generator)
     (u : Q.alphaDelta.Generator) (D : Region → ℤ) : ℚ :=
   Q.eulerMeasure χ D + Q.alphaBetaGeneratorPointMeasure x D +
     Q.alphaDeltaGeneratorPointMeasure u D + Q.betaDeltaIntersection D D - n / 2
 
 variable (Q) in
-/-- Sarkar's Maslov index `μ(D) = e(D) + n_y(D) + n_t(D) + ∂_γ D · ∂_δ D - n / 2` of a domain `D` of
-a triangle of the triple `(β, γ, δ)` with corners `y ∈ T_β ∩ T_γ`, `v ∈ T_γ ∩ T_δ` and
-`t ∈ T_β ∩ T_δ`, whose boundary runs along `β` from `y` to `t`, along `δ` from `t` to `v` and along
-`γ` from `v` to `y`. -/
+/-- Sarkar's Maslov index
+$`\mu(D) = e(D) + n_y(D) + n_t(D) + \partial_{\gamma} D \cdot \partial_{\delta} D - n / 2` of a
+domain {lean}`D` of a triangle of the triple $`(\beta, \gamma, \delta)` with corners
+$`y \in T_{\beta} \cap T_{\gamma}`, $`v \in T_{\gamma} \cap T_{\delta}` and
+$`t \in T_{\beta} \cap T_{\delta}`, whose boundary runs along $`\beta` from {lean}`y` to {lean}`t`,
+along $`\delta` from {lean}`t` to $`v` and along $`\gamma` from $`v` to {lean}`y`. -/
 def betaGammaDeltaMaslovIndex (χ : Region → ℤ) (y : Q.betaGamma.Generator)
     (t : Q.betaDelta.Generator) (D : Region → ℤ) : ℚ :=
   Q.eulerMeasure χ D + Q.betaGammaGeneratorPointMeasure y D +
@@ -570,9 +636,10 @@ theorem betaGammaDeltaMaslovIndex_apply (χ : Region → ℤ) (y : Q.betaGamma.G
         Q.gammaDeltaIntersection D D - n / 2 :=
   (rfl)
 
-/-- **Additivity at the first degeneration of a rectangle.** The Maslov index of the rectangle
-domain obtained by juxtaposing a triangle domain `D` of `(α, β, γ)` with corners `x`, `y`, `w` and a
-triangle domain `E` of `(α, γ, δ)` with corners `w`, `v`, `u` is the sum of their Maslov indices. -/
+/-- *Additivity at the first degeneration of a rectangle.* The Maslov index of the rectangle domain
+obtained by juxtaposing a triangle domain {lean}`D` of $`(\alpha, \beta, \gamma)` with corners
+{lean}`x`, {lean}`y`, {lean}`w` and a triangle domain {lean}`E` of $`(\alpha, \gamma, \delta)` with
+corners {lean}`w`, {lean}`v`, {lean}`u` is the sum of their Maslov indices. -/
 theorem IsAlphaBetaGammaTriangleDomain.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hD : Q.IsAlphaBetaGammaTriangleDomain x y w D)
     (hE : Q.IsAlphaGammaDeltaTriangleDomain w v u E) :
@@ -593,9 +660,10 @@ theorem IsAlphaBetaGammaTriangleDomain.rectangleMaslovIndex_add (χ : Region →
     Q.betaDeltaIntersection_eq_zero_of_betaBoundary_eq_zero hEβ] at hα hα' hcomm ⊢
   linarith
 
-/-- **Additivity at the second degeneration of a rectangle.** The Maslov index of the rectangle
-domain obtained by juxtaposing a triangle domain `D` of `(β, γ, δ)` with corners `y`, `v`, `t` and a
-triangle domain `E` of `(α, β, δ)` with corners `x`, `t`, `u` is the sum of their Maslov indices. -/
+/-- *Additivity at the second degeneration of a rectangle.* The Maslov index of the rectangle domain
+obtained by juxtaposing a triangle domain {lean}`D` of $`(\beta, \gamma, \delta)` with corners
+{lean}`y`, {lean}`v`, {lean}`t` and a triangle domain {lean}`E` of $`(\alpha, \beta, \delta)` with
+corners {lean}`x`, {lean}`t`, {lean}`u` is the sum of their Maslov indices. -/
 theorem IsBetaGammaDeltaTriangleDomain.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hD : Q.IsBetaGammaDeltaTriangleDomain y v t D)
     (hE : Q.IsAlphaBetaDeltaTriangleDomain x t u E) :
@@ -614,9 +682,9 @@ theorem IsBetaGammaDeltaTriangleDomain.rectangleMaslovIndex_add (χ : Region →
     Q.gammaDeltaIntersection_eq_zero_of_gammaBoundary_eq_zero hEγ] at hβ hβ' hδ' ⊢
   linarith
 
-/-- Additivity at the corner `x`: juxtaposing a disk domain `D` from `x` to `x'` in `(Σ, α, β)` with
-a rectangle domain `E` at the corner `x'` adds the Lipshitz index `e(D) + n_x(D) + n_{x'}(D)` of `D`
-to the Maslov index. -/
+/-- Additivity at the corner {lean}`x`: juxtaposing a disk domain {lean}`D` from {lean}`x` to
+{lean}`x'` in $`(\Sigma, \alpha, \beta)` with a rectangle domain {lean}`E` at the corner {lean}`x'`
+adds the Lipshitz index $`e(D) + n_x(D) + n_{x'}(D)` of {lean}`D` to the Maslov index. -/
 theorem IsAlphaBetaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hD : Q.IsAlphaBetaDomainBetween x x' D) (hE : Q.IsRectangleDomain x' y v u E) :
     Q.rectangleMaslovIndex χ x u (D + E) =
@@ -634,9 +702,9 @@ theorem IsAlphaBetaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     Q.gammaDeltaIntersection_eq_zero_of_deltaBoundary_eq_zero hDδ] at hβ hα ⊢
   linarith
 
-/-- Additivity at the corner `y`: juxtaposing a disk domain `D` from `y` to `y'` in `(Σ, β, γ)` with
-a rectangle domain `E` at the corner `y'` adds the Lipshitz index `e(D) + n_y(D) + n_{y'}(D)` of `D`
-to the Maslov index. -/
+/-- Additivity at the corner {lean}`y`: juxtaposing a disk domain {lean}`D` from {lean}`y` to
+{lean}`y'` in $`(\Sigma, \beta, \gamma)` with a rectangle domain {lean}`E` at the corner {lean}`y'`
+adds the Lipshitz index $`e(D) + n_y(D) + n_{y'}(D)` of {lean}`D` to the Maslov index. -/
 theorem IsBetaGammaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hD : Q.IsBetaGammaDomainBetween y y' D) (hE : Q.IsRectangleDomain x y' v u E) :
     Q.rectangleMaslovIndex χ x u (D + E) =
@@ -656,9 +724,9 @@ theorem IsBetaGammaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     Q.gammaDeltaIntersection_eq_zero_of_deltaBoundary_eq_zero hDδ] at hβ hEβ hEα hcomm ⊢
   linarith
 
-/-- Additivity at the corner `v`: juxtaposing a disk domain `D` from `v` to `v'` in `(Σ, γ, δ)` with
-a rectangle domain `E` at the corner `v'` adds the Lipshitz index `e(D) + n_v(D) + n_{v'}(D)` of `D`
-to the Maslov index. -/
+/-- Additivity at the corner {lean}`v`: juxtaposing a disk domain {lean}`D` from {lean}`v` to
+{lean}`v'` in $`(\Sigma, \gamma, \delta)` with a rectangle domain {lean}`E` at the corner {lean}`v'`
+adds the Lipshitz index $`e(D) + n_v(D) + n_{v'}(D)` of {lean}`D` to the Maslov index. -/
 theorem IsGammaDeltaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hD : Q.IsGammaDeltaDomainBetween v v' D) (hE : Q.IsRectangleDomain x y v' u E) :
     Q.rectangleMaslovIndex χ x u (D + E) =
@@ -679,9 +747,9 @@ theorem IsGammaDeltaDomainBetween.rectangleMaslovIndex_add (χ : Region → ℤ)
     Q.betaDeltaIntersection_eq_zero_of_betaBoundary_eq_zero hDβ] at hγ hEγ hEβ hEα hcomm ⊢
   linarith
 
-/-- Additivity at the corner `u`: juxtaposing a rectangle domain `E` at the corner `u` with a disk
-domain `D` from `u` to `u'` in `(Σ, α, δ)` adds the Lipshitz index `e(D) + n_u(D) + n_{u'}(D)` of
-`D` to the Maslov index. -/
+/-- Additivity at the corner {lean}`u`: juxtaposing a rectangle domain {lean}`E` at the corner
+{lean}`u` with a disk domain {lean}`D` from {lean}`u` to {lean}`u'` in $`(\Sigma, \alpha, \delta)`
+adds the Lipshitz index $`e(D) + n_u(D) + n_{u'}(D)` of {lean}`D` to the Maslov index. -/
 theorem IsRectangleDomain.rectangleMaslovIndex_add (χ : Region → ℤ)
     (hE : Q.IsRectangleDomain x y v u E) (hD : Q.IsAlphaDeltaDomainBetween u u' D) :
     Q.rectangleMaslovIndex χ x u' (E + D) =
@@ -700,8 +768,8 @@ theorem IsRectangleDomain.rectangleMaslovIndex_add (χ : Region → ℤ)
     Q.gammaDeltaIntersection_eq_zero_of_gammaBoundary_eq_zero hDγ] at hα hEα hcomm ⊢
   linarith
 
-/-- Adding `k` copies of the whole surface to a domain adds `2 k` to its rectangle Maslov index,
-when the region Euler characteristics are those of a closed surface of genus `n`. -/
+/-- Adding {lean}`k` copies of the whole surface to a domain adds $`2k` to its rectangle Maslov
+index, when the region Euler characteristics are those of a closed surface of genus {lean}`n`. -/
 theorem rectangleMaslovIndex_add_zsmul_one {χ : Region → ℤ}
     (hχ : ∑ r, χ r - Fintype.card PointAB - Fintype.card PointBC - Fintype.card PointCD -
       Fintype.card PointAD - Fintype.card PointAC - Fintype.card PointBD = 2 - 2 * (n : ℤ))
@@ -722,8 +790,8 @@ theorem rectangleMaslovIndex_add_zsmul_one {χ : Region → ℤ}
   linear_combination (k : ℚ) * hχ'
 
 /-- Adding the whole surface to a domain adds two to its rectangle Maslov index, when the region
-Euler characteristics are those of a closed surface of genus `n`, that is when `∑ χ(R)` minus the
-number of intersection points of all six kinds is `2 - 2n`. -/
+Euler characteristics are those of a closed surface of genus {lean}`n`, that is when $`\sum \chi(R)`
+minus the number of intersection points of all six kinds is $`2 - 2n`. -/
 theorem rectangleMaslovIndex_add_one {χ : Region → ℤ}
     (hχ : ∑ r, χ r - Fintype.card PointAB - Fintype.card PointBC - Fintype.card PointCD -
       Fintype.card PointAD - Fintype.card PointAC - Fintype.card PointBD = 2 - 2 * (n : ℤ))

@@ -7,45 +7,49 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeA.Morphism
 public import TauCeti.LowDimTopology.Bordered.TypeA.TypeDD.RowMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of `M ⊠ N` in the type `DD` structure
+# Homotopy invariance of $`M \boxtimes N` in the type $`DD` structure
 
-Let `M` be a strictly unital type `A` module over `A` with a basis adapted to the idempotents.
-Assume the idempotents of `A` and `B` are cycles and the base ring has characteristic two.
-For a type `DD` structure `N` over `A` and `B`, the box product `M ⊠ N` is a type `D` structure
-over `B` whenever `TauCeti.TypeDStructure.LTensorFinite` holds. A matrix `F` from `N` to `N'`
-induces a map `T_F` of row vectors of `B ⊗ M`. Its matrix in the chosen basis is `M ⊠ F`
-(`TauCeti.TypeDStructure.typeABoxTypeDMap`).
+Let $`M` be a strictly unital type $`A` module over $`A` with a basis adapted to the idempotents.
+Assume the idempotents of $`A` and $`B` are cycles and the base ring has characteristic two. For a
+type $`DD` structure $`N` over $`A` and $`B`, the box product $`M \boxtimes N` is a type $`D`
+structure over $`B` whenever {name}`TauCeti.TypeDStructure.LTensorFinite` holds. A matrix $`F` from
+$`N` to $`N'` induces a map $`T_F` of row vectors of $`B \otimes M`. Its matrix in the chosen basis
+is $`M \boxtimes F` ({forward}`TauCeti.TypeDStructure.typeABoxTypeDMap`).
 
-For `M ⊠ F` to be a morphism it suffices that the target idempotents fix the columns of `F`,
-written `F * N'.idMorphism = F`. This holds for every morphism by
-`TauCeti.TypeDStructure.mul_idMorphism`. The same condition on `G` suffices for the matrix
-of the composite-homotopy operator for `F` and `G` to be a morphism.
+For $`M \boxtimes F` to be a morphism it suffices that the target idempotents fix the columns of
+$`F`, written $`F \cdot \operatorname{id}_{N'} = F`, with $`\operatorname{id}_{N'}` the identity
+morphism {name}`TauCeti.TypeDStructure.idMorphism` of $`N'`. This holds for every morphism by
+{name}`TauCeti.TypeDStructure.mul_idMorphism`. The same condition on $`G` suffices for the matrix of
+the composite-homotopy operator for $`F` and $`G` to be a morphism.
 
-The row operators for maps and composite homotopies are `B`-linear even without boundedness.
+The row operators for maps and composite homotopies are $`B`-linear even without boundedness.
 They are off-diagonal blocks of twisted differentials. The length-zero term stays on the
 diagonal, and a twisted differential with infinitely many nonzero terms is zero by convention.
-The identity law (`TauCeti.TypeDStructure.typeABoxTypeDMap_idMorphism`) requires only the
-finiteness used to form `M ⊠ N`.
+The identity law ({forward}`TauCeti.TypeDStructure.typeABoxTypeDMap_idMorphism`) requires only the
+finiteness used to form $`M \boxtimes N`.
 
-When `M` is bounded, so that `m_{k+1} = 0` for all sufficiently large `k`, the operations along
+When $`M` is bounded, so that $`m_{k+1} = 0` for all sufficiently large $`k`, the operations along
 all the block matrices truncate. In this case the box tensor product preserves
 
-* differentials, by `TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDMap`,
+* differentials, by {forward}`TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDMap`,
 * composites of homomorphisms up to homotopy, by
-  `TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy`, and
+  {forward}`TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy`, and
 * homotopy equivalences, by applying
-  `TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy_add_typeABoxTypeDMap`
+  {forward}`TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy_add_typeABoxTypeDMap`
   to the two composites of a pair of homotopy inverses.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
   (box tensor products of modules with bimodules, and their homotopy invariance).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
   §2.4 (functoriality and homotopy invariance of the box tensor product).
 -/
 
@@ -68,7 +72,8 @@ section Rows
 
 open UngradedAInfinityRightModule
 
-/-- The off-diagonal block of a twisted differential commutes with left multiplication by `B`. -/
+/-- The off-diagonal block of a twisted differential commutes with left multiplication by {lean}`B`.
+-/
 private theorem twistedDifferential_lTensor_smul_inr
     (β : Matrix (Y ⊕ Y') (Y ⊕ Y') (A ⊗[R] B)) (b : B) (φ : Y → B ⊗[R] M) (z : Y') :
     ((Mm.lTensor hB).matrix (Y ⊕ Y')).twistedDifferential β (Sum.elim (b • φ) 0) (.inr z) =
@@ -90,7 +95,8 @@ private theorem twistedDifferential_lTensor_smul_inr
   · rw [finsum_of_infinite_support hfin]
     simp
 
-/-- The row map `T_F` induced by any matrix `F` commutes with left multiplication by `B`. -/
+/-- The row map $`T_F` induced by any matrix {lean}`F` commutes with left multiplication by
+{lean}`B`. -/
 theorem typeABoxMap_lTensor_smul
     (N : TypeDDStructure dA dB ιA ιB Y) (N' : TypeDDStructure dA dB ιA ιB Y')
     (F : Matrix Y Y' (A ⊗[R] B)) (b : B) (φ : Y → B ⊗[R] M) :
@@ -98,8 +104,8 @@ theorem typeABoxMap_lTensor_smul
   funext z
   rw [Pi.smul_apply, typeABoxMap_apply, typeABoxMap_apply, twistedDifferential_lTensor_smul_inr]
 
-/-- The composite-homotopy operator for any matrices `F` and `G` commutes with left multiplication
-by `B`. -/
+/-- The composite-homotopy operator for any matrices {lean}`F` and {lean}`G` commutes with left
+multiplication by {lean}`B`. -/
 theorem typeABoxCompHomotopy_lTensor_smul [DecidableEq Y'']
     (N : TypeDDStructure dA dB ιA ιB Y) (N' : TypeDDStructure dA dB ιA ιB Y')
     (N'' : TypeDDStructure dA dB ιA ιB Y'') (F : Matrix Y Y' (A ⊗[R] B))
@@ -117,27 +123,28 @@ end Rows
 variable {X : Type*} (N : TypeDDStructure dA dB ιA ιB Y) (N' : TypeDDStructure dA dB ιA ιB Y')
   (N'' : TypeDDStructure dA dB ιA ιB Y'') (σ : X → S) (bM : Module.Basis X R M)
 
-/-- The matrix `M ⊠ F` over `B` of the row map `T_F` (`TauCeti.TypeDStructure.typeABoxMap`).
-When the operations along the block matrix with diagonal `δ, δ'` and off-diagonal `F` vanish
-from some arity on, the entry at `(e_x ⊗ y, e_{x'} ⊗ y')` is the coefficient of `e_{x'}` in
-the sum of
-`m_{i+j+2}(ι_t ⊗ e_x, δ, …, δ, F yᵢ y'₀, δ', …, δ')`
-over paths `y = y₀ → ⋯ → yᵢ` and `y'₀ → ⋯ → y'ⱼ = y'`, with `t` the `B`-idempotent of `y`.
-Otherwise `M ⊠ F` is zero by convention. -/
+/-- The matrix $`M \boxtimes F` over {lean}`B` of the row map $`T_F`
+({name}`TauCeti.TypeDStructure.typeABoxMap`). When the operations along the block matrix with
+diagonal $`\delta, \delta'` and off-diagonal {lean}`F` vanish from some arity on, the entry at
+$`(e_x \otimes y, e_{x'} \otimes y')` is the coefficient of $`e_{x'}` in the sum of
+$`m_{i+j+2}(\iota_t \otimes e_x, \delta, \ldots, \delta, F y_i y'_0, \delta', \ldots, \delta')` over
+paths $`y = y_0 \to \cdots \to y_i` and $`y'_0 \to \cdots \to y'_j = y'`, with $`t` the
+{lean}`B`-idempotent of $`y`. Otherwise $`M \boxtimes F` is zero by convention. -/
 noncomputable def typeABoxTypeDMap (F : Matrix Y Y' (A ⊗[R] B)) :
     Matrix (N.boxGenerators σ) (N'.boxGenerators σ) B :=
   boxRowMatrix N N' σ bM σ bM (typeABoxMap N N' (Mm.lTensor hB) F)
 
 /-- The matrix of the composite-homotopy operator
-`TauCeti.TypeDStructure.typeABoxCompHomotopy` of `T_F` and `T_G`. For homomorphisms `F` and `G`
-and a bounded module this is a homotopy between `(M ⊠ F) * (M ⊠ G)` and `M ⊠ (F * G)`
-(`TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy`). -/
+{name}`TauCeti.TypeDStructure.typeABoxCompHomotopy` of $`T_F` and $`T_G`. For homomorphisms
+{lean}`F` and {lean}`G` and a bounded module this is a homotopy between
+$`(M \boxtimes F) \cdot (M \boxtimes G)` and $`M \boxtimes (F \cdot G)`
+({forward}`TauCeti.TypeDStructure.morphismDifferential_typeABoxTypeDCompHomotopy`). -/
 noncomputable def typeABoxTypeDCompHomotopy [DecidableEq Y''] (F : Matrix Y Y' (A ⊗[R] B))
     (G : Matrix Y' Y'' (A ⊗[R] B)) : Matrix (N.boxGenerators σ) (N''.boxGenerators σ) B :=
   boxRowMatrix N N'' σ bM σ bM (typeABoxCompHomotopy N N' N'' (Mm.lTensor hB) F G)
 
-/-- The entry of `M ⊠ F` at `(e_x ⊗ y, e_{x'} ⊗ y')` is the coefficient of `e_{x'}` in the entry at
-`y'` of `T_F (ι_t ⊗ e_x)`. -/
+/-- The entry of $`M \boxtimes F` at $`(e_x \otimes y, e_{x'} \otimes y')` is the coefficient of
+$`e_{x'}` in the entry at $`y'` of $`T_F (\iota_t \otimes e_x)`. -/
 theorem typeABoxTypeDMap_apply (F : Matrix Y Y' (A ⊗[R] B)) (p : N.boxGenerators σ)
     (q : N'.boxGenerators σ) :
     typeABoxTypeDMap hB Mm N N' σ bM F p q = (Algebra.TensorProduct.basis B bM).repr
@@ -145,8 +152,9 @@ theorem typeABoxTypeDMap_apply (F : Matrix Y Y' (A ⊗[R] B)) (p : N.boxGenerato
         (Pi.single p.val.2 (ιB (N.idem p.val.2).2 ⊗ₜ[R] bM p.val.1)) q.val.2) q.val.1 :=
   boxRowMatrix_apply N N' σ bM σ bM _ p q
 
-/-- The entry of the composite homotopy at `(e_x ⊗ y, e_{x''} ⊗ y'')` is the coefficient of
-`e_{x''}` in the entry at `y''` of the composite-homotopy operator applied to `ι_t ⊗ e_x`. -/
+/-- The entry of the composite homotopy at $`(e_x \otimes y, e_{x''} \otimes y'')` is the
+coefficient of $`e_{x''}` in the entry at $`y''` of the composite-homotopy operator applied to
+$`\iota_t \otimes e_x`. -/
 theorem typeABoxTypeDCompHomotopy_apply [DecidableEq Y''] (F : Matrix Y Y' (A ⊗[R] B))
     (G : Matrix Y' Y'' (A ⊗[R] B)) (p : N.boxGenerators σ) (q : N''.boxGenerators σ) :
     typeABoxTypeDCompHomotopy hB Mm N N' N'' σ bM F G p q =
@@ -162,7 +170,7 @@ theorem typeABoxTypeDMap_zero : typeABoxTypeDMap hB Mm N N' σ bM 0 = 0 := by
 variable {N N' N'' σ bM Mm} {K : ℕ} (hK : ∀ n, K ≤ n → Mm.act n = 0)
 
 include hK in
-/-- For a bounded module, `M ⊠ F` is additive in `F`. -/
+/-- For a bounded module, $`M \boxtimes F` is additive in {lean}`F`. -/
 theorem typeABoxTypeDMap_add (F G : Matrix Y Y' (A ⊗[R] B)) :
     typeABoxTypeDMap hB Mm N N' σ bM (F + G) =
       typeABoxTypeDMap hB Mm N N' σ bM F + typeABoxTypeDMap hB Mm N N' σ bM G := by
@@ -211,8 +219,8 @@ section Coordinates
 
 include hMm hιA hbM
 
-/-- On rows fixed by their `B`-idempotents, multiplication by `M ⊠ F` acts by `T_F` when the
-target idempotents fix the columns of `F`. -/
+/-- On rows fixed by their {lean}`B`-idempotents, multiplication by $`M \boxtimes F` acts by $`T_F`
+when the target idempotents fix the columns of {lean}`F`. -/
 theorem toBoxRow_continuationMap_typeABoxTypeDMap {F : Matrix Y Y' (A ⊗[R] B)}
     (hF : F * N'.idMorphism = F) {φ : N.boxGenerators σ → B}
     (hφ : ∀ p, φ p * ιB (N.idem p.val.2).2 = φ p) :
@@ -222,7 +230,7 @@ theorem toBoxRow_continuationMap_typeABoxTypeDMap {F : Matrix Y Y' (A ⊗[R] B)}
     (fun ψ _ => typeABoxMap_lTensor_mem hB hMm hιA hF ψ) hφ
 
 /-- The product of induced matrices represents the composite of the row maps when the intermediate
-idempotents fix the columns of `F`. -/
+idempotents fix the columns of {lean}`F`. -/
 private theorem typeABoxTypeDMap_mul_typeABoxTypeDMap [DecidableEq Y''] {F : Matrix Y Y' (A ⊗[R] B)}
     (G : Matrix Y' Y'' (A ⊗[R] B)) (hF : F * N'.idMorphism = F) :
     typeABoxTypeDMap hB Mm N N' σ bM F * typeABoxTypeDMap hB Mm N' N'' σ bM G =
@@ -241,8 +249,8 @@ section Finite
 
 variable {hbd : N.LTensorFinite hB Mm} {hbd' : N'.LTensorFinite hB Mm}
 
-/-- When both box products are defined and the target idempotents fix the columns of `F`,
-`M ⊠ F` is a morphism from `M ⊠ N` to `M ⊠ N'`. -/
+/-- When both box products are defined and the target idempotents fix the columns of {lean}`F`,
+$`M \boxtimes F` is a morphism from $`M \boxtimes N` to $`M \boxtimes N'`. -/
 theorem typeABoxTypeDMap_mem_morphisms {F : Matrix Y Y' (A ⊗[R] B)}
     (hF : F * N'.idMorphism = F) :
     typeABoxTypeDMap hB Mm N N' σ bM F ∈ morphisms (N.typeABoxTypeD hB hMm hbd hιA hidemB hιB hbM)
@@ -251,7 +259,8 @@ theorem typeABoxTypeDMap_mem_morphisms {F : Matrix Y Y' (A ⊗[R] B)}
     (fun ψ _ => typeABoxMap_lTensor_mem hB hMm hιA hF ψ) hMm hMm hιA hιB
 
 /-- When the endpoint box products are defined and the target idempotents fix the columns of
-`G`, the composite-homotopy matrix is a morphism from `M ⊠ N` to `M ⊠ N''` for every `F`. -/
+{lean}`G`, the composite-homotopy matrix is a morphism from $`M \boxtimes N` to $`M \boxtimes N''`
+for every {lean}`F`. -/
 theorem typeABoxTypeDCompHomotopy_mem_morphisms [DecidableEq Y'']
     {hbd'' : N''.LTensorFinite hB Mm} (F : Matrix Y Y' (A ⊗[R] B))
     {G : Matrix Y' Y'' (A ⊗[R] B)} (hG : G * N''.idMorphism = G) :
@@ -278,9 +287,9 @@ end Finite
 
 section Bounded
 
-/-- For a bounded module, `∂(M ⊠ F) = M ⊠ ∂F` whenever the target idempotents fix the columns of
-`F`. In particular, homomorphisms of type `DD` structures induce homomorphisms of type `D`
-structures over `B`. -/
+/-- For a bounded module, $`\partial(M \boxtimes F) = M \boxtimes \partial F` whenever the target
+idempotents fix the columns of {lean}`F`. In particular, homomorphisms of type $`DD` structures
+induce homomorphisms of type $`D` structures over {lean}`B`. -/
 theorem morphismDifferential_typeABoxTypeDMap {F : Matrix Y Y' (A ⊗[R] B)}
     (hF : F * N'.idMorphism = F) :
     morphismDifferential
@@ -295,8 +304,9 @@ theorem morphismDifferential_typeABoxTypeDMap {F : Matrix Y Y' (A ⊗[R] B)}
   exact typeABoxDifferential_typeABoxMap_of_act_eq_zero N N' _
     (Mm.lTensor_act_eq_zero_of_le hB hK) F φ
 
-/-- For a bounded module, `∂H = F + G` implies `∂(M ⊠ H) = M ⊠ F + M ⊠ G` whenever the target
-idempotents fix the columns of `H`. -/
+/-- For a bounded module, $`\partial H = F + G` implies
+$`\partial(M \boxtimes H) = M \boxtimes F + M \boxtimes G` whenever the target idempotents fix the
+columns of {lean}`H`. -/
 theorem morphismDifferential_typeABoxTypeDMap_eq_add {F G H : Matrix Y Y' (A ⊗[R] B)}
     (hH : H * N'.idMorphism = H) (hFG : morphismDifferential N N' H = F + G) :
     morphismDifferential
@@ -307,10 +317,10 @@ theorem morphismDifferential_typeABoxTypeDMap_eq_add {F G H : Matrix Y Y' (A ⊗
   rw [morphismDifferential_typeABoxTypeDMap hB hK hMm hιA hidemB hιB hbM hH, hFG,
     typeABoxTypeDMap_add hB hK]
 
-/-- For a bounded module, the induced maps preserve composites up to homotopy.
-It suffices that `F` and `G` are cycles fixed on the right by their target idempotents.
-Then `∂K = (M ⊠ F) * (M ⊠ G) + M ⊠ (F * G)` for the homotopy
-`K` given by `TauCeti.TypeDStructure.typeABoxTypeDCompHomotopy`. -/
+/-- For a bounded module, the induced maps preserve composites up to homotopy. It suffices that
+{lean}`F` and {lean}`G` are cycles fixed on the right by their target idempotents. Then
+$`\partial K = (M \boxtimes F) \cdot (M \boxtimes G) + M \boxtimes (F \cdot G)` for the homotopy
+{lean}`K` given by {name}`TauCeti.TypeDStructure.typeABoxTypeDCompHomotopy`. -/
 theorem morphismDifferential_typeABoxTypeDCompHomotopy [DecidableEq Y'']
     {F : Matrix Y Y' (A ⊗[R] B)} {G : Matrix Y' Y'' (A ⊗[R] B)}
     (hF : F * N'.idMorphism = F) (hF' : morphismDifferential N N' F = 0)
@@ -330,11 +340,12 @@ theorem morphismDifferential_typeABoxTypeDCompHomotopy [DecidableEq Y'']
   exact (typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_act_eq_zero N N' N'' _
     (Mm.lTensor_act_eq_zero_of_le hB hK) hF' hG' φ).symm
 
-/-- **Homotopy invariance in the type `DD` structure.** For a bounded module and homomorphisms
-`F : N → N'` and `G : N' → N`, a homotopy `∂H = F * G + id` induces a homotopy
-`∂(K + M ⊠ H) = (M ⊠ F) * (M ⊠ G) + id`, with `K` the composite homotopy. The formula only
-requires right support for `F`, `G` and `H`. Applying it also to `G * F` transports a homotopy
-equivalence to a homotopy equivalence of type `D` structures over `B`. -/
+/-- *Homotopy invariance in the type $`DD` structure.* For a bounded module and homomorphisms
+$`F : N \to N'` and $`G : N' \to N`, a homotopy $`\partial H = F \cdot G + id` induces a homotopy
+$`\partial(K + M \boxtimes H) = (M \boxtimes F) \cdot (M \boxtimes G) + id`, with {lean}`K` the
+composite homotopy. The formula only requires right support for {lean}`F`, {lean}`G` and {lean}`H`.
+Applying it also to $`G \cdot F` transports a homotopy equivalence to a homotopy equivalence of type
+$`D` structures over {lean}`B`. -/
 theorem morphismDifferential_typeABoxTypeDCompHomotopy_add_typeABoxTypeDMap
     {F : Matrix Y Y' (A ⊗[R] B)} {G : Matrix Y' Y (A ⊗[R] B)} {H : Matrix Y Y (A ⊗[R] B)}
     (hF : F * N'.idMorphism = F) (hF' : morphismDifferential N N' F = 0) (hG : G * N.idMorphism = G)

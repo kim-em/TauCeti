@@ -6,58 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.TypeA.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quasi-isomorphism invariance of the box tensor product in the type `A` module
+# Quasi-isomorphism invariance of the box tensor product in the type $`A` module
 
-Let `(A, d)` be a differential algebra over a ring `R` of characteristic two, with idempotent
-cycles `ι s`, and let `N` be a type `D` structure over `A` whose coefficients strictly increase a
-height `h : X → ℕ` on its generators: `coeff x y ≠ 0` only when `h x < h y`. This file proves that
-the box tensor product `M ⊠ N` over the idempotents (`TauCeti.TypeDStructure.typeABoxTensor`), with
-strictly unital type `A` modules `M`, carries quasi-isomorphisms of type `A` modules to
-quasi-isomorphisms. A morphism `f : M → M'` of `A∞` modules is a *quasi-isomorphism* when its
-first component `f₁` induces a bijection between the homologies of the differentials `m₁` and
-`m'₁`. This is weaker than being a homotopy equivalence, under which
-`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded` gives the same conclusion for
-every bounded `N`. Quasi-isomorphism invariance is what lets `M ⊠ N` compute a derived tensor
-product: replacing the type `A` module by a quasi-isomorphic one does not change the homology.
+Let $`(A, d)` be a differential algebra over a ring $`R` of characteristic two, with idempotent
+cycles $`\iota s`, and let $`N` be a type $`D` structure over $`A` whose coefficients strictly
+increase a height $`h : X \to \mathbb{N}` on its generators: $`\operatorname{coeff}(x, y) \ne 0`
+only when $`h(x) < h(y)`. This file proves that the box tensor product $`M \boxtimes N` over the
+idempotents ({name}`TauCeti.TypeDStructure.typeABoxTensor`), with strictly unital type $`A` modules
+$`M`, carries quasi-isomorphisms of type $`A` modules to quasi-isomorphisms. A morphism
+$`f : M \to M'` of $`A_\infty` modules is a _quasi-isomorphism_ when its first component $`f_1`
+induces a bijection between the homologies of the differentials $`m_1` and $`m'_1`. This is weaker
+than being a homotopy equivalence, under which
+{name}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquivOfHomOfIsBounded` gives the same conclusion
+for every bounded $`N`. Quasi-isomorphism invariance is what lets $`M \boxtimes N` compute a derived
+tensor product: replacing the type $`A` module by a quasi-isomorphic one does not change the
+homology.
 
-* **Acyclicity.** If `m₁` is acyclic on `M`, then so is the box tensor differential of `M ⊠ N`
-  (`TauCeti.TypeDStructure.ker_le_range_typeABoxTensorDifferential`). The height filters `M ⊠ N`.
-  Where a row vector `φ` vanishes on the generators of height `< k`, the box tensor differential at
-  a generator `z` of height `k` is `m₁ (φ z)`: a longer path `x₀ → ⋯ → z` of nonzero coefficients
-  starts at a generator `x₀` of smaller height, where `φ` vanishes, and the operations of `M` are
-  linear in the module input. So a cycle vanishing below height `k` has components of height `k`
-  which are cycles of `m₁`, hence boundaries `m₁ p`. Since the idempotents are cycles,
-  `m₁ (m₂(p, ι s)) = m₂(m₁ p, ι s)`, and since `m₂(·, ι s)` is a projection for a strictly unital
-  module, `m₂(p, ι (idem z))` is a primitive lying in `M ⊠ N`. Subtracting its box tensor
-  differential leaves a cycle vanishing below height `k + 1`, and induction on `k` concludes.
-* **Quasi-isomorphism invariance.** If a strictly unital morphism `f` of strictly unital modules is
-  a quasi-isomorphism, then the induced map `T_f : M ⊠ N → M' ⊠ N`
-  (`TauCeti.TypeDStructure.typeABoxTensorMapOfHom`) induces a bijection on homology
-  (`TauCeti.TypeDStructure.homologyMap_typeABoxTensorMapOfHom_bijective`). The mapping cone of `f`
-  (`TauCeti.UngradedAInfinityRightModuleHom.cone`) is a strictly unital module whose `m₁` is the
-  mapping cone of `f₁`, acyclic since `f₁` is a quasi-isomorphism
-  (`LinearMap.ker_le_range_mappingCone_iff`). So its box tensor product with `N` is acyclic, and
-  that box tensor product is the mapping cone of `T_f`.
+* *Acyclicity.* If $`m_1` is acyclic on $`M`, then so is the box tensor differential of
+  $`M \boxtimes N` ({forward}`TauCeti.TypeDStructure.ker_le_range_typeABoxTensorDifferential`). The
+  height filters $`M \boxtimes N`. Where a row vector $`\varphi` vanishes on the generators of
+  height $`< k`, the box tensor differential at a generator $`z` of height $`k` is
+  $`m_1(\varphi(z))`: a longer path $`x_0 \to \cdots \to z` of nonzero coefficients starts at a
+  generator $`x_0` of smaller height, where $`\varphi` vanishes, and the operations of $`M` are
+  linear in the module input. So a cycle vanishing below height $`k` has components of height $`k`
+  which are cycles of $`m_1`, hence boundaries $`m_1 p`. Since the idempotents are cycles,
+  $`m_1 (m_2(p, \iota s)) = m_2(m_1 p, \iota s)`, and since $`m_2(\cdot, \iota s)` is a projection
+  for a strictly unital module, $`m_2(p, \iota(\operatorname{idem}(z)))` is a primitive lying in
+  $`M \boxtimes N`. Subtracting its box tensor differential leaves a cycle vanishing below height
+  $`k + 1`, and induction on $`k` concludes.
+* *Quasi-isomorphism invariance.* If a strictly unital morphism $`f` of strictly unital modules is a
+  quasi-isomorphism, then the induced map $`T_f : M \boxtimes N \to M' \boxtimes N`
+  ({name}`TauCeti.TypeDStructure.typeABoxTensorMapOfHom`) induces a bijection on homology
+  ({forward}`TauCeti.TypeDStructure.homologyMap_typeABoxTensorMapOfHom_bijective`). The mapping cone
+  of $`f` ({name}`TauCeti.UngradedAInfinityRightModuleHom.cone`) is a strictly unital module whose
+  $`m_1` is the mapping cone of $`f_1`, acyclic since $`f_1` is a quasi-isomorphism
+  ({name}`LinearMap.ker_le_range_mappingCone_iff`). So its box tensor product with $`N` is acyclic,
+  and that box tensor product is the mapping cone of $`T_f`.
 
 The corresponding statements for differential modules, whose box tensor product has no higher
-operations to account for, are `TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential` and
-`TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`. The height hypothesis bounds `N`, so
-that the box tensor differential is a finite sum whatever the higher operations of the modules.
+operations to account for, are
+{name (scope := "TauCeti.LowDimTopology.Bordered.QuasiIso")}`TauCeti.TypeDStructure.ker_le_range_boxTensorDifferential`
+and
+{name (scope := "TauCeti.LowDimTopology.Bordered.QuasiIso")}`TauCeti.TypeDStructure.homologyMap_boxTensorMap_bijective`.
+The height hypothesis bounds $`N`, so that the box tensor differential is a finite sum whatever the
+higher operations of the modules.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.ker_le_range_typeABoxTensorDifferential`: `M ⊠ N` is acyclic when `m₁`
-  is acyclic on `M`.
-* `TauCeti.TypeDStructure.homologyMap_typeABoxTensorMapOfHom_bijective`: `T_f` is a
-  quasi-isomorphism when `f` is.
+* {forward}`TauCeti.TypeDStructure.ker_le_range_typeABoxTensorDifferential`: $`M \boxtimes N` is
+  acyclic when $`m_1` is acyclic on $`M`.
+* {forward}`TauCeti.TypeDStructure.homologyMap_typeABoxTensorMapOfHom_bijective`: $`T_f` is a
+  quasi-isomorphism when $`f` is.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (strictly unital `A∞` modules, boundedness of type `D` structures, and the box tensor
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  (strictly unital $`A_\infty` modules, boundedness of type $`D` structures, and the box tensor
   product as a model of the derived tensor product).
 -/
 
@@ -76,8 +86,9 @@ variable {R A M M' : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M]
 
 /-! ### Acyclicity -/
 
-/-- Where a row vector `φ` vanishes on every generator below `z`, the `z`-component of its box
-tensor differential is `m₁ (φ z)`, since the coefficients increase the height. -/
+/-- Where a row vector {lean}`φ` vanishes on every generator below {lean}`z`, the
+{lean}`z`-component of its box tensor differential is $`m_1(\varphi(z))`, since the coefficients
+increase the height. -/
 private theorem typeABoxDifferential_apply_eq_act_zero (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y)
     {φ : X → M} {z : X} (hφ : ∀ x, h x < h z → φ x = 0) :
     N.typeABoxDifferential Mm φ z = Mm.act 0 ![] (φ z) := by
@@ -95,11 +106,11 @@ private theorem typeABoxDifferential_apply_eq_act_zero (hh : ∀ x y, N.coeff x 
     zero_add, ← (Equiv.funUnique (Fin 1) X).symm.sum_comp]
   simp [Subsingleton.elim (fun _ : Fin 0 => _) ![]]
 
-/-- **The inductive step.** A cycle of the box tensor differential in `M ⊠ N` which vanishes on
-the generators of height `< k` is a boundary, provided every generator has height `< k + n`. Its
-components of height `k` are cycles of `m₁`; subtracting the box tensor differential of their
-primitives, projected by the idempotents, leaves a cycle vanishing on the generators of height
-`< k + 1`. -/
+/-- *The inductive step.* A cycle of the box tensor differential in $`M \boxtimes N` which vanishes
+on the generators of height $`< k` is a boundary, provided every generator has height $`< k + n`.
+Its components of height {lean}`k` are cycles of $`m_1`; subtracting the box tensor differential of
+their primitives, projected by the idempotents, leaves a cycle vanishing on the generators of height
+$`< k + 1`. -/
 private theorem exists_typeABoxDifferential_eq [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (hMex : ker (Mm.act 0 ![]) ≤ range (Mm.act 0 ![]))
@@ -139,10 +150,10 @@ private theorem exists_typeABoxDifferential_eq [CharP R 2] (hMm : Mm.IsStrictlyU
         · rw [ite_eq_right hyk, map_zero, hφk y (by omega)]
     exact ⟨ψ₀ + ψ₁, add_mem hψ₀ hψ₁, by rw [map_add, hdψ₁, add_sub_cancel]⟩
 
-/-- **The box tensor product of a module with acyclic `m₁` is acyclic.** Over a ring of
-characteristic two, with idempotents that are cycles, let `M` be a strictly unital type `A` module
-whose differential `m₁` is acyclic, and let the coefficients of `N` strictly increase a height on
-its generators. Then every cycle of `M ⊠ N` is a boundary. -/
+/-- *The box tensor product of a module with acyclic $`m_1` is acyclic.* Over a ring of
+characteristic two, with idempotents that are cycles, let {lean}`M` be a strictly unital type
+{lean}`A` module whose differential $`m_1` is acyclic, and let the coefficients of {lean}`N`
+strictly increase a height on its generators. Then every cycle of $`M \boxtimes N` is a boundary. -/
 theorem ker_le_range_typeABoxTensorDifferential [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (hMex : ker (Mm.act 0 ![]) ≤ range (Mm.act 0 ![]))
@@ -159,11 +170,11 @@ theorem ker_le_range_typeABoxTensorDifferential [CharP R 2] (hMm : Mm.IsStrictly
 
 /-! ### Quasi-isomorphism invariance -/
 
-/-- **The box tensor product preserves quasi-isomorphisms of type `A` modules.** Over a ring of
-characteristic two, with idempotents that are cycles, let `f : M → M'` be a strictly unital
-morphism of strictly unital type `A` modules, and let the coefficients of `N` strictly increase a
-height on its generators. If `f₁` induces a bijection between the homologies of `m₁` and `m'₁`,
-then `T_f : M ⊠ N → M' ⊠ N` induces a bijection on homology. -/
+/-- *The box tensor product preserves quasi-isomorphisms of type {lean}`A` modules.* Over a ring of
+characteristic two, with idempotents that are cycles, let $`f : M \to M'` be a strictly unital
+morphism of strictly unital type {lean}`A` modules, and let the coefficients of {lean}`N` strictly
+increase a height on its generators. If $`f_1` induces a bijection between the homologies of $`m_1`
+and $`m'_1`, then $`T_f : M \boxtimes N \to M' \boxtimes N` induces a bijection on homology. -/
 theorem homologyMap_typeABoxTensorMapOfHom_bijective [CharP R 2] (hMm : Mm.IsStrictlyUnital ι)
     (hMm' : Mm'.IsStrictlyUnital ι) (hidem : ∀ s, IsIdempotentElem (ι s))
     (hι : ∀ s, d (ι s) = 0) {f : UngradedAInfinityRightModuleHom Mm Mm'}

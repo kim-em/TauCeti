@@ -10,71 +10,82 @@ public import TauCeti.Algebra.Homology.SquareZero.Cone
 public import TauCeti.LowDimTopology.Heegaard.CircleTimesSphere
 public import TauCeti.LowDimTopology.Heegaard.CoherentSigns
 public import TauCeti.LowDimTopology.Heegaard.Flavor.Signed.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral hat homology of `S¹ × S²` and its two orientation systems
+# The integral hat homology of $`S^1 \times S^2` and its two orientation systems
 
-The genus-one Heegaard diagram `TauCeti.HeegaardRegionSystem.circleTimesSphere 0` of `S¹ × S²`,
-with its basepoint in the annulus, has two generators `p₀` and `p₁`, and the hat differential
-counts the two bigons `B₁` and `B₂` from `p₀` to `p₁` and nothing else. Modulo two they cancel,
-and the hat complex is `𝔽₂²` with zero differential
-(`TauCeti.HeegaardRegionSystem.hatDifferential_circleTimesSphere_zero`). This file computes the
-integral hat complex, whose differential counts the bigons with signs.
+The genus-one Heegaard diagram {lean}`TauCeti.HeegaardRegionSystem.circleTimesSphere 0` of
+$`S^1 \times S^2`, with its basepoint in the annulus, has two generators $`p_0` and $`p_1`, and the
+hat differential counts the two bigons $`B_1` and $`B_2` from $`p_0` to $`p_1` and nothing else.
+Modulo two they cancel, and the hat complex is $`\mathbb{F}_2^2` with zero differential
+({name}`TauCeti.HeegaardRegionSystem.hatDifferential_circleTimesSphere_zero`). This file computes
+the integral hat complex, whose differential counts the bigons with signs.
 
-For signs `ε(x, y, D) ∈ ℤˣ` on domains, standing for the signs of the counted disks in an
-orientation system, the signed hat differential is
+For signs $`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains, standing for the signs of the counted
+disks in an orientation system, the signed hat differential is
 
-`∂ p₀ = (ε(B₁) + ε(B₂)) p₁`, `∂ p₁ = 0`
+$`\partial p_0 = (\varepsilon(B_1) + \varepsilon(B_2)) p_1`, $`\partial p_1 = 0`
 
-(`signedHatDifferential_circleTimesSphere_zero`), where `ε(Bᵢ)` is the sign of `Bᵢ` from `p₀`
-to `p₁`. It squares to zero for every `ε`. So everything depends on whether the two bigons carry
-opposite signs:
+({forward (full := TauCeti.HeegaardRegionSystem.signedHatDifferential_circleTimesSphere_zero)}`signedHatDifferential_circleTimesSphere_zero`),
+where $`\varepsilon(B_i)` is the sign of $`B_i` from $`p_0` to $`p_1`. It squares to zero for every
+$`\varepsilon`. So everything depends on whether the two bigons carry opposite signs:
 
-* if `ε(B₁) = -ε(B₂)`, the differential vanishes and the integral hat homology is `ℤ²`, the
-  classes of `p₀` and `p₁` (`circleTimesSphereSignedHatHomologyEquivProd`);
-* if `ε(B₁) = ε(B₂)`, then `∂ p₀ = ±2 p₁`, the cycles are the multiples of `p₁`, and the integral
-  hat homology is `ℤ / 2`, the class of `p₁`
-  (`circleTimesSphereSignedHatHomologyEquivZMod`).
+* if $`\varepsilon(B_1) = -\varepsilon(B_2)`, the differential vanishes and the integral hat
+  homology is $`\mathbb{Z}^2`, the classes of $`p_0` and $`p_1`
+  ({forward (full := TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivProd)}`circleTimesSphereSignedHatHomologyEquivProd`);
+* if $`\varepsilon(B_1) = \varepsilon(B_2)`, then $`\partial p_0 = \pm2 p_1`, the cycles are the
+  multiples of $`p_1`, and the integral hat homology is $`\mathbb{Z} / 2`, the class of $`p_1`
+  ({forward (full := TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivZMod)}`circleTimesSphereSignedHatHomologyEquivZMod`).
 
-**Orientation systems.** Changing the orientation system multiplies `ε` by a coherent sign system
-`s` (`TauCeti.HeegaardRegionSystem.CoherentSigns`), and up to changes of the orientations of the
-generators these are classified by their characters on the periodic domains
-(`TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryEquiv`). Here the periodic
-domains are the multiples of `P = B₁ - B₂`, so there are two classes, distinguished by the sign
-`s(P) = ±1`; this is `2^{b₁(S¹ × S²)} = 2`. As `B₁ = P + B₂`, coherence gives
-`s(B₁) = s(P) s(B₂)` (`CoherentSigns.sign_circleTimesSphere_single_one`), so the bigons carry
-opposite signs for `ε s` exactly when `s(P) = -ε(B₁) ε(B₂)`
-(`signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`). Both values occur
-(`exists_character_circleTimesSphere_eq`). Hence, whatever the reference signs `ε`, some coherent
-sign system gives the integral hat homology `ℤ²` and another gives `ℤ / 2`
-(`exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv`); by the criterion above, which
-of the two occurs depends only on the class of the sign system. Unlike its reduction modulo two,
-the integral hat homology depends on the orientation system. As for the signed hat
-differential in general, domains are counted in place of holomorphic disks, and the signs are not
-derived from orientations of moduli spaces.
+*Orientation systems.* Changing the orientation system multiplies $`\varepsilon` by a coherent sign
+system $`s` ({name}`TauCeti.HeegaardRegionSystem.CoherentSigns`), and up to changes of the
+orientations of the generators these are classified by their characters on the periodic domains
+({name}`TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryEquiv`). Here the periodic
+domains are the multiples of $`P = B_1 - B_2`, so there are two classes, distinguished by the sign
+$`s(P) = \pm1`; this is $`2^{b_1(S^1 \times S^2)} = 2`. As $`B_1 = P + B_2`, coherence gives
+$`s(B_1) = s(P) s(B_2)`
+({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.sign_circleTimesSphere_single_one)}`CoherentSigns.sign_circleTimesSphere_single_one`),
+so the bigons carry opposite signs for $`\varepsilon s` exactly when
+$`s(P) = -\varepsilon(B_1) \varepsilon(B_2)`
+({forward (full := TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff)}`signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`).
+Both values occur
+({forward (full := TauCeti.HeegaardRegionSystem.exists_character_circleTimesSphere_eq)}`exists_character_circleTimesSphere_eq`).
+Hence, whatever the reference signs $`\varepsilon`, some coherent sign system gives the integral hat
+homology $`\mathbb{Z}^2` and another gives $`\mathbb{Z} / 2`
+({forward (full := TauCeti.HeegaardRegionSystem.exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv)}`exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv`);
+by the criterion above, which of the two occurs depends only on the class of the sign system. Unlike
+its reduction modulo two, the integral hat homology depends on the orientation system. As for the
+signed hat differential in general, domains are counted in place of holomorphic disks, and the signs
+are not derived from orientations of moduli spaces.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.signedHatDifferential_circleTimesSphere_zero`: the signed hat
-  differential sends `c` to `c(p₀) (ε(B₁) + ε(B₂)) p₁`.
-* `TauCeti.HeegaardRegionSystem.signedHatDifferential_circleTimesSphere_zero_eq_zero_iff`: it
-  vanishes exactly when the two bigons carry opposite signs.
-* `TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivProd` and
-  `TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivZMod`: the integral hat
-  homology is `ℤ²` for opposite signs and `ℤ / 2` for equal signs.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.sign_circleTimesSphere_single_one`: a coherent sign
-  system gives `B₁` the sign of `B₂` times its character at `P = B₁ - B₂`.
-* `TauCeti.HeegaardRegionSystem.mul_sign_circleTimesSphere_single_one_eq_mul_iff`: the bigon signs
-  of `ε s` satisfy `(ε s)(B₁) = u (ε s)(B₂)` exactly when `s(P) = u ε(B₁) ε(B₂)`.
-* `TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`: the
-  signed hat differential of `ε s` vanishes exactly when `s(P) = -ε(B₁) ε(B₂)`.
-* `TauCeti.HeegaardRegionSystem.exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv`:
-  some coherent sign system gives the integral hat homology `ℤ²` and another gives `ℤ / 2`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential_circleTimesSphere_zero`: the signed
+  hat differential sends $`c` to $`c(p_0) (\varepsilon(B_1) + \varepsilon(B_2)) p_1`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential_circleTimesSphere_zero_eq_zero_iff`:
+  it vanishes exactly when the two bigons carry opposite signs.
+* {forward}`TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivProd` and
+  {forward}`TauCeti.HeegaardRegionSystem.circleTimesSphereSignedHatHomologyEquivZMod`: the integral
+  hat homology is $`\mathbb{Z}^2` for opposite signs and $`\mathbb{Z} / 2` for equal signs.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.sign_circleTimesSphere_single_one`: a
+  coherent sign system gives $`B_1` the sign of $`B_2` times its character at $`P = B_1 - B_2`.
+* {forward}`TauCeti.HeegaardRegionSystem.mul_sign_circleTimesSphere_single_one_eq_mul_iff`: the
+  bigon signs of $`\varepsilon s` satisfy $`(\varepsilon s)(B_1) = u (\varepsilon s)(B_2)` exactly
+  when $`s(P) = u \varepsilon(B_1) \varepsilon(B_2)`.
+* {forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`:
+  the signed hat differential of $`\varepsilon s` vanishes exactly when
+  $`s(P) = -\varepsilon(B_1) \varepsilon(B_2)`.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv`:
+  some coherent sign system gives the integral hat homology $`\mathbb{Z}^2` and another gives
+  $`\mathbb{Z} / 2`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §3 (coherent orientation systems
   and their equivalence classes).
 -/
@@ -87,8 +98,8 @@ namespace HeegaardRegionSystem
 
 variable (ε : (circleTimesSphere 0).Generator → (circleTimesSphere 0).Generator → (Fin 3 → ℤ) → ℤˣ)
 
-/-- With the basepoint in the annulus, the signed hat coefficient from `p₀` to `p₁` of the
-genus-one diagram of `S¹ × S²` is the sum of the signs of the two bigons. -/
+/-- With the basepoint in the annulus, the signed hat coefficient from $`p_0` to $`p_1` of the
+genus-one diagram of $`S^1 \times S^2` is the sum of the signs of the two bigons. -/
 theorem signedHatCoefficient_circleTimesSphere_zero_zero_one :
     (circleTimesSphere 0).signedHatCoefficient ε ![0, 1, 1] (circleTimesSphereGenerator 0 0)
         (circleTimesSphereGenerator 0 1) =
@@ -97,8 +108,8 @@ theorem signedHatCoefficient_circleTimesSphere_zero_zero_one :
   signedHatCoefficient_of_hatDomains_eq_pair hatDomains_circleTimesSphere_zero_zero_one
     (by simp [funext_iff, Fin.forall_fin_succ, Pi.single_apply])
 
-/-- The signed hat coefficients of the genus-one diagram of `S¹ × S²`: the sum of the signs of the
-two bigons from `p₀` to `p₁`, and `0` otherwise. -/
+/-- The signed hat coefficients of the genus-one diagram of $`S^1 \times S^2`: the sum of the signs
+of the two bigons from $`p_0` to $`p_1`, and $`0` otherwise. -/
 theorem signedHatCoefficient_circleTimesSphere_zero (a b : Fin 2) :
     (circleTimesSphere 0).signedHatCoefficient ε ![0, 1, 1] (circleTimesSphereGenerator 0 a)
         (circleTimesSphereGenerator 0 b) =
@@ -111,8 +122,9 @@ theorem signedHatCoefficient_circleTimesSphere_zero (a b : Fin 2) :
       signedHatCoefficient_eq_zero_of_hatDomains_eq_empty
         hatDomains_circleTimesSphere_zero_one_zero]
 
-/-- The signed hat differential of the genus-one diagram of `S¹ × S²` sends a chain `c` to
-`c(p₀) (ε(B₁) + ε(B₂)) p₁`, where `ε(Bᵢ)` is the sign of the bigon `Bᵢ` from `p₀` to `p₁`. -/
+/-- The signed hat differential of the genus-one diagram of $`S^1 \times S^2` sends a chain
+{lean}`c` to $`c(p_0) (\varepsilon(B_1) + \varepsilon(B_2)) p_1`, where $`\varepsilon(B_i)` is the
+sign of the bigon $`B_i` from $`p_0` to $`p_1`. -/
 theorem signedHatDifferential_circleTimesSphere_zero (c : (circleTimesSphere 0).Generator →₀ ℤ) :
     (circleTimesSphere 0).signedHatDifferential ε ![0, 1, 1] c =
       Finsupp.single (circleTimesSphereGenerator 0 1)
@@ -130,8 +142,8 @@ theorem signedHatDifferential_circleTimesSphere_zero (c : (circleTimesSphere 0).
   fin_cases b <;> simp [signedHatCoefficient_circleTimesSphere_zero,
     (circleTimesSphereGenerator_bijective 0).1.eq_iff]
 
-/-- The signed hat differential of the genus-one diagram of `S¹ × S²` squares to zero, whatever
-the signs. -/
+/-- The signed hat differential of the genus-one diagram of $`S^1 \times S^2` squares to zero,
+whatever the signs. -/
 theorem signedHatDifferential_circleTimesSphere_zero_comp_self :
     (circleTimesSphere 0).signedHatDifferential ε ![0, 1, 1] ∘ₗ
       (circleTimesSphere 0).signedHatDifferential ε ![0, 1, 1] = 0 := by
@@ -139,8 +151,8 @@ theorem signedHatDifferential_circleTimesSphere_zero_comp_self :
   have h := (circleTimesSphereGenerator_zero_ne_one 0).symm
   simp [signedHatDifferential_circleTimesSphere_zero, h]
 
-/-- The signed hat differential of the genus-one diagram of `S¹ × S²` vanishes exactly when the two
-bigons from `p₀` to `p₁` carry opposite signs. -/
+/-- The signed hat differential of the genus-one diagram of $`S^1 \times S^2` vanishes exactly when
+the two bigons from $`p_0` to $`p_1` carry opposite signs. -/
 theorem signedHatDifferential_circleTimesSphere_zero_eq_zero_iff :
     (circleTimesSphere 0).signedHatDifferential ε ![0, 1, 1] = 0 ↔
       ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
@@ -154,8 +166,8 @@ theorem signedHatDifferential_circleTimesSphere_zero_eq_zero_iff :
   · intro h
     exact LinearMap.ext fun c => by simp [signedHatDifferential_circleTimesSphere_zero, h]
 
-/-- The signed hat complex of the genus-one diagram of `S¹ × S²` is the cone of multiplication by
-`ε(B₁) + ε(B₂)` on `ℤ`. -/
+/-- The signed hat complex of the genus-one diagram of $`S^1 \times S^2` is the cone of
+multiplication by $`\varepsilon(B_1) + \varepsilon(B_2)` on $`\mathbb{Z}`. -/
 private theorem circleTimesSphereChainEquiv_comp_signedHatDifferential :
     (circleTimesSphereChainEquiv 0 ℤ ℤ).toLinearMap ∘ₗ
         (circleTimesSphere 0).signedHatDifferential ε ![0, 1, 1] =
@@ -169,8 +181,9 @@ private theorem circleTimesSphereChainEquiv_comp_signedHatDifferential :
   refine LinearMap.ext fun c => ?_
   simp [signedHatDifferential_circleTimesSphere_zero, h, mul_comm]
 
-/-- The integral hat homology of the genus-one diagram of `S¹ × S²` is the homology of the cone of
-multiplication by `ε(B₁) + ε(B₂)` on `ℤ`: its kernel times its cokernel. -/
+/-- The integral hat homology of the genus-one diagram of $`S^1 \times S^2` is the homology of the
+cone of multiplication by $`\varepsilon(B_1) + \varepsilon(B_2)` on $`\mathbb{Z}`: its kernel times
+its cokernel. -/
 private noncomputable def circleTimesSphereSignedHatHomologyEquivCone :
     (circleTimesSphere 0).signedHatHomology ε ![0, 1, 1]
         (signedHatDifferential_circleTimesSphere_zero_comp_self ε) ≃ₗ[ℤ]
@@ -189,10 +202,10 @@ private noncomputable def circleTimesSphereSignedHatHomologyEquivCone :
       (circleTimesSphereChainEquiv_comp_signedHatDifferential ε) ≪≫ₗ
     LinearMap.mappingConeZeroZeroHomologyEquiv _
 
-/-- **The integral hat homology of `S¹ × S²` for opposite signs.** If the two bigons of the
-genus-one diagram of `S¹ × S²` carry opposite signs, the signed hat differential vanishes and the
-integral hat homology is `ℤ²`: the class of a cycle `c` goes to `(c(p₀), c(p₁))`
-(`circleTimesSphereSignedHatHomologyEquivProd_mk`). -/
+/-- *The integral hat homology of $`S^1 \times S^2` for opposite signs.* If the two bigons of the
+genus-one diagram of $`S^1 \times S^2` carry opposite signs, the signed hat differential vanishes
+and the integral hat homology is $`\mathbb{Z}^2`: the class of a cycle $`c` goes to
+$`(c(p_0), c(p_1))` ({forward}`circleTimesSphereSignedHatHomologyEquivProd_mk`). -/
 noncomputable def circleTimesSphereSignedHatHomologyEquivProd
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
       -ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 2 1)) :
@@ -208,8 +221,8 @@ noncomputable def circleTimesSphereSignedHatHomologyEquivProd
       (LinearEquiv.ofEq _ ⊤ (by rw [hf, LinearMap.ker_zero]) ≪≫ₗ Submodule.topEquiv)
       (Submodule.quotEquivOfEqBot _ (by rw [hf, LinearMap.range_zero]))
 
-/-- For opposite signs, the class of a cycle `c` of the signed hat complex of `S¹ × S²` goes to
-`(c(p₀), c(p₁))`. -/
+/-- For opposite signs, the class of a cycle {lean}`c` of the signed hat complex of
+$`S^1 \times S^2` goes to $`(c(p_0), c(p_1))`. -/
 @[simp]
 theorem circleTimesSphereSignedHatHomologyEquivProd_mk
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
@@ -225,8 +238,8 @@ theorem circleTimesSphereSignedHatHomologyEquivProd_mk
     Submodule.topEquiv_apply]
   exact Prod.ext rfl (Submodule.quotEquivOfEqBot_apply_mk _ _ _)
 
-/-- If the two bigons of the genus-one diagram of `S¹ × S²` carry the same sign, then
-`ε(B₁) + ε(B₂) = 2 ε(B₂)`. -/
+/-- If the two bigons of the genus-one diagram of $`S^1 \times S^2` carry the same sign, then
+$`\varepsilon(B_1) + \varepsilon(B_2) = 2 \varepsilon(B_2)`. -/
 private theorem add_eq_two_mul_circleTimesSphere_of_eq
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
       ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 2 1)) :
@@ -235,8 +248,9 @@ private theorem add_eq_two_mul_circleTimesSphere_of_eq
       2 * ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 2 1) := by
   rw [h, two_mul]
 
-/-- If the two bigons of the genus-one diagram of `S¹ × S²` carry the same sign, the multiples of
-`ε(B₁) + ε(B₂) = 2 ε(B₂)` are the even integers, as `ε(B₂)` is a unit. -/
+/-- If the two bigons of the genus-one diagram of $`S^1 \times S^2` carry the same sign, the
+multiples of $`\varepsilon(B_1) + \varepsilon(B_2) = 2 \varepsilon(B_2)` are the even integers, as
+$`\varepsilon(B_2)` is a unit. -/
 private theorem range_toLinearMap_circleTimesSphere_of_eq
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
       ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 2 1)) :
@@ -251,10 +265,10 @@ private theorem range_toLinearMap_circleTimesSphere_of_eq
   ext a
   simp [Ideal.mem_span_singleton', mul_comm]
 
-/-- **The integral hat homology of `S¹ × S²` for equal signs.** If the two bigons of the genus-one
-diagram of `S¹ × S²` carry the same sign, then `∂ p₀ = ±2 p₁`, and the integral hat homology is
-`ℤ / 2`: the class of a cycle `c` goes to `c(p₁)` modulo two
-(`circleTimesSphereSignedHatHomologyEquivZMod_mk`). -/
+/-- *The integral hat homology of $`S^1 \times S^2` for equal signs.* If the two bigons of the
+genus-one diagram of $`S^1 \times S^2` carry the same sign, then $`\partial p_0 = \pm2 p_1`, and the
+integral hat homology is $`\mathbb{Z} / 2`: the class of a cycle $`c` goes to $`c(p_1)` modulo two
+({forward}`circleTimesSphereSignedHatHomologyEquivZMod_mk`). -/
 noncomputable def circleTimesSphereSignedHatHomologyEquivZMod
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
       ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 2 1)) :
@@ -269,8 +283,8 @@ noncomputable def circleTimesSphereSignedHatHomologyEquivZMod
         (Int.quotientSpanNatEquivZMod 2).toAddEquiv.toIntLinearEquiv) ≪≫ₗ
     LinearEquiv.uniqueProd
 
-/-- For equal signs, the class of a cycle `c` of the signed hat complex of `S¹ × S²` goes to
-`c(p₁)` modulo two. -/
+/-- For equal signs, the class of a cycle {lean}`c` of the signed hat complex of $`S^1 \times S^2`
+goes to $`c(p_1)` modulo two. -/
 @[simp]
 theorem circleTimesSphereSignedHatHomologyEquivZMod_mk
     (h : ε (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
@@ -288,8 +302,9 @@ theorem circleTimesSphereSignedHatHomologyEquivZMod_mk
 
 /-! ### Orientation systems -/
 
-/-- A coherent sign system on the genus-one diagram of `S¹ × S²` gives the bigon `B₁` the sign of
-the bigon `B₂` times its character at the periodic domain `P = B₁ - B₂`, since `B₁ = P + B₂`. -/
+/-- A coherent sign system on the genus-one diagram of $`S^1 \times S^2` gives the bigon $`B_1` the
+sign of the bigon $`B_2` times its character at the periodic domain $`P = B_1 - B_2`, since
+$`B_1 = P + B_2`. -/
 theorem CoherentSigns.sign_circleTimesSphere_single_one (s : (circleTimesSphere 0).CoherentSigns) :
     s.sign (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1) (Pi.single 1 1) =
       CoherentSigns.character (circleTimesSphereGenerator 0 0) s circleTimesSpherePeriodicDomain *
@@ -302,10 +317,11 @@ theorem CoherentSigns.sign_circleTimesSphere_single_one (s : (circleTimesSphere 
     (isDomainBetween_circleTimesSphere_single_two 0) (fun _ => by simp)
   rw [CoherentSigns.character_apply, ← h, coe_circleTimesSpherePeriodicDomain, sub_add_cancel]
 
-/-- For a coherent sign system `s` on the genus-one diagram of `S¹ × S²`, the signs of the
-bigons for `ε s` satisfy `(ε s)(B₁) = u (ε s)(B₂)` exactly when the character of `s` at the
-periodic domain `P = B₁ - B₂` is `u ε(B₁) ε(B₂)`: by coherence `s(B₁) = s(P) s(B₂)`, and every
-unit of `ℤ` is its own inverse. -/
+/-- For a coherent sign system {lean}`s` on the genus-one diagram of $`S^1 \times S^2`, the signs of
+the bigons for $`\varepsilon s` satisfy $`(\varepsilon s)(B_1) = u (\varepsilon s)(B_2)` exactly
+when the character of {lean}`s` at the periodic domain $`P = B_1 - B_2` is
+$`u \varepsilon(B_1) \varepsilon(B_2)`: by coherence $`s(B_1) = s(P) s(B_2)`, and every unit of
+$`\mathbb{Z}` is its own inverse. -/
 theorem mul_sign_circleTimesSphere_single_one_eq_mul_iff (s : (circleTimesSphere 0).CoherentSigns)
     (u : ℤˣ) :
     (ε * s.sign) (circleTimesSphereGenerator 0 0) (circleTimesSphereGenerator 0 1)
@@ -328,9 +344,10 @@ theorem mul_sign_circleTimesSphere_single_one_eq_mul_iff (s : (circleTimesSphere
       grind
     _ ↔ c = u * a * b := mul_right_inj a
 
-/-- **The signs of the bigons under a change of orientation system.** For a coherent sign system
-`s` on the genus-one diagram of `S¹ × S²`, the signed hat differential of `ε s` vanishes exactly
-when the character of `s` at the periodic domain `P = B₁ - B₂` is `-ε(B₁) ε(B₂)`. -/
+/-- *The signs of the bigons under a change of orientation system.* For a coherent sign system
+{lean}`s` on the genus-one diagram of $`S^1 \times S^2`, the signed hat differential of
+$`\varepsilon s` vanishes exactly when the character of {lean}`s` at the periodic domain
+$`P = B_1 - B_2` is $`-\varepsilon(B_1) \varepsilon(B_2)`. -/
 theorem signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff
     (s : (circleTimesSphere 0).CoherentSigns) :
     (circleTimesSphere 0).signedHatDifferential (ε * s.sign) ![0, 1, 1] = 0 ↔
@@ -341,8 +358,8 @@ theorem signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff
   rw [signedHatDifferential_circleTimesSphere_zero_eq_zero_iff, ← neg_one_mul,
     mul_sign_circleTimesSphere_single_one_eq_mul_iff, mul_assoc, neg_one_mul]
 
-/-- Every sign is the value at the periodic domain `B₁ - B₂` of the character of a coherent sign
-system on the genus-one diagram of `S¹ × S²`: the two classes of coherent sign systems both
+/-- Every sign is the value at the periodic domain $`B_1 - B_2` of the character of a coherent sign
+system on the genus-one diagram of $`S^1 \times S^2`: the two classes of coherent sign systems both
 occur. -/
 theorem exists_character_circleTimesSphere_eq (u : ℤˣ) :
     ∃ s : (circleTimesSphere 0).CoherentSigns,
@@ -356,11 +373,11 @@ theorem exists_character_circleTimesSphere_eq (u : ℤˣ) :
   obtain ⟨s, hs⟩ := CoherentSigns.character_surjective (circleTimesSphereGenerator 0 0) ψ
   exact ⟨s, by simp [hs, ψ]⟩
 
-/-- **The integral hat homology of `S¹ × S²` depends on the orientation system.** For every choice
-of reference signs `ε`, multiplying them by some coherent sign system gives the integral hat
-homology `ℤ²`, and by another gives `ℤ / 2`. Which of the two a sign system gives depends only on
-its character at `B₁ - B₂`, by
-`signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`. -/
+/-- *The integral hat homology of $`S^1 \times S^2` depends on the orientation system.* For every
+choice of reference signs {lean}`ε`, multiplying them by some coherent sign system gives the
+integral hat homology $`\mathbb{Z}^2`, and by another gives $`\mathbb{Z} / 2`. Which of the two a
+sign system gives depends only on its character at $`B_1 - B_2`, by
+{name}`signedHatDifferential_mul_circleTimesSphere_zero_eq_zero_iff`. -/
 theorem exists_nonempty_signedHatHomology_mul_circleTimesSphere_equiv :
     (∃ s : (circleTimesSphere 0).CoherentSigns,
       Nonempty ((circleTimesSphere 0).signedHatHomology (ε * s.sign) ![0, 1, 1]

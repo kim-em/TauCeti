@@ -16,15 +16,17 @@ set_option doc.verso true
 This file introduces propositional formulas over an arbitrary type $`V` of variables, built from
 variables, the two constants and the connectives
 {forward (full := TauCeti.Propositional.PropForm.neg)}`neg`, {name}`and` and {name}`or`, together
-with their semantics under an assignment `τ : V → Bool`, their variables and subformulas, and the
-counts (size, number of subformulas, occurrences of atoms and of binary connectives) that measure
-the cost of translating a formula into conjunctive normal form.
+with their semantics under an assignment {forward_lean}`(τ : V → Bool)`, their variables and
+subformulas, and the counts (size, number of subformulas, occurrences of atoms and of binary
+connectives) that measure the cost of translating a formula into conjunctive normal form.
 
 The *negation normal form* pushes negations inwards by the De Morgan laws, removes double negations
 and replaces a negated constant by the other constant. It is computed by a map
 {forward_lean (ns := TauCeti.Propositional.PropForm.Equisatisfiable)}`PropForm.toNNF b` with a
-polarity `b : Bool`: `φ.toNNF true` is equivalent to $`\varphi` and `φ.toNNF false` to its negation,
-and the negation normal form of $`\varphi` is `φ.toNNF true`.
+polarity $`b : \mathrm{Bool}`: {forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF true` is
+equivalent to $`\varphi` and {forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF false` to
+its negation, and the negation normal form of $`\varphi` is
+{forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF true`.
 
 ## Main definitions
 
@@ -33,7 +35,7 @@ and the negation normal form of $`\varphi` is `φ.toNNF true`.
   assignment $`\tau`.
 * {forward_lean}`TauCeti.Propositional.PropForm.size φ`: the number of occurrences of constants and
   connectives.
-* `TauCeti.Propositional.PropForm.vars φ`, `TauCeti.Propositional.PropForm.subformulas φ`: the
+* $`\operatorname{vars}(\varphi)`, $`\operatorname{subformulas}(\varphi)`: the
   variables and the subformulas of $`\varphi`, as finite sets.
 * {forward}`TauCeti.Propositional.PropForm.Satisfiable`,
   {forward}`TauCeti.Propositional.PropForm.Equivalent`,
@@ -58,11 +60,14 @@ and the negation normal form of $`\varphi` is `φ.toNNF true`.
   where $`m` is the number of its distinct variables.
 * {forward}`TauCeti.Propositional.PropForm.subformulas_subset_of_mem`: a subformula of a subformula
   is a subformula; {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_neg_mem` and the four
-  lemmas {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_and_mem_left` (and `_right`,
-  and the {name}`or` versions) say that the set of subformulas is closed under taking immediate
-  subformulas.
-* {forward}`TauCeti.Propositional.PropForm.eval_toNNF`: `φ.toNNF b` evaluates to {name}`true`
-  exactly when $`\varphi` evaluates to $`b`.
+  lemmas {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_and_mem_left`,
+  {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_and_mem_right`,
+  {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_or_mem_left` and
+  {forward}`TauCeti.Propositional.PropForm.mem_subformulas_of_or_mem_right` say that the set of
+  subformulas is closed under taking immediate subformulas.
+* {forward}`TauCeti.Propositional.PropForm.eval_toNNF`:
+  {forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF b` evaluates to {name}`true` exactly
+  when $`\varphi` evaluates to $`b`.
 * {forward}`TauCeti.Propositional.PropForm.equivalent_nnf`,
   {forward}`TauCeti.Propositional.PropForm.isNNF_nnf`: the negation normal form of $`\varphi` is
   equivalent to $`\varphi` and is in negation normal form.
@@ -429,8 +434,8 @@ private theorem card_subformulas_sdiff_le (φ : PropForm V) :
     · exact (Finset.card_le_card (Finset.sdiff_subset_sdiff subset_rfl
         Finset.subset_union_right)).trans ihψ
 
-/-- A formula has at most `φ.size + m` subformulas, where $`m` is the number of its distinct
-variables. -/
+/-- A formula has at most {lean}`φ.size` $`+ m` subformulas, where $`m` is the number of its
+distinct variables. -/
 theorem card_subformulas_le (φ : PropForm V) :
     φ.subformulas.card ≤ φ.size + φ.vars.card :=
   Finset.card_le_card_sdiff_add_card.trans
@@ -440,9 +445,11 @@ end DecidableEq
 
 /-! ### Negation normal form -/
 
-/-- The *negation normal form at polarity $`b`*: `φ.toNNF true` is the negation normal form of
-$`\varphi` and `φ.toNNF false` that of {forward_lean}`neg φ`. Negations are pushed inwards by the De
-Morgan laws, double negations are removed and a negated constant becomes the other constant. -/
+/-- The *negation normal form at polarity $`b`*:
+{forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF true` is the negation normal form of
+$`\varphi` and {forward_lean}`(φ : TauCeti.Propositional.PropForm V).toNNF false` that of
+{forward_lean}`neg φ`. Negations are pushed inwards by the De Morgan laws, double negations are
+removed and a negated constant becomes the other constant. -/
 def toNNF : Bool → PropForm V → PropForm V
   | true, var v => var v
   | false, var v => neg (var v)

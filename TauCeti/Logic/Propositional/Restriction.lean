@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Propositional.Clause
 import Mathlib.Data.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Restriction and splitting of clausal formulas
 
@@ -26,8 +28,8 @@ variable {V : Type*} [DecidableEq V] {F : CNF V} {M : Clause V} {l : Literal V} 
 
 namespace CNF
 
-/-- Restrict a clausal formula by setting every literal in `M` to true. Keep the clauses
-disjoint from `M` and erase from each the negations of the literals in `M`. -/
+/-- Restrict a clausal formula by setting every literal in {lean}`M` to true. Keep the clauses
+disjoint from {lean}`M` and erase from each the negations of the literals in {lean}`M`. -/
 def restrict (F : CNF V) (M : Clause V) : CNF V :=
   (F.filter (Disjoint · M)).image (· \ M.image Literal.negate)
 
@@ -54,7 +56,8 @@ theorem restrict_union (F G : CNF V) (M : Clause V) :
 theorem restrict_mono {G : CNF V} (h : F ⊆ G) : F.restrict M ⊆ G.restrict M :=
   Finset.image_subset_image (Finset.filter_subset_filter _ h)
 
-/-- Setting `l` to true deletes the clauses containing it and erases its negation from the rest. -/
+/-- Setting {lean}`l` to true deletes the clauses containing it and erases its negation from the
+rest. -/
 theorem restrict_singleton (F : CNF V) (l : Literal V) :
     F.restrict {l} = (F.filter (l ∉ ·)).image (·.erase l.negate) := by
   simp [restrict, Finset.sdiff_singleton_eq_erase]
@@ -83,7 +86,7 @@ theorem vars_restrict_subset (F : CNF V) (M : Clause V) :
   obtain ⟨C, hC, _, rfl⟩ := mem_restrict.mp hD
   exact subset_vars_of_mem hC (Clause.vars_mono Finset.sdiff_subset hvD)
 
-/-- If the opposite polarity is absent, restricting by `l` simply deletes its clauses. -/
+/-- If the opposite polarity is absent, restricting by {lean}`l` simply deletes its clauses. -/
 theorem restrict_singleton_eq_filter (h : ∀ C ∈ F, l.negate ∉ C) :
     F.restrict {l} = F.filter (l ∉ ·) := by
   rw [restrict_singleton]
@@ -93,7 +96,7 @@ theorem restrict_singleton_eq_filter (h : ∀ C ∈ F, l.negate ∉ C) :
 
 end CNF
 
-/-- An assignment making every literal in `M` true models the restriction exactly when it
+/-- An assignment making every literal in {lean}`M` true models the restriction exactly when it
 models the original formula. -/
 @[simp]
 theorem models_restrict_iff (hM : ∀ k ∈ M, τ k.1 = k.2) :

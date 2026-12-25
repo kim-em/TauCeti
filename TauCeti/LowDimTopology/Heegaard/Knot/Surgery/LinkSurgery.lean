@@ -11,60 +11,68 @@ public import TauCeti.LowDimTopology.Heegaard.Knot.Surgery
 
 import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.Algebra.MvPolynomial.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The knot complexes `A_s` as generalized Floer complexes of a one-component link
+# The knot complexes $`A_s` as generalized Floer complexes of a one-component link
 
-Let `(Σ, α, β, w, z)` be a doubly pointed Heegaard diagram of a knot, with an Alexander grading
-`A`. The integer surgery formula of Ozsváth and Szabó uses the subcomplexes
-`A_s = C{max(i, j - s) ≤ 0}` of `CFK^∞` and the vertical and horizontal maps out of them
-(`TauCeti.LowDimTopology.Heegaard.Knot.Surgery`). The link surgery formula of Manolescu and Ozsváth
-uses instead the generalized Floer complexes `A⁻(H, s)`: free modules on the generators over a
-polynomial ring with one variable per link component, with vertical maps `x ↦ U^{a(x)} x`,
-horizontal maps `x ↦ U^{b(x)} x` and inclusions between them
-(`TauCeti.LowDimTopology.Heegaard.Knot.LinkSurgery`), where `a(x) = max(A(x) - s, 0)` and
-`b(x) = max(s - A(x), 0)`. This file proves that the two descriptions agree for a knot, viewed as a
-link with one component indexed by `Unit`, with one `w` and one `z`.
+Let $`(\Sigma, \alpha, \beta, w, z)` be a doubly pointed Heegaard diagram of a knot, with an
+Alexander grading $`A`. The integer surgery formula of Ozsváth and Szabó uses the subcomplexes
+$`A_s = C\{\max(i, j - s) \le 0\}` of $`CFK^\infty` and the vertical and horizontal maps out of them
+({module}`TauCeti.LowDimTopology.Heegaard.Knot.Surgery`). The link surgery formula of Manolescu and
+Ozsváth uses instead the generalized Floer complexes $`A^-(H, s)`: free modules on the generators
+over a polynomial ring with one variable per link component, with vertical maps
+$`x \mapsto U^{a(x)} x`, horizontal maps $`x \mapsto U^{b(x)} x` and inclusions between them
+({module}`TauCeti.LowDimTopology.Heegaard.Knot.LinkSurgery`), where $`a(x) = \max(A(x) - s, 0)` and
+$`b(x) = \max(s - A(x), 0)`. This file proves that the two descriptions agree for a knot, viewed as
+a link with one component indexed by {name}`Unit`, with one $`w` and one $`z`.
 
-The identification (`TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery`) sends the cell
-`[x, -a(x) - k, A(x) - a(x) - k]` of `A_s` to `U^k x`
-(`coeff_knotSurgeryEquivLinkSurgery_apply`). Every cell `[x, i, j]` of `A_s` has this form, because
-`j - i = A(x)`, `i ≤ 0` and `j ≤ s` give `i ≤ -a(x)`. Writing `ι` for the identification of
-`𝔽₂[U]` with the polynomials `MvPolynomial Unit 𝔽₂` in the variable of the single component, applied
-to every coefficient of a chain:
+The identification ({forward}`TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery`) sends the
+cell $`[x, -a(x) - k, A(x) - a(x) - k]` of $`A_s` to $`U^k x`
+({forward (full := TauCeti.HeegaardRegionSystem.coeff_knotSurgeryEquivLinkSurgery_apply)}`coeff_knotSurgeryEquivLinkSurgery_apply`).
+Every cell $`[x, i, j]` of $`A_s` has this form, because $`j - i = A(x)`, $`i \le 0` and $`j \le s`
+give $`i \le -a(x)`. Writing $`\iota` for the identification of $`\mathbb{F}_2[U]` with the
+polynomials $`\operatorname{MvPolynomial}(\operatorname{Unit}, \mathbb{F}_2)` in the variable of the
+single component, applied to every coefficient of a chain:
 
-* the vertical map of `A⁻(H, s)` after the identification is the vertical map `v_s` followed by `ι`
-  (`linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery`);
-* the horizontal map of `A⁻(H, s)` after the identification is the horizontal map of `A_s` to the
-  chains of `CF⁻` of the diagram pointed at `z`, followed by `ι`
-  (`linkSurgeryVerticalMap_neg_knotSurgeryEquivLinkSurgery`);
-* the identification intertwines the differential of `CFK^∞` restricted to `A_s` with the
-  differential of `A⁻(H, s)` (`knotSurgeryEquivLinkSurgery_restrict_knotInfinityDifferential`);
-* for `s ≤ s'` it carries the inclusion `A_s ⊆ A_{s'}` to the inclusion of `A⁻(H, s)` into
-  `A⁻(H, s')` (`knotSurgeryEquivLinkSurgery_inclusion`).
+* the vertical map of $`A^-(H, s)` after the identification is the vertical map $`v_s` followed by
+  $`\iota`
+  ({forward (full := TauCeti.HeegaardRegionSystem.linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery)}`linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery`);
+* the horizontal map of $`A^-(H, s)` after the identification is the horizontal map of $`A_s` to the
+  chains of $`CF^-` of the diagram pointed at $`z`, followed by $`\iota`
+  ({forward (full := TauCeti.HeegaardRegionSystem.linkSurgeryVerticalMap_neg_knotSurgeryEquivLinkSurgery)}`linkSurgeryVerticalMap_neg_knotSurgeryEquivLinkSurgery`);
+* the identification intertwines the differential of $`CFK^\infty` restricted to $`A_s` with the
+  differential of $`A^-(H, s)`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery_restrict_knotInfinityDifferential)}`knotSurgeryEquivLinkSurgery_restrict_knotInfinityDifferential`);
+* for $`s \le s'` it carries the inclusion $`A_s \subseteq A_{s'}` to the inclusion of $`A^-(H, s)`
+  into $`A^-(H, s')`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery_inclusion)}`knotSurgeryEquivLinkSurgery_inclusion`).
 
-The identification `ι` intertwines the minus differential of the diagram pointed at one basepoint
-with the full differential evaluated at the variable of that basepoint
-(`mapRange_uniqueAlgEquiv_symm_minusDifferential_withBasepoints`). So the maps `v_s` and `h_s`
-of the knot surgery mapping cone, up to the homotopy equivalence of `CF⁻` that follows the
-horizontal map, are the maps of the link surgery hypercube of a one-component link.
+The identification $`\iota` intertwines the minus differential of the diagram pointed at one
+basepoint with the full differential evaluated at the variable of that basepoint
+({forward (full := TauCeti.HeegaardRegionSystem.mapRange_uniqueAlgEquiv_symm_minusDifferential_withBasepoints)}`mapRange_uniqueAlgEquiv_symm_minusDifferential_withBasepoints`).
+So the maps $`v_s` and $`h_s` of the knot surgery mapping cone, up to the homotopy equivalence of
+$`CF^-` that follows the horizontal map, are the maps of the link surgery hypercube of a
+one-component link.
 
-As for the other differentials of `TauCeti.HeegaardRegionSystem`, these are counts of domains rather
-than of holomorphic disks, and `∂ ∘ ∂ = 0` is not proved here.
+As for the other differentials of {name}`TauCeti.HeegaardRegionSystem`, these are counts of domains
+rather than of holomorphic disks, and $`\partial \circ \partial = 0` is not proved here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery`: the identification of `A_s` with the
-  chains of the generalized Floer complex `A⁻(H, s)` of the knot.
+* {forward}`TauCeti.HeegaardRegionSystem.knotSurgeryEquivLinkSurgery`: the identification of $`A_s`
+  with the chains of the generalized Floer complex $`A^-(H, s)` of the knot.
 
 ## References
 
-* C. Manolescu and P. Ozsváth, *Heegaard Floer homology and integer surgeries on links*,
-  [arXiv:1011.1317](https://arxiv.org/abs/1011.1317), §4 (the complexes `A⁻(H, s)`, and for a knot
-  their description as the subcomplexes `A⁻_s = C{max(i, j - s) ≤ 0}` of `CFK^∞`).
-* P. Ozsváth and Z. Szabó, *Knot Floer homology and integer surgeries*, Algebr. Geom. Topol. **8**
-  (2008), [arXiv:math/0410300](https://arxiv.org/abs/math/0410300) (the complexes `A_s` and the
-  maps `v_s` and `h_s`).
+* C. Manolescu and P. Ozsváth, _Heegaard Floer homology and integer surgeries on links_,
+  [arXiv:1011.1317](https://arxiv.org/abs/1011.1317), §4 (the complexes $`A^-(H, s)`, and for a knot
+  their description as the subcomplexes $`A^-_s = C\{\max(i, j - s) \le 0\}` of $`CFK^\infty`).
+* P. Ozsváth and Z. Szabó, _Knot Floer homology and integer surgeries_, Algebr. Geom. Topol. *8*
+  (2008), [arXiv:math/0410300](https://arxiv.org/abs/math/0410300) (the complexes $`A_s` and the
+  maps $`v_s` and $`h_s`).
 -/
 
 public section
@@ -82,14 +90,14 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Polynomial
 
-/-- For a single component, `U^{a(x)}` is `U ^ max(A(x) - s, 0)`. -/
+/-- For a single component, $`U^{a(x)}` is $`U^{\max(A(x) - s, 0)}`. -/
 private theorem linkSurgeryShift_unit (x : H.Generator) :
     H.linkSurgeryShift (fun _ : Unit => A) (fun _ => s) x =
       MvPolynomial.X () ^ (A x - s).toNat := by
   rw [linkSurgeryShift_def, Fintype.prod_unique]
 
-/-- For a single component, the image of the vertical map of `A⁻(H, s)` corresponds to the level
-`F_s` of the Alexander filtration of `CF⁻`. -/
+/-- For a single component, the image of the vertical map of $`A^-(H, s)` corresponds to the level
+$`F_s` of the Alexander filtration of $`CF^-`. -/
 private theorem mem_range_linkSurgeryVerticalMap_unit_iff
     {d : H.Generator →₀ MvPolynomial Unit (ZMod 2)} :
     d ∈ LinearMap.range (H.linkSurgeryVerticalMap (fun _ : Unit => A) (fun _ => s)) ↔
@@ -110,8 +118,9 @@ end Polynomial
 
 section Equiv
 
-/-- The vertical map `v_s` followed by the identification of `𝔽₂[U]` with `MvPolynomial Unit 𝔽₂`
-and the vertical map of `A⁻(H, s)` have the same image. -/
+/-- The vertical map $`v_s` followed by the identification of $`\mathbb{F}_2[U]` with
+$`\operatorname{MvPolynomial}(\operatorname{Unit}, \mathbb{F}_2)` and the vertical map of
+$`A^-(H, s)` have the same image. -/
 private theorem range_mapRange_comp_knotSurgeryVerticalMap (A : H.Generator → ℤ) (s : ℤ) :
     LinearMap.range ((Finsupp.mapRange.linearEquiv
         (MvPolynomial.uniqueAlgEquiv (ZMod 2) Unit).symm.toLinearEquiv).toLinearMap ∘ₗ
@@ -123,12 +132,12 @@ private theorem range_mapRange_comp_knotSurgeryVerticalMap (A : H.Generator → 
   simpa using mem_range_linkSurgeryVerticalMap_unit_iff.symm
 
 variable (H) in
-/-- The identification of the subcomplex `A_s = C{max(i, j - s) ≤ 0}` of `CFK^∞` with the chains of
-the generalized Floer complex `A⁻(H, s)` of the knot, viewed as a link with one component: the cell
-`[x, -a(x) - k, A(x) - a(x) - k]`, with `a(x) = max(A(x) - s, 0)`, goes to `U^k x`
-(`TauCeti.HeegaardRegionSystem.coeff_knotSurgeryEquivLinkSurgery_apply`). It is characterized by
-the vertical map of `A⁻(H, s)` after it being `v_s`
-(`TauCeti.HeegaardRegionSystem.linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery`). -/
+/-- The identification of the subcomplex $`A_s = C\{\max(i, j - s) \le 0\}` of $`CFK^\infty` with
+the chains of the generalized Floer complex $`A^-(H, s)` of the knot, viewed as a link with one
+component: the cell $`[x, -a(x) - k, A(x) - a(x) - k]`, with $`a(x) = \max(A(x) - s, 0)`, goes to
+$`U^k x` ({forward}`TauCeti.HeegaardRegionSystem.coeff_knotSurgeryEquivLinkSurgery_apply`). It is
+characterized by the vertical map of $`A^-(H, s)` after it being $`v_s`
+({forward}`TauCeti.HeegaardRegionSystem.linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery`). -/
 noncomputable def knotSurgeryEquivLinkSurgery (A : H.Generator → ℤ) (s : ℤ) :
     H.knotInfinitySurgerySubmodule A s ≃ₗ[ZMod 2] H.Generator →₀ MvPolynomial Unit (ZMod 2) :=
   (LinearEquiv.ofInjective ((Finsupp.mapRange.linearEquiv
@@ -144,9 +153,9 @@ noncomputable def knotSurgeryEquivLinkSurgery (A : H.Generator → ℤ) (s : ℤ
           rw [LinearMap.coe_restrictScalars]
           exact linkSurgeryVerticalMap_injective)).symm
 
-/-- **The identification intertwines the vertical maps.** The vertical map `x ↦ U^{a(x)} x` of
-`A⁻(H, s)` after the identification is the vertical map `v_s` of `A_s`, with its coefficients in
-`𝔽₂[U]` read in `MvPolynomial Unit 𝔽₂`. -/
+/-- *The identification intertwines the vertical maps.* The vertical map $`x \mapsto U^{a(x)} x` of
+$`A^-(H, s)` after the identification is the vertical map $`v_s` of $`A_s`, with its coefficients in
+$`\mathbb{F}_2[U]` read in $`\operatorname{MvPolynomial}(\operatorname{Unit}, \mathbb{F}_2)`. -/
 theorem linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery
     (c : H.knotInfinitySurgerySubmodule A s) :
     H.linkSurgeryVerticalMap (fun _ : Unit => A) (fun _ => s)
@@ -160,9 +169,9 @@ theorem linkSurgeryVerticalMap_knotSurgeryEquivLinkSurgery
     LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply]
   simp
 
-/-- The coefficient of `x` in the identification of `c` is the polynomial whose coefficient of
-`U^k` is the coefficient of `c` at the cell `[x, -a(x) - k, A(x) - a(x) - k]`, with
-`a(x) = max(A(x) - s, 0)`. -/
+/-- The coefficient of {lean}`x` in the identification of {lean}`c` is the polynomial whose
+coefficient of $`U^k` is the coefficient of {lean}`c` at the cell
+$`[x, -a(x) - k, A(x) - a(x) - k]`, with $`a(x) = \max(A(x) - s, 0)`. -/
 @[simp]
 theorem coeff_knotSurgeryEquivLinkSurgery_apply (c : H.knotInfinitySurgerySubmodule A s)
     (x : H.Generator) (k : ℕ) :
@@ -176,10 +185,11 @@ theorem coeff_knotSurgeryEquivLinkSurgery_apply (c : H.knotInfinitySurgerySubmod
     Finsupp.single_eq_same, coeff_knotSurgeryVerticalMap_apply] at h'
   simpa using h'
 
-/-- **The identification intertwines the horizontal maps.** The horizontal map `x ↦ U^{b(x)} x` of
-`A⁻(H, s)`, with `b(x) = max(s - A(x), 0)` (the vertical map for the grading `-A` and `-s`), after
-the identification is the horizontal map of `A_s` to the chains of `CF⁻` of the diagram pointed at
-`z`, with its coefficients read in `MvPolynomial Unit 𝔽₂`. -/
+/-- *The identification intertwines the horizontal maps.* The horizontal map $`x \mapsto U^{b(x)} x`
+of $`A^-(H, s)`, with $`b(x) = \max(s - A(x), 0)` (the vertical map for the grading $`-A` and
+$`-s`), after the identification is the horizontal map of $`A_s` to the chains of $`CF^-` of the
+diagram pointed at $`z`, with its coefficients read in
+$`\operatorname{MvPolynomial}(\operatorname{Unit}, \mathbb{F}_2)`. -/
 theorem linkSurgeryVerticalMap_neg_knotSurgeryEquivLinkSurgery
     (c : H.knotInfinitySurgerySubmodule A s) :
     H.linkSurgeryVerticalMap (-fun _ : Unit => A) (-fun _ => s)
@@ -204,10 +214,11 @@ section ChainMap
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The minus differential of a singly pointed diagram is a specialization of the full
-differential.** Reading the coefficients of chains in `MvPolynomial Unit 𝔽₂`, the minus
-differential of the diagram pointed at `w` alone is the full differential with the variable of `w`
-evaluated at the variable of the single component and the other variables at `1`. -/
+/-- *The minus differential of a singly pointed diagram is a specialization of the full
+differential.* Reading the coefficients of chains in
+$`\operatorname{MvPolynomial}(\operatorname{Unit}, \mathbb{F}_2)`, the minus differential of the
+diagram pointed at {lean}`w` alone is the full differential with the variable of {lean}`w` evaluated
+at the variable of the single component and the other variables at $`1`. -/
 theorem mapRange_uniqueAlgEquiv_symm_minusDifferential_withBasepoints [Fintype Basepoint]
     [DecidableEq Basepoint] (d : H.Generator →₀ (ZMod 2)[X]) :
     Finsupp.mapRange (MvPolynomial.uniqueAlgEquiv (ZMod 2) Unit).symm (map_zero _)
@@ -240,8 +251,8 @@ theorem mapRange_uniqueAlgEquiv_symm_minusDifferential_withBasepoints [Fintype B
       aevalFullDifferential_single_apply, map_mul, hc]
 
 omit [Fintype Point] [DecidableEq Region] [Fintype Region] in
-/-- For a single component with one `w` and one `z`, a knot Alexander grading is an Alexander
-multigrading. -/
+/-- For a single component with one {lean}`w` and one {lean}`z`, a knot Alexander grading is an
+Alexander multigrading. -/
 private theorem sub_eq_componentAlexanderMultiplicity_unit
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -249,10 +260,10 @@ private theorem sub_eq_componentAlexanderMultiplicity_unit
     A x - A y = H.componentAlexanderMultiplicity (fun _ : Unit => {w}) (fun _ => {z}) D q := by
   rw [componentAlexanderMultiplicity_apply, Finset.sum_singleton, Finset.sum_singleton, hA hD]
 
-/-- **The identification is a chain map.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the identification of `A_s`
-with `A⁻(H, s)` intertwines the differential of `CFK^∞` restricted to `A_s` with the differential of
-the generalized Floer complex of the knot. -/
+/-- *The identification is a chain map.* For an Alexander grading {lean}`A` with
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`, the identification of
+$`A_s` with $`A^-(H, s)` intertwines the differential of $`CFK^\infty` restricted to $`A_s` with the
+differential of the generalized Floer complex of the knot. -/
 theorem knotSurgeryEquivLinkSurgery_restrict_knotInfinityDifferential [Finite Basepoint]
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -276,8 +287,8 @@ theorem knotSurgeryEquivLinkSurgery_restrict_knotInfinityDifferential [Finite Ba
 
 end ChainMap
 
-/-- **The identification intertwines the inclusions.** For `s ≤ s'`, the identification carries
-the inclusion `A_s ⊆ A_{s'}` to the inclusion of `A⁻(H, s)` into `A⁻(H, s')`. -/
+/-- *The identification intertwines the inclusions.* For $`s \le s'`, the identification carries
+the inclusion $`A_s \subseteq A_{s'}` to the inclusion of $`A^-(H, s)` into $`A^-(H, s')`. -/
 theorem knotSurgeryEquivLinkSurgery_inclusion (h : s ≤ s')
     (c : H.knotInfinitySurgerySubmodule A s) :
     H.knotSurgeryEquivLinkSurgery A s'

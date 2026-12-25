@@ -10,76 +10,88 @@ public import TauCeti.LowDimTopology.Heegaard.Swap.Duality
 public import TauCeti.LowDimTopology.Heegaard.Swap.Summand
 import TauCeti.Algebra.Module.GradedModule.Polynomial
 import TauCeti.LowDimTopology.Heegaard.Flavor.GradedLongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tower of `HF⁺(-Y)` and the non-torsion degrees of `HF⁻(Y)`
+# The tower of $`\operatorname{HF}^+(-Y)` and the non-torsion degrees of $`\operatorname{HF}^-(Y)`
 
-Exchanging the `α`- and `β`-curves of a pointed Heegaard diagram of `Y` gives a diagram of `-Y`
-(`TauCeti.HeegaardRegionSystem.swap`), graded by the negated Maslov grading, whose complex `CF⁺` is
-the graded dual of the complex `CF⁻` of `Y` for the pairing
-`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`, which pairs degree `q` with degree `2 - q`
-(`TauCeti.LowDimTopology.Heegaard.Swap.Duality`). This file shows that the duality matches the
-tower of `HF⁺(-Y)` with the non-torsion part of `HF⁻(Y)`, `ε`-class by `ε`-class: for an `ε`-class
-`c` of `Y` and the corresponding class `c'` of `-Y`
-(`TauCeti.HeegaardRegionSystem.swapEpsilonClassEquiv`),
+Exchanging the $`\alpha`- and $`\beta`-curves of a pointed Heegaard diagram of $`Y` gives a diagram
+of $`-Y` ({name}`TauCeti.HeegaardRegionSystem.swap`), graded by the negated Maslov grading, whose
+complex $`\operatorname{CF}^+` is the graded dual of the complex $`\operatorname{CF}^-` of $`Y` for
+the pairing {name}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing`, which pairs degree $`q` with
+degree $`2 - q` ({module}`TauCeti.LowDimTopology.Heegaard.Swap.Duality`). This file shows that the
+duality matches the tower of $`\operatorname{HF}^+(-Y)` with the non-torsion part of
+$`\operatorname{HF}^-(Y)`, $`\varepsilon`-class by $`\varepsilon`-class: for an $`\varepsilon`-class
+$`c` of $`Y` and the corresponding class $`c'` of $`-Y`
+({name}`TauCeti.HeegaardRegionSystem.swapEpsilonClassEquiv`),
 
-`q` is a tower degree of `c'` exactly when `2 - q` is a non-torsion degree of `c`
+$`q` is a tower degree of $`c'` exactly when $`2 - q` is a non-torsion degree of $`c`
 
-(`TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_epsilonTowerDegrees_swap_iff`). In the rational
-homology sphere case, when `HF⁻(c)` has rank one, the bottoms of the two towers therefore add up to
-`4` (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_swap_of_finrank_eq_one`). In
-the conventions of Ozsváth and Szabó the correction term is `d = epsilonTowerBottom - 2`
-(`TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`), so this is the orientation law
-`d(-Y, s) = -d(Y, s)` (Ozsváth–Szabó, *Absolutely graded Floer homologies*, Proposition 4.2),
-for the gradings of `Y` and `-Y` related by negation.
+({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_epsilonTowerDegrees_swap_iff`). In the
+rational homology sphere case, when $`\operatorname{HF}^-(c)` has rank one, the bottoms of the two
+towers therefore add up to $`4`
+({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_swap_of_finrank_eq_one`).
+In the conventions of Ozsváth and Szabó the correction term is $`d` =
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2` ({module}`TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`), so this is the orientation
+law $`d(-Y, s) = -d(Y, s)` (Ozsváth–Szabó, _Absolutely graded Floer homologies_, Proposition 4.2),
+for the gradings of $`Y` and $`-Y` related by negation.
 
-**Boundaries in duality.** A chain of `CF⁺(-Y)` of degree `q` pairing to zero with every cycle of
-`CF⁻(Y)` of degree `2 - q` is a boundary, and symmetrically
-(`TauCeti.InternalGrading.mem_map_piece_of_forall_pairing_eq_zero_left` and `_right`). The pairing
-is also compatible with `U ^ k`, which is self-adjoint
-(`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`), and with the projections onto the
-summands of corresponding `ε`-classes
-(`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusEpsilonProjection`).
+*Boundaries in duality.* A chain of $`\operatorname{CF}^+(-Y)` of degree $`q` pairing to zero with
+every cycle of $`\operatorname{CF}^-(Y)` of degree $`2 - q` is a boundary, and symmetrically
+({name}`TauCeti.InternalGrading.mem_map_piece_of_forall_pairing_eq_zero_left` and its right-hand
+counterpart). The pairing is also compatible with $`U^k`, which is self-adjoint
+({name}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_X_pow_smul`), and with the projections
+onto the summands of corresponding $`\varepsilon`-classes
+({forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusEpsilonProjection`).
 
-* **A tower degree of `c'` gives a non-torsion degree of `c`.** Let `y ≠ 0` be a class of
-  `HF⁺(c')` of degree `q` in the image of `HF^∞`. Suppose every class of `HF⁻(c)` of degree `2 - q`
-  is `U`-torsion. For a cycle `w` of `CF⁻(Y)` of degree `2 - q`, the class of its projection `P w`
-  onto `c` is then killed by some `U ^ k`, so `U ^ k P w = ∂⁻ e`. As the image of `HF^∞` is
-  `U`-divisible, `y = U ^ k z` for a class `z` of `HF⁺(c')`, the class of a cycle `ζ` supported on
-  `c'`. So `⟨y, w⟩ = ⟨ζ, U ^ k w⟩ = ⟨ζ, U ^ k P w⟩ = ⟨ζ, ∂⁻ e⟩ = ⟨∂⁺ ζ, e⟩ = 0`, and the cycles
-  representing `y` are boundaries, a contradiction.
-* **A non-torsion degree of `c` gives a tower degree of `c'`.** Let `a` be a class of `HF⁻(c)` of
-  degree `2 - q` that no power of `U` kills, and take `M` so large that `q + 2 M - 1` exceeds every
-  degree of `HF⁻(-Y)`. If `U ^ M` killed `HF⁺(c')` in degree `q + 2 M`, the same computation would
-  make `U ^ M a` pair to zero with all of `HF⁺(-Y)` in degree `q + 2 M`, hence vanish. So some class
-  `z` of `HF⁺(c')` of degree `q + 2 M` has `U ^ M z ≠ 0`. Its image under the connecting map
-  `HF⁺ → HF⁻` has degree `q + 2 M - 1`, too large for `HF⁻(-Y)`, so it vanishes and `z` comes from
-  `HF^∞`; then so does `U ^ M z`, a nonzero class of `HF⁺(c')` of degree `q`.
+* *A tower degree of $`c'` gives a non-torsion degree of $`c`.* Let $`y \ne 0` be a class of
+  $`\operatorname{HF}^+(c')` of degree $`q` in the image of $`\operatorname{HF}^\infty`. Suppose
+  every class of $`\operatorname{HF}^-(c)` of degree $`2 - q` is $`U`-torsion. For a cycle $`w` of
+  $`\operatorname{CF}^-(Y)` of degree $`2 - q`, the class of its projection $`P(w)` onto $`c` is
+  then killed by some $`U^k`, so $`U^k P(w) = \partial^-(e)`. As the image of
+  $`\operatorname{HF}^\infty` is $`U`-divisible, $`y = U^k z` for a class $`z` of
+  $`\operatorname{HF}^+(c')`, the class of a cycle $`\zeta` supported on $`c'`. So
+  $`\langle y, w\rangle = \langle \zeta, U^k w\rangle = \langle \zeta, U^k P(w)\rangle = \langle \zeta, \partial^-(e)\rangle = \langle \partial^+(\zeta), e\rangle = 0`,
+  and the cycles representing $`y` are boundaries, a contradiction.
+* *A non-torsion degree of $`c` gives a tower degree of $`c'`.* Let $`a` be a class of
+  $`\operatorname{HF}^-(c)` of degree $`2 - q` that no power of $`U` kills, and take $`M` so large
+  that $`q + 2M - 1` exceeds every degree of $`\operatorname{HF}^-(-Y)`. If $`U^M` killed
+  $`\operatorname{HF}^+(c')` in degree $`q + 2M`, the same computation would make $`U^M a` pair to
+  zero with all of $`\operatorname{HF}^+(-Y)` in degree $`q + 2M`, hence vanish. So some class $`z`
+  of $`\operatorname{HF}^+(c')` of degree $`q + 2M` has $`U^M z \ne 0`. Its image under the
+  connecting map $`\operatorname{HF}^+ \to \operatorname{HF}^-` has degree $`q + 2M - 1`, too large
+  for $`\operatorname{HF}^-(-Y)`, so it vanishes and $`z` comes from $`\operatorname{HF}^\infty`;
+  then so does $`U^M z`, a nonzero class of $`\operatorname{HF}^+(c')` of degree $`q`.
 
-As throughout these files, the differentials count domains and `∂⁻ ∘ ∂⁻ = 0` is a hypothesis; the
-gradings are relative Maslov gradings, so the statements concern the gradings of `Y` and `-Y`
-related by negation, not their absolute normalizations.
+As throughout these files, the differentials count domains and $`\partial^- \circ \partial^- = 0` is
+a hypothesis; the gradings are relative Maslov gradings, so the statements concern the gradings of
+$`Y` and $`-Y` related by negation, not their absolute normalizations.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusEpsilonProjection`: the projections onto
-  the summands of corresponding `ε`-classes are adjoint.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_epsilonTowerDegrees_swap_iff`: the tower degrees
-  of `c'` in `HF⁺(-Y)` are `2` minus the non-torsion degrees of `c` in `HF⁻(Y)`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_swap_of_finrank_eq_one`: when
-  `HF⁻(c)` has rank one, the bottom of the tower of `c'` is `4` minus the bottom of the tower of
-  `c`.
+* {forward}`TauCeti.HeegaardRegionSystem.swapPlusMinusPairing_plusEpsilonProjection`: the
+  projections onto the summands of corresponding $`\varepsilon`-classes are adjoint.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.mem_epsilonTowerDegrees_swap_iff`: the
+  tower degrees of $`c'` in $`\operatorname{HF}^+(-Y)` are $`2` minus the non-torsion degrees of
+  $`c` in $`\operatorname{HF}^-(Y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_swap_of_finrank_eq_one`:
+  when $`\operatorname{HF}^-(c)` has rank one, the bottom of the tower of $`c'` is $`4` minus the
+  bottom of the tower of $`c`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
   [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4, Definition 4.1 and
   Proposition 4.2 (the correction term and its behaviour under orientation reversal).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §2 and Proposition 2.5 (the diagram
-  `(Σ, β, α, z)` of `-Y` and the duality between `HF⁺(-Y)` and `HF⁻(Y)`).
+  $`(\Sigma, \beta, \alpha, z)` of $`-Y` and the duality between $`\operatorname{HF}^+(-Y)` and
+  $`\operatorname{HF}^-(Y)`).
 -/
 
 public section
@@ -95,16 +107,17 @@ universe u v w
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   {H : HeegaardRegionSystem n Point Region Basepoint}
 
-/-! ### Adjointness of `U ^ k` and of the projections -/
+/-! ### Adjointness of $`U^k` and of the projections -/
 
 section Adjoint
 
 variable [DecidableEq H.EpsilonClass] [DecidableEq H.swap.EpsilonClass]
 
-/-- **The projections onto corresponding summands are adjoint.** Projecting a chain of `CF⁺(-Y)`
-onto the summand of the class `c'` of `-Y` corresponding to an `ε`-class `c` of `Y` is adjoint to
-projecting a chain of `CF⁻(Y)` onto the summand of `c`: the pairing is diagonal on the generators,
-and a generator lies in `c` exactly when it lies in `c'`. -/
+/-- *The projections onto corresponding summands are adjoint.* Projecting a chain of
+$`\operatorname{CF}^+(-Y)` onto the summand of the class $`c'` of $`-Y` corresponding to an
+$`\varepsilon`-class {lean}`c` of $`Y` is adjoint to projecting a chain of $`\operatorname{CF}^-(Y)`
+onto the summand of {lean}`c`: the pairing is diagonal on the generators, and a generator lies in
+{lean}`c` exactly when it lies in $`c'`. -/
 theorem swapPlusMinusPairing_plusEpsilonProjection (c : H.EpsilonClass)
     (v : (H.swap.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.swap.minusLattice (ZMod 2))
     (b : H.Generator →₀ (ZMod 2)[X]) :
@@ -119,8 +132,9 @@ theorem swapPlusMinusPairing_plusEpsilonProjection (c : H.EpsilonClass)
     rw [← swapEpsilonClassEquiv_epsilonClass, Equiv.apply_eq_iff_eq]
   by_cases hc : H.epsilonClass x = c <;> simp [hc, hx]
 
-/-- Moving `U ^ k` and the projection onto the summand of `c'` across the pairing:
-`⟨U ^ k P' v, b⟩ = ⟨v, U ^ k P b⟩`, where `P'` and `P` project onto the summands of `c'` and `c`. -/
+/-- Moving $`U^k` and the projection onto the summand of $`c'` across the pairing:
+$`\langle U^k P' v, b\rangle = \langle v, U^k P b\rangle`, where $`P'` and $`P` project onto the
+summands of $`c'` and {lean}`c`. -/
 private theorem swapPlusMinusPairing_X_pow_smul_plusEpsilonProjection (c : H.EpsilonClass) (k : ℕ)
     (v : (H.swap.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.swap.minusLattice (ZMod 2))
     (b : H.Generator →₀ (ZMod 2)[X]) :
@@ -139,10 +153,10 @@ section Boundary
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint]
   {χ : Region → ℤ} {gr : H.Generator → ℚ}
 
-/-- **Boundaries in duality.** For the negated grading on `-Y`, a chain of `CF⁺(-Y)` of degree `q`
-which pairs to zero with every cycle of `CF⁻(Y)` of degree `2 - q` is a boundary, and a chain of
-`CF⁻(Y)` of degree `2 - q` which pairs to zero with every cycle of `CF⁺(-Y)` of degree `q` is a
-boundary. -/
+/-- *Boundaries in duality.* For the negated grading on $`-Y`, a chain of $`\operatorname{CF}^+(-Y)`
+of degree {lean}`q` which pairs to zero with every cycle of $`\operatorname{CF}^-(Y)` of degree
+$`2 - q` is a boundary, and a chain of $`\operatorname{CF}^-(Y)` of degree $`2 - q` which pairs to
+zero with every cycle of $`\operatorname{CF}^+(-Y)` of degree {lean}`q` is a boundary. -/
 private theorem mem_range_differential_of_forall_swap (h : H.IsMaslovGrading χ gr) (q : ℚ) :
     (∀ v ∈ (H.swap.plusGrading (ZMod 2) fun x' => -gr (H.swapGeneratorEquiv.symm x')).piece q,
       (∀ w ∈ H.minusGradedPiece (ZMod 2) gr (2 - q), H.minusDifferential χ w = 0 →
@@ -179,7 +193,7 @@ private theorem mem_range_differential_of_forall_swap (h : H.IsMaslovGrading χ 
 
 end Boundary
 
-/-! ### The tower of `-Y` -/
+/-! ### The tower of $`-Y` -/
 
 namespace IsMaslovGrading
 
@@ -188,9 +202,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
   {χ : Region → ℤ} {gr : H.Generator → ℚ} {hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0}
   {c : H.EpsilonClass} {q : ℚ}
 
-/-- **A tower degree of `-Y` gives a non-torsion degree of `Y`.** If `q` is a tower degree of the
-class of `-Y` corresponding to `c`, then some class of `HF⁻(c)` of degree `2 - q` is killed by no
-power of `U`. -/
+/-- *A tower degree of $`-Y` gives a non-torsion degree of $`Y`.* If {lean}`q` is a tower degree of
+the class of $`-Y` corresponding to {lean}`c`, then some class of $`\operatorname{HF}^-(c)` of
+degree $`2 - q` is killed by no power of $`U`. -/
 theorem sub_mem_epsilonNonTorsionDegrees_of_mem_epsilonTowerDegrees_swap
     (h : H.IsMaslovGrading χ gr)
     (hq : q ∈ (isMaslovGrading_swap_iff.mpr h).epsilonTowerDegrees
@@ -246,10 +260,11 @@ theorem sub_mem_epsilonNonTorsionDegrees_of_mem_epsilonTowerDegrees_swap
       LinearMap.zero_apply]
   rw [hv', map_add, LinearMap.add_apply, hbd, hz, add_zero]
 
-/-- **The duality step towards the tower of `-Y`.** If `U ^ M` does not kill a class of `HF⁻(c)`
-of degree `2 - q`, then it does not kill some class of `HF⁺(c')` of degree `q + 2 M`: otherwise
-`U ^ M` times a cycle representing the class would pair to zero with every cycle of `CF⁺(-Y)` of
-degree `q + 2 M`, and so would be a boundary. -/
+/-- *The duality step towards the tower of $`-Y`.* If $`U^M` does not kill a class of
+$`\operatorname{HF}^-(c)` of degree $`2 - q`, then it does not kill some class of
+$`\operatorname{HF}^+(c')` of degree $`q + 2M`: otherwise $`U^M` times a cycle representing the
+class would pair to zero with every cycle of $`\operatorname{CF}^+(-Y)` of degree $`q + 2M`, and so
+would be a boundary. -/
 private theorem exists_X_pow_smul_ne_zero_swap (h : H.IsMaslovGrading χ gr) {M : ℕ}
     {a : H.minusHomology χ hd} (ha : a ∈ (h.minusHomologyGrading hd).piece (2 - q))
     (hac : a ∈ H.minusHomologySummand hd c) (hat : (X : (ZMod 2)[X]) ^ M • a ≠ 0) :
@@ -304,9 +319,9 @@ private theorem exists_X_pow_smul_ne_zero_swap (h : H.IsMaslovGrading χ gr) {M 
   rw [Submodule.coe_smul, ← hwc, ← swapPlusMinusPairing_X_pow_smul_plusEpsilonProjection, he2,
     swapPlusMinusPairing_plusDifferential, LinearMap.mem_ker.mp w.property, map_zero]
 
-/-- **A non-torsion degree of `Y` gives a tower degree of `-Y`.** If some class of `HF⁻(c)` of
-degree `2 - q` is killed by no power of `U`, then `q` is a tower degree of the class of `-Y`
-corresponding to `c`. -/
+/-- *A non-torsion degree of $`Y` gives a tower degree of $`-Y`.* If some class of
+$`\operatorname{HF}^-(c)` of degree $`2 - q` is killed by no power of $`U`, then {lean}`q` is a
+tower degree of the class of $`-Y` corresponding to {lean}`c`. -/
 theorem mem_epsilonTowerDegrees_swap_of_sub_mem_epsilonNonTorsionDegrees
     (h : H.IsMaslovGrading χ gr) (hq : 2 - q ∈ h.epsilonNonTorsionDegrees hd c) :
     q ∈ (isMaslovGrading_swap_iff.mpr h).epsilonTowerDegrees
@@ -326,10 +341,11 @@ theorem mem_epsilonTowerDegrees_swap_of_sub_mem_epsilonNonTorsionDegrees
     ⟨_, ?_, Submodule.smul_mem _ _ hzr, Submodule.smul_mem _ _ hzc, hz0⟩
   simpa using h'.X_pow_smul_mem_plusHomologyGrading_piece hz M
 
-/-- **The tower of `HF⁺(-Y)` is dual to the non-torsion part of `HF⁻(Y)`.** For an `ε`-class `c`
-of `Y` and the corresponding class `c'` of `-Y`, graded by the negated grading, `q` is the degree of
-a nonzero class of `HF⁺(c')` in the image of `HF^∞` exactly when `2 - q` is the degree of a class of
-`HF⁻(c)` killed by no power of `U`. -/
+/-- *The tower of $`\operatorname{HF}^+(-Y)` is dual to the non-torsion part of
+$`\operatorname{HF}^-(Y)`.* For an $`\varepsilon`-class {lean}`c` of $`Y` and the corresponding
+class $`c'` of $`-Y`, graded by the negated grading, {lean}`q` is the degree of a nonzero class of
+$`\operatorname{HF}^+(c')` in the image of $`\operatorname{HF}^\infty` exactly when $`2 - q` is the
+degree of a class of $`\operatorname{HF}^-(c)` killed by no power of $`U`. -/
 theorem mem_epsilonTowerDegrees_swap_iff (h : H.IsMaslovGrading χ gr) :
     q ∈ (isMaslovGrading_swap_iff.mpr h).epsilonTowerDegrees
         ((minusDifferential_swap_comp_self_eq_zero_iff χ).mpr hd) (H.swapEpsilonClassEquiv c) ↔
@@ -337,12 +353,14 @@ theorem mem_epsilonTowerDegrees_swap_iff (h : H.IsMaslovGrading χ gr) :
   ⟨h.sub_mem_epsilonNonTorsionDegrees_of_mem_epsilonTowerDegrees_swap,
     h.mem_epsilonTowerDegrees_swap_of_sub_mem_epsilonNonTorsionDegrees⟩
 
-/-- **Orientation reversal of the correction term.** If `HF⁻(c)` has rank one over `(ZMod 2)[U]`,
-as for a rational homology sphere, the bottom of the tower of the class of `-Y` corresponding to
-`c`, for the negated grading, is `4` minus the bottom of the tower of `c`. Since the correction term
-is `d = epsilonTowerBottom - 2` in the conventions of Ozsváth and Szabó, this gives
-`d(-Y, s) = -d(Y, s)` once the absolute gradings of `Y` and `-Y` are known to be related by
-negation, which is not proved here: the gradings are relative. -/
+/-- *Orientation reversal of the correction term.* If $`\operatorname{HF}^-(c)` has rank one over
+$`(\mathbb{Z}/2\mathbb{Z})[U]`, as for a rational homology sphere, the bottom of the tower of the
+class of $`-Y` corresponding to {lean}`c`, for the negated grading, is $`4` minus the bottom of the
+tower of {lean}`c`. Since the correction term is $`d` =
+{name (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`epsilonTowerBottom`
+$`- 2` in the conventions of Ozsváth and Szabó, this gives $`d(-Y, s) = -d(Y, s)` once the absolute
+gradings of $`Y` and $`-Y` are known to be related by negation, which is not proved here: the
+gradings are relative. -/
 theorem epsilonTowerBottom_swap_of_finrank_eq_one (h : H.IsMaslovGrading χ gr)
     (hc : Module.finrank (ZMod 2)[X] (H.minusHomologySummand hd c) = 1) :
     (isMaslovGrading_swap_iff.mpr h).epsilonTowerBottom

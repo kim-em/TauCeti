@@ -6,100 +6,115 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.TypeD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential module induced by a type `D` structure
+# The differential module induced by a type $`D` structure
 
-A type `D` structure `N` over a differential algebra `(A, d)` with ring of idempotents `I` induces
-the differential left `A`-module `A ⊠ N = A ⊗_I N`, with differential
-`∂ (a ⊗ x) = d a ⊗ x + ∑ y, a * coeff x y ⊗ y`. Lipshitz, Ozsváth and Thurston use this
-construction to compare type `D` structures with ordinary differential modules: the morphism
-complex of type `D` structures from `N` to `N'` is isomorphic to the complex of `A`-linear maps
-from `A ⊠ N` to `A ⊠ N'`, compatibly with composition and identities. So `N ↦ A ⊠ N` is a fully
-faithful functor from type `D` structures to differential left `A`-modules, and homomorphisms and
-homotopies of type `D` structures are exactly the chain maps and chain homotopies of the induced
-modules.
+A type $`D` structure $`N` over a differential algebra $`(A, d)` with ring of idempotents $`I`
+induces the differential left $`A`-module $`A \boxtimes N = A \otimes_I N`, with differential
+$`\partial (a \otimes x) = d(a) \otimes x + \sum_y a \cdot \operatorname{coeff}(x, y) \otimes y`.
+Lipshitz, Ozsváth and Thurston use this construction to compare type $`D` structures with ordinary
+differential modules: the morphism complex of type $`D` structures from $`N` to $`N'` is isomorphic
+to the complex of $`A`-linear maps from $`A \boxtimes N` to $`A \boxtimes N'`, compatibly with
+composition and identities. So $`N \mapsto A \boxtimes N` is a fully faithful functor from type $`D`
+structures to differential left $`A`-modules, and homomorphisms and homotopies of type $`D`
+structures are exactly the chain maps and chain homotopies of the induced modules.
 
-In the basis of generators `x : X` of `N`, `A ⊠ N` is the left `A`-submodule of row vectors
-`φ : X → A` with `φ x * ι (idem x) = φ x` (`TauCeti.TypeDStructure.inducedModule`); as an
-`R`-module it is the box tensor product `TauCeti.TypeDStructure.boxTensor` of the regular right
-module `A` with `N`. When the `ι s` are idempotents, it is spanned over `A` by the generators
-`1 ⊗ x`, the row vectors with `ι (idem x)` in position `x`
-(`TauCeti.TypeDStructure.generator`), and every row vector of the submodule is
-`φ = ∑ x, φ x • (1 ⊗ x)` (`TauCeti.TypeDStructure.sum_smul_generator`). The induced differential
-`TauCeti.TypeDStructure.inducedDifferential` is the box tensor differential, which needs the
-`ι s` to be cycles to preserve the submodule; it sends `1 ⊗ x` to the row `coeff x`
-(`TauCeti.TypeDStructure.coe_inducedDifferential_generator`).
+In the basis of generators $`x : X` of $`N`, $`A \boxtimes N` is the left $`A`-submodule of row
+vectors $`\varphi : X \to A` with $`\varphi(x) \cdot \iota(\operatorname{idem}(x)) = \varphi(x)`
+({forward}`TauCeti.TypeDStructure.inducedModule`); as an $`R`-module it is the box tensor product
+{name}`TauCeti.TypeDStructure.boxTensor` of the regular right module $`A` with $`N`. When the
+$`\iota s` are idempotents, it is spanned over $`A` by the generators $`1 \otimes x`, the row
+vectors with $`\iota(\operatorname{idem}(x))` in position $`x`
+({forward}`TauCeti.TypeDStructure.generator`), and every row vector of the submodule is
+$`\varphi = \sum_x \varphi(x) \cdot (1 \otimes x)`
+({forward}`TauCeti.TypeDStructure.sum_smul_generator`). The induced differential
+{forward}`TauCeti.TypeDStructure.inducedDifferential` is the box tensor differential, which needs
+the $`\iota s` to be cycles to preserve the submodule; it sends $`1 \otimes x` to the row
+$`\operatorname{coeff}(x)` ({forward}`TauCeti.TypeDStructure.coe_inducedDifferential_generator`).
 
-* **Morphisms.** A morphism `F` of type `D` structures, a matrix of coefficients, acts on row
-  vectors by `φ ↦ φ ⬝ F`, an `A`-linear map `A ⊠ N → A ⊠ N'`
-  (`TauCeti.TypeDStructure.inducedHom`). It sends `1 ⊗ x` to the row `F x`, and since an `A`-linear
-  map is determined by the images of the generators, every `A`-linear map arises from exactly one
-  morphism (`TauCeti.TypeDStructure.inducedHomEquiv`). Matrix products go to composites and the
-  identity morphism to the identity (`TauCeti.TypeDStructure.inducedHom_mul`,
-  `TauCeti.TypeDStructure.inducedHom_idMorphism`).
-* **Differentials.** Over a ring of characteristic two, the `A`-linear maps carry the differential
-  `∂ T = ∂' ∘ T + T ∘ ∂` (`TauCeti.TypeDStructure.inducedHomDifferential`), which squares to zero.
-  It is `A`-linear because `∂ (b • φ) = d b • φ + b • ∂ φ` and the two terms `d b • T φ`
-  cancel. Under `inducedHom` it is the morphism differential `∂F = d F + F * δ' + δ * F`
-  (`TauCeti.TypeDStructure.inducedHom_morphismDifferential`), and so is its inverse
-  (`TauCeti.TypeDStructure.inducedHomEquiv_symm_inducedHomDifferential`). Consequently `F` is a
-  homomorphism exactly when `φ ↦ φ ⬝ F` is a chain map
-  (`TauCeti.TypeDStructure.morphismDifferential_eq_zero_iff`), and `∂H = F + G` exactly when the
-  map of `H` is a chain homotopy between those of `F` and `G`
-  (`TauCeti.TypeDStructure.morphismDifferential_eq_add_iff`); every `A`-linear chain homotopy
-  between them is the map of a unique such `H`. In particular, in characteristic two,
-  `∂T = P * Q + id` makes the map of `T` a chain homotopy from `φ ↦ φ ⬝ P ⬝ Q` to the identity
-  (`TauCeti.TypeDStructure.inducedHom_comp_inducedHom_sub_id`). The differential of `A`-linear
-  maps also satisfies the Leibniz rule for composition
-  (`TauCeti.TypeDStructure.inducedHomDifferential_comp`), and the identity is a cycle
-  (`TauCeti.TypeDStructure.inducedHomDifferential_id`).
-* **Objects.** Conversely, let `D` be a differential of `A ⊠ N = A ⊗_I ⟨X⟩` satisfying the Leibniz
-  rule `D (b • φ) = d b • φ + b • D φ`. The difference of `D` and the entrywise differential `d`
-  is then `A`-linear, so it is `φ ↦ φ ⬝ δ` for a unique morphism `δ`, whose row at `x` is
-  `D (1 ⊗ x)`. Evaluating `D² = 0` at the generators `1 ⊗ x` gives the structure equation
-  `d δ + δ * δ = 0`. Hence `D` is the box tensor differential of the type `D` structure
-  `TauCeti.TypeDStructure.ofInducedDifferential`, the only one with the idempotents of `N`
-  (`TauCeti.TypeDStructure.existsUnique_idem_eq_and_boxDifferential_eq`,
-  `TauCeti.TypeDStructure.eq_ofInducedDifferential_iff`). When the induced differential of `N`
-  squares to zero, as it does over a ring of characteristic two, it gives back `N`
-  (`TauCeti.TypeDStructure.ofInducedDifferential_inducedDifferential`).
+* *Morphisms.* A morphism $`F` of type $`D` structures, a matrix of coefficients, acts on row
+  vectors by $`\varphi \mapsto \varphi \cdot F`, an $`A`-linear map
+  $`A \boxtimes N \to A \boxtimes N'` ({forward}`TauCeti.TypeDStructure.inducedHom`). It sends
+  $`1 \otimes x` to the row $`F(x)`, and since an $`A`-linear map is determined by the images of the
+  generators, every $`A`-linear map arises from exactly one morphism
+  ({forward}`TauCeti.TypeDStructure.inducedHomEquiv`). Matrix products go to composites and the
+  identity morphism to the identity ({forward}`TauCeti.TypeDStructure.inducedHom_mul`,
+  {forward}`TauCeti.TypeDStructure.inducedHom_idMorphism`).
+* *Differentials.* Over a ring of characteristic two, the $`A`-linear maps carry the differential
+  $`\partial T = \partial' \circ T + T \circ \partial`
+  ({forward}`TauCeti.TypeDStructure.inducedHomDifferential`), which squares to zero. It is
+  $`A`-linear because $`\partial (b \cdot \varphi) = d b \cdot \varphi + b \cdot \partial \varphi`
+  and the two terms $`d b \cdot T \varphi` cancel. Under
+  {forward (full := TauCeti.TypeDStructure.inducedHom)}`inducedHom` it is the morphism differential
+  $`\partial F = d(F) + F \cdot \delta' + \delta \cdot F`
+  ({forward}`TauCeti.TypeDStructure.inducedHom_morphismDifferential`), and so is its inverse
+  ({forward}`TauCeti.TypeDStructure.inducedHomEquiv_symm_inducedHomDifferential`). Consequently $`F`
+  is a homomorphism exactly when $`\varphi \mapsto \varphi \cdot F` is a chain map
+  ({forward}`TauCeti.TypeDStructure.morphismDifferential_eq_zero_iff`), and $`\partial H = F + G`
+  exactly when the map of $`H` is a chain homotopy between those of $`F` and $`G`
+  ({forward}`TauCeti.TypeDStructure.morphismDifferential_eq_add_iff`); every $`A`-linear chain
+  homotopy between them is the map of a unique such $`H`. In particular, in characteristic two,
+  $`\partial T = P \cdot Q + id` makes the map of $`T` a chain homotopy from
+  $`\varphi \mapsto \varphi \cdot P \cdot Q` to the identity
+  ({forward}`TauCeti.TypeDStructure.inducedHom_comp_inducedHom_sub_id`). The differential of
+  $`A`-linear maps also satisfies the Leibniz rule for composition
+  ({forward}`TauCeti.TypeDStructure.inducedHomDifferential_comp`), and the identity is a cycle
+  ({forward}`TauCeti.TypeDStructure.inducedHomDifferential_id`).
+* *Objects.* Conversely, let $`D` be a differential of
+  $`A \boxtimes N = A \otimes_I \langle X \rangle` satisfying the Leibniz rule
+  $`D (b \cdot \varphi) = d b \cdot \varphi + b \cdot D \varphi`. The difference of $`D` and the
+  entrywise differential $`d` is then $`A`-linear, so it is $`\varphi \mapsto \varphi \cdot \delta`
+  for a unique morphism $`\delta`, whose row at $`x` is $`D (1 \otimes x)`. Evaluating $`D^2 = 0` at
+  the generators $`1 \otimes x` gives the structure equation $`d(\delta) + \delta \cdot \delta = 0`.
+  Hence $`D` is the box tensor differential of the type $`D` structure
+  {forward}`TauCeti.TypeDStructure.ofInducedDifferential`, the only one with the idempotents of $`N`
+  ({forward}`TauCeti.TypeDStructure.existsUnique_idem_eq_and_boxDifferential_eq`,
+  {forward}`TauCeti.TypeDStructure.eq_ofInducedDifferential_iff`). When the induced differential of
+  $`N` squares to zero, as it does over a ring of characteristic two, it gives back $`N`
+  ({forward}`TauCeti.TypeDStructure.ofInducedDifferential_inducedDifferential`).
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.inducedModule`: the induced left `A`-module `A ⊠ N`.
-* `TauCeti.TypeDStructure.generator`: the generator `1 ⊗ x` of `A ⊠ N`.
-* `TauCeti.TypeDStructure.inducedDifferential`: the differential of `A ⊠ N`.
-* `TauCeti.TypeDStructure.inducedHom`: the `A`-linear map `φ ↦ φ ⬝ F` of a morphism `F`.
-* `TauCeti.TypeDStructure.inducedHomEquiv`: morphisms of type `D` structures are the `A`-linear
-  maps of the induced modules.
-* `TauCeti.TypeDStructure.inducedHomDifferential`: the differential of `A`-linear maps of induced
-  modules.
-* `TauCeti.TypeDStructure.ofInducedDifferential`: the type `D` structure of a Leibniz differential
-  of square zero on an induced module.
+* {forward}`TauCeti.TypeDStructure.inducedModule`: the induced left $`A`-module $`A \boxtimes N`.
+* {forward}`TauCeti.TypeDStructure.generator`: the generator $`1 \otimes x` of $`A \boxtimes N`.
+* {forward}`TauCeti.TypeDStructure.inducedDifferential`: the differential of $`A \boxtimes N`.
+* {forward}`TauCeti.TypeDStructure.inducedHom`: the $`A`-linear map
+  $`\varphi \mapsto \varphi \cdot F` of a morphism $`F`.
+* {forward}`TauCeti.TypeDStructure.inducedHomEquiv`: morphisms of type $`D` structures are the
+  $`A`-linear maps of the induced modules.
+* {forward}`TauCeti.TypeDStructure.inducedHomDifferential`: the differential of $`A`-linear maps of
+  induced modules.
+* {forward}`TauCeti.TypeDStructure.ofInducedDifferential`: the type $`D` structure of a Leibniz
+  differential of square zero on an induced module.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.inducedHom_morphismDifferential`,
-  `TauCeti.TypeDStructure.inducedHomEquiv_symm_inducedHomDifferential`: the morphism complex of
-  type `D` structures is isomorphic to the complex of `A`-linear maps of the induced modules.
-* `TauCeti.TypeDStructure.inducedHom_mul`, `TauCeti.TypeDStructure.inducedHom_idMorphism`: the
-  isomorphism respects composition and identities.
-* `TauCeti.TypeDStructure.morphismDifferential_eq_zero_iff`,
-  `TauCeti.TypeDStructure.morphismDifferential_eq_add_iff`: homomorphisms and homotopies of type
-  `D` structures are the chain maps and chain homotopies of the induced modules.
-* `TauCeti.TypeDStructure.inducedHomDifferential_comp`: the Leibniz rule for composition of
-  `A`-linear maps of induced modules.
-* `TauCeti.TypeDStructure.existsUnique_idem_eq_and_boxDifferential_eq`: every Leibniz differential
-  of square zero on an induced module is the box tensor differential of a unique type `D`
-  structure with the idempotents of `N`.
+* {forward}`TauCeti.TypeDStructure.inducedHom_morphismDifferential`,
+  {forward}`TauCeti.TypeDStructure.inducedHomEquiv_symm_inducedHomDifferential`: the morphism
+  complex of type $`D` structures is isomorphic to the complex of $`A`-linear maps of the induced
+  modules.
+* {forward}`TauCeti.TypeDStructure.inducedHom_mul`,
+  {forward}`TauCeti.TypeDStructure.inducedHom_idMorphism`: the isomorphism respects composition and
+  identities.
+* {forward}`TauCeti.TypeDStructure.morphismDifferential_eq_zero_iff`,
+  {forward}`TauCeti.TypeDStructure.morphismDifferential_eq_add_iff`: homomorphisms and homotopies of
+  type $`D` structures are the chain maps and chain homotopies of the induced modules.
+* {forward}`TauCeti.TypeDStructure.inducedHomDifferential_comp`: the Leibniz rule for composition of
+  $`A`-linear maps of induced modules.
+* {forward}`TauCeti.TypeDStructure.existsUnique_idem_eq_and_boxDifferential_eq`: every Leibniz
+  differential of square zero on an induced module is the box tensor differential of a unique type
+  $`D` structure with the idempotents of $`N`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  §2.2 (the differential module `A ⊠ N` induced by a type `D` structure, and the
-  identification of morphisms of type `D` structures with `A`-linear maps of the induced modules).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  §2.2 (the differential module $`A \boxtimes N` induced by a type $`D` structure, and the
+  identification of morphisms of type $`D` structures with $`A`-linear maps of the induced modules).
 -/
 
 public section
@@ -117,9 +132,10 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {d : A →ₗ[R] A} {
 /-! ### The induced module and its generators -/
 
 variable (N) in
-/-- The **induced module** `A ⊠ N = A ⊗_I N` of a type `D` structure `N`, as the left
-`A`-submodule of row vectors `φ : X → A`, standing for `∑ x, φ x ⊗ x`, with
-`φ x * ι (idem x) = φ x`. -/
+/-- The *induced module* $`A \boxtimes N = A \otimes_I N` of a type $`D` structure {lean}`N`, as the
+left {lean}`A`-submodule of row vectors $`\varphi : X \to A`, standing for
+$`\sum_x \varphi(x) \otimes x`, with $`\varphi(x) \cdot \iota(\operatorname{idem}(x)) = \varphi(x)`.
+-/
 def inducedModule : Submodule A (X → A) where
   carrier := {φ | ∀ x, φ x * ι (N.idem x) = φ x}
   add_mem' {φ ψ} hφ hψ x := by simp [add_mul, hφ x, hψ x]
@@ -131,21 +147,22 @@ theorem mem_inducedModule_iff {φ : X → A} :
     φ ∈ N.inducedModule ↔ ∀ x, φ x * ι (N.idem x) = φ x :=
   Iff.rfl
 
-/-- As an `R`-module, the induced module is the box tensor product of the regular right module
-`A` with `N`. -/
+/-- As an {lean}`R`-module, the induced module is the box tensor product of the regular right module
+{lean}`A` with {lean}`N`. -/
 theorem mem_inducedModule_iff_mem_boxTensor {φ : X → A} :
     φ ∈ N.inducedModule ↔ φ ∈ N.boxTensor A := by
   simp
 
 variable (N) in
-/-- The induced module is the box tensor product of `A` with `N`, with its `R`-module
-structure. -/
+/-- The induced module is the box tensor product of {lean}`A` with {lean}`N`, with its
+{lean}`R`-module structure. -/
 theorem restrictScalars_inducedModule : N.inducedModule.restrictScalars R = N.boxTensor A :=
   SetLike.ext fun _ => mem_inducedModule_iff_mem_boxTensor
 
 variable (N) in
-/-- The **generator** `1 ⊗ x` of the induced module: the row vector with `ι (idem x)` in position
-`x` and zero elsewhere. It lies in `A ⊠ N` when the `ι s` are idempotents. -/
+/-- The *generator* $`1 \otimes x` of the induced module: the row vector with
+$`\iota(\operatorname{idem}(x))` in position {lean}`x` and zero elsewhere. It lies in
+$`A \boxtimes N` when the $`\iota s` are idempotents. -/
 def generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)) (x : X) : N.inducedModule :=
   ⟨Pi.single x (ι (N.idem x)), fun y => by
     rcases eq_or_ne y x with rfl | h
@@ -157,8 +174,8 @@ theorem coe_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)) (x 
     (N.generator hι x : X → A) = Pi.single x (ι (N.idem x)) :=
   (rfl)
 
-/-- **The generators span the induced module**: every element of `A ⊠ N` is
-`φ = ∑ x, φ x • (1 ⊗ x)`. -/
+/-- *The generators span the induced module*: every element of $`A \boxtimes N` is
+$`\varphi = \sum_x \varphi(x) \cdot (1 \otimes x)`. -/
 theorem sum_smul_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s))
     (φ : N.inducedModule) : ∑ x, (φ : X → A) x • N.generator hι x = φ := by
   ext y
@@ -167,7 +184,7 @@ theorem sum_smul_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)
     Finset.mem_univ, ite_true]
   exact φ.property y
 
-/-- An `A`-linear map out of the induced module is determined by its values on the
+/-- An {lean}`A`-linear map out of the induced module is determined by its values on the
 generators. -/
 theorem inducedModule_hom_ext [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s))
     {P : Type*} [AddCommGroup P] [Module A P] {T T' : N.inducedModule →ₗ[A] P}
@@ -176,18 +193,20 @@ theorem inducedModule_hom_ext [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι
   rw [← sum_smul_generator hι φ]
   simp [h]
 
-/-- The generator `1 ⊗ x` is fixed by its idempotent: `ι (idem x) • (1 ⊗ x) = 1 ⊗ x`. -/
+/-- The generator $`1 \otimes x` is fixed by its idempotent:
+$`\iota(\operatorname{idem}(x)) \cdot (1 \otimes x) = 1 \otimes x`. -/
 theorem idem_smul_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)) (x : X) :
     ι (N.idem x) • N.generator hι x = N.generator hι x := by
   ext y
   simp only [Submodule.coe_smul, coe_generator, Pi.smul_apply, Pi.single_apply, smul_eq_mul,
     mul_ite, mul_zero, (hι _).eq]
 
-/-! ### Morphisms as `A`-linear maps -/
+/-! ### Morphisms as $`A`-linear maps -/
 
 variable (N N') in
-/-- The **`A`-linear map induced by a morphism** `F` from `N` to `N'`: on row vectors,
-`φ ↦ φ ⬝ F`, that is `a ⊗ x ↦ ∑ y, a * F x y ⊗ y`. -/
+/-- The *{lean}`A`-linear map induced by a morphism* $`F` from {lean}`N` to {lean}`N'`: on row
+vectors, $`\varphi \mapsto \varphi \cdot F`, that is
+$`a \otimes x \mapsto \sum_y a \cdot F(x, y) \otimes y`. -/
 noncomputable def inducedHom : morphisms N N' →ₗ[R] N.inducedModule →ₗ[A] N'.inducedModule where
   toFun F :=
     { toFun φ := ⟨continuationMap R A (F : Matrix X X' A) φ, mem_inducedModule_iff_mem_boxTensor.mpr
@@ -210,7 +229,8 @@ theorem coe_inducedHom_apply (F : morphisms N N') (φ : N.inducedModule) :
     (inducedHom N N' F φ : X' → A) = continuationMap R A (F : Matrix X X' A) φ :=
   (rfl)
 
-/-- A morphism sends the generator `1 ⊗ x` to `∑ y, F x y ⊗ y`, the row of `F` at `x`. -/
+/-- A morphism sends the generator $`1 \otimes x` to $`\sum_y F(x, y) \otimes y`, the row of
+{lean}`F` at {lean}`x`. -/
 theorem coe_inducedHom_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s))
     (F : morphisms N N') (x : X) :
     (inducedHom N N' F (N.generator hι x) : X' → A) = (F : Matrix X X' A) x := by
@@ -219,7 +239,7 @@ theorem coe_inducedHom_generator [DecidableEq X] (hι : ∀ s, IsIdempotentElem 
     continuationMap_single_apply (R := R) (M := A) (F : Matrix X X' A), op_smul_eq_mul,
     (mem_morphisms_iff.mp F.property x y).1]
 
-/-- **Composition**: the matrix product of morphisms induces the composite of the maps. -/
+/-- *Composition*: the matrix product of morphisms induces the composite of the maps. -/
 theorem inducedHom_mul (F : morphisms N N') (G : morphisms N' N'') :
     inducedHom N N'' ⟨(F : Matrix X X' A) * (G : Matrix X' X'' A),
         mul_mem_morphisms F.property G.property⟩ =
@@ -227,7 +247,7 @@ theorem inducedHom_mul (F : morphisms N N') (G : morphisms N' N'') :
   ext φ : 2
   simp only [coe_inducedHom_apply, LinearMap.comp_apply, continuationMap_matMul]
 
-/-- **Identities**: the identity morphism induces the identity of `A ⊠ N`. -/
+/-- *Identities*: the identity morphism induces the identity of $`A \boxtimes N`. -/
 @[simp]
 theorem inducedHom_idMorphism [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)) :
     inducedHom N N ⟨N.idMorphism, N.idMorphism_mem_morphisms hι⟩ = LinearMap.id := by
@@ -235,9 +255,10 @@ theorem inducedHom_idMorphism [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι
   exact continuationMap_idMorphism (mem_inducedModule_iff_mem_boxTensor.mp φ.property)
 
 variable (N N') in
-/-- **Morphisms of type `D` structures are the `A`-linear maps of the induced modules**: when
-the `ι s` are idempotents, every `A`-linear map `A ⊠ N → A ⊠ N'` is `φ ↦ φ ⬝ F` for exactly one
-morphism `F`, whose row at `x` is the image of the generator `1 ⊗ x`. -/
+/-- *Morphisms of type $`D` structures are the {lean}`A`-linear maps of the induced modules*: when
+the $`\iota s` are idempotents, every {lean}`A`-linear map $`A \boxtimes N \to A \boxtimes N'` is
+$`\varphi \mapsto \varphi \cdot F` for exactly one morphism $`F`, whose row at $`x` is the image of
+the generator $`1 \otimes x`. -/
 noncomputable def inducedHomEquiv [DecidableEq X] (hι : ∀ s, IsIdempotentElem (ι s)) :
     morphisms N N' ≃ₗ[R] N.inducedModule →ₗ[A] N'.inducedModule where
   __ := inducedHom N N'
@@ -265,7 +286,7 @@ theorem coe_inducedHomEquiv_symm_apply [DecidableEq X] (hι : ∀ s, IsIdempoten
     ((inducedHomEquiv N N' hι).symm T : Matrix X X' A) x y = (T (N.generator hι x) : X' → A) y :=
   (rfl)
 
-/-- The map of morphisms to `A`-linear maps of the induced modules is injective. -/
+/-- The map of morphisms to {lean}`A`-linear maps of the induced modules is injective. -/
 theorem inducedHom_injective (hι : ∀ s, IsIdempotentElem (ι s)) :
     Function.Injective (inducedHom N N') := by
   classical
@@ -274,8 +295,10 @@ theorem inducedHom_injective (hι : ∀ s, IsIdempotentElem (ι s)) :
 /-! ### Differentials -/
 
 variable (N) in
-/-- The **differential of the induced module** `A ⊠ N`, `∂ φ = d φ + φ ⬝ δ`, that is
-`∂ (a ⊗ x) = d a ⊗ x + ∑ y, a * coeff x y ⊗ y`. It preserves `A ⊠ N` when the `ι s` are cycles. -/
+/-- The *differential of the induced module* $`A \boxtimes N`,
+$`\partial \varphi = d \varphi + \varphi \cdot \delta`, that is
+$`\partial (a \otimes x) = d(a) \otimes x + \sum_y a \cdot \operatorname{coeff}(x, y) \otimes y`. It
+preserves $`A \boxtimes N` when the $`\iota s` are cycles. -/
 noncomputable def inducedDifferential (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0) :
     N.inducedModule →ₗ[R] N.inducedModule where
   toFun φ := ⟨N.boxDifferential d φ, mem_inducedModule_iff_mem_boxTensor.mpr
@@ -304,15 +327,17 @@ theorem inducedDifferential_comp_self [CharP R 2] (hd : IsUngradedDGAlgebra d)
     N.inducedDifferential hd hι ∘ₗ N.inducedDifferential hd hι = 0 :=
   LinearMap.ext (inducedDifferential_inducedDifferential hd hι)
 
-/-- **The Leibniz rule** of the induced module: `∂ (b • φ) = d b • φ + b • ∂ φ`. -/
+/-- *The Leibniz rule* of the induced module:
+$`\partial (b \cdot \varphi) = d b \cdot \varphi + b \cdot \partial \varphi`. -/
 theorem inducedDifferential_smul (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0) (b : A)
     (φ : N.inducedModule) :
     N.inducedDifferential hd hι (b • φ) = d b • φ + b • N.inducedDifferential hd hι φ :=
   Subtype.ext (boxDifferential_smul hd N b φ)
 
-/-- The induced differential sends the generator `1 ⊗ x` to `∑ y, coeff x y ⊗ y`, the row of the
-coefficient matrix at `x`. Its `simp` priority is high so that it applies before
-`TauCeti.TypeDStructure.coe_inducedDifferential_apply` unfolds the induced differential. -/
+/-- The induced differential sends the generator $`1 \otimes x` to
+$`\sum_y \operatorname{coeff}(x, y) \otimes y`, the row of the coefficient matrix at {lean}`x`. Its
+{tactic}`simp` priority is high so that it applies before
+{name}`TauCeti.TypeDStructure.coe_inducedDifferential_apply` unfolds the induced differential. -/
 @[simp high]
 theorem coe_inducedDifferential_generator [DecidableEq X] (hd : IsUngradedDGAlgebra d)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0) (x : X) :
@@ -323,9 +348,10 @@ theorem coe_inducedDifferential_generator [DecidableEq X] (hd : IsUngradedDGAlge
   simp [Pi.single_apply, apply_ite d, hι]
 
 variable (N N') in
-/-- The **differential of `A`-linear maps** of induced modules, `∂ T = ∂' ∘ T + T ∘ ∂`. Over a
-ring of characteristic two this is again `A`-linear, since the two terms `d b • T φ` coming from
-the Leibniz rule cancel. -/
+/-- The *differential of {lean}`A`-linear maps* of induced modules,
+$`\partial T = \partial' \circ T + T \circ \partial`. Over a ring of characteristic two this is
+again {lean}`A`-linear, since the two terms $`d b \cdot T \varphi` coming from the Leibniz rule
+cancel. -/
 noncomputable def inducedHomDifferential [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) :
     (N.inducedModule →ₗ[A] N'.inducedModule) →ₗ[R] N.inducedModule →ₗ[A] N'.inducedModule where
@@ -354,7 +380,7 @@ theorem inducedHomDifferential_apply [CharP R 2] (hd : IsUngradedDGAlgebra d)
       N'.inducedDifferential hd hι (T φ) + T (N.inducedDifferential hd hι φ) :=
   (rfl)
 
-/-- The differential of `A`-linear maps of induced modules squares to zero. -/
+/-- The differential of {lean}`A`-linear maps of induced modules squares to zero. -/
 @[simp]
 theorem inducedHomDifferential_inducedHomDifferential [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) (T : N.inducedModule →ₗ[A] N'.inducedModule) :
@@ -364,7 +390,7 @@ theorem inducedHomDifferential_inducedHomDifferential [CharP R 2] (hd : IsUngrad
     map_zero, zero_add, add_zero, LinearMap.zero_apply]
   exact add_self_eq_zero_of_charTwo R _
 
-/-- An `A`-linear map of induced modules is a cycle exactly when it commutes with the
+/-- An {lean}`A`-linear map of induced modules is a cycle exactly when it commutes with the
 differentials, that is, when it is a chain map. -/
 theorem inducedHomDifferential_eq_zero_iff [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) {T : N.inducedModule →ₗ[A] N'.inducedModule} :
@@ -373,7 +399,7 @@ theorem inducedHomDifferential_eq_zero_iff [CharP R 2] (hd : IsUngradedDGAlgebra
   simp only [LinearMap.ext_iff, inducedHomDifferential_apply, LinearMap.zero_apply,
     add_eq_zero_iff_eq_of_charTwo R]
 
-/-- The identity of an induced module is a cycle: `∂ id = ∂ + ∂ = 0`. -/
+/-- The identity of an induced module is a cycle: $`\partial id = \partial + \partial = 0`. -/
 @[simp]
 theorem inducedHomDifferential_id [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) : inducedHomDifferential N N hd hι LinearMap.id = 0 := by
@@ -381,8 +407,9 @@ theorem inducedHomDifferential_id [CharP R 2] (hd : IsUngradedDGAlgebra d)
   simp only [inducedHomDifferential_apply, LinearMap.id_apply, LinearMap.zero_apply]
   exact add_self_eq_zero_of_charTwo R _
 
-/-- **The Leibniz rule for composition**: `∂ (T' ∘ T) = ∂ T' ∘ T + T' ∘ ∂ T`, so the `A`-linear
-maps of induced modules form a differential category. -/
+/-- *The Leibniz rule for composition*:
+$`\partial (T' \circ T) = \partial T' \circ T + T' \circ \partial T`, so the {lean}`A`-linear maps
+of induced modules form a differential category. -/
 theorem inducedHomDifferential_comp [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) (T : N.inducedModule →ₗ[A] N'.inducedModule)
     (T' : N'.inducedModule →ₗ[A] N''.inducedModule) :
@@ -396,8 +423,9 @@ theorem inducedHomDifferential_comp [CharP R 2] (hd : IsUngradedDGAlgebra d)
         rw [add_self_eq_zero_of_charTwo R, add_zero]
     _ = _ := by abel
 
-/-- **The morphism differential is the differential of `A`-linear maps**: the map induced by
-`∂F = d F + F * δ' + δ * F` is `∂' ∘ T_F + T_F ∘ ∂`. -/
+/-- *The morphism differential is the differential of {lean}`A`-linear maps*: the map induced by
+$`\partial F = d(F) + F \cdot \delta' + \delta \cdot F` is
+$`\partial' \circ T_F + T_F \circ \partial`. -/
 theorem inducedHom_morphismDifferential [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) (F : morphisms N N') :
     inducedHom N N' ⟨morphismDifferential N N' F, morphismDifferential_mem_morphisms hd hι
@@ -407,10 +435,10 @@ theorem inducedHom_morphismDifferential [CharP R 2] (hd : IsUngradedDGAlgebra d)
   exact (boxDifferential_continuationMap hd.isUngradedDGRightModule (F : Matrix X X' A)
     (φ : X → A)).symm
 
-/-- The inverse of `inducedHomEquiv` also commutes with the differentials: the morphism
-corresponding to `∂' ∘ T + T ∘ ∂` is the morphism differential of the one corresponding to `T`.
-So the morphism complex of type `D` structures and the complex of `A`-linear maps of the induced
-modules are isomorphic complexes. -/
+/-- The inverse of {name}`inducedHomEquiv` also commutes with the differentials: the morphism
+corresponding to $`\partial' \circ T + T \circ \partial` is the morphism differential of the one
+corresponding to {lean}`T`. So the morphism complex of type $`D` structures and the complex of
+{lean}`A`-linear maps of the induced modules are isomorphic complexes. -/
 theorem inducedHomEquiv_symm_inducedHomDifferential [CharP R 2] [DecidableEq X]
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (T : N.inducedModule →ₗ[A] N'.inducedModule) :
@@ -422,8 +450,9 @@ theorem inducedHomEquiv_symm_inducedHomDifferential [CharP R 2] [DecidableEq X]
     LinearEquiv.apply_symm_apply, ← LinearEquiv.eq_symm_apply] at h
   rw [← h]
 
-/-- **Homomorphisms are chain maps**: a morphism `F` of type `D` structures is a cycle,
-`∂F = 0`, exactly when `φ ↦ φ ⬝ F` commutes with the differentials of the induced modules. -/
+/-- *Homomorphisms are chain maps*: a morphism {lean}`F` of type $`D` structures is a cycle,
+$`\partial F = 0`, exactly when $`\varphi \mapsto \varphi \cdot F` commutes with the differentials
+of the induced modules. -/
 theorem morphismDifferential_eq_zero_iff [CharP R 2]
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (F : morphisms N N') :
@@ -433,10 +462,11 @@ theorem morphismDifferential_eq_zero_iff [CharP R 2]
     ← map_zero (inducedHom N N'), (inducedHom_injective hidem).eq_iff, Subtype.ext_iff,
     Submodule.coe_zero]
 
-/-- **Homotopies are chain homotopies**: for morphisms `F`, `G`, `H` of type `D` structures,
-`∂H = F + G` exactly when the map of `H` is a chain homotopy between the maps of `F` and `G`,
-`∂' ∘ T_H + T_H ∘ ∂ = T_F + T_G`. Since every `A`-linear map is the map of a morphism, every
-`A`-linear chain homotopy between `T_F` and `T_G` arises from such an `H`. -/
+/-- *Homotopies are chain homotopies*: for morphisms {lean}`F`, {lean}`G`, {lean}`H` of type $`D`
+structures, $`\partial H = F + G` exactly when the map of {lean}`H` is a chain homotopy between the
+maps of {lean}`F` and {lean}`G`, $`\partial' \circ T_H + T_H \circ \partial = T_F + T_G`. Since
+every {lean}`A`-linear map is the map of a morphism, every {lean}`A`-linear chain homotopy between
+$`T_F` and $`T_G` arises from such an {lean}`H`. -/
 theorem morphismDifferential_eq_add_iff [CharP R 2]
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (F G H : morphisms N N') :
@@ -446,8 +476,9 @@ theorem morphismDifferential_eq_add_iff [CharP R 2]
   rw [← inducedHom_morphismDifferential hd hι, ← map_add, (inducedHom_injective hidem).eq_iff,
     Subtype.ext_iff, Submodule.coe_add]
 
-/-- **A homomorphism induces a chain map** of the induced modules, as an equation of `R`-linear
-maps: if `∂F = 0`, then `φ ↦ φ ⬝ F` commutes with the induced differentials. -/
+/-- *A homomorphism induces a chain map* of the induced modules, as an equation of {lean}`R`-linear
+maps: if $`\partial F = 0`, then $`\varphi \mapsto \varphi \cdot F` commutes with the induced
+differentials. -/
 theorem inducedHom_comp_inducedDifferential [CharP R 2] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) {F : morphisms N N'} (hF : morphismDifferential N N' F = 0) :
     (inducedHom N N' F).restrictScalars R ∘ₗ N.inducedDifferential hd hι =
@@ -456,9 +487,10 @@ theorem inducedHom_comp_inducedDifferential [CharP R 2] (hd : IsUngradedDGAlgebr
     (boxDifferential_continuationMap_of_morphismDifferential_eq_zero hd.isUngradedDGRightModule hF
       (φ : X → A)).symm
 
-/-- **A homotopy of type `D` structures induces a chain homotopy** of the induced modules. In
-characteristic two, a morphism `T` with `∂T = P * Q + id` gives the chain homotopy
-`T_Q ∘ T_P - id = ∂ ∘ T_T + T_T ∘ ∂` on the induced module `A ⊠ N`, where `T_P` is `φ ↦ φ ⬝ P`. -/
+/-- *A homotopy of type $`D` structures induces a chain homotopy* of the induced modules. In
+characteristic two, a morphism {lean}`T` with $`\partial T = P \cdot Q + id` gives the chain
+homotopy $`T_Q \circ T_P - id = \partial \circ T_T + T_T \circ \partial` on the induced module
+$`A \boxtimes N`, where $`T_P` is $`\varphi \mapsto \varphi \cdot P`. -/
 theorem inducedHom_comp_inducedHom_sub_id [CharP R 2] [DecidableEq X] (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) {P : Matrix X X' A} (hP : P ∈ morphisms N N') {Q : Matrix X' X A}
     (hQ : Q ∈ morphisms N' N) {T : Matrix X X A} (hT : T ∈ morphisms N N)
@@ -477,10 +509,11 @@ theorem inducedHom_comp_inducedHom_sub_id [CharP R 2] [DecidableEq X] (hd : IsUn
     Submodule.coe_add, coe_inducedDifferential_apply, coe_inducedHom_apply]
   exact h.symm
 
-/-! ### Differentials of the induced module come from type `D` structures -/
+/-! ### Differentials of the induced module come from type $`D` structures -/
 
 variable (N) in
-/-- The entrywise differential `φ ↦ d φ` of the induced module, when the `ι s` are cycles. -/
+/-- The entrywise differential $`\varphi \mapsto d \varphi` of the induced module, when the
+$`\iota s` are cycles. -/
 private noncomputable def entrywiseDifferential (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) : N.inducedModule →ₗ[R] N.inducedModule where
   toFun φ := ⟨fun x => d ((φ : X → A) x), mem_inducedModule_iff.mpr fun x => by
@@ -495,7 +528,7 @@ private theorem coe_entrywiseDifferential_apply (hd : IsUngradedDGAlgebra d)
   (rfl)
 
 /-- A Leibniz differential of the induced module differs from the entrywise differential by an
-`A`-linear map. -/
+{lean}`A`-linear map. -/
 private noncomputable def leibnizDefect (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (D : N.inducedModule →ₗ[R] N.inducedModule)
     (hD : ∀ (b : A) φ, D (b • φ) = d b • φ + b • D φ) :
@@ -512,7 +545,7 @@ private theorem coe_leibnizDefect_apply (hd : IsUngradedDGAlgebra d) (hι : ∀ 
     (leibnizDefect hd hι D hD φ : X → A) = (D φ : X → A) - fun x => d ((φ : X → A) x) :=
   (rfl)
 
-/-- The morphism corresponding to the defect `D - d` of a Leibniz differential. -/
+/-- The morphism corresponding to the defect $`D - d` of a Leibniz differential. -/
 private noncomputable def leibnizDefectMorphism [DecidableEq X] (hd : IsUngradedDGAlgebra d)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (D : N.inducedModule →ₗ[R] N.inducedModule)
@@ -532,8 +565,8 @@ private theorem coe_apply_eq_add_continuationMap [DecidableEq X] (hd : IsUngrade
   simp only [inducedHomEquiv_apply, coe_inducedHom_apply, coe_leibnizDefect_apply] at h
   rw [leibnizDefectMorphism, h, add_sub_cancel]
 
-/-- The entrywise differential vanishes on the generators, so the row at `x` of the morphism of
-the defect is `D (1 ⊗ x)`. -/
+/-- The entrywise differential vanishes on the generators, so the row at {lean}`x` of the morphism
+of the defect is $`D (1 \otimes x)`. -/
 private theorem coe_leibnizDefectMorphism_apply [DecidableEq X]
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (D : N.inducedModule →ₗ[R] N.inducedModule)
@@ -543,10 +576,12 @@ private theorem coe_leibnizDefectMorphism_apply [DecidableEq X]
   simp [leibnizDefectMorphism, coe_leibnizDefect_apply, Pi.single_apply, apply_ite d, hι]
 
 variable (N) in
-/-- The **type `D` structure of a Leibniz differential** `D` of square zero on the induced module
-`A ⊠ N`, when the `ι s` are idempotent cycles. It has the idempotents of `N`, and its coefficient
-`coeff x y` is the `y` entry of `D (1 ⊗ x)`. Its box tensor differential is `D`
-(`TauCeti.TypeDStructure.boxDifferential_ofInducedDifferential`). -/
+/-- The *type {lean}`D` structure of a Leibniz differential* {lean}`D` of square zero on the induced
+module $`A \boxtimes N`, when the $`\iota s` are idempotent cycles. It has the idempotents of
+{lean}`N`, and its coefficient $`\operatorname{coeff}(x, y)` is the $`y` entry of
+$`D (1 \otimes x)`. Its box tensor differential is {lean}`D`
+({forward}`TauCeti.TypeDStructure.boxDifferential_ofInducedDifferential`).
+-/
 noncomputable def ofInducedDifferential [DecidableEq X] (hd : IsUngradedDGAlgebra d)
     (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
     (D : N.inducedModule →ₗ[R] N.inducedModule)
@@ -588,36 +623,36 @@ theorem ofInducedDifferential_coeff (x y : X) :
       (D (N.generator hidem x) : X → A) y :=
   coe_leibnizDefectMorphism_apply hd hidem hι D hD x y
 
-/-- The type `D` structure of `D` has the induced module of `N`. -/
+/-- The type {lean}`D` structure of {lean}`D` has the induced module of {lean}`N`. -/
 @[simp]
 theorem inducedModule_ofInducedDifferential :
     (N.ofInducedDifferential hd hidem hι D hD hDD).inducedModule = N.inducedModule :=
   (rfl)
 
-/-- The type `D` structure of `D` has the box tensor products of `N`. -/
+/-- The type {lean}`D` structure of {lean}`D` has the box tensor products of {lean}`N`. -/
 @[simp]
 theorem boxTensor_ofInducedDifferential {M : Type*} [AddCommGroup M] [Module R M]
     [Module Aᵐᵒᵖ M] [SMulCommClass R Aᵐᵒᵖ M] :
     (N.ofInducedDifferential hd hidem hι D hD hDD).boxTensor M = N.boxTensor M :=
   SetLike.ext fun _ => by rw [mem_boxTensor_iff, mem_boxTensor_iff, ofInducedDifferential_idem]
 
-/-- The box tensor differential of the type `D` structure of `D` is `D`, on row vectors of the
-induced module of `N`. -/
+/-- The box tensor differential of the type {lean}`D` structure of {lean}`D` is {lean}`D`, on row
+vectors of the induced module of {lean}`N`. -/
 theorem boxDifferential_ofInducedDifferential_of_mem {φ : X → A} (hφ : φ ∈ N.inducedModule) :
     (N.ofInducedDifferential hd hidem hι D hD hDD).boxDifferential d φ = D ⟨φ, hφ⟩ := by
   -- The coefficient matrix is by definition the morphism of the defect `D - d`.
   rw [boxDifferential_apply, coe_apply_eq_add_continuationMap hd hidem hι D hD]
   rfl
 
-/-- The box tensor differential of the type `D` structure of `D` is `D`. -/
+/-- The box tensor differential of the type {lean}`D` structure of {lean}`D` is {lean}`D`. -/
 @[simp]
 theorem boxDifferential_ofInducedDifferential (φ : N.inducedModule) :
     (N.ofInducedDifferential hd hidem hι D hD hDD).boxDifferential d φ = D φ :=
   boxDifferential_ofInducedDifferential_of_mem hd hidem hι D hD hDD φ.property
 
-/-- The induced differential of the type `D` structure of `D` is `D`. Its `simp` priority is high
-so that it applies before `TauCeti.TypeDStructure.coe_inducedDifferential_apply` unfolds the
-induced differential. -/
+/-- The induced differential of the type {lean}`D` structure of {lean}`D` is {lean}`D`. Its
+{tactic}`simp` priority is high so that it applies before
+{name}`TauCeti.TypeDStructure.coe_inducedDifferential_apply` unfolds the induced differential. -/
 @[simp high]
 theorem coe_inducedDifferential_ofInducedDifferential
     (φ : (N.ofInducedDifferential hd hidem hι D hD hDD).inducedModule) :
@@ -626,8 +661,9 @@ theorem coe_inducedDifferential_ofInducedDifferential
   (coe_inducedDifferential_apply hd hι φ).trans
     (boxDifferential_ofInducedDifferential_of_mem hd hidem hι D hD hDD _)
 
-/-- The induced differential of the type `D` structure of `D` is `D`, as an `R`-linear map,
-transported along `TauCeti.TypeDStructure.inducedModule_ofInducedDifferential`. -/
+/-- The induced differential of the type {lean}`D` structure of {lean}`D` is {lean}`D`, as an
+{lean}`R`-linear map, transported along
+{name}`TauCeti.TypeDStructure.inducedModule_ofInducedDifferential`. -/
 theorem inducedDifferential_ofInducedDifferential :
     (N.ofInducedDifferential hd hidem hι D hD hDD).inducedDifferential hd hι =
       ((LinearEquiv.ofEq _ _ (inducedModule_ofInducedDifferential hd hidem hι D hD hDD)
@@ -637,8 +673,8 @@ theorem inducedDifferential_ofInducedDifferential :
   LinearMap.ext fun φ => Subtype.ext (coe_inducedDifferential_ofInducedDifferential hd hidem hι
     D hD hDD φ)
 
-/-- **The universal property of `ofInducedDifferential`**: it is the only type `D` structure with
-the idempotents of `N` whose box tensor differential is `D`. -/
+/-- *The universal property of {name}`ofInducedDifferential`*: it is the only type {lean}`D`
+structure with the idempotents of {lean}`N` whose box tensor differential is {lean}`D`. -/
 theorem eq_ofInducedDifferential_iff {N' : TypeDStructure d ι X} :
     N' = N.ofInducedDifferential hd hidem hι D hD hDD ↔
       N'.idem = N.idem ∧ ∀ φ : N.inducedModule, N'.boxDifferential d φ = D φ := by
@@ -657,9 +693,9 @@ theorem eq_ofInducedDifferential_iff {N' : TypeDStructure d ι X} :
 
 end OfInducedDifferential
 
-/-- The type `D` structure of the induced differential of `N` is `N`. The induced differential
-squares to zero over a ring of characteristic two
-(`TauCeti.TypeDStructure.inducedDifferential_inducedDifferential`). -/
+/-- The type $`D` structure of the induced differential of {lean}`N` is {lean}`N`. The induced
+differential squares to zero over a ring of characteristic two
+({name}`TauCeti.TypeDStructure.inducedDifferential_inducedDifferential`). -/
 @[simp]
 theorem ofInducedDifferential_inducedDifferential [DecidableEq X]
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)
@@ -670,15 +706,18 @@ theorem ofInducedDifferential_inducedDifferential [DecidableEq X]
   TypeDStructure.ext rfl (Matrix.ext fun x y => by
     rw [ofInducedDifferential_coeff, coe_inducedDifferential_generator hd hidem hι])
 
-/-- **Leibniz differentials of square zero on an induced module are type `D` structures.** Let the
-`ι s` be idempotent cycles, and let `D` be a differential of the induced module
-`A ⊠ N = A ⊗_I ⟨X⟩`, with `D (b • φ) = d b • φ + b • D φ` and `D ∘ D = 0`. Then there is a unique
-type `D` structure `N'` with the same idempotents as `N` whose box tensor differential
-`φ ↦ d φ + φ ⬝ δ'` is `D`, namely `TauCeti.TypeDStructure.ofInducedDifferential`. Over a ring
-of characteristic two, where the induced differential of every type `D` structure squares to zero
-(`TauCeti.TypeDStructure.inducedDifferential_inducedDifferential`), the differential module
-structures on `A ⊗_I ⟨X⟩` are therefore exactly the type `D` structures on the generators `X`
-with the idempotents of `N` (`TauCeti.TypeDStructure.ofInducedDifferential_inducedDifferential`).
+/-- *Leibniz differentials of square zero on an induced module are type {lean}`D` structures.* Let
+the $`\iota s` be idempotent cycles, and let {lean}`D` be a differential of the induced module
+$`A \boxtimes N = A \otimes_I \langle X \rangle`, with
+$`D (b \cdot \varphi) = d b \cdot \varphi + b \cdot D \varphi` and $`D \circ D = 0`. Then there is a
+unique type {lean}`D` structure $`N'` with the same idempotents as {lean}`N` whose box tensor
+differential $`\varphi \mapsto d \varphi + \varphi \cdot \delta'` is {lean}`D`, namely
+{name}`TauCeti.TypeDStructure.ofInducedDifferential`. Over a ring of characteristic two, where the
+induced differential of every type {lean}`D` structure squares to zero
+({name}`TauCeti.TypeDStructure.inducedDifferential_inducedDifferential`), the differential module
+structures on $`A \otimes_I \langle X \rangle` are therefore exactly the type {lean}`D` structures
+on the generators {lean}`X` with the idempotents of {lean}`N`
+({name}`TauCeti.TypeDStructure.ofInducedDifferential_inducedDifferential`).
 -/
 theorem existsUnique_idem_eq_and_boxDifferential_eq
     (hd : IsUngradedDGAlgebra d) (hidem : ∀ s, IsIdempotentElem (ι s)) (hι : ∀ s, d (ι s) = 0)

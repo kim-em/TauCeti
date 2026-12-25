@@ -9,58 +9,65 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parts of the strands algebra with a given number of strands
 
-Lipshitz, Ozsváth and Thurston define the strands algebra `A(n, k)` on `k` strands, spanned by the
-strand diagrams `φ : S → T` with `#S = k`; the strands algebra `TauCeti.StrandsAlgebra R α` is
-their direct sum over `k`. This file defines the part `A(n, k)`
-(`TauCeti.StrandsAlgebra.strandCountPart R k`) as a submodule, the elements supported on the
-diagrams with `k` strands, in the same way as the graded parts
-`TauCeti.StrandsAlgebra.gradedPart`. Concatenation keeps the number of strands, so the part with
-`k` strands is a two-sided ideal and the product of elements with different numbers of strands is
-zero; resolving a crossing keeps the number of strands too, so the differential preserves each
-part. A diagram with at most one strand has no crossing, so the differential vanishes on the
-parts with at most one strand.
+Lipshitz, Ozsváth and Thurston define the strands algebra $`A(n, k)` on $`k` strands, spanned by the
+strand diagrams $`\varphi : S \to T` with $`\#S = k`; the strands algebra
+{name}`TauCeti.StrandsAlgebra` of $`R` and $`\alpha` is their direct sum over $`k`. This file
+defines the part $`A(n, k)` ({forward}`TauCeti.StrandsAlgebra.strandCountPart` of $`R` and $`k`) as
+a submodule, the elements supported on the diagrams with $`k` strands, in the same way as the graded
+parts
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic")}`TauCeti.StrandsAlgebra.gradedPart`.
+Concatenation keeps the number of strands, so the part with $`k` strands is a two-sided ideal and
+the product of elements with different numbers of strands is zero; resolving a crossing keeps the
+number of strands too, so the differential preserves each part. A diagram with at most one strand
+has no crossing, so the differential vanishes on the parts with at most one strand.
 
-For a matching `M : α → β`, the elements of the matched subalgebra with `k` strands form the
-summand of `A(Z)` that Lipshitz, Ozsváth and Thurston write `A(Z, i)`, with `i = k - g` for a
-pointed matched circle `Z` of genus `g`. The summand with one strand has an explicit basis
-(`TauCeti.StrandsAlgebra.oneStrandBasis`): the idempotent `I({b})` of each matched pair `b`, and
-the single strand of each chord `i < j` of `α`, which has no horizontal strand to complete. For
-the genus-one pointed matched circle this is the eight-dimensional torus algebra, with the
-idempotents `ι₀, ι₁` and the six chords `ρ₁, ρ₂, ρ₃, ρ₁₂, ρ₂₃, ρ₁₂₃`
-(`TauCeti.StrandsAlgebra.finrank_genusOne`, in
-`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Torus`).
+For a matching $`M : \alpha \to \beta`, the elements of the matched subalgebra with $`k` strands
+form the summand of $`A(Z)` that Lipshitz, Ozsváth and Thurston write $`A(Z, i)`, with $`i = k - g`
+for a pointed matched circle $`Z` of genus $`g`. The summand with one strand has an explicit basis
+({forward}`TauCeti.StrandsAlgebra.oneStrandBasis`): the idempotent $`I(\{b\})` of each matched pair
+$`b`, and the single strand of each chord $`i < j` of $`\alpha`, which has no horizontal strand to
+complete. For the genus-one pointed matched circle this is the eight-dimensional torus algebra, with
+the idempotents $`\iota_0, \iota_1` and the six chords
+$`\rho_1, \rho_2, \rho_3, \rho_{12}, \rho_{23}, \rho_{123}`
+({name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Torus")}`TauCeti.StrandsAlgebra.finrank_genusOne`,
+in {module -checked}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Torus`).
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.strandCountPart R k`: the part `A(n, k)` with `k` strands.
-* `TauCeti.StrandsAlgebra.oneStrandFamily R M`: the idempotents `I({b})` of the matched pairs and
-  the chords, and `TauCeti.StrandsAlgebra.oneStrandBasis R M`, the basis they form of the
-  one-strand part of the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.strandCountPart` of $`R` and $`k`: the part $`A(n, k)` with $`k`
+  strands.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandFamily` of $`R` and $`M`: the idempotents $`I(\{b\})` of
+  the matched pairs and the chords, and {forward}`TauCeti.StrandsAlgebra.oneStrandBasis` of $`R` and
+  $`M`, the basis they form of the one-strand part of the matched subalgebra.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.mul_mem_strandCountPart_left`,
-  `TauCeti.StrandsAlgebra.mul_mem_strandCountPart_right`: each part is a two-sided ideal.
-* `TauCeti.StrandsAlgebra.mul_eq_zero_of_mem_strandCountPart`: parts with different numbers of
-  strands multiply to zero.
-* `TauCeti.StrandsAlgebra.differential_mem_strandCountPart`: the differential preserves each part,
-  and `TauCeti.StrandsAlgebra.differential_eq_zero_of_mem_strandCountPart` it vanishes on the parts
-  with at most one strand.
-* `TauCeti.StrandsAlgebra.iSupIndep_strandCountPart`, `TauCeti.StrandsAlgebra.iSup_strandCountPart`,
-  `TauCeti.StrandsAlgebra.isInternal_strandCountPart`: over a ring, the strands algebra is the
-  internal direct sum of the parts.
-* `TauCeti.StrandsAlgebra.finrank_oneStrand`: the one-strand part of the matched subalgebra has
-  dimension the number of matched pairs plus the number of chords.
+* {forward}`TauCeti.StrandsAlgebra.mul_mem_strandCountPart_left`,
+  {forward}`TauCeti.StrandsAlgebra.mul_mem_strandCountPart_right`: each part is a two-sided ideal.
+* {forward}`TauCeti.StrandsAlgebra.mul_eq_zero_of_mem_strandCountPart`: parts with different numbers
+  of strands multiply to zero.
+* {forward}`TauCeti.StrandsAlgebra.differential_mem_strandCountPart`: the differential preserves
+  each part, and {forward}`TauCeti.StrandsAlgebra.differential_eq_zero_of_mem_strandCountPart` it
+  vanishes on the parts with at most one strand.
+* {forward}`TauCeti.StrandsAlgebra.iSupIndep_strandCountPart`,
+  {forward}`TauCeti.StrandsAlgebra.iSup_strandCountPart`,
+  {forward}`TauCeti.StrandsAlgebra.isInternal_strandCountPart`: over a ring, the strands algebra is
+  the internal direct sum of the parts.
+* {forward}`TauCeti.StrandsAlgebra.finrank_oneStrand`: the one-strand part of the matched subalgebra
+  has dimension the number of matched pairs plus the number of chords.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the strands algebra `A(n, k)`), and §3.2 (the summands `A(Z, i)` and the
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the strands algebra $`A(n, k)`), and §3.2 (the summands $`A(Z, i)` and the
   torus algebra).
 -/
 
@@ -78,32 +85,32 @@ open StrandDiagram
 
 variable (R : Type*) {α : Type*} [CommSemiring R] [LinearOrder α] [Fintype α]
 
-/-! ### The parts `A(n, k)` -/
+/-! ### The parts $`A(n, k)` -/
 
-/-- The part `A(n, k)` of the strands algebra with `k` strands: the elements supported on the
-strand diagrams with `k` starting points, that is, the image of `Finsupp.supported` under the basis
-of strand diagrams. -/
+/-- The part $`A(n, k)` of the strands algebra with {lean}`k` strands: the elements supported on the
+strand diagrams with {lean}`k` starting points, that is, the image of {name}`Finsupp.supported`
+under the basis of strand diagrams. -/
 def strandCountPart (k : ℕ) : Submodule R (StrandsAlgebra R α) :=
   (Finsupp.supported R R {φ : StrandDiagram α | #φ.source = k}).map
     ((basis R α).repr.symm : (StrandDiagram α →₀ R) →ₗ[R] StrandsAlgebra R α)
 
 variable {R}
 
-/-- An element has `k` strands exactly when every strand diagram in its support has `k`
+/-- An element has {lean}`k` strands exactly when every strand diagram in its support has {lean}`k`
 strands. -/
 theorem mem_strandCountPart {k : ℕ} {x : StrandsAlgebra R α} :
     x ∈ strandCountPart R k ↔ ∀ φ ∈ ((basis R α).repr x).support, #φ.source = k := by
   rw [strandCountPart, Submodule.mem_map_equiv, LinearEquiv.symm_symm, Finsupp.mem_supported]
   rfl
 
-/-- An element with `k` strands has coefficient zero on every diagram with a different number of
-strands. -/
+/-- An element with {lean}`k` strands has coefficient zero on every diagram with a different number
+of strands. -/
 theorem repr_apply_eq_zero_of_mem_strandCountPart {k : ℕ} {x : StrandsAlgebra R α}
     (hx : x ∈ strandCountPart R k) {φ : StrandDiagram α} (hφ : #φ.source ≠ k) :
     (basis R α).repr x φ = 0 :=
   Finsupp.notMem_support_iff.1 fun h ↦ hφ (mem_strandCountPart.1 hx φ h)
 
-/-- The part with `k` strands is the span of the strand diagrams with `k` strands. -/
+/-- The part with {lean}`k` strands is the span of the strand diagrams with {lean}`k` strands. -/
 theorem strandCountPart_eq_span (k : ℕ) :
     strandCountPart R k = Submodule.span R (of '' {φ : StrandDiagram α | #φ.source = k}) := by
   rw [strandCountPart, Finsupp.supported_eq_span_single, Submodule.map_span, ← Set.image_comp]
@@ -117,7 +124,8 @@ theorem of_mem_strandCountPart (φ : StrandDiagram α) :
     rw [← basis_apply, Module.Basis.repr_self] at hψ
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hψ)]
 
-/-- A strand diagram lies in the part with `k` strands exactly when it has `k` strands. -/
+/-- A strand diagram lies in the part with {lean}`k` strands exactly when it has {lean}`k` strands.
+-/
 @[simp]
 theorem of_mem_strandCountPart_iff [Nontrivial R] {φ : StrandDiagram α} {k : ℕ} :
     (of φ : StrandsAlgebra R α) ∈ strandCountPart R k ↔ #φ.source = k := by
@@ -129,7 +137,7 @@ theorem idem_mem_strandCountPart (s : Finset α) :
     (idem s : StrandsAlgebra R α) ∈ strandCountPart R #s := by
   simpa [idem_def] using of_mem_strandCountPart (R := R) (idOn s)
 
-/-- **The parts are right ideals**: concatenating a diagram with another keeps its number of
+/-- *The parts are right ideals*: concatenating a diagram with another keeps its number of
 strands. -/
 theorem mul_mem_strandCountPart_right {k : ℕ} {x : StrandsAlgebra R α} (y : StrandsAlgebra R α)
     (hx : x ∈ strandCountPart R k) : x * y ∈ strandCountPart R k := by
@@ -151,7 +159,7 @@ theorem mul_mem_strandCountPart_right {k : ℕ} {x : StrandsAlgebra R α} (y : S
   | add x x' _ _ hx hx' => rw [add_mul]; exact add_mem hx hx'
   | smul r x _ hx => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r hx
 
-/-- **The parts are left ideals**: concatenating a diagram with another keeps its number of
+/-- *The parts are left ideals*: concatenating a diagram with another keeps its number of
 strands. -/
 theorem mul_mem_strandCountPart_left {k : ℕ} (x : StrandsAlgebra R α) {y : StrandsAlgebra R α}
     (hy : y ∈ strandCountPart R k) : x * y ∈ strandCountPart R k := by
@@ -190,19 +198,19 @@ theorem iSupIndep_strandCountPart :
       (t := {φ | #φ.source ≠ k}) (Set.disjoint_left.2 fun _ hφ hφ' ↦ hφ' hφ)).mono_right ?_
   exact iSup₂_le fun l hne ↦ Finsupp.supported_mono fun φ (hφ : #φ.source = l) ↦ hφ.trans_ne hne
 
-/-- Over a ring, the strands algebra is the internal direct sum of its parts `A(n, k)`. -/
+/-- Over a ring, the strands algebra is the internal direct sum of its parts $`A(n, k)`. -/
 theorem isInternal_strandCountPart {R : Type*} [CommRing R] :
     DirectSum.IsInternal (strandCountPart R : ℕ → Submodule R (StrandsAlgebra R α)) :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top iSupIndep_strandCountPart
     iSup_strandCountPart
 
-/-- **Parts with different numbers of strands multiply to zero.** -/
+/-- *Parts with different numbers of strands multiply to zero.* -/
 theorem mul_eq_zero_of_mem_strandCountPart {k l : ℕ} {x y : StrandsAlgebra R α}
     (hx : x ∈ strandCountPart R k) (hy : y ∈ strandCountPart R l) (hkl : k ≠ l) : x * y = 0 :=
   (Submodule.disjoint_def.1 (iSupIndep_strandCountPart.pairwiseDisjoint hkl)) _
     (mul_mem_strandCountPart_right y hx) (mul_mem_strandCountPart_left x hy)
 
-/-- **The differential preserves the number of strands**, since resolving a crossing does. -/
+/-- *The differential preserves the number of strands*, since resolving a crossing does. -/
 theorem differential_mem_strandCountPart {k : ℕ} {x : StrandsAlgebra R α}
     (hx : x ∈ strandCountPart R k) : differential R α x ∈ strandCountPart R k := by
   rw [strandCountPart_eq_span] at hx
@@ -217,7 +225,7 @@ theorem differential_mem_strandCountPart {k : ℕ} {x : StrandsAlgebra R α}
   | add x x' _ _ hx hx' => rw [map_add]; exact add_mem hx hx'
   | smul r x _ hx => rw [map_smul]; exact Submodule.smul_mem _ r hx
 
-/-- **The differential vanishes on the parts with at most one strand**, whose diagrams have no
+/-- *The differential vanishes on the parts with at most one strand*, whose diagrams have no
 crossing to resolve. -/
 theorem differential_eq_zero_of_mem_strandCountPart {k : ℕ} (hk : k ≤ 1) {x : StrandsAlgebra R α}
     (hx : x ∈ strandCountPart R k) : differential R α x = 0 := by
@@ -240,9 +248,9 @@ section OneStrand
 variable {β : Type*} [DecidableEq β] (M : α → β)
 
 variable (R) in
-/-- The spanning family of the one-strand part of the matched subalgebra for a matching `M`: the
-idempotent `I({b})` of each matched pair `b` in the range of `M`, and the single strand of each
-chord `i < j`. -/
+/-- The spanning family of the one-strand part of the matched subalgebra for a matching {lean}`M`:
+the idempotent $`I(\{b\})` of each matched pair $`b` in the range of {lean}`M`, and the single
+strand of each chord $`i < j`. -/
 def oneStrandFamily : Set.range M ⊕ {p : α × α // p.1 < p.2} → StrandsAlgebra R α :=
   Sum.elim (fun b ↦ matchedIdem R M {b.val}) fun p ↦ of (single p.val.1 p.val.2 p.property.le)
 
@@ -256,8 +264,8 @@ theorem oneStrandFamily_inr (p : {p : α × α // p.1 < p.2}) :
     oneStrandFamily R M (.inr p) = of (single p.val.1 p.val.2 p.property.le) :=
   (rfl)
 
-/-- The coefficient of the identity diagram on `{a}` in a combination of the family is the
-coefficient of the idempotent of the pair of `a`. -/
+/-- The coefficient of the identity diagram on {lean}`({a} : Finset α)` in a combination of the
+family is the coefficient of the idempotent of the pair of {lean}`a`. -/
 private theorem repr_sum_smul_oneStrandFamily_idOn
     (c : Set.range M ⊕ {p : α × α // p.1 < p.2} → R) (a : α) :
     (basis R α).repr (∑ i, c i • oneStrandFamily R M i) (idOn {a}) = c (.inl ⟨M a, a, rfl⟩) := by
@@ -333,7 +341,7 @@ private theorem repr_idOn_singleton_eq {x : StrandsAlgebra R α} (hx : x ∈ mat
   rw [erase_singleton, insert_empty] at hs
   rw [← hs, (mem_matchedSubalgebra.1 hx).2 _ a a' h]
 
-/-- **The one-strand part of the matched subalgebra** is spanned by the idempotents `I({b})` of the
+/-- *The one-strand part of the matched subalgebra* is spanned by the idempotents $`I(\{b\})` of the
 matched pairs and the single strands of the chords. -/
 theorem span_oneStrandFamily :
     Submodule.span R (Set.range (oneStrandFamily R M)) =
@@ -363,8 +371,9 @@ theorem span_oneStrandFamily :
       repr_apply_eq_zero_of_mem_strandCountPart hsum hφ]
 
 variable (R) in
-/-- The basis of the one-strand part of the matched subalgebra for a matching `M`, given by the
-idempotent `I({b})` of each matched pair `b` and the single strand of each chord `i < j`. -/
+/-- The basis of the one-strand part of the matched subalgebra for a matching {lean}`M`, given by
+the idempotent $`I(\{b\})` of each matched pair $`b` and the single strand of each chord $`i < j`.
+-/
 def oneStrandBasis : Module.Basis (Set.range M ⊕ {p : α × α // p.1 < p.2}) R
     ((matchedSubalgebra R M).toSubmodule ⊓ strandCountPart R 1 :
       Submodule R (StrandsAlgebra R α)) :=
@@ -376,7 +385,7 @@ theorem coe_oneStrandBasis (i : Set.range M ⊕ {p : α × α // p.1 < p.2}) :
     (oneStrandBasis R M i : StrandsAlgebra R α) = oneStrandFamily R M i := by
   simp [oneStrandBasis]
 
-/-- **The dimension of the one-strand part of the matched subalgebra** is the number of matched
+/-- *The dimension of the one-strand part of the matched subalgebra* is the number of matched
 pairs plus the number of chords. -/
 theorem finrank_oneStrand [StrongRankCondition R] :
     Module.finrank R ((matchedSubalgebra R M).toSubmodule ⊓ strandCountPart R 1 :

@@ -8,89 +8,97 @@ module
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Differential
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Horizontal
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matched subalgebra of the strands algebra
 
-A pointed matched circle `Z` has `4k` points on an oriented circle cut open at a basepoint, matched
-in pairs. Lipshitz, Ozsváth and Thurston define the algebra `A(Z)` of bordered Heegaard Floer
-homology as a subalgebra of the strands algebra `A(4k)`: it is spanned by the sums of strand
-diagrams over all ways of placing each horizontal strand at one of the two points of a matched
-pair, the diagrams having no two matched starting points and no two matched end points. Its
-idempotents are the sums `I(s)` of the idempotents `I(S)` over the sets `S` containing one point
-of each matched pair in `s`.
+A pointed matched circle $`Z` has $`4k` points on an oriented circle cut open at a basepoint,
+matched in pairs. Lipshitz, Ozsváth and Thurston define the algebra $`A(Z)` of bordered Heegaard
+Floer homology as a subalgebra of the strands algebra $`A(4k)`: it is spanned by the sums of strand
+diagrams over all ways of placing each horizontal strand at one of the two points of a matched pair,
+the diagrams having no two matched starting points and no two matched end points. Its idempotents
+are the sums $`I(s)` of the idempotents $`I(S)` over the sets $`S` containing one point of each
+matched pair in $`s`.
 
-This file describes this subalgebra intrinsically for an arbitrary matching, a map `M : α → β`
-whose fibres are the matched sets (`TauCeti.StrandsAlgebra.matchedSubalgebra`): an element belongs
-to it when its diagrams have no two matched starting or end points and its coefficients do not
-change when a horizontal strand moves to a matched point
-(`TauCeti.StrandDiagram.swapHorizontal`). It is closed under the product, and it is closed under
-the differential, so that it is a differential subalgebra. Both closure properties come down to the
-behaviour of crossings when a horizontal strand moves, developed in
-`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Horizontal`: moving a strand identifies the
-factorizations of a diagram, and the diagrams resolving to it, with those of the moved diagram.
+This file describes this subalgebra intrinsically for an arbitrary matching, a map
+$`M : \alpha \to \beta` whose fibres are the matched sets
+({forward}`TauCeti.StrandsAlgebra.matchedSubalgebra`): an element belongs to it when its diagrams
+have no two matched starting or end points and its coefficients do not change when a horizontal
+strand moves to a matched point ({name}`TauCeti.StrandDiagram.swapHorizontal`). It is closed under
+the product, and it is closed under the differential, so that it is a differential subalgebra. Both
+closure properties come down to the behaviour of crossings when a horizontal strand moves, developed
+in {module}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Horizontal`: moving a strand identifies
+the factorizations of a diagram, and the diagrams resolving to it, with those of the moved diagram.
 
-Two diagrams are related by `TauCeti.StrandDiagram.matchedSetoid M` when they differ only in the
-positions of their horizontal strands within matched classes. The coefficients of an element of
-the matched subalgebra are constant on these classes, so the subalgebra is spanned by the
-matched completion sums `TauCeti.StrandsAlgebra.matchedSum`, the sums over the classes of diagrams
-with no two matched starting points and no two matched end points.
+Two diagrams are related by {forward}`TauCeti.StrandDiagram.matchedSetoid` for $`M` when they differ
+only in the positions of their horizontal strands within matched classes. The coefficients of an
+element of the matched subalgebra are constant on these classes, so the subalgebra is spanned by the
+matched completion sums {forward}`TauCeti.StrandsAlgebra.matchedSum`, the sums over the classes of
+diagrams with no two matched starting points and no two matched end points.
 
-The unit `∑ₛ I(s)` (`TauCeti.StrandsAlgebra.matchedOne`) is also the sum of the idempotents `I(S)`
-of the sets `S` with no two matched points, and it is a two-sided unit for the matched subalgebra.
-When `R` is nontrivial and `M` identifies two points it differs from the unit of the strands
-algebra. With this unit the matched subalgebra is an `R`-algebra, and over a ring of
-characteristic two the restricted differential makes it an ungraded differential algebra, over
-which type `D` structures are defined.
+The unit $`\sum_s I(s)` ({forward}`TauCeti.StrandsAlgebra.matchedOne`) is also the sum of the
+idempotents $`I(S)` of the sets $`S` with no two matched points, and it is a two-sided unit for the
+matched subalgebra. When $`R` is nontrivial and $`M` identifies two points it differs from the unit
+of the strands algebra. With this unit the matched subalgebra is an $`R`-algebra, and over a ring of
+characteristic two the restricted differential makes it an ungraded differential algebra, over which
+type $`D` structures are defined.
 
-For the explicit spanning generators `a(ρ, h)` (`TauCeti.StrandsAlgebra.horizontalCompletion`),
-their product formula, and the proof that their span `TauCeti.StrandsAlgebra.matchedAlgebra`
-equals `TauCeti.StrandsAlgebra.matchedSubalgebra`, see
-`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators`.
+For the explicit spanning generators $`a(\rho, h)`
+({name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators")}`TauCeti.StrandsAlgebra.horizontalCompletion`),
+their product formula, and the proof that their span
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators")}`TauCeti.StrandsAlgebra.matchedAlgebra`
+equals {forward}`TauCeti.StrandsAlgebra.matchedSubalgebra`, see
+{module -checked}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators`.
 
 ## Main definitions
 
-* `TauCeti.StrandDiagram.matchedSetoid M`: diagrams differing by moving horizontal strands within
-  matched classes.
-* `TauCeti.StrandsAlgebra.matchedSubalgebra R M`: the matched subalgebra, a non-unital subalgebra
-  of the strands algebra.
-* `TauCeti.StrandsAlgebra.matchedIdem R M s`: the idempotent `I(s)`.
-* `TauCeti.StrandsAlgebra.matchedSubalgebraIdem R M s`: the idempotent `I(s)` as an element of the
-  matched subalgebra.
-* `TauCeti.StrandsAlgebra.matchedSum R M φ`: the matched completion sum of a diagram.
-* `TauCeti.StrandsAlgebra.matchedOne R M`: the unit `∑ₛ I(s)` of `matchedSubalgebra R M`.
-* `TauCeti.StrandsAlgebra.matchedDifferential R M`: the differential restricted to the matched
-  subalgebra.
+* {forward}`TauCeti.StrandDiagram.matchedSetoid` for $`M`: diagrams differing by moving horizontal
+  strands within matched classes.
+* {forward}`TauCeti.StrandsAlgebra.matchedSubalgebra` for $`R` and $`M`: the matched subalgebra, a
+  non-unital subalgebra of the strands algebra.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem` for $`R`, $`M` and $`s`: the idempotent $`I(s)`.
+* {forward}`TauCeti.StrandsAlgebra.matchedSubalgebraIdem` for $`R`, $`M` and $`s`: the idempotent
+  $`I(s)` as an element of the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.matchedSum` for $`R`, $`M` and $`φ`: the matched completion sum
+  of a diagram.
+* {forward}`TauCeti.StrandsAlgebra.matchedOne` for $`R` and $`M`: the unit $`\sum_s I(s)` of
+  {forward}`TauCeti.StrandsAlgebra.matchedSubalgebra` for $`R` and $`M`.
+* {forward}`TauCeti.StrandsAlgebra.matchedDifferential` for $`R` and $`M`: the differential
+  restricted to the matched subalgebra.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.mem_matchedSubalgebra`: the characterization of the matched subalgebra.
-* `TauCeti.StrandsAlgebra.differential_mem_matchedSubalgebra`: the matched subalgebra is closed
-  under the differential.
-* `TauCeti.StrandsAlgebra.matchedIdem_mem_matchedSubalgebra`,
-  `TauCeti.StrandsAlgebra.matchedIdem_mul_matchedIdem`: the `I(s)` are orthogonal idempotents of the
-  matched subalgebra.
-* `TauCeti.StrandsAlgebra.differential_matchedIdem`: the `I(s)` are cycles.
-* `TauCeti.StrandsAlgebra.matchedIdem_mul_differential`: over a ring of characteristic two,
-  multiplication on the left by `I(s)` commutes with the differential.
-* `TauCeti.StrandsAlgebra.matchedIdem_ne_zero`,
-  `TauCeti.StrandsAlgebra.matchedIdem_mul_matchedIdem_ne_zero_iff`: over a nontrivial semiring
-  `I(s)` is nonzero when every element of `s` is a value of `M`, so `I(s) I(t) ≠ 0` exactly when
-  `s = t`.
-* `TauCeti.StrandsAlgebra.matchedSum_mem_matchedSubalgebra`,
-  `TauCeti.StrandsAlgebra.span_matchedSum`: the matched completion sums lie in the matched
+* {forward}`TauCeti.StrandsAlgebra.mem_matchedSubalgebra`: the characterization of the matched
+  subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.differential_mem_matchedSubalgebra`: the matched subalgebra is
+  closed under the differential.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_mem_matchedSubalgebra`,
+  {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_matchedIdem`: the $`I(s)` are orthogonal
+  idempotents of the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.differential_matchedIdem`: the $`I(s)` are cycles.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_differential`: over a ring of characteristic two,
+  multiplication on the left by $`I(s)` commutes with the differential.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_ne_zero`,
+  {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_matchedIdem_ne_zero_iff`: over a nontrivial
+  semiring $`I(s)` is nonzero when every element of $`s` is a value of $`M`, so $`I(s) I(t) \ne 0`
+  exactly when $`s = t`.
+* {forward}`TauCeti.StrandsAlgebra.matchedSum_mem_matchedSubalgebra`,
+  {forward}`TauCeti.StrandsAlgebra.span_matchedSum`: the matched completion sums lie in the matched
   subalgebra and span it.
-* `TauCeti.StrandsAlgebra.matchedOne_mul_of_mem_matchedSubalgebra`,
-  `TauCeti.StrandsAlgebra.mul_matchedOne_of_mem_matchedSubalgebra`: `∑ₛ I(s)` is a two-sided unit
-  for the matched subalgebra.
-* `TauCeti.StrandsAlgebra.isUngradedDGAlgebra_matchedDifferential`: over a ring of characteristic
-  two, the matched subalgebra is an ungraded differential algebra.
+* {forward}`TauCeti.StrandsAlgebra.matchedOne_mul_of_mem_matchedSubalgebra`,
+  {forward}`TauCeti.StrandsAlgebra.mul_matchedOne_of_mem_matchedSubalgebra`: $`\sum_s I(s)` is a
+  two-sided unit for the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.isUngradedDGAlgebra_matchedDifferential`: over a ring of
+  characteristic two, the matched subalgebra is an ungraded differential algebra.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (pointed
-  matched circles, the idempotents `I(s)`, the elements `a(ρ)` and the algebra `A(Z)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (pointed
+  matched circles, the idempotents $`I(s)`, the elements $`a(\rho)` and the algebra $`A(Z)`).
 -/
 
 public section
@@ -130,35 +138,36 @@ theorem injOn_target_swapHorizontal_iff (hab : M a = M b) :
   exact Finset.injOn_insert_erase_iff (mem_target.2 ⟨a, h.mem⟩) h.notMem_target hab
 
 variable (M) in
-/-- Two strand diagrams are related for a matching `M : α → β` when one is obtained from the other
-by moving horizontal strands to points with the same image under `M`, so that they differ only in
-the positions of their horizontal strands within matched classes. -/
+/-- Two strand diagrams are related for a matching $`M : \alpha \to \beta` when one is obtained from
+the other by moving horizontal strands to points with the same image under {lean}`M`, so that they
+differ only in the positions of their horizontal strands within matched classes. -/
 def matchedSetoid : Setoid (StrandDiagram α) :=
   Relation.EqvGen.setoid fun φ ψ ↦ ∃ a b, M a = M b ∧ φ.swapHorizontal a b = ψ
 
-/-- Two diagrams are related by `TauCeti.StrandDiagram.matchedSetoid M` exactly when they are
+/-- Two diagrams are related by {lean}`TauCeti.StrandDiagram.matchedSetoid M` exactly when they are
 related by the equivalence relation generated by moving a horizontal strand to a point with the
-same image under `M`. -/
+same image under {lean}`M`. -/
 theorem matchedSetoid_iff : matchedSetoid M φ ψ ↔
     Relation.EqvGen (fun φ ψ ↦ ∃ a b, M a = M b ∧ φ.swapHorizontal a b = ψ) φ ψ :=
   Iff.rfl
 
-/-- Moving a horizontal strand to a point with the same image under `M` gives a diagram related by
-`TauCeti.StrandDiagram.matchedSetoid M`. -/
+/-- Moving a horizontal strand to a point with the same image under {lean}`M` gives a diagram
+related by {lean}`TauCeti.StrandDiagram.matchedSetoid M`. -/
 theorem matchedSetoid_swapHorizontal (hab : M a = M b) :
     matchedSetoid M φ (φ.swapHorizontal a b) :=
   matchedSetoid_iff.2 (.rel _ _ ⟨a, b, hab, rfl⟩)
 
 /-- A function on strand diagrams that is unchanged by moving a horizontal strand to a point with
-the same image under `M` is constant on the classes of `TauCeti.StrandDiagram.matchedSetoid M`. -/
+the same image under {lean}`M` is constant on the classes of
+{lean}`TauCeti.StrandDiagram.matchedSetoid M`. -/
 theorem apply_eq_of_matchedSetoid {γ : Type*} {f : StrandDiagram α → γ}
     (hf : ∀ φ a b, M a = M b → f (φ.swapHorizontal a b) = f φ) (h : matchedSetoid M φ ψ) :
     f φ = f ψ :=
   Setoid.ker_def.1 <| Setoid.le_def.1 (Setoid.eqvGen_le (s := Setoid.ker f)
     fun φ _ ⟨a, b, hab, e⟩ ↦ Setoid.ker_def.2 <| e ▸ (hf φ a b hab).symm) h
 
-/-- Diagrams related by `TauCeti.StrandDiagram.matchedSetoid M` both have, or both fail to have,
-pairwise unmatched starting points and pairwise unmatched end points. -/
+/-- Diagrams related by {lean}`TauCeti.StrandDiagram.matchedSetoid M` both have, or both fail to
+have, pairwise unmatched starting points and pairwise unmatched end points. -/
 theorem injOn_source_and_target_iff_of_matchedSetoid (h : matchedSetoid M φ ψ) :
     Set.InjOn M (φ.source : Set α) ∧ Set.InjOn M (φ.target : Set α) ↔
       Set.InjOn M (ψ.source : Set α) ∧ Set.InjOn M (ψ.target : Set α) :=
@@ -178,22 +187,23 @@ variable {R α β : Type*} [CommSemiring R] [LinearOrder α] [Fintype α]
 /-! ### The matched subalgebra -/
 
 variable (R) in
-/-- The matched subalgebra of the strands algebra of `α` for a matching `M : α → β`, which pairs
-the points of `α` with equal images. It consists of the elements `x` such that
+/-- The matched subalgebra of the strands algebra of {lean}`α` for a matching
+$`M : \alpha \to \beta`, which pairs the points of {lean}`α` with equal images. It consists of the
+elements $`x` such that
 
-* every diagram with a nonzero coefficient in `x` has no two matched starting points and no two
+* every diagram with a nonzero coefficient in $`x` has no two matched starting points and no two
   matched end points, and
-* the coefficient of a diagram in `x` does not change when one of its horizontal strands is moved
+* the coefficient of a diagram in $`x` does not change when one of its horizontal strands is moved
   to a matched point at which no strand starts or ends.
 
 The second condition says that the coefficients are constant on each family of diagrams obtained
-from one another by moving horizontal strands between matched points, so that `x` is a combination
-of the sums of these families. For the matching of a pointed matched circle `Z` with `4k` points,
-`α = Fin (4 * k)` and `R = ZMod 2`, these sums span the algebra `A(Z)` of Lipshitz, Ozsváth and
-Thurston, which is therefore this subalgebra
-(`TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra` in
-`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators`). The
-definition uses no property of `M` beyond being a function. -/
+from one another by moving horizontal strands between matched points, so that $`x` is a combination
+of the sums of these families. For the matching of a pointed matched circle $`Z` with $`4k` points,
+{forward_lean}`α = Fin (4 * k)` and {forward_lean}`R = ZMod 2`, these sums span the algebra $`A(Z)`
+of Lipshitz, Ozsváth and Thurston, which is therefore this subalgebra
+({name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators")}`TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra`
+in {module -checked}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators`). The
+definition uses no property of {lean}`M` beyond being a function. -/
 def matchedSubalgebra (M : α → β) : NonUnitalSubalgebra R (StrandsAlgebra R α) where
   carrier := {x | (∀ φ, (basis R α).repr x φ ≠ 0 →
       Set.InjOn M (φ.source : Set α) ∧ Set.InjOn M (φ.target : Set α)) ∧
@@ -260,7 +270,7 @@ theorem mem_matchedSubalgebra {M : α → β} {x : StrandsAlgebra R α} :
         (basis R α).repr x (φ.swapHorizontal a b) = (basis R α).repr x φ :=
   Iff.rfl
 
-/-- **The matched subalgebra is closed under the differential.** -/
+/-- *The matched subalgebra is closed under the differential.* -/
 theorem differential_mem_matchedSubalgebra {M : α → β} {x : StrandsAlgebra R α}
     (hx : x ∈ matchedSubalgebra R M) : differential R α x ∈ matchedSubalgebra R M := by
   have := Fintype.ofFinite (StrandDiagram α)
@@ -302,9 +312,10 @@ section Idempotents
 variable [DecidableEq β]
 
 variable (R) in
-/-- The idempotent `I(s)` of the matched subalgebra for a finite set `s` of values of the
-matching `M`: the sum of the idempotents `I(S)` over the sets `S` of points mapped bijectively
-onto `s` by `M`, that is, containing exactly one point over each element of `s`. -/
+/-- The idempotent $`I(s)` of the matched subalgebra for a finite set {lean}`s` of values of the
+matching {lean}`M`: the sum of the idempotents $`I(S)` over the sets $`S` of points mapped
+bijectively onto {lean}`s` by {lean}`M`, that is, containing exactly one point over each element of
+{lean}`s`. -/
 def matchedIdem (M : α → β) (s : Finset β) : StrandsAlgebra R α :=
   ∑ S with S.image M = s ∧ #S = #s, idem S
 
@@ -312,20 +323,20 @@ theorem matchedIdem_def (M : α → β) (s : Finset β) :
     matchedIdem R M s = ∑ S with S.image M = s ∧ #S = #s, idem S :=
   (rfl)
 
-/-- The idempotents `I(s)` are cycles. -/
+/-- The idempotents $`I(s)` are cycles. -/
 @[simp]
 theorem differential_matchedIdem (M : α → β) (s : Finset β) :
     differential R α (matchedIdem R M s) = 0 := by
   simp [matchedIdem_def]
 
-/-- Multiplying on the left by `I(s)` commutes with the differential, since `I(s)` is a cycle. -/
+/-- Multiplying on the left by $`I(s)` commutes with the differential, since $`I(s)` is a cycle. -/
 theorem matchedIdem_mul_differential [CharP R 2] (M : α → β) (s : Finset β)
     (x : StrandsAlgebra R α) :
     matchedIdem R M s * differential R α x = differential R α (matchedIdem R M s * x) := by
   rw [differential_mul, differential_matchedIdem, zero_mul, zero_add]
 
-/-- The coefficient of a diagram in `I(s)` is `1` when it is the identity diagram on a set mapped
-bijectively onto `s` by `M`, and `0` otherwise. -/
+/-- The coefficient of a diagram in $`I(s)` is $`1` when it is the identity diagram on a set mapped
+bijectively onto {lean}`s` by {lean}`M`, and $`0` otherwise. -/
 theorem repr_matchedIdem_apply (M : α → β) (s : Finset β) (φ : StrandDiagram α) :
     (basis R α).repr (matchedIdem R M s) φ =
       if φ = idOn φ.source ∧ φ.source.image M = s ∧ #φ.source = #s then 1 else 0 := by
@@ -340,7 +351,7 @@ theorem repr_matchedIdem_apply (M : α → β) (s : Finset β) (φ : StrandDiagr
     true_and]
   split_ifs <;> tauto
 
-/-- **The idempotents `I(s)` lie in the matched subalgebra.** -/
+/-- *The idempotents $`I(s)` lie in the matched subalgebra.* -/
 theorem matchedIdem_mem_matchedSubalgebra (M : α → β) (s : Finset β) :
     matchedIdem R M s ∈ matchedSubalgebra R M := by
   rw [mem_matchedSubalgebra]
@@ -375,7 +386,7 @@ theorem matchedIdem_mem_matchedSubalgebra (M : α → β) (s : Finset β) :
   · conv_lhs => rw [h']
     exact swapHorizontal_idOn ha h.notMem_source
 
-/-- The idempotents `I(s)` are orthogonal: `I(s) I(t)` is `I(s)` when `s = t` and zero
+/-- The idempotents $`I(s)` are orthogonal: $`I(s) I(t)` is $`I(s)` when $`s = t` and zero
 otherwise. -/
 @[simp]
 theorem matchedIdem_mul_matchedIdem (M : α → β) (s t : Finset β) :
@@ -387,13 +398,14 @@ theorem matchedIdem_mul_matchedIdem (M : α → β) (s t : Finset β) :
   · refine sum_eq_zero fun S hS ↦ ite_eq_right fun h ↦ hst ?_
     rw [← (mem_filter.1 hS).2.1, h.1]
 
-/-- Each `I(s)` is idempotent. -/
+/-- Each $`I(s)` is idempotent. -/
 theorem isIdempotentElem_matchedIdem (M : α → β) (s : Finset β) :
     IsIdempotentElem (matchedIdem R M s) := by
   simp [IsIdempotentElem, matchedIdem_mul_matchedIdem]
 
-/-- The idempotent `I(s)` of a set `s` of values of `M` is nonzero over a nontrivial semiring:
-choosing one point over each element of `s` gives an identity diagram with coefficient `1`. -/
+/-- The idempotent $`I(s)` of a set {lean}`s` of values of {lean}`M` is nonzero over a nontrivial
+semiring: choosing one point over each element of {lean}`s` gives an identity diagram with
+coefficient $`1`. -/
 theorem matchedIdem_ne_zero [Nontrivial R] {M : α → β} {s : Finset β}
     (hs : (s : Set β) ⊆ Set.range M) : matchedIdem R M s ≠ 0 := by
   choose f hf using fun b : s ↦ hs b.property
@@ -407,8 +419,8 @@ theorem matchedIdem_ne_zero [Nontrivial R] {M : α → β} {s : Finset β}
   have h' := congrArg (fun x ↦ (basis R α).repr x (idOn (s.attach.image f))) h
   simp [repr_matchedIdem_apply, hS, hcard] at h'
 
-/-- The idempotents `I(s)` of two sets of values of `M` multiply to a nonzero element exactly when
-the sets agree. -/
+/-- The idempotents $`I(s)` of two sets of values of {lean}`M` multiply to a nonzero element exactly
+when the sets agree. -/
 theorem matchedIdem_mul_matchedIdem_ne_zero_iff [Nontrivial R] {M : α → β} {s t : Finset β}
     (hs : (s : Set β) ⊆ Set.range M) :
     matchedIdem R M s * matchedIdem R M t ≠ 0 ↔ s = t := by
@@ -418,17 +430,17 @@ theorem matchedIdem_mul_matchedIdem_ne_zero_iff [Nontrivial R] {M : α → β} {
   · exact iff_of_false (fun h ↦ h rfl) hst
 
 variable (R) in
-/-- The idempotent `I(s)` of a set `s` of pairs, as an element of the matched subalgebra. -/
+/-- The idempotent $`I(s)` of a set {lean}`s` of pairs, as an element of the matched subalgebra. -/
 def matchedSubalgebraIdem (M : α → β) (s : Finset β) : matchedSubalgebra R M :=
   ⟨matchedIdem R M s, matchedIdem_mem_matchedSubalgebra M s⟩
 
-/-- In the strands algebra, `matchedSubalgebraIdem R M s` is the idempotent `I(s)`. -/
+/-- In the strands algebra, {lean}`matchedSubalgebraIdem R M s` is the idempotent $`I(s)`. -/
 @[simp]
 theorem coe_matchedSubalgebraIdem (M : α → β) (s : Finset β) :
     (matchedSubalgebraIdem R M s : StrandsAlgebra R α) = matchedIdem R M s :=
   (rfl)
 
-/-- The idempotents `I(s)` of the matched subalgebra are orthogonal. -/
+/-- The idempotents $`I(s)` of the matched subalgebra are orthogonal. -/
 theorem matchedSubalgebraIdem_mul_matchedSubalgebraIdem (M : α → β) (s t : Finset β) :
     matchedSubalgebraIdem R M s * matchedSubalgebraIdem R M t =
       if s = t then matchedSubalgebraIdem R M s else 0 := by
@@ -437,7 +449,7 @@ theorem matchedSubalgebraIdem_mul_matchedSubalgebraIdem (M : α → β) (s t : F
     matchedIdem_mul_matchedIdem]
   split_ifs <;> simp
 
-/-- Each `I(s)` is idempotent in the matched subalgebra. -/
+/-- Each $`I(s)` is idempotent in the matched subalgebra. -/
 @[simp]
 theorem matchedSubalgebraIdem_mul_self (M : α → β) (s : Finset β) :
     matchedSubalgebraIdem R M s * matchedSubalgebraIdem R M s = matchedSubalgebraIdem R M s := by
@@ -459,16 +471,16 @@ theorem repr_eq_of_matchedSetoid {x : StrandsAlgebra R α} (hx : x ∈ matchedSu
   apply_eq_of_matchedSetoid (mem_matchedSubalgebra.1 hx).2 h
 
 variable (R M) in
-/-- The **matched completion sum** of a strand diagram `φ`: the sum of the diagrams obtained from
-`φ` by moving horizontal strands to points matched with them. When `φ` has no two matched starting
-points and no two matched end points, it is the sum over all ways of placing each horizontal
-strand of `φ` at any free point of its matched class, keeping the other strands; these sums span
-the matched subalgebra. -/
+/-- The *matched completion sum* of a strand diagram {lean}`φ`: the sum of the diagrams obtained
+from {lean}`φ` by moving horizontal strands to points matched with them. When {lean}`φ` has no two
+matched starting points and no two matched end points, it is the sum over all ways of placing each
+horizontal strand of {lean}`φ` at any free point of its matched class, keeping the other strands;
+these sums span the matched subalgebra. -/
 def matchedSum (φ : StrandDiagram α) : StrandsAlgebra R α :=
   ∑ ψ ∈ (Set.toFinite {ψ | matchedSetoid M φ ψ}).toFinset, of ψ
 
 open scoped Classical in
-/-- The coefficients of a matched completion sum: `1` on the diagrams related to `φ` and `0`
+/-- The coefficients of a matched completion sum: $`1` on the diagrams related to {lean}`φ` and $`0`
 elsewhere. -/
 theorem repr_matchedSum_apply (φ ψ : StrandDiagram α) :
     (basis R α).repr (matchedSum R M φ) ψ = if matchedSetoid M φ ψ then 1 else 0 := by
@@ -490,9 +502,9 @@ theorem matchedSum_mem_matchedSubalgebra {φ : StrandDiagram α}
         fun h' ↦ (matchedSetoid M).iseqv.trans h' h⟩
     simp only [repr_matchedSum_apply, h']
 
-/-- **The matched completion sums span the matched subalgebra.** The sums
-`TauCeti.StrandsAlgebra.matchedSum` of the diagrams with no two matched starting points and no two
-matched end points span the matched subalgebra as an `R`-module. -/
+/-- *The matched completion sums span the matched subalgebra.* The sums
+{name}`TauCeti.StrandsAlgebra.matchedSum` of the diagrams with no two matched starting points and no
+two matched end points span the matched subalgebra as an {lean}`R`-module. -/
 theorem span_matchedSum :
     Submodule.span R (matchedSum R M ''
       {φ | Set.InjOn M (φ.source : Set α) ∧ Set.InjOn M (φ.target : Set α)}) =
@@ -535,8 +547,8 @@ section SubalgebraUnit
 variable [DecidableEq β] {M : α → β}
 
 variable (R M) in
-/-- The unit of the algebra of a matching: the sum of the idempotents `I(s)` over all sets `s` of
-pairs, the subsets of the image of `M`. -/
+/-- The unit of the algebra of a matching: the sum of the idempotents $`I(s)` over all sets $`s` of
+pairs, the subsets of the image of {lean}`M`. -/
 def matchedOne : StrandsAlgebra R α :=
   ∑ s ∈ (univ.image M).powerset, matchedIdem R M s
 
@@ -546,8 +558,8 @@ theorem matchedOne_def :
   (rfl)
 
 open scoped Classical in
-/-- The unit `∑ₛ I(s)` is the sum of the idempotents `I(S)` over the sets `S` with no two matched
-points. -/
+/-- The unit $`\sum_s I(s)` is the sum of the idempotents $`I(S)` over the sets $`S` with no two
+matched points. -/
 theorem matchedOne_eq_sum_idem :
     matchedOne R M = ∑ S ∈ univ.filter fun S : Finset α ↦ Set.InjOn M (S : Set α), idem S := by
   symm
@@ -562,7 +574,7 @@ theorem matchedOne_eq_sum_idem :
   · rintro ⟨rfl, h⟩
     exact ⟨h.symm, rfl⟩
 
-/-- The unit `TauCeti.StrandsAlgebra.matchedOne R M` lies in the matched subalgebra. -/
+/-- The unit {lean}`TauCeti.StrandsAlgebra.matchedOne R M` lies in the matched subalgebra. -/
 theorem matchedOne_mem_matchedSubalgebra : matchedOne R M ∈ matchedSubalgebra R M :=
   sum_mem fun s _ ↦ matchedIdem_mem_matchedSubalgebra M s
 
@@ -583,7 +595,7 @@ theorem of_mul_matchedOne {φ : StrandDiagram α} (h : Set.InjOn M (φ.target : 
   classical
   simp [matchedOne_eq_sum_idem, mul_sum, of_mul_idem, h]
 
-/-- `TauCeti.StrandsAlgebra.matchedOne` is a left identity on the elements of the matched
+/-- {name}`TauCeti.StrandsAlgebra.matchedOne` is a left identity on the elements of the matched
 subalgebra. -/
 theorem matchedOne_mul_of_mem_matchedSubalgebra {x : StrandsAlgebra R α}
     (hx : x ∈ matchedSubalgebra R M) : matchedOne R M * x = x := by
@@ -596,7 +608,7 @@ theorem matchedOne_mul_of_mem_matchedSubalgebra {x : StrandsAlgebra R α}
   · simp [hφ]
   · rw [mul_smul_comm, basis_apply, matchedOne_mul_of ((mem_matchedSubalgebra.1 hx).1 φ hφ).1]
 
-/-- `TauCeti.StrandsAlgebra.matchedOne` is a right identity on the elements of the matched
+/-- {name}`TauCeti.StrandsAlgebra.matchedOne` is a right identity on the elements of the matched
 subalgebra. -/
 theorem mul_matchedOne_of_mem_matchedSubalgebra {x : StrandsAlgebra R α}
     (hx : x ∈ matchedSubalgebra R M) : x * matchedOne R M = x := by
@@ -612,14 +624,16 @@ theorem mul_matchedOne_of_mem_matchedSubalgebra {x : StrandsAlgebra R α}
 instance : One (matchedSubalgebra R M) :=
   ⟨⟨matchedOne R M, matchedOne_mem_matchedSubalgebra⟩⟩
 
-/-- The unit of the matched subalgebra is `TauCeti.StrandsAlgebra.matchedOne`, which differs from
-the unit of the strands algebra when `R` is nontrivial and `M` identifies two points. -/
+/-- The unit of the matched subalgebra is {name}`TauCeti.StrandsAlgebra.matchedOne`, which differs
+from the unit of the strands algebra when {lean}`R` is nontrivial and {lean}`M` identifies two
+points. -/
 @[simp]
 theorem coe_matchedSubalgebra_one :
     ((1 : matchedSubalgebra R M) : StrandsAlgebra R α) = matchedOne R M :=
   (rfl)
 
-/-- The matched subalgebra is a unital algebra, with unit `TauCeti.StrandsAlgebra.matchedOne`. -/
+/-- The matched subalgebra is a unital algebra, with unit {name}`TauCeti.StrandsAlgebra.matchedOne`.
+-/
 instance : Semiring (matchedSubalgebra R M) where
   __ := (matchedSubalgebra R M).toNonUnitalSemiring
   one_mul x := Subtype.ext (matchedOne_mul_of_mem_matchedSubalgebra x.property)
@@ -658,7 +672,7 @@ theorem matchedDifferential_one : matchedDifferential R M 1 = 0 :=
   Subtype.ext (by simp)
 
 variable [DecidableEq β] in
-/-- The idempotents `I(s)` are cycles of the matched subalgebra. -/
+/-- The idempotents $`I(s)` are cycles of the matched subalgebra. -/
 @[simp]
 theorem matchedDifferential_matchedSubalgebraIdem (s : Finset β) :
     matchedDifferential R M (matchedSubalgebraIdem R M s) = 0 :=
@@ -666,8 +680,8 @@ theorem matchedDifferential_matchedSubalgebraIdem (s : Finset β) :
     rw [coe_matchedDifferential, coe_matchedSubalgebraIdem, differential_matchedIdem,
       ZeroMemClass.coe_zero]
 
-/-- Over a ring of characteristic two, such as `𝔽₂`, the matched subalgebra with the restricted
-differential is an ungraded differential algebra. -/
+/-- Over a ring of characteristic two, such as $`\mathbb{F}_2`, the matched subalgebra with the
+restricted differential is an ungraded differential algebra. -/
 theorem isUngradedDGAlgebra_matchedDifferential [DecidableEq β] {R : Type*} [CommRing R]
     [CharP R 2] :
     IsUngradedDGAlgebra (matchedDifferential R M) where

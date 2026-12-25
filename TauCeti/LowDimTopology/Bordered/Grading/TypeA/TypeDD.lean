@@ -10,51 +10,61 @@ public import TauCeti.LowDimTopology.Bordered.TypeA.TypeDD
 public import TauCeti.RingTheory.TensorProduct.Grading
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Algebra.GradedMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gradings of box tensor products of type `A` modules with type `DD` structures
+# Gradings of box tensor products of type $`A` modules with type $`DD` structures
 
-Let `M` be a type `A` module over `A`, graded by `Mg` over a `G`-set `S` with differentials of
-central degree `l_A` (`TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic`), and let `B` be a
-second differential algebra, graded by `Bg` over a group `G_B` with differential of central degree
-`l_B`. The box tensor product `M ⊠ N` with a type `DD` structure `N` over `A` and `B` is realized
-through the `A∞` module `B ⊗ M` over `A ⊗ B` (`TauCeti.UngradedAInfinityRightModule.lTensor`) and
-written in a basis as a type `D` structure over `B` (`TauCeti.TypeDStructure.typeABoxTypeD`), in
-`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`. This file grades both.
+Let $`M` be a type $`A` module over $`A`, graded by $`\mathit{Mg}` over a $`G`-set $`S` with
+differentials of central degree $`l_A`
+({module}`TauCeti.LowDimTopology.Bordered.Grading.TypeA.Basic`), and let $`B` be a second
+differential algebra, graded by $`\mathit{Bg}` over a group $`G_B` with differential of central
+degree $`l_B`. The box tensor product $`M \boxtimes N` with a type $`DD` structure $`N` over $`A`
+and $`B` is realized through the $`A_\infty` module $`B \otimes M` over $`A \otimes B`
+({name}`TauCeti.UngradedAInfinityRightModule.lTensor`) and written in a basis as a type $`D`
+structure over $`B` ({name}`TauCeti.TypeDStructure.typeABoxTypeD`), in
+{module}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`. This file grades both.
 
-* **The `A∞` module `B ⊗ M`.** A map `ρ : S → G_B → W` into a `G × G_B`-set, equivariant,
-  `ρ (g • s) (h * k⁻¹) = (g, k) • ρ s h`, and with `ρ (l_A • s) (h * l_B) = ρ s h`, grades `B ⊗ M`:
-  the pure tensor `b ⊗ m` has degree `ρ s h` for `b` of degree `h` and `m` of degree `s`
-  (`TauCeti.lTensorGradedPart`). With these parts `B ⊗ M` is graded over the grading of `A ⊗ B`
-  identifying `(l_A, 1)` with `(1, l_B)` (`TauCeti.tensorGradedPart`), with differentials of degree
-  `(l_A, 1)` (`TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`). An input of degree `g` is a
-  sum of pure tensors of degrees `(l_A ^ m, l_B ^ (-m)) g`, which move the output degree by a power
-  of `(l_A, l_B⁻¹)`, and the term `d_B b ⊗ m` of `m₁` moves it by `(1, l_B)` instead of `(l_A, 1)`;
-  the second hypothesis on `ρ` makes both invisible.
-* **The type `D` structure `M ⊠ N`.** If `M` has a basis `(e_x)` adapted to the idempotents, with
-  `e_x` of degree `gr_M x`, and the structure map of `N` has degree `(l_A, 1)` for a grading `gr_N`
-  by a `G × G_B`-set `T`, then the structure map of `M ⊠ N` over `B` has degree `l_B` for the
-  grading `e_x ⊗ y ↦ π (ρ (gr_M x) 1) (gr_N y)`. Here `W` also carries a left `G_B`-action with
-  `ρ s (k * h) = k • ρ s h`, as `k • [s, h] = [s, k h]` on `(S × G_B)/⟨(l_A, l_B⁻¹)⟩`, and
-  `π : W → T → V` into a `G_B`-set is balanced for `G × G_B` and `G_B`-equivariant in `W`, as the
-  projection to the balanced product `W ×_{G × G_B} T`
-  (`TauCeti.TypeDStructure.typeABoxTypeD_coeff_mem_homogeneousMatrices`). Taking the action on `V`
-  from `T` instead would make it trivial on the commutators of `G_B`, among them `λ_B` for the
-  bordered grading groups.
+* *The $`A_\infty` module $`B \otimes M`.* A map $`\rho : S \to G_B \to W` into a
+  $`G \times G_B`-set, equivariant, $`\rho(g \cdot s, h \cdot k^{-1}) = (g, k) \cdot \rho(s, h)`,
+  and with $`\rho(l_A \cdot s, h \cdot l_B) = \rho(s, h)`, grades $`B \otimes M`: the pure tensor
+  $`b \otimes m` has degree $`\rho s h` for $`b` of degree $`h` and $`m` of degree $`s`
+  ({name}`TauCeti.lTensorGradedPart`). With these parts $`B \otimes M` is graded over the grading of
+  $`A \otimes B` identifying $`(l_A, 1)` with $`(1, l_B)` ({name}`TauCeti.tensorGradedPart`), with
+  differentials of degree $`(l_A, 1)`
+  ({forward}`TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`). An input of degree $`g` is a
+  sum of pure tensors of degrees $`(l_A^m, l_B^{-m}) g`, which move the output degree by a power of
+  $`(l_A, l_B^{-1})`, and the term $`d_B b \otimes m` of $`m_1` moves it by $`(1, l_B)` instead of
+  $`(l_A, 1)`; the second hypothesis on $`\rho` makes both invisible.
+* *The type $`D` structure $`M \boxtimes N`.* If $`M` has a basis $`(e_x)` adapted to the
+  idempotents, with $`e_x` of degree $`gr_M x`, and the structure map of $`N` has degree $`(l_A, 1)`
+  for a grading $`gr_N` by a $`G \times G_B`-set $`T`, then the structure map of $`M \boxtimes N`
+  over $`B` has degree $`l_B` for the grading
+  $`e_x \otimes y \mapsto \pi(\rho(gr_M(x), 1), gr_N(y))`. Here $`W` also carries a left
+  $`G_B`-action with $`\rho(s, k \cdot h) = k \cdot \rho(s, h)`, as $`k \cdot [s, h] = [s, k h]` on
+  $`(S \times G_B)/\langle(l_A, l_B^{-1})\rangle`, and $`\pi : W \to T \to V` into a $`G_B`-set is
+  balanced for $`G \times G_B` and $`G_B`-equivariant in $`W`, as the projection to the balanced
+  product $`W \times_{G \times G_B} T`
+  ({forward}`TauCeti.TypeDStructure.typeABoxTypeD_coeff_mem_homogeneousMatrices`). Taking the action
+  on $`V` from $`T` instead would make it trivial on the commutators of $`G_B`, among them
+  $`\lambda_B` for the bordered grading groups.
 
 ## Main results
 
-* `TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`: the `A∞` module `B ⊗ M` over `A ⊗ B`
-  is graded.
-* `TauCeti.TypeDStructure.typeABoxTypeD_coeff_mem_homogeneousMatrices`: the box tensor product of
-  a graded type `A` module with a graded type `DD` structure is a graded type `D` structure.
+* {forward}`TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`: the $`A_\infty` module
+  $`B \otimes M` over $`A \otimes B` is graded.
+* {forward}`TauCeti.TypeDStructure.typeABoxTypeD_coeff_mem_homogeneousMatrices`: the box tensor
+  product of a graded type $`A` module with a graded type $`DD` structure is a graded type $`D`
+  structure.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of modules with type `DD` bimodules) and §2.5 (gradings of bimodules by
-  `G_1 ×_λ G_2`-sets).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of modules with type $`DD` bimodules) and §2.5 (gradings of bimodules by
+  $`G_1 \times_\lambda G_2`-sets).
 -/
 
 public section
@@ -68,14 +78,14 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {G : Type*} [Group G]
   {Mg : S → Submodule R M} {d : A →ₗ[R] A} {B : Type*} [Ring B] [Algebra R B] {GB : Type*}
   [Group GB] {Bg : GB → Submodule R B} {W : Type*} [MulAction (G × GB) W]
 
-/-- A pair of central elements is central in `G × G_B`. -/
+/-- A pair of central elements is central in $`G \times G_B`. -/
 private theorem prodMk_mem_center {a : G} {b : GB} (ha : a ∈ Subgroup.center G)
     (hb : b ∈ Subgroup.center GB) : (a, b) ∈ Subgroup.center (G × GB) := by
   rw [Subgroup.center_prod]
   exact ⟨ha, hb⟩
 
-/-- If `ρ` is equivariant and `ρ (l_A • s) (h * l_B) = ρ s h`, the powers of `(l_A, l_B⁻¹)` fix
-the values of `ρ`. -/
+/-- If {lean}`ρ` is equivariant and $`\rho(l_A \cdot s, h \cdot l_B) = \rho(s, h)`, the powers of
+$`(l_A, l_B^{-1})` fix the values of {lean}`ρ`. -/
 private theorem smul_eq_of_mem_zpowers {lA : G} {lB : GB} {ρ : S → GB → W}
     (hρ : ∀ (g : G) (k : GB) s h, ρ (g • s) (h * k⁻¹) = (g, k) • ρ s h)
     (hρl : ∀ s h, ρ (lA • s) (h * lB) = ρ s h) {z : G × GB}
@@ -84,8 +94,9 @@ private theorem smul_eq_of_mem_zpowers {lA : G} {lB : GB} {ρ : S → GB → W}
     rw [MulAction.mem_stabilizer_iff, ← hρ, inv_inv, hρl]
   exact (Subgroup.zpowers_le.mpr h₁) hz
 
-/-- If `ρ` is equivariant and `ρ (l_A • s) (h * l_B) = ρ s h`, multiplying the second argument by
-the central `l_B` on the left acts on the values of `ρ` as `(l_A⁻¹, 1)`. -/
+/-- If {lean}`ρ` is equivariant and $`\rho(l_A \cdot s, h \cdot l_B) = \rho(s, h)`, multiplying the
+second argument by the central $`l_B` on the left acts on the values of {lean}`ρ` as
+$`(l_A^{-1}, 1)`. -/
 private theorem apply_mul_left_eq_smul {lA : G} {lB : GB} {ρ : S → GB → W}
     (hρ : ∀ (g : G) (k : GB) s h, ρ (g • s) (h * k⁻¹) = (g, k) • ρ s h)
     (hρl : ∀ s h, ρ (lA • s) (h * lB) = ρ s h) (hlB : lB ∈ Subgroup.center GB) (s : S) (h : GB) :
@@ -93,14 +104,17 @@ private theorem apply_mul_left_eq_smul {lA : G} {lB : GB} {ρ : S → GB → W}
   rw [← Subgroup.mem_center_iff.mp hlB h, ← hρ, inv_one, mul_one, ← hρl (lA⁻¹ • s) h,
     smul_inv_smul]
 
-/-- **The `A∞` module `B ⊗ M` over `A ⊗ B` is graded.** Let `M` be graded by `Mg` over a `G`-set
-`S`, with differentials of central degree `l_A`, and let `B` be graded multiplicatively by `Bg`,
-with differential of central degree `l_B`. Let `ρ : S → G_B → W` map into a `G × G_B`-set,
-equivariantly, `ρ (g • s) (h * k⁻¹) = (g, k) • ρ s h`, and with `ρ (l_A • s) (h * l_B) = ρ s h`.
-Then `B ⊗ M` (`TauCeti.UngradedAInfinityRightModule.lTensor`) is graded by the parts
-`TauCeti.lTensorGradedPart Bg Mg ρ`, the pure tensor `b ⊗ m` having degree `ρ s h` for `b` of
-degree `h` and `m` of degree `s`, over the grading of `A ⊗ B` in which `(l_A, 1)` and `(1, l_B)`
-are identified (`TauCeti.tensorGradedPart`), with differentials of degree `(l_A, 1)`. -/
+/-- *The $`A_\infty` module $`B \otimes M` over $`A \otimes B` is graded.* Let {lean}`M` be graded
+by {lean}`Mg` over a {lean}`G`-set {lean}`S`, with differentials of central degree $`l_A`, and let
+{lean}`B` be graded multiplicatively by {lean}`Bg`, with differential of central degree $`l_B`. Let
+$`\rho : S \to G_B \to W` map into a $`G \times G_B`-set, equivariantly,
+$`\rho(g \cdot s, h \cdot k^{-1}) = (g, k) \cdot \rho(s, h)`, and with
+$`\rho(l_A \cdot s, h \cdot l_B) = \rho(s, h)`. Then $`B \otimes M`
+({name}`TauCeti.UngradedAInfinityRightModule.lTensor`) is graded by the parts
+{lean}`TauCeti.lTensorGradedPart Bg Mg ρ`, the pure tensor $`b \otimes m` having degree $`\rho s h`
+for $`b` of degree $`h` and {lean}`m` of degree {lean}`s`, over the grading of $`A \otimes B` in
+which $`(l_A, 1)` and $`(1, l_B)` are identified ({name}`TauCeti.tensorGradedPart`), with
+differentials of degree $`(l_A, 1)`. -/
 theorem UngradedAInfinityRightModule.IsGraded.lTensor [CharP R 2]
     {Mm : UngradedAInfinityRightModule d M} {lA : G} (hMm : Mm.IsGraded Ag Mg lA)
     {dB : B →ₗ[R] B} (hB : IsUngradedDGAlgebra dB)
@@ -164,19 +178,21 @@ variable [CharP R 2] {dB : B →ₗ[R] B} {K K' : Type*} [DecidableEq K] {ιA : 
   (hidemB : ∀ t, IsIdempotentElem (ιB t)) (hιB : ∀ t, dB (ιB t) = 0)
   (hbM : ∀ x s, Mm.act 1 (fun _ => ιA s) (bM x) = if σ x = s then bM x else 0)
 
-/-- **The box tensor product `M ⊠ N` of a graded type `A` module with a graded type `DD` structure
-is a graded type `D` structure.** Let `M` have a basis `(e_x)` adapted to the idempotents, with
-`e_x` of degree `gr_M x` in a `G`-set `S`, and let `M` be graded by the spans of these basis
-vectors, with differentials of central degree `l_A`. Let `B` be graded multiplicatively by `Bg`,
-with differential of central degree `l_B` and idempotents of degree `1`, and let the structure map
-of the type `DD` structure `N` over `A` and `B` have degree `(l_A, 1)` for a grading `gr_N` of its
-generators by a `G × G_B`-set `T`, over the grading of `A ⊗ B` identifying `(l_A, 1)` with
-`(1, l_B)`. Let `ρ : S → G_B → W` be as in
-`TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`, and equivariant for a left `G_B`-action on
-`W`, `ρ s (k * h) = k • ρ s h`. Let `π : W → T → V` into a `G_B`-set be balanced,
-`π (k • w) t = π w (k⁻¹ • t)`, and `G_B`-equivariant in `W`, `π (k • w) t = k • π w t`. Then the
-structure map of `M ⊠ N` (`TauCeti.TypeDStructure.typeABoxTypeD`) has degree `l_B` for the grading
-`e_x ⊗ y ↦ π (ρ (gr_M x) 1) (gr_N y)` of its generators. -/
+/-- *The box tensor product $`M \boxtimes N` of a graded type {lean}`A` module with a graded type
+$`DD` structure is a graded type $`D` structure.* Let {lean}`M` have a basis $`(e_x)` adapted to the
+idempotents, with $`e_x` of degree $`gr_M x` in a {lean}`G`-set {lean}`S`, and let {lean}`M` be
+graded by the spans of these basis vectors, with differentials of central degree $`l_A`. Let
+{lean}`B` be graded multiplicatively by {lean}`Bg`, with differential of central degree $`l_B` and
+idempotents of degree $`1`, and let the structure map of the type $`DD` structure {lean}`N` over
+{lean}`A` and {lean}`B` have degree $`(l_A, 1)` for a grading $`gr_N` of its generators by a
+$`G \times G_B`-set {lean}`T`, over the grading of $`A \otimes B` identifying $`(l_A, 1)` with
+$`(1, l_B)`. Let $`\rho : S \to G_B \to W` be as in
+{name}`TauCeti.UngradedAInfinityRightModule.IsGraded.lTensor`, and equivariant for a left
+$`G_B`-action on {lean}`W`, $`\rho(s, k \cdot h) = k \cdot \rho(s, h)`. Let $`\pi : W \to T \to V`
+into a $`G_B`-set be balanced, $`\pi (k \cdot w) t = \pi w (k^{-1} \cdot t)`, and $`G_B`-equivariant
+in {lean}`W`, $`\pi (k \cdot w) t = k \cdot \pi w t`. Then the structure map of $`M \boxtimes N`
+({name}`TauCeti.TypeDStructure.typeABoxTypeD`) has degree $`l_B` for the grading
+$`e_x \otimes y \mapsto \pi(\rho(gr_M(x), 1), gr_N(y))` of its generators. -/
 theorem typeABoxTypeD_coeff_mem_homogeneousMatrices {grM : X → S} {lA : G}
     (hMm : Mm.IsGraded Ag (fun s ↦ Submodule.span R (bM '' (grM ⁻¹' {s}))) lA)
     (hBg : ∀ {g h : GB} {b b' : B}, b ∈ Bg g → b' ∈ Bg h → b * b' ∈ Bg (g * h)) {lB : GB}

@@ -6,93 +6,107 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Heegaard.ConnectedSum.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The minus, infinity and plus complexes of connected sums with `S¹ × S²`
+# The minus, infinity and plus complexes of connected sums with $`S^1 \times S^2`
 
-The connected sum `Y # (S¹ × S²)` of a pointed Heegaard diagram with the genus-one diagram of
-`S¹ × S²`, taken in a region `r₀` (`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the
-generators `(x, i)` of the original diagram paired with one of the two new intersection points
-`p = 0` and `q = 1`, and two new regions, the bigons `B₁` and `B₂`. Its hat complex is the hat
-complex of `Y` tensored with the two-dimensional space `W` on `p` and `q` with zero differential
-(`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`),
-when `r₀` contains a basepoint. This file shows that the same holds for the combinatorial minus,
-infinity and plus complexes of `TauCeti.LowDimTopology.Heegaard.MinusDifferential`, which
-count domains with any multiplicity at the basepoints, and in any region `r₀`.
+The connected sum $`Y \# (S^1 \times S^2)` of a pointed Heegaard diagram with the genus-one diagram
+of $`S^1 \times S^2`, taken in a region $`r_0`
+({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the generators $`(x, i)` of the
+original diagram paired with one of the two new intersection points $`p = 0` and $`q = 1`, and two
+new regions, the bigons $`B_1` and $`B_2`. Its hat complex is the hat complex of $`Y` tensored with
+the two-dimensional space $`W` on $`p` and $`q` with zero differential
+({name}`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`),
+when $`r_0` contains a basepoint. This file shows that the same holds for the combinatorial minus,
+infinity and plus complexes of {module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`, which
+count domains with any multiplicity at the basepoints, and in any region $`r_0`.
 
-**Lifting domains.** A domain of the connected sum from `(x, i)` to `(y, j)` is counted by the
-minus differential exactly when its restriction `E` to the old regions is a nonnegative domain from
-`x` to `y` of Maslov index `1 - (j - i)` and its multiplicities `a` and `b` on the two bigons are
-nonnegative with `a + b = 2 E(r₀) + (j - i)`
-(`TauCeti.HeegaardRegionSystem.mem_minusDomains_sumCircleTimesSphere_iff`). So each old domain `E`
-has `2 E(r₀) + (j - i) + 1` lifts, all with the multiplicities of `E` at the basepoints
-(`TauCeti.HeegaardRegionSystem.minusDomains_sumCircleTimesSphere`).
+*Lifting domains.* A domain of the connected sum from $`(x, i)` to $`(y, j)` is counted by the minus
+differential exactly when its restriction $`E` to the old regions is a nonnegative domain from $`x`
+to $`y` of Maslov index $`1 - (j - i)` and its multiplicities $`a` and $`b` on the two bigons are
+nonnegative with $`a + b = 2 E(r_0) + (j - i)`
+({forward}`TauCeti.HeegaardRegionSystem.mem_minusDomains_sumCircleTimesSphere_iff`). So each old
+domain $`E` has $`2 E(r_0) + (j - i) + 1` lifts, all with the multiplicities of $`E` at the
+basepoints ({forward}`TauCeti.HeegaardRegionSystem.minusDomains_sumCircleTimesSphere`).
 
 * Between generators with the same new point, the lifted domains are the domains counted by the
-  minus differential of `Y`, each lifting in an odd number `2 E(r₀) + 1` of ways. In particular
-  the connected sum has finitely many of them exactly when `Y` has
-  (`TauCeti.HeegaardRegionSystem.finite_minusDomains_sumCircleTimesSphere_self_iff`).
-* From `p` to `q`, the lifted domains have Maslov index `0` and lift in `2 E(r₀) + 2` ways; from
-  `q` to `p` they have Maslov index `2` and lift in `2 E(r₀)` ways. Both numbers are even.
+  minus differential of $`Y`, each lifting in an odd number $`2 E(r_0) + 1` of ways. In particular
+  the connected sum has finitely many of them exactly when $`Y` has
+  ({forward}`TauCeti.HeegaardRegionSystem.finite_minusDomains_sumCircleTimesSphere_self_iff`).
+* From $`p` to $`q`, the lifted domains have Maslov index $`0` and lift in $`2 E(r_0) + 2` ways;
+  from $`q` to $`p` they have Maslov index $`2` and lift in $`2 E(r_0)` ways. Both numbers are even.
 
-Modulo two, the minus coefficient of the connected sum from `(x, i)` to `(y, j)` is therefore that
-of `Y` from `x` to `y` when `i = j` and zero otherwise
-(`TauCeti.HeegaardRegionSystem.minusCoefficient_sumCircleTimesSphere`). This holds also when
-infinitely many domains are counted, as the coefficient is then zero on both sides. Under the
-splitting of the chains into their components at the generators `(x, p)` and `(x, q)`
-(`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), the minus and the infinity
-differentials of the connected sum are two copies of those of `Y`, and the plus differential acts
+Modulo two, the minus coefficient of the connected sum from $`(x, i)` to $`(y, j)` is therefore that
+of $`Y` from $`x` to $`y` when $`i = j` and zero otherwise
+({forward}`TauCeti.HeegaardRegionSystem.minusCoefficient_sumCircleTimesSphere`). This holds also
+when infinitely many domains are counted, as the coefficient is then zero on both sides. Under the
+splitting of the chains into their components at the generators $`(x, p)` and $`(x, q)`
+({name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), the minus and the infinity
+differentials of the connected sum are two copies of those of $`Y`, and the plus differential acts
 on the classes of chains componentwise. This is the chain-level form of
-`HF°(Y # (S¹ × S²)) ≅ HF°(Y) ⊗ W` for the flavors `° = -, ∞, +`.
+$`\operatorname{HF}^\circ(Y \# (S^1 \times S^2)) \cong \operatorname{HF}^\circ(Y) \otimes W` for the
+flavors $`\circ = -, \infty, +`.
 
-Iterating, the minus coefficient of the `k`-fold connected sum from `(x, ε)` to `(y, δ)`, for
-`ε, δ : Fin k → Fin 2`, is that of `Y` when `ε = δ` and zero otherwise
-(`TauCeti.HeegaardRegionSystem.minusCoefficient_iterateSumCircleTimesSphere`). Starting from the
-genus-one diagram of a lens space `L(p, q)`, whose minus differential vanishes, the minus, infinity
-and plus differentials of the diagrams of `L(p, q) # #ᵏ (S¹ × S²)` vanish. So their complex `CF⁻`
-is the free `(ZMod 2)[U]`-module on the `p * 2 ^ k` generators with zero differential, and is its
-own homology. For `p = 1` the diagram is one of `#ᵏ (S¹ × S²)`, with `2 ^ k` generators; this is
-the rank that `HF⁻(#ᵏ (S¹ × S²)) ≅ Λ^* 𝔽₂ᵏ ⊗ 𝔽₂[U]` predicts, and the relative gradings of these
-generators are the exterior-algebra degrees
-(`TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`). This file
-proves only the vanishing of the differentials; it does not compute the homology as a module.
+Iterating, the minus coefficient of the $`k`-fold connected sum from $`(x, \varepsilon)` to
+$`(y, \delta)`, for $`\varepsilon, \delta : \operatorname{Fin}(k) \to \operatorname{Fin}(2)`, is
+that of $`Y` when $`\varepsilon = \delta` and zero otherwise
+({forward}`TauCeti.HeegaardRegionSystem.minusCoefficient_iterateSumCircleTimesSphere`). Starting
+from the genus-one diagram of a lens space $`L(p, q)`, whose minus differential vanishes, the minus,
+infinity and plus differentials of the diagrams of $`L(p, q) \# \#^k (S^1 \times S^2)` vanish. So
+their complex $`\operatorname{CF}^-` is the free $`(\operatorname{ZMod}(2))[U]`-module on the
+$`p \cdot 2^k` generators with zero differential, and is its own homology. For $`p = 1` the diagram
+is one of $`\#^k (S^1 \times S^2)`, with $`2^k` generators; this is the rank that
+$`\operatorname{HF}^-(\#^k (S^1 \times S^2)) \cong \Lambda^* \mathbb{F}_2^k \otimes \mathbb{F}_2[U]`
+predicts, and the relative gradings of these generators are the exterior-algebra degrees
+({name}`TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`). This
+file proves only the vanishing of the differentials; it does not compute the homology as a module.
 
-As in `TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains rather than
-of holomorphic disks.
+As in {module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`, these are counts of domains
+rather than of holomorphic disks.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardRegionSystem`:
 
-* `mem_minusDomains_sumCircleTimesSphere_iff`, `minusDomains_sumCircleTimesSphere`: the domains
-  counted by the minus differential of the connected sum, as lifts of old domains.
-* `image_minusDomains_sumCircleTimesSphere_self` and
-  `finite_minusDomains_sumCircleTimesSphere_self_iff`: between generators with the same new point,
-  they restrict to the counted domains of the original diagram.
-* `minusCoefficient_sumCircleTimesSphere`: the minus coefficients of the connected sum.
-* `addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere` and
-  `addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere`: its minus and
-  infinity differentials are two copies of those of the original diagram.
-* `plusDifferential_sumCircleTimesSphere_mk`: so is its plus differential, on classes of chains.
-* `minusDifferential_sumCircleTimesSphere_comp_self_eq_zero_iff`: its minus differential squares to
-  zero exactly when that of the original diagram does.
-* `minusCoefficient_iterateSumCircleTimesSphere`: the minus coefficients of the `k`-fold connected
-  sum.
-* `minusDifferential_iterateSumCircleTimesSphere_lensSpace`,
-  `infinityDifferential_iterateSumCircleTimesSphere_lensSpace` and
-  `plusDifferential_iterateSumCircleTimesSphere_lensSpace`: the differentials of the diagrams of
-  `L(p, q) # #ᵏ (S¹ × S²)` vanish.
+* {forward (full := TauCeti.HeegaardRegionSystem.mem_minusDomains_sumCircleTimesSphere_iff)}`mem_minusDomains_sumCircleTimesSphere_iff`,
+  {forward (full := TauCeti.HeegaardRegionSystem.minusDomains_sumCircleTimesSphere)}`minusDomains_sumCircleTimesSphere`:
+  the domains counted by the minus differential of the connected sum, as lifts of old domains.
+* {forward (full := TauCeti.HeegaardRegionSystem.image_minusDomains_sumCircleTimesSphere_self)}`image_minusDomains_sumCircleTimesSphere_self`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.finite_minusDomains_sumCircleTimesSphere_self_iff)}`finite_minusDomains_sumCircleTimesSphere_self_iff`:
+  between generators with the same new point, they restrict to the counted domains of the original
+  diagram.
+* {forward (full := TauCeti.HeegaardRegionSystem.minusCoefficient_sumCircleTimesSphere)}`minusCoefficient_sumCircleTimesSphere`:
+  the minus coefficients of the connected sum.
+* {forward (full := TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere)}`addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere)}`addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere`:
+  its minus and infinity differentials are two copies of those of the original diagram.
+* {forward (full := TauCeti.HeegaardRegionSystem.plusDifferential_sumCircleTimesSphere_mk)}`plusDifferential_sumCircleTimesSphere_mk`:
+  so is its plus differential, on classes of chains.
+* {forward (full := TauCeti.HeegaardRegionSystem.minusDifferential_sumCircleTimesSphere_comp_self_eq_zero_iff)}`minusDifferential_sumCircleTimesSphere_comp_self_eq_zero_iff`:
+  its minus differential squares to zero exactly when that of the original diagram does.
+* {forward (full := TauCeti.HeegaardRegionSystem.minusCoefficient_iterateSumCircleTimesSphere)}`minusCoefficient_iterateSumCircleTimesSphere`:
+  the minus coefficients of the $`k`-fold connected sum.
+* {forward (full := TauCeti.HeegaardRegionSystem.minusDifferential_iterateSumCircleTimesSphere_lensSpace)}`minusDifferential_iterateSumCircleTimesSphere_lensSpace`,
+  {forward (full := TauCeti.HeegaardRegionSystem.infinityDifferential_iterateSumCircleTimesSphere_lensSpace)}`infinityDifferential_iterateSumCircleTimesSphere_lensSpace`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.plusDifferential_iterateSumCircleTimesSphere_lensSpace)}`plusDifferential_iterateSumCircleTimesSphere_lensSpace`:
+  the differentials of the diagrams of $`L(p, q) \# \#^k (S^1 \times S^2)` vanish.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes `CF^∞`, `CF⁻`,
-  `CF⁺`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes
+  $`\operatorname{CF}^\infty`, $`\operatorname{CF}^-`, $`\operatorname{CF}^+`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202) (the connected sum formulas and
-  `HF⁺(#ᵏ (S¹ × S²))`).
+  $`\operatorname{HF}^+(\#^k (S^1 \times S^2))`).
 -/
 
 public section
@@ -112,10 +126,10 @@ section Domains
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) {χ : Region → ℤ}
 
-/-- A domain of the connected sum with `S¹ × S²` in `r₀` is counted by its minus differential
-from `(x, i)` to `(y, j)` exactly when its restriction `E` to the old regions is a nonnegative
-domain from `x` to `y` of Maslov index `1 - (j - i)`, and its multiplicities on the two bigons are
-nonnegative with sum `2 E(r₀) + (j - i)`. -/
+/-- A domain of the connected sum with $`S^1 \times S^2` in {lean}`r₀` is counted by its minus
+differential from $`(x, i)` to $`(y, j)` exactly when its restriction $`E` to the old regions is a
+nonnegative domain from {lean}`x` to {lean}`y` of Maslov index $`1 - (j - i)`, and its
+multiplicities on the two bigons are nonnegative with sum $`2 E(r_0) + (j - i)`. -/
 theorem mem_minusDomains_sumCircleTimesSphere_iff {x y : H.Generator} {i j : Fin 2}
     {D : Region ⊕ Fin 2 → ℤ} :
     D ∈ (H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
@@ -138,10 +152,11 @@ theorem mem_minusDomains_sumCircleTimesSphere_iff {x y : H.Generator} {i j : Fin
       exact_mod_cast hs
     exact ⟨⟨hD, by linarith⟩, ⟨hD₀, h₀, h₁⟩, by linarith⟩
 
-/-- **The counted domains of the connected sum are lifts of old domains.** The domains counted by
-the minus differential of the connected sum with `S¹ × S²` in `r₀` from `(x, i)` to `(y, j)` are
-the extensions of the nonnegative domains `E` from `x` to `y` of Maslov index `1 - (j - i)` by
-multiplicities `a` and `2 E(r₀) + (j - i) - a` on the two bigons, for `0 ≤ a ≤ 2 E(r₀) + (j - i)`.
+/-- *The counted domains of the connected sum are lifts of old domains.* The domains counted by the
+minus differential of the connected sum with $`S^1 \times S^2` in {lean}`r₀` from $`(x, i)` to
+$`(y, j)` are the extensions of the nonnegative domains $`E` from {lean}`x` to {lean}`y` of Maslov
+index $`1 - (j - i)` by multiplicities $`a` and $`2 E(r_0) + (j - i) - a` on the two bigons, for
+$`0 \le a \le 2 E(r_0) + (j - i)`.
 -/
 theorem minusDomains_sumCircleTimesSphere (x y : H.Generator) (i j : Fin 2) :
     (H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
@@ -169,8 +184,8 @@ theorem minusDomains_sumCircleTimesSphere (x y : H.Generator) (i j : Fin 2) :
     exact ⟨hE, ha₀, by omega, by omega⟩
 
 /-- Between generators with the same new point, the restrictions to the old regions of the domains
-counted by the minus differential of the connected sum with `S¹ × S²` are exactly the domains
-counted by the minus differential of the original diagram. -/
+counted by the minus differential of the connected sum with $`S^1 \times S^2` are exactly the
+domains counted by the minus differential of the original diagram. -/
 theorem image_minusDomains_sumCircleTimesSphere_self (x y : H.Generator) (i : Fin 2) :
     (· ∘ Sum.inl) '' (H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
         (H.addBasepointGenerator r₀ x i) (H.addBasepointGenerator r₀ y i) =
@@ -191,8 +206,8 @@ theorem image_minusDomains_sumCircleTimesSphere_self (x y : H.Generator) (i : Fi
       Matrix.cons_val_one, Matrix.cons_val_fin_one, sub_self, add_zero]
     exact ⟨⟨hD, hE₀, by simpa using hμ⟩, le_rfl, by omega, by omega⟩
 
-/-- Between generators with the same new point, the connected sum with `S¹ × S²` has finitely many
-domains counted by its minus differential exactly when the original diagram has. -/
+/-- Between generators with the same new point, the connected sum with $`S^1 \times S^2` has
+finitely many domains counted by its minus differential exactly when the original diagram has. -/
 theorem finite_minusDomains_sumCircleTimesSphere_self_iff (x y : H.Generator) (i : Fin 2) :
     ((H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
         (H.addBasepointGenerator r₀ x i) (H.addBasepointGenerator r₀ y i)).Finite ↔
@@ -206,9 +221,9 @@ theorem finite_minusDomains_sumCircleTimesSphere_self_iff (x y : H.Generator) (i
   obtain ⟨hD, hE₀, hμ⟩ := hE
   exact mem_minusDomains_iff.mpr ⟨hD, hE₀, by simpa using hμ⟩
 
-/-- The fibre over an old domain `E` of the domains counted by the minus differential of the
-connected sum from `(x, i)` to `(y, j)` has `2 E(r₀) + (j - i) + 1` elements, the possible
-multiplicities on the bigon `B₁`. -/
+/-- The fibre over an old domain {lean}`E` of the domains counted by the minus differential of the
+connected sum from $`(x, i)` to $`(y, j)` has $`2 E(r_0) + (j - i) + 1` elements, the possible
+multiplicities on the bigon $`B_1`. -/
 private theorem card_filter_minusDomains_sumCircleTimesSphere {x y : H.Generator} {i j : Fin 2}
     [DecidableEq (Region → ℤ)]
     (hS : ((H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
@@ -237,7 +252,7 @@ private theorem card_filter_minusDomains_sumCircleTimesSphere {x y : H.Generator
   rw [hfib, Finset.card_image_of_injective _ fun a b h => by simpa using congrFun h (Sum.inr 0),
     Int.card_Icc, sub_zero]
 
-/-- The parity of the number `2 E(r₀) + (j - i) + 1` of lifts of an old domain: odd when `i = j`
+/-- The parity of the number $`2 E(r_0) + (j - i) + 1` of lifts of an old domain: odd when $`i = j`
 and even otherwise. -/
 private theorem natCast_toNat_two_mul_add_sub_add_one {e : ℤ} {i j : Fin 2}
     (h : 0 ≤ 2 * e + ((j : ℤ) - i) + 1) :
@@ -247,7 +262,7 @@ private theorem natCast_toNat_two_mul_add_sub_add_one {e : ℤ} {i j : Fin 2}
   fin_cases i <;> fin_cases j <;> simp [CharTwo.two_eq_zero, CharTwo.add_self_eq_zero]
 
 /-- Modulo two, the fibre over an old domain of the domains counted by the minus differential of
-the connected sum from `(x, i)` to `(y, j)` counts once when `i = j` and not at all otherwise. -/
+the connected sum from $`(x, i)` to $`(y, j)` counts once when $`i = j` and not at all otherwise. -/
 private theorem card_filter_minusDomains_sumCircleTimesSphere_smul {x y : H.Generator}
     {i j : Fin 2} [DecidableEq (Region → ℤ)]
     (hS : ((H.sumCircleTimesSphere r₀).minusDomains (sumCircleTimesSphereEuler χ r₀)
@@ -269,9 +284,10 @@ section Coefficient
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint] (r₀ : Region)
   {χ : Region → ℤ}
 
-/-- **The minus coefficients of the connected sum with `S¹ × S²`.** The coefficient of the minus
-differential of the connected sum with `S¹ × S²` in any region `r₀`, from `(x, i)` to `(y, j)`, is
-that of the original diagram from `x` to `y` when `i = j`, and zero otherwise. -/
+/-- *The minus coefficients of the connected sum with $`S^1 \times S^2`.* The coefficient of the
+minus differential of the connected sum with $`S^1 \times S^2` in any region {lean}`r₀`, from
+$`(x, i)` to $`(y, j)`, is that of the original diagram from {lean}`x` to {lean}`y` when $`i = j`,
+and zero otherwise. -/
 @[simp]
 theorem minusCoefficient_sumCircleTimesSphere (x y : H.Generator) (i j : Fin 2) :
     (H.sumCircleTimesSphere r₀).minusCoefficient (sumCircleTimesSphereEuler χ r₀)
@@ -311,12 +327,13 @@ theorem minusCoefficient_sumCircleTimesSphere (x y : H.Generator) (i j : Fin 2) 
 
 /-! ### The minus, infinity and plus differentials -/
 
-/-- **The minus complex of the connected sum with `S¹ × S²`.** Under the splitting of the chains
-of the connected sum with `S¹ × S²` in any region into their components at the generators
-`(x, p)` and `(x, q)` (`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), its minus
-differential is the minus differential of the original diagram on each component. So
-`CF⁻(Y # (S¹ × S²))` is `CF⁻(Y) ⊗_{𝔽₂} W`, with `W` the two-dimensional space on `p` and `q`
-carrying the zero differential. -/
+/-- *The minus complex of the connected sum with $`S^1 \times S^2`.* Under the splitting of the
+chains of the connected sum with $`S^1 \times S^2` in any region into their components at the
+generators $`(x, p)` and $`(x, q)`
+({name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv`), its minus differential is the
+minus differential of the original diagram on each component. So
+$`\operatorname{CF}^-(Y \# (S^1 \times S^2))` is $`\operatorname{CF}^-(Y) \otimes_{\mathbb{F}_2} W`,
+with $`W` the two-dimensional space on $`p` and $`q` carrying the zero differential. -/
 theorem addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere :
     (H.addBasepointChainProdEquiv r₀).toLinearMap ∘ₗ
         (H.sumCircleTimesSphere r₀).minusDifferential (sumCircleTimesSphereEuler χ r₀) =
@@ -328,10 +345,10 @@ theorem addBasepointChainProdEquiv_comp_minusDifferential_sumCircleTimesSphere :
   refine Prod.ext (Finsupp.ext fun y => ?_) (Finsupp.ext fun y => ?_) <;>
     fin_cases k <;> simp
 
-/-- **The infinity complex of the connected sum with `S¹ × S²`.** Under the splitting of the chains
-of the connected sum with `S¹ × S²` in any region into their components at the generators
-`(x, p)` and `(x, q)`, its infinity differential is the infinity differential of the original
-diagram on each component. -/
+/-- *The infinity complex of the connected sum with $`S^1 \times S^2`.* Under the splitting of the
+chains of the connected sum with $`S^1 \times S^2` in any region into their components at the
+generators $`(x, p)` and $`(x, q)`, its infinity differential is the infinity differential of the
+original diagram on each component. -/
 theorem addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere :
     (H.addBasepointChainProdEquiv r₀).toLinearMap ∘ₗ
         (H.sumCircleTimesSphere r₀).infinityDifferential (sumCircleTimesSphereEuler χ r₀) =
@@ -343,10 +360,11 @@ theorem addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSpher
   refine Prod.ext (Finsupp.ext fun y => ?_) (Finsupp.ext fun y => ?_) <;>
     fin_cases k <;> simp
 
-/-- **The plus complex of the connected sum with `S¹ × S²`.** The plus differential of the
-connected sum with `S¹ × S²` in any region sends the class of the chain of `CF^∞` with components
-`c₁` at the generators `(x, p)` and `c₂` at the generators `(x, q)` to the class of the chain with
-components `∂^∞ c₁` and `∂^∞ c₂`, where `∂^∞` is the infinity differential of the original
+/-- *The plus complex of the connected sum with $`S^1 \times S^2`.* The plus differential of the
+connected sum with $`S^1 \times S^2` in any region sends the class of the chain of
+$`\operatorname{CF}^\infty` with components {lean}`c₁` at the generators $`(x, p)` and {lean}`c₂` at
+the generators $`(x, q)` to the class of the chain with components $`\partial^\infty(c_1)` and
+$`\partial^\infty(c_2)`, where $`\partial^\infty` is the infinity differential of the original
 diagram. -/
 theorem plusDifferential_sumCircleTimesSphere_mk (c₁ c₂ : H.Generator →₀ (ZMod 2)[T;T⁻¹]) :
     (H.sumCircleTimesSphere r₀).plusDifferential (sumCircleTimesSphereEuler χ r₀)
@@ -360,8 +378,8 @@ theorem plusDifferential_sumCircleTimesSphere_mk (c₁ c₂ : H.Generator →₀
     (H.addBasepointChainProdEquiv_comp_infinityDifferential_sumCircleTimesSphere (χ := χ) r₀)
     ((H.addBasepointChainProdEquiv r₀).symm (c₁, c₂))
 
-/-- The minus differential of the connected sum with `S¹ × S²` in any region vanishes exactly when
-that of the original diagram does. -/
+/-- The minus differential of the connected sum with $`S^1 \times S^2` in any region vanishes
+exactly when that of the original diagram does. -/
 theorem minusDifferential_sumCircleTimesSphere_eq_zero_iff :
     (H.sumCircleTimesSphere r₀).minusDifferential (sumCircleTimesSphereEuler χ r₀) = 0 ↔
       H.minusDifferential χ = 0 := by
@@ -375,8 +393,8 @@ theorem minusDifferential_sumCircleTimesSphere_eq_zero_iff :
     obtain ⟨⟨y, j⟩, rfl⟩ := (H.addBasepointGeneratorEquiv r₀).surjective g'
     simp [h]
 
-/-- The infinity differential of the connected sum with `S¹ × S²` in any region vanishes exactly
-when that of the original diagram does. -/
+/-- The infinity differential of the connected sum with $`S^1 \times S^2` in any region vanishes
+exactly when that of the original diagram does. -/
 theorem infinityDifferential_sumCircleTimesSphere_eq_zero_iff :
     (H.sumCircleTimesSphere r₀).infinityDifferential (sumCircleTimesSphereEuler χ r₀) = 0 ↔
       H.infinityDifferential χ = 0 := by
@@ -384,7 +402,7 @@ theorem infinityDifferential_sumCircleTimesSphere_eq_zero_iff :
     ← minusDifferential_eq_zero_iff, ← minusDifferential_eq_zero_iff,
     minusDifferential_sumCircleTimesSphere_eq_zero_iff]
 
-/-- The minus differential of the connected sum with `S¹ × S²` in any region squares to zero
+/-- The minus differential of the connected sum with $`S^1 \times S^2` in any region squares to zero
 exactly when that of the original diagram does. -/
 theorem minusDifferential_sumCircleTimesSphere_comp_self_eq_zero_iff :
     (H.sumCircleTimesSphere r₀).minusDifferential (sumCircleTimesSphereEuler χ r₀) ∘ₗ
@@ -398,16 +416,17 @@ theorem minusDifferential_sumCircleTimesSphere_comp_self_eq_zero_iff :
 
 end Coefficient
 
-/-! ### The `k`-fold connected sum -/
+/-! ### The $`k`-fold connected sum -/
 
 section Iterate
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint] (r₀ : Region)
   (χ : Region → ℤ)
 
-/-- **The minus coefficients of the `k`-fold connected sum with `S¹ × S²`.** The coefficient of the
-minus differential of the `k`-fold connected sum with `S¹ × S²` in the region `r₀` from `(x, ε)` to
-`(y, δ)` is that of the original diagram from `x` to `y` when `ε = δ`, and zero otherwise. -/
+/-- *The minus coefficients of the {lean}`k`-fold connected sum with $`S^1 \times S^2`.* The
+coefficient of the minus differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in
+the region {lean}`r₀` from $`(x, \varepsilon)` to $`(y, \delta)` is that of the original diagram
+from {lean}`x` to {lean}`y` when $`\varepsilon = \delta`, and zero otherwise. -/
 @[simp]
 theorem minusCoefficient_iterateSumCircleTimesSphere (x y : H.Generator) :
     ∀ k (ε δ : Fin k → Fin 2),
@@ -440,8 +459,8 @@ theorem minusCoefficient_iterateSumCircleTimesSphere (x y : H.Generator) :
     by_cases h₁ : Fin.init ε = Fin.init δ <;> by_cases h₂ : ε (Fin.last k) = δ (Fin.last k) <;>
       simp [hεδ, h₁, h₂]
 
-/-- The minus differential of the `k`-fold connected sum with `S¹ × S²` in any region vanishes
-exactly when that of the original diagram does. -/
+/-- The minus differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in any region
+vanishes exactly when that of the original diagram does. -/
 theorem minusDifferential_iterateSumCircleTimesSphere_eq_zero_iff :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).minusDifferential
         (iterateSumCircleTimesSphereEuler χ r₀ k) = 0 ↔ H.minusDifferential χ = 0
@@ -458,8 +477,8 @@ theorem minusDifferential_iterateSumCircleTimesSphere_eq_zero_iff :
       (IteratedSum.inl r₀ k)).trans
         (minusDifferential_iterateSumCircleTimesSphere_eq_zero_iff k)
 
-/-- The infinity differential of the `k`-fold connected sum with `S¹ × S²` in any region vanishes
-exactly when that of the original diagram does. -/
+/-- The infinity differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in any
+region vanishes exactly when that of the original diagram does. -/
 theorem infinityDifferential_iterateSumCircleTimesSphere_eq_zero_iff (k : ℕ) :
     (H.iterateSumCircleTimesSphere r₀ k).infinityDifferential
         (iterateSumCircleTimesSphereEuler χ r₀ k) = 0 ↔ H.infinityDifferential χ = 0 := by
@@ -467,8 +486,8 @@ theorem infinityDifferential_iterateSumCircleTimesSphere_eq_zero_iff (k : ℕ) :
     ← minusDifferential_eq_zero_iff, ← minusDifferential_eq_zero_iff,
     minusDifferential_iterateSumCircleTimesSphere_eq_zero_iff]
 
-/-- The minus differential of the `k`-fold connected sum with `S¹ × S²` in any region squares to
-zero exactly when that of the original diagram does. -/
+/-- The minus differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in any region
+squares to zero exactly when that of the original diagram does. -/
 theorem minusDifferential_iterateSumCircleTimesSphere_comp_self_eq_zero_iff :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).minusDifferential
           (iterateSumCircleTimesSphereEuler χ r₀ k) ∘ₗ
@@ -490,15 +509,15 @@ theorem minusDifferential_iterateSumCircleTimesSphere_comp_self_eq_zero_iff :
 
 end Iterate
 
-/-! ### The diagrams of `L(p, q) # #ᵏ (S¹ × S²)` -/
+/-! ### The diagrams of $`L(p, q) \# \#^k (S^1 \times S^2)` -/
 
 section LensSpace
 
 variable (p : ℕ) [NeZero p] (q : (ZMod p)ˣ) (r r₀ : ZMod p) (k : ℕ)
 
-/-- The minus differential of the `k`-fold connected sum of the genus-one diagram of `L(p, q)` with
-`S¹ × S²`, a diagram of `L(p, q) # #ᵏ (S¹ × S²)`, vanishes. So the `(ZMod 2)[X]`-chain module on
-its `p * 2 ^ k` generators is its own homology. -/
+/-- The minus differential of the {lean}`k`-fold connected sum of the genus-one diagram of
+$`L(p, q)` with $`S^1 \times S^2`, a diagram of $`L(p, q) \# \#^k (S^1 \times S^2)`, vanishes. So
+the {lean}`(ZMod 2)[X]`-chain module on its $`p \cdot 2^k` generators is its own homology. -/
 @[simp]
 theorem minusDifferential_iterateSumCircleTimesSphere_lensSpace :
     ((lensSpace p q r).iterateSumCircleTimesSphere r₀ k).minusDifferential
@@ -506,8 +525,8 @@ theorem minusDifferential_iterateSumCircleTimesSphere_lensSpace :
   (minusDifferential_iterateSumCircleTimesSphere_eq_zero_iff _ r₀ 1 k).mpr
     (minusDifferential_lensSpace (r := r))
 
-/-- The infinity differential of the `k`-fold connected sum of the genus-one diagram of `L(p, q)`
-with `S¹ × S²` vanishes. -/
+/-- The infinity differential of the {lean}`k`-fold connected sum of the genus-one diagram of
+$`L(p, q)` with $`S^1 \times S^2` vanishes. -/
 @[simp]
 theorem infinityDifferential_iterateSumCircleTimesSphere_lensSpace :
     ((lensSpace p q r).iterateSumCircleTimesSphere r₀ k).infinityDifferential
@@ -515,8 +534,8 @@ theorem infinityDifferential_iterateSumCircleTimesSphere_lensSpace :
   (infinityDifferential_iterateSumCircleTimesSphere_eq_zero_iff _ r₀ 1 k).mpr
     (infinityDifferential_lensSpace (r := r))
 
-/-- The plus differential of the `k`-fold connected sum of the genus-one diagram of `L(p, q)` with
-`S¹ × S²` vanishes. -/
+/-- The plus differential of the {lean}`k`-fold connected sum of the genus-one diagram of $`L(p, q)`
+with $`S^1 \times S^2` vanishes. -/
 @[simp]
 theorem plusDifferential_iterateSumCircleTimesSphere_lensSpace :
     ((lensSpace p q r).iterateSumCircleTimesSphere r₀ k).plusDifferential

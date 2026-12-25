@@ -8,93 +8,111 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Monomial.Finsupp
 public import TauCeti.Algebra.Polynomial.Coeff.Basic
 public import TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minus knot triangle maps and the Alexander filtration of the minus triangle maps
 
-Let `(Σ, α, β, γ, w, z)` be a doubly pointed Heegaard triple: each of its three diagrams is a
-doubly pointed diagram of a knot. Ozsváth and Szabó prove the invariance of the knot filtration
-under Heegaard moves away from the basepoints with the triangle maps of such triples. The minus
-triangle map of the triple pointed at `w` alone counts the Whitney triangles `ψ` of Maslov index
-zero with weight `U ^ n_w(ψ)`, whatever their multiplicity at `z`, and Ozsváth and Szabó show that
-it respects the Alexander filtrations of the three diagrams: for a triangle `ψ` with corners `x`,
-`y`, `v`,
+Let $`(\Sigma, \alpha, \beta, \gamma, w, z)` be a doubly pointed Heegaard triple: each of its three
+diagrams is a doubly pointed diagram of a knot. Ozsváth and Szabó prove the invariance of the knot
+filtration under Heegaard moves away from the basepoints with the triangle maps of such triples. The
+minus triangle map of the triple pointed at $`w` alone counts the Whitney triangles $`\psi` of
+Maslov index zero with weight $`U^n_w(\psi)`, whatever their multiplicity at $`z`, and Ozsváth and
+Szabó show that it respects the Alexander filtrations of the three diagrams: for a triangle $`\psi`
+with corners $`x`, $`y`, $`v`,
 
-`A(x) + A(y) - A(v) = n_z(ψ) - n_w(ψ)`,
+$`A(x) + A(y) - A(v) = n_z(\psi) - n_w(\psi)`,
 
-so that the term `U ^ n_w(ψ) v` lies in Alexander level `A(v) - n_w(ψ) = A(x) + A(y) - n_z(ψ)`,
-where the chain `U ^ k x` has level `A(x) - k`. The terms that keep the level are those of the
-triangles with `n_z(ψ) = 0`: they form the minus triangle map of the knot complexes `CFK⁻`, the
-map induced on the associated graded objects.
+so that the term $`U^n_w(\psi) v` lies in Alexander level
+$`A(v) - n_w(\psi) = A(x) + A(y) - n_z(\psi)`, where the chain $`U^k x` has level $`A(x) - k`. The
+terms that keep the level are those of the triangles with $`n_z(\psi) = 0`: they form the minus
+triangle map of the knot complexes $`\mathit{CFK}^-`, the map induced on the associated graded
+objects.
 
 This file proves this for the combinatorial counts of domains of
-`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, in the conventions of the Alexander filtration
-of `CF⁻` in `TauCeti.LowDimTopology.Heegaard.Knot.AlexanderFiltration`, of which it is the triangle
-counterpart. It is the `U`-weighted version of the Alexander filtration of the hat triangle maps in
-`TauCeti.LowDimTopology.Heegaard.Triple.Alexander`. Here `T` may carry further basepoints, and
-`w z : Basepoint` are the two of the knot; `T.withBasepoints fun _ : Unit => T.basepoint w` is the
-triple pointed at `w` alone, whose minus triangle map weights `n_w`.
+{module}`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, in the conventions of the Alexander
+filtration of $`\mathit{CF}^-` in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Knot.AlexanderFiltration`, of which it is the
+triangle counterpart. It is the $`U`-weighted version of the Alexander filtration of the hat
+triangle maps in {module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.Alexander`. Here $`T` may
+carry further basepoints, and the basepoints $`w`, $`z` (of the basepoint type of $`T`) are the
+two of the knot; {name (full := TauCeti.HeegaardTripleRegionSystem.withBasepoints)}`withBasepoints`
+of $`T` at the function sending the single element of {name}`Unit` to
+{name (full := TauCeti.HeegaardTripleRegionSystem.basepoint)}`basepoint` $`w` of $`T` is the triple
+pointed at $`w` alone, whose minus triangle map weights $`n_w`.
 
-* The **minus knot triangle coefficient** `T.knotMinusTriangleCoefficient χ w z x y v` is the sum of
-  `U ^ n_w(D)`, `U = X`, over the nonnegative triangle domains `D` with corners `x`, `y`, `v`,
-  Maslov index zero and `n_z(D) = 0`; its coefficient of `U ^ k` counts those with `n_w(D) = k`
-  (`coeff_knotMinusTriangleCoefficient`), and, when finitely many triangle domains are counted,
-  its constant coefficient is the hat triangle coefficient of the triple pointed at `w` and `z`
-  (`coeff_zero_knotMinusTriangleCoefficient`). The **minus knot triangle map**
-  `T.knotMinusTriangleMap χ w z` is the bilinear map with these coefficients, and when finitely
-  many triangle domains are counted for all corners, setting `U = 0` turns it into the hat
-  triangle map of the triple pointed at `w` and `z`
-  (`mapRange_constantCoeff_knotMinusTriangleMap`).
-* **Alexander functions.** `A₁`, `A₂`, `A₃` on the generators of the three diagrams are Alexander
-  functions of the knot (`TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction`) when every
-  triangle domain `D` with corners `x`, `y`, `v` has `A₁(x) + A₂(y) - A₃(v) = n_z(D) - n_w(D)`.
-In the namespace `TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction`:
+* The *minus knot triangle coefficient*
+  {forward}`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient` of T applied to χ,
+  $`w`, $`z`, $`x`, $`y`, $`v` is the sum of $`U^n_w(D)`, $`U = X`, over the nonnegative triangle
+  domains $`D` with corners $`x`, $`y`, $`v`, Maslov index zero and $`n_z(D) = 0`; its coefficient
+  of $`U^k` counts those with $`n_w(D) = k`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_knotMinusTriangleCoefficient)}`coeff_knotMinusTriangleCoefficient`),
+  and, when finitely many triangle domains are counted, its constant coefficient is the hat triangle
+  coefficient of the triple pointed at $`w` and $`z`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.coeff_zero_knotMinusTriangleCoefficient)}`coeff_zero_knotMinusTriangleCoefficient`).
+  The *minus knot triangle map* {forward}`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleMap`
+  of T applied to χ, $`w`, $`z` is the bilinear map with these coefficients, and when finitely many
+  triangle domains are counted for all corners, setting $`U = 0` turns it into the hat triangle map
+  of the triple pointed at $`w` and $`z`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.mapRange_constantCoeff_knotMinusTriangleMap)}`mapRange_constantCoeff_knotMinusTriangleMap`).
+* *Alexander functions.* $`A_1`, $`A_2`, $`A_3` on the generators of the three diagrams are
+  Alexander functions of the knot
+  ({forward}`TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction`) when every triangle domain
+  $`D` with corners $`x`, $`y`, $`v` has $`A_1(x) + A_2(y) - A_3(v) = n_z(D) - n_w(D)`. In the
+  namespace {forward}`TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction`:
 
-* **Filtration.** A nonzero coefficient of `U ^ k` in the minus triangle coefficient of the triple
-  pointed at `w` from `x ⊗ y` to `v` forces `A₃(v) - k ≤ A₁(x) + A₂(y)`
-  (`sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero`), so
-  the minus triangle map sends chains in Alexander levels at most `a` and at most `b` to a chain in
-  level at most `a + b`
-  (`sub_le_add_of_coeff_minusTriangleMap_withBasepoints_ne_zero`).
-* **Grading.** The minus knot triangle map is homogeneous: a nonzero coefficient of `U ^ k` from
-  `x ⊗ y` to `v` forces `A₃(v) - k = A₁(x) + A₂(y)`
-  (`sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero`), and it sends
-  chains of Alexander degrees `a` and `b` to chains of degree `a + b`
-  (`knotMinusTriangleMap_mem_monomialGradedPiece`).
-* **Associated graded.** The terms that keep the level have the same coefficients in both maps
-  (`coeff_minusTriangleCoefficient_withBasepoints_of_le`): a counted domain with
-  `A₃(v) - n_w(D) = A₁(x) + A₂(y)` has `n_z(D) = 0`. So on chains in levels at most `a` and at
-  most `b` the two maps agree up to chains in levels below `a + b`
-  (`sub_lt_add_of_coeff_minusTriangleMap_withBasepoints_sub_knotMinusTriangleMap_ne_zero`):
+* *Filtration.* A nonzero coefficient of $`U^k` in the minus triangle coefficient of the triple
+  pointed at $`w` from $`x \otimes y` to $`v` forces $`A_3(v) - k \le A_1(x) + A_2(y)`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero)}`sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero`),
+  so the minus triangle map sends chains in Alexander levels at most $`a` and at most $`b` to a
+  chain in level at most $`a + b`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.sub_le_add_of_coeff_minusTriangleMap_withBasepoints_ne_zero)}`sub_le_add_of_coeff_minusTriangleMap_withBasepoints_ne_zero`).
+* *Grading.* The minus knot triangle map is homogeneous: a nonzero coefficient of $`U^k` from
+  $`x \otimes y` to $`v` forces $`A_3(v) - k = A_1(x) + A_2(y)`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero)}`sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero`),
+  and it sends chains of Alexander degrees $`a` and $`b` to chains of degree $`a + b`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.knotMinusTriangleMap_mem_monomialGradedPiece)}`knotMinusTriangleMap_mem_monomialGradedPiece`).
+* *Associated graded.* The terms that keep the level have the same coefficients in both maps
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.coeff_minusTriangleCoefficient_withBasepoints_of_le)}`coeff_minusTriangleCoefficient_withBasepoints_of_le`):
+  a counted domain with $`A_3(v) - n_w(D) = A_1(x) + A_2(y)` has $`n_z(D) = 0`. So on chains in
+  levels at most $`a` and at most $`b` the two maps agree up to chains in levels below $`a + b`
+  ({forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction.sub_lt_add_of_coeff_minusTriangleMap_withBasepoints_sub_knotMinusTriangleMap_ne_zero)}`sub_lt_add_of_coeff_minusTriangleMap_withBasepoints_sub_knotMinusTriangleMap_ne_zero`):
   the map induced on the associated graded objects is the minus knot triangle map.
 
-The levels are written out as conditions on the coefficients of chains, `(c x).coeff k ≠ 0 →
-A₁(x) - k ≤ a`, which on the chains of a diagram is membership in the level `F_a` of
-`TauCeti.HeegaardRegionSystem.knotMinusAlexanderFiltration`; the degrees are the pieces of the
-monomial grading `TauCeti.monomialGradedPiece` in which `U ^ k x` has degree `A(x) - k`, as for
-`TauCeti.HeegaardRegionSystem.knotMinusAlexanderPiece`.
+The levels are written out as conditions on the coefficients of chains,
+$`\operatorname{coeff}(c(x), k) \neq 0 \Rightarrow A_1(x) - k \le a`, which on the chains of a
+diagram is membership in the level $`F_a` of
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Knot.AlexanderFiltration")}`TauCeti.HeegaardRegionSystem.knotMinusAlexanderFiltration`;
+the degrees are the pieces of the monomial grading {name}`TauCeti.monomialGradedPiece` in which
+$`U^k x` has degree $`A(x) - k`, as for
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Knot.Minus")}`TauCeti.HeegaardRegionSystem.knotMinusAlexanderPiece`.
 
-As for the other triangle maps of `TauCeti.HeegaardTripleRegionSystem`, these are counts of domains,
-not of holomorphic triangles, and the maps are not shown to be chain maps.
+As for the other triangle maps of {name}`TauCeti.HeegaardTripleRegionSystem`, these are counts of
+domains, not of holomorphic triangles, and the maps are not shown to be chain maps.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `knotMinusTriangleCoefficient`, `knotMinusTriangleMap`: the minus triangle map of the knot
-  complexes `CFK⁻`.
-* `IsKnotAlexanderFunction`: Alexander functions of a doubly pointed triple.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient)}`knotMinusTriangleCoefficient`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleMap)}`knotMinusTriangleMap`:
+  the minus triangle map of the knot complexes $`\mathit{CFK}^-`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsKnotAlexanderFunction)}`IsKnotAlexanderFunction`:
+  Alexander functions of a doubly pointed triple.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §2 (the relative Alexander grading
-  `A(x) - A(y) = n_z(φ) - n_w(φ)` and the filtered complex `CFK^∞`, whose differential sends
-  `[x, i, j]` to `[y, i - n_w(φ), j - n_z(φ)]`) and §3 (invariance under Heegaard moves away from
-  the basepoints through filtered triangle maps).
+  $`A(x) - A(y) = n_z(\varphi) - n_w(\varphi)` and the filtered complex $`\mathit{CFK}^\infty`,
+  whose differential sends $`[x, i, j]` to $`[y, i - n_w(\varphi), j - n_z(\varphi)]`) and §3
+  (invariance under Heegaard moves away from the basepoints through filtered triangle maps).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8 (the triangle maps `F̂` and `F⁻`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8 (the triangle maps $`\hat{F}` and
+  $`F^-`).
 -/
 
 public section
@@ -113,12 +131,12 @@ section Coefficient
 
 variable (T) in
 open Classical in
-/-- The coefficient of `v` in the image of `x ⊗ y` under the minus triangle map of the knot
-complexes `CFK⁻` of a doubly pointed triple: the sum of `U ^ n_w(D)`, with `U = X`, over the
-nonnegative triangle domains `D` with corners `x`, `y`, `v`, Maslov index zero and `n_z(D) = 0`.
-This is meaningful when finitely many triangle domains are counted; as for the minus knot
-coefficient of a diagram, the coefficient is `0` when infinitely many are
-(`knotMinusTriangleCoefficient_eq_zero_of_infinite`). -/
+/-- The coefficient of {lean}`v` in the image of $`x \otimes y` under the minus triangle map of the
+knot complexes $`\mathit{CFK}^-` of a doubly pointed triple: the sum of $`U^n_w(D)`, with $`U = X`,
+over the nonnegative triangle domains $`D` with corners {lean}`x`, {lean}`y`, {lean}`v`, Maslov
+index zero and $`n_z(D) = 0`. This is meaningful when finitely many triangle domains are counted; as
+for the minus knot coefficient of a diagram, the coefficient is $`0` when infinitely many are
+({forward}`knotMinusTriangleCoefficient_eq_zero_of_infinite`). -/
 noncomputable def knotMinusTriangleCoefficient (χ : Region → ℤ) (w z : Basepoint)
     (x : T.alphaBeta.Generator) (y : T.betaGamma.Generator) (v : T.alphaGamma.Generator) :
     (ZMod 2)[X] :=
@@ -136,21 +154,21 @@ theorem knotMinusTriangleCoefficient_def : T.knotMinusTriangleCoefficient χ w z
     else 0 :=
   (rfl)
 
-/-- When infinitely many domains are counted, the minus knot triangle coefficient is `0`. -/
+/-- When infinitely many domains are counted, the minus knot triangle coefficient is $`0`. -/
 theorem knotMinusTriangleCoefficient_eq_zero_of_infinite
     (h : (T.minusTriangleDomains χ x y v).Infinite) :
     T.knotMinusTriangleCoefficient χ w z x y v = 0 := by
   rw [knotMinusTriangleCoefficient_def, dite_eq_right h]
 
 /-- When finitely many domains are counted, the minus knot triangle coefficient is the sum of
-`X ^ n_w(D)` over the counted domains `D` with `n_z(D) = 0`. -/
+$`X^n_w(D)` over the counted domains $`D` with $`n_z(D) = 0`. -/
 theorem knotMinusTriangleCoefficient_eq_sum (hfin : (T.minusTriangleDomains χ x y v).Finite) :
     T.knotMinusTriangleCoefficient χ w z x y v =
       ∑ D ∈ hfin.toFinset with D (T.basepoint z) = 0, X ^ (D (T.basepoint w)).toNat := by
   rw [knotMinusTriangleCoefficient_def, dite_eq_left hfin]
 
 /-- When finitely many domains are counted, the minus knot triangle coefficient is the sum of
-`X ^ n_w(D)` over the set of counted domains `D` with `n_z(D) = 0`. -/
+$`X^n_w(D)` over the set of counted domains $`D` with $`n_z(D) = 0`. -/
 theorem knotMinusTriangleCoefficient_eq_finsum (hfin : (T.minusTriangleDomains χ x y v).Finite) :
     T.knotMinusTriangleCoefficient χ w z x y v =
       ∑ᶠ D ∈ {D ∈ T.minusTriangleDomains χ x y v | D (T.basepoint z) = 0},
@@ -168,8 +186,8 @@ theorem knotMinusTriangleCoefficient_eq_zero_of_minusTriangleDomains_eq_empty
   rw [knotMinusTriangleCoefficient_eq_sum (h ▸ Set.finite_empty)]
   simp [h]
 
-/-- The coefficient of `U ^ k` in the minus knot triangle coefficient is the number, modulo two, of
-counted domains with `n_z(D) = 0` and `n_w(D) = k`. -/
+/-- The coefficient of $`U^k` in the minus knot triangle coefficient is the number, modulo two, of
+counted domains with $`n_z(D) = 0` and $`n_w(D) = k`. -/
 theorem coeff_knotMinusTriangleCoefficient (hfin : (T.minusTriangleDomains χ x y v).Finite)
     (k : ℕ) : (T.knotMinusTriangleCoefficient χ w z x y v).coeff k =
       {D ∈ T.minusTriangleDomains χ x y v |
@@ -181,8 +199,8 @@ theorem coeff_knotMinusTriangleCoefficient (hfin : (T.minusTriangleDomains χ x 
   ext D
   simp [and_assoc]
 
-/-- A nonzero coefficient of `U ^ k` in the minus knot triangle coefficient comes from a counted
-domain with `n_z(D) = 0` and `n_w(D) = k`. -/
+/-- A nonzero coefficient of $`U^k` in the minus knot triangle coefficient comes from a counted
+domain with $`n_z(D) = 0` and $`n_w(D) = k`. -/
 theorem exists_mem_minusTriangleDomains_of_coeff_knotMinusTriangleCoefficient_ne_zero {k : ℕ}
     (h : (T.knotMinusTriangleCoefficient χ w z x y v).coeff k ≠ 0) :
     ∃ D ∈ T.minusTriangleDomains χ x y v, D (T.basepoint z) = 0 ∧ D (T.basepoint w) = k := by
@@ -195,8 +213,9 @@ theorem exists_mem_minusTriangleDomains_of_coeff_knotMinusTriangleCoefficient_ne
     exact absurd (coeff_zero k) h
 
 /-- When finitely many triangle domains are counted, the constant coefficient of the minus knot
-triangle coefficient is the hat triangle coefficient of the triple pointed at `w` and `z` alone:
-the counted domains with `n_w(D) = n_z(D) = 0` are those counted by its hat triangle map. -/
+triangle coefficient is the hat triangle coefficient of the triple pointed at {lean}`w` and
+{lean}`z` alone: the counted domains with $`n_w(D) = n_z(D) = 0` are those counted by its hat
+triangle map. -/
 theorem coeff_zero_knotMinusTriangleCoefficient (hfin : (T.minusTriangleDomains χ x y v).Finite) :
     (T.knotMinusTriangleCoefficient χ w z x y v).coeff 0 =
       (T.withBasepoints ![T.basepoint w, T.basepoint z]).hatTriangleCoefficient χ x y v := by
@@ -213,11 +232,13 @@ end Coefficient
 section Map
 
 variable (T) in
-/-- The minus triangle map of the knot complexes `CFK⁻` of a doubly pointed triple: the
-`(ZMod 2)[X]`-bilinear map `CFK⁻(α, β) × CFK⁻(β, γ) → CFK⁻(α, γ)` on the free `(ZMod 2)[X]`-modules
-on generators whose coefficient of `v` on `x ⊗ y` is the sum of `U ^ n_w(D)`, with `U = X`, over the
-nonnegative triangle domains `D` with corners `x`, `y`, `v`, Maslov index zero and `n_z(D) = 0`
-(`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient`). -/
+/-- The minus triangle map of the knot complexes $`\mathit{CFK}^-` of a doubly pointed triple: the
+{lean}`(ZMod 2)[X]`-bilinear map
+$`\mathit{CFK}^-(\alpha, \beta) \times \mathit{CFK}^-(\beta, \gamma) \to \mathit{CFK}^-(\alpha, \gamma)`
+on the free {lean}`(ZMod 2)[X]`-modules on generators whose coefficient of $`v` on $`x \otimes y` is
+the sum of $`U^n_w(D)`, with $`U = X`, over the nonnegative triangle domains $`D` with corners $`x`,
+$`y`, $`v`, Maslov index zero and $`n_z(D) = 0`
+({name}`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient`). -/
 noncomputable def knotMinusTriangleMap (χ : Region → ℤ) (w z : Basepoint) :
     (T.alphaBeta.Generator →₀ (ZMod 2)[X]) →ₗ[(ZMod 2)[X]]
       (T.betaGamma.Generator →₀ (ZMod 2)[X]) →ₗ[(ZMod 2)[X]]
@@ -234,7 +255,7 @@ theorem knotMinusTriangleMap_def (χ : Region → ℤ) (w z : Basepoint) :
 variable {χ : Region → ℤ} {w z : Basepoint}
 
 /-- The matrix coefficients of the minus knot triangle map are the polynomials
-`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient`. -/
+{name}`TauCeti.HeegaardTripleRegionSystem.knotMinusTriangleCoefficient`. -/
 @[simp]
 theorem knotMinusTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
     (y : T.betaGamma.Generator) (v : T.alphaGamma.Generator) (a b : (ZMod 2)[X]) :
@@ -242,7 +263,8 @@ theorem knotMinusTriangleMap_single_single_apply (x : T.alphaBeta.Generator)
       a * b * T.knotMinusTriangleCoefficient χ w z x y v :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_single_single_apply _ x y v a b
 
-/-- The coefficient of `v` in the image of a pair of chains under the minus knot triangle map. -/
+/-- The coefficient of {lean}`v` in the image of a pair of chains under the minus knot triangle map.
+-/
 theorem knotMinusTriangleMap_apply (c : T.alphaBeta.Generator →₀ (ZMod 2)[X])
     (d : T.betaGamma.Generator →₀ (ZMod 2)[X]) (v : T.alphaGamma.Generator) :
     T.knotMinusTriangleMap χ w z c d v =
@@ -254,9 +276,10 @@ theorem knotMinusTriangleMap_eq_zero_iff :
     T.knotMinusTriangleMap χ w z = 0 ↔ ∀ x y v, T.knotMinusTriangleCoefficient χ w z x y v = 0 :=
   Finsupp.linearCombination_linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- **Setting `U = 0` gives the hat triangle map of the knot triple.** When the counts are finite,
-reducing the coefficients of chains modulo `U` (taking constant coefficients) intertwines the minus
-knot triangle map with the hat triangle map of the triple pointed at `w` and `z` alone. -/
+/-- *Setting $`U = 0` gives the hat triangle map of the knot triple.* When the counts are finite,
+reducing the coefficients of chains modulo $`U` (taking constant coefficients) intertwines the minus
+knot triangle map with the hat triangle map of the triple pointed at {lean}`w` and {lean}`z` alone.
+-/
 theorem mapRange_constantCoeff_knotMinusTriangleMap
     (hfin : ∀ x y v, (T.minusTriangleDomains χ x y v).Finite)
     (c : T.alphaBeta.Generator →₀ (ZMod 2)[X]) (d : T.betaGamma.Generator →₀ (ZMod 2)[X]) :
@@ -278,9 +301,10 @@ end Map
 section Alexander
 
 variable (T) in
-/-- `A₁`, `A₂` and `A₃` are Alexander functions of the knot on the generators of the diagrams
-`(α, β)`, `(β, γ)` and `(α, γ)` of a doubly pointed triple `T` with basepoints `w` and `z`: every
-triangle domain `D` with corners `x`, `y`, `v` has `A₁(x) + A₂(y) - A₃(v) = n_z(D) - n_w(D)`. -/
+/-- {lean}`A₁`, {lean}`A₂` and {lean}`A₃` are Alexander functions of the knot on the generators of
+the diagrams $`(\alpha, \beta)`, $`(\beta, \gamma)` and $`(\alpha, \gamma)` of a doubly pointed
+triple {lean}`T` with basepoints {lean}`w` and {lean}`z`: every triangle domain $`D` with corners
+$`x`, $`y`, $`v` has $`A_1(x) + A_2(y) - A_3(v) = n_z(D) - n_w(D)`. -/
 def IsKnotAlexanderFunction (w z : Basepoint) (A₁ : T.alphaBeta.Generator → ℤ)
     (A₂ : T.betaGamma.Generator → ℤ) (A₃ : T.alphaGamma.Generator → ℤ) : Prop :=
   ∀ x y v D, T.IsTriangleDomain x y v D →
@@ -303,8 +327,9 @@ variable {χ : Region → ℤ} {x : T.alphaBeta.Generator} {y : T.betaGamma.Gene
 
 /-! ### Coefficients -/
 
-/-- A domain counted by the minus triangle map places its term `U ^ n_w(D) v` in Alexander level
-`A₃(v) - n_w(D) = A₁(x) + A₂(y) - n_z(D)`, at most the level `A₁(x) + A₂(y)` of `x ⊗ y`. -/
+/-- A domain counted by the minus triangle map places its term $`U^n_w(D) v` in Alexander level
+$`A_3(v) - n_w(D) = A_1(x) + A_2(y) - n_z(D)`, at most the level $`A_1(x) + A_2(y)` of
+$`x \otimes y`. -/
 theorem sub_le_of_mem_minusTriangleDomains (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃)
     (hD : D ∈ T.minusTriangleDomains χ x y v) :
     A₃ v - D (T.basepoint w) ≤ A₁ x + A₂ y := by
@@ -312,8 +337,9 @@ theorem sub_le_of_mem_minusTriangleDomains (hA : T.IsKnotAlexanderFunction w z A
   have := basepoint_nonneg_of_mem_minusTriangleDomains hD z
   omega
 
-/-- **The minus triangle map of the triple pointed at `w` is filtered by the Alexander gradings**:
-a nonzero coefficient of `U ^ k` from `x ⊗ y` to `v` forces `A₃(v) - k ≤ A₁(x) + A₂(y)`. -/
+/-- *The minus triangle map of the triple pointed at {lean}`w` is filtered by the Alexander
+gradings*: a nonzero coefficient of $`U^k` from $`x \otimes y` to {lean}`v` forces
+$`A_3(v) - k \le A_1(x) + A_2(y)`. -/
 theorem sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {k : ℕ}
     (h : ((T.withBasepoints fun _ : Unit => T.basepoint w).minusTriangleCoefficient χ x y v).coeff
@@ -325,8 +351,8 @@ theorem sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero
   have := hA.sub_le_of_mem_minusTriangleDomains hD
   omega
 
-/-- **The minus knot triangle map preserves the Alexander gradings**: a nonzero coefficient of
-`U ^ k` from `x ⊗ y` to `v` forces `A₃(v) - k = A₁(x) + A₂(y)`. -/
+/-- *The minus knot triangle map preserves the Alexander gradings*: a nonzero coefficient of
+$`U^k` from $`x \otimes y` to {lean}`v` forces $`A_3(v) - k = A_1(x) + A_2(y)`. -/
 theorem sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {k : ℕ}
     (h : (T.knotMinusTriangleCoefficient χ w z x y v).coeff k ≠ 0) :
@@ -336,11 +362,11 @@ theorem sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero
   have := hA x y v D (mem_minusTriangleDomains_iff.mp hD).1
   omega
 
-/-- **The level-preserving terms of the minus triangle map are those of `CFK⁻`.** When the term
-`U ^ k v` does not lie in a lower Alexander level than `x ⊗ y`, the coefficient of `U ^ k` from
-`x ⊗ y` to `v` in the minus triangle map of the triple pointed at `w` is that of the minus knot
-triangle map: the domains with `n_w(D) = k` and
-`A₁(x) + A₂(y) ≤ A₃(v) - k` have `n_z(D) = 0`. -/
+/-- *The level-preserving terms of the minus triangle map are those of $`\mathit{CFK}^-`.* When the
+term $`U^k v` does not lie in a lower Alexander level than $`x \otimes y`, the coefficient of $`U^k`
+from $`x \otimes y` to {lean}`v` in the minus triangle map of the triple pointed at {lean}`w` is
+that of the minus knot triangle map: the domains with $`n_w(D) = k` and
+$`A_1(x) + A_2(y) \le A_3(v) - k` have $`n_z(D) = 0`. -/
 theorem coeff_minusTriangleCoefficient_withBasepoints_of_le
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {k : ℕ} (h : A₁ x + A₂ y ≤ A₃ v - k) :
     ((T.withBasepoints fun _ : Unit => T.basepoint w).minusTriangleCoefficient χ x y v).coeff k =
@@ -361,10 +387,10 @@ theorem coeff_minusTriangleCoefficient_withBasepoints_of_le
 
 /-! ### Chains -/
 
-/-- **The Alexander filtration.** The minus triangle map of the triple pointed at `w` sends chains
-in Alexander levels at most `a` and at most `b`, all of whose terms `U ^ i x` and `U ^ j y` have
-`A₁(x) - i ≤ a` and `A₂(y) - j ≤ b`, to a chain in level at most `a + b`: each of its terms
-`U ^ k v` has `A₃(v) - k ≤ a + b`. -/
+/-- *The Alexander filtration.* The minus triangle map of the triple pointed at {lean}`w` sends
+chains in Alexander levels at most {lean}`a` and at most {lean}`b`, all of whose terms $`U^i x` and
+$`U^j y` have $`A_1(x) - i \le a` and $`A_2(y) - j \le b`, to a chain in level at most $`a + b`:
+each of its terms $`U^k v` has $`A_3(v) - k \le a + b`. -/
 theorem sub_le_add_of_coeff_minusTriangleMap_withBasepoints_ne_zero
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {a b : ℤ}
     {c : T.alphaBeta.Generator →₀ (ZMod 2)[X]} (hc : ∀ x (i : ℕ), (c x).coeff i ≠ 0 → A₁ x - i ≤ a)
@@ -380,8 +406,9 @@ theorem sub_le_add_of_coeff_minusTriangleMap_withBasepoints_ne_zero
   have := hA.sub_le_of_coeff_minusTriangleCoefficient_withBasepoints_ne_zero hl
   omega
 
-/-- **The minus knot triangle map is homogeneous.** It sends chains of Alexander degrees `a` and
-`b` of `CFK⁻`, in which `U ^ k x` has degree `A(x) - k`, to a chain of degree `a + b`. -/
+/-- *The minus knot triangle map is homogeneous.* It sends chains of Alexander degrees {lean}`a` and
+{lean}`b` of $`\mathit{CFK}^-`, in which $`U^k x` has degree $`A(x) - k`, to a chain of degree
+$`a + b`. -/
 theorem knotMinusTriangleMap_mem_monomialGradedPiece
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {a b : ℤ}
     {c : T.alphaBeta.Generator →₀ (ZMod 2)[X]}
@@ -400,11 +427,12 @@ theorem knotMinusTriangleMap_mem_monomialGradedPiece
   have := hA.sub_eq_of_coeff_knotMinusTriangleCoefficient_ne_zero hl
   omega
 
-/-- **The associated graded of the Alexander filtration.** On chains in Alexander levels at most
-`a` and at most `b` the minus triangle map of the triple pointed at `w` and the minus knot triangle
-map agree up to a chain in levels below `a + b`: each term `U ^ k v` of their difference has
-`A₃(v) - k < a + b`. So the map induced on the associated graded objects is the minus knot triangle
-map, which keeps the domains with `n_z = 0` and discards those that lower the Alexander level. -/
+/-- *The associated graded of the Alexander filtration.* On chains in Alexander levels at most
+{lean}`a` and at most {lean}`b` the minus triangle map of the triple pointed at {lean}`w` and the
+minus knot triangle map agree up to a chain in levels below $`a + b`: each term $`U^k v` of their
+difference has $`A_3(v) - k < a + b`. So the map induced on the associated graded objects is the
+minus knot triangle map, which keeps the domains with $`n_z = 0` and discards those that lower the
+Alexander level. -/
 theorem sub_lt_add_of_coeff_minusTriangleMap_withBasepoints_sub_knotMinusTriangleMap_ne_zero
     (hA : T.IsKnotAlexanderFunction w z A₁ A₂ A₃) {a b : ℤ}
     {c : T.alphaBeta.Generator →₀ (ZMod 2)[X]} (hc : ∀ x (i : ℕ), (c x).coeff i ≠ 0 → A₁ x - i ≤ a)

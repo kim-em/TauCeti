@@ -7,76 +7,81 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeD
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Type `DD` structures and exterior tensor products of type `D` structures
+# Type $`DD` structures and exterior tensor products of type $`D` structures
 
 A bordered three-manifold with two boundary components, each parametrized by a pointed matched
-circle, has a type `DD` bimodule over the two bordered algebras `A` and `B`. Following Lipshitz,
-Ozsváth and Thurston, a type `DD` structure over `A` and `B` is a type `D` structure over the
-tensor product algebra `A ⊗ B`, with the differential `dA ⊗ 1 + 1 ⊗ dB` and the idempotents
-`ιA s ⊗ ιB t` (`TauCeti.TypeDDStructure`). Over a ring of characteristic two this is an ungraded
-differential algebra (`TauCeti.IsUngradedDGAlgebra.tensorProduct`), so the whole type `D` theory of
-`TauCeti.LowDimTopology.Bordered.TypeD` applies to type `DD` structures: their morphisms, the
-morphism differential, mapping cones, iterates, boundedness and box tensor products. A type `D`
-action of `B` on the right is a left action of the opposite algebra, so the left-left convention
-used here covers the bimodules `ᴬNᴮ` too.
+circle, has a type $`DD` bimodule over the two bordered algebras $`A` and $`B`. Following Lipshitz,
+Ozsváth and Thurston, a type $`DD` structure over $`A` and $`B` is a type $`D` structure over the
+tensor product algebra $`A \otimes B`, with the differential $`d_A \otimes 1 + 1 \otimes d_B` and
+the idempotents $`\iota_A(s) \otimes \iota_B(t)` ({forward}`TauCeti.TypeDDStructure`). Over a ring
+of characteristic two this is an ungraded differential algebra
+({name}`TauCeti.IsUngradedDGAlgebra.tensorProduct`), so the whole type $`D` theory of
+{module}`TauCeti.LowDimTopology.Bordered.TypeD` applies to type $`DD` structures: their morphisms,
+the morphism differential, mapping cones, iterates, boundedness and box tensor products. A type $`D`
+action of $`B` on the right is a left action of the opposite algebra, so the left-left convention
+used here covers the bimodules $`{}^{A}N^{B}` too.
 
-The simplest type `DD` structures are **exterior tensor products**. For a type `D` structure `N`
-over `A` with generators `X` and a type `D` structure `N'` over `B` with generators `X'`, the type
-`DD` structure `N ⊗ N'` (`TauCeti.TypeDStructure.tensorProduct`) has the generators `X × X'`, the
-pairs of idempotents, and the coefficient matrix
+The simplest type $`DD` structures are *exterior tensor products*. For a type $`D` structure $`N`
+over $`A` with generators $`X` and a type $`D` structure $`N'` over $`B` with generators $`X'`, the
+type $`DD` structure $`N \otimes N'` ({forward}`TauCeti.TypeDStructure.tensorProduct`) has the
+generators $`X \times X'`, the pairs of idempotents, and the coefficient matrix
 
-  `δ ⊗ 1 + 1 ⊗ δ'`,
+  $`\delta \otimes 1 + 1 \otimes \delta'`,
 
-a sum of Kronecker products in which `1` is the diagonal matrix of idempotents
-`TauCeti.TypeDStructure.idMorphism`. Here `A` acts through the first factor and `B` through the
-second, independently. The structure equation holds because the cross terms `δ ⊗ δ'` appear twice
-and cancel in characteristic two
-(`TauCeti.TypeDStructure.map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff`).
+a sum of Kronecker products in which $`1` is the diagonal matrix of idempotents
+{name}`TauCeti.TypeDStructure.idMorphism`. Here $`A` acts through the first factor and $`B` through
+the second, independently. The structure equation holds because the cross terms
+$`\delta \otimes \delta'` appear twice and cancel in characteristic two
+({forward}`TauCeti.TypeDStructure.map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff`).
 
 The construction is functorial. Kronecker products of morphisms are morphisms
-(`TauCeti.TypeDStructure.kroneckerTMul_mem_morphisms`), they compose factorwise
-(`Matrix.mul_kroneckerTMul_mul`), the identity of `N ⊗ N'` is the product of the identities
-(`TauCeti.TypeDStructure.idMorphism_tensorProduct`), and the morphism differential satisfies the
-Leibniz rule
+({forward}`TauCeti.TypeDStructure.kroneckerTMul_mem_morphisms`), they compose factorwise
+({name}`Matrix.mul_kroneckerTMul_mul`), the identity of $`N \otimes N'` is the product of the
+identities ({forward}`TauCeti.TypeDStructure.idMorphism_tensorProduct`), and the morphism
+differential satisfies the Leibniz rule
 
-  `∂(F ⊗ G) = ∂F ⊗ G + F ⊗ ∂G`
+  $`\partial(F \otimes G) = \partial F \otimes G + F \otimes \partial G`
 
-(`TauCeti.TypeDStructure.morphismDifferential_tensorProduct_kroneckerTMul`), with no sign in
-characteristic two. So homomorphisms tensor to homomorphisms, and a homotopy `H` with
-`∂H = F + F₂` gives the homotopy `H ⊗ G` between `F ⊗ G` and `F₂ ⊗ G` for each homomorphism `G`.
-Finally, if the coefficients of `N` and `N'` strictly increase height functions `h` and `h'`, then
-those of `N ⊗ N'` strictly increase `h + h'`, so the exterior tensor product of such type `D`
-structures is bounded (`TauCeti.TypeDStructure.isBounded_tensorProduct_of_lt`), as the box tensor
-product with a type `A` module requires.
+({forward}`TauCeti.TypeDStructure.morphismDifferential_tensorProduct_kroneckerTMul`), with no sign
+in characteristic two. So homomorphisms tensor to homomorphisms, and a homotopy $`H` with
+$`\partial H = F + F_2` gives the homotopy $`H \otimes G` between $`F \otimes G` and
+$`F_2 \otimes G` for each homomorphism $`G`. Finally, if the coefficients of $`N` and $`N'` strictly
+increase height functions $`h` and $`h'`, then those of $`N \otimes N'` strictly increase $`h + h'`,
+so the exterior tensor product of such type $`D` structures is bounded
+({forward}`TauCeti.TypeDStructure.isBounded_tensorProduct_of_lt`), as the box tensor product with a
+type $`A` module requires.
 
 ## Main definitions
 
-* `TauCeti.TypeDDStructure`: a type `DD` structure over two differential algebras.
-* `TauCeti.TypeDStructure.tensorProduct`: the exterior tensor product `N ⊗ N'` of type `D`
-  structures, a type `DD` structure.
+* {forward}`TauCeti.TypeDDStructure`: a type $`DD` structure over two differential algebras.
+* {forward}`TauCeti.TypeDStructure.tensorProduct`: the exterior tensor product $`N \otimes N'` of
+  type $`D` structures, a type $`DD` structure.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff`:
-  the structure equation of `N ⊗ N'` in terms of those of `N` and `N'`.
-* `TauCeti.TypeDStructure.kroneckerTMul_mem_morphisms`,
-  `TauCeti.TypeDStructure.idMorphism_tensorProduct`: Kronecker products of morphisms are morphisms,
-  and the identity of `N ⊗ N'` is the product of the identities.
-* `TauCeti.TypeDStructure.morphismDifferential_tensorProduct_kroneckerTMul`: the Leibniz rule
-  `∂(F ⊗ G) = ∂F ⊗ G + F ⊗ ∂G`.
-* `TauCeti.TypeDStructure.isBounded_tensorProduct_of_lt`: exterior tensor products of type `D`
-  structures increasing height functions are bounded.
+* {forward}`TauCeti.TypeDStructure.map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff`:
+  the structure equation of $`N \otimes N'` in terms of those of $`N` and $`N'`.
+* {forward}`TauCeti.TypeDStructure.kroneckerTMul_mem_morphisms`,
+  {forward}`TauCeti.TypeDStructure.idMorphism_tensorProduct`: Kronecker products of morphisms are
+  morphisms, and the identity of $`N \otimes N'` is the product of the identities.
+* {forward}`TauCeti.TypeDStructure.morphismDifferential_tensorProduct_kroneckerTMul`: the Leibniz
+  rule $`\partial(F \otimes G) = \partial F \otimes G + F \otimes \partial G`.
+* {forward}`TauCeti.TypeDStructure.isBounded_tensorProduct_of_lt`: exterior tensor products of type
+  $`D` structures increasing height functions are bounded.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
-  (type `DD` structures as type `D` structures over a tensor product of algebras).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  §2.2 (type `D` structures and their morphisms).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
+  (type $`DD` structures as type $`D` structures over a tensor product of algebras).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  §2.2 (type $`D` structures and their morphisms).
 -/
 
 public section
@@ -88,11 +93,11 @@ namespace TauCeti
 variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
   (dA : A →ₗ[R] A) (dB : B →ₗ[R] B) {S T : Type*} (ιA : S → A) (ιB : T → B)
 
-/-- A **type `DD` structure** over the differential algebras `(A, dA)` and `(B, dB)` with
-idempotents `ιA` and `ιB`, in a basis of generators `Y`: a type `D` structure over the tensor
-product `A ⊗[R] B` with the differential `dA ⊗ 1 + 1 ⊗ dB` and the idempotents `ιA s ⊗ ιB t`.
-Each generator lies over a pair of idempotents, and its coefficients are sums of elementary
-tensors `a ⊗ b`. -/
+/-- A *type $`DD` structure* over the differential algebras {lean}`(A, dA)` and {lean}`(B, dB)` with
+idempotents {lean}`ιA` and {lean}`ιB`, in a basis of generators {lean}`Y`: a type $`D` structure
+over the tensor product $`A \otimes_{R} B` with the differential $`d_A \otimes 1 + 1 \otimes d_B`
+and the idempotents $`\iota_A(s) \otimes \iota_B(t)`. Each generator lies over a pair of
+idempotents, and its coefficients are sums of elementary tensors $`a \otimes b`. -/
 abbrev TypeDDStructure (Y : Type*) [Fintype Y] :=
   TypeDStructure (ungradedTensorDifferential dA dB) (fun st : S × T => ιA st.1 ⊗ₜ[R] ιB st.2) Y
 
@@ -104,8 +109,8 @@ section Coefficients
 
 variable (N : TypeDStructure dA ιA X) (N' : TypeDStructure dB ιB X')
 
-/-- The coefficient matrix `δ ⊗ 1 + 1 ⊗ δ'` of the exterior tensor product of `N` and `N'`, where
-`1` stands for the diagonal matrices of idempotents. -/
+/-- The coefficient matrix $`\delta \otimes 1 + 1 \otimes \delta'` of the exterior tensor product of
+{lean}`N` and {lean}`N'`, where $`1` stands for the diagonal matrices of idempotents. -/
 def tensorProductCoeff : Matrix (X × X') (X × X') (A ⊗[R] B) :=
   N.coeff ⊗ₖₜ[R] N'.idMorphism + N.idMorphism ⊗ₖₜ[R] N'.coeff
 
@@ -120,10 +125,11 @@ theorem tensorProductCoeff_apply (x y : X) (x' y' : X') :
         (if x = y then ιA (N.idem x) else 0) ⊗ₜ[R] N'.coeff x' y' := by
   simp [tensorProductCoeff]
 
-/-- **The structure equation of an exterior tensor product.** When the idempotents are
-idempotent cycles, the curvature `d Δ + Δ * Δ` of `Δ = δ ⊗ 1 + 1 ⊗ δ'` is
-`(d δ + δ * δ) ⊗ 1 + 1 ⊗ (d δ' + δ' * δ')`. The cross terms `δ ⊗ δ'` appear twice and cancel in
-characteristic two. -/
+/-- *The structure equation of an exterior tensor product.* When the idempotents are idempotent
+cycles, the curvature $`d(\Delta) + \Delta \cdot \Delta` of
+$`\Delta = \delta \otimes 1 + 1 \otimes \delta'` is
+$`(d(\delta) + \delta \cdot \delta) \otimes 1 + 1 \otimes (d(\delta') + \delta' \cdot \delta')`. The
+cross terms $`\delta \otimes \delta'` appear twice and cancel in characteristic two. -/
 theorem map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff [CharP R 2]
     (hιA : ∀ s, IsIdempotentElem (ιA s)) (hιB : ∀ t, IsIdempotentElem (ιB t))
     (hdA : ∀ s, dA (ιA s) = 0) (hdB : ∀ t, dB (ιB t) = 0) :
@@ -147,10 +153,10 @@ theorem map_tensorProductCoeff_add_tensorProductCoeff_mul_tensorProductCoeff [Ch
 
 end Coefficients
 
-/-- The **exterior tensor product** `N ⊗ N'` of a type `D` structure `N` over `A` and a type `D`
-structure `N'` over `B`, when the idempotents are idempotent cycles: the type `DD` structure on
-the generators `X × X'`, over the pairs of idempotents, with the coefficient matrix
-`δ ⊗ 1 + 1 ⊗ δ'`. -/
+/-- The *exterior tensor product* $`N \otimes N'` of a type $`D` structure {lean}`N` over {lean}`A`
+and a type $`D` structure {lean}`N'` over {lean}`B`, when the idempotents are idempotent cycles: the
+type $`DD` structure on the generators $`X \times X'`, over the pairs of idempotents, with the
+coefficient matrix $`\delta \otimes 1 + 1 \otimes \delta'`. -/
 def tensorProduct [CharP R 2] (N : TypeDStructure dA ιA X) (N' : TypeDStructure dB ιB X')
     (hιA : ∀ s, IsIdempotentElem (ιA s)) (hιB : ∀ t, IsIdempotentElem (ιB t))
     (hdA : ∀ s, dA (ιA s) = 0) (hdB : ∀ t, dB (ιB t) = 0) :
@@ -198,7 +204,7 @@ theorem idMorphism_tensorProduct :
     (N.tensorProduct N' hιA hιB hdA hdB).idMorphism = N.idMorphism ⊗ₖₜ[R] N'.idMorphism := by
   simp only [idMorphism_def, Matrix.diagonal_kroneckerTMul_diagonal, tensorProduct_idem]
 
-/-- **Kronecker products of morphisms are morphisms** of exterior tensor products. -/
+/-- *Kronecker products of morphisms are morphisms* of exterior tensor products. -/
 theorem kroneckerTMul_mem_morphisms {F : Matrix X X₂ A} {G : Matrix X' X₂' B}
     (hF : F ∈ morphisms N N₂) (hG : G ∈ morphisms N' N₂') :
     F ⊗ₖₜ[R] G ∈
@@ -209,9 +215,10 @@ theorem kroneckerTMul_mem_morphisms {F : Matrix X X₂ A} {G : Matrix X' X₂' B
   have hG := mem_morphisms_iff.1 hG x' y'
   exact ⟨by rw [hF.1, hG.1], by rw [hF.2, hG.2]⟩
 
-/-- **The Leibniz rule for exterior tensor products of morphisms.** For morphisms `F` from `N` to
-`N₂` and `G` from `N'` to `N₂'`, the morphism differential of `F ⊗ G` is `∂F ⊗ G + F ⊗ ∂G`,
-with no sign in characteristic two. -/
+/-- *The Leibniz rule for exterior tensor products of morphisms.* For morphisms {lean}`F` from
+{lean}`N` to {lean}`N₂` and {lean}`G` from {lean}`N'` to {lean}`N₂'`, the morphism differential of
+$`F \otimes G` is $`\partial F \otimes G + F \otimes \partial G`, with no sign in characteristic
+two. -/
 theorem morphismDifferential_tensorProduct_kroneckerTMul {F : Matrix X X₂ A}
     {G : Matrix X' X₂' B} (hF : F ∈ morphisms N N₂) (hG : G ∈ morphisms N' N₂') :
     morphismDifferential (N.tensorProduct N' hιA hιB hdA hdB)
@@ -223,7 +230,7 @@ theorem morphismDifferential_tensorProduct_kroneckerTMul {F : Matrix X X₂ A}
     idMorphism_mul hG, Matrix.add_kroneckerTMul', Matrix.kroneckerTMul_add]
   abel
 
-/-- Exterior tensor products of homomorphisms of type `D` structures are homomorphisms. -/
+/-- Exterior tensor products of homomorphisms of type $`D` structures are homomorphisms. -/
 theorem morphismDifferential_tensorProduct_kroneckerTMul_eq_zero {F : Matrix X X₂ A}
     {G : Matrix X' X₂' B} (hF : F ∈ morphisms N N₂) (hG : G ∈ morphisms N' N₂')
     (hF' : morphismDifferential N N₂ F = 0) (hG' : morphismDifferential N' N₂' G = 0) :
@@ -233,9 +240,10 @@ theorem morphismDifferential_tensorProduct_kroneckerTMul_eq_zero {F : Matrix X X
     Matrix.zero_kroneckerTMul, Matrix.kroneckerTMul_zero, add_zero]
 
 variable (N N') in
-/-- **Exterior tensor products of bounded type `D` structures.** If the coefficients of `N`
-strictly increase a height function `h` and those of `N'` strictly increase `h'`, then the
-coefficients of `N ⊗ N'` strictly increase `h + h'`, so `N ⊗ N'` is bounded. -/
+/-- *Exterior tensor products of bounded type $`D` structures.* If the coefficients of {lean}`N`
+strictly increase a height function {lean}`h` and those of {lean}`N'` strictly increase {lean}`h'`,
+then the coefficients of $`N \otimes N'` strictly increase $`h + h'`, so $`N \otimes N'` is bounded.
+-/
 theorem isBounded_tensorProduct_of_lt (h : X → ℕ) (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y)
     (h' : X' → ℕ) (hh' : ∀ x y, N'.coeff x y ≠ 0 → h' x < h' y) :
     (N.tensorProduct N' hιA hιB hdA hdB).IsBounded := by

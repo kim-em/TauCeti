@@ -7,68 +7,74 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Admissibility
 public import TauCeti.LowDimTopology.Heegaard.MaslovIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak admissibility for a fixed spin^c structure
 
-Weak admissibility of a pointed Heegaard diagram (`TauCeti.HeegaardRegionSystem.WeaklyAdmissible`)
-asks every nonzero periodic domain to have coefficients of both signs. Ozsváth and Szabó only
-need this for the periodic domains `P` that pair to zero with the first Chern class of the spin^c
-structure `s` under consideration: the diagram is *weakly admissible for `s`* when every nonzero
-periodic domain `P` with `⟨c₁(s), H(P)⟩ = 0` has both positive and negative coefficients.
+Weak admissibility of a pointed Heegaard diagram
+({name}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible`) asks every nonzero periodic domain to have
+coefficients of both signs. Ozsváth and Szabó only need this for the periodic domains $`P` that pair
+to zero with the first Chern class of the spin^c structure $`s` under consideration: the diagram is
+_weakly admissible for $`s`_ when every nonzero periodic domain $`P` with
+$`\langle c_1(s), H(P)\rangle = 0` has both positive and negative coefficients.
 
-For a generator `x` with `s_z(x) = s`, the pairing `⟨c₁(s), H(P)⟩` is the Maslov index of `P`
-at `x` (Ozsváth–Szabó, Theorem 4.9), which on the incidence data `TauCeti.HeegaardRegionSystem`
-is the combinatorial Maslov index `TauCeti.HeegaardRegionSystem.maslovIndex` with region Euler
-characteristics `χ`. So we define weak admissibility at a generator `x`,
-`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`, by the condition on periodic domains of
-Maslov index zero at `x`; it depends only on the class of `x` under the relation of being joined
+For a generator $`x` with $`s_z(x) = s`, the pairing $`\langle c_1(s), H(P)\rangle` is the Maslov
+index of $`P` at $`x` (Ozsváth–Szabó, Theorem 4.9), which on the incidence data
+{name}`TauCeti.HeegaardRegionSystem` is the combinatorial Maslov index
+{name}`TauCeti.HeegaardRegionSystem.maslovIndex` with region Euler characteristics $`\chi`. So we
+define weak admissibility at a generator $`x`,
+{forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`, by the condition on periodic domains of
+Maslov index zero at $`x`; it depends only on the class of $`x` under the relation of being joined
 by a domain, as the spin^c structure does. The identification of the Maslov index of a periodic
 domain with the Chern class pairing is geometric and is not formalized here.
 
-Weak admissibility implies weak admissibility at every generator, and so does strong
-admissibility at that generator (`TauCeti.HeegaardRegionSystem.StronglyAdmissible`, in
-`TauCeti.LowDimTopology.Heegaard.StrongAdmissibility`). When every periodic domain has Maslov
-index zero at `x`, as for a torsion spin^c structure, the two weak conditions agree. In general
-they do not: the genus-one diagram of `S¹ × S²` with its basepoint in a bigon is weakly
-admissible at both of its generators, although it is not weakly admissible
-(`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_circleTimesSphere_one`).
+Weak admissibility implies weak admissibility at every generator, and so does strong admissibility
+at that generator
+({name (scope := "TauCeti.LowDimTopology.Heegaard.StrongAdmissibility")}`TauCeti.HeegaardRegionSystem.StronglyAdmissible`,
+in {module -checked}`TauCeti.LowDimTopology.Heegaard.StrongAdmissibility`). When every periodic
+domain has Maslov index zero at $`x`, as for a torsion spin^c structure, the two weak conditions
+agree. In general they do not: the genus-one diagram of $`S^1 \times S^2` with its basepoint in a
+bigon is weakly admissible at both of its generators, although it is not weakly admissible
+({name (scope := "TauCeti.LowDimTopology.Heegaard.CircleTimesSphere")}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_circleTimesSphere_one`).
 
-Weak admissibility at `y` is exactly what makes the set of nonnegative domains from any `x` to
-`y` with prescribed basepoint multiplicities and prescribed Maslov index finite; this is the
+Weak admissibility at $`y` is exactly what makes the set of nonnegative domains from any $`x` to
+$`y` with prescribed basepoint multiplicities and prescribed Maslov index finite; this is the
 finiteness behind the hat differential of a single spin^c summand. It is also the existence of
 strictly positive region areas for which every periodic domain of Maslov index zero has signed
-area zero, and for such areas all domains from `x` to `y` with the same basepoint multiplicities
+area zero, and for such areas all domains from $`x` to $`y` with the same basepoint multiplicities
 and the same Maslov index have the same area: the energy bound for holomorphic disks once their
 energy is identified with the area of their domain.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`: every nonzero periodic domain of Maslov
-  index zero at a generator has both positive and negative coefficients.
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`: every nonzero periodic domain of
+  Maslov index zero at a generator has both positive and negative coefficients.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff`: equivalently, the only nonnegative
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff`: equivalently, the only nonnegative
   periodic domain of Maslov index zero is zero.
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_of_isDomainBetween`: the condition is
-  the same at generators joined by a domain.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.weaklyAdmissibleAt` and
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_weaklyAdmissible`: weak admissibility
-  implies weak admissibility at every generator, with equality when the periodic domains have
-  Maslov index zero.
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_exists_pos_forall_sum_mul_eq_zero`: the
-  area form characterization.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.sum_mul_eq_of_maslovIndex_eq`: domains with the
-  same basepoint multiplicities and Maslov index have the same area.
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_forall_finite`: weak admissibility at `y`
-  is the finiteness of the nonnegative domains ending at `y` with prescribed basepoint
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_of_isDomainBetween`: the condition
+  is the same at generators joined by a domain.
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.weaklyAdmissibleAt` and
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_weaklyAdmissible`: weak
+  admissibility implies weak admissibility at every generator, with equality when the periodic
+  domains have Maslov index zero.
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_exists_pos_forall_sum_mul_eq_zero`:
+  the area form characterization.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.sum_mul_eq_of_maslovIndex_eq`: domains with
+  the same basepoint multiplicities and Maslov index have the same area.
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_iff_forall_finite`: weak admissibility
+  at $`y` is the finiteness of the nonnegative domains ending at $`y` with prescribed basepoint
   multiplicities and Maslov index.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.2: Definition 4.10 and
   Remark 4.11 (admissibility for a fixed spin^c structure), Theorem 4.9 (the Maslov index of a
   periodic class) and Lemmas 4.13–4.14 (finiteness and the area bound).
@@ -87,26 +93,26 @@ variable {n : ℕ} {Point Region Basepoint : Type*}
   [Fintype Point] [Fintype Region] [DecidableEq Region]
 
 variable (H) in
-/-- Weak admissibility at the generator `x`, for the region Euler characteristics `χ`: every
-nonzero periodic domain of Maslov index zero at `x` has both positive and negative coefficients.
-On a genuine Heegaard diagram with its region Euler characteristics `χ`, this corresponds by
-Ozsváth–Szabó Theorem 4.9 to weak admissibility for the spin^c structure `s_z(x)`; that
-identification is not formalized. -/
+/-- Weak admissibility at the generator {lean}`x`, for the region Euler characteristics {lean}`χ`:
+every nonzero periodic domain of Maslov index zero at {lean}`x` has both positive and negative
+coefficients. On a genuine Heegaard diagram with its region Euler characteristics {lean}`χ`, this
+corresponds by Ozsváth–Szabó Theorem 4.9 to weak admissibility for the spin^c structure $`s_z(x)`;
+that identification is not formalized. -/
 def WeaklyAdmissibleAt (χ : Region → ℤ) (x : H.Generator) : Prop :=
   ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0 → P ≠ 0 → (∃ r, 0 < P r) ∧ ∃ r, P r < 0
 
 variable {χ : Region → ℤ} {x y : H.Generator}
 
-/-- Weak admissibility at `x` means every nonzero periodic domain of Maslov index zero at `x` has
-both positive and negative coefficients. -/
+/-- Weak admissibility at {lean}`x` means every nonzero periodic domain of Maslov index zero at
+{lean}`x` has both positive and negative coefficients. -/
 theorem weaklyAdmissibleAt_def :
     H.WeaklyAdmissibleAt χ x ↔
       ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0 → P ≠ 0 →
         (∃ r, 0 < P r) ∧ ∃ r, P r < 0 :=
   Iff.rfl
 
-/-- A diagram is weakly admissible at `x` exactly when its only nonnegative periodic domain of
-Maslov index zero at `x` is zero. -/
+/-- A diagram is weakly admissible at {lean}`x` exactly when its only nonnegative periodic domain of
+Maslov index zero at {lean}`x` is zero. -/
 theorem weaklyAdmissibleAt_iff :
     H.WeaklyAdmissibleAt χ x ↔
       ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0 → 0 ≤ P → P = 0 := by
@@ -131,8 +137,8 @@ theorem WeaklyAdmissible.weaklyAdmissibleAt (hH : H.WeaklyAdmissible) (χ : Regi
     (x : H.Generator) : H.WeaklyAdmissibleAt χ x :=
   weaklyAdmissibleAt_iff.mpr fun P hP _ hP₀ => weaklyAdmissible_iff.mp hH P hP hP₀
 
-/-- If every periodic domain has Maslov index zero at `x`, as for the generators of a torsion
-spin^c structure, then weak admissibility at `x` is weak admissibility. -/
+/-- If every periodic domain has Maslov index zero at {lean}`x`, as for the generators of a torsion
+spin^c structure, then weak admissibility at {lean}`x` is weak admissibility. -/
 theorem weaklyAdmissibleAt_iff_weaklyAdmissible
     (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0) :
     H.WeaklyAdmissibleAt χ x ↔ H.WeaklyAdmissible :=
@@ -140,9 +146,9 @@ theorem weaklyAdmissibleAt_iff_weaklyAdmissible
     weaklyAdmissibleAt_iff.mp h P hPmem (hP P hPmem) hP₀, fun h => h.weaklyAdmissibleAt χ x⟩
 
 variable (H) in
-/-- A diagram is weakly admissible at `x` exactly when its regions carry strictly positive areas
-`A` for which every periodic domain of Maslov index zero at `x` has signed area
-`∑ r, A r * P r` equal to zero. -/
+/-- A diagram is weakly admissible at {lean}`x` exactly when its regions carry strictly positive
+areas $`A` for which every periodic domain of Maslov index zero at {lean}`x` has signed area
+$`\sum_r A(r) \cdot P(r)` equal to zero. -/
 theorem weaklyAdmissibleAt_iff_exists_pos_forall_sum_mul_eq_zero :
     H.WeaklyAdmissibleAt χ x ↔
       ∃ A : Region → ℝ, (∀ r, 0 < A r) ∧
@@ -152,8 +158,8 @@ theorem weaklyAdmissibleAt_iff_exists_pos_forall_sum_mul_eq_zero :
   simp only [AddSubgroup.mem_inf, AddMonoidHom.mem_ker, and_imp] at this
   rw [weaklyAdmissibleAt_iff, this]
 
-/-- Two domains from `x` to `y` with the same basepoint multiplicities and the same Maslov index
-differ by a periodic domain of Maslov index zero at `y`. -/
+/-- Two domains from {lean}`x` to {lean}`y` with the same basepoint multiplicities and the same
+Maslov index differ by a periodic domain of Maslov index zero at {lean}`y`. -/
 theorem IsDomainBetween.sub_mem_periodicDomains_inf_ker_maslovIndex {D D' : Region → ℤ}
     (hD : H.IsDomainBetween x y D) (hD' : H.IsDomainBetween x y D')
     (hz : ∀ z, D' (H.basepoint z) = D (H.basepoint z))
@@ -164,9 +170,9 @@ theorem IsDomainBetween.sub_mem_periodicDomains_inf_ker_maslovIndex {D D' : Regi
   rw [add_sub_cancel, hμ, left_eq_add] at hsum
   exact ⟨hP, hsum⟩
 
-/-- If an area form `A` vanishes on the periodic domains of Maslov index zero at `y`, then all
-domains from `x` to `y` with the same basepoint multiplicities and the same Maslov index have the
-same area. -/
+/-- If an area form {lean}`A` vanishes on the periodic domains of Maslov index zero at {lean}`y`,
+then all domains from {lean}`x` to {lean}`y` with the same basepoint multiplicities and the same
+Maslov index have the same area. -/
 theorem IsDomainBetween.sum_mul_eq_of_maslovIndex_eq {A : Region → ℝ}
     (hA : ∀ P ∈ H.periodicDomains, H.maslovIndex χ y y P = 0 → ∑ r, A r * P r = 0)
     {D D' : Region → ℤ} (hD : H.IsDomainBetween x y D) (hD' : H.IsDomainBetween x y D')
@@ -176,8 +182,9 @@ theorem IsDomainBetween.sum_mul_eq_of_maslovIndex_eq {A : Region → ℝ}
   sum_mul_intCast_eq_of_sub_mem (P := H.periodicDomains ⊓ (H.maslovIndex χ y y).ker)
     (fun P hP => hA P hP.1 hP.2) (hD.sub_mem_periodicDomains_inf_ker_maslovIndex hD' hz hμ)
 
-/-- In a diagram weakly admissible at `y`, only finitely many nonnegative domains connect `x` to
-`y` with prescribed basepoint multiplicities `k` and Maslov index `m`. -/
+/-- In a diagram weakly admissible at {lean}`y`, only finitely many nonnegative domains connect
+{lean}`x` to {lean}`y` with prescribed basepoint multiplicities {lean}`k` and Maslov index
+{lean}`m`. -/
 theorem WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index
     (hH : H.WeaklyAdmissibleAt χ y) (x : H.Generator) (k : Basepoint → ℤ) (m : ℚ) :
     {D : Region → ℤ | H.IsDomainBetween x y D ∧
@@ -189,11 +196,11 @@ theorem WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_inde
       hD.sub_mem_periodicDomains_inf_ker_maslovIndex hD' (by simp [hDz, hD'z])
         (hD'm.trans hDm.symm)
 
-/-- A diagram is weakly admissible at `y` exactly when, for every generator `x`, basepoint
-multiplicities `k` and Maslov index `m`, only finitely many nonnegative domains connect `x` to
-`y` with these basepoint multiplicities and this Maslov index. Without weak admissibility at
-`y`, the multiples of a nonzero nonnegative periodic domain of Maslov index zero are infinitely
-many such domains from `y` to itself. -/
+/-- A diagram is weakly admissible at {lean}`y` exactly when, for every generator $`x`, basepoint
+multiplicities $`k` and Maslov index $`m`, only finitely many nonnegative domains connect $`x` to
+{lean}`y` with these basepoint multiplicities and this Maslov index. Without weak admissibility at
+{lean}`y`, the multiples of a nonzero nonnegative periodic domain of Maslov index zero are
+infinitely many such domains from {lean}`y` to itself. -/
 theorem weaklyAdmissibleAt_iff_forall_finite :
     H.WeaklyAdmissibleAt χ y ↔ ∀ (x : H.Generator) (k : Basepoint → ℤ) (m : ℚ),
       {D : Region → ℤ | H.IsDomainBetween x y D ∧

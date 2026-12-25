@@ -7,84 +7,89 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.JoinBasepoints
 public import TauCeti.LowDimTopology.Heegaard.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted hat complex of the joined singly pointed diagram
 
-Let `H` be a Heegaard diagram with basepoints `z₁, …, z_b`, for instance a balanced diagram of a
-closed `3`-manifold `Y`, and let `H.joinBasepoints` be the singly pointed diagram obtained by
-joining the regions containing basepoints into one region, as by attaching tubes between them
-(`TauCeti.HeegaardRegionSystem.joinBasepoints`). On a geometric diagram the latter is a diagram of
-`Y_b = Y # (S¹ × S²) # ⋯ # (S¹ × S²)`, with `b - 1` copies of `S¹ × S²`. The two diagrams have the
-same generators and the same hat differential
-(`TauCeti.HeegaardRegionSystem.hatDifferential_joinBasepoints`). This file shows that they also
-have the same *twisted* hat complex (`TauCeti.HeegaardRegionSystem.twistedHatDifferential`), over
-the group rings of their periodic domains: the twisted complex of the multipointed diagram, in
-which every counted domain is labelled by a periodic domain avoiding all the basepoints, is the
-twisted complex of the singly pointed diagram of `Y_b`.
+Let $`H` be a Heegaard diagram with basepoints $`z_1, \ldots, z_b`, for instance a balanced diagram
+of a closed $`3`-manifold $`Y`, and let {name}`TauCeti.HeegaardRegionSystem.joinBasepoints` applied
+to $`H` be the singly pointed diagram obtained by joining the regions containing basepoints into one
+region, as by attaching tubes between them ({name}`TauCeti.HeegaardRegionSystem.joinBasepoints`). On
+a geometric diagram the latter is a diagram of
+$`Y_b = Y \mathbin{\#} (S^1 \times S^2) \mathbin{\#} \cdots \mathbin{\#} (S^1 \times S^2)`, with
+$`b - 1` copies of $`S^1 \times S^2`. The two diagrams have the same generators and the same hat
+differential ({name}`TauCeti.HeegaardRegionSystem.hatDifferential_joinBasepoints`). This file shows
+that they also have the same _twisted_ hat complex
+({name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential`), over the group rings of their
+periodic domains: the twisted complex of the multipointed diagram, in which every counted domain is
+labelled by a periodic domain avoiding all the basepoints, is the twisted complex of the singly
+pointed diagram of $`Y_b`.
 
-**Coefficients.** Pulling back along the relabelling of regions identifies the periodic domains of
-the joined diagram with those of `H`
-(`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`); on a geometric diagram both
-groups are `H₂(Y_b; ℤ)`, which is not formalized here. The induced ring isomorphism
-`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv` sends the monomial `t^P` of a
-periodic domain `P` of `H` to the monomial of the periodic domain of the joined diagram whose
-pullback is `P`. It commutes with the augmentations `t^P ↦ 1`
-(`TauCeti.HeegaardRegionSystem.augmentation_joinBasepointsTwistedRingEquiv`), which reduce the two
-twisted hat differentials to the common hat differential.
+*Coefficients.* Pulling back along the relabelling of regions identifies the periodic domains of the
+joined diagram with those of $`H`
+({name}`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`); on a geometric diagram
+both groups are $`H_2(Y_b; \mathbb{Z})`, which is not formalized here. The induced ring isomorphism
+{forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv` sends the monomial $`t^P` of
+a periodic domain $`P` of $`H` to the monomial of the periodic domain of the joined diagram whose
+pullback is $`P`. It commutes with the augmentations $`t^P \mapsto 1`
+({forward}`TauCeti.HeegaardRegionSystem.augmentation_joinBasepointsTwistedRingEquiv`), which reduce
+the two twisted hat differentials to the common hat differential.
 
-**Reference domains.** Reference domains `D_x` of `H` avoid every basepoint, so each `D_x` is
-constant, equal to `0`, on the regions that are joined, and it is the pullback of a domain of the
+*Reference domains.* Reference domains $`D_x` of $`H` avoid every basepoint, so each $`D_x` is
+constant, equal to $`0`, on the regions that are joined, and it is the pullback of a domain of the
 joined diagram vanishing at the joined region. These are reference domains of the joined diagram
 with the same reference generators
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints`). The domains counted by the two
-hat differentials correspond by pullback, and the pullback of the label of a counted domain of the
-joined diagram is the label of its pullback
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints_label_comp_joinRegion`). Hence the
-twisted coefficients correspond under the ring isomorphism
-(`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_joinBasepoints`), and the identity on
+({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints`). The domains counted by
+the two hat differentials correspond by pullback, and the pullback of the label of a counted domain
+of the joined diagram is the label of its pullback
+({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints_label_comp_joinRegion`).
+Hence the twisted coefficients correspond under the ring isomorphism
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_joinBasepoints`), and the identity on
 generators, with coefficients carried by the ring isomorphism
-(`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`), intertwines the twisted hat
-differentials
-(`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential`).
+({forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`), intertwines the twisted
+hat differentials
+({forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential`).
 Any other reference data of the joined diagram give an isomorphic twisted homology by
-`TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`.
+{name}`TauCeti.HeegaardRegionSystem.twistedHatHomologyEquiv`.
 
-The Euler characteristics `χ'` of the joined regions are arbitrary on the joined region, as long as
-they agree with those of `H` on the other regions; in particular they may be
-`TauCeti.HeegaardRegionSystem.joinedEuler`. As elsewhere, the vanishing of the square of the twisted
-differential is a hypothesis wherever homology is formed, and it holds for the joined diagram
-exactly when it holds for `H`
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_joinBasepoints_comp_self_eq_zero_iff`).
+The Euler characteristics $`\chi'` of the joined regions are arbitrary on the joined region, as long
+as they agree with those of $`H` on the other regions; in particular they may be
+{name}`TauCeti.HeegaardRegionSystem.joinedEuler`. As elsewhere, the vanishing of the square of the
+twisted differential is a hypothesis wherever homology is formed, and it holds for the joined
+diagram exactly when it holds for $`H`
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_joinBasepoints_comp_self_eq_zero_iff`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv`: the identification of the group
-  rings of periodic domains.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints`: the induced reference domains of
-  the joined diagram.
-* `TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`: the semilinear identification of
-  the twisted chain modules.
-* `TauCeti.HeegaardRegionSystem.joinBasepointsTwistedHomologyEquiv`: the induced identification of
-  twisted homologies.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv`: the identification of the
+  group rings of periodic domains.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.joinBasepoints`: the induced reference
+  domains of the joined diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`: the semilinear
+  identification of the twisted chain modules.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedHomologyEquiv`: the induced
+  identification of twisted homologies.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.augmentation_joinBasepointsTwistedRingEquiv`: the identification
-  of the group rings commutes with the augmentations.
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_joinBasepoints`: the twisted coefficients of
-  the joined diagram are those of `H`.
-* `TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential`: the
-  identification of chains intertwines the twisted hat differentials.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_joinBasepoints_comp_self_eq_zero_iff`: one
-  twisted differential squares to zero exactly when the other does.
+* {forward}`TauCeti.HeegaardRegionSystem.augmentation_joinBasepointsTwistedRingEquiv`: the
+  identification of the group rings commutes with the augmentations.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_joinBasepoints`: the twisted
+  coefficients of the joined diagram are those of $`H`.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential`:
+  the identification of chains intertwines the twisted hat differentials.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_joinBasepoints_comp_self_eq_zero_iff`:
+  one twisted differential squares to zero exactly when the other does.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §§9–10
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §§9–10
   (the twisted complex of a diagram with several basepoints, and its comparison with the diagram
-  of `Y # (S¹ × S²) # ⋯ # (S¹ × S²)`).
+  of $`Y \mathbin{\#} (S^1 \times S^2) \mathbin{\#} \cdots \mathbin{\#} (S^1 \times S^2)`).
 -/
 
 public section
@@ -102,17 +107,18 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Ring
 
-/-- The identification of the group ring of the periodic domains of `H` with that of the joined
-diagram `H.joinBasepoints`, induced by the pullback of periodic domains along the relabelling of
-regions (`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`): the monomial `t^P`
-goes to the monomial of the periodic domain of the joined diagram whose pullback is `P`. -/
+/-- The identification of the group ring of the periodic domains of {lean}`H` with that of the
+joined diagram {lean}`H.joinBasepoints`, induced by the pullback of periodic domains along the
+relabelling of regions ({name}`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`):
+the monomial $`t^P` goes to the monomial of the periodic domain of the joined diagram whose pullback
+is $`P`. -/
 noncomputable def joinBasepointsTwistedRingEquiv :
     MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) ≃+*
       MonoidAlgebra (ZMod 2) (Multiplicative H.joinBasepoints.periodicDomains) :=
   mapDomainRingEquiv (ZMod 2) (AddEquiv.toMultiplicative H.joinBasepointsPeriodicDomainsEquiv.symm)
 
-/-- The identification sends the monomial `t^P` to the monomial of the periodic domain of the
-joined diagram corresponding to `P`. -/
+/-- The identification sends the monomial $`t^P` to the monomial of the periodic domain of the
+joined diagram corresponding to {lean}`P`. -/
 @[simp]
 theorem joinBasepointsTwistedRingEquiv_single (P : H.periodicDomains) (a : ZMod 2) :
     H.joinBasepointsTwistedRingEquiv (single (Multiplicative.ofAdd P) a) =
@@ -128,8 +134,8 @@ theorem joinBasepointsTwistedRingEquiv_symm_single (P : H.joinBasepoints.periodi
       single (Multiplicative.ofAdd (H.joinBasepointsPeriodicDomainsEquiv P)) a := by
   rw [RingEquiv.symm_apply_eq, joinBasepointsTwistedRingEquiv_single, AddEquiv.symm_apply_apply]
 
-/-- The identification sends the monomial `t^P` to the monomial `t^{P'}` of any periodic domain
-`P'` of the joined diagram whose pullback along the relabelling of regions is `P`. -/
+/-- The identification sends the monomial $`t^P` to the monomial $`t^{P'}` of any periodic domain
+{lean}`P'` of the joined diagram whose pullback along the relabelling of regions is {lean}`P`. -/
 theorem joinBasepointsTwistedRingEquiv_single_of_comp_eq {P : H.periodicDomains}
     {P' : H.joinBasepoints.periodicDomains}
     (h : (P' : H.JoinedRegion → ℤ) ∘ H.joinRegion = P) (a : ZMod 2) :
@@ -139,7 +145,7 @@ theorem joinBasepointsTwistedRingEquiv_single_of_comp_eq {P : H.periodicDomains}
   exact congr(single (Multiplicative.ofAdd
     $(Subtype.ext (by rw [coe_joinBasepointsPeriodicDomainsEquiv_apply, h]))) a)
 
-/-- The identification commutes with the augmentations `t^P ↦ 1` of the two group rings. -/
+/-- The identification commutes with the augmentations $`t^P \mapsto 1` of the two group rings. -/
 @[simp]
 theorem augmentation_joinBasepointsTwistedRingEquiv
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -175,8 +181,8 @@ namespace ReferenceDomains
 variable {H}
 
 omit [Nonempty Basepoint] in
-/-- A domain avoiding the basepoints of `H` is the pullback of its reading on the joined regions
-with multiplicity `0` at the joined region. -/
+/-- A domain avoiding the basepoints of {lean}`H` is the pullback of its reading on the joined
+regions with multiplicity $`0` at the joined region. -/
 private theorem elim_comp_joinRegion {D : Region → ℤ} (hD : ∀ z, D (H.basepoint z) = 0) :
     (fun s : H.JoinedRegion => s.elim 0 fun s => D s) ∘ H.joinRegion = D := by
   funext r
@@ -185,9 +191,9 @@ private theorem elim_comp_joinRegion {D : Region → ℤ} (hD : ∀ z, D (H.base
     simp [hD z]
   · simp [H.joinRegion_of_notMem hr]
 
-/-- The reference domains of the joined diagram induced by reference domains `D_x` of `H`: the
-reference generators are the same, and the reference domain of `x` is `D_x` on the regions
-containing no basepoint and `0` on the joined region, so that its pullback is `D_x`. -/
+/-- The reference domains of the joined diagram induced by reference domains $`D_x` of {lean}`H`:
+the reference generators are the same, and the reference domain of $`x` is $`D_x` on the regions
+containing no basepoint and $`0` on the joined region, so that its pullback is $`D_x`. -/
 noncomputable def joinBasepoints (r : H.ReferenceDomains) : H.joinBasepoints.ReferenceDomains where
   base := r.base
   domain x s := s.elim 0 fun s => r.domain x s
@@ -200,13 +206,13 @@ noncomputable def joinBasepoints (r : H.ReferenceDomains) : H.joinBasepoints.Ref
 
 variable (r : H.ReferenceDomains)
 
-/-- The reference generators of the joined diagram are those of `H`. -/
+/-- The reference generators of the joined diagram are those of {lean}`H`. -/
 @[simp]
 theorem joinBasepoints_base : r.joinBasepoints.base = r.base := by
   simp [joinBasepoints]
 
 /-- On a region containing no basepoint, the reference domain of the joined diagram is that of
-`H`. -/
+{lean}`H`. -/
 @[simp]
 theorem joinBasepoints_domain_some (x : H.Generator)
     (s : {r : Region // r ∉ Set.range H.basepoint}) :
@@ -218,16 +224,16 @@ theorem joinBasepoints_domain_some (x : H.Generator)
 theorem joinBasepoints_domain_none (x : H.Generator) : r.joinBasepoints.domain x none = 0 := by
   simp [joinBasepoints]
 
-/-- The pullback of the reference domain of `x` in the joined diagram is the reference domain of
-`x` in `H`. -/
+/-- The pullback of the reference domain of {lean}`x` in the joined diagram is the reference domain
+of {lean}`x` in {lean}`H`. -/
 @[simp]
 theorem joinBasepoints_domain_comp_joinRegion (x : H.Generator) :
     r.joinBasepoints.domain x ∘ H.joinRegion = r.domain x := by
   unfold joinBasepoints
   exact elim_comp_joinRegion (r.domain_basepoint x)
 
-/-- The pullback of the label of a domain `D` of the joined diagram is the label of the pullback
-of `D` in `H`. -/
+/-- The pullback of the label of a domain {lean}`D` of the joined diagram is the label of the
+pullback of {lean}`D` in {lean}`H`. -/
 @[simp]
 theorem joinBasepoints_label_comp_joinRegion (x y : H.Generator) (D : H.JoinedRegion → ℤ) :
     r.joinBasepoints.label x y D ∘ H.joinRegion = r.label x y (D ∘ H.joinRegion) := by
@@ -242,8 +248,8 @@ section Hat
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {χ' : H.JoinedRegion → ℤ}
 
-/-- The domains counted by the hat differential of the joined diagram correspond to those of `H`,
-by pullback along the relabelling of regions. -/
+/-- The domains counted by the hat differential of the joined diagram correspond to those of
+{lean}`H`, by pullback along the relabelling of regions. -/
 private noncomputable def hatDomainsJoinEquiv (hχ' : ∀ s, χ' (some s) = χ s)
     (x y : H.Generator) : H.joinBasepoints.hatDomains χ' x y ≃ H.hatDomains χ x y :=
   Equiv.ofBijective
@@ -262,10 +268,11 @@ private noncomputable def hatDomainsJoinEquiv (hχ' : ∀ s, χ' (some s) = χ s
 
 variable {H}
 
-/-- **The twisted coefficients of the joined diagram.** The twisted coefficient of the joined
-diagram from `x` to `y`, for the induced reference domains and Euler characteristics `χ'` of the
-joined regions agreeing with `χ` on the regions containing no basepoint, is the twisted coefficient
-of `H` from `x` to `y`, under the identification of the group rings. -/
+/-- *The twisted coefficients of the joined diagram.* The twisted coefficient of the joined diagram
+from {lean}`x` to {lean}`y`, for the induced reference domains and Euler characteristics {lean}`χ'`
+of the joined regions agreeing with {lean}`χ` on the regions containing no basepoint, is the twisted
+coefficient of {lean}`H` from {lean}`x` to {lean}`y`, under the identification of the group rings.
+-/
 theorem twistedHatCoefficient_joinBasepoints (r : H.ReferenceDomains)
     (hχ' : ∀ s, χ' (some s) = χ s) (x y : H.Generator) :
     H.joinBasepoints.twistedHatCoefficient r.joinBasepoints χ' x y =
@@ -280,10 +287,10 @@ end Hat
 
 section Differential
 
-/-- The identification of the twisted chain module of `H` with that of the joined diagram: the
+/-- The identification of the twisted chain module of {lean}`H` with that of the joined diagram: the
 generators are the same, and the coefficients are carried along the identification of the group
-rings `TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv`. It is semilinear along that
-identification. -/
+rings {name}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedRingEquiv`. It is semilinear along
+that identification. -/
 noncomputable def joinBasepointsTwistedChainEquiv :
     (H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) ≃ₛₗ[
       (H.joinBasepointsTwistedRingEquiv :
@@ -293,7 +300,7 @@ noncomputable def joinBasepointsTwistedChainEquiv :
         MonoidAlgebra (ZMod 2) (Multiplicative H.joinBasepoints.periodicDomains) :=
   Finsupp.mapRange.linearEquiv H.joinBasepointsTwistedRingEquiv.toSemilinearEquiv
 
-/-- The identification sends `a x` to `σ(a) x`. -/
+/-- The identification sends $`a x` to $`\sigma(a) x`. -/
 @[simp]
 theorem joinBasepointsTwistedChainEquiv_single (x : H.Generator)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -301,7 +308,8 @@ theorem joinBasepointsTwistedChainEquiv_single (x : H.Generator)
       Finsupp.single x (H.joinBasepointsTwistedRingEquiv a) := by
   simp [joinBasepointsTwistedChainEquiv]
 
-/-- The coefficient of `x` in the image of a chain is the image of the coefficient of `x`. -/
+/-- The coefficient of {lean}`x` in the image of a chain is the image of the coefficient of
+{lean}`x`. -/
 @[simp]
 theorem joinBasepointsTwistedChainEquiv_apply
     (c : H.Generator →₀ MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains))
@@ -312,10 +320,11 @@ theorem joinBasepointsTwistedChainEquiv_apply
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {χ' : H.JoinedRegion → ℤ} {r : H.ReferenceDomains}
 
-/-- **The twisted hat complex of the joined diagram.** Under the identification of chains
-`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`, the twisted hat differential of
-the joined diagram, for the induced reference domains and Euler characteristics `χ'` of the joined
-regions agreeing with `χ` on the regions containing no basepoint, is that of `H`. -/
+/-- *The twisted hat complex of the joined diagram.* Under the identification of chains
+{name}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv`, the twisted hat differential
+of the joined diagram, for the induced reference domains and Euler characteristics {lean}`χ'` of the
+joined regions agreeing with {lean}`χ` on the regions containing no basepoint, is that of {lean}`H`.
+-/
 theorem joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential
     (hχ' : ∀ s, χ' (some s) = χ s) :
     H.joinBasepointsTwistedChainEquiv.toLinearMap ∘ₛₗ H.twistedHatDifferential r χ =
@@ -325,7 +334,7 @@ theorem joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential
   simp [twistedHatCoefficient_joinBasepoints r hχ']
 
 /-- The twisted hat differential of the joined diagram, for the induced reference domains, squares
-to zero exactly when that of `H` does. -/
+to zero exactly when that of {lean}`H` does. -/
 theorem twistedHatDifferential_joinBasepoints_comp_self_eq_zero_iff
     (hχ' : ∀ s, χ' (some s) = χ s) :
     H.joinBasepoints.twistedHatDifferential r.joinBasepoints χ' ∘ₗ
@@ -341,12 +350,12 @@ section Homology
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {χ' : H.JoinedRegion → ℤ} {r : H.ReferenceDomains}
 
-/-- **The twisted homology of the joined diagram.** When the twisted hat differential of `H`
+/-- *The twisted homology of the joined diagram.* When the twisted hat differential of {lean}`H`
 squares to zero, the identification of chains
-`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv` induces an isomorphism from its
+{name}`TauCeti.HeegaardRegionSystem.joinBasepointsTwistedChainEquiv` induces an isomorphism from its
 twisted homology onto that of the joined diagram, for the induced reference domains and Euler
-characteristics `χ'` of the joined regions agreeing with `χ` on the regions containing no
-basepoint, semilinear along the identification of the group rings. -/
+characteristics {lean}`χ'` of the joined regions agreeing with {lean}`χ` on the regions containing
+no basepoint, semilinear along the identification of the group rings. -/
 noncomputable def joinBasepointsTwistedHomologyEquiv (hχ' : ∀ s, χ' (some s) = χ s)
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     (H.twistedHatDifferential r χ).homology hd ≃ₛₗ[
@@ -358,8 +367,8 @@ noncomputable def joinBasepointsTwistedHomologyEquiv (hχ' : ∀ s, χ' (some s)
   H.joinBasepointsTwistedChainEquiv.homologyEquiv hd _
     (H.joinBasepointsTwistedChainEquiv_comp_twistedHatDifferential hχ')
 
-/-- The isomorphism of twisted homologies sends the class of a cycle `z` to the class of its image
-under the identification of chains. -/
+/-- The isomorphism of twisted homologies sends the class of a cycle {lean}`z` to the class of its
+image under the identification of chains. -/
 @[simp]
 theorem joinBasepointsTwistedHomologyEquiv_mk (hχ' : ∀ s, χ' (some s) = χ s)
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)

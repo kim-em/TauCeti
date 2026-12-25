@@ -11,74 +11,81 @@ public import TauCeti.LowDimTopology.Heegaard.Grading
 public import TauCeti.LowDimTopology.Heegaard.StableInvariant
 public import TauCeti.LowDimTopology.Heegaard.Swap.Basic
 import TauCeti.Algebra.Module.GradedModule.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chain complexes of the diagram of `-Y`
+# The chain complexes of the diagram of $`-Y`
 
-Exchanging the roles of the `α`- and `β`-curves of a pointed Heegaard diagram of `Y` gives a
-diagram of `-Y` (`TauCeti.HeegaardRegionSystem.swap`). It has the same generators, and a domain
-connects `x` to `y` in it exactly when it connects `y` to `x` in the original diagram, with the
-same Maslov index and the same multiplicities at the basepoints. So the domains counted by the
-differentials of the exchanged diagram from `x` to `y` are those counted by the differentials of
-the original one from `y` to `x` (`TauCeti.HeegaardRegionSystem.hatDomains_swap`,
-`TauCeti.HeegaardRegionSystem.minusDomains_swap`): the matrices of the hat and minus differentials
-of the diagram of `-Y` are the transposes of those of the diagram of `Y`. This is the chain-level
-form of the duality between the Heegaard Floer homology of `-Y` and the Heegaard Floer cohomology
-of `Y` (Ozsváth–Szabó, *Properties and applications*, Proposition 2.5).
+Exchanging the roles of the $`\alpha`- and $`\beta`-curves of a pointed Heegaard diagram of $`Y`
+gives a diagram of $`-Y` ({name}`TauCeti.HeegaardRegionSystem.swap`). It has the same generators,
+and a domain connects $`x` to $`y` in it exactly when it connects $`y` to $`x` in the original
+diagram, with the same Maslov index and the same multiplicities at the basepoints. So the domains
+counted by the differentials of the exchanged diagram from $`x` to $`y` are those counted by the
+differentials of the original one from $`y` to $`x`
+({forward}`TauCeti.HeegaardRegionSystem.hatDomains_swap`,
+{forward}`TauCeti.HeegaardRegionSystem.minusDomains_swap`): the matrices of the hat and minus
+differentials of the diagram of $`-Y` are the transposes of those of the diagram of $`Y`. This is
+the chain-level form of the duality between the Heegaard Floer homology of $`-Y` and the Heegaard
+Floer cohomology of $`Y` (Ozsváth–Szabó, _Properties and applications_, Proposition 2.5).
 
-Consequences for the combinatorial complexes of `TauCeti.LowDimTopology.Heegaard.HatDifferential`
-and `TauCeti.LowDimTopology.Heegaard.MinusDifferential`:
+Consequences for the combinatorial complexes of
+{module}`TauCeti.LowDimTopology.Heegaard.HatDifferential` and
+{module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`:
 
 * The hat and minus differentials of the exchanged diagram square to zero exactly when those of
   the original diagram do
-  (`TauCeti.HeegaardRegionSystem.hatDifferential_swap_comp_self_eq_zero_iff`,
-  `TauCeti.HeegaardRegionSystem.minusDifferential_swap_comp_self_eq_zero_iff`).
-* Over the field `𝔽₂` a matrix and its transpose have the same rank
-  (`TauCeti.HeegaardRegionSystem.finrank_range_hatDifferential_swap`), so the hat homologies of
-  the two diagrams have the same dimension
-  (`TauCeti.HeegaardRegionSystem.finrank_hatHomology_swap`), and their stable hat invariants agree
-  (`TauCeti.HeegaardRegionSystem.hatStableClass_swap`).
+  ({forward}`TauCeti.HeegaardRegionSystem.hatDifferential_swap_comp_self_eq_zero_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.minusDifferential_swap_comp_self_eq_zero_iff`).
+* Over the field $`\mathbb{F}_2` a matrix and its transpose have the same rank
+  ({forward}`TauCeti.HeegaardRegionSystem.finrank_range_hatDifferential_swap`), so the hat
+  homologies of the two diagrams have the same dimension
+  ({forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_swap`), and their stable hat
+  invariants agree ({forward}`TauCeti.HeegaardRegionSystem.hatStableClass_swap`).
 * The Maslov gradings of the exchanged diagram are the negatives of those of the original one
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`), matching the duality between the
-  degree `q` part of the homology of `-Y` and the degree `-q` part of the cohomology of `Y`.
-  Degree by degree, the hat homology of the diagram of `-Y` in degree `q` has the dimension of the
-  hat homology of the diagram of `Y` in degree `-q`
-  (`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_hatHomologyGrading_swap_piece`): the block
-  of the hat differential of one diagram between two degrees is the transpose of the block of the
-  other between the negated degrees
-  (`TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`).
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`), matching the duality between
+  the degree $`q` part of the homology of $`-Y` and the degree $`-q` part of the cohomology of $`Y`.
+  Degree by degree, the hat homology of the diagram of $`-Y` in degree $`q` has the dimension of the
+  hat homology of the diagram of $`Y` in degree $`-q`
+  ({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_hatHomologyGrading_swap_piece`):
+  the block of the hat differential of one diagram between two degrees is the transpose of the block
+  of the other between the negated degrees
+  ({name}`TauCeti.InternalGrading.finrank_homology_finsupp_piece_neg_eq_of_transpose`).
 
-As throughout these files, the differentials count domains, and `∂ ∘ ∂ = 0` is a hypothesis
-wherever a homology is formed.
+As throughout these files, the differentials count domains, and $`\partial \circ \partial = 0` is a
+hypothesis wherever a homology is formed.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.hatDomains_swap`,
-  `TauCeti.HeegaardRegionSystem.hatCoefficient_swap`: the hat differential of the exchanged
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_swap`: the hat differential of the exchanged
   diagram is the transposed count.
-* `TauCeti.HeegaardRegionSystem.minusDomains_swap`,
-  `TauCeti.HeegaardRegionSystem.minusCoefficient_swap`: the same for the minus differential.
-* `TauCeti.HeegaardRegionSystem.hatDifferential_swap_comp_self_eq_zero_iff`,
-  `TauCeti.HeegaardRegionSystem.minusDifferential_swap_comp_self_eq_zero_iff`: the differentials of
-  the two diagrams square to zero together.
-* `TauCeti.HeegaardRegionSystem.finrank_range_hatDifferential_swap`: the hat differentials of the
-  two diagrams have the same rank.
-* `TauCeti.HeegaardRegionSystem.finrank_hatHomology_swap`: the hat homologies of the two diagrams
-  have the same dimension.
-* `TauCeti.HeegaardRegionSystem.hatStableClass_swap`: the two diagrams have the same stable hat
-  invariant.
-* `TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`: the Maslov gradings of the exchanged
-  diagram are the negated Maslov gradings of the original one.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_hatHomologyGrading_swap_piece`: the hat
-  homology of the exchanged diagram in degree `q` has the dimension of the hat homology of the
-  original diagram in degree `-q`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusDomains_swap`,
+  {forward}`TauCeti.HeegaardRegionSystem.minusCoefficient_swap`: the same for the minus
+  differential.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_swap_comp_self_eq_zero_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.minusDifferential_swap_comp_self_eq_zero_iff`: the
+  differentials of the two diagrams square to zero together.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_range_hatDifferential_swap`: the hat differentials
+  of the two diagrams have the same rank.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_swap`: the hat homologies of the two
+  diagrams have the same dimension.
+* {forward}`TauCeti.HeegaardRegionSystem.hatStableClass_swap`: the two diagrams have the same stable
+  hat invariant.
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`: the Maslov gradings of the
+  exchanged diagram are the negated Maslov gradings of the original one.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.finrank_hatHomologyGrading_swap_piece`: the
+  hat homology of the exchanged diagram in degree $`q` has the dimension of the hat homology of the
+  original diagram in degree $`-q`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §2 and Proposition 2.5 (the diagram
-  `(Σ, β, α, z)` of `-Y` and the duality between the homology of `-Y` and the cohomology of `Y`).
+  $`(\Sigma, \beta, \alpha, z)` of $`-Y` and the duality between the homology of $`-Y` and the
+  cohomology of $`Y`).
 -/
 
 public section
@@ -100,9 +107,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 section Hat
 
-/-- **The hat domains of the exchanged diagram.** The domains counted by the hat differential of
-the exchanged diagram from `x` to `y` are those counted by the hat differential of the original
-diagram from `y` to `x`. -/
+/-- *The hat domains of the exchanged diagram.* The domains counted by the hat differential of the
+exchanged diagram from {lean}`x` to {lean}`y` are those counted by the hat differential of the
+original diagram from {lean}`y` to {lean}`x`. -/
 @[simp]
 theorem hatDomains_swap (χ : Region → ℤ) (x y : H.Generator) :
     H.swap.hatDomains χ (H.swapGeneratorEquiv x) (H.swapGeneratorEquiv y) = H.hatDomains χ y x := by
@@ -110,8 +117,8 @@ theorem hatDomains_swap (χ : Region → ℤ) (x y : H.Generator) :
   simp only [mem_hatDomains_iff, isDomainBetween_swap, swap_basepoint, maslovIndex_swap]
   rw [H.maslovIndex_comm χ x y]
 
-/-- **The hat differential of the exchanged diagram is the transposed count**: its coefficient
-from `x` to `y` is the coefficient of the original diagram from `y` to `x`. -/
+/-- *The hat differential of the exchanged diagram is the transposed count*: its coefficient from
+{lean}`x` to {lean}`y` is the coefficient of the original diagram from {lean}`y` to {lean}`x`. -/
 @[simp]
 theorem hatCoefficient_swap (χ : Region → ℤ) (x y : H.Generator) :
     H.swap.hatCoefficient χ (H.swapGeneratorEquiv x) (H.swapGeneratorEquiv y) =
@@ -135,7 +142,8 @@ theorem hatDifferential_swap_comp_self_eq_zero_iff (χ : Region → ℤ) :
     H.swapGeneratorEquiv.symm fun x' y' => hatCoefficient_swap_eq χ y' x'
 
 /-- The hat differentials of the exchanged and of the original diagram have ranges of the same
-dimension over `𝔽₂`, since the matrix of one is the transpose of the matrix of the other. -/
+dimension over $`\mathbb{F}_2`, since the matrix of one is the transpose of the matrix of the other.
+-/
 theorem finrank_range_hatDifferential_swap (χ : Region → ℤ) :
     finrank (ZMod 2) (LinearMap.range (H.swap.hatDifferential χ)) =
       finrank (ZMod 2) (LinearMap.range (H.hatDifferential χ)) := by
@@ -143,9 +151,9 @@ theorem finrank_range_hatDifferential_swap (χ : Region → ℤ) :
   exact Finsupp.finrank_range_linearCombination_equivFunOnFinite_symm_eq_of_transpose
     H.swapGeneratorEquiv.symm H.swapGeneratorEquiv.symm fun x' y' => hatCoefficient_swap_eq χ y' x'
 
-/-- **The hat homology of the diagram of `-Y`.** When the hat differential squares to zero, the
-hat homologies of the exchanged and of the original diagram have the same dimension over `𝔽₂`:
-both are the number of generators minus twice the rank of the differential. -/
+/-- *The hat homology of the diagram of $`-Y`.* When the hat differential squares to zero, the hat
+homologies of the exchanged and of the original diagram have the same dimension over
+$`\mathbb{F}_2`: both are the number of generators minus twice the rank of the differential. -/
 theorem finrank_hatHomology_swap {χ : Region → ℤ}
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     finrank (ZMod 2)
@@ -164,7 +172,7 @@ theorem finrank_hatHomology_swap {χ : Region → ℤ}
     at h'
   omega
 
-/-- **The stable hat invariant of the diagram of `-Y`** is that of the diagram of `Y`: the hat
+/-- *The stable hat invariant of the diagram of $`-Y`* is that of the diagram of $`Y`: the hat
 homologies have the same dimension, and the basepoints are the same. -/
 theorem hatStableClass_swap [Fintype Basepoint] {χ : Region → ℤ}
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
@@ -179,9 +187,9 @@ end Hat
 
 section Minus
 
-/-- **The minus domains of the exchanged diagram.** The domains counted by the minus differential
-of the exchanged diagram from `x` to `y` are those counted by the minus differential of the
-original diagram from `y` to `x`. -/
+/-- *The minus domains of the exchanged diagram.* The domains counted by the minus differential of
+the exchanged diagram from {lean}`x` to {lean}`y` are those counted by the minus differential of the
+original diagram from {lean}`y` to {lean}`x`. -/
 @[simp]
 theorem minusDomains_swap (χ : Region → ℤ) (x y : H.Generator) :
     H.swap.minusDomains χ (H.swapGeneratorEquiv x) (H.swapGeneratorEquiv y) =
@@ -192,9 +200,9 @@ theorem minusDomains_swap (χ : Region → ℤ) (x y : H.Generator) :
 
 variable [Fintype Basepoint]
 
-/-- **The minus differential of the exchanged diagram is the transposed count**: its coefficient
-from `x` to `y` is the coefficient of the original diagram from `y` to `x`, the counted domains
-having the same multiplicities at the basepoints. -/
+/-- *The minus differential of the exchanged diagram is the transposed count*: its coefficient from
+{lean}`x` to {lean}`y` is the coefficient of the original diagram from {lean}`y` to {lean}`x`, the
+counted domains having the same multiplicities at the basepoints. -/
 @[simp]
 theorem minusCoefficient_swap (χ : Region → ℤ) (x y : H.Generator) :
     H.swap.minusCoefficient χ (H.swapGeneratorEquiv x) (H.swapGeneratorEquiv y) =
@@ -226,8 +234,8 @@ section Grading
 
 variable [Fintype Basepoint]
 
-/-- **The Maslov gradings of the diagram of `-Y`** are the negated Maslov gradings of the diagram
-of `Y`: a domain from `x` to `y` in the exchanged diagram is a domain from `y` to `x` in the
+/-- *The Maslov gradings of the diagram of $`-Y`* are the negated Maslov gradings of the diagram
+of $`Y`: a domain from $`x` to $`y` in the exchanged diagram is a domain from $`y` to $`x` in the
 original one, with the same Maslov index and the same multiplicities at the basepoints. -/
 theorem isMaslovGrading_swap_iff {χ : Region → ℤ} {gr : H.Generator → ℚ} :
     H.swap.IsMaslovGrading χ (fun x' => -gr (H.swapGeneratorEquiv.symm x')) ↔
@@ -244,12 +252,13 @@ theorem isMaslovGrading_swap_iff {χ : Region → ℤ} {gr : H.Generator → ℚ
     rw [H.maslovIndex_comm χ y x] at this
     linarith
 
-/-- **The graded hat homology of the diagram of `-Y`.** For a Maslov grading `gr` of the diagram
-of `Y` whose hat differential squares to zero, grade the diagram of `-Y` by the negated grading
-(`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`). Its hat homology in degree `q` has the
-dimension over `𝔽₂` of the hat homology of the diagram of `Y` in degree `-q`: the hat differential
-of the diagram of `-Y` is the transpose of that of `Y`, and the block of one between two degrees is
-the transpose of the block of the other between the negated degrees. -/
+/-- *The graded hat homology of the diagram of $`-Y`.* For a Maslov grading {lean}`gr` of the
+diagram of $`Y` whose hat differential squares to zero, grade the diagram of $`-Y` by the negated
+grading ({name}`TauCeti.HeegaardRegionSystem.isMaslovGrading_swap_iff`). Its hat homology in degree
+{lean}`q` has the dimension over $`\mathbb{F}_2` of the hat homology of the diagram of $`Y` in
+degree $`-q`: the hat differential of the diagram of $`-Y` is the transpose of that of $`Y`, and the
+block of one between two degrees is the transpose of the block of the other between the negated
+degrees. -/
 theorem IsMaslovGrading.finrank_hatHomologyGrading_swap_piece {χ : Region → ℤ}
     {gr : H.Generator → ℚ} (h : H.IsMaslovGrading χ gr)
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) (q : ℚ) :

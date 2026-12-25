@@ -10,81 +10,90 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Logic.Relation
 public import Mathlib.Order.Preorder.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures of relations: totality, local agreement and monotone functions
 
-Read `r : α → α → Prop` as the edge relation of a directed graph. Saying that
-`Relation.ReflTransGen r` relates every pair of points is the "any two points are joined by a
-chain" form of connectedness; saying that every nonempty proper subset of `α` has an edge leaving
-it is the "no disconnecting cut" form. `Relation.forall_reflTransGen_iff` is the translation
-between the two, for an arbitrary relation on an arbitrary type; it is the all-points form of
-`Relation.forall_reflTransGen_left_iff`, which says the same about the chains starting at one
-point.
+Read $`r : \alpha \to \alpha \to \operatorname{Prop}` as the edge relation of a directed graph.
+Saying that {forward_lean}`Relation.ReflTransGen r` relates every pair of points is the "any two
+points are joined by a chain" form of connectedness; saying that every nonempty proper subset of
+$`\alpha` has an edge leaving it is the "no disconnecting cut" form.
+{forward}`Relation.forall_reflTransGen_iff` is the translation between the two, for an arbitrary
+relation on an arbitrary type; it is the all-points form of
+{forward}`Relation.forall_reflTransGen_left_iff`, which says the same about the chains starting at
+one point.
 
-The class of a point under the equivalence relation `Relation.EqvGen r` only depends on the edges
-of `r` at the points of that class: two relations with the same edges, in either direction, at
-every point of the class generate the same class (`Relation.eqvGen_iff_of_forall_symmGen_iff`).
+The class of a point under the equivalence relation {forward_lean}`Relation.EqvGen r` only depends
+on the edges of $`r` at the points of that class: two relations with the same edges, in either
+direction, at every point of the class generate the same class
+({forward}`Relation.eqvGen_iff_of_forall_symmGen_iff`).
 
-A function that strictly decreases along every edge of `r` between distinct points strictly
+A function that strictly decreases along every edge of $`r` between distinct points strictly
 decreases along every chain of edges between distinct points
-(`Relation.ReflTransGen.lt_of_forall_ne`).
+({forward}`Relation.ReflTransGen.lt_of_forall_ne`).
 
-Adjoining one edge from `a` to `b` to `r` creates new chains of edges only through that edge
-(`Relation.transGen_or_eq_and_eq_iff`), and a chain of edges taken from the union of a chain of
-relations lies in one of them (`Relation.TransGen.exists_mem_of_isChain`). Together these let Zorn's
-lemma produce maximal subrelations without cycles, in which every omitted edge closes a cycle.
+Adjoining one edge from $`a` to $`b` to $`r` creates new chains of edges only through that edge
+({forward}`Relation.transGen_or_eq_and_eq_iff`), and a chain of edges taken from the union of a
+chain of relations lies in one of them ({forward}`Relation.TransGen.exists_mem_of_isChain`).
+Together these let Zorn's lemma produce maximal subrelations without cycles, in which every omitted
+edge closes a cycle.
 
-Read `R k x` as saying that the block `k` is incident to the point `x`, and join two points when
-a block is incident to both. Two points joined by a chain of such steps are joined by a reduced
+Read $`R(k, x)` as saying that the block $`k` is incident to the point $`x`, and join two points
+when a block is incident to both. Two points joined by a chain of such steps are joined by a reduced
 one, whose points and blocks are pairwise distinct
-(`Relation.reflTransGen_iff_exists_injective_chain`); a shortest chain is reduced, since a
+({forward}`Relation.reflTransGen_iff_exists_injective_chain`); a shortest chain is reduced, since a
 repeated point or block gives a shortcut. With the simple images of a configuration of
 pseudoholomorphic spheres as blocks and its marked values as points, this is the reduction of an
 image-incidence graph to a chain of distinct simple images used in excluding sphere bubbles by a
 dimension count.
 
-Successively applying partial maps `g i : α → Option α` along a word reaches exactly the points
-joined by a chain of single defined steps (`List.exists_foldlM_eq_some_iff_reflTransGen`).
+Successively applying partial maps $`g(i) : \alpha \to \operatorname{Option}(\alpha)` along a word
+reaches exactly the points joined by a chain of single defined steps
+({forward}`List.exists_foldlM_eq_some_iff_reflTransGen`).
 
-The `n`-fold relational power `Relation.relPow r n` relates the points joined by a chain of exactly
-`n` edges. `Relation.relPow_succ_iff` and `Relation.relPow_succ_iff'` split off the first and the
-last edge, and `Relation.relPow_add` splits a chain at any point. Finally, the equivalence
-relations are exactly the reflexive euclidean relations
-(`Relation.equivalence_iff_refl_and_euclidean`), and an element accessible for `r` is not related
-to itself (`Acc.not_rel_self`).
+The $`n`-fold relational power {forward_lean}`Relation.relPow r n` relates the points joined by a
+chain of exactly $`n` edges. {forward}`Relation.relPow_succ_iff` and
+{forward}`Relation.relPow_succ_iff'` split off the first and the last edge, and
+{forward}`Relation.relPow_add` splits a chain at any point. Finally, the equivalence relations are
+exactly the reflexive euclidean relations ({forward}`Relation.equivalence_iff_refl_and_euclidean`),
+and an element accessible for $`r` is not related to itself ({forward}`Acc.not_rel_self`).
 
 ## Main results
 
-* `Relation.forall_reflTransGen_left_iff`: every point is reachable from `i` exactly when every
-  proper subset containing `i` has an outgoing edge.
-* `Relation.forall_reflTransGen_iff`: totality of `Relation.ReflTransGen r` is exactly the absence
-  of a nonempty proper subset with no outgoing edge.
-* `Relation.eqvGen_iff_of_forall_symmGen_iff`: relations agreeing at every point of an
+* {forward}`Relation.forall_reflTransGen_left_iff`: every point is reachable from $`i` exactly when
+  every proper subset containing $`i` has an outgoing edge.
+* {forward}`Relation.forall_reflTransGen_iff`: totality of {forward_lean}`Relation.ReflTransGen r`
+  is exactly the absence of a nonempty proper subset with no outgoing edge.
+* {forward}`Relation.eqvGen_iff_of_forall_symmGen_iff`: relations agreeing at every point of an
   equivalence class of one of them generate the same class.
-* `Relation.eqvGen_iff_reflTransGen_or`: in a relation with unique predecessors and successors,
-  equivalence classes are totally comparable by directed reachability.
-* `Relation.ReflTransGen.lt_of_forall_ne`: a function strictly decreasing along the edges of `r`
-  between distinct points strictly decreases along chains of edges between distinct points.
-* `Relation.transGen_or_eq_and_eq_iff`: the chains of edges after adjoining one edge to `r`.
-* `Relation.TransGen.exists_mem_of_isChain`: a chain of edges along a chain of relations lies in a
-  single member.
-* `Relation.reflTransGen_iff_exists_injective_chain`: points joined by a chain through common
-  blocks are joined by one with pairwise distinct points and pairwise distinct blocks.
-* `List.exists_foldlM_eq_some_iff_reflTransGen`: a defined word of partial maps is a chain of
-  single defined steps.
-* `Relation.relPow_add`: a chain of `m + n` edges is a chain of `m` edges followed by one of `n`.
-* `Relation.equivalence_iff_refl_and_euclidean`: the equivalence relations are the reflexive
-  euclidean relations.
+* {forward}`Relation.eqvGen_iff_reflTransGen_or`: in a relation with unique predecessors and
+  successors, equivalence classes are totally comparable by directed reachability.
+* {forward}`Relation.ReflTransGen.lt_of_forall_ne`: a function strictly decreasing along the edges
+  of $`r` between distinct points strictly decreases along chains of edges between distinct points.
+* {forward}`Relation.transGen_or_eq_and_eq_iff`: the chains of edges after adjoining one edge to
+  $`r`.
+* {forward}`Relation.TransGen.exists_mem_of_isChain`: a chain of edges along a chain of relations
+  lies in a single member.
+* {forward}`Relation.reflTransGen_iff_exists_injective_chain`: points joined by a chain through
+  common blocks are joined by one with pairwise distinct points and pairwise distinct blocks.
+* {forward}`List.exists_foldlM_eq_some_iff_reflTransGen`: a defined word of partial maps is a chain
+  of single defined steps.
+* {forward}`Relation.relPow_add`: a chain of $`m + n` edges is a chain of $`m` edges followed by one
+  of $`n`.
+* {forward}`Relation.equivalence_iff_refl_and_euclidean`: the equivalence relations are the
+  reflexive euclidean relations.
 -/
 
 public section
 
 namespace Relation
 
-/-- **Reachability from a point is the absence of a cut around it.** Every point is reached from
-`i` by an `r`-chain exactly when every proper subset `s` containing `i` carries an edge from a
-point of `s` to a point outside `s`. -/
+/-- *Reachability from a point is the absence of a cut around it.* Every point is reached from
+{lean}`i` by an {lean}`r`-chain exactly when every proper subset $`s` containing {lean}`i` carries
+an edge from a point of $`s` to a point outside $`s`. -/
 theorem forall_reflTransGen_left_iff {α : Type*} (r : α → α → Prop) (i : α) :
     (∀ j, ReflTransGen r i j) ↔
       ∀ s : Set α, i ∈ s → s ≠ Set.univ → ∃ a ∈ s, ∃ b ∉ s, r a b := by
@@ -102,19 +111,19 @@ theorem forall_reflTransGen_left_iff {α : Type*} (r : α → α → Prop) (i : 
       ((Set.ne_univ_iff_exists_notMem _).2 ⟨j, hij⟩)
     exact hb (ha.tail hab)
 
-/-- **Totality of a reflexive transitive closure is the absence of a disconnecting cut.** Every
-pair of points is joined by an `r`-chain exactly when every nonempty proper subset `s` carries an
-edge from a point of `s` to a point outside `s`. This is `Relation.forall_reflTransGen_left_iff`
-at every starting point. -/
+/-- *Totality of a reflexive transitive closure is the absence of a disconnecting cut.* Every pair
+of points is joined by an {lean}`r`-chain exactly when every nonempty proper subset $`s` carries an
+edge from a point of $`s` to a point outside $`s`. This is
+{name}`Relation.forall_reflTransGen_left_iff` at every starting point. -/
 theorem forall_reflTransGen_iff {α : Type*} (r : α → α → Prop) :
     (∀ i j, ReflTransGen r i j) ↔
       ∀ s : Set α, s.Nonempty → s ≠ Set.univ → ∃ i ∈ s, ∃ j ∉ s, r i j :=
   ⟨fun h s ⟨i, hi⟩ ↦ (forall_reflTransGen_left_iff r i).1 (h i) s hi,
     fun h i ↦ (forall_reflTransGen_left_iff r i).2 fun s hi ↦ h s ⟨i, hi⟩⟩
 
-/-- **Equivalence classes only depend on the edges at their points.** If `r` and `r'` have the same
-edges, in either direction, at every point of the `Relation.EqvGen r`-class of `x`, then the two
-relations generate the same class of `x`. -/
+/-- *Equivalence classes only depend on the edges at their points.* If {lean}`r` and {lean}`r'` have
+the same edges, in either direction, at every point of the {lean}`Relation.EqvGen r`-class of
+{lean}`x`, then the two relations generate the same class of {lean}`x`. -/
 theorem eqvGen_iff_of_forall_symmGen_iff {α : Type*} {r r' : α → α → Prop} {x : α}
     (h : ∀ y, EqvGen r x y → ∀ z, SymmGen r y z ↔ SymmGen r' y z) {y : α} :
     EqvGen r x y ↔ EqvGen r' x y := by
@@ -150,8 +159,8 @@ theorem eqvGen_iff_reflTransGen_or {α : Type*} {r : α → α → Prop} (hr : R
     · exact reflTransGen_le_eqvGen r a b h
     · exact (reflTransGen_le_eqvGen r b a h).symm _ _
 
-/-- **Strict decrease along chains.** A function that strictly decreases along every edge of `r`
-between distinct points strictly decreases along every `r`-chain between distinct points. -/
+/-- *Strict decrease along chains.* A function that strictly decreases along every edge of {lean}`r`
+between distinct points strictly decreases along every {lean}`r`-chain between distinct points. -/
 theorem ReflTransGen.lt_of_forall_ne {α β : Type*} [Preorder β] {r : α → α → Prop}
     {g : α → β} (hr : ∀ b c, r b c → b ≠ c → g c < g b) {p q : α}
     (hpq : ReflTransGen r p q) (hqp : q ≠ p) :
@@ -167,10 +176,10 @@ theorem ReflTransGen.lt_of_forall_ne {α β : Type*} [Preorder β] {r : α → �
     · exact Or.inr (hr _ _ hbc hbc')
     · exact Or.inr ((hr _ _ hbc hbc').trans ih)
 
-/-- **Chains through one new edge.** After adjoining an edge from `a` to `b` to a relation `r`, two
-points are joined by a chain of edges exactly when an `r`-chain joins them, or `r`-chains run from
-the first point to `a` and from `b` to the second, so that a chain through the new edge joins
-them. -/
+/-- *Chains through one new edge.* After adjoining an edge from {lean}`a` to {lean}`b` to a relation
+{lean}`r`, two points are joined by a chain of edges exactly when an {lean}`r`-chain joins them, or
+{lean}`r`-chains run from the first point to {lean}`a` and from {lean}`b` to the second, so that a
+chain through the new edge joins them. -/
 theorem transGen_or_eq_and_eq_iff {α : Type*} {r : α → α → Prop} {a b x y : α} :
     TransGen (fun u v ↦ r u v ∨ u = a ∧ v = b) x y ↔
       TransGen r x y ∨ ReflTransGen r x a ∧ ReflTransGen r b y := by
@@ -189,8 +198,8 @@ theorem transGen_or_eq_and_eq_iff {α : Type*} {r : α → α → Prop} {a b x y
     · exact TransGen.trans_right (ReflTransGen.mono hle _ _ hxa)
         ((TransGen.single (.inr ⟨rfl, rfl⟩)).trans_left (ReflTransGen.mono hle _ _ hby))
 
-/-- **Chains along a chain of relations.** If `c` is a chain of relations, ordered by inclusion, a
-chain of edges each of which lies in some member of `c` lies entirely in a single member. -/
+/-- *Chains along a chain of relations.* If {lean}`c` is a chain of relations, ordered by inclusion,
+a chain of edges each of which lies in some member of {lean}`c` lies entirely in a single member. -/
 theorem TransGen.exists_mem_of_isChain {α : Type*} {c : Set (α → α → Prop)}
     (hc : IsChain (· ≤ ·) c) {x y : α} (h : TransGen (fun u v ↦ ∃ r ∈ c, r u v) x y) :
     ∃ r ∈ c, TransGen r x y := by
@@ -211,7 +220,8 @@ section IncidenceChain
 
 variable {α : Type*} {r : α → α → Prop} {a b : α}
 
-/-- A chain of `n` edges of `r` from `a` to `b`, with its points indexed by `ℕ`. -/
+/-- A chain of {lean}`n` edges of {lean}`r` from {lean}`a` to {lean}`b`, with its points indexed by
+$`\mathbb{N}`. -/
 private def IsChainOfLength (r : α → α → Prop) (a b : α) (n : ℕ) (x : ℕ → α) : Prop :=
   x 0 = a ∧ x n = b ∧ ∀ i < n, r (x i) (x (i + 1))
 
@@ -246,7 +256,7 @@ private theorem isChainOfLength_cut_of_eq {n : ℕ} {x : ℕ → α} (h : IsChai
     · simpa [show ¬m ≤ i by omega, show ¬m + 1 ≤ i by omega,
         show m + 1 + (j - i) = m + (j - i) + 1 by omega] using hstep (m + (j - i)) (by omega)
 
-/-- Replacing the edges between two points of a chain joined by an edge of `r` by that edge
+/-- Replacing the edges between two points of a chain joined by an edge of {lean}`r` by that edge
 shortens it. -/
 private theorem isChainOfLength_cut_of_rel {n : ℕ} {x : ℕ → α} (h : IsChainOfLength r a b n x)
     {i j : ℕ} (hij : i < j) (hjn : j ≤ n) (hx : r (x i) (x j)) :
@@ -263,13 +273,13 @@ private theorem isChainOfLength_cut_of_rel {n : ℕ} {x : ℕ → α} (h : IsCha
         show m + 1 + (j - i) - 1 = m + (j - i) - 1 + 1 by omega] using
         hstep (m + (j - i) - 1) (by omega)
 
-/-- **Reduced chains through common blocks.** Read `R k x` as saying that the block `k` is incident
-to the point `x`, and join two points by an edge when some block is incident to both. Then `a`
-and `b` are joined by a chain of such edges exactly when they are joined by a chain
-`a = x₀, x₁, …, xₙ = b` of pairwise distinct points through pairwise distinct blocks
-`k₁, …, kₙ`, the block `kᵢ` being incident to `xᵢ₋₁` and `xᵢ`. In particular each block of the
-chain is incident to two distinct points of it. A shortest chain has this form: a repeated point
-or a repeated block would give a shortcut. -/
+/-- *Reduced chains through common blocks.* Read $`R(k, x)` as saying that the block $`k` is
+incident to the point $`x`, and join two points by an edge when some block is incident to both. Then
+{lean}`a` and {lean}`b` are joined by a chain of such edges exactly when they are joined by a chain
+$`a = x_0, x_1, \ldots, x_n = b` of pairwise distinct points through pairwise distinct blocks
+$`k_1, \ldots, k_n`, the block $`k_i` being incident to $`x_{i-1}` and $`x_i`. In particular each
+block of the chain is incident to two distinct points of it. A shortest chain has this form: a
+repeated point or a repeated block would give a shortcut. -/
 theorem reflTransGen_iff_exists_injective_chain {κ : Type*} (R : κ → α → Prop) :
     ReflTransGen (fun x y ↦ ∃ k, R k x ∧ R k y) a b ↔
       ∃ (n : ℕ) (x : Fin (n + 1) → α) (k : Fin n → κ), Function.Injective x ∧
@@ -315,9 +325,10 @@ section Pow
 
 variable {α : Type*}
 
-/-- The `n`-fold relational power of `r`: `relPow r 0` is equality and `relPow r (n + 1) a c`
-holds when `r a b` and `relPow r n b c` for some `b`. So `relPow r n a b` says that `b` is
-reached from `a` in exactly `n` steps of `r`. -/
+/-- The $`n`-fold relational power of {lean}`r`: {lean}`relPow r 0` is equality and
+{forward_lean}`relPow r (n + 1) a c` holds when $`r(a, b)` and {forward_lean}`relPow r n b c` for
+some $`b`. So {forward_lean}`relPow r n a b` says that $`b` is reached from $`a` in exactly $`n`
+steps of {lean}`r`. -/
 def relPow (r : α → α → Prop) : ℕ → α → α → Prop
   | 0 => Eq
   | n + 1 => Comp r (relPow r n)
@@ -327,11 +338,12 @@ variable {r : α → α → Prop} {n : ℕ} {a c : α}
 /-- Zero steps relate a point only to itself. -/
 @[simp] theorem relPow_zero (r : α → α → Prop) : relPow r 0 = Eq := (rfl)
 
-/-- A chain of `n + 1` steps splits off its first step: it is `r` composed with `relPow r n`. -/
+/-- A chain of $`n + 1` steps splits off its first step: it is {lean}`r` composed with
+{lean}`relPow r n`. -/
 theorem relPow_succ (r : α → α → Prop) (n : ℕ) : relPow r (n + 1) = Comp r (relPow r n) := (rfl)
 
-/-- A chain of `n + 1` steps is a first step to an intermediate point `b`, followed by a chain of
-`n` steps from `b`. -/
+/-- A chain of $`n + 1` steps is a first step to an intermediate point $`b`, followed by a chain of
+{lean}`n` steps from $`b`. -/
 theorem relPow_succ_iff : relPow r (n + 1) a c ↔ ∃ b, r a b ∧ relPow r n b c := Iff.rfl
 
 /-- One step of the power is one step of the relation. -/
@@ -339,19 +351,21 @@ theorem relPow_succ_iff : relPow r (n + 1) a c ↔ ∃ b, r a b ∧ relPow r n b
   rw [relPow_succ, relPow_zero]
   exact comp_eq
 
-/-- A chain of `m + n` steps splits into a chain of `m` steps followed by one of `n` steps. -/
+/-- A chain of $`m + n` steps splits into a chain of {lean}`m` steps followed by one of {lean}`n`
+steps. -/
 theorem relPow_add (r : α → α → Prop) (m n : ℕ) :
     relPow r (m + n) = Comp (relPow r m) (relPow r n) := by
   induction m with
   | zero => simp [eq_comp]
   | succ m ih => simp [Nat.succ_add, relPow_succ, ih, comp_assoc]
 
-/-- A chain of `n + 1` steps splits off its last step: it is `relPow r n` composed with `r`. -/
+/-- A chain of $`n + 1` steps splits off its last step: it is {lean}`relPow r n` composed with
+{lean}`r`. -/
 theorem relPow_succ' (r : α → α → Prop) (n : ℕ) : relPow r (n + 1) = Comp (relPow r n) r := by
   rw [relPow_add, relPow_one]
 
-/-- A chain of `n + 1` steps is a chain of `n` steps to an intermediate point `b`, followed by a
-last step from `b`. -/
+/-- A chain of $`n + 1` steps is a chain of {lean}`n` steps to an intermediate point $`b`, followed
+by a last step from $`b`. -/
 theorem relPow_succ_iff' : relPow r (n + 1) a c ↔ ∃ b, relPow r n a b ∧ r b c := by
   rw [relPow_succ', Comp]
 
@@ -367,14 +381,14 @@ end Pow
 
 end Relation
 
-/-- An element accessible for `r` is not related to itself. -/
+/-- An element accessible for {lean}`r` is not related to itself. -/
 theorem Acc.not_rel_self {α : Type*} {r : α → α → Prop} {a : α} (h : Acc r a) : ¬ r a a := by
   induction h with
   | intro a _ ih => exact fun hr ↦ ih a hr hr
 
-/-- **Words of partial maps are chains of single steps.** Folding a word of partial maps
-`g i : α → Option α` from `a` reaches `b` for some word exactly when `b` is joined to `a` by a
-chain of single defined steps. -/
+/-- *Words of partial maps are chains of single steps.* Folding a word of partial maps
+$`g(i) : \alpha \to \operatorname{Option}(\alpha)` from {lean}`a` reaches {lean}`b` for some word
+exactly when {lean}`b` is joined to {lean}`a` by a chain of single defined steps. -/
 theorem List.exists_foldlM_eq_some_iff_reflTransGen {ι α : Type*} {g : ι → α → Option α}
     {a b : α} :
     (∃ w : List ι, w.foldlM (fun p i ↦ g i p) a = some b) ↔

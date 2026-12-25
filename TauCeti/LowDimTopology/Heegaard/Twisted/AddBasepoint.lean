@@ -14,127 +14,140 @@ import Mathlib.Algebra.Ring.Regular
 import TauCeti.Algebra.Group.UniqueProds.TorsionFree
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Exactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted hat complex after adding a basepoint: the Koszul factor `1 + t`
+# The twisted hat complex after adding a basepoint: the Koszul factor $`1 + t`
 
-Adding a basepoint to a Heegaard diagram in a region `R₀` that already contains one
-(`TauCeti.HeegaardRegionSystem.addBasepoint`) tensors the hat complex with the two-dimensional
-space `W` on the two new points `p` and `q`, with zero differential
-(`TauCeti.HeegaardRegionSystem.hatDifferential_comp_addBasepointChainEquiv`): the two crescents
-`C_α` and `C_β` are the domains from `p` to `q`, and they cancel modulo two. The new diagram also
-has one new periodic domain, `C_α - C_β`, the class of the sphere around the new basepoint
-(`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`). With twisted coefficients
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential`) the two crescents no longer cancel: their
-labels differ by this class, so the twisted complex of the new diagram is the twisted complex of the
-old one, with coefficients pushed into the larger group ring, tensored with the Koszul complex
+Adding a basepoint to a Heegaard diagram in a region $`R_0` that already contains one
+({name}`TauCeti.HeegaardRegionSystem.addBasepoint`) tensors the hat complex with the two-dimensional
+space $`W` on the two new points $`p` and $`q`, with zero differential
+({name}`TauCeti.HeegaardRegionSystem.hatDifferential_comp_addBasepointChainEquiv`): the two
+crescents $`C_{\alpha}` and $`C_{\beta}` are the domains from $`p` to $`q`, and they cancel modulo
+two. The new diagram also has one new periodic domain, $`C_{\alpha} - C_{\beta}`, the class of the
+sphere around the new basepoint
+({name}`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`). With twisted coefficients
+({name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential`) the two crescents no longer cancel:
+their labels differ by this class, so the twisted complex of the new diagram is the twisted complex
+of the old one, with coefficients pushed into the larger group ring, tensored with the Koszul
+complex
 
-`p ↦ (1 + t) q`, `q ↦ 0`
+$`p \mapsto (1 + t) q`, $`q \mapsto 0`
 
-of the monomial `t = t^{C_α - C_β}`. This is the Koszul factor of the auxiliary `S¹ × S²` summand in
-the twisted comparison for diagrams with several basepoints: a diagram of `Y` with `b` basepoints
-has the periodic domains of `Y # (b - 1) (S¹ × S²)`, and each added basepoint contributes one Koszul
-factor `1 + t_i`.
+of the monomial $`t = t^{C_{\alpha} - C_{\beta}}`. This is the Koszul factor of the auxiliary
+$`S^1 \times S^2` summand in the twisted comparison for diagrams with several basepoints: a diagram
+of $`Y` with $`b` basepoints has the periodic domains of $`Y \# (b - 1) (S^1 \times S^2)`, and each
+added basepoint contributes one Koszul factor $`1 + t_i`.
 
-**Coefficients.** The group ring `R'` of the periodic domains of the new diagram contains the group
-ring `R` of the old ones through the ring map
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` induced by `Q ↦ (Q, 0)` under
-`addBasepointPeriodicDomainsEquiv`. Since `R₀` contains a basepoint, every old periodic domain
-vanishes on `R₀`, and `(Q, 0)` is just `Q` extended by zero over the new regions.
+*Coefficients.* The group ring $`R'` of the periodic domains of the new diagram contains the group
+ring $`R` of the old ones through the ring map
+{forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` induced by $`Q \mapsto (Q, 0)`
+under
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.ReferenceDomains)}`addBasepointPeriodicDomainsEquiv`.
+Since $`R_0` contains a basepoint, every old periodic domain vanishes on $`R_0`, and $`(Q, 0)` is
+just $`Q` extended by zero over the new regions.
 
-**Reference domains.** Reference domains `D_x` of the old diagram induce reference domains of the
-new one (`TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`): the reference generator of
-`(x, k)` is `(x₀, p)` for the reference generator `x₀` of `x`, with reference domain `D_x` at
-`(x, p)` and `D_x + C_β` at `(x, q)`. With these choices:
+*Reference domains.* Reference domains $`D_x` of the old diagram induce reference domains of the new
+one ({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`): the reference generator
+of $`(x, k)` is $`(x_0, p)` for the reference generator $`x_0` of $`x`, with reference domain $`D_x`
+at $`(x, p)` and $`D_x + C_{\beta}` at $`(x, q)`. With these choices:
 
 * between generators with the same new point, the counted domains are the old ones extended by zero,
   with the same labels, so the twisted coefficient is the image of the old one
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_self`);
-* no domain is counted from `q` to `p`
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_one_zero`);
-* from `(x, p)` to `(y, q)` the counted domains are a nonnegative domain `E` of Maslov index zero
-  from `x` to `y` avoiding the basepoints together with one crescent. When `E = 0` is the only such
-  domain, the twisted coefficient is `1 + t` for `x = y` and `0` otherwise: the crescent `C_β` has
-  label `0` and the crescent `C_α` has label `C_α - C_β`
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_self` and
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_of_ne`).
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_self`);
+* no domain is counted from $`q` to $`p`
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_one_zero`);
+* from $`(x, p)` to $`(y, q)` the counted domains are a nonnegative domain $`E` of Maslov index zero
+  from $`x` to $`y` avoiding the basepoints together with one crescent. When $`E = 0` is the only
+  such domain, the twisted coefficient is $`1 + t` for $`x = y` and $`0` otherwise: the crescent
+  $`C_{\beta}` has label $`0` and the crescent $`C_{\alpha}` has label $`C_{\alpha} - C_{\beta}`
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_self` and
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_of_ne`).
 
-So, when the zero domain is the only nonnegative domain of Maslov index zero to `y` avoiding the
-basepoints, the twisted hat differential of the new diagram at `y` is
-`(∂' c)(y, k) = ∑ₓ c(x, k) ι(c(x, y)) + [k = q] (1 + t) c(y, p)`
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`), the tensor product of
-the old twisted differential with the Koszul complex of `1 + t`. Under the augmentation `t ↦ 1` the
-factor `1 + t` becomes `0`, recovering `∂ ⊗ 1` on `CF̂ ⊗ W` at the level of chains. This is a
-chain-level comparison only: homology does not commute with the non-flat augmentation.
+So, when the zero domain is the only nonnegative domain of Maslov index zero to $`y` avoiding the
+basepoints, the twisted hat differential of the new diagram at $`y` is
+$`(\partial' c)(y, k) = \sum_x c(x, k) \iota(c(x, y)) + [k = q] (1 + t) c(y, p)`
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`), the tensor
+product of the old twisted differential with the Koszul complex of $`1 + t`. Under the augmentation
+$`t \mapsto 1` the factor $`1 + t` becomes $`0`, recovering $`\partial \otimes 1` on
+$`\widehat{CF} \otimes W` at the level of chains. This is a chain-level comparison only: homology
+does not commute with the non-flat augmentation.
 
-**Homology.** The Koszul factor does not change the twisted homology. The ring map
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction` `ε : R' → R`, induced by
-`(Q, m) ↦ Q`, sets `t` to `1` and is a left inverse of `ι`, and its kernel is generated by `1 + t`
-(`TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`). The new complex is the mapping
-cone of multiplication by `1 + t` on the old complex with coefficients in `R'`, and `1 + t` is not a
-zero divisor, so the cone computes the homology of the quotient by `1 + t`, which `ε` identifies
-with the old complex. Concretely, the projection `c ↦ (y ↦ ε (c(y, q)))`
-(`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`) is a chain map, semilinear along
-`ε`. Under the hypotheses of
-`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply` (`R₀` contains a
+*Homology.* The Koszul factor does not change the twisted homology. The ring map
+{forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction` $`\varepsilon : R' \to R`,
+induced by $`(Q, m) \mapsto Q`, sets $`t` to $`1` and is a left inverse of $`\iota`, and its kernel
+is generated by $`1 + t`
+({forward}`TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`). The new complex is the
+mapping cone of multiplication by $`1 + t` on the old complex with coefficients in $`R'`, and
+$`1 + t` is not a zero divisor, so the cone computes the homology of the quotient by $`1 + t`, which
+$`\varepsilon` identifies with the old complex. Concretely, the projection
+$`c \mapsto (y \mapsto \varepsilon (c(y, q)))`
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`) is a chain map, semilinear
+along $`\varepsilon`. Under the hypotheses of
+{forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply` ($`R_0` contains a
 basepoint, and the zero domain is the only nonnegative domain of Maslov index zero between two
 generators avoiding the basepoints), when the old twisted differential also squares to zero the
 projection induces a bijection on homology
-(`TauCeti.HeegaardRegionSystem.homologyMap_addBasepointTwistedProjection_bijective`). So, under
-these hypotheses, the twisted homology of the new diagram is that of the old one, with `R'` acting
-through `ε` (`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`,
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul`); in particular `1 + t`
-annihilates it. This is the twisted comparison for an auxiliary `S¹ × S²` summand: each added
-basepoint contributes a Koszul factor `1 + tᵢ`, on which the coefficients act through the
-augmentation of that factor. The vanishing of the square of the twisted differential is a
+({forward}`TauCeti.HeegaardRegionSystem.homologyMap_addBasepointTwistedProjection_bijective`). So,
+under these hypotheses, the twisted homology of the new diagram is that of the old one, with $`R'`
+acting through $`\varepsilon`
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`,
+{forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul`); in particular
+$`1 + t` annihilates it. This is the twisted comparison for an auxiliary $`S^1 \times S^2` summand:
+each added basepoint contributes a Koszul factor $`1 + t_i`, on which the coefficients act through
+the augmentation of that factor. The vanishing of the square of the twisted differential is a
 hypothesis, as it is not proved for the incidence data in general.
 
 The genus-one diagram of a lens space with an added basepoint, in particular the twice-pointed
-diagram of `S³`, is treated in `TauCeti.LowDimTopology.Heegaard.Twisted.LensSpace`.
+diagram of $`S^3`, is treated in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Twisted.LensSpace`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`: the ring map `R → R'` of group rings of
-  periodic domains.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`: the induced reference domains.
-* `TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction`: the ring map `R' → R` setting
-  `t` to `1`.
-* `TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`: the chain map
-  `c ↦ (y ↦ ε (c(y, q)))` from the new twisted complex to the old one.
-* `TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`: the induced identification of
-  twisted homologies.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`: the ring map $`R \to R'` of
+  group rings of periodic domains.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`: the induced reference
+  domains.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction`: the ring map $`R' \to R`
+  setting $`t` to $`1`.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`: the chain map
+  $`c \mapsto (y \mapsto \varepsilon (c(y, q)))` from the new twisted complex to the old one.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`: the induced
+  identification of twisted homologies.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_self`,
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_one_zero`,
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_self` and
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_of_ne`: the twisted
-  coefficients of the diagram with an added basepoint.
-* `HeegaardRegionSystem.WeaklyAdmissibleAt.twistedHatCoefficient_addBasepoint_zero_one_self`: the
-  coefficient `1 + t` at a generator where the diagram is weakly admissible.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`: its twisted hat
-  differential is the old one tensored with the Koszul complex of `1 + t`.
-* `TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`: the kernel of `ε` is generated
-  by `1 + t`.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_comp_self_eq_zero`: the new
-  twisted differential squares to zero if the old one does.
-* `TauCeti.HeegaardRegionSystem.homologyMap_addBasepointTwistedProjection_bijective`: the projection
-  induces a bijection on twisted homology.
-* `TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul` and
-  `TauCeti.HeegaardRegionSystem.addBasepoint_one_add_single_smul_eq_zero`: the coefficients act on
-  the new twisted homology through `ε`, so `1 + t` acts by zero.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_self`,
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_one_zero`,
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_self` and
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_addBasepoint_zero_one_of_ne`: the
+  twisted coefficients of the diagram with an added basepoint.
+* {forward (full := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.twistedHatCoefficient_addBasepoint_zero_one_self)}`HeegaardRegionSystem.WeaklyAdmissibleAt.twistedHatCoefficient_addBasepoint_zero_one_self`:
+  the coefficient $`1 + t` at a generator where the diagram is weakly admissible.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`: its twisted hat
+  differential is the old one tensored with the Koszul complex of $`1 + t`.
+* {forward}`TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`: the kernel of
+  $`\varepsilon` is generated by $`1 + t`.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_comp_self_eq_zero`: the
+  new twisted differential squares to zero if the old one does.
+* {forward}`TauCeti.HeegaardRegionSystem.homologyMap_addBasepointTwistedProjection_bijective`: the
+  projection induces a bijection on twisted homology.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul` and
+  {forward}`TauCeti.HeegaardRegionSystem.addBasepoint_one_add_single_smul_eq_zero`: the coefficients
+  act on the new twisted homology through $`\varepsilon`, so $`1 + t` acts by zero.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
   (twisted coefficients for diagrams with several basepoints, and the comparison with the singly
   pointed theory).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §8 (Floer homology with twisted
-  coefficients, and the twisted Floer homology of `S¹ × S²`).
+  coefficients, and the twisted Floer homology of $`S^1 \times S^2`).
 -/
 
 public section
@@ -153,22 +166,22 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Ring
 
 /-- The ring map from the group ring of the periodic domains of a diagram to that of the diagram
-with an added basepoint in `r₀`, induced by the inclusion `Q ↦ (Q, 0)` of
-`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`. -/
+with an added basepoint in {lean}`r₀`, induced by the inclusion $`Q \mapsto (Q, 0)` of
+{name}`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`. -/
 noncomputable def addBasepointTwistedRingHom :
     MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains) :=
   mapDomainRingHom (ZMod 2) (AddMonoidHom.toMultiplicative
     ((H.addBasepointPeriodicDomainsEquiv r₀).toAddMonoidHom.comp (AddMonoidHom.inl _ _)))
 
-/-- The ring map sends the monomial `t^Q` to the monomial `t^{(Q, 0)}`. -/
+/-- The ring map sends the monomial $`t^Q` to the monomial $`t^{(Q, 0)}`. -/
 @[simp]
 theorem addBasepointTwistedRingHom_single (Q : H.periodicDomains) (a : ZMod 2) :
     H.addBasepointTwistedRingHom r₀ (single (Multiplicative.ofAdd Q) a) =
       single (Multiplicative.ofAdd (H.addBasepointPeriodicDomainsEquiv r₀ (Q, 0))) a := by
   simp [addBasepointTwistedRingHom]
 
-/-- The ring map commutes with the augmentations `t^Q ↦ 1`. -/
+/-- The ring map commutes with the augmentations $`t^Q \mapsto 1`. -/
 @[simp]
 theorem augmentation_addBasepointTwistedRingHom
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -181,10 +194,10 @@ namespace ReferenceDomains
 
 variable {H r₀}
 
-/-- The reference domains of the diagram with an added basepoint in a region `r₀` containing a
-basepoint, induced by reference domains `D_x` of the original diagram: the reference generator of
-`(x, k)` is `(x₀, 0)` for the reference generator `x₀` of `x`, and its reference domain is `D_x`
-extended by `k` on the `β`-crescent and by zero on the other new regions. -/
+/-- The reference domains of the diagram with an added basepoint in a region {lean}`r₀` containing a
+basepoint, induced by reference domains $`D_x` of the original diagram: the reference generator of
+$`(x, k)` is $`(x_0, 0)` for the reference generator $`x_0` of $`x`, and its reference domain is
+$`D_x` extended by $`k` on the $`\beta`-crescent and by zero on the other new regions. -/
 noncomputable def addBasepoint (r : H.ReferenceDomains) (hr₀ : r₀ ∈ Set.range H.basepoint) :
     (H.addBasepoint r₀).ReferenceDomains where
   base g := H.addBasepointGenerator r₀ (r.base ((H.addBasepointGeneratorEquiv r₀).symm g).1) 0
@@ -207,15 +220,16 @@ noncomputable def addBasepoint (r : H.ReferenceDomains) (hr₀ : r₀ ∈ Set.ra
 
 variable (r : H.ReferenceDomains) (hr₀ : r₀ ∈ Set.range H.basepoint)
 
-/-- The reference generator of `(x, k)` is `(x₀, 0)`, for the reference generator `x₀` of `x`. -/
+/-- The reference generator of $`(x, k)` is $`(x_0, 0)`, for the reference generator $`x_0` of
+{lean}`x`. -/
 @[simp]
 theorem addBasepoint_base (x : H.Generator) (k : Fin 2) :
     (r.addBasepoint hr₀).base (H.addBasepointGenerator r₀ x k) =
       H.addBasepointGenerator r₀ (r.base x) 0 := by
   simp [addBasepoint]
 
-/-- The reference domain of `(x, k)` is that of `x`, extended by `k` on the `β`-crescent and by
-zero on the other new regions. -/
+/-- The reference domain of $`(x, k)` is that of {lean}`x`, extended by {lean}`k` on the
+$`\beta`-crescent and by zero on the other new regions. -/
 @[simp]
 theorem addBasepoint_domain (x : H.Generator) (k : Fin 2) :
     (r.addBasepoint hr₀).domain (H.addBasepointGenerator r₀ x k) =
@@ -242,9 +256,10 @@ section Hat
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ}
   {r : H.ReferenceDomains} {r₀} (hr₀ : r₀ ∈ Set.range H.basepoint)
 
-/-- **Twisted coefficients between generators with the same new point.** When `r₀` contains a
-basepoint, the twisted coefficient of the diagram with an added basepoint from `(x, k)` to `(y, k)`
-is the image of the twisted coefficient of the original diagram from `x` to `y`. -/
+/-- *Twisted coefficients between generators with the same new point.* When {lean}`r₀` contains a
+basepoint, the twisted coefficient of the diagram with an added basepoint from $`(x, k)` to
+$`(y, k)` is the image of the twisted coefficient of the original diagram from {lean}`x` to
+{lean}`y`. -/
 theorem twistedHatCoefficient_addBasepoint_self (x y : H.Generator) (k : Fin 2) :
     (H.addBasepoint r₀).twistedHatCoefficient (r.addBasepoint hr₀) (addBasepointEuler χ r₀)
         (H.addBasepointGenerator r₀ x k) (H.addBasepointGenerator r₀ y k) =
@@ -283,8 +298,8 @@ theorem twistedHatCoefficient_addBasepoint_self (x y : H.Generator) (k : Fin 2) 
     rw [hset]
     exact hinf.image hinj.injOn
 
-/-- **No twisted coefficient from `q` to `p`.** When `r₀` contains a basepoint, the twisted
-coefficient of the diagram with an added basepoint from `(x, 1)` to `(y, 0)` vanishes. -/
+/-- *No twisted coefficient from $`q` to $`p`.* When {lean}`r₀` contains a basepoint, the twisted
+coefficient of the diagram with an added basepoint from $`(x, 1)` to $`(y, 0)` vanishes. -/
 theorem twistedHatCoefficient_addBasepoint_one_zero (x y : H.Generator) :
     (H.addBasepoint r₀).twistedHatCoefficient (r.addBasepoint hr₀) (addBasepointEuler χ r₀)
         (H.addBasepointGenerator r₀ x 1) (H.addBasepointGenerator r₀ y 0) = 0 :=
@@ -292,8 +307,8 @@ theorem twistedHatCoefficient_addBasepoint_one_zero (x y : H.Generator) :
     (H.hatDomains_addBasepoint_one_zero r₀ hr₀ x y)
 
 /-- Under the hypothesis that the zero domain is the only nonnegative domain of Maslov index zero
-from `x` to `y` avoiding the basepoints, the set of such domains is `{0}` when `x = y` and empty
-otherwise. -/
+from {lean}`x` to {lean}`y` avoiding the basepoints, the set of such domains is $`\{0\}` when
+$`x = y` and empty otherwise. -/
 private theorem setOf_maslovIndex_eq_zero {x y : H.Generator}
     (h₀ : ∀ E, H.IsDomainBetween x y E → (∀ z, E (H.basepoint z) = 0) → 0 ≤ E →
       H.maslovIndex χ x y E = 0 → E = 0) (E : Region → ℤ) :
@@ -308,8 +323,8 @@ private theorem setOf_maslovIndex_eq_zero {x y : H.Generator}
 
 include hr₀ in
 /-- Under the hypothesis that the zero domain is the only nonnegative periodic domain of Maslov
-index zero at `x` avoiding the basepoints, the domains counted from `(x, 0)` to `(x, 1)` in the
-diagram with an added basepoint are exactly the two crescents `C_β` and `C_α`. -/
+index zero at {lean}`x` avoiding the basepoints, the domains counted from $`(x, 0)` to $`(x, 1)` in
+the diagram with an added basepoint are exactly the two crescents $`C_{\beta}` and $`C_{\alpha}`. -/
 private theorem hatDomains_addBasepoint_zero_one_self {x : H.Generator}
     (h₀ : ∀ E, H.IsDomainBetween x x E → (∀ z, E (H.basepoint z) = 0) → 0 ≤ E →
       H.maslovIndex χ x x E = 0 → E = 0) :
@@ -326,11 +341,12 @@ private theorem hatDomains_addBasepoint_zero_one_self {x : H.Generator}
     rintro (rfl | rfl)
     exacts [⟨(0, 1), ⟨h0, Set.mem_univ _⟩, rfl⟩, ⟨(0, 0), ⟨h0, Set.mem_univ _⟩, rfl⟩]
 
-/-- **The Koszul coefficient `1 + t` from `p` to `q`.** Suppose that `r₀` contains a basepoint and
-that the zero domain is the only nonnegative periodic domain of Maslov index zero at `x` avoiding
-the basepoints. Then the twisted coefficient of the diagram with an added basepoint from `(x, 0)`
-to `(x, 1)` is `1 + t`, for the monomial `t` of the periodic domain `C_α - C_β`: the crescent `C_α`
-is counted with label `C_α - C_β` and the crescent `C_β` with label `0`. -/
+/-- *The Koszul coefficient $`1 + t` from $`p` to $`q`.* Suppose that {lean}`r₀` contains a
+basepoint and that the zero domain is the only nonnegative periodic domain of Maslov index zero at
+{lean}`x` avoiding the basepoints. Then the twisted coefficient of the diagram with an added
+basepoint from $`(x, 0)` to $`(x, 1)` is $`1 + t`, for the monomial $`t` of the periodic domain
+$`C_{\alpha} - C_{\beta}`: the crescent $`C_{\alpha}` is counted with label
+$`C_{\alpha} - C_{\beta}` and the crescent $`C_{\beta}` with label $`0`. -/
 theorem twistedHatCoefficient_addBasepoint_zero_one_self {x : H.Generator}
     (h₀ : ∀ E, H.IsDomainBetween x x E → (∀ z, E (H.basepoint z) = 0) → 0 ≤ E →
       H.maslovIndex χ x x E = 0 → E = 0) :
@@ -351,9 +367,9 @@ theorem twistedHatCoefficient_addBasepoint_zero_one_self {x : H.Generator}
   · fin_cases m <;> simp
 
 variable {H} in
-/-- **The Koszul coefficient `1 + t` at a weakly admissible generator.** If `r₀` contains a
-basepoint and the diagram is weakly admissible at `x`, then the twisted coefficient of the diagram
-with an added basepoint from `(x, 0)` to `(x, 1)` is `1 + t`. -/
+/-- *The Koszul coefficient $`1 + t` at a weakly admissible generator.* If {lean}`r₀` contains a
+basepoint and the diagram is weakly admissible at {lean}`x`, then the twisted coefficient of the
+diagram with an added basepoint from $`(x, 0)` to $`(x, 1)` is $`1 + t`. -/
 theorem WeaklyAdmissibleAt.twistedHatCoefficient_addBasepoint_zero_one_self {x : H.Generator}
     (hW : H.WeaklyAdmissibleAt χ x) :
     (H.addBasepoint r₀).twistedHatCoefficient (r.addBasepoint hr₀) (addBasepointEuler χ r₀)
@@ -362,10 +378,10 @@ theorem WeaklyAdmissibleAt.twistedHatCoefficient_addBasepoint_zero_one_self {x :
   H.twistedHatCoefficient_addBasepoint_zero_one_self hr₀ fun E hE hz hE₀ hμ =>
     weaklyAdmissibleAt_iff.mp hW E (isDomainBetween_self_iff.mp ⟨hE, hz⟩) hμ hE₀
 
-/-- **No twisted coefficient from `p` to `q` between distinct generators.** Suppose that `r₀`
+/-- *No twisted coefficient from $`p` to $`q` between distinct generators.* Suppose that {lean}`r₀`
 contains a basepoint and that the zero domain is the only nonnegative domain of Maslov index zero
-from `x` to `y` avoiding the basepoints. If `x ≠ y`, the twisted coefficient of the diagram with an
-added basepoint from `(x, 0)` to `(y, 1)` vanishes. -/
+from {lean}`x` to {lean}`y` avoiding the basepoints. If $`x \ne y`, the twisted coefficient of the
+diagram with an added basepoint from $`(x, 0)` to $`(y, 1)` vanishes. -/
 theorem twistedHatCoefficient_addBasepoint_zero_one_of_ne {x y : H.Generator}
     (h₀ : ∀ E, H.IsDomainBetween x y E → (∀ z, E (H.basepoint z) = 0) → 0 ≤ E →
       H.maslovIndex χ x y E = 0 → E = 0) (hxy : x ≠ y) :
@@ -376,15 +392,16 @@ theorem twistedHatCoefficient_addBasepoint_zero_one_of_ne {x y : H.Generator}
   exact Or.inl (Set.eq_empty_of_forall_notMem fun E hE =>
     hxy ((H.setOf_maslovIndex_eq_zero h₀ E).mp hE).1)
 
-/-- **The twisted hat differential after adding a basepoint is a Koszul tensor product.** Suppose
-that `r₀` contains a basepoint and that, for every generator `x`, the zero domain is the only
-nonnegative domain of Maslov index zero from `x` to `y` avoiding the basepoints. Then the twisted
-hat differential of the diagram with an added basepoint in `r₀` sends a chain `c` to the chain
-whose coefficient at `(y, k)` is
-`∑ₓ c(x, k) ι(c(x, y)) + [k = 1] (1 + t) c(y, 0)`, where `c(x, y)` are the twisted coefficients of
-the original diagram, `ι` is `TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` and `t` is
-the monomial of the periodic domain `C_α - C_β`: the old twisted differential tensored with the
-Koszul complex `p ↦ (1 + t) q`. -/
+/-- *The twisted hat differential after adding a basepoint is a Koszul tensor product.* Suppose that
+{lean}`r₀` contains a basepoint and that, for every generator $`x`, the zero domain is the only
+nonnegative domain of Maslov index zero from $`x` to {lean}`y` avoiding the basepoints. Then the
+twisted hat differential of the diagram with an added basepoint in {lean}`r₀` sends a chain
+{lean}`c` to the chain whose coefficient at $`(y, k)` is
+$`\sum_x c(x, k) \iota(c(x, y)) + [k = 1] (1 + t) c(y, 0)`, where $`c(x, y)` are the twisted
+coefficients of the original diagram, $`\iota` is
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` and $`t` is the monomial of the
+periodic domain $`C_{\alpha} - C_{\beta}`: the old twisted differential tensored with the Koszul
+complex $`p \mapsto (1 + t) q`. -/
 theorem twistedHatDifferential_addBasepoint_apply (y : H.Generator)
     (h₀ : ∀ x E, H.IsDomainBetween x y E → (∀ z, E (H.basepoint z) = 0) → 0 ≤ E →
       H.maslovIndex χ x y E = 0 → E = 0)
@@ -424,17 +441,17 @@ end Hat
 section Retraction
 
 /-- The ring map from the group ring of the periodic domains of the diagram with an added basepoint
-in `r₀` back to that of the original diagram, induced by the projection `(Q, m) ↦ Q` of
-`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`. It sends the monomial `t` of the
-new periodic domain `C_α - C_β` to `1`, and it is a left inverse of
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`. -/
+in {lean}`r₀` back to that of the original diagram, induced by the projection $`(Q, m) \mapsto Q` of
+{name}`TauCeti.HeegaardRegionSystem.addBasepointPeriodicDomainsEquiv`. It sends the monomial $`t` of
+the new periodic domain $`C_{\alpha} - C_{\beta}` to $`1`, and it is a left inverse of
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`. -/
 noncomputable def addBasepointTwistedRetraction :
     MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) :=
   mapDomainRingHom (ZMod 2) (AddMonoidHom.toMultiplicative
     ((AddMonoidHom.fst _ _).comp (H.addBasepointPeriodicDomainsEquiv r₀).symm.toAddMonoidHom))
 
-/-- The retraction sends the monomial `t^{(Q, m)}` to the monomial `t^Q`. -/
+/-- The retraction sends the monomial $`t^{(Q, m)}` to the monomial $`t^Q`. -/
 @[simp]
 theorem addBasepointTwistedRetraction_single (P : (H.addBasepoint r₀).periodicDomains)
     (a : ZMod 2) :
@@ -443,7 +460,7 @@ theorem addBasepointTwistedRetraction_single (P : (H.addBasepoint r₀).periodic
   simp [addBasepointTwistedRetraction]
 
 /-- The retraction is a left inverse of the inclusion of group rings
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`. -/
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom`. -/
 @[simp]
 theorem addBasepointTwistedRetraction_addBasepointTwistedRingHom
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -451,22 +468,23 @@ theorem addBasepointTwistedRetraction_addBasepointTwistedRingHom
   RingHom.congr_fun (TauCeti.MonoidAlgebra.mapDomainRingHom_fst_comp_symm_comp_inl (ZMod 2)
     (H.addBasepointPeriodicDomainsEquiv r₀)) a
 
-/-- The retraction commutes with the augmentations `t^Q ↦ 1`. -/
+/-- The retraction commutes with the augmentations $`t^Q \mapsto 1`. -/
 @[simp]
 theorem augmentation_addBasepointTwistedRetraction
     (a : MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains)) :
     augmentation (ZMod 2) _ (H.addBasepointTwistedRetraction r₀ a) = augmentation (ZMod 2) _ a :=
   RingHom.congr_fun (augmentation_comp_mapDomainRingHom (ZMod 2) _) a
 
-/-- The retraction kills the Koszul coefficient `1 + t`: it sends `t` to `1`, and `1 + 1 = 0`. -/
+/-- The retraction kills the Koszul coefficient $`1 + t`: it sends $`t` to $`1`, and $`1 + 1 = 0`.
+-/
 @[simp]
 theorem addBasepointTwistedRetraction_one_add_single :
     H.addBasepointTwistedRetraction r₀
       (1 + single (Multiplicative.ofAdd (H.addBasepointPeriodicDomainsEquiv r₀ (0, 1))) 1) = 0 := by
   simp [← one_def, ZModModule.add_self]
 
-/-- **The kernel of the retraction is generated by `1 + t`.** Setting `t = 1` identifies the group
-ring of the periodic domains of the diagram with an added basepoint, modulo `1 + t`, with the group
+/-- *The kernel of the retraction is generated by $`1 + t`.* Setting $`t = 1` identifies the group
+ring of the periodic domains of the diagram with an added basepoint, modulo $`1 + t`, with the group
 ring of the periodic domains of the original diagram. -/
 theorem ker_addBasepointTwistedRetraction :
     RingHom.ker (H.addBasepointTwistedRetraction r₀) =
@@ -481,10 +499,11 @@ section Homology
 
 variable [Fintype Point]
 
-/-- The chain map from the twisted hat complex of the diagram with an added basepoint in `r₀` to
-that of the original diagram: it keeps the coefficients at the generators `(y, 1)` and sets `t` to
-`1` in them, `c ↦ (y ↦ ε (c (y, 1)))`, where `ε` is
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction`. It is semilinear along `ε`. -/
+/-- The chain map from the twisted hat complex of the diagram with an added basepoint in {lean}`r₀`
+to that of the original diagram: it keeps the coefficients at the generators $`(y, 1)` and sets $`t`
+to $`1` in them, $`c \mapsto (y \mapsto \varepsilon (c (y, 1)))`, where $`\varepsilon` is
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction`. It is semilinear along
+$`\varepsilon`. -/
 noncomputable def addBasepointTwistedProjection :
     ((H.addBasepoint r₀).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains)) →ₛₗ[
@@ -495,7 +514,7 @@ noncomputable def addBasepointTwistedProjection :
   map_add' c c' := by ext; simp
   map_smul' a c := by ext; simp
 
-/-- The projection reads the coefficient at `(y, 1)` with `t` set to `1`. -/
+/-- The projection reads the coefficient at $`(y, 1)` with $`t` set to $`1`. -/
 @[simp]
 theorem addBasepointTwistedProjection_apply (c : (H.addBasepoint r₀).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains))
@@ -507,8 +526,8 @@ theorem addBasepointTwistedProjection_apply (c : (H.addBasepoint r₀).Generator
 variable [DecidableEq Region] [Fintype Region] {χ : Region → ℤ} {r : H.ReferenceDomains} {r₀}
   (hr₀ : r₀ ∈ Set.range H.basepoint)
 
-/-- The coefficient form of `∂ ∘ ∂ = 0` for the twisted hat differential `∂` of the original
-diagram, with coefficients pushed into the larger group ring. -/
+/-- The coefficient form of $`\partial \circ \partial = 0` for the twisted hat differential
+$`\partial` of the original diagram, with coefficients pushed into the larger group ring. -/
 private theorem sum_sum_mul_addBasepointTwistedRingHom_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
     (f : H.Generator → MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains))
@@ -525,7 +544,7 @@ variable (h₀ : ∀ x y E, H.IsDomainBetween x y E → (∀ z, E (H.basepoint z
   H.maslovIndex χ x y E = 0 → E = 0)
 include h₀
 
-/-- The coefficient at `(y, 0)` of the twisted hat differential after adding a basepoint. -/
+/-- The coefficient at $`(y, 0)` of the twisted hat differential after adding a basepoint. -/
 private theorem twistedHatDifferential_addBasepoint_apply_zero
     (c : (H.addBasepoint r₀).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains))
@@ -536,7 +555,7 @@ private theorem twistedHatDifferential_addBasepoint_apply_zero
         H.addBasepointTwistedRingHom r₀ (H.twistedHatCoefficient r χ x y) := by
   simp [twistedHatDifferential_addBasepoint_apply H hr₀ y (h₀ · y)]
 
-/-- The coefficient at `(y, 1)` of the twisted hat differential after adding a basepoint. -/
+/-- The coefficient at $`(y, 1)` of the twisted hat differential after adding a basepoint. -/
 private theorem twistedHatDifferential_addBasepoint_apply_one
     (c : (H.addBasepoint r₀).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains))
@@ -549,12 +568,12 @@ private theorem twistedHatDifferential_addBasepoint_apply_one
           (1 + single (Multiplicative.ofAdd (H.addBasepointPeriodicDomainsEquiv r₀ (0, 1))) 1) := by
   simp [twistedHatDifferential_addBasepoint_apply H hr₀ y (h₀ · y)]
 
-/-- **The twisted hat differential after adding a basepoint squares to zero** if the original one
-does. Suppose that `r₀` contains a basepoint and that the zero domain is the only nonnegative
+/-- *The twisted hat differential after adding a basepoint squares to zero* if the original one
+does. Suppose that {lean}`r₀` contains a basepoint and that the zero domain is the only nonnegative
 domain of Maslov index zero between two generators avoiding the basepoints, so that the new
-differential is the old one tensored with the Koszul complex of `1 + t`
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`). The cross terms
-`(1 + t) ∂` and `∂ (1 + t)` cancel in characteristic two. -/
+differential is the old one tensored with the Koszul complex of $`1 + t`
+({name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`). The cross terms
+$`(1 + t) \partial` and $`\partial (1 + t)` cancel in characteristic two. -/
 theorem twistedHatDifferential_addBasepoint_comp_self_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     (H.addBasepoint r₀).twistedHatDifferential (r.addBasepoint hr₀) (addBasepointEuler χ r₀) ∘ₗ
@@ -578,10 +597,10 @@ theorem twistedHatDifferential_addBasepoint_comp_self_eq_zero
     rw [Finset.sum_congr rfl fun x _ => add_mul _ _ _, Finset.sum_add_distrib, hA, zero_add,
       hcross, ZModModule.add_self]
 
-/-- **The projection is a chain map.** Under the hypotheses of
-`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`, the projection
-`c ↦ (y ↦ ε (c (y, 1)))` intertwines the twisted hat differentials: the Koszul term
-`(1 + t) c(y, 0)` is killed by `ε`. -/
+/-- *The projection is a chain map.* Under the hypotheses of
+{name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply`, the projection
+$`c \mapsto (y \mapsto \varepsilon (c (y, 1)))` intertwines the twisted hat differentials: the
+Koszul term $`(1 + t) c(y, 0)` is killed by $`\varepsilon`. -/
 theorem addBasepointTwistedProjection_comp_twistedHatDifferential :
     H.addBasepointTwistedProjection r₀ ∘ₛₗ
         (H.addBasepoint r₀).twistedHatDifferential (r.addBasepoint hr₀) (addBasepointEuler χ r₀) =
@@ -591,9 +610,9 @@ theorem addBasepointTwistedProjection_comp_twistedHatDifferential :
     twistedHatDifferential_addBasepoint_apply H hr₀ y (h₀ · y), twistedHatDifferential_apply_eq_sum]
   simp [addBasepointTwistedRetraction_one_add_single]
 
-/-- A cycle `c` of the new twisted complex whose projection is a boundary `∂ w` is a boundary:
-subtracting the boundary of `(0, w)` leaves a multiple `v (1 + t)` at the generators `(y, 1)`, and
-`c` is the boundary of `(v, w)`, since `1 + t` is not a zero divisor. -/
+/-- A cycle $`c` of the new twisted complex whose projection is a boundary $`\partial w` is a
+boundary: subtracting the boundary of $`(0, w)` leaves a multiple $`v(1 + t)` at the generators
+$`(y, 1)`, and $`c` is the boundary of $`(v, w)`, since $`1 + t` is not a zero divisor. -/
 private theorem homologyMap_addBasepointTwistedProjection_injective
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     Injective (LinearMap.homologyMap (H.addBasepointTwistedProjection r₀)
@@ -636,7 +655,7 @@ private theorem homologyMap_addBasepointTwistedProjection_injective
       Finsupp.coe_equivFunOnFinite_symm]
     rw [hv y]; abel
 
-/-- A cycle `z` of the original twisted complex is the projection of the cycle `(0, z)` of the new
+/-- A cycle $`z` of the original twisted complex is the projection of the cycle $`(0, z)` of the new
 one. -/
 private theorem homologyMap_addBasepointTwistedProjection_surjective
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
@@ -661,18 +680,18 @@ private theorem homologyMap_addBasepointTwistedProjection_surjective
     ext y
     simp
 
-/-- **Adding a basepoint does not change the twisted homology.** Suppose that `r₀` contains a
+/-- *Adding a basepoint does not change the twisted homology.* Suppose that {lean}`r₀` contains a
 basepoint, that the zero domain is the only nonnegative domain of Maslov index zero between two
 generators avoiding the basepoints, and that the twisted hat differential of the original diagram
-squares to zero. Then the projection `TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`
-induces a bijection from the twisted homology of the diagram with an added basepoint onto that of
-the original diagram.
+squares to zero. Then the projection
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection` induces a bijection from the
+twisted homology of the diagram with an added basepoint onto that of the original diagram.
 
-The new complex is the mapping cone of multiplication by `1 + t` on the old complex with
-coefficients in the larger group ring. Since `1 + t` is not a zero divisor, the cone computes the
-homology of the quotient by `1 + t`, which is the old complex: setting `t = 1` is the retraction,
-whose kernel is generated by `1 + t`
-(`TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`). -/
+The new complex is the mapping cone of multiplication by $`1 + t` on the old complex with
+coefficients in the larger group ring. Since $`1 + t` is not a zero divisor, the cone computes the
+homology of the quotient by $`1 + t`, which is the old complex: setting $`t = 1` is the retraction,
+whose kernel is generated by $`1 + t`
+({name}`TauCeti.HeegaardRegionSystem.ker_addBasepointTwistedRetraction`). -/
 theorem homologyMap_addBasepointTwistedProjection_bijective
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     Bijective (LinearMap.homologyMap (H.addBasepointTwistedProjection r₀)
@@ -681,13 +700,13 @@ theorem homologyMap_addBasepointTwistedProjection_bijective
   ⟨H.homologyMap_addBasepointTwistedProjection_injective hr₀ h₀ hd,
     H.homologyMap_addBasepointTwistedProjection_surjective hr₀ h₀ hd⟩
 
-/-- **The twisted homology after adding a basepoint**, under the hypotheses of
-`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply` and when the twisted hat
-differential of the original diagram squares to zero: the twisted homology of the diagram with an
-added basepoint is that of the original diagram, through the map induced by
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`. The group ring of the new periodic
-domains acts through the retraction `t ↦ 1`
-(`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul`). -/
+/-- *The twisted homology after adding a basepoint*, under the hypotheses of
+{name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_addBasepoint_apply` and when the twisted
+hat differential of the original diagram squares to zero: the twisted homology of the diagram with
+an added basepoint is that of the original diagram, through the map induced by
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection`. The group ring of the new
+periodic domains acts through the retraction $`t \mapsto 1`
+({forward}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv_smul`). -/
 noncomputable def addBasepointTwistedHomologyEquiv
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     ((H.addBasepoint r₀).twistedHatDifferential (r.addBasepoint hr₀)
@@ -696,8 +715,8 @@ noncomputable def addBasepointTwistedHomologyEquiv
       (H.twistedHatDifferential r χ).homology hd :=
   AddEquiv.ofBijective _ (H.homologyMap_addBasepointTwistedProjection_bijective hr₀ h₀ hd)
 
-/-- The equivalence sends the class of a cycle `c` to the class of its projection
-`y ↦ ε (c (y, 1))`. -/
+/-- The equivalence sends the class of a cycle {lean}`c` to the class of its projection
+$`y \mapsto \varepsilon (c (y, 1))`. -/
 @[simp]
 theorem addBasepointTwistedHomologyEquiv_mk
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
@@ -710,9 +729,9 @@ theorem addBasepointTwistedHomologyEquiv_mk
   rw [addBasepointTwistedHomologyEquiv, AddEquiv.ofBijective_apply]
   exact LinearMap.homologyMap_mk _ _ _ _ c
 
-/-- **The coefficients act through the retraction.** An element `a` of the group ring of the
+/-- *The coefficients act through the retraction.* An element {lean}`a` of the group ring of the
 periodic domains of the diagram with an added basepoint acts on its twisted homology as its
-retraction `ε a` acts on the twisted homology of the original diagram. -/
+retraction $`\varepsilon a` acts on the twisted homology of the original diagram. -/
 theorem addBasepointTwistedHomologyEquiv_smul
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative (H.addBasepoint r₀).periodicDomains))
@@ -724,7 +743,7 @@ theorem addBasepointTwistedHomologyEquiv_smul
   map_smulₛₗ (LinearMap.homologyMap (H.addBasepointTwistedProjection r₀) _ hd
     (H.addBasepointTwistedProjection_comp_twistedHatDifferential hr₀ h₀)) a z
 
-/-- **`1 + t` annihilates the twisted homology after adding a basepoint**: the class of the sphere
+/-- *$`1 + t` annihilates the twisted homology after adding a basepoint*: the class of the sphere
 around the new basepoint acts trivially. -/
 theorem addBasepoint_one_add_single_smul_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)

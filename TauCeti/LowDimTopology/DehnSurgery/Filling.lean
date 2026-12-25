@@ -10,71 +10,79 @@ public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Exterior
 public import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
 
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehn fillings of knot exteriors
 
-Let `Φ : D² × S¹ → X` be a solid torus neighbourhood of a knot `f` in a Hausdorff space `X`, with
-knot exterior `E` (`TauCeti.knotExterior`) and boundary torus `∂E`, parametrized through `Φ` by
-`S¹ × S¹`. A *Dehn filling* of `E` glues a solid torus `V = D² × S¹` to `E` along a homeomorphism
-of the boundary tori. Up to homeomorphism the result depends only on the *slope* of the gluing,
-the class in `H₁(∂E; ℤ)` modulo sign of the image of the meridian `∂D² × {1}` of `V`
-(Rolfsen, *Knots and Links*, Chapter 9); this slope is the datum of the filling.
+Let $`\Phi : D^2 \times S^1 \to X` be a solid torus neighbourhood of a knot $`f` in a Hausdorff
+space $`X`, with knot exterior $`E` ({name}`TauCeti.knotExterior`) and boundary torus $`\partial E`,
+parametrized through $`\Phi` by $`S^1 \times S^1`. A _Dehn filling_ of $`E` glues a solid torus
+$`V = D^2 \times S^1` to $`E` along a homeomorphism of the boundary tori. Up to homeomorphism the
+result depends only on the _slope_ of the gluing, the class in $`H_1(\partial E; \mathbb{Z})` modulo
+sign of the image of the meridian $`\partial D^2 \times \{1\}` of $`V` (Rolfsen, _Knots and Links_,
+Chapter 9); this slope is the datum of the filling.
 
 Here a filling is recorded inside the filled space, without a gluing construction, in the same way
-as `TauCeti.HeegaardSplitting`: a `TauCeti.DehnFilling h s Y` consists of closed embeddings of `E`
-and of `V` into `Y` whose images cover `Y` and meet only along the boundary torus of `V`, which is
-glued to `∂E` by a homeomorphism `g` of `S¹ × S¹` read in the two framings, and whose filling slope
-(`TauCeti.IsSolidTorusNeighborhood.fillingSlope`) is `s`. The two pieces being closed, `Y` is then
-homeomorphic to the space obtained from `E` and `V` by gluing along `g`. That the homeomorphism
-type of such a `Y` depends only on `s` is the classical well-definedness of Dehn filling, through
-the mapping class group of the torus; it is not formalized here. For gluings isotopic to gluings
-induced by integral matrices it is
-`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`. The filling slope itself only
-depends on the gluing up to homotopy
-(`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`).
+as {name (scope := "TauCeti.LowDimTopology.Heegaard.Splitting")}`TauCeti.HeegaardSplitting`: a
+{forward}`TauCeti.DehnFilling` of $`h`, $`s` and $`Y` consists of closed embeddings of $`E` and of
+$`V` into $`Y` whose images cover $`Y` and meet only along the boundary torus of $`V`, which is
+glued to $`\partial E` by a homeomorphism $`g` of $`S^1 \times S^1` read in the two framings, and
+whose filling slope ({forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope`) is $`s`. The two
+pieces being closed, $`Y` is then homeomorphic to the space obtained from $`E` and $`V` by gluing
+along $`g`. That the homeomorphism type of such a $`Y` depends only on $`s` is the classical
+well-definedness of Dehn filling, through the mapping class group of the torus; it is not formalized
+here. For gluings isotopic to gluings induced by integral matrices it is
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Uniqueness")}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`.
+The filling slope itself only depends on the gluing up to homotopy
+({forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_homotopic`).
 
-The slope of the gluing is computed from where `g` sends the meridian curve
-(`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_apply_torusCurve`): the identity gives the
-meridian of `Φ` and the exchange of the two circle factors gives its longitude. Every knot
-exterior has the *trivial filling* along the meridian, the ambient space itself with `V` the solid
-torus neighbourhood (`TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`); since every framing
-with this meridian shares it, this is the `∞`-surgery on the knot in every such framing, in
-particular in the preferred framing when it exists.
+The slope of the gluing is computed from where $`g` sends the meridian curve
+({forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_eq_of_apply_torusCurve`): the identity
+gives the meridian of $`\Phi` and the exchange of the two circle factors gives its longitude. Every
+knot exterior has the _trivial filling_ along the meridian, the ambient space itself with $`V` the
+solid torus neighbourhood ({forward}`TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`); since
+every framing with this meridian shares it, this is the $`\infty`-surgery on the knot in every such
+framing, in particular in the preferred framing when it exists.
 
 ## Main definitions
 
-* `TauCeti.IsSolidTorusNeighborhood.fillingSlope`: the slope on `∂E` of the meridian of a solid
-  torus glued along a homeomorphism `g` of `S¹ × S¹`.
-* `TauCeti.DehnFilling h s Y`: a Dehn filling of the exterior along the slope `s`, inside `Y`.
-* `TauCeti.DehnFilling.desc`: the continuous map on the filled space glued from compatible
+* {forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope`: the slope on $`\partial E` of the
+  meridian of a solid torus glued along a homeomorphism $`g` of $`S^1 \times S^1`.
+* {forward}`TauCeti.DehnFilling`: a Dehn filling of the exterior of a solid torus neighbourhood
+  $`h` along the slope $`s`, inside $`Y`.
+* {forward}`TauCeti.DehnFilling.desc`: the continuous map on the filled space glued from compatible
   continuous maps on the two pieces.
-* `TauCeti.DehnFilling.homeomorphOfSolidTorus`: the homeomorphism between two fillings whose
-  gluings differ by the boundary values of a homeomorphism of the solid torus.
-* `TauCeti.DehnFilling.transHomeomorph`: transport of a filling along a homeomorphism.
-* `TauCeti.DehnFilling.openExteriorEmbedding`: the open embedding of the exterior without its
-  boundary torus into the filled space.
-* `TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`: the trivial filling along the meridian.
+* {forward}`TauCeti.DehnFilling.homeomorphOfSolidTorus`: the homeomorphism between two fillings
+  whose gluings differ by the boundary values of a homeomorphism of the solid torus.
+* {forward}`TauCeti.DehnFilling.transHomeomorph`: transport of a filling along a homeomorphism.
+* {forward}`TauCeti.DehnFilling.openExteriorEmbedding`: the open embedding of the exterior without
+  its boundary torus into the filled space.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`: the trivial filling along the
+  meridian.
 
 ## Main results
 
-* `TauCeti.IsSolidTorusNeighborhood.fillingSlope_refl`,
-  `TauCeti.IsSolidTorusNeighborhood.fillingSlope_prodComm`: gluing by the identity has the
+* {forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_refl`,
+  {forward}`TauCeti.IsSolidTorusNeighborhood.fillingSlope_prodComm`: gluing by the identity has the
   meridian as slope, and gluing by the exchange of factors has the longitude.
-* `TauCeti.IsSolidTorusNeighborhood.coord_torusCurveClass_eq_or_eq_neg_of_value_fillingSlope`: a
-  gluing whose filling slope has value `p / q` sends the meridian of the filling solid torus to
-  `±(p μ + q λ)`.
-* `TauCeti.DehnFilling.ext`: a filling is determined by its two embeddings.
-* `TauCeti.DehnFilling.range_inter_range`: the two pieces meet exactly in the boundary torus of
-  the filling solid torus.
-* `TauCeti.DehnFilling.hom_ext`, `TauCeti.DehnFilling.desc_unique`: a continuous map on the filled
-  space is determined by its restrictions to the two pieces, so the filled space is their gluing.
-* `TauCeti.DehnFilling.range_openExteriorEmbedding`: the open exterior fills the complement of the
-  filling solid torus.
+* {forward}`TauCeti.IsSolidTorusNeighborhood.coord_torusCurveClass_eq_or_eq_neg_of_value_fillingSlope`:
+  a gluing whose filling slope has value $`p / q` sends the meridian of the filling solid torus to
+  $`\pm(p \mu + q \lambda)`.
+* {forward}`TauCeti.DehnFilling.ext`: a filling is determined by its two embeddings.
+* {forward}`TauCeti.DehnFilling.range_inter_range`: the two pieces meet exactly in the boundary
+  torus of the filling solid torus.
+* {forward}`TauCeti.DehnFilling.hom_ext`, {forward}`TauCeti.DehnFilling.desc_unique`: a continuous
+  map on the filled space is determined by its restrictions to the two pieces, so the filled space
+  is their gluing.
+* {forward}`TauCeti.DehnFilling.range_openExteriorEmbedding`: the open exterior fills the complement
+  of the filling solid torus.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Section 9F (Dehn surgery
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Section 9F (Dehn surgery
   along a solid torus: the filled manifold depends only on the curve to which the meridian of the
   filling solid torus is sent).
 -/
@@ -91,17 +99,19 @@ namespace IsSolidTorusNeighborhood
 
 variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : SolidTorus → X}
 
-/-- The **filling slope** of a gluing `g` of a solid torus `V = D² × S¹` to the knot exterior, the
-point `q` of the boundary torus of `V` being glued to the point `g q` of the boundary torus of the
-exterior, both parametrized by `S¹ × S¹`: the slope on the boundary torus of the exterior of the
-image `t ↦ Φ (g (exp (2πit), 1))` of the meridian of `V`. -/
+/-- The *filling slope* of a gluing {lean}`g` of a solid torus $`V = D^2 \times S^1` to the knot
+exterior, the point $`q` of the boundary torus of $`V` being glued to the point $`g(q)` of the
+boundary torus of the exterior, both parametrized by $`S^1 \times S^1`: the slope on the boundary
+torus of the exterior of the image $`t \mapsto \Phi(g(\exp(2\pi i t), 1))` of the meridian of $`V`.
+-/
 def fillingSlope (h : IsSolidTorusNeighborhood f Φ) (g : Circle × Circle ≃ₜ Circle × Circle) :
     Slope h.framedBoundaryTorus.H :=
   Slope.mk (FramedBoundaryTorus.torusCurveClass (g.trans h.exteriorFrontierHomeomorph) 1 0)
     ((FramedBoundaryTorus.isPrimitive_torusCurveClass_iff _ 1 0).2 isCoprime_one_left)
 
-/-- The filling slope of a gluing `g` is the slope of the class of the curve
-`t ↦ g (exp (2πit), 1)`, the image of the meridian, on the boundary torus of the exterior. -/
+/-- The filling slope of a gluing {lean}`g` is the slope of the class of the curve
+$`t \mapsto g(\exp(2\pi i t), 1)`, the image of the meridian, on the boundary torus of the exterior.
+-/
 theorem fillingSlope_def (h : IsSolidTorusNeighborhood f Φ)
     (g : Circle × Circle ≃ₜ Circle × Circle) :
     h.fillingSlope g =
@@ -109,11 +119,11 @@ theorem fillingSlope_def (h : IsSolidTorusNeighborhood f Φ)
         ((FramedBoundaryTorus.isPrimitive_torusCurveClass_iff _ 1 0).2 isCoprime_one_left) :=
   (rfl)
 
-/-- **The filling slope from the image of the meridian.** If the gluing `g` carries the meridian
-curve `t ↦ (exp (2πit), 1)` of the filling solid torus to the `(p, q)` curve of `S¹ × S¹`, then
-the filling slope is the slope of the `(p, q)` curve on the boundary torus of the exterior, of
-value `p / q` in the framing of `Φ`
-(`TauCeti.FramedBoundaryTorus.value_mk_torusCurveClass`). -/
+/-- *The filling slope from the image of the meridian.* If the gluing {lean}`g` carries the meridian
+curve $`t \mapsto (\exp(2\pi i t), 1)` of the filling solid torus to the $`(p, q)` curve of
+$`S^1 \times S^1`, then the filling slope is the slope of the $`(p, q)` curve on the boundary torus
+of the exterior, of value $`p / q` in the framing of {lean}`Φ`
+({name}`TauCeti.FramedBoundaryTorus.value_mk_torusCurveClass`). -/
 theorem fillingSlope_eq_of_apply_torusCurve (h : IsSolidTorusNeighborhood f Φ)
     {g : Circle × Circle ≃ₜ Circle × Circle} {p q : ℤ} (hpq : IsCoprime p q)
     (hg : ∀ t, g (torusCurve 1 0 t) = torusCurve p q t) :
@@ -125,7 +135,7 @@ theorem fillingSlope_eq_of_apply_torusCurve (h : IsSolidTorusNeighborhood f Φ)
   exact congrArg _ (HurewiczOne.loopClass_eq_of_apply_eq _ _ fun t ↦
     congrArg h.exteriorFrontierHomeomorph (hg t))
 
-/-- **The filling slope only depends on the gluing up to homotopy.** Homotopic gluings carry the
+/-- *The filling slope only depends on the gluing up to homotopy.* Homotopic gluings carry the
 meridian of the filling solid torus to homologous curves on the boundary torus of the exterior,
 so they have the same filling slope. -/
 theorem fillingSlope_eq_of_homotopic (h : IsSolidTorusNeighborhood f Φ)
@@ -140,9 +150,10 @@ theorem fillingSlope_eq_of_homotopic (h : IsSolidTorusNeighborhood f Φ)
     Homeomorph.toContinuousMap_trans,
     ContinuousMap.singularHomologyMap_eq_of_homotopic ℤ 1 hH]
 
-/-- **The image of the meridian from the filling slope.** If the filling slope of `g` has value
-`p / q` in the framing of `Φ`, for coprime `p` and `q`, then `g` sends the meridian of the filling
-solid torus to the class `±(p μ + q λ)` on the boundary torus of the exterior. -/
+/-- *The image of the meridian from the filling slope.* If the filling slope of {lean}`g` has value
+$`p / q` in the framing of {lean}`Φ`, for coprime {lean}`p` and {lean}`q`, then {lean}`g` sends the
+meridian of the filling solid torus to the class $`\pm(p \mu + q \lambda)` on the boundary torus of
+the exterior. -/
 theorem coord_torusCurveClass_eq_or_eq_neg_of_value_fillingSlope
     (h : IsSolidTorusNeighborhood f Φ) {g : Circle × Circle ≃ₜ Circle × Circle} {p q : ℤ}
     (hpq : IsCoprime p q)
@@ -163,7 +174,7 @@ theorem coord_torusCurveClass_eq_or_eq_neg_of_value_fillingSlope
   exact (slopeValue_eq_slopeValue_iff (h.framedBoundaryTorus.coord.isPrimitive_iff.2 hprim)
     (isPrimitive_prod_iff.2 hpq)).1 hs
 
-/-- Gluing by the identity has the meridian of `Φ` as filling slope. -/
+/-- Gluing by the identity has the meridian of {lean}`Φ` as filling slope. -/
 @[simp]
 theorem fillingSlope_refl (h : IsSolidTorusNeighborhood f Φ) :
     h.fillingSlope (Homeomorph.refl _) = h.framedBoundaryTorus.meridian := by
@@ -174,7 +185,7 @@ theorem fillingSlope_refl (h : IsSolidTorusNeighborhood f Φ) :
     FramedBoundaryTorus.value_meridian]
   exact slopeValue_of_snd_eq_zero rfl
 
-/-- Gluing by the exchange of the two circle factors has the longitude of `Φ` as filling
+/-- Gluing by the exchange of the two circle factors has the longitude of {lean}`Φ` as filling
 slope. -/
 @[simp]
 theorem fillingSlope_prodComm (h : IsSolidTorusNeighborhood f Φ) :
@@ -192,11 +203,13 @@ end IsSolidTorusNeighborhood
 
 variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : SolidTorus → X}
 
-/-- A **Dehn filling** of the exterior `E` of a knot along the slope `s`, recorded inside the
-filled space `Y`: closed embeddings of `E` and of the filling solid torus `V = D² × S¹` into `Y`,
-whose images cover `Y` and meet only along the boundary torus of `V`, glued to the boundary torus
-of `E` by a homeomorphism `gluing` of `S¹ × S¹` whose filling slope is `s`. The two images being
-closed, `Y` is homeomorphic to the space obtained by gluing `V` to `E` along `gluing`. -/
+/-- A *Dehn filling* of the exterior $`E` of a knot along the slope {lean}`s`, recorded inside the
+filled space {lean}`Y`: closed embeddings of $`E` and of the filling solid torus
+$`V = D^2 \times S^1` into {lean}`Y`, whose images cover {lean}`Y` and meet only along the boundary
+torus of $`V`, glued to the boundary torus of $`E` by a homeomorphism
+{forward (full := TauCeti.DehnFilling.gluing)}`gluing` of $`S^1 \times S^1` whose filling slope is
+{lean}`s`. The two images being closed, {lean}`Y` is homeomorphic to the space obtained by gluing
+$`V` to $`E` along {forward (full := TauCeti.DehnFilling.gluing)}`gluing`. -/
 structure DehnFilling (h : IsSolidTorusNeighborhood f Φ) (s : Slope h.framedBoundaryTorus.H)
     (Y : Type*) [TopologicalSpace Y] where
   /-- The embedding of the knot exterior into the filled space. -/
@@ -205,9 +218,9 @@ structure DehnFilling (h : IsSolidTorusNeighborhood f Φ) (s : Slope h.framedBou
   /-- The embedding of the filling solid torus into the filled space. -/
   solidTorusEmbedding : SolidTorus → Y
   isClosedEmbedding_solidTorusEmbedding : IsClosedEmbedding solidTorusEmbedding
-  /-- The gluing of the two boundary tori, both parametrized by `S¹ × S¹`: the point `q` of the
-  boundary torus of the filling solid torus is the point `gluing q` of the boundary torus of the
-  exterior. -/
+  /-- The gluing of the two boundary tori, both parametrized by $`S^1 \times S^1`: the point $`q` of
+  the boundary torus of the filling solid torus is the point $`\operatorname{gluing}(q)` of the
+  boundary torus of the exterior. -/
   gluing : Circle × Circle ≃ₜ Circle × Circle
   exteriorEmbedding_exteriorBoundaryInclusion (q : Circle × Circle) :
     exteriorEmbedding (h.exteriorBoundaryInclusion (gluing q)) =
@@ -240,7 +253,7 @@ theorem ext {F G : DehnFilling h s Y} (hext : F.exteriorEmbedding = G.exteriorEm
   cases hglue
   rfl
 
-/-- **The two pieces of a Dehn filling meet in the boundary torus** of the filling solid torus,
+/-- *The two pieces of a Dehn filling meet in the boundary torus* of the filling solid torus,
 which is the image of the boundary torus of the exterior. -/
 theorem range_inter_range (F : DehnFilling h s Y) :
     range F.exteriorEmbedding ∩ range F.solidTorusEmbedding =
@@ -267,9 +280,10 @@ section desc
 
 variable {Z : Type*} [TopologicalSpace Z]
 
-/-- **Maps out of a Dehn filling.** Continuous maps `a` on the knot exterior and `b` on the filling
-solid torus that agree along the gluing of the boundary tori descend to a continuous map on the
-filled space, which is the gluing of its two closed pieces (`TauCeti.DehnFilling.desc_unique`). -/
+/-- *Maps out of a Dehn filling.* Continuous maps {lean}`a` on the knot exterior and {lean}`b` on
+the filling solid torus that agree along the gluing of the boundary tori descend to a continuous map
+on the filled space, which is the gluing of its two closed pieces
+({forward}`TauCeti.DehnFilling.desc_unique`). -/
 def desc (F : DehnFilling h s Y) (a : C(knotExterior (Φ := Φ), Z)) (b : C(SolidTorus, Z))
     (hab : ∀ q, a (h.exteriorBoundaryInclusion (F.gluing q)) = b (SolidTorus.boundaryInclusion q)) :
     C(Y, Z) :=
@@ -278,7 +292,7 @@ def desc (F : DehnFilling h s Y) (a : C(knotExterior (Φ := Φ), Z)) (b : C(Soli
       obtain ⟨q, rfl, rfl⟩ := exteriorEmbedding_eq_solidTorusEmbedding_iff.1 hxp
       exact hab q
 
-/-- The map descended from `a` and `b` restricts to `a` on the knot exterior. -/
+/-- The map descended from {lean}`a` and {lean}`b` restricts to {lean}`a` on the knot exterior. -/
 @[simp]
 theorem desc_exteriorEmbedding (F : DehnFilling h s Y) (a : C(knotExterior (Φ := Φ), Z))
     (b : C(SolidTorus, Z))
@@ -286,7 +300,8 @@ theorem desc_exteriorEmbedding (F : DehnFilling h s Y) (a : C(knotExterior (Φ :
     (x : knotExterior (Φ := Φ)) : F.desc a b hab (F.exteriorEmbedding x) = a x :=
   ContinuousMap.glueClosedEmbeddings_apply_left _ _ _ _ _ _ x
 
-/-- The map descended from `a` and `b` restricts to `b` on the filling solid torus. -/
+/-- The map descended from {lean}`a` and {lean}`b` restricts to {lean}`b` on the filling solid
+torus. -/
 @[simp]
 theorem desc_solidTorusEmbedding (F : DehnFilling h s Y) (a : C(knotExterior (Φ := Φ), Z))
     (b : C(SolidTorus, Z))
@@ -294,14 +309,14 @@ theorem desc_solidTorusEmbedding (F : DehnFilling h s Y) (a : C(knotExterior (Φ
     (p : SolidTorus) : F.desc a b hab (F.solidTorusEmbedding p) = b p :=
   ContinuousMap.glueClosedEmbeddings_apply_right _ _ _ _ _ _ p
 
-/-- **Maps out of a Dehn filling are determined by their restrictions** to the two pieces. -/
+/-- *Maps out of a Dehn filling are determined by their restrictions* to the two pieces. -/
 theorem hom_ext (F : DehnFilling h s Y) {φ ψ : C(Y, Z)}
     (hE : ∀ x, φ (F.exteriorEmbedding x) = ψ (F.exteriorEmbedding x))
     (hS : ∀ p, φ (F.solidTorusEmbedding p) = ψ (F.solidTorusEmbedding p)) : φ = ψ :=
   ContinuousMap.ext_of_range_union_range F.range_union_range hE hS
 
-/-- **Uniqueness of the descended map**: a continuous map on the filled space restricting to `a`
-on the exterior and to `b` on the filling solid torus is `TauCeti.DehnFilling.desc`. -/
+/-- *Uniqueness of the descended map*: a continuous map on the filled space restricting to {lean}`a`
+on the exterior and to {lean}`b` on the filling solid torus is {name}`TauCeti.DehnFilling.desc`. -/
 theorem desc_unique (F : DehnFilling h s Y) {a : C(knotExterior (Φ := Φ), Z)}
     {b : C(SolidTorus, Z)}
     (hab : ∀ q, a (h.exteriorBoundaryInclusion (F.gluing q)) = b (SolidTorus.boundaryInclusion q))
@@ -324,8 +339,8 @@ private theorem symm_apply_boundaryInclusion (F : DehnFilling h s Y) (F' : DehnF
       SolidTorus.boundaryInclusion (F.gluing.symm (F'.gluing q)) := by
   rw [Homeomorph.symm_apply_eq, hψ, Homeomorph.apply_symm_apply, Homeomorph.symm_apply_apply]
 
-/-- The continuous map from one filling to another which is the identity on the exterior and `ψ`
-on the filling solid torus, for `ψ` compatible with the two gluings. -/
+/-- The continuous map from one filling to another which is the identity on the exterior and
+{lean}`ψ` on the filling solid torus, for {lean}`ψ` compatible with the two gluings. -/
 private def descOfSolidTorus (F : DehnFilling h s Y) (F' : DehnFilling h s' Y')
     (ψ : SolidTorus ≃ₜ SolidTorus)
     (hψ : ∀ q, ψ (SolidTorus.boundaryInclusion q) =
@@ -346,10 +361,11 @@ private theorem descOfSolidTorus_comp (F : DehnFilling h s Y) (F' : DehnFilling 
     (ψ := ContinuousMap.id Y) (fun x ↦ ?_) (fun p ↦ ?_)) y <;>
   simp [descOfSolidTorus]
 
-/-- **Fillings with gluings related over the solid torus are homeomorphic.** If the torus map
-`g'⁻¹ ∘ g` between the gluings `g`, `g'` of two Dehn fillings `Y`, `Y'` of the same knot exterior is
-the restriction of a homeomorphism `ψ` of the solid torus to its boundary, then `Y` and `Y'` are
-homeomorphic, by the identity on the exterior and by `ψ` on the filling solid torus. -/
+/-- *Fillings with gluings related over the solid torus are homeomorphic.* If the torus map
+$`g'^{-1} \circ g` between the gluings $`g`, $`g'` of two Dehn fillings {lean}`Y`, {lean}`Y'` of the
+same knot exterior is the restriction of a homeomorphism {lean}`ψ` of the solid torus to its
+boundary, then {lean}`Y` and {lean}`Y'` are homeomorphic, by the identity on the exterior and by
+{lean}`ψ` on the filling solid torus. -/
 def homeomorphOfSolidTorus (F : DehnFilling h s Y) (F' : DehnFilling h s' Y')
     (ψ : SolidTorus ≃ₜ SolidTorus)
     (hψ : ∀ q, ψ (SolidTorus.boundaryInclusion q) =
@@ -372,7 +388,7 @@ theorem homeomorphOfSolidTorus_exteriorEmbedding (F : DehnFilling h s Y)
     homeomorphOfSolidTorus F F' ψ hψ (F.exteriorEmbedding x) = F'.exteriorEmbedding x := by
   simp [homeomorphOfSolidTorus, descOfSolidTorus]
 
-/-- The homeomorphism between fillings is `ψ` on the filling solid torus. -/
+/-- The homeomorphism between fillings is {lean}`ψ` on the filling solid torus. -/
 @[simp]
 theorem homeomorphOfSolidTorus_solidTorusEmbedding (F : DehnFilling h s Y)
     (F' : DehnFilling h s' Y') (ψ : SolidTorus ≃ₜ SolidTorus)
@@ -425,10 +441,10 @@ theorem transHomeomorph_gluing (F : DehnFilling h s Y) {Y' : Type*} [Topological
 
 /-! ### The open exterior in the filled space -/
 
-/-- The **open exterior in the filled space**: the restriction of the exterior embedding to the
-open exterior `TauCeti.IsSolidTorusNeighborhood.openExterior`, the complement of the closed solid
+/-- The *open exterior in the filled space*: the restriction of the exterior embedding to the open
+exterior {name}`TauCeti.IsSolidTorusNeighborhood.openExterior`, the complement of the closed solid
 torus. It is an open embedding onto the complement of the filling solid torus
-(`TauCeti.DehnFilling.range_openExteriorEmbedding`), through which the filled space and the
+({forward}`TauCeti.DehnFilling.range_openExteriorEmbedding`), through which the filled space and the
 ambient space of the knot can be compared locally, for instance their orientations. -/
 def openExteriorEmbedding (F : DehnFilling h s Y) : h.openExterior → Y :=
   F.exteriorEmbedding ∘ inclusion h.openExterior_subset_knotExterior
@@ -439,7 +455,7 @@ theorem openExteriorEmbedding_apply (F : DehnFilling h s Y) (x : h.openExterior)
       F.exteriorEmbedding ⟨x, h.openExterior_subset_knotExterior x.property⟩ :=
   (rfl)
 
-/-- **The open exterior is the complement of the filling solid torus** in the filled space. -/
+/-- *The open exterior is the complement of the filling solid torus* in the filled space. -/
 theorem range_openExteriorEmbedding (F : DehnFilling h s Y) :
     range F.openExteriorEmbedding = (range F.solidTorusEmbedding)ᶜ := by
   ext y
@@ -478,9 +494,9 @@ end DehnFilling
 
 namespace IsSolidTorusNeighborhood
 
-/-- **The trivial Dehn filling.** Gluing the solid torus neighbourhood `Φ` back into the exterior
-by the identity recovers the ambient space: `X` is the Dehn filling of the knot exterior along the
-meridian slope of `Φ`, the `∞`-surgery on the knot. -/
+/-- *The trivial Dehn filling.* Gluing the solid torus neighbourhood {lean}`Φ` back into the
+exterior by the identity recovers the ambient space: {lean}`X` is the Dehn filling of the knot
+exterior along the meridian slope of {lean}`Φ`, the $`\infty`-surgery on the knot. -/
 def meridianDehnFilling (h : IsSolidTorusNeighborhood f Φ) :
     DehnFilling h h.framedBoundaryTorus.meridian X where
   exteriorEmbedding := Subtype.val
@@ -523,8 +539,8 @@ theorem meridianDehnFilling_gluing (h : IsSolidTorusNeighborhood f Φ) :
     h.meridianDehnFilling.gluing = Homeomorph.refl _ :=
   (rfl)
 
-/-- The trivial filling fixes every `(p, q)` curve of the boundary torus; in particular it glues
-the meridian `(1, 0)` of the filling solid torus to the `(1, 0)` curve. -/
+/-- The trivial filling fixes every $`(p, q)` curve of the boundary torus; in particular it glues
+the meridian $`(1, 0)` of the filling solid torus to the $`(1, 0)` curve. -/
 theorem meridianDehnFilling_gluing_torusCurve (h : IsSolidTorusNeighborhood f Φ) (p q : ℤ)
     (t : unitInterval) :
     h.meridianDehnFilling.gluing (torusCurve p q t) = torusCurve p q t :=

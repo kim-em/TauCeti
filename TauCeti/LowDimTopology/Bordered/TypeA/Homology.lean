@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.LowDimTopology.Bordered.TypeA.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of box tensor products over the idempotents
 
-Let `M` be a strictly unital type `A` module whose operations `m_{k+1}` vanish for large `k`, over
-a differential algebra whose idempotents are cycles, over a ring of characteristic two. Then the
-box tensor differential on the box tensor product `M ⊗ N` over the idempotents
-(`TauCeti.TypeDStructure.typeABoxTensorDifferential`) squares to zero for every type `D` structure
-`N`, bounded or not, and `M ⊠ N` has a homology. This file collects how morphisms of type `D`
-structures act on it.
+Let $`M` be a strictly unital type $`A` module whose operations $`m_{k+1}` vanish for large $`k`,
+over a differential algebra whose idempotents are cycles, over a ring of characteristic two. Then
+the box tensor differential on the box tensor product $`M \otimes N` over the idempotents
+({name}`TauCeti.TypeDStructure.typeABoxTensorDifferential`) squares to zero for every type $`D`
+structure $`N`, bounded or not, and $`M \boxtimes N` has a homology. This file collects how
+morphisms of type $`D` structures act on it.
 
-* **Induced maps.** A morphism `F` from `N` to `N'` induces the map
-  `T_F : M ⊗ N → M ⊗ N'` (`TauCeti.TypeDStructure.typeABoxTensorMap`), the restriction of
-  `TauCeti.TypeDStructure.typeABoxMap`; it is a chain map when `F` is a homomorphism
-  (`TauCeti.TypeDStructure.typeABoxTensorMap_comp_typeABoxTensorDifferential`).
-* **Homotopy invariance.** If homomorphisms `P` from `N` to `N'` and `Q` back have `∂H = P Q + 1`,
-  then `T_Q ∘ T_P` is chain homotopic to the identity of `M ⊗ N`
-  (`TauCeti.TypeDStructure.exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id`). So a homotopy
-  equivalence of type `D` structures induces an isomorphism of the homologies of the box tensor
-  products (`TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`), given by `T_P`.
+* *Induced maps.* A morphism $`F` from $`N` to $`N'` induces the map
+  $`T_F : M \otimes N \to M \otimes N'` ({forward}`TauCeti.TypeDStructure.typeABoxTensorMap`), the
+  restriction of {name}`TauCeti.TypeDStructure.typeABoxMap`; it is a chain map when $`F` is a
+  homomorphism
+  ({forward}`TauCeti.TypeDStructure.typeABoxTensorMap_comp_typeABoxTensorDifferential`).
+* *Homotopy invariance.* If homomorphisms $`P` from $`N` to $`N'` and $`Q` back have
+  $`\partial H = P Q + 1`, then $`T_Q \circ T_P` is chain homotopic to the identity of
+  $`M \otimes N`
+  ({forward}`TauCeti.TypeDStructure.exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id`). So a
+  homotopy equivalence of type $`D` structures induces an isomorphism of the homologies of the box
+  tensor products ({forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`), given by $`T_P`.
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.typeABoxTensorMap`: the map `T_F : M ⊗ N → M ⊗ N'`.
-* `TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`: the isomorphism of homologies induced by a
-  homotopy equivalence of type `D` structures.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorMap`: the map
+  $`T_F : M \otimes N \to M \otimes N'`.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorHomologyEquiv`: the isomorphism of homologies
+  induced by a homotopy equivalence of type $`D` structures.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.typeABoxTensorDifferential_comp_self_eq_zero_of_act_eq_zero` and
-  `TauCeti.TypeDStructure.typeABoxTensorDifferential_comp_self_eq_zero_of_isBounded`: the box
-  tensor differential over the idempotents squares to zero when the module, respectively the type
-  `D` structure, is bounded.
-* `TauCeti.TypeDStructure.typeABoxTensorMap_comp_typeABoxTensorDifferential`: homomorphisms induce
-  chain maps.
-* `TauCeti.TypeDStructure.exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id`: homotopy
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorDifferential_comp_self_eq_zero_of_act_eq_zero` and
+  {forward}`TauCeti.TypeDStructure.typeABoxTensorDifferential_comp_self_eq_zero_of_isBounded`: the
+  box tensor differential over the idempotents squares to zero when the module, respectively the
+  type $`D` structure, is bounded.
+* {forward}`TauCeti.TypeDStructure.typeABoxTensorMap_comp_typeABoxTensorDifferential`: homomorphisms
+  induce chain maps.
+* {forward}`TauCeti.TypeDStructure.exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id`: homotopy
   equivalences induce chain homotopy equivalences.
-* `TauCeti.TypeDStructure.coe_typeABoxTensorHomologyEquiv`,
-  `TauCeti.TypeDStructure.coe_typeABoxTensorHomologyEquiv_symm`: the isomorphism and its inverse
-  are induced by `T_P` and `T_Q`.
+* {forward}`TauCeti.TypeDStructure.coe_typeABoxTensorHomologyEquiv`,
+  {forward}`TauCeti.TypeDStructure.coe_typeABoxTensorHomologyEquiv_symm`: the isomorphism and its
+  inverse are induced by $`T_P` and $`T_Q`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
   Chapter 2 (the box tensor product, its functoriality and its invariance under homotopy
   equivalence).
 -/
@@ -71,9 +77,10 @@ variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [M
   {H' : Matrix X' X' A}
 
 variable (N N' Mm) in
-/-- The map `T_F : M ⊗ N → M ⊗ N'` induced on the box tensor products over the idempotents by a
-matrix `F` whose columns are fixed by the target idempotents. This is the restriction of
-`TauCeti.TypeDStructure.typeABoxMap` for a strictly unital module over cycle idempotents. -/
+/-- The map $`T_F : M \otimes N \to M \otimes N'` induced on the box tensor products over the
+idempotents by a matrix {lean}`F` whose columns are fixed by the target idempotents. This is the
+restriction of {name}`TauCeti.TypeDStructure.typeABoxMap` for a strictly unital module over cycle
+idempotents. -/
 noncomputable def typeABoxTensorMap (hF : F * N'.idMorphism = F) :
     N.typeABoxTensor Mm →ₗ[R] N'.typeABoxTensor Mm :=
   (typeABoxMap N N' Mm F).restrict fun φ _ =>
@@ -85,30 +92,30 @@ theorem coe_typeABoxTensorMap_apply (φ : N.typeABoxTensor Mm) :
   (rfl)
 
 include hK in
-/-- The box tensor differential of a strictly unital bounded module squares to zero on `M ⊗ N`, as
-a linear map. -/
+/-- The box tensor differential of a strictly unital bounded module squares to zero on
+$`M \otimes N`, as a linear map. -/
 theorem typeABoxTensorDifferential_comp_self_eq_zero_of_act_eq_zero :
     N.typeABoxTensorDifferential hMm hι ∘ₗ N.typeABoxTensorDifferential hMm hι = 0 :=
   LinearMap.ext fun φ =>
     typeABoxTensorDifferential_typeABoxTensorDifferential_of_act_eq_zero hMm hι hK φ
 
-/-- The box tensor differential with a bounded type `D` structure squares to zero on `M ⊗ N`, as a
-linear map, whatever the operations of the strictly unital module. -/
+/-- The box tensor differential with a bounded type $`D` structure squares to zero on
+$`M \otimes N`, as a linear map, whatever the operations of the strictly unital module. -/
 theorem typeABoxTensorDifferential_comp_self_eq_zero_of_isBounded (hN : N.IsBounded) :
     N.typeABoxTensorDifferential hMm hι ∘ₗ N.typeABoxTensorDifferential hMm hι = 0 :=
   LinearMap.ext fun φ =>
     typeABoxTensorDifferential_typeABoxTensorDifferential_of_isBounded hMm hι hN φ
 
-/-- The box tensor differential squares to zero on `M ⊗ N` when it squares to zero on all row
-vectors, whether or not `M` or `N` is bounded. -/
+/-- The box tensor differential squares to zero on $`M \otimes N` when it squares to zero on all row
+vectors, whether or not {lean}`M` or {lean}`N` is bounded. -/
 theorem typeABoxTensorDifferential_comp_self_eq_zero_of_typeABoxDifferential_comp_self_eq_zero
     (h : N.typeABoxDifferential Mm ∘ₗ N.typeABoxDifferential Mm = 0) :
     N.typeABoxTensorDifferential hMm hι ∘ₗ N.typeABoxTensorDifferential hMm hι = 0 :=
   LinearMap.ext fun φ => Subtype.ext (by simpa using LinearMap.congr_fun h φ)
 
 include hK in
-/-- **A homomorphism induces a chain map of box tensor products over the idempotents**, for a
-strictly unital bounded module: `T_F ∘ ∂ = ∂' ∘ T_F`. -/
+/-- *A homomorphism induces a chain map of box tensor products over the idempotents*, for a
+strictly unital bounded module: $`T_F \circ \partial = \partial' \circ T_F`. -/
 theorem typeABoxTensorMap_comp_typeABoxTensorDifferential
     (hF' : morphismDifferential N N' F = 0) :
     typeABoxTensorMap N N' Mm hMm hι hF ∘ₗ N.typeABoxTensorDifferential hMm hι =
@@ -120,9 +127,10 @@ theorem typeABoxTensorMap_comp_typeABoxTensorDifferential
       hK hF' φ).symm
 
 include hK in
-/-- For a strictly unital bounded module, cycles `P` and `Q` with `∂H = P Q + 1` induce
-a composite `T_Q ∘ T_P` chain homotopic to the identity of `M ⊗ N`. It suffices that the target
-idempotents fix the columns of each of `P`, `Q` and `H`. -/
+/-- For a strictly unital bounded module, cycles {lean}`P` and {lean}`Q` with
+$`\partial H = P Q + 1` induce a composite $`T_Q \circ T_P` chain homotopic to the identity of
+$`M \otimes N`. It suffices that the target idempotents fix the columns of each of {lean}`P`,
+{lean}`Q` and {lean}`H`. -/
 theorem exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id (hP : P * N'.idMorphism = P)
     (hP' : morphismDifferential N N' P = 0) (hQ : Q * N.idMorphism = Q)
     (hQ' : morphismDifferential N' N Q = 0) (hH : H * N.idMorphism = H)
@@ -147,12 +155,13 @@ variable (hP : P * N'.idMorphism = P)
   (hH₂ : morphismDifferential N' N' H' = Q * P + N'.idMorphism)
 
 variable (N N' Mm) in
-/-- **Homotopy equivalent type `D` structures have isomorphic box tensor homologies.** For a
-strictly unital module whose operations `m_{k+1}` vanish for `k ≥ K` and whose idempotents are
-cycles, over a ring of characteristic two, homomorphisms `P` from `N` to `N'` and `Q` from `N'` to
-`N` with `∂H = P Q + 1` and `∂H' = Q P + 1` induce mutually inverse isomorphisms between the
-homologies of `M ⊗ N` and `M ⊗ N'`, the class of `φ` going to the class of `T_P φ`.
-Only the column support conditions on the four matrices are required. -/
+/-- *Homotopy equivalent type $`D` structures have isomorphic box tensor homologies.* For a strictly
+unital module whose operations $`m_{k+1}` vanish for $`k \ge K` and whose idempotents are cycles,
+over a ring of characteristic two, homomorphisms {lean}`P` from {lean}`N` to {lean}`N'` and
+{lean}`Q` from {lean}`N'` to {lean}`N` with $`\partial H = P Q + 1` and $`\partial H' = Q P + 1`
+induce mutually inverse isomorphisms between the homologies of $`M \otimes N` and $`M \otimes N'`,
+the class of $`\varphi` going to the class of $`T_P \varphi`. Only the column support conditions on
+the four matrices are required. -/
 noncomputable def typeABoxTensorHomologyEquiv :
     (N.typeABoxTensorDifferential hMm hι).homology
         (typeABoxTensorDifferential_comp_self_eq_zero_of_act_eq_zero hMm hι hK) ≃ₗ[R]
@@ -166,7 +175,7 @@ noncomputable def typeABoxTensorHomologyEquiv :
     (exists_typeABoxTensorMap_comp_typeABoxTensorMap_sub_id hMm hι hK hQ hQ' hP hP' hH' hH₂)
 
 /-- The isomorphism of box tensor homologies induced by a homotopy equivalence is the map induced
-on homology by `T_P`. -/
+on homology by $`T_P`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquiv :
     ⇑(typeABoxTensorHomologyEquiv N N' Mm hMm hι hK hP hP' hQ hQ' hH hH₁ hH' hH₂) =
@@ -175,7 +184,7 @@ theorem coe_typeABoxTensorHomologyEquiv :
   funext fun c => LinearMap.homologyEquivOfHomotopy_apply _ _ _ _ _ _ _ _ c
 
 /-- The inverse of the isomorphism of box tensor homologies induced by a homotopy equivalence is
-the map induced on homology by `T_Q`. -/
+the map induced on homology by $`T_Q`. -/
 @[simp]
 theorem coe_typeABoxTensorHomologyEquiv_symm :
     ⇑(typeABoxTensorHomologyEquiv N N' Mm hMm hι hK hP hP' hQ hQ' hH hH₁ hH' hH₂).symm =

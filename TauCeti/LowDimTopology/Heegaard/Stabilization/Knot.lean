@@ -8,76 +8,82 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Knot.Infinity
 public import TauCeti.LowDimTopology.Heegaard.Knot.Tau
 public import TauCeti.LowDimTopology.Heegaard.Stabilization.Flavor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the knot Floer complexes
 
-Stabilizing a Heegaard diagram in a region `r₀` (`TauCeti.HeegaardRegionSystem.stabilize`) adds a
-pair of curves meeting in a single point `x₀`, replaces each generator `x` by `x ∪ {x₀}`, and
-changes neither the domains between generators nor their Maslov indices nor their multiplicities
-at the basepoints (`TauCeti.LowDimTopology.Heegaard.Stabilization`). For a doubly or multiply
-pointed diagram of a knot or link the basepoints are kept, so stabilization is one of the based
-Heegaard moves relating two diagrams of the same knot. This file shows that the knot Floer
-complexes do not see it.
+Stabilizing a Heegaard diagram in a region $`r_0` ({name}`TauCeti.HeegaardRegionSystem.stabilize`)
+adds a pair of curves meeting in a single point $`x_0`, replaces each generator $`x` by
+$`x \cup \{x_0\}`, and changes neither the domains between generators nor their Maslov indices nor
+their multiplicities at the basepoints ({module}`TauCeti.LowDimTopology.Heegaard.Stabilization`).
+For a doubly or multiply pointed diagram of a knot or link the basepoints are kept, so stabilization
+is one of the based Heegaard moves relating two diagrams of the same knot. This file shows that the
+knot Floer complexes do not see it.
 
-* **The differentials.** Under the identification `x ↦ x ∪ {x₀}` of chain groups
-  (`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`), the full multi-pointed differential
-  (`TauCeti.HeegaardRegionSystem.fullDifferential_comp_stabilizeChainEquiv`), each of its
-  specializations (`TauCeti.HeegaardRegionSystem.aevalFullDifferential_comp_stabilizeChainEquiv`),
-  the knot differential over `𝔽₂[U, V]`
-  (`TauCeti.HeegaardRegionSystem.knotDifferential_comp_stabilizeChainEquiv`) and the minus knot
-  differential of `CFK⁻`
-  (`TauCeti.HeegaardRegionSystem.knotMinusDifferential_comp_stabilizeChainEquiv`) of the
-  stabilized diagram are those of the original diagram. So is the differential of the full
-  infinity knot complex, under the identification `[x, i, j] ↦ [x ∪ {x₀}, i, j]` of cells
-  (`TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_stabilizeKnotInfinityChainEquiv`).
-  When the minus knot differential squares to zero, the identification of `CFK⁻` induces an
-  isomorphism `HFK⁻(D) ≅ HFK⁻(D')` of `𝔽₂[U]`-modules for the stabilized diagram `D'`
-  (`TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv`).
-* **The gradings.** The periodic Alexander values and, modulo them, the relative Alexander
-  gradings are unchanged (`TauCeti.HeegaardRegionSystem.periodicAlexanderValues_stabilize`,
-  `TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_stabilize`). Gradings `M'` and `A'`
-  of the generators of the stabilized diagram form a knot grading exactly when
-  `x ↦ M'(x ∪ {x₀})` and `x ↦ A'(x ∪ {x₀})` form one of the original diagram
-  (`TauCeti.HeegaardRegionSystem.isKnotGrading_stabilize_iff`), and then the graded Euler
-  characteristics agree (`TauCeti.HeegaardRegionSystem.gradedEulerChar_stabilize`).
-* **`HFK⁻` and `τ`.** For such matched gradings the identification of `CFK⁻` has Alexander degree
-  zero, and so has the induced isomorphism of `HFK⁻`
-  (`TauCeti.HeegaardRegionSystem.IsKnotGrading.isHomogeneous_knotMinusHomologyStabilizeEquiv`).
-  Hence the non-torsion Alexander degrees of `HFK⁻` and the invariant `τ` are unchanged
-  (`TauCeti.HeegaardRegionSystem.IsKnotGrading.tau_stabilize`).
+* *The differentials.* Under the identification $`x \mapsto x \cup \{x_0\}` of chain groups
+  ({name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`), the full multi-pointed differential
+  ({forward}`TauCeti.HeegaardRegionSystem.fullDifferential_comp_stabilizeChainEquiv`), each of its
+  specializations
+  ({forward}`TauCeti.HeegaardRegionSystem.aevalFullDifferential_comp_stabilizeChainEquiv`), the knot
+  differential over $`\mathbb{F}_2[U, V]`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotDifferential_comp_stabilizeChainEquiv`) and the minus
+  knot differential of $`\operatorname{CFK}^-`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotMinusDifferential_comp_stabilizeChainEquiv`) of the
+  stabilized diagram are those of the original diagram. So is the differential of the full infinity
+  knot complex, under the identification $`[x, i, j] \mapsto [x \cup \{x_0\}, i, j]` of cells
+  ({forward}`TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_stabilizeKnotInfinityChainEquiv`).
+  When the minus knot differential squares to zero, the identification of $`\operatorname{CFK}^-`
+  induces an isomorphism $`\operatorname{HFK}^-(D) \cong \operatorname{HFK}^-(D')` of
+  $`\mathbb{F}_2[U]`-modules for the stabilized diagram $`D'`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv`).
+* *The gradings.* The periodic Alexander values and, modulo them, the relative Alexander gradings
+  are unchanged ({forward}`TauCeti.HeegaardRegionSystem.periodicAlexanderValues_stabilize`,
+  {forward}`TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_stabilize`). Gradings $`M'`
+  and $`A'` of the generators of the stabilized diagram form a knot grading exactly when
+  $`x \mapsto M'(x \cup \{x_0\})` and $`x \mapsto A'(x \cup \{x_0\})` form one of the original
+  diagram ({forward}`TauCeti.HeegaardRegionSystem.isKnotGrading_stabilize_iff`), and then the graded
+  Euler characteristics agree ({forward}`TauCeti.HeegaardRegionSystem.gradedEulerChar_stabilize`).
+* *$`\operatorname{HFK}^-` and $`\tau`.* For such matched gradings the identification of
+  $`\operatorname{CFK}^-` has Alexander degree zero, and so has the induced isomorphism of
+  $`\operatorname{HFK}^-`
+  ({forward}`TauCeti.HeegaardRegionSystem.IsKnotGrading.isHomogeneous_knotMinusHomologyStabilizeEquiv`).
+  Hence the non-torsion Alexander degrees of $`\operatorname{HFK}^-` and the invariant $`\tau` are
+  unchanged ({forward}`TauCeti.HeegaardRegionSystem.IsKnotGrading.tau_stabilize`).
 
 As elsewhere in this directory, the differentials count domains rather than holomorphic disks;
 this is the combinatorial content of the invariance of knot Floer homology under stabilization.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv`: the isomorphism
-  `HFK⁻(D) ≅ HFK⁻(D')` induced by stabilization.
-* `TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv`: the identification of the chain
-  groups of the full infinity knot complex.
+* {forward}`TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv`: the isomorphism
+  $`\operatorname{HFK}^-(D) \cong \operatorname{HFK}^-(D')` induced by stabilization.
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv`: the identification of the
+  chain groups of the full infinity knot complex.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.fullDifferential_comp_stabilizeChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.knotDifferential_comp_stabilizeChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.knotMinusDifferential_comp_stabilizeChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_stabilizeKnotInfinityChainEquiv`:
+* {forward}`TauCeti.HeegaardRegionSystem.fullDifferential_comp_stabilizeChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.knotDifferential_comp_stabilizeChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.knotMinusDifferential_comp_stabilizeChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_stabilizeKnotInfinityChainEquiv`:
   stabilization does not change the knot Floer differentials.
-* `TauCeti.HeegaardRegionSystem.isKnotGrading_stabilize_iff`: the knot gradings of the stabilized
-  diagram.
-* `TauCeti.HeegaardRegionSystem.IsKnotGrading.isHomogeneous_knotMinusHomologyStabilizeEquiv` and
-  `TauCeti.HeegaardRegionSystem.IsKnotGrading.tau_stabilize`: the isomorphism of `HFK⁻` preserves
-  the Alexander grading, and `τ` is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.isKnotGrading_stabilize_iff`: the knot gradings of the
+  stabilized diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.IsKnotGrading.isHomogeneous_knotMinusHomologyStabilizeEquiv`
+  and {forward}`TauCeti.HeegaardRegionSystem.IsKnotGrading.tau_stabilize`: the isomorphism of
+  $`\operatorname{HFK}^-` preserves the Alexander grading, and $`\tau` is unchanged.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §3 (the invariance of the knot
   filtered complexes under the Heegaard moves supported away from the basepoints).
-* P. Ozsváth and Z. Szabó, *Knot Floer homology and the four-ball genus*, Geom. Topol. **7**
-  (2003), [arXiv:math/0301149](https://arxiv.org/abs/math/0301149) (the invariant `τ`).
+* P. Ozsváth and Z. Szabó, _Knot Floer homology and the four-ball genus_, Geom. Topol. *7*
+  (2003), [arXiv:math/0301149](https://arxiv.org/abs/math/0301149) (the invariant $`\tau`).
 -/
 
 public section
@@ -109,7 +115,7 @@ theorem fullCoefficient_stabilize (x y : H.Generator) :
   rw [fullCoefficient_def, fullCoefficient_def, minusDomains_stabilize, stabilize_basepoint]
 
 /-- Stabilization does not change the full multi-pointed complex: under
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients the polynomials in one
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients the polynomials in one
 variable for each basepoint, the full differential of the stabilized diagram is that of the
 original diagram. -/
 theorem fullDifferential_comp_stabilizeChainEquiv :
@@ -122,9 +128,9 @@ theorem fullDifferential_comp_stabilizeChainEquiv :
   simp
 
 /-- Stabilization does not change any specialization of the full multi-pointed complex: under
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`, the full differential of the stabilized diagram
-with its variables specialized to `g` is that of the original diagram. This covers the filtered
-and associated graded differentials of a knot or link. -/
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`, the full differential of the stabilized
+diagram with its variables specialized to {lean}`g` is that of the original diagram. This covers the
+filtered and associated graded differentials of a knot or link. -/
 theorem aevalFullDifferential_comp_stabilizeChainEquiv {S : Type*} [CommSemiring S]
     [Algebra (ZMod 2) S] (g : Basepoint → S) :
     (H.stabilize r₀).aevalFullDifferential (stabilizeEuler χ r₀) g ∘ₗ
@@ -143,17 +149,17 @@ section Knot
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) {χ : Region → ℤ}
   {w z : Basepoint}
 
-/-- The coefficients of the knot differential over `𝔽₂[U, V]` of the stabilized diagram are those
-of the original diagram. -/
+/-- The coefficients of the knot differential over $`\mathbb{F}_2[U, V]` of the stabilized diagram
+are those of the original diagram. -/
 @[simp]
 theorem knotCoefficient_stabilize (x y : H.Generator) :
     (H.stabilize r₀).knotCoefficient (stabilizeEuler χ r₀) w z (H.stabilizeGenerator r₀ x)
         (H.stabilizeGenerator r₀ y) = H.knotCoefficient χ w z x y := by
   rw [knotCoefficient_def, knotCoefficient_def, minusDomains_stabilize, stabilize_basepoint]
 
-/-- Stabilization does not change the knot complex over `𝔽₂[U, V]`: under
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` the knot differential of the stabilized diagram
-is that of the original diagram. -/
+/-- Stabilization does not change the knot complex over $`\mathbb{F}_2[U, V]`: under
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` the knot differential of the stabilized
+diagram is that of the original diagram. -/
 theorem knotDifferential_comp_stabilizeChainEquiv :
     (H.stabilize r₀).knotDifferential (stabilizeEuler χ r₀) w z ∘ₗ
         (H.stabilizeChainEquiv (MvPolynomial (Fin 2) (ZMod 2)) r₀).toLinearMap =
@@ -171,9 +177,9 @@ theorem knotMinusCoefficient_stabilize (x y : H.Generator) :
         (H.stabilizeGenerator r₀ y) = H.knotMinusCoefficient χ w z x y := by
   rw [knotMinusCoefficient_def, knotMinusCoefficient_def, knotCoefficient_stabilize]
 
-/-- Stabilization does not change `CFK⁻`: under `TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`
-with coefficients `(ZMod 2)[X]` the minus knot differential of the stabilized diagram is that of
-the original diagram. -/
+/-- Stabilization does not change $`\operatorname{CFK}^-`: under
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[X]` the
+minus knot differential of the stabilized diagram is that of the original diagram. -/
 theorem knotMinusDifferential_comp_stabilizeChainEquiv :
     (H.stabilize r₀).knotMinusDifferential (stabilizeEuler χ r₀) w z ∘ₗ
         (H.stabilizeChainEquiv (ZMod 2)[X] r₀).toLinearMap =
@@ -192,9 +198,10 @@ theorem knotMinusDifferential_stabilize_comp_self_eq_zero
     (H.knotMinusDifferential χ w z)).mpr (H.knotMinusDifferential_comp_stabilizeChainEquiv r₀)]
   exact (H.stabilizeChainEquiv (ZMod 2)[X] r₀).conjRingEquiv_apply_comp_self hd
 
-/-- **Stabilization does not change `HFK⁻`**: the identification of chain groups
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients `(ZMod 2)[X]` induces an
-isomorphism of `(ZMod 2)[X]`-modules `HFK⁻(D) ≅ HFK⁻(D')` for the stabilized diagram `D'`. -/
+/-- *Stabilization does not change $`\operatorname{HFK}^-`*: the identification of chain groups
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[X]`
+induces an isomorphism of {lean}`(ZMod 2)[X]`-modules
+$`\operatorname{HFK}^-(D) \cong \operatorname{HFK}^-(D')` for the stabilized diagram $`D'`. -/
 noncomputable def knotMinusHomologyStabilizeEquiv
     (hd : H.knotMinusDifferential χ w z ∘ₗ H.knotMinusDifferential χ w z = 0) :
     H.knotMinusHomology χ w z hd ≃ₗ[(ZMod 2)[X]]
@@ -203,8 +210,8 @@ noncomputable def knotMinusHomologyStabilizeEquiv
   (H.stabilizeChainEquiv (ZMod 2)[X] r₀).homologyEquiv hd _
     (H.knotMinusDifferential_comp_stabilizeChainEquiv r₀).symm
 
-/-- `TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv` is the map induced on homology
-by `TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv` is the map induced on
+homology by {name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
 theorem knotMinusHomologyStabilizeEquiv_def
     (hd : H.knotMinusDifferential χ w z ∘ₗ H.knotMinusDifferential χ w z = 0) :
     H.knotMinusHomologyStabilizeEquiv r₀ hd =
@@ -213,8 +220,9 @@ theorem knotMinusHomologyStabilizeEquiv_def
         (H.knotMinusDifferential_comp_stabilizeChainEquiv r₀).symm :=
   (rfl)
 
-/-- `TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv` sends the class of a cycle `c`
-to the class of its image `TauCeti.HeegaardRegionSystem.stabilizeChainEquiv (ZMod 2)[X] r₀ c`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.knotMinusHomologyStabilizeEquiv` sends the class of a cycle
+{lean}`c` to the class of its image
+{lean}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv H (ZMod 2)[X] r₀ c`. -/
 @[simp]
 theorem knotMinusHomologyStabilizeEquiv_mk
     (hd : H.knotMinusDifferential χ w z ∘ₗ H.knotMinusDifferential χ w z = 0)
@@ -234,21 +242,21 @@ section Infinity
 variable (r₀ : Region)
 
 /-- The identification of the chain groups of the full infinity knot complex of the original
-diagram with those of the stabilized diagram, sending the cell `[x, i, j]` to the cell
-`[x ∪ {x₀}, i, j]`. -/
+diagram with those of the stabilized diagram, sending the cell $`[x, i, j]` to the cell
+$`[x \cup \{x_0\}, i, j]`. -/
 noncomputable def stabilizeKnotInfinityChainEquiv :
     (H.Generator × ℤ × ℤ →₀ ZMod 2) ≃ₗ[ZMod 2] ((H.stabilize r₀).Generator × ℤ × ℤ →₀ ZMod 2) :=
   Finsupp.domLCongr ((H.stabilizeGeneratorEquiv r₀).prodCongr (Equiv.refl _))
 
-/-- The identification sends the cell `[x, i, j]` to the cell `[x ∪ {x₀}, i, j]`. -/
+/-- The identification sends the cell $`[x, i, j]` to the cell $`[x \cup \{x_0\}, i, j]`. -/
 @[simp]
 theorem stabilizeKnotInfinityChainEquiv_single (x : H.Generator) (i j : ℤ) (a : ZMod 2) :
     H.stabilizeKnotInfinityChainEquiv r₀ (Finsupp.single (x, i, j) a) =
       Finsupp.single (H.stabilizeGenerator r₀ x, i, j) a := by
   simp [stabilizeKnotInfinityChainEquiv]
 
-/-- The coefficient of the cell `[x ∪ {x₀}, i, j]` in the image of a chain is that of the cell
-`[x, i, j]`. -/
+/-- The coefficient of the cell $`[x \cup \{x_0\}, i, j]` in the image of a chain is that of the
+cell $`[x, i, j]`. -/
 @[simp]
 theorem stabilizeKnotInfinityChainEquiv_apply_stabilizeGenerator
     (c : H.Generator × ℤ × ℤ →₀ ZMod 2) (x : H.Generator) (i j : ℤ) :
@@ -256,8 +264,8 @@ theorem stabilizeKnotInfinityChainEquiv_apply_stabilizeGenerator
   simp [stabilizeKnotInfinityChainEquiv, Finsupp.domLCongr_apply, Finsupp.equivMapDomain_apply,
     ← stabilizeGeneratorEquiv_apply]
 
-/-- The coefficient of the cell `[x, i, j]` in the preimage of a chain is that of the cell
-`[x ∪ {x₀}, i, j]`. -/
+/-- The coefficient of the cell $`[x, i, j]` in the preimage of a chain is that of the cell
+$`[x \cup \{x_0\}, i, j]`. -/
 @[simp]
 theorem stabilizeKnotInfinityChainEquiv_symm_apply
     (c : (H.stabilize r₀).Generator × ℤ × ℤ →₀ ZMod 2) (x : H.Generator) (i j : ℤ) :
@@ -265,8 +273,9 @@ theorem stabilizeKnotInfinityChainEquiv_symm_apply
       c (H.stabilizeGenerator r₀ x, i, j) := by
   rw [← stabilizeKnotInfinityChainEquiv_apply_stabilizeGenerator, LinearEquiv.apply_symm_apply]
 
-/-- Placing the chains of the knot complex over `𝔽₂[U, V]` at a level `(i, j)` commutes with the
-identifications by stabilization of the knot complex and of the full infinity knot complex. -/
+/-- Placing the chains of the knot complex over $`\mathbb{F}_2[U, V]` at a level $`(i, j)` commutes
+with the identifications by stabilization of the knot complex and of the full infinity knot complex.
+-/
 theorem knotInfinityLift_stabilizeChainEquiv (i j : ℤ)
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
     (H.stabilize r₀).knotInfinityLift i j
@@ -285,8 +294,8 @@ theorem knotInfinityLift_stabilizeChainEquiv (i j : ℤ)
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {χ : Region → ℤ} {w z : Basepoint}
 
 /-- Stabilization does not change the full infinity knot complex: under
-`TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv` the infinity knot differential of
-the stabilized diagram is that of the original diagram. -/
+{name}`TauCeti.HeegaardRegionSystem.stabilizeKnotInfinityChainEquiv` the infinity knot differential
+of the stabilized diagram is that of the original diagram. -/
 theorem knotInfinityDifferential_comp_stabilizeKnotInfinityChainEquiv :
     (H.stabilize r₀).knotInfinityDifferential (stabilizeEuler χ r₀) w z ∘ₗ
         (H.stabilizeKnotInfinityChainEquiv r₀).toLinearMap =
@@ -318,8 +327,9 @@ theorem periodicAlexanderValues_stabilize :
     betaBoundary_stabilize, alphaArcBoundary_stabilize_sumElim, betaArcBoundary_stabilize_sumElim,
     funext_iff, Sum.forall, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, forall_const, and_true]
 
-/-- Modulo the periodic Alexander values, the relative Alexander grading of `x ∪ {x₀}` and
-`y ∪ {x₀}` in the stabilized diagram is that of `x` and `y` in the original diagram. -/
+/-- Modulo the periodic Alexander values, the relative Alexander grading of $`x \cup \{x_0\}` and
+$`y \cup \{x_0\}` in the stabilized diagram is that of {lean}`x` and {lean}`y` in the original
+diagram. -/
 theorem coe_relativeAlexanderGrading_stabilize (x y : H.Generator) :
     ((H.stabilize r₀).relativeAlexanderGrading w z (H.stabilizeGenerator r₀ x)
         (H.stabilizeGenerator r₀ y) : ℤ ⧸ H.periodicAlexanderValues w z) =
@@ -335,8 +345,9 @@ theorem coe_relativeAlexanderGrading_stabilize (x y : H.Generator) :
       relativeAlexanderGrading_of_forall_not_isDomainBetween fun D hD =>
         h D (H.isDomainBetween_stabilize_iff.mp hD)]
 
-/-- When the periodic Alexander values vanish, the relative Alexander grading of `x ∪ {x₀}` and
-`y ∪ {x₀}` in the stabilized diagram is that of `x` and `y` in the original diagram. -/
+/-- When the periodic Alexander values vanish, the relative Alexander grading of $`x \cup \{x_0\}`
+and $`y \cup \{x_0\}` in the stabilized diagram is that of {lean}`x` and {lean}`y` in the original
+diagram. -/
 theorem relativeAlexanderGrading_stabilize (hA : H.periodicAlexanderValues w z = ⊥)
     (x y : H.Generator) :
     (H.stabilize r₀).relativeAlexanderGrading w z (H.stabilizeGenerator r₀ x)
@@ -347,9 +358,10 @@ theorem relativeAlexanderGrading_stabilize (hA : H.periodicAlexanderValues w z =
 
 variable {H} [Fintype Point] [DecidableEq Region] [Fintype Region]
 
-/-- **The knot gradings of the stabilized diagram.** Gradings `M'` and `A'` of the generators of
-the stabilized diagram form a knot grading exactly when `x ↦ M'(x ∪ {x₀})` and
-`x ↦ A'(x ∪ {x₀})` form a knot grading of the original diagram. -/
+/-- *The knot gradings of the stabilized diagram.* Gradings {lean}`M'` and {lean}`A'` of the
+generators of the stabilized diagram form a knot grading exactly when
+$`x \mapsto M'(x \cup \{x_0\})` and $`x \mapsto A'(x \cup \{x_0\})` form a knot grading of the
+original diagram. -/
 theorem isKnotGrading_stabilize_iff {M' A' : (H.stabilize r₀).Generator → ℤ} :
     (H.stabilize r₀).IsKnotGrading (stabilizeEuler χ r₀) w z M' A' ↔
       H.IsKnotGrading χ w z (fun x => M' (H.stabilizeGenerator r₀ x))
@@ -369,8 +381,10 @@ theorem isKnotGrading_stabilize_iff {M' A' : (H.stabilize r₀).Generator → �
     rw [stabilize_basepoint]
     exact h.alexander_sub_alexander (H.isDomainBetween_stabilize_iff.mp hD)
 
-/-- **Knot gradings after stabilization.** If `M` and `A` form a knot grading of a diagram, then
-`x ∪ {x₀} ↦ M(x)` and `x ∪ {x₀} ↦ A(x)` form a knot grading of the stabilized diagram. -/
+/-- *Knot gradings after stabilization.* If {lean}`M` and {lean}`A` form a knot grading of a
+diagram, then $`x \cup \{x_0\} \mapsto M(x)` and $`x \cup \{x_0\} \mapsto A(x)` form a knot grading
+of the stabilized diagram.
+-/
 theorem IsKnotGrading.stabilize {M A : H.Generator → ℤ} (h : H.IsKnotGrading χ w z M A) :
     (H.stabilize r₀).IsKnotGrading (stabilizeEuler χ r₀) w z
       (M ∘ (H.stabilizeGeneratorEquiv r₀).symm) (A ∘ (H.stabilizeGeneratorEquiv r₀).symm) :=
@@ -378,9 +392,9 @@ theorem IsKnotGrading.stabilize {M A : H.Generator → ℤ} (h : H.IsKnotGrading
 
 omit [Fintype Point] [DecidableEq Region] [Fintype Region] in
 variable (H) in
-/-- **Stabilization does not change the graded Euler characteristic**: that of the stabilized
-diagram for gradings `M'` and `A'` is that of the original diagram for `x ↦ M'(x ∪ {x₀})` and
-`x ↦ A'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change the graded Euler characteristic*: that of the stabilized diagram
+for gradings {lean}`M'` and {lean}`A'` is that of the original diagram for
+$`x \mapsto M'(x \cup \{x_0\})` and $`x \mapsto A'(x \cup \{x_0\})`. -/
 theorem gradedEulerChar_stabilize (M' A' : (H.stabilize r₀).Generator → ℤ) :
     (H.stabilize r₀).gradedEulerChar M' A' =
       H.gradedEulerChar (fun x => M' (H.stabilizeGenerator r₀ x))
@@ -390,14 +404,14 @@ theorem gradedEulerChar_stabilize (M' A' : (H.stabilize r₀).Generator → ℤ)
 
 end Grading
 
-/-! ### The Alexander grading of `HFK⁻` and `τ` -/
+/-! ### The Alexander grading of $`\operatorname{HFK}^-` and $`\tau` -/
 
 section Tau
 
 variable (r₀ : Region) {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The identification of the chain groups of `CFK⁻` has Alexander degree zero**, when the
-original generators are graded by `x ↦ A'(x ∪ {x₀})`. -/
+/-- *The identification of the chain groups of $`\operatorname{CFK}^-` has Alexander degree zero*,
+when the original generators are graded by $`x \mapsto A'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_stabilizeChainEquiv_knotMinusAlexanderPiece
     (A' : (H.stabilize r₀).Generator → ℤ) :
     LinearMap.IsHomogeneous (H.stabilizeChainEquiv (ZMod 2)[X] r₀).toLinearMap
@@ -420,8 +434,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] {H}
 
 include h'
 
-/-- **The identification of `HFK⁻` by stabilization has Alexander degree zero**, when the original
-generators are graded by `x ↦ M'(x ∪ {x₀})` and `x ↦ A'(x ∪ {x₀})`. -/
+/-- *The identification of $`\operatorname{HFK}^-` by stabilization has Alexander degree zero*, when
+the original generators are graded by $`x \mapsto M'(x \cup \{x_0\})` and
+$`x \mapsto A'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_knotMinusHomologyStabilizeEquiv :
     LinearMap.IsHomogeneous (H.knotMinusHomologyStabilizeEquiv r₀ hd).toLinearMap
       (((isKnotGrading_stabilize_iff r₀).mp h').knotMinusHomologyAlexanderGrading hd).piece
@@ -434,9 +449,9 @@ theorem isHomogeneous_knotMinusHomologyStabilizeEquiv :
     (by simpa only [knotMinusAlexanderGrading_piece] using
       H.isHomogeneous_stabilizeChainEquiv_knotMinusAlexanderPiece r₀ A')
 
-/-- **Stabilization does not change `τ`**: the invariant `τ` of the stabilized diagram for a knot
-grading `(M', A')` is that of the original diagram for the knot grading `x ↦ M'(x ∪ {x₀})`,
-`x ↦ A'(x ∪ {x₀})`. -/
+/-- *Stabilization does not change $`\tau`*: the invariant $`\tau` of the stabilized diagram for a
+knot grading $`(M', A')` is that of the original diagram for the knot grading
+$`x \mapsto M'(x \cup \{x_0\})`, $`x \mapsto A'(x \cup \{x_0\})`. -/
 theorem tau_stabilize :
     h'.tau (H.knotMinusDifferential_stabilize_comp_self_eq_zero r₀ hd) =
       ((isKnotGrading_stabilize_iff r₀).mp h').tau hd := by

@@ -15,107 +15,118 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of domains in bordered Heegaard diagrams
 
 The bordered invariants of Lipshitz, Ozsváth and Thurston are graded by the nonabelian group
-`G'(4k)` of the strands algebra, through a grading of domains. In Tau Ceti `G'(n)` is the
-subgroup `TauCeti.StrandGradingGroup.gPrime` of the ambient central extension
-`TauCeti.StrandGradingGroup (Fin n)`; the grading `g'` below is defined in this ambient group,
-and the grading of every domain connecting two generators lies in `G'(n)`. For a domain `B`
-connecting the generator `x` to the generator `y` of a bordered Heegaard diagram,
+$`G'(4k)` of the strands algebra, through a grading of domains. In Tau Ceti $`G'(n)` is the subgroup
+{name}`TauCeti.StrandGradingGroup.gPrime` of the ambient central extension
+{forward_lean}`TauCeti.StrandGradingGroup (Fin n)`; the grading $`g'` below is defined in this
+ambient group, and the grading of every domain connecting two generators lies in $`G'(n)`. For a
+domain $`B` connecting the generator $`x` to the generator $`y` of a bordered Heegaard diagram,
 
-  `g'(B) = (-e(B) - n_x(B) - n_y(B), ∂^∂ B)`,
+  $`g'(B) = (-e(B) - n_x(B) - n_y(B), \partial^\partial B)`,
 
-where `e(B)` is the Euler measure of `B`, `n_x(B)` and `n_y(B)` are its point measures at the two
-generators, and `∂^∂ B` is the part of its boundary along `∂Σ`, recorded by its border class
-(`TauCeti.BorderedHeegaardRegionSystem.borderClass`). This file defines these quantities for the
-incidence data `TauCeti.BorderedHeegaardRegionSystem` and proves that `g'` is multiplicative under
-juxtaposition of domains, `g'(B₁ * B₂) = g'(B₁) g'(B₂)`
-(`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_add`). This is the input for
-the grading sets of the type `A` module and the type `D` structure of the diagram: the images of
-the periodic domains at a generator `x₀` form a subgroup `P(x₀)`
-(`TauCeti.BorderedHeegaardRegionSystem.periodicGradings`), and the grading of a generator `x` is
-the coset `P(x₀) g'(B)` for any domain `B` from `x₀` to `x` with basepoint multiplicity zero,
-which does not depend on the choice of `B`
-(`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.rightRel_domainGrading`). These cosets lie
-in `G'(n)`: the grading of a domain does
-(`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_mem_gPrime`), so `P(x₀)` is a
-subgroup of `G'(n)` (`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_le_gPrime`).
+where $`e(B)` is the Euler measure of $`B`, $`n_x(B)` and $`n_y(B)` are its point measures at the
+two generators, and $`\partial^\partial B` is the part of its boundary along $`\partial\Sigma`,
+recorded by its border class ({name}`TauCeti.BorderedHeegaardRegionSystem.borderClass`). This file
+defines these quantities for the incidence data {name}`TauCeti.BorderedHeegaardRegionSystem` and
+proves that $`g'` is multiplicative under juxtaposition of domains,
+$`g'(B_1 * B_2) = g'(B_1) g'(B_2)`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_add`). This is the
+input for the grading sets of the type $`A` module and the type $`D` structure of the diagram: the
+images of the periodic domains at a generator $`x_0` form a subgroup $`P(x_0)`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings`), and the grading of a generator
+$`x` is the coset $`P(x_0) g'(B)` for any domain $`B` from $`x_0` to $`x` with basepoint
+multiplicity zero, which does not depend on the choice of $`B`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.rightRel_domainGrading`). These
+cosets lie in $`G'(n)`: the grading of a domain does
+({forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_mem_gPrime`), so
+$`P(x_0)` is a subgroup of $`G'(n)`
+({forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_le_gPrime`).
 
-The point measure `n_p(B)` at an intersection point `p` is the average multiplicity of `B` at the
-four corners at `p`, as for closed diagrams (`TauCeti.HeegaardRegionSystem.pointMeasure`). The
-regions along the boundary have further corners, where the `α`-arcs meet `∂Σ` at a right angle:
-each end `i` of an arc is a corner of the regions beside the two intervals of `∂Σ` at `i`. With
-every corner contributing one quarter, the Euler measure of a region `R` with `k` corners is
-`χ(R) - k / 4`, the Euler characteristics `χ(R)` being an explicit argument as they are not
-determined by the incidence data.
+The point measure $`n_p(B)` at an intersection point $`p` is the average multiplicity of $`B` at the
+four corners at $`p`, as for closed diagrams
+({name (scope := "TauCeti.LowDimTopology.Heegaard.MaslovIndex")}`TauCeti.HeegaardRegionSystem.pointMeasure`).
+The regions along the boundary have further corners, where the $`\alpha`-arcs meet $`\partial\Sigma`
+at a right angle: each end $`i` of an arc is a corner of the regions beside the two intervals of
+$`\partial\Sigma` at $`i`. With every corner contributing one quarter, the Euler measure of a region
+$`R` with $`k` corners is $`\chi(R) - k / 4`, the Euler characteristics $`\chi(R)` being an explicit
+argument as they are not determined by the incidence data.
 
-Multiplicativity rests on a bordered form of the reciprocity of point measures. For two domains
-`D` and `E`, pairing `∂(∂D ∩ α)` with the point measures of `E` and `∂(∂E ∩ β)` with the point
-measures of `D` no longer gives opposite values: summation by parts along an `α`-arc leaves a
-contribution at its two ends, and in total the two pairings add up to `∑ᵢ (∂^∂ D)(i) m_E(i)`, where
-`m_E(i)` is the multiplicity of `E` at the boundary point `i`, the average of its multiplicities
-at the two adjacent intervals. When `E` has basepoint multiplicity `n_z(E)`, this multiplicity is
-`n_z(E) + m(∂^∂ E, i)` (`TauCeti.StrandGradingGroup.pointMultiplicity`), and since `∂^∂ D` has
-total sum zero the boundary contribution is the linking `L(∂^∂ D, ∂^∂ E)` of
-`TauCeti.StrandGradingGroup.linking`. For `D` from `x` to `y` and `E` from `y` to `w` this gives
+Multiplicativity rests on a bordered form of the reciprocity of point measures. For two domains $`D`
+and $`E`, pairing $`\partial(\partial D \cap \alpha)` with the point measures of $`E` and
+$`\partial(\partial E \cap \beta)` with the point measures of $`D` no longer gives opposite values:
+summation by parts along an $`\alpha`-arc leaves a contribution at its two ends, and in total the
+two pairings add up to $`\sum_i (\partial^\partial D)(i) m_E(i)`, where $`m_E(i)` is the
+multiplicity of $`E` at the boundary point $`i`, the average of its multiplicities at the two
+adjacent intervals. When $`E` has basepoint multiplicity $`n_z(E)`, this multiplicity is
+$`n_z(E) + m(\partial^\partial E, i)` ({name}`TauCeti.StrandGradingGroup.pointMultiplicity`), and
+since $`\partial^\partial D` has total sum zero the boundary contribution is the linking
+$`L(\partial^\partial D, \partial^\partial E)` of {name}`TauCeti.StrandGradingGroup.linking`. For
+$`D` from $`x` to $`y` and $`E` from $`y` to $`w` this gives
 
-  `n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(∂^∂ D, ∂^∂ E)`,
+  $`n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(\partial^\partial D, \partial^\partial E)`,
 
-which is exactly the correction term `L` in the product of `TauCeti.StrandGradingGroup`.
+which is exactly the correction term $`L` in the product of {name}`TauCeti.StrandGradingGroup`.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.pointMeasure`: the point measure `n_p(D)`.
-* `TauCeti.BorderedHeegaardRegionSystem.generatorPointMeasure`: the point measure `n_x(D)` of a
-  generator.
-* `TauCeti.BorderedHeegaardRegionSystem.borderPointMultiplicity`: the multiplicity of a domain at
-  a point of the boundary.
-* `TauCeti.BorderedHeegaardRegionSystem.cornerCount`: the number of corners of a region, at the
-  intersection points and at the ends of the arcs.
-* `TauCeti.BorderedHeegaardRegionSystem.eulerMeasure`: the Euler measure `e(D)`.
-* `TauCeti.BorderedHeegaardRegionSystem.domainGrading`: the grading
-  `g'(D) = (-e(D) - n_x(D) - n_y(D), ∂^∂ D)`.
-* `TauCeti.BorderedHeegaardRegionSystem.periodicGrading`,
-  `TauCeti.BorderedHeegaardRegionSystem.periodicGradings`: the grading of periodic domains at a
-  generator, as a homomorphism, and its image `P(x)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.pointMeasure`: the point measure $`n_p(D)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.generatorPointMeasure`: the point measure $`n_x(D)`
+  of a generator.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.borderPointMultiplicity`: the multiplicity of a
+  domain at a point of the boundary.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.cornerCount`: the number of corners of a region, at
+  the intersection points and at the ends of the arcs.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.eulerMeasure`: the Euler measure $`e(D)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading`: the grading
+  $`g'(D) = (-e(D) - n_x(D) - n_y(D), \partial^\partial D)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGrading`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings`: the grading of periodic domains
+  at a generator, as a homomorphism, and its image $`P(x)`.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.borderPointMultiplicity_eq_add_pointMultiplicity`: the
-  multiplicity at a boundary point is the basepoint multiplicity plus the multiplicity of the
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.borderPointMultiplicity_eq_add_pointMultiplicity`:
+  the multiplicity at a boundary point is the basepoint multiplicity plus the multiplicity of the
   border class.
-* `TauCeti.BorderedHeegaardRegionSystem.eulerMeasure_eq_sub_sum_pointMeasure`: the Euler measure
-  is `∑ χ(R) D(R) - ∑ₚ n_p(D) - ∑ᵢ m_D(i) / 2`.
-* `sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure`: the bordered
-  reciprocity of point measures, and its form
-  `sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_linking`
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.eulerMeasure_eq_sub_sum_pointMeasure`: the Euler
+  measure is $`\sum \chi(R) D(R) - \sum_p n_p(D) - \sum_i m_D(i) / 2`.
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure)}`sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure`:
+  the bordered reciprocity of point measures, and its form
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_linking)}`sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_linking`
   with the linking of the border classes.
-* `IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure`, in the namespace
-  `TauCeti.BorderedHeegaardRegionSystem`: `n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(∂^∂ D, ∂^∂ E)`.
-* `TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_add`: the grading is
+* {forward (full := TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure)}`IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure`,
+  in the namespace {name}`TauCeti.BorderedHeegaardRegionSystem`:
+  $`n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(\partial^\partial D, \partial^\partial E)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_add`: the grading is
   multiplicative under juxtaposition, and
-  `TauCeti.BorderedHeegaardRegionSystem.domainGrading_neg`: reversing a domain inverts its grading.
-* `TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.periodicGradings_eq`: a domain `D` from
-  `x` to `y` conjugates `P(x)` into `P(y)`, `P(y) = g'(D)⁻¹ P(x) g'(D)`.
-* `TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.rightRel_domainGrading`: two domains from
-  `x₀` to `x` with the same basepoint multiplicity have gradings in the same coset of `P(x₀)`.
-* `TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_mem_gPrime`: the grading
-  of a domain lies in `G'(n)`, its Maslov component being congruent modulo one to a quarter of the
-  number of points at which `∂^∂ D` is odd. This is the bordered counterpart of the integrality of
-  the Maslov index of a domain in a closed diagram, and
-  `TauCeti.BorderedHeegaardRegionSystem.periodicGradings_le_gPrime`: `P(x)` is a subgroup of
-  `G'(n)`.
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading_neg`: reversing a domain inverts its
+  grading.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.periodicGradings_eq`: a domain $`D`
+  from $`x` to $`y` conjugates $`P(x)` into $`P(y)`, $`P(y) = g'(D)^{-1} P(x) g'(D)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.rightRel_domainGrading`: two
+  domains from $`x_0` to $`x` with the same basepoint multiplicity have gradings in the same coset
+  of $`P(x_0)`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsDomainBetween.domainGrading_mem_gPrime`: the
+  grading of a domain lies in $`G'(n)`, its Maslov component being congruent modulo one to a quarter
+  of the number of points at which $`\partial^\partial D` is odd. This is the bordered counterpart
+  of the integrality of the Maslov index of a domain in a closed diagram, and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_le_gPrime`: $`P(x)` is a subgroup
+  of $`G'(n)`.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 10:
-  the grading `g'` of domains, its multiplicativity, and the grading sets of the bordered
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 10:
+  the grading $`g'` of domains, its multiplicativity, and the grading sets of the bordered
   invariants as cosets of the gradings of periodic domains.
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Topol. **4** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Topol. *4* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), for the combinatorial proof of the
   reciprocity of point measures in closed diagrams.
 -/
@@ -139,9 +150,9 @@ variable {g n : ℕ} {Arc : Type u} {AlphaCircle : Type v} {Point : Type w} {Reg
 
 section PointMeasure
 
-/-- The four regions with a corner at the intersection point `p`, with repetition: the regions
-to the left and to the right of the `α`-segment ending at `p`, then those of the `α`-segment
-starting at `p`. -/
+/-- The four regions with a corner at the intersection point {lean}`p`, with repetition: the regions
+to the left and to the right of the $`\alpha`-segment ending at {lean}`p`, then those of the
+$`\alpha`-segment starting at {lean}`p`. -/
 def cornerRegion (p : Point) : Fin 4 → Region :=
   ![H.alphaLeft (H.alphaNext.symm (.inl p)), H.alphaRight (H.alphaNext.symm (.inl p)),
     H.alphaLeft (.inl p), H.alphaRight (.inl p)]
@@ -152,8 +163,8 @@ theorem cornerRegion_eq (p : Point) :
         H.alphaLeft (.inl p), H.alphaRight (.inl p)] :=
   (rfl)
 
-/-- The two regions with a corner at the end `i` of an `α`-arc on the boundary: the regions
-beside the intervals of `∂Σ` below and above `i`. -/
+/-- The two regions with a corner at the end {lean}`i` of an $`\alpha`-arc on the boundary: the
+regions beside the intervals of $`\partial\Sigma` below and above {lean}`i`. -/
 def borderCornerRegion (i : Fin n) : Fin 2 → Region :=
   ![H.borderRegion i.castSucc, H.borderRegion i.succ]
 
@@ -166,9 +177,9 @@ theorem borderCornerRegion_zero (i : Fin n) :
 theorem borderCornerRegion_one (i : Fin n) : H.borderCornerRegion i 1 = H.borderRegion i.succ :=
   (rfl)
 
-/-- The point measure `n_p(D)`: the average multiplicity of the domain `D` at the four corners
-at the intersection point `p`, read along the `α`-segments ending and starting at `p`
-(`TauCeti.HeegaardRegionSystem.crossingPointMeasure`). -/
+/-- The point measure $`n_p(D)`: the average multiplicity of the domain $`D` at the four corners
+at the intersection point $`p`, read along the $`\alpha`-segments ending and starting at $`p`
+({name}`TauCeti.HeegaardRegionSystem.crossingPointMeasure`). -/
 def pointMeasure : (Region → ℤ) →+ Point → ℚ :=
   HeegaardRegionSystem.crossingPointMeasure H.alphaNext H.alphaLeft H.alphaRight Sum.inl
 
@@ -187,9 +198,9 @@ theorem pointMeasure_apply_eq_sum (D : Region → ℤ) (p : Point) :
   rw [pointMeasure_apply, cornerRegion_eq, Fin.sum_univ_four]
   rfl
 
-/-- The four corners at a crossing are also the regions on the two sides of the `β`-segment
-ending there and of the `β`-segment starting there, so the point measure can be read off along
-`β`. -/
+/-- The four corners at a crossing are also the regions on the two sides of the $`\beta`-segment
+ending there and of the $`\beta`-segment starting there, so the point measure can be read off along
+$`\beta`. -/
 theorem pointMeasure_apply_beta (D : Region → ℤ) (p : Point) :
     H.pointMeasure D p =
       ((D (H.betaLeft (H.betaNext.symm p)) : ℚ) + D (H.betaRight (H.betaNext.symm p)) +
@@ -199,8 +210,8 @@ theorem pointMeasure_apply_beta (D : Region → ℤ) (p : Point) :
   norm_cast
   linear_combination (H.crossingCompatible p).corner_sum_eq D
 
-/-- The point measure `n_x(D) = ∑ᵢ n_{xᵢ}(D)` of a domain `D` at a generator `x`
-(`TauCeti.HeegaardRegionSystem.sumPointMeasure`). -/
+/-- The point measure $`n_x(D) = \sum_i n_{x_i}(D)` of a domain $`D` at a generator {lean}`x`
+({name}`TauCeti.HeegaardRegionSystem.sumPointMeasure`). -/
 def generatorPointMeasure (x : H.Generator) : (Region → ℤ) →+ ℚ :=
   HeegaardRegionSystem.sumPointMeasure H.pointMeasure x.point
 
@@ -209,15 +220,15 @@ theorem generatorPointMeasure_apply (x : H.Generator) (D : Region → ℤ) :
     H.generatorPointMeasure x D = ∑ j, H.pointMeasure D (x.point j) :=
   HeegaardRegionSystem.sumPointMeasure_apply _ _ D
 
-/-- The point measure of a generator is the pairing of its `0`-chain with the point measures. -/
+/-- The point measure of a generator is the pairing of its $`0`-chain with the point measures. -/
 theorem generatorPointMeasure_eq_sum_generatorChain [Fintype Point] (x : H.Generator)
     (D : Region → ℤ) :
     H.generatorPointMeasure x D = ∑ q, (H.generatorChain x q : ℚ) * H.pointMeasure D q := by
   rw [generatorPointMeasure_apply]
   exact (H.sum_generatorChain_mul x (H.pointMeasure D)).symm
 
-/-- The multiplicity `m_D(i)` of a domain at the point `i` of the boundary: the average of its
-multiplicities at the two intervals of `∂Σ` on either side of `i`. -/
+/-- The multiplicity $`m_D(i)` of a domain at the point $`i` of the boundary: the average of its
+multiplicities at the two intervals of $`\partial\Sigma` on either side of $`i`. -/
 def borderPointMultiplicity : (Region → ℤ) →+ Fin n → ℚ where
   toFun D i := ((D (H.borderRegion i.castSucc) : ℚ) + D (H.borderRegion i.succ)) / 2
   map_zero' := by ext; simp
@@ -229,9 +240,9 @@ theorem borderPointMultiplicity_apply (D : Region → ℤ) (i : Fin n) :
       ((D (H.borderRegion i.castSucc) : ℚ) + D (H.borderRegion i.succ)) / 2 :=
   (rfl)
 
-/-- **The multiplicity at a boundary point and the border class.** The multiplicity of a domain
-at the boundary point `i` is its basepoint multiplicity plus the multiplicity `m(∂^∂ D, i)` of the
-class of `∂^∂ D` at `i`. -/
+/-- *The multiplicity at a boundary point and the border class.* The multiplicity of a domain at the
+boundary point {lean}`i` is its basepoint multiplicity plus the multiplicity
+$`m(\partial^\partial D, i)` of the class of $`\partial^\partial D` at {lean}`i`. -/
 theorem borderPointMultiplicity_eq_add_pointMultiplicity (D : Region → ℤ) (i : Fin n) :
     H.borderPointMultiplicity D i =
       D (H.borderRegion 0) + StrandGradingGroup.pointMultiplicity i (H.borderClass D) := by
@@ -243,9 +254,9 @@ theorem borderPointMultiplicity_eq_add_pointMultiplicity (D : Region → ℤ) (i
   push_cast
   ring
 
-/-- The multiplicities of a domain at the points of the boundary add up to its multiplicities at
-the intervals `i < n` of `∂Σ - z`: every other interval lies beside two boundary points, and the
-two outer intervals `0` and `n` both lie in the region of the basepoint. -/
+/-- The multiplicities of a domain at the points of the boundary add up to its multiplicities at the
+intervals $`i < n` of $`\partial\Sigma - z`: every other interval lies beside two boundary points,
+and the two outer intervals $`0` and {lean}`n` both lie in the region of the basepoint. -/
 theorem sum_borderPointMultiplicity (D : Region → ℤ) :
     ∑ i, H.borderPointMultiplicity D i = ∑ i : Fin n, (D (H.borderRegion i.castSucc) : ℚ) := by
   -- The border class sums to zero, so the intervals above the points carry the same total
@@ -264,8 +275,8 @@ end PointMeasure
 
 section Reciprocity
 
-/-- The corner sum of `E` at a node of the `α`-curves, divided by four: the point measure at an
-intersection point, and at the boundary node of an arc the corners at its two ends. -/
+/-- The corner sum of {lean}`E` at a node of the $`\alpha`-curves, divided by four: the point
+measure at an intersection point, and at the boundary node of an arc the corners at its two ends. -/
 private def nodeMeasure (E : Region → ℤ) (v : Point ⊕ Arc) : ℚ :=
   ((E (H.alphaLeft (H.alphaNext.symm v)) + E (H.alphaRight (H.alphaNext.symm v)) +
     (E (H.alphaLeft v) + E (H.alphaRight v)) : ℤ) : ℚ) / 4
@@ -290,11 +301,12 @@ private theorem boundary_term_eq (D E : Region → ℤ) (a : Arc) :
 
 variable [Fintype Point]
 
-/-- **Reciprocity of point measures in a bordered diagram.** For any two domains `D` and `E`,
-pairing `∂(∂D ∩ α)` with the point measures of `E` and `∂(∂E ∩ β)` with those of `D` adds up to
-the border class of `D` paired with the multiplicities of `E` at the boundary points. In a closed
-diagram the two pairings cancel; here summation by parts along each `α`-arc leaves a contribution
-at its two ends. -/
+/-- *Reciprocity of point measures in a bordered diagram.* For any two domains {lean}`D` and
+{lean}`E`, pairing $`\partial(\partial D \cap \alpha)` with the point measures of {lean}`E` and
+$`\partial(\partial E \cap \beta)` with those of {lean}`D` adds up to the border class of {lean}`D`
+paired with the multiplicities of {lean}`E` at the boundary points. In a closed diagram the two
+pairings cancel; here summation by parts along each $`\alpha`-arc leaves a contribution at its two
+ends. -/
 theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure
     (D E : Region → ℤ) :
     ∑ q, (H.alphaArcBoundary (H.alphaBoundary D) (.inl q) : ℚ) * H.pointMeasure E q +
@@ -330,9 +342,10 @@ theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointM
   rw [hends fun i => (H.borderClass D i : ℚ) * H.borderPointMultiplicity E i] at hbd
   linear_combination hα + hβ + hcross / 4 + hbd
 
-/-- **Reciprocity of point measures and the linking form.** For any two domains `D` and `E`,
-pairing `∂(∂D ∩ α)` with the point measures of `E` and `∂(∂E ∩ β)` with those of `D` adds up to
-the linking `L(∂^∂ D, ∂^∂ E)` of their border classes. -/
+/-- *Reciprocity of point measures and the linking form.* For any two domains {lean}`D` and
+{lean}`E`, pairing $`\partial(\partial D \cap \alpha)` with the point measures of {lean}`E` and
+$`\partial(\partial E \cap \beta)` with those of {lean}`D` adds up to the linking
+$`L(\partial^\partial D, \partial^\partial E)` of their border classes. -/
 theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_linking
     (D E : Region → ℤ) :
     ∑ q, (H.alphaArcBoundary (H.alphaBoundary D) (.inl q) : ℚ) * H.pointMeasure E q +
@@ -347,9 +360,10 @@ theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointM
 variable {H} {x y w : H.Generator} {D E : Region → ℤ}
 
 omit [Fintype Point] in
-/-- **The point measures of juxtaposable domains.** When `D` connects `x` to `y` and `E`
-connects `y` to `w`, `n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(∂^∂ D, ∂^∂ E)`. In a closed diagram
-the linking term is absent. -/
+/-- *The point measures of juxtaposable domains.* When {lean}`D` connects {lean}`x` to {lean}`y` and
+{lean}`E` connects {lean}`y` to {lean}`w`,
+$`n_x(E) + n_w(D) = n_y(D) + n_y(E) - L(\partial^\partial D, \partial^\partial E)`. In a closed
+diagram the linking term is absent. -/
 theorem IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure [Finite Point]
     (hD : H.IsDomainBetween x y D) (hE : H.IsDomainBetween y w E) :
     H.generatorPointMeasure x E + H.generatorPointMeasure w D =
@@ -372,7 +386,7 @@ section EulerMeasure
 
 variable [Fintype Point] [DecidableEq Region]
 
-/-- The number of corners of the region `r`: the corners at the intersection points, counted
+/-- The number of corners of the region {lean}`r`: the corners at the intersection points, counted
 with multiplicity over the four corners at each point, and the corners at the ends of the arcs on
 the boundary, two at each end. -/
 def cornerCount (r : Region) : ℕ :=
@@ -386,9 +400,9 @@ theorem cornerCount_eq_card (r : Region) :
 
 variable [Fintype Region]
 
-/-- The Euler measure `e(D) = ∑ D(R) (χ(R) - k(R) / 4)` of a domain, where `χ(R)` is the Euler
-characteristic of the region `R`, supplied as `χ`, and `k(R)` is its number of corners, at the
-intersection points and at the ends of the arcs. -/
+/-- The Euler measure $`e(D) = \sum D(R) (\chi(R) - k(R) / 4)` of a domain, where $`\chi(R)` is the
+Euler characteristic of the region $`R`, supplied as {lean}`χ`, and $`k(R)` is its number of
+corners, at the intersection points and at the ends of the arcs. -/
 def eulerMeasure (χ : Region → ℤ) : (Region → ℤ) →+ ℚ where
   toFun D := ∑ r, (D r : ℚ) * (χ r - H.cornerCount r / 4)
   map_zero' := by simp
@@ -399,14 +413,14 @@ theorem eulerMeasure_apply (χ : Region → ℤ) (D : Region → ℤ) :
     H.eulerMeasure χ D = ∑ r, (D r : ℚ) * (χ r - H.cornerCount r / 4) :=
   (rfl)
 
-/-- The Euler measure of a single region `R` is `χ(R) - k(R) / 4`. -/
+/-- The Euler measure of a single region $`R` is $`\chi(R) - k(R) / 4`. -/
 theorem eulerMeasure_single (χ : Region → ℤ) (r : Region) :
     H.eulerMeasure χ (Pi.single r 1) = χ r - H.cornerCount r / 4 := by
   simp [Pi.single_apply]
 
-/-- Each corner contributes a quarter of the multiplicity at its region to the point measure at
-its vertex, so the Euler measure is `∑ χ(R) D(R) - ∑ₚ n_p(D) - ∑ᵢ m_D(i) / 2`, the two corners at
-the boundary point `i` contributing `m_D(i) / 2`. -/
+/-- Each corner contributes a quarter of the multiplicity at its region to the point measure at its
+vertex, so the Euler measure is $`\sum \chi(R) D(R) - \sum_p n_p(D) - \sum_i m_D(i) / 2`, the two
+corners at the boundary point $`i` contributing $`m_D(i) / 2`. -/
 theorem eulerMeasure_eq_sub_sum_pointMeasure (χ : Region → ℤ) (D : Region → ℤ) :
     H.eulerMeasure χ D = ∑ r, (χ r : ℚ) * D r - ∑ p, H.pointMeasure D p -
       (∑ i, H.borderPointMultiplicity D i) / 2 := by
@@ -444,9 +458,9 @@ section Grading
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
-/-- The grading `g'(D) = (-e(D) - n_x(D) - n_y(D), ∂^∂ D)` of a domain `D` from the generator
-`x` to the generator `y` in the grading group of the strands algebra, for the Euler
-characteristics `χ` of the regions. -/
+/-- The grading $`g'(D) = (-e(D) - n_x(D) - n_y(D), \partial^\partial D)` of a domain {lean}`D` from
+the generator {lean}`x` to the generator {lean}`y` in the grading group of the strands algebra, for
+the Euler characteristics {lean}`χ` of the regions. -/
 def domainGrading (χ : Region → ℤ) (x y : H.Generator) (D : Region → ℤ) :
     StrandGradingGroup (Fin n) :=
   .mk (-(H.eulerMeasure χ D + H.generatorPointMeasure x D + H.generatorPointMeasure y D))
@@ -463,7 +477,7 @@ theorem domainGrading_boundary (χ : Region → ℤ) (x y : H.Generator) (D : Re
     (H.domainGrading χ x y D).boundary = H.borderClass D :=
   StrandGradingGroup.mk_boundary _ _
 
-/-- The zero domain has grading `1`. -/
+/-- The zero domain has grading $`1`. -/
 @[simp]
 theorem domainGrading_zero (χ : Region → ℤ) (x : H.Generator) : H.domainGrading χ x x 0 = 1 := by
   ext <;> simp
@@ -481,8 +495,9 @@ theorem domainGrading_neg (χ : Region → ℤ) (x y : H.Generator) (D : Region 
 
 variable {H} {x y w : H.Generator} {D E : Region → ℤ}
 
-/-- **The grading of domains is multiplicative.** If `D` connects `x` to `y` and `E` connects
-`y` to `w`, then `g'(D + E) = g'(D) g'(E)` in the grading group of the strands algebra. -/
+/-- *The grading of domains is multiplicative.* If {lean}`D` connects {lean}`x` to {lean}`y` and
+{lean}`E` connects {lean}`y` to {lean}`w`, then $`g'(D + E) = g'(D) g'(E)` in the grading group of
+the strands algebra. -/
 theorem IsDomainBetween.domainGrading_add (χ : Region → ℤ) (hD : H.IsDomainBetween x y D)
     (hE : H.IsDomainBetween y w E) :
     H.domainGrading χ x w (D + E) = H.domainGrading χ x y D * H.domainGrading χ y w E := by
@@ -494,8 +509,8 @@ theorem IsDomainBetween.domainGrading_add (χ : Region → ℤ) (hD : H.IsDomain
   · simp only [domainGrading_boundary, StrandGradingGroup.mul_boundary, map_add]
 
 variable (H) in
-/-- The grading of the periodic domains at a generator `x`, as a homomorphism to the grading
-group: periodic domains connect `x` to itself, so their gradings multiply. -/
+/-- The grading of the periodic domains at a generator {lean}`x`, as a homomorphism to the grading
+group: periodic domains connect {lean}`x` to itself, so their gradings multiply. -/
 def periodicGrading (χ : Region → ℤ) (x : H.Generator) :
     Multiplicative H.periodicDomains →* StrandGradingGroup (Fin n) where
   toFun P := H.domainGrading χ x x (P.toAdd : Region → ℤ)
@@ -512,8 +527,8 @@ theorem periodicGrading_apply (χ : Region → ℤ) (x : H.Generator)
   (rfl)
 
 variable (H) in
-/-- The subgroup `P(x)` of the grading group formed by the gradings of the periodic domains at
-the generator `x`. -/
+/-- The subgroup $`P(x)` of the grading group formed by the gradings of the periodic domains at
+the generator {lean}`x`. -/
 def periodicGradings (χ : Region → ℤ) (x : H.Generator) : Subgroup (StrandGradingGroup (Fin n)) :=
   (H.periodicGrading χ x).range
 
@@ -523,9 +538,9 @@ theorem mem_periodicGradings_iff {χ : Region → ℤ} {x : H.Generator}
   simp only [periodicGradings, MonoidHom.mem_range, periodicGrading_apply]
   exact ⟨fun ⟨P, hP⟩ => ⟨_, P.toAdd.property, hP⟩, fun ⟨P, hP, h⟩ => ⟨.ofAdd ⟨P, hP⟩, h⟩⟩
 
-/-- **Changing the generator conjugates the periodic gradings.** For a domain `D` from `x` to
-`y`, the grading of a periodic domain at `y` is that at `x` conjugated by `g'(D)`, so
-`P(y) = g'(D)⁻¹ P(x) g'(D)`. -/
+/-- *Changing the generator conjugates the periodic gradings.* For a domain {lean}`D` from {lean}`x`
+to {lean}`y`, the grading of a periodic domain at {lean}`y` is that at {lean}`x` conjugated by
+$`g'(D)`, so $`P(y) = g'(D)^{-1} P(x) g'(D)`. -/
 theorem IsDomainBetween.periodicGradings_eq (χ : Region → ℤ) (hD : H.IsDomainBetween x y D) :
     H.periodicGradings χ y = MulAut.conj (H.domainGrading χ x y D)⁻¹ • H.periodicGradings χ x := by
   -- A periodic domain `P` at `y` is the juxtaposition `-D + P + D` through `x`.
@@ -544,10 +559,10 @@ theorem IsDomainBetween.periodicGradings_eq (χ : Region → ℤ) (hD : H.IsDoma
   · rintro ⟨P, hP, h⟩
     exact ⟨P, hP, by rw [hconj hP, h]; group⟩
 
-/-- **The relative grading is well defined.** Two domains from `x₀` to `x` with the same
-basepoint multiplicity have gradings in the same right coset of the periodic gradings `P(x₀)`, so
-the coset `P(x₀) g'(D)` does not depend on the domain `D` from `x₀` to `x` of a fixed basepoint
-multiplicity. -/
+/-- *The relative grading is well defined.* Two domains from $`x_0` to {lean}`x` with the same
+basepoint multiplicity have gradings in the same right coset of the periodic gradings $`P(x_0)`, so
+the coset $`P(x_0) g'(D)` does not depend on the domain {lean}`D` from $`x_0` to {lean}`x` of a
+fixed basepoint multiplicity. -/
 theorem IsDomainBetween.rightRel_domainGrading (χ : Region → ℤ) {D' : Region → ℤ}
     (hD : H.IsDomainBetween x y D) (hD' : H.IsDomainBetween x y D')
     (h₀ : D' (H.borderRegion 0) = D (H.borderRegion 0)) :
@@ -561,27 +576,28 @@ theorem IsDomainBetween.rightRel_domainGrading (χ : Region → ℤ) {D' : Regio
 
 end Grading
 
-/-! ### Membership in `G'(n)`
+/-! ### Membership in $`G'(n)`
 
-Write `N(p) = 4 n_p(D)` for the corner sum of `D` at the intersection point `p`, `A(p)` and `B(p)`
-for the coefficients of `∂D ∩ α` and `∂D ∩ β` on the segments starting at `p`, `δ = ∂^∂ D` for the
-border class and `M(i) = 2 m_D(i)` for the sum of the multiplicities beside the boundary point `i`.
-For a domain `D` from `x` to `y`, four times `-e(D) - n_x(D) - n_y(D) - ∑ᵢ δ(i) ^ 2 / 4` is, up to a
-multiple of four, `∑ₚ wₚ N(p) + ∑ᵢ M(i) - ∑ᵢ δ(i) ^ 2`, with weights `wₚ = 1` outside `x` and `y`,
-`-1` at their common points and `0` where they differ. As for closed diagrams,
-`N(p) ≡ 2 (A(p) + B(p))` modulo four where `wₚ ≠ 0`. Summation by parts along the curves, which
-gives the evenness of `∑ₚ wₚ (A(p) + B(p))` in a closed diagram, here leaves contributions at the
-ends of the `α`-arcs. Modulo four they cancel `∑ᵢ M(i) - ∑ᵢ δ(i) ^ 2`, because `δ` has total sum
-zero. -/
+Write $`N(p) = 4 n_p(D)` for the corner sum of $`D` at the intersection point $`p`, $`A(p)` and
+$`B(p)` for the coefficients of $`\partial D \cap \alpha` and $`\partial D \cap \beta` on the
+segments starting at $`p`, $`\delta = \partial^\partial D` for the border class and
+$`M(i) = 2 m_D(i)` for the sum of the multiplicities beside the boundary point $`i`. For a domain
+$`D` from $`x` to $`y`, four times $`-e(D) - n_x(D) - n_y(D) - \sum_i \delta(i)^2 / 4` is, up to a
+multiple of four, $`\sum_p w_p N(p) + \sum_i M(i) - \sum_i \delta(i)^2`, with weights $`w_p = 1`
+outside $`x` and $`y`, $`-1` at their common points and $`0` where they differ. As for closed
+diagrams, $`N(p) \equiv 2 (A(p) + B(p))` modulo four where $`w_p \ne 0`. Summation by parts along
+the curves, which gives the evenness of $`\sum_p w_p (A(p) + B(p))` in a closed diagram, here leaves
+contributions at the ends of the $`\alpha`-arcs. Modulo four they cancel
+$`\sum_i M(i) - \sum_i \delta(i)^2`, because $`\delta` has total sum zero. -/
 
 section GPrime
 
 variable [Fintype Point]
 
-/-- Summing the multiplicities at the corners at all the intersection points, read along `α` and
-along `β`: twice the sums of the multiplicities on the two sides of the `α`-segments and of the
-`β`-segments starting at intersection points differ by the multiplicities at the ends of the
-arcs. -/
+/-- Summing the multiplicities at the corners at all the intersection points, read along $`\alpha`
+and along $`\beta`: twice the sums of the multiplicities on the two sides of the $`\alpha`-segments
+and of the $`\beta`-segments starting at intersection points differ by the multiplicities at the
+ends of the arcs. -/
 private theorem two_mul_sum_alphaSides_add_sum_arcEnd [Fintype Arc] (D : Region → ℤ) :
     2 * ∑ p, (D (H.alphaLeft (.inl p)) + D (H.alphaRight (.inl p))) +
         ∑ a, (D (H.borderRegion (H.arcEnd (.inl a)).castSucc) +
@@ -623,9 +639,9 @@ private theorem even_sum_arcEnd_inr_sub_sq [Fintype Arc] (D : Region → ℤ) :
 
 variable {H} {x y : H.Generator} {D : Region → ℤ}
 
-/-- For a domain `D` from `x` to `y` and the weights `wₚ`, the weighted sum of four times the point
-measures of `D` is twice the weighted sum of the coefficients of `∂D ∩ α` and `∂D ∩ β`, modulo
-four. -/
+/-- For a domain {lean}`D` from {lean}`x` to {lean}`y` and the weights $`w_p`, the weighted sum of
+four times the point measures of {lean}`D` is twice the weighted sum of the coefficients of
+$`\partial D \cap \alpha` and $`\partial D \cap \beta`, modulo four. -/
 private theorem IsDomainBetween.four_dvd_sum_sub (hD : H.IsDomainBetween x y D) :
     (4 : ℤ) ∣ ∑ p, (1 - H.generatorChain x p - H.generatorChain y p) *
         (D (H.alphaLeft (H.alphaNext.symm (.inl p))) +
@@ -641,10 +657,11 @@ private theorem IsDomainBetween.four_dvd_sum_sub (hD : H.IsDomainBetween x y D) 
   exact (H.crossingCompatible p).four_dvd_mul_cornerSum_sub D
     (H.generatorChain_eq_zero_or_eq_one x p) (H.generatorChain_eq_zero_or_eq_one y p) hc
 
-/-- **Summation by parts along the `α`-curves of a bordered diagram.** For a domain `D` from `x`
-to `y`, the boundary of `∂D ∩ α` is `y - x` at the intersection points and minus the border class
-at the two ends of an arc at its boundary node, so twice the pairing of `y - x` with `∂D ∩ α` is
-`-∑ₚ (y - x)(p) ^ 2` corrected by the squares of the border class at the ends of the arcs. -/
+/-- *Summation by parts along the $`\alpha`-curves of a bordered diagram.* For a domain {lean}`D`
+from {lean}`x` to {lean}`y`, the boundary of $`\partial D \cap \alpha` is $`y - x` at the
+intersection points and minus the border class at the two ends of an arc at its boundary node, so
+twice the pairing of $`y - x` with $`\partial D \cap \alpha` is $`-\sum_p (y - x)(p)^2` corrected by
+the squares of the border class at the ends of the arcs. -/
 private theorem IsDomainBetween.two_mul_sum_mul_alphaBoundary [Fintype Arc]
     (hD : H.IsDomainBetween x y D) :
     2 * ∑ q, (H.generatorChain y q - H.generatorChain x q) * H.alphaBoundary D (.inl q) =
@@ -674,8 +691,9 @@ private theorem IsDomainBetween.two_mul_sum_mul_alphaBoundary [Fintype Arc]
     exact sum_eq_zero fun a _ => by ring
   linear_combination h - harc
 
-/-- **Summation by parts along the `β`-circles.** For a domain `D` from `x` to `y`, the boundary
-of `∂D ∩ β` is `x - y`, so twice the pairing of `y - x` with `∂D ∩ β` is `∑ₚ (y - x)(p) ^ 2`. -/
+/-- *Summation by parts along the $`\beta`-circles.* For a domain {lean}`D` from {lean}`x` to
+{lean}`y`, the boundary of $`\partial D \cap \beta` is $`x - y`, so twice the pairing of $`y - x`
+with $`\partial D \cap \beta` is $`\sum_p (y - x)(p)^2`. -/
 private theorem IsDomainBetween.two_mul_sum_mul_betaBoundary (hD : H.IsDomainBetween x y D) :
     2 * ∑ q, (H.generatorChain y q - H.generatorChain x q) * H.betaBoundary D q =
       ∑ q, (H.generatorChain y q - H.generatorChain x q) ^ 2 := by
@@ -686,9 +704,10 @@ private theorem IsDomainBetween.two_mul_sum_mul_betaBoundary (hD : H.IsDomainBet
   have h := H.betaNext.two_mul_sum_comp_symm_sub_mul_self (H.betaBoundary D)
   simpa only [hq, neg_mul, sum_neg_distrib, neg_sq, mul_neg, neg_inj] using h
 
-/-- For a domain `D` from `x` to `y`, twice the weighted sum of the coefficients of `∂D ∩ α` and
-`∂D ∩ β`, plus twice the multiplicities at the boundary points, is congruent modulo four to the sum
-of the squares of the coefficients of the border class. -/
+/-- For a domain {lean}`D` from {lean}`x` to {lean}`y`, twice the weighted sum of the coefficients
+of $`\partial D \cap \alpha` and $`\partial D \cap \beta`, plus twice the multiplicities at the
+boundary points, is congruent modulo four to the sum of the squares of the coefficients of the
+border class. -/
 private theorem IsDomainBetween.four_dvd_two_mul_sum_add_sum_sub (hD : H.IsDomainBetween x y D) :
     (4 : ℤ) ∣ 2 * ∑ p, (1 - H.generatorChain x p - H.generatorChain y p) *
         (H.alphaBoundary D (.inl p) + H.betaBoundary D p) +
@@ -736,11 +755,11 @@ private theorem IsDomainBetween.four_dvd_two_mul_sum_add_sum_sub (hD : H.IsDomai
 
 variable [DecidableEq Region] [Fintype Region]
 
-/-- **The grading of a domain lies in `G'(n)`.** For a domain `D` from `x` to `y`, the grading
-`g'(D) = (-e(D) - n_x(D) - n_y(D), ∂^∂ D)` lies in the subgroup `G'(n)` of the grading group of the
-strands algebra: its Maslov component is congruent modulo one to a quarter of the number of
-points at which `∂^∂ D` is odd. In a closed diagram the corresponding statement is the integrality
-of the Maslov index. -/
+/-- *The grading of a domain lies in $`G'(n)`.* For a domain {lean}`D` from {lean}`x` to {lean}`y`,
+the grading $`g'(D) = (-e(D) - n_x(D) - n_y(D), \partial^\partial D)` lies in the subgroup $`G'(n)`
+of the grading group of the strands algebra: its Maslov component is congruent modulo one to a
+quarter of the number of points at which $`\partial^\partial D` is odd. In a closed diagram the
+corresponding statement is the integrality of the Maslov index. -/
 theorem IsDomainBetween.domainGrading_mem_gPrime (χ : Region → ℤ) (hD : H.IsDomainBetween x y D) :
     H.domainGrading χ x y D ∈ StrandGradingGroup.gPrime := by
   refine StrandGradingGroup.mem_gPrime_iff_sum_sq.2 ⟨?_, by simpa using H.sum_borderClass D⟩
@@ -755,8 +774,8 @@ theorem IsDomainBetween.domainGrading_mem_gPrime (χ : Region → ℤ) (hD : H.I
   simp only [div_div, show (2 : ℚ) * 2 = 4 by norm_num] at ⊢
   linarith
 
-/-- **The periodic gradings lie in `G'(n)`.** The gradings `P(x)` of the periodic domains at a
-generator `x` form a subgroup of `G'(n)`. -/
+/-- *The periodic gradings lie in $`G'(n)`.* The gradings $`P(x)` of the periodic domains at a
+generator {lean}`x` form a subgroup of $`G'(n)`. -/
 theorem periodicGradings_le_gPrime (χ : Region → ℤ) (x : H.Generator) :
     H.periodicGradings χ x ≤ StrandGradingGroup.gPrime := by
   rintro _ ⟨P, rfl⟩

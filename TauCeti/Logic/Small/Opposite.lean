@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Algebra.Opposites
 public import Mathlib.Logic.Small.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smallness of the opposite type
 
-The multiplicative opposite `αᵐᵒᵖ` is in bijection with `α` through `MulOpposite.unop`, so it is
-`w`-small whenever `α` is.
+The multiplicative opposite $`\alpha^{mop}` is in bijection with $`\alpha` through
+{name}`MulOpposite.unop`, so it is $`w`-small whenever $`\alpha` is.
 
 ## Main results
 
-* `TauCeti.small_mulOpposite`: the instance `Small.{w} αᵐᵒᵖ` for a `w`-small type `α`.
+* {forward}`TauCeti.small_mulOpposite`: the instance {forward_lean}`Small.{w} αᵐᵒᵖ` for a $`w`-small
+  type $`\alpha`.
 -/
 
 public section
@@ -25,7 +29,7 @@ universe w u
 
 namespace TauCeti
 
-/-- If `α` is `w`-small, so is its multiplicative opposite `αᵐᵒᵖ`. -/
+/-- If {lean}`α` is $`w`-small, so is its multiplicative opposite $`\alpha^{mop}`. -/
 instance small_mulOpposite (α : Type u) [Small.{w} α] : Small.{w} αᵐᵒᵖ :=
   small_of_injective MulOpposite.unop_injective
 

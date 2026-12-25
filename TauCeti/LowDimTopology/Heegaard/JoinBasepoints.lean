@@ -11,89 +11,101 @@ public import TauCeti.LowDimTopology.Heegaard.RelativeGrading
 public import TauCeti.LowDimTopology.Heegaard.SpincAdmissibility
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singly pointed diagram obtained by joining the basepoint regions
 
-Let `(Σ, α, β, z₁, …, z_b)` be a balanced multipointed Heegaard diagram of a closed `3`-manifold
-`Y`: `Σ` has genus `g`, there are `n = g + b - 1` curves of each kind, and each component of
-`Σ - α` and of `Σ - β` contains exactly one basepoint. Attaching `b - 1` tubes to `Σ`, each
-joining two of the regions containing basepoints, gives a surface of genus `n` with `n` curves of
-each kind, a singly pointed Heegaard diagram of `Y_b = Y # (S¹ × S²) # ⋯ # (S¹ × S²)`, with
-`b - 1` copies of `S¹ × S²`. This is the auxiliary diagram through which Ozsváth, Stipsicz and
-Szabó compare the twisted complexes of a multipointed diagram with those of `Y_b`.
+Let $`(\Sigma, \alpha, \beta, z_1, \ldots, z_b)` be a balanced multipointed Heegaard diagram of a
+closed $`3`-manifold $`Y`: $`\Sigma` has genus $`g`, there are $`n = g + b - 1` curves of each kind,
+and each component of $`\Sigma - \alpha` and of $`\Sigma - \beta` contains exactly one basepoint.
+Attaching $`b - 1` tubes to $`\Sigma`, each joining two of the regions containing basepoints, gives
+a surface of genus $`n` with $`n` curves of each kind, a singly pointed Heegaard diagram of
+$`Y_b = Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)`, with $`b - 1` copies of
+$`S^1 \times S^2`. This is the auxiliary diagram through which Ozsváth, Stipsicz and Szabó compare
+the twisted complexes of a multipointed diagram with those of $`Y_b`.
 
-On the incidence data `TauCeti.HeegaardRegionSystem` the tubes only join regions: the curves,
+On the incidence data {name}`TauCeti.HeegaardRegionSystem` the tubes only join regions: the curves,
 their intersection points and the order of the points along them are unchanged, and the regions
 containing basepoints become one region. This file builds that system
-(`TauCeti.HeegaardRegionSystem.joinBasepoints`) from the relabelling of regions
-`TauCeti.HeegaardRegionSystem.joinRegion`, which sends the regions containing basepoints to the
-joined region `none` of `TauCeti.HeegaardRegionSystem.JoinedRegion` and every other region `r` to
-`some r`. The joined region carries the single basepoint. Each tube lowers the Euler
-characteristic by two, so when the basepoints lie in distinct regions the joined region has Euler
-characteristic `∑ᵢ χ(R_{zᵢ}) - 2 (b - 1)` (`TauCeti.HeegaardRegionSystem.joinedEuler`), and when
-moreover the original regions assemble a surface of genus `g` the joined ones assemble a surface
-of genus `g + b - 1` (`TauCeti.HeegaardRegionSystem.sum_joinedEuler_sub_card_eq`).
+({forward}`TauCeti.HeegaardRegionSystem.joinBasepoints`) from the relabelling of regions
+{forward}`TauCeti.HeegaardRegionSystem.joinRegion`, which sends the regions containing basepoints to
+the joined region {name}`none` of {forward}`TauCeti.HeegaardRegionSystem.JoinedRegion` and every
+other region $`r` to {forward_lean}`some r`. The joined region carries the single basepoint. Each
+tube lowers the Euler characteristic by two, so when the basepoints lie in distinct regions the
+joined region has Euler characteristic $`\sum_i \chi(R_{z_i}) - 2 (b - 1)`
+({forward}`TauCeti.HeegaardRegionSystem.joinedEuler`), and when moreover the original regions
+assemble a surface of genus $`g` the joined ones assemble a surface of genus $`g + b - 1`
+({forward}`TauCeti.HeegaardRegionSystem.sum_joinedEuler_sub_card_eq`).
 
-The two systems have the same generators, and a domain `D` of the joined system is read on the
-original one as `D ∘ joinRegion`, which takes one value on all the regions containing basepoints.
-The lemmas of `TauCeti.LowDimTopology.Heegaard.MapRegion` apply to `joinBasepoints`, which is
-`TauCeti.HeegaardRegionSystem.mapRegion` for this relabelling. The comparisons proved here are:
+The two systems have the same generators, and a domain $`D` of the joined system is read on the
+original one as $`D \circ \operatorname{joinRegion}`, which takes one value on all the regions
+containing basepoints. The lemmas of {module}`TauCeti.LowDimTopology.Heegaard.MapRegion` apply to
+{forward (full := TauCeti.HeegaardRegionSystem.joinBasepoints)}`joinBasepoints`, which is
+{name}`TauCeti.HeegaardRegionSystem.mapRegion` for this relabelling. The comparisons proved here
+are:
 
-* **Periodic domains.** A periodic domain of the joined system avoids the joined region, so its
-  pullback avoids every basepoint, and every periodic domain of the multipointed system arises
-  in this way exactly once
-  (`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`). On a geometric diagram
-  both groups are `H₂(Y_b; ℤ)` (this identification is not formalized here): besides the classes
-  of `H₂(Y; ℤ)`, the multipointed periodic domains include the differences of the components of
-  `Σ - α` and of `Σ - β` around a basepoint, which become the spheres of the `S¹ × S²` summands
-  (`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`, in
-  `TauCeti.LowDimTopology.Heegaard.PointStabilization`).
-  The two systems are weakly admissible together
-  (`TauCeti.HeegaardRegionSystem.weaklyAdmissible_joinBasepoints_iff`), and weakly admissible at a
-  generator together (`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_joinBasepoints_iff`).
-* **Maslov indices.** When the basepoints lie in distinct regions, for the joined Euler
-  characteristics a domain `D` has
-  `μ(D) = μ(D ∘ joinRegion) - 2 (b - 1) n_z(D)`
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_joinBasepoints`), since the point measures are
-  unchanged. As `D ∘ joinRegion` has multiplicity `n_z(D)` at each of the `b` basepoints, the
-  grading quantity `μ(D) - 2 n_z(D)` of the joined diagram is the quantity
-  `μ - 2 ∑ᵢ n_{zᵢ}` of the multipointed one
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_joinBasepoints_sub_two_mul_sum`). On domains
+* *Periodic domains.* A periodic domain of the joined system avoids the joined region, so its
+  pullback avoids every basepoint, and every periodic domain of the multipointed system arises in
+  this way exactly once
+  ({forward}`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`). On a geometric
+  diagram both groups are $`H_2(Y_b; \mathbb{Z})` (this identification is not formalized here):
+  besides the classes of $`H_2(Y; \mathbb{Z})`, the multipointed periodic domains include the
+  differences of the components of $`\Sigma - \alpha` and of $`\Sigma - \beta` around a basepoint,
+  which become the spheres of the $`S^1 \times S^2` summands
+  ({name (scope := "TauCeti.LowDimTopology.Heegaard.PointStabilization")}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`,
+  in {module -checked}`TauCeti.LowDimTopology.Heegaard.PointStabilization`). The two systems are
+  weakly admissible together
+  ({forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_joinBasepoints_iff`), and weakly
+  admissible at a generator together
+  ({forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_joinBasepoints_iff`).
+* *Maslov indices.* When the basepoints lie in distinct regions, for the joined Euler
+  characteristics a domain $`D` has
+  $`\mu(D) = \mu(D \circ \operatorname{joinRegion}) - 2 (b - 1) n_z(D)`
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_joinBasepoints`), since the point measures are
+  unchanged. As $`D \circ \operatorname{joinRegion}` has multiplicity $`n_z(D)` at each of the $`b`
+  basepoints, the grading quantity $`\mu(D) - 2 n_z(D)` of the joined diagram is the quantity
+  $`\mu - 2 \sum_i n_{z_i}` of the multipointed one
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_joinBasepoints_sub_two_mul_sum`). On domains
   avoiding the joined region the Euler characteristic of the joined region plays no role, so the
   periodic Maslov indices agree for every choice of it
-  (`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_joinBasepoints`).
-* **Hat counts.** The domains counted by the hat differential avoid every basepoint, so they are
-  the same for both systems
-  (`TauCeti.HeegaardRegionSystem.hatDomains_joinBasepoints`), and the two hat differentials on the
-  common chain group coincide (`TauCeti.HeegaardRegionSystem.hatDifferential_joinBasepoints`).
-* **Relative gradings.** When the basepoints lie in distinct components of `Σ - α`, the domains of
-  these components equalize the basepoint multiplicities of any domain, so generators are joined
-  by a domain of the joined system exactly when they are joined by a domain of the multipointed
-  one (`TauCeti.HeegaardRegionSystem.exists_isDomainBetween_joinBasepoints_iff`). The relative
+  ({forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_joinBasepoints`).
+* *Hat counts.* The domains counted by the hat differential avoid every basepoint, so they are the
+  same for both systems ({forward}`TauCeti.HeegaardRegionSystem.hatDomains_joinBasepoints`), and the
+  two hat differentials on the common chain group coincide
+  ({forward}`TauCeti.HeegaardRegionSystem.hatDifferential_joinBasepoints`).
+* *Relative gradings.* When the basepoints lie in distinct components of $`\Sigma - \alpha`, the
+  domains of these components equalize the basepoint multiplicities of any domain, so generators are
+  joined by a domain of the joined system exactly when they are joined by a domain of the
+  multipointed one
+  ({forward}`TauCeti.HeegaardRegionSystem.exists_isDomainBetween_joinBasepoints_iff`). The relative
   grading of the joined system is normalized whenever that of the multipointed system is
-  (`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_joinBasepoints`),
+  ({forward (full := TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_joinBasepoints)}`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_joinBasepoints`),
   and then the two relative gradings agree modulo the periodic Maslov indices
-  (`TauCeti.HeegaardRegionSystem.coe_relativeGrading_joinBasepoints`).
+  ({forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_joinBasepoints`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.JoinedRegion`: the regions after joining those containing
+* {forward}`TauCeti.HeegaardRegionSystem.JoinedRegion`: the regions after joining those containing
   basepoints.
-* `TauCeti.HeegaardRegionSystem.joinRegion`: the relabelling of regions.
-* `TauCeti.HeegaardRegionSystem.joinBasepoints`: the singly pointed system with the joined region.
-* `TauCeti.HeegaardRegionSystem.joinedEuler`: the Euler characteristics of the joined regions.
-* `TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`: the periodic domains of the
-  two systems.
+* {forward}`TauCeti.HeegaardRegionSystem.joinRegion`: the relabelling of regions.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepoints`: the singly pointed system with the joined
+  region.
+* {forward}`TauCeti.HeegaardRegionSystem.joinedEuler`: the Euler characteristics of the joined
+  regions.
+* {forward}`TauCeti.HeegaardRegionSystem.joinBasepointsPeriodicDomainsEquiv`: the periodic domains
+  of the two systems.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
   (the stable and twisted invariants of multipointed diagrams, and their comparison with
-  `Y # (S¹ × S²) # ⋯ # (S¹ × S²)`).
+  $`Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (multipointed Heegaard diagrams).
 -/
 
@@ -112,8 +124,9 @@ open Function
 
 /-! ### The joined regions -/
 
-/-- The regions of `H` after the regions containing basepoints are joined into one: the joined
-region `none`, and a region `some r` for every region `r` containing no basepoint. -/
+/-- The regions of {lean}`H` after the regions containing basepoints are joined into one: the joined
+region {name}`none`, and a region {forward_lean}`some r` for every region $`r` containing no
+basepoint. -/
 abbrev JoinedRegion : Type v :=
   Option {r : Region // r ∉ Set.range H.basepoint}
 
@@ -123,8 +136,8 @@ noncomputable instance [Fintype Region] : Fintype H.JoinedRegion :=
   inferInstanceAs (Fintype (Option _))
 
 open scoped Classical in
-/-- The relabelling of the regions of `H` that joins the regions containing basepoints: they go to
-the joined region `none`, and every other region `r` goes to `some r`. -/
+/-- The relabelling of the regions of {lean}`H` that joins the regions containing basepoints: they
+go to the joined region {name}`none`, and every other region {lean}`r` goes to {lean}`some r`. -/
 noncomputable def joinRegion (r : Region) : H.JoinedRegion :=
   if h : r ∈ Set.range H.basepoint then none else some ⟨r, h⟩
 
@@ -138,7 +151,7 @@ theorem joinRegion_of_notMem {r : Region} (h : r ∉ Set.range H.basepoint) :
     H.joinRegion r = some ⟨r, h⟩ := by
   simp [joinRegion, h]
 
-/-- A region `s` containing no basepoint is sent to `some s`. -/
+/-- A region {lean}`s` containing no basepoint is sent to {lean}`some s`. -/
 @[simp]
 theorem joinRegion_coe (s : {r : Region // r ∉ Set.range H.basepoint}) :
     H.joinRegion s = some s :=
@@ -150,14 +163,14 @@ theorem joinRegion_eq_none_iff {r : Region} : H.joinRegion r = none ↔ r ∈ Se
   ⟨fun h => by_contra fun h' => by simp [H.joinRegion_of_notMem h'] at h,
     fun ⟨z, hz⟩ => hz ▸ H.joinRegion_basepoint z⟩
 
-/-- When there is a basepoint, every joined region comes from a region of `H`. -/
+/-- When there is a basepoint, every joined region comes from a region of {lean}`H`. -/
 theorem joinRegion_surjective [Nonempty Basepoint] : Surjective H.joinRegion := by
   rintro (_ | s)
   · exact ⟨H.basepoint (Classical.arbitrary Basepoint), H.joinRegion_basepoint _⟩
   · exact ⟨s, H.joinRegion_coe s⟩
 
-/-- A domain of `H` is the pullback of a domain of the joined regions exactly when it has the same
-multiplicity at all the basepoints. -/
+/-- A domain of {lean}`H` is the pullback of a domain of the joined regions exactly when it has the
+same multiplicity at all the basepoints. -/
 theorem exists_comp_joinRegion_eq_iff {D : Region → ℤ} :
     (∃ D' : H.JoinedRegion → ℤ, D' ∘ H.joinRegion = D) ↔
       ∀ z z', D (H.basepoint z) = D (H.basepoint z') := by
@@ -174,8 +187,8 @@ theorem exists_comp_joinRegion_eq_iff {D : Region → ℤ} :
       simp [c, (⟨z⟩ : Nonempty Basepoint), hD _ z]
     · simp [H.joinRegion_of_notMem hr]
 
-/-- When the basepoints lie in distinct components of `Σ - α`, subtracting from a domain the
-domains of the components of the basepoints, weighted by its multiplicities at the basepoints,
+/-- When the basepoints lie in distinct components of $`\Sigma - \alpha`, subtracting from a domain
+the domains of the components of the basepoints, weighted by its multiplicities at the basepoints,
 leaves a domain vanishing at all the basepoints, which is a pullback of a domain of the joined
 system. -/
 theorem exists_comp_joinRegion_eq_sub_sum_smul_alphaComponentDomain [Fintype Basepoint]
@@ -190,7 +203,7 @@ theorem exists_comp_joinRegion_eq_sub_sum_smul_alphaComponentDomain [Fintype Bas
       H.sum_smul_alphaComponentDomain_basepoint_apply_basepoint (ι := id) hz D z
     simp only [Pi.sub_apply, hE, sub_self]
 
-/-- A region is sent to the kept region `some s` exactly when it is `s`. -/
+/-- A region is sent to the kept region {lean}`some s` exactly when it is {lean}`s`. -/
 @[simp]
 theorem joinRegion_eq_some_iff {r : Region} {s : {r : Region // r ∉ Set.range H.basepoint}} :
     H.joinRegion r = some s ↔ r = s := by
@@ -206,10 +219,10 @@ section Sum
 
 variable [Fintype Region]
 
-/-- For Euler characteristics `χ'` of the joined regions agreeing with `χ` on the kept regions,
-the Euler measures of a domain `D` of the joined regions and of its pullback differ only at the
-joined region, by `χ'` of the joined region minus the Euler characteristics of the regions that
-are joined. -/
+/-- For Euler characteristics {lean}`χ'` of the joined regions agreeing with {lean}`χ` on the kept
+regions, the Euler measures of a domain {lean}`D` of the joined regions and of its pullback differ
+only at the joined region, by {lean}`χ'` of the joined region minus the Euler characteristics of the
+regions that are joined. -/
 private theorem sum_mul_sub_sum_mul_comp_joinRegion {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) (D : H.JoinedRegion → ℤ) :
     ∑ r', (χ' r' : ℚ) * D r' - ∑ r, (χ r : ℚ) * D (H.joinRegion r) =
@@ -244,16 +257,16 @@ section Euler
 
 variable [Fintype Basepoint]
 
-/-- **The Euler characteristics of the joined regions.** A region containing no basepoint keeps
-its Euler characteristic `χ`, and the joined region has Euler characteristic
-`∑ᵢ χ(R_{zᵢ}) - 2 (b - 1)`. When the `b` basepoints lie in distinct regions, this is the Euler
-characteristic of the tubed surface, since each of the `b - 1` tubes joining the `b` regions
+/-- *The Euler characteristics of the joined regions.* A region containing no basepoint keeps its
+Euler characteristic {lean}`χ`, and the joined region has Euler characteristic
+$`\sum_i \chi(R_{z_i}) - 2 (b - 1)`. When the $`b` basepoints lie in distinct regions, this is the
+Euler characteristic of the tubed surface, since each of the $`b - 1` tubes joining the $`b` regions
 containing basepoints lowers the Euler characteristic by two. -/
 def joinedEuler (χ : Region → ℤ) : H.JoinedRegion → ℤ
   | none => ∑ z, χ (H.basepoint z) - 2 * (Fintype.card Basepoint - 1)
   | some r => χ r
 
-/-- The joined region has Euler characteristic `∑ᵢ χ(R_{zᵢ}) - 2 (b - 1)`. -/
+/-- The joined region has Euler characteristic $`\sum_i \chi(R_{z_i}) - 2 (b - 1)`. -/
 @[simp]
 theorem joinedEuler_none (χ : Region → ℤ) :
     H.joinedEuler χ none = ∑ z, χ (H.basepoint z) - 2 * (Fintype.card Basepoint - 1) :=
@@ -265,9 +278,9 @@ theorem joinedEuler_some (χ : Region → ℤ) (s : {r : Region // r ∉ Set.ran
     H.joinedEuler χ (some s) = χ s :=
   (rfl)
 
-/-- **The total Euler characteristic of the joined regions.** When the basepoints lie in
+/-- *The total Euler characteristic of the joined regions.* When the basepoints lie in
 distinct regions, the sum of the joined Euler characteristics is that of the original ones minus
-`2 (b - 1)`. -/
+$`2 (b - 1)`. -/
 theorem sum_joinedEuler [Fintype Region] (hinj : Injective H.basepoint) (χ : Region → ℤ) :
     ∑ r, H.joinedEuler χ r = ∑ r, χ r - 2 * (Fintype.card Basepoint - 1) := by
   have h := H.sum_mul_sub_sum_mul_comp_joinRegion (joinedEuler_some H χ) 1
@@ -277,11 +290,12 @@ theorem sum_joinedEuler [Fintype Region] (hinj : Injective H.basepoint) (χ : Re
     linarith
   exact_mod_cast h'
 
-/-- **The joined system has genus `g + b - 1`.** If the basepoints lie in distinct regions and the
-regions of `H` assemble a closed surface of genus `g`, in the sense `∑ χ(R) - #(α ∩ β) = 2 - 2g`,
-and `n = g + b - 1`, as for a balanced diagram with `b` basepoints, then the joined regions assemble
-a closed surface of genus `n`. This is the normalization of a singly pointed diagram with `n` curves
-of each kind, the hypothesis of `TauCeti.HeegaardRegionSystem.maslovIndex_one_eq_two`. -/
+/-- *The joined system has genus $`g + b - 1`.* If the basepoints lie in distinct regions and the
+regions of {lean}`H` assemble a closed surface of genus {lean}`g`, in the sense
+$`\sum \chi(R) - \#(\alpha \cap \beta) = 2 - 2g`, and $`n = g + b - 1`, as for a balanced diagram
+with $`b` basepoints, then the joined regions assemble a closed surface of genus {lean}`n`. This is
+the normalization of a singly pointed diagram with {lean}`n` curves of each kind, the hypothesis of
+{name}`TauCeti.HeegaardRegionSystem.maslovIndex_one_eq_two`. -/
 theorem sum_joinedEuler_sub_card_eq [Fintype Region] [Fintype Point]
     (hinj : Injective H.basepoint) {χ : Region → ℤ} {g : ℕ}
     (hχ : ∑ r, χ r - Fintype.card Point = 2 - 2 * (g : ℤ))
@@ -295,13 +309,14 @@ end Euler
 
 /-! ### The joined system -/
 
-/-- **The singly pointed system of `Y_b`.** The regions of `H` containing basepoints are joined
-into one region carrying a single basepoint, as by attaching tubes between them, and the curves
-and intersection points are kept. For a balanced diagram of `Y` with `b` basepoints this is the
-incidence data of a singly pointed diagram of `Y_b = Y # (S¹ × S²) # ⋯ # (S¹ × S²)`, with `b - 1`
-copies of `S¹ × S²`.
+/-- *The singly pointed system of $`Y_b`.* The regions of {lean}`H` containing basepoints are joined
+into one region carrying a single basepoint, as by attaching tubes between them, and the curves and
+intersection points are kept. For a balanced diagram of $`Y` with $`b` basepoints this is the
+incidence data of a singly pointed diagram of
+$`Y_b = Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)`, with $`b - 1` copies of
+$`S^1 \times S^2`.
 
-This is an abbreviation for `TauCeti.HeegaardRegionSystem.mapRegion`, so the lemmas about
+This is an abbreviation for {name}`TauCeti.HeegaardRegionSystem.mapRegion`, so the lemmas about
 relabelled systems apply to it. -/
 noncomputable abbrev joinBasepoints [Nonempty Basepoint] :
     HeegaardRegionSystem n Point H.JoinedRegion Unit :=
@@ -310,7 +325,7 @@ noncomputable abbrev joinBasepoints [Nonempty Basepoint] :
 variable [Nonempty Basepoint]
 
 /-- A domain of the joined system is periodic exactly when its pullback is a periodic domain of
-`H`: avoiding the joined region means avoiding every basepoint. -/
+{lean}`H`: avoiding the joined region means avoiding every basepoint. -/
 theorem mem_periodicDomains_joinBasepoints_iff {P : H.JoinedRegion → ℤ} :
     P ∈ H.joinBasepoints.periodicDomains ↔ P ∘ H.joinRegion ∈ H.periodicDomains := by
   rw [mem_periodicDomains_mapRegion_iff, mem_periodicDomains_iff]
@@ -321,8 +336,8 @@ theorem apply_none_eq_zero_of_mem_periodicDomains_joinBasepoints {P : H.JoinedRe
     (hP : P ∈ H.joinBasepoints.periodicDomains) : P none = 0 :=
   (mem_periodicDomains_iff.1 hP).1 ()
 
-/-- Every periodic domain of `H` is the pullback of a periodic domain of the joined system: it
-avoids every basepoint, so it takes the single value `0` on the regions that are joined. -/
+/-- Every periodic domain of {lean}`H` is the pullback of a periodic domain of the joined system: it
+avoids every basepoint, so it takes the single value $`0` on the regions that are joined. -/
 theorem exists_mem_periodicDomains_joinBasepoints_comp_eq {P : Region → ℤ}
     (hP : P ∈ H.periodicDomains) :
     ∃ P' ∈ H.joinBasepoints.periodicDomains, P' ∘ H.joinRegion = P := by
@@ -337,8 +352,8 @@ private noncomputable def periodicDomainsComap :
   map_zero' := Subtype.ext (rfl)
   map_add' _ _ := Subtype.ext (rfl)
 
-/-- **The periodic domains of the joined system** are those of `H`, by pulling back along the
-relabelling `TauCeti.HeegaardRegionSystem.joinRegion`. -/
+/-- *The periodic domains of the joined system* are those of {lean}`H`, by pulling back along the
+relabelling {name}`TauCeti.HeegaardRegionSystem.joinRegion`. -/
 noncomputable def joinBasepointsPeriodicDomainsEquiv :
     H.joinBasepoints.periodicDomains ≃+ H.periodicDomains :=
   AddEquiv.ofBijective H.periodicDomainsComap
@@ -348,7 +363,7 @@ noncomputable def joinBasepointsPeriodicDomainsEquiv :
         obtain ⟨P', hP', hP'P⟩ := H.exists_mem_periodicDomains_joinBasepoints_comp_eq P.property
         exact ⟨⟨P', hP'⟩, Subtype.ext hP'P⟩⟩
 
-/-- The periodic domain of `H` corresponding to a periodic domain of the joined system is its
+/-- The periodic domain of {lean}`H` corresponding to a periodic domain of the joined system is its
 pullback along the relabelling. -/
 @[simp]
 theorem coe_joinBasepointsPeriodicDomainsEquiv_apply (P : H.joinBasepoints.periodicDomains) :
@@ -356,8 +371,8 @@ theorem coe_joinBasepointsPeriodicDomainsEquiv_apply (P : H.joinBasepoints.perio
       (P : H.JoinedRegion → ℤ) ∘ H.joinRegion :=
   (rfl)
 
-/-- The joined system is weakly admissible exactly when `H` is: the pullback of a periodic domain
-is nonnegative, or zero, exactly when the periodic domain is. -/
+/-- The joined system is weakly admissible exactly when {lean}`H` is: the pullback of a periodic
+domain is nonnegative, or zero, exactly when the periodic domain is. -/
 @[simp]
 theorem weaklyAdmissible_joinBasepoints_iff :
     H.joinBasepoints.WeaklyAdmissible ↔ H.WeaklyAdmissible := by
@@ -371,10 +386,10 @@ theorem weaklyAdmissible_joinBasepoints_iff :
   · have := h _ ((H.mem_periodicDomains_joinBasepoints_iff).1 hP) fun r => hP0 _
     exact H.joinRegion_surjective.injective_comp_right (by simpa using this)
 
-/-- **Domains of the joined system.** When the basepoints lie in distinct components of `Σ - α`,
-two generators are joined by a domain of the joined system exactly when they are joined by a
-domain of `H`: adding multiples of the domains of the components of the basepoints gives a domain
-with the same multiplicity at all the basepoints, which is a pullback. -/
+/-- *Domains of the joined system.* When the basepoints lie in distinct components of
+$`\Sigma - \alpha`, two generators are joined by a domain of the joined system exactly when they are
+joined by a domain of {lean}`H`: adding multiples of the domains of the components of the basepoints
+gives a domain with the same multiplicity at all the basepoints, which is a pullback. -/
 theorem exists_isDomainBetween_joinBasepoints_iff [Finite Basepoint]
     (hz : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     {x y : H.Generator} :
@@ -392,8 +407,8 @@ section Maslov
 
 variable [Fintype Region] [Fintype Point] [DecidableEq Region]
 
-/-- **Maslov indices of domains avoiding the joined region.** For Euler characteristics `χ'` of
-the joined regions that agree with `χ` on the regions containing no basepoint, a domain of the
+/-- *Maslov indices of domains avoiding the joined region.* For Euler characteristics {lean}`χ'` of
+the joined regions that agree with {lean}`χ` on the regions containing no basepoint, a domain of the
 joined system with multiplicity zero at the joined region has the Maslov index of its pullback.
 The Euler characteristic of the joined region does not matter here. -/
 theorem maslovIndex_joinBasepoints_of_apply_none_eq_zero {χ : Region → ℤ}
@@ -403,11 +418,11 @@ theorem maslovIndex_joinBasepoints_of_apply_none_eq_zero {χ : Region → ℤ}
   rw [H.maslovIndex_mapRegion _ _ χ, H.sum_mul_sub_sum_mul_comp_joinRegion hχ', hD]
   simp
 
-/-- **The Maslov index of a domain of the joined system.** When the basepoints lie in distinct
-regions, for the joined Euler characteristics `TauCeti.HeegaardRegionSystem.joinedEuler`, a domain
-`D` has Maslov index `μ(D ∘ joinRegion) - 2 (b - 1) n_z(D)`, where `n_z(D)` is its multiplicity at
-the joined region: the point measures do not see the relabelling, and the Euler measures differ by
-the `b - 1` tubes. -/
+/-- *The Maslov index of a domain of the joined system.* When the basepoints lie in distinct
+regions, for the joined Euler characteristics {name}`TauCeti.HeegaardRegionSystem.joinedEuler`, a
+domain {lean}`D` has Maslov index $`\mu(D \circ \operatorname{joinRegion}) - 2 (b - 1) n_z(D)`,
+where $`n_z(D)` is its multiplicity at the joined region: the point measures do not see the
+relabelling, and the Euler measures differ by the $`b - 1` tubes. -/
 theorem maslovIndex_joinBasepoints [Fintype Basepoint] (hinj : Injective H.basepoint)
     (χ : Region → ℤ) (x y : H.Generator) (D : H.JoinedRegion → ℤ) :
     H.joinBasepoints.maslovIndex (H.joinedEuler χ) x y D =
@@ -419,10 +434,10 @@ theorem maslovIndex_joinBasepoints [Fintype Basepoint] (hinj : Injective H.basep
   push_cast
   ring
 
-/-- **The grading quantity of the joined system.** When the basepoints lie in distinct regions, for
-the joined Euler characteristics, the quantity `μ(D) - 2 n_z(D)` of a domain `D` of the singly
-pointed joined system is the quantity `μ - 2 ∑ᵢ n_{zᵢ}` of its pullback to the multipointed system,
-which has multiplicity `n_z(D)` at each of the `b` basepoints. -/
+/-- *The grading quantity of the joined system.* When the basepoints lie in distinct regions, for
+the joined Euler characteristics, the quantity $`\mu(D) - 2 n_z(D)` of a domain {lean}`D` of the
+singly pointed joined system is the quantity $`\mu - 2 \sum_i n_{z_i}` of its pullback to the
+multipointed system, which has multiplicity $`n_z(D)` at each of the $`b` basepoints. -/
 theorem maslovIndex_joinBasepoints_sub_two_mul_sum [Fintype Basepoint]
     (hinj : Injective H.basepoint) (χ : Region → ℤ) (x y : H.Generator) (D : H.JoinedRegion → ℤ) :
     H.joinBasepoints.maslovIndex (H.joinedEuler χ) x y D -
@@ -434,9 +449,9 @@ theorem maslovIndex_joinBasepoints_sub_two_mul_sum [Fintype Basepoint]
     Fintype.card_unit, one_smul, nsmul_eq_mul]
   ring
 
-/-- **The periodic Maslov indices of the joined system** are those of `H`, for any Euler
-characteristics of the joined regions agreeing with `χ` on the regions containing no basepoint:
-periodic domains avoid the joined region. -/
+/-- *The periodic Maslov indices of the joined system* are those of {lean}`H`, for any Euler
+characteristics of the joined regions agreeing with {lean}`χ` on the regions containing no
+basepoint: periodic domains avoid the joined region. -/
 theorem periodicMaslovIndices_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) (x : H.Generator) :
     H.joinBasepoints.periodicMaslovIndices χ' x = H.periodicMaslovIndices χ x := by
@@ -452,12 +467,12 @@ theorem periodicMaslovIndices_joinBasepoints {χ : Region → ℤ} {χ' : H.Join
     exact ⟨P', hP', H.maslovIndex_joinBasepoints_of_apply_none_eq_zero hχ' x x
       (H.apply_none_eq_zero_of_mem_periodicDomains_joinBasepoints hP')⟩
 
-/-- **The relative grading of the joined system is normalized** when that of `H` is and the
-basepoints lie in distinct regions: a domain `E` from a generator `x` to itself in the joined system
-has `μ(E) - 2 n_z(E)` among its periodic Maslov indices at `x` as soon as every domain from a
-generator to itself in `H` has `μ - 2 ∑ᵢ n_{zᵢ}` among the periodic Maslov indices of `H`. This is
-the hypothesis `hself` of the relative grading lemmas of
-`TauCeti.LowDimTopology.Heegaard.RelativeGrading`, for the joined system. -/
+/-- *The relative grading of the joined system is normalized* when that of {lean}`H` is and the
+basepoints lie in distinct regions: a domain {lean}`E` from a generator {lean}`x` to itself in the
+joined system has $`\mu(E) - 2 n_z(E)` among its periodic Maslov indices at {lean}`x` as soon as
+every domain from a generator to itself in {lean}`H` has $`\mu - 2 \sum_i n_{z_i}` among the
+periodic Maslov indices of {lean}`H`. This is the hypothesis {lean}`hself` of the relative grading
+lemmas of {module}`TauCeti.LowDimTopology.Heegaard.RelativeGrading`, for the joined system. -/
 theorem maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_joinBasepoints [Fintype Basepoint]
     (hinj : Injective H.basepoint) {χ : Region → ℤ}
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
@@ -470,8 +485,9 @@ theorem maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_joinBasepoints [Fi
     H.periodicMaslovIndices_joinBasepoints (joinedEuler_some H χ)]
   exact hself x _ ((isDomainBetween_mapRegion_iff _ _ _).1 hE)
 
-/-- The joined system is weakly admissible at a generator exactly when `H` is, for any Euler
-characteristics of the joined regions agreeing with `χ` on the regions containing no basepoint. -/
+/-- The joined system is weakly admissible at a generator exactly when {lean}`H` is, for any Euler
+characteristics of the joined regions agreeing with {lean}`χ` on the regions containing no
+basepoint. -/
 theorem weaklyAdmissibleAt_joinBasepoints_iff {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) (x : H.Generator) :
     H.joinBasepoints.WeaklyAdmissibleAt χ' x ↔ H.WeaklyAdmissibleAt χ x := by
@@ -493,9 +509,9 @@ theorem weaklyAdmissibleAt_joinBasepoints_iff {χ : Region → ℤ} {χ' : H.Joi
 
 /-! ### The hat differential -/
 
-/-- **The hat domains of the joined system** are the domains whose pullbacks are hat domains of
-`H`, for any Euler characteristics of the joined regions agreeing with `χ` on the regions
-containing no basepoint: a counted domain avoids the basepoints, hence the joined region. -/
+/-- *The hat domains of the joined system* are the domains whose pullbacks are hat domains of
+{lean}`H`, for any Euler characteristics of the joined regions agreeing with {lean}`χ` on the
+regions containing no basepoint: a counted domain avoids the basepoints, hence the joined region. -/
 theorem hatDomains_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) (x y : H.Generator) :
     H.joinBasepoints.hatDomains χ' x y = (· ∘ H.joinRegion) ⁻¹' H.hatDomains χ x y := by
@@ -509,8 +525,8 @@ theorem hatDomains_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegion �
     exact hD r
   · rwa [H.maslovIndex_joinBasepoints_of_apply_none_eq_zero hχ' x y h0]
 
-/-- The hat coefficients of the joined system are those of `H`, for any Euler characteristics of
-the joined regions agreeing with `χ` on the regions containing no basepoint. -/
+/-- The hat coefficients of the joined system are those of {lean}`H`, for any Euler characteristics
+of the joined regions agreeing with {lean}`χ` on the regions containing no basepoint. -/
 theorem hatCoefficient_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) (x y : H.Generator) :
     H.joinBasepoints.hatCoefficient χ' x y = H.hatCoefficient χ x y := by
@@ -520,9 +536,9 @@ theorem hatCoefficient_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegio
   exact H.exists_comp_joinRegion_eq_iff.2 fun z z' => by
     rw [(mem_hatDomains_iff.1 hD).2.1 z, (mem_hatDomains_iff.1 hD).2.1 z']
 
-/-- **The hat differential of the joined system** is that of `H` on their common chain group, for
-any Euler characteristics of the joined regions agreeing with `χ` on the regions containing no
-basepoint, in particular for `TauCeti.HeegaardRegionSystem.joinedEuler`. -/
+/-- *The hat differential of the joined system* is that of {lean}`H` on their common chain group,
+for any Euler characteristics of the joined regions agreeing with {lean}`χ` on the regions
+containing no basepoint, in particular for {name}`TauCeti.HeegaardRegionSystem.joinedEuler`. -/
 theorem hatDifferential_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegion → ℤ}
     (hχ' : ∀ s, χ' (some s) = χ s) :
     H.joinBasepoints.hatDifferential χ' = H.hatDifferential χ :=
@@ -532,13 +548,13 @@ theorem hatDifferential_joinBasepoints {χ : Region → ℤ} {χ' : H.JoinedRegi
 
 /-! ### Relative gradings -/
 
-/-- **The relative grading of the joined system.** Let the basepoints of `H` lie in distinct
-components of `Σ - α` and let the relative grading of `H` be normalized (`hself`), as it is for a
-balanced diagram whose components of `Σ - α` are spheres with holes by
-`IsDomainBetween.maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices`. Then the relative
-Maslov grading of the singly pointed joined system, for the joined Euler characteristics, is that
-of `H` modulo the periodic Maslov indices, which are the same for both systems
-(`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_joinBasepoints`). -/
+/-- *The relative grading of the joined system.* Let the basepoints of {lean}`H` lie in distinct
+components of $`\Sigma - \alpha` and let the relative grading of {lean}`H` be normalized
+({lean}`hself`), as it is for a balanced diagram whose components of $`\Sigma - \alpha` are spheres
+with holes by {name}`IsDomainBetween.maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices`. Then
+the relative Maslov grading of the singly pointed joined system, for the joined Euler
+characteristics, is that of {lean}`H` modulo the periodic Maslov indices, which are the same for
+both systems ({name}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_joinBasepoints`). -/
 theorem coe_relativeGrading_joinBasepoints [Fintype Basepoint] {χ : Region → ℤ}
     (hz : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →

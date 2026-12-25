@@ -10,70 +10,79 @@ public import TauCeti.LowDimTopology.Heegaard.Grid.Grading
 public import TauCeti.LowDimTopology.Heegaard.StrongAdmissibility
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.LowDimTopology.Heegaard.Admissibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heegaard diagram of a grid is balanced and admissible
 
-Let `G` be an `n × n` grid diagram, viewed as a multi-pointed genus-one Heegaard diagram
-(`TauCeti.GridDiagram.heegaardRegionSystem`): the `α`-curves are the horizontal grid circles, the
-`β`-curves the vertical ones, every region is a square, and the `O`- and `X`-markings are the
-basepoints. This file shows that this diagram has the shape that the Heegaard Floer theory of a
-multi-pointed diagram requires.
+Let $`G` be an $`n \times n` grid diagram, viewed as a multi-pointed genus-one Heegaard diagram
+({name}`TauCeti.GridDiagram.heegaardRegionSystem`): the $`\alpha`-curves are the horizontal grid
+circles, the $`\beta`-curves the vertical ones, every region is a square, and the $`O`- and
+$`X`-markings are the basepoints. This file shows that this diagram has the shape that the Heegaard
+Floer theory of a multi-pointed diagram requires.
 
-* **Components.** The components of `Σ - α` are the rows of squares and those of `Σ - β` the
-  columns (`TauCeti.GridDiagram.sameAlphaComponent_heegaardRegionSystem_iff`,
-  `TauCeti.GridDiagram.sameBetaComponent_heegaardRegionSystem_iff`). Each row is an annulus: with
-  Euler characteristic `1` for every square, the row cut along the horizontal circles has Euler
-  characteristic `0` and two boundary circles
-  (`TauCeti.GridDiagram.alphaComponentEuler_heegaardRegionSystem`,
-  `TauCeti.GridDiagram.alphaComponentBoundaryCount_heegaardRegionSystem`), so its domain has Maslov
-  index two (`TauCeti.GridDiagram.maslovIndex_alphaComponentDomain_heegaardRegionSystem`).
-* **Balanced.** Pointed at the squares `(c, σ c)` of a grid state `σ`, one in each row and one in
-  each column, the diagram is balanced of genus one with `n` basepoints
-  (`TauCeti.GridDiagram.isBalanced_withBasepoints`): it has `n = 1 + n - 1` curves of each kind,
-  Euler measure `n² - n² = 0`, and one basepoint in each row and in each column. The `O`-markings
-  (`σ = G.O`) and the `X`-markings (`σ = G.X`) are such pointings, so the diagram has one `w`-`z`
-  pair in each component of `Σ - α` and in each component of `Σ - β`.
-* **Admissible.** A periodic domain `P` of the diagram pointed at `σ` is a sum of horizontal and
-  vertical annuli, `P(c, r) = a(r) + b(c)` with `∑ a + ∑ b = ∑ c, P(c, σ c) = 0`. So its total
-  area is `n (∑ a + ∑ b) = 0` (`TauCeti.GridDiagram.sum_eq_zero_of_mem_periodicDomains`) and its
-  Maslov index is `2 n_O(P) = 2 (∑ a + ∑ b) = 0`
-  (`TauCeti.GridDiagram.maslovIndex_eq_zero_of_mem_periodicDomains`). The uniform area form
+* *Components.* The components of $`\Sigma - \alpha` are the rows of squares and those of
+  $`\Sigma - \beta` the columns
+  ({forward}`TauCeti.GridDiagram.sameAlphaComponent_heegaardRegionSystem_iff`,
+  {forward}`TauCeti.GridDiagram.sameBetaComponent_heegaardRegionSystem_iff`). Each row is an
+  annulus: with Euler characteristic $`1` for every square, the row cut along the horizontal circles
+  has Euler characteristic $`0` and two boundary circles
+  ({forward}`TauCeti.GridDiagram.alphaComponentEuler_heegaardRegionSystem`,
+  {forward}`TauCeti.GridDiagram.alphaComponentBoundaryCount_heegaardRegionSystem`), so its domain
+  has Maslov index two
+  ({forward}`TauCeti.GridDiagram.maslovIndex_alphaComponentDomain_heegaardRegionSystem`).
+* *Balanced.* Pointed at the squares $`(c, \sigma c)` of a grid state $`\sigma`, one in each row and
+  one in each column, the diagram is balanced of genus one with $`n` basepoints
+  ({forward}`TauCeti.GridDiagram.isBalanced_withBasepoints`): it has $`n = 1 + n - 1` curves of each
+  kind, Euler measure $`n^2 - n^2 = 0`, and one basepoint in each row and in each column. The
+  $`O`-markings ($`\sigma` given by {name}`TauCeti.GridDiagram.O` of $`G`) and the $`X`-markings
+  ($`\sigma` given by {name}`TauCeti.GridDiagram.X` of $`G`) are such pointings, so the diagram has
+  one $`w`-$`z` pair in each component of $`\Sigma - \alpha` and in each component of
+  $`\Sigma - \beta`.
+* *Admissible.* A periodic domain $`P` of the diagram pointed at $`\sigma` is a sum of horizontal
+  and vertical annuli, $`P(c, r) = a(r) + b(c)` with
+  $`\sum a + \sum b = \sum_c P(c, \sigma(c)) = 0`. So its total area is
+  $`n \left(\sum a + \sum b\right) = 0`
+  ({forward}`TauCeti.GridDiagram.sum_eq_zero_of_mem_periodicDomains`) and its Maslov index is
+  $`2 n_O(P) = 2 \left(\sum a + \sum b\right) = 0`
+  ({forward}`TauCeti.GridDiagram.maslovIndex_eq_zero_of_mem_periodicDomains`). The uniform area form
   therefore makes the diagram weakly admissible
-  (`TauCeti.GridDiagram.weaklyAdmissible_withBasepoints`), and since every periodic domain has
-  index zero it is strongly admissible at every generator
-  (`TauCeti.GridDiagram.stronglyAdmissible_withBasepoints`). The doubly pointed diagram, with
-  both the `O`- and the `X`-markings, has fewer periodic domains and is weakly admissible too
-  (`TauCeti.GridDiagram.weaklyAdmissible_heegaardRegionSystem`).
-* **Finiteness.** As a balanced, strongly admissible diagram whose components of `Σ - α` are
-  annuli, the diagram has only finitely many nonnegative domains from `x` to `y` of each Maslov
-  index, whatever their multiplicities at the markings
-  (`TauCeti.GridDiagram.finite_setOf_isDomainBetween_nonneg_maslovIndex_eq`). This is the
-  finiteness behind the differentials that record the multiplicity at each `O`-marking by its own
-  variable `U_i`.
+  ({forward}`TauCeti.GridDiagram.weaklyAdmissible_withBasepoints`), and since every periodic domain
+  has index zero it is strongly admissible at every generator
+  ({forward}`TauCeti.GridDiagram.stronglyAdmissible_withBasepoints`). The doubly pointed diagram,
+  with both the $`O`- and the $`X`-markings, has fewer periodic domains and is weakly admissible too
+  ({forward}`TauCeti.GridDiagram.weaklyAdmissible_heegaardRegionSystem`).
+* *Finiteness.* As a balanced, strongly admissible diagram whose components of $`\Sigma - \alpha`
+  are annuli, the diagram has only finitely many nonnegative domains from $`x` to $`y` of each
+  Maslov index, whatever their multiplicities at the markings
+  ({forward}`TauCeti.GridDiagram.finite_setOf_isDomainBetween_nonneg_maslovIndex_eq`). This is the
+  finiteness behind the differentials that record the multiplicity at each $`O`-marking by its own
+  variable $`U_i`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sameAlphaComponent_heegaardRegionSystem_iff`,
-  `TauCeti.GridDiagram.sameBetaComponent_heegaardRegionSystem_iff`: the components of `Σ - α` and
-  `Σ - β` are the rows and the columns.
-* `TauCeti.GridDiagram.isBalanced_withBasepoints`: the diagram pointed at a grid state is balanced
-  of genus one.
-* `TauCeti.GridDiagram.weaklyAdmissible_withBasepoints`,
-  `TauCeti.GridDiagram.stronglyAdmissible_withBasepoints`,
-  `TauCeti.GridDiagram.weaklyAdmissible_heegaardRegionSystem`: admissibility.
-* `TauCeti.GridDiagram.finite_setOf_isDomainBetween_nonneg_maslovIndex_eq`: finitely many
+* {forward}`TauCeti.GridDiagram.sameAlphaComponent_heegaardRegionSystem_iff`,
+  {forward}`TauCeti.GridDiagram.sameBetaComponent_heegaardRegionSystem_iff`: the components of
+  $`\Sigma - \alpha` and $`\Sigma - \beta` are the rows and the columns.
+* {forward}`TauCeti.GridDiagram.isBalanced_withBasepoints`: the diagram pointed at a grid state is
+  balanced of genus one.
+* {forward}`TauCeti.GridDiagram.weaklyAdmissible_withBasepoints`,
+  {forward}`TauCeti.GridDiagram.stronglyAdmissible_withBasepoints`,
+  {forward}`TauCeti.GridDiagram.weaklyAdmissible_heegaardRegionSystem`: admissibility.
+* {forward}`TauCeti.GridDiagram.finite_setOf_isDomainBetween_nonneg_maslovIndex_eq`: finitely many
   nonnegative domains of each Maslov index.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2,
-  where a grid diagram is a multi-pointed Heegaard diagram of `S³` with one `O` and one `X` in
-  each component of `Σ - α` and of `Σ - β`, and every periodic domain, a sum of row and column
-  annuli with `n_O = 0`, has area zero for the uniform area form, so the diagram is admissible.
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_, Ann.
+  of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691), §2, where a grid
+  diagram is a multi-pointed Heegaard diagram of $`S^3` with one $`O` and one $`X` in each component
+  of $`\Sigma - \alpha` and of $`\Sigma - \beta`, and every periodic domain, a sum of row and column
+  annuli with $`n_O = 0`, has area zero for the uniform area form, so the diagram is admissible.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (balanced multi-pointed diagrams
   and their admissibility).
 -/
@@ -94,8 +103,8 @@ section Components
 
 variable {G}
 
-/-- **The components of `Σ - α` are the rows.** Two squares of a grid diagram lie in the same
-component of the torus cut along the horizontal circles exactly when they lie in the same row:
+/-- *The components of $`\Sigma - \alpha` are the rows.* Two squares of a grid diagram lie in the
+same component of the torus cut along the horizontal circles exactly when they lie in the same row:
 neighbouring squares of a row lie on the two sides of a vertical arc. -/
 @[simp]
 theorem sameAlphaComponent_heegaardRegionSystem_iff {p q : Fin n × Fin n} :
@@ -115,8 +124,8 @@ theorem sameAlphaComponent_heegaardRegionSystem_iff {p q : Fin n × Fin n} :
     (Set.mem_univ q.1)
   simpa [hk, h] using key k
 
-/-- **The components of `Σ - β` are the columns.** Two squares of a grid diagram lie in the same
-component of the torus cut along the vertical circles exactly when they lie in the same column:
+/-- *The components of $`\Sigma - \beta` are the columns.* Two squares of a grid diagram lie in the
+same component of the torus cut along the vertical circles exactly when they lie in the same column:
 neighbouring squares of a column lie on the two sides of a horizontal arc. -/
 @[simp]
 theorem sameBetaComponent_heegaardRegionSystem_iff {p q : Fin n × Fin n} :
@@ -140,9 +149,9 @@ theorem sameBetaComponent_heegaardRegionSystem_iff {p q : Fin n × Fin n} :
 
 variable (G)
 
-/-- **A row of squares cut along the horizontal circles has Euler characteristic zero.** With
-Euler characteristic `1` for every square, the component of `Σ - α` containing `p` has as many
-squares as vertical arcs. -/
+/-- *A row of squares cut along the horizontal circles has Euler characteristic zero.* With Euler
+characteristic $`1` for every square, the component of $`\Sigma - \alpha` containing {lean}`p` has
+as many squares as vertical arcs. -/
 @[simp]
 theorem alphaComponentEuler_heegaardRegionSystem (p : Fin n × Fin n) :
     G.heegaardRegionSystem.alphaComponentEuler 1 p = 0 := by
@@ -152,7 +161,7 @@ theorem alphaComponentEuler_heegaardRegionSystem (p : Fin n × Fin n) :
   exact (Equiv.sum_comp ((finRotate n).symm.prodCongr (Equiv.refl _))
     (G.heegaardRegionSystem.alphaComponentDomain p)).symm
 
-/-- **A row of squares has two boundary circles.** The row of `p` lies above the horizontal
+/-- *A row of squares has two boundary circles.* The row of {lean}`p` lies above the horizontal
 circle of its own row and below the next one. -/
 @[simp]
 theorem alphaComponentBoundaryCount_heegaardRegionSystem (p : Fin n × Fin n) :
@@ -179,7 +188,7 @@ theorem alphaComponentBoundaryCount_heegaardRegionSystem (p : Fin n × Fin n) :
   convert congrArg₂ (· + ·) (congrArg card h₁) (congrArg card h₂)
   simp
 
-/-- **A row annulus has Maslov index two.** With Euler characteristic `1` for every square, the
+/-- *A row annulus has Maslov index two.* With Euler characteristic $`1` for every square, the
 domain of a row of squares has Maslov index two at any two generators. -/
 theorem maslovIndex_alphaComponentDomain_heegaardRegionSystem
     (x y : G.heegaardRegionSystem.Generator) (p : Fin n × Fin n) :
@@ -190,10 +199,10 @@ end Components
 
 section Balanced
 
-/-- **The grid diagram pointed at a grid state is balanced of genus one.** Pointed at the squares
-`(c, σ c)` of a grid state `σ`, one in each row and one in each column, the Heegaard diagram of a
-grid diagram is a balanced diagram of genus one with `n` basepoints. The `O`-markings `G.O` and
-the `X`-markings `G.X` are such grid states. -/
+/-- *The grid diagram pointed at a grid state is balanced of genus one.* Pointed at the squares
+$`(c, \sigma c)` of a grid state {lean}`σ`, one in each row and one in each column, the Heegaard
+diagram of a grid diagram is a balanced diagram of genus one with {lean}`n` basepoints. The
+{name}`O`-markings {lean}`G.O` and the {name}`X`-markings {lean}`G.X` are such grid states. -/
 theorem isBalanced_withBasepoints (σ : GridState n) :
     (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).IsBalanced 1 1 where
   add_one_eq_add_card := by simp [add_comm]
@@ -209,9 +218,9 @@ section Admissible
 
 variable {G}
 
-/-- A periodic domain of the grid diagram pointed at a grid state `σ` is a sum of horizontal and
-vertical annuli, `P(c, r) = a(r) + b(c)`, with `∑ a + ∑ b = 0`: its multiplicity on the squares of
-`σ`, one in each row and each column, is `∑ a + ∑ b`. -/
+/-- A periodic domain of the grid diagram pointed at a grid state {lean}`σ` is a sum of horizontal
+and vertical annuli, $`P(c, r) = a(r) + b(c)`, with $`\sum a + \sum b = 0`: its multiplicity on the
+squares of {lean}`σ`, one in each row and each column, is $`\sum a + \sum b`. -/
 private theorem exists_eq_add_sum_add_sum_eq_zero (σ : GridState n) {P : Fin n × Fin n → ℤ}
     (hP : P ∈ (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).periodicDomains) :
     ∃ a b : Fin n → ℤ, (∀ c r, P (c, r) = a r + b c) ∧ ∑ r, a r + ∑ c, b c = 0 := by
@@ -222,10 +231,10 @@ private theorem exists_eq_add_sum_add_sum_eq_zero (σ : GridState n) {P : Fin n 
   rw [← sum_apply_of_eq_add h σ]
   exact sum_eq_zero fun c _ => basepoint_eq_zero_of_mem_periodicDomains hP c
 
-/-- **Periodic domains of a grid diagram have area zero.** A periodic domain of the Heegaard
-diagram of a grid diagram pointed at a grid state has total multiplicity zero: it is
-`P(c, r) = a(r) + b(c)` with total multiplicity `n (∑ a + ∑ b)`, and `∑ a + ∑ b` is its
-multiplicity on the squares of the grid state. -/
+/-- *Periodic domains of a grid diagram have area zero.* A periodic domain of the Heegaard diagram
+of a grid diagram pointed at a grid state has total multiplicity zero: it is
+$`P(c, r) = a(r) + b(c)` with total multiplicity $`n \left(\sum a + \sum b\right)`, and
+$`\sum a + \sum b` is its multiplicity on the squares of the grid state. -/
 theorem sum_eq_zero_of_mem_periodicDomains (σ : GridState n) {P : Fin n × Fin n → ℤ}
     (hP : P ∈ (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).periodicDomains) :
     ∑ p, P p = 0 := by
@@ -234,9 +243,9 @@ theorem sum_eq_zero_of_mem_periodicDomains (σ : GridState n) {P : Fin n × Fin 
   simp only [h, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, ← smul_sum, ← smul_add,
     hab, smul_zero]
 
-/-- **Periodic domains of a grid diagram have Maslov index zero.** With Euler characteristic `1`
+/-- *Periodic domains of a grid diagram have Maslov index zero.* With Euler characteristic $`1`
 for every square, a periodic domain of the Heegaard diagram of a grid diagram pointed at a grid
-state has Maslov index `2 n_O(P) = 2 (∑ a + ∑ b) = 0`. -/
+state has Maslov index $`2 n_O(P) = 2 \left(\sum a + \sum b\right) = 0`. -/
 theorem maslovIndex_eq_zero_of_mem_periodicDomains (σ : GridState n) {P : Fin n × Fin n → ℤ}
     (hP : P ∈ (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).periodicDomains)
     (x : G.heegaardRegionSystem.Generator) :
@@ -249,9 +258,9 @@ theorem maslovIndex_eq_zero_of_mem_periodicDomains (σ : GridState n) {P : Fin n
 
 variable (G)
 
-/-- **The grid diagram is weakly admissible.** Pointed at a grid state, for instance at the
-`O`-markings or at the `X`-markings, the Heegaard diagram of a grid diagram is weakly admissible:
-the uniform area form gives every periodic domain area zero. -/
+/-- *The grid diagram is weakly admissible.* Pointed at a grid state, for instance at the
+{name}`O`-markings or at the {name}`X`-markings, the Heegaard diagram of a grid diagram is weakly
+admissible: the uniform area form gives every periodic domain area zero. -/
 theorem weaklyAdmissible_withBasepoints (σ : GridState n) :
     (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).WeaklyAdmissible := by
   refine (weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero _).mpr
@@ -259,9 +268,9 @@ theorem weaklyAdmissible_withBasepoints (σ : GridState n) :
   simp only [Pi.one_apply, one_mul]
   exact_mod_cast sum_eq_zero_of_mem_periodicDomains σ hP
 
-/-- **The doubly pointed grid diagram is weakly admissible.** Pointed at both its `O`- and its
-`X`-markings, the Heegaard diagram of a grid diagram is weakly admissible: its periodic domains
-are periodic for the diagram pointed at the `O`-markings alone. -/
+/-- *The doubly pointed grid diagram is weakly admissible.* Pointed at both its {name}`O`- and its
+{name}`X`-markings, the Heegaard diagram of a grid diagram is weakly admissible: its periodic
+domains are periodic for the diagram pointed at the {name}`O`-markings alone. -/
 theorem weaklyAdmissible_heegaardRegionSystem : G.heegaardRegionSystem.WeaklyAdmissible := by
   refine weaklyAdmissible_iff.mpr fun P hP hP₀ =>
     weaklyAdmissible_iff.mp (G.weaklyAdmissible_withBasepoints G.O) P ?_ hP₀
@@ -270,9 +279,9 @@ theorem weaklyAdmissible_heegaardRegionSystem : G.heegaardRegionSystem.WeaklyAdm
     ⟨(isDomainBetween_withBasepoints (H := G.heegaardRegionSystem) _).mpr hD,
       fun c => by simpa using hz (Sum.inl c)⟩
 
-/-- **The grid diagram is strongly admissible.** Pointed at a grid state, for instance at the
-`O`-markings or at the `X`-markings, the Heegaard diagram of a grid diagram is strongly
-admissible at every generator, with Euler characteristic `1` for every square. -/
+/-- *The grid diagram is strongly admissible.* Pointed at a grid state, for instance at the
+{name}`O`-markings or at the {name}`X`-markings, the Heegaard diagram of a grid diagram is strongly
+admissible at every generator, with Euler characteristic $`1` for every square. -/
 theorem stronglyAdmissible_withBasepoints (σ : GridState n)
     (x : G.heegaardRegionSystem.Generator) :
     (G.heegaardRegionSystem.withBasepoints fun c => (c, σ c)).StronglyAdmissible 1 x := by
@@ -285,9 +294,9 @@ theorem stronglyAdmissible_withBasepoints (σ : GridState n)
       (neg_mem hP) fun r => neg_nonneg.mpr (hpos r)))
   exact ⟨r, by exact_mod_cast hr⟩
 
-/-- **Finitely many nonnegative domains of each Maslov index.** With Euler characteristic `1` for
-every square, the Heegaard diagram of a grid diagram has only finitely many nonnegative domains
-from `x` to `y` of Maslov index `m`, whatever their multiplicities at the markings. -/
+/-- *Finitely many nonnegative domains of each Maslov index.* With Euler characteristic $`1` for
+every square, the Heegaard diagram of a grid diagram has only finitely many nonnegative domains from
+{lean}`x` to {lean}`y` of Maslov index {lean}`m`, whatever their multiplicities at the markings. -/
 theorem finite_setOf_isDomainBetween_nonneg_maslovIndex_eq (x y : G.heegaardRegionSystem.Generator)
     (m : ℚ) :
     {D | G.heegaardRegionSystem.IsDomainBetween x y D ∧ 0 ≤ D ∧

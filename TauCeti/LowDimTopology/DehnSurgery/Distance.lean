@@ -7,50 +7,56 @@ module
 
 public import TauCeti.LinearAlgebra.Orientation.IntersectionForm
 public import TauCeti.LowDimTopology.DehnSurgery.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance of slopes on a torus
 
-The *distance* of two slopes `s`, `s'` on a torus `T` is `Δ(s, s') = |a · b|`, the absolute value
-of the intersection number of primitive classes `a`, `b ∈ H₁(T; ℤ)` representing them
-(`TauCeti.Slope.distance`). Geometrically it is the minimal number of intersection points of
-simple closed curves of slopes `s` and `s'`; it governs Dehn filling, and for instance the
-slopes at distance one from the fibre slope `h` of a Seifert fibred piece are its *boundary
-sections*, the slopes of curves meeting a fibre once. The intersection number depends on an
-orientation of `T`, but its absolute value does not, so `Δ` is defined on `Slope M` for any
-`ℤ`-module `M` free of rank two, with no orientation and no framing.
+The _distance_ of two slopes $`s`, $`s'` on a torus $`T` is $`\Delta(s, s') = |a \cdot b|`, the
+absolute value of the intersection number of primitive classes $`a`, $`b \in H_1(T; \mathbb{Z})`
+representing them ({forward}`TauCeti.Slope.distance`). Geometrically it is the minimal number of
+intersection points of simple closed curves of slopes $`s` and $`s'`; it governs Dehn filling, and
+for instance the slopes at distance one from the fibre slope $`h` of a Seifert fibred piece are its
+*boundary sections*, the slopes of curves meeting a fibre once. The intersection number depends on
+an orientation of $`T`, but its absolute value does not, so $`\Delta` is defined on
+{name}`TauCeti.Slope` $`M` for any $`\mathbb{Z}`-module $`M` free of rank two, with no orientation
+and no framing.
 
-Fix an orientation and a primitive class `h`. A class `s` with `s · h = 1` is a *section class*
-of `h`; the section classes are the classes `s + n h`, `n ∈ ℤ`
-(`Orientation.eq_add_smul_of_intersectionForm_eq_one`), and every slope at distance one from `h`
-is represented by exactly one of them (`Orientation.sectionSlopeEquiv`). So the slopes at distance
-one from `h` form a torsor under `ℤ`, acting by `s ↦ s + n h`.
+Fix an orientation and a primitive class $`h`. A class $`s` with $`s \cdot h = 1` is a _section
+class_ of $`h`; the section classes are the classes $`s + n h`, $`n \in \mathbb{Z}`
+({name}`Orientation.eq_add_smul_of_intersectionForm_eq_one`), and every slope at distance one from
+$`h` is represented by exactly one of them ({forward}`Orientation.sectionSlopeEquiv`). So the slopes
+at distance one from $`h` form a torsor under $`\mathbb{Z}`, acting by $`s \mapsto s + n h`.
 
 ## Main definitions
 
-* `TauCeti.Slope.distance`: the distance `Δ(s, s')` of two slopes, a natural number.
-* `Orientation.sectionSlopeEquiv`: for `s · h = 1`, the bijection `n ↦ [s + n h]` from `ℤ` onto
-  the slopes at distance one from the slope of `h`; its inverse sends the slope of a section class
-  `v` to `s · v` (`Orientation.sectionSlopeEquiv_symm_apply`).
+* {forward}`TauCeti.Slope.distance`: the distance $`\Delta(s, s')` of two slopes, a natural number.
+* {forward}`Orientation.sectionSlopeEquiv`: for $`s \cdot h = 1`, the bijection
+  $`n \mapsto [s + n h]` from $`\mathbb{Z}` onto the slopes at distance one from the slope of $`h`;
+  its inverse sends the slope of a section class $`v` to $`s \cdot v`
+  ({forward}`Orientation.sectionSlopeEquiv_symm_apply`).
 
 ## Main results
 
-* `Orientation.slope_distance_mk_mk`: `Δ([a], [b]) = |a · b|` for the intersection form of any
-  orientation.
-* `TauCeti.Slope.distance_of_isEmpty`: `Δ` is `0` on a module with no basis indexed by `Fin 2`.
-* `TauCeti.Slope.distance_comm`, `TauCeti.Slope.distance_self`: `Δ` is symmetric and
-  `Δ(s, s) = 0`.
-* `TauCeti.Slope.distance_eq_zero_iff`: on a free module of rank two, `Δ(s, s') = 0` exactly when
-  `s = s'`.
-* `LinearEquiv.slope_distance_congr`: `Δ` is invariant under linear equivalences, in particular
-  under the maps induced on `H₁` by homeomorphisms of tori.
-* `TauCeti.FramedBoundaryTorus.distance_meridian_longitude`: the meridian and longitude of a
-  framing are at distance one.
+* {forward}`Orientation.slope_distance_mk_mk`: $`\Delta([a], [b]) = |a \cdot b|` for the
+  intersection form of any orientation.
+* {forward}`TauCeti.Slope.distance_of_isEmpty`: $`\Delta` is $`0` on a module with no basis indexed
+  by {lean}`Fin 2`.
+* {forward}`TauCeti.Slope.distance_comm`, {forward}`TauCeti.Slope.distance_self`: $`\Delta` is
+  symmetric and $`\Delta(s, s) = 0`.
+* {forward}`TauCeti.Slope.distance_eq_zero_iff`: on a free module of rank two, $`\Delta(s, s') = 0`
+  exactly when $`s = s'`.
+* {forward}`LinearEquiv.slope_distance_congr`: $`\Delta` is invariant under linear equivalences, in
+  particular under the maps induced on $`H_1` by homeomorphisms of tori.
+* {forward}`TauCeti.FramedBoundaryTorus.distance_meridian_longitude`: the meridian and longitude of
+  a framing are at distance one.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Chapter 9.
-* C. McA. Gordon, *Dehn filling: a survey*, Banach Center Publ. 42 (1998), for the distance of
+* D. Rolfsen, _Knots and Links_, Chapter 9.
+* C. McA. Gordon, _Dehn filling: a survey_, Banach Center Publ. 42 (1998), for the distance of
   slopes.
 -/
 
@@ -65,10 +71,11 @@ variable {M N : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module 
 namespace Slope
 
 open Classical in
-/-- The **distance** `Δ(s, s')` of two slopes: the absolute value `|a · b|` of the intersection
-number of primitive representatives `a` of `s` and `b` of `s'`, for the orientation of any basis
-of `M` indexed by `Fin 2` (`Orientation.slope_distance_mk_mk` shows that every orientation gives the
-same value). It is `0` when `M` has no such basis. -/
+/-- The *distance* $`\Delta(s, s')` of two slopes: the absolute value $`|a \cdot b|` of the
+intersection number of primitive representatives $`a` of {lean}`s` and $`b` of {lean}`s'`, for the
+orientation of any basis of {lean}`M` indexed by {lean}`Fin 2`
+({forward}`Orientation.slope_distance_mk_mk` shows that every orientation gives the same value). It
+is $`0` when {lean}`M` has no such basis. -/
 noncomputable def distance (s s' : Slope M) : ℕ :=
   if h : Nonempty (Basis (Fin 2) ℤ M) then
     lift (fun a _ ↦ lift (fun b _ ↦ (h.some.orientation.intersectionForm a b).natAbs)
@@ -80,7 +87,7 @@ noncomputable def distance (s s' : Slope M) : ℕ :=
       s s'
   else 0
 
-/-- The distance vanishes on a module with no basis indexed by `Fin 2`. -/
+/-- The distance vanishes on a module with no basis indexed by {lean}`Fin 2`. -/
 theorem distance_of_isEmpty [IsEmpty (Basis (Fin 2) ℤ M)] (s s' : Slope M) :
     distance s s' = 0 := by
   simp [distance]
@@ -95,8 +102,8 @@ open TauCeti
 
 variable {M : Type*} [AddCommGroup M] [Module ℤ M]
 
-/-- **The distance of slopes is the absolute intersection number** of primitive representatives,
-for any orientation `o`: `Δ([a], [b]) = |a · b|`. -/
+/-- *The distance of slopes is the absolute intersection number* of primitive representatives,
+for any orientation {lean}`o`: $`\Delta([a], [b]) = |a \cdot b|`. -/
 theorem slope_distance_mk_mk (o : Orientation ℤ M (Fin 2)) {a b : M} (ha : IsPrimitive a)
     (hb : IsPrimitive b) :
     (Slope.mk a ha).distance (Slope.mk b hb) = (o.intersectionForm a b).natAbs := by
@@ -133,8 +140,8 @@ theorem distance_self (s : Slope M) : distance s s = 0 := by
   induction s using induction_on with | h a ha =>
   simp [h.some.orientation.slope_distance_mk_mk]
 
-/-- **Distance zero.** On a free `ℤ`-module of rank two, two slopes are at distance zero exactly
-when they are equal. -/
+/-- *Distance zero.* On a free $`\mathbb{Z}`-module of rank two, two slopes are at distance zero
+exactly when they are equal. -/
 theorem distance_eq_zero_iff [Module.Free ℤ M] (hM : finrank ℤ M = 2) {s s' : Slope M} :
     distance s s' = 0 ↔ s = s' := by
   refine ⟨fun hss' ↦ ?_, fun h ↦ h ▸ distance_self s⟩
@@ -178,9 +185,9 @@ open TauCeti
 
 variable {M N : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module ℤ N]
 
-/-- **Invariance of the distance.** Transporting slopes along a linear equivalence `φ : M ≃ N`,
-for instance the map induced on first homology by a homeomorphism of tori, preserves their
-distance. -/
+/-- *Invariance of the distance.* Transporting slopes along a linear equivalence
+$`\varphi : M \simeq N`, for instance the map induced on first homology by a homeomorphism of tori,
+preserves their distance. -/
 @[simp]
 theorem slope_distance_congr (φ : M ≃ₗ[ℤ] N) (s s' : Slope M) :
     (Slope.congr φ s).distance (Slope.congr φ s') = s.distance s' := by
@@ -201,9 +208,10 @@ open TauCeti
 
 variable {M : Type*} [AddCommGroup M] [Module ℤ M] (o : Orientation ℤ M (Fin 2)) {s h : M}
 
-/-- **Boundary sections form a torsor under `ℤ`.** If `s · h = 1`, then `n ↦ [s + n h]` is a
-bijection from `ℤ` onto the slopes at distance one from the slope of `h`: every such slope has a
-unique representative `s + n h` with `(s + n h) · h = 1`. -/
+/-- *Boundary sections form a torsor under $`\mathbb{Z}`.* If $`s \cdot h = 1`, then
+$`n \mapsto [s + n h]` is a bijection from $`\mathbb{Z}` onto the slopes at distance one from the
+slope of {lean}`h`: every such slope has a unique representative $`s + n h` with
+$`(s + n h) \cdot h = 1`. -/
 noncomputable def sectionSlopeEquiv (hsh : o.intersectionForm s h = 1) :
     ℤ ≃ {σ : Slope M // σ.distance
       (Slope.mk h (o.isPrimitive_of_intersectionForm_eq_one_right hsh)) = 1} :=
@@ -223,15 +231,16 @@ noncomputable def sectionSlopeEquiv (hsh : o.intersectionForm s h = 1) :
     · refine ⟨o.intersectionForm s (-v), Subtype.ext ((Slope.mk_eq_mk_iff _ _).2 (Or.inr ?_))⟩
       exact (o.eq_add_smul_of_intersectionForm_eq_one hsh (by simp [hσ])).symm
 
-/-- The slope at distance one from `h` attached to `n` is that of the section class `s + n h`. -/
+/-- The slope at distance one from {lean}`h` attached to {lean}`n` is that of the section class
+$`s + n h`. -/
 @[simp]
 theorem coe_sectionSlopeEquiv_apply (hsh : o.intersectionForm s h = 1) (n : ℤ) :
     (o.sectionSlopeEquiv hsh n : Slope M) = Slope.mk (s + n • h)
       (o.isPrimitive_of_intersectionForm_eq_one_left (h := h) (by simpa using hsh)) :=
   (rfl)
 
-/-- The inverse of `Orientation.sectionSlopeEquiv` sends the slope of a section class `v`, with
-`v · h = 1`, to the integer `n = s · v`, for which `v = s + n h`. -/
+/-- The inverse of {name}`Orientation.sectionSlopeEquiv` sends the slope of a section class
+{lean}`v`, with $`v \cdot h = 1`, to the integer $`n = s \cdot v`, for which $`v = s + n h`. -/
 theorem sectionSlopeEquiv_symm_apply (hsh : o.intersectionForm s h = 1) {v : M}
     (hvh : o.intersectionForm v h = 1) :
     (o.sectionSlopeEquiv hsh).symm

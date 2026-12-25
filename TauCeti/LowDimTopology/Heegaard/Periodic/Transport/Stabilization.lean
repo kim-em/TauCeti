@@ -7,51 +7,56 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.Periodic.Transport
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting periodic domains along stabilizations and destabilizations
 
-A periodic transport (`TauCeti.HeegaardRegionSystem.PeriodicTransport`) records what a sequence of
-moves does to the periodic domains of a pointed Heegaard diagram: an identification of the periodic
-domains, a map of generators, and the law that transported periodic domains keep their Maslov
-indices at transported generators. This file extends periodic transports along stabilizations of
-their target diagram, and back along destabilizations.
+A periodic transport ({name}`TauCeti.HeegaardRegionSystem.PeriodicTransport`) records what a
+sequence of moves does to the periodic domains of a pointed Heegaard diagram: an identification of
+the periodic domains, a map of generators, and the law that transported periodic domains keep their
+Maslov indices at transported generators. This file extends periodic transports along stabilizations
+of their target diagram, and back along destabilizations.
 
-Stabilizing `H'` in a region `r₀` adds one `α`-curve and one `β`-curve meeting in a single new point
-and keeps the regions, the domains and the periodic domains
-(`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`); the generators gain the new point
-(`TauCeti.HeegaardRegionSystem.stabilizeGeneratorEquiv`), and with the Euler characteristic of `r₀`
-lowered by one the Maslov indices are unchanged
-(`TauCeti.HeegaardRegionSystem.maslovIndex_stabilize`). So the periodic transports into `H'` are
-the periodic transports into the stabilized diagram
-(`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilizeEquiv`): a periodic transport extends
-along the stabilization (`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilize`) and along the
-destabilization (`TauCeti.HeegaardRegionSystem.PeriodicTransport.destabilize`), the two operations
-being inverse to each other. Both keep the regions
-(`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_stabilize`,
-`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_destabilize`), so a winding region of
-the admissibility criteria of `TauCeti.LowDimTopology.Heegaard.Periodic.Transport` stays one. The
-transported periodic domains are unchanged; only the number of curves of the target diagram
-changes, which a periodic transport allows.
+Stabilizing $`H'` in a region $`r_0` adds one $`\alpha`-curve and one $`\beta`-curve meeting in a
+single new point and keeps the regions, the domains and the periodic domains
+({name}`TauCeti.HeegaardRegionSystem.periodicDomains_stabilize`); the generators gain the new point
+({name}`TauCeti.HeegaardRegionSystem.stabilizeGeneratorEquiv`), and with the Euler characteristic of
+$`r_0` lowered by one the Maslov indices are unchanged
+({name}`TauCeti.HeegaardRegionSystem.maslovIndex_stabilize`). So the periodic transports into $`H'`
+are the periodic transports into the stabilized diagram
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilizeEquiv`): a periodic transport
+extends along the stabilization
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilize`) and along the destabilization
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.destabilize`), the two operations being
+inverse to each other. Both keep the regions
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_stabilize`,
+{forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_destabilize`), so a winding
+region of the admissibility criteria of {module}`TauCeti.LowDimTopology.Heegaard.Periodic.Transport`
+stays one. The transported periodic domains are unchanged; only the number of curves of the target
+diagram changes, which a periodic transport allows.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilize`: the extension of a periodic transport
-  along a stabilization of its target.
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.destabilize`: the extension of a periodic
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilize`: the extension of a periodic
+  transport along a stabilization of its target.
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.destabilize`: the extension of a periodic
   transport into a stabilized diagram along its destabilization.
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilizeEquiv`: the periodic transports into a
-  diagram are those into its stabilization.
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.stabilizeEquiv`: the periodic transports
+  into a diagram are those into its stabilization.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_stabilize` and
-  `TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_destabilize`: both keep the regions.
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_stabilize` and
+  {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_destabilize`: both keep the
+  regions.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §5 (admissible diagrams by winding,
   Lemmas 5.2 and 5.4) and §10 (stabilization invariance).
 -/
@@ -73,8 +78,8 @@ variable {n n' : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   {H : HeegaardRegionSystem n Point Region Basepoint} {χ : Region → ℤ}
   {H' : HeegaardRegionSystem n' Point' Region' Basepoint'} {χ' : Region' → ℤ} (r₀ : Region')
 
-/-- The extension of a periodic transport into `H'` along the stabilization of `H'` in the region
-`r₀`, for the Euler characteristic of `r₀` lowered by one. -/
+/-- The extension of a periodic transport into {lean}`H'` along the stabilization of {lean}`H'` in
+the region {lean}`r₀`, for the Euler characteristic of {lean}`r₀` lowered by one. -/
 noncomputable def stabilize (T : PeriodicTransport H χ H' χ') :
     PeriodicTransport H χ (H'.stabilize r₀) (stabilizeEuler χ' r₀) where
   equiv := T.equiv.trans (AddEquiv.addSubgroupCongr (H'.periodicDomains_stabilize r₀).symm)
@@ -93,8 +98,9 @@ theorem stabilize_generator (T : PeriodicTransport H χ H' χ') :
     (T.stabilize r₀).generator = H'.stabilizeGenerator r₀ ∘ T.generator :=
   (rfl)
 
-/-- The extension of a periodic transport into the stabilization of `H'` in the region `r₀`, for
-the Euler characteristic of `r₀` lowered by one, along the destabilization back to `H'`. -/
+/-- The extension of a periodic transport into the stabilization of {lean}`H'` in the region
+{lean}`r₀`, for the Euler characteristic of {lean}`r₀` lowered by one, along the destabilization
+back to {lean}`H'`. -/
 noncomputable def destabilize (T : PeriodicTransport H χ (H'.stabilize r₀) (stabilizeEuler χ' r₀)) :
     PeriodicTransport H χ H' χ' where
   equiv := T.equiv.trans (AddEquiv.addSubgroupCongr (H'.periodicDomains_stabilize r₀))
@@ -127,8 +133,8 @@ theorem stabilize_destabilize
     (T.destabilize r₀).stabilize r₀ = T :=
   PeriodicTransport.ext (AddEquiv.ext fun P => Subtype.ext (by simp)) (funext fun x => by simp)
 
-/-- **The periodic transports into a diagram are those into its stabilization**, by extending along
-the stabilization in the region `r₀` and back along the destabilization. -/
+/-- *The periodic transports into a diagram are those into its stabilization*, by extending along
+the stabilization in the region {lean}`r₀` and back along the destabilization. -/
 noncomputable def stabilizeEquiv :
     PeriodicTransport H χ H' χ' ≃
       PeriodicTransport H χ (H'.stabilize r₀) (stabilizeEuler χ' r₀) where

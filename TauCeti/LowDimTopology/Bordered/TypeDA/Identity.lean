@@ -7,27 +7,31 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Basic
 import TauCeti.RingTheory.Idempotents.Corner.Peirce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The identity type `DA` bimodule
+# The identity type $`DA` bimodule
 
-When the idempotents `ι s` of `A` are cycles summing to `1`, the
-identity bimodule `[I]` (`TauCeti.TypeDAStructure.identity`) has one generator at each
-idempotent and the single operation `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t`. If the idempotents are
-moreover orthogonal, the coefficients of `[I] ⊠ N` restricted to the generators `(idem x, x)` are
-those of `N`, and the other generators carry zero coefficients
-(`TauCeti.TypeDAStructure.boxCoeff_identity`). The identity bimodule is compatible with the
-right idempotents `s ↦ s` (`TauCeti.TypeDAStructure.isRightIdemCompatible_identity`), balanced
-over them (`TauCeti.TypeDAStructure.isIdemBalanced_identity`), strictly unital
-(`TauCeti.TypeDAStructure.isStrictlyUnital_identity`), and
-`[I] ⊠_I N` is `N`: its generators are the pairs `(idem x, x)`, with the idempotents and the
-coefficients of `N` (`TauCeti.TypeDAStructure.boxTensorTypeD_identity_idem`,
-`TauCeti.TypeDAStructure.boxTensorTypeD_identity_coeff`).
+When the idempotents $`\iota s` of $`A` are cycles summing to $`1`, the identity bimodule $`[I]`
+({forward}`TauCeti.TypeDAStructure.identity`) has one generator at each idempotent and the single
+operation $`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t`. If the idempotents
+are moreover orthogonal, the coefficients of $`[I] \boxtimes N` restricted to the generators
+$`(\operatorname{idem}(x), x)` are those of $`N`, and the other generators carry zero coefficients
+({forward}`TauCeti.TypeDAStructure.boxCoeff_identity`). The identity bimodule is compatible with the
+right idempotents $`s \mapsto s`
+({forward}`TauCeti.TypeDAStructure.isRightIdemCompatible_identity`), balanced over them
+({forward}`TauCeti.TypeDAStructure.isIdemBalanced_identity`), strictly unital
+({forward}`TauCeti.TypeDAStructure.isStrictlyUnital_identity`), and $`[I] \boxtimes_I N` is $`N`:
+its generators are the pairs $`(\operatorname{idem}(x), x)`, with the idempotents and the
+coefficients of $`N` ({forward}`TauCeti.TypeDAStructure.boxTensorTypeD_identity_idem`,
+{forward}`TauCeti.TypeDAStructure.boxTensorTypeD_identity_coeff`).
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.
 -/
 
 public section
@@ -42,8 +46,8 @@ variable {R A S : Type*} [Semiring R] [Semiring A] [Module R A] [SMulCommClass R
   [IsScalarTower R A A] {ι : S → A}
 
 variable (ι) in
-/-- The operations of the identity bimodule: `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t`, all others
-zero. -/
+/-- The operations of the identity bimodule:
+$`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t`, all others zero. -/
 private noncomputable def identityCoeff :
     (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (Matrix S S A)
   | 0 => 0
@@ -70,7 +74,8 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {S : Type*}
 variable {d : A →ₗ[R] A} {ι : S → A}
 
 /-- The relation of length two of the identity bimodule:
-`∑ u, ι s * a₀ * ι u * ι u * a₁ * ι t = ι s * a₀ * a₁ * ι t` cancels the product term. -/
+$`\sum_u \iota(s) \cdot a_0 \cdot \iota(u) \cdot \iota(u) \cdot a_1 \cdot \iota(t) = \iota(s) \cdot a_0 \cdot a_1 \cdot \iota(t)`
+cancels the product term. -/
 private theorem identityCoeff_stasheff_two [Fintype S] [CharP R 2] (hιι : ∀ s, ι s * ι s = ι s)
     (hsum : ∑ s, ι s = 1) (a : Fin 2 → A) :
     typeDAComp (identityCoeff (R := R) ι) 2 a + (identityCoeff (R := R) ι 2 a).map d +
@@ -97,9 +102,10 @@ private theorem identityCoeff_stasheff_two [Fintype S] [CharP R 2] (hιι : ∀ 
 variable [Fintype S] [CharP R 2]
 
 variable (ι) in
-/-- **The identity type `DA` bimodule** `[I]` of a differential algebra `(A, d)` whose idempotents
-`ι s` are cycles and sum to `1`, over a ring of characteristic two: one generator `s` at each
-idempotent, with `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t` and all other operations zero. -/
+/-- *The identity type $`DA` bimodule* $`[I]` of a differential algebra $`(A, d)` whose idempotents
+$`\iota s` are cycles and sum to $`1`, over a ring of characteristic two: one generator $`s` at each
+idempotent, with $`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t` and all
+other operations zero. -/
 noncomputable def identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) : TypeDAStructure d d ι S where
   idem s := s
@@ -150,31 +156,34 @@ theorem identity_idem (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (identity ι hd hι hιι hsum).idem s = s :=
   (rfl)
 
-/-- The operation `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t` of the identity bimodule. -/
+/-- The operation $`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t` of the
+identity bimodule. -/
 @[simp]
 theorem identity_coeff_one_apply (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) (a : Fin 1 → A) (s t : S) :
     (identity ι hd hι hιι hsum).coeff 1 a s t = ι s * a 0 * ι t :=
   identityCoeff_one_apply a s t
 
-/-- The operations of the identity bimodule other than `δ¹₂` vanish. -/
+/-- The operations of the identity bimodule other than $`\delta^1_2` vanish. -/
 theorem identity_coeff_eq_zero (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) {n : ℕ} (hn : n ≠ 1) :
     (identity ι hd hι hιι hsum).coeff n = 0 :=
   identityCoeff_eq_zero hn
 
 /-- The operations of the identity bimodule vanish from arity two on, so it can be boxed with any
-type `D` structure (`TauCeti.TypeDAStructure.boxTypeD`). -/
+type $`D` structure ({name}`TauCeti.TypeDAStructure.boxTypeD`). -/
 theorem exists_forall_ge_identity_coeff_eq_zero (hd : IsUngradedDGAlgebra d)
     (hι : ∀ s, d (ι s) = 0) (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) :
     ∃ K, ∀ k, K ≤ k → (identity ι hd hι hιι hsum).coeff k = 0 :=
   ⟨2, fun _ hk => identity_coeff_eq_zero hd hι hιι hsum (by omega)⟩
 
-/-- **The coefficients of `[I] ⊠ N`.** If moreover the idempotents are orthogonal, the coefficient
-of `[I] ⊠ N` from `(s, x)` to `(t, x')` is the coefficient of `N` from `x` to `x'` when `s` and `t`
-are the idempotents of `x` and `x'`, and zero otherwise. So the coefficients restricted to the
-generators `(idem x, x)` are those of `N`, and the other generators, the elementary tensors
-`s ⊗ x` with `ι s * ι (idem x) = 0` that vanish over the idempotents, carry zero coefficients. -/
+/-- *The coefficients of $`[I] \boxtimes N`.* If moreover the idempotents are orthogonal, the
+coefficient of $`[I] \boxtimes N` from $`(s, x)` to $`(t, x')` is the coefficient of {lean}`N` from
+$`x` to $`x'` when $`s` and $`t` are the idempotents of $`x` and $`x'`, and zero otherwise. So the
+coefficients restricted to the generators $`(\operatorname{idem}(x), x)` are those of {lean}`N`, and
+the other generators, the elementary tensors $`s \otimes x` with
+$`\iota(s) \cdot \iota(\operatorname{idem}(x)) = 0` that vanish over the idempotents, carry zero
+coefficients. -/
 theorem boxCoeff_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) (hιo : ∀ s t, s ≠ t → ι s * ι t = 0)
     [DecidableEq S] {X : Type*} [Fintype X] [DecidableEq X] (N : TypeDStructure d ι X)
@@ -196,9 +205,10 @@ theorem boxCoeff_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 
     rw [ite_eq_right fun h => h₁ h.1, ← N.idem_mul_coeff]
     simp only [← mul_assoc, hιo _ _ h₁, zero_mul]
 
-/-- The identity bimodule is compatible with right idempotents, the generator `s` lying on the
-right in the summand of `ι s`: its only operation `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t` sees `a`
-through `a * ι t` in its coefficient to `t`. -/
+/-- The identity bimodule is compatible with right idempotents, the generator $`s` lying on the
+right in the summand of $`\iota s`: its only operation
+$`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t` sees $`a` through
+$`a \cdot \iota(t)` in its coefficient to $`t`. -/
 theorem isRightIdemCompatible_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) :
     (identity ι hd hι hιι hsum).IsRightIdemCompatible ι id where
@@ -210,10 +220,11 @@ theorem isRightIdemCompatible_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s
     | n + 1 =>
       simp [identity_coeff_eq_zero hd hι hιι hsum (show n + 1 + 1 ≠ 1 by omega)]
 
-/-- The identity bimodule is balanced over the idempotents, the generator `s` lying on the right
-in the summand of `ι s`: its only operation `δ¹₂(s, a) = ∑ t, ι s * a * ι t ⊗ t` sees `a` through
-`ι s * a`, and it has no operations with two or more inputs between which an idempotent could
-pass. -/
+/-- The identity bimodule is balanced over the idempotents, the generator $`s` lying on the right in
+the summand of $`\iota s`: its only operation
+$`\delta^1_2(s, a) = \sum_t \iota(s) \cdot a \cdot \iota(t) \otimes t` sees $`a` through
+$`\iota(s) \cdot a`, and it has no operations with two or more inputs between which an idempotent
+could pass. -/
 theorem isIdemBalanced_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) :
     (identity ι hd hι hιι hsum).IsIdemBalanced ι id where
@@ -228,9 +239,9 @@ theorem isIdemBalanced_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι
 
 variable [DecidableEq S] {X : Type*} [Fintype X] [DecidableEq X]
 
-/-- **The identity bimodule is strictly unital** for orthogonal idempotents: its operation
-`δ¹₂(s, ι u) = ∑ t, ι s * ι u * ι t ⊗ t` is `ι s ⊗ s` when `u = s` and `0` otherwise, and it has no
-operations with more inputs. -/
+/-- *The identity bimodule is strictly unital* for orthogonal idempotents: its operation
+$`\delta^1_2(s, \iota(u)) = \sum_t \iota(s) \cdot \iota(u) \cdot \iota(t) \otimes t` is
+$`\iota s \otimes s` when $`u = s` and $`0` otherwise, and it has no operations with more inputs. -/
 theorem isStrictlyUnital_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) (hιo : ∀ s t, s ≠ t → ι s * ι t = 0) :
     (identity ι hd hι hιι hsum).IsStrictlyUnital ι id where
@@ -246,12 +257,13 @@ theorem isStrictlyUnital_identity (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (
   coeff_eq_zero {n} hn a _ _ _ := by
     rw [identity_coeff_eq_zero hd hι hιι hsum (show n ≠ 1 by omega), zero_apply]
 
-/-- **`[I] ⊠ N` is `N` over the idempotents.** If the idempotents are moreover orthogonal, the
-generators of the box tensor product over the idempotents of the identity bimodule with `N` are
-the pairs `(idem x, x)`, identified with the generators `x` of `N` by `p ↦ p.1.2`, and this
-identification carries the coefficients of `[I] ⊠_I N` to those of `N`. It also carries the
-idempotents (`TauCeti.TypeDAStructure.boxTensorTypeD_identity_idem`), so it is an isomorphism of
-type `D` structures. -/
+/-- *$`[I] \boxtimes N` is {lean}`N` over the idempotents.* If the idempotents are moreover
+orthogonal, the generators of the box tensor product over the idempotents of the identity bimodule
+with {lean}`N` are the pairs $`(\operatorname{idem}(x), x)`, identified with the generators $`x` of
+{lean}`N` by {lean}`fun p : {p : S × X // p.1 = N.idem p.2} => p.1.2`, and this identification
+carries the coefficients of $`[I] \boxtimes_I N` to those of {lean}`N`. It also carries the
+idempotents ({forward}`TauCeti.TypeDAStructure.boxTensorTypeD_identity_idem`), so it is an
+isomorphism of type $`D` structures. -/
 theorem boxTensorTypeD_identity_coeff (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) (hιo : ∀ s t, s ≠ t → ι s * ι t = 0)
     (N : TypeDStructure d ι X) (p q : {p : S × X // p.1 = N.idem p.2}) :
@@ -262,7 +274,8 @@ theorem boxTensorTypeD_identity_coeff (hd : IsUngradedDGAlgebra d) (hι : ∀ s,
   rw [boxTensorTypeD_coeff, boxCoeff_identity hd hι hιι hsum hιo,
     ite_eq_left ⟨p.property, q.property⟩]
 
-/-- The idempotent of a generator `(idem x, x)` of `[I] ⊠_I N` is the idempotent of `x`. -/
+/-- The idempotent of a generator $`(\operatorname{idem}(x), x)` of $`[I] \boxtimes_I N` is the
+idempotent of $`x`. -/
 theorem boxTensorTypeD_identity_idem (hd : IsUngradedDGAlgebra d) (hι : ∀ s, d (ι s) = 0)
     (hιι : ∀ s, ι s * ι s = ι s) (hsum : ∑ s, ι s = 1) (hιo : ∀ s t, s ≠ t → ι s * ι t = 0)
     (N : TypeDStructure d ι X) (p : {p : S × X // p.1 = N.idem p.2}) :

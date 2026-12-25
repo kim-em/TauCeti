@@ -10,54 +10,59 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Circle.NotSimplyConnected
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import TauCeti.LowDimTopology.DehnSurgery.Unknot
 public import TauCeti.LowDimTopology.Heegaard.FundamentalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus-one Heegaard splittings of Dehn fillings
 
-A Dehn filling `Y` of a knot exterior `E` glues a solid torus `V = D² × S¹` to `E` along their
-boundary tori (`TauCeti.DehnFilling`). When the exterior is itself a solid torus, the two pieces
-`E` and `V` are handlebodies of genus one covering `Y` and meeting in their common boundary torus,
-so they form a Heegaard splitting of genus one of `Y` (`TauCeti.DehnFilling.heegaardSplitting`).
-Hence every such filling has Heegaard genus at most one
-(`TauCeti.DehnFilling.heegaardGenus_le_one`).
+A Dehn filling $`Y` of a knot exterior $`E` glues a solid torus $`V = D^2 \times S^1` to $`E` along
+their boundary tori ({name}`TauCeti.DehnFilling`). When the exterior is itself a solid torus, the
+two pieces $`E` and $`V` are handlebodies of genus one covering $`Y` and meeting in their common
+boundary torus, so they form a Heegaard splitting of genus one of $`Y`
+({forward}`TauCeti.DehnFilling.heegaardSplitting`). Hence every such filling has Heegaard genus at
+most one ({forward}`TauCeti.DehnFilling.heegaardGenus_le_one`).
 
-The hypothesis on the exterior is that some homeomorphism `e : E ≃ₜ D² × S¹` carries the boundary
-torus of `E` into the boundary torus `∂D² × S¹`. It is used to see that every point of the common
-torus is a limit of points of `E` off the torus, so that the torus is the frontier of `V` in `Y`
-as well as that of `E`. The exterior of the unknot in `S³` is such a solid torus
-(`TauCeti.unknotExteriorHomeomorph`, which exchanges the circle factors on the boundary torus), so
-every Dehn filling of the exterior of the unknot has Heegaard genus at most one
-(`TauCeti.DehnFilling.heegaardGenus_le_one_of_unknot`). Classically these fillings are `S³`,
-`S¹ × S²` and the lens spaces.
+The hypothesis on the exterior is that some homeomorphism $`e : E \simeq_{t} D^2 \times S^1` carries
+the boundary torus of $`E` into the boundary torus $`\partial D^2 \times S^1`. It is used to see
+that every point of the common torus is a limit of points of $`E` off the torus, so that the torus
+is the frontier of $`V` in $`Y` as well as that of $`E`. The exterior of the unknot in $`S^3` is
+such a solid torus ({name}`TauCeti.unknotExteriorHomeomorph`, which exchanges the circle factors on
+the boundary torus), so every Dehn filling of the exterior of the unknot has Heegaard genus at most
+one ({forward}`TauCeti.DehnFilling.heegaardGenus_le_one_of_unknot`). Classically these fillings are
+$`S^3`, $`S^1 \times S^2` and the lens spaces.
 
-For the `0`-surgery on the unknot, `S¹ × S²` (`TauCeti.unknotZeroDehnFilling`), the splitting
-consists of the solid tori `S¹ × D²₊` and `S¹ × D²₋` over the two closed hemispheres of `S²`. The
-fundamental group of `S¹ × S²` is nontrivial, being the product of those of `S¹` and `S²`
-(`FundamentalGroup.prodMulEquiv`), and its rank is at most the Heegaard genus
-(`TauCeti.rank_fundamentalGroup_le_heegaardGenus`). So `S¹ × S²` has Heegaard genus exactly one
-(`TauCeti.heegaardGenus_circle_prod_sphere`), equal to the rank of its fundamental group, as in
-Waldhausen's rank-versus-genus conjecture (`TauCeti.RankGenusConjecture`).
+For the $`0`-surgery on the unknot, $`S^1 \times S^2` ({name}`TauCeti.unknotZeroDehnFilling`), the
+splitting consists of the solid tori $`S^1 \times D^2_+` and $`S^1 \times D^2_-` over the two closed
+hemispheres of $`S^2`. The fundamental group of $`S^1 \times S^2` is nontrivial, being the product
+of those of $`S^1` and $`S^2` ({name}`FundamentalGroup.prodMulEquiv`), and its rank is at most the
+Heegaard genus ({name}`TauCeti.rank_fundamentalGroup_le_heegaardGenus`). So $`S^1 \times S^2` has
+Heegaard genus exactly one ({forward}`TauCeti.heegaardGenus_circle_prod_sphere`), equal to the rank
+of its fundamental group, as in Waldhausen's rank-versus-genus conjecture
+({name (scope := "TauCeti.LowDimTopology.Heegaard.RankGenus")}`TauCeti.RankGenusConjecture`).
 
 ## Main definitions
 
-* `TauCeti.DehnFilling.heegaardSplitting`: the genus-one Heegaard splitting of a Dehn filling of a
-  knot exterior which is a solid torus, into the exterior and the filling solid torus.
+* {forward}`TauCeti.DehnFilling.heegaardSplitting`: the genus-one Heegaard splitting of a Dehn
+  filling of a knot exterior which is a solid torus, into the exterior and the filling solid torus.
 
 ## Main results
 
-* `TauCeti.DehnFilling.heegaardGenus_le_one`: such a filling has Heegaard genus at most one.
-* `TauCeti.DehnFilling.heegaardGenus_le_one_of_unknot`: every Dehn filling of the exterior of the
-  unknot has Heegaard genus at most one.
-* `TauCeti.heegaardGenus_circle_prod_sphere`: `S¹ × S²` has Heegaard genus one.
-* `TauCeti.heegaardGenus_circle_prod_sphere_eq_rank`: the Heegaard genus of `S¹ × S²` is the rank
-  of its fundamental group.
+* {forward}`TauCeti.DehnFilling.heegaardGenus_le_one`: such a filling has Heegaard genus at most
+  one.
+* {forward}`TauCeti.DehnFilling.heegaardGenus_le_one_of_unknot`: every Dehn filling of the exterior
+  of the unknot has Heegaard genus at most one.
+* {forward}`TauCeti.heegaardGenus_circle_prod_sphere`: $`S^1 \times S^2` has Heegaard genus one.
+* {forward}`TauCeti.heegaardGenus_circle_prod_sphere_eq_rank`: the Heegaard genus of
+  $`S^1 \times S^2` is the rank of its fundamental group.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9 (Dehn surgery on the unknot
-  glues two solid tori, giving `S³`, `S¹ × S²` and the lens spaces).
-* J. Hempel, *3-Manifolds*, Annals of Mathematics Studies 86, Princeton University Press (1976),
-  Chapter 2 (Heegaard splittings; the closed `3`-manifolds of Heegaard genus at most one).
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9 (Dehn surgery on the unknot
+  glues two solid tori, giving $`S^3`, $`S^1 \times S^2` and the lens spaces).
+* J. Hempel, _3-Manifolds_, Annals of Mathematics Studies 86, Princeton University Press (1976),
+  Chapter 2 (Heegaard splittings; the closed $`3`-manifolds of Heegaard genus at most one).
 -/
 
 public section
@@ -75,7 +80,7 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] {f : Circle → X} {Φ : So
   {Y : Type*} [TopologicalSpace Y]
 
 /-- Every point of the boundary torus of the filling solid torus is a limit of points of the
-filling solid torus outside the exterior: the images of the points `‖w‖ < 1`. -/
+filling solid torus outside the exterior: the images of the points $`\|w\| < 1`. -/
 private theorem inter_subset_closure_compl_range_exteriorEmbedding (F : DehnFilling h s Y) :
     range F.exteriorEmbedding ∩ range F.solidTorusEmbedding ⊆
       closure (range F.exteriorEmbedding)ᶜ := by
@@ -91,9 +96,10 @@ private theorem inter_subset_closure_compl_range_exteriorEmbedding (F : DehnFill
   rw [SolidTorus.closure_setOf_norm_lt_one]
   exact mem_univ _
 
-/-- If the exterior is a solid torus through a homeomorphism `e` carrying its boundary torus into
-`∂D² × S¹`, every point of the boundary torus of the exterior is a limit of points of the exterior
-outside the filling solid torus: the images under `e⁻¹` of the points `‖w‖ < 1`. -/
+/-- If the exterior is a solid torus through a homeomorphism {lean}`e` carrying its boundary torus
+into $`\partial D^2 \times S^1`, every point of the boundary torus of the exterior is a limit of
+points of the exterior outside the filling solid torus: the images under $`e^{-1}` of the points
+$`\|w\| < 1`. -/
 private theorem inter_subset_closure_compl_range_solidTorusEmbedding (F : DehnFilling h s Y)
     (e : knotExterior (Φ := Φ) ≃ₜ SolidTorus)
     (he : ∀ q, e (h.exteriorBoundaryInclusion q) ∈ range SolidTorus.boundaryInclusion) :
@@ -117,10 +123,10 @@ private theorem inter_subset_closure_compl_range_solidTorusEmbedding (F : DehnFi
   rw [SolidTorus.closure_setOf_norm_lt_one]
   exact mem_univ _
 
-/-- **A Dehn filling of a solid torus is a genus-one Heegaard splitting.** If the knot exterior is
-a solid torus, through a homeomorphism `e` carrying its boundary torus into the boundary torus
-`∂D² × S¹`, then the exterior and the filling solid torus of a Dehn filling form a Heegaard
-splitting of genus one of the filled space. -/
+/-- *A Dehn filling of a solid torus is a genus-one Heegaard splitting.* If the knot exterior is a
+solid torus, through a homeomorphism {lean}`e` carrying its boundary torus into the boundary torus
+$`\partial D^2 \times S^1`, then the exterior and the filling solid torus of a Dehn filling form a
+Heegaard splitting of genus one of the filled space. -/
 def heegaardSplitting (F : DehnFilling h s Y) (e : knotExterior (Φ := Φ) ≃ₜ SolidTorus)
     (he : ∀ q, e (h.exteriorBoundaryInclusion q) ∈ range SolidTorus.boundaryInclusion) :
     HeegaardSplitting Y :=
@@ -150,15 +156,15 @@ theorem heegaardSplitting_right :
   rw [heegaardSplitting, HeegaardSplitting.ofIsClosed_right]
 
 /-- A Dehn filling of a knot exterior which is a solid torus, with its boundary torus carried
-into `∂D² × S¹`, has Heegaard genus at most one. -/
+into $`\partial D^2 \times S^1`, has Heegaard genus at most one. -/
 theorem heegaardGenus_le_one (F : DehnFilling h s Y) (e : knotExterior (Φ := Φ) ≃ₜ SolidTorus)
     (he : ∀ q, e (h.exteriorBoundaryInclusion q) ∈ range SolidTorus.boundaryInclusion)
     [Nonempty (HeegaardSplitting Y)] : heegaardGenus Y ≤ 1 :=
   (heegaardGenus_le (F.heegaardSplitting e he)).trans_eq (F.heegaardSplitting_genus e he)
 
-/-- **Every Dehn filling of the exterior of the unknot has Heegaard genus at most one.** The
+/-- *Every Dehn filling of the exterior of the unknot has Heegaard genus at most one.* The
 exterior of the standard solid torus neighbourhood of the unknot is the complementary solid torus
-of `S³`, so it and the filling solid torus form a genus-one Heegaard splitting. -/
+of $`S^3`, so it and the filling solid torus form a genus-one Heegaard splitting. -/
 theorem heegaardGenus_le_one_of_unknot
     {s : Slope isSolidTorusNeighborhood_unknotSolidTorus.framedBoundaryTorus.H}
     (F : DehnFilling isSolidTorusNeighborhood_unknotSolidTorus s Y)
@@ -168,31 +174,31 @@ theorem heegaardGenus_le_one_of_unknot
 
 end DehnFilling
 
-/-! ### `S¹ × S²` -/
+/-! ### $`S^1 \times S^2` -/
 
 section CircleProdSphere
 
-/-- `S¹ × S²` has a Heegaard splitting: the genus-one splitting into the solid tori `S¹ × D²₊` and
-`S¹ × D²₋` of the `0`-surgery on the unknot. -/
+/-- $`S^1 \times S^2` has a Heegaard splitting: the genus-one splitting into the solid tori
+$`S^1 \times D^2_+` and $`S^1 \times D^2_-` of the $`0`-surgery on the unknot. -/
 instance : Nonempty (HeegaardSplitting (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
   ⟨unknotZeroDehnFilling.heegaardSplitting unknotExteriorHomeomorph
     unknotExteriorHomeomorph_exteriorBoundaryInclusion_mem_range⟩
 
-/-- The product charts of `S¹ × S²` (`TauCeti.chartedSpaceProd`), with values in `ℝ¹ × ℝ²`: the
-charts of the circle and of the sphere. -/
+/-- The product charts of $`S^1 \times S^2` ({name}`TauCeti.chartedSpaceProd`), with values in
+$`\mathbb{R}^1 \times \mathbb{R}^2`: the charts of the circle and of the sphere. -/
 noncomputable instance instChartedSpaceCircleProdSphere :
     ChartedSpace (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 2))
       (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   chartedSpaceProd _ _ _ _
 
-/-- The fundamental group of `S¹ × S²` is finitely generated. -/
+/-- The fundamental group of $`S^1 \times S^2` is finitely generated. -/
 instance fg_fundamentalGroup_circle_prod_sphere
     (x : Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Group.FG (FundamentalGroup (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) x) :=
   (Classical.arbitrary (HeegaardSplitting _)).fg_fundamentalGroup
     (E := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 2)) (by simp) x
 
-/-- The rank of the fundamental group of `S¹ × S²` is at most its Heegaard genus. -/
+/-- The rank of the fundamental group of $`S^1 \times S^2` is at most its Heegaard genus. -/
 private theorem rank_fundamentalGroup_le_heegaardGenus_circle_prod_sphere
     (x : Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Group.rank (FundamentalGroup (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) x) ≤
@@ -200,8 +206,8 @@ private theorem rank_fundamentalGroup_le_heegaardGenus_circle_prod_sphere
   rank_fundamentalGroup_le_heegaardGenus
     (E := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 2)) (by simp) x
 
-/-- The fundamental group of `S¹ × S²` has rank one: it is nontrivial, being the product of those
-of `S¹` and `S²`, and its rank is at most the Heegaard genus, which is at most one. -/
+/-- The fundamental group of $`S^1 \times S^2` has rank one: it is nontrivial, being the product of
+those of $`S^1` and $`S^2`, and its rank is at most the Heegaard genus, which is at most one. -/
 theorem rank_fundamentalGroup_circle_prod_sphere
     (x : Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Group.rank (FundamentalGroup (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) x) = 1 := by
@@ -216,9 +222,9 @@ theorem rank_fundamentalGroup_circle_prod_sphere
   have := unknotZeroDehnFilling.heegaardGenus_le_one_of_unknot
   omega
 
-/-- **`S¹ × S²` has Heegaard genus one.** It has the genus-one splitting of the `0`-surgery on the
-unknot, and none of genus zero, since its fundamental group has rank one while its rank is at most
-the Heegaard genus. -/
+/-- *$`S^1 \times S^2` has Heegaard genus one.* It has the genus-one splitting of the $`0`-surgery
+on the unknot, and none of genus zero, since its fundamental group has rank one while its rank is at
+most the Heegaard genus. -/
 theorem heegaardGenus_circle_prod_sphere :
     heegaardGenus (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) = 1 := by
   let x : Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
@@ -227,7 +233,7 @@ theorem heegaardGenus_circle_prod_sphere :
     ((rank_fundamentalGroup_circle_prod_sphere x).ge.trans
       (rank_fundamentalGroup_le_heegaardGenus_circle_prod_sphere x))
 
-/-- **`S¹ × S²` satisfies Waldhausen's equation**: its Heegaard genus equals the rank of its
+/-- *$`S^1 \times S^2` satisfies Waldhausen's equation*: its Heegaard genus equals the rank of its
 fundamental group, both being one. -/
 theorem heegaardGenus_circle_prod_sphere_eq_rank
     (x : Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :

@@ -11,41 +11,46 @@ public import TauCeti.KnotTheory.Grid.Homology.FullyBlocked.Invariance
 public import TauCeti.LowDimTopology.Heegaard.Grid.Hat.Differential
 public import TauCeti.LowDimTopology.Heegaard.StableInvariant
 import TauCeti.KnotTheory.Grid.Grading.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hat homology of the Heegaard diagram of a grid diagram
 
-Let `G` be an `n × n` grid diagram and `H` its multi-pointed genus-one Heegaard diagram
-(`TauCeti.GridDiagram.heegaardRegionSystem`), with the `n` markings `O` and the `n` markings `X`
-as basepoints and Euler characteristic `1` on every square. Its hat differential counts the
-nonnegative domains of Maslov index one avoiding every basepoint, and under the identification of
-grid states with generators it is the fully blocked grid differential
-(`TauCeti.GridDiagram.hatDifferential_comp_domLCongr`). This file passes that chain-level
+Let $`G` be an $`n \times n` grid diagram and $`H` its multi-pointed genus-one Heegaard diagram
+({name}`TauCeti.GridDiagram.heegaardRegionSystem`), with the $`n` markings $`O` and the $`n`
+markings $`X` as basepoints and Euler characteristic $`1` on every square. Its hat differential
+counts the nonnegative domains of Maslov index one avoiding every basepoint, and under the
+identification of grid states with generators it is the fully blocked grid differential
+({name}`TauCeti.GridDiagram.hatDifferential_comp_domLCongr`). This file passes that chain-level
 identification to homology:
 
-* the hat homology of `H` is the fully blocked grid homology `GH~(G)`
-  (`TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`), the class of a cycle going to the
-  class of the corresponding chain of grid states;
+* the hat homology of $`H` is the fully blocked grid homology $`\widetilde{\mathit{GH}}(G)`
+  ({forward}`TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`), the class of a cycle going
+  to the class of the corresponding chain of grid states;
 * for a grid diagram with an odd number of components, in particular a knot, the
-  `(O-Maslov, Alexander)` bidegree of grid states bigrades the chain group of `H`, the hat
-  differential has bidegree `(-1, 0)`
-  (`TauCeti.OddComponentGridDiagram.isHomogeneous_hatDifferential`), and the resulting bigrading
-  of the hat homology (`TauCeti.OddComponentGridDiagram.hatHomologyGrading`) is carried to the
-  bigrading of `GH~(G)` (`TauCeti.OddComponentGridDiagram.map_hatHomologyGrading`). So the pieces
-  of the hat homology have the dimensions recorded by the Poincaré series of `GH~(G)`
-  (`TauCeti.OddComponentGridDiagram.finrank_hatHomologyGrading_piece`).
+  $`(O\text{-Maslov}, \text{Alexander})` bidegree of grid states bigrades the chain group of $`H`,
+  the hat differential has bidegree $`(-1, 0)`
+  ({forward}`TauCeti.OddComponentGridDiagram.isHomogeneous_hatDifferential`), and the resulting
+  bigrading of the hat homology ({forward}`TauCeti.OddComponentGridDiagram.hatHomologyGrading`) is
+  carried to the bigrading of $`\widetilde{\mathit{GH}}(G)`
+  ({forward}`TauCeti.OddComponentGridDiagram.map_hatHomologyGrading`). So the pieces of the hat
+  homology have the dimensions recorded by the Poincaré series of $`\widetilde{\mathit{GH}}(G)`
+  ({forward}`TauCeti.OddComponentGridDiagram.finrank_hatHomologyGrading_piece`).
 
-Combined with the invariance of `GH~` this exhibits the basepoint factor of the multi-pointed hat
-complex. Each grid stabilization doubles the dimension of the hat homology
-(`TauCeti.OddComponentGridDiagram.finrank_hatHomology_of_isStabilization`), and for grid diagrams
-of sizes `n` and `m` related by grid moves, `2 ^ m dim = 2 ^ n dim'`
-(`TauCeti.OddComponentGridDiagram.two_pow_mul_finrank_hatHomology_eq_of_movesTo`). By
-Manolescu–Ozsváth–Sarkar the hat homology of an `n × n` grid is `HFK^ ⊗ V^{n-1}`, with `V`
-two-dimensional, so its dimension is `2 ^ (n - 1)` times an invariant; equivalently, as proved
-here, its dimension divided by the normalisation `2 ^ n` is invariant under grid moves. A `2 × 2`
-grid diagram presents the unknot; its Heegaard diagram has two generators
-(`TauCeti.GridDiagram.card_generator`), the hat differential vanishes, and the hat homology has
-dimension `2 = 1 · 2¹` (`TauCeti.GridDiagram.finrank_hatHomology_of_two`).
+Combined with the invariance of $`\widetilde{\mathit{GH}}` this exhibits the basepoint factor of the
+multi-pointed hat complex. Each grid stabilization doubles the dimension of the hat homology
+({forward}`TauCeti.OddComponentGridDiagram.finrank_hatHomology_of_isStabilization`), and for grid
+diagrams of sizes $`n` and $`m` related by grid moves, $`2^m \dim = 2^n \dim'`
+({forward}`TauCeti.OddComponentGridDiagram.two_pow_mul_finrank_hatHomology_eq_of_movesTo`). By
+Manolescu–Ozsváth–Sarkar the hat homology of an $`n \times n` grid is
+$`\widehat{\mathit{HFK}} \otimes V^{n-1}`, with $`V` two-dimensional, so its dimension is
+$`2^{n - 1}` times an invariant; equivalently, as proved here, its dimension divided by the
+normalisation $`2^n` is invariant under grid moves. A $`2 \times 2` grid diagram presents the
+unknot; its Heegaard diagram has two generators ({name}`TauCeti.GridDiagram.card_generator`), the
+hat differential vanishes, and the hat homology has dimension $`2 = 1 \cdot 2^1`
+({forward}`TauCeti.GridDiagram.finrank_hatHomology_of_two`).
 
 The comparison is combinatorial: it identifies the hat complex whose differential counts index-one
 domains. That each empty rectangle carries exactly one holomorphic disk modulo translation is
@@ -53,29 +58,32 @@ analytic and is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`: the hat homology of the Heegaard
-  diagram of a grid diagram is the fully blocked grid homology.
-* `TauCeti.OddComponentGridDiagram.hatChainGrading`: the `(O-Maslov, Alexander)` bigrading of the
-  chain group of the Heegaard diagram.
-* `TauCeti.OddComponentGridDiagram.hatHomologyGrading`: the induced bigrading of its hat homology.
+* {forward}`TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`: the hat homology of the
+  Heegaard diagram of a grid diagram is the fully blocked grid homology.
+* {forward}`TauCeti.OddComponentGridDiagram.hatChainGrading`: the
+  $`(O\text{-Maslov}, \text{Alexander})` bigrading of the chain group of the Heegaard diagram.
+* {forward}`TauCeti.OddComponentGridDiagram.hatHomologyGrading`: the induced bigrading of its hat
+  homology.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.map_hatHomologyGrading`: the identification with `GH~` respects
-  the bigradings.
-* `TauCeti.OddComponentGridDiagram.finrank_hatHomologyGrading_piece`: the bigraded dimensions of
-  the hat homology are the coefficients of the Poincaré series of `GH~`.
-* `TauCeti.OddComponentGridDiagram.two_pow_mul_finrank_hatHomology_eq_of_movesTo`: the dimension
-  of the hat homology of an `n × n` grid divided by `2 ^ n` is invariant under grid moves.
+* {forward}`TauCeti.OddComponentGridDiagram.map_hatHomologyGrading`: the identification with
+  $`\widetilde{\mathit{GH}}` respects the bigradings.
+* {forward}`TauCeti.OddComponentGridDiagram.finrank_hatHomologyGrading_piece`: the bigraded
+  dimensions of the hat homology are the coefficients of the Poincaré series of
+  $`\widetilde{\mathit{GH}}`.
+* {forward}`TauCeti.OddComponentGridDiagram.two_pow_mul_finrank_hatHomology_eq_of_movesTo`: the
+  dimension of the hat homology of an $`n \times n` grid divided by $`2^n` is invariant under grid
+  moves.
 
 ## References
 
-* C. Manolescu, P. Ozsváth and S. Sarkar, *A combinatorial description of knot Floer homology*,
-  Ann. of Math. **169** (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691),
+* C. Manolescu, P. Ozsváth and S. Sarkar, _A combinatorial description of knot Floer homology_,
+  Ann. of Math. *169* (2009), [arXiv:math/0607691](https://arxiv.org/abs/math/0607691),
   Theorem 1.1 and §2, identifying the hat complex of the Heegaard diagram of a grid diagram with
-  the grid complex, with the factor `V^{n-1}` in bidegrees `(0, 0)` and `(-1, -1)`.
-* P. Ozsváth, A. Stipsicz and Z. Szabó, *Grid Homology for Knots and Links*, Mathematical Surveys
-  and Monographs **208**, AMS (2015), §4.6 and Chapter 5, for the fully blocked grid homology and
+  the grid complex, with the factor $`V^{n-1}` in bidegrees $`(0, 0)` and $`(-1, -1)`.
+* P. Ozsváth, A. Stipsicz and Z. Szabó, _Grid Homology for Knots and Links_, Mathematical Surveys
+  and Monographs *208*, AMS (2015), §4.6 and Chapter 5, for the fully blocked grid homology and
   its stabilization factor.
 -/
 
@@ -92,10 +100,10 @@ variable {n : ℕ} [NeZero n] (G : GridDiagram n)
 /-- The identification of chains of grid states with chains of generators. -/
 local notation "ι" => Finsupp.domLCongr (M := ZMod 2) (R := ZMod 2) (gridStateEquivGenerator G)
 
-/-- **The hat homology of a grid diagram is its fully blocked grid homology.** Under the
+/-- *The hat homology of a grid diagram is its fully blocked grid homology.* Under the
 identification of grid states with generators, the hat homology of the Heegaard diagram of a grid
-diagram, for Euler characteristic `1` on every square, is the fully blocked grid homology
-`GH~(G)`. -/
+diagram, for Euler characteristic $`1` on every square, is the fully blocked grid homology
+$`\widetilde{\mathit{GH}}(G)`. -/
 noncomputable def hatHomologyEquivFullyBlockedHomology :
     G.heegaardRegionSystem.hatHomology 1 G.hatDifferential_comp_self_eq_zero ≃ₗ[ZMod 2]
       G.fullyBlockedHomology :=
@@ -114,8 +122,8 @@ theorem domLCongr_symm_mem_fullyBlockedCycles
   apply (ι).injective
   rw [← hatDifferential_domLCongr, LinearEquiv.apply_symm_apply, hz, map_zero]
 
-/-- The identification of the hat homology with `GH~` sends the class of a cycle `z` of the hat
-differential to the class of its chain of grid states. -/
+/-- The identification of the hat homology with $`\widetilde{\mathit{GH}}` sends the class of a
+cycle {lean}`z` of the hat differential to the class of its chain of grid states. -/
 @[simp]
 theorem hatHomologyEquivFullyBlockedHomology_mk
     (z : LinearMap.ker (G.heegaardRegionSystem.hatDifferential 1)) :
@@ -133,8 +141,8 @@ theorem hatHomologyEquivFullyBlockedHomology_mk
   ext1
   simp only [LinearEquiv.coe_ofEq_apply, LinearEquiv.apply_symm_apply]
 
-/-- The inverse identification sends the class of a fully blocked cycle `z` to the class of its
-chain of generators. -/
+/-- The inverse identification sends the class of a fully blocked cycle {lean}`z` to the class of
+its chain of generators. -/
 @[simp]
 theorem hatHomologyEquivFullyBlockedHomology_symm_mk (z : G.fullyBlockedCycles) :
     G.hatHomologyEquivFullyBlockedHomology.symm (Submodule.Quotient.mk z) =
@@ -145,23 +153,24 @@ theorem hatHomologyEquivFullyBlockedHomology_symm_mk (z : G.fullyBlockedCycles) 
   ext1
   simp only [LinearEquiv.symm_apply_apply]
 
-/-- The hat homology of the Heegaard diagram of a grid diagram has the dimension of `GH~(G)`. -/
+/-- The hat homology of the Heegaard diagram of a grid diagram has the dimension of
+$`\widetilde{\mathit{GH}}(G)`. -/
 theorem finrank_hatHomology :
     finrank (ZMod 2) (G.heegaardRegionSystem.hatHomology 1 G.hatDifferential_comp_self_eq_zero) =
       finrank (ZMod 2) G.fullyBlockedHomology :=
   G.hatHomologyEquivFullyBlockedHomology.finrank_eq
 
 /-- In grid size at most two the hat homology of the Heegaard diagram of a grid diagram has
-dimension `n!`: the hat differential vanishes. -/
+dimension $`n!`: the hat differential vanishes. -/
 theorem finrank_hatHomology_of_le_two (hn : n ≤ 2) :
     finrank (ZMod 2) (G.heegaardRegionSystem.hatHomology 1 G.hatDifferential_comp_self_eq_zero) =
       n.factorial := by
   rw [finrank_hatHomology, G.finrank_fullyBlockedHomology_of_le_two hn]
 
-/-- **The hat homology of a `2 × 2` grid diagram is two-dimensional.** A `2 × 2` grid diagram
-presents the unknot, whose hat knot Floer homology has dimension `1`; its Heegaard diagram has two
-pairs of basepoints, and the hat homology is `1 · 2¹`-dimensional, the factor `V` of the extra
-pair of basepoints. -/
+/-- *The hat homology of a $`2 \times 2` grid diagram is two-dimensional.* A $`2 \times 2` grid
+diagram presents the unknot, whose hat knot Floer homology has dimension $`1`; its Heegaard diagram
+has two pairs of basepoints, and the hat homology is $`1 \cdot 2^1`-dimensional, the factor $`V` of
+the extra pair of basepoints. -/
 theorem finrank_hatHomology_of_two (G : GridDiagram 2) :
     finrank (ZMod 2) (G.heegaardRegionSystem.hatHomology 1 G.hatDifferential_comp_self_eq_zero) =
       2 := by
@@ -180,15 +189,15 @@ local notation "F" => ZMod 2
 /-- The identification of chains of grid states with chains of generators. -/
 local notation "ι" => Finsupp.domLCongr (M := F) (R := F) (gridStateEquivGenerator G.val)
 
-/-- The **`(O-Maslov, Alexander)` bigrading of the chain group** of the Heegaard diagram of a grid
-diagram with an odd number of components: the generator of a grid state `x` lies in bidegree
-`G.bidegree x`. -/
+/-- The *$`(O\text{-Maslov}, \text{Alexander})` bigrading of the chain group* of the Heegaard
+diagram of a grid diagram with an odd number of components: the generator of a grid state $`x` lies
+in bidegree {lean}`G.bidegree` of $`x`. -/
 noncomputable def hatChainGrading :
     InternalGrading F (G.val.heegaardRegionSystem.Generator →₀ F) (ℤ × ℤ) :=
   InternalGrading.finsupp F fun g => G.bidegree (G.val.gridStateEquivGenerator.symm g)
 
-/-- A chain of generators has bidegree `p` exactly when every generator in its support comes from
-a grid state of bidegree `p`. -/
+/-- A chain of generators has bidegree {lean}`p` exactly when every generator in its support comes
+from a grid state of bidegree {lean}`p`. -/
 @[simp]
 theorem mem_hatChainGrading_piece_iff {p : ℤ × ℤ}
     {c : G.val.heegaardRegionSystem.Generator →₀ F} :
@@ -196,8 +205,8 @@ theorem mem_hatChainGrading_piece_iff {p : ℤ × ℤ}
       ∀ g, c g ≠ 0 → G.bidegree (G.val.gridStateEquivGenerator.symm g) = p :=
   InternalGrading.mem_finsupp_piece_iff
 
-/-- The chain of generators of a chain of grid states has bidegree `p` exactly when the chain is
-homogeneous of bidegree `p` for the grid bigrading. -/
+/-- The chain of generators of a chain of grid states has bidegree {lean}`p` exactly when the chain
+is homogeneous of bidegree {lean}`p` for the grid bigrading. -/
 theorem domLCongr_mem_hatChainGrading_piece_iff {p : ℤ × ℤ} {c : GridChain F n} :
     ι c ∈ G.hatChainGrading.piece p ↔
       c ∈ LinearMap.range (G.bigradedChainInclusion F p) := by
@@ -218,9 +227,9 @@ theorem domLCongr_mem_hatChainGrading_piece_iff {p : ℤ × ℤ} {c : GridChain 
     · exact h
     · exact absurd rfl hx
 
-/-- **The hat differential has bidegree `(-1, 0)`.** For the `(O-Maslov, Alexander)` bigrading of
-the chain group, the hat differential of the Heegaard diagram of a grid diagram lowers the
-`O`-Maslov grading by one and preserves the Alexander grading. -/
+/-- *The hat differential has bidegree $`(-1, 0)`.* For the $`(O\text{-Maslov}, \text{Alexander})`
+bigrading of the chain group, the hat differential of the Heegaard diagram of a grid diagram lowers
+the {name}`O`-Maslov grading by one and preserves the Alexander grading. -/
 theorem isHomogeneous_hatDifferential :
     (G.val.heegaardRegionSystem.hatDifferential 1).IsHomogeneous G.hatChainGrading.piece
       G.hatChainGrading.piece (-1, 0) := by
@@ -240,9 +249,9 @@ theorem isHomogeneous_hatDifferential :
   rw [G.bidegree_eq_sub_of_fullyBlockedRectangleCount_ne_zero hcoef, hx, sub_eq_add_neg,
     Prod.neg_mk, neg_zero]
 
-/-- The **bigrading of the hat homology** of the Heegaard diagram of a grid diagram with an odd
-number of components, by the `O`-Maslov and Alexander gradings of grid states: the piece of
-bidegree `p` consists of the classes of cycles of bidegree `p`. -/
+/-- The *bigrading of the hat homology* of the Heegaard diagram of a grid diagram with an odd
+number of components, by the {name}`O`-Maslov and Alexander gradings of grid states: the piece of
+bidegree $`p` consists of the classes of cycles of bidegree $`p`. -/
 noncomputable def hatHomologyGrading :
     InternalGrading F
       (G.val.heegaardRegionSystem.hatHomology 1 G.val.hatDifferential_comp_self_eq_zero)
@@ -250,8 +259,8 @@ noncomputable def hatHomologyGrading :
   G.hatChainGrading.homology G.isHomogeneous_hatDifferential
     G.val.hatDifferential_comp_self_eq_zero
 
-/-- A class of the hat homology has bidegree `p` exactly when it is the class of a cycle of
-bidegree `p`. -/
+/-- A class of the hat homology has bidegree {lean}`p` exactly when it is the class of a cycle of
+bidegree {lean}`p`. -/
 theorem mem_hatHomologyGrading_piece_iff {p : ℤ × ℤ}
     {y : G.val.heegaardRegionSystem.hatHomology 1 G.val.hatDifferential_comp_self_eq_zero} :
     y ∈ G.hatHomologyGrading.piece p ↔
@@ -261,8 +270,8 @@ theorem mem_hatHomologyGrading_piece_iff {p : ℤ × ℤ}
             G.val.hatDifferential_comp_self_eq_zero z = y :=
   InternalGrading.mem_homology_piece_iff _ _ _
 
-/-- A class of the hat homology has bidegree `p` exactly when its image in `GH~` has bidegree
-`p`. -/
+/-- A class of the hat homology has bidegree {lean}`p` exactly when its image in
+$`\widetilde{\mathit{GH}}` has bidegree {lean}`p`. -/
 theorem hatHomologyEquivFullyBlockedHomology_mem_bigradedFullyBlockedHomologyPiece_iff
     {p : ℤ × ℤ}
     {y : G.val.heegaardRegionSystem.hatHomology 1 G.val.hatDifferential_comp_self_eq_zero} :
@@ -282,10 +291,10 @@ theorem hatHomologyEquivFullyBlockedHomology_mem_bigradedFullyBlockedHomologyPie
     rw [← G.domLCongr_mem_hatChainGrading_piece_iff, LinearEquiv.apply_symm_apply]
     exact hz
 
-/-- **The identification of the hat homology with `GH~` respects the bigradings.** Transported
-along `TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`, the `(O-Maslov, Alexander)`
-bigrading of the hat homology of the Heegaard diagram of a grid diagram is the bigrading of the
-fully blocked grid homology. -/
+/-- *The identification of the hat homology with $`\widetilde{\mathit{GH}}` respects the
+bigradings.* Transported along {name}`TauCeti.GridDiagram.hatHomologyEquivFullyBlockedHomology`, the
+$`(O\text{-Maslov}, \text{Alexander})` bigrading of the hat homology of the Heegaard diagram of a
+grid diagram is the bigrading of the fully blocked grid homology. -/
 theorem map_hatHomologyGrading :
     G.hatHomologyGrading.map G.val.hatHomologyEquivFullyBlockedHomology =
       G.bigradedFullyBlockedHomologyGrading :=
@@ -294,9 +303,9 @@ theorem map_hatHomologyGrading :
       ← hatHomologyEquivFullyBlockedHomology_mem_bigradedFullyBlockedHomologyPiece_iff,
       LinearEquiv.apply_symm_apply]
 
-/-- **The bigraded dimensions of the hat homology of a grid diagram.** The piece of bidegree `p`
+/-- *The bigraded dimensions of the hat homology of a grid diagram.* The piece of bidegree {lean}`p`
 of the hat homology of the Heegaard diagram of a grid diagram has the dimension recorded in
-bidegree `p` by the Poincaré series of the fully blocked grid homology. -/
+bidegree {lean}`p` by the Poincaré series of the fully blocked grid homology. -/
 theorem finrank_hatHomologyGrading_piece (p : ℤ × ℤ) :
     finrank F (G.hatHomologyGrading.piece p) =
       G.bigradedFullyBlockedHomologyPoincareSeries.coeff p := by
@@ -305,17 +314,17 @@ theorem finrank_hatHomologyGrading_piece (p : ℤ × ℤ) :
     InternalGrading.map_piece, LinearEquiv.finrank_map_eq]
 
 /-- The dimension of the hat homology of the Heegaard diagram of a grid diagram is the total
-dimension of the Poincaré series of `GH~`. -/
+dimension of the Poincaré series of $`\widetilde{\mathit{GH}}`. -/
 theorem finrank_hatHomology_eq_totalDim :
     finrank F (G.val.heegaardRegionSystem.hatHomology 1 G.val.hatDifferential_comp_self_eq_zero) =
       Bigraded.totalDim G.bigradedFullyBlockedHomologyPoincareSeries := by
   rw [totalDim_bigradedFullyBlockedHomologyPoincareSeries, GridDiagram.finrank_hatHomology]
 
-/-- **The basepoint factor of the hat homology of a grid diagram.** If the `n × n` grid diagram
-`G` and the `m × m` grid diagram `G'` are related by grid moves, the dimensions of the hat
-homologies of their Heegaard diagrams satisfy `2 ^ m dim = 2 ^ n dim'`: after division by `2 ^ n`
-(equivalently by the factor `2 ^ (n - 1)` of the `n - 1` extra pairs of basepoints), the dimension
-is invariant under grid moves. -/
+/-- *The basepoint factor of the hat homology of a grid diagram.* If the $`n \times n` grid diagram
+{lean}`G` and the $`m \times m` grid diagram {lean}`G'` are related by grid moves, the dimensions of
+the hat homologies of their Heegaard diagrams satisfy $`2^m \dim = 2^n \dim'`: after division by
+$`2^n` (equivalently by the factor $`2^{n - 1}` of the $`n - 1` extra pairs of basepoints), the
+dimension is invariant under grid moves. -/
 theorem two_pow_mul_finrank_hatHomology_eq_of_movesTo [NeZero m]
     {G' : OddComponentGridDiagram m} (h : MovesTo G.val G'.val) :
     2 ^ m * finrank F
@@ -326,8 +335,8 @@ theorem two_pow_mul_finrank_hatHomology_eq_of_movesTo [NeZero m]
     ← Bigraded.totalDim_mul_W_pow, ← Bigraded.totalDim_mul_W_pow,
     bigradedFullyBlockedHomologyPoincareSeries_mul_W_pow_eq_of_movesTo h]
 
-/-- **A grid stabilization doubles the hat homology.** The hat homology of the Heegaard diagram of
-a stabilization of a grid diagram has twice the dimension: the factor `V` of the extra pair of
+/-- *A grid stabilization doubles the hat homology.* The hat homology of the Heegaard diagram of
+a stabilization of a grid diagram has twice the dimension: the factor $`V` of the extra pair of
 basepoints. -/
 theorem finrank_hatHomology_of_isStabilization {G' : OddComponentGridDiagram (n + 1)}
     (h : IsStabilization G.val G'.val) :

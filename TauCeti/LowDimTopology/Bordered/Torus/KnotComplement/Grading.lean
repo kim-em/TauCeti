@@ -12,98 +12,116 @@ import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LowDimTopology.Bordered.Torus.Grading
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Maslov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gradings of the type `D` structures of knot complements
+# Gradings of the type $`D` structures of knot complements
 
-The type `D` structure `TauCeti.SimplifiedKnotComplex.typeD` of a knot complement with framing `n`
-is built from simplified arrow data of the shape of the knot Floer complex `CFK⁻(K)`: a vertically
-simplified basis `ξ`, a horizontally simplified basis `η`, their arrows, the distinguished elements
-`ξ₀` and `η₀` and an integer `τ`. This file grades it, in the sense of Lipshitz, Ozsváth and
-Thurston, by a set `T` with an action of the grading group `G = StrandGradingGroup (Fin 4)` of the
-torus algebra: every coefficient `δ¹ x ∋ a ⊗ y` satisfies `gr(a) • gr y = λ⁻¹ • gr x`, so that `δ¹`
-is homogeneous of degree `λ⁻¹`. The input is a choice of Maslov and Alexander gradings of the two
-bases with the conventions of `CFK⁻(K)` (`TauCeti.SimplifiedKnotComplex.Grading`): vertical arrows
-of length `ℓ` lower `(M, A)` by `(1, ℓ)`, horizontal arrows of length `ℓ` raise them by
-`(2ℓ - 1, ℓ)`, `ξ₀` has gradings `(0, τ)`, `η₀` has gradings `(-2τ, -τ)`, and the change of basis
-between `ξ` and `η` preserves the gradings.
+The type $`D` structure {name}`TauCeti.SimplifiedKnotComplex.typeD` of a knot complement with
+framing $`n` is built from simplified arrow data of the shape of the knot Floer complex
+$`\operatorname{CFK}^-(K)`: a vertically simplified basis $`\xi`, a horizontally simplified basis
+$`\eta`, their arrows, the distinguished elements $`\xi_0` and $`\eta_0` and an integer $`\tau`.
+This file grades it, in the sense of Lipshitz, Ozsváth and Thurston, by a set $`T` with an action of
+the grading group
+{forward_lean (ns := TauCeti.SimplifiedKnotComplex.Grading)}`G = StrandGradingGroup (Fin 4)` of the
+torus algebra: every coefficient $`\delta^1 x \ni a \otimes y` satisfies
+$`\operatorname{gr}(a) \cdot \operatorname{gr}(y) = \lambda^{-1} \cdot \operatorname{gr}(x)`, so
+that $`\delta^1` is homogeneous of degree $`\lambda^{-1}`. The input is a choice of Maslov and
+Alexander gradings of the two bases with the conventions of $`\operatorname{CFK}^-(K)`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading`): vertical arrows of length $`\mathcal{l}` lower
+$`(M, A)` by $`(1, \mathcal{l})`, horizontal arrows of length $`\mathcal{l}` raise them by
+$`(2\mathcal{l} - 1, \mathcal{l})`, $`\xi_0` has gradings $`(0, \tau)`, $`\eta_0` has gradings
+$`(-2\tau, -\tau)`, and the change of basis between $`\xi` and $`\eta` preserves the gradings.
 
-**The degrees.** A generator `ξ a` of gradings `(M, A)` has degree `gr(M, A) • t` for a base point
-`t ∈ T`, where `gr(M, A) = λ^(M - A) (λ gr(ρ₂₃))^(-A)` has Maslov component `M - 3A / 2` and
-boundary `A ([1] - [3])` (`TauCeti.SimplifiedKnotComplex.generatorGrading`,
-`TauCeti.SimplifiedKnotComplex.generatorGrading_eq_lambda_zpow_mul_zpow`). The generators of the
-chains of the arrows and of the unstable chain have the degrees forced by their arrows, starting
-from `ξ s`, `η s` and `ξ₀` (`TauCeti.SimplifiedKnotComplex.Grading.typeDGrading`). The arrows at the
-far ends of the chains of a vertical or horizontal arrow are then homogeneous exactly because of
-the changes of `(M, A)` along it: in `G`,
+*The degrees.* A generator $`\xi a` of gradings $`(M, A)` has degree $`gr(M, A) \cdot t` for a base
+point $`t \in T`, where
+$`\operatorname{gr}(M, A) = \lambda^{M - A} (\lambda \operatorname{gr}(\rho_{23}))^{-A}` has Maslov
+component $`M - 3A / 2` and boundary $`A([1] - [3])`
+({forward}`TauCeti.SimplifiedKnotComplex.generatorGrading`,
+{forward}`TauCeti.SimplifiedKnotComplex.generatorGrading_eq_lambda_zpow_mul_zpow`). The generators
+of the chains of the arrows and of the unstable chain have the degrees forced by their arrows,
+starting from $`\xi s`, $`\eta s` and $`\xi_0`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.typeDGrading`). The arrows at the far ends of the
+chains of a vertical or horizontal arrow are then homogeneous exactly because of the changes of
+$`(M, A)` along it: in $`G`,
 
-`λ gr(ρ₁₂₃) (λ gr(ρ₂₃))^(ℓ-1) (λ gr(ρ₁))⁻¹ gr(M, A) = gr(M - 1, A - ℓ)` and
-`λ gr(ρ₃) (λ gr(ρ₂₃))^(ℓ-1) λ gr(ρ₂) gr(M + 2ℓ - 1, A + ℓ) = gr(M, A)`.
+$`\lambda \operatorname{gr}(\rho_{123}) (\lambda \operatorname{gr}(\rho_{23}))^{\ell-1} (\lambda \operatorname{gr}(\rho_1))^{-1} \operatorname{gr}(M, A) = \operatorname{gr}(M - 1, A - \ell)`
+and
+$`\lambda \operatorname{gr}(\rho_3) (\lambda \operatorname{gr}(\rho_{23}))^{\ell-1} \lambda \operatorname{gr}(\rho_2) \operatorname{gr}(M + 2\ell - 1, A + \ell) = \operatorname{gr}(M, A)`.
 
-**The framing element.** The unstable chain from `ξ₀` to `η₀` closes a loop of arrows, which is
-homogeneous only up to an element of `G` fixing `t`. In all three cases `n < 2τ`, `n = 2τ` and
-`n > 2τ` this element is the same, the **framing element**
+*The framing element.* The unstable chain from $`\xi_0` to $`\eta_0` closes a loop of arrows, which
+is homogeneous only up to an element of $`G` fixing $`t`. In all three cases $`n < 2\tau`,
+$`n = 2\tau` and $`n > 2\tau` this element is the same, the *framing element*
 
-`P_n = (-(n + 1) / 2, [0] + n [1] - [2] - n [3])`
+$`P_n = (-(n + 1) / 2, [0] + n [1] - [2] - n [3])`
 
-(`TauCeti.SimplifiedKnotComplex.framingGrading`), which depends on the framing `n` but not on `τ`.
-So when `P_n • t = t`, the type `D` structure is graded by `typeDGrading n t`
-(`TauCeti.SimplifiedKnotComplex.Grading.coeff_typeD_mem_homogeneousMatrices`). The canonical choice
-is the set `G ⧸ ⟨P_n⟩` of left cosets with the coset of `1`, which `P_n` fixes
-(`TauCeti.SimplifiedKnotComplex.framingGrading_smul_coe_one`) and whose stabilizer is exactly
-`⟨P_n⟩` (`MulAction.stabilizer_quotient`): the grading set of the knot complement is a set of
-cosets of a cyclic subgroup, as for the solid tori. At the framings `-(n + 1)` and `0`, where the
-unknot complement is the chain `torusChainTypeD n` and the structure `δ¹ x = ρ₁₂ ⊗ x`, the framing
-element is the element of `G` whose fixed points grade those solid-torus structures
-(`TauCeti.SimplifiedKnotComplex.framingGrading_neg_natCast_sub_one`,
-`TauCeti.SimplifiedKnotComplex.framingGrading_zero`).
+({forward}`TauCeti.SimplifiedKnotComplex.framingGrading`), which depends on the framing $`n` but not
+on $`\tau`. So when $`P_n \cdot t = t`, the type $`D` structure is graded by
+$`\operatorname{typeDGrading}(n, t)`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.coeff_typeD_mem_homogeneousMatrices`). The
+canonical choice is the set $`G / \langle P_n\rangle` of left cosets with the coset of $`1`, which
+$`P_n` fixes ({forward}`TauCeti.SimplifiedKnotComplex.framingGrading_smul_coe_one`) and whose
+stabilizer is exactly $`\langle P_n\rangle` ({name}`MulAction.stabilizer_quotient`): the grading set
+of the knot complement is a set of cosets of a cyclic subgroup, as for the solid tori. At the
+framings $`-(n + 1)` and $`0`, where the unknot complement is the chain
+$`\operatorname{torusChainTypeD}(n)` and the structure $`\delta^1 x = \rho_{12} \otimes x`, the
+framing element is the element of $`G` whose fixed points grade those solid-torus structures
+({forward}`TauCeti.SimplifiedKnotComplex.framingGrading_neg_natCast_sub_one`,
+{forward}`TauCeti.SimplifiedKnotComplex.framingGrading_zero`).
 
-**The grading is faithful.** If the stabilizer of `t` lies in `⟨P_n⟩`, the degrees of two elements
-`ξ a` and `ξ b` differ by `λᵏ` exactly when `A a = A b` and `M a = M b + k`
-(`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_typeDGrading_inl_eq_iff`): the orbits of
-the powers of `λ` separate the Alexander gradings, and within an orbit the exponent of `λ` is the
-relative Maslov grading. The proof reads the boundary of `gr(ξ a)⁻¹ λᵏ gr(ξ b) ∈ ⟨P_n⟩` at the
-point `0`, where only `P_n` has a nonzero coefficient.
+*The grading is faithful.* If the stabilizer of $`t` lies in $`\langle P_n\rangle`, the degrees of
+two elements $`\xi a` and $`\xi b` differ by $`\lambda^k` exactly when $`A(a) = A(b)` and
+$`M(a) = M(b) + k`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_typeDGrading_inl_eq_iff`): the
+orbits of the powers of $`\lambda` separate the Alexander gradings, and within an orbit the exponent
+of $`\lambda` is the relative Maslov grading. The proof reads the boundary of
+$`\operatorname{gr}(\xi a)^{-1} \lambda^k \operatorname{gr}(\xi b) \in \langle P_n\rangle` at the
+point $`0`, where only $`P_n` has a nonzero coefficient.
 
-**Examples.** The unknot (`TauCeti.SimplifiedKnotComplex.unknotGrading`) and every staircase
-(`TauCeti.SimplifiedKnotComplex.staircaseGrading`), in particular the right-handed trefoil, carry
-such gradings.
+*Examples.* The unknot ({forward}`TauCeti.SimplifiedKnotComplex.unknotGrading`) and every staircase
+({forward}`TauCeti.SimplifiedKnotComplex.staircaseGrading`), in particular the right-handed trefoil,
+carry such gradings.
 
 The change of basis preserves gradings, and so does its inverse
-(`TauCeti.SimplifiedKnotComplex.Grading.basisChange_inv_eq_zero`, by
-`Matrix.units_inv_apply_eq_zero_of_apply_eq_zero`); this is what makes the coefficients written in
-the basis `ξ` through the change of basis homogeneous. These are gradings of the algebraic type `D`
-structures: identifying them with the gradings of the type `D` structures of knot complements
-defined by holomorphic curves, and the orbits of `λ` with `Spinᶜ` structures, is not part of this
-file.
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.basisChange_inv_eq_zero`, by
+{name}`Matrix.units_inv_apply_eq_zero_of_apply_eq_zero`); this is what makes the coefficients
+written in the basis $`\xi` through the change of basis homogeneous. These are gradings of the
+algebraic type $`D` structures: identifying them with the gradings of the type $`D` structures of
+knot complements defined by holomorphic curves, and the orbits of $`\lambda` with $`\mathrm{Spin}^c`
+structures, is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.SimplifiedKnotComplex.Grading`: Maslov and Alexander gradings of simplified arrow data.
-* `TauCeti.SimplifiedKnotComplex.generatorGrading`: the element `gr(M, A)` of the grading group.
-* `TauCeti.SimplifiedKnotComplex.framingGrading`: the framing element `P_n`.
-* `TauCeti.SimplifiedKnotComplex.Grading.typeDGrading`: the degrees of the generators of the type
-  `D` structure with framing `n`.
-* `TauCeti.SimplifiedKnotComplex.unknotGrading`, `TauCeti.SimplifiedKnotComplex.staircaseGrading`:
-  the gradings of the unknot and of the staircases.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading`: Maslov and Alexander gradings of simplified
+  arrow data.
+* {forward}`TauCeti.SimplifiedKnotComplex.generatorGrading`: the element $`\operatorname{gr}(M, A)`
+  of the grading group.
+* {forward}`TauCeti.SimplifiedKnotComplex.framingGrading`: the framing element $`P_n`.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.typeDGrading`: the degrees of the generators of
+  the type $`D` structure with framing $`n`.
+* {forward}`TauCeti.SimplifiedKnotComplex.unknotGrading`,
+  {forward}`TauCeti.SimplifiedKnotComplex.staircaseGrading`: the gradings of the unknot and of the
+  staircases.
 
 ## Main results
 
-* `TauCeti.SimplifiedKnotComplex.Grading.coeff_typeD_mem_homogeneousMatrices`: the type `D`
-  structure is graded by `typeDGrading n t` whenever `P_n • t = t`.
-* `TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_typeDGrading_inl_eq_iff`: the grading
-  recovers the Maslov and Alexander gradings of the knot complex.
-* `TauCeti.SimplifiedKnotComplex.framingGrading_neg_natCast_sub_one`,
-  `TauCeti.SimplifiedKnotComplex.framingGrading_zero`: agreement with the gradings of the
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.coeff_typeD_mem_homogeneousMatrices`: the type
+  $`D` structure is graded by $`\operatorname{typeDGrading}(n, t)` whenever $`P_n \cdot t = t`.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_typeDGrading_inl_eq_iff`: the
+  grading recovers the Maslov and Alexander gradings of the knot complex.
+* {forward}`TauCeti.SimplifiedKnotComplex.framingGrading_neg_natCast_sub_one`,
+  {forward}`TauCeti.SimplifiedKnotComplex.framingGrading_zero`: agreement with the gradings of the
   solid-torus structures.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
-  (gradings by `G`-sets), §3.3 (the grading of the algebra), Chapter 11 and Appendix A,
-  Theorem A.11 (the type `D` structures of knot complements).
-* J. Hom, *Bordered Heegaard Floer homology and the tau-invariant of cable knots*, J. Topol. **7**
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
+  (gradings by $`G`-sets), §3.3 (the grading of the algebra), Chapter 11 and Appendix A,
+  Theorem A.11 (the type $`D` structures of knot complements).
+* J. Hom, _Bordered Heegaard Floer homology and the tau-invariant of cable knots_, J. Topol. *7*
   (2014), [arXiv:1202.1463](https://arxiv.org/abs/1202.1463), §2.4 (the conventions for the
   simplified bases and their gradings followed here).
 -/
@@ -118,15 +136,16 @@ open PointedMatchedCircle StrandsAlgebra StrandDiagram StrandGradingGroup
 
 namespace SimplifiedKnotComplex
 
-/-- **The grading of a generator** of the knot complex of Maslov grading `M` and Alexander
-grading `A`: the element of Maslov component `M - 3A / 2` and boundary `A ([1] - [3])`, which is
-`λ^(M - A) (λ gr(ρ₂₃))^(-A)` (`generatorGrading_eq_lambda_zpow_mul_zpow`). -/
+/-- *The grading of a generator* of the knot complex of Maslov grading {lean}`M` and Alexander
+grading {lean}`A`: the element of Maslov component $`M - 3A / 2` and boundary $`A([1] - [3])`, which
+is $`\lambda^{M - A} (\lambda \operatorname{gr}(\rho_{23}))^{-A}`
+({forward}`generatorGrading_eq_lambda_zpow_mul_zpow`). -/
 def generatorGrading (M A : ℤ) : StrandGradingGroup (Fin 4) :=
   StrandGradingGroup.mk ((M : ℚ) - 3 * A / 2) (A • (Pi.single 1 1 - Pi.single 3 1))
 
-/-- **The framing element** of the framing `n`: the element of Maslov component `-(n + 1) / 2` and
-boundary `[0] + n [1] - [2] - n [3]`. The unstable chain of the type `D` structure of a knot
-complement with framing `n` is homogeneous exactly up to this element, whatever `τ` is. -/
+/-- *The framing element* of the framing {lean}`n`: the element of Maslov component $`-(n + 1) / 2`
+and boundary $`[0] + n[1] - [2] - n[3]`. The unstable chain of the type $`D` structure of a knot
+complement with framing {lean}`n` is homogeneous exactly up to this element, whatever $`\tau` is. -/
 def framingGrading (n : ℤ) : StrandGradingGroup (Fin 4) :=
   StrandGradingGroup.mk (-((n : ℚ) + 1) / 2)
     (Pi.single 0 1 + n • Pi.single 1 1 - Pi.single 2 1 - n • Pi.single 3 1)
@@ -150,9 +169,9 @@ theorem framingGrading_boundary (n : ℤ) :
       Pi.single 0 1 + n • Pi.single 1 1 - Pi.single 2 1 - n • Pi.single 3 1 := by
   simp [framingGrading]
 
-/-- **The canonical base point**: the framing element fixes the coset of `1` in the set of left
+/-- *The canonical base point*: the framing element fixes the coset of $`1` in the set of left
 cosets of the subgroup it generates, whose stabilizer is exactly that subgroup
-(`MulAction.stabilizer_quotient`). -/
+({name}`MulAction.stabilizer_quotient`). -/
 theorem framingGrading_smul_coe_one (n : ℤ) :
     framingGrading n • ((1 : StrandGradingGroup (Fin 4)) :
         StrandGradingGroup (Fin 4) ⧸ Subgroup.zpowers (framingGrading n)) =
@@ -172,14 +191,14 @@ theorem generatorGrading_inj {M A M' A' : ℤ} :
   simp only [generatorGrading_maslov, sub_left_inj, Int.cast_inj] at hM
   exact ⟨hM, rfl⟩
 
-/-- Multiplying by `λᵏ` shifts the Maslov grading by `k`. -/
+/-- Multiplying by $`\lambda^k` shifts the Maslov grading by {lean}`k`. -/
 theorem lambda_zpow_mul_generatorGrading (k M A : ℤ) :
     lambda ^ k * generatorGrading M A = generatorGrading (M + k) A := by
   rw [lambda_zpow_mul]
   ext <;> simp [generatorGrading]
   ring
 
-/-- The generators of gradings `(0, 0)` have trivial grading element. -/
+/-- The generators of gradings $`(0, 0)` have trivial grading element. -/
 @[simp]
 theorem generatorGrading_zero_zero : generatorGrading 0 0 = 1 := by
   ext <;> simp
@@ -210,8 +229,8 @@ theorem generatorGrading_zpow (M A z : ℤ) :
     ring
   · simp [generatorGrading, mul_smul]
 
-/-- The powers of the framing element: `P_nʲ` has Maslov component `-j (n + 1) / 2` and boundary
-`j` times that of `P_n`. -/
+/-- The powers of the framing element: $`P_n^j` has Maslov component $`-j(n + 1) / 2` and boundary
+{lean}`j` times that of $`P_n`. -/
 theorem framingGrading_zpow (n j : ℤ) :
     framingGrading n ^ j = StrandGradingGroup.mk (-(j * (n + 1)) / 2)
       (j • (Pi.single 0 1 + n • Pi.single 1 1 - Pi.single 2 1 - n • Pi.single 3 1)) := by
@@ -220,7 +239,8 @@ theorem framingGrading_zpow (n j : ℤ) :
     ring
   · simp [framingGrading]
 
-/-- The powers of `λ gr(ρ₂₃)` are grading elements: `(λ gr(ρ₂₃))ᶻ = gr(-z, -z)`. -/
+/-- The powers of $`\lambda \operatorname{gr}(\rho_{23})` are grading elements:
+$`(\lambda \operatorname{gr}(\rho_{23}))^z = \operatorname{gr}(-z, -z)`. -/
 theorem lambda_mul_grading_one_three_zpow_eq_generatorGrading (z : ℤ) :
     ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^ z =
       generatorGrading (-z) (-z) := by
@@ -234,8 +254,8 @@ theorem lambda_mul_grading_one_three_zpow_eq_generatorGrading (z : ℤ) :
     · fin_cases i <;> simp [generatorGrading]
   simp [h]
 
-/-- **The grading of a generator** of Maslov grading `M` and Alexander grading `A` is
-`λ^(M - A) (λ gr(ρ₂₃))^(-A)`. -/
+/-- *The grading of a generator* of Maslov grading {lean}`M` and Alexander grading {lean}`A` is
+$`\lambda^{M - A} (\lambda \operatorname{gr}(\rho_{23}))^{-A}`. -/
 theorem generatorGrading_eq_lambda_zpow_mul_zpow (M A : ℤ) :
     generatorGrading M A = lambda ^ (M - A) *
       ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^
@@ -311,10 +331,11 @@ private theorem zero_identity (τ : ℤ) :
   · fin_cases i <;> simp [generatorGrading, framingGrading] <;> ring
 
 
-/-- At the framing `-(n + 1)` the framing element is `gr(ρ₃) (λ gr(ρ₂₃))ⁿ gr(ρ₁)⁻¹`, whose fixed
-points grade the solid-torus chain `torusChainTypeD n`
-(`TauCeti.StrandsAlgebra.coeff_torusChainTypeD_mem_homogeneousMatrices`), the type `D` structure of
-the unknot complement with this framing. -/
+/-- At the framing $`-(n + 1)` the framing element is
+$`\operatorname{gr}(\rho_3) (\lambda \operatorname{gr}(\rho_{23}))^n \operatorname{gr}(\rho_1)^{-1}`,
+whose fixed points grade the solid-torus chain $`\operatorname{torusChainTypeD}(n)`
+({name}`TauCeti.StrandsAlgebra.coeff_torusChainTypeD_mem_homogeneousMatrices`), the type $`D`
+structure of the unknot complement with this framing. -/
 theorem framingGrading_neg_natCast_sub_one (n : ℕ) :
     framingGrading (-n - 1) = (single (2 : Fin 4) 3 (by decide)).grading *
       ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^ n *
@@ -327,10 +348,11 @@ theorem framingGrading_neg_natCast_sub_one (n : ℕ) :
   · fin_cases i <;> simp [framingGrading]
     ring
 
-/-- At the framing `0` the framing element is `(λ gr(ρ₁₂))⁻¹`, whose fixed points are those of
-`λ gr(ρ₁₂)`, which grade the type `D` structure `δ¹ x = ρ₁₂ ⊗ x`
-(`TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`) of the unknot complement
-with this framing. -/
+/-- At the framing $`0` the framing element is $`(\lambda \operatorname{gr}(\rho_{12}))^{-1}`, whose
+fixed points are those of $`\lambda \operatorname{gr}(\rho_{12})`, which grade the type $`D`
+structure $`\delta^1 x = \rho_{12} \otimes x`
+({name}`TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`) of the unknot
+complement with this framing. -/
 theorem framingGrading_zero :
     framingGrading 0 = (lambda * (single (0 : Fin 4) 2 (by decide)).grading)⁻¹ := by
   rw [grading_single (by decide)]
@@ -343,40 +365,42 @@ variable {R : Type*} [CommRing R] {G V H : Type*} [Fintype G] [DecidableEq G]
   (C : SimplifiedKnotComplex R G V H)
   {T : Type*} [MulAction (StrandGradingGroup (Fin 4)) T]
 
-/-- **Maslov and Alexander gradings** of simplified arrow data, with the conventions of the knot
-Floer complex `CFK⁻(K)`: gradings `(M, A)` of the vertically simplified basis `ξ` and `(M', A')` of
-the horizontally simplified basis `η`. A vertical arrow `ξ s → ξ t` of length `ℓ` lowers `M` by
-one and `A` by `ℓ`; a horizontal arrow `η s → η t` of length `ℓ`, a term `U^ℓ η t` of the
-differential of `η s`, raises `A'` by `ℓ` and `M'` by `2ℓ - 1`. The element `ξ₀` has gradings
-`(0, τ)` and `η₀` has gradings `(-2τ, -τ)`, and the change of basis only relates elements of the
-same gradings. -/
+/-- *Maslov and Alexander gradings* of simplified arrow data, with the conventions of the knot Floer
+complex $`\operatorname{CFK}^-(K)`: gradings $`(M, A)` of the vertically simplified basis $`\xi` and
+$`(M', A')` of the horizontally simplified basis $`\eta`. A vertical arrow $`\xi s \to \xi t` of
+length $`\mathcal{l}` lowers $`M` by one and $`A` by $`\mathcal{l}`; a horizontal arrow
+$`\eta s \to \eta t` of length $`\mathcal{l}`, a term $`U^{\mathcal{l}} \eta t` of the differential
+of $`\eta s`, raises $`A'` by $`\mathcal{l}` and $`M'` by $`2\mathcal{l} - 1`. The element $`\xi_0`
+has gradings $`(0, \tau)` and $`\eta_0` has gradings $`(-2\tau, -\tau)`, and the change of basis
+only relates elements of the same gradings. -/
 structure Grading where
-  /-- The Maslov grading of the vertically simplified basis `ξ`. -/
+  /-- The Maslov grading of the vertically simplified basis $`\xi`. -/
   maslov : G → ℤ
-  /-- The Alexander grading of the vertically simplified basis `ξ`. -/
+  /-- The Alexander grading of the vertically simplified basis $`\xi`. -/
   alexander : G → ℤ
-  /-- The Maslov grading of the horizontally simplified basis `η`. -/
+  /-- The Maslov grading of the horizontally simplified basis $`\eta`. -/
   horizMaslov : G → ℤ
-  /-- The Alexander grading of the horizontally simplified basis `η`. -/
+  /-- The Alexander grading of the horizontally simplified basis $`\eta`. -/
   horizAlexander : G → ℤ
   /-- A vertical arrow lowers the Maslov grading by one. -/
   maslov_vertTarget (v : V) : maslov (C.vertTarget v) = maslov (C.vertSource v) - 1
-  /-- A vertical arrow of length `ℓ` lowers the Alexander grading by `ℓ`. -/
+  /-- A vertical arrow of length $`\mathcal{l}` lowers the Alexander grading by $`\mathcal{l}`. -/
   alexander_vertTarget (v : V) :
     alexander (C.vertTarget v) = alexander (C.vertSource v) - C.vertLength v
-  /-- A horizontal arrow of length `ℓ` raises the Maslov grading by `2ℓ - 1`. -/
+  /-- A horizontal arrow of length $`\mathcal{l}` raises the Maslov grading by $`2\mathcal{l} - 1`.
+-/
   horizMaslov_horizTarget (h : H) :
     horizMaslov (C.horizTarget h) = horizMaslov (C.horizSource h) + 2 * C.horizLength h - 1
-  /-- A horizontal arrow of length `ℓ` raises the Alexander grading by `ℓ`. -/
+  /-- A horizontal arrow of length $`\mathcal{l}` raises the Alexander grading by $`\mathcal{l}`. -/
   horizAlexander_horizTarget (h : H) :
     horizAlexander (C.horizTarget h) = horizAlexander (C.horizSource h) + C.horizLength h
-  /-- The element `ξ₀` has Maslov grading `0`. -/
+  /-- The element $`\xi_0` has Maslov grading $`0`. -/
   maslov_vertUnpaired : maslov C.vertUnpaired = 0
-  /-- The element `ξ₀` has Alexander grading `τ`. -/
+  /-- The element $`\xi_0` has Alexander grading $`\tau`. -/
   alexander_vertUnpaired : alexander C.vertUnpaired = C.tau
-  /-- The element `η₀` has Maslov grading `-2τ`. -/
+  /-- The element $`\eta_0` has Maslov grading $`-2\tau`. -/
   horizMaslov_horizUnpaired : horizMaslov C.horizUnpaired = -2 * C.tau
-  /-- The element `η₀` has Alexander grading `-τ`. -/
+  /-- The element $`\eta_0` has Alexander grading $`-\tau`. -/
   horizAlexander_horizUnpaired : horizAlexander C.horizUnpaired = -C.tau
   /-- The change of basis only relates elements with the same gradings. -/
   basisChange_eq_zero (c b : G) :
@@ -393,10 +417,10 @@ theorem basisChange_inv_eq_zero (b c : G)
     (↑C.basisChange⁻¹ : Matrix G G R) b c = 0 :=
   Matrix.units_inv_apply_eq_zero_of_apply_eq_zero 𝔤.basisChange_eq_zero h
 
-/-- The grading of a generator of the type `D` structure with framing `n` in a `G`-set `T`, for
-a base point `t`: `ξ a` has degree `gr(M a, A a) t`
-(`TauCeti.SimplifiedKnotComplex.generatorGrading`), the chains of the arrows and the unstable chain
-have the degrees forced by their arrows, starting from `ξ s`, `η s` and `ξ₀`. -/
+/-- The grading of a generator of the type $`D` structure with framing {lean}`n` in a {lean}`G`-set
+{lean}`T`, for a base point {lean}`t`: $`\xi a` has degree $`\operatorname{gr}(M(a), A(a)) \cdot t`
+({name}`TauCeti.SimplifiedKnotComplex.generatorGrading`), the chains of the arrows and the unstable
+chain have the degrees forced by their arrows, starting from $`\xi s`, $`\eta s` and $`\xi_0`. -/
 def typeDGrading (n : ℤ) (t : T) : C.Gen n → T
   | .inl a => generatorGrading (𝔤.maslov a) (𝔤.alexander a) • t
   | .inr (.inl ⟨v, k⟩) =>
@@ -416,14 +440,15 @@ def typeDGrading (n : ℤ) (t : T) : C.Gen n → T
         (j : ℕ))⁻¹ * (lambda * (single (0 : Fin 4) 3 (by decide)).grading)⁻¹) •
       generatorGrading 0 C.tau • t
 
-/-- The element `ξ a` has degree `gr(M a, A a) • t`. -/
+/-- The element $`\xi a` has degree $`gr(M a, A a) \cdot t`. -/
 @[simp]
 theorem typeDGrading_inl (n : ℤ) (t : T) (a : G) :
     𝔤.typeDGrading n t (.inl a) = generatorGrading (𝔤.maslov a) (𝔤.alexander a) • t :=
   (rfl)
 
-/-- The generator `κ_k` of the chain of a vertical arrow `ξ s → ξ t` has degree
-`(λ gr(ρ₂₃))ᵏ (λ gr(ρ₁))⁻¹ gr(ξ s)`. -/
+/-- The generator $`\kappa_k` of the chain of a vertical arrow $`\xi s \to \xi t` has degree
+$`(\lambda \operatorname{gr}(\rho_{23}))^k (\lambda \operatorname{gr}(\rho_1))^{-1} \operatorname{gr}(\xi s)`.
+-/
 @[simp]
 theorem typeDGrading_vertChain (n : ℤ) (t : T) (v : V) (k : Fin (C.vertLength v)) :
     𝔤.typeDGrading n t (.inr (.inl ⟨v, k⟩)) =
@@ -432,8 +457,9 @@ theorem typeDGrading_vertChain (n : ℤ) (t : T) (v : V) (k : Fin (C.vertLength 
         generatorGrading (𝔤.maslov (C.vertSource v)) (𝔤.alexander (C.vertSource v)) • t :=
   (rfl)
 
-/-- The generator `λ_k` of the chain of a horizontal arrow `η s → η t` has degree
-`(λ gr(ρ₂₃))⁻ᵏ (λ gr(ρ₃))⁻¹ gr(η s)`. -/
+/-- The generator $`\lambda_k` of the chain of a horizontal arrow $`\eta s \to \eta t` has degree
+$`(\lambda \operatorname{gr}(\rho_{23}))^{-k} (\lambda \operatorname{gr}(\rho_3))^{-1} \operatorname{gr}(\eta s)`.
+-/
 @[simp]
 theorem typeDGrading_horizChain (n : ℤ) (t : T) (h : H) (k : Fin (C.horizLength h)) :
     𝔤.typeDGrading n t (.inr (.inr (.inl ⟨h, k⟩))) =
@@ -443,8 +469,9 @@ theorem typeDGrading_horizChain (n : ℤ) (t : T) (h : H) (k : Fin (C.horizLengt
           t :=
   (rfl)
 
-/-- Below the framing `2τ`, the generator `μ_j` of the unstable chain has degree
-`(λ gr(ρ₂₃))ʲ (λ gr(ρ₁))⁻¹ gr(ξ₀)`. -/
+/-- Below the framing $`2\tau`, the generator $`\mu_j` of the unstable chain has degree
+$`(\lambda \operatorname{gr}(\rho_{23}))^j (\lambda \operatorname{gr}(\rho_1))^{-1} \operatorname{gr}(\xi_0)`.
+-/
 theorem typeDGrading_unstableChain_of_lt {n : ℤ} (hn : n < 2 * C.tau) (t : T)
     (j : Fin (n - 2 * C.tau).natAbs) :
     𝔤.typeDGrading n t (.inr (.inr (.inr j))) =
@@ -453,8 +480,9 @@ theorem typeDGrading_unstableChain_of_lt {n : ℤ} (hn : n < 2 * C.tau) (t : T)
         generatorGrading 0 C.tau • t := by
   simp [typeDGrading, hn]
 
-/-- From the framing `2τ` on, the generator `μ_j` of the unstable chain has degree
-`(λ gr(ρ₂₃))⁻ʲ (λ gr(ρ₁₂₃))⁻¹ gr(ξ₀)`. -/
+/-- From the framing $`2\tau` on, the generator $`\mu_j` of the unstable chain has degree
+$`(\lambda \operatorname{gr}(\rho_{23}))^{-j} (\lambda \operatorname{gr}(\rho_{123}))^{-1} \operatorname{gr}(\xi_0)`.
+-/
 theorem typeDGrading_unstableChain_of_le {n : ℤ} (hn : 2 * C.tau ≤ n) (t : T)
     (j : Fin (n - 2 * C.tau).natAbs) :
     𝔤.typeDGrading n t (.inr (.inr (.inr j))) =
@@ -463,12 +491,12 @@ theorem typeDGrading_unstableChain_of_le {n : ℤ} (hn : 2 * C.tau ≤ n) (t : T
         generatorGrading 0 C.tau • t := by
   simp [typeDGrading, not_lt.2 hn]
 
-/-- The grading of `ξ₀`. -/
+/-- The grading of $`\xi_0`. -/
 private theorem typeDGrading_vertUnpaired (n : ℤ) (t : T) :
     𝔤.typeDGrading n t (.inl C.vertUnpaired) = generatorGrading 0 C.tau • t := by
   rw [typeDGrading_inl, 𝔤.maslov_vertUnpaired, 𝔤.alexander_vertUnpaired]
 
-/-- An element `ξ b` related by the change of basis to `η c` has the grading of `η c`. -/
+/-- An element $`\xi b` related by the change of basis to $`\eta c` has the grading of $`\eta c`. -/
 private theorem generatorGrading_of_basisChange_ne_zero {c b : G}
     (hcb : (C.basisChange : Matrix G G R) c b ≠ 0) :
     generatorGrading (𝔤.maslov b) (𝔤.alexander b) =
@@ -477,7 +505,8 @@ private theorem generatorGrading_of_basisChange_ne_zero {c b : G}
   dsimp only at hM hA
   rw [← hM, ← hA]
 
-/-- An element `ξ b` related by the inverse change of basis to `η c` has the grading of `η c`. -/
+/-- An element $`\xi b` related by the inverse change of basis to $`\eta c` has the grading of
+$`\eta c`. -/
 private theorem generatorGrading_of_basisChange_inv_ne_zero {b c : G}
     (hbc : (↑C.basisChange⁻¹ : Matrix G G R) b c ≠ 0) :
     generatorGrading (𝔤.maslov b) (𝔤.alexander b) =
@@ -486,10 +515,11 @@ private theorem generatorGrading_of_basisChange_inv_ne_zero {b c : G}
   dsimp only at hM hA
   rw [hM, hA]
 
-/-- **The grading recovers the Maslov and Alexander gradings.** In a `G`-set in which the stabilizer
-of the base point `t` lies in the subgroup generated by the framing element, as for the cosets of
-that subgroup, the degrees of two generators `ξ a` and `ξ b` of the knot complex differ by `λᵏ`
-exactly when their Alexander gradings agree and their Maslov gradings differ by `k`. -/
+/-- *The grading recovers the Maslov and Alexander gradings.* In a {lean}`G`-set in which the
+stabilizer of the base point {lean}`t` lies in the subgroup generated by the framing element, as for
+the cosets of that subgroup, the degrees of two generators $`\xi a` and $`\xi b` of the knot complex
+differ by $`\lambda^k` exactly when their Alexander gradings agree and their Maslov gradings differ
+by {lean}`k`. -/
 theorem lambda_zpow_smul_typeDGrading_inl_eq_iff {n : ℤ} {t : T}
     (ht : MulAction.stabilizer (StrandGradingGroup (Fin 4)) t ≤
       Subgroup.zpowers (framingGrading n)) (a b : G) (k : ℤ) :
@@ -517,13 +547,14 @@ variable [Fintype V] [DecidableEq V] [Fintype H] [DecidableEq H]
 
 variable {n : ℤ} {t : T}
 
-/-- The coefficient from `x` to `y` is homogeneous of degree `λ⁻¹` for `typeDGrading n t`. -/
+/-- The coefficient from {lean}`x` to {lean}`y` is homogeneous of degree $`\lambda^{-1}` for
+$`\operatorname{typeDGrading}(n, t)`. -/
 private abbrev CoeffMem (n : ℤ) (t : T) (x y : C.Gen n) : Prop :=
   (C.typeD n).coeff x y ∈ ⨆ g : {g : StrandGradingGroup (Fin 4) //
       g • 𝔤.typeDGrading n t y = (lambda⁻¹ : StrandGradingGroup (Fin 4)) • 𝔤.typeDGrading n t x},
     matchedSummandGradedPart R genusOne.pair 1 g.val
 
-/-- The arrow `ξ₀ → ρ₁₂ ⊗ η₀` at the framing `2τ`. -/
+/-- The arrow $`\xi_0 \to \rho_{12} \otimes \eta_0` at the framing $`2\tau`. -/
 private theorem coeffMem_inl_inl (ht : framingGrading n • t = t) (a b : G) :
     𝔤.CoeffMem n t (.inl a) (.inl b) := by
   rw [CoeffMem, typeD_coeff_inl_inl]
@@ -539,7 +570,8 @@ private theorem coeffMem_inl_inl (ht : framingGrading n • t = t) (a b : G) :
     group
   · exact zero_mem _
 
-/-- The arrows `ξ s → ρ₁ ⊗ κ₀` and `ξ t → ρ₁₂₃ ⊗ κ_{ℓ-1}` into the chain of a vertical arrow. -/
+/-- The arrows $`\xi s \to \rho_1 \otimes \kappa_0` and
+$`\xi t \to \rho_{123} \otimes \kappa_{\mathcal{l}-1}` into the chain of a vertical arrow. -/
 private theorem coeffMem_inl_vertChain (a : G) (v : V) (k : Fin (C.vertLength v)) :
     𝔤.CoeffMem n t (.inl a) (.inr (.inl ⟨v, k⟩)) := by
   rw [CoeffMem, typeD_coeff_inl_vertChain]
@@ -560,8 +592,8 @@ private theorem coeffMem_inl_vertChain (a : G) (v : V) (k : Fin (C.vertLength v)
     group
   · exact zero_mem _
 
-/-- The arrow `ξ a → ρ₃ ⊗ λ₀` into the chain of a horizontal arrow `η s → η t`, for `ξ a` related
-to `η s` by the inverse change of basis. -/
+/-- The arrow $`\xi a \to \rho_3 \otimes \lambda_0` into the chain of a horizontal arrow
+$`\eta s \to \eta t`, for $`\xi a` related to $`\eta s` by the inverse change of basis. -/
 private theorem coeffMem_inl_horizChain (a : G) (h : H) (k : Fin (C.horizLength h)) :
     𝔤.CoeffMem n t (.inl a) (.inr (.inr (.inl ⟨h, k⟩))) := by
   rw [CoeffMem, typeD_coeff_inl_horizChain]
@@ -573,8 +605,8 @@ private theorem coeffMem_inl_horizChain (a : G) (h : H) (k : Fin (C.horizLength 
     group
   · exact zero_mem _
 
-/-- The arrows `ξ₀ → ρ₁ ⊗ μ₀` and `η₀ → ρ₃ ⊗ μ_{m-1}` into the unstable chain below `2τ`, and
-`ξ₀ → ρ₁₂₃ ⊗ μ₀` above. -/
+/-- The arrows $`\xi_0 \to \rho_1 \otimes \mu_0` and $`\eta_0 \to \rho_3 \otimes \mu_{m-1}` into the
+unstable chain below $`2\tau`, and $`\xi_0 \to \rho_{123} \otimes \mu_0` above. -/
 private theorem coeffMem_inl_unstableChain (ht : framingGrading n • t = t) (a : G)
     (j' : Fin (n - 2 * C.tau).natAbs) :
     𝔤.CoeffMem n t (.inl a) (.inr (.inr (.inr j'))) := by
@@ -606,7 +638,8 @@ private theorem coeffMem_inl_unstableChain (ht : framingGrading n • t = t) (a 
     group
   · exact zero_mem _
 
-/-- The arrows out of the chain of a vertical arrow, `κ_{k+1} → ρ₂₃ ⊗ κ_k`. -/
+/-- The arrows out of the chain of a vertical arrow, $`\kappa_{k+1} \to \rho_{23} \otimes \kappa_k`.
+-/
 private theorem coeffMem_vertChain (v : V) (k : Fin (C.vertLength v)) (y : C.Gen n) :
     𝔤.CoeffMem n t (.inr (.inl ⟨v, k⟩)) y := by
   rcases y with b | ⟨v', k'⟩ | ⟨h', k'⟩ | j' <;> rw [CoeffMem]
@@ -620,8 +653,9 @@ private theorem coeffMem_vertChain (v : V) (k : Fin (C.vertLength v)) (y : C.Gen
     · exact zero_mem _
   all_goals simp
 
-/-- The arrows out of the chain of a horizontal arrow: `λ_k → ρ₂₃ ⊗ λ_{k+1}`, and
-`λ_{ℓ-1} → ρ₂ ⊗ η t`, for `ξ b` related to `η t` by the change of basis. -/
+/-- The arrows out of the chain of a horizontal arrow:
+$`\lambda_k \to \rho_{23} \otimes \lambda_{k+1}`, and $`\lambda_{\ell-1} \to \rho_2 \otimes \eta t`,
+for $`\xi b` related to $`\eta t` by the change of basis. -/
 private theorem coeffMem_horizChain (h : H) (k : Fin (C.horizLength h)) (y : C.Gen n) :
     𝔤.CoeffMem n t (.inr (.inr (.inl ⟨h, k⟩))) y := by
   rcases y with b | ⟨v', k'⟩ | ⟨h', k'⟩ | j' <;> rw [CoeffMem]
@@ -647,8 +681,8 @@ private theorem coeffMem_horizChain (h : H) (k : Fin (C.horizLength h)) (y : C.G
     · exact zero_mem _
   · simp
 
-/-- The arrows out of the unstable chain: `μ_{j+1} → ρ₂₃ ⊗ μ_j` below `2τ`, and
-`μ_j → ρ₂₃ ⊗ μ_{j+1}` and `μ_{m-1} → ρ₂ ⊗ η₀` above. -/
+/-- The arrows out of the unstable chain: $`\mu_{j+1} \to \rho_{23} \otimes \mu_j` below $`2\tau`,
+and $`\mu_j \to \rho_{23} \otimes \mu_{j+1}` and $`\mu_{m-1} \to \rho_2 \otimes \eta_0` above. -/
 private theorem coeffMem_unstableChain (ht : framingGrading n • t = t)
     (j : Fin (n - 2 * C.tau).natAbs) (y : C.Gen n) :
     𝔤.CoeffMem n t (.inr (.inr (.inr j))) y := by
@@ -680,9 +714,10 @@ private theorem coeffMem_unstableChain (ht : framingGrading n • t = t)
         simp only [smul_smul, mul_inv_rev, mul_assoc, mul_inv_cancel_left]
     · exact zero_mem _
 
-/-- **The type `D` structure of a knot complement is graded.** For gradings of the arrow data and
-a base point `t` fixed by the framing element `P_n`, the type `D` structure with framing `n` is
-graded by `typeDGrading n t`: its coefficients are homogeneous of degree `λ⁻¹`. -/
+/-- *The type $`D` structure of a knot complement is graded.* For gradings of the arrow data and a
+base point {lean}`t` fixed by the framing element $`P_n`, the type $`D` structure with framing
+{lean}`n` is graded by $`\operatorname{typeDGrading}(n, t)`: its coefficients are homogeneous of
+degree $`\lambda^{-1}`. -/
 theorem coeff_typeD_mem_homogeneousMatrices (n : ℤ) {t : T} (ht : framingGrading n • t = t) :
     (C.typeD n).coeff ∈ homogeneousMatrices (matchedSummandGradedPart R genusOne.pair 1)
       (𝔤.typeDGrading n t) (𝔤.typeDGrading n t) lambda⁻¹ := by
@@ -705,7 +740,7 @@ end Grading
 
 variable (R) in
 /-- The gradings of the knot Floer complex of the unknot: its single generator has Maslov and
-Alexander gradings `0`. -/
+Alexander gradings $`0`. -/
 def unknotGrading : (unknot R).Grading where
   maslov _ := 0
   alexander _ := 0
@@ -721,22 +756,22 @@ def unknotGrading : (unknot R).Grading where
   horizAlexander_horizUnpaired := by simp
   basisChange_eq_zero c b h := absurd rfl h
 
-/-- The generator of the unknot has Maslov grading `0`. -/
+/-- The generator of the unknot has Maslov grading $`0`. -/
 @[simp]
 theorem unknotGrading_maslov (u : Unit) : (unknotGrading R).maslov u = 0 :=
   (rfl)
 
-/-- The generator of the unknot has Alexander grading `0`. -/
+/-- The generator of the unknot has Alexander grading $`0`. -/
 @[simp]
 theorem unknotGrading_alexander (u : Unit) : (unknotGrading R).alexander u = 0 :=
   (rfl)
 
-/-- The generator of the unknot has horizontal Maslov grading `0`. -/
+/-- The generator of the unknot has horizontal Maslov grading $`0`. -/
 @[simp]
 theorem unknotGrading_horizMaslov (u : Unit) : (unknotGrading R).horizMaslov u = 0 :=
   (rfl)
 
-/-- The generator of the unknot has horizontal Alexander grading `0`. -/
+/-- The generator of the unknot has horizontal Alexander grading $`0`. -/
 @[simp]
 theorem unknotGrading_horizAlexander (u : Unit) : (unknotGrading R).horizAlexander u = 0 :=
   (rfl)
@@ -745,39 +780,39 @@ section Staircase
 
 variable {m : ℕ} (s : Fin m → ℕ+)
 
-/-- The Maslov grading of `x_j` in the staircase: `-2 (s₀ + ⋯ + s_{i-1})` for `j = 2i`, and
-`-2 (s₀ + ⋯ + sᵢ) + 1` for `j = 2i + 1`. -/
+/-- The Maslov grading of $`x_j` in the staircase: $`-2 (s_0 + \cdots + s_{i-1})` for $`j = 2i`, and
+$`-2 (s_0 + \cdots + s_i) + 1` for $`j = 2i + 1`. -/
 private def staircaseMaslov (j : ℕ) : ℤ :=
   -2 * prefixSum ((j + 1) / 2) (fun l ↦ ((s l : ℕ) : ℤ)) + (j % 2 : ℕ)
 
-/-- The Alexander grading of `x_j` in the staircase: `g` minus the lengths of the horizontal steps
-`s₀, …, s_{⌈j/2⌉-1}` and of the vertical steps `s_{m-1}, …, s_{m-⌊j/2⌋}` before it, for
-`g = s₀ + ⋯ + s_{m-1}`. -/
+/-- The Alexander grading of $`x_j` in the staircase: $`g` minus the lengths of the horizontal steps
+$`s_0, \ldots, s_{\lceil j/2\rceil-1}` and of the vertical steps
+$`s_{m-1}, \ldots, s_{m-\lfloor j/2\rfloor}` before it, for $`g = s_0 + \cdots + s_{m-1}`. -/
 private def staircaseAlexander (j : ℕ) : ℤ :=
   ∑ i, ((s i : ℕ) : ℤ) - prefixSum ((j + 1) / 2) (fun l ↦ ((s l : ℕ) : ℤ)) -
     prefixSum (j / 2) (fun l ↦ ((s l.rev : ℕ) : ℤ))
 
-/-- The Maslov grading of `x_{2i}` in the staircase. -/
+/-- The Maslov grading of $`x_{2i}` in the staircase. -/
 private theorem staircaseMaslov_two_mul (i : ℕ) :
     staircaseMaslov s (2 * i) = -2 * prefixSum i (fun l ↦ ((s l : ℕ) : ℤ)) := by
   have hdiv : (2 * i + 1) / 2 = i := by omega
   simp [staircaseMaslov, hdiv]
 
-/-- The Maslov grading of `x_{2i+1}` in the staircase. -/
+/-- The Maslov grading of $`x_{2i+1}` in the staircase. -/
 private theorem staircaseMaslov_two_mul_add_one (i : ℕ) :
     staircaseMaslov s (2 * i + 1) = -2 * prefixSum (i + 1) (fun l ↦ ((s l : ℕ) : ℤ)) + 1 := by
   have hdiv : (2 * i + 1 + 1) / 2 = i + 1 := by omega
   have hmod : (2 * i + 1) % 2 = 1 := by omega
   rw [staircaseMaslov, hdiv, hmod, Nat.cast_one]
 
-/-- The Alexander grading of `x_{2i}` in the staircase. -/
+/-- The Alexander grading of $`x_{2i}` in the staircase. -/
 private theorem staircaseAlexander_two_mul (i : ℕ) :
     staircaseAlexander s (2 * i) = ∑ k, ((s k : ℕ) : ℤ) -
       prefixSum i (fun l ↦ ((s l : ℕ) : ℤ)) - prefixSum i (fun l ↦ ((s l.rev : ℕ) : ℤ)) := by
   have hdiv : (2 * i + 1) / 2 = i := by omega
   simp [staircaseAlexander, hdiv]
 
-/-- The Alexander grading of `x_{2i+1}` in the staircase. -/
+/-- The Alexander grading of $`x_{2i+1}` in the staircase. -/
 private theorem staircaseAlexander_two_mul_add_one (i : ℕ) :
     staircaseAlexander s (2 * i + 1) = ∑ k, ((s k : ℕ) : ℤ) -
       prefixSum (i + 1) (fun l ↦ ((s l : ℕ) : ℤ)) - prefixSum i (fun l ↦ ((s l.rev : ℕ) : ℤ)) := by
@@ -786,11 +821,11 @@ private theorem staircaseAlexander_two_mul_add_one (i : ℕ) :
   rw [staircaseAlexander, hdiv₁, hdiv₂]
 
 variable (R) in
-/-- **The gradings of a staircase**: `x₀` has gradings `(0, g)`, each horizontal step
-`x_{2i+1} → x_{2i}` of length `sᵢ` and each vertical step `x_{2i+1} → x_{2i+2}` of length
-`s_{m-1-i}` change them as for a knot Floer complex, and `x_{2m}` has gradings `(-2g, -g)`, for
-`g = s₀ + ⋯ + s_{m-1}`. For the step lengths of an L-space knot these are the gradings of its knot
-Floer complex. -/
+/-- *The gradings of a staircase*: $`x_0` has gradings $`(0, g)`, each horizontal step
+$`x_{2i+1} \to x_{2i}` of length $`s_i` and each vertical step $`x_{2i+1} \to x_{2i+2}` of length
+$`s_{m-1-i}` change them as for a knot Floer complex, and $`x_{2m}` has gradings $`(-2g, -g)`, for
+$`g = s_0 + \cdots + s_{m-1}`. For the step lengths of an L-space knot these are the gradings of its
+knot Floer complex. -/
 def staircaseGrading : (staircase R s).Grading where
   maslov j := staircaseMaslov s j
   alexander j := staircaseAlexander s j
@@ -828,14 +863,15 @@ def staircaseGrading : (staircase R s).Grading where
     rw [staircase_basisChange, Units.val_one]
     exact Matrix.one_apply_ne fun hcb ↦ h (hcb ▸ rfl)
 
-/-- The Maslov grading of `x_{2i}` in a staircase is `-2 (s₀ + ⋯ + s_{i-1})`. -/
+/-- The Maslov grading of $`x_{2i}` in a staircase is $`-2 (s_0 + \cdots + s_{i-1})`. -/
 @[simp]
 theorem staircaseGrading_maslov_two_mul (i : ℕ) (hi : 2 * i < 2 * m + 1) :
     (staircaseGrading R s).maslov ⟨2 * i, hi⟩ =
       -2 * ∑ l : Fin m with Fin.val l < i, ((s l : ℕ) : ℤ) :=
   (staircaseMaslov_two_mul s i).trans (by rw [prefixSum_def])
 
-/-- The Maslov grading of `x_{2i+1}` in a staircase is `-2 (s₀ + ⋯ + s_{i-1}) - (2sᵢ - 1)`. -/
+/-- The Maslov grading of $`x_{2i+1}` in a staircase is $`-2 (s_0 + \cdots + s_{i-1}) - (2s_i - 1)`.
+-/
 @[simp]
 theorem staircaseGrading_maslov_two_mul_add_one (i : ℕ) (hi : 2 * i + 1 < 2 * m + 1) :
     (staircaseGrading R s).maslov ⟨2 * i + 1, hi⟩ =
@@ -844,9 +880,9 @@ theorem staircaseGrading_maslov_two_mul_add_one (i : ℕ) (hi : 2 * i + 1 < 2 * 
   (staircaseMaslov_two_mul_add_one s i).trans
     (by rw [prefixSum_succ (by omega), prefixSum_def]; ring)
 
-/-- The Alexander grading of `x_{2i}` in a staircase is `g` minus the lengths of the `i` horizontal
-steps `s₀, …, s_{i-1}` and of the `i` vertical steps `s_{m-1}, …, s_{m-i}` before it, for
-`g = s₀ + ⋯ + s_{m-1}`. -/
+/-- The Alexander grading of $`x_{2i}` in a staircase is $`g` minus the lengths of the {lean}`i`
+horizontal steps $`s_0, \ldots, s_{i-1}` and of the {lean}`i` vertical steps
+$`s_{m-1}, \ldots, s_{m-i}` before it, for $`g = s_0 + \cdots + s_{m-1}`. -/
 @[simp]
 theorem staircaseGrading_alexander_two_mul (i : ℕ) (hi : 2 * i < 2 * m + 1) :
     (staircaseGrading R s).alexander ⟨2 * i, hi⟩ =
@@ -855,7 +891,7 @@ theorem staircaseGrading_alexander_two_mul (i : ℕ) (hi : 2 * i < 2 * m + 1) :
   (staircaseAlexander_two_mul s i).trans
     (by rw [Finset.sum_add_distrib, prefixSum_def, prefixSum_def]; ring)
 
-/-- The Alexander grading of `x_{2i+1}` in a staircase is that of `x_{2i}` minus `sᵢ`. -/
+/-- The Alexander grading of $`x_{2i+1}` in a staircase is that of $`x_{2i}` minus $`s_i`. -/
 @[simp]
 theorem staircaseGrading_alexander_two_mul_add_one (i : ℕ) (hi : 2 * i + 1 < 2 * m + 1) :
     (staircaseGrading R s).alexander ⟨2 * i + 1, hi⟩ =

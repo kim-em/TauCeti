@@ -8,60 +8,65 @@ module
 public import TauCeti.LowDimTopology.DehnSurgery.Filling
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Link.Exterior
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehn fillings of link exteriors
 
-Let `Φ i : D² × S¹ → X` be pairwise disjoint solid torus neighbourhoods of the components `f i` of
-a link in a Hausdorff space `X` (`TauCeti.IsSolidTorusLinkNeighborhood`), with link exterior `E`
-(`TauCeti.linkExterior`), whose boundary consists of one torus `Φ i (S¹ × S¹)` for each component.
-A *Dehn filling* of `E` glues a solid torus `Vᵢ = D² × S¹` to each boundary torus of `E`. Up to
-homeomorphism the result depends only on the family of *slopes* `sᵢ` of the gluings, the classes
-in `H₁` of the boundary tori, modulo sign, of the images of the meridians of the `Vᵢ`; this
-classical well-definedness is not formalized here. Rational surgery on a link is such a filling,
-the slope of the `i`-th component being read in its preferred framing (Rolfsen, *Knots and Links*,
-Chapter 9).
+Let $`\Phi i : D^2 \times S^1 \to X` be pairwise disjoint solid torus neighbourhoods of the
+components $`f(i)` of a link in a Hausdorff space $`X`
+({name}`TauCeti.IsSolidTorusLinkNeighborhood`), with link exterior $`E`
+({name}`TauCeti.linkExterior`), whose boundary consists of one torus $`\Phi i (S^1 \times S^1)` for
+each component. A _Dehn filling_ of $`E` glues a solid torus $`V_i = D^2 \times S^1` to each
+boundary torus of $`E`. Up to homeomorphism the result depends only on the family of _slopes_ $`s_i`
+of the gluings, the classes in $`H_1` of the boundary tori, modulo sign, of the images of the
+meridians of the $`V_i`; this classical well-definedness is not formalized here. Rational surgery on
+a link is such a filling, the slope of the $`i`-th component being read in its preferred framing
+(Rolfsen, _Knots and Links_, Chapter 9).
 
-As for knots (`TauCeti.DehnFilling`), a filling is recorded inside the filled space `Y`: a
-`TauCeti.LinkDehnFilling h s Y` consists of a closed embedding of `E` and closed embeddings of the
-solid tori `Vᵢ` into `Y`, with pairwise disjoint images, which cover `Y`, and such that `Vᵢ` meets
-`E` only along its boundary torus, glued to the `i`-th boundary torus of `E` by a homeomorphism
-`gᵢ` of `S¹ × S¹` of filling slope `sᵢ` (`TauCeti.IsSolidTorusNeighborhood.fillingSlope`). For a
-link with finitely many components, `Y` is then the space obtained from `E` and the `Vᵢ` by gluing
-along the `gᵢ`: continuous maps on the pieces which agree along the gluings descend uniquely to
-`Y` (`TauCeti.LinkDehnFilling.desc`, `TauCeti.LinkDehnFilling.desc_unique`).
+As for knots ({name}`TauCeti.DehnFilling`), a filling is recorded inside the filled space $`Y`: a
+{forward}`TauCeti.LinkDehnFilling` applied to $`h`, $`s` and $`Y` consists of a closed embedding of
+$`E` and closed embeddings of the solid tori $`V_i` into $`Y`, with pairwise disjoint images, which
+cover $`Y`, and such that $`V_i` meets $`E` only along its boundary torus, glued to the $`i`-th
+boundary torus of $`E` by a homeomorphism $`g_i` of $`S^1 \times S^1` of filling slope $`s_i`
+({name}`TauCeti.IsSolidTorusNeighborhood.fillingSlope`). For a link with finitely many components,
+$`Y` is then the space obtained from $`E` and the $`V_i` by gluing along the $`g_i`: continuous maps
+on the pieces which agree along the gluings descend uniquely to $`Y`
+({forward}`TauCeti.LinkDehnFilling.desc`, {forward}`TauCeti.LinkDehnFilling.desc_unique`).
 
-Every link exterior has the *trivial filling* along the meridians of all components, the ambient
-space itself (`TauCeti.IsSolidTorusLinkNeighborhood.meridianDehnFilling`), and a Dehn filling of
-the exterior of a one-component link, in the sense of `TauCeti.DehnFilling`, is a Dehn filling of
-its link exterior (`TauCeti.DehnFilling.toLinkDehnFilling`).
+Every link exterior has the _trivial filling_ along the meridians of all components, the ambient
+space itself ({forward}`TauCeti.IsSolidTorusLinkNeighborhood.meridianDehnFilling`), and a Dehn
+filling of the exterior of a one-component link, in the sense of {name}`TauCeti.DehnFilling`, is a
+Dehn filling of its link exterior ({forward}`TauCeti.DehnFilling.toLinkDehnFilling`).
 
 ## Main definitions
 
-* `TauCeti.LinkDehnFilling h s Y`: a Dehn filling of the link exterior along the slopes `s`,
-  inside `Y`.
-* `TauCeti.LinkDehnFilling.desc`: for finitely many components, the continuous map on the filled
-  space glued from compatible continuous maps on the pieces.
-* `TauCeti.LinkDehnFilling.transHomeomorph`: transport of a filling along a homeomorphism.
-* `TauCeti.IsSolidTorusLinkNeighborhood.meridianDehnFilling`: the trivial filling along the
+* {forward}`TauCeti.LinkDehnFilling` applied to $`h`, $`s` and $`Y`: a Dehn filling of the link
+  exterior along the slopes $`s`, inside $`Y`.
+* {forward}`TauCeti.LinkDehnFilling.desc`: for finitely many components, the continuous map on the
+  filled space glued from compatible continuous maps on the pieces.
+* {forward}`TauCeti.LinkDehnFilling.transHomeomorph`: transport of a filling along a homeomorphism.
+* {forward}`TauCeti.IsSolidTorusLinkNeighborhood.meridianDehnFilling`: the trivial filling along the
   meridians.
-* `TauCeti.DehnFilling.toLinkDehnFilling`: a Dehn filling of a knot exterior as a Dehn filling of
-  the exterior of the corresponding one-component link.
+* {forward}`TauCeti.DehnFilling.toLinkDehnFilling`: a Dehn filling of a knot exterior as a Dehn
+  filling of the exterior of the corresponding one-component link.
 
 ## Main results
 
-* `TauCeti.LinkDehnFilling.ext`: a filling is determined by its embeddings.
-* `TauCeti.LinkDehnFilling.range_inter_range`: each filling solid torus meets the exterior exactly
-  in its boundary torus.
-* `TauCeti.LinkDehnFilling.solidTorusEmbedding_eq_solidTorusEmbedding_iff`: the filling solid tori
-  are embedded with disjoint images.
-* `TauCeti.LinkDehnFilling.hom_ext`, `TauCeti.LinkDehnFilling.desc_unique`: a continuous map on the
-  filled space is determined by its restrictions to the pieces, so for finitely many components
-  the filled space is their gluing.
+* {forward}`TauCeti.LinkDehnFilling.ext`: a filling is determined by its embeddings.
+* {forward}`TauCeti.LinkDehnFilling.range_inter_range`: each filling solid torus meets the exterior
+  exactly in its boundary torus.
+* {forward}`TauCeti.LinkDehnFilling.solidTorusEmbedding_eq_solidTorusEmbedding_iff`: the filling
+  solid tori are embedded with disjoint images.
+* {forward}`TauCeti.LinkDehnFilling.hom_ext`, {forward}`TauCeti.LinkDehnFilling.desc_unique`: a
+  continuous map on the filled space is determined by its restrictions to the pieces, so for
+  finitely many components the filled space is their gluing.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (Dehn
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Sections 9F and 9G (Dehn
   surgery on a link: a solid torus is sewn back along each boundary torus of the link exterior,
   and the filled manifold depends only on the curves to which their meridians are sent).
 -/
@@ -77,24 +82,26 @@ namespace TauCeti
 variable {ι : Type*} {X : Type} [TopologicalSpace X] [T2Space X] {f : ι → Circle → X}
   {Φ : ι → SolidTorus → X}
 
-/-- A **Dehn filling** of the exterior `E` of a link along the slopes `s i`, recorded inside the
-filled space `Y`: a closed embedding of `E` and closed embeddings of filling solid tori
-`Vᵢ = D² × S¹`, one for each component, into `Y`, whose images cover `Y`, the `Vᵢ` having pairwise
-disjoint images, each meeting `E` only along its boundary torus. That boundary torus is glued to
-the `i`-th boundary torus of `E` by a homeomorphism `gluing i` of `S¹ × S¹` whose filling slope is
-`s i`. For finitely many components, the images being closed, `Y` is homeomorphic to the space
-obtained by gluing the `Vᵢ` to `E` along the `gluing i` (`TauCeti.LinkDehnFilling.desc_unique`). -/
+/-- A *Dehn filling* of the exterior $`E` of a link along the slopes $`s(i)`, recorded inside the
+filled space {lean}`Y`: a closed embedding of $`E` and closed embeddings of filling solid tori
+$`V_i = D^2 \times S^1`, one for each component, into {lean}`Y`, whose images cover {lean}`Y`, the
+$`V_i` having pairwise disjoint images, each meeting $`E` only along its boundary torus. That
+boundary torus is glued to the $`i`-th boundary torus of $`E` by a homeomorphism
+$`\operatorname{gluing}(i)` of $`S^1 \times S^1` whose filling slope is $`s(i)`. For finitely many
+components, the images being closed, {lean}`Y` is homeomorphic to the space obtained by gluing the
+$`V_i` to $`E` along the $`\operatorname{gluing}(i)`
+({forward}`TauCeti.LinkDehnFilling.desc_unique`). -/
 structure LinkDehnFilling (h : IsSolidTorusLinkNeighborhood f Φ)
     (s : ∀ i, Slope (h.neighborhood i).framedBoundaryTorus.H) (Y : Type*) [TopologicalSpace Y] where
   /-- The embedding of the link exterior into the filled space. -/
   exteriorEmbedding : linkExterior Φ → Y
   isClosedEmbedding_exteriorEmbedding : IsClosedEmbedding exteriorEmbedding
-  /-- The embedding of the filling solid torus of the `i`-th component into the filled space. -/
+  /-- The embedding of the filling solid torus of the $`i`-th component into the filled space. -/
   solidTorusEmbedding : ι → SolidTorus → Y
   isClosedEmbedding_solidTorusEmbedding (i : ι) : IsClosedEmbedding (solidTorusEmbedding i)
-  /-- The gluing of the boundary tori of the `i`-th component, both parametrized by `S¹ × S¹`: the
-  point `q` of the boundary torus of the `i`-th filling solid torus is the point `gluing i q` of
-  the `i`-th boundary torus of the exterior. -/
+  /-- The gluing of the boundary tori of the $`i`-th component, both parametrized by
+  $`S^1 \times S^1`: the point $`q` of the boundary torus of the $`i`-th filling solid torus is the
+  point $`\operatorname{gluing}(i, q)` of the $`i`-th boundary torus of the exterior. -/
   gluing : ι → Circle × Circle ≃ₜ Circle × Circle
   exteriorEmbedding_exteriorBoundaryInclusion (i : ι) (q : Circle × Circle) :
     exteriorEmbedding (h.exteriorBoundaryInclusion i (gluing i q)) =
@@ -129,7 +136,7 @@ theorem ext {F G : LinkDehnFilling h s Y} (hext : F.exteriorEmbedding = G.exteri
   cases hglue
   rfl
 
-/-- **Each filling solid torus meets the exterior in its boundary torus**, which is the image of
+/-- *Each filling solid torus meets the exterior in its boundary torus*, which is the image of
 the corresponding boundary torus of the exterior. -/
 theorem range_inter_range (F : LinkDehnFilling h s Y) (i : ι) :
     range F.exteriorEmbedding ∩ range (F.solidTorusEmbedding i) =
@@ -138,8 +145,8 @@ theorem range_inter_range (F : LinkDehnFilling h s Y) (i : ι) :
   rintro _ ⟨q, rfl⟩
   exact ⟨⟨_, F.exteriorEmbedding_exteriorBoundaryInclusion i q⟩, mem_range_self _⟩
 
-/-- A point of the exterior is sent into the `i`-th filling solid torus only on its boundary
-torus, through the `i`-th gluing. -/
+/-- A point of the exterior is sent into the {lean}`i`-th filling solid torus only on its boundary
+torus, through the {lean}`i`-th gluing. -/
 theorem exteriorEmbedding_eq_solidTorusEmbedding_iff {F : LinkDehnFilling h s Y}
     {x : linkExterior Φ} {i : ι} {p : SolidTorus} :
     F.exteriorEmbedding x = F.solidTorusEmbedding i p ↔
@@ -154,7 +161,7 @@ theorem exteriorEmbedding_eq_solidTorusEmbedding_iff {F : LinkDehnFilling h s Y}
   · rintro ⟨q, rfl, rfl⟩
     exact F.exteriorEmbedding_exteriorBoundaryInclusion i q
 
-/-- **The filling solid tori are embedded with disjoint images**: points of two filling solid tori
+/-- *The filling solid tori are embedded with disjoint images*: points of two filling solid tori
 coincide in the filled space only if they are the same point of the same solid torus. -/
 theorem solidTorusEmbedding_eq_solidTorusEmbedding_iff {F : LinkDehnFilling h s Y} {i j : ι}
     {p p' : SolidTorus} :
@@ -178,8 +185,8 @@ private theorem exists_solidTorusEmbedding_eq_of_notMem (F : LinkDehnFilling h s
   exact ⟨(i, p), hp⟩
 
 open Classical in
-/-- The function underlying `TauCeti.LinkDehnFilling.desc`: `a` on the exterior and `b i` on the
-rest of the `i`-th filling solid torus. -/
+/-- The function underlying {forward}`TauCeti.LinkDehnFilling.desc`: {lean}`a` on the exterior and
+$`b(i)` on the rest of the $`i`-th filling solid torus. -/
 private def descFun (F : LinkDehnFilling h s Y) (a : linkExterior Φ → Z)
     (b : ι → SolidTorus → Z) (y : Y) : Z :=
   if hy : y ∈ range F.exteriorEmbedding then a hy.choose
@@ -207,10 +214,10 @@ private theorem descFun_solidTorusEmbedding (F : LinkDehnFilling h s Y) {a : lin
 
 variable [TopologicalSpace Z]
 
-/-- **Maps out of a Dehn filling of a link exterior.** For finitely many components, continuous
-maps `a` on the link exterior and `b i` on the filling solid tori that agree along the gluings of
-the boundary tori descend to a continuous map on the filled space, which is the gluing of its
-closed pieces (`TauCeti.LinkDehnFilling.desc_unique`). -/
+/-- *Maps out of a Dehn filling of a link exterior.* For finitely many components, continuous maps
+{lean}`a` on the link exterior and $`b(i)` on the filling solid tori that agree along the gluings of
+the boundary tori descend to a continuous map on the filled space, which is the gluing of its closed
+pieces ({forward}`TauCeti.LinkDehnFilling.desc_unique`). -/
 def desc [Finite ι] (F : LinkDehnFilling h s Y) (a : C(linkExterior Φ, Z))
     (b : ι → C(SolidTorus, Z))
     (hab : ∀ i q, a (h.exteriorBoundaryInclusion i (F.gluing i q)) =
@@ -237,7 +244,7 @@ def desc [Finite ι] (F : LinkDehnFilling h s Y) (a : C(linkExterior Φ, Z))
         exact (continuous_congr (descFun_solidTorusEmbedding F hab i)).2 (b i).continuous
           |>.continuousOn
 
-/-- The map descended from `a` and `b` restricts to `a` on the link exterior. -/
+/-- The map descended from {lean}`a` and {lean}`b` restricts to {lean}`a` on the link exterior. -/
 @[simp]
 theorem desc_exteriorEmbedding [Finite ι] (F : LinkDehnFilling h s Y) (a : C(linkExterior Φ, Z))
     (b : ι → C(SolidTorus, Z))
@@ -246,7 +253,8 @@ theorem desc_exteriorEmbedding [Finite ι] (F : LinkDehnFilling h s Y) (a : C(li
     (x : linkExterior Φ) : F.desc a b hab (F.exteriorEmbedding x) = a x :=
   descFun_exteriorEmbedding F a (fun i ↦ ⇑(b i)) x
 
-/-- The map descended from `a` and `b` restricts to `b i` on the `i`-th filling solid torus. -/
+/-- The map descended from {lean}`a` and {lean}`b` restricts to {lean}`b i` on the {lean}`i`-th
+filling solid torus. -/
 @[simp]
 theorem desc_solidTorusEmbedding [Finite ι] (F : LinkDehnFilling h s Y)
     (a : C(linkExterior Φ, Z)) (b : ι → C(SolidTorus, Z))
@@ -255,7 +263,7 @@ theorem desc_solidTorusEmbedding [Finite ι] (F : LinkDehnFilling h s Y)
     (i : ι) (p : SolidTorus) : F.desc a b hab (F.solidTorusEmbedding i p) = b i p :=
   descFun_solidTorusEmbedding F hab i p
 
-/-- **Maps out of a Dehn filling of a link exterior are determined by their restrictions** to the
+/-- *Maps out of a Dehn filling of a link exterior are determined by their restrictions* to the
 pieces. -/
 theorem hom_ext (F : LinkDehnFilling h s Y) {φ ψ : C(Y, Z)}
     (hE : ∀ x, φ (F.exteriorEmbedding x) = ψ (F.exteriorEmbedding x))
@@ -266,9 +274,9 @@ theorem hom_ext (F : LinkDehnFilling h s Y) {φ ψ : C(Y, Z)}
   · obtain ⟨i, p, rfl⟩ := mem_iUnion.1 hy
     exact hS i p
 
-/-- **Uniqueness of the descended map**: a continuous map on the filled space restricting to `a`
-on the link exterior and to `b i` on the `i`-th filling solid torus is
-`TauCeti.LinkDehnFilling.desc`. -/
+/-- *Uniqueness of the descended map*: a continuous map on the filled space restricting to {lean}`a`
+on the link exterior and to $`b(i)` on the $`i`-th filling solid torus is
+{name}`TauCeti.LinkDehnFilling.desc`. -/
 theorem desc_unique [Finite ι] (F : LinkDehnFilling h s Y) {a : C(linkExterior Φ, Z)}
     {b : ι → C(SolidTorus, Z)}
     (hab : ∀ i q, a (h.exteriorBoundaryInclusion i (F.gluing i q)) =
@@ -327,9 +335,10 @@ end LinkDehnFilling
 
 namespace IsSolidTorusLinkNeighborhood
 
-/-- **The trivial Dehn filling of a link exterior.** Gluing every solid torus neighbourhood `Φ i`
-back into the exterior by the identity recovers the ambient space: `X` is the Dehn filling of the
-link exterior along the meridian slopes of all the `Φ i`, the `∞`-surgery on every component. -/
+/-- *The trivial Dehn filling of a link exterior.* Gluing every solid torus neighbourhood $`\Phi i`
+back into the exterior by the identity recovers the ambient space: {lean}`X` is the Dehn filling of
+the link exterior along the meridian slopes of all the $`\Phi i`, the $`\infty`-surgery on every
+component. -/
 def meridianDehnFilling (h : IsSolidTorusLinkNeighborhood f Φ) :
     LinkDehnFilling h (fun i ↦ (h.neighborhood i).framedBoundaryTorus.meridian) X where
   exteriorEmbedding := Subtype.val
@@ -380,8 +389,8 @@ namespace DehnFilling
 variable [Unique ι] (h : IsSolidTorusLinkNeighborhood f Φ)
   {s : ∀ i, Slope (h.neighborhood i).framedBoundaryTorus.H} {Y : Type*} [TopologicalSpace Y]
 
-/-- **A Dehn filling of a knot exterior is a Dehn filling of a one-component link exterior.** The
-exterior of the only component is the link exterior (`TauCeti.linkExterior_unique`), and the
+/-- *A Dehn filling of a knot exterior is a Dehn filling of a one-component link exterior.* The
+exterior of the only component is the link exterior ({name}`TauCeti.linkExterior_unique`), and the
 filling solid torus of the knot is that of the only component. -/
 def toLinkDehnFilling (F : DehnFilling (h.neighborhood default) (s default) Y) :
     LinkDehnFilling h s Y where
@@ -420,7 +429,7 @@ theorem toLinkDehnFilling_gluing (F : DehnFilling (h.neighborhood default) (s de
     (i : ι) : (F.toLinkDehnFilling h).gluing i = F.gluing :=
   (rfl)
 
-/-- The link exterior is embedded as the knot exterior, which is the same subset of `X`. -/
+/-- The link exterior is embedded as the knot exterior, which is the same subset of {lean}`X`. -/
 @[simp]
 theorem toLinkDehnFilling_exteriorEmbedding_apply
     (F : DehnFilling (h.neighborhood default) (s default) Y) (x : linkExterior Φ) :

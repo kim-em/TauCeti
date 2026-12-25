@@ -9,122 +9,132 @@ public import TauCeti.GroupTheory.Perm.FirstReturn
 public import TauCeti.LowDimTopology.Bordered.Domain
 import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing two bordered Heegaard diagrams into a closed one
 
-Let `H₁` be a bordered Heegaard diagram with boundary the pointed matched circle `Z` and `H₂` one
-with boundary `-Z`. Gluing them along their boundaries gives a closed Heegaard diagram
-`H₁ ∪ H₂`: each `α`-arc of `H₁` and the `α`-arc of `H₂` with the same ends close up into an
-`α`-circle, and the regions of the two diagrams along the boundary are joined across it. This is
-the diagram of the pairing theorem `CF̂(H₁ ∪ H₂) ≃ CFA(H₁) ⊠ CFD(H₂)` of Lipshitz, Ozsváth and
-Thurston. This file constructs the incidence data of `H₁ ∪ H₂` from those of `H₁` and `H₂`
-(`TauCeti.BorderedHeegaardRegionSystem.glue`), extending the gluing of the intersection data
-`TauCeti.BorderedHeegaardIntersectionSystem.glue` to the orders along the curves and the regions,
-and identifies its periodic domains and its domains between generators.
+Let $`H_1` be a bordered Heegaard diagram with boundary the pointed matched circle $`Z` and $`H_2`
+one with boundary $`-Z`. Gluing them along their boundaries gives a closed Heegaard diagram
+$`H_1 \cup H_2`: each $`\alpha`-arc of $`H_1` and the $`\alpha`-arc of $`H_2` with the same ends
+close up into an $`\alpha`-circle, and the regions of the two diagrams along the boundary are joined
+across it. This is the diagram of the pairing theorem
+$`\widehat{\operatorname{CF}}(H_1 \cup H_2) \simeq \operatorname{CFA}(H_1) \boxtimes \operatorname{CFD}(H_2)`
+of Lipshitz, Ozsváth and Thurston. This file constructs the incidence data of $`H_1 \cup H_2` from
+those of $`H_1` and $`H_2` ({forward}`TauCeti.BorderedHeegaardRegionSystem.glue`), extending the
+gluing of the intersection data {name}`TauCeti.BorderedHeegaardIntersectionSystem.glue` to the
+orders along the curves and the regions, and identifies its periodic domains and its domains between
+generators.
 
-**The boundaries.** The boundary of `H₂` is `-Z`: the point `i` of `Z`, counted along the boundary
-orientation of `∂Σ₁`, is the point `n - 1 - i` of the boundary of `H₂`, counted along the
-boundary orientation of `∂Σ₂`. The two diagrams use the same labels for the arcs, and the glued
-`α`-circle of an arc runs along the arc of `H₁` from its initial to its terminal end, then along
-the arc of `H₂` from its initial to its terminal end. So the arc of `H₂` starts where that of `H₁`
-ends: `H₂` ends its arcs at the reversed points with the two ends exchanged
-(`TauCeti.BorderedHeegaardRegionSystem.IsOppositeBoundary`).
+*The boundaries.* The boundary of $`H_2` is $`-Z`: the point $`i` of $`Z`, counted along the
+boundary orientation of $`\partial\Sigma_1`, is the point $`n - 1 - i` of the boundary of $`H_2`,
+counted along the boundary orientation of $`\partial\Sigma_2`. The two diagrams use the same labels
+for the arcs, and the glued $`\alpha`-circle of an arc runs along the arc of $`H_1` from its initial
+to its terminal end, then along the arc of $`H_2` from its initial to its terminal end. So the arc
+of $`H_2` starts where that of $`H_1` ends: $`H_2` ends its arcs at the reversed points with the two
+ends exchanged ({forward}`TauCeti.BorderedHeegaardRegionSystem.IsOppositeBoundary`).
 
-**The regions.** The interval `i` of `∂Σ₁ - z`, between the points `i - 1` and `i`, is the interval
-`n - i` of `∂Σ₂`. The regions of `H₁ ∪ H₂` are the regions of `H₁` and of `H₂`, with the region of
-`H₁` beside each interval joined to the region of `H₂` beside the same interval
-(`TauCeti.BorderedHeegaardRegionSystem.GlueRegion`), a quotient type: a region of either diagram
-may meet the boundary in several intervals, and gluing may join several regions into one.
+*The regions.* The interval $`i` of $`\partial\Sigma_1 - z`, between the points $`i - 1` and $`i`,
+is the interval $`n - i` of $`\partial\Sigma_2`. The regions of $`H_1 \cup H_2` are the regions of
+$`H_1` and of $`H_2`, with the region of $`H_1` beside each interval joined to the region of $`H_2`
+beside the same interval ({forward}`TauCeti.BorderedHeegaardRegionSystem.GlueRegion`), a quotient
+type: a region of either diagram may meet the boundary in several intervals, and gluing may join
+several regions into one.
 
-**The `α`-circles.** The nodes of the glued `α`-curves are the intersection points of the two
-diagrams together with the boundary nodes `Sum.inr a` closing up each arc of each diagram. On
-them the successor maps of `H₁` and `H₂`, followed by the exchange of the two boundary nodes of
-each arc, give a permutation whose cycles are the glued `α`-curves: the arc of `H₁` runs into the
-boundary node of `H₂`, then along the arc of `H₂` and into the boundary node of `H₁`, and back to
-its start (`TauCeti.BorderedHeegaardRegionSystem.isCycleOn_glueAlphaNodeNext`). Skipping the
-boundary nodes with the first-return permutation `Equiv.Perm.firstReturnInl` gives the order of the
-intersection points along the glued `α`-circles. The `α`-segment of `H₁ ∪ H₂` from the last point
-of an arc of `H₁` to the first point of the arc of `H₂` is made of the terminal segment of the arc
-of `H₁` and the initial segment of that of `H₂`, and these have the same regions beside them after
-gluing. This is where the reversal of the boundary enters.
+*The $`\alpha`-circles.* The nodes of the glued $`\alpha`-curves are the intersection points of the
+two diagrams together with the boundary nodes {forward_lean}`Sum.inr a` closing up each arc of each
+diagram. On them the successor maps of $`H_1` and $`H_2`, followed by the exchange of the two
+boundary nodes of each arc, give a permutation whose cycles are the glued $`\alpha`-curves: the arc
+of $`H_1` runs into the boundary node of $`H_2`, then along the arc of $`H_2` and into the boundary
+node of $`H_1`, and back to its start
+({forward}`TauCeti.BorderedHeegaardRegionSystem.isCycleOn_glueAlphaNodeNext`). Skipping the boundary
+nodes with the first-return permutation {name}`Equiv.Perm.firstReturnInl` gives the order of the
+intersection points along the glued $`\alpha`-circles. The $`\alpha`-segment of $`H_1 \cup H_2` from
+the last point of an arc of $`H_1` to the first point of the arc of $`H_2` is made of the terminal
+segment of the arc of $`H_1` and the initial segment of that of $`H_2`, and these have the same
+regions beside them after gluing. This is where the reversal of the boundary enters.
 
-To be a closed diagram in the sense of `TauCeti.HeegaardRegionSystem`, every region of the glued
-diagram must lie beside a segment starting at an intersection point. We ask this of the regions of
-`H₁` and of `H₂` (`TauCeti.BorderedHeegaardRegionSystem.IsPointCovered`). It holds when the
-complement of the `α`-curves is connected and there are `β`-circles, all meeting the `α`-curves,
-but the incidence data alone do not imply it.
+To be a closed diagram in the sense of {name}`TauCeti.HeegaardRegionSystem`, every region of the
+glued diagram must lie beside a segment starting at an intersection point. We ask this of the
+regions of $`H_1` and of $`H_2` ({forward}`TauCeti.BorderedHeegaardRegionSystem.IsPointCovered`). It
+holds when the complement of the $`\alpha`-curves is connected and there are $`\beta`-circles, all
+meeting the $`\alpha`-curves, but the incidence data alone do not imply it.
 
-**Periodic domains.** A domain of `H₁ ∪ H₂` is a function on the glued regions, so a pair of
-domains of `H₁` and `H₂` with the same multiplicities on the two sides of each interval of the
+*Periodic domains.* A domain of $`H_1 \cup H_2` is a function on the glued regions, so a pair of
+domains of $`H_1` and $`H_2` with the same multiplicities on the two sides of each interval of the
 boundary. It is periodic exactly when both of its restrictions are periodic
-(`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_glue_iff`): along the intersection
-points, the `α`- and `β`-parts of its boundary are those of the two restrictions, and the
-basepoint region of `H₁ ∪ H₂` is that of each diagram. In particular, gluing a provincially
-admissible diagram to an admissible one gives a weakly admissible diagram
-(`weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible` in the namespace
-`TauCeti.BorderedHeegaardRegionSystem`, Lipshitz–Ozsváth–Thurston, Lemma 4.33): a nonnegative
-periodic domain restricts to a nonnegative periodic domain of the admissible diagram, which
-vanishes, so the other restriction vanishes along the boundary and is a nonnegative provincial
-periodic domain, which vanishes too. This is the admissibility that makes the hat complex of
-`H₁ ∪ H₂` finite in the pairing theorem.
+({forward}`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_glue_iff`): along the
+intersection points, the $`\alpha`- and $`\beta`-parts of its boundary are those of the two
+restrictions, and the basepoint region of $`H_1 \cup H_2` is that of each diagram. In particular,
+gluing a provincially admissible diagram to an admissible one gives a weakly admissible diagram
+({forward (full := TauCeti.BorderedHeegaardRegionSystem.weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible)}`weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible`
+in the namespace {name}`TauCeti.BorderedHeegaardRegionSystem`, Lipshitz–Ozsváth–Thurston, Lemma
+4.33): a nonnegative periodic domain restricts to a nonnegative periodic domain of the admissible
+diagram, which vanishes, so the other restriction vanishes along the boundary and is a nonnegative
+provincial periodic domain, which vanishes too. This is the admissibility that makes the hat complex
+of $`H_1 \cup H_2` finite in the pairing theorem.
 
-**Domains between generators.** A generator of `H₁ ∪ H₂` is a pair of generators `x₁` of `H₁` and
-`x₂` of `H₂` with complementary occupancies
-(`TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquiv`), and its `0`-chain restricts to
-the `0`-chains of `x₁` and `x₂`. So a domain of `H₁ ∪ H₂` connects `x₁ × x₂` to `y₁ × y₂` exactly
-when its restrictions connect `x₁` to `y₁` and `x₂` to `y₂`
-(`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_glue_iff`). A domain `D₁` of `H₁` and a
-domain `D₂` of `H₂` agree along the boundary exactly when they have the same multiplicity at the
-basepoint and opposite border classes, `∂^∂ D₁ = -∂^∂ D₂`, read through the reversal of the
-boundary. Hence the domains of `H₁ ∪ H₂` from `x₁ × x₂` to `y₁ × y₂` are the pairs of domains from
-`x₁` to `y₁` and from `x₂` to `y₂` with equal basepoint multiplicities and opposite border classes
-(`TauCeti.BorderedHeegaardRegionSystem.glueDomainEquiv`), and such a domain is nonnegative exactly
-when both pieces are. This is the bookkeeping of domains behind the pairing theorem, in which a
-holomorphic curve in `H₁ ∪ H₂` degenerates under neck stretching into a pair of curves in the two
-pieces whose domains are the two restrictions.
+*Domains between generators.* A generator of $`H_1 \cup H_2` is a pair of generators $`x_1` of
+$`H_1` and $`x_2` of $`H_2` with complementary occupancies
+({name}`TauCeti.BorderedHeegaardIntersectionSystem.glueGeneratorEquiv`), and its $`0`-chain
+restricts to the $`0`-chains of $`x_1` and $`x_2`. So a domain of $`H_1 \cup H_2` connects
+$`x_1 \times x_2` to $`y_1 \times y_2` exactly when its restrictions connect $`x_1` to $`y_1` and
+$`x_2` to $`y_2` ({forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_glue_iff`). A
+domain $`D_1` of $`H_1` and a domain $`D_2` of $`H_2` agree along the boundary exactly when they
+have the same multiplicity at the basepoint and opposite border classes,
+$`\partial^\partial D_1 = -\partial^\partial D_2`, read through the reversal of the boundary. Hence
+the domains of $`H_1 \cup H_2` from $`x_1 \times x_2` to $`y_1 \times y_2` are the pairs of domains
+from $`x_1` to $`y_1` and from $`x_2` to $`y_2` with equal basepoint multiplicities and opposite
+border classes ({forward}`TauCeti.BorderedHeegaardRegionSystem.glueDomainEquiv`), and such a domain
+is nonnegative exactly when both pieces are. This is the bookkeeping of domains behind the pairing
+theorem, in which a holomorphic curve in $`H_1 \cup H_2` degenerates under neck stretching into a
+pair of curves in the two pieces whose domains are the two restrictions.
 
 As for the pieces, the data do not assert that the glued labels are the complementary regions of
 the curves of an actual glued surface.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.IsOppositeBoundary`: `H₂` has the boundary `-Z` of `H₁`,
-  with the arcs running on from those of `H₁`.
-* `TauCeti.BorderedHeegaardRegionSystem.IsPointCovered`: every region lies beside a segment
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsOppositeBoundary`: $`H_2` has the boundary $`-Z`
+  of $`H_1`, with the arcs running on from those of $`H_1`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.IsPointCovered`: every region lies beside a segment
   starting at an intersection point.
-* `TauCeti.BorderedHeegaardRegionSystem.GlueRegion`: the regions of the glued diagram.
-* `TauCeti.BorderedHeegaardRegionSystem.GlueRegion.lift`: the function on the glued regions given by
-  functions on the regions of `H₁` and of `H₂` agreeing across the boundary.
-* `TauCeti.BorderedHeegaardRegionSystem.glueAlphaNodeNext`: the successor along the glued
-  `α`-curves, through the boundary nodes.
-* `TauCeti.BorderedHeegaardRegionSystem.glue`: the closed Heegaard diagram `H₁ ∪ H₂`.
-* `TauCeti.BorderedHeegaardRegionSystem.glueDomainEquiv`: the domains of `H₁ ∪ H₂` between two
-  generators as pairs of domains of `H₁` and of `H₂` with matching boundary data.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.GlueRegion`: the regions of the glued diagram.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.GlueRegion.lift`: the function on the glued regions
+  given by functions on the regions of $`H_1` and of $`H_2` agreeing across the boundary.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNodeNext`: the successor along the glued
+  $`\alpha`-curves, through the boundary nodes.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.glue`: the closed Heegaard diagram $`H_1 \cup H_2`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.glueDomainEquiv`: the domains of $`H_1 \cup H_2`
+  between two generators as pairs of domains of $`H_1` and of $`H_2` with matching boundary data.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.isCycleOn_glueAlphaNodeNext`: the glued `α`-curves are
-  cycles.
-* `TauCeti.BorderedHeegaardRegionSystem.glueAlphaNext_inl_of_alphaNext_eq_inr`: from the last
-  point of an arc of `H₁` the glued `α`-circle continues at the first point of the arc of `H₂`.
-* `TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_glue_iff`: the periodic domains of
-  `H₁ ∪ H₂` are the domains restricting to periodic domains of `H₁` and of `H₂`.
-* `TauCeti.BorderedHeegaardRegionSystem.forall_apply_borderRegion_eq_apply_borderRegion_rev_iff`:
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.isCycleOn_glueAlphaNodeNext`: the glued
+  $`\alpha`-curves are cycles.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNext_inl_of_alphaNext_eq_inr`: from the
+  last point of an arc of $`H_1` the glued $`\alpha`-circle continues at the first point of the arc
+  of $`H_2`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_glue_iff`: the periodic domains
+  of $`H_1 \cup H_2` are the domains restricting to periodic domains of $`H_1` and of $`H_2`.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.forall_apply_borderRegion_eq_apply_borderRegion_rev_iff`:
   two domains agree along the boundary exactly when they have the same basepoint multiplicity and
   opposite border classes.
-* `TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_glue_iff` and
-  `TauCeti.BorderedHeegaardRegionSystem.exists_isDomainBetween_glue_iff`: the domains of `H₁ ∪ H₂`
-  between two generators and the pairs of bordered domains they come from.
-* In the namespace `TauCeti.BorderedHeegaardRegionSystem`,
-  `weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible` and
-  `weaklyAdmissible_glue_of_admissible_of_provinciallyAdmissible`: Lipshitz–Ozsváth–Thurston,
-  Lemma 4.33.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_glue_iff` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.exists_isDomainBetween_glue_iff`: the domains of
+  $`H_1 \cup H_2` between two generators and the pairs of bordered domains they come from.
+* In the namespace {name}`TauCeti.BorderedHeegaardRegionSystem`,
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible)}`weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible`
+  and
+  {forward (full := TauCeti.BorderedHeegaardRegionSystem.weaklyAdmissible_glue_of_admissible_of_provinciallyAdmissible)}`weaklyAdmissible_glue_of_admissible_of_provinciallyAdmissible`:
+  Lipshitz–Ozsváth–Thurston, Lemma 4.33.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Section 4.1
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Section 4.1
   (bordered Heegaard diagrams and their gluing), Lemma 4.33 (admissibility of the glued diagram)
   and Chapter 9 (the pairing theorem).
 -/
@@ -139,12 +149,12 @@ open Equiv
 
 variable {g n : ℕ} {Arc AlphaCircle Point Region : Type*}
 
-/-- Every region of `H` lies beside an `α`- or a `β`-segment starting at an intersection point.
-This is what a region of the closed diagram obtained by gluing needs
-(`TauCeti.HeegaardRegionSystem.regionCovered`). A region beside no intersection point is bounded by
-whole curves without crossings and the boundary circle; so the condition holds for a diagram with
-a `β`-circle, all of whose `β`-circles meet the `α`-curves, and whose complement of the `α`-curves
-is connected. The incidence data alone do not imply it. -/
+/-- Every region of {lean}`H` lies beside an $`\alpha`- or a $`\beta`-segment starting at an
+intersection point. This is what a region of the closed diagram obtained by gluing needs
+({name}`TauCeti.HeegaardRegionSystem.regionCovered`). A region beside no intersection point is
+bounded by whole curves without crossings and the boundary circle; so the condition holds for a
+diagram with a $`\beta`-circle, all of whose $`\beta`-circles meet the $`\alpha`-curves, and whose
+complement of the $`\alpha`-curves is connected. The incidence data alone do not imply it. -/
 def IsPointCovered (H : BorderedHeegaardRegionSystem g n Arc AlphaCircle Point Region) : Prop :=
   ∀ r, ∃ p, H.alphaLeft (.inl p) = r ∨ H.alphaRight (.inl p) = r ∨ H.betaLeft p = r ∨
     H.betaRight p = r
@@ -153,9 +163,10 @@ variable {g₁ g₂ : ℕ} {AlphaCircle₁ AlphaCircle₂ Point₁ Point₂ Regi
   (H₁ : BorderedHeegaardRegionSystem g₁ n Arc AlphaCircle₁ Point₁ Region₁)
   (H₂ : BorderedHeegaardRegionSystem g₂ n Arc AlphaCircle₂ Point₂ Region₂)
 
-/-- `H₂` has the boundary `-Z` of `H₁`, with its arcs running on from those of `H₁`: each end of an
-arc of `H₂` is the point of `H₁` at the other end of the arc, counted from the other side of the
-boundary. So the arc of `H₂` starts where the arc of `H₁` ends, and ends where it starts. -/
+/-- {lean}`H₂` has the boundary $`-Z` of {lean}`H₁`, with its arcs running on from those of
+{lean}`H₁`: each end of an arc of {lean}`H₂` is the point of {lean}`H₁` at the other end of the arc,
+counted from the other side of the boundary. So the arc of {lean}`H₂` starts where the arc of
+{lean}`H₁` ends, and ends where it starts. -/
 def IsOppositeBoundary : Prop :=
   ∀ c : Arc ⊕ Arc, H₂.arcEnd c = (H₁.arcEnd c.swap).rev
 
@@ -163,26 +174,26 @@ def IsOppositeBoundary : Prop :=
 
 section Region
 
-/-- The gluing relation on the regions: the region of `H₁` beside the interval `i` of its boundary
-is joined to the region of `H₂` beside the interval `n - i` of its boundary, the same interval of
-`Z`. -/
+/-- The gluing relation on the regions: the region of {lean}`H₁` beside the interval $`i` of its
+boundary is joined to the region of {lean}`H₂` beside the interval $`n - i` of its boundary, the
+same interval of $`Z`. -/
 def GlueRel (x y : Region₁ ⊕ Region₂) : Prop :=
   ∃ i : Fin (n + 1), x = .inl (H₁.borderRegion i) ∧ y = .inr (H₂.borderRegion i.rev)
 
-/-- The regions of the glued diagram `H₁ ∪ H₂`: those of `H₁` and of `H₂`, joined along the
-boundary. -/
+/-- The regions of the glued diagram $`H_1 \cup H_2`: those of {lean}`H₁` and of {lean}`H₂`, joined
+along the boundary. -/
 def GlueRegion : Type _ :=
   Quot (GlueRel H₁ H₂)
 
-/-- A region of `H₁` as a region of the glued diagram. -/
+/-- A region of {lean}`H₁` as a region of the glued diagram. -/
 def glueRegionLeft (r : Region₁) : GlueRegion H₁ H₂ :=
   Quot.mk _ (.inl r)
 
-/-- A region of `H₂` as a region of the glued diagram. -/
+/-- A region of {lean}`H₂` as a region of the glued diagram. -/
 def glueRegionRight (r : Region₂) : GlueRegion H₁ H₂ :=
   Quot.mk _ (.inr r)
 
-/-- The regions of `H₁` and `H₂` beside the same interval of the boundary are joined. -/
+/-- The regions of {lean}`H₁` and {lean}`H₂` beside the same interval of the boundary are joined. -/
 theorem glueRegionLeft_borderRegion (i : Fin (n + 1)) :
     glueRegionLeft H₁ H₂ (H₁.borderRegion i) = glueRegionRight H₁ H₂ (H₂.borderRegion i.rev) :=
   Quot.sound ⟨i, rfl, rfl⟩
@@ -192,7 +203,7 @@ theorem glueRegionLeft_borderRegion_zero :
     glueRegionLeft H₁ H₂ (H₁.borderRegion 0) = glueRegionRight H₁ H₂ (H₂.borderRegion 0) := by
   rw [← H₁.borderRegion_last, glueRegionLeft_borderRegion, Fin.rev_last]
 
-/-- Every glued region comes from a region of `H₁` or of `H₂`. -/
+/-- Every glued region comes from a region of {lean}`H₁` or of {lean}`H₂`. -/
 theorem exists_glueRegionLeft_or_exists_glueRegionRight (x : GlueRegion H₁ H₂) :
     (∃ r, glueRegionLeft H₁ H₂ r = x) ∨ ∃ r, glueRegionRight H₁ H₂ r = x := by
   induction x using Quot.ind with
@@ -209,8 +220,8 @@ noncomputable instance [Fintype Region₁] [Fintype Region₂] : Fintype (GlueRe
 noncomputable instance : DecidableEq (GlueRegion H₁ H₂) :=
   Classical.decEq _
 
-/-- A function on the glued regions from functions on the regions of `H₁` and of `H₂` that agree
-on the two sides of each interval of the boundary. -/
+/-- A function on the glued regions from functions on the regions of {lean}`H₁` and of {lean}`H₂`
+that agree on the two sides of each interval of the boundary. -/
 def GlueRegion.lift {γ : Type*} (f₁ : Region₁ → γ) (f₂ : Region₂ → γ)
     (h : ∀ i, f₁ (H₁.borderRegion i) = f₂ (H₂.borderRegion i.rev)) : GlueRegion H₁ H₂ → γ :=
   Quot.lift (Sum.elim f₁ f₂) fun _ _ ⟨i, hx, hy⟩ => by rw [hx, hy]; exact h i
@@ -232,8 +243,8 @@ theorem GlueRegion.lift_glueRegionRight (r : Region₂) :
 
 end Lift
 
-/-- A pair of functions on the regions of `H₁` and of `H₂` comes from a function on the glued
-regions exactly when the two agree on the two sides of each interval of the boundary. -/
+/-- A pair of functions on the regions of {lean}`H₁` and of {lean}`H₂` comes from a function on the
+glued regions exactly when the two agree on the two sides of each interval of the boundary. -/
 theorem exists_comp_glueRegionLeft_eq_and_comp_glueRegionRight_eq_iff {γ : Type*}
     {f₁ : Region₁ → γ} {f₂ : Region₂ → γ} :
     (∃ f : GlueRegion H₁ H₂ → γ, f ∘ glueRegionLeft H₁ H₂ = f₁ ∧ f ∘ glueRegionRight H₁ H₂ = f₂) ↔
@@ -242,7 +253,8 @@ theorem exists_comp_glueRegionLeft_eq_and_comp_glueRegionRight_eq_iff {γ : Type
   rintro ⟨f, rfl, rfl⟩ i
   exact congrArg f (glueRegionLeft_borderRegion H₁ H₂ i)
 
-/-- Two functions on the glued regions agreeing on the regions of `H₁` and of `H₂` are equal. -/
+/-- Two functions on the glued regions agreeing on the regions of {lean}`H₁` and of {lean}`H₂` are
+equal. -/
 theorem funext_glueRegion {γ : Type*} {f f' : GlueRegion H₁ H₂ → γ}
     (h₁ : ∀ r, f (glueRegionLeft H₁ H₂ r) = f' (glueRegionLeft H₁ H₂ r))
     (h₂ : ∀ r, f (glueRegionRight H₁ H₂ r) = f' (glueRegionRight H₁ H₂ r)) : f = f' := by
@@ -250,9 +262,9 @@ theorem funext_glueRegion {γ : Type*} {f f' : GlueRegion H₁ H₂ → γ}
   rcases exists_glueRegionLeft_or_exists_glueRegionRight H₁ H₂ x with ⟨r, rfl⟩ | ⟨r, rfl⟩
   exacts [h₁ r, h₂ r]
 
-/-- A function on the glued regions is below another exactly when this holds on the regions of `H₁`
-and on those of `H₂`. In particular a domain of `H₁ ∪ H₂` is nonnegative exactly when its
-restrictions to `H₁` and to `H₂` are. -/
+/-- A function on the glued regions is below another exactly when this holds on the regions of
+{lean}`H₁` and on those of {lean}`H₂`. In particular a domain of $`H_1 \cup H_2` is nonnegative
+exactly when its restrictions to {lean}`H₁` and to {lean}`H₂` are. -/
 theorem le_iff_comp_glueRegionLeft_le_and_comp_glueRegionRight_le {γ : Type*} [LE γ]
     {f f' : GlueRegion H₁ H₂ → γ} :
     f ≤ f' ↔ f ∘ glueRegionLeft H₁ H₂ ≤ f' ∘ glueRegionLeft H₁ H₂ ∧
@@ -262,11 +274,11 @@ theorem le_iff_comp_glueRegionLeft_le_and_comp_glueRegionRight_le {γ : Type*} [
   exacts [h₁ r, h₂ r]
 
 variable {H₁ H₂} in
-/-- **Domains agreeing across the boundary.** A domain of `H₁` and a domain of `H₂` have the same
-multiplicities on the two sides of each interval of the boundary exactly when they have the same
-multiplicity at the basepoint and opposite border classes, the point `i` of `Z` being the point
-`n - 1 - i` of the boundary of `H₂`: the boundary of `H₂` is that of `H₁` with the opposite
-orientation. -/
+/-- *Domains agreeing across the boundary.* A domain of {lean}`H₁` and a domain of {lean}`H₂` have
+the same multiplicities on the two sides of each interval of the boundary exactly when they have the
+same multiplicity at the basepoint and opposite border classes, the point $`i` of $`Z` being the
+point $`n - 1 - i` of the boundary of {lean}`H₂`: the boundary of {lean}`H₂` is that of {lean}`H₁`
+with the opposite orientation. -/
 theorem forall_apply_borderRegion_eq_apply_borderRegion_rev_iff {D₁ : Region₁ → ℤ}
     {D₂ : Region₂ → ℤ} :
     (∀ i, D₁ (H₁.borderRegion i) = D₂ (H₂.borderRegion i.rev)) ↔
@@ -285,19 +297,19 @@ theorem forall_apply_borderRegion_eq_apply_borderRegion_rev_iff {D₁ : Region�
 
 end Region
 
-/-! ### The glued `α`-curves -/
+/-! ### The glued $`\alpha`-curves -/
 
 section Alpha
 
 variable {H₁ H₂}
 
-/-- A node of `H₁`, an intersection point or the boundary node of an arc, as a node of the glued
-`α`-curves. The nodes of the glued curves are the intersection points of the two diagrams and the
-boundary nodes of the arcs of each. -/
+/-- A node of $`H_1`, an intersection point or the boundary node of an arc, as a node of the glued
+$`\alpha`-curves. The nodes of the glued curves are the intersection points of the two diagrams and
+the boundary nodes of the arcs of each. -/
 def glueNodeLeft (w : Point₁ ⊕ Arc) : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) :=
   Equiv.sumSumSumComm Point₁ Arc Point₂ Arc (.inl w)
 
-/-- A node of `H₂` as a node of the glued `α`-curves. -/
+/-- A node of $`H_2` as a node of the glued $`\alpha`-curves. -/
 def glueNodeRight (w : Point₂ ⊕ Arc) : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) :=
   Equiv.sumSumSumComm Point₁ Arc Point₂ Arc (.inr w)
 
@@ -322,8 +334,8 @@ theorem glueNodeRight_inr (a : Arc) :
   (rfl)
 
 variable (H₁ H₂) in
-/-- The successors along `H₁` and along `H₂` together, on the nodes of the glued curves: each arc
-of either diagram is still closed up through its own boundary node. -/
+/-- The successors along {lean}`H₁` and along {lean}`H₂` together, on the nodes of the glued curves:
+each arc of either diagram is still closed up through its own boundary node. -/
 def pieceAlphaNext : Perm ((Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc)) :=
   (Equiv.sumSumSumComm Point₁ Arc Point₂ Arc).permCongr (Perm.sumCongr H₁.alphaNext H₂.alphaNext)
 
@@ -338,10 +350,10 @@ theorem pieceAlphaNext_glueNodeRight (w : Point₂ ⊕ Arc) :
     Perm.sumCongr_apply, Sum.map_inr]
 
 variable (H₁ H₂) in
-/-- The successor along the glued `α`-curves, through the boundary nodes: the successor along
-`H₁` or `H₂`, after which a step into the boundary node of an arc of one diagram continues at the
-boundary node of the same arc of the other. So the boundary node of each diagram is followed by the
-first point of its own arc. -/
+/-- The successor along the glued $`\alpha`-curves, through the boundary nodes: the successor along
+{lean}`H₁` or {lean}`H₂`, after which a step into the boundary node of an arc of one diagram
+continues at the boundary node of the same arc of the other. So the boundary node of each diagram is
+followed by the first point of its own arc. -/
 def glueAlphaNodeNext : Perm ((Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc)) :=
   Perm.sumCongr 1 (Equiv.sumComm Arc Arc) * pieceAlphaNext H₁ H₂
 
@@ -385,8 +397,8 @@ theorem glueAlphaNodeNext_symm_inr_inr (a : Arc) :
   simp
 
 variable (H₁ H₂) in
-/-- The glued `α`-curve through a node: the glued circle of an arc for the points of the arcs and
-their boundary nodes, and the `α`-circle of either diagram otherwise. -/
+/-- The glued $`\alpha`-curve through a node: the glued circle of an arc for the points of the arcs
+and their boundary nodes, and the $`\alpha`-circle of either diagram otherwise. -/
 def glueNodeCurve : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) → (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc :=
   Sum.elim
     (Sum.elim (BorderedHeegaardIntersectionSystem.glueCurveLeft ∘ H₁.alpha)
@@ -403,7 +415,7 @@ theorem glueNodeCurve_glueNodeRight (w : Point₂ ⊕ Arc) :
       BorderedHeegaardIntersectionSystem.glueCurveRight (H₂.alphaCurve w) := by
   rcases w with p | a <;> simp [glueNodeCurve]
 
-/-- The nodes on a glued curve are the nodes of `H₁` and of `H₂` on it. -/
+/-- The nodes on a glued curve are the nodes of {lean}`H₁` and of {lean}`H₂` on it. -/
 theorem setOf_glueNodeCurve_eq (c : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc) :
     {u | glueNodeCurve H₁ H₂ u = c} =
       glueNodeLeft '' {w | BorderedHeegaardIntersectionSystem.glueCurveLeft (H₁.alphaCurve w) = c} ∪
@@ -435,7 +447,8 @@ theorem glueNodeCurve_pieceAlphaNext (u : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ A
   · rw [← glueNodeRight_inr, pieceAlphaNext_glueNodeRight, glueNodeCurve_glueNodeRight,
       glueNodeCurve_glueNodeRight, alphaCurve_alphaNext]
 
-/-- The successors along the two diagrams are cycles on the nodes of `H₁` on each glued curve. -/
+/-- The successors along the two diagrams are cycles on the nodes of {lean}`H₁` on each glued curve.
+-/
 theorem isCycleOn_pieceAlphaNext_image_glueNodeLeft (c : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc) :
     (pieceAlphaNext H₁ H₂).IsCycleOn (glueNodeLeft ''
       {w | BorderedHeegaardIntersectionSystem.glueCurveLeft (H₁.alphaCurve w) = c}) := by
@@ -444,7 +457,8 @@ theorem isCycleOn_pieceAlphaNext_image_glueNodeLeft (c : (AlphaCircle₁ ⊕ Alp
       H₂.alphaNext).permCongr (Equiv.sumSumSumComm Point₁ Arc Point₂ Arc)
   rwa [Set.image_image] at this
 
-/-- The successors along the two diagrams are cycles on the nodes of `H₂` on each glued curve. -/
+/-- The successors along the two diagrams are cycles on the nodes of {lean}`H₂` on each glued curve.
+-/
 theorem isCycleOn_pieceAlphaNext_image_glueNodeRight (c : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc) :
     (pieceAlphaNext H₁ H₂).IsCycleOn (glueNodeRight ''
       {w | BorderedHeegaardIntersectionSystem.glueCurveRight (H₂.alphaCurve w) = c}) := by
@@ -453,8 +467,8 @@ theorem isCycleOn_pieceAlphaNext_image_glueNodeRight (c : (AlphaCircle₁ ⊕ Al
       H₁.alphaNext).permCongr (Equiv.sumSumSumComm Point₁ Arc Point₂ Arc)
   rwa [Set.image_image] at this
 
-/-- On an `α`-circle of either diagram, which carries no boundary node, the glued successor is the
-successor of that diagram. -/
+/-- On an $`\alpha`-circle of either diagram, which carries no boundary node, the glued successor is
+the successor of that diagram. -/
 private theorem isCycleOn_glueAlphaNodeNext_inl (c : AlphaCircle₁ ⊕ AlphaCircle₂) :
     (glueAlphaNodeNext H₁ H₂).IsCycleOn {u | glueNodeCurve H₁ H₂ u = .inl c} := by
   have hfix : Set.EqOn (pieceAlphaNext H₁ H₂) (glueAlphaNodeNext H₁ H₂)
@@ -483,8 +497,8 @@ private theorem isCycleOn_glueAlphaNodeNext_inl (c : AlphaCircle₁ ⊕ AlphaCir
     exact isCycleOn_pieceAlphaNext_image_glueNodeRight (.inl (.inr c))
 
 /-- On the glued circle of an arc, the glued successor exchanges the boundary nodes of the arc
-after the successors of the two diagrams, which merges the cycles of the arc in `H₁` and in
-`H₂`. -/
+after the successors of the two diagrams, which merges the cycles of the arc in {lean}`H₁` and in
+{lean}`H₂`. -/
 private theorem isCycleOn_glueAlphaNodeNext_inr [Finite Point₁] [Finite Point₂] (a : Arc) :
     (glueAlphaNodeNext H₁ H₂).IsCycleOn {u | glueNodeCurve H₁ H₂ u = .inr a} := by
   have := H₁.finite_arc
@@ -513,8 +527,8 @@ private theorem isCycleOn_glueAlphaNodeNext_inr [Finite Point₁] [Finite Point�
   · obtain rfl : b = a := by simpa [glueNodeCurve] using hτu
     rw [glueNodeRight_inr, Equiv.swap_apply_right]; simp
 
-/-- **The glued `α`-curves are cycles.** The successor through the boundary nodes is one cycle on
-the nodes of each glued `α`-curve. -/
+/-- *The glued $`\alpha`-curves are cycles.* The successor through the boundary nodes is one cycle
+on the nodes of each glued $`\alpha`-curve. -/
 theorem isCycleOn_glueAlphaNodeNext [Finite Point₁] [Finite Point₂]
     (c : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc) :
     (glueAlphaNodeNext H₁ H₂).IsCycleOn {u | glueNodeCurve H₁ H₂ u = c} := by
@@ -530,7 +544,7 @@ section Labels
 variable {H₁ H₂}
 
 variable (H₁ H₂) in
-/-- The glued region to the left of the `α`-segment starting at a node of the glued curves. -/
+/-- The glued region to the left of the $`\alpha`-segment starting at a node of the glued curves. -/
 def glueAlphaLeftNode : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) → GlueRegion H₁ H₂
   | .inl (.inl p) => glueRegionLeft H₁ H₂ (H₁.alphaLeft (.inl p))
   | .inl (.inr p) => glueRegionRight H₁ H₂ (H₂.alphaLeft (.inl p))
@@ -538,7 +552,8 @@ def glueAlphaLeftNode : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) → GlueRegion
   | .inr (.inr a) => glueRegionRight H₁ H₂ (H₂.alphaLeft (.inr a))
 
 variable (H₁ H₂) in
-/-- The glued region to the right of the `α`-segment starting at a node of the glued curves. -/
+/-- The glued region to the right of the $`\alpha`-segment starting at a node of the glued curves.
+-/
 def glueAlphaRightNode : (Point₁ ⊕ Point₂) ⊕ (Arc ⊕ Arc) → GlueRegion H₁ H₂
   | .inl (.inl p) => glueRegionLeft H₁ H₂ (H₁.alphaRight (.inl p))
   | .inl (.inr p) => glueRegionRight H₁ H₂ (H₂.alphaRight (.inl p))
@@ -569,7 +584,7 @@ theorem glueAlphaRightNode_glueNodeRight (w : Point₂ ⊕ Arc) :
     glueAlphaRightNode H₁ H₂ (glueNodeRight w) = glueRegionRight H₁ H₂ (H₂.alphaRight w) := by
   rcases w with p | a <;> rfl
 
-/-- **The regions beside a glued segment.** The segment starting at a boundary node continues the
+/-- *The regions beside a glued segment.* The segment starting at a boundary node continues the
 segment ending there: the terminal segment of an arc of one diagram and the initial segment of the
 arc of the other have the same glued regions to their left. -/
 theorem glueAlphaLeftNode_inr_eq (hopp : IsOppositeBoundary H₁ H₂) (b : Arc ⊕ Arc) :
@@ -581,8 +596,8 @@ theorem glueAlphaLeftNode_inr_eq (hopp : IsOppositeBoundary H₁ H₂) (b : Arc 
   · simp [glueAlphaNodeNext_symm_inr_inr, H₁.alphaLeft_symm_inr, H₂.alphaLeft_inr,
       glueRegionLeft_borderRegion, hopp (.inl a), Fin.rev_succ]
 
-/-- The same as `TauCeti.BorderedHeegaardRegionSystem.glueAlphaLeftNode_inr_eq` for the regions to
-the right. -/
+/-- The same as {name}`TauCeti.BorderedHeegaardRegionSystem.glueAlphaLeftNode_inr_eq` for the
+regions to the right. -/
 theorem glueAlphaRightNode_inr_eq (hopp : IsOppositeBoundary H₁ H₂) (b : Arc ⊕ Arc) :
     glueAlphaRightNode H₁ H₂ (.inr b) =
       glueAlphaRightNode H₁ H₂ ((glueAlphaNodeNext H₁ H₂).symm (.inr b)) := by
@@ -600,22 +615,22 @@ section Glue
 
 variable [Finite Point₁] [Finite Point₂]
 
-/-- The successor along the glued `α`-circles: the first return of the successor through the
+/-- The successor along the glued $`\alpha`-circles: the first return of the successor through the
 boundary nodes to the intersection points. -/
 noncomputable def glueAlphaNext : Perm (Point₁ ⊕ Point₂) :=
   have := H₁.finite_arc
   (glueAlphaNodeNext H₁ H₂).firstReturnInl
 
-/-- The successor along the glued `α`-circles is the first return of
-`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNodeNext` to the intersection points. -/
+/-- The successor along the glued $`\alpha`-circles is the first return of
+{name}`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNodeNext` to the intersection points. -/
 theorem glueAlphaNext_def [Finite Arc] :
     glueAlphaNext H₁ H₂ = (glueAlphaNodeNext H₁ H₂).firstReturnInl := by
   rw [glueAlphaNext]
 
 variable {H₁ H₂}
 
-/-- Along an `α`-curve of `H₁`, the glued `α`-circle continues as in `H₁` as long as it meets
-points of `H₁`. -/
+/-- Along an $`\alpha`-curve of {lean}`H₁`, the glued $`\alpha`-circle continues as in {lean}`H₁` as
+long as it meets points of {lean}`H₁`. -/
 theorem glueAlphaNext_inl_of_alphaNext_eq_inl {p q : Point₁}
     (h : H₁.alphaNext (.inl p) = .inl q) : glueAlphaNext H₁ H₂ (.inl p) = .inl q := by
   have := H₁.finite_arc
@@ -623,8 +638,8 @@ theorem glueAlphaNext_inl_of_alphaNext_eq_inl {p q : Point₁}
   rw [← glueNodeLeft_inl, glueAlphaNodeNext_glueNodeLeft, h]
   simp
 
-/-- Along an `α`-curve of `H₂`, the glued `α`-circle continues as in `H₂` as long as it meets
-points of `H₂`. -/
+/-- Along an $`\alpha`-curve of {lean}`H₂`, the glued $`\alpha`-circle continues as in {lean}`H₂` as
+long as it meets points of {lean}`H₂`. -/
 theorem glueAlphaNext_inr_of_alphaNext_eq_inl {p q : Point₂}
     (h : H₂.alphaNext (.inl p) = .inl q) : glueAlphaNext H₁ H₂ (.inr p) = .inr q := by
   have := H₁.finite_arc
@@ -632,8 +647,9 @@ theorem glueAlphaNext_inr_of_alphaNext_eq_inl {p q : Point₂}
   rw [← glueNodeRight_inl, glueAlphaNodeNext_glueNodeRight, h]
   simp
 
-/-- **Crossing the boundary from `H₁` to `H₂`.** From the last point `p` of an arc `a` of `H₁`, the
-glued `α`-circle continues at the first point `q` of the arc `a` of `H₂`. -/
+/-- *Crossing the boundary from {lean}`H₁` to {lean}`H₂`.* From the last point {lean}`p` of an arc
+{lean}`a` of {lean}`H₁`, the glued $`\alpha`-circle continues at the first point {lean}`q` of the
+arc {lean}`a` of {lean}`H₂`. -/
 theorem glueAlphaNext_inl_of_alphaNext_eq_inr {p : Point₁} {a : Arc} {q : Point₂}
     (h : H₁.alphaNext (.inl p) = .inr a) (h' : H₂.alphaNext (.inr a) = .inl q) :
     glueAlphaNext H₁ H₂ (.inl p) = .inr q := by
@@ -644,8 +660,9 @@ theorem glueAlphaNext_inl_of_alphaNext_eq_inr {p : Point₁} {a : Arc} {q : Poin
   · rw [← glueNodeRight_inr, glueAlphaNodeNext_glueNodeRight, h']
     simp
 
-/-- **Crossing the boundary from `H₂` to `H₁`.** From the last point `p` of an arc `a` of `H₂`, the
-glued `α`-circle continues at the first point `q` of the arc `a` of `H₁`. -/
+/-- *Crossing the boundary from {lean}`H₂` to {lean}`H₁`.* From the last point {lean}`p` of an arc
+{lean}`a` of {lean}`H₂`, the glued $`\alpha`-circle continues at the first point {lean}`q` of the
+arc {lean}`a` of {lean}`H₁`. -/
 theorem glueAlphaNext_inr_of_alphaNext_eq_inr {p : Point₂} {a : Arc} {q : Point₁}
     (h : H₂.alphaNext (.inl p) = .inr a) (h' : H₁.alphaNext (.inr a) = .inl q) :
     glueAlphaNext H₁ H₂ (.inr p) = .inl q := by
@@ -656,8 +673,8 @@ theorem glueAlphaNext_inr_of_alphaNext_eq_inr {p : Point₂} {a : Arc} {q : Poin
   · rw [← glueNodeLeft_inr, glueAlphaNodeNext_glueNodeLeft, h']
     simp
 
-/-- The first-return predecessor along the glued `α`-circles has the regions of the predecessor
-through the boundary nodes beside its segment. -/
+/-- The first-return predecessor along the glued $`\alpha`-circles has the regions of the
+predecessor through the boundary nodes beside its segment. -/
 theorem glueAlphaLeftNode_glueAlphaNext_symm (hopp : IsOppositeBoundary H₁ H₂)
     (x : Point₁ ⊕ Point₂) :
     glueAlphaLeftNode H₁ H₂ (.inl ((glueAlphaNext H₁ H₂).symm x)) =
@@ -700,7 +717,7 @@ section Closed
 variable {H₁ H₂} [Fintype Point₁] [Fintype Point₂]
   (e : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc ≃ Fin (g₁ + g₂))
 
-/-- The glued successor is one cycle on the intersection points of each glued `α`-circle. -/
+/-- The glued successor is one cycle on the intersection points of each glued $`\alpha`-circle. -/
 theorem isCycleOn_glueAlphaNext (i : Fin (g₁ + g₂)) :
     (glueAlphaNext H₁ H₂).IsCycleOn {x | (BorderedHeegaardIntersectionSystem.glue
       H₁.toBorderedHeegaardIntersectionSystem H₂.toBorderedHeegaardIntersectionSystem e).alpha x =
@@ -714,8 +731,8 @@ theorem isCycleOn_glueAlphaNext (i : Fin (g₁ + g₂)) :
   rw [hset]
   exact (isCycleOn_glueAlphaNodeNext (e.symm i)).firstReturnInl
 
-/-- The successors along the `β`-circles of the two diagrams are one cycle on the intersection
-points of each `β`-circle of the glued diagram. -/
+/-- The successors along the $`\beta`-circles of the two diagrams are one cycle on the intersection
+points of each $`\beta`-circle of the glued diagram. -/
 theorem isCycleOn_sumCongr_betaNext (j : Fin (g₁ + g₂)) :
     (Perm.sumCongr H₁.betaNext H₂.betaNext).IsCycleOn {x | (BorderedHeegaardIntersectionSystem.glue
       H₁.toBorderedHeegaardIntersectionSystem H₂.toBorderedHeegaardIntersectionSystem e).beta x =
@@ -754,13 +771,13 @@ theorem exists_point_beside_glueRegion (h₁ : H₁.IsPointCovered) (h₂ : H₂
 
 variable (H₁ H₂)
 
-/-- **The closed diagram `H₁ ∪ H₂`** obtained by gluing a bordered diagram `H₁` with boundary `Z`
-to a bordered diagram `H₂` with boundary `-Z`. Its intersection data are those of
-`TauCeti.BorderedHeegaardIntersectionSystem.glue`, with the `α`-circles numbered by `e`. Its
-`α`-circles run along the arcs of `H₁` and then of `H₂`
-(`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNext`), its `β`-circles are those of the two
-diagrams, its regions are the glued regions, and its basepoint lies in the region of the basepoint
-of `H₁` and of `H₂`. -/
+/-- *The closed diagram $`H_1 \cup H_2`* obtained by gluing a bordered diagram {lean}`H₁` with
+boundary $`Z` to a bordered diagram {lean}`H₂` with boundary $`-Z`. Its intersection data are those
+of {name}`TauCeti.BorderedHeegaardIntersectionSystem.glue`, with the $`\alpha`-circles numbered by
+{lean}`e`. Its $`\alpha`-circles run along the arcs of {lean}`H₁` and then of {lean}`H₂`
+({name}`TauCeti.BorderedHeegaardRegionSystem.glueAlphaNext`), its $`\beta`-circles are those of the
+two diagrams, its regions are the glued regions, and its basepoint lies in the region of the
+basepoint of {lean}`H₁` and of {lean}`H₂`. -/
 @[expose] noncomputable def glue (hopp : IsOppositeBoundary H₁ H₂) (h₁ : H₁.IsPointCovered)
     (h₂ : H₂.IsPointCovered) :
     HeegaardRegionSystem (g₁ + g₂) (Point₁ ⊕ Point₂) (GlueRegion H₁ H₂) Unit where
@@ -847,8 +864,8 @@ variable {H₁ H₂} [Fintype Point₁] [Fintype Point₂]
   {e : (AlphaCircle₁ ⊕ AlphaCircle₂) ⊕ Arc ≃ Fin (g₁ + g₂)} {hopp : IsOppositeBoundary H₁ H₂}
   {h₁ : H₁.IsPointCovered} {h₂ : H₂.IsPointCovered}
 
-/-- At an intersection point of `H₁`, the boundary of the `α`-part of the boundary of a glued
-domain is that of its restriction to `H₁`. -/
+/-- At an intersection point of {lean}`H₁`, the boundary of the $`\alpha`-part of the boundary of a
+glued domain is that of its restriction to {lean}`H₁`. -/
 theorem glue_alphaArcBoundary_alphaBoundary_inl (D : GlueRegion H₁ H₂ → ℤ) (p : Point₁) :
     (glue H₁ H₂ e hopp h₁ h₂).alphaArcBoundary ((glue H₁ H₂ e hopp h₁ h₂).alphaBoundary D)
         (.inl p) =
@@ -857,8 +874,8 @@ theorem glue_alphaArcBoundary_alphaBoundary_inl (D : GlueRegion H₁ H₂ → �
     glueAlphaLeftNode_glueAlphaNext_symm hopp, glueAlphaRightNode_glueAlphaNext_symm hopp,
     glueAlphaNodeNext_symm_inl_inl]
 
-/-- At an intersection point of `H₂`, the boundary of the `α`-part of the boundary of a glued
-domain is that of its restriction to `H₂`. -/
+/-- At an intersection point of {lean}`H₂`, the boundary of the $`\alpha`-part of the boundary of a
+glued domain is that of its restriction to {lean}`H₂`. -/
 theorem glue_alphaArcBoundary_alphaBoundary_inr (D : GlueRegion H₁ H₂ → ℤ) (p : Point₂) :
     (glue H₁ H₂ e hopp h₁ h₂).alphaArcBoundary ((glue H₁ H₂ e hopp h₁ h₂).alphaBoundary D)
         (.inr p) =
@@ -867,24 +884,25 @@ theorem glue_alphaArcBoundary_alphaBoundary_inr (D : GlueRegion H₁ H₂ → �
     glueAlphaLeftNode_glueAlphaNext_symm hopp, glueAlphaRightNode_glueAlphaNext_symm hopp,
     glueAlphaNodeNext_symm_inl_inr]
 
-/-- At an intersection point of `H₁`, the boundary of the `β`-part of the boundary of a glued
-domain is that of its restriction to `H₁`. -/
+/-- At an intersection point of {lean}`H₁`, the boundary of the $`\beta`-part of the boundary of a
+glued domain is that of its restriction to {lean}`H₁`. -/
 theorem glue_betaArcBoundary_betaBoundary_inl (D : GlueRegion H₁ H₂ → ℤ) (p : Point₁) :
     (glue H₁ H₂ e hopp h₁ h₂).betaArcBoundary ((glue H₁ H₂ e hopp h₁ h₂).betaBoundary D)
         (.inl p) =
       H₁.betaArcBoundary (H₁.betaBoundary (D ∘ glueRegionLeft H₁ H₂)) p := by
   simp [HeegaardRegionSystem.betaArcBoundary_apply, HeegaardRegionSystem.betaBoundary_apply]
 
-/-- At an intersection point of `H₂`, the boundary of the `β`-part of the boundary of a glued
-domain is that of its restriction to `H₂`. -/
+/-- At an intersection point of {lean}`H₂`, the boundary of the $`\beta`-part of the boundary of a
+glued domain is that of its restriction to {lean}`H₂`. -/
 theorem glue_betaArcBoundary_betaBoundary_inr (D : GlueRegion H₁ H₂ → ℤ) (p : Point₂) :
     (glue H₁ H₂ e hopp h₁ h₂).betaArcBoundary ((glue H₁ H₂ e hopp h₁ h₂).betaBoundary D)
         (.inr p) =
       H₂.betaArcBoundary (H₂.betaBoundary (D ∘ glueRegionRight H₁ H₂)) p := by
   simp [HeegaardRegionSystem.betaArcBoundary_apply, HeegaardRegionSystem.betaBoundary_apply]
 
-/-- **The periodic domains of the glued diagram.** A domain of `H₁ ∪ H₂` is periodic exactly when
-its restrictions to `H₁` and to `H₂` are periodic domains of the two bordered diagrams. -/
+/-- *The periodic domains of the glued diagram.* A domain of $`H_1 \cup H_2` is periodic exactly
+when its restrictions to {lean}`H₁` and to {lean}`H₂` are periodic domains of the two bordered
+diagrams. -/
 theorem mem_periodicDomains_glue_iff {D : GlueRegion H₁ H₂ → ℤ} :
     D ∈ (glue H₁ H₂ e hopp h₁ h₂).periodicDomains ↔
       D ∘ glueRegionLeft H₁ H₂ ∈ H₁.periodicDomains ∧
@@ -897,26 +915,29 @@ theorem mem_periodicDomains_glue_iff {D : GlueRegion H₁ H₂ → ℤ} :
   simp only [glue_basepoint, ← glueRegionLeft_borderRegion_zero, forall_const]
   tauto
 
-/-- At an intersection point of `H₁`, the `0`-chain of a generator of the glued diagram is that of
-the generator of `H₁` cut out of it. The intersection data of the glued diagram are by definition
-those of `TauCeti.BorderedHeegaardIntersectionSystem.glue` (`glue_toHeegaardIntersectionSystem`),
-so this is `TauCeti.BorderedHeegaardIntersectionSystem.glue_generatorChain_inl`. -/
+/-- At an intersection point of {lean}`H₁`, the $`0`-chain of a generator of the glued diagram is
+that of the generator of {lean}`H₁` cut out of it. The intersection data of the glued diagram are by
+definition those of {name}`TauCeti.BorderedHeegaardIntersectionSystem.glue`
+({name}`glue_toHeegaardIntersectionSystem`), so this is
+{name}`TauCeti.BorderedHeegaardIntersectionSystem.glue_generatorChain_inl`. -/
 theorem glue_generatorChain_inl (x : (glue H₁ H₂ e hopp h₁ h₂).Generator) (p : Point₁) :
     (glue H₁ H₂ e hopp h₁ h₂).generatorChain x (.inl p) =
       H₁.generatorChain (BorderedHeegaardIntersectionSystem.glueLeft e x) p :=
   BorderedHeegaardIntersectionSystem.glue_generatorChain_inl e x p
 
-/-- At an intersection point of `H₂`, the `0`-chain of a generator of the glued diagram is that of
-the generator of `H₂` cut out of it. The intersection data of the glued diagram are by definition
-those of `TauCeti.BorderedHeegaardIntersectionSystem.glue` (`glue_toHeegaardIntersectionSystem`),
-so this is `TauCeti.BorderedHeegaardIntersectionSystem.glue_generatorChain_inr`. -/
+/-- At an intersection point of {lean}`H₂`, the $`0`-chain of a generator of the glued diagram is
+that of the generator of {lean}`H₂` cut out of it. The intersection data of the glued diagram are by
+definition those of {name}`TauCeti.BorderedHeegaardIntersectionSystem.glue`
+({name}`glue_toHeegaardIntersectionSystem`), so this is
+{name}`TauCeti.BorderedHeegaardIntersectionSystem.glue_generatorChain_inr`. -/
 theorem glue_generatorChain_inr (x : (glue H₁ H₂ e hopp h₁ h₂).Generator) (p : Point₂) :
     (glue H₁ H₂ e hopp h₁ h₂).generatorChain x (.inr p) =
       H₂.generatorChain (BorderedHeegaardIntersectionSystem.glueRight e x) p :=
   BorderedHeegaardIntersectionSystem.glue_generatorChain_inr e x p
 
-/-- **Domains between generators of the glued diagram.** A domain of `H₁ ∪ H₂` connects `x` to `y`
-exactly when its restrictions to `H₁` and to `H₂` connect the generators cut out of `x` and `y`. -/
+/-- *Domains between generators of the glued diagram.* A domain of $`H_1 \cup H_2` connects
+{lean}`x` to {lean}`y` exactly when its restrictions to {lean}`H₁` and to {lean}`H₂` connect the
+generators cut out of {lean}`x` and {lean}`y`. -/
 theorem isDomainBetween_glue_iff {x y : (glue H₁ H₂ e hopp h₁ h₂).Generator}
     {D : GlueRegion H₁ H₂ → ℤ} :
     (glue H₁ H₂ e hopp h₁ h₂).IsDomainBetween x y D ↔
@@ -930,10 +951,11 @@ theorem isDomainBetween_glue_iff {x y : (glue H₁ H₂ e hopp h₁ h₂).Genera
     glue_betaArcBoundary_betaBoundary_inr, glue_generatorChain_inl, glue_generatorChain_inr]
   tauto
 
-/-- **Domains of the glued diagram as pairs of bordered domains.** A domain `D₁` of `H₁` and a
-domain `D₂` of `H₂` are the restrictions of a domain of `H₁ ∪ H₂` connecting `x` to `y` exactly when
-they connect the generators cut out of `x` and `y`, have the same multiplicity at the basepoint, and
-have opposite border classes. Such a domain of `H₁ ∪ H₂` is unique (`funext_glueRegion`). -/
+/-- *Domains of the glued diagram as pairs of bordered domains.* A domain {lean}`D₁` of {lean}`H₁`
+and a domain {lean}`D₂` of {lean}`H₂` are the restrictions of a domain of $`H_1 \cup H_2` connecting
+{lean}`x` to {lean}`y` exactly when they connect the generators cut out of {lean}`x` and {lean}`y`,
+have the same multiplicity at the basepoint, and have opposite border classes. Such a domain of
+$`H_1 \cup H_2` is unique ({name}`funext_glueRegion`). -/
 theorem exists_isDomainBetween_glue_iff {x y : (glue H₁ H₂ e hopp h₁ h₂).Generator}
     {D₁ : Region₁ → ℤ} {D₂ : Region₂ → ℤ} :
     (∃ D, (glue H₁ H₂ e hopp h₁ h₂).IsDomainBetween x y D ∧ D ∘ glueRegionLeft H₁ H₂ = D₁ ∧
@@ -953,9 +975,9 @@ theorem exists_isDomainBetween_glue_iff {x y : (glue H₁ H₂ e hopp h₁ h₂)
     exact ⟨D, isDomainBetween_glue_iff.mpr ⟨hD₁, hD₂⟩, rfl, rfl⟩
 
 variable (e hopp h₁ h₂) in
-/-- **The domains between two generators of the glued diagram** are the pairs of domains of `H₁`
-and of `H₂` between the generators cut out of them, with the same multiplicity at the basepoint and
-opposite border classes. A domain of `H₁ ∪ H₂` goes to its two restrictions. -/
+/-- *The domains between two generators of the glued diagram* are the pairs of domains of {lean}`H₁`
+and of {lean}`H₂` between the generators cut out of them, with the same multiplicity at the
+basepoint and opposite border classes. A domain of $`H_1 \cup H_2` goes to its two restrictions. -/
 def glueDomainEquiv (x y : (glue H₁ H₂ e hopp h₁ h₂).Generator) :
     {D : GlueRegion H₁ H₂ → ℤ // (glue H₁ H₂ e hopp h₁ h₂).IsDomainBetween x y D} ≃
       {D : (Region₁ → ℤ) × (Region₂ → ℤ) //
@@ -994,8 +1016,8 @@ theorem glueDomainEquiv_symm_apply_glueRegionRight {x y : (glue H₁ H₂ e hopp
       D.val.2 r :=
   (rfl)
 
-/-- **Lipshitz–Ozsváth–Thurston, Lemma 4.33.** Gluing a provincially admissible bordered diagram
-`H₁` to an admissible one `H₂` gives a weakly admissible closed diagram. -/
+/-- *Lipshitz–Ozsváth–Thurston, Lemma 4.33.* Gluing a provincially admissible bordered diagram
+{lean}`H₁` to an admissible one {lean}`H₂` gives a weakly admissible closed diagram. -/
 theorem weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible
     (hA₁ : H₁.ProvinciallyAdmissible) (hA₂ : H₂.Admissible) :
     (glue H₁ H₂ e hopp h₁ h₂).WeaklyAdmissible := by
@@ -1009,8 +1031,8 @@ theorem weaklyAdmissible_glue_of_provinciallyAdmissible_of_admissible
       exact congrFun hz₂ _
   exact funext_glueRegion H₁ H₂ (fun r => congrFun hz₁ r) (fun r => congrFun hz₂ r)
 
-/-- **Lipshitz–Ozsváth–Thurston, Lemma 4.33**, with the roles exchanged: gluing an admissible
-bordered diagram `H₁` to a provincially admissible one `H₂` gives a weakly admissible closed
+/-- *Lipshitz–Ozsváth–Thurston, Lemma 4.33*, with the roles exchanged: gluing an admissible bordered
+diagram {lean}`H₁` to a provincially admissible one {lean}`H₂` gives a weakly admissible closed
 diagram. -/
 theorem weaklyAdmissible_glue_of_admissible_of_provinciallyAdmissible
     (hA₁ : H₁.Admissible) (hA₂ : H₂.ProvinciallyAdmissible) :

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite
 public import TauCeti.LowDimTopology.Heegaard.Periodic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting periodic domains along handle slides
 
-A periodic transport (`TauCeti.HeegaardRegionSystem.PeriodicTransport`) records what a sequence of
-moves does to the periodic domains of a pointed Heegaard diagram: an identification of the periodic
-domains, a map of generators, and the law that transported periodic domains keep their Maslov
-indices at transported generators. This file extends periodic transports along handle slides of
-their target diagram, in both orientations of the curve slid over.
+A periodic transport ({name}`TauCeti.HeegaardRegionSystem.PeriodicTransport`) records what a
+sequence of moves does to the periodic domains of a pointed Heegaard diagram: an identification of
+the periodic domains, a map of generators, and the law that transported periodic domains keep their
+Maslov indices at transported generators. This file extends periodic transports along handle slides
+of their target diagram, in both orientations of the curve slid over.
 
-A handle slide of `H'` transports every domain `E` of `H'` to the domain
-`TauCeti.HeegaardRegionSystem.handleSlideDomain` of the new diagram with the same multiplicities on
-the old region labels, and identifies the periodic domains of the two diagrams
-(`TauCeti.HeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`); with Euler characteristic one on
-the bigon and the strips of the slide, the transport of a domain between old generators keeps its
-Maslov index (`TauCeti.HeegaardRegionSystem.maslovIndex_handleSlide_handleSlideDomain`). So a
-periodic transport into `H'` extends along the slide
-(`TauCeti.HeegaardRegionSystem.PeriodicTransport.handleSlide`), and the extension keeps the old
-regions (`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_handleSlide`): a winding region,
-on which the transported periodic domains have the multiplicities required by the admissibility
-criteria of `TauCeti.LowDimTopology.Heegaard.Periodic.Transport`, is still a winding region after
-the slide. The same holds for a slide over a curve oriented oppositely along the region of the
-slide (`TauCeti.HeegaardRegionSystem.PeriodicTransport.oppositeHandleSlide`).
+A handle slide of $`H'` transports every domain $`E` of $`H'` to the domain
+{name}`TauCeti.HeegaardRegionSystem.handleSlideDomain` of the new diagram with the same
+multiplicities on the old region labels, and identifies the periodic domains of the two diagrams
+({name}`TauCeti.HeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`); with Euler characteristic
+one on the bigon and the strips of the slide, the transport of a domain between old generators keeps
+its Maslov index ({name}`TauCeti.HeegaardRegionSystem.maslovIndex_handleSlide_handleSlideDomain`).
+So a periodic transport into $`H'` extends along the slide
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.handleSlide`), and the extension keeps the
+old regions ({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_handleSlide`): a
+winding region, on which the transported periodic domains have the multiplicities required by the
+admissibility criteria of {module}`TauCeti.LowDimTopology.Heegaard.Periodic.Transport`, is still a
+winding region after the slide. The same holds for a slide over a curve oriented oppositely along
+the region of the slide
+({forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.oppositeHandleSlide`).
 
 Together with the finger moves, reversals and exchanges of
-`TauCeti.LowDimTopology.Heegaard.Periodic.Transport` and the stabilizations and destabilizations of
-`TauCeti.LowDimTopology.Heegaard.Periodic.Transport.Stabilization`, this lets given winding regions,
-present before a sequence of these moves, serve every diagram of the sequence, with the single
-winding amount provided by those criteria. Placing the winding regions in a diagram is not done
-here.
+{module}`TauCeti.LowDimTopology.Heegaard.Periodic.Transport` and the stabilizations and
+destabilizations of
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Periodic.Transport.Stabilization`, this lets given
+winding regions, present before a sequence of these moves, serve every diagram of the sequence, with
+the single winding amount provided by those criteria. Placing the winding regions in a diagram is
+not done here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.handleSlide`: the extension of a periodic
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.handleSlide`: the extension of a periodic
   transport along a handle slide of its target.
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.oppositeHandleSlide`: the extension along a
-  handle slide over a curve oriented oppositely along the region of the slide.
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.oppositeHandleSlide`: the extension along
+  a handle slide over a curve oriented oppositely along the region of the slide.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_handleSlide` and
-  `TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_oppositeHandleSlide`: the extensions
-  keep the old regions.
+* {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_handleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.PeriodicTransport.extendedBy_oppositeHandleSlide`: the
+  extensions keep the old regions.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §5 (admissible diagrams by winding,
   Lemmas 5.2 and 5.4) and §7 (handle slide invariance and Proposition 7.2).
 -/
@@ -81,8 +86,8 @@ section HandleSlide
 
 variable (h : H'.IsHandleSlideArc a c)
 
-/-- The extension of a periodic transport into `H'` along a handle slide of `H'`, for Euler
-characteristic one on the bigon and the strips of the slide. -/
+/-- The extension of a periodic transport into {lean}`H'` along a handle slide of {lean}`H'`, for
+Euler characteristic one on the bigon and the strips of the slide. -/
 noncomputable def handleSlide : PeriodicTransport H χ (H'.handleSlide h) (Sum.elim χ' 1) where
   equiv := T.equiv.trans (handleSlidePeriodicDomainsEquiv h)
   generator := handleSlideGenerator h ∘ T.generator
@@ -101,7 +106,8 @@ theorem handleSlide_generator :
     (T.handleSlide h).generator = handleSlideGenerator h ∘ T.generator :=
   (rfl)
 
-/-- A handle slide keeps the old regions, as the regions `Sum.inl r` of the new diagram. -/
+/-- A handle slide keeps the old regions, as the regions {forward_lean}`Sum.inl r` of the new
+diagram. -/
 theorem extendedBy_handleSlide : T.ExtendedBy (T.handleSlide h) :=
   extendedBy_iff.2 ⟨Sum.inl, fun P r => by simp⟩
 
@@ -111,9 +117,9 @@ section OppositeHandleSlide
 
 variable (h : (H'.reverseAlpha {H'.alpha c}).IsHandleSlideArc a c)
 
-/-- The extension of a periodic transport into `H'` along a handle slide of `H'` over a curve
-oriented oppositely along the region of the slide, for Euler characteristic one on the bigon and the
-strips of the slide. -/
+/-- The extension of a periodic transport into {lean}`H'` along a handle slide of {lean}`H'` over a
+curve oriented oppositely along the region of the slide, for Euler characteristic one on the bigon
+and the strips of the slide. -/
 noncomputable def oppositeHandleSlide :
     PeriodicTransport H χ (H'.oppositeHandleSlide h) (Sum.elim χ' 1) where
   equiv := T.equiv.trans (H'.oppositeHandleSlidePeriodicDomainsEquiv h)
@@ -137,7 +143,7 @@ theorem oppositeHandleSlide_generator :
   (rfl)
 
 /-- A handle slide over a curve oriented oppositely along the region of the slide keeps the old
-regions, as the regions `Sum.inl r` of the new diagram. -/
+regions, as the regions {forward_lean}`Sum.inl r` of the new diagram. -/
 theorem extendedBy_oppositeHandleSlide : T.ExtendedBy (T.oppositeHandleSlide h) :=
   extendedBy_iff.2 ⟨Sum.inl, fun P r => by simp⟩
 

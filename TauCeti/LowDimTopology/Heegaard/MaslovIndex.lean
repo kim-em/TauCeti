@@ -15,110 +15,120 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial Maslov index of a domain
 
-Lipshitz's index formula computes the expected dimension of the moduli space of holomorphic
-disks in a Whitney class `φ` from its domain `D` alone:
-`μ(φ) = e(D) + n_x(D) + n_y(D)`. This file defines the right-hand side for the abstract region
-incidence data `TauCeti.HeegaardRegionSystem` and proves that it is additive under juxtaposition
-of domains. In a singly pointed diagram satisfying the Euler normalization, this additivity,
-the Maslov index two of the whole surface, and vanishing Maslov index on periodic domains make
-the relative grading `μ(D) - 2 n_z(D)` independent of the choice of domain
-(`TauCeti.LowDimTopology.Heegaard.RelativeGrading`).
+Lipshitz's index formula computes the expected dimension of the moduli space of holomorphic disks in
+a Whitney class $`\varphi` from its domain $`D` alone: $`\mu(\varphi) = e(D) + n_x(D) + n_y(D)`.
+This file defines the right-hand side for the abstract region incidence data
+{name}`TauCeti.HeegaardRegionSystem` and proves that it is additive under juxtaposition of domains.
+In a singly pointed diagram satisfying the Euler normalization, this additivity, the Maslov index
+two of the whole surface, and vanishing Maslov index on periodic domains make the relative grading
+$`\mu(D) - 2 n_z(D)` independent of the choice of domain
+({module -checked}`TauCeti.LowDimTopology.Heegaard.RelativeGrading`).
 
-Every intersection point `p` is a corner of four regions (with repetition): the regions on the
-two sides of the `α`-arc ending at `p` and of the `α`-arc starting at `p`. The *point measure*
-`n_p(D)` is the average of the multiplicities of `D` at these four corners, and for a generator
-`x = {x₁, …, xₙ}` one puts `n_x(D) = ∑ n_{xᵢ}(D)`. With the standard combinatorial convention
-that every corner contributes one quarter, the *Euler measure* of a region `R` with `k` corners
-is `χ(R) - k / 4`; it is extended linearly to domains. The Euler characteristics `χ(R)` of the
-regions are not determined by the incidence data, so they are an explicit argument.
+Every intersection point $`p` is a corner of four regions (with repetition): the regions on the two
+sides of the $`\alpha`-arc ending at $`p` and of the $`\alpha`-arc starting at $`p`. The _point
+measure_ $`n_p(D)` is the average of the multiplicities of $`D` at these four corners, and for a
+generator $`x = \{x_1, \ldots, x_n\}` one puts $`n_x(D) = \sum n_{x_i}(D)`. With the standard
+combinatorial convention that every corner contributes one quarter, the _Euler measure_ of a region
+$`R` with $`k` corners is $`\chi(R) - k / 4`; it is extended linearly to domains. The Euler
+characteristics $`\chi(R)` of the regions are not determined by the incidence data, so they are an
+explicit argument.
 
-The key combinatorial fact is that for a domain `D` from `x` to `y` and a domain `E` from `y` to
-`w`, `n_x(E) + n_w(D) = n_y(D) + n_y(E)`. Both sides differ by a corner-averaged intersection
-number of `∂D ∩ α` with `∂E ∩ β`, computed once along the `α`-curves and once along the
-`β`-curves, and the two computations agree up to sign at every crossing.
+The key combinatorial fact is that for a domain $`D` from $`x` to $`y` and a domain $`E` from $`y`
+to $`w`, $`n_x(E) + n_w(D) = n_y(D) + n_y(E)`. Both sides differ by a corner-averaged intersection
+number of $`\partial D \cap \alpha` with $`\partial E \cap \beta`, computed once along the
+$`\alpha`-curves and once along the $`\beta`-curves, and the two computations agree up to sign at
+every crossing.
 
-The point measures and the Euler measure are only multiples of `1 / 4`, but the Maslov index of a
-domain `D` from `x` to `y` is an integer. At a point `p` that is not a corner of `∂D ∩ α`, four
-times the point measure is congruent modulo four to twice the sum of the coefficients of `∂D ∩ α`
-and `∂D ∩ β` on the arcs starting at `p`, by the crossing condition. The corners of `∂D ∩ α` are
-the points where `x` and `y` differ, which cancel between `∑ₚ n_p(D)` and `n_x(D) + n_y(D)`, and
-the remaining coefficients have an even sum by summation by parts along the curves. The proof uses
-only the incidence data and the corner conditions, not a surface realizing them.
+The point measures and the Euler measure are only multiples of $`1 / 4`, but the Maslov index of a
+domain $`D` from $`x` to $`y` is an integer. At a point $`p` that is not a corner of
+$`\partial D \cap \alpha`, four times the point measure is congruent modulo four to twice the sum of
+the coefficients of $`\partial D \cap \alpha` and $`\partial D \cap \beta` on the arcs starting at
+$`p`, by the crossing condition. The corners of $`\partial D \cap \alpha` are the points where $`x`
+and $`y` differ, which cancel between $`\sum_p n_p(D)` and $`n_x(D) + n_y(D)`, and the remaining
+coefficients have an even sum by summation by parts along the curves. The proof uses only the
+incidence data and the corner conditions, not a surface realizing them.
 
-For a nonnegative domain `D` from `x` to `y`, the points of `x` and of `y` on each of the `m`
-`α`-curves where they differ are corners of `D`, so each has point measure at least `1 / 4`, and
-`μ(D) ≥ e(D) + m / 2`. When this estimate is an equality, `D` has point measure exactly `1 / 4`
-at these `2 m` points and point measure zero at the common points of `x` and `y`. Point measure
-`1 / 4` at the point of `x` (or of `y`) on such a curve says that `D` is a convex corner there:
-multiplicity one in a single quadrant, on one of the two sides allowed by the corner condition,
-and zero in the three others. Point measure zero says that `D` vanishes on all four corners. In
-a nice diagram these are the local shapes of the empty bigons and rectangles counted by the hat
-differential (`TauCeti.LowDimTopology.Heegaard.Nice`).
+For a nonnegative domain $`D` from $`x` to $`y`, the points of $`x` and of $`y` on each of the $`m`
+$`\alpha`-curves where they differ are corners of $`D`, so each has point measure at least $`1 / 4`,
+and $`\mu(D) \ge e(D) + m / 2`. When this estimate is an equality, $`D` has point measure exactly
+$`1 / 4` at these $`2 m` points and point measure zero at the common points of $`x` and $`y`. Point
+measure $`1 / 4` at the point of $`x` (or of $`y`) on such a curve says that $`D` is a convex corner
+there: multiplicity one in a single quadrant, on one of the two sides allowed by the corner
+condition, and zero in the three others. Point measure zero says that $`D` vanishes on all four
+corners. In a nice diagram these are the local shapes of the empty bigons and rectangles counted by
+the hat differential ({module -checked}`TauCeti.LowDimTopology.Heegaard.Nice`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.cornerRegion`: the four regions with a corner at a point.
-* `TauCeti.HeegaardRegionSystem.pointMeasure`: the point measure `n_p(D)`.
-* `TauCeti.HeegaardRegionSystem.generatorPointMeasure`: the point measure `n_x(D)` of a
+* {forward}`TauCeti.HeegaardRegionSystem.cornerRegion`: the four regions with a corner at a point.
+* {forward}`TauCeti.HeegaardRegionSystem.pointMeasure`: the point measure $`n_p(D)`.
+* {forward}`TauCeti.HeegaardRegionSystem.generatorPointMeasure`: the point measure $`n_x(D)` of a
   generator.
-* `TauCeti.HeegaardRegionSystem.cornerCount`: the number of corners of a region.
-* `TauCeti.HeegaardRegionSystem.eulerMeasure`: the Euler measure `e(D)`.
-* `TauCeti.HeegaardRegionSystem.maslovIndex`: the combinatorial Maslov index
-  `e(D) + n_x(D) + n_y(D)`.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount`: the number of corners of a region.
+* {forward}`TauCeti.HeegaardRegionSystem.eulerMeasure`: the Euler measure $`e(D)`.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex`: the combinatorial Maslov index
+  $`e(D) + n_x(D) + n_y(D)`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.pointMeasure_apply_beta`: the point measure is also the average
-  over the corners on the two sides of the `β`-arcs.
-* `TauCeti.HeegaardRegionSystem.sum_pointMeasure`: the point measures add up to
-  `∑ D(R) k(R) / 4`, where `k(R)` is the number of corners of `R`.
-* `TauCeti.HeegaardRegionSystem.eulerMeasure_eq_sub_sum_pointMeasure`: the Euler measure is
-  `∑ χ(R) D(R) - ∑ₚ n_p(D)`.
-* `sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_zero`:
-  pairing `∂(∂D ∩ α)` with the point measures of `E` cancels pairing `∂(∂E ∩ β)` with those of `D`.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure`:
-  `n_x(E) + n_w(D) = n_y(D) + n_y(E)` for `D` from `x` to `y` and `E` from `y` to `w`.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.maslovIndex_add`: the Maslov index is additive
-  under juxtaposition.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.maslovIndex_self_eq`: a domain whose boundary is
-  a sum of whole curves has the same Maslov index at any two generators joined by a domain.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_one`: the Maslov index of the whole surface is
-  `∑ χ(R) - #(α ∩ β) + 2n`, so it is two for a closed surface of genus `n`
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_one_eq_two`).
-* `TauCeti.HeegaardRegionSystem.maslovIndex_mem_zmultiples_inv_four`: every Maslov index is an
-  integer multiple of `1 / 4`, since every corner contributes a quarter.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.exists_maslovIndex_eq_intCast`: the Maslov index
-  of a domain from `x` to `y` is an integer.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex`:
-  a nonnegative domain from `x` to `y` has a corner at the points of `x` and of `y` on every
-  `α`-curve where they differ, so its Maslov index is at least its Euler measure plus half the
+* {forward}`TauCeti.HeegaardRegionSystem.pointMeasure_apply_beta`: the point measure is also the
+  average over the corners on the two sides of the $`\beta`-arcs.
+* {forward}`TauCeti.HeegaardRegionSystem.sum_pointMeasure`: the point measures add up to
+  $`\sum D(R) k(R) / 4`, where $`k(R)` is the number of corners of $`R`.
+* {forward}`TauCeti.HeegaardRegionSystem.eulerMeasure_eq_sub_sum_pointMeasure`: the Euler measure is
+  $`\sum \chi(R) D(R) - \sum_p n_p(D)`.
+* {forward (full := TauCeti.HeegaardRegionSystem.sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_zero)}`sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_zero`:
+  pairing $`\partial(\partial D \cap \alpha)` with the point measures of $`E` cancels pairing
+  $`\partial(\partial E \cap \beta)` with those of $`D`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure`:
+  $`n_x(E) + n_w(D) = n_y(D) + n_y(E)` for $`D` from $`x` to $`y` and $`E` from $`y` to $`w`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.maslovIndex_add`: the Maslov index is
+  additive under juxtaposition.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.maslovIndex_self_eq`: a domain whose
+  boundary is a sum of whole curves has the same Maslov index at any two generators joined by a
+  domain.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_one`: the Maslov index of the whole surface is
+  $`\sum \chi(R) - \#(\alpha \cap \beta) + 2n`, so it is two for a closed surface of genus $`n`
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_one_eq_two`).
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_mem_zmultiples_inv_four`: every Maslov index is
+  an integer multiple of $`1 / 4`, since every corner contributes a quarter.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.exists_maslovIndex_eq_intCast`: the Maslov
+  index of a domain from $`x` to $`y` is an integer.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex`:
+  a nonnegative domain from $`x` to $`y` has a corner at the points of $`x` and of $`y` on every
+  $`\alpha`-curve where they differ, so its Maslov index is at least its Euler measure plus half the
   number of such curves.
-* `TauCeti.HeegaardRegionSystem.pointMeasure_eq_zero_iff`: a nonnegative domain has point measure
-  zero at `p` exactly when it vanishes at the four corners at `p`.
-* `TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff` and
-  `TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff`: a
-  moved point has point measure `1 / 4` exactly when the domain is a convex corner there.
-* `IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
-  `IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`
-  and `TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`:
+* {forward}`TauCeti.HeegaardRegionSystem.pointMeasure_eq_zero_iff`: a nonnegative domain has point
+  measure zero at $`p` exactly when it vanishes at the four corners at $`p`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff`
+  and
+  {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff`:
+  a moved point has point measure $`1 / 4` exactly when the domain is a convex corner there.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le)}`IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le`,
+  {forward (full := TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le)}`IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le`
+  and
+  {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le`:
   the equality case of the index estimate.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4, where the index formula
   and its additivity are proved; see also the erratum
   [arXiv:1301.4919](https://arxiv.org/abs/1301.4919).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Topol. **4** (2011),
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Topol. *4* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), for the combinatorial proof of the
   additivity of point measures.
-* S. Sarkar and J. Wang, *An algorithm for computing some Heegaard Floer homologies*, Ann. of
-  Math. **171** (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3, for the
-  index estimate `μ(D) ≥ e(D) + m / 2` and its equality case.
+* S. Sarkar and J. Wang, _An algorithm for computing some Heegaard Floer homologies_, Ann. of
+  Math. *171* (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3, for the
+  index estimate $`\mu(D) \ge e(D) + m / 2` and its equality case.
 -/
 
 public section
@@ -136,9 +146,9 @@ open Finset
 
 section PointMeasure
 
-/-- The four regions with a corner at the intersection point `p`, with repetition: the regions
-to the left and to the right of the `α`-arc ending at `p`, then those of the `α`-arc starting at
-`p`. -/
+/-- The four regions with a corner at the intersection point {lean}`p`, with repetition: the regions
+to the left and to the right of the $`\alpha`-arc ending at {lean}`p`, then those of the
+$`\alpha`-arc starting at {lean}`p`. -/
 def cornerRegion (p : Point) : Fin 4 → Region :=
   ![H.alphaLeft (H.alphaNext.symm p), H.alphaRight (H.alphaNext.symm p), H.alphaLeft p,
     H.alphaRight p]
@@ -148,9 +158,9 @@ theorem cornerRegion_eq (p : Point) :
       H.alphaLeft p, H.alphaRight p] :=
   (rfl)
 
-/-- The point measure `n_p(D)`: the average multiplicity of the domain `D` at the four corners
-at the intersection point `p`, read along the `α`-arcs ending and starting at `p`
-(`TauCeti.HeegaardRegionSystem.crossingPointMeasure`). -/
+/-- The point measure $`n_p(D)`: the average multiplicity of the domain $`D` at the four corners
+at the intersection point $`p`, read along the $`\alpha`-arcs ending and starting at $`p`
+({name}`TauCeti.HeegaardRegionSystem.crossingPointMeasure`). -/
 def pointMeasure : (Region → ℤ) →+ Point → ℚ :=
   crossingPointMeasure H.alphaNext H.alphaLeft H.alphaRight id
 
@@ -168,8 +178,9 @@ theorem pointMeasure_apply_eq_sum (D : Region → ℤ) (p : Point) :
   rw [pointMeasure_apply, cornerRegion_eq, Fin.sum_univ_four]
   rfl
 
-/-- The four corners at a crossing are also the regions on the two sides of the `β`-arc ending
-there and of the `β`-arc starting there, so the point measure can be read off along `β`. -/
+/-- The four corners at a crossing are also the regions on the two sides of the $`\beta`-arc ending
+there and of the $`\beta`-arc starting there, so the point measure can be read off along $`\beta`.
+-/
 theorem pointMeasure_apply_beta (D : Region → ℤ) (p : Point) :
     H.pointMeasure D p =
       ((D (H.betaLeft (H.betaNext.symm p)) : ℚ) + D (H.betaRight (H.betaNext.symm p)) +
@@ -179,14 +190,14 @@ theorem pointMeasure_apply_beta (D : Region → ℤ) (p : Point) :
   norm_cast
   linear_combination (H.crossingCompatible p).corner_sum_eq D
 
-/-- Every point measure is an integer multiple of `1 / 4`. -/
+/-- Every point measure is an integer multiple of $`1 / 4`. -/
 theorem pointMeasure_apply_mem_zmultiples_inv_four (D : Region → ℤ) (p : Point) :
     H.pointMeasure D p ∈ AddSubgroup.zmultiples (4⁻¹ : ℚ) :=
   AddSubgroup.mem_zmultiples_iff.mpr ⟨∑ i, D (H.cornerRegion p i), by
     rw [pointMeasure_apply_eq_sum, zsmul_eq_mul, div_eq_mul_inv, Int.cast_sum]⟩
 
-/-- The point measure `n_x(D) = ∑ᵢ n_{xᵢ}(D)` of a domain `D` at a generator `x`
-(`TauCeti.HeegaardRegionSystem.sumPointMeasure`). -/
+/-- The point measure $`n_x(D) = \sum_i n_{x_i}(D)` of a domain $`D` at a generator {lean}`x`
+({name}`TauCeti.HeegaardRegionSystem.sumPointMeasure`). -/
 def generatorPointMeasure (x : H.Generator) : (Region → ℤ) →+ ℚ :=
   sumPointMeasure H.pointMeasure (H.point x)
 
@@ -206,7 +217,7 @@ theorem pointMeasure_one : H.pointMeasure 1 = 1 := by
 theorem generatorPointMeasure_one (x : H.Generator) : H.generatorPointMeasure x 1 = n :=
   sumPointMeasure_one H.pointMeasure_one (H.point x)
 
-/-- The point measure of a generator is the pairing of its `0`-chain with the point
+/-- The point measure of a generator is the pairing of its $`0`-chain with the point
 measures. -/
 theorem generatorPointMeasure_eq_sum_generatorChain [Fintype Point] (x : H.Generator)
     (D : Region → ℤ) :
@@ -220,9 +231,10 @@ section Additivity
 
 variable {H}
 
-/-- At every crossing, the local intersection number of `∂D ∩ α` with `∂E ∩ β` cancels that of
-`∂E ∩ β` with `∂D ∩ α`, by `IsCrossingCompatible.cross_add_cross_eq_zero`, so their sums over the
-crossings cancel too. -/
+/-- At every crossing, the local intersection number of $`\partial D \cap \alpha` with
+$`\partial E \cap \beta` cancels that of $`\partial E \cap \beta` with $`\partial D \cap \alpha`, by
+{name}`IsCrossingCompatible.cross_add_cross_eq_zero`, so their sums over the crossings cancel too.
+-/
 private theorem sum_cross_add_sum_cross_eq_zero [Fintype Point] (D E : Region → ℤ) :
     ∑ q, (D (H.alphaLeft (H.alphaNext.symm q)) - D (H.alphaRight (H.alphaNext.symm q)) +
           (D (H.alphaLeft q) - D (H.alphaRight q))) *
@@ -236,10 +248,11 @@ private theorem sum_cross_add_sum_cross_eq_zero [Fintype Point] (D E : Region �
   exact sum_eq_zero fun q _ => (H.crossingCompatible q).cross_add_cross_eq_zero D E
 
 variable (H) in
-/-- Reciprocity of point measures: for any two domains `D` and `E`, pairing `∂(∂D ∩ α)` with the
-point measures of `E` and `∂(∂E ∩ β)` with those of `D` gives opposite values. Both pairings are a
-corner-averaged intersection number of `∂D ∩ α` with `∂E ∩ β`, computed once along the `α`-curves
-and once along the `β`-curves. -/
+/-- Reciprocity of point measures: for any two domains {lean}`D` and {lean}`E`, pairing
+$`\partial(\partial D \cap \alpha)` with the point measures of {lean}`E` and
+$`\partial(\partial E \cap \beta)` with those of {lean}`D` gives opposite values. Both pairings are
+a corner-averaged intersection number of $`\partial D \cap \alpha` with $`\partial E \cap \beta`,
+computed once along the $`\alpha`-curves and once along the $`\beta`-curves. -/
 theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointMeasure_eq_zero
     [Fintype Point] (D E : Region → ℤ) :
     ∑ q, (H.alphaArcBoundary (H.alphaBoundary D) q : ℚ) * H.pointMeasure E q +
@@ -254,8 +267,8 @@ theorem sum_alphaArcBoundary_mul_pointMeasure_add_sum_betaArcBoundary_mul_pointM
 
 variable {x y w : H.Generator} {D E : Region → ℤ}
 
-/-- The point measures of two juxtaposable domains satisfy `n_x(E) + n_w(D) = n_y(D) + n_y(E)`
-when `D` connects `x` to `y` and `E` connects `y` to `w`. -/
+/-- The point measures of two juxtaposable domains satisfy $`n_x(E) + n_w(D) = n_y(D) + n_y(E)`
+when {lean}`D` connects {lean}`x` to {lean}`y` and {lean}`E` connects {lean}`y` to {lean}`w`. -/
 theorem IsDomainBetween.generatorPointMeasure_add_generatorPointMeasure
     (hD : H.IsDomainBetween x y D) (hE : H.IsDomainBetween y w E) :
     H.generatorPointMeasure x E + H.generatorPointMeasure w D =
@@ -284,8 +297,8 @@ section EulerMeasure
 
 variable [Fintype Point] [DecidableEq Region]
 
-/-- The number of corners of the region `r`, counted with multiplicity over the four corners at
-every intersection point. -/
+/-- The number of corners of the region {lean}`r`, counted with multiplicity over the four corners
+at every intersection point. -/
 def cornerCount (r : Region) : ℕ :=
   #{c : Point × Fin 4 | H.cornerRegion c.1 c.2 = r}
 
@@ -303,8 +316,9 @@ theorem cornerCount_eq_sum_sum (r : Region) :
 
 variable [Fintype Region]
 
-/-- The Euler measure `e(D) = ∑ D(R) (χ(R) - k(R) / 4)` of a domain, where `χ(R)` is the Euler
-characteristic of the region `R`, supplied as `χ`, and `k(R)` is its number of corners. -/
+/-- The Euler measure $`e(D) = \sum D(R) (\chi(R) - k(R) / 4)` of a domain, where $`\chi(R)` is the
+Euler characteristic of the region $`R`, supplied as {lean}`χ`, and $`k(R)` is its number of
+corners. -/
 def eulerMeasure (χ : Region → ℤ) : (Region → ℤ) →+ ℚ where
   toFun D := ∑ r, (D r : ℚ) * (χ r - H.cornerCount r / 4)
   map_zero' := by simp
@@ -315,14 +329,14 @@ theorem eulerMeasure_apply (χ : Region → ℤ) (D : Region → ℤ) :
     H.eulerMeasure χ D = ∑ r, (D r : ℚ) * (χ r - H.cornerCount r / 4) :=
   (rfl)
 
-/-- The Euler measure of a single region `R` is `χ(R) - k(R) / 4`. -/
+/-- The Euler measure of a single region $`R` is $`\chi(R) - k(R) / 4`. -/
 theorem eulerMeasure_single (χ : Region → ℤ) (r : Region) :
     H.eulerMeasure χ (Pi.single r 1) = χ r - H.cornerCount r / 4 := by
   simp [Pi.single_apply]
 
 /-- Each corner contributes a quarter of the multiplicity at its region to the point measure at
-its vertex, so the point measures add up to `∑ D(R) k(R) / 4`, where `k(R)` is the number of
-corners of the region `R`. -/
+its vertex, so the point measures add up to $`\sum D(R) k(R) / 4`, where $`k(R)` is the number of
+corners of the region $`R`. -/
 theorem sum_pointMeasure (D : Region → ℤ) :
     ∑ p, H.pointMeasure D p = (∑ r, (D r : ℚ) * H.cornerCount r) / 4 := by
   have hcorner : ∑ r, (D r : ℚ) * H.cornerCount r =
@@ -333,21 +347,22 @@ theorem sum_pointMeasure (D : Region → ℤ) :
   rw [← sum_div, ← Fintype.sum_prod_type', ← hcorner]
 
 /-- Each corner contributes a quarter of the multiplicity at its region to the point measure at
-its vertex, so the Euler measure is `∑ χ(R) D(R) - ∑ₚ n_p(D)`. -/
+its vertex, so the Euler measure is $`\sum \chi(R) D(R) - \sum_p n_p(D)`. -/
 theorem eulerMeasure_eq_sub_sum_pointMeasure (χ : Region → ℤ) (D : Region → ℤ) :
     H.eulerMeasure χ D = ∑ r, (χ r : ℚ) * D r - ∑ p, H.pointMeasure D p := by
   rw [sum_pointMeasure, eulerMeasure_apply, sum_div, ← sum_sub_distrib]
   exact sum_congr rfl fun r _ => by ring
 
-/-- The Euler measure of the whole surface is `∑ χ(R) - #(α ∩ β)`, the Euler characteristic of
-the surface assembled from the regions, the arcs and the intersection points. -/
+/-- The Euler measure of the whole surface is $`\sum \chi(R) - \#(\alpha \cap \beta)`, the Euler
+characteristic of the surface assembled from the regions, the arcs and the intersection points. -/
 theorem eulerMeasure_one (χ : Region → ℤ) :
     H.eulerMeasure χ 1 = ∑ r, (χ r : ℚ) - Fintype.card Point := by
   simp only [eulerMeasure_eq_sub_sum_pointMeasure, pointMeasure_one, Pi.one_apply, Int.cast_one,
     mul_one, sum_const, card_univ, nsmul_eq_mul]
 
-/-- The combinatorial Maslov index `μ(D) = e(D) + n_x(D) + n_y(D)` of a domain `D` from the
-generator `x` to the generator `y`, for the Euler characteristics `χ` of the regions. -/
+/-- The combinatorial Maslov index $`\mu(D) = e(D) + n_x(D) + n_y(D)` of a domain $`D` from the
+generator {lean}`x` to the generator {lean}`y`, for the Euler characteristics {lean}`χ` of the
+regions. -/
 def maslovIndex (χ : Region → ℤ) (x y : H.Generator) : (Region → ℤ) →+ ℚ :=
   H.eulerMeasure χ + H.generatorPointMeasure x + H.generatorPointMeasure y
 
@@ -358,12 +373,13 @@ theorem maslovIndex_apply (χ : Region → ℤ) (x y : H.Generator) (D : Region 
   (rfl)
 
 /-- The Maslov index of a domain is symmetric in its two generators: the point measures of both
-corners enter `μ(D) = e(D) + n_x(D) + n_y(D)` alike. -/
+corners enter $`\mu(D) = e(D) + n_x(D) + n_y(D)` alike. -/
 theorem maslovIndex_comm (χ : Region → ℤ) (x y : H.Generator) :
     H.maslovIndex χ x y = H.maslovIndex χ y x :=
   AddMonoidHom.ext fun D => by simp only [maslovIndex_apply, add_right_comm]
 
-/-- The Maslov index of the whole surface is `∑ χ(R) - #(α ∩ β) + 2n`, at any two generators. -/
+/-- The Maslov index of the whole surface is $`\sum \chi(R) - \#(\alpha \cap \beta) + 2n`, at any
+two generators. -/
 theorem maslovIndex_one (χ : Region → ℤ) (x y : H.Generator) :
     H.maslovIndex χ x y 1 = ∑ r, (χ r : ℚ) - Fintype.card Point + 2 * n := by
   rw [maslovIndex_apply, eulerMeasure_one, generatorPointMeasure_one, generatorPointMeasure_one]
@@ -383,8 +399,8 @@ theorem maslovIndex_neg (χ : Region → ℤ) (x y : H.Generator) (D : Region �
 
 variable {H} {x y w : H.Generator} {D E : Region → ℤ}
 
-/-- The Maslov index is additive under juxtaposition of domains: if `D` connects `x` to `y` and
-`E` connects `y` to `w`, then `μ(D + E) = μ(D) + μ(E)`. -/
+/-- The Maslov index is additive under juxtaposition of domains: if {lean}`D` connects {lean}`x` to
+{lean}`y` and {lean}`E` connects {lean}`y` to {lean}`w`, then $`\mu(D + E) = \mu(D) + \mu(E)`. -/
 theorem IsDomainBetween.maslovIndex_add (χ : Region → ℤ) (hD : H.IsDomainBetween x y D)
     (hE : H.IsDomainBetween y w E) :
     H.maslovIndex χ x w (D + E) = H.maslovIndex χ x y D + H.maslovIndex χ y w E := by
@@ -399,15 +415,16 @@ theorem IsDomainBetween.maslovIndex_self_eq (χ : Region → ℤ) {P : Region �
     H.maslovIndex χ x x P = H.maslovIndex χ y y P := by
   simp [hD.generatorPointMeasure_eq hP]
 
-/-- If every periodic domain has Maslov index zero at `x`, then the same holds at every generator
-`y` joined to `x` by a domain. -/
+/-- If every periodic domain has Maslov index zero at {lean}`x`, then the same holds at every
+generator {lean}`y` joined to {lean}`x` by a domain. -/
 theorem IsDomainBetween.forall_mem_periodicDomains_maslovIndex_eq_zero (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0) :
     ∀ P ∈ H.periodicDomains, H.maslovIndex χ y y P = 0 := fun P hPmem => by
   rw [← hD.maslovIndex_self_eq χ (isDomainBetween_self_iff.mpr hPmem).1, hP P hPmem]
 
-/-- When the region Euler characteristics `χ` are those of a closed surface of genus `n`, that is
-`∑ χ(R) - #(α ∩ β) = 2 - 2n`, the whole surface has Maslov index two. -/
+/-- When the region Euler characteristics {lean}`χ` are those of a closed surface of genus
+{lean}`n`, that is $`\sum \chi(R) - \#(\alpha \cap \beta) = 2 - 2n`, the whole surface has Maslov
+index two. -/
 theorem maslovIndex_one_eq_two {χ : Region → ℤ}
     (hχ : ∑ r, χ r - Fintype.card Point = 2 - 2 * (n : ℤ)) (x y : H.Generator) :
     H.maslovIndex χ x y 1 = 2 := by
@@ -416,7 +433,7 @@ theorem maslovIndex_one_eq_two {χ : Region → ℤ}
   linarith
 
 variable (H) in
-/-- Every Euler measure is an integer multiple of `1 / 4`. -/
+/-- Every Euler measure is an integer multiple of $`1 / 4`. -/
 theorem eulerMeasure_mem_zmultiples_inv_four (χ : Region → ℤ) (D : Region → ℤ) :
     H.eulerMeasure χ D ∈ AddSubgroup.zmultiples (4⁻¹ : ℚ) :=
   AddSubgroup.mem_zmultiples_iff.mpr ⟨∑ r, D r * (4 * χ r - H.cornerCount r), by
@@ -426,7 +443,7 @@ theorem eulerMeasure_mem_zmultiples_inv_four (χ : Region → ℤ) (D : Region �
     exact sum_congr rfl fun r _ => by ring⟩
 
 variable (H) in
-/-- Every combinatorial Maslov index is an integer multiple of `1 / 4`. -/
+/-- Every combinatorial Maslov index is an integer multiple of $`1 / 4`. -/
 theorem maslovIndex_mem_zmultiples_inv_four (χ : Region → ℤ) (x y : H.Generator)
     (D : Region → ℤ) : H.maslovIndex χ x y D ∈ AddSubgroup.zmultiples (4⁻¹ : ℚ) := by
   rw [maslovIndex_apply, generatorPointMeasure_apply, generatorPointMeasure_apply]
@@ -441,8 +458,8 @@ section NonnegDomain
 variable {H} {x y : H.Generator} {D : Region → ℤ}
 
 variable (H) in
-/-- At an intersection point, the boundary of the `α`-part of a nonnegative domain is bounded by
-the sum of the multiplicities at the four corners there, that is, by four times the point
+/-- At an intersection point, the boundary of the $`\alpha`-part of a nonnegative domain is bounded
+by the sum of the multiplicities at the four corners there, that is, by four times the point
 measure. -/
 theorem abs_alphaArcBoundary_alphaBoundary_le_four_mul_pointMeasure (hD : 0 ≤ D) (p : Point) :
     |(H.alphaArcBoundary (H.alphaBoundary D) p : ℚ)| ≤ 4 * H.pointMeasure D p := by
@@ -468,8 +485,8 @@ theorem generatorPointMeasure_nonneg (hD : 0 ≤ D) (x : H.Generator) :
   exact sum_nonneg fun i _ => H.pointMeasure_nonneg hD _
 
 variable (H) in
-/-- A nonnegative domain has point measure zero at `p` exactly when it has multiplicity zero at
-the four corners at `p`. -/
+/-- A nonnegative domain has point measure zero at {lean}`p` exactly when it has multiplicity zero
+at the four corners at {lean}`p`. -/
 theorem pointMeasure_eq_zero_iff (hD : 0 ≤ D) (p : Point) :
     H.pointMeasure D p = 0 ↔ ∀ k, D (H.cornerRegion p k) = 0 := by
   have h := sum_eq_zero_iff_of_nonneg (s := univ) (f := fun k => (D (H.cornerRegion p k) : ℚ))
@@ -477,8 +494,8 @@ theorem pointMeasure_eq_zero_iff (hD : 0 ≤ D) (p : Point) :
   rw [pointMeasure_apply_eq_sum, div_eq_zero_iff, or_iff_left (by norm_num), h]
   simp
 
-/-- For a nonnegative domain `D` from `x` to `y`, the point of `x` on an `α`-curve where `x` and
-`y` differ has point measure at least `1 / 4`. -/
+/-- For a nonnegative domain {lean}`D` from {lean}`x` to {lean}`y`, the point of {lean}`x` on an
+$`\alpha`-curve where {lean}`x` and {lean}`y` differ has point measure at least $`1 / 4`. -/
 theorem IsDomainBetween.inv_four_le_pointMeasure_point_left (hD : H.IsDomainBetween x y D)
     (hD0 : 0 ≤ D) {i : Fin n} (hi : H.point x i ≠ H.point y i) :
     4⁻¹ ≤ H.pointMeasure D (H.point x i) := by
@@ -487,8 +504,8 @@ theorem IsDomainBetween.inv_four_le_pointMeasure_point_left (hD : H.IsDomainBetw
     abs_one] at this
   linarith
 
-/-- For a nonnegative domain `D` from `x` to `y`, the point of `y` on an `α`-curve where `x` and
-`y` differ has point measure at least `1 / 4`. -/
+/-- For a nonnegative domain {lean}`D` from {lean}`x` to {lean}`y`, the point of {lean}`y` on an
+$`\alpha`-curve where {lean}`x` and {lean}`y` differ has point measure at least $`1 / 4`. -/
 theorem IsDomainBetween.inv_four_le_pointMeasure_point_right (hD : H.IsDomainBetween x y D)
     (hD0 : 0 ≤ D) {i : Fin n} (hi : H.point x i ≠ H.point y i) :
     4⁻¹ ≤ H.pointMeasure D (H.point y i) := by
@@ -496,9 +513,11 @@ theorem IsDomainBetween.inv_four_le_pointMeasure_point_right (hD : H.IsDomainBet
   rw [hD.alphaArcBoundary_alphaBoundary_point_right hi, Int.cast_one, abs_one] at this
   linarith
 
-/-- The arithmetic of a convex corner: if four corners of a nonnegative domain `D` at `p`, listed
-as `a`, `b`, `c`, `d`, satisfy `D a - D b - D c + D d = -1`, then `D` has point measure `1 / 4` at
-`p` exactly when it vanishes at `a` and `d` and has total multiplicity one at `b` and `c`. -/
+/-- The arithmetic of a convex corner: if four corners of a nonnegative domain {lean}`D` at
+{lean}`p`, listed as {lean}`a`, {lean}`b`, {lean}`c`, {lean}`d`, satisfy
+{lean}`D a - D b - D c + D d = -1`, then {lean}`D` has point measure $`1 / 4` at {lean}`p` exactly
+when it vanishes at {lean}`a` and {lean}`d` and has total multiplicity one at {lean}`b` and
+{lean}`c`. -/
 private theorem pointMeasure_eq_inv_four_iff_of_corners (hD0 : 0 ≤ D) {p : Point}
     {a b c d : Region} (hp : H.pointMeasure D p = ((D a : ℚ) + D b + D c + D d) / 4)
     (hb : D a - D b - D c + D d = -1) :
@@ -512,11 +531,12 @@ private theorem pointMeasure_eq_inv_four_iff_of_corners (hD0 : 0 ≤ D) {p : Poi
   norm_cast
   omega
 
-/-- **Convex corners at `x`.** Let `D` be a nonnegative domain from `x` to `y` and `p` the point
-of `x` on an `α`-curve where `x` and `y` differ. Then `D` has the minimal point measure `1 / 4`
-at `p` exactly when it has multiplicity one in a single quadrant at `p`, which is either the
-region to the right of the `α`-arc ending at `p` or the region to the left of the `α`-arc
-starting at `p`, and multiplicity zero in the three other quadrants. -/
+/-- *Convex corners at {lean}`x`.* Let {lean}`D` be a nonnegative domain from {lean}`x` to {lean}`y`
+and $`p` the point of {lean}`x` on an $`\alpha`-curve where {lean}`x` and {lean}`y` differ. Then
+{lean}`D` has the minimal point measure $`1 / 4` at $`p` exactly when it has multiplicity one in a
+single quadrant at $`p`, which is either the region to the right of the $`\alpha`-arc ending at $`p`
+or the region to the left of the $`\alpha`-arc starting at $`p`, and multiplicity zero in the three
+other quadrants. -/
 theorem IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff (hD : H.IsDomainBetween x y D)
     (hD0 : 0 ≤ D) {i : Fin n} (hi : H.point x i ≠ H.point y i) :
     H.pointMeasure D (H.point x i) = 4⁻¹ ↔
@@ -529,11 +549,12 @@ theorem IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff (hD : H.IsDomain
   exact pointMeasure_eq_inv_four_iff_of_corners hD0 (by rw [pointMeasure_apply])
     (by omega)
 
-/-- **Convex corners at `y`.** Let `D` be a nonnegative domain from `x` to `y` and `q` the point
-of `y` on an `α`-curve where `x` and `y` differ. Then `D` has the minimal point measure `1 / 4`
-at `q` exactly when it has multiplicity one in a single quadrant at `q`, which is either the
-region to the left of the `α`-arc ending at `q` or the region to the right of the `α`-arc
-starting at `q`, and multiplicity zero in the three other quadrants. -/
+/-- *Convex corners at {lean}`y`.* Let {lean}`D` be a nonnegative domain from {lean}`x` to {lean}`y`
+and $`q` the point of {lean}`y` on an $`\alpha`-curve where {lean}`x` and {lean}`y` differ. Then
+{lean}`D` has the minimal point measure $`1 / 4` at $`q` exactly when it has multiplicity one in a
+single quadrant at $`q`, which is either the region to the left of the $`\alpha`-arc ending at $`q`
+or the region to the right of the $`\alpha`-arc starting at $`q`, and multiplicity zero in the three
+other quadrants. -/
 theorem IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff (hD : H.IsDomainBetween x y D)
     (hD0 : 0 ≤ D) {i : Fin n} (hi : H.point x i ≠ H.point y i) :
     H.pointMeasure D (H.point y i) = 4⁻¹ ↔
@@ -548,9 +569,9 @@ theorem IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff (hD : H.IsDomai
 
 variable [DecidableEq Point]
 
-/-- If a nonnegative domain `D` has point measure at least `1 / 4` at the point of `w` on every
-`α`-curve where `x` and `y` differ, then each such curve contributes at least `1 / 4` to
-`n_w(D)`. -/
+/-- If a nonnegative domain {lean}`D` has point measure at least $`1 / 4` at the point of {lean}`w`
+on every $`\alpha`-curve where {lean}`x` and {lean}`y` differ, then each such curve contributes at
+least $`1 / 4` to $`n_w(D)`. -/
 private theorem hammingDist_le_four_mul_generatorPointMeasure_of_inv_four_le (hD0 : 0 ≤ D)
     (w : H.Generator)
     (hw : ∀ i, H.point x i ≠ H.point y i → 4⁻¹ ≤ H.pointMeasure D (H.point w i)) :
@@ -562,25 +583,25 @@ private theorem hammingDist_le_four_mul_generatorPointMeasure_of_inv_four_le (hD
     linarith [hw i hi]
   · simpa using H.pointMeasure_nonneg hD0 (H.point w i)
 
-/-- For a nonnegative domain `D` from `x` to `y`, every `α`-curve on which `x` and `y` differ
-contributes at least `1 / 4` to `n_x(D)`. -/
+/-- For a nonnegative domain {lean}`D` from {lean}`x` to {lean}`y`, every $`\alpha`-curve on which
+{lean}`x` and {lean}`y` differ contributes at least $`1 / 4` to $`n_x(D)`. -/
 theorem IsDomainBetween.hammingDist_le_four_mul_generatorPointMeasure_left
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) :
     (hammingDist (H.point x) (H.point y) : ℚ) ≤ 4 * H.generatorPointMeasure x D :=
   hammingDist_le_four_mul_generatorPointMeasure_of_inv_four_le hD0 x fun _ hi =>
     hD.inv_four_le_pointMeasure_point_left hD0 hi
 
-/-- For a nonnegative domain `D` from `x` to `y`, every `α`-curve on which `x` and `y` differ
-contributes at least `1 / 4` to `n_y(D)`. -/
+/-- For a nonnegative domain {lean}`D` from {lean}`x` to {lean}`y`, every $`\alpha`-curve on which
+{lean}`x` and {lean}`y` differ contributes at least $`1 / 4` to $`n_y(D)`. -/
 theorem IsDomainBetween.hammingDist_le_four_mul_generatorPointMeasure_right
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) :
     (hammingDist (H.point x) (H.point y) : ℚ) ≤ 4 * H.generatorPointMeasure y D :=
   hammingDist_le_four_mul_generatorPointMeasure_of_inv_four_le hD0 y fun _ hi =>
     hD.inv_four_le_pointMeasure_point_right hD0 hi
 
-/-- The excess `n_{xᵢ}(D) + n_{yᵢ}(D) - 1 / 2` of the point measures on an `α`-curve where `x`
-and `y` differ over the two corners forced there, and `n_{xᵢ}(D) + n_{yᵢ}(D)` on a curve where
-they agree, is nonnegative. -/
+/-- The excess $`n_{x_i}(D) + n_{y_i}(D) - 1 / 2` of the point measures on an $`\alpha`-curve where
+{lean}`x` and {lean}`y` differ over the two corners forced there, and $`n_{x_i}(D) + n_{y_i}(D)` on
+a curve where they agree, is nonnegative. -/
 private theorem IsDomainBetween.excess_nonneg (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D)
     (i : Fin n) :
     0 ≤ H.pointMeasure D (H.point x i) + H.pointMeasure D (H.point y i) -
@@ -592,8 +613,8 @@ private theorem IsDomainBetween.excess_nonneg (hD : H.IsDomainBetween x y D) (hD
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
-/-- The Maslov index of a nonnegative domain from `x` to `y` is at least its Euler measure plus
-half the number of `α`-curves on which `x` and `y` differ. -/
+/-- The Maslov index of a nonnegative domain from {lean}`x` to {lean}`y` is at least its Euler
+measure plus half the number of $`\alpha`-curves on which {lean}`x` and {lean}`y` differ. -/
 theorem IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D) :
     H.eulerMeasure χ D + hammingDist (H.point x) (H.point y) / 2 ≤ H.maslovIndex χ x y D := by
@@ -605,7 +626,7 @@ theorem IsDomainBetween.eulerMeasure_add_half_hammingDist_le_maslovIndex (χ : R
 /-! ### The equality case of the index estimate -/
 
 /-- The excesses of the point measures add up to the gap
-`μ(D) - e(D) - m / 2` in the index estimate. -/
+$`\mu(D) - e(D) - m / 2` in the index estimate. -/
 private theorem sum_excess_eq (χ : Region → ℤ) :
     ∑ i, (H.pointMeasure D (H.point x i) + H.pointMeasure D (H.point y i) -
         if H.point x i = H.point y i then 0 else 2⁻¹) =
@@ -627,11 +648,11 @@ private theorem IsDomainBetween.excess_eq_zero (χ : Region → ℤ) (hD : H.IsD
     (le_antisymm (by linarith) (sum_nonneg fun i _ => hD.excess_nonneg hD0 i)) i (mem_univ i)
   linarith
 
-/-- **The equality case of the index estimate, at `x`.** If the Maslov index of a nonnegative
-domain `D` from `x` to `y` is at most `e(D) + m / 2`, where `m` is the number of `α`-curves on
-which `x` and `y` differ, then `D` has point measure exactly `1 / 4` at the point of `x` on each
-such curve: it is a convex corner there
-(`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff`). -/
+/-- *The equality case of the index estimate, at {lean}`x`.* If the Maslov index of a nonnegative
+domain {lean}`D` from {lean}`x` to {lean}`y` is at most $`e(D) + m / 2`, where $`m` is the number of
+$`\alpha`-curves on which {lean}`x` and {lean}`y` differ, then {lean}`D` has point measure exactly
+$`1 / 4` at the point of {lean}`x` on each such curve: it is a convex corner there
+({name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_left_eq_inv_four_iff`). -/
 theorem IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D)
     (hμ : H.maslovIndex χ x y D ≤ H.eulerMeasure χ D + hammingDist (H.point x) (H.point y) / 2)
@@ -642,11 +663,11 @@ theorem IsDomainBetween.pointMeasure_point_left_eq_inv_four_of_maslovIndex_le (�
   linarith [hD.inv_four_le_pointMeasure_point_left hD0 hi,
     hD.inv_four_le_pointMeasure_point_right hD0 hi]
 
-/-- **The equality case of the index estimate, at `y`.** If the Maslov index of a nonnegative
-domain `D` from `x` to `y` is at most `e(D) + m / 2`, where `m` is the number of `α`-curves on
-which `x` and `y` differ, then `D` has point measure exactly `1 / 4` at the point of `y` on each
-such curve: it is a convex corner there
-(`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff`). -/
+/-- *The equality case of the index estimate, at {lean}`y`.* If the Maslov index of a nonnegative
+domain {lean}`D` from {lean}`x` to {lean}`y` is at most $`e(D) + m / 2`, where $`m` is the number of
+$`\alpha`-curves on which {lean}`x` and {lean}`y` differ, then {lean}`D` has point measure exactly
+$`1 / 4` at the point of {lean}`y` on each such curve: it is a convex corner there
+({name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.pointMeasure_point_right_eq_inv_four_iff`). -/
 theorem IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D)
     (hμ : H.maslovIndex χ x y D ≤ H.eulerMeasure χ D + hammingDist (H.point x) (H.point y) / 2)
@@ -657,12 +678,13 @@ theorem IsDomainBetween.pointMeasure_point_right_eq_inv_four_of_maslovIndex_le (
   linarith [hD.inv_four_le_pointMeasure_point_left hD0 hi,
     hD.inv_four_le_pointMeasure_point_right hD0 hi]
 
-/-- **The equality case of the index estimate, at the fixed points.** If the Maslov index of a
-nonnegative domain `D` from `x` to `y` is at most `e(D) + m / 2`, where `m` is the number of
-`α`-curves on which `x` and `y` differ, then `D` has point measure zero, so multiplicity zero at
-all four corners (`TauCeti.HeegaardRegionSystem.pointMeasure_eq_zero_iff`), at the common point
-of `x` and `y` on every other `α`-curve: no such point lies in the closure of the support
-of `D`. -/
+/-- *The equality case of the index estimate, at the fixed points.* If the Maslov index of a
+nonnegative domain {lean}`D` from {lean}`x` to {lean}`y` is at most $`e(D) + m / 2`, where $`m` is
+the number of $`\alpha`-curves on which {lean}`x` and {lean}`y` differ, then {lean}`D` has point
+measure zero, so multiplicity zero at all four corners
+({name}`TauCeti.HeegaardRegionSystem.pointMeasure_eq_zero_iff`), at the common point of {lean}`x`
+and {lean}`y` on every other $`\alpha`-curve: no such point lies in the closure of the support of
+{lean}`D`. -/
 theorem IsDomainBetween.pointMeasure_point_eq_zero_of_maslovIndex_le (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) (hD0 : 0 ≤ D)
     (hμ : H.maslovIndex χ x y D ≤ H.eulerMeasure χ D + hammingDist (H.point x) (H.point y) / 2)
@@ -679,17 +701,19 @@ section Integrality
 
 /-! ### Integrality
 
-Write `N(p) = 4 n_p(D)`, and `A(p)` and `B(p)` for the coefficients of `∂D ∩ α` and `∂D ∩ β` on
-the arcs starting at `p`. For a domain `D` from `x` to `y`,
-`4 (∑ₚ n_p(D) - n_x(D) - n_y(D)) = ∑ₚ wₚ N(p)` with weights `wₚ = 1` outside `x` and `y`, `-1` at
-their common points and `0` where they differ. Where `wₚ ≠ 0`, `N(p) ≡ 2 (A(p) + B(p))` modulo
-four, and `∑ₚ wₚ (A(p) + B(p))` is even, so four divides `∑ₚ wₚ N(p)`. -/
+Write $`N(p) = 4 n_p(D)`, and $`A(p)` and $`B(p)` for the coefficients of $`\partial D \cap \alpha`
+and $`\partial D \cap \beta` on the arcs starting at $`p`. For a domain $`D` from $`x` to $`y`,
+$`4 (\sum_p n_p(D) - n_x(D) - n_y(D)) = \sum_p w_p N(p)` with weights $`w_p = 1` outside $`x` and
+$`y`, $`-1` at their common points and $`0` where they differ. Where $`w_p \ne 0`,
+$`N(p) \equiv 2 (A(p) + B(p))` modulo four, and $`\sum_p w_p (A(p) + B(p))` is even, so four divides
+$`\sum_p w_p N(p)`. -/
 
 variable [Fintype Point]
 
-/-- The coefficients of `∂D ∩ α` and `∂D ∩ β` on all the arcs have an even sum: modulo two, the
-two sums are the sums of the multiplicities on the two sides of the `α`- and of the `β`-arcs, and
-these agree, since each is half the sum of the multiplicities at all corners. -/
+/-- The coefficients of $`\partial D \cap \alpha` and $`\partial D \cap \beta` on all the arcs have
+an even sum: modulo two, the two sums are the sums of the multiplicities on the two sides of the
+$`\alpha`- and of the $`\beta`-arcs, and these agree, since each is half the sum of the
+multiplicities at all corners. -/
 private theorem even_sum_alphaBoundary_add_betaBoundary (D : Region → ℤ) :
     Even (∑ p, (H.alphaBoundary D p + H.betaBoundary D p)) := by
   have h := sum_congr rfl fun p (_ : p ∈ univ) => (H.crossingCompatible p).corner_sum_eq D
@@ -704,10 +728,10 @@ private theorem even_sum_alphaBoundary_add_betaBoundary (D : Region → ℤ) :
 
 variable {H} {x y : H.Generator} {D : Region → ℤ}
 
-/-- For a domain `D` from `x` to `y`, put the weight `1` on the points outside `x` and `y`, `-1`
-on their common points and `0` on the others. Then the weighted sum of four times the point
-measures of `D` is twice the weighted sum of the coefficients of `∂D ∩ α` and `∂D ∩ β`, modulo
-four. -/
+/-- For a domain {lean}`D` from {lean}`x` to {lean}`y`, put the weight $`1` on the points outside
+{lean}`x` and {lean}`y`, $`-1` on their common points and $`0` on the others. Then the weighted sum
+of four times the point measures of {lean}`D` is twice the weighted sum of the coefficients of
+$`\partial D \cap \alpha` and $`\partial D \cap \beta`, modulo four. -/
 private theorem IsDomainBetween.four_dvd_sum_sub (hD : H.IsDomainBetween x y D) :
     (4 : ℤ) ∣ ∑ p, (1 - H.generatorChain x p - H.generatorChain y p) *
         (D (H.alphaLeft (H.alphaNext.symm p)) + D (H.alphaRight (H.alphaNext.symm p)) +
@@ -722,8 +746,9 @@ private theorem IsDomainBetween.four_dvd_sum_sub (hD : H.IsDomainBetween x y D) 
   exact (H.crossingCompatible p).four_dvd_mul_cornerSum_sub D
     (H.generatorChain_eq_zero_or_eq_one x p) (H.generatorChain_eq_zero_or_eq_one y p) hc
 
-/-- For a domain `D` from `x` to `y`, the sum of the coefficients of `∂D ∩ α` and `∂D ∩ β` on
-the arcs starting at the points outside `x` and `y`, minus that at their common points, is even. -/
+/-- For a domain {lean}`D` from {lean}`x` to {lean}`y`, the sum of the coefficients of
+$`\partial D \cap \alpha` and $`\partial D \cap \beta` on the arcs starting at the points outside
+{lean}`x` and {lean}`y`, minus that at their common points, is even. -/
 private theorem IsDomainBetween.even_sum_mul_boundary (hD : H.IsDomainBetween x y D) :
     Even (∑ p, (1 - H.generatorChain x p - H.generatorChain y p) *
       (H.alphaBoundary D p + H.betaBoundary D p)) := by
@@ -752,9 +777,9 @@ private theorem IsDomainBetween.even_sum_mul_boundary (hD : H.IsDomainBetween x 
 
 variable [DecidableEq Region] [Fintype Region]
 
-/-- **Integrality of the Maslov index.** The combinatorial Maslov index
-`μ(D) = e(D) + n_x(D) + n_y(D)` of a domain `D` from `x` to `y` is an integer, although its three
-terms are in general only multiples of `1 / 4`. -/
+/-- *Integrality of the Maslov index.* The combinatorial Maslov index
+$`\mu(D) = e(D) + n_x(D) + n_y(D)` of a domain {lean}`D` from {lean}`x` to {lean}`y` is an integer,
+although its three terms are in general only multiples of $`1 / 4`. -/
 theorem IsDomainBetween.exists_maslovIndex_eq_intCast (χ : Region → ℤ)
     (hD : H.IsDomainBetween x y D) : ∃ k : ℤ, H.maslovIndex χ x y D = k := by
   obtain ⟨k, hk⟩ := (dvd_sub_left hD.four_dvd_sum_sub).mp

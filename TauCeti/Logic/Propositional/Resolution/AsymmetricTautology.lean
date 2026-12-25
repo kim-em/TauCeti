@@ -8,18 +8,21 @@ module
 public import TauCeti.Logic.Propositional.ReverseUnitPropagation
 public import TauCeti.Logic.Propositional.Blocked
 
+set_option doc.verso true
+
 /-!
 # Resolution asymmetric tautologies
 
-A clause `C` is a resolution asymmetric tautology (RAT) on pivot `l` relative to `S` if
-`l ∈ C` and `C ∪ D.erase l.negate` passes reverse unit propagation (RUP) with respect
-to `S` for each `D ∈ S` containing `l.negate`. The entire candidate clause is retained.
-Adding a RAT clause preserves satisfiability, although a model may need to change
-the value of its pivot variable.
+A clause $`C` is a resolution asymmetric tautology (RAT) on pivot $`l` relative to $`S` if
+$`l \in C` and $`C \cup (D \setminus \{\neg l\})` passes reverse unit propagation (RUP) with respect
+to $`S` for each $`D \in S` containing
+{name (scope := "TauCeti.Logic.Propositional.Clause")}`TauCeti.Propositional.Literal.negate` of
+$`l`. The entire candidate clause is retained. Adding a RAT clause preserves satisfiability,
+although a model may need to change the value of its pivot variable.
 
 ## References
 
-* M. Järvisalo, M. J. H. Heule and A. Biere, *Inprocessing Rules*, IJCAR 2012,
+* M. Järvisalo, M. J. H. Heule and A. Biere, _Inprocessing Rules_, IJCAR 2012,
   Definition 3 and Proposition 1.
 * N. Wetzler, M. J. H. Heule and W. A. Hunt Jr., *DRAT-trim: Efficient Checking
   and Trimming Using Expressive Clausal Proofs*, SAT 2014, Section 2.
@@ -31,8 +34,9 @@ namespace TauCeti.Propositional
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The RAT test requires `l ∈ C` and reverse unit propagation of `C ∪ D.erase l.negate`
-with respect to `S` for every `D ∈ S` containing `l.negate`. -/
+/-- The RAT test requires $`l \in C` and reverse unit propagation of
+$`C \cup (D \setminus \{\neg l\})` with respect to {lean}`S` for every $`D \in S` containing
+{lean}`l.negate`. -/
 def IsRAT (S : Set (Clause V)) (C : Clause V) (l : Literal V) : Prop :=
   l ∈ C ∧ ∀ D ∈ S, l.negate ∈ D → IsRUP S (C ∪ D.erase l.negate)
 
@@ -58,8 +62,9 @@ theorem isRAT_iff : IsRAT S C l ↔
     l ∈ C ∧ (l.negate ∈ D → IsRUP {D} (C ∪ D.erase l.negate)) := by
   simp only [IsRAT, Set.forall_mem_singleton]
 
-/-- If `C` is RAT on `l` relative to `S`, then `C ∪ D.erase l.negate` passes RUP with
-respect to `S` for every `D ∈ S`, whether or not `D` contains `l.negate`. -/
+/-- If {lean}`C` is RAT on {lean}`l` relative to {lean}`S`, then {lean}`C ∪ D.erase l.negate` passes
+RUP with respect to {lean}`S` for every $`D \in S`, whether or not {lean}`D` contains
+{lean}`l.negate`. -/
 @[grind →] theorem IsRAT.isRUP_union_erase (h : IsRAT S C l) (hD : D ∈ S) :
     IsRUP S (C ∪ D.erase l.negate) := by
   by_cases hn : l.negate ∈ D

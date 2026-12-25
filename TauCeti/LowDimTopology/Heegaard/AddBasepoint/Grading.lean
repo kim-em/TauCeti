@@ -10,77 +10,85 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.LowDimTopology.Heegaard.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maslov gradings after adding a basepoint
 
-Adding a basepoint in a region `r₀` of a Heegaard diagram
-(`TauCeti.HeegaardRegionSystem.addBasepoint`) replaces each generator `x` by the two generators
-`(x, 0)` and `(x, 1)`, where `0` and `1` are the two intersection points `p` and `q` of the new
-`α`- and `β`-circles, and the hat chain group by `CF̂_{b+1} ≅ CF̂_b ⊗ W`, with `W` spanned by `p`
-and `q` (`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv`). This file attaches the Maslov
-gradings to this identification: the generators `p` and `q` of `W` sit in degrees `0` and `-1`.
+Adding a basepoint in a region $`r_0` of a Heegaard diagram
+({name}`TauCeti.HeegaardRegionSystem.addBasepoint`) replaces each generator $`x` by the two
+generators $`(x, 0)` and $`(x, 1)`, where $`0` and $`1` are the two intersection points $`p` and
+$`q` of the new $`\alpha`- and $`\beta`-circles, and the hat chain group by
+$`\widehat{CF}_{b+1} \cong \widehat{CF}_b \otimes W`, with $`W` spanned by $`p` and $`q`
+({name}`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv`). This file attaches the Maslov
+gradings to this identification: the generators $`p` and $`q` of $`W` sit in degrees $`0` and $`-1`.
 
-For a domain `D` of the new diagram from `(x, i)` to `(y, j)`, the quantity
-`μ(D) - 2 ∑ᵢ n_{zᵢ}(D)` that a Maslov grading records is that of its restriction to the old
-regions plus `j - i` (`TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_addBasepoint`):
-the two crescents and the remainder of `r₀` enter the Maslov index with the signs of the boundary
-condition `D(C_α) + D(C_β) - D(r₀) - D(L) = j - i`, and the lens `L` enters it once and the
+For a domain $`D` of the new diagram from $`(x, i)` to $`(y, j)`, the quantity
+$`\mu(D) - 2 \sum_i n_{z_i}(D)` that a Maslov grading records is that of its restriction to the old
+regions plus $`j - i`
+({name}`TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_addBasepoint`): the two crescents
+and the remainder of $`r_0` enter the Maslov index with the signs of the boundary condition
+$`D(C_{\alpha}) + D(C_{\beta}) - D(r_0) - D(L) = j - i`, and the lens $`L` enters it once and the
 multiplicity at the new basepoint twice. Consequently:
 
-* a Maslov grading `gr` of the original diagram (`TauCeti.HeegaardRegionSystem.IsMaslovGrading`)
-  gives the Maslov grading `(x, k) ↦ gr(x) - k` of the new one
-  (`TauCeti.HeegaardRegionSystem.addBasepointGrading`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`), and every Maslov grading of the new
-  diagram is of this form
-  (`TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff_exists`): its values at the
-  generators `(x, 0)` form a Maslov grading of the original diagram, and it drops by one from
-  `(x, 0)` to `(x, 1)`, along either crescent;
-* the same holds for Maslov gradings modulo a subgroup `Λ` of `ℚ`
-  (`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_addBasepoint_iff`), the relative gradings of
-  non-torsion spin^c structures, so that the new diagram carries a Maslov grading modulo `Λ`
-  exactly when the original one does
-  (`TauCeti.HeegaardRegionSystem.exists_isMaslovGradingMod_addBasepoint_iff`);
-* the identification `CF̂_b ⊗ W ≅ CF̂_{b+1}` has degree zero when `W` is graded by `p ↦ 0` and
-  `q ↦ -1` (`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainEquiv`), and it carries
-  the tensor-product grading onto the hat grading of the new diagram
-  (`TauCeti.HeegaardRegionSystem.hatGrading_addBasepointGrading`). Since the hat differential of
-  the new diagram is `∂ ⊗ 1` when `r₀` contains a basepoint
-  (`TauCeti.HeegaardRegionSystem.hatDifferential_comp_addBasepointChainEquiv`), this is the
-  graded form of `CF̂_{b+1} ≃ CF̂_b ⊗ W`, with `W` two-dimensional, zero differential and its two
-  generators one degree apart.
+* a Maslov grading $`gr` of the original diagram
+  ({name}`TauCeti.HeegaardRegionSystem.IsMaslovGrading`) gives the Maslov grading
+  $`(x, k) \mapsto gr(x) - k` of the new one
+  ({forward}`TauCeti.HeegaardRegionSystem.addBasepointGrading`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`), and every Maslov grading of
+  the new diagram is of this form
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff_exists`): its values at
+  the generators $`(x, 0)` form a Maslov grading of the original diagram, and it drops by one from
+  $`(x, 0)` to $`(x, 1)`, along either crescent;
+* the same holds for Maslov gradings modulo a subgroup $`\Lambda` of $`\mathbb{Q}`
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_addBasepoint_iff`), the relative
+  gradings of non-torsion spin^c structures, so that the new diagram carries a Maslov grading modulo
+  $`\Lambda` exactly when the original one does
+  ({forward}`TauCeti.HeegaardRegionSystem.exists_isMaslovGradingMod_addBasepoint_iff`);
+* the identification $`\widehat{CF}_b \otimes W \cong \widehat{CF}_{b+1}` has degree zero when $`W`
+  is graded by $`p \mapsto 0` and $`q \mapsto -1`
+  ({forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainEquiv`), and it carries the
+  tensor-product grading onto the hat grading of the new diagram
+  ({forward}`TauCeti.HeegaardRegionSystem.hatGrading_addBasepointGrading`). Since the hat
+  differential of the new diagram is $`\partial \otimes 1` when $`r_0` contains a basepoint
+  ({name}`TauCeti.HeegaardRegionSystem.hatDifferential_comp_addBasepointChainEquiv`), this is the
+  graded form of $`\widehat{CF}_{b+1} \simeq \widehat{CF}_b \otimes W`, with $`W` two-dimensional,
+  zero differential and its two generators one degree apart.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.addBasepointGrading`: the grading `(x, k) ↦ gr(x) - k` of the
-  generators of the diagram with an added basepoint.
+* {forward}`TauCeti.HeegaardRegionSystem.addBasepointGrading`: the grading
+  $`(x, k) \mapsto gr(x) - k` of the generators of the diagram with an added basepoint.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isMaslovGradingMod_addBasepoint_iff` and
-  `TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.addBasepoint`: Maslov gradings modulo `Λ`
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_addBasepoint_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGradingMod.addBasepoint`: Maslov gradings modulo
+  $`\Lambda` of the new diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff_exists`: Maslov gradings
   of the new diagram.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff` and
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_addBasepoint_iff_exists`: Maslov gradings of the
-  new diagram.
-* `TauCeti.HeegaardRegionSystem.exists_isMaslovGradingMod_addBasepoint_iff` and
-  `TauCeti.HeegaardRegionSystem.exists_isMaslovGrading_addBasepoint_iff`: existence of Maslov
-  gradings is unchanged by adding a basepoint.
-* `TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainEquiv` and
-  `TauCeti.HeegaardRegionSystem.hatGrading_addBasepointGrading`: the graded identification
-  `CF̂_b ⊗ W ≅ CF̂_{b+1}`.
-* `TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv`: the splitting
-  `CF̂_{b+1} ≅ CF̂_b × CF̂_b` has degree zero when the second copy is graded by `gr - 1`.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_isMaslovGradingMod_addBasepoint_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.exists_isMaslovGrading_addBasepoint_iff`: existence of
+  Maslov gradings is unchanged by adding a basepoint.
+* {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainEquiv` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatGrading_addBasepointGrading`: the graded identification
+  $`\widehat{CF}_b \otimes W \cong \widehat{CF}_{b+1}`.
+* {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_addBasepointChainProdEquiv`: the splitting
+  $`\widehat{CF}_{b+1} \cong \widehat{CF}_b \times \widehat{CF}_b` has degree zero when the second
+  copy is graded by $`gr - 1`.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
-  (each additional basepoint tensors the hat homology with a two-dimensional factor `W` whose
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
+  (each additional basepoint tensors the hat homology with a two-dimensional factor $`W` whose
   generators differ in degree by one).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (the Maslov grading of
   multipointed Heegaard diagrams).
 -/
@@ -103,23 +111,23 @@ section Grading
 variable (r₀ : Region)
 
 /-- The grading of the generators of the diagram with an added basepoint obtained from a grading
-`gr` of the original generators: the generator `(x, k)` has degree `gr(x) - k`, so the new point
-`p = 0` keeps the degree of `x` and the new point `q = 1` lowers it by one. For a Maslov grading
-`gr` it is a Maslov grading of the new diagram
-(`TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`). -/
+{lean}`gr` of the original generators: the generator $`(x, k)` has degree
+$`\operatorname{gr}(x) - k`, so the new point $`p = 0` keeps the degree of $`x` and the new point
+$`q = 1` lowers it by one. For a Maslov grading {lean}`gr` it is a Maslov grading of the new diagram
+({forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.addBasepoint`). -/
 noncomputable def addBasepointGrading (gr : H.Generator → ℚ) :
     (H.addBasepoint r₀).Generator → ℚ :=
   fun g => gr ((H.addBasepointGeneratorEquiv r₀).symm g).1 -
     (((H.addBasepointGeneratorEquiv r₀).symm g).2 : ℚ)
 
-/-- The generator `(x, k)` has degree `gr(x) - k`. -/
+/-- The generator $`(x, k)` has degree $`\operatorname{gr}(x) - k`. -/
 @[simp]
 theorem addBasepointGrading_addBasepointGenerator (gr : H.Generator → ℚ) (x : H.Generator)
     (k : Fin 2) :
     H.addBasepointGrading r₀ gr (H.addBasepointGenerator r₀ x k) = gr x - k := by
   simp [addBasepointGrading]
 
-/-- The `α`-crescent is a domain from `(x, 0)` to `(x, 1)`. -/
+/-- The $`\alpha`-crescent is a domain from $`(x, 0)` to $`(x, 1)`. -/
 private theorem isDomainBetween_addBasepoint_crescent (x : H.Generator) :
     (H.addBasepoint r₀).IsDomainBetween (H.addBasepointGenerator r₀ x 0)
       (H.addBasepointGenerator r₀ x 1) (Sum.elim 0 ![1, 0, 0]) :=
@@ -134,10 +142,10 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
 
 variable {H}
 
-/-- **The Maslov gradings modulo `Λ` of the diagram with an added basepoint.** A grading `gr'` of
-the new generators is a Maslov grading modulo `Λ` exactly when its values at the generators
-`(x, 0)` form a Maslov grading modulo `Λ` of the original diagram and, modulo `Λ`, it drops by one
-from each `(x, 0)` to `(x, 1)`. -/
+/-- *The Maslov gradings modulo {lean}`Λ` of the diagram with an added basepoint.* A grading
+{lean}`gr'` of the new generators is a Maslov grading modulo {lean}`Λ` exactly when its values at
+the generators $`(x, 0)` form a Maslov grading modulo {lean}`Λ` of the original diagram and, modulo
+{lean}`Λ`, it drops by one from each $`(x, 0)` to $`(x, 1)`. -/
 theorem isMaslovGradingMod_addBasepoint_iff {gr' : (H.addBasepoint r₀).Generator → ℚ} :
     (H.addBasepoint r₀).IsMaslovGradingMod Λ (addBasepointEuler χ r₀) gr' ↔
       H.IsMaslovGradingMod Λ χ (fun x => gr' (H.addBasepointGenerator r₀ x 0)) ∧
@@ -177,23 +185,23 @@ theorem isMaslovGradingMod_addBasepoint_iff {gr' : (H.addBasepoint r₀).Generat
       (h₀.sub_sub_mem ((H.isDomainBetween_addBasepoint_iff r₀).mp hD).1) using 1
     ring
 
-/-- **Maslov gradings modulo `Λ` after adding a basepoint.** If `gr` is a Maslov grading modulo
-`Λ` of a diagram, then `(x, k) ↦ gr(x) - k` is a Maslov grading modulo `Λ` of the diagram with an
-added basepoint. -/
+/-- *Maslov gradings modulo {lean}`Λ` after adding a basepoint.* If {lean}`gr` is a Maslov grading
+modulo {lean}`Λ` of a diagram, then $`(x, k) \mapsto gr(x) - k` is a Maslov grading modulo {lean}`Λ`
+of the diagram with an added basepoint. -/
 theorem IsMaslovGradingMod.addBasepoint {gr : H.Generator → ℚ} (h : H.IsMaslovGradingMod Λ χ gr) :
     (H.addBasepoint r₀).IsMaslovGradingMod Λ (addBasepointEuler χ r₀)
       (H.addBasepointGrading r₀ gr) :=
   (isMaslovGradingMod_addBasepoint_iff r₀).mpr ⟨by simpa using h, fun x => by simp⟩
 
-/-- **Maslov gradings after adding a basepoint.** If `gr` is a Maslov grading of a diagram, then
-`(x, k) ↦ gr(x) - k` is a Maslov grading of the diagram with an added basepoint. -/
+/-- *Maslov gradings after adding a basepoint.* If {lean}`gr` is a Maslov grading of a diagram, then
+$`(x, k) \mapsto gr(x) - k` is a Maslov grading of the diagram with an added basepoint. -/
 theorem IsMaslovGrading.addBasepoint {gr : H.Generator → ℚ} (h : H.IsMaslovGrading χ gr) :
     (H.addBasepoint r₀).IsMaslovGrading (addBasepointEuler χ r₀) (H.addBasepointGrading r₀ gr) :=
   isMaslovGradingMod_bot_iff.mp ((h.isMaslovGradingMod ⊥).addBasepoint r₀)
 
-/-- **The Maslov gradings of the diagram with an added basepoint.** A grading `gr'` of the new
-generators is a Maslov grading exactly when its values at the generators `(x, 0)` form a Maslov
-grading of the original diagram and it drops by one from each `(x, 0)` to `(x, 1)`. -/
+/-- *The Maslov gradings of the diagram with an added basepoint.* A grading {lean}`gr'` of the new
+generators is a Maslov grading exactly when its values at the generators $`(x, 0)` form a Maslov
+grading of the original diagram and it drops by one from each $`(x, 0)` to $`(x, 1)`. -/
 theorem isMaslovGrading_addBasepoint_iff {gr' : (H.addBasepoint r₀).Generator → ℚ} :
     (H.addBasepoint r₀).IsMaslovGrading (addBasepointEuler χ r₀) gr' ↔
       H.IsMaslovGrading χ (fun x => gr' (H.addBasepointGenerator r₀ x 0)) ∧
@@ -201,8 +209,8 @@ theorem isMaslovGrading_addBasepoint_iff {gr' : (H.addBasepoint r₀).Generator 
   simp only [← isMaslovGradingMod_bot_iff, isMaslovGradingMod_addBasepoint_iff,
     QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_bot, sub_eq_zero]
 
-/-- Every Maslov grading of the diagram with an added basepoint is `(x, k) ↦ gr(x) - k` for a
-Maslov grading `gr` of the original diagram. -/
+/-- Every Maslov grading of the diagram with an added basepoint is $`(x, k) \mapsto gr(x) - k` for a
+Maslov grading $`gr` of the original diagram. -/
 theorem isMaslovGrading_addBasepoint_iff_exists {gr' : (H.addBasepoint r₀).Generator → ℚ} :
     (H.addBasepoint r₀).IsMaslovGrading (addBasepointEuler χ r₀) gr' ↔
       ∃ gr, H.IsMaslovGrading χ gr ∧ gr' = H.addBasepointGrading r₀ gr := by
@@ -214,7 +222,7 @@ theorem isMaslovGrading_addBasepoint_iff_exists {gr' : (H.addBasepoint r₀).Gen
   · simp
   · simp [h₁ x]
 
-/-- The diagram with an added basepoint carries a Maslov grading modulo `Λ` exactly when the
+/-- The diagram with an added basepoint carries a Maslov grading modulo {lean}`Λ` exactly when the
 original diagram does. -/
 theorem exists_isMaslovGradingMod_addBasepoint_iff :
     (∃ gr', (H.addBasepoint r₀).IsMaslovGradingMod Λ (addBasepointEuler χ r₀) gr') ↔
@@ -235,11 +243,11 @@ section ChainGrading
 
 variable (r₀ : Region) (gr : H.Generator → ℚ)
 
-/-- **The identification `CF̂_b ⊗ W ≅ CF̂_{b+1}` is graded.** Grade `CF̂_b` by `gr`, the
-two-dimensional space `W` on the new points by `p = 0 ↦ 0` and `q = 1 ↦ -1`, their tensor product
-by total degree, and the hat chain group of the diagram with an added basepoint by
-`(x, k) ↦ gr(x) - k`. Then `TauCeti.HeegaardRegionSystem.addBasepointChainEquiv` has degree
-zero. -/
+/-- *The identification $`\widehat{CF}_b \otimes W \cong \widehat{CF}_{b+1}` is graded.* Grade
+$`\widehat{CF}_b` by {lean}`gr`, the two-dimensional space $`W` on the new points by
+$`p = 0 \mapsto 0` and $`q = 1 \mapsto -1`, their tensor product by total degree, and the hat chain
+group of the diagram with an added basepoint by $`(x, k) \mapsto gr(x) - k`. Then
+{name}`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv` has degree zero. -/
 theorem isHomogeneous_addBasepointChainEquiv :
     LinearMap.IsHomogeneous (H.addBasepointChainEquiv r₀).toLinearMap
       ((H.hatGrading (ZMod 2) gr).tensorProduct
@@ -264,10 +272,11 @@ theorem isHomogeneous_addBasepointChainEquiv :
   rw [addBasepointGrading_addBasepointGenerator]
   linarith
 
-/-- **The graded identification `CF̂_b ⊗ W ≅ CF̂_{b+1}`.** Transporting the tensor-product grading
-of `CF̂_b ⊗ W`, with `CF̂_b` graded by `gr` and `W` by `p ↦ 0` and `q ↦ -1`, along
-`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv` gives the hat grading of the diagram with
-an added basepoint by `(x, k) ↦ gr(x) - k`. -/
+/-- *The graded identification $`\widehat{CF}_b \otimes W \cong \widehat{CF}_{b+1}`.* Transporting
+the tensor-product grading of $`\widehat{CF}_b \otimes W`, with $`\widehat{CF}_b` graded by
+{lean}`gr` and $`W` by $`p \mapsto 0` and $`q \mapsto -1`, along
+{name}`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv` gives the hat grading of the diagram
+with an added basepoint by $`(x, k) \mapsto gr(x) - k`. -/
 theorem hatGrading_addBasepointGrading :
     (H.addBasepoint r₀).hatGrading (ZMod 2) (H.addBasepointGrading r₀ gr) =
       ((H.hatGrading (ZMod 2) gr).tensorProduct
@@ -278,11 +287,12 @@ theorem hatGrading_addBasepointGrading :
     ← (H.isHomogeneous_addBasepointChainEquiv r₀ gr).linearEquiv_mem_piece_iff q,
     LinearEquiv.apply_symm_apply]
 
-/-- **The splitting `CF̂_{b+1} ≅ CF̂_b × CF̂_b` is graded.** Grade the hat chain group of the
-diagram with an added basepoint by `(x, k) ↦ gr(x) - k`, the first copy of `CF̂_b` by `gr` and the
-second by `gr - 1`, the shift of the grading by `gr` by one. Then the splitting
-`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the components at the generators
-`(x, 0)` and `(x, 1)` has degree zero, for any coefficients. -/
+/-- *The splitting $`\widehat{CF}_{b+1} \cong \widehat{CF}_b \times \widehat{CF}_b` is graded.*
+Grade the hat chain group of the diagram with an added basepoint by $`(x, k) \mapsto gr(x) - k`, the
+first copy of $`\widehat{CF}_b` by {lean}`gr` and the second by {lean}`gr - 1`, the shift of the
+grading by {lean}`gr` by one. Then the splitting
+{name}`TauCeti.HeegaardRegionSystem.addBasepointChainProdEquiv` into the components at the
+generators $`(x, 0)` and $`(x, 1)` has degree zero, for any coefficients. -/
 theorem isHomogeneous_addBasepointChainProdEquiv {R : Type*} [CommRing R] :
     LinearMap.IsHomogeneous (H.addBasepointChainProdEquiv (R := R) r₀).toLinearMap
       ((H.addBasepoint r₀).hatGrading R (H.addBasepointGrading r₀ gr)).piece

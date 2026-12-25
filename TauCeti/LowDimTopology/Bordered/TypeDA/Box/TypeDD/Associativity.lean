@@ -10,59 +10,69 @@ public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDD
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.LinearAlgebra.Multilinear.TensorProduct
 import TauCeti.RingTheory.Idempotents.Corner.Peirce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Associativity of the box tensor product with a type `DD` structure
+# Associativity of the box tensor product with a type $`DD` structure
 
-Gluing two bordered cobordisms `P = ^B P_A` and `Q = ^A Q_C` (type `DA` bimodules) to the first
-boundary component of a bordered three-manifold with two boundary components, whose type `DD`
-bimodule is `N` over `C` and `E`, can be done in either order. This file proves that the two box
+Gluing two bordered cobordisms $`P = {}^B P_A` and $`Q = {}^A Q_C` (type $`DA` bimodules) to the
+first boundary component of a bordered three-manifold with two boundary components, whose type $`DD`
+bimodule is $`N` over $`C` and $`E`, can be done in either order. This file proves that the two box
 tensor products agree:
 
-`(P ⊠_I Q) ⊠ N = P ⊠ (Q ⊠ N)`
+$`(P \boxtimes_I Q) \boxtimes N = P \boxtimes (Q \boxtimes N)`
 
-as type `DD` structures over `B` and `E`, once their generators are identified by the
-reassociation `((y, z), x) ↦ (y, (z, x))`
-(`TauCeti.TypeDAStructure.reindex_boxTensorTypeDD_boxTensorTypeDA`). Here `P ⊠_I Q` is the box
-tensor product of type `DA` bimodules over the idempotents of `A`
-(`TauCeti.TypeDAStructure.boxTensorTypeDA`) and `⊠ N` the box tensor product with a type `DD`
-structure (`TauCeti.TypeDAStructure.boxTensorTypeDD`), which pairs the extension `P ⊗ [I_E]` of a
-bimodule by the identity bimodule of `E` with `N` over the idempotents of `A ⊗ E`.
+as type $`DD` structures over $`B` and $`E`, once their generators are identified by the
+reassociation $`((y, z), x) \mapsto (y, (z, x))`
+({forward}`TauCeti.TypeDAStructure.reindex_boxTensorTypeDD_boxTensorTypeDA`). Here
+$`P \boxtimes_I Q` is the box tensor product of type $`DA` bimodules over the idempotents of $`A`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDA`) and $`\boxtimes N` the box tensor product with a
+type $`DD` structure ({name}`TauCeti.TypeDAStructure.boxTensorTypeDD`), which pairs the extension
+$`P \otimes [I_E]` of a bimodule by the identity bimodule of $`E` with $`N` over the idempotents of
+$`A \otimes E`.
 
-The proof reduces to the associativity with type `D` structures,
-`(P ⊠_I Q) ⊠_I N = P ⊠_I (Q ⊠_I N)`
-(`TauCeti.TypeDAStructure.reindex_boxTensorTypeD_boxTensorTypeDA`), through the compatibility
-of the box tensor product with the extension by `[I_E]`:
+The proof reduces to the associativity with type $`D` structures,
+$`(P \boxtimes_I Q) \boxtimes_I N = P \boxtimes_I (Q \boxtimes_I N)`
+({name}`TauCeti.TypeDAStructure.reindex_boxTensorTypeD_boxTensorTypeDA`), through the compatibility
+of the box tensor product with the extension by $`[I_E]`:
 
-* **The coefficients of `(P ⊠ Q) ⊗ [I_E]` are those of `(P ⊗ [I_E]) ⊠ (Q ⊗ [I_E])`**
-  (`TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`). The coefficient of `(P ⊠ Q) ⊗ [I_E]`
-  from `(y ⊗ z) ⊗ u` to `(y' ⊗ z') ⊗ u'` is that of `(P ⊗ [I_E]) ⊠ (Q ⊗ [I_E])` from
-  `(y ⊗ u) ⊗ (z ⊗ u)` to `(y' ⊗ u') ⊗ (z' ⊗ u')`, between generators carrying the same
-  idempotent of `E` in both factors. On pure tensors `aᵢ ⊗ eᵢ`, a term of the
-  right side along a cut of the inputs into blocks and a path of generators `zₜ ⊗ vₜ` of
-  `Q ⊗ [I_E]` is the term of `P ⊠ Q` along the same cut and the path `zₜ`, tensored with
-  `ιE u (ιE v₀ ε₁ ιE v₁) ⋯ (ιE vₖ₋₁ εₖ ιE vₖ) ιE u'`, where `εₜ` is the ordered product of the
-  `eᵢ` in the `t`-th block. For orthogonal idempotents summing to `1`, the sum over the paths
-  `vₜ` from `u` to `u'` is `ιE u ε₁ ⋯ εₖ ιE u'`, and along a nondecreasing cut
-  `ε₁ ⋯ εₖ = e₁ ⋯ eₙ`; along a cut with a decreasing step both terms vanish.
+* *The coefficients of $`(P \boxtimes Q) \otimes [I_E]` are those of
+  $`(P \otimes [I_E]) \boxtimes (Q \otimes [I_E])`*
+  ({forward}`TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`). The coefficient of
+  $`(P \boxtimes Q) \otimes [I_E]` from $`(y \otimes z) \otimes u` to $`(y' \otimes z') \otimes u'`
+  is that of $`(P \otimes [I_E]) \boxtimes (Q \otimes [I_E])` from
+  $`(y \otimes u) \otimes (z \otimes u)` to $`(y' \otimes u') \otimes (z' \otimes u')`, between
+  generators carrying the same idempotent of $`E` in both factors. On pure tensors
+  $`a_i \otimes e_i`, a term of the right side along a cut of the inputs into blocks and a path of
+  generators $`z_t \otimes v_t` of $`Q \otimes [I_E]` is the term of $`P \boxtimes Q` along the same
+  cut and the path $`z_t`, tensored with
+  $`\iota_E(u) (\iota_E(v_0) \varepsilon_1 \iota_E(v_1)) \cdots (\iota_E(v_{k-1}) \varepsilon_k \iota_E(v_k)) \iota_E(u')`,
+  where $`\varepsilon_t` is the ordered product of the $`e_i` in the $`t`-th block. For orthogonal
+  idempotents summing to $`1`, the sum over the paths $`v_t` from $`u` to $`u'` is
+  $`\iota_E(u) \varepsilon_1 \cdots \varepsilon_k \iota_E(u')`, and along a nondecreasing cut
+  $`\varepsilon_1 \cdots \varepsilon_k = e_1 \cdots e_n`; along a cut with a decreasing step both
+  terms vanish.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.boxTensorTypeDDGeneratorsAssoc`: the reassociation of the generators
-  of `(P ⊠_I Q) ⊠ N` and `P ⊠ (Q ⊠ N)`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDDGeneratorsAssoc`: the reassociation of the
+  generators of $`(P \boxtimes_I Q) \boxtimes N` and $`P \boxtimes (Q \boxtimes N)`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`: the coefficients of the extension of
-  `P ⊠ Q` by the identity bimodule of `E` are those of the box tensor product of the extensions
-  on the generators `(y ⊗ u) ⊗ (z ⊗ u)` with matching idempotents of `E`.
-* `TauCeti.TypeDAStructure.reindex_boxTensorTypeDD_boxTensorTypeDA`: associativity
-  `(P ⊠_I Q) ⊠ N = P ⊠ (Q ⊠ N)`.
+* {forward}`TauCeti.TypeDAStructure.rTensor_boxTypeDA_coeff_apply`: the coefficients of the
+  extension of $`P \boxtimes Q` by the identity bimodule of $`E` are those of the box tensor product
+  of the extensions on the generators $`(y \otimes u) \otimes (z \otimes u)` with matching
+  idempotents of $`E`.
+* {forward}`TauCeti.TypeDAStructure.reindex_boxTensorTypeDD_boxTensorTypeDA`: associativity
+  $`(P \boxtimes_I Q) \boxtimes N = P \boxtimes (Q \boxtimes N)`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
   (box tensor products of bimodules and their associativity).
 -/
 
@@ -88,7 +98,8 @@ variable {R A B C E : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algeb
 section RTensorBox
 
 omit [DecidableEq Y] [DecidableEq Z] [CharP R 2] in
-/-- The term of the coefficient of `P ⊠ Q` along a cut `x` with a decreasing step vanishes. -/
+/-- The term of the coefficient of $`P \boxtimes Q` along a cut {lean}`x` with a decreasing step
+vanishes. -/
 private theorem coeff_blockMatrix_eq_zero_of_lt {n k : ℕ} (a : Fin n → C)
     (x : Fin (k + 1) → Fin (n + 1)) (w : Fin (k + 1) → Z) {t : Fin k}
     (ht : x t.succ < x t.castSucc) :
@@ -98,13 +109,15 @@ private theorem coeff_blockMatrix_eq_zero_of_lt {n k : ℕ} (a : Fin n → C)
 variable (hιo : ∀ u v, u ≠ v → ιE u * ιE v = 0)
 
 include hιo in
-/-- **The coefficients of `(P ⊠ Q) ⊗ [I_E]` are those of `(P ⊗ [I_E]) ⊠ (Q ⊗ [I_E])` on
-generators with matching idempotents of `E`.** Let `^B P_A` and `^A Q_C` be type `DA` bimodules,
-where the operations of `P` vanish from some arity on, and let `E` be a differential algebra whose
-idempotents are orthogonal cycles summing to `1`. Then the coefficient of `(P ⊠ Q) ⊗ [I_E]` from
-`(y ⊗ z) ⊗ u` to `(y' ⊗ z') ⊗ u'` is that of `(P ⊗ [I_E]) ⊠ (Q ⊗ [I_E])` from
-`(y ⊗ u) ⊗ (z ⊗ u)` to `(y' ⊗ u') ⊗ (z' ⊗ u')`, whose two factors carry the same idempotents
-`u` and `u'` of `E`. -/
+/-- *The coefficients of $`(P \boxtimes Q) \otimes [I_E]` are those of
+$`(P \otimes [I_E]) \boxtimes (Q \otimes [I_E])` on generators with matching idempotents of
+{lean}`E`.* Let $`{}^B P_A` and $`{}^A Q_C` be type $`DA` bimodules, where the operations of
+{lean}`P` vanish from some arity on, and let {lean}`E` be a differential algebra whose idempotents
+are orthogonal cycles summing to $`1`. Then the coefficient of $`(P \boxtimes Q) \otimes [I_E]` from
+$`(y \otimes z) \otimes u` to $`(y' \otimes z') \otimes u'` is that of
+$`(P \otimes [I_E]) \boxtimes (Q \otimes [I_E])` from $`(y \otimes u) \otimes (z \otimes u)` to
+$`(y' \otimes u') \otimes (z' \otimes u')`, whose two factors carry the same idempotents {lean}`u`
+and {lean}`u'` of {lean}`E`. -/
 theorem rTensor_boxTypeDA_coeff_apply (hdB : IsUngradedDGAlgebra dB)
     (hK : ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (n : ℕ) (c : Fin n → C ⊗[R] E) (y y' : Y) (z z' : Z)
     (u u' : U) :
@@ -147,7 +160,7 @@ theorem rTensor_boxTypeDA_coeff_apply (hdB : IsUngradedDGAlgebra dB)
 
 end RTensorBox
 
-/-! ### Associativity with a type `DD` structure -/
+/-! ### Associativity with a type $`DD` structure -/
 
 section Associativity
 
@@ -155,7 +168,7 @@ variable {V : Type*} {ιC : V → C} {idemA : Y → T} {idemC : Z → V} [Decida
   {X : Type*} [Fintype X] [DecidableEq X] (N : TypeDDStructure dC dE ιC ιE X)
 
 omit [DecidableEq Y] [DecidableEq Z] [DecidableEq U] in
-/-- Entries of the extensions by `[I_E]` agree when the entries of the bimodules do. -/
+/-- Entries of the extensions by $`[I_E]` agree when the entries of the bimodules do. -/
 private theorem rTensor_coeff_apply_congr {Y' : Type*} [Fintype Y']
     (P' : TypeDAStructure dA dB ιB Y') (e : Y' → Y)
     (h : ∀ n a i j, P.coeff n a (e i) (e j) = P'.coeff n a i j) (n : ℕ) (c : Fin n → A ⊗[R] E)
@@ -167,9 +180,10 @@ private theorem rTensor_coeff_apply_congr {Y' : Type*} [Fintype Y']
     (Matrix.entryLinearMap R (B ⊗[R] E) (i, u) (j, u'))
     (fun a b => by simp only [Matrix.entryLinearMap_apply, rTensor_coeff_tmul_apply, h]) c
 
-/-- The **reassociation of generators** `((y, z), x) ↦ (y, (z, x))`, from those of `(P ⊠_I Q) ⊠ N`
-to those of `P ⊠ (Q ⊠ N)`, for a type `DD` structure `N`: both are the triples whose idempotents
-match over `A` and over `C`. -/
+/-- The *reassociation of generators* $`((y, z), x) \mapsto (y, (z, x))`, from those of
+$`(P \boxtimes_I Q) \boxtimes N` to those of $`P \boxtimes (Q \boxtimes N)`, for a type $`DD`
+structure {lean}`N`: both are the triples whose idempotents match over {lean}`A` and over {lean}`C`.
+-/
 def boxTensorTypeDDGeneratorsAssoc (hQ : Q.IsRightIdemCompatible ιC idemC)
     (hιC : ∀ s t, s ≠ t → ιC s * ιC t = 0) (hdA : IsUngradedDGAlgebra dA)
     (hE : IsUngradedDGAlgebra dE) (hι : ∀ u, dE (ιE u) = 0) (hιι : ∀ u, ιE u * ιE u = ιE u)
@@ -219,9 +233,11 @@ theorem snd_boxTensorTypeDDGeneratorsAssoc_symm_apply
 
 variable (N)
 
-/-- The coefficients of `(P ⊠_I Q) ⊠ N` and `P ⊠ (Q ⊠ N)`, read on the extensions by `[I_E]`: the
-coefficient of `((P ⊠_I Q) ⊗ [I_E]) ⊠ N` from `((y ⊗ z) ⊗ u) ⊗ x` is that of
-`(P ⊗ [I_E]) ⊠ (Q ⊠ N)` from `(y ⊗ u) ⊗ (z ⊗ x)`, where `u` is the idempotent of `E` of `x`. -/
+/-- The coefficients of $`(P \boxtimes_I Q) \boxtimes N` and $`P \boxtimes (Q \boxtimes N)`, read on
+the extensions by $`[I_E]`: the coefficient of $`((P \boxtimes_I Q) \otimes [I_E]) \boxtimes N` from
+$`((y \otimes z) \otimes u) \otimes x` is that of $`(P \otimes [I_E]) \boxtimes (Q \boxtimes N)`
+from $`(y \otimes u) \otimes (z \otimes x)`, where $`u` is the idempotent of {lean}`E` of {lean}`x`.
+-/
 private theorem boxCoeff_rTensor_boxTensorTypeDA (hdA : IsUngradedDGAlgebra dA)
     (hdB : IsUngradedDGAlgebra dB) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hK : ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -277,14 +293,16 @@ private theorem boxCoeff_rTensor_boxTensorTypeDA (hdA : IsUngradedDGAlgebra dA)
         simp only [boxCoeff_apply, TypeDStructure.iteratedCoeff_reindex]
         congr! 4 <;> exact Subtype.ext (by rw [coe_boxTensorTypeDDEquiv_symm_apply])
 
-/-- **Associativity of the box tensor product with a type `DD` structure,
-`(P ⊠_I Q) ⊠ N = P ⊠ (Q ⊠ N)`.** For type `DA` bimodules `^B P_A` and `^A Q_C` compatible with
-right idempotents `idemA` and `idemC`, over orthogonal idempotents of `A` and of `C`, and a type
-`DD` structure `N` over `C` and a differential algebra `E` whose idempotents are orthogonal cycles
-summing to `1`, the operations of `P` vanishing from some arity on and `N` bounded or the
-operations of `Q` vanishing from some arity on, the type `DD` structures `(P ⊠_I Q) ⊠ N` and
-`P ⊠ (Q ⊠ N)` over `B` and `E` agree once their generators are identified by the reassociation
-`((y, z), x) ↦ (y, (z, x))` (`TauCeti.TypeDAStructure.boxTensorTypeDDGeneratorsAssoc`). -/
+/-- *Associativity of the box tensor product with a type $`DD` structure,
+$`(P \boxtimes_I Q) \boxtimes N = P \boxtimes (Q \boxtimes N)`.* For type $`DA` bimodules
+$`{}^B P_A` and $`{}^A Q_C` compatible with right idempotents {lean}`idemA` and {lean}`idemC`, over
+orthogonal idempotents of {lean}`A` and of {lean}`C`, and a type $`DD` structure {lean}`N` over
+{lean}`C` and a differential algebra {lean}`E` whose idempotents are orthogonal cycles summing to
+$`1`, the operations of {lean}`P` vanishing from some arity on and {lean}`N` bounded or the
+operations of {lean}`Q` vanishing from some arity on, the type $`DD` structures
+$`(P \boxtimes_I Q) \boxtimes N` and $`P \boxtimes (Q \boxtimes N)` over {lean}`B` and {lean}`E`
+agree once their generators are identified by the reassociation $`((y, z), x) \mapsto (y, (z, x))`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDDGeneratorsAssoc`). -/
 theorem reindex_boxTensorTypeDD_boxTensorTypeDA (hdA : IsUngradedDGAlgebra dA)
     (hdB : IsUngradedDGAlgebra dB) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hK : ∃ K, ∀ k, K ≤ k → P.coeff k = 0)

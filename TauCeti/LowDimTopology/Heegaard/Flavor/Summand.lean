@@ -11,123 +11,139 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.DirectSum.Component
 import TauCeti.Algebra.Module.GradedModule.Polynomial
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ε`-class summands of the flavor homologies and the bottoms of their towers
+# The $`\varepsilon`-class summands of the flavor homologies and the bottoms of their towers
 
-Let `H` be a Heegaard diagram, given by its region incidence data `TauCeti.HeegaardRegionSystem`,
-whose combinatorial minus differential squares to zero. Its generators fall into `ε`-classes
-(`TauCeti.HeegaardRegionSystem.EpsilonClass`), the classes of generators joined by domains; on an
-actual diagram these are the spin^c structures represented by generators. The differentials count
-domains, so they commute with the projection of a chain onto the generators of one class
-(`TauCeti.HeegaardRegionSystem.epsilonProjection`). This file passes the splitting of the complexes
-along `ε`-classes to the homologies `HF⁻`, `HF^∞` and `HF⁺`, and restricts the tower of
-`TauCeti.LowDimTopology.Heegaard.Flavor.Tower` to one class: for a rational homology sphere, the
-correction term `d(Y, s)` is the bottom of the tower in the summand of `s`, not in all of `HF⁺`.
+Let $`H` be a Heegaard diagram, given by its region incidence data
+{name}`TauCeti.HeegaardRegionSystem`, whose combinatorial minus differential squares to zero. Its
+generators fall into $`\varepsilon`-classes ({name}`TauCeti.HeegaardRegionSystem.EpsilonClass`), the
+classes of generators joined by domains; on an actual diagram these are the spin^c structures
+represented by generators. The differentials count domains, so they commute with the projection of a
+chain onto the generators of one class ({name}`TauCeti.HeegaardRegionSystem.epsilonProjection`).
+This file passes the splitting of the complexes along $`\varepsilon`-classes to the homologies
+$`HF^-`, $`HF^\infty` and $`HF^+`, and restricts the tower of
+{module}`TauCeti.LowDimTopology.Heegaard.Flavor.Tower` to one class: for a rational homology sphere,
+the correction term $`d(Y, s)` is the bottom of the tower in the summand of $`s`, not in all of
+$`HF^+`.
 
-* **Projections.** The projection onto the summand of a class `c` preserves `CF⁻`, so it induces a
-  projection of `CF⁺ = CF^∞ ⧸ CF⁻` (`TauCeti.HeegaardRegionSystem.plusEpsilonProjection`), and
-  these projections of `CF⁻`, `CF^∞` and `CF⁺` commute with the differentials. They induce
-  projections of `HF⁻`, `HF^∞` and `HF⁺` (`TauCeti.HeegaardRegionSystem.minusHomologyProjection`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyProjection`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyProjection`), compatible with `HF⁻ → HF^∞ → HF⁺`. The
-  projections of each homology are idempotent, pairwise orthogonal and add up to the identity, and
-  they preserve degrees for every Maslov grading.
-* **The summands.** The summands `HF⁻(c)`, `HF^∞(c)` and `HF⁺(c)` of `c` are the images of these
-  projections (`TauCeti.HeegaardRegionSystem.minusHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.plusHomologySummand`); each consists of the classes of the
-  cycles supported on `c`. Each homology is the internal direct sum of its summands
-  (`TauCeti.HeegaardRegionSystem.isInternal_minusHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.isInternal_infinityHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.isInternal_plusHomologySummand`). The structure of the image of
-  `HF^∞(c)` in `HF⁺(c)` as a sum of towers is in
-  `TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`. The laws of the projections and the
-  splittings all come from the general statements for orthogonal idempotent chain maps in
-  `TauCeti.Algebra.Homology.SquareZero`.
-* **The tower of one class.** The degrees of the nonzero homogeneous classes of `HF⁺(c)` in the
-  image of `HF^∞` form the set `IsMaslovGrading.epsilonTowerDegrees`. These sets exhaust the tower
-  degrees of `HF⁺` (`IsMaslovGrading.iUnion_epsilonTowerDegrees`). A nonempty one has a least
-  element, the bottom `IsMaslovGrading.epsilonTowerBottom` of the tower of `c`, from which the
-  degrees continue upwards in steps of two (`IsMaslovGrading.add_two_mem_epsilonTowerDegrees`). The
-  bottom of the tower of `HF⁺` is the least of these bottoms
-  (`IsMaslovGrading.towerBottom_le_epsilonTowerBottom`,
-  `IsMaslovGrading.exists_epsilonTowerBottom_eq_towerBottom`).
-* **Bounds and examples.** A nonzero class of `HF⁺(c)` of degree `q` has `q = gr(x) + 2 (k + 1)`
-  for a generator `x` of `c` and some `k : ℕ`. When the minus differential vanishes, the bottom of
-  the tower of `c` is therefore `gr(x₀) + 2` for a generator `x₀` of least grading in `c`
-  (`IsMaslovGrading.epsilonTowerBottom_eq_of_minusDifferential_eq_zero`), and the bottom of the
-  tower of `HF⁺` is `gr(x₀) + 2` for a generator `x₀` of least grading
-  (`IsMaslovGrading.towerBottom_eq_of_minusDifferential_eq_zero`). For the genus-one diagrams of
-  lens spaces, whose `ε`-classes have one generator each, this is in
-  `TauCeti.LowDimTopology.Heegaard.LensSpace.Tower`.
+* *Projections.* The projection onto the summand of a class $`c` preserves $`CF^-`, so it induces a
+  projection of $`CF^+ = CF^\infty / CF^-`
+  ({forward}`TauCeti.HeegaardRegionSystem.plusEpsilonProjection`), and these projections of $`CF^-`,
+  $`CF^\infty` and $`CF^+` commute with the differentials. They induce projections of $`HF^-`,
+  $`HF^\infty` and $`HF^+` ({forward}`TauCeti.HeegaardRegionSystem.minusHomologyProjection`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyProjection`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyProjection`), compatible with
+  $`HF^- \to HF^\infty \to HF^+`. The projections of each homology are idempotent, pairwise
+  orthogonal and add up to the identity, and they preserve degrees for every Maslov grading.
+* *The summands.* The summands $`HF^-(c)`, $`HF^\infty(c)` and $`HF^+(c)` of $`c` are the images of
+  these projections ({forward}`TauCeti.HeegaardRegionSystem.minusHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologySummand`); each consists of the classes of the
+  cycles supported on $`c`. Each homology is the internal direct sum of its summands
+  ({forward}`TauCeti.HeegaardRegionSystem.isInternal_minusHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.isInternal_infinityHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.isInternal_plusHomologySummand`). The structure of the
+  image of $`HF^\infty(c)` in $`HF^+(c)` as a sum of towers is in
+  {module -checked}`TauCeti.LowDimTopology.Heegaard.Flavor.EpsilonTower`. The laws of the
+  projections and the splittings all come from the general statements for orthogonal idempotent
+  chain maps in {module}`TauCeti.Algebra.Homology.SquareZero`.
+* *The tower of one class.* The degrees of the nonzero homogeneous classes of $`HF^+(c)` in the
+  image of $`HF^\infty` form the set
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees)}`IsMaslovGrading.epsilonTowerDegrees`.
+  These sets exhaust the tower degrees of $`HF^+`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.iUnion_epsilonTowerDegrees)}`IsMaslovGrading.iUnion_epsilonTowerDegrees`).
+  A nonempty one has a least element, the bottom
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom)}`IsMaslovGrading.epsilonTowerBottom`
+  of the tower of $`c`, from which the degrees continue upwards in steps of two
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.add_two_mem_epsilonTowerDegrees)}`IsMaslovGrading.add_two_mem_epsilonTowerDegrees`).
+  The bottom of the tower of $`HF^+` is the least of these bottoms
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_le_epsilonTowerBottom)}`IsMaslovGrading.towerBottom_le_epsilonTowerBottom`,
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_epsilonTowerBottom_eq_towerBottom)}`IsMaslovGrading.exists_epsilonTowerBottom_eq_towerBottom`).
+* *Bounds and examples.* A nonzero class of $`HF^+(c)` of degree $`q` has $`q = gr(x) + 2(k + 1)`
+  for a generator $`x` of $`c` and some $`k : \mathbb{N}`. When the minus differential vanishes, the
+  bottom of the tower of $`c` is therefore $`gr(x_0) + 2` for a generator $`x_0` of least grading in
+  $`c`
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_minusDifferential_eq_zero)}`IsMaslovGrading.epsilonTowerBottom_eq_of_minusDifferential_eq_zero`),
+  and the bottom of the tower of $`HF^+` is $`gr(x_0) + 2` for a generator $`x_0` of least grading
+  ({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_eq_of_minusDifferential_eq_zero)}`IsMaslovGrading.towerBottom_eq_of_minusDifferential_eq_zero`).
+  For the genus-one diagrams of lens spaces, whose $`\varepsilon`-classes have one generator each,
+  this is in {module -checked}`TauCeti.LowDimTopology.Heegaard.LensSpace.Tower`.
 
-A Maslov grading is determined only up to a constant on each `ε`-class, and shifting it shifts the
-bottom of every tower by that constant (`IsMaslovGrading.epsilonTowerBottom_add_const`), so the
-values here are relative; the absolute grading that normalizes them is not part of this file. The
-conventions for `CF⁺` are those of `TauCeti.LowDimTopology.Heegaard.Flavor.Tower`: the least degree
-of the tower of `c` in the convention of Ozsváth and Szabó is `epsilonTowerBottom - 2`. As there,
-the complexes count domains, and `∂⁻ ∘ ∂⁻ = 0` is a hypothesis.
+A Maslov grading is determined only up to a constant on each $`\varepsilon`-class, and shifting it
+shifts the bottom of every tower by that constant
+({forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_add_const)}`IsMaslovGrading.epsilonTowerBottom_add_const`),
+so the values here are relative; the absolute grading that normalizes them is not part of this file.
+The conventions for $`CF^+` are those of {module}`TauCeti.LowDimTopology.Heegaard.Flavor.Tower`: the
+least degree of the tower of $`c` in the convention of Ozsváth and Szabó is
+{forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom` minus $`2`. As there, the
+complexes count domains, and $`\partial^- \circ \partial^- = 0` is a hypothesis.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.plusEpsilonProjection`: the projection of `CF⁺` onto the summand
-  of a class.
-* `TauCeti.HeegaardRegionSystem.minusHomologyProjection`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyProjection`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyProjection`: the projections of `HF⁻`, `HF^∞` and
-  `HF⁺`.
-* `TauCeti.HeegaardRegionSystem.minusHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.plusHomologySummand`: the summands `HF⁻(c)`, `HF^∞(c)` and
-  `HF⁺(c)`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees`: the degrees of the tower in
-  `HF⁺(c)`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom`: the least of these degrees.
+* {forward}`TauCeti.HeegaardRegionSystem.plusEpsilonProjection`: the projection of $`CF^+` onto the
+  summand of a class.
+* {forward}`TauCeti.HeegaardRegionSystem.minusHomologyProjection`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyProjection`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyProjection`: the projections of $`HF^-`,
+  $`HF^\infty` and $`HF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologySummand`: the summands $`HF^-(c)`,
+  $`HF^\infty(c)` and $`HF^+(c)`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees`: the degrees of the
+  tower in $`HF^+(c)`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom`: the least of these
+  degrees.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isInternal_minusHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.isInternal_infinityHomologySummand`,
-  `TauCeti.HeegaardRegionSystem.isInternal_plusHomologySummand`: `HF⁻`, `HF^∞` and `HF⁺` are the
-  internal direct sums of their summands over the `ε`-classes.
-* `TauCeti.HeegaardRegionSystem.minusToInfinity_minusHomologyProjection`: the projections commute
-  with `HF⁻ → HF^∞`.
-* `TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyProjection`: the projections
-  commute with `HF^∞ → HF⁺`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyProjection`,
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_infinityHomologyProjection` and
-  `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_plusHomologyProjection`: the
-  projections of `HF⁻`, `HF^∞` and `HF⁺` preserve degrees.
-* `IsMaslovGrading.exists_minusToInfinity_eq_of_mem_infinityHomologyGrading_piece`,
-  `IsMaslovGrading.exists_infinityToPlus_eq_of_mem_plusHomologyGrading_piece` and
-  `IsMaslovGrading.exists_X_pow_smul_eq_of_mem_infinityHomologyGrading_piece`: a homogeneous
-  class of a summand coming from `HF⁻`, from `HF^∞`, or divided by `U ^ N` in `HF^∞` lifts to a
-  homogeneous class of the corresponding summand.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.iUnion_epsilonTowerDegrees`: the towers of the
-  classes make up the tower of `HF⁺`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff`: the tower of
-  `c` is nonempty exactly when the image of `HF^∞` meets `HF⁺(c)`.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.isLeast_epsilonTowerBottom`: the bottom of the
-  tower of `c` is its least degree.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_epsilonTowerDegrees_eq`:
-  the bottom of the tower of `c` depends only on its tower degrees.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_epsilonTowerBottom_eq_towerBottom`: the
-  bottom of the tower of `HF⁺` is the bottom of the tower of some class.
-* `TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_minusDifferential_eq_zero`
-  and `TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_eq_of_minusDifferential_eq_zero`:
-  the bottoms of the tower of a class and of `HF⁺` when the minus differential vanishes.
+* {forward}`TauCeti.HeegaardRegionSystem.isInternal_minusHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.isInternal_infinityHomologySummand`,
+  {forward}`TauCeti.HeegaardRegionSystem.isInternal_plusHomologySummand`: $`HF^-`, $`HF^\infty` and
+  $`HF^+` are the internal direct sums of their summands over the $`\varepsilon`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.minusToInfinity_minusHomologyProjection`: the projections
+  commute with $`HF^- \to HF^\infty`.
+* {forward}`TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyProjection`: the projections
+  commute with $`HF^\infty \to HF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_minusHomologyProjection`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_infinityHomologyProjection`
+  and {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isHomogeneous_plusHomologyProjection`:
+  the projections of $`HF^-`, $`HF^\infty` and $`HF^+` preserve degrees.
+* {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_minusToInfinity_eq_of_mem_infinityHomologyGrading_piece)}`IsMaslovGrading.exists_minusToInfinity_eq_of_mem_infinityHomologyGrading_piece`,
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_infinityToPlus_eq_of_mem_plusHomologyGrading_piece)}`IsMaslovGrading.exists_infinityToPlus_eq_of_mem_plusHomologyGrading_piece`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_X_pow_smul_eq_of_mem_infinityHomologyGrading_piece)}`IsMaslovGrading.exists_X_pow_smul_eq_of_mem_infinityHomologyGrading_piece`:
+  a homogeneous class of a summand coming from $`HF^-`, from $`HF^\infty`, or divided by $`U^N` in
+  $`HF^\infty` lifts to a homogeneous class of the corresponding summand.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.iUnion_epsilonTowerDegrees`: the towers of
+  the classes make up the tower of $`HF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerDegrees_nonempty_iff`: the
+  tower of $`c` is nonempty exactly when the image of $`HF^\infty` meets $`HF^+(c)`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.isLeast_epsilonTowerBottom`: the bottom of
+  the tower of $`c` is its least degree.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_epsilonTowerDegrees_eq`:
+  the bottom of the tower of $`c` depends only on its tower degrees.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.exists_epsilonTowerBottom_eq_towerBottom`:
+  the bottom of the tower of $`HF^+` is the bottom of the tower of some class.
+* {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom_eq_of_minusDifferential_eq_zero`
+  and
+  {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.towerBottom_eq_of_minusDifferential_eq_zero`:
+  the bottoms of the tower of a class and of $`HF^+` when the minus differential vanishes.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the splitting
-  `CF^∞(Y) = ⊕_s CF^∞(Y, s)` along spin^c structures, and its flavors).
+  $`CF^\infty(Y) = \bigoplus_s CF^\infty(Y, s)` along spin^c structures, and its flavors).
 * P. Ozsváth and Z. Szabó, *Absolutely graded Floer homologies and intersection forms for
-  four-manifolds with boundary*, Adv. Math. **173** (2003),
+  four-manifolds with boundary*, Adv. Math. *173* (2003),
   [arXiv:math/0110170](https://arxiv.org/abs/math/0110170), §4, Definition 4.1 (the correction
-  term `d(Y, s)` as the least grading of the image of `HF^∞(Y, s)` in `HF⁺(Y, s)`).
+  term $`d(Y, s)` as the least grading of the image of $`HF^\infty(Y, s)` in $`HF^+(Y, s)`).
 -/
 
 public section
@@ -145,7 +161,7 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section Chains
 
-/-- The projection of `CF^∞` onto the summand of an `ε`-class preserves `CF⁻`. -/
+/-- The projection of $`CF^\infty` onto the summand of an $`\varepsilon`-class preserves $`CF^-`. -/
 theorem epsilonProjection_mem_minusLattice {c : H.EpsilonClass}
     {v : H.Generator →₀ (ZMod 2)[T;T⁻¹]} (hv : v ∈ H.minusLattice (ZMod 2)) :
     H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c v ∈ H.minusLattice (ZMod 2) := by
@@ -156,7 +172,7 @@ theorem epsilonProjection_mem_minusLattice {c : H.EpsilonClass}
   · exact hv x
   · exact ⟨0, map_zero _⟩
 
-/-- The projection of `CF⁻` onto the summand of an `ε`-class preserves degrees. -/
+/-- The projection of $`CF^-` onto the summand of an $`\varepsilon`-class preserves degrees. -/
 theorem epsilonProjection_mem_minusGradedPiece {gr : H.Generator → ℚ} {c : H.EpsilonClass}
     {q : ℚ} {v : H.Generator →₀ (ZMod 2)[X]} (hv : v ∈ H.minusGradedPiece (ZMod 2) gr q) :
     H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c v ∈ H.minusGradedPiece (ZMod 2) gr q := by
@@ -167,7 +183,7 @@ theorem epsilonProjection_mem_minusGradedPiece {gr : H.Generator → ℚ} {c : H
   · exact hv x k hk
   · simp at hk
 
-/-- The projection of `CF^∞` onto the summand of an `ε`-class preserves degrees. -/
+/-- The projection of $`CF^\infty` onto the summand of an $`\varepsilon`-class preserves degrees. -/
 theorem epsilonProjection_mem_infinityGradedPiece {gr : H.Generator → ℚ} {c : H.EpsilonClass}
     {q : ℚ} {v : H.Generator →₀ (ZMod 2)[T;T⁻¹]} (hv : v ∈ H.infinityGradedPiece (ZMod 2) gr q) :
     H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c v ∈ H.infinityGradedPiece (ZMod 2) gr q := by
@@ -179,8 +195,8 @@ theorem epsilonProjection_mem_infinityGradedPiece {gr : H.Generator → ℚ} {c 
   · simp at hk
 
 variable (H) in
-/-- The projection of `CF⁺ = CF^∞ ⧸ CF⁻` onto the summand of the `ε`-class `c`, induced by that of
-`CF^∞`. -/
+/-- The projection of $`CF^+ = CF^\infty / CF^-` onto the summand of the $`\varepsilon`-class
+{lean}`c`, induced by that of $`CF^\infty`. -/
 noncomputable def plusEpsilonProjection (c : H.EpsilonClass) :
     ((H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) →ₗ[(ZMod 2)[X]]
       (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2) :=
@@ -188,14 +204,14 @@ noncomputable def plusEpsilonProjection (c : H.EpsilonClass) :
     (H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c)
     fun _ hv => epsilonProjection_mem_minusLattice hv
 
-/-- The projection of `CF⁺` sends the class of a chain to the class of its projection. -/
+/-- The projection of $`CF^+` sends the class of a chain to the class of its projection. -/
 @[simp]
 theorem plusEpsilonProjection_mk (c : H.EpsilonClass) (v : H.Generator →₀ (ZMod 2)[T;T⁻¹]) :
     H.plusEpsilonProjection c (Submodule.Quotient.mk v) =
       Submodule.Quotient.mk (H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c v) :=
   Submodule.mapQ_apply _ _ _ v
 
-/-- The projections of `CF⁺` are idempotent. -/
+/-- The projections of $`CF^+` are idempotent. -/
 @[simp]
 theorem plusEpsilonProjection_plusEpsilonProjection (c : H.EpsilonClass)
     (w : (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) :
@@ -203,7 +219,7 @@ theorem plusEpsilonProjection_plusEpsilonProjection (c : H.EpsilonClass)
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ w
   rw [plusEpsilonProjection_mk, plusEpsilonProjection_mk, epsilonProjection_epsilonProjection]
 
-/-- The projections of `CF⁺` onto the summands of distinct classes are orthogonal. -/
+/-- The projections of $`CF^+` onto the summands of distinct classes are orthogonal. -/
 theorem plusEpsilonProjection_plusEpsilonProjection_of_ne {c d : H.EpsilonClass} (h : c ≠ d)
     (w : (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) :
     H.plusEpsilonProjection c (H.plusEpsilonProjection d w) = 0 := by
@@ -211,7 +227,7 @@ theorem plusEpsilonProjection_plusEpsilonProjection_of_ne {c d : H.EpsilonClass}
   rw [plusEpsilonProjection_mk, plusEpsilonProjection_mk,
     epsilonProjection_epsilonProjection_of_ne h, Submodule.Quotient.mk_zero]
 
-/-- The projections of `CF⁺` add up to the identity. -/
+/-- The projections of $`CF^+` add up to the identity. -/
 theorem sum_plusEpsilonProjection [Fintype H.EpsilonClass]
     (w : (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) :
     ∑ c, H.plusEpsilonProjection c w = w := by
@@ -219,13 +235,13 @@ theorem sum_plusEpsilonProjection [Fintype H.EpsilonClass]
   simp_rw [plusEpsilonProjection_mk, ← Submodule.mkQ_apply, ← map_sum,
     sum_epsilonProjection (S := (ZMod 2)[X])]
 
-/-- The projections of `CF⁺` add up to the identity map. -/
+/-- The projections of $`CF^+` add up to the identity map. -/
 theorem sum_plusEpsilonProjection_eq_id [Fintype H.EpsilonClass] :
     ∑ c, H.plusEpsilonProjection c = LinearMap.id :=
   LinearMap.ext fun w => (LinearMap.sum_apply _ _ w).trans (sum_plusEpsilonProjection w)
 
-/-- The inclusion `CF⁻ → CF^∞` commutes with the projections onto the summand of an
-`ε`-class. -/
+/-- The inclusion $`CF^- \to CF^\infty` commutes with the projections onto the summand of an
+$`\varepsilon`-class. -/
 theorem mapRange_epsilonProjection (c : H.EpsilonClass) (v : H.Generator →₀ (ZMod 2)[X]) :
     Finsupp.mapRange.linearMap (Algebra.linearMap (ZMod 2)[X] (ZMod 2)[T;T⁻¹])
         (H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c v) =
@@ -241,15 +257,15 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
 
 section Differentials
 
-/-- The projection of `CF⁻` onto the summand of an `ε`-class commutes with the minus
+/-- The projection of $`CF^-` onto the summand of an $`\varepsilon`-class commutes with the minus
 differential. -/
 theorem epsilonProjection_comp_minusDifferential (c : H.EpsilonClass) :
     H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c ∘ₗ H.minusDifferential χ =
       H.minusDifferential χ ∘ₗ H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c :=
   LinearMap.ext fun v => by simp [minusDifferential_filter]
 
-/-- The projection of `CF^∞` onto the summand of an `ε`-class commutes with the infinity
-differential. -/
+/-- The projection of $`CF^\infty` onto the summand of an $`\varepsilon`-class commutes with the
+infinity differential. -/
 theorem epsilonProjection_comp_infinityDifferential (c : H.EpsilonClass) :
     H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c ∘ₗ
         (H.infinityDifferential χ).restrictScalars (ZMod 2)[X] =
@@ -257,7 +273,7 @@ theorem epsilonProjection_comp_infinityDifferential (c : H.EpsilonClass) :
         H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c :=
   LinearMap.ext fun v => by simp [infinityDifferential_filter]
 
-/-- The projection of `CF⁺` onto the summand of an `ε`-class commutes with the plus
+/-- The projection of $`CF^+` onto the summand of an $`\varepsilon`-class commutes with the plus
 differential. -/
 theorem plusEpsilonProjection_comp_plusDifferential (c : H.EpsilonClass) :
     H.plusEpsilonProjection c ∘ₗ H.plusDifferential χ =
@@ -272,8 +288,8 @@ section Homology
 
 variable (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
 
-/-- The projection of `HF^∞` onto the summand of the `ε`-class `c`, induced by the projection of
-`CF^∞`. -/
+/-- The projection of $`HF^\infty` onto the summand of the $`\varepsilon`-class {lean}`c`, induced
+by the projection of $`CF^\infty`. -/
 noncomputable def infinityHomologyProjection (c : H.EpsilonClass) :
     H.infinityHomology χ hd →ₗ[(ZMod 2)[X]] H.infinityHomology χ hd :=
   LinearMap.homologyMap (H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c)
@@ -281,14 +297,14 @@ noncomputable def infinityHomologyProjection (c : H.EpsilonClass) :
     (restrictScalars_infinityDifferential_comp_self_eq_zero hd)
     (epsilonProjection_comp_infinityDifferential c)
 
-/-- The projection of `HF⁺` onto the summand of the `ε`-class `c`, induced by the projection of
-`CF⁺`. -/
+/-- The projection of $`HF^+` onto the summand of the $`\varepsilon`-class {lean}`c`, induced by the
+projection of $`CF^+`. -/
 noncomputable def plusHomologyProjection (c : H.EpsilonClass) :
     H.plusHomology χ hd →ₗ[(ZMod 2)[X]] H.plusHomology χ hd :=
   LinearMap.homologyMap (H.plusEpsilonProjection c) (plusDifferential_comp_self_eq_zero hd)
     (plusDifferential_comp_self_eq_zero hd) (plusEpsilonProjection_comp_plusDifferential c)
 
-/-- The projection of `HF^∞` sends the class of a cycle to the class of its projection. -/
+/-- The projection of $`HF^\infty` sends the class of a cycle to the class of its projection. -/
 @[simp]
 theorem infinityHomologyProjection_mk (c : H.EpsilonClass)
     (z : LinearMap.ker ((H.infinityDifferential χ).restrictScalars (ZMod 2)[X])) :
@@ -298,8 +314,8 @@ theorem infinityHomologyProjection_mk (c : H.EpsilonClass)
           z.property⟩ :=
   LinearMap.homologyMap_mk _ _ _ _ z
 
-/-- The projection of `HF^∞` sends the class of a cycle to the class of its projection, stated on
-`LinearMap.homologyπ`. -/
+/-- The projection of $`HF^\infty` sends the class of a cycle to the class of its projection, stated
+on {name}`LinearMap.homologyπ`. -/
 theorem infinityHomologyProjection_homologyπ (c : H.EpsilonClass)
     (z : LinearMap.ker ((H.infinityDifferential χ).restrictScalars (ZMod 2)[X])) :
     H.infinityHomologyProjection hd c (((H.infinityDifferential χ).restrictScalars
@@ -310,7 +326,7 @@ theorem infinityHomologyProjection_homologyπ (c : H.EpsilonClass)
           (epsilonProjection_comp_infinityDifferential c) z.property⟩ :=
   LinearMap.homologyMap_homologyπ _ _ _ _ z.property
 
-/-- The projection of `HF⁺` sends the class of a cycle to the class of its projection. -/
+/-- The projection of $`HF^+` sends the class of a cycle to the class of its projection. -/
 @[simp]
 theorem plusHomologyProjection_mk (c : H.EpsilonClass) (z : LinearMap.ker (H.plusDifferential χ)) :
     H.plusHomologyProjection hd c (Submodule.Quotient.mk z) =
@@ -318,8 +334,8 @@ theorem plusHomologyProjection_mk (c : H.EpsilonClass) (z : LinearMap.ker (H.plu
         (plusEpsilonProjection_comp_plusDifferential c) z.property⟩ :=
   LinearMap.homologyMap_mk _ _ _ _ z
 
-/-- The projection of `HF⁺` sends the class of a cycle to the class of its projection, stated on
-`LinearMap.homologyπ`. -/
+/-- The projection of $`HF^+` sends the class of a cycle to the class of its projection, stated on
+{name}`LinearMap.homologyπ`. -/
 theorem plusHomologyProjection_homologyπ (c : H.EpsilonClass)
     (z : LinearMap.ker (H.plusDifferential χ)) :
     H.plusHomologyProjection hd c ((H.plusDifferential χ).homologyπ
@@ -329,7 +345,7 @@ theorem plusHomologyProjection_homologyπ (c : H.EpsilonClass)
           (plusEpsilonProjection_comp_plusDifferential c) z.property⟩ :=
   LinearMap.homologyMap_homologyπ _ _ _ _ z.property
 
-/-- **The projections commute with `HF^∞ → HF⁺`.** -/
+/-- *The projections commute with $`HF^\infty \to HF^+`.* -/
 theorem infinityToPlus_infinityHomologyProjection (c : H.EpsilonClass)
     (b : H.infinityHomology χ hd) :
     H.infinityToPlus hd (H.infinityHomologyProjection hd c b) =
@@ -339,7 +355,7 @@ theorem infinityToPlus_infinityHomologyProjection (c : H.EpsilonClass)
     plusHomologyProjection_mk]
   exact congrArg _ (Subtype.ext (plusEpsilonProjection_mk c _).symm)
 
-/-- The projections of `HF⁺` are idempotent. -/
+/-- The projections of $`HF^+` are idempotent. -/
 @[simp]
 theorem plusHomologyProjection_plusHomologyProjection (c : H.EpsilonClass)
     (y : H.plusHomology χ hd) :
@@ -348,28 +364,28 @@ theorem plusHomologyProjection_plusHomologyProjection (c : H.EpsilonClass)
   LinearMap.homologyMap_homologyMap_of_comp_eq
     (LinearMap.ext (plusEpsilonProjection_plusEpsilonProjection c)) y
 
-/-- The projections of `HF⁺` onto the summands of distinct classes are orthogonal. -/
+/-- The projections of $`HF^+` onto the summands of distinct classes are orthogonal. -/
 theorem plusHomologyProjection_plusHomologyProjection_of_ne {c d : H.EpsilonClass} (h : c ≠ d)
     (y : H.plusHomology χ hd) :
     H.plusHomologyProjection hd c (H.plusHomologyProjection hd d y) = 0 :=
   LinearMap.homologyMap_homologyMap_of_comp_eq_zero
     (LinearMap.ext (plusEpsilonProjection_plusEpsilonProjection_of_ne h)) y
 
-/-- The projections of `HF⁺` add up to the identity. -/
+/-- The projections of $`HF^+` add up to the identity. -/
 theorem sum_plusHomologyProjection [Fintype H.EpsilonClass] (y : H.plusHomology χ hd) :
     ∑ c, H.plusHomologyProjection hd c y = y :=
   LinearMap.sum_homologyMap_apply_of_sum_eq_id (p := H.plusEpsilonProjection)
     (hp := plusEpsilonProjection_comp_plusDifferential) _
     sum_plusEpsilonProjection_eq_id y
 
-/-- The projection of `HF⁻` onto the summand of the `ε`-class `c`, induced by the projection of
-`CF⁻`. -/
+/-- The projection of $`HF^-` onto the summand of the $`\varepsilon`-class {lean}`c`, induced by the
+projection of $`CF^-`. -/
 noncomputable def minusHomologyProjection (c : H.EpsilonClass) :
     H.minusHomology χ hd →ₗ[(ZMod 2)[X]] H.minusHomology χ hd :=
   LinearMap.homologyMap (H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c) hd hd
     (epsilonProjection_comp_minusDifferential c)
 
-/-- The projection of `HF⁻` sends the class of a cycle to the class of its projection. -/
+/-- The projection of $`HF^-` sends the class of a cycle to the class of its projection. -/
 @[simp]
 theorem minusHomologyProjection_mk (c : H.EpsilonClass)
     (z : LinearMap.ker (H.minusDifferential χ)) :
@@ -379,8 +395,8 @@ theorem minusHomologyProjection_mk (c : H.EpsilonClass)
           z.property⟩ :=
   LinearMap.homologyMap_mk _ _ _ _ z
 
-/-- The projection of `HF⁻` sends the class of a cycle to the class of its projection, stated on
-`LinearMap.homologyπ`. -/
+/-- The projection of $`HF^-` sends the class of a cycle to the class of its projection, stated on
+{name}`LinearMap.homologyπ`. -/
 theorem minusHomologyProjection_homologyπ (c : H.EpsilonClass)
     (z : LinearMap.ker (H.minusDifferential χ)) :
     H.minusHomologyProjection hd c ((H.minusDifferential χ).homologyπ hd z) =
@@ -389,7 +405,7 @@ theorem minusHomologyProjection_homologyπ (c : H.EpsilonClass)
           (epsilonProjection_comp_minusDifferential c) z.property⟩ :=
   LinearMap.homologyMap_homologyπ _ _ _ _ z.property
 
-/-- The projections of `HF⁻` are idempotent. -/
+/-- The projections of $`HF^-` are idempotent. -/
 @[simp]
 theorem minusHomologyProjection_minusHomologyProjection (c : H.EpsilonClass)
     (a : H.minusHomology χ hd) :
@@ -398,14 +414,14 @@ theorem minusHomologyProjection_minusHomologyProjection (c : H.EpsilonClass)
   LinearMap.homologyMap_homologyMap_of_comp_eq
     (LinearMap.ext (epsilonProjection_epsilonProjection c)) a
 
-/-- The projections of `HF⁻` onto the summands of distinct classes are orthogonal. -/
+/-- The projections of $`HF^-` onto the summands of distinct classes are orthogonal. -/
 theorem minusHomologyProjection_minusHomologyProjection_of_ne {c d : H.EpsilonClass} (h : c ≠ d)
     (a : H.minusHomology χ hd) :
     H.minusHomologyProjection hd c (H.minusHomologyProjection hd d a) = 0 :=
   LinearMap.homologyMap_homologyMap_of_comp_eq_zero
     (LinearMap.ext (epsilonProjection_epsilonProjection_of_ne h)) a
 
-/-- The projections of `HF⁻` add up to the identity. -/
+/-- The projections of $`HF^-` add up to the identity. -/
 theorem sum_minusHomologyProjection [Fintype H.EpsilonClass] (a : H.minusHomology χ hd) :
     ∑ c, H.minusHomologyProjection hd c a = a :=
   LinearMap.sum_homologyMap_apply_of_sum_eq_id
@@ -413,7 +429,7 @@ theorem sum_minusHomologyProjection [Fintype H.EpsilonClass] (a : H.minusHomolog
     (hp := epsilonProjection_comp_minusDifferential) _
     sum_epsilonProjection_eq_id a
 
-/-- The projections of `HF^∞` are idempotent. -/
+/-- The projections of $`HF^\infty` are idempotent. -/
 @[simp]
 theorem infinityHomologyProjection_infinityHomologyProjection (c : H.EpsilonClass)
     (b : H.infinityHomology χ hd) :
@@ -422,14 +438,14 @@ theorem infinityHomologyProjection_infinityHomologyProjection (c : H.EpsilonClas
   LinearMap.homologyMap_homologyMap_of_comp_eq
     (LinearMap.ext (epsilonProjection_epsilonProjection c)) b
 
-/-- The projections of `HF^∞` onto the summands of distinct classes are orthogonal. -/
+/-- The projections of $`HF^\infty` onto the summands of distinct classes are orthogonal. -/
 theorem infinityHomologyProjection_infinityHomologyProjection_of_ne {c d : H.EpsilonClass}
     (h : c ≠ d) (b : H.infinityHomology χ hd) :
     H.infinityHomologyProjection hd c (H.infinityHomologyProjection hd d b) = 0 :=
   LinearMap.homologyMap_homologyMap_of_comp_eq_zero
     (LinearMap.ext (epsilonProjection_epsilonProjection_of_ne h)) b
 
-/-- The projections of `HF^∞` add up to the identity. -/
+/-- The projections of $`HF^\infty` add up to the identity. -/
 theorem sum_infinityHomologyProjection [Fintype H.EpsilonClass] (b : H.infinityHomology χ hd) :
     ∑ c, H.infinityHomologyProjection hd c b = b :=
   LinearMap.sum_homologyMap_apply_of_sum_eq_id
@@ -437,7 +453,7 @@ theorem sum_infinityHomologyProjection [Fintype H.EpsilonClass] (b : H.infinityH
     (hp := epsilonProjection_comp_infinityDifferential) _
     sum_epsilonProjection_eq_id b
 
-/-- **The projections commute with `HF⁻ → HF^∞`.** -/
+/-- *The projections commute with $`HF^- \to HF^\infty`.* -/
 theorem minusToInfinity_minusHomologyProjection (c : H.EpsilonClass) (a : H.minusHomology χ hd) :
     H.minusToInfinity hd (H.minusHomologyProjection hd c a) =
       H.infinityHomologyProjection hd c (H.minusToInfinity hd a) := by
@@ -446,48 +462,50 @@ theorem minusToInfinity_minusHomologyProjection (c : H.EpsilonClass) (a : H.minu
     infinityHomologyProjection_mk]
   exact congrArg _ (Subtype.ext (mapRange_epsilonProjection c _))
 
-/-- The **summand `HF⁻(c)` of `HF⁻`** of the `ε`-class `c`: the image of the projection onto it,
-which consists of the classes of the cycles of `CF⁻` supported on `c`. For an actual diagram whose
-domain counts agree with the holomorphic differential and the spin^c structure `s` of `c`, it is
-`HF⁻(Y, s)`. -/
+/-- The *summand $`HF^-(c)` of $`HF^-`* of the $`\varepsilon`-class {lean}`c`: the image of the
+projection onto it, which consists of the classes of the cycles of $`CF^-` supported on {lean}`c`.
+For an actual diagram whose domain counts agree with the holomorphic differential and the spin^c
+structure $`s` of {lean}`c`, it is $`HF^-(Y, s)`. -/
 noncomputable def minusHomologySummand (c : H.EpsilonClass) :
     Submodule (ZMod 2)[X] (H.minusHomology χ hd) :=
   LinearMap.range (H.minusHomologyProjection hd c)
 
-/-- The **summand `HF^∞(c)` of `HF^∞`** of the `ε`-class `c`: the image of the projection onto
-it, which consists of the classes of the cycles of `CF^∞` supported on `c`. -/
+/-- The *summand $`HF^\infty(c)` of $`HF^\infty`* of the $`\varepsilon`-class {lean}`c`: the image
+of the projection onto it, which consists of the classes of the cycles of $`CF^\infty` supported on
+{lean}`c`. -/
 noncomputable def infinityHomologySummand (c : H.EpsilonClass) :
     Submodule (ZMod 2)[X] (H.infinityHomology χ hd) :=
   LinearMap.range (H.infinityHomologyProjection hd c)
 
-/-- The projection of `HF⁻` onto the summand of `c` lands in `HF⁻(c)`. -/
+/-- The projection of $`HF^-` onto the summand of {lean}`c` lands in $`HF^-(c)`. -/
 theorem minusHomologyProjection_mem_minusHomologySummand (c : H.EpsilonClass)
     (a : H.minusHomology χ hd) : H.minusHomologyProjection hd c a ∈ H.minusHomologySummand hd c :=
   LinearMap.mem_range_self _ a
 
-/-- The projection of `HF^∞` onto the summand of `c` lands in `HF^∞(c)`. -/
+/-- The projection of $`HF^\infty` onto the summand of {lean}`c` lands in $`HF^\infty(c)`. -/
 theorem infinityHomologyProjection_mem_infinityHomologySummand (c : H.EpsilonClass)
     (b : H.infinityHomology χ hd) :
     H.infinityHomologyProjection hd c b ∈ H.infinityHomologySummand hd c :=
   LinearMap.mem_range_self _ b
 
 variable {hd} in
-/-- A class lies in the summand `HF⁻(c)` exactly when the projection onto it fixes the class. -/
+/-- A class lies in the summand $`HF^-(c)` exactly when the projection onto it fixes the class. -/
 theorem mem_minusHomologySummand_iff {c : H.EpsilonClass} {a : H.minusHomology χ hd} :
     a ∈ H.minusHomologySummand hd c ↔ H.minusHomologyProjection hd c a = a :=
   ⟨by rintro ⟨a, rfl⟩; exact minusHomologyProjection_minusHomologyProjection hd c a,
     fun h => ⟨a, h⟩⟩
 
 variable {hd} in
-/-- A class lies in the summand `HF^∞(c)` exactly when the projection onto it fixes the class. -/
+/-- A class lies in the summand $`HF^\infty(c)` exactly when the projection onto it fixes the class.
+-/
 theorem mem_infinityHomologySummand_iff {c : H.EpsilonClass} {b : H.infinityHomology χ hd} :
     b ∈ H.infinityHomologySummand hd c ↔ H.infinityHomologyProjection hd c b = b :=
   ⟨by rintro ⟨b, rfl⟩; exact infinityHomologyProjection_infinityHomologyProjection hd c b,
     fun h => ⟨b, h⟩⟩
 
 variable {hd} in
-/-- A class lies in the summand `HF⁻(c)` exactly when it is the class of a cycle of `CF⁻`
-supported on `c`. -/
+/-- A class lies in the summand $`HF^-(c)` exactly when it is the class of a cycle of $`CF^-`
+supported on {lean}`c`. -/
 theorem mem_minusHomologySummand_iff_exists {c : H.EpsilonClass} {a : H.minusHomology χ hd} :
     a ∈ H.minusHomologySummand hd c ↔ ∃ z : LinearMap.ker (H.minusDifferential χ),
       H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c z = z ∧
@@ -496,7 +514,7 @@ theorem mem_minusHomologySummand_iff_exists {c : H.EpsilonClass} {a : H.minusHom
     (LinearMap.ext (epsilonProjection_epsilonProjection c))
 
 variable {hd} in
-/-- The class of a cycle of `CF⁻` supported on `c` lies in the summand `HF⁻(c)`. -/
+/-- The class of a cycle of $`CF^-` supported on {lean}`c` lies in the summand $`HF^-(c)`. -/
 theorem homologyπ_mem_minusHomologySummand {c : H.EpsilonClass}
     {z : LinearMap.ker (H.minusDifferential χ)}
     (hz : H.epsilonProjection (ZMod 2)[X] (ZMod 2)[X] c z = z) :
@@ -504,8 +522,8 @@ theorem homologyπ_mem_minusHomologySummand {c : H.EpsilonClass}
   mem_minusHomologySummand_iff_exists.mpr ⟨z, hz, rfl⟩
 
 variable {hd} in
-/-- A class lies in the summand `HF^∞(c)` exactly when it is the class of a cycle of `CF^∞`
-supported on `c`. -/
+/-- A class lies in the summand $`HF^\infty(c)` exactly when it is the class of a cycle of
+$`CF^\infty` supported on {lean}`c`. -/
 theorem mem_infinityHomologySummand_iff_exists {c : H.EpsilonClass}
     {b : H.infinityHomology χ hd} :
     b ∈ H.infinityHomologySummand hd c ↔
@@ -517,7 +535,8 @@ theorem mem_infinityHomologySummand_iff_exists {c : H.EpsilonClass}
     (LinearMap.ext (epsilonProjection_epsilonProjection c))
 
 variable {hd} in
-/-- The class of a cycle of `CF^∞` supported on `c` lies in the summand `HF^∞(c)`. -/
+/-- The class of a cycle of $`CF^\infty` supported on {lean}`c` lies in the summand $`HF^\infty(c)`.
+-/
 theorem homologyπ_mem_infinityHomologySummand {c : H.EpsilonClass}
     {z : LinearMap.ker ((H.infinityDifferential χ).restrictScalars (ZMod 2)[X])}
     (hz : H.epsilonProjection (ZMod 2)[X] (ZMod 2)[T;T⁻¹] c z = z) :
@@ -526,8 +545,8 @@ theorem homologyπ_mem_infinityHomologySummand {c : H.EpsilonClass}
       H.infinityHomologySummand hd c :=
   mem_infinityHomologySummand_iff_exists.mpr ⟨z, hz, rfl⟩
 
-/-- **The splitting of `HF⁻` along `ε`-classes.** `HF⁻` is the internal direct sum of its summands
-over the `ε`-classes. -/
+/-- *The splitting of $`HF^-` along $`\varepsilon`-classes.* $`HF^-` is the internal direct sum of
+its summands over the $`\varepsilon`-classes. -/
 theorem isInternal_minusHomologySummand : DirectSum.IsInternal (H.minusHomologySummand hd) := by
   have := Fintype.ofFinite H.EpsilonClass
   exact LinearMap.isInternal_range_homologyMap Finset.univ
@@ -535,8 +554,8 @@ theorem isInternal_minusHomologySummand : DirectSum.IsInternal (H.minusHomologyS
     (fun _ _ h => LinearMap.ext (epsilonProjection_epsilonProjection_of_ne h))
     sum_epsilonProjection_eq_id
 
-/-- **The splitting of `HF^∞` along `ε`-classes.** `HF^∞` is the internal direct sum of its
-summands over the `ε`-classes. -/
+/-- *The splitting of $`HF^\infty` along $`\varepsilon`-classes.* $`HF^\infty` is the internal
+direct sum of its summands over the $`\varepsilon`-classes. -/
 theorem isInternal_infinityHomologySummand :
     DirectSum.IsInternal (H.infinityHomologySummand hd) := by
   have := Fintype.ofFinite H.EpsilonClass
@@ -545,25 +564,25 @@ theorem isInternal_infinityHomologySummand :
     (fun _ _ h => LinearMap.ext (epsilonProjection_epsilonProjection_of_ne h))
     sum_epsilonProjection_eq_id
 
-/-- The **summand `HF⁺(c)` of `HF⁺`** of the `ε`-class `c`: the image of the projection onto it,
-which consists of the classes of the cycles of `CF⁺` supported on `c`. For an actual diagram whose
-domain counts agree with the holomorphic differential (see
-`TauCeti.LowDimTopology.Heegaard.Flavor.Homology`) and the spin^c structure `s` of `c`, it is
-`HF⁺(Y, s)`. -/
+/-- The *summand $`HF^+(c)` of $`HF^+`* of the $`\varepsilon`-class {lean}`c`: the image of the
+projection onto it, which consists of the classes of the cycles of $`CF^+` supported on {lean}`c`.
+For an actual diagram whose domain counts agree with the holomorphic differential (see
+{module}`TauCeti.LowDimTopology.Heegaard.Flavor.Homology`) and the spin^c structure $`s` of
+{lean}`c`, it is $`HF^+(Y, s)`. -/
 noncomputable def plusHomologySummand (c : H.EpsilonClass) :
     Submodule (ZMod 2)[X] (H.plusHomology χ hd) :=
   LinearMap.range (H.plusHomologyProjection hd c)
 
 variable {hd}
 
-/-- A class lies in the summand of `c` exactly when the projection onto it fixes the class. -/
+/-- A class lies in the summand of {lean}`c` exactly when the projection onto it fixes the class. -/
 theorem mem_plusHomologySummand_iff {c : H.EpsilonClass} {y : H.plusHomology χ hd} :
     y ∈ H.plusHomologySummand hd c ↔ H.plusHomologyProjection hd c y = y :=
   ⟨by rintro ⟨y, rfl⟩; exact plusHomologyProjection_plusHomologyProjection hd c y,
     fun h => ⟨y, h⟩⟩
 
-/-- A class lies in the summand of `c` exactly when it is the class of a cycle of `CF⁺` supported
-on `c`. -/
+/-- A class lies in the summand of {lean}`c` exactly when it is the class of a cycle of $`CF^+`
+supported on {lean}`c`. -/
 theorem mem_plusHomologySummand_iff_exists {c : H.EpsilonClass} {y : H.plusHomology χ hd} :
     y ∈ H.plusHomologySummand hd c ↔ ∃ z : LinearMap.ker (H.plusDifferential χ),
       H.plusEpsilonProjection c z = z ∧
@@ -571,7 +590,7 @@ theorem mem_plusHomologySummand_iff_exists {c : H.EpsilonClass} {y : H.plusHomol
   LinearMap.mem_range_homologyMap_iff_exists
     (LinearMap.ext (plusEpsilonProjection_plusEpsilonProjection c))
 
-/-- The class of a cycle of `CF⁺` supported on `c` lies in the summand of `c`. -/
+/-- The class of a cycle of $`CF^+` supported on {lean}`c` lies in the summand of {lean}`c`. -/
 theorem homologyπ_mem_plusHomologySummand {c : H.EpsilonClass}
     {z : LinearMap.ker (H.plusDifferential χ)} (hz : H.plusEpsilonProjection c z = z) :
     (H.plusDifferential χ).homologyπ (plusDifferential_comp_self_eq_zero hd) z ∈
@@ -579,9 +598,9 @@ theorem homologyπ_mem_plusHomologySummand {c : H.EpsilonClass}
   mem_plusHomologySummand_iff_exists.mpr ⟨z, hz, rfl⟩
 
 variable (hd) in
-/-- **The splitting of `HF⁺` along `ε`-classes.** `HF⁺` is the internal direct sum of its summands
-over the `ε`-classes, as the projections onto them are orthogonal idempotents adding up to the
-identity. -/
+/-- *The splitting of $`HF^+` along $`\varepsilon`-classes.* $`HF^+` is the internal direct sum of
+its summands over the $`\varepsilon`-classes, as the projections onto them are orthogonal
+idempotents adding up to the identity. -/
 theorem isInternal_plusHomologySummand : DirectSum.IsInternal (H.plusHomologySummand hd) := by
   have := Fintype.ofFinite H.EpsilonClass
   exact LinearMap.isInternal_range_homologyMap Finset.univ
@@ -597,8 +616,8 @@ variable {gr : H.Generator → ℚ} {hd : H.minusDifferential χ ∘ₗ H.minusD
 
 section Grading
 
-/-- **The projections of `HF⁺` preserve degrees**: the projection of `CF^∞` onto the summand of a
-class preserves degrees. -/
+/-- *The projections of $`HF^+` preserve degrees*: the projection of $`CF^\infty` onto the summand
+of a class preserves degrees. -/
 theorem isHomogeneous_plusHomologyProjection (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) :
     LinearMap.IsHomogeneous (H.plusHomologyProjection hd c) (h.plusHomologyGrading hd).piece
       (h.plusHomologyGrading hd).piece 0 :=
@@ -610,7 +629,7 @@ theorem isHomogeneous_plusHomologyProjection (h : H.IsMaslovGrading χ gr) (c : 
     rw [Subtype.coe_mk, ← hvw, plusEpsilonProjection_mk]
     exact mk_mem_plusGrading_piece (epsilonProjection_mem_infinityGradedPiece hv)
 
-/-- **The projections of `HF⁻` preserve degrees**: the projection of `CF⁻` onto the summand of a
+/-- *The projections of $`HF^-` preserve degrees*: the projection of $`CF^-` onto the summand of a
 class preserves degrees. -/
 theorem isHomogeneous_minusHomologyProjection (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) :
     LinearMap.IsHomogeneous (H.minusHomologyProjection hd c) (h.minusHomologyGrading hd).piece
@@ -621,8 +640,8 @@ theorem isHomogeneous_minusHomologyProjection (h : H.IsMaslovGrading χ gr) (c :
     exact h.mem_minusHomologyGrading_piece_iff.mpr
       ⟨_, epsilonProjection_mem_minusGradedPiece hz, rfl⟩
 
-/-- **The projections of `HF^∞` preserve degrees**: the projection of `CF^∞` onto the summand of
-a class preserves degrees. -/
+/-- *The projections of $`HF^\infty` preserve degrees*: the projection of $`CF^\infty` onto the
+summand of a class preserves degrees. -/
 theorem isHomogeneous_infinityHomologyProjection (h : H.IsMaslovGrading χ gr)
     (c : H.EpsilonClass) :
     LinearMap.IsHomogeneous (H.infinityHomologyProjection hd c)
@@ -633,9 +652,9 @@ theorem isHomogeneous_infinityHomologyProjection (h : H.IsMaslovGrading χ gr)
     exact h.mem_infinityHomologyGrading_piece_iff.mpr
       ⟨_, epsilonProjection_mem_infinityGradedPiece hz, rfl⟩
 
-/-- **Lifting a homogeneous class of `HF^∞(c)` to `HF⁻(c)`.** A class of `HF^∞(c)` of degree `q`
-coming from `HF⁻` is the image of a class of `HF⁻(c)` of degree `q`: the projection onto `c` of the
-component of degree `q` of any preimage. -/
+/-- *Lifting a homogeneous class of $`HF^\infty(c)` to $`HF^-(c)`.* A class of $`HF^\infty(c)` of
+degree {lean}`q` coming from $`HF^-` is the image of a class of $`HF^-(c)` of degree {lean}`q`: the
+projection onto {lean}`c` of the component of degree {lean}`q` of any preimage. -/
 theorem exists_minusToInfinity_eq_of_mem_infinityHomologyGrading_piece
     (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {q : ℚ} {b : H.infinityHomology χ hd}
     (hb : b ∈ (h.infinityHomologyGrading hd).piece q) (hbc : b ∈ H.infinityHomologySummand hd c)
@@ -647,9 +666,9 @@ theorem exists_minusToInfinity_eq_of_mem_infinityHomologyGrading_piece
     (LinearMap.ext (minusToInfinity_minusHomologyProjection hd c)) (by rwa [add_zero]) hbr
     (mem_infinityHomologySummand_iff.mp hbc)
 
-/-- **Lifting a homogeneous class of `HF⁺(c)` to `HF^∞(c)`.** A class of `HF⁺(c)` of degree `q` in
-the image of `HF^∞` is the image of a class of `HF^∞(c)` of degree `q`: the projection onto `c` of
-the component of degree `q` of any preimage. -/
+/-- *Lifting a homogeneous class of $`HF^+(c)` to $`HF^\infty(c)`.* A class of $`HF^+(c)` of degree
+{lean}`q` in the image of $`HF^\infty` is the image of a class of $`HF^\infty(c)` of degree
+{lean}`q`: the projection onto {lean}`c` of the component of degree {lean}`q` of any preimage. -/
 theorem exists_infinityToPlus_eq_of_mem_plusHomologyGrading_piece
     (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {q : ℚ} {y : H.plusHomology χ hd}
     (hy : y ∈ (h.plusHomologyGrading hd).piece q)
@@ -661,9 +680,10 @@ theorem exists_infinityToPlus_eq_of_mem_plusHomologyGrading_piece
     (LinearMap.ext (infinityToPlus_infinityHomologyProjection hd c)) (by rwa [add_zero]) hyr
     (mem_plusHomologySummand_iff.mp hyc)
 
-/-- **Dividing a homogeneous class of `HF^∞(c)` by `U ^ N`.** A class of `HF^∞(c)` of degree `q` is
-`U ^ N` times a class of `HF^∞(c)` of degree `q + 2 N`: `U ^ N` acts bijectively on `HF^∞`, lowers
-degrees by `2 N` and commutes with the projection onto `c`. -/
+/-- *Dividing a homogeneous class of $`HF^\infty(c)` by $`U^N`.* A class of $`HF^\infty(c)` of
+degree {lean}`q` is $`U^N` times a class of $`HF^\infty(c)` of degree {lean}`q + 2 * N`: $`U^N` acts
+bijectively on $`HF^\infty`, lowers degrees by {lean}`2 * N` and commutes with the projection onto
+{lean}`c`. -/
 theorem exists_X_pow_smul_eq_of_mem_infinityHomologyGrading_piece
     (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {q : ℚ} {b : H.infinityHomology χ hd}
     (hb : b ∈ (h.infinityHomologyGrading hd).piece q) (hbc : b ∈ H.infinityHomologySummand hd c)
@@ -681,16 +701,17 @@ theorem exists_X_pow_smul_eq_of_mem_infinityHomologyGrading_piece
     (by convert hb using 2; rw [nsmul_eq_mul]; ring)
     ((X_pow_smul_infinityHomology_bijective hd N).2 b) (mem_infinityHomologySummand_iff.mp hbc)
 
-/-- The summands of `HF⁺` are homogeneous submodules. -/
+/-- The summands of $`HF^+` are homogeneous submodules. -/
 theorem isHomogeneous_plusHomologySummand (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) :
     DirectSum.SetLike.IsHomogeneous (h.plusHomologyGrading hd).piece
       (H.plusHomologySummand hd c) :=
   (h.isHomogeneous_plusHomologyProjection c).isHomogeneous_range
 
-/-- **The degrees of `HF⁺(c)` are bounded below by the generators of `c`.** A nonzero class of the
-summand of `c` of degree `q` has `q = gr(x) + 2 (k + 1)` for a generator `x` of `c` and some
-`k : ℕ`: it is the class of the projection onto `c` of a chain of `CF^∞` of degree `q`, which is
-not in `CF⁻` and so has a nonzero term `U ^ j x` with `j < 0` and `x` in `c`. -/
+/-- *The degrees of $`HF^+(c)` are bounded below by the generators of {lean}`c`.* A nonzero class of
+the summand of {lean}`c` of degree {lean}`q` has $`q = gr(x) + 2(k + 1)` for a generator $`x` of
+{lean}`c` and some $`k : \mathbb{N}`: it is the class of the projection onto {lean}`c` of a chain of
+$`CF^\infty` of degree {lean}`q`, which is not in $`CF^-` and so has a nonzero term $`U^j x` with
+$`j < 0` and $`x` in {lean}`c`. -/
 theorem exists_eq_add_two_mul_of_mem_plusHomologySummand (h : H.IsMaslovGrading χ gr)
     {c : H.EpsilonClass} {q : ℚ} {y : H.plusHomology χ hd}
     (hy : y ∈ (h.plusHomologyGrading hd).piece q) (hyc : y ∈ H.plusHomologySummand hd c)
@@ -717,27 +738,28 @@ end Grading
 section Tower
 
 variable (hd) in
-/-- The **degrees of the tower of the `ε`-class `c`**: the degrees `q` of the nonzero homogeneous
-classes of the summand `HF⁺(c)` which lie in the image of `HF^∞ → HF⁺`. -/
+/-- The *degrees of the tower of the $`\varepsilon`-class {lean}`c`*: the degrees $`q` of the
+nonzero homogeneous classes of the summand $`HF^+(c)` which lie in the image of
+$`HF^\infty \to HF^+`. -/
 def epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) : Set ℚ :=
   {q | ∃ y ∈ (h.plusHomologyGrading hd).piece q,
     y ∈ LinearMap.range (H.infinityToPlus hd) ∧ y ∈ H.plusHomologySummand hd c ∧ y ≠ 0}
 
-/-- A degree `q` is a tower degree of `c` exactly when some nonzero class of `HF⁺(c)` of degree
-`q` lies in the image of `HF^∞`. -/
+/-- A degree {lean}`q` is a tower degree of {lean}`c` exactly when some nonzero class of $`HF^+(c)`
+of degree {lean}`q` lies in the image of $`HF^\infty`. -/
 theorem mem_epsilonTowerDegrees_iff (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {q : ℚ} :
     q ∈ h.epsilonTowerDegrees hd c ↔ ∃ y ∈ (h.plusHomologyGrading hd).piece q,
       y ∈ LinearMap.range (H.infinityToPlus hd) ∧ y ∈ H.plusHomologySummand hd c ∧ y ≠ 0 :=
   Iff.rfl
 
-/-- The tower degrees of a class are tower degrees of `HF⁺`. -/
+/-- The tower degrees of a class are tower degrees of $`HF^+`. -/
 theorem epsilonTowerDegrees_subset_towerDegrees (h : H.IsMaslovGrading χ gr)
     (c : H.EpsilonClass) : h.epsilonTowerDegrees hd c ⊆ h.towerDegrees hd :=
   fun _ ⟨y, hyq, hy, _, hy0⟩ => h.mem_towerDegrees_iff.mpr ⟨y, hyq, hy, hy0⟩
 
-/-- **The towers of the `ε`-classes make up the tower of `HF⁺`.** A nonzero homogeneous class in
-the image of `HF^∞` has a nonzero projection onto some summand, which is homogeneous of the same
-degree and again in the image of `HF^∞`. -/
+/-- *The towers of the $`\varepsilon`-classes make up the tower of $`HF^+`.* A nonzero homogeneous
+class in the image of $`HF^\infty` has a nonzero projection onto some summand, which is homogeneous
+of the same degree and again in the image of $`HF^\infty`. -/
 theorem iUnion_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) :
     ⋃ c, h.epsilonTowerDegrees hd c = h.towerDegrees hd := by
   have := Fintype.ofFinite H.EpsilonClass
@@ -753,9 +775,9 @@ theorem iUnion_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) :
     ⟨_, rfl⟩, hc⟩
   simpa using (h.isHomogeneous_plusHomologyProjection c).map_mem hyq
 
-/-- The tower degrees of `c` are nonempty exactly when the image of `HF^∞` meets `HF⁺(c)`: the
-intersection is a homogeneous submodule, so a nonzero element of it has a nonzero homogeneous
-component in it. -/
+/-- The tower degrees of {lean}`c` are nonempty exactly when the image of $`HF^\infty` meets
+$`HF^+(c)`: the intersection is a homogeneous submodule, so a nonzero element of it has a nonzero
+homogeneous component in it. -/
 theorem epsilonTowerDegrees_nonempty_iff (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) :
     (h.epsilonTowerDegrees hd c).Nonempty ↔
       LinearMap.range (H.infinityToPlus hd) ⊓ H.plusHomologySummand hd c ≠ ⊥ := by
@@ -773,55 +795,55 @@ theorem epsilonTowerDegrees_nonempty_iff (h : H.IsMaslovGrading χ gr) (c : H.Ep
     DirectSum.SetLike.IsHomogeneous.exists_mem_notMem_of_not_subset hhom hsub
   exact ⟨q, y, hyq, hy, hyc, by simpa using hy0⟩
 
-/-- **A nonempty set of tower degrees of a class has a least element.** -/
+/-- *A nonempty set of tower degrees of a class has a least element.* -/
 theorem exists_isLeast_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     (hne : (h.epsilonTowerDegrees hd c).Nonempty) : ∃ q, IsLeast (h.epsilonTowerDegrees hd c) q :=
   h.exists_isLeast_of_subset_towerDegrees (h.epsilonTowerDegrees_subset_towerDegrees c) hne
 
 variable (hd) in
-/-- The **bottom of the tower of the `ε`-class `c`**: the least degree of a nonzero homogeneous
-class of `HF⁺(c)` in the image of `HF^∞ → HF⁺` (`isLeast_epsilonTowerBottom`). When there is no
-such class, the value is `0`.
+/-- The *bottom of the tower of the $`\varepsilon`-class {lean}`c`*: the least degree of a nonzero
+homogeneous class of $`HF^+(c)` in the image of $`HF^\infty \to HF^+`
+({forward}`isLeast_epsilonTowerBottom`). When there is no such class, the value is $`0`.
 
-For a rational homology sphere and the spin^c structure `s` of `c`, on a diagram whose domain
-counts agree with the holomorphic differential, the correction term `d(Y, s)` of Ozsváth and Szabó
-is `epsilonTowerBottom - 2` for the absolute grading; that normalization is not part of this
-definition. -/
+For a rational homology sphere and the spin^c structure $`s` of {lean}`c`, on a diagram whose domain
+counts agree with the holomorphic differential, the correction term $`d(Y, s)` of Ozsváth and Szabó
+is {forward}`TauCeti.HeegaardRegionSystem.IsMaslovGrading.epsilonTowerBottom` minus $`2` for the
+absolute grading; that normalization is not part of this definition. -/
 noncomputable def epsilonTowerBottom (h : H.IsMaslovGrading χ gr) (c : H.EpsilonClass) : ℚ :=
   open Classical in
   if hne : (h.epsilonTowerDegrees hd c).Nonempty then
     (h.exists_isLeast_epsilonTowerDegrees hne).choose
   else 0
 
-/-- **The bottom of the tower of `c` is its least tower degree**, when the image of `HF^∞` meets
-`HF⁺(c)`. -/
+/-- *The bottom of the tower of {lean}`c` is its least tower degree*, when the image of $`HF^\infty`
+meets $`HF^+(c)`. -/
 theorem isLeast_epsilonTowerBottom (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     (hne : (h.epsilonTowerDegrees hd c).Nonempty) :
     IsLeast (h.epsilonTowerDegrees hd c) (h.epsilonTowerBottom hd c) := by
   rw [epsilonTowerBottom, dite_eq_left hne]
   exact (h.exists_isLeast_epsilonTowerDegrees hne).choose_spec
 
-/-- The bottom of the tower of `c` is at most every tower degree of `c`. -/
+/-- The bottom of the tower of {lean}`c` is at most every tower degree of {lean}`c`. -/
 theorem epsilonTowerBottom_le (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass} {q : ℚ}
     (hq : q ∈ h.epsilonTowerDegrees hd c) : h.epsilonTowerBottom hd c ≤ q :=
   (h.isLeast_epsilonTowerBottom ⟨q, hq⟩).2 hq
 
-/-- The bottom of the tower of `c` is its least tower degree, whenever there is one. -/
+/-- The bottom of the tower of {lean}`c` is its least tower degree, whenever there is one. -/
 theorem epsilonTowerBottom_eq_of_isLeast (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     {q : ℚ} (hq : IsLeast (h.epsilonTowerDegrees hd c) q) : h.epsilonTowerBottom hd c = q :=
   (h.isLeast_epsilonTowerBottom ⟨q, hq.1⟩).unique hq
 
-/-- If the image of `HF^∞` does not meet `HF⁺(c)`, the bottom of the tower of `c` is `0` by
-convention. -/
+/-- If the image of $`HF^\infty` does not meet $`HF^+(c)`, the bottom of the tower of {lean}`c` is
+$`0` by convention. -/
 theorem epsilonTowerBottom_eq_zero_of_inf_eq_bot (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     (h0 : LinearMap.range (H.infinityToPlus hd) ⊓ H.plusHomologySummand hd c = ⊥) :
     h.epsilonTowerBottom hd c = 0 := by
   rw [epsilonTowerBottom,
     dite_eq_right (by rw [h.epsilonTowerDegrees_nonempty_iff, not_not]; exact h0)]
 
-/-- **The bottom of the tower of an `ε`-class depends only on its tower degrees**: two classes of
-Maslov gradings, possibly of different diagrams, with the same tower degrees have the same bottom of
-the tower. -/
+/-- *The bottom of the tower of an $`\varepsilon`-class depends only on its tower degrees*: two
+classes of Maslov gradings, possibly of different diagrams, with the same tower degrees have the
+same bottom of the tower. -/
 theorem epsilonTowerBottom_eq_of_epsilonTowerDegrees_eq {n' : ℕ} {Point' Region' Basepoint' : Type*}
     {H' : HeegaardRegionSystem n' Point' Region' Basepoint'} [Fintype Point'] [DecidableEq Region']
     [Fintype Region'] [Fintype Basepoint'] [DecidableEq H'.EpsilonClass] {χ' : Region' → ℤ}
@@ -833,14 +855,14 @@ theorem epsilonTowerBottom_eq_of_epsilonTowerDegrees_eq {n' : ℕ} {Point' Regio
   · exact (h'.epsilonTowerBottom_eq_of_isLeast (e ▸ h.isLeast_epsilonTowerBottom hne)).symm
   · rw [epsilonTowerBottom, epsilonTowerBottom, dite_eq_right hne, dite_eq_right (e ▸ hne)]
 
-/-- The bottom of the tower of `HF⁺` is at most the bottom of the tower of each class. -/
+/-- The bottom of the tower of $`HF^+` is at most the bottom of the tower of each class. -/
 theorem towerBottom_le_epsilonTowerBottom (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     (hne : (h.epsilonTowerDegrees hd c).Nonempty) :
     h.towerBottom hd ≤ h.epsilonTowerBottom hd c :=
   h.towerBottom_le <|
     h.epsilonTowerDegrees_subset_towerDegrees c (h.isLeast_epsilonTowerBottom hne).1
 
-/-- **The bottom of the tower of `HF⁺` is the least of the bottoms of the classes**: it is the
+/-- *The bottom of the tower of $`HF^+` is the least of the bottoms of the classes*: it is the
 bottom of the tower of some class. -/
 theorem exists_epsilonTowerBottom_eq_towerBottom (h : H.IsMaslovGrading χ gr)
     (hne : (h.towerDegrees hd).Nonempty) :
@@ -850,8 +872,8 @@ theorem exists_epsilonTowerBottom_eq_towerBottom (h : H.IsMaslovGrading χ gr)
   exact ⟨c, ⟨_, hc⟩, h.epsilonTowerBottom_eq_of_isLeast
     ⟨hc, fun q hq => hl.2 (h.epsilonTowerDegrees_subset_towerDegrees c hq)⟩⟩
 
-/-- **The tower degrees of a class go up in steps of two**: if `q` is a tower degree of `c`, so is
-`q + 2`. -/
+/-- *The tower degrees of a class go up in steps of two*: if {lean}`q` is a tower degree of
+{lean}`c`, so is $`q + 2`. -/
 theorem add_two_mem_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) {c : H.EpsilonClass}
     {q : ℚ} (hq : q ∈ h.epsilonTowerDegrees hd c) : q + 2 ∈ h.epsilonTowerDegrees hd c := by
   obtain ⟨y, hyq, ⟨b, rfl⟩, hyc, hy0⟩ := hq
@@ -868,7 +890,7 @@ theorem add_two_mem_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr) {c : H.Eps
       ⟨_, (infinityToPlus_infinityHomologyProjection hd c b').symm⟩, fun h0 => hy0 ?_⟩
   rw [← h.X_smul_decompose_add_two hyq hb'', h0, smul_zero]
 
-/-- The tower of `c` contains every degree `epsilonTowerBottom + 2 k`. -/
+/-- The tower of {lean}`c` contains every degree {lean}`h.epsilonTowerBottom hd c + 2 * k`. -/
 theorem epsilonTowerBottom_add_two_mul_mem_epsilonTowerDegrees (h : H.IsMaslovGrading χ gr)
     {c : H.EpsilonClass} (hne : (h.epsilonTowerDegrees hd c).Nonempty) (k : ℕ) :
     h.epsilonTowerBottom hd c + 2 * k ∈ h.epsilonTowerDegrees hd c := by
@@ -876,15 +898,15 @@ theorem epsilonTowerBottom_add_two_mul_mem_epsilonTowerDegrees (h : H.IsMaslovGr
     Set.MapsTo.iterate (fun _ => h.add_two_mem_epsilonTowerDegrees) k
       (h.isLeast_epsilonTowerBottom hne).1
 
-/-- **Shifting the grading by `a` shifts the tower degrees of each class by `a`.** -/
+/-- *Shifting the grading by {lean}`a` shifts the tower degrees of each class by {lean}`a`.* -/
 theorem mem_epsilonTowerDegrees_add_const_iff (h : H.IsMaslovGrading χ gr) (a : ℚ)
     {c : H.EpsilonClass} {q : ℚ} :
     q ∈ (h.add_const a).epsilonTowerDegrees hd c ↔ q - a ∈ h.epsilonTowerDegrees hd c := by
   rw [mem_epsilonTowerDegrees_iff, mem_epsilonTowerDegrees_iff, plusHomologyGrading_add_const,
     InternalGrading.shift_piece, ← sub_eq_add_neg]
 
-/-- **Shifting the grading by `a` shifts the bottom of the tower of each class by `a`**, when the
-image of `HF^∞` meets its summand. -/
+/-- *Shifting the grading by {lean}`a` shifts the bottom of the tower of each class by {lean}`a`*,
+when the image of $`HF^\infty` meets its summand. -/
 theorem epsilonTowerBottom_add_const (h : H.IsMaslovGrading χ gr) (a : ℚ) {c : H.EpsilonClass}
     (hne : (h.epsilonTowerDegrees hd c).Nonempty) :
     (h.add_const a).epsilonTowerBottom hd c = h.epsilonTowerBottom hd c + a := by
@@ -895,10 +917,11 @@ theorem epsilonTowerBottom_add_const (h : H.IsMaslovGrading χ gr) (a : ℚ) {c 
   · have := hl.2 ((h.mem_epsilonTowerDegrees_add_const_iff a).mp hq)
     linarith
 
-/-- **The tower of a class when the minus differential vanishes** starts at `gr(x₀) + 2`, for a
-generator `x₀` of least grading in the class. Every chain of `CF⁺` is then a cycle coming from
-`CF^∞`, and the class of `U⁻¹ x₀` is a nonzero class of degree `gr(x₀) + 2` in the summand `HF⁺(c)`
-of the class `c` of `x₀`, the least possible degree of a nonzero class of this summand. -/
+/-- *The tower of a class when the minus differential vanishes* starts at $`gr(x_0) + 2`, for a
+generator {lean}`x₀` of least grading in the class. Every chain of $`CF^+` is then a cycle coming
+from $`CF^\infty`, and the class of $`U^{-1} x_0` is a nonzero class of degree $`gr(x_0) + 2` in the
+summand $`HF^+(c)` of the class $`c` of {lean}`x₀`, the least possible degree of a nonzero class of
+this summand. -/
 theorem isLeast_epsilonTowerDegrees_of_minusDifferential_eq_zero (h : H.IsMaslovGrading χ gr)
     (h₀ : H.minusDifferential χ = 0) {x₀ : H.Generator}
     (hx₀ : ∀ x, H.epsilonClass x = H.epsilonClass x₀ → gr x₀ ≤ gr x) :
@@ -932,8 +955,8 @@ theorem isLeast_epsilonTowerDegrees_of_minusDifferential_eq_zero (h : H.IsMaslov
     have : (0 : ℚ) ≤ k := k.cast_nonneg
     linarith
 
-/-- **The bottom of the tower of a class when the minus differential vanishes** is `gr(x₀) + 2`,
-for a generator `x₀` of least grading in the class. -/
+/-- *The bottom of the tower of a class when the minus differential vanishes* is $`gr(x_0) + 2`,
+for a generator {lean}`x₀` of least grading in the class. -/
 theorem epsilonTowerBottom_eq_of_minusDifferential_eq_zero (h : H.IsMaslovGrading χ gr)
     (h₀ : H.minusDifferential χ = 0) {x₀ : H.Generator}
     (hx₀ : ∀ x, H.epsilonClass x = H.epsilonClass x₀ → gr x₀ ≤ gr x) :
@@ -942,9 +965,9 @@ theorem epsilonTowerBottom_eq_of_minusDifferential_eq_zero (h : H.IsMaslovGradin
     h.isLeast_epsilonTowerDegrees_of_minusDifferential_eq_zero h₀ hx₀
 
 omit [DecidableEq H.EpsilonClass] in
-/-- **The bottom of the tower when the minus differential vanishes** is `gr(x₀) + 2`, for a
-generator `x₀` of least grading: this degree is the bottom of the tower of the class of `x₀`, and
-no nonzero class of `HF⁺` has a smaller degree. -/
+/-- *The bottom of the tower when the minus differential vanishes* is $`gr(x_0) + 2`, for a
+generator {lean}`x₀` of least grading: this degree is the bottom of the tower of the class of
+{lean}`x₀`, and no nonzero class of $`HF^+` has a smaller degree. -/
 theorem towerBottom_eq_of_minusDifferential_eq_zero (h : H.IsMaslovGrading χ gr)
     (h₀ : H.minusDifferential χ = 0) {x₀ : H.Generator} (hx₀ : ∀ x, gr x₀ ≤ gr x) :
     h.towerBottom hd = gr x₀ + 2 := by

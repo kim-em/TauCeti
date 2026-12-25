@@ -7,80 +7,95 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Box.TypeDA
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of `P ⊠ Q` in its first factor
+# Homotopy invariance of $`P \boxtimes Q` in its first factor
 
-For type `DA` bimodules `^B P_A`, `^B P'_A` and `^A Q_C` over a ring of characteristic two, the
-operations of `P` and `P'` vanishing from some arity on, a homomorphism `f : P → P'`
-(`TauCeti.TypeDAHom`) induces a homomorphism `f ⊠ Q` from the box tensor product `P ⊠ Q` to
-`P' ⊠ Q` (`TauCeti.TypeDAStructure.boxTypeDA`), and a homotopy between `f` and `g` induces a
-homotopy between `f ⊠ Q` and `g ⊠ Q`. Boxing with `Q` respects sums, identities and composites, so
-a homotopy equivalence from `P` to `P'` induces one from `P ⊠ Q` to `P' ⊠ Q`: the box tensor
-product of type `DA` bimodules is invariant under homotopy equivalences of its first factor.
+For type $`DA` bimodules $`{}^B P_A`, $`{}^B P'_A` and $`{}^A Q_C` over a ring of characteristic
+two, the operations of $`P` and $`P'` vanishing from some arity on, a homomorphism $`f : P \to P'`
+({name}`TauCeti.TypeDAHom`) induces a homomorphism $`f \boxtimes Q` from the box tensor product
+$`P \boxtimes Q` to $`P' \boxtimes Q` ({name}`TauCeti.TypeDAStructure.boxTypeDA`), and a homotopy
+between $`f` and $`g` induces a homotopy between $`f \boxtimes Q` and $`g \boxtimes Q`. Boxing with
+$`Q` respects sums, identities and composites, so a homotopy equivalence from $`P` to $`P'` induces
+one from $`P \boxtimes Q` to $`P' \boxtimes Q`: the box tensor product of type $`DA` bimodules is
+invariant under homotopy equivalences of its first factor.
 
-* **The homomorphism `f ⊠ Q`** (`TauCeti.TypeDAHom.boxTypeDA`). The mapping cone of `f`
-  (`TauCeti.TypeDAHom.cone`) is the type `DA` bimodule on `Y ⊕ Y'` with the coefficient matrices
-  `fromBlocks δₙ fₙ 0 δ'ₙ`. Its box tensor product with `Q`, on the generators `(Y ⊕ Y') × Z`, has
-  in its diagonal blocks the coefficients of `P ⊠ Q` and `P' ⊠ Q`, since along a path of generators
-  of `Q` the operations of the cone only see the blocks of their own generators. Its corner is
-  `f ⊠ Q`, and the structure relations of `cone f ⊠ Q` say in the corner that `f ⊠ Q` is a
-  homomorphism (`TauCeti.TypeDAHom.ofCorner`). Read through
-  `TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`, the coefficient of `f ⊠ Q` from `(y, z)` to
-  `(y', z')` is the sum, over the cuts of `c₁, …, cₙ` into consecutive, possibly empty, blocks
-  and the paths of generators of `Q` from `z` to `z'` along them, of the coefficients of `f` from
-  `y` to `y'` on the coefficients of `Q` on the blocks
-  (`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`): the formula for `P ⊠ Q` with `f` in place of the
-  operations of `P`.
-* **Sums and the identity.** By this formula, `(f + g) ⊠ Q = f ⊠ Q + g ⊠ Q`
-  (`TauCeti.TypeDAHom.boxTypeDA_add`), and `id ⊠ Q` is the identity of `P ⊠ Q`
-  (`TauCeti.TypeDAHom.boxTypeDA_id`): the identity has only a coefficient of length zero, the
-  diagonal matrix of the idempotents, which sees only the empty cut and the constant path.
-* **Homotopies.** A homotopy `H` between `f` and `g` is the homomorphism `(id, h)` from `P` to the
-  mapping cone of `f + g` (`TauCeti.TypeDAHom.Homotopy.toConeHom`). Boxing it with `Q` gives a
-  homomorphism from `P ⊠ Q` to `cone (f + g) ⊠ Q`, whose columns are `id ⊠ Q`, the identity, and a
-  family `H ⊠ Q`. The relation of this homomorphism in its second block of columns
-  (`TauCeti.TypeDAStructure.morphismDifferential_apply_inr`) reads `∂(H ⊠ Q) + (f + g) ⊠ Q = 0`, so
-  `H ⊠ Q` is a homotopy between `f ⊠ Q` and `g ⊠ Q` (`TauCeti.TypeDAHom.Homotopy.boxTypeDA`). Its
+* *The homomorphism $`f \boxtimes Q`* ({forward}`TauCeti.TypeDAHom.boxTypeDA`). The mapping cone of
+  $`f` ({name}`TauCeti.TypeDAHom.cone`) is the type $`DA` bimodule on $`Y \oplus Y'` with the
+  coefficient matrices $`\operatorname{fromBlocks}(\delta_n, f_n, 0, \delta'_n)`. Its box tensor
+  product with $`Q`, on the generators $`(Y \oplus Y') \times Z`, has in its diagonal blocks the
+  coefficients of $`P \boxtimes Q` and $`P' \boxtimes Q`, since along a path of generators of $`Q`
+  the operations of the cone only see the blocks of their own generators. Its corner is
+  $`f \boxtimes Q`, and the structure relations of $`\operatorname{cone}(f) \boxtimes Q` say in the
+  corner that $`f \boxtimes Q` is a homomorphism ({name}`TauCeti.TypeDAHom.ofCorner`). Read through
+  {name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum`, the coefficient of $`f \boxtimes Q` from
+  $`(y, z)` to $`(y', z')` is the sum, over the cuts of $`c_1, \ldots, c_n` into consecutive,
+  possibly empty, blocks and the paths of generators of $`Q` from $`z` to $`z'` along them, of the
+  coefficients of $`f` from $`y` to $`y'` on the coefficients of $`Q` on the blocks
+  ({forward}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`): the formula for $`P \boxtimes Q` with $`f`
+  in place of the operations of $`P`.
+* *Sums and the identity.* By this formula, $`(f + g) \boxtimes Q = f \boxtimes Q + g \boxtimes Q`
+  ({forward}`TauCeti.TypeDAHom.boxTypeDA_add`), and $`id \boxtimes Q` is the identity of
+  $`P \boxtimes Q` ({forward}`TauCeti.TypeDAHom.boxTypeDA_id`): the identity has only a coefficient
+  of length zero, the diagonal matrix of the idempotents, which sees only the empty cut and the
+  constant path.
+* *Homotopies.* A homotopy $`H` between $`f` and $`g` is the homomorphism $`(\operatorname{id}, h)`
+  from $`P` to the mapping cone of $`f + g` ({name}`TauCeti.TypeDAHom.Homotopy.toConeHom`). Boxing
+  it with $`Q` gives a homomorphism from $`P \boxtimes Q` to
+  $`\operatorname{cone}(f + g) \boxtimes Q`, whose columns are $`id \boxtimes Q`, the identity, and
+  a family $`H \boxtimes Q`. The relation of this homomorphism in its second block of columns
+  ({name}`TauCeti.TypeDAStructure.morphismDifferential_apply_inr`) reads
+  $`\partial(H \boxtimes Q) + (f + g) \boxtimes Q = 0`, so $`H \boxtimes Q` is a homotopy between
+  $`f \boxtimes Q` and $`g \boxtimes Q` ({forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA`). Its
   coefficients are given by the same formula with the coefficients of the homotopy
-  (`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`).
-* **Composites.** For `f : P → P'` and `g : P' → P''`, the family `fromBlocks (g ∘ f) 0 0 g` is a
-  homomorphism from the mapping cone of `f` to that of the identity of `P''`
-  (`TauCeti.TypeDAHom.compConeHom`): in its corner, the composite of `f` with `g` cancels that of
-  `g ∘ f` with the identity. Its box tensor product with `Q` is a homomorphism whose blocks are
-  `(g ∘ f) ⊠ Q`, `g ⊠ Q` and zero, between box tensor products of mapping cones whose corners are
-  `f ⊠ Q` and `id ⊠ Q`. Its relation in the corner
-  (`TauCeti.TypeDAStructure.morphismDifferential_apply_inl_inr_of_corner_eq_zero`) is
-  `(g ⊠ Q) ∘ (f ⊠ Q) + ((g ∘ f) ⊠ Q) ∘ id = 0`, so `(g ∘ f) ⊠ Q = (g ⊠ Q) ∘ (f ⊠ Q)`
-  (`TauCeti.TypeDAHom.boxTypeDA_comp`).
-* **Homotopy invariance.** For a homotopy `H` between `g ∘ f` and the identity of `P`, the homotopy
-  `H ⊠ Q` is then one between `(g ⊠ Q) ∘ (f ⊠ Q)` and the identity of `P ⊠ Q`
-  (`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTypeDA_eq_comp_add_id`).
+  ({forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`).
+* *Composites.* For $`f : P \to P'` and $`g : P' \to P''`, the family
+  $`\operatorname{fromBlocks}(g \circ f, 0, 0, g)` is a homomorphism from the mapping cone of $`f`
+  to that of the identity of $`P''` ({name}`TauCeti.TypeDAHom.compConeHom`): in its corner, the
+  composite of $`f` with $`g` cancels that of $`g \circ f` with the identity. Its box tensor product
+  with $`Q` is a homomorphism whose blocks are $`(g \circ f) \boxtimes Q`, $`g \boxtimes Q` and
+  zero, between box tensor products of mapping cones whose corners are $`f \boxtimes Q` and
+  $`id \boxtimes Q`. Its relation in the corner
+  ({name}`TauCeti.TypeDAStructure.morphismDifferential_apply_inl_inr_of_corner_eq_zero`) is
+  $`(g \boxtimes Q) \circ (f \boxtimes Q) + ((g \circ f) \boxtimes Q) \circ id = 0`, so
+  $`(g \circ f) \boxtimes Q = (g \boxtimes Q) \circ (f \boxtimes Q)`
+  ({forward}`TauCeti.TypeDAHom.boxTypeDA_comp`).
+* *Homotopy invariance.* For a homotopy $`H` between $`g \circ f` and the identity of $`P`, the
+  homotopy $`H \boxtimes Q` is then one between $`(g \boxtimes Q) \circ (f \boxtimes Q)` and the
+  identity of $`P \boxtimes Q`
+  ({forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTypeDA_eq_comp_add_id`).
 
 All the statements require the coefficients of the homomorphisms and homotopies to vanish from some
-arity on, as the operations of `P` and `P'` do, so that the sums over cuts are finite.
+arity on, as the operations of $`P` and $`P'` do, so that the sums over cuts are finite.
 
 ## Main definitions
 
-* `TauCeti.TypeDAHom.boxTypeDA`: the homomorphism `f ⊠ Q` from `P ⊠ Q` to `P' ⊠ Q`.
-* `TauCeti.TypeDAHom.Homotopy.boxTypeDA`: the homotopy `H ⊠ Q` between `f ⊠ Q` and `g ⊠ Q`.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA`: the homomorphism $`f \boxtimes Q` from $`P \boxtimes Q` to
+  $`P' \boxtimes Q`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA`: the homotopy $`H \boxtimes Q` between
+  $`f \boxtimes Q` and $`g \boxtimes Q`.
 
 ## Main results
 
-* `TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum` and
-  `TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`: the coefficients of `f ⊠ Q` and `H ⊠ Q`
-  as sums over cuts and paths.
-* `TauCeti.TypeDAHom.boxTypeDA_add`: `(f + g) ⊠ Q = f ⊠ Q + g ⊠ Q`.
-* `TauCeti.TypeDAHom.boxTypeDA_id`: `id ⊠ Q = id`.
-* `TauCeti.TypeDAHom.boxTypeDA_comp`: `(g ∘ f) ⊠ Q = (g ⊠ Q) ∘ (f ⊠ Q)`.
-* `TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTypeDA_eq_comp_add_id`: homotopy invariance
-  of `P ⊠ Q` in `P`.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`: the coefficients of $`f \boxtimes Q`
+  and $`H \boxtimes Q` as sums over cuts and paths.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA_add`:
+  $`(f + g) \boxtimes Q = f \boxtimes Q + g \boxtimes Q`.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA_id`: $`id \boxtimes Q = id`.
+* {forward}`TauCeti.TypeDAHom.boxTypeDA_comp`:
+  $`(g \circ f) \boxtimes Q = (g \boxtimes Q) \circ (f \boxtimes Q)`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTypeDA_eq_comp_add_id`: homotopy
+  invariance of $`P \boxtimes Q` in $`P`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `DA` bimodules and the morphisms and homotopies they induce).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type $`DA` bimodules and the morphisms and homotopies they induce).
 -/
 
 public section
@@ -105,7 +120,8 @@ section ConeBlocks
 variable (f : TypeDAHom P P') {K : ℕ} (hK : ∀ k, K ≤ k → f.cone.coeff k = 0)
 include hK
 
-/-- The block of `cone f ⊠ Q` on the generators of `P` is `P ⊠ Q`. -/
+/-- The block of $`\operatorname{cone}(f) \boxtimes Q` on the generators of {lean}`P` is
+$`P \boxtimes Q`. -/
 private theorem boxTypeDACoeff_cone_inl_inl (n : ℕ) (c : Fin n → C) (y y' : Y) (z z' : Z) :
     f.cone.boxTypeDACoeff Q hdB n c (.inl y, z) (.inl y', z') =
       P.boxTypeDACoeff Q hdB n c (y, z) (y', z') := by
@@ -113,7 +129,8 @@ private theorem boxTypeDACoeff_cone_inl_inl (n : ℕ) (c : Fin n → C) (y y' : 
     TypeDAStructure.boxTypeDACoeff_eq_sum _ Q hdB (source_coeff_eq_zero_of_cone_coeff_eq_zero hK)]
   simp
 
-/-- The block of `cone f ⊠ Q` on the generators of `P'` is `P' ⊠ Q`. -/
+/-- The block of $`\operatorname{cone}(f) \boxtimes Q` on the generators of {lean}`P'` is
+$`P' \boxtimes Q`. -/
 private theorem boxTypeDACoeff_cone_inr_inr (n : ℕ) (c : Fin n → C) (y y' : Y') (z z' : Z) :
     f.cone.boxTypeDACoeff Q hdB n c (.inr y, z) (.inr y', z') =
       P'.boxTypeDACoeff Q hdB n c (y, z) (y', z') := by
@@ -121,7 +138,8 @@ private theorem boxTypeDACoeff_cone_inr_inr (n : ℕ) (c : Fin n → C) (y y' : 
     TypeDAStructure.boxTypeDACoeff_eq_sum _ Q hdB (target_coeff_eq_zero_of_cone_coeff_eq_zero hK)]
   simp
 
-/-- The corner of `cone f ⊠ Q`: the sum over cuts and paths of the coefficients of `f`. -/
+/-- The corner of $`\operatorname{cone}(f) \boxtimes Q`: the sum over cuts and paths of the
+coefficients of {lean}`f`. -/
 private theorem boxTypeDACoeff_cone_inl_inr (n : ℕ) (c : Fin n → C) (y : Y) (y' : Y') (z z' : Z) :
     f.cone.boxTypeDACoeff Q hdB n c (.inl y, z) (.inr y', z') =
       ∑ k ∈ range K, ∑ x : Fin (k + 1) → Fin (n + 1), ∑ w : Fin (k + 1) → Z,
@@ -134,15 +152,16 @@ private theorem boxTypeDACoeff_cone_inl_inr (n : ℕ) (c : Fin n → C) (y : Y) 
 
 end ConeBlocks
 
-/-! ### The homomorphism `f ⊠ Q` -/
+/-! ### The homomorphism $`f \boxtimes Q` -/
 
 section Hom
 
-/-- **The homomorphism `f ⊠ Q` induced on box tensor products of type `DA` bimodules** by a
-homomorphism `f : P → P'` whose coefficients vanish from some arity on, from `P ⊠ Q` to `P' ⊠ Q`
-(`TauCeti.TypeDAStructure.boxTypeDA`). It is the corner of the box tensor product of the mapping
-cone of `f` with `Q`, whose diagonal blocks are `P ⊠ Q` and `P' ⊠ Q`; its coefficients are the sums
-over cuts and paths of `TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`. -/
+/-- *The homomorphism $`f \boxtimes Q` induced on box tensor products of type $`DA` bimodules* by a
+homomorphism $`f : P \to P'` whose coefficients vanish from some arity on, from $`P \boxtimes Q` to
+$`P' \boxtimes Q` ({name}`TauCeti.TypeDAStructure.boxTypeDA`). It is the corner of the box tensor
+product of the mapping cone of {lean}`f` with {lean}`Q`, whose diagonal blocks are $`P \boxtimes Q`
+and $`P' \boxtimes Q`; its coefficients are the sums over cuts and paths of
+{forward}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`. -/
 noncomputable def boxTypeDA (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0) :
     TypeDAHom (P.boxTypeDA Q hdB hP) (P'.boxTypeDA Q hdB hP') :=
   ofCorner (f.cone.boxTypeDA Q hdB (f.exists_forall_ge_cone_coeff_eq_zero hP hP' hf))
@@ -154,13 +173,14 @@ noncomputable def boxTypeDA (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k →
       obtain ⟨K, hK⟩ := f.exists_forall_ge_cone_coeff_eq_zero hP hP' hf
       simpa using boxTypeDACoeff_cone_inr_inr Q hdB f hK n c p.1 p₁.1 p.2 p₁.2)
 
-/-- **The coefficients of `f ⊠ Q` as sums over cuts and paths.** If the coefficients of `f` vanish
-from arity `K` on, the coefficient of `f ⊠ Q` on `c₁, …, cₙ` from `(y, z)` to `(y', z')` is the
-sum, over the lengths `k < K`, the paths `0 = x₀ → x₁ → ⋯ → x_k = n` and the paths
-`z = w₀ → w₁ → ⋯ → w_k = z'` of generators of `Q`, of the coefficient from `y` to `y'` of `f` on the
-entries from `wₜ` to `wₜ₊₁` of the block matrix of `Q` from `xₜ` to `xₜ₊₁`: the formula
-`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum` for `P ⊠ Q`, with the coefficients of `f` in place
-of the operations of `P`. -/
+/-- *The coefficients of $`f \boxtimes Q` as sums over cuts and paths.* If the coefficients of
+{lean}`f` vanish from arity {lean}`K` on, the coefficient of $`f \boxtimes Q` on $`c_1, \ldots, c_n`
+from $`(y, z)` to $`(y', z')` is the sum, over the lengths $`k < K`, the paths
+$`0 = x_0 \to x_1 \to \cdots \to x_k = n` and the paths $`z = w_0 \to w_1 \to \cdots \to w_k = z'`
+of generators of {lean}`Q`, of the coefficient from $`y` to $`y'` of {lean}`f` on the entries from
+$`w_t` to $`w_{t+1}` of the block matrix of {lean}`Q` from $`x_t` to $`x_{t+1}`: the formula
+{name}`TauCeti.TypeDAStructure.boxTypeDACoeff_eq_sum` for $`P \boxtimes Q`, with the coefficients of
+{lean}`f` in place of the operations of {lean}`P`. -/
 theorem boxTypeDA_coeff_eq_sum (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0) {K : ℕ}
     (hK : ∀ k, K ≤ k → f.coeff k = 0) (n : ℕ) (c : Fin n → C) (p : Y × Z) (q : Y' × Z) :
     (f.boxTypeDA Q hdB hP hP' hf).coeff n c p q =
@@ -177,14 +197,14 @@ theorem boxTypeDA_coeff_eq_sum (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k 
   refine (sum_subset (range_subset_range.2 (Nat.le_add_right K L)) fun k _ hk => ?_).symm
   simp [hK k (by simpa using hk)]
 
-/-- The coefficients of `f ⊠ Q` are the corner of `cone f ⊠ Q`. -/
+/-- The coefficients of $`f \boxtimes Q` are the corner of $`\operatorname{cone}(f) \boxtimes Q`. -/
 private theorem boxTypeDA_coeff_apply (f : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (n : ℕ) (c : Fin n → C) (p : Y × Z) (q : Y' × Z) :
     (f.boxTypeDA Q hdB hP hP' hf).coeff n c p q =
       f.cone.boxTypeDACoeff Q hdB n c (.inl p.1, p.2) (.inr q.1, q.2) := by
   simp [boxTypeDA]
 
-/-- **`– ⊠ Q` is additive**: `(f + g) ⊠ Q = f ⊠ Q + g ⊠ Q`. -/
+/-- *$`- \boxtimes Q` is additive*: $`(f + g) \boxtimes Q = f \boxtimes Q + g \boxtimes Q`. -/
 theorem boxTypeDA_add (f g : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (hg : ∃ K, ∀ k, K ≤ k → g.coeff k = 0) :
     (f + g).boxTypeDA Q hdB hP hP' (exists_forall_ge_add_coeff_eq_zero hf hg) =
@@ -199,8 +219,8 @@ theorem boxTypeDA_add (f g : TypeDAHom P P') (hf : ∃ K, ∀ k, K ≤ k → f.c
   simp only [add_coeff, add_apply, Matrix.add_apply, ← sum_add_distrib, ite_add_ite,
     add_zero]
 
-/-- **The identity induces the identity**: for idempotents `ιB s` that are idempotent cycles,
-`id ⊠ Q` is the identity homomorphism of `P ⊠ Q`. -/
+/-- *The identity induces the identity*: for idempotents $`\iota_B(s)` that are idempotent cycles,
+$`id \boxtimes Q` is the identity homomorphism of $`P \boxtimes Q`. -/
 @[simp]
 theorem boxTypeDA_id (hι : ∀ s, IsIdempotentElem (ιB s)) (hdι : ∀ s, dB (ιB s) = 0) :
     (id P hι hdι).boxTypeDA Q hdB hP hP (exists_forall_ge_id_coeff_eq_zero P hι hdι) =
@@ -238,8 +258,8 @@ variable {Y'' : Type*} [Fintype Y''] [DecidableEq Y''] {P'' : TypeDAStructure dA
   (hP'' : ∃ K, ∀ k, K ≤ k → P''.coeff k = 0) (hι : ∀ s, IsIdempotentElem (ιB s))
   (hdι : ∀ s, dB (ιB s) = 0) (g : TypeDAHom P' P'') (f : TypeDAHom P P')
 
-/-- The block of `fromBlocks (g ∘ f) 0 0 g ⊠ Q` from the generators of `P ⊠ Q` to the first copy
-of those of `P'' ⊠ Q` is `(g ∘ f) ⊠ Q`. -/
+/-- The block of $`\operatorname{fromBlocks}(g \circ f, 0, 0, g) \boxtimes Q` from the generators of
+$`P \boxtimes Q` to the first copy of those of $`P'' \boxtimes Q` is $`(g \circ f) \boxtimes Q`. -/
 private theorem boxTypeDA_compConeHom_coeff_inl_inl
     (hc : ∃ K, ∀ k, K ≤ k → f.cone.coeff k = 0)
     (hci : ∃ K, ∀ k, K ≤ k → (id P'' hι hdι).cone.coeff k = 0)
@@ -255,8 +275,8 @@ private theorem boxTypeDA_compConeHom_coeff_inl_inl
     boxTypeDA_coeff_eq_sum Q hdB hP hP'' _ _ fun k hk => (hK k hk).2]
   simp
 
-/-- The block of `fromBlocks (g ∘ f) 0 0 g ⊠ Q` between the generators of `P' ⊠ Q` and the second
-copy of those of `P'' ⊠ Q` is `g ⊠ Q`. -/
+/-- The block of $`\operatorname{fromBlocks}(g \circ f, 0, 0, g) \boxtimes Q` between the generators
+of $`P' \boxtimes Q` and the second copy of those of $`P'' \boxtimes Q` is $`g \boxtimes Q`. -/
 private theorem boxTypeDA_compConeHom_coeff_inr_inr
     (hc : ∃ K, ∀ k, K ≤ k → f.cone.coeff k = 0)
     (hci : ∃ K, ∀ k, K ≤ k → (id P'' hι hdι).cone.coeff k = 0)
@@ -271,8 +291,8 @@ private theorem boxTypeDA_compConeHom_coeff_inr_inr
     boxTypeDA_coeff_eq_sum Q hdB hP' hP'' _ _ fun k hk => (hK k hk).2]
   simp
 
-/-- The block of `fromBlocks (g ∘ f) 0 0 g ⊠ Q` from the generators of `P ⊠ Q` to the second copy of
-those of `P'' ⊠ Q` vanishes. -/
+/-- The block of $`\operatorname{fromBlocks}(g \circ f, 0, 0, g) \boxtimes Q` from the generators of
+$`P \boxtimes Q` to the second copy of those of $`P'' \boxtimes Q` vanishes. -/
 private theorem boxTypeDA_compConeHom_coeff_inl_inr
     (hc : ∃ K, ∀ k, K ≤ k → f.cone.coeff k = 0)
     (hci : ∃ K, ∀ k, K ≤ k → (id P'' hι hdι).cone.coeff k = 0)
@@ -287,9 +307,10 @@ private theorem boxTypeDA_compConeHom_coeff_inl_inr
   simp
 
 include hι hdι in
-/-- **Composites go to composites**: `(g ∘ f) ⊠ Q = (g ⊠ Q) ∘ (f ⊠ Q)` for homomorphisms
-`f : P → P'` and `g : P' → P''` whose coefficients vanish from some arity on, the idempotents
-`ιB s` being idempotent cycles. -/
+/-- *Composites go to composites*:
+$`(g \circ f) \boxtimes Q = (g \boxtimes Q) \circ (f \boxtimes Q)` for homomorphisms $`f : P \to P'`
+and $`g : P' \to P''` whose coefficients vanish from some arity on, the idempotents $`\iota_B(s)`
+being idempotent cycles. -/
 theorem boxTypeDA_comp (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
     (hg : ∃ K, ∀ k, K ≤ k → g.coeff k = 0) :
     (g.comp f hdB).boxTypeDA Q hdB hP hP'' (exists_forall_ge_comp_coeff_eq_zero hdB hf hg) =
@@ -324,7 +345,7 @@ theorem boxTypeDA_comp (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)
 
 end Comp
 
-/-! ### The homotopy `H ⊠ Q` -/
+/-! ### The homotopy $`H \boxtimes Q` -/
 
 namespace Homotopy
 
@@ -340,8 +361,8 @@ private theorem exists_forall_ge_cone_add_coeff_eq_zero (hP : ∃ K, ∀ k, K �
     (hP' : ∃ K, ∀ k, K ≤ k → P'.coeff k = 0) : ∃ K, ∀ k, K ≤ k → (f + g).cone.coeff k = 0 :=
   (f + g).exists_forall_ge_cone_coeff_eq_zero hP hP' (exists_forall_ge_add_coeff_eq_zero hf hg)
 
-/-- The columns of `(id, h) ⊠ Q` on the generators of `P ⊠ Q` are those of `id ⊠ Q`, the
-identity. -/
+/-- The columns of $`(id, h) \boxtimes Q` on the generators of $`P \boxtimes Q` are those of
+$`id \boxtimes Q`, the identity. -/
 private theorem boxTypeDA_toConeHom_coeff_inl
     (hU : ∃ K, ∀ k, K ≤ k → (f + g).cone.coeff k = 0)
     (hΦ : ∃ K, ∀ k, K ≤ k → (H.toConeHom hι hdι).coeff k = 0) (n : ℕ) (c : Fin n → C)
@@ -357,12 +378,14 @@ private theorem boxTypeDA_toConeHom_coeff_inl
     boxTypeDA_coeff_eq_sum Q hdB hP _ _ _ hK']
   simp [toConeHom_coeff_apply]
 
-/-- **The homotopy `H ⊠ Q` between `f ⊠ Q` and `g ⊠ Q`** induced by a homotopy `H` between
-homomorphisms `f` and `g` of type `DA` bimodules, for idempotents `ιB s` that are idempotent cycles
-and coefficients of `f`, `g` and `H` vanishing from some arity on. Its coefficients are the columns
-on the generators of `P' ⊠ Q` of the homomorphism `(id, h) ⊠ Q` from `P ⊠ Q` to
-`cone (f + g) ⊠ Q` (`TauCeti.TypeDAHom.Homotopy.toConeHom`), the sums over cuts and paths of the
-coefficients of `H` (`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`). -/
+/-- *The homotopy $`H \boxtimes Q` between $`f \boxtimes Q` and $`g \boxtimes Q`* induced by a
+homotopy {lean}`H` between homomorphisms {lean}`f` and {lean}`g` of type $`DA` bimodules, for
+idempotents $`\iota_B(s)` that are idempotent cycles and coefficients of {lean}`f`, {lean}`g` and
+{lean}`H` vanishing from some arity on. Its coefficients are the columns on the generators of
+$`P' \boxtimes Q` of the homomorphism $`(id, h) \boxtimes Q` from $`P \boxtimes Q` to
+$`\operatorname{cone}(f + g) \boxtimes Q` ({name}`TauCeti.TypeDAHom.Homotopy.toConeHom`), the sums
+over cuts and paths of the coefficients of {lean}`H`
+({forward}`TauCeti.TypeDAHom.Homotopy.boxTypeDA_coeff_eq_sum`). -/
 noncomputable def boxTypeDA :
     (f.boxTypeDA Q hdB hP hP' hf).Homotopy (g.boxTypeDA Q hdB hP hP' hg) where
   coeff n := (Matrix.submatrixLinearMap R _root_.id
@@ -414,11 +437,12 @@ noncomputable def boxTypeDA :
     rw [hi, ← boxTypeDA_coeff_apply Q hdB hP hP' (f + g) (exists_forall_ge_add_coeff_eq_zero hf hg),
       boxTypeDA_add Q hdB hP hP' f g hf hg, add_coeff, add_apply]
 
-/-- **The coefficients of `H ⊠ Q` as sums over cuts and paths.** If the coefficients of `H` vanish
-from arity `K` on, the coefficient of `H ⊠ Q` on `c₁, …, cₙ` from `(y, z)` to `(y', z')` is the sum,
-over the lengths `k < K`, the cuts and the paths of generators of `Q` from `z` to `z'`, of the
-coefficient from `y` to `y'` of `H` on the coefficients of `Q` on the blocks, as for `f ⊠ Q`
-(`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`). -/
+/-- *The coefficients of $`H \boxtimes Q` as sums over cuts and paths.* If the coefficients of
+{lean}`H` vanish from arity {lean}`K` on, the coefficient of $`H \boxtimes Q` on $`c_1, \ldots, c_n`
+from $`(y, z)` to $`(y', z')` is the sum, over the lengths $`k < K`, the cuts and the paths of
+generators of {lean}`Q` from $`z` to $`z'`, of the coefficient from $`y` to $`y'` of {lean}`H` on
+the coefficients of {lean}`Q` on the blocks, as for $`f \boxtimes Q`
+({name}`TauCeti.TypeDAHom.boxTypeDA_coeff_eq_sum`). -/
 theorem boxTypeDA_coeff_eq_sum {K : ℕ} (hK : ∀ k, K ≤ k → H.coeff k = 0) (n : ℕ) (c : Fin n → C)
     (p : Y × Z) (q : Y' × Z) :
     (H.boxTypeDA Q hdB hP hP' hι hdι hf hg hH).coeff n c p q =
@@ -441,12 +465,14 @@ end Homotopy
 
 namespace Homotopy
 
-/-- **Homotopy invariance of `P ⊠ Q` in `P`.** Let `f : P → P'` and `g : P' → P` be homomorphisms
-of type `DA` bimodules and `H` a homotopy between `g ∘ f` and the identity of `P`, all with
-coefficients vanishing from some arity on, the idempotents `ιB s` being idempotent cycles. Then
-`H ⊠ Q` is a homotopy between `(g ⊠ Q) ∘ (f ⊠ Q)` and the identity of `P ⊠ Q`:
-`∂(H ⊠ Q) = (g ⊠ Q) ∘ (f ⊠ Q) + id`. Applied with `P` and `P'` in both orders, a homotopy
-equivalence from `P` to `P'` induces one from `P ⊠ Q` to `P' ⊠ Q`. -/
+/-- *Homotopy invariance of $`P \boxtimes Q` in {lean}`P`.* Let $`f : P \to P'` and $`g : P' \to P`
+be homomorphisms of type $`DA` bimodules and {lean}`H` a homotopy between $`g \circ f` and the
+identity of {lean}`P`, all with coefficients vanishing from some arity on, the idempotents
+$`\iota_B(s)` being idempotent cycles. Then $`H \boxtimes Q` is a homotopy between
+$`(g \boxtimes Q) \circ (f \boxtimes Q)` and the identity of $`P \boxtimes Q`:
+$`\partial(H \boxtimes Q) = (g \boxtimes Q) \circ (f \boxtimes Q) + id`. Applied with {lean}`P` and
+{lean}`P'` in both orders, a homotopy equivalence from {lean}`P` to {lean}`P'` induces one from
+$`P \boxtimes Q` to $`P' \boxtimes Q`. -/
 theorem morphismDifferential_boxTypeDA_eq_comp_add_id (hι : ∀ s, IsIdempotentElem (ιB s))
     (hdι : ∀ s, dB (ιB s) = 0) {f : TypeDAHom P P'} {g : TypeDAHom P' P}
     (H : (g.comp f hdB).Homotopy (id P hι hdι)) (hf : ∃ K, ∀ k, K ≤ k → f.coeff k = 0)

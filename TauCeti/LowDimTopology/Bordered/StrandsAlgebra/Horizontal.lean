@@ -6,54 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving horizontal strands
 
-The algebra `A(Z)` of a pointed matched circle `Z` is built from the strands algebra by summing
+The algebra $`A(Z)` of a pointed matched circle $`Z` is built from the strands algebra by summing
 strand diagrams over the ways of placing each horizontal strand at one of two matched points
-(Lipshitz, Ozsváth and Thurston). This file develops the elementary step relating the terms of
-such a sum: moving a horizontal strand of a strand diagram from `a` to a point `b` at which no
-strand starts or ends (`TauCeti.StrandDiagram.swapHorizontal`). The moved diagram is the conjugate
-of the diagram by the transposition of `a` and `b`, and moving twice gives the diagram back.
+(Lipshitz, Ozsváth and Thurston). This file develops the elementary step relating the terms of such
+a sum: moving a horizontal strand of a strand diagram from $`a` to a point $`b` at which no strand
+starts or ends ({forward}`TauCeti.StrandDiagram.swapHorizontal`). The moved diagram is the conjugate
+of the diagram by the transposition of $`a` and $`b`, and moving twice gives the diagram back.
 
-Moving the strand changes the crossings: those of other strands with a horizontal strand at `a`
-are replaced by those with a horizontal strand at `b`
-(`TauCeti.StrandDiagram.inversionCount_swapHorizontal_add`). The number of strands crossing a
-horizontal strand at a point (`TauCeti.StrandDiagram.crossingCount`) adds up under concatenation and
-is unchanged by resolving a crossing, since an upward strand crosses a horizontal one at most once.
-Hence moving a horizontal strand that runs through both pieces of a nonzero product of diagrams
-gives a nonzero product (`TauCeti.StrandDiagram.Composable.swapHorizontal`), and it neither creates
-nor destroys resolvable crossings of the other strands
-(`TauCeti.StrandDiagram.mem_resolvableInversions_swapHorizontal_iff`). These are the facts behind
-the closure of the matched subalgebra (`TauCeti.StrandsAlgebra.matchedSubalgebra`) under the
-product and the differential.
+Moving the strand changes the crossings: those of other strands with a horizontal strand at $`a` are
+replaced by those with a horizontal strand at $`b`
+({forward}`TauCeti.StrandDiagram.inversionCount_swapHorizontal_add`). The number of strands crossing
+a horizontal strand at a point ({forward}`TauCeti.StrandDiagram.crossingCount`) adds up under
+concatenation and is unchanged by resolving a crossing, since an upward strand crosses a horizontal
+one at most once. Hence moving a horizontal strand that runs through both pieces of a nonzero
+product of diagrams gives a nonzero product
+({forward}`TauCeti.StrandDiagram.Composable.swapHorizontal`), and it neither creates nor destroys
+resolvable crossings of the other strands
+({forward}`TauCeti.StrandDiagram.mem_resolvableInversions_swapHorizontal_iff`). These are the facts
+behind the closure of the matched subalgebra
+({name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic")}`TauCeti.StrandsAlgebra.matchedSubalgebra`)
+under the product and the differential.
 
 ## Main definitions
 
-* `TauCeti.StrandDiagram.CanMoveHorizontal φ a b`: `φ` has a horizontal strand at `a`, and no
-  strand of `φ` starts or ends at `b`.
-* `TauCeti.StrandDiagram.swapHorizontal φ a b`: the diagram `φ` with its horizontal strand moved
-  between `a` and `b`, or `φ` itself when no such move is possible.
-* `TauCeti.StrandDiagram.crossingCount φ c`: the number of strands of `φ` crossing a horizontal
-  strand at `c`.
+* {forward_lean}`TauCeti.StrandDiagram.CanMoveHorizontal φ a b`: $`\varphi` has a horizontal
+  strand at $`a`, and no strand of $`\varphi` starts or ends at $`b`.
+* {forward_lean}`TauCeti.StrandDiagram.swapHorizontal φ a b`: the diagram $`\varphi` with its
+  horizontal strand moved between $`a` and $`b`, or $`\varphi` itself when no such move is
+  possible.
+* {forward_lean}`TauCeti.StrandDiagram.crossingCount φ c`: the number of strands of $`\varphi`
+  crossing a horizontal strand at $`c`.
 
 ## Main results
 
-* `TauCeti.StrandDiagram.swapHorizontal_swapHorizontal`: moving a horizontal strand is an
+* {forward}`TauCeti.StrandDiagram.swapHorizontal_swapHorizontal`: moving a horizontal strand is an
   involution.
-* `TauCeti.StrandDiagram.inversionCount_swapHorizontal_add`: the change in the number of crossings.
-* `TauCeti.StrandDiagram.swapHorizontal_trans_swapHorizontal`,
-  `TauCeti.StrandDiagram.Composable.swapHorizontal`: moving a horizontal strand in both pieces of a
-  product.
-* `TauCeti.StrandDiagram.resolve_swapHorizontal`,
-  `TauCeti.StrandDiagram.mem_resolvableInversions_swapHorizontal_iff`: moving a horizontal strand
-  commutes with resolving a crossing.
+* {forward}`TauCeti.StrandDiagram.inversionCount_swapHorizontal_add`: the change in the number of
+  crossings.
+* {forward}`TauCeti.StrandDiagram.swapHorizontal_trans_swapHorizontal`,
+  {forward}`TauCeti.StrandDiagram.Composable.swapHorizontal`: moving a horizontal strand in both
+  pieces of a product.
+* {forward}`TauCeti.StrandDiagram.resolve_swapHorizontal`,
+  {forward}`TauCeti.StrandDiagram.mem_resolvableInversions_swapHorizontal_iff`: moving a horizontal
+  strand commutes with resolving a crossing.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 (the
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 (the
   strands algebra and its differential) and §3.2 (the algebra of a pointed matched circle, whose
   elements sum over the placements of horizontal strands at matched points).
 -/
@@ -71,8 +78,9 @@ variable {α : Type*} [LinearOrder α] [Fintype α] {φ ψ : StrandDiagram α} {
 
 /-! ### Moving a horizontal strand -/
 
-/-- `φ` has a horizontal strand at `a`, and no strand of `φ` starts or ends at `b`, so that the
-horizontal strand can be moved from `a` to `b` (`TauCeti.StrandDiagram.swapHorizontal`). -/
+/-- {lean}`φ` has a horizontal strand at {lean}`a`, and no strand of {lean}`φ` starts or ends at
+{lean}`b`, so that the horizontal strand can be moved from {lean}`a` to {lean}`b`
+({forward}`TauCeti.StrandDiagram.swapHorizontal`). -/
 def CanMoveHorizontal (φ : StrandDiagram α) (a b : α) : Prop :=
   φ a = some a ∧ b ∉ φ.source ∧ b ∉ φ.target
 
@@ -99,7 +107,7 @@ theorem CanMoveHorizontal.ne (h : φ.CanMoveHorizontal a b) : a ≠ b := by
 theorem CanMoveHorizontal.not_symm (h : φ.CanMoveHorizontal a b) : ¬φ.CanMoveHorizontal b a :=
   fun h' ↦ h.notMem_source (mem_source.2 ⟨b, h'.mem⟩)
 
-/-- The partial bijection `φ` conjugated by the transposition of `a` and `b`. -/
+/-- The partial bijection {lean}`φ` conjugated by the transposition of {lean}`a` and {lean}`b`. -/
 private def conjSwap (φ : StrandDiagram α) (a b : α) : α ≃. α :=
   (Equiv.swap a b).toPEquiv.trans (φ.toPEquiv.trans (Equiv.swap a b).toPEquiv)
 
@@ -134,10 +142,11 @@ private theorem le_of_mem_conjSwap (h : φ.CanMoveHorizontal a b) (hy : y ∈ φ
   rcases (mem_conjSwap_iff h).1 hy with ⟨rfl, rfl⟩ | ⟨-, -, hy⟩
   exacts [le_rfl, φ.le_of_mem hy]
 
-/-- The strand diagram `φ` with a horizontal strand moved between `a` and `b`: if `φ` has a
-horizontal strand at one of `a` and `b` and no strand starts or ends at the other, the horizontal
-strand is moved to the other point, and otherwise `φ` is unchanged. When such a move is possible,
-the result is the conjugate of `φ` by the transposition of `a` and `b`. -/
+/-- The strand diagram {lean}`φ` with a horizontal strand moved between {lean}`a` and {lean}`b`: if
+{lean}`φ` has a horizontal strand at one of {lean}`a` and {lean}`b` and no strand starts or ends at
+the other, the horizontal strand is moved to the other point, and otherwise {lean}`φ` is unchanged.
+When such a move is possible, the result is the conjugate of {lean}`φ` by the transposition of
+{lean}`a` and {lean}`b`. -/
 def swapHorizontal (φ : StrandDiagram α) (a b : α) : StrandDiagram α :=
   if h : φ.CanMoveHorizontal a b then ⟨φ.conjSwap a b, fun _ _ ↦ le_of_mem_conjSwap h⟩
   else if h' : φ.CanMoveHorizontal b a then ⟨φ.conjSwap b a, fun _ _ ↦ le_of_mem_conjSwap h'⟩
@@ -161,7 +170,8 @@ theorem swapHorizontal_of_not (h : ¬φ.CanMoveHorizontal a b) (h' : ¬φ.CanMov
     φ.swapHorizontal a b = φ := by
   rw [swapHorizontal, dite_eq_right h, dite_eq_right h']
 
-/-- Moving a horizontal strand between `a` and `b` changes no strand starting elsewhere. -/
+/-- Moving a horizontal strand between {lean}`a` and {lean}`b` changes no strand starting elsewhere.
+-/
 theorem swapHorizontal_apply_of_ne (hxa : x ≠ a) (hxb : x ≠ b) :
     φ.swapHorizontal a b x = φ x := by
   by_cases h : φ.CanMoveHorizontal a b
@@ -262,8 +272,8 @@ theorem swapHorizontal_single {i j : α} (h : i < j) (a b : α) :
 
 /-! ### Strands crossing a horizontal strand -/
 
-/-- The number of strands of `φ` that cross a horizontal strand at `c`: the strands starting below
-`c` and ending above it. -/
+/-- The number of strands of {lean}`φ` that cross a horizontal strand at {lean}`c`: the strands
+starting below {lean}`c` and ending above it. -/
 def crossingCount (φ : StrandDiagram α) (c : α) : ℕ :=
   #{x ∈ φ.source | x < c ∧ c < φ.endpoint x}
 
@@ -271,8 +281,8 @@ theorem crossingCount_def (φ : StrandDiagram α) (c : α) :
     φ.crossingCount c = #{x ∈ φ.source | x < c ∧ c < φ.endpoint x} :=
   (rfl)
 
-/-- Moving the horizontal strand at `a` to `b` trades the crossings with the horizontal strand at
-`a` for crossings with one at `b`. -/
+/-- Moving the horizontal strand at {lean}`a` to {lean}`b` trades the crossings with the horizontal
+strand at {lean}`a` for crossings with one at {lean}`b`. -/
 theorem inversionCount_swapHorizontal_add (h : φ.CanMoveHorizontal a b) :
     (φ.swapHorizontal a b).inversionCount + φ.crossingCount a =
       φ.inversionCount + φ.crossingCount b := by
@@ -309,9 +319,9 @@ theorem inversionCount_swapHorizontal_add (h : φ.CanMoveHorizontal a b) :
     ← h₃, ← h₄]
   omega
 
-/-- The strands of a concatenation crossing a horizontal strand at `c` are those crossing it in
-the first piece and those crossing it in the second, provided no strand of the first piece other
-than a horizontal one ends at `c`. -/
+/-- The strands of a concatenation crossing a horizontal strand at {lean}`c` are those crossing it
+in the first piece and those crossing it in the second, provided no strand of the first piece other
+than a horizontal one ends at {lean}`c`. -/
 theorem crossingCount_trans (hT : φ.target = ψ.source) (hc : ∀ x, c ∈ φ x → x = c) :
     (φ.trans ψ).crossingCount c = φ.crossingCount c + ψ.crossingCount c := by
   have hfS {x : α} (hx : x ∈ φ.source) : φ.endpoint x ∈ ψ.source := hT ▸ endpoint_mem_target hx
@@ -350,8 +360,9 @@ theorem crossingCount_trans (hT : φ.target = ψ.source) (hc : ∀ x, c ∈ φ x
   · rintro (⟨hxc, hcf⟩ | ⟨hfc, hcg⟩)
     exacts [⟨hxc, hcf.trans_le h₂⟩, ⟨h₁.trans_lt hfc, hcg⟩]
 
-/-- Resolving a crossing `q` does not change the number of strands crossing a horizontal strand at
-`c`, provided `c` is not `q.2`, the larger of the two starting points of the crossing. -/
+/-- Resolving a crossing {lean}`q` does not change the number of strands crossing a horizontal
+strand at {lean}`c`, provided {lean}`c` is not {lean}`q.2`, the larger of the two starting points of
+the crossing. -/
 theorem crossingCount_resolve (hq : q ∈ φ.inversions) (hc : c ≠ q.2) :
     (φ.resolve q).crossingCount c = φ.crossingCount c := by
   obtain ⟨i, j⟩ := q
@@ -394,8 +405,8 @@ theorem crossingCount_resolve (hq : q ∈ φ.inversions) (hc : c ≠ q.2) :
 
 /-! ### Moving horizontal strands through products and resolutions -/
 
-/-- A horizontal strand at `a` that can move to `b` in both pieces of a concatenation can move to
-`b` in the concatenation. -/
+/-- A horizontal strand at {lean}`a` that can move to {lean}`b` in both pieces of a concatenation
+can move to {lean}`b` in the concatenation. -/
 theorem CanMoveHorizontal.trans (hφ : φ.CanMoveHorizontal a b) (hψ : ψ.CanMoveHorizontal a b) :
     (φ.trans ψ).CanMoveHorizontal a b := by
   refine ⟨mem_trans.2 ⟨a, hφ.mem, hψ.mem⟩, fun hb ↦ ?_, fun hb ↦ ?_⟩
@@ -412,9 +423,9 @@ theorem CanMoveHorizontal.mem_left_of_trans (h : (φ.trans ψ).CanMoveHorizontal
   obtain rfl : d = a := le_antisymm (ψ.le_of_mem had) (φ.le_of_mem hd)
   exact hd
 
-/-- If `φ` ends where `ψ` starts and their concatenation has a horizontal strand at `a` that can
-move to a point `b` at which `φ` does not end, then that strand is horizontal in both pieces and
-can move to `b` in each. -/
+/-- If {lean}`φ` ends where {lean}`ψ` starts and their concatenation has a horizontal strand at
+{lean}`a` that can move to a point {lean}`b` at which {lean}`φ` does not end, then that strand is
+horizontal in both pieces and can move to {lean}`b` in each. -/
 theorem CanMoveHorizontal.of_trans (hT : φ.target = ψ.source)
     (h : (φ.trans ψ).CanMoveHorizontal a b) (hb : b ∉ φ.target) :
     φ.CanMoveHorizontal a b ∧ ψ.CanMoveHorizontal a b := by
@@ -463,9 +474,9 @@ theorem Composable.swapHorizontal (h : φ.Composable ψ) (hφ : φ.CanMoveHorizo
   have h₆ := h.inversionCount_trans
   omega
 
-/-- If resolving a crossing `q` of `φ` gives a diagram with a horizontal strand at `a` that can
-move to `b`, then that horizontal strand is already one of `φ`, and the two strands of `q` start
-neither at `a` nor at `b`. -/
+/-- If resolving a crossing {lean}`q` of {lean}`φ` gives a diagram with a horizontal strand at
+{lean}`a` that can move to {lean}`b`, then that horizontal strand is already one of {lean}`φ`, and
+the two strands of {lean}`q` start neither at {lean}`a` nor at {lean}`b`. -/
 theorem CanMoveHorizontal.of_resolve (hq : q ∈ φ.inversions)
     (h : (φ.resolve q).CanMoveHorizontal a b) :
     φ.CanMoveHorizontal a b ∧ q.1 ≠ a ∧ q.2 ≠ a ∧ q.1 ≠ b ∧ q.2 ≠ b := by
@@ -489,17 +500,18 @@ theorem CanMoveHorizontal.of_resolve (hq : q ∈ φ.inversions)
   · exact fun h ↦ hb (h ▸ fst_mem_source_of_mem_inversions hq)
   · exact fun h ↦ hb (h ▸ snd_mem_source_of_mem_inversions hq)
 
-/-- If resolving a crossing `q` of `φ` gives a diagram with a horizontal strand at `a` that can
-move to `b`, then `q` is still a crossing of `φ` with that strand moved. -/
+/-- If resolving a crossing {lean}`q` of {lean}`φ` gives a diagram with a horizontal strand at
+{lean}`a` that can move to {lean}`b`, then {lean}`q` is still a crossing of {lean}`φ` with that
+strand moved. -/
 theorem mem_inversions_swapHorizontal (hq : q ∈ φ.inversions)
     (h : (φ.resolve q).CanMoveHorizontal a b) : q ∈ (φ.swapHorizontal a b).inversions := by
   obtain ⟨-, h₁a, h₂a, h₁b, h₂b⟩ := h.of_resolve hq
   rw [mem_inversions, swapHorizontal_apply_of_ne h₁a h₁b, swapHorizontal_apply_of_ne h₂a h₂b]
   exact mem_inversions.1 hq
 
-/-- If resolving a crossing `q` of `φ` gives a diagram with a horizontal strand at `a` that can
-move to `b`, then resolving `q` after moving the strand is resolving `q` and then moving the
-strand. -/
+/-- If resolving a crossing {lean}`q` of {lean}`φ` gives a diagram with a horizontal strand at
+{lean}`a` that can move to {lean}`b`, then resolving {lean}`q` after moving the strand is resolving
+{lean}`q` and then moving the strand. -/
 theorem resolve_swapHorizontal (hq : q ∈ φ.inversions) (h : (φ.resolve q).CanMoveHorizontal a b) :
     (φ.swapHorizontal a b).resolve q = (φ.resolve q).swapHorizontal a b := by
   obtain ⟨hφ, h₁a, h₂a, h₁b, h₂b⟩ := h.of_resolve hq
@@ -518,9 +530,9 @@ theorem resolve_swapHorizontal (hq : q ∈ φ.inversions) (h : (φ.resolve q).Ca
   simp only [hxa, hxb, false_and, ne_eq, not_false_eq_true, true_and, false_or]
   exact Iff.rfl
 
-/-- If resolving a crossing `q` of `φ` gives a diagram with a horizontal strand at `a` that can
-move to `b`, then `q` is a resolvable crossing of `φ` with that strand moved exactly when it is a
-resolvable crossing of `φ`. -/
+/-- If resolving a crossing {lean}`q` of {lean}`φ` gives a diagram with a horizontal strand at
+{lean}`a` that can move to {lean}`b`, then {lean}`q` is a resolvable crossing of {lean}`φ` with that
+strand moved exactly when it is a resolvable crossing of {lean}`φ`. -/
 theorem mem_resolvableInversions_swapHorizontal_iff (hq : q ∈ φ.inversions)
     (h : (φ.resolve q).CanMoveHorizontal a b) :
     q ∈ (φ.swapHorizontal a b).resolvableInversions ↔ q ∈ φ.resolvableInversions := by

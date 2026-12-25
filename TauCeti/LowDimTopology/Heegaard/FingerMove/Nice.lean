@@ -7,81 +7,87 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.FingerMove.Left
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corners of the regions after a finger move, and nice isotopies
 
-A nice isotopy of Ozsváth, Stipsicz and Szabó pushes a finger of an `α`-curve of a nice diagram
-along an arc `γ` that leaves the `α`-curve into a region `R`, crosses some `β`-arcs and ends in a
-region `D_f`, under conditions on the regions met by `γ` which make the result nice again. On the
-incidence data `TauCeti.HeegaardRegionSystem` such an isotopy is modelled by a sequence of finger
-moves (`TauCeti.HeegaardRegionSystem.fingerMove`, and `TauCeti.HeegaardRegionSystem.leftFingerMove`
-for a `β`-arc having the region of the finger on its left), each across one `β`-arc: the first
-leaves the `α`-arc starting at `γ(0)`, and each later one leaves the arc around the tip of the
-previous finger, which has the region just entered on its left and the previous tip on its right.
-This file computes how a finger move changes the numbers of corners of the regions, and when the
-result is nice.
+A nice isotopy of Ozsváth, Stipsicz and Szabó pushes a finger of an $`\alpha`-curve of a nice
+diagram along an arc $`\gamma` that leaves the $`\alpha`-curve into a region $`R`, crosses some
+$`\beta`-arcs and ends in a region $`D_f`, under conditions on the regions met by $`\gamma` which
+make the result nice again. On the incidence data {name}`TauCeti.HeegaardRegionSystem` such an
+isotopy is modelled by a sequence of finger moves ({name}`TauCeti.HeegaardRegionSystem.fingerMove`,
+and {name}`TauCeti.HeegaardRegionSystem.leftFingerMove` for a $`\beta`-arc having the region of the
+finger on its left), each across one $`\beta`-arc: the first leaves the $`\alpha`-arc starting at
+$`\gamma(0)`, and each later one leaves the arc around the tip of the previous finger, which has the
+region just entered on its left and the previous tip on its right. This file computes how a finger
+move changes the numbers of corners of the regions, and when the result is nice.
 
-**Corners.** Write `R` for the region of the finger, to the left of the `α`-arc it leaves, `S` for
-the region to the right of that arc, which contains the inside of the finger, and `R'` for the
-region beyond the `β`-arc it crosses. Each of the two new points has one corner in each of `S`,
-`R'`, the tip and a piece of `R`: the cut-off piece at the first new point and the rest of `R` at
-the second. So the tip is a bigon, `S` and `R'` gain two corners each, the other old regions keep
-theirs, and the two pieces of `R` have together two corners more than `R`, and more when `S` or
-`R'` is `R` (`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_of_ne`,
-`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_add_inr_zero`). These counts follow from
-the point measures of transported domains
-(`TauCeti.HeegaardRegionSystem.pointMeasure_fingerMove_fingerMoveDomain_inl`,
-`TauCeti.HeegaardRegionSystem.pointMeasure_fingerMove_fingerMoveDomain_inr`), since the point
+*Corners.* Write $`R` for the region of the finger, to the left of the $`\alpha`-arc it leaves, $`S`
+for the region to the right of that arc, which contains the inside of the finger, and $`R'` for the
+region beyond the $`\beta`-arc it crosses. Each of the two new points has one corner in each of
+$`S`, $`R'`, the tip and a piece of $`R`: the cut-off piece at the first new point and the rest of
+$`R` at the second. So the tip is a bigon, $`S` and $`R'` gain two corners each, the other old
+regions keep theirs, and the two pieces of $`R` have together two corners more than $`R`, and more
+when $`S` or $`R'` is $`R`
+({forward}`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_of_ne`,
+{forward}`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_add_inr_zero`). These counts
+follow from the point measures of transported domains
+({name}`TauCeti.HeegaardRegionSystem.pointMeasure_fingerMove_fingerMoveDomain_inl`,
+{name}`TauCeti.HeegaardRegionSystem.pointMeasure_fingerMove_fingerMoveDomain_inr`), since the point
 measures of a domain add up to a quarter of its multiplicities weighted by the numbers of corners
-(`TauCeti.HeegaardRegionSystem.sum_pointMeasure`). How the corners of `R` are shared out depends on
-the cut, so the number of corners of the cut-off piece is read on the new diagram.
+({name}`TauCeti.HeegaardRegionSystem.sum_pointMeasure`). How the corners of $`R` are shared out
+depends on the cut, so the number of corners of the cut-off piece is read on the new diagram.
 
-**Niceness.** After a finger move `R'` has two more corners, so a nice diagram need not stay nice;
+*Niceness.* After a finger move $`R'` has two more corners, so a nice diagram need not stay nice;
 the condition that persists through the steps of a nice isotopy is to be nice away from the region
-the tip has just entered (`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`). For a diagram nice away
-from `R`, the new diagram is nice away from `R'`
-(`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff`) exactly when
+the tip has just entered ({name}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom`). For a diagram nice
+away from $`R`, the new diagram is nice away from $`R'`
+({forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff`) exactly when
 
-* `S` is a bigon or contains a basepoint, unless it is `R` or `R'`;
-* the cut-off piece of `R`, which contains no basepoint, is a bigon or a square;
-* the rest of `R`, unless it is the region `R'` just entered, is a disc and a bigon or a square, or
-  contains a basepoint.
+* $`S` is a bigon or contains a basepoint, unless it is $`R` or $`R'`;
+* the cut-off piece of $`R`, which contains no basepoint, is a bigon or a square;
+* the rest of $`R`, unless it is the region $`R'` just entered, is a disc and a bigon or a square,
+  or contains a basepoint.
 
 These are the conditions of a nice arc on the regions it starts from and passes through. At a later
-step `S` is the previous tip, a bigon. The new diagram is nice
-(`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff`) when moreover the rest of
-`R` is nice whether or not it is `R'`, and the region `R'` where the finger ends, if it is not
-`R`, is a bigon or contains a basepoint, and contains a basepoint if it is `S`, which then gains
-four corners: the conditions of a nice arc on its last region. The basepoints stay in the old
-regions in this model of the move, so a piece of `R` containing a basepoint is the rest of `R`, not
-the cut-off piece. The cut-off piece is a disc in a nice diagram, which is why its Euler
-characteristic is taken to be `1`. The same holds for
-`TauCeti.HeegaardRegionSystem.leftFingerMove`, read through the reversal of the `β`-curves
-(`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_leftFingerMove_iff`,
-`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_leftFingerMove_iff`).
+step $`S` is the previous tip, a bigon. The new diagram is nice
+({forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff`) when moreover the
+rest of $`R` is nice whether or not it is $`R'`, and the region $`R'` where the finger ends, if it
+is not $`R`, is a bigon or contains a basepoint, and contains a basepoint if it is $`S`, which then
+gains four corners: the conditions of a nice arc on its last region. The basepoints stay in the old
+regions in this model of the move, so a piece of $`R` containing a basepoint is the rest of $`R`,
+not the cut-off piece. The cut-off piece is a disc in a nice diagram, which is why its Euler
+characteristic is taken to be $`1`. The same holds for
+{name}`TauCeti.HeegaardRegionSystem.leftFingerMove`, read through the reversal of the
+$`\beta`-curves
+({forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_leftFingerMove_iff`,
+{forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_leftFingerMove_iff`).
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inr_one`: the tip of the finger is a bigon.
-* `TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_of_ne`: the regions other than the
-  region of the finger keep their corners, except that the inside of the finger and the region
-  beyond the `β`-arc gain two each.
-* `TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_add_inr_zero`: the two pieces of the
-  region of the finger have together two corners more than it, and two more for each of `R'` and
-  `S` that is that region.
-* `TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` and
-  `TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff`: when a finger move keeps
-  a diagram nice away from the region the finger enters, and when it makes it nice; and their
-  counterparts for `TauCeti.HeegaardRegionSystem.leftFingerMove`.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inr_one`: the tip of the finger is a
+  bigon.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_of_ne`: the regions other than
+  the region of the finger keep their corners, except that the inside of the finger and the region
+  beyond the $`\beta`-arc gain two each.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount_fingerMove_inl_add_inr_zero`: the two pieces of
+  the region of the finger have together two corners more than it, and two more for each of $`R'`
+  and $`S` that is that region.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff`: when a finger move
+  keeps a diagram nice away from the region the finger enters, and when it makes it nice; and their
+  counterparts for {name}`TauCeti.HeegaardRegionSystem.leftFingerMove`.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   Definition 3.3 (nice arcs and nice isotopies) and Theorem 3.8 (nice moves preserve niceness).
-* S. Sarkar and J. Wang, *An algorithm for computing some Heegaard Floer homologies*, Ann. of
-  Math. **171** (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777) (nice diagrams).
+* S. Sarkar and J. Wang, _An algorithm for computing some Heegaard Floer homologies_, Ann. of
+  Math. *171* (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777) (nice diagrams).
 -/
 
 public section
@@ -129,7 +135,7 @@ theorem cornerCount_fingerMove_inr_one : (H.fingerMove hP).cornerCount (Sum.inr 
 
 /-- The numbers of corners of the regions after the finger move, weighted by a transported domain:
 the point measures of the transported domain add up to those of the original one plus
-`D(R') + D(S)`. -/
+$`D(R') + D(S)`. -/
 private theorem sum_mul_cornerCount_fingerMove [Fintype Region] (D : Region → ℤ) :
     ∑ r, (D r : ℚ) * (H.fingerMove hP).cornerCount (Sum.inl r) +
         D (H.alphaLeft P.alphaStart) * (H.fingerMove hP).cornerCount (Sum.inr 0) =
@@ -144,9 +150,9 @@ private theorem sum_mul_cornerCount_fingerMove [Fintype Region] (D : Region → 
   push_cast at hnew
   linarith
 
-/-- **Corners after a finger move.** A region other than the region `R` of the finger keeps its
-corners, except that the region `R'` beyond the `β`-arc and the region `S` inside the finger gain
-two corners each, at the two new points. -/
+/-- *Corners after a finger move.* A region other than the region $`R` of the finger keeps its
+corners, except that the region $`R'` beyond the $`\beta`-arc and the region $`S` inside the finger
+gain two corners each, at the two new points. -/
 theorem cornerCount_fingerMove_inl_of_ne {r : Region} (hr : r ≠ H.alphaLeft P.alphaStart) :
     (H.fingerMove hP).cornerCount (Sum.inl r) = H.cornerCount r +
       (if H.betaLeft P.betaStart = r then 2 else 0) +
@@ -159,9 +165,9 @@ theorem cornerCount_fingerMove_inl_of_ne {r : Region} (hr : r ≠ H.alphaLeft P.
     mul_ite, mul_one, mul_zero] at h
   split_ifs at h ⊢ <;> (rw [← Nat.cast_inj (R := ℚ)]; push_cast; linarith)
 
-/-- **Corners of the two pieces of the region of the finger.** The cut-off piece and the rest of
-the region `R` of the finger have together the corners of `R`, one corner at each new point, and
-two more corners at the new points for each of `R'` and `S` that is `R`. -/
+/-- *Corners of the two pieces of the region of the finger.* The cut-off piece and the rest of
+the region $`R` of the finger have together the corners of $`R`, one corner at each new point, and
+two more corners at the new points for each of $`R'` and $`S` that is $`R`. -/
 theorem cornerCount_fingerMove_inl_add_inr_zero :
     (H.fingerMove hP).cornerCount (Sum.inl (H.alphaLeft P.alphaStart)) +
         (H.fingerMove hP).cornerCount (Sum.inr 0) =
@@ -181,11 +187,12 @@ section Nice
 
 variable {H} [Fintype Point] [DecidableEq Region] {χ : Region → ℤ}
 
-/-- **A step of a nice isotopy.** Let the diagram be nice away from the region `R` of the finger.
-After the finger move, the diagram is nice away from the region `R'` beyond the `β`-arc exactly
-when the region `S` inside the finger is a bigon or contains a basepoint, unless it is `R` or `R'`;
-the cut-off piece of `R` is a bigon or a square; and the rest of `R`, unless it is `R'`, contains a
-basepoint or is a disc and a bigon or a square. The cut-off piece is taken to be a disc. -/
+/-- *A step of a nice isotopy.* Let the diagram be nice away from the region $`R` of the finger.
+After the finger move, the diagram is nice away from the region $`R'` beyond the $`\beta`-arc
+exactly when the region $`S` inside the finger is a bigon or contains a basepoint, unless it is $`R`
+or $`R'`; the cut-off piece of $`R` is a bigon or a square; and the rest of $`R`, unless it is
+$`R'`, contains a basepoint or is a disc and a bigon or a square. The cut-off piece is taken to be a
+disc. -/
 theorem IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff
     (h : H.IsNiceAwayFrom χ (H.alphaLeft P.alphaStart)) :
     (H.fingerMove hP).IsNiceAwayFrom (H.fingerMoveEuler P χ 1)
@@ -236,11 +243,11 @@ theorem IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff
       · exact ⟨by simp, hcut⟩
       · exact ⟨by simp, Or.inl (H.cornerCount_fingerMove_inr_one hP)⟩
 
-/-- **The last step of a nice isotopy.** Let the diagram be nice away from the region `R` of the
+/-- *The last step of a nice isotopy.* Let the diagram be nice away from the region $`R` of the
 finger. After the finger move, the diagram is nice exactly when the conditions of
-`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` hold, the rest of `R`
-contains a basepoint or is a disc and a bigon or a square, and the region `R'` where the finger
-ends, if it is not `R`, contains a basepoint or is a bigon other than `S`. -/
+{name}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` hold, the rest of
+$`R` contains a basepoint or is a disc and a bigon or a square, and the region $`R'` where the
+finger ends, if it is not $`R`, contains a basepoint or is a bigon other than $`S`. -/
 theorem IsNiceAwayFrom.isNice_fingerMove_iff
     (h : H.IsNiceAwayFrom χ (H.alphaLeft P.alphaStart)) :
     (H.fingerMove hP).IsNice (H.fingerMoveEuler P χ 1) ↔
@@ -287,14 +294,15 @@ theorem IsNiceAwayFrom.isNice_fingerMove_iff
     obtain ⟨hc, hSR'⟩ := hfin hR'R hb
     exact ⟨(hR' hb).1, by simp [hc, hSR']⟩
 
-/-! ### Finger moves across a `β`-arc having the finger on its left -/
+/-! ### Finger moves across a $`\beta`-arc having the finger on its left -/
 
 variable {Q : FingerPath Point} (hQ : H.reverseBeta.IsFingerPath Q)
 
-/-- **A step of a nice isotopy across a `β`-arc having the finger on its left.** The counterpart of
-`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` for
-`TauCeti.HeegaardRegionSystem.leftFingerMove`, where the region beyond the `β`-arc ending at
-`Q.betaStart` is the region to the right of the `β`-arc starting at `H.betaNext.symm Q.betaStart`.
+/-- *A step of a nice isotopy across a $`\beta`-arc having the finger on its left.* The counterpart
+of {name}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNiceAwayFrom_fingerMove_iff` for
+{name}`TauCeti.HeegaardRegionSystem.leftFingerMove`, where the region beyond the $`\beta`-arc ending
+at {lean}`Q.betaStart` is the region to the right of the $`\beta`-arc starting at
+{lean}`H.betaNext.symm Q.betaStart`.
 -/
 theorem IsNiceAwayFrom.isNiceAwayFrom_leftFingerMove_iff
     (h : H.IsNiceAwayFrom χ (H.alphaLeft Q.alphaStart)) :
@@ -315,9 +323,9 @@ theorem IsNiceAwayFrom.isNiceAwayFrom_leftFingerMove_iff
     simpa using h
   simpa [leftFingerMove_def] using h'.isNiceAwayFrom_fingerMove_iff hQ
 
-/-- **The last step of a nice isotopy across a `β`-arc having the finger on its left.** The
-counterpart of `TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff` for
-`TauCeti.HeegaardRegionSystem.leftFingerMove`. -/
+/-- *The last step of a nice isotopy across a $`\beta`-arc having the finger on its left.* The
+counterpart of {name}`TauCeti.HeegaardRegionSystem.IsNiceAwayFrom.isNice_fingerMove_iff` for
+{name}`TauCeti.HeegaardRegionSystem.leftFingerMove`. -/
 theorem IsNiceAwayFrom.isNice_leftFingerMove_iff
     (h : H.IsNiceAwayFrom χ (H.alphaLeft Q.alphaStart)) :
     (H.leftFingerMove hQ).IsNice (H.fingerMoveEuler Q χ 1) ↔

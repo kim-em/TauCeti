@@ -9,94 +9,106 @@ public import TauCeti.LowDimTopology.Bordered.Torus.KnotComplement.Grading
 public import TauCeti.Topology.Covering.BalancedProduct.Basic
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Maslov
 import TauCeti.LowDimTopology.Bordered.Torus.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradings of the solid-torus fillings of knot complements
 
-Filling the complement of a knot with a solid torus pairs the type `D` structure
-`TauCeti.SimplifiedKnotComplex.typeD` of the complement with framing `n` with one of the
-solid-torus modules of `TauCeti.LowDimTopology.Bordered.Torus.TypeA`
-(`TauCeti.LowDimTopology.Bordered.Torus.KnotComplement.Pairing`). When the module is graded by a
-set `S` with its generator in degree `s₀`, and the type `D` structure by the degrees
-`TauCeti.SimplifiedKnotComplex.Grading.typeDGrading n t` in a set `T`, the box tensor product is
-graded by the balanced product `S ×_G T` of the grading group `G = StrandGradingGroup (Fin 4)`,
-and the generator `x ⊗ y` has degree `⟦s₀, gr y⟧`
-(`TauCeti.single_mem_boxGradedPart_concentratedGradedPart`).
-The powers of the central element `λ` act on `S ×_G T`: their orbits play the role of the `Spinᶜ`
-structures of the filled manifold, and within an orbit the exponent of `λ` is the relative Maslov
-grading. This file reads both off for the two fillings, with grading sets in which the stabilizers
-of `s₀` and `t` lie in the cyclic subgroups whose generators fix them, as for the canonical sets of
-cosets of these subgroups.
+Filling the complement of a knot with a solid torus pairs the type $`D` structure
+{name}`TauCeti.SimplifiedKnotComplex.typeD` of the complement with framing $`n` with one of the
+solid-torus modules of {module}`TauCeti.LowDimTopology.Bordered.Torus.TypeA`
+({module}`TauCeti.LowDimTopology.Bordered.Torus.KnotComplement.Pairing`). When the module is graded
+by a set $`S` with its generator in degree $`s_0`, and the type $`D` structure by the degrees
+{name}`TauCeti.SimplifiedKnotComplex.Grading.typeDGrading` $`n`, $`t` in a set $`T`, the box tensor
+product is graded by the balanced product $`S \times_G T` of the grading group
+{forward_lean (ns := TauCeti.SimplifiedKnotComplex.Grading)}`G = StrandGradingGroup (Fin 4)`, and
+the generator $`x \otimes y` has degree $`[s_0, \operatorname{gr}(y)]`
+({name}`TauCeti.single_mem_boxGradedPart_concentratedGradedPart`). The powers of the central element
+$`\lambda` act on $`S \times_G T`: their orbits play the role of the $`\operatorname{Spin}^c`
+structures of the filled manifold, and within an orbit the exponent of $`\lambda` is the relative
+Maslov grading. This file reads both off for the two fillings, with grading sets in which the
+stabilizers of $`s_0` and $`t` lie in the cyclic subgroups whose generators fix them, as for the
+canonical sets of cosets of these subgroups.
 
-**The meridional filling.** The module `M_∞ = TauCeti.StrandsAlgebra.torusRho₃Rho₂TypeA` is graded
-by the fixed points of `λ gr(ρ₃) gr(ρ₂) = gr(ρ₂₃)`. By
-`TauCeti.SimplifiedKnotComplex.lambda_mul_grading_two_three_mul_grading_one_two_eq_generatorGrading`
-this is the grading element of the knot complex of gradings `(-2, -1)`. The generators of
-`M_∞ ⊠ N` are the elements `ξ a` of the knot complex, and the degrees of `ξ a` and `ξ b` differ
-by `λᵏ` exactly when `k = (M - 2A)(ξ b) - (M - 2A)(ξ a)`
-(`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inl_eq_iff`). So all
-generators lie in one orbit, as `S³` has one `Spinᶜ` structure, and the relative Maslov grading is
-`M - 2A`, which the horizontal arrows, the differential of `M_∞ ⊠ N`, lower by one.
+*The meridional filling.* The module $`M_{\infty}` =
+{name}`TauCeti.StrandsAlgebra.torusRho₃Rho₂TypeA` is graded by the fixed points of
+$`\lambda \operatorname{gr}(\rho_3) \operatorname{gr}(\rho_2) = \operatorname{gr}(\rho_{23})`. By
+{forward}`TauCeti.SimplifiedKnotComplex.lambda_mul_grading_two_three_mul_grading_one_two_eq_generatorGrading`
+this is the grading element of the knot complex of gradings $`(-2, -1)`. The generators of
+$`M_{\infty} \boxtimes N` are the elements $`\xi a` of the knot complex, and the degrees of $`\xi a`
+and $`\xi b` differ by $`\lambda^k` exactly when $`k = (M - 2A)(\xi b) - (M - 2A)(\xi a)`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inl_eq_iff`). So
+all generators lie in one orbit, as $`S^3` has one $`\operatorname{Spin}^c` structure, and the
+relative Maslov grading is $`M - 2A`, which the horizontal arrows, the differential of
+$`M_{\infty} \boxtimes N`, lower by one.
 
-**The surgery filling.** The module `M₀ = TauCeti.StrandsAlgebra.torusRho₂Rho₁TypeA` is graded by
-the fixed points of `c = λ gr(ρ₂) gr(ρ₁)`, and the generators of `M₀ ⊠ N` are the generators of the
-chains. Each has a **label** `r` (`TauCeti.SimplifiedKnotComplex.Grading.chainLabel`), an Alexander
-grading read along its chain, and a **Maslov shift** `μ`
-(`TauCeti.SimplifiedKnotComplex.Grading.chainMaslov`), such that its degree is `λ^μ` times the class
-of `(s₀, chainGrading r • t)` (`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`), where
-`chainGrading r = (λ gr(ρ₂₃))^(-r) (λ gr(ρ₁₂₃))⁻¹` (`TauCeti.SimplifiedKnotComplex.chainGrading`).
-The labels are periodic modulo the framing:
+*The surgery filling.* The module {forward_lean}`M₀ = TauCeti.StrandsAlgebra.torusRho₂Rho₁TypeA` is
+graded by the fixed points of $`c = \lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`,
+and the generators of $`M_0 \boxtimes N` are the generators of the chains. Each has a *label* $`r`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.chainLabel`), an Alexander grading read along its
+chain, and a *Maslov shift* $`\mu` ({forward}`TauCeti.SimplifiedKnotComplex.Grading.chainMaslov`),
+such that its degree is $`\lambda^\mu` times the class of
+$`(s_0, \operatorname{chainGrading}(r) \cdot t)`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`), where
+$`\operatorname{chainGrading}(r) = (\lambda \operatorname{gr}(\rho_{23}))^{-r} (\lambda \operatorname{gr}(\rho_{123}))^{-1}`
+({forward}`TauCeti.SimplifiedKnotComplex.chainGrading`). The labels are periodic modulo the framing:
 
-`chainGrading (r + j n) = λ^(2 j (r + 1) + n j (j - 1)) cʲ chainGrading r P_nʲ`
+$`\operatorname{chainGrading}(r + j n) = \lambda^{2 j (r + 1) + n j (j - 1)} c^j \operatorname{chainGrading}(r) P_n^j`
 
-(`TauCeti.SimplifiedKnotComplex.chainGrading_add_mul`), where `P_n` is the framing element, and the
-classes of `(s₀, chainGrading r • t)` are related by powers of `λ` only in this way
-(`TauCeti.SimplifiedKnotComplex.lambda_zpow_smul_mk_chainGrading_eq_iff`): the boundaries at the
-points `1` and `0` of an element relating them recover `j` and the exponent of `c`, and its Maslov
-component then fixes the exponent of `λ`. Consequently:
+({forward}`TauCeti.SimplifiedKnotComplex.chainGrading_add_mul`), where $`P_n` is the framing
+element, and the classes of $`(s_0, \operatorname{chainGrading}(r) \cdot t)` are related by powers
+of $`\lambda` only in this way
+({forward}`TauCeti.SimplifiedKnotComplex.lambda_zpow_smul_mk_chainGrading_eq_iff`): the boundaries
+at the points $`1` and $`0` of an element relating them recover $`j` and the exponent of $`c`, and
+its Maslov component then fixes the exponent of $`\lambda`. Consequently:
 
 * the degrees of two chain generators lie in the same orbit exactly when their labels are congruent
-  modulo `n`
-  (`TauCeti.SimplifiedKnotComplex.Grading.exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`),
-  as the `Spinᶜ` structures of the surgery `S³_n(K)` are indexed by `ℤ / n`;
-* the exponent of `λ` between two degrees in one orbit is given by
-  `TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`. For
-  `n ≠ 0` and two generators with the same label it is the difference of their Maslov shifts
-  (`Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq`, in the same
-  namespace). At the framing `0` the labels are not reduced, and `λᵏ` fixes the degree of a
-  generator of label `r` exactly when `2 (r + 1)` divides `k`: for `r ≠ -1` the relative Maslov
-  grading is only defined modulo `2 (r + 1)`, as for a nontorsion `Spinᶜ` structure.
+  modulo $`n`
+  ({forward}`TauCeti.SimplifiedKnotComplex.Grading.exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`),
+  as the $`\operatorname{Spin}^c` structures of the surgery $`S^3_n(K)` are indexed by
+  $`\mathbb{Z} / n`;
+* the exponent of $`\lambda` between two degrees in one orbit is given by
+  {forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`. For
+  $`n \ne 0` and two generators with the same label it is the difference of their Maslov shifts
+  ({forward (full := TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq)}`Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq`,
+  in the same namespace). At the framing $`0` the labels are not reduced, and $`\lambda^k` fixes the
+  degree of a generator of label $`r` exactly when $`2 (r + 1)` divides $`k`: for $`r \ne -1` the
+  relative Maslov grading is only defined modulo $`2 (r + 1)`, as for a nontorsion
+  $`\operatorname{Spin}^c` structure.
 
-For the unknot with framing `-(p + 1)` the generators are those of the unstable chain, with the
-`p + 1` labels `-1, …, -(p + 1)`, which recovers the `p + 1` orbits of the solid-torus pairing
-for `L(p + 1, 1)` (`TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`). These are
-computations with the algebraic modules and structures: identifying the orbits of `λ` with the
-`Spinᶜ` structures and the exponents with the Maslov gradings of the Floer homology of the filled
-manifolds is not part of this file.
+For the unknot with framing $`-(p + 1)` the generators are those of the unstable chain, with the
+$`p + 1` labels $`-1, \ldots, -(p + 1)`, which recovers the $`p + 1` orbits of the solid-torus
+pairing for $`L(p + 1, 1)` ({name}`TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`).
+These are computations with the algebraic modules and structures: identifying the orbits of
+$`\lambda` with the $`\operatorname{Spin}^c` structures and the exponents with the Maslov gradings
+of the Floer homology of the filled manifolds is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.SimplifiedKnotComplex.chainGrading`: the grading element of a chain label.
-* `TauCeti.SimplifiedKnotComplex.Grading.chainLabel`: the label of a chain generator.
-* `TauCeti.SimplifiedKnotComplex.Grading.chainMaslov`: the Maslov shift of a chain generator.
+* {forward}`TauCeti.SimplifiedKnotComplex.chainGrading`: the grading element of a chain label.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.chainLabel`: the label of a chain generator.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.chainMaslov`: the Maslov shift of a chain
+  generator.
 
 ## Main results
 
-* `TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inl_eq_iff`: the
-  meridional filling has one orbit, with relative Maslov grading `M - 2A`.
-* `TauCeti.SimplifiedKnotComplex.chainGrading_add_mul`: periodicity of the chain labels.
-* `TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`,
-  `TauCeti.SimplifiedKnotComplex.Grading.exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`,
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inl_eq_iff`: the
+  meridional filling has one orbit, with relative Maslov grading $`M - 2A`.
+* {forward}`TauCeti.SimplifiedKnotComplex.chainGrading_add_mul`: periodicity of the chain labels.
+* {forward}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`,
+  {forward}`TauCeti.SimplifiedKnotComplex.Grading.exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`,
   and its corollary for equal labels,
-  `Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq` in the same namespace:
-  the orbits and relative Maslov gradings of the surgery filling.
+  {forward (full := TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq)}`Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq`
+  in the same namespace: the orbits and relative Maslov gradings of the surgery filling.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
-  (gradings by `G`-sets and of the box tensor product), §11.2 (the gradings of the solid-torus
-  modules), Chapter 11 and Appendix A, Theorem A.11 (the type `D` structures of knot
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
+  (gradings by $`G`-sets and of the box tensor product), §11.2 (the gradings of the solid-torus
+  modules), Chapter 11 and Appendix A, Theorem A.11 (the type $`D` structures of knot
   complements).
 -/
 
@@ -112,7 +124,8 @@ namespace SimplifiedKnotComplex
 
 /-! ### Grading elements -/
 
-/-- `λ gr(ρ₃) gr(ρ₂) = gr(ρ₂₃)` is the grading element of gradings `(-2, -1)`. -/
+/-- $`\lambda \operatorname{gr}(\rho_3) \operatorname{gr}(\rho_2) = \operatorname{gr}(\rho_{23})` is
+the grading element of gradings $`(-2, -1)`. -/
 theorem lambda_mul_grading_two_three_mul_grading_one_two_eq_generatorGrading :
     (lambda : StrandGradingGroup (Fin 4)) * (single (2 : Fin 4) 3 (by decide)).grading *
       (single (1 : Fin 4) 2 (by decide)).grading = generatorGrading (-2) (-1) := by
@@ -125,11 +138,13 @@ theorem lambda_mul_grading_two_three_mul_grading_one_two_eq_generatorGrading :
 
 /-! ### The surgery grading elements -/
 
-/-- **The grading element of the chain label** `r`: the element of Maslov component `-1/2 - r` and
-boundary `r ([1] - [3]) + [0] - [3]`, which is `(λ gr(ρ₂₃))^(-r) (λ gr(ρ₁₂₃))⁻¹`
-(`chainGrading_eq_generatorGrading_mul`). Up to powers of `λ` and of `λ gr(ρ₂) gr(ρ₁)`, every
-generator of a chain of the type `D` structure of a knot complement has degree
-`chainGrading r • t` for an integer `r`, its label. -/
+/-- *The grading element of the chain label* {lean}`r`: the element of Maslov component $`-1/2 - r`
+and boundary $`r([1] - [3]) + [0] - [3]`, which is
+$`(\lambda \operatorname{gr}(\rho_{23}))^{-r} (\lambda \operatorname{gr}(\rho_{123}))^{-1}`
+({forward}`chainGrading_eq_generatorGrading_mul`). Up to powers of $`\lambda` and of
+$`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`, every generator of a chain of the
+type $`D` structure of a knot complement has degree $`\operatorname{chainGrading}(r) \cdot t` for an
+integer {lean}`r`, its label. -/
 def chainGrading (r : ℤ) : StrandGradingGroup (Fin 4) :=
   StrandGradingGroup.mk (-1 / 2 - r) (r • (Pi.single 1 1 - Pi.single 3 1) + Pi.single 0 1 -
     Pi.single 3 1)
@@ -144,8 +159,10 @@ theorem chainGrading_boundary (r : ℤ) :
       r • (Pi.single 1 1 - Pi.single 3 1) + Pi.single 0 1 - Pi.single 3 1 := by
   simp [chainGrading]
 
-/-- The grading element of the label `r` is `(λ gr(ρ₂₃))^(-r) (λ gr(ρ₁₂₃))⁻¹`, written with the
-grading element `gr(r, r) = (λ gr(ρ₂₃))^(-r)` of the knot complex. -/
+/-- The grading element of the label {lean}`r` is
+$`(\lambda \operatorname{gr}(\rho_{23}))^{-r} (\lambda \operatorname{gr}(\rho_{123}))^{-1}`, written
+with the grading element $`\operatorname{gr}(r, r) = (\lambda \operatorname{gr}(\rho_{23}))^{-r}` of
+the knot complex. -/
 theorem chainGrading_eq_generatorGrading_mul (r : ℤ) :
     chainGrading r = generatorGrading r r *
       ((lambda : StrandGradingGroup (Fin 4)) * (single (0 : Fin 4) 3 (by decide)).grading)⁻¹ := by
@@ -156,9 +173,10 @@ theorem chainGrading_eq_generatorGrading_mul (r : ℤ) :
   · fin_cases i <;> simp
     ring
 
-/-- **Periodicity of the chain labels.** Shifting the label by `j n` multiplies the grading element
-by `λ gr(ρ₂) gr(ρ₁)` to the power `j` on the left and by the framing element `P_n` to the power `j`
-on the right, up to `λ` to the power `2 j (r + 1) + n j (j - 1)`. -/
+/-- *Periodicity of the chain labels.* Shifting the label by $`j n` multiplies the grading element
+by $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` to the power {lean}`j` on the left
+and by the framing element $`P_n` to the power {lean}`j` on the right, up to $`\lambda` to the power
+$`2 j (r + 1) + n j (j - 1)`. -/
 theorem chainGrading_add_mul (r n j : ℤ) :
     chainGrading (r + j * n) = lambda ^ (2 * j * (r + 1) + n * j * (j - 1)) *
       ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 2 (by decide)).grading *
@@ -174,11 +192,11 @@ theorem chainGrading_add_mul (r n j : ℤ) :
 variable {S T : Type*} [MulAction (StrandGradingGroup (Fin 4)) S]
   [MulAction (StrandGradingGroup (Fin 4)) T]
 
-/-- **The chain labels classify the orbits.** Let the stabilizers of `s₀` and `t` lie in the
-subgroups generated by `c = λ gr(ρ₂) gr(ρ₁)` and by the framing element `P_n`, and let `c` fix `s₀`
-and `P_n` fix `t`. Then `λᵏ` carries the class of `(s₀, chainGrading r • t)` to that of
-`(s₀, chainGrading r' • t)` exactly when `r' = r + j n` and `k = 2 j (r + 1) + n j (j - 1)` for some
-integer `j`. -/
+/-- *The chain labels classify the orbits.* Let the stabilizers of {lean}`s₀` and {lean}`t` lie in
+the subgroups generated by $`c = \lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` and by
+the framing element $`P_n`, and let $`c` fix {lean}`s₀` and $`P_n` fix {lean}`t`. Then $`\lambda^k`
+carries the class of {lean}`(s₀, chainGrading r • t)` to that of {lean}`(s₀, chainGrading r' • t)`
+exactly when $`r' = r + j n` and $`k = 2 j (r + 1) + n j (j - 1)` for some integer $`j`. -/
 theorem lambda_zpow_smul_mk_chainGrading_eq_iff {n : ℤ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))
@@ -233,14 +251,16 @@ variable {R : Type*} [CommRing R] {G V H : Type*} [Fintype G] [DecidableEq G]
 
 namespace Grading
 
-/-! ### The filling with `M_∞` -/
+/-! ### The filling with $`M_{\infty}` -/
 
-/-- **The meridional filling has one orbit, graded by `M - 2A`.** Grade `torusRho₃Rho₂TypeA` by a
-set `S` in which `λ gr(ρ₃) gr(ρ₂)` fixes `s₀` and the stabilizer of `s₀` lies in the subgroup it
-generates, and the type `D` structure of the knot complement by `typeDGrading n t`, with the
-stabilizer of `t` in the subgroup generated by the framing element. Then `λᵏ` carries the degree
-`⟦s₀, gr(ξ a) • t⟧` of the generator `ξ a` of the box tensor product to that of `ξ b` exactly when
-`k` is the difference of the gradings `M - 2A` of `ξ b` and `ξ a`. -/
+/-- *The meridional filling has one orbit, graded by $`M - 2A`.* Grade {name}`torusRho₃Rho₂TypeA` by
+a set {lean}`S` in which $`\lambda \operatorname{gr}(\rho_3) \operatorname{gr}(\rho_2)` fixes
+{lean}`s₀` and the stabilizer of {lean}`s₀` lies in the subgroup it generates, and the type $`D`
+structure of the knot complement by $`\operatorname{typeDGrading}(n, t)`, with the stabilizer of
+{lean}`t` in the subgroup generated by the framing element. Then $`\lambda^k` carries the degree
+$`[s_0, \operatorname{gr}(\xi a) \cdot t]` of the generator $`\xi a` of the box tensor product to
+that of $`\xi b` exactly when {lean}`k` is the difference of the gradings $`M - 2A` of $`\xi b` and
+$`\xi a`. -/
 theorem lambda_zpow_smul_mk_typeDGrading_inl_eq_iff {n : ℤ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (2 : Fin 4) 3 (by decide)).grading * (single (1 : Fin 4) 2 (by decide)).grading))
@@ -276,14 +296,15 @@ theorem lambda_zpow_smul_mk_typeDGrading_inl_eq_iff {n : ℤ} {s₀ : S} {t : T}
       congr 1 <;> ring
     rw [this, mul_smul, BalancedProduct.mk_zpow_smul_right_of_smul_eq hcs₀]
 
-/-! ### The filling with `M₀` -/
+/-! ### The filling with $`M_0` -/
 
-/-- **The label** of a generator of a chain of the type `D` structure with framing `n`:
-`A(ξ s) - k - 1` for the generator `κ_k` of the chain of a vertical arrow out of `ξ s`,
-`A(η s) + k` for the generator `λ_k` of the chain of a horizontal arrow out of `η s`, and
-`τ - j - 1` below the framing `2τ`, `τ + j` from it on, for the generator `μ_j` of the unstable
-chain. The degree of the generator is `chainGrading` of its label, up to powers of `λ` and of
-`λ gr(ρ₂) gr(ρ₁)` (`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`). -/
+/-- *The label* of a generator of a chain of the type $`D` structure with framing {lean}`n`:
+$`A(\xi s) - k - 1` for the generator $`\kappa_k` of the chain of a vertical arrow out of $`\xi s`,
+$`A(\eta s) + k` for the generator $`\lambda_k` of the chain of a horizontal arrow out of $`\eta s`,
+and $`\tau - j - 1` below the framing $`2\tau`, $`\tau + j` from it on, for the generator $`\mu_j`
+of the unstable chain. The degree of the generator is {name}`chainGrading` of its label, up to
+powers of $`\lambda` and of $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`). -/
 def chainLabel (n : ℤ) : C.ChainGen n → ℤ
   | .inl ⟨v, k⟩ => 𝔤.alexander (C.vertSource v) - k - 1
   | .inr (.inl ⟨h, k⟩) => 𝔤.horizAlexander (C.horizSource h) + k
@@ -307,12 +328,12 @@ theorem chainLabel_unstableChain_of_le {n : ℤ} (hn : 2 * C.tau ≤ n)
     (j : Fin (n - 2 * C.tau).natAbs) : 𝔤.chainLabel n (.inr (.inr j)) = C.tau + j := by
   simp [chainLabel, not_lt.2 hn]
 
-/-- **The Maslov shift** of a generator of a chain of the type `D` structure with framing `n`: the
-exponent of `λ` relating its degree to `chainGrading` of its label
-(`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`). It is `M(ξ s) - 1` for the chain
-of a vertical arrow out of `ξ s`, `M(η s) + 2k + 1` for the generator `λ_k` of the chain of a
-horizontal arrow out of `η s`, and `-1` below the framing `2τ`, `0` from it on, for the unstable
-chain. -/
+/-- *The Maslov shift* of a generator of a chain of the type $`D` structure with framing {lean}`n`:
+the exponent of $`\lambda` relating its degree to {name}`chainGrading` of its label
+({forward}`TauCeti.SimplifiedKnotComplex.Grading.mk_typeDGrading_inr`). It is $`M(\xi s) - 1` for
+the chain of a vertical arrow out of $`\xi s`, $`M(\eta s) + 2k + 1` for the generator $`\lambda_k`
+of the chain of a horizontal arrow out of $`\eta s`, and $`-1` below the framing $`2\tau`, $`0` from
+it on, for the unstable chain. -/
 def chainMaslov (n : ℤ) : C.ChainGen n → ℤ
   | .inl ⟨v, _⟩ => 𝔤.maslov (C.vertSource v) - 1
   | .inr (.inl ⟨h, k⟩) => 𝔤.horizMaslov (C.horizSource h) + 2 * k + 1
@@ -336,8 +357,8 @@ theorem chainMaslov_unstableChain_of_le {n : ℤ} (hn : 2 * C.tau ≤ n)
     (j : Fin (n - 2 * C.tau).natAbs) : 𝔤.chainMaslov n (.inr (.inr j)) = 0 := by
   simp [chainMaslov, not_lt.2 hn]
 
-/-- The degree of the generator `λ_k` of a horizontal chain out of an element of gradings
-`(M, A)`, in terms of the grading element of its label `A + k`. -/
+/-- The degree of the generator $`\lambda_k` of a horizontal chain out of an element of gradings
+$`(M, A)`, in terms of the grading element of its label $`A + k`. -/
 private theorem horizChain_grading_eq (M A : ℤ) (k : ℕ) :
     (((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^ k)⁻¹ *
         (lambda * (single (2 : Fin 4) 3 (by decide)).grading)⁻¹ * generatorGrading M A =
@@ -352,9 +373,9 @@ private theorem horizChain_grading_eq (M A : ℤ) (k : ℕ) :
     ring
   · fin_cases i <;> simp <;> ring
 
-/-- The degree of the generator `κ_k` of a vertical chain out of an element of gradings `(M, A)`,
-and of the generator `μ_k` of the unstable chain below the framing `2τ`, in terms of the grading
-element of its label `A - k - 1`. -/
+/-- The degree of the generator $`\kappa_k` of a vertical chain out of an element of gradings
+$`(M, A)`, and of the generator $`\mu_k` of the unstable chain below the framing $`2\tau`, in terms
+of the grading element of its label $`A - k - 1`. -/
 private theorem vertChain_grading_eq (M A : ℤ) (k : ℕ) :
     ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^ k *
         (lambda * (single (0 : Fin 4) 1 (by decide)).grading)⁻¹ * generatorGrading M A =
@@ -366,8 +387,8 @@ private theorem vertChain_grading_eq (M A : ℤ) (k : ℕ) :
     ring
   · fin_cases i <;> simp <;> ring
 
-/-- The degree of the generator `μ_k` of the unstable chain from the framing `2τ` on, out of an
-element of gradings `(0, A)`, in terms of the grading element of its label `A + k`. -/
+/-- The degree of the generator $`\mu_k` of the unstable chain from the framing $`2\tau` on, out of
+an element of gradings $`(0, A)`, in terms of the grading element of its label $`A + k`. -/
 private theorem unstableChain_grading_eq (A : ℤ) (k : ℕ) :
     (((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 3 (by decide)).grading) ^ k)⁻¹ *
         (lambda * (single (0 : Fin 4) 3 (by decide)).grading)⁻¹ * generatorGrading 0 A =
@@ -379,9 +400,10 @@ private theorem unstableChain_grading_eq (A : ℤ) (k : ℕ) :
     ring
   · fin_cases i <;> simp <;> ring
 
-/-- **The degrees of the chain generators.** When `λ gr(ρ₂) gr(ρ₁)` fixes `s₀`, the class of
-`(s₀, gr x)` for a generator `x` of a chain is `λ` to its Maslov shift times the class of
-`(s₀, chainGrading (label x) • t)`. -/
+/-- *The degrees of the chain generators.* When
+$`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` fixes {lean}`s₀`, the class of
+$`(s_0, gr x)` for a generator {lean}`x` of a chain is $`\lambda` to its Maslov shift times the
+class of $`(s_0, \operatorname{chainGrading}(\operatorname{label}(x)) \cdot t)`. -/
 theorem mk_typeDGrading_inr {s₀ : S}
     (hcs₀ : (lambda * (single (1 : Fin 4) 2 (by decide)).grading *
       (single (0 : Fin 4) 1 (by decide)).grading) • s₀ = s₀) (n : ℤ) (t : T)
@@ -407,14 +429,16 @@ theorem mk_typeDGrading_inr {s₀ : S}
         unstableChain_grading_eq, 𝔤.chainMaslov_unstableChain_of_le (not_lt.1 hn),
         𝔤.chainLabel_unstableChain_of_le (not_lt.1 hn), zpow_zero, one_mul]
 
-/-- **The orbits and relative Maslov gradings of the filling with `M₀`.** Grade
-`torusRho₂Rho₁TypeA` by a set `S` in which `c = λ gr(ρ₂) gr(ρ₁)` fixes `s₀` and the stabilizer of
-`s₀` lies in the subgroup it generates, and the type `D` structure of the knot complement by
-`typeDGrading n t`, where the framing element fixes `t` and the stabilizer of `t` lies in the
-subgroup it generates. Then `λᵏ` carries the degree `⟦s₀, gr x⟧` of a chain generator `x` of the
-box tensor product to that of `y` exactly when, for some integer `j`, the label of `y` is the label
-`r` of `x` plus `j n` and `k` is the difference of their Maslov shifts plus
-`2 j (r + 1) + n j (j - 1)`. -/
+/-- *The orbits and relative Maslov gradings of the filling with $`M_0`.* Grade
+{name}`torusRho₂Rho₁TypeA` by a set {lean}`S` in which
+$`c = \lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` fixes {lean}`s₀` and the
+stabilizer of {lean}`s₀` lies in the subgroup it generates, and the type $`D` structure of the knot
+complement by $`\operatorname{typeDGrading}(n, t)`, where the framing element fixes {lean}`t` and
+the stabilizer of {lean}`t` lies in the subgroup it generates. Then $`\lambda^k` carries the degree
+$`[s_0, \operatorname{gr}(x)]` of a chain generator {lean}`x` of the box tensor product to that of
+{lean}`y` exactly when, for some integer $`j`, the label of {lean}`y` is the label $`r` of {lean}`x`
+plus $`j n` and {lean}`k` is the difference of their Maslov shifts plus
+$`2 j (r + 1) + n j (j - 1)`. -/
 theorem lambda_zpow_smul_mk_typeDGrading_inr_eq_iff {n : ℤ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))
@@ -436,10 +460,10 @@ theorem lambda_zpow_smul_mk_typeDGrading_inr_eq_iff {n : ℤ} {s₀ : S} {t : T}
   refine exists_congr fun j ↦ and_congr_right fun _ ↦ ?_
   constructor <;> intro h <;> linarith
 
-/-- **The orbits of the filling with `M₀` are the labels modulo the framing.** Under the hypotheses
-of `TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`, the
+/-- *The orbits of the filling with $`M_0` are the labels modulo the framing.* Under the hypotheses
+of {name}`TauCeti.SimplifiedKnotComplex.Grading.lambda_zpow_smul_mk_typeDGrading_inr_eq_iff`, the
 degrees of two chain generators of the box tensor product lie in the same orbit of the powers of
-`λ` exactly when their labels are congruent modulo `n`. -/
+$`\lambda` exactly when their labels are congruent modulo {lean}`n`. -/
 theorem exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff {n : ℤ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))
@@ -460,9 +484,9 @@ theorem exists_lambda_zpow_smul_mk_typeDGrading_inr_eq_iff {n : ℤ} {s₀ : S} 
   · rintro ⟨j, hj⟩
     exact ⟨_, j, by linarith, rfl⟩
 
-/-- **The relative Maslov grading of the filling with `M₀`.** Away from the framing `0`, two chain
-generators of the box tensor product with the same label have degrees differing by `λᵏ` exactly
-when `k` is the difference of their Maslov shifts. -/
+/-- *The relative Maslov grading of the filling with $`M_0`.* Away from the framing $`0`, two chain
+generators of the box tensor product with the same label have degrees differing by $`\lambda^k`
+exactly when {lean}`k` is the difference of their Maslov shifts. -/
 theorem lambda_zpow_smul_mk_typeDGrading_inr_eq_iff_of_chainLabel_eq {n : ℤ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))

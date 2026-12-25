@@ -10,74 +10,82 @@ public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic
 import Mathlib.Algebra.Algebra.Operations
 import TauCeti.Data.Finset.Image
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The generators `a(ρ, h)` of the matched subalgebra
+# The generators $`a(\rho, h)` of the matched subalgebra
 
 This file develops the explicit spanning description of the matched subalgebra
-`TauCeti.StrandsAlgebra.matchedSubalgebra R M`
-(`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic`) in terms of the generators
-`a(ρ, h)` of Lipshitz, Ozsváth and Thurston.
+{name}`TauCeti.StrandsAlgebra.matchedSubalgebra` of $`R` and $`M`
+({module}`TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic`) in terms of the generators
+$`a(\rho, h)` of Lipshitz, Ozsváth and Thurston.
 
-A generator `a(ρ, h)` (`TauCeti.StrandsAlgebra.horizontalCompletion`) is obtained from a diagram
-`ρ` without horizontal strands and a set `h` of pairs by summing over all ways of adding one
-horizontal strand at a point of each pair in `h`. The product of two generators is again a
-generator or zero (`TauCeti.StrandsAlgebra.horizontalCompletion_mul_horizontalCompletion`), so
-their span `TauCeti.StrandsAlgebra.matchedAlgebra` is a non-unital subalgebra, and `∑ₛ I(s)`
-(`TauCeti.StrandsAlgebra.matchedOne`) is a two-sided unit for it. A horizontal strand of the first
-factor over a pair in `M(σ⁻)` must sit where a strand of `σ` starts, and one of the second factor
-over a pair in `M(ρ⁺)` must sit where a strand of `ρ` ends; over a pair in `h ∩ k` both factors
-have a horizontal strand at the same freely chosen point. Common horizontal strands do not affect
-composability (`TauCeti.StrandDiagram.composable_addHorizontal_iff`), so the nonzero products are
-indexed by the choices over `h ∩ k` and sum to a single generator.
+A generator $`a(\rho, h)` ({forward}`TauCeti.StrandsAlgebra.horizontalCompletion`) is obtained from
+a diagram $`\rho` without horizontal strands and a set $`h` of pairs by summing over all ways of
+adding one horizontal strand at a point of each pair in $`h`. The product of two generators is again
+a generator or zero
+({forward}`TauCeti.StrandsAlgebra.horizontalCompletion_mul_horizontalCompletion`), so their span
+{forward}`TauCeti.StrandsAlgebra.matchedAlgebra` is a non-unital subalgebra, and $`\sum_s I(s)`
+({name}`TauCeti.StrandsAlgebra.matchedOne`) is a two-sided unit for it. A horizontal strand of the
+first factor over a pair in $`M(\sigma^-)` must sit where a strand of $`\sigma` starts, and one of
+the second factor over a pair in $`M(\rho^+)` must sit where a strand of $`\rho` ends; over a pair
+in $`h \cap k` both factors have a horizontal strand at the same freely chosen point. Common
+horizontal strands do not affect composability
+({name}`TauCeti.StrandDiagram.composable_addHorizontal_iff`), so the nonzero products are indexed by
+the choices over $`h \cap k` and sum to a single generator.
 
 The span of the generators is the matched subalgebra
-(`TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra`), so the algebra of a matching is
-also closed under the differential
-(`TauCeti.StrandsAlgebra.differential_mem_matchedAlgebra`). The summands of `a(ρ, h)` are the
-diagrams which, with their horizontal strands removed (`TauCeti.StrandDiagram.eraseHorizontal`),
-are `ρ`, and whose horizontal strands sit at one point of each pair in `h`; moving a horizontal
-strand to the other point of its pair permutes them, and any two of them are joined by a sequence
-of such moves. So `a(ρ, h)` is the matched completion sum of any of its summands
-(`TauCeti.StrandsAlgebra.horizontalCompletion_eq_matchedSum`) and lies in the matched subalgebra.
-Conversely, a diagram with no two matched starting or end points splits into a generator
-(`TauCeti.StrandsAlgebra.isMatchedGenerator_eraseHorizontal`), so the matched completion sums
-spanning the matched subalgebra are generators.
+({forward}`TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra`), so the algebra of a
+matching is also closed under the differential
+({forward}`TauCeti.StrandsAlgebra.differential_mem_matchedAlgebra`). The summands of $`a(\rho, h)`
+are the diagrams which, with their horizontal strands removed
+({name}`TauCeti.StrandDiagram.eraseHorizontal`), are $`\rho`, and whose horizontal strands sit at
+one point of each pair in $`h`; moving a horizontal strand to the other point of its pair permutes
+them, and any two of them are joined by a sequence of such moves. So $`a(\rho, h)` is the matched
+completion sum of any of its summands
+({forward}`TauCeti.StrandsAlgebra.horizontalCompletion_eq_matchedSum`) and lies in the matched
+subalgebra. Conversely, a diagram with no two matched starting or end points splits into a generator
+({forward}`TauCeti.StrandsAlgebra.isMatchedGenerator_eraseHorizontal`), so the matched completion
+sums spanning the matched subalgebra are generators.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.IsMatchedGenerator M ρ h`: `ρ` has no horizontal strands, `M` is
-  injective on its starting points and on its end points, and `h` avoids their images.
-* `TauCeti.StrandsAlgebra.matchedChoices M h`: the choices of one point of each pair in `h`.
-* `TauCeti.StrandsAlgebra.horizontalCompletion M ρ h`: the generator `a(ρ, h)`.
-* `TauCeti.StrandsAlgebra.matchedAlgebra R M`: the span of the `a(ρ, h)`, a non-unital subalgebra
-  of the strands algebra.
+* {forward}`TauCeti.StrandsAlgebra.IsMatchedGenerator` M ρ h: $`\rho` has no horizontal strands,
+  $`M` is injective on its starting points and on its end points, and $`h` avoids their images.
+* {forward}`TauCeti.StrandsAlgebra.matchedChoices` M h: the choices of one point of each pair in
+  $`h`.
+* {forward}`TauCeti.StrandsAlgebra.horizontalCompletion` M ρ h: the generator $`a(\rho, h)`.
+* {forward}`TauCeti.StrandsAlgebra.matchedAlgebra` R M: the span of the $`a(\rho, h)`, a non-unital
+  subalgebra of the strands algebra.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.horizontalCompletion_mul_horizontalCompletion`: the product of two
-  generators.
-* `TauCeti.StrandsAlgebra.matchedOne_mul`, `TauCeti.StrandsAlgebra.mul_matchedOne`: `∑ₛ I(s)` is
-  a two-sided unit for `matchedAlgebra R M`.
-* `TauCeti.StrandsAlgebra.repr_horizontalCompletion_apply`: the coefficients of `a(ρ, h)`, so
-  that `a(ρ, h) ≠ 0` over a nontrivial semiring when `h` consists of pairs of the matching
-  (`TauCeti.StrandsAlgebra.horizontalCompletion_ne_zero`).
-* `TauCeti.StrandsAlgebra.horizontalCompletion_eq_matchedSum`: `a(ρ, h)` is the matched
+* {forward}`TauCeti.StrandsAlgebra.horizontalCompletion_mul_horizontalCompletion`: the product of
+  two generators.
+* {forward}`TauCeti.StrandsAlgebra.matchedOne_mul`,
+  {forward}`TauCeti.StrandsAlgebra.mul_matchedOne`: $`\sum_s I(s)` is a two-sided unit for
+  {forward}`TauCeti.StrandsAlgebra.matchedAlgebra` R M.
+* {forward}`TauCeti.StrandsAlgebra.repr_horizontalCompletion_apply`: the coefficients of
+  $`a(\rho, h)`, so that $`a(\rho, h) \ne 0` over a nontrivial semiring when $`h` consists of pairs
+  of the matching ({forward}`TauCeti.StrandsAlgebra.horizontalCompletion_ne_zero`).
+* {forward}`TauCeti.StrandsAlgebra.horizontalCompletion_eq_matchedSum`: $`a(\rho, h)` is the matched
   completion sum of any of its summands.
-* `TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra`: the span of the generators
-  `a(ρ, h)` is the matched subalgebra.
-* `TauCeti.StrandsAlgebra.differential_mem_matchedAlgebra`: the algebra of a matching is closed
-  under the differential.
-* `TauCeti.StrandsAlgebra.repr_matchedIdem_apply_idOn`: the coefficient of `I(s)` at the identity
-  diagram of a set of points over `s` is `1`.
-* `TauCeti.StrandsAlgebra.repr_apply_idOn_eq`: an element of the matched subalgebra takes the same
-  value at the identity diagrams of any two sets of points over the same pairs.
+* {forward}`TauCeti.StrandsAlgebra.matchedAlgebra_eq_matchedSubalgebra`: the span of the generators
+  $`a(\rho, h)` is the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.differential_mem_matchedAlgebra`: the algebra of a matching is
+  closed under the differential.
+* {forward}`TauCeti.StrandsAlgebra.repr_matchedIdem_apply_idOn`: the coefficient of $`I(s)` at the
+  identity diagram of a set of points over $`s` is $`1`.
+* {forward}`TauCeti.StrandsAlgebra.repr_apply_idOn_eq`: an element of the matched subalgebra takes
+  the same value at the identity diagrams of any two sets of points over the same pairs.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (pointed
-  matched circles, the idempotents `I(s)`, the elements `a(ρ)` and the algebra `A(Z)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (pointed
+  matched circles, the idempotents $`I(s)`, the elements $`a(\rho)` and the algebra $`A(Z)`).
 -/
 
 public section
@@ -92,9 +100,9 @@ namespace StrandDiagram
 
 variable {α : Type*} [LinearOrder α] [Fintype α] {a b : α}
 
-/-- Moving the horizontal strand of `ρ.addHorizontal U` at a point `a ∈ U` to a point `b ∉ U`
-gives `ρ` with horizontal strands added along `U` with `a` replaced by `b`, provided no strand of
-`ρ` starts or ends at `a` or at `b`. -/
+/-- Moving the horizontal strand of {lean}`ρ.addHorizontal U` at a point $`a \in U` to a point
+$`b \notin U` gives {lean}`ρ` with horizontal strands added along {lean}`U` with {lean}`a` replaced
+by {lean}`b`, provided no strand of {lean}`ρ` starts or ends at {lean}`a` or at {lean}`b`. -/
 theorem swapHorizontal_addHorizontal {ρ : StrandDiagram α} {U : Finset α} (ha : a ∈ U) (hb : b ∉ U)
     (has : a ∉ ρ.source) (hat : a ∉ ρ.target) (hbs : b ∉ ρ.source) (hbt : b ∉ ρ.target) :
     (ρ.addHorizontal U).swapHorizontal a b = ρ.addHorizontal (insert b (U.erase a)) := by
@@ -125,15 +133,16 @@ open StrandDiagram
 
 variable {R α β : Type*} [CommSemiring R] [LinearOrder α] [Fintype α]
 
-/-! ### The generators `a(ρ, h)` and their products -/
+/-! ### The generators $`a(\rho, h)` and their products -/
 
 section Generators
 
 variable [DecidableEq β] (M : α → β)
 
-/-- The pair `(ρ, h)` indexes a generator of the algebra of the matching `M`: `ρ` has no
-horizontal strands, `M` is injective on its starting points and on its end points, and the set `h`
-of pairs along which horizontal strands are added avoids the pairs of those points. -/
+/-- The pair $`(\rho, h)` indexes a generator of the algebra of the matching {lean}`M`: {lean}`ρ`
+has no horizontal strands, {lean}`M` is injective on its starting points and on its end points, and
+the set {lean}`h` of pairs along which horizontal strands are added avoids the pairs of those
+points. -/
 structure IsMatchedGenerator (ρ : StrandDiagram α) (h : Finset β) : Prop where
   notMem_self : ∀ i, i ∉ ρ i
   injOn_source : Set.InjOn M ρ.source
@@ -141,8 +150,8 @@ structure IsMatchedGenerator (ρ : StrandDiagram α) (h : Finset β) : Prop wher
   disjoint_source : Disjoint (ρ.source.image M) h
   disjoint_target : Disjoint (ρ.target.image M) h
 
-/-- The choices of one point of each pair in `h`: the finite sets `U` with `M(U) = h` and `#U = #h`,
-so that `M` is injective on `U` (`mem_matchedChoices`). -/
+/-- The choices of one point of each pair in {lean}`h`: the finite sets $`U` with $`M(U) = h` and
+{forward_lean}`#U = #h`, so that {lean}`M` is injective on $`U` ({forward}`mem_matchedChoices`). -/
 def matchedChoices (h : Finset β) : Finset (Finset α) :=
   {U | U.image M = h ∧ #U = #h}
 
@@ -157,8 +166,8 @@ theorem mem_matchedChoices {h : Finset β} {U : Finset α} :
   rw [← card_image_iff, hU, eq_comm]
 
 omit [LinearOrder α] in
-/-- There is a choice of one point of each pair in `h` exactly when `h` consists of pairs of
-`M`. -/
+/-- There is a choice of one point of each pair in {lean}`h` exactly when {lean}`h` consists of
+pairs of {lean}`M`. -/
 @[simp]
 theorem matchedChoices_nonempty_iff {h : Finset β} :
     (matchedChoices M h).Nonempty ↔ h ⊆ univ.image M := by
@@ -170,10 +179,11 @@ theorem matchedChoices_nonempty_iff {h : Finset β} :
   exact ⟨u, mem_matchedChoices.2 ⟨hus, hu⟩⟩
 
 variable (M) in
-/-- The element `a(ρ, h)` of the algebra of the matching `M`: the sum of the diagrams obtained from
-`ρ` by adding a horizontal strand at one point of each pair in `h`, over all such choices `U`. When
-`IsMatchedGenerator M ρ h` holds, each summand is `ρ` together with these horizontal strands; for
-other inputs, the strands of `ρ` starting or ending at a chosen point are dropped. -/
+/-- The element $`a(\rho, h)` of the algebra of the matching {lean}`M`: the sum of the diagrams
+obtained from {lean}`ρ` by adding a horizontal strand at one point of each pair in {lean}`h`, over
+all such choices $`U`. When {lean}`IsMatchedGenerator M ρ h` holds, each summand is {lean}`ρ`
+together with these horizontal strands; for other inputs, the strands of {lean}`ρ` starting or
+ending at a chosen point are dropped. -/
 def horizontalCompletion (ρ : StrandDiagram α) (h : Finset β) : StrandsAlgebra R α :=
   ∑ U ∈ matchedChoices M h, of (ρ.addHorizontal U)
 
@@ -182,13 +192,14 @@ theorem horizontalCompletion_def (ρ : StrandDiagram α) (h : Finset β) :
       ∑ U ∈ matchedChoices M h, of (ρ.addHorizontal U) :=
   (rfl)
 
-/-- With no pairs to add horizontal strands along, `a(ρ, ∅)` is the diagram `ρ` itself. -/
+/-- With no pairs to add horizontal strands along, $`a(\rho, \emptyset)` is the diagram {lean}`ρ`
+itself. -/
 @[simp]
 theorem horizontalCompletion_empty (ρ : StrandDiagram α) :
     (horizontalCompletion M ρ ∅ : StrandsAlgebra R α) = of ρ := by
   simp [horizontalCompletion_def, matchedChoices, image_eq_empty, filter_eq']
 
-/-- `a(ρ, h)` is zero unless `h` consists of pairs of `M`. -/
+/-- $`a(\rho, h)` is zero unless {lean}`h` consists of pairs of {lean}`M`. -/
 theorem horizontalCompletion_eq_zero_of_not_subset (ρ : StrandDiagram α) {h : Finset β}
     (hh : ¬h ⊆ univ.image M) : (horizontalCompletion M ρ h : StrandsAlgebra R α) = 0 :=
   (horizontalCompletion_def ρ h).trans <| sum_eq_zero fun U hU ↦
@@ -198,18 +209,18 @@ namespace IsMatchedGenerator
 
 variable {ρ : StrandDiagram α} {h : Finset β}
 
-/-- Horizontal strands over the pairs of `h` avoid the starting points of `ρ`. -/
+/-- Horizontal strands over the pairs of {lean}`h` avoid the starting points of {lean}`ρ`. -/
 theorem disjoint_source_of_image_subset (hρ : IsMatchedGenerator M ρ h) {U : Finset α}
     (hU : U.image M ⊆ h) : Disjoint ρ.source U :=
   (disjoint_of_subset_right hU hρ.disjoint_source).of_image_finset
 
-/-- Horizontal strands over the pairs of `h` avoid the end points of `ρ`. -/
+/-- Horizontal strands over the pairs of {lean}`h` avoid the end points of {lean}`ρ`. -/
 theorem disjoint_target_of_image_subset (hρ : IsMatchedGenerator M ρ h) {U : Finset α}
     (hU : U.image M ⊆ h) : Disjoint ρ.target U :=
   (disjoint_of_subset_right hU hρ.disjoint_target).of_image_finset
 
-/-- A pair `(ρ, ∅)` indexing a generator stays one when horizontal strands are added along pairs
-avoiding the ends of the chords. -/
+/-- A pair $`(\rho, \emptyset)` indexing a generator stays one when horizontal strands are added
+along pairs avoiding the ends of the chords. -/
 theorem of_disjoint (hρ : IsMatchedGenerator M ρ ∅)
     (hh : Disjoint (ρ.source.image M ∪ ρ.target.image M) h) : IsMatchedGenerator M ρ h where
   notMem_self := hρ.notMem_self
@@ -220,8 +231,8 @@ theorem of_disjoint (hρ : IsMatchedGenerator M ρ ∅)
 
 end IsMatchedGenerator
 
-/-- For a set of Reeb chords without horizontal strands, `(ρ, ∅)` indexes a generator exactly when
-no two chords start, or end, at matched points. -/
+/-- For a set of Reeb chords without horizontal strands, $`(\rho, \emptyset)` indexes a generator
+exactly when no two chords start, or end, at matched points. -/
 theorem isMatchedGenerator_empty_iff {ρ : StrandDiagram α} (hρ : ∀ i, i ∉ ρ i) :
     IsMatchedGenerator M ρ ∅ ↔ Set.InjOn M ρ.source ∧ Set.InjOn M ρ.target :=
   ⟨fun h ↦ ⟨h.injOn_source, h.injOn_target⟩, fun h ↦
@@ -231,10 +242,10 @@ section Product
 
 variable {ρ σ : StrandDiagram α} {h k : Finset β}
 
-/-- The composable pairs of summands of `a(ρ, h)` and `a(σ, k)`: the horizontal strands of the
-first factor over the starting pairs of `σ` sit at the starting points of `σ`, those of the second
-factor over the end pairs of `ρ` sit at the end points of `ρ`, and all other horizontal strands
-are common to both factors, over the pairs of `h ∩ k`. -/
+/-- The composable pairs of summands of $`a(\rho, h)` and $`a(\sigma, k)`: the horizontal strands of
+the first factor over the starting pairs of {lean}`σ` sit at the starting points of {lean}`σ`, those
+of the second factor over the end pairs of {lean}`ρ` sit at the end points of {lean}`ρ`, and all
+other horizontal strands are common to both factors, over the pairs of $`h \cap k`. -/
 private theorem eq_union_inter_of_composable (hρ : IsMatchedGenerator M ρ h)
     (hσ : IsMatchedGenerator M σ k) {U V : Finset α} (hU : U.image M = h) (hV : V.image M = k)
     (hUV : (ρ.addHorizontal U).Composable (σ.addHorizontal V)) :
@@ -270,21 +281,21 @@ private theorem eq_union_inter_of_composable (hρ : IsMatchedGenerator M ρ h)
       refine ⟨x, ⟨hxU, ?_⟩, rfl⟩
       exact ((hmem x).1 (Or.inr hxU)).resolve_left fun hxS ↦ hSk x hxS hmk
 
-/-- The horizontal strands of `a(ρ, h)` forced at the points of `A` over `h` avoid the end points
-of `ρ`, so they add to its starting points. -/
+/-- The horizontal strands of $`a(\rho, h)` forced at the points of {lean}`A` over {lean}`h` avoid
+the end points of {lean}`ρ`, so they add to its starting points. -/
 private theorem source_addHorizontal_filter (hρ : IsMatchedGenerator M ρ h) (A : Finset α) :
     (ρ.addHorizontal {i ∈ A | M i ∈ h}).source = ρ.source ∪ {i ∈ A | M i ∈ h} :=
   StrandDiagram.source_addHorizontal
     (hρ.disjoint_target_of_image_subset (image_filter_mem_subset _ _ _))
 
-/-- The horizontal strands of `a(ρ, h)` forced at the points of `A` over `h` avoid the starting
-points of `ρ`, so they add to its end points. -/
+/-- The horizontal strands of $`a(\rho, h)` forced at the points of {lean}`A` over {lean}`h` avoid
+the starting points of {lean}`ρ`, so they add to its end points. -/
 private theorem target_addHorizontal_filter (hρ : IsMatchedGenerator M ρ h) (A : Finset α) :
     (ρ.addHorizontal {i ∈ A | M i ∈ h}).target = ρ.target ∪ {i ∈ A | M i ∈ h} :=
   StrandDiagram.target_addHorizontal
     (hρ.disjoint_source_of_image_subset (image_filter_mem_subset _ _ _))
 
-/-- Adding common horizontal strands over `h ∩ k` to the forced parts of two summands does not
+/-- Adding common horizontal strands over $`h \cap k` to the forced parts of two summands does not
 change their composability, and commutes with their product. -/
 private theorem composable_and_trans_of_image_subset_inter (hρ : IsMatchedGenerator M ρ h)
     (hσ : IsMatchedGenerator M σ k) {W : Finset α} (hW : W.image M ⊆ h ∩ k) :
@@ -324,9 +335,9 @@ private theorem composable_and_trans_of_image_subset_inter (hρ : IsMatchedGener
   exact StrandDiagram.addHorizontal_trans_addHorizontal fun _ _ ↦
     StrandDiagram.notMem_of_mem_of_disjoint_target h₁t
 
-/-- If every pair of `h` outside `k` is a pair of a point of `A`, the points of `A` over `h`
-together with a choice over `h ∩ k` form a choice over `h`. Here `A` is the set of starting points
-of the second factor, or that of end points of the first. -/
+/-- If every pair of {lean}`h` outside {lean}`k` is a pair of a point of {lean}`A`, the points of
+{lean}`A` over {lean}`h` together with a choice over $`h \cap k` form a choice over {lean}`h`. Here
+{lean}`A` is the set of starting points of the second factor, or that of end points of the first. -/
 private theorem filter_union_mem_matchedChoices {A W : Finset α} {h k : Finset β}
     (hA : Set.InjOn M A) (hAk : Disjoint (A.image M) k) (hh : h ⊆ A.image M ∪ k)
     (hW : W ∈ matchedChoices M (h ∩ k)) : {i ∈ A | M i ∈ h} ∪ W ∈ matchedChoices M h := by
@@ -338,9 +349,10 @@ private theorem filter_union_mem_matchedChoices {A W : Finset α} {h k : Finset 
     (image_subset_image (filter_subset _ _))
     (disjoint_of_subset_right (hWim.le.trans inter_subset_right) hAk))
 
-/-- Under the pair condition `M(ρ⁺) ∪ h = M(σ⁻) ∪ k`, the pairs of choices over `h` and over `k`
-whose summands have a nonzero product are the images of the choices `W` over `h ∩ k` under
-`W ↦ (U₀ ∪ W, V₀ ∪ W)`, so the expanded product `a(ρ, h) a(σ, k)` is a sum over `h ∩ k`. -/
+/-- Under the pair condition $`M(\rho^+) \cup h = M(\sigma^-) \cup k`, the pairs of choices over
+{lean}`h` and over {lean}`k` whose summands have a nonzero product are the images of the choices
+$`W` over $`h \cap k` under $`W \mapsto (U_0 \cup W, V_0 \cup W)`, so the expanded product
+$`a(\rho, h) a(\sigma, k)` is a sum over $`h \cap k`. -/
 private theorem sum_mul_eq_sum_matchedChoices_inter (hρ : IsMatchedGenerator M ρ h)
     (hσ : IsMatchedGenerator M σ k) (hC : ρ.target.image M ∪ h = σ.source.image M ∪ k) :
     ∑ p ∈ matchedChoices M h ×ˢ matchedChoices M k,
@@ -377,12 +389,12 @@ private theorem sum_mul_eq_sum_matchedChoices_inter (hρ : IsMatchedGenerator M 
     exact ⟨mem_matchedChoices.2 ⟨h₃, (mem_matchedChoices.1 hU).2.mono
       (coe_subset.2 inter_subset_left)⟩, Prod.ext h₁.symm h₂.symm⟩
 
-/-- **The product of two generators of the algebra of a matching.** Let `U₀` be the starting
-points of `σ` over the pairs of `h` and `V₀` the end points of `ρ` over the pairs of `k`. The
-product `a(ρ, h) a(σ, k)` is zero unless the pairs at the right of the first factor are those at
-the left of the second, `M(ρ⁺) ∪ h = M(σ⁻) ∪ k`, and `ρ` with horizontal strands at `U₀` is
-composable with `σ` with horizontal strands at `V₀`; then it is the generator of their
-composite and of the common pairs `h ∩ k`. -/
+/-- *The product of two generators of the algebra of a matching.* Let $`U_0` be the starting points
+of {lean}`σ` over the pairs of {lean}`h` and $`V_0` the end points of {lean}`ρ` over the pairs of
+{lean}`k`. The product $`a(\rho, h) a(\sigma, k)` is zero unless the pairs at the right of the first
+factor are those at the left of the second, $`M(\rho^+) \cup h = M(\sigma^-) \cup k`, and {lean}`ρ`
+with horizontal strands at $`U_0` is composable with {lean}`σ` with horizontal strands at $`V_0`;
+then it is the generator of their composite and of the common pairs $`h \cap k`. -/
 theorem horizontalCompletion_mul_horizontalCompletion (hρ : IsMatchedGenerator M ρ h)
     (hσ : IsMatchedGenerator M σ k) :
     (horizontalCompletion M ρ h * horizontalCompletion M σ k : StrandsAlgebra R α) =
@@ -414,8 +426,8 @@ theorem horizontalCompletion_mul_horizontalCompletion (hρ : IsMatchedGenerator 
     rw [← h₁, ← h₂] at this
     exact this.1 hUV
 
-/-- The composite in `horizontalCompletion_mul_horizontalCompletion`, together with the common
-pairs `h ∩ k`, again indexes a generator. -/
+/-- The composite in {name}`horizontalCompletion_mul_horizontalCompletion`, together with the common
+pairs $`h \cap k`, again indexes a generator. -/
 theorem IsMatchedGenerator.trans (hρ : IsMatchedGenerator M ρ h) (hσ : IsMatchedGenerator M σ k)
     (hτ : (ρ.addHorizontal {i ∈ σ.source | M i ∈ h}).Composable
       (σ.addHorizontal {i ∈ ρ.target | M i ∈ k})) :
@@ -464,13 +476,14 @@ end Product
 
 open scoped Pointwise in
 variable (R M) in
-/-- The algebra of the matching `M`, spanned by the elements `a(ρ, h)`. For the matching of a
-pointed matched circle `Z` this is the span description of the algebra `A(Z)` of Lipshitz,
-Ozsváth and Thurston; `matchedSubalgebra R M` is the intrinsic description, and the two agree
-(`matchedAlgebra_eq_matchedSubalgebra`). It is closed under multiplication because the product of
-two of its generators is again one or zero (`horizontalCompletion_mul_horizontalCompletion`), and
-under the differential (`differential_mem_matchedAlgebra`). It is a
-non-unital subalgebra of the strands algebra; its own unit is `matchedOne R M`. -/
+/-- The algebra of the matching {lean}`M`, spanned by the elements $`a(\rho, h)`. For the matching
+of a pointed matched circle $`Z` this is the span description of the algebra $`A(Z)` of Lipshitz,
+Ozsváth and Thurston; {lean}`matchedSubalgebra R M` is the intrinsic description, and the two agree
+({forward}`matchedAlgebra_eq_matchedSubalgebra`). It is closed under multiplication because the
+product of two of its generators is again one or zero
+({name}`horizontalCompletion_mul_horizontalCompletion`), and under the differential
+({forward}`differential_mem_matchedAlgebra`). It is a non-unital subalgebra of the strands algebra;
+its own unit is {lean}`matchedOne R M`. -/
 def matchedAlgebra : NonUnitalSubalgebra R (StrandsAlgebra R α) :=
   (Submodule.span R {x | ∃ ρ h, IsMatchedGenerator M ρ h ∧ horizontalCompletion M ρ h = x}
     ).toNonUnitalSubalgebra fun x y hx hy ↦ by
@@ -495,7 +508,7 @@ theorem horizontalCompletion_mem_matchedAlgebra {ρ : StrandDiagram α} {h : Fin
   Submodule.subset_span ⟨ρ, h, hρ, rfl⟩
 
 /-- To prove a linear property of the elements of the algebra of a matching, it suffices to prove
-it for the generators `a(ρ, h)`. -/
+it for the generators $`a(\rho, h)`. -/
 @[elab_as_elim]
 theorem matchedAlgebra_induction {p : (x : StrandsAlgebra R α) → x ∈ matchedAlgebra R M → Prop}
     (generator : ∀ ρ h (hρ : IsMatchedGenerator M ρ h),
@@ -529,29 +542,29 @@ theorem isMatchedGenerator_idOn_empty (s : Finset β) :
   disjoint_source := by simp
   disjoint_target := by simp
 
-/-- The single strand of a chord `i < j`, with no horizontal strands added, indexes a generator. -/
+/-- The single strand of a chord $`i < j`, with no horizontal strands added, indexes a generator. -/
 theorem isMatchedGenerator_single_empty {i j : α} (h : i < j) :
     IsMatchedGenerator M (single i j h.le) ∅ :=
   ⟨fun _ hk ↦ h.ne ((mem_single.1 hk).1.symm.trans (mem_single.1 hk).2), by simp, by simp,
     disjoint_empty_right _, disjoint_empty_right _⟩
 
 variable {M} in
-/-- A chord `i ↦ j` with horizontal strands over a set `k` of pairs indexes a generator when the
-pairs of its ends are not in `k`. -/
+/-- A chord $`i \mapsto j` with horizontal strands over a set {lean}`k` of pairs indexes a generator
+when the pairs of its ends are not in {lean}`k`. -/
 theorem isMatchedGenerator_single {i j : α} (h : i < j) {k : Finset β} (hi : M i ∉ k)
     (hj : M j ∉ k) : IsMatchedGenerator M (single i j h.le) k :=
   (isMatchedGenerator_single_empty M h).of_disjoint <| by
     simpa [source_single, target_single, disjoint_insert_left] using ⟨hi, hj⟩
 
 variable {M} in
-/-- A chord `i ↦ j` with horizontal strands over the pairs of `s` other than that of `i` indexes a
-generator when the pair of `j` is not among them. -/
+/-- A chord $`i \mapsto j` with horizontal strands over the pairs of {lean}`s` other than that of
+{lean}`i` indexes a generator when the pair of {lean}`j` is not among them. -/
 theorem isMatchedGenerator_single_erase {i j : α} (h : i < j) {s : Finset β}
     (hj : M j ∉ s.erase (M i)) : IsMatchedGenerator M (single i j h.le) (s.erase (M i)) :=
   isMatchedGenerator_single h (notMem_erase _ _) hj
 
-/-- The idempotent `I(s)` is the generator `a(∅, s)`: the empty diagram with a horizontal strand
-added at one point of each pair in `s`. -/
+/-- The idempotent $`I(s)` is the generator $`a(\emptyset, s)`: the empty diagram with a horizontal
+strand added at one point of each pair in {lean}`s`. -/
 theorem matchedIdem_eq_horizontalCompletion (s : Finset β) :
     matchedIdem R M s = horizontalCompletion M (StrandDiagram.idOn ∅) s := by
   simp [matchedIdem_def, horizontalCompletion_def, matchedChoices,
@@ -563,8 +576,8 @@ theorem matchedIdem_mem_matchedAlgebra (s : Finset β) :
     horizontalCompletion_mem_matchedAlgebra (isMatchedGenerator_idOn_empty M s)
 
 variable {M} in
-/-- Multiplying `a(ρ, h)` on the left by `I(s)` keeps it exactly when `s` is the set of pairs at
-its left, those of the starting points of `ρ` together with `h`. -/
+/-- Multiplying $`a(\rho, h)` on the left by $`I(s)` keeps it exactly when {lean}`s` is the set of
+pairs at its left, those of the starting points of {lean}`ρ` together with {lean}`h`. -/
 @[simp]
 theorem matchedIdem_mul_horizontalCompletion (s : Finset β) {ρ : StrandDiagram α} {h : Finset β}
     (hρ : IsMatchedGenerator M ρ h) :
@@ -584,8 +597,8 @@ theorem matchedIdem_mul_horizontalCompletion (s : Finset β) {ρ : StrandDiagram
   · simp only [hs, false_and, ↓reduceIte]
 
 variable {M} in
-/-- Multiplying `a(ρ, h)` on the right by `I(t)` keeps it exactly when `t` is the set of pairs at
-its right, those of the end points of `ρ` together with `h`. -/
+/-- Multiplying $`a(\rho, h)` on the right by $`I(t)` keeps it exactly when {lean}`t` is the set of
+pairs at its right, those of the end points of {lean}`ρ` together with {lean}`h`. -/
 @[simp]
 theorem horizontalCompletion_mul_matchedIdem {ρ : StrandDiagram α} {h : Finset β}
     (hρ : IsMatchedGenerator M ρ h) (t : Finset β) :
@@ -609,7 +622,7 @@ theorem matchedOne_mem_matchedAlgebra : matchedOne R M ∈ matchedAlgebra R M :=
   exact sum_mem fun s _ ↦ matchedIdem_mem_matchedAlgebra M s
 
 variable {M} in
-/-- `∑ₛ I(s)` is a left unit for the algebra of a matching. -/
+/-- $`\sum_s I(s)` is a left unit for the algebra of a matching. -/
 @[simp]
 theorem matchedOne_mul {x : StrandsAlgebra R α} (hx : x ∈ matchedAlgebra R M) :
     matchedOne R M * x = x := by
@@ -626,7 +639,7 @@ theorem matchedOne_mul {x : StrandsAlgebra R α} (hx : x ∈ matchedAlgebra R M)
   | smul r x _ hx => rw [mul_smul_comm, hx]
 
 variable {M} in
-/-- `∑ₛ I(s)` is a right unit for the algebra of a matching. -/
+/-- $`\sum_s I(s)` is a right unit for the algebra of a matching. -/
 @[simp]
 theorem mul_matchedOne {x : StrandsAlgebra R α} (hx : x ∈ matchedAlgebra R M) :
     x * matchedOne R M = x := by
@@ -650,7 +663,7 @@ section Span
 
 variable [DecidableEq β] {M : α → β} {ρ : StrandDiagram α} {h : Finset β}
 
-/-- Replacing a point of a choice of points over `h` by another point of the same pair gives
+/-- Replacing a point of a choice of points over {lean}`h` by another point of the same pair gives
 another choice. -/
 private theorem insert_erase_mem_matchedChoices {U : Finset α} {a b : α}
     (hU : U ∈ matchedChoices M h) (ha : a ∈ U) (hb : b ∉ U) (hab : M a = M b) :
@@ -664,9 +677,9 @@ private theorem insert_erase_mem_matchedChoices {U : Finset α} {a b : α}
 
 namespace IsMatchedGenerator
 
-/-- A summand of `a(ρ, h)` is determined by its horizontal strands: it is a summand exactly when
-removing its horizontal strands gives `ρ` and these strands sit at one point of each pair in
-`h`. -/
+/-- A summand of $`a(\rho, h)` is determined by its horizontal strands: it is a summand exactly when
+removing its horizontal strands gives {lean}`ρ` and these strands sit at one point of each pair in
+{lean}`h`. -/
 theorem mem_image_addHorizontal_iff (hρ : IsMatchedGenerator M ρ h) {φ : StrandDiagram α} :
     φ ∈ (matchedChoices M h).image ρ.addHorizontal ↔
       φ.eraseHorizontal = ρ ∧ φ.horizontals ∈ matchedChoices M h := by
@@ -681,8 +694,8 @@ theorem mem_image_addHorizontal_iff (hρ : IsMatchedGenerator M ρ h) {φ : Stra
   · rintro ⟨hφ, hH⟩
     exact mem_image.2 ⟨_, hH, hφ ▸ φ.addHorizontal_eraseHorizontal_horizontals⟩
 
-/-- Moving a horizontal strand of a summand `ρ.addHorizontal U` of `a(ρ, h)` to the other point of
-its pair gives the summand with that point in place of the first. -/
+/-- Moving a horizontal strand of a summand {lean}`ρ.addHorizontal U` of $`a(\rho, h)` to the other
+point of its pair gives the summand with that point in place of the first. -/
 private theorem swapHorizontal_addHorizontal (hρ : IsMatchedGenerator M ρ h) {U : Finset α}
     {a b : α} (hU : U ∈ matchedChoices M h) (ha : a ∈ U) (hb : b ∉ U) (hab : M a = M b) :
     (ρ.addHorizontal U).swapHorizontal a b = ρ.addHorizontal (insert b (U.erase a)) := by
@@ -694,7 +707,7 @@ private theorem swapHorizontal_addHorizontal (hρ : IsMatchedGenerator M ρ h) {
   exact StrandDiagram.swapHorizontal_addHorizontal ha hb (hs hah) (ht hah) (hs (hab ▸ hah))
     (ht (hab ▸ hah))
 
-/-- Moving a horizontal strand of a summand of `a(ρ, h)` to a matched point gives a summand. -/
+/-- Moving a horizontal strand of a summand of $`a(\rho, h)` to a matched point gives a summand. -/
 private theorem swapHorizontal_mem_image_addHorizontal (hρ : IsMatchedGenerator M ρ h)
     {φ : StrandDiagram α} {a b : α} (hab : M a = M b) (hφ : φ.CanMoveHorizontal a b)
     (hφρ : φ ∈ (matchedChoices M h).image ρ.addHorizontal) :
@@ -707,7 +720,7 @@ private theorem swapHorizontal_mem_image_addHorizontal (hρ : IsMatchedGenerator
   exact mem_image_of_mem _ (insert_erase_mem_matchedChoices hU ha hb hab)
 
 /-- Moving a horizontal strand to a matched point does not change whether a diagram is a summand
-of `a(ρ, h)`. -/
+of $`a(\rho, h)`. -/
 private theorem swapHorizontal_mem_image_addHorizontal_iff (hρ : IsMatchedGenerator M ρ h)
     {φ : StrandDiagram α} {a b : α} (hab : M a = M b) :
     φ.swapHorizontal a b ∈ (matchedChoices M h).image ρ.addHorizontal ↔
@@ -721,7 +734,7 @@ private theorem swapHorizontal_mem_image_addHorizontal_iff (hρ : IsMatchedGener
   simpa [swapHorizontal_comm _ b a] using
     hρ.swapHorizontal_mem_image_addHorizontal hab.symm hφ.swapHorizontal h'
 
-/-- Any two summands of `a(ρ, h)` are related by moving horizontal strands to matched points. -/
+/-- Any two summands of $`a(\rho, h)` are related by moving horizontal strands to matched points. -/
 private theorem matchedSetoid_addHorizontal (hρ : IsMatchedGenerator M ρ h) {U V : Finset α}
     (hU : U ∈ matchedChoices M h) (hV : V ∈ matchedChoices M h) :
     matchedSetoid M (ρ.addHorizontal U) (ρ.addHorizontal V) := by
@@ -750,8 +763,8 @@ private theorem matchedSetoid_addHorizontal (hρ : IsMatchedGenerator M ρ h) {U
     rw [hρ.swapHorizontal_addHorizontal hU haU hbU hba.symm]
     exact ih _ hlt (insert_erase_mem_matchedChoices hU haU hbU hba.symm) rfl
 
-/-- The summands of `a(ρ, h)` form the class of any one of them under moving horizontal strands to
-matched points. -/
+/-- The summands of $`a(\rho, h)` form the class of any one of them under moving horizontal strands
+to matched points. -/
 private theorem matchedSetoid_addHorizontal_iff (hρ : IsMatchedGenerator M ρ h) {U : Finset α}
     (hU : U ∈ matchedChoices M h) {φ : StrandDiagram α} :
     matchedSetoid M (ρ.addHorizontal U) φ ↔ φ ∈ (matchedChoices M h).image ρ.addHorizontal := by
@@ -763,8 +776,8 @@ private theorem matchedSetoid_addHorizontal_iff (hρ : IsMatchedGenerator M ρ h
     exact hρ.matchedSetoid_addHorizontal hU hV
 end IsMatchedGenerator
 
-/-- The coefficient of a diagram in `a(ρ, h)` is `1` when it is one of its summands, `ρ` with a
-horizontal strand added at one point of each pair in `h`, and `0` otherwise. -/
+/-- The coefficient of a diagram in $`a(\rho, h)` is $`1` when it is one of its summands, {lean}`ρ`
+with a horizontal strand added at one point of each pair in {lean}`h`, and $`0` otherwise. -/
 theorem repr_horizontalCompletion_apply (hρ : IsMatchedGenerator M ρ h) (φ : StrandDiagram α) :
     (basis R α).repr (horizontalCompletion M ρ h) φ =
       if φ ∈ (matchedChoices M h).image ρ.addHorizontal then 1 else 0 := by
@@ -772,7 +785,7 @@ theorem repr_horizontalCompletion_apply (hρ : IsMatchedGenerator M ρ h) (φ : 
     StrandDiagram.addHorizontal_injective hρ.notMem_self hUV]
   simp [← basis_apply, Finsupp.single_apply]
 
-/-- A generator `a(ρ, h)` over pairs of the matching is nonzero over a nontrivial semiring. -/
+/-- A generator $`a(\rho, h)` over pairs of the matching is nonzero over a nontrivial semiring. -/
 theorem horizontalCompletion_ne_zero [Nontrivial R] (hρ : IsMatchedGenerator M ρ h)
     (hh : (h : Set β) ⊆ Set.range M) : (horizontalCompletion M ρ h : StrandsAlgebra R α) ≠ 0 := by
   obtain ⟨U, hU⟩ := matchedChoices_nonempty_iff.2 fun b hb ↦ by simpa using hh hb
@@ -780,7 +793,7 @@ theorem horizontalCompletion_ne_zero [Nontrivial R] (hρ : IsMatchedGenerator M 
   have := congrArg (fun x ↦ (basis R α).repr x (ρ.addHorizontal U)) h0
   simp [repr_horizontalCompletion_apply hρ, mem_image_of_mem _ hU] at this
 
-/-- **A generator is a matched completion sum.** `a(ρ, h)` is the matched completion sum of any of
+/-- *A generator is a matched completion sum.* $`a(\rho, h)` is the matched completion sum of any of
 its summands. -/
 theorem horizontalCompletion_eq_matchedSum (hρ : IsMatchedGenerator M ρ h) {U : Finset α}
     (hU : U ∈ matchedChoices M h) :
@@ -790,7 +803,7 @@ theorem horizontalCompletion_eq_matchedSum (hρ : IsMatchedGenerator M ρ h) {U 
   rw [repr_horizontalCompletion_apply hρ, repr_matchedSum_apply]
   exact if_congr (hρ.matchedSetoid_addHorizontal_iff hU).symm rfl rfl
 
-/-- **The generators `a(ρ, h)` lie in the matched subalgebra.** -/
+/-- *The generators $`a(\rho, h)` lie in the matched subalgebra.* -/
 theorem horizontalCompletion_mem_matchedSubalgebra (hρ : IsMatchedGenerator M ρ h) :
     (horizontalCompletion M ρ h : StrandsAlgebra R α) ∈ matchedSubalgebra R M := by
   rcases (matchedChoices M h).eq_empty_or_nonempty with hh | ⟨U, hU⟩
@@ -811,7 +824,7 @@ theorem horizontalCompletion_mem_matchedSubalgebra (hρ : IsMatchedGenerator M �
   · rw [StrandDiagram.target_addHorizontal (hρ.disjoint_source_of_image_subset hUh.le)]
     exact key hρ.injOn_target hρ.disjoint_target
 
-/-- The span of the generators `a(ρ, h)` lies in the matched subalgebra. -/
+/-- The span of the generators $`a(\rho, h)` lies in the matched subalgebra. -/
 theorem matchedAlgebra_le_matchedSubalgebra : matchedAlgebra R M ≤ matchedSubalgebra R M :=
   fun _ hx ↦ by
     induction hx using matchedAlgebra_induction with
@@ -838,10 +851,10 @@ theorem isMatchedGenerator_eraseHorizontal {φ : StrandDiagram α}
   · simpa using hdisj hs φ.horizontals_subset_source
   · simpa using hdisj ht φ.horizontals_subset_target
 
-/-- **The matched subalgebra is spanned by the generators `a(ρ, h)`.** It is spanned by the matched
-completion sums of the diagrams with no two matched starting or end points, and each of these is
-the generator of the diagram's strands that are not horizontal and the pairs of its horizontal
-strands. -/
+/-- *The matched subalgebra is spanned by the generators $`a(\rho, h)`.* It is spanned by the
+matched completion sums of the diagrams with no two matched starting or end points, and each of
+these is the generator of the diagram's strands that are not horizontal and the pairs of its
+horizontal strands. -/
 theorem matchedSubalgebra_le_matchedAlgebra : matchedSubalgebra R M ≤ matchedAlgebra R M := by
   intro x hx
   rw [← NonUnitalSubalgebra.mem_toSubmodule, ← span_matchedSum] at hx
@@ -853,14 +866,14 @@ theorem matchedSubalgebra_le_matchedAlgebra : matchedSubalgebra R M ≤ matchedA
   rw [φ.addHorizontal_eraseHorizontal_horizontals] at h
   rw [SetLike.mem_coe, NonUnitalSubalgebra.mem_toSubmodule, ← h]
   exact horizontalCompletion_mem_matchedAlgebra hρ
-/-- **The algebra of a matching is the matched subalgebra.** The span of the generators `a(ρ, h)`
+/-- *The algebra of a matching is the matched subalgebra.* The span of the generators $`a(\rho, h)`
 of Lipshitz, Ozsváth and Thurston is the subalgebra of the elements whose diagrams have no two
 matched starting or end points and whose coefficients do not change when a horizontal strand
 moves to a matched point. -/
 theorem matchedAlgebra_eq_matchedSubalgebra : matchedAlgebra R M = matchedSubalgebra R M :=
   le_antisymm matchedAlgebra_le_matchedSubalgebra matchedSubalgebra_le_matchedAlgebra
 
-/-- **The algebra of a matching is closed under the differential.** -/
+/-- *The algebra of a matching is closed under the differential.* -/
 theorem differential_mem_matchedAlgebra {x : StrandsAlgebra R α} (hx : x ∈ matchedAlgebra R M) :
     differential R α x ∈ matchedAlgebra R M := by
   rw [matchedAlgebra_eq_matchedSubalgebra] at hx ⊢
@@ -868,13 +881,14 @@ theorem differential_mem_matchedAlgebra {x : StrandsAlgebra R α} (hx : x ∈ ma
 
 end Span
 
-/-! ### The idempotents `I(s)` and the identity diagrams -/
+/-! ### The idempotents $`I(s)` and the identity diagrams -/
 
 section IdemIdOn
 
 variable [DecidableEq β] {M : α → β} {s : Finset β}
 
-/-- The coefficient of `I(s)` at the identity diagram of a set `S` of points over `s` is `1`. -/
+/-- The coefficient of $`I(s)` at the identity diagram of a set {lean}`S` of points over {lean}`s`
+is $`1`. -/
 @[simp]
 theorem repr_matchedIdem_apply_idOn {S : Finset α} (hS : S ∈ matchedChoices M s) :
     (basis R α).repr (matchedIdem R M s) (idOn S) = 1 := by

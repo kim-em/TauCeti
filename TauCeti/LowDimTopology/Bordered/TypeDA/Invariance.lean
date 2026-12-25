@@ -8,97 +8,116 @@ module
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Composition
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy invariance of the box tensor product with a type `DA` bimodule in the type `D` structure
+# Homotopy invariance of the box tensor product with a type $`DA` bimodule in the type $`D`
+structure
 
-Let `B` be a differential algebra over a ring of characteristic two, `P = ^B P_A` a type `DA`
-bimodule and `N` and `N'` type `D` structures over `A`. For the differential and homotopy
-identities, assume that the operations of `P` vanish from some arity on or that the generators
-of `N` and `N'` admit heights strictly increasing along nonzero coefficients.
+Let $`B` be a differential algebra over a ring of characteristic two, $`P = {}^B P_A` a type $`DA`
+bimodule and $`N` and $`N'` type $`D` structures over $`A`. For the differential and homotopy
+identities, assume that the operations of $`P` vanish from some arity on or that the generators
+of $`N` and $`N'` admit heights strictly increasing along nonzero coefficients.
 
-A matrix `F` from `N` to `N'` induces the morphism `P ⊠ F` from `P ⊠ N` to `P ⊠ N'`
-(`TauCeti.TypeDAStructure.boxMorphism`). This assignment commutes with the morphism differential
-(`TauCeti.LowDimTopology.Bordered.TypeDA.Morphism`) and preserves composition of cycles up to
-the homotopy `P ⊠ (F, G)` (`TauCeti.LowDimTopology.Bordered.TypeDA.Composition`). This file
-uses strict units to prove homotopy invariance of the box tensor product `P ⊠_I N` over the
-idempotents (`TauCeti.TypeDAStructure.boxTensorTypeD`).
+A matrix $`F` from $`N` to $`N'` induces the morphism $`P \boxtimes F` from $`P \boxtimes N` to
+$`P \boxtimes N'` ({name}`TauCeti.TypeDAStructure.boxMorphism`). This assignment commutes with the
+morphism differential ({module}`TauCeti.LowDimTopology.Bordered.TypeDA.Morphism`) and preserves
+composition of cycles up to the homotopy $`P \boxtimes (F, G)`
+({module}`TauCeti.LowDimTopology.Bordered.TypeDA.Composition`). This file uses strict units to prove
+homotopy invariance of the box tensor product $`P \boxtimes_I N` over the idempotents
+({name}`TauCeti.TypeDAStructure.boxTensorTypeD`).
 
-* **Strict units.** A type `DA` bimodule compatible with right idempotents `idemA`
-  (`TauCeti.TypeDAStructure.IsRightIdemCompatible`) is **strictly unital**
-  (`TauCeti.TypeDAStructure.IsStrictlyUnital`, in `TauCeti.LowDimTopology.Bordered.TypeDA.Basic`)
-  when `δ¹₂(y, ι s) = ι (idem y) ⊗ y` if `s` is the right idempotent `idemA y` of `y`, and `0`
-  otherwise, and the operations `δ¹_{n+1}` with `n ≥ 2` vanish as soon as one input is an
-  idempotent `ι s`. This is the condition `δ¹₂(y, 1) = 1 ⊗ y`, `δ¹_{n+1}(y, …, 1, …) = 0` for
-  `n ≥ 2` of Lipshitz, Ozsváth and Thurston, stated over the ring of idempotents. The identity
-  bimodule `[I]` is strictly unital (`TauCeti.TypeDAStructure.isStrictlyUnital_identity`).
-* **`P ⊠ id = id`.** For a strictly unital bimodule, the only path contributing to `P ⊠ id` is the
-  single step through the identity morphism `id x x = ι (idem x)`, so `P ⊠ id` is the diagonal
-  matrix of the idempotents `ι (idem y)` on the generators `(y, x)` with `idemA y = idem x`, and
-  zero on the others (`TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply`). No
-  boundedness is needed.
-* **Restriction to `P ⊠_I N`.** Assume that `P` is compatible with right idempotents `idemA`
-  and the idempotents of `A` are orthogonal. For a morphism `F`, the morphism `P ⊠ F` never
-  leads to a generator `(y', x')` with `idemA y' ≠ idem x'`. The last entry along each path
-  ends at `x'`, and right linearity over the idempotents makes it act through
-  `ι (idem x') * ι (idemA y') = 0`
-  (`TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`). So `P ⊠ F` restricts to
-  a morphism `P ⊠_I F` from `P ⊠_I N` to `P ⊠_I N'`
-  (`TauCeti.TypeDAStructure.boxTensorMorphism`, `TauCeti.TypeDStructure.submatrix_mem_morphisms`),
-  products of such morphisms only pass through generators with matching idempotents
-  (`TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism`), restriction commutes with
-  the differential of morphisms (`TauCeti.TypeDStructure.morphismDifferential_submatrix`), and so
-  `∂(P ⊠_I F) = P ⊠_I ∂F`. For a strictly unital bimodule, `P ⊠_I id` is the identity morphism of
-  `P ⊠_I N` (`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorMorphism_idMorphism`).
-* **Homotopy invariance.** In addition to the restriction hypotheses, assume `P` is strictly
-  unital. Let `F` from `N` to `N'` and `G` from `N'` to `N` be homomorphisms, and let `H` be a
-  morphism with `∂H = F * G + id`. Adding the relations
-  `∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)` and
-  `∂(P ⊠ H) = P ⊠ (F * G) + P ⊠ id` cancels `P ⊠ (F * G)` in characteristic two, and restricting
-  to the generators with matching idempotents gives
+* *Strict units.* A type $`DA` bimodule compatible with right idempotents $`\operatorname{idemA}`
+  ({name}`TauCeti.TypeDAStructure.IsRightIdemCompatible`) is *strictly unital*
+  ({name}`TauCeti.TypeDAStructure.IsStrictlyUnital`, in
+  {module}`TauCeti.LowDimTopology.Bordered.TypeDA.Basic`) when
+  $`\delta^1_2(y, \iota(s)) = \iota(\operatorname{idem}(y)) \otimes y` if $`s` is the right
+  idempotent $`\operatorname{idemA}(y)` of $`y`, and $`0` otherwise, and the operations
+  $`\delta^1_{n+1}` with $`n \ge 2` vanish as soon as one input is an idempotent $`\iota s`. This is
+  the condition $`\delta^1_2(y, 1) = 1 \otimes y`, $`\delta^1_{n+1}(y, \ldots, 1, \ldots) = 0` for
+  $`n \ge 2` of Lipshitz, Ozsváth and Thurston, stated over the ring of idempotents. The identity
+  bimodule $`[I]` is strictly unital
+  ({name (scope := "TauCeti.LowDimTopology.Bordered.TypeDA.Identity")}`TauCeti.TypeDAStructure.isStrictlyUnital_identity`).
+* *$`P \boxtimes id = id`.* For a strictly unital bimodule, the only path contributing to
+  $`P \boxtimes id` is the single step through the identity morphism
+  $`id(x, x) = \iota(\operatorname{idem}(x))`, so $`P \boxtimes id` is the diagonal matrix of the
+  idempotents $`\iota(\operatorname{idem}(y))` on the generators $`(y, x)` with
+  $`\operatorname{idemA}(y) = \operatorname{idem}(x)`, and zero on the others
+  ({forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply`). No boundedness
+  is needed.
+* *Restriction to $`P \boxtimes_I N`.* Assume that $`P` is compatible with right idempotents
+  $`\operatorname{idemA}` and the idempotents of $`A` are orthogonal. For a morphism $`F`, the
+  morphism $`P \boxtimes F` never leads to a generator $`(y', x')` with
+  $`\operatorname{idemA}(y') \ne \operatorname{idem}(x')`. The last entry along each path ends at
+  $`x'`, and right linearity over the idempotents makes it act through
+  $`\iota(\operatorname{idem}(x')) \cdot \iota(\operatorname{idemA}(y')) = 0`
+  ({forward}`TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`). So
+  $`P \boxtimes F` restricts to a morphism $`P \boxtimes_I F` from $`P \boxtimes_I N` to
+  $`P \boxtimes_I N'` ({forward}`TauCeti.TypeDAStructure.boxTensorMorphism`,
+  {name}`TauCeti.TypeDStructure.submatrix_mem_morphisms`), products of such morphisms only pass
+  through generators with matching idempotents
+  ({forward}`TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism`), restriction commutes
+  with the differential of morphisms
+  ({name}`TauCeti.TypeDStructure.morphismDifferential_submatrix`), and so
+  $`\partial(P \boxtimes_I F) = P \boxtimes_I \partial F`. For a strictly unital bimodule,
+  $`P \boxtimes_I id` is the identity morphism of $`P \boxtimes_I N`
+  ({forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorMorphism_idMorphism`).
+* *Homotopy invariance.* In addition to the restriction hypotheses, assume $`P` is strictly unital.
+  Let $`F` from $`N` to $`N'` and $`G` from $`N'` to $`N` be homomorphisms, and let $`H` be a
+  morphism with $`\partial H = F \cdot G + id`. Adding the relations
+  $`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`
+  and $`\partial(P \boxtimes H) = P \boxtimes (F \cdot G) + P \boxtimes id` cancels
+  $`P \boxtimes (F \cdot G)` in characteristic two, and restricting to the generators with matching
+  idempotents gives
 
-  `(P ⊠_I F) * (P ⊠_I G) + id = ∂ (P ⊠ (F, G)|_I + P ⊠_I H)`
+  $`(P \boxtimes_I F) \cdot (P \boxtimes_I G) + id = \partial(P \boxtimes (F, G)|_I + P \boxtimes_I H)`
 
-  (`TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`,
-  `TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt`), where the
-  restriction `P ⊠ (F, G)|_I` is a morphism of `P ⊠_I N`
-  (`TauCeti.TypeDAStructure.submatrix_boxCompHomotopy_mem_morphisms`), as `P ⊠_I H` is
-  (`TauCeti.TypeDAStructure.boxTensorMorphism_mem_morphisms`).
-  On all generators, the composite identity holds for arbitrary cycles `F` and `G`.
-  To show that `P ⊠ (F, G)` vanishes at mismatched outputs, the restriction argument uses
-  that both `F` and `G` are morphisms over the original idempotents and that `∂G = 0`
-  (`TauCeti.TypeDAStructure.boxCompHomotopy_eq_zero_of_isRightIdemCompatible`).
-  Applied also with the roles of `N` and `N'` exchanged, a homotopy equivalence from `N` to `N'`
-  induces a homotopy equivalence from `P ⊠_I N` to `P ⊠_I N'`.
+  ({forward (full := TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero)}`TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`,
+  {forward (full := TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt)}`TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt`),
+  where the restriction $`P \boxtimes (F, G)|_I` is a morphism of $`P \boxtimes_I N`
+  ({forward}`TauCeti.TypeDAStructure.submatrix_boxCompHomotopy_mem_morphisms`), as
+  $`P \boxtimes_I H` is ({forward}`TauCeti.TypeDAStructure.boxTensorMorphism_mem_morphisms`). On all
+  generators, the composite identity holds for arbitrary cycles $`F` and $`G`. To show that
+  $`P \boxtimes (F, G)` vanishes at mismatched outputs, the restriction argument uses that both $`F`
+  and $`G` are morphisms over the original idempotents and that $`\partial G = 0`
+  ({forward}`TauCeti.TypeDAStructure.boxCompHomotopy_eq_zero_of_isRightIdemCompatible`). Applied
+  also with the roles of $`N` and $`N'` exchanged, a homotopy equivalence from $`N` to $`N'` induces
+  a homotopy equivalence from $`P \boxtimes_I N` to $`P \boxtimes_I N'`.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.boxTensorMorphism`: the morphism `P ⊠_I F` from `P ⊠_I N` to
-  `P ⊠_I N'`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorMorphism`: the morphism $`P \boxtimes_I F` from
+  $`P \boxtimes_I N` to $`P \boxtimes_I N'`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply` and
-  `TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorMorphism_idMorphism`: `P ⊠ id = id`.
-* `TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`: `P ⊠ F` does not lead to
-  generators with mismatched idempotents.
-* `TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism`: `(P ⊠_I F) * (P ⊠_I G)` is the
-  restriction of `(P ⊠ F) * (P ⊠ G)`.
-* `TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_coeff_eq_zero` and
-  `TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_lt`: `∂(P ⊠_I F) = P ⊠_I ∂F`.
-* `TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`
-  and `TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt`:
-  homotopy invariance of `P ⊠_I N` in `N`.
+* {forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxMorphism_idMorphism_apply` and
+  {forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorMorphism_idMorphism`:
+  $`P \boxtimes id = id`.
+* {forward}`TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`: $`P \boxtimes F`
+  does not lead to generators with mismatched idempotents.
+* {forward}`TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism`:
+  $`(P \boxtimes_I F) \cdot (P \boxtimes_I G)` is the restriction of
+  $`(P \boxtimes F) \cdot (P \boxtimes G)`.
+* {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_coeff_eq_zero` and
+  {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_lt`:
+  $`\partial(P \boxtimes_I F) = P \boxtimes_I \partial F`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`
+  and
+  {forward}`TauCeti.TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt`:
+  homotopy invariance of $`P \boxtimes_I N` in $`N`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (strictly unital type `DA` bimodules over `𝔽₂`, and the invariance of box tensor
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  (strictly unital type $`DA` bimodules over $`\mathbb{F}_2`, and the invariance of box tensor
   products under homotopy equivalences).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
-  (strictly unital type `DA` bimodules and the functoriality of their box tensor products).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
+  (strictly unital type $`DA` bimodules and the functoriality of their box tensor products).
 -/
 
 public section
@@ -114,16 +133,17 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   {T : Type*} {ιA : T → A} {X X' : Type*} [Fintype X] [DecidableEq X] [Fintype X']
   [DecidableEq X'] (P : TypeDAStructure dA dB ιB Y)
 
-/-! ### `P ⊠ id` for strictly unital bimodules -/
+/-! ### $`P \boxtimes id` for strictly unital bimodules -/
 
 section StrictUnit
 
 variable {P} [DecidableEq Y] [DecidableEq T] {idemA : Y → T}
 
-/-- **`P ⊠ id = id` for a strictly unital bimodule.** The coefficient of `P ⊠ id` from `(y, x)` to
-`(y', x')` is `ιB (idem y)` when the two generators agree and `idemA y = idem x`, and `0`
-otherwise: every path through the identity morphism `id x x = ιA (idem x)` carries an idempotent
-input, so only the single step `δ¹₂(y, ιA (idem x))` survives. -/
+/-- *$`P \boxtimes id = id` for a strictly unital bimodule.* The coefficient of $`P \boxtimes id`
+from $`(y, x)` to $`(y', x')` is $`\iota_B(\operatorname{idem}(y))` when the two generators agree
+and $`\operatorname{idemA}(y) = \operatorname{idem}(x)`, and $`0` otherwise: every path through the
+identity morphism $`id(x, x) = \iota_A(\operatorname{idem}(x))` carries an idempotent input, so only
+the single step $`\delta^1_2(y, \iota_A(\operatorname{idem}(x)))` survives. -/
 theorem IsStrictlyUnital.boxMorphism_idMorphism_apply (hPu : P.IsStrictlyUnital ιA idemA)
     (N : TypeDStructure dA ιA X) (p q : Y × X) :
     P.boxMorphism N N N.idMorphism p q =
@@ -178,11 +198,12 @@ section BoxTensor
 
 variable {X'' : Type*} [Fintype X''] [DecidableEq X''] {P} {idemA : Y → T}
 
-/-- **`P ⊠ F` does not lead to generators with mismatched idempotents.** If `P` is compatible with
-right idempotents `idemA`, the idempotents of `A` are orthogonal and `F` is a morphism from `N` to
-`N'`, the coefficient of `P ⊠ F` to a generator `(y', x')` with `idemA y' ≠ idem x'` vanishes: the
-last entry along each path is a coefficient of `F` or of `N'` into `x'`, which `ιA (idemA y')`
-annihilates on the right. -/
+/-- *$`P \boxtimes F` does not lead to generators with mismatched idempotents.* If {lean}`P` is
+compatible with right idempotents {lean}`idemA`, the idempotents of {lean}`A` are orthogonal and
+{lean}`F` is a morphism from {lean}`N` to {lean}`N'`, the coefficient of $`P \boxtimes F` to a
+generator $`(y', x')` with $`\operatorname{idemA}(y') \ne \operatorname{idem}(x')` vanishes: the
+last entry along each path is a coefficient of {lean}`F` or of {lean}`N'` into $`x'`, which
+$`\iota_A(\operatorname{idemA}(y'))` annihilates on the right. -/
 theorem boxMorphism_eq_zero_of_isRightIdemCompatible (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (N : TypeDStructure dA ιA X)
     {N' : TypeDStructure dA ιA X'} {F : Matrix X X' A} (hF : F ∈ TypeDStructure.morphisms N N')
@@ -210,10 +231,10 @@ theorem boxMorphism_eq_zero_of_isRightIdemCompatible (hP : P.IsRightIdemCompatib
     rw [← hlast, mul_assoc, hιA _ _ (Ne.symm hq), mul_zero]
   · rfl
 
-/-- **`P ⊠ (F, G)` does not lead to generators with mismatched idempotents**, for a morphism `F`
-and a homomorphism `G`: it is a component of the morphism `P ⊠ fromCols F 0` into the box tensor
-product with the mapping cone of `G`
-(`TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`). -/
+/-- *$`P \boxtimes (F, G)` does not lead to generators with mismatched idempotents*, for a morphism
+{lean}`F` and a homomorphism {lean}`G`: it is a component of the morphism
+$`P \boxtimes \operatorname{fromCols}(F, 0)` into the box tensor product with the mapping cone of
+{lean}`G` ({name}`TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`). -/
 theorem boxCompHomotopy_eq_zero_of_isRightIdemCompatible (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (N : TypeDStructure dA ιA X)
     {N' : TypeDStructure dA ιA X'} {N'' : TypeDStructure dA ιA X''} {F : Matrix X X' A}
@@ -229,9 +250,10 @@ theorem boxCompHomotopy_eq_zero_of_isRightIdemCompatible (hP : P.IsRightIdemComp
   · simp
 
 variable (N : TypeDStructure dA ιA X) (N' : TypeDStructure dA ιA X') (idemA) in
-/-- The **morphism `P ⊠_I F`** from `P ⊠_I N` to `P ⊠_I N'` induced by a matrix `F` from `N` to
-`N'`: the morphism `P ⊠ F` (`TauCeti.TypeDAStructure.boxMorphism`) restricted to the generators
-`(y, x)` with matching idempotents `idemA y = idem x`. -/
+/-- The *morphism $`P \boxtimes_I F`* from $`P \boxtimes_I N` to $`P \boxtimes_I N'` induced by a
+matrix {lean}`F` from {lean}`N` to {lean}`N'`: the morphism $`P \boxtimes F`
+({name}`TauCeti.TypeDAStructure.boxMorphism`) restricted to the generators $`(y, x)` with matching
+idempotents $`\operatorname{idemA}(y) = \operatorname{idem}(x)`. -/
 noncomputable def boxTensorMorphism (F : Matrix X X' A) :
     Matrix {p : Y × X // idemA p.1 = N.idem p.2} {q : Y × X' // idemA q.1 = N'.idem q.2} B :=
   (P.boxMorphism N N' F).submatrix Subtype.val Subtype.val
@@ -247,11 +269,12 @@ theorem boxTensorMorphism_apply (F : Matrix X X' A) (p : {p : Y × X // idemA p.
 
 variable [DecidableEq T]
 
-/-- **Products of the morphisms `P ⊠_I F`.** If `P` is compatible with right idempotents `idemA`,
-the idempotents of `A` are orthogonal and `F` is a morphism from `N` to `N'`, then
-`(P ⊠_I F) * (P ⊠_I G)` is the restriction of `(P ⊠ F) * (P ⊠ G)` to the generators with matching
-idempotents: the product only passes through such generators, since `P ⊠ F` does not lead to the
-others (`TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`). -/
+/-- *Products of the morphisms $`P \boxtimes_I F`.* If {lean}`P` is compatible with right
+idempotents {lean}`idemA`, the idempotents of {lean}`A` are orthogonal and {lean}`F` is a morphism
+from {lean}`N` to {lean}`N'`, then $`(P \boxtimes_I F) \cdot (P \boxtimes_I G)` is the restriction
+of $`(P \boxtimes F) \cdot (P \boxtimes G)` to the generators with matching idempotents: the product
+only passes through such generators, since $`P \boxtimes F` does not lead to the others
+({name}`TauCeti.TypeDAStructure.boxMorphism_eq_zero_of_isRightIdemCompatible`). -/
 theorem boxTensorMorphism_mul_boxTensorMorphism (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) {F : Matrix X X' A}
     (hF : F ∈ TypeDStructure.morphisms N N') (G : Matrix X' X'' A) :
@@ -265,7 +288,7 @@ theorem boxTensorMorphism_mul_boxTensorMorphism (hP : P.IsRightIdemCompatible ι
 
 variable [CharP R 2]
 
-/-- **`P ⊠_I F` is a morphism** from `P ⊠_I N` to `P ⊠_I N'`. -/
+/-- *$`P \boxtimes_I F` is a morphism* from $`P \boxtimes_I N` to $`P \boxtimes_I N'`. -/
 theorem boxTensorMorphism_mem_morphisms (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
     (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -276,7 +299,8 @@ theorem boxTensorMorphism_mem_morphisms (hP : P.IsRightIdemCompatible ιA idemA)
   rw [boxTensorTypeD_eq_restrict, boxTensorTypeD_eq_restrict, boxTensorMorphism]
   exact TypeDStructure.submatrix_mem_morphisms (P.boxMorphism_mem_morphisms N N' hdB hN hN' F)
 
-/-- **The restriction of `P ⊠ (F, G)` is a morphism** from `P ⊠_I N` to `P ⊠_I N''`. -/
+/-- *The restriction of $`P \boxtimes (F, G)` is a morphism* from $`P \boxtimes_I N` to
+$`P \boxtimes_I N''`. -/
 theorem submatrix_boxCompHomotopy_mem_morphisms (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
     (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -289,8 +313,8 @@ theorem submatrix_boxCompHomotopy_mem_morphisms (hP : P.IsRightIdemCompatible ι
   exact TypeDStructure.submatrix_mem_morphisms
     (P.boxCompHomotopy_mem_morphisms N N' N'' hdB hN hN'' F G)
 
-/-- **`P ⊠_I id = id` for a strictly unital bimodule**: the morphism induced by the identity
-morphism of `N` is the identity morphism of `P ⊠_I N`. -/
+/-- *$`P \boxtimes_I id = id` for a strictly unital bimodule*: the morphism induced by the identity
+morphism of {lean}`N` is the identity morphism of $`P \boxtimes_I N`. -/
 theorem IsStrictlyUnital.boxTensorMorphism_idMorphism [DecidableEq Y]
     (hPu : P.IsStrictlyUnital ιA idemA) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
@@ -304,9 +328,10 @@ theorem IsStrictlyUnital.boxTensorMorphism_idMorphism [DecidableEq Y]
   · rw [ite_eq_left ⟨congrArg Subtype.val hpq, p.property⟩, ite_eq_left hpq]
   · rw [ite_eq_right fun h => hpq (Subtype.ext h.1), ite_eq_right hpq]
 
-/-- The core of `TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_coeff_eq_zero`
-and `TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_lt`: restricting
-`∂(P ⊠ F) = P ⊠ ∂F` to the generators with matching idempotents. -/
+/-- The core of
+{forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_coeff_eq_zero` and
+{forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorMorphism_of_lt`: restricting
+$`\partial(P \boxtimes F) = P \boxtimes \partial F` to the generators with matching idempotents. -/
 private theorem morphismDifferential_boxTensorMorphism_of_eq
     (hP : P.IsRightIdemCompatible ιA idemA) (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
     (hdB : IsUngradedDGAlgebra dB) (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -322,9 +347,11 @@ private theorem morphismDifferential_boxTensorMorphism_of_eq
     TypeDStructure.morphismDifferential_submatrix _ (F := P.boxMorphism N N' F)
       (hF := fun p q _ hq => boxMorphism_eq_zero_of_isRightIdemCompatible hP hιA N hF p hq), h]
 
-/-- **`P ⊠_I –` commutes with the differential of morphisms, for a bounded bimodule.** Over a ring
-of characteristic two, if the operations `δ¹_{k+1}` of `P` vanish for `k ≥ K`, then for every
-morphism `F` from `N` to `N'` the differential of `P ⊠_I F` is `P ⊠_I ∂F`. -/
+/-- *$`P \boxtimes_I -` commutes with the differential of morphisms, for a bounded bimodule.* Over a
+ring of characteristic two, if the operations $`\delta^1_{k+1}` of {lean}`P` vanish for $`k \ge K`,
+then for every morphism {lean}`F` from {lean}`N` to {lean}`N'` the differential of
+$`P \boxtimes_I F` is $`P \boxtimes_I \partial F`.
+-/
 theorem morphismDifferential_boxTensorMorphism_of_coeff_eq_zero
     (hP : P.IsRightIdemCompatible ιA idemA) (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0)
     (hdB : IsUngradedDGAlgebra dB) (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -337,10 +364,11 @@ theorem morphismDifferential_boxTensorMorphism_of_coeff_eq_zero
   morphismDifferential_boxTensorMorphism_of_eq hP hιA hdB hN hN' hF
     (P.morphismDifferential_boxMorphism_of_coeff_eq_zero N N' hdB hN hN' hPK F)
 
-/-- **`P ⊠_I –` commutes with the differential of morphisms, for bounded type `D` structures.**
-Over a ring of characteristic two, if heights on the generators of `N` and of `N'` strictly increase
-along their nonzero coefficients, then for every morphism `F` from `N` to `N'` the differential of
-`P ⊠_I F` is `P ⊠_I ∂F`. -/
+/-- *$`P \boxtimes_I -` commutes with the differential of morphisms, for bounded type $`D`
+structures.* Over a ring of characteristic two, if heights on the generators of {lean}`N` and of
+{lean}`N'` strictly increase along their nonzero coefficients, then for every morphism {lean}`F`
+from {lean}`N` to {lean}`N'` the differential of $`P \boxtimes_I F` is $`P \boxtimes_I \partial F`.
+-/
 theorem morphismDifferential_boxTensorMorphism_of_lt (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
     (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -357,9 +385,11 @@ theorem morphismDifferential_boxTensorMorphism_of_lt (hP : P.IsRightIdemCompatib
 /-! ### Homotopy invariance -/
 
 /-- The core of the homotopy invariance theorems: the relations
-`∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)` and `∂(P ⊠ H) = P ⊠ (F * G) + P ⊠ id` add up, in
-characteristic two, to `(P ⊠ F) * (P ⊠ G) + P ⊠ id = ∂(P ⊠ (F, G) + P ⊠ H)`, which restricts to the
-generators with matching idempotents. -/
+$`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`
+and $`\partial(P \boxtimes H) = P \boxtimes (F \cdot G) + P \boxtimes id` add up, in characteristic
+two, to
+$`(P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes id = \partial(P \boxtimes (F, G) + P \boxtimes H)`,
+which restricts to the generators with matching idempotents. -/
 private theorem boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_eq [DecidableEq Y]
     (hPu : P.IsStrictlyUnital ιA idemA) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
@@ -399,19 +429,21 @@ private theorem boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_eq [De
     map_add, h₁, h₂, hcancel]
   simp only [boxTensorMorphism, Matrix.submatrix_add, Pi.add_apply]
 
-/-- **Homotopy invariance of the box tensor product with a bounded type `DA` bimodule, in the type
-`D` structure.** Over a ring of characteristic two, let `P` be strictly unital and compatible with
-right idempotents `idemA`, the idempotents of `A` orthogonal, and the operations `δ¹_{k+1}` of `P`
-vanish for `k ≥ K`. Let `F` from `N` to `N'` and `G` from `N'` to `N` be homomorphisms, and `H` a
-morphism with `∂H = F * G + id`. Then on the box tensor products over the idempotents
+/-- *Homotopy invariance of the box tensor product with a bounded type $`DA` bimodule, in the type
+$`D` structure.* Over a ring of characteristic two, let {lean}`P` be strictly unital and compatible
+with right idempotents {lean}`idemA`, the idempotents of {lean}`A` orthogonal, and the operations
+$`\delta^1_{k+1}` of {lean}`P` vanish for $`k \ge K`. Let {lean}`F` from {lean}`N` to {lean}`N'` and
+{lean}`G` from {lean}`N'` to {lean}`N` be homomorphisms, and {lean}`H` a morphism with
+$`\partial H = F \cdot G + id`. Then on the box tensor products over the idempotents
 
-`(P ⊠_I F) * (P ⊠_I G) + id = ∂ (P ⊠ (F, G)|_I + P ⊠_I H)`,
+$`(P \boxtimes_I F) \cdot (P \boxtimes_I G) + id = \partial(P \boxtimes (F, G)|_I + P \boxtimes_I H)`,
 
-so `(P ⊠_I F) * (P ⊠_I G)` is homotopic to the identity of `P ⊠_I N`, the homotopy being a morphism
-(`TauCeti.TypeDAStructure.submatrix_boxCompHomotopy_mem_morphisms`,
-`TauCeti.TypeDAStructure.boxTensorMorphism_mem_morphisms`). Together with the same
-statement for `G * F`, a homotopy equivalence from `N` to `N'` induces one from `P ⊠_I N` to
-`P ⊠_I N'`. -/
+so $`(P \boxtimes_I F) \cdot (P \boxtimes_I G)` is homotopic to the identity of $`P \boxtimes_I N`,
+the homotopy being a morphism
+({name}`TauCeti.TypeDAStructure.submatrix_boxCompHomotopy_mem_morphisms`,
+{name}`TauCeti.TypeDAStructure.boxTensorMorphism_mem_morphisms`). Together with the same statement
+for $`G \cdot F`, a homotopy equivalence from {lean}`N` to {lean}`N'` induces one from
+$`P \boxtimes_I N` to $`P \boxtimes_I N'`. -/
 theorem boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero [DecidableEq Y]
     (hPu : P.IsStrictlyUnital ιA idemA) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
@@ -433,17 +465,18 @@ theorem boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero 
     (P.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero N N' N hdB hPK hF' hG')
     (P.morphismDifferential_boxMorphism_eq_add_of_coeff_eq_zero N N hdB hN hN hPK hH')
 
-/-- **Homotopy invariance of the box tensor product of bounded type `D` structures with a type `DA`
-bimodule, in the type `D` structure.** Over a ring of characteristic two, let `P` be strictly
-unital and compatible with right idempotents `idemA`, the idempotents of `A` orthogonal, and heights
-on the generators of `N` and of `N'` strictly increase along their nonzero coefficients. Let `F`
-from `N` to `N'` and `G` from `N'` to `N` be homomorphisms, and `H` a morphism with
-`∂H = F * G + id`. Then on the box tensor products over the idempotents
+/-- *Homotopy invariance of the box tensor product of bounded type $`D` structures with a type $`DA`
+bimodule, in the type $`D` structure.* Over a ring of characteristic two, let {lean}`P` be strictly
+unital and compatible with right idempotents {lean}`idemA`, the idempotents of {lean}`A` orthogonal,
+and heights on the generators of {lean}`N` and of {lean}`N'` strictly increase along their nonzero
+coefficients. Let {lean}`F` from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N`
+be homomorphisms, and {lean}`H` a morphism with $`\partial H = F \cdot G + id`. Then on the box
+tensor products over the idempotents
 
-`(P ⊠_I F) * (P ⊠_I G) + id = ∂ (P ⊠ (F, G)|_I + P ⊠_I H)`,
+$`(P \boxtimes_I F) \cdot (P \boxtimes_I G) + id = \partial(P \boxtimes (F, G)|_I + P \boxtimes_I H)`,
 
-whatever the operations of `P`; see
-`TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`. -/
+whatever the operations of {lean}`P`; see
+{name}`TypeDAStructure.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero`. -/
 theorem boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_lt [DecidableEq Y]
     (hPu : P.IsStrictlyUnital ιA idemA) (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)

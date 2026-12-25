@@ -79,9 +79,10 @@ theorem unitDerivable_iff_exists_subset_and_propagated_negate_of_notMem :
     exact (UnitDerivable.of_mem hD).sdiff fun k hk hd ↦
       (hp k hk (Finset.mem_sdiff.mp hd).2).unitDerivable
 
-/-- A literal {lean}`l` propagates from {lean}`S` and {lean}`M` exactly when `{l}` is unit derivable
-from {lean}`S` augmented by the singleton clauses from {lean}`M`. Simplification applies this in
-reverse before the image of an empty or singleton assumption set simplifies away. -/
+/-- A literal {lean}`l` propagates from {lean}`S` and {lean}`M` exactly when
+{lean}`({l} : Clause V)` is unit derivable from {lean}`S` augmented by the singleton clauses from
+{lean}`M`. Simplification applies this in reverse before the image of an empty or singleton
+assumption set simplifies away. -/
 @[simp↓ ←]
 theorem propagated_iff_unitDerivable :
     Propagated S M l ↔ UnitDerivable (S ∪ (fun k ↦ ({k} : Clause V)) '' M) {l} := by

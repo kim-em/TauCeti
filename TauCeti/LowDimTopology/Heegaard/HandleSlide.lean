@@ -8,68 +8,84 @@ module
 public import TauCeti.LowDimTopology.Heegaard.FingerMove
 import TauCeti.GroupTheory.Perm.InsertCopies
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle slides of a Heegaard diagram
 
-A handle slide of the `α`-curve `α₁` over the `α`-curve `α₂` is specified by an embedded arc `δ`
-from `α₁` to `α₂` meeting no other `α`-curve. The slide replaces `α₁` by the band sum `α₁'` of
-`α₁` with a parallel copy of `α₂` along `δ`, and keeps `α₂`. This file performs the slide on the
-incidence data `TauCeti.HeegaardRegionSystem` (`TauCeti.HeegaardRegionSystem.handleSlide`), when
-the interior of `δ` lies in one region `R` and one of the two pieces into which `δ` cuts `R` is
-bounded by a single `β`-arc: the situation of the nice handle slides of Ozsváth, Stipsicz and
-Szabó, where `R` is a square.
+A handle slide of the $`\alpha`-curve $`\alpha_1` over the $`\alpha`-curve $`\alpha_2` is specified
+by an embedded arc $`\delta` from $`\alpha_1` to $`\alpha_2` meeting no other $`\alpha`-curve. The
+slide replaces $`\alpha_1` by the band sum $`\alpha_1'` of $`\alpha_1` with a parallel copy of
+$`\alpha_2` along $`\delta`, and keeps $`\alpha_2`. This file performs the slide on the incidence
+data {name}`TauCeti.HeegaardRegionSystem` ({forward}`TauCeti.HeegaardRegionSystem.handleSlide`),
+when the interior of $`\delta` lies in one region $`R` and one of the two pieces into which
+$`\delta` cuts $`R` is bounded by a single $`\beta`-arc: the situation of the nice handle slides of
+Ozsváth, Stipsicz and Szabó, where $`R` is a square.
 
-**The data of the slide.** The arc `δ` leaves the `α₁`-arc starting at a point `a`, which has `R`
-on its left, and reaches the `α₂`-arc starting at a point `c`, which has `R` on its right, so that
-along `R` the two curves are oriented the same way. The region `D` on the other side of the
-`α₁`-arc is where the band opens after the slide. The piece of `R` beyond `δ` in the direction of
-the two curves is bounded by the rest of the two arcs and by the `β`-arc from `alphaNext a` to
-`alphaNext c`, which crosses both curves positively
-(`TauCeti.HeegaardRegionSystem.IsHandleSlideArc`). When that `β`-arc runs from `alphaNext c` to
-`alphaNext a` instead, the same construction applies to the diagram with the `β`-curves reversed,
-`TauCeti.HeegaardRegionSystem.reverseBeta`, in which it crosses both curves positively. When the
-curves `α₁` and `α₂` are oriented oppositely along `R`, the orientation of `α₂` alone is reversed
-first: that slide is `TauCeti.HeegaardRegionSystem.oppositeHandleSlide`, in
-`TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite`.
+*The data of the slide.* The arc $`\delta` leaves the $`\alpha_1`-arc starting at a point $`a`,
+which has $`R` on its left, and reaches the $`\alpha_2`-arc starting at a point $`c`, which has $`R`
+on its right, so that along $`R` the two curves are oriented the same way. The region $`D` on the
+other side of the $`\alpha_1`-arc is where the band opens after the slide. The piece of $`R` beyond
+$`\delta` in the direction of the two curves is bounded by the rest of the two arcs and by the
+$`\beta`-arc from {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext a`
+to {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext c`, which crosses
+both curves positively ({forward}`TauCeti.HeegaardRegionSystem.IsHandleSlideArc`). When that
+$`\beta`-arc runs from
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext c` to
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext a` instead, the same
+construction applies to the diagram with the $`\beta`-curves reversed,
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Reverse.Beta")}`TauCeti.HeegaardRegionSystem.reverseBeta`,
+in which it crosses both curves positively. When the curves $`\alpha_1` and $`\alpha_2` are oriented
+oppositely along $`R`, the orientation of $`\alpha_2` alone is reversed first: that slide is
+{name (scope := "TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite")}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`,
+in {module -checked}`TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite`.
 
-**The new diagram.** The copy of `α₂` runs alongside `α₂` on the side of `R`, so every
-intersection point `q` of `α₂` has a copy `Sum.inr q` on `α₁'` and on the `β`-curve of `q`. The
-new `α₁'` runs from `a` along the band to the copy of `c`, backwards along the copy of `α₂` to the
-copy of `alphaNext c`, and back along the band to `alphaNext a`
-(`TauCeti.HeegaardRegionSystem.handleSlideAlphaNext`). Along a `β`-curve the copy of `q` comes just
-before `q` when the crossing at `q` is positive and just after it otherwise
-(`TauCeti.HeegaardRegionSystem.handleSlideBetaNext`). The regions are relabelled by
-`Region ⊕ {q // α q = α₂}`:
+*The new diagram.* The copy of $`\alpha_2` runs alongside $`\alpha_2` on the side of $`R`, so every
+intersection point $`q` of $`\alpha_2` has a copy {forward_lean}`Sum.inr q` on $`\alpha_1'` and on
+the $`\beta`-curve of $`q`. The new $`\alpha_1'` runs from $`a` along the band to the copy of $`c`,
+backwards along the copy of $`\alpha_2` to the copy of
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext c`, and back along
+the band to {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext a`
+({forward}`TauCeti.HeegaardRegionSystem.handleSlideAlphaNext`). Along a $`\beta`-curve the copy of
+$`q` comes just before $`q` when the crossing at $`q` is positive and just after it otherwise
+({forward}`TauCeti.HeegaardRegionSystem.handleSlideBetaNext`). The regions are relabelled by
+$`\operatorname{Region} \oplus \{q \mid \alpha(q) = \alpha_2\}`:
 
-* the thin strip between the `α₂`-arc starting at `q` and its copy is `Sum.inr q`, except that
-  the strip along the `α₂`-arc starting at `c` is joined through the band to `D`, which keeps its
-  label;
-* `δ` cuts `R` into the piece containing the corners of `R` at `a` and at the copy of `c`, which
-  keeps the label `Sum.inl R`, and the piece cut off by the `β`-arc, a bigon with corners at
-  `alphaNext a` and at the copy of `alphaNext c`, which takes the free label `Sum.inr c`;
+* the thin strip between the $`\alpha_2`-arc starting at $`q` and its copy is
+  {forward_lean}`Sum.inr q`, except that the strip along the $`\alpha_2`-arc starting at $`c` is
+  joined through the band to $`D`, which keeps its label;
+* $`\delta` cuts $`R` into the piece containing the corners of $`R` at $`a` and at the copy of $`c`,
+  which keeps the label {forward_lean}`Sum.inl R`, and the piece cut off by the $`\beta`-arc, a
+  bigon with corners at
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext a` and at the copy
+  of {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsHandleSlideArc)}`alphaNext c`, which takes
+  the free label {forward_lean}`Sum.inr c`;
 * every other region keeps its label.
 
-So, when `R ≠ D`, `D` gains the four corners of the strip along `c` (when `R = D` the common
-region gains these four and loses the two corners passed to `Sum.inr c`), and the pieces of `R` are
-the two bigons `B_u` and `B_d` of Ozsváth, Stipsicz and Szabó when `R` is a square.
+So, when $`R \ne D`, $`D` gains the four corners of the strip along $`c` (when $`R = D` the common
+region gains these four and loses the two corners passed to {forward_lean}`Sum.inr c`), and the
+pieces of $`R` are the two bigons $`B_u` and $`B_d` of Ozsváth, Stipsicz and Szabó when $`R` is a
+square.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.IsHandleSlideArc`: the incidence conditions on the arcs `a` and
-  `c` that specify a handle slide.
-* `TauCeti.HeegaardRegionSystem.handleSlide`: the diagram after the handle slide.
-* `TauCeti.HeegaardRegionSystem.handleSlideAlphaNext`,
-  `TauCeti.HeegaardRegionSystem.handleSlideBetaNext`: the successors along the new curves.
-* `TauCeti.HeegaardRegionSystem.handleSlideAlphaLeft`,
-  `TauCeti.HeegaardRegionSystem.handleSlideAlphaRight`,
-  `TauCeti.HeegaardRegionSystem.handleSlideBetaLeft`,
-  `TauCeti.HeegaardRegionSystem.handleSlideBetaRight`: the regions on the two sides of the new arcs.
+* {forward}`TauCeti.HeegaardRegionSystem.IsHandleSlideArc`: the incidence conditions on the arcs
+  $`a` and $`c` that specify a handle slide.
+* {forward}`TauCeti.HeegaardRegionSystem.handleSlide`: the diagram after the handle slide.
+* {forward}`TauCeti.HeegaardRegionSystem.handleSlideAlphaNext`,
+  {forward}`TauCeti.HeegaardRegionSystem.handleSlideBetaNext`: the successors along the new curves.
+* {forward}`TauCeti.HeegaardRegionSystem.handleSlideAlphaLeft`,
+  {forward}`TauCeti.HeegaardRegionSystem.handleSlideAlphaRight`,
+  {forward}`TauCeti.HeegaardRegionSystem.handleSlideBetaLeft`,
+  {forward}`TauCeti.HeegaardRegionSystem.handleSlideBetaRight`: the regions on the two sides of the
+  new arcs.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   Definition 3.4 (nice handle slides) and the proof of Theorem 3.8 (the regions after a nice
   handle slide, Figure 9).
 -/
@@ -89,10 +105,10 @@ section Construction
 
 variable [DecidableEq Point] (a c : Point)
 
-/-- The region to the right of the `α`-arc starting at `p` after the handle slide along the arcs
-starting at `a` and `c`: for `p` on the curve `α₂` of `c` it is the strip between that arc and its
-copy, which for `p = c` is joined to the region `D` to the right of the arc starting at `a`; for
-other `p` it is the old region. -/
+/-- The region to the right of the $`\alpha`-arc starting at {lean}`p` after the handle slide along
+the arcs starting at {lean}`a` and {lean}`c`: for {lean}`p` on the curve $`\alpha_2` of {lean}`c` it
+is the strip between that arc and its copy, which for $`p = c` is joined to the region $`D` to the
+right of the arc starting at {lean}`a`; for other {lean}`p` it is the old region. -/
 def handleSlideRightRegion (p : Point) : Region ⊕ {q // H.alpha q = H.alpha c} :=
   if h : H.alpha p = H.alpha c then
     if p = c then Sum.inl (H.alphaRight a) else Sum.inr ⟨p, h⟩
@@ -115,21 +131,22 @@ theorem handleSlideRightRegion_of_ne {p : Point} (hp : H.alpha p = H.alpha c) (h
     H.handleSlideRightRegion a c p = Sum.inr ⟨p, hp⟩ := by
   simp [handleSlideRightRegion, hp, hpc]
 
-/-- The successor along the `α`-curves after the handle slide: `a` is followed by the copy of `c`,
-the copies are traversed backwards along `α₂`, and the copy of `alphaNext c` is followed by
-`alphaNext a`. -/
+/-- The successor along the $`\alpha`-curves after the handle slide: {lean}`a` is followed by the
+copy of {lean}`c`, the copies are traversed backwards along $`\alpha_2`, and the copy of
+{forward_lean}`alphaNext c` is followed by {forward_lean}`alphaNext a`. -/
 def handleSlideAlphaNext : Equiv.Perm (Point ⊕ {q // H.alpha q = H.alpha c}) :=
   Equiv.Perm.sumCongr H.alphaNext
       ((H.alphaNext⁻¹ : Equiv.Perm Point).subtypePerm fun _ => by simp) *
     Equiv.swap (Sum.inl a) (Sum.inr ⟨H.alphaNext c, by simp⟩)
 
-/-- The successor of `a` along `α₁'` is the copy of `c`. -/
+/-- The successor of {lean}`a` along $`\alpha_1'` is the copy of {lean}`c`. -/
 @[simp]
 theorem handleSlideAlphaNext_inl_self :
     H.handleSlideAlphaNext a c (Sum.inl a) = Sum.inr ⟨c, rfl⟩ := by
   simp [handleSlideAlphaNext]
 
-/-- The successor of the copy of `alphaNext c` along `α₁'` is `alphaNext a`. -/
+/-- The successor of the copy of {forward_lean}`alphaNext c` along $`\alpha_1'` is
+{forward_lean}`alphaNext a`. -/
 @[simp]
 theorem handleSlideAlphaNext_inr_alphaNext :
     H.handleSlideAlphaNext a c (Sum.inr ⟨H.alphaNext c, by simp⟩) = Sum.inl (H.alphaNext a) := by
@@ -143,7 +160,7 @@ theorem handleSlideAlphaNext_inl_of_ne {p : Point} (hp : p ≠ a) :
   simp [handleSlideAlphaNext, Equiv.swap_apply_of_ne_of_ne (Sum.inl_injective.ne hp)]
 
 variable {a c} in
-/-- Every other copy is followed by the copy of the old predecessor along `α₂`. -/
+/-- Every other copy is followed by the copy of the old predecessor along $`\alpha_2`. -/
 @[simp]
 theorem handleSlideAlphaNext_inr_of_ne {q : {q // H.alpha q = H.alpha c}}
     (hq : q.val ≠ H.alphaNext c) :
@@ -153,13 +170,14 @@ theorem handleSlideAlphaNext_inr_of_ne {q : {q // H.alpha q = H.alpha c}}
   simp [handleSlideAlphaNext, Equiv.swap_apply_of_ne_of_ne Sum.inr_ne_inl
     (Sum.inr_injective.ne hq')]
 
-/-- The predecessor of the copy of `c` along `α₁'` is `a`. -/
+/-- The predecessor of the copy of {lean}`c` along $`\alpha_1'` is {lean}`a`. -/
 @[simp]
 theorem handleSlideAlphaNext_symm_inr_self :
     (H.handleSlideAlphaNext a c).symm (Sum.inr ⟨c, rfl⟩) = Sum.inl a := by
   rw [Equiv.symm_apply_eq, handleSlideAlphaNext_inl_self]
 
-/-- The predecessor of `alphaNext a` along `α₁'` is the copy of `alphaNext c`. -/
+/-- The predecessor of {forward_lean}`alphaNext a` along $`\alpha_1'` is the copy of
+{forward_lean}`alphaNext c`. -/
 @[simp]
 theorem handleSlideAlphaNext_symm_inl_alphaNext :
     (H.handleSlideAlphaNext a c).symm (Sum.inl (H.alphaNext a)) =
@@ -176,7 +194,7 @@ theorem handleSlideAlphaNext_symm_inl_of_ne {p : Point} (hp : p ≠ H.alphaNext 
   simp at hp
 
 variable {a c} in
-/-- Every other copy has as predecessor the copy of its old successor along `α₂`. -/
+/-- Every other copy has as predecessor the copy of its old successor along $`\alpha_2`. -/
 @[simp]
 theorem handleSlideAlphaNext_symm_inr_of_ne {q : {q // H.alpha q = H.alpha c}} (hq : q.val ≠ c) :
     (H.handleSlideAlphaNext a c).symm (Sum.inr q) =
@@ -185,7 +203,7 @@ theorem handleSlideAlphaNext_symm_inr_of_ne {q : {q // H.alpha q = H.alpha c}} (
   · simp
   · simpa using hq
 
-/-- The successor along `α₁'` stays on the curves: the copies lie on `α₁'`. -/
+/-- The successor along $`\alpha_1'` stays on the curves: the copies lie on $`\alpha_1'`. -/
 theorem sumElim_handleSlideAlphaNext (x : Point ⊕ {q // H.alpha q = H.alpha c}) :
     Sum.elim H.alpha (fun _ => H.alpha a) (H.handleSlideAlphaNext a c x) =
       Sum.elim H.alpha (fun _ => H.alpha a) x := by
@@ -206,28 +224,32 @@ section Beta
 
 variable (c : Point)
 
-/-- The successor along the `β`-curves after the handle slide: the copy of a point `q` of `α₂`
-comes just before `q` when the crossing at `q` is positive and just after it otherwise. -/
+/-- The successor along the $`\beta`-curves after the handle slide: the copy of a point $`q` of
+$`\alpha_2` comes just before $`q` when the crossing at $`q` is positive and just after it
+otherwise. -/
 noncomputable def handleSlideBetaNext : Equiv.Perm (Point ⊕ {q // H.alpha q = H.alpha c}) :=
   H.betaNext.insertCopies (fun q => H.alpha q = H.alpha c) H.IsPositiveCrossing
 
 variable {c}
 
-/-- At a negative crossing on `α₂`, the copy follows the old point along the `β`-curve. -/
+/-- At a negative crossing on $`\alpha_2`, the copy follows the old point along the $`\beta`-curve.
+-/
 @[simp]
 theorem handleSlideBetaNext_inl_of_not_isPositiveCrossing {p : Point}
     (hp : H.alpha p = H.alpha c) (hn : ¬H.IsPositiveCrossing p) :
     H.handleSlideBetaNext c (Sum.inl p) = Sum.inr ⟨p, hp⟩ :=
   Equiv.Perm.insertCopies_inl_of_not_before (p := p) hp hn
 
-/-- At a positive crossing on `α₂`, the copy is followed by the old point along the `β`-curve. -/
+/-- At a positive crossing on $`\alpha_2`, the copy is followed by the old point along the
+$`\beta`-curve. -/
 @[simp]
 theorem handleSlideBetaNext_inr_of_isPositiveCrossing {q : {q // H.alpha q = H.alpha c}}
     (hq : H.IsPositiveCrossing q) : H.handleSlideBetaNext c (Sum.inr q) = Sum.inl q.val :=
   Equiv.Perm.insertCopies_inr_of_before hq
 
-/-- Away from the negative crossings on `α₂`, an old point is followed along its `β`-curve by the
-copy of its old successor when that successor is a positive crossing on `α₂`. -/
+/-- Away from the negative crossings on $`\alpha_2`, an old point is followed along its
+$`\beta`-curve by the copy of its old successor when that successor is a positive crossing on
+$`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_inl_eq_inr {p : Point}
     (hp : ¬(H.alpha p = H.alpha c ∧ ¬H.IsPositiveCrossing p))
@@ -235,8 +257,8 @@ theorem handleSlideBetaNext_inl_eq_inr {p : Point}
     H.handleSlideBetaNext c (Sum.inl p) = Sum.inr ⟨H.betaNext p, hτ⟩ :=
   Equiv.Perm.insertCopies_inl_eq_inr hp hτ hτp
 
-/-- Away from the negative crossings on `α₂`, an old point is followed along its `β`-curve by its
-old successor unless that successor is a positive crossing on `α₂`. -/
+/-- Away from the negative crossings on $`\alpha_2`, an old point is followed along its
+$`\beta`-curve by its old successor unless that successor is a positive crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_inl_eq_inl {p : Point}
     (hp : ¬(H.alpha p = H.alpha c ∧ ¬H.IsPositiveCrossing p))
@@ -244,8 +266,8 @@ theorem handleSlideBetaNext_inl_eq_inl {p : Point}
     H.handleSlideBetaNext c (Sum.inl p) = Sum.inl (H.betaNext p) :=
   Equiv.Perm.insertCopies_inl_eq_inl hp hτ
 
-/-- At a negative crossing on `α₂`, the copy is followed along the `β`-curve by the copy of the old
-successor when that successor is a positive crossing on `α₂`. -/
+/-- At a negative crossing on $`\alpha_2`, the copy is followed along the $`\beta`-curve by the copy
+of the old successor when that successor is a positive crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_inr_eq_inr {q : {q // H.alpha q = H.alpha c}}
     (hq : ¬H.IsPositiveCrossing q) (hτ : H.alpha (H.betaNext q) = H.alpha c)
@@ -253,8 +275,8 @@ theorem handleSlideBetaNext_inr_eq_inr {q : {q // H.alpha q = H.alpha c}}
     H.handleSlideBetaNext c (Sum.inr q) = Sum.inr ⟨H.betaNext q, hτ⟩ :=
   Equiv.Perm.insertCopies_inr_eq_inr hq hτ hτp
 
-/-- At a negative crossing on `α₂`, the copy is followed along the `β`-curve by the old successor
-unless that successor is a positive crossing on `α₂`. -/
+/-- At a negative crossing on $`\alpha_2`, the copy is followed along the $`\beta`-curve by the old
+successor unless that successor is a positive crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_inr_eq_inl
     {q : {q // H.alpha q = H.alpha c}} (hq : ¬H.IsPositiveCrossing q)
@@ -262,22 +284,24 @@ theorem handleSlideBetaNext_inr_eq_inl
     H.handleSlideBetaNext c (Sum.inr q) = Sum.inl (H.betaNext q) :=
   Equiv.Perm.insertCopies_inr_eq_inl hq hτ
 
-/-- At a positive crossing on `α₂`, the copy precedes the old point along the `β`-curve. -/
+/-- At a positive crossing on $`\alpha_2`, the copy precedes the old point along the $`\beta`-curve.
+-/
 @[simp]
 theorem handleSlideBetaNext_symm_inl_of_isPositiveCrossing {p : Point}
     (hp : H.alpha p = H.alpha c) (hpos : H.IsPositiveCrossing p) :
     (H.handleSlideBetaNext c).symm (Sum.inl p) = Sum.inr ⟨p, hp⟩ :=
   Equiv.Perm.insertCopies_symm_inl_of_before (p := p) hp hpos
 
-/-- At a negative crossing on `α₂`, the old point precedes the copy along the `β`-curve. -/
+/-- At a negative crossing on $`\alpha_2`, the old point precedes the copy along the $`\beta`-curve.
+-/
 @[simp]
 theorem handleSlideBetaNext_symm_inr_of_not_isPositiveCrossing
     {q : {q // H.alpha q = H.alpha c}} (hq : ¬H.IsPositiveCrossing q) :
     (H.handleSlideBetaNext c).symm (Sum.inr q) = Sum.inl q.val :=
   Equiv.Perm.insertCopies_symm_inr_of_not_before hq
 
-/-- The predecessor along its `β`-curve of an old point other than a positive crossing on `α₂` is
-the copy of its old predecessor when that is a negative crossing on `α₂`. -/
+/-- The predecessor along its $`\beta`-curve of an old point other than a positive crossing on
+$`\alpha_2` is the copy of its old predecessor when that is a negative crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_symm_inl_eq_inr {p : Point}
     (hp : ¬(H.alpha p = H.alpha c ∧ H.IsPositiveCrossing p))
@@ -286,8 +310,8 @@ theorem handleSlideBetaNext_symm_inl_eq_inr {p : Point}
     (H.handleSlideBetaNext c).symm (Sum.inl p) = Sum.inr ⟨H.betaNext.symm p, hτ⟩ :=
   Equiv.Perm.insertCopies_symm_inl_eq_inr hp hτ hτn
 
-/-- The predecessor along its `β`-curve of an old point other than a positive crossing on `α₂` is
-its old predecessor unless that is a negative crossing on `α₂`. -/
+/-- The predecessor along its $`\beta`-curve of an old point other than a positive crossing on
+$`\alpha_2` is its old predecessor unless that is a negative crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_symm_inl_eq_inl {p : Point}
     (hp : ¬(H.alpha p = H.alpha c ∧ H.IsPositiveCrossing p))
@@ -296,8 +320,8 @@ theorem handleSlideBetaNext_symm_inl_eq_inl {p : Point}
     (H.handleSlideBetaNext c).symm (Sum.inl p) = Sum.inl (H.betaNext.symm p) :=
   Equiv.Perm.insertCopies_symm_inl_eq_inl hp hτ
 
-/-- The predecessor along its `β`-curve of the copy of a positive crossing on `α₂` is the copy of
-the old predecessor when that is a negative crossing on `α₂`. -/
+/-- The predecessor along its $`\beta`-curve of the copy of a positive crossing on $`\alpha_2` is
+the copy of the old predecessor when that is a negative crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_symm_inr_eq_inr
     {q : {q // H.alpha q = H.alpha c}} (hq : H.IsPositiveCrossing q)
@@ -306,8 +330,8 @@ theorem handleSlideBetaNext_symm_inr_eq_inr
     (H.handleSlideBetaNext c).symm (Sum.inr q) = Sum.inr ⟨H.betaNext.symm q, hτ⟩ :=
   Equiv.Perm.insertCopies_symm_inr_eq_inr hq hτ hτn
 
-/-- The predecessor along its `β`-curve of the copy of a positive crossing on `α₂` is the old
-predecessor unless that is a negative crossing on `α₂`. -/
+/-- The predecessor along its $`\beta`-curve of the copy of a positive crossing on $`\alpha_2` is
+the old predecessor unless that is a negative crossing on $`\alpha_2`. -/
 @[simp]
 theorem handleSlideBetaNext_symm_inr_eq_inl
     {q : {q // H.alpha q = H.alpha c}} (hq : H.IsPositiveCrossing q)
@@ -316,14 +340,14 @@ theorem handleSlideBetaNext_symm_inr_eq_inl
     (H.handleSlideBetaNext c).symm (Sum.inr q) = Sum.inl (H.betaNext.symm q) :=
   Equiv.Perm.insertCopies_symm_inr_eq_inl hq hτ
 
-/-- The copies lie on the `β`-curves of their points. -/
+/-- The copies lie on the $`\beta`-curves of their points. -/
 theorem sumElim_handleSlideBetaNext (x : Point ⊕ {q // H.alpha q = H.alpha c}) :
     Sum.elim H.beta (H.beta ∘ Subtype.val) (H.handleSlideBetaNext c x) =
       Sum.elim H.beta (H.beta ∘ Subtype.val) x :=
   Equiv.Perm.sumElim_insertCopies H.beta_betaNext x
 
-/-- The successor along the `β`-curves after the handle slide is one cycle on every new
-`β`-curve. -/
+/-- The successor along the $`\beta`-curves after the handle slide is one cycle on every new
+$`\beta`-curve. -/
 theorem handleSlideBetaNext_isCycleOn (j : Fin n) :
     (H.handleSlideBetaNext c).IsCycleOn
       {x | Sum.elim H.beta (H.beta ∘ Subtype.val) x = j} :=
@@ -335,24 +359,24 @@ section Arc
 
 variable (a c : Point)
 
-/-- **A handle slide arc.** The arc `δ` leaves the `α`-arc starting at `a` on its left, into the
-region `R`, and reaches the `α`-arc starting at `c`, on another `α`-curve `α₂`, which has `R` on its
-right. The piece of `R` beyond `δ`, in the direction of the two curves, is bounded by the rest of
-these two arcs and by the `β`-arc from `alphaNext a` to `alphaNext c`, which crosses both curves
-positively. -/
+/-- *A handle slide arc.* The arc $`\delta` leaves the $`\alpha`-arc starting at {lean}`a` on its
+left, into the region $`R`, and reaches the $`\alpha`-arc starting at {lean}`c`, on another
+$`\alpha`-curve $`\alpha_2`, which has $`R` on its right. The piece of $`R` beyond $`\delta`, in the
+direction of the two curves, is bounded by the rest of these two arcs and by the $`\beta`-arc from
+{forward_lean}`alphaNext a` to {forward_lean}`alphaNext c`, which crosses both curves positively. -/
 @[mk_iff]
 structure IsHandleSlideArc : Prop where
-  /-- The arc joins two different `α`-curves. -/
+  /-- The arc joins two different $`\alpha`-curves. -/
   alpha_ne : H.alpha a ≠ H.alpha c
-  /-- The region `R` to the left of the `α`-arc starting at `a` is to the right of the `α`-arc
-  starting at `c`. -/
+  /-- The region $`R` to the left of the $`\alpha`-arc starting at {lean}`a` is to the right of the
+  $`\alpha`-arc starting at {lean}`c`. -/
   alphaRight_eq_alphaLeft : H.alphaRight c = H.alphaLeft a
-  /-- The `β`-arc bounding the piece of `R` beyond the arc crosses `α₁` positively. -/
+  /-- The $`\beta`-arc bounding the piece of $`R` beyond the arc crosses $`\alpha_1` positively. -/
   isPositiveCrossing_start : H.IsPositiveCrossing (H.alphaNext a)
-  /-- That `β`-arc runs from the end of the `α`-arc starting at `a` to the end of the `α`-arc
-  starting at `c`. -/
+  /-- That $`\beta`-arc runs from the end of the $`\alpha`-arc starting at {lean}`a` to the end of
+  the $`\alpha`-arc starting at {lean}`c`. -/
   betaNext_alphaNext : H.betaNext (H.alphaNext a) = H.alphaNext c
-  /-- That `β`-arc crosses `α₂` positively. -/
+  /-- That $`\beta`-arc crosses $`\alpha_2` positively. -/
   isPositiveCrossing_end : H.IsPositiveCrossing (H.alphaNext c)
 
 namespace IsHandleSlideArc
@@ -360,18 +384,18 @@ namespace IsHandleSlideArc
 variable {H} {a c} (h : H.IsHandleSlideArc a c)
 include h
 
-/-- The end of the `α`-arc starting at `a` is not on `α₂`. -/
+/-- The end of the $`\alpha`-arc starting at {lean}`a` is not on $`\alpha_2`. -/
 theorem alpha_alphaNext_ne : H.alpha (H.alphaNext a) ≠ H.alpha c := by
   simpa using h.alpha_ne
 
-/-- A point of `α₂` is not the end of the `α`-arc starting at `a`. -/
+/-- A point of $`\alpha_2` is not the end of the $`\alpha`-arc starting at {lean}`a`. -/
 theorem ne_alphaNext {p : Point} (hp : H.alpha p = H.alpha c) :
     p ≠ H.alphaNext a := by
   rintro rfl
   exact h.alpha_alphaNext_ne hp
 
-/-- The `β`-arc starting at the end of the `α`-arc starting at `a` is the one ending at the end of
-the `α`-arc starting at `c`. -/
+/-- The $`\beta`-arc starting at the end of the $`\alpha`-arc starting at {lean}`a` is the one
+ending at the end of the $`\alpha`-arc starting at {lean}`c`. -/
 theorem betaNext_symm_eq_iff {p : Point} :
     H.betaNext.symm p = H.alphaNext a ↔ p = H.alphaNext c := by
   rw [Equiv.symm_apply_eq, h.betaNext_alphaNext, eq_comm]
@@ -384,8 +408,9 @@ section Construction
 
 variable [DecidableEq Point] (a c : Point)
 
-/-- The successor along the `α`-curves after the handle slide is one cycle on every new
-`α`-curve: the band joins the cycle of `α₁` to the cycle of the copies of `α₂`. -/
+/-- The successor along the $`\alpha`-curves after the handle slide is one cycle on every new
+$`\alpha`-curve: the band joins the cycle of $`\alpha_1` to the cycle of the copies of $`\alpha_2`.
+-/
 theorem handleSlideAlphaNext_isCycleOn (i : Fin n) :
     (H.handleSlideAlphaNext a c).IsCycleOn
       {x | Sum.elim H.alpha (fun _ => H.alpha a) x = i} := by
@@ -394,27 +419,28 @@ theorem handleSlideAlphaNext_isCycleOn (i : Fin n) :
   rw [Equiv.Perm.sameCycle_subtypePerm, Equiv.Perm.sameCycle_inv]
   exact (H.alphaNext_isCycleOn _).2 q.property q'.property
 
-/-- The regions to the left of the `α`-arcs after the handle slide: the old regions along the old
-arcs, the region to the right of the parallel `α₂`-arc along the copy of an arc of `α₂`, and the
-bigon `Sum.inr c` cut off from `R` along the arc of `α₁'` from the copy of `alphaNext c` to
-`alphaNext a`. -/
+/-- The regions to the left of the $`\alpha`-arcs after the handle slide: the old regions along the
+old arcs, the region to the right of the parallel $`\alpha_2`-arc along the copy of an arc of
+$`\alpha_2`, and the bigon {lean}`Sum.inr c` cut off from $`R` along the arc of $`\alpha_1'` from
+the copy of {forward_lean}`alphaNext c` to {forward_lean}`alphaNext a`. -/
 def handleSlideAlphaLeft : Point ⊕ {q // H.alpha q = H.alpha c} →
     Region ⊕ {q // H.alpha q = H.alpha c} :=
   Sum.elim (fun p => Sum.inl (H.alphaLeft p)) fun q =>
     if q.val = H.alphaNext c then Sum.inr ⟨c, rfl⟩
     else Sum.inl (H.alphaRight (H.alphaNext.symm q))
 
-/-- The regions to the right of the `α`-arcs after the handle slide: the strips along the arcs of
-`α₂` and along their copies, and the old regions along the other old arcs. -/
+/-- The regions to the right of the $`\alpha`-arcs after the handle slide: the strips along the arcs
+of $`\alpha_2` and along their copies, and the old regions along the other old arcs. -/
 def handleSlideAlphaRight : Point ⊕ {q // H.alpha q = H.alpha c} →
     Region ⊕ {q // H.alpha q = H.alpha c} :=
   Sum.elim (H.handleSlideRightRegion a c) fun q => H.handleSlideRightRegion a c (H.alphaNext.symm q)
 
 open scoped Classical in
-/-- The regions to the left of the `β`-arcs after the handle slide. The `β`-arc between a point of
-`α₂` and its copy runs through the strips on the two sides of the point. Every other `β`-arc is
-part of an old `β`-arc and has its old regions on its two sides, except that the bigon
-`Sum.inr c` replaces `R` along the `β`-arc starting at `alphaNext a`. -/
+/-- The regions to the left of the $`\beta`-arcs after the handle slide. The $`\beta`-arc between a
+point of $`\alpha_2` and its copy runs through the strips on the two sides of the point. Every other
+$`\beta`-arc is part of an old $`\beta`-arc and has its old regions on its two sides, except that
+the bigon {lean}`Sum.inr c` replaces $`R` along the $`\beta`-arc starting at
+{forward_lean}`alphaNext a`. -/
 noncomputable def handleSlideBetaLeft : Point ⊕ {q // H.alpha q = H.alpha c} →
     Region ⊕ {q // H.alpha q = H.alpha c} :=
   Sum.elim
@@ -424,8 +450,9 @@ noncomputable def handleSlideBetaLeft : Point ⊕ {q // H.alpha q = H.alpha c} �
       else Sum.inl (H.betaLeft q)
 
 open scoped Classical in
-/-- The regions to the right of the `β`-arcs after the handle slide: the strips along the `β`-arc
-between a point of `α₂` and its copy, and the old region along every other `β`-arc. -/
+/-- The regions to the right of the $`\beta`-arcs after the handle slide: the strips along the
+$`\beta`-arc between a point of $`\alpha_2` and its copy, and the old region along every other
+$`\beta`-arc. -/
 noncomputable def handleSlideBetaRight : Point ⊕ {q // H.alpha q = H.alpha c} →
     Region ⊕ {q // H.alpha q = H.alpha c} :=
   Sum.elim
@@ -440,8 +467,8 @@ theorem handleSlideAlphaLeft_inl (p : Point) :
     H.handleSlideAlphaLeft c (Sum.inl p) = Sum.inl (H.alphaLeft p) :=
   (rfl)
 
-/-- The bigon cut off from `R` lies to the left of the arc of `α₁'` from the copy of
-`alphaNext c`. -/
+/-- The bigon cut off from $`R` lies to the left of the arc of $`\alpha_1'` from the copy of
+{forward_lean}`alphaNext c`. -/
 @[simp]
 theorem handleSlideAlphaLeft_inr_alphaNext :
     H.handleSlideAlphaLeft c (Sum.inr ⟨H.alphaNext c, by simp⟩) = Sum.inr ⟨c, rfl⟩ := by
@@ -480,7 +507,8 @@ theorem handleSlideBetaLeft_inl {p : Point}
   classical
   simp only [handleSlideBetaLeft, Sum.elim_inl, hp, hpa, ↓reduceIte]
 
-/-- The bigon cut off from `R` lies to the left of the `β`-arc starting at `alphaNext a`. -/
+/-- The bigon cut off from $`R` lies to the left of the $`\beta`-arc starting at
+{forward_lean}`alphaNext a`. -/
 @[simp]
 theorem handleSlideBetaLeft_inl_alphaNext (ha : H.alpha a ≠ H.alpha c) :
     H.handleSlideBetaLeft a c (Sum.inl (H.alphaNext a)) = Sum.inr ⟨c, rfl⟩ := by
@@ -528,9 +556,10 @@ section Labels
 variable {H} (h : H.IsHandleSlideArc a c)
 include h
 
-/-- The labels on the two sides of the `β`-arc starting at `y`, when `y` is an old point `u` other
-than a negative crossing on `α₂`, or the copy of a negative crossing `u` on `α₂`: the old labels of
-the `β`-arc starting at `u`, except along the `β`-arc starting at `alphaNext a`. -/
+/-- The labels on the two sides of the $`\beta`-arc starting at {lean}`y`, when {lean}`y` is an old
+point {lean}`u` other than a negative crossing on $`\alpha_2`, or the copy of a negative crossing
+{lean}`u` on $`\alpha_2`: the old labels of the $`\beta`-arc starting at {lean}`u`, except along the
+$`\beta`-arc starting at {forward_lean}`alphaNext a`. -/
 private theorem IsHandleSlideArc.handleSlideBeta_labels
     {y : Point ⊕ {q // H.alpha q = H.alpha c}} {u : Point}
     (hy : (∃ hu : H.alpha u = H.alpha c, ¬H.IsPositiveCrossing u ∧ y = Sum.inr ⟨u, hu⟩) ∨
@@ -548,8 +577,8 @@ private theorem IsHandleSlideArc.handleSlideBeta_labels
       simp [handleSlideBetaLeft_inl_alphaNext _ h.alpha_ne]
     · simp [hua, H.handleSlideBetaLeft_inl hu hua]
 
-/-- The labels on the two sides of the `β`-arc ending at an old point other than a positive
-crossing on `α₂` after the slide. -/
+/-- The labels on the two sides of the $`\beta`-arc ending at an old point other than a positive
+crossing on $`\alpha_2` after the slide. -/
 private theorem IsHandleSlideArc.handleSlideBeta_labels_symm_inl {p : Point}
     (hp : ¬(H.alpha p = H.alpha c ∧ H.IsPositiveCrossing p)) :
     H.handleSlideBetaLeft a c ((H.handleSlideBetaNext c).symm (Sum.inl p)) =
@@ -566,8 +595,8 @@ private theorem IsHandleSlideArc.handleSlideBeta_labels_symm_inl {p : Point}
   · exact Or.inr ⟨hu, H.handleSlideBetaNext_symm_inl_eq_inl
       hp hu⟩
 
-/-- The labels on the two sides of the `β`-arc ending at the copy of a positive crossing on `α₂`
-after the slide. -/
+/-- The labels on the two sides of the $`\beta`-arc ending at the copy of a positive crossing on
+$`\alpha_2` after the slide. -/
 private theorem IsHandleSlideArc.handleSlideBeta_labels_symm_inr {q : {q // H.alpha q = H.alpha c}}
     (hq : H.IsPositiveCrossing q) :
     H.handleSlideBetaLeft a c ((H.handleSlideBetaNext c).symm (Sum.inr q)) =
@@ -584,8 +613,8 @@ private theorem IsHandleSlideArc.handleSlideBeta_labels_symm_inr {q : {q // H.al
   · exact Or.inr ⟨hu, H.handleSlideBetaNext_symm_inr_eq_inl
       hq hu⟩
 
-/-- The regions meet consistently at a point of `α₂` after the slide: its corners on the side of
-the copy are strips. -/
+/-- The regions meet consistently at a point of $`\alpha_2` after the slide: its corners on the side
+of the copy are strips. -/
 private theorem IsHandleSlideArc.isCrossingCompatible_inl_of_alpha_eq {p : Point}
     (hpC : H.alpha p = H.alpha c) :
     IsCrossingCompatible (H.handleSlideAlphaNext a c) (H.handleSlideAlphaLeft c)
@@ -644,8 +673,8 @@ private theorem IsHandleSlideArc.isCrossingCompatible_inl (p : Point) :
       H.handleSlideRightRegion_of_alpha_ne (by simpa using hpC)]
     simpa only [Sum.inl.injEq] using isCrossingCompatible_iff.1 (H.crossingCompatible p)
 
-/-- The region to the left of the arc of `α₁'` ending at the copy of a point `q` of `α₂` is the
-old region to the right of the `α₂`-arc starting at `q`. -/
+/-- The region to the left of the arc of $`\alpha_1'` ending at the copy of a point {lean}`q` of
+$`\alpha_2` is the old region to the right of the $`\alpha_2`-arc starting at {lean}`q`. -/
 theorem IsHandleSlideArc.handleSlideAlphaLeft_handleSlideAlphaNext_symm_inr
     (q : {q // H.alpha q = H.alpha c}) :
     H.handleSlideAlphaLeft c ((H.handleSlideAlphaNext a c).symm (Sum.inr q)) =
@@ -658,8 +687,8 @@ theorem IsHandleSlideArc.handleSlideAlphaLeft_handleSlideAlphaNext_symm_inr
     rw [H.handleSlideAlphaNext_symm_inr_of_ne (q := ⟨q, hq⟩) hqc,
       H.handleSlideAlphaLeft_inr_of_ne hσ, Equiv.symm_apply_apply]
 
-/-- The region to the right of the arc of `α₁'` ending at the copy of a point `q` of `α₂` is the
-strip along the `α₂`-arc starting at `q`. -/
+/-- The region to the right of the arc of $`\alpha_1'` ending at the copy of a point {lean}`q` of
+$`\alpha_2` is the strip along the $`\alpha_2`-arc starting at {lean}`q`. -/
 theorem IsHandleSlideArc.handleSlideAlphaRight_handleSlideAlphaNext_symm_inr
     (q : {q // H.alpha q = H.alpha c}) :
     H.handleSlideAlphaRight a c ((H.handleSlideAlphaNext a c).symm (Sum.inr q)) =
@@ -672,8 +701,8 @@ theorem IsHandleSlideArc.handleSlideAlphaRight_handleSlideAlphaNext_symm_inr
   · rw [H.handleSlideAlphaNext_symm_inr_of_ne (q := ⟨q, hq⟩) hqc, handleSlideAlphaRight_inr,
       Equiv.symm_apply_apply]
 
-/-- The regions meet consistently at every copy after the slide. The copy runs against `α₂`, so a
-positive crossing of `α₂` gives a negative crossing of `α₁'` and conversely. -/
+/-- The regions meet consistently at every copy after the slide. The copy runs against $`\alpha_2`,
+so a positive crossing of $`\alpha_2` gives a negative crossing of $`\alpha_1'` and conversely. -/
 private theorem IsHandleSlideArc.isCrossingCompatible_inr (q : {q // H.alpha q = H.alpha c}) :
     IsCrossingCompatible (H.handleSlideAlphaNext a c) (H.handleSlideAlphaLeft c)
       (H.handleSlideAlphaRight a c) (H.handleSlideBetaNext c) (H.handleSlideBetaLeft a c)
@@ -706,9 +735,9 @@ private theorem IsHandleSlideArc.isCrossingCompatible_inr (q : {q // H.alpha q =
       H.handleSlideAlphaLeft_inr_of_ne (q := ⟨q, hqC⟩) hqσ, h₂, h₄]
     exact ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Every region of the new diagram lies on a side of an arc: the old regions where they did
-before, or where their old side has moved, the strips along the arcs of `α₂` and the bigon cut off
-from `R` along the arc of `α₁'` from the copy of `alphaNext c`. -/
+/-- Every region of the new diagram lies on a side of an arc: the old regions where they did before,
+or where their old side has moved, the strips along the arcs of $`\alpha_2` and the bigon cut off
+from $`R` along the arc of $`\alpha_1'` from the copy of {forward_lean}`alphaNext c`. -/
 private theorem IsHandleSlideArc.exists_handleSlide_label_eq
     (r : Region ⊕ {q // H.alpha q = H.alpha c}) :
     ∃ x, H.handleSlideAlphaLeft c x = r ∨ H.handleSlideAlphaRight a c x = r ∨
@@ -751,14 +780,16 @@ private theorem IsHandleSlideArc.exists_handleSlide_label_eq
 end Labels
 
 variable {H} in
-/-- **The handle slide along a handle slide arc.** Slide the `α`-curve `α₁` through `a` over the
-`α`-curve `α₂` through `c`, along an arc from the `α`-arc starting at `a` to the `α`-arc starting at
-`c` through the region `R` to the left of the first and to the right of the second. The new curve
-`α₁'` passes through the old points of `α₁` and through the copies `Sum.inr q` of the points `q` of
-`α₂`, and `α₂` and the other curves are unchanged. The strip along the `α₂`-arc starting at `q` is
-the new region `Sum.inr q`, except that the strip along the arc starting at `c` joins the region `D`
-to the right of the `α`-arc starting at `a`; `R` loses to the band the bigon `Sum.inr c` beyond the
-arc. The basepoints stay in their regions. -/
+/-- *The handle slide along a handle slide arc.* Slide the $`\alpha`-curve $`\alpha_1` through
+{lean}`a` over the $`\alpha`-curve $`\alpha_2` through {lean}`c`, along an arc from the
+$`\alpha`-arc starting at {lean}`a` to the $`\alpha`-arc starting at {lean}`c` through the region
+$`R` to the left of the first and to the right of the second. The new curve $`\alpha_1'` passes
+through the old points of $`\alpha_1` and through the copies {forward_lean}`Sum.inr q` of the points
+$`q` of $`\alpha_2`, and $`\alpha_2` and the other curves are unchanged. The strip along the
+$`\alpha_2`-arc starting at $`q` is the new region {forward_lean}`Sum.inr q`, except that the strip
+along the arc starting at {lean}`c` joins the region $`D` to the right of the $`\alpha`-arc starting
+at {lean}`a`; $`R` loses to the band the bigon {lean}`Sum.inr c` beyond the arc. The basepoints stay
+in their regions. -/
 noncomputable def handleSlide (h : H.IsHandleSlideArc a c) :
     HeegaardRegionSystem n (Point ⊕ {q // H.alpha q = H.alpha c})
       (Region ⊕ {q // H.alpha q = H.alpha c}) Basepoint where
@@ -782,12 +813,12 @@ noncomputable def handleSlide (h : H.IsHandleSlideArc a c) :
 
 variable {H} (h : H.IsHandleSlideArc a c)
 
-/-- The copies of the points of `α₂` lie on `α₁'`. -/
+/-- The copies of the points of $`\alpha_2` lie on $`\alpha_1'`. -/
 @[simp]
 theorem handleSlide_alpha : (H.handleSlide h).alpha = Sum.elim H.alpha fun _ => H.alpha a :=
   (rfl)
 
-/-- The copy of a point lies on its `β`-curve. -/
+/-- The copy of a point lies on its $`\beta`-curve. -/
 @[simp]
 theorem handleSlide_beta : (H.handleSlide h).beta = Sum.elim H.beta (H.beta ∘ Subtype.val) :=
   (rfl)

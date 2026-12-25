@@ -10,92 +10,99 @@ public import TauCeti.LowDimTopology.Bordered.HandleSlide
 import TauCeti.GroupTheory.Perm.Cycle.Invariant
 import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domains, periodic domains and admissibility after a bordered handle slide
 
-Slide the `α`-curve through the node `a`, an `α`-arc or an `α`-circle, over the `α`-circle `C`
-through the point `c`, along an arc through the region `R` to the left of the `α`-segment starting
-at `a`, as described by `TauCeti.BorderedHeegaardRegionSystem.IsHandleSlideArc`, and write `D` for
-the region to the right of that segment. This file compares the domains of the bordered diagram
-`TauCeti.BorderedHeegaardRegionSystem.handleSlide` with those of the original diagram. It shows
-that the slide preserves the border classes of domains, the periodic and the provincial periodic
-domains, admissibility and provincial admissibility, and the grading of domains between old
+Slide the $`\alpha`-curve through the node $`a`, an $`\alpha`-arc or an $`\alpha`-circle, over the
+$`\alpha`-circle $`C` through the point $`c`, along an arc through the region $`R` to the left of
+the $`\alpha`-segment starting at $`a`, as described by
+{name}`TauCeti.BorderedHeegaardRegionSystem.IsHandleSlideArc`, and write $`D` for the region to the
+right of that segment. This file compares the domains of the bordered diagram
+{name}`TauCeti.BorderedHeegaardRegionSystem.handleSlide` with those of the original diagram. It
+shows that the slide preserves the border classes of domains, the periodic and the provincial
+periodic domains, admissibility and provincial admissibility, and the grading of domains between old
 generators. Handle slides are among the moves relating two bordered Heegaard diagrams of the same
 bordered three-manifold, and these statements keep track of the domains, of the two finiteness
-conditions behind the type `D` structure and the type `A` module, and of their gradings along
-such a move.
+conditions behind the type $`D` structure and the type $`A` module, and of their gradings along such
+a move.
 
-**Transport of domains.** A domain `E` of the old diagram is transported
-(`TauCeti.BorderedHeegaardRegionSystem.handleSlideDomain`) to the domain with the same
-multiplicities on the old region labels, the multiplicity `E(R)` on the bigon `Sum.inr c` cut off
-from `R`, and `E(R_q) - ∂E(a)` on the strip `Sum.inr q` along the segment of `C` starting at
-`q ≠ c`, where `R_q` is the old region to the right of that segment and `∂E(a) = E(R) - E(D)` is
-the coefficient of the `α`-part of `∂E` on the segment starting at `a`. The strip along the
-segment starting at `c` belongs to `D`, whose multiplicity `E(D) = E(R) - ∂E(a)` follows the same
-rule, since `R` is to the right of that segment.
+*Transport of domains.* A domain $`E` of the old diagram is transported
+({forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlideDomain`) to the domain with the same
+multiplicities on the old region labels, the multiplicity $`E(R)` on the bigon
+{forward_lean}`Sum.inr c` cut off from $`R`, and $`E(R_q) - \partial E(a)` on the strip
+{forward_lean}`Sum.inr q` along the segment of $`C` starting at $`q \ne c`, where $`R_q` is the old
+region to the right of that segment and $`\partial E(a) = E(R) - E(D)` is the coefficient of the
+$`\alpha`-part of $`\partial E` on the segment starting at $`a`. The strip along the segment
+starting at $`c` belongs to $`D`, whose multiplicity $`E(D) = E(R) - \partial E(a)` follows the same
+rule, since $`R` is to the right of that segment.
 
-The boundary of a transported domain is computed from the old one. Its `α`-part has the old
-coefficients off `C`, the old coefficients plus `∂E(a)` on the segments of `C`, and `∂E(a)` on
-every segment of the copy of `C` on the slid curve
-(`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_handleSlide_handleSlideDomain`). Its `β`-part
-is the old `β`-part on the subdivided `β`-arcs
-(`TauCeti.BorderedHeegaardRegionSystem.betaBoundary_handleSlide_handleSlideDomain`), and its
-border class is the old one, since the regions beside the boundary are unchanged
-(`TauCeti.BorderedHeegaardRegionSystem.borderClass_handleSlide_handleSlideDomain`). So:
+The boundary of a transported domain is computed from the old one. Its $`\alpha`-part has the old
+coefficients off $`C`, the old coefficients plus $`\partial E(a)` on the segments of $`C`, and
+$`\partial E(a)` on every segment of the copy of $`C` on the slid curve
+({forward}`TauCeti.BorderedHeegaardRegionSystem.alphaBoundary_handleSlide_handleSlideDomain`). Its
+$`\beta`-part is the old $`\beta`-part on the subdivided $`\beta`-arcs
+({forward}`TauCeti.BorderedHeegaardRegionSystem.betaBoundary_handleSlide_handleSlideDomain`), and
+its border class is the old one, since the regions beside the boundary are unchanged
+({forward}`TauCeti.BorderedHeegaardRegionSystem.borderClass_handleSlide_handleSlideDomain`). So:
 
 * a domain of the new diagram connects two old generators exactly when it is the transport of its
   restriction to the old regions and that restriction connects them in the old diagram
-  (`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_handleSlide_iff`): a domain without
-  corners at the copies has the same `α`-coefficient on all the segments of the copy and on the
-  segment starting at `a`, which fixes its multiplicities on the bigon and on the strips
-  (`TauCeti.BorderedHeegaardRegionSystem.eq_handleSlideDomain_of_alphaArcBoundary`);
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_handleSlide_iff`): a domain
+  without corners at the copies has the same $`\alpha`-coefficient on all the segments of the copy
+  and on the segment starting at $`a`, which fixes its multiplicities on the bigon and on the strips
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.eq_handleSlideDomain_of_alphaArcBoundary`);
 * the periodic domains, and the provincial periodic domains, of the two diagrams correspond under
-  transport (`TauCeti.BorderedHeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`,
-  `TauCeti.BorderedHeegaardRegionSystem.handleSlideProvincialPeriodicDomainsEquiv`);
+  transport ({forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlideProvincialPeriodicDomainsEquiv`);
 * with Euler characteristic one for the bigon and the strips, the Euler measure of a transported
-  domain gains `∂E(a)`, while the point measure at each old generator loses `∂E(a) / 2` at its
-  point of `C`. So a transported domain between old generators has the grading of the original
-  one (`TauCeti.BorderedHeegaardRegionSystem.domainGrading_handleSlide_handleSlideDomain`), and
+  domain gains $`\partial E(a)`, while the point measure at each old generator loses
+  $`\partial E(a) / 2` at its point of $`C`. So a transported domain between old generators has the
+  grading of the original one
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading_handleSlide_handleSlideDomain`), and
   the gradings of the periodic domains at an old generator are unchanged
-  (`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_handleSlide`).
+  ({forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_handleSlide`).
 
-Every (provincial) periodic domain of the new diagram restricts to one of the old diagram, with
-the same coefficients on the old region labels, so admissibility and provincial admissibility pass
-to the new diagram (`TauCeti.BorderedHeegaardRegionSystem.Admissible.handleSlide`,
-`TauCeti.BorderedHeegaardRegionSystem.ProvinciallyAdmissible.handleSlide`). As for closed diagrams
-(`TauCeti.LowDimTopology.Heegaard.HandleSlide.Domain`), the argument does not run backwards: the
-coefficient `P(R_q) - ∂P(a)` of a transported periodic domain on a strip can be negative while its
-old coefficients are not.
+Every (provincial) periodic domain of the new diagram restricts to one of the old diagram, with the
+same coefficients on the old region labels, so admissibility and provincial admissibility pass to
+the new diagram ({forward}`TauCeti.BorderedHeegaardRegionSystem.Admissible.handleSlide`,
+{forward}`TauCeti.BorderedHeegaardRegionSystem.ProvinciallyAdmissible.handleSlide`). As for closed
+diagrams ({module -checked}`TauCeti.LowDimTopology.Heegaard.HandleSlide.Domain`), the argument does
+not run backwards: the coefficient $`P(R_q) - \partial P(a)` of a transported periodic domain on a
+strip can be negative while its old coefficients are not.
 
 ## Main definitions
 
-* `TauCeti.BorderedHeegaardRegionSystem.handleSlideDomain`: the transport of domains.
-* `TauCeti.BorderedHeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`,
-  `TauCeti.BorderedHeegaardRegionSystem.handleSlideProvincialPeriodicDomainsEquiv`: the
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlideDomain`: the transport of domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlidePeriodicDomainsEquiv`,
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.handleSlideProvincialPeriodicDomainsEquiv`: the
   (provincial) periodic domains of the two diagrams are identified by transport.
 
 ## Main results
 
-* `TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_handleSlide_iff`: domains between old
-  generators.
-* `TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_handleSlide_iff` and
-  `TauCeti.BorderedHeegaardRegionSystem.mem_provincialPeriodicDomains_handleSlide_iff`: periodic
-  and provincial periodic domains.
-* `TauCeti.BorderedHeegaardRegionSystem.Admissible.handleSlide` and
-  `TauCeti.BorderedHeegaardRegionSystem.ProvinciallyAdmissible.handleSlide`: admissibility and
-  provincial admissibility are preserved.
-* `TauCeti.BorderedHeegaardRegionSystem.domainGrading_handleSlide_handleSlideDomain` and
-  `TauCeti.BorderedHeegaardRegionSystem.periodicGradings_handleSlide`: gradings are unchanged.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.isDomainBetween_handleSlide_iff`: domains between
+  old generators.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.mem_periodicDomains_handleSlide_iff` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.mem_provincialPeriodicDomains_handleSlide_iff`:
+  periodic and provincial periodic domains.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.Admissible.handleSlide` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.ProvinciallyAdmissible.handleSlide`: admissibility
+  and provincial admissibility are preserved.
+* {forward}`TauCeti.BorderedHeegaardRegionSystem.domainGrading_handleSlide_handleSlideDomain` and
+  {forward}`TauCeti.BorderedHeegaardRegionSystem.periodicGradings_handleSlide`: gradings are
+  unchanged.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 4
   (bordered Heegaard diagrams, their domains, periodic and provincial periodic domains,
   admissibility and the moves relating diagrams) and Chapter 10 (the grading of domains).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §7.3 (handle slide invariance).
 -/
 
@@ -119,14 +126,16 @@ section Domain
 variable {C : AlphaCircle} [DecidableEq Point] (a : Point ⊕ Arc)
   (c : {q : Point // H.alpha q = .inr C})
 
-/-- **The transport of domains along the handle slide.** A domain `E` of the original diagram
-becomes the domain with the same multiplicities on the old region labels, the multiplicity `E(R)`
-of the region `R = H.alphaLeft a` on the bigon `Sum.inr c` cut off from it, and `E(R_q) - ∂E(a)`
-on the strip `Sum.inr q` along the segment of `C` starting at `q ≠ c`, where
-`R_q = H.alphaRight (.inl q)` is the old region to the right of that segment and
-`∂E(a) = H.alphaBoundary E a` is the coefficient of the `α`-part of `∂E` on the segment starting at
-`a`. These are the multiplicities for which the boundary of the transported domain has no corners
-at the copies: its `α`-part has the coefficient `∂E(a)` on every segment of the copy of `C`. -/
+/-- *The transport of domains along the handle slide.* A domain $`E` of the original diagram becomes
+the domain with the same multiplicities on the old region labels, the multiplicity $`E(R)` of the
+region $`R =` {lean}`H.alphaLeft a` on the bigon {lean}`Sum.inr c` cut off from it, and
+$`E(R_q) - \partial E(a)` on the strip {forward_lean}`Sum.inr q` along the segment of {lean}`C`
+starting at $`q \ne c`, where $`R_q`, the value of {lean}`H.alphaRight` at {lean}`Sum.inl` $`q`, is
+the old region to the right of that segment, and $`\partial E(a)`, the value of
+{lean}`H.alphaBoundary` at $`E` and {lean}`a`, is the coefficient of the $`\alpha`-part of
+$`\partial E` on the segment starting at {lean}`a`. These are the
+multiplicities for which the boundary of the transported domain has no corners at the copies: its
+$`\alpha`-part has the coefficient $`\partial E(a)` on every segment of the copy of {lean}`C`. -/
 def handleSlideDomain : (Region → ℤ) →+ (Region ⊕ {q // H.alpha q = .inr C} → ℤ) where
   toFun E := Sum.elim E fun q =>
     if q = c then E (H.alphaLeft a) else E (H.alphaRight (.inl q)) - H.alphaBoundary E a
@@ -145,15 +154,16 @@ theorem handleSlideDomain_inl (E : Region → ℤ) (r : Region) :
     H.handleSlideDomain a c E (.inl r) = E r :=
   (rfl)
 
-/-- The bigon cut off from `R` carries the multiplicity of `R`. -/
+/-- The bigon cut off from $`R` carries the multiplicity of $`R`. -/
 @[simp]
 theorem handleSlideDomain_inr_self (E : Region → ℤ) :
     H.handleSlideDomain a c E (.inr c) = E (H.alphaLeft a) := by
   simp [handleSlideDomain]
 
 variable {a c} in
-/-- The strip along the segment of `C` starting at `q ≠ c` carries the old multiplicity to the
-right of that segment minus the coefficient of `∂E` on the segment starting at `a`. -/
+/-- The strip along the segment of {lean}`C` starting at $`q \ne c` carries the old multiplicity to
+the right of that segment minus the coefficient of $`\partial E` on the segment starting at
+{lean}`a`. -/
 @[simp]
 theorem handleSlideDomain_inr_of_ne (E : Region → ℤ) {q : {q // H.alpha q = .inr C}}
     (hq : q ≠ c) :
@@ -192,9 +202,10 @@ private theorem handleSlide_alphaNext_symm_sumRightComm [Finite Point]
       Equiv.sumRightComm _ _ _ ((H.handleSlideAlphaNext a c).symm x) := by
   rw [handleSlide_alphaNext, Equiv.symm_permCongr_apply, Equiv.symm_apply_apply]
 
-/-- The region to the right of the segment of `C` starting at `p` after the slide, the strip along
-that segment or, for `p = c`, the region `D`, carries the old multiplicity to the right of that
-segment minus the coefficient of `∂E` on the segment starting at `a`. -/
+/-- The region to the right of the segment of {lean}`C` starting at {lean}`p` after the slide, the
+strip along that segment or, for $`p = c`, the region $`D`, carries the old multiplicity to the
+right of that segment minus the coefficient of $`\partial E` on the segment starting at {lean}`a`.
+-/
 theorem handleSlideDomain_handleSlideRightRegion (E : Region → ℤ) {p : Point}
     (hp : H.alpha p = .inr C) :
     H.handleSlideDomain a c E (H.handleSlideRightRegion a c p) =
@@ -206,10 +217,10 @@ theorem handleSlideDomain_handleSlideRightRegion (E : Region → ℤ) {p : Point
     simp [H.handleSlideRightRegion_of_ne hp hpc, hpc']
 
 omit [DecidableEq Arc] in
-/-- The region to the left of the segment of the copy of `C` starting at the copy of `q`, the
-bigon cut off from `R` for `q` the successor of `c` and the old region to the right of the segment
-of `C` ending at `q` otherwise, carries the old multiplicity to the right of the segment of `C`
-ending at `q`. -/
+/-- The region to the left of the segment of the copy of {lean}`C` starting at the copy of
+{lean}`q`, the bigon cut off from $`R` for {lean}`q` the successor of {lean}`c` and the old region
+to the right of the segment of {lean}`C` ending at {lean}`q` otherwise, carries the old multiplicity
+to the right of the segment of {lean}`C` ending at {lean}`q`. -/
 theorem handleSlideDomain_handleSlideAlphaLeft_inr (E : Region → ℤ)
     (q : {q // H.alpha q = .inr C}) :
     H.handleSlideDomain a c E (H.handleSlideAlphaLeft c (.inr q)) =
@@ -220,11 +231,11 @@ theorem handleSlideDomain_handleSlideAlphaLeft_inr (E : Region → ℤ)
   · simp [H.handleSlideAlphaLeft_inr_of_ne hqσ]
 
 open scoped Classical in
-/-- The `α`-part of the boundary of a transported domain: the old coefficients on the old segments
-off `C`, the old coefficients plus that of the segment starting at `a` on the segments of `C`, and
-the coefficient of the segment starting at `a` on every segment of the copy of `C`. The nodes of
-the new diagram are reordered by `Equiv.sumRightComm`, as in
-`TauCeti.BorderedHeegaardRegionSystem.handleSlide`. -/
+/-- The $`\alpha`-part of the boundary of a transported domain: the old coefficients on the old
+segments off {lean}`C`, the old coefficients plus that of the segment starting at {lean}`a` on the
+segments of {lean}`C`, and the coefficient of the segment starting at {lean}`a` on every segment of
+the copy of {lean}`C`. The nodes of the new diagram are reordered by {name}`Equiv.sumRightComm`, as
+in {name}`TauCeti.BorderedHeegaardRegionSystem.handleSlide`. -/
 theorem alphaBoundary_handleSlide_handleSlideDomain [Finite Point]
     (E : Region → ℤ) :
     (H.handleSlide h).alphaBoundary (H.handleSlideDomain a c E) =
@@ -249,10 +260,10 @@ theorem alphaBoundary_handleSlide_handleSlideDomain [Finite Point]
     ring
 
 open scoped Classical in
-/-- The `β`-part of the boundary of a transported domain is the old one, read along the
-subdivided `β`-arcs: the copy of a point `q` of `C` cuts the old `β`-arc through `q` on the side of
-the strips, the one ending at `q` when the crossing at `q` is positive and the one starting at `q`
-otherwise, and both pieces carry its old coefficient. -/
+/-- The $`\beta`-part of the boundary of a transported domain is the old one, read along the
+subdivided $`\beta`-arcs: the copy of a point $`q` of {lean}`C` cuts the old $`\beta`-arc through
+$`q` on the side of the strips, the one ending at $`q` when the crossing at $`q` is positive and the
+one starting at $`q` otherwise, and both pieces carry its old coefficient. -/
 theorem betaBoundary_handleSlide_handleSlideDomain [Finite Point]
     (E : Region → ℤ) :
     (H.handleSlide h).betaBoundary (H.handleSlideDomain a c E) =
@@ -312,9 +323,10 @@ theorem borderClass_handleSlide_handleSlideDomain [Finite Point]
   simp
 
 open scoped Classical in
-/-- The boundary of a `1`-chain on the `α`-segments of the new diagram that adds the coefficient
-`f a` of the old segment starting at `a` on the segments of `C` and carries it on the segments of
-the copy of `C` is the old boundary, with no coefficient at the copies. -/
+/-- The boundary of a $`1`-chain on the $`\alpha`-segments of the new diagram that adds the
+coefficient {lean}`f a` of the old segment starting at {lean}`a` on the segments of {lean}`C` and
+carries it on the segments of the copy of {lean}`C` is the old boundary, with no coefficient at the
+copies. -/
 theorem alphaArcBoundary_handleSlide_sumElim [Finite Point] (f : Point ⊕ Arc → ℤ) :
     (H.handleSlide h).alphaArcBoundary
         (Sum.elim (fun v => f v + if H.alphaCurve v = .inr C then f a else 0) (fun _ => f a) ∘
@@ -335,9 +347,9 @@ theorem alphaArcBoundary_handleSlide_sumElim [Finite Point] (f : Point ⊕ Arc �
     · simp [H.handleSlideAlphaNext_symm_inr_of_ne hqc]
 
 open scoped Classical in
-/-- The boundary of a `1`-chain on the `β`-arcs of the new diagram that carries on each piece of a
-subdivided `β`-arc the coefficient of that old arc is the old boundary, with no coefficient at the
-copies. -/
+/-- The boundary of a $`1`-chain on the $`\beta`-arcs of the new diagram that carries on each piece
+of a subdivided $`\beta`-arc the coefficient of that old arc is the old boundary, with no
+coefficient at the copies. -/
 theorem betaArcBoundary_handleSlide_sumElim [Finite Point] (f : Point → ℤ) :
     (H.handleSlide h).betaArcBoundary
         (Sum.elim f fun q : {q // H.alpha q = .inr C} =>
@@ -365,8 +377,8 @@ theorem betaArcBoundary_handleSlide_sumElim [Finite Point] (f : Point → ℤ) :
     · rw [H.handleSlideBetaNext_symm_inr_of_not_isPositiveCrossing hpos, Sum.elim_inl]
       simp only [hpos, ↓reduceIte, sub_self]
 
-/-- The `α`-part of the boundary of a transported domain is a cycle at the old nodes exactly where
-the old one is, and always at the copies. -/
+/-- The $`\alpha`-part of the boundary of a transported domain is a cycle at the old nodes exactly
+where the old one is, and always at the copies. -/
 private theorem alphaArcBoundary_handleSlide_alphaBoundary_handleSlideDomain [Finite Point]
     (E : Region → ℤ) :
     (H.handleSlide h).alphaArcBoundary
@@ -374,10 +386,11 @@ private theorem alphaArcBoundary_handleSlide_alphaBoundary_handleSlideDomain [Fi
       Sum.elim (H.alphaArcBoundary (H.alphaBoundary E)) 0 ∘ (Equiv.sumRightComm _ _ _).symm := by
   rw [alphaBoundary_handleSlide_handleSlideDomain, alphaArcBoundary_handleSlide_sumElim]
 
-/-- A domain of the new diagram whose boundary has no corner at the copies of the points of `C`,
-as read along the slid curve, is the transport of its restriction to the old regions: its `α`-part
-has the same coefficient on all the segments of the copy of `C` as on the segment starting at `a`,
-which fixes its multiplicities on the bigon cut off from `R` and on the strips. -/
+/-- A domain of the new diagram whose boundary has no corner at the copies of the points of
+{lean}`C`, as read along the slid curve, is the transport of its restriction to the old regions: its
+$`\alpha`-part has the same coefficient on all the segments of the copy of {lean}`C` as on the
+segment starting at {lean}`a`, which fixes its multiplicities on the bigon cut off from $`R` and on
+the strips. -/
 theorem eq_handleSlideDomain_of_alphaArcBoundary [Finite Point]
     {E : Region ⊕ {q // H.alpha q = .inr C} → ℤ}
     (hα : ∀ q, (H.handleSlide h).alphaArcBoundary ((H.handleSlide h).alphaBoundary E)
@@ -427,8 +440,8 @@ theorem eq_handleSlideDomain_of_alphaArcBoundary [Finite Point]
 
 variable [Finite Point] {x y : H.Generator}
 
-/-- A transported domain connects the old generators `x` and `y` in the new diagram exactly when
-it connects them in the old one. -/
+/-- A transported domain connects the old generators {lean}`x` and {lean}`y` in the new diagram
+exactly when it connects them in the old one. -/
 theorem isDomainBetween_handleSlide_handleSlideDomain_iff {E : Region → ℤ} :
     (H.handleSlide h).IsDomainBetween (H.handleSlideGenerator h x) (H.handleSlideGenerator h y)
         (H.handleSlideDomain a c E) ↔ H.IsDomainBetween x y E := by
@@ -516,7 +529,7 @@ theorem mem_provincialPeriodicDomains_handleSlide_iff
     rw [hQeq]
     exact (handleSlideDomain_mem_provincialPeriodicDomains_handleSlide_iff h).mpr hQ
 
-/-- **The periodic domains are unchanged by a handle slide**: transporting domains identifies the
+/-- *The periodic domains are unchanged by a handle slide*: transporting domains identifies the
 periodic domains of the original diagram with those of the new one. -/
 def handleSlidePeriodicDomainsEquiv :
     H.periodicDomains ≃+ (H.handleSlide h).periodicDomains where
@@ -540,7 +553,7 @@ theorem coe_handleSlidePeriodicDomainsEquiv_symm_apply (Q : (H.handleSlide h).pe
       (Q : Region ⊕ {q // H.alpha q = .inr C} → ℤ) ∘ Sum.inl :=
   (rfl)
 
-/-- **The provincial periodic domains are unchanged by a handle slide**: transporting domains
+/-- *The provincial periodic domains are unchanged by a handle slide*: transporting domains
 identifies the provincial periodic domains of the original diagram with those of the new one. -/
 def handleSlideProvincialPeriodicDomainsEquiv :
     H.provincialPeriodicDomains ≃+ (H.handleSlide h).provincialPeriodicDomains where
@@ -599,8 +612,8 @@ variable [Finite Point]
 
 open scoped Classical in
 /-- At an old point the point measure of a transported domain is the old one, except at a point of
-`C`, where the two corners on the side of the copy are now strips and it drops by half the
-coefficient of `∂E` on the segment starting at `a`. -/
+{lean}`C`, where the two corners on the side of the copy are now strips and it drops by half the
+coefficient of $`\partial E` on the segment starting at {lean}`a`. -/
 theorem pointMeasure_handleSlide_handleSlideDomain_inl (E : Region → ℤ) (p : Point) :
     (H.handleSlide h).pointMeasure (H.handleSlideDomain a c E) (.inl p) =
       H.pointMeasure E p - if H.alpha p = .inr C then (H.alphaBoundary E a : ℚ) / 2 else 0 := by
@@ -624,10 +637,10 @@ theorem pointMeasure_handleSlide_handleSlideDomain_inl (E : Region → ℤ) (p :
           (by simpa using hcurve),
         H.handleSlideAlphaRight_inl_of_alphaCurve_ne hcurve, hpC]
 
-/-- At the copy of a point `q` of `C` the point measure of a transported domain is half the sum of
-the old multiplicities to the right of the two segments of `C` at `q`, less half the coefficient of
-`∂E` on the segment starting at `a`: the four corners there are those two old regions and the
-strips along the two segments. -/
+/-- At the copy of a point {lean}`q` of {lean}`C` the point measure of a transported domain is half
+the sum of the old multiplicities to the right of the two segments of {lean}`C` at {lean}`q`, less
+half the coefficient of $`\partial E` on the segment starting at {lean}`a`: the four corners there
+are those two old regions and the strips along the two segments. -/
 theorem pointMeasure_handleSlide_handleSlideDomain_inr (E : Region → ℤ)
     (q : {q // H.alpha q = .inr C}) :
     (H.handleSlide h).pointMeasure (H.handleSlideDomain a c E) (.inr q) =
@@ -644,7 +657,8 @@ theorem pointMeasure_handleSlide_handleSlideDomain_inr (E : Region → ℤ)
   ring
 
 /-- The point measure of a transported domain at an old generator is the old one less half the
-coefficient of `∂E` on the segment starting at `a`, lost at its point of `C`. -/
+coefficient of $`\partial E` on the segment starting at {lean}`a`, lost at its point of {lean}`C`.
+-/
 theorem generatorPointMeasure_handleSlide_handleSlideGenerator (x : H.Generator)
     (E : Region → ℤ) :
     (H.handleSlide h).generatorPointMeasure (H.handleSlideGenerator h x)
@@ -671,9 +685,9 @@ end PointMeasure
 variable [DecidableEq AlphaCircle] [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 /-- The Euler measure of a transported domain, for Euler characteristic one on the bigon and the
-strips, gains the coefficient of `∂E` on the segment starting at `a`: the strips and the bigon
-bring in their multiplicities in the Euler characteristic term, and the copies and the points of
-`C` take all of it away again in point measure but this coefficient. -/
+strips, gains the coefficient of $`\partial E` on the segment starting at {lean}`a`: the strips and
+the bigon bring in their multiplicities in the Euler characteristic term, and the copies and the
+points of {lean}`C` take all of it away again in point measure but this coefficient. -/
 theorem eulerMeasure_handleSlide_handleSlideDomain (χ : Region → ℤ) (E : Region → ℤ) :
     (H.handleSlide h).eulerMeasure (Sum.elim χ 1) (H.handleSlideDomain a c E) =
       H.eulerMeasure χ E + H.alphaBoundary E a := by
@@ -715,7 +729,7 @@ theorem eulerMeasure_handleSlide_handleSlideDomain (χ : Region → ℤ) (E : Re
     Finset.sum_const, nsmul_eq_mul, borderPointMultiplicity_handleSlide_handleSlideDomain h]
   ring
 
-/-- **The grading of domains is unchanged by a handle slide**: a transported domain between old
+/-- *The grading of domains is unchanged by a handle slide*: a transported domain between old
 generators has the grading of the original domain, for Euler characteristic one on the bigon and
 the strips. -/
 @[simp]

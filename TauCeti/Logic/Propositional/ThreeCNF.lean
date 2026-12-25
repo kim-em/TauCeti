@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Splitting clauses into clauses of width at most three
 
 A clause of length at most three is simply relabelled. In a longer clause with first literals
-`a, b` and remaining suffix `C`, replace the clause by `a ∨ b ∨ y` and `¬y ∨ C`, using a fresh
-variable `y`, and continue splitting the latter clause. A model of the original formula extends
-by assigning each fresh variable the disjunction of the suffix it represents.
+$`a, b` and remaining suffix $`C`, replace the clause by $`a \lor b \lor y` and $`\neg y \lor C`,
+using a fresh variable $`y`, and continue splitting the latter clause. A model of the original
+formula extends by assigning each fresh variable the disjunction of the suffix it represents.
 
-The construction follows Arora and Barak, *Computational Complexity: A Modern Approach*
+The construction follows Arora and Barak, _Computational Complexity: A Modern Approach_
 (2007 web draft), Lemma 2.15.
 
 Consecutive clauses use disjoint intervals of fresh indices. The naming functions are parameters
@@ -35,7 +37,7 @@ def splitTail : ℕ → Literal W → Literal W → List (Literal V) → List (L
   | k, a, b, c :: d :: C => [a, b, (aux k, true)] ::
       splitTail (k + 1) (aux k, false) (Prod.map orig id c) (d :: C)
 
-/-- Split one clause, starting at fresh index `k` and retaining short clauses. -/
+/-- Split one clause, starting at fresh index {lean}`k` and retaining short clauses. -/
 def splitClause (k : ℕ) : List (Literal V) → List (List (Literal W))
   | [] => [[]]
   | [a] => [[Prod.map orig id a]]
@@ -81,8 +83,8 @@ private theorem length_splitTail (k : ℕ) (a b : Literal W) (C : List (Literal 
     | nil => simp
     | cons d C => simp [ih]
 
-/-- A clause of length at most three yields one clause; a clause of length `n ≥ 4` yields
-exactly `n - 2` clauses. -/
+/-- A clause of length at most three yields one clause; a clause of length $`n \ge 4` yields
+exactly $`n - 2` clauses. -/
 theorem length_splitClause (k : ℕ) (C : List (Literal V)) :
     (splitClause orig aux k C).length = max 1 (C.length - 2) := by
   cases C with
@@ -156,7 +158,7 @@ theorem models_of_models_splitFormula (σ : W → Bool) (k : ℕ) (F : List (Lis
         simpa using
           satisfies_of_splitTail orig aux σ k (Prod.map orig id a) (Prod.map orig id b) C head
 
-/-- The auxiliary assignment at offset `i` in a formula beginning at index zero. -/
+/-- The auxiliary assignment at offset $`i` in a formula beginning at index zero. -/
 private def flagValue (τ : V → Bool) : List (List (Literal V)) → ℕ → Bool
   | [], _ => false
   | C :: F, i => if i < C.length - 3 then decide (Satisfies τ (C.drop (i + 2)).toFinset)
@@ -232,7 +234,7 @@ theorem exists_models_splitFormula_of_models
   simpa [flag] using congrFun hσ (.inr (k + i))
 
 /-- Splitting preserves and reflects satisfiability for disjoint injective naming functions.
-Simplify before `splitFormula_cons` expands the clauses of a nonempty presentation. -/
+Simplify before {name}`splitFormula_cons` expands the clauses of a nonempty presentation. -/
 @[simp↓]
 theorem satisfiable_splitFormula_iff
     (ho : Function.Injective orig) (ha : Function.Injective aux) (hd : ∀ v i, orig v ≠ aux i)

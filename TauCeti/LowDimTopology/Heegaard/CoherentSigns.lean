@@ -10,113 +10,133 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import TauCeti.Algebra.CharP.Two
 public import TauCeti.LinearAlgebra.Finsupp.SignReversal
 public import TauCeti.LowDimTopology.Heegaard.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent sign systems on the domains of a Heegaard diagram
 
 Over the integers, the Heegaard Floer differential counts holomorphic disks with signs, and the
 signs come from an orientation system: a choice of orientation of the determinant line of every
-Whitney disk, compatible with juxtaposition. Two orientation systems `o` and `o'` differ by a sign
-`s(φ) = ±1` for every Whitney disk `φ`, with `o'(φ) = s(φ) o(φ)`, and compatibility of both with
-juxtaposition says that `s` is multiplicative: `s(φ * ψ) = s(φ) s(ψ)`. So the orientation systems
-form a torsor under the group of such multiplicative signs, and the classification of orientation
-systems up to equivalence is a statement about this group (Ozsváth–Szabó). This file develops that
-group for the abstract region incidence data `TauCeti.HeegaardRegionSystem`, with domains in place
-of Whitney disks, for the domains avoiding the basepoints, which are the ones the hat differential
-counts.
+Whitney disk, compatible with juxtaposition. Two orientation systems $`o` and $`o'` differ by a sign
+$`s(\varphi) = \pm1` for every Whitney disk $`\varphi`, with $`o'(\varphi) = s(\varphi) o(\varphi)`,
+and compatibility of both with juxtaposition says that $`s` is multiplicative:
+$`s(\varphi * \psi) = s(\varphi) s(\psi)`. So the orientation systems form a torsor under the group
+of such multiplicative signs, and the classification of orientation systems up to equivalence is a
+statement about this group (Ozsváth–Szabó). This file develops that group for the abstract region
+incidence data {name}`TauCeti.HeegaardRegionSystem`, with domains in place of Whitney disks, for the
+domains avoiding the basepoints, which are the ones the hat differential counts.
 
-* **Coherent sign systems.** A coherent sign system (`TauCeti.HeegaardRegionSystem.CoherentSigns`)
-  assigns a sign `s(x, y, D) ∈ ℤˣ` to every domain `D` from a generator `x` to a generator `y`
+* *Coherent sign systems.* A coherent sign system
+  ({forward}`TauCeti.HeegaardRegionSystem.CoherentSigns`) assigns a sign
+  $`s(x, y, D) \in \mathbb{Z}^x` to every domain $`D` from a generator $`x` to a generator $`y`
   avoiding the basepoints, multiplicatively under juxtaposition:
-  `s(x, w, D + E) = s(x, y, D) s(y, w, E)`. Its value on any other triple is `1`, so that a system
-  is determined by its values on domains (`CoherentSigns.ext_of_forall`). The zero domain has sign
-  `1` and reversing a domain keeps its sign (`CoherentSigns.sign_zero`, `CoherentSigns.sign_neg`).
+  $`s(x, w, D + E) = s(x, y, D) s(y, w, E)`. Its value on any other triple is $`1`, so that a system
+  is determined by its values on domains
+  ({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.ext_of_forall)}`CoherentSigns.ext_of_forall`).
+  The zero domain has sign $`1` and reversing a domain keeps its sign
+  ({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.sign_zero)}`CoherentSigns.sign_zero`,
+  {forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.sign_neg)}`CoherentSigns.sign_neg`).
   Pointwise multiplication makes the coherent sign systems a commutative group.
-* **Gauge transformations.** A sign `g(x)` on each generator gives the coherent sign system
-  `s(x, y, D) = g(x) g(y)` (`TauCeti.HeegaardRegionSystem.coboundary`). Multiplying by it is the
-  change of the orientation of the generators: two orientation systems are equivalent when they
-  differ by such a system.
-* **Characters.** A periodic domain `P` is a domain from every generator to itself, so a coherent
-  sign system restricts at each generator `x` to an additive character `P ↦ s(x, x, P)` of the
-  periodic domains with values in `ℤˣ` (`CoherentSigns.character`). It is the same at two
-  generators joined by a domain avoiding the basepoints
-  (`CoherentSigns.character_eq_of_isDomainBetween`) and is trivial on gauge transformations
-  (`CoherentSigns.character_coboundary`).
+* *Gauge transformations.* A sign $`g(x)` on each generator gives the coherent sign system
+  $`s(x, y, D) = g(x) g(y)` ({forward}`TauCeti.HeegaardRegionSystem.coboundary`). Multiplying by it
+  is the change of the orientation of the generators: two orientation systems are equivalent when
+  they differ by such a system.
+* *Characters.* A periodic domain $`P` is a domain from every generator to itself, so a coherent
+  sign system restricts at each generator $`x` to an additive character $`P \mapsto s(x, x, P)` of
+  the periodic domains with values in $`\mathbb{Z}^x`
+  ({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.character)}`CoherentSigns.character`).
+  It is the same at two generators joined by a domain avoiding the basepoints
+  ({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.character_eq_of_isDomainBetween)}`CoherentSigns.character_eq_of_isDomainBetween`)
+  and is trivial on gauge transformations
+  ({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.character_coboundary)}`CoherentSigns.character_coboundary`).
 
-**Classification.** A coherent sign system is a gauge transformation exactly when all of its
-characters are trivial (`CoherentSigns.mem_range_coboundary_iff`): if they are, then for reference
-domains `D_x` from the reference generator `x₀` of each class to `x`
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains`), the label `D_x + D - D_y` of a domain `D` from
-`x` to `y` is periodic, so `s(x, y, D) = s(x₀, x, D_x) s(x₀, y, D_y)`. Conversely every character
-`ψ` occurs: `s(x, y, D) = ψ(D_x + D - D_y)` is a coherent sign system with character `ψ` at every
-generator (`CoherentSigns.ofCharacter`). So when every two generators are joined by a domain
-avoiding the basepoints, the coherent sign systems up to gauge transformations are the characters
-of the periodic domains with values in `ℤˣ` (`CoherentSigns.quotientRangeCoboundaryEquiv`). On a
-geometric singly pointed diagram of `Y` the periodic domains are `H₂(Y; ℤ) ≅ ℤ^{b₁(Y)}`, which gives
-the `2^{b₁(Y)}` equivalence classes of orientation systems of Ozsváth and Szabó; that
-identification is geometric and is not formalized here.
+*Classification.* A coherent sign system is a gauge transformation exactly when all of its
+characters are trivial
+({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.mem_range_coboundary_iff)}`CoherentSigns.mem_range_coboundary_iff`):
+if they are, then for reference domains $`D_x` from the reference generator $`x_0` of each class to
+$`x` ({name}`TauCeti.HeegaardRegionSystem.ReferenceDomains`), the label $`D_x + D - D_y` of a domain
+$`D` from $`x` to $`y` is periodic, so $`s(x, y, D) = s(x_0, x, D_x) s(x_0, y, D_y)`. Conversely
+every character $`\psi` occurs: $`s(x, y, D) = \psi(D_x + D - D_y)` is a coherent sign system with
+character $`\psi` at every generator
+({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.ofCharacter)}`CoherentSigns.ofCharacter`).
+So when every two generators are joined by a domain avoiding the basepoints, the coherent sign
+systems up to gauge transformations are the characters of the periodic domains with values in
+$`\mathbb{Z}^x`
+({forward (full := TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryEquiv)}`CoherentSigns.quotientRangeCoboundaryEquiv`).
+On a geometric singly pointed diagram of $`Y` the periodic domains are
+$`H_2(Y; \mathbb{Z}) \cong \mathbb{Z}^{b_1(Y)}`, which gives the $`2^{b_1(Y)}` equivalence classes
+of orientation systems of Ozsváth and Szabó; that identification is geometric and is not formalized
+here.
 
-**Signed counts.** For a sign `ε(x, y, D) ∈ ℤˣ` on domains, standing for the signs of the counted
-disks in a reference orientation system, the signed hat coefficient
-`TauCeti.HeegaardRegionSystem.signedHatCoefficient` is `∑_D ε(x, y, D)` over the domains counted by
-the hat differential, and the signed hat differential
-`TauCeti.HeegaardRegionSystem.signedHatDifferential` is the `ℤ`-linear map with these
-coefficients. Changing the orientation system by a coherent sign system `s` replaces `ε` by
-`ε s`. Reducing modulo two forgets the signs and gives the hat differential
-(`intCast_signedHatCoefficient`, `mapRange_intCast_signedHatDifferential`). Changing the signs by
-a gauge transformation conjugates the signed differential by the diagonal isomorphism
-`x ↦ g(x) x` (`Finsupp.signEquiv`, `signedHatDifferential_mul_coboundary`), so whether it squares
-to zero, and its homology, depend on the coherent sign system only through its characters
-(`exists_signedHatDifferential_mul_eq_conj`). No sign `ε` for which the signed differential squares
-to zero is constructed here: on a genuine diagram it comes from the orientations of the moduli
-spaces of holomorphic disks, which are not formalized. As for the hat differential, domains are
-counted in place of holomorphic disks.
+*Signed counts.* For a sign $`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains, standing for the
+signs of the counted disks in a reference orientation system, the signed hat coefficient
+{forward}`TauCeti.HeegaardRegionSystem.signedHatCoefficient` is $`\sum_D \varepsilon(x, y, D)` over
+the domains counted by the hat differential, and the signed hat differential
+{forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential` is the $`\mathbb{Z}`-linear map with
+these coefficients. Changing the orientation system by a coherent sign system $`s` replaces
+$`\varepsilon` by $`\varepsilon s`. Reducing modulo two forgets the signs and gives the hat
+differential
+({forward (full := TauCeti.HeegaardRegionSystem.intCast_signedHatCoefficient)}`intCast_signedHatCoefficient`,
+{forward (full := TauCeti.HeegaardRegionSystem.mapRange_intCast_signedHatDifferential)}`mapRange_intCast_signedHatDifferential`).
+Changing the signs by a gauge transformation conjugates the signed differential by the diagonal
+isomorphism $`x \mapsto g(x) x` ({name}`Finsupp.signEquiv`,
+{forward (full := TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_coboundary)}`signedHatDifferential_mul_coboundary`),
+so whether it squares to zero, and its homology, depend on the coherent sign system only through its
+characters
+({forward (full := TauCeti.HeegaardRegionSystem.exists_signedHatDifferential_mul_eq_conj)}`exists_signedHatDifferential_mul_eq_conj`).
+No sign $`\varepsilon` for which the signed differential squares to zero is constructed here: on a
+genuine diagram it comes from the orientations of the moduli spaces of holomorphic disks, which are
+not formalized. As for the hat differential, domains are counted in place of holomorphic disks.
 
 Ozsváth and Szabó define orientation systems on all Whitney disks, including those through the
 basepoints and the class of the whole surface. Only the domains avoiding the basepoints are treated
 here; the coherent sign systems through the basepoints, and their comparison with those here, are in
-`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Unpointed`.
+{module -checked}`TauCeti.LowDimTopology.Heegaard.CoherentSigns.Unpointed`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.CoherentSigns`: the coherent sign systems on the domains avoiding
-  the basepoints, a commutative group.
-* `TauCeti.HeegaardRegionSystem.coboundary`: the gauge transformation of a sign on each generator.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.character`: the character of a coherent sign system
-  on the periodic domains at a generator.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.ofCharacter`: the coherent sign system of a
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns`: the coherent sign systems on the domains
+  avoiding the basepoints, a commutative group.
+* {forward}`TauCeti.HeegaardRegionSystem.coboundary`: the gauge transformation of a sign on each
+  generator.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.character`: the character of a coherent sign
+  system on the periodic domains at a generator.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.ofCharacter`: the coherent sign system of a
   character, for reference domains.
-* `TauCeti.HeegaardRegionSystem.signedHatCoefficient`,
-  `TauCeti.HeegaardRegionSystem.signedHatDifferential`: the signed hat coefficient and
+* {forward}`TauCeti.HeegaardRegionSystem.signedHatCoefficient`,
+  {forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential`: the signed hat coefficient and
   differential.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.mem_range_coboundary_iff`: a coherent sign system is
-  a gauge transformation exactly when its characters are trivial.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.exists_eq_mul_coboundary`: two coherent sign systems
-  with the same characters differ by a gauge transformation.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.character_ofCharacter`: every character occurs.
-* `TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryEquiv`: when the generators
-  are joined by domains avoiding the basepoints, the coherent sign systems modulo gauge
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.mem_range_coboundary_iff`: a coherent sign
+  system is a gauge transformation exactly when its characters are trivial.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.exists_eq_mul_coboundary`: two coherent sign
+  systems with the same characters differ by a gauge transformation.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.character_ofCharacter`: every character
+  occurs.
+* {forward}`TauCeti.HeegaardRegionSystem.CoherentSigns.quotientRangeCoboundaryEquiv`: when the
+  generators are joined by domains avoiding the basepoints, the coherent sign systems modulo gauge
   transformations are the characters of the periodic domains.
-* `TauCeti.HeegaardRegionSystem.mapRange_intCast_signedHatDifferential`: the signed hat
+* {forward}`TauCeti.HeegaardRegionSystem.mapRange_intCast_signedHatDifferential`: the signed hat
   differential reduces modulo two to the hat differential.
-* `TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_coboundary`: a gauge transformation
-  conjugates the signed hat differential by the diagonal isomorphism.
-* `TauCeti.HeegaardRegionSystem.exists_signedHatDifferential_mul_eq_conj`: coherent sign systems
-  with the same characters give conjugate signed hat differentials.
+* {forward}`TauCeti.HeegaardRegionSystem.signedHatDifferential_mul_coboundary`: a gauge
+  transformation conjugates the signed hat differential by the diagonal isomorphism.
+* {forward}`TauCeti.HeegaardRegionSystem.exists_signedHatDifferential_mul_eq_conj`: coherent sign
+  systems with the same characters give conjugate signed hat differentials.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §3 (coherent orientation systems,
   their equivalence by changes of the orientations of the generators, and their classification
   through the periodic classes).
-* C. Manolescu, P. Ozsváth, Z. Szabó and D. Thurston, *On combinatorial link Floer homology*,
-  Geom. Topol. **11** (2007), §4 (the same gauge equivalence for the sign assignments of grid
-  diagrams, `TauCeti.GridSignAssignment.gauge`).
+* C. Manolescu, P. Ozsváth, Z. Szabó and D. Thurston, _On combinatorial link Floer homology_, Geom.
+  Topol. *11* (2007), §4 (the same gauge equivalence for the sign assignments of grid diagrams,
+  {name (scope := "TauCeti.KnotTheory.Grid.SignAssignment.Basic")}`TauCeti.GridSignAssignment.gauge`).
 -/
 
 public section
@@ -139,20 +159,20 @@ private theorem add_apply_basepoint_eq_zero {D E : Region → ℤ} (hD : ∀ z, 
   rw [Pi.add_apply, hD z, hE z, add_zero]
 
 variable (H) in
-/-- A **coherent sign system** on the domains of a Heegaard diagram avoiding the basepoints: a sign
-`s(x, y, D) ∈ ℤˣ` for every domain `D` from `x` to `y` with multiplicity zero at every basepoint,
-multiplicative under juxtaposition. These are the changes of orientation systems over the domains
-counted by the hat differential. The sign of any other triple is `1`, so that the system carries no
-data beyond its values on domains (`CoherentSigns.ext_of_forall`). -/
+/-- A *coherent sign system* on the domains of a Heegaard diagram avoiding the basepoints: a sign
+$`s(x, y, D) \in \mathbb{Z}^x` for every domain $`D` from $`x` to $`y` with multiplicity zero at
+every basepoint, multiplicative under juxtaposition. These are the changes of orientation systems
+over the domains counted by the hat differential. The sign of any other triple is $`1`, so that the
+system carries no data beyond its values on domains ({forward}`CoherentSigns.ext_of_forall`). -/
 @[ext]
 structure CoherentSigns where
-  /-- The sign of the domain `D` from `x` to `y`. -/
+  /-- The sign of the domain $`D` from $`x` to $`y`. -/
   sign : H.Generator → H.Generator → (Region → ℤ) → ℤˣ
   /-- The sign of a juxtaposition of two domains is the product of their signs. -/
   sign_add {x y w : H.Generator} {D E : Region → ℤ} : H.IsDomainBetween x y D →
     (∀ z, D (H.basepoint z) = 0) → H.IsDomainBetween y w E → (∀ z, E (H.basepoint z) = 0) →
     sign x w (D + E) = sign x y D * sign y w E
-  /-- The sign of a triple which is not a domain avoiding the basepoints is `1`. -/
+  /-- The sign of a triple which is not a domain avoiding the basepoints is $`1`. -/
   sign_eq_one {x y : H.Generator} {D : Region → ℤ} :
     ¬(H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0) → sign x y D = 1
 
@@ -169,7 +189,7 @@ theorem ext_of_forall {s t : H.CoherentSigns}
   · exact h x y D hD.1 hD.2
   · rw [s.sign_eq_one hD, t.sign_eq_one hD]
 
-/-- The zero domain has sign `1`. -/
+/-- The zero domain has sign $`1`. -/
 @[simp]
 theorem sign_zero (x : H.Generator) : s.sign x x 0 = 1 := by
   have h := s.sign_add (isDomainBetween_zero x) (fun _ => rfl) (isDomainBetween_zero x)
@@ -177,8 +197,8 @@ theorem sign_zero (x : H.Generator) : s.sign x x 0 = 1 := by
   rw [add_zero] at h
   exact mul_eq_left.mp h.symm
 
-/-- Reversing a domain keeps its sign: `s(y, x, -D) = s(x, y, D)`, since the two signs multiply to
-the sign `1` of the zero domain. -/
+/-- Reversing a domain keeps its sign: $`s(y, x, -D) = s(x, y, D)`, since the two signs multiply to
+the sign $`1` of the zero domain. -/
 theorem sign_neg (hD : H.IsDomainBetween x y D) (hz : ∀ z, D (H.basepoint z) = 0) :
     s.sign y x (-D) = s.sign x y D := by
   have h := s.sign_add hD hz hD.neg (fun z => by simp [hz z])
@@ -230,9 +250,9 @@ end CoherentSigns
 
 open Classical in
 variable (H) in
-/-- The **gauge transformation** of a sign `g(x) ∈ ℤˣ` on each generator: the coherent sign system
-`s(x, y, D) = g(x) g(y)` on the domains avoiding the basepoints. Multiplying an orientation system
-by it changes the orientations of the generators by `g`. -/
+/-- The *gauge transformation* of a sign $`g(x) \in \mathbb{Z}^x` on each generator: the coherent
+sign system $`s(x, y, D) = g(x) g(y)` on the domains avoiding the basepoints. Multiplying an
+orientation system by it changes the orientations of the generators by $`g`. -/
 noncomputable def coboundary : (H.Generator → ℤˣ) →* H.CoherentSigns where
   toFun g :=
     { sign x y D := if H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0 then g x * g y else 1
@@ -251,15 +271,15 @@ theorem sign_coboundary (g : H.Generator → ℤˣ) (x y : H.Generator) (D : Reg
       if H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0 then g x * g y else 1 :=
   (rfl)
 
-/-- The gauge transformation of `g` gives the sign `g(x) g(y)` to every domain from `x` to `y`
-avoiding the basepoints. -/
+/-- The gauge transformation of {lean}`g` gives the sign $`g(x) g(y)` to every domain from {lean}`x`
+to {lean}`y` avoiding the basepoints. -/
 theorem sign_coboundary_of_isDomainBetween (g : H.Generator → ℤˣ) {x y : H.Generator}
     {D : Region → ℤ} (hD : H.IsDomainBetween x y D) (hz : ∀ z, D (H.basepoint z) = 0) :
     (coboundary H g).sign x y D = g x * g y := by
   rw [sign_coboundary, ite_eq_left ⟨hD, hz⟩]
 
-/-- The gauge transformation of `g` gives the sign `g(x) g(x) = 1` to every domain from `x` to
-itself. -/
+/-- The gauge transformation of {lean}`g` gives the sign $`g(x) g(x) = 1` to every domain from
+{lean}`x` to itself. -/
 @[simp]
 theorem sign_coboundary_self (g : H.Generator → ℤˣ) (x : H.Generator) (D : Region → ℤ) :
     (coboundary H g).sign x x D = 1 := by
@@ -270,9 +290,9 @@ namespace CoherentSigns
 
 variable {s t : H.CoherentSigns} {x y : H.Generator} {D : Region → ℤ}
 
-/-- The **character** of coherent sign systems at the generator `x`: the restriction of a system
-to the periodic domains, which are the domains from `x` to itself avoiding the basepoints. It is an
-additive character of the periodic domains with values in `ℤˣ`. -/
+/-- The *character* of coherent sign systems at the generator {lean}`x`: the restriction of a system
+to the periodic domains, which are the domains from {lean}`x` to itself avoiding the basepoints. It
+is an additive character of the periodic domains with values in $`\mathbb{Z}^x`. -/
 def character (x : H.Generator) : H.CoherentSigns →* AddChar H.periodicDomains ℤˣ where
   toFun s :=
     { toFun P := s.sign x x P
@@ -291,7 +311,7 @@ theorem character_apply (x : H.Generator) (s : H.CoherentSigns) (P : H.periodicD
   (rfl)
 
 /-- Gauge transformations have trivial characters: a periodic domain starts and ends at the same
-generator, so its sign `g(x) g(x)` is `1`. -/
+generator, so its sign $`g(x) g(x)` is $`1`. -/
 @[simp]
 theorem character_coboundary (x : H.Generator) (g : H.Generator → ℤˣ) :
     character x (coboundary H g) = 1 := by
@@ -301,8 +321,8 @@ theorem character_coboundary (x : H.Generator) (g : H.Generator → ℤˣ) :
     (basepoint_eq_zero_of_mem_periodicDomains P.property), Int.units_mul_self, one_apply]
 
 /-- The characters at two generators joined by a domain avoiding the basepoints agree: for a
-periodic domain `P` and a domain `D` from `x` to `y`, the domain `P + D = D + P` from `x` to `y`
-has sign `s(x, x, P) s(x, y, D) = s(x, y, D) s(y, y, P)`. -/
+periodic domain $`P` and a domain {lean}`D` from {lean}`x` to {lean}`y`, the domain $`P + D = D + P`
+from {lean}`x` to {lean}`y` has sign $`s(x, x, P) s(x, y, D) = s(x, y, D) s(y, y, P)`. -/
 theorem character_eq_of_isDomainBetween (s : H.CoherentSigns) (hD : H.IsDomainBetween x y D)
     (hz : ∀ z, D (H.basepoint z) = 0) : character x s = character y s := by
   refine AddChar.ext _ _ fun P => ?_
@@ -314,8 +334,9 @@ theorem character_eq_of_isDomainBetween (s : H.CoherentSigns) (hD : H.IsDomainBe
   rw [mul_comm] at h
   simpa only [character_apply] using mul_left_cancel h
 
-/-- The sign at `x` of a combination `∑ᵢ cᵢ Pᵢ` of periodic domains is `∏ᵢ s(x, x, Pᵢ)^{cᵢ}`,
-since the sign at `x` of a periodic domain is the value of the character at `x`. -/
+/-- The sign at {lean}`x` of a combination $`\sum_i c_i P_i` of periodic domains is
+$`\prod_i s(x, x, P_i)^{c_i}`, since the sign at {lean}`x` of a periodic domain is the value of the
+character at {lean}`x`. -/
 theorem sign_sum_zsmul (s : H.CoherentSigns) (x : H.Generator) {ι : Type*} (t : Finset ι)
     (c : ι → ℤ) {P : ι → Region → ℤ} (hP : ∀ i, P i ∈ H.periodicDomains) :
     s.sign x x (∑ i ∈ t, c i • P i) = ∏ i ∈ t, s.sign x x (P i) ^ c i := by
@@ -331,8 +352,8 @@ theorem sign_sum_zsmul (s : H.CoherentSigns) (x : H.Generator) {ι : Type*} (t :
   simpa using h
 
 /-- A coherent sign system with trivial characters at every generator is a gauge transformation:
-for reference domains `D_x` from the reference generator `x₀` of each class to `x`, it is the
-gauge transformation of `x ↦ s(x₀, x, D_x)`. -/
+for reference domains $`D_x` from the reference generator $`x_0` of each class to $`x`, it is the
+gauge transformation of $`x \mapsto s(x_0, x, D_x)`. -/
 theorem exists_eq_coboundary_of_character_eq_one (h : ∀ x, character x s = 1) :
     ∃ g, s = coboundary H g := by
   obtain ⟨r⟩ := (inferInstance : Nonempty H.ReferenceDomains)
@@ -350,7 +371,7 @@ theorem exists_eq_coboundary_of_character_eq_one (h : ∀ x, character x s = 1) 
   rw [h₃, one_mul, ReferenceDomains.label_def, sub_add_cancel, h₁] at h₂
   rw [← hb, ← h₂, ← mul_assoc, Int.units_mul_self, one_mul]
 
-/-- **Coherent sign systems up to gauge.** A coherent sign system is a gauge transformation exactly
+/-- *Coherent sign systems up to gauge.* A coherent sign system is a gauge transformation exactly
 when its characters at all generators are trivial. -/
 theorem mem_range_coboundary_iff : s ∈ (coboundary H).range ↔ ∀ x, character x s = 1 := by
   refine ⟨?_, fun h => ?_⟩
@@ -368,10 +389,10 @@ theorem exists_eq_mul_coboundary (h : ∀ x, character x s = character x t) :
   exact ⟨g, by rw [← hg, mul_inv_cancel_left]⟩
 
 open Classical in
-/-- The **coherent sign system of a character** `ψ` of the periodic domains, for reference domains
-`D_x`: the sign `ψ(D_x + D - D_y)` of a domain `D` from `x` to `y` avoiding the basepoints, whose
-label `D_x + D - D_y` is periodic. Its character at every generator is `ψ`
-(`character_ofCharacter`). -/
+/-- The *coherent sign system of a character* {lean}`ψ` of the periodic domains, for reference
+domains $`D_x`: the sign $`\psi(D_x + D - D_y)` of a domain $`D` from $`x` to $`y` avoiding the
+basepoints, whose label $`D_x + D - D_y` is periodic. Its character at every generator is {lean}`ψ`
+({forward}`character_ofCharacter`). -/
 noncomputable def ofCharacter (r : H.ReferenceDomains) (ψ : AddChar H.periodicDomains ℤˣ) :
     H.CoherentSigns where
   sign x y D := if h : H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0 then
@@ -392,8 +413,8 @@ theorem sign_ofCharacter_of_isDomainBetween (r : H.ReferenceDomains)
       ψ ⟨r.label x y D, ReferenceDomains.label_mem_periodicDomains (r := r) hD hz⟩ :=
   dite_eq_left ⟨hD, hz⟩
 
-/-- The coherent sign system of a character `ψ` has character `ψ` at every generator, since a
-periodic domain is its own label. -/
+/-- The coherent sign system of a character {lean}`ψ` has character {lean}`ψ` at every generator,
+since a periodic domain is its own label. -/
 @[simp]
 theorem character_ofCharacter (r : H.ReferenceDomains) (ψ : AddChar H.periodicDomains ℤˣ)
     (x : H.Generator) : character x (ofCharacter r ψ) = ψ := by
@@ -404,13 +425,13 @@ theorem character_ofCharacter (r : H.ReferenceDomains) (ψ : AddChar H.periodicD
   congr 1
   exact Subtype.ext ReferenceDomains.label_self
 
-/-- Every character of the periodic domains with values in `ℤˣ` is the character of a coherent
-sign system. -/
+/-- Every character of the periodic domains with values in $`\mathbb{Z}^x` is the character of a
+coherent sign system. -/
 theorem character_surjective (x : H.Generator) : Function.Surjective (character (H := H) x) :=
   fun ψ => ⟨ofCharacter (Classical.arbitrary _) ψ, character_ofCharacter _ ψ x⟩
 
-/-- When every generator is joined to `x` by a domain avoiding the basepoints, the coherent sign
-systems with trivial character at `x` are the gauge transformations. -/
+/-- When every generator is joined to {lean}`x` by a domain avoiding the basepoints, the coherent
+sign systems with trivial character at {lean}`x` are the gauge transformations. -/
 theorem ker_character (x : H.Generator)
     (hx : ∀ y, ∃ D, H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0) :
     (character (H := H) x).ker = (coboundary H).range := by
@@ -420,9 +441,10 @@ theorem ker_character (x : H.Generator)
   obtain ⟨D, hD, hz⟩ := hx y
   rw [← character_eq_of_isDomainBetween s hD hz, h]
 
-/-- **Classification of coherent sign systems.** When every generator is joined to `x` by a
-domain avoiding the basepoints, the character at `x` identifies the coherent sign systems modulo
-gauge transformations with the characters of the periodic domains with values in `ℤˣ`. -/
+/-- *Classification of coherent sign systems.* When every generator is joined to {lean}`x` by a
+domain avoiding the basepoints, the character at {lean}`x` identifies the coherent sign systems
+modulo gauge transformations with the characters of the periodic domains with values in
+$`\mathbb{Z}^x`. -/
 noncomputable def quotientRangeCoboundaryEquiv (x : H.Generator)
     (hx : ∀ y, ∃ D, H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0) :
     H.CoherentSigns ⧸ (coboundary H).range ≃* AddChar H.periodicDomains ℤˣ :=
@@ -438,8 +460,8 @@ theorem quotientRangeCoboundaryEquiv_mk (x : H.Generator)
     QuotientGroup.quotientKerEquivOfSurjective, QuotientGroup.quotientKerEquivOfRightInverse_apply,
     QuotientGroup.kerLift_mk]
 
-/-- The inverse of the classification sends a character `ψ` to the class of its coherent sign
-system `ofCharacter r ψ`, for any reference domains `r`. -/
+/-- The inverse of the classification sends a character {lean}`ψ` to the class of its coherent sign
+system {lean}`ofCharacter r ψ`, for any reference domains {lean}`r`. -/
 theorem quotientRangeCoboundaryEquiv_symm_apply (x : H.Generator)
     (hx : ∀ y, ∃ D, H.IsDomainBetween x y D ∧ ∀ z, D (H.basepoint z) = 0)
     (r : H.ReferenceDomains) (ψ : AddChar H.periodicDomains ℤˣ) :
@@ -455,10 +477,11 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 section Signed
 
 variable (H) in
-/-- The **signed hat coefficient** from `x` to `y` for signs `ε(x, y, D) ∈ ℤˣ` on domains: the sum
-of the signs of the domains counted by the hat differential
-(`TauCeti.HeegaardRegionSystem.hatDomains`). It is `0` when infinitely many domains are counted,
-matching the convention of `TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
+/-- The *signed hat coefficient* from {lean}`x` to {lean}`y` for signs
+$`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains: the sum of the signs of the domains counted by
+the hat differential ({name}`TauCeti.HeegaardRegionSystem.hatDomains`). It is $`0` when infinitely
+many domains are counted, matching the convention of
+{name}`TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
 noncomputable def signedHatCoefficient (ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ)
     (χ : Region → ℤ) (x y : H.Generator) : ℤ :=
   ∑ᶠ D : H.hatDomains χ x y, (ε x y D : ℤ)
@@ -476,14 +499,14 @@ theorem signedHatCoefficient_eq_sum [Fintype (H.hatDomains χ x y)] :
     H.signedHatCoefficient ε χ x y = ∑ D : H.hatDomains χ x y, (ε x y D : ℤ) :=
   finsum_eq_sum_of_fintype _
 
-/-- When infinitely many domains are counted, the signed hat coefficient is `0`. -/
+/-- When infinitely many domains are counted, the signed hat coefficient is $`0`. -/
 theorem signedHatCoefficient_of_infinite (h : (H.hatDomains χ x y).Infinite) :
     H.signedHatCoefficient ε χ x y = 0 := by
   have : Infinite (H.hatDomains χ x y) := h.to_subtype
   refine finsum_of_infinite_support ?_
   simp [Function.support, Set.infinite_univ]
 
-/-- When no domain is counted, the signed hat coefficient is `0`. -/
+/-- When no domain is counted, the signed hat coefficient is $`0`. -/
 theorem signedHatCoefficient_eq_zero_of_hatDomains_eq_empty (h : H.hatDomains χ x y = ∅) :
     H.signedHatCoefficient ε χ x y = 0 := by
   have : IsEmpty (H.hatDomains χ x y) := by rw [h]; infer_instance
@@ -496,15 +519,16 @@ theorem WeaklyAdmissible.signedHatCoefficient_self (hW : H.WeaklyAdmissible)
     H.signedHatCoefficient ε χ x x = 0 :=
   signedHatCoefficient_eq_zero_of_hatDomains_eq_empty (hW.hatDomains_self χ x)
 
-/-- When exactly two distinct domains `D₁` and `D₂` are counted, the signed hat coefficient is the
-sum of their signs. -/
+/-- When exactly two distinct domains {lean}`D₁` and {lean}`D₂` are counted, the signed hat
+coefficient is the sum of their signs. -/
 theorem signedHatCoefficient_of_hatDomains_eq_pair {D₁ D₂ : Region → ℤ}
     (h : H.hatDomains χ x y = {D₁, D₂}) (hne : D₁ ≠ D₂) :
     H.signedHatCoefficient ε χ x y = ε x y D₁ + ε x y D₂ := by
   rw [signedHatCoefficient_def, finsum_set_coe_eq_finsum_mem (f := fun D => (ε x y D : ℤ)), h,
     finsum_mem_pair hne]
 
-/-- A nonzero signed hat coefficient from `x` to `y` comes from a counted domain from `x` to `y`. -/
+/-- A nonzero signed hat coefficient from {lean}`x` to {lean}`y` comes from a counted domain from
+{lean}`x` to {lean}`y`. -/
 theorem nonempty_hatDomains_of_signedHatCoefficient_ne_zero
     (h : H.signedHatCoefficient ε χ x y ≠ 0) : (H.hatDomains χ x y).Nonempty := by
   by_contra he
@@ -512,7 +536,7 @@ theorem nonempty_hatDomains_of_signedHatCoefficient_ne_zero
     Set.isEmpty_coe_sort.mpr (Set.not_nonempty_iff_eq_empty.mp he)
   exact h (finsum_of_isEmpty _)
 
-/-- **The signed hat coefficient modulo two** is the hat coefficient: every sign reduces to `1`. -/
+/-- *The signed hat coefficient modulo two* is the hat coefficient: every sign reduces to $`1`. -/
 @[simp]
 theorem intCast_signedHatCoefficient :
     (H.signedHatCoefficient ε χ x y : ZMod 2) = H.hatCoefficient χ x y := by
@@ -524,8 +548,8 @@ theorem intCast_signedHatCoefficient :
   · rw [signedHatCoefficient_of_infinite hinf, hatCoefficient_def, hinf.ncard, Int.cast_zero,
       Nat.cast_zero]
 
-/-- Changing the signs by the gauge transformation of `g` multiplies the signed hat coefficient
-from `x` to `y` by `g(x) g(y)`. -/
+/-- Changing the signs by the gauge transformation of {lean}`g` multiplies the signed hat
+coefficient from {lean}`x` to {lean}`y` by $`g(x) g(y)`. -/
 theorem signedHatCoefficient_mul_coboundary (g : H.Generator → ℤˣ) :
     H.signedHatCoefficient (ε * (coboundary H g).sign) χ x y =
       ((g x * g y : ℤˣ) : ℤ) * H.signedHatCoefficient ε χ x y := by
@@ -538,9 +562,10 @@ theorem signedHatCoefficient_mul_coboundary (g : H.Generator → ℤˣ) :
   · rw [signedHatCoefficient_of_infinite hinf, signedHatCoefficient_of_infinite hinf, mul_zero]
 
 variable (H) in
-/-- The **signed hat differential** for signs `ε(x, y, D) ∈ ℤˣ` on domains: the `ℤ`-linear
-endomorphism of the free abelian group on the generators whose coefficient from `x` to `y` is the
-signed hat coefficient `TauCeti.HeegaardRegionSystem.signedHatCoefficient`. -/
+/-- The *signed hat differential* for signs $`\varepsilon(x, y, D) \in \mathbb{Z}^x` on domains: the
+$`\mathbb{Z}`-linear endomorphism of the free abelian group on the generators whose coefficient from
+$`x` to $`y` is the signed hat coefficient
+{name}`TauCeti.HeegaardRegionSystem.signedHatCoefficient`. -/
 noncomputable def signedHatDifferential (ε : H.Generator → H.Generator → (Region → ℤ) → ℤˣ)
     (χ : Region → ℤ) : (H.Generator →₀ ℤ) →ₗ[ℤ] H.Generator →₀ ℤ :=
   Finsupp.linearCombination ℤ fun x =>
@@ -552,12 +577,12 @@ theorem signedHatDifferential_single_apply (x y : H.Generator) (a : ℤ) :
     H.signedHatDifferential ε χ (Finsupp.single x a) y = a * H.signedHatCoefficient ε χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_single_apply _ x y a
 
-/-- The coefficient of `y` in the signed hat differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the signed hat differential of a chain {lean}`c`. -/
 theorem signedHatDifferential_apply (c : H.Generator →₀ ℤ) (y : H.Generator) :
     H.signedHatDifferential ε χ c y = c.sum fun x a => a * H.signedHatCoefficient ε χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_apply _ c y
 
-/-- **The signed hat differential modulo two is the hat differential.** Reducing the coefficients
+/-- *The signed hat differential modulo two is the hat differential.* Reducing the coefficients
 of chains modulo two turns the signed hat differential into the hat differential. -/
 theorem mapRange_intCast_signedHatDifferential (c : H.Generator →₀ ℤ) :
     (H.signedHatDifferential ε χ c).mapRange (Int.cast : ℤ → ZMod 2) Int.cast_zero =
@@ -571,9 +596,9 @@ theorem mapRange_intCast_signedHatDifferential (c : H.Generator →₀ ℤ) :
     ext y
     simp
 
-/-- **Gauge invariance of the signed hat differential.** Changing the signs by the gauge
-transformation of `g` conjugates the signed hat differential by the diagonal isomorphism
-`x ↦ g(x) x`. -/
+/-- *Gauge invariance of the signed hat differential.* Changing the signs by the gauge
+transformation of {lean}`g` conjugates the signed hat differential by the diagonal isomorphism
+$`x \mapsto g(x) x`. -/
 theorem signedHatDifferential_mul_coboundary (g : H.Generator → ℤˣ) :
     H.signedHatDifferential (ε * (coboundary H g).sign) χ =
       (Finsupp.signEquiv ℤ g).conj (H.signedHatDifferential ε χ) := by
@@ -592,9 +617,10 @@ theorem signedHatDifferential_mul_coboundary_comp_self_eq_zero_iff (g : H.Genera
   rw [signedHatDifferential_mul_coboundary, ← LinearEquiv.conj_comp,
     LinearEquiv.map_eq_zero_iff]
 
-/-- **Coherent sign systems with the same characters give conjugate signed differentials.** If the
-coherent sign systems `s` and `t` have the same characters at all generators, the signed hat
-differentials of `ε s` and `ε t` are conjugate by a diagonal isomorphism `x ↦ g(x) x`. -/
+/-- *Coherent sign systems with the same characters give conjugate signed differentials.* If the
+coherent sign systems {lean}`s` and {lean}`t` have the same characters at all generators, the signed
+hat differentials of $`\varepsilon s` and $`\varepsilon t` are conjugate by a diagonal isomorphism
+$`x \mapsto g(x) x`. -/
 theorem exists_signedHatDifferential_mul_eq_conj {s t : H.CoherentSigns}
     (h : ∀ x, CoherentSigns.character x s = CoherentSigns.character x t) :
     ∃ g, H.signedHatDifferential (ε * t.sign) χ =

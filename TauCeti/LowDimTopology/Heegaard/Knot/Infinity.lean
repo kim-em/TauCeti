@@ -12,120 +12,151 @@ public import TauCeti.Algebra.MvPolynomial.Fin.Two
 public import TauCeti.LowDimTopology.Heegaard.Knot.Differential
 public import TauCeti.RingTheory.MvPolynomial.Basic
 import TauCeti.LowDimTopology.Heegaard.Flavor.ExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The doubly filtered infinity knot complex and `CFK^∞`
+# The doubly filtered infinity knot complex and $`\mathit{CFK}^{\infty}`
 
-Let `(Σ, α, β, w, z)` be a doubly pointed Heegaard diagram and `A` an Alexander grading of its
-generators. In the notation of Ozsváth and Szabó, the knot Floer complex `CFK^∞` is the
-`𝔽₂`-vector space with basis the triples `[x, i, j]` of a generator `x` and integers `i` and `j`
-with `j - i = A(x)`, with differential
+Let $`(\Sigma, \alpha, \beta, w, z)` be a doubly pointed Heegaard diagram and $`A` an Alexander
+grading of its generators. In the notation of Ozsváth and Szabó, the knot Floer complex
+$`\mathit{CFK}^{\infty}` is the $`\mathbb{F}_2`-vector space with basis the triples $`[x, i, j]` of
+a generator $`x` and integers $`i` and $`j` with $`j - i = A(x)`, with differential
 
-`∂ [x, i, j] = ∑_y ∑_φ [y, i - n_w(φ), j - n_z(φ)]`,
+$`\partial [x, i, j] = \sum_y \sum_{\varphi} [y, i - n_w(\varphi), j - n_z(\varphi)]`,
 
-the sum over the Whitney disks `φ` of Maslov index one from `x` to `y`. This file builds the same
-differential on the **full infinity knot complex**, with basis all triples `[x, i, j]`, and cuts
-`CFK^∞` out of it by the condition `j - i = A(x)`. The full complex is the knot complex of Zemke
-over `𝔽₂[U, U⁻¹, V, V⁻¹]`, the triple `[x, i, j]` being the chain `U ^ (-i) V ^ (-j) x`; it is the
-direct sum of one copy of `CFK^∞` for each value of `j - i - A(x)`. The differential is built from
-the knot coefficients `TauCeti.HeegaardRegionSystem.knotCoefficient`, which count nonnegative
-domains in place of holomorphic disks.
+the sum over the Whitney disks $`\varphi` of Maslov index one from $`x` to $`y`. This file builds
+the same differential on the *full infinity knot complex*, with basis all triples $`[x, i, j]`, and
+cuts $`\mathit{CFK}^{\infty}` out of it by the condition $`j - i = A(x)`. The full complex is the
+knot complex of Zemke over $`\mathbb{F}_2[U, U^{-1}, V, V^{-1}]`, the triple $`[x, i, j]` being the
+chain $`U^{-i} V^{-j} x`; it is the direct sum of one copy of $`\mathit{CFK}^{\infty}` for each
+value of $`j - i - A(x)`. The differential is built from the knot coefficients
+{name}`TauCeti.HeegaardRegionSystem.knotCoefficient`, which count nonnegative domains in place of
+holomorphic disks.
 
-* The **cells** are the triples `[x, i, j]`, elements of `H.Generator × ℤ × ℤ`, and the chains of
-  the full infinity knot complex are the finitely supported functions
-  `H.Generator × ℤ × ℤ →₀ ZMod 2`.
-* Placing the chain `U ^ a V ^ b x` of the full knot complex over `𝔽₂[U, V]` at the cell
-  `[x, i - a, j - b]` defines, for every pair `(i, j)`, an injective linear map
-  `TauCeti.HeegaardRegionSystem.knotInfinityLift` from the free `𝔽₂[U, V]`-module on the
-  generators to the chains (`knotInfinityLift_injective`).
-* The **infinity knot differential** `H.knotInfinityDifferential χ w z` sends `[x, i, j]` to the
-  image under this map of the knot differential of `x`. It is intertwined with the knot
-  differential (`knotInfinityDifferential_knotInfinityLift`), so it squares to zero exactly when
-  the knot differential does (`knotInfinityDifferential_comp_self_eq_zero_iff`).
-* The shifts `[x, i, j] ↦ [x, i - a, j - b]` (`TauCeti.HeegaardRegionSystem.knotInfinityShift`)
-  form an action of `ℤ × ℤ` (`knotInfinityShift_zero`, `knotInfinityShift_add`) and commute with
-  the differential (`knotInfinityDifferential_knotInfinityShift`). The shifts by `(1, 0)` and
-  `(0, 1)` are the actions of the two variables `U` and `V` of Zemke's complex. The shifts by
-  `(a, a)` preserve `CFK^∞` (`knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff`), and their
-  restrictions `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift` form an action of `ℤ`
-  (`knotInfinityAlexanderShift_zero`, `knotInfinityAlexanderShift_add`) commuting with the
-  restricted differential (`knotInfinityAlexanderShift_restrict_knotInfinityDifferential`): the
-  action of `U` on `CFK^∞` of Ozsváth and Szabó, the shift by `(1, 1)`.
+* The *cells* are the triples $`[x, i, j]`, elements of
+  $`\operatorname{Generator}(H) \times \mathbb{Z} \times \mathbb{Z}`, and the chains of the full
+  infinity knot complex are the finitely supported functions from
+  $`\operatorname{Generator}(H) \times \mathbb{Z} \times \mathbb{Z}` to $`\mathbb{Z}/2\mathbb{Z}`.
+* Placing the chain $`U^a V^b x` of the full knot complex over $`\mathbb{F}_2[U, V]` at the cell
+  $`[x, i - a, j - b]` defines, for every pair $`(i, j)`, an injective linear map
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityLift` from the free
+  $`\mathbb{F}_2[U, V]`-module on the generators to the chains
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityLift_injective)}`knotInfinityLift_injective`).
+* The *infinity knot differential* the map
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential` of $`H`, $`\chi`, $`w` and $`z`
+  sends $`[x, i, j]` to the image under this map of the knot differential of $`x`. It is intertwined
+  with the knot differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityLift)}`knotInfinityDifferential_knotInfinityLift`),
+  so it squares to zero exactly when the knot differential does
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_self_eq_zero_iff)}`knotInfinityDifferential_comp_self_eq_zero_iff`).
+* The shifts $`[x, i, j] \mapsto [x, i - a, j - b]`
+  ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityShift`) form an action of
+  $`\mathbb{Z} \times \mathbb{Z}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityShift_zero)}`knotInfinityShift_zero`,
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinityShift_add)}`knotInfinityShift_add`) and
+  commute with the differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityShift)}`knotInfinityDifferential_knotInfinityShift`).
+  The shifts by $`(1, 0)` and $`(0, 1)` are the actions of the two variables $`U` and $`V` of
+  Zemke's complex. The shifts by $`(a, a)` preserve $`\mathit{CFK}^{\infty}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff)}`knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff`),
+  and their restrictions {forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift` form an
+  action of $`\mathbb{Z}`
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift_zero)}`knotInfinityAlexanderShift_zero`,
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift_add)}`knotInfinityAlexanderShift_add`)
+  commuting with the restricted differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift_restrict_knotInfinityDifferential)}`knotInfinityAlexanderShift_restrict_knotInfinityDifferential`):
+  the action of $`U` on $`\mathit{CFK}^{\infty}` of Ozsváth and Szabó, the shift by $`(1, 1)`.
 
-**Filtrations.** The terms of the differential have `n_w(φ), n_z(φ) ≥ 0`, so the differential
-does not increase either index. For every lower set `S` of `ℤ × ℤ`, the chains of the full complex
-supported on the cells `[x, i, j]` with `(i, j) ∈ S`
-(`TauCeti.HeegaardRegionSystem.knotInfinityFiltration`) form a subcomplex
-(`knotInfinityFiltration_le_comap_knotInfinityDifferential`), and the differential descends to the
-quotient (`TauCeti.HeegaardRegionSystem.knotInfinityQuotientDifferential`). The shift by `(a, b)`
-moves the filtration by `(a, b)` (`knotInfinityShift_mem_knotInfinityFiltration_iff`). Intersected
-with `CFK^∞`, the sets `S = {(i, j) | i ≤ k}` give the subcomplexes and quotients from which the
-minus, plus and hat flavors are cut out; they are identified with `CF⁻`, `CF⁺` and `CF̂` in
-`TauCeti.LowDimTopology.Heegaard.Knot.Flavor`.
+*Filtrations.* The terms of the differential have $`n_w(\varphi), n_z(\varphi) \ge 0`, so the
+differential does not increase either index. For every lower set $`S` of
+$`\mathbb{Z} \times \mathbb{Z}`, the chains of the full complex supported on the cells $`[x, i, j]`
+with $`(i, j) \in S` ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityFiltration`) form a
+subcomplex
+({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityFiltration_le_comap_knotInfinityDifferential)}`knotInfinityFiltration_le_comap_knotInfinityDifferential`),
+and the differential descends to the quotient
+({forward}`TauCeti.HeegaardRegionSystem.knotInfinityQuotientDifferential`). The shift by $`(a, b)`
+moves the filtration by $`(a, b)`
+({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityShift_mem_knotInfinityFiltration_iff)}`knotInfinityShift_mem_knotInfinityFiltration_iff`).
+Intersected with $`\mathit{CFK}^{\infty}`, the sets $`S = \{(i, j) \mid i \le k\}` give the
+subcomplexes and quotients from which the minus, plus and hat flavors are cut out; they are
+identified with $`\mathit{CF}^{-}`, $`\mathit{CF}^{+}` and $`\widehat{\mathit{CF}}` in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Knot.Flavor`.
 
-**The Alexander grading and the ambient complex.** For an Alexander grading `A` of the generators,
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`
-(`TauCeti.HeegaardRegionSystem.IsKnotGrading.alexander_sub_alexander`), the chains supported on
-the cells with `j - i = A(x)` (`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`) form a
-subcomplex (`knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential`): this is the
-complex `CFK^∞` of Ozsváth and Szabó. Forgetting `j`, the map
-`[x, i, j] ↦ U ^ (-i) x` (`TauCeti.HeegaardRegionSystem.knotInfinityForget`) to the chains of
-`CF^∞` of the diagram pointed at `w` alone intertwines the infinity knot differential with the
-infinity differential `TauCeti.HeegaardRegionSystem.infinityDifferential` of that diagram
-(`knotInfinityForget_knotInfinityDifferential`) and the shift by `(a, b)` with multiplication by
-`U ^ a` (`knotInfinityForget_knotInfinityShift`), and on `CFK^∞` it is a linear isomorphism
-(`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`). So `CFK^∞` is `CF^∞` of the ambient
-manifold, as a module over `𝔽₂[U, U⁻¹]`, with the second filtration by `j` recording the
-multiplicities at `z`.
+*The Alexander grading and the ambient complex.* For an Alexander grading $`A` of the generators,
+$`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to $`y`
+({name (scope := "TauCeti.LowDimTopology.Heegaard.Knot.EulerCharacteristic")}`TauCeti.HeegaardRegionSystem.IsKnotGrading.alexander_sub_alexander`),
+the chains supported on the
+cells with $`j - i = A(x)` ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`)
+form a subcomplex
+({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential)}`knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential`):
+this is the complex $`\mathit{CFK}^{\infty}` of Ozsváth and Szabó. Forgetting $`j`, the map
+$`[x, i, j] \mapsto U^{-i} x` ({forward}`TauCeti.HeegaardRegionSystem.knotInfinityForget`) to the
+chains of $`\mathit{CF}^{\infty}` of the diagram pointed at $`w` alone intertwines the infinity knot
+differential with the infinity differential
+{name}`TauCeti.HeegaardRegionSystem.infinityDifferential` of that diagram
+({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityForget_knotInfinityDifferential)}`knotInfinityForget_knotInfinityDifferential`)
+and the shift by $`(a, b)` with multiplication by $`U^a`
+({forward (full := TauCeti.HeegaardRegionSystem.knotInfinityForget_knotInfinityShift)}`knotInfinityForget_knotInfinityShift`),
+and on $`\mathit{CFK}^{\infty}` it is a linear isomorphism
+({forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`). So $`\mathit{CFK}^{\infty}` is
+$`\mathit{CF}^{\infty}` of the ambient manifold, as a module over $`\mathbb{F}_2[U, U^{-1}]`, with
+the second filtration by $`j` recording the multiplicities at $`z`.
 
 As for the knot differential, these are counts of domains rather than of holomorphic disks, and
-`∂ ∘ ∂ = 0` is not proved here; it is equivalent to the same statement for the knot differential.
+$`\partial \circ \partial = 0` is not proved here; it is equivalent to the same statement for the
+knot differential.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.knotInfinityLift`: the chain `U ^ a V ^ b x` placed at
-  `[x, i - a, j - b]`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityDifferential`: the differential of the full infinity
-  knot complex; its restriction to the Alexander subcomplex is the differential of `CFK^∞`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityShift`: the shifts of both indices.
-* `TauCeti.HeegaardRegionSystem.knotInfinityFiltration`: the chains over a set of filtration
-  levels, and `TauCeti.HeegaardRegionSystem.knotInfinityQuotientDifferential` the differential of
-  the quotient by a lower set.
-* `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`: the chains with `j - i = A(x)`,
-  those of `CFK^∞`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift`: the shifts by `(a, a)` of `CFK^∞`,
-  the action of `U`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityForget`: forgetting the index `j`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`: `CFK^∞` is linearly isomorphic to
-  `CF^∞` of the ambient manifold.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityLift`: the chain $`U^a V^b x` placed at
+  $`[x, i - a, j - b]`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential`: the differential of the full
+  infinity knot complex; its restriction to the Alexander subcomplex is the differential of
+  $`\mathit{CFK}^{\infty}`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityShift`: the shifts of both indices.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityFiltration`: the chains over a set of
+  filtration levels, and {forward}`TauCeti.HeegaardRegionSystem.knotInfinityQuotientDifferential`
+  the differential of the quotient by a lower set.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule`: the chains with
+  $`j - i = A(x)`, those of $`\mathit{CFK}^{\infty}`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderShift`: the shifts by $`(a, a)` of
+  $`\mathit{CFK}^{\infty}`, the action of $`U`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityForget`: forgetting the index $`j`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`: $`\mathit{CFK}^{\infty}` is
+  linearly isomorphic to $`\mathit{CF}^{\infty}` of the ambient manifold.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityLift` and
-  `TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_self_eq_zero_iff`: comparison with
-  the knot differential over `𝔽₂[U, V]`.
-* `TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityShift`: the differential
-  commutes with the shifts.
-* `TauCeti.HeegaardRegionSystem.knotInfinityFiltration_le_comap_knotInfinityDifferential`: the
-  differential preserves the double filtration.
-* `HeegaardRegionSystem.knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential`: the
-  Alexander grading cuts out a subcomplex.
-* `TauCeti.HeegaardRegionSystem.knotInfinityForget_knotInfinityDifferential` and
-  `HeegaardRegionSystem.knotInfinityAlexanderEquiv_restrict_knotInfinityDifferential`: forgetting
-  `j` is a chain map, and an isomorphism of complexes from `CFK^∞` onto `CF^∞` of the diagram
-  pointed at `w`.
-* `HeegaardRegionSystem.knotInfinityAlexanderEquiv_knotInfinityAlexanderShift`: this isomorphism
-  turns the action of `U` on `CFK^∞` into multiplication by `U` on `CF^∞`.
-* `TauCeti.HeegaardRegionSystem.minusDifferential_withBasepoints_comp_self_eq_zero`: `CF⁻` of the
-  diagram pointed at `w` squares to zero when the knot differential does.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityLift` and
+  {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential_comp_self_eq_zero_iff`: comparison
+  with the knot differential over $`\mathbb{F}_2[U, V]`.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityDifferential_knotInfinityShift`: the
+  differential commutes with the shifts.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityFiltration_le_comap_knotInfinityDifferential`:
+  the differential preserves the double filtration.
+* {forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential)}`HeegaardRegionSystem.knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential`:
+  the Alexander grading cuts out a subcomplex.
+* {forward}`TauCeti.HeegaardRegionSystem.knotInfinityForget_knotInfinityDifferential` and
+  {forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv_restrict_knotInfinityDifferential)}`HeegaardRegionSystem.knotInfinityAlexanderEquiv_restrict_knotInfinityDifferential`:
+  forgetting $`j` is a chain map, and an isomorphism of complexes from $`\mathit{CFK}^{\infty}` onto
+  $`\mathit{CF}^{\infty}` of the diagram pointed at $`w`.
+* {forward (full := TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv_knotInfinityAlexanderShift)}`HeegaardRegionSystem.knotInfinityAlexanderEquiv_knotInfinityAlexanderShift`:
+  this isomorphism turns the action of $`U` on $`\mathit{CFK}^{\infty}` into multiplication by $`U`
+  on $`\mathit{CF}^{\infty}`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusDifferential_withBasepoints_comp_self_eq_zero`:
+  $`\mathit{CF}^{-}` of the diagram pointed at $`w` squares to zero when the knot differential does.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
-  [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §3 (the complex `CFK^∞`, its
-  differential, its `ℤ ⊕ ℤ` filtration and the action of `U`).
-* I. Zemke, *Link cobordisms and functoriality in link Floer homology*, J. Topol. **12** (2019),
-  [arXiv:1610.05207](https://arxiv.org/abs/1610.05207) (the knot complex over `𝔽₂[U, V]`).
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
+  [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §3 (the complex
+  $`\mathit{CFK}^{\infty}`, its differential, its $`\mathbb{Z} \oplus \mathbb{Z}` filtration and the
+  action of $`U`).
+* I. Zemke, _Link cobordisms and functoriality in link Floer homology_, J. Topol. *12* (2019),
+  [arXiv:1610.05207](https://arxiv.org/abs/1610.05207) (the knot complex over
+  $`\mathbb{F}_2[U, V]`).
 -/
 
 public section
@@ -144,9 +175,10 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Lift
 
 variable (H) in
-/-- The chains of the full knot complex over `𝔽₂[U, V]` placed at the level `(i, j)`: the
-`𝔽₂`-linear map sending `U ^ a V ^ b x`, with `U = X 0` and `V = X 1`, to the cell
-`[x, i - a, j - b]`. -/
+/-- The chains of the full knot complex over $`\mathbb{F}_2[U, V]` placed at the level $`(i, j)`:
+the $`\mathbb{F}_2`-linear map sending $`U^a V^b x`, with $`U` =
+{lean}`(X 0 : MvPolynomial (Fin 2) (ZMod 2))` and $`V` =
+{lean}`(X 1 : MvPolynomial (Fin 2) (ZMod 2))`, to the cell $`[x, i - a, j - b]`. -/
 noncomputable def knotInfinityLift (i j : ℤ) :
     (H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) →ₗ[ZMod 2] H.Generator × ℤ × ℤ →₀ ZMod 2 :=
   Finsupp.lmapDomain (ZMod 2) (ZMod 2)
@@ -155,7 +187,8 @@ noncomputable def knotInfinityLift (i j : ℤ) :
 
 variable {i j : ℤ}
 
-/-- The monomial `a U ^ m 0 V ^ m 1 x` placed at the level `(i, j)` is `a [x, i - m 0, j - m 1]`. -/
+/-- The monomial $`a U^m 0 V^m 1 x` placed at the level $`(i, j)` is $`a\,[x, i - m(0), j - m(1)]`.
+-/
 @[simp]
 theorem knotInfinityLift_single_monomial (x : H.Generator) (m : Fin 2 →₀ ℕ) (a : ZMod 2) :
     H.knotInfinityLift i j (Finsupp.single x (monomial m a)) =
@@ -168,8 +201,8 @@ theorem knotInfinityLift_single_monomial (x : H.Generator) (m : Fin 2 →₀ ℕ
     Module.Basis.repr_self, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
     Finsupp.smul_single, smul_eq_mul, mul_one]
 
-/-- A cell in the support of a lifted chain `c` is `[y, i - m 0, j - m 1]` for a monomial
-`U ^ m 0 V ^ m 1` with nonzero coefficient in `c y`. -/
+/-- A cell in the support of a lifted chain {lean}`c` is $`[y, i - m(0), j - m(1)]` for a monomial
+$`U^m 0 V^m 1` with nonzero coefficient in $`c(y)`. -/
 theorem exists_coeff_ne_zero_of_mem_support_knotInfinityLift
     {c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)} {g : H.Generator × ℤ × ℤ}
     (hg : g ∈ (H.knotInfinityLift i j c).support) :
@@ -191,8 +224,8 @@ theorem knotInfinityLift_injective : Function.Injective (H.knotInfinityLift i j)
     fin_cases k <;> simp <;> omega
   rfl
 
-/-- Multiplying by the monomial `U ^ m 0 V ^ m 1` and placing at the level `(i, j)` is placing at
-the level `(i - m 0, j - m 1)`. -/
+/-- Multiplying by the monomial $`U^m 0 V^m 1` and placing at the level $`(i, j)` is placing at
+the level {lean}`(i - m 0, j - m 1)`. -/
 @[simp]
 theorem knotInfinityLift_monomial_smul (m : Fin 2 →₀ ℕ)
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
@@ -210,13 +243,14 @@ section Differential
 variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable (H) in
-/-- The infinity knot differential of a doubly pointed Heegaard diagram, with region
-Euler characteristics `χ` and basepoints `w` and `z`: the `𝔽₂`-linear endomorphism of the chains
-on the cells `[x, i, j]` sending `[x, i, j]` to the sum of `[y, i - n_w(D), j - n_z(D)]` over the
-nonnegative domains `D` of Maslov index one from `x` to `y`, that is, to the knot differential of
-`x` placed at the level `(i, j)`. This is the differential of the full infinity knot complex; its
-restriction to `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule` for an Alexander
-grading is the differential of `CFK^∞`. -/
+/-- The infinity knot differential of a doubly pointed Heegaard diagram, with region Euler
+characteristics {lean}`χ` and basepoints {lean}`w` and {lean}`z`: the $`\mathbb{F}_2`-linear
+endomorphism of the chains on the cells $`[x, i, j]` sending $`[x, i, j]` to the sum of
+$`[y, i - n_w(D), j - n_z(D)]` over the nonnegative domains $`D` of Maslov index one from $`x` to
+$`y`, that is, to the knot differential of $`x` placed at the level $`(i, j)`. This is the
+differential of the full infinity knot complex; its restriction to
+{forward}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderSubmodule` for an Alexander grading is
+the differential of $`\mathit{CFK}^{\infty}`. -/
 noncomputable def knotInfinityDifferential (χ : Region → ℤ) (w z : Basepoint) :
     (H.Generator × ℤ × ℤ →₀ ZMod 2) →ₗ[ZMod 2] H.Generator × ℤ × ℤ →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun g =>
@@ -224,17 +258,17 @@ noncomputable def knotInfinityDifferential (χ : Region → ℤ) (w z : Basepoin
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- The infinity knot differential of a cell `[x, i, j]` is the knot differential of `x` placed at
-the level `(i, j)`. -/
+/-- The infinity knot differential of a cell $`[x, i, j]` is the knot differential of {lean}`x`
+placed at the level $`(i, j)`. -/
 @[simp]
 theorem knotInfinityDifferential_single (x : H.Generator) (i j : ℤ) (a : ZMod 2) :
     H.knotInfinityDifferential χ w z (Finsupp.single (x, i, j) a) =
       a • H.knotInfinityLift i j (H.knotDifferential χ w z (Finsupp.single x 1)) :=
   Finsupp.linearCombination_single _ _ _
 
-/-- **The infinity knot differential extends the knot differential.** Placing the chains of the
-knot complex over `𝔽₂[U, V]` at any level intertwines the knot differential with the infinity knot
-differential. -/
+/-- *The infinity knot differential extends the knot differential.* Placing the chains of the knot
+complex over $`\mathbb{F}_2[U, V]` at any level intertwines the knot differential with the infinity
+knot differential. -/
 @[simp]
 theorem knotInfinityDifferential_knotInfinityLift (i j : ℤ)
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
@@ -250,8 +284,8 @@ theorem knotInfinityDifferential_knotInfinityLift (i j : ℤ)
   rw [knotInfinityLift_single_monomial, knotInfinityDifferential_single, one_smul, h, map_smul,
     knotInfinityLift_monomial_smul]
 
-/-- **Reduction of `∂ ∘ ∂ = 0` to the knot differential.** The infinity knot differential squares
-to zero exactly when the knot differential over `𝔽₂[U, V]` does. -/
+/-- *Reduction of $`\partial \circ \partial = 0` to the knot differential.* The infinity knot
+differential squares to zero exactly when the knot differential over $`\mathbb{F}_2[U, V]` does. -/
 theorem knotInfinityDifferential_comp_self_eq_zero_iff :
     H.knotInfinityDifferential χ w z ∘ₗ H.knotInfinityDifferential χ w z = 0 ↔
       H.knotDifferential χ w z ∘ₗ H.knotDifferential χ w z = 0 := by
@@ -273,47 +307,47 @@ end Differential
 section Shift
 
 variable (H) in
-/-- The shift of both indices of the cells by `(a, b)`, `[x, i, j] ↦ [x, i - a, j - b]`. The shift
-by `(1, 1)` is the action of `U` on `CFK^∞` of Ozsváth and Szabó. -/
+/-- The shift of both indices of the cells by $`(a, b)`, $`[x, i, j] \mapsto [x, i - a, j - b]`. The
+shift by $`(1, 1)` is the action of $`U` on $`\mathit{CFK}^{\infty}` of Ozsváth and Szabó. -/
 noncomputable def knotInfinityShift (a b : ℤ) :
     (H.Generator × ℤ × ℤ →₀ ZMod 2) ≃ₗ[ZMod 2] H.Generator × ℤ × ℤ →₀ ZMod 2 :=
   Finsupp.domLCongr ((Equiv.refl H.Generator).prodCongr
     ((Equiv.subRight a).prodCongr (Equiv.subRight b)))
 
-/-- The shift by `(a, b)` sends `[x, i, j]` to `[x, i - a, j - b]`. -/
+/-- The shift by $`(a, b)` sends $`[x, i, j]` to $`[x, i - a, j - b]`. -/
 @[simp]
 theorem knotInfinityShift_single (a b : ℤ) (x : H.Generator) (i j : ℤ) (c : ZMod 2) :
     H.knotInfinityShift a b (Finsupp.single (x, i, j) c) = Finsupp.single (x, i - a, j - b) c :=
   Finsupp.domLCongr_single _ _ _
 
-/-- The coefficient of the shift by `(a, b)` of a chain `c` at `[x, i, j]` is the coefficient of
-`c` at `[x, i + a, j + b]`. -/
+/-- The coefficient of the shift by $`(a, b)` of a chain {lean}`c` at $`[x, i, j]` is the
+coefficient of {lean}`c` at $`[x, i + a, j + b]`. -/
 @[simp]
 theorem knotInfinityShift_apply (a b : ℤ) (c : H.Generator × ℤ × ℤ →₀ ZMod 2) (x : H.Generator)
     (i j : ℤ) : H.knotInfinityShift a b c (x, i, j) = c (x, i + a, j + b) := by
   simp [knotInfinityShift]
 
-/-- The shift by `(0, 0)` is the identity. -/
+/-- The shift by $`(0, 0)` is the identity. -/
 @[simp]
 theorem knotInfinityShift_zero : H.knotInfinityShift 0 0 = LinearEquiv.refl (ZMod 2) _ :=
   LinearEquiv.toLinearMap_injective <| Finsupp.lhom_ext fun ⟨x, i, j⟩ c => by simp
 
-/-- Shifting by `(a, b)` and then by `(a', b')` is shifting by `(a + a', b + b')`. -/
+/-- Shifting by $`(a, b)` and then by $`(a', b')` is shifting by $`(a + a', b + b')`. -/
 theorem knotInfinityShift_add (a b a' b' : ℤ) :
     H.knotInfinityShift (a + a') (b + b') =
       (H.knotInfinityShift a b).trans (H.knotInfinityShift a' b') :=
   LinearEquiv.toLinearMap_injective <| Finsupp.lhom_ext fun ⟨x, i, j⟩ c => by
     simp [sub_add_eq_sub_sub]
 
-/-- The inverse of the shift by `(a, b)` is the shift by `(-a, -b)`. -/
+/-- The inverse of the shift by $`(a, b)` is the shift by $`(-a, -b)`. -/
 @[simp]
 theorem knotInfinityShift_symm (a b : ℤ) :
     (H.knotInfinityShift a b).symm = H.knotInfinityShift (-a) (-b) :=
   LinearEquiv.toLinearMap_injective <| Finsupp.lhom_ext fun ⟨x, i, j⟩ c => by
     simp [LinearEquiv.symm_apply_eq]
 
-/-- A chain shifted by `(a, b)` is supported on a set `s` of cells exactly when the chain is
-supported on the cells `[x, i, j]` with `[x, i - a, j - b] ∈ s`. -/
+/-- A chain shifted by $`(a, b)` is supported on a set {lean}`s` of cells exactly when the chain is
+supported on the cells $`[x, i, j]` with $`[x, i - a, j - b] \in s`. -/
 theorem knotInfinityShift_mem_supported_iff {a b : ℤ} {s : Set (H.Generator × ℤ × ℤ)}
     {c : H.Generator × ℤ × ℤ →₀ ZMod 2} :
     H.knotInfinityShift a b c ∈ Finsupp.supported (ZMod 2) (ZMod 2) s ↔
@@ -323,8 +357,8 @@ theorem knotInfinityShift_mem_supported_iff {a b : ℤ} {s : Set (H.Generator ×
   · simpa [hs] using h (i - a) (j - b)
   · simpa [hs] using h (i + a) (j + b)
 
-/-- Shifting a chain placed at the level `(i, j)` by `(a, b)` places it at the level
-`(i - a, j - b)`. -/
+/-- Shifting a chain placed at the level $`(i, j)` by $`(a, b)` places it at the level
+$`(i - a, j - b)`. -/
 @[simp]
 theorem knotInfinityShift_knotInfinityLift (a b i j : ℤ)
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
@@ -338,8 +372,8 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The infinity knot differential commutes with the shifts**, in particular with the action of
-`U`. -/
+/-- *The infinity knot differential commutes with the shifts*, in particular with the action of
+$`U`. -/
 theorem knotInfinityDifferential_knotInfinityShift (a b : ℤ) (c : H.Generator × ℤ × ℤ →₀ ZMod 2) :
     H.knotInfinityDifferential χ w z (H.knotInfinityShift a b c) =
       H.knotInfinityShift a b (H.knotInfinityDifferential χ w z c) := by
@@ -356,20 +390,20 @@ end Shift
 section Filtration
 
 variable (H) in
-/-- The chains of the full infinity knot complex supported on the cells `[x, i, j]` whose filtration
-level `(i, j)` lies in the set `S`. -/
+/-- The chains of the full infinity knot complex supported on the cells $`[x, i, j]` whose
+filtration level $`(i, j)` lies in the set {lean}`S`. -/
 def knotInfinityFiltration (S : Set (ℤ × ℤ)) :
     Submodule (ZMod 2) (H.Generator × ℤ × ℤ →₀ ZMod 2) :=
   Finsupp.supported (ZMod 2) (ZMod 2) (Prod.snd ⁻¹' S)
 
-/-- A chain lies in the filtration piece over `S` exactly when every cell `[x, i, j]` of its
-support has `(i, j) ∈ S`. -/
+/-- A chain lies in the filtration piece over {lean}`S` exactly when every cell $`[x, i, j]` of its
+support has $`(i, j) \in S`. -/
 theorem mem_knotInfinityFiltration_iff {S : Set (ℤ × ℤ)} {c : H.Generator × ℤ × ℤ →₀ ZMod 2} :
     c ∈ H.knotInfinityFiltration S ↔ ∀ g ∈ c.support, g.2 ∈ S :=
   Iff.rfl
 
-/-- A multiple `a [x, i, j]` of a cell lies over `S` exactly when it is zero or the level `(i, j)`
-lies in `S`. -/
+/-- A multiple $`a\,[x, i, j]` of a cell lies over {lean}`S` exactly when it is zero or the level
+$`(i, j)` lies in {lean}`S`. -/
 theorem single_mem_knotInfinityFiltration_iff {S : Set (ℤ × ℤ)} {x : H.Generator} {i j : ℤ}
     {a : ZMod 2} :
     Finsupp.single (x, i, j) a ∈ H.knotInfinityFiltration S ↔ a = 0 ∨ (i, j) ∈ S := by
@@ -377,7 +411,7 @@ theorem single_mem_knotInfinityFiltration_iff {S : Set (ℤ × ℤ)} {x : H.Gene
   · simp [ha]
   · simp [mem_knotInfinityFiltration_iff, ha]
 
-/-- Every chain placed at the level `(i, j)` lies over the levels below `(i, j)`. -/
+/-- Every chain placed at the level $`(i, j)` lies over the levels below $`(i, j)`. -/
 theorem knotInfinityLift_mem_knotInfinityFiltration {i j : ℤ}
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
     H.knotInfinityLift i j c ∈ H.knotInfinityFiltration (Set.Iic (i, j)) := by
@@ -386,8 +420,8 @@ theorem knotInfinityLift_mem_knotInfinityFiltration {i j : ℤ}
   rw [Set.mem_preimage, hgm, Set.mem_Iic, Prod.mk_le_mk]
   omega
 
-/-- The shift by `(a, b)` moves the filtration by `(a, b)`: a shifted chain lies over the levels
-`p` with `p + (a, b) ∈ S` exactly when the chain lies over `S`. -/
+/-- The shift by $`(a, b)` moves the filtration by $`(a, b)`: a shifted chain lies over the levels
+$`p` with $`p + (a, b) \in S` exactly when the chain lies over {lean}`S`. -/
 theorem knotInfinityShift_mem_knotInfinityFiltration_iff {a b : ℤ} {S : Set (ℤ × ℤ)}
     {c : H.Generator × ℤ × ℤ →₀ ZMod 2} :
     H.knotInfinityShift a b c ∈ H.knotInfinityFiltration ((· + (a, b)) ⁻¹' S) ↔
@@ -397,8 +431,8 @@ theorem knotInfinityShift_mem_knotInfinityFiltration_iff {a b : ℤ} {S : Set (�
     Set.ext fun g => by simp
   rw [knotInfinityFiltration, knotInfinityFiltration, knotInfinityShift_mem_supported_iff, hS]
 
-/-- For a lower set `S` and `a, b ≥ 0`, the shift by `(a, b)` preserves the chains over `S`. In
-particular the actions of `U` and `V` preserve the double filtration. -/
+/-- For a lower set {lean}`S` and $`a, b \ge 0`, the shift by $`(a, b)` preserves the chains over
+{lean}`S`. In particular the actions of $`U` and $`V` preserve the double filtration. -/
 theorem knotInfinityShift_mem_knotInfinityFiltration {a b : ℤ} {S : Set (ℤ × ℤ)}
     (hS : IsLowerSet S) (ha : 0 ≤ a) (hb : 0 ≤ b) {c : H.Generator × ℤ × ℤ →₀ ZMod 2}
     (hc : c ∈ H.knotInfinityFiltration S) :
@@ -411,8 +445,8 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **The infinity knot differential preserves the double filtration.** For a lower set `S` of
-`ℤ × ℤ`, the chains over `S` form a subcomplex. -/
+/-- *The infinity knot differential preserves the double filtration.* For a lower set {lean}`S` of
+$`\mathbb{Z} \times \mathbb{Z}`, the chains over {lean}`S` form a subcomplex. -/
 theorem knotInfinityFiltration_le_comap_knotInfinityDifferential {S : Set (ℤ × ℤ)}
     (hS : IsLowerSet S) :
     H.knotInfinityFiltration S ≤
@@ -425,12 +459,15 @@ theorem knotInfinityFiltration_le_comap_knotInfinityDifferential {S : Set (ℤ �
 
 variable (H) in
 /-- The differential of the quotient of the full infinity knot complex by the subcomplex over a
-lower set `S` of filtration levels, induced by the infinity knot differential. For
-`S = {(i, j) | i ≤ 0}`, intersecting with `CFK^∞` would give the complex `C{i > 0}`; that
-intersection is not formed here. `TauCeti.LowDimTopology.Heegaard.Knot.Flavor` instead identifies
-`C{i > 0} = CFK^∞ / C{i ≤ 0}` with `CF⁺` through the surjection
-`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap` and its kernel
-(`TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap`). -/
+lower set {lean}`S` of filtration levels, induced by the infinity knot differential. For
+{forward_lean}`S = {(i, j) | i ≤ 0}`, intersecting with $`\mathit{CFK}^{\infty}` would give the
+complex $`C\{i > 0\}`; that intersection is not formed here.
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Knot.Flavor` instead identifies
+$`C\{i > 0\} = \mathit{CFK}^{\infty} / C\{i \le 0\}` with $`\mathit{CF}^{+}` through the surjection
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Knot.Flavor")}`TauCeti.HeegaardRegionSystem.knotInfinityPlusMap`
+and its kernel
+({name (scope := "TauCeti.LowDimTopology.Heegaard.Knot.Flavor")}`TauCeti.HeegaardRegionSystem.ker_knotInfinityPlusMap`).
+-/
 noncomputable def knotInfinityQuotientDifferential (χ : Region → ℤ) (w z : Basepoint)
     {S : Set (ℤ × ℤ)} (hS : IsLowerSet S) :
     ((H.Generator × ℤ × ℤ →₀ ZMod 2) ⧸ H.knotInfinityFiltration S) →ₗ[ZMod 2]
@@ -452,29 +489,31 @@ end Filtration
 section Alexander
 
 variable (H) in
-/-- The chains of the knot complex `CFK^∞` of Ozsváth and Szabó for an Alexander grading `A` of the
-generators: those supported on the cells `[x, i, j]` with `j - i = A(x)`. -/
+/-- The chains of the knot complex $`\mathit{CFK}^{\infty}` of Ozsváth and Szabó for an Alexander
+grading {lean}`A` of the generators: those supported on the cells $`[x, i, j]` with $`j - i = A(x)`.
+-/
 def knotInfinityAlexanderSubmodule (A : H.Generator → ℤ) :
     Submodule (ZMod 2) (H.Generator × ℤ × ℤ →₀ ZMod 2) :=
   Finsupp.supported (ZMod 2) (ZMod 2) {g | g.2.2 - g.2.1 = A g.1}
 
-/-- A chain lies in `CFK^∞` for the Alexander grading `A` exactly when every cell `[x, i, j]` of
-its support has `j - i = A(x)`. -/
+/-- A chain lies in $`\mathit{CFK}^{\infty}` for the Alexander grading {lean}`A` exactly when every
+cell $`[x, i, j]` of its support has $`j - i = A(x)`. -/
 theorem mem_knotInfinityAlexanderSubmodule_iff {A : H.Generator → ℤ}
     {c : H.Generator × ℤ × ℤ →₀ ZMod 2} :
     c ∈ H.knotInfinityAlexanderSubmodule A ↔ ∀ g ∈ c.support, g.2.2 - g.2.1 = A g.1 :=
   Iff.rfl
 
-/-- Every cell of the support of a chain of `CFK^∞` for the Alexander grading `A` is determined by
-its generator `x` and first index `i`: it is the cell `[x, i, A(x) + i]`. -/
+/-- Every cell of the support of a chain of $`\mathit{CFK}^{\infty}` for the Alexander grading
+{lean}`A` is determined by its generator $`x` and first index $`i`: it is the cell
+$`[x, i, A(x) + i]`. -/
 theorem eq_of_mem_knotInfinityAlexanderSubmodule {A : H.Generator → ℤ}
     {c : H.Generator × ℤ × ℤ →₀ ZMod 2} (hc : c ∈ H.knotInfinityAlexanderSubmodule A)
     {g : H.Generator × ℤ × ℤ} (hg : g ∈ c.support) : g = (g.1, g.2.1, A g.1 + g.2.1) := by
   have hgA : g.2.2 - g.2.1 = A g.1 := mem_knotInfinityAlexanderSubmodule_iff.mp hc g hg
   ext <;> simp; omega
 
-/-- A multiple `a [x, i, j]` of a cell lies in `CFK^∞` for the Alexander grading `A` exactly when it
-is zero or `j - i = A(x)`. -/
+/-- A multiple $`a\,[x, i, j]` of a cell lies in $`\mathit{CFK}^{\infty}` for the Alexander grading
+{lean}`A` exactly when it is zero or $`j - i = A(x)`. -/
 theorem single_mem_knotInfinityAlexanderSubmodule_iff {A : H.Generator → ℤ} {x : H.Generator}
     {i j : ℤ} {a : ZMod 2} :
     Finsupp.single (x, i, j) a ∈ H.knotInfinityAlexanderSubmodule A ↔ a = 0 ∨ j - i = A x := by
@@ -482,8 +521,8 @@ theorem single_mem_knotInfinityAlexanderSubmodule_iff {A : H.Generator → ℤ} 
   · simp [ha]
   · simp [mem_knotInfinityAlexanderSubmodule_iff, ha]
 
-/-- The shifts by `(a, a)`, in particular the action of `U` of Ozsváth and Szabó, preserve
-`CFK^∞`. -/
+/-- The shifts by $`(a, a)`, in particular the action of $`U` of Ozsváth and Szabó, preserve
+$`\mathit{CFK}^{\infty}`. -/
 @[simp]
 theorem knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff {a : ℤ} {A : H.Generator → ℤ}
     {c : H.Generator × ℤ × ℤ →₀ ZMod 2} :
@@ -495,8 +534,8 @@ theorem knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff {a : ℤ} {A : 
   rw [knotInfinityAlexanderSubmodule, knotInfinityShift_mem_supported_iff, hA]
 
 variable (H) in
-/-- The shift by `(a, a)` of `CFK^∞` for the Alexander grading `A`. The shift by `(1, 1)` is the
-action of `U` of Ozsváth and Szabó. -/
+/-- The shift by $`(a, a)` of $`\mathit{CFK}^{\infty}` for the Alexander grading {lean}`A`. The
+shift by $`(1, 1)` is the action of $`U` of Ozsváth and Szabó. -/
 noncomputable def knotInfinityAlexanderShift (A : H.Generator → ℤ) (a : ℤ) :
     H.knotInfinityAlexanderSubmodule A ≃ₗ[ZMod 2] H.knotInfinityAlexanderSubmodule A :=
   (H.knotInfinityShift a a).ofSubmodules _ _ <| by
@@ -504,8 +543,8 @@ noncomputable def knotInfinityAlexanderShift (A : H.Generator → ℤ) (a : ℤ)
     rw [Submodule.mem_map_equiv, knotInfinityShift_symm,
       knotInfinityShift_mem_knotInfinityAlexanderSubmodule_iff]
 
-/-- The shift by `(a, a)` of a chain of `CFK^∞` is its shift by `(a, a)` as a chain of the full
-infinity knot complex. -/
+/-- The shift by $`(a, a)` of a chain of $`\mathit{CFK}^{\infty}` is its shift by $`(a, a)` as a
+chain of the full infinity knot complex. -/
 @[simp]
 theorem coe_knotInfinityAlexanderShift_apply {A : H.Generator → ℤ} (a : ℤ)
     (c : H.knotInfinityAlexanderSubmodule A) :
@@ -513,19 +552,21 @@ theorem coe_knotInfinityAlexanderShift_apply {A : H.Generator → ℤ} (a : ℤ)
       H.knotInfinityShift a a c :=
   (rfl)
 
-/-- The shift by `(0, 0)` of `CFK^∞` is the identity. -/
+/-- The shift by $`(0, 0)` of $`\mathit{CFK}^{\infty}` is the identity. -/
 @[simp]
 theorem knotInfinityAlexanderShift_zero {A : H.Generator → ℤ} :
     H.knotInfinityAlexanderShift A 0 = LinearEquiv.refl (ZMod 2) _ :=
   LinearEquiv.ext fun c => Subtype.ext <| by simp
 
-/-- Shifting `CFK^∞` by `(a, a)` and then by `(a', a')` is shifting it by `(a + a', a + a')`. -/
+/-- Shifting $`\mathit{CFK}^{\infty}` by $`(a, a)` and then by $`(a', a')` is shifting it by
+$`(a + a', a + a')`. -/
 theorem knotInfinityAlexanderShift_add {A : H.Generator → ℤ} (a a' : ℤ) :
     H.knotInfinityAlexanderShift A (a + a') =
       (H.knotInfinityAlexanderShift A a).trans (H.knotInfinityAlexanderShift A a') :=
   LinearEquiv.ext fun c => Subtype.ext <| by simp [knotInfinityShift_add]
 
-/-- The inverse of the shift by `(a, a)` of `CFK^∞` is its shift by `(-a, -a)`. -/
+/-- The inverse of the shift by $`(a, a)` of $`\mathit{CFK}^{\infty}` is its shift by $`(-a, -a)`.
+-/
 @[simp]
 theorem knotInfinityAlexanderShift_symm {A : H.Generator → ℤ} (a : ℤ) :
     (H.knotInfinityAlexanderShift A a).symm = H.knotInfinityAlexanderShift A (-a) :=
@@ -538,9 +579,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint} {A : H.Generator → ℤ}
 
-/-- **The Alexander grading cuts out a subcomplex.** For an Alexander grading `A` of the
-generators, with `A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the infinity
-knot differential preserves the chains on the cells with `j - i = A(x)`. -/
+/-- *The Alexander grading cuts out a subcomplex.* For an Alexander grading {lean}`A` of the
+generators, with $`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from {lean}`x` to $`y`, the
+infinity knot differential preserves the chains on the cells with $`j - i = A(x)`. -/
 theorem knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w)) :
@@ -558,8 +599,8 @@ theorem knotInfinityAlexanderSubmodule_le_comap_knotInfinityDifferential
   dsimp only
   omega
 
-/-- The shifts by `(a, a)` of `CFK^∞`, in particular the action of `U`, commute with the infinity
-knot differential restricted to `CFK^∞`. -/
+/-- The shifts by $`(a, a)` of $`\mathit{CFK}^{\infty}`, in particular the action of $`U`, commute
+with the infinity knot differential restricted to $`\mathit{CFK}^{\infty}`. -/
 theorem knotInfinityAlexanderShift_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -577,20 +618,21 @@ end Alexander
 section Forget
 
 variable (H) in
-/-- Forgetting the second index: the `𝔽₂`-linear map sending the cell `[x, i, j]` to the chain
-`U ^ (-i) x` of `CF^∞`, with Laurent coefficients in `U = T 1`. -/
+/-- Forgetting the second index: the $`\mathbb{F}_2`-linear map sending the cell $`[x, i, j]` to the
+chain $`U^{-i} x` of $`\mathit{CF}^{\infty}`, with Laurent coefficients in $`U` =
+{lean}`(T 1 : (ZMod 2)[T;T⁻¹])`. -/
 noncomputable def knotInfinityForget :
     (H.Generator × ℤ × ℤ →₀ ZMod 2) →ₗ[ZMod 2] H.Generator →₀ (ZMod 2)[T;T⁻¹] :=
   Finsupp.linearCombination (ZMod 2) fun g => Finsupp.single g.1 (T (-g.2.1))
 
-/-- Forgetting the second index sends `a [x, i, j]` to `a U ^ (-i) x`. -/
+/-- Forgetting the second index sends $`a\,[x, i, j]` to $`a U^{-i} x`. -/
 @[simp]
 theorem knotInfinityForget_single (x : H.Generator) (i j : ℤ) (a : ZMod 2) :
     H.knotInfinityForget (Finsupp.single (x, i, j) a) = a • Finsupp.single x (T (-i)) :=
   Finsupp.linearCombination_single _ _ _
 
-/-- Forgetting the second index of a chain placed at the level `(i, j)` multiplies by `U ^ (-i)`
-the chain obtained by setting `V = 1`. -/
+/-- Forgetting the second index of a chain placed at the level $`(i, j)` multiplies by $`U^{-i}`
+the chain obtained by setting $`V = 1`. -/
 theorem knotInfinityForget_knotInfinityLift (i j : ℤ)
     (c : H.Generator →₀ MvPolynomial (Fin 2) (ZMod 2)) :
     H.knotInfinityForget (H.knotInfinityLift i j c) =
@@ -604,7 +646,7 @@ theorem knotInfinityForget_knotInfinityLift (i j : ℤ)
       ← T_add, neg_add_eq_sub]
   simpa [Function.comp_def] using LinearMap.congr_fun key c
 
-/-- Forgetting the second index turns the shift by `(a, b)` into multiplication by `U ^ a`. -/
+/-- Forgetting the second index turns the shift by $`(a, b)` into multiplication by $`U^a`. -/
 @[simp]
 theorem knotInfinityForget_knotInfinityShift (a b : ℤ) (c : H.Generator × ℤ × ℤ →₀ ZMod 2) :
     H.knotInfinityForget (H.knotInfinityShift a b c) =
@@ -622,9 +664,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **Forgetting the second index is a chain map** from `CFK^∞` to `CF^∞` of the diagram pointed
-at `w` alone: it intertwines the infinity knot differential with the infinity differential of
-that diagram. -/
+/-- *Forgetting the second index is a chain map* from $`\mathit{CFK}^{\infty}` to
+$`\mathit{CF}^{\infty}` of the diagram pointed at {lean}`w` alone: it intertwines the infinity knot
+differential with the infinity differential of that diagram. -/
 @[simp]
 theorem knotInfinityForget_knotInfinityDifferential (c : H.Generator × ℤ × ℤ →₀ ZMod 2) :
     H.knotInfinityForget (H.knotInfinityDifferential χ w z c) =
@@ -647,8 +689,9 @@ end Forget
 section AlexanderEquiv
 
 variable (H) in
-/-- The inverse of forgetting the second index on `CFK^∞` for an Alexander grading `A`: the
-`𝔽₂`-linear map sending the chain `U ^ k x` of `CF^∞` to the cell `[x, -k, A(x) - k]`. -/
+/-- The inverse of forgetting the second index on $`\mathit{CFK}^{\infty}` for an Alexander grading
+{lean}`A`: the $`\mathbb{F}_2`-linear map sending the chain $`U^k x` of $`\mathit{CF}^{\infty}` to
+the cell $`[x, -k, A(x) - k]`. -/
 noncomputable def knotInfinityAlexanderLift (A : H.Generator → ℤ) :
     (H.Generator →₀ (ZMod 2)[T;T⁻¹]) →ₗ[ZMod 2] H.Generator × ℤ × ℤ →₀ ZMod 2 :=
   Finsupp.lsum (ZMod 2) fun x => Finsupp.lmapDomain (ZMod 2) (ZMod 2)
@@ -656,7 +699,7 @@ noncomputable def knotInfinityAlexanderLift (A : H.Generator → ℤ) :
 
 variable {A : H.Generator → ℤ}
 
-/-- The inverse of forgetting the second index sends `a U ^ k x` to `a [x, -k, A(x) - k]`. -/
+/-- The inverse of forgetting the second index sends $`a U^k x` to $`a\,[x, -k, A(x) - k]`. -/
 -- Apply before `Finsupp.single_mul` expands the monomial into a pointwise product.
 @[simp↓]
 theorem knotInfinityAlexanderLift_single_C_mul_T (x : H.Generator) (k : ℤ) (a : ZMod 2) :
@@ -668,13 +711,13 @@ theorem knotInfinityAlexanderLift_single_C_mul_T (x : H.Generator) (k : ℤ) (a 
         AddMonoidAlgebra.coeff_single,
     Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
-/-- The inverse of forgetting the second index sends `U ^ k x` to `[x, -k, A(x) - k]`. -/
+/-- The inverse of forgetting the second index sends $`U^k x` to $`[x, -k, A(x) - k]`. -/
 @[simp]
 theorem knotInfinityAlexanderLift_single_T (x : H.Generator) (k : ℤ) :
     H.knotInfinityAlexanderLift A (Finsupp.single x (T k)) = Finsupp.single (x, -k, A x - k) 1 := by
   simpa only [map_one, one_mul] using H.knotInfinityAlexanderLift_single_C_mul_T (A := A) x k 1
 
-/-- The inverse of forgetting the second index takes its values in `CFK^∞`. -/
+/-- The inverse of forgetting the second index takes its values in $`\mathit{CFK}^{\infty}`. -/
 theorem knotInfinityAlexanderLift_mem (c : H.Generator →₀ (ZMod 2)[T;T⁻¹]) :
     H.knotInfinityAlexanderLift A c ∈ H.knotInfinityAlexanderSubmodule A := by
   induction c using Finsupp.induction_linear with
@@ -687,7 +730,8 @@ theorem knotInfinityAlexanderLift_mem (c : H.Generator →₀ (ZMod 2)[T;T⁻¹]
       rw [knotInfinityAlexanderLift_single_C_mul_T]
       exact Finsupp.single_mem_supported _ _ (by simp)
 
-/-- Forgetting the second index undoes `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift`. -/
+/-- Forgetting the second index undoes
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift`. -/
 @[simp]
 theorem knotInfinityForget_knotInfinityAlexanderLift (c : H.Generator →₀ (ZMod 2)[T;T⁻¹]) :
     H.knotInfinityForget (H.knotInfinityAlexanderLift A c) = c := by
@@ -696,8 +740,8 @@ theorem knotInfinityForget_knotInfinityAlexanderLift (c : H.Generator →₀ (ZM
   refine Finsupp.lhom_ext' fun x => AddMonoidAlgebra.lhom_ext' fun k => LinearMap.ext_ring ?_
   simp
 
-/-- On `CFK^∞`, `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift` undoes forgetting the
-second index. -/
+/-- On $`\mathit{CFK}^{\infty}`, {name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderLift`
+undoes forgetting the second index. -/
 theorem knotInfinityAlexanderLift_knotInfinityForget {c : H.Generator × ℤ × ℤ →₀ ZMod 2}
     (hc : c ∈ H.knotInfinityAlexanderSubmodule A) :
     H.knotInfinityAlexanderLift A (H.knotInfinityForget c) = c := by
@@ -714,9 +758,10 @@ theorem knotInfinityAlexanderLift_knotInfinityForget {c : H.Generator × ℤ × 
   | smul _ _ _ hc => rw [map_smul, map_smul, hc]
 
 variable (H) in
-/-- **`CFK^∞` is `CF^∞` of the ambient manifold.** For an Alexander grading `A`, forgetting the
-second index is a linear isomorphism from the chains of `CFK^∞` (those on the cells with
-`j - i = A(x)`) onto the chains of `CF^∞`, with inverse `U ^ k x ↦ [x, -k, A(x) - k]`. -/
+/-- *$`\mathit{CFK}^{\infty}` is $`\mathit{CF}^{\infty}` of the ambient manifold.* For an Alexander
+grading {lean}`A`, forgetting the second index is a linear isomorphism from the chains of
+$`\mathit{CFK}^{\infty}` (those on the cells with $`j - i = A(x)`) onto the chains of
+$`\mathit{CF}^{\infty}`, with inverse $`U^k x \mapsto [x, -k, A(x) - k]`. -/
 noncomputable def knotInfinityAlexanderEquiv (A : H.Generator → ℤ) :
     H.knotInfinityAlexanderSubmodule A ≃ₗ[ZMod 2] H.Generator →₀ (ZMod 2)[T;T⁻¹] where
   toFun c := H.knotInfinityForget c
@@ -737,8 +782,9 @@ theorem coe_knotInfinityAlexanderEquiv_symm_apply (c : H.Generator →₀ (ZMod 
       H.knotInfinityAlexanderLift A c :=
   (rfl)
 
-/-- **The action of `U`.** The isomorphism `TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv`
-turns the shift by `(a, a)` of `CFK^∞` into multiplication by `U ^ a` on `CF^∞`. -/
+/-- *The action of $`U`.* The isomorphism
+{name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv` turns the shift by $`(a, a)` of
+$`\mathit{CFK}^{\infty}` into multiplication by $`U^a` on $`\mathit{CF}^{\infty}`. -/
 theorem knotInfinityAlexanderEquiv_knotInfinityAlexanderShift (a : ℤ)
     (c : H.knotInfinityAlexanderSubmodule A) :
     H.knotInfinityAlexanderEquiv A (H.knotInfinityAlexanderShift A a c) =
@@ -749,11 +795,11 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 
 variable {χ : Region → ℤ} {w z : Basepoint}
 
-/-- **`CFK^∞` and `CF^∞` are isomorphic complexes.** For an Alexander grading `A` with
-`A(x) - A(y) = n_z(D) - n_w(D)` for every domain `D` from `x` to `y`, the isomorphism
-`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv` intertwines the infinity knot
-differential restricted to `CFK^∞` with the infinity differential of the diagram pointed at `w`
-alone. -/
+/-- *$`\mathit{CFK}^{\infty}` and $`\mathit{CF}^{\infty}` are isomorphic complexes.* For an
+Alexander grading {lean}`A` with $`A(x) - A(y) = n_z(D) - n_w(D)` for every domain $`D` from $`x` to
+$`y`, the isomorphism {name}`TauCeti.HeegaardRegionSystem.knotInfinityAlexanderEquiv` intertwines
+the infinity knot differential restricted to $`\mathit{CFK}^{\infty}` with the infinity differential
+of the diagram pointed at {lean}`w` alone. -/
 theorem knotInfinityAlexanderEquiv_restrict_knotInfinityDifferential
     (hA : ∀ {x y : H.Generator} {D : Region → ℤ}, H.IsDomainBetween x y D →
       A x - A y = D (H.basepoint z) - D (H.basepoint w))
@@ -764,10 +810,10 @@ theorem knotInfinityAlexanderEquiv_restrict_knotInfinityDifferential
         (H.knotInfinityAlexanderEquiv A c) := by
   simp [LinearMap.restrict_apply]
 
-/-- **`CF⁻` of the diagram pointed at `w` squares to zero when the knot differential does.**
-Forgetting the second index is onto `CF^∞` and intertwines the infinity knot differential with the
-infinity differential of the diagram pointed at `w`, whose restriction to `CF⁻` is the minus
-differential. -/
+/-- *$`\mathit{CF}^{-}` of the diagram pointed at {lean}`w` squares to zero when the knot
+differential does.* Forgetting the second index is onto $`\mathit{CF}^{\infty}` and intertwines the
+infinity knot differential with the infinity differential of the diagram pointed at {lean}`w`, whose
+restriction to $`\mathit{CF}^{-}` is the minus differential. -/
 theorem minusDifferential_withBasepoints_comp_self_eq_zero
     (hd : H.knotDifferential χ w z ∘ₗ H.knotDifferential χ w z = 0) :
     (H.withBasepoints fun _ : Unit => H.basepoint w).minusDifferential χ ∘ₗ

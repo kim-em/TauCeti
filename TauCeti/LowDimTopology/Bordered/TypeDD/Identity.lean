@@ -7,86 +7,95 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Chord
 public import TauCeti.LowDimTopology.Bordered.TypeDD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The identity type `DD` bimodule of a pointed matched circle
+# The identity type DD bimodule of a pointed matched circle
 
-The identity cobordism of the surface `F(Z)` of a pointed matched circle `Z` has a type `DD`
-bimodule `CFDD(𝕀_Z)` over the algebras `A(Z)` and `A(-Z)`. Lipshitz, Ozsváth and Thurston describe
-it combinatorially: it has one generator for each pair of complementary idempotents, `I(s)` on the
-side of `Z` and `I(sᶜ)` on the side of `-Z`, and the structure map
+The identity cobordism of the surface $`F(Z)` of a pointed matched circle $`Z` has a type DD
+bimodule $`\mathit{CFDD}(\mathbb{I}_Z)` over the algebras $`A(Z)` and $`A(-Z)`. Lipshitz, Ozsváth
+and Thurston describe it combinatorially: it has one generator for each pair of complementary
+idempotents, $`I(s)` on the side of $`Z` and $`I(s^c)` on the side of $`-Z`, and the structure map
 
-`δ¹ = ∑_ξ a(ξ) ⊗ a(-ξ)`,
+$`\delta^1 = \sum_{\xi} a(\xi) \otimes a(-\xi)`,
 
-summed over the chords `ξ` of `Z`, where `-ξ` is the same chord seen from the reversed circle. This
-file defines this type `DD` structure, and proves its structure equation, for any map `M : α → β`
-(`TauCeti.StrandsAlgebra.identityTypeDD`), over a ring of characteristic two. It is `CFDD(𝕀_Z)`
-when `M` is the matching of a pointed matched circle `Z`, every pair in `β` being matched to exactly
-two points; for other maps it is a degenerate structure of the same shape.
+summed over the chords $`\xi` of $`Z`, where $`-\xi` is the same chord seen from the reversed
+circle. This file defines this type DD structure, and proves its structure equation, for any map
+$`M : \alpha \to \beta` ({forward}`TauCeti.StrandsAlgebra.identityTypeDD`), over a ring of
+characteristic two. It is $`\mathit{CFDD}(\mathbb{I}_Z)` when $`M` is the matching of a pointed
+matched circle $`Z`, every pair in $`\beta` being matched to exactly two points; for other maps it
+is a degenerate structure of the same shape.
 
-Here `Z` is recorded, as in `TauCeti.StrandsAlgebra.matchedSubalgebra`, by a matching `M : α → β`
-of the points of a finite linear order `α` by the pairs `β`, and `A(Z)` is the algebra of the
-matching. The reversed circle `-Z` is the same matching read on the order dual `αᵒᵈ`, and a chord
-`ξ` from `i` up to `j` is the chord `-ξ` from `j` up to `i` of `αᵒᵈ`, the rotation `ξ.reverse`
-(`TauCeti.StrandDiagram.reverse_single`). The set `β` is the set of pairs, so the generators are the
-sets `s` of pairs, lying over the idempotents `I(s) ⊗ I(sᶜ)`
-(`TauCeti.StrandsAlgebra.complementIdem`), and the coefficient from `s` to `t` is the corner
+Here $`Z` is recorded, as in {name}`TauCeti.StrandsAlgebra.matchedSubalgebra`, by a matching
+$`M : \alpha \to \beta` of the points of a finite linear order $`\alpha` by the pairs $`\beta`, and
+$`A(Z)` is the algebra of the matching. The reversed circle $`-Z` is the same matching read on the
+order dual $`\alpha^{od}`, and a chord $`\xi` from $`i` up to $`j` is the chord $`-\xi` from $`j` up
+to $`i` of $`\alpha^{od}`, the rotation $`\operatorname{reverse}(\xi)`
+({name}`TauCeti.StrandDiagram.reverse_single`). The set $`\beta` is the set of pairs, so the
+generators are the sets $`s` of pairs, lying over the idempotents $`I(s) \otimes I(s^c)`
+({forward}`TauCeti.StrandsAlgebra.complementIdem`), and the coefficient from $`s` to $`t` is the
+corner
 
-`(I(s) ⊗ I(sᶜ)) (∑_ξ a(ξ) ⊗ a(-ξ)) (I(t) ⊗ I(tᶜ))`
+$`(I(s) \otimes I(s^c)) (\sum_{\xi} a(\xi) \otimes a(-\xi)) (I(t) \otimes I(t^c))`
 
-of the chord sum `TauCeti.StrandsAlgebra.chordSum`.
+of the chord sum {forward}`TauCeti.StrandsAlgebra.chordSum`.
 
-**The structure equation.** Each term `I(s) a(ξ) ⊗ I(sᶜ) a(-ξ)` ends at a complementary pair of
-idempotents again
-(`TauCeti.StrandsAlgebra.sum_complementIdem_mul_chordSum_mul_complementIdem`), so the
-equation `d δ + δ * δ = 0` reduces to the vanishing of
-`(I(s) ⊗ I(sᶜ)) (d Ω + Ω Ω)` for the chord sum `Ω`
-(`complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero`).
+*The structure equation.* Each term $`I(s) a(\xi) \otimes I(s^c) a(-\xi)` ends at a complementary
+pair of idempotents again
+({forward}`TauCeti.StrandsAlgebra.sum_complementIdem_mul_chordSum_mul_complementIdem`), so the
+equation $`d(\delta) + \delta \cdot \delta = 0` reduces to the vanishing of
+$`(I(s) \otimes I(s^c)) (d \Omega + \Omega \Omega)` for the chord sum $`\Omega`
+({forward (full := TauCeti.StrandsAlgebra.complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero)}`complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero`).
 Its terms cancel in pairs:
 
-* the differential of a chord `i ↦ j` resolves its crossings with the horizontal strands of the
-  idempotent, which gives the products `a(w ↦ j) a(i ↦ w)` over the points `w` between `i` and `j`
-  (`TauCeti.StrandsAlgebra.matchedSubalgebraIdem_mul_matchedDifferential_matchedChord`). On the
-  side of `-Z` the same two chords concatenate to `-(i ↦ j)`, so each of these terms of `d Ω` is a
-  term of `Ω Ω`, and likewise with the roles of `Z` and `-Z` exchanged;
-* any two other chords `ξ` and `η` give the same term of `Ω Ω` in either order: after the
-  complementary idempotents, both products are the diagram of the two chords with the remaining
-  horizontal strands, and one order is composable on both sides exactly when the other is. On each
-  side a product vanishes only for overlapping chords, `a < c < b < e`
-  (`TauCeti.StrandDiagram.composable_single_addHorizontal_iff`), and the overlap of `ξ` before `η`
-  on the side of `Z` is the overlap of `η` before `ξ` on the side of `-Z`.
+* the differential of a chord $`i \mapsto j` resolves its crossings with the horizontal strands of
+  the idempotent, which gives the products $`a(w \mapsto j) a(i \mapsto w)` over the points $`w`
+  between $`i` and $`j`
+  ({name}`TauCeti.StrandsAlgebra.matchedSubalgebraIdem_mul_matchedDifferential_matchedChord`). On
+  the side of $`-Z` the same two chords concatenate to $`-(i \mapsto j)`, so each of these terms of
+  $`d \Omega` is a term of $`\Omega \Omega`, and likewise with the roles of $`Z` and $`-Z`
+  exchanged;
+* any two other chords $`\xi` and $`\eta` give the same term of $`\Omega \Omega` in either order:
+  after the complementary idempotents, both products are the diagram of the two chords with the
+  remaining horizontal strands, and one order is composable on both sides exactly when the other is.
+  On each side a product vanishes only for overlapping chords, $`a < c < b < e`
+  ({name}`TauCeti.StrandDiagram.composable_single_addHorizontal_iff`), and the overlap of $`\xi`
+  before $`\eta` on the side of $`Z` is the overlap of $`\eta` before $`\xi` on the side of $`-Z`.
 
 Every term therefore appears twice, and the sum vanishes in characteristic two. That the
 idempotents of a generator are complementary matters for chords whose ends are matched: the
-differential of such a chord need not be a sum of products of shorter chords, but `I(s) a(ξ)` and
-`I(sᶜ) a(-ξ)` are then never both nonzero.
+differential of such a chord need not be a sum of products of shorter chords, but $`I(s) a(\xi)` and
+$`I(s^c) a(-\xi)` are then never both nonzero.
 
-The identity type `DD` bimodule of the torus algebra, over the summands with one strand, is
-constructed directly in `TauCeti.StrandsAlgebra.torusIdentityTypeDD`.
+The identity type DD bimodule of the torus algebra, over the summands with one strand, is
+constructed directly in
+{name (scope := "TauCeti.LowDimTopology.Bordered.Torus.TypeDD")}`TauCeti.StrandsAlgebra.torusIdentityTypeDD`.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.chordSum`: the chord sum `∑_ξ a(ξ) ⊗ a(-ξ)`.
-* `TauCeti.StrandsAlgebra.complementIdem`: the idempotent `I(s) ⊗ I(sᶜ)`.
-* `TauCeti.StrandsAlgebra.identityTypeDD`: the identity type `DD` bimodule.
+* {forward}`TauCeti.StrandsAlgebra.chordSum`: the chord sum $`\sum_{\xi} a(\xi) \otimes a(-\xi)`.
+* {forward}`TauCeti.StrandsAlgebra.complementIdem`: the idempotent $`I(s) \otimes I(s^c)`.
+* {forward}`TauCeti.StrandsAlgebra.identityTypeDD`: the identity type DD bimodule.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.sum_complementIdem_mul_chordSum_mul_complementIdem`: the chord sum
-  preserves complementary pairs of idempotents.
-* `complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero`:
-  `(I(s) ⊗ I(sᶜ)) (d Ω + Ω Ω) = 0`.
-* `TauCeti.StrandsAlgebra.identityTypeDD_coeff`: the coefficients of the identity type `DD`
+* {forward}`TauCeti.StrandsAlgebra.sum_complementIdem_mul_chordSum_mul_complementIdem`: the chord
+  sum preserves complementary pairs of idempotents.
+* {forward (full := TauCeti.StrandsAlgebra.complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero)}`complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero`:
+  $`(I(s) \otimes I(s^c)) (d \Omega + \Omega \Omega) = 0`.
+* {forward}`TauCeti.StrandsAlgebra.identityTypeDD_coeff`: the coefficients of the identity type DD
   bimodule are the corners of the chord sum.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598)
-  (the type `DD` bimodule of the identity cobordism, `δ¹ = ∑_ξ a(ξ) ⊗ a(-ξ)` over the
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598) (the type
+  DD bimodule of the identity cobordism, $`\delta^1 = \sum_{\xi} a(\xi) \otimes a(-\xi)` over the
   complementary idempotents).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1
   and §3.2 (the strands algebra, its differential and the algebra of a pointed matched circle).
 -/
 
@@ -113,12 +122,13 @@ variable (R : Type*) {α β : Type*} [CommSemiring R] [LinearOrder α] [Fintype 
 local notation "𝒟" => ungradedTensorDifferential (matchedDifferential R M)
   (matchedDifferential R (M ∘ ofDual))
 
-/-- **The chord sum** `∑_ξ a(ξ) ⊗ a(-ξ)` in `A(Z) ⊗ A(-Z)`, over the chords `ξ` from `i` up to
-`j`; the chord `-ξ` of the reversed circle runs from `j` up to `i` in `αᵒᵈ`. -/
+/-- *The chord sum* $`\sum_{\xi} a(\xi) \otimes a(-\xi)` in $`A(Z) \otimes A(-Z)`, over the chords
+$`\xi` from $`i` up to $`j`; the chord $`-\xi` of the reversed circle runs from $`j` up to $`i` in
+$`\alpha^{od}`. -/
 def chordSum : matchedSubalgebra R M ⊗[R] matchedSubalgebra R (M ∘ ofDual) :=
   ∑ i, ∑ j, matchedChord R M i j ⊗ₜ matchedChord R (M ∘ ofDual) (toDual j) (toDual i)
 
-/-- The idempotent `I(s) ⊗ I(sᶜ)` of a pair of complementary sets of pairs. -/
+/-- The idempotent $`I(s) \otimes I(s^c)` of a pair of complementary sets of pairs. -/
 def complementIdem (s : Finset β) :
     matchedSubalgebra R M ⊗[R] matchedSubalgebra R (M ∘ ofDual) :=
   matchedSubalgebraIdem R M s ⊗ₜ matchedSubalgebraIdem R (M ∘ ofDual) sᶜ
@@ -133,8 +143,8 @@ theorem complementIdem_def (s : Finset β) :
       matchedSubalgebraIdem R M s ⊗ₜ matchedSubalgebraIdem R (M ∘ ofDual) sᶜ :=
   (rfl)
 
-/-- The idempotents `I(s) ⊗ I(sᶜ)` are orthogonal: their product is `I(s) ⊗ I(sᶜ)` when `s = t`
-and zero otherwise. -/
+/-- The idempotents $`I(s) \otimes I(s^c)` are orthogonal: their product is $`I(s) \otimes I(s^c)`
+when $`s = t` and zero otherwise. -/
 theorem complementIdem_mul_complementIdem (s t : Finset β) :
     complementIdem R M s * complementIdem R M t = if s = t then complementIdem R M s else 0 := by
   rw [complementIdem_def, complementIdem_def, Algebra.TensorProduct.tmul_mul_tmul,
@@ -142,25 +152,25 @@ theorem complementIdem_mul_complementIdem (s t : Finset β) :
     matchedSubalgebraIdem_mul_matchedSubalgebraIdem]
   split_ifs <;> simp_all
 
-/-- The idempotent `I(s) ⊗ I(sᶜ)` is idempotent. -/
+/-- The idempotent $`I(s) \otimes I(s^c)` is idempotent. -/
 @[simp]
 theorem complementIdem_mul_self (s : Finset β) :
     complementIdem R M s * complementIdem R M s = complementIdem R M s := by
   rw [complementIdem_mul_complementIdem, ite_eq_left rfl]
 
-/-- The corner `(I(s) P) ⊗ (I(sᶜ) Q)` of an elementary tensor `P ⊗ Q`. -/
+/-- The corner $`(I(s) P) \otimes (I(s^c) Q)` of an elementary tensor $`P \otimes Q`. -/
 private def cornerTensor (s : Finset β) (P : matchedSubalgebra R M)
     (Q : matchedSubalgebra R (M ∘ ofDual)) :
     matchedSubalgebra R M ⊗[R] matchedSubalgebra R (M ∘ ofDual) :=
   (matchedSubalgebraIdem R M s * P) ⊗ₜ (matchedSubalgebraIdem R (M ∘ ofDual) sᶜ * Q)
 
-/-- `I(s) ⊗ I(sᶜ)` times an elementary tensor `P ⊗ Q` is its corner. -/
+/-- $`I(s) \otimes I(s^c)` times an elementary tensor $`P \otimes Q` is its corner. -/
 private theorem complementIdem_mul_tmul_eq_cornerTensor (s : Finset β) (P : matchedSubalgebra R M)
     (Q : matchedSubalgebra R (M ∘ ofDual)) :
     complementIdem R M s * (P ⊗ₜ Q) = cornerTensor R M s P Q := by
   rw [complementIdem_def, cornerTensor, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- The terms of `(I(s) ⊗ I(sᶜ)) ∑_ξ a(ξ) ⊗ a(-ξ)`. -/
+/-- The terms of $`(I(s) \otimes I(s^c)) \sum_{\xi} a(\xi) \otimes a(-\xi)`. -/
 theorem complementIdem_mul_chordSum (s : Finset β) :
     complementIdem R M s * chordSum R M =
       ∑ i, ∑ j, (matchedSubalgebraIdem R M s * matchedChord R M i j) ⊗ₜ
@@ -169,8 +179,8 @@ theorem complementIdem_mul_chordSum (s : Finset β) :
   simp only [chordSum, mul_sum, complementIdem_mul_tmul_eq_cornerTensor, cornerTensor]
 
 variable {R M} in
-/-- A term of `(I(s) ⊗ I(sᶜ)) ∑_ξ a(ξ) ⊗ a(-ξ)` vanishes unless the chord starts at a pair of `s`
-and ends at a pair of `sᶜ`. -/
+/-- A term of $`(I(s) \otimes I(s^c)) \sum_{\xi} a(\xi) \otimes a(-\xi)` vanishes unless the chord
+starts at a pair of {lean}`s` and ends at a pair of $`s^c`. -/
 private theorem mul_tmul_mul_eq_zero {s : Finset β} {i j : α} (h : ¬(i < j ∧ M i ∈ s ∧ M j ∉ s)) :
     (matchedSubalgebraIdem R M s * matchedChord R M i j) ⊗ₜ[R]
         (matchedSubalgebraIdem R (M ∘ ofDual) sᶜ *
@@ -184,8 +194,9 @@ private theorem mul_tmul_mul_eq_zero {s : Finset β} {i j : α} (h : ¬(i < j �
         TensorProduct.zero_tmul]
   · rw [matchedChord_of_not_lt hij, mul_zero, TensorProduct.zero_tmul]
 
-/-- **Each term of `(I(s) ⊗ I(sᶜ)) ∑_ξ a(ξ) ⊗ a(-ξ)` ends at a complementary pair of idempotents**:
-those of `s` with the pair of `i` replaced by that of `j`, and of its complement. -/
+/-- *Each term of $`(I(s) \otimes I(s^c)) \sum_{\xi} a(\xi) \otimes a(-\xi)` ends at a complementary
+pair of idempotents*: those of {lean}`s` with the pair of {lean}`i` replaced by that of {lean}`j`,
+and of its complement. -/
 private theorem sum_mul_tmul_mul_mul_complementIdem (s : Finset β) (i j : α) :
     ∑ t, (matchedSubalgebraIdem R M s * matchedChord R M i j) ⊗ₜ[R]
         (matchedSubalgebraIdem R (M ∘ ofDual) sᶜ *
@@ -212,9 +223,9 @@ private theorem sum_mul_tmul_mul_mul_complementIdem (s : Finset β) (i j : α) :
   rw [sum_eq_single o (fun t _ ht ↦ by simp [Ne.symm ht]) (by simp)]
   simp [o]
 
-/-- **The chord sum preserves complementary idempotents**: after `I(s) ⊗ I(sᶜ)`, each term of
-`∑_ξ a(ξ) ⊗ a(-ξ)` ends at a complementary pair `I(t) ⊗ I(tᶜ)`, the pair `t` being that of `s` with
-the pair of the start of the chord replaced by that of its end. -/
+/-- *The chord sum preserves complementary idempotents*: after $`I(s) \otimes I(s^c)`, each term of
+$`\sum_{\xi} a(\xi) \otimes a(-\xi)` ends at a complementary pair $`I(t) \otimes I(t^c)`, the pair
+$`t` being that of {lean}`s` with the pair of the start of the chord replaced by that of its end. -/
 theorem sum_complementIdem_mul_chordSum_mul_complementIdem (s : Finset β) :
     ∑ t, complementIdem R M s * chordSum R M * complementIdem R M t =
       complementIdem R M s * chordSum R M := by
@@ -224,7 +235,7 @@ theorem sum_complementIdem_mul_chordSum_mul_complementIdem (s : Finset β) :
   rw [sum_comm]
   exact sum_congr rfl fun j _ ↦ sum_mul_tmul_mul_mul_complementIdem R M s i j
 
-/-- The differential of `a(i ↦ j)` in the corner. -/
+/-- The differential of $`a(i \mapsto j)` in the corner. -/
 private theorem cornerTensor_matchedDifferential [CharP R 2] (s : Finset β) (i j : α) :
     cornerTensor R M s (matchedDifferential R M (matchedChord R M i j))
         (matchedChord R (M ∘ ofDual) (toDual j) (toDual i)) =
@@ -239,7 +250,7 @@ private theorem cornerTensor_matchedDifferential [CharP R 2] (s : Finset β) (i 
   · rw [matchedSubalgebraIdem_mul_matchedDifferential_matchedChord hc, TensorProduct.sum_tmul]
     simp only [mul_assoc]
 
-/-- The differential of `a(-(i ↦ j))` in the corner. -/
+/-- The differential of $`a(-(i \mapsto j))` in the corner. -/
 private theorem cornerTensor_matchedDifferential_dual [CharP R 2] (s : Finset β) (i j : α) :
     cornerTensor R M s (matchedChord R M i j)
         (matchedDifferential R (M ∘ ofDual) (matchedChord R (M ∘ ofDual) (toDual j) (toDual i))) =
@@ -255,7 +266,7 @@ private theorem cornerTensor_matchedDifferential_dual [CharP R 2] (s : Finset β
       ← Equiv.sum_comp toDual, TensorProduct.tmul_sum]
     simp only [mul_assoc]
 
-/-- **Abutting chords on the side of `Z` against the differential on the side of `-Z`.** -/
+/-- *Abutting chords on the side of $`Z` against the differential on the side of $`-Z`.* -/
 private theorem cornerTensor_mul_mul (s : Finset β) (i w j : α) :
     cornerTensor R M s (matchedChord R M i w * matchedChord R M w j)
         (matchedChord R (M ∘ ofDual) (toDual w) (toDual i) *
@@ -275,7 +286,7 @@ private theorem cornerTensor_mul_mul (s : Finset β) (i w j : α) :
   · simp [matchedChord_mul_matchedChord_eq_zero (M := M ∘ ofDual) (i := toDual w) (j := toDual i)
       (i' := toDual j) (j' := toDual w) (by simpa [and_comm] using hlt)]
 
-/-- **Abutting chords on the side of `-Z` against the differential on the side of `Z`.** -/
+/-- *Abutting chords on the side of $`-Z` against the differential on the side of $`Z`.* -/
 private theorem cornerTensor_mul_mul_dual (s : Finset β) (i w j : α) :
     cornerTensor R M s (matchedChord R M w j * matchedChord R M i w)
         (matchedChord R (M ∘ ofDual) (toDual j) (toDual w) *
@@ -358,7 +369,7 @@ private theorem cornerTensor_mul_comm_of_ne (s : Finset β) {i j i' j' : α} (h 
   · rw [single_addHorizontal_trans_comm (α := αᵒᵈ) hne.2.1 hne.2.2.2 hne.2.2.1 hne.1,
       erase_right_comm]
 
-/-- **Chords which neither abut nor follow each other commute in the corner.** -/
+/-- *Chords which neither abut nor follow each other commute in the corner.* -/
 private theorem cornerTensor_mul_comm (s : Finset β) {i j i' j' : α} (hji : j ≠ i')
     (hij : j' ≠ i) :
     cornerTensor R M s (matchedChord R M i j * matchedChord R M i' j')
@@ -401,7 +412,7 @@ private theorem cornerTensor_mul_self (s : Finset β) (i j : α) :
   rw [cornerTensor, ← mul_assoc, matchedSubalgebraIdem_mul_matchedChord_mul_matchedChord_eq_zero,
     TensorProduct.zero_tmul]
 
-/-- **The pairs of chords which neither abut nor follow each other cancel in pairs.** -/
+/-- *The pairs of chords which neither abut nor follow each other cancel in pairs.* -/
 private theorem sum_cornerTensor_of_ne [CharP R 2] (s : Finset β) :
     ∑ i, ∑ j, ∑ i', ∑ j', (if j ≠ i' ∧ j' ≠ i then
       cornerTensor R M s (matchedChord R M i j * matchedChord R M i' j')
@@ -448,10 +459,11 @@ private theorem cornerTensor_mul_eq (s : Finset β) (i j i' j' : α) :
     · simp [h₁, h₂]
     · simp [h₁, h₂, Ne.symm h₁]
 
-/-- **The chord sum squares to its differential at complementary idempotents.** For the chord sum
-`Ω = ∑_ξ a(ξ) ⊗ a(-ξ)`, the element `(I(s) ⊗ I(sᶜ)) (d Ω + Ω Ω)` vanishes: the differential of a
-chord on one side is the concatenation of two abutting chords on the other, and any two other
-chords give the same term of `Ω Ω` in either order. -/
+/-- *The chord sum squares to its differential at complementary idempotents.* For the chord sum
+$`\Omega = \sum_{\xi} a(\xi) \otimes a(-\xi)`, the element
+$`(I(s) \otimes I(s^c)) (d \Omega + \Omega \Omega)` vanishes: the differential of a chord on one
+side is the concatenation of two abutting chords on the other, and any two other chords give the
+same term of $`\Omega \Omega` in either order. -/
 theorem complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero
     [CharP R 2] (s : Finset β) :
     complementIdem R M s * (𝒟 (chordSum R M) + chordSum R M * chordSum R M) =
@@ -490,7 +502,7 @@ theorem complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_
   rw [mul_add, hD, hΩ, add_comm S₂ S₁]
   exact add_self_eq_zero_of_charTwo R _
 
-/-- The idempotents `I(s) ⊗ I(sᶜ)` are cycles. -/
+/-- The idempotents $`I(s) \otimes I(s^c)` are cycles. -/
 @[simp]
 theorem ungradedTensorDifferential_complementIdem (s : Finset β) :
     𝒟 (complementIdem R M s) = 0 :=
@@ -508,7 +520,7 @@ variable (R : Type*) {α β : Type*} [CommRing R] [LinearOrder α] [Fintype α] 
 local notation "𝒟" => ungradedTensorDifferential (matchedDifferential R M)
   (matchedDifferential R (M ∘ ofDual))
 
-/-- The structure equation of the identity type `DD` bimodule. -/
+/-- The structure equation of the identity type DD bimodule. -/
 private theorem identity_structure [CharP R 2] :
     (Matrix.of fun s t ↦ complementIdem R M s * chordSum R M * complementIdem R M t).map 𝒟 +
       (Matrix.of fun s t ↦ complementIdem R M s * chordSum R M * complementIdem R M t) *
@@ -533,11 +545,12 @@ private theorem identity_structure [CharP R 2] :
     complementIdem_mul_ungradedTensorDifferential_chordSum_add_chordSum_mul_chordSum_eq_zero,
     zero_mul]
 
-/-- **The identity type `DD` bimodule** of `M`, over `A(Z)` and `A(-Z)`: it is `CFDD(𝕀_Z)` when `M`
-is the matching of a pointed matched circle `Z`, each pair in `β` matched to exactly two points.
-Its generators are the sets `s` of pairs, lying over the idempotents `I(s) ⊗ I(sᶜ)`, and its
-coefficient from `s` to `t` is the corner `(I(s) ⊗ I(sᶜ)) (∑_ξ a(ξ) ⊗ a(-ξ)) (I(t) ⊗ I(tᶜ))` of
-the chord sum. -/
+/-- *The identity type DD bimodule* of {lean}`M`, over $`A(Z)` and $`A(-Z)`: it is
+$`\mathit{CFDD}(\mathbb{I}_Z)` when {lean}`M` is the matching of a pointed matched circle $`Z`, each
+pair in {lean}`β` matched to exactly two points. Its generators are the sets $`s` of pairs, lying
+over the idempotents $`I(s) \otimes I(s^c)`, and its coefficient from $`s` to $`t` is the corner
+$`(I(s) \otimes I(s^c)) (\sum_{\xi} a(\xi) \otimes a(-\xi)) (I(t) \otimes I(t^c))` of the chord sum.
+-/
 def identityTypeDD [CharP R 2] :
     TypeDDStructure (matchedDifferential R M) (matchedDifferential R (M ∘ ofDual))
       (matchedSubalgebraIdem R M) (matchedSubalgebraIdem R (M ∘ ofDual)) (Finset β) where
@@ -551,13 +564,14 @@ def identityTypeDD [CharP R 2] :
     exact congrArg (_ * ·) (complementIdem_mul_self R M t)
   map_coeff_add_coeff_mul_coeff := identity_structure R M
 
-/-- The generator `s` of the identity type `DD` bimodule lies over `I(s) ⊗ I(sᶜ)`. -/
+/-- The generator {lean}`s` of the identity type DD bimodule lies over $`I(s) \otimes I(s^c)`. -/
 @[simp]
 theorem identityTypeDD_idem [CharP R 2] (s : Finset β) : (identityTypeDD R M).idem s = (s, sᶜ) :=
   (rfl)
 
-/-- **The coefficients of the identity type `DD` bimodule** are the corners
-`(I(s) ⊗ I(sᶜ)) (∑_ξ a(ξ) ⊗ a(-ξ)) (I(t) ⊗ I(tᶜ))` of the chord sum. -/
+/-- *The coefficients of the identity type DD bimodule* are the corners
+$`(I(s) \otimes I(s^c)) (\sum_{\xi} a(\xi) \otimes a(-\xi)) (I(t) \otimes I(t^c))` of the chord sum.
+-/
 @[simp]
 theorem identityTypeDD_coeff [CharP R 2] (s t : Finset β) :
     (identityTypeDD R M).coeff s t =

@@ -8,26 +8,30 @@ module
 public import TauCeti.Logic.Propositional.Resolution.Basic
 import TauCeti.Logic.Propositional.Compactness
 import TauCeti.Logic.Propositional.DavisPutnam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolution completeness and subsumption
 
-To derive a subclause of a non-tautological consequence `C`, eliminate just the variables
-outside `C`. An assignment falsifying `C` must falsify some remaining clause. That clause
-is contained in `C`, since on each remaining variable there is just one false literal.
+To derive a subclause of a non-tautological consequence $`C`, eliminate just the variables
+outside $`C`. An assignment falsifying $`C` must falsify some remaining clause. That clause
+is contained in $`C`, since on each remaining variable there is just one false literal.
 Tracing it back through the eliminations gives a derivation without tautologies. Compactness
 reduces the argument for arbitrary clause sets to the finite case.
 
 ## Main results
 
-* `TauCeti.Propositional.exists_derivable_subset_of_entails` is the subsumption theorem.
-* `TauCeti.Propositional.not_satisfiable_iff_derivable_empty` gives refutational completeness.
-* `TauCeti.Propositional.exists_isDerivation_of_not_satisfiable` gives a refutation without
+* {forward}`TauCeti.Propositional.exists_derivable_subset_of_entails` is the subsumption theorem.
+* {forward}`TauCeti.Propositional.not_satisfiable_iff_derivable_empty` gives refutational
+  completeness.
+* {forward}`TauCeti.Propositional.exists_isDerivation_of_not_satisfiable` gives a refutation without
   tautologies, even among its premises.
 
 ## References
 
-* J. A. Robinson, *A machine-oriented logic based on the resolution principle*, J. ACM **12**
+* J. A. Robinson, _A machine-oriented logic based on the resolution principle_, J. ACM *12*
   (1965), 23–41, for resolution completeness.
 * R. C. T. Lee, *A completeness theorem and a computer program for finding theorems derivable
   from given axioms*, PhD thesis (1967), for subsumption.
@@ -89,8 +93,8 @@ private theorem exists_subset_of_entails_finset {F : CNF V} (h : Entails F C)
         exact (satisfies_update_iff_of_notMem_vars hvC).1 (h.satisfies hb)
       exact ih _ (CNF.card_vars_eliminate_lt hv) h' fun _ hD ↦ lift_eliminate hF hD
 
-/-- **Subsumption without tautologies.** If `S` entails a non-tautological clause `C`, a
-subclause of `C` has a resolution derivation from the non-tautological clauses of `S` in
+/-- *Subsumption without tautologies.* If {lean}`S` entails a non-tautological clause {lean}`C`, a
+subclause of {lean}`C` has a resolution derivation from the non-tautological clauses of {lean}`S` in
 which every intermediate clause is non-tautological. -/
 theorem exists_isDerivation_subset_of_entails (h : Entails S C) (hnt : ¬ C.IsTautology) :
     ∃ D ⊆ C, ∃ L, IsDerivation {E ∈ S | ¬ E.IsTautology} L ∧ D ∈ L ∧
@@ -99,8 +103,8 @@ theorem exists_isDerivation_subset_of_entails (h : Entails S C) (hnt : ¬ C.IsTa
   refine exists_subset_of_entails_finset hF hnt fun D hD hn ↦ ?_
   exact ⟨[D], .cons_of_mem ⟨hFS hD, hn⟩ .nil, by simp, by simpa⟩
 
-/-- **Lee's subsumption theorem.** A non-tautological consequence of `S` contains a clause
-derivable from `S` by resolution. -/
+/-- *Lee's subsumption theorem.* A non-tautological consequence of {lean}`S` contains a clause
+derivable from {lean}`S` by resolution. -/
 theorem exists_derivable_subset_of_entails (h : Entails S C) (hnt : ¬ C.IsTautology) :
     ∃ D ⊆ C, Derivable S D := by
   obtain ⟨D, hD, L, hL, hm, -⟩ := exists_isDerivation_subset_of_entails h hnt
@@ -113,7 +117,7 @@ theorem exists_isDerivation_of_not_satisfiable (h : ¬ Satisfiable S) :
   simpa using exists_isDerivation_subset_of_entails
     (not_satisfiable_iff_entails_empty.1 h) Clause.not_isTautology_empty
 
-/-- **Refutational completeness of resolution.** A clause set is unsatisfiable exactly when
+/-- *Refutational completeness of resolution.* A clause set is unsatisfiable exactly when
 it derives the empty clause. -/
 theorem not_satisfiable_iff_derivable_empty : ¬ Satisfiable S ↔ Derivable S ∅ := by
   refine ⟨fun h ↦ ?_, not_satisfiable_of_derivable_empty⟩

@@ -9,65 +9,73 @@ public import TauCeti.LowDimTopology.DehnSurgery.Uniqueness
 public import TauCeti.LowDimTopology.Heegaard.LensSpace.Splitting
 public import TauCeti.LowDimTopology.SolidTorusNeighborhood.Unknot
 import Mathlib.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lens spaces as surgeries on the unknot
 
-For coprime integers `p > 0` and `q`, the `p / q`-surgery on the unknot in `S³` is a lens space
-(Rolfsen, *Knots and Links*, Chapter 9): the exterior of the unknot is a solid torus, and gluing a
-second solid torus to it so that the meridian of the second goes to the `(p, q)` curve gives the
-union of two solid tori glued along their boundary tori by an element of `SL₂(ℤ)`. This file
-realizes that filling inside the lens space `L(p; ℓ₀, ℓ₁)` with `ℓ₁ = -q ℓ₀` modulo `p`, as a
-`TauCeti.DehnFilling` of the exterior of the unknot along the slope of value `p / q` for the
-framing of the standard solid torus neighbourhood `TauCeti.unknotSolidTorus`, which is the
-preferred framing (`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`). For `ℓ = ![1, q]`,
-the lens space `L(p, q)` is thus the `-p / q`-surgery on the unknot. Rolfsen's Section 9G,
-Example 1 uses the opposite sign: `p / q` gives `L(p, q)`. The orientation convention accounts
-for this difference; as unoriented spaces, `L(p, q)` and `L(p, -q)` are homeomorphic.
+For coprime integers $`p > 0` and $`q`, the $`p / q`-surgery on the unknot in $`S^3` is a lens space
+(Rolfsen, _Knots and Links_, Chapter 9): the exterior of the unknot is a solid torus, and gluing a
+second solid torus to it so that the meridian of the second goes to the $`(p, q)` curve gives the
+union of two solid tori glued along their boundary tori by an element of
+$`\operatorname{SL}_2(\mathbb{Z})`. This file realizes that filling inside the lens space
+$`L(p; \mathcal{l}_0, \mathcal{l}_1)` with $`\mathcal{l}_1 = -q \mathcal{l}_0` modulo $`p`, as a
+{name}`TauCeti.DehnFilling` of the exterior of the unknot along the slope of value $`p / q` for the
+framing of the standard solid torus neighbourhood {name}`TauCeti.unknotSolidTorus`, which is the
+preferred framing
+({name (scope := "TauCeti.LowDimTopology.DehnSurgery.Unknot")}`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`).
+For {forward_lean}`ℓ = ![1, q]`, the lens space $`L(p, q)` is thus the $`-p / q`-surgery on the
+unknot. Rolfsen's Section 9G, Example 1 uses the opposite sign: $`p / q` gives $`L(p, q)`. The
+orientation convention accounts for this difference; as unoriented spaces, $`L(p, q)` and
+$`L(p, -q)` are homeomorphic.
 
-The two solid tori are the pieces `‖x 0‖ ≤ ‖x 1‖` and `‖x 1‖ ≤ ‖x 0‖` of the genus-one Heegaard
-splitting of the lens space (`TauCeti.LensSpace.heegaardSplitting`). A point `(u, w)` of
-`D² × S¹` gives the unit vector of `ℂ²` with coordinates proportional to `u w ^ e` and `w` (in the
-two coordinates of the piece), and the rotations of the lens space act on these points through
-`w ↦ ζ w`, `ζ ^ p = 1`, as soon as `e ℓⱼ = ℓᵢ` modulo `p`. So the image in the lens space depends
-only on `(u, w ^ p)`, and this defines an embedding of the solid torus onto the piece. With
-`s p + t q = 1`, the filling solid torus is the piece `‖x 0‖ ≤ ‖x 1‖` with `e = -t`, and the knot
-exterior, through `TauCeti.unknotExteriorHomeomorph`, is the piece `‖x 1‖ ≤ ‖x 0‖` with `e = -q`.
-On the common boundary torus these coordinates differ by the gluing
-`(a, b) ↦ (a ^ p b ^ (-t), a ^ q b ^ s)`, of determinant `s p + t q = 1`, which carries the
-meridian `(a, 1)` of the filling solid torus to the `(p, q)` curve of the boundary torus of the
-exterior.
+The two solid tori are the pieces $`\|x 0\| \le \|x 1\|` and $`\|x 1\| \le \|x 0\|` of the genus-one
+Heegaard splitting of the lens space ({name}`TauCeti.LensSpace.heegaardSplitting`). A point
+$`(u, w)` of $`D^2 \times S^1` gives the unit vector of $`\mathbb{C}^2` with coordinates
+proportional to $`u w^e` and $`w` (in the two coordinates of the piece), and the rotations of the
+lens space act on these points through $`w \mapsto \zeta w`, $`\zeta^p = 1`, as soon as
+$`e \mathcal{l}_j = \mathcal{l}_i` modulo $`p`. So the image in the lens space depends only on
+$`(u, w^p)`, and this defines an embedding of the solid torus onto the piece. With $`s p + t q = 1`,
+the filling solid torus is the piece $`\|x 0\| \le \|x 1\|` with $`e = -t`, and the knot exterior,
+through {name}`TauCeti.unknotExteriorHomeomorph`, is the piece $`\|x 1\| \le \|x 0\|` with
+$`e = -q`. On the common boundary torus these coordinates differ by the gluing
+$`(a, b) \mapsto (a^p b^{-t}, a^q b^s)`, of determinant $`s p + t q = 1`, which carries the meridian
+$`(a, 1)` of the filling solid torus to the $`(p, q)` curve of the boundary torus of the exterior.
 
-This gluing is induced by the matrix `[[p, -t], [q, s]]`
-(`TauCeti.exists_torusHomeomorph_eq_torusGluing`), so the uniqueness of Dehn fillings with gluings
-isotopic to matrix gluings (`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`)
-shows that every filling along the slope `p / q` whose gluing is isotopic to a matrix gluing is
-homeomorphic to this lens space. As for
-the `∞`- and `0`-surgeries, the one input not formalized is that every homeomorphism of the torus
-is isotopic to one induced by a matrix.
+This gluing is induced by the matrix $`[[p, -t], [q, s]]`
+({name}`TauCeti.exists_torusHomeomorph_eq_torusGluing`), so the uniqueness of Dehn fillings with
+gluings isotopic to matrix gluings
+({name}`TauCeti.DehnFilling.exists_homeomorph_of_isotopic_torusHomeomorph`) shows that every filling
+along the slope $`p / q` whose gluing is isotopic to a matrix gluing is homeomorphic to this lens
+space. As for the $`\infty`- and $`0`-surgeries, the one input not formalized is that every
+homeomorphism of the torus is isotopic to one induced by a matrix.
 
 ## Main definitions
 
-* `TauCeti.unknotLensSpaceDehnFilling`: the lens space `L(p; ℓ₀, ℓ₁)`, with `ℓ₁ = -q ℓ₀`, as the
-  Dehn filling of the exterior of the unknot along the slope `p / q`.
+* {forward}`TauCeti.unknotLensSpaceDehnFilling`: the lens space
+  $`L(p; \mathcal{l}_0, \mathcal{l}_1)`, with $`\mathcal{l}_1 = -q \mathcal{l}_0`, as the Dehn
+  filling of the exterior of the unknot along the slope $`p / q`.
 
 ## Main results
 
-* `TauCeti.unknotLensSpaceDehnFilling_gluing`,
-  `TauCeti.unknotLensSpaceDehnFilling_gluing_apply`: the gluing of the boundary tori.
-* `TauCeti.unknotLensSpaceDehnFilling_solidTorusEmbedding_apply`,
-  `TauCeti.unknotLensSpaceDehnFilling_exteriorEmbedding_apply`: values of the embeddings on the
-  power-map cover of the solid torus.
-* `TauCeti.range_unknotLensSpaceDehnFilling_solidTorusEmbedding`,
-  `TauCeti.range_unknotLensSpaceDehnFilling_exteriorEmbedding`: the filling solid torus and the
-  knot exterior are the two handlebodies of the genus-one Heegaard splitting of the lens space.
-* `TauCeti.DehnFilling.nonempty_homeomorph_lensSpace_of_unknot_slopeValue`: every filling of the
-  exterior of the unknot along the slope `p / q` whose gluing is isotopic to a matrix gluing is
-  homeomorphic to the lens space `L(p; ℓ₀, ℓ₁)`, `ℓ₁ = -q ℓ₀`.
+* {forward}`TauCeti.unknotLensSpaceDehnFilling_gluing`,
+  {forward}`TauCeti.unknotLensSpaceDehnFilling_gluing_apply`: the gluing of the boundary tori.
+* {forward}`TauCeti.unknotLensSpaceDehnFilling_solidTorusEmbedding_apply`,
+  {forward}`TauCeti.unknotLensSpaceDehnFilling_exteriorEmbedding_apply`: values of the embeddings on
+  the power-map cover of the solid torus.
+* {forward}`TauCeti.range_unknotLensSpaceDehnFilling_solidTorusEmbedding`,
+  {forward}`TauCeti.range_unknotLensSpaceDehnFilling_exteriorEmbedding`: the filling solid torus and
+  the knot exterior are the two handlebodies of the genus-one Heegaard splitting of the lens space.
+* {forward}`TauCeti.DehnFilling.nonempty_homeomorph_lensSpace_of_unknot_slopeValue`: every filling
+  of the exterior of the unknot along the slope $`p / q` whose gluing is isotopic to a matrix gluing
+  is homeomorphic to the lens space $`L(p; \mathcal{l}_0, \mathcal{l}_1)`,
+  $`\mathcal{l}_1 = -q \mathcal{l}_0`.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, Sections 9B and 9G
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, Sections 9B and 9G
   (lens spaces as unions of two solid tori, and as surgeries on the unknot).
 -/
 
@@ -79,15 +87,15 @@ open Metric Set Topology Function
 
 namespace TauCeti
 
-/-! ### `p / q`-surgery on the unknot -/
+/-! ### $`p / q`-surgery on the unknot -/
 
 section Surgery
 
 variable (p : ℕ) [NeZero p] (ℓ : Fin 2 → (ZMod p)ˣ) {q s t : ℤ}
 
 omit [NeZero p] in
-/-- The exponent `-t` for the filling solid torus `‖x 0‖ ≤ ‖x 1‖`: since `t q ≡ 1` modulo `p`,
-`-t ℓ₁ = t q ℓ₀ = ℓ₀`. -/
+/-- The exponent $`-t` for the filling solid torus $`\|x 0\| \le \|x 1\|`: since $`t q \equiv 1`
+modulo {lean}`p`, $`-t \mathcal{l}_1 = t q \mathcal{l}_0 = \mathcal{l}_0`. -/
 private theorem exponent_left (hst : s * p + t * q = 1) (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
     ((-t : ℤ) : ZMod p) * ℓ 1 = ℓ 0 := by
   have h := congrArg (Int.cast : ℤ → ZMod p) hst
@@ -97,7 +105,7 @@ private theorem exponent_left (hst : s * p + t * q = 1) (hℓ : (ℓ 1 : ZMod p)
   linear_combination (ℓ 0 : ZMod p) * h
 
 omit [NeZero p] in
-/-- The exponent `-q` for the knot exterior `‖x 1‖ ≤ ‖x 0‖`. -/
+/-- The exponent $`-q` for the knot exterior $`\|x 1\| \le \|x 0\|`. -/
 private theorem exponent_right (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
     ((-q : ℤ) : ZMod p) * ℓ 0 = ℓ 1 := by
   rw [hℓ]
@@ -146,14 +154,16 @@ private theorem lensSpace_boundary_gluing (hst : s * p + t * q = 1)
       Circle.norm_coe]
     rw [← Circle.coe_mul, hc]
 
-/-- **`p / q`-surgery on the unknot is a lens space.** For `s p + t q = 1` and `ℓ₁ = -q ℓ₀` modulo
-`p`, the lens space `L(p; ℓ₀, ℓ₁)` is the Dehn filling of the exterior of the unknot along the slope
-of value `p / q` in the framing of `TauCeti.unknotSolidTorus`, which is the preferred framing
-(`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`). The filling solid torus is the
-handlebody `‖x 0‖ ≤ ‖x 1‖` of the genus-one Heegaard splitting of the lens space, the exterior is
-the handlebody `‖x 1‖ ≤ ‖x 0‖`, and the boundary tori are glued by
-`(a, b) ↦ (a ^ p b ^ (-t), a ^ q b ^ s)`. For `ℓ = ![1, q]` this exhibits `L(p, q)` as the
-`-p / q`-surgery on the unknot. -/
+/-- *$`p / q`-surgery on the unknot is a lens space.* For $`s p + t q = 1` and
+$`\mathcal{l}_1 = -q \mathcal{l}_0` modulo {lean}`p`, the lens space
+$`L(p; \mathcal{l}_0, \mathcal{l}_1)` is the Dehn filling of the exterior of the unknot along the
+slope of value $`p / q` in the framing of {name}`TauCeti.unknotSolidTorus`, which is the preferred
+framing
+({name (scope := "TauCeti.LowDimTopology.DehnSurgery.Unknot")}`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`).
+The filling solid torus is the handlebody $`\|x 0\| \le \|x 1\|` of the genus-one Heegaard splitting
+of the lens space, the exterior is the handlebody $`\|x 1\| \le \|x 0\|`, and the boundary tori are
+glued by $`(a, b) \mapsto (a^p b^{-t}, a^q b^s)`. For {forward_lean}`ℓ = ![1, q]` this exhibits
+$`L(p, q)` as the $`-p / q`-surgery on the unknot. -/
 def unknotLensSpaceDehnFilling (hst : s * p + t * q = 1) (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
     DehnFilling isSolidTorusNeighborhood_unknotSolidTorus
       (isSolidTorusNeighborhood_unknotSolidTorus.framedBoundaryTorus.slopeEquiv.symm
@@ -195,15 +205,15 @@ def unknotLensSpaceDehnFilling (hst : s * p + t * q = 1) (hℓ : (ℓ 1 : ZMod p
 
 variable {p ℓ}
 
-/-- The `p / q`-surgery on the unknot glues the boundary tori by the determinant-one torus map
-`torusGluing p q s t hst`. -/
+/-- The $`p / q`-surgery on the unknot glues the boundary tori by the determinant-one torus map
+{lean}`torusGluing p q s t hst`. -/
 theorem unknotLensSpaceDehnFilling_gluing (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
     (unknotLensSpaceDehnFilling p ℓ hst hℓ).gluing = torusGluing p q s t hst :=
   (rfl)
 
-/-- The `p / q`-surgery on the unknot glues the boundary tori by
-`(a, b) ↦ (a ^ p b ^ (-t), a ^ q b ^ s)`. -/
+/-- The $`p / q`-surgery on the unknot glues the boundary tori by
+$`(a, b) \mapsto (a^p b^{-t}, a^q b^s)`. -/
 @[simp]
 theorem unknotLensSpaceDehnFilling_gluing_apply (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) (x : Circle × Circle) :
@@ -211,15 +221,15 @@ theorem unknotLensSpaceDehnFilling_gluing_apply (hst : s * p + t * q = 1)
       (x.1 ^ (p : ℤ) * x.2 ^ (-t), x.1 ^ q * x.2 ^ s) :=
   torusGluing_apply _ _ _ _ _ x
 
-/-- The `p / q`-surgery on the unknot glues the meridian `(1, 0)` of the filling solid torus to
-the `(p, q)` curve of the boundary torus of the exterior. -/
+/-- The $`p / q`-surgery on the unknot glues the meridian $`(1, 0)` of the filling solid torus to
+the $`(p, q)` curve of the boundary torus of the exterior. -/
 theorem unknotLensSpaceDehnFilling_gluing_torusCurve (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) (τ : unitInterval) :
     (unknotLensSpaceDehnFilling p ℓ hst hℓ).gluing (torusCurve 1 0 τ) = torusCurve p q τ :=
   torusGluing_torusCurve p q s t hst τ
 
 /-- The filling embedding evaluated on the power-map cover of the solid torus. The left cover
-is the unit vector proportional to `(x.1 * x.2 ^ (-t), x.2)`. -/
+is the unit vector proportional to $`(x_1 x_2^{-t}, x_2)`. -/
 @[simp]
 theorem unknotLensSpaceDehnFilling_solidTorusEmbedding_apply (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) (x : SolidTorus) :
@@ -228,7 +238,7 @@ theorem unknotLensSpaceDehnFilling_solidTorusEmbedding_apply (hst : s * p + t * 
   LensSpace.leftEmbedding_apply _ x.1 x.2
 
 /-- The exterior embedding evaluated through the unknot exterior coordinates. The right cover
-is the unit vector proportional to `(x.2, x.1 * x.2 ^ (-q))`. -/
+is the unit vector proportional to $`(x_2, x_1 x_2^{-q})`. -/
 @[simp]
 theorem unknotLensSpaceDehnFilling_exteriorEmbedding_apply (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) (x : SolidTorus) :
@@ -238,8 +248,8 @@ theorem unknotLensSpaceDehnFilling_exteriorEmbedding_apply (hst : s * p + t * q 
   simp only [unknotLensSpaceDehnFilling, Function.comp_apply, Homeomorph.apply_symm_apply]
   exact LensSpace.rightEmbedding_apply _ x.1 x.2
 
-/-- The filling solid torus of the `p / q`-surgery on the unknot is the handlebody
-`‖x 0‖ ≤ ‖x 1‖` of the genus-one Heegaard splitting of the lens space. -/
+/-- The filling solid torus of the $`p / q`-surgery on the unknot is the handlebody
+$`\|x 0\| \le \|x 1\|` of the genus-one Heegaard splitting of the lens space. -/
 @[simp]
 theorem range_unknotLensSpaceDehnFilling_solidTorusEmbedding (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
@@ -247,8 +257,8 @@ theorem range_unknotLensSpaceDehnFilling_solidTorusEmbedding (hst : s * p + t * 
       (LensSpace.heegaardSplitting p ℓ).left := by
   exact (LensSpace.range_leftEmbedding _).trans (LensSpace.heegaardSplitting_left p ℓ).symm
 
-/-- The exterior of the unknot in the `p / q`-surgery is the handlebody `‖x 1‖ ≤ ‖x 0‖` of the
-genus-one Heegaard splitting of the lens space. -/
+/-- The exterior of the unknot in the $`p / q`-surgery is the handlebody $`\|x 1\| \le \|x 0\|` of
+the genus-one Heegaard splitting of the lens space. -/
 @[simp]
 theorem range_unknotLensSpaceDehnFilling_exteriorEmbedding (hst : s * p + t * q = 1)
     (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0) :
@@ -259,7 +269,7 @@ theorem range_unknotLensSpaceDehnFilling_exteriorEmbedding (hst : s * p + t * q 
 
 end Surgery
 
-/-! ### Every `p / q`-surgery on the unknot is a lens space -/
+/-! ### Every $`p / q`-surgery on the unknot is a lens space -/
 
 section Uniqueness
 
@@ -269,11 +279,12 @@ namespace DehnFilling
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- **`p / q`-surgery on the unknot.** For `ℓ₁ = -q ℓ₀` modulo `p`, a Dehn filling of the exterior
-of the unknot along the slope of value `p / q` in the framing of its standard solid torus
-neighbourhood, which is the preferred framing, whose gluing is isotopic to a homeomorphism induced
-by an invertible integral matrix, is homeomorphic to the lens space `L(p; ℓ₀, ℓ₁)`. For `ℓ₀ = 1`
-this identifies every such `p / q`-surgery with `L(p, -q)`. -/
+/-- *$`p / q`-surgery on the unknot.* For $`\mathcal{l}_1 = -q \mathcal{l}_0` modulo {lean}`p`, a
+Dehn filling of the exterior of the unknot along the slope of value $`p / q` in the framing of its
+standard solid torus neighbourhood, which is the preferred framing, whose gluing is isotopic to a
+homeomorphism induced by an invertible integral matrix, is homeomorphic to the lens space
+$`L(p; \mathcal{l}_0, \mathcal{l}_1)`. For $`\mathcal{l}_0 = 1` this identifies every such
+$`p / q`-surgery with $`L(p, -q)`. -/
 theorem nonempty_homeomorph_lensSpace_of_unknot_slopeValue (hℓ : (ℓ 1 : ZMod p) = -q * ℓ 0)
     (F : DehnFilling isSolidTorusNeighborhood_unknotSolidTorus
       (isSolidTorusNeighborhood_unknotSolidTorus.framedBoundaryTorus.slopeEquiv.symm

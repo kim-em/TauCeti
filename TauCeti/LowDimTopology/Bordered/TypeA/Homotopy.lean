@@ -7,54 +7,59 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.TypeA.Hom
 import TauCeti.Algebra.Homology.AInfinity.Module.Right.Hom.Ungraded.ConeHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopic morphisms of type `A` modules induce homotopic maps of box tensor products
+# Homotopic morphisms of type $`A` modules induce homotopic maps of box tensor products
 
-A morphism `f` of `A∞` modules from `M` to `M'` induces the chain map
-`T_f (m ⊗ x) = ∑_k (f_{k+1} ⊗ 1) (m ⊗ δ^k (x))` of box tensor products with a type `D` structure
-`N` (`TauCeti.TypeDStructure.typeABoxMapOfHom`). This file shows that homotopic morphisms induce
-chain homotopic maps. A homotopy `H` between morphisms `f` and `g`
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy`), with components `h_{k+1}`, induces the map
-`T_H (m ⊗ x) = ∑_k (h_{k+1} ⊗ 1) (m ⊗ δ^k (x))` (`TauCeti.TypeDStructure.typeABoxHomotopy`), and
+A morphism $`f` of $`A_\infty` modules from $`M` to $`M'` induces the chain map
+$`T_f (m \otimes x) = \sum_k (f_{k+1} \otimes 1) (m \otimes \delta^k (x))` of box tensor products
+with a type $`D` structure $`N` ({name}`TauCeti.TypeDStructure.typeABoxMapOfHom`). This file shows
+that homotopic morphisms induce chain homotopic maps. A homotopy $`H` between morphisms $`f` and
+$`g` ({name}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy`), with components $`h_{k+1}`, induces
+the map $`T_H (m \otimes x) = \sum_k (h_{k+1} \otimes 1) (m \otimes \delta^k (x))`
+({forward}`TauCeti.TypeDStructure.typeABoxHomotopy`), and
 
-`T_f + T_g = ∂' ∘ T_H + T_H ∘ ∂`
+$`T_f + T_g = \partial' \circ T_H + T_H \circ \partial`
 
-over a ring of characteristic two, where `∂` and `∂'` are the box tensor differentials, when the
-type `D` structure is bounded or the modules, the morphisms and the homotopy are.
+over a ring of characteristic two, where $`\partial` and $`\partial'` are the box tensor
+differentials, when the type $`D` structure is bounded or the modules, the morphisms and the
+homotopy are.
 
-The proof reads the homotopy as the morphism `(id, h)` from `M` into the mapping cone of `f + g`
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). Its induced map is `φ ↦ (φ, T_H φ)`,
-and the box tensor differential of the cone is block triangular, with off-diagonal block
-`T_{f+g} = T_f + T_g`. The `M'`-component of the chain map identity of `(id, h)` is then the
-homotopy identity above.
+The proof reads the homotopy as the morphism $`(\operatorname{id}, h)` from $`M` into the mapping
+cone of $`f + g` ({name}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). Its induced
+map is $`\varphi \mapsto (\varphi, T_H \varphi)`, and the box tensor differential of the cone is
+block triangular, with off-diagonal block $`T_{f+g} = T_f + T_g`. The $`M'`-component of the chain
+map identity of $`(\operatorname{id}, h)` is then the homotopy identity above.
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.typeABoxHomotopy`: the map of box tensor products induced by a
-  homotopy of morphisms of `A∞` modules.
+* {forward}`TauCeti.TypeDStructure.typeABoxHomotopy`: the map of box tensor products induced by a
+  homotopy of morphisms of $`A_\infty` modules.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_isBounded`,
-  `TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_lt` and
-  `TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_act_eq_zero`: the induced maps are additive in
-  the morphism, `T_{f+g} = T_f + T_g`.
-* `TauCeti.TypeDStructure.typeABoxHomotopy_apply_eq_sum`: the induced homotopy as a finite sum
-  over paths of generators.
-* `TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_isBounded`,
-  `TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_lt` and
-  `TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_act_eq_zero`: homotopic
-  morphisms induce homotopic chain maps, `T_f + T_g = ∂' ∘ T_H + T_H ∘ ∂`, when the type `D`
-  structure is bounded or has a height, respectively when the modules, the morphisms and the
-  homotopy are bounded.
+* {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_isBounded`,
+  {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_lt` and
+  {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_of_act_eq_zero`: the induced maps are
+  additive in the morphism, $`T_{f+g} = T_f + T_g`.
+* {forward}`TauCeti.TypeDStructure.typeABoxHomotopy_apply_eq_sum`: the induced homotopy as a finite
+  sum over paths of generators.
+* {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_isBounded`,
+  {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_lt` and
+  {forward}`TauCeti.TypeDStructure.typeABoxMapOfHom_add_typeABoxMapOfHom_of_act_eq_zero`: homotopic
+  morphisms induce homotopic chain maps, $`T_f + T_g = \partial' \circ T_H + T_H \circ \partial`,
+  when the type $`D` structure is bounded or has a height, respectively when the modules, the
+  morphisms and the homotopy are bounded.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (homotopies of morphisms of `A∞` modules over `𝔽₂`, and the functoriality of the box
-  tensor product, equation (2.29), in the type `A` module).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), Chapter 2
+  (homotopies of morphisms of $`A_\infty` modules over $`\mathbb{F}_2`, and the functoriality of the
+  box tensor product, equation (2.29), in the type $`A` module).
 -/
 
 public section
@@ -73,7 +78,7 @@ variable {R A M M' : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M]
 /-! ### Additivity in the morphism -/
 
 /-- The induced map of a sum of morphisms is the sum of the induced maps, when the operations of
-the matrix modules of the three mapping cones along `δ` vanish from a common arity on. -/
+the matrix modules of the three mapping cones along $`\delta` vanish from a common arity on. -/
 private theorem typeABoxMapOfHom_add_of_bound (N : TypeDStructure d ι X)
     (f g : UngradedAInfinityRightModuleHom Mm Mm') {K : ℕ}
     (hf : ∀ n, K ≤ n → (f.cone.matrixAct X n fun _ => N.coeff) = 0)
@@ -88,25 +93,25 @@ private theorem typeABoxMapOfHom_add_of_bound (N : TypeDStructure d ι X)
   rw [← sum_add_distrib]
   exact sum_congr rfl fun x _ => by split_ifs <;> simp
 
-/-- **The induced maps are additive in the morphism, for a bounded type `D` structure:**
-`T_{f+g} = T_f + T_g`. -/
+/-- *The induced maps are additive in the morphism, for a bounded type $`D` structure:*
+$`T_{f+g} = T_f + T_g`. -/
 theorem typeABoxMapOfHom_add_of_isBounded (N : TypeDStructure d ι X) (hN : N.IsBounded)
     (f g : UngradedAInfinityRightModuleHom Mm Mm') :
     N.typeABoxMapOfHom (f + g) = N.typeABoxMapOfHom f + N.typeABoxMapOfHom g := by
   obtain ⟨K, hK⟩ := hN.exists_matrixAct_eq_zero
   exact typeABoxMapOfHom_add_of_bound N f g (K := K) (hK _) (hK _) (hK _)
 
-/-- **The induced maps are additive in the morphism, for a type `D` structure with a height:**
-`T_{f+g} = T_f + T_g` when a height on the generators strictly increases along every nonzero
-coefficient of `N`. -/
+/-- *The induced maps are additive in the morphism, for a type $`D` structure with a height:*
+$`T_{f+g} = T_f + T_g` when a height on the generators strictly increases along every nonzero
+coefficient of {lean}`N`. -/
 theorem typeABoxMapOfHom_add_of_lt (N : TypeDStructure d ι X) (h : X → ℕ)
     (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y) (f g : UngradedAInfinityRightModuleHom Mm Mm') :
     N.typeABoxMapOfHom (f + g) = N.typeABoxMapOfHom f + N.typeABoxMapOfHom g :=
   N.typeABoxMapOfHom_add_of_isBounded (N.isBounded_of_lt h hh) f g
 
-/-- **The induced maps are additive in the morphism, for bounded modules and morphisms:**
-`T_{f+g} = T_f + T_g` when the operations of `M` and `M'` and the components of `f` and `g`
-vanish from arity `K` on. -/
+/-- *The induced maps are additive in the morphism, for bounded modules and morphisms:*
+$`T_{f+g} = T_f + T_g` when the operations of {lean}`M` and {lean}`M'` and the components of
+{lean}`f` and {lean}`g` vanish from arity {lean}`K` on. -/
 theorem typeABoxMapOfHom_add_of_act_eq_zero (N : TypeDStructure d ι X)
     (f g : UngradedAInfinityRightModuleHom Mm Mm') {K : ℕ} (hM : ∀ n, K ≤ n → Mm.act n = 0)
     (hM' : ∀ n, K ≤ n → Mm'.act n = 0) (hf : ∀ n, K ≤ n → f.map n = 0)
@@ -123,14 +128,17 @@ section Homotopy
 
 variable [CharP R 2] {f g : UngradedAInfinityRightModuleHom Mm Mm'}
 
-/-- The **homotopy induced on box tensor products** by a homotopy `H` between morphisms `f` and
-`g` of `A∞` modules: on row vectors, `φ ↦ ∑_k (h_{k+1} ⊗ 1) (φ ⊗ δ^k)`, the sum over the paths of
-generators `x₀ → ⋯ → xₙ = z` of `h_{n+1}(φ x₀, δ x₀ x₁, …, δ xₙ₋₁ xₙ)`
-(`TauCeti.TypeDStructure.typeABoxHomotopy_apply_eq_sum`). It is the `M'`-component of the map
-induced by the morphism `(id, h)` from `M` into the mapping cone of `f + g`
-(`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). As for
-`TauCeti.TypeDStructure.typeABoxMapOfHom`, the sum is finite when `N`, or the modules, the
-morphisms and the homotopy, are bounded, and the construction is `0` by convention otherwise. -/
+/-- The *homotopy induced on box tensor products* by a homotopy {lean}`H` between morphisms
+{lean}`f` and {lean}`g` of $`A_\infty` modules: on row vectors,
+$`\varphi \mapsto \sum_k (h_{k+1} \otimes 1) (\varphi \otimes \delta^k)`, the sum over the paths of
+generators $`x_0 \to \cdots \to x_n = z` of
+$`h_{n+1}(\varphi x_0, \delta x_0 x_1, \ldots, \delta x_{n-1} x_n)`
+({forward}`TauCeti.TypeDStructure.typeABoxHomotopy_apply_eq_sum`). It is the {lean}`M'`-component of
+the map induced by the morphism $`(\operatorname{id}, h)` from {lean}`M` into the mapping cone of
+$`f + g` ({name}`TauCeti.UngradedAInfinityRightModuleHom.Homotopy.toConeHom`). As for
+{name}`TauCeti.TypeDStructure.typeABoxMapOfHom`, the sum is finite when {lean}`N`, or the modules,
+the morphisms and the homotopy, are bounded, and the construction is $`0` by convention otherwise.
+-/
 noncomputable def typeABoxHomotopy (N : TypeDStructure d ι X)
     (H : UngradedAInfinityRightModuleHom.Homotopy f g) : (X → M) →ₗ[R] X → M' :=
   (LinearMap.snd R M M').compLeft X ∘ₗ N.typeABoxMapOfHom H.toConeHom
@@ -140,9 +148,11 @@ theorem typeABoxHomotopy_apply (N : TypeDStructure d ι X)
     N.typeABoxHomotopy H φ z = (N.typeABoxMapOfHom H.toConeHom φ z).2 :=
   (rfl)
 
-/-- **The induced homotopy as a sum over paths.** When the operations `m_{n+1}(·, δ, …, δ)` of the
-matrix module of the mapping cone of `(id, h)` vanish for `n ≥ K`, the `z`-component of `T_H φ` is
-the sum, over the paths `x₀ → ⋯ → xₙ = z` of length `n < K`, of `h_{n+1}(φ x₀, δ x₀ x₁, …)`. -/
+/-- *The induced homotopy as a sum over paths.* When the operations
+$`m_{n+1}(\cdot, \delta, \ldots, \delta)` of the matrix module of the mapping cone of
+$`(\operatorname{id}, h)` vanish for $`n \ge K`, the {lean}`z`-component of $`T_H \varphi` is the
+sum, over the paths $`x_0 \to \cdots \to x_n = z` of length $`n < K`, of
+$`h_{n+1}(\varphi x_0, \delta x_0 x_1, \ldots)`. -/
 theorem typeABoxHomotopy_apply_eq_sum (N : TypeDStructure d ι X)
     (H : UngradedAInfinityRightModuleHom.Homotopy f g) {K : ℕ}
     (hK : ∀ n, K ≤ n → (H.toConeHom.cone.matrixAct X n fun _ => N.coeff) = 0) (φ : X → M)
@@ -155,7 +165,7 @@ theorem typeABoxHomotopy_apply_eq_sum (N : TypeDStructure d ι X)
   rw [Prod.snd_sum]
   exact sum_congr rfl fun x _ => by split_ifs <;> simp
 
-/-- The first component of the map induced by `(id, h)` is the identity. -/
+/-- The first component of the map induced by $`(\operatorname{id}, h)` is the identity. -/
 private theorem fst_typeABoxMapOfHom_toConeHom (N : TypeDStructure d ι X)
     (H : UngradedAInfinityRightModuleHom.Homotopy f g) {K : ℕ}
     (hK : ∀ n, K ≤ n → (H.toConeHom.cone.matrixAct X n fun _ => N.coeff) = 0) (φ : X → M)
@@ -168,8 +178,8 @@ private theorem fst_typeABoxMapOfHom_toConeHom (N : TypeDStructure d ι X)
     simp [UngradedAInfinityRightModuleHom.id_map_eq_zero hn]) (by simp)]
   simp [← (Equiv.funUnique (Fin 1) X).symm.sum_comp]
 
-/-- The homotopy identity from the chain map identity of `(id, h)`, the additivity of the
-induced maps and the vanishing of the operations of the matrix modules of the cones. -/
+/-- The homotopy identity from the chain map identity of $`(\operatorname{id}, h)`, the additivity
+of the induced maps and the vanishing of the operations of the matrix modules of the cones. -/
 private theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_bound (N : TypeDStructure d ι X)
     (H : UngradedAInfinityRightModuleHom.Homotopy f g) {K : ℕ}
     (hfg : ∀ n, K ≤ n → ((f + g).cone.matrixAct X n fun _ => N.coeff) = 0)
@@ -190,10 +200,10 @@ private theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_bound (N : TypeDStructu
     Pi.add_apply, ← typeABoxHomotopy_apply] at hz
   rw [Pi.add_apply, Pi.add_apply, ← hz, ← add_assoc, add_self_eq_zero_of_charTwo R, zero_add]
 
-/-- **Homotopic morphisms induce homotopic chain maps, for a bounded type `D` structure.** Over a
-ring of characteristic two, if the iterates `δⁿ` of `N` vanish for all large `n`, a homotopy `H`
-between morphisms `f` and `g` of `A∞` modules gives `T_f + T_g = ∂' ∘ T_H + T_H ∘ ∂`, whatever
-the operations of the modules. -/
+/-- *Homotopic morphisms induce homotopic chain maps, for a bounded type $`D` structure.* Over a
+ring of characteristic two, if the iterates $`\delta^n` of {lean}`N` vanish for all large $`n`, a
+homotopy {lean}`H` between morphisms {lean}`f` and {lean}`g` of $`A_\infty` modules gives
+$`T_f + T_g = \partial' \circ T_H + T_H \circ \partial`, whatever the operations of the modules. -/
 theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_isBounded (N : TypeDStructure d ι X)
     (hN : N.IsBounded) (H : UngradedAInfinityRightModuleHom.Homotopy f g) (φ : X → M) :
     N.typeABoxMapOfHom f φ + N.typeABoxMapOfHom g φ =
@@ -204,10 +214,10 @@ theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_isBounded (N : TypeDStructure d
     (N.typeABoxDifferential_typeABoxMapOfHom_of_isBounded H.toConeHom hN)
     (N.typeABoxMapOfHom_add_of_isBounded hN f g) φ
 
-/-- **Homotopic morphisms induce homotopic chain maps, for a type `D` structure with a height.**
-Over a ring of characteristic two, if a height on the generators strictly increases along every
-nonzero coefficient of `N`, a homotopy `H` between morphisms `f` and `g` of `A∞` modules gives
-`T_f + T_g = ∂' ∘ T_H + T_H ∘ ∂`. -/
+/-- *Homotopic morphisms induce homotopic chain maps, for a type $`D` structure with a height.* Over
+a ring of characteristic two, if a height on the generators strictly increases along every nonzero
+coefficient of {lean}`N`, a homotopy {lean}`H` between morphisms {lean}`f` and {lean}`g` of
+$`A_\infty` modules gives $`T_f + T_g = \partial' \circ T_H + T_H \circ \partial`. -/
 theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_lt (N : TypeDStructure d ι X) (h : X → ℕ)
     (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y) (H : UngradedAInfinityRightModuleHom.Homotopy f g)
     (φ : X → M) :
@@ -216,10 +226,10 @@ theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_lt (N : TypeDStructure d ι X) 
         N.typeABoxHomotopy H (N.typeABoxDifferential Mm φ) :=
   N.typeABoxMapOfHom_add_typeABoxMapOfHom_of_isBounded (N.isBounded_of_lt h hh) H φ
 
-/-- **Homotopic morphisms of bounded modules induce homotopic chain maps.** Over a ring of
-characteristic two, if the operations of `M` and `M'`, the components of `f` and `g` and those of
-the homotopy `H` vanish from arity `K` on, then `T_f + T_g = ∂' ∘ T_H + T_H ∘ ∂`, whatever the type
-`D` structure. -/
+/-- *Homotopic morphisms of bounded modules induce homotopic chain maps.* Over a ring of
+characteristic two, if the operations of {lean}`M` and {lean}`M'`, the components of {lean}`f` and
+{lean}`g` and those of the homotopy {lean}`H` vanish from arity {lean}`K` on, then
+$`T_f + T_g = \partial' \circ T_H + T_H \circ \partial`, whatever the type $`D` structure. -/
 theorem typeABoxMapOfHom_add_typeABoxMapOfHom_of_act_eq_zero (N : TypeDStructure d ι X)
     (H : UngradedAInfinityRightModuleHom.Homotopy f g) {K : ℕ} (hM : ∀ n, K ≤ n → Mm.act n = 0)
     (hM' : ∀ n, K ≤ n → Mm'.act n = 0) (hf : ∀ n, K ≤ n → f.map n = 0)

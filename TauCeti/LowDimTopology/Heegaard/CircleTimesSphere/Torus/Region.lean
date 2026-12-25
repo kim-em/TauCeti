@@ -15,93 +15,107 @@ import TauCeti.Topology.Maps.IsOpenMap
 import TauCeti.Topology.Circle.AddCircle
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The regions of the genus-one diagram of `S¹ × S²` drawn on the torus
+# The regions of the genus-one diagram of $`S^1 \times S^2` drawn on the torus
 
-On the torus `T² = ℝ² / ℤ²` let `α` be the straight circle `y = 0` and, for `0 < ε < 1`, let `β`
-be the graph of the height `h(x) = ε sin (2π x)` (`TauCeti.circleTimesSphereHeight`), both oriented
-by increasing `x`. This is the genus-one Heegaard diagram of `S¹ × S²` drawn in
-`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere.Torus.Basic`, whose generators and successor
-maps were compared there with those of the incidence data
-`TauCeti.HeegaardRegionSystem.circleTimesSphere`. This file compares their regions.
+On the torus $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the straight circle $`y = 0` and,
+for $`0 < \varepsilon < 1`, let $`\beta` be the graph of the height
+$`h(x) = \varepsilon \sin(2\pi x)` ({name}`TauCeti.circleTimesSphereHeight`), both oriented by
+increasing $`x`. This is the genus-one Heegaard diagram of $`S^1 \times S^2` drawn in
+{module}`TauCeti.LowDimTopology.Heegaard.CircleTimesSphere.Torus.Basic`, whose generators and
+successor maps were compared there with those of the incidence data
+{name}`TauCeti.HeegaardRegionSystem.circleTimesSphere`. This file compares their regions.
 
-**The equations of the curves.** A point `([x], [y])` of the torus lies on `α` exactly when
-`y ∈ ℤ`, and on `β` exactly when `y - h(x) ∈ ℤ`. Since `β` lies above `α` over `0 < x < 1/2` and
-below it over `1/2 < x < 1`, the complement of `α ∪ β` consists of three pieces.
+*The equations of the curves.* A point $`([x], [y])` of the torus lies on $`\alpha` exactly when
+$`y \in \mathbb{Z}`, and on $`\beta` exactly when $`y - h(x) \in \mathbb{Z}`. Since $`\beta` lies
+above $`\alpha` over $`0 < x < 1/2` and below it over $`1/2 < x < 1`, the complement of
+$`\alpha \cup \beta` consists of three pieces.
 
-**The regions.** `TauCeti.circleTimesSphereTorusRegion ε k`, for `k : Fin 3`, is the image in the
-torus of an open band between two graphs over an interval of `ℝ`:
+*The regions.* {forward_lean}`TauCeti.circleTimesSphereTorusRegion ε k`, for $`k` in {lean}`Fin 3`,
+is the image in the torus of an open band between two graphs over an interval of $`\mathbb{R}`:
 
-* `R₀`, the annulus `A`: the band `max (h x) 0 < y < 1 + min (h x) 0` over all of `ℝ`, between the
-  upper of the two curves and the translate by `(0, 1)` of the lower one;
-* `R₁`, the bigon `B₁`: the band `0 < y < h x` over `0 < x < 1/2`;
-* `R₂`, the bigon `B₂`: the band `h x < y < 0` over `1/2 < x < 1`.
+* $`R_0`, the annulus $`A`: the band $`\max(h(x), 0) < y < 1 + \min(h(x), 0)` over all of
+  $`\mathbb{R}`, between the upper of the two curves and the translate by $`(0, 1)` of the lower
+  one;
+* $`R_1`, the bigon $`B_1`: the band $`0 < y < h(x)` over $`0 < x < 1/2`;
+* $`R_2`, the bigon $`B_2`: the band $`h(x) < y < 0` over $`1/2 < x < 1`.
 
-These three sets are open (`TauCeti.isOpen_circleTimesSphereTorusRegion`), connected
-(`TauCeti.isConnected_circleTimesSphereTorusRegion`) and pairwise disjoint
-(`TauCeti.pairwise_disjoint_circleTimesSphereTorusRegion`), and they cover the complement of
-`α ∪ β` exactly (`TauCeti.iUnion_circleTimesSphereTorusRegion`). So they are its connected
-components (`TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`), and `k ↦ R_k` is a
-bijection from `Fin 3` onto the components (`TauCeti.circleTimesSphereTorusRegionEquiv`).
+These three sets are open ({forward}`TauCeti.isOpen_circleTimesSphereTorusRegion`), connected
+({forward}`TauCeti.isConnected_circleTimesSphereTorusRegion`) and pairwise disjoint
+({forward}`TauCeti.pairwise_disjoint_circleTimesSphereTorusRegion`), and they cover the complement
+of $`\alpha \cup \beta` exactly ({forward}`TauCeti.iUnion_circleTimesSphereTorusRegion`). So they
+are its connected components
+({forward}`TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`), and $`k \mapsto R_k` is a
+bijection from {lean}`Fin 3` onto the components
+({forward}`TauCeti.circleTimesSphereTorusRegionEquiv`).
 
-**The regions are two discs and an annulus.** The map `ℝ² → T²` is injective on the bands of
-the bigons for `0 < ε ≤ 1`, whose heights stay in an interval of length one, so each bigon is
-homeomorphic to its band and hence to an open rectangle
-(`TauCeti.circleTimesSphereTorusRegionOneHomeomorph`,
-`TauCeti.circleTimesSphereTorusRegionTwoHomeomorph`). The heights of `β` descend to the circle, and
-the band `max (h θ) 0 < y < 1 + min (h θ) 0` over the whole circle maps injectively onto `R₀`. For
-`|ε| < 1` its fibres are nonempty, so `R₀` is homeomorphic to the annulus `S¹ × (0, 1)`
-(`TauCeti.circleTimesSphereTorusRegionZeroHomeomorph`). This is the topology behind the Euler
-characteristics `χ(A) = 0` and `χ(B₁) = χ(B₂) = 1` used with the region system
-`circleTimesSphere r`.
+*The regions are two discs and an annulus.* The map $`\mathbb{R}^2 \to T^2` is injective on the
+bands of the bigons for $`0 < \varepsilon \le 1`, whose heights stay in an interval of length one,
+so each bigon is homeomorphic to its band and hence to an open rectangle
+({forward}`TauCeti.circleTimesSphereTorusRegionOneHomeomorph`,
+{forward}`TauCeti.circleTimesSphereTorusRegionTwoHomeomorph`). The heights of $`\beta` descend to
+the circle, and the band $`\max(h(\theta), 0) < y < 1 + \min(h(\theta), 0)` over the whole circle
+maps injectively onto $`R_0`. For $`|\varepsilon| < 1` its fibres are nonempty, so $`R_0` is
+homeomorphic to the annulus $`S^1 \times (0, 1)`
+({forward}`TauCeti.circleTimesSphereTorusRegionZeroHomeomorph`). This is the topology behind the
+Euler characteristics $`\chi(A) = 0` and $`\chi(B_1) = \chi(B_2) = 1` used with the region system
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`circleTimesSphere r`.
 
-**Incidences.** The region system `circleTimesSphere r` has the regions `0, 1, 2` for `A`, `B₁`
-and `B₂`, and records to which side of each arc of `α` and `β` each region lies. These labels are
-those of the torus. Both curves are graphs over the `x`-axis oriented by increasing `x`, so the
-vertical direction `(0, 1)` points to their left for the standard orientation of the torus. The
-points of the arc of `α` from `p_a = (a/2, 0)` to `p_{1-a}`, pushed off it upwards, lie in
-`R_{alphaLeft a}`, and those pushed off downwards in `R_{alphaRight a}`
-(`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaLeft`,
-`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaRight`); likewise
-for the arc of `β` over `a/2 < x < a/2 + 1/2`
-(`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_betaLeft`,
-`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_betaRight`). Points of the
-arcs are written as in `TauCeti.circleTimesSphereTorusPoint_add_notMem` and
-`TauCeti.graphCircleMap_circleTimesSphereHeight_add_notMem`. A basepoint of the torus diagram off
-`α ∪ β` lies in exactly one region `R_r`, and `r` is then the basepoint region of the region system
-`circleTimesSphere r`.
+*Incidences.* The region system
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`circleTimesSphere r` has the regions $`0, 1, 2`
+for $`A`, $`B_1` and $`B_2`, and records to which side of each arc of $`\alpha` and $`\beta` each
+region lies. These labels are those of the torus. Both curves are graphs over the $`x`-axis oriented
+by increasing $`x`, so the vertical direction $`(0, 1)` points to their left for the standard
+orientation of the torus. The points of the arc of $`\alpha` from $`p_a = (a/2, 0)` to $`p_{1-a}`,
+pushed off it upwards, lie in $`R_{\operatorname{alphaLeft}(a)}`, and those pushed off downwards in
+$`R_{\operatorname{alphaRight}(a)}`
+({forward}`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaLeft`,
+{forward}`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaRight`);
+likewise for the arc of $`\beta` over $`a/2 < x < a/2 + 1/2`
+({forward}`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_betaLeft`,
+{forward}`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_betaRight`).
+Points of the arcs are written as in {name}`TauCeti.circleTimesSphereTorusPoint_add_notMem` and
+{name}`TauCeti.graphCircleMap_circleTimesSphereHeight_add_notMem`. A basepoint of the torus diagram
+off $`\alpha \cup \beta` lies in exactly one region $`R_r`, and $`r` is then the basepoint region of
+the region system {forward_lean (ns := TauCeti.HeegaardRegionSystem)}`circleTimesSphere r`.
 
 ## Main definitions
 
-* `TauCeti.circleTimesSphereTorusRegion`: the regions `A`, `B₁`, `B₂` of the drawn diagram.
-* `TauCeti.circleTimesSphereTorusRegionEquiv`: `Fin 3` is the set of connected components of the
-  complement of `α ∪ β`.
-* `TauCeti.circleTimesSphereTorusRegionZeroHomeomorph`: the region `A` is an annulus `S¹ × (0, 1)`.
-* `TauCeti.circleTimesSphereTorusRegionOneHomeomorph`,
-  `TauCeti.circleTimesSphereTorusRegionTwoHomeomorph`: the bigons `B₁` and `B₂` are open
-  rectangles.
+* {forward}`TauCeti.circleTimesSphereTorusRegion`: the regions $`A`, $`B_1`, $`B_2` of the drawn
+  diagram.
+* {forward}`TauCeti.circleTimesSphereTorusRegionEquiv`: {lean}`Fin 3` is the set of connected
+  components of the complement of $`\alpha \cup \beta`.
+* {forward}`TauCeti.circleTimesSphereTorusRegionZeroHomeomorph`: the region $`A` is an annulus
+  $`S^1 \times (0, 1)`.
+* {forward}`TauCeti.circleTimesSphereTorusRegionOneHomeomorph`,
+  {forward}`TauCeti.circleTimesSphereTorusRegionTwoHomeomorph`: the bigons $`B_1` and $`B_2` are
+  open rectangles.
 
 ## Main results
 
-* `TauCeti.iUnion_circleTimesSphereTorusRegion`,
-  `TauCeti.pairwise_disjoint_circleTimesSphereTorusRegion`: the regions partition the complement of
-  `α ∪ β`.
-* `TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`: the regions are the connected
-  components of the complement of `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaLeft` and its
-  three companions: the regions of `circleTimesSphere r` to either side of its arcs are those of the
-  torus.
+* {forward}`TauCeti.iUnion_circleTimesSphereTorusRegion`,
+  {forward}`TauCeti.pairwise_disjoint_circleTimesSphereTorusRegion`: the regions partition the
+  complement of $`\alpha \cup \beta`.
+* {forward}`TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`: the regions are the
+  connected components of the complement of $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.eventually_mem_circleTimesSphereTorusRegion_alphaLeft` and
+  its three companions: the regions of
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem)}`circleTimesSphere r` to either side of its
+  arcs are those of the torus.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1 (pointed Heegaard diagrams and
-  their regions) and §3.1 (the genus-one diagram of `S¹ × S²`).
+  their regions) and §3.1 (the genus-one diagram of $`S^1 \times S^2`).
 
-The construction, the sequence of results and the lifting arguments follow those of the
-lens-space analogue `TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`, on which this
+The construction, the sequence of results and the lifting arguments follow those of the lens-space
+analogue {module -checked}`TauCeti.LowDimTopology.Heegaard.LensSpace.TorusRegion`, on which this
 comparison is modelled.
 -/
 
@@ -115,24 +129,27 @@ namespace TauCeti
 
 open UnitAddTorus
 
-/-- The open bands of `ℝ²` whose images in the torus are the regions of the diagram of
-`S¹ × S²`. -/
+/-- The open bands of $`\mathbb{R}^2` whose images in the torus are the regions of the diagram of
+$`S^1 \times S^2`. -/
 private def circleTimesSphereBand (ε : ℝ) : Fin 3 → Set (ℝ × ℝ) :=
   ![regionBetween (fun x ↦ max (circleTimesSphereHeight ε x) 0)
       (fun x ↦ 1 + min (circleTimesSphereHeight ε x) 0) univ,
     regionBetween 0 (fun x ↦ circleTimesSphereHeight ε x) (Ioo 0 (1 / 2)),
     regionBetween (fun x ↦ circleTimesSphereHeight ε x) 0 (Ioo (1 / 2) 1)]
 
-/-- **The regions of the genus-one diagram of `S¹ × S²` on the torus.** With `h(x) = ε sin (2π x)`
-the height of `β`, these are the images in the torus `T² = ℝ² / ℤ²` of the open bands
+/-- *The regions of the genus-one diagram of $`S^1 \times S^2` on the torus.* With
+$`h(x) = \varepsilon \sin(2\pi x)` the height of $`\beta`, these are the images in the torus
+$`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` of the open bands
 
-* `max (h x) 0 < y < 1 + min (h x) 0`, for `k = 0`: the annulus `A`;
-* `0 < y < h x` over `0 < x < 1/2`, for `k = 1`: the bigon `B₁`, where `β` lies above `α`;
-* `h x < y < 0` over `1/2 < x < 1`, for `k = 2`: the bigon `B₂`, where `β` lies below `α`.
+* $`\max(h(x), 0) < y < 1 + \min(h(x), 0)`, for $`k = 0`: the annulus $`A`;
+* $`0 < y < h(x)` over $`0 < x < 1/2`, for $`k = 1`: the bigon $`B_1`, where $`\beta` lies above
+  $`\alpha`;
+* $`h(x) < y < 0` over $`1/2 < x < 1`, for $`k = 2`: the bigon $`B_2`, where $`\beta` lies below
+  $`\alpha`.
 
-For `0 < ε < 1` these are the connected components of the complement of the straight circle `α`
-of direction `(1, 0)` and the graph `β` of `h`
-(`TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`). -/
+For $`0 < \varepsilon < 1` these are the connected components of the complement of the straight
+circle $`\alpha` of direction $`(1, 0)` and the graph $`\beta` of $`h`
+({forward}`TauCeti.connectedComponentIn_eq_circleTimesSphereTorusRegion`). -/
 def circleTimesSphereTorusRegion (ε : ℝ) (k : Fin 3) : Set (UnitAddTorus (Fin 2)) :=
   ofProd '' circleTimesSphereBand ε k
 
@@ -144,20 +161,21 @@ private theorem mk_mem_circleTimesSphereBand_zero {u y : ℝ} :
       max (circleTimesSphereHeight ε u) 0 < y ∧ y < 1 + min (circleTimesSphereHeight ε u) 0 :=
   ⟨fun h ↦ h.2, fun h ↦ ⟨mem_univ u, h⟩⟩
 
-/-- Membership in the band of the bigon `B₁`. -/
+/-- Membership in the band of the bigon $`B_1`. -/
 private theorem mk_mem_circleTimesSphereBand_one {u y : ℝ} :
     (u, y) ∈ circleTimesSphereBand ε 1 ↔
       u ∈ Ioo (0 : ℝ) (1 / 2) ∧ 0 < y ∧ y < circleTimesSphereHeight ε u :=
   Iff.rfl
 
-/-- Membership in the band of the bigon `B₂`. -/
+/-- Membership in the band of the bigon $`B_2`. -/
 private theorem mk_mem_circleTimesSphereBand_two {u y : ℝ} :
     (u, y) ∈ circleTimesSphereBand ε 2 ↔
       u ∈ Ioo (1 / 2 : ℝ) 1 ∧ circleTimesSphereHeight ε u < y ∧ y < 0 :=
   Iff.rfl
 
-/-- A point lies in the annulus `R₀` exactly when it has a lift `(u, y) ∈ ℝ²` with
-`max (h u) 0 < y < 1 + min (h u) 0`, where `h u = ε sin (2π u)` is the height of `β`. -/
+/-- A point lies in the annulus $`R_0` exactly when it has a lift $`(u, y) \in \mathbb{R}^2` with
+$`\max(h(u), 0) < y < 1 + \min(h(u), 0)`, where $`h(u) = \varepsilon \sin(2\pi u)` is the height of
+$`\beta`. -/
 theorem mem_circleTimesSphereTorusRegion_zero_iff {x : UnitAddTorus (Fin 2)} :
     x ∈ circleTimesSphereTorusRegion ε 0 ↔
       ∃ u y : ℝ, ![(u : UnitAddCircle), (y : UnitAddCircle)] = x ∧
@@ -166,8 +184,9 @@ theorem mem_circleTimesSphereTorusRegion_zero_iff {x : UnitAddTorus (Fin 2)} :
       ⟨u, y, (ofProd_def _).symm.trans hx, mk_mem_circleTimesSphereBand_zero.1 h⟩,
     fun ⟨u, y, hx, h⟩ ↦ ⟨(u, y), mk_mem_circleTimesSphereBand_zero.2 h, (ofProd_def _).trans hx⟩⟩
 
-/-- A point lies in the bigon `R₁` exactly when it has a lift `(u, y) ∈ ℝ²` with `0 < u < 1/2`
-and `0 < y < h u`, where `h u = ε sin (2π u)` is the height of `β`. -/
+/-- A point lies in the bigon $`R_1` exactly when it has a lift $`(u, y) \in \mathbb{R}^2` with
+$`0 < u < 1/2` and $`0 < y < h(u)`, where $`h(u) = \varepsilon \sin(2\pi u)` is the height of
+$`\beta`. -/
 theorem mem_circleTimesSphereTorusRegion_one_iff {x : UnitAddTorus (Fin 2)} :
     x ∈ circleTimesSphereTorusRegion ε 1 ↔
       ∃ u y : ℝ, ![(u : UnitAddCircle), (y : UnitAddCircle)] = x ∧ u ∈ Ioo (0 : ℝ) (1 / 2) ∧
@@ -175,8 +194,9 @@ theorem mem_circleTimesSphereTorusRegion_one_iff {x : UnitAddTorus (Fin 2)} :
   ⟨fun ⟨⟨u, y⟩, h, hx⟩ ↦ ⟨u, y, (ofProd_def _).symm.trans hx, h⟩,
     fun ⟨u, y, hx, h⟩ ↦ ⟨(u, y), h, (ofProd_def _).trans hx⟩⟩
 
-/-- A point lies in the bigon `R₂` exactly when it has a lift `(u, y) ∈ ℝ²` with `1/2 < u < 1`
-and `h u < y < 0`, where `h u = ε sin (2π u)` is the height of `β`. -/
+/-- A point lies in the bigon $`R_2` exactly when it has a lift $`(u, y) \in \mathbb{R}^2` with
+$`1/2 < u < 1` and $`h(u) < y < 0`, where $`h(u) = \varepsilon \sin(2\pi u)` is the height of
+$`\beta`. -/
 theorem mem_circleTimesSphereTorusRegion_two_iff {x : UnitAddTorus (Fin 2)} :
     x ∈ circleTimesSphereTorusRegion ε 2 ↔
       ∃ u y : ℝ, ![(u : UnitAddCircle), (y : UnitAddCircle)] = x ∧ u ∈ Ioo (1 / 2 : ℝ) 1 ∧
@@ -186,23 +206,25 @@ theorem mem_circleTimesSphereTorusRegion_two_iff {x : UnitAddTorus (Fin 2)} :
 
 /-! ### Lifts to the plane -/
 
-/-- The height `x ↦ ε sin (2π x)` of `β`, read on `ℝ`, is continuous. -/
+/-- The height $`x \mapsto \varepsilon \sin(2\pi x)` of $`\beta`, read on $`\mathbb{R}`, is
+continuous. -/
 private theorem continuous_circleTimesSphereHeight_coe (ε : ℝ) :
     Continuous fun x : ℝ ↦ circleTimesSphereHeight ε x :=
   (circleTimesSphereHeight ε).continuous.comp continuous_quotient_mk'
 
-/-- The height of `β` stays strictly between `-1` and `1` for `0 < ε < 1`. -/
+/-- The height of $`\beta` stays strictly between $`-1` and $`1` for $`0 < \varepsilon < 1`. -/
 private theorem abs_circleTimesSphereHeight_lt_one (hε : 0 < ε) (hε₁ : ε < 1)
     (θ : UnitAddCircle) : -1 < circleTimesSphereHeight ε θ ∧ circleTimesSphereHeight ε θ < 1 :=
   abs_lt.1 ((abs_circleTimesSphereHeight_le ε θ).trans_lt (by rwa [abs_of_pos hε]))
 
-/-- The point `([u], [y])` lies on `α`, the straight circle of direction `(1, 0)`, exactly when
-`[y] = 0`. -/
+/-- The point $`([u], [y])` lies on $`\alpha`, the straight circle of direction $`(1, 0)`, exactly
+when $`[y] = 0`. -/
 private theorem ofProd_mem_straightCircle_iff {p : ℝ × ℝ} :
     ofProd p ∈ range (straightCircleHom UnitAddCircle ![1, 0]) ↔ (p.2 : UnitAddCircle) = 0 := by
   rw [← AddMonoidHom.coe_range, SetLike.mem_coe, mem_straightCircle_one_zero_iff, ofProd_apply_one]
 
-/-- The point `([u], [y])` lies on `β`, the graph of the height `h`, exactly when `[y] = [h u]`. -/
+/-- The point $`([u], [y])` lies on $`\beta`, the graph of the height $`h`, exactly when
+$`[y] = [h(u)]`. -/
 private theorem ofProd_mem_range_graphCircleMap_iff {p : ℝ × ℝ} :
     ofProd p ∈ range (graphCircleMap (circleTimesSphereHeight ε)) ↔
       (p.2 : UnitAddCircle) = (circleTimesSphereHeight ε p.1 : UnitAddCircle) := by
@@ -217,16 +239,16 @@ private theorem ofProd_mem_range_graphCircleMap_iff {p : ℝ × ℝ} :
     · simp
     · simp [h]
 
-/-- For `|ε| < 1` the annulus has fibres of positive length: above every point `θ` of the circle,
-`max (h θ) 0 < 1 + min (h θ) 0`. -/
+/-- For $`|\varepsilon| < 1` the annulus has fibres of positive length: above every point {lean}`θ`
+of the circle, $`\max(h(\theta), 0) < 1 + \min(h(\theta), 0)`. -/
 private theorem max_circleTimesSphereHeight_lt_one_add_min (hε : |ε| < 1) (θ : UnitAddCircle) :
     max (circleTimesSphereHeight ε θ) 0 < 1 + min (circleTimesSphereHeight ε θ) 0 := by
   rw [← sub_lt_iff_lt_add, max_sub_min_eq_abs', sub_zero]
   exact (abs_circleTimesSphereHeight_le ε θ).trans_lt hε
 
-/-! ### The regions partition the complement of `α ∪ β` -/
+/-! ### The regions partition the complement of $`\alpha \cup \beta` -/
 
-/-- For every `ε`, each region `R₀`, `R₁`, `R₂` is open in the torus. -/
+/-- For every {lean}`ε`, each region $`R_0`, $`R_1`, $`R_2` is open in the torus. -/
 theorem isOpen_circleTimesSphereTorusRegion (ε : ℝ) (k : Fin 3) :
     IsOpen (circleTimesSphereTorusRegion ε k) := by
   -- Each region is the image of an open band under the open map `ℝ² → T²`.
@@ -238,7 +260,8 @@ theorem isOpen_circleTimesSphereTorusRegion (ε : ℝ) (k : Fin 3) :
   · exact isOpen_regionBetween isOpen_Ioo continuousOn_const hh.continuousOn
   · exact isOpen_regionBetween isOpen_Ioo hh.continuousOn continuousOn_const
 
-/-- **The regions are connected.** For `0 < ε < 1`, each region `R₀`, `R₁`, `R₂` is connected. -/
+/-- *The regions are connected.* For $`0 < \varepsilon < 1`, each region $`R_0`, $`R_1`, $`R_2` is
+connected. -/
 theorem isConnected_circleTimesSphereTorusRegion (hε : 0 < ε) (hε₁ : ε < 1) (k : Fin 3) :
     IsConnected (circleTimesSphereTorusRegion ε k) := by
   -- Each region is the image of a band between two strictly ordered continuous graphs over an
@@ -254,10 +277,10 @@ theorem isConnected_circleTimesSphereTorusRegion (hε : 0 < ε) (hε₁ : ε < 1
   · exact isConnected_regionBetween (isConnected_Ioo (by norm_num)) hh.continuousOn
       continuousOn_const fun x hx ↦ circleTimesSphereHeight_coe_neg hε hx
 
-/-- The annulus is disjoint from the bigons. Two lifts `(u, y)` in the annulus and `(u', y')` in a
-bigon of a common point have the same height `c` of `β`, and `y - y'` is an integer. But
-`max c 0 < y < 1 + min c 0`, while `0 < y' < c` in `B₁` and `c < y' < 0` in `B₂`, so that
-`0 < y - y' < 1`. -/
+/-- The annulus is disjoint from the bigons. Two lifts $`(u, y)` in the annulus and $`(u', y')` in a
+bigon of a common point have the same height $`c` of $`\beta`, and $`y - y'` is an integer. But
+$`\max(c, 0) < y < 1 + \min(c, 0)`, while $`0 < y' < c` in $`B_1` and $`c < y' < 0` in $`B_2`, so
+that $`0 < y - y' < 1`. -/
 private theorem disjoint_circleTimesSphereTorusRegion_zero (k : Fin 3) (hk : k ≠ 0) :
     Disjoint (circleTimesSphereTorusRegion ε 0) (circleTimesSphereTorusRegion ε k) := by
   refine Set.disjoint_left.2 ?_
@@ -286,7 +309,8 @@ private theorem disjoint_circleTimesSphereTorusRegion_zero (k : Fin 3) (hk : k �
   have h₂ : n < 1 := by exact_mod_cast hlt.2
   omega
 
-/-- The bigons are disjoint: the height of `β` is positive over one and negative over the other. -/
+/-- The bigons are disjoint: the height of $`\beta` is positive over one and negative over the
+other. -/
 private theorem disjoint_circleTimesSphereTorusRegion_one_two :
     Disjoint (circleTimesSphereTorusRegion ε 1) (circleTimesSphereTorusRegion ε 2) := by
   refine Set.disjoint_left.2 ?_
@@ -297,7 +321,7 @@ private theorem disjoint_circleTimesSphereTorusRegion_one_two :
   obtain ⟨-, hq₀, hq₁⟩ := mk_mem_circleTimesSphereBand_two.1 hq
   linarith
 
-/-- **The regions are pairwise disjoint.** For every `ε`, the regions `R₀`, `R₁`, `R₂` are
+/-- *The regions are pairwise disjoint.* For every {lean}`ε`, the regions $`R_0`, $`R_1`, $`R_2` are
 pairwise disjoint. -/
 theorem pairwise_disjoint_circleTimesSphereTorusRegion (ε : ℝ) :
     Pairwise (Disjoint on (circleTimesSphereTorusRegion ε)) := by
@@ -313,8 +337,8 @@ theorem pairwise_disjoint_circleTimesSphereTorusRegion (ε : ℝ) :
     | exact disjoint_circleTimesSphereTorusRegion_one_two
     | exact disjoint_circleTimesSphereTorusRegion_one_two.symm
 
-/-- **The regions avoid `α` and `β`.** A lift `(u, y)` of a point of a region has `y ∉ ℤ` and
-`y - h u ∉ ℤ`. -/
+/-- *The regions avoid $`\alpha` and $`\beta`.* A lift $`(u, y)` of a point of a region has
+$`y \notin \mathbb{Z}` and $`y - h u \notin \mathbb{Z}`. -/
 private theorem circleTimesSphereTorusRegion_subset_compl (hε : 0 < ε) (hε₁ : ε < 1) (k : Fin 3) :
     circleTimesSphereTorusRegion ε k ⊆
       (range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -339,8 +363,8 @@ private theorem circleTimesSphereTorusRegion_subset_compl (hε : 0 < ε) (hε₁
   · obtain ⟨-, hp₀, hp₁⟩ := mk_mem_circleTimesSphereBand_two.1 hp
     exact ⟨hne hp₁ (by linarith), (hne hp₀ (by linarith)).symm⟩
 
-/-- Over `0 ≤ u < 1`, the height of `β` is positive only over `0 < u < 1/2` and negative only over
-`1/2 < u < 1`. -/
+/-- Over $`0 \le u < 1`, the height of $`\beta` is positive only over $`0 < u < 1/2` and negative
+only over $`1/2 < u < 1`. -/
 private theorem mem_Ioo_of_circleTimesSphereHeight (hε : 0 < ε) {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) :
     (0 < circleTimesSphereHeight ε u → u ∈ Ioo (0 : ℝ) (1 / 2)) ∧
       (circleTimesSphereHeight ε u < 0 → u ∈ Ioo (1 / 2 : ℝ) 1) := by
@@ -359,9 +383,9 @@ private theorem mem_Ioo_of_circleTimesSphereHeight (hε : 0 < ε) {u : ℝ} (hu 
   · exact ⟨fun h ↦ absurd h (circleTimesSphereHeight_coe_neg hε ⟨hu₁, hu.2⟩).not_gt,
       fun _ ↦ ⟨hu₁, hu.2⟩⟩
 
-/-- **The regions cover the complement of `α ∪ β`.** For `0 < ε < 1`, the union of the three
-regions is the complement of the union of the straight circle `α` of direction `(1, 0)` and the
-graph `β` of `ε sin (2π x)`. -/
+/-- *The regions cover the complement of $`\alpha \cup \beta`.* For $`0 < \varepsilon < 1`, the
+union of the three regions is the complement of the union of the straight circle $`\alpha` of
+direction $`(1, 0)` and the graph $`\beta` of $`\varepsilon \sin(2\pi x)`. -/
 theorem iUnion_circleTimesSphereTorusRegion (hε : 0 < ε) (hε₁ : ε < 1) :
     ⋃ k, circleTimesSphereTorusRegion ε k =
       (range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -406,9 +430,10 @@ theorem iUnion_circleTimesSphereTorusRegion (hε : 0 < ε) (hε₁ : ε < 1) :
       rw [hc_def, max_eq_left hpos.le, min_eq_right hpos.le, add_zero]
       exact ⟨hgt, hy.2⟩
 
-/-- **The regions are the connected components of the complement of `α ∪ β`.** For `0 < ε < 1`
-and `x` in the region `R_k`, the connected component of `x` in the complement of the straight
-circle `α` of direction `(1, 0)` and the graph `β` of `ε sin (2π x)` is `R_k`. -/
+/-- *The regions are the connected components of the complement of $`\alpha \cup \beta`.* For
+$`0 < \varepsilon < 1` and {lean}`x` in the region $`R_k`, the connected component of {lean}`x` in
+the complement of the straight circle $`\alpha` of direction $`(1, 0)` and the graph $`\beta` of
+$`\varepsilon \sin(2\pi x)` is $`R_k`. -/
 theorem connectedComponentIn_eq_circleTimesSphereTorusRegion (hε : 0 < ε) (hε₁ : ε < 1)
     {k : Fin 3} {x : UnitAddTorus (Fin 2)} (hx : x ∈ circleTimesSphereTorusRegion ε k) :
     connectedComponentIn (range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -419,11 +444,12 @@ theorem connectedComponentIn_eq_circleTimesSphereTorusRegion (hε : 0 < ε) (hε
     |>.connectedComponentIn_iUnion_eq (isOpen_circleTimesSphereTorusRegion ε)
       (pairwise_disjoint_circleTimesSphereTorusRegion ε) hx
 
-/-- **The regions are the connected components.** For `0 < ε < 1`, `k ↦ R_k` is a bijection from
-`Fin 3` onto the connected components of the complement of the straight circle `α` of direction
-`(1, 0)` and the graph `β` of `ε sin (2π x)`: the component of `k` has the carrier `R_k`
-(`TauCeti.carrierIn_circleTimesSphereTorusRegionEquiv`), and the component of a point of `R_k` is
-that of `k` (`TauCeti.circleTimesSphereTorusRegionEquiv_symm_mk`). -/
+/-- *The regions are the connected components.* For $`0 < \varepsilon < 1`, $`k \mapsto R_k` is a
+bijection from {lean}`Fin 3` onto the connected components of the complement of the straight circle
+$`\alpha` of direction $`(1, 0)` and the graph $`\beta` of $`\varepsilon \sin(2\pi x)`: the
+component of $`k` has the carrier $`R_k`
+({forward}`TauCeti.carrierIn_circleTimesSphereTorusRegionEquiv`), and the component of a point of
+$`R_k` is that of $`k` ({forward}`TauCeti.circleTimesSphereTorusRegionEquiv_symm_mk`). -/
 def circleTimesSphereTorusRegionEquiv (hε : 0 < ε) (hε₁ : ε < 1) :
     Fin 3 ≃ ConnectedComponents
       ↥(range (straightCircleHom UnitAddCircle ![1, 0]) ∪
@@ -432,15 +458,15 @@ def circleTimesSphereTorusRegionEquiv (hε : 0 < ε) (hε₁ : ε < 1) :
     (pairwise_disjoint_circleTimesSphereTorusRegion ε) (iUnion_circleTimesSphereTorusRegion hε hε₁)
     (isConnected_circleTimesSphereTorusRegion hε hε₁)).symm
 
-/-- The connected component of the complement of `α ∪ β` corresponding to `k : Fin 3` is the
-region `R_k`. -/
+/-- The connected component of the complement of $`\alpha \cup \beta` corresponding to
+{lean}`k : Fin 3` is the region $`R_k`. -/
 @[simp]
 theorem carrierIn_circleTimesSphereTorusRegionEquiv (hε : 0 < ε) (hε₁ : ε < 1) (k : Fin 3) :
     (circleTimesSphereTorusRegionEquiv hε hε₁ k).carrierIn = circleTimesSphereTorusRegion ε k :=
   ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply _ _ _ _ k
 
-/-- A point of the region `R_k` lies in the connected component of the complement of `α ∪ β`
-corresponding to `k : Fin 3`. -/
+/-- A point of the region $`R_k` lies in the connected component of the complement of
+$`\alpha \cup \beta` corresponding to {lean}`k : Fin 3`. -/
 theorem circleTimesSphereTorusRegionEquiv_symm_mk (hε : 0 < ε) (hε₁ : ε < 1) {k : Fin 3}
     (x : ↥(range (straightCircleHom UnitAddCircle ![1, 0]) ∪
         range (graphCircleMap (circleTimesSphereHeight ε)))ᶜ)
@@ -450,8 +476,8 @@ theorem circleTimesSphereTorusRegionEquiv_symm_mk (hε : 0 < ε) (hε₁ : ε < 
 
 /-! ### The regions are two discs and an annulus -/
 
-/-- For `0 < ε ≤ 1` the band `0 < y < h(u)` over `0 < u < 1/2` lies in `[0, 1) × [0, 1)`, so the
-map `(u, y) ↦ ([u], [y])` is injective on it. -/
+/-- For $`0 < \varepsilon \le 1` the band $`0 < y < h(u)` over $`0 < u < 1/2` lies in
+$`[0, 1) \times [0, 1)`, so the map $`(u, y) \mapsto ([u], [y])` is injective on it. -/
 private theorem injOn_ofProd_regionBetween_one (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     InjOn ofProd (regionBetween 0 (fun x : ℝ ↦ circleTimesSphereHeight ε x) (Ioo 0 (1 / 2))) := by
   refine (injOn_ofProd_Ico_prod_Ico 0 0).mono ?_
@@ -460,8 +486,8 @@ private theorem injOn_ofProd_regionBetween_one (hε : 0 < ε) (hε₁ : ε ≤ 1
   exact ⟨⟨hu.1.le, by linarith [hu.2]⟩, hy₀.le, by
     linarith [(le_abs_self _).trans (abs_circleTimesSphereHeight_le ε u), abs_of_pos hε]⟩
 
-/-- For `0 < ε ≤ 1` the band `h(u) < y < 0` over `1/2 < u < 1` lies in `[0, 1) × [-1, 0)`, so the
-map `(u, y) ↦ ([u], [y])` is injective on it. -/
+/-- For $`0 < \varepsilon \le 1` the band $`h(u) < y < 0` over $`1/2 < u < 1` lies in
+$`[0, 1) \times [-1, 0)`, so the map $`(u, y) \mapsto ([u], [y])` is injective on it. -/
 private theorem injOn_ofProd_regionBetween_two (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     InjOn ofProd (regionBetween (fun x : ℝ ↦ circleTimesSphereHeight ε x) 0 (Ioo (1 / 2) 1)) := by
   refine (injOn_ofProd_Ico_prod_Ico 0 (-1)).mono ?_
@@ -471,23 +497,24 @@ private theorem injOn_ofProd_regionBetween_two (hε : 0 < ε) (hε₁ : ε ≤ 1
     linarith [neg_abs_le (circleTimesSphereHeight ε u), abs_circleTimesSphereHeight_le ε u,
       abs_of_pos hε], by linarith⟩
 
-/-- The bigon `R₁` is the image of the band `0 < y < h(u)` over `0 < u < 1/2`. -/
+/-- The bigon $`R_1` is the image of the band $`0 < y < h(u)` over $`0 < u < 1/2`. -/
 private theorem circleTimesSphereTorusRegion_one_eq_image :
     circleTimesSphereTorusRegion ε 1 =
       ofProd '' regionBetween 0 (fun x ↦ circleTimesSphereHeight ε x) (Ioo 0 (1 / 2)) :=
   rfl
 
-/-- The bigon `R₂` is the image of the band `h(u) < y < 0` over `1/2 < u < 1`. -/
+/-- The bigon $`R_2` is the image of the band $`h(u) < y < 0` over $`1/2 < u < 1`. -/
 private theorem circleTimesSphereTorusRegion_two_eq_image :
     circleTimesSphereTorusRegion ε 2 =
       ofProd '' regionBetween (fun x ↦ circleTimesSphereHeight ε x) 0 (Ioo (1 / 2) 1) :=
   rfl
 
-/-- **The bigon `B₁` is a disc.** For `0 < ε ≤ 1`, the region `R₁` is homeomorphic to the open
-rectangle `(0, 1/2) × (0, 1)`. The inverse sends `(u, t)` to `([u], [t h(u)])`, with `h` the height
-of `β` (`TauCeti.coe_circleTimesSphereTorusRegionOneHomeomorph_symm_apply`). Both hypotheses are
-needed: `R₁` is empty for `ε ≤ 0`, and for `ε > 1` the band `0 < y < h(u)` reaches above `y = 1`,
-where its image in the torus overlaps itself. -/
+/-- *The bigon $`B_1` is a disc.* For $`0 < \varepsilon \le 1`, the region $`R_1` is homeomorphic to
+the open rectangle $`(0, 1/2) \times (0, 1)`. The inverse sends $`(u, t)` to $`([u], [t\, h(u)])`,
+with $`h` the height of $`\beta`
+({forward}`TauCeti.coe_circleTimesSphereTorusRegionOneHomeomorph_symm_apply`). Both hypotheses are
+needed: $`R_1` is empty for $`\varepsilon \le 0`, and for $`\varepsilon > 1` the band
+$`0 < y < h(u)` reaches above $`y = 1`, where its image in the torus overlaps itself. -/
 noncomputable def circleTimesSphereTorusRegionOneHomeomorph (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     circleTimesSphereTorusRegion ε 1 ≃ₜ Ioo (0 : ℝ) (1 / 2) ×ˢ Ioo (0 : ℝ) 1 :=
   ((isOpenMap_ofProd.homeomorphImage (s := regionBetween 0
@@ -501,8 +528,8 @@ noncomputable def circleTimesSphereTorusRegionOneHomeomorph (hε : 0 < ε) (hε�
       (continuous_circleTimesSphereHeight_coe ε).continuousOn
       fun _ hu ↦ circleTimesSphereHeight_coe_pos hε hu)
 
-/-- The inverse of the homeomorphism of `R₁` with `(0, 1/2) × (0, 1)` sends `(u, t)` to
-`([u], [t h(u)])`, where `h` is the height of `β`. -/
+/-- The inverse of the homeomorphism of $`R_1` with $`(0, 1/2) \times (0, 1)` sends $`(u, t)` to
+$`([u], [t\, h(u)])`, where $`h` is the height of $`\beta`. -/
 @[simp]
 theorem coe_circleTimesSphereTorusRegionOneHomeomorph_symm_apply (hε : 0 < ε) (hε₁ : ε ≤ 1)
     (q : Ioo (0 : ℝ) (1 / 2) ×ˢ Ioo (0 : ℝ) 1) :
@@ -511,9 +538,10 @@ theorem coe_circleTimesSphereTorusRegionOneHomeomorph_symm_apply (hε : 0 < ε) 
         (((q : ℝ × ℝ).2 * circleTimesSphereHeight ε (q : ℝ × ℝ).1 : ℝ) : UnitAddCircle)] := by
   simp [circleTimesSphereTorusRegionOneHomeomorph, ofProd_def]
 
-/-- **The bigon `B₂` is a disc.** For `0 < ε ≤ 1`, the region `R₂` is homeomorphic to the open
-rectangle `(1/2, 1) × (0, 1)`. The inverse sends `(u, t)` to `([u], [h(u) - t h(u)])`, with `h` the
-height of `β` (`TauCeti.coe_circleTimesSphereTorusRegionTwoHomeomorph_symm_apply`). -/
+/-- *The bigon $`B_2` is a disc.* For $`0 < \varepsilon \le 1`, the region $`R_2` is homeomorphic to
+the open rectangle $`(1/2, 1) \times (0, 1)`. The inverse sends $`(u, t)` to
+$`([u], [h(u) - t\, h(u)])`, with $`h` the height of $`\beta`
+({forward}`TauCeti.coe_circleTimesSphereTorusRegionTwoHomeomorph_symm_apply`). -/
 noncomputable def circleTimesSphereTorusRegionTwoHomeomorph (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     circleTimesSphereTorusRegion ε 2 ≃ₜ Ioo (1 / 2 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 :=
   ((isOpenMap_ofProd.homeomorphImage (s := regionBetween
@@ -526,8 +554,8 @@ noncomputable def circleTimesSphereTorusRegionTwoHomeomorph (hε : 0 < ε) (hε�
     (regionBetweenHomeomorph (continuous_circleTimesSphereHeight_coe ε).continuousOn
       continuous_zero.continuousOn fun _ hu ↦ circleTimesSphereHeight_coe_neg hε hu)
 
-/-- The inverse of the homeomorphism of `R₂` with `(1/2, 1) × (0, 1)` sends `(u, t)` to
-`([u], [h(u) - t h(u)])`, where `h` is the height of `β`. -/
+/-- The inverse of the homeomorphism of $`R_2` with $`(1/2, 1) \times (0, 1)` sends $`(u, t)` to
+$`([u], [h(u) - t\, h(u)])`, where $`h` is the height of $`\beta`. -/
 @[simp]
 theorem coe_circleTimesSphereTorusRegionTwoHomeomorph_symm_apply (hε : 0 < ε) (hε₁ : ε ≤ 1)
     (q : Ioo (1 / 2 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1) :
@@ -537,7 +565,7 @@ theorem coe_circleTimesSphereTorusRegionTwoHomeomorph_symm_apply (hε : 0 < ε) 
           (q : ℝ × ℝ).2 * circleTimesSphereHeight ε (q : ℝ × ℝ).1 : ℝ) : UnitAddCircle)] := by
   simp [circleTimesSphereTorusRegionTwoHomeomorph, ofProd_def, sub_eq_add_neg]
 
-/-- The map `(θ, y) ↦ (θ, [y])` from `S¹ × ℝ` to the torus. -/
+/-- The map $`(\theta, y) \mapsto (\theta, [y])` from $`S^1 \times \mathbb{R}` to the torus. -/
 private def annulusMk (q : UnitAddCircle × ℝ) : UnitAddTorus (Fin 2) :=
   ![q.1, (q.2 : UnitAddCircle)]
 
@@ -553,8 +581,8 @@ private theorem isOpenMap_annulusMk : IsOpenMap annulusMk := by
   rw [h]
   exact (Homeomorph.isOpenMap _).comp (IsOpenMap.id.prodMap QuotientAddGroup.isOpenMap_coe)
 
-/-- Two points of the band `max (h θ) 0 < y < 1 + min (h θ) 0` of `S¹ × ℝ` with the same image in
-the torus lie on one fibre, an interval of length at
+/-- Two points of the band $`\max(h(\theta), 0) < y < 1 + \min(h(\theta), 0)` of
+$`S^1 \times \mathbb{R}` with the same image in the torus lie on one fibre, an interval of length at
 most one, so they are equal. -/
 private theorem injOn_annulusMk :
     InjOn annulusMk (regionBetween (fun θ ↦ max (circleTimesSphereHeight ε θ) 0)
@@ -567,7 +595,8 @@ private theorem injOn_annulusMk :
     fun hz ↦ ⟨hz.1.le, by linarith [hz.2, min_le_max (a := circleTimesSphereHeight ε θ) (b := 0)]⟩
   exact Prod.ext rfl ((AddCircle.coe_eq_coe_iff_of_mem_Ico (hfib hy) (hfib hy')).1 (congrFun h 1))
 
-/-- The annulus `R₀` is the image of the band `max (h θ) 0 < y < 1 + min (h θ) 0` of `S¹ × ℝ`. -/
+/-- The annulus $`R_0` is the image of the band $`\max(h(\theta), 0) < y < 1 + \min(h(\theta), 0)`
+of $`S^1 \times \mathbb{R}`. -/
 private theorem image_annulusMk_regionBetween :
     annulusMk '' regionBetween (fun θ ↦ max (circleTimesSphereHeight ε θ) 0)
       (fun θ ↦ 1 + min (circleTimesSphereHeight ε θ) 0) univ =
@@ -581,11 +610,13 @@ private theorem image_annulusMk_regionBetween :
   · rintro ⟨u, y, rfl, hy⟩
     exact ⟨((u : UnitAddCircle), y), ⟨mem_univ _, hy⟩, rfl⟩
 
-/-- **The region `R₀` is an annulus.** For `|ε| < 1`, the region `R₀` is homeomorphic to
-`S¹ × (0, 1)`. The inverse sends `(θ, t)` to the point at relative height `t` between the two
-curves, `(θ, [max (h θ) 0 + t (1 + min (h θ) 0 - max (h θ) 0)])`, with `h` the height of `β`
-(`TauCeti.coe_circleTimesSphereTorusRegionZeroHomeomorph_symm_apply`). For `|ε| = 1` the fibres
-over the two points where `|h| = 1` are empty, and `R₀` splits into two discs. -/
+/-- *The region $`R_0` is an annulus.* For $`|\varepsilon| < 1`, the region $`R_0` is homeomorphic
+to $`S^1 \times (0, 1)`. The inverse sends $`(\theta, t)` to the point at relative height $`t`
+between the two curves,
+$`(\theta, [\max(h(\theta), 0) + t(1 + \min(h(\theta), 0) - \max(h(\theta), 0))])`, with $`h` the
+height of $`\beta` ({forward}`TauCeti.coe_circleTimesSphereTorusRegionZeroHomeomorph_symm_apply`).
+For $`|\varepsilon| = 1` the fibres over the two points where $`|h| = 1` are empty, and $`R_0`
+splits into two discs. -/
 noncomputable def circleTimesSphereTorusRegionZeroHomeomorph (hε : |ε| < 1) :
     circleTimesSphereTorusRegion ε 0 ≃ₜ UnitAddCircle × Ioo (0 : ℝ) 1 :=
   have hh := (circleTimesSphereHeight ε).continuous
@@ -602,9 +633,9 @@ noncomputable def circleTimesSphereTorusRegionZeroHomeomorph (hε : |ε| < 1) :
   (Homeomorph.Set.prod univ (Ioo (0 : ℝ) 1)).trans <|
     (Homeomorph.Set.univ UnitAddCircle).prodCongr (Homeomorph.refl _)
 
-/-- The inverse of the homeomorphism of `R₀` with `S¹ × (0, 1)` sends `(θ, t)` to the point at
-relative height `t` between the upper curve and the translate of the lower one by `(0, 1)`, where
-`h` is the height of `β`. -/
+/-- The inverse of the homeomorphism of $`R_0` with $`S^1 \times (0, 1)` sends $`(\theta, t)` to the
+point at relative height $`t` between the upper curve and the translate of the lower one by
+$`(0, 1)`, where $`h` is the height of $`\beta`. -/
 @[simp]
 theorem coe_circleTimesSphereTorusRegionZeroHomeomorph_symm_apply (hε : |ε| < 1)
     (q : UnitAddCircle × Ioo (0 : ℝ) 1) :
@@ -618,20 +649,20 @@ theorem coe_circleTimesSphereTorusRegionZeroHomeomorph_symm_apply (hε : |ε| < 
 
 /-! ### The regions to either side of the arcs -/
 
-/-- The point `p₀ + (s, δ)` of the torus is `([s], [δ])`. -/
+/-- The point $`p_0 + (s, \delta)` of the torus is $`([s], [\delta])`. -/
 private theorem circleTimesSphereTorusPoint_zero_add (s δ : ℝ) :
     circleTimesSphereTorusPoint 0 + ![(s : UnitAddCircle), (δ : UnitAddCircle)] =
       ofProd (s, δ) := by
   rw [circleTimesSphereTorusPoint_zero, zero_add, ofProd_def]
 
-/-- The point `p₁ + (s, δ)` of the torus is `([1/2 + s], [δ])`. -/
+/-- The point $`p_1 + (s, \delta)` of the torus is $`([1/2 + s], [\delta])`. -/
 private theorem circleTimesSphereTorusPoint_one_add (s δ : ℝ) :
     circleTimesSphereTorusPoint 1 + ![(s : UnitAddCircle), (δ : UnitAddCircle)] =
       ofProd (1 / 2 + s, δ) := by
   ext i
   fin_cases i <;> simp
 
-/-- The point of `β` over `u` moved by `(0, δ)` is `([u], [h u + δ])`. -/
+/-- The point of $`\beta` over {lean}`u` moved by $`(0, \delta)` is $`([u], [h u + \delta])`. -/
 private theorem graphCircleMap_add_eq (u δ : ℝ) :
     graphCircleMap (circleTimesSphereHeight ε) (u : UnitAddCircle) +
         ![(0 : UnitAddCircle), (δ : UnitAddCircle)] =
@@ -641,9 +672,10 @@ private theorem graphCircleMap_add_eq (u δ : ℝ) :
 
 namespace HeegaardRegionSystem
 
-/-- **The regions above the arcs of `α`.** The points pushed off the arc of `α` from `p_a` to
-`p_{1-a}`, `0 < s < 1/2`, by a small `δ > 0` in its left normal direction `(0, 1)` lie in the
-region `R_k` of the torus for the region `k = alphaLeft a` of `circleTimesSphere r`. -/
+/-- *The regions above the arcs of $`\alpha`.* The points pushed off the arc of $`\alpha` from
+$`p_a` to $`p_{1-a}`, $`0 < s < 1/2`, by a small $`\delta > 0` in its left normal direction
+$`(0, 1)` lie in the region $`R_k` of the torus for the region {forward_lean}`k = alphaLeft a` of
+{lean}`circleTimesSphere r`. -/
 theorem eventually_mem_circleTimesSphereTorusRegion_alphaLeft (r : Fin 3) (hε : 0 < ε)
     (hε₁ : ε < 1) (a : Fin 2) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) (1 / 2)) :
     ∀ᶠ δ : ℝ in 𝓝[>] 0,
@@ -667,10 +699,10 @@ theorem eventually_mem_circleTimesSphereTorusRegion_alphaLeft (r : Fin 3) (hε :
     rw [max_eq_right hc.le, min_eq_left hc.le]
     exact hδ
 
-/-- **The regions below the arcs of `α`.** The points of the arc of `α` from `p_a` to `p_{1-a}`,
-`0 < s < 1/2`, moved by `(0, δ)` for a small `δ < 0`, that is, pushed off in its right normal
-direction `(0, -1)`, lie in the region `R_k` of the torus for the region `k = alphaRight a` of
-`circleTimesSphere r`. -/
+/-- *The regions below the arcs of $`\alpha`.* The points of the arc of $`\alpha` from $`p_a` to
+$`p_{1-a}`, $`0 < s < 1/2`, moved by $`(0, \delta)` for a small $`\delta < 0`, that is, pushed off
+in its right normal direction $`(0, -1)`, lie in the region $`R_k` of the torus for the region
+{forward_lean}`k = alphaRight a` of {lean}`circleTimesSphere r`. -/
 theorem eventually_mem_circleTimesSphereTorusRegion_alphaRight (r : Fin 3) (hε : 0 < ε)
     (hε₁ : ε < 1) (a : Fin 2) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) (1 / 2)) :
     ∀ᶠ δ : ℝ in 𝓝[<] 0,
@@ -694,10 +726,10 @@ theorem eventually_mem_circleTimesSphereTorusRegion_alphaRight (r : Fin 3) (hε 
     rw [circleTimesSphereTorusPoint_one_add]
     exact mem_image_of_mem _ (mk_mem_circleTimesSphereBand_two.2 ⟨hu, hδ⟩)
 
-/-- **The regions above the arcs of `β`.** The points pushed off the arc of `β` over
-`a/2 < x < a/2 + 1/2`, from `p_a` to `p_{1-a}`, by a small `δ > 0` in the direction `(0, 1)`, which
-points to the left of `β`, lie in the region `R_k` of the torus for the region `k = betaLeft a` of
-`circleTimesSphere r`. -/
+/-- *The regions above the arcs of $`\beta`.* The points pushed off the arc of $`\beta` over
+$`a/2 < x < a/2 + 1/2`, from $`p_a` to $`p_{1-a}`, by a small $`\delta > 0` in the direction
+$`(0, 1)`, which points to the left of $`\beta`, lie in the region $`R_k` of the torus for the
+region {forward_lean}`k = betaLeft a` of {lean}`circleTimesSphere r`. -/
 theorem eventually_mem_circleTimesSphereTorusRegion_betaLeft (r : Fin 3) (hε : 0 < ε)
     (hε₁ : ε < 1) (a : Fin 2) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) (1 / 2)) :
     ∀ᶠ δ : ℝ in 𝓝[>] 0,
@@ -726,10 +758,10 @@ theorem eventually_mem_circleTimesSphereTorusRegion_betaLeft (r : Fin 3) (hε : 
     refine mem_image_of_mem _ (mk_mem_circleTimesSphereBand_two.2 ⟨hu, ?_, ?_⟩) <;>
       linarith [hδ.1, hδ.2]
 
-/-- **The regions below the arcs of `β`.** The points of the arc of `β` over
-`a/2 < x < a/2 + 1/2`, from `p_a` to `p_{1-a}`, moved by `(0, δ)` for a small `δ < 0`, that is,
-pushed off to the right of `β`, lie in the region `R_k` of the torus for the region
-`k = betaRight a` of `circleTimesSphere r`. -/
+/-- *The regions below the arcs of $`\beta`.* The points of the arc of $`\beta` over
+$`a/2 < x < a/2 + 1/2`, from $`p_a` to $`p_{1-a}`, moved by $`(0, \delta)` for a small
+$`\delta < 0`, that is, pushed off to the right of $`\beta`, lie in the region $`R_k` of the torus
+for the region {forward_lean}`k = betaRight a` of {lean}`circleTimesSphere r`. -/
 theorem eventually_mem_circleTimesSphereTorusRegion_betaRight (r : Fin 3) (hε : 0 < ε)
     (hε₁ : ε < 1) (a : Fin 2) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) (1 / 2)) :
     ∀ᶠ δ : ℝ in 𝓝[<] 0,

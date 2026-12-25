@@ -14,100 +14,112 @@ import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.List.OfFn
 import TauCeti.Data.Matrix.ListProd
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# One-generator type `A` modules over the one-strand algebra
+# One-generator type $`A` modules over the one-strand algebra
 
-Let `M` be a matching on a finite linearly ordered set `α`, and `A` the summand
-`TauCeti.StrandsAlgebra.matchedSummand R M 1` of the matched algebra with one strand, over a ring
-`R` of characteristic two. Fix three points `k < i < j` such that `i` is the only point strictly
-between `k` and `j`, and `k` and `j` are matched. The three chords `ρ_ij`, `ρ_kj` and `ρ_ki` then
-satisfy `ρ_ki ρ_ij = ρ_kj`, and `ρ_kj` has no other factorization into two chords.
+Let $`M` be a matching on a finite linearly ordered set $`\alpha`, and $`A` the summand
+{name}`TauCeti.StrandsAlgebra.matchedSummand` of the matched algebra for $`M` with one strand,
+over a ring $`R` of characteristic two. Fix three points $`k < i < j` such that $`i` is the only
+point strictly between $`k` and $`j`, and $`k` and $`j` are matched. The three chords
+$`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}` then satisfy $`\rho_{ki} \rho_{ij} = \rho_{kj}`, and
+$`\rho_{kj}` has no other factorization into two chords.
 
-This file constructs the `A∞` right module structure on `R` with one generator `x`
-(`TauCeti.StrandsAlgebra.threePointTypeA`) whose only nonzero operations are
+This file constructs the $`A_\infty` right module structure on $`R` with one generator $`x`
+({forward}`TauCeti.StrandsAlgebra.threePointTypeA`) whose only nonzero operations are
 
-* `m₂(x, I(i)) = x`, for the idempotent `I(i)` of the pair of `i`, and
-* `m_{n+3}(x, ρ_ij, ρ_kj, …, ρ_kj, ρ_ki) = x`, with `n` copies of `ρ_kj`, for every `n ≥ 0`,
+* $`m_2(x, I(i)) = x`, for the idempotent $`I(i)` of the pair of $`i`, and
+* $`m_{n+3}(x, \rho_{ij}, \rho_{kj}, \ldots, \rho_{kj}, \rho_{ki}) = x`, with $`n` copies of
+  $`\rho_{kj}`, for every $`n \ge 0`,
 
-extended multilinearly through the coordinates of the algebra inputs in the basis of idempotents
-and chords. In general `m_{n+1}(x, a₁, …, aₙ)` is `x` times the product of the coordinates of
-`ρ_ij` in `a₁`, of `ρ_kj` in `a₂, …, aₙ₋₁` and of `ρ_ki` in `aₙ`, for `n ≥ 2`
-(`TauCeti.StrandsAlgebra.threePointTypeA_act_add_two_apply`). The module is strictly unital for the
-idempotents (`TauCeti.StrandsAlgebra.isStrictlyUnital_threePointTypeA`). Its operation `m₁`
-vanishes, while `m₂` and every `m_{n+3}` are nonzero
-(`TauCeti.StrandsAlgebra.threePointTypeA_act_one_oneStrandIdem`,
-`TauCeti.StrandsAlgebra.threePointTypeA_act_cons_snoc`), so it is not a differential module.
+extended multilinearly through the coordinates of the algebra inputs in the basis of idempotents and
+chords. In general $`m_{n+1}(x, a_1, \ldots, a_n)` is $`x` times the product of the coordinates of
+$`\rho_{ij}` in $`a_1`, of $`\rho_{kj}` in $`a_2, \ldots, a_{n-1}` and of $`\rho_{ki}` in $`a_n`,
+for $`n \ge 2` ({forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_add_two_apply`). The module is
+strictly unital for the idempotents
+({forward}`TauCeti.StrandsAlgebra.isStrictlyUnital_threePointTypeA`). Its operation $`m_1` vanishes,
+while $`m_2` and every $`m_{n+3}` are nonzero
+({forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_one_oneStrandIdem`,
+{forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_cons_snoc`), so it is not a differential
+module.
 
-**Box tensor products.** For a type `D` structure `N` over the one-strand algebra, the box tensor
-product with the module of three points is free on the generators of `N` at the idempotent `I(i)`
-(`TauCeti.StrandsAlgebra.finrank_typeABoxTensor_threePointTypeA`). Its differential vanishes when
-no coefficient of `N` has a component along `I(i)`, nor along the chord `ρ_ij` read by the first
-input of the higher operations, or along the chord `ρ_ki` read by the last
-(`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left`,
-`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right`); its
-homology is then free on the same generators
-(`TauCeti.StrandsAlgebra.finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero`).
-In general, write `e`, `p`, `q` and `r` for the matrices of coordinates of the coefficients of `N`
-along `I(i)`, `ρ_ij`, `ρ_kj` and `ρ_ki`. Along the paths of generators of `N` the operation
-`m_{n+3}` adds up to the matrix product `p * q ^ n * r`, so once `p * q ^ K = 0` the box tensor
-differential is the right action of `e + ∑_{n < K} p * q ^ n * r` on row vectors
-(`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_apply`), whether or not `N` is
-bounded. The one-strand algebra has zero differential, so the raw box differential squares to
+*Box tensor products.* For a type $`D` structure $`N` over the one-strand algebra, the box tensor
+product with the module of three points is free on the generators of $`N` at the idempotent $`I(i)`
+({forward}`TauCeti.StrandsAlgebra.finrank_typeABoxTensor_threePointTypeA`). Its differential
+vanishes when no coefficient of $`N` has a component along $`I(i)`, nor along the chord $`\rho_{ij}`
+read by the first input of the higher operations, or along the chord $`\rho_{ki}` read by the last
+({forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left`,
+{forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right`);
+its homology is then free on the same generators
+({forward}`TauCeti.StrandsAlgebra.finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero`).
+In general, write $`e`, $`p`, $`q` and $`r` for the matrices of coordinates of the coefficients of
+$`N` along $`I(i)`, $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`. Along the paths of generators of
+$`N` the operation $`m_{n+3}` adds up to the matrix product $`p \cdot q^n \cdot r`, so once
+$`p \cdot q^K = 0` the box tensor differential is the right action of
+$`e + \sum_{n < K} p \cdot q^n \cdot r` on row vectors
+({forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_apply`), whether or not $`N`
+is bounded. The one-strand algebra has zero differential, so the raw box differential squares to
 zero even without a truncation bound or a restriction on idempotent components
-(`TauCeti.TypeDStructure.typeABoxDifferential_comp_self_eq_zero_of_map_coeff_eq_zero`).
-With infinitely many nonzero summands this uses the zero value of `finsum`.
+({name}`TauCeti.TypeDStructure.typeABoxDifferential_comp_self_eq_zero_of_map_coeff_eq_zero`). With
+infinitely many nonzero summands this uses the zero value of {name}`finsum`.
 
-For the genus-one pointed matched circle, whose points `0, 1, 2, 3` are matched as `{0, 2}` and
-`{1, 3}`, the triples `(1, 2, 3)` and `(0, 1, 2)` give the operations
-`m_{n+3}(x, ρ₃, ρ₂₃, …, ρ₂₃, ρ₂) = x` and `m_{n+3}(x, ρ₂, ρ₁₂, …, ρ₁₂, ρ₁) = x` over the torus
-algebra, the shape of the type `A` modules of solid tori in bordered Floer homology; see
-`TauCeti.LowDimTopology.Bordered.Torus.TypeA`.
+For the genus-one pointed matched circle, whose points $`0, 1, 2, 3` are matched as $`\{0, 2\}` and
+$`\{1, 3\}`, the triples $`(1, 2, 3)` and $`(0, 1, 2)` give the operations
+$`m_{n+3}(x, \rho_3, \rho_{23}, \ldots, \rho_{23}, \rho_2) = x` and
+$`m_{n+3}(x, \rho_2, \rho_{12}, \ldots, \rho_{12}, \rho_1) = x` over the torus algebra, the shape of
+the type $`A` modules of solid tori in bordered Floer homology; see
+{module -checked}`TauCeti.LowDimTopology.Bordered.Torus.TypeA`.
 
-**The `A∞` relations.** Write `e`, `f`, `p`, `q` and `r` for the coordinates of `I(i)`, of
-`I(k) = I(j)`, of `ρ_ij`, of `ρ_kj` and of `ρ_ki`. Since nothing lies strictly between `i` and `j`
-or between `k` and `i`, and only `i` lies strictly between `k` and `j`, the product formula for
-chord coordinates (`TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`) gives
+*The $`A_\infty` relations.* Write $`e`, $`f`, $`p`, $`q` and $`r` for the coordinates of $`I(i)`,
+of $`I(k) = I(j)`, of $`\rho_{ij}`, of $`\rho_{kj}` and of $`\rho_{ki}`. Since nothing lies strictly
+between $`i` and $`j` or between $`k` and $`i`, and only $`i` lies strictly between $`k` and $`j`,
+the product formula for chord coordinates ({name}`TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`)
+gives
 
-`e(ab) = e(a) e(b)`, `p(ab) = e(a) p(b) + p(a) f(b)`, `r(ab) = f(a) r(b) + r(a) e(b)` and
-`q(ab) = f(a) q(b) + r(a) p(b) + q(a) f(b)`.
+$`e(ab) = e(a) e(b)`, $`p(ab) = e(a) p(b) + p(a) f(b)`, $`r(ab) = f(a) r(b) + r(a) e(b)` and
+$`q(ab) = f(a) q(b) + r(a) p(b) + q(a) f(b)`.
 
-The algebra has zero differential, so the relation of length `n` reads
-`∑ m(m(x, a₁, …, aₛ), aₛ₊₁, …, aₙ) + ∑ m(x, a₁, …, aₗ aₗ₊₁, …, aₙ) = 0`. Splitting off the first
-input, each product term `p(aₗ aₗ₊₁)`, `q(aₗ aₗ₊₁)` or `r(aₗ aₗ₊₁)` produces one term `r p`, which
-cancels the composite term breaking the word between `aₗ` and `aₗ₊₁`, and terms with an idempotent
-coordinate, which cancel in pairs between adjacent positions, over a ring of characteristic two.
-The proof runs by induction on the word, read as a list.
+The algebra has zero differential, so the relation of length $`n` reads
+$`\sum m(m(x, a_1, \ldots, a_s), a_{s+1}, \ldots, a_n) + \sum m(x, a_1, \ldots, a_l a_{l+1}, \ldots, a_n) = 0`.
+Splitting off the first input, each product term $`p(a_l a_{l+1})`, $`q(a_l a_{l+1})` or
+$`r(a_l a_{l+1})` produces one term $`r p`, which cancels the composite term breaking the word
+between $`a_l` and $`a_{l+1}`, and terms with an idempotent coordinate, which cancel in pairs
+between adjacent positions, over a ring of characteristic two. The proof runs by induction on the
+word, read as a list.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.threePointTypeA`: the one-generator type `A` module of three points.
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA`: the one-generator type $`A` module of three
+  points.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.threePointTypeA_act_one_apply`,
-  `TauCeti.StrandsAlgebra.threePointTypeA_act_add_two_apply`: its operations.
-* `TauCeti.StrandsAlgebra.threePointTypeA_act_cons_snoc`:
-  `m_{n+3}(x, ρ_ij, ρ_kj, …, ρ_kj, ρ_ki) = x`.
-* `TauCeti.StrandsAlgebra.isStrictlyUnital_threePointTypeA`: it is strictly unital.
-* `TauCeti.StrandsAlgebra.finrank_typeABoxTensor_threePointTypeA`: the box tensor product with a
-  type `D` structure is free on the generators at the idempotent `I(i)`.
-* `TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left`,
-  `TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right`:
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_one_apply`,
+  {forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_add_two_apply`: its operations.
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA_act_cons_snoc`:
+  $`m_{n+3}(x, \rho_{ij}, \rho_{kj}, \ldots, \rho_{kj}, \rho_{ki}) = x`.
+* {forward}`TauCeti.StrandsAlgebra.isStrictlyUnital_threePointTypeA`: it is strictly unital.
+* {forward}`TauCeti.StrandsAlgebra.finrank_typeABoxTensor_threePointTypeA`: the box tensor product
+  with a type $`D` structure is free on the generators at the idempotent $`I(i)`.
+* {forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left`,
+  {forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right`:
   conditions on the coefficients for the box tensor differential to vanish.
-* `TauCeti.StrandsAlgebra.finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero`: the
-  rank of the homology of the box tensor product when its differential vanishes.
-* `TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_apply`: the box tensor differential
-  as the right action of `e + ∑_{n < K} p * q ^ n * r`.
-* `TauCeti.StrandsAlgebra.coeff_map_oneStrandChordCoord_mul_coeff_map_oneStrandChordCoord_eq_zero`:
-  without idempotent components, the structure equation of `N` implies `r * p = 0`.
+* {forward}`TauCeti.StrandsAlgebra.finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero`:
+  the rank of the homology of the box tensor product when its differential vanishes.
+* {forward}`TauCeti.StrandsAlgebra.typeABoxDifferential_threePointTypeA_apply`: the box tensor
+  differential as the right action of $`e + \sum_{n < K} p \cdot q^n \cdot r`.
+* {forward}`TauCeti.StrandsAlgebra.coeff_map_oneStrandChordCoord_mul_coeff_map_oneStrandChordCoord_eq_zero`:
+  without idempotent components, the structure equation of $`N` implies $`r \cdot p = 0`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  §2.1 (`A∞` modules over `𝔽₂`), Chapter 2 (the box tensor product) and Chapter 11 (the type `A`
-  modules of solid tori).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.1
+  ($`A_\infty` modules over $`\mathbb{F}_2`), Chapter 2 (the box tensor product) and Chapter 11 (the
+  type $`A` modules of solid tori).
 -/
 
 public section
@@ -122,10 +134,10 @@ namespace StrandsAlgebra
 
 /-! ### Weights of words
 
-The operations of the module weigh a word `a₁ ⋯ aₙ` of algebra inputs by `e(a₁)` when `n = 1` and
-by `p(a₁) q(a₂) ⋯ q(aₙ₋₁) r(aₙ)` when `n ≥ 2`. The `A∞` relations are identities between these
-weights, proved here for lists over any multiplication with coordinates satisfying the four
-product formulas. -/
+The operations of the module weigh a word $`a_1 \cdots a_n` of algebra inputs by $`e(a_1)` when
+$`n = 1` and by $`p(a_1) q(a_2) \cdots q(a_{n-1}) r(a_n)` when $`n \ge 2`. The $`A_\infty` relations
+are identities between these weights, proved here for lists over any multiplication with coordinates
+satisfying the four product formulas. -/
 
 section Word
 
@@ -133,14 +145,14 @@ variable {A S : Type*} [Mul A] [CommRing S]
 
 variable (e p q r : A → S)
 
-/-- The weight `q(a₁) ⋯ q(aₙ₋₁) r(aₙ)` of a nonempty word. -/
+/-- The weight $`q(a_1) \cdots q(a_{n-1}) r(a_n)` of a nonempty word. -/
 private def tailWeight : List A → S
   | [] => 0
   | [z] => r z
   | y :: z :: L => q y * tailWeight (z :: L)
 
-/-- The weight `e(a₁)` of a word of length one, and `p(a₁) q(a₂) ⋯ q(aₙ₋₁) r(aₙ)` of a word of
-length `n ≥ 2`. -/
+/-- The weight $`e(a_1)` of a word of length one, and $`p(a_1) q(a_2) \cdots q(a_{n-1}) r(a_n)` of a
+word of length $`n \ge 2`. -/
 private def wordWeight : List A → S
   | [] => 0
   | [x] => e x
@@ -161,8 +173,8 @@ private theorem wordWeight_cons_of_ne_nil (x : A) {L : List A} (hL : L ≠ []) :
   | cons z L => rfl
 
 omit [Mul A] in
-/-- The product of `q` over all but the last letter and `r` at the last letter of a word is its
-tail weight. -/
+/-- The product of {lean}`q` over all but the last letter and {lean}`r` at the last letter of a word
+is its tail weight. -/
 private theorem prod_ite_eq_tailWeight (m : ℕ) (g : Fin (m + 1) → A) :
     ∏ l : Fin (m + 1), (if (l : ℕ) = m then r (g l) else q (g l)) =
       tailWeight q r (List.ofFn g) := by
@@ -178,7 +190,7 @@ variable {e p q r} (f : A → S) [CharP S 2]
   (hr : ∀ x y, r (x * y) = f x * r y + r x * e y)
 
 include hq hr in
-/-- The relation for the tail weights of a word `y z L` of length at least two. -/
+/-- The relation for the tail weights of a word {lean}`y :: z :: L` of length at least two. -/
 private theorem tailWeight_relation (y z : A) (L : List A) :
     f y * tailWeight q r (z :: L) +
         ∑ s ∈ range (L.length + 2), wordWeight e p q r ((y :: z :: L).drop (s + 1)) *
@@ -218,9 +230,9 @@ private theorem tailWeight_relation (y z : A) (L : List A) :
     linear_combination q y * ih z w + (f y * q z + r y * p z) * tailWeight q r (w :: L) * h2
 
 include he hp hq hr in
-/-- **The `A∞` relation for word weights**: for every word `L`, the sum over the splittings of `L`
-into two words of the products of their weights, plus the weights of the words obtained by
-multiplying two adjacent letters, vanishes. -/
+/-- *The $`A_\infty` relation for word weights*: for every word {lean}`L`, the sum over the
+splittings of {lean}`L` into two words of the products of their weights, plus the weights of the
+words obtained by multiplying two adjacent letters, vanishes. -/
 private theorem wordWeight_relation (L : List A) :
     ∑ s ∈ range (L.length + 1), wordWeight e p q r (L.drop s) * wordWeight e p q r (L.take s) +
       ∑ l ∈ range (L.length - 1), wordWeight e p q r (List.contractNth l (· * ·) L) = 0 := by
@@ -276,9 +288,9 @@ variable {R α β : Type*} [CommRing R] [LinearOrder α] [Fintype α] [Decidable
   {k i j : α} (hki : k < i) (hij : i < j)
 
 variable (R) in
-/-- The coordinate read by the operation `m_{n+1}` at its input `l`: the coordinate of the
-idempotent of `i` for `n = 1`, and for `n ≥ 2` that of `ρ_ij` at the first input, of `ρ_ki` at the
-last and of `ρ_kj` in between. -/
+/-- The coordinate read by the operation $`m_{n+1}` at its input {lean}`l`: the coordinate of the
+idempotent of {lean}`i` for $`n = 1`, and for $`n \ge 2` that of $`\rho_{ij}` at the first input, of
+$`\rho_{ki}` at the last and of $`\rho_{kj}` in between. -/
 private def threePointCoord (n : ℕ) (l : Fin n) : Module.Dual R (matchedSummand R M 1) :=
   if n = 1 then oneStrandIdemCoord R M ⟨M i, i, rfl⟩
   else if (l : ℕ) = 0 then oneStrandChordCoord R M hij
@@ -286,7 +298,7 @@ private def threePointCoord (n : ℕ) (l : Fin n) : Module.Dual R (matchedSumman
   else oneStrandChordCoord R M (hki.trans hij)
 
 variable (R) in
-/-- The operations of the one-generator module of the three points `k < i < j`. -/
+/-- The operations of the one-generator module of the three points $`k < i < j`. -/
 private def threePointAct :
     (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ matchedSummand R M 1) (R →ₗ[R] R)
   | 0 => 0
@@ -320,7 +332,7 @@ variable {M hki hij} (hM : M k = M j) (hbetween : ∀ m, k < m → m < j → m =
 include hM hbetween
 
 include hki in
-/-- The coordinate of `ρ_ij` of a product. -/
+/-- The coordinate of $`\rho_{ij}` of a product. -/
 private theorem chordCoord_ij_mul (x y : matchedSummand R M 1) :
     oneStrandChordCoord R M hij (x * y) =
       oneStrandIdemCoord R M ⟨M i, i, rfl⟩ x * oneStrandChordCoord R M hij y +
@@ -332,7 +344,7 @@ private theorem chordCoord_ij_mul (x y : matchedSummand R M 1) :
       exact lt_irrefl i),
     add_zero, show (⟨M j, j, rfl⟩ : Set.range M) = ⟨M k, k, rfl⟩ from Subtype.ext hM.symm]
 
-/-- The coordinate of `ρ_kj` of a product. -/
+/-- The coordinate of $`\rho_{kj}` of a product. -/
 private theorem chordCoord_kj_mul (x y : matchedSummand R M 1) :
     oneStrandChordCoord R M (hki.trans hij) (x * y) =
       oneStrandIdemCoord R M ⟨M k, k, rfl⟩ x * oneStrandChordCoord R M (hki.trans hij) y +
@@ -347,7 +359,7 @@ private theorem chordCoord_kj_mul (x y : matchedSummand R M 1) :
 
 omit hM in
 include hij in
-/-- The coordinate of `ρ_ki` of a product. -/
+/-- The coordinate of $`\rho_{ki}` of a product. -/
 private theorem chordCoord_ki_mul (x y : matchedSummand R M 1) :
     oneStrandChordCoord R M hki (x * y) =
       oneStrandIdemCoord R M ⟨M k, k, rfl⟩ x * oneStrandChordCoord R M hki y +
@@ -359,7 +371,7 @@ private theorem chordCoord_ki_mul (x y : matchedSummand R M 1) :
       exact lt_irrefl i),
     add_zero]
 
-/-- **The `A∞` relations** of the operations of the module of three points. -/
+/-- *The $`A_\infty` relations* of the operations of the module of three points. -/
 private theorem threePointAct_stasheff [CharP R 2] (N : ℕ) (a : Fin N → matchedSummand R M 1)
     (x : R) :
     ungradedStasheffComp (threePointAct R M hki hij) N a x +
@@ -403,12 +415,13 @@ private theorem threePointAct_stasheff [CharP R 2] (N : ℕ) (a : Fin N → matc
   rw [hdiff, add_zero, hcomp, hmul, ← add_mul, h, zero_mul]
 
 variable (R M hki hij) in
-/-- **The one-generator type `A` module of three points** `k < i < j`, where `i` is the only point
-strictly between `k` and `j` and `k` and `j` are matched, over a ring of characteristic two. It is
-the `A∞` right module `R` over the matched summand with one strand whose operation `m₂(x, a)` is
-`x` times the coordinate of the idempotent `I(i)` in `a`, and whose operation `m_{n+1}`, `n ≥ 2`,
-multiplies `x` by the coordinates of `ρ_ij` in the first input, of `ρ_ki` in the last and of `ρ_kj`
-in the others. So `m₂(x, I(i)) = x` and `m_{n+3}(x, ρ_ij, ρ_kj, …, ρ_kj, ρ_ki) = x`. -/
+/-- *The one-generator type $`A` module of three points* $`k < i < j`, where {lean}`i` is the only
+point strictly between {lean}`k` and {lean}`j` and {lean}`k` and {lean}`j` are matched, over a ring
+of characteristic two. It is the $`A_\infty` right module {lean}`R` over the matched summand with
+one strand whose operation $`m_2(x, a)` is $`x` times the coordinate of the idempotent $`I(i)` in
+$`a`, and whose operation $`m_{n+1}`, $`n \ge 2`, multiplies $`x` by the coordinates of $`\rho_{ij}`
+in the first input, of $`\rho_{ki}` in the last and of $`\rho_{kj}` in the others. So
+$`m_2(x, I(i)) = x` and $`m_{n+3}(x, \rho_{ij}, \rho_{kj}, \ldots, \rho_{kj}, \rho_{ki}) = x`. -/
 def threePointTypeA [CharP R 2] :
     UngradedAInfinityRightModule (matchedSummandDifferential R M 1) R where
   act := threePointAct R M hki hij
@@ -416,24 +429,25 @@ def threePointTypeA [CharP R 2] :
 
 variable [CharP R 2]
 
-/-- The operations of the module of three points are `threePointAct`. -/
+/-- The operations of the module of three points are {name}`threePointAct`. -/
 private theorem threePointTypeA_act :
     (threePointTypeA R M hki hij hM hbetween).act = threePointAct R M hki hij :=
   rfl
 
-/-- The operation `m₁` of the module of three points vanishes. -/
+/-- The operation $`m_1` of the module of three points vanishes. -/
 @[simp]
 theorem threePointTypeA_act_zero : (threePointTypeA R M hki hij hM hbetween).act 0 = 0 := by
   rw [threePointTypeA_act, threePointAct]
 
-/-- **The operation `m₂`** of the module of three points multiplies by the coordinate of the
-idempotent `I(i)`. -/
+/-- *The operation $`m_2`* of the module of three points multiplies by the coordinate of the
+idempotent $`I(i)`. -/
 theorem threePointTypeA_act_one_apply (a : Fin 1 → matchedSummand R M 1) (x : R) :
     (threePointTypeA R M hki hij hM hbetween).act 1 a x =
       oneStrandIdemCoord R M ⟨M i, i, rfl⟩ (a 0) * x := by
   simp [threePointTypeA, threePointAct_succ_apply, threePointCoord]
 
-/-- The idempotent `I(i)` acts by the identity through `m₂`, and the other idempotents by zero. -/
+/-- The idempotent $`I(i)` acts by the identity through $`m_2`, and the other idempotents by zero.
+-/
 @[simp]
 theorem threePointTypeA_act_one_oneStrandIdem (p : Set.range M) (x : R) :
     (threePointTypeA R M hki hij hM hbetween).act 1 (fun _ ↦ oneStrandIdem R M p) x =
@@ -441,8 +455,9 @@ theorem threePointTypeA_act_one_oneStrandIdem (p : Set.range M) (x : R) :
   rw [threePointTypeA_act_one_apply, oneStrandIdemCoord_oneStrandIdem]
   split_ifs <;> simp
 
-/-- **The higher operations** of the module of three points: `m_{n+3}(x, a₀, …, aₙ₊₁)` is `x`
-times the coordinates of `ρ_ij` in `a₀`, of `ρ_kj` in `a₁, …, aₙ` and of `ρ_ki` in `aₙ₊₁`. -/
+/-- *The higher operations* of the module of three points: $`m_{n+3}(x, a_0, \ldots, a_{n+1})` is
+{lean}`x` times the coordinates of $`\rho_{ij}` in $`a_0`, of $`\rho_{kj}` in $`a_1, \ldots, a_n`
+and of $`\rho_{ki}` in $`a_{n+1}`. -/
 theorem threePointTypeA_act_add_two_apply (n : ℕ) (a : Fin (n + 2) → matchedSummand R M 1)
     (x : R) :
     (threePointTypeA R M hki hij hM hbetween).act (n + 2) a x =
@@ -466,9 +481,10 @@ theorem threePointTypeA_act_add_two_apply (n : ℕ) (a : Fin (n + 2) → matched
     Fin.succ_last]
   ring
 
-/-- **The defining operations** of the module of three points:
-`m_{n+3}(x, ρ_ij, ρ_kj, …, ρ_kj, ρ_ki) = x`, with `n` copies of `ρ_kj`. In particular every
-operation `m_{n+3}` is nonzero, so this is not a differential module. -/
+/-- *The defining operations* of the module of three points:
+$`m_{n+3}(x, \rho_{ij}, \rho_{kj}, \ldots, \rho_{kj}, \rho_{ki}) = x`, with {lean}`n` copies of
+$`\rho_{kj}`. In particular every operation $`m_{n+3}` is nonzero, so this is not a differential
+module. -/
 theorem threePointTypeA_act_cons_snoc (n : ℕ) (x : R) :
     (threePointTypeA R M hki hij hM hbetween).act (n + 2)
         (Fin.cons (oneStrandChord R M hij)
@@ -477,8 +493,8 @@ theorem threePointTypeA_act_cons_snoc (n : ℕ) (x : R) :
   rw [threePointTypeA_act_add_two_apply]
   simp [← Fin.succ_last]
 
-/-- **The module of three points is strictly unital**: its operations `m_{n+1}`, `n ≥ 2`, vanish
-as soon as one input is an idempotent `I({p})`, whose chord coordinates vanish. -/
+/-- *The module of three points is strictly unital*: its operations $`m_{n+1}`, $`n \ge 2`, vanish
+as soon as one input is an idempotent $`I(\{p\})`, whose chord coordinates vanish. -/
 theorem isStrictlyUnital_threePointTypeA :
     (threePointTypeA R M hki hij hM hbetween).IsStrictlyUnital (oneStrandIdem R M) := by
   refine (UngradedAInfinityRightModule.isStrictlyUnital_iff _).2 fun n hn a l p hl ↦ ?_
@@ -502,8 +518,9 @@ variable {R α β : Type*} [CommRing R] [CharP R 2] [LinearOrder α] [Fintype α
   {hbetween : ∀ m, k < m → m < j → m = i} {X : Type*} [Fintype X]
   {N : TypeDStructure (matchedSummandDifferential R M 1) (oneStrandIdem R M) X}
 
-/-- An element of `X → R` lies in the box tensor product with the module of three points `k < i < j`
-exactly when it vanishes on the generators away from the idempotent `I(i)` of the module. -/
+/-- An element of $`X \to R` lies in the box tensor product with the module of three points
+$`k < i < j` exactly when it vanishes on the generators away from the idempotent $`I(i)` of the
+module. -/
 theorem mem_typeABoxTensor_threePointTypeA_iff {φ : X → R} :
     φ ∈ N.typeABoxTensor (threePointTypeA R M hki hij hM hbetween) ↔
       ∀ x, N.idem x ≠ ⟨M i, i, rfl⟩ → φ x = 0 := by
@@ -511,8 +528,8 @@ theorem mem_typeABoxTensor_threePointTypeA_iff {φ : X → R} :
   refine forall_congr' fun x ↦ ?_
   split_ifs with h <;> simp [h, eq_comm]
 
-/-- **The box tensor product with the module of three points** `k < i < j` is free on the
-generators of the type `D` structure at the idempotent `I(i)` of the module. -/
+/-- *The box tensor product with the module of three points* $`k < i < j` is free on the
+generators of the type $`D` structure at the idempotent $`I(i)` of the module. -/
 theorem finrank_typeABoxTensor_threePointTypeA :
     Module.finrank R (N.typeABoxTensor (threePointTypeA R M hki hij hM hbetween)) =
       Fintype.card {x // N.idem x = ⟨M i, i, rfl⟩} := by
@@ -533,8 +550,8 @@ theorem finrank_typeABoxTensor_threePointTypeA :
 variable [DecidableEq X]
 
 /-- The box tensor differential with the module of three points vanishes when no coefficient of the
-type `D` structure has a component along the idempotent `I(i)`, which `m₂` reads, and every higher
-operation vanishes on the coefficients along every path of generators. -/
+type $`D` structure has a component along the idempotent $`I(i)`, which $`m_2` reads, and every
+higher operation vanishes on the coefficients along every path of generators. -/
 private theorem typeABoxDifferential_threePointTypeA_eq_zero_of_act_add_two_eq_zero
     (hI : ∀ x y, oneStrandIdemCoord R M ⟨M i, i, rfl⟩ (N.coeff x y) = 0)
     (h : ∀ n (x : Fin (n + 2 + 1) → X), (threePointTypeA R M hki hij hM hbetween).act (n + 2)
@@ -546,9 +563,9 @@ private theorem typeABoxDifferential_threePointTypeA_eq_zero_of_act_add_two_eq_z
     | 1 => exact LinearMap.ext fun y ↦ by simp [threePointTypeA_act_one_apply, hI]
     | n + 2 => exact h n x
 
-/-- **The box tensor differential with the module of three points vanishes** when no coefficient of
-the type `D` structure has a component along the idempotent `I(i)` or along the chord `ρ_ij`, which
-the first (leftmost) input of every higher operation reads. -/
+/-- *The box tensor differential with the module of three points vanishes* when no coefficient of
+the type $`D` structure has a component along the idempotent $`I(i)` or along the chord
+$`\rho_{ij}`, which the first (leftmost) input of every higher operation reads. -/
 theorem typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left
     (hI : ∀ x y, oneStrandIdemCoord R M ⟨M i, i, rfl⟩ (N.coeff x y) = 0)
     (hρ : ∀ x y, oneStrandChordCoord R M hij (N.coeff x y) = 0) :
@@ -556,9 +573,9 @@ theorem typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_left
   typeABoxDifferential_threePointTypeA_eq_zero_of_act_add_two_eq_zero hI fun _ _ ↦
     LinearMap.ext fun _ ↦ by simp [threePointTypeA_act_add_two_apply, hρ]
 
-/-- **The box tensor differential with the module of three points vanishes** when no coefficient of
-the type `D` structure has a component along the idempotent `I(i)` or along the chord `ρ_ki`, which
-the last (rightmost) input of every higher operation reads. -/
+/-- *The box tensor differential with the module of three points vanishes* when no coefficient of
+the type $`D` structure has a component along the idempotent $`I(i)` or along the chord
+$`\rho_{ki}`, which the last (rightmost) input of every higher operation reads. -/
 theorem typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right
     (hI : ∀ x y, oneStrandIdemCoord R M ⟨M i, i, rfl⟩ (N.coeff x y) = 0)
     (hρ : ∀ x y, oneStrandChordCoord R M hki (N.coeff x y) = 0) :
@@ -566,10 +583,10 @@ theorem typeABoxDifferential_threePointTypeA_eq_zero_of_coord_eq_zero_right
   typeABoxDifferential_threePointTypeA_eq_zero_of_act_add_two_eq_zero hI fun _ _ ↦
     LinearMap.ext fun _ ↦ by simp [threePointTypeA_act_add_two_apply, hρ]
 
-/-- **The homology of the box tensor product with the module of three points** `k < i < j`, when
-its differential vanishes, is free on the generators of the type `D` structure at the idempotent
-`I(i)` of the module. It is stated for any module `Mm` equal to the module of three points, so that
-it applies to modules defined as one, whose strict unitality enters the differential. -/
+/-- *The homology of the box tensor product with the module of three points* $`k < i < j`, when its
+differential vanishes, is free on the generators of the type $`D` structure at the idempotent
+$`I(i)` of the module. It is stated for any module {lean}`Mm` equal to the module of three points,
+so that it applies to modules defined as one, whose strict unitality enters the differential. -/
 theorem finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero
     {Mm : UngradedAInfinityRightModule (matchedSummandDifferential R M 1) R}
     (hMm : Mm.IsStrictlyUnital (oneStrandIdem R M))
@@ -584,19 +601,20 @@ theorem finrank_homology_threePointTypeA_of_typeABoxDifferential_eq_zero
 
 /-! ### The box tensor differential as a matrix
 
-Write `e`, `p`, `q` and `r` for the matrices of coordinates of the coefficients of `N` along the
-idempotent `I(i)` and along the chords `ρ_ij`, `ρ_kj` and `ρ_ki`. The operation `m_{n+3}` of the
-module of three points reads `ρ_ij`, then `n` copies of `ρ_kj`, then `ρ_ki`, so along the paths of
-generators of `N` it adds up to the matrix product `p * q ^ n * r`, and the box tensor differential
-is the right action of `e + ∑ₙ p * q ^ n * r` on row vectors, once `p * q ^ K` vanishes. -/
+Write $`e`, $`p`, $`q` and $`r` for the matrices of coordinates of the coefficients of $`N` along
+the idempotent $`I(i)` and along the chords $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`. The
+operation $`m_{n+3}` of the module of three points reads $`\rho_{ij}`, then $`n` copies of
+$`\rho_{kj}`, then $`\rho_{ki}`, so along the paths of generators of $`N` it adds up to the matrix
+product $`p \cdot q^n \cdot r`, and the box tensor differential is the right action of
+$`e + \sum_n p \cdot q^n \cdot r` on row vectors, once $`p \cdot q^K` vanishes. -/
 
-/-- The operation `m₁` of the matrix module of the module of three points vanishes. -/
+/-- The operation $`m_1` of the matrix module of the module of three points vanishes. -/
 private theorem matrixAct_threePointTypeA_zero :
     (threePointTypeA R M hki hij hM hbetween).matrixAct X 0 (fun _ ↦ N.coeff) = 0 :=
   LinearMap.ext fun φ ↦ funext fun z ↦ by simp [UngradedAInfinityRightModule.matrixAct_apply]
 
-/-- The operation `m₂(·, δ)` of the matrix module of the module of three points is the right action
-of the coordinates of the coefficients of `N` along `I(i)`. -/
+/-- The operation $`m_2(\cdot, \delta)` of the matrix module of the module of three points is the
+right action of the coordinates of the coefficients of {lean}`N` along $`I(i)`. -/
 private theorem matrixAct_threePointTypeA_one (φ : X → R) :
     (threePointTypeA R M hki hij hM hbetween).matrixAct X 1 (fun _ ↦ N.coeff) φ =
       φ ᵥ* N.coeff.map (oneStrandIdemCoord R M ⟨M i, i, rfl⟩) := by
@@ -608,9 +626,9 @@ private theorem matrixAct_threePointTypeA_one (φ : X → R) :
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   split_ifs <;> simp [threePointTypeA_act_one_apply, mul_comm]
 
-/-- The operation `m_{n+3}(·, δ, …, δ)` of the matrix module of the module of three points is the
-right action of `p * q ^ n * r`, for the coordinate matrices `p`, `q` and `r` of the coefficients
-of `N` along `ρ_ij`, `ρ_kj` and `ρ_ki`. -/
+/-- The operation $`m_{n+3}(\cdot, \delta, \ldots, \delta)` of the matrix module of the module of
+three points is the right action of $`p \cdot q^n \cdot r`, for the coordinate matrices $`p`, $`q`
+and $`r` of the coefficients of {lean}`N` along $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`. -/
 private theorem matrixAct_threePointTypeA_add_two (n : ℕ) (φ : X → R) :
     (threePointTypeA R M hki hij hM hbetween).matrixAct X (n + 2) (fun _ ↦ N.coeff) φ =
       φ ᵥ* (N.coeff.map (oneStrandChordCoord R M hij) *
@@ -636,10 +654,12 @@ private theorem matrixAct_threePointTypeA_add_two (n : ℕ) (φ : X → R) :
     ring
   · rfl
 
-/-- **The box tensor differential with the module of three points as a matrix.** Let `e`, `p`, `q`
-and `r` be the matrices of coordinates of the coefficients of `N` along the idempotent `I(i)` and
-the chords `ρ_ij`, `ρ_kj` and `ρ_ki`. If `p * q ^ K = 0`, the box tensor differential is the right
-action `φ ↦ φ ᵥ* (e + ∑_{n < K} p * q ^ n * r)` on row vectors, whether or not `N` is bounded. -/
+/-- *The box tensor differential with the module of three points as a matrix.* Let $`e`, $`p`, $`q`
+and $`r` be the matrices of coordinates of the coefficients of {lean}`N` along the idempotent
+$`I(i)` and the chords $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`. If $`p \cdot q^K = 0`, the box
+tensor differential is the right action
+$`\varphi \mapsto \varphi \cdot (e + \sum_{n < K} p \cdot q^n \cdot r)` on row vectors, whether or
+not {lean}`N` is bounded. -/
 theorem typeABoxDifferential_threePointTypeA_apply {K : ℕ}
     (hK : N.coeff.map (oneStrandChordCoord R M hij) *
       N.coeff.map (oneStrandChordCoord R M (hki.trans hij)) ^ K = 0) (φ : X → R) :
@@ -662,11 +682,11 @@ theorem typeABoxDifferential_threePointTypeA_apply {K : ℕ}
     simp
 
 omit [CharP R 2] [DecidableEq X] in
-/-- **`ρ_ki` is never followed by `ρ_ij`** in a type `D` structure over the matched summand with
-one strand whose coefficients have no idempotent component: the product `r * p` of the matrices of
-coordinates of the coefficients along `ρ_ki` and `ρ_ij` vanishes. It is the `ρ_kj`-coordinate of
-the structure equation `δ * δ = 0`, since `ρ_ki ρ_ij = ρ_kj` is the only factorization of `ρ_kj`
-into chords. -/
+/-- *$`\rho_{ki}` is never followed by $`\rho_{ij}`* in a type $`D` structure over the matched
+summand with one strand whose coefficients have no idempotent component: the product $`r \cdot p` of
+the matrices of coordinates of the coefficients along $`\rho_{ki}` and $`\rho_{ij}` vanishes. It is
+the $`\rho_{kj}`-coordinate of the structure equation $`\delta \cdot \delta = 0`, since
+$`\rho_{ki} \rho_{ij} = \rho_{kj}` is the only factorization of $`\rho_{kj}` into chords. -/
 theorem coeff_map_oneStrandChordCoord_mul_coeff_map_oneStrandChordCoord_eq_zero
     (hM : M k = M j) (hbetween : ∀ m, k < m → m < j → m = i)
     (hI : ∀ x y p, oneStrandIdemCoord R M p (N.coeff x y) = 0) :

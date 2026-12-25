@@ -7,55 +7,58 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.AlexanderGrading
 public import TauCeti.LowDimTopology.Heegaard.HandleSlide.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alexander gradings after a handle slide
 
-Two doubly pointed Heegaard diagrams of a knot, or two multi-pointed diagrams of a link, are
-related by isotopies and handle slides away from the basepoints, and by stabilizations. A handle
-slide of an `α`-curve over another along an arc avoiding the basepoints keeps the old generators
-(`TauCeti.HeegaardRegionSystem.handleSlideGenerator`). This file shows that it changes neither the
-periodic values of the relative Alexander multigrading nor the relative Alexander multigrading of
-two old generators, both for the slide over a curve running along the region of the slide the same
-way as the slid curve (`TauCeti.HeegaardRegionSystem.handleSlide`) and for the slide over a curve
-running along it the other way (`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`). For a knot
-these are the periodic Alexander values and the relative Alexander grading
-`A(x) - A(y) = n_z(φ) - n_w(φ)`. The slide changes no basepoint, so the same `w`'s and `z`'s mark
-the components in both diagrams.
+Two doubly pointed Heegaard diagrams of a knot, or two multi-pointed diagrams of a link, are related
+by isotopies and handle slides away from the basepoints, and by stabilizations. A handle slide of an
+$`\alpha`-curve over another along an arc avoiding the basepoints keeps the old generators
+({name}`TauCeti.HeegaardRegionSystem.handleSlideGenerator`). This file shows that it changes neither
+the periodic values of the relative Alexander multigrading nor the relative Alexander multigrading
+of two old generators, both for the slide over a curve running along the region of the slide the
+same way as the slid curve ({name}`TauCeti.HeegaardRegionSystem.handleSlide`) and for the slide over
+a curve running along it the other way ({name}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`).
+For a knot these are the periodic Alexander values and the relative Alexander grading
+$`A(x) - A(y) = n_z(\varphi) - n_w(\varphi)`. The slide changes no basepoint, so the same $`w`'s and
+$`z`'s mark the components in both diagrams.
 
 Both statements come from the transport lemmas of
-`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`. The basepoints stay in the old regions
-(`TauCeti.HeegaardRegionSystem.handleSlide_basepoint`), so a domain of the new diagram has the
+{module}`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`. The basepoints stay in the old regions
+({name}`TauCeti.HeegaardRegionSystem.handleSlide_basepoint`), so a domain of the new diagram has the
 multiplicities at the basepoints of its restriction to the old regions. Its boundary is a
 combination of whole curves exactly when it is the transport of such a domain of the old diagram
-(`TauCeti.HeegaardRegionSystem.arcBoundary_handleSlide_eq_zero_iff`), so the periodic values agree;
-and it connects two old generators exactly when it is the transport of a domain connecting them in
-the old diagram (`TauCeti.HeegaardRegionSystem.isDomainBetween_handleSlide_iff`), so the relative
-gradings agree. These are the Alexander counterparts of
-`TauCeti.HeegaardRegionSystem.relativeGrading_handleSlide` for the Maslov grading.
+({name}`TauCeti.HeegaardRegionSystem.arcBoundary_handleSlide_eq_zero_iff`), so the periodic values
+agree; and it connects two old generators exactly when it is the transport of a domain connecting
+them in the old diagram ({name}`TauCeti.HeegaardRegionSystem.isDomainBetween_handleSlide_iff`), so
+the relative gradings agree. These are the Alexander counterparts of
+{name}`TauCeti.HeegaardRegionSystem.relativeGrading_handleSlide` for the Maslov grading.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_handleSlide` and
-  `TauCeti.HeegaardRegionSystem.periodicAlexanderValues_handleSlide`: the periodic values are
-  unchanged.
-* `TauCeti.HeegaardRegionSystem.coe_relativeComponentAlexanderGrading_handleSlide` and
-  `TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_handleSlide`: the relative
-  Alexander multigrading of two old generators is unchanged, modulo the periodic values, or exactly
-  when they vanish.
-* `TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_handleSlide` and
-  `TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_handleSlide`: the same for the relative
-  Alexander grading of a knot.
-* The same statements for `TauCeti.HeegaardRegionSystem.oppositeHandleSlide`.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_handleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.periodicAlexanderValues_handleSlide`: the periodic values
+  are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeComponentAlexanderGrading_handleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_handleSlide`: the
+  relative Alexander multigrading of two old generators is unchanged, modulo the periodic values, or
+  exactly when they vanish.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeAlexanderGrading_handleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_handleSlide`: the same for the
+  relative Alexander grading of a knot.
+* The same statements for {name}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), §2: doubly pointed diagrams, the
   relative Alexander grading (Lemma 2.5) and the moves relating two diagrams of a knot
   (Proposition 2.2).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3: multi-pointed diagrams of links,
   their Alexander multigrading and their moves.
 -/
@@ -141,7 +144,7 @@ theorem coe_relativeAlexanderGrading_handleSlide (x y : H.Generator) :
     (H.exists_isDomainBetween_handleSlide h)
     fun _ => H.isDomainBetween_comp_inl_of_handleSlide h
 
-/-- When the periodic Alexander values vanish, as for a knot in `S³`, a handle slide does not
+/-- When the periodic Alexander values vanish, as for a knot in $`S^3`, a handle slide does not
 change the relative Alexander grading of two old generators. -/
 theorem relativeAlexanderGrading_handleSlide (hA : H.periodicAlexanderValues w z = ⊥)
     (x y : H.Generator) :
@@ -228,7 +231,7 @@ theorem coe_relativeAlexanderGrading_oppositeHandleSlide (x y : H.Generator) :
     (H.exists_isDomainBetween_oppositeHandleSlide h)
     fun _ => H.isDomainBetween_comp_inl_of_oppositeHandleSlide h
 
-/-- When the periodic Alexander values vanish, as for a knot in `S³`, a handle slide does not
+/-- When the periodic Alexander values vanish, as for a knot in $`S^3`, a handle slide does not
 change the relative Alexander grading of two old generators. -/
 theorem relativeAlexanderGrading_oppositeHandleSlide (hA : H.periodicAlexanderValues w z = ⊥)
     (x y : H.Generator) :

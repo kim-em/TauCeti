@@ -10,121 +10,127 @@ public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Basic
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.StrandCount
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive idempotents of the strands algebra and of the matched subalgebra
 
 Every strand of a strand diagram goes upwards, so the only way a concatenation of diagrams can
 consist of horizontal strands is for each factor to consist of horizontal strands. This file
-turns that observation into the structure of the idempotents of the strands algebra `A(n)` of
+turns that observation into the structure of the idempotents of the strands algebra $`A(n)` of
 Lipshitz, Ozsváth and Thurston and of its matched subalgebra
-`TauCeti.StrandsAlgebra.matchedSubalgebra`.
+{name}`TauCeti.StrandsAlgebra.matchedSubalgebra`.
 
-The *length* of a diagram `φ` (`TauCeti.StrandDiagram.length`, defined with the grading) is the
-total distance its strands climb, measured by the positions of their end points in the order of
-`α`. It is additive under concatenation, nonnegative, bounded by `(#α)²`, and it vanishes exactly
-on the identity diagrams `idOn S`. Consequently:
+The _length_ of a diagram $`\varphi` ({name}`TauCeti.StrandDiagram.length`, defined with the
+grading) is the total distance its strands climb, measured by the positions of their end points in
+the order of $`\alpha`. It is additive under concatenation, nonnegative, bounded by $`(\#\alpha)^2`,
+and it vanishes exactly on the identity diagrams $`\operatorname{idOn}(S)`. Consequently:
 
-* the *horizontal part* (`TauCeti.StrandsAlgebra.horizontalPart`), the projection onto the span
-  of the idempotents `I(S)`, is an algebra endomorphism, and it is the sum
-  `∑ₛ x_{I(S)} I(S)` of the coefficients of `x` on the identity diagrams;
-* its kernel is nil: an element with zero horizontal part has vanishing `((#α)² + 1)`-st power
-  (`TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`), because a product of
-  diagrams that are not identity diagrams has length at least the number of factors.
+* the _horizontal part_ ({forward}`TauCeti.StrandsAlgebra.horizontalPart`), the projection onto the
+  span of the idempotents $`I(S)`, is an algebra endomorphism, and it is the sum
+  $`\sum_S x_{I(S)} I(S)` of the coefficients of $`x` on the identity diagrams;
+* its kernel is nil: an element with zero horizontal part has vanishing $`((\#\alpha)^2 + 1)`-st
+  power ({forward}`TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`), because a product
+  of diagrams that are not identity diagrams has length at least the number of factors.
 
-A diagram from `S` to `S` has length zero, so it is `idOn S`: over any commutative semiring the
-corner `I(S) A(n) I(S)` is spanned by `I(S)`, with `I(S) x I(S) = x_{I(S)} I(S)`
-(`TauCeti.StrandsAlgebra.idem_mul_mul_idem`). Hence the idempotents of the corner ring are the
-`c I(S)` with `c` an idempotent of the coefficient ring
-(`TauCeti.StrandsAlgebra.eq_smul_idem_of_isIdempotentElem`). A diagram with a strand at every
-point starts and ends at every point, so the part `A(n, n)` with `n` strands is the corner of
-`I({1, …, n})`, spanned by this idempotent
-(`TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`), and the differential vanishes
-on it.
+A diagram from $`S` to $`S` has length zero, so it is $`\operatorname{idOn}(S)`: over any
+commutative semiring the corner $`I(S) A(n) I(S)` is spanned by $`I(S)`, with
+$`I(S) x I(S) = x_{I(S)} I(S)` ({forward}`TauCeti.StrandsAlgebra.idem_mul_mul_idem`). Hence the
+idempotents of the corner ring are the $`c I(S)` with $`c` an idempotent of the coefficient ring
+({forward}`TauCeti.StrandsAlgebra.eq_smul_idem_of_isIdempotentElem`). A diagram with a strand at
+every point starts and ends at every point, so the part $`A(n, n)` with $`n` strands is the corner
+of $`I(\{1, \ldots, n\})`, spanned by this idempotent
+({forward}`TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`), and the differential
+vanishes on it.
 
-Primitivity holds over any commutative semiring in which `1` is primitive, such as a field or a
-local ring (`TauCeti.isPrimitiveIdempotent_one`); bordered Floer theory uses `𝔽₂`. The coefficient
-on an identity diagram `I(S)` is multiplicative (`TauCeti.StrandsAlgebra.repr_mul_idOn`), and an
-idempotent with no coefficient on any identity diagram has zero horizontal part, so it is
-nilpotent and hence zero
-(`TauCeti.StrandsAlgebra.eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero`). If an
-idempotent `e` splits as `f₁ + f₂` into orthogonal idempotents, the coefficients of `f₁` and `f₂`
-on an identity diagram `I(S)` of coefficient `1` in `e` split `1` into orthogonal idempotents of
-the coefficient ring, so one of them vanishes; when `f₁` and `f₂` have this coefficient on every
-identity diagram of `e`, the vanishing summand is zero. This applies to `e = I(S)` in `A(n)`
-(`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem`), so the `I(S)` are a complete set of
-primitive orthogonal idempotents of `A(n)`
-(`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_idem`).
+Primitivity holds over any commutative semiring in which $`1` is primitive, such as a field or a
+local ring ({name}`TauCeti.isPrimitiveIdempotent_one`); bordered Floer theory uses $`\mathbb{F}_2`.
+The coefficient on an identity diagram $`I(S)` is multiplicative
+({name}`TauCeti.StrandsAlgebra.repr_mul_idOn`), and an idempotent with no coefficient on any
+identity diagram has zero horizontal part, so it is nilpotent and hence zero
+({forward}`TauCeti.StrandsAlgebra.eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero`). If an
+idempotent $`e` splits as $`f_1 + f_2` into orthogonal idempotents, the coefficients of $`f_1` and
+$`f_2` on an identity diagram $`I(S)` of coefficient $`1` in $`e` split $`1` into orthogonal
+idempotents of the coefficient ring, so one of them vanishes; when $`f_1` and $`f_2` have this
+coefficient on every identity diagram of $`e`, the vanishing summand is zero. This applies to
+$`e = I(S)` in $`A(n)` ({forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem`), so the
+$`I(S)` are a complete set of primitive orthogonal idempotents of $`A(n)`
+({forward}`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_idem`).
 
-This splitting argument is adapted from the proof that the vertex idempotents of a path algebra
-are primitive (`TauCeti.isPrimitiveIdempotent_vertexIdempotent`). The identity diagrams `idOn S`
-take the place of the trivial paths: the multiplicative coordinate on a trivial path becomes the
-coordinate on an identity diagram, and the arrow ideal, which contains no nonzero idempotent,
-becomes the elements with no coefficient on any identity diagram, whose idempotents vanish
-because they are nilpotent.
+This splitting argument is adapted from the proof that the vertex idempotents of a path algebra are
+primitive
+({name (scope := "TauCeti.RepresentationTheory.Quiver.PrimitiveIdempotent")}`TauCeti.isPrimitiveIdempotent_vertexIdempotent`).
+The identity diagrams $`\operatorname{idOn}(S)` take the place of the trivial paths: the
+multiplicative coordinate on a trivial path becomes the coordinate on an identity diagram, and the
+arrow ideal, which contains no nonzero idempotent, becomes the elements with no coefficient on any
+identity diagram, whose idempotents vanish because they are nilpotent.
 
-For the matched subalgebra of a matching `M`, the idempotent `I(s)` is the sum of the `I(S)` over
-the sets `S` containing exactly one point over each element of `s`. An element of the matched
-subalgebra has the same coefficient on all of these `I(S)`, because any two such sets are related
-by moving horizontal strands between matched points one at a time. The corner of `I(s)` contains
+For the matched subalgebra of a matching $`M`, the idempotent $`I(s)` is the sum of the $`I(S)` over
+the sets $`S` containing exactly one point over each element of $`s`. An element of the matched
+subalgebra has the same coefficient on all of these $`I(S)`, because any two such sets are related
+by moving horizontal strands between matched points one at a time. The corner of $`I(s)` contains
 diagrams that climb, so here the nilpotence of the kernel of the horizontal part is needed: an
-idempotent `e` in that corner agrees with `c I(s)` modulo a nilpotent element, and the two
+idempotent $`e` in that corner agrees with $`c I(s)` modulo a nilpotent element, and the two
 commute, so they are equal. Hence the idempotents of the matched subalgebra lying in the corner of
-`I(s)` are the `c I(s)`
-(`TauCeti.StrandsAlgebra.exists_isIdempotentElem_and_eq_smul_matchedIdem`); for coefficients
-without nontrivial idempotents they are `0` and `I(s)`
-(`TauCeti.StrandsAlgebra.eq_zero_or_eq_matchedIdem_of_isIdempotentElem`). The equality of the
-coefficients also makes the splitting argument above apply to `e = I(s)` in the matched
-subalgebra, over any commutative semiring in which `1` is primitive: for every set `s` of pairs of
-the matching, `I(s)` is a primitive idempotent of the matched subalgebra
-(`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem`), although for a matched pair with two
-points `I(s)` splits in `A(n)` as the sum of the two orthogonal `I(S)`. For the matching of a
-pointed matched circle `Z`, the matched subalgebra is `A(Z)`, so the `I(s)` are a complete set of
-primitive orthogonal idempotents of `A(Z)`
-(`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_matchedIdem`), and the left ideals
-`A(Z) I(s)` are indecomposable modules over a coefficient ring
-(`TauCeti.isPrimitiveIdempotent_iff_isIndecomposableModule`). Conversely, `I(s)` is primitive only
-when `s` is a set of pairs of the matching and `1` is primitive in the coefficient semiring, since
-a splitting `1 = a + b` gives the splitting `I(s) = a I(s) + b I(s)`
-(`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem_iff`).
+$`I(s)` are the $`c I(s)`
+({forward}`TauCeti.StrandsAlgebra.exists_isIdempotentElem_and_eq_smul_matchedIdem`); for
+coefficients without nontrivial idempotents they are $`0` and $`I(s)`
+({forward}`TauCeti.StrandsAlgebra.eq_zero_or_eq_matchedIdem_of_isIdempotentElem`). The equality of
+the coefficients also makes the splitting argument above apply to $`e = I(s)` in the matched
+subalgebra, over any commutative semiring in which $`1` is primitive: for every set $`s` of pairs of
+the matching, $`I(s)` is a primitive idempotent of the matched subalgebra
+({forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem`), although for a matched pair
+with two points $`I(s)` splits in $`A(n)` as the sum of the two orthogonal $`I(S)`. For the matching
+of a pointed matched circle $`Z`, the matched subalgebra is $`A(Z)`, so the $`I(s)` are a complete
+set of primitive orthogonal idempotents of $`A(Z)`
+({forward}`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_matchedIdem`), and the left ideals
+$`A(Z) I(s)` are indecomposable modules over a coefficient ring
+({name}`TauCeti.isPrimitiveIdempotent_iff_isIndecomposableModule`). Conversely, $`I(s)` is primitive
+only when $`s` is a set of pairs of the matching and $`1` is primitive in the coefficient semiring,
+since a splitting $`1 = a + b` gives the splitting $`I(s) = a I(s) + b I(s)`
+({forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem_iff`).
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.horizontalPart`: the projection onto the span of the `I(S)`, as an
-  algebra endomorphism.
+* {forward}`TauCeti.StrandsAlgebra.horizontalPart`: the projection onto the span of the $`I(S)`, as
+  an algebra endomorphism.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.horizontalPart_eq_sum`: the horizontal part is `∑ₛ x_{I(S)} I(S)`.
-* `TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`: elements with zero horizontal
-  part are nilpotent.
-* `TauCeti.StrandsAlgebra.idem_mul_mul_idem`: the corner of `I(S)` in `A(n)` is spanned by
-  `I(S)`.
-* `TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`: the part `A(n, n)` is spanned
-  by `I({1, …, n})`, and `TauCeti.StrandsAlgebra.differential_eq_zero_of_mem_strandCountPart_card`:
-  the differential vanishes on it.
-* `TauCeti.StrandsAlgebra.eq_smul_idem_of_isIdempotentElem`: the idempotents of the corner of
-  `I(S)` in `A(n)`.
-* `TauCeti.StrandsAlgebra.eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero`: an idempotent
-  of the strands algebra with no coefficient on any identity diagram is zero.
-* `TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem` and
-  `TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_idem`: the `I(S)` are a complete set of
-  primitive orthogonal idempotents of `A(n)`.
-* `TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem` and
-  `TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_matchedIdem`: the `I(s)` are a complete set
-  of primitive orthogonal idempotents of the matched subalgebra.
-* `TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem_iff`: `I(s)` is a primitive
-  idempotent of the matched subalgebra exactly when `s` is a set of pairs of the matching and `1`
+* {forward}`TauCeti.StrandsAlgebra.horizontalPart_eq_sum`: the horizontal part is
+  $`\sum_S x_{I(S)} I(S)`.
+* {forward}`TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`: elements with zero
+  horizontal part are nilpotent.
+* {forward}`TauCeti.StrandsAlgebra.idem_mul_mul_idem`: the corner of $`I(S)` in $`A(n)` is spanned
+  by $`I(S)`.
+* {forward}`TauCeti.StrandsAlgebra.strandCountPart_card_eq_span_idem_univ`: the part $`A(n, n)` is
+  spanned by $`I(\{1, \ldots, n\})`, and
+  {forward}`TauCeti.StrandsAlgebra.differential_eq_zero_of_mem_strandCountPart_card`: the
+  differential vanishes on it.
+* {forward}`TauCeti.StrandsAlgebra.eq_smul_idem_of_isIdempotentElem`: the idempotents of the corner
+  of $`I(S)` in $`A(n)`.
+* {forward}`TauCeti.StrandsAlgebra.eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero`: an
+  idempotent of the strands algebra with no coefficient on any identity diagram is zero.
+* {forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem` and
+  {forward}`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_idem`: the $`I(S)` are a complete
+  set of primitive orthogonal idempotents of $`A(n)`.
+* {forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem` and
+  {forward}`TauCeti.StrandsAlgebra.completeOrthogonalIdempotents_matchedIdem`: the $`I(s)` are a
+  complete set of primitive orthogonal idempotents of the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem_iff`: $`I(s)` is a primitive
+  idempotent of the matched subalgebra exactly when $`s` is a set of pairs of the matching and $`1`
   is primitive in the coefficient semiring.
-* `TauCeti.StrandsAlgebra.exists_isIdempotentElem_and_eq_smul_matchedIdem` and
-  `TauCeti.StrandsAlgebra.eq_zero_or_eq_matchedIdem_of_isIdempotentElem`: the idempotents of the
-  corner of `I(s)` in the matched subalgebra.
+* {forward}`TauCeti.StrandsAlgebra.exists_isIdempotentElem_and_eq_smul_matchedIdem` and
+  {forward}`TauCeti.StrandsAlgebra.eq_zero_or_eq_matchedIdem_of_isIdempotentElem`: the idempotents
+  of the corner of $`I(s)` in the matched subalgebra.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 and
-  §3.2 (the strands algebra, the algebra `A(Z)` and its idempotents `I(s)`).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 and
+  §3.2 (the strands algebra, the algebra $`A(Z)` and its idempotents $`I(s)`).
 -/
 
 public section
@@ -173,12 +179,12 @@ private theorem horizontalPartLinear_of_mul_of (φ ψ : StrandDiagram α) :
     split_ifs <;> simp [of_mul_of_of_not_composable hc]
 
 variable (R α) in
-/-- The **horizontal part** of an element of the strands algebra: the part of it supported on
-the identity diagrams `I(S)`, which is `∑ₛ x_{I(S)} I(S)`
-(`TauCeti.StrandsAlgebra.horizontalPart_eq_sum`). Since a concatenation of diagrams is an
+/-- The *horizontal part* of an element of the strands algebra: the part of it supported on
+the identity diagrams $`I(S)`, which is $`\sum_S x_{I(S)} I(S)`
+({forward}`TauCeti.StrandsAlgebra.horizontalPart_eq_sum`). Since a concatenation of diagrams is an
 identity diagram only when both factors are, it is an algebra endomorphism. Its kernel, the span
 of the diagrams with a strand that climbs, consists of nilpotent elements
-(`TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`). -/
+({forward}`TauCeti.StrandsAlgebra.pow_eq_zero_of_horizontalPart_eq_zero`). -/
 def horizontalPart : StrandsAlgebra R α →ₐ[R] StrandsAlgebra R α :=
   AlgHom.ofLinearMap horizontalPartLinear
     (by rw [← sum_idem, map_sum]; simp only [horizontalPartLinear_idem])
@@ -209,8 +215,8 @@ theorem repr_horizontalPart_apply (x : StrandsAlgebra R α) (φ : StrandDiagram 
       split_ifs <;> simp
     · split_ifs <;> simp [← basis_apply, hψφ]
 
-/-- **The horizontal part is the combination of the `I(S)` with the coefficients of the element
-on the identity diagrams.** -/
+/-- *The horizontal part is the combination of the $`I(S)` with the coefficients of the element
+on the identity diagrams.* -/
 theorem horizontalPart_eq_sum (x : StrandsAlgebra R α) :
     horizontalPart R α x = ∑ s : Finset α, (basis R α).repr x (idOn s) • idem s := by
   induction x using induction_on with
@@ -236,14 +242,14 @@ theorem horizontalPart_horizontalPart (x : StrandsAlgebra R α) :
   rw [horizontalPart_eq_sum x, map_sum]
   simp only [map_smul, horizontalPart_idem]
 
-/-- The horizontal part of `I(S) x` is `x_{I(S)} I(S)`. -/
+/-- The horizontal part of $`I(S) x` is $`x_{I(S)} I(S)`. -/
 theorem idem_mul_horizontalPart (s : Finset α) (x : StrandsAlgebra R α) :
     idem s * horizontalPart R α x = (basis R α).repr x (idOn s) • idem s := by
   simp only [horizontalPart_eq_sum, mul_sum, mul_smul_comm, idem_mul_idem, smul_ite, smul_zero,
     sum_ite_eq, mem_univ, ↓reduceIte]
 
-/-- **The corner `I(S) A(n) I(S)` is spanned by `I(S)`**: a diagram from `S` to `S` has length
-zero, so it is the identity diagram, and `I(S) x I(S)` is `x_{I(S)} I(S)`. -/
+/-- *The corner $`I(S) A(n) I(S)` is spanned by $`I(S)`*: a diagram from $`S` to $`S` has length
+zero, so it is the identity diagram, and $`I(S) x I(S)` is $`x_{I(S)} I(S)`. -/
 theorem idem_mul_mul_idem (s : Finset α) (x : StrandsAlgebra R α) :
     idem s * x * idem s = (basis R α).repr x (idOn s) • idem s := by
   induction x using induction_on with
@@ -264,14 +270,14 @@ theorem idem_mul_mul_idem (s : Finset α) (x : StrandsAlgebra R α) :
       · rw [of_mul_idem, ite_eq_right fun ht ↦ hφ ⟨hs, ht⟩, smul_zero]
       · rw [zero_mul, smul_zero]
 
-/-- Every element `x` of the corner `I(S) A(n) I(S)`, that is with `I(S) x = x = x I(S)`, is the
-multiple `x_{I(S)} I(S)` of `I(S)` by its coefficient on `I(S)`. -/
+/-- Every element {lean}`x` of the corner $`I(S) A(n) I(S)`, that is with $`I(S) x = x = x I(S)`, is
+the multiple $`x_{I(S)} I(S)` of $`I(S)` by its coefficient on $`I(S)`. -/
 theorem eq_smul_idem_of_idem_mul_eq_of_mul_idem_eq {x : StrandsAlgebra R α} {s : Finset α}
     (hl : idem s * x = x) (hr : x * idem s = x) : x = (basis R α).repr x (idOn s) • idem s := by
   rw [← idem_mul_mul_idem, hl, hr]
 
-/-- **The idempotents of the corner ring `I(S) A(n) I(S)`** are the multiples `c I(S)` by
-idempotents `c` of the coefficient ring; `c` is the coefficient of the idempotent on `I(S)`. -/
+/-- *The idempotents of the corner ring $`I(S) A(n) I(S)`* are the multiples $`c I(S)` by
+idempotents $`c` of the coefficient ring; $`c` is the coefficient of the idempotent on $`I(S)`. -/
 theorem eq_smul_idem_of_isIdempotentElem {e : StrandsAlgebra R α} {s : Finset α}
     (he : IsIdempotentElem e) (hl : idem s * e = e) (hr : e * idem s = e) :
     IsIdempotentElem ((basis R α).repr e (idOn s)) ∧
@@ -285,9 +291,9 @@ theorem eq_smul_idem_of_isIdempotentElem {e : StrandsAlgebra R α} {s : Finset �
     Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
   exact h
 
-/-- **The part `A(n, n)` with a strand at every point is spanned by the identity `I({1, …, n})`**:
-the only strand diagram with a strand at every point is the identity diagram, since two crossing
-strands cannot both go upwards when every point is an end point. -/
+/-- *The part $`A(n, n)` with a strand at every point is spanned by the identity
+$`I(\{1, \ldots, n\})`*: the only strand diagram with a strand at every point is the identity
+diagram, since two crossing strands cannot both go upwards when every point is an end point. -/
 theorem strandCountPart_card_eq_span_idem_univ :
     strandCountPart R (Fintype.card α) = R ∙ (idem univ : StrandsAlgebra R α) := by
   refine le_antisymm (fun x hx ↦ ?_) ((Submodule.span_singleton_le_iff_mem _ _).2 ?_)
@@ -307,7 +313,7 @@ theorem strandCountPart_card_eq_span_idem_univ :
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   · simpa using idem_mem_strandCountPart (R := R) (univ : Finset α)
 
-/-- **The differential vanishes on the part `A(n, n)` with a strand at every point**, which is
+/-- *The differential vanishes on the part $`A(n, n)` with a strand at every point*, which is
 spanned by an idempotent. -/
 theorem differential_eq_zero_of_mem_strandCountPart_card {x : StrandsAlgebra R α}
     (hx : x ∈ strandCountPart R (Fintype.card α)) : differential R α x = 0 := by
@@ -315,7 +321,7 @@ theorem differential_eq_zero_of_mem_strandCountPart_card {x : StrandsAlgebra R �
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hx
   rw [map_smul, differential_idem, smul_zero]
 
-/-- The horizontal part fixes the idempotents `I(s)` of the matched subalgebra. -/
+/-- The horizontal part fixes the idempotents $`I(s)` of the matched subalgebra. -/
 @[simp]
 theorem horizontalPart_matchedIdem {β : Type*} [DecidableEq β] (M : α → β) (s : Finset β) :
     horizontalPart R α (matchedIdem R M s) = matchedIdem R M s := by
@@ -324,8 +330,8 @@ theorem horizontalPart_matchedIdem {β : Type*} [DecidableEq β] (M : α → β)
 /-! ### The nilpotence of the kernel of the horizontal part -/
 
 variable (R α) in
-/-- The span of the diagrams of length at least `k`. These submodules form a multiplicative
-filtration that vanishes beyond `(#α)²`. -/
+/-- The span of the diagrams of length at least {lean}`k`. These submodules form a multiplicative
+filtration that vanishes beyond $`(\#\alpha)^2`. -/
 private def lengthFiltration (k : ℤ) : Submodule R (StrandsAlgebra R α) :=
   Submodule.span R ((fun φ ↦ (of φ : StrandsAlgebra R α)) '' {φ | k ≤ φ.length})
 
@@ -369,8 +375,8 @@ private theorem mem_lengthFiltration_one {x : StrandsAlgebra R α}
     exact zero_mem _
   · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨φ, length_pos hφ, rfl⟩)
 
-/-- **Elements with zero horizontal part are nilpotent:** a product of `n` diagrams that are not
-identity diagrams has length at least `n`, and no diagram is longer than `(#α)²`. -/
+/-- *Elements with zero horizontal part are nilpotent:* a product of $`n` diagrams that are not
+identity diagrams has length at least $`n`, and no diagram is longer than $`(\#\alpha)^2`. -/
 theorem pow_eq_zero_of_horizontalPart_eq_zero {x : StrandsAlgebra R α}
     (hx : horizontalPart R α x = 0) : x ^ (Fintype.card α ^ 2 + 1) = 0 := by
   have hx₁ := mem_lengthFiltration_one hx
@@ -393,8 +399,8 @@ theorem isNilpotent_of_horizontalPart_eq_zero {x : StrandsAlgebra R α}
 
 /-! ### Primitivity of the idempotents -/
 
-/-- **An idempotent of the strands algebra is detected by the identity diagrams.** An idempotent
-with no coefficient on any identity diagram `I(S)` has zero horizontal part, so it is nilpotent,
+/-- *An idempotent of the strands algebra is detected by the identity diagrams.* An idempotent
+with no coefficient on any identity diagram $`I(S)` has zero horizontal part, so it is nilpotent,
 hence zero. In other words, the span of the diagrams that are not identity diagrams contains no
 nonzero idempotent. -/
 theorem eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero {f : StrandsAlgebra R α}
@@ -403,10 +409,10 @@ theorem eq_zero_of_isIdempotentElem_of_forall_repr_idOn_eq_zero {f : StrandsAlge
   calc f = f ^ (Fintype.card α ^ 2 + 1) := (hf.pow_eq (Nat.succ_ne_zero _)).symm
     _ = 0 := pow_eq_zero_of_horizontalPart_eq_zero h0
 
-/-- The splitting step behind the primitivity of the idempotents. Let `e = f₁ + f₂` split into
-orthogonal idempotents, with `I(S)` an identity diagram of coefficient `1` in `e`. If, on every
-identity diagram with a nonzero coefficient in `e`, each `fᵢ` has its coefficient on `I(S)`, then
-`f₁` or `f₂` vanishes. -/
+/-- The splitting step behind the primitivity of the idempotents. Let $`e = f_1 + f_2` split into
+orthogonal idempotents, with $`I(S)` an identity diagram of coefficient $`1` in {lean}`e`. If, on
+every identity diagram with a nonzero coefficient in {lean}`e`, each $`f_i` has its coefficient on
+$`I(S)`, then {lean}`f₁` or {lean}`f₂` vanishes. -/
 private theorem eq_zero_or_eq_zero_of_add_eq (hR : IsPrimitiveIdempotent (1 : R))
     {e f₁ f₂ : StrandsAlgebra R α} {S : Finset α} (he : (basis R α).repr e (idOn S) = 1)
     (hcoord₁ : ∀ t, (basis R α).repr e (idOn t) ≠ 0 →
@@ -436,7 +442,7 @@ private theorem eq_zero_or_eq_zero_of_add_eq (hR : IsPrimitiveIdempotent (1 : R)
   · rw [← hsum, add_mul, h₁.eq, h₂₁, add_zero]
   · rw [← hsum, add_mul, h₁₂, h₂.eq, zero_add]
 
-/-- **The idempotents `I(S)` of the strands algebra are primitive**, as soon as `1` is primitive in
+/-- *The idempotents $`I(S)` of the strands algebra are primitive*, as soon as $`1` is primitive in
 the coefficient semiring. -/
 theorem isPrimitiveIdempotent_idem (hR : IsPrimitiveIdempotent (1 : R)) (S : Finset α) :
     IsPrimitiveIdempotent (idem S : StrandsAlgebra R α) := by
@@ -453,9 +459,9 @@ theorem isPrimitiveIdempotent_idem (hR : IsPrimitiveIdempotent (1 : R)) (S : Fin
     exact (basis R α).ne_zero _
   · rw [idem_def, basis_repr_of, Finsupp.single_eq_same]
 
-/-- **The idempotents `I(S)` of the strands algebra are a complete family of orthogonal
-idempotents**, indexed by the subsets `S` of the points: they are orthogonal idempotents summing to
-the unit. With `TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem`, they are a complete set of
+/-- *The idempotents $`I(S)` of the strands algebra are a complete family of orthogonal
+idempotents*, indexed by the subsets $`S` of the points: they are orthogonal idempotents summing to
+the unit. With {name}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_idem`, they are a complete set of
 primitive orthogonal idempotents of the strands algebra. -/
 theorem completeOrthogonalIdempotents_idem :
     CompleteOrthogonalIdempotents (idem : Finset α → StrandsAlgebra R α) where
@@ -467,9 +473,9 @@ section Matched
 
 variable {β : Type*} [DecidableEq β] {M : α → β}
 
-/-- **The idempotents `I(s)` of the matched subalgebra are primitive** there, for every set `s` of
-pairs of the matching, as soon as `1` is primitive in the coefficient semiring. For the matching of
-a pointed matched circle `Z`, these are the idempotents of the algebra `A(Z)`. -/
+/-- *The idempotents $`I(s)` of the matched subalgebra are primitive* there, for every set {lean}`s`
+of pairs of the matching, as soon as $`1` is primitive in the coefficient semiring. For the matching
+of a pointed matched circle $`Z`, these are the idempotents of the algebra $`A(Z)`. -/
 theorem isPrimitiveIdempotent_matchedIdem (hR : IsPrimitiveIdempotent (1 : R)) {s : Finset β}
     (hs : s ⊆ univ.image M) :
     IsPrimitiveIdempotent (matchedSubalgebraIdem R M s) := by
@@ -499,10 +505,10 @@ theorem isPrimitiveIdempotent_matchedIdem (hR : IsPrimitiveIdempotent (1 : R)) {
       ((congrArg Subtype.val hsum).trans (coe_matchedSubalgebraIdem M s))).imp
       Subtype.ext Subtype.ext
 
-/-- **The idempotents `I(s)` are primitive exactly when expected.** The idempotent `I(s)` of the
-matched subalgebra is primitive exactly when `s` is a set of pairs of the matching and `1` is
-primitive in the coefficient semiring: otherwise `I(s)` is zero, or a splitting `1 = a + b` gives
-the splitting `I(s) = a I(s) + b I(s)`. -/
+/-- *The idempotents $`I(s)` are primitive exactly when expected.* The idempotent $`I(s)` of the
+matched subalgebra is primitive exactly when {lean}`s` is a set of pairs of the matching and $`1` is
+primitive in the coefficient semiring: otherwise $`I(s)` is zero, or a splitting $`1 = a + b` gives
+the splitting $`I(s) = a I(s) + b I(s)`. -/
 theorem isPrimitiveIdempotent_matchedIdem_iff {s : Finset β} :
     IsPrimitiveIdempotent (matchedSubalgebraIdem R M s) ↔
       IsPrimitiveIdempotent (1 : R) ∧ s ⊆ univ.image M := by
@@ -533,10 +539,10 @@ theorem isPrimitiveIdempotent_matchedIdem_iff {s : Finset β} :
   · rw [← hcoeff b, h]
     simp
 
-/-- **The idempotents `I(s)` of the matched subalgebra are a complete family of orthogonal
-idempotents**, indexed by the sets `s` of pairs of the matching: they are orthogonal idempotents
-summing to its unit. With `TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem`, they are a
-complete set of primitive orthogonal idempotents of the matched subalgebra. -/
+/-- *The idempotents $`I(s)` of the matched subalgebra are a complete family of orthogonal
+idempotents*, indexed by the sets $`s` of pairs of the matching: they are orthogonal idempotents
+summing to its unit. With {name}`TauCeti.StrandsAlgebra.isPrimitiveIdempotent_matchedIdem`, they are
+a complete set of primitive orthogonal idempotents of the matched subalgebra. -/
 theorem completeOrthogonalIdempotents_matchedIdem :
     CompleteOrthogonalIdempotents fun s : (univ.image M).powerset ↦
       matchedSubalgebraIdem R M s where
@@ -556,10 +562,10 @@ section CommRing
 
 variable {R α : Type*} [CommRing R] [LinearOrder α] [Fintype α]
 
-/-- An idempotent `e` in the corner of an idempotent `i` fixed by the horizontal part, whose own
-horizontal part is `c i`, is `c i`, and `c` is idempotent when `i` has coefficient `1` on some
-diagram: the difference `e - c i` has zero horizontal part, so it is nilpotent, and `e` commutes
-with `c i`. -/
+/-- An idempotent {lean}`e` in the corner of an idempotent {lean}`i` fixed by the horizontal part,
+whose own horizontal part is {lean}`c • i`, is {lean}`c • i`, and {lean}`c` is idempotent when
+{lean}`i` has coefficient $`1` on some diagram: the difference {lean}`e - c • i` has zero horizontal
+part, so it is nilpotent, and {lean}`e` commutes with {lean}`c • i`. -/
 private theorem eq_smul_of_horizontalPart_eq_smul {e i : StrandsAlgebra R α} {c : R}
     {φ : StrandDiagram α} (he : IsIdempotentElem e) (hi : IsIdempotentElem i)
     (hih : horizontalPart R α i = i) (hiφ : (basis R α).repr i φ = 1)
@@ -577,8 +583,8 @@ private theorem eq_smul_of_horizontalPart_eq_smul {e i : StrandsAlgebra R α} {c
   · rw [map_sub, map_smul, hhe, hih, sub_self]
   · rw [Commute, SemiconjBy, mul_smul_comm, hr, smul_mul_assoc, hl]
 
-/-- Over a coefficient ring without idempotents besides `0` and `1`, a multiple of an element by
-an idempotent scalar is `0` or the element itself. -/
+/-- Over a coefficient ring without idempotents besides $`0` and $`1`, a multiple of an element by
+an idempotent scalar is $`0` or the element itself. -/
 private theorem smul_eq_zero_or_eq_of_isIdempotentElem (hR : IsPrimitiveIdempotent (1 : R))
     {c : R} (hc : IsIdempotentElem c) (x : StrandsAlgebra R α) : c • x = 0 ∨ c • x = x := by
   have := hR.nontrivial
@@ -590,8 +596,8 @@ private theorem smul_eq_zero_or_eq_of_isIdempotentElem (hR : IsPrimitiveIdempote
 
 variable {β : Type*} [DecidableEq β] {M : α → β}
 
-/-- **The idempotents of the matched subalgebra in the corner of `I(s)`** are the multiples
-`c I(s)` by idempotents `c` of the coefficient ring. -/
+/-- *The idempotents of the matched subalgebra in the corner of $`I(s)`* are the multiples
+$`c I(s)` by idempotents $`c` of the coefficient ring. -/
 theorem exists_isIdempotentElem_and_eq_smul_matchedIdem {e : StrandsAlgebra R α} {s : Finset β}
     (hm : e ∈ matchedSubalgebra R M) (he : IsIdempotentElem e)
     (hl : matchedIdem R M s * e = e) (hr : e * matchedIdem R M s = e) :
@@ -620,9 +626,9 @@ theorem exists_isIdempotentElem_and_eq_smul_matchedIdem {e : StrandsAlgebra R α
     refine ⟨0, IsIdempotentElem.zero, ?_⟩
     rw [h0, smul_zero, ← hl, h0, zero_mul]
 
-/-- **The idempotents `I(s)` do not split in the matched subalgebra** when the coefficient ring
-has no idempotents besides `0` and `1`: the only idempotents of the matched subalgebra in the
-corner of `I(s)` are `0` and `I(s)`. -/
+/-- *The idempotents $`I(s)` do not split in the matched subalgebra* when the coefficient ring
+has no idempotents besides $`0` and $`1`: the only idempotents of the matched subalgebra in the
+corner of $`I(s)` are $`0` and $`I(s)`. -/
 theorem eq_zero_or_eq_matchedIdem_of_isIdempotentElem (hR : IsPrimitiveIdempotent (1 : R))
     {e : StrandsAlgebra R α} {s : Finset β} (hm : e ∈ matchedSubalgebra R M)
     (he : IsIdempotentElem e) (hl : matchedIdem R M s * e = e)

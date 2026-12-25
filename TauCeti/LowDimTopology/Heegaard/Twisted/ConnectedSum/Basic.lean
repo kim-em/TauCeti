@@ -17,139 +17,148 @@ import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Exactness
 import TauCeti.LinearAlgebra.Finsupp.BaseChange
 import TauCeti.LinearAlgebra.Finsupp.MapRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted hat complex of a connected sum with `S¹ × S²`
+# The twisted hat complex of a connected sum with $`S^1 \times S^2`
 
-The connected sum `Y # (S¹ × S²)` has the Heegaard diagram
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere r₀`, obtained from a pointed diagram of `Y` by
-drawing a small `α`-circle and a small `β`-circle in a region `R₀`, meeting in two points `p` and
-`q`, and joining the lens between them to `R₀` by a tube. Its generators are the pairs `(x, p)`
-and `(x, q)` of a generator `x` of the original diagram and a new point, and its new regions are
-the two bigons `B₁` and `B₂` from `p` to `q`. This file computes the twisted hat complex of the
-connected sum, with coefficients in the group ring of its periodic domains, from that of the
-original diagram.
+The connected sum $`Y \# (S^1 \times S^2)` has the Heegaard diagram
+{forward_lean}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere r₀`, obtained from a pointed
+diagram of $`Y` by drawing a small $`\alpha`-circle and a small $`\beta`-circle in a region $`R_0`,
+meeting in two points $`p` and $`q`, and joining the lens between them to $`R_0` by a tube. Its
+generators are the pairs $`(x, p)` and $`(x, q)` of a generator $`x` of the original diagram and a
+new point, and its new regions are the two bigons $`B_1` and $`B_2` from $`p` to $`q`. This file
+computes the twisted hat complex of the connected sum, with coefficients in the group ring of its
+periodic domains, from that of the original diagram.
 
 The periodic domains of the connected sum are those of the original diagram together with the
-multiples of the sphere class `B₁ - B₂`: a periodic domain `P` of the connected sum corresponds to
-its restriction `Q` to the old regions and the integer `P(B₁) - P(R₀)`, and conversely `(Q, a)`
-goes to the extension of `Q` with multiplicities `Q(R₀) + a` on `B₁` and `Q(R₀) - a` on `B₂`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`). So the group ring of
-the periodic domains of the connected sum is the group ring `R` of those of the original diagram
-with a Laurent variable `t = t^{B₁ - B₂}` adjoined, and `R` maps into it by extending periodic
-domains (`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`).
+multiples of the sphere class $`B_1 - B_2`: a periodic domain $`P` of the connected sum corresponds
+to its restriction $`Q` to the old regions and the integer $`P(B_1) - P(R_0)`, and conversely
+$`(Q, a)` goes to the extension of $`Q` with multiplicities $`Q(R_0) + a` on $`B_1` and
+$`Q(R_0) - a` on $`B_2`
+({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`). So the group ring
+of the periodic domains of the connected sum is the group ring $`R` of those of the original diagram
+with a Laurent variable $`t = t^{B_1 - B_2}` adjoined, and $`R` maps into it by extending periodic
+domains ({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`).
 
-Reference domains `D_x` for the original diagram give reference domains for the connected sum
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains.sumCircleTimesSphere`): the reference generator
-of `(x, k)` is `(x₀, p)` for the reference generator `x₀` of `x`, with reference domain `D_x`
-extended by `D_x(R₀)` on `B₁` and by `D_x(R₀) + k` on `B₂`. The label of a domain of the
-connected sum is then the label of its restriction to the old regions, extended over the bigons
-(`TauCeti.HeegaardRegionSystem.ReferenceDomains.label_sumCircleTimesSphere`).
+Reference domains $`D_x` for the original diagram give reference domains for the connected sum
+({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.sumCircleTimesSphere`): the reference
+generator of $`(x, k)` is $`(x_0, p)` for the reference generator $`x_0` of $`x`, with reference
+domain $`D_x` extended by $`D_x(R_0)` on $`B_1` and by $`D_x(R_0) + k` on $`B_2`. The label of a
+domain of the connected sum is then the label of its restriction to the old regions, extended over
+the bigons ({forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.label_sumCircleTimesSphere`).
 
-With these choices, when `R₀` contains a basepoint, the twisted hat coefficients of the connected
+With these choices, when $`R_0` contains a basepoint, the twisted hat coefficients of the connected
 sum are:
 
-* from `(x, k)` to `(y, k)`, the twisted coefficient of the original diagram from `x` to `y`,
+* from $`(x, k)` to $`(y, k)`, the twisted coefficient of the original diagram from $`x` to $`y`,
   mapped into the larger group ring
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_self`): the counted
-  domains are those of the original diagram, extended by zero on the bigons;
-* from `(x, q)` to `(y, p)`, zero
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_one_zero`);
-* from `(x, p)` to `(x, q)`, in a weakly admissible nice diagram, `1 + t`
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_self`):
-  the counted domains are the two bigons, with labels `B₁ - B₂` and `0`;
-* from `(x, p)` to `(y, q)` with `x ≠ y`, in a nice diagram, zero
-  (`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne`).
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_self`): the
+  counted domains are those of the original diagram, extended by zero on the bigons;
+* from $`(x, q)` to $`(y, p)`, zero
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_one_zero`);
+* from $`(x, p)` to $`(x, q)`, in a weakly admissible nice diagram, $`1 + t`
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_self`):
+  the counted domains are the two bigons, with labels $`B_1 - B_2` and $`0`;
+* from $`(x, p)` to $`(y, q)` with $`x \ne y`, in a nice diagram, zero
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne`).
 
-In general the domains counted from `(x, p)` to `(y, q)` are the pairs of a nonnegative domain of
-Maslov index zero from `x` to `y` avoiding the basepoints and one of the two bigons
-(`TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_zero_one`); in a weakly
-admissible nice diagram the only such domain is the zero domain from `x` to itself
-(`TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`).
+In general the domains counted from $`(x, p)` to $`(y, q)` are the pairs of a nonnegative domain of
+Maslov index zero from $`x` to $`y` avoiding the basepoints and one of the two bigons
+({name}`TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_zero_one`); in a weakly
+admissible nice diagram the only such domain is the zero domain from $`x` to itself
+({name}`TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`).
 
-Hence the twisted hat differential of the connected sum is `∂ ⊗ 1 + 1 ⊗ κ`, where `∂` is the
-twisted hat differential of the original diagram with its coefficients extended to the larger
-group ring, and `κ` is the Koszul differential `p ↦ (1 + t) q`, `q ↦ 0`, of the new factor
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_single`). Under the
-augmentation `t ↦ 1` the coefficient `1 + t` becomes `0`, so `κ` vanishes. For weakly admissible
-nice diagrams this recovers the untwisted statement
-`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`,
-which itself holds without these hypotheses.
-**Homology.** The Koszul factor does not change the twisted homology. The ring map
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction` `ε`, induced by
-`(Q, a) ↦ Q`, sets `t` to `1` and is a left inverse of the map of group rings, and its kernel is
-generated by `1 + t` (`TauCeti.HeegaardRegionSystem.ker_sumCircleTimesSphereTwistedRetraction`).
-The twisted complex of the connected sum is the mapping cone of multiplication by `1 + t` on the
-extended twisted complex of the original diagram. Since `1 + t` is a nonzerodivisor, the cone
-computes the homology of the quotient by `1 + t`, which `ε` identifies with the original complex
-(`LinearMap.homologyMap_comp_snd_bijective`). Concretely, suppose that `R₀` contains a basepoint
-and that the original diagram is nice and weakly admissible. Then the projection
-`c ↦ (y ↦ ε (c (y, q)))` (`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`) is a
-chain map, and when moreover the twisted hat differential of the original diagram squares to zero,
-so does that of the connected sum
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_comp_self_eq_zero`) and
-the projection induces a bijection on twisted homology
-(`TauCeti.HeegaardRegionSystem.homologyMap_sumCircleTimesSphereTwistedProjection_bijective`). So
-the twisted homology of the connected sum is that of the original diagram, with the larger group
-ring acting through `ε` (`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv`,
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul`); in particular `1 + t`
-annihilates it. Besides the hypotheses on `R₀` and on the diagram, the vanishing of the square of
-the original twisted differential is assumed, as it is not proved for the incidence data in
-general. The augmentation of the whole group ring is not flat, so homology does not commute with
-it: this comparison is not a statement about the untwisted hat homology.
+Hence the twisted hat differential of the connected sum is $`\partial \otimes 1 + 1 \otimes \kappa`,
+where $`\partial` is the twisted hat differential of the original diagram with its coefficients
+extended to the larger group ring, and $`\kappa` is the Koszul differential $`p \mapsto (1 + t) q`,
+$`q \mapsto 0`, of the new factor
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_single`). Under
+the augmentation $`t \mapsto 1` the coefficient $`1 + t` becomes $`0`, so $`\kappa` vanishes. For
+weakly admissible nice diagrams this recovers the untwisted statement
+{name}`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`,
+which itself holds without these hypotheses. *Homology.* The Koszul factor does not change the
+twisted homology. The ring map
+{forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction` $`\varepsilon`,
+induced by $`(Q, a) \mapsto Q`, sets $`t` to $`1` and is a left inverse of the map of group rings,
+and its kernel is generated by $`1 + t`
+({forward}`TauCeti.HeegaardRegionSystem.ker_sumCircleTimesSphereTwistedRetraction`). The twisted
+complex of the connected sum is the mapping cone of multiplication by $`1 + t` on the extended
+twisted complex of the original diagram. Since $`1 + t` is a nonzerodivisor, the cone computes the
+homology of the quotient by $`1 + t`, which $`\varepsilon` identifies with the original complex
+({name}`LinearMap.homologyMap_comp_snd_bijective`). Concretely, suppose that $`R_0` contains a
+basepoint and that the original diagram is nice and weakly admissible. Then the projection
+$`c \mapsto (y \mapsto \varepsilon (c (y, q)))`
+({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`) is a chain map, and
+when moreover the twisted hat differential of the original diagram squares to zero, so does that of
+the connected sum
+({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_comp_self_eq_zero`)
+and the projection induces a bijection on twisted homology
+({forward}`TauCeti.HeegaardRegionSystem.homologyMap_sumCircleTimesSphereTwistedProjection_bijective`).
+So the twisted homology of the connected sum is that of the original diagram, with the larger group
+ring acting through $`\varepsilon`
+({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv`,
+{forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul`); in
+particular $`1 + t` annihilates it. Besides the hypotheses on $`R_0` and on the diagram, the
+vanishing of the square of the original twisted differential is assumed, as it is not proved for the
+incidence data in general. The augmentation of the whole group ring is not flat, so homology does
+not commute with it: this comparison is not a statement about the untwisted hat homology.
 
 On a geometric diagram the periodic domains of the connected sum are the second homology of
-`Y # (S¹ × S²)` and the counted domains are the holomorphic disks; neither identification is
-formalized here.
+$`Y \# (S^1 \times S^2)` and the counted domains are the holomorphic disks; neither identification
+is formalized here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`: the map of group rings induced by
-  `TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.sumCircleTimesSphere`: the reference domains of
-  the connected sum induced by reference domains of the original diagram.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction`: the ring map setting `t`
-  to `1`.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`: the map
-  `c ↦ (y ↦ ε (c (y, q)))` from the twisted complex of the connected sum to that of the original
-  diagram, a chain map when `R₀` contains a basepoint and the original diagram is nice and weakly
-  admissible.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv`: the induced
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`: the map of group rings
+  induced by {name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.sumCircleTimesSphere`: the reference
+  domains of the connected sum induced by reference domains of the original diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction`: the ring map
+  setting $`t` to $`1`.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`: the map
+  $`c \mapsto (y \mapsto \varepsilon (c (y, q)))` from the twisted complex of the connected sum to
+  that of the original diagram, a chain map when $`R_0` contains a basepoint and the original
+  diagram is nice and weakly admissible.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv`: the induced
   identification of twisted homologies.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.label_sumCircleTimesSphere`: the labels of
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.label_sumCircleTimesSphere`: the labels of
   domains of the connected sum.
-* `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_self`,
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_self`,
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne` and
-  `TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_one_zero`: the twisted
-  hat coefficients of the connected sum.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_single`: its twisted
-  hat differential is the twisted hat differential of the original diagram tensored with the
-  Koszul complex of `1 + t`.
-* `TauCeti.HeegaardRegionSystem.ker_sumCircleTimesSphereTwistedRetraction`: the kernel of `ε` is
-  generated by `1 + t`.
-* `TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_comp_self_eq_zero`: when
-  `R₀` contains a basepoint and the original diagram is nice and weakly admissible, the twisted
-  differential of the connected sum squares to zero if that of the original diagram does.
-* `TauCeti.HeegaardRegionSystem.homologyMap_sumCircleTimesSphereTwistedProjection_bijective`: under
-  the same hypotheses, the projection induces a bijection on twisted homology.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul` and
-  `TauCeti.HeegaardRegionSystem.sumCircleTimesSphere_one_add_single_smul_eq_zero`: the coefficients
-  act on the twisted homology of the connected sum through `ε`, so `1 + t` acts by zero.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_self`,
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_self`,
+  {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne`
+  and {forward}`TauCeti.HeegaardRegionSystem.twistedHatCoefficient_sumCircleTimesSphere_one_zero`:
+  the twisted hat coefficients of the connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_single`: its
+  twisted hat differential is the twisted hat differential of the original diagram tensored with the
+  Koszul complex of $`1 + t`.
+* {forward}`TauCeti.HeegaardRegionSystem.ker_sumCircleTimesSphereTwistedRetraction`: the kernel of
+  $`\varepsilon` is generated by $`1 + t`.
+* {forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_sumCircleTimesSphere_comp_self_eq_zero`:
+  when $`R_0` contains a basepoint and the original diagram is nice and weakly admissible, the
+  twisted differential of the connected sum squares to zero if that of the original diagram does.
+* {forward}`TauCeti.HeegaardRegionSystem.homologyMap_sumCircleTimesSphereTwistedProjection_bijective`:
+  under the same hypotheses, the projection induces a bijection on twisted homology.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul` and
+  {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere_one_add_single_smul_eq_zero`: the
+  coefficients act on the twisted homology of the connected sum through $`\varepsilon`, so $`1 + t`
+  acts by zero.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §8 (Floer homology with twisted
-  coefficients, and the twisted Floer homology of `S¹ × S²`).
+  coefficients, and the twisted Floer homology of $`S^1 \times S^2`).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   §10 (twisted coefficients for nice diagrams with several basepoints, and the auxiliary connected
-  sums with `S¹ × S²`).
+  sums with $`S^1 \times S^2`).
 -/
 
 public section
@@ -169,9 +178,9 @@ section PeriodicDomain
 
 variable (r₀ : Region)
 
-/-- The map from the group ring of the periodic domains of the original diagram to the group ring
-of the periodic domains of the connected sum with `S¹ × S²` in `r₀`, sending `t^Q` to `t^{Q'}` for
-the extension `Q'` of `Q` with multiplicity `Q(r₀)` on both bigons. -/
+/-- The map from the group ring of the periodic domains of the original diagram to the group ring of
+the periodic domains of the connected sum with $`S^1 \times S^2` in {lean}`r₀`, sending $`t^Q` to
+$`t^{Q'}` for the extension $`Q'` of $`Q` with multiplicity $`Q(r_0)` on both bigons. -/
 noncomputable def sumCircleTimesSphereRingHom :
     MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative (H.sumCircleTimesSphere r₀).periodicDomains) :=
@@ -179,7 +188,8 @@ noncomputable def sumCircleTimesSphereRingHom :
     ((H.sumCircleTimesSpherePeriodicDomainsEquiv r₀).toAddMonoidHom.comp
       (AddMonoidHom.inl _ _)))
 
-/-- The map of group rings sends the monomial `t^Q` to the monomial of the extension of `Q`. -/
+/-- The map of group rings sends the monomial $`t^Q` to the monomial of the extension of {lean}`Q`.
+-/
 @[simp]
 theorem sumCircleTimesSphereRingHom_single (Q : H.periodicDomains) (a : ZMod 2) :
     H.sumCircleTimesSphereRingHom r₀ (single (Multiplicative.ofAdd Q) a) =
@@ -192,10 +202,10 @@ section ReferenceDomains
 
 variable {H}
 
-/-- The reference domains of the connected sum with `S¹ × S²` in a region `r₀` induced by
-reference domains `D_x` of the original diagram: the reference generator of `(x, k)` is `(x₀, p)`
-for the reference generator `x₀` of `x`, and its reference domain is `D_x` extended by `D_x(r₀)`
-on the bigon `B₁` and by `D_x(r₀) + k` on the bigon `B₂`. -/
+/-- The reference domains of the connected sum with $`S^1 \times S^2` in a region {lean}`r₀` induced
+by reference domains $`D_x` of the original diagram: the reference generator of $`(x, k)` is
+$`(x_0, p)` for the reference generator $`x_0` of $`x`, and its reference domain is $`D_x` extended
+by $`D_x(r_0)` on the bigon $`B_1` and by $`D_x(r_0) + k` on the bigon $`B_2`. -/
 noncomputable def ReferenceDomains.sumCircleTimesSphere (r : H.ReferenceDomains) (r₀ : Region) :
     (H.sumCircleTimesSphere r₀).ReferenceDomains where
   base g := H.addBasepointGenerator r₀ (r.base ((H.addBasepointGeneratorEquiv r₀).symm g).1) 0
@@ -222,24 +232,25 @@ noncomputable def ReferenceDomains.sumCircleTimesSphere (r : H.ReferenceDomains)
 
 variable (r : H.ReferenceDomains) (r₀ : Region)
 
-/-- The reference generator of `(x, k)` is `(x₀, p)` for the reference generator `x₀` of `x`. -/
+/-- The reference generator of $`(x, k)` is $`(x_0, p)` for the reference generator $`x_0` of
+{lean}`x`. -/
 @[simp]
 theorem ReferenceDomains.sumCircleTimesSphere_base (x : H.Generator) (k : Fin 2) :
     (r.sumCircleTimesSphere r₀).base (H.addBasepointGenerator r₀ x k) =
       H.addBasepointGenerator r₀ (r.base x) 0 := by
   simp [sumCircleTimesSphere]
 
-/-- The reference domain of `(x, k)` is the reference domain `D_x` of `x`, extended by `D_x(r₀)`
-on `B₁` and by `D_x(r₀) + k` on `B₂`. -/
+/-- The reference domain of $`(x, k)` is the reference domain $`D_x` of {lean}`x`, extended by
+$`D_x(r_0)` on $`B_1` and by $`D_x(r_0) + k` on $`B_2`. -/
 @[simp]
 theorem ReferenceDomains.sumCircleTimesSphere_domain (x : H.Generator) (k : Fin 2) :
     (r.sumCircleTimesSphere r₀).domain (H.addBasepointGenerator r₀ x k) =
       Sum.elim (r.domain x) ![r.domain x r₀, r.domain x r₀ + k] := by
   simp [sumCircleTimesSphere]
 
-/-- **Labels in the connected sum.** The label of a domain `D` of the connected sum from `(x, i)`
-to `(y, j)` is the label `L` of its restriction to the old regions, extended by
-`L(r₀) + D(B₁) - D(r₀)` on `B₁` and by `L(r₀) + D(B₂) - D(r₀) + i - j` on `B₂`. -/
+/-- *Labels in the connected sum.* The label of a domain {lean}`D` of the connected sum from
+$`(x, i)` to $`(y, j)` is the label $`L` of its restriction to the old regions, extended by
+$`L(r_0) + D(B_1) - D(r_0)` on $`B_1` and by $`L(r_0) + D(B_2) - D(r_0) + i - j` on $`B_2`. -/
 theorem ReferenceDomains.label_sumCircleTimesSphere (x y : H.Generator) (i j : Fin 2)
     (D : Region ⊕ Fin 2 → ℤ) :
     (r.sumCircleTimesSphere r₀).label (H.addBasepointGenerator r₀ x i)
@@ -262,10 +273,11 @@ section Coefficient
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {r₀ : Region} {χ : Region → ℤ}
   (r : H.ReferenceDomains)
 
-/-- **Twisted coefficients between generators with the same new point.** For the reference domains
-induced by `r`, the twisted coefficient of the connected sum with `S¹ × S²` in a region containing
-a basepoint, from `(x, k)` to `(y, k)`, is the twisted coefficient of the original diagram from
-`x` to `y`, mapped into the group ring of the periodic domains of the connected sum. -/
+/-- *Twisted coefficients between generators with the same new point.* For the reference domains
+induced by {lean}`r`, the twisted coefficient of the connected sum with $`S^1 \times S^2` in a
+region containing a basepoint, from $`(x, k)` to $`(y, k)`, is the twisted coefficient of the
+original diagram from {lean}`x` to {lean}`y`, mapped into the group ring of the periodic domains of
+the connected sum. -/
 theorem twistedHatCoefficient_sumCircleTimesSphere_self (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) (i : Fin 2) :
     (H.sumCircleTimesSphere r₀).twistedHatCoefficient (r.sumCircleTimesSphere r₀)
@@ -301,11 +313,11 @@ theorem twistedHatCoefficient_sumCircleTimesSphere_self (hr₀ : r₀ ∈ Set.ra
     rw [hS]
     exact hinf.image hinj.injOn
 
-/-- **The Koszul coefficient `1 + t`.** In a weakly admissible nice diagram, for the reference
-domains induced by `r`, the twisted coefficient of the connected sum with `S¹ × S²` in a region
-containing a basepoint, from `(x, p)` to `(x, q)`, is `1 + t`, where `t = t^{B₁ - B₂}` is the
-monomial of the sphere class: the counted domains are the two bigons `B₁` and `B₂`, whose labels
-are `B₁ - B₂` and `0`. -/
+/-- *The Koszul coefficient $`1 + t`.* In a weakly admissible nice diagram, for the reference
+domains induced by {lean}`r`, the twisted coefficient of the connected sum with $`S^1 \times S^2` in
+a region containing a basepoint, from $`(x, p)` to $`(x, q)`, is $`1 + t`, where
+$`t = t^{B_1 - B_2}` is the monomial of the sphere class: the counted domains are the two bigons
+$`B_1` and $`B_2`, whose labels are $`B_1 - B_2` and $`0`. -/
 theorem twistedHatCoefficient_sumCircleTimesSphere_zero_one_self (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hN : H.IsNice χ)
     (hW : H.WeaklyAdmissible) (x : H.Generator) :
@@ -334,9 +346,9 @@ theorem twistedHatCoefficient_sumCircleTimesSphere_zero_one_self (hr₀ : r₀ �
     simp only [e, Equiv.trans_apply, Equiv.ofInjective_apply, Set.equivOfEq_apply, hl] <;>
     simp [f, funext_iff, Sum.forall, Fin.forall_fin_two]
 
-/-- In a nice diagram, for the reference domains induced by `r`, the twisted coefficient of the
-connected sum with `S¹ × S²` in a region containing a basepoint, from `(x, p)` to `(y, q)` with
-`x ≠ y`, vanishes. -/
+/-- In a nice diagram, for the reference domains induced by {lean}`r`, the twisted coefficient of
+the connected sum with $`S^1 \times S^2` in a region containing a basepoint, from $`(x, p)` to
+$`(y, q)` with $`x \ne y`, vanishes. -/
 theorem twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hN : H.IsNice χ)
     {x y : H.Generator} (hxy : x ≠ y) :
@@ -347,8 +359,8 @@ theorem twistedHatCoefficient_sumCircleTimesSphere_zero_one_of_ne (hr₀ : r₀ 
     rw [H.hatDomains_sumCircleTimesSphere_zero_one r₀ hr₀, hN.setOf_maslovIndex_eq_zero_of_ne hxy,
       Set.empty_prod, Set.image_empty]
 
-/-- For the reference domains induced by `r`, the twisted coefficient of the connected sum with
-`S¹ × S²` in a region containing a basepoint, from `(x, q)` to `(y, p)`, vanishes. -/
+/-- For the reference domains induced by {lean}`r`, the twisted coefficient of the connected sum
+with $`S^1 \times S^2` in a region containing a basepoint, from $`(x, q)` to $`(y, p)`, vanishes. -/
 theorem twistedHatCoefficient_sumCircleTimesSphere_one_zero (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) :
     (H.sumCircleTimesSphere r₀).twistedHatCoefficient (r.sumCircleTimesSphere r₀)
@@ -357,12 +369,13 @@ theorem twistedHatCoefficient_sumCircleTimesSphere_one_zero (hr₀ : r₀ ∈ Se
   twistedHatCoefficient_eq_zero_of_hatDomains_eq_empty
     (H.hatDomains_sumCircleTimesSphere_one_zero r₀ hr₀ x y)
 
-/-- **The twisted hat differential of a connected sum with `S¹ × S²`.** In a weakly admissible
-nice diagram, for the reference domains induced by `r`, the twisted hat differential of the
-connected sum with `S¹ × S²` in a region containing a basepoint is `∂ ⊗ 1 + 1 ⊗ κ`: it sends
-`a (x, k)` to `a ∂x` placed at the new point `k`, where `∂` is the twisted hat differential of the
-original diagram with its coefficients mapped into the larger group ring, plus, for `k = p`, the
-Koszul term `(1 + t) a (x, q)`, where `t = t^{B₁ - B₂}` is the monomial of the sphere class. -/
+/-- *The twisted hat differential of a connected sum with $`S^1 \times S^2`.* In a weakly admissible
+nice diagram, for the reference domains induced by {lean}`r`, the twisted hat differential of the
+connected sum with $`S^1 \times S^2` in a region containing a basepoint is
+$`\partial \otimes 1 + 1 \otimes \kappa`: it sends $`a(x, k)` to $`a \partial x` placed at the new
+point $`k`, where $`\partial` is the twisted hat differential of the original diagram with its
+coefficients mapped into the larger group ring, plus, for $`k = p`, the Koszul term
+$`(1 + t) a (x, q)`, where $`t = t^{B_1 - B_2}` is the monomial of the sphere class. -/
 theorem twistedHatDifferential_sumCircleTimesSphere_single (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hN : H.IsNice χ)
     (hW : H.WeaklyAdmissible) (x : H.Generator) (i : Fin 2)
@@ -413,11 +426,12 @@ section Retraction
 
 variable (r₀ : Region)
 
-/-- The ring map from the group ring of the periodic domains of the connected sum with `S¹ × S²` in
-`r₀` back to that of the original diagram, induced by the projection `(Q, a) ↦ Q` of
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`. It sends the monomial `t`
-of the sphere class `B₁ - B₂` to `1`, and it is a left inverse of
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`. -/
+/-- The ring map from the group ring of the periodic domains of the connected sum with
+$`S^1 \times S^2` in {lean}`r₀` back to that of the original diagram, induced by the projection
+$`(Q, a) \mapsto Q` of
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`. It sends the monomial
+$`t` of the sphere class $`B_1 - B_2` to $`1`, and it is a left inverse of
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`. -/
 noncomputable def sumCircleTimesSphereTwistedRetraction :
     MonoidAlgebra (ZMod 2) (Multiplicative (H.sumCircleTimesSphere r₀).periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) :=
@@ -425,8 +439,8 @@ noncomputable def sumCircleTimesSphereTwistedRetraction :
     ((AddMonoidHom.fst _ _).comp
       (H.sumCircleTimesSpherePeriodicDomainsEquiv r₀).symm.toAddMonoidHom))
 
-/-- The retraction sends the monomial `t^P` to the monomial of the restriction of `P` to the old
-regions. -/
+/-- The retraction sends the monomial $`t^P` to the monomial of the restriction of {lean}`P` to the
+old regions. -/
 @[simp]
 theorem sumCircleTimesSphereTwistedRetraction_single
     (P : (H.sumCircleTimesSphere r₀).periodicDomains) (a : ZMod 2) :
@@ -436,7 +450,7 @@ theorem sumCircleTimesSphereTwistedRetraction_single
   simp [sumCircleTimesSphereTwistedRetraction]
 
 /-- The retraction is a left inverse of the map of group rings
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`. -/
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRingHom`. -/
 @[simp]
 theorem sumCircleTimesSphereTwistedRetraction_sumCircleTimesSphereRingHom
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
@@ -444,7 +458,8 @@ theorem sumCircleTimesSphereTwistedRetraction_sumCircleTimesSphereRingHom
   RingHom.congr_fun (TauCeti.MonoidAlgebra.mapDomainRingHom_fst_comp_symm_comp_inl (ZMod 2)
     (H.sumCircleTimesSpherePeriodicDomainsEquiv r₀)) a
 
-/-- The retraction kills the Koszul coefficient `1 + t`: it sends `t` to `1`, and `1 + 1 = 0`. -/
+/-- The retraction kills the Koszul coefficient $`1 + t`: it sends $`t` to $`1`, and $`1 + 1 = 0`.
+-/
 @[simp]
 theorem sumCircleTimesSphereTwistedRetraction_one_add_single :
     H.sumCircleTimesSphereTwistedRetraction r₀
@@ -452,9 +467,9 @@ theorem sumCircleTimesSphereTwistedRetraction_one_add_single :
         0 := by
   simp [← one_def, ZModModule.add_self]
 
-/-- **The kernel of the retraction is generated by `1 + t`.** Setting `t = 1` identifies the group
-ring of the periodic domains of the connected sum with `S¹ × S²`, modulo `1 + t`, with the group
-ring of the periodic domains of the original diagram. -/
+/-- *The kernel of the retraction is generated by $`1 + t`.* Setting $`t = 1` identifies the group
+ring of the periodic domains of the connected sum with $`S^1 \times S^2`, modulo $`1 + t`, with the
+group ring of the periodic domains of the original diagram. -/
 theorem ker_sumCircleTimesSphereTwistedRetraction :
     RingHom.ker (H.sumCircleTimesSphereTwistedRetraction r₀) =
       Ideal.span {1 + single (Multiplicative.ofAdd
@@ -463,7 +478,7 @@ theorem ker_sumCircleTimesSphereTwistedRetraction :
     TauCeti.MonoidAlgebra.ker_mapDomainRingHom_fst_comp_symm, ZModModule.sub_eq_add,
     add_comm (single _ _)]
 
-/-- Setting `t = 1` in the coefficients of a chain of the original diagram with coefficients in
+/-- Setting $`t = 1` in the coefficients of a chain of the original diagram with coefficients in
 the group ring of the periodic domains of the connected sum. -/
 private noncomputable def retractCoefficients :
     (H.Generator →₀
@@ -491,7 +506,7 @@ private theorem retractCoefficients_surjective : Surjective (H.retractCoefficien
   fun c => ⟨Finsupp.mapRange (H.sumCircleTimesSphereRingHom r₀) (map_zero _) c,
     Finsupp.ext fun y => by simp⟩
 
-/-- The chains whose coefficients vanish at `t = 1` are the multiples of `1 + t`. -/
+/-- The chains whose coefficients vanish at $`t = 1` are the multiples of $`1 + t`. -/
 private theorem exact_lsmul_retractCoefficients :
     Function.Exact (LinearMap.lsmul _ (H.Generator →₀
         MonoidAlgebra (ZMod 2) (Multiplicative (H.sumCircleTimesSphere r₀).periodicDomains))
@@ -507,11 +522,11 @@ section Homology
 
 variable [Fintype Point] (r₀ : Region)
 
-/-- The chain map from the twisted hat complex of the connected sum with `S¹ × S²` in `r₀` to that
-of the original diagram: it keeps the coefficients at the generators `(y, q)` and sets `t` to `1` in
-them, `c ↦ (y ↦ ε (c (y, q)))`, where `ε` is
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction`. It is semilinear along
-`ε`. -/
+/-- The chain map from the twisted hat complex of the connected sum with $`S^1 \times S^2` in
+{lean}`r₀` to that of the original diagram: it keeps the coefficients at the generators $`(y, q)`
+and sets $`t` to $`1` in them, $`c \mapsto (y \mapsto \varepsilon (c (y, q)))`, where $`\varepsilon`
+is {name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedRetraction`. It is semilinear
+along $`\varepsilon`. -/
 noncomputable def sumCircleTimesSphereTwistedProjection :
     ((H.sumCircleTimesSphere r₀).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.sumCircleTimesSphere r₀).periodicDomains)) →ₛₗ[
@@ -522,7 +537,7 @@ noncomputable def sumCircleTimesSphereTwistedProjection :
   map_add' c c' := by ext; simp
   map_smul' a c := by ext; simp
 
-/-- The projection reads the coefficient at `(y, q)` with `t` set to `1`. -/
+/-- The projection reads the coefficient at $`(y, q)` with $`t` set to $`1`. -/
 @[simp]
 theorem sumCircleTimesSphereTwistedProjection_apply
     (c : (H.sumCircleTimesSphere r₀).Generator →₀
@@ -559,10 +574,10 @@ private theorem extendedDifferential_comp_self
 variable {r₀} (hr₀ : r₀ ∈ Set.range H.basepoint) (hN : H.IsNice χ) (hW : H.WeaklyAdmissible)
 
 include hr₀ hN hW in
-/-- **The twisted hat differential of the connected sum is a mapping cone.** Under the splitting of
-the chains into their components at the points `p` and `q`, the twisted hat differential of the
-connected sum with `S¹ × S²` is the mapping cone of multiplication by `1 + t` on the twisted hat
-complex of the original diagram with extended coefficients. -/
+/-- *The twisted hat differential of the connected sum is a mapping cone.* Under the splitting of
+the chains into their components at the points $`p` and $`q`, the twisted hat differential of the
+connected sum with $`S^1 \times S^2` is the mapping cone of multiplication by $`1 + t` on the
+twisted hat complex of the original diagram with extended coefficients. -/
 private theorem addBasepointChainProdEquiv_comp_twistedHatDifferential :
     (H.addBasepointChainProdEquiv r₀).toLinearMap ∘ₗ
         (H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)
@@ -600,7 +615,7 @@ private theorem addBasepointChainProdEquiv_comp_twistedHatDifferential :
 
 include hr₀ hN hW in
 /-- The twisted hat differential of the connected sum is the mapping cone of multiplication by
-`1 + t`, conjugated by the splitting of the chains. -/
+$`1 + t`, conjugated by the splitting of the chains. -/
 private theorem twistedHatDifferential_sumCircleTimesSphere_eq_conj :
     (H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)
         (sumCircleTimesSphereEuler χ r₀) =
@@ -614,9 +629,9 @@ private theorem twistedHatDifferential_sumCircleTimesSphere_eq_conj :
     ← LinearMap.comp_assoc, LinearEquiv.symm_comp, LinearMap.id_comp]
 
 include hr₀ hN hW in
-/-- **The twisted hat differential of the connected sum with `S¹ × S²` squares to zero** if that of
-the original diagram does, in a weakly admissible nice diagram and for a region `r₀` containing a
-basepoint. -/
+/-- *The twisted hat differential of the connected sum with $`S^1 \times S^2` squares to zero* if
+that of the original diagram does, in a weakly admissible nice diagram and for a region {lean}`r₀`
+containing a basepoint. -/
 theorem twistedHatDifferential_sumCircleTimesSphere_comp_self_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     (H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)
@@ -643,7 +658,7 @@ private theorem retractCoefficients_comp_extendedDifferential :
 omit [DecidableEq Region] [Fintype Region] in
 variable (r₀) in
 /-- The projection is the composite of the splitting of the chains, the projection to the
-components at the points `q`, and the reduction of the coefficients at `t = 1`. -/
+components at the points $`q`, and the reduction of the coefficients at $`t = 1`. -/
 private theorem sumCircleTimesSphereTwistedProjection_eq :
     H.sumCircleTimesSphereTwistedProjection r₀ =
       (H.retractCoefficients r₀ ∘ₛₗ LinearMap.snd _ _ _) ∘ₛₗ
@@ -651,9 +666,10 @@ private theorem sumCircleTimesSphereTwistedProjection_eq :
   LinearMap.ext fun c => Finsupp.ext fun y => by simp
 
 include hr₀ hN hW in
-/-- **The projection is a chain map.** In a weakly admissible nice diagram and for a region `r₀`
-containing a basepoint, the projection `c ↦ (y ↦ ε (c (y, q)))` intertwines the twisted hat
-differential of the connected sum with `S¹ × S²` with that of the original diagram. -/
+/-- *The projection is a chain map.* In a weakly admissible nice diagram and for a region {lean}`r₀`
+containing a basepoint, the projection $`c \mapsto (y \mapsto \varepsilon (c (y, q)))` intertwines
+the twisted hat differential of the connected sum with $`S^1 \times S^2` with that of the original
+diagram. -/
 theorem sumCircleTimesSphereTwistedProjection_comp_twistedHatDifferential :
     H.sumCircleTimesSphereTwistedProjection r₀ ∘ₛₗ
         (H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)
@@ -667,11 +683,11 @@ theorem sumCircleTimesSphereTwistedProjection_comp_twistedHatDifferential :
     ← LinearMap.comp_assoc, hπ, LinearMap.comp_assoc]
 
 include hr₀ hN hW in
-/-- **The connected sum with `S¹ × S²` does not change the twisted homology.** Suppose that `r₀`
-contains a basepoint, that the diagram is nice and weakly admissible, and that its twisted hat
-differential squares to zero. Then the projection
-`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection` induces a bijection from the
-twisted homology of the connected sum onto that of the original diagram. -/
+/-- *The connected sum with $`S^1 \times S^2` does not change the twisted homology.* Suppose that
+{lean}`r₀` contains a basepoint, that the diagram is nice and weakly admissible, and that its
+twisted hat differential squares to zero. Then the projection
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection` induces a bijection from
+the twisted homology of the connected sum onto that of the original diagram. -/
 theorem homologyMap_sumCircleTimesSphereTwistedProjection_bijective
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     Bijective (LinearMap.homologyMap (H.sumCircleTimesSphereTwistedProjection r₀)
@@ -709,12 +725,13 @@ theorem homologyMap_sumCircleTimesSphereTwistedProjection_bijective
     hcomp]
   exact hπ.comp hΦ
 
-/-- **The twisted homology of a connected sum with `S¹ × S²`.** In a weakly admissible nice diagram
-whose twisted hat differential squares to zero, and for a region `r₀` containing a basepoint, the
-twisted homology of the connected sum with `S¹ × S²` in `r₀` is that of the original diagram,
-through the map induced by `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`.
-The group ring of the periodic domains of the connected sum acts through the retraction `t ↦ 1`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul`). -/
+/-- *The twisted homology of a connected sum with $`S^1 \times S^2`.* In a weakly admissible nice
+diagram whose twisted hat differential squares to zero, and for a region {lean}`r₀` containing a
+basepoint, the twisted homology of the connected sum with $`S^1 \times S^2` in {lean}`r₀` is that of
+the original diagram, through the map induced by
+{name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedProjection`. The group ring of the
+periodic domains of the connected sum acts through the retraction $`t \mapsto 1`
+({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereTwistedHomologyEquiv_smul`). -/
 noncomputable def sumCircleTimesSphereTwistedHomologyEquiv
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     ((H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)
@@ -724,8 +741,8 @@ noncomputable def sumCircleTimesSphereTwistedHomologyEquiv
   AddEquiv.ofBijective _
     (H.homologyMap_sumCircleTimesSphereTwistedProjection_bijective r hr₀ hN hW hd)
 
-/-- The equivalence sends the class of a cycle `c` to the class of its projection
-`y ↦ ε (c (y, q))`. -/
+/-- The equivalence sends the class of a cycle {lean}`c` to the class of its projection
+$`y \mapsto \varepsilon (c (y, q))`. -/
 @[simp]
 theorem sumCircleTimesSphereTwistedHomologyEquiv_mk
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
@@ -739,9 +756,9 @@ theorem sumCircleTimesSphereTwistedHomologyEquiv_mk
   rw [sumCircleTimesSphereTwistedHomologyEquiv, AddEquiv.ofBijective_apply]
   exact LinearMap.homologyMap_mk _ _ _ _ c
 
-/-- **The coefficients act through the retraction.** An element `a` of the group ring of the
-periodic domains of the connected sum with `S¹ × S²` acts on its twisted homology as its retraction
-`ε a` acts on the twisted homology of the original diagram. -/
+/-- *The coefficients act through the retraction.* An element {lean}`a` of the group ring of the
+periodic domains of the connected sum with $`S^1 \times S^2` acts on its twisted homology as its
+retraction $`\varepsilon a` acts on the twisted homology of the original diagram. -/
 theorem sumCircleTimesSphereTwistedHomologyEquiv_smul
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative (H.sumCircleTimesSphere r₀).periodicDomains))
@@ -754,8 +771,8 @@ theorem sumCircleTimesSphereTwistedHomologyEquiv_smul
   map_smulₛₗ (LinearMap.homologyMap (H.sumCircleTimesSphereTwistedProjection r₀) _ hd
     (H.sumCircleTimesSphereTwistedProjection_comp_twistedHatDifferential r hr₀ hN hW)) a z
 
-/-- **`1 + t` annihilates the twisted homology of a connected sum with `S¹ × S²`**: the class of
-the sphere `S²` acts trivially. -/
+/-- *$`1 + t` annihilates the twisted homology of a connected sum with $`S^1 \times S^2`*: the class
+of the sphere $`S^2` acts trivially. -/
 theorem sumCircleTimesSphere_one_add_single_smul_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0)
     (z : ((H.sumCircleTimesSphere r₀).twistedHatDifferential (r.sumCircleTimesSphere r₀)

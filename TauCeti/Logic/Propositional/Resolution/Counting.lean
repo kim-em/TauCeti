@@ -12,18 +12,23 @@ import Mathlib.Data.Finset.Prod
 import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Logic.Propositional.Resolution.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting clauses in resolution derivations
 
-There are two literals for each variable. A clause of width at most `w` on `n` variables is
-a subset of these `2 * n` literals of size at most `w`. This counts the empty clause and
+There are two literals for each variable. A clause of width at most $`w` on $`n` variables is
+a subset of these $`2 \cdot n` literals of size at most $`w`. This counts the empty clause and
 tautologies as well, since either can occur in a derivation.
 
-For width two, resolution preserves the width bound. Thus the count bounds the entire
-resolution closure (`encard_derivable_le`), and the formula containing all such clauses
-attains it (`exists_cnf_encard_derivable_eq`). In particular, an unsatisfiable formula of
-width at most two has a refutation of quadratic length without repeated clauses.
+For width two, resolution preserves the width bound. Thus the count bounds the entire resolution
+closure ({forward (full := TauCeti.Propositional.encard_derivable_le)}`encard_derivable_le`), and
+the formula containing all such clauses attains it
+({forward (full := TauCeti.Propositional.exists_cnf_encard_derivable_eq)}`exists_cnf_encard_derivable_eq`).
+In particular, an unsatisfiable formula of width at most two has a refutation of quadratic length
+without repeated clauses.
 -/
 
 public section
@@ -32,7 +37,7 @@ namespace TauCeti.Propositional
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The number of clauses using only variables from `s` and at most `w` literals. -/
+/-- The number of clauses using only variables from {lean}`s` and at most {lean}`w` literals. -/
 theorem Clause.encard_setOf_vars_subset_card_le (s : Finset V) (w : ℕ) :
     {C : Clause V | C.vars ⊆ s ∧ C.card ≤ w}.encard =
       ((∑ i ∈ Finset.range (w + 1), (2 * s.card).choose i : ℕ) : ℕ∞) := by
@@ -47,7 +52,7 @@ theorem Clause.encard_setOf_vars_subset_card_le (s : Finset V) (w : ℕ) :
     Finset.card_biUnion (literals.pairwise_disjoint_powersetCard.set_pairwise _)]
   simp [Finset.card_powersetCard, literals, mul_comm]
 
-/-- On `n` variables there are exactly `2 * n ^ 2 + n + 1` clauses of width at most two. -/
+/-- On $`n` variables there are exactly $`2 \cdot n^2 + n + 1` clauses of width at most two. -/
 theorem Clause.encard_setOf_vars_subset_card_le_two (s : Finset V) :
     {C : Clause V | C.vars ⊆ s ∧ C.card ≤ 2}.encard =
       ((2 * s.card ^ 2 + s.card + 1 : ℕ) : ℕ∞) := by
@@ -60,7 +65,7 @@ theorem Clause.encard_setOf_vars_subset_card_le_two (s : Finset V) :
   omega
 
 /-- The resolution closure of a formula of width at most two has at most
-`2 * n ^ 2 + n + 1` clauses, where `n` counts the variables occurring in the formula. -/
+$`2 \cdot n^2 + n + 1` clauses, where $`n` counts the variables occurring in the formula. -/
 theorem encard_derivable_le (F : CNF V) (hF : ∀ C ∈ F, C.card ≤ 2) :
     {C | Derivable (F : Set (Clause V)) C}.encard ≤
       ((2 * F.vars.card ^ 2 + F.vars.card + 1 : ℕ) : ℕ∞) := by
@@ -88,7 +93,7 @@ theorem exists_cnf_encard_derivable_eq (s : Finset V) :
   exact Set.encard_mono fun C hC ↦ Derivable.of_mem ((hmem C).2 hC)
 
 /-- An unsatisfiable formula of width at most two has a resolution refutation without
-repeated clauses, still of width at most two and of length at most `2 * n ^ 2 + n + 1`. -/
+repeated clauses, still of width at most two and of length at most $`2 \cdot n^2 + n + 1`. -/
 theorem exists_isDerivation_length_le_of_card_le_two_of_not_satisfiable {F : CNF V}
     (hF : ∀ C ∈ F, C.card ≤ 2) (h : ¬ Satisfiable (F : Set (Clause V))) :
     ∃ L, IsDerivation (F : Set (Clause V)) L ∧ ∅ ∈ L ∧ L.Nodup ∧

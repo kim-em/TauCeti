@@ -8,22 +8,25 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Grid.Basic
 public import TauCeti.LowDimTopology.Heegaard.HandleSlide
 import Mathlib.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle slides between adjacent rows of a grid diagram
 
-In the multi-pointed Heegaard diagram `TauCeti.GridDiagram.heegaardRegionSystem` of an `n × n` grid
-diagram with `n ≥ 2`, every square lies between two different horizontal circles, oriented in the
-same direction, and is bounded on its right by a vertical arc crossing both of them positively. So
-an arc across the square from its lower side to its upper side specifies a handle slide of the
-lower horizontal circle over the upper one
-(`TauCeti.GridDiagram.isHandleSlideArc_heegaardRegionSystem`), and
-`TauCeti.HeegaardRegionSystem.handleSlide` applies to it.
+In the multi-pointed Heegaard diagram {name}`TauCeti.GridDiagram.heegaardRegionSystem` of an
+$`n \times n` grid diagram with $`n \ge 2`, every square lies between two different horizontal
+circles, oriented in the same direction, and is bounded on its right by a vertical arc crossing both
+of them positively. So an arc across the square from its lower side to its upper side specifies a
+handle slide of the lower horizontal circle over the upper one
+({forward}`TauCeti.GridDiagram.isHandleSlideArc_heegaardRegionSystem`), and
+{name}`TauCeti.HeegaardRegionSystem.handleSlide` applies to it.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   Definition 3.4 (nice handle slides).
 -/
 
@@ -35,10 +38,10 @@ namespace GridDiagram
 
 variable {n : ℕ} [NeZero n] (G : GridDiagram n)
 
-/-- **Handle slides between adjacent rows.** For `n ≥ 2`, the square with lower-left corner
-`(j, i)` gives a handle slide of the horizontal circle `i` over the horizontal circle above it,
-along an arc from the arc of circle `i` starting at `(j, i)` to the arc of the circle above
-starting at `(j, i + 1)`. -/
+/-- *Handle slides between adjacent rows.* For $`n \ge 2`, the square with lower-left corner
+$`(j, i)` gives a handle slide of the horizontal circle {lean}`i` over the horizontal circle above
+it, along an arc from the arc of circle {lean}`i` starting at $`(j, i)` to the arc of the circle
+above starting at $`(j, i + 1)`. -/
 theorem isHandleSlideArc_heegaardRegionSystem (hn : 2 ≤ n) (j i : Fin n) :
     G.heegaardRegionSystem.IsHandleSlideArc (j, i) (j, finRotate n i) where
   alpha_ne := by

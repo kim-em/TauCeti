@@ -9,50 +9,57 @@ public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.LowDimTopology.SeifertFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard handlebodies
 
-A handlebody of genus `g` is the orientable compact `3`-manifold obtained from the `3`-ball by
-attaching `g` one-handles; equivalently, it is the product `F × [-1, 1]` of the interval with a
-compact planar surface `F` of Euler characteristic `1 - g` (Hempel, Chapter 2). This file fixes a
-concrete model of the second kind inside `ℂ × ℝ`.
+A handlebody of genus $`g` is the orientable compact $`3`-manifold obtained from the $`3`-ball by
+attaching $`g` one-handles; equivalently, it is the product $`F \times [-1, 1]` of the interval with
+a compact planar surface $`F` of Euler characteristic $`1 - g` (Hempel, Chapter 2). This file fixes
+a concrete model of the second kind inside $`\mathbb{C} \times \mathbb{R}`.
 
-The planar surface `TauCeti.planarSurface g` is the closed disc of radius `g + 1` in `ℂ` with `g`
-open discs of radius `1 / 2` removed, centred at the real points `2k + 1 - g` for `k < g`. These
-holes are pairwise disjoint and lie in the open disc of radius `g`, so the surface is a closed
-disc with `g` holes, of Euler characteristic `1 - g`. The standard handlebody
-`TauCeti.handlebody g` is its product with the interval `[-1, 1]`. Its manifold boundary is the
-closed orientable surface of genus `g` formed by the two copies of the planar surface and the
-annuli over the `g + 1` boundary circles.
+The planar surface {forward_lean}`TauCeti.planarSurface g` is the closed disc of radius $`g + 1` in
+$`\mathbb{C}` with $`g` open discs of radius $`1 / 2` removed, centred at the real points
+$`2k + 1 - g` for $`k < g`. These holes are pairwise disjoint and lie in the open disc of radius
+$`g`, so the surface is a closed disc with $`g` holes, of Euler characteristic $`1 - g`. The
+standard handlebody {forward_lean}`TauCeti.handlebody g` is its product with the interval
+$`[-1, 1]`. Its manifold boundary is the closed orientable surface of genus $`g` formed by the two
+copies of the planar surface and the annuli over the $`g + 1` boundary circles.
 
-Handlebodies are the pieces of a Heegaard splitting of a closed orientable `3`-manifold, and a
-subset of a space is a genus-`g` handlebody when it is homeomorphic to `TauCeti.handlebody g`.
+Handlebodies are the pieces of a Heegaard splitting of a closed orientable $`3`-manifold, and a
+subset of a space is a genus-$`g` handlebody when it is homeomorphic to
+{forward_lean}`TauCeti.handlebody g`.
 
 ## Main definitions
 
-* `TauCeti.planarSurface g`: the closed disc with `g` holes.
-* `TauCeti.planarSurface.holeCenter g k`: the centre `2k + 1 - g` of its `k`-th hole.
-* `TauCeti.handlebody g`: the standard handlebody of genus `g`, a subset of `ℂ × ℝ`.
+* {forward_lean}`TauCeti.planarSurface g`: the closed disc with $`g` holes.
+* {forward_lean}`TauCeti.planarSurface.holeCenter g k`: the centre $`2k + 1 - g` of its $`k`-th
+  hole.
+* {forward_lean}`TauCeti.handlebody g`: the standard handlebody of genus $`g`, a subset of
+  $`\mathbb{C} \times \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.isCompact_handlebody`: the standard handlebodies are compact.
-* `TauCeti.isClosed_handlebody`: the standard handlebodies are closed.
-* `TauCeti.planarSurface_subset_closure_interior`,
-  `TauCeti.closure_interior_handlebody`: the closed disc with `g` holes and the standard handlebody
-  are contained in the closure of their interiors.
-* `TauCeti.handlebody_zero`: the genus-zero handlebody is the closed unit ball of `ℂ × ℝ`.
-* `TauCeti.nonempty_homeomorph_handlebody_zero`: the closed unit ball of any real normed space of
-  dimension three is homeomorphic to the genus-zero handlebody.
-* `TauCeti.nonempty_homeomorph_handlebody_one`: the genus-one handlebody is homeomorphic to the
-  solid torus `TauCeti.SolidTorus`.
+* {forward}`TauCeti.isCompact_handlebody`: the standard handlebodies are compact.
+* {forward}`TauCeti.isClosed_handlebody`: the standard handlebodies are closed.
+* {forward}`TauCeti.planarSurface_subset_closure_interior`,
+  {forward}`TauCeti.closure_interior_handlebody`: the closed disc with $`g` holes and the standard
+  handlebody are contained in the closure of their interiors.
+* {forward}`TauCeti.handlebody_zero`: the genus-zero handlebody is the closed unit ball of
+  $`\mathbb{C} \times \mathbb{R}`.
+* {forward}`TauCeti.nonempty_homeomorph_handlebody_zero`: the closed unit ball of any real normed
+  space of dimension three is homeomorphic to the genus-zero handlebody.
+* {forward}`TauCeti.nonempty_homeomorph_handlebody_one`: the genus-one handlebody is homeomorphic to
+  the solid torus {name}`TauCeti.SolidTorus`.
 
 ## References
 
-* J. Hempel, *3-Manifolds*, Annals of Mathematics Studies 86, Princeton University Press (1976),
+* J. Hempel, _3-Manifolds_, Annals of Mathematics Studies 86, Princeton University Press (1976),
   Chapter 2.
-* M. Scharlemann, *Heegaard splittings of compact 3-manifolds*, in *Handbook of Geometric
+* M. Scharlemann, _Heegaard splittings of compact 3-manifolds_, in *Handbook of Geometric
   Topology*, North-Holland (2002), Section 2.
 -/
 
@@ -64,27 +71,27 @@ open Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- The closed disc of radius `g + 1` in `ℂ` with `g` open discs of radius `1 / 2` removed,
-centred at the real points `2k + 1 - g` for `k < g`. It is a compact planar surface with
-`g + 1` boundary circles. -/
+/-- The closed disc of radius $`g + 1` in $`\mathbb{C}` with {lean}`g` open discs of radius $`1 / 2`
+removed, centred at the real points $`2k + 1 - g` for $`k < g`. It is a compact planar surface with
+$`g + 1` boundary circles. -/
 def planarSurface (g : ℕ) : Set ℂ :=
   closedBall 0 (g + 1) \ ⋃ k : Fin g, ball ((2 * k + 1 - g : ℝ) : ℂ) 2⁻¹
 
 namespace planarSurface
 
-/-- The centre `2k + 1 - g` of the `k`-th hole of `TauCeti.planarSurface g`. -/
+/-- The centre $`2k + 1 - g` of the {lean}`k`-th hole of {lean}`TauCeti.planarSurface g`. -/
 def holeCenter (g : ℕ) (k : Fin g) : ℝ := 2 * k + 1 - g
 
 theorem holeCenter_def (g : ℕ) (k : Fin g) : holeCenter g k = 2 * k + 1 - g :=
   (rfl)
 
-/-- The centres of the holes lie in the interval `[1 - g, g - 1]`. -/
+/-- The centres of the holes lie in the interval $`[1 - g, g - 1]`. -/
 theorem norm_holeCenter_le {g : ℕ} (k : Fin g) : ‖(holeCenter g k : ℂ)‖ ≤ g - 1 := by
   have hk : ((k : ℕ) : ℝ) + 1 ≤ g := by exact_mod_cast k.isLt
   rw [Complex.norm_real, Real.norm_eq_abs, abs_le, holeCenter_def]
   constructor <;> linarith
 
-/-- The centres of two distinct holes are at distance at least `2`. -/
+/-- The centres of two distinct holes are at distance at least $`2`. -/
 theorem two_le_abs_holeCenter_sub {g : ℕ} {i j : Fin g} (hij : i ≠ j) :
     2 ≤ |holeCenter g i - holeCenter g j| := by
   have h : (i : ℕ) ≠ j := Fin.val_injective.ne hij
@@ -94,7 +101,7 @@ theorem two_le_abs_holeCenter_sub {g : ℕ} {i j : Fin g} (hij : i ≠ j) :
   · have h' : ((j : ℕ) : ℝ) + 1 ≤ (i : ℕ) := by exact_mod_cast h
     rw [abs_of_nonneg] <;> simp only [holeCenter_def] <;> linarith
 
-/-- The centres of two distinct holes are at distance at least `2`, as points of `ℂ`. -/
+/-- The centres of two distinct holes are at distance at least $`2`, as points of $`\mathbb{C}`. -/
 theorem two_le_norm_holeCenter_sub {g : ℕ} {i j : Fin g} (hij : i ≠ j) :
     2 ≤ ‖(holeCenter g i : ℂ) - holeCenter g j‖ := by
   rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
@@ -117,15 +124,15 @@ theorem mem_planarSurface {g : ℕ} {z : ℂ} :
     z ∈ planarSurface g ↔ ‖z‖ ≤ g + 1 ∧ ∀ k : Fin g, 2⁻¹ ≤ ‖z - holeCenter g k‖ := by
   simp [planarSurface, dist_eq_norm, holeCenter_def]
 
-/-- A point of the closed disc with `g` holes is not the centre of a hole. -/
+/-- A point of the closed disc with {lean}`g` holes is not the centre of a hole. -/
 theorem ne_holeCenter_of_mem_planarSurface {g : ℕ} {z : ℂ} (hz : z ∈ planarSurface g)
     (k : Fin g) : z ≠ holeCenter g k := fun hzk ↦ by
   have := (mem_planarSurface.1 hz).2 k
   rw [hzk, sub_self, norm_zero] at this
   norm_num at this
 
-/-- A point at distance between `1 / 2` and `1` from the centre of a hole lies in the closed disc
-with `g` holes. -/
+/-- A point at distance between $`1 / 2` and $`1` from the centre of a hole lies in the closed disc
+with {lean}`g` holes. -/
 theorem holeCenter_add_mem_planarSurface {g : ℕ} (k : Fin g) {u : ℂ} (hu₁ : ‖u‖ ≤ 1)
     (hu₂ : 2⁻¹ ≤ ‖u‖) : (holeCenter g k : ℂ) + u ∈ planarSurface g := by
   refine mem_planarSurface.2 ⟨?_, fun j ↦ ?_⟩
@@ -137,7 +144,7 @@ theorem holeCenter_add_mem_planarSurface {g : ℕ} (k : Fin g) {u : ℂ} (hu₁ 
       rw [sub_neg_eq_add, sub_add_eq_add_sub, norm_neg] at this
       linarith
 
-/-- The closed disc with `g` holes is compact. -/
+/-- The closed disc with {lean}`g` holes is compact. -/
 theorem isCompact_planarSurface (g : ℕ) : IsCompact (planarSurface g) :=
   (isCompact_closedBall _ _).diff (isOpen_iUnion fun _ ↦ isOpen_ball)
 
@@ -146,8 +153,8 @@ theorem isCompact_planarSurface (g : ℕ) : IsCompact (planarSurface g) :=
 theorem planarSurface_zero : planarSurface 0 = closedBall 0 1 := by
   simp [planarSurface]
 
-/-- The standard handlebody of genus `g`: the product of the closed disc with `g` holes,
-`TauCeti.planarSurface g`, with the interval `[-1, 1]`. -/
+/-- The standard handlebody of genus {lean}`g`: the product of the closed disc with {lean}`g` holes,
+{lean}`TauCeti.planarSurface g`, with the interval $`[-1, 1]`. -/
 def handlebody (g : ℕ) : Set (ℂ × ℝ) :=
   planarSurface g ×ˢ Icc (-1) 1
 
@@ -164,13 +171,14 @@ theorem isCompact_handlebody (g : ℕ) : IsCompact (handlebody g) :=
 theorem isClosed_handlebody (g : ℕ) : IsClosed (handlebody g) :=
   (isCompact_handlebody g).isClosed
 
-/-- The genus-zero handlebody is the closed unit ball of `ℂ × ℝ`, for the sup norm. -/
+/-- The genus-zero handlebody is the closed unit ball of $`\mathbb{C} \times \mathbb{R}`, for the
+sup norm. -/
 theorem handlebody_zero : handlebody 0 = closedBall 0 1 := by
   rw [handlebody, planarSurface_zero, Prod.zero_eq_mk, ← closedBall_prod_same,
     Real.closedBall_eq_Icc]
   norm_num
 
-/-- **The genus-zero handlebody is a ball.** The closed unit ball of any real normed space of
+/-- *The genus-zero handlebody is a ball.* The closed unit ball of any real normed space of
 dimension three is homeomorphic to the genus-zero handlebody. -/
 theorem nonempty_homeomorph_handlebody_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hF : Module.finrank ℝ F = 3) : Nonempty (closedBall (0 : F) 1 ≃ₜ handlebody 0) :=
@@ -179,7 +187,7 @@ theorem nonempty_homeomorph_handlebody_zero {F : Type*} [NormedAddCommGroup F] [
     (Homeomorph.setCongr handlebody_zero.symm)⟩
 
 /-- A point strictly inside the outer boundary circle and strictly outside every hole is an
-interior point of the closed disc with `g` holes. -/
+interior point of the closed disc with {lean}`g` holes. -/
 theorem mem_interior_planarSurface_of_norm_lt {g : ℕ} {z : ℂ} (h₁ : ‖z‖ < g + 1)
     (h₂ : ∀ k : Fin g, 2⁻¹ < ‖z - holeCenter g k‖) : z ∈ interior (planarSurface g) := by
   refine mem_interior.2 ⟨ball 0 (g + 1) ∩ ⋂ k : Fin g, (closedBall (holeCenter g k : ℂ) 2⁻¹)ᶜ,
@@ -193,7 +201,7 @@ theorem mem_interior_planarSurface_of_norm_lt {g : ℕ} {z : ℂ} (h₁ : ‖z�
     exact ⟨h₁, h₂⟩
 
 /-- Points moved radially off the boundary circle of a hole, away from its centre, are interior
-points of the closed disc with `g` holes. -/
+points of the closed disc with {lean}`g` holes. -/
 private theorem add_smul_sub_holeCenter_mem_interior {g : ℕ} {z : ℂ} {k : Fin g}
     (hk : ‖z - holeCenter g k‖ = 2⁻¹) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     z + t • (z - holeCenter g k) ∈ interior (planarSurface g) := by
@@ -211,8 +219,8 @@ private theorem add_smul_sub_holeCenter_mem_interior {g : ℕ} {z : ℂ} {k : Fi
       rw [norm_sub_rev (holeCenter g j : ℂ) (z + t • (z - holeCenter g k))] at this
       linarith [two_le_norm_holeCenter_sub hjk, ht.2]
 
-/-- Points moved radially inwards off the outer boundary circle, by less than `1`, are interior
-points of the closed disc with `g` holes. -/
+/-- Points moved radially inwards off the outer boundary circle, by less than $`1`, are interior
+points of the closed disc with {lean}`g` holes. -/
 private theorem sub_smul_mem_interior {g : ℕ} {z : ℂ} (hz : ‖z‖ = g + 1) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) 1) : z - (t * (g + 1 : ℝ)⁻¹) • z ∈ interior (planarSurface g) := by
   have hg : (0 : ℝ) < g + 1 := by positivity
@@ -231,7 +239,7 @@ private theorem sub_smul_mem_interior {g : ℕ} {z : ℂ} (hz : ‖z‖ = g + 1)
     rw [sub_sub_cancel, hd] at h₂
     linarith [norm_holeCenter_le k, ht.2]
 
-/-- Every point of the closed disc with `g` holes is a limit of interior points: a point of a
+/-- Every point of the closed disc with {lean}`g` holes is a limit of interior points: a point of a
 boundary circle is a limit of points moved radially off that circle into the surface. -/
 theorem planarSurface_subset_closure_interior (g : ℕ) :
     planarSurface g ⊆ closure (interior (planarSurface g)) := by
@@ -259,8 +267,8 @@ theorem planarSurface_subset_closure_interior (g : ℕ) :
     rw [show z + t • ((1 - (g + 1 : ℝ)⁻¹) • z - z) = z - (t * (g + 1 : ℝ)⁻¹) • z by module]
     exact sub_smul_mem_interior hz₁ ht
 
-/-- **The standard handlebody is the closure of its interior** in `ℂ × ℝ`: each point of its
-boundary surface is a limit of interior points. -/
+/-- *The standard handlebody is the closure of its interior* in $`\mathbb{C} \times \mathbb{R}`:
+each point of its boundary surface is a limit of interior points. -/
 theorem closure_interior_handlebody (g : ℕ) :
     closure (interior (handlebody g)) = handlebody g := by
   have hH : handlebody g = planarSurface g ×ˢ Icc (-1) 1 := rfl
@@ -270,7 +278,7 @@ theorem closure_interior_handlebody (g : ℕ) :
 
 /-! ### The genus-one handlebody -/
 
-/-- The closed disc with one hole is the closed annulus `1 / 2 ≤ ‖z‖ ≤ 2`. -/
+/-- The closed disc with one hole is the closed annulus $`1 / 2 \le \|z\| \le 2`. -/
 theorem planarSurface_one : planarSurface 1 = {z : ℂ | 2⁻¹ ≤ ‖z‖ ∧ ‖z‖ ≤ 2} := by
   ext z
   simp only [mem_planarSurface, Fin.forall_fin_one, holeCenter_def]
@@ -281,12 +289,12 @@ private theorem ne_zero_of_mem_planarSurface_one {z : ℂ} (hz : z ∈ planarSur
   rw [planarSurface_one] at hz
   exact norm_pos_iff.1 (lt_of_lt_of_le (by norm_num) hz.1)
 
-/-- The radii `[1 / 2, 2]` of the closed disc with one hole are positive. -/
+/-- The radii $`[1 / 2, 2]` of the closed disc with one hole are positive. -/
 private theorem pos_of_mem_Icc_inv_two_two {r : ℝ} (hr : r ∈ Icc (2⁻¹ : ℝ) 2) : 0 < r :=
   lt_of_lt_of_le (by norm_num) hr.1
 
-/-- Polar coordinates, restricted from `homeomorphUnitSphereProd ℂ`, identify the closed disc with
-one hole with the product of the interval `[1 / 2, 2]` and the circle. -/
+/-- Polar coordinates, restricted from {lean}`homeomorphUnitSphereProd ℂ`, identify the closed disc
+with one hole with the product of the interval $`[1 / 2, 2]` and the circle. -/
 private def planarSurfaceOneHomeomorph : planarSurface 1 ≃ₜ Icc (2⁻¹ : ℝ) 2 × Circle :=
   let e : {z : ({0}ᶜ : Set ℂ) | (z : ℂ) ∈ planarSurface 1} ≃ₜ planarSurface 1 :=
     Topology.IsEmbedding.subtypeVal.homeomorphOfSubsetRange <| by
@@ -315,8 +323,8 @@ private def handlebodyOneHomeomorphProd :
           (Homeomorph.prodAssoc _ _ _).symm.trans <|
             (Homeomorph.Set.prod _ _).symm.prodCongr (.refl _)
 
-/-- **The genus-one handlebody is a solid torus.** The standard handlebody of genus one is
-homeomorphic to the solid torus `D² × S¹`. -/
+/-- *The genus-one handlebody is a solid torus.* The standard handlebody of genus one is
+homeomorphic to the solid torus $`D^2 \times S^1`. -/
 theorem nonempty_homeomorph_handlebody_one : Nonempty (handlebody 1 ≃ₜ SolidTorus) :=
   (nonempty_homeomorph_Icc_prod_closedBall (F := ℂ) (by norm_num : (2⁻¹ : ℝ) < 2)
     (by norm_num : (-1 : ℝ) < 1) (by simp)).map fun e ↦

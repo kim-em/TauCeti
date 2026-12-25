@@ -8,125 +8,144 @@ module
 public import TauCeti.LowDimTopology.Heegaard.FingerMove.Left
 public import TauCeti.LowDimTopology.Heegaard.HandleSlide.Summand
 public import TauCeti.LowDimTopology.Heegaard.Reverse.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle slides over a curve oriented oppositely along the region of the slide
 
-The handle slide `TauCeti.HeegaardRegionSystem.handleSlide` slides the `α`-curve `α₁` through `a`
-over the `α`-curve `α₂` along an arc `δ` through the region `R` to the left of the `α₁`-arc
-starting at `a`, when `α₂` runs along `R` the same way as `α₁`: the `α₂`-arc reached by `δ` has
-`R` on its *right*. This file performs the slide when `α₂` runs along `R` the other way, so that
-the `α₂`-arc reached by `δ` has `R` on its *left*
-(`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`).
+The handle slide {name}`TauCeti.HeegaardRegionSystem.handleSlide` slides the $`\alpha`-curve
+$`\alpha_1` through $`a` over the $`\alpha`-curve $`\alpha_2` along an arc $`\delta` through the
+region $`R` to the left of the $`\alpha_1`-arc starting at $`a`, when $`\alpha_2` runs along $`R`
+the same way as $`\alpha_1`: the $`\alpha_2`-arc reached by $`\delta` has $`R` on its _right_. This
+file performs the slide when $`\alpha_2` runs along $`R` the other way, so that the $`\alpha_2`-arc
+reached by $`\delta` has $`R` on its _left_
+({forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`).
 
-**Construction.** The orientations of the attaching curves are auxiliary choices, and reversing
-the orientation of `α₂` alone (`TauCeti.HeegaardRegionSystem.reverseAlpha`) turns the opposite
-situation into the one of `handleSlide`. So the move is the handle slide of the diagram
-`H.reverseAlpha {α₂}`, with the orientation of `α₂` reversed back afterwards. Its data are a
-handle slide arc of that diagram, `(H.reverseAlpha {H.alpha c}).IsHandleSlideArc a c`, where `c`
-is the start of the reversed `α₂`-arc reached by `δ`. Read in the original diagram
-(`TauCeti.HeegaardRegionSystem.isHandleSlideArc_reverseAlpha_iff`), these data say:
+*Construction.* The orientations of the attaching curves are auxiliary choices, and reversing the
+orientation of $`\alpha_2` alone ({name}`TauCeti.HeegaardRegionSystem.reverseAlpha`) turns the
+opposite situation into the one of {name}`TauCeti.HeegaardRegionSystem.handleSlide`. So the move is
+the handle slide of the diagram
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`(H : HeegaardRegionSystem n P R B).reverseAlpha {α₂}`,
+with the orientation of $`\alpha_2` reversed back afterwards. Its data are a handle slide arc of
+that diagram,
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`((H : HeegaardRegionSystem n P R B).reverseAlpha {H.alpha c}).IsHandleSlideArc a c`,
+where $`c` is the start of the reversed $`\alpha_2`-arc reached by $`\delta`. Read in the original
+diagram ({forward}`TauCeti.HeegaardRegionSystem.isHandleSlideArc_reverseAlpha_iff`), these data say:
 
-* `δ` joins the `α₁`-arc starting at `a` to the `α₂`-arc ending at `c`, from `c₀ = alphaNext⁻¹ c`
-  to `c`, and both arcs have `R` on their left;
-* the piece of `R` beyond `δ`, in the direction of `α₁`, is bounded by the `β`-arc from
-  `alphaNext a` to `c₀`, which crosses `α₁` positively and `α₂` negatively, that is, positively
-  once the `β`-curves are reversed. A crossing on a reversed `α`-curve is positive exactly when it
-  is positive in the diagram with the `β`-curves reversed
-  (`TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_mem`).
+* $`\delta` joins the $`\alpha_1`-arc starting at $`a` to the $`\alpha_2`-arc ending at $`c`, from
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.StronglyAdmissible)}`c₀ = alphaNext⁻¹ c` to
+  $`c`, and both arcs have $`R` on their left;
+* the piece of $`R` beyond $`\delta`, in the direction of $`\alpha_1`, is bounded by the
+  $`\beta`-arc from
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.StronglyAdmissible)}`alphaNext a` to $`c_0`,
+  which crosses $`\alpha_1` positively and $`\alpha_2` negatively, that is, positively once the
+  $`\beta`-curves are reversed. A crossing on a reversed $`\alpha`-curve is positive exactly when it
+  is positive in the diagram with the $`\beta`-curves reversed
+  ({forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_mem`).
 
-**The new diagram.** As for `handleSlide`, every intersection point `q` of `α₂` has a copy
-`Sum.inr q` on the new curve `α₁'`, and the regions are relabelled by `Region ⊕ {q // α q = α₂}`.
-The curve `α₂` keeps its orientation, and `α₁'` runs from `a` along the band to the copy of `c`,
-along the copies of `α₂` in the direction of `α₂`, and from the copy of `c₀` back along the band
-to `alphaNext a` (`TauCeti.HeegaardRegionSystem.oppositeHandleSlide_alphaNext_inl_self` and its
-companions).
+*The new diagram.* As for {name}`TauCeti.HeegaardRegionSystem.handleSlide`, every intersection point
+$`q` of $`\alpha_2` has a copy {forward_lean}`Sum.inr q` on the new curve $`\alpha_1'`, and the
+regions are relabelled by $`\mathrm{Region} \oplus \{ q \mid \alpha(q) = \alpha_2 \}`. The curve
+$`\alpha_2` keeps its orientation, and $`\alpha_1'` runs from $`a` along the band to the copy of
+$`c`, along the copies of $`\alpha_2` in the direction of $`\alpha_2`, and from the copy of $`c_0`
+back along the band to
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.StronglyAdmissible)}`alphaNext a`
+({forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide_alphaNext_inl_self` and its companions).
 
-**Domains.** Reversing an `α`-curve changes neither the domains between generators, nor the
+*Domains.* Reversing an $`\alpha`-curve changes neither the domains between generators, nor the
 periodic domains, nor the Maslov indices, nor niceness, so the transport of domains of the handle
-slide of the reversed diagram, `(H.reverseAlpha {H.alpha c}).handleSlideDomain a c`, has all the
-properties of the transport of `handleSlide`. It keeps the multiplicities on the old regions,
-gives the multiplicity of `R` to the bigon `Sum.inr c` cut off from it
-(`TauCeti.HeegaardRegionSystem.handleSlideDomain_reverseAlpha_inr_self`), and gives
-`E(R'_q) - ∂E(a)` to the strip `Sum.inr q` along the `α₂`-arc ending at `q ≠ c`, where `R'_q` is
-the old region to the *left* of that arc
-(`TauCeti.HeegaardRegionSystem.handleSlideDomain_reverseAlpha_inr_of_ne`). So:
+slide of the reversed diagram,
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`open Classical in ((H : HeegaardRegionSystem n P R B).reverseAlpha {H.alpha c}).handleSlideDomain a c`,
+has all the
+properties of the transport of {name}`TauCeti.HeegaardRegionSystem.handleSlide`. It keeps the
+multiplicities on the old regions, gives the multiplicity of $`R` to the bigon
+{forward_lean}`Sum.inr c` cut off from it
+({forward}`TauCeti.HeegaardRegionSystem.handleSlideDomain_reverseAlpha_inr_self`), and gives
+$`E(R'_q) - \partial E(a)` to the strip {forward_lean}`Sum.inr q` along the $`\alpha_2`-arc ending
+at $`q \ne c`, where $`R'_q` is the old region to the _left_ of that arc
+({forward}`TauCeti.HeegaardRegionSystem.handleSlideDomain_reverseAlpha_inr_of_ne`). So:
 
 * a domain of the new diagram connects two old generators exactly when it is the transport of its
   restriction to the old regions and that restriction connects them
-  (`TauCeti.HeegaardRegionSystem.isDomainBetween_oppositeHandleSlide_iff`);
+  ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_oppositeHandleSlide_iff`);
 * the periodic domains of the two diagrams correspond
-  (`TauCeti.HeegaardRegionSystem.oppositeHandleSlidePeriodicDomainsEquiv`);
+  ({forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlidePeriodicDomainsEquiv`);
 * transported domains between old generators keep their Maslov indices
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_oppositeHandleSlide_handleSlideDomain`), for Euler
-  characteristic one on the bigon and the strips;
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_oppositeHandleSlide_handleSlideDomain`), for
+  Euler characteristic one on the bigon and the strips;
 * weak admissibility, and weak and strong admissibility at an old generator, pass to the new
   diagram, and the relative grading of old generators is unchanged
-  (`TauCeti.HeegaardRegionSystem.relativeGrading_oppositeHandleSlide`);
-* a nice handle slide whose band opens into a region containing a basepoint takes a nice diagram
-  to a nice diagram (`TauCeti.HeegaardRegionSystem.IsNice.oppositeHandleSlide`): this is the
-  opposite-orientation case of Ozsváth–Stipsicz–Szabó, Theorem 3.8, the same-orientation case
-  being `TauCeti.HeegaardRegionSystem.IsNice.handleSlide`.
+  ({forward}`TauCeti.HeegaardRegionSystem.relativeGrading_oppositeHandleSlide`);
+* a nice handle slide whose band opens into a region containing a basepoint takes a nice diagram to
+  a nice diagram ({forward}`TauCeti.HeegaardRegionSystem.IsNice.oppositeHandleSlide`): this is the
+  opposite-orientation case of Ozsváth–Stipsicz–Szabó, Theorem 3.8, the same-orientation case being
+  {name}`TauCeti.HeegaardRegionSystem.IsNice.handleSlide`.
 
-**`ε`-classes.** Reversing an `α`-curve identifies the groups in which the classes `ε(x, y)` live
-and carries `ε(x, y)` to `ε(x, y)` (`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`).
-Composing these identifications with the transport along the handle slide of the reversed diagram
-(`TauCeti.HeegaardRegionSystem.handleSlideCurveHomology`) gives an injective homomorphism of curve
-homology groups (`TauCeti.HeegaardRegionSystem.oppositeHandleSlideCurveHomology`) carrying
-`ε(x, y)` to the class of the same old generators in the new diagram
-(`TauCeti.HeegaardRegionSystem.epsilon_oppositeHandleSlideGenerator`). So the slide preserves and
-reflects lying in the same `ε`-class
-(`TauCeti.HeegaardRegionSystem.epsilonClass_oppositeHandleSlideGenerator_eq_iff`), and embeds the
-`ε`-classes of the old diagram into those of the new one, compatibly with their differences
-(`TauCeti.HeegaardRegionSystem.oppositeHandleSlideEpsilonClassEmbedding`).
+*$`\varepsilon`-classes.* Reversing an $`\alpha`-curve identifies the groups in which the classes
+$`\varepsilon(x, y)` live and carries $`\varepsilon(x, y)` to $`\varepsilon(x, y)`
+({name}`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`). Composing these
+identifications with the transport along the handle slide of the reversed diagram
+({name}`TauCeti.HeegaardRegionSystem.handleSlideCurveHomology`) gives an injective homomorphism of
+curve homology groups ({forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlideCurveHomology`)
+carrying $`\varepsilon(x, y)` to the class of the same old generators in the new diagram
+({forward}`TauCeti.HeegaardRegionSystem.epsilon_oppositeHandleSlideGenerator`). So the slide
+preserves and reflects lying in the same $`\varepsilon`-class
+({forward}`TauCeti.HeegaardRegionSystem.epsilonClass_oppositeHandleSlideGenerator_eq_iff`), and
+embeds the $`\varepsilon`-classes of the old diagram into those of the new one, compatibly with
+their differences
+({forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlideEpsilonClassEmbedding`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.oppositeHandleSlide`: the handle slide over a curve oriented
-  oppositely along the region of the slide.
-* `TauCeti.HeegaardRegionSystem.oppositeHandleSlideGenerator`: an old generator in the new
+* {forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlide`: the handle slide over a curve
+  oriented oppositely along the region of the slide.
+* {forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlideGenerator`: an old generator in the new
   diagram.
-* `TauCeti.HeegaardRegionSystem.oppositeHandleSlidePeriodicDomainsEquiv`: the periodic domains of
-  the two diagrams are identified by transport.
-* `TauCeti.HeegaardRegionSystem.oppositeHandleSlideCurveHomology`: the homomorphism of curve
-  homology groups.
-* `TauCeti.HeegaardRegionSystem.oppositeHandleSlideEpsilonClassEmbedding`: the embedding of
-  `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlidePeriodicDomainsEquiv`: the periodic
+  domains of the two diagrams are identified by transport.
+* {forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlideCurveHomology`: the homomorphism of
+  curve homology groups.
+* {forward}`TauCeti.HeegaardRegionSystem.oppositeHandleSlideEpsilonClassEmbedding`: the embedding of
+  $`\varepsilon`-classes.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_mem`,
-  `TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_notMem`: the sign of a crossing
-  after reversing some `α`-curves.
-* `TauCeti.HeegaardRegionSystem.isHandleSlideArc_reverseAlpha_iff`: the data of the slide, read in
-  the original diagram.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_oppositeHandleSlide_iff`: domains between old
-  generators.
-* `TauCeti.HeegaardRegionSystem.mem_periodicDomains_oppositeHandleSlide_iff`: periodic domains.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_oppositeHandleSlide_handleSlideDomain` and
-  `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_oppositeHandleSlide`: Maslov indices are
-  unchanged.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.oppositeHandleSlide`,
-  `TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.oppositeHandleSlide` and
-  `TauCeti.HeegaardRegionSystem.StronglyAdmissible.oppositeHandleSlide`: admissibility is
+* {forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_mem`,
+  {forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_reverseAlpha_of_notMem`: the sign of a
+  crossing after reversing some $`\alpha`-curves.
+* {forward}`TauCeti.HeegaardRegionSystem.isHandleSlideArc_reverseAlpha_iff`: the data of the slide,
+  read in the original diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_oppositeHandleSlide_iff`: domains between
+  old generators.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_oppositeHandleSlide_iff`: periodic
+  domains.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_oppositeHandleSlide_handleSlideDomain` and
+  {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_oppositeHandleSlide`: Maslov indices
+  are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.oppositeHandleSlide`,
+  {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.oppositeHandleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.oppositeHandleSlide`: admissibility is
   preserved.
-* `TauCeti.HeegaardRegionSystem.coe_relativeGrading_oppositeHandleSlide` and
-  `TauCeti.HeegaardRegionSystem.relativeGrading_oppositeHandleSlide`: the relative grading of old
-  generators is unchanged.
-* `TauCeti.HeegaardRegionSystem.IsNice.oppositeHandleSlide`: nice handle slides preserve
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_oppositeHandleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_oppositeHandleSlide`: the relative grading
+  of old generators is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.oppositeHandleSlide`: nice handle slides preserve
   niceness.
-* `TauCeti.HeegaardRegionSystem.epsilon_oppositeHandleSlideGenerator` and
-  `TauCeti.HeegaardRegionSystem.epsilonClass_oppositeHandleSlideGenerator_eq_iff`: the slide
-  transports the classes `ε(x, y)`, and preserves and reflects lying in the same `ε`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_oppositeHandleSlideGenerator` and
+  {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_oppositeHandleSlideGenerator_eq_iff`: the
+  slide transports the classes $`\varepsilon(x, y)`, and preserves and reflects lying in the same
+  $`\varepsilon`-class.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (domains and periodic domains),
-  §2.4 (the classes `ε(x, y)`), §4.2 (admissibility) and §7.3 (handle slide invariance).
+  §2.4 (the classes $`\varepsilon(x, y)`), §4.2 (admissibility) and §7.3 (handle slide invariance).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   Definition 3.4 (nice handle slides) and Theorem 3.8 (nice moves preserve niceness).
 -/
 
@@ -141,19 +160,19 @@ universe u v w
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint)
 
-/-! ### Crossings after reversing some `α`-curves -/
+/-! ### Crossings after reversing some $`\alpha`-curves -/
 
 section Crossing
 
 variable {H} {s : Finset (Fin n)} {p : Point}
 
-/-- A crossing on an `α`-curve which is not reversed keeps its sign. -/
+/-- A crossing on an $`\alpha`-curve which is not reversed keeps its sign. -/
 theorem isPositiveCrossing_reverseAlpha_of_notMem (hp : H.alpha p ∉ s) :
     (H.reverseAlpha s).IsPositiveCrossing p ↔ H.IsPositiveCrossing p := by
   simp [isPositiveCrossing_iff, hp]
 
-/-- A crossing on a reversed `α`-curve is positive exactly when it is positive in the diagram with
-the `β`-curves reversed: reversing either curve through a crossing exchanges its two local
+/-- A crossing on a reversed $`\alpha`-curve is positive exactly when it is positive in the diagram
+with the $`\beta`-curves reversed: reversing either curve through a crossing exchanges its two local
 orientations. -/
 theorem isPositiveCrossing_reverseAlpha_of_mem (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).IsPositiveCrossing p ↔ H.reverseBeta.IsPositiveCrossing p := by
@@ -165,13 +184,14 @@ theorem isPositiveCrossing_reverseAlpha_of_mem (hp : H.alpha p ∈ s) :
     Equiv.symm_apply_apply, reverseAlpha_betaLeft, reverseAlpha_betaRight, reverseAlpha_betaNext]
   tauto
 
-/-- **The data of a handle slide over a curve oriented oppositely.** A handle slide arc of the
-diagram with the `α`-curve of `c` reversed, from the `α`-arc starting at `a` to the reversed arc
-starting at `c`, is, in the original diagram: an arc between two different `α`-curves, from the
-`α`-arc starting at `a` to the `α`-arc ending at `c`, which both have the region `R` on their left;
-and a `β`-arc from `alphaNext a` to the start `alphaNext⁻¹ c` of the second arc, crossing the first
-curve positively and the second one negatively, that is, positively once the `β`-curves are
-reversed. -/
+/-- *The data of a handle slide over a curve oriented oppositely.* A handle slide arc of the diagram
+with the $`\alpha`-curve of {lean}`c` reversed, from the $`\alpha`-arc starting at {lean}`a` to the
+reversed arc starting at {lean}`c`, is, in the original diagram: an arc between two different
+$`\alpha`-curves, from the $`\alpha`-arc starting at {lean}`a` to the $`\alpha`-arc ending at
+{lean}`c`, which both have the region $`R` on their left; and a $`\beta`-arc from
+{forward_lean}`alphaNext a` to the start {forward_lean}`alphaNext⁻¹ c` of the second arc, crossing
+the first curve positively and the second one negatively, that is, positively once the
+$`\beta`-curves are reversed. -/
 theorem isHandleSlideArc_reverseAlpha_iff {a c : Point} :
     (H.reverseAlpha {H.alpha c}).IsHandleSlideArc a c ↔
       H.alpha a ≠ H.alpha c ∧ H.alphaLeft (H.alphaNext.symm c) = H.alphaLeft a ∧
@@ -188,15 +208,15 @@ theorem isHandleSlideArc_reverseAlpha_iff {a c : Point} :
     reverseAlpha_alphaNext_of_notMem ha, reverseAlpha_alphaNext_of_mem hc, reverseAlpha_betaNext,
     isPositiveCrossing_reverseAlpha_of_notMem ha', isPositiveCrossing_reverseAlpha_of_mem hc']
 
-/-- The curve `α₁` through `a` of a handle slide arc of the diagram with `α₂` reversed is not the
-reversed curve `α₂`. -/
+/-- The curve $`\alpha_1` through {lean}`a` of a handle slide arc of the diagram with $`\alpha_2`
+reversed is not the reversed curve $`\alpha_2`. -/
 theorem IsHandleSlideArc.alpha_notMem_singleton {a c : Point}
     (h : (H.reverseAlpha {H.alpha c}).IsHandleSlideArc a c) :
     H.alpha a ∉ ({H.alpha c} : Finset (Fin n)) := by
   simpa using h.alpha_ne
 
-/-- A point of `α₂` is not the end of the `α`-arc starting at `a`, for a handle slide arc of the
-diagram with `α₂` reversed. -/
+/-- A point of $`\alpha_2` is not the end of the $`\alpha`-arc starting at {lean}`a`, for a handle
+slide arc of the diagram with $`\alpha_2` reversed. -/
 theorem IsHandleSlideArc.ne_reverseAlpha_alphaNext {a c : Point}
     (h : (H.reverseAlpha {H.alpha c}).IsHandleSlideArc a c) (hp : H.alpha p = H.alpha c) :
     p ≠ (H.reverseAlpha {H.alpha c}).alphaNext a :=
@@ -212,14 +232,15 @@ namespace IsHandleSlideArc
 
 variable {H}
 
-/-- The point `a` of `α₁'`, in the handle slide of the reversed diagram, is not on `α₂`. -/
+/-- The point {lean}`a` of $`\alpha_1'`, in the handle slide of the reversed diagram, is not on
+$`\alpha_2`. -/
 theorem handleSlide_alpha_inl_notMem_singleton :
     ((H.reverseAlpha {H.alpha c}).handleSlide h).alpha (Sum.inl a) ∉
       ({H.alpha c} : Finset (Fin n)) := by
   rw [handleSlide_alpha, Sum.elim_inl, reverseAlpha_alpha]
   exact h.alpha_notMem_singleton
 
-/-- The copies of the points of `α₂` lie on `α₁'`, not on `α₂`. -/
+/-- The copies of the points of $`\alpha_2` lie on $`\alpha_1'`, not on $`\alpha_2`. -/
 theorem handleSlide_alpha_inr_notMem_singleton
     (q : {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c}) :
     ((H.reverseAlpha {H.alpha c}).handleSlide h).alpha (Sum.inr q) ∉
@@ -231,13 +252,14 @@ end IsHandleSlideArc
 
 /-! ### The new diagram -/
 
-/-- **The handle slide over a curve oriented oppositely along the region of the slide.** Slide the
-`α`-curve `α₁` through `a` over the `α`-curve `α₂` through `c`, along an arc from the `α`-arc
-starting at `a` to the `α`-arc ending at `c`, through the region `R` to the left of both. This is
-the handle slide of the diagram with the orientation of `α₂` reversed, in which the second arc
-starts at `c` and has `R` on its right, with the orientation of `α₂` reversed back. The new curve
-`α₁'` passes through the old points of `α₁` and through the copies `Sum.inr q` of the points `q`
-of `α₂`; `α₂` and the other curves are unchanged. -/
+/-- *The handle slide over a curve oriented oppositely along the region of the slide.* Slide the
+$`\alpha`-curve $`\alpha_1` through {lean}`a` over the $`\alpha`-curve $`\alpha_2` through
+{lean}`c`, along an arc from the $`\alpha`-arc starting at {lean}`a` to the $`\alpha`-arc ending at
+{lean}`c`, through the region $`R` to the left of both. This is the handle slide of the diagram with
+the orientation of $`\alpha_2` reversed, in which the second arc starts at {lean}`c` and has $`R` on
+its right, with the orientation of $`\alpha_2` reversed back. The new curve $`\alpha_1'` passes
+through the old points of $`\alpha_1` and through the copies {forward_lean}`Sum.inr q` of the points
+$`q` of $`\alpha_2`; $`\alpha_2` and the other curves are unchanged. -/
 noncomputable def oppositeHandleSlide :
     HeegaardRegionSystem n
       (Point ⊕ {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c})
@@ -250,27 +272,27 @@ theorem oppositeHandleSlide_def :
       ((H.reverseAlpha {H.alpha c}).handleSlide h).reverseAlpha {H.alpha c} :=
   (rfl)
 
-/-- Reversing the orientation of `α₂` in the new diagram gives the handle slide of the reversed
-diagram. -/
+/-- Reversing the orientation of $`\alpha_2` in the new diagram gives the handle slide of the
+reversed diagram. -/
 @[simp]
 theorem reverseAlpha_oppositeHandleSlide :
     (H.oppositeHandleSlide h).reverseAlpha {H.alpha c} =
       (H.reverseAlpha {H.alpha c}).handleSlide h :=
   reverseAlpha_reverseAlpha_self _ _
 
-/-- The copies of the points of `α₂` lie on `α₁'`. -/
+/-- The copies of the points of $`\alpha_2` lie on $`\alpha_1'`. -/
 @[simp]
 theorem oppositeHandleSlide_alpha :
     (H.oppositeHandleSlide h).alpha = Sum.elim H.alpha fun _ => H.alpha a := by
   simp only [oppositeHandleSlide_def, reverseAlpha_alpha, handleSlide_alpha]
 
-/-- The copy of a point lies on its `β`-curve. -/
+/-- The copy of a point lies on its $`\beta`-curve. -/
 @[simp]
 theorem oppositeHandleSlide_beta :
     (H.oppositeHandleSlide h).beta = Sum.elim H.beta (H.beta ∘ Subtype.val) := by
   simp only [oppositeHandleSlide_def, reverseAlpha_beta, handleSlide_beta]
 
-/-- The `β`-curves and the regions along them are those of the handle slide of the reversed
+/-- The $`\beta`-curves and the regions along them are those of the handle slide of the reversed
 diagram. -/
 @[simp]
 theorem oppositeHandleSlide_betaNext :
@@ -294,9 +316,9 @@ theorem oppositeHandleSlide_basepoint :
     (H.oppositeHandleSlide h).basepoint = Sum.inl ∘ H.basepoint := by
   simp only [oppositeHandleSlide_def, reverseAlpha_basepoint, handleSlide_basepoint]
 
-/-! ### The order of the points along the `α`-curves -/
+/-! ### The order of the points along the $`\alpha`-curves -/
 
-/-- The successor of `a` along `α₁'` is the copy of `c`. -/
+/-- The successor of {lean}`a` along $`\alpha_1'` is the copy of {lean}`c`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaNext_inl_self :
     (H.oppositeHandleSlide h).alphaNext (Sum.inl a) = Sum.inr ⟨c, rfl⟩ := by
@@ -304,7 +326,8 @@ theorem oppositeHandleSlide_alphaNext_inl_self :
     reverseAlpha_alphaNext_of_notMem h.handleSlide_alpha_inl_notMem_singleton,
     handleSlide_alphaNext, handleSlideAlphaNext_inl_self]
 
-/-- The successor of the copy of `alphaNext⁻¹ c` along `α₁'` is `alphaNext a`. -/
+/-- The successor of the copy of {forward_lean}`alphaNext⁻¹ c` along $`\alpha_1'` is
+{forward_lean}`alphaNext a`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaNext_inr_alphaNext_symm :
     (H.oppositeHandleSlide h).alphaNext (Sum.inr ⟨H.alphaNext.symm c, by simp⟩) =
@@ -320,8 +343,8 @@ theorem oppositeHandleSlide_alphaNext_inr_alphaNext_symm :
     handleSlide_alphaNext, hcopy, handleSlideAlphaNext_inr_alphaNext,
     reverseAlpha_alphaNext_of_notMem h.alpha_notMem_singleton]
 
-/-- Along `α₁'` the copies of the points of `α₂` follow each other in the direction of `α₂`, away
-from the copy of `alphaNext⁻¹ c`. -/
+/-- Along $`\alpha_1'` the copies of the points of $`\alpha_2` follow each other in the direction of
+$`\alpha_2`, away from the copy of {forward_lean}`alphaNext⁻¹ c`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaNext_inr_of_ne
     {q : {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c}}
@@ -336,7 +359,8 @@ theorem oppositeHandleSlide_alphaNext_inr_of_ne
     handleSlideAlphaNext_inr_of_ne _ (by simpa [reverseAlpha_alphaNext_of_mem hc] using hq)]
   simp [reverseAlpha_alphaNext_symm_of_mem hq']
 
-/-- The curve `α₂`, and every other old curve except `α₁`, keeps its points in their order. -/
+/-- The curve $`\alpha_2`, and every other old curve except $`\alpha_1`, keeps its points in their
+order. -/
 @[simp]
 theorem oppositeHandleSlide_alphaNext_inl_of_ne {p : Point} (hp : p ≠ a) :
     (H.oppositeHandleSlide h).alphaNext (Sum.inl p) = Sum.inl (H.alphaNext p) := by
@@ -344,16 +368,16 @@ theorem oppositeHandleSlide_alphaNext_inl_of_ne {p : Point} (hp : p ≠ a) :
   · simp [oppositeHandleSlide_def, h.ne_reverseAlpha_alphaNext hpc, hpc]
   · simp [oppositeHandleSlide_def, hp, hpc]
 
-/-! ### The regions along the `α`-curves -/
+/-! ### The regions along the $`\alpha`-curves -/
 
-/-- An old `α`-arc off `α₂` keeps the region on its left. -/
+/-- An old $`\alpha`-arc off $`\alpha_2` keeps the region on its left. -/
 @[simp]
 theorem oppositeHandleSlide_alphaLeft_inl_of_alpha_ne {p : Point} (hp : H.alpha p ≠ H.alpha c) :
     (H.oppositeHandleSlide h).alphaLeft (Sum.inl p) = Sum.inl (H.alphaLeft p) := by
   simp [oppositeHandleSlide_def, hp]
 
-/-- The `α₂`-arc ending at `c` has on its left the region `D` to the right of the `α`-arc starting
-at `a`, which the slide joins to the strip along it. -/
+/-- The $`\alpha_2`-arc ending at {lean}`c` has on its left the region $`D` to the right of the
+$`\alpha`-arc starting at {lean}`a`, which the slide joins to the strip along it. -/
 @[simp]
 theorem oppositeHandleSlide_alphaLeft_inl_alphaNext_symm :
     (H.oppositeHandleSlide h).alphaLeft (Sum.inl (H.alphaNext.symm c)) =
@@ -363,7 +387,7 @@ theorem oppositeHandleSlide_alphaLeft_inl_alphaNext_symm :
     handleSlideAlphaNext_symm_inl_of_ne _ (h.ne_reverseAlpha_alphaNext hc),
     h.alpha_notMem_singleton]
 
-/-- Every other `α₂`-arc has on its left the strip along it, labelled by its end. -/
+/-- Every other $`\alpha_2`-arc has on its left the strip along it, labelled by its end. -/
 @[simp]
 theorem oppositeHandleSlide_alphaLeft_inl_of_alpha_eq {p : Point} (hp : H.alpha p = H.alpha c)
     (hpc : p ≠ H.alphaNext.symm c) :
@@ -372,8 +396,8 @@ theorem oppositeHandleSlide_alphaLeft_inl_of_alpha_eq {p : Point} (hp : H.alpha 
   have hpc' : H.alphaNext p ≠ c := fun h' => hpc (Equiv.eq_symm_apply _ |>.2 h')
   simp [oppositeHandleSlide_def, h.ne_reverseAlpha_alphaNext hp, hp, hpc']
 
-/-- The bigon cut off from `R` lies to the left of the arc of `α₁'` from the copy of
-`alphaNext⁻¹ c`. -/
+/-- The bigon cut off from $`R` lies to the left of the arc of $`\alpha_1'` from the copy of
+{forward_lean}`alphaNext⁻¹ c`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaLeft_inr_alphaNext_symm :
     (H.oppositeHandleSlide h).alphaLeft (Sum.inr ⟨H.alphaNext.symm c, by simp⟩) =
@@ -382,8 +406,8 @@ theorem oppositeHandleSlide_alphaLeft_inr_alphaNext_symm :
     (h.handleSlide_alpha_inr_notMem_singleton _)] using
     (H.reverseAlpha {H.alpha c}).handleSlideAlphaLeft_inr_alphaNext c
 
-/-- Every other arc of `α₁'` from the copy of a point `q` of `α₂` has on its left the region to
-the left of the `α₂`-arc starting at `q`. -/
+/-- Every other arc of $`\alpha_1'` from the copy of a point {lean}`q` of $`\alpha_2` has on its
+left the region to the left of the $`\alpha_2`-arc starting at {lean}`q`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaLeft_inr_of_ne
     {q : {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c}}
@@ -393,7 +417,7 @@ theorem oppositeHandleSlide_alphaLeft_inr_of_ne
   simp [oppositeHandleSlide_def, reverseAlpha_alphaLeft_of_notMem
     (h.handleSlide_alpha_inr_notMem_singleton q), hq, hq']
 
-/-- Every old `α`-arc keeps the region on its right. -/
+/-- Every old $`\alpha`-arc keeps the region on its right. -/
 @[simp]
 theorem oppositeHandleSlide_alphaRight_inl (p : Point) :
     (H.oppositeHandleSlide h).alphaRight (Sum.inl p) = Sum.inl (H.alphaRight p) := by
@@ -401,16 +425,17 @@ theorem oppositeHandleSlide_alphaRight_inl (p : Point) :
   · simp [oppositeHandleSlide_def, h.ne_reverseAlpha_alphaNext hpc, hpc]
   · simp [oppositeHandleSlide_def, hpc]
 
-/-- The arc of `α₁'` from the copy of `alphaNext⁻¹ c` has on its right the region `D` to the right
-of the `α`-arc starting at `a`, as on the `α₂`-arc ending at `c`. -/
+/-- The arc of $`\alpha_1'` from the copy of {forward_lean}`alphaNext⁻¹ c` has on its right the
+region $`D` to the right of the $`\alpha`-arc starting at {lean}`a`, as on the $`\alpha_2`-arc
+ending at {lean}`c`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaRight_inr_alphaNext_symm :
     (H.oppositeHandleSlide h).alphaRight (Sum.inr ⟨H.alphaNext.symm c, by simp⟩) =
       Sum.inl (H.alphaRight a) := by
   simp [oppositeHandleSlide_def, h.alpha_notMem_singleton]
 
-/-- Every other arc of `α₁'` from the copy of a point `q` of `α₂` has on its right the strip along
-the `α₂`-arc starting at `q`. -/
+/-- Every other arc of $`\alpha_1'` from the copy of a point {lean}`q` of $`\alpha_2` has on its
+right the strip along the $`\alpha_2`-arc starting at {lean}`q`. -/
 @[simp]
 theorem oppositeHandleSlide_alphaRight_inr_of_ne
     {q : {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c}}
@@ -425,7 +450,7 @@ theorem oppositeHandleSlide_alphaRight_inr_of_ne
 /-! ### Generators -/
 
 /-- A generator of the original diagram is a generator of the diagram after the slide, using none
-of the copies of the points of `α₂`. -/
+of the copies of the points of $`\alpha_2`. -/
 noncomputable def oppositeHandleSlideGenerator (x : H.Generator) :
     (H.oppositeHandleSlide h).Generator :=
   ((H.reverseAlpha {H.alpha c}).handleSlide h).reverseAlphaGeneratorEquiv {H.alpha c}
@@ -436,8 +461,8 @@ theorem oppositeHandleSlideGenerator_fst (x : H.Generator) :
     (H.oppositeHandleSlideGenerator h x).1 = x.1 := by
   simp [oppositeHandleSlideGenerator]
 
-/-- The intersection point of `H.oppositeHandleSlideGenerator h x` on the `α`-curve `i` is that
-of `x`. -/
+/-- The intersection point of {lean}`H.oppositeHandleSlideGenerator h x` on the $`\alpha`-curve
+{lean}`i` is that of {lean}`x`. -/
 @[simp]
 theorem oppositeHandleSlideGenerator_val (x : H.Generator) (i : Fin n) :
     ((H.oppositeHandleSlideGenerator h x).2 i : Point ⊕
@@ -456,7 +481,7 @@ theorem oppositeHandleSlideGenerator_inj {x y : H.Generator} :
     H.oppositeHandleSlideGenerator h x = H.oppositeHandleSlideGenerator h y ↔ x = y :=
   (H.oppositeHandleSlideGenerator_injective h).eq_iff
 
-/-- The `0`-chain of an old generator in the new diagram is its old `0`-chain, vanishing at the
+/-- The $`0`-chain of an old generator in the new diagram is its old $`0`-chain, vanishing at the
 copies. -/
 @[simp]
 theorem generatorChain_oppositeHandleSlideGenerator (x : H.Generator) :
@@ -470,17 +495,17 @@ theorem generatorChain_oppositeHandleSlideGenerator (x : H.Generator) :
 /-! ### Domains and periodic domains -/
 
 variable {H} in
-/-- The transport of domains along the slide gives the bigon cut off from `R` the multiplicity of
-`R`, read in the original diagram. -/
+/-- The transport of domains along the slide gives the bigon cut off from $`R` the multiplicity of
+$`R`, read in the original diagram. -/
 theorem handleSlideDomain_reverseAlpha_inr_self (ha : H.alpha a ≠ H.alpha c) (E : Region → ℤ) :
     (H.reverseAlpha {H.alpha c}).handleSlideDomain a c E (Sum.inr ⟨c, rfl⟩) =
       E (H.alphaLeft a) := by
   rw [handleSlideDomain_inr_self, reverseAlpha_alphaLeft_of_notMem (Finset.notMem_singleton.2 ha)]
 
 variable {H} in
-/-- **The transport of domains along the slide**, read in the original diagram: the strip along
-the `α₂`-arc ending at `q ≠ c` carries the old multiplicity to the left of that arc minus the
-coefficient of `∂E` on the `α`-arc starting at `a`. -/
+/-- *The transport of domains along the slide*, read in the original diagram: the strip along the
+$`\alpha_2`-arc ending at $`q \ne c` carries the old multiplicity to the left of that arc minus the
+coefficient of $`\partial E` on the $`\alpha`-arc starting at {lean}`a`. -/
 theorem handleSlideDomain_reverseAlpha_inr_of_ne (ha : H.alpha a ≠ H.alpha c) (E : Region → ℤ)
     {q : {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c}}
     (hq : q.val ≠ c) :
@@ -493,8 +518,8 @@ theorem handleSlideDomain_reverseAlpha_inr_of_ne (ha : H.alpha a ≠ H.alpha c) 
 
 variable {h} {x y : H.Generator}
 
-/-- A transported domain connects the old generators `x` and `y` in the new diagram exactly when
-it connects them in the old one. -/
+/-- A transported domain connects the old generators {lean}`x` and {lean}`y` in the new diagram
+exactly when it connects them in the old one. -/
 theorem isDomainBetween_oppositeHandleSlide_handleSlideDomain_iff {E : Region → ℤ} :
     (H.oppositeHandleSlide h).IsDomainBetween (H.oppositeHandleSlideGenerator h x)
         (H.oppositeHandleSlideGenerator h y)
@@ -516,9 +541,9 @@ theorem isDomainBetween_oppositeHandleSlide_iff
     (isDomainBetween_handleSlide_iff h).trans <|
       and_congr_right' <| isDomainBetween_reverseAlpha _ _
 
-/-- The `α`- and `β`-parts of the boundary of a domain of the new diagram are cycles exactly when
-the domain is the transport of its restriction to the old regions and the parts of that restriction
-are cycles in the old diagram. -/
+/-- The $`\alpha`- and $`\beta`-parts of the boundary of a domain of the new diagram are cycles
+exactly when the domain is the transport of its restriction to the old regions and the parts of that
+restriction are cycles in the old diagram. -/
 theorem arcBoundary_oppositeHandleSlide_eq_zero_iff
     {Q : Region ⊕
       {q // (H.reverseAlpha {H.alpha c}).alpha q = (H.reverseAlpha {H.alpha c}).alpha c} → ℤ} :
@@ -561,7 +586,7 @@ theorem mem_periodicDomains_oppositeHandleSlide_iff
     periodicDomains_reverseAlpha]
 
 variable (h) in
-/-- **The periodic domains are unchanged by the slide**: transporting domains identifies the
+/-- *The periodic domains are unchanged by the slide*: transporting domains identifies the
 periodic domains of the original diagram with those of the new one. -/
 noncomputable def oppositeHandleSlidePeriodicDomainsEquiv :
     H.periodicDomains ≃+ (H.oppositeHandleSlide h).periodicDomains :=
@@ -592,14 +617,15 @@ theorem WeaklyAdmissible.oppositeHandleSlide (hH : H.WeaklyAdmissible) :
   (weaklyAdmissible_reverseAlpha _ _).2 <|
     WeaklyAdmissible.handleSlide h ((weaklyAdmissible_reverseAlpha H _).2 hH)
 
-/-! ### The classes `ε(x, y)` -/
+/-! ### The classes $`\varepsilon(x, y)` -/
 
 variable (h) in
-/-- **Curve homology under the slide.** The new diagram is the handle slide of the diagram with
-`α₂` reversed, with `α₂` reversed back, so the groups in which the classes `ε` live are related by
-reversing `α₂` (`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`), the transport
-along the handle slide (`TauCeti.HeegaardRegionSystem.handleSlideCurveHomology`), and reversing
-`α₂` back. -/
+/-- *Curve homology under the slide.* The new diagram is the handle slide of the diagram with
+$`\alpha_2` reversed, with $`\alpha_2` reversed back, so the groups in which the classes
+$`\varepsilon` live are related by reversing $`\alpha_2`
+({name}`TauCeti.HeegaardRegionSystem.reverseAlphaCurveHomologyEquiv`), the transport along the
+handle slide ({name}`TauCeti.HeegaardRegionSystem.handleSlideCurveHomology`), and reversing
+$`\alpha_2` back. -/
 noncomputable def oppositeHandleSlideCurveHomology :
     H.CurveHomology →+ (H.oppositeHandleSlide h).CurveHomology :=
   ((((H.reverseAlpha {H.alpha c}).handleSlide h).reverseAlphaCurveHomologyEquiv
@@ -608,7 +634,7 @@ noncomputable def oppositeHandleSlideCurveHomology :
 
 variable (h) in
 /-- The homomorphism sends the class of a cycle to the class of its reading in the new diagram:
-reversed along `α₂`, transported along the slide, and reversed back. -/
+reversed along $`\alpha_2`, transported along the slide, and reversed back. -/
 @[simp]
 theorem oppositeHandleSlideCurveHomology_mk (e : H.arcCycles) :
     H.oppositeHandleSlideCurveHomology h (CurveHomology.mk H e) =
@@ -629,15 +655,15 @@ theorem oppositeHandleSlideCurveHomology_mk (e : H.arcCycles) :
     (((H.reverseAlpha {H.alpha c}).handleSlide h).reverseAlphaCurveHomologyEquiv_mk _ _)
 
 variable (h) in
-/-- **The homomorphism of curve homology groups is injective**, as a composite of two
+/-- *The homomorphism of curve homology groups is injective*, as a composite of two
 identifications and the injective transport along the handle slide of the reversed diagram. -/
 theorem oppositeHandleSlideCurveHomology_injective :
     Function.Injective (H.oppositeHandleSlideCurveHomology h) :=
   (AddEquiv.injective _).comp ((handleSlideCurveHomology_injective h).comp (AddEquiv.injective _))
 
 variable (h) in
-/-- **The slide transports the classes `ε`**: the class `ε(x, y)` of two old generators in the new
-diagram is the image of their class in the old diagram. -/
+/-- *The slide transports the classes $`\varepsilon`*: the class $`\varepsilon(x, y)` of two old
+generators in the new diagram is the image of their class in the old diagram. -/
 @[simp]
 theorem epsilon_oppositeHandleSlideGenerator (x y : H.Generator) :
     (H.oppositeHandleSlide h).epsilon (H.oppositeHandleSlideGenerator h x)
@@ -648,8 +674,8 @@ theorem epsilon_oppositeHandleSlideGenerator (x y : H.Generator) :
   (((H.reverseAlpha {H.alpha c}).handleSlide h).epsilon_reverseAlphaGeneratorEquiv _ _ _).trans <|
     by rw [epsilon_handleSlideGenerator, epsilon_reverseAlphaGeneratorEquiv]; rfl
 
-/-- The slide does not change the `ε`-classes of the old generators: two of them lie in the same
-class of the new diagram exactly when they lie in the same class of the old one. -/
+/-- The slide does not change the $`\varepsilon`-classes of the old generators: two of them lie in
+the same class of the new diagram exactly when they lie in the same class of the old one. -/
 @[simp]
 theorem epsilonClass_oppositeHandleSlideGenerator_eq_iff :
     (H.oppositeHandleSlide h).epsilonClass (H.oppositeHandleSlideGenerator h x) =
@@ -659,15 +685,15 @@ theorem epsilonClass_oppositeHandleSlideGenerator_eq_iff :
     (H.epsilon_oppositeHandleSlideGenerator h)
 
 variable (h) in
-/-- The embedding of the `ε`-classes of a diagram into those of the diagram after the slide,
-sending the class of `x` to the class of `x` in the new diagram. -/
+/-- The embedding of the $`\varepsilon`-classes of a diagram into those of the diagram after the
+slide, sending the class of $`x` to the class of $`x` in the new diagram. -/
 noncomputable def oppositeHandleSlideEpsilonClassEmbedding :
     H.EpsilonClass ↪ (H.oppositeHandleSlide h).EpsilonClass :=
   EpsilonClass.embedding (H.oppositeHandleSlideGenerator h) fun _ _ =>
     H.epsilonClass_oppositeHandleSlideGenerator_eq_iff
 
 variable (h) in
-/-- The embedding sends the class of `x` to the class of `x` in the new diagram. -/
+/-- The embedding sends the class of {lean}`x` to the class of {lean}`x` in the new diagram. -/
 @[simp]
 theorem oppositeHandleSlideEpsilonClassEmbedding_epsilonClass (x : H.Generator) :
     H.oppositeHandleSlideEpsilonClassEmbedding h (H.epsilonClass x) =
@@ -675,8 +701,8 @@ theorem oppositeHandleSlideEpsilonClassEmbedding_epsilonClass (x : H.Generator) 
   EpsilonClass.embedding_epsilonClass _ _ x
 
 variable (h) in
-/-- **The slide transports the differences of `ε`-classes**: the difference of the images of two
-`ε`-classes is the image of their difference in curve homology. -/
+/-- *The slide transports the differences of $`\varepsilon`-classes*: the difference of the images
+of two $`\varepsilon`-classes is the image of their difference in curve homology. -/
 @[simp]
 theorem EpsilonClass.epsilon_oppositeHandleSlideEpsilonClassEmbedding (d e : H.EpsilonClass) :
     EpsilonClass.epsilon (H.oppositeHandleSlide h) (H.oppositeHandleSlideEpsilonClassEmbedding h d)
@@ -688,11 +714,11 @@ theorem EpsilonClass.epsilon_oppositeHandleSlideEpsilonClassEmbedding (d e : H.E
 
 variable [DecidableEq Region] [Fintype Point]
 
-/-- **Nice handle slides preserve niceness**, when the two curves run oppositely along the region
-`R` of the slide (the opposite-orientation case of Ozsváth–Stipsicz–Szabó, Theorem 3.8). If the
-band opens into a region `D`, to the right of the `α`-arc starting at `a`, containing a basepoint,
-the new diagram is nice: the new labels `Sum.inr q` receive Euler characteristic one and the old
-labels `Sum.inl r` keep `χ r`. -/
+/-- *Nice handle slides preserve niceness*, when the two curves run oppositely along the region $`R`
+of the slide (the opposite-orientation case of Ozsváth–Stipsicz–Szabó, Theorem 3.8). If the band
+opens into a region $`D`, to the right of the $`\alpha`-arc starting at {lean}`a`, containing a
+basepoint, the new diagram is nice: the new labels {forward_lean}`Sum.inr q` receive Euler
+characteristic one and the old labels {lean}`Sum.inl r` keep $`\chi r`. -/
 theorem IsNice.oppositeHandleSlide {χ : Region → ℤ} (hH : H.IsNice χ)
     (hD : ∃ z, H.basepoint z = H.alphaRight a) :
     (H.oppositeHandleSlide h).IsNice (Sum.elim χ 1) := by
@@ -703,7 +729,7 @@ theorem IsNice.oppositeHandleSlide {χ : Region → ℤ} (hH : H.IsNice χ)
 variable [Fintype Region]
 
 variable (h) in
-/-- **The Maslov index is unchanged by the slide**: a transported domain between old generators
+/-- *The Maslov index is unchanged by the slide*: a transported domain between old generators
 has the Maslov index of the original domain, for Euler characteristic one on the bigon and the
 strips. -/
 theorem maslovIndex_oppositeHandleSlide_handleSlideDomain (χ : Region → ℤ) (x y : H.Generator)
@@ -746,8 +772,8 @@ variable [Fintype Basepoint]
 
 variable (h) in
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a handle
-slide over a curve oriented oppositely does not change the relative grading of two old
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a
+handle slide over a curve oriented oppositely does not change the relative grading of two old
 generators, modulo the periodic Maslov indices at the source. -/
 theorem coe_relativeGrading_oppositeHandleSlide
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
@@ -773,7 +799,7 @@ theorem coe_relativeGrading_oppositeHandleSlide
 
 variable (h) in
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a handle
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a handle
 slide over a curve oriented oppositely does not change the relative grading of two old
 generators. -/
 theorem relativeGrading_oppositeHandleSlide

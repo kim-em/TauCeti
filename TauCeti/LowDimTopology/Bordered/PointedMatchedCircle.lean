@@ -10,63 +10,75 @@ public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 public import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed matched circles
 
-A pointed matched circle `Z` of Lipshitz, Ozsváth and Thurston is an oriented circle with a
-basepoint `z` and `n` further points, together with a matching that pairs these points, such that
+A pointed matched circle $`Z` of Lipshitz, Ozsváth and Thurston is an oriented circle with a
+basepoint $`z` and $`n` further points, together with a matching that pairs these points, such that
 surgery on the circle along all the pairs gives a single circle. It is the boundary data of a
-bordered three-manifold: its algebra `A(Z)` is the subalgebra of the strands algebra on the `n`
+bordered three-manifold: its algebra $`A(Z)` is the subalgebra of the strands algebra on the $`n`
 points spanned by sums over matched horizontal strands, and thickening the circle into a disc and
 attaching one band for each pair gives a surface with one boundary circle, which capped off is the
-closed surface `F(Z)` parametrizing the boundary of the bordered manifold.
+closed surface $`F(Z)` parametrizing the boundary of the bordered manifold.
 
-Cutting the circle open at the basepoint orders the points, and here they are `0, …, n - 1` in
-the order of the orientation. The matching is a perfect matching of `Fin n`
-(`TauCeti.IsPerfectMatching`). Surgery along one pair attaches an untwisted band to the disc
-bounded by the circle, so the circle produced by surgery along all the pairs is the boundary of
-the one-vertex chord diagram studied in `TauCeti.Combinatorics.ChordDiagram`, which is traversed by
-`finRotate n * matching`: cross the band at the current point, then follow the circle to the next
-point. A pointed matched circle is therefore a perfect matching whose boundary traversal has at
-most one orbit; with no points the surgery does nothing and the boundary is the circle itself.
+Cutting the circle open at the basepoint orders the points, and here they are $`0, \ldots, n - 1` in
+the order of the orientation. The matching is a perfect matching of {forward_lean}`Fin n`
+({name}`TauCeti.IsPerfectMatching`). Surgery along one pair attaches an untwisted band to the disc
+bounded by the circle, so the circle produced by surgery along all the pairs is the boundary of the
+one-vertex chord diagram studied in {module -checked}`TauCeti.Combinatorics.ChordDiagram`, which is
+traversed by $`\operatorname{finRotate}(n) \cdot \operatorname{matching}`: cross the band at the
+current point, then follow the circle to the next point. A pointed matched circle is therefore a
+perfect matching whose boundary traversal has at most one orbit; with no points the surgery does
+nothing and the boundary is the circle itself.
 
-This counting condition forces `n` to be divisible by four (`PointedMatchedCircle.four_dvd`):
-when `n ≠ 0`, the boundary traversal is a single cycle of length `n` and `finRotate n` is one too,
-so the matching is an even permutation, a product of `n / 2` disjoint transpositions. Writing
-`n = 4 * k`, the disc with its `2 * k` bands has Euler characteristic `1 - 2 * k` and one boundary
-circle, so `F(Z)` has genus `k`, as in the definition of Lipshitz, Ozsváth and Thurston.
+This counting condition forces $`n` to be divisible by four
+({forward (full := TauCeti.PointedMatchedCircle.four_dvd)}`PointedMatchedCircle.four_dvd`): when
+$`n \ne 0`, the boundary traversal is a single cycle of length $`n` and {forward_lean}`finRotate n`
+is one too, so the matching is an even permutation, a product of $`n / 2` disjoint transpositions.
+Writing $`n = 4 \cdot k`, the disc with its $`2 \cdot k` bands has Euler characteristic
+$`1 - 2 \cdot k` and one boundary circle, so $`F(Z)` has genus $`k`, as in the definition of
+Lipshitz, Ozsváth and Thurston.
 
-Reversing the orientation of the circle keeps the basepoint and the pairs and reverses the order
-of the points (`PointedMatchedCircle.reverse`). Placing the points of a second pointed matched
-circle after those of a first gives their connected sum (`PointedMatchedCircle.connectedSum`),
-along a band joining the two basepoints. The genus-one pointed matched circle, with pairs `{0, 2}`
-and `{1, 3}`, is the only one with four points (`PointedMatchedCircle.eq_genusOne`); connected sums
-of copies of it give the split pointed matched circles (`PointedMatchedCircle.split`), and pairing
+Reversing the orientation of the circle keeps the basepoint and the pairs and reverses the order of
+the points ({forward (full := TauCeti.PointedMatchedCircle.reverse)}`PointedMatchedCircle.reverse`).
+Placing the points of a second pointed matched circle after those of a first gives their connected
+sum
+({forward (full := TauCeti.PointedMatchedCircle.connectedSum)}`PointedMatchedCircle.connectedSum`),
+along a band joining the two basepoints. The genus-one pointed matched circle, with pairs
+$`\{0, 2\}` and $`\{1, 3\}`, is the only one with four points
+({forward (full := TauCeti.PointedMatchedCircle.eq_genusOne)}`PointedMatchedCircle.eq_genusOne`);
+connected sums of copies of it give the split pointed matched circles
+({forward (full := TauCeti.PointedMatchedCircle.split)}`PointedMatchedCircle.split`), and pairing
 each point with the opposite one gives the antipodal pointed matched circles
-(`PointedMatchedCircle.antipodal`).
+({forward (full := TauCeti.PointedMatchedCircle.antipodal)}`PointedMatchedCircle.antipodal`).
 
 ## Main definitions
 
-* `TauCeti.PointedMatchedCircle n`: the pointed matched circles with `n` matched points.
-* `TauCeti.PointedMatchedCircle.pair`: the matched pair of a point.
-* `TauCeti.PointedMatchedCircle.reverse`: the orientation reversal `-Z`.
-* `TauCeti.PointedMatchedCircle.connectedSum`: the connected sum `Z₁ # Z₂`.
-* `TauCeti.PointedMatchedCircle.genusOne`, `TauCeti.PointedMatchedCircle.split`,
-  `TauCeti.PointedMatchedCircle.antipodal`: the standard examples.
+* {forward_lean}`TauCeti.PointedMatchedCircle n`: the pointed matched circles with $`n` matched
+  points.
+* {forward}`TauCeti.PointedMatchedCircle.pair`: the matched pair of a point.
+* {forward}`TauCeti.PointedMatchedCircle.reverse`: the orientation reversal $`-Z`.
+* {forward}`TauCeti.PointedMatchedCircle.connectedSum`: the connected sum $`Z_1 \# Z_2`.
+* {forward}`TauCeti.PointedMatchedCircle.genusOne`, {forward}`TauCeti.PointedMatchedCircle.split`,
+  {forward}`TauCeti.PointedMatchedCircle.antipodal`: the standard examples.
 
 ## Main results
 
-* `TauCeti.PointedMatchedCircle.sameCycle_finRotate_mul`: surgery along the pairs gives one
+* {forward}`TauCeti.PointedMatchedCircle.sameCycle_finRotate_mul`: surgery along the pairs gives one
   circle, in the form that any two points are joined by the boundary traversal.
-* `TauCeti.PointedMatchedCircle.four_dvd`: the number of matched points is a multiple of four.
-* `TauCeti.PointedMatchedCircle.eq_genusOne`: there is exactly one pointed matched circle with
-  four points.
+* {forward}`TauCeti.PointedMatchedCircle.four_dvd`: the number of matched points is a multiple of
+  four.
+* {forward}`TauCeti.PointedMatchedCircle.eq_genusOne`: there is exactly one pointed matched circle
+  with four points.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2,
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2,
   Definition 3.16 (pointed matched circles) and the genus-one example following it.
 -/
 
@@ -76,12 +88,13 @@ namespace TauCeti
 
 open Equiv Equiv.Perm
 
-/-- A **pointed matched circle** with `n` matched points: the points `0, …, n - 1` of an oriented
-circle cut open at a basepoint, paired by a perfect matching, such that surgery on the circle
-along all the pairs gives a single circle. That circle is traversed by `finRotate n * matching`,
-which crosses the band at the current point and then moves on to the next point, so the condition
-is that this traversal has at most one orbit: exactly one when there are points, and none for the
-empty matching, where the surgery leaves the circle unchanged. -/
+/-- A *pointed matched circle* with {lean}`n` matched points: the points $`0, \ldots, n - 1` of an
+oriented circle cut open at a basepoint, paired by a perfect matching, such that surgery on the
+circle along all the pairs gives a single circle. That circle is traversed by
+$`\operatorname{finRotate}(n) \cdot \operatorname{matching}`, which crosses the band at the current
+point and then moves on to the next point, so the condition is that this traversal has at most one
+orbit: exactly one when there are points, and none for the empty matching, where the surgery leaves
+the circle unchanged. -/
 @[ext]
 structure PointedMatchedCircle (n : ℕ) where
   /-- The matching, sending each point to its partner. -/
@@ -109,11 +122,13 @@ theorem matching_matching (i : Fin n) : Z.matching (Z.matching i) = i :=
 theorem matching_ne (i : Fin n) : Z.matching i ≠ i :=
   Z.isPerfectMatching.apply_ne i
 
-/-- The **pair** of a point: the unordered pair of the point and its partner. Two points have the
-same pair exactly when they are equal or matched (`PointedMatchedCircle.pair_eq_pair_iff`), so
-the fibres of `Z.pair` are the matched pairs. This is the form of the matching taken by the
-matched subalgebra `TauCeti.StrandsAlgebra.matchedSubalgebra` of the strands algebra, which for
-`Z.pair` is the algebra `A(Z)` of Lipshitz, Ozsváth and Thurston. -/
+/-- The *pair* of a point: the unordered pair of the point and its partner. Two points have the same
+pair exactly when they are equal or matched ({forward}`PointedMatchedCircle.pair_eq_pair_iff`), so
+the fibres of {lean}`Z.pair` are the matched pairs. This is the form of the matching taken by the
+matched subalgebra
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic")}`TauCeti.StrandsAlgebra.matchedSubalgebra`
+of the strands algebra, which for {lean}`Z.pair` is the algebra $`A(Z)` of Lipshitz, Ozsváth and
+Thurston. -/
 def pair (i : Fin n) : Sym2 (Fin n) :=
   s(i, Z.matching i)
 
@@ -134,8 +149,8 @@ theorem pair_eq_pair_iff {i j : Fin n} : Z.pair i = Z.pair j ↔ j = i ∨ j = Z
 theorem pair_matching (i : Fin n) : Z.pair (Z.matching i) = Z.pair i :=
   Z.pair_eq_pair_iff.2 (Or.inr rfl) |>.symm
 
-/-- **Surgery along the pairs gives one circle**: any two points lie on one cycle of the boundary
-traversal `finRotate n * matching`. -/
+/-- *Surgery along the pairs gives one circle*: any two points lie on one cycle of the boundary
+traversal {name}`finRotate` $`n` multiplied by the matching. -/
 @[simp]
 theorem sameCycle_finRotate_mul (i j : Fin n) : (finRotate n * Z.matching).SameCycle i j :=
   orbitCount_le_one_iff.mp Z.orbitCount_finRotate_mul_le_one i j
@@ -145,7 +160,7 @@ theorem sameCycle_finRotate_mul (i j : Fin n) : (finRotate n * Z.matching).SameC
 theorem orbitCount_finRotate_mul [NeZero n] : orbitCount (finRotate n * Z.matching) = 1 :=
   orbitCount_eq_one_of_forall_sameCycle Z.sameCycle_finRotate_mul
 
-/-- **The number of matched points is a multiple of four.** -/
+/-- *The number of matched points is a multiple of four.* -/
 theorem four_dvd (Z : PointedMatchedCircle n) : 4 ∣ n := by
   rcases eq_or_ne n 0 with rfl | hn
   · exact dvd_zero 4
@@ -171,7 +186,7 @@ section Reverse
 
 variable (Z : PointedMatchedCircle n)
 
-/-- The **orientation reversal** `-Z` of a pointed matched circle: the same circle, basepoint and
+/-- The *orientation reversal* $`-Z` of a pointed matched circle: the same circle, basepoint and
 pairs, with the orientation reversed, so that the points are numbered in the opposite order. -/
 def reverse : PointedMatchedCircle n where
   matching := Fin.revPerm.permCongr Z.matching
@@ -192,7 +207,7 @@ def reverse : PointedMatchedCircle n where
       orbitCount_mul_comm]
     exact Z.orbitCount_finRotate_mul_le_one
 
-/-- The partner of a point of `-Z` is read off from `Z` through the reversed numbering. -/
+/-- The partner of a point of $`-Z` is read off from {lean}`Z` through the reversed numbering. -/
 @[simp]
 theorem reverse_matching_apply (i : Fin n) : Z.reverse.matching i = (Z.matching i.rev).rev :=
   (rfl)
@@ -207,9 +222,9 @@ end Reverse
 
 /-! ### Connected sums -/
 
-/-- The **connected sum** `Z₁ # Z₂` of two pointed matched circles: the points of `Z₂` are placed
-after those of `Z₁`, keeping both matchings. Surgery joins the two surgered circles into one along
-the band through the two basepoints. -/
+/-- The *connected sum* $`Z_1 \# Z_2` of two pointed matched circles: the points of {lean}`Z₂` are
+placed after those of {lean}`Z₁`, keeping both matchings. Surgery joins the two surgered circles
+into one along the band through the two basepoints. -/
 def connectedSum {m : ℕ} (Z₁ : PointedMatchedCircle m) (Z₂ : PointedMatchedCircle n) :
     PointedMatchedCircle (m + n) where
   matching := finSumPerm Z₁.matching Z₂.matching
@@ -254,13 +269,13 @@ def connectedSum {m : ℕ} (Z₁ : PointedMatchedCircle m) (Z₂ : PointedMatche
 
 variable {m : ℕ} (Z₁ : PointedMatchedCircle m) (Z₂ : PointedMatchedCircle n)
 
-/-- In `Z₁ # Z₂`, the points of `Z₁` keep their partners. -/
+/-- In $`Z_1 \# Z_2`, the points of {lean}`Z₁` keep their partners. -/
 @[simp]
 theorem connectedSum_matching_castAdd (i : Fin m) :
     (Z₁.connectedSum Z₂).matching (Fin.castAdd n i) = Fin.castAdd n (Z₁.matching i) :=
   finSumPerm_apply_castAdd _ _ i
 
-/-- In `Z₁ # Z₂`, the points of `Z₂` keep their partners. -/
+/-- In $`Z_1 \# Z_2`, the points of {lean}`Z₂` keep their partners. -/
 @[simp]
 theorem connectedSum_matching_natAdd (j : Fin n) :
     (Z₁.connectedSum Z₂).matching (Fin.natAdd m j) = Fin.natAdd m (Z₂.matching j) :=
@@ -269,14 +284,14 @@ theorem connectedSum_matching_natAdd (j : Fin n) :
 /-! ### Examples -/
 
 /-- The pointed matched circle with no points: the boundary of the bordered three-ball, whose
-surface `F(Z)` is a sphere. -/
+surface $`F(Z)` is a sphere. -/
 def empty : PointedMatchedCircle 0 where
   matching := 1
   isPerfectMatching := isPerfectMatching_iff.mpr ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
   orbitCount_finRotate_mul_le_one := orbitCount_le_one_iff.mpr fun i ↦ i.elim0
 
-/-- The **genus-one pointed matched circle**, with four points paired as `{0, 2}` and `{1, 3}`;
-its surface `F(Z)` is a torus. -/
+/-- The *genus-one pointed matched circle*, with four points paired as $`\{0, 2\}` and $`\{1, 3\}`;
+its surface $`F(Z)` is a torus. -/
 def genusOne : PointedMatchedCircle 4 where
   matching := swap 0 2 * swap 1 3
   isPerfectMatching := by decide
@@ -287,32 +302,32 @@ def genusOne : PointedMatchedCircle 4 where
 theorem genusOne_matching : genusOne.matching = swap 0 2 * swap 1 3 :=
   (rfl)
 
-/-- The pair `{0, 2}` of the genus-one pointed matched circle. -/
+/-- The pair $`\{0, 2\}` of the genus-one pointed matched circle. -/
 @[simp]
 theorem genusOne_pair_zero : genusOne.pair 0 = s(0, 2) := by
   rw [pair_def, genusOne_matching]
   decide
 
-/-- The pair `{1, 3}` of the genus-one pointed matched circle. -/
+/-- The pair $`\{1, 3\}` of the genus-one pointed matched circle. -/
 @[simp]
 theorem genusOne_pair_one : genusOne.pair 1 = s(1, 3) := by
   rw [pair_def, genusOne_matching]
   decide
 
-/-- The pair `{0, 2}` of the genus-one pointed matched circle. -/
+/-- The pair $`\{0, 2\}` of the genus-one pointed matched circle. -/
 @[simp]
 theorem genusOne_pair_two : genusOne.pair 2 = s(0, 2) := by
   rw [pair_def, genusOne_matching]
   decide
 
-/-- The pair `{1, 3}` of the genus-one pointed matched circle. -/
+/-- The pair $`\{1, 3\}` of the genus-one pointed matched circle. -/
 @[simp]
 theorem genusOne_pair_three : genusOne.pair 3 = s(1, 3) := by
   rw [pair_def, genusOne_matching]
   decide
 
-/-- **The genus-one pointed matched circle is the only one with four points.** Of the three
-perfect matchings of four points, `{0, 1}, {2, 3}` and `{0, 3}, {1, 2}` do not interleave, and
+/-- *The genus-one pointed matched circle is the only one with four points.* Of the three perfect
+matchings of four points, $`\{0, 1\}, \{2, 3\}` and $`\{0, 3\}, \{1, 2\}` do not interleave, and
 surgery along them gives three circles. -/
 theorem eq_genusOne (Z : PointedMatchedCircle 4) : Z = genusOne := by
   ext1
@@ -327,15 +342,16 @@ instance : Unique (PointedMatchedCircle 4) where
   uniq := eq_genusOne
 
 /-- The orientation reversal of the genus-one pointed matched circle has the same pairs: it is the
-genus-one pointed matched circle again, since reversing the order of the points `0, 1, 2, 3` keeps
-the pairs `{0, 2}` and `{1, 3}`. -/
+genus-one pointed matched circle again, since reversing the order of the points $`0, 1, 2, 3` keeps
+the pairs $`\{0, 2\}` and $`\{1, 3\}`. -/
 @[simp]
 theorem genusOne_reverse_pair (i : Fin 4) : genusOne.reverse.pair i = genusOne.pair i := by
   rw [eq_genusOne genusOne.reverse]
 
-/-- The **split pointed matched circle** of genus `k`, the connected sum of `k` copies of the
-genus-one pointed matched circle: its points `4 * j, 4 * j + 1, 4 * j + 2, 4 * j + 3` are paired as
-`{4 * j, 4 * j + 2}` and `{4 * j + 1, 4 * j + 3}` for each `j < k`. -/
+/-- The *split pointed matched circle* of genus {lean}`k`, the connected sum of {lean}`k` copies of
+the genus-one pointed matched circle: its points
+$`4 \cdot j, 4 \cdot j + 1, 4 \cdot j + 2, 4 \cdot j + 3` are paired as
+$`\{4 \cdot j, 4 \cdot j + 2\}` and $`\{4 \cdot j + 1, 4 \cdot j + 3\}` for each $`j < k`. -/
 def split : (k : ℕ) → PointedMatchedCircle (4 * k)
   | 0 => empty
   | k + 1 => (split k).connectedSum genusOne
@@ -345,13 +361,13 @@ def split : (k : ℕ) → PointedMatchedCircle (4 * k)
 theorem split_zero : split 0 = empty :=
   (rfl)
 
-/-- The split pointed matched circle of genus `k + 1` adds a genus-one summand after the split
-pointed matched circle of genus `k`. -/
+/-- The split pointed matched circle of genus $`k + 1` adds a genus-one summand after the split
+pointed matched circle of genus {lean}`k`. -/
 theorem split_succ (k : ℕ) : split (k + 1) = (split k).connectedSum genusOne :=
   (rfl)
 
-/-- The partners in the split pointed matched circle: a point `i` with `i % 4 < 2` is paired with
-`i + 2`, and any other point with `i - 2`. -/
+/-- The partners in the split pointed matched circle: a point {lean}`i` with
+{forward_lean}`i % 4 < 2` is paired with $`i + 2`, and any other point with $`i - 2`. -/
 @[simp]
 theorem coe_split_matching_apply (k : ℕ) (i : Fin (4 * k)) :
     ((split k).matching i : ℕ) = if (i : ℕ) % 4 < 2 then (i : ℕ) + 2 else (i : ℕ) - 2 := by
@@ -369,9 +385,9 @@ theorem coe_split_matching_apply (k : ℕ) (i : Fin (4 * k)) :
       rw [connectedSum_matching_natAdd, Fin.val_natAdd, Fin.val_natAdd, genusOne_matching]
       fin_cases j <;> simp [swap_apply_of_ne_of_ne]
 
-/-- The **antipodal pointed matched circle** of genus `k`, which pairs each of its `4 * k` points
-with the opposite point of the circle, `i` with `i + 2 * k` modulo `4 * k`. Its boundary traversal
-is the rotation by `2 * k + 1`, which is coprime to `4 * k`. -/
+/-- The *antipodal pointed matched circle* of genus {lean}`k`, which pairs each of its $`4 \cdot k`
+points with the opposite point of the circle, $`i` with $`i + 2 \cdot k` modulo $`4 \cdot k`. Its
+boundary traversal is the rotation by $`2 \cdot k + 1`, which is coprime to $`4 \cdot k`. -/
 def antipodal (k : ℕ) : PointedMatchedCircle (4 * k) where
   matching := finRotate (4 * k) ^ (2 * k)
   isPerfectMatching := by
@@ -400,8 +416,8 @@ def antipodal (k : ℕ) : PointedMatchedCircle (4 * k) where
       · exact Nat.Coprime.pow_right 2 (Nat.coprime_two_right.mpr ⟨k, by ring⟩)
       · simp
 
-/-- The partner of a point `i` of the antipodal pointed matched circle is `i + 2 * k` modulo
-`4 * k`. -/
+/-- The partner of a point {lean}`i` of the antipodal pointed matched circle is $`i + 2 \cdot k`
+modulo $`4 \cdot k`. -/
 @[simp]
 theorem coe_antipodal_matching_apply (k : ℕ) (i : Fin (4 * k)) :
     ((antipodal k).matching i : ℕ) = ((i : ℕ) + 2 * k) % (4 * k) :=

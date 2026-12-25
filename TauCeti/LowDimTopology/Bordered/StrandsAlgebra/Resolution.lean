@@ -8,58 +8,67 @@ module
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.StrandDiagram
 import Mathlib.Algebra.Group.End
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving a crossing of a strand diagram
 
 The differential of the strands algebra of Lipshitz, Ozsváth and Thurston sums over the ways of
-*resolving* (smoothing) one crossing of a strand diagram. If the strands starting at `i < j` cross,
-`φ j < φ i`, the resolution exchanges their end points: the new diagram sends `i` to `φ j` and `j`
-to `φ i`, and agrees with `φ` elsewhere (`TauCeti.StrandDiagram.resolve`). It is again a strand
-diagram, with the same starting and ending points, and it has strictly fewer crossings
-(`TauCeti.StrandDiagram.inversionCount_resolve_lt`), because its crossings correspond to distinct
-crossings of `φ` other than `(i, j)` (`Finset.card_inversions_comp_swap_lt`). The count drops by
-exactly one unless some third strand runs between the two resolved strands at both ends, in which
-case the picture of the resolved diagram has a double crossing. The differential keeps only the
-crossings whose resolution lowers the count by exactly one
-(`TauCeti.StrandDiagram.resolvableInversions`).
+_resolving_ (smoothing) one crossing of a strand diagram. If the strands starting at $`i < j` cross,
+$`\varphi j < \varphi i`, the resolution exchanges their end points: the new diagram sends $`i` to
+$`\varphi j` and $`j` to $`\varphi i`, and agrees with $`\varphi` elsewhere
+({forward}`TauCeti.StrandDiagram.resolve`). It is again a strand diagram, with the same starting and
+ending points, and it has strictly fewer crossings
+({forward}`TauCeti.StrandDiagram.inversionCount_resolve_lt`), because its crossings correspond to
+distinct crossings of $`\varphi` other than $`(i, j)` ({name}`Finset.card_inversions_comp_swap_lt`).
+The count drops by exactly one unless some third strand runs between the two resolved strands at
+both ends, in which case the picture of the resolved diagram has a double crossing. The differential
+keeps only the crossings whose resolution lowers the count by exactly one
+({forward}`TauCeti.StrandDiagram.resolvableInversions`).
 
 This file also records how resolutions interact with concatenation and with each other, as needed
-for the Leibniz rule and for `d ∘ d = 0`.
+for the Leibniz rule and for $`d \circ d = 0`.
 
-* Resolving a crossing of the concatenation `φ.trans ψ` is the same as resolving it in the piece
-  where it occurs: in `φ` (`TauCeti.StrandDiagram.trans_resolve_eq_resolve_trans`), or in `ψ` at
-  the end points in `φ` of the two strands (`TauCeti.StrandDiagram.trans_resolve_eq_trans_resolve`).
-  When the two strands cross in both pieces, resolving the crossing in either piece gives the same
-  concatenation (`TauCeti.StrandDiagram.resolve_trans_eq_trans_resolve`).
-* Resolutions at disjoint pairs of strands commute (`TauCeti.StrandDiagram.resolve_resolve_comm`).
-  Resolutions at two pairs sharing a strand satisfy the three-cycle relation of transpositions
-  (`TauCeti.StrandDiagram.resolve_resolve_eq_resolve_resolve`).
+* Resolving a crossing of the concatenation
+  {forward_lean (ns := TauCeti)}`(φ : StrandDiagram α).trans ψ` is the same as resolving it in the
+  piece where it occurs: in $`\varphi`
+  ({forward}`TauCeti.StrandDiagram.trans_resolve_eq_resolve_trans`), or in $`\psi` at the end
+  points in $`\varphi` of the two strands
+  ({forward}`TauCeti.StrandDiagram.trans_resolve_eq_trans_resolve`). When the two strands cross in
+  both pieces, resolving the crossing in either piece gives the same concatenation
+  ({forward}`TauCeti.StrandDiagram.resolve_trans_eq_trans_resolve`).
+* Resolutions at disjoint pairs of strands commute
+  ({forward}`TauCeti.StrandDiagram.resolve_resolve_comm`). Resolutions at two pairs sharing a strand
+  satisfy the three-cycle relation of transpositions
+  ({forward}`TauCeti.StrandDiagram.resolve_resolve_eq_resolve_resolve`).
 
 ## Main definitions
 
-* `TauCeti.StrandDiagram.resolve φ p`: the resolution of `φ` at the crossing `p`, or `φ` itself if
-  `p` is not a crossing.
-* `TauCeti.StrandDiagram.resolvableInversions φ`: the crossings of `φ` whose resolution has exactly
-  one crossing fewer.
+* {forward_lean}`TauCeti.StrandDiagram.resolve φ p`: the resolution of $`\varphi` at the crossing
+  $`p`, or $`\varphi` itself if $`p` is not a crossing.
+* {forward_lean}`TauCeti.StrandDiagram.resolvableInversions φ`: the crossings of $`\varphi` whose
+  resolution has exactly one crossing fewer.
 
 ## Main results
 
-* `TauCeti.StrandDiagram.source_resolve`, `TauCeti.StrandDiagram.target_resolve`: resolving keeps
-  the starting and ending points.
-* `TauCeti.StrandDiagram.inversionCount_resolve_lt`: resolving a crossing lowers the number of
-  crossings.
-* `TauCeti.StrandDiagram.trans_resolve_eq_resolve_trans`,
-  `TauCeti.StrandDiagram.trans_resolve_eq_trans_resolve`,
-  `TauCeti.StrandDiagram.resolve_trans_eq_trans_resolve`: resolving a crossing of a concatenation.
-* `TauCeti.StrandDiagram.resolve_resolve_comm`,
-  `TauCeti.StrandDiagram.resolve_resolve_eq_resolve_resolve`: two successive resolutions.
+* {forward}`TauCeti.StrandDiagram.source_resolve`, {forward}`TauCeti.StrandDiagram.target_resolve`:
+  resolving keeps the starting and ending points.
+* {forward}`TauCeti.StrandDiagram.inversionCount_resolve_lt`: resolving a crossing lowers the number
+  of crossings.
+* {forward}`TauCeti.StrandDiagram.trans_resolve_eq_resolve_trans`,
+  {forward}`TauCeti.StrandDiagram.trans_resolve_eq_trans_resolve`,
+  {forward}`TauCeti.StrandDiagram.resolve_trans_eq_trans_resolve`: resolving a crossing of a
+  concatenation.
+* {forward}`TauCeti.StrandDiagram.resolve_resolve_comm`,
+  {forward}`TauCeti.StrandDiagram.resolve_resolve_eq_resolve_resolve`: two successive resolutions.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the differential of the strands algebra `A(n, k)`, which resolves crossings).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the differential of the strands algebra $`A(n, k)`, which resolves crossings).
 -/
 
 public section
@@ -72,9 +81,10 @@ namespace StrandDiagram
 
 variable {α : Type*} [LinearOrder α] [Fintype α]
 
-/-- The resolution of a crossing `p = (i, j)` of a strand diagram `φ`: the diagram that sends `i`
-to `φ j` and `j` to `φ i` and otherwise agrees with `φ`. Pictorially the crossing is smoothed. When
-`p` is not a crossing of `φ`, the resolution is `φ` itself. -/
+/-- The resolution of a crossing $`p = (i, j)` of a strand diagram {lean}`φ`: the diagram that sends
+$`i` to $`\varphi j` and $`j` to $`\varphi i` and otherwise agrees with {lean}`φ`. Pictorially the
+crossing is smoothed. When {lean}`p` is not a crossing of {lean}`φ`, the resolution is {lean}`φ`
+itself. -/
 def resolve (φ : StrandDiagram α) (p : α × α) : StrandDiagram α :=
   if h : p ∈ φ.inversions then
     { toPEquiv := (Equiv.swap p.1 p.2).toPEquiv.trans φ.toPEquiv
@@ -139,8 +149,8 @@ theorem target_resolve (φ : StrandDiagram α) (p : α × α) : (φ.resolve p).t
     exact ⟨fun ⟨x, hx⟩ ↦ ⟨_, hx⟩, fun ⟨x, hx⟩ ↦ ⟨Equiv.swap p.1 p.2 x, by simpa using hx⟩⟩
   · rw [resolve_of_notMem h]
 
-/-- The crossings of a resolution are the inversions of the end-point map of `φ` composed with the
-transposition of the two resolved strands. -/
+/-- The crossings of a resolution are the inversions of the end-point map of {lean}`φ` composed with
+the transposition of the two resolved strands. -/
 theorem inversions_resolve (h : p ∈ φ.inversions) :
     (φ.resolve p).inversions = φ.source.inversions (φ.endpoint ∘ Equiv.swap p.1 p.2) := by
   rw [inversions_def, source_resolve]
@@ -148,7 +158,7 @@ theorem inversions_resolve (h : p ∈ φ.inversions) :
   obtain ⟨c, hc⟩ := mem_source.1 ((swap_mem_source_iff h).2 hx)
   rw [Function.comp_apply, endpoint_eq_of_mem hc, endpoint_eq_of_mem (by rwa [resolve_apply h])]
 
-/-- **Resolving a crossing lowers the number of crossings.** -/
+/-- *Resolving a crossing lowers the number of crossings.* -/
 theorem inversionCount_resolve_lt (h : p ∈ φ.inversions) :
     (φ.resolve p).inversionCount < φ.inversionCount := by
   rw [inversionCount_def, inversionCount_def, inversions_resolve h, inversions_def φ]
@@ -210,7 +220,8 @@ theorem trans_resolve_eq_resolve_trans (h : p ∈ φ.inversions) (h' : p ∈ (φ
     PEquiv.trans_assoc]
 
 /-- Resolving, in a concatenation, a crossing that comes from the second piece is resolving it in
-that piece: there the two strands start at their end points `a` and `b` in the first piece. -/
+that piece: there the two strands start at their end points {lean}`a` and {lean}`b` in the first
+piece. -/
 theorem trans_resolve_eq_trans_resolve (ha : a ∈ φ p.1) (hb : b ∈ φ p.2)
     (h : (min a b, max a b) ∈ ψ.inversions) (h' : p ∈ (φ.trans ψ).inversions) :
     (φ.trans ψ).resolve p = φ.trans (ψ.resolve (min a b, max a b)) := by
@@ -218,9 +229,9 @@ theorem trans_resolve_eq_trans_resolve (ha : a ∈ φ p.1) (hb : b ∈ φ p.2)
   rw [toPEquiv_resolve h', toPEquiv_trans, toPEquiv_trans, toPEquiv_resolve h,
     ← PEquiv.trans_assoc, swap_trans_eq_trans_swap ha hb, PEquiv.trans_assoc, Equiv.swap_min_max]
 
-/-- When the strands starting at `p.1` and `p.2`, with end points `a` and `b` in `φ`, cross in
-both pieces of a concatenation, resolving the crossing in either piece gives the same
-concatenation. -/
+/-- When the strands starting at {lean}`p.1` and {lean}`p.2`, with end points {lean}`a` and
+{lean}`b` in {lean}`φ`, cross in both pieces of a concatenation, resolving the crossing in either
+piece gives the same concatenation. -/
 theorem resolve_trans_eq_trans_resolve (ha : a ∈ φ p.1) (hb : b ∈ φ p.2)
     (h : p ∈ φ.inversions) (h' : (min a b, max a b) ∈ ψ.inversions) :
     (φ.resolve p).trans ψ = φ.trans (ψ.resolve (min a b, max a b)) := by
@@ -230,7 +241,7 @@ theorem resolve_trans_eq_trans_resolve (ha : a ∈ φ p.1) (hb : b ∈ φ p.2)
 
 end Trans
 
-/-- **Resolutions of disjoint pairs of strands commute.** -/
+/-- *Resolutions of disjoint pairs of strands commute.* -/
 theorem resolve_resolve_comm
     (h₁ : q.1 ≠ p.1) (h₂ : q.1 ≠ p.2) (h₃ : q.2 ≠ p.1) (h₄ : q.2 ≠ p.2) :
     (φ.resolve p).resolve q = (φ.resolve q).resolve p := by
@@ -257,9 +268,10 @@ theorem resolve_resolve_comm
     · rw [resolve_of_notMem (hqp.not.2 hq), resolve_of_notMem hq]
   · rw [resolve_of_notMem hp, resolve_of_notMem (hpq.not.2 hp)]
 
-/-- **The three-cycle relation for resolutions.** For three strands starting at distinct points `s`,
-`u` and `w`, resolving the pair `{s, u}` and then `{s, w}` gives the same diagram as resolving
-`{s, w}` and then `{u, w}`. -/
+/-- *The three-cycle relation for resolutions.* For three strands starting at distinct points
+{lean}`s`, {lean}`u` and {lean}`w`, resolving the pair {lean}`({s, u} : Finset α)` and then
+{lean}`({s, w} : Finset α)` gives the same diagram as resolving {lean}`({s, w} : Finset α)` and then
+{lean}`({u, w} : Finset α)`. -/
 theorem resolve_resolve_eq_resolve_resolve {s u w : α}
     (h₁ : (min s u, max s u) ∈ φ.inversions)
     (h₂ : (min s w, max s w) ∈ (φ.resolve (min s u, max s u)).inversions)
@@ -286,9 +298,9 @@ theorem resolve_resolve_eq_resolve_resolve {s u w : α}
   ext x
   simpa [Equiv.Perm.mul_apply] using congrArg (· x) hc'
 
-/-- The crossings of `φ` whose resolution has exactly one crossing fewer than `φ`. These are the
-crossings whose resolution, drawn by smoothing the crossing, has no pair of strands crossing twice;
-the differential of the strands algebra sums the resolutions at these crossings. -/
+/-- The crossings of {lean}`φ` whose resolution has exactly one crossing fewer than {lean}`φ`. These
+are the crossings whose resolution, drawn by smoothing the crossing, has no pair of strands crossing
+twice; the differential of the strands algebra sums the resolutions at these crossings. -/
 def resolvableInversions (φ : StrandDiagram α) : Finset (α × α) :=
   {p ∈ φ.inversions | (φ.resolve p).inversionCount + 1 = φ.inversionCount}
 

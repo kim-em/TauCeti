@@ -9,129 +9,149 @@ public import TauCeti.LowDimTopology.Heegaard.RelativeGrading
 public import TauCeti.LowDimTopology.Heegaard.StrongAdmissibility
 public import TauCeti.LowDimTopology.Heegaard.Swap.Basic
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finger moves of a Heegaard diagram
 
 An isotopy of the attaching curves of a pointed Heegaard diagram, in general position and away from
 the basepoints, creates and cancels pairs of intersection points. The local model of a creation is
-the *finger move*: a small finger of an `α`-arc is pushed through a region `R` and across one of the
-`β`-arcs on the boundary of `R`, meeting it in two new points. This file performs the finger move
-from an `α`-arc having `R` to its left across a `β`-arc having `R` to its right, on the incidence
-data `TauCeti.HeegaardRegionSystem` (`TauCeti.HeegaardRegionSystem.fingerMove`),
-and shows that it changes neither the periodic domains nor their Maslov indices, so that it
-preserves weak admissibility, and weak and strong admissibility at every old generator.
+the _finger move_: a small finger of an $`\alpha`-arc is pushed through a region $`R` and across one
+of the $`\beta`-arcs on the boundary of $`R`, meeting it in two new points. This file performs the
+finger move from an $`\alpha`-arc having $`R` to its left across a $`\beta`-arc having $`R` to its
+right, on the incidence data {name}`TauCeti.HeegaardRegionSystem`
+({forward}`TauCeti.HeegaardRegionSystem.fingerMove`), and shows that it changes neither the periodic
+domains nor their Maslov indices, so that it preserves weak admissibility, and weak and strong
+admissibility at every old generator.
 
-**The data of the move.** A finger path (`TauCeti.HeegaardRegionSystem.FingerPath`) names the
-`α`-arc starting at a point `a` from which the finger leaves, into the region `R` to its left, and
-the `β`-arc starting at a point `b` which it crosses, having `R` to its right. The finger runs
-through `R` from the `α`-arc to the `β`-arc and cuts `R` into two pieces: the piece containing the
-corner of `R` at `a` and the corner of `R` at `b`, bounded by the first part of each of the two
-arcs and by a path of the boundary of `R` from the corner at `b` back to the corner at `a`, and the
-rest of `R`. The path is recorded by the sets of old arcs whose sides on `R` it contains, one set
-for each of the four sides `α`-left, `α`-right, `β`-left and `β`-right. The first parts of the two
-arcs of the finger are recorded by `a` and `b` in the `α`-left and the `β`-right set. For these
-data to describe a cut of `R` (`TauCeti.HeegaardRegionSystem.IsFingerPath`), the sides in the four
-sets must be sides of `R`, and the relabelled sides must still meet consistently at every old
-crossing: at every corner of `R` at an old crossing, the two sides bounding the corner lie in the
-same piece. When the `β`-arc follows the `α`-arc at a corner of `R`, the cut-off piece is the
-corner bigon between them and the path is empty (`TauCeti.HeegaardRegionSystem.FingerPath.corner`):
-this is the finger move at a corner, which is a finger path at every positive crossing
-(`TauCeti.HeegaardRegionSystem.isFingerPath_corner`). Finger moves across the `β`-arcs of
-consecutive regions are the steps of winding an `α`-curve along a curve on the surface, as in the
-construction of admissible diagrams. This file constructs only the steps across a `β`-arc having
-the region of the finger to its right; across a `β`-arc having it to its left, the two new points
-follow each other in the opposite order along the `β`-curve, and that move is
-`TauCeti.HeegaardRegionSystem.leftFingerMove`, in `TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
+*The data of the move.* A finger path ({forward}`TauCeti.HeegaardRegionSystem.FingerPath`) names the
+$`\alpha`-arc starting at a point $`a` from which the finger leaves, into the region $`R` to its
+left, and the $`\beta`-arc starting at a point $`b` which it crosses, having $`R` to its right. The
+finger runs through $`R` from the $`\alpha`-arc to the $`\beta`-arc and cuts $`R` into two pieces:
+the piece containing the corner of $`R` at $`a` and the corner of $`R` at $`b`, bounded by the first
+part of each of the two arcs and by a path of the boundary of $`R` from the corner at $`b` back to
+the corner at $`a`, and the rest of $`R`. The path is recorded by the sets of old arcs whose sides
+on $`R` it contains, one set for each of the four sides $`\alpha`-left, $`\alpha`-right,
+$`\beta`-left and $`\beta`-right. The first parts of the two arcs of the finger are recorded by $`a`
+and $`b` in the $`\alpha`-left and the $`\beta`-right set. For these data to describe a cut of $`R`
+({forward}`TauCeti.HeegaardRegionSystem.IsFingerPath`), the sides in the four sets must be sides of
+$`R`, and the relabelled sides must still meet consistently at every old crossing: at every corner
+of $`R` at an old crossing, the two sides bounding the corner lie in the same piece. When the
+$`\beta`-arc follows the $`\alpha`-arc at a corner of $`R`, the cut-off piece is the corner bigon
+between them and the path is empty ({forward}`TauCeti.HeegaardRegionSystem.FingerPath.corner`): this
+is the finger move at a corner, which is a finger path at every positive crossing
+({forward}`TauCeti.HeegaardRegionSystem.isFingerPath_corner`). Finger moves across the $`\beta`-arcs
+of consecutive regions are the steps of winding an $`\alpha`-curve along a curve on the surface, as
+in the construction of admissible diagrams. This file constructs only the steps across a
+$`\beta`-arc having the region of the finger to its right; across a $`\beta`-arc having it to its
+left, the two new points follow each other in the opposite order along the $`\beta`-curve, and that
+move is
+{name (scope := "TauCeti.LowDimTopology.Heegaard.FingerMove.Left")}`TauCeti.HeegaardRegionSystem.leftFingerMove`,
+in {module -checked}`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
 
-**The new diagram.** The finger crosses the `β`-arc in the new points `Sum.inr 0` and then
-`Sum.inr 1`, which follow `a` along its `α`-curve and `b` along its `β`-curve. The cut-off
-piece of `R` is the new region `Sum.inr 0`; the label `Sum.inl R` now stands for the rest of `R`.
-The tip of the finger beyond the `β`-arc is the bigon `Sum.inr 1` with corners `Sum.inr 0` and
-`Sum.inr 1`, cut out of the region `R'` to the left of the `β`-arc, and the inside of the finger
-belongs to the region `S` to the right of the `α`-arc. At a crossing of the other local
-orientation the corner move is that of the exchanged diagram `H.swap`, a finger of the `β`-arc
-across the `α`-arc: every crossing is positive in `H` or in `H.swap`
-(`TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_swap`).
+*The new diagram.* The finger crosses the $`\beta`-arc in the new points {lean}`Sum.inr 0` and then
+{lean}`Sum.inr 1`, which follow $`a` along its $`\alpha`-curve and $`b` along its $`\beta`-curve.
+The cut-off piece of $`R` is the new region {lean}`Sum.inr 0`; the label {forward_lean}`Sum.inl R`
+now stands for the rest of $`R`. The tip of the finger beyond the $`\beta`-arc is the bigon
+{lean}`Sum.inr 1` with corners {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, cut out of the region $`R'`
+to the left of the $`\beta`-arc, and the inside of the finger belongs to the region $`S` to the
+right of the $`\alpha`-arc. At a crossing of the other local orientation the corner move is that of
+the exchanged diagram
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Swap.Basic")}`TauCeti.HeegaardRegionSystem.swap` of
+$`H`, a finger of the $`\beta`-arc across the $`\alpha`-arc: every crossing is positive in $`H` or
+in {name (scope := "TauCeti.LowDimTopology.Heegaard.Swap.Basic")}`TauCeti.HeegaardRegionSystem.swap`
+of $`H` ({forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_swap`).
 
 The old generators are generators of the new diagram
-(`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`). A domain `D` of the old diagram is
-transported (`TauCeti.HeegaardRegionSystem.fingerMoveDomain`) to the domain with the same
-multiplicities on the old regions, `D(R)` on the cut-off piece and `D(R') + D(S) - D(R)` on the tip.
-The boundary of the transported domain is the old boundary, cut along the new arcs, so:
+({forward}`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`). A domain $`D` of the old diagram is
+transported ({forward}`TauCeti.HeegaardRegionSystem.fingerMoveDomain`) to the domain with the same
+multiplicities on the old regions, $`D(R)` on the cut-off piece and $`D(R') + D(S) - D(R)` on the
+tip. The boundary of the transported domain is the old boundary, cut along the new arcs, so:
 
 * a domain of the new diagram connects two old generators exactly when it is the transport of its
   restriction to the old regions and that restriction connects them in the old diagram
-  (`TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`);
+  ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`);
 * the periodic domains of the two diagrams correspond under transport
-  (`TauCeti.HeegaardRegionSystem.mem_periodicDomains_fingerMove_iff`,
-  `TauCeti.HeegaardRegionSystem.fingerMovePeriodicDomainsEquiv`);
-* the two pieces of `R` have Euler characteristics adding up to `χ(R) + 1`, and the tip is a disc
-  (`TauCeti.HeegaardRegionSystem.fingerMoveEuler`). Then a transported domain has the Maslov index
-  of the original one (`TauCeti.HeegaardRegionSystem.maslovIndex_fingerMove_fingerMoveDomain`):
-  the cut and the tip add `D(R') + D(S)` to the Euler characteristic term of the Euler measure, and
-  the two new points take it away again in point measure. So the periodic Maslov indices at old
-  generators are unchanged (`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_fingerMove`).
+  ({forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_fingerMove_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.fingerMovePeriodicDomainsEquiv`);
+* the two pieces of $`R` have Euler characteristics adding up to $`\chi(R) + 1`, and the tip is a
+  disc ({forward}`TauCeti.HeegaardRegionSystem.fingerMoveEuler`). Then a transported domain has the
+  Maslov index of the original one
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_fingerMove_fingerMoveDomain`): the cut and the
+  tip add $`D(R') + D(S)` to the Euler characteristic term of the Euler measure, and the two new
+  points take it away again in point measure. So the periodic Maslov indices at old generators are
+  unchanged ({forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_fingerMove`).
 
 So the relative grading of two old generators, computed from a domain of the new diagram between
 them, which is a transported domain with the same multiplicities at the basepoints, is unchanged
-modulo the periodic Maslov indices (`TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove`),
-and is unchanged as a rational number when the periodic domains have Maslov index zero at the
-source (`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove`), by the transport lemma
-`TauCeti.HeegaardRegionSystem.coe_relativeGrading_eq_of_forall_isDomainBetween`. Only the
+modulo the periodic Maslov indices
+({forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove`), and is unchanged as a
+rational number when the periodic domains have Maslov index zero at the source
+({forward}`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove`), by the transport lemma
+{name}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_eq_of_forall_isDomainBetween`. Only the
 normalization of the domains from a generator to itself in the old diagram is assumed. These two
 results follow
-`TauCeti.HeegaardRegionSystem.coe_relativeGrading_stabilize` and
-`TauCeti.HeegaardRegionSystem.relativeGrading_stabilize` for stabilization.
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Stabilization")}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_stabilize`
+and
+{name (scope := "TauCeti.LowDimTopology.Heegaard.Stabilization")}`TauCeti.HeegaardRegionSystem.relativeGrading_stabilize`
+for stabilization.
 
 Every periodic domain of the new diagram restricts to one of the old diagram, with the same
 coefficients on the old regions, so weak admissibility, and weak and strong admissibility at an
-old generator (via `TauCeti.HeegaardRegionSystem.fingerMoveGenerator`), all pass to the new
+old generator (via {forward}`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`), all pass to the new
 diagram
-(`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.fingerMove`,
-`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.fingerMove`,
-`TauCeti.HeegaardRegionSystem.StronglyAdmissible.fingerMove`). The argument does not run
-backwards: the coefficient `P(R') + P(S) - P(R)` of a transported periodic domain on the tip can
+({forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.fingerMove`,
+{forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.fingerMove`,
+{forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.fingerMove`). The argument does not run
+backwards: the coefficient $`P(R') + P(S) - P(R)` of a transported periodic domain on the tip can
 be negative while its old coefficients are not.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.IsPositiveCrossing`: the crossing at `p` has the local orientation
-  in which the outgoing `α`- and `β`-arcs bound a common corner on the left of the `α`-arc.
-* `TauCeti.HeegaardRegionSystem.FingerPath`: the arcs of a finger move and the cut it makes.
-* `TauCeti.HeegaardRegionSystem.IsFingerPath`: these data describe a cut of the region of the
-  finger.
-* `TauCeti.HeegaardRegionSystem.fingerMove`: the finger move along a finger path.
-* `TauCeti.HeegaardRegionSystem.fingerMoveGenerator`: an old generator in the new diagram.
-* `TauCeti.HeegaardRegionSystem.fingerMoveDomain`: the transport of domains.
-* `TauCeti.HeegaardRegionSystem.fingerMoveEuler`: the Euler characteristics of the new regions.
-* `TauCeti.HeegaardRegionSystem.fingerMovePeriodicDomainsEquiv`: the periodic domains of the two
-  diagrams are identified by transport.
+* {forward}`TauCeti.HeegaardRegionSystem.IsPositiveCrossing`: the crossing at $`p` has the local
+  orientation in which the outgoing $`\alpha`- and $`\beta`-arcs bound a common corner on the left
+  of the $`\alpha`-arc.
+* {forward}`TauCeti.HeegaardRegionSystem.FingerPath`: the arcs of a finger move and the cut it
+  makes.
+* {forward}`TauCeti.HeegaardRegionSystem.IsFingerPath`: these data describe a cut of the region of
+  the finger.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMove`: the finger move along a finger path.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveGenerator`: an old generator in the new diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveDomain`: the transport of domains.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveEuler`: the Euler characteristics of the new
+  regions.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMovePeriodicDomainsEquiv`: the periodic domains of
+  the two diagrams are identified by transport.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isFingerPath_corner`: the finger move at a positive crossing.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`: domains between old generators.
-* `TauCeti.HeegaardRegionSystem.mem_periodicDomains_fingerMove_iff`: periodic domains.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_fingerMove_fingerMoveDomain` and
-  `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_fingerMove`: Maslov indices are unchanged.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.fingerMove`,
-  `TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.fingerMove` and
-  `TauCeti.HeegaardRegionSystem.StronglyAdmissible.fingerMove`: admissibility is preserved.
-* `TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove` and
-  `TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove`: the relative grading of old
+* {forward}`TauCeti.HeegaardRegionSystem.isFingerPath_corner`: the finger move at a positive
+  crossing.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_fingerMove_iff`: domains between old
+  generators.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_fingerMove_iff`: periodic domains.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_fingerMove_fingerMoveDomain` and
+  {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_fingerMove`: Maslov indices are
+  unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.fingerMove`,
+  {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.fingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.fingerMove`: admissibility is preserved.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove`: the relative grading of old
   generators is unchanged.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (domains and periodic domains),
   §4.2 (admissibility), §5 (winding a curve to make a diagram admissible) and §7.3 (isotopy
   invariance).
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4 (the Maslov index
-  `μ(D) = e(D) + n_x(D) + n_y(D)`).
+  $`\mu(D) = e(D) + n_x(D) + n_y(D)`).
 -/
 
 public section
@@ -149,12 +169,13 @@ open Function
 
 section Construction
 
-/-- The crossing at `p` has the first of the two local orientations allowed by
-`TauCeti.HeegaardRegionSystem.IsCrossingCompatible`: the region to the left of the `α`-arc
-starting at `p` is the region to the right of the `β`-arc starting at `p`, and the other three
-corners are placed accordingly. For the orientation of the surface in which the left of an
-oriented curve is its counterclockwise side, the oriented `β`-curve crosses the oriented
-`α`-curve from right to left, so the local intersection number of `α` with `β` at `p` is `+1`. -/
+/-- The crossing at {lean}`p` has the first of the two local orientations allowed by
+{name}`TauCeti.HeegaardRegionSystem.IsCrossingCompatible`: the region to the left of the
+$`\alpha`-arc starting at {lean}`p` is the region to the right of the $`\beta`-arc starting at
+{lean}`p`, and the other three corners are placed accordingly. For the orientation of the surface in
+which the left of an oriented curve is its counterclockwise side, the oriented $`\beta`-curve
+crosses the oriented $`\alpha`-curve from right to left, so the local intersection number of
+$`\alpha` with $`\beta` at {lean}`p` is $`+1`. -/
 def IsPositiveCrossing (p : Point) : Prop :=
   H.alphaLeft (H.alphaNext.symm p) = H.betaLeft p ∧
     H.alphaRight (H.alphaNext.symm p) = H.betaLeft (H.betaNext.symm p) ∧
@@ -168,7 +189,7 @@ theorem isPositiveCrossing_iff {p : Point} :
   Iff.rfl
 
 /-- Every crossing is positive either in the diagram or in the diagram with the roles of the
-`α`- and `β`-curves exchanged. -/
+$`\alpha`- and $`\beta`-curves exchanged. -/
 theorem isPositiveCrossing_or_swap (p : Point) :
     H.IsPositiveCrossing p ∨ H.swap.IsPositiveCrossing p := by
   rcases isCrossingCompatible_iff.1 (H.crossingCompatible p) with h | ⟨h₁, h₂, h₃, h₄⟩
@@ -178,89 +199,100 @@ theorem isPositiveCrossing_or_swap (p : Point) :
       swap_alphaNext, swap_betaNext]
     exact ⟨h₃.symm, h₁.symm, h₄.symm, h₂.symm⟩
 
-/-- The data of a finger move: the finger leaves the `α`-arc starting at `alphaStart` into the
-region `R` to its left and crosses the `β`-arc starting at `betaStart`, cutting `R` into two pieces.
-The four sets record the piece containing the corners of `R` at `alphaStart` and at `betaStart`: the
-old arcs whose left, respectively right, side lies in it. The first parts of the two arcs of the
-finger, up to the finger, are recorded by `alphaStart` in `alphaLeftCut` and `betaStart` in
-`betaRightCut`. Whether these data describe such a cut is
-`TauCeti.HeegaardRegionSystem.IsFingerPath`. -/
+/-- The data of a finger move: the finger leaves the $`\alpha`-arc starting at
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.alphaStart)}`alphaStart` into the region
+$`R` to its left and crosses the $`\beta`-arc starting at
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.betaStart)}`betaStart`, cutting $`R` into
+two pieces. The four sets record the piece containing the corners of $`R` at
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.alphaStart)}`alphaStart` and at
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.betaStart)}`betaStart`: the old arcs whose
+left, respectively right, side lies in it. The first parts of the two arcs of the finger, up to the
+finger, are recorded by
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.alphaStart)}`alphaStart` in
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.alphaLeftCut)}`alphaLeftCut` and
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.betaStart)}`betaStart` in
+{forward (full := TauCeti.HeegaardRegionSystem.FingerPath.betaRightCut)}`betaRightCut`. Whether
+these data describe such a cut is {forward}`TauCeti.HeegaardRegionSystem.IsFingerPath`. -/
 @[ext]
 structure FingerPath (Point : Type u) where
-  /-- The starting point of the `α`-arc from which the finger leaves. -/
+  /-- The starting point of the $`\alpha`-arc from which the finger leaves. -/
   alphaStart : Point
-  /-- The starting point of the `β`-arc across which the finger is pushed. -/
+  /-- The starting point of the $`\beta`-arc across which the finger is pushed. -/
   betaStart : Point
-  /-- The `α`-arcs, by their starting points, whose left side lies in the cut-off piece. -/
+  /-- The $`\alpha`-arcs, by their starting points, whose left side lies in the cut-off piece. -/
   alphaLeftCut : Finset Point
-  /-- The `α`-arcs, by their starting points, whose right side lies in the cut-off piece. -/
+  /-- The $`\alpha`-arcs, by their starting points, whose right side lies in the cut-off piece. -/
   alphaRightCut : Finset Point
-  /-- The `β`-arcs, by their starting points, whose left side lies in the cut-off piece. -/
+  /-- The $`\beta`-arcs, by their starting points, whose left side lies in the cut-off piece. -/
   betaLeftCut : Finset Point
-  /-- The `β`-arcs, by their starting points, whose right side lies in the cut-off piece. -/
+  /-- The $`\beta`-arcs, by their starting points, whose right side lies in the cut-off piece. -/
   betaRightCut : Finset Point
 
-/-- The finger path through the corner at `p`: the finger leaves the `α`-arc starting at `p` and
-crosses the `β`-arc starting at `p`, so the cut-off piece is the corner bigon between these two
-arcs, bounded by their first parts only. -/
+/-- The finger path through the corner at {lean}`p`: the finger leaves the $`\alpha`-arc starting at
+{lean}`p` and crosses the $`\beta`-arc starting at {lean}`p`, so the cut-off piece is the corner
+bigon between these two arcs, bounded by their first parts only. -/
 @[expose, simps]
 def FingerPath.corner (p : Point) : FingerPath Point :=
   ⟨p, p, {p}, ∅, ∅, {p}⟩
 
 variable [DecidableEq Point] (P : FingerPath Point)
 
-/-- The successor along the `α`-curves after the finger move along `P`: the two new points
-`Sum.inr 0` and then `Sum.inr 1` follow the start of the `α`-arc of the finger. -/
+/-- The successor along the $`\alpha`-curves after the finger move along {lean}`P`: the two new
+points {lean}`Sum.inr 0` and then {lean}`Sum.inr 1` follow the start of the $`\alpha`-arc of the
+finger. -/
 def fingerMoveAlphaNext : Equiv.Perm (Point ⊕ Fin 2) :=
   Equiv.Perm.sumCongr H.alphaNext 1 * Equiv.swap (Sum.inl P.alphaStart) (Sum.inr 1) *
     Equiv.swap (Sum.inl P.alphaStart) (Sum.inr 0)
 
-/-- The successor along the `β`-curves after the finger move along `P`: the two new points
-`Sum.inr 0` and then `Sum.inr 1` follow the start of the `β`-arc of the finger. -/
+/-- The successor along the $`\beta`-curves after the finger move along {lean}`P`: the two new
+points {lean}`Sum.inr 0` and then {lean}`Sum.inr 1` follow the start of the $`\beta`-arc of the
+finger. -/
 def fingerMoveBetaNext : Equiv.Perm (Point ⊕ Fin 2) :=
   Equiv.Perm.sumCongr H.betaNext 1 * Equiv.swap (Sum.inl P.betaStart) (Sum.inr 1) *
     Equiv.swap (Sum.inl P.betaStart) (Sum.inr 0)
 
-/-- The successor along the `α`-curves after the finger move splices the two new points into the
-old successor after the start of the `α`-arc of the finger. -/
+/-- The successor along the $`\alpha`-curves after the finger move splices the two new points into
+the old successor after the start of the $`\alpha`-arc of the finger. -/
 theorem fingerMoveAlphaNext_def :
     H.fingerMoveAlphaNext P =
       Equiv.Perm.sumCongr H.alphaNext 1 * Equiv.swap (Sum.inl P.alphaStart) (Sum.inr 1) *
         Equiv.swap (Sum.inl P.alphaStart) (Sum.inr 0) :=
   (rfl)
 
-/-- The successor along the `β`-curves after the finger move splices the two new points into the
-old successor after the start of the `β`-arc of the finger. -/
+/-- The successor along the $`\beta`-curves after the finger move splices the two new points into
+the old successor after the start of the $`\beta`-arc of the finger. -/
 theorem fingerMoveBetaNext_def :
     H.fingerMoveBetaNext P =
       Equiv.Perm.sumCongr H.betaNext 1 * Equiv.swap (Sum.inl P.betaStart) (Sum.inr 1) *
         Equiv.swap (Sum.inl P.betaStart) (Sum.inr 0) :=
   (rfl)
 
-/-- The region to the left of each `α`-arc after the finger move along `P`: the cut-off piece
-`Sum.inr 0` for the old arcs of `P.alphaLeftCut`, the old region for the other old arcs, the region
-beyond the `β`-arc around the tip, and the rest of the region of the finger on the way back. -/
+/-- The region to the left of each $`\alpha`-arc after the finger move along {lean}`P`: the cut-off
+piece {lean}`Sum.inr 0` for the old arcs of {lean}`P.alphaLeftCut`, the old region for the other old
+arcs, the region beyond the $`\beta`-arc around the tip, and the rest of the region of the finger on
+the way back. -/
 def fingerMoveAlphaLeft : Point ⊕ Fin 2 → Region ⊕ Fin 2 :=
   Sum.elim (fun q => if q ∈ P.alphaLeftCut then Sum.inr 0 else Sum.inl (H.alphaLeft q))
     ![Sum.inl (H.betaLeft P.betaStart), Sum.inl (H.alphaLeft P.alphaStart)]
 
-/-- The region to the right of each `α`-arc after the finger move along `P`: the cut-off piece
-`Sum.inr 0` for the old arcs of `P.alphaRightCut`, the old region for the other old arcs, the tip
-around the tip, and the inside of the finger on the way back. -/
+/-- The region to the right of each $`\alpha`-arc after the finger move along {lean}`P`: the cut-off
+piece {lean}`Sum.inr 0` for the old arcs of {lean}`P.alphaRightCut`, the old region for the other
+old arcs, the tip around the tip, and the inside of the finger on the way back. -/
 def fingerMoveAlphaRight : Point ⊕ Fin 2 → Region ⊕ Fin 2 :=
   Sum.elim (fun q => if q ∈ P.alphaRightCut then Sum.inr 0 else Sum.inl (H.alphaRight q))
     ![Sum.inr 1, Sum.inl (H.alphaRight P.alphaStart)]
 
-/-- The region to the left of each `β`-arc after the finger move along `P`: the cut-off piece
-`Sum.inr 0` for the old arcs of `P.betaLeftCut`, the old region for the other old arcs, the tip
-between the two new points, and the region beyond the `β`-arc after them. -/
+/-- The region to the left of each $`\beta`-arc after the finger move along {lean}`P`: the cut-off
+piece {lean}`Sum.inr 0` for the old arcs of {lean}`P.betaLeftCut`, the old region for the other old
+arcs, the tip between the two new points, and the region beyond the $`\beta`-arc after them. -/
 def fingerMoveBetaLeft : Point ⊕ Fin 2 → Region ⊕ Fin 2 :=
   Sum.elim (fun q => if q ∈ P.betaLeftCut then Sum.inr 0 else Sum.inl (H.betaLeft q))
     ![Sum.inr 1, Sum.inl (H.betaLeft P.betaStart)]
 
-/-- The region to the right of each `β`-arc after the finger move along `P`: the cut-off piece
-`Sum.inr 0` for the old arcs of `P.betaRightCut`, the old region for the other old arcs, the inside
-of the finger between the two new points, and the rest of the region of the finger after them. -/
+/-- The region to the right of each $`\beta`-arc after the finger move along {lean}`P`: the cut-off
+piece {lean}`Sum.inr 0` for the old arcs of {lean}`P.betaRightCut`, the old region for the other old
+arcs, the inside of the finger between the two new points, and the rest of the region of the finger
+after them. -/
 def fingerMoveBetaRight : Point ⊕ Fin 2 → Region ⊕ Fin 2 :=
   Sum.elim (fun q => if q ∈ P.betaRightCut then Sum.inr 0 else Sum.inl (H.betaRight q))
     ![Sum.inl (H.alphaRight P.alphaStart), Sum.inl (H.betaRight P.betaStart)]
@@ -327,112 +359,112 @@ theorem fingerMoveBetaRight_inr_one :
     H.fingerMoveBetaRight P (Sum.inr 1) = Sum.inl (H.betaRight P.betaStart) :=
   (rfl)
 
-/-- Along its `α`-curve, the start of the `α`-arc of the finger is followed by the first new
-point. -/
+/-- Along its $`\alpha`-curve, the start of the $`\alpha`-arc of the finger is followed by the first
+new point. -/
 @[simp]
 theorem fingerMoveAlphaNext_inl_alphaStart :
     H.fingerMoveAlphaNext P (Sum.inl P.alphaStart) = Sum.inr 0 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_self H.alphaNext P.alphaStart
 
-/-- Along its `α`-curve, the first new point is followed by the second one. -/
+/-- Along its $`\alpha`-curve, the first new point is followed by the second one. -/
 @[simp]
 theorem fingerMoveAlphaNext_inr_zero : H.fingerMoveAlphaNext P (Sum.inr 0) = Sum.inr 1 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inr_zero H.alphaNext P.alphaStart
 
-/-- Along its `α`-curve, the second new point is followed by the old successor of the start of the
-`α`-arc of the finger. -/
+/-- Along its $`\alpha`-curve, the second new point is followed by the old successor of the start of
+the $`\alpha`-arc of the finger. -/
 @[simp]
 theorem fingerMoveAlphaNext_inr_one :
     H.fingerMoveAlphaNext P (Sum.inr 1) = Sum.inl (H.alphaNext P.alphaStart) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inr_one H.alphaNext P.alphaStart
 
-/-- Along its `α`-curve, any other old point is followed by its old successor. -/
+/-- Along its $`\alpha`-curve, any other old point is followed by its old successor. -/
 @[simp]
 theorem fingerMoveAlphaNext_inl_of_ne {q : Point} (hq : q ≠ P.alphaStart) :
     H.fingerMoveAlphaNext P (Sum.inl q) = Sum.inl (H.alphaNext q) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_of_ne H.alphaNext P.alphaStart hq
 
-/-- Along its `β`-curve, the start of the `β`-arc of the finger is followed by the first new
-point. -/
+/-- Along its $`\beta`-curve, the start of the $`\beta`-arc of the finger is followed by the first
+new point. -/
 @[simp]
 theorem fingerMoveBetaNext_inl_betaStart :
     H.fingerMoveBetaNext P (Sum.inl P.betaStart) = Sum.inr 0 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_self H.betaNext P.betaStart
 
-/-- Along its `β`-curve, the first new point is followed by the second one. -/
+/-- Along its $`\beta`-curve, the first new point is followed by the second one. -/
 @[simp]
 theorem fingerMoveBetaNext_inr_zero : H.fingerMoveBetaNext P (Sum.inr 0) = Sum.inr 1 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inr_zero H.betaNext P.betaStart
 
-/-- Along its `β`-curve, the second new point is followed by the old successor of the start of the
-`β`-arc of the finger. -/
+/-- Along its $`\beta`-curve, the second new point is followed by the old successor of the start of
+the $`\beta`-arc of the finger. -/
 @[simp]
 theorem fingerMoveBetaNext_inr_one :
     H.fingerMoveBetaNext P (Sum.inr 1) = Sum.inl (H.betaNext P.betaStart) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inr_one H.betaNext P.betaStart
 
-/-- Along its `β`-curve, any other old point is followed by its old successor. -/
+/-- Along its $`\beta`-curve, any other old point is followed by its old successor. -/
 @[simp]
 theorem fingerMoveBetaNext_inl_of_ne {q : Point} (hq : q ≠ P.betaStart) :
     H.fingerMoveBetaNext P (Sum.inl q) = Sum.inl (H.betaNext q) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_of_ne H.betaNext P.betaStart hq
 
-/-- The predecessor of the first new point along its `α`-curve is the start of the `α`-arc of the
-finger. -/
+/-- The predecessor of the first new point along its $`\alpha`-curve is the start of the
+$`\alpha`-arc of the finger. -/
 @[simp]
 theorem fingerMoveAlphaNext_symm_inr_zero :
     (H.fingerMoveAlphaNext P).symm (Sum.inr 0) = Sum.inl P.alphaStart :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inr_zero H.alphaNext P.alphaStart
 
-/-- The predecessor of the second new point along its `α`-curve is the first one. -/
+/-- The predecessor of the second new point along its $`\alpha`-curve is the first one. -/
 @[simp]
 theorem fingerMoveAlphaNext_symm_inr_one :
     (H.fingerMoveAlphaNext P).symm (Sum.inr 1) = Sum.inr 0 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inr_one H.alphaNext P.alphaStart
 
-/-- The predecessor along its `α`-curve of the old successor of the start of the `α`-arc of the
-finger is the second new point. -/
+/-- The predecessor along its $`\alpha`-curve of the old successor of the start of the $`\alpha`-arc
+of the finger is the second new point. -/
 @[simp]
 theorem fingerMoveAlphaNext_symm_inl_alphaNext_alphaStart :
     (H.fingerMoveAlphaNext P).symm (Sum.inl (H.alphaNext P.alphaStart)) = Sum.inr 1 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inl_apply_self H.alphaNext P.alphaStart
 
-/-- Along its `α`-curve, any other old point has its old predecessor. -/
+/-- Along its $`\alpha`-curve, any other old point has its old predecessor. -/
 @[simp]
 theorem fingerMoveAlphaNext_symm_inl_of_ne {q : Point} (hq : q ≠ H.alphaNext P.alphaStart) :
     (H.fingerMoveAlphaNext P).symm (Sum.inl q) = Sum.inl (H.alphaNext.symm q) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inl_of_ne H.alphaNext P.alphaStart hq
 
-/-- The predecessor of the first new point along its `β`-curve is the start of the `β`-arc of the
-finger. -/
+/-- The predecessor of the first new point along its $`\beta`-curve is the start of the $`\beta`-arc
+of the finger. -/
 @[simp]
 theorem fingerMoveBetaNext_symm_inr_zero :
     (H.fingerMoveBetaNext P).symm (Sum.inr 0) = Sum.inl P.betaStart :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inr_zero H.betaNext P.betaStart
 
-/-- The predecessor of the second new point along its `β`-curve is the first one. -/
+/-- The predecessor of the second new point along its $`\beta`-curve is the first one. -/
 @[simp]
 theorem fingerMoveBetaNext_symm_inr_one :
     (H.fingerMoveBetaNext P).symm (Sum.inr 1) = Sum.inr 0 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inr_one H.betaNext P.betaStart
 
-/-- The predecessor along its `β`-curve of the old successor of the start of the `β`-arc of the
-finger is the second new point. -/
+/-- The predecessor along its $`\beta`-curve of the old successor of the start of the $`\beta`-arc
+of the finger is the second new point. -/
 @[simp]
 theorem fingerMoveBetaNext_symm_inl_betaNext_betaStart :
     (H.fingerMoveBetaNext P).symm (Sum.inl (H.betaNext P.betaStart)) = Sum.inr 1 :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inl_apply_self H.betaNext P.betaStart
 
-/-- Along its `β`-curve, any other old point has its old predecessor. -/
+/-- Along its $`\beta`-curve, any other old point has its old predecessor. -/
 @[simp]
 theorem fingerMoveBetaNext_symm_inl_of_ne {q : Point} (hq : q ≠ H.betaNext P.betaStart) :
     (H.fingerMoveBetaNext P).symm (Sum.inl q) = Sum.inl (H.betaNext.symm q) :=
   Equiv.Perm.sumCongr_one_mul_swap_mul_swap_symm_apply_inl_of_ne H.betaNext P.betaStart hq
 
-/-- A labelling `f` of the new points that agrees with a labelling `g` of the old points on the
-old points other than the start of the `α`-arc of the finger, and gives the second new point the
-label of that start, reads at the new predecessor along the `α`-curves of an old point the label
-of its old predecessor. -/
+/-- A labelling {lean}`f` of the new points that agrees with a labelling {lean}`g` of the old points
+on the old points other than the start of the $`\alpha`-arc of the finger, and gives the second new
+point the label of that start, reads at the new predecessor along the $`\alpha`-curves of an old
+point the label of its old predecessor. -/
 theorem apply_fingerMoveAlphaNext_symm_inl {X : Type*} {f : Point ⊕ Fin 2 → X} {g : Point → X}
     (h₁ : f (Sum.inr 1) = g P.alphaStart) (hne : ∀ r, r ≠ P.alphaStart → f (Sum.inl r) = g r)
     (q : Point) : f ((H.fingerMoveAlphaNext P).symm (Sum.inl q)) = g (H.alphaNext.symm q) := by
@@ -440,10 +472,10 @@ theorem apply_fingerMoveAlphaNext_symm_inl {X : Type*} {f : Point ⊕ Fin 2 → 
   exact Equiv.Perm.apply_sumCongr_one_mul_swap_mul_swap_symm_apply_inl H.alphaNext P.alphaStart
     h₁ hne q
 
-/-- A labelling `f` of the new points that agrees with a labelling `g` of the old points on the
-old points other than the start of the `β`-arc of the finger, and gives the second new point the
-label of that start, reads at the new predecessor along the `β`-curves of an old point the label
-of its old predecessor. -/
+/-- A labelling {lean}`f` of the new points that agrees with a labelling {lean}`g` of the old points
+on the old points other than the start of the $`\beta`-arc of the finger, and gives the second new
+point the label of that start, reads at the new predecessor along the $`\beta`-curves of an old
+point the label of its old predecessor. -/
 theorem apply_fingerMoveBetaNext_symm_inl {X : Type*} {f : Point ⊕ Fin 2 → X} {g : Point → X}
     (h₁ : f (Sum.inr 1) = g P.betaStart) (hne : ∀ r, r ≠ P.betaStart → f (Sum.inl r) = g r)
     (q : Point) : f ((H.fingerMoveBetaNext P).symm (Sum.inl q)) = g (H.betaNext.symm q) := by
@@ -451,16 +483,17 @@ theorem apply_fingerMoveBetaNext_symm_inl {X : Type*} {f : Point ⊕ Fin 2 → X
   exact Equiv.Perm.apply_sumCongr_one_mul_swap_mul_swap_symm_apply_inl H.betaNext P.betaStart
     h₁ hne q
 
-/-- **A finger path.** The data `P` describe a cut of the region `R` to the left of the `α`-arc
-starting at `P.alphaStart`, along a finger from that arc to the `β`-arc starting at `P.betaStart`:
+/-- *A finger path.* The data {lean}`P` describe a cut of the region $`R` to the left of the
+$`\alpha`-arc starting at {lean}`P.alphaStart`, along a finger from that arc to the $`\beta`-arc
+starting at {lean}`P.betaStart`:
 
-* `R` is also the region to the right of that `β`-arc;
-* the first parts of the two arcs of the finger lie in the cut-off piece on the side of `R`, and
+* $`R` is also the region to the right of that $`\beta`-arc;
+* the first parts of the two arcs of the finger lie in the cut-off piece on the side of $`R`, and
   not on their other sides;
-* the other recorded sides are sides of `R`;
+* the other recorded sides are sides of $`R`;
 * after the relabelling of the recorded sides by the cut-off piece, the regions still meet
-  consistently at every old crossing: at every corner of `R` at an old crossing, the `α`-side and
-  the `β`-side bounding the corner lie in the same piece.
+  consistently at every old crossing: at every corner of $`R` at an old crossing, the $`\alpha`-side
+  and the $`\beta`-side bounding the corner lie in the same piece.
 
 The last condition is read on the labels of the new diagram, so that the first and the last parts
 of the arcs of the finger are told apart. -/
@@ -485,9 +518,9 @@ structure IsFingerPath : Prop where
 
 variable {P} (hP : H.IsFingerPath P)
 
-/-- The regions meet consistently at the two new points: the corners there are the cut-off
-piece, the inside of the finger, the region beyond the `β`-arc and the tip at the first one, and the
-region beyond the `β`-arc, the tip, the rest of the region of the finger and the inside of the
+/-- The regions meet consistently at the two new points: the corners there are the cut-off piece,
+the inside of the finger, the region beyond the $`\beta`-arc and the tip at the first one, and the
+region beyond the $`\beta`-arc, the tip, the rest of the region of the finger and the inside of the
 finger at the second one. -/
 private theorem isCrossingCompatible_fingerMove_inr (hP : H.IsFingerPath P) (k : Fin 2) :
     IsCrossingCompatible (H.fingerMoveAlphaNext P) (H.fingerMoveAlphaLeft P)
@@ -501,10 +534,10 @@ private theorem isCrossingCompatible_fingerMove_inr (hP : H.IsFingerPath P) (k :
   · left
     simp [hP.alphaLeft_alphaStart_eq_betaRight_betaStart]
 
-/-- Every region of the new diagram meets an arc: an old region other than that of the finger at
-the arc it met before, whose side is not recorded, the rest of the region of the finger at the
-second part of the `α`-arc of the finger, the cut-off piece at its first part and the tip at the
-arc around the tip. -/
+/-- Every region of the new diagram meets an arc: an old region other than that of the finger at the
+arc it met before, whose side is not recorded, the rest of the region of the finger at the second
+part of the $`\alpha`-arc of the finger, the cut-off piece at its first part and the tip at the arc
+around the tip. -/
 private theorem exists_fingerMove_label_eq (hP : H.IsFingerPath P) (r : Region ⊕ Fin 2) :
     ∃ x : Point ⊕ Fin 2, H.fingerMoveAlphaLeft P x = r ∨ H.fingerMoveAlphaRight P x = r ∨
       H.fingerMoveBetaLeft P x = r ∨ H.fingerMoveBetaRight P x = r := by
@@ -531,13 +564,14 @@ private theorem exists_fingerMove_label_eq (hP : H.IsFingerPath P) (r : Region �
     · exact ⟨Sum.inl P.alphaStart, Or.inl (by simp [hP.alphaStart_mem_alphaLeftCut])⟩
     · exact ⟨Sum.inr 0, Or.inr (Or.inl rfl)⟩
 
-/-- **The finger move along a finger path.** Push a finger of the `α`-arc starting at
-`P.alphaStart` through the region `R` to its left and across the `β`-arc starting at
-`P.betaStart`. The finger crosses the `β`-arc in two new points, the first `Sum.inr 0` and then
-`Sum.inr 1` along both curves, which follow the starts of the two arcs. It cuts `R` into the piece
-`Sum.inr 0` recorded by `P` and the rest, which keeps the label `Sum.inl R`, and beyond the
-`β`-arc its tip is the bigon `Sum.inr 1` with corners `Sum.inr 0` and `Sum.inr 1`. The finger is
-an isotopy of the `α`-curve supported near the finger, away from the basepoints. -/
+/-- *The finger move along a finger path.* Push a finger of the $`\alpha`-arc starting at
+{lean}`P.alphaStart` through the region $`R` to its left and across the $`\beta`-arc starting at
+{lean}`P.betaStart`. The finger crosses the $`\beta`-arc in two new points, the first
+{lean}`Sum.inr 0` and then {lean}`Sum.inr 1` along both curves, which follow the starts of the two
+arcs. It cuts $`R` into the piece {lean}`Sum.inr 0` recorded by {lean}`P` and the rest, which keeps
+the label {forward_lean}`Sum.inl R`, and beyond the $`\beta`-arc its tip is the bigon
+{lean}`Sum.inr 1` with corners {lean}`Sum.inr 0` and {lean}`Sum.inr 1`. The finger is an isotopy of
+the $`\alpha`-curve supported near the finger, away from the basepoints. -/
 def fingerMove : HeegaardRegionSystem n (Point ⊕ Fin 2) (Region ⊕ Fin 2) Basepoint where
   pointFintype := letI := H.pointFintype; inferInstance
   alpha := Sum.elim H.alpha fun _ => H.alpha P.alphaStart
@@ -559,13 +593,13 @@ def fingerMove : HeegaardRegionSystem n (Point ⊕ Fin 2) (Region ⊕ Fin 2) Bas
   regionCovered r := Or.inl (H.exists_fingerMove_label_eq hP r)
   basepoint := Sum.inl ∘ H.basepoint
 
-/-- The new points lie on the `α`-curve of the start of the `α`-arc of the finger. -/
+/-- The new points lie on the $`\alpha`-curve of the start of the $`\alpha`-arc of the finger. -/
 @[simp]
 theorem fingerMove_alpha :
     (H.fingerMove hP).alpha = Sum.elim H.alpha fun _ => H.alpha P.alphaStart :=
   (rfl)
 
-/-- The new points lie on the `β`-curve of the start of the `β`-arc of the finger. -/
+/-- The new points lie on the $`\beta`-curve of the start of the $`\beta`-arc of the finger. -/
 @[simp]
 theorem fingerMove_beta :
     (H.fingerMove hP).beta = Sum.elim H.beta fun _ => H.beta P.betaStart :=
@@ -600,9 +634,9 @@ theorem fingerMove_betaRight : (H.fingerMove hP).betaRight = H.fingerMoveBetaRig
 theorem fingerMove_basepoint : (H.fingerMove hP).basepoint = Sum.inl ∘ H.basepoint :=
   (rfl)
 
-/-- The boundary of a `1`-chain on the `α`-arcs of the new diagram that is constant on the three
-arcs into which the finger cuts the old `α`-arc of the finger is the old boundary, with no
-coefficient at the new points. -/
+/-- The boundary of a $`1`-chain on the $`\alpha`-arcs of the new diagram that is constant on the
+three arcs into which the finger cuts the old $`\alpha`-arc of the finger is the old boundary, with
+no coefficient at the new points. -/
 theorem alphaArcBoundary_fingerMove_sumElim (c : Point → ℤ) :
     (H.fingerMove hP).alphaArcBoundary (Sum.elim c fun _ => c P.alphaStart) =
       Sum.elim (H.alphaArcBoundary c) 0 := by
@@ -613,9 +647,9 @@ theorem alphaArcBoundary_fingerMove_sumElim (c : Point → ℤ) :
         (by simp) (fun r _ => by simp) q)
   · fin_cases k <;> simp
 
-/-- The boundary of a `1`-chain on the `β`-arcs of the new diagram that is constant on the three
-arcs into which the finger cuts the old `β`-arc of the finger is the old boundary, with no
-coefficient at the new points. -/
+/-- The boundary of a $`1`-chain on the $`\beta`-arcs of the new diagram that is constant on the
+three arcs into which the finger cuts the old $`\beta`-arc of the finger is the old boundary, with
+no coefficient at the new points. -/
 theorem betaArcBoundary_fingerMove_sumElim (c : Point → ℤ) :
     (H.fingerMove hP).betaArcBoundary (Sum.elim c fun _ => c P.betaStart) =
       Sum.elim (H.betaArcBoundary c) 0 := by
@@ -659,10 +693,10 @@ private theorem fingerMoveBetaRight_corner_symm_inl (q : Point) :
   H.apply_fingerMoveBetaNext_symm_inl (.corner p) (g := Sum.inl ∘ H.betaRight) (by simp)
     (fun r hr => by simpa using hr) q
 
-/-- **The finger move at a corner.** At a positive crossing `p`, the finger leaving the `α`-arc
-starting at `p` through the corner between the two outgoing arcs and across the `β`-arc starting at
-`p` is a finger path: it cuts the corner bigon with corners `p` and `Sum.inr 0` out of the corner
-region. -/
+/-- *The finger move at a corner.* At a positive crossing {lean}`p`, the finger leaving the
+$`\alpha`-arc starting at {lean}`p` through the corner between the two outgoing arcs and across the
+$`\beta`-arc starting at {lean}`p` is a finger path: it cuts the corner bigon with corners {lean}`p`
+and {lean}`Sum.inr 0` out of the corner region. -/
 theorem isFingerPath_corner (hp : H.IsPositiveCrossing p) : H.IsFingerPath (.corner p) where
   alphaLeft_alphaStart_eq_betaRight_betaStart := hp.2.2.1
   alphaStart_mem_alphaLeftCut := Finset.mem_singleton_self p
@@ -707,8 +741,8 @@ def fingerMoveGenerator (x : H.Generator) : (H.fingerMove hP).Generator :=
 theorem fingerMoveGenerator_fst (x : H.Generator) : (H.fingerMoveGenerator hP x).1 = x.1 :=
   (rfl)
 
-/-- The intersection point of `H.fingerMoveGenerator hP x` on the `α`-curve `i` is that of
-`x`. -/
+/-- The intersection point of {lean}`H.fingerMoveGenerator hP x` on the $`\alpha`-curve {lean}`i` is
+that of {lean}`x`. -/
 @[simp]
 theorem fingerMoveGenerator_val (x : H.Generator) (i : Fin n) :
     ((H.fingerMoveGenerator hP x).2 i : Point ⊕ Fin 2) = Sum.inl (x.2 i : Point) :=
@@ -726,7 +760,7 @@ theorem fingerMoveGenerator_inj {x y : H.Generator} :
     H.fingerMoveGenerator hP x = H.fingerMoveGenerator hP y ↔ x = y :=
   (H.fingerMoveGenerator_injective hP).eq_iff
 
-/-- The `0`-chain of an old generator in the new diagram is its old `0`-chain, vanishing at the
+/-- The $`0`-chain of an old generator in the new diagram is its old $`0`-chain, vanishing at the
 new points. -/
 @[simp]
 theorem generatorChain_fingerMoveGenerator (x : H.Generator) :
@@ -740,13 +774,14 @@ section Domain
 
 variable (P : FingerPath Point)
 
-/-- **The transport of domains along the finger move.** A domain `D` of the original diagram
-becomes the domain with the same multiplicities on the old regions, the multiplicity `D(R)` of the
-region `R = H.alphaLeft P.alphaStart` of the finger on the piece cut off from it, and
-`D(R') + D(S) - D(R)` on the tip, where `R' = H.betaLeft P.betaStart` is the region beyond the
-`β`-arc and `S = H.alphaRight P.alphaStart` the region inside the finger. These are the
-multiplicities for which the boundary is unchanged: crossing the `α`-curve or the `β`-curve into or
-out of the new regions changes the multiplicity as crossing the old arcs did. -/
+/-- *The transport of domains along the finger move.* A domain $`D` of the original diagram becomes
+the domain with the same multiplicities on the old regions, the multiplicity $`D(R)` of the region
+$`R` = {lean}`H.alphaLeft P.alphaStart` of the finger on the piece cut off from it, and
+$`D(R') + D(S) - D(R)` on the tip, where $`R'` = {lean}`H.betaLeft P.betaStart` is the region beyond
+the $`\beta`-arc and $`S` = {lean}`H.alphaRight P.alphaStart` the region inside the finger. These
+are the multiplicities for which the boundary is unchanged: crossing the $`\alpha`-curve or the
+$`\beta`-curve into or out of the new regions changes the multiplicity as crossing the old arcs did.
+-/
 def fingerMoveDomain : (Region → ℤ) →+ (Region ⊕ Fin 2 → ℤ) where
   toFun D := Sum.elim D
     ![D (H.alphaLeft P.alphaStart),
@@ -779,9 +814,9 @@ theorem fingerMoveDomain_inr_one (D : Region → ℤ) :
       D (H.betaLeft P.betaStart) + D (H.alphaRight P.alphaStart) - D (H.alphaLeft P.alphaStart) :=
   (rfl)
 
-/-- The tip of the finger carries the multiplicity of the region beyond the `β`-arc, lowered by the
-coefficient of the `α`-arc of the finger in the boundary: crossing into the tip from beyond the
-`β`-arc is crossing the `α`-arc from its left to its right. -/
+/-- The tip of the finger carries the multiplicity of the region beyond the $`\beta`-arc, lowered by
+the coefficient of the $`\alpha`-arc of the finger in the boundary: crossing into the tip from
+beyond the $`\beta`-arc is crossing the $`\alpha`-arc from its left to its right. -/
 theorem fingerMoveDomain_inr_one_eq_sub_alphaBoundary (D : Region → ℤ) :
     H.fingerMoveDomain P D (Sum.inr 1) =
       D (H.betaLeft P.betaStart) - H.alphaBoundary D P.alphaStart := by
@@ -833,8 +868,8 @@ private theorem fingerMoveDomain_fingerMoveBetaRight_inl (hP : H.IsFingerPath P)
   · rw [fingerMoveDomain_inr_zero, hP.betaRight_eq_of_mem_betaRightCut h]
   · rfl
 
-/-- The `α`-part of the boundary of a transported domain is the old one, with the coefficient of
-the old `α`-arc of the finger on each of the three arcs into which the finger cuts it. -/
+/-- The $`\alpha`-part of the boundary of a transported domain is the old one, with the coefficient
+of the old $`\alpha`-arc of the finger on each of the three arcs into which the finger cuts it. -/
 theorem alphaBoundary_fingerMove_fingerMoveDomain (D : Region → ℤ) :
     (H.fingerMove hP).alphaBoundary (H.fingerMoveDomain P D) =
       Sum.elim (H.alphaBoundary D) fun _ => H.alphaBoundary D P.alphaStart := by
@@ -846,8 +881,8 @@ theorem alphaBoundary_fingerMove_fingerMoveDomain (D : Region → ℤ) :
       ring
     · simp
 
-/-- The `β`-part of the boundary of a transported domain is the old one, with the coefficient of
-the old `β`-arc of the finger on each of the three arcs into which the finger cuts it. -/
+/-- The $`\beta`-part of the boundary of a transported domain is the old one, with the coefficient
+of the old $`\beta`-arc of the finger on each of the three arcs into which the finger cuts it. -/
 theorem betaBoundary_fingerMove_fingerMoveDomain (D : Region → ℤ) :
     (H.fingerMove hP).betaBoundary (H.fingerMoveDomain P D) =
       Sum.elim (H.betaBoundary D) fun _ => H.betaBoundary D P.betaStart := by
@@ -861,8 +896,8 @@ theorem betaBoundary_fingerMove_fingerMoveDomain (D : Region → ℤ) :
     · simp
 
 /-- A domain of the new diagram whose boundary has no corner at the two new points, as read along
-the `α`-curve at the second one and along the `β`-curve at the first one, is the transport of its
-restriction to the old regions. -/
+the $`\alpha`-curve at the second one and along the $`\beta`-curve at the first one, is the
+transport of its restriction to the old regions. -/
 theorem eq_fingerMoveDomain_of_arcBoundary {D : Region ⊕ Fin 2 → ℤ}
     (hα : (H.fingerMove hP).alphaArcBoundary ((H.fingerMove hP).alphaBoundary D) (Sum.inr 1) = 0)
     (hβ : (H.fingerMove hP).betaArcBoundary ((H.fingerMove hP).betaBoundary D) (Sum.inr 0) = 0) :
@@ -888,8 +923,8 @@ theorem eq_fingerMoveDomain_of_arcBoundary {D : Region ⊕ Fin 2 → ℤ}
     · exact h₁
 
 variable {hP} {x y : H.Generator} in
-/-- A transported domain connects the old generators `x` and `y` in the new diagram exactly when
-it connects them in the old one. -/
+/-- A transported domain connects the old generators {lean}`x` and {lean}`y` in the new diagram
+exactly when it connects them in the old one. -/
 theorem isDomainBetween_fingerMove_fingerMoveDomain_iff {D : Region → ℤ} :
     (H.fingerMove hP).IsDomainBetween (H.fingerMoveGenerator hP x)
         (H.fingerMoveGenerator hP y) (H.fingerMoveDomain P D) ↔ H.IsDomainBetween x y D := by
@@ -922,8 +957,8 @@ theorem isDomainBetween_fingerMove_iff {D : Region ⊕ Fin 2 → ℤ} :
     exact (H.isDomainBetween_fingerMove_fingerMoveDomain_iff).mpr h
 
 variable {hP} in
-/-- The `α`- and `β`-parts of the boundary of a transported domain are cycles in the new diagram
-exactly when those of the original domain are cycles in the old one. -/
+/-- The $`\alpha`- and $`\beta`-parts of the boundary of a transported domain are cycles in the new
+diagram exactly when those of the original domain are cycles in the old one. -/
 theorem arcBoundary_fingerMove_fingerMoveDomain_eq_zero_iff {Q : Region → ℤ} :
     ((H.fingerMove hP).alphaArcBoundary
           ((H.fingerMove hP).alphaBoundary (H.fingerMoveDomain P Q)) = 0 ∧
@@ -940,9 +975,9 @@ theorem arcBoundary_fingerMove_fingerMoveDomain_eq_zero_iff {Q : Region → ℤ}
     exact ⟨by simp [h₁], by simp [h₂]⟩
 
 variable {hP} in
-/-- The `α`- and `β`-parts of the boundary of a domain of the new diagram are cycles exactly when
-the domain is the transport of its restriction to the old regions and the parts of that restriction
-are cycles in the old diagram. -/
+/-- The $`\alpha`- and $`\beta`-parts of the boundary of a domain of the new diagram are cycles
+exactly when the domain is the transport of its restriction to the old regions and the parts of that
+restriction are cycles in the old diagram. -/
 theorem arcBoundary_fingerMove_eq_zero_iff {Q : Region ⊕ Fin 2 → ℤ} :
     ((H.fingerMove hP).alphaArcBoundary ((H.fingerMove hP).alphaBoundary Q) = 0 ∧
         (H.fingerMove hP).betaArcBoundary ((H.fingerMove hP).betaBoundary Q) = 0) ↔
@@ -977,7 +1012,7 @@ theorem mem_periodicDomains_fingerMove_iff {Q : Region ⊕ Fin 2 → ℤ} :
     and_left_comm]
   simp only [fingerMove_basepoint, comp_apply]
 
-/-- **The periodic domains are unchanged by a finger move**: transporting domains identifies the
+/-- *The periodic domains are unchanged by a finger move*: transporting domains identifies the
 periodic domains of the original diagram with those of the new one. -/
 def fingerMovePeriodicDomainsEquiv :
     H.periodicDomains ≃+ (H.fingerMove hP).periodicDomains where
@@ -1015,11 +1050,12 @@ section Euler
 
 variable [DecidableEq Region] (P : FingerPath Point)
 
-/-- The Euler characteristics of the regions after the finger move along `P`, when the piece cut
-off from the region `R = H.alphaLeft P.alphaStart` of the finger has Euler characteristic `e`: the
-rest of `R` has `χ(R) + 1 - e`, since cutting along an arc raises the Euler characteristic by one,
-the other old regions keep theirs, and the tip is a disc. For the finger move at a corner the
-cut-off piece is a bigon, `e = 1`, and `R` keeps its Euler characteristic. -/
+/-- The Euler characteristics of the regions after the finger move along {lean}`P`, when the piece
+cut off from the region $`R` = {lean}`H.alphaLeft P.alphaStart` of the finger has Euler
+characteristic {lean}`e`: the rest of $`R` has $`\chi(R) + 1 - e`, since cutting along an arc raises
+the Euler characteristic by one, the other old regions keep theirs, and the tip is a disc. For the
+finger move at a corner the cut-off piece is a bigon, $`e = 1`, and $`R` keeps its Euler
+characteristic. -/
 def fingerMoveEuler (χ : Region → ℤ) (e : ℤ) : Region ⊕ Fin 2 → ℤ :=
   Sum.elim (χ + Pi.single (H.alphaLeft P.alphaStart) (1 - e)) ![e, 1]
 
@@ -1039,9 +1075,9 @@ theorem fingerMoveEuler_inr_one (χ : Region → ℤ) (e : ℤ) :
     H.fingerMoveEuler P χ e (Sum.inr 1) = 1 :=
   (rfl)
 
-/-- On the old regions, the Euler characteristic term of a domain `D` changes by `(1 - e) D(R)`:
-the rest of the region `R` of the finger is the only old region whose Euler characteristic
-changes. -/
+/-- On the old regions, the Euler characteristic term of a domain {lean}`D` changes by
+$`(1 - e) D(R)`: the rest of the region $`R` of the finger is the only old region whose Euler
+characteristic changes. -/
 private theorem sum_fingerMoveEuler_inl_mul [Fintype Region] (χ : Region → ℤ) (e : ℤ)
     (D : Region → ℤ) :
     ∑ r, (H.fingerMoveEuler P χ e (Sum.inl r) : ℚ) * D r =
@@ -1075,9 +1111,9 @@ theorem pointMeasure_fingerMove_fingerMoveDomain_inl (D : Region → ℤ) (q : P
     H.fingerMoveDomain_fingerMoveAlphaRight_inl hP]
 
 /-- At each new point the point measure of a transported domain, the average of its multiplicities
-in the four corners there, is `(D(R') + D(S)) / 2`. The corners are `R'`, `S`, the tip, with
-multiplicity `D(R') + D(S) - D(R)`, and one corner with multiplicity `D(R)`: the cut-off piece at
-`Sum.inr 0` and the rest of `R` at `Sum.inr 1`. -/
+in the four corners there, is $`(D(R') + D(S)) / 2`. The corners are $`R'`, $`S`, the tip, with
+multiplicity $`D(R') + D(S) - D(R)`, and one corner with multiplicity $`D(R)`: the cut-off piece at
+{lean}`Sum.inr 0` and the rest of $`R` at {lean}`Sum.inr 1`. -/
 theorem pointMeasure_fingerMove_fingerMoveDomain_inr (D : Region → ℤ) (k : Fin 2) :
     (H.fingerMove hP).pointMeasure (H.fingerMoveDomain P D) (Sum.inr k) =
       ((D (H.betaLeft P.betaStart) : ℚ) + D (H.alphaRight P.alphaStart)) / 2 := by
@@ -1096,7 +1132,7 @@ theorem generatorPointMeasure_fingerMove_fingerMoveGenerator (x : H.Generator)
 variable [DecidableEq Region] [Fintype Point] [Fintype Region]
 
 /-- The Euler measure of a transported domain is the old one: the cut and the tip add
-`D(R') + D(S)` to the Euler characteristic term, and the two new points take it away again in
+$`D(R') + D(S)` to the Euler characteristic term, and the two new points take it away again in
 point measure. -/
 theorem eulerMeasure_fingerMove_fingerMoveDomain (χ : Region → ℤ) (e : ℤ) (D : Region → ℤ) :
     (H.fingerMove hP).eulerMeasure (H.fingerMoveEuler P χ e) (H.fingerMoveDomain P D) =
@@ -1108,7 +1144,7 @@ theorem eulerMeasure_fingerMove_fingerMoveDomain (χ : Region → ℤ) (e : ℤ)
     H.pointMeasure_fingerMove_fingerMoveDomain_inr hP, Fin.sum_univ_two]
   ring
 
-/-- **The Maslov index is unchanged by a finger move**: a transported domain between old
+/-- *The Maslov index is unchanged by a finger move*: a transported domain between old
 generators has the Maslov index of the original domain. -/
 theorem maslovIndex_fingerMove_fingerMoveDomain (χ : Region → ℤ) (e : ℤ) (x y : H.Generator)
     (D : Region → ℤ) :
@@ -1164,8 +1200,8 @@ variable [DecidableEq Point] [DecidableEq Region] [Fintype Point] [Fintype Regio
   [Fintype Basepoint] {P : FingerPath Point} (hP : H.IsFingerPath P) {χ : Region → ℤ} {e : ℤ}
 
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a finger
-move does not change the relative grading of two old generators, modulo the periodic Maslov
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a
+finger move does not change the relative grading of two old generators, modulo the periodic Maslov
 indices at the source. -/
 theorem coe_relativeGrading_fingerMove
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
@@ -1183,7 +1219,7 @@ theorem coe_relativeGrading_fingerMove
       simp
 
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a finger
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a finger
 move does not change the relative grading of two old generators. -/
 theorem relativeGrading_fingerMove
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →

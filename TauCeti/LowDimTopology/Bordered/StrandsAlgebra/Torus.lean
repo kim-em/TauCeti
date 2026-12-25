@@ -7,33 +7,43 @@ module
 
 public import TauCeti.LowDimTopology.Bordered.PointedMatchedCircle
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.StrandCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus algebra
 
-The genus-one pointed matched circle `Z` has four points, written `0, 1, 2, 3` here and
-`1, 2, 3, 4` by Lipshitz, Ozsváth and Thurston, matched as `{0, 2}` and `{1, 3}`
-(`TauCeti.PointedMatchedCircle.genusOne`). Its algebra `A(Z)` is the matched subalgebra of the
-strands algebra `A(4)` for the matching `Z.pair`, and the summand `A(Z, 0)` with one strand is the
-**torus algebra**. By the basis of the one-strand part of a matched subalgebra
-(`TauCeti.StrandsAlgebra.oneStrandBasis`), it has the basis consisting of the idempotents
-`ι₀ = I({0}) + I({2})` and `ι₁ = I({1}) + I({3})` of the two pairs and the single strands of the
-six chords, `ρ₁ = (0 ↦ 1)`, `ρ₂ = (1 ↦ 2)`, `ρ₃ = (2 ↦ 3)`, `ρ₁₂ = (0 ↦ 2)`, `ρ₂₃ = (1 ↦ 3)`
-and `ρ₁₂₃ = (0 ↦ 3)`, so it is eight-dimensional (`TauCeti.StrandsAlgebra.finrank_genusOne`).
+The genus-one pointed matched circle $`Z` has four points, written $`0, 1, 2, 3` here and
+$`1, 2, 3, 4` by Lipshitz, Ozsváth and Thurston, matched as $`\{0, 2\}` and $`\{1, 3\}`
+({name}`TauCeti.PointedMatchedCircle.genusOne`). Its algebra $`A(Z)` is the matched subalgebra of
+the strands algebra $`A(4)` for the matching {name}`TauCeti.PointedMatchedCircle.pair` of $`Z`, and
+the summand $`A(Z, 0)` with one strand is the *torus algebra*. By the basis of the one-strand part
+of a matched subalgebra ({name}`TauCeti.StrandsAlgebra.oneStrandBasis`), it has the basis consisting
+of the idempotents $`\iota_0 = I(\{0\}) + I(\{2\})` and $`\iota_1 = I(\{1\}) + I(\{3\})` of the two
+pairs and the single strands of the six chords, $`\rho_1 = (0 \mapsto 1)`,
+$`\rho_2 = (1 \mapsto 2)`, $`\rho_3 = (2 \mapsto 3)`, $`\rho_{12} = (0 \mapsto 2)`,
+$`\rho_{23} = (1 \mapsto 3)` and $`\rho_{123} = (0 \mapsto 3)`, so it is eight-dimensional
+({forward}`TauCeti.StrandsAlgebra.finrank_genusOne`).
 
 Two chords multiply to their concatenation when the first ends where the second starts, and to zero
-otherwise: `ρ₁ ρ₂ = ρ₁₂` but `ρ₂ ρ₁ = 0`, since `ρ₂` ends at `2`, where `ρ₁` does not start. A
-single strand has no crossing, so the differential vanishes on the torus algebra. These are
-checked below.
+otherwise: $`\rho_1 \rho_2 = \rho_{12}` but $`\rho_2 \rho_1 = 0`, since $`\rho_2` ends at $`2`,
+where $`\rho_1` does not start. A single strand has no crossing, so the differential vanishes on the
+torus algebra. These are checked below.
 
-As elements of the summand `matchedSummand R genusOne.pair 1`, the idempotents are
-`TauCeti.StrandsAlgebra.oneStrandIdem R genusOne.pair p` and the chords are
-`TauCeti.StrandsAlgebra.oneStrandChord R genusOne.pair h`.
+As elements of the summand
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy")}`TauCeti.StrandsAlgebra.matchedSummand`
+for the matching {name}`TauCeti.PointedMatchedCircle.pair` of
+{name}`TauCeti.PointedMatchedCircle.genusOne` with one strand, the idempotents are
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy")}`TauCeti.StrandsAlgebra.oneStrandIdem`
+applied to a pair $`p` and the chords are
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy")}`TauCeti.StrandsAlgebra.oneStrandChord`
+applied to the proof $`h` of $`i < j` for a chord $`i \mapsto j`.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (the
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.2 (the
   genus-one pointed matched circle and its algebra).
 -/
 
@@ -45,7 +55,7 @@ namespace StrandsAlgebra
 
 open StrandDiagram PointedMatchedCircle
 
-/-- **The torus algebra is eight-dimensional**: the one-strand part of the algebra of the genus-one
+/-- *The torus algebra is eight-dimensional*: the one-strand part of the algebra of the genus-one
 pointed matched circle has a basis of two idempotents and six chords. -/
 theorem finrank_genusOne (R : Type*) [CommSemiring R] [StrongRankCondition R] :
     Module.finrank R ((matchedSubalgebra R genusOne.pair).toSubmodule ⊓ strandCountPart R 1 :

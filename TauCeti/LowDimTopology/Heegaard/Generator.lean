@@ -6,48 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Data.Sym.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators from finite Heegaard intersection data
 
-The generators of a pointed Heegaard diagram choose one intersection point on each `α`-curve
-and each `β`-curve. This file records incidence data by assigning each intersection point its
-`α`- and `β`-curve labels. A generator is the matching datum in the domain of
-`Sym.matchingTuple`, specialized through `Sym.piInterEquiv` to the two label
+The generators of a pointed Heegaard diagram choose one intersection point on each $`\alpha`-curve
+and each $`\beta`-curve. This file records incidence data by assigning each intersection point its
+$`\alpha`- and $`\beta`-curve labels. A generator is the matching datum in the domain of
+{name}`Sym.matchingTuple`, specialized through {name}`Sym.piInterEquiv` to the two label
 fibers: a permutation of the curve indices and an intersection point in each paired fiber.
 
-The curve count `n` is independent of surface genus. For a multi-pointed diagram of genus `g`
-with `k` basepoints on each side, the usual curve count is `g + k - 1`; this file records only
-that count and the incidence data. Abstract region incidence data, basepoints, domains, and
-admissibility are recorded on top of it in `TauCeti.LowDimTopology.Heegaard.Domain`; they are
+The curve count $`n` is independent of surface genus. For a multi-pointed diagram of genus $`g` with
+$`k` basepoints on each side, the usual curve count is $`g + k - 1`; this file records only that
+count and the incidence data. Abstract region incidence data, basepoints, domains, and admissibility
+are recorded on top of it in {module -checked}`TauCeti.LowDimTopology.Heegaard.Domain`; they are
 needed to define the differential.
 
 ## Main definitions
 
-* `TauCeti.HeegaardIntersectionSystem`: finite intersection data with two curve labels.
-* `TauCeti.HeegaardIntersectionSystem.Generator`: a permutation of the curve indices together
-  with one intersection point in each paired `α`- and `β`-label fiber.
-* `TauCeti.HeegaardIntersectionSystem.generatorEquivPiInter`: the identification with common
-  points of the two symmetric products.
-* `TauCeti.HeegaardIntersectionSystem.generator_card`: the permanent count of generators.
-* `TauCeti.HeegaardIntersectionSystem.generatorOf`: the low-level constructor from a chosen
+* {forward}`TauCeti.HeegaardIntersectionSystem`: finite intersection data with two curve labels.
+* {forward}`TauCeti.HeegaardIntersectionSystem.Generator`: a permutation of the curve indices
+  together with one intersection point in each paired $`\alpha`- and $`\beta`-label fiber.
+* {forward}`TauCeti.HeegaardIntersectionSystem.generatorEquivPiInter`: the identification with
+  common points of the two symmetric products.
+* {forward}`TauCeti.HeegaardIntersectionSystem.generator_card`: the permanent count of generators.
+* {forward}`TauCeti.HeegaardIntersectionSystem.generatorOf`: the low-level constructor from a chosen
   permutation and point choice.
-* `TauCeti.HeegaardIntersectionSystem.generatorOfPointChoice`: the point-choice constructor from
-  bijective `β`-labels.
-* `TauCeti.HeegaardIntersectionSystem.point` and `TauCeti.HeegaardIntersectionSystem.betaEquiv`:
-  accessors for the chosen point and its curve matching; a generator is determined by its chosen
-  points (`TauCeti.HeegaardIntersectionSystem.point_injective`).
-* `TauCeti.HeegaardIntersectionSystem.generatorChain`: the `0`-chain of the points of a
+* {forward}`TauCeti.HeegaardIntersectionSystem.generatorOfPointChoice`: the point-choice constructor
+  from bijective $`\beta`-labels.
+* {forward}`TauCeti.HeegaardIntersectionSystem.point` and
+  {forward}`TauCeti.HeegaardIntersectionSystem.betaEquiv`: accessors for the chosen point and its
+  curve matching; a generator is determined by its chosen points
+  ({forward}`TauCeti.HeegaardIntersectionSystem.point_injective`).
+* {forward}`TauCeti.HeegaardIntersectionSystem.generatorChain`: the $`0`-chain of the points of a
   generator.
-* `TauCeti.HeegaardIntersectionSystem.betaPoint` and
-  `TauCeti.HeegaardIntersectionSystem.generatorEquivBetaPoint`: a generator read along the
-  `β`-curves, as one point on each `β`-curve whose `α`-curves are all different; this is the form
-  in which generators of glued bordered diagrams are assembled.
+* {forward}`TauCeti.HeegaardIntersectionSystem.betaPoint` and
+  {forward}`TauCeti.HeegaardIntersectionSystem.generatorEquivBetaPoint`: a generator read along the
+  $`\beta`-curves, as one point on each $`\beta`-curve whose $`\alpha`-curves are all different;
+  this is the form in which generators of glued bordered diagrams are assembled.
 
 ## References
 
 The generator convention is the one used in P. Ozsváth and Z. Szabó, *Holomorphic disks and
-topological invariants for closed three-manifolds*, Ann. of Math. **159** (2004),
+topological invariants for closed three-manifolds*, Ann. of Math. *159* (2004),
 [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1.
 -/
 
@@ -57,16 +61,16 @@ namespace TauCeti
 
 universe u
 
-/-- Finite intersection data for two equally sized curve systems. The finite enumeration records
-the point set, and each point has one `α`-curve label and one `β`-curve label; geometric surface
-and region data are additional structure. -/
+/-- Finite intersection data for two equally sized curve systems. The finite enumeration records the
+point set, and each point has one $`\alpha`-curve label and one $`\beta`-curve label; geometric
+surface and region data are additional structure. -/
 @[ext]
 structure HeegaardIntersectionSystem (n : ℕ) (Point : Type u) where
   /-- A finite enumeration of the intersection points. -/
   pointFintype : Fintype Point
-  /-- The `α`-curve containing an intersection point. -/
+  /-- The $`\alpha`-curve containing an intersection point. -/
   alpha : Point → Fin n
-  /-- The `β`-curve containing an intersection point. -/
+  /-- The $`\beta`-curve containing an intersection point. -/
   beta : Point → Fin n
 
 namespace HeegaardIntersectionSystem
@@ -74,7 +78,8 @@ namespace HeegaardIntersectionSystem
 variable {n : ℕ} {Point : Type u}
   (D : HeegaardIntersectionSystem n Point)
 
-/-- The generators of `D` as matchings between the fibers of its `α`- and `β`-labels. -/
+/-- The generators of {lean}`D` as matchings between the fibers of its $`\alpha`- and
+$`\beta`-labels. -/
 abbrev Generator : Type u :=
   (σ : Equiv.Perm (Fin n)) ×
     ∀ i, ↥({p | D.alpha p = i} ∩ {p | D.beta p = σ i})
@@ -84,8 +89,8 @@ instance : Fintype D.Generator := by
   letI := D.pointFintype
   infer_instance
 
-/-- The generators are the common points of the symmetric products of the `α`- and `β`-label
-fibers. -/
+/-- The generators are the common points of the symmetric products of the $`\alpha`- and
+$`\beta`-label fibers. -/
 noncomputable def generatorEquivPiInter : D.Generator ≃
     ↥(Sym.pi (fun i => {p | D.alpha p = i}) ∩ Sym.pi (fun j => {p | D.beta p = j})) :=
   Sym.piInterEquiv (A := fun i => {p | D.alpha p = i})
@@ -124,21 +129,21 @@ def generatorOf (σ : Equiv.Perm (Fin n)) (p : Fin n → Point)
     D.Generator :=
   ⟨σ, fun i => ⟨p i, hα i, hβ i⟩⟩
 
-/-- The curve-index permutation stored by `generatorOf`. -/
+/-- The curve-index permutation stored by {name}`generatorOf`. -/
 @[simp]
 theorem generatorOf_fst (σ : Equiv.Perm (Fin n)) (p : Fin n → Point)
     (hα : ∀ i, D.alpha (p i) = i) (hβ : ∀ i, D.beta (p i) = σ i) :
     (D.generatorOf σ p hα hβ).1 = σ := by
   simp [generatorOf]
 
-/-- The point stored by `generatorOf` at index `i`. -/
+/-- The point stored by {name}`generatorOf` at index {lean}`i`. -/
 @[simp]
 theorem generatorOf_val (σ : Equiv.Perm (Fin n)) (p : Fin n → Point)
     (hα : ∀ i, D.alpha (p i) = i) (hβ : ∀ i, D.beta (p i) = σ i)
     (i : Fin n) : ((D.generatorOf σ p hα hβ).2 i : Point) = p i := by
   simp [generatorOf]
 
-/-- Construct a generator from a point choice whose `β`-labels are bijective. -/
+/-- Construct a generator from a point choice whose $`\beta`-labels are bijective. -/
 noncomputable def generatorOfPointChoice (p : Fin n → Point)
     (hα : ∀ i, D.alpha (p i) = i)
     (hβ : Function.Bijective (D.beta ∘ p)) : D.Generator :=
@@ -147,7 +152,7 @@ noncomputable def generatorOfPointChoice (p : Fin n → Point)
       rw [Equiv.coe_ofBijective, Function.comp_apply]
       rfl⟩⟩
 
-/-- The curve-index matching stored by `generatorOfPointChoice`. -/
+/-- The curve-index matching stored by {name}`generatorOfPointChoice`. -/
 @[simp]
 theorem generatorOfPointChoice_fst (p : Fin n → Point)
     (hα : ∀ i, D.alpha (p i) = i)
@@ -155,7 +160,7 @@ theorem generatorOfPointChoice_fst (p : Fin n → Point)
     (D.generatorOfPointChoice p hα hβ).1 = Equiv.ofBijective (D.beta ∘ p) hβ := by
   simp [generatorOfPointChoice]
 
-/-- The point stored by `generatorOfPointChoice` at index `i`. -/
+/-- The point stored by {name}`generatorOfPointChoice` at index {lean}`i`. -/
 @[simp]
 theorem generatorOfPointChoice_val (p : Fin n → Point)
     (hα : ∀ i, D.alpha (p i) = i)
@@ -163,7 +168,7 @@ theorem generatorOfPointChoice_val (p : Fin n → Point)
     ((D.generatorOfPointChoice p hα hβ).2 i : Point) = p i := by
   simp [generatorOfPointChoice]
 
-/-- The chosen point over `i`. -/
+/-- The chosen point over {lean}`i`. -/
 def point (g : D.Generator) (i : Fin n) : Point := g.2 i
 
 /-- The curve-index matching stored by a generator. -/
@@ -178,13 +183,13 @@ theorem point_apply (g : D.Generator) (i : Fin n) : D.point g i = g.2 i := by
 theorem betaEquiv_eq_fst (g : D.Generator) : D.betaEquiv g = g.1 :=
   (rfl)
 
-/-- The matching index is the `β`-label of the chosen point. -/
+/-- The matching index is the $`\beta`-label of the chosen point. -/
 @[simp]
 theorem betaEquiv_apply (g : D.Generator) (i : Fin n) :
     D.betaEquiv g i = D.beta (D.point g i) := by
   simpa [betaEquiv, point] using (g.2 i).property.2.symm
 
-/-- A generator is determined by its chosen points: their `β`-labels recover the matching. -/
+/-- A generator is determined by its chosen points: their $`\beta`-labels recover the matching. -/
 theorem point_injective : Function.Injective D.point := by
   rintro ⟨σ, f⟩ ⟨τ, g⟩ h
   obtain rfl : σ = τ := Equiv.ext fun i => by
@@ -192,18 +197,18 @@ theorem point_injective : Function.Injective D.point := by
       (g i).property.2
   exact congrArg (Sigma.mk σ) (funext fun i => Subtype.ext (congrFun h i))
 
-/-- The chosen point over `i` has `α`-label `i`. -/
+/-- The chosen point over {lean}`i` has $`\alpha`-label {lean}`i`. -/
 @[simp]
 theorem alpha_coe (g : D.Generator) (i : Fin n) : D.alpha (g.2 i) = i :=
   (g.2 i).property.1
 
-/-- The chosen point over `i` has `β`-label given by the matching permutation. -/
+/-- The chosen point over {lean}`i` has $`\beta`-label given by the matching permutation. -/
 @[simp]
 theorem beta_coe (g : D.Generator) (i : Fin n) : D.beta (g.2 i) = g.1 i :=
   (g.2 i).property.2
 
 /-- An intersection point occurs in a generator exactly when it is the generator's point on its
-own `α`-curve. -/
+own $`\alpha`-curve. -/
 @[simp]
 theorem exists_point_iff (g : D.Generator) (q : Point) :
     (∃ i, (g.2 i : Point) = q) ↔ D.point g (D.alpha q) = q := by
@@ -213,7 +218,7 @@ theorem exists_point_iff (g : D.Generator) (q : Point) :
   · intro h
     exact ⟨_, h⟩
 
-/-- The `0`-chain of a generator: the indicator function of its intersection points. -/
+/-- The $`0`-chain of a generator: the indicator function of its intersection points. -/
 noncomputable def generatorChain (g : D.Generator) : Point → ℤ :=
   (Set.range (D.point g)).indicator 1
 
@@ -223,17 +228,17 @@ theorem generatorChain_apply [DecidableEq Point] (g : D.Generator) (q : Point) :
   simp only [generatorChain, Set.indicator_apply, Set.mem_range, point_apply, exists_point_iff,
     Pi.one_apply]
 
-/-- Every coefficient of the `0`-chain of a generator is `0` or `1`. -/
+/-- Every coefficient of the $`0`-chain of a generator is $`0` or $`1`. -/
 theorem generatorChain_eq_zero_or_eq_one (g : D.Generator) (q : Point) :
     D.generatorChain g q = 0 ∨ D.generatorChain g q = 1 :=
   Set.indicator_eq_zero_or_self _ _ _
 
-/-- The `0`-chain of a generator is `1` at each of its intersection points. -/
+/-- The $`0`-chain of a generator is $`1` at each of its intersection points. -/
 theorem generatorChain_point (g : D.Generator) (i : Fin n) :
     D.generatorChain g (D.point g i) = 1 :=
   Set.indicator_of_mem (Set.mem_range_self i) _
 
-/-- The `0`-chain of a generator is the sum of the unit chains at its intersection points. -/
+/-- The $`0`-chain of a generator is the sum of the unit chains at its intersection points. -/
 theorem generatorChain_eq_sum_single [DecidableEq Point] (g : D.Generator) :
     D.generatorChain g = ∑ i, Pi.single (D.point g i) 1 := by
   funext q
@@ -244,8 +249,8 @@ theorem generatorChain_eq_sum_single [DecidableEq Point] (g : D.Generator) :
     exact Pi.single_eq_of_ne this 1
   · simp
 
-/-- A generator is determined by its `0`-chain: its point on each `α`-curve is the unique point of
-that curve where the chain is nonzero. -/
+/-- A generator is determined by its $`0`-chain: its point on each $`\alpha`-curve is the unique
+point of that curve where the chain is nonzero. -/
 theorem generatorChain_injective : Function.Injective D.generatorChain := by
   classical
   intro g g' h
@@ -256,9 +261,9 @@ theorem generatorChain_injective : Function.Injective D.generatorChain := by
   · simpa using h'.symm
   · exact absurd this one_ne_zero
 
-/-- Pairing the `0`-chain of a generator with a function on intersection points sums the
-function over the points of the generator. Only the zero and one scalar laws are needed, so
-the values may lie in any commutative additive monoid with a zero-preserving `ℤ`-action. -/
+/-- Pairing the $`0`-chain of a generator with a function on intersection points sums the function
+over the points of the generator. Only the zero and one scalar laws are needed, so the values may
+lie in any commutative additive monoid with a zero-preserving $`\mathbb{Z}`-action. -/
 theorem sum_generatorChain_smul [Fintype Point] {M : Type*} [AddCommMonoid M]
     [MulActionWithZero ℤ M] (g : D.Generator) (f : Point → M) :
     ∑ q, D.generatorChain g q • f q = ∑ i, f (D.point g i) := by
@@ -270,7 +275,7 @@ theorem sum_generatorChain_smul [Fintype Point] {M : Type*} [AddCommMonoid M]
     Finset.sum_ite_eq]
   simp
 
-/-- Pairing the `0`-chain of a generator with a ring-valued function on intersection points sums
+/-- Pairing the $`0`-chain of a generator with a ring-valued function on intersection points sums
 the function over the points of the generator. -/
 theorem sum_generatorChain_mul [Fintype Point] {R : Type*} [Ring R] (g : D.Generator)
     (f : Point → R) : ∑ q, (D.generatorChain g q : R) * f q = ∑ i, f (D.point g i) := by
@@ -283,24 +288,25 @@ theorem Generator.ext {g g' : D.Generator} (h : ∀ i, (g.2 i : Point) = g'.2 i)
   Sym.matching_ext (A := fun i => {p | D.alpha p = i})
     (B := fun j => {p | D.beta p = j}) (pairwise_disjoint_fiber D.beta) h
 
-/-! ### Generators indexed by the `β`-curves -/
+/-! ### Generators indexed by the $`\beta`-curves -/
 
-/-- The point of a generator on the `β`-curve `j`. -/
+/-- The point of a generator on the $`\beta`-curve {lean}`j`. -/
 def betaPoint (g : D.Generator) (j : Fin n) : Point :=
   g.2 (g.1.symm j)
 
-/-- The point of a generator on the `β`-curve `j` lies on `j`. -/
+/-- The point of a generator on the $`\beta`-curve {lean}`j` lies on {lean}`j`. -/
 @[simp]
 theorem beta_betaPoint (g : D.Generator) (j : Fin n) : D.beta (D.betaPoint g j) = j := by
   simp [betaPoint]
 
-/-- The point of a generator on the `β`-curve `j` lies on the `α`-curve matched with `j`. -/
+/-- The point of a generator on the $`\beta`-curve {lean}`j` lies on the $`\alpha`-curve matched
+with {lean}`j`. -/
 @[simp]
 theorem alpha_betaPoint (g : D.Generator) (j : Fin n) : D.alpha (D.betaPoint g j) = g.1.symm j := by
   simp [betaPoint]
 
-/-- A point lies in a generator, as its point on its own `α`-curve, exactly when it is the
-generator's point on its own `β`-curve. -/
+/-- A point lies in a generator, as its point on its own $`\alpha`-curve, exactly when it is the
+generator's point on its own $`\beta`-curve. -/
 theorem point_alpha_eq_iff_betaPoint_beta_eq (g : D.Generator) (q : Point) :
     D.point g (D.alpha q) = q ↔ D.betaPoint g (D.beta q) = q := by
   constructor
@@ -313,15 +319,15 @@ theorem point_alpha_eq_iff_betaPoint_beta_eq (g : D.Generator) (q : Point) :
       rw [← h, alpha_betaPoint, beta_betaPoint]
     simpa [betaPoint, ← point_apply, ha] using h
 
-/-- The `α`-curves of the points of a generator on the `β`-curves are all different and exhaust
-the `α`-curves. -/
+/-- The $`\alpha`-curves of the points of a generator on the $`\beta`-curves are all different and
+exhaust the $`\alpha`-curves. -/
 theorem alpha_comp_betaPoint_bijective (g : D.Generator) :
     Function.Bijective (D.alpha ∘ D.betaPoint g) := by
   convert g.1.symm.bijective
   ext
   simp
 
-/-- A generator is determined by its points on the `β`-curves. -/
+/-- A generator is determined by its points on the $`\beta`-curves. -/
 theorem betaPoint_injective : Function.Injective D.betaPoint := by
   rintro ⟨σ, f⟩ ⟨τ, f'⟩ h
   obtain rfl : σ = τ := Equiv.symm_bijective.injective
@@ -330,22 +336,23 @@ theorem betaPoint_injective : Function.Injective D.betaPoint := by
   have hi := congrFun h (σ i)
   rwa [betaPoint, betaPoint, Equiv.symm_apply_apply] at hi
 
-/-- The `0`-chain of a generator is the sum of the unit chains at its points on the
-`β`-curves. -/
+/-- The $`0`-chain of a generator is the sum of the unit chains at its points on the
+$`\beta`-curves. -/
 theorem generatorChain_eq_sum_single_betaPoint [DecidableEq Point] (g : D.Generator) :
     D.generatorChain g = ∑ j, Pi.single (D.betaPoint g j) 1 := by
   rw [D.generatorChain_eq_sum_single, ← Equiv.sum_comp g.1.symm]
   simp only [betaPoint, point_apply]
 
-/-- Construct a generator from one intersection point on each `β`-curve, provided that the
-`α`-curves of these points are all different and exhaust the `α`-curves. -/
+/-- Construct a generator from one intersection point on each $`\beta`-curve, provided that the
+$`\alpha`-curves of these points are all different and exhaust the $`\alpha`-curves. -/
 noncomputable def generatorOfBetaPoint (q : Fin n → Point) (hβ : ∀ j, D.beta (q j) = j)
     (hα : Function.Bijective (D.alpha ∘ q)) : D.Generator :=
   ⟨(Equiv.ofBijective _ hα).symm, fun i ↦
     ⟨q ((Equiv.ofBijective _ hα).symm i), by
       simpa using Equiv.ofBijective_apply_symm_apply _ hα i, hβ _⟩⟩
 
-/-- The points on the `β`-curves of the generator built from `q` are those of `q`. -/
+/-- The points on the $`\beta`-curves of the generator built from {lean}`q` are those of {lean}`q`.
+-/
 @[simp]
 theorem betaPoint_generatorOfBetaPoint (q : Fin n → Point) (hβ : ∀ j, D.beta (q j) = j)
     (hα : Function.Bijective (D.alpha ∘ q)) :
@@ -355,8 +362,8 @@ theorem betaPoint_generatorOfBetaPoint (q : Fin n → Point) (hβ : ∀ j, D.bet
   simp only [Function.comp_apply] at hj
   simp [betaPoint, generatorOfBetaPoint, hj]
 
-/-- The generators are the choices of one intersection point on each `β`-curve whose `α`-curves
-are all different and exhaust the `α`-curves. -/
+/-- The generators are the choices of one intersection point on each $`\beta`-curve whose
+$`\alpha`-curves are all different and exhaust the $`\alpha`-curves. -/
 noncomputable def generatorEquivBetaPoint :
     D.Generator ≃ {q : Fin n → Point // (∀ j, D.beta (q j) = j) ∧
       Function.Bijective (D.alpha ∘ q)} where

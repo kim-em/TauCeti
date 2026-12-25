@@ -7,122 +7,142 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.FingerMove.Summand
 public import TauCeti.LowDimTopology.Heegaard.Reverse.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finger moves across a `β`-arc having the finger on its left
+# Finger moves across a $`\beta`-arc having the finger on its left
 
-The finger move `TauCeti.HeegaardRegionSystem.fingerMove` pushes a finger of an `α`-arc through the
-region `R` to its left and across a `β`-arc having `R` to its *right*. Winding an `α`-curve along
-a curve on the surface, as in the construction of admissible diagrams, pushes such a finger across
-the `β`-arcs of consecutive regions, and these arcs may have the region of the finger on either
-side, depending on the orientations of their `β`-curves. This file constructs the move across a
-`β`-arc having `R` to its *left* (`TauCeti.HeegaardRegionSystem.leftFingerMove`).
+The finger move {name}`TauCeti.HeegaardRegionSystem.fingerMove` pushes a finger of an $`\alpha`-arc
+through the region $`R` to its left and across a $`\beta`-arc having $`R` to its _right_. Winding an
+$`\alpha`-curve along a curve on the surface, as in the construction of admissible diagrams, pushes
+such a finger across the $`\beta`-arcs of consecutive regions, and these arcs may have the region of
+the finger on either side, depending on the orientations of their $`\beta`-curves. This file
+constructs the move across a $`\beta`-arc having $`R` to its _left_
+({forward}`TauCeti.HeegaardRegionSystem.leftFingerMove`).
 
-**Construction.** Reversing the orientations of the `β`-curves
-(`TauCeti.HeegaardRegionSystem.reverseBeta`) exchanges the two sides of every `β`-arc. So the move
-is the finger move of the reversed diagram, with the orientations of the `β`-curves reversed back
-afterwards. Its data are a finger path `P` of the reversed diagram
-(`H.reverseBeta.IsFingerPath P`). Read in the original diagram, the finger crosses the `β`-arc
-ending at `P.betaStart`, which starts at `H.betaNext.symm P.betaStart`, and the condition that the
-region of the finger lies to its left is the first condition of a finger path in the reversed
-diagram, `H.reverseBeta.alphaLeft P.alphaStart = H.reverseBeta.betaRight P.betaStart`, which reads
-`H.alphaLeft P.alphaStart = H.betaLeft (H.betaNext.symm P.betaStart)`. The `β`-sides recorded by
-the cut sets of `P` are those of the reversed arcs: the left (right) side of the reversed arc
-starting at `q` is the right (left) side of the original arc ending at `q`.
+*Construction.* Reversing the orientations of the $`\beta`-curves
+({name}`TauCeti.HeegaardRegionSystem.reverseBeta`) exchanges the two sides of every $`\beta`-arc. So
+the move is the finger move of the reversed diagram, with the orientations of the $`\beta`-curves
+reversed back afterwards. Its data are a finger path $`P` of the reversed diagram
+($`\operatorname{IsFingerPath}(\operatorname{reverseBeta}(H), P)`). Read in the original diagram,
+the finger crosses the $`\beta`-arc ending at $`\operatorname{betaStart}(P)`, which starts at
+$`\operatorname{betaNext}(H)^{-1}(\operatorname{betaStart}(P))`, and the condition that the region
+of the finger lies to its left is the first condition of a finger path in the reversed diagram,
+$`\operatorname{alphaLeft}(\operatorname{reverseBeta}(H), \operatorname{alphaStart}(P)) = \operatorname{betaRight}(\operatorname{reverseBeta}(H), \operatorname{betaStart}(P))`,
+which reads
+$`\operatorname{alphaLeft}(H, \operatorname{alphaStart}(P)) = \operatorname{betaLeft}(H, \operatorname{betaNext}(H)^{-1}(\operatorname{betaStart}(P)))`.
+The $`\beta`-sides recorded by the cut sets of $`P` are those of the reversed arcs: the left (right)
+side of the reversed arc starting at $`q` is the right (left) side of the original arc ending at
+$`q`.
 
-**The new diagram.** As for `fingerMove`, the finger crosses the `β`-arc in the new points
-`Sum.inr 0` and then `Sum.inr 1` along the `α`-curve, the cut-off piece of `R` is the new region
-`Sum.inr 0` and the tip of the finger is the bigon `Sum.inr 1`. Along the `β`-curve, however, the
-new points follow each other in the *opposite* order: the `β`-arc from `H.betaNext.symm P.betaStart`
-to `P.betaStart` is cut into arcs through `Sum.inr 1` and then `Sum.inr 0`
-(`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inl_betaNext_symm_betaStart`,
-`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inr_one`,
-`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inr_zero`).
+*The new diagram.* As for
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`fingerMove`, the finger
+crosses the $`\beta`-arc in the new points {lean}`Sum.inr 0` and then {lean}`Sum.inr 1` along the
+$`\alpha`-curve, the cut-off piece of $`R` is the new region {lean}`Sum.inr 0` and the tip of the
+finger is the bigon {lean}`Sum.inr 1`. Along the $`\beta`-curve, however, the new points follow each
+other in the _opposite_ order: the $`\beta`-arc from
+$`\operatorname{betaNext}(H)^{-1}(\operatorname{betaStart}(P))` to $`\operatorname{betaStart}(P)` is
+cut into arcs through {lean}`Sum.inr 1` and then {lean}`Sum.inr 0`
+({forward}`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inl_betaNext_symm_betaStart`,
+{forward}`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inr_one`,
+{forward}`TauCeti.HeegaardRegionSystem.leftFingerMove_betaNext_inr_zero`).
 
-**Domains.** Since reversing the `β`-curves changes neither the domains between generators, nor the
-periodic domains, nor the Maslov indices, the transport of domains of the finger move of the
-reversed diagram, `H.reverseBeta.fingerMoveDomain P`, has all the properties of the transport of
-`fingerMove`: a domain of the new diagram connects two old generators exactly when it is the
-transport of its restriction to the old regions and that restriction connects them
-(`TauCeti.HeegaardRegionSystem.isDomainBetween_leftFingerMove_iff`); the periodic domains of the two
-diagrams correspond (`TauCeti.HeegaardRegionSystem.leftFingerMovePeriodicDomainsEquiv`); transported
-domains keep their Maslov indices
-(`TauCeti.HeegaardRegionSystem.maslovIndex_leftFingerMove_fingerMoveDomain`); weak
+*Domains.* Since reversing the $`\beta`-curves changes neither the domains between generators, nor
+the periodic domains, nor the Maslov indices, the transport of domains of the finger move of the
+reversed diagram, $`\operatorname{fingerMoveDomain}(\operatorname{reverseBeta}(H), P)`, has all the
+properties of the transport of
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`fingerMove`: a domain of the
+new diagram connects two old generators exactly when it is the transport of its restriction to the
+old regions and that restriction connects them
+({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_leftFingerMove_iff`); the periodic domains
+of the two diagrams correspond
+({forward}`TauCeti.HeegaardRegionSystem.leftFingerMovePeriodicDomainsEquiv`); transported domains
+keep their Maslov indices
+({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_leftFingerMove_fingerMoveDomain`); weak
 admissibility, and weak and strong admissibility at an old generator, pass to the new diagram; and
 the relative grading of old generators is unchanged
-(`TauCeti.HeegaardRegionSystem.coe_relativeGrading_leftFingerMove`,
-`TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove`, from
-`TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove` for the reversed diagram and
-`TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`).
-Along the `α`-curves and for the Euler characteristics of the new regions, the two moves agree:
-`TauCeti.HeegaardRegionSystem.fingerMoveAlphaNext` and
-`TauCeti.HeegaardRegionSystem.fingerMoveEuler` do not see the orientations of the `β`-curves
-(`TauCeti.HeegaardRegionSystem.fingerMoveAlphaNext_reverseBeta`,
-`TauCeti.HeegaardRegionSystem.fingerMoveEuler_reverseBeta`).
+({forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_leftFingerMove`,
+{forward}`TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove`, from
+{name}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_fingerMove` for the reversed diagram and
+{name}`TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`). Along the $`\alpha`-curves and
+for the Euler characteristics of the new regions, the two moves agree:
+{name}`TauCeti.HeegaardRegionSystem.fingerMoveAlphaNext` and
+{name}`TauCeti.HeegaardRegionSystem.fingerMoveEuler` do not see the orientations of the
+$`\beta`-curves ({forward}`TauCeti.HeegaardRegionSystem.fingerMoveAlphaNext_reverseBeta`,
+{forward}`TauCeti.HeegaardRegionSystem.fingerMoveEuler_reverseBeta`).
 
-**Corners.** Every crossing is positive in the diagram or in the reversed diagram
-(`TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_reverseBeta`), so at every crossing `p` the
-corner on the left of the outgoing `α`-arc has a finger move through it along
-`TauCeti.HeegaardRegionSystem.FingerPath.corner p`. At a positive crossing this corner lies between
-the outgoing `α`-arc and the outgoing `β`-arc, and the move is `fingerMove`. At a crossing positive
-in the reversed diagram it lies between the outgoing `α`-arc and the `β`-arc ending at `p`, and the
-move is `leftFingerMove`, with the finger path given by
-`TauCeti.HeegaardRegionSystem.isFingerPath_corner` of the reversed diagram
-(`TauCeti.HeegaardRegionSystem.isFingerPath_corner_or_reverseBeta`).
+*Corners.* Every crossing is positive in the diagram or in the reversed diagram
+({forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_reverseBeta`), so at every crossing
+$`p` the corner on the left of the outgoing $`\alpha`-arc has a finger move through it along
+{forward_lean}`TauCeti.HeegaardRegionSystem.FingerPath.corner p`. At a positive crossing this corner
+lies between the outgoing $`\alpha`-arc and the outgoing $`\beta`-arc, and the move is
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`fingerMove`. At a crossing
+positive in the reversed diagram it lies between the outgoing $`\alpha`-arc and the $`\beta`-arc
+ending at $`p`, and the move is
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`leftFingerMove`, with the
+finger path given by {name}`TauCeti.HeegaardRegionSystem.isFingerPath_corner` of the reversed
+diagram ({forward}`TauCeti.HeegaardRegionSystem.isFingerPath_corner_or_reverseBeta`).
 
-**`ε`-classes.** Reversing the `β`-curves identifies the groups in which the classes `ε(x, y)`
-live and carries `ε(x, y)` to `ε(x, y)`
-(`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`).
-Composing these identifications with the subdivision of chains along the finger move of the
-reversed diagram (`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`) gives an injective
-homomorphism of curve homology groups
-(`TauCeti.HeegaardRegionSystem.leftFingerMoveCurveHomology`) carrying `ε(x, y)` to the class of
-the same old generators in the new diagram
-(`TauCeti.HeegaardRegionSystem.epsilon_leftFingerMoveGenerator`). So the move preserves and
-reflects lying in the same `ε`-class
-(`TauCeti.HeegaardRegionSystem.epsilonClass_leftFingerMoveGenerator_eq_iff`), and embeds the
-`ε`-classes of the old diagram into those of the new one, compatibly with their differences
-(`TauCeti.HeegaardRegionSystem.leftFingerMoveEpsilonClassEmbedding`).
+*$`\varepsilon`-classes.* Reversing the $`\beta`-curves identifies the groups in which the classes
+$`\varepsilon(x, y)` live and carries $`\varepsilon(x, y)` to $`\varepsilon(x, y)`
+({name}`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`). Composing these
+identifications with the subdivision of chains along the finger move of the reversed diagram
+({name}`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`) gives an injective homomorphism of
+curve homology groups ({forward}`TauCeti.HeegaardRegionSystem.leftFingerMoveCurveHomology`) carrying
+$`\varepsilon(x, y)` to the class of the same old generators in the new diagram
+({forward}`TauCeti.HeegaardRegionSystem.epsilon_leftFingerMoveGenerator`). So the move preserves and
+reflects lying in the same $`\varepsilon`-class
+({forward}`TauCeti.HeegaardRegionSystem.epsilonClass_leftFingerMoveGenerator_eq_iff`), and embeds
+the $`\varepsilon`-classes of the old diagram into those of the new one, compatibly with their
+differences ({forward}`TauCeti.HeegaardRegionSystem.leftFingerMoveEpsilonClassEmbedding`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.leftFingerMove`: the finger move across a `β`-arc having the
-  region of the finger to its left.
-* `TauCeti.HeegaardRegionSystem.leftFingerMoveGenerator`: an old generator in the new diagram.
-* `TauCeti.HeegaardRegionSystem.leftFingerMovePeriodicDomainsEquiv`: the periodic domains of the
-  two diagrams are identified by transport.
-* `TauCeti.HeegaardRegionSystem.leftFingerMoveCurveHomology`: the homomorphism of curve homology
-  groups.
-* `TauCeti.HeegaardRegionSystem.leftFingerMoveEpsilonClassEmbedding`: the embedding of
-  `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.leftFingerMove`: the finger move across a $`\beta`-arc
+  having the region of the finger to its left.
+* {forward}`TauCeti.HeegaardRegionSystem.leftFingerMoveGenerator`: an old generator in the new
+  diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.leftFingerMovePeriodicDomainsEquiv`: the periodic domains
+  of the two diagrams are identified by transport.
+* {forward}`TauCeti.HeegaardRegionSystem.leftFingerMoveCurveHomology`: the homomorphism of curve
+  homology groups.
+* {forward}`TauCeti.HeegaardRegionSystem.leftFingerMoveEpsilonClassEmbedding`: the embedding of
+  $`\varepsilon`-classes.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_reverseBeta`: every crossing is positive in
-  the diagram or in the reversed diagram.
-* `TauCeti.HeegaardRegionSystem.isFingerPath_corner_or_reverseBeta`: at every crossing a corner
-  finger move, `fingerMove` or `leftFingerMove`, applies.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_leftFingerMove_iff`: domains between old
+* {forward}`TauCeti.HeegaardRegionSystem.isPositiveCrossing_or_reverseBeta`: every crossing is
+  positive in the diagram or in the reversed diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.isFingerPath_corner_or_reverseBeta`: at every crossing a
+  corner finger move,
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`fingerMove` or
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt)}`leftFingerMove`, applies.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_leftFingerMove_iff`: domains between old
   generators.
-* `TauCeti.HeegaardRegionSystem.mem_periodicDomains_leftFingerMove_iff`: periodic domains.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_leftFingerMove_fingerMoveDomain`,
-  `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_leftFingerMove`: Maslov indices are unchanged.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.leftFingerMove`,
-  `TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.leftFingerMove` and
-  `TauCeti.HeegaardRegionSystem.StronglyAdmissible.leftFingerMove`: admissibility is preserved.
-* `TauCeti.HeegaardRegionSystem.coe_relativeGrading_leftFingerMove` and
-  `TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove`: the relative grading of old
-  generators is unchanged.
-* `TauCeti.HeegaardRegionSystem.epsilon_leftFingerMoveGenerator` and
-  `TauCeti.HeegaardRegionSystem.epsilonClass_leftFingerMoveGenerator_eq_iff`: the move transports
-  the classes `ε(x, y)`, and preserves and reflects lying in the same `ε`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_leftFingerMove_iff`: periodic domains.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_leftFingerMove_fingerMoveDomain`,
+  {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_leftFingerMove`: Maslov indices are
+  unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.leftFingerMove`,
+  {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.leftFingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.leftFingerMove`: admissibility is
+  preserved.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_leftFingerMove` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove`: the relative grading of
+  old generators is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_leftFingerMoveGenerator` and
+  {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_leftFingerMoveGenerator_eq_iff`: the move
+  transports the classes $`\varepsilon(x, y)`, and preserves and reflects lying in the same
+  $`\varepsilon`-class.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`) and §5
-  (winding a curve to make a diagram admissible).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`)
+  and §5 (winding a curve to make a diagram admissible).
 -/
 
 public section
@@ -137,7 +157,7 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint)
 
 /-- A crossing is positive in the reversed diagram exactly when it has the second of the two local
-orientations allowed by `TauCeti.HeegaardRegionSystem.IsCrossingCompatible` in the original
+orientations allowed by {name}`TauCeti.HeegaardRegionSystem.IsCrossingCompatible` in the original
 diagram. -/
 theorem isPositiveCrossing_reverseBeta_iff {p : Point} :
     H.reverseBeta.IsPositiveCrossing p ↔
@@ -147,7 +167,7 @@ theorem isPositiveCrossing_reverseBeta_iff {p : Point} :
   simp [isPositiveCrossing_iff]
 
 /-- Every crossing is positive either in the diagram or in the diagram with the orientations of the
-`β`-curves reversed. -/
+$`\beta`-curves reversed. -/
 theorem isPositiveCrossing_or_reverseBeta (p : Point) :
     H.IsPositiveCrossing p ∨ H.reverseBeta.IsPositiveCrossing p := by
   rw [isPositiveCrossing_reverseBeta_iff, isPositiveCrossing_iff]
@@ -155,38 +175,42 @@ theorem isPositiveCrossing_or_reverseBeta (p : Point) :
 
 variable [DecidableEq Point] {P : FingerPath Point} (hP : H.reverseBeta.IsFingerPath P)
 
-/-- At every crossing `p` a corner finger move of the `α`-arc starting at `p` applies: across the
-`β`-arc starting at `p` when the crossing is positive (`TauCeti.HeegaardRegionSystem.fingerMove`),
-and otherwise across the `β`-arc ending at `p`, which then has the region of the finger to its left
-(`TauCeti.HeegaardRegionSystem.leftFingerMove`). -/
+/-- At every crossing {lean}`p` a corner finger move of the $`\alpha`-arc starting at {lean}`p`
+applies: across the $`\beta`-arc starting at {lean}`p` when the crossing is positive
+({name}`TauCeti.HeegaardRegionSystem.fingerMove`), and otherwise across the $`\beta`-arc ending at
+{lean}`p`, which then has the region of the finger to its left
+({forward}`TauCeti.HeegaardRegionSystem.leftFingerMove`). -/
 theorem isFingerPath_corner_or_reverseBeta (p : Point) :
     H.IsFingerPath (.corner p) ∨ H.reverseBeta.IsFingerPath (.corner p) :=
   (H.isPositiveCrossing_or_reverseBeta p).imp H.isFingerPath_corner
     H.reverseBeta.isFingerPath_corner
 
 variable {H} in
-/-- The region of the finger of a finger path of the reversed diagram, to the left of the `α`-arc
-starting at `P.alphaStart`, is the region to the left of the `β`-arc ending at `P.betaStart`. -/
+/-- The region of the finger of a finger path of the reversed diagram, to the left of the
+$`\alpha`-arc starting at {lean}`P.alphaStart`, is the region to the left of the $`\beta`-arc ending
+at {lean}`P.betaStart`. -/
 theorem IsFingerPath.alphaLeft_alphaStart_eq_betaLeft_betaNext_symm_betaStart
     (hP : H.reverseBeta.IsFingerPath P) :
     H.alphaLeft P.alphaStart = H.betaLeft (H.betaNext.symm P.betaStart) := by
   simpa using hP.alphaLeft_alphaStart_eq_betaRight_betaStart
 
-/-- **The finger move across a `β`-arc having the region of the finger to its left.** Push a finger
-of the `α`-arc starting at `P.alphaStart` through the region `R` to its left and across the
-`β`-arc ending at `P.betaStart`, which has `R` to its left. This is the finger move of the diagram
-with reversed `β`-curves, in which that arc starts at `P.betaStart` and has `R` to its right, with
-the `β`-curves reversed back. The finger crosses the `β`-arc in the new points `Sum.inr 0` and then
-`Sum.inr 1` along the `α`-curve, and `Sum.inr 1` and then `Sum.inr 0` along the `β`-curve. It
-cuts `R` into the piece `Sum.inr 0` recorded by `P` and the rest, and its tip is the bigon
-`Sum.inr 1`. -/
+/-- *The finger move across a $`\beta`-arc having the region of the finger to its left.* Push a
+finger of the $`\alpha`-arc starting at {lean}`P.alphaStart` through the region $`R` to its left and
+across the $`\beta`-arc ending at {lean}`P.betaStart`, which has $`R` to its left. This is the
+finger move of the diagram with reversed $`\beta`-curves, in which that arc starts at
+{lean}`P.betaStart` and has $`R` to its right, with the $`\beta`-curves reversed back. The finger
+crosses the $`\beta`-arc in the new points {lean}`Sum.inr 0` and then {lean}`Sum.inr 1` along the
+$`\alpha`-curve, and {lean}`Sum.inr 1` and then {lean}`Sum.inr 0` along the $`\beta`-curve. It cuts
+$`R` into the piece {lean}`Sum.inr 0` recorded by {lean}`P` and the rest, and its tip is the bigon
+{lean}`Sum.inr 1`. -/
 def leftFingerMove : HeegaardRegionSystem n (Point ⊕ Fin 2) (Region ⊕ Fin 2) Basepoint :=
   (H.reverseBeta.fingerMove hP).reverseBeta
 
 theorem leftFingerMove_def : H.leftFingerMove hP = (H.reverseBeta.fingerMove hP).reverseBeta :=
   (rfl)
 
-/-- Reversing the `β`-curves of the new diagram gives the finger move of the reversed diagram. -/
+/-- Reversing the $`\beta`-curves of the new diagram gives the finger move of the reversed diagram.
+-/
 @[simp]
 theorem reverseBeta_leftFingerMove :
     (H.leftFingerMove hP).reverseBeta = H.reverseBeta.fingerMove hP :=
@@ -194,41 +218,43 @@ theorem reverseBeta_leftFingerMove :
 
 /-! ### The curves and regions of the new diagram -/
 
-/-- The new points lie on the `α`-curve of the start of the `α`-arc of the finger. -/
+/-- The new points lie on the $`\alpha`-curve of the start of the $`\alpha`-arc of the finger. -/
 @[simp]
 theorem leftFingerMove_alpha :
     (H.leftFingerMove hP).alpha = Sum.elim H.alpha fun _ => H.alpha P.alphaStart := by
   rw [leftFingerMove_def, reverseBeta_alpha, fingerMove_alpha, reverseBeta_alpha]
 
-/-- The new points lie on the `β`-curve of `P.betaStart`, the end of the `β`-arc of the finger. -/
+/-- The new points lie on the $`\beta`-curve of {lean}`P.betaStart`, the end of the $`\beta`-arc of
+the finger. -/
 @[simp]
 theorem leftFingerMove_beta :
     (H.leftFingerMove hP).beta = Sum.elim H.beta fun _ => H.beta P.betaStart := by
   rw [leftFingerMove_def, reverseBeta_beta, fingerMove_beta, reverseBeta_beta]
 
-/-- The regions to the left of the `α`-arcs are those of the finger move of the reversed diagram. -/
+/-- The regions to the left of the $`\alpha`-arcs are those of the finger move of the reversed
+diagram. -/
 @[simp]
 theorem leftFingerMove_alphaLeft :
     (H.leftFingerMove hP).alphaLeft = H.reverseBeta.fingerMoveAlphaLeft P := by
   rw [leftFingerMove_def, reverseBeta_alphaLeft, fingerMove_alphaLeft]
 
-/-- The regions to the right of the `α`-arcs are those of the finger move of the reversed
+/-- The regions to the right of the $`\alpha`-arcs are those of the finger move of the reversed
 diagram. -/
 @[simp]
 theorem leftFingerMove_alphaRight :
     (H.leftFingerMove hP).alphaRight = H.reverseBeta.fingerMoveAlphaRight P := by
   rw [leftFingerMove_def, reverseBeta_alphaRight, fingerMove_alphaRight]
 
-/-- The region to the left of the `β`-arc starting at `q` is the region to the right of the arc of
-the finger move of the reversed diagram ending at `q`. -/
+/-- The region to the left of the $`\beta`-arc starting at {lean}`q` is the region to the right of
+the arc of the finger move of the reversed diagram ending at {lean}`q`. -/
 @[simp]
 theorem leftFingerMove_betaLeft (q : Point ⊕ Fin 2) :
     (H.leftFingerMove hP).betaLeft q =
       H.reverseBeta.fingerMoveBetaRight P ((H.reverseBeta.fingerMoveBetaNext P).symm q) := by
   rw [leftFingerMove_def, reverseBeta_betaLeft, fingerMove_betaRight, fingerMove_betaNext]
 
-/-- The region to the right of the `β`-arc starting at `q` is the region to the left of the arc of
-the finger move of the reversed diagram ending at `q`. -/
+/-- The region to the right of the $`\beta`-arc starting at {lean}`q` is the region to the left of
+the arc of the finger move of the reversed diagram ending at {lean}`q`. -/
 @[simp]
 theorem leftFingerMove_betaRight (q : Point ⊕ Fin 2) :
     (H.leftFingerMove hP).betaRight q =
@@ -242,48 +268,50 @@ theorem leftFingerMove_basepoint : (H.leftFingerMove hP).basepoint = Sum.inl ∘
 
 /-! ### The order of the new points along the curves -/
 
-/-- The successor along the `α`-curves after a finger move does not see the orientations of the
-`β`-curves. -/
+/-- The successor along the $`\alpha`-curves after a finger move does not see the orientations of
+the $`\beta`-curves. -/
 @[simp]
 theorem fingerMoveAlphaNext_reverseBeta (P : FingerPath Point) :
     H.reverseBeta.fingerMoveAlphaNext P = H.fingerMoveAlphaNext P := by
   rw [fingerMoveAlphaNext_def, fingerMoveAlphaNext_def, reverseBeta_alphaNext]
 
-/-- Along the `α`-curves the left finger move splices in the new points as the finger move does:
-`Sum.inr 0` and then `Sum.inr 1` follow the start of the `α`-arc of the finger. -/
+/-- Along the $`\alpha`-curves the left finger move splices in the new points as the finger move
+does: {lean}`Sum.inr 0` and then {lean}`Sum.inr 1` follow the start of the $`\alpha`-arc of the
+finger. -/
 @[simp]
 theorem leftFingerMove_alphaNext :
     (H.leftFingerMove hP).alphaNext = H.fingerMoveAlphaNext P := by
   rw [leftFingerMove_def, reverseBeta_alphaNext, fingerMove_alphaNext,
     fingerMoveAlphaNext_reverseBeta]
 
-/-- The successor along the `β`-curves after the move is the predecessor in the finger move of the
-reversed diagram. -/
+/-- The successor along the $`\beta`-curves after the move is the predecessor in the finger move of
+the reversed diagram. -/
 theorem leftFingerMove_betaNext :
     (H.leftFingerMove hP).betaNext = (H.reverseBeta.fingerMoveBetaNext P).symm := by
   rw [leftFingerMove_def, reverseBeta_betaNext, fingerMove_betaNext]
 
-/-- The `β`-arc of the finger, from `H.betaNext.symm P.betaStart` to `P.betaStart`, first meets the
-new point `Sum.inr 1`. -/
+/-- The $`\beta`-arc of the finger, from {lean}`H.betaNext.symm P.betaStart` to {lean}`P.betaStart`,
+first meets the new point {lean}`Sum.inr 1`. -/
 @[simp]
 theorem leftFingerMove_betaNext_inl_betaNext_symm_betaStart :
     (H.leftFingerMove hP).betaNext (Sum.inl (H.betaNext.symm P.betaStart)) = Sum.inr 1 := by
   rw [leftFingerMove_betaNext]
   simpa using H.reverseBeta.fingerMoveBetaNext_symm_inl_betaNext_betaStart P
 
-/-- Along the `β`-curve the new point `Sum.inr 0` follows `Sum.inr 1`. -/
+/-- Along the $`\beta`-curve the new point {lean}`Sum.inr 0` follows {lean}`Sum.inr 1`. -/
 @[simp]
 theorem leftFingerMove_betaNext_inr_one :
     (H.leftFingerMove hP).betaNext (Sum.inr 1) = Sum.inr 0 := by
   rw [leftFingerMove_betaNext, fingerMoveBetaNext_symm_inr_one]
 
-/-- After `Sum.inr 0` the `β`-arc of the finger reaches `P.betaStart`. -/
+/-- After {lean}`Sum.inr 0` the $`\beta`-arc of the finger reaches {lean}`P.betaStart`. -/
 @[simp]
 theorem leftFingerMove_betaNext_inr_zero :
     (H.leftFingerMove hP).betaNext (Sum.inr 0) = Sum.inl P.betaStart := by
   rw [leftFingerMove_betaNext, fingerMoveBetaNext_symm_inr_zero]
 
-/-- Away from the `β`-arc of the finger, the successor along the `β`-curves is unchanged. -/
+/-- Away from the $`\beta`-arc of the finger, the successor along the $`\beta`-curves is unchanged.
+-/
 @[simp]
 theorem leftFingerMove_betaNext_inl_of_ne {q : Point} (hq : q ≠ H.betaNext.symm P.betaStart) :
     (H.leftFingerMove hP).betaNext (Sum.inl q) = Sum.inl (H.betaNext q) := by
@@ -303,8 +331,8 @@ theorem leftFingerMoveGenerator_fst (x : H.Generator) :
     (H.leftFingerMoveGenerator hP x).1 = x.1 := by
   simp [leftFingerMoveGenerator]
 
-/-- The intersection point of `H.leftFingerMoveGenerator hP x` on the `α`-curve `i` is that of
-`x`. -/
+/-- The intersection point of {lean}`H.leftFingerMoveGenerator hP x` on the $`\alpha`-curve
+{lean}`i` is that of {lean}`x`. -/
 @[simp]
 theorem leftFingerMoveGenerator_val (x : H.Generator) (i : Fin n) :
     ((H.leftFingerMoveGenerator hP x).2 i : Point ⊕ Fin 2) = Sum.inl (x.2 i : Point) := by
@@ -320,7 +348,7 @@ theorem leftFingerMoveGenerator_inj {x y : H.Generator} :
     H.leftFingerMoveGenerator hP x = H.leftFingerMoveGenerator hP y ↔ x = y :=
   (H.leftFingerMoveGenerator_injective hP).eq_iff
 
-/-- The `0`-chain of an old generator in the new diagram is its old `0`-chain, vanishing at the
+/-- The $`0`-chain of an old generator in the new diagram is its old $`0`-chain, vanishing at the
 new points. -/
 @[simp]
 theorem generatorChain_leftFingerMoveGenerator (x : H.Generator) :
@@ -333,8 +361,8 @@ theorem generatorChain_leftFingerMoveGenerator (x : H.Generator) :
 /-! ### Domains and periodic domains -/
 
 variable {hP} {x y : H.Generator} in
-/-- A transported domain connects the old generators `x` and `y` in the new diagram exactly when
-it connects them in the old one. -/
+/-- A transported domain connects the old generators {lean}`x` and {lean}`y` in the new diagram
+exactly when it connects them in the old one. -/
 theorem isDomainBetween_leftFingerMove_fingerMoveDomain_iff {D : Region → ℤ} :
     (H.leftFingerMove hP).IsDomainBetween (H.leftFingerMoveGenerator hP x)
         (H.leftFingerMoveGenerator hP y) (H.reverseBeta.fingerMoveDomain P D) ↔
@@ -355,9 +383,9 @@ theorem isDomainBetween_leftFingerMove_iff {D : Region ⊕ Fin 2 → ℤ} :
       isDomainBetween_reverseBeta _
 
 variable {hP} in
-/-- The `α`- and `β`-parts of the boundary of a domain of the new diagram are cycles exactly when
-the domain is the transport of its restriction to the old regions and the parts of that restriction
-are cycles in the old diagram. -/
+/-- The $`\alpha`- and $`\beta`-parts of the boundary of a domain of the new diagram are cycles
+exactly when the domain is the transport of its restriction to the old regions and the parts of that
+restriction are cycles in the old diagram. -/
 theorem arcBoundary_leftFingerMove_eq_zero_iff {Q : Region ⊕ Fin 2 → ℤ} :
     ((H.leftFingerMove hP).alphaArcBoundary ((H.leftFingerMove hP).alphaBoundary Q) = 0 ∧
         (H.leftFingerMove hP).betaArcBoundary ((H.leftFingerMove hP).betaBoundary Q) = 0) ↔
@@ -393,7 +421,7 @@ theorem mem_periodicDomains_leftFingerMove_iff {Q : Region ⊕ Fin 2 → ℤ} :
   rw [periodicDomains_leftFingerMove, H.reverseBeta.mem_periodicDomains_fingerMove_iff,
     periodicDomains_reverseBeta]
 
-/-- **The periodic domains are unchanged by the move**: transporting domains identifies the
+/-- *The periodic domains are unchanged by the move*: transporting domains identifies the
 periodic domains of the original diagram with those of the new one. -/
 def leftFingerMovePeriodicDomainsEquiv :
     H.periodicDomains ≃+ (H.leftFingerMove hP).periodicDomains :=
@@ -421,14 +449,14 @@ theorem WeaklyAdmissible.leftFingerMove (h : H.WeaklyAdmissible) :
   (weaklyAdmissible_reverseBeta _).2 <|
     WeaklyAdmissible.fingerMove (H := H.reverseBeta) hP ((weaklyAdmissible_reverseBeta H).2 h)
 
-/-! ### The classes `ε(x, y)` -/
+/-! ### The classes $`\varepsilon(x, y)` -/
 
-/-- **Curve homology under the move.** The new diagram is the finger move of the diagram with the
-`β`-curves reversed, with the `β`-curves reversed back, so the groups in which the classes `ε` live
-are related by reversing the `β`-curves
-(`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`), the subdivision of chains along
-the finger move (`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`), and reversing the
-`β`-curves back. -/
+/-- *Curve homology under the move.* The new diagram is the finger move of the diagram with the
+$`\beta`-curves reversed, with the $`\beta`-curves reversed back, so the groups in which the classes
+$`\varepsilon` live are related by reversing the $`\beta`-curves
+({name}`TauCeti.HeegaardRegionSystem.reverseBetaCurveHomologyEquiv`), the subdivision of chains
+along the finger move ({name}`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`), and reversing
+the $`\beta`-curves back. -/
 noncomputable def leftFingerMoveCurveHomology :
     H.CurveHomology →+ (H.leftFingerMove hP).CurveHomology :=
   ((H.reverseBeta.fingerMove hP).reverseBetaCurveHomologyEquiv.toAddMonoidHom.comp
@@ -436,7 +464,7 @@ noncomputable def leftFingerMoveCurveHomology :
     H.reverseBetaCurveHomologyEquiv.toAddMonoidHom
 
 /-- The homomorphism sends the class of a cycle to the class of its reading in the new diagram:
-reversed along the `β`-curves, subdivided along the finger, and reversed back. -/
+reversed along the $`\beta`-curves, subdivided along the finger, and reversed back. -/
 @[simp]
 theorem leftFingerMoveCurveHomology_mk (e : H.arcCycles) :
     H.leftFingerMoveCurveHomology hP (CurveHomology.mk H e) =
@@ -455,15 +483,15 @@ theorem leftFingerMoveCurveHomology_mk (e : H.arcCycles) :
         (H.reverseBeta.fingerMoveCurveHomology_mk hP _))).trans
     ((H.reverseBeta.fingerMove hP).reverseBetaCurveHomologyEquiv_mk _)
 
-/-- **The homomorphism of curve homology groups is injective**, as a composite of two
+/-- *The homomorphism of curve homology groups is injective*, as a composite of two
 identifications and the injective subdivision along the finger move of the reversed diagram. -/
 theorem leftFingerMoveCurveHomology_injective :
     Function.Injective (H.leftFingerMoveCurveHomology hP) :=
   (AddEquiv.injective _).comp
     ((H.reverseBeta.fingerMoveCurveHomology_injective hP).comp (AddEquiv.injective _))
 
-/-- **The move transports the classes `ε`**: the class `ε(x, y)` of two old generators in the new
-diagram is the image of their class in the old diagram. -/
+/-- *The move transports the classes $`\varepsilon`*: the class $`\varepsilon(x, y)` of two old
+generators in the new diagram is the image of their class in the old diagram. -/
 @[simp]
 theorem epsilon_leftFingerMoveGenerator (x y : H.Generator) :
     (H.leftFingerMove hP).epsilon (H.leftFingerMoveGenerator hP x)
@@ -474,9 +502,9 @@ theorem epsilon_leftFingerMoveGenerator (x y : H.Generator) :
   ((H.reverseBeta.fingerMove hP).epsilon_reverseBetaGeneratorEquiv _ _).trans <|
     by rw [epsilon_fingerMoveGenerator, epsilon_reverseBetaGeneratorEquiv]; rfl
 
-/-- The finger move across a `β`-arc having the finger on its left does not change the
-`ε`-classes of the old generators: two of them lie in the same class of the new diagram exactly
-when they lie in the same class of the old one. -/
+/-- The finger move across a $`\beta`-arc having the finger on its left does not change the
+$`\varepsilon`-classes of the old generators: two of them lie in the same class of the new diagram
+exactly when they lie in the same class of the old one. -/
 @[simp]
 theorem epsilonClass_leftFingerMoveGenerator_eq_iff {x y : H.Generator} :
     (H.leftFingerMove hP).epsilonClass (H.leftFingerMoveGenerator hP x) =
@@ -485,21 +513,21 @@ theorem epsilonClass_leftFingerMoveGenerator_eq_iff {x y : H.Generator} :
   epsilonClass_eq_epsilonClass_iff_of_epsilon_eq (H.leftFingerMoveCurveHomology_injective hP)
     (H.epsilon_leftFingerMoveGenerator hP)
 
-/-- The embedding of the `ε`-classes of a diagram into those of the diagram after a finger move
-across a `β`-arc having the finger on its left. -/
+/-- The embedding of the $`\varepsilon`-classes of a diagram into those of the diagram after a
+finger move across a $`\beta`-arc having the finger on its left. -/
 def leftFingerMoveEpsilonClassEmbedding : H.EpsilonClass ↪ (H.leftFingerMove hP).EpsilonClass :=
   EpsilonClass.embedding (H.leftFingerMoveGenerator hP) fun _ _ =>
     H.epsilonClass_leftFingerMoveGenerator_eq_iff hP
 
-/-- The embedding sends the class of `x` to the class of `x` in the new diagram. -/
+/-- The embedding sends the class of {lean}`x` to the class of {lean}`x` in the new diagram. -/
 @[simp]
 theorem leftFingerMoveEpsilonClassEmbedding_epsilonClass (x : H.Generator) :
     H.leftFingerMoveEpsilonClassEmbedding hP (H.epsilonClass x) =
       (H.leftFingerMove hP).epsilonClass (H.leftFingerMoveGenerator hP x) :=
   EpsilonClass.embedding_epsilonClass _ _ x
 
-/-- **The move transports the differences of `ε`-classes**: the difference of the images of two
-`ε`-classes is the image of their difference in curve homology. -/
+/-- *The move transports the differences of $`\varepsilon`-classes*: the difference of the images of
+two $`\varepsilon`-classes is the image of their difference in curve homology. -/
 @[simp]
 theorem EpsilonClass.epsilon_leftFingerMoveEpsilonClassEmbedding (d e : H.EpsilonClass) :
     EpsilonClass.epsilon (H.leftFingerMove hP) (H.leftFingerMoveEpsilonClassEmbedding hP d)
@@ -513,7 +541,7 @@ variable [DecidableEq Region]
 
 omit [DecidableEq Point] in
 /-- The Euler characteristics after a finger move only depend on the region of the finger, which
-does not see the orientations of the `β`-curves. -/
+does not see the orientations of the $`\beta`-curves. -/
 @[simp]
 theorem fingerMoveEuler_reverseBeta (P : FingerPath Point) :
     H.reverseBeta.fingerMoveEuler P = H.fingerMoveEuler P := by
@@ -524,9 +552,9 @@ theorem fingerMoveEuler_reverseBeta (P : FingerPath Point) :
 
 variable [Fintype Point] [Fintype Region]
 
-/-- **The Maslov index is unchanged by the move**: a transported domain between old generators has
+/-- *The Maslov index is unchanged by the move*: a transported domain between old generators has
 the Maslov index of the original domain, for the Euler characteristics of the new regions given by
-`TauCeti.HeegaardRegionSystem.fingerMoveEuler`. -/
+{name}`TauCeti.HeegaardRegionSystem.fingerMoveEuler`. -/
 theorem maslovIndex_leftFingerMove_fingerMoveDomain (χ : Region → ℤ) (e : ℤ) (x y : H.Generator)
     (D : Region → ℤ) :
     (H.leftFingerMove hP).maslovIndex (H.fingerMoveEuler P χ e)
@@ -571,9 +599,9 @@ theorem StronglyAdmissible.leftFingerMove (h : H.StronglyAdmissible χ x) :
 variable [Fintype Basepoint]
 
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a finger
-move across a `β`-arc having the finger on its left does not change the relative grading of two
-old generators, modulo the periodic Maslov indices at the source. -/
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_eq` in the old diagram, a
+finger move across a $`\beta`-arc having the finger on its left does not change the relative grading
+of two old generators, modulo the periodic Maslov indices at the source. -/
 theorem coe_relativeGrading_leftFingerMove
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
       H.maslovIndex χ x x E - 2 * ∑ z, (E (H.basepoint z) : ℚ) ∈ H.periodicMaslovIndices χ x)
@@ -607,8 +635,8 @@ theorem coe_relativeGrading_leftFingerMove
   rwa [hrev]
 
 /-- Under the normalization of
-`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a finger
-move across a `β`-arc having the finger on its left does not change the relative grading of two
+{name}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_eq` in the old diagram, a finger
+move across a $`\beta`-arc having the finger on its left does not change the relative grading of two
 old generators. -/
 theorem relativeGrading_leftFingerMove
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →

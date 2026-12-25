@@ -7,80 +7,89 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.FingerMove
 public import TauCeti.LowDimTopology.Heegaard.Summand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finger moves and the classes `ε(x, y)`
+# Finger moves and the classes $`\varepsilon(x, y)`
 
-A finger move (`TauCeti.HeegaardRegionSystem.fingerMove`) is an isotopy of an attaching curve, so
-it does not change the Heegaard Floer data attached to the old generators: their spin^c structures,
-read on the incidence data through the classes `ε(x, y)`
-(`TauCeti.HeegaardRegionSystem.epsilon`), and their relative Maslov grading
-(`TauCeti.HeegaardRegionSystem.relativeGrading`). This file proves the first. The second, which
-needs no `ε`-classes, is `TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove` in
-`TauCeti.LowDimTopology.Heegaard.FingerMove` and
-`TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove` in
-`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
+A finger move ({name}`TauCeti.HeegaardRegionSystem.fingerMove`) is an isotopy of an attaching curve,
+so it does not change the Heegaard Floer data attached to the old generators: their spin^c
+structures, read on the incidence data through the classes $`\varepsilon(x, y)`
+({name}`TauCeti.HeegaardRegionSystem.epsilon`), and their relative Maslov grading
+({name}`TauCeti.HeegaardRegionSystem.relativeGrading`). This file proves the first. The second,
+which needs no $`\varepsilon`-classes, is
+{name}`TauCeti.HeegaardRegionSystem.relativeGrading_fingerMove` in
+{module}`TauCeti.LowDimTopology.Heegaard.FingerMove` and
+{name (scope := "TauCeti.LowDimTopology.Heegaard.FingerMove.Left")}`TauCeti.HeegaardRegionSystem.relativeGrading_leftFingerMove`
+in {module -checked}`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
 
-**Curve homology.** The finger cuts the `α`-arc starting at `a = P.alphaStart` into three arcs,
-through the new points `Sum.inr 0` and `Sum.inr 1`, and likewise the `β`-arc starting at
-`b = P.betaStart`. Subdividing a `1`-chain on `α ∪ β`, with the coefficient of each cut arc on its
-three pieces (`TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`), keeps its boundary away
-from the new points and creates none at them. It carries cycles to cycles, combinations of whole
-curves to combinations of whole curves, and boundaries of domains to boundaries of their transports
-(`TauCeti.HeegaardRegionSystem.domainBoundary_fingerMove_fingerMoveDomain`). Conversely a
+*Curve homology.* The finger cuts the $`\alpha`-arc starting at $`a`, the point
+{name}`TauCeti.HeegaardRegionSystem.FingerPath.alphaStart` of $`P` into three arcs, through the new
+points {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, and likewise the $`\beta`-arc starting at $`b`, the
+point {name}`TauCeti.HeegaardRegionSystem.FingerPath.betaStart` of $`P`. Subdividing a $`1`-chain on
+$`\alpha \cup \beta`, with the coefficient of each cut arc on its three pieces
+({forward}`TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`), keeps its boundary away from
+the new points and creates none at them. It carries cycles to cycles, combinations of whole curves
+to combinations of whole curves, and boundaries of domains to boundaries of their transports
+({forward}`TauCeti.HeegaardRegionSystem.domainBoundary_fingerMove_fingerMoveDomain`). Conversely a
 subdivided chain is a relation of the new diagram only if the chain is a relation of the old one,
-because a domain of the new diagram whose boundary has no corner at the new points is a
-transported domain (`TauCeti.HeegaardRegionSystem.eq_fingerMoveDomain_of_arcBoundary`). So
-subdivision induces an injective homomorphism of the groups in which the classes `ε` live
-(`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`), and it carries `ε(x, y)` to the class of
-the same generators in the new diagram
-(`TauCeti.HeegaardRegionSystem.epsilon_fingerMoveGenerator`): a chain connecting `x` to `y`
-subdivides to a chain connecting them in the new diagram.
+because a domain of the new diagram whose boundary has no corner at the new points is a transported
+domain ({name}`TauCeti.HeegaardRegionSystem.eq_fingerMoveDomain_of_arcBoundary`). So subdivision
+induces an injective homomorphism of the groups in which the classes $`\varepsilon` live
+({forward}`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`), and it carries
+$`\varepsilon(x, y)` to the class of the same generators in the new diagram
+({forward}`TauCeti.HeegaardRegionSystem.epsilon_fingerMoveGenerator`): a chain connecting $`x` to
+$`y` subdivides to a chain connecting them in the new diagram.
 
-**`ε`-classes.** Hence two old generators lie in the same `ε`-class of the new diagram exactly when
-they do in the old one (`TauCeti.HeegaardRegionSystem.epsilonClass_fingerMoveGenerator_eq_iff`),
-and the `ε`-classes of the old diagram embed into those of the new one
-(`TauCeti.HeegaardRegionSystem.fingerMoveEpsilonClassEmbedding`), compatibly with the differences
-`ε(c, d)` of classes
-(`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_fingerMoveEpsilonClassEmbedding`).
+*$`\varepsilon`-classes.* Hence two old generators lie in the same $`\varepsilon`-class of the new
+diagram exactly when they do in the old one
+({forward}`TauCeti.HeegaardRegionSystem.epsilonClass_fingerMoveGenerator_eq_iff`), and the
+$`\varepsilon`-classes of the old diagram embed into those of the new one
+({forward}`TauCeti.HeegaardRegionSystem.fingerMoveEpsilonClassEmbedding`), compatibly with the
+differences $`\varepsilon(c, d)` of classes
+({forward}`TauCeti.HeegaardRegionSystem.EpsilonClass.epsilon_fingerMoveEpsilonClassEmbedding`).
 Geometrically the embedding need not be onto, since a generator using a new point may represent a
 spin^c structure that no old generator represents: disjoint parallel curves on a torus have no
-generators at all, and a finger of the `α`-curve across the `β`-curve creates two.
+generators at all, and a finger of the $`\alpha`-curve across the $`\beta`-curve creates two.
 
-The finger move across a `β`-arc having the finger on its left,
-`TauCeti.HeegaardRegionSystem.leftFingerMove`, transports the classes `ε` through this one, in
-`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
+The finger move across a $`\beta`-arc having the finger on its left,
+{name (scope := "TauCeti.LowDimTopology.Heegaard.FingerMove.Left")}`TauCeti.HeegaardRegionSystem.leftFingerMove`,
+transports the classes $`\varepsilon` through this one, in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`: the subdivision of `1`-chains on
-  `α ∪ β`.
-* `TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`: the induced homomorphism of curve
+* {forward}`TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`: the subdivision of $`1`-chains
+  on $`\alpha \cup \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology`: the induced homomorphism of curve
   homology groups.
-* `TauCeti.HeegaardRegionSystem.fingerMoveEpsilonClassEmbedding`: the embedding of
-  `ε`-classes.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveEpsilonClassEmbedding`: the embedding of
+  $`\varepsilon`-classes.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology_injective`: the homomorphism of curve
-  homology groups is injective.
-* `TauCeti.HeegaardRegionSystem.epsilon_fingerMoveGenerator`: it carries `ε(x, y)` to `ε(x, y)`.
-* `TauCeti.HeegaardRegionSystem.epsilonClass_fingerMoveGenerator_eq_iff`: finger moves preserve
-  and reflect lying in the same `ε`-class.
+* {forward}`TauCeti.HeegaardRegionSystem.fingerMoveCurveHomology_injective`: the homomorphism of
+  curve homology groups is injective.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilon_fingerMoveGenerator`: it carries
+  $`\varepsilon(x, y)` to $`\varepsilon(x, y)`.
+* {forward}`TauCeti.HeegaardRegionSystem.epsilonClass_fingerMoveGenerator_eq_iff`: finger moves
+  preserve and reflect lying in the same $`\varepsilon`-class.
 
 ## Implementation notes
 
-The transport of `ε`-classes follows the one for stabilization in
-`TauCeti.LowDimTopology.Heegaard.Stabilization.Summand`
-(`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`), with an embedding in place of an
-equivalence.
+The transport of $`\varepsilon`-classes follows the one for stabilization in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Stabilization.Summand`
+({name (scope := "TauCeti.LowDimTopology.Heegaard.Stabilization.Summand")}`TauCeti.HeegaardRegionSystem.stabilizeEpsilonClassEquiv`),
+with an embedding in place of an equivalence.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes `ε(x, y)`) and §7.3
-  (isotopy invariance).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (the classes $`\varepsilon(x, y)`)
+  and §7.3 (isotopy invariance).
 -/
 
 public section
@@ -100,12 +109,12 @@ section Chain
 
 variable (P : FingerPath Point)
 
-/-- **The subdivision of `1`-chains along a finger move.** A `1`-chain on `α ∪ β`, given by its
-coefficients on the `α`-arcs and on the `β`-arcs indexed by their starting points, becomes the
-chain with the same coefficients on the old arcs and, on the two new arcs starting at the new
-points, the coefficient of the old arc that the finger cuts: the `α`-arc starting at
-`P.alphaStart` on the new `α`-arcs and the `β`-arc starting at `P.betaStart` on the new
-`β`-arcs. -/
+/-- *The subdivision of $`1`-chains along a finger move.* A $`1`-chain on $`\alpha \cup \beta`,
+given by its coefficients on the $`\alpha`-arcs and on the $`\beta`-arcs indexed by their starting
+points, becomes the chain with the same coefficients on the old arcs and, on the two new arcs
+starting at the new points, the coefficient of the old arc that the finger cuts: the $`\alpha`-arc
+starting at {lean}`P.alphaStart` on the new $`\alpha`-arcs and the $`\beta`-arc starting at
+{lean}`P.betaStart` on the new $`\beta`-arcs. -/
 def FingerPath.subdivideChain :
     (Point → ℤ) × (Point → ℤ) →+ (Point ⊕ Fin 2 → ℤ) × (Point ⊕ Fin 2 → ℤ) where
   toFun c := (Sum.elim c.1 fun _ => c.1 P.alphaStart, Sum.elim c.2 fun _ => c.2 P.betaStart)
@@ -200,9 +209,9 @@ section CurveHomology
 
 variable [DecidableEq Point] {P : FingerPath Point} (hP : H.IsFingerPath P)
 
-/-- **Curve homology under a finger move.** Subdividing cycles
-(`TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`) induces a homomorphism from the group
-of the old diagram in which the classes `ε` live to that of the new diagram. -/
+/-- *Curve homology under a finger move.* Subdividing cycles
+({name}`TauCeti.HeegaardRegionSystem.FingerPath.subdivideChain`) induces a homomorphism from the
+group of the old diagram in which the classes $`\varepsilon` live to that of the new diagram. -/
 def fingerMoveCurveHomology : H.CurveHomology →+ (H.fingerMove hP).CurveHomology :=
   CurveHomology.map H (H.fingerMove hP) P.subdivideChain
     (fun _ hc => (H.subdivideChain_mem_arcCycles_fingerMove_iff).mpr hc)
@@ -216,7 +225,7 @@ theorem fingerMoveCurveHomology_mk (c : H.arcCycles) :
         ⟨P.subdivideChain c, (H.subdivideChain_mem_arcCycles_fingerMove_iff).mpr c.property⟩ :=
   CurveHomology.map_mk _ _ _ _ _ c
 
-/-- **Subdivision is injective on curve homology**: a cycle whose subdivision is a relation of the
+/-- *Subdivision is injective on curve homology*: a cycle whose subdivision is a relation of the
 new diagram is a relation of the old one. -/
 theorem fingerMoveCurveHomology_injective : Injective (H.fingerMoveCurveHomology hP) :=
   CurveHomology.map_injective _ _ _ _ _ fun _ _ h =>
@@ -235,8 +244,8 @@ theorem IsConnectingChain.fingerMove {x y : H.Generator} {c : (Point → ℤ) ×
     generatorChain_fingerMoveGenerator, generatorChain_fingerMoveGenerator, hα, hβ]
   constructor <;> ext (q | k) <;> simp
 
-/-- **The finger move transports the classes `ε`**: the class `ε(x, y)` of two old generators in
-the new diagram is the image of their class in the old diagram. -/
+/-- *The finger move transports the classes $`\varepsilon`*: the class $`\varepsilon(x, y)` of two
+old generators in the new diagram is the image of their class in the old diagram. -/
 @[simp]
 theorem epsilon_fingerMoveGenerator (x y : H.Generator) :
     (H.fingerMove hP).epsilon (H.fingerMoveGenerator hP x) (H.fingerMoveGenerator hP y) =
@@ -250,8 +259,8 @@ section EpsilonClass
 
 variable [DecidableEq Point] {P : FingerPath Point} (hP : H.IsFingerPath P)
 
-/-- A finger move does not change the `ε`-classes of the old generators: two of them lie in the
-same class of the new diagram exactly when they lie in the same class of the old one. -/
+/-- A finger move does not change the $`\varepsilon`-classes of the old generators: two of them lie
+in the same class of the new diagram exactly when they lie in the same class of the old one. -/
 @[simp]
 theorem epsilonClass_fingerMoveGenerator_eq_iff {x y : H.Generator} :
     (H.fingerMove hP).epsilonClass (H.fingerMoveGenerator hP x) =
@@ -260,21 +269,21 @@ theorem epsilonClass_fingerMoveGenerator_eq_iff {x y : H.Generator} :
   epsilonClass_eq_epsilonClass_iff_of_epsilon_eq (H.fingerMoveCurveHomology_injective hP)
     (H.epsilon_fingerMoveGenerator hP)
 
-/-- The embedding of the `ε`-classes of a diagram into those of the diagram after a finger move,
-sending the class of `x` to the class of `x` in the new diagram. -/
+/-- The embedding of the $`\varepsilon`-classes of a diagram into those of the diagram after a
+finger move, sending the class of $`x` to the class of $`x` in the new diagram. -/
 def fingerMoveEpsilonClassEmbedding : H.EpsilonClass ↪ (H.fingerMove hP).EpsilonClass :=
   EpsilonClass.embedding (H.fingerMoveGenerator hP) fun _ _ =>
     H.epsilonClass_fingerMoveGenerator_eq_iff hP
 
-/-- The embedding sends the class of `x` to the class of `x` in the new diagram. -/
+/-- The embedding sends the class of {lean}`x` to the class of {lean}`x` in the new diagram. -/
 @[simp]
 theorem fingerMoveEpsilonClassEmbedding_epsilonClass (x : H.Generator) :
     H.fingerMoveEpsilonClassEmbedding hP (H.epsilonClass x) =
       (H.fingerMove hP).epsilonClass (H.fingerMoveGenerator hP x) :=
   EpsilonClass.embedding_epsilonClass _ _ x
 
-/-- **A finger move transports the differences of `ε`-classes**: the difference of the images of
-two `ε`-classes is the image of their difference in curve homology. -/
+/-- *A finger move transports the differences of $`\varepsilon`-classes*: the difference of the
+images of two $`\varepsilon`-classes is the image of their difference in curve homology. -/
 @[simp]
 theorem EpsilonClass.epsilon_fingerMoveEpsilonClassEmbedding (d e : H.EpsilonClass) :
     EpsilonClass.epsilon (H.fingerMove hP) (H.fingerMoveEpsilonClassEmbedding hP d)

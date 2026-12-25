@@ -8,50 +8,57 @@ module
 public import TauCeti.Algebra.Homology.AInfinity.Module.Right.LTensor
 public import TauCeti.LowDimTopology.Bordered.TypeA.OneStrand
 import TauCeti.LinearAlgebra.Multilinear.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The module of three points tensored with a second algebra
 
-Let `M` be a matching on a finite linearly ordered set, `A` the matched summand with one strand,
-and `k < i < j` three points such that `i` is the only point strictly between `k` and `j` and `k`
-and `j` are matched. The one-generator module of three points
-`TauCeti.StrandsAlgebra.threePointTypeA` has the operations
-`m_{n+3}(x, a₀, …, aₙ₊₁) = p(a₀) q(a₁) ⋯ q(aₙ) r(aₙ₊₁) x`, where `p`, `q` and `r` are the
-coordinates of the chords `ρ_ij`, `ρ_kj` and `ρ_ki`. For a second differential algebra `B`, the
-`A∞` module `B ⊗ R` over `A ⊗ B` (`TauCeti.UngradedAInfinityRightModule.lTensor`) is the one whose
-box tensor products with type `DD` structures over `A` and `B` give type `D` structures over `B`
-(`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`).
+Let $`M` be a matching on a finite linearly ordered set, $`A` the matched summand with one strand,
+and $`k < i < j` three points such that $`i` is the only point strictly between $`k` and $`j` and
+$`k` and $`j` are matched. The one-generator module of three points
+{name}`TauCeti.StrandsAlgebra.threePointTypeA` has the operations
+$`m_{n+3}(x, a_0, \ldots, a_{n+1}) = p(a_0) q(a_1) \cdots q(a_n) r(a_{n+1}) x`, where $`p`, $`q` and
+$`r` are the coordinates of the chords $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`. For a second
+differential algebra $`B`, the $`A_\infty` module $`B \otimes R` over $`A \otimes B`
+({name}`TauCeti.UngradedAInfinityRightModule.lTensor`) is the one whose box tensor products with
+type $`DD` structures over $`A` and $`B` give type $`D` structures over $`B`
+({module -checked}`TauCeti.LowDimTopology.Bordered.TypeA.TypeDD`).
 
 This file computes its operations on general inputs, not only pure tensors. Reading each coordinate
-in the first factor of `A ⊗ B` gives the map `a ⊗ b ↦ p(a) b` from `A ⊗ B` to `B`, and likewise
-for `q` and `r`; then
+in the first factor of $`A \otimes B` gives the map $`a \otimes b \mapsto p(a) b` from
+$`A \otimes B` to $`B`, and likewise for $`q` and $`r`; then
 
-`m_{n+3}(b₀ ⊗ x, u₀, …, uₙ₊₁) = b₀ p(u₀) q(u₁) ⋯ q(uₙ) r(uₙ₊₁) ⊗ x`,
+$`m_{n+3}(b_0 \otimes x, u_0, \ldots, u_{n+1}) = b_0 p(u_0) q(u_1) \cdots q(u_n) r(u_{n+1}) \otimes x`,
 
-the product being taken in `B` in this order
-(`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_two_tmul`). So the operations of arity at
-least four vanish as soon as the input `u₁` has no component along `ρ_kj` in its first factor
-(`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_three_eq_zero`). For a type `DD` structure
-whose coefficients never involve `ρ_kj` on the side of `A`, the operations of the matrix module
-of `B ⊗ R` therefore vanish from arity four on along its coefficients
-(`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_matrixAct_eq_zero`), although neither the module
-of three points nor, in general, the type `DD` structure is bounded. This is the finiteness the box
-tensor product `TauCeti.TypeDStructure.typeABoxTypeD` needs.
+the product being taken in $`B` in this order
+({forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_two_tmul`). So the operations of
+arity at least four vanish as soon as the input $`u_1` has no component along $`\rho_{kj}` in its
+first factor ({forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_three_eq_zero`). For
+a type $`DD` structure whose coefficients never involve $`\rho_{kj}` on the side of $`A`, the
+operations of the matrix module of $`B \otimes R` therefore vanish from arity four on along its
+coefficients ({forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_matrixAct_eq_zero`), although
+neither the module of three points nor, in general, the type $`DD` structure is bounded. This is the
+finiteness the box tensor product
+{name (scope := "TauCeti.LowDimTopology.Bordered.TypeA.TypeDD")}`TauCeti.TypeDStructure.typeABoxTypeD`
+needs.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_two_tmul`: the higher operations of
-  `B ⊗ R`.
-* `TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_three_eq_zero`: they vanish when the
-  second input has no `ρ_kj`-component.
-* `TauCeti.StrandsAlgebra.threePointTypeA_lTensor_matrixAct_eq_zero`: the operations of the matrix
-  module vanish from arity four on along matrices whose second entry has no `ρ_kj`-component.
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_two_tmul`: the higher operations
+  of $`B \otimes R`.
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_act_add_three_eq_zero`: they vanish when
+  the second input has no $`\rho_{kj}`-component.
+* {forward}`TauCeti.StrandsAlgebra.threePointTypeA_lTensor_matrixAct_eq_zero`: the operations of the
+  matrix module vanish from arity four on along matrices whose second entry has no
+  $`\rho_{kj}`-component.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `A` modules with type `DD` structures).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
+  (box tensor products of type $`A` modules with type $`DD` structures).
 -/
 
 public section
@@ -67,10 +74,11 @@ variable {R α β : Type*} [CommRing R] [CharP R 2] [LinearOrder α] [Fintype α
   {hbetween : ∀ m, k < m → m < j → m = i} {B : Type*} [Ring B] [Algebra R B] {dB : B →ₗ[R] B}
   (hB : IsUngradedDGAlgebra dB)
 
-/-- **The higher operations of `B ⊗ R` for the module of three points** `k < i < j`. Writing
-`p`, `q` and `r` for the coordinates of `ρ_ij`, `ρ_kj` and `ρ_ki`, each read in the first factor of
-`A ⊗ B` as the map `a ⊗ b ↦ p(a) b` to `B`, the operation
-`m_{n+3}(b₀ ⊗ x, u₀, …, uₙ₊₁)` is `b₀ p(u₀) q(u₁) ⋯ q(uₙ) r(uₙ₊₁) ⊗ x`. -/
+/-- *The higher operations of $`B \otimes R` for the module of three points* $`k < i < j`. Writing
+$`p`, $`q` and $`r` for the coordinates of $`\rho_{ij}`, $`\rho_{kj}` and $`\rho_{ki}`, each read in
+the first factor of $`A \otimes B` as the map $`a \otimes b \mapsto p(a) b` to {lean}`B`, the
+operation $`m_{n+3}(b_0 \otimes x, u_0, \ldots, u_{n+1})` is
+$`b_0 p(u_0) q(u_1) \cdots q(u_n) r(u_{n+1}) \otimes x`. -/
 theorem threePointTypeA_lTensor_act_add_two_tmul (n : ℕ)
     (u : Fin (n + 2) → matchedSummand R M 1 ⊗[R] B) (b₀ : B) (x : R) :
     ((threePointTypeA R M hki hij hM hbetween).lTensor hB).act (n + 2) u (b₀ ⊗ₜ[R] x) =
@@ -120,9 +128,9 @@ theorem threePointTypeA_lTensor_act_add_two_tmul (n : ℕ)
   simp only [MultilinearMap.compLinearMap_apply, MultilinearMap.mkPiAlgebraFin_apply, hc] at h
   simpa [mul_assoc] using h
 
-/-- **The operations of `B ⊗ R` of arity at least four vanish along inputs without `ρ_kj`.** If
-the second input `u₁` of `m_{n+4}` has no component along `ρ_kj` in its first factor, the
-operation vanishes, whatever the other inputs. -/
+/-- *The operations of $`B \otimes R` of arity at least four vanish along inputs without
+$`\rho_{kj}`.* If the second input $`u_1` of $`m_{n+4}` has no component along $`\rho_{kj}` in its
+first factor, the operation vanishes, whatever the other inputs. -/
 theorem threePointTypeA_lTensor_act_add_three_eq_zero (n : ℕ)
     (u : Fin (n + 3) → matchedSummand R M 1 ⊗[R] B)
     (hu : TensorProduct.lid R B ((oneStrandChordCoord R M (hki.trans hij)).rTensor B (u 1)) = 0) :
@@ -135,10 +143,10 @@ theorem threePointTypeA_lTensor_act_add_three_eq_zero (n : ℕ)
     simp [hu]
   | add v w hv hw => simp [hv, hw]
 
-/-- **The operations of the matrix module of `B ⊗ R` vanish from arity four on** along matrices
-whose second entry has no component along `ρ_kj` in its first factor. In particular they vanish,
-for `n ≥ 3`, along the coefficients of a type `DD` structure over `A` and `B` none of whose
-coefficients involves `ρ_kj` on the side of `A`. -/
+/-- *The operations of the matrix module of $`B \otimes R` vanish from arity four on* along matrices
+whose second entry has no component along $`\rho_{kj}` in its first factor. In particular they
+vanish, for $`n \ge 3`, along the coefficients of a type $`DD` structure over $`A` and {lean}`B`
+none of whose coefficients involves $`\rho_{kj}` on the side of $`A`. -/
 theorem threePointTypeA_lTensor_matrixAct_eq_zero {Y : Type*} [Fintype Y] [DecidableEq Y]
     {n : ℕ} (hn : 3 ≤ n) (F : Fin n → Matrix Y Y (matchedSummand R M 1 ⊗[R] B))
     (hF : ∀ x y, TensorProduct.lid R B

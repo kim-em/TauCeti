@@ -12,121 +12,149 @@ import Mathlib.GroupTheory.Perm.Cycle.Factors
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-one triple of a curve and its push-off
 
-On the torus `ℝ² / ℤ²` let `α` be the line `y = 0` oriented by increasing `x`, `β` the line
-`x = 0` oriented by increasing `y`, and `γ` the curve `x = ε cos (2π y)` for a small `ε > 0`, also
-oriented by increasing `y`. So `γ` is a push-off of `β` by a small Hamiltonian isotopy, meeting
-it transversally in the two points `θ₀ = (0, 1 / 4)` and `θ₁ = (0, 3 / 4)`. The curve `α` meets
-`β` in `x₀ = (0, 0)` and `γ` in `w₀ = (ε, 0)`. The triple diagram `(T², α, β, γ)` is the
-genus-one instance of the triples used for handleslide and isotopy invariance in Heegaard Floer
-homology: `(α, β)` and `(α, γ)` are diagrams of `S³` with the single generators `x₀` and `w₀`,
-and `(β, γ)` is the diagram of `S¹ × S²` with the two generators `θ₀` and `θ₁`: its intersection
-data is that of `TauCeti.HeegaardRegionSystem.circleTimesSphere`, and `θₐ` is
-`TauCeti.HeegaardRegionSystem.circleTimesSphereGenerator 0 a`, here
-`TauCeti.HeegaardTripleRegionSystem.torusPushOffTheta a`.
+On the torus $`\mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the line $`y = 0` oriented by
+increasing $`x`, $`\beta` the line $`x = 0` oriented by increasing $`y`, and $`\gamma` the curve
+$`x = \varepsilon \cos(2\pi y)` for a small $`\varepsilon > 0`, also oriented by increasing $`y`. So
+$`\gamma` is a push-off of $`\beta` by a small Hamiltonian isotopy, meeting it transversally in the
+two points $`\theta_0 = (0, 1 / 4)` and $`\theta_1 = (0, 3 / 4)`. The curve $`\alpha` meets $`\beta`
+in $`x_0 = (0, 0)` and $`\gamma` in $`w_0 = (\varepsilon, 0)`. The triple diagram
+$`(T^2, \alpha, \beta, \gamma)` is the genus-one instance of the triples used for handleslide and
+isotopy invariance in Heegaard Floer homology: $`(\alpha, \beta)` and $`(\alpha, \gamma)` are
+diagrams of $`S^3` with the single generators $`x_0` and $`w_0`, and $`(\beta, \gamma)` is the
+diagram of $`S^1 \times S^2` with the two generators $`\theta_0` and $`\theta_1`: its intersection
+data is that of {name}`TauCeti.HeegaardRegionSystem.circleTimesSphere`, and $`\theta_a` is
+{forward_lean}`TauCeti.HeegaardRegionSystem.circleTimesSphereGenerator 0 a`, here
+{forward_lean}`TauCeti.HeegaardTripleRegionSystem.torusPushOffTheta a`.
 
-The curves `β` and `γ` bound two bigons, `B₁` over `-1 / 4 < y < 1 / 4`, where `γ` lies to the
-right of `β`, and `B₂` over `1 / 4 < y < 3 / 4`. The curve `α` cuts `B₁` into the small triangle
-`Δ` with vertices `x₀`, `w₀`, `θ₀` above it and the triangle `Δ'` with vertices `θ₁`, `x₀`, `w₀`
-below it, and it cuts the annulus outside the bigons into a disc `H`. In
-`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple` the regions `H`, `Δ`, `Δ'`, `B₂` are
-`0, 1, 2, 3 : Fin 4`, the basepoint lies in `H`, and the points `θ₀`, `θ₁` are `0, 1 : Fin 2`.
-The identification of these labels with the complementary regions of the three curves, and of
-the labels to either side of each arc
-(`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple_alphaLeft_inl` and its companions) with
-the regions of the torus, is `TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Region`.
+The curves $`\beta` and $`\gamma` bound two bigons, $`B_1` over $`-1 / 4 < y < 1 / 4`, where
+$`\gamma` lies to the right of $`\beta`, and $`B_2` over $`1 / 4 < y < 3 / 4`. The curve $`\alpha`
+cuts $`B_1` into the small triangle $`\Delta` with vertices $`x_0`, $`w_0`, $`\theta_0` above it and
+the triangle $`\Delta'` with vertices $`\theta_1`, $`x_0`, $`w_0` below it, and it cuts the annulus
+outside the bigons into a disc $`H`. In
+{forward}`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple` the regions $`H`, $`\Delta`,
+$`\Delta'`, $`B_2` are $`0, 1, 2, 3` in {lean}`Fin 4`, the basepoint lies in $`H`, and the points
+$`\theta_0`, $`\theta_1` are $`0, 1` in {lean}`Fin 2`. The identification of these labels with the
+complementary regions of the three curves, and of the labels to either side of each arc
+({forward}`TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple_alphaLeft_inl` and its companions)
+with the regions of the torus, is
+{module -checked}`TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Region`.
 
-The boundary of `Δ`, oriented with `Δ` on its left, runs along `α` from `x₀` to `w₀`, along `γ`
-from `w₀` to `θ₀` and along `β` back to `x₀`, so `Δ` is a triangle domain with corners `x₀`,
-`θ₀`, `w₀`. This file computes the triangle domains, the periodic domains and the Maslov indices
-of the triple, which are the combinatorial inputs of the triangle map `x ⊗ Θ ↦ w` before any
-count of holomorphic triangles.
+The boundary of $`\Delta`, oriented with $`\Delta` on its left, runs along $`\alpha` from $`x_0` to
+$`w_0`, along $`\gamma` from $`w_0` to $`\theta_0` and along $`\beta` back to $`x_0`, so $`\Delta`
+is a triangle domain with corners $`x_0`, $`\theta_0`, $`w_0`. This file computes the triangle
+domains, the periodic domains and the Maslov indices of the triple, which are the combinatorial
+inputs of the triangle map $`x \otimes \Theta \mapsto w` before any count of holomorphic triangles.
 
-* **Triangle domains.** A domain `D` is a triangle domain with corners `x₀`, `θₐ`, `w₀` exactly
-  when `D Δ = D Δ' + 1` and `D Δ' + D B₂ + a = 2 D H`.
-* **Periodic domains.** The triply periodic domains are the multiples of `B₁ - B₂ = Δ + Δ' - B₂`,
-  whose boundary is `β - γ`; they are all periodic domains of `(β, γ)`, while `(α, β)` and
-  `(α, γ)` have none. The doubly periodic domains are therefore the multiples of `B₁ - B₂`, and
-  since `B₁ - B₂` has coefficients of both signs, the triple is weakly admissible. Both bigons
-  are domains from `θ₀` to `θ₁` in `(β, γ)`.
-* **Maslov index.** With all four regions discs, Sarkar's Maslov index of a triangle domain with
-  corners `x₀`, `θₐ`, `w₀` is `2 n_z(D) - a`. So adding `B₁ - B₂` does not change it, the triple
-  is strongly admissible at every triangle domain, and the triangle domains at `θ₁` have index
-  one less than those at `θ₀` with the same basepoint multiplicity. This matches the two bigons
-  from `θ₀` to `θ₁`: `θ₀` is the top generator `Θ` of the `(β, γ)` diagram.
-* **The triangle floor.** For each corner and each value of the Maslov index there are only
-  finitely many nonnegative triangle domains, since the Maslov index fixes the basepoint
-  multiplicity and weak admissibility bounds the nonnegative domains in each class. A
-  nonnegative triangle domain of Maslov index zero has corner `θ₀` and is the small triangle `Δ`.
-  So `Δ` is the only class that can contribute to a triangle map counting Maslov index zero
-  triangles with corners `x₀` and `Θ`; the count of its holomorphic representatives is analytic
-  and is not formalized here.
-* **Gradings.** A function `gr` on the generators of `(β, γ)` is a Maslov grading exactly when
-  `gr(θ₁) = gr(θ₀) - 1`, and then every triangle domain with corners `x₀`, `θₐ`, `w₀` has grading
-  shift `gr(w₀) - gr(x₀) - gr(θ₀)`, whatever the gradings of the two diagrams of `S³`. Both follow
-  from the invariance of the shift under juxtaposition with the bigon `B₁` at the corner `θ₀`. So
-  the contribution of the small triangle `Δ` to the triangle map `x₀ ⊗ Θ ↦ w₀` has degree
-  `gr(w₀) - gr(x₀) - gr(Θ)`.
-* **Triangle maps.** By the triangle floor, the combinatorial triangle maps of
-  `TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, which count domains, send `x₀ ⊗ θ₀` to
-  `w₀` and `x₀ ⊗ θ₁` to `0`, both the hat map and the minus map, the latter since `Δ` avoids the
-  basepoint. With one holomorphic triangle in the class of `Δ`, this is the computation
-  `F(x₀ ⊗ Θ) = w₀` at the heart of the isotopy invariance of Heegaard Floer homology.
+* *Triangle domains.* A domain $`D` is a triangle domain with corners $`x_0`, $`\theta_a`, $`w_0`
+  exactly when $`D \Delta = D \Delta' + 1` and $`D \Delta' + D B_2 + a = 2 D H`.
+* *Periodic domains.* The triply periodic domains are the multiples of
+  $`B_1 - B_2 = \Delta + \Delta' - B_2`, whose boundary is $`\beta - \gamma`; they are all periodic
+  domains of $`(\beta, \gamma)`, while $`(\alpha, \beta)` and $`(\alpha, \gamma)` have none. The
+  doubly periodic domains are therefore the multiples of $`B_1 - B_2`, and since $`B_1 - B_2` has
+  coefficients of both signs, the triple is weakly admissible. Both bigons are domains from
+  $`\theta_0` to $`\theta_1` in $`(\beta, \gamma)`.
+* *Maslov index.* With all four regions discs, Sarkar's Maslov index of a triangle domain with
+  corners $`x_0`, $`\theta_a`, $`w_0` is $`2 n_z(D) - a`. So adding $`B_1 - B_2` does not change it,
+  the triple is strongly admissible at every triangle domain, and the triangle domains at
+  $`\theta_1` have index one less than those at $`\theta_0` with the same basepoint multiplicity.
+  This matches the two bigons from $`\theta_0` to $`\theta_1`: $`\theta_0` is the top generator
+  $`\Theta` of the $`(\beta, \gamma)` diagram.
+* *The triangle floor.* For each corner and each value of the Maslov index there are only finitely
+  many nonnegative triangle domains, since the Maslov index fixes the basepoint multiplicity and
+  weak admissibility bounds the nonnegative domains in each class. A nonnegative triangle domain of
+  Maslov index zero has corner $`\theta_0` and is the small triangle $`\Delta`. So $`\Delta` is the
+  only class that can contribute to a triangle map counting Maslov index zero triangles with corners
+  $`x_0` and $`\Theta`; the count of its holomorphic representatives is analytic and is not
+  formalized here.
+* *Gradings.* A function $`gr` on the generators of $`(\beta, \gamma)` is a Maslov grading exactly
+  when $`gr(\theta_1) = gr(\theta_0) - 1`, and then every triangle domain with corners $`x_0`,
+  $`\theta_a`, $`w_0` has grading shift $`gr(w_0) - gr(x_0) - gr(\theta_0)`, whatever the gradings
+  of the two diagrams of $`S^3`. Both follow from the invariance of the shift under juxtaposition
+  with the bigon $`B_1` at the corner $`\theta_0`. So the contribution of the small triangle
+  $`\Delta` to the triangle map $`x_0 \otimes \Theta \mapsto w_0` has degree
+  $`gr(w_0) - gr(x_0) - gr(\Theta)`.
+* *Triangle maps.* By the triangle floor, the combinatorial triangle maps of
+  {module}`TauCeti.LowDimTopology.Heegaard.Triple.TriangleMap`, which count domains, send
+  $`x_0 \otimes \theta_0` to $`w_0` and $`x_0 \otimes \theta_1` to $`0`, both the hat map and the
+  minus map, the latter since $`\Delta` avoids the basepoint. With one holomorphic triangle in the
+  class of $`\Delta`, this is the computation $`F(x_0 \otimes \Theta) = w_0` at the heart of the
+  isotopy invariance of Heegaard Floer homology.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `torusPushOffTriple`: the incidence data of the triple.
-* `torusPushOffTheta`: the two generators `θ₀`, `θ₁` of the diagram `(β, γ)`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple)}`torusPushOffTriple`: the
+  incidence data of the triple.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.torusPushOffTheta)}`torusPushOffTheta`: the
+  two generators $`\theta_0`, $`\theta_1` of the diagram $`(\beta, \gamma)`.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardTripleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardTripleRegionSystem`:
 
-* `torusPushOffTheta_bijective`: these are all the generators of `(β, γ)`.
-* `alphaBoundary_torusPushOffTriple`, `betaBoundary_torusPushOffTriple` and
-  `gammaBoundary_torusPushOffTriple`: the boundary of a domain.
-* `isTriangleDomain_torusPushOffTriple_iff`: the triangle domains.
-* `isTriangleDomain_torusPushOffTriple_single_one`: the small triangle `Δ` is a triangle domain at
-  `θ₀`.
-* `isBetaGammaDomainBetween_torusPushOffTriple_iff`: the domains from `θ₀` to `θ₁` in `(β, γ)`.
-* `isBetaGammaDomainBetween_torusPushOffTriple_bigon_one` and
-  `isBetaGammaDomainBetween_torusPushOffTriple_bigon_two`: the two bigons are domains from `θ₀` to
-  `θ₁`.
-* `triplyPeriodicDomains_torusPushOffTriple` and `doublyPeriodicDomains_torusPushOffTriple`: the
-  periodic domains are the multiples of `B₁ - B₂`.
-* `weaklyAdmissible_torusPushOffTriple`: the triple is weakly admissible.
-* `maslovIndex_torusPushOffTriple`: the Maslov index of a triangle domain at `θₐ` is `2 n_z(D) - a`.
-* `stronglyAdmissible_torusPushOffTriple`: the triple is strongly admissible at every triangle
-  domain.
-* `finite_setOf_isTriangleDomain_torusPushOffTriple`: at each corner and Maslov index there are
-  finitely many nonnegative triangle domains.
-* `isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_iff`: the small triangle
-  is the only nonnegative triangle domain of Maslov index zero.
-* `isBetaGammaMaslovGrading_torusPushOffTriple_iff`: the Maslov gradings of `(β, γ)`.
-* `IsBetaGammaMaslovGrading.gradingShift_torusPushOffTriple`: the grading shift of every triangle
-  domain.
-* `hatTriangleDomains_torusPushOffTriple_theta_zero` and
-  `minusTriangleDomains_torusPushOffTriple_theta_zero`, with their `theta_one` counterparts: the
-  domains counted by the triangle maps.
-* `hatTriangleMap_torusPushOffTriple_single_theta_zero` and
-  `minusTriangleMap_torusPushOffTriple_single_theta_zero`: the triangle maps send `x₀ ⊗ θ₀` to
-  `w₀`, and by their `theta_one` counterparts `x₀ ⊗ θ₁` to `0`.
-* `torusPushOffTriple_alphaLeft_inl` and its fifteen companions: the regions to either side of each
-  arc.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.torusPushOffTheta_bijective)}`torusPushOffTheta_bijective`:
+  these are all the generators of $`(\beta, \gamma)`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.alphaBoundary_torusPushOffTriple)}`alphaBoundary_torusPushOffTriple`,
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.betaBoundary_torusPushOffTriple)}`betaBoundary_torusPushOffTriple`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.gammaBoundary_torusPushOffTriple)}`gammaBoundary_torusPushOffTriple`:
+  the boundary of a domain.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_torusPushOffTriple_iff)}`isTriangleDomain_torusPushOffTriple_iff`:
+  the triangle domains.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_torusPushOffTriple_single_one)}`isTriangleDomain_torusPushOffTriple_single_one`:
+  the small triangle $`\Delta` is a triangle domain at $`\theta_0`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isBetaGammaDomainBetween_torusPushOffTriple_iff)}`isBetaGammaDomainBetween_torusPushOffTriple_iff`:
+  the domains from $`\theta_0` to $`\theta_1` in $`(\beta, \gamma)`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isBetaGammaDomainBetween_torusPushOffTriple_bigon_one)}`isBetaGammaDomainBetween_torusPushOffTriple_bigon_one`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.isBetaGammaDomainBetween_torusPushOffTriple_bigon_two)}`isBetaGammaDomainBetween_torusPushOffTriple_bigon_two`:
+  the two bigons are domains from $`\theta_0` to $`\theta_1`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.triplyPeriodicDomains_torusPushOffTriple)}`triplyPeriodicDomains_torusPushOffTriple`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.doublyPeriodicDomains_torusPushOffTriple)}`doublyPeriodicDomains_torusPushOffTriple`:
+  the periodic domains are the multiples of $`B_1 - B_2`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.weaklyAdmissible_torusPushOffTriple)}`weaklyAdmissible_torusPushOffTriple`:
+  the triple is weakly admissible.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.maslovIndex_torusPushOffTriple)}`maslovIndex_torusPushOffTriple`:
+  the Maslov index of a triangle domain at $`\theta_a` is $`2 n_z(D) - a`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.stronglyAdmissible_torusPushOffTriple)}`stronglyAdmissible_torusPushOffTriple`:
+  the triple is strongly admissible at every triangle domain.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.finite_setOf_isTriangleDomain_torusPushOffTriple)}`finite_setOf_isTriangleDomain_torusPushOffTriple`:
+  at each corner and Maslov index there are finitely many nonnegative triangle domains.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_iff)}`isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_iff`:
+  the small triangle is the only nonnegative triangle domain of Maslov index zero.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.isBetaGammaMaslovGrading_torusPushOffTriple_iff)}`isBetaGammaMaslovGrading_torusPushOffTriple_iff`:
+  the Maslov gradings of $`(\beta, \gamma)`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.IsBetaGammaMaslovGrading.gradingShift_torusPushOffTriple)}`IsBetaGammaMaslovGrading.gradingShift_torusPushOffTriple`:
+  the grading shift of every triangle domain.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleDomains_torusPushOffTriple_theta_zero)}`hatTriangleDomains_torusPushOffTriple_theta_zero`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleDomains_torusPushOffTriple_theta_zero)}`minusTriangleDomains_torusPushOffTriple_theta_zero`,
+  with their $`\theta_1` counterparts: the domains counted by the triangle maps.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.hatTriangleMap_torusPushOffTriple_single_theta_zero)}`hatTriangleMap_torusPushOffTriple_single_theta_zero`
+  and
+  {forward (full := TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_torusPushOffTriple_single_theta_zero)}`minusTriangleMap_torusPushOffTriple_single_theta_zero`:
+  the triangle maps send $`x_0 \otimes \theta_0` to $`w_0`, and by their $`\theta_1` counterparts
+  $`x_0 \otimes \theta_1` to $`0`.
+* {forward (full := TauCeti.HeegaardTripleRegionSystem.torusPushOffTriple_alphaLeft_inl)}`torusPushOffTriple_alphaLeft_inl`
+  and its fifteen companions: the regions to either side of each arc.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8.1 (Heegaard triples, triangle
   domains and admissibility of triples) and §9 (handleslide invariance, by triangle maps of
-  triples in which `γ` is obtained from `β` by small isotopies and a handleslide).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+  triples in which $`\gamma` is obtained from $`\beta` by small isotopies and a handleslide).
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), Theorem 3.5, for the Maslov index of
   a triangle domain.
 -/
@@ -137,13 +165,15 @@ namespace TauCeti
 
 namespace HeegaardTripleRegionSystem
 
-/-- The incidence data of the line `α : y = 0`, the line `β : x = 0` and its push-off
-`γ : x = ε cos (2π y)` on the torus. The regions are the disc `H` outside the bigons between `β`
-and `γ` (label `0`), the small triangle `Δ` with vertices `(0, 0)`, `(ε, 0)`, `(0, 1 / 4)` (label
-`1`), the triangle `Δ'` with vertices `(0, 3 / 4)`, `(0, 0)`, `(ε, 0)` (label `2`) and the bigon
-`B₂` between `(0, 1 / 4)` and `(0, 3 / 4)` (label `3`); the basepoint lies in `H`. The points of
-`α ∩ β` and `α ∩ γ` are `(0, 0)` and `(ε, 0)`, and the points `0, 1` of `β ∩ γ` are `(0, 1 / 4)`
-and `(0, 3 / 4)`, with the intersection data of `HeegaardRegionSystem.circleTimesSphere`. -/
+/-- The incidence data of the line $`\alpha : y = 0`, the line $`\beta : x = 0` and its push-off
+$`\gamma : x = \varepsilon \cos(2\pi y)` on the torus. The regions are the disc $`H` outside the
+bigons between $`\beta` and $`\gamma` (label $`0`), the small triangle $`\Delta` with vertices
+$`(0, 0)`, $`(\varepsilon, 0)`, $`(0, 1 / 4)` (label $`1`), the triangle $`\Delta'` with vertices
+$`(0, 3 / 4)`, $`(0, 0)`, $`(\varepsilon, 0)` (label $`2`) and the bigon $`B_2` between
+$`(0, 1 / 4)` and $`(0, 3 / 4)` (label $`3`); the basepoint lies in $`H`. The points of
+$`\alpha \cap \beta` and $`\alpha \cap \gamma` are $`(0, 0)` and $`(\varepsilon, 0)`, and the points
+$`0, 1` of $`\beta \cap \gamma` are $`(0, 1 / 4)` and $`(0, 3 / 4)`, with the intersection data of
+{name}`HeegaardRegionSystem.circleTimesSphere`. -/
 def torusPushOffTriple : HeegaardTripleRegionSystem 1 Unit (Fin 2) Unit (Fin 4) Unit where
   alphaBeta := torusIntersection
   betaGamma := (HeegaardRegionSystem.circleTimesSphere 0).toHeegaardIntersectionSystem
@@ -165,31 +195,33 @@ def torusPushOffTriple : HeegaardTripleRegionSystem 1 Unit (Fin 2) Unit (Fin 4) 
   crossing_alphaGamma := by simp only [HeegaardRegionSystem.isCrossingCompatible_iff]; decide
   basepoint _ := 0
 
-/-- The basepoint of `torusPushOffTriple` lies in the disc `H`. -/
+/-- The basepoint of {name}`torusPushOffTriple` lies in the disc $`H`. -/
 @[simp]
 theorem torusPushOffTriple_basepoint (z : Unit) : torusPushOffTriple.basepoint z = 0 := by
   simp [torusPushOffTriple]
 
-/-- The generator of the diagram `(β, γ)` of `torusPushOffTriple` at the point `a` of `β ∩ γ`:
-`θ₀ = (0, 1 / 4)` for `a = 0` and `θ₁ = (0, 3 / 4)` for `a = 1`. It is the generator
-`HeegaardRegionSystem.circleTimesSphereGenerator 0 a` of the diagram of `S¹ × S²`. -/
+/-- The generator of the diagram $`(\beta, \gamma)` of {name}`torusPushOffTriple` at the point
+{lean}`a` of $`\beta \cap \gamma`: $`\theta_0 = (0, 1 / 4)` for $`a = 0` and
+$`\theta_1 = (0, 3 / 4)` for $`a = 1`. It is the generator
+{lean}`HeegaardRegionSystem.circleTimesSphereGenerator 0 a` of the diagram of $`S^1 \times S^2`. -/
 def torusPushOffTheta (a : Fin 2) : torusPushOffTriple.betaGamma.Generator :=
   HeegaardRegionSystem.circleTimesSphereGenerator 0 a
 
-/-- The unique point chosen by `θₐ` is `a`. -/
+/-- The unique point chosen by $`\theta_a` is {lean}`a`. -/
 @[simp 1100]
 theorem torusPushOffTheta_point (a : Fin 2) (i : Fin 1) :
     torusPushOffTriple.betaGamma.point (torusPushOffTheta a) i = a :=
   HeegaardRegionSystem.circleTimesSphereGenerator_point 0 a i
 
-/-- The generator chain of `θₐ` is supported at the point `a`. -/
+/-- The generator chain of $`\theta_a` is supported at the point {lean}`a`. -/
 @[simp 1100]
 theorem generatorChain_torusPushOffTheta (a q : Fin 2) :
     torusPushOffTriple.betaGamma.generatorChain (torusPushOffTheta a) q =
       if a = q then 1 else 0 :=
   HeegaardRegionSystem.generatorChain_circleTimesSphereGenerator 0 a q
 
-/-- The generators of the diagram `(β, γ)` of `torusPushOffTriple` are exactly `θ₀` and `θ₁`. -/
+/-- The generators of the diagram $`(\beta, \gamma)` of {name}`torusPushOffTriple` are exactly
+$`\theta_0` and $`\theta_1`. -/
 theorem torusPushOffTheta_bijective : Function.Bijective torusPushOffTheta :=
   HeegaardRegionSystem.circleTimesSphereGenerator_bijective 0
 
@@ -223,34 +255,34 @@ section Boundary
   generatorChain_torusIntersection w
 
 
-/-- The `α`-part of the boundary of a domain of `torusPushOffTriple`, on the arcs starting at
-`(0, 0)` and at `(ε, 0)`. -/
+/-- The $`\alpha`-part of the boundary of a domain of {name}`torusPushOffTriple`, on the arcs
+starting at $`(0, 0)` and at $`(\varepsilon, 0)`. -/
 theorem alphaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.alphaBoundary D = Sum.elim (fun _ => D 1 - D 2) (fun _ => 0) := by
   ext (⟨⟩ | ⟨⟩) <;> simp [torusPushOffTriple]
 
-/-- The `β`-part of the boundary of a domain of `torusPushOffTriple`. -/
+/-- The $`\beta`-part of the boundary of a domain of {name}`torusPushOffTriple`. -/
 theorem betaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.betaBoundary D = Sum.elim (fun _ => D 0 - D 1) ![D 3 - D 0, D 0 - D 2] := by
   ext (⟨⟩ | a)
   · simp [torusPushOffTriple]
   · fin_cases a <;> simp [torusPushOffTriple]
 
-/-- The `γ`-part of the boundary of a domain of `torusPushOffTriple`. -/
+/-- The $`\gamma`-part of the boundary of a domain of {name}`torusPushOffTriple`. -/
 theorem gammaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.gammaBoundary D = Sum.elim ![D 0 - D 3, D 2 - D 0] (fun _ => D 1 - D 0) := by
   ext (a | ⟨⟩)
   · fin_cases a <;> simp [torusPushOffTriple]
   · simp [torusPushOffTriple]
 
-/-- The `α`-arc boundary of the `α`-boundary of a domain of `torusPushOffTriple`, at `(0, 0)` and
-at `(ε, 0)`. -/
+/-- The $`\alpha`-arc boundary of the $`\alpha`-boundary of a domain of {name}`torusPushOffTriple`,
+at $`(0, 0)` and at $`(\varepsilon, 0)`. -/
 theorem alphaArcBoundary_alphaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.alphaArcBoundary (torusPushOffTriple.alphaBoundary D) =
       Sum.elim (fun _ => D 2 - D 1) (fun _ => D 1 - D 2) := by
   ext (⟨⟩ | ⟨⟩) <;> simp [alphaBoundary_torusPushOffTriple]
 
-/-- The `β`-arc boundary of the `β`-boundary of a domain of `torusPushOffTriple`. -/
+/-- The $`\beta`-arc boundary of the $`\beta`-boundary of a domain of {name}`torusPushOffTriple`. -/
 theorem betaArcBoundary_betaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.betaArcBoundary (torusPushOffTriple.betaBoundary D) =
       Sum.elim (fun _ => D 1 - D 2) ![2 * D 0 - D 1 - D 3, D 2 + D 3 - 2 * D 0] := by
@@ -258,7 +290,8 @@ theorem betaArcBoundary_betaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
   · simp [betaBoundary_torusPushOffTriple]
   · fin_cases a <;> simp [betaBoundary_torusPushOffTriple] <;> ring
 
-/-- The `γ`-arc boundary of the `γ`-boundary of a domain of `torusPushOffTriple`. -/
+/-- The $`\gamma`-arc boundary of the $`\gamma`-boundary of a domain of {name}`torusPushOffTriple`.
+-/
 theorem gammaArcBoundary_gammaBoundary_torusPushOffTriple (D : Fin 4 → ℤ) :
     torusPushOffTriple.gammaArcBoundary (torusPushOffTriple.gammaBoundary D) =
       Sum.elim ![D 1 + D 3 - 2 * D 0, 2 * D 0 - D 2 - D 3] (fun _ => D 2 - D 1) := by
@@ -270,9 +303,9 @@ end Boundary
 
 section Domain
 
-/-- A domain of `torusPushOffTriple` is a triangle domain with corners `x₀`, `θₐ`, `w₀` exactly
-when its multiplicities in `H`, `Δ`, `Δ'`, `B₂` satisfy `D Δ = D Δ' + 1` and
-`D Δ' + D B₂ + a = 2 D H`. -/
+/-- A domain of {name}`torusPushOffTriple` is a triangle domain with corners $`x_0`, $`\theta_a`,
+$`w_0` exactly when its multiplicities in $`H`, $`\Delta`, $`\Delta'`, $`B_2` satisfy
+$`D \Delta = D \Delta' + 1` and $`D \Delta' + D B_2 + a = 2 D H`. -/
 theorem isTriangleDomain_torusPushOffTriple_iff (a : Fin 2) (D : Fin 4 → ℤ) :
     torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w D ↔
       D 1 = D 2 + 1 ∧ D 2 + D 3 + (a : ℕ) = 2 * D 0 := by
@@ -283,14 +316,15 @@ theorem isTriangleDomain_torusPushOffTriple_iff (a : Fin 2) (D : Fin 4 → ℤ) 
     Pi.one_apply, Fin.forall_fin_two, generatorChain_torusPushOffTheta, forall_const]
   fin_cases a <;> simp <;> omega
 
-/-- The small triangle `Δ` with vertices `(0, 0)`, `(ε, 0)`, `(0, 1 / 4)` is a triangle domain with
-corners `x₀`, `θ₀`, `w₀`. -/
+/-- The small triangle $`\Delta` with vertices $`(0, 0)`, $`(\varepsilon, 0)`, $`(0, 1 / 4)` is a
+triangle domain with corners $`x_0`, $`\theta_0`, $`w_0`. -/
 theorem isTriangleDomain_torusPushOffTriple_single_one :
     torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta 0) w (Pi.single 1 1) :=
   (isTriangleDomain_torusPushOffTriple_iff x w 0 _).mpr (by simp)
 
-/-- A domain of `torusPushOffTriple` is a domain from `θ₀` to `θ₁` in the diagram `(β, γ)` exactly
-when `D Δ = D Δ'`, that is, it has no `α`-boundary, and `D Δ' + D B₂ = 2 D H + 1`. -/
+/-- A domain of {name}`torusPushOffTriple` is a domain from $`\theta_0` to $`\theta_1` in the
+diagram $`(\beta, \gamma)` exactly when $`D \Delta = D \Delta'`, that is, it has no
+$`\alpha`-boundary, and $`D \Delta' + D B_2 = 2 D H + 1`. -/
 theorem isBetaGammaDomainBetween_torusPushOffTriple_iff (D : Fin 4 → ℤ) :
     torusPushOffTriple.IsBetaGammaDomainBetween (torusPushOffTheta 0) (torusPushOffTheta 1) D ↔
       D 1 = D 2 ∧ D 2 + D 3 = 2 * D 0 + 1 := by
@@ -302,13 +336,15 @@ theorem isBetaGammaDomainBetween_torusPushOffTriple_iff (D : Fin 4 → ℤ) :
     one_ne_zero, zero_ne_one, sub_zero, zero_sub, and_true]
   omega
 
-/-- The bigon `B₁ = Δ + Δ'` is a domain from `θ₀` to `θ₁` in the diagram `(β, γ)`. -/
+/-- The bigon $`B_1 = \Delta + \Delta'` is a domain from $`\theta_0` to $`\theta_1` in the diagram
+$`(\beta, \gamma)`. -/
 theorem isBetaGammaDomainBetween_torusPushOffTriple_bigon_one :
     torusPushOffTriple.IsBetaGammaDomainBetween (torusPushOffTheta 0) (torusPushOffTheta 1)
       ![0, 1, 1, 0] :=
   (isBetaGammaDomainBetween_torusPushOffTriple_iff _).mpr (by simp)
 
-/-- The bigon `B₂` is a domain from `θ₀` to `θ₁` in the diagram `(β, γ)`. -/
+/-- The bigon $`B_2` is a domain from $`\theta_0` to $`\theta_1` in the diagram $`(\beta, \gamma)`.
+-/
 theorem isBetaGammaDomainBetween_torusPushOffTriple_bigon_two :
     torusPushOffTriple.IsBetaGammaDomainBetween (torusPushOffTheta 0) (torusPushOffTheta 1)
       ![0, 0, 0, 1] :=
@@ -318,8 +354,8 @@ end Domain
 
 section Periodic
 
-/-- A domain of `torusPushOffTriple` is triply periodic exactly when it is a multiple of
-`B₁ - B₂ = Δ + Δ' - B₂`. -/
+/-- A domain of {name}`torusPushOffTriple` is triply periodic exactly when it is a multiple of
+$`B_1 - B_2 = \Delta + \Delta' - B_2`. -/
 theorem mem_triplyPeriodicDomains_torusPushOffTriple_iff (P : Fin 4 → ℤ) :
     P ∈ torusPushOffTriple.triplyPeriodicDomains ↔ P 0 = 0 ∧ P 2 = P 1 ∧ P 3 = -P 1 := by
   simp only [mem_triplyPeriodicDomains_iff, alphaArcBoundary_alphaBoundary_torusPushOffTriple,
@@ -329,8 +365,8 @@ theorem mem_triplyPeriodicDomains_torusPushOffTriple_iff (P : Fin 4 → ℤ) :
     Matrix.cons_val]
   omega
 
-/-- The triply periodic domains of `torusPushOffTriple` are the multiples of
-`B₁ - B₂ = Δ + Δ' - B₂`. -/
+/-- The triply periodic domains of {name}`torusPushOffTriple` are the multiples of
+$`B_1 - B_2 = \Delta + \Delta' - B_2`. -/
 theorem triplyPeriodicDomains_torusPushOffTriple :
     torusPushOffTriple.triplyPeriodicDomains = AddSubgroup.zmultiples ![0, 1, 1, -1] := by
   ext P
@@ -342,8 +378,8 @@ theorem triplyPeriodicDomains_torusPushOffTriple :
   · rintro ⟨k, rfl⟩
     simp
 
-/-- The diagram `(α, β)` of `torusPushOffTriple`, a diagram of `S³`, has no nonzero periodic
-domain. -/
+/-- The diagram $`(\alpha, \beta)` of {name}`torusPushOffTriple`, a diagram of $`S^3`, has no
+nonzero periodic domain. -/
 theorem alphaBetaPeriodicDomains_torusPushOffTriple :
     torusPushOffTriple.alphaBetaPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -353,8 +389,8 @@ theorem alphaBetaPeriodicDomains_torusPushOffTriple :
   simp only [gammaBoundary_torusPushOffTriple, Sum.elim_inr, Pi.zero_apply] at hγ
   exact funext fun i => by fin_cases i <;> simp <;> omega
 
-/-- The diagram `(α, γ)` of `torusPushOffTriple`, a diagram of `S³`, has no nonzero periodic
-domain. -/
+/-- The diagram $`(\alpha, \gamma)` of {name}`torusPushOffTriple`, a diagram of $`S^3`, has no
+nonzero periodic domain. -/
 theorem alphaGammaPeriodicDomains_torusPushOffTriple :
     torusPushOffTriple.alphaGammaPeriodicDomains = ⊥ := by
   refine eq_bot_iff.mpr fun P hP => ?_
@@ -364,8 +400,8 @@ theorem alphaGammaPeriodicDomains_torusPushOffTriple :
   simp only [betaBoundary_torusPushOffTriple, Sum.elim_inl, Pi.zero_apply] at hβ
   exact funext fun i => by fin_cases i <;> simp <;> omega
 
-/-- The periodic domains of the diagram `(β, γ)` of `torusPushOffTriple`, a diagram of `S¹ × S²`,
-are the multiples of `B₁ - B₂`. -/
+/-- The periodic domains of the diagram $`(\beta, \gamma)` of {name}`torusPushOffTriple`, a diagram
+of $`S^1 \times S^2`, are the multiples of $`B_1 - B_2`. -/
 theorem betaGammaPeriodicDomains_torusPushOffTriple :
     torusPushOffTriple.betaGammaPeriodicDomains = AddSubgroup.zmultiples ![0, 1, 1, -1] := by
   refine le_antisymm (triplyPeriodicDomains_torusPushOffTriple ▸
@@ -377,8 +413,8 @@ theorem betaGammaPeriodicDomains_torusPushOffTriple :
   rw [alphaBoundary_torusPushOffTriple]
   ext (_ | _) <;> simp
 
-/-- The sums of doubly periodic domains of `torusPushOffTriple` are the multiples of
-`B₁ - B₂`. -/
+/-- The sums of doubly periodic domains of {name}`torusPushOffTriple` are the multiples of
+$`B_1 - B_2`. -/
 theorem doublyPeriodicDomains_torusPushOffTriple :
     torusPushOffTriple.doublyPeriodicDomains = AddSubgroup.zmultiples ![0, 1, 1, -1] :=
   le_antisymm (triplyPeriodicDomains_torusPushOffTriple ▸
@@ -386,8 +422,9 @@ theorem doublyPeriodicDomains_torusPushOffTriple :
     (betaGammaPeriodicDomains_torusPushOffTriple ▸
       betaGammaPeriodicDomains_le_doublyPeriodicDomains)
 
-/-- The triple `torusPushOffTriple` is weakly admissible: its only nonzero sums of doubly periodic
-domains are the nonzero multiples of `B₁ - B₂`, which have coefficients of both signs. -/
+/-- The triple {name}`torusPushOffTriple` is weakly admissible: its only nonzero sums of doubly
+periodic domains are the nonzero multiples of $`B_1 - B_2`, which have coefficients of both signs.
+-/
 theorem weaklyAdmissible_torusPushOffTriple : torusPushOffTriple.WeaklyAdmissible := by
   rw [weaklyAdmissible_iff, doublyPeriodicDomains_torusPushOffTriple]
   rintro _ ⟨k, rfl⟩ hP
@@ -401,8 +438,8 @@ end Periodic
 
 section MaslovIndex
 
-/-- Sarkar's Maslov index on `torusPushOffTriple`, whose four regions are discs, as a quadratic
-function of the multiplicities. -/
+/-- Sarkar's Maslov index on {name}`torusPushOffTriple`, whose four regions are discs, as a
+quadratic function of the multiplicities. -/
 private theorem maslovIndex_torusPushOffTriple_eq (D : Fin 4 → ℤ) :
     torusPushOffTriple.maslovIndex 1 x w D =
       -1 / 2 + 3 / 4 * (D 1 : ℚ) + 3 / 4 * D 2 + 1 / 2 * D 3 + 1 / 2 * D 1 * D 3 -
@@ -417,8 +454,8 @@ private theorem maslovIndex_torusPushOffTriple_eq (D : Fin 4 → ℤ) :
   norm_num [torusPushOffTriple]
   ring
 
-/-- The Maslov index of a triangle domain of `torusPushOffTriple` with corners `x₀`, `θₐ`, `w₀`
-is `2 n_z(D) - a`, for the Euler characteristic `1` of every region. -/
+/-- The Maslov index of a triangle domain of {name}`torusPushOffTriple` with corners $`x_0`,
+$`\theta_a`, $`w_0` is $`2 n_z(D) - a`, for the Euler characteristic $`1` of every region. -/
 theorem maslovIndex_torusPushOffTriple {a : Fin 2} {D : Fin 4 → ℤ}
     (hD : torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w D) :
     torusPushOffTriple.maslovIndex 1 x w D = 2 * D 0 - (a : ℕ) := by
@@ -428,8 +465,8 @@ theorem maslovIndex_torusPushOffTriple {a : Fin 2} {D : Fin 4 → ℤ}
   rw [maslovIndex_torusPushOffTriple_eq]
   linear_combination (1 / 2 + (D 3 : ℚ) / 2 - ((D 1 : ℚ) + D 2) / 4) * h₁' + h₂'
 
-/-- The triple `torusPushOffTriple` is strongly admissible at every triangle domain: adding a
-multiple of `B₁ - B₂` does not change the Maslov index, and every nonzero multiple has a positive
+/-- The triple {name}`torusPushOffTriple` is strongly admissible at every triangle domain: adding a
+multiple of $`B_1 - B_2` does not change the Maslov index, and every nonzero multiple has a positive
 coefficient. -/
 theorem stronglyAdmissible_torusPushOffTriple {a : Fin 2} {E : Fin 4 → ℤ}
     (hE : torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w E) :
@@ -452,9 +489,9 @@ theorem stronglyAdmissible_torusPushOffTriple {a : Fin 2} {E : Fin 4 → ℤ}
     · exact ⟨1, by simpa using hk⟩
   exact ⟨r, by rw [hμ, zero_div]; exact_mod_cast hr⟩
 
-/-- **The triangle floor of the push-off triple.** The small triangle `Δ` with corner `θ₀` is the
-only nonnegative triangle domain of `torusPushOffTriple` with Maslov index zero: there is none
-with corner `θ₁`. -/
+/-- *The triangle floor of the push-off triple.* The small triangle $`\Delta` with corner
+$`\theta_0` is the only nonnegative triangle domain of {name}`torusPushOffTriple` with Maslov index
+zero: there is none with corner $`\theta_1`. -/
 theorem isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_iff
     (y : torusPushOffTriple.betaGamma.Generator) (D : Fin 4 → ℤ) :
     torusPushOffTriple.IsTriangleDomain x y w D ∧ 0 ≤ D ∧
@@ -486,8 +523,9 @@ theorem isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_i
     · rw [maslovIndex_torusPushOffTriple x w hD]
       simp
 
-/-- For each corner `θₐ` and each value `m` of the Maslov index, `torusPushOffTriple` has only
-finitely many nonnegative triangle domains with corners `x₀`, `θₐ`, `w₀` and Maslov index `m`. -/
+/-- For each corner $`\theta_a` and each value {lean}`m` of the Maslov index,
+{name}`torusPushOffTriple` has only finitely many nonnegative triangle domains with corners $`x_0`,
+$`\theta_a`, $`w_0` and Maslov index {lean}`m`. -/
 theorem finite_setOf_isTriangleDomain_torusPushOffTriple (a : Fin 2) (m : ℚ) :
     {D : Fin 4 → ℤ | torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w D ∧ 0 ≤ D ∧
       torusPushOffTriple.maslovIndex 1 x w D = m}.Finite := by
@@ -510,12 +548,13 @@ end MaslovIndex
 
 section Grading
 
-/-- The basepoint multiplicity of a domain of `torusPushOffTriple` is its multiplicity in `H`. -/
+/-- The basepoint multiplicity of a domain of {name}`torusPushOffTriple` is its multiplicity in
+$`H`. -/
 private theorem sum_basepoint_torusPushOffTriple (D : Fin 4 → ℤ) :
     ∑ z, (D (torusPushOffTriple.basepoint z) : ℚ) = D 0 := by
   simp
 
-/-- The domain `H + Δ + B₂` is a triangle domain with corners `x₀`, `θ₁`, `w₀`. -/
+/-- The domain $`H + \Delta + B_2` is a triangle domain with corners $`x_0`, $`\theta_1`, $`w_0`. -/
 theorem isTriangleDomain_torusPushOffTriple_theta_one :
     torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta 1) w ![1, 1, 0, 1] :=
   (isTriangleDomain_torusPushOffTriple_iff x w 1 _).mpr (by simp)
@@ -524,8 +563,9 @@ variable {grAB : torusPushOffTriple.alphaBeta.Generator → ℚ}
   {grBC : torusPushOffTriple.betaGamma.Generator → ℚ}
   {grAC : torusPushOffTriple.alphaGamma.Generator → ℚ}
 
-/-- The grading shift of a triangle domain of `torusPushOffTriple` with corners `x₀`, `θₐ`, `w₀`
-is `gr(w₀) - gr(x₀) - gr(θₐ) - a`, since its Maslov index is `2 n_z(D) - a`. -/
+/-- The grading shift of a triangle domain of {name}`torusPushOffTriple` with corners $`x_0`,
+$`\theta_a`, $`w_0` is $`gr(w_0) - gr(x_0) - gr(\theta_a) - a`, since its Maslov index is
+$`2 n_z(D) - a`. -/
 theorem gradingShift_torusPushOffTriple {a : Fin 2} {D : Fin 4 → ℤ}
     (hD : torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w D) :
     torusPushOffTriple.gradingShift 1 grAB grBC grAC x (torusPushOffTheta a) w D =
@@ -533,8 +573,9 @@ theorem gradingShift_torusPushOffTriple {a : Fin 2} {D : Fin 4 → ℤ}
   rw [gradingShift_def, maslovIndex_torusPushOffTriple x w hD, sum_basepoint_torusPushOffTriple]
   ring
 
-/-- The Maslov gradings of the diagram `(β, γ)` of `S¹ × S²` in `torusPushOffTriple` are the
-functions with `gr(θ₁) = gr(θ₀) - 1`: the top generator `θ₀` lies one degree above `θ₁`. -/
+/-- The Maslov gradings of the diagram $`(\beta, \gamma)` of $`S^1 \times S^2` in
+{name}`torusPushOffTriple` are the functions with $`gr(\theta_1) = gr(\theta_0) - 1`: the top
+generator $`\theta_0` lies one degree above $`\theta_1`. -/
 @[simp]
 theorem isBetaGammaMaslovGrading_torusPushOffTriple_iff
     {gr : torusPushOffTriple.betaGamma.Generator → ℚ} :
@@ -567,9 +608,10 @@ theorem isBetaGammaMaslovGrading_torusPushOffTriple_iff
       gradingShift_torusPushOffTriple x w hE]
     fin_cases a <;> fin_cases b <;> simp [h]
 
-/-- For every Maslov grading of the diagram `(β, γ)` of `S¹ × S²`, every triangle domain of
-`torusPushOffTriple` with corners `x₀`, `θₐ`, `w₀` has grading shift `gr(w₀) - gr(x₀) - gr(θ₀)`,
-whatever the gradings of the two diagrams of `S³` and whatever `a`. -/
+/-- For every Maslov grading of the diagram $`(\beta, \gamma)` of $`S^1 \times S^2`, every triangle
+domain of {name}`torusPushOffTriple` with corners $`x_0`, $`\theta_a`, $`w_0` has grading shift
+$`gr(w_0) - gr(x_0) - gr(\theta_0)`, whatever the gradings of the two diagrams of $`S^3` and
+whatever {lean}`a`. -/
 theorem IsBetaGammaMaslovGrading.gradingShift_torusPushOffTriple
     (h : torusPushOffTriple.IsBetaGammaMaslovGrading 1 grBC) {a : Fin 2} {D : Fin 4 → ℤ}
     (hD : torusPushOffTriple.IsTriangleDomain x (torusPushOffTheta a) w D) :
@@ -588,8 +630,8 @@ section TriangleMap
 
 open Polynomial
 
-/-- The domains counted by the minus triangle map of `torusPushOffTriple` from `x₀` and `θ₀`: the
-small triangle `Δ` alone. -/
+/-- The domains counted by the minus triangle map of {name}`torusPushOffTriple` from $`x_0` and
+$`\theta_0`: the small triangle $`\Delta` alone. -/
 theorem minusTriangleDomains_torusPushOffTriple_theta_zero :
     torusPushOffTriple.minusTriangleDomains 1 x (torusPushOffTheta 0) w = {Pi.single 1 1} := by
   ext D
@@ -597,7 +639,8 @@ theorem minusTriangleDomains_torusPushOffTriple_theta_zero :
     isTriangleDomain_torusPushOffTriple_and_nonneg_and_maslovIndex_eq_zero_iff]
   simp
 
-/-- No domain is counted by the minus triangle map of `torusPushOffTriple` from `x₀` and `θ₁`. -/
+/-- No domain is counted by the minus triangle map of {name}`torusPushOffTriple` from $`x_0` and
+$`\theta_1`. -/
 theorem minusTriangleDomains_torusPushOffTriple_theta_one :
     torusPushOffTriple.minusTriangleDomains 1 x (torusPushOffTheta 1) w = ∅ := by
   ext D
@@ -606,8 +649,8 @@ theorem minusTriangleDomains_torusPushOffTriple_theta_one :
     torusPushOffTheta_bijective.1.eq_iff]
   simp
 
-/-- The domains counted by the hat triangle map of `torusPushOffTriple` from `x₀` and `θ₀`: the
-small triangle `Δ` alone, which avoids the basepoint. -/
+/-- The domains counted by the hat triangle map of {name}`torusPushOffTriple` from $`x_0` and
+$`\theta_0`: the small triangle $`\Delta` alone, which avoids the basepoint. -/
 theorem hatTriangleDomains_torusPushOffTriple_theta_zero :
     torusPushOffTriple.hatTriangleDomains 1 x (torusPushOffTheta 0) w = {Pi.single 1 1} := by
   rw [hatTriangleDomains_eq_setOf_mem_minusTriangleDomains,
@@ -618,18 +661,19 @@ theorem hatTriangleDomains_torusPushOffTriple_theta_zero :
   rintro rfl _
   simp
 
-/-- No domain is counted by the hat triangle map of `torusPushOffTriple` from `x₀` and `θ₁`. -/
+/-- No domain is counted by the hat triangle map of {name}`torusPushOffTriple` from $`x_0` and
+$`\theta_1`. -/
 theorem hatTriangleDomains_torusPushOffTriple_theta_one :
     torusPushOffTriple.hatTriangleDomains 1 x (torusPushOffTheta 1) w = ∅ :=
   Set.eq_empty_of_subset hatTriangleDomains_subset_minusTriangleDomains
     (minusTriangleDomains_torusPushOffTriple_theta_one x w)
 
-/-- The diagram `(α, γ)` of `torusPushOffTriple` has a single generator, `w₀`. -/
+/-- The diagram $`(\alpha, \gamma)` of {name}`torusPushOffTriple` has a single generator, $`w_0`. -/
 private theorem alphaGamma_generator_eq (w' : torusPushOffTriple.alphaGamma.Generator) : w' = w :=
   HeegaardIntersectionSystem.point_injective _ (Subsingleton.elim _ _)
 
-/-- **The hat triangle map of the push-off triple.** It sends `x₀ ⊗ θ₀` to `w₀`: the small
-triangle `Δ` is the only counted domain. -/
+/-- *The hat triangle map of the push-off triple.* It sends $`x_0 \otimes \theta_0` to $`w_0`: the
+small triangle $`\Delta` is the only counted domain. -/
 theorem hatTriangleMap_torusPushOffTriple_single_theta_zero (a b : ZMod 2) :
     torusPushOffTriple.hatTriangleMap 1 (Finsupp.single x a)
         (Finsupp.single (torusPushOffTheta 0) b) = Finsupp.single w (a * b) := by
@@ -639,7 +683,7 @@ theorem hatTriangleMap_torusPushOffTriple_single_theta_zero (a b : ZMod 2) :
     hatTriangleDomains_torusPushOffTriple_theta_zero]
   simp
 
-/-- The hat triangle map of the push-off triple vanishes on `x₀ ⊗ θ₁`. -/
+/-- The hat triangle map of the push-off triple vanishes on $`x_0 \otimes \theta_1`. -/
 theorem hatTriangleMap_torusPushOffTriple_single_theta_one (a b : ZMod 2) :
     torusPushOffTriple.hatTriangleMap 1 (Finsupp.single x a)
         (Finsupp.single (torusPushOffTheta 1) b) = 0 := by
@@ -649,8 +693,8 @@ theorem hatTriangleMap_torusPushOffTriple_single_theta_one (a b : ZMod 2) :
       (hatTriangleDomains_torusPushOffTriple_theta_one x w')]
   simp
 
-/-- **The minus triangle map of the push-off triple.** It sends `x₀ ⊗ θ₀` to `w₀`: the small
-triangle `Δ`, with multiplicity zero at the basepoint, is the only counted domain. -/
+/-- *The minus triangle map of the push-off triple.* It sends $`x_0 \otimes \theta_0` to $`w_0`: the
+small triangle $`\Delta`, with multiplicity zero at the basepoint, is the only counted domain. -/
 theorem minusTriangleMap_torusPushOffTriple_single_theta_zero (a b : (ZMod 2)[X]) :
     torusPushOffTriple.minusTriangleMap 1 (Finsupp.single x a)
         (Finsupp.single (torusPushOffTheta 0) b) = Finsupp.single w (a * b) := by
@@ -660,7 +704,7 @@ theorem minusTriangleMap_torusPushOffTriple_single_theta_zero (a b : (ZMod 2)[X]
     minusTriangleDomains_torusPushOffTriple_theta_zero]
   simp
 
-/-- The minus triangle map of the push-off triple vanishes on `x₀ ⊗ θ₁`. -/
+/-- The minus triangle map of the push-off triple vanishes on $`x_0 \otimes \theta_1`. -/
 theorem minusTriangleMap_torusPushOffTriple_single_theta_one (a b : (ZMod 2)[X]) :
     torusPushOffTriple.minusTriangleMap 1 (Finsupp.single x a)
         (Finsupp.single (torusPushOffTheta 1) b) = 0 := by
@@ -676,101 +720,103 @@ section SideLabel
 
 /-! ### The regions to either side of the arcs
 
-Along `α` the points are `x₀ = .inl ()` and `w₀ = .inr ()`; along `β` and `γ`, both oriented by
-increasing `y`, they are `x₀`, `θ₀ = .inr 0`, `θ₁ = .inr 1` and `w₀`, `θ₀ = .inl 0`, `θ₁ = .inl 1`.
-The regions `H`, `Δ`, `Δ'`, `B₂` are `0, 1, 2, 3`. -/
+Along $`\alpha` the points are $`x_0 = \operatorname{inl}()` and $`w_0 = \operatorname{inr}()`;
+along $`\beta` and $`\gamma`, both oriented by increasing $`y`, they are $`x_0`,
+$`\theta_0 = \operatorname{inr}(0)`, $`\theta_1 = \operatorname{inr}(1)` and $`w_0`,
+$`\theta_0 = \operatorname{inl}(0)`, $`\theta_1 = \operatorname{inl}(1)`. The regions $`H`,
+$`\Delta`, $`\Delta'`, $`B_2` are $`0, 1, 2, 3`. -/
 
-/-- The `α`-arc from `x₀` to `w₀` has the small triangle `Δ` on its left. -/
+/-- The $`\alpha`-arc from $`x_0` to $`w_0` has the small triangle $`\Delta` on its left. -/
 @[simp]
 theorem torusPushOffTriple_alphaLeft_inl (u : Unit) :
     torusPushOffTriple.alphaLeft (.inl u) = 1 := by
   simp [torusPushOffTriple]
 
-/-- The `α`-arc from `w₀` to `x₀` has the disc `H` on its left. -/
+/-- The $`\alpha`-arc from $`w_0` to $`x_0` has the disc $`H` on its left. -/
 @[simp]
 theorem torusPushOffTriple_alphaLeft_inr (u : Unit) :
     torusPushOffTriple.alphaLeft (.inr u) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `α`-arc from `x₀` to `w₀` has the triangle `Δ'` on its right. -/
+/-- The $`\alpha`-arc from $`x_0` to $`w_0` has the triangle $`\Delta'` on its right. -/
 @[simp]
 theorem torusPushOffTriple_alphaRight_inl (u : Unit) :
     torusPushOffTriple.alphaRight (.inl u) = 2 := by
   simp [torusPushOffTriple]
 
-/-- The `α`-arc from `w₀` to `x₀` has the disc `H` on its right. -/
+/-- The $`\alpha`-arc from $`w_0` to $`x_0` has the disc $`H` on its right. -/
 @[simp]
 theorem torusPushOffTriple_alphaRight_inr (u : Unit) :
     torusPushOffTriple.alphaRight (.inr u) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `x₀` to `θ₀` has the disc `H` on its left. -/
+/-- The $`\beta`-arc from $`x_0` to $`\theta_0` has the disc $`H` on its left. -/
 @[simp]
 theorem torusPushOffTriple_betaLeft_inl (u : Unit) :
     torusPushOffTriple.betaLeft (.inl u) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `θ₀` to `θ₁` has the bigon `B₂` on its left. -/
+/-- The $`\beta`-arc from $`\theta_0` to $`\theta_1` has the bigon $`B_2` on its left. -/
 @[simp]
 theorem torusPushOffTriple_betaLeft_inr_zero :
     torusPushOffTriple.betaLeft (.inr 0) = 3 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `θ₁` to `x₀` has the disc `H` on its left. -/
+/-- The $`\beta`-arc from $`\theta_1` to $`x_0` has the disc $`H` on its left. -/
 @[simp]
 theorem torusPushOffTriple_betaLeft_inr_one :
     torusPushOffTriple.betaLeft (.inr 1) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `x₀` to `θ₀` has the small triangle `Δ` on its right. -/
+/-- The $`\beta`-arc from $`x_0` to $`\theta_0` has the small triangle $`\Delta` on its right. -/
 @[simp]
 theorem torusPushOffTriple_betaRight_inl (u : Unit) :
     torusPushOffTriple.betaRight (.inl u) = 1 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `θ₀` to `θ₁` has the disc `H` on its right. -/
+/-- The $`\beta`-arc from $`\theta_0` to $`\theta_1` has the disc $`H` on its right. -/
 @[simp]
 theorem torusPushOffTriple_betaRight_inr_zero :
     torusPushOffTriple.betaRight (.inr 0) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `β`-arc from `θ₁` to `x₀` has the triangle `Δ'` on its right. -/
+/-- The $`\beta`-arc from $`\theta_1` to $`x_0` has the triangle $`\Delta'` on its right. -/
 @[simp]
 theorem torusPushOffTriple_betaRight_inr_one :
     torusPushOffTriple.betaRight (.inr 1) = 2 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `θ₀` to `θ₁` has the disc `H` on its left. -/
+/-- The $`\gamma`-arc from $`\theta_0` to $`\theta_1` has the disc $`H` on its left. -/
 @[simp]
 theorem torusPushOffTriple_gammaLeft_inl_zero :
     torusPushOffTriple.gammaLeft (.inl 0) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `θ₁` to `w₀` has the triangle `Δ'` on its left. -/
+/-- The $`\gamma`-arc from $`\theta_1` to $`w_0` has the triangle $`\Delta'` on its left. -/
 @[simp]
 theorem torusPushOffTriple_gammaLeft_inl_one :
     torusPushOffTriple.gammaLeft (.inl 1) = 2 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `w₀` to `θ₀` has the small triangle `Δ` on its left. -/
+/-- The $`\gamma`-arc from $`w_0` to $`\theta_0` has the small triangle $`\Delta` on its left. -/
 @[simp]
 theorem torusPushOffTriple_gammaLeft_inr (u : Unit) :
     torusPushOffTriple.gammaLeft (.inr u) = 1 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `θ₀` to `θ₁` has the bigon `B₂` on its right. -/
+/-- The $`\gamma`-arc from $`\theta_0` to $`\theta_1` has the bigon $`B_2` on its right. -/
 @[simp]
 theorem torusPushOffTriple_gammaRight_inl_zero :
     torusPushOffTriple.gammaRight (.inl 0) = 3 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `θ₁` to `w₀` has the disc `H` on its right. -/
+/-- The $`\gamma`-arc from $`\theta_1` to $`w_0` has the disc $`H` on its right. -/
 @[simp]
 theorem torusPushOffTriple_gammaRight_inl_one :
     torusPushOffTriple.gammaRight (.inl 1) = 0 := by
   simp [torusPushOffTriple]
 
-/-- The `γ`-arc from `w₀` to `θ₀` has the disc `H` on its right. -/
+/-- The $`\gamma`-arc from $`w_0` to $`\theta_0` has the disc $`H` on its right. -/
 @[simp]
 theorem torusPushOffTriple_gammaRight_inr (u : Unit) :
     torusPushOffTriple.gammaRight (.inr u) = 0 := by

@@ -8,90 +8,100 @@ module
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Matched
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Reverse
 import TauCeti.Order.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong boundary monotonicity of sequences of Reeb chords
 
 The holomorphic curves counted by the bordered invariants of Lipshitz, Ozsváth and Thurston leave
-the Heegaard surface at its boundary along a sequence `ρs = (ρ₁, …, ρₙ)` of sets of Reeb chords of
-the pointed matched circle `Z`, the chords of each `ρᵢ` sitting at one height. Starting from the
-set `s = o(x)` of `α`-arcs occupied by the generator `x`, each set `ρᵢ` of chords moves the
-occupied arcs: it leaves the arcs `M(ρᵢ⁻)` at which its chords start and enters the arcs
-`M(ρᵢ⁺)` at which they end, giving the occupancy `(s \ M(ρᵢ⁻)) ∪ M(ρᵢ⁺)`
-(`TauCeti.StrandsAlgebra.chordOccupancy`). The pair `(s, ρs)` is *strongly boundary monotone*
-(`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone`) when at each step the chords of `ρᵢ` start
-at distinct occupied arcs and end at distinct arcs which are not occupied after they have left
-(`TauCeti.StrandsAlgebra.IsBoundaryMonotoneStep`). This is the condition on the boundary
-behaviour of the curves that the counts defining the type `A` module `CFA` and the type `D`
-structure `CFD` impose, and the compatibility of a domain with a sequence of Reeb chords includes
-it.
+the Heegaard surface at its boundary along a sequence $`\rho s = (\rho_1, \ldots, \rho_n)` of sets
+of Reeb chords of the pointed matched circle $`Z`, the chords of each $`\rho_i` sitting at one
+height. Starting from the set $`s = o(x)` of $`\alpha`-arcs occupied by the generator $`x`, each set
+$`\rho_i` of chords moves the occupied arcs: it leaves the arcs $`M(\rho_i^-)` at which its chords
+start and enters the arcs $`M(\rho_i^+)` at which they end, giving the occupancy
+$`(s \setminus M(\rho_i^-)) \cup M(\rho_i^+)` ({forward}`TauCeti.StrandsAlgebra.chordOccupancy`).
+The pair $`(s, \rho s)` is _strongly boundary monotone_
+({forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone`) when at each step the chords of
+$`\rho_i` start at distinct occupied arcs and end at distinct arcs which are not occupied after they
+have left ({forward}`TauCeti.StrandsAlgebra.IsBoundaryMonotoneStep`). This is the condition on the
+boundary behaviour of the curves that the counts defining the type $`A` module $`\mathit{CFA}` and
+the type $`D` structure $`\mathit{CFD}` impose, and the compatibility of a domain with a sequence of
+Reeb chords includes it.
 
-Here `Z` is recorded by a matching `M : α → β` of its points by the arcs ending there, as in the
-matched subalgebra `TauCeti.StrandsAlgebra.matchedSubalgebra R M`, and a set of Reeb chords by a
-strand diagram without horizontal strands, a chord from `i` up to `j` being a strand from `i` to
-`j`.
+Here $`Z` is recorded by a matching $`M : \alpha \to \beta` of its points by the arcs ending there,
+as in the matched subalgebra
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Matched.Basic")}`TauCeti.StrandsAlgebra.matchedSubalgebra`
+of $`M` over $`R`, and a set of Reeb chords by a strand diagram without horizontal strands, a chord
+from $`i` up to $`j` being a strand from $`i` to $`j`.
 
-* **The algebra element of a set of chords.** The element `a(ρ)` of the algebra `A(Z)`
-  (`TauCeti.StrandsAlgebra.chordElement`) is the sum of the generators `a(ρ, h)` over the sets
-  `h` of arcs avoiding the ends of the chords, when no two chords start or end at matched points,
-  and zero otherwise. Multiplying it on the left by the idempotent `I(s)` selects one generator:
-  `I(s) a(ρ) = a(ρ, s \ M(ρ⁻))` when `M(ρ⁻) ⊆ s` and `M(ρ⁺)` avoids `s \ M(ρ⁻)`, and
-  `I(s) a(ρ) = 0` otherwise (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement`). So for a
-  set `s` of pairs of the matching, `I(s) a(ρ) ≠ 0` exactly when `ρ` is a boundary monotone step
-  from `s`
-  (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep`),
-  and its right idempotent is `I(o(s, ρ))`
-  (`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy`).
-* **Strong boundary monotonicity and the idempotents.** A pair `(s, ρs)` is strongly boundary
-  monotone exactly when each `I(o(s, ρ₁, …, ρᵢ)) a(ρᵢ₊₁)` is nonzero
-  (`TauCeti.StrandsAlgebra.isStronglyBoundaryMonotone_iff`). Lipshitz, Ozsváth and Thurston
-  phrase this as the nonvanishing of `I(s) ⊗ a(ρ₁) ⊗ ⋯ ⊗ a(ρₙ)` in the tensor product over the
-  idempotents, whose consecutive factors meet through these idempotents. This is why the operations
-  `m(x, a(ρ₁), …, a(ρₙ))` of `CFA` only need to be defined for strongly boundary monotone
-  pairs `(o(x), ρs)`. Along a strongly boundary monotone sequence the occupancy keeps its
-  number of arcs (`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.card_chordsOccupancy`).
-* **The type `D` side.** The type `D` structure of a diagram lives over the algebra `A(-Z)` of
-  the reversed circle, read here on the order dual `αᵒᵈ` with the matching `M ∘ ofDual`; a chord
-  `ρ` of `Z` is the chord `-ρ = ρ.reverse` of `-Z`, which starts where `ρ` ends
-  (`TauCeti.StrandsAlgebra.chordOccupancy_reverse`). From disjoint sets `s` and `t`, as `s = o(x)`
-  and the set `t = o(x)ᶜ` of the type `D` idempotent, chords starting at distinct pairs of `s` and
-  ending at distinct pairs of `t` are boundary monotone steps on both sides
-  (`TauCeti.StrandsAlgebra.isBoundaryMonotoneStep_and_reverse_of_image_subset`). If `(s, ρs)` and
-  `(t, -ρs)` are strongly boundary monotone, then no chord of a set `ρᵢ` ends at a pair where a
-  chord of `ρᵢ` starts
-  (`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.disjoint_image_source_image_target`), and
-  the two occupancies stay disjoint along the sequence, so they stay complementary when `t = sᶜ`
-  (`TauCeti.StrandsAlgebra.chordOccupancy_reverse_compl` for one set of chords,
-  `TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.chordsOccupancy_map_reverse_compl`).
+* *The algebra element of a set of chords.* The element $`a(\rho)` of the algebra $`A(Z)`
+  ({forward}`TauCeti.StrandsAlgebra.chordElement`) is the sum of the generators $`a(\rho, h)` over
+  the sets $`h` of arcs avoiding the ends of the chords, when no two chords start or end at matched
+  points, and zero otherwise. Multiplying it on the left by the idempotent $`I(s)` selects one
+  generator: $`I(s) a(\rho) = a(\rho, s \setminus M(\rho^-))` when $`M(\rho^-) \subseteq s` and
+  $`M(\rho^+)` avoids $`s \setminus M(\rho^-)`, and $`I(s) a(\rho) = 0` otherwise
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement`). So for a set $`s` of pairs of
+  the matching, $`I(s) a(\rho) \ne 0` exactly when $`\rho` is a boundary monotone step from $`s`
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep`),
+  and its right idempotent is $`I(o(s, \rho))`
+  ({forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy`).
+* *Strong boundary monotonicity and the idempotents.* A pair $`(s, \rho s)` is strongly boundary
+  monotone exactly when each $`I(o(s, \rho_1, \ldots, \rho_i)) a(\rho_{i+1})` is nonzero
+  ({forward}`TauCeti.StrandsAlgebra.isStronglyBoundaryMonotone_iff`). Lipshitz, Ozsváth and Thurston
+  phrase this as the nonvanishing of $`I(s) \otimes a(\rho_1) \otimes \cdots \otimes a(\rho_n)` in
+  the tensor product over the idempotents, whose consecutive factors meet through these idempotents.
+  This is why the operations $`m(x, a(\rho_1), \ldots, a(\rho_n))` of $`\mathit{CFA}` only need to
+  be defined for strongly boundary monotone pairs $`(o(x), \rho s)`. Along a strongly boundary
+  monotone sequence the occupancy keeps its number of arcs
+  ({forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.card_chordsOccupancy`).
+* *The type $`D` side.* The type $`D` structure of a diagram lives over the algebra $`A(-Z)` of the
+  reversed circle, read here on the order dual $`\alpha^{od}` with the matching
+  $`M \circ \operatorname{ofDual}`; a chord $`\rho` of $`Z` is the chord
+  $`-\rho = \operatorname{reverse}(\rho)` of $`-Z`, which starts where $`\rho` ends
+  ({forward}`TauCeti.StrandsAlgebra.chordOccupancy_reverse`). From disjoint sets $`s` and $`t`, as
+  $`s = o(x)` and the set $`t = o(x)^c` of the type $`D` idempotent, chords starting at distinct
+  pairs of $`s` and ending at distinct pairs of $`t` are boundary monotone steps on both sides
+  ({forward}`TauCeti.StrandsAlgebra.isBoundaryMonotoneStep_and_reverse_of_image_subset`). If
+  $`(s, \rho s)` and $`(t, -\rho s)` are strongly boundary monotone, then no chord of a set
+  $`\rho_i` ends at a pair where a chord of $`\rho_i` starts
+  ({forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.disjoint_image_source_image_target`),
+  and the two occupancies stay disjoint along the sequence, so they stay complementary when
+  $`t = s^c` ({forward}`TauCeti.StrandsAlgebra.chordOccupancy_reverse_compl` for one set of chords,
+  {forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.chordsOccupancy_map_reverse_compl`).
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.chordElement`: the algebra element `a(ρ)` of a set of Reeb chords.
-* `TauCeti.StrandsAlgebra.chordOccupancy`, `TauCeti.StrandsAlgebra.chordsOccupancy`: the
-  occupancies `o(s, ρ)` and `o(s, ρs)`.
-* `TauCeti.StrandsAlgebra.IsBoundaryMonotoneStep`,
-  `TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone`: strong boundary monotonicity.
+* {forward}`TauCeti.StrandsAlgebra.chordElement`: the algebra element $`a(\rho)` of a set of Reeb
+  chords.
+* {forward}`TauCeti.StrandsAlgebra.chordOccupancy`,
+  {forward}`TauCeti.StrandsAlgebra.chordsOccupancy`: the occupancies $`o(s, \rho)` and
+  $`o(s, \rho s)`.
+* {forward}`TauCeti.StrandsAlgebra.IsBoundaryMonotoneStep`,
+  {forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone`: strong boundary monotonicity.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.chordElement_mem_gradedPart`: `a(ρ)` has the grading of `ρ`.
-* `TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement`,
-  `TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep`:
-  `I(s) a(ρ)`, and when it is nonzero.
-* `TauCeti.StrandsAlgebra.isStronglyBoundaryMonotone_iff`: strong boundary monotonicity in terms
-  of the idempotents.
-* `TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.disjoint_image_source_image_target`: the
-  chords of a sequence monotone on both sides do not end where they start.
-* `TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.chordsOccupancy_map_reverse_compl`: the
-  occupancies on the two sides stay complementary.
+* {forward}`TauCeti.StrandsAlgebra.chordElement_mem_gradedPart`: $`a(\rho)` has the grading of
+  $`\rho`.
+* {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement`,
+  {forward}`TauCeti.StrandsAlgebra.matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep`:
+  $`I(s) a(\rho)`, and when it is nonzero.
+* {forward}`TauCeti.StrandsAlgebra.isStronglyBoundaryMonotone_iff`: strong boundary monotonicity in
+  terms of the idempotents.
+* {forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.disjoint_image_source_image_target`:
+  the chords of a sequence monotone on both sides do not end where they start.
+* {forward}`TauCeti.StrandsAlgebra.IsStronglyBoundaryMonotone.chordsOccupancy_map_reverse_compl`:
+  the occupancies on the two sides stay complementary.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687):
-  Definitions 3.8 and 3.23 (the elements `a₀(ρ)` and `a(ρ)`), Definition 5.52 (strong boundary
-  monotonicity), Lemmas 6.8 and 6.9 (sequences monotone for `Z` and for `-Z`), and Lemma 7.2
-  (strong boundary monotonicity and the tensor products over the idempotents).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math. Soc.
+  *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687): Definitions 3.8 and
+  3.23 (the elements $`a_0(\rho)` and $`a(\rho)`), Definition 5.52 (strong boundary monotonicity),
+  Lemmas 6.8 and 6.9 (sequences monotone for $`Z` and for $`-Z`), and Lemma 7.2 (strong boundary
+  monotonicity and the tensor products over the idempotents).
 -/
 
 public section
@@ -116,14 +126,14 @@ variable [Fintype β] {M : α → β} {ρ : StrandDiagram α}
 
 variable (R M) in
 open scoped Classical in
-/-- **The algebra element `a(ρ)` of a set of Reeb chords**, recorded as a strand diagram `ρ`. When
-`ρ` has no horizontal strands and no two of its chords start, or end, at matched points
-(`IsMatchedGenerator M ρ ∅`), it is the sum of the generators `a(ρ, h)` over the sets `h` of pairs
-avoiding the pairs at the ends of the chords: the sum of all ways of completing `ρ` by horizontal
-strands at one point of each of some pairs. Otherwise it is zero. This agrees with the projection
-`1 a₀(ρ) 1` by which Lipshitz, Ozsváth and Thurston define `a(ρ)`, where `a₀(ρ)` adds horizontal
-strands at arbitrary points avoiding the ends of the chords and `1` is the sum of the idempotents
-`I(s)`. -/
+/-- *The algebra element $`a(\rho)` of a set of Reeb chords*, recorded as a strand diagram
+{lean}`ρ`. When {lean}`ρ` has no horizontal strands and no two of its chords start, or end, at
+matched points ({lean}`IsMatchedGenerator M ρ ∅`), it is the sum of the generators $`a(\rho, h)`
+over the sets $`h` of pairs avoiding the pairs at the ends of the chords: the sum of all ways of
+completing {lean}`ρ` by horizontal strands at one point of each of some pairs. Otherwise it is zero.
+This agrees with the projection $`1 a_0(\rho) 1` by which Lipshitz, Ozsváth and Thurston define
+$`a(\rho)`, where $`a_0(\rho)` adds horizontal strands at arbitrary points avoiding the ends of the
+chords and $`1` is the sum of the idempotents $`I(s)`. -/
 def chordElement (ρ : StrandDiagram α) : StrandsAlgebra R α :=
   if IsMatchedGenerator M ρ ∅ then
     ∑ h with Disjoint (ρ.source.image M ∪ ρ.target.image M) h, horizontalCompletion M ρ h
@@ -140,7 +150,7 @@ theorem chordElement_of_not_isMatchedGenerator (hρ : ¬IsMatchedGenerator M ρ 
   classical
   simp only [chordElement, hρ, ↓reduceIte]
 
-/-- `a(ρ)` lies in the algebra of the matching. -/
+/-- $`a(\rho)` lies in the algebra of the matching. -/
 theorem chordElement_mem_matchedAlgebra (ρ : StrandDiagram α) :
     chordElement R M ρ ∈ matchedAlgebra R M := by
   by_cases hρ : IsMatchedGenerator M ρ ∅
@@ -150,8 +160,8 @@ theorem chordElement_mem_matchedAlgebra (ρ : StrandDiagram α) :
   · rw [chordElement_of_not_isMatchedGenerator hρ]
     exact zero_mem _
 
-/-- **`a(ρ)` has the grading of `ρ`**: each of its summands is `ρ` completed by horizontal strands
-at pairs avoiding the ends of the chords, which does not change the grading. -/
+/-- *$`a(\rho)` has the grading of {lean}`ρ`*: each of its summands is {lean}`ρ` completed by
+horizontal strands at pairs avoiding the ends of the chords, which does not change the grading. -/
 theorem chordElement_mem_gradedPart (ρ : StrandDiagram α) :
     chordElement R M ρ ∈ gradedPart R ρ.grading := by
   by_cases hρ : IsMatchedGenerator M ρ ∅
@@ -162,9 +172,9 @@ theorem chordElement_mem_gradedPart (ρ : StrandDiagram α) :
   · rw [chordElement_of_not_isMatchedGenerator hρ]
     exact zero_mem _
 
-/-- **The idempotent `I(s)` selects one generator of `a(ρ)`.** The product `I(s) a(ρ)` is the
-generator `a(ρ, s \ M(ρ⁻))` when the chords start at pairs of `s` and end at pairs outside
-`s \ M(ρ⁻)`, and zero otherwise. -/
+/-- *The idempotent $`I(s)` selects one generator of $`a(\rho)`.* The product $`I(s) a(\rho)` is the
+generator $`a(\rho, s \setminus M(\rho^-))` when the chords start at pairs of {lean}`s` and end at
+pairs outside $`s \setminus M(\rho^-)`, and zero otherwise. -/
 theorem matchedIdem_mul_chordElement (hρ : IsMatchedGenerator M ρ ∅) (s : Finset β) :
     matchedIdem R M s * chordElement R M ρ =
       if ρ.source.image M ⊆ s ∧ Disjoint (ρ.target.image M) (s \ ρ.source.image M) then
@@ -189,9 +199,9 @@ theorem matchedIdem_mul_chordElement (hρ : IsMatchedGenerator M ρ ∅) (s : Fi
     simp only [hA, true_and, sum_ite_eq, hmem]
   · simp [hA]
 
-/-- **When `I(s) a(ρ)` is nonzero.** For a set `s` of pairs of the matching, `I(s) a(ρ) ≠ 0`
-exactly when the chords start at pairs of `s` and end at pairs which are not in `s` once the
-starting pairs are removed. -/
+/-- *When $`I(s) a(\rho)` is nonzero.* For a set {lean}`s` of pairs of the matching,
+$`I(s) a(\rho) \ne 0` exactly when the chords start at pairs of {lean}`s` and end at pairs which are
+not in {lean}`s` once the starting pairs are removed. -/
 theorem matchedIdem_mul_chordElement_ne_zero_iff [Nontrivial R] (hρ : IsMatchedGenerator M ρ ∅)
     {s : Finset β} (hs : (s : Set β) ⊆ Set.range M) :
     matchedIdem R M s * chordElement R M ρ ≠ 0 ↔
@@ -212,9 +222,9 @@ section Monotone
 
 variable (M : α → β)
 
-/-- The occupancy `o(s, ρ) = (s \ M(ρ⁻)) ∪ M(ρ⁺)` after a set `ρ` of Reeb chords, starting from
-the set `s` of occupied pairs: the chords leave the pairs at which they start and enter those at
-which they end. -/
+/-- The occupancy $`o(s, \rho) = (s \setminus M(\rho^-)) \cup M(\rho^+)` after a set {lean}`ρ` of
+Reeb chords, starting from the set {lean}`s` of occupied pairs: the chords leave the pairs at which
+they start and enter those at which they end. -/
 def chordOccupancy (s : Finset β) (ρ : StrandDiagram α) : Finset β :=
   (s \ ρ.source.image M) ∪ ρ.target.image M
 
@@ -222,15 +232,15 @@ theorem chordOccupancy_def (s : Finset β) (ρ : StrandDiagram α) :
     chordOccupancy M s ρ = (s \ ρ.source.image M) ∪ ρ.target.image M :=
   (rfl)
 
-/-- A pair is occupied after `ρ` when it was occupied and no chord starts there, or a chord ends
-there. -/
+/-- A pair is occupied after {lean}`ρ` when it was occupied and no chord starts there, or a chord
+ends there. -/
 @[simp]
 theorem mem_chordOccupancy {s : Finset β} {ρ : StrandDiagram α} {b : β} :
     b ∈ chordOccupancy M s ρ ↔ (b ∈ s ∧ b ∉ ρ.source.image M) ∨ b ∈ ρ.target.image M := by
   rw [chordOccupancy_def, mem_union, mem_sdiff]
 
-/-- The occupancy `o(s, ρs)` after a sequence `ρs = (ρ₁, …, ρₙ)` of sets of Reeb chords: the
-occupancy after each set in turn. -/
+/-- The occupancy $`o(s, \rho s)` after a sequence $`\rho s = (\rho_1, \ldots, \rho_n)` of sets of
+Reeb chords: the occupancy after each set in turn. -/
 def chordsOccupancy (s : Finset β) (ρs : List (StrandDiagram α)) : Finset β :=
   ρs.foldl (chordOccupancy M) s
 
@@ -248,21 +258,22 @@ theorem chordsOccupancy_append (s : Finset β) (ρs σs : List (StrandDiagram α
     chordsOccupancy M s (ρs ++ σs) = chordsOccupancy M (chordsOccupancy M s ρs) σs :=
   List.foldl_append ..
 
-/-- One step of strong boundary monotonicity: the chords of `ρ` start at distinct pairs, all of
-them occupied in `s`, and end at distinct pairs, none of them occupied once the starting pairs are
-vacated. -/
+/-- One step of strong boundary monotonicity: the chords of {lean}`ρ` start at distinct pairs, all
+of them occupied in {lean}`s`, and end at distinct pairs, none of them occupied once the starting
+pairs are vacated. -/
 structure IsBoundaryMonotoneStep (s : Finset β) (ρ : StrandDiagram α) : Prop where
   injOn_source : Set.InjOn M ρ.source
   injOn_target : Set.InjOn M ρ.target
   image_source_subset : ρ.source.image M ⊆ s
   disjoint_image_target : Disjoint (ρ.target.image M) (s \ ρ.source.image M)
 
-/-- **Strong boundary monotonicity** of a pair `(s, ρs)` of a set `s` of occupied pairs and a
-sequence `ρs = (ρ₁, …, ρₙ)` of sets of Reeb chords: each `ρᵢ` is a boundary monotone step from
-the occupancy `o(s, ρ₁, …, ρᵢ₋₁)`. Lipshitz, Ozsváth and Thurston record occupancies as multisets
-and ask that none of them repeats a pair; here they are sets, and the injectivity and disjointness
-conditions of each step say that no pair is ever occupied twice. Empty sets of chords, which do not
-occur in the counts, are boundary monotone steps that change nothing. -/
+/-- *Strong boundary monotonicity* of a pair $`(s, \rho s)` of a set $`s` of occupied pairs and a
+sequence $`\rho s = (\rho_1, \ldots, \rho_n)` of sets of Reeb chords: each $`\rho_i` is a boundary
+monotone step from the occupancy $`o(s, \rho_1, \ldots, \rho_{i-1})`. Lipshitz, Ozsváth and Thurston
+record occupancies as multisets and ask that none of them repeats a pair; here they are sets, and
+the injectivity and disjointness conditions of each step say that no pair is ever occupied twice.
+Empty sets of chords, which do not occur in the counts, are boundary monotone steps that change
+nothing. -/
 def IsStronglyBoundaryMonotone : Finset β → List (StrandDiagram α) → Prop
   | _, [] => True
   | s, ρ :: ρs =>
@@ -335,9 +346,9 @@ section Idempotents
 
 variable [Fintype β] {M : α → β}
 
-/-- **One step of strong boundary monotonicity is a nonzero product with an idempotent.** For a
-set `ρ` of Reeb chords and a set `s` of pairs of the matching, `I(s) a(ρ) ≠ 0` exactly when `ρ` is
-a boundary monotone step from `s`. -/
+/-- *One step of strong boundary monotonicity is a nonzero product with an idempotent.* For a set
+{lean}`ρ` of Reeb chords and a set {lean}`s` of pairs of the matching, $`I(s) a(\rho) \ne 0` exactly
+when {lean}`ρ` is a boundary monotone step from {lean}`s`. -/
 theorem matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep [Nontrivial R]
     {ρ : StrandDiagram α} (hρ : ∀ i, i ∉ ρ i) {s : Finset β} (hs : (s : Set β) ⊆ Set.range M) :
     matchedIdem R M s * chordElement R M ρ ≠ 0 ↔ IsBoundaryMonotoneStep M s ρ := by
@@ -349,8 +360,8 @@ theorem matchedIdem_mul_chordElement_ne_zero_iff_isBoundaryMonotoneStep [Nontriv
     exact iff_of_false (fun h ↦ h rfl) fun h ↦
       hg ((isMatchedGenerator_empty_iff hρ).2 ⟨h.injOn_source, h.injOn_target⟩)
 
-/-- **The right idempotent of `I(s) a(ρ)`** is that of the occupancy `o(s, ρ)`. When `(ρ, ∅)`
-does not index a generator both sides are zero. -/
+/-- *The right idempotent of $`I(s) a(\rho)`* is that of the occupancy $`o(s, \rho)`. When
+$`(\rho, \emptyset)` does not index a generator both sides are zero. -/
 theorem matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy (ρ : StrandDiagram α)
     (s : Finset β) :
     matchedIdem R M s * chordElement R M ρ * matchedIdem R M (chordOccupancy M s ρ) =
@@ -364,12 +375,14 @@ theorem matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy (ρ : Strand
     · exact zero_mul _
   · simp [chordElement_of_not_isMatchedGenerator hρ]
 
-/-- **Strong boundary monotonicity in terms of the idempotents.** For a set `s` of pairs of the
-matching and a sequence `ρs = (ρ₁, …, ρₙ)` of sets of Reeb chords, `(s, ρs)` is strongly boundary
-monotone exactly when every product `I(o(s, ρ₁, …, ρᵢ)) a(ρᵢ₊₁)` is nonzero. Since the right
-idempotent of a nonzero `I(o(s, ρ₁, …, ρᵢ)) a(ρᵢ₊₁)` is `I(o(s, ρ₁, …, ρᵢ₊₁))`
-(`matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy`), this says that
-`I(s) ⊗ a(ρ₁) ⊗ ⋯ ⊗ a(ρₙ)` is nonzero in the tensor product over the idempotents. -/
+/-- *Strong boundary monotonicity in terms of the idempotents.* For a set {lean}`s` of pairs of the
+matching and a sequence $`\rho s = (\rho_1, \ldots, \rho_n)` of sets of Reeb chords, {lean}`(s, ρs)`
+is strongly boundary monotone exactly when every product
+$`I(o(s, \rho_1, \ldots, \rho_i)) a(\rho_{i+1})` is nonzero. Since the right idempotent of a nonzero
+$`I(o(s, \rho_1, \ldots, \rho_i)) a(\rho_{i+1})` is $`I(o(s, \rho_1, \ldots, \rho_{i+1}))`
+({name}`matchedIdem_mul_chordElement_mul_matchedIdem_chordOccupancy`), this says that
+$`I(s) \otimes a(\rho_1) \otimes \cdots \otimes a(\rho_n)` is nonzero in the tensor product over the
+idempotents. -/
 theorem isStronglyBoundaryMonotone_iff [Nontrivial R] {ρs : List (StrandDiagram α)}
     (hρs : ∀ ρ ∈ ρs, ∀ i, i ∉ ρ i) {s : Finset β} (hs : (s : Set β) ⊆ Set.range M) :
     IsStronglyBoundaryMonotone M s ρs ↔ ∀ (i : ℕ) (hi : i < ρs.length),
@@ -394,45 +407,47 @@ theorem isStronglyBoundaryMonotone_iff [Nontrivial R] {ρs : List (StrandDiagram
 
 end Idempotents
 
-/-! ### Sequences monotone for `Z` and for `-Z` -/
+/-! ### Sequences monotone for $`Z` and for $`-Z` -/
 
 section Reverse
 
 variable {M : α → β}
 
-/-- The chord `-ρ` of the reversed circle starts at the pairs where `ρ` ends. -/
+/-- The chord $`-\rho` of the reversed circle starts at the pairs where {lean}`ρ` ends. -/
 theorem image_source_reverse (ρ : StrandDiagram α) :
     ρ.reverse.source.image (M ∘ ofDual) = ρ.target.image M := by
   simp [map_eq_image, image_image, Function.comp_def]
 
-/-- The chord `-ρ` of the reversed circle ends at the pairs where `ρ` starts. -/
+/-- The chord $`-\rho` of the reversed circle ends at the pairs where {lean}`ρ` starts. -/
 theorem image_target_reverse (ρ : StrandDiagram α) :
     ρ.reverse.target.image (M ∘ ofDual) = ρ.source.image M := by
   simp [map_eq_image, image_image, Function.comp_def]
 
 omit [DecidableEq β] in
-/-- The chords of `-ρ` start at distinct pairs exactly when those of `ρ` end at distinct pairs. -/
+/-- The chords of $`-\rho` start at distinct pairs exactly when those of {lean}`ρ` end at distinct
+pairs. -/
 theorem injOn_source_reverse (ρ : StrandDiagram α) :
     Set.InjOn (M ∘ ofDual) ρ.reverse.source ↔ Set.InjOn M ρ.target := by
   rw [source_reverse, coe_map, ← toDual.toEmbedding.injective.injOn.comp_iff]
   simp [Function.comp_def]
 
 omit [DecidableEq β] in
-/-- The chords of `-ρ` end at distinct pairs exactly when those of `ρ` start at distinct pairs. -/
+/-- The chords of $`-\rho` end at distinct pairs exactly when those of {lean}`ρ` start at distinct
+pairs. -/
 theorem injOn_target_reverse (ρ : StrandDiagram α) :
     Set.InjOn (M ∘ ofDual) ρ.reverse.target ↔ Set.InjOn M ρ.source := by
   rw [target_reverse, coe_map, ← toDual.toEmbedding.injective.injOn.comp_iff]
   simp [Function.comp_def]
 
-/-- The occupancy after the reversed chords `-ρ` vacates the pairs where `ρ` ends and enters those
-where it starts. -/
+/-- The occupancy after the reversed chords $`-\rho` vacates the pairs where {lean}`ρ` ends and
+enters those where it starts. -/
 theorem chordOccupancy_reverse (t : Finset β) (ρ : StrandDiagram α) :
     chordOccupancy (M ∘ ofDual) t ρ.reverse = (t \ ρ.target.image M) ∪ ρ.source.image M := by
   rw [chordOccupancy_def, image_source_reverse, image_target_reverse]
 
-/-- **The boundary monotone steps of `-ρ`.** The reversed chords `-ρ` form a boundary monotone step
-from `t` exactly when the chords of `ρ` end at distinct pairs of `t`, start at distinct pairs, and
-start at pairs outside `t` once the end pairs are vacated. -/
+/-- *The boundary monotone steps of $`-\rho`.* The reversed chords $`-\rho` form a boundary monotone
+step from {lean}`t` exactly when the chords of {lean}`ρ` end at distinct pairs of {lean}`t`, start
+at distinct pairs, and start at pairs outside {lean}`t` once the end pairs are vacated. -/
 theorem isBoundaryMonotoneStep_reverse_iff {t : Finset β} {ρ : StrandDiagram α} :
     IsBoundaryMonotoneStep (M ∘ ofDual) t ρ.reverse ↔
       Set.InjOn M ρ.target ∧ Set.InjOn M ρ.source ∧ ρ.target.image M ⊆ t ∧
@@ -440,12 +455,12 @@ theorem isBoundaryMonotoneStep_reverse_iff {t : Finset β} {ρ : StrandDiagram �
   rw [isBoundaryMonotoneStep_iff, injOn_source_reverse, injOn_target_reverse,
     image_source_reverse, image_target_reverse]
 
-/-- **Starting at occupied pairs on both sides is enough.** If the chords of `ρ` start at distinct
-pairs of `s`, end at distinct pairs of `t`, and `s` and `t` are disjoint, then `ρ` is a boundary
-monotone step from `s` and `-ρ` one from `t`: the pairs at which `ρ` ends lie in `t`, so they
-avoid `s`, and symmetrically. This is the inductive step of the statement that a sequence
-satisfying the starting conditions for `Z` and for `-Z` from complementary sets is strongly
-boundary monotone on both sides. -/
+/-- *Starting at occupied pairs on both sides is enough.* If the chords of {lean}`ρ` start at
+distinct pairs of {lean}`s`, end at distinct pairs of {lean}`t`, and {lean}`s` and {lean}`t` are
+disjoint, then {lean}`ρ` is a boundary monotone step from {lean}`s` and $`-\rho` one from {lean}`t`:
+the pairs at which {lean}`ρ` ends lie in {lean}`t`, so they avoid {lean}`s`, and symmetrically. This
+is the inductive step of the statement that a sequence satisfying the starting conditions for $`Z`
+and for $`-Z` from complementary sets is strongly boundary monotone on both sides. -/
 theorem isBoundaryMonotoneStep_and_reverse_of_image_subset {s t : Finset β} {ρ : StrandDiagram α}
     (hst : Disjoint s t) (hs : Set.InjOn M ρ.source) (ht : Set.InjOn M ρ.target)
     (hA : ρ.source.image M ⊆ s) (hB : ρ.target.image M ⊆ t) :
@@ -454,9 +469,9 @@ theorem isBoundaryMonotoneStep_and_reverse_of_image_subset {s t : Finset β} {ρ
     isBoundaryMonotoneStep_reverse_iff.2 ⟨ht, hs, hB,
       disjoint_of_subset_left hA (disjoint_of_subset_right sdiff_subset hst)⟩⟩
 
-/-- The pairs at the two ends of the chords of `ρ` are disjoint when `ρ` is a boundary monotone
-step from `s` and `-ρ` one from a set `t` disjoint from `s`, and the two occupancies after them
-are again disjoint. -/
+/-- The pairs at the two ends of the chords of {lean}`ρ` are disjoint when {lean}`ρ` is a boundary
+monotone step from {lean}`s` and $`-\rho` one from a set {lean}`t` disjoint from {lean}`s`, and the
+two occupancies after them are again disjoint. -/
 theorem IsBoundaryMonotoneStep.disjoint_of_reverse {s t : Finset β} {ρ : StrandDiagram α}
     (hρ : IsBoundaryMonotoneStep M s ρ)
     (hρ' : IsBoundaryMonotoneStep (M ∘ ofDual) t ρ.reverse) (hst : Disjoint s t) :
@@ -472,9 +487,9 @@ theorem IsBoundaryMonotoneStep.disjoint_of_reverse {s t : Finset β} {ρ : Stran
     disjoint_union_right.2 ⟨disjoint_sdiff_self_right, disjoint_comm.1 hAB⟩⟩
   exact disjoint_of_subset_left sdiff_subset (disjoint_of_subset_right sdiff_subset hst)
 
-/-- **The reversed chords vacate the complement.** When no chord of `ρ` ends at a pair where a
-chord of `ρ` starts, the occupancy after `-ρ` from the complement `sᶜ` is the complement of the
-occupancy after `ρ` from `s`. -/
+/-- *The reversed chords vacate the complement.* When no chord of {lean}`ρ` ends at a pair where a
+chord of {lean}`ρ` starts, the occupancy after $`-\rho` from the complement $`s^c` is the complement
+of the occupancy after {lean}`ρ` from {lean}`s`. -/
 theorem chordOccupancy_reverse_compl [Fintype β] {ρ : StrandDiagram α}
     (hAB : Disjoint (ρ.source.image M) (ρ.target.image M)) (s : Finset β) :
     chordOccupancy (M ∘ ofDual) sᶜ ρ.reverse = (chordOccupancy M s ρ)ᶜ := by
@@ -483,10 +498,12 @@ theorem chordOccupancy_reverse_compl [Fintype β] {ρ : StrandDiagram α}
   simp only [chordOccupancy_reverse, mem_union, mem_sdiff, mem_compl, mem_chordOccupancy]
   tauto
 
-/-- **Chords monotone for `Z` and for `-Z` do not end where they start.** If `(s, ρs)` is strongly
-boundary monotone for `Z` and `(t, -ρs)` for `-Z`, with `s` and `t` disjoint, then no chord of a
-set `ρᵢ` ends at a pair where a chord of `ρᵢ` starts. For `s = o(x)` and `t = o(x)ᶜ` these are the
-conditions that `I_A(x) ⊗ a(ρ₁) ⊗ ⋯ ⊗ a(ρₙ)` and `I_D(x) ⊗ a(-ρ₁) ⊗ ⋯ ⊗ a(-ρₙ)` are nonzero. -/
+/-- *Chords monotone for $`Z` and for $`-Z` do not end where they start.* If {lean}`(s, ρs)` is
+strongly boundary monotone for $`Z` and $`(t, -\rho s)` for $`-Z`, with {lean}`s` and {lean}`t`
+disjoint, then no chord of a set $`\rho_i` ends at a pair where a chord of $`\rho_i` starts. For
+$`s = o(x)` and $`t = o(x)^c` these are the conditions that
+$`I_A(x) \otimes a(\rho_1) \otimes \cdots \otimes a(\rho_n)` and
+$`I_D(x) \otimes a(-\rho_1) \otimes \cdots \otimes a(-\rho_n)` are nonzero. -/
 theorem IsStronglyBoundaryMonotone.disjoint_image_source_image_target {s t : Finset β}
     {ρs : List (StrandDiagram α)} (h : IsStronglyBoundaryMonotone M s ρs)
     (h' : IsStronglyBoundaryMonotone (M ∘ ofDual) t (ρs.map reverse)) (hst : Disjoint s t) :
@@ -499,10 +516,11 @@ theorem IsStronglyBoundaryMonotone.disjoint_image_source_image_target {s t : Fin
     · exact hAB
     · exact ih h.2 h'.2 hst' σ hσ
 
-/-- **The occupancies on the two sides stay complementary.** If `(s, ρs)` is strongly boundary
-monotone for `Z` and `(sᶜ, -ρs)` for `-Z`, then after any part of the sequence the occupancy on the
-side of `-Z` is the complement of that on the side of `Z`. This is the relation `I_D = I(o(·)ᶜ)`
-between the type `A` and type `D` idempotents, carried along the sequence. -/
+/-- *The occupancies on the two sides stay complementary.* If {lean}`(s, ρs)` is strongly boundary
+monotone for $`Z` and $`(s^c, -\rho s)` for $`-Z`, then after any part of the sequence the occupancy
+on the side of $`-Z` is the complement of that on the side of $`Z`. This is the relation
+$`I_D = I(o(\cdot)^c)` between the type $`A` and type $`D` idempotents, carried along the sequence.
+-/
 theorem IsStronglyBoundaryMonotone.chordsOccupancy_map_reverse_compl [Fintype β] {s : Finset β}
     {ρs : List (StrandDiagram α)} (h : IsStronglyBoundaryMonotone M s ρs)
     (h' : IsStronglyBoundaryMonotone (M ∘ ofDual) sᶜ (ρs.map reverse)) :

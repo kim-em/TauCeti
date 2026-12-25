@@ -10,90 +10,98 @@ public import TauCeti.LowDimTopology.Heegaard.JoinBasepoints
 public import TauCeti.LowDimTopology.Heegaard.LensSpace.Diagram
 public import TauCeti.LowDimTopology.Heegaard.PointStabilization
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Balanced multipointed Heegaard diagrams of genus `g`
+# Balanced multipointed Heegaard diagrams of genus $`g`
 
-A multipointed Heegaard diagram `(Σ, α, β, z₁, …, z_b)` of a closed oriented `3`-manifold of
-genus `g` with `b` basepoints has `g + b - 1` curves of each kind, and each component of `Σ - α`
-and each component of `Σ - β` contains exactly one basepoint. Compressing `Σ` along the
-`α`-curves, or along the `β`-curves, then gives `b` spheres, one around each basepoint. This file
-records these conditions on the incidence data `TauCeti.HeegaardRegionSystem`, together with the
-genus: `TauCeti.HeegaardRegionSystem.IsBalanced χ g` says that
+A multipointed Heegaard diagram $`(\Sigma, \alpha, \beta, z_1, \ldots, z_b)` of a closed oriented
+$`3`-manifold of genus $`g` with $`b` basepoints has $`g + b - 1` curves of each kind, and each
+component of $`\Sigma - \alpha` and each component of $`\Sigma - \beta` contains exactly one
+basepoint. Compressing $`\Sigma` along the $`\alpha`-curves, or along the $`\beta`-curves, then
+gives $`b` spheres, one around each basepoint. This file records these conditions on the incidence
+data {name}`TauCeti.HeegaardRegionSystem`, together with the genus:
+{forward}`TauCeti.HeegaardRegionSystem.IsBalanced`, for region Euler characteristics $`\chi` and
+genus $`g`, says that
 
-* `n + 1 = g + b`, where `n` is the number of `α`-curves (and of `β`-curves);
-* the region Euler characteristics `χ` assemble to a closed surface of genus `g`:
-  `∑ χ(R) - #(α ∩ β) = 2 - 2g`, the Euler measure of the whole surface;
-* distinct basepoints lie in distinct components of `Σ - α` and every region lies in the
-  component of `Σ - α` of some basepoint, and likewise for `Σ - β`.
+* $`n + 1 = g + b`, where $`n` is the number of $`\alpha`-curves (and of $`\beta`-curves);
+* the region Euler characteristics $`\chi` assemble to a closed surface of genus $`g`:
+  $`\sum \chi(R) - \#(\alpha \cap \beta) = 2 - 2g`, the Euler measure of the whole surface;
+* distinct basepoints lie in distinct components of $`\Sigma - \alpha` and every region lies in the
+  component of $`\Sigma - \alpha` of some basepoint, and likewise for $`\Sigma - \beta`.
 
-The components of `Σ - α` are those of `TauCeti.HeegaardRegionSystem.SameAlphaComponent`, the
-regions joined by chains across `β`-arcs. The genus is determined by the other data
-(`TauCeti.HeegaardRegionSystem.IsBalanced.genus_eq`), a balanced diagram has at least one
+The components of $`\Sigma - \alpha` are those of
+{name}`TauCeti.HeegaardRegionSystem.SameAlphaComponent`, the regions joined by chains across
+$`\beta`-arcs. The genus is determined by the other data
+({forward}`TauCeti.HeegaardRegionSystem.IsBalanced.genus_eq`), a balanced diagram has at least one
 basepoint, and its basepoints lie in distinct regions.
 
-The whole surface `Σ` has multiplicity one at every basepoint, and in a balanced diagram it has
-Maslov index `2b` at any two generators
-(`TauCeti.HeegaardRegionSystem.IsBalanced.maslovIndex_one`): its Euler measure is `2 - 2g`, and
-it has point measure `n = g + b - 1` at every generator. So the higher-index class of the whole
-surface reflects the number of basepoints. In a genuine diagram the `b` components of `Σ - α` are
-spheres with holes, each of Maslov index two
-(`TauCeti.HeegaardRegionSystem.maslovIndex_alphaComponentDomain_eq_two`); on the incidence data
-only their sum is forced by the conditions above, since the Euler characteristics `χ` of the
-regions are not tied to the incidence of the arcs.
+The whole surface $`\Sigma` has multiplicity one at every basepoint, and in a balanced diagram it
+has Maslov index $`2b` at any two generators
+({forward}`TauCeti.HeegaardRegionSystem.IsBalanced.maslovIndex_one`): its Euler measure is
+$`2 - 2g`, and it has point measure $`n = g + b - 1` at every generator. So the higher-index class
+of the whole surface reflects the number of basepoints. In a genuine diagram the $`b` components of
+$`\Sigma - \alpha` are spheres with holes, each of Maslov index two
+({name}`TauCeti.HeegaardRegionSystem.maslovIndex_alphaComponentDomain_eq_two`); on the incidence
+data only their sum is forced by the conditions above, since the Euler characteristics $`\chi` of
+the regions are not tied to the incidence of the arcs.
 
 The moves on diagrams preserve these conditions with the expected change of genus and of the
 number of basepoints:
 
 * exchanging the two kinds of curves keeps them
-  (`TauCeti.HeegaardRegionSystem.isBalanced_swap_iff`);
+  ({forward}`TauCeti.HeegaardRegionSystem.isBalanced_swap_iff`);
 * a stabilization raises the genus by one, and the stabilized diagram is balanced of genus
-  `g + 1` exactly when the original one is balanced of genus `g`
-  (`TauCeti.HeegaardRegionSystem.isBalanced_stabilize_iff`);
-* adding a basepoint inside a small `α`-circle and a small `β`-circle in any region keeps the genus
-  and raises the number of basepoints by one, and again the converse holds
-  (`TauCeti.HeegaardRegionSystem.isBalanced_addBasepoint_iff`): the disc bounded by the new
-  `α`-circle is a new component of `Σ - α` containing only the new basepoint, and the remainder
-  of the region joins the component of the old basepoint it lay in;
-* joining the `b` basepoint regions by tubes gives a singly pointed diagram of genus
-  `n = g + b - 1`, the diagram of `Y # (b - 1)(S¹ × S²)`
-  (`TauCeti.HeegaardRegionSystem.IsBalanced.joinBasepoints`).
+  $`g + 1` exactly when the original one is balanced of genus $`g`
+  ({forward}`TauCeti.HeegaardRegionSystem.isBalanced_stabilize_iff`);
+* adding a basepoint inside a small $`\alpha`-circle and a small $`\beta`-circle in any region keeps
+  the genus and raises the number of basepoints by one, and again the converse holds
+  ({forward}`TauCeti.HeegaardRegionSystem.isBalanced_addBasepoint_iff`): the disc bounded by the new
+  $`\alpha`-circle is a new component of $`\Sigma - \alpha` containing only the new basepoint, and
+  the remainder of the region joins the component of the old basepoint it lay in;
+* joining the $`b` basepoint regions by tubes gives a singly pointed diagram of genus
+  $`n = g + b - 1`, the diagram of $`Y \mathbin{\#} (b - 1)(S^1 \times S^2)`
+  ({forward}`TauCeti.HeegaardRegionSystem.IsBalanced.joinBasepoints`).
 
-The genus-one diagrams of the lens spaces (`TauCeti.HeegaardRegionSystem.isBalanced_lensSpace`)
-and of `S¹ × S²` (`TauCeti.HeegaardRegionSystem.isBalanced_circleTimesSphere`) are balanced of
-genus one with one basepoint. The latter is balanced wherever its basepoint lies, although it is
-weakly admissible only with the basepoint in the annulus
-(`TauCeti.HeegaardRegionSystem.weaklyAdmissible_circleTimesSphere_iff`): being balanced is a
-condition on the topology of the diagram, and admissibility is a further condition on its
-periodic domains.
+The genus-one diagrams of the lens spaces
+({forward}`TauCeti.HeegaardRegionSystem.isBalanced_lensSpace`) and of $`S^1 \times S^2`
+({forward}`TauCeti.HeegaardRegionSystem.isBalanced_circleTimesSphere`) are balanced of genus one
+with one basepoint. The latter is balanced wherever its basepoint lies, although it is weakly
+admissible only with the basepoint in the annulus
+({name}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_circleTimesSphere_iff`): being balanced is a
+condition on the topology of the diagram, and admissibility is a further condition on its periodic
+domains.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.IsBalanced`: a multipointed Heegaard diagram of genus `g`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsBalanced`: a multipointed Heegaard diagram of genus $`g`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.IsBalanced.genus_eq`: the genus is `n + 1 - b`.
-* `TauCeti.HeegaardRegionSystem.IsBalanced.basepoint_injective`: the basepoints lie in distinct
-  regions.
-* `TauCeti.HeegaardRegionSystem.IsBalanced.maslovIndex_one`: the whole surface has Maslov index
-  `2b`.
-* `TauCeti.HeegaardRegionSystem.isBalanced_swap_iff`,
-  `TauCeti.HeegaardRegionSystem.isBalanced_stabilize_iff`,
-  `TauCeti.HeegaardRegionSystem.isBalanced_addBasepoint_iff` and
-  `TauCeti.HeegaardRegionSystem.IsBalanced.joinBasepoints`: the moves on diagrams.
-* `TauCeti.HeegaardRegionSystem.isBalanced_lensSpace` and
-  `TauCeti.HeegaardRegionSystem.isBalanced_circleTimesSphere`: the genus-one examples.
+* {forward}`TauCeti.HeegaardRegionSystem.IsBalanced.genus_eq`: the genus is $`n + 1 - b`.
+* {forward}`TauCeti.HeegaardRegionSystem.IsBalanced.basepoint_injective`: the basepoints lie in
+  distinct regions.
+* {forward}`TauCeti.HeegaardRegionSystem.IsBalanced.maslovIndex_one`: the whole surface has Maslov
+  index $`2b`.
+* {forward}`TauCeti.HeegaardRegionSystem.isBalanced_swap_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isBalanced_stabilize_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isBalanced_addBasepoint_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.IsBalanced.joinBasepoints`: the moves on diagrams.
+* {forward}`TauCeti.HeegaardRegionSystem.isBalanced_lensSpace` and
+  {forward}`TauCeti.HeegaardRegionSystem.isBalanced_circleTimesSphere`: the genus-one examples.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §3,
-  opening paragraph (multipointed Heegaard diagrams of genus `g` with `g + b - 1` curves of each
-  kind and one basepoint in each component of `Σ - α` and of `Σ - β`), and §10 (a multipointed
-  diagram of `Y` as a singly pointed diagram of `Y # (b - 1)(S¹ × S²)`).
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §3,
+  opening paragraph (multipointed Heegaard diagrams of genus $`g` with $`g + b - 1` curves of each
+  kind and one basepoint in each component of $`\Sigma - \alpha` and of $`\Sigma - \beta`), and §10
+  (a multipointed diagram of $`Y` as a singly pointed diagram of
+  $`Y \mathbin{\#} (b - 1)(S^1 \times S^2)`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (balanced multipointed Heegaard
   diagrams).
 -/
@@ -116,30 +124,31 @@ section Definition
 variable [Fintype Point] [Fintype Region] [Fintype Basepoint]
 
 variable (H) in
-/-- **A multipointed Heegaard diagram of genus `g`.** The region system `H`, with region Euler
-characteristics `χ`, is a balanced diagram of a closed surface of genus `g` with `b` basepoints:
-it has `n = g + b - 1` curves of each kind, the Euler measure `∑ χ(R) - #(α ∩ β)` of the whole
-surface is `2 - 2g`, and each component of `Σ - α` and each component of `Σ - β` contains exactly
-one basepoint. -/
+/-- *A multipointed Heegaard diagram of genus {lean}`g`.* The region system {lean}`H`, with region
+Euler characteristics {lean}`χ`, is a balanced diagram of a closed surface of genus {lean}`g` with
+$`b` basepoints: it has $`n = g + b - 1` curves of each kind, the Euler measure
+$`\sum \chi(R) - \#(\alpha \cap \beta)` of the whole surface is $`2 - 2g`, and each component of
+$`\Sigma - \alpha` and each component of $`\Sigma - \beta` contains exactly one basepoint. -/
 structure IsBalanced (χ : Region → ℤ) (g : ℕ) : Prop where
-  /-- There are `g + b - 1` curves of each kind. -/
+  /-- There are $`g + b - 1` curves of each kind. -/
   add_one_eq_add_card : n + 1 = g + Fintype.card Basepoint
-  /-- The Euler measure `∑ χ(R) - #(α ∩ β)` of the whole surface is `2 - 2g`. -/
+  /-- The Euler measure $`\sum \chi(R) - \#(\alpha \cap \beta)` of the whole surface is $`2 - 2g`.
+-/
   sum_sub_card_eq : ∑ r, χ r - Fintype.card Point = 2 - 2 * (g : ℤ)
-  /-- Distinct basepoints lie in distinct components of `Σ - α`. -/
+  /-- Distinct basepoints lie in distinct components of $`\Sigma - \alpha`. -/
   eq_of_sameAlphaComponent :
     ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z'
-  /-- Every region lies in the component of `Σ - α` of a basepoint. -/
+  /-- Every region lies in the component of $`\Sigma - \alpha` of a basepoint. -/
   exists_sameAlphaComponent : ∀ r, ∃ z, H.SameAlphaComponent r (H.basepoint z)
-  /-- Distinct basepoints lie in distinct components of `Σ - β`. -/
+  /-- Distinct basepoints lie in distinct components of $`\Sigma - \beta`. -/
   eq_of_sameBetaComponent :
     ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z'
-  /-- Every region lies in the component of `Σ - β` of a basepoint. -/
+  /-- Every region lies in the component of $`\Sigma - \beta` of a basepoint. -/
   exists_sameBetaComponent : ∀ r, ∃ z, H.SameBetaComponent r (H.basepoint z)
 
 variable {χ : Region → ℤ} {g : ℕ}
 
-/-- The conditions defining a balanced diagram of genus `g`, as a conjunction. -/
+/-- The conditions defining a balanced diagram of genus {lean}`g`, as a conjunction. -/
 theorem isBalanced_iff : H.IsBalanced χ g ↔
     n + 1 = g + Fintype.card Basepoint ∧ ∑ r, χ r - Fintype.card Point = 2 - 2 * (g : ℤ) ∧
       (∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z') ∧
@@ -164,20 +173,20 @@ theorem genus_eq : g = n + 1 - Fintype.card Basepoint := by
 theorem basepoint_injective : Injective H.basepoint := fun z z' h =>
   hH.eq_of_sameAlphaComponent z z' (h ▸ .refl _)
 
-/-- A balanced diagram has a basepoint, in the component of `Σ - α` of any region. -/
+/-- A balanced diagram has a basepoint, in the component of $`\Sigma - \alpha` of any region. -/
 theorem nonempty_basepoint : Nonempty Basepoint :=
   have ⟨r⟩ := H.regionNonempty
   have ⟨z, _⟩ := hH.exists_sameAlphaComponent r
   ⟨z⟩
 
-/-- A balanced diagram of genus `g` has at least `g` curves of each kind. -/
+/-- A balanced diagram of genus {lean}`g` has at least {lean}`g` curves of each kind. -/
 theorem genus_le : g ≤ n := by
   have := hH.add_one_eq_add_card
   have : 0 < Fintype.card Basepoint := Fintype.card_pos_iff.mpr hH.nonempty_basepoint
   omega
 
-/-- **The whole surface of a balanced diagram has Maslov index `2b`.** Its Euler measure is
-`2 - 2g` and its point measure at every generator is `n = g + b - 1`. -/
+/-- *The whole surface of a balanced diagram has Maslov index $`2b`.* Its Euler measure is
+$`2 - 2g` and its point measure at every generator is $`n = g + b - 1`. -/
 theorem maslovIndex_one [DecidableEq Region] (x y : H.Generator) :
     H.maslovIndex χ x y 1 = 2 * Fintype.card Basepoint := by
   have h₁ : ∑ r, (χ r : ℚ) - Fintype.card Point = 2 - 2 * g := by
@@ -199,8 +208,8 @@ theorem IsBalanced.swap (hH : H.IsBalanced χ g) : H.swap.IsBalanced χ g where
   eq_of_sameBetaComponent z z' h := hH.eq_of_sameAlphaComponent z z' (by simpa using h)
   exists_sameBetaComponent r := by simpa using hH.exists_sameAlphaComponent r
 
-/-- The diagram with the two kinds of curves exchanged is balanced of genus `g` exactly when the
-original one is. -/
+/-- The diagram with the two kinds of curves exchanged is balanced of genus {lean}`g` exactly when
+the original one is. -/
 @[simp]
 theorem isBalanced_swap_iff : H.swap.IsBalanced χ g ↔ H.IsBalanced χ g :=
   ⟨fun h => H.swap_swap ▸ h.swap, IsBalanced.swap⟩
@@ -213,8 +222,8 @@ section Stabilize
 
 variable (r₀ : Region)
 
-/-- The new `β`-arc of a stabilization has the region `r₀` on both sides, so the components of
-`Σ - α` are unchanged. -/
+/-- The new $`\beta`-arc of a stabilization has the region {lean}`r₀` on both sides, so the
+components of $`\Sigma - \alpha` are unchanged. -/
 @[simp]
 theorem sameAlphaComponent_stabilize_iff {r r' : Region} :
     (H.stabilize r₀).SameAlphaComponent r r' ↔ H.SameAlphaComponent r r' := by
@@ -224,8 +233,8 @@ theorem sameAlphaComponent_stabilize_iff {r r' : Region} :
     · simpa using SameAlphaComponent.refl (H := H) r₀
   · simpa using (H.stabilize r₀).sameAlphaComponent_betaLeft_betaRight (Sum.inl p)
 
-/-- The new `α`-arc of a stabilization has the region `r₀` on both sides, so the components of
-`Σ - β` are unchanged. -/
+/-- The new $`\alpha`-arc of a stabilization has the region {lean}`r₀` on both sides, so the
+components of $`\Sigma - \beta` are unchanged. -/
 @[simp]
 theorem sameBetaComponent_stabilize_iff {r r' : Region} :
     (H.stabilize r₀).SameBetaComponent r r' ↔ H.SameBetaComponent r r' := by
@@ -238,8 +247,8 @@ theorem sameBetaComponent_stabilize_iff {r r' : Region} :
 variable [Fintype Point] [Fintype Region] [Fintype Basepoint] [DecidableEq Region]
   {χ : Region → ℤ} {g : ℕ}
 
-/-- **Stabilization raises the genus by one.** The stabilized diagram is balanced of genus
-`g + 1` exactly when the original one is balanced of genus `g`: it has one more curve of each
+/-- *Stabilization raises the genus by one.* The stabilized diagram is balanced of genus
+$`g + 1` exactly when the original one is balanced of genus {lean}`g`: it has one more curve of each
 kind, its Euler measure drops by two, and its components and basepoints are those of the original
 diagram. -/
 @[simp]
@@ -259,8 +268,8 @@ section AddBasepoint
 
 variable (r₀ : Region)
 
-/-- Every region of the diagram with an added basepoint lies in the component of `Σ - α` of an
-old basepoint or of the new one, when every old region lay in the component of an old
+/-- Every region of the diagram with an added basepoint lies in the component of $`\Sigma - \alpha`
+of an old basepoint or of the new one, when every old region lay in the component of an old
 basepoint. -/
 private theorem exists_sameAlphaComponent_addBasepoint
     (h : ∀ r, ∃ z, H.SameAlphaComponent r (H.basepoint z)) (r : Region ⊕ Fin 3) :
@@ -279,8 +288,8 @@ private theorem exists_sameAlphaComponent_addBasepoint
         (H.addBasepoint r₀).sameAlphaComponent_betaLeft_betaRight (Sum.inr 1)) hz⟩
     · exact ⟨Sum.inr (), by simp [sameAlphaComponent_addBasepoint_lens_iff]⟩
 
-/-- Every region of the diagram with an added basepoint lies in the component of `Σ - β` of an
-old basepoint or of the new one, when every old region lay in the component of an old
+/-- Every region of the diagram with an added basepoint lies in the component of $`\Sigma - \beta`
+of an old basepoint or of the new one, when every old region lay in the component of an old
 basepoint. -/
 private theorem exists_sameBetaComponent_addBasepoint
     (h : ∀ r, ∃ z, H.SameBetaComponent r (H.basepoint z)) (r : Region ⊕ Fin 3) :
@@ -302,13 +311,13 @@ private theorem exists_sameBetaComponent_addBasepoint
 variable [Fintype Point] [Fintype Region] [Fintype Basepoint] [DecidableEq Region]
   {χ : Region → ℤ} {g : ℕ}
 
-/-- **Adding a basepoint keeps the genus.** The diagram with a basepoint added inside a small
-`α`-circle and a small `β`-circle in the region `r₀` is balanced of genus `g` exactly when the
-original one is. It has one more curve of each kind and one more basepoint. The two crescents and
-the lens are discs and `r₀` loses a disc, while the two new points are added, so the Euler measure
-is unchanged. The disc bounded by the new `α`-circle, the lens and the `α`-crescent, is a new
-component of `Σ - α` containing only the new basepoint, and the `β`-crescent joins the component
-of `r₀`; symmetrically for `Σ - β`. -/
+/-- *Adding a basepoint keeps the genus.* The diagram with a basepoint added inside a small
+$`\alpha`-circle and a small $`\beta`-circle in the region {lean}`r₀` is balanced of genus {lean}`g`
+exactly when the original one is. It has one more curve of each kind and one more basepoint. The two
+crescents and the lens are discs and {lean}`r₀` loses a disc, while the two new points are added, so
+the Euler measure is unchanged. The disc bounded by the new $`\alpha`-circle, the lens and the
+$`\alpha`-crescent, is a new component of $`\Sigma - \alpha` containing only the new basepoint, and
+the $`\beta`-crescent joins the component of {lean}`r₀`; symmetrically for $`\Sigma - \beta`. -/
 @[simp]
 theorem isBalanced_addBasepoint_iff :
     (H.addBasepoint r₀).IsBalanced (addBasepointEuler χ r₀) g ↔ H.IsBalanced χ g := by
@@ -353,11 +362,11 @@ section JoinBasepoints
 variable [Fintype Point] [Fintype Region] [Fintype Basepoint] [Nonempty Basepoint]
   {χ : Region → ℤ} {g : ℕ}
 
-/-- **The singly pointed diagram of `Y # (b - 1)(S¹ × S²)`.** Joining the `b` basepoint regions of
-a balanced diagram of genus `g` by `b - 1` tubes gives a balanced singly pointed diagram of genus
-`n = g + b - 1`, with the Euler characteristics of
-`TauCeti.HeegaardRegionSystem.joinedEuler`: every region lies in the component of `Σ - α`, and in
-the component of `Σ - β`, of the joined region. -/
+/-- *The singly pointed diagram of $`Y \mathbin{\#} (b - 1)(S^1 \times S^2)`.* Joining the $`b`
+basepoint regions of a balanced diagram of genus {lean}`g` by $`b - 1` tubes gives a balanced singly
+pointed diagram of genus $`n = g + b - 1`, with the Euler characteristics of
+{name}`TauCeti.HeegaardRegionSystem.joinedEuler`: every region lies in the component of
+$`\Sigma - \alpha`, and in the component of $`\Sigma - \beta`, of the joined region. -/
 theorem IsBalanced.joinBasepoints (hH : H.IsBalanced χ g) :
     H.joinBasepoints.IsBalanced (H.joinedEuler χ) n where
   add_one_eq_add_card := by simp
@@ -386,8 +395,8 @@ section LensSpace
 
 variable {p : ℕ} [NeZero p] {q : (ZMod p)ˣ} {r : ZMod p}
 
-/-- The torus cut along the `α`-curve of the lens space diagram is one annulus: consecutive
-regions `R_{j-1}` and `R_j` lie on the two sides of the `β`-arc starting at `x_j`. -/
+/-- The torus cut along the $`\alpha`-curve of the lens space diagram is one annulus: consecutive
+regions $`R_{j-1}` and $`R_j` lie on the two sides of the $`\beta`-arc starting at $`x_j`. -/
 theorem sameAlphaComponent_lensSpace (s t : ZMod p) : (lensSpace p q r).SameAlphaComponent s t := by
   have key (k : ℕ) : (lensSpace p q r).SameAlphaComponent (t + k) t := by
     induction k with
@@ -399,8 +408,9 @@ theorem sameAlphaComponent_lensSpace (s t : ZMod p) : (lensSpace p q r).SameAlph
       simpa [← add_assoc] using h.symm
   simpa using key (s - t).val
 
-/-- The torus cut along the `β`-curve of the lens space diagram is one annulus: the regions `R_j`
-and `R_{j-q}` lie on the two sides of the `α`-arc starting at `x_j`, and `q` is a unit. -/
+/-- The torus cut along the $`\beta`-curve of the lens space diagram is one annulus: the regions
+$`R_j` and $`R_{j-q}` lie on the two sides of the $`\alpha`-arc starting at $`x_j`, and {lean}`q` is
+a unit. -/
 theorem sameBetaComponent_lensSpace (s t : ZMod p) : (lensSpace p q r).SameBetaComponent s t := by
   have key (k : ℕ) : (lensSpace p q r).SameBetaComponent (t - k * q) t := by
     induction k with
@@ -415,9 +425,9 @@ theorem sameBetaComponent_lensSpace (s t : ZMod p) : (lensSpace p q r).SameBetaC
   convert key ((t - s) * ↑q⁻¹).val using 1
   simp [mul_assoc]
 
-/-- **The lens space diagrams are balanced of genus one.** With all region Euler characteristics
-one, `∑ χ(R) - #(α ∩ β) = p - p = 0`, and each of `Σ - α` and `Σ - β` is a single annulus
-containing the basepoint. -/
+/-- *The lens space diagrams are balanced of genus one.* With all region Euler characteristics one,
+$`\sum \chi(R) - \#(\alpha \cap \beta) = p - p = 0`, and each of $`\Sigma - \alpha` and
+$`\Sigma - \beta` is a single annulus containing the basepoint. -/
 theorem isBalanced_lensSpace : (lensSpace p q r).IsBalanced 1 1 where
   add_one_eq_add_card := by simp
   sum_sub_card_eq := by simp [ZMod.card]
@@ -428,9 +438,10 @@ theorem isBalanced_lensSpace : (lensSpace p q r).IsBalanced 1 1 where
 
 end LensSpace
 
-/-- **The `S¹ × S²` diagrams are balanced of genus one.** With Euler characteristic zero for the
-annulus and one for the two bigons, `∑ χ(R) - #(α ∩ β) = 2 - 2 = 0`, and each of `Σ - α` and
-`Σ - β` is a single annulus containing all three regions, whichever region holds the basepoint. -/
+/-- *The $`S^1 \times S^2` diagrams are balanced of genus one.* With Euler characteristic zero for
+the annulus and one for the two bigons, $`\sum \chi(R) - \#(\alpha \cap \beta) = 2 - 2 = 0`, and
+each of $`\Sigma - \alpha` and $`\Sigma - \beta` is a single annulus containing all three regions,
+whichever region holds the basepoint. -/
 theorem isBalanced_circleTimesSphere (r : Fin 3) :
     (circleTimesSphere r).IsBalanced ![0, 1, 1] 1 := by
   -- The two sides of the `β`-arcs join the annulus to both bigons, and so do those of the

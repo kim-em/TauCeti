@@ -10,75 +10,81 @@ import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Order.BigOperators.Fin
 import TauCeti.Data.Fin.PartialProd
 import TauCeti.LinearAlgebra.Multilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Associativity of the box tensor product with a type `DA` bimodule
+# Associativity of the box tensor product with a type $`DA` bimodule
 
 Gluing three bordered pieces along two surfaces can be done in either order, and the bordered
-invariants reflect this as the associativity `(M ⊠ P) ⊠ N = M ⊠ (P ⊠ N)` of box tensor products,
-for a type `A` module `M` over `B`, a type `DA` bimodule `P = ^B P_A` and a type `D` structure `N`
-over `A`. For a differential module `M` this is
-`TauCeti.TypeDAStructure.typeABoxDifferential_boxModule`. This file proves it for an `A∞` module
-`M` whose operations vanish from some arity on, so that `M ⊠ P` is the type `A` module
-`TauCeti.TypeDAStructure.typeABoxModule`, with higher operations, over a ring of characteristic two.
-As for differential modules, one of `N` and `P` is bounded, which makes `P ⊠ N`
-(`TauCeti.TypeDAStructure.boxTypeD`) and the box tensor differential of `M ⊠ P` with `N` finite
-sums.
+invariants reflect this as the associativity
+$`(M \boxtimes P) \boxtimes N = M \boxtimes (P \boxtimes N)` of box tensor products, for a type $`A`
+module $`M` over $`B`, a type $`DA` bimodule $`P = {}^B P_A` and a type $`D` structure $`N` over
+$`A`. For a differential module $`M` this is
+{name}`TauCeti.TypeDAStructure.typeABoxDifferential_boxModule`. This file proves it for an
+$`A_\infty` module $`M` whose operations vanish from some arity on, so that $`M \boxtimes P` is the
+type $`A` module {name}`TauCeti.TypeDAStructure.typeABoxModule`, with higher operations, over a ring
+of characteristic two. As for differential modules, one of $`N` and $`P` is bounded, which makes
+$`P \boxtimes N` ({name}`TauCeti.TypeDAStructure.boxTypeD`) and the box tensor differential of
+$`M \boxtimes P` with $`N` finite sums.
 
-Both sides are sums over the paths `x₀ → x₁ → ⋯ → xₙ` of generators of `N`. On the left the
-operation `m_{n+1}` of `M ⊠ P` cuts the coefficients `δ x₀ x₁, …, δ xₙ₋₁ xₙ` of `N` along such a
-path into `k` consecutive, possibly empty, blocks at `0 = c₀ ≤ c₁ ≤ ⋯ ≤ c_k = n`, feeds each block
-to the operations `δ¹` of `P`, and the resulting coefficient matrices to `m_{k+1}` of the matrix
-module of `M`. On the right the coefficient of `P ⊠ N` from `y ⊗ x` to `y' ⊗ x'` sums the operations
-of `P` on the iterates `δ^j` of `N` from `x` to `x'`, which are sums over the paths of length `j`,
-and the box tensor differential of `M` with `P ⊠ N` feeds `k` of these coefficients to `m_{k+1}`.
-The matrix module of the generators `Y × X` of `P ⊠ N` is the matrix module over `X` of the matrix
-module over `Y` (`TauCeti.UngradedAInfinityRightModule.matrixAct_prod_apply`), so both sides are
-sums of `m_{k+1}` over the paths `w₀ → ⋯ → w_k` and the tuples `(j₀, …, j_{k-1})` of block lengths.
-Two reindexings identify them.
+Both sides are sums over the paths $`x_0 \to x_1 \to \cdots \to x_n` of generators of $`N`. On the
+left the operation $`m_{n+1}` of $`M \boxtimes P` cuts the coefficients
+$`\delta x_0 x_1, \ldots, \delta x_{n-1} x_n` of $`N` along such a path into $`k` consecutive,
+possibly empty, blocks at $`0 = c_0 \le c_1 \le \cdots \le c_k = n`, feeds each block to the
+operations $`\delta^1` of $`P`, and the resulting coefficient matrices to $`m_{k+1}` of the matrix
+module of $`M`. On the right the coefficient of $`P \boxtimes N` from $`y \otimes x` to
+$`y' \otimes x'` sums the operations of $`P` on the iterates $`\delta^j` of $`N` from $`x` to $`x'`,
+which are sums over the paths of length $`j`, and the box tensor differential of $`M` with
+$`P \boxtimes N` feeds $`k` of these coefficients to $`m_{k+1}`. The matrix module of the generators
+$`Y \times X` of $`P \boxtimes N` is the matrix module over $`X` of the matrix module over $`Y`
+({name}`TauCeti.UngradedAInfinityRightModule.matrixAct_prod_apply`), so both sides are sums of
+$`m_{k+1}` over the paths $`w_0 \to \cdots \to w_k` and the tuples $`(j_0, \ldots, j_{k-1})` of
+block lengths. Two reindexings identify them.
 
-* A path of length `n = j₀ + ⋯ + j_{k-1}` cut at the partial sums of the `jₜ` is the concatenation
-  of `k` paths of lengths `jₜ`, from `wₜ` to `wₜ₊₁`. This is proved by induction on `k`, splitting
-  off the last block.
-* The nondecreasing cuts `0 = c₀ ≤ ⋯ ≤ c_k = n` are exactly the partial sums of the tuples of block
-  lengths with total `n`; a cut with a decreasing step meets an entry of the block matrix below the
-  diagonal and contributes nothing.
+* A path of length $`n = j_0 + \cdots + j_{k-1}` cut at the partial sums of the $`j_t` is the
+  concatenation of $`k` paths of lengths $`j_t`, from $`w_t` to $`w_{t+1}`. This is proved by
+  induction on $`k`, splitting off the last block.
+* The nondecreasing cuts $`0 = c_0 \le \cdots \le c_k = n` are exactly the partial sums of the
+  tuples of block lengths with total $`n`; a cut with a decreasing step meets an entry of the block
+  matrix below the diagonal and contributes nothing.
 
-Under either boundedness hypothesis the iterates contribute only for block lengths below some `J`,
-so only paths of length less than `K * J` contribute, where `M` has no operations of arity `K` or
-more.
+Under either boundedness hypothesis the iterates contribute only for block lengths below some $`J`,
+so only paths of length less than $`K \cdot J` contribute, where $`M` has no operations of arity
+$`K` or more.
 
-Nothing in this argument uses the structure equation of `N`: it is an identity of twisted
-differentials of matrix modules, valid for any matrix `Γ` over `A` in place of the coefficient
-matrix of `N` once the evaluations `TauCeti.TypeDAStructure.pathCoeff` of the operations of `P`
-along the paths of `Γ` vanish from some length on
-(`TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`). The block matrix of a
-type `DA` bimodule, which fails the structure equation, is such a matrix; this is how the
-associativity of box tensor products of type `DA` bimodules reduces to this file.
+Nothing in this argument uses the structure equation of $`N`: it is an identity of twisted
+differentials of matrix modules, valid for any matrix $`\Gamma` over $`A` in place of the
+coefficient matrix of $`N` once the evaluations {forward}`TauCeti.TypeDAStructure.pathCoeff` of the
+operations of $`P` along the paths of $`\Gamma` vanish from some length on
+({forward}`TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`). The block
+matrix of a type $`DA` bimodule, which fails the structure equation, is such a matrix; this is how
+the associativity of box tensor products of type $`DA` bimodules reduces to this file.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.pathCoeff`: the evaluations of the operations of `P` along the paths of
-  a matrix over `A`.
+* {forward}`TauCeti.TypeDAStructure.pathCoeff`: the evaluations of the operations of $`P` along the
+  paths of a matrix over $`A`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.boxCoeff_eq_sum_pathCoeff`: the coefficient matrix of `P ⊠ N` as a sum
-  of these evaluations.
-* `TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`: associativity for the
-  matrix module of `M ⊠ P` twisted by any matrix over `A`.
-* `TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule_apply`: associativity on row
-  vectors, for the coefficient matrix of `P ⊠ N`.
-* `TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule`: associativity,
-  `(M ⊠ P) ⊠ N = M ⊠ (P ⊠ N)`, through the type `D` structure `P ⊠ N`.
+* {forward}`TauCeti.TypeDAStructure.boxCoeff_eq_sum_pathCoeff`: the coefficient matrix of
+  $`P \boxtimes N` as a sum of these evaluations.
+* {forward}`TauCeti.TypeDAStructure.twistedDifferential_matrix_typeABoxModule_apply`: associativity
+  for the matrix module of $`M \boxtimes P` twisted by any matrix over $`A`.
+* {forward}`TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule_apply`: associativity on row
+  vectors, for the coefficient matrix of $`P \boxtimes N`.
+* {forward}`TauCeti.TypeDAStructure.typeABoxDifferential_typeABoxModule`: associativity,
+  $`(M \boxtimes P) \boxtimes N = M \boxtimes (P \boxtimes N)`, through the type $`D` structure
+  $`P \boxtimes N`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3
-  (box tensor products of type `A` modules with type `DA` bimodules and of type `DA` bimodules with
-  type `D` structures, their boundedness hypotheses, and the associativity of box tensor
-  products).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.3 (box
+  tensor products of type $`A` modules with type $`DA` bimodules and of type $`DA` bimodules with
+  type $`D` structures, their boundedness hypotheses, and the associativity of box tensor products).
 -/
 
 public section
@@ -95,7 +101,8 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
 
 variable (Γ : Matrix X X A)
 
-/-- The entries of `Γ` along the block of length `len` of a path `x` starting at `s`. -/
+/-- The entries of {lean}`Γ` along the block of length {lean}`len` of a path {lean}`x` starting at
+{lean}`s`. -/
 private noncomputable def pathBlock {n : ℕ} (x : Fin (n + 1) → X) (s len : ℕ) (h : s + len ≤ n) :
     Fin len → A :=
   fun l => Γ (x ⟨s + l, by have := l.isLt; omega⟩) (x ⟨s + l + 1, by have := l.isLt; omega⟩)
@@ -112,8 +119,8 @@ private theorem pathBlock_congr {n n' : ℕ} {x : Fin (n + 1) → X} {x' : Fin (
   simp only [pathBlock]
   rw [hx _ (by have := l.isLt; omega), hx _ (by have := l.isLt; omega)]
 
-/-- The entry of the block matrix of the entries of `Γ` along a path between two cut points is the
-coefficient matrix of `P` on the block of the path between them. -/
+/-- The entry of the block matrix of the entries of {lean}`Γ` along a path between two cut points is
+the coefficient matrix of {lean}`P` on the block of the path between them. -/
 private theorem blockMatrix_eq_pathBlock {n : ℕ} (x : Fin (n + 1) → X) {c c' : Fin (n + 1)}
     {s len : ℕ}
     (hc : (c : ℕ) = s) (hc' : (c' : ℕ) = s + len) (h : s + len ≤ n) :
@@ -126,12 +133,13 @@ private theorem blockMatrix_eq_pathBlock {n : ℕ} (x : Fin (n + 1) → X) {c c'
 
 variable [Fintype X] [DecidableEq X]
 
-/-- The **evaluations of the operations of `P` along the paths of a matrix** `Γ` over `A`: the
-entry from `x` to `x'` of `pathCoeff Γ len` is the sum, over the paths
-`x = r₀ → r₁ → ⋯ → r_len = x'`, of the coefficient matrix `δ_len(Γ r₀ r₁, …, Γ r_{len-1} r_len)`
-of `P`. For the coefficient matrix of a type `D` structure `N` it is `δ¹_{len+1}` evaluated on the
-iterate `δ^len` of `N` (`TauCeti.TypeDAStructure.pathCoeff_coeff_apply`), and the coefficient
-matrix of `P ⊠ N` is the sum of these over `len`. -/
+/-- The *evaluations of the operations of {lean}`P` along the paths of a matrix* {lean}`Γ` over
+{lean}`A`: the entry from $`x` to $`x'` of {lean}`P.pathCoeff Γ len` is the sum, over the paths
+$`x = r_0 \to r_1 \to \cdots \to r_{len} = x'`, of the coefficient matrix
+$`\delta_{len}(\Gamma(r_0, r_1), \ldots, \Gamma(r_{len-1}, r_{len}))` of {lean}`P`. For the
+coefficient matrix of a type $`D` structure $`N` it is $`\delta^1_{len+1}` evaluated on the iterate
+$`\delta^{len}` of $`N` ({forward}`TauCeti.TypeDAStructure.pathCoeff_coeff_apply`), and the
+coefficient matrix of $`P \boxtimes N` is the sum of these over {lean}`len`. -/
 noncomputable def pathCoeff (len : ℕ) : Matrix X X (Matrix Y Y B) :=
   Matrix.of fun x x' => ∑ r : Fin (len + 1) → X with r 0 = x ∧ r (Fin.last len) = x',
     P.coeff len fun t => Γ (r t.castSucc) (r t.succ)
@@ -141,22 +149,23 @@ theorem pathCoeff_apply (len : ℕ) (x x' : X) :
       P.coeff len fun t => Γ (r t.castSucc) (r t.succ) :=
   (rfl)
 
-/-- The evaluations of the operations of `P` along the paths of the coefficient matrix of a type
-`D` structure `N` are those of `δ¹_{len+1}` on the iterates `δ^len` of `N`. -/
+/-- The evaluations of the operations of {lean}`P` along the paths of the coefficient matrix of a
+type $`D` structure {lean}`N` are those of $`\delta^1_{len+1}` on the iterates $`\delta^{len}` of
+{lean}`N`. -/
 theorem pathCoeff_coeff_apply (N : TypeDStructure dA ιA X) (len : ℕ) (x x' : X) :
     P.pathCoeff N.coeff len x x' =
       PiTensorProduct.lift (P.coeff len) (N.iteratedCoeff len x x') := by
   rw [pathCoeff_apply, TypeDStructure.lift_iteratedCoeff]
 
-/-- The evaluations of the operations of `P` along the paths of length `len` vanish when the
-operation `δ¹_{len+1}` of `P` does. -/
+/-- The evaluations of the operations of {lean}`P` along the paths of length {lean}`len` vanish when
+the operation $`\delta^1_{len+1}` of {lean}`P` does. -/
 theorem pathCoeff_eq_zero {len : ℕ} (h : P.coeff len = 0) : P.pathCoeff Γ len = 0 := by
   ext x x' : 2
   simp [pathCoeff_apply, h]
 
-/-- The coefficient matrix of `P ⊠ N` is the sum over `len < J` of the evaluations of the operations
-of `P` along the paths of length `len` of the coefficient matrix of `N`, when these vanish from
-length `J` on. -/
+/-- The coefficient matrix of $`P \boxtimes N` is the sum over $`len < J` of the evaluations of the
+operations of {lean}`P` along the paths of length $`len` of the coefficient matrix of {lean}`N`,
+when these vanish from length {lean}`J` on. -/
 theorem boxCoeff_eq_sum_pathCoeff (N : TypeDStructure dA ιA X) {J : ℕ}
     (hJ : ∀ len, J ≤ len → P.pathCoeff N.coeff len = 0) (p q : Y × X) :
     P.boxCoeff N p q = ∑ len ∈ range J, P.pathCoeff N.coeff len p.2 q.2 p.1 q.1 := by
@@ -164,8 +173,8 @@ theorem boxCoeff_eq_sum_pathCoeff (N : TypeDStructure dA ιA X) {J : ℕ}
     rw [← pathCoeff_coeff_apply, hJ len hlen, Matrix.zero_apply]]
   simp only [pathCoeff_coeff_apply]
 
-/-- Splitting a path at `L`: the sum over paths of length `L + a` is the sum over pairs of a
-path `x'` of length `L` and a path `r` of length `a` with `r 0 = x' L`. -/
+/-- Splitting a path at $`L`: the sum over paths of length $`L + a` is the sum over pairs of a
+path $`x'` of length $`L` and a path $`r` of length {lean}`a` with $`r(0) = x'(L)`. -/
 private theorem sum_pathBlock_snoc_left {W : Type*} [AddCommGroup W] [Module R W] {k : ℕ}
     (j : Fin (k + 1) → ℕ)
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin (k + 1) => Matrix Y Y B) W) (a z : X)
@@ -202,8 +211,9 @@ private theorem sum_pathBlock_snoc_left {W : Type*} [AddCommGroup W] [Module R W
   · rw [Fin.snoc_castSucc]
     exact congrArg _ (pathBlock_congr Γ (Fin.partialSum_init t.castSucc).symm _ _ fun i hi => rfl)
 
-/-- Splitting a path of the indices of `Γ` at its last step, the evaluations of `f` on the
-matrices `pathCoeff` along it become evaluations of `f` with its last input fixed. -/
+/-- Splitting a path of the indices of {lean}`Γ` at its last step, the evaluations of {lean}`f` on
+the matrices {name}`pathCoeff` along it become evaluations of {lean}`f` with its last input fixed.
+-/
 private theorem sum_pathCoeff_snoc {W : Type*} [AddCommGroup W] [Module R W] {k : ℕ}
     (j : Fin (k + 1) → ℕ)
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin (k + 1) => Matrix Y Y B) W) (a z : X) :
@@ -229,8 +239,8 @@ private theorem sum_pathCoeff_snoc {W : Type*} [AddCommGroup W] [Module R W] {k 
   · simp only [Fin.snocEquiv_apply, Fin.snoc_last]
     rw [ite_eq_right fun h => hb h.2]
 
-/-- The last block: evaluating on the matrix `pathCoeff` from the endpoint of a path sums over the
-paths `r` continuing it. -/
+/-- The last block: evaluating on the matrix {name}`pathCoeff` from the endpoint of a path sums over
+the paths $`r` continuing it. -/
 private theorem sum_pathCoeff_last {W : Type*} [AddCommGroup W] [Module R W] {k n : ℕ}
     (j : Fin (k + 1) → ℕ)
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin (k + 1) => Matrix Y Y B) W) (a z : X)
@@ -255,11 +265,12 @@ private theorem sum_pathCoeff_last {W : Type*} [AddCommGroup W] [Module R W] {k 
     simp only [ha, true_and, eq_comm (a := r 0)]
   · exact (Finset.sum_eq_zero fun r _ => ite_eq_right fun h => absurd h.1 ha).symm
 
-/-- **Cutting paths into blocks.** For lengths `j₀, …, j_{k-1}` with total `n`, summing a
-multilinear map `f` over the paths of length `n`, evaluated on the coefficient matrices of `P` on
-the `k` consecutive blocks of the entries of `Γ` along the path, is summing `f` over the paths
-`w₀ → ⋯ → w_k` of the matrices `pathCoeff Γ (j t)`: a path of length `n` is the concatenation of its
-blocks. -/
+/-- *Cutting paths into blocks.* For lengths $`j_0, \ldots, j_{k-1}` with total {lean}`n`, summing a
+multilinear map {lean}`f` over the paths of length {lean}`n`, evaluated on the coefficient matrices
+of {lean}`P` on the {lean}`k` consecutive blocks of the entries of {lean}`Γ` along the path, is
+summing {lean}`f` over the paths $`w_0 \to \cdots \to w_k` of the matrices
+{lean}`fun t => P.pathCoeff Γ (j t)`: a path of length {lean}`n` is the concatenation of its blocks.
+-/
 private theorem sum_pathBlock {W : Type*} [AddCommGroup W] [Module R W] (k : ℕ) (j : Fin k → ℕ)
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin k => Matrix Y Y B) W) (a z : X) (n : ℕ)
     (hn : Fin.partialSum j (Fin.last k) = n) :
@@ -284,8 +295,8 @@ private theorem sum_pathBlock {W : Type*} [AddCommGroup W] [Module R W] (k : ℕ
     rw [sum_pathCoeff_snoc P Γ j f a z,
       Finset.sum_congr rfl fun m _ => (ih (Fin.init j) _ m _ rfl).symm, sum_pathCoeff_last]
 
-/-- Under either boundedness hypothesis the evaluations of the operations of `P` along the paths
-of the coefficient matrix of a type `D` structure `N` vanish from some length on. -/
+/-- Under either boundedness hypothesis the evaluations of the operations of {lean}`P` along the
+paths of the coefficient matrix of a type $`D` structure {lean}`N` vanish from some length on. -/
 private theorem exists_pathCoeff_coeff_eq_zero (N : TypeDStructure dA ιA X)
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) :
     ∃ J, ∀ len, J ≤ len → P.pathCoeff N.coeff len = 0 := by
@@ -295,7 +306,8 @@ private theorem exists_pathCoeff_coeff_eq_zero (N : TypeDStructure dA ιA X)
       simp [pathCoeff_coeff_apply, hJ len hlen]⟩
   · exact ⟨K, fun len hlen => P.pathCoeff_eq_zero N.coeff (hK len hlen)⟩
 
-/-- A path cut into `k < K` blocks of lengths less than `J` has length less than `K * J`. -/
+/-- A path cut into $`k < K` blocks of lengths less than {lean}`J` has length less than
+$`K \cdot J`. -/
 private theorem partialSum_last_lt_mul {k K J : ℕ} (hk : k < K) (hJ : 1 ≤ J) {j : Fin k → ℕ}
     (hj : j ∈ Fintype.piFinset fun _ : Fin k => range J) :
     Fin.partialSum j (Fin.last k) < K * J := by
@@ -319,7 +331,8 @@ private def cutOfPartialSum {k n : ℕ} (j : Fin k → ℕ) (hn : Fin.partialSum
   ⟨Fin.partialSum j t,
     Nat.lt_succ_of_le (hn ▸ Fin.monotone_partialSum (fun _ => Nat.zero_le _) (Fin.le_last t))⟩
 
-/-- The summand `T` of the operations of `M ⊠ P` along the entries of `Γ` on paths, at a cut. -/
+/-- The summand $`T` of the operations of $`M \boxtimes P` along the entries of {lean}`Γ` on paths,
+at a cut. -/
 private noncomputable def cutTerm {k n : ℕ} (φ : X → Y → M) (z : X) (y' : Y)
     (c : Fin (k + 1) → Fin (n + 1)) : M :=
   ∑ x : Fin (n + 1) → X with x (Fin.last n) = z,
@@ -333,8 +346,8 @@ private theorem cutTerm_eq_zero {k n : ℕ} (φ : X → Y → M) (z : X) (y' : Y
   rw [P.apply_blockMatrix_eq_zero_of_not_monotone _ ((Mm.matrix Y).act k) hc,
     LinearMap.zero_apply, Pi.zero_apply]
 
-/-- The contribution of the cut at the partial sums of `j` is the operation of the matrix module
-of the matrix module of `M` along the matrices `pathCoeff Γ (j t)`. -/
+/-- The contribution of the cut at the partial sums of {lean}`j` is the operation of the matrix
+module of the matrix module of {lean}`M` along the matrices {lean}`fun t => P.pathCoeff Γ (j t)`. -/
 private theorem cutTerm_cutOfPartialSum {k n : ℕ} (j : Fin k → ℕ)
     (hn : Fin.partialSum j (Fin.last k) = n) (φ : X → Y → M) (z : X) (y' : Y) :
     P.cutTerm Γ Mm φ z y' (cutOfPartialSum j hn) =
@@ -365,9 +378,9 @@ private theorem cutTerm_cutOfPartialSum {k n : ℕ} (j : Fin k → ℕ)
     · rw [h.1]
     · rfl
 
-/-- **Cuts are compositions.** The nondecreasing cuts `0 = c₀ ≤ ⋯ ≤ c_k = n` are the partial sums
-of the tuples of block lengths `j` with total `n`, and the contribution of a cut vanishes unless it
-is nondecreasing with blocks shorter than the bound `J` of the iterates. -/
+/-- *Cuts are compositions.* The nondecreasing cuts $`0 = c_0 \le \cdots \le c_k = n` are the
+partial sums of the tuples of block lengths $`j` with total {lean}`n`, and the contribution of a cut
+vanishes unless it is nondecreasing with blocks shorter than the bound {lean}`J` of the iterates. -/
 private theorem sum_cutTerm (k n J : ℕ) (hJ : ∀ len, J ≤ len → P.pathCoeff Γ len = 0)
     (φ : X → Y → M) (z : X) (y' : Y) :
     ∑ c : Fin (k + 1) → Fin (n + 1) with c 0 = 0 ∧ c (Fin.last k) = Fin.last n,
@@ -407,9 +420,9 @@ private theorem sum_cutTerm (k n J : ℕ) (hJ : ∀ len, J ≤ len → P.pathCoe
 
 variable [CharP R 2]
 
-/-- The operations of `M ⊠ P` along the entries of `Γ`, on paths of length `n`, sum the
-operations of the matrix module of the matrix module of `M` along the matrices `pathCoeff Γ`, over
-the tuples of block lengths with total `n`. -/
+/-- The operations of $`M \boxtimes P` along the entries of {lean}`Γ`, on paths of length {lean}`n`,
+sum the operations of the matrix module of the matrix module of {lean}`M` along the matrices
+{lean}`P.pathCoeff Γ`, over the tuples of block lengths with total {lean}`n`. -/
 private theorem typeABoxModule_matrixAct_apply (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) {K J : ℕ}
     (hK : ∀ k, K ≤ k → Mm.act k = 0) (hJ : ∀ len, J ≤ len → P.pathCoeff Γ len = 0) (n : ℕ)
     (φ : X → Y → M) (z : X) (y' : Y) :
@@ -426,13 +439,14 @@ private theorem typeABoxModule_matrixAct_apply (hM : ∃ K, ∀ k, K ≤ k → M
   refine Finset.sum_congr rfl fun k _ => ?_
   exact Finset.sum_comm
 
-/-- **Associativity of the box tensor product, for any twisting matrix.** For an `A∞` right module
-`M` over `B` whose operations vanish from some arity on, a type `DA` bimodule `P = ^B P_A` and a
-matrix `Γ` over `A` along whose paths the operations of `P` vanish from length `J` on, the
-differential of the matrix module of `M ⊠ P` twisted by `Γ` is the differential of the matrix module
-of `M` over `Y × X` twisted by the matrix whose entry from `(y, x)` to `(y', x')` is the sum over
-`len < J` of the entry from `y` to `y'` of `pathCoeff Γ len x x'`. No structure equation is
-asked of `Γ`. -/
+/-- *Associativity of the box tensor product, for any twisting matrix.* For an $`A_\infty` right
+module {lean}`M` over {lean}`B` whose operations vanish from some arity on, a type $`DA` bimodule
+$`P = {}^B P_A` and a matrix {lean}`Γ` over {lean}`A` along whose paths the operations of {lean}`P`
+vanish from length {lean}`J` on, the differential of the matrix module of $`M \boxtimes P` twisted
+by {lean}`Γ` is the differential of the matrix module of {lean}`M` over $`Y \times X` twisted by the
+matrix whose entry from $`(y, x)` to $`(y', x')` is the sum over $`len < J` of the entry from $`y`
+to {lean}`y'` of $`\operatorname{pathCoeff}(\Gamma, len, x, x')`. No structure equation is asked of
+{lean}`Γ`. -/
 theorem twistedDifferential_matrix_typeABoxModule_apply (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     {J : ℕ} (hJ : ∀ len, J ≤ len → P.pathCoeff Γ len = 0) (φ : X → Y → M) (z : X) (y' : Y) :
     ((P.typeABoxModule Mm hM).matrix X).twistedDifferential Γ φ z y' =
@@ -479,12 +493,14 @@ theorem twistedDifferential_matrix_typeABoxModule_apply (hM : ∃ K, ∀ k, K �
   exact Finset.sum_fiberwise_of_maps_to (fun j hj => Finset.mem_range.mpr
     (partialSum_last_lt_mul (Finset.mem_range.mp hk) (by omega) hj)) _
 
-/-- **Associativity of the box tensor product, on row vectors.** For an `A∞` right module `M`
-over `B` whose operations vanish from some arity on, a type `DA` bimodule `P = ^B P_A` and a type
-`D` structure `N` over `A`, one of `N` and `P` bounded, the box tensor differential of the type `A`
-module `M ⊠ P` with `N` is the differential of the matrix module of `M` over the generators
-`y ⊗ x` twisted by the coefficient matrix of `P ⊠ N`: on a row vector `φ`, standing for
-`∑ m ⊗ y ⊗ x` with coefficients `φ x y`, both sides agree at every generator `y' ⊗ z`. -/
+/-- *Associativity of the box tensor product, on row vectors.* For an $`A_\infty` right module
+{lean}`M` over {lean}`B` whose operations vanish from some arity on, a type $`DA` bimodule
+$`P = {}^B P_A` and a type $`D` structure {lean}`N` over {lean}`A`, one of {lean}`N` and {lean}`P`
+bounded, the box tensor differential of the type {lean}`A` module $`M \boxtimes P` with {lean}`N` is
+the differential of the matrix module of {lean}`M` over the generators $`y \otimes x` twisted by the
+coefficient matrix of $`P \boxtimes N`: on a row vector {lean}`φ`, standing for
+$`\sum m \otimes y \otimes x` with coefficients $`\varphi x y`, both sides agree at every generator
+$`y' \otimes z`. -/
 theorem typeABoxDifferential_typeABoxModule_apply (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (φ : X → Y → M) (z : X) (y' : Y) :
     N.typeABoxDifferential (P.typeABoxModule Mm hM) φ z y' =
@@ -497,10 +513,12 @@ theorem typeABoxDifferential_typeABoxModule_apply (hM : ∃ K, ∀ k, K ≤ k �
   rw [TypeDStructure.typeABoxDifferential_def,
     P.twistedDifferential_matrix_typeABoxModule_apply N.coeff Mm hM hJ, hC]
 
-/-- **Associativity of the box tensor product**, `(M ⊠ P) ⊠ N = M ⊠ (P ⊠ N)`, for an `A∞` module
-`M` whose operations vanish from some arity on: the box tensor differential of the type `A` module
-`M ⊠ P` with `N` is the box tensor differential of `M` with the type `D` structure `P ⊠ N`, under
-the identification of the row vectors `X → Y → M` with the row vectors `Y × X → M`. -/
+/-- *Associativity of the box tensor product*,
+$`(M \boxtimes P) \boxtimes N = M \boxtimes (P \boxtimes N)`, for an $`A_\infty` module {lean}`M`
+whose operations vanish from some arity on: the box tensor differential of the type {lean}`A` module
+$`M \boxtimes P` with {lean}`N` is the box tensor differential of {lean}`M` with the type $`D`
+structure $`P \boxtimes N`, under the identification of the row vectors $`X \to Y \to M` with the
+row vectors $`Y \times X \to M`. -/
 theorem typeABoxDifferential_typeABoxModule (hdB : IsUngradedDGAlgebra dB)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (φ : X → Y → M) (z : X) (y' : Y) :

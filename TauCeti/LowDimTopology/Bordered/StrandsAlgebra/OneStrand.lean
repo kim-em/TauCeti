@@ -7,47 +7,53 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Occupancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates on the one-strand summand of a matched algebra
 
-Let `M` be a matching on a finite linearly ordered set `α`. The summand
-`TauCeti.StrandsAlgebra.matchedSummand R M 1` of the matched subalgebra with one strand has the
-basis consisting of the idempotents `I({p})` of the matched pairs `p` and the single strands of
-the chords `u < v` (`TauCeti.StrandsAlgebra.oneStrandSummandBasis`), the basis
-`TauCeti.StrandsAlgebra.oneStrandBasis` of the one-strand part of the matched subalgebra read on
-the summand. For the genus-one pointed matched circle this is the basis `ι₀, ι₁, ρ₁, ρ₂, ρ₃, ρ₁₂,
-ρ₂₃, ρ₁₂₃` of the torus algebra.
+Let $`M` be a matching on a finite linearly ordered set $`\alpha`. The summand
+$`\operatorname{matchedSummand}(R, M, 1)` of the matched subalgebra with one strand has the basis
+consisting of the idempotents $`I(\{p\})` of the matched pairs $`p` and the single strands of the
+chords $`u < v` ({forward}`TauCeti.StrandsAlgebra.oneStrandSummandBasis`), the basis
+{name}`TauCeti.StrandsAlgebra.oneStrandBasis` of the one-strand part of the matched subalgebra read
+on the summand. For the genus-one pointed matched circle this is the basis
+$`\iota_0, \iota_1, \rho_1, \rho_2, \rho_3, \rho_{12}, \rho_{23}, \rho_{123}` of the torus algebra.
 
-The coordinate of the idempotent of `p` (`TauCeti.StrandsAlgebra.oneStrandIdemCoord`) and the
-coordinate of a chord (`TauCeti.StrandsAlgebra.oneStrandChordCoord`) of a product are computed from
-the coordinates of the factors. A chord from `a` to `b` times a chord from `c` to `d` is the chord
-from `a` to `d` when `b = c` and zero otherwise, an idempotent fixes the chords starting or ending
-at its pair, and the idempotents are orthogonal. Hence the idempotent coordinates are
-multiplicative (`TauCeti.StrandsAlgebra.oneStrandIdemCoord_mul`), and the coordinate of the chord
-from `u` to `v` of a product `x y` is
+The coordinate of the idempotent of $`p` ({forward}`TauCeti.StrandsAlgebra.oneStrandIdemCoord`) and
+the coordinate of a chord ({name}`TauCeti.StrandsAlgebra.oneStrandChordCoord`) of a product are
+computed from the coordinates of the factors. A chord from $`a` to $`b` times a chord from $`c` to
+$`d` is the chord from $`a` to $`d` when $`b = c` and zero otherwise, an idempotent fixes the chords
+starting or ending at its pair, and the idempotents are orthogonal. Hence the idempotent coordinates
+are multiplicative ({forward}`TauCeti.StrandsAlgebra.oneStrandIdemCoord_mul`), and the coordinate of
+the chord from $`u` to $`v` of a product $`x y` is
 
-`c_{I(u)}(x) c_{uv}(y) + c_{uv}(x) c_{I(v)}(y) + ∑_{u < m < v} c_{um}(x) c_{mv}(y)`
+$`c_{I(u)}(x) c_{uv}(y) + c_{uv}(x) c_{I(v)}(y) + \sum_{u < m < v} c_{um}(x) c_{mv}(y)`
 
-(`TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`), where `I(u)` is the idempotent of the pair of
-`u`: the chord is either kept by an idempotent on one side or broken at an intermediate point `m`.
+({forward}`TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`), where $`I(u)` is the idempotent of the
+pair of $`u`: the chord is either kept by an idempotent on one side or broken at an intermediate
+point $`m`.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.oneStrandSummandBasis`: the basis of the matched summand with one strand.
-* `TauCeti.StrandsAlgebra.oneStrandIdemCoord`: the coordinate of an idempotent.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandSummandBasis`: the basis of the matched summand with one
+  strand.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandIdemCoord`: the coordinate of an idempotent.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.oneStrandChordCoord_eq_coord`: the chord coordinates are the
+* {forward}`TauCeti.StrandsAlgebra.oneStrandChordCoord_eq_coord`: the chord coordinates are the
   coordinates of the basis.
-* `TauCeti.StrandsAlgebra.oneStrandIdemCoord_mul`: idempotent coordinates are multiplicative.
-* `TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`: the chord coordinates of a product.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandIdemCoord_mul`: idempotent coordinates are
+  multiplicative.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandChordCoord_mul`: the chord coordinates of a product.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 and
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1 and
   §3.2 (the strands algebra and the algebra of a pointed matched circle).
 -/
 
@@ -78,8 +84,8 @@ theorem toSubmodule_matchedSummand_one :
     fun h φ hφ ↦ h φ (Finsupp.mem_support_iff.2 hφ)⟩
 
 variable (R) in
-/-- **The basis of the matched summand with one strand**: the idempotent `I({p})` of each matched
-pair `p` and the single strand of each chord `u < v`. -/
+/-- *The basis of the matched summand with one strand*: the idempotent $`I(\{p\})` of each matched
+pair $`p` and the single strand of each chord $`u < v`. -/
 def oneStrandSummandBasis :
     Module.Basis (Set.range M ⊕ {p : α × α // p.1 < p.2}) R (matchedSummand R M 1) :=
   (oneStrandBasis R M).map (LinearEquiv.ofEq _ _ (toSubmodule_matchedSummand_one M)).symm
@@ -101,8 +107,8 @@ theorem oneStrandSummandBasis_inr (c : {p : α × α // p.1 < p.2}) :
     simp
 
 variable (R) in
-/-- The coordinate of the idempotent `I({p})` of a matched pair `p` on the matched summand with one
-strand. -/
+/-- The coordinate of the idempotent $`I(\{p\})` of a matched pair {lean}`p` on the matched summand
+with one strand. -/
 def oneStrandIdemCoord (p : Set.range M) : Module.Dual R (matchedSummand R M 1) :=
   (oneStrandSummandBasis R M).coord (.inl p)
 
@@ -112,7 +118,7 @@ theorem oneStrandIdemCoord_eq_coord (p : Set.range M) :
     oneStrandIdemCoord R M p = (oneStrandSummandBasis R M).coord (.inl p) :=
   (rfl)
 
-/-- The coordinate of an idempotent on an idempotent is `1` if they agree and `0` otherwise. -/
+/-- The coordinate of an idempotent on an idempotent is $`1` if they agree and $`0` otherwise. -/
 @[simp]
 theorem oneStrandIdemCoord_oneStrandIdem (p q : Set.range M) :
     oneStrandIdemCoord R M p (oneStrandIdem R M q) = if q = p then 1 else 0 := by
@@ -120,7 +126,7 @@ theorem oneStrandIdemCoord_oneStrandIdem (p q : Set.range M) :
     Module.Basis.repr_self, Finsupp.single_apply]
   exact if_congr (Sum.inl_injective.eq_iff.trans eq_comm) rfl rfl
 
-/-- The coordinate of an idempotent on a chord is `0`. -/
+/-- The coordinate of an idempotent on a chord is $`0`. -/
 @[simp]
 theorem oneStrandIdemCoord_oneStrandChord (p : Set.range M) {u v : α} (h : u < v) :
     oneStrandIdemCoord R M p (oneStrandChord R M h) = 0 := by
@@ -128,13 +134,13 @@ theorem oneStrandIdemCoord_oneStrandChord (p : Set.range M) {u v : α} (h : u < 
     Module.Basis.repr_self, Finsupp.single_apply]
   simp
 
-/-- The coordinate of the idempotent of `p` on the unit is `1`. -/
+/-- The coordinate of the idempotent of {lean}`p` on the unit is $`1`. -/
 @[simp]
 theorem oneStrandIdemCoord_one (p : Set.range M) : oneStrandIdemCoord R M p 1 = 1 := by
   rw [← sum_oneStrandIdem, map_sum, Fintype.sum_eq_single p fun q hq ↦ by simp [hq]]
   simp
 
-/-- **The chord coordinates are the coordinates of the basis** of the matched summand with one
+/-- *The chord coordinates are the coordinates of the basis* of the matched summand with one
 strand. -/
 theorem oneStrandChordCoord_eq_coord {u v : α} (h : u < v) :
     oneStrandChordCoord R M h = (oneStrandSummandBasis R M).coord (.inr ⟨(u, v), h⟩) := by
@@ -147,7 +153,7 @@ theorem oneStrandChordCoord_eq_coord {u v : α} (h : u < v) :
     simp [Subtype.ext_iff, Prod.ext_iff, eq_comm]
 
 /-- The coefficient of an element of the summand with one strand on the identity diagram of a
-point `a` is its coordinate on the idempotent of the pair `p` of `a`. -/
+point {lean}`a` is its coordinate on the idempotent of the pair {lean}`p` of {lean}`a`. -/
 theorem basis_repr_apply_idOn_singleton {a : α} {p : Set.range M} (hp : M a = p)
     (x : matchedSummand R M 1) :
     (basis R α).repr x (idOn {a}) = oneStrandIdemCoord R M p x := by
@@ -188,8 +194,8 @@ private theorem oneStrandIdemCoord_basis_mul_basis (p : Set.range M)
       simp
     · simp [oneStrandChord_mul_oneStrandChord_of_ne M hac hac' hc]
 
-/-- **The idempotent coordinates are multiplicative**: the coefficient of `I({p})` in a product is
-the product of the coefficients of `I({p})` in the factors. -/
+/-- *The idempotent coordinates are multiplicative*: the coefficient of $`I(\{p\})` in a product is
+the product of the coefficients of $`I(\{p\})` in the factors. -/
 @[simp]
 theorem oneStrandIdemCoord_mul (p : Set.range M) (x y : matchedSummand R M 1) :
     oneStrandIdemCoord R M p (x * y) = oneStrandIdemCoord R M p x * oneStrandIdemCoord R M p y := by
@@ -200,8 +206,8 @@ theorem oneStrandIdemCoord_mul (p : Set.range M) (x y : matchedSummand R M 1) :
   simpa using LinearMap.congr_fun₂ this x y
 
 omit [DecidableEq β] in
-/-- The sum over the intermediate points `u < m < v` of `c_{um}(ρ_{ac}) c_{mv}(ρ_{a'c'})` vanishes
-unless `a = u`, `c = a'` and `c' = v`. -/
+/-- The sum over the intermediate points $`u < m < v` of $`c_{um}(\rho_{ac}) c_{mv}(\rho_{a'c'})`
+vanishes unless $`a = u`, $`c = a'` and $`c' = v`. -/
 private theorem sum_oneStrandChordCoord_mul_eq_zero {u v a c a' c' : α} (hac : a < c)
     (hac' : a' < c') (h : ¬(a = u ∧ c = a' ∧ c' = v)) :
     ∑ m : {m : α // u < m ∧ m < v}, oneStrandChordCoord R M m.property.1 (oneStrandChord R M hac) *
@@ -260,10 +266,11 @@ private theorem oneStrandChordCoord_basis_mul_basis {u v : α} (h : u < v)
     · rw [oneStrandChord_mul_oneStrandChord_of_ne M hac hac' hca, map_zero]
       exact (sum_oneStrandChordCoord_mul_eq_zero M hac hac' fun ⟨_, h₂, _⟩ ↦ hca h₂).symm
 
-/-- **The chord coordinates of a product.** The coefficient of the chord from `u` to `v` in `x y`
-is `c_{I(u)}(x) c_{uv}(y) + c_{uv}(x) c_{I(v)}(y) + ∑_{u < m < v} c_{um}(x) c_{mv}(y)`, where `I(u)`
-and `I(v)` are the idempotents of the pairs of `u` and `v`: the chord is kept by an idempotent on
-one side, or broken at an intermediate point `m`. -/
+/-- *The chord coordinates of a product.* The coefficient of the chord from {lean}`u` to {lean}`v`
+in $`x y` is
+$`c_{I(u)}(x) c_{uv}(y) + c_{uv}(x) c_{I(v)}(y) + \sum_{u < m < v} c_{um}(x) c_{mv}(y)`, where
+$`I(u)` and $`I(v)` are the idempotents of the pairs of {lean}`u` and {lean}`v`: the chord is kept
+by an idempotent on one side, or broken at an intermediate point $`m`. -/
 theorem oneStrandChordCoord_mul {u v : α} (h : u < v) (x y : matchedSummand R M 1) :
     oneStrandChordCoord R M h (x * y) =
       oneStrandIdemCoord R M ⟨M u, u, rfl⟩ x * oneStrandChordCoord R M h y +

@@ -7,79 +7,84 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.AlphaComponent
 public import TauCeti.LowDimTopology.Heegaard.SpincAdmissibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong admissibility
 
 Strong admissibility restricts periodic domains using the Maslov index of a chosen generator.
-For a nonzero periodic domain of nonnegative index `2m`, some region must have multiplicity
-greater than `m`. We use the rational half-index because the abstract region system accepts
+For a nonzero periodic domain of nonnegative index $`2m`, some region must have multiplicity
+greater than $`m`. We use the rational half-index because the abstract region system accepts
 an arbitrary Euler-characteristic function; on a geometric Heegaard diagram this is the usual
 integer-valued condition. In particular, an index-zero periodic domain has both positive and
-negative coefficients, so strong admissibility at `x` implies weak admissibility at `x`
-(`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`).
+negative coefficients, so strong admissibility at $`x` implies weak admissibility at $`x`
+({name}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt`).
 
-Through weak admissibility at the terminal generator `y`, this makes nonnegative domains from
-`x` to `y` with fixed basepoint multiplicities and fixed Maslov index finite
-(`HeegaardRegionSystem.WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index`).
-In a singly pointed diagram of a closed surface, strong admissibility at `y` gives more: the
-nonnegative domains from `x` to `y` with fixed Maslov index are finite whatever their basepoint
-multiplicity. A domain from `y` to itself is a periodic domain plus `n_z` copies of the whole
-surface `Σ`, which has Maslov index two, so strong admissibility at `y` is the statement that
-no nonzero nonnegative domain from `y` to itself has Maslov index zero, and Dickson's lemma turns
-this into finiteness. This is the finiteness needed for differentials that count holomorphic
-disks of every basepoint multiplicity, recording `n_z` as a power of a formal variable `U`.
+Through weak admissibility at the terminal generator $`y`, this makes nonnegative domains from $`x`
+to $`y` with fixed basepoint multiplicities and fixed Maslov index finite
+({name (full := TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index)}`HeegaardRegionSystem.WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index`).
+In a singly pointed diagram of a closed surface, strong admissibility at $`y` gives more: the
+nonnegative domains from $`x` to $`y` with fixed Maslov index are finite whatever their basepoint
+multiplicity. A domain from $`y` to itself is a periodic domain plus $`n_z` copies of the whole
+surface $`\Sigma`, which has Maslov index two, so strong admissibility at $`y` is the statement that
+no nonzero nonnegative domain from $`y` to itself has Maslov index zero, and Dickson's lemma turns
+this into finiteness. This is the finiteness needed for differentials that count holomorphic disks
+of every basepoint multiplicity, recording $`n_z` as a power of a formal variable $`U`.
 
-The same holds in a multipointed diagram with basepoints `z₁, …, z_b` in distinct components of
-`Σ - α`, each a sphere with holes, as in a balanced diagram of a closed `3`-manifold. There a
-domain from `y` to itself is a periodic domain plus `n_{zᵢ}` copies of the domain `A(zᵢ)` of the
-component of each basepoint (`TauCeti.LowDimTopology.Heegaard.AlphaComponent`), which has Maslov
-index two, so strong admissibility at `y` again excludes nonzero nonnegative domains from `y` to
-itself of Maslov index zero, whatever their multiplicities at the basepoints. Both cases are
-instances of one statement
-(`HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains`): a nonnegative
-index-zero domain `E` from `y` to itself which is a periodic domain plus a domain `F` with
-`0 ≤ F ≤ k` and Maslov index `2 k` vanishes. In the multipointed case this is the finiteness behind
-the differentials that record the multiplicity at each basepoint `zᵢ` by its own variable `U_i`.
+The same holds in a multipointed diagram with basepoints $`z_1, \ldots, z_b` in distinct components
+of $`\Sigma - \alpha`, each a sphere with holes, as in a balanced diagram of a closed $`3`-manifold.
+There a domain from $`y` to itself is a periodic domain plus $`n_{z_i}` copies of the domain
+$`A(z_i)` of the component of each basepoint
+({module}`TauCeti.LowDimTopology.Heegaard.AlphaComponent`), which has Maslov index two, so strong
+admissibility at $`y` again excludes nonzero nonnegative domains from $`y` to itself of Maslov index
+zero, whatever their multiplicities at the basepoints. Both cases are instances of one statement
+({forward (full := TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains)}`HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains`):
+a nonnegative index-zero domain $`E` from $`y` to itself which is a periodic domain plus a domain
+$`F` with $`0 \le F \le k` and Maslov index $`2k` vanishes. In the multipointed case this is the
+finiteness behind the differentials that record the multiplicity at each basepoint $`z_i` by its own
+variable $`U_i`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible`: every nonzero periodic domain of
-  nonnegative Maslov index `2m` has a coefficient greater than `m`.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible`: every nonzero periodic domain of
+  nonnegative Maslov index $`2m` has a coefficient greater than $`m`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible.weaklyAdmissibleAt`: strong admissibility
-  at a generator implies weak admissibility there.
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains`: a
-  nonnegative index-zero domain from `y` to itself which is a periodic domain plus a domain `F`
-  with `0 ≤ F ≤ k` of Maslov index `2 k` is zero.
-* `HeegaardRegionSystem.finite_setOf_isDomainBetween_nonneg_index_of_forall_isDomainBetween_self`:
-  if the only nonnegative index-zero domain from `y` to itself is zero, the nonnegative domains
-  from `x` to `y` of each Maslov index are finite.
-* `TauCeti.HeegaardRegionSystem.stronglyAdmissible_iff_forall_isDomainBetween_self`: in a singly
-  pointed diagram, strong admissibility at `y` says that the only nonnegative domain from `y` to
-  itself of Maslov index zero is zero.
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index`:
-  in a singly pointed diagram, strong admissibility at `y` makes the nonnegative domains from `x`
-  to `y` of each Maslov index finite.
-* `TauCeti.HeegaardRegionSystem.stronglyAdmissible_iff_forall_finite`: conversely, this
-  finiteness characterizes strong admissibility at `y`.
-* `StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent` and
-  `StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index_of_alphaComponent`, in the
-  namespace `TauCeti.HeegaardRegionSystem`: the same two consequences of strong admissibility at
-  `y` in a multipointed diagram whose basepoints lie in distinct sphere-with-holes components of
-  `Σ - α`.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.weaklyAdmissibleAt`: strong
+  admissibility at a generator implies weak admissibility there.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains`: a
+  nonnegative index-zero domain from $`y` to itself which is a periodic domain plus a domain $`F`
+  with $`0 \le F \le k` of Maslov index $`2k` is zero.
+* {forward (full := TauCeti.HeegaardRegionSystem.finite_setOf_isDomainBetween_nonneg_index_of_forall_isDomainBetween_self)}`HeegaardRegionSystem.finite_setOf_isDomainBetween_nonneg_index_of_forall_isDomainBetween_self`:
+  if the only nonnegative index-zero domain from $`y` to itself is zero, the nonnegative domains
+  from $`x` to $`y` of each Maslov index are finite.
+* {forward}`TauCeti.HeegaardRegionSystem.stronglyAdmissible_iff_forall_isDomainBetween_self`: in a
+  singly pointed diagram, strong admissibility at $`y` says that the only nonnegative domain from
+  $`y` to itself of Maslov index zero is zero.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index`:
+  in a singly pointed diagram, strong admissibility at $`y` makes the nonnegative domains from $`x`
+  to $`y` of each Maslov index finite.
+* {forward}`TauCeti.HeegaardRegionSystem.stronglyAdmissible_iff_forall_finite`: conversely, this
+  finiteness characterizes strong admissibility at $`y`.
+* {forward (full := TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent)}`StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent`
+  and
+  {forward (full := TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index_of_alphaComponent)}`StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index_of_alphaComponent`,
+  in the namespace {name}`TauCeti.HeegaardRegionSystem`: the same two consequences of strong
+  admissibility at $`y` in a multipointed diagram whose basepoints lie in distinct sphere-with-holes
+  components of $`\Sigma - \alpha`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.2: Definition 4.10 (strong
   admissibility for a spin^c structure) and Lemmas 4.13–4.14 (finiteness of nonnegative classes
   in admissible diagrams).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (admissibility of multipointed
   Heegaard diagrams and the finiteness of their counts).
 -/
@@ -93,14 +98,14 @@ variable {n : ℕ} {Point Region Basepoint : Type*}
   [Fintype Point] [Fintype Region] [DecidableEq Region]
 
 variable (H) in
-/-- Strong admissibility at a generator `x`: every nonzero periodic domain `P` of nonnegative
+/-- Strong admissibility at a generator {lean}`x`: every nonzero periodic domain $`P` of nonnegative
 Maslov index has a coefficient strictly greater than half its index. The Euler characteristics
-of the regions are supplied by `χ`. -/
+of the regions are supplied by {lean}`χ`. -/
 def StronglyAdmissible (χ : Region → ℤ) (x : H.Generator) : Prop :=
   ∀ P ∈ H.periodicDomains, P ≠ 0 → 0 ≤ H.maslovIndex χ x x P →
     ∃ r, H.maslovIndex χ x x P / 2 < (P r : ℚ)
 
-/-- Strong admissibility at `x` means every nonzero periodic domain of nonnegative Maslov
+/-- Strong admissibility at {lean}`x` means every nonzero periodic domain of nonnegative Maslov
 index has a coefficient strictly greater than half its index. -/
 theorem stronglyAdmissible_iff {χ : Region → ℤ} {x : H.Generator} :
     H.StronglyAdmissible χ x ↔
@@ -122,8 +127,8 @@ theorem stronglyAdmissible_iff_of_isDomainBetween {χ : Region → ℤ} {x y : H
     rw [hμ] at hidx ⊢
     exact h P hP hne hidx
 
-/-- A strongly admissible diagram at `x` is weakly admissible at `x`: an index-zero periodic
-domain `P` must have a coefficient greater than zero, and so must `-P`. -/
+/-- A strongly admissible diagram at {lean}`x` is weakly admissible at {lean}`x`: an index-zero
+periodic domain {lean}`P` must have a coefficient greater than zero, and so must $`-P`. -/
 theorem StronglyAdmissible.weaklyAdmissibleAt {χ : Region → ℤ} {x : H.Generator}
     (hH : H.StronglyAdmissible χ x) : H.WeaklyAdmissibleAt χ x := by
   refine weaklyAdmissibleAt_def.mpr fun P hP hindex hne => ?_
@@ -144,8 +149,8 @@ section Finiteness
 variable {χ : Region → ℤ} {x y : H.Generator} {E : Region → ℤ}
 
 variable (H) in
-/-- The domains from `y` to itself of Maslov index zero at `y`; any two nonnegative domains from
-`x` to `y` of the same Maslov index differ by one of them. -/
+/-- The domains from {lean}`y` to itself of Maslov index zero at {lean}`y`; any two nonnegative
+domains from $`x` to {lean}`y` of the same Maslov index differ by one of them. -/
 private def selfDomainsIndexZero (χ : Region → ℤ) (y : H.Generator) :
     AddSubgroup (Region → ℤ) where
   carrier := {E | H.IsDomainBetween y y E ∧ H.maslovIndex χ y y E = 0}
@@ -158,12 +163,12 @@ private theorem mem_selfDomainsIndexZero :
     E ∈ H.selfDomainsIndexZero χ y ↔ H.IsDomainBetween y y E ∧ H.maslovIndex χ y y E = 0 :=
   Iff.rfl
 
-/-- **Strong admissibility excludes nonnegative index-zero domains from `y` to itself.** Let the
-diagram be strongly admissible at `y`, and let `E` be a nonnegative domain of Maslov index zero at
-`y` which is a periodic domain plus a domain `F` with `0 ≤ F ≤ k` and Maslov index `2 k` at `y`.
-Then `E = 0`. In a singly pointed diagram `F` is `n_z(E)` copies of the whole surface; in a
-multipointed one it is `n_{zᵢ}(E)` copies of the domain of the component of `Σ - α` containing
-each basepoint `zᵢ`. -/
+/-- *Strong admissibility excludes nonnegative index-zero domains from {lean}`y` to itself.* Let the
+diagram be strongly admissible at {lean}`y`, and let {lean}`E` be a nonnegative domain of Maslov
+index zero at {lean}`y` which is a periodic domain plus a domain {lean}`F` with $`0 \le F \le k` and
+Maslov index $`2k` at {lean}`y`. Then $`E = 0`. In a singly pointed diagram {lean}`F` is $`n_z(E)`
+copies of the whole surface; in a multipointed one it is $`n_{z_i}(E)` copies of the domain of the
+component of $`\Sigma - \alpha` containing each basepoint $`z_i`. -/
 theorem StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains (hH : H.StronglyAdmissible χ y)
     {F : Region → ℤ} {k : ℤ} (hE₀ : 0 ≤ E) (hμ : H.maslovIndex χ y y E = 0)
     (hEF : E - F ∈ H.periodicDomains) (hF₀ : 0 ≤ F) (hFk : ∀ r, F r ≤ k)
@@ -190,12 +195,13 @@ theorem StronglyAdmissible.eq_zero_of_sub_mem_periodicDomains (hH : H.StronglyAd
     exact_mod_cast (mul_eq_zero.mp h2k).resolve_left two_ne_zero
   exact funext fun r => le_antisymm (by simpa [hk] using hFk r) (hE₀ r)
 
-/-- If the only nonnegative domain from `y` to itself of Maslov index zero is zero, then only
-finitely many nonnegative domains connect `x` to `y` with prescribed Maslov index `m`: any two of
-them differ by a domain from `y` to itself of Maslov index zero. Strong admissibility at `y`
-supplies the hypothesis, both in a singly pointed diagram
-(`TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_isDomainBetween_self`) and in a
-multipointed one (`StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent`). -/
+/-- If the only nonnegative domain from {lean}`y` to itself of Maslov index zero is zero, then only
+finitely many nonnegative domains connect {lean}`x` to {lean}`y` with prescribed Maslov index
+{lean}`m`: any two of them differ by a domain from {lean}`y` to itself of Maslov index zero. Strong
+admissibility at {lean}`y` supplies the hypothesis, both in a singly pointed diagram
+({forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_isDomainBetween_self`) and in
+a multipointed one
+({forward}`StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent`). -/
 theorem finite_setOf_isDomainBetween_nonneg_index_of_forall_isDomainBetween_self
     (h : ∀ E, H.IsDomainBetween y y E → 0 ≤ E → H.maslovIndex χ y y E = 0 → E = 0)
     (x : H.Generator) (m : ℚ) :
@@ -212,10 +218,10 @@ section SinglyPointed
 variable [Subsingleton Basepoint] (hχ : ∑ r, χ r - Fintype.card Point = 2 - 2 * (n : ℤ))
 include hχ
 
-/-- In a singly pointed diagram of a closed surface of genus `n` that is strongly admissible at
-`y`, the only nonnegative domain from `y` to itself of Maslov index zero is zero. Unlike weak
-admissibility at `y`, which only excludes such domains with multiplicity zero at the basepoint,
-this excludes them for every basepoint multiplicity. -/
+/-- In a singly pointed diagram of a closed surface of genus {lean}`n` that is strongly admissible
+at {lean}`y`, the only nonnegative domain from {lean}`y` to itself of Maslov index zero is zero.
+Unlike weak admissibility at {lean}`y`, which only excludes such domains with multiplicity zero at
+the basepoint, this excludes them for every basepoint multiplicity. -/
 theorem StronglyAdmissible.eq_zero_of_isDomainBetween_self (hH : H.StronglyAdmissible χ y)
     (hE : H.IsDomainBetween y y E) (hE₀ : 0 ≤ E) (hμ : H.maslovIndex χ y y E = 0) : E = 0 := by
   -- Write `E = Q + m Σ` with `Q` periodic and `m ≥ 0`; the whole surface `Σ` has index two.
@@ -224,10 +230,11 @@ theorem StronglyAdmissible.eq_zero_of_isDomainBetween_self (hH : H.StronglyAdmis
     (fun _ => by simp) ?_
   rw [map_zsmul, maslovIndex_one_eq_two hχ, zsmul_eq_mul, mul_comm]
 
-/-- A singly pointed diagram of a closed surface of genus `n` is strongly admissible at `y`
-exactly when its only nonnegative domain from `y` to itself of Maslov index zero is zero. If a
-nonzero periodic domain `P` of index `2m ≥ 0` has every coefficient at most `m`, then a multiple
-of `m Σ - P` is a nonzero nonnegative domain of index zero from `y` to itself. -/
+/-- A singly pointed diagram of a closed surface of genus {lean}`n` is strongly admissible at
+{lean}`y` exactly when its only nonnegative domain from {lean}`y` to itself of Maslov index zero is
+zero. If a nonzero periodic domain $`P` of index $`2m \ge 0` has every coefficient at most $`m`,
+then a multiple of $`m \Sigma - P` is a nonzero nonnegative domain of index zero from {lean}`y` to
+itself. -/
 theorem stronglyAdmissible_iff_forall_isDomainBetween_self [Nonempty Basepoint] :
     H.StronglyAdmissible χ y ↔ ∀ E, H.IsDomainBetween y y E → 0 ≤ E →
       H.maslovIndex χ y y E = 0 → E = 0 := by
@@ -257,24 +264,24 @@ theorem stronglyAdmissible_iff_forall_isDomainBetween_self [Nonempty Basepoint] 
     simpa [(mem_periodicDomains_iff.mp hP).1 z] using congr_fun h0 (H.basepoint z)
   exact hne (funext fun r => by simpa [hk₀] using congr_fun h0 r)
 
-/-- In a singly pointed diagram of a closed surface of genus `n` that is strongly admissible at
-`y`, only finitely many nonnegative domains connect `x` to `y` with prescribed Maslov index `m`.
-Their basepoint multiplicities are not prescribed, in contrast to the finiteness given by weak
-admissibility at `y`
-(`WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index`);
-this is the finiteness behind differentials that record every basepoint multiplicity by a power
-of a formal variable. -/
+/-- In a singly pointed diagram of a closed surface of genus {lean}`n` that is strongly admissible
+at {lean}`y`, only finitely many nonnegative domains connect {lean}`x` to {lean}`y` with prescribed
+Maslov index {lean}`m`. Their basepoint multiplicities are not prescribed, in contrast to the
+finiteness given by weak admissibility at {lean}`y`
+({name}`WeaklyAdmissibleAt.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index`); this is the
+finiteness behind differentials that record every basepoint multiplicity by a power of a formal
+variable. -/
 theorem StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index
     (hH : H.StronglyAdmissible χ y) (x : H.Generator) (m : ℚ) :
     {D : Region → ℤ | H.IsDomainBetween x y D ∧ 0 ≤ D ∧ H.maslovIndex χ x y D = m}.Finite :=
   finite_setOf_isDomainBetween_nonneg_index_of_forall_isDomainBetween_self
     (fun _ => hH.eq_zero_of_isDomainBetween_self hχ) x m
 
-/-- A singly pointed diagram of a closed surface of genus `n` is strongly admissible at `y`
-exactly when, for every generator `x` and Maslov index `m`, only finitely many nonnegative
-domains connect `x` to `y` with this Maslov index. Without strong admissibility at `y`, the
-multiples of a nonzero nonnegative domain of index zero from `y` to itself are infinitely many
-such domains. -/
+/-- A singly pointed diagram of a closed surface of genus {lean}`n` is strongly admissible at
+{lean}`y` exactly when, for every generator $`x` and Maslov index $`m`, only finitely many
+nonnegative domains connect $`x` to {lean}`y` with this Maslov index. Without strong admissibility
+at {lean}`y`, the multiples of a nonzero nonnegative domain of index zero from {lean}`y` to itself
+are infinitely many such domains. -/
 theorem stronglyAdmissible_iff_forall_finite [Nonempty Basepoint] :
     H.StronglyAdmissible χ y ↔ ∀ (x : H.Generator) (m : ℚ),
       {D : Region → ℤ | H.IsDomainBetween x y D ∧ 0 ≤ D ∧ H.maslovIndex χ x y D = m}.Finite := by
@@ -295,13 +302,13 @@ variable [Finite Basepoint]
     2 - H.alphaComponentBoundaryCount (H.basepoint z))
 include hz hχ
 
-/-- **Strong admissibility in a multipointed diagram.** Let the basepoints lie in distinct
-components of `Σ - α`, each a sphere with holes, and let the diagram be strongly admissible at `y`.
-Then the only nonnegative domain from `y` to itself of Maslov index zero is zero, whatever its
-multiplicities at the basepoints. Such a domain `E` is a periodic domain plus `n_{zᵢ}(E)` copies of
-the domain `A(zᵢ)` of the component of each basepoint `zᵢ`, which has Maslov index two and
-coefficients at most one; this is the multipointed counterpart of
-`TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_isDomainBetween_self`. -/
+/-- *Strong admissibility in a multipointed diagram.* Let the basepoints lie in distinct components
+of $`\Sigma - \alpha`, each a sphere with holes, and let the diagram be strongly admissible at
+{lean}`y`. Then the only nonnegative domain from {lean}`y` to itself of Maslov index zero is zero,
+whatever its multiplicities at the basepoints. Such a domain {lean}`E` is a periodic domain plus
+$`n_{z_i}(E)` copies of the domain $`A(z_i)` of the component of each basepoint $`z_i`, which has
+Maslov index two and coefficients at most one; this is the multipointed counterpart of
+{name}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.eq_zero_of_isDomainBetween_self`. -/
 theorem StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent
     (hH : H.StronglyAdmissible χ y) (hE : H.IsDomainBetween y y E) (hE₀ : 0 ≤ E)
     (hμ : H.maslovIndex χ y y E = 0) : E = 0 := by
@@ -319,10 +326,10 @@ theorem StronglyAdmissible.eq_zero_of_isDomainBetween_self_of_alphaComponent
     rw [map_zsmul, H.maslovIndex_alphaComponentDomain_eq_two (hχ z), zsmul_eq_mul, mul_comm]
 
 /-- In a multipointed diagram whose basepoints lie in distinct sphere-with-holes components of
-`Σ - α` and which is strongly admissible at `y`, only finitely many nonnegative domains connect `x`
-to `y` with prescribed Maslov index `m`, whatever their multiplicities at the basepoints. This is
-the finiteness behind the multipointed differentials that record the multiplicity at each basepoint
-by a power of its own formal variable. -/
+$`\Sigma - \alpha` and which is strongly admissible at {lean}`y`, only finitely many nonnegative
+domains connect {lean}`x` to {lean}`y` with prescribed Maslov index {lean}`m`, whatever their
+multiplicities at the basepoints. This is the finiteness behind the multipointed differentials that
+record the multiplicity at each basepoint by a power of its own formal variable. -/
 theorem StronglyAdmissible.finite_setOf_isDomainBetween_nonneg_index_of_alphaComponent
     (hH : H.StronglyAdmissible χ y) (x : H.Generator) (m : ℚ) :
     {D : Region → ℤ | H.IsDomainBetween x y D ∧ 0 ≤ D ∧ H.maslovIndex χ x y D = m}.Finite :=

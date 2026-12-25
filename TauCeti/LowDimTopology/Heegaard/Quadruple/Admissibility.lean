@@ -10,61 +10,74 @@ public import TauCeti.Algebra.Group.AddSubgroup.NonnegativeCoset
 public import TauCeti.Algebra.Group.AddSubgroup.PositiveWeights
 public import TauCeti.LowDimTopology.Heegaard.Quadruple.Basic
 import TauCeti.Algebra.Group.AddSubgroup.ZMultiplesOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heegaard quadruple diagrams: periodic domains and weak admissibility
 
-Two rectangle domains of a pointed Heegaard quadruple diagram `(Σ, α, β, γ, δ, z)`
-(`TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain`) with the same corners and basepoint
-multiplicities differ by a *quadruply periodic domain*, one whose boundary is a sum of whole
-curves. Among these are the sums of *doubly periodic domains*, the periodic domains of the six
+Two rectangle domains of a pointed Heegaard quadruple diagram
+$`(\Sigma, \alpha, \beta, \gamma, \delta, z)`
+({name}`TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain`) with the same corners and
+basepoint multiplicities differ by a _quadruply periodic domain_, one whose boundary is a sum of
+whole curves. Among these are the sums of _doubly periodic domains_, the periodic domains of the six
 Heegaard diagrams formed by two of the four families. Ozsváth and Szabó call a quadruple *weakly
 admissible* when every nonzero sum of doubly periodic domains has both positive and negative
-coefficients (`TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible`); then each class of domains
-modulo these sums contains only finitely many nonnegative domains
-(`TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_nonneg_sub_mem`), which is the
-finiteness behind the rectangle counts. As for triples, the condition quantifies over all doubly
-periodic domains, without restricting to those with zero pairing against the first Chern class of
-a spin^c structure.
+coefficients ({forward}`TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible`); then each class of
+domains modulo these sums contains only finitely many nonnegative domains
+({forward}`TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_nonneg_sub_mem`),
+which is the finiteness behind the rectangle counts. As for triples, the condition quantifies over
+all doubly periodic domains, without restricting to those with zero pairing against the first Chern
+class of a spin^c structure.
 
 ## Main definitions
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `quadruplyPeriodicDomains` and `doublyPeriodicDomains`: the quadruply periodic domains and the
-  sums of periodic domains of the six Heegaard diagrams of the quadruple.
-* `alphaBetaPeriodicDomains` and its five counterparts: the periodic domains of the six Heegaard
-  diagrams of the quadruple.
-* `WeaklyAdmissible`: every nonzero sum of doubly periodic domains has both positive and negative
-  coefficients.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.quadruplyPeriodicDomains)}`quadruplyPeriodicDomains`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.doublyPeriodicDomains)}`doublyPeriodicDomains`:
+  the quadruply periodic domains and the sums of periodic domains of the six Heegaard diagrams of
+  the quadruple.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.alphaBetaPeriodicDomains)}`alphaBetaPeriodicDomains`
+  and its five counterparts: the periodic domains of the six Heegaard diagrams of the quadruple.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible)}`WeaklyAdmissible`:
+  every nonzero sum of doubly periodic domains has both positive and negative coefficients.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardQuadrupleRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardQuadrupleRegionSystem`:
 
-* `mem_quadruplyPeriodicDomains_iff_exists_curves`: a domain is quadruply periodic exactly when it
-  avoids the basepoints and its boundary is a combination of whole curves.
-* `IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff`: the rectangle domains with given
-  corners and basepoint multiplicities form a coset of the quadruply periodic domains.
-* `IsAlphaBetaDomainBetween.sub_mem_alphaBetaPeriodicDomains_iff` and its three counterparts: the
-  disk domains of each corner diagram with given ends and basepoint multiplicities form a coset of
-  its periodic domains.
-* `IsRectangleDomain.sub_mem_doublyPeriodicDomains_sup_zmultiples_one`: in a singly pointed
-  quadruple whose quadruply periodic domains are sums of doubly periodic domains, the rectangle
-  domains with given corners lie in one class, up to copies of the whole surface.
-* `weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`: weak admissibility is the existence of
-  a strictly positive area form vanishing on doubly periodic domains.
-* `WeaklyAdmissible.finite_setOf_nonneg_sub_mem` and
-  `weaklyAdmissible_iff_forall_finite_setOf_nonneg_sub_mem`: weak admissibility is the finiteness
-  of the nonnegative domains in each class.
-* `WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg`: in a weakly admissible
-  quadruple whose quadruply periodic domains are sums of doubly periodic domains, only finitely
-  many nonnegative rectangle domains have given corners and basepoint multiplicities.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.mem_quadruplyPeriodicDomains_iff_exists_curves)}`mem_quadruplyPeriodicDomains_iff_exists_curves`:
+  a domain is quadruply periodic exactly when it avoids the basepoints and its boundary is a
+  combination of whole curves.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff)}`IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff`:
+  the rectangle domains with given corners and basepoint multiplicities form a coset of the
+  quadruply periodic domains.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsAlphaBetaDomainBetween.sub_mem_alphaBetaPeriodicDomains_iff)}`IsAlphaBetaDomainBetween.sub_mem_alphaBetaPeriodicDomains_iff`
+  and its three counterparts: the disk domains of each corner diagram with given ends and basepoint
+  multiplicities form a coset of its periodic domains.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.IsRectangleDomain.sub_mem_doublyPeriodicDomains_sup_zmultiples_one)}`IsRectangleDomain.sub_mem_doublyPeriodicDomains_sup_zmultiples_one`:
+  in a singly pointed quadruple whose quadruply periodic domains are sums of doubly periodic
+  domains, the rectangle domains with given corners lie in one class, up to copies of the whole
+  surface.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero)}`weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero`:
+  weak admissibility is the existence of a strictly positive area form vanishing on doubly periodic
+  domains.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_nonneg_sub_mem)}`WeaklyAdmissible.finite_setOf_nonneg_sub_mem`
+  and
+  {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.weaklyAdmissible_iff_forall_finite_setOf_nonneg_sub_mem)}`weaklyAdmissible_iff_forall_finite_setOf_nonneg_sub_mem`:
+  weak admissibility is the finiteness of the nonnegative domains in each class.
+* {forward (full := TauCeti.HeegaardQuadrupleRegionSystem.WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg)}`WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg`:
+  in a weakly admissible quadruple whose quadruply periodic domains are sums of doubly periodic
+  domains, only finitely many nonnegative rectangle domains have given corners and basepoint
+  multiplicities.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §8.4 (Heegaard quadruples, Whitney
   rectangles, their admissibility and the associativity of the triangle maps).
 -/
@@ -92,7 +105,7 @@ variable {x : Q.alphaBeta.Generator} {y : Q.betaGamma.Generator} {v : Q.gammaDel
 
 variable (Q) in
 /-- The quadruply periodic domains: the domains with multiplicity zero at every basepoint whose
-boundary is a sum of whole `α`-, `β`-, `γ`- and `δ`-curves. -/
+boundary is a sum of whole $`\alpha`-, $`\beta`-, $`\gamma`- and $`\delta`-curves. -/
 def quadruplyPeriodicDomains : AddSubgroup (Region → ℤ) where
   carrier := {P | (∀ z, P (Q.basepoint z) = 0) ∧ Q.alphaArcBoundary (Q.alphaBoundary P) = 0 ∧
     Q.betaArcBoundary (Q.betaBoundary P) = 0 ∧ Q.gammaArcBoundary (Q.gammaBoundary P) = 0 ∧
@@ -112,7 +125,8 @@ theorem mem_quadruplyPeriodicDomains_iff :
   Iff.rfl
 
 /-- A domain is quadruply periodic exactly when it has multiplicity zero at every basepoint and its
-boundary is `∑ aᵢ αᵢ + ∑ bⱼ βⱼ + ∑ cₖ γₖ + ∑ dₗ δₗ` for some integers `aᵢ`, `bⱼ`, `cₖ`, `dₗ`. -/
+boundary is $`\sum a_i \alpha_i + \sum b_j \beta_j + \sum c_k \gamma_k + \sum d_l \delta_l` for some
+integers $`a_i`, $`b_j`, $`c_k`, $`d_l`. -/
 theorem mem_quadruplyPeriodicDomains_iff_exists_curves :
     P ∈ Q.quadruplyPeriodicDomains ↔ (∀ z, P (Q.basepoint z) = 0) ∧
       (∃ a : Fin n → ℤ, ∀ p, P (Q.alphaLeft p) - P (Q.alphaRight p) =
@@ -126,9 +140,10 @@ theorem mem_quadruplyPeriodicDomains_iff_exists_curves :
   simp [alphaArcBoundary_eq_zero_iff, betaArcBoundary_eq_zero_iff, gammaArcBoundary_eq_zero_iff,
     deltaArcBoundary_eq_zero_iff]
 
-/-- Given a rectangle domain `D` with corners `x`, `y`, `v`, `u`, another domain `D'` is a
-rectangle domain with the same corners and basepoint multiplicities exactly when `D' - D` is
-quadruply periodic. So these rectangle domains form a coset of the quadruply periodic domains. -/
+/-- Given a rectangle domain {lean}`D` with corners {lean}`x`, {lean}`y`, {lean}`v`, {lean}`u`,
+another domain {lean}`D'` is a rectangle domain with the same corners and basepoint multiplicities
+exactly when $`D' - D` is quadruply periodic. So these rectangle domains form a coset of the
+quadruply periodic domains. -/
 theorem IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff
     (hD : Q.IsRectangleDomain x y v u D) :
     D' - D ∈ Q.quadruplyPeriodicDomains ↔
@@ -139,39 +154,39 @@ theorem IsRectangleDomain.sub_mem_quadruplyPeriodicDomains_iff
   tauto
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, α, β)`, read in the regions of the
-quadruple: the domains with multiplicity zero at every basepoint and no `γ`- or `δ`-boundary whose
-`α`- and `β`-boundaries are sums of whole curves. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \alpha, \beta)`, read in the regions of
+the quadruple: the domains with multiplicity zero at every basepoint and no $`\gamma`- or
+$`\delta`-boundary whose $`\alpha`- and $`\beta`-boundaries are sums of whole curves. -/
 def alphaBetaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.gammaBoundary.ker ⊓ Q.deltaBoundary.ker)
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, β, γ)`, read in the regions of the
-quadruple: the quadruply periodic domains with no `α`- or `δ`-boundary. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \beta, \gamma)`, read in the regions of
+the quadruple: the quadruply periodic domains with no $`\alpha`- or $`\delta`-boundary. -/
 def betaGammaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.alphaBoundary.ker ⊓ Q.deltaBoundary.ker)
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, γ, δ)`, read in the regions of the
-quadruple: the quadruply periodic domains with no `α`- or `β`-boundary. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \gamma, \delta)`, read in the regions of
+the quadruple: the quadruply periodic domains with no $`\alpha`- or $`\beta`-boundary. -/
 def gammaDeltaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.alphaBoundary.ker ⊓ Q.betaBoundary.ker)
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, α, δ)`, read in the regions of the
-quadruple: the quadruply periodic domains with no `β`- or `γ`-boundary. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \alpha, \delta)`, read in the regions of
+the quadruple: the quadruply periodic domains with no $`\beta`- or $`\gamma`-boundary. -/
 def alphaDeltaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.betaBoundary.ker ⊓ Q.gammaBoundary.ker)
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, α, γ)`, read in the regions of the
-quadruple: the quadruply periodic domains with no `β`- or `δ`-boundary. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \alpha, \gamma)`, read in the regions of
+the quadruple: the quadruply periodic domains with no $`\beta`- or $`\delta`-boundary. -/
 def alphaGammaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.betaBoundary.ker ⊓ Q.deltaBoundary.ker)
 
 variable (Q) in
-/-- The periodic domains of the Heegaard diagram `(Σ, β, δ)`, read in the regions of the
-quadruple: the quadruply periodic domains with no `α`- or `γ`-boundary. -/
+/-- The periodic domains of the Heegaard diagram $`(\Sigma, \beta, \delta)`, read in the regions of
+the quadruple: the quadruply periodic domains with no $`\alpha`- or $`\gamma`-boundary. -/
 def betaDeltaPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.quadruplyPeriodicDomains ⊓ (Q.alphaBoundary.ker ⊓ Q.gammaBoundary.ker)
 
@@ -211,8 +226,8 @@ theorem mem_betaDeltaPeriodicDomains_iff :
       P ∈ Q.quadruplyPeriodicDomains ∧ Q.alphaBoundary P = 0 ∧ Q.gammaBoundary P = 0 :=
   Iff.rfl
 
-/-- A domain from a generator `x` of `(Σ, α, β)` to itself avoiding the basepoints is exactly a
-periodic domain of `(Σ, α, β)`. -/
+/-- A domain from a generator {lean}`x` of $`(\Sigma, \alpha, \beta)` to itself avoiding the
+basepoints is exactly a periodic domain of $`(\Sigma, \alpha, \beta)`. -/
 theorem isAlphaBetaDomainBetween_self_iff :
     Q.IsAlphaBetaDomainBetween x x P ∧ (∀ z, P (Q.basepoint z) = 0) ↔
       P ∈ Q.alphaBetaPeriodicDomains := by
@@ -220,8 +235,8 @@ theorem isAlphaBetaDomainBetween_self_iff :
     mem_alphaBetaPeriodicDomains_iff, mem_quadruplyPeriodicDomains_iff]
   constructor <;> intro h <;> simp_all
 
-/-- A domain from a generator `y` of `(Σ, β, γ)` to itself avoiding the basepoints is exactly a
-periodic domain of `(Σ, β, γ)`. -/
+/-- A domain from a generator {lean}`y` of $`(\Sigma, \beta, \gamma)` to itself avoiding the
+basepoints is exactly a periodic domain of $`(\Sigma, \beta, \gamma)`. -/
 theorem isBetaGammaDomainBetween_self_iff :
     Q.IsBetaGammaDomainBetween y y P ∧ (∀ z, P (Q.basepoint z) = 0) ↔
       P ∈ Q.betaGammaPeriodicDomains := by
@@ -229,8 +244,8 @@ theorem isBetaGammaDomainBetween_self_iff :
     mem_betaGammaPeriodicDomains_iff, mem_quadruplyPeriodicDomains_iff]
   constructor <;> intro h <;> simp_all
 
-/-- A domain from a generator `v` of `(Σ, γ, δ)` to itself avoiding the basepoints is exactly a
-periodic domain of `(Σ, γ, δ)`. -/
+/-- A domain from a generator {lean}`v` of $`(\Sigma, \gamma, \delta)` to itself avoiding the
+basepoints is exactly a periodic domain of $`(\Sigma, \gamma, \delta)`. -/
 theorem isGammaDeltaDomainBetween_self_iff :
     Q.IsGammaDeltaDomainBetween v v P ∧ (∀ z, P (Q.basepoint z) = 0) ↔
       P ∈ Q.gammaDeltaPeriodicDomains := by
@@ -238,8 +253,8 @@ theorem isGammaDeltaDomainBetween_self_iff :
     mem_gammaDeltaPeriodicDomains_iff, mem_quadruplyPeriodicDomains_iff]
   constructor <;> intro h <;> simp_all
 
-/-- A domain from a generator `u` of `(Σ, α, δ)` to itself avoiding the basepoints is exactly a
-periodic domain of `(Σ, α, δ)`. -/
+/-- A domain from a generator {lean}`u` of $`(\Sigma, \alpha, \delta)` to itself avoiding the
+basepoints is exactly a periodic domain of $`(\Sigma, \alpha, \delta)`. -/
 theorem isAlphaDeltaDomainBetween_self_iff :
     Q.IsAlphaDeltaDomainBetween u u P ∧ (∀ z, P (Q.basepoint z) = 0) ↔
       P ∈ Q.alphaDeltaPeriodicDomains := by
@@ -247,9 +262,9 @@ theorem isAlphaDeltaDomainBetween_self_iff :
     mem_alphaDeltaPeriodicDomains_iff, mem_quadruplyPeriodicDomains_iff]
   constructor <;> intro h <;> simp_all
 
-/-- Given a domain `D` from `x` to `x'` in `(Σ, α, β)`, another domain `D'` is a domain
-from `x` to `x'` with the same basepoint multiplicities exactly when `D' - D` is a periodic
-domain of `(Σ, α, β)`. -/
+/-- Given a domain {lean}`D` from {lean}`x` to {lean}`x'` in $`(\Sigma, \alpha, \beta)`, another
+domain {lean}`D'` is a domain from {lean}`x` to {lean}`x'` with the same basepoint multiplicities
+exactly when $`D' - D` is a periodic domain of $`(\Sigma, \alpha, \beta)`. -/
 theorem IsAlphaBetaDomainBetween.sub_mem_alphaBetaPeriodicDomains_iff
     {x x' : Q.alphaBeta.Generator} (hD : Q.IsAlphaBetaDomainBetween x x' D) :
     D' - D ∈ Q.alphaBetaPeriodicDomains ↔
@@ -260,9 +275,9 @@ theorem IsAlphaBetaDomainBetween.sub_mem_alphaBetaPeriodicDomains_iff
     sub_eq_zero, sub_zero]
   constructor <;> intro h <;> simp_all
 
-/-- Given a domain `D` from `y` to `y'` in `(Σ, β, γ)`, another domain `D'` is a domain
-from `y` to `y'` with the same basepoint multiplicities exactly when `D' - D` is a periodic
-domain of `(Σ, β, γ)`. -/
+/-- Given a domain {lean}`D` from {lean}`y` to {lean}`y'` in $`(\Sigma, \beta, \gamma)`, another
+domain {lean}`D'` is a domain from {lean}`y` to {lean}`y'` with the same basepoint multiplicities
+exactly when $`D' - D` is a periodic domain of $`(\Sigma, \beta, \gamma)`. -/
 theorem IsBetaGammaDomainBetween.sub_mem_betaGammaPeriodicDomains_iff
     {y y' : Q.betaGamma.Generator} (hD : Q.IsBetaGammaDomainBetween y y' D) :
     D' - D ∈ Q.betaGammaPeriodicDomains ↔
@@ -273,9 +288,9 @@ theorem IsBetaGammaDomainBetween.sub_mem_betaGammaPeriodicDomains_iff
     sub_eq_zero, sub_zero]
   constructor <;> intro h <;> simp_all
 
-/-- Given a domain `D` from `v` to `v'` in `(Σ, γ, δ)`, another domain `D'` is a domain
-from `v` to `v'` with the same basepoint multiplicities exactly when `D' - D` is a periodic
-domain of `(Σ, γ, δ)`. -/
+/-- Given a domain {lean}`D` from {lean}`v` to {lean}`v'` in $`(\Sigma, \gamma, \delta)`, another
+domain {lean}`D'` is a domain from {lean}`v` to {lean}`v'` with the same basepoint multiplicities
+exactly when $`D' - D` is a periodic domain of $`(\Sigma, \gamma, \delta)`. -/
 theorem IsGammaDeltaDomainBetween.sub_mem_gammaDeltaPeriodicDomains_iff
     {v v' : Q.gammaDelta.Generator} (hD : Q.IsGammaDeltaDomainBetween v v' D) :
     D' - D ∈ Q.gammaDeltaPeriodicDomains ↔
@@ -286,9 +301,9 @@ theorem IsGammaDeltaDomainBetween.sub_mem_gammaDeltaPeriodicDomains_iff
     sub_eq_zero, sub_zero]
   constructor <;> intro h <;> simp_all
 
-/-- Given a domain `D` from `u` to `u'` in `(Σ, α, δ)`, another domain `D'` is a domain
-from `u` to `u'` with the same basepoint multiplicities exactly when `D' - D` is a periodic
-domain of `(Σ, α, δ)`. -/
+/-- Given a domain {lean}`D` from {lean}`u` to {lean}`u'` in $`(\Sigma, \alpha, \delta)`, another
+domain {lean}`D'` is a domain from {lean}`u` to {lean}`u'` with the same basepoint multiplicities
+exactly when $`D' - D` is a periodic domain of $`(\Sigma, \alpha, \delta)`. -/
 theorem IsAlphaDeltaDomainBetween.sub_mem_alphaDeltaPeriodicDomains_iff
     {u u' : Q.alphaDelta.Generator} (hD : Q.IsAlphaDeltaDomainBetween u u' D) :
     D' - D ∈ Q.alphaDeltaPeriodicDomains ↔
@@ -299,40 +314,41 @@ theorem IsAlphaDeltaDomainBetween.sub_mem_alphaDeltaPeriodicDomains_iff
     sub_eq_zero, sub_zero]
   constructor <;> intro h <;> simp_all
 
-/-- Every periodic domain of `(Σ, α, β)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \beta)` is quadruply periodic. -/
 theorem alphaBetaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.alphaBetaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
-/-- Every periodic domain of `(Σ, β, γ)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \beta, \gamma)` is quadruply periodic. -/
 theorem betaGammaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.betaGammaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
-/-- Every periodic domain of `(Σ, γ, δ)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \gamma, \delta)` is quadruply periodic. -/
 theorem gammaDeltaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.gammaDeltaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
-/-- Every periodic domain of `(Σ, α, δ)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \delta)` is quadruply periodic. -/
 theorem alphaDeltaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.alphaDeltaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
-/-- Every periodic domain of `(Σ, α, γ)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \gamma)` is quadruply periodic. -/
 theorem alphaGammaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.alphaGammaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
-/-- Every periodic domain of `(Σ, β, δ)` is quadruply periodic. -/
+/-- Every periodic domain of $`(\Sigma, \beta, \delta)` is quadruply periodic. -/
 theorem betaDeltaPeriodicDomains_le_quadruplyPeriodicDomains :
     Q.betaDeltaPeriodicDomains ≤ Q.quadruplyPeriodicDomains :=
   inf_le_left
 
 variable (Q) in
 /-- The sums of doubly periodic domains: the subgroup generated by the periodic domains of the six
-Heegaard diagrams `(Σ, α, β)`, `(Σ, β, γ)`, `(Σ, γ, δ)`, `(Σ, α, δ)`, `(Σ, α, γ)` and
-`(Σ, β, δ)` of the quadruple. -/
+Heegaard diagrams $`(\Sigma, \alpha, \beta)`, $`(\Sigma, \beta, \gamma)`,
+$`(\Sigma, \gamma, \delta)`, $`(\Sigma, \alpha, \delta)`, $`(\Sigma, \alpha, \gamma)` and
+$`(\Sigma, \beta, \delta)` of the quadruple. -/
 def doublyPeriodicDomains : AddSubgroup (Region → ℤ) :=
   Q.alphaBetaPeriodicDomains ⊔ Q.betaGammaPeriodicDomains ⊔ Q.gammaDeltaPeriodicDomains ⊔
     Q.alphaDeltaPeriodicDomains ⊔ Q.alphaGammaPeriodicDomains ⊔ Q.betaDeltaPeriodicDomains
@@ -353,32 +369,32 @@ theorem mem_doublyPeriodicDomains_iff :
     exact ⟨_, ⟨_, ⟨_, ⟨_, ⟨P₁, hP₁, P₂, hP₂, rfl⟩, P₃, hP₃, rfl⟩, P₄, hP₄, rfl⟩, P₅, hP₅, rfl⟩,
       P₆, hP₆, rfl⟩
 
-/-- Every periodic domain of `(Σ, α, β)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \beta)` is a sum of doubly periodic domains. -/
 theorem alphaBetaPeriodicDomains_le_doublyPeriodicDomains :
     Q.alphaBetaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_left.trans <| le_sup_left.trans <| le_sup_left.trans <| le_sup_left.trans le_sup_left
 
-/-- Every periodic domain of `(Σ, β, γ)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \beta, \gamma)` is a sum of doubly periodic domains. -/
 theorem betaGammaPeriodicDomains_le_doublyPeriodicDomains :
     Q.betaGammaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_right.trans <| le_sup_left.trans <| le_sup_left.trans <| le_sup_left.trans le_sup_left
 
-/-- Every periodic domain of `(Σ, γ, δ)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \gamma, \delta)` is a sum of doubly periodic domains. -/
 theorem gammaDeltaPeriodicDomains_le_doublyPeriodicDomains :
     Q.gammaDeltaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_right.trans <| le_sup_left.trans <| le_sup_left.trans le_sup_left
 
-/-- Every periodic domain of `(Σ, α, δ)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \delta)` is a sum of doubly periodic domains. -/
 theorem alphaDeltaPeriodicDomains_le_doublyPeriodicDomains :
     Q.alphaDeltaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_right.trans <| le_sup_left.trans le_sup_left
 
-/-- Every periodic domain of `(Σ, α, γ)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \alpha, \gamma)` is a sum of doubly periodic domains. -/
 theorem alphaGammaPeriodicDomains_le_doublyPeriodicDomains :
     Q.alphaGammaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_right.trans le_sup_left
 
-/-- Every periodic domain of `(Σ, β, δ)` is a sum of doubly periodic domains. -/
+/-- Every periodic domain of $`(\Sigma, \beta, \delta)` is a sum of doubly periodic domains. -/
 theorem betaDeltaPeriodicDomains_le_doublyPeriodicDomains :
     Q.betaDeltaPeriodicDomains ≤ Q.doublyPeriodicDomains :=
   le_sup_right
@@ -407,10 +423,10 @@ theorem IsRectangleDomain.sub_mem_doublyPeriodicDomains_of_quadruplyPeriodicDoma
     E - D ∈ Q.doublyPeriodicDomains :=
   hle (hD.sub_mem_quadruplyPeriodicDomains_iff.mpr ⟨hE, hz⟩)
 
-/-- In a singly pointed quadruple, a rectangle domain `E` with the corners of a rectangle domain `D`
-differs from it by a sum of doubly periodic domains and copies of the whole surface, when every
-quadruply periodic domain is a sum of doubly periodic domains: `E - k Σ` has the basepoint
-multiplicity of `D` for `k = n_z(E) - n_z(D)`. -/
+/-- In a singly pointed quadruple, a rectangle domain {lean}`E` with the corners of a rectangle
+domain {lean}`D` differs from it by a sum of doubly periodic domains and copies of the whole
+surface, when every quadruply periodic domain is a sum of doubly periodic domains: $`E - k \Sigma`
+has the basepoint multiplicity of {lean}`D` for $`k = n_z(E) - n_z(D)`. -/
 theorem IsRectangleDomain.sub_mem_doublyPeriodicDomains_sup_zmultiples_one
     [Subsingleton Basepoint] (hle : Q.quadruplyPeriodicDomains ≤ Q.doublyPeriodicDomains)
     (hD : Q.IsRectangleDomain x y v u D) (hE : Q.IsRectangleDomain x y v u E) :
@@ -437,8 +453,9 @@ theorem weaklyAdmissible_iff :
   Q.doublyPeriodicDomains.forall_exists_pos_and_neg_iff_forall_nonneg_eq_zero
 
 variable (Q) in
-/-- A quadruple is weakly admissible exactly when its regions carry strictly positive areas `A`
-for which every sum of doubly periodic domains has signed area `∑ r, A r * P r` equal to zero. -/
+/-- A quadruple is weakly admissible exactly when its regions carry strictly positive areas $`A` for
+which every sum of doubly periodic domains has signed area $`\sum_r A(r) \cdot P(r)` equal to zero.
+-/
 theorem weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero [Fintype Region] :
     Q.WeaklyAdmissible ↔
       ∃ A : Region → ℝ, (∀ r, 0 < A r) ∧
@@ -446,19 +463,19 @@ theorem weaklyAdmissible_iff_exists_pos_forall_sum_mul_eq_zero [Fintype Region] 
   weaklyAdmissible_iff.trans
     (Q.doublyPeriodicDomains.exists_pos_sum_mul_intCast_eq_zero_iff (K := ℝ)).symm
 
-/-- In a weakly admissible quadruple with finitely many regions, each class `D₀ + P`, with `P`
+/-- In a weakly admissible quadruple with finitely many regions, each class $`D_0 + P`, with $`P`
 ranging over the sums of doubly periodic domains, contains only finitely many nonnegative domains.
-When `D₀` is a rectangle domain, these are rectangle domains with the corners and basepoint
-multiplicities of `D₀` (`IsRectangleDomain.of_sub_mem_doublyPeriodicDomains`). -/
+When {lean}`D₀` is a rectangle domain, these are rectangle domains with the corners and basepoint
+multiplicities of {lean}`D₀` ({name}`IsRectangleDomain.of_sub_mem_doublyPeriodicDomains`). -/
 theorem WeaklyAdmissible.finite_setOf_nonneg_sub_mem [Finite Region] (hQ : Q.WeaklyAdmissible)
     (D₀ : Region → ℤ) :
     {D : Region → ℤ | 0 ≤ D ∧ D - D₀ ∈ Q.doublyPeriodicDomains}.Finite :=
   (AddSubgroup.finite_setOf_nonneg_sub_mem_iff _).mpr (weaklyAdmissible_iff.mp hQ) D₀
 
-/-- **Finiteness of the nonnegative rectangle domains.** In a weakly admissible quadruple whose
+/-- *Finiteness of the nonnegative rectangle domains.* In a weakly admissible quadruple whose
 quadruply periodic domains are sums of doubly periodic domains, only finitely many nonnegative
-rectangle domains have given corners `x`, `y`, `v`, `u` and given multiplicities `m` at the
-basepoints. No condition on the Maslov index is needed. -/
+rectangle domains have given corners {lean}`x`, {lean}`y`, {lean}`v`, {lean}`u` and given
+multiplicities {lean}`m` at the basepoints. No condition on the Maslov index is needed. -/
 theorem WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg [Finite Region]
     (hQ : Q.WeaklyAdmissible) (hle : Q.quadruplyPeriodicDomains ≤ Q.doublyPeriodicDomains)
     (x : Q.alphaBeta.Generator) (y : Q.betaGamma.Generator) (v : Q.gammaDelta.Generator)
@@ -475,8 +492,8 @@ theorem WeaklyAdmissible.finite_setOf_isRectangleDomain_basepoint_eq_nonneg [Fin
     fun z => by rw [hz z, hz₀ z]⟩
 
 variable (Q) in
-/-- A quadruple with finitely many regions is weakly admissible exactly when each class `D₀ + P`,
-with `P` ranging over the sums of doubly periodic domains, contains only finitely many nonnegative
+/-- A quadruple with finitely many regions is weakly admissible exactly when each class $`D_0 + P`,
+with $`P` ranging over the sums of doubly periodic domains, contains only finitely many nonnegative
 domains. -/
 theorem weaklyAdmissible_iff_forall_finite_setOf_nonneg_sub_mem [Finite Region] :
     Q.WeaklyAdmissible ↔

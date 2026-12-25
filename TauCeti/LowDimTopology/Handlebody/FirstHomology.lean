@@ -11,60 +11,70 @@ public import TauCeti.Topology.Circle.Degree
 
 import Mathlib.RingTheory.OrzechProperty
 import TauCeti.GroupTheory.FreeGroup.Abelianization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first homology of a handlebody
 
-The first integral homology group of the standard handlebody of genus `g`, `TauCeti.handlebody g`,
-is the free abelian group `ℤᵍ`, and the classes of the loops around the `g` holes form a basis of
-it (`TauCeti.handlebodyFirstHomologyBasis`). The handlebody is the product of the closed disc of
-radius `g + 1` with `g` holes of radius `1 / 2` about the real points `2k + 1 - g`
-(`TauCeti.planarSurface g`) with the interval `[-1, 1]`. The loop around the `k`-th hole at height
-`h` (`TauCeti.handlebodyHoleLoop`) runs once counterclockwise along the circle of radius `1` about
-the centre of that hole.
+The first integral homology group of the standard handlebody of genus $`g`,
+{forward_lean}`TauCeti.handlebody g`, is the free abelian group $`\mathbb{Z}^g`, and the classes of
+the loops around the $`g` holes form a basis of it
+({forward}`TauCeti.handlebodyFirstHomologyBasis`). The handlebody is the product of the closed disc
+of radius $`g + 1` with $`g` holes of radius $`1 / 2` about the real points $`2k + 1 - g`
+({forward_lean}`TauCeti.planarSurface g`) with the interval $`[-1, 1]`. The loop around the $`k`-th
+hole at height $`h` ({forward}`TauCeti.handlebodyHoleLoop`) runs once counterclockwise along the
+circle of radius $`1` about the centre of that hole.
 
-The isomorphism `H₁(handlebody g; ℤ) ≃ ℤᵍ` (`TauCeti.handlebodyFirstHomologyEquiv`) counts how
-many times a class winds around each hole. Seen from the centre of the `j`-th hole, a point
-`(z, s)` of the handlebody has the angle `arg (z - (2j + 1 - g))` modulo `2π`, and the `g` angles
-form a map to the torus `(ℝ / 2πℤ)ᵍ` (`TauCeti.handlebodyHoleAngles`), whose first homology is
-`ℤᵍ` (`TauCeti.torusFirstHomologyEquiv`). The loop around the `k`-th hole goes to the `k`-th basis
-vector (`TauCeti.handlebodyFirstHomologyEquiv_holeLoop`): its angle about its own centre turns once,
-and its angle about any other centre returns to its starting value, since the circle stays in a
-half-plane avoiding that centre. So the map is surjective. The fundamental group of the handlebody
-is free of rank `g` (`TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`), so by the
-Hurewicz theorem its first homology is free abelian of rank `g` as well, and a surjective linear
-map between free `ℤ`-modules of the same finite rank is bijective.
+The isomorphism $`H_1(\operatorname{handlebody}(g); \mathbb{Z}) \simeq \mathbb{Z}^g`
+({forward}`TauCeti.handlebodyFirstHomologyEquiv`) counts how many times a class winds around each
+hole. Seen from the centre of the $`j`-th hole, a point $`(z, s)` of the handlebody has the angle
+$`\arg (z - (2j + 1 - g))` modulo $`2\pi`, and the $`g` angles form a map to the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^g` ({forward}`TauCeti.handlebodyHoleAngles`), whose first homology
+is $`\mathbb{Z}^g` ({name}`TauCeti.torusFirstHomologyEquiv`). The loop around the $`k`-th hole goes
+to the $`k`-th basis vector ({forward}`TauCeti.handlebodyFirstHomologyEquiv_holeLoop`): its angle
+about its own centre turns once, and its angle about any other centre returns to its starting value,
+since the circle stays in a half-plane avoiding that centre. So the map is surjective. The
+fundamental group of the handlebody is free of rank $`g`
+({name}`TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`), so by the Hurewicz
+theorem its first homology is free abelian of rank $`g` as well, and a surjective linear map between
+free $`\mathbb{Z}`-modules of the same finite rank is bijective.
 
-The loops around the holes at height `1` lie on the boundary surface of the handlebody, the
-frontier of `TauCeti.handlebody g` in `ℂ × ℝ`; these are the longitudes of the handlebody
-(`TauCeti.handlebodyLongitude`). Their classes map to the basis of the first homology of the
-handlebody (`TauCeti.singularHomologyMap_handlebodyLongitude`), which splits the surjection of
-first homology induced by the inclusion of the boundary surface.
+The loops around the holes at height $`1` lie on the boundary surface of the handlebody, the
+frontier of {forward_lean}`TauCeti.handlebody g` in $`\mathbb{C} \times \mathbb{R}`; these are the
+longitudes of the handlebody ({forward}`TauCeti.handlebodyLongitude`). Their classes map to the
+basis of the first homology of the handlebody
+({forward}`TauCeti.singularHomologyMap_handlebodyLongitude`), which splits the surjection of first
+homology induced by the inclusion of the boundary surface.
 
 ## Main definitions
 
-* `TauCeti.handlebodyHoleLoop`: the loop around the `k`-th hole at height `h`.
-* `TauCeti.handlebodyHoleAngles`: the angles of a point seen from the centres of the holes.
-* `TauCeti.handlebodyFirstHomologyEquiv`: the isomorphism `H₁(handlebody g; ℤ) ≃ₗ[ℤ] ℤᵍ`.
-* `TauCeti.handlebodyFirstHomologyBasis`: the basis of `H₁(handlebody g; ℤ)` given by the classes
-  of the loops around the holes.
-* `TauCeti.handlebodyLongitude`: the loop around the `k`-th hole on the boundary surface.
+* {forward}`TauCeti.handlebodyHoleLoop`: the loop around the $`k`-th hole at height $`h`.
+* {forward}`TauCeti.handlebodyHoleAngles`: the angles of a point seen from the centres of the holes.
+* {forward}`TauCeti.handlebodyFirstHomologyEquiv`: the isomorphism
+  $`H_1(\operatorname{handlebody}(g); \mathbb{Z}) \simeq_{\mathbb{Z}} \mathbb{Z}^g`.
+* {forward}`TauCeti.handlebodyFirstHomologyBasis`: the basis of
+  $`H_1(\operatorname{handlebody}(g); \mathbb{Z})` given by the classes of the loops around the
+  holes.
+* {forward}`TauCeti.handlebodyLongitude`: the loop around the $`k`-th hole on the boundary surface.
 
 ## Main results
 
-* `TauCeti.handlebodyFirstHomologyEquiv_holeLoop`: the class of the loop around the `k`-th hole
-  corresponds to the `k`-th basis vector `Pi.single k 1`.
-* `TauCeti.handlebodyFirstHomologyBasis_apply`: the basis vectors are the classes of the loops
-  around the holes, at any height.
-* `TauCeti.finrank_handlebodyFirstHomology`: the first homology has rank `g`.
-* `TauCeti.singularHomologyMap_handlebodyLongitude`: the inclusion of the boundary surface sends
-  the class of the `k`-th longitude to the `k`-th basis vector.
+* {forward}`TauCeti.handlebodyFirstHomologyEquiv_holeLoop`: the class of the loop around the $`k`-th
+  hole corresponds to the $`k`-th basis vector
+  {forward_lean (ns := TauCeti)}`(Pi.single k 1 : Fin g → ℤ)`.
+* {forward}`TauCeti.handlebodyFirstHomologyBasis_apply`: the basis vectors are the classes of the
+  loops around the holes, at any height.
+* {forward}`TauCeti.finrank_handlebodyFirstHomology`: the first homology has rank $`g`.
+* {forward}`TauCeti.singularHomologyMap_handlebodyLongitude`: the inclusion of the boundary surface
+  sends the class of the $`k`-th longitude to the $`k`-th basis vector.
 
 ## References
 
-* J. Hempel, *3-Manifolds*, Annals of Mathematics Studies 86, Princeton University Press (1976),
+* J. Hempel, _3-Manifolds_, Annals of Mathematics Studies 86, Princeton University Press (1976),
   Chapter 2.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Theorem 2A.1 (the Hurewicz
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Theorem 2A.1 (the Hurewicz
   theorem in degree one).
 -/
 
@@ -84,8 +94,9 @@ variable {g : ℕ}
 
 open planarSurface
 
-/-- The circle of radius `1` about the centre `2k + 1 - g` of the `k`-th hole of the handlebody of
-genus `g`, at height `h`: the point `u` of the unit circle goes to `(2k + 1 - g + u, h)`. -/
+/-- The circle of radius $`1` about the centre $`2k + 1 - g` of the {lean}`k`-th hole of the
+handlebody of genus {lean}`g`, at height {lean}`h`: the point $`u` of the unit circle goes to
+$`(2k + 1 - g + u, h)`. -/
 def handlebodyHoleCircle (k : Fin g) (h : Icc (-1 : ℝ) 1) : C(Circle, handlebody g) where
   toFun u := ⟨((holeCenter g k : ℂ) + u, h), mem_handlebody.2
     ⟨holeCenter_add_mem_planarSurface k (by simp) (by norm_num), h.property⟩⟩
@@ -96,9 +107,10 @@ theorem coe_handlebodyHoleCircle_apply (k : Fin g) (h : Icc (-1 : ℝ) 1) (u : C
     (handlebodyHoleCircle k h u : ℂ × ℝ) = ((holeCenter g k : ℂ) + u, (h : ℝ)) :=
   (rfl)
 
-/-- The loop going once counterclockwise around the `k`-th hole of the handlebody of genus `g`, at
-height `h`: the circle of radius `1` about the centre `2k + 1 - g` of the hole
-(`TauCeti.handlebodyHoleCircle`), run through by `Circle.expLoop`, based at `(2k + 2 - g, h)`. -/
+/-- The loop going once counterclockwise around the {lean}`k`-th hole of the handlebody of genus
+{lean}`g`, at height {lean}`h`: the circle of radius $`1` about the centre $`2k + 1 - g` of the hole
+({name}`TauCeti.handlebodyHoleCircle`), run through by {name}`Circle.expLoop`, based at
+$`(2k + 2 - g, h)`. -/
 def handlebodyHoleLoop (k : Fin g) (h : Icc (-1 : ℝ) 1) :
     Path (handlebodyHoleCircle k h 1) (handlebodyHoleCircle k h 1) :=
   Circle.expLoop.map (handlebodyHoleCircle k h).continuous
@@ -112,9 +124,9 @@ theorem coe_handlebodyHoleLoop_apply (k : Fin g) (h : Icc (-1 : ℝ) 1) (t : uni
 /-! ### The angles about the centres of the holes -/
 
 variable (g) in
-/-- The angles of a point of the handlebody seen from the centres of its `g` holes: the `j`-th
-coordinate of the image of `(z, s)` is the argument of `z - (2j + 1 - g)` modulo `2π`, a point of
-the circle `AddCircle (2π)` (`Real.Angle`). -/
+/-- The angles of a point of the handlebody seen from the centres of its {lean}`g` holes: the
+$`j`-th coordinate of the image of $`(z, s)` is the argument of $`z - (2j + 1 - g)` modulo $`2\pi`,
+a point of the circle {lean}`AddCircle (2 * π)` ({name}`Real.Angle`). -/
 def handlebodyHoleAngles : C(handlebody g, Fin g → AddCircle (2 * π)) where
   toFun x j := (arg ((x : ℂ × ℝ).1 - holeCenter g j) : Real.Angle)
   continuous_toFun := continuous_pi fun j ↦ continuous_iff_continuousAt.2 fun x ↦
@@ -127,9 +139,9 @@ theorem handlebodyHoleAngles_apply (x : handlebody g) (j : Fin g) :
     handlebodyHoleAngles g x j = (arg ((x : ℂ × ℝ).1 - holeCenter g j) : Real.Angle) :=
   (rfl)
 
-/-- Seen from the centre of another hole, the circle of radius `1` about the centre of the `k`-th
-hole stays in a half-plane: `1 + e^{iθ} / (c_k - c_j)` has positive real part, since
-`‖c_k - c_j‖ ≥ 2`. -/
+/-- Seen from the centre of another hole, the circle of radius $`1` about the centre of the
+{lean}`k`-th hole stays in a half-plane: $`1 + e^{i\theta} / (c_k - c_j)` has positive real part,
+since $`\|c_k - c_j\| \ge 2`. -/
 private theorem re_one_add_exp_div_pos {j k : Fin g} (hjk : j ≠ k) (θ : ℝ) :
     0 < (1 + exp (θ * I) / ((holeCenter g k : ℂ) - holeCenter g j)).re := by
   have h2 := two_le_norm_holeCenter_sub hjk.symm
@@ -140,11 +152,12 @@ private theorem re_one_add_exp_div_pos {j k : Fin g} (hjk : j ≠ k) (θ : ℝ) 
   rw [add_re, one_re]
   linarith
 
-/-- The angles about the centres of the holes along the loop around the `k`-th hole lift to a path
-in `ℝᵍ` whose `k`-th coordinate gains `2π` and whose other coordinates return to their starting
-values. About its own centre the angle is `2πt`. About the centre of another hole the point
-`a + e^{2πit}`, with `a` the difference of the two centres, is `a (1 + e^{2πit} / a)`, and the
-argument is continuous on the half-plane containing `1 + e^{2πit} / a`. -/
+/-- The angles about the centres of the holes along the loop around the {lean}`k`-th hole lift to a
+path in $`\mathbb{R}^g` whose {lean}`k`-th coordinate gains $`2\pi` and whose other coordinates
+return to their starting values. About its own centre the angle is $`2\pi t`. About the centre of
+another hole the point $`a + e^{2\pi i t}`, with $`a` the difference of the two centres, is
+$`a (1 + e^{2\pi i t} / a)`, and the argument is continuous on the half-plane containing
+$`1 + e^{2\pi i t} / a`. -/
 private theorem exists_lift_handlebodyHoleAngles_holeLoop (k : Fin g) (h : Icc (-1 : ℝ) 1) :
     ∃ L : C(unitInterval, Fin g → ℝ),
       (∀ t, (handlebodyHoleLoop k h).map (handlebodyHoleAngles g).continuous t =
@@ -191,9 +204,10 @@ private theorem exists_lift_handlebodyHoleAngles_holeLoop (k : Fin g) (h : Icc (
 
 /-! ### The first homology of the handlebody -/
 
-/-- The class of the loop around the `k`-th hole, at any height, goes to `Pi.single k 1` under the
-map induced on first homology by the angles about the centres of the holes, read in the first
-homology `ℤᵍ` of the torus. -/
+/-- The class of the loop around the {lean}`k`-th hole, at any height, goes to
+{forward_lean (ns := TauCeti)}`(Pi.single k 1 : Fin g → ℤ)` under the map induced on first homology
+by the angles about the centres of the holes, read in the first homology $`\mathbb{Z}^g` of the
+torus. -/
 private theorem torusFirstHomologyEquiv_singularHomologyMap_holeLoop (k : Fin g)
     (h : Icc (-1 : ℝ) 1) :
     torusFirstHomologyEquiv (fun _ : Fin g ↦ 2 * π) (fun _ ↦ Real.two_pi_pos.ne')
@@ -206,8 +220,9 @@ private theorem torusFirstHomologyEquiv_singularHomologyMap_holeLoop (k : Fin g)
     loopClass_eq_loopClass_torusLoop_of_lift_of_sub_eq ℤ L hL hn,
     torusFirstHomologyEquiv_loopClass]
 
-/-- The first homology of the handlebody of genus `g` is free of rank `g`: the Hurewicz theorem
-identifies it with the abelianization of its fundamental group, which is free of rank `g`. -/
+/-- The first homology of the handlebody of genus {lean}`g` is free of rank {lean}`g`: the Hurewicz
+theorem identifies it with the abelianization of its fundamental group, which is free of rank
+{lean}`g`. -/
 private theorem nonempty_basis_handlebodyFirstHomology :
     Nonempty (Module.Basis (Fin g) ℤ
       (((singularChains ℤ).obj (TopCat.of (handlebody g))).homology 1)) := by
@@ -217,9 +232,9 @@ private theorem nonempty_basis_handlebodyFirstHomology :
     (hurewiczHomologyAddEquiv (X := TopCat.of (handlebody g)) x (.refl ℤ)).toIntLinearEquiv⟩
 
 /-- The map induced on first homology by the angles about the centres of the holes, read in the
-first homology `ℤᵍ` of the torus, is bijective. It is surjective since the loops around the holes
-go to the standard basis, and a surjective linear map between free `ℤ`-modules of the same finite
-rank is injective. -/
+first homology $`\mathbb{Z}^g` of the torus, is bijective. It is surjective since the loops around
+the holes go to the standard basis, and a surjective linear map between free $`\mathbb{Z}`-modules
+of the same finite rank is injective. -/
 private theorem bijective_handlebodyFirstHomology :
     Function.Bijective
       ((torusFirstHomologyEquiv (fun _ : Fin g ↦ 2 * π) (fun _ ↦ Real.two_pi_pos.ne')).toLinearMap
@@ -241,11 +256,12 @@ private theorem bijective_handlebodyFirstHomology :
     (by simp [Module.finrank_eq_card_basis b])
 
 variable (g) in
-/-- **The first homology of a handlebody.** The first integral homology group of the standard
-handlebody of genus `g` is `ℤᵍ`. The `j`-th coordinate of a class counts how many times it winds
-around the `j`-th hole: the isomorphism is the map induced by the angles about the centres of the
-holes (`TauCeti.handlebodyHoleAngles`), followed by the identification of the first homology of
-the torus `(ℝ / 2πℤ)ᵍ` with `ℤᵍ` (`TauCeti.torusFirstHomologyEquiv`). -/
+/-- *The first homology of a handlebody.* The first integral homology group of the standard
+handlebody of genus {lean}`g` is $`\mathbb{Z}^g`. The $`j`-th coordinate of a class counts how many
+times it winds around the $`j`-th hole: the isomorphism is the map induced by the angles about the
+centres of the holes ({name}`TauCeti.handlebodyHoleAngles`), followed by the identification of the
+first homology of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^g` with $`\mathbb{Z}^g`
+({name}`TauCeti.torusFirstHomologyEquiv`). -/
 def handlebodyFirstHomologyEquiv :
     ((singularChains ℤ).obj (TopCat.of (handlebody g))).homology 1 ≃ₗ[ℤ] (Fin g → ℤ) :=
   LinearEquiv.ofBijective _ bijective_handlebodyFirstHomology
@@ -257,8 +273,8 @@ theorem handlebodyFirstHomologyEquiv_apply
         (singularHomologyMap ℤ 1 (handlebodyHoleAngles g) c) :=
   (rfl)
 
-/-- The class of the loop around the `k`-th hole of the handlebody, at any height, corresponds to
-the `k`-th basis vector of `ℤᵍ`. -/
+/-- The class of the loop around the {lean}`k`-th hole of the handlebody, at any height, corresponds
+to the {lean}`k`-th basis vector of $`\mathbb{Z}^g`. -/
 -- Not a simp lemma: `simp` rewrites the homology module in the implicit type arguments of the
 -- left-hand side through `ShortComplex.moduleCatLeftHomologyData_H`, so the `simpNF` linter rejects
 -- it.
@@ -268,15 +284,16 @@ theorem handlebodyFirstHomologyEquiv_holeLoop (k : Fin g) (h : Icc (-1 : ℝ) 1)
   torusFirstHomologyEquiv_singularHomologyMap_holeLoop k h
 
 variable (g) in
-/-- **The loops around the holes form a basis of the first homology of a handlebody.** The basis
-of the first integral homology group of the standard handlebody of genus `g` whose `k`-th vector is
-the class of the loop around the `k`-th hole (`TauCeti.handlebodyFirstHomologyBasis_apply`). -/
+/-- *The loops around the holes form a basis of the first homology of a handlebody.* The basis of
+the first integral homology group of the standard handlebody of genus {lean}`g` whose $`k`-th vector
+is the class of the loop around the $`k`-th hole
+({forward}`TauCeti.handlebodyFirstHomologyBasis_apply`). -/
 def handlebodyFirstHomologyBasis :
     Module.Basis (Fin g) ℤ (((singularChains ℤ).obj (TopCat.of (handlebody g))).homology 1) :=
   .ofEquivFun (handlebodyFirstHomologyEquiv g)
 
-/-- The `k`-th vector of `TauCeti.handlebodyFirstHomologyBasis` is the class of the loop around the
-`k`-th hole, at any height `h`. -/
+/-- The {lean}`k`-th vector of {name}`TauCeti.handlebodyFirstHomologyBasis` is the class of the loop
+around the {lean}`k`-th hole, at any height {lean}`h`. -/
 theorem handlebodyFirstHomologyBasis_apply (k : Fin g) (h : Icc (-1 : ℝ) 1) :
     handlebodyFirstHomologyBasis g k = H₁AddEquivHomology ℤ (TopCat.of (handlebody g))
       (loopClass ℤ (X := TopCat.of (handlebody g)) (handlebodyHoleLoop k h)) := by
@@ -289,7 +306,7 @@ instance : Module.Free ℤ (((singularChains ℤ).obj (TopCat.of (handlebody g))
 instance : Module.Finite ℤ (((singularChains ℤ).obj (TopCat.of (handlebody g))).homology 1) :=
   .of_basis (handlebodyFirstHomologyBasis g)
 
-/-- **The first homology of a handlebody of genus `g` has rank `g`.** -/
+/-- *The first homology of a handlebody of genus {lean}`g` has rank {lean}`g`.* -/
 @[simp]
 theorem finrank_handlebodyFirstHomology :
     Module.finrank ℤ (((singularChains ℤ).obj (TopCat.of (handlebody g))).homology 1) = g := by
@@ -297,8 +314,9 @@ theorem finrank_handlebodyFirstHomology :
 
 /-! ### The longitudes on the boundary surface -/
 
-/-- The circle of radius `1` about the centre of the `k`-th hole of the handlebody of genus `g`,
-at height `1`, as a map to the boundary surface of the handlebody, its frontier in `ℂ × ℝ`. -/
+/-- The circle of radius $`1` about the centre of the {lean}`k`-th hole of the handlebody of genus
+{lean}`g`, at height $`1`, as a map to the boundary surface of the handlebody, its frontier in
+$`\mathbb{C} \times \mathbb{R}`. -/
 def handlebodyLongitudeCircle (k : Fin g) :
     C(Circle, {y : handlebody g | (y : ℂ × ℝ) ∈ frontier (handlebody g)}) where
   toFun u := ⟨handlebodyHoleCircle k ⟨1, by norm_num, le_rfl⟩ u,
@@ -306,9 +324,9 @@ def handlebodyLongitudeCircle (k : Fin g) :
       (holeCenter_add_mem_planarSurface k (by simp) (by norm_num)) abs_one⟩
   continuous_toFun := (map_continuous _).subtype_mk _
 
-/-- The longitude around the `k`-th hole of the handlebody of genus `g`: the loop around the
-`k`-th hole at height `1` (`TauCeti.handlebodyHoleLoop`), a loop on the boundary surface of the
-handlebody, its frontier in `ℂ × ℝ`. -/
+/-- The longitude around the {lean}`k`-th hole of the handlebody of genus {lean}`g`: the loop around
+the {lean}`k`-th hole at height $`1` ({name}`TauCeti.handlebodyHoleLoop`), a loop on the boundary
+surface of the handlebody, its frontier in $`\mathbb{C} \times \mathbb{R}`. -/
 def handlebodyLongitude (k : Fin g) :
     Path (handlebodyLongitudeCircle k 1) (handlebodyLongitudeCircle k 1) :=
   Circle.expLoop.map (handlebodyLongitudeCircle k).continuous
@@ -319,10 +337,10 @@ theorem coe_handlebodyLongitude_apply (k : Fin g) (t : unitInterval) :
       ((holeCenter g k : ℂ) + exp ((2 * π * t : ℝ) * I), 1) :=
   coe_handlebodyHoleLoop_apply k ⟨1, by norm_num, le_rfl⟩ t
 
-/-- **The longitudes map to the basis of the first homology of the handlebody.** The inclusion of
-the boundary surface into the handlebody of genus `g` sends the class of the `k`-th longitude to
-the `k`-th vector of `TauCeti.handlebodyFirstHomologyBasis`, the class of the loop around the
-`k`-th hole. -/
+/-- *The longitudes map to the basis of the first homology of the handlebody.* The inclusion of the
+boundary surface into the handlebody of genus {lean}`g` sends the class of the {lean}`k`-th
+longitude to the {lean}`k`-th vector of {name}`TauCeti.handlebodyFirstHomologyBasis`, the class of
+the loop around the {lean}`k`-th hole. -/
 theorem singularHomologyMap_handlebodyLongitude (k : Fin g) :
     singularHomologyMap ℤ 1
         (ContinuousMap.subtypeVal {y : handlebody g | (y : ℂ × ℝ) ∈ frontier (handlebody g)})

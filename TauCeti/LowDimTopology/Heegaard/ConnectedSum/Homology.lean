@@ -9,73 +9,83 @@ public import TauCeti.LowDimTopology.Heegaard.ConnectedSum.Basic
 public import TauCeti.Data.Sum.Iterated
 public import TauCeti.Logic.Equiv.Fin.Basic
 public import TauCeti.LowDimTopology.Heegaard.StableInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hat homology and relative gradings of connected sums with `S¹ × S²`
+# Hat homology and relative gradings of connected sums with $`S^1 \times S^2`
 
-The connected sum `Y # (S¹ × S²)` of a pointed Heegaard diagram with the genus-one diagram of
-`S¹ × S²`, taken in a region `r₀` containing a basepoint
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the hat complex of `Y` tensored with
-the two-dimensional space `W` on the two new intersection points `p` and `q`, with zero
+The connected sum $`Y \# (S^1 \times S^2)` of a pointed Heegaard diagram with the genus-one diagram
+of $`S^1 \times S^2`, taken in a region $`r_0` containing a basepoint
+({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`), has the hat complex of $`Y` tensored
+with the two-dimensional space $`W` on the two new intersection points $`p` and $`q`, with zero
 differential. This file passes to homology and adds the relative gradings:
 
-* `\widetilde{HF}(Y # (S¹ × S²)) ≅ \widetilde{HF}(Y) ⊗ W`
-  (`TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv`), so the dimension doubles
-  while the number of basepoints stays the same, and the stable hat invariant doubles
-  (`TauCeti.HeegaardRegionSystem.hatStableClass_sumCircleTimesSphere`), unlike adding a basepoint,
-  which leaves it unchanged.
-* The new periodic domain `B₁ - B₂` has Maslov index zero, so the periodic Maslov indices do not
-  change (`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_sumCircleTimesSphere`), and the
-  generators `(x, i)` and `(y, j)` have relative grading `gr(x, y) + j - i`
-  (`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_sumCircleTimesSphere`): the
-  factor `W` is graded like `H_*(S¹)`, with `p` one above `q`.
+* $`\widetilde{HF}(Y \# (S^1 \times S^2)) \cong \widetilde{HF}(Y) \otimes W`
+  ({forward}`TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv`), so the dimension
+  doubles while the number of basepoints stays the same, and the stable hat invariant doubles
+  ({forward}`TauCeti.HeegaardRegionSystem.hatStableClass_sumCircleTimesSphere`), unlike adding a
+  basepoint, which leaves it unchanged.
+* The new periodic domain $`B_1 - B_2` has Maslov index zero, so the periodic Maslov indices do not
+  change ({forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_sumCircleTimesSphere`), and
+  the generators $`(x, i)` and $`(y, j)` have relative grading $`\operatorname{gr}(x, y) + j - i`
+  ({forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_sumCircleTimesSphere`):
+  the factor $`W` is graded like $`H_*(S^1)`, with $`p` one above $`q`.
 
-Iterating the move in the old region `r₀` gives the `k`-fold connected sum
-`Y # (S¹ × S²) # ⋯ # (S¹ × S²)` (`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`). Its
-generators are the pairs of a generator `x` of the original diagram and a choice `ε : Fin k → Fin 2`
-of a new point on each new `α`-curve
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGeneratorEquiv`). Its hat homology has
-dimension `2 ^ k` times that of the original diagram, and the generators `(x, ε)` and `(y, δ)` have
-relative grading `gr(x, y) + ∑ᵢ (δ i - ε i)`. Starting from the genus-one diagram of `S³`, the lens
-space diagram with `p = 1`, this is the diagram of `#ᵏ (S¹ × S²)`: its hat complex has zero
-differential and `2 ^ k` generators `ε`, the generator `0` is the top one, and `ε` lies as many
-degrees below it as there are `i` with `ε i = 1`
-(`TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`). These are
-the degrees of the exterior algebra `Λ^* H¹(#ᵏ (S¹ × S²))` on `k` generators of degree one, which
-`HF̂(#ᵏ (S¹ × S²))` is as a relatively graded group.
+Iterating the move in the old region $`r_0` gives the $`k`-fold connected sum
+$`Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)`
+({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`). Its generators are the pairs
+of a generator $`x` of the original diagram and a choice
+$`\varepsilon : \operatorname{Fin}(k) \to \operatorname{Fin}(2)` of a new point on each new
+$`\alpha`-curve ({forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGeneratorEquiv`).
+Its hat homology has dimension $`2^k` times that of the original diagram, and the generators
+$`(x, \varepsilon)` and $`(y, \delta)` have relative grading
+$`\operatorname{gr}(x, y) + \sum_i (\delta(i) - \varepsilon(i))`. Starting from the genus-one
+diagram of $`S^3`, the lens space diagram with $`p = 1`, this is the diagram of
+$`\#^k (S^1 \times S^2)`: its hat complex has zero differential and $`2^k` generators
+$`\varepsilon`, the generator $`0` is the top one, and $`\varepsilon` lies as many degrees below it
+as there are $`i` with $`\varepsilon i = 1`
+({forward}`TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`).
+These are the degrees of the exterior algebra $`\Lambda^* H^1(\#^k (S^1 \times S^2))` on $`k`
+generators of degree one, which $`\widehat{HF}(\#^k (S^1 \times S^2))` is as a relatively graded
+group.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv`: the identification of the
-  hat homology of the connected sum with `\widetilde{HF}(Y) ⊗ W`.
-* `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`: the `k`-fold connected sum with
-  `S¹ × S²`, with its region Euler characteristics
-  `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereEuler` and its generators
-  `TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGenerator`.
+* {forward}`TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv`: the identification
+  of the hat homology of the connected sum with $`\widetilde{HF}(Y) \otimes W`.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphere`: the $`k`-fold connected sum
+  with $`S^1 \times S^2`, with its region Euler characteristics
+  {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereEuler` and its generators
+  {forward}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereGenerator`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.finrank_hatHomology_sumCircleTimesSphere` and
-  `TauCeti.HeegaardRegionSystem.hatStableClass_sumCircleTimesSphere`: the hat homology and the
-  stable hat invariant double.
-* `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_sumCircleTimesSphere`,
-  `maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere`
-  and `TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_sumCircleTimesSphere`: the
-  relative grading of the connected sum.
-* `TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateSumCircleTimesSphere`,
-  `TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_iterateSumCircleTimesSphere`
-  and `TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_iterateSumCircleTimesSphere`:
-  the hat homology and the relative grading of the `k`-fold connected sum.
-* `TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateSumCircleTimesSphere_lensSpace` and
-  `TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`: the hat
-  homology of `#ᵏ (S¹ × S²)` has dimension `2 ^ k`, with the gradings of an exterior algebra.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_sumCircleTimesSphere` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatStableClass_sumCircleTimesSphere`: the hat homology and
+  the stable hat invariant double.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_sumCircleTimesSphere`,
+  {forward (full := TauCeti.HeegaardRegionSystem.maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere)}`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere`
+  and {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_sumCircleTimesSphere`:
+  the relative grading of the connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateSumCircleTimesSphere`,
+  {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.coe_relativeGrading_iterateSumCircleTimesSphere`
+  and
+  {forward}`TauCeti.HeegaardRegionSystem.IsDomainBetween.relativeGrading_iterateSumCircleTimesSphere`:
+  the hat homology and the relative grading of the $`k`-fold connected sum.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateSumCircleTimesSphere_lensSpace`
+  and {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_iterateSumCircleTimesSphere_lensSpace`:
+  the hat homology of $`\#^k (S^1 \times S^2)` has dimension $`2^k`, with the gradings of an
+  exterior algebra.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §6 (the connected sum formula
-  `HF̂(Y₁ # Y₂) ≅ HF̂(Y₁) ⊗ HF̂(Y₂)`) and §3.1 (`HF̂(#ᵏ (S¹ × S²))` as an exterior algebra).
+  $`\widehat{HF}(Y_1 \# Y_2) \cong \widehat{HF}(Y_1) \otimes \widehat{HF}(Y_2)`) and §3.1
+  ($`\widehat{HF}(\#^k (S^1 \times S^2))` as an exterior algebra).
 -/
 
 public section
@@ -92,9 +102,9 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 open Module
 open scoped TensorProduct
 
-/-- A domain `D` from `x` to `y` extends to a domain of the connected sum from `(x, i)` to
-`(y, j)`: put the multiplicity `D(r₀) + j - i` on the bigon `B₁` and `D(r₀)` on the bigon
-`B₂`. -/
+/-- A domain {lean}`D` from {lean}`x` to {lean}`y` extends to a domain of the connected sum from
+$`(x, i)` to $`(y, j)`: put the multiplicity $`D(r_0) + j - i` on the bigon $`B_1` and $`D(r_0)` on
+the bigon $`B_2`. -/
 theorem IsDomainBetween.sumCircleTimesSphere {H : HeegaardRegionSystem n Point Region Basepoint}
     {r₀ : Region} {x y : H.Generator} {D : Region → ℤ}
     (hD : H.IsDomainBetween x y D) (i j : Fin 2) :
@@ -106,10 +116,10 @@ section RelativeGrading
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) (χ : Region → ℤ)
 
-/-- A periodic domain of the connected sum has, at every generator `(x, i)`, the Maslov index of
-its restriction to the old regions at `x`: the multiplicities of the two bigons add up to twice
-that of `r₀`, which cancels them in the index formula. In particular `B₁ - B₂` has Maslov index
-zero. -/
+/-- A periodic domain of the connected sum has, at every generator $`(x, i)`, the Maslov index of
+its restriction to the old regions at {lean}`x`: the multiplicities of the two bigons add up to
+twice that of {lean}`r₀`, which cancels them in the index formula. In particular $`B_1 - B_2` has
+Maslov index zero. -/
 theorem maslovIndex_sumCircleTimesSphere_of_mem_periodicDomains (x : H.Generator) (i : Fin 2)
     {P : Region ⊕ Fin 2 → ℤ} (hP : P ∈ (H.sumCircleTimesSphere r₀).periodicDomains) :
     (H.sumCircleTimesSphere r₀).maslovIndex (sumCircleTimesSphereEuler χ r₀)
@@ -120,7 +130,7 @@ theorem maslovIndex_sumCircleTimesSphere_of_mem_periodicDomains (x : H.Generator
   rw [maslovIndex_sumCircleTimesSphere]
   linarith
 
-/-- The connected sum with `S¹ × S²` does not change the periodic Maslov indices at a
+/-- The connected sum with $`S^1 \times S^2` does not change the periodic Maslov indices at a
 generator. -/
 @[simp]
 theorem periodicMaslovIndices_sumCircleTimesSphere (x : H.Generator) (i : Fin 2) :
@@ -140,10 +150,10 @@ theorem periodicMaslovIndices_sumCircleTimesSphere (x : H.Generator) (i : Fin 2)
     exact ⟨_, hP, by
       rw [H.maslovIndex_sumCircleTimesSphere_of_mem_periodicDomains r₀ χ x i hP, Sum.elim_comp_inl]⟩
 
-/-- **The grading normalization survives the connected sum with `S¹ × S²`.** Suppose every domain
-`E` from a generator of the original diagram to itself has `μ(E) - 2 ∑ᵢ n_{zᵢ}(E)` among the
-periodic Maslov indices, the normalization under which its relative grading is well defined. Then
-so does every such domain of the connected sum. -/
+/-- *The grading normalization survives the connected sum with $`S^1 \times S^2`.* Suppose every
+domain {lean}`E` from a generator of the original diagram to itself has
+$`\mu(E) - 2 \sum_i n_{z_i}(E)` among the periodic Maslov indices, the normalization under which its
+relative grading is well defined. Then so does every such domain of the connected sum. -/
 theorem maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere
     [Fintype Basepoint]
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
@@ -171,10 +181,10 @@ variable (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween 
 
 include hself
 
-/-- **The relative grading of the connected sum with `S¹ × S²`**, modulo the periodic Maslov
-indices: when the original diagram satisfies the relative-grading normalization `hself` and a
-domain joins `x` to `y`, the generators `(x, i)` and `(y, j)` of the connected sum have relative
-grading `gr(x, y) + j - i`. -/
+/-- *The relative grading of the connected sum with $`S^1 \times S^2`*, modulo the periodic Maslov
+indices: when the original diagram satisfies the relative-grading normalization {lean}`hself` and a
+domain joins {lean}`x` to {lean}`y`, the generators $`(x, i)` and $`(y, j)` of the connected sum
+have relative grading $`\operatorname{gr}(x, y) + j - i`. -/
 theorem IsDomainBetween.coe_relativeGrading_sumCircleTimesSphere {x y : H.Generator}
     {D : Region → ℤ} (hD : H.IsDomainBetween x y D) (i j : Fin 2) :
     ((H.sumCircleTimesSphere r₀).relativeGrading (sumCircleTimesSphereEuler χ r₀)
@@ -192,10 +202,10 @@ theorem IsDomainBetween.coe_relativeGrading_sumCircleTimesSphere {x y : H.Genera
   push_cast
   ring
 
-/-- **The relative grading of the connected sum with `S¹ × S²`**: when the original diagram
-satisfies the relative-grading normalization `hself`, its periodic domains have Maslov index zero
-at `x` and a domain joins `x` to `y`, the generators `(x, i)` and `(y, j)` of the connected sum
-have relative grading `gr(x, y) + j - i`. -/
+/-- *The relative grading of the connected sum with $`S^1 \times S^2`*: when the original diagram
+satisfies the relative-grading normalization {lean}`hself`, its periodic domains have Maslov index
+zero at {lean}`x` and a domain joins {lean}`x` to {lean}`y`, the generators $`(x, i)` and $`(y, j)`
+of the connected sum have relative grading $`\operatorname{gr}(x, y) + j - i`. -/
 theorem IsDomainBetween.relativeGrading_sumCircleTimesSphere {x y : H.Generator} {D : Region → ℤ}
     (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0) (hD : H.IsDomainBetween x y D)
     (i j : Fin 2) :
@@ -206,9 +216,9 @@ theorem IsDomainBetween.relativeGrading_sumCircleTimesSphere {x y : H.Generator}
     (hD.coe_relativeGrading_sumCircleTimesSphere (r₀ := r₀) hself i j)
   rwa [periodicMaslovIndices_eq_bot_iff.mpr hP, AddSubgroup.mem_bot, sub_eq_zero] at h
 
-/-- The two generators `(x, i)` and `(x, j)` of the connected sum with `S¹ × S²` have relative
-grading `j - i` when the original diagram satisfies the relative-grading normalization `hself` and
-its periodic domains have Maslov index zero at `x`. -/
+/-- The two generators $`(x, i)` and $`(x, j)` of the connected sum with $`S^1 \times S^2` have
+relative grading $`j - i` when the original diagram satisfies the relative-grading normalization
+{lean}`hself` and its periodic domains have Maslov index zero at {lean}`x`. -/
 theorem relativeGrading_sumCircleTimesSphere_self {x : H.Generator}
     (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0) (i j : Fin 2) :
     (H.sumCircleTimesSphere r₀).relativeGrading (sumCircleTimesSphereEuler χ r₀)
@@ -223,8 +233,8 @@ section HatHomology
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] {r₀ : Region} {χ : Region → ℤ}
   {H}
 
-/-- The hat differential of the connected sum with `S¹ × S²` in a region containing a basepoint
-squares to zero when that of the original diagram does. -/
+/-- The hat differential of the connected sum with $`S^1 \times S^2` in a region containing a
+basepoint squares to zero when that of the original diagram does. -/
 theorem hatDifferential_sumCircleTimesSphere_comp_self_eq_zero (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).hatDifferential (sumCircleTimesSphereEuler χ r₀) ∘ₗ
@@ -232,8 +242,8 @@ theorem hatDifferential_sumCircleTimesSphere_comp_self_eq_zero (hr₀ : r₀ ∈
   rw [H.hatDifferential_sumCircleTimesSphere_eq_hatDifferential_addBasepoint r₀ hr₀]
   exact H.hatDifferential_addBasepoint_comp_self_eq_zero hr₀ hd
 
-/-- The hat differential of the connected sum with `S¹ × S²` in a region containing a basepoint
-vanishes when that of the original diagram does. -/
+/-- The hat differential of the connected sum with $`S^1 \times S^2` in a region containing a
+basepoint vanishes when that of the original diagram does. -/
 theorem hatDifferential_sumCircleTimesSphere_eq_zero (hr₀ : r₀ ∈ Set.range H.basepoint)
     (h : H.hatDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).hatDifferential (sumCircleTimesSphereEuler χ r₀) = 0 := by
@@ -241,9 +251,9 @@ theorem hatDifferential_sumCircleTimesSphere_eq_zero (hr₀ : r₀ ∈ Set.range
   refine LinearMap.ext fun c => (H.addBasepointChainProdEquiv r₀).injective ?_
   simpa [h] using congr($(H.addBasepointChainProdEquiv_comp_hatDifferential r₀ hr₀ (χ := χ)) c)
 
-/-- **The hat homology of `Y # (S¹ × S²)` is `\widetilde{HF}(Y) ⊗ W`**, for the connected sum
-taken in a region containing a basepoint, with `W = 𝔽₂ × 𝔽₂` spanned by the two new
-intersection points. -/
+/-- *The hat homology of $`Y \# (S^1 \times S^2)` is $`\widetilde{HF}(Y) \otimes W`*, for the
+connected sum taken in a region containing a basepoint, with $`W = \mathbb{F}_2 \times \mathbb{F}_2`
+spanned by the two new intersection points. -/
 noncomputable def hatHomologySumCircleTimesSphereEquiv (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).hatHomology (sumCircleTimesSphereEuler χ r₀)
@@ -258,10 +268,11 @@ noncomputable def hatHomologySumCircleTimesSphereEquiv (hr₀ : r₀ ∈ Set.ran
           LinearEquiv.refl_toLinearMap, LinearMap.id_comp, LinearMap.comp_id])).trans
     (H.hatHomologyAddBasepointEquiv hr₀ hd)
 
-/-- The inverse of `TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv` sends the
-class of a cycle `z` tensored with `w` to the class of the cycle
-`(TauCeti.HeegaardRegionSystem.addBasepointProdEquiv r₀).symm (z ⊗ w)`, as for the added basepoint
-(`TauCeti.HeegaardRegionSystem.hatHomologyAddBasepointEquiv_symm_mk_tmul`). -/
+/-- The inverse of {name}`TauCeti.HeegaardRegionSystem.hatHomologySumCircleTimesSphereEquiv` sends
+the class of a cycle {lean}`z` tensored with {lean}`w` to the class of the cycle the image of
+$`z \otimes w` under the inverse of {name}`TauCeti.HeegaardRegionSystem.addBasepointProdEquiv` at
+{lean}`r₀`, as for the added basepoint
+({name}`TauCeti.HeegaardRegionSystem.hatHomologyAddBasepointEquiv_symm_mk_tmul`). -/
 @[simp]
 theorem hatHomologySumCircleTimesSphereEquiv_symm_mk_tmul (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) (z : LinearMap.ker (H.hatDifferential χ))
@@ -278,7 +289,7 @@ theorem hatHomologySumCircleTimesSphereEquiv_symm_mk_tmul (hr₀ : r₀ ∈ Set.
     LinearEquiv.homologyEquiv_mk]
   simp only [LinearEquiv.refl_apply]
 
-/-- The hat homology doubles in dimension under the connected sum with `S¹ × S²` in a region
+/-- The hat homology doubles in dimension under the connected sum with $`S^1 \times S^2` in a region
 containing a basepoint. -/
 theorem finrank_hatHomology_sumCircleTimesSphere (hr₀ : r₀ ∈ Set.range H.basepoint)
     (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
@@ -289,9 +300,10 @@ theorem finrank_hatHomology_sumCircleTimesSphere (hr₀ : r₀ ∈ Set.range H.b
     ((H.hatHomologyAddBasepointEquiv hr₀ hd).finrank_eq.symm.trans
       (H.finrank_hatHomology_addBasepoint hr₀ hd))
 
-/-- **The stable hat invariant doubles under the connected sum with `S¹ × S²`**: the hat homology
-is tensored with `W` while the number of basepoints stays the same, so
-`HF̂_st(Y # (S¹ × S²)) = HF̂_st(Y) ⊗ HF̂(S¹ × S²)`. -/
+/-- *The stable hat invariant doubles under the connected sum with $`S^1 \times S^2`*: the hat
+homology is tensored with $`W` while the number of basepoints stays the same, so
+$`\widehat{HF}_{st}(Y \# (S^1 \times S^2)) = \widehat{HF}_{st}(Y) \otimes \widehat{HF}(S^1 \times S^2)`.
+-/
 theorem hatStableClass_sumCircleTimesSphere [Fintype Basepoint]
     (hr₀ : r₀ ∈ Set.range H.basepoint) (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     (H.sumCircleTimesSphere r₀).hatStableClass (sumCircleTimesSphereEuler χ r₀)
@@ -303,16 +315,17 @@ theorem hatStableClass_sumCircleTimesSphere [Fintype Basepoint]
 
 end HatHomology
 
-/-! ### The `k`-fold connected sum -/
+/-! ### The $`k`-fold connected sum -/
 
 section Iterate
 
-/-- The `k`-fold connected sum `Y # (S¹ × S²) # ⋯ # (S¹ × S²)` of the diagram with the
-genus-one diagram of `S¹ × S²`, each sum taken in the old region `r₀`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`).
+/-- The {lean}`k`-fold connected sum $`Y \# (S^1 \times S^2) \# \cdots \# (S^1 \times S^2)` of the
+diagram with the genus-one diagram of $`S^1 \times S^2`, each sum taken in the old region {lean}`r₀`
+({name}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`).
 
-Its body is exposed so that the generators of the `(k + 1)`-fold sum are visibly those of the
-connected sum of the `k`-fold one, as `iterateSumCircleTimesSphereGenerator` requires. -/
+Its body is exposed so that the generators of the $`(k + 1)`-fold sum are visibly those of the
+connected sum of the {lean}`k`-fold one, as {forward}`iterateSumCircleTimesSphereGenerator`
+requires. -/
 @[expose] def iterateSumCircleTimesSphere (r₀ : Region) :
     ∀ k, HeegaardRegionSystem (n + k) (IteratedSum Point (Fin 2) k) (IteratedSum Region (Fin 2) k)
       Basepoint
@@ -320,20 +333,21 @@ connected sum of the `k`-fold one, as `iterateSumCircleTimesSphereGenerator` req
   | k + 1 => (iterateSumCircleTimesSphere r₀ k).sumCircleTimesSphere
       (IteratedSum.inl r₀ k)
 
-/-- The `0`-fold connected sum is the original diagram. -/
+/-- The $`0`-fold connected sum is the original diagram. -/
 @[simp]
 theorem iterateSumCircleTimesSphere_zero (r₀ : Region) : H.iterateSumCircleTimesSphere r₀ 0 = H :=
   (rfl)
 
-/-- The `(k + 1)`-fold connected sum is the connected sum of the `k`-fold one with `S¹ × S²`. -/
+/-- The $`(k + 1)`-fold connected sum is the connected sum of the {lean}`k`-fold one with
+$`S^1 \times S^2`. -/
 theorem iterateSumCircleTimesSphere_succ (r₀ : Region) (k : ℕ) :
     H.iterateSumCircleTimesSphere r₀ (k + 1) =
       (H.iterateSumCircleTimesSphere r₀ k).sumCircleTimesSphere
         (IteratedSum.inl r₀ k) :=
   (rfl)
 
-/-- When the region `r₀` contains a basepoint of the original diagram, the region `r₀` of every
-iterated connected sum contains a basepoint, so that each further sum is taken in a region
+/-- When the region {lean}`r₀` contains a basepoint of the original diagram, the region {lean}`r₀`
+of every iterated connected sum contains a basepoint, so that each further sum is taken in a region
 containing a basepoint. -/
 theorem inl_mem_range_basepoint_iterateSumCircleTimesSphere {r₀ : Region}
     (hr₀ : r₀ ∈ Set.range H.basepoint) :
@@ -346,8 +360,8 @@ theorem inl_mem_range_basepoint_iterateSumCircleTimesSphere {r₀ : Region}
     rw [IteratedSum.inl_succ]
     exact congrArg Sum.inl hz
 
-/-- The `k`-fold connected sum with `S¹ × S²` is weakly admissible exactly when the original
-diagram is. -/
+/-- The {lean}`k`-fold connected sum with $`S^1 \times S^2` is weakly admissible exactly when the
+original diagram is. -/
 theorem weaklyAdmissible_iterateSumCircleTimesSphere_iff (r₀ : Region) :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).WeaklyAdmissible ↔ H.WeaklyAdmissible
   | 0 => Iff.rfl
@@ -356,10 +370,11 @@ theorem weaklyAdmissible_iterateSumCircleTimesSphere_iff (r₀ : Region) :
 
 variable (r₀ : Region)
 
-/-- The generator `(x, ε)` of the `k`-fold connected sum: the generator `x` of the original
-diagram, together with the new point `ε i` on the `α`-curve of the `i`-th sum. At each step the
-generator of a single connected sum (`TauCeti.HeegaardRegionSystem.addBasepointGenerator`) appends
-the last entry of `ε` (`TauCeti.iterateProd`). -/
+/-- The generator $`(x, \varepsilon)` of the {lean}`k`-fold connected sum: the generator {lean}`x`
+of the original diagram, together with the new point $`\varepsilon i` on the $`\alpha`-curve of the
+$`i`-th sum. At each step the generator of a single connected sum
+({name}`TauCeti.HeegaardRegionSystem.addBasepointGenerator`) appends the last entry of {lean}`ε`
+({name}`TauCeti.iterateProd`). -/
 noncomputable def iterateSumCircleTimesSphereGenerator (x : H.Generator) (k : ℕ)
     (ε : Fin k → Fin 2) : (H.iterateSumCircleTimesSphere r₀ k).Generator :=
   iterateProd (G := fun k => (H.iterateSumCircleTimesSphere r₀ k).Generator)
@@ -367,14 +382,15 @@ noncomputable def iterateSumCircleTimesSphereGenerator (x : H.Generator) (k : �
       c.1 c.2)
     k (x, ε)
 
-/-- The generator `(x, ε)` of the `0`-fold connected sum is `x`. -/
+/-- The generator $`(x, \varepsilon)` of the $`0`-fold connected sum is {lean}`x`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereGenerator_zero (x : H.Generator) (ε : Fin 0 → Fin 2) :
     H.iterateSumCircleTimesSphereGenerator r₀ x 0 ε = x :=
   iterateProd_zero _ _
 
-/-- The generator `(x, ε)` of the `(k + 1)`-fold connected sum is the generator
-`((x, Fin.init ε), ε (Fin.last k))` of the connected sum of the `k`-fold one with `S¹ × S²`. -/
+/-- The generator $`(x, \varepsilon)` of the $`(k + 1)`-fold connected sum is the generator
+{lean}`((x, Fin.init ε), ε (Fin.last k))` of the connected sum of the {lean}`k`-fold one with
+$`S^1 \times S^2`. -/
 theorem iterateSumCircleTimesSphereGenerator_succ (x : H.Generator) (k : ℕ)
     (ε : Fin (k + 1) → Fin 2) :
     H.iterateSumCircleTimesSphereGenerator r₀ x (k + 1) ε =
@@ -383,17 +399,19 @@ theorem iterateSumCircleTimesSphereGenerator_succ (x : H.Generator) (k : ℕ)
         (H.iterateSumCircleTimesSphereGenerator r₀ x k (Fin.init ε)) (ε (Fin.last k)) :=
   iterateProd_succ _ _ _
 
-/-- The generators of the `k`-fold connected sum are the pairs `(x, ε)` of a generator `x` of the
-original diagram and a choice `ε : Fin k → Fin 2` of a new point on each new `α`-curve: iterate the
-generators of a single connected sum (`TauCeti.HeegaardRegionSystem.addBasepointGeneratorEquiv`),
-each step appending the last entry of `ε` (`TauCeti.iterateProdEquiv`). -/
+/-- The generators of the {lean}`k`-fold connected sum are the pairs $`(x, \varepsilon)` of a
+generator $`x` of the original diagram and a choice
+$`\varepsilon : \operatorname{Fin}(k) \to \operatorname{Fin}(2)` of a new point on each new
+$`\alpha`-curve: iterate the generators of a single connected sum
+({name}`TauCeti.HeegaardRegionSystem.addBasepointGeneratorEquiv`), each step appending the last
+entry of $`\varepsilon` ({name}`TauCeti.iterateProdEquiv`). -/
 noncomputable def iterateSumCircleTimesSphereGeneratorEquiv (k : ℕ) :
     H.Generator × (Fin k → Fin 2) ≃ (H.iterateSumCircleTimesSphere r₀ k).Generator :=
   iterateProdEquiv (G := fun k => (H.iterateSumCircleTimesSphere r₀ k).Generator)
     (fun k => (H.iterateSumCircleTimesSphere r₀ k).addBasepointGeneratorEquiv
       (IteratedSum.inl r₀ k)) k
 
-/-- The equivalence sends `(x, ε)` to the generator `(x, ε)`. -/
+/-- The equivalence sends $`(x, \varepsilon)` to the generator $`(x, \varepsilon)`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereGeneratorEquiv_apply (k : ℕ)
     (c : H.Generator × (Fin k → Fin 2)) :
@@ -404,7 +422,7 @@ theorem iterateSumCircleTimesSphereGeneratorEquiv_apply (k : ℕ)
     (H.iterateSumCircleTimesSphere r₀ j).addBasepointGeneratorEquiv_apply
       (IteratedSum.inl r₀ j) d) k c
 
-/-- The inverse equivalence reads off the old generator `x` and the choice `ε`. -/
+/-- The inverse equivalence reads off the old generator {lean}`x` and the choice {lean}`ε`. -/
 @[simp]
 theorem iterateSumCircleTimesSphereGeneratorEquiv_symm_apply (k : ℕ) (x : H.Generator)
     (ε : Fin k → Fin 2) :
@@ -413,7 +431,8 @@ theorem iterateSumCircleTimesSphereGeneratorEquiv_symm_apply (k : ℕ) (x : H.Ge
   (H.iterateSumCircleTimesSphereGeneratorEquiv r₀ k).symm_apply_eq.mpr
     (H.iterateSumCircleTimesSphereGeneratorEquiv_apply r₀ k (x, ε)).symm
 
-/-- Distinct pairs `(x, ε)` give distinct generators of the `k`-fold connected sum. -/
+/-- Distinct pairs $`(x, \varepsilon)` give distinct generators of the {lean}`k`-fold connected sum.
+-/
 theorem iterateSumCircleTimesSphereGenerator_injective (k : ℕ) :
     Function.Injective fun c : H.Generator × (Fin k → Fin 2) =>
       H.iterateSumCircleTimesSphereGenerator r₀ c.1 k c.2 :=
@@ -421,22 +440,22 @@ theorem iterateSumCircleTimesSphereGenerator_injective (k : ℕ) :
 
 variable [DecidableEq Region]
 
-/-- The region Euler characteristics of the `k`-fold connected sum: each sum lowers that of `r₀`
-by two and adds two bigons, which are discs. -/
+/-- The region Euler characteristics of the {lean}`k`-fold connected sum: each sum lowers that of
+{lean}`r₀` by two and adds two bigons, which are discs. -/
 def iterateSumCircleTimesSphereEuler (χ : Region → ℤ) (r₀ : Region) :
     ∀ k, IteratedSum Region (Fin 2) k → ℤ
   | 0 => χ
   | k + 1 => sumCircleTimesSphereEuler (iterateSumCircleTimesSphereEuler χ r₀ k)
       (IteratedSum.inl r₀ k)
 
-/-- The region Euler characteristics of the `0`-fold connected sum are the original ones. -/
+/-- The region Euler characteristics of the $`0`-fold connected sum are the original ones. -/
 @[simp]
 theorem iterateSumCircleTimesSphereEuler_zero (χ : Region → ℤ) (r₀ : Region) :
     iterateSumCircleTimesSphereEuler χ r₀ 0 = χ :=
   (rfl)
 
-/-- The region Euler characteristics of the `(k + 1)`-fold connected sum are those of the
-connected sum of the `k`-fold one with `S¹ × S²`. -/
+/-- The region Euler characteristics of the $`(k + 1)`-fold connected sum are those of the
+connected sum of the {lean}`k`-fold one with $`S^1 \times S^2`. -/
 theorem iterateSumCircleTimesSphereEuler_succ (χ : Region → ℤ) (r₀ : Region) (k : ℕ) :
     iterateSumCircleTimesSphereEuler χ r₀ (k + 1) =
       sumCircleTimesSphereEuler (iterateSumCircleTimesSphereEuler χ r₀ k)
@@ -445,8 +464,8 @@ theorem iterateSumCircleTimesSphereEuler_succ (χ : Region → ℤ) (r₀ : Regi
 
 variable {H r₀} [Fintype Point]
 
-/-- The `k`-fold connected sum with `S¹ × S²` in a region containing a basepoint is nice exactly
-when the original diagram is. -/
+/-- The {lean}`k`-fold connected sum with $`S^1 \times S^2` in a region containing a basepoint is
+nice exactly when the original diagram is. -/
 theorem isNice_iterateSumCircleTimesSphere_iff {χ : Region → ℤ}
     (hr₀ : r₀ ∈ Set.range H.basepoint) :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).IsNice (iterateSumCircleTimesSphereEuler χ r₀ k) ↔
@@ -458,8 +477,8 @@ theorem isNice_iterateSumCircleTimesSphere_iff {χ : Region → ℤ}
 
 variable [Fintype Region]
 
-/-- The hat differential of the `k`-fold connected sum with `S¹ × S²` in a region containing a
-basepoint squares to zero when that of the original diagram does. -/
+/-- The hat differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in a region
+containing a basepoint squares to zero when that of the original diagram does. -/
 theorem hatDifferential_iterateSumCircleTimesSphere_comp_self_eq_zero {χ : Region → ℤ}
     (hr₀ : r₀ ∈ Set.range H.basepoint) (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).hatDifferential
@@ -471,8 +490,8 @@ theorem hatDifferential_iterateSumCircleTimesSphere_comp_self_eq_zero {χ : Regi
       (H.inl_mem_range_basepoint_iterateSumCircleTimesSphere hr₀ k)
       (hatDifferential_iterateSumCircleTimesSphere_comp_self_eq_zero hr₀ hd k)
 
-/-- The hat differential of the `k`-fold connected sum with `S¹ × S²` in a region containing a
-basepoint vanishes when that of the original diagram does. -/
+/-- The hat differential of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in a region
+containing a basepoint vanishes when that of the original diagram does. -/
 theorem hatDifferential_iterateSumCircleTimesSphere_eq_zero {χ : Region → ℤ}
     (hr₀ : r₀ ∈ Set.range H.basepoint) (h : H.hatDifferential χ = 0) :
     ∀ k, (H.iterateSumCircleTimesSphere r₀ k).hatDifferential
@@ -482,8 +501,8 @@ theorem hatDifferential_iterateSumCircleTimesSphere_eq_zero {χ : Region → ℤ
       (H.inl_mem_range_basepoint_iterateSumCircleTimesSphere hr₀ k)
       (hatDifferential_iterateSumCircleTimesSphere_eq_zero hr₀ h k)
 
-/-- **The hat homology of the `k`-fold connected sum with `S¹ × S²`** in a region containing a
-basepoint has `2 ^ k` times the dimension of that of the original diagram. -/
+/-- *The hat homology of the {lean}`k`-fold connected sum with $`S^1 \times S^2`* in a region
+containing a basepoint has $`2^k` times the dimension of that of the original diagram. -/
 theorem finrank_hatHomology_iterateSumCircleTimesSphere {χ : Region → ℤ}
     (hr₀ : r₀ ∈ Set.range H.basepoint) (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0) :
     ∀ k, finrank (ZMod 2) ((H.iterateSumCircleTimesSphere r₀ k).hatHomology
@@ -497,8 +516,8 @@ theorem finrank_hatHomology_iterateSumCircleTimesSphere {χ : Region → ℤ}
     exact finrank_hatHomology_sumCircleTimesSphere
       (H.inl_mem_range_basepoint_iterateSumCircleTimesSphere hr₀ k) _
 
-/-- The stable hat invariant of the `k`-fold connected sum with `S¹ × S²` in a region containing a
-basepoint is `2 ^ k` times that of the original diagram. -/
+/-- The stable hat invariant of the {lean}`k`-fold connected sum with $`S^1 \times S^2` in a region
+containing a basepoint is $`2^k` times that of the original diagram. -/
 theorem hatStableClass_iterateSumCircleTimesSphere [Fintype Basepoint] {χ : Region → ℤ}
     (hr₀ : r₀ ∈ Set.range H.basepoint) (hd : H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0)
     (k : ℕ) :
@@ -511,8 +530,8 @@ theorem hatStableClass_iterateSumCircleTimesSphere [Fintype Basepoint] {χ : Reg
 
 variable (r₀) (χ : Region → ℤ)
 
-/-- The `k`-fold connected sum with `S¹ × S²` does not change the periodic Maslov indices: those
-at `(x, ε)` are those at `x`. -/
+/-- The {lean}`k`-fold connected sum with $`S^1 \times S^2` does not change the periodic Maslov
+indices: those at $`(x, \varepsilon)` are those at {lean}`x`. -/
 @[simp]
 theorem periodicMaslovIndices_iterateSumCircleTimesSphere (x : H.Generator) :
     ∀ k (ε : Fin k → Fin 2),
@@ -526,9 +545,9 @@ theorem periodicMaslovIndices_iterateSumCircleTimesSphere (x : H.Generator) :
     (χ := iterateSumCircleTimesSphereEuler χ r₀)
     (fun _ x i => periodicMaslovIndices_sumCircleTimesSphere _ _ _ x i) x
 
-/-- The grading normalization of the original diagram passes to its `k`-fold connected sum with
-`S¹ × S²`
-(`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere`). -/
+/-- The grading normalization of the original diagram passes to its {lean}`k`-fold connected sum
+with $`S^1 \times S^2`
+({name}`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_sumCircleTimesSphere`). -/
 theorem maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_iterateSumCircleTimesSphere
     [Fintype Basepoint]
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
@@ -548,8 +567,8 @@ theorem maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_iterateSumCircleTi
 variable {r₀ χ}
 
 omit [DecidableEq Region] [Fintype Point] [Fintype Region] in
-/-- A domain from `x` to `y` gives a domain of the `k`-fold connected sum with `S¹ × S²` from
-`(x, ε)` to `(y, δ)`, for all `ε` and `δ`. -/
+/-- A domain from {lean}`x` to {lean}`y` gives a domain of the {lean}`k`-fold connected sum with
+$`S^1 \times S^2` from $`(x, \varepsilon)` to $`(y, \delta)`, for all {lean}`ε` and {lean}`δ`. -/
 theorem IsDomainBetween.exists_isDomainBetween_iterateSumCircleTimesSphere {x y : H.Generator}
     {D : Region → ℤ} (hD : H.IsDomainBetween x y D) :
     ∀ k (ε δ : Fin k → Fin 2), ∃ E, (H.iterateSumCircleTimesSphere r₀ k).IsDomainBetween
@@ -566,10 +585,11 @@ variable (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween 
 
 include hself
 
-/-- **The relative grading of the `k`-fold connected sum with `S¹ × S²`**, modulo the periodic
-Maslov indices: when the original diagram satisfies the relative-grading normalization `hself` and
-a domain joins `x` to `y`, the generators `(x, ε)` and `(y, δ)` have relative grading
-`gr(x, y) + ∑ᵢ (δ i - ε i)`. -/
+/-- *The relative grading of the {lean}`k`-fold connected sum with $`S^1 \times S^2`*, modulo the
+periodic Maslov indices: when the original diagram satisfies the relative-grading normalization
+{lean}`hself` and a domain joins {lean}`x` to {lean}`y`, the generators $`(x, \varepsilon)` and
+$`(y, \delta)` have relative grading
+$`\operatorname{gr}(x, y) + \sum_i (\delta(i) - \varepsilon(i))`. -/
 theorem IsDomainBetween.coe_relativeGrading_iterateSumCircleTimesSphere {x y : H.Generator}
     {D : Region → ℤ} (hD : H.IsDomainBetween x y D) :
     ∀ k (ε δ : Fin k → Fin 2),
@@ -589,10 +609,11 @@ theorem IsDomainBetween.coe_relativeGrading_iterateSumCircleTimesSphere {x y : H
       (H.maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_iterateSumCircleTimesSphere r₀ χ
         hself k) i j)
 
-/-- **The relative grading of the `k`-fold connected sum with `S¹ × S²`**: when the original
-diagram satisfies the relative-grading normalization `hself`, its periodic domains have Maslov
-index zero at `x` and a domain joins `x` to `y`, the generators `(x, ε)` and `(y, δ)` have relative
-grading `gr(x, y) + ∑ᵢ (δ i - ε i)`. -/
+/-- *The relative grading of the {lean}`k`-fold connected sum with $`S^1 \times S^2`*: when the
+original diagram satisfies the relative-grading normalization {lean}`hself`, its periodic domains
+have Maslov index zero at {lean}`x` and a domain joins {lean}`x` to {lean}`y`, the generators
+$`(x, \varepsilon)` and $`(y, \delta)` have relative grading
+$`\operatorname{gr}(x, y) + \sum_i (\delta(i) - \varepsilon(i))`. -/
 theorem IsDomainBetween.relativeGrading_iterateSumCircleTimesSphere {x y : H.Generator}
     {D : Region → ℤ} (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0)
     (hD : H.IsDomainBetween x y D) (k : ℕ) (ε δ : Fin k → Fin 2) :
@@ -604,9 +625,10 @@ theorem IsDomainBetween.relativeGrading_iterateSumCircleTimesSphere {x y : H.Gen
     (hD.coe_relativeGrading_iterateSumCircleTimesSphere (r₀ := r₀) hself k ε δ)
   rwa [periodicMaslovIndices_eq_bot_iff.mpr hP, AddSubgroup.mem_bot, sub_eq_zero] at h
 
-/-- The generators `(x, ε)` and `(x, δ)` of the `k`-fold connected sum with `S¹ × S²` have relative
-grading `∑ᵢ (δ i - ε i)` when the original diagram satisfies the relative-grading normalization
-`hself` and its periodic domains have Maslov index zero at `x`. -/
+/-- The generators $`(x, \varepsilon)` and $`(x, \delta)` of the {lean}`k`-fold connected sum with
+$`S^1 \times S^2` have relative grading $`\sum_i (\delta(i) - \varepsilon(i))` when the original
+diagram satisfies the relative-grading normalization {lean}`hself` and its periodic domains have
+Maslov index zero at {lean}`x`. -/
 theorem relativeGrading_iterateSumCircleTimesSphere_self {x : H.Generator}
     (hP : ∀ P ∈ H.periodicDomains, H.maslovIndex χ x x P = 0) (k : ℕ) (ε δ : Fin k → Fin 2) :
     (H.iterateSumCircleTimesSphere r₀ k).relativeGrading (iterateSumCircleTimesSphereEuler χ r₀ k)
@@ -617,12 +639,12 @@ theorem relativeGrading_iterateSumCircleTimesSphere_self {x : H.Generator}
 
 end Iterate
 
-/-! ### The diagrams of `#ᵏ (S¹ × S²)` -/
+/-! ### The diagrams of $`\#^k (S^1 \times S^2)` -/
 
 section LensSpace
 
-/-- The hat differential of the `k`-fold connected sum of the genus-one diagram of `S³` with
-`S¹ × S²`, a diagram of `#ᵏ (S¹ × S²)`, vanishes. -/
+/-- The hat differential of the {lean}`k`-fold connected sum of the genus-one diagram of $`S^3` with
+$`S^1 \times S^2`, a diagram of $`\#^k (S^1 \times S^2)`, vanishes. -/
 @[simp]
 theorem hatDifferential_iterateSumCircleTimesSphere_lensSpace (k : ℕ) :
     ((lensSpace 1 1 0).iterateSumCircleTimesSphere 0 k).hatDifferential
@@ -630,9 +652,10 @@ theorem hatDifferential_iterateSumCircleTimesSphere_lensSpace (k : ℕ) :
   hatDifferential_iterateSumCircleTimesSphere_eq_zero ⟨(), lensSpace_basepoint ()⟩
     hatDifferential_lensSpace k
 
-/-- The hat homology of the `k`-fold connected sum of the genus-one diagram of `S³`, the lens space
-diagram with `p = 1`, with `S¹ × S²`, a diagram of `#ᵏ (S¹ × S²)`, has dimension `2 ^ k`, as
-`HF̂(#ᵏ (S¹ × S²)) ≅ Λ^* 𝔽₂ᵏ` predicts. -/
+/-- The hat homology of the {lean}`k`-fold connected sum of the genus-one diagram of $`S^3`, the
+lens space diagram with $`p = 1`, with $`S^1 \times S^2`, a diagram of $`\#^k (S^1 \times S^2)`, has
+dimension $`2^k`, as $`\widehat{HF}(\#^k (S^1 \times S^2)) \cong \Lambda^* \mathbb{F}_2^k` predicts.
+-/
 theorem finrank_hatHomology_iterateSumCircleTimesSphere_lensSpace (k : ℕ) :
     finrank (ZMod 2) (((lensSpace 1 1 0).iterateSumCircleTimesSphere 0 k).hatHomology
         (iterateSumCircleTimesSphereEuler 1 0 k)
@@ -643,11 +666,12 @@ theorem finrank_hatHomology_iterateSumCircleTimesSphere_lensSpace (k : ℕ) :
       (hatDifferential_lensSpace_comp_self_eq_zero 1 1 0),
     finrank_hatHomology_lensSpace, mul_one]
 
-/-- **The relative grading of `#ᵏ (S¹ × S²)`.** In the `k`-fold connected sum of the genus-one
-diagram of `S³` with `S¹ × S²`, the generators `ε` and `δ`, choices of a new point on each new
-`α`-curve, have relative grading `∑ᵢ (δ i - ε i)`. So `0` is the top generator, and `ε` lies as
-many degrees below it as there are `i` with `ε i = 1`: these are the degrees of the exterior
-algebra on `k` generators of degree one. -/
+/-- *The relative grading of $`\#^k (S^1 \times S^2)`.* In the {lean}`k`-fold connected sum of the
+genus-one diagram of $`S^3` with $`S^1 \times S^2`, the generators {lean}`ε` and {lean}`δ`, choices
+of a new point on each new $`\alpha`-curve, have relative grading
+$`\sum_i (\delta(i) - \varepsilon(i))`. So $`0` is the top generator, and {lean}`ε` lies as many
+degrees below it as there are $`i` with $`\varepsilon i = 1`: these are the degrees of the exterior
+algebra on {lean}`k` generators of degree one. -/
 theorem relativeGrading_iterateSumCircleTimesSphere_lensSpace (k : ℕ) (ε δ : Fin k → Fin 2) :
     ((lensSpace 1 1 0).iterateSumCircleTimesSphere 0 k).relativeGrading
         (iterateSumCircleTimesSphereEuler 1 0 k)

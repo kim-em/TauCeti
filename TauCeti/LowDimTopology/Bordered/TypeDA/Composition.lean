@@ -8,86 +8,94 @@ module
 public import TauCeti.LowDimTopology.Bordered.TypeDA.Morphism
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composites of morphisms on box tensor products with a type `DA` bimodule
+# Composites of morphisms on box tensor products with a type $`DA` bimodule
 
-For a type `DA` bimodule `P = ^B P_A` with generators `Y`, a matrix `F` from a type `D` structure
-`N` to `N'` over `A` induces the morphism `P ⊠ F` from `P ⊠ N` to `P ⊠ N'`
-(`TauCeti.TypeDAStructure.boxMorphism`). This file compares the composite
-`(P ⊠ F) * (P ⊠ G)` with `P ⊠ (F * G)` for a second matrix `G` from `N'` to `N''`. They differ in
-general, since `P ⊠ (F * G)` feeds `F` and `G` to `P` as one entry `F * G`, while the composite
-feeds them in two separate operations.
+For a type $`DA` bimodule $`P = {}^B P_A` with generators $`Y`, a matrix $`F` from a type $`D`
+structure $`N` to $`N'` over $`A` induces the morphism $`P \boxtimes F` from $`P \boxtimes N` to
+$`P \boxtimes N'` ({name}`TauCeti.TypeDAStructure.boxMorphism`). This file compares the composite
+$`(P \boxtimes F) \cdot (P \boxtimes G)` with $`P \boxtimes (F \cdot G)` for a second matrix $`G`
+from $`N'` to $`N''`. They differ in general, since $`P \boxtimes (F \cdot G)` feeds $`F` and $`G`
+to $`P` as one entry $`F \cdot G`, while the composite feeds them in two separate operations.
 
-Let `B` be a differential algebra over a ring of characteristic two. Suppose `F` and `G` are
-cycles of the morphism differential. Then `(P ⊠ F) * (P ⊠ G)` and `P ⊠ (F * G)` are homotopic
-if the operations of `P` vanish from some arity on or if the generators of `N`, `N'` and
-`N''` admit heights that strictly increase along nonzero coefficients. There is no support
-condition on `F` or `G`.
+Let $`B` be a differential algebra over a ring of characteristic two. Suppose $`F` and $`G` are
+cycles of the morphism differential. Then $`(P \boxtimes F) \cdot (P \boxtimes G)` and
+$`P \boxtimes (F \cdot G)` are homotopic if the operations of $`P` vanish from some arity on or if
+the generators of $`N`, $`N'` and $`N''` admit heights that strictly increase along nonzero
+coefficients. There is no support condition on $`F` or $`G`.
 
-The homotopy `P ⊠ (F, G)` (`TauCeti.TypeDAStructure.boxCompHomotopy`) has coefficient from
-`(y, x)` to `(y', x'')` the sum, over the paths `x = x₀ → ⋯ → xᵢ` in `X`, `x'₀ → ⋯ → x'ⱼ` in `X'`
-and `x''₀ → ⋯ → x''ₖ = x''` in `X''`, of the coefficient from `y` to `y'` of
+The homotopy $`P \boxtimes (F, G)` ({forward}`TauCeti.TypeDAStructure.boxCompHomotopy`) has
+coefficient from $`(y, x)` to $`(y', x'')` the sum, over the paths $`x = x_0 \to \cdots \to x_i` in
+$`X`, $`x'_0 \to \cdots \to x'_j` in $`X'` and $`x''_0 \to \cdots \to x''_k = x''` in $`X''`, of the
+coefficient from $`y` to $`y'` of
 
-`δ¹_{i+j+k+3}(y, δ x₀ x₁, …, F xᵢ x'₀, δ' x'₀ x'₁, …, G x'ⱼ x''₀, δ'' x''₀ x''₁, …)`,
+$`\delta^1_{i+j+k+3}(y, \delta x_0 x_1, \ldots, F x_i x'_0, \delta' x'_0 x'_1, \ldots, G x'_j x''_0, \delta'' x''_0 x''_1, \ldots)`,
 
-where `δ`, `δ'` and `δ''` are the coefficient matrices of `N`, `N'` and `N''`. In the definition
-the paths run in `X ⊕ (X' ⊕ X'')`: they follow the block matrix with diagonal blocks `δ` and
-`fromBlocks δ' G 0 δ''`, with the block `fromCols F 0` inserted at one step. When `G` is a
-morphism over the original idempotents and `∂G = 0`, the second diagonal block is the
-coefficient matrix of its mapping cone. Then `P ⊠ (F, G)` is the `N''`-component of the
-morphism `P ⊠ fromCols F 0` into the box tensor product of `P` with that cone
-(`TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`).
+where $`\delta`, $`\delta'` and $`\delta''` are the coefficient matrices of $`N`, $`N'` and $`N''`.
+In the definition the paths run in $`X \oplus (X' \oplus X'')`: they follow the block matrix with
+diagonal blocks $`\delta` and $`\operatorname{fromBlocks}(\delta', G, 0, \delta'')`, with the block
+$`\operatorname{fromCols}(F, 0)` inserted at one step. When $`G` is a morphism over the original
+idempotents and $`\partial G = 0`, the second diagonal block is the coefficient matrix of its
+mapping cone. Then $`P \boxtimes (F, G)` is the $`N''`-component of the morphism
+$`P \boxtimes \operatorname{fromCols}(F, 0)` into the box tensor product of $`P` with that cone
+({forward}`TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`).
 
-**Composites up to homotopy.** Over a ring of characteristic two, if `F` and `G` are
+*Composites up to homotopy.* Over a ring of characteristic two, if $`F` and $`G` are
 cycles of the morphism differential, then
 
-`∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)`,
+$`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`,
 
-when the operations of `P` vanish from some arity on
-(`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero`) or heights on
-the generators of `N`, `N'` and `N''` strictly increase along their nonzero coefficients
-(`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`). The proof reads the
-corresponding identity for the type `A` module `B ⊠ P`,
-`T_G ∘ T_F + T_{F G} = ∂'' ∘ K + K ∘ ∂`
-(`TauCeti.TypeDStructure.typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_act_eq_zero` and
-`TauCeti.TypeDStructure.typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_lt`), on the generators
-`1 ⊗ (y, x)`, through the associativity `(B ⊠ P) ⊠ F = B ⊠ (P ⊠ F)`
-(`TauCeti.TypeDAStructure.typeABoxMap_boxModule_apply_of_coeff_eq_zero`,
-`TauCeti.TypeDAStructure.typeABoxMap_boxModule_apply_of_lt`) applied to `F`, `G`, `F * G` and to
-the matrix `fromCols F 0` into an auxiliary cone of `G`. Assigning unit idempotents to the
-generators (`TauCeti.TypeDStructure.withUnitIdem`) allows this cone for any cycle `G` and
-leaves both composite homotopies unchanged.
+when the operations of $`P` vanish from some arity on
+({forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero`) or
+heights on the generators of $`N`, $`N'` and $`N''` strictly increase along their nonzero
+coefficients ({forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`). The
+proof reads the corresponding identity for the type $`A` module $`B \boxtimes P`,
+$`T_G \circ T_F + T_{F G} = \partial'' \circ K + K \circ \partial`
+({name}`TauCeti.TypeDStructure.typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_act_eq_zero` and
+{name}`TauCeti.TypeDStructure.typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_lt`), on the generators
+$`1 \otimes (y, x)`, through the associativity
+$`(B \boxtimes P) \boxtimes F = B \boxtimes (P \boxtimes F)`
+({name}`TauCeti.TypeDAStructure.typeABoxMap_boxModule_apply_of_coeff_eq_zero`,
+{name}`TauCeti.TypeDAStructure.typeABoxMap_boxModule_apply_of_lt`) applied to $`F`, $`G`,
+$`F \cdot G` and to the matrix $`\operatorname{fromCols}(F, 0)` into an auxiliary cone of $`G`.
+Assigning unit idempotents to the generators ({name}`TauCeti.TypeDStructure.withUnitIdem`) allows
+this cone for any cycle $`G` and leaves both composite homotopies unchanged.
 
-Together with the action of `P ⊠ –` on homomorphisms and homotopies
-(`TauCeti.TypeDAStructure.morphismDifferential_boxMorphism_eq_add_of_coeff_eq_zero` and its
-`_of_lt` form), this shows that `P ⊠ –` respects composition of homomorphisms up to homotopy.
+Together with the action of $`P \boxtimes -` on homomorphisms and homotopies
+({name}`TauCeti.TypeDAStructure.morphismDifferential_boxMorphism_eq_add_of_coeff_eq_zero` and
+{name}`TauCeti.TypeDAStructure.morphismDifferential_boxMorphism_eq_add_of_lt`), this shows that
+$`P \boxtimes -` respects composition of homomorphisms up to homotopy.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.boxCompHomotopy`: the homotopy `P ⊠ (F, G)` from `P ⊠ N` to `P ⊠ N''`.
+* {forward}`TauCeti.TypeDAStructure.boxCompHomotopy`: the homotopy $`P \boxtimes (F, G)` from
+  $`P \boxtimes N` to $`P \boxtimes N''`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`: for a homomorphism `G`, `P ⊠ (F, G)`
-  is the `N''`-component of `P ⊠ fromCols F 0` into the box tensor product with the mapping cone
-  of `G`.
-* `TauCeti.TypeDAStructure.boxCompHomotopy_mem_morphisms`: `P ⊠ (F, G)` is compatible with the
-  idempotents of `P ⊠ N` and `P ⊠ N''`.
-* `TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero` and
-  `TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`:
-  `∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)` for cycles `F` and `G` under the
-  arity and height bounds, respectively.
+* {forward}`TauCeti.TypeDAStructure.boxCompHomotopy_eq_boxMorphism`: for a homomorphism $`G`,
+  $`P \boxtimes (F, G)` is the $`N''`-component of $`P \boxtimes \operatorname{fromCols}(F, 0)` into
+  the box tensor product with the mapping cone of $`G`.
+* {forward}`TauCeti.TypeDAStructure.boxCompHomotopy_mem_morphisms`: $`P \boxtimes (F, G)` is
+  compatible with the idempotents of $`P \boxtimes N` and $`P \boxtimes N''`.
+* {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero` and
+  {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`:
+  $`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`
+  for cycles $`F` and $`G` under the arity and height bounds, respectively.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
-  Chapter 2 (morphisms of type `D` structures, their composition, and the functoriality of box
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687),
+  Chapter 2 (morphisms of type $`D` structures, their composition, and the functoriality of box
   tensor products up to homotopy).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
-  (type `DA` bimodules and the maps they induce on morphisms of type `D` structures).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
+  (type $`DA` bimodules and the maps they induce on morphisms of type $`D` structures).
 -/
 
 public section
@@ -104,16 +112,18 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   [DecidableEq X'] [Fintype X''] [DecidableEq X''] (P : TypeDAStructure dA dB ιB Y)
   (N : TypeDStructure dA ιA X) (N' : TypeDStructure dA ιA X') (N'' : TypeDStructure dA ιA X'')
 
-/-- The **homotopy `P ⊠ (F, G)`** from `P ⊠ N` to `P ⊠ N''` between the composite
-`(P ⊠ F) * (P ⊠ G)` and `P ⊠ (F * G)`, for matrices `F` from `N` to `N'` and `G` from `N'` to
-`N''`: the coefficient from `(y, x)` to `(y', x'')` is the sum, over the lengths `n`, the steps
-`l < n` and the paths `r` in `X ⊕ (X' ⊕ X'')` from `x` to `x''`, of the coefficient from `y` to
-`y'` of `δ¹_{n+1}` evaluated on the entries along `r` of the block matrix with diagonal blocks `δ`
-and `fromBlocks δ' G 0 δ''`, with the entry of the block `fromCols F 0` at step `l`. Such a path
-stays in `X` up to step `l`, then steps through `F` into `X'` and later through `G` into `X''`.
-As for `TauCeti.TypeDAStructure.boxMorphism`, the sum over `n` is finite when the operations of
-`P` vanish from some arity on or heights increase along the coefficients of `N`, `N'` and `N''`;
-otherwise this `finsum` is `0` by convention. -/
+/-- The *homotopy $`P \boxtimes (F, G)`* from $`P \boxtimes N` to $`P \boxtimes N''` between the
+composite $`(P \boxtimes F) \cdot (P \boxtimes G)` and $`P \boxtimes (F \cdot G)`, for matrices
+{lean}`F` from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N''`: the coefficient
+from $`(y, x)` to $`(y', x'')` is the sum, over the lengths $`n`, the steps $`l < n` and the paths
+$`r` in $`X \oplus (X' \oplus X'')` from $`x` to $`x''`, of the coefficient from $`y` to $`y'` of
+$`\delta^1_{n+1}` evaluated on the entries along $`r` of the block matrix with diagonal blocks
+$`\delta` and $`\operatorname{fromBlocks}(\delta', G, 0, \delta'')`, with the entry of the block
+$`\operatorname{fromCols}(F, 0)` at step $`l`. Such a path stays in {lean}`X` up to step $`l`, then
+steps through {lean}`F` into {lean}`X'` and later through {lean}`G` into {lean}`X''`. As for
+{name}`TauCeti.TypeDAStructure.boxMorphism`, the sum over $`n` is finite when the operations of
+{lean}`P` vanish from some arity on or heights increase along the coefficients of {lean}`N`,
+{lean}`N'` and {lean}`N''`; otherwise this {name}`finsum` is $`0` by convention. -/
 noncomputable def boxCompHomotopy (F : Matrix X X' A) (G : Matrix X' X'' A) :
     Matrix (Y × X) (Y × X'') B :=
   fun p q => ∑ᶠ n, ∑ l : Fin n, ∑ r : Fin (n + 1) → X ⊕ (X' ⊕ X''),
@@ -123,7 +133,7 @@ noncomputable def boxCompHomotopy (F : Matrix X X' A) (G : Matrix X' X'' A) :
         (Matrix.fromBlocks 0 (Matrix.fromCols F 0) 0 0) t (r t.castSucc) (r t.succ)) p.1 q.1
     else 0
 
-/-- Unfolding `P ⊠ (F, G)` as a sum over lengths, steps and paths. -/
+/-- Unfolding $`P \boxtimes (F, G)` as a sum over lengths, steps and paths. -/
 theorem boxCompHomotopy_apply (F : Matrix X X' A) (G : Matrix X' X'' A) (p : Y × X)
     (q : Y × X'') :
     P.boxCompHomotopy N N' N'' F G p q = ∑ᶠ n, ∑ l : Fin n, ∑ r : Fin (n + 1) → X ⊕ (X' ⊕ X''),
@@ -134,7 +144,7 @@ theorem boxCompHomotopy_apply (F : Matrix X X' A) (G : Matrix X' X'' A) (p : Y �
       else 0 :=
   (rfl)
 
-/-- Assigning unit idempotents to the type `D` generators preserves the composite homotopy. -/
+/-- Assigning unit idempotents to the type $`D` generators preserves the composite homotopy. -/
 @[simp]
 theorem boxCompHomotopy_withUnitIdem (F : Matrix X X' A) (G : Matrix X' X'' A) :
     P.boxCompHomotopy N.withUnitIdem N'.withUnitIdem N''.withUnitIdem F G =
@@ -143,9 +153,10 @@ theorem boxCompHomotopy_withUnitIdem (F : Matrix X X' A) (G : Matrix X' X'' A) :
   simp only [boxCompHomotopy_apply, TypeDStructure.withUnitIdem_coeff]
 
 variable {N' N''} in
-/-- **`P ⊠ (F, G)` through the mapping cone.** For a homomorphism `G` from `N'` to `N''`, the
-homotopy `P ⊠ (F, G)` is the `N''`-component of the morphism `P ⊠ fromCols F 0` from `P ⊠ N` to
-the box tensor product of `P` with the mapping cone of `G`. -/
+/-- *$`P \boxtimes (F, G)` through the mapping cone.* For a homomorphism {lean}`G` from {lean}`N'`
+to {lean}`N''`, the homotopy $`P \boxtimes (F, G)` is the {lean}`N''`-component of the morphism
+$`P \boxtimes \operatorname{fromCols}(F, 0)` from $`P \boxtimes N` to the box tensor product of
+{lean}`P` with the mapping cone of {lean}`G`. -/
 theorem boxCompHomotopy_eq_boxMorphism (F : Matrix X X' A) {G : Matrix X' X'' A}
     (hG : G ∈ TypeDStructure.morphisms N' N'')
     (hG' : TypeDStructure.morphismDifferential N' N'' G = 0) (p : Y × X) (q : Y × X'') :
@@ -154,24 +165,24 @@ theorem boxCompHomotopy_eq_boxMorphism (F : Matrix X X' A) {G : Matrix X' X'' A}
         (q.1, Sum.inr q.2) := by
   rw [boxCompHomotopy_apply, boxMorphism_apply, TypeDStructure.cone_coeff]
 
-/-- The coefficients of `P ⊠ (F, G)` from `(y, x)` lie in the summand of the idempotent of `y` on
-the left. -/
+/-- The coefficients of $`P \boxtimes (F, G)` from $`(y, x)` lie in the summand of the idempotent of
+$`y` on the left. -/
 theorem idem_mul_boxCompHomotopy (F : Matrix X X' A) (G : Matrix X' X'' A) (p : Y × X)
     (q : Y × X'') :
     ιB (P.idem p.1) * P.boxCompHomotopy N N' N'' F G p q = P.boxCompHomotopy N N' N'' F G p q :=
   mul_finsum_of_forall fun n => by
     simp only [Finset.mul_sum, mul_ite, mul_zero, P.idem_mul_coeff]
 
-/-- The coefficients of `P ⊠ (F, G)` to `(y', x'')` lie in the summand of the idempotent of `y'`
-on the right. -/
+/-- The coefficients of $`P \boxtimes (F, G)` to $`(y', x'')` lie in the summand of the idempotent
+of $`y'` on the right. -/
 theorem boxCompHomotopy_mul_idem (F : Matrix X X' A) (G : Matrix X' X'' A) (p : Y × X)
     (q : Y × X'') :
     P.boxCompHomotopy N N' N'' F G p q * ιB (P.idem q.1) = P.boxCompHomotopy N N' N'' F G p q :=
   finsum_mul_of_forall fun n => by
     simp only [Finset.sum_mul, ite_mul, zero_mul, P.coeff_mul_idem]
 
-/-- **`P ⊠ (F, G)` is a morphism** from `P ⊠ N` to `P ⊠ N''`: its coefficients are compatible
-with the idempotents of the generators of `P`. -/
+/-- *$`P \boxtimes (F, G)` is a morphism* from $`P \boxtimes N` to $`P \boxtimes N''`: its
+coefficients are compatible with the idempotents of the generators of {lean}`P`. -/
 theorem boxCompHomotopy_mem_morphisms [CharP R 2] (hdB : IsUngradedDGAlgebra dB)
     (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (hN'' : N''.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (F : Matrix X X' A)
@@ -189,10 +200,12 @@ section Composite
 
 variable [CharP R 2]
 
-/-- The core of `TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero`
-and `TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`: the identity
-`T_G ∘ T_F + T_{F G} = ∂'' ∘ K + K ∘ ∂` for the type `A` module `B ⊠ P`, read on the generators
-`1 ⊗ p` through associativity for `F`, `G`, `F * G` and `fromCols F 0`. -/
+/-- The core of
+{forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_coeff_eq_zero` and
+{forward}`TauCeti.TypeDAStructure.morphismDifferential_boxCompHomotopy_of_lt`: the identity
+$`T_G \circ T_F + T_{F G} = \partial'' \circ K + K \circ \partial` for the type {lean}`A` module
+$`B \boxtimes P`, read on the generators $`1 \otimes p` through associativity for {lean}`F`,
+{lean}`G`, $`F \cdot G` and $`\operatorname{fromCols}(F, 0)`. -/
 private theorem morphismDifferential_boxCompHomotopy_of_assoc (hdB : IsUngradedDGAlgebra dB)
     (hN : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (hN'' : N''.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) {F : Matrix X X' A}
@@ -271,11 +284,13 @@ private theorem morphismDifferential_boxCompHomotopy_of_assoc (hdB : IsUngradedD
   simp only [Matrix.add_apply, Matrix.map_apply, Matrix.mul_apply]
   rw [h₀]
 
-/-- **`P ⊠ –` respects composites of cycles up to homotopy, for a bounded bimodule.** Over a
-ring of characteristic two, let the operations `δ¹_{k+1}` of `P` vanish for `k ≥ K`, and let `F`
-from `N` to `N'` and `G` from `N'` to `N''` be cycles of the morphism differential. Then the
-composite `(P ⊠ F) * (P ⊠ G)` and `P ⊠ (F * G)` are homotopic, with homotopy `P ⊠ (F, G)`:
-`∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)`. -/
+/-- *$`P \boxtimes -` respects composites of cycles up to homotopy, for a bounded bimodule.* Over a
+ring of characteristic two, let the operations $`\delta^1_{k+1}` of {lean}`P` vanish for $`k \ge K`,
+and let {lean}`F` from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N''` be
+cycles of the morphism differential. Then the composite $`(P \boxtimes F) \cdot (P \boxtimes G)` and
+$`P \boxtimes (F \cdot G)` are homotopic, with homotopy $`P \boxtimes (F, G)`:
+$`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`.
+-/
 theorem morphismDifferential_boxCompHomotopy_of_coeff_eq_zero (hdB : IsUngradedDGAlgebra dB)
     {K : ℕ} (hP : ∀ k, K ≤ k → P.coeff k = 0) {F : Matrix X X' A} {G : Matrix X' X'' A}
     (hF : TypeDStructure.morphismDifferential N N' F = 0)
@@ -293,11 +308,13 @@ theorem morphismDifferential_boxCompHomotopy_of_coeff_eq_zero (hdB : IsUngradedD
     (TypeDStructure.typeABoxMap_typeABoxMap_add_typeABoxMap_mul_of_act_eq_zero N N' N'' _
       (K := K + 1) (P.boxModule_act_eq_zero_of_le _ hP) hF hG)
 
-/-- **`P ⊠ –` respects composites of cycles up to homotopy for bounded type `D` structures.**
-Over a ring of characteristic two, let heights on the generators of `N`, `N'` and
-`N''` strictly increase along their nonzero coefficients, and let `F` from `N` to `N'` and `G`
-from `N'` to `N''` be cycles of the morphism differential. Then, whatever the operations of `P`,
-`∂(P ⊠ (F, G)) = (P ⊠ F) * (P ⊠ G) + P ⊠ (F * G)`. -/
+/-- *$`P \boxtimes -` respects composites of cycles up to homotopy for bounded type $`D`
+structures.* Over a ring of characteristic two, let heights on the generators of {lean}`N`,
+{lean}`N'` and {lean}`N''` strictly increase along their nonzero coefficients, and let {lean}`F`
+from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N''` be cycles of the morphism
+differential. Then, whatever the operations of {lean}`P`,
+$`\partial(P \boxtimes (F, G)) = (P \boxtimes F) \cdot (P \boxtimes G) + P \boxtimes (F \cdot G)`.
+-/
 theorem morphismDifferential_boxCompHomotopy_of_lt (hdB : IsUngradedDGAlgebra dB)
     (h : X → ℕ) (hh : ∀ x y, N.coeff x y ≠ 0 → h x < h y) (h' : X' → ℕ)
     (hh' : ∀ x y, N'.coeff x y ≠ 0 → h' x < h' y) (h'' : X'' → ℕ)

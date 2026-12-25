@@ -7,53 +7,58 @@ module
 
 public import TauCeti.LowDimTopology.Heegaard.HandleSlide.Domain
 public import TauCeti.LowDimTopology.Heegaard.HatDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hat differential between old generators after a handle slide
 
-Slide the `α`-curve `α₁` through `a` over the `α`-curve `α₂` through `c` along an arc through the
-region `R = H.alphaLeft a` (`TauCeti.HeegaardRegionSystem.handleSlide`). Every domain of the new
-diagram between two old generators is the transport `TauCeti.HeegaardRegionSystem.handleSlideDomain`
-of a domain `E` of the old diagram, with the same multiplicities at the basepoints and the same
-Maslov index (`TauCeti.HeegaardRegionSystem.isDomainBetween_handleSlide_iff`,
-`TauCeti.HeegaardRegionSystem.maslovIndex_handleSlide_handleSlideDomain`). The transport keeps
-the multiplicities of `E` on the old regions and puts `E(R) ≥ 0` on the bigon cut off from `R`, but
-on the strip along the `α₂`-arc starting at `q ≠ c` it puts `E(R_q) - ∂E(a)`, where `R_q` is the
-region to the right of that arc and `∂E(a)` is the coefficient of the boundary of `E` on the
-`α`-arc starting at `a`. This can be negative while `E` is not.
+Slide the $`\alpha`-curve $`\alpha_1` through $`a` over the $`\alpha`-curve $`\alpha_2` through $`c`
+along an arc through the region $`R`, which is {name}`TauCeti.HeegaardRegionSystem.alphaLeft` of
+$`H` at $`a`, ({name}`TauCeti.HeegaardRegionSystem.handleSlide`). Every domain of the new diagram
+between two old generators is the transport {name}`TauCeti.HeegaardRegionSystem.handleSlideDomain`
+of a domain $`E` of the old diagram, with the same multiplicities at the basepoints and the same
+Maslov index ({name}`TauCeti.HeegaardRegionSystem.isDomainBetween_handleSlide_iff`,
+{name}`TauCeti.HeegaardRegionSystem.maslovIndex_handleSlide_handleSlideDomain`). The transport keeps
+the multiplicities of $`E` on the old regions and puts $`E(R) \ge 0` on the bigon cut off from $`R`,
+but on the strip along the $`\alpha_2`-arc starting at $`q \ne c` it puts $`E(R_q) - \partial E(a)`,
+where $`R_q` is the region to the right of that arc and $`\partial E(a)` is the coefficient of the
+boundary of $`E` on the $`\alpha`-arc starting at $`a`. This can be negative while $`E` is not.
 
-So the domains counted by the hat differential of the new diagram between two old generators are
-the transports of the domains counted in the old diagram with `∂E(a) ≤ E(R_q)` for every `q ≠ c`
-on `α₂` (`TauCeti.HeegaardRegionSystem.hatDomains_handleSlide`), and the coefficient of the hat
-differential is the number of the latter modulo two
-(`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide`). When `R` contains a basepoint every
-counted domain vanishes on `R`, so `∂E(a) ≤ 0`, and the coefficients of the hat differential
-between old generators are unchanged
-(`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_mem_range_basepoint`).
+So the domains counted by the hat differential of the new diagram between two old generators are the
+transports of the domains counted in the old diagram with $`\partial E(a) \le E(R_q)` for every
+$`q \ne c` on $`\alpha_2` ({forward}`TauCeti.HeegaardRegionSystem.hatDomains_handleSlide`), and the
+coefficient of the hat differential is the number of the latter modulo two
+({forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide`). When $`R` contains a basepoint
+every counted domain vanishes on $`R`, so $`\partial E(a) \le 0`, and the coefficients of the hat
+differential between old generators are unchanged
+({forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_mem_range_basepoint`).
 
 These coefficients are the part of the hat complex of the new diagram among old generators; the
-generators using the copies of the points of `α₂` are not treated here.
+generators using the copies of the points of $`\alpha_2` are not treated here.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.handleSlideDomain_nonneg_iff`: a transported domain is nonnegative
-  exactly when the original domain is nonnegative and `∂E(a) ≤ E(R_q)` for every `q ≠ c` on `α₂`.
-* `TauCeti.HeegaardRegionSystem.hatDomains_handleSlide` and
-  `TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide`: the counted domains and the
+* {forward}`TauCeti.HeegaardRegionSystem.handleSlideDomain_nonneg_iff`: a transported domain is
+  nonnegative exactly when the original domain is nonnegative and $`\partial E(a) \le E(R_q)` for
+  every $`q \ne c` on $`\alpha_2`.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains_handleSlide` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide`: the counted domains and the
   coefficients of the hat differential between old generators after a handle slide.
-* `TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_forall` and
-  `TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_mem_range_basepoint`: the
+* {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_forall` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_handleSlide_of_mem_range_basepoint`: the
   coefficients are unchanged when every counted domain satisfies these inequalities, in particular
-  when `R` contains a basepoint.
+  when $`R` contains a basepoint.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the hat chain complex) and §7.3
   (handle slide invariance).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830),
   Definition 3.4 (nice handle slides) and §7 (invariance under nice moves).
 -/
 
@@ -73,11 +78,11 @@ section Nonneg
 variable [DecidableEq Point]
 
 variable (H) in
-/-- A domain transported along a handle slide is nonnegative exactly when the original domain `E`
-is nonnegative and its multiplicity `E(R_q) - ∂E(a)` on the strip along each `α₂`-arc starting at
-`q ≠ c` is nonnegative: the coefficient `∂E(a)` of the boundary of `E` on the `α`-arc starting at
-`a` is at most the multiplicity of `E` on the region `R_q` to the right of the arc starting at
-`q`. -/
+/-- A domain transported along a handle slide is nonnegative exactly when the original domain
+{lean}`E` is nonnegative and its multiplicity $`E(R_q) - \partial E(a)` on the strip along each
+$`\alpha_2`-arc starting at $`q \ne c` is nonnegative: the coefficient $`\partial E(a)` of the
+boundary of {lean}`E` on the $`\alpha`-arc starting at {lean}`a` is at most the multiplicity of
+{lean}`E` on the region $`R_q` to the right of the arc starting at $`q`. -/
 theorem handleSlideDomain_nonneg_iff (a c : Point) {E : Region → ℤ} :
     0 ≤ H.handleSlideDomain a c E ↔
       0 ≤ E ∧ ∀ q, H.alpha q = H.alpha c → q ≠ c → H.alphaBoundary E a ≤ E (H.alphaRight q) := by
@@ -99,10 +104,11 @@ end Nonneg
 variable [DecidableEq Point] [Fintype Point] [DecidableEq Region] [Fintype Region] {a c : Point}
   (h : H.IsHandleSlideArc a c)
 
-/-- **The counted domains after a handle slide.** The domains counted by the hat differential of
-the new diagram between two old generators are the transports of the domains `E` counted in the
-old diagram whose boundary has coefficient `∂E(a)` on the `α`-arc starting at `a` at most the
-multiplicity `E(R_q)` to the right of every `α₂`-arc starting at a point `q ≠ c`. -/
+/-- *The counted domains after a handle slide.* The domains counted by the hat differential of the
+new diagram between two old generators are the transports of the domains $`E` counted in the old
+diagram whose boundary has coefficient $`\partial E(a)` on the $`\alpha`-arc starting at {lean}`a`
+at most the multiplicity $`E(R_q)` to the right of every $`\alpha_2`-arc starting at a point
+$`q \ne c`. -/
 theorem hatDomains_handleSlide (χ : Region → ℤ) (x y : H.Generator) :
     (H.handleSlide h).hatDomains (Sum.elim χ 1) (handleSlideGenerator h x)
         (handleSlideGenerator h y) =
@@ -118,10 +124,10 @@ theorem hatDomains_handleSlide (χ : Region → ℤ) (x y : H.Generator) :
   exact and_congr_right fun hE =>
     (H.handleSlideDomain_nonneg_iff a c).trans (and_iff_right (mem_hatDomains_iff.mp hE).2.2.1)
 
-/-- **The coefficients of the hat differential after a handle slide.** The coefficient of an old
-generator `y` in the hat differential of an old generator `x` in the new diagram is the number,
-modulo two, of the domains `E` counted from `x` to `y` in the old diagram with `∂E(a) ≤ E(R_q)` for
-every `q ≠ c` on `α₂`. -/
+/-- *The coefficients of the hat differential after a handle slide.* The coefficient of an old
+generator {lean}`y` in the hat differential of an old generator {lean}`x` in the new diagram is the
+number, modulo two, of the domains $`E` counted from {lean}`x` to {lean}`y` in the old diagram with
+$`\partial E(a) \le E(R_q)` for every $`q \ne c` on $`\alpha_2`. -/
 theorem hatCoefficient_handleSlide (χ : Region → ℤ) (x y : H.Generator) :
     (H.handleSlide h).hatCoefficient (Sum.elim χ 1) (handleSlideGenerator h x)
         (handleSlideGenerator h y) =
@@ -131,8 +137,8 @@ theorem hatCoefficient_handleSlide (χ : Region → ℤ) (x y : H.Generator) :
     Set.ncard_image_of_injective _ (H.handleSlideDomain_injective a c)]
 
 /-- A handle slide does not change the coefficient of the hat differential between two old
-generators when every domain `E` counted between them satisfies `∂E(a) ≤ E(R_q)` for every
-`q ≠ c` on `α₂`. -/
+generators when every domain $`E` counted between them satisfies $`\partial E(a) \le E(R_q)` for
+every $`q \ne c` on $`\alpha_2`. -/
 theorem hatCoefficient_handleSlide_of_forall {χ : Region → ℤ} {x y : H.Generator}
     (hE : ∀ E ∈ H.hatDomains χ x y,
       ∀ q, H.alpha q = H.alpha c → q ≠ c → H.alphaBoundary E a ≤ E (H.alphaRight q)) :
@@ -140,10 +146,11 @@ theorem hatCoefficient_handleSlide_of_forall {χ : Region → ℤ} {x y : H.Gene
         (handleSlideGenerator h y) = H.hatCoefficient χ x y := by
   rw [hatCoefficient_handleSlide, hatCoefficient_def, Set.sep_eq_self_iff_mem_true.mpr hE]
 
-/-- **A handle slide along an arc through a basepoint region does not change the hat differential
-between old generators.** When the region `R = H.alphaLeft a` through which `α₁` is slid contains
-a basepoint, the coefficient of an old generator `y` in the hat differential of an old generator
-`x` is the same in the new diagram as in the old one. -/
+/-- *A handle slide along an arc through a basepoint region does not change the hat differential
+between old generators.* When the region $`R`, which is
+{name}`TauCeti.HeegaardRegionSystem.alphaLeft` of $`H` at $`a`, through which $`\alpha_1` is slid
+contains a basepoint, the coefficient of an old generator {lean}`y` in the hat differential of an
+old generator {lean}`x` is the same in the new diagram as in the old one. -/
 theorem hatCoefficient_handleSlide_of_mem_range_basepoint {χ : Region → ℤ}
     (hR : H.alphaLeft a ∈ Set.range H.basepoint) (x y : H.Generator) :
     (H.handleSlide h).hatCoefficient (Sum.elim χ 1) (handleSlideGenerator h x)

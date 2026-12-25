@@ -8,85 +8,98 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Reverse.Beta
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LowDimTopology.Heegaard.Swap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reversing the orientations of some `α`-curves
+# Reversing the orientations of some $`\alpha`-curves
 
-The incidence data `TauCeti.HeegaardRegionSystem` of a pointed Heegaard diagram records an
+The incidence data {name}`TauCeti.HeegaardRegionSystem` of a pointed Heegaard diagram records an
 orientation of every attaching curve. These orientations are auxiliary choices, not part of the
-diagram. This file reverses the orientations of the `α`-curves in a finite set `s` of `α`-curve
-labels, keeping the other curves as they are (`TauCeti.HeegaardRegionSystem.reverseAlpha`). Along a
-curve in `s` the successor becomes the predecessor, `alphaNext.symm`; the arc starting at `p` in the
-reversed diagram is the arc of the original diagram ending at `p`, the one starting at
-`alphaNext.symm p`, traversed backwards, so its left and right sides are exchanged:
+diagram. This file reverses the orientations of the $`\alpha`-curves in a finite set $`s` of
+$`\alpha`-curve labels, keeping the other curves as they are
+({forward}`TauCeti.HeegaardRegionSystem.reverseAlpha`). Along a curve in $`s` the successor becomes
+the predecessor, {name}`Equiv.symm` of {name}`TauCeti.HeegaardRegionSystem.alphaNext`; the arc
+starting at $`p` in the reversed diagram is the arc of the original diagram ending at $`p`, the one
+starting at $`\operatorname{alphaNext}^{-1}(p)`, traversed backwards, so its left and right sides
+are exchanged:
 
-* the region to the left of the arc starting at `p` is `alphaRight (alphaNext.symm p)`;
-* the region to the right of the arc starting at `p` is `alphaLeft (alphaNext.symm p)`.
+* the region to the left of the arc starting at $`p` is
+  $`\operatorname{alphaRight}(\operatorname{alphaNext}^{-1}(p))`;
+* the region to the right of the arc starting at $`p` is
+  $`\operatorname{alphaLeft}(\operatorname{alphaNext}^{-1}(p))`.
 
-The `β`-curves, the regions and the basepoints are unchanged. The four region labels at a crossing
-on a reversed curve stay compatible, with the two local orientations of the crossing exchanged
-(`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.reverse_left`). Reversing the curves of `s`
-and then those of `t` reverses the curves of the symmetric difference `s ∆ t`
-(`TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha`), so reversing twice gives back the
-original diagram. Reversing the `α`-curves commutes with reversing all the `β`-curves
-(`TauCeti.HeegaardRegionSystem.reverseBeta_reverseAlpha`).
+The $`\beta`-curves, the regions and the basepoints are unchanged. The four region labels at a
+crossing on a reversed curve stay compatible, with the two local orientations of the crossing
+exchanged ({forward}`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.reverse_left`). Reversing the
+curves of $`s` and then those of $`t` reverses the curves of the symmetric difference
+$`s \mathbin{\triangle} t` ({forward}`TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha`), so
+reversing twice gives back the original diagram. Reversing the $`\alpha`-curves commutes with
+reversing all the $`\beta`-curves
+({forward}`TauCeti.HeegaardRegionSystem.reverseBeta_reverseAlpha`).
 
-Unlike the `β`-curves of `TauCeti.HeegaardRegionSystem.reverseBeta`, the `α`-curves can be reversed
-one at a time. This is what the handle slide of `TauCeti.LowDimTopology.Heegaard.HandleSlide`
-requires when the two curves are oriented oppositely along the region of the slide: reversing the
-orientation of the curve slid over, `reverseAlpha {α₂}`, orients them the same way.
+Unlike the $`\beta`-curves of {name}`TauCeti.HeegaardRegionSystem.reverseBeta`, the $`\alpha`-curves
+can be reversed one at a time. This is what the handle slide of
+{module -checked}`TauCeti.LowDimTopology.Heegaard.HandleSlide` requires when the two curves are
+oriented oppositely along the region of the slide: reversing the orientation of the curve slid over,
+the reversal {forward}`TauCeti.HeegaardRegionSystem.reverseAlpha` for the set $`\{\alpha_2\}`,
+orients them the same way.
 
 Nothing of the theory of domains depends on these orientations:
 
 * the generators are the same, as the labels of the intersection points by their curves are
-  unchanged (`TauCeti.HeegaardRegionSystem.reverseAlphaGeneratorEquiv`);
-* on a reversed curve the `α`-part of the boundary of a domain changes sign and moves to the
-  reversed arcs, and the boundary of a `1`-chain is taken along the reversed arcs, so the corner
-  condition `∂(∂D ∩ α) = y - x` is unchanged
-  (`TauCeti.HeegaardRegionSystem.alphaArcBoundary_reverseAlpha_alphaBoundary`); hence so are the
-  domains connecting two generators (`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseAlpha`)
-  and the periodic domains (`TauCeti.HeegaardRegionSystem.periodicDomains_reverseAlpha`);
-* at a point of a reversed curve the four corners, read along the reversed `α`-curve, are the
-  original ones in the opposite order (`TauCeti.HeegaardRegionSystem.cornerRegion_reverseAlpha`),
-  so the point measures, the numbers of corners of the regions, the Euler measures and the Maslov
-  indices are unchanged (`TauCeti.HeegaardRegionSystem.maslovIndex_reverseAlpha`), and with them
-  the periodic Maslov indices, weak and strong admissibility, the relative grading
-  (`TauCeti.HeegaardRegionSystem.relativeGrading_reverseAlpha`) and niceness
-  (`TauCeti.HeegaardRegionSystem.isNice_reverseAlpha`).
+  unchanged ({forward}`TauCeti.HeegaardRegionSystem.reverseAlphaGeneratorEquiv`);
+* on a reversed curve the $`\alpha`-part of the boundary of a domain changes sign and moves to the
+  reversed arcs, and the boundary of a $`1`-chain is taken along the reversed arcs, so the corner
+  condition $`\partial(\partial D \cap \alpha) = y - x` is unchanged
+  ({forward}`TauCeti.HeegaardRegionSystem.alphaArcBoundary_reverseAlpha_alphaBoundary`); hence so
+  are the domains connecting two generators
+  ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseAlpha`) and the periodic domains
+  ({forward}`TauCeti.HeegaardRegionSystem.periodicDomains_reverseAlpha`);
+* at a point of a reversed curve the four corners, read along the reversed $`\alpha`-curve, are the
+  original ones in the opposite order
+  ({forward}`TauCeti.HeegaardRegionSystem.cornerRegion_reverseAlpha`), so the point measures, the
+  numbers of corners of the regions, the Euler measures and the Maslov indices are unchanged
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_reverseAlpha`), and with them the periodic
+  Maslov indices, weak and strong admissibility, the relative grading
+  ({forward}`TauCeti.HeegaardRegionSystem.relativeGrading_reverseAlpha`) and niceness
+  ({forward}`TauCeti.HeegaardRegionSystem.isNice_reverseAlpha`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.reverseAlpha`: the diagram with the orientations of the
-  `α`-curves in `s` reversed.
-* `TauCeti.HeegaardRegionSystem.reverseAlphaGeneratorEquiv`: the generators of the two diagrams.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlpha`: the diagram with the orientations of the
+  $`\alpha`-curves in $`s` reversed.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlphaGeneratorEquiv`: the generators of the two
+  diagrams.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha_self`,
-  `TauCeti.HeegaardRegionSystem.reverseAlpha_empty`: composing reversals.
-* `TauCeti.HeegaardRegionSystem.alphaArcBoundary_reverseAlpha_alphaBoundary`: the corner
-  condition on the `α`-part of the boundary is unchanged.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.periodicDomains_reverseAlpha`: the domains between two generators
-  and the periodic domains are unchanged.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.relativeGrading_reverseAlpha`: so are the Maslov indices, the
-  periodic Maslov indices and the relative grading.
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissible_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.stronglyAdmissible_reverseAlpha`: and the admissibility
+* {forward}`TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.reverseAlpha_reverseAlpha_self`,
+  {forward}`TauCeti.HeegaardRegionSystem.reverseAlpha_empty`: composing reversals.
+* {forward}`TauCeti.HeegaardRegionSystem.alphaArcBoundary_reverseAlpha_alphaBoundary`: the corner
+  condition on the $`\alpha`-part of the boundary is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.periodicDomains_reverseAlpha`: the domains between two
+  generators and the periodic domains are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_reverseAlpha`: so are the Maslov indices,
+  the periodic Maslov indices and the relative grading.
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.stronglyAdmissible_reverseAlpha`: and the admissibility
   conditions.
-* `TauCeti.HeegaardRegionSystem.cornerCount_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.isNice_reverseAlpha`,
-  `TauCeti.HeegaardRegionSystem.isNiceAwayFrom_reverseAlpha`: the regions keep their corners, so
-  niceness is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.isNice_reverseAlpha`,
+  {forward}`TauCeti.HeegaardRegionSystem.isNiceAwayFrom_reverseAlpha`: the regions keep their
+  corners, so niceness is unchanged.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (domains and periodic domains),
   §4.2 (admissibility) and §7.3 (handle slides).
 -/
@@ -106,8 +119,8 @@ variable {A B R : Type*} {aNext : Equiv.Perm A} {aLeft aRight : A → R} {bNext 
 
 /-- Reversing the orientation of the first curve at a compatible crossing keeps it compatible,
 with the two local orientations of the crossing exchanged: the arc of the reversed curve starting at
-`a` is the arc of the original curve ending at `a`, traversed backwards, so its left and right
-regions are those of the original arc starting at `aNext.symm a`, exchanged. -/
+$`a` is the arc of the original curve ending at $`a`, traversed backwards, so its left and right
+regions are those of the original arc starting at {lean}`aNext.symm` applied to $`a`, exchanged. -/
 theorem IsCrossingCompatible.reverse_left
     (h : IsCrossingCompatible aNext aLeft aRight bNext bLeft bRight a₀ b₀) :
     IsCrossingCompatible aNext.symm (aRight ∘ aNext.symm) (aLeft ∘ aNext.symm) bNext bLeft bRight
@@ -119,12 +132,14 @@ end Crossing
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint) (s : Finset (Fin n))
 
-/-- **The diagram with the `α`-curves of `s` reversed.** The same curves, regions and basepoints,
-with the orientations of the `α`-curves whose labels lie in `s` reversed. At a point `p` of such a
-curve the successor is the predecessor `H.alphaNext.symm p`, and the arc starting at `p`, which is
-the original arc starting at `H.alphaNext.symm p` traversed backwards, has
-`H.alphaRight (H.alphaNext.symm p)` on its left and `H.alphaLeft (H.alphaNext.symm p)` on its
-right. The other `α`-curves and all the `β`-curves keep their orientations. -/
+/-- *The diagram with the $`\alpha`-curves of {lean}`s` reversed.* The same curves, regions and
+basepoints, with the orientations of the $`\alpha`-curves whose labels lie in {lean}`s` reversed. At
+a point $`p` of such a curve the successor is the predecessor $`\operatorname{alphaNext}^{-1}(p)`,
+and the arc starting at $`p`, which is the original arc starting at
+$`\operatorname{alphaNext}^{-1}(p)` traversed backwards, has
+$`\operatorname{alphaRight}(\operatorname{alphaNext}^{-1}(p))` on its left and
+$`\operatorname{alphaLeft}(\operatorname{alphaNext}^{-1}(p))` on its right. The other
+$`\alpha`-curves and all the $`\beta`-curves keep their orientations. -/
 def reverseAlpha : HeegaardRegionSystem n Point Region Basepoint where
   toHeegaardIntersectionSystem := H.toHeegaardIntersectionSystem
   alphaNext :=
@@ -200,32 +215,32 @@ theorem reverseAlpha_basepoint : (H.reverseAlpha s).basepoint = H.basepoint :=
 
 variable {H s} {p : Point}
 
-/-- On a reversed `α`-curve the successor is the original predecessor. -/
+/-- On a reversed $`\alpha`-curve the successor is the original predecessor. -/
 @[simp]
 theorem reverseAlpha_alphaNext_of_mem (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).alphaNext p = H.alphaNext.symm p :=
   ite_eq_left hp
 
-/-- On an `α`-curve which is not reversed the successor is unchanged. -/
+/-- On an $`\alpha`-curve which is not reversed the successor is unchanged. -/
 @[simp]
 theorem reverseAlpha_alphaNext_of_notMem (hp : H.alpha p ∉ s) :
     (H.reverseAlpha s).alphaNext p = H.alphaNext p :=
   ite_eq_right hp
 
-/-- On a reversed `α`-curve the predecessor is the original successor. -/
+/-- On a reversed $`\alpha`-curve the predecessor is the original successor. -/
 @[simp]
 theorem reverseAlpha_alphaNext_symm_of_mem (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).alphaNext.symm p = H.alphaNext p :=
   ite_eq_left hp
 
-/-- On an `α`-curve which is not reversed the predecessor is unchanged. -/
+/-- On an $`\alpha`-curve which is not reversed the predecessor is unchanged. -/
 @[simp]
 theorem reverseAlpha_alphaNext_symm_of_notMem (hp : H.alpha p ∉ s) :
     (H.reverseAlpha s).alphaNext.symm p = H.alphaNext.symm p :=
   ite_eq_right hp
 
-/-- The region to the left of a reversed `α`-arc starting at `p` is the region to the right of the
-original arc ending at `p`. -/
+/-- The region to the left of a reversed $`\alpha`-arc starting at {lean}`p` is the region to the
+right of the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseAlpha_alphaLeft_of_mem (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).alphaLeft p = H.alphaRight (H.alphaNext.symm p) :=
@@ -236,8 +251,8 @@ theorem reverseAlpha_alphaLeft_of_notMem (hp : H.alpha p ∉ s) :
     (H.reverseAlpha s).alphaLeft p = H.alphaLeft p :=
   ite_eq_right hp
 
-/-- The region to the right of a reversed `α`-arc starting at `p` is the region to the left of the
-original arc ending at `p`. -/
+/-- The region to the right of a reversed $`\alpha`-arc starting at {lean}`p` is the region to the
+left of the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseAlpha_alphaRight_of_mem (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).alphaRight p = H.alphaLeft (H.alphaNext.symm p) :=
@@ -250,8 +265,8 @@ theorem reverseAlpha_alphaRight_of_notMem (hp : H.alpha p ∉ s) :
 
 variable (H s)
 
-/-- **Composing reversals.** Reversing the `α`-curves of `s` and then those of `t` reverses the
-`α`-curves lying in exactly one of the two sets. -/
+/-- *Composing reversals.* Reversing the $`\alpha`-curves of {lean}`s` and then those of {lean}`t`
+reverses the $`\alpha`-curves lying in exactly one of the two sets. -/
 theorem reverseAlpha_reverseAlpha (t : Finset (Fin n)) :
     (H.reverseAlpha s).reverseAlpha t = H.reverseAlpha (symmDiff s t) := by
   ext p
@@ -259,19 +274,19 @@ theorem reverseAlpha_reverseAlpha (t : Finset (Fin n)) :
   all_goals try (by_cases hs : H.alpha p ∈ s <;> by_cases ht : H.alpha p ∈ t)
   all_goals simp [Finset.mem_symmDiff, *]
 
-/-- Reversing no `α`-curve gives back the original diagram. -/
+/-- Reversing no $`\alpha`-curve gives back the original diagram. -/
 @[simp]
 theorem reverseAlpha_empty : H.reverseAlpha ∅ = H := by
   ext p
   · exact Subsingleton.elim _ _
   all_goals simp
 
-/-- **Reversing the same `α`-curves twice** gives back the original diagram. -/
+/-- *Reversing the same $`\alpha`-curves twice* gives back the original diagram. -/
 @[simp]
 theorem reverseAlpha_reverseAlpha_self : (H.reverseAlpha s).reverseAlpha s = H := by
   rw [reverseAlpha_reverseAlpha, symmDiff_self, Finset.bot_eq_empty, reverseAlpha_empty]
 
-/-- Reversing some `α`-curves commutes with reversing all the `β`-curves. -/
+/-- Reversing some $`\alpha`-curves commutes with reversing all the $`\beta`-curves. -/
 theorem reverseBeta_reverseAlpha :
     (H.reverseAlpha s).reverseBeta = H.reverseBeta.reverseAlpha s := by
   ext p
@@ -281,7 +296,7 @@ theorem reverseBeta_reverseAlpha :
 
 /-! ### Generators -/
 
-/-- **The generators of the reversed diagram** are those of the original one: the curve labels of
+/-- *The generators of the reversed diagram* are those of the original one: the curve labels of
 the intersection points are unchanged. -/
 def reverseAlphaGeneratorEquiv : H.Generator ≃ (H.reverseAlpha s).Generator :=
   Equiv.refl _
@@ -291,7 +306,8 @@ theorem reverseAlphaGeneratorEquiv_fst (x : H.Generator) :
     (H.reverseAlphaGeneratorEquiv s x).1 = x.1 :=
   (rfl)
 
-/-- The point of the generator of the reversed diagram on the `α`-curve `i` is that of `x`. -/
+/-- The point of the generator of the reversed diagram on the $`\alpha`-curve {lean}`i` is that of
+{lean}`x`. -/
 @[simp]
 theorem coe_reverseAlphaGeneratorEquiv_snd_apply (x : H.Generator) (i : Fin n) :
     ((H.reverseAlphaGeneratorEquiv s x).2 i : Point) = x.2 i :=
@@ -307,7 +323,7 @@ theorem coe_reverseAlphaGeneratorEquiv_symm_snd_apply (y : (H.reverseAlpha s).Ge
     (i : Fin n) : (((H.reverseAlphaGeneratorEquiv s).symm y).2 i : Point) = y.2 i :=
   (rfl)
 
-/-- The generator of the reversed diagram has the same `0`-chain. -/
+/-- The generator of the reversed diagram has the same $`0`-chain. -/
 @[simp]
 theorem generatorChain_reverseAlphaGeneratorEquiv (x : H.Generator) :
     (H.reverseAlpha s).generatorChain (H.reverseAlphaGeneratorEquiv s x) = H.generatorChain x :=
@@ -315,7 +331,7 @@ theorem generatorChain_reverseAlphaGeneratorEquiv (x : H.Generator) :
 
 /-! ### Boundaries and domains -/
 
-/-- The `β`-part of the boundary of a domain is unchanged. -/
+/-- The $`\beta`-part of the boundary of a domain is unchanged. -/
 @[simp]
 theorem betaBoundary_reverseAlpha : (H.reverseAlpha s).betaBoundary = H.betaBoundary :=
   AddMonoidHom.ext fun D => funext fun p => by simp
@@ -326,36 +342,38 @@ theorem betaArcBoundary_reverseAlpha : (H.reverseAlpha s).betaArcBoundary = H.be
 
 variable {H s}
 
-/-- The coefficient of the `α`-part of the boundary of a domain on the reversed arc starting at
-`p` is minus its coefficient on the original arc ending at `p`. -/
+/-- The coefficient of the $`\alpha`-part of the boundary of a domain on the reversed arc starting
+at {lean}`p` is minus its coefficient on the original arc ending at {lean}`p`. -/
 theorem alphaBoundary_reverseAlpha_apply_of_mem (D : Region → ℤ) (hp : H.alpha p ∈ s) :
     (H.reverseAlpha s).alphaBoundary D p = -H.alphaBoundary D (H.alphaNext.symm p) := by
   simp only [alphaBoundary_apply, reverseAlpha_alphaLeft_of_mem hp,
     reverseAlpha_alphaRight_of_mem hp]
   abel
 
-/-- The coefficient of the `α`-part of the boundary of a domain on an arc which is not reversed is
-unchanged. -/
+/-- The coefficient of the $`\alpha`-part of the boundary of a domain on an arc which is not
+reversed is unchanged. -/
 theorem alphaBoundary_reverseAlpha_apply_of_notMem (D : Region → ℤ) (hp : H.alpha p ∉ s) :
     (H.reverseAlpha s).alphaBoundary D p = H.alphaBoundary D p := by
   simp [hp]
 
-/-- The boundary of a `1`-chain at a point of a reversed `α`-curve: the reversed arc starting at
-`q` ends at `H.alphaNext.symm q`, and the one ending at `q` starts at `H.alphaNext q`. -/
+/-- The boundary of a $`1`-chain at a point of a reversed $`\alpha`-curve: the reversed arc starting
+at {lean}`q` ends at {lean}`H.alphaNext.symm q`, and the one ending at {lean}`q` starts at
+{lean}`H.alphaNext q`. -/
 theorem alphaArcBoundary_reverseAlpha_apply_of_mem (c : Point → ℤ) {q : Point}
     (hq : H.alpha q ∈ s) : (H.reverseAlpha s).alphaArcBoundary c q = c (H.alphaNext q) - c q := by
   simp [hq]
 
-/-- The boundary of a `1`-chain at a point of an `α`-curve which is not reversed is unchanged. -/
+/-- The boundary of a $`1`-chain at a point of an $`\alpha`-curve which is not reversed is
+unchanged. -/
 theorem alphaArcBoundary_reverseAlpha_apply_of_notMem (c : Point → ℤ) {q : Point}
     (hq : H.alpha q ∉ s) : (H.reverseAlpha s).alphaArcBoundary c q = H.alphaArcBoundary c q := by
   simp [hq]
 
 variable (H s)
 
-/-- **The corner condition on the `α`-part of the boundary is unchanged.** On a reversed curve,
-reversing the arcs changes the sign of the `α`-part of the boundary of a domain and the sign of the
-boundary of each arc, so the boundary of the `α`-part of the boundary is the same. -/
+/-- *The corner condition on the $`\alpha`-part of the boundary is unchanged.* On a reversed curve,
+reversing the arcs changes the sign of the $`\alpha`-part of the boundary of a domain and the sign
+of the boundary of each arc, so the boundary of the $`\alpha`-part of the boundary is the same. -/
 @[simp]
 theorem alphaArcBoundary_reverseAlpha_alphaBoundary (D : Region → ℤ) :
     (H.reverseAlpha s).alphaArcBoundary ((H.reverseAlpha s).alphaBoundary D) =
@@ -370,7 +388,7 @@ theorem alphaArcBoundary_reverseAlpha_alphaBoundary (D : Region → ℤ) :
       alphaArcBoundary_apply, alphaBoundary_reverseAlpha_apply_of_notMem _ hq,
       alphaBoundary_reverseAlpha_apply_of_notMem _ (by simpa using hq)]
 
-/-- **Domains of the reversed diagram.** A domain connects two generators in the reversed diagram
+/-- *Domains of the reversed diagram.* A domain connects two generators in the reversed diagram
 exactly when it connects them in the original one. -/
 theorem isDomainBetween_reverseAlpha {x y : H.Generator} {D : Region → ℤ} :
     (H.reverseAlpha s).IsDomainBetween (H.reverseAlphaGeneratorEquiv s x)
@@ -395,8 +413,8 @@ theorem weaklyAdmissible_reverseAlpha :
 
 /-! ### Point measures and Maslov indices -/
 
-/-- **The corners at a point of the reversed diagram.** At a point of a reversed curve, the corners
-read along the reversed `α`-curve are the original ones in the opposite order; at a point of
+/-- *The corners at a point of the reversed diagram.* At a point of a reversed curve, the corners
+read along the reversed $`\alpha`-curve are the original ones in the opposite order; at a point of
 another curve they are unchanged. -/
 theorem cornerRegion_reverseAlpha (p : Point) :
     (H.reverseAlpha s).cornerRegion p =
@@ -468,7 +486,7 @@ theorem eulerMeasure_reverseAlpha (χ : Region → ℤ) :
     rw [eulerMeasure_eq_sub_sum_pointMeasure, eulerMeasure_eq_sub_sum_pointMeasure,
       pointMeasure_reverseAlpha]
 
-/-- **The Maslov indices of the reversed diagram.** At the same generators, a domain has the same
+/-- *The Maslov indices of the reversed diagram.* At the same generators, a domain has the same
 Maslov index in the two diagrams. -/
 @[simp]
 theorem maslovIndex_reverseAlpha (χ : Region → ℤ) (x y : H.Generator) :
@@ -484,7 +502,7 @@ theorem periodicMaslovIndices_reverseAlpha (χ : Region → ℤ) (x : H.Generato
       H.periodicMaslovIndices χ x := by
   simp only [periodicMaslovIndices_def, periodicDomains_reverseAlpha, maslovIndex_reverseAlpha]
 
-/-- **The relative grading of the reversed diagram.** Two generators have the same relative grading
+/-- *The relative grading of the reversed diagram.* Two generators have the same relative grading
 in the two diagrams, since they are joined by the same domains, with the same Maslov indices. -/
 @[simp]
 theorem relativeGrading_reverseAlpha [Fintype Basepoint] (χ : Region → ℤ) (x y : H.Generator) :

@@ -9,48 +9,58 @@ public import TauCeti.LowDimTopology.Heegaard.Triple.Completed
 import TauCeti.LinearAlgebra.Matrix.MulVec.Bijective
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Homogeneous
 import TauCeti.RingTheory.PowerSeries.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minus triangle maps are bijective exactly when their hat reductions are
 
-Let `T` be a pointed Heegaard triple and `Θ` a chain of `CF⁻(β, γ)`. Continuation maps of Heegaard
-Floer homology are triangle maps `x ↦ F(x ⊗ Θ)` against a cycle `Θ`, such as the top generator of
-the push-off triple of a diagram, and the first step in showing that such a map is an isomorphism
-is to show that it is bijective on chains. This file reduces that question for the minus flavours
-to the hat flavour: setting `U = 0` turns the minus triangle map into the hat triangle map
-(`TauCeti.HeegaardTripleRegionSystem.mapRange_constantCoeff_minusTriangleMap`), and the map
-against `Θ` is bijective exactly when its reduction against the constant coefficients `Θ₀` of `Θ`
-is. This is Nakayama's lemma for the free modules on the finitely many generators.
+Let $`T` be a pointed Heegaard triple and $`\Theta` a chain of
+$`\operatorname{CF}^-(\beta, \gamma)`. Continuation maps of Heegaard Floer homology are triangle
+maps $`x \mapsto F(x \otimes \Theta)` against a cycle $`\Theta`, such as the top generator of the
+push-off triple of a diagram, and the first step in showing that such a map is an isomorphism is to
+show that it is bijective on chains. This file reduces that question for the minus flavours to the
+hat flavour: setting $`U = 0` turns the minus triangle map into the hat triangle map
+({name}`TauCeti.HeegaardTripleRegionSystem.mapRange_constantCoeff_minusTriangleMap`), and the map
+against $`\Theta` is bijective exactly when its reduction against the constant coefficients
+$`\Theta_0` of $`\Theta` is. This is Nakayama's lemma for the free modules on the finitely many
+generators.
 
-* **Completed chains.** Over `𝔽₂⟦U⟧` no further hypothesis is needed: the completed triangle map
-  `c ↦ F⁻(c, Θ)` (`TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap`) is bijective
-  exactly when `c ↦ F̂(c, Θ₀)` is
-  (`TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap_bijective_iff`), since a square
-  matrix over `𝔽₂⟦U⟧` is invertible when its constant coefficients are.
-* **Polynomial chains.** Over `𝔽₂[U]` the grading is needed: multiplication by `1 + U` reduces to
-  the identity but is not surjective. If every counted triangle domain has the same grading shift
-  `s` and `Θ` is homogeneous, the map `c ↦ F⁻(c, Θ)` is homogeneous, with `U` lowering degrees by
-  two, and then it is bijective exactly when `c ↦ F̂(c, Θ₀)` is
-  (`TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_bijective_iff`).
+* *Completed chains.* Over $`\mathbb{F}_2[[U]]` no further hypothesis is needed: the completed
+  triangle map $`c \mapsto F^-(c, \Theta)`
+  ({name}`TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap`) is bijective exactly when
+  $`c \mapsto \hat{F}(c, \Theta_0)` is
+  ({forward}`TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap_bijective_iff`), since a
+  square matrix over $`\mathbb{F}_2[[U]]` is invertible when its constant coefficients are.
+* *Polynomial chains.* Over $`\mathbb{F}_2[U]` the grading is needed: multiplication by $`1 + U`
+  reduces to the identity but is not surjective. If every counted triangle domain has the same
+  grading shift $`s` and $`\Theta` is homogeneous, the map $`c \mapsto F^-(c, \Theta)` is
+  homogeneous, with $`U` lowering degrees by two, and then it is bijective exactly when
+  $`c \mapsto \hat{F}(c, \Theta_0)` is
+  ({forward}`TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_bijective_iff`).
 
 These are statements about the maps on chains; that the triangle maps are chain maps is not
 formalized here.
 
 ## Main results
 
-* `TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap_bijective_iff`: the completed
-  triangle map against `Θ` is bijective exactly when the hat triangle map against `Θ₀` is.
-* `TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_bijective_iff`: against a homogeneous `Θ`,
-  the minus triangle map is bijective exactly when the hat triangle map against `Θ₀` is.
+* {forward}`TauCeti.HeegaardTripleRegionSystem.completedMinusTriangleMap_bijective_iff`: the
+  completed triangle map against $`\Theta` is bijective exactly when the hat triangle map against
+  $`\Theta_0` is.
+* {forward}`TauCeti.HeegaardTripleRegionSystem.minusTriangleMap_bijective_iff`: against a
+  homogeneous $`\Theta`, the minus triangle map is bijective exactly when the hat triangle map
+  against $`\Theta_0` is.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §9 (the triangle map at the top
   generator of a push-off is an isomorphism, for every flavour).
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
-  and Monographs 208, 2015, Appendix A (graded modules over `𝔽[U]` and Nakayama's lemma for them).
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
+  and Monographs 208, 2015, Appendix A (graded modules over $`\mathbb{F}[U]` and Nakayama's lemma
+  for them).
 -/
 
 public section
@@ -67,10 +77,11 @@ variable {n : ℕ} {PointAB PointBC PointAC Region Basepoint : Type*}
   [Fintype PointAB] [Fintype PointBC] [Fintype PointAC] [Fintype Region] [Fintype Basepoint]
   {χ : Region → ℤ}
 
-/-- **The completed triangle map is bijective exactly when its hat reduction is.** When the counts
-are finite, for every completed chain `Θ` of `CF⁻(β, γ)`, the completed triangle map
-`c ↦ F⁻(c, Θ)` on the completed chains over `𝔽₂⟦U⟧` is bijective exactly when the hat triangle
-map `c ↦ F̂(c, Θ₀)` is, where `Θ₀` is the chain of constant coefficients of `Θ`. -/
+/-- *The completed triangle map is bijective exactly when its hat reduction is.* When the counts are
+finite, for every completed chain {lean}`Θ` of $`\operatorname{CF}^-(\beta, \gamma)`, the completed
+triangle map $`c \mapsto F^-(c, \Theta)` on the completed chains over $`\mathbb{F}_2[[U]]` is
+bijective exactly when the hat triangle map $`c \mapsto \hat{F}(c, \Theta_0)` is, where $`\Theta_0`
+is the chain of constant coefficients of {lean}`Θ`. -/
 theorem completedMinusTriangleMap_bijective_iff
     (hfin : ∀ x y w, (T.minusTriangleDomains χ x y w).Finite)
     (Θ : T.betaGamma.Generator → (ZMod 2)⟦X⟧) :
@@ -102,12 +113,13 @@ theorem completedMinusTriangleMap_bijective_iff
 variable {grAB : T.alphaBeta.Generator → ℚ} {grBC : T.betaGamma.Generator → ℚ}
   {grAC : T.alphaGamma.Generator → ℚ} {s : ℚ}
 
-/-- **Against a homogeneous chain, the minus triangle map is bijective exactly when its hat
-reduction is.** Suppose the counts are finite and every counted triangle domain has grading shift
-`s`, for gradings of the three diagrams in which `U` lowers degrees by two, and let `Θ` be a
-homogeneous polynomial chain of `CF⁻(β, γ)`. Then the minus triangle map `c ↦ F⁻(c, Θ)` on the
-free `𝔽₂[U]`-modules on generators is bijective exactly when the hat triangle map `c ↦ F̂(c, Θ₀)`
-is, where `Θ₀` is the chain of constant coefficients of `Θ`. -/
+/-- *Against a homogeneous chain, the minus triangle map is bijective exactly when its hat reduction
+is.* Suppose the counts are finite and every counted triangle domain has grading shift {lean}`s`,
+for gradings of the three diagrams in which $`U` lowers degrees by two, and let {lean}`Θ` be a
+homogeneous polynomial chain of $`\operatorname{CF}^-(\beta, \gamma)`. Then the minus triangle map
+$`c \mapsto F^-(c, \Theta)` on the free $`\mathbb{F}_2[U]`-modules on generators is bijective
+exactly when the hat triangle map $`c \mapsto \hat{F}(c, \Theta_0)` is, where $`\Theta_0` is the
+chain of constant coefficients of {lean}`Θ`. -/
 theorem minusTriangleMap_bijective_iff
     (hfin : ∀ x y w, (T.minusTriangleDomains χ x y w).Finite)
     (hΔ : ∀ x y w, ∀ E ∈ T.minusTriangleDomains χ x y w,

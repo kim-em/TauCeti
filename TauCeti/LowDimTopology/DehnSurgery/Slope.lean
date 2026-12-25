@@ -12,78 +12,102 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import TauCeti.Algebra.Module.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slopes on a framed boundary torus
 
-A *slope* on the boundary torus `T` of a knot or link complement is the datum needed to specify a
-Dehn filling: the isotopy class of an unoriented essential simple closed curve on `T`, equivalently
-a primitive class in `H₁(T; ℤ)` taken modulo sign (Rolfsen, *Knots and Links*, Chapter 9). This is
-*basis-free*: it refers only to the homology group `H₁(T; ℤ)`, an abstract rank-two free `ℤ`-module,
-with no coordinates chosen. Once `T` is *framed* by an ordered basis `(μ, λ)` of meridian and
-longitude, `H₁(T; ℤ)` is identified with `ℤ × ℤ` (first coordinate the `μ`-coefficient, second the
-`λ`-coefficient) and every slope acquires a value `p / q ∈ ℚ ∪ {∞}`, the ratio of its coordinates;
-the filling then sends the solid torus's meridian to `p · μ + q · λ`.
+A _slope_ on the boundary torus $`T` of a knot or link complement is the datum needed to specify a
+Dehn filling: the isotopy class of an unoriented essential simple closed curve on $`T`, equivalently
+a primitive class in $`H_1(T; \mathbb{Z})` taken modulo sign (Rolfsen, _Knots and Links_, Chapter
+9). This is _basis-free_: it refers only to the homology group $`H_1(T; \mathbb{Z})`, an abstract
+rank-two free $`\mathbb{Z}`-module, with no coordinates chosen. Once $`T` is _framed_ by an ordered
+basis $`(\mu, \lambda)` of meridian and longitude, $`H_1(T; \mathbb{Z})` is identified with
+$`\mathbb{Z} \times \mathbb{Z}` (first coordinate the $`\mu`-coefficient, second the
+$`\lambda`-coefficient) and every slope acquires a value $`p / q \in \mathbb{Q} \cup \{\infty\}`,
+the ratio of its coordinates; the filling then sends the solid torus's meridian to
+$`p \cdot \mu + q \cdot \lambda`.
 
 This file builds the slope arithmetic for the framed model. It keeps two objects distinct: the
-sign-quotient `Slope`, which is basis-free, and the `ℚ ∪ {∞}` parametrisation, which depends on a
-basis. So `TauCeti.Slope M` is the set of primitive classes modulo sign in an abstract `ℤ`-module
-`M`, and every framing-dependent notion — `meridian`, `longitude`, `value`, and the bijection
-`slopeEquiv` — belongs to `TauCeti.FramedBoundaryTorus`, which carries its own ordered basis.
-For a topological boundary torus, `H₁(T; ℤ)` is `BoundaryTorus.firstHomology`, its degree-one
+sign-quotient {forward (full := TauCeti.Slope)}`Slope`, which is basis-free, and the
+$`\mathbb{Q} \cup \{\infty\}` parametrisation, which depends on a basis. So {forward}`TauCeti.Slope`
+of $`M` is the set of primitive classes modulo sign in an abstract $`\mathbb{Z}`-module $`M`, and
+every framing-dependent notion — {forward (full := TauCeti.FramedBoundaryTorus.meridian)}`meridian`,
+{forward (full := TauCeti.FramedBoundaryTorus.longitude)}`longitude`,
+{forward_lean (ns := TauCeti.FramedBoundaryTorus)}`value`, and the bijection
+{forward (full := TauCeti.FramedBoundaryTorus.slopeEquiv)}`slopeEquiv` — belongs to
+{forward}`TauCeti.FramedBoundaryTorus`, which carries its own ordered basis. For a topological
+boundary torus, $`H_1(T; \mathbb{Z})` is
+{forward (full := TauCeti.BoundaryTorus.firstHomology)}`BoundaryTorus.firstHomology`, its degree-one
 singular homology; the framed boundary torus of a knot exterior is built in
-`TauCeti.LowDimTopology.DehnSurgery.Framing`, as
-`TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus` via
-`TauCeti.FramedBoundaryTorus.ofHomeomorph`.
+{module -checked}`TauCeti.LowDimTopology.DehnSurgery.Framing`, as
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Framing")}`TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`
+via
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Framing")}`TauCeti.FramedBoundaryTorus.ofHomeomorph`.
 
-Primitivity of `v : M` is expressed basis-freely: `v` is primitive when some `ℤ`-linear functional
-`M →ₗ[ℤ] ℤ` sends it to `1`, so `v` splits off a copy of `ℤ`. Over the standard lattice
-`ℤ × ℤ` this is exactly coprimality of the two coordinates, and that concrete arithmetic supplies
-the `ℚ ∪ {∞}` bijection through any framing's coordinate isomorphism.
+Primitivity of $`v : M` is expressed basis-freely: $`v` is primitive when some $`\mathbb{Z}`-linear
+functional from $`M` to $`\mathbb{Z}` sends it to $`1`, so $`v` splits off a copy of $`\mathbb{Z}`.
+Over the standard lattice $`\mathbb{Z} \times \mathbb{Z}` this is exactly coprimality of the two
+coordinates, and that concrete arithmetic supplies the $`\mathbb{Q} \cup \{\infty\}` bijection
+through any framing's coordinate isomorphism.
 
 ## Main definitions
 
-* `TauCeti.IsPrimitive v`: the class `v : M` is primitive, i.e. some `ℤ`-functional sends it to `1`.
-* `TauCeti.Slope M`: primitive classes in `M` modulo the sign action `v ↦ -v` (basis-free).
-* `TauCeti.Slope.lift`: a function of primitive classes invariant under `v ↦ -v`, descended to
-  slopes.
-* `TauCeti.Slope.congr`: transport of `Slope` along a `ℤ`-linear equivalence.
-* `TauCeti.slopeValue v`: the value `p / q ∈ ℚ ∪ {∞}` of a class `v = (p, q) : ℤ × ℤ`, being `∞`
-  when `q = 0`.
-* `TauCeti.slopeEquivStd`: the bijection `Slope (ℤ × ℤ) ≃ ℚ ∪ {∞}` for the standard lattice.
-* `TauCeti.BoundaryTorus`: a topological space homeomorphic to the standard two-torus.
-* `TauCeti.BoundaryTorus.firstHomology`: its degree-one singular homology with integer coefficients.
-* `TauCeti.FramedBoundaryTorus`: a boundary torus with an ordered meridian-longitude basis of that
-  homology group.
-* `TauCeti.FramedBoundaryTorus.meridian` / `.longitude`: the slopes `(1, 0)` and `(0, 1)` of the
+* {forward}`TauCeti.IsPrimitive` of $`v`: the class $`v : M` is primitive, i.e. some
+  $`\mathbb{Z}`-functional sends it to $`1`.
+* {forward}`TauCeti.Slope` of $`M`: primitive classes in $`M` modulo the sign action $`v \mapsto -v`
+  (basis-free).
+* {forward}`TauCeti.Slope.lift`: a function of primitive classes invariant under $`v \mapsto -v`,
+  descended to slopes.
+* {forward}`TauCeti.Slope.congr`: transport of {forward (full := TauCeti.Slope)}`Slope` along a
+  $`\mathbb{Z}`-linear equivalence.
+* {forward_lean}`TauCeti.slopeValue v`: the value $`p / q \in \mathbb{Q} \cup \{\infty\}` of a class
+  $`v = (p, q) : \mathbb{Z} \times \mathbb{Z}`, being $`\infty` when $`q = 0`.
+* {forward}`TauCeti.slopeEquivStd`: the bijection {forward_lean}`TauCeti.Slope (ℤ × ℤ) ≃ OnePoint ℚ`
+  for the standard lattice.
+* {forward}`TauCeti.BoundaryTorus`: a topological space homeomorphic to the standard two-torus.
+* {forward}`TauCeti.BoundaryTorus.firstHomology`: its degree-one singular homology with integer
+  coefficients.
+* {forward}`TauCeti.FramedBoundaryTorus`: a boundary torus with an ordered meridian-longitude basis
+  of that homology group.
+* {forward}`TauCeti.FramedBoundaryTorus.meridian` /
+  {forward}`TauCeti.FramedBoundaryTorus.longitude`: the slopes $`(1, 0)` and $`(0, 1)` of the
   framing.
-* `TauCeti.FramedBoundaryTorus.value`: the framing-dependent `ℚ ∪ {∞}` value of a slope.
-* `TauCeti.FramedBoundaryTorus.slopeEquiv`: the bijection `Slope T.H ≃ ℚ ∪ {∞}` a framing produces.
-* `TauCeti.FramedBoundaryTorus.shiftLongitude`: the framing with the same meridian and the
-  longitude `λ + n · μ`.
+* {forward}`TauCeti.FramedBoundaryTorus.value`: the framing-dependent $`\mathbb{Q} \cup \{\infty\}`
+  value of a slope.
+* {forward}`TauCeti.FramedBoundaryTorus.slopeEquiv`: the bijection
+  $`\operatorname{Slope}(H_1(T; \mathbb{Z})) \simeq \mathbb{Q} \cup \{\infty\}` a framing produces.
+* {forward}`TauCeti.FramedBoundaryTorus.shiftLongitude`: the framing with the same meridian and the
+  longitude $`\lambda + n \cdot \mu`.
 
 ## Main results
 
-* `TauCeti.smul_slopeValue` / `TauCeti.slopeEquivStd_congr`: slope values are equivariant for
-  `GL₂(ℤ)`, acting on classes `(p, q)` as on column vectors and on `ℚ ∪ {∞}` by Möbius
-  transformations.
-* `TauCeti.FramedBoundaryTorus.value_meridian` / `.value_longitude`: the meridian is `∞` and the
-  longitude is `0`, fixing the meridian-longitude convention.
-* `TauCeti.FramedBoundaryTorus.slopeEquiv_symm_coe_ne_meridian`: a slope of finite value is not
-  the meridian.
-* `TauCeti.FramedBoundaryTorus.value_mk` / `.slopeEquiv_symm_apply`: the parametrisation in
-  coordinates, in each direction — a primitive class has the value of its `(μ, λ)`-coordinates, and
-  a value comes from the slope whose coordinates are the corresponding reduced pair.
-* `TauCeti.FramedBoundaryTorus.coord_symm_apply`: a pair of coordinates `(p, q)` names the class
-  `p · μ + q · λ`, so the filling class of a slope is reachable without unfolding `coord`.
-* `TauCeti.FramedBoundaryTorus.value_shiftLongitude`: replacing the longitude `λ` by `λ + n · μ`
-  lowers every finite slope value by `n`.
+* {forward}`TauCeti.smul_slopeValue` / {forward}`TauCeti.slopeEquivStd_congr`: slope values are
+  equivariant for $`\operatorname{GL}_2(\mathbb{Z})`, acting on classes $`(p, q)` as on column
+  vectors and on $`\mathbb{Q} \cup \{\infty\}` by Möbius transformations.
+* {forward}`TauCeti.FramedBoundaryTorus.value_meridian` /
+  {forward}`TauCeti.FramedBoundaryTorus.value_longitude`: the meridian is $`\infty` and the
+  longitude is $`0`, fixing the meridian-longitude convention.
+* {forward}`TauCeti.FramedBoundaryTorus.slopeEquiv_symm_coe_ne_meridian`: a slope of finite value is
+  not the meridian.
+* {forward}`TauCeti.FramedBoundaryTorus.value_mk` /
+  {forward}`TauCeti.FramedBoundaryTorus.slopeEquiv_symm_apply`: the parametrisation in coordinates,
+  in each direction — a primitive class has the value of its $`(\mu, \lambda)`-coordinates, and a
+  value comes from the slope whose coordinates are the corresponding reduced pair.
+* {forward}`TauCeti.FramedBoundaryTorus.coord_symm_apply`: a pair of coordinates $`(p, q)` names the
+  class $`p \cdot \mu + q \cdot \lambda`, so the filling class of a slope is reachable without
+  unfolding {forward (full := TauCeti.FramedBoundaryTorus.coord)}`coord`.
+* {forward}`TauCeti.FramedBoundaryTorus.value_shiftLongitude`: replacing the longitude $`\lambda` by
+  $`\lambda + n \cdot \mu` lowers every finite slope value by $`n`.
 
-`ℚ ∪ {∞}` is Mathlib's one-point extension `OnePoint ℚ` from
-`Mathlib/Topology/Compactification/OnePoint/Basic.lean`; the reduced-fraction bookkeeping reuses
-Mathlib's `Rat` normalisation (`Rat.num_div_den`, `Rat.num_div_eq_of_coprime`,
-`Rat.den_div_eq_of_coprime`). The Möbius action of `GL (Fin 2) ℚ` on `OnePoint ℚ` is Mathlib's
-`OnePoint.instGLAction` from `Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean`.
+$`\mathbb{Q} \cup \{\infty\}` is Mathlib's one-point extension {lean}`OnePoint ℚ` from
+{module}`Mathlib.Topology.Compactification.OnePoint.Basic`; the reduced-fraction bookkeeping reuses
+Mathlib's {name}`Rat` normalisation ({name}`Rat.num_div_den`, {name}`Rat.num_div_eq_of_coprime`,
+{name}`Rat.den_div_eq_of_coprime`). The Möbius action of {lean}`GL (Fin 2) ℚ` on {lean}`OnePoint ℚ`
+is Mathlib's {name}`OnePoint.instGLAction` from
+{module}`Mathlib.Topology.Compactification.OnePoint.ProjectiveLine`.
 -/
 
 public section
@@ -96,12 +120,13 @@ namespace TauCeti
 
 /-! ### Primitive classes and the basis-free slope type
 
-The `Quotient` model of `Slope`, and the bodies of the maps into and out of it, are implementation
-details: the underlying setoid is `private` and the bodies stay unexposed, so consumers work
-through the public defining equations (`Slope.congr_mk`, `Slope.value_mk`, `slopeOfValue_infty`,
-`slopeEquivStd_apply`, …). Those equations are proved by a parenthesised `(rfl)`, which keeps them
-ordinary propositional lemmas instead of implicitly `@[defeq]` ones; an exported `@[defeq]` theorem
-would have to expose every definition it unfolds. -/
+The {name}`Quotient` model of {forward}`Slope`, and the bodies of the maps into and out of it, are
+implementation details: the underlying setoid is {lit}`private` and the bodies stay unexposed, so
+consumers work through the public defining equations ({forward}`Slope.congr_mk`,
+{forward}`Slope.value_mk`, {forward}`slopeOfValue_infty`, {forward}`slopeEquivStd_apply`, …). Those
+equations are proved by a parenthesised {lean}`(rfl)`, which keeps them ordinary propositional
+lemmas instead of implicitly {attr}`@[defeq]` ones; an exported {attr}`@[defeq]` theorem would have
+to expose every definition it unfolds. -/
 
 variable {M N : Type*} [AddCommGroup M] [AddCommGroup N]
 
@@ -121,20 +146,20 @@ private def slopeSetoid (M : Type*) [AddCommGroup M] :
         · exact Or.inl (by rw [hab, hbc, neg_neg]) }
 
 /-- Characterization of the relation defining slopes: representatives agree up to sign. This is
-internal to the quotient construction; consumers use `Slope.mk_eq_mk_iff`. -/
+internal to the quotient construction; consumers use {forward}`Slope.mk_eq_mk_iff`. -/
 private theorem slopeSetoid_rel_iff {a b : {v : M // IsPrimitive v}} :
     slopeSetoid M a b ↔ a.val = b.val ∨ a.val = -b.val :=
   Iff.rfl
 
-/-- A **slope** on a boundary torus with homology `M`: a primitive homology class taken modulo the
-sign action, i.e. an unoriented essential simple closed curve up to isotopy. This is basis-free — it
-refers only to the abstract module `M`, not to any choice of meridian-longitude basis. -/
+/-- A *slope* on a boundary torus with homology {lean}`M`: a primitive homology class taken modulo
+the sign action, i.e. an unoriented essential simple closed curve up to isotopy. This is basis-free
+— it refers only to the abstract module {lean}`M`, not to any choice of meridian-longitude basis. -/
 def Slope (M : Type*) [AddCommGroup M] : Type _ :=
   Quotient (slopeSetoid M)
 
 namespace Slope
 
-/-- The slope represented by a primitive class `v : M`. -/
+/-- The slope represented by a primitive class $`v : M`. -/
 def mk (v : M) (h : IsPrimitive v) : Slope M := Quotient.mk (slopeSetoid M) ⟨v, h⟩
 
 /-- Primitive classes that agree up to sign represent the same slope. -/
@@ -148,15 +173,15 @@ theorem mk_eq_mk_iff {v w : M} (hv : IsPrimitive v) (hw : IsPrimitive w) :
     mk v hv = mk w hw ↔ v = w ∨ v = -w :=
   Quotient.eq
 
-/-- Induction principle for slopes: it suffices to prove a property for `Slope.mk v hv` with `v`
-primitive. -/
+/-- Induction principle for slopes: it suffices to prove a property for {name}`Slope.mk` applied to
+$`v` and its primitivity proof $`hv` with $`v` primitive. -/
 @[elab_as_elim]
 theorem induction_on {C : Slope M → Prop} (s : Slope M)
     (h : ∀ (v : M) (hv : IsPrimitive v), C (mk v hv)) : C s :=
   Quotient.inductionOn s fun v => h v.val v.property
 
-/-- A function of primitive classes that is invariant under the sign action `v ↦ -v` descends to
-slopes. -/
+/-- A function of primitive classes that is invariant under the sign action $`v \mapsto -v` descends
+to slopes. -/
 def lift {α : Sort*} (f : ∀ v : M, IsPrimitive v → α)
     (hf : ∀ (v : M) (hv : IsPrimitive v), f (-v) hv.neg = f v hv) : Slope M → α :=
   Quotient.lift (fun v => f v.val v.property) fun a b h => by
@@ -168,7 +193,7 @@ def lift {α : Sort*} (f : ∀ v : M, IsPrimitive v → α)
     · subst h
       exact hf b hb
 
-/-- The descended function takes the value of `f` on the slope of a primitive class. -/
+/-- The descended function takes the value of {lean}`f` on the slope of a primitive class. -/
 @[simp]
 theorem lift_mk {α : Sort*} (f : ∀ v : M, IsPrimitive v → α)
     (hf : ∀ (v : M) (hv : IsPrimitive v), f (-v) hv.neg = f v hv) (v : M) (hv : IsPrimitive v) :
@@ -177,8 +202,8 @@ theorem lift_mk {α : Sort*} (f : ∀ v : M, IsPrimitive v → α)
 
 variable [Module ℤ M] [Module ℤ N]
 
-/-- A `ℤ`-linear equivalence `M ≃ₗ[ℤ] N` transports slopes bijectively; a framing's coordinate
-isomorphism uses this to carry a slope to the standard lattice. -/
+/-- A $`\mathbb{Z}`-linear equivalence {lean}`M ≃ₗ[ℤ] N` transports slopes bijectively; a framing's
+coordinate isomorphism uses this to carry a slope to the standard lattice. -/
 def congr (φ : M ≃ₗ[ℤ] N) : Slope M ≃ Slope N :=
   Quotient.congr
     { toFun := fun v => ⟨φ v.val, φ.isPrimitive_iff.mpr v.property⟩
@@ -187,13 +212,14 @@ def congr (φ : M ≃ₗ[ℤ] N) : Slope M ≃ Slope N :=
       right_inv := fun w => Subtype.ext (φ.apply_symm_apply w.val) }
     fun a b => by simp only [slopeSetoid_rel_iff, Equiv.coe_fn_mk, ← map_neg, φ.injective.eq_iff]
 
-/-- Transporting the slope of a primitive class `v` along `φ` gives the slope of `φ v`. -/
+/-- Transporting the slope of a primitive class {lean}`v` along {lean}`φ` gives the slope of
+{lean}`φ v`. -/
 @[simp]
 theorem congr_mk (φ : M ≃ₗ[ℤ] N) (v : M) (h : IsPrimitive v) :
     congr φ (mk v h) = mk (φ v) (φ.isPrimitive_iff.mpr h) :=
   (rfl)
 
-/-- Transporting slopes along `φ` and along `φ.symm` are inverse to one another. -/
+/-- Transporting slopes along {lean}`φ` and along {lean}`φ.symm` are inverse to one another. -/
 @[simp]
 theorem congr_symm (φ : M ≃ₗ[ℤ] N) : (congr φ).symm = congr φ.symm := by
   ext s
@@ -204,46 +230,49 @@ theorem congr_symm (φ : M ≃ₗ[ℤ] N) : (congr φ).symm = congr φ.symm := b
 
 end Slope
 
-/-! ### The standard lattice `ℤ × ℤ`
+/-! ### The standard lattice $`\mathbb{Z} \times \mathbb{Z}`
 
-For the standard lattice `ℤ × ℤ`, primitivity is coprimality of the coordinates, and the reduced
-fraction `p / q` supplies the `ℚ ∪ {∞}` parametrisation. Every framing produces its own copy of this
-bijection through its coordinate isomorphism. -/
+For the standard lattice $`\mathbb{Z} \times \mathbb{Z}`, primitivity is coprimality of the
+coordinates, and the reduced fraction $`p / q` supplies the $`\mathbb{Q} \cup \{\infty\}`
+parametrisation. Every framing produces its own copy of this bijection through its coordinate
+isomorphism. -/
 
-/-- The first standard basis vector of `ℤ × ℤ` is primitive. -/
+/-- The first standard basis vector of $`\mathbb{Z} \times \mathbb{Z}` is primitive. -/
 theorem isPrimitive_prod_one_zero : IsPrimitive ((1, 0) : ℤ × ℤ) :=
   isPrimitive_prod_iff.mpr isCoprime_one_left
 
-/-- The second standard basis vector of `ℤ × ℤ` is primitive. -/
+/-- The second standard basis vector of $`\mathbb{Z} \times \mathbb{Z}` is primitive. -/
 theorem isPrimitive_prod_zero_one : IsPrimitive ((0, 1) : ℤ × ℤ) :=
   isPrimitive_prod_iff.mpr isCoprime_one_right
 
-/-- The reduced form `(r.num, r.den)` of a rational is a primitive class. -/
+/-- The reduced form {lean}`(r.num, r.den)` of a rational is a primitive class. -/
 theorem isPrimitive_num_den (r : ℚ) : IsPrimitive ((r.num, (r.den : ℤ)) : ℤ × ℤ) := by
   rw [isPrimitive_prod_iff, Int.isCoprime_iff_nat_coprime, Int.natAbs_natCast]
   exact r.reduced
 
-/-- A primitive class of `ℤ × ℤ` with vanishing second coordinate has first coordinate `±1`. -/
+/-- A primitive class of $`\mathbb{Z} \times \mathbb{Z}` with vanishing second coordinate has first
+coordinate $`\pm1`. -/
 theorem isPrimitive_prod_fst_eq_one_or_neg_one_of_snd_eq_zero {v : ℤ × ℤ} (h : IsPrimitive v)
     (hq : v.2 = 0) : v.1 = 1 ∨ v.1 = -1 := by
   rw [isPrimitive_prod_iff, hq, isCoprime_zero_right, Int.isUnit_iff] at h
   exact h
 
-/-- The value `p / q ∈ ℚ ∪ {∞}` of a class `v = (p, q)`, taken to be `∞` when `q = 0`. This is the
-ratio of the meridian- and longitude-coordinates in a framing. -/
+/-- The value $`p / q \in \mathbb{Q} \cup \{\infty\}` of a class $`v = (p, q)`, taken to be
+$`\infty` when $`q = 0`. This is the ratio of the meridian- and longitude-coordinates in a framing.
+-/
 def slopeValue (v : ℤ × ℤ) : OnePoint ℚ :=
   if v.2 = 0 then ∞ else ((v.1 : ℚ) / (v.2 : ℚ) : ℚ)
 
-/-- The value of a class `(p, 0)` with vanishing second coordinate is `∞`. -/
+/-- The value of a class $`(p, 0)` with vanishing second coordinate is $`\infty`. -/
 @[simp]
 theorem slopeValue_of_snd_eq_zero {v : ℤ × ℤ} (hq : v.2 = 0) : slopeValue v = ∞ := ite_eq_left hq
 
-/-- The value of a class `(p, q)` with `q ≠ 0` is the rational `p / q`. -/
+/-- The value of a class $`(p, q)` with $`q \ne 0` is the rational $`p / q`. -/
 @[simp]
 theorem slopeValue_of_snd_ne_zero {v : ℤ × ℤ} (hq : v.2 ≠ 0) :
     slopeValue v = ((v.1 : ℚ) / (v.2 : ℚ) : ℚ) := ite_eq_right hq
 
-/-- The value of a class is unchanged by the sign action `v ↦ -v`. -/
+/-- The value of a class is unchanged by the sign action $`v \mapsto -v`. -/
 theorem slopeValue_neg (v : ℤ × ℤ) : slopeValue (-v) = slopeValue v := by
   simp only [slopeValue, Prod.fst_neg, Prod.snd_neg, neg_eq_zero]
   split_ifs with h
@@ -252,30 +281,33 @@ theorem slopeValue_neg (v : ℤ × ℤ) : slopeValue (-v) = slopeValue v := by
     push_cast
     rw [neg_div_neg_eq]
 
-/-- The `ℚ ∪ {∞}` value of a standard-lattice slope, the ratio of its coordinates. -/
+/-- The $`\mathbb{Q} \cup \{\infty\}` value of a standard-lattice slope, the ratio of its
+coordinates. -/
 def Slope.value : Slope (ℤ × ℤ) → OnePoint ℚ :=
   Quotient.lift (fun v => slopeValue v.val) fun _ _ h => by
     rcases h with h | h
     · rw [h]
     · rw [h, slopeValue_neg]
 
-/-- The value of the slope of a primitive class `v` of `ℤ × ℤ` is `slopeValue v`. -/
+/-- The value of the slope of a primitive class {lean}`v` of $`\mathbb{Z} \times \mathbb{Z}` is
+{lean}`slopeValue v`. -/
 @[simp]
 theorem Slope.value_mk (v : ℤ × ℤ) (h : IsPrimitive v) :
     Slope.value (Slope.mk v h) = slopeValue v := (rfl)
 
-/-- The primitive class attached to a value in `ℚ ∪ {∞}`: the class `(1, 0)` for `∞`, and the
-reduced fraction `(r.num, r.den)` for a rational `r`. -/
+/-- The primitive class attached to a value in $`\mathbb{Q} \cup \{\infty\}`: the class $`(1, 0)`
+for $`\infty`, and the reduced fraction $`(\operatorname{num}(r), \operatorname{den}(r))` for a
+rational $`r`. -/
 def slopeOfValue : OnePoint ℚ → Slope (ℤ × ℤ)
   | ∞ => Slope.mk (1, 0) isPrimitive_prod_one_zero
   | (r : ℚ) => Slope.mk (r.num, (r.den : ℤ)) (isPrimitive_num_den r)
 
-/-- The slope attached to `∞` is the class `(1, 0)`. -/
+/-- The slope attached to $`\infty` is the class $`(1, 0)`. -/
 @[simp]
 theorem slopeOfValue_infty : slopeOfValue ∞ = Slope.mk (1, 0) isPrimitive_prod_one_zero := (rfl)
 
-/-- The slope attached to a rational `r` is the class of its reduced fraction
-`(r.num, r.den)`. -/
+/-- The slope attached to a rational {lean}`r` is the class of its reduced fraction
+{lean}`(r.num, r.den)`. -/
 @[simp]
 theorem slopeOfValue_coe (r : ℚ) :
     slopeOfValue (r : OnePoint ℚ) = Slope.mk (r.num, (r.den : ℤ)) (isPrimitive_num_den r) := (rfl)
@@ -310,7 +342,8 @@ theorem slopeOfValue_value (s : Slope (ℤ × ℤ)) : slopeOfValue (Slope.value 
         refine Slope.mk_eq_mk _ _ (Or.inl ?_)
         rw [Rat.num_div_eq_of_coprime hqpos hcop, Rat.den_div_eq_of_coprime hqpos hcop]
 
-/-- The standard-lattice slope built from a value in `ℚ ∪ {∞}` has that value again. -/
+/-- The standard-lattice slope built from a value in $`\mathbb{Q} \cup \{\infty\}` has that value
+again. -/
 theorem value_slopeOfValue (x : OnePoint ℚ) : Slope.value (slopeOfValue x) = x := by
   induction x with
   | infty => rw [slopeOfValue_infty, Slope.value_mk, slopeValue_of_snd_eq_zero rfl]
@@ -319,10 +352,11 @@ theorem value_slopeOfValue (x : OnePoint ℚ) : Slope.value (slopeOfValue x) = x
     rw [slopeOfValue_coe, Slope.value_mk, slopeValue_of_snd_ne_zero hd,
       Int.cast_natCast, Rat.num_div_den]
 
-/-- **The standard slope parametrisation.** For the standard lattice `ℤ × ℤ`, primitive homology
-classes modulo sign biject with `ℚ ∪ {∞}`: a reduced fraction `p / q` corresponds to the primitive
-class `(p, q)`, with `∞` the class `(1, 0)`. A framing produces the corresponding bijection on
-any boundary torus through its coordinate isomorphism (`TauCeti.FramedBoundaryTorus.slopeEquiv`). -/
+/-- *The standard slope parametrisation.* For the standard lattice $`\mathbb{Z} \times \mathbb{Z}`,
+primitive homology classes modulo sign biject with $`\mathbb{Q} \cup \{\infty\}`: a reduced fraction
+$`p / q` corresponds to the primitive class $`(p, q)`, with $`\infty` the class $`(1, 0)`. A framing
+produces the corresponding bijection on any boundary torus through its coordinate isomorphism
+({forward}`TauCeti.FramedBoundaryTorus.slopeEquiv`). -/
 def slopeEquivStd : Slope (ℤ × ℤ) ≃ OnePoint ℚ where
   toFun := Slope.value
   invFun := slopeOfValue
@@ -333,12 +367,12 @@ def slopeEquivStd : Slope (ℤ × ℤ) ≃ OnePoint ℚ where
 @[simp]
 theorem slopeEquivStd_apply (s : Slope (ℤ × ℤ)) : slopeEquivStd s = Slope.value s := (rfl)
 
-/-- The inverse of the standard slope parametrisation is `slopeOfValue`. -/
+/-- The inverse of the standard slope parametrisation is {name}`slopeOfValue`. -/
 @[simp]
 theorem slopeEquivStd_symm_apply (x : OnePoint ℚ) : slopeEquivStd.symm x = slopeOfValue x := (rfl)
 
-/-- Two primitive classes of `ℤ × ℤ` have the same value in `ℚ ∪ {∞}` exactly when they agree up
-to sign. -/
+/-- Two primitive classes of $`\mathbb{Z} \times \mathbb{Z}` have the same value in
+$`\mathbb{Q} \cup \{\infty\}` exactly when they agree up to sign. -/
 theorem slopeValue_eq_slopeValue_iff {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w) :
     slopeValue v = slopeValue w ↔ v = w ∨ v = -w := by
   rw [← Slope.value_mk v hv, ← Slope.value_mk w hw, ← slopeEquivStd_apply, ← slopeEquivStd_apply,
@@ -346,12 +380,14 @@ theorem slopeValue_eq_slopeValue_iff {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw
 
 /-! ### Change of basis
 
-`GL₂(ℤ)` acts on the classes `(p, q)` of `ℤ × ℤ` as on column vectors, and through its image in
-`GL (Fin 2) ℚ` on `ℚ ∪ {∞}` by Möbius transformations. Slope values intertwine the two actions. -/
+$`\operatorname{GL}_2(\mathbb{Z})` acts on the classes $`(p, q)` of $`\mathbb{Z} \times \mathbb{Z}`
+as on column vectors, and through its image in {lean}`GL (Fin 2) ℚ` on $`\mathbb{Q} \cup \{\infty\}`
+by Möbius transformations. Slope values intertwine the two actions. -/
 
-/-- **Slope values under a change of basis.** For `g = [[a, b], [c, d]]` in `GL₂(ℤ)` and a nonzero
-class `(p, q)`, the Möbius transformation of `g` sends the value `p / q` to the value
-`(a p + b q) / (c p + d q)` of the class `(a p + b q, c p + d q)`. -/
+/-- *Slope values under a change of basis.* For $`g = [[a, b], [c, d]]` in
+$`\operatorname{GL}_2(\mathbb{Z})` and a nonzero class $`(p, q)`, the Möbius transformation of
+{lean}`g` sends the value $`p / q` to the value $`(a p + b q) / (c p + d q)` of the class
+$`(a p + b q, c p + d q)`. -/
 theorem smul_slopeValue (g : GL (Fin 2) ℤ) {v : ℤ × ℤ} (hv : v ≠ 0) :
     Matrix.GeneralLinearGroup.map (Int.castRingHom ℚ) g • slopeValue v =
       slopeValue (g 0 0 * v.1 + g 0 1 * v.2, g 1 0 * v.1 + g 1 1 * v.2) := by
@@ -385,11 +421,13 @@ theorem smul_slopeValue (g : GL (Fin 2) ℤ) {v : ℤ × ℤ} (hv : v ≠ 0) :
       push_cast at h' ⊢
       field_simp
 
-/-- **The standard slope parametrisation is `GL₂(ℤ)`-equivariant.** Transporting a slope along a
-matrix `g : GL₂(ℤ)`, acting on classes `(p, q)` as on column vectors, moves its value by the
-Möbius transformation of the image of `g` in `GL (Fin 2) ℚ`. Through the coordinates `T.coord` of
-a framed torus, `TauCeti.FramedBoundaryTorus.value_shiftLongitude` corresponds to
-`g = [[1, -n], [0, 1]]`, that is, to `x ↦ x - n`. -/
+/-- *The standard slope parametrisation is $`\operatorname{GL}_2(\mathbb{Z})`-equivariant.*
+Transporting a slope along a matrix $`g : \operatorname{GL}_2(\mathbb{Z})`, acting on classes
+$`(p, q)` as on column vectors, moves its value by the Möbius transformation of the image of
+{lean}`g` in {lean}`GL (Fin 2) ℚ`. Through the coordinates
+{forward}`TauCeti.FramedBoundaryTorus.coord` of a framed torus,
+{forward}`TauCeti.FramedBoundaryTorus.value_shiftLongitude` corresponds to $`g = [[1, -n], [0, 1]]`,
+that is, to $`x \mapsto x - n`. -/
 theorem slopeEquivStd_congr (g : GL (Fin 2) ℤ) (s : Slope (ℤ × ℤ)) :
     slopeEquivStd (Slope.congr ((LinearEquiv.finTwoArrow ℤ ℤ).symm ≪≫ₗ
         LinearMap.GeneralLinearGroup.toLinearEquiv (Matrix.GeneralLinearGroup.toLin g) ≪≫ₗ
@@ -403,12 +441,17 @@ theorem slopeEquivStd_congr (g : GL (Fin 2) ℤ) (s : Slope (ℤ × ℤ)) :
 
 /-! ### Boundary tori and framings
 
-A framing supplies the coordinate isomorphism `H₁(T; ℤ) ≃ ℤ × ℤ` that turns the basis-free `Slope`
-into the `ℚ ∪ {∞}` parametrisation. The homology object and the ordered meridian-longitude basis are
-carried explicitly, keeping the basis-dependent notions (`meridian`, `longitude`, `value`,
-`slopeEquiv`) genuinely parametrised by the framing rather than globally canonical. -/
+A framing supplies the coordinate isomorphism
+$`H_1(T; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}` that turns the basis-free {forward}`Slope`
+into the $`\mathbb{Q} \cup \{\infty\}` parametrisation. The homology object and the ordered
+meridian-longitude basis are carried explicitly, keeping the basis-dependent notions
+({forward (full := TauCeti.FramedBoundaryTorus.meridian)}`meridian`,
+{forward (full := TauCeti.FramedBoundaryTorus.longitude)}`longitude`,
+{forward_lean (ns := TauCeti.FramedBoundaryTorus)}`value`,
+{forward (full := TauCeti.FramedBoundaryTorus.slopeEquiv)}`slopeEquiv`) genuinely parametrised by
+the framing rather than globally canonical. -/
 
-/-- A **boundary torus** is a topological space that is homeomorphic to the standard two-torus; no
+/-- A *boundary torus* is a topological space that is homeomorphic to the standard two-torus; no
 particular homeomorphism is chosen. Its first homology, rather than an unrelated abstract lattice,
 is the carrier on which slopes are defined. -/
 structure BoundaryTorus where
@@ -416,8 +459,8 @@ structure BoundaryTorus where
   carrier : Type
   [topologicalSpace : TopologicalSpace carrier]
   /-- The assertion that the space is homeomorphic to the standard two-torus. Only the existence of
-  such a homeomorphism is recorded, keeping this field a `Prop`, so it never obstructs equality:
-  two boundary tori with the same carrier and the same topology are equal. -/
+  such a homeomorphism is recorded, keeping this field a {lean}`Prop`, so it never obstructs
+  equality: two boundary tori with the same carrier and the same topology are equal. -/
   parametrization : Nonempty (carrier ≃ₜ UnitAddTorus (Fin 2))
 
 namespace BoundaryTorus
@@ -431,14 +474,15 @@ abbrev firstHomology (T : BoundaryTorus) : Type :=
 
 end BoundaryTorus
 
-/-- A **framed boundary torus**: a boundary torus together with an ordered
-meridian-longitude basis `(μ, λ) = (basis 0, basis 1)` of its actual singular homology group.
-The framing is exactly this ordered basis; it is what identifies `H₁(T; ℤ)` with `ℤ × ℤ` and so
-what the `ℚ ∪ {∞}` parametrisation depends on. -/
+/-- A *framed boundary torus*: a boundary torus together with an ordered meridian-longitude basis
+$`(\mu, \lambda) = (\operatorname{basis}(0), \operatorname{basis}(1))` of its actual singular
+homology group. The framing is exactly this ordered basis; it is what identifies
+$`H_1(T; \mathbb{Z})` with $`\mathbb{Z} \times \mathbb{Z}` and so what the
+$`\mathbb{Q} \cup \{\infty\}` parametrisation depends on. -/
 structure FramedBoundaryTorus where
   /-- The boundary torus being framed. -/
   torus : BoundaryTorus
-  /-- The ordered meridian-longitude basis `(μ, λ)` framing the torus. -/
+  /-- The ordered meridian-longitude basis $`(\mu, \lambda)` framing the torus. -/
   basis : Basis (Fin 2) ℤ torus.firstHomology
 
 namespace FramedBoundaryTorus
@@ -448,24 +492,24 @@ abbrev H (T : FramedBoundaryTorus) := T.torus.firstHomology
 
 variable (T : FramedBoundaryTorus)
 
-/-- The coordinate isomorphism `H₁(T; ℤ) ≃ ℤ × ℤ` induced by the ordered basis `(μ, λ)`, sending a
-class to its `(μ, λ)`-coordinates. This is the data that makes the parametrisation
-basis-dependent. -/
+/-- The coordinate isomorphism $`H_1(T; \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}` induced by
+the ordered basis $`(\mu, \lambda)`, sending a class to its $`(\mu, \lambda)`-coordinates. This is
+the data that makes the parametrisation basis-dependent. -/
 noncomputable def coord : T.H ≃ₗ[ℤ] ℤ × ℤ :=
   T.basis.equivFun ≪≫ₗ LinearEquiv.finTwoArrow ℤ ℤ
 
-/-- The coordinates of the first basis vector `μ` of a framing are `(1, 0)`. -/
+/-- The coordinates of the first basis vector $`\mu` of a framing are $`(1, 0)`. -/
 @[simp]
 theorem coord_basis_zero : T.coord (T.basis 0) = (1, 0) := by
   simp [coord, LinearEquiv.finTwoArrow_apply]
 
-/-- The coordinates of the second basis vector `λ` of a framing are `(0, 1)`. -/
+/-- The coordinates of the second basis vector $`\lambda` of a framing are $`(0, 1)`. -/
 @[simp]
 theorem coord_basis_one : T.coord (T.basis 1) = (0, 1) := by
   simp [coord, LinearEquiv.finTwoArrow_apply]
 
 /-- The inverse coordinate isomorphism reads a pair of coordinates as the corresponding
-combination `p · μ + q · λ` of the framing basis. -/
+combination $`p \cdot \mu + q \cdot \lambda` of the framing basis. -/
 @[simp]
 theorem coord_symm_apply (v : ℤ × ℤ) : T.coord.symm v = v.1 • T.basis 0 + v.2 • T.basis 1 := by
   -- the statement's `•` is the `AddCommGroup` `zsmul`, while the basis expansion produces the
@@ -473,35 +517,35 @@ theorem coord_symm_apply (v : ℤ × ℤ) : T.coord.symm v = v.1 • T.basis 0 +
   rw [← Int.cast_smul_eq_zsmul ℤ v.1 (T.basis 0), ← Int.cast_smul_eq_zsmul ℤ v.2 (T.basis 1)]
   simp [coord, Basis.equivFun_symm_apply, Fin.sum_univ_two]
 
-/-- The first basis vector `μ` of a framing is primitive. -/
+/-- The first basis vector $`\mu` of a framing is primitive. -/
 theorem isPrimitive_basis_zero : IsPrimitive (T.basis 0) :=
   T.coord.isPrimitive_iff.mp (by rw [T.coord_basis_zero]; exact isPrimitive_prod_one_zero)
 
-/-- The second basis vector `λ` of a framing is primitive. -/
+/-- The second basis vector $`\lambda` of a framing is primitive. -/
 theorem isPrimitive_basis_one : IsPrimitive (T.basis 1) :=
   T.coord.isPrimitive_iff.mp (by rw [T.coord_basis_one]; exact isPrimitive_prod_zero_one)
 
-/-- The meridian slope `μ = basis 0` of the framing. -/
+/-- The meridian slope $`\mu = \operatorname{basis}(0)` of the framing. -/
 noncomputable def meridian : Slope T.H := Slope.mk (T.basis 0) T.isPrimitive_basis_zero
 
-/-- The meridian slope is the slope of the first basis vector `μ` of the framing. -/
+/-- The meridian slope is the slope of the first basis vector $`\mu` of the framing. -/
 theorem meridian_def : T.meridian = Slope.mk (T.basis 0) T.isPrimitive_basis_zero := (rfl)
 
-/-- The longitude slope `λ = basis 1` of the framing. -/
+/-- The longitude slope $`\lambda`, that is {lean}`T.basis 1` of the framing. -/
 noncomputable def longitude : Slope T.H := Slope.mk (T.basis 1) T.isPrimitive_basis_one
 
-/-- The longitude slope is the slope of the second basis vector `λ` of the framing. -/
+/-- The longitude slope is the slope of the second basis vector $`\lambda` of the framing. -/
 theorem longitude_def : T.longitude = Slope.mk (T.basis 1) T.isPrimitive_basis_one := (rfl)
 
-/-- The framing-dependent value `p / q ∈ ℚ ∪ {∞}` of a slope: the ratio of its `(μ, λ)`-coordinates.
-Different framings give different values, which is why this is an operation of the framing rather
-than of the basis-free `Slope`. -/
+/-- The framing-dependent value $`p / q \in \mathbb{Q} \cup \{\infty\}` of a slope: the ratio of its
+$`(\mu, \lambda)`-coordinates. Different framings give different values, which is why this is an
+operation of the framing rather than of the basis-free {name}`Slope`. -/
 noncomputable def value (s : Slope T.H) : OnePoint ℚ :=
   Slope.value (Slope.congr T.coord s)
 
-/-- **The framed slope parametrisation.** A framing makes primitive homology classes modulo sign
-biject with `ℚ ∪ {∞}`, a reduced fraction `p / q` corresponding to the class with
-`(μ, λ)`-coordinates `(p, q)` and `∞` to the meridian. -/
+/-- *The framed slope parametrisation.* A framing makes primitive homology classes modulo sign
+biject with $`\mathbb{Q} \cup \{\infty\}`, a reduced fraction $`p / q` corresponding to the class
+with $`(\mu, \lambda)`-coordinates $`(p, q)` and $`\infty` to the meridian. -/
 noncomputable def slopeEquiv : Slope T.H ≃ OnePoint ℚ :=
   (Slope.congr T.coord).trans slopeEquivStd
 
@@ -509,31 +553,32 @@ noncomputable def slopeEquiv : Slope T.H ≃ OnePoint ℚ :=
 @[simp]
 theorem slopeEquiv_apply (s : Slope T.H) : T.slopeEquiv s = T.value s := (rfl)
 
-/-- The value of the slope of a primitive class is the ratio of its `(μ, λ)`-coordinates. -/
+/-- The value of the slope of a primitive class is the ratio of its $`(\mu, \lambda)`-coordinates.
+-/
 @[simp]
 theorem value_mk (v : T.H) (hv : IsPrimitive v) :
     T.value (Slope.mk v hv) = slopeValue (T.coord v) := (rfl)
 
-/-- **The framed parametrisation in the inverse direction.** The slope with value `x ∈ ℚ ∪ {∞}` is
-the one whose `(μ, λ)`-coordinates are the standard reduced pair `slopeOfValue x`; for a rational
-`p / q` in lowest terms that is the class `p · μ + q · λ`, by
-`TauCeti.FramedBoundaryTorus.coord_symm_apply`. -/
+/-- *The framed parametrisation in the inverse direction.* The slope with value
+$`x \in \mathbb{Q} \cup \{\infty\}` is the one whose $`(\mu, \lambda)`-coordinates are the standard
+reduced pair {lean}`slopeOfValue x`; for a rational $`p / q` in lowest terms that is the class
+$`p \cdot \mu + q \cdot \lambda`, by {name}`TauCeti.FramedBoundaryTorus.coord_symm_apply`. -/
 @[simp]
 theorem slopeEquiv_symm_apply (x : OnePoint ℚ) :
     T.slopeEquiv.symm x = Slope.congr T.coord.symm (slopeOfValue x) := by
   simp [slopeEquiv]
 
-/-- The framed meridian has slope value `∞`. -/
+/-- The framed meridian has slope value $`\infty`. -/
 @[simp]
 theorem value_meridian : T.value T.meridian = ∞ := by
   simp [meridian]
 
-/-- The framed longitude has slope value `0`. -/
+/-- The framed longitude has slope value $`0`. -/
 @[simp]
 theorem value_longitude : T.value T.longitude = (0 : ℚ) := by
   simp [longitude]
 
-/-- A slope of finite value is not the meridian, whose value is `∞`. -/
+/-- A slope of finite value is not the meridian, whose value is $`\infty`. -/
 theorem slopeEquiv_symm_coe_ne_meridian (x : ℚ) : T.slopeEquiv.symm x ≠ T.meridian := by
   intro hx
   have hv := congrArg T.slopeEquiv hx
@@ -542,8 +587,8 @@ theorem slopeEquiv_symm_coe_ne_meridian (x : ℚ) : T.slopeEquiv.symm x ≠ T.me
 
 /-! ### Changing the longitude -/
 
-/-- The change of `(μ, λ)`-coordinates `(p, q) ↦ (p - n q, q)` that accompanies replacing the
-longitude `λ` by `λ + n · μ`. -/
+/-- The change of $`(\mu, \lambda)`-coordinates $`(p, q) \mapsto (p - n q, q)` that accompanies
+replacing the longitude $`\lambda` by $`\lambda + n \cdot \mu`. -/
 @[simps apply]
 private def shiftCoord (n : ℤ) : (ℤ × ℤ) ≃ₗ[ℤ] ℤ × ℤ where
   toFun v := (v.1 - n * v.2, v.2)
@@ -554,22 +599,22 @@ private def shiftCoord (n : ℤ) : (ℤ × ℤ) ≃ₗ[ℤ] ℤ × ℤ where
   left_inv v := by simp
   right_inv v := by simp
 
-/-- The basis `(μ, λ + n · μ)` of `H₁(T; ℤ)`. -/
+/-- The basis $`(\mu, \lambda + n \cdot \mu)` of $`H_1(T; \mathbb{Z})`. -/
 noncomputable def shiftLongitudeBasis (n : ℤ) : Basis (Fin 2) ℤ T.H :=
   .ofEquivFun (T.coord ≪≫ₗ shiftCoord n ≪≫ₗ (LinearEquiv.finTwoArrow ℤ ℤ).symm)
 
-/-- The framing of the same torus with the same meridian `μ` and the longitude `λ + n · μ`. For
-the boundary torus of a knot exterior this is the framing changed by `n` twists about the
-meridian.
+/-- The framing of the same torus with the same meridian $`\mu` and the longitude
+$`\lambda + n \cdot \mu`. For the boundary torus of a knot exterior this is the framing changed by
+{lean}`n` twists about the meridian.
 
-This is reducible so that the torus of the new framing is that of `T` for consumers, and hence
-that classes of `T.H` are classes of `(T.shiftLongitude n).H`. -/
+This is reducible so that the torus of the new framing is that of {lean}`T` for consumers, and hence
+that classes of {lean}`T.H` are classes of {lean}`(T.shiftLongitude n).H`. -/
 noncomputable abbrev shiftLongitude (n : ℤ) : FramedBoundaryTorus where
   torus := T.torus
   basis := T.shiftLongitudeBasis n
 
-/-- The coordinates of a class for the shifted framing: `p · μ + q · λ = (p - n q) · μ +
-q · (λ + n · μ)`. -/
+/-- The coordinates of a class for the shifted framing:
+$`p \cdot \mu + q \cdot \lambda = (p - n q) \cdot \mu + q \cdot (\lambda + n \cdot \mu)`. -/
 @[simp]
 theorem coord_shiftLongitude (n : ℤ) (x : T.H) :
     (T.shiftLongitude n).coord x = ((T.coord x).1 - n * (T.coord x).2, (T.coord x).2) := by
@@ -587,7 +632,7 @@ theorem shiftLongitudeBasis_zero (n : ℤ) : T.shiftLongitudeBasis n 0 = T.basis
   rw [coord_basis_zero, coord_shiftLongitude, coord_basis_zero]
   simp
 
-/-- The longitude of the shifted framing is `λ + n · μ`. -/
+/-- The longitude of the shifted framing is $`\lambda + n \cdot \mu`. -/
 @[simp]
 theorem shiftLongitudeBasis_one (n : ℤ) :
     T.shiftLongitudeBasis n 1 = T.basis 1 + n • T.basis 0 := by
@@ -597,12 +642,13 @@ theorem shiftLongitudeBasis_one (n : ℤ) :
     coord_basis_zero]
   simp
 
-/-- **Slope values under a change of longitude.** Replacing the longitude `λ` by `λ + n · μ`
-lowers every finite slope value by `n` and keeps `∞`: the class `p · μ + q · λ` is
-`(p - n q) · μ + q · (λ + n · μ)`.
+/-- *Slope values under a change of longitude.* Replacing the longitude $`\lambda` by
+$`\lambda + n \cdot \mu` lowers every finite slope value by {lean}`n` and keeps $`\infty`: the class
+$`p \cdot \mu + q \cdot \lambda` is $`(p - n q) \cdot \mu + q \cdot (\lambda + n \cdot \mu)`.
 
-This is not a `simp` lemma: framings such as the preferred framing of a knot are reducible
-`shiftLongitude`s, and rewriting their values this way would preempt the lemmas stated for them. -/
+This is not a {tactic}`simp` lemma: framings such as the preferred framing of a knot are reducible
+{name}`shiftLongitude`s, and rewriting their values this way would preempt the lemmas stated for
+them. -/
 theorem value_shiftLongitude (n : ℤ) (s : Slope T.H) :
     (T.shiftLongitude n).value s = (T.value s).map (· - (n : ℚ)) := by
   induction s using Slope.induction_on with
@@ -615,7 +661,7 @@ theorem value_shiftLongitude (n : ℤ) (s : Slope T.H) :
       push_cast
       field_simp
 
-/-- Shifting the longitude by `0` leaves the framing unchanged. -/
+/-- Shifting the longitude by $`0` leaves the framing unchanged. -/
 @[simp]
 theorem shiftLongitude_zero : T.shiftLongitude 0 = T := by
   obtain ⟨torus, basis⟩ := T

@@ -9,105 +9,113 @@ public import TauCeti.LowDimTopology.Heegaard.AddBasepoint.Iterate
 public import TauCeti.LowDimTopology.Heegaard.Twisted.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.Twisted.LensSpace
 import TauCeti.Algebra.MonoidAlgebra.Exactness.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted hat homology after adding several basepoints
 
-Adding `k` basepoints to a Heegaard diagram `D` of `Y`, one after the other in a region `r₀`
-containing a basepoint (`TauCeti.HeegaardRegionSystem.iterateAddBasepoint r₀ k`), gives a diagram
-`D_k` with `k` more basepoints. Each added basepoint contributes one periodic domain, the class
-`C_α - C_β` of the sphere around it, so that the periodic domains of `D_k` play the role of the
-second homology of the auxiliary manifold `Y # k (S¹ × S²)` of Ozsváth, Stipsicz and Szabó.
-This file computes the twisted hat homology of `D_k`, with coefficients in the group ring
-`R_k = 𝔽₂[Π_k]` of its periodic domains `Π_k`, from that of `D`, with coefficients in
-`R = 𝔽₂[Π]`. It iterates the comparison for a single added basepoint
-(`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`), by which each added basepoint
-tensors the twisted complex with the Koszul complex of `1 + tᵢ`.
-This file adapts `TauCeti/LowDimTopology/Heegaard/Twisted/ConnectedSum/Iterate.lean`, the
-iterated connected sum with `S¹ × S²`
-(`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereTwistedHomologyEquiv`), with the
-added-basepoint step in place of the connected-sum step.
+Adding $`k` basepoints to a Heegaard diagram $`D` of $`Y`, one after the other in a region $`r_0`
+containing a basepoint ({forward_lean}`TauCeti.HeegaardRegionSystem.iterateAddBasepoint r₀ k`),
+gives a diagram $`D_k` with $`k` more basepoints. Each added basepoint contributes one periodic
+domain, the class $`C_{\alpha} - C_{\beta}` of the sphere around it, so that the periodic domains of
+$`D_k` play the role of the second homology of the auxiliary manifold $`Y \# k(S^1 \times S^2)` of
+Ozsváth, Stipsicz and Szabó. This file computes the twisted hat homology of $`D_k`, with
+coefficients in the group ring $`R_k = \mathbb{F}_2[\Pi_k]` of its periodic domains $`\Pi_k`, from
+that of $`D`, with coefficients in $`R = \mathbb{F}_2[\Pi]`. It iterates the comparison for a single
+added basepoint ({name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedHomologyEquiv`), by which
+each added basepoint tensors the twisted complex with the Koszul complex of $`1 + t_i`. This file
+adapts {module -checked}`TauCeti.LowDimTopology.Heegaard.Twisted.ConnectedSum.Iterate`, the iterated
+connected sum with $`S^1 \times S^2`
+({name (scope := "TauCeti.LowDimTopology.Heegaard.Twisted.ConnectedSum.Iterate")}`TauCeti.HeegaardRegionSystem.iterateSumCircleTimesSphereTwistedHomologyEquiv`),
+with the added-basepoint step in place of the connected-sum step.
 
-**The hypothesis on domains.** The comparison for one added basepoint assumes that the zero domain
-is the only nonnegative domain of Maslov index zero between two generators avoiding the
-basepoints. This condition alone does not pass to the new diagram: a nonnegative domain of Maslov
-index `-1` of the old diagram, together with one crescent, is a nonzero nonnegative domain of Maslov
-index zero of the new one. So this file assumes the stronger condition that the zero domain is the
-only nonnegative domain of nonpositive Maslov index between two generators avoiding the
-basepoints. It holds in a weakly admissible nice diagram
-(`TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`) and in the genus-one diagram
-of a lens space
-(`TauCeti.HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_lensSpace`), and
-it is inherited by the diagram with an added basepoint
-(`HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_addBasepoint`): the
-restriction of such a domain to the old regions has Maslov index at most that of the domain, since
-the two crescents enter the Maslov index with nonnegative multiplicities. So it holds for every
-`D_k` (`HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_iterateAddBasepoint`).
+*The hypothesis on domains.* The comparison for one added basepoint assumes that the zero domain is
+the only nonnegative domain of Maslov index zero between two generators avoiding the basepoints.
+This condition alone does not pass to the new diagram: a nonnegative domain of Maslov index $`-1` of
+the old diagram, together with one crescent, is a nonzero nonnegative domain of Maslov index zero of
+the new one. So this file assumes the stronger condition that the zero domain is the only
+nonnegative domain of nonpositive Maslov index between two generators avoiding the basepoints. It
+holds in a weakly admissible nice diagram
+({name}`TauCeti.HeegaardRegionSystem.IsNice.eq_zero_of_maslovIndex_nonpos`) and in the genus-one
+diagram of a lens space
+({name}`TauCeti.HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_lensSpace`),
+and it is inherited by the diagram with an added basepoint
+({name (full := TauCeti.HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_addBasepoint)}`HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_addBasepoint`):
+the restriction of such a domain to the old regions has Maslov index at most that of the domain,
+since the two crescents enter the Maslov index with nonnegative multiplicities. So it holds for
+every $`D_k`
+({name (full := TauCeti.HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_iterateAddBasepoint)}`HeegaardRegionSystem.eq_zero_of_isDomainBetween_of_maslovIndex_nonpos_iterateAddBasepoint`).
 
-**Coefficients.** The periodic domains of `D_k` are `Π × ℤᵏ`
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointPeriodicDomainsEquiv`): the `i`-th coordinate of
-`ℤᵏ` counts the multiples of the sphere class of the `i`-th added basepoint. So `R_k` is `R` with
-`k` Laurent variables `t₁, …, t_k` adjoined. The ring map
-`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction` `ε_k : R_k → R` forgets the
-coordinates in `ℤᵏ`
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction_single_equiv`): it is the
-identity on the group ring of the periodic domains of `D` and the augmentation `tᵢ ↦ 1` on the
-free factors. It is a left inverse of the inclusion
-`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom` `ι_k : R → R_k`, and its kernel is
-generated by the `1 + tᵢ` (`TauCeti.HeegaardRegionSystem.ker_iterateAddBasepointTwistedRetraction`).
+*Coefficients.* The periodic domains of $`D_k` are $`\Pi \times \mathbb{Z}^k`
+({name}`TauCeti.HeegaardRegionSystem.iterateAddBasepointPeriodicDomainsEquiv`): the $`i`-th
+coordinate of $`\mathbb{Z}^k` counts the multiples of the sphere class of the $`i`-th added
+basepoint. So $`R_k` is $`R` with $`k` Laurent variables $`t_1, \ldots, t_k` adjoined. The ring map
+{forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction`
+$`\varepsilon_k : R_k \to R` forgets the coordinates in $`\mathbb{Z}^k`
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction_single_equiv`): it is
+the identity on the group ring of the periodic domains of $`D` and the augmentation $`t_i \mapsto 1`
+on the free factors. It is a left inverse of the inclusion
+{forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom` $`\iota_k : R \to R_k`,
+and its kernel is generated by the $`1 + t_i`
+({forward}`TauCeti.HeegaardRegionSystem.ker_iterateAddBasepointTwistedRetraction`).
 
-**Homology.** Suppose that `r₀` contains a basepoint, that `D` satisfies the hypothesis on domains
+*Homology.* Suppose that $`r_0` contains a basepoint, that $`D` satisfies the hypothesis on domains
 above and that its twisted hat differential squares to zero. Then:
 
-* the twisted hat differential of `D_k` squares to zero
-  (`TauCeti.HeegaardRegionSystem.twistedHatDifferential_iterateAddBasepoint_comp_self_eq_zero`);
-* the projection `c ↦ (y ↦ ε_k (c (y, q, …, q)))`, reading the coefficient at the generator all of
-  whose new points are `q`
-  (`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection_apply`), is a chain map
-  inducing a bijection on twisted homology
-  (`TauCeti.HeegaardRegionSystem.homologyMap_iterateAddBasepointTwistedProjection_bijective`);
-* hence the twisted homology of `D_k` is that of `D`
-  (`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv`), with `R_k` acting
-  through `ε_k` (`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv_smul`), so
-  that each `1 + tᵢ` acts by zero
-  (`TauCeti.HeegaardRegionSystem.iterateAddBasepoint_one_add_single_smul_eq_zero`).
+* the twisted hat differential of $`D_k` squares to zero
+  ({forward}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_iterateAddBasepoint_comp_self_eq_zero`);
+* the projection $`c \mapsto (y \mapsto \varepsilon_k (c (y, q, \ldots, q)))`, reading the
+  coefficient at the generator all of whose new points are $`q`
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection_apply`), is a chain
+  map inducing a bijection on twisted homology
+  ({forward}`TauCeti.HeegaardRegionSystem.homologyMap_iterateAddBasepointTwistedProjection_bijective`);
+* hence the twisted homology of $`D_k` is that of $`D`
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv`), with $`R_k`
+  acting through $`\varepsilon_k`
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv_smul`), so that
+  each $`1 + t_i` acts by zero
+  ({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepoint_one_add_single_smul_eq_zero`).
 
-For a singly pointed diagram `D` of a rational homology sphere, which has no periodic domains, `R`
-is the group ring of the trivial group, a copy of `𝔽₂`, and `D_{b-1}` is a diagram with `b`
-basepoints. Its twisted homology, over `𝔽₂[t₁^{±1}, …, t_{b-1}^{±1}]`, is the hat homology of `D`
-with the coefficients acting through the augmentation, whereas its raw hat homology carries the
-additional factor `W^{⊗ (b - 1)}`
-(`TauCeti.HeegaardRegionSystem.hatHomologyIterateAddBasepointEquiv`). As for a single added
+For a singly pointed diagram $`D` of a rational homology sphere, which has no periodic domains, $`R`
+is the group ring of the trivial group, a copy of $`\mathbb{F}_2`, and $`D_{b-1}` is a diagram with
+$`b` basepoints. Its twisted homology, over $`\mathbb{F}_2[t_1^{\pm1}, \ldots, t_{b-1}^{\pm1}]`, is
+the hat homology of $`D` with the coefficients acting through the augmentation, whereas its raw hat
+homology carries the additional factor $`W^{\otimes (b - 1)}`
+({name}`TauCeti.HeegaardRegionSystem.hatHomologyIterateAddBasepointEquiv`). As for a single added
 basepoint, the vanishing of the square of the original twisted differential is assumed, and the
 identification of periodic domains with second homology and of counted domains with holomorphic
 disks is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction`: the ring map
-  `ε_k : R_k → R` forgetting the sphere classes.
-* `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom`: the ring map `ι_k : R → R_k`
-  extending periodic domains without sphere classes, of which `ε_k` is a left inverse.
-* `TauCeti.HeegaardRegionSystem.ReferenceDomains.iterateAddBasepoint`: the reference domains of the
-  diagram with `k` added basepoints induced by reference domains of the original diagram.
-* `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection`: the projection
-  `c ↦ (y ↦ ε_k (c (y, q, …, q)))`.
-* `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv`: the identification of
-  twisted homologies.
-* `TauCeti.HeegaardRegionSystem.iterateAddBasepointLensSpaceTwistedHomologyEquiv`: for the
-  genus-one diagram of a lens space, in particular the diagram of `S³` with `k + 1` basepoints, the
-  twisted homology is the twisted chain group of the genus-one diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction`: the ring map
+  $`\varepsilon_k : R_k \to R` forgetting the sphere classes.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom`: the ring map
+  $`\iota_k : R \to R_k` extending periodic domains without sphere classes, of which
+  $`\varepsilon_k` is a left inverse.
+* {forward}`TauCeti.HeegaardRegionSystem.ReferenceDomains.iterateAddBasepoint`: the reference
+  domains of the diagram with $`k` added basepoints induced by reference domains of the original
+  diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection`: the projection
+  $`c \mapsto (y \mapsto \varepsilon_k (c (y, q, \ldots, q)))`.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv`: the
+  identification of twisted homologies.
+* {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointLensSpaceTwistedHomologyEquiv`: for the
+  genus-one diagram of a lens space, in particular the diagram of $`S^3` with $`k + 1` basepoints,
+  the twisted homology is the twisted chain group of the genus-one diagram.
 
 ## References
 
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §10
   (twisted coefficients for diagrams with several basepoints, and the auxiliary connected sums
-  `Y # (b - 1)(S¹ × S²)`).
+  $`Y \# (b - 1)(S^1 \times S^2)`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202), §8 (Floer homology with twisted
-  coefficients, and the twisted Floer homology of connected sums with `S¹ × S²`).
+  coefficients, and the twisted Floer homology of connected sums with $`S^1 \times S^2`).
 -/
 
 public section
@@ -127,12 +135,12 @@ section Retraction
 
 variable (r₀ : Region)
 
-/-- The ring map `ε_k` from the group ring of the periodic domains of the diagram with `k` added
-basepoints in `r₀` to that of the original diagram, composed of the retractions
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction` of the individual added basepoints. It
-forgets the multiples of the sphere classes
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction_single_equiv`), and it is a left
-inverse of `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom`. -/
+/-- The ring map $`\varepsilon_k` from the group ring of the periodic domains of the diagram with
+{lean}`k` added basepoints in {lean}`r₀` to that of the original diagram, composed of the
+retractions {name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRetraction` of the individual
+added basepoints. It forgets the multiples of the sphere classes
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRetraction_single_equiv`), and it
+is a left inverse of {forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom`. -/
 noncomputable def iterateAddBasepointTwistedRetraction :
     ∀ k, MonoidAlgebra (ZMod 2) (Multiplicative (H.iterateAddBasepoint r₀ k).periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)
@@ -145,8 +153,8 @@ theorem iterateAddBasepointTwistedRetraction_zero :
     H.iterateAddBasepointTwistedRetraction r₀ 0 = RingHom.id _ :=
   (rfl)
 
-/-- The retraction for `k + 1` added basepoints applied to `a` is that for `k` applied to the
-retraction of `a` along the last added basepoint. -/
+/-- The retraction for $`k + 1` added basepoints applied to {lean}`a` is that for {lean}`k` applied
+to the retraction of {lean}`a` along the last added basepoint. -/
 theorem iterateAddBasepointTwistedRetraction_succ_apply (k : ℕ)
     (a : MonoidAlgebra (ZMod 2)
       (Multiplicative (H.iterateAddBasepoint r₀ (k + 1)).periodicDomains)) :
@@ -162,8 +170,8 @@ theorem iterateAddBasepointTwistedRetraction_zero_apply
     H.iterateAddBasepointTwistedRetraction r₀ 0 a = a :=
   (rfl)
 
-/-- The retraction sends the monomial `t^P` to the monomial of the periodic domain of the original
-diagram underlying `P`. -/
+/-- The retraction sends the monomial $`t^P` to the monomial of the periodic domain of the original
+diagram underlying {lean}`P`. -/
 theorem iterateAddBasepointTwistedRetraction_single :
     ∀ (k : ℕ) (P : (H.iterateAddBasepoint r₀ k).periodicDomains) (a : ZMod 2),
       H.iterateAddBasepointTwistedRetraction r₀ k (single (Multiplicative.ofAdd P) a) =
@@ -183,9 +191,10 @@ theorem iterateAddBasepointTwistedRetraction_single :
         (IteratedSum.inl r₀ k) P a)).trans
         (iterateAddBasepointTwistedRetraction_single k _ a)
 
-/-- **The retraction forgets the sphere classes.** It sends the monomial of the periodic domain
-attached to `(Q, a)` to the monomial `t^Q`: it is the identity on the group ring of the periodic
-domains of the original diagram and the augmentation `tᵢ ↦ 1` on the free factors `ℤᵏ`. -/
+/-- *The retraction forgets the sphere classes.* It sends the monomial of the periodic domain
+attached to $`(Q, a)` to the monomial $`t^Q`: it is the identity on the group ring of the periodic
+domains of the original diagram and the augmentation $`t_i \mapsto 1` on the free factors
+$`\mathbb{Z}^k`. -/
 @[simp]
 theorem iterateAddBasepointTwistedRetraction_single_equiv (k : ℕ)
     (c : H.periodicDomains × (Fin k → ℤ)) (a : ZMod 2) :
@@ -194,8 +203,8 @@ theorem iterateAddBasepointTwistedRetraction_single_equiv (k : ℕ)
       single (Multiplicative.ofAdd c.1) a := by
   rw [iterateAddBasepointTwistedRetraction_single, AddEquiv.symm_apply_apply]
 
-/-- The retraction kills the Koszul coefficient `1 + tᵢ` of the `i`-th added basepoint, where `tᵢ`
-is the monomial of its sphere class. -/
+/-- The retraction kills the Koszul coefficient $`1 + t_i` of the {lean}`i`-th added basepoint,
+where $`t_i` is the monomial of its sphere class. -/
 @[simp]
 theorem iterateAddBasepointTwistedRetraction_one_add_single (k : ℕ) (i : Fin k) :
     H.iterateAddBasepointTwistedRetraction r₀ k
@@ -203,12 +212,12 @@ theorem iterateAddBasepointTwistedRetraction_one_add_single (k : ℕ) (i : Fin k
         (H.iterateAddBasepointPeriodicDomainsEquiv r₀ k (0, Pi.single i 1))) 1) = 0 := by
   simp [← one_def, ZModModule.add_self]
 
-/-- The ring map `ι_k` from the group ring of the periodic domains of the original diagram to that
-of the diagram with `k` added basepoints in `r₀`, composed of the maps
-`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` of the individual added basepoints. It
-sends `t^Q` to the monomial of the extension of `Q` without sphere classes
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom_single`), and the retraction `ε_k`
-is a left inverse of it. -/
+/-- The ring map $`\iota_k` from the group ring of the periodic domains of the original diagram to
+that of the diagram with {lean}`k` added basepoints in {lean}`r₀`, composed of the maps
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedRingHom` of the individual added basepoints.
+It sends $`t^Q` to the monomial of the extension of $`Q` without sphere classes
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedRingHom_single`), and the
+retraction $`\varepsilon_k` is a left inverse of it. -/
 noncomputable def iterateAddBasepointTwistedRingHom :
     ∀ k, MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains) →+*
       MonoidAlgebra (ZMod 2) (Multiplicative (H.iterateAddBasepoint r₀ k).periodicDomains)
@@ -223,8 +232,8 @@ theorem iterateAddBasepointTwistedRingHom_zero_apply
     H.iterateAddBasepointTwistedRingHom r₀ 0 a = a :=
   (rfl)
 
-/-- The map of group rings for `k + 1` added basepoints is that for `k` followed by that of the
-last added basepoint. -/
+/-- The map of group rings for $`k + 1` added basepoints is that for {lean}`k` followed by that of
+the last added basepoint. -/
 theorem iterateAddBasepointTwistedRingHom_succ_apply (k : ℕ)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)) :
     H.iterateAddBasepointTwistedRingHom r₀ (k + 1) a =
@@ -232,8 +241,8 @@ theorem iterateAddBasepointTwistedRingHom_succ_apply (k : ℕ)
         (IteratedSum.inl r₀ k) (H.iterateAddBasepointTwistedRingHom r₀ k a) :=
   (rfl)
 
-/-- The map of group rings sends the monomial `t^Q` to the monomial of the periodic domain attached
-to `(Q, 0)`, the extension of `Q` without sphere classes. -/
+/-- The map of group rings sends the monomial $`t^Q` to the monomial of the periodic domain attached
+to $`(Q, 0)`, the extension of {lean}`Q` without sphere classes. -/
 @[simp]
 theorem iterateAddBasepointTwistedRingHom_single :
     ∀ (k : ℕ) (Q : H.periodicDomains) (a : ZMod 2),
@@ -252,7 +261,7 @@ theorem iterateAddBasepointTwistedRingHom_single :
     -- `Fin.init 0` and `0 (Fin.last k)` are `0` by definition of `Fin.init` and of the zero tuple.
     rfl
 
-/-- **The retraction is a left inverse of the map of group rings.** -/
+/-- *The retraction is a left inverse of the map of group rings.* -/
 @[simp]
 theorem iterateAddBasepointTwistedRetraction_iterateAddBasepointTwistedRingHom :
     ∀ (k : ℕ) (a : MonoidAlgebra (ZMod 2) (Multiplicative H.periodicDomains)),
@@ -264,10 +273,10 @@ theorem iterateAddBasepointTwistedRetraction_iterateAddBasepointTwistedRingHom :
       addBasepointTwistedRetraction_addBasepointTwistedRingHom,
       iterateAddBasepointTwistedRetraction_iterateAddBasepointTwistedRingHom k]
 
-/-- **The kernel of the retraction is generated by the `1 + tᵢ`**, where `tᵢ` is the monomial of
-the sphere class of the `i`-th added basepoint. Setting every `tᵢ = 1` identifies the group ring of
-the periodic domains of the diagram with `k` added basepoints, modulo the `1 + tᵢ`, with the group
-ring of the periodic domains of the original diagram. -/
+/-- *The kernel of the retraction is generated by the $`1 + t_i`*, where $`t_i` is the monomial of
+the sphere class of the $`i`-th added basepoint. Setting every $`t_i = 1` identifies the group ring
+of the periodic domains of the diagram with {lean}`k` added basepoints, modulo the $`1 + t_i`, with
+the group ring of the periodic domains of the original diagram. -/
 theorem ker_iterateAddBasepointTwistedRetraction (k : ℕ) :
     RingHom.ker (H.iterateAddBasepointTwistedRetraction r₀ k) =
       Ideal.span (Set.range fun i : Fin k => 1 + single (Multiplicative.ofAdd
@@ -284,9 +293,9 @@ section ReferenceDomains
 
 variable {H} {r₀ : Region}
 
-/-- The reference domains of the diagram with `k` added basepoints in a region `r₀` containing a
-basepoint, induced by reference domains of the original diagram, by iterating
-`TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`. -/
+/-- The reference domains of the diagram with {lean}`k` added basepoints in a region {lean}`r₀`
+containing a basepoint, induced by reference domains of the original diagram, by iterating
+{name}`TauCeti.HeegaardRegionSystem.ReferenceDomains.addBasepoint`. -/
 noncomputable def ReferenceDomains.iterateAddBasepoint (r : H.ReferenceDomains)
     (hr₀ : r₀ ∈ Set.range H.basepoint) : ∀ k, (H.iterateAddBasepoint r₀ k).ReferenceDomains
   | 0 => r
@@ -300,16 +309,16 @@ variable (r : H.ReferenceDomains) (hr₀ : r₀ ∈ Set.range H.basepoint)
 theorem ReferenceDomains.iterateAddBasepoint_zero : r.iterateAddBasepoint hr₀ 0 = r :=
   (rfl)
 
-/-- The reference domains of the diagram with `k + 1` added basepoints are those induced on the
-diagram with one basepoint added to the one with `k` by its reference domains. -/
+/-- The reference domains of the diagram with $`k + 1` added basepoints are those induced on the
+diagram with one basepoint added to the one with {lean}`k` by its reference domains. -/
 theorem ReferenceDomains.iterateAddBasepoint_succ (k : ℕ) :
     r.iterateAddBasepoint hr₀ (k + 1) =
       (r.iterateAddBasepoint hr₀ k).addBasepoint
         (H.inl_mem_range_basepoint_iterateAddBasepoint hr₀ k) :=
   (rfl)
 
-/-- The reference generator of `(x, ε)` is `(x₀, p, …, p)` for the reference generator `x₀` of
-`x`. -/
+/-- The reference generator of $`(x, \varepsilon)` is $`(x_0, p, \ldots, p)` for the reference
+generator $`x_0` of {lean}`x`. -/
 @[simp]
 theorem ReferenceDomains.iterateAddBasepoint_base :
     ∀ (k : ℕ) (x : H.Generator) (ε : Fin k → Fin 2),
@@ -331,13 +340,14 @@ section Homology
 
 variable [Fintype Point] (r₀ : Region)
 
-/-- The chain map from the twisted hat complex of the diagram with `k` added basepoints in `r₀` to
-that of the original diagram: it reads the coefficient at the generator `(y, q, …, q)`, all of
-whose new points are `q`, and sets the sphere classes to `1` in it,
-`c ↦ (y ↦ ε_k (c (y, q, …, q)))`. It is semilinear along the retraction `ε_k`, and it is the
-composite of the projections `TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection` of the
-individual added basepoints
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection_succ_apply`). -/
+/-- The chain map from the twisted hat complex of the diagram with {lean}`k` added basepoints in
+{lean}`r₀` to that of the original diagram: it reads the coefficient at the generator
+$`(y, q, \ldots, q)`, all of whose new points are $`q`, and sets the sphere classes to $`1` in it,
+$`c \mapsto (y \mapsto \varepsilon_k (c (y, q, \ldots, q)))`. It is semilinear along the retraction
+$`\varepsilon_k`, and it is the composite of the projections
+{name}`TauCeti.HeegaardRegionSystem.addBasepointTwistedProjection` of the individual added
+basepoints
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection_succ_apply`). -/
 noncomputable def iterateAddBasepointTwistedProjection (k : ℕ) :
     ((H.iterateAddBasepoint r₀ k).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.iterateAddBasepoint r₀ k).periodicDomains))
@@ -348,7 +358,8 @@ noncomputable def iterateAddBasepointTwistedProjection (k : ℕ) :
   map_add' c c' := by ext; simp
   map_smul' a c := by ext; simp
 
-/-- The projection reads the coefficient at `(y, q, …, q)`, with the sphere classes set to `1`. -/
+/-- The projection reads the coefficient at $`(y, q, \ldots, q)`, with the sphere classes set to
+$`1`. -/
 @[simp]
 theorem iterateAddBasepointTwistedProjection_apply (k : ℕ)
     (c : (H.iterateAddBasepoint r₀ k).Generator →₀
@@ -371,8 +382,8 @@ theorem iterateAddBasepointTwistedProjection_zero_apply
   -- added basepoint and of the original diagram, which are the same by definition.
   rfl
 
-/-- The projection for `k + 1` added basepoints is the projection of the last added basepoint
-followed by that for `k`. -/
+/-- The projection for $`k + 1` added basepoints is the projection of the last added basepoint
+followed by that for {lean}`k`. -/
 theorem iterateAddBasepointTwistedProjection_succ_apply (k : ℕ)
     (c : (H.iterateAddBasepoint r₀ (k + 1)).Generator →₀
       MonoidAlgebra (ZMod 2) (Multiplicative (H.iterateAddBasepoint r₀ (k + 1)).periodicDomains)) :
@@ -391,7 +402,7 @@ variable [DecidableEq Region] [Fintype Region] {χ : Region → ℤ} {r : H.Refe
     H.maslovIndex χ x y E ≤ 0 → E = 0)
 
 include hr₀ h₀ in
-/-- The hypothesis of the comparison for one added basepoint, in the diagram with `k` added
+/-- The hypothesis of the comparison for one added basepoint, in the diagram with {lean}`k` added
 basepoints: the zero domain is its only nonnegative domain of Maslov index zero between two
 generators avoiding the basepoints. -/
 private theorem eq_zero_of_isDomainBetween_of_maslovIndex_eq_zero_iterateAddBasepoint (k : ℕ) :
@@ -404,10 +415,11 @@ private theorem eq_zero_of_isDomainBetween_of_maslovIndex_eq_zero_iterateAddBase
       hμ.le
 
 include hr₀ h₀ in
-/-- **The projection is a chain map.** If `r₀` contains a basepoint and the zero domain is the only
-nonnegative domain of nonpositive Maslov index between two generators avoiding the basepoints, the
-projection `c ↦ (y ↦ ε_k (c (y, q, …, q)))` intertwines the twisted hat differential of the diagram
-with `k` added basepoints with that of the original diagram. -/
+/-- *The projection is a chain map.* If {lean}`r₀` contains a basepoint and the zero domain is the
+only nonnegative domain of nonpositive Maslov index between two generators avoiding the basepoints,
+the projection $`c \mapsto (y \mapsto \varepsilon_k (c (y, q, \ldots, q)))` intertwines the twisted
+hat differential of the diagram with {lean}`k` added basepoints with that of the original diagram.
+-/
 theorem iterateAddBasepointTwistedProjection_comp_twistedHatDifferential :
     ∀ k, H.iterateAddBasepointTwistedProjection r₀ k ∘ₛₗ
         (H.iterateAddBasepoint r₀ k).twistedHatDifferential (r.iterateAddBasepoint hr₀ k)
@@ -433,9 +445,10 @@ theorem iterateAddBasepointTwistedProjection_comp_twistedHatDifferential :
     exact congrArg _ hstep
 
 include hr₀ h₀ in
-/-- **The twisted hat differential of the diagram with `k` added basepoints squares to zero** if
-that of the original diagram does, when `r₀` contains a basepoint and the zero domain is the only
-nonnegative domain of nonpositive Maslov index between two generators avoiding the basepoints. -/
+/-- *The twisted hat differential of the diagram with {lean}`k` added basepoints squares to zero* if
+that of the original diagram does, when {lean}`r₀` contains a basepoint and the zero domain is the
+only nonnegative domain of nonpositive Maslov index between two generators avoiding the basepoints.
+-/
 theorem twistedHatDifferential_iterateAddBasepoint_comp_self_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
     ∀ k, (H.iterateAddBasepoint r₀ k).twistedHatDifferential (r.iterateAddBasepoint hr₀ k)
@@ -454,9 +467,9 @@ theorem twistedHatDifferential_iterateAddBasepoint_comp_self_eq_zero
 
 include hr₀ h₀ in
 /-- The bijectivity on homology of the projection, for any proofs that the twisted differential of
-the diagram with `k` added basepoints squares to zero and that the projection is a chain map.
+the diagram with {lean}`k` added basepoints squares to zero and that the projection is a chain map.
 Quantifying over these proofs lets the induction rewrite the region Euler characteristics and
-reference domains of the diagram with `k + 1` added basepoints into those of a single added
+reference domains of the diagram with $`k + 1` added basepoints into those of a single added
 basepoint. -/
 private theorem homologyMap_iterateAddBasepointTwistedProjection_bijective_aux
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) :
@@ -518,12 +531,13 @@ private theorem homologyMap_iterateAddBasepointTwistedProjection_bijective_aux
       (homologyMap_addBasepointTwistedProjection_bijective _ hr h₀k hd')
 
 include hr₀ h₀ in
-/-- **Adding several basepoints does not change the twisted homology.** Suppose that `r₀` contains a
-basepoint, that the zero domain is the only nonnegative domain of nonpositive Maslov index between
-two generators avoiding the basepoints, and that the twisted hat differential squares to zero. Then
-the projection `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection` induces a
-bijection from the twisted homology of the diagram with `k` added basepoints onto that of the
-original diagram. -/
+/-- *Adding several basepoints does not change the twisted homology.* Suppose that {lean}`r₀`
+contains a basepoint, that the zero domain is the only nonnegative domain of nonpositive Maslov
+index between two generators avoiding the basepoints, and that the twisted hat differential squares
+to zero. Then the projection
+{name}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection` induces a bijection from
+the twisted homology of the diagram with {lean}`k` added basepoints onto that of the original
+diagram. -/
 theorem homologyMap_iterateAddBasepointTwistedProjection_bijective
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) (k : ℕ) :
     Bijective (LinearMap.homologyMap (H.iterateAddBasepointTwistedProjection r₀ k)
@@ -531,13 +545,14 @@ theorem homologyMap_iterateAddBasepointTwistedProjection_bijective
       (H.iterateAddBasepointTwistedProjection_comp_twistedHatDifferential hr₀ h₀ k)) :=
   H.homologyMap_iterateAddBasepointTwistedProjection_bijective_aux hr₀ h₀ hd k _ _
 
-/-- **The twisted homology after adding several basepoints.** If `r₀` contains a basepoint, the zero
-domain is the only nonnegative domain of nonpositive Maslov index between two generators avoiding
-the basepoints, and the twisted hat differential squares to zero, then the twisted homology of the
-diagram with `k` added basepoints in `r₀` is that of the original diagram, through the map induced
-by `TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection`. The group ring of the
-periodic domains of the new diagram acts through the retraction `ε_k`
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv_smul`). -/
+/-- *The twisted homology after adding several basepoints.* If {lean}`r₀` contains a basepoint, the
+zero domain is the only nonnegative domain of nonpositive Maslov index between two generators
+avoiding the basepoints, and the twisted hat differential squares to zero, then the twisted homology
+of the diagram with {lean}`k` added basepoints in {lean}`r₀` is that of the original diagram,
+through the map induced by
+{name}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedProjection`. The group ring of the
+periodic domains of the new diagram acts through the retraction $`\varepsilon_k`
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointTwistedHomologyEquiv_smul`). -/
 noncomputable def iterateAddBasepointTwistedHomologyEquiv
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) (k : ℕ) :
     ((H.iterateAddBasepoint r₀ k).twistedHatDifferential (r.iterateAddBasepoint hr₀ k)
@@ -546,8 +561,8 @@ noncomputable def iterateAddBasepointTwistedHomologyEquiv
       (H.twistedHatDifferential r χ).homology hd :=
   AddEquiv.ofBijective _ (H.homologyMap_iterateAddBasepointTwistedProjection_bijective hr₀ h₀ hd k)
 
-/-- The equivalence sends the class of a cycle `c` to the class of its projection
-`y ↦ ε_k (c (y, q, …, q))`. -/
+/-- The equivalence sends the class of a cycle {lean}`c` to the class of its projection
+$`y \mapsto \varepsilon_k (c (y, q, \ldots, q))`. -/
 @[simp]
 theorem iterateAddBasepointTwistedHomologyEquiv_mk
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) (k : ℕ)
@@ -561,9 +576,9 @@ theorem iterateAddBasepointTwistedHomologyEquiv_mk
   rw [iterateAddBasepointTwistedHomologyEquiv, AddEquiv.ofBijective_apply]
   exact LinearMap.homologyMap_mk _ _ _ _ c
 
-/-- **The coefficients act through the retraction.** An element `a` of the group ring of the
-periodic domains of the diagram with `k` added basepoints acts on its twisted homology as its
-retraction `ε_k a` acts on the twisted homology of the original diagram. -/
+/-- *The coefficients act through the retraction.* An element {lean}`a` of the group ring of the
+periodic domains of the diagram with {lean}`k` added basepoints acts on its twisted homology as its
+retraction $`\varepsilon_k a` acts on the twisted homology of the original diagram. -/
 theorem iterateAddBasepointTwistedHomologyEquiv_smul
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) (k : ℕ)
     (a : MonoidAlgebra (ZMod 2) (Multiplicative (H.iterateAddBasepoint r₀ k).periodicDomains))
@@ -576,8 +591,8 @@ theorem iterateAddBasepointTwistedHomologyEquiv_smul
   map_smulₛₗ (LinearMap.homologyMap (H.iterateAddBasepointTwistedProjection r₀ k) _ hd
     (H.iterateAddBasepointTwistedProjection_comp_twistedHatDifferential hr₀ h₀ k)) a z
 
-/-- **Each `1 + tᵢ` annihilates the twisted homology after adding several basepoints**, where `tᵢ`
-is the monomial of the sphere class of the `i`-th added basepoint: the classes of the spheres
+/-- *Each $`1 + t_i` annihilates the twisted homology after adding several basepoints*, where $`t_i`
+is the monomial of the sphere class of the {lean}`i`-th added basepoint: the classes of the spheres
 around the new basepoints act trivially. -/
 theorem iterateAddBasepoint_one_add_single_smul_eq_zero
     (hd : H.twistedHatDifferential r χ ∘ₗ H.twistedHatDifferential r χ = 0) {k : ℕ} (i : Fin k)
@@ -597,14 +612,15 @@ section LensSpace
 
 variable {p : ℕ} [NeZero p] {q : (ZMod p)ˣ} {s : ZMod p} (r : (lensSpace p q s).ReferenceDomains)
 
-/-- **The twisted hat homology of a lens space with several added basepoints.** After adding `k`
-basepoints to the genus-one diagram of `L(p, q)` in its basepoint region, the twisted hat homology
+/-- *The twisted hat homology of a lens space with several added basepoints.* After adding {lean}`k`
+basepoints to the genus-one diagram of $`L(p, q)` in its basepoint region, the twisted hat homology
 is the twisted chain group of the genus-one diagram, whose twisted hat differential vanishes
-(`TauCeti.HeegaardRegionSystem.twistedHatDifferential_lensSpace`). The group ring of the periodic
-domains of the new diagram acts through the retraction `ε_k`
-(`TauCeti.HeegaardRegionSystem.iterateAddBasepointLensSpaceTwistedHomologyEquiv_smul`). For
-`p = 1` this is the diagram of `S³` with `k + 1` basepoints, whose raw hat homology has dimension
-`2 ^ k` instead (`TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateAddBasepoint_lensSpace`).
+({name}`TauCeti.HeegaardRegionSystem.twistedHatDifferential_lensSpace`). The group ring of the
+periodic domains of the new diagram acts through the retraction $`\varepsilon_k`
+({forward}`TauCeti.HeegaardRegionSystem.iterateAddBasepointLensSpaceTwistedHomologyEquiv_smul`). For
+$`p = 1` this is the diagram of $`S^3` with $`k + 1` basepoints, whose raw hat homology has
+dimension $`2^k` instead
+({name}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_iterateAddBasepoint_lensSpace`).
 -/
 noncomputable def iterateAddBasepointLensSpaceTwistedHomologyEquiv (k : ℕ) :
     (((lensSpace p q s).iterateAddBasepoint s k).twistedHatDifferential
@@ -621,7 +637,8 @@ noncomputable def iterateAddBasepointLensSpaceTwistedHomologyEquiv (k : ℕ) :
     (twistedHatDifferential_lensSpace_comp_self_eq_zero r) k).trans
     (LinearMap.homologyEquivOfEqZero _ _ (twistedHatDifferential_lensSpace r)).toAddEquiv
 
-/-- The equivalence sends the class of a cycle `c` to the chain `y ↦ ε_k (c (y, q, …, q))`. -/
+/-- The equivalence sends the class of a cycle {lean}`c` to the chain
+$`y \mapsto \varepsilon_k (c (y, q, \ldots, q))`. -/
 @[simp]
 theorem iterateAddBasepointLensSpaceTwistedHomologyEquiv_mk (k : ℕ)
     (c : LinearMap.ker (((lensSpace p q s).iterateAddBasepoint s k).twistedHatDifferential
@@ -632,8 +649,8 @@ theorem iterateAddBasepointLensSpaceTwistedHomologyEquiv_mk (k : ℕ)
     iterateAddBasepointTwistedHomologyEquiv_mk]
   exact LinearMap.homologyEquivOfEqZero_mk _ _ _ _
 
-/-- The group ring of the periodic domains of the lens space diagram with `k` added basepoints acts
-on its twisted homology through the retraction `ε_k`. -/
+/-- The group ring of the periodic domains of the lens space diagram with {lean}`k` added basepoints
+acts on its twisted homology through the retraction $`\varepsilon_k`. -/
 theorem iterateAddBasepointLensSpaceTwistedHomologyEquiv_smul (k : ℕ)
     (a : MonoidAlgebra (ZMod 2)
       (Multiplicative ((lensSpace p q s).iterateAddBasepoint s k).periodicDomains))

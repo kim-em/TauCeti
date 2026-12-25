@@ -13,94 +13,99 @@ public import TauCeti.LowDimTopology.Heegaard.Admissibility
 public import TauCeti.LowDimTopology.Heegaard.Nice
 public import TauCeti.LowDimTopology.Heegaard.RelativeGrading
 public import TauCeti.LowDimTopology.Heegaard.SpincAdmissibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial hat differential of a Heegaard diagram
 
-The hat chain group `\widehat{CF}` of a pointed Heegaard diagram is the `𝔽₂`-vector space on its
-generators. Its differential sends a generator `x` to the sum over generators `y` of the number,
-modulo two, of holomorphic disks from `x` to `y` of Maslov index one avoiding the basepoints. The
-domain of such a disk is a nonnegative domain from `x` to `y` with multiplicity zero at every
-basepoint and Maslov index one. Sarkar and Wang show that in a genuine nice Heegaard diagram,
-one on a surface in which every region containing no basepoint is an embedded disk with two or
-four corners, every such domain is an empty embedded bigon or an empty embedded rectangle, and
-each of those is the domain of exactly one holomorphic disk modulo translation. So in a genuine
-nice diagram the differential counts these domains themselves, which is the combinatorial chain
-complex of Sarkar–Wang and Ozsváth–Stipsicz–Szabó.
+The hat chain group $`\widehat{CF}` of a pointed Heegaard diagram is the $`\mathbb{F}_2`-vector
+space on its generators. Its differential sends a generator $`x` to the sum over generators $`y` of
+the number, modulo two, of holomorphic disks from $`x` to $`y` of Maslov index one avoiding the
+basepoints. The domain of such a disk is a nonnegative domain from $`x` to $`y` with multiplicity
+zero at every basepoint and Maslov index one. Sarkar and Wang show that in a genuine nice Heegaard
+diagram, one on a surface in which every region containing no basepoint is an embedded disk with two
+or four corners, every such domain is an empty embedded bigon or an empty embedded rectangle, and
+each of those is the domain of exactly one holomorphic disk modulo translation. So in a genuine nice
+diagram the differential counts these domains themselves, which is the combinatorial chain complex
+of Sarkar–Wang and Ozsváth–Stipsicz–Szabó.
 
 This file defines that count for the abstract region incidence data
-`TauCeti.HeegaardRegionSystem` with region Euler characteristics `χ`. The counted domains from
-`x` to `y` form the set `H.hatDomains χ x y`. It is finite when the diagram is weakly admissible,
-or merely weakly admissible at `y`, and the matrix coefficient `H.hatCoefficient χ x y` is its
-cardinality modulo two. The linear map `H.hatDifferential χ` on `H.Generator →₀ ZMod 2` has
-these coefficients. The abstract condition `TauCeti.HeegaardRegionSystem.IsNice` only records
-that every region containing no basepoint has Euler characteristic one and two or four corners;
-it does not say that `H` and `χ` come from regions of an actual surface. The agreement of this
-count with the holomorphic differential therefore applies only to incidence data realized by a
-genuine nice Heegaard diagram with these region Euler characteristics, and neither that
-realization nor the agreement is formalized here. Otherwise the count of domains need not be the
-count of holomorphic disks. In a diagram that is not weakly admissible at `y` the set can be
-infinite, in which case the coefficient is `0` by the convention of `Set.ncard`; the results below
-carry the combinatorial hypotheses under which the count is finite and has the properties listed
-next. That the differential squares to zero on nice diagrams is not proved here.
+{name}`TauCeti.HeegaardRegionSystem` with region Euler characteristics $`\chi`. The counted domains
+from $`x` to $`y` form the set {forward}`TauCeti.HeegaardRegionSystem.hatDomains` of H at χ, x and
+y. It is finite when the diagram is weakly admissible, or merely weakly admissible at $`y`, and the
+matrix coefficient {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient` of H at χ, x and y is its
+cardinality modulo two. The linear map {forward}`TauCeti.HeegaardRegionSystem.hatDifferential` of H
+at χ on the finitely supported functions from the generators of $`H` to $`\mathbb{Z}/2` has these
+coefficients. The abstract condition {name}`TauCeti.HeegaardRegionSystem.IsNice` only records that
+every region containing no basepoint has Euler characteristic one and two or four corners; it does
+not say that $`H` and $`\chi` come from regions of an actual surface. The agreement of this count
+with the holomorphic differential therefore applies only to incidence data realized by a genuine
+nice Heegaard diagram with these region Euler characteristics, and neither that realization nor the
+agreement is formalized here. Otherwise the count of domains need not be the count of holomorphic
+disks. In a diagram that is not weakly admissible at $`y` the set can be infinite, in which case the
+coefficient is $`0` by the convention of {name}`Set.ncard`; the results below carry the
+combinatorial hypotheses under which the count is finite and has the properties listed next. That
+the differential squares to zero on nice diagrams is not proved here.
 
 The basic properties of the count are the following. In a weakly admissible diagram nothing is
 counted from a generator to itself, since a nonnegative periodic domain vanishes. Without nonzero
-periodic domains at most one domain is counted between two generators, so each coefficient is `1`
-exactly when a counted domain exists. In a nice weakly admissible diagram a counted domain
-changes the points of `x` on exactly one or two `α`-curves, as a bigon or a rectangle does. In a
+periodic domains at most one domain is counted between two generators, so each coefficient is $`1`
+exactly when a counted domain exists. In a nice weakly admissible diagram a counted domain changes
+the points of $`x` on exactly one or two $`\alpha`-curves, as a bigon or a rectangle does. In a
 singly pointed diagram the differential lowers the relative grading by one, modulo the Maslov
 indices of the periodic domains, and on the nose when those vanish.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.hatDomains`: the nonnegative domains of Maslov index one from `x`
-  to `y` avoiding the basepoints.
-* `TauCeti.HeegaardRegionSystem.hatCoefficient`: their number modulo two.
-* `TauCeti.HeegaardRegionSystem.hatDifferential`: the `ZMod 2`-linear map on the free module on
-  generators with these matrix coefficients.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains`: the nonnegative domains of Maslov index one
+  from $`x` to $`y` avoiding the basepoints.
+* {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient`: their number modulo two.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential`: the {lean}`ZMod 2`-linear map on the free
+  module on generators with these matrix coefficients.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.finite_hatDomains` and
-  `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.finite_hatDomains`: in a diagram weakly
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissibleAt.finite_hatDomains` and
+  {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.finite_hatDomains`: in a diagram weakly
   admissible at the terminal generator, in particular in a weakly admissible diagram, only
   finitely many domains are counted.
-* `TauCeti.HeegaardRegionSystem.hatDomains_eq_image_of_isDomainBetween_iff`: when the domains of
-  a second diagram between two generators are the images, under a transport preserving the
-  multiplicities at the basepoints and the Maslov index, of the domains between two generators of
-  `H`, the counted domains of the second diagram are the images of the counted domains of `H`
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains_eq_image_of_isDomainBetween_iff`: when the
+  domains of a second diagram between two generators are the images, under a transport preserving
+  the multiplicities at the basepoints and the Maslov index, of the domains between two generators
+  of $`H`, the counted domains of the second diagram are the images of the counted domains of $`H`
   whose image is nonnegative.
-* `TauCeti.HeegaardRegionSystem.WeaklyAdmissible.hatCoefficient_self`: in a weakly admissible
-  diagram the differential has no diagonal terms.
-* `TauCeti.HeegaardRegionSystem.hatCoefficient_eq_one_iff_of_periodicDomains_eq_bot`: without
-  nonzero periodic domains, a coefficient is `1` exactly when some domain is counted.
-* `TauCeti.HeegaardRegionSystem.hatDifferential_single_apply`: the matrix coefficients of the
-  differential.
-* `TauCeti.HeegaardRegionSystem.hatDifferential_eq_zero_iff`: the differential vanishes exactly
-  when all of its coefficients do.
-* `TauCeti.HeegaardRegionSystem.hatDifferential_mem_supported`: the differential preserves the
-  chains supported on a set of generators that no nonzero coefficient leaves.
-* `TauCeti.HeegaardRegionSystem.IsNice.hammingDist_eq_one_or_eq_two_of_hatCoefficient_ne_zero`:
-  in a nice weakly admissible diagram the differential only joins generators differing on one
-  or two `α`-curves.
-* `TauCeti.HeegaardRegionSystem.relativeGrading_eq_one_of_hatCoefficient_ne_zero`: the
+* {forward}`TauCeti.HeegaardRegionSystem.WeaklyAdmissible.hatCoefficient_self`: in a weakly
+  admissible diagram the differential has no diagonal terms.
+* {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_eq_one_iff_of_periodicDomains_eq_bot`:
+  without nonzero periodic domains, a coefficient is $`1` exactly when some domain is counted.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_single_apply`: the matrix coefficients of
+  the differential.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_eq_zero_iff`: the differential vanishes
+  exactly when all of its coefficients do.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_mem_supported`: the differential preserves
+  the chains supported on a set of generators that no nonzero coefficient leaves.
+* {forward}`TauCeti.HeegaardRegionSystem.IsNice.hammingDist_eq_one_or_eq_two_of_hatCoefficient_ne_zero`:
+  in a nice weakly admissible diagram the differential only joins generators differing on one or two
+  $`\alpha`-curves.
+* {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_eq_one_of_hatCoefficient_ne_zero`: the
   differential lowers the relative Maslov grading by one.
-* `TauCeti.HeegaardRegionSystem.coe_relativeGrading_eq_one_of_hatCoefficient_ne_zero`: without
-  any hypothesis on the periodic domains, it lowers the relative Maslov grading by one modulo
-  the periodic Maslov indices.
+* {forward}`TauCeti.HeegaardRegionSystem.coe_relativeGrading_eq_one_of_hatCoefficient_ne_zero`:
+  without any hypothesis on the periodic domains, it lowers the relative Maslov grading by one
+  modulo the periodic Maslov indices.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the hat chain complex).
-* S. Sarkar and J. Wang, *An algorithm for computing some Heegaard Floer homologies*, Ann. of
-  Math. **171** (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3 (in a genuine
+* S. Sarkar and J. Wang, _An algorithm for computing some Heegaard Floer homologies_, Ann. of
+  Math. *171* (2010), [arXiv:math/0607777](https://arxiv.org/abs/math/0607777), §3 (in a genuine
   nice diagram the differential counts the positive index-one domains avoiding the basepoints,
   each of which is an empty embedded bigon or rectangle).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830)
   (the combinatorial chain complex of a nice diagram with several basepoints).
 -/
 
@@ -120,9 +125,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 section Domains
 
 variable (H) in
-/-- The domains counted by the hat differential from the generator `x` to the generator `y`:
-the nonnegative domains from `x` to `y` with multiplicity zero at every basepoint and Maslov
-index one, for the region Euler characteristics `χ`. -/
+/-- The domains counted by the hat differential from the generator {lean}`x` to the generator
+{lean}`y`: the nonnegative domains from {lean}`x` to {lean}`y` with multiplicity zero at every
+basepoint and Maslov index one, for the region Euler characteristics {lean}`χ`. -/
 def hatDomains (χ : Region → ℤ) (x y : H.Generator) : Set (Region → ℤ) :=
   {D | H.IsDomainBetween x y D ∧ (∀ z, D (H.basepoint z) = 0) ∧ 0 ≤ D ∧
     H.maslovIndex χ x y D = 1}
@@ -135,8 +140,8 @@ theorem mem_hatDomains_iff : D ∈ H.hatDomains χ x y ↔
       H.maslovIndex χ x y D = 1 :=
   Iff.rfl
 
-/-- A domain counted by the hat differential of `H` avoids all the basepoints, so it is counted
-by the hat differential of the diagram that keeps only some of them. -/
+/-- A domain counted by the hat differential of {lean}`H` avoids all the basepoints, so it is
+counted by the hat differential of the diagram that keeps only some of them. -/
 theorem hatDomains_subset_hatDomains_withBasepoints {W : Type*} (ι : W → Basepoint)
     (χ : Region → ℤ) (x y : H.Generator) :
     H.hatDomains χ x y ⊆ (H.withBasepoints (H.basepoint ∘ ι)).hatDomains χ x y :=
@@ -145,8 +150,8 @@ theorem hatDomains_subset_hatDomains_withBasepoints {W : Type*} (ι : W → Base
     mem_hatDomains_iff.mpr ⟨(isDomainBetween_withBasepoints _).mpr hD, fun _ => hz _, hD0,
       by rwa [maslovIndex_withBasepoints]⟩
 
-/-- In a diagram weakly admissible at `y` only finitely many domains are counted by the hat
-differential from any generator to `y`. -/
+/-- In a diagram weakly admissible at {lean}`y` only finitely many domains are counted by the hat
+differential from any generator to {lean}`y`. -/
 theorem WeaklyAdmissibleAt.finite_hatDomains (hW : H.WeaklyAdmissibleAt χ y) (x : H.Generator) :
     (H.hatDomains χ x y).Finite :=
   hW.finite_setOf_isDomainBetween_basepoint_eq_nonneg_index x 0 1
@@ -176,13 +181,14 @@ theorem subsingleton_hatDomains_of_periodicDomains_eq_bot (hP : H.periodicDomain
   rw [hP, AddSubgroup.mem_bot, sub_eq_zero] at h
   exact h.symm
 
-/-- **Transport of the counted domains.** Let `T` send the domains of `H` to the domains of a
-diagram `H'` with the same basepoints so that, for generators `x, y` of `H` and `x', y'` of `H'`,
-every domain of `H'` from `x'` to `y'` is some `T D`, and `T D` is a domain from `x'` to `y'`
-exactly when `D` is a domain from `x` to `y`, with the same multiplicities at the basepoints and
-the same Maslov index, and is nonnegative only if `D` is. Then the domains counted by the hat
-differential of `H'` from `x'` to `y'` are the images of the domains counted from `x` to `y`
-whose image is nonnegative. This is the situation of a Heegaard move whose new regions carry
+/-- *Transport of the counted domains.* Let {lean}`T` send the domains of {lean}`H` to the domains
+of a diagram {lean}`H'` with the same basepoints so that, for generators $`x, y` of {lean}`H` and
+$`x', y'` of {lean}`H'`, every domain of {lean}`H'` from {lean}`x'` to {lean}`y'` is some $`T(D)`,
+and $`T(D)` is a domain from {lean}`x'` to {lean}`y'` exactly when $`D` is a domain from {lean}`x`
+to {lean}`y`, with the same multiplicities at the basepoints and the same Maslov index, and is
+nonnegative only if $`D` is. Then the domains counted by the hat differential of {lean}`H'` from
+{lean}`x'` to {lean}`y'` are the images of the domains counted from {lean}`x` to {lean}`y` whose
+image is nonnegative. This is the situation of a Heegaard move whose new regions carry
 multiplicities determined by the old ones. -/
 theorem hatDomains_eq_image_of_isDomainBetween_iff {Point' Region' : Type*} [Fintype Point']
     [DecidableEq Region'] [Fintype Region'] {H' : HeegaardRegionSystem n Point' Region' Basepoint}
@@ -204,8 +210,8 @@ theorem hatDomains_eq_image_of_isDomainBetween_iff {Point' Region' : Type*} [Fin
     exact ⟨(hT D).mpr hD, fun z => (hz D z).trans (hzD z), hD0, (hμ D hD).trans hμD⟩
 
 /-- A domain counted by the hat differential has nonpositive coefficient in its boundary on an
-`α`-arc having a region containing a basepoint to its left, since the domain is nonnegative and
-vanishes on that region; so this coefficient is at most the multiplicity of the domain on any
+$`\alpha`-arc having a region containing a basepoint to its left, since the domain is nonnegative
+and vanishes on that region; so this coefficient is at most the multiplicity of the domain on any
 region. -/
 theorem alphaBoundary_le_of_mem_hatDomains (hD : D ∈ H.hatDomains χ x y) {p : Point}
     (hp : H.alphaLeft p ∈ Set.range H.basepoint) (r : Region) : H.alphaBoundary D p ≤ D r := by
@@ -222,11 +228,11 @@ end Domains
 section Coefficient
 
 variable (H) in
-/-- The coefficient of the generator `y` in the hat differential of the generator `x`: the
-number, modulo two, of nonnegative domains of Maslov index one from `x` to `y` avoiding the
-basepoints. This is meaningful when the set `H.hatDomains χ x y` of these domains is finite, for
-instance in a weakly admissible diagram (`WeaklyAdmissible.finite_hatDomains`); for an infinite
-set the coefficient is `0`. -/
+/-- The coefficient of the generator {lean}`y` in the hat differential of the generator {lean}`x`:
+the number, modulo two, of nonnegative domains of Maslov index one from {lean}`x` to {lean}`y`
+avoiding the basepoints. This is meaningful when the set {lean}`H.hatDomains χ x y` of these domains
+is finite, for instance in a weakly admissible diagram ({name}`WeaklyAdmissible.finite_hatDomains`);
+for an infinite set the coefficient is $`0`. -/
 noncomputable def hatCoefficient (χ : Region → ℤ) (x y : H.Generator) : ZMod 2 :=
   (H.hatDomains χ x y).ncard
 
@@ -235,14 +241,14 @@ variable {χ : Region → ℤ} {x y : H.Generator} {D : Region → ℤ}
 theorem hatCoefficient_def : H.hatCoefficient χ x y = (H.hatDomains χ x y).ncard :=
   (rfl)
 
-/-- The hat differential has coefficient zero from `x` to `y` when no domain from `x` to `y` is
-counted. -/
+/-- The hat differential has coefficient zero from {lean}`x` to {lean}`y` when no domain from
+{lean}`x` to {lean}`y` is counted. -/
 theorem hatCoefficient_eq_zero_of_hatDomains_eq_empty (h : H.hatDomains χ x y = ∅) :
     H.hatCoefficient χ x y = 0 := by
   simp [hatCoefficient_def, h]
 
-/-- A nonzero coefficient of the hat differential from `x` to `y` comes from a counted domain
-from `x` to `y`. -/
+/-- A nonzero coefficient of the hat differential from {lean}`x` to {lean}`y` comes from a counted
+domain from {lean}`x` to {lean}`y`. -/
 theorem nonempty_hatDomains_of_hatCoefficient_ne_zero (h : H.hatCoefficient χ x y ≠ 0) :
     (H.hatDomains χ x y).Nonempty :=
   Set.ne_empty_iff_nonempty.mp fun he => h (hatCoefficient_eq_zero_of_hatDomains_eq_empty he)
@@ -254,7 +260,7 @@ theorem WeaklyAdmissible.hatCoefficient_self (hW : H.WeaklyAdmissible) (χ : Reg
   hatCoefficient_eq_zero_of_hatDomains_eq_empty (hW.hatDomains_self χ x)
 
 /-- In a diagram without nonzero periodic domains, the hat differential has coefficient one from
-`x` to `y` exactly when some domain from `x` to `y` is counted. -/
+{lean}`x` to {lean}`y` exactly when some domain from {lean}`x` to {lean}`y` is counted. -/
 theorem hatCoefficient_eq_one_iff_of_periodicDomains_eq_bot (hP : H.periodicDomains = ⊥) :
     H.hatCoefficient χ x y = 1 ↔ (H.hatDomains χ x y).Nonempty := by
   refine ⟨fun h => nonempty_hatDomains_of_hatCoefficient_ne_zero (h ▸ one_ne_zero),
@@ -264,7 +270,8 @@ theorem hatCoefficient_eq_one_iff_of_periodicDomains_eq_bot (hP : H.periodicDoma
     Set.ncard_singleton, Nat.cast_one]
 
 /-- In a nice weakly admissible diagram, the hat differential only joins generators whose points
-differ on exactly one `α`-curve, as across a bigon, or on exactly two, as across a rectangle. -/
+differ on exactly one $`\alpha`-curve, as across a bigon, or on exactly two, as across a rectangle.
+-/
 theorem IsNice.hammingDist_eq_one_or_eq_two_of_hatCoefficient_ne_zero [DecidableEq Point]
     (h : H.IsNice χ) (hW : H.WeaklyAdmissible) (hc : H.hatCoefficient χ x y ≠ 0) :
     hammingDist (H.point x) (H.point y) = 1 ∨ hammingDist (H.point x) (H.point y) = 2 := by
@@ -272,10 +279,10 @@ theorem IsNice.hammingDist_eq_one_or_eq_two_of_hatCoefficient_ne_zero [Decidable
   exact h.hammingDist_eq_one_or_eq_two_of_maslovIndex_eq_one hW hD hD0 hz hμ
 
 /-- When the relative Maslov grading is normalized, as in a singly pointed diagram of a closed
-surface of genus `n`
-(`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_of_subsingleton`),
-and the periodic domains have Maslov index zero at `x`, the hat differential lowers the relative
-Maslov grading by one: a nonzero coefficient from `x` to `y` forces `gr(x, y) = 1`. -/
+surface of genus {lean}`n`
+({name}`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_of_subsingleton`), and the periodic
+domains have Maslov index zero at {lean}`x`, the hat differential lowers the relative Maslov grading
+by one: a nonzero coefficient from {lean}`x` to {lean}`y` forces $`\operatorname{gr}(x, y) = 1`. -/
 theorem relativeGrading_eq_one_of_hatCoefficient_ne_zero [Fintype Basepoint]
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
       H.maslovIndex χ x x E - 2 * ∑ z, (E (H.basepoint z) : ℚ) ∈ H.periodicMaslovIndices χ x)
@@ -285,9 +292,9 @@ theorem relativeGrading_eq_one_of_hatCoefficient_ne_zero [Fintype Basepoint]
   simp [hD.relativeGrading_eq hself hP, hμ, hz]
 
 /-- When the relative Maslov grading is normalized, as in a singly pointed diagram of a closed
-surface of genus `n`, the hat differential lowers the relative Maslov grading by one modulo the
-periodic Maslov indices at `x`: a nonzero coefficient from `x` to `y` forces `gr(x, y) = 1`
-there. -/
+surface of genus {lean}`n`, the hat differential lowers the relative Maslov grading by one modulo
+the periodic Maslov indices at {lean}`x`: a nonzero coefficient from {lean}`x` to {lean}`y` forces
+$`\operatorname{gr}(x, y) = 1` there. -/
 theorem coe_relativeGrading_eq_one_of_hatCoefficient_ne_zero [Fintype Basepoint]
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
       H.maslovIndex χ x x E - 2 * ∑ z, (E (H.basepoint z) : ℚ) ∈ H.periodicMaslovIndices χ x)
@@ -301,17 +308,17 @@ end Coefficient
 section Differential
 
 variable (H) in
-/-- The hat differential of a Heegaard diagram with region Euler characteristics `χ`: the
-`ZMod 2`-linear endomorphism of the free module on generators whose coefficient from `x` to `y`
-is the number, modulo two, of nonnegative domains of Maslov index one from `x` to `y` avoiding
-the basepoints (`TauCeti.HeegaardRegionSystem.hatCoefficient`). -/
+/-- The hat differential of a Heegaard diagram with region Euler characteristics {lean}`χ`: the
+{lean}`ZMod 2`-linear endomorphism of the free module on generators whose coefficient from $`x` to
+$`y` is the number, modulo two, of nonnegative domains of Maslov index one from $`x` to $`y`
+avoiding the basepoints ({name}`TauCeti.HeegaardRegionSystem.hatCoefficient`). -/
 noncomputable def hatDifferential (χ : Region → ℤ) :
     (H.Generator →₀ ZMod 2) →ₗ[ZMod 2] H.Generator →₀ ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun x =>
     Finsupp.equivFunOnFinite.symm (H.hatCoefficient χ x)
 
 /-- The hat differential is the linear map on the free module on generators with matrix
-coefficients `TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
+coefficients {name}`TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
 theorem hatDifferential_def (χ : Region → ℤ) :
     H.hatDifferential χ = Finsupp.linearCombination (ZMod 2) fun x =>
       Finsupp.equivFunOnFinite.symm (H.hatCoefficient χ x) :=
@@ -320,13 +327,13 @@ theorem hatDifferential_def (χ : Region → ℤ) :
 variable {χ : Region → ℤ}
 
 /-- The matrix coefficients of the hat differential are the counts
-`TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
+{name}`TauCeti.HeegaardRegionSystem.hatCoefficient`. -/
 @[simp]
 theorem hatDifferential_single_apply (x y : H.Generator) (a : ZMod 2) :
     H.hatDifferential χ (Finsupp.single x a) y = a * H.hatCoefficient χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_single_apply _ x y a
 
-/-- The coefficient of `y` in the hat differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the hat differential of a chain {lean}`c`. -/
 theorem hatDifferential_apply (c : H.Generator →₀ ZMod 2) (y : H.Generator) :
     H.hatDifferential χ c y = c.sum fun x a => a * H.hatCoefficient χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_apply _ c y
@@ -336,8 +343,8 @@ theorem hatDifferential_eq_zero_iff :
     H.hatDifferential χ = 0 ↔ ∀ x y, H.hatCoefficient χ x y = 0 :=
   Finsupp.linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- The hat differential maps the chains supported on a set `s` of generators to chains supported
-on `s`, when no nonzero coefficient leads out of `s`. -/
+/-- The hat differential maps the chains supported on a set {lean}`s` of generators to chains
+supported on {lean}`s`, when no nonzero coefficient leads out of {lean}`s`. -/
 theorem hatDifferential_mem_supported {s : Set H.Generator}
     (hs : ∀ x ∈ s, ∀ y, H.hatCoefficient χ x y ≠ 0 → y ∈ s) {c : H.Generator →₀ ZMod 2}
     (hc : c ∈ Finsupp.supported (ZMod 2) (ZMod 2) s) :

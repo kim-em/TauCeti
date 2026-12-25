@@ -8,82 +8,89 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Flavor.Homology
 public import TauCeti.LowDimTopology.Heegaard.Grading
 public import TauCeti.LowDimTopology.Heegaard.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the flavored complexes and of the Maslov gradings
 
-Stabilizing a Heegaard diagram in a region `r₀` (`TauCeti.HeegaardRegionSystem.stabilize`)
-replaces each generator `x` by `x ∪ {x₀}`, where `x₀` is the single intersection point of the new
-curves, and changes neither the domains between generators nor their Maslov indices nor their
-multiplicities at the basepoints. The file `TauCeti.LowDimTopology.Heegaard.Stabilization` draws the
-consequence for the hat complex. This file draws it for the other flavors and for the gradings.
+Stabilizing a Heegaard diagram in a region $`r_0` ({name}`TauCeti.HeegaardRegionSystem.stabilize`)
+replaces each generator $`x` by $`x \cup \{x_0\}`, where $`x_0` is the single intersection point of
+the new curves, and changes neither the domains between generators nor their Maslov indices nor
+their multiplicities at the basepoints. The file
+{module}`TauCeti.LowDimTopology.Heegaard.Stabilization` draws the consequence for the hat complex.
+This file draws it for the other flavors and for the gradings.
 
-* **The flavored complexes.** The domains counted by the minus differential are those of the
-  original diagram (`TauCeti.HeegaardRegionSystem.minusDomains_stabilize`), and so are its
-  coefficients (`TauCeti.HeegaardRegionSystem.minusCoefficient_stabilize`). So the identification
-  `x ↦ x ∪ {x₀}` of chain groups (`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`), with
-  coefficients `(ZMod 2)[X]` for `CF⁻` and `(ZMod 2)[T;T⁻¹]` for `CF^∞`, intertwines the minus and
-  the infinity differentials. The second carries `CF⁻ ⊆ CF^∞` onto its counterpart
-  (`TauCeti.HeegaardRegionSystem.map_minusLattice_stabilizeChainEquiv`), so it descends to
-  an identification of `CF⁺ = CF^∞ ⧸ CF⁻`
-  (`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`) intertwining the plus differentials.
-  When the minus differential squares to zero, these identifications induce isomorphisms
-  `HF⁻(D) ≅ HF⁻(D')`, `HF^∞(D) ≅ HF^∞(D')` and `HF⁺(D) ≅ HF⁺(D')` of `(ZMod 2)[X]`-modules, with
-  `X` acting as `U`, for the stabilized diagram `D'`
-  (`TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv`). The identifications of `HF^∞` and
-  `HF⁺` commute with the maps `HF^∞ → HF⁺` of the two diagrams
-  (`TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyStabilizeEquiv`), so the
-  identification of `HF⁺` carries the image of `HF^∞(D)` onto that of `HF^∞(D')`
-  (`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff`).
-* **The Maslov gradings.** A grading `gr'` of the generators of the stabilized diagram is a Maslov
-  grading, or a Maslov grading modulo a subgroup `Λ` of `ℚ`, exactly when `x ↦ gr'(x ∪ {x₀})` is
-  one for the original diagram (`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_stabilize_iff`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`). So the Maslov gradings of the two
-  diagrams correspond under `x ↦ x ∪ {x₀}`, and the stabilized diagram carries one exactly when the
-  original diagram does.
-* **The identifications have degree zero.** For any grading `gr'` of the generators of the
-  stabilized diagram, the identifications of the chain groups of the four flavors have degree zero
-  when the original chain groups are graded by `x ↦ gr'(x ∪ {x₀})`
-  (`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_hatGrading` and its three
-  siblings).
+* *The flavored complexes.* The domains counted by the minus differential are those of the original
+  diagram ({forward}`TauCeti.HeegaardRegionSystem.minusDomains_stabilize`), and so are its
+  coefficients ({forward}`TauCeti.HeegaardRegionSystem.minusCoefficient_stabilize`). So the
+  identification $`x \mapsto x \cup \{x_0\}` of chain groups
+  ({name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`), with coefficients
+  $`\operatorname{ZMod}(2)[X]` for $`CF^-` and $`\operatorname{ZMod}(2)[T;T^{-1}]` for $`CF^\infty`,
+  intertwines the minus and the infinity differentials. The second carries
+  $`CF^- \subseteq CF^\infty` onto its counterpart
+  ({forward}`TauCeti.HeegaardRegionSystem.map_minusLattice_stabilizeChainEquiv`), so it descends to
+  an identification of $`CF^+ = CF^\infty / CF^-`
+  ({forward}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`) intertwining the plus
+  differentials. When the minus differential squares to zero, these identifications induce
+  isomorphisms $`HF^-(D) \cong HF^-(D')`, $`HF^\infty(D) \cong HF^\infty(D')` and
+  $`HF^+(D) \cong HF^+(D')` of $`\operatorname{ZMod}(2)[X]`-modules, with $`X` acting as $`U`, for
+  the stabilized diagram $`D'` ({forward}`TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv`). The identifications of
+  $`HF^\infty` and $`HF^+` commute with the maps $`HF^\infty \to HF^+` of the two diagrams
+  ({forward}`TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyStabilizeEquiv`), so the
+  identification of $`HF^+` carries the image of $`HF^\infty(D)` onto that of $`HF^\infty(D')`
+  ({forward}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff`).
+* *The Maslov gradings.* A grading $`\operatorname{gr}'` of the generators of the stabilized diagram
+  is a Maslov grading, or a Maslov grading modulo a subgroup $`\Lambda` of $`\mathbb{Q}`, exactly
+  when $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})` is one for the original diagram
+  ({forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_stabilize_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`). So the Maslov gradings of
+  the two diagrams correspond under $`x \mapsto x \cup \{x_0\}`, and the stabilized diagram carries
+  one exactly when the original diagram does.
+* *The identifications have degree zero.* For any grading $`\operatorname{gr}'` of the generators of
+  the stabilized diagram, the identifications of the chain groups of the four flavors have degree
+  zero when the original chain groups are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`
+  ({forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_hatGrading` and its
+  three siblings).
 
 This is the combinatorial content of the stabilization invariance of all four flavors of Heegaard
 Floer homology, together with the transported gradings.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`: the identification of the chain group
-  of `CF⁺` with that of the stabilized diagram.
-* `TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv`: the induced isomorphisms of
+* {forward}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`: the identification of the chain
+  group of $`CF^+` with that of the stabilized diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv`: the induced isomorphisms of
   homology.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.minusDifferential_comp_stabilizeChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.infinityDifferential_comp_stabilizeChainEquiv`,
-  `TauCeti.HeegaardRegionSystem.plusDifferential_comp_stabilizePlusChainEquiv`: the
+* {forward}`TauCeti.HeegaardRegionSystem.minusDifferential_comp_stabilizeChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.infinityDifferential_comp_stabilizeChainEquiv`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusDifferential_comp_stabilizePlusChainEquiv`: the
   identifications intertwine the differentials.
-* `TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyStabilizeEquiv`: the
-  identifications of `HF^∞` and `HF⁺` commute with `HF^∞ → HF⁺`.
-* `TauCeti.HeegaardRegionSystem.isMaslovGradingMod_stabilize_iff`,
-  `TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`: the Maslov gradings of the
+* {forward}`TauCeti.HeegaardRegionSystem.infinityToPlus_infinityHomologyStabilizeEquiv`: the
+  identifications of $`HF^\infty` and $`HF^+` commute with $`HF^\infty \to HF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.isMaslovGradingMod_stabilize_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.isMaslovGrading_stabilize_iff`: the Maslov gradings of the
   stabilized diagram.
-* `TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_hatGrading`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_minusGradedPiece`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_infinityGradedPiece`,
-  `TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizePlusChainEquiv`: the identifications have
-  degree zero.
+* {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_hatGrading`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_minusGradedPiece`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizeChainEquiv_infinityGradedPiece`,
+  {forward}`TauCeti.HeegaardRegionSystem.isHomogeneous_stabilizePlusChainEquiv`: the identifications
+  have degree zero.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §10, Theorems 10.1 and 10.2
-  (stabilization invariance of `HF⁻`, `HF^∞` and `HF⁺`).
+  (stabilization invariance of $`HF^-`, $`HF^\infty` and $`HF^+`).
 -/
 
 public section
@@ -105,8 +112,8 @@ section Coefficient
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) {χ : Region → ℤ}
 
-/-- The domains counted by the minus differential of the stabilized diagram from `x ∪ {x₀}` to
-`y ∪ {x₀}` are those of the original diagram from `x` to `y`. -/
+/-- The domains counted by the minus differential of the stabilized diagram from $`x \cup \{x_0\}`
+to $`y \cup \{x_0\}` are those of the original diagram from {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem minusDomains_stabilize (x y : H.Generator) :
     (H.stabilize r₀).minusDomains (stabilizeEuler χ r₀) (H.stabilizeGenerator r₀ x)
@@ -130,8 +137,8 @@ section Chain
 
 variable (r₀ : Region)
 
-/-- The identification of `CF^∞` carries the chains with polynomial coefficients, `CF⁻`, onto
-those of the stabilized diagram. -/
+/-- The identification of $`CF^\infty` carries the chains with polynomial coefficients, $`CF^-`,
+onto those of the stabilized diagram. -/
 theorem map_minusLattice_stabilizeChainEquiv :
     (H.minusLattice (ZMod 2)).map
         ((H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).restrictScalars (ZMod 2)[X]).toLinearMap =
@@ -141,8 +148,8 @@ theorem map_minusLattice_stabilizeChainEquiv :
   rw [← (H.stabilizeGeneratorEquiv r₀).forall_congr_right]
   simp
 
-/-- The identification of the chain group of `CF⁺ = CF^∞ ⧸ CF⁻` of the original diagram with that
-of the stabilized diagram, induced by that of `CF^∞`. -/
+/-- The identification of the chain group of $`CF^+ = CF^\infty / CF^-` of the original diagram with
+that of the stabilized diagram, induced by that of $`CF^\infty`. -/
 noncomputable def stabilizePlusChainEquiv :
     ((H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) ≃ₗ[(ZMod 2)[X]]
       ((H.stabilize r₀).Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ (H.stabilize r₀).minusLattice (ZMod 2) :=
@@ -150,7 +157,8 @@ noncomputable def stabilizePlusChainEquiv :
     ((H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).restrictScalars (ZMod 2)[X])
     (H.map_minusLattice_stabilizeChainEquiv r₀)
 
-/-- The identification of `CF⁺` sends the class of a chain of `CF^∞` to the class of its image. -/
+/-- The identification of $`CF^+` sends the class of a chain of $`CF^\infty` to the class of its
+image. -/
 @[simp]
 theorem stabilizePlusChainEquiv_mk (c : H.Generator →₀ (ZMod 2)[T;T⁻¹]) :
     H.stabilizePlusChainEquiv r₀ (Submodule.Quotient.mk c) =
@@ -167,8 +175,8 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
   {χ : Region → ℤ}
 
 /-- Stabilization does not change the minus complex: under
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients `(ZMod 2)[X]` the minus
-differential of the stabilized diagram is that of the original diagram. -/
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[X]` the
+minus differential of the stabilized diagram is that of the original diagram. -/
 theorem minusDifferential_comp_stabilizeChainEquiv :
     (H.stabilize r₀).minusDifferential (stabilizeEuler χ r₀) ∘ₗ
         (H.stabilizeChainEquiv (ZMod 2)[X] r₀).toLinearMap =
@@ -178,8 +186,8 @@ theorem minusDifferential_comp_stabilizeChainEquiv :
   simp
 
 /-- Stabilization does not change the infinity complex: under
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients `(ZMod 2)[T;T⁻¹]` the
-infinity differential of the stabilized diagram is that of the original diagram. -/
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[T;T⁻¹]`
+the infinity differential of the stabilized diagram is that of the original diagram. -/
 theorem infinityDifferential_comp_stabilizeChainEquiv :
     (H.stabilize r₀).infinityDifferential (stabilizeEuler χ r₀) ∘ₗ
         (H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).toLinearMap =
@@ -189,7 +197,7 @@ theorem infinityDifferential_comp_stabilizeChainEquiv :
   simp
 
 /-- Stabilization does not change the plus complex: under
-`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv` the plus differential of the stabilized
+{name}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv` the plus differential of the stabilized
 diagram is that of the original diagram. -/
 theorem plusDifferential_comp_stabilizePlusChainEquiv :
     (H.stabilize r₀).plusDifferential (stabilizeEuler χ r₀) ∘ₗ
@@ -210,10 +218,10 @@ theorem minusDifferential_stabilize_comp_self_eq_zero
     (H.minusDifferential χ)).mpr (H.minusDifferential_comp_stabilizeChainEquiv r₀)]
   exact (H.stabilizeChainEquiv (ZMod 2)[X] r₀).conjRingEquiv_apply_comp_self hd
 
-/-- **Stabilization does not change `HF⁻`**: the identification of chain groups
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients `(ZMod 2)[X]` induces an
-isomorphism of
-`(ZMod 2)[X]`-modules `HF⁻(D) ≅ HF⁻(D')` for the stabilized diagram `D'`. -/
+/-- *Stabilization does not change $`HF^-`*: the identification of chain groups
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[X]`
+induces an isomorphism of {lean}`(ZMod 2)[X]`-modules $`HF^-(D) \cong HF^-(D')` for the stabilized
+diagram $`D'`. -/
 noncomputable def minusHomologyStabilizeEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.minusHomology χ hd ≃ₗ[(ZMod 2)[X]]
@@ -222,8 +230,8 @@ noncomputable def minusHomologyStabilizeEquiv
   (H.stabilizeChainEquiv (ZMod 2)[X] r₀).homologyEquiv hd _
     (H.minusDifferential_comp_stabilizeChainEquiv r₀).symm
 
-/-- `TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv` is the map induced on homology by
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv` is the map induced on homology
+by {name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
 theorem minusHomologyStabilizeEquiv_def
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.minusHomologyStabilizeEquiv r₀ hd =
@@ -232,8 +240,9 @@ theorem minusHomologyStabilizeEquiv_def
         (H.minusDifferential_comp_stabilizeChainEquiv r₀).symm :=
   (rfl)
 
-/-- `TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv` sends the class of a cycle `z` to
-the class of its image `TauCeti.HeegaardRegionSystem.stabilizeChainEquiv (ZMod 2)[X] r₀ z`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.minusHomologyStabilizeEquiv` sends the class of a cycle
+{lean}`z` to the class of its image {name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with
+coefficients {lean}`(ZMod 2)[X]` at {lean}`r₀`, applied to {lean}`z`. -/
 @[simp]
 theorem minusHomologyStabilizeEquiv_mk (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
     (z : LinearMap.ker (H.minusDifferential χ)) :
@@ -243,8 +252,8 @@ theorem minusHomologyStabilizeEquiv_mk (hd : H.minusDifferential χ ∘ₗ H.min
           (H.minusDifferential_comp_stabilizeChainEquiv r₀).symm z.property⟩ :=
   LinearEquiv.homologyEquiv_mk _ _ _ _ z
 
-/-- The identification of `CF^∞`, as a `(ZMod 2)[X]`-linear map, intertwines the infinity
-differentials. -/
+/-- The identification of $`CF^\infty`, as a {lean}`(ZMod 2)[X]`-linear map, intertwines the
+infinity differentials. -/
 theorem restrictScalars_infinityDifferential_comp_stabilizeChainEquiv :
     ((H.stabilize r₀).infinityDifferential (stabilizeEuler χ r₀)).restrictScalars (ZMod 2)[X] ∘ₗ
         ((H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).restrictScalars (ZMod 2)[X]).toLinearMap =
@@ -252,10 +261,10 @@ theorem restrictScalars_infinityDifferential_comp_stabilizeChainEquiv :
         (H.infinityDifferential χ).restrictScalars (ZMod 2)[X] :=
   LinearMap.ext fun c => congr($(H.infinityDifferential_comp_stabilizeChainEquiv r₀) c)
 
-/-- **Stabilization does not change `HF^∞`**: the identification of chain groups
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients `(ZMod 2)[T;T⁻¹]` induces an
-isomorphism of
-`(ZMod 2)[X]`-modules `HF^∞(D) ≅ HF^∞(D')` for the stabilized diagram `D'`. -/
+/-- *Stabilization does not change $`HF^\infty`*: the identification of chain groups
+{name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with coefficients {lean}`(ZMod 2)[T;T⁻¹]`
+induces an isomorphism of {lean}`(ZMod 2)[X]`-modules $`HF^\infty(D) \cong HF^\infty(D')` for the
+stabilized diagram $`D'`. -/
 noncomputable def infinityHomologyStabilizeEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.infinityHomology χ hd ≃ₗ[(ZMod 2)[X]]
@@ -264,8 +273,8 @@ noncomputable def infinityHomologyStabilizeEquiv
   ((H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).restrictScalars (ZMod 2)[X]).homologyEquiv _ _
     (H.restrictScalars_infinityDifferential_comp_stabilizeChainEquiv r₀).symm
 
-/-- `TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv` is the map induced on homology
-by `TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv` is the map induced on
+homology by {name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv`. -/
 theorem infinityHomologyStabilizeEquiv_def
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.infinityHomologyStabilizeEquiv r₀ hd =
@@ -276,9 +285,9 @@ theorem infinityHomologyStabilizeEquiv_def
         (H.restrictScalars_infinityDifferential_comp_stabilizeChainEquiv r₀).symm :=
   (rfl)
 
-/-- `TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv` sends the class of a cycle `z`
-to the class of its image
-`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀ z`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.infinityHomologyStabilizeEquiv` sends the class of a cycle
+{lean}`z` to the class of its image {name}`TauCeti.HeegaardRegionSystem.stabilizeChainEquiv` with
+coefficients {lean}`(ZMod 2)[T;T⁻¹]` at {lean}`r₀`, applied to {lean}`z`. -/
 @[simp]
 theorem infinityHomologyStabilizeEquiv_mk
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
@@ -291,9 +300,9 @@ theorem infinityHomologyStabilizeEquiv_mk
           z.property⟩ :=
   LinearEquiv.homologyEquiv_mk _ _ _ _ z
 
-/-- **Stabilization does not change `HF⁺`**: the identification of chain groups
-`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv` induces an isomorphism of
-`(ZMod 2)[X]`-modules `HF⁺(D) ≅ HF⁺(D')` for the stabilized diagram `D'`. -/
+/-- *Stabilization does not change $`HF^+`*: the identification of chain groups
+{name}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv` induces an isomorphism of
+{lean}`(ZMod 2)[X]`-modules $`HF^+(D) \cong HF^+(D')` for the stabilized diagram $`D'`. -/
 noncomputable def plusHomologyStabilizeEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.plusHomology χ hd ≃ₗ[(ZMod 2)[X]]
@@ -302,8 +311,8 @@ noncomputable def plusHomologyStabilizeEquiv
   (H.stabilizePlusChainEquiv r₀).homologyEquiv _ _
     (H.plusDifferential_comp_stabilizePlusChainEquiv r₀).symm
 
-/-- `TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv` is the map induced on homology by
-`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv` is the map induced on homology
+by {name}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv`. -/
 theorem plusHomologyStabilizeEquiv_def
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.plusHomologyStabilizeEquiv r₀ hd =
@@ -312,8 +321,9 @@ theorem plusHomologyStabilizeEquiv_def
         (H.plusDifferential_comp_stabilizePlusChainEquiv r₀).symm :=
   (rfl)
 
-/-- `TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv` sends the class of a cycle `z` to
-the class of its image `TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv r₀ z`. -/
+/-- {name}`TauCeti.HeegaardRegionSystem.plusHomologyStabilizeEquiv` sends the class of a cycle
+{lean}`z` to the class of its image
+{forward_lean}`TauCeti.HeegaardRegionSystem.stabilizePlusChainEquiv r₀ z`. -/
 @[simp]
 theorem plusHomologyStabilizeEquiv_mk (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0)
     (z : LinearMap.ker (H.plusDifferential χ)) :
@@ -323,7 +333,8 @@ theorem plusHomologyStabilizeEquiv_mk (hd : H.minusDifferential χ ∘ₗ H.minu
           (H.plusDifferential_comp_stabilizePlusChainEquiv r₀).symm z.property⟩ :=
   LinearEquiv.homologyEquiv_mk _ _ _ _ z
 
-/-- **The identifications of `HF^∞` and `HF⁺` by stabilization commute with `HF^∞ → HF⁺`.** -/
+/-- *The identifications of $`HF^\infty` and $`HF^+` by stabilization commute with
+$`HF^\infty \to HF^+`.* -/
 @[simp]
 theorem infinityToPlus_infinityHomologyStabilizeEquiv
     (hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) (b : H.infinityHomology χ hd) :
@@ -335,8 +346,8 @@ theorem infinityToPlus_infinityHomologyStabilizeEquiv
     plusHomologyStabilizeEquiv_mk]
   simp only [stabilizePlusChainEquiv_mk]
 
-/-- A class of `HF⁺` lies in the image of `HF^∞` exactly when its image under the identification
-by stabilization lies in the image of `HF^∞` of the stabilized diagram. -/
+/-- A class of $`HF^+` lies in the image of $`HF^\infty` exactly when its image under the
+identification by stabilization lies in the image of $`HF^\infty` of the stabilized diagram. -/
 @[simp]
 theorem plusHomologyStabilizeEquiv_mem_range_infinityToPlus_iff
     {hd : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0} {y : H.plusHomology χ hd} :
@@ -360,9 +371,10 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
 
 variable {H}
 
-/-- **The Maslov gradings modulo `Λ` of the stabilized diagram.** A grading `gr'` of the generators
-of the stabilized diagram is a Maslov grading modulo `Λ` exactly when `x ↦ gr'(x ∪ {x₀})` is a
-Maslov grading modulo `Λ` of the original diagram. -/
+/-- *The Maslov gradings modulo {lean}`Λ` of the stabilized diagram.* A grading {lean}`gr'` of the
+generators of the stabilized diagram is a Maslov grading modulo {lean}`Λ` exactly when
+$`x \mapsto \operatorname{gr}'(x \cup \{x_0\})` is a Maslov grading modulo {lean}`Λ` of the original
+diagram. -/
 theorem isMaslovGradingMod_stabilize_iff {gr' : (H.stabilize r₀).Generator → ℚ} :
     (H.stabilize r₀).IsMaslovGradingMod Λ (stabilizeEuler χ r₀) gr' ↔
       H.IsMaslovGradingMod Λ χ fun x => gr' (H.stabilizeGenerator r₀ x) := by
@@ -374,30 +386,31 @@ theorem isMaslovGradingMod_stabilize_iff {gr' : (H.stabilize r₀).Generator →
     rw [maslovIndex_stabilize, stabilize_basepoint]
     exact h.coe_sub_eq (H.isDomainBetween_stabilize_iff.mp hD)
 
-/-- **The Maslov gradings of the stabilized diagram.** A grading `gr'` of the generators of the
-stabilized diagram is a Maslov grading exactly when `x ↦ gr'(x ∪ {x₀})` is a Maslov grading of the
-original diagram. -/
+/-- *The Maslov gradings of the stabilized diagram.* A grading {lean}`gr'` of the generators of the
+stabilized diagram is a Maslov grading exactly when $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`
+is a Maslov grading of the original diagram. -/
 theorem isMaslovGrading_stabilize_iff {gr' : (H.stabilize r₀).Generator → ℚ} :
     (H.stabilize r₀).IsMaslovGrading (stabilizeEuler χ r₀) gr' ↔
       H.IsMaslovGrading χ fun x => gr' (H.stabilizeGenerator r₀ x) := by
   simp only [← isMaslovGradingMod_bot_iff, isMaslovGradingMod_stabilize_iff]
 
-/-- **Maslov gradings modulo `Λ` after stabilization.** If `gr` is a Maslov grading modulo `Λ` of a
-diagram, then `x ∪ {x₀} ↦ gr(x)` is a Maslov grading modulo `Λ` of the stabilized diagram. -/
+/-- *Maslov gradings modulo {lean}`Λ` after stabilization.* If {lean}`gr` is a Maslov grading modulo
+{lean}`Λ` of a diagram, then $`x \cup \{x_0\} \mapsto \operatorname{gr}(x)` is a Maslov grading
+modulo {lean}`Λ` of the stabilized diagram. -/
 theorem IsMaslovGradingMod.stabilize {gr : H.Generator → ℚ} (h : H.IsMaslovGradingMod Λ χ gr) :
     (H.stabilize r₀).IsMaslovGradingMod Λ (stabilizeEuler χ r₀)
       (gr ∘ (H.stabilizeGeneratorEquiv r₀).symm) :=
   (isMaslovGradingMod_stabilize_iff r₀).mpr (by simpa [← stabilizeGeneratorEquiv_apply] using h)
 
-/-- **Maslov gradings after stabilization.** If `gr` is a Maslov grading of a diagram, then
-`x ∪ {x₀} ↦ gr(x)` is a Maslov grading of the stabilized diagram. -/
+/-- *Maslov gradings after stabilization.* If {lean}`gr` is a Maslov grading of a diagram, then
+$`x \cup \{x_0\} \mapsto \operatorname{gr}(x)` is a Maslov grading of the stabilized diagram. -/
 theorem IsMaslovGrading.stabilize {gr : H.Generator → ℚ} (h : H.IsMaslovGrading χ gr) :
     (H.stabilize r₀).IsMaslovGrading (stabilizeEuler χ r₀)
       (gr ∘ (H.stabilizeGeneratorEquiv r₀).symm) :=
   isMaslovGradingMod_bot_iff.mp ((h.isMaslovGradingMod ⊥).stabilize r₀)
 
-/-- The stabilized diagram carries a Maslov grading modulo `Λ` exactly when the original diagram
-does. -/
+/-- The stabilized diagram carries a Maslov grading modulo {lean}`Λ` exactly when the original
+diagram does. -/
 theorem exists_isMaslovGradingMod_stabilize_iff :
     (∃ gr', (H.stabilize r₀).IsMaslovGradingMod Λ (stabilizeEuler χ r₀) gr') ↔
       ∃ gr, H.IsMaslovGradingMod Λ χ gr :=
@@ -418,8 +431,8 @@ section ChainGrading
 
 variable (r₀ : Region) (gr' : (H.stabilize r₀).Generator → ℚ)
 
-/-- **The identification of the hat chain groups has degree zero**, when the original generators
-are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of the hat chain groups has degree zero*, when the original generators
+are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_stabilizeChainEquiv_hatGrading :
     LinearMap.IsHomogeneous (H.stabilizeChainEquiv (ZMod 2) r₀).toLinearMap
       (H.hatGrading (ZMod 2) fun x => gr' (H.stabilizeGenerator r₀ x)).piece
@@ -432,8 +445,8 @@ theorem isHomogeneous_stabilizeChainEquiv_hatGrading :
   rw [LinearEquiv.coe_toLinearMap, stabilizeChainEquiv_apply_stabilizeGenerator] at hg
   exact hc x hg
 
-/-- **The identification of the chain groups of `CF⁻` has degree zero**, when the original
-generators are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of the chain groups of $`CF^-` has degree zero*, when the original
+generators are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_stabilizeChainEquiv_minusGradedPiece :
     LinearMap.IsHomogeneous (H.stabilizeChainEquiv (ZMod 2)[X] r₀).toLinearMap
       (H.minusGradedPiece (ZMod 2) fun x => gr' (H.stabilizeGenerator r₀ x))
@@ -446,8 +459,8 @@ theorem isHomogeneous_stabilizeChainEquiv_minusGradedPiece :
   rw [LinearEquiv.coe_toLinearMap, stabilizeChainEquiv_apply_stabilizeGenerator] at hk
   exact hc x k hk
 
-/-- **The identification of the chain groups of `CF^∞` has degree zero**, when the original
-generators are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of the chain groups of $`CF^\infty` has degree zero*, when the original
+generators are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_stabilizeChainEquiv_infinityGradedPiece :
     LinearMap.IsHomogeneous (H.stabilizeChainEquiv (ZMod 2)[T;T⁻¹] r₀).toLinearMap
       (H.infinityGradedPiece (ZMod 2) fun x => gr' (H.stabilizeGenerator r₀ x))
@@ -460,8 +473,8 @@ theorem isHomogeneous_stabilizeChainEquiv_infinityGradedPiece :
   rw [LinearEquiv.coe_toLinearMap, stabilizeChainEquiv_apply_stabilizeGenerator] at hk
   exact hc x k hk
 
-/-- **The identification of the chain groups of `CF⁺` has degree zero**, when the original
-generators are graded by `x ↦ gr'(x ∪ {x₀})`. -/
+/-- *The identification of the chain groups of $`CF^+` has degree zero*, when the original
+generators are graded by $`x \mapsto \operatorname{gr}'(x \cup \{x_0\})`. -/
 theorem isHomogeneous_stabilizePlusChainEquiv :
     LinearMap.IsHomogeneous (H.stabilizePlusChainEquiv r₀).toLinearMap
       (H.plusGrading (ZMod 2) fun x => gr' (H.stabilizeGenerator r₀ x)).piece

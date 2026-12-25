@@ -9,77 +9,87 @@ public import TauCeti.LowDimTopology.Heegaard.MapRegion
 public import TauCeti.LowDimTopology.Heegaard.MaslovIndex
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The components of `Σ - β` in a Heegaard diagram
+# The components of $`\Sigma - \beta` in a Heegaard diagram
 
-In a balanced multipointed Heegaard diagram `(Σ, α, β, z₁, …, z_b)` of a closed `3`-manifold,
-each component of `Σ - β`, like each component of `Σ - α`, contains exactly one basepoint:
-compressing `Σ` along the `β`-curves gives `b` spheres, one around each basepoint. This file
-develops the components of `Σ - β` on the incidence data `TauCeti.HeegaardRegionSystem` and
-computes the Maslov index `TauCeti.HeegaardRegionSystem.maslovIndex` of their domains, exactly as
-`TauCeti.LowDimTopology.Heegaard.AlphaComponent` does for the components of `Σ - α` with the roles
-of the two families of curves exchanged. The domains of the components of `Σ - α` and of `Σ - β`
-around a common basepoint differ by a periodic domain, the class of the sphere of an `S¹ × S²`
-summand (`TauCeti.LowDimTopology.Heegaard.PointStabilization`).
+In a balanced multipointed Heegaard diagram $`(\Sigma, \alpha, \beta, z_1, \ldots, z_b)` of a closed
+$`3`-manifold, each component of $`\Sigma - \beta`, like each component of $`\Sigma - \alpha`,
+contains exactly one basepoint: compressing $`\Sigma` along the $`\beta`-curves gives $`b` spheres,
+one around each basepoint. This file develops the components of $`\Sigma - \beta` on the incidence
+data {name}`TauCeti.HeegaardRegionSystem` and computes the Maslov index
+{name}`TauCeti.HeegaardRegionSystem.maslovIndex` of their domains, exactly as
+{module -checked}`TauCeti.LowDimTopology.Heegaard.AlphaComponent` does for the components of
+$`\Sigma - \alpha` with the roles of the two families of curves exchanged. The domains of the
+components of $`\Sigma - \alpha` and of $`\Sigma - \beta` around a common basepoint differ by a
+periodic domain, the class of the sphere of an $`S^1 \times S^2` summand
+({module -checked}`TauCeti.LowDimTopology.Heegaard.PointStabilization`).
 
-Two regions lie in the same component (`TauCeti.HeegaardRegionSystem.SameBetaComponent`) when
-they are joined by a chain of regions, consecutive ones on the two sides of an `α`-arc. The domain
-`B(r₀)` of the component of a region `r₀` (`TauCeti.HeegaardRegionSystem.betaComponentDomain`) has
-no `α`-boundary, and its `β`-boundary is a combination of whole `β`-curves, since the regions on
-one side of a `β`-curve all lie in the same component. So `B(r₀)` is a domain from every generator
-to itself (`TauCeti.HeegaardRegionSystem.isDomainBetween_betaComponentDomain`). Its Maslov index is
+Two regions lie in the same component ({forward}`TauCeti.HeegaardRegionSystem.SameBetaComponent`)
+when they are joined by a chain of regions, consecutive ones on the two sides of an $`\alpha`-arc.
+The domain $`B(r_0)` of the component of a region $`r_0`
+({forward}`TauCeti.HeegaardRegionSystem.betaComponentDomain`) has no $`\alpha`-boundary, and its
+$`\beta`-boundary is a combination of whole $`\beta`-curves, since the regions on one side of a
+$`\beta`-curve all lie in the same component. So $`B(r_0)` is a domain from every generator to
+itself ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_betaComponentDomain`). Its Maslov
+index is
 
-`μ(B(r₀)) = χ(C) + k(C)`
+$`\mu(B(r_0)) = \chi(C) + k(C)`
 
-(`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain`), where `χ(C)` is the Euler
-characteristic of the component `C` of `Σ` cut along the `β`-curves, assembled from its regions
-and its `α`-arcs (`TauCeti.HeegaardRegionSystem.betaComponentEuler`), and `k(C)` is the number of
-its boundary circles, a `β`-curve giving two boundary circles when the component lies on both of
-its sides (`TauCeti.HeegaardRegionSystem.betaComponentBoundaryCount`). The point measure of
-`B(r₀)` at every generator is `k(C) / 2`: the generator has one point on each `β`-curve, and that
-point sees two of its four corners in `C` for each side of the curve lying in `C`. When `C` is a
-sphere with holes, `μ(B(r₀)) = 2`
-(`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain_eq_two`).
+({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain`), where $`\chi(C)` is the
+Euler characteristic of the component $`C` of $`\Sigma` cut along the $`\beta`-curves, assembled
+from its regions and its $`\alpha`-arcs
+({forward}`TauCeti.HeegaardRegionSystem.betaComponentEuler`), and $`k(C)` is the number of its
+boundary circles, a $`\beta`-curve giving two boundary circles when the component lies on both of
+its sides ({forward}`TauCeti.HeegaardRegionSystem.betaComponentBoundaryCount`). The point measure of
+$`B(r_0)` at every generator is $`k(C) / 2`: the generator has one point on each $`\beta`-curve, and
+that point sees two of its four corners in $`C` for each side of the curve lying in $`C`. When $`C`
+is a sphere with holes, $`\mu(B(r_0)) = 2`
+({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain_eq_two`).
 
-When every region lies in the component of exactly one basepoint, the whole surface is the sum
-of the domains `B(zᵢ)` (`TauCeti.HeegaardRegionSystem.sum_betaComponentDomain_basepoint`).
+When every region lies in the component of exactly one basepoint, the whole surface is the sum of
+the domains $`B(z_i)` ({forward}`TauCeti.HeegaardRegionSystem.sum_betaComponentDomain_basepoint`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.SameBetaComponent`: two regions lie in the same component of
-  `Σ - β`.
-* `TauCeti.HeegaardRegionSystem.betaComponentDomain`: the domain of the component of `Σ - β`
-  containing a region.
-* `TauCeti.HeegaardRegionSystem.betaComponentEuler`: the Euler characteristic of that component
-  of `Σ` cut along the `β`-curves.
-* `TauCeti.HeegaardRegionSystem.betaComponentBoundaryCount`: its number of boundary circles.
+* {forward}`TauCeti.HeegaardRegionSystem.SameBetaComponent`: two regions lie in the same component
+  of $`\Sigma - \beta`.
+* {forward}`TauCeti.HeegaardRegionSystem.betaComponentDomain`: the domain of the component of
+  $`\Sigma - \beta` containing a region.
+* {forward}`TauCeti.HeegaardRegionSystem.betaComponentEuler`: the Euler characteristic of that
+  component of $`\Sigma` cut along the $`\beta`-curves.
+* {forward}`TauCeti.HeegaardRegionSystem.betaComponentBoundaryCount`: its number of boundary
+  circles.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`: when every component of
-  `Σ - β` contains a basepoint, a domain with no `α`-boundary and multiplicity zero at the
-  basepoints vanishes.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_betaComponentDomain`: the domain of a component
-  of `Σ - β` connects every generator to itself.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain`: its Maslov index is
-  `χ(C) + k(C)`, and `TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain_eq_two`: it is
-  two when `C` is a sphere with holes.
-* `TauCeti.HeegaardRegionSystem.sum_betaComponentDomain_basepoint`: in a balanced diagram the
-  domains of the components of the basepoints add up to the whole surface.
+* {forward}`TauCeti.HeegaardRegionSystem.eq_zero_of_alphaBoundary_eq_zero`: when every component of
+  $`\Sigma - \beta` contains a basepoint, a domain with no $`\alpha`-boundary and multiplicity zero
+  at the basepoints vanishes.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_betaComponentDomain`: the domain of a
+  component of $`\Sigma - \beta` connects every generator to itself.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain`: its Maslov index is
+  $`\chi(C) + k(C)`, and
+  {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_betaComponentDomain_eq_two`: it is two when
+  $`C` is a sphere with holes.
+* {forward}`TauCeti.HeegaardRegionSystem.sum_betaComponentDomain_basepoint`: in a balanced diagram
+  the domains of the components of the basepoints add up to the whole surface.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3 (multipointed Heegaard diagrams).
 * P. Ozsváth, A. Stipsicz and Z. Szabó, *Combinatorial Heegaard Floer homology and nice Heegaard
-  diagrams*, Adv. Math. **231** (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §2
-  (balanced multipointed diagrams, in which each component of `Σ - α` and of `Σ - β` contains
-  exactly one basepoint).
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+  diagrams*, Adv. Math. *231* (2012), [arXiv:0912.0830](https://arxiv.org/abs/0912.0830), §2
+  (balanced multipointed diagrams, in which each component of $`\Sigma - \alpha` and of
+  $`\Sigma - \beta` contains exactly one basepoint).
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), [arXiv:math/0502404](https://arxiv.org/abs/math/0502404), §4, for the index formula
-  `μ(D) = e(D) + n_x(D) + n_y(D)`.
+  $`\mu(D) = e(D) + n_x(D) + n_y(D)`.
 -/
 
 public section
@@ -97,22 +107,22 @@ open Finset
 
 section BetaComponent
 
-/-- Two regions lie in the same component of `Σ - β`: they are joined by a chain of regions,
-consecutive ones on the two sides of an `α`-arc. -/
+/-- Two regions lie in the same component of $`\Sigma - \beta`: they are joined by a chain of
+regions, consecutive ones on the two sides of an $`\alpha`-arc. -/
 def SameBetaComponent (r r' : Region) : Prop :=
   Relation.EqvGen (fun a b => ∃ p, H.alphaLeft p = a ∧ H.alphaRight p = b) r r'
 
 variable {H}
 
-/-- Two regions lie in the same component of `Σ - β` when they are related by the equivalence
-relation generated by the two sides of the `α`-arcs. -/
+/-- Two regions lie in the same component of $`\Sigma - \beta` when they are related by the
+equivalence relation generated by the two sides of the $`\alpha`-arcs. -/
 theorem sameBetaComponent_iff {r r' : Region} :
     H.SameBetaComponent r r' ↔
       Relation.EqvGen (fun a b => ∃ p, H.alphaLeft p = a ∧ H.alphaRight p = b) r r' :=
   Iff.rfl
 
 /-- Moving the basepoints, along the identity relabelling of the regions, does not change the
-components of `Σ - β`. -/
+components of $`\Sigma - \beta`. -/
 @[simp]
 theorem sameBetaComponent_mapRegion_id_iff {Basepoint' : Type*} (b : Basepoint' → Region)
     {r r' : Region} :
@@ -120,15 +130,15 @@ theorem sameBetaComponent_mapRegion_id_iff {Basepoint' : Type*} (b : Basepoint' 
       H.SameBetaComponent r r' := by
   simp only [sameBetaComponent_iff, Function.id_comp]
 
-/-- Replacing the basepoints does not change the components of `Σ - β`. -/
+/-- Replacing the basepoints does not change the components of $`\Sigma - \beta`. -/
 @[simp]
 theorem sameBetaComponent_withBasepoints_iff {B : Type*} (b : B → Region) {r r' : Region} :
     (H.withBasepoints b).SameBetaComponent r r' ↔ H.SameBetaComponent r r' :=
   Iff.rfl
 
-/-- **Elimination principle for components of `Σ - β`.** A function of the regions taking the same
-value on the two sides of every `α`-arc takes the same value on two regions of a common
-component. -/
+/-- *Elimination principle for components of $`\Sigma - \beta`.* A function of the regions taking
+the same value on the two sides of every {lean}`α`-arc takes the same value on two regions of a
+common component. -/
 theorem SameBetaComponent.apply_eq {α : Sort*} {f : Region → α}
     (hf : ∀ p, f (H.alphaLeft p) = f (H.alphaRight p)) {r r' : Region}
     (h : H.SameBetaComponent r r') : f r = f r' :=
@@ -148,9 +158,9 @@ theorem SameBetaComponent.trans {r r' r'' : Region} (h : H.SameBetaComponent r r
     (h' : H.SameBetaComponent r' r'') : H.SameBetaComponent r r'' :=
   Relation.EqvGen.trans r r' r'' h h'
 
-/-- **Transport of components of `Σ - β`.** A map of regions into another region system `H'`
-sending the two sides of every `α`-arc of `H` into a common component of `Σ - β` of `H'` sends
-two regions of a common component into a common component. -/
+/-- *Transport of components of $`\Sigma - \beta`.* A map of regions into another region system
+{lean}`H'` sending the two sides of every $`\alpha`-arc of {lean}`H` into a common component of
+$`\Sigma - \beta` of {lean}`H'` sends two regions of a common component into a common component. -/
 theorem SameBetaComponent.map {n' : ℕ} {Point' Region' Basepoint' : Type*}
     {H' : HeegaardRegionSystem n' Point' Region' Basepoint'} {f : Region → Region'}
     (hf : ∀ p, H'.SameBetaComponent (f (H.alphaLeft p)) (f (H.alphaRight p))) {r r' : Region}
@@ -164,9 +174,9 @@ theorem SameBetaComponent.map {n' : ℕ} {Point' Region' Basepoint' : Type*}
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
 
-/-- **A domain without `α`-boundary vanishes.** When every component of `Σ - β` contains a
-basepoint, a domain with no `α`-boundary and multiplicity zero at the basepoints is zero: it is
-constant on each component of `Σ - β`. -/
+/-- *A domain without $`\alpha`-boundary vanishes.* When every component of $`\Sigma - \beta`
+contains a basepoint, a domain with no $`\alpha`-boundary and multiplicity zero at the basepoints is
+zero: it is constant on each component of $`\Sigma - \beta`. -/
 theorem eq_zero_of_alphaBoundary_eq_zero
     (hcover : ∀ r, ∃ z, H.SameBetaComponent r (H.basepoint z)) {D : Region → ℤ}
     (hz : ∀ z, D (H.basepoint z) = 0) (hD : H.alphaBoundary D = 0) : D = 0 := by
@@ -177,13 +187,13 @@ theorem eq_zero_of_alphaBoundary_eq_zero
 
 variable (H)
 
-/-- The two sides of an `α`-arc lie in the same component of `Σ - β`. -/
+/-- The two sides of an $`\alpha`-arc lie in the same component of $`\Sigma - \beta`. -/
 theorem sameBetaComponent_alphaLeft_alphaRight (p : Point) :
     H.SameBetaComponent (H.alphaLeft p) (H.alphaRight p) :=
   Relation.EqvGen.rel _ _ ⟨p, rfl, rfl⟩
 
-/-- The regions to the left of consecutive `β`-arcs lie in the same component of `Σ - β`: they
-are the two sides of the `α`-arc through the point separating them. -/
+/-- The regions to the left of consecutive $`\beta`-arcs lie in the same component of
+$`\Sigma - \beta`: they are the two sides of the $`\alpha`-arc through the point separating them. -/
 theorem sameBetaComponent_betaLeft_betaNext_symm (q : Point) :
     H.SameBetaComponent (H.betaLeft q) (H.betaLeft (H.betaNext.symm q)) := by
   rcases isCrossingCompatible_iff.1 (H.crossingCompatible q) with ⟨h₁, h₂, -, -⟩ | ⟨-, -, h₃, h₄⟩
@@ -192,7 +202,8 @@ theorem sameBetaComponent_betaLeft_betaNext_symm (q : Point) :
   · rw [← h₃, ← h₄]
     exact (H.sameBetaComponent_alphaLeft_alphaRight q).symm
 
-/-- The regions to the right of consecutive `β`-arcs lie in the same component of `Σ - β`. -/
+/-- The regions to the right of consecutive $`\beta`-arcs lie in the same component of
+$`\Sigma - \beta`. -/
 theorem sameBetaComponent_betaRight_betaNext_symm (q : Point) :
     H.SameBetaComponent (H.betaRight q) (H.betaRight (H.betaNext.symm q)) := by
   rcases isCrossingCompatible_iff.1 (H.crossingCompatible q) with ⟨-, -, h₃, h₄⟩ | ⟨h₁, h₂, -, -⟩
@@ -201,8 +212,8 @@ theorem sameBetaComponent_betaRight_betaNext_symm (q : Point) :
   · rw [← h₁, ← h₂]
     exact (H.sameBetaComponent_alphaLeft_alphaRight _).symm
 
-/-- The domain `B(r₀)` of the component of `Σ - β` containing the region `r₀`: multiplicity one
-on the regions of that component and zero elsewhere. -/
+/-- The domain $`B(r_0)` of the component of $`\Sigma - \beta` containing the region {lean}`r₀`:
+multiplicity one on the regions of that component and zero elsewhere. -/
 noncomputable def betaComponentDomain (r₀ : Region) : Region → ℤ :=
   {r | H.SameBetaComponent r r₀}.indicator 1
 
@@ -240,7 +251,7 @@ theorem betaComponentDomain_congr (h : H.SameBetaComponent r₀ r₁) :
       betaComponentDomain_of_not_sameBetaComponent fun hr' => hr (hr'.trans h.symm)]
 
 /-- Moving the basepoints, along the identity relabelling of the regions, does not change the
-domains of the components of `Σ - β`. -/
+domains of the components of $`\Sigma - \beta`. -/
 @[simp]
 theorem betaComponentDomain_mapRegion_id {Basepoint' : Type*} (b : Basepoint' → Region)
     (r₀ : Region) :
@@ -248,7 +259,7 @@ theorem betaComponentDomain_mapRegion_id {Basepoint' : Type*} (b : Basepoint' �
       H.betaComponentDomain r₀ := by
   simp only [betaComponentDomain, sameBetaComponent_mapRegion_id_iff]
 
-/-- Replacing the basepoints does not change the domains of the components of `Σ - β`. -/
+/-- Replacing the basepoints does not change the domains of the components of $`\Sigma - \beta`. -/
 @[simp]
 theorem betaComponentDomain_withBasepoints {B : Type*} (b : B → Region) (r₀ : Region) :
     (H.withBasepoints b).betaComponentDomain r₀ = H.betaComponentDomain r₀ :=
@@ -256,7 +267,7 @@ theorem betaComponentDomain_withBasepoints {B : Type*} (b : B → Region) (r₀ 
 
 variable (H)
 
-/-- The domain of a component of `Σ - β` has no `α`-boundary. -/
+/-- The domain of a component of $`\Sigma - \beta` has no $`\alpha`-boundary. -/
 @[simp]
 theorem alphaBoundary_betaComponentDomain (r₀ : Region) :
     H.alphaBoundary (H.betaComponentDomain r₀) = 0 := by
@@ -264,8 +275,8 @@ theorem alphaBoundary_betaComponentDomain (r₀ : Region) :
   rw [alphaBoundary_apply, betaComponentDomain_eq_of_sameBetaComponent
     (H.sameBetaComponent_alphaLeft_alphaRight p), sub_self, Pi.zero_apply]
 
-/-- The `β`-boundary of the domain of a component of `Σ - β` is a combination of whole
-`β`-curves. -/
+/-- The $`\beta`-boundary of the domain of a component of $`\Sigma - \beta` is a combination of
+whole $`\beta`-curves. -/
 @[simp]
 theorem betaArcBoundary_betaBoundary_betaComponentDomain (r₀ : Region) :
     H.betaArcBoundary (H.betaBoundary (H.betaComponentDomain r₀)) = 0 := by
@@ -275,14 +286,15 @@ theorem betaArcBoundary_betaBoundary_betaComponentDomain (r₀ : Region) :
     betaComponentDomain_eq_of_sameBetaComponent (H.sameBetaComponent_betaRight_betaNext_symm q),
     sub_self, Pi.zero_apply]
 
-/-- **The domain of a component of `Σ - β` connects every generator to itself.** -/
+/-- *The domain of a component of $`\Sigma - \beta` connects every generator to itself.* -/
 theorem isDomainBetween_betaComponentDomain (x : H.Generator) (r₀ : Region) :
     H.IsDomainBetween x x (H.betaComponentDomain r₀) :=
   isDomainBetween_self_iff_arcBoundary_eq_zero.mpr ⟨by simp, by simp⟩
 
-/-- The domain of a component of `Σ - β` takes the same value on one side of any two arcs of a
-common `β`-curve, for a choice `side` of a region along each `β`-arc whose values on consecutive
-arcs lie in a common component, such as the region to the left or to the right of the arc. -/
+/-- The domain of a component of $`\Sigma - \beta` takes the same value on one side of any two arcs
+of a common $`\beta`-curve, for a choice {lean}`side` of a region along each $`\beta`-arc whose
+values on consecutive arcs lie in a common component, such as the region to the left or to the right
+of the arc. -/
 theorem betaComponentDomain_side_eq {side : Point → Region}
     (hside : ∀ q, H.SameBetaComponent (side q) (side (H.betaNext.symm q))) {p q : Point}
     (h : H.beta p = H.beta q) (r₀ : Region) :
@@ -292,20 +304,20 @@ theorem betaComponentDomain_side_eq {side : Point → Region}
       rw [betaComponentDomain_eq_of_sameBetaComponent (hside q).symm, sub_self]
   rw [ha, ha, h]
 
-/-- The domain of a component of `Σ - β` takes the same value to the left of any two arcs of a
-common `β`-curve. -/
+/-- The domain of a component of $`\Sigma - \beta` takes the same value to the left of any two arcs
+of a common $`\beta`-curve. -/
 theorem betaComponentDomain_betaLeft_eq {p q : Point} (h : H.beta p = H.beta q) (r₀ : Region) :
     H.betaComponentDomain r₀ (H.betaLeft p) = H.betaComponentDomain r₀ (H.betaLeft q) :=
   H.betaComponentDomain_side_eq H.sameBetaComponent_betaLeft_betaNext_symm h r₀
 
-/-- The domain of a component of `Σ - β` takes the same value to the right of any two arcs of a
-common `β`-curve. -/
+/-- The domain of a component of $`\Sigma - \beta` takes the same value to the right of any two arcs
+of a common $`\beta`-curve. -/
 theorem betaComponentDomain_betaRight_eq {p q : Point} (h : H.beta p = H.beta q) (r₀ : Region) :
     H.betaComponentDomain r₀ (H.betaRight p) = H.betaComponentDomain r₀ (H.betaRight q) :=
   H.betaComponentDomain_side_eq H.sameBetaComponent_betaRight_betaNext_symm h r₀
 
-/-- At every intersection point, the point measure of the domain of a component of `Σ - β` is
-half the number of sides of the `β`-curve through it that lie in the component. -/
+/-- At every intersection point, the point measure of the domain of a component of $`\Sigma - \beta`
+is half the number of sides of the $`\beta`-curve through it that lie in the component. -/
 theorem pointMeasure_betaComponentDomain (r₀ : Region) (p : Point) :
     H.pointMeasure (H.betaComponentDomain r₀) p =
       ((H.betaComponentDomain r₀ (H.betaLeft p) : ℚ) +
@@ -317,8 +329,8 @@ theorem pointMeasure_betaComponentDomain (r₀ : Region) (p : Point) :
       (H.sameBetaComponent_betaRight_betaNext_symm p)]
   ring
 
-/-- Read along `α`, the point measure of the domain of a component of `Σ - β` is half the number
-of the two `α`-arcs at the point that lie in the component. -/
+/-- Read along $`\alpha`, the point measure of the domain of a component of $`\Sigma - \beta` is
+half the number of the two $`\alpha`-arcs at the point that lie in the component. -/
 theorem pointMeasure_betaComponentDomain_alpha (r₀ : Region) (p : Point) :
     H.pointMeasure (H.betaComponentDomain r₀) p =
       ((H.betaComponentDomain r₀ (H.alphaLeft (H.alphaNext.symm p)) : ℚ) +
@@ -331,8 +343,8 @@ theorem pointMeasure_betaComponentDomain_alpha (r₀ : Region) (p : Point) :
 
 variable [Fintype Point]
 
-/-- The total point measure of the domain of a component of `Σ - β` is the number of `α`-arcs
-in the component. -/
+/-- The total point measure of the domain of a component of $`\Sigma - \beta` is the number of
+$`\alpha`-arcs in the component. -/
 theorem sum_pointMeasure_betaComponentDomain (r₀ : Region) :
     ∑ p, H.pointMeasure (H.betaComponentDomain r₀) p =
       ∑ p, (H.betaComponentDomain r₀ (H.alphaLeft p) : ℚ) := by
@@ -340,11 +352,11 @@ theorem sum_pointMeasure_betaComponentDomain (r₀ : Region) :
     Equiv.sum_comp H.alphaNext.symm fun p => (H.betaComponentDomain r₀ (H.alphaLeft p) : ℚ)]
   ring
 
-/-- The number of boundary circles of the component `C` of `Σ` cut along the `β`-curves that
-contains `r₀`: the number of `β`-curves with an arc having the component on its left, plus the
-number with an arc having it on its right. A `β`-curve along which the component lies on both
-sides counts twice. This counts the boundary circles when every `β`-curve meets the `α`-curves,
-as it does in a diagram with a generator. -/
+/-- The number of boundary circles of the component $`C` of $`\Sigma` cut along the $`\beta`-curves
+that contains {lean}`r₀`: the number of $`\beta`-curves with an arc having the component on its
+left, plus the number with an arc having it on its right. A $`\beta`-curve along which the component
+lies on both sides counts twice. This counts the boundary circles when every $`\beta`-curve meets
+the $`\alpha`-curves, as it does in a diagram with a generator. -/
 noncomputable def betaComponentBoundaryCount (r₀ : Region) : ℕ :=
   open scoped Classical in
   #{j | ∃ p, H.beta p = j ∧ H.SameBetaComponent (H.betaLeft p) r₀} +
@@ -358,15 +370,15 @@ theorem betaComponentBoundaryCount_def (r₀ : Region) :
   (rfl)
 
 /-- Replacing the basepoints does not change the number of boundary circles of a component of
-`Σ` cut along the `β`-curves. -/
+$`\Sigma` cut along the $`\beta`-curves. -/
 @[simp]
 theorem betaComponentBoundaryCount_withBasepoints {B : Type*} (b : B → Region) (r₀ : Region) :
     (H.withBasepoints b).betaComponentBoundaryCount r₀ = H.betaComponentBoundaryCount r₀ :=
   (rfl)
 
-/-- The point measure of the domain of a component of `Σ - β` at every generator is half the
-number of boundary circles of the component: the generator has one point on each `β`-curve, and
-that point sees two of its four corners in the component for each side of the curve lying in the
+/-- The point measure of the domain of a component of $`\Sigma - \beta` at every generator is half
+the number of boundary circles of the component: the generator has one point on each $`\beta`-curve,
+and that point sees two of its four corners in the component for each side of the curve lying in the
 component. -/
 theorem generatorPointMeasure_betaComponentDomain (x : H.Generator) (r₀ : Region) :
     H.generatorPointMeasure x (H.betaComponentDomain r₀) =
@@ -406,10 +418,11 @@ theorem generatorPointMeasure_betaComponentDomain (x : H.Generator) (r₀ : Regi
 
 variable [Fintype Region]
 
-/-- The Euler characteristic `χ(C)` of the component `C` of `Σ` cut along the `β`-curves that
-contains `r₀`, for the Euler characteristics `χ` of the regions: the sum of `χ` over the regions
-of the component minus the number of `α`-arcs in it. The arcs and points on the boundary of `C`,
-which lies on the `β`-curves, are equal in number and cancel. -/
+/-- The Euler characteristic $`\chi(C)` of the component $`C` of $`\Sigma` cut along the
+$`\beta`-curves that contains {lean}`r₀`, for the Euler characteristics {lean}`χ` of the regions:
+the sum of {lean}`χ` over the regions of the component minus the number of $`\alpha`-arcs in it. The
+arcs and points on the boundary of $`C`, which lies on the $`\beta`-curves, are equal in number and
+cancel. -/
 noncomputable def betaComponentEuler (χ : Region → ℤ) (r₀ : Region) : ℤ :=
   ∑ r, χ r * H.betaComponentDomain r₀ r - ∑ p, H.betaComponentDomain r₀ (H.alphaLeft p)
 
@@ -418,8 +431,8 @@ theorem betaComponentEuler_def (χ : Region → ℤ) (r₀ : Region) :
       ∑ r, χ r * H.betaComponentDomain r₀ r - ∑ p, H.betaComponentDomain r₀ (H.alphaLeft p) :=
   (rfl)
 
-/-- Replacing the basepoints does not change the Euler characteristic of a component of `Σ` cut
-along the `β`-curves. -/
+/-- Replacing the basepoints does not change the Euler characteristic of a component of $`\Sigma`
+cut along the $`\beta`-curves. -/
 @[simp]
 theorem betaComponentEuler_withBasepoints {B : Type*} (b : B → Region) (χ : Region → ℤ)
     (r₀ : Region) :
@@ -428,8 +441,8 @@ theorem betaComponentEuler_withBasepoints {B : Type*} (b : B → Region) (χ : R
 
 variable [DecidableEq Region]
 
-/-- The Euler measure of the domain of a component of `Σ - β` is the Euler characteristic of the
-component of `Σ` cut along the `β`-curves. -/
+/-- The Euler measure of the domain of a component of $`\Sigma - \beta` is the Euler characteristic
+of the component of $`\Sigma` cut along the $`\beta`-curves. -/
 theorem eulerMeasure_betaComponentDomain (χ : Region → ℤ) (r₀ : Region) :
     H.eulerMeasure χ (H.betaComponentDomain r₀) = H.betaComponentEuler χ r₀ := by
   rw [eulerMeasure_eq_sub_sum_pointMeasure, sum_pointMeasure_betaComponentDomain,
@@ -437,9 +450,10 @@ theorem eulerMeasure_betaComponentDomain (χ : Region → ℤ) (r₀ : Region) :
   push_cast
   ring
 
-/-- **The Maslov index of a component of `Σ - β`.** At any two generators, the domain of the
-component of `Σ - β` containing `r₀` has Maslov index `χ(C) + k(C)`, the Euler characteristic of
-the component `C` of `Σ` cut along the `β`-curves plus its number of boundary circles. -/
+/-- *The Maslov index of a component of $`\Sigma - \beta`.* At any two generators, the domain of the
+component of $`\Sigma - \beta` containing {lean}`r₀` has Maslov index $`\chi(C) + k(C)`, the Euler
+characteristic of the component $`C` of $`\Sigma` cut along the $`\beta`-curves plus its number of
+boundary circles. -/
 theorem maslovIndex_betaComponentDomain (χ : Region → ℤ) (x y : H.Generator) (r₀ : Region) :
     H.maslovIndex χ x y (H.betaComponentDomain r₀) =
       H.betaComponentEuler χ r₀ + H.betaComponentBoundaryCount r₀ := by
@@ -447,9 +461,9 @@ theorem maslovIndex_betaComponentDomain (χ : Region → ℤ) (x y : H.Generator
     generatorPointMeasure_betaComponentDomain, generatorPointMeasure_betaComponentDomain]
   ring
 
-/-- **A sphere-with-holes component of `Σ - β` has Maslov index two.** When the component `C`
-of `Σ` cut along the `β`-curves that contains `r₀` is a sphere with holes, `χ(C) = 2 - k(C)`,
-its domain has Maslov index two at any two generators. -/
+/-- *A sphere-with-holes component of $`\Sigma - \beta` has Maslov index two.* When the component
+$`C` of $`\Sigma` cut along the $`\beta`-curves that contains {lean}`r₀` is a sphere with holes,
+$`\chi(C) = 2 - k(C)`, its domain has Maslov index two at any two generators. -/
 theorem maslovIndex_betaComponentDomain_eq_two {χ : Region → ℤ} {r₀ : Region}
     (hχ : H.betaComponentEuler χ r₀ = 2 - H.betaComponentBoundaryCount r₀) (x y : H.Generator) :
     H.maslovIndex χ x y (H.betaComponentDomain r₀) = 2 := by
@@ -463,9 +477,9 @@ section Balanced
 
 variable {H} [Fintype Basepoint]
 
-/-- **The whole surface of a balanced diagram.** When every region lies in the component of
-`Σ - β` of exactly one basepoint, the whole surface is the sum of the domains of the components of
-the basepoints. -/
+/-- *The whole surface of a balanced diagram.* When every region lies in the component of
+$`\Sigma - \beta` of exactly one basepoint, the whole surface is the sum of the domains of the
+components of the basepoints. -/
 theorem sum_betaComponentDomain_basepoint
     (hz : ∀ z z', H.SameBetaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hcover : ∀ r, ∃ z, H.SameBetaComponent r (H.basepoint z)) :

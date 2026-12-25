@@ -11,106 +11,119 @@ public import TauCeti.LowDimTopology.Heegaard.MinusDifferential
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.LinearAlgebra.Finsupp.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The short exact sequences relating the flavors of a Heegaard diagram
 
 The combinatorial flavors of a Heegaard diagram
-(`TauCeti.LowDimTopology.Heegaard.MinusDifferential`) are related by three short exact sequences
-of chain modules, the sources of the long exact sequences relating `HF̂`, `HF⁻`, `HF^∞` and
-`HF⁺`. With `U = X` acting on `CF⁻`, on `CF^∞` through
-`U = T 1`, and on the quotient `CF⁺ = CF^∞ / CF⁻`, they are:
+({module}`TauCeti.LowDimTopology.Heegaard.MinusDifferential`) are related by three short exact
+sequences of chain modules, the sources of the long exact sequences relating $`\widehat{HF}`,
+$`HF^-`, $`HF^\infty` and $`HF^+`. With $`U = X` acting on $`CF^-`, on $`CF^\infty` through
+$`U = T(1)`, and on the quotient $`CF^+ = CF^\infty / CF^-`, they are:
 
-* `0 → CF⁻ → CF^∞ → CF⁺ → 0`, the inclusion of the chains with polynomial coefficients
-  followed by the quotient map
-  (`TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`);
-* `0 → CF⁻ --U--> CF⁻ → CF̂ → 0`, multiplication by `U` followed by setting `U = 0`
-  (`TauCeti.HeegaardRegionSystem.isShortExactDifferential_X_smul_mapRange_constantCoeff`);
-* `0 → CF̂ → CF⁺ --U--> CF⁺ → 0`, where a generator `x` of `CF̂` goes to the class of `U⁻¹ x`
-  (`TauCeti.HeegaardRegionSystem.hatToPlus`), followed by multiplication by `U`
-  (`TauCeti.HeegaardRegionSystem.isShortExactDifferential_hatToPlus_X_smul`).
+* $`0 \to CF^- \to CF^\infty \to CF^+ \to 0`, the inclusion of the chains with polynomial
+  coefficients followed by the quotient map
+  ({forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`);
+* $`0 \to CF^- \xrightarrow{U} CF^- \to \widehat{CF} \to 0`, multiplication by $`U` followed by
+  setting $`U = 0`
+  ({forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_X_smul_mapRange_constantCoeff`);
+* $`0 \to \widehat{CF} \to CF^+ \xrightarrow{U} CF^+ \to 0`, where a generator $`x` of
+  $`\widehat{CF}` goes to the class of $`U^{-1} x`
+  ({forward}`TauCeti.HeegaardRegionSystem.hatToPlus`), followed by multiplication by $`U`
+  ({forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_hatToPlus_X_smul`).
 
-So `CF̂` is both the cokernel of `U` on `CF⁻` and the kernel of `U` on `CF⁺`, on which `U` is onto
-(`TauCeti.HeegaardRegionSystem.X_smul_plus_surjective`).
+So $`\widehat{CF}` is both the cokernel of $`U` on $`CF^-` and the kernel of $`U` on $`CF^+`, on
+which $`U` is onto ({forward}`TauCeti.HeegaardRegionSystem.X_smul_plus_surjective`).
 
-Each sequence is stated as an `AddMonoidHom.IsShortExactDifferential`, the form consumed by the
-five lemma `AddMonoidHom.exists_mem_ker_sub_mem_range_of_exact`: the maps are injective, exact and
-surjective, and they intertwine the differentials. The inclusion of `CF⁻` into `CF^∞` and the
-reduction of `CF⁻` modulo `U` intertwine the differentials by
-`TauCeti.HeegaardRegionSystem.infinityDifferential_mapRange_toLaurent` and
-`TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_minusDifferential`, and so does the inclusion
-of `CF̂` into `CF⁺` (`TauCeti.HeegaardRegionSystem.apply_hatToPlus`), as a consequence of the first
-two: a term `U ^ k y` of the infinity differential of `x` survives in `CF⁺` after multiplication by
-`U⁻¹` only for `k = 0`, where it is a term of the hat differential. Like the reduction modulo `U`,
-this needs the counts to be finite.
+Each sequence is stated as an {name}`AddMonoidHom.IsShortExactDifferential`, the form consumed by
+the five lemma {name}`AddMonoidHom.exists_mem_ker_sub_mem_range_of_exact`: the maps are injective,
+exact and surjective, and they intertwine the differentials. The inclusion of $`CF^-` into
+$`CF^\infty` and the reduction of $`CF^-` modulo $`U` intertwine the differentials by
+{name}`TauCeti.HeegaardRegionSystem.infinityDifferential_mapRange_toLaurent` and
+{name}`TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_minusDifferential`, and so does the
+inclusion of $`\widehat{CF}` into $`CF^+` ({forward}`TauCeti.HeegaardRegionSystem.apply_hatToPlus`),
+as a consequence of the first two: a term $`U^k y` of the infinity differential of $`x` survives in
+$`CF^+` after multiplication by $`U^{-1}` only for $`k = 0`, where it is a term of the hat
+differential. Like the reduction modulo $`U`, this needs the counts to be finite.
 
-The three sequences, and the transfers of `∂ ∘ ∂ = 0` below, use nothing about the differentials
-but these intertwinings. So they are proved for any coefficient ring `R` and any `R[X]`-linear map
-`dm` of `CF⁻`, `R[T;T⁻¹]`-linear map `di` of `CF^∞` and `R`-linear map `dh` of `CF̂` that are
-intertwined in this way, and any linear map `dp` of `CF⁺` induced by `di`; the maps of the
-sequences are defined over any `R`. The mod-two flavors are one instance and the signed flavors
-over `ℤ` (`TauCeti.LowDimTopology.Heegaard.Flavor.Signed.Basic`) another.
+The three sequences, and the transfers of $`\partial \circ \partial = 0` below, use nothing about
+the differentials but these intertwinings. So they are proved for any coefficient ring $`R` and any
+$`R[X]`-linear map $`\mathit{dm}` of $`CF^-`, $`R[T;T^{-1}]`-linear map $`\mathit{di}` of
+$`CF^\infty` and $`R`-linear map $`\mathit{dh}` of $`\widehat{CF}` that are intertwined in this way,
+and any linear map $`\mathit{dp}` of $`CF^+` induced by $`\mathit{di}`; the maps of the sequences
+are defined over any $`R`. The mod-two flavors are one instance and the signed flavors over
+$`\mathbb{Z}` ({module -checked}`TauCeti.LowDimTopology.Heegaard.Flavor.Signed.Basic`) another.
 
 The definition of a short exact sequence of differential groups includes that the middle
-differential squares to zero. The combinatorial counts satisfy `∂ ∘ ∂ = 0` only for some diagrams,
-for instance those in which they agree with the holomorphic counts, and it is not proved here. It is
-enough to know it for `CF⁻`: then the infinity differential
-(`TauCeti.HeegaardRegionSystem.infinityDifferential_comp_self_eq_zero_iff`), the plus differential
-(`TauCeti.HeegaardRegionSystem.plusDifferential_comp_self_eq_zero`) and, for finite counts, the hat
-differential (`TauCeti.HeegaardRegionSystem.hatDifferential_comp_self_eq_zero`) square to zero,
-instances of `TauCeti.HeegaardRegionSystem.comp_self_eq_zero_iff_of_apply_mapRange_toLaurent`,
-`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_apply_mk` and
-`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_mapRange_constantCoeff_apply`.
+differential squares to zero. The combinatorial counts satisfy $`\partial \circ \partial = 0` only
+for some diagrams, for instance those in which they agree with the holomorphic counts, and it is not
+proved here. It is enough to know it for $`CF^-`: then the infinity differential
+({forward}`TauCeti.HeegaardRegionSystem.infinityDifferential_comp_self_eq_zero_iff`), the plus
+differential ({forward}`TauCeti.HeegaardRegionSystem.plusDifferential_comp_self_eq_zero`) and, for
+finite counts, the hat differential
+({forward}`TauCeti.HeegaardRegionSystem.hatDifferential_comp_self_eq_zero`) square to zero,
+instances of
+{forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_iff_of_apply_mapRange_toLaurent`,
+{forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_apply_mk` and
+{forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_mapRange_constantCoeff_apply`.
 
-The maps of the sequences are also given as (semi)linear maps, the form consumed by the
-connecting maps of `TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, together with their
+The maps of the sequences are also given as (semi)linear maps, the form consumed by the connecting
+maps of {module -checked}`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, together with their
 exactness and the fact that they are chain maps.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.hatToPlus`: the inclusion of `CF̂` into `CF⁺` as the kernel of
-  `U`, sending `x` to the class of `U⁻¹ x`.
-* `TauCeti.HeegaardRegionSystem.reduceU`: setting `U = 0`, the reduction `CF⁻ → CF̂`.
-* `TauCeti.HeegaardRegionSystem.plusXSMul`: multiplication by `U` on `CF⁺`, from its `R`-module
-  structure to its `R[X]`-module structure.
+* {forward}`TauCeti.HeegaardRegionSystem.hatToPlus`: the inclusion of $`\widehat{CF}` into $`CF^+`
+  as the kernel of $`U`, sending $`x` to the class of $`U^{-1} x`.
+* {forward}`TauCeti.HeegaardRegionSystem.reduceU`: setting $`U = 0`, the reduction
+  $`CF^- \to \widehat{CF}`.
+* {forward}`TauCeti.HeegaardRegionSystem.plusXSMul`: multiplication by $`U` on $`CF^+`, from its
+  $`R`-module structure to its $`R[X]`-module structure.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.infinityDifferential_comp_self_eq_zero_iff`,
-  `TauCeti.HeegaardRegionSystem.plusDifferential_comp_self_eq_zero` and
-  `TauCeti.HeegaardRegionSystem.hatDifferential_comp_self_eq_zero`: `∂ ∘ ∂ = 0` on `CF⁻` gives it on
-  the other flavors; for any coefficients and matrix,
-  `TauCeti.HeegaardRegionSystem.comp_self_eq_zero_iff_of_apply_mapRange_toLaurent`,
-  `TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_apply_mk` and
-  `TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_mapRange_constantCoeff_apply`.
-* `TauCeti.HeegaardRegionSystem.apply_hatToPlus` and
-  `TauCeti.HeegaardRegionSystem.plusDifferential_hatToPlus`: the inclusion of `CF̂` into `CF⁺`
-  intertwines the differentials, for any coefficients and matrix and for the mod-two flavors.
-* `TauCeti.HeegaardRegionSystem.exact_hatToPlus_X_smul` and
-  `TauCeti.HeegaardRegionSystem.exact_hatToPlus_plusXSMul`: its image is the kernel of `U`.
-* `TauCeti.HeegaardRegionSystem.exact_X_smul_reduceU` and
-  `TauCeti.HeegaardRegionSystem.exact_mapRange_algebraLinearMap_mkQ`: `CF̂` is the cokernel of `U`
-  on `CF⁻`, and `CF⁻` is the kernel of `CF^∞ → CF⁺`.
-* `TauCeti.HeegaardRegionSystem.reduceU_comp`, `TauCeti.HeegaardRegionSystem.hatToPlus_comp`,
-  `TauCeti.HeegaardRegionSystem.plusXSMul_comp`,
-  `TauCeti.HeegaardRegionSystem.mapRange_linearMap_comp` and
-  `TauCeti.HeegaardRegionSystem.mkQ_comp`: the (semi)linear maps of the sequences are chain maps,
-  for any coefficients and matrix; for the mod-two flavors,
-  `TauCeti.HeegaardRegionSystem.reduceU_comp_minusDifferential` and
-  `TauCeti.HeegaardRegionSystem.hatToPlus_comp_hatDifferential`.
-* `TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`,
-  `TauCeti.HeegaardRegionSystem.isShortExactDifferential_X_smul_mapRange_constantCoeff` and
-  `TauCeti.HeegaardRegionSystem.isShortExactDifferential_hatToPlus_X_smul`: the three short exact
-  sequences, for any coefficients and matrix.
-* `TauCeti.HeegaardRegionSystem.exact_homologyMap_mapRange_homologyMap_mkQ`: exactness at the
-  homology of `CF^∞` of the maps induced by the first sequence, for any coefficients and matrix.
+* {forward}`TauCeti.HeegaardRegionSystem.infinityDifferential_comp_self_eq_zero_iff`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusDifferential_comp_self_eq_zero` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_comp_self_eq_zero`:
+  $`\partial \circ \partial = 0` on $`CF^-` gives it on the other flavors; for any coefficients and
+  matrix, {forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_iff_of_apply_mapRange_toLaurent`,
+  {forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_apply_mk` and
+  {forward}`TauCeti.HeegaardRegionSystem.comp_self_eq_zero_of_mapRange_constantCoeff_apply`.
+* {forward}`TauCeti.HeegaardRegionSystem.apply_hatToPlus` and
+  {forward}`TauCeti.HeegaardRegionSystem.plusDifferential_hatToPlus`: the inclusion of
+  $`\widehat{CF}` into $`CF^+` intertwines the differentials, for any coefficients and matrix and
+  for the mod-two flavors.
+* {forward}`TauCeti.HeegaardRegionSystem.exact_hatToPlus_X_smul` and
+  {forward}`TauCeti.HeegaardRegionSystem.exact_hatToPlus_plusXSMul`: its image is the kernel of
+  $`U`.
+* {forward}`TauCeti.HeegaardRegionSystem.exact_X_smul_reduceU` and
+  {forward}`TauCeti.HeegaardRegionSystem.exact_mapRange_algebraLinearMap_mkQ`: $`\widehat{CF}` is
+  the cokernel of $`U` on $`CF^-`, and $`CF^-` is the kernel of $`CF^\infty \to CF^+`.
+* {forward}`TauCeti.HeegaardRegionSystem.reduceU_comp`,
+  {forward}`TauCeti.HeegaardRegionSystem.hatToPlus_comp`,
+  {forward}`TauCeti.HeegaardRegionSystem.plusXSMul_comp`,
+  {forward}`TauCeti.HeegaardRegionSystem.mapRange_linearMap_comp` and
+  {forward}`TauCeti.HeegaardRegionSystem.mkQ_comp`: the (semi)linear maps of the sequences are chain
+  maps, for any coefficients and matrix; for the mod-two flavors,
+  {forward}`TauCeti.HeegaardRegionSystem.reduceU_comp_minusDifferential` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatToPlus_comp_hatDifferential`.
+* {forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`,
+  {forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_X_smul_mapRange_constantCoeff` and
+  {forward}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_hatToPlus_X_smul`: the three short
+  exact sequences, for any coefficients and matrix.
+* {forward}`TauCeti.HeegaardRegionSystem.exact_homologyMap_mapRange_homologyMap_mkQ`: exactness at
+  the homology of $`CF^\infty` of the maps induced by the first sequence, for any coefficients and
+  matrix.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the short exact sequences
-  relating `CF̂`, `CF⁻`, `CF^∞` and `CF⁺`).
+  relating $`\widehat{CF}`, $`CF^-`, $`CF^\infty` and $`CF^+`).
 -/
 
 public section
@@ -129,26 +142,26 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 section Reduction
 
 variable (H) in
-/-- Setting `U = 0`: the reduction `CF⁻ → CF̂`, taking the constant coefficient of each coefficient.
-It is semilinear along the constant coefficient `R[X] → R`. -/
+/-- Setting $`U = 0`: the reduction $`CF^- \to \widehat{CF}`, taking the constant coefficient of
+each coefficient. It is semilinear along the constant coefficient $`R[X] \to R`. -/
 noncomputable def reduceU :
     (H.Generator →₀ R[X]) →ₛₗ[(constantCoeff : R[X] →+* R)]
       (H.Generator →₀ R) :=
   Finsupp.mapRange.linearMap (constantCoeff : R[X] →+* R).toSemilinearMap
 
-/-- `reduceU` takes the constant coefficient of each coefficient. -/
+/-- {name}`reduceU` takes the constant coefficient of each coefficient. -/
 @[simp]
 theorem reduceU_apply (c : H.Generator →₀ R[X]) :
     H.reduceU c = Finsupp.mapRange constantCoeff (map_zero _) c := by
   simp [reduceU]
 
-/-- Setting `U = 0` is onto: a chain of `CF̂` is the reduction of the same chain with constant
-coefficients. -/
+/-- Setting $`U = 0` is onto: a chain of $`\widehat{CF}` is the reduction of the same chain with
+constant coefficients. -/
 theorem reduceU_surjective : Function.Surjective (H.reduceU (R := R)) := fun a =>
   ⟨Finsupp.mapRange Polynomial.C (map_zero _) a, by ext x; simp⟩
 
-/-- **`CF̂` is the cokernel of `U` on `CF⁻`.** A chain of `CF⁻` reduces to zero modulo `U` exactly
-when it is divisible by `U`. -/
+/-- *$`\widehat{CF}` is the cokernel of $`U` on $`CF^-`.* A chain of $`CF^-` reduces to zero modulo
+$`U` exactly when it is divisible by $`U`. -/
 theorem exact_X_smul_reduceU :
     Function.Exact (fun c : H.Generator →₀ R[X] => (X : R[X]) • c) H.reduceU := by
   intro c
@@ -165,15 +178,15 @@ end Reduction
 
 section MinusToInfinity
 
-/-- The inclusion `CF⁻ → CF^∞` of the chains with polynomial coefficients is injective. -/
+/-- The inclusion $`CF^- \to CF^\infty` of the chains with polynomial coefficients is injective. -/
 theorem mapRange_algebraLinearMap_injective :
     Function.Injective (Finsupp.mapRange.linearMap
       (Algebra.linearMap R[X] R[T;T⁻¹]) :
         (H.Generator →₀ R[X]) →ₗ[R[X]] H.Generator →₀ R[T;T⁻¹]) :=
   Finsupp.mapRange_injective _ (map_zero _) toLaurent_injective
 
-/-- **`CF⁻` is the kernel of `CF^∞ → CF⁺`.** A chain of `CF^∞` vanishes in `CF⁺` exactly when it
-has polynomial coefficients. -/
+/-- *$`CF^-` is the kernel of $`CF^\infty \to CF^+`.* A chain of $`CF^\infty` vanishes in $`CF^+`
+exactly when it has polynomial coefficients. -/
 theorem exact_mapRange_algebraLinearMap_mkQ :
     Function.Exact
       (Finsupp.mapRange.linearMap (Algebra.linearMap R[X] R[T;T⁻¹]) :
@@ -187,14 +200,14 @@ end MinusToInfinity
 section HatToPlus
 
 variable (H) in
-/-- The inclusion of `CF̂` into `CF⁺ = CF^∞ / CF⁻` as the kernel of `U`: a generator `x` goes to the
-class of `U⁻¹ x`. -/
+/-- The inclusion of $`\widehat{CF}` into $`CF^+ = CF^\infty / CF^-` as the kernel of $`U`: a
+generator $`x` goes to the class of $`U^{-1} x`. -/
 noncomputable def hatToPlus :
     (H.Generator →₀ R) →ₗ[R] (H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice (R) :=
   (H.minusLattice (R)).mkQ.restrictScalars (R) ∘ₗ
     Finsupp.mapRange.linearMap (LinearMap.toSpanSingleton (R) _ (T (-1)))
 
-/-- `hatToPlus` sends a chain `∑ aₓ x` to the class of `∑ aₓ U⁻¹ x`. -/
+/-- {name}`hatToPlus` sends a chain $`\sum a_x x` to the class of $`\sum a_x U^{-1} x`. -/
 theorem hatToPlus_apply (c : H.Generator →₀ R) :
     H.hatToPlus c = Submodule.Quotient.mk (Finsupp.mapRange
       (fun a => LaurentPolynomial.C a * T (-1)) (by rw [map_zero, zero_mul]) c) := by
@@ -204,15 +217,15 @@ theorem hatToPlus_apply (c : H.Generator →₀ R) :
   ext x
   simp [LaurentPolynomial.smul_eq_C_mul]
 
-/-- `hatToPlus` sends `a x` to the class of `a U⁻¹ x`. -/
+/-- {name}`hatToPlus` sends $`a x` to the class of $`a U^{-1} x`. -/
 @[simp]
 theorem hatToPlus_single (x : H.Generator) (a : R) :
     H.hatToPlus (Finsupp.single x a) =
       Submodule.Quotient.mk (Finsupp.single x (LaurentPolynomial.C a * T (-1))) := by
   rw [hatToPlus_apply, Finsupp.mapRange_single]
 
-/-- The inclusion of `CF̂` into `CF⁺` is injective: no nonzero multiple of `U⁻¹ x` has polynomial
-coefficients. -/
+/-- The inclusion of $`\widehat{CF}` into $`CF^+` is injective: no nonzero multiple of $`U^{-1} x`
+has polynomial coefficients. -/
 theorem hatToPlus_injective : Function.Injective (H.hatToPlus (R := R)) := by
   refine (injective_iff_map_eq_zero _).mpr fun c hc => ?_
   rw [hatToPlus_apply, Submodule.Quotient.mk_eq_zero, mem_minusLattice_iff] at hc
@@ -221,7 +234,8 @@ theorem hatToPlus_injective : Function.Injective (H.hatToPlus (R := R)) := by
   rw [Finsupp.mapRange_apply] at hp
   exact ((C_mul_T_eq_toLaurent_iff (by norm_num)).mp hp.symm).1
 
-/-- `U` kills the image of `CF̂` in `CF⁺`: `U · U⁻¹ x = x` has polynomial coefficients. -/
+/-- $`U` kills the image of $`\widehat{CF}` in $`CF^+`: $`U \cdot U^{-1} x = x` has polynomial
+coefficients. -/
 @[simp]
 theorem X_smul_hatToPlus (c : H.Generator →₀ R) : (X : R[X]) • H.hatToPlus c = 0 := by
   rw [hatToPlus_apply, ← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero,
@@ -231,8 +245,8 @@ theorem X_smul_hatToPlus (c : H.Generator →₀ R) : (X : R[X]) • H.hatToPlus
     T_mul_mul_T_neg]
   exact ⟨Polynomial.C (c x), toLaurent_C _⟩
 
-/-- **`CF̂` is the kernel of `U` on `CF⁺`.** A class in `CF⁺` is killed by `U` exactly when it lies
-in the image of `hatToPlus`. -/
+/-- *$`\widehat{CF}` is the kernel of $`U` on $`CF^+`.* A class in $`CF^+` is killed by $`U` exactly
+when it lies in the image of {name}`hatToPlus`. -/
 theorem exact_hatToPlus_X_smul :
     Function.Exact H.hatToPlus
       fun y : (H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice (R) =>
@@ -252,7 +266,7 @@ theorem exact_hatToPlus_X_smul :
   rw [sub_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply, map_neg]
   linear_combination -hp
 
-/-- On `CF⁺`, `U` is onto: the class of `c` is `U` times the class of `U⁻¹ c`. -/
+/-- On $`CF^+`, $`U` is onto: the class of $`c` is $`U` times the class of $`U^{-1} c`. -/
 theorem X_smul_plus_surjective :
     Function.Surjective
       fun y : (H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice (R) =>
@@ -269,9 +283,10 @@ theorem X_smul_plus_surjective :
   simp
 
 variable (H) in
-/-- Multiplication by `U` on `CF⁺`, from its `R`-module structure to its
-`R[X]`-module structure: the map `CF⁺ --U--> CF⁺` of `0 → CF̂ → CF⁺ --U--> CF⁺ → 0`, whose
-first map `hatToPlus` is only `R`-linear. -/
+/-- Multiplication by $`U` on $`CF^+`, from its {lean}`R`-module structure to its $`R[X]`-module
+structure: the map $`CF^+ \xrightarrow{U} CF^+` of
+$`0 \to \widehat{CF} \to CF^+ \xrightarrow{U} CF^+ \to 0`, whose first map {name}`hatToPlus` is only
+{lean}`R`-linear. -/
 noncomputable def plusXSMul :
     ((H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice (R))
       →ₛₗ[(Polynomial.C : R →+* R[X])]
@@ -281,25 +296,26 @@ noncomputable def plusXSMul :
   map_smul' a y := by
     rw [← Polynomial.algebraMap_eq, algebraMap_smul, smul_comm]
 
-/-- `plusXSMul` is multiplication by `U`. -/
+/-- {name}`plusXSMul` is multiplication by $`U`. -/
 @[simp]
 theorem plusXSMul_apply (y : (H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice (R)) :
     H.plusXSMul y = (X : R[X]) • y := by
   simp [plusXSMul]
 
-/-- `plusXSMul` is onto, since `U` is onto on `CF⁺`. -/
+/-- {name}`plusXSMul` is onto, since $`U` is onto on $`CF^+`. -/
 theorem plusXSMul_surjective : Function.Surjective (H.plusXSMul (R := R)) := by
   convert X_smul_plus_surjective (H := H) using 1
   exact funext plusXSMul_apply
 
-/-- **`CF̂` is the kernel of `plusXSMul`**, since it is the kernel of `U` on `CF⁺`. -/
+/-- *$`\widehat{CF}` is the kernel of {name}`plusXSMul`*, since it is the kernel of $`U` on $`CF^+`.
+-/
 theorem exact_hatToPlus_plusXSMul : Function.Exact (H.hatToPlus (R := R)) H.plusXSMul := by
   convert exact_hatToPlus_X_smul (H := H) using 1
   exact funext plusXSMul_apply
 
-/-- The class in `CF⁺` of `U⁻¹` times a chain `c` of `CF⁻` is the image under `hatToPlus` of the
-reduction of `c` modulo `U`: the terms of `c` divisible by `U` become polynomial after
-multiplication by `U⁻¹`. -/
+/-- The class in $`CF^+` of $`U^{-1}` times a chain {lean}`c` of $`CF^-` is the image under
+{name}`hatToPlus` of the reduction of {lean}`c` modulo $`U`: the terms of {lean}`c` divisible by
+$`U` become polynomial after multiplication by $`U^{-1}`. -/
 theorem hatToPlus_reduceU (c : H.Generator →₀ R[X]) :
     H.hatToPlus (H.reduceU c) =
       Submodule.Quotient.mk ((T (-1) : R[T;T⁻¹]) • Finsupp.mapRange toLaurent (map_zero _) c) := by
@@ -314,13 +330,14 @@ end HatToPlus
 
 section Generic
 
-/-! ### Any coefficients and any matrix
+/-! # Any coefficients and any matrix
 
-The transfers of `∂ ∘ ∂ = 0` and the three short exact sequences only use that the inclusion
-of `CF⁻` into `CF^∞`, and setting `U = 0`, intertwine the differentials. So they are stated here
-for any linear maps `dm` of `CF⁻`, `di` of `CF^∞` and `dh` of `CF̂` over any commutative ring `R`
-which are intertwined in this way. The mod-two flavors below, and the signed flavors over `ℤ`
-(`TauCeti.LowDimTopology.Heegaard.Flavor.Signed.Basic`), are instances. -/
+The transfers of $`\partial \circ \partial = 0` and the three short exact sequences only use that
+the inclusion of $`CF^-` into $`CF^\infty`, and setting $`U = 0`, intertwine the differentials. So
+they are stated here for any linear maps $`\mathit{dm}` of $`CF^-`, $`\mathit{di}` of $`CF^\infty`
+and $`\mathit{dh}` of $`\widehat{CF}` over any commutative ring $`R` which are intertwined in this
+way. The mod-two flavors below, and the signed flavors over $`\mathbb{Z}`
+({module -checked}`TauCeti.LowDimTopology.Heegaard.Flavor.Signed.Basic`), are instances. -/
 
 variable
   {dm : (H.Generator →₀ R[X]) →ₗ[R[X]] H.Generator →₀ R[X]}
@@ -329,8 +346,8 @@ variable
     (H.Generator →₀ R[T;T⁻¹]) ⧸ H.minusLattice R}
   {dh : (H.Generator →₀ R) →ₗ[R] H.Generator →₀ R}
 
-/-- A linear map `di` of `CF^∞` that agrees on `CF⁻` with a linear map `dm` of `CF⁻` squares to
-zero exactly when `dm` does: `CF^∞` is `CF⁻` with `U` inverted. -/
+/-- A linear map {lean}`di` of $`CF^\infty` that agrees on $`CF^-` with a linear map {lean}`dm` of
+$`CF^-` squares to zero exactly when {lean}`dm` does: $`CF^\infty` is $`CF^-` with $`U` inverted. -/
 theorem comp_self_eq_zero_iff_of_apply_mapRange_toLaurent
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c)) :
@@ -352,8 +369,10 @@ theorem comp_self_eq_zero_iff_of_apply_mapRange_toLaurent
       congr_arg (Finsupp.mapRange toLaurent (map_zero _))
         (LinearMap.congr_fun h (Finsupp.single x 1))
 
-/-- If a linear map `dm` of `CF⁻` squares to zero, so does a linear map `dp` of
-`CF⁺ = CF^∞ / CF⁻` induced by a linear map `di` of `CF^∞` agreeing with `dm` on `CF⁻`. -/
+/-- If a linear map {lean}`dm` of $`CF^-` squares to zero, so does a linear map {lean}`dp` of
+$`CF^+ = CF^\infty / CF^-` induced by a linear map {lean}`di` of $`CF^\infty` agreeing with
+{lean}`dm` on $`CF^-`.
+-/
 theorem comp_self_eq_zero_of_apply_mk
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -364,8 +383,9 @@ theorem comp_self_eq_zero_of_apply_mk
   simpa [hdp] using congr_arg Submodule.Quotient.mk
     (LinearMap.congr_fun ((comp_self_eq_zero_iff_of_apply_mapRange_toLaurent hdi).mpr h) c)
 
-/-- If a linear map `dm` of `CF⁻` squares to zero, so does a linear map `dh` of `CF̂` into which
-setting `U = 0` carries it: `dh` is the base change of `dm` along `constantCoeff`. -/
+/-- If a linear map {lean}`dm` of $`CF^-` squares to zero, so does a linear map {lean}`dh` of
+$`\widehat{CF}` into which setting $`U = 0` carries it: {lean}`dh` is the base change of {lean}`dm`
+along {name}`constantCoeff`. -/
 theorem comp_self_eq_zero_of_mapRange_constantCoeff_apply
     (hdh : ∀ c, Finsupp.mapRange constantCoeff (map_zero _) (dm c) =
       dh (Finsupp.mapRange constantCoeff (map_zero _) c))
@@ -373,10 +393,10 @@ theorem comp_self_eq_zero_of_mapRange_constantCoeff_apply
   LinearMap.comp_self_eq_zero_of_comp_mapRange constantCoeff constantCoeff_surjective
     (LinearMap.ext fun c => (hdh c).symm) h
 
-/-- **`0 → CF⁻ → CF^∞ → CF⁺ → 0`.** If a linear map `dm` of `CF⁻` squares to zero and a linear
-map `di` of `CF^∞` agrees with it on `CF⁻`, the inclusion of the chains with polynomial
-coefficients and the quotient map form a short exact sequence of differential groups, for a
-linear map `dp` of `CF⁺ = CF^∞ / CF⁻` induced by `di`. -/
+/-- *$`0 \to CF^- \to CF^\infty \to CF^+ \to 0`.* If a linear map {lean}`dm` of $`CF^-` squares to
+zero and a linear map {lean}`di` of $`CF^\infty` agrees with it on $`CF^-`, the inclusion of the
+chains with polynomial coefficients and the quotient map form a short exact sequence of differential
+groups, for a linear map {lean}`dp` of $`CF^+ = CF^\infty / CF^-` induced by {lean}`di`. -/
 theorem isShortExactDifferential_mapRange_toLaurent_mkQ
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -397,9 +417,10 @@ theorem isShortExactDifferential_mapRange_toLaurent_mkQ
   comm_left c := hdi c
   comm_right c := (hdp c).symm
 
-/-- **`0 → CF⁻ --U--> CF⁻ → CF̂ → 0`.** If a linear map `dm` of `CF⁻` squares to zero and setting
-`U = 0` carries it into a linear map `dh` of `CF̂`, multiplication by `U` and setting `U = 0` form a
-short exact sequence of differential groups. -/
+/-- *$`0 \to CF^- \xrightarrow{U} CF^- \to \widehat{CF} \to 0`.* If a linear map {lean}`dm` of
+$`CF^-` squares to zero and setting $`U = 0` carries it into a linear map {lean}`dh` of
+$`\widehat{CF}`, multiplication by $`U` and setting $`U = 0` form a short exact sequence of
+differential groups. -/
 theorem isShortExactDifferential_X_smul_mapRange_constantCoeff
     (hdh : ∀ c, Finsupp.mapRange constantCoeff (map_zero _) (dm c) =
       dh (Finsupp.mapRange constantCoeff (map_zero _) c))
@@ -424,11 +445,12 @@ theorem isShortExactDifferential_X_smul_mapRange_constantCoeff
   comm_left c := map_smul dm _ c
   comm_right c := hdh c
 
-/-- **The inclusion of `CF̂` into `CF⁺` intertwines the differentials.** If a linear map `di` of
-`CF^∞` agrees on `CF⁻` with a linear map `dm` of `CF⁻`, a linear map `dp` of `CF⁺` is induced by
-`di`, and setting `U = 0` carries `dm` into a linear map `dh` of `CF̂`, then `dp` of the class of
-`U⁻¹ c` is the class of `U⁻¹ dh c`: a term `U ^ k y` of `di` survives in `CF⁺` after
-multiplication by `U⁻¹` only for `k = 0`, where it is a term of `dh`. -/
+/-- *The inclusion of $`\widehat{CF}` into $`CF^+` intertwines the differentials.* If a linear map
+{lean}`di` of $`CF^\infty` agrees on $`CF^-` with a linear map {lean}`dm` of $`CF^-`, a linear map
+{lean}`dp` of $`CF^+` is induced by {lean}`di`, and setting $`U = 0` carries {lean}`dm` into a
+linear map {lean}`dh` of $`\widehat{CF}`, then {lean}`dp` of the class of $`U^{-1} c` is the class
+of $`U^{-1} dh c`: a term $`U^k y` of {lean}`di` survives in $`CF^+` after multiplication by
+$`U^{-1}` only for $`k = 0`, where it is a term of {lean}`dh`. -/
 theorem apply_hatToPlus
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -440,11 +462,11 @@ theorem apply_hatToPlus
   have hc : dh (H.reduceU c) = H.reduceU (dm c) := by simpa using (hdh c).symm
   rw [hc, hatToPlus_reduceU, hatToPlus_reduceU, hdp, map_smul, hdi]
 
-/-- **`0 → CF̂ → CF⁺ --U--> CF⁺ → 0`.** If a linear map `dm` of `CF⁻` squares to zero, a linear
-map `di` of `CF^∞` agrees with it on `CF⁻`, a linear map `dp` of `CF⁺` is induced by `di`, and
-setting `U = 0` carries `dm` into a linear map `dh` of `CF̂`, then the inclusion of `CF̂` into `CF⁺`
-as the kernel of `U` and multiplication by `U` form a short exact sequence of differential
-groups. -/
+/-- *$`0 \to \widehat{CF} \to CF^+ \xrightarrow{U} CF^+ \to 0`.* If a linear map {lean}`dm` of
+$`CF^-` squares to zero, a linear map {lean}`di` of $`CF^\infty` agrees with it on $`CF^-`, a linear
+map {lean}`dp` of $`CF^+` is induced by {lean}`di`, and setting $`U = 0` carries {lean}`dm` into a
+linear map {lean}`dh` of $`\widehat{CF}`, then the inclusion of $`\widehat{CF}` into $`CF^+` as the
+kernel of $`U` and multiplication by $`U` form a short exact sequence of differential groups. -/
 theorem isShortExactDifferential_hatToPlus_X_smul
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -463,11 +485,12 @@ theorem isShortExactDifferential_hatToPlus_X_smul
   comm_right c := (map_smul dp _ c).symm
 
 /-! The maps of the sequences as chain maps, in the (semi)linear form consumed by
-`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, and the transfers of `∂ ∘ ∂ = 0` to
-`CF^∞` and `CF⁺` regarded over smaller rings. -/
+{module -checked}`TauCeti.Algebra.Homology.SquareZero.Bockstein.Basic`, and the transfers of
+$`\partial \circ \partial = 0` to $`CF^\infty` and $`CF^+` regarded over smaller rings. -/
 
-/-- The inclusion `CF⁻ → CF^∞` intertwines a linear map `dm` of `CF⁻` with a linear map `di` of
-`CF^∞` agreeing with it on `CF⁻`, as a composition of `R[X]`-linear maps. -/
+/-- The inclusion $`CF^- \to CF^\infty` intertwines a linear map {lean}`dm` of $`CF^-` with a linear
+map {lean}`di` of $`CF^\infty` agreeing with it on $`CF^-`, as a composition of $`R[X]`-linear maps.
+-/
 theorem mapRange_linearMap_comp
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c)) :
@@ -477,14 +500,14 @@ theorem mapRange_linearMap_comp
     simp only [LinearMap.comp_apply, Finsupp.mapRange.linearMap_apply,
       coe_algebraLinearMap_eq_toLaurent, LinearMap.restrictScalars_apply, hdi]
 
-/-- The quotient map `CF^∞ → CF⁺` intertwines a linear map `di` of `CF^∞` with a linear map `dp`
-of `CF⁺` induced by it, as a composition of `R[X]`-linear maps. -/
+/-- The quotient map $`CF^\infty \to CF^+` intertwines a linear map {lean}`di` of $`CF^\infty` with
+a linear map {lean}`dp` of $`CF^+` induced by it, as a composition of $`R[X]`-linear maps. -/
 theorem mkQ_comp (hdp : ∀ c, dp (Submodule.Quotient.mk c) = Submodule.Quotient.mk (di c)) :
     (H.minusLattice R).mkQ ∘ₗ di.restrictScalars R[X] = dp ∘ₗ (H.minusLattice R).mkQ :=
   LinearMap.ext fun c => (hdp c).symm
 
-/-- If a linear map `dm` of `CF⁻` squares to zero, so does a linear map `di` of `CF^∞` agreeing
-with it on `CF⁻`, viewed as an `R[X]`-linear map. -/
+/-- If a linear map {lean}`dm` of $`CF^-` squares to zero, so does a linear map {lean}`di` of
+$`CF^\infty` agreeing with it on $`CF^-`, viewed as an $`R[X]`-linear map. -/
 theorem restrictScalars_comp_self_eq_zero_of_apply_mapRange_toLaurent
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -492,8 +515,9 @@ theorem restrictScalars_comp_self_eq_zero_of_apply_mapRange_toLaurent
   rw [← LinearMap.restrictScalars_comp,
     (comp_self_eq_zero_iff_of_apply_mapRange_toLaurent hdi).mpr h, LinearMap.restrictScalars_zero]
 
-/-- If a linear map `dm` of `CF⁻` squares to zero, so does a linear map `dp` of `CF⁺` induced by a
-linear map `di` of `CF^∞` agreeing with `dm` on `CF⁻`, viewed as an `R`-linear map. -/
+/-- If a linear map {lean}`dm` of $`CF^-` squares to zero, so does a linear map {lean}`dp` of
+$`CF^+` induced by a linear map {lean}`di` of $`CF^\infty` agreeing with {lean}`dm` on $`CF^-`,
+viewed as an {lean}`R`-linear map. -/
 theorem restrictScalars_comp_self_eq_zero_of_apply_mk
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -502,8 +526,9 @@ theorem restrictScalars_comp_self_eq_zero_of_apply_mk
   rw [← LinearMap.restrictScalars_comp, comp_self_eq_zero_of_apply_mk hdi hdp h,
     LinearMap.restrictScalars_zero]
 
-/-- The inclusion of `CF̂` into `CF⁺` is a chain map, as a composition of `R`-linear maps, under
-the hypotheses of `TauCeti.HeegaardRegionSystem.apply_hatToPlus`. -/
+/-- The inclusion of $`\widehat{CF}` into $`CF^+` is a chain map, as a composition of
+{lean}`R`-linear maps, under the hypotheses of {name}`TauCeti.HeegaardRegionSystem.apply_hatToPlus`.
+-/
 theorem hatToPlus_comp
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -513,8 +538,9 @@ theorem hatToPlus_comp
     H.hatToPlus ∘ₗ dh = dp.restrictScalars R ∘ₗ H.hatToPlus :=
   LinearMap.ext fun c => (apply_hatToPlus hdi hdp hdh c).symm
 
-/-- Setting `U = 0` is a chain map from a linear map `dm` of `CF⁻` to a linear map `dh` of `CF̂`
-into which it carries `dm`, as a composition of semilinear maps. -/
+/-- Setting $`U = 0` is a chain map from a linear map {lean}`dm` of $`CF^-` to a linear map
+{lean}`dh` of $`\widehat{CF}` into which it carries {lean}`dm`, as a composition of semilinear maps.
+-/
 theorem reduceU_comp
     (hdh : ∀ c, Finsupp.mapRange constantCoeff (map_zero _) (dm c) =
       dh (Finsupp.mapRange constantCoeff (map_zero _) c)) :
@@ -524,17 +550,18 @@ theorem reduceU_comp
     exact hdh c
 
 variable (dp) in
-/-- Multiplication by `U` on `CF⁺` is a chain map for any `R[X]`-linear map `dp` of `CF⁺`, as a
-semilinear map from `CF⁺` over `R`. -/
+/-- Multiplication by $`U` on $`CF^+` is a chain map for any $`R[X]`-linear map {lean}`dp` of
+$`CF^+`, as a semilinear map from $`CF^+` over {lean}`R`. -/
 theorem plusXSMul_comp : H.plusXSMul ∘ₛₗ dp.restrictScalars R = dp ∘ₛₗ H.plusXSMul :=
   LinearMap.ext fun y => by
     rw [LinearMap.comp_apply, LinearMap.comp_apply, plusXSMul_apply, plusXSMul_apply,
       LinearMap.restrictScalars_apply, map_smul]
 
-/-- **Exactness at `H(di)`.** Under the hypotheses of
-`TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`, the maps induced on
-homology by the inclusion `CF⁻ → CF^∞` and the quotient map `CF^∞ → CF⁺` are exact: a class of
-`H(di)` vanishes in `H(dp)` exactly when it comes from `H(dm)`. -/
+/-- *Exactness at $`H(\mathit{di})`.* Under the hypotheses of
+{name}`TauCeti.HeegaardRegionSystem.isShortExactDifferential_mapRange_toLaurent_mkQ`, the maps
+induced on homology by the inclusion $`CF^- \to CF^\infty` and the quotient map
+$`CF^\infty \to CF^+` are exact: a class of $`H(\mathit{di})` vanishes in $`H(\mathit{dp})` exactly
+when it comes from $`H(\mathit{dm})`. -/
 theorem exact_homologyMap_mapRange_homologyMap_mkQ
     (hdi : ∀ c, di (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (dm c))
@@ -561,8 +588,8 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoin
 
 section SquareZero
 
-/-- The infinity differential squares to zero exactly when the minus differential does: `CF^∞` is
-`CF⁻` with `U` inverted. -/
+/-- The infinity differential squares to zero exactly when the minus differential does: $`CF^\infty`
+is $`CF^-` with $`U` inverted. -/
 theorem infinityDifferential_comp_self_eq_zero_iff :
     H.infinityDifferential χ ∘ₗ H.infinityDifferential χ = 0 ↔
       H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0 :=
@@ -575,7 +602,7 @@ theorem plusDifferential_comp_self_eq_zero
   comp_self_eq_zero_of_apply_mk infinityDifferential_mapRange_toLaurent plusDifferential_mk h
 
 /-- If the minus differential squares to zero and the counts are finite, the hat differential
-squares to zero: it is the reduction of the minus differential modulo `U`. -/
+squares to zero: it is the reduction of the minus differential modulo $`U`. -/
 theorem hatDifferential_comp_self_eq_zero (hfin : ∀ x y, (H.minusDomains χ x y).Finite)
     (h : H.minusDifferential χ ∘ₗ H.minusDifferential χ = 0) :
     H.hatDifferential χ ∘ₗ H.hatDifferential χ = 0 :=
@@ -586,26 +613,27 @@ end SquareZero
 
 section Intertwining
 
-/-- **The inclusion of `CF̂` into `CF⁺` intertwines the differentials.** When the counts are
-finite, the plus differential of the class of `U⁻¹ x` is the class of `U⁻¹` times the hat
-differential of `x`: a term `U ^ k y` of the infinity differential of `x` survives in `CF⁺` after
-multiplication by `U⁻¹` only for `k = 0`, and the domains with `n_z(D) = 0` are those counted by
-the hat differential. -/
+/-- *The inclusion of $`\widehat{CF}` into $`CF^+` intertwines the differentials.* When the counts
+are finite, the plus differential of the class of $`U^{-1} x` is the class of $`U^{-1}` times the
+hat differential of $`x`: a term $`U^k y` of the infinity differential of $`x` survives in $`CF^+`
+after multiplication by $`U^{-1}` only for $`k = 0`, and the domains with $`n_z(D) = 0` are those
+counted by the hat differential. -/
 theorem plusDifferential_hatToPlus (hfin : ∀ x y, (H.minusDomains χ x y).Finite)
     (c : H.Generator →₀ ZMod 2) :
     H.plusDifferential χ (H.hatToPlus c) = H.hatToPlus (H.hatDifferential χ c) :=
   apply_hatToPlus infinityDifferential_mapRange_toLaurent plusDifferential_mk
     (mapRange_constantCoeff_minusDifferential hfin) c
 
-/-- The inclusion of `CF̂` into `CF⁺` is a chain map, as a composition of linear maps. -/
+/-- The inclusion of $`\widehat{CF}` into $`CF^+` is a chain map, as a composition of linear maps.
+-/
 theorem hatToPlus_comp_hatDifferential (hfin : ∀ x y, (H.minusDomains χ x y).Finite) :
     H.hatToPlus ∘ₗ H.hatDifferential χ =
       (H.plusDifferential χ).restrictScalars (ZMod 2) ∘ₗ H.hatToPlus :=
   hatToPlus_comp infinityDifferential_mapRange_toLaurent plusDifferential_mk
     (mapRange_constantCoeff_minusDifferential hfin)
 
-/-- Setting `U = 0` is a chain map from `CF⁻` to `CF̂` when the counts are finite, as a composition
-of semilinear maps. -/
+/-- Setting $`U = 0` is a chain map from $`CF^-` to $`\widehat{CF}` when the counts are finite, as a
+composition of semilinear maps. -/
 theorem reduceU_comp_minusDifferential (hfin : ∀ x y, (H.minusDomains χ x y).Finite) :
     H.reduceU ∘ₛₗ H.minusDifferential χ = H.hatDifferential χ ∘ₛₗ H.reduceU :=
   reduceU_comp (mapRange_constantCoeff_minusDifferential hfin)

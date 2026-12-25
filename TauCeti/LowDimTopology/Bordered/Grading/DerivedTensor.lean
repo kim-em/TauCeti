@@ -8,78 +8,87 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.DerivedTensor
 public import TauCeti.LowDimTopology.Bordered.Grading.IntegerLift
 import TauCeti.LinearAlgebra.Finsupp.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The box tensor product with a type `D` structure is a derived tensor product
+# The box tensor product with a type $`D` structure is a derived tensor product
 
-Let `(A, d)` be a DG algebra over a ring `R` of characteristic two, graded by `𝒜`, and `N` a type
-`D` structure over `A` with finitely many generators `X` whose coefficients have degree
-`ind y - ind x + 1`, as an integer lift of a grading provides
-(`TauCeti.TypeDStructure.coeff_mem_of_mem_homogeneousMatrices`). For a DG right module `M`, the
-box tensor product `M ⊠ N` is the cochain complex of row vectors `φ : X → M` with the box tensor
-differential `∂ φ = dM φ + φ ⬝ δ` (`TauCeti.TypeDStructure.boxCochainComplex`), and the induced
-module `A ⊠ N` is a DG left module over `A`
-(`TauCeti.TypeDStructure.isDGLeftModule_boxDifferential`).
-Lipshitz, Ozsváth and Thurston use the box tensor product as a small model of the derived tensor
-product. This file proves the comparison for the derived tensor product
-`TauCeti.derivedTensorLocalizerMorphism` of the DG coefficient theory: when `A ⊠ N` is semi-free,
-`M ⊠ N = M ⊗_A (A ⊠ N)` computes `M ⊗^L_A (A ⊠ N)`.
+Let $`(A, d)` be a DG algebra over a ring $`R` of characteristic two, graded by $`\mathcal{A}`, and
+$`N` a type $`D` structure over $`A` with finitely many generators $`X` whose coefficients have
+degree $`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`, as an integer lift of a grading
+provides ({name}`TauCeti.TypeDStructure.coeff_mem_of_mem_homogeneousMatrices`). For a DG right
+module $`M`, the box tensor product $`M \boxtimes N` is the cochain complex of row vectors
+$`\varphi : X \to M` with the box tensor differential
+$`\partial \varphi = \operatorname{dM}(\varphi) + \varphi \cdot \delta`
+({name}`TauCeti.TypeDStructure.boxCochainComplex`), and the induced module $`A \boxtimes N` is a DG
+left module over $`A` ({name}`TauCeti.TypeDStructure.isDGLeftModule_boxDifferential`). Lipshitz,
+Ozsváth and Thurston use the box tensor product as a small model of the derived tensor product. This
+file proves the comparison for the derived tensor product
+{name}`TauCeti.derivedTensorLocalizerMorphism` of the DG coefficient theory: when $`A \boxtimes N`
+is semi-free, $`M \boxtimes N = M \otimes_A (A \boxtimes N)` computes
+$`M \otimes^L_A (A \boxtimes N)`.
 
-* **The box tensor product as a functor.** A morphism `f` of DG right modules, applied to every
-  entry of a row vector, is a cochain map `M ⊠ N → M' ⊠ N`
-  (`TauCeti.TypeDStructure.boxCochainComplexMap`), and `M ↦ M ⊠ N` is a functor from DG right
-  modules to cochain complexes (`TauCeti.TypeDStructure.boxCochainFunctor`).
-* **The twisted module of `N`.** The coefficient matrix of `N` satisfies the twisting equation
-  (`TauCeti.TypeDStructure.d_coeff_eq_sum_negOnePow_smul`), so it is a row-finite twisting cocycle
-  (`TauCeti.TypeDStructure.toRowFiniteTwistingCocycle`), whose free module `K_N = X →₀ A` is
-  `A ⊠ N`. Its twisted complex with coefficients in `M`, `M ⊗_A K_N`, is `M ⊠ N`: on a finite set
-  every function is finitely supported, and the identification of row vectors with finitely
-  supported ones is an isomorphism of cochain complexes
-  (`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`), natural in `M`
-  (`TauCeti.TypeDStructure.boxCochainFunctorIso`).
-* **Semi-freeness.** The cocycle is semi-free exactly when the relation "`y` follows `x`", that is
-  `coeff x y ≠ 0`, is well-founded: no infinite path of nonzero coefficients
-  (`TauCeti.TypeDStructure.wellFounded_mem_support_toRowFiniteTwistingCocycle_iff`). For finitely
-  many generators this says that the coefficients have no cycle. Then `K_N` is K-flat, so
-  `M ↦ M ⊠ N` sends quasi-isomorphisms to quasi-isomorphisms
-  (`TauCeti.TypeDStructure.quasiIso_boxCochainFunctor_map`) and is a morphism of localizers
-  (`TauCeti.TypeDStructure.boxLocalizerMorphism`).
-* **The comparison.** The generators `x ↦ 1 ⊗ x` identify `K_N` with the DG left module `A ⊠ N`,
-  so `K_N` is a semi-free resolution of `A ⊠ N`. Hence the functor induced by `M ↦ M ⊠ N` on the
-  localizations at the quasi-isomorphisms, such as the derived categories, is isomorphic to the
-  derived tensor product `- ⊗^L_A (A ⊠ N)`
-  (`TauCeti.TypeDStructure.nonempty_localizedFunctor_boxLocalizerMorphism_iso_derivedTensor`).
+* *The box tensor product as a functor.* A morphism $`f` of DG right modules, applied to every entry
+  of a row vector, is a cochain map $`M \boxtimes N \to M' \boxtimes N`
+  ({forward}`TauCeti.TypeDStructure.boxCochainComplexMap`), and $`M \mapsto M \boxtimes N` is a
+  functor from DG right modules to cochain complexes
+  ({forward}`TauCeti.TypeDStructure.boxCochainFunctor`).
+* *The twisted module of $`N`.* The coefficient matrix of $`N` satisfies the twisting equation
+  ({name}`TauCeti.TypeDStructure.d_coeff_eq_sum_negOnePow_smul`), so it is a row-finite twisting
+  cocycle ({forward}`TauCeti.TypeDStructure.toRowFiniteTwistingCocycle`), whose free module
+  $`K_N = X \to_0 A` is $`A \boxtimes N`. Its twisted complex with coefficients in $`M`,
+  $`M \otimes_A K_N`, is $`M \boxtimes N`: on a finite set every function is finitely supported, and
+  the identification of row vectors with finitely supported ones is an isomorphism of cochain
+  complexes ({forward}`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`),
+  natural in $`M` ({forward}`TauCeti.TypeDStructure.boxCochainFunctorIso`).
+* *Semi-freeness.* The cocycle is semi-free exactly when the relation "$`y` follows $`x`", that is
+  $`\operatorname{coeff}(x, y) \ne 0`, is well-founded: no infinite path of nonzero coefficients
+  ({forward}`TauCeti.TypeDStructure.wellFounded_mem_support_toRowFiniteTwistingCocycle_iff`). For
+  finitely many generators this says that the coefficients have no cycle. Then $`K_N` is K-flat, so
+  $`M \mapsto M \boxtimes N` sends quasi-isomorphisms to quasi-isomorphisms
+  ({forward}`TauCeti.TypeDStructure.quasiIso_boxCochainFunctor_map`) and is a morphism of localizers
+  ({forward}`TauCeti.TypeDStructure.boxLocalizerMorphism`).
+* *The comparison.* The generators $`x \mapsto 1 \otimes x` identify $`K_N` with the DG left module
+  $`A \boxtimes N`, so $`K_N` is a semi-free resolution of $`A \boxtimes N`. Hence the functor
+  induced by $`M \mapsto M \boxtimes N` on the localizations at the quasi-isomorphisms, such as the
+  derived categories, is isomorphic to the derived tensor product $`- \otimes^L_A (A \boxtimes N)`
+  ({forward}`TauCeti.TypeDStructure.nonempty_localizedFunctor_boxLocalizerMorphism_iso_derivedTensor`).
 
 The semi-freeness hypothesis is not implied by finiteness of the box tensor differential: the
-identity type `DD` bimodule of the torus algebra has the cycle `x₀ → x₁ → x₀` of nonzero
+identity type $`DD` bimodule of the torus algebra has the cycle $`x_0 \to x_1 \to x_0` of nonzero
 coefficients. It holds when the coefficients strictly increase a height function on the
-generators, as for the bounded models of `TauCeti.TypeDStructure.isBounded_of_lt`.
+generators, as for the bounded models of {name}`TauCeti.TypeDStructure.isBounded_of_lt`.
 
 ## Main definitions
 
-* `TauCeti.TypeDStructure.boxCochainComplexMap`, `TauCeti.TypeDStructure.boxCochainFunctor`: the
-  box tensor product as a functor of DG right modules.
-* `TauCeti.TypeDStructure.toRowFiniteTwistingCocycle`: the coefficient matrix of `N` as a row-finite
-  twisting cocycle.
-* `TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`,
-  `TauCeti.TypeDStructure.boxCochainFunctorIso`: `M ⊠ N ≅ M ⊗_A K_N`, naturally in `M`.
-* `TauCeti.TypeDStructure.boxLocalizerMorphism`: for semi-free `N`, the box tensor product as a
-  morphism of localizers for the quasi-isomorphisms.
+* {forward}`TauCeti.TypeDStructure.boxCochainComplexMap`,
+  {forward}`TauCeti.TypeDStructure.boxCochainFunctor`: the box tensor product as a functor of DG
+  right modules.
+* {forward}`TauCeti.TypeDStructure.toRowFiniteTwistingCocycle`: the coefficient matrix of $`N` as a
+  row-finite twisting cocycle.
+* {forward}`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`,
+  {forward}`TauCeti.TypeDStructure.boxCochainFunctorIso`: $`M \boxtimes N \cong M \otimes_A K_N`,
+  naturally in $`M`.
+* {forward}`TauCeti.TypeDStructure.boxLocalizerMorphism`: for semi-free $`N`, the box tensor product
+  as a morphism of localizers for the quasi-isomorphisms.
 
 ## Main results
 
-* `TauCeti.TypeDStructure.quasiIso_boxCochainFunctor_map`: for semi-free `N`, a quasi-isomorphism
-  of DG right modules induces a quasi-isomorphism of box tensor products.
-* `TauCeti.TypeDStructure.nonempty_localizedFunctor_boxLocalizerMorphism_iso_derivedTensor`: for
-  semi-free `N`, the box tensor product computes the derived tensor product with `A ⊠ N`.
+* {forward}`TauCeti.TypeDStructure.quasiIso_boxCochainFunctor_map`: for semi-free $`N`, a
+  quasi-isomorphism of DG right modules induces a quasi-isomorphism of box tensor products.
+* {forward}`TauCeti.TypeDStructure.nonempty_localizedFunctor_boxLocalizerMorphism_iso_derivedTensor`:
+  for semi-free $`N`, the box tensor product computes the derived tensor product with
+  $`A \boxtimes N`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.3
-  (type `D` structures, the induced module `A ⊠ N` and the box tensor product as a model of the
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.3 (type
+  $`D` structures, the induced module $`A \boxtimes N` and the box tensor product as a model of the
   derived tensor product) and §2.4.
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 3 and 6
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 3 and 6
   (semi-free modules and derived tensor products).
 -/
 
@@ -101,11 +110,12 @@ section Cocycle
 variable {X : Type uX} [Fintype X] {ind : X → ℤ} (N : TypeDStructure d ι X)
   (hN : ∀ x y, N.coeff x y ∈ 𝒜 (ind y - ind x + 1))
 
-/-- **The coefficient matrix of an integer-graded type `D` structure as a row-finite twisting
-cocycle.** In characteristic two the structure equation `d δ + δ * δ = 0` is the twisting
-equation (`TauCeti.TypeDStructure.d_coeff_eq_sum_negOnePow_smul`), so when the coefficients have
-degree `ind y - ind x + 1` the rows `coeff x` are the Maurer–Cartan rows of a twisting cocycle on
-the generators. Its free DG left module `X →₀ A` is the induced module `A ⊠ N`. -/
+/-- *The coefficient matrix of an integer-graded type $`D` structure as a row-finite twisting
+cocycle.* In characteristic two the structure equation $`d(\delta) + \delta \cdot \delta = 0` is the
+twisting equation ({name}`TauCeti.TypeDStructure.d_coeff_eq_sum_negOnePow_smul`), so when the
+coefficients have degree $`\operatorname{ind}(y) - \operatorname{ind}(x) + 1` the rows
+$`\operatorname{coeff}(x)` are the Maurer–Cartan rows of a twisting cocycle on the generators. Its
+free DG left module {lean}`X →₀ A` is the induced module $`A \boxtimes N`. -/
 noncomputable def toRowFiniteTwistingCocycle : RowFiniteTwistingCocycle 𝒜 d X ind :=
   .ofFintype N.coeff hN (N.d_coeff_eq_sum_negOnePow_smul ind)
 
@@ -114,8 +124,9 @@ theorem toRowFiniteTwistingCocycle_m (x y : X) :
     (N.toRowFiniteTwistingCocycle hN).m x y = N.coeff x y :=
   RowFiniteTwistingCocycle.ofFintype_m _ _ _ x y
 
-/-- **Semi-freeness of `A ⊠ N`.** The twisting cocycle of `N` is semi-free, its row relation
-well-founded, exactly when there is no infinite path `x₀ → x₁ → ⋯` of nonzero coefficients. -/
+/-- *Semi-freeness of $`A \boxtimes N`.* The twisting cocycle of {lean}`N` is semi-free, its row
+relation well-founded, exactly when there is no infinite path $`x_0 \to x_1 \to \cdots` of nonzero
+coefficients. -/
 theorem wellFounded_mem_support_toRowFiniteTwistingCocycle_iff :
     (WellFounded fun y x ↦ y ∈ ((N.toRowFiniteTwistingCocycle hN).m x).support) ↔
       WellFounded fun y x ↦ N.coeff x y ≠ 0 := by
@@ -138,11 +149,11 @@ variable {X : Type uX} [Fintype X] {ind : X → ℤ} {N : TypeDStructure d ι X}
   {dM : M →ₗ[R] M} {dM' : M' →ₗ[R] M'} (hM : IsDGRightModule h ℳ dM)
   (hM' : IsDGRightModule h ℳ' dM')
 
-/-- **`M ⊠ N` is the twisted complex `M ⊗_A K_N`.** The identification of row vectors `X → M`
-with finitely supported ones `X →₀ M` is an isomorphism from the box tensor product to the
-row-finite twisted complex of the twisting cocycle of `N` with coefficients in `M`, since the box
-tensor differential is the twisted differential
-(`TauCeti.TypeDStructure.boxDifferential_eq_twistedDifferential`). -/
+/-- *$`M \boxtimes N` is the twisted complex $`M \otimes_A K_N`.* The identification of row vectors
+$`X \to M` with finitely supported ones {lean}`X →₀ M` is an isomorphism from the box tensor product
+to the row-finite twisted complex of the twisting cocycle of {lean}`N` with coefficients in
+{lean}`M`, since the box tensor differential is the twisted differential
+({name}`TauCeti.TypeDStructure.boxDifferential_eq_twistedDifferential`). -/
 noncomputable def boxCochainComplexIsoCoefficientCochainComplex :
     N.boxCochainComplex ℳ ind hN hM.isHomogeneous hM.isUngradedDGRightModule ≅
       (N.toRowFiniteTwistingCocycle hN).coefficientCochainComplex hM :=
@@ -168,8 +179,8 @@ noncomputable def boxCochainComplexIsoCoefficientCochainComplex :
       rw [N.boxDifferential_eq_twistedDifferential ℳ dM])
 
 /-- Under the identifications of the terms with row vectors, the isomorphism
-`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex` sends a row vector to the
-same vector, finitely supported. -/
+{name}`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex` sends a row vector to
+the same vector, finitely supported. -/
 @[simp]
 theorem coefficientCochainComplexXEquiv_boxCochainComplexIsoCoefficientCochainComplex_hom_f
     (n : ℤ) (φ : (N.boxCochainComplex ℳ ind hN hM.isHomogeneous hM.isUngradedDGRightModule).X n) :
@@ -179,8 +190,8 @@ theorem coefficientCochainComplexXEquiv_boxCochainComplexIsoCoefficientCochainCo
   simp [boxCochainComplexIsoCoefficientCochainComplex, LinearEquiv.ofSubmodules_symm_apply]
 
 /-- Under the identifications of the terms with row vectors, the inverse of
-`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex` sends a finitely supported
-vector to the same vector, as a function. -/
+{name}`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex` sends a finitely
+supported vector to the same vector, as a function. -/
 @[simp]
 theorem boxCochainComplexXEquiv_boxCochainComplexIsoCoefficientCochainComplex_inv_f (n : ℤ)
     (ψ : ((N.toRowFiniteTwistingCocycle hN).coefficientCochainComplex hM).X n) :
@@ -191,10 +202,11 @@ theorem boxCochainComplexXEquiv_boxCochainComplexIsoCoefficientCochainComplex_in
   simp [boxCochainComplexIsoCoefficientCochainComplex]
 
 variable {hM hM'} in
-/-- **A morphism of DG right modules induces a cochain map of box tensor products.** Applying a
-morphism `f : M → M'` of DG right modules to every entry of a row vector is a cochain map
-`M ⊠ N → M' ⊠ N`: under `M ⊠ N ≅ M ⊗_A K_N` it is the coefficient map of `f` on the twisted
-complexes (`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`). -/
+/-- *A morphism of DG right modules induces a cochain map of box tensor products.* Applying a
+morphism $`f : M \to M'` of DG right modules to every entry of a row vector is a cochain map
+$`M \boxtimes N \to M' \boxtimes N`: under $`M \boxtimes N \cong M \otimes_A K_N` it is the
+coefficient map of {lean}`f` on the twisted complexes
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientCochainComplexMap`). -/
 noncomputable def boxCochainComplexMap (f : DGRightModuleHom hM hM') :
     N.boxCochainComplex ℳ ind hN hM.isHomogeneous hM.isUngradedDGRightModule ⟶
       N.boxCochainComplex ℳ' ind hN hM'.isHomogeneous hM'.isUngradedDGRightModule :=
@@ -203,8 +215,8 @@ noncomputable def boxCochainComplexMap (f : DGRightModuleHom hM hM') :
       (boxCochainComplexIsoCoefficientCochainComplex hM').inv
 
 variable {hM hM'} in
-/-- Under `TauCeti.TypeDStructure.boxCochainComplexXEquiv`, the cochain map induced by a morphism
-`f` of DG right modules applies `f` to every entry. -/
+/-- Under {name}`TauCeti.TypeDStructure.boxCochainComplexXEquiv`, the cochain map induced by a
+morphism {lean}`f` of DG right modules applies {lean}`f` to every entry. -/
 @[simp]
 theorem boxCochainComplexXEquiv_boxCochainComplexMap_f (f : DGRightModuleHom hM hM') (n : ℤ)
     (φ : (N.boxCochainComplex ℳ ind hN hM.isHomogeneous hM.isUngradedDGRightModule).X n) :
@@ -215,9 +227,9 @@ theorem boxCochainComplexXEquiv_boxCochainComplexMap_f (f : DGRightModuleHom hM 
   simp [boxCochainComplexMap]
 
 variable {hM hM'} in
-/-- The isomorphism `M ⊠ N ≅ M ⊗_A K_N` is natural in the DG right module: it carries the map
-induced by a morphism of DG right modules on box tensor products to its coefficient map on the
-twisted complexes. -/
+/-- The isomorphism $`M \boxtimes N \cong M \otimes_A K_N` is natural in the DG right module: it
+carries the map induced by a morphism of DG right modules on box tensor products to its coefficient
+map on the twisted complexes. -/
 @[reassoc]
 theorem boxCochainComplexMap_comp_boxCochainComplexIsoCoefficientCochainComplex_hom
     (f : DGRightModuleHom hM hM') :
@@ -237,9 +249,9 @@ variable {X : Type uX} [Fintype X] {ind : X → ℤ} (N : TypeDStructure d ι X)
 variable (h) in
 -- Exposed so that its objects and maps reduce to the box tensor products and the maps applying a
 -- morphism to every entry, which its comparison with the twisted modules is built from.
-/-- **The box tensor product `M ↦ M ⊠ N` as a functor** from DG right modules over `(𝒜, d)` to
-cochain complexes of `R`-modules, sending a morphism to its application to every entry of the row
-vectors. -/
+/-- *The box tensor product $`M \mapsto M \boxtimes N` as a functor* from DG right modules over
+$`(\mathcal{A}, d)` to cochain complexes of {lean}`R`-modules, sending a morphism to its application
+to every entry of the row vectors. -/
 @[expose]
 noncomputable def boxCochainFunctor :
     DGRightModuleCat.{uR, uA, uM} h ⥤ CochainComplex (ModuleCat.{max uX uM} R) ℤ where
@@ -266,9 +278,9 @@ theorem boxCochainFunctor_map {M M' : DGRightModuleCat.{uR, uA, uM} h} (f : M �
   (rfl)
 
 variable (h) in
-/-- **The box tensor product is tensoring with the twisted module of `N`**, naturally in the DG
-right module: `M ⊠ N ≅ M ⊗_A K_N`
-(`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`). -/
+/-- *The box tensor product is tensoring with the twisted module of {lean}`N`*, naturally in the DG
+right module: $`M \boxtimes N \cong M \otimes_A K_N`
+({name}`TauCeti.TypeDStructure.boxCochainComplexIsoCoefficientCochainComplex`). -/
 noncomputable def boxCochainFunctorIso :
     N.boxCochainFunctor.{uR, uA, uX, uM} h hN ≅
       (N.toRowFiniteTwistingCocycle hN).coefficientFunctor h :=
@@ -284,10 +296,11 @@ theorem boxCochainFunctorIso_hom_app (M : DGRightModuleCat.{uR, uA, uM} h) :
 
 variable {N hN}
 
-/-- **For semi-free `A ⊠ N`, the box tensor product preserves quasi-isomorphisms.** If no infinite
-path of nonzero coefficients of `N` exists, a quasi-isomorphism `f : M → M'` of DG right modules
-induces a quasi-isomorphism `M ⊠ N → M' ⊠ N`: the twisted module of `N` is semi-free, hence
-K-flat (`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`). -/
+/-- *For semi-free $`A \boxtimes N`, the box tensor product preserves quasi-isomorphisms.* If no
+infinite path of nonzero coefficients of {lean}`N` exists, a quasi-isomorphism $`f : M \to M'` of DG
+right modules induces a quasi-isomorphism $`M \boxtimes N \to M' \boxtimes N`: the twisted module of
+{lean}`N` is semi-free, hence K-flat
+({name}`TauCeti.RowFiniteTwistingCocycle.quasiIso_coefficientFunctor_map`). -/
 theorem quasiIso_boxCochainFunctor_map (hwf : WellFounded fun y x ↦ N.coeff x y ≠ 0)
     {M M' : DGRightModuleCat.{uR, uA, uM} h} {f : M ⟶ M'} (hf : DGRightModuleCat.IsQuasiIso f) :
     QuasiIso ((N.boxCochainFunctor h hN).map f) :=
@@ -296,10 +309,10 @@ theorem quasiIso_boxCochainFunctor_map (hwf : WellFounded fun y x ↦ N.coeff x 
       ((wellFounded_mem_support_toRowFiniteTwistingCocycle_iff N hN).2 hwf) hf
 
 variable (N hN) (h) in
-/-- **The box tensor product as a morphism of localizers.** For semi-free `A ⊠ N`, the functor
-`M ↦ M ⊠ N` sends quasi-isomorphisms of DG right modules to quasi-isomorphisms of cochain
-complexes. Its `LocalizerMorphism.localizedFunctor` is the induced functor on the localizations,
-such as the derived categories. -/
+/-- *The box tensor product as a morphism of localizers.* For semi-free $`A \boxtimes N`, the
+functor $`M \mapsto M \boxtimes N` sends quasi-isomorphisms of DG right modules to
+quasi-isomorphisms of cochain complexes. Its {name}`LocalizerMorphism.localizedFunctor` is the
+induced functor on the localizations, such as the derived categories. -/
 noncomputable def boxLocalizerMorphism (hwf : WellFounded fun y x ↦ N.coeff x y ≠ 0) :
     LocalizerMorphism (DGRightModuleCat.quasiIsos.{uR, uA, uM} h)
       (HomologicalComplex.quasiIso (ModuleCat.{max uX uM} R) (ComplexShape.up ℤ)) where
@@ -319,8 +332,9 @@ section DerivedTensor
 variable {X : Type (max uA uX)} [Fintype X] {ind : X → ℤ} (N : TypeDStructure d ι X)
   (hN : ∀ x y, N.coeff x y ∈ 𝒜 (ind y - ind x + 1))
 
-/-- On a finitely supported vector `c`, read as the row vector `c` of `A ⊠ N`, the twisted
-differential of the twisted module of `N` is the box tensor differential of `A ⊠ N`. -/
+/-- On a finitely supported vector {lean}`c`, read as the row vector {lean}`c` of $`A \boxtimes N`,
+the twisted differential of the twisted module of {lean}`N` is the box tensor differential of
+$`A \boxtimes N`. -/
 private theorem rowFiniteTwistedDifferential_toRowFiniteTwistingCocycle (c : X →₀ A) :
     ⇑(rowFiniteTwistedDifferential (𝒜 := 𝒜) (d := d) (N.toRowFiniteTwistingCocycle hN).m c) =
       N.boxDifferential d c := by
@@ -335,14 +349,14 @@ variable {D₁ D₂ : Type*} [Category* D₁] [Category* D₂]
   (L₂ : CochainComplex (ModuleCat.{max uA uX uM} R) ℤ ⥤ D₂)
   [L₂.IsLocalization (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))]
 
-/-- **The box tensor product computes the derived tensor product.** Let `N` be a type `D`
-structure over a DG algebra `(𝒜, d)` in characteristic two, with coefficients of degree
-`ind y - ind x + 1` and no infinite path of nonzero coefficients, so that `A ⊠ N` is semi-free.
-Then the functor induced by `M ↦ M ⊠ N` on the localizations at the quasi-isomorphisms, such as
-the derived categories, is isomorphic to the derived tensor product `- ⊗^L_A (A ⊠ N)` with the DG
-left module `A ⊠ N` of row vectors `X → A`
-(`TauCeti.TypeDStructure.isDGLeftModule_boxDifferential`).
-The generators live in a universe containing that of `A`, as the generators of the canonical
+/-- *The box tensor product computes the derived tensor product.* Let {lean}`N` be a type $`D`
+structure over a DG algebra $`(\mathcal{A}, d)` in characteristic two, with coefficients of degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1` and no infinite path of nonzero coefficients,
+so that $`A \boxtimes N` is semi-free. Then the functor induced by $`M \mapsto M \boxtimes N` on the
+localizations at the quasi-isomorphisms, such as the derived categories, is isomorphic to the
+derived tensor product $`- \otimes^L_A (A \boxtimes N)` with the DG left module $`A \boxtimes N` of
+row vectors $`X \to A` ({name}`TauCeti.TypeDStructure.isDGLeftModule_boxDifferential`). The
+generators live in a universe containing that of {lean}`A`, as the generators of the canonical
 semi-free resolution do, so that both functors land in the same category of cochain complexes. -/
 theorem nonempty_localizedFunctor_boxLocalizerMorphism_iso_derivedTensor
     (hwf : WellFounded fun y x ↦ N.coeff x y ≠ 0) :

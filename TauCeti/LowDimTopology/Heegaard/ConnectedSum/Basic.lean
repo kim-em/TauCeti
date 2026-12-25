@@ -8,92 +8,102 @@ module
 public import TauCeti.LowDimTopology.Heegaard.AddBasepoint
 public import TauCeti.LowDimTopology.Heegaard.MapRegion
 import TauCeti.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Connected sum of a Heegaard diagram with the diagram of `S¹ × S²`
+# Connected sum of a Heegaard diagram with the diagram of $`S^1 \times S^2`
 
-A Heegaard diagram of the connected sum `Y # (S¹ × S²)` is obtained from a pointed diagram of `Y`
-by a local move inside a region `R₀`: draw a small `α`-circle and a small `β`-circle meeting in two
-points `p` and `q`, as when adding a basepoint, and attach a tube joining the lens enclosed by both
-circles to the rest of `R₀`. The tube raises the genus by one and makes both new circles
-nonseparating; they are then two isotopic curves meeting in two points, the standard genus-one
-diagram of `S¹ × S²` (`TauCeti.HeegaardRegionSystem.circleTimesSphere`), summed with the
-diagram of `Y` along its annulus. The complement of the new curves consists of the two bigons
-`B₁` and `B₂`, the former crescents, and of the region `R₀`, now joined to the lens by the tube.
-Each tube end removes an open disc, so the Euler characteristic of `R₀` drops by two. No basepoint
-is added.
+A Heegaard diagram of the connected sum $`Y \# (S^1 \times S^2)` is obtained from a pointed diagram
+of $`Y` by a local move inside a region $`R_0`: draw a small $`\alpha`-circle and a small
+$`\beta`-circle meeting in two points $`p` and $`q`, as when adding a basepoint, and attach a tube
+joining the lens enclosed by both circles to the rest of $`R_0`. The tube raises the genus by one
+and makes both new circles nonseparating; they are then two isotopic curves meeting in two points,
+the standard genus-one diagram of $`S^1 \times S^2`
+({name (scope := "TauCeti.LowDimTopology.Heegaard.CircleTimesSphere")}`TauCeti.HeegaardRegionSystem.circleTimesSphere`),
+summed with the diagram of $`Y` along its annulus. The complement of the new curves consists of the
+two bigons $`B_1` and $`B_2`, the former crescents, and of the region $`R_0`, now joined to the lens
+by the tube. Each tube end removes an open disc, so the Euler characteristic of $`R_0` drops by two.
+No basepoint is added.
 
-This file performs the move on the incidence data `TauCeti.HeegaardRegionSystem`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`) by relabelling the regions of the diagram
-with an added basepoint (`TauCeti.HeegaardRegionSystem.addBasepoint`): the lens becomes `R₀`
-(`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRegion`), and the basepoint added in the lens
-is dropped (`TauCeti.HeegaardRegionSystem.mapRegion`). The intersection points become
-`Point ⊕ Fin 2` and the regions `Region ⊕ Fin 2`, with `Sum.inr 0` and `Sum.inr 1` the bigons. The
-two diagrams share their intersection data, so the generators of the connected sum are the
-generators `(x, k)` of `TauCeti.HeegaardRegionSystem.addBasepointGenerator`, pairs of a generator
-of the original diagram and a new point.
+This file performs the move on the incidence data {name}`TauCeti.HeegaardRegionSystem`
+({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`) by relabelling the regions of the
+diagram with an added basepoint ({name}`TauCeti.HeegaardRegionSystem.addBasepoint`): the lens
+becomes $`R_0` ({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereRegion`), and the
+basepoint added in the lens is dropped ({name}`TauCeti.HeegaardRegionSystem.mapRegion`). The
+intersection points become $`\mathit{Point} \oplus \operatorname{Fin}(2)` and the regions
+$`\mathit{Region} \oplus \operatorname{Fin}(2)`, with {lean}`Sum.inr 0` and {lean}`Sum.inr 1` the
+bigons. The two diagrams share their intersection data, so the generators of the connected sum are
+the generators $`(x, k)` of {name}`TauCeti.HeegaardRegionSystem.addBasepointGenerator`, pairs of a
+generator of the original diagram and a new point.
 
-A domain `D` of the connected sum connects `(x, i)` to `(y, j)` exactly when its restriction to the
-old regions connects `x` to `y` and `D(B₁) + D(B₂) - 2 D(R₀) = j - i`
-(`TauCeti.HeegaardRegionSystem.isDomainBetween_sumCircleTimesSphere_iff`), and its Maslov index
-is `μ(D|_old) + D(B₁) + D(B₂) - 2 D(R₀)`
-(`TauCeti.HeegaardRegionSystem.maslovIndex_sumCircleTimesSphere`). When `R₀` contains a basepoint,
-the domains counted by the hat differential vanish on `R₀`, and they correspond exactly to the
-domains counted after adding a basepoint, which vanish on `R₀` and on the lens. So the hat
-complex of `Y # (S¹ × S²)` is the hat complex of `Y` tensored with the two-dimensional space `W`
-on `p` and `q` with zero differential
-(`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`),
-the chain-level form of `HF̂(Y # (S¹ × S²)) ≅ HF̂(Y) ⊗ HF̂(S¹ × S²)`. The two bigons are the
-counted domains from `p` to `q`; they cancel modulo two and put `p` and `q` one apart in relative
-Maslov grading.
+A domain $`D` of the connected sum connects $`(x, i)` to $`(y, j)` exactly when its restriction to
+the old regions connects $`x` to $`y` and $`D(B_1) + D(B_2) - 2 D(R_0) = j - i`
+({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_sumCircleTimesSphere_iff`), and its Maslov
+index is $`\mu(D|_{\mathrm{old}}) + D(B_1) + D(B_2) - 2 D(R_0)`
+({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_sumCircleTimesSphere`). When $`R_0` contains a
+basepoint, the domains counted by the hat differential vanish on $`R_0`, and they correspond exactly
+to the domains counted after adding a basepoint, which vanish on $`R_0` and on the lens. So the hat
+complex of $`Y \# (S^1 \times S^2)` is the hat complex of $`Y` tensored with the two-dimensional
+space $`W` on $`p` and $`q` with zero differential
+({forward}`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`),
+the chain-level form of
+$`\widehat{HF}(Y \# (S^1 \times S^2)) \cong \widehat{HF}(Y) \otimes \widehat{HF}(S^1 \times S^2)`.
+The two bigons are the counted domains from $`p` to $`q`; they cancel modulo two and put $`p` and
+$`q` one apart in relative Maslov grading.
 
-Unlike adding a basepoint, the connected sum creates a new periodic domain: `B₁ - B₂`, whose
-boundary is `α - β`, the class of the sphere `S²` in `S¹ × S²`. A domain of the connected sum is
-periodic exactly when its restriction to the old regions is periodic and its multiplicities on the
-two bigons add up to twice that on `R₀`
-(`TauCeti.HeegaardRegionSystem.mem_periodicDomains_sumCircleTimesSphere_iff`). So the periodic
-domains are the old ones, extended by their multiplicity on `R₀` over both bigons, plus multiples
-of `B₁ - B₂` (`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`), and the
+Unlike adding a basepoint, the connected sum creates a new periodic domain: $`B_1 - B_2`, whose
+boundary is $`\alpha - \beta`, the class of the sphere $`S^2` in $`S^1 \times S^2`. A domain of the
+connected sum is periodic exactly when its restriction to the old regions is periodic and its
+multiplicities on the two bigons add up to twice that on $`R_0`
+({forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_sumCircleTimesSphere_iff`). So the
+periodic domains are the old ones, extended by their multiplicity on $`R_0` over both bigons, plus
+multiples of $`B_1 - B_2`
+({forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`), and the
 connected sum is weakly admissible exactly when the original diagram is
-(`TauCeti.HeegaardRegionSystem.weaklyAdmissible_sumCircleTimesSphere_iff`).
+({forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_sumCircleTimesSphere_iff`).
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`: the connected sum of a diagram with the
-  diagram of `S¹ × S²`, taken in a region.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSphereEuler`: its region Euler characteristics.
-* `TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`: the periodic domains of
-  the connected sum are those of the original diagram times `ℤ`, the multiples of `B₁ - B₂`.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphere`: the connected sum of a diagram with
+  the diagram of $`S^1 \times S^2`, taken in a region.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSphereEuler`: its region Euler
+  characteristics.
+* {forward}`TauCeti.HeegaardRegionSystem.sumCircleTimesSpherePeriodicDomainsEquiv`: the periodic
+  domains of the connected sum are those of the original diagram times $`\mathbb{Z}`, the multiples
+  of $`B_1 - B_2`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_sumCircleTimesSphere_iff` and
-  `TauCeti.HeegaardRegionSystem.maslovIndex_sumCircleTimesSphere`: domains of the connected sum
-  and their Maslov indices.
-* `TauCeti.HeegaardRegionSystem.mem_periodicDomains_sumCircleTimesSphere_iff` and
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissible_sumCircleTimesSphere_iff`: its periodic domains
-  and weak admissibility.
-* `TauCeti.HeegaardRegionSystem.hatCoefficient_sumCircleTimesSphere`: the hat coefficient from
-  `(x, i)` to `(y, j)` is that from `x` to `y` when `i = j` and zero otherwise.
-* `TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`:
-  the hat differential of the connected sum is `∂ ⊗ 1` on `CF̂(Y) ⊗ W`.
-* `TauCeti.HeegaardRegionSystem.single_mem_hatDomains_sumCircleTimesSphere`: each bigon is a
-  counted domain from `(x, p)` to `(x, q)`.
-* `TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_self`,
-  `TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_zero_one` and
-  `TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_one_zero`: the domains counted by
-  the hat differential between the generators `(x, i)` and `(y, j)`.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_sumCircleTimesSphere_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_sumCircleTimesSphere`: domains of the connected
+  sum and their Maslov indices.
+* {forward}`TauCeti.HeegaardRegionSystem.mem_periodicDomains_sumCircleTimesSphere_iff` and
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_sumCircleTimesSphere_iff`: its periodic
+  domains and weak admissibility.
+* {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_sumCircleTimesSphere`: the hat coefficient
+  from $`(x, i)` to $`(y, j)` is that from $`x` to $`y` when $`i = j` and zero otherwise.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv`:
+  the hat differential of the connected sum is $`\partial \otimes 1` on
+  $`\widehat{CF}(Y) \otimes W`.
+* {forward}`TauCeti.HeegaardRegionSystem.single_mem_hatDomains_sumCircleTimesSphere`: each bigon is
+  a counted domain from $`(x, p)` to $`(x, q)`.
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_self`,
+  {forward}`TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_zero_one` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatDomains_sumCircleTimesSphere_one_zero`: the domains
+  counted by the hat differential between the generators $`(x, i)` and $`(y, j)`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2 (pointed Heegaard diagrams).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and three-manifold invariants: properties and
-  applications*, Ann. of Math. **159** (2004),
+  applications*, Ann. of Math. *159* (2004),
   [arXiv:math/0105202](https://arxiv.org/abs/math/0105202) (the connected sum formula
-  `HF̂(Y₁ # Y₂) ≅ HF̂(Y₁) ⊗ HF̂(Y₂)`, of which the main theorem here is the chain-level case of the
-  standard diagram of `S¹ × S²`).
+  $`\widehat{HF}(Y_1 \# Y_2) \cong \widehat{HF}(Y_1) \otimes \widehat{HF}(Y_2)`, of which the main
+  theorem here is the chain-level case of the standard diagram of $`S^1 \times S^2`).
 -/
 
 public section
@@ -114,9 +124,10 @@ section Construction
 
 variable (r₀ : Region)
 
-/-- The regions of the connected sum with `S¹ × S²` in the region `r₀`, as images of the regions
-of the diagram with a basepoint added in `r₀`: the two crescents become the two bigons
-`Sum.inr 0` and `Sum.inr 1`, and the lens `Sum.inr 2` is joined to `r₀` by the tube. -/
+/-- The regions of the connected sum with $`S^1 \times S^2` in the region {lean}`r₀`, as images of
+the regions of the diagram with a basepoint added in {lean}`r₀`: the two crescents become the two
+bigons {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, and the lens {lean}`Sum.inr 2` is joined to
+{lean}`r₀` by the tube. -/
 def sumCircleTimesSphereRegion : Region ⊕ Fin 3 → Region ⊕ Fin 2 :=
   Sum.elim Sum.inl ![Sum.inr 0, Sum.inr 1, Sum.inl r₀]
 
@@ -141,7 +152,7 @@ theorem sumCircleTimesSphereRegion_comp_inl :
     sumCircleTimesSphereRegion r₀ ∘ Sum.inl = (Sum.inl : Region → Region ⊕ Fin 2) :=
   (rfl)
 
-/-- The lens is joined to `r₀`. -/
+/-- The lens is joined to {lean}`r₀`. -/
 @[simp]
 theorem sumCircleTimesSphereRegion_inr_two :
     sumCircleTimesSphereRegion r₀ (Sum.inr 2) = Sum.inl r₀ :=
@@ -156,21 +167,22 @@ theorem sumCircleTimesSphereRegion_surjective : Surjective (sumCircleTimesSphere
     · exact ⟨Sum.inr 0, rfl⟩
     · exact ⟨Sum.inr 1, rfl⟩
 
-/-- The connected sum of the diagram with the genus-one diagram of `S¹ × S²`, taken in the region
-`r₀`. Inside `r₀` a new `α`-circle and a new `β`-circle, the last curves, meet in the two new
-points `Sum.inr 0` and `Sum.inr 1`, as for `TauCeti.HeegaardRegionSystem.addBasepoint`, and a tube
-joins the lens they enclose to the rest of `r₀`. The complementary regions are the old ones, the
-label `Sum.inl r₀` now standing for `r₀` joined to the lens, and the two bigons `Sum.inr 0` and
-`Sum.inr 1`; the basepoints are the old ones.
+/-- The connected sum of the diagram with the genus-one diagram of $`S^1 \times S^2`, taken in the
+region {lean}`r₀`. Inside {lean}`r₀` a new $`\alpha`-circle and a new $`\beta`-circle, the last
+curves, meet in the two new points {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, as for
+{name}`TauCeti.HeegaardRegionSystem.addBasepoint`, and a tube joins the lens they enclose to the
+rest of {lean}`r₀`. The complementary regions are the old ones, the label {lean}`Sum.inl r₀` now
+standing for {lean}`r₀` joined to the lens, and the two bigons {lean}`Sum.inr 0` and
+{lean}`Sum.inr 1`; the basepoints are the old ones.
 
-This is an abbreviation so that the connected sum visibly has the intersection data of the
-diagram with an added basepoint, and hence its generators, also to `simp` and `rw`. -/
+This is an abbreviation so that the connected sum visibly has the intersection data of the diagram
+with an added basepoint, and hence its generators, also to {tactic}`simp` and {tactic}`rw`. -/
 abbrev sumCircleTimesSphere :
     HeegaardRegionSystem (n + 1) (Point ⊕ Fin 2) (Region ⊕ Fin 2) Basepoint :=
   (H.addBasepoint r₀).mapRegion (sumCircleTimesSphereRegion_surjective r₀) (Sum.inl ∘ H.basepoint)
 
-/-- The regions to the left of the `α`-arcs: the bigon `B₁` and the region `r₀` for the two new
-arcs. -/
+/-- The regions to the left of the $`\alpha`-arcs: the bigon $`B_1` and the region {lean}`r₀` for
+the two new arcs. -/
 theorem sumCircleTimesSphere_alphaLeft :
     (H.sumCircleTimesSphere r₀).alphaLeft =
       Sum.elim (Sum.inl ∘ H.alphaLeft) ![Sum.inr 0, Sum.inl r₀] := by
@@ -179,8 +191,8 @@ theorem sumCircleTimesSphere_alphaLeft :
   · simp
   · fin_cases k <;> simp
 
-/-- The regions to the right of the `α`-arcs: the region `r₀` and the bigon `B₂` for the two new
-arcs. -/
+/-- The regions to the right of the $`\alpha`-arcs: the region {lean}`r₀` and the bigon $`B_2` for
+the two new arcs. -/
 theorem sumCircleTimesSphere_alphaRight :
     (H.sumCircleTimesSphere r₀).alphaRight =
       Sum.elim (Sum.inl ∘ H.alphaRight) ![Sum.inl r₀, Sum.inr 1] := by
@@ -189,8 +201,8 @@ theorem sumCircleTimesSphere_alphaRight :
   · simp
   · fin_cases k <;> simp
 
-/-- The regions to the left of the `β`-arcs: the region `r₀` and the bigon `B₂` for the two new
-arcs. -/
+/-- The regions to the left of the $`\beta`-arcs: the region {lean}`r₀` and the bigon $`B_2` for the
+two new arcs. -/
 theorem sumCircleTimesSphere_betaLeft :
     (H.sumCircleTimesSphere r₀).betaLeft =
       Sum.elim (Sum.inl ∘ H.betaLeft) ![Sum.inl r₀, Sum.inr 1] := by
@@ -199,8 +211,8 @@ theorem sumCircleTimesSphere_betaLeft :
   · simp
   · fin_cases k <;> simp
 
-/-- The regions to the right of the `β`-arcs: the bigon `B₁` and the region `r₀` for the two new
-arcs. -/
+/-- The regions to the right of the $`\beta`-arcs: the bigon $`B_1` and the region {lean}`r₀` for
+the two new arcs. -/
 theorem sumCircleTimesSphere_betaRight :
     (H.sumCircleTimesSphere r₀).betaRight =
       Sum.elim (Sum.inl ∘ H.betaRight) ![Sum.inr 0, Sum.inl r₀] := by
@@ -221,13 +233,13 @@ section Euler
 
 variable [DecidableEq Region]
 
-/-- The region Euler characteristics of the connected sum with `S¹ × S²` in `r₀`: each end of the
-tube removes an open disc from `r₀`, so its Euler characteristic drops by two, and the two bigons
-are discs. -/
+/-- The region Euler characteristics of the connected sum with $`S^1 \times S^2` in {lean}`r₀`: each
+end of the tube removes an open disc from {lean}`r₀`, so its Euler characteristic drops by two, and
+the two bigons are discs. -/
 def sumCircleTimesSphereEuler (χ : Region → ℤ) (r₀ : Region) : Region ⊕ Fin 2 → ℤ :=
   Sum.elim (χ - Pi.single r₀ 2) 1
 
-/-- The Euler characteristic of an old region, two less for `r₀`. -/
+/-- The Euler characteristic of an old region, two less for {lean}`r₀`. -/
 @[simp]
 theorem sumCircleTimesSphereEuler_inl (χ : Region → ℤ) (r₀ r : Region) :
     sumCircleTimesSphereEuler χ r₀ (Sum.inl r) = χ r - (Pi.single r₀ 2 : Region → ℤ) r :=
@@ -242,8 +254,8 @@ theorem sumCircleTimesSphereEuler_inr (χ : Region → ℤ) (r₀ : Region) (k :
 variable [Fintype Region]
 
 /-- The connected sum has the same total Euler characteristic of regions and two more intersection
-points, so `∑ χ(R) - #(α ∩ β)`, the Euler characteristic of the closed surface, drops by two: the
-genus goes up by one. -/
+points, so $`\sum \chi(R) - \#(\alpha \cap \beta)`, the Euler characteristic of the closed surface,
+drops by two: the genus goes up by one. -/
 theorem sum_sumCircleTimesSphereEuler_sub_card [Fintype Point] (χ : Region → ℤ) (r₀ : Region) :
     ∑ r, sumCircleTimesSphereEuler χ r₀ r - Fintype.card (Point ⊕ Fin 2) =
       ∑ r, χ r - Fintype.card Point - 2 := by
@@ -256,9 +268,9 @@ section Domain
 
 variable (r₀ : Region) {x y : H.Generator} {i j : Fin 2}
 
-/-- A domain of the connected sum connects `(x, i)` to `(y, j)` exactly when its restriction to the
-old regions connects `x` to `y` and the multiplicities of the two bigons and of `r₀` satisfy
-`D(B₁) + D(B₂) - 2 D(r₀) = j - i`. -/
+/-- A domain of the connected sum connects $`(x, i)` to $`(y, j)` exactly when its restriction to
+the old regions connects {lean}`x` to {lean}`y` and the multiplicities of the two bigons and of
+{lean}`r₀` satisfy $`D(B_1) + D(B_2) - 2 D(r_0) = j - i`. -/
 theorem isDomainBetween_sumCircleTimesSphere_iff {D : Region ⊕ Fin 2 → ℤ} :
     (H.sumCircleTimesSphere r₀).IsDomainBetween (H.addBasepointGenerator r₀ x i)
         (H.addBasepointGenerator r₀ y j) D ↔
@@ -273,9 +285,9 @@ theorem isDomainBetween_sumCircleTimesSphere_iff {D : Region ⊕ Fin 2 → ℤ} 
   · rintro ⟨hD, hs⟩
     exact ⟨hD, by linarith⟩
 
-/-- A domain of the connected sum with `S¹ × S²` in `r₀` is periodic exactly when its restriction
-to the old regions is periodic and the multiplicities of the two bigons add up to twice that of
-`r₀`. -/
+/-- A domain of the connected sum with $`S^1 \times S^2` in {lean}`r₀` is periodic exactly when its
+restriction to the old regions is periodic and the multiplicities of the two bigons add up to twice
+that of {lean}`r₀`. -/
 theorem mem_periodicDomains_sumCircleTimesSphere_iff {P : Region ⊕ Fin 2 → ℤ} :
     P ∈ (H.sumCircleTimesSphere r₀).periodicDomains ↔
       P ∘ Sum.inl ∈ H.periodicDomains ∧ P (Sum.inr 0) + P (Sum.inr 1) = 2 * P (Sum.inl r₀) := by
@@ -283,12 +295,12 @@ theorem mem_periodicDomains_sumCircleTimesSphere_iff {P : Region ⊕ Fin 2 → �
   simp [funext_iff, Sum.forall, Fin.forall_fin_two]
   grind
 
-/-- **The periodic domains of the connected sum with `S¹ × S²`.** The periodic domains of the
-connected sum with `S¹ × S²` in `r₀` are those of the original diagram together with the multiples
-of the difference `B₁ - B₂` of the two bigons. The pair `(Q, a)` goes to the extension of `Q` with
-multiplicities `Q(r₀) + a` on `B₁` and `Q(r₀) - a` on `B₂`, and a periodic domain `P` goes to its
-restriction to the old regions and `P(B₁) - P(r₀)`. Geometrically, `B₁ - B₂` is the class of the
-sphere `S²` in `S¹ × S²`. -/
+/-- *The periodic domains of the connected sum with $`S^1 \times S^2`.* The periodic domains of the
+connected sum with $`S^1 \times S^2` in {lean}`r₀` are those of the original diagram together with
+the multiples of the difference $`B_1 - B_2` of the two bigons. The pair $`(Q, a)` goes to the
+extension of $`Q` with multiplicities $`Q(r_0) + a` on $`B_1` and $`Q(r_0) - a` on $`B_2`, and a
+periodic domain $`P` goes to its restriction to the old regions and $`P(B_1) - P(r_0)`.
+Geometrically, $`B_1 - B_2` is the class of the sphere $`S^2` in $`S^1 \times S^2`. -/
 def sumCircleTimesSpherePeriodicDomainsEquiv :
     H.periodicDomains × ℤ ≃+ (H.sumCircleTimesSphere r₀).periodicDomains where
   toFun c := ⟨Sum.elim (c.1 : Region → ℤ)
@@ -314,8 +326,8 @@ def sumCircleTimesSpherePeriodicDomainsEquiv :
     · rfl
     · fin_cases k <;> simp <;> ring
 
-/-- The periodic domain attached to `(Q, a)` is `Q` extended by `Q(r₀) + a` on `B₁` and
-`Q(r₀) - a` on `B₂`. -/
+/-- The periodic domain attached to $`(Q, a)` is $`Q` extended by $`Q(r_0) + a` on $`B_1` and
+$`Q(r_0) - a` on $`B_2`. -/
 @[simp]
 theorem coe_sumCircleTimesSpherePeriodicDomainsEquiv_apply (c : H.periodicDomains × ℤ) :
     (H.sumCircleTimesSpherePeriodicDomainsEquiv r₀ c : Region ⊕ Fin 2 → ℤ) =
@@ -331,8 +343,8 @@ theorem coe_sumCircleTimesSpherePeriodicDomainsEquiv_symm_apply_fst
       (P : Region ⊕ Fin 2 → ℤ) ∘ Sum.inl :=
   (rfl)
 
-/-- The multiple of `B₁ - B₂` attached to a periodic domain `P` of the connected sum is
-`P(B₁) - P(r₀)`. -/
+/-- The multiple of $`B_1 - B_2` attached to a periodic domain {lean}`P` of the connected sum is
+$`P(B_1) - P(r_0)`. -/
 @[simp]
 theorem sumCircleTimesSpherePeriodicDomainsEquiv_symm_apply_snd
     (P : (H.sumCircleTimesSphere r₀).periodicDomains) :
@@ -340,7 +352,7 @@ theorem sumCircleTimesSpherePeriodicDomainsEquiv_symm_apply_snd
       (P : Region ⊕ Fin 2 → ℤ) (Sum.inr 0) - (P : Region ⊕ Fin 2 → ℤ) (Sum.inl r₀) :=
   (rfl)
 
-/-- The periodic domain attached to `(0, 1)` is the difference `B₁ - B₂` of the two bigons. -/
+/-- The periodic domain attached to $`(0, 1)` is the difference $`B_1 - B_2` of the two bigons. -/
 theorem coe_sumCircleTimesSpherePeriodicDomainsEquiv_zero_one [DecidableEq Region] :
     (H.sumCircleTimesSpherePeriodicDomainsEquiv r₀ (0, 1) : Region ⊕ Fin 2 → ℤ) =
       Pi.single (Sum.inr 0) 1 - Pi.single (Sum.inr 1) 1 := by
@@ -348,8 +360,8 @@ theorem coe_sumCircleTimesSpherePeriodicDomainsEquiv_zero_one [DecidableEq Regio
   · simp
   · fin_cases k <;> simp
 
-/-- The difference `B₁ - B₂` of the two bigons is a periodic domain of the connected sum, with
-boundary `α - β`: the class of the sphere `S²` in `S¹ × S²`. -/
+/-- The difference $`B_1 - B_2` of the two bigons is a periodic domain of the connected sum, with
+boundary $`\alpha - \beta`: the class of the sphere $`S^2` in $`S^1 \times S^2`. -/
 theorem single_sub_single_mem_periodicDomains_sumCircleTimesSphere [DecidableEq Region] :
     Pi.single (Sum.inr 0) 1 - Pi.single (Sum.inr 1) 1 ∈
       (H.sumCircleTimesSphere r₀).periodicDomains := by
@@ -360,8 +372,8 @@ theorem single_sub_single_mem_periodicDomains_sumCircleTimesSphere [DecidableEq 
   rw [this]
   exact zero_mem _
 
-/-- The connected sum with `S¹ × S²` in any region is weakly admissible exactly when the original
-diagram is: its new periodic domains `k (B₁ - B₂)` have coefficients of both signs. -/
+/-- The connected sum with $`S^1 \times S^2` in any region is weakly admissible exactly when the
+original diagram is: its new periodic domains $`k (B_1 - B_2)` have coefficients of both signs. -/
 theorem weaklyAdmissible_sumCircleTimesSphere_iff :
     (H.sumCircleTimesSphere r₀).WeaklyAdmissible ↔ H.WeaklyAdmissible := by
   simp only [weaklyAdmissible_iff, H.mem_periodicDomains_sumCircleTimesSphere_iff r₀]
@@ -392,9 +404,9 @@ section MaslovIndex
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region)
 
-/-- The Maslov index of a domain `D` of the connected sum is that of its pullback `D ∘ f` to the
-diagram with an added basepoint, where `f` joins the lens to `r₀`, minus `2 D(r₀)`: the tube
-lowers the Euler characteristic of `r₀` and the lens together by two. -/
+/-- The Maslov index of a domain {lean}`D` of the connected sum is that of its pullback $`D \circ f`
+to the diagram with an added basepoint, where $`f` joins the lens to {lean}`r₀`, minus $`2 D(r_0)`:
+the tube lowers the Euler characteristic of {lean}`r₀` and the lens together by two. -/
 theorem maslovIndex_sumCircleTimesSphere_eq_maslovIndex_addBasepoint_sub (χ : Region → ℤ)
     (x y : (H.addBasepoint r₀).Generator) (D : Region ⊕ Fin 2 → ℤ) :
     (H.sumCircleTimesSphere r₀).maslovIndex (sumCircleTimesSphereEuler χ r₀) x y D =
@@ -409,8 +421,9 @@ theorem maslovIndex_sumCircleTimesSphere_eq_maslovIndex_addBasepoint_sub (χ : R
   push_cast
   ring
 
-/-- The Maslov index of a domain `D` of the connected sum from `(x, i)` to `(y, j)` is
-`μ(D|_old) + D(B₁) + D(B₂) - 2 D(r₀)`, where `D|_old` is its restriction to the old regions. -/
+/-- The Maslov index of a domain {lean}`D` of the connected sum from $`(x, i)` to $`(y, j)` is
+$`\mu(D|_{\mathrm{old}}) + D(B_1) + D(B_2) - 2 D(r_0)`, where $`D|_{\mathrm{old}}` is its
+restriction to the old regions. -/
 theorem maslovIndex_sumCircleTimesSphere (χ : Region → ℤ) (x y : H.Generator) (i j : Fin 2)
     (D : Region ⊕ Fin 2 → ℤ) :
     (H.sumCircleTimesSphere r₀).maslovIndex (sumCircleTimesSphereEuler χ r₀)
@@ -430,15 +443,15 @@ section Nice
 
 variable [Fintype Point] [DecidableEq Region] (r₀ : Region)
 
-/-- An old region other than `r₀` keeps its corners in the connected sum with `S¹ × S²` in
-`r₀`. -/
+/-- An old region other than {lean}`r₀` keeps its corners in the connected sum with
+$`S^1 \times S^2` in {lean}`r₀`. -/
 theorem cornerCount_sumCircleTimesSphere_inl_of_ne {r : Region} (hr : r ≠ r₀) :
     (H.sumCircleTimesSphere r₀).cornerCount (Sum.inl r) = H.cornerCount r := by
   simp only [cornerCount_eq_card, Finset.card_filter, Fintype.sum_prod_type,
     Fintype.sum_sum_type, Fin.sum_univ_two, Fin.sum_univ_four]
   simp [cornerRegion_eq, hr.symm]
 
-/-- The two bigons of the connected sum with `S¹ × S²` have two corners each, at the two new
+/-- The two bigons of the connected sum with $`S^1 \times S^2` have two corners each, at the two new
 points. -/
 @[simp]
 theorem cornerCount_sumCircleTimesSphere_inr (k : Fin 2) :
@@ -447,9 +460,10 @@ theorem cornerCount_sumCircleTimesSphere_inr (k : Fin 2) :
     Fintype.sum_sum_type, Fin.sum_univ_two, Fin.sum_univ_four]
   fin_cases k <;> simp [cornerRegion_eq]
 
-/-- **Nice connected sums with `S¹ × S²`.** When `r₀` contains a basepoint, the connected sum with
-`S¹ × S²` in `r₀` is nice exactly when the original diagram is: the two new regions are bigons,
-`r₀` keeps its basepoint, and the other regions keep their Euler characteristics and corners. -/
+/-- *Nice connected sums with $`S^1 \times S^2`.* When {lean}`r₀` contains a basepoint, the
+connected sum with $`S^1 \times S^2` in {lean}`r₀` is nice exactly when the original diagram is: the
+two new regions are bigons, {lean}`r₀` keeps its basepoint, and the other regions keep their Euler
+characteristics and corners. -/
 theorem isNice_sumCircleTimesSphere_iff {χ : Region → ℤ} (hr₀ : r₀ ∈ Set.range H.basepoint) :
     (H.sumCircleTimesSphere r₀).IsNice (sumCircleTimesSphereEuler χ r₀) ↔ H.IsNice χ := by
   obtain ⟨z₀, rfl⟩ := hr₀
@@ -467,8 +481,8 @@ section Hat
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) {χ : Region → ℤ}
 
-/-- When `r₀` contains a basepoint, a domain of the connected sum is counted by its hat
-differential exactly when its pullback, which puts the multiplicity of `r₀` on the lens, is
+/-- When {lean}`r₀` contains a basepoint, a domain of the connected sum is counted by its hat
+differential exactly when its pullback, which puts the multiplicity of {lean}`r₀` on the lens, is
 counted by the hat differential of the diagram with an added basepoint. -/
 theorem mem_hatDomains_sumCircleTimesSphere_iff (hr₀ : r₀ ∈ Set.range H.basepoint)
     {x y : (H.addBasepoint r₀).Generator} {D : Region ⊕ Fin 2 → ℤ} :
@@ -490,9 +504,9 @@ theorem mem_hatDomains_sumCircleTimesSphere_iff (hr₀ : r₀ ∈ Set.range H.ba
     have h₀ := hz z₀
     exact ⟨hD, hz, hD₀, by rw [h₀]; simpa using hμ⟩
 
-/-- When `r₀` contains a basepoint, the domains counted by the hat differential of the diagram
-with an added basepoint in `r₀` are the pullbacks of those counted by the hat differential of the
-connected sum: they vanish on `r₀` and on the lens alike. -/
+/-- When {lean}`r₀` contains a basepoint, the domains counted by the hat differential of the diagram
+with an added basepoint in {lean}`r₀` are the pullbacks of those counted by the hat differential of
+the connected sum: they vanish on {lean}`r₀` and on the lens alike. -/
 theorem hatDomains_addBasepoint_eq_image_hatDomains_sumCircleTimesSphere
     (hr₀ : r₀ ∈ Set.range H.basepoint) (x y : (H.addBasepoint r₀).Generator) :
     (H.addBasepoint r₀).hatDomains (addBasepointEuler χ r₀) x y =
@@ -521,8 +535,9 @@ theorem hatDomains_addBasepoint_eq_image_hatDomains_sumCircleTimesSphere
   · rintro ⟨D, hD, rfl⟩
     exact (H.mem_hatDomains_sumCircleTimesSphere_iff r₀ hr₀).mp hD
 
-/-- When `r₀` contains a basepoint, the connected sum with `S¹ × S²` in `r₀` and the diagram with
-an added basepoint in `r₀` have the same hat coefficients between their common generators. -/
+/-- When {lean}`r₀` contains a basepoint, the connected sum with $`S^1 \times S^2` in {lean}`r₀` and
+the diagram with an added basepoint in {lean}`r₀` have the same hat coefficients between their
+common generators. -/
 theorem hatCoefficient_sumCircleTimesSphere_eq_hatCoefficient_addBasepoint
     (hr₀ : r₀ ∈ Set.range H.basepoint) (x y : (H.addBasepoint r₀).Generator) :
     (H.sumCircleTimesSphere r₀).hatCoefficient (sumCircleTimesSphereEuler χ r₀) x y =
@@ -531,10 +546,10 @@ theorem hatCoefficient_sumCircleTimesSphere_eq_hatCoefficient_addBasepoint
     H.hatDomains_addBasepoint_eq_image_hatDomains_sumCircleTimesSphere r₀ hr₀,
     Set.ncard_image_of_injective _ (sumCircleTimesSphereRegion_surjective r₀).injective_comp_right]
 
-/-- The coefficient of the hat differential of the connected sum with `S¹ × S²` in a region
-containing a basepoint, from `(x, i)` to `(y, j)`, is that of the original diagram from `x` to `y`
-when `i = j`, and zero otherwise: from `p` to `q` the counted domains are the pairs of an old
-domain of Maslov index zero and one of the two bigons, which cancel modulo two. -/
+/-- The coefficient of the hat differential of the connected sum with $`S^1 \times S^2` in a region
+containing a basepoint, from $`(x, i)` to $`(y, j)`, is that of the original diagram from {lean}`x`
+to {lean}`y` when $`i = j`, and zero otherwise: from $`p` to $`q` the counted domains are the pairs
+of an old domain of Maslov index zero and one of the two bigons, which cancel modulo two. -/
 theorem hatCoefficient_sumCircleTimesSphere (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) (i j : Fin 2) :
     (H.sumCircleTimesSphere r₀).hatCoefficient (sumCircleTimesSphereEuler χ r₀)
@@ -544,7 +559,7 @@ theorem hatCoefficient_sumCircleTimesSphere (hr₀ : r₀ ∈ Set.range H.basepo
     H.hatCoefficient_addBasepoint r₀ hr₀]
 
 /-- Each of the two bigons is a domain counted by the hat differential of the connected sum from
-`(x, p)` to `(x, q)`: it has Maslov index one and avoids all basepoints, so `p` and `q` lie one
+$`(x, p)` to $`(x, q)`: it has Maslov index one and avoids all basepoints, so $`p` and $`q` lie one
 apart in relative Maslov grading. -/
 theorem single_mem_hatDomains_sumCircleTimesSphere (x : H.Generator) (k : Fin 2) :
     Pi.single (Sum.inr k) 1 ∈
@@ -561,9 +576,9 @@ theorem single_mem_hatDomains_sumCircleTimesSphere (x : H.Generator) (k : Fin 2)
     · fin_cases k <;> fin_cases m <;> simp
   · fin_cases k <;> simp
 
-/-- When `r₀` contains a basepoint, a description of the domains counted by the hat differential
-of the diagram with an added basepoint as an image `f '' T` gives one of the connected sum as
-`g '' T`, as soon as each `g t` pulls back to `f t`. -/
+/-- When {lean}`r₀` contains a basepoint, a description of the domains counted by the hat
+differential of the diagram with an added basepoint as an image $`f '' T` gives one of the connected
+sum as $`g '' T`, as soon as each $`g(t)` pulls back to $`f(t)`. -/
 private theorem hatDomains_sumCircleTimesSphere_eq_image {α : Type*}
     (hr₀ : r₀ ∈ Set.range H.basepoint) {x y : (H.addBasepoint r₀).Generator} {T : Set α}
     {f : α → Region ⊕ Fin 3 → ℤ} {g : α → Region ⊕ Fin 2 → ℤ}
@@ -575,8 +590,8 @@ private theorem hatDomains_sumCircleTimesSphere_eq_image {α : Type*}
     Set.image_image]
   exact (Set.image_congr hfg).symm
 
-/-- Between generators with the same new point, the domains counted by the hat differential of
-the connected sum with `S¹ × S²` in a region containing a basepoint are those of the original
+/-- Between generators with the same new point, the domains counted by the hat differential of the
+connected sum with $`S^1 \times S^2` in a region containing a basepoint are those of the original
 diagram, extended by zero on the two bigons. -/
 theorem hatDomains_sumCircleTimesSphere_self (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) (i : Fin 2) :
@@ -593,9 +608,9 @@ theorem hatDomains_sumCircleTimesSphere_self (hr₀ : r₀ ∈ Set.range H.basep
   · rfl
   · fin_cases k <;> simp [hz]
 
-/-- From the new point `p` to the new point `q`, a domain counted by the hat differential of the
-connected sum with `S¹ × S²` in a region containing a basepoint is a nonnegative domain of Maslov
-index zero of the original diagram avoiding the basepoints, together with one of the two
+/-- From the new point $`p` to the new point $`q`, a domain counted by the hat differential of the
+connected sum with $`S^1 \times S^2` in a region containing a basepoint is a nonnegative domain of
+Maslov index zero of the original diagram avoiding the basepoints, together with one of the two
 bigons. -/
 theorem hatDomains_sumCircleTimesSphere_zero_one (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) :
@@ -615,8 +630,8 @@ theorem hatDomains_sumCircleTimesSphere_zero_one (hr₀ : r₀ ∈ Set.range H.b
   · rfl
   · fin_cases m <;> fin_cases k <;> simp [hz₀]
 
-/-- No domain counted by the hat differential of the connected sum with `S¹ × S²` in a region
-containing a basepoint runs from the new point `q` to the new point `p`. -/
+/-- No domain counted by the hat differential of the connected sum with $`S^1 \times S^2` in a
+region containing a basepoint runs from the new point $`q` to the new point $`p`. -/
 theorem hatDomains_sumCircleTimesSphere_one_zero (hr₀ : r₀ ∈ Set.range H.basepoint)
     (x y : H.Generator) :
     (H.sumCircleTimesSphere r₀).hatDomains (sumCircleTimesSphereEuler χ r₀)
@@ -631,8 +646,9 @@ section Differential
 
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] (r₀ : Region) {χ : Region → ℤ}
 
-/-- When `r₀` contains a basepoint, the connected sum with `S¹ × S²` in `r₀` and the diagram with
-an added basepoint in `r₀` have the same hat differential on their common chain group. -/
+/-- When {lean}`r₀` contains a basepoint, the connected sum with $`S^1 \times S^2` in {lean}`r₀` and
+the diagram with an added basepoint in {lean}`r₀` have the same hat differential on their common
+chain group. -/
 theorem hatDifferential_sumCircleTimesSphere_eq_hatDifferential_addBasepoint
     (hr₀ : r₀ ∈ Set.range H.basepoint) :
     (H.sumCircleTimesSphere r₀).hatDifferential (sumCircleTimesSphereEuler χ r₀) =
@@ -641,11 +657,13 @@ theorem hatDifferential_sumCircleTimesSphere_eq_hatDifferential_addBasepoint
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, hatDifferential_single_apply,
     H.hatCoefficient_sumCircleTimesSphere_eq_hatCoefficient_addBasepoint r₀ hr₀]
 
-/-- The hat differential of the connected sum with `S¹ × S²` in a region containing a basepoint is
-`∂ ⊗ 1` on `CF̂(Y) ⊗ W`, where `∂` is the hat differential of the original diagram and `W` is the
-two-dimensional space on the two new points with zero differential: under the identification
-`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv`, sending `x ⊗ k` to the generator `(x, k)`,
-the hat complex of the connected sum is the tensor product of the original one with `W`. -/
+/-- The hat differential of the connected sum with $`S^1 \times S^2` in a region containing a
+basepoint is $`\partial \otimes 1` on $`\widehat{CF}(Y) \otimes W`, where $`\partial` is the hat
+differential of the original diagram and $`W` is the two-dimensional space on the two new points
+with zero differential: under the identification
+{name}`TauCeti.HeegaardRegionSystem.addBasepointChainEquiv`, sending $`x \otimes k` to the generator
+$`(x, k)`, the hat complex of the connected sum is the tensor product of the original one with $`W`.
+-/
 theorem hatDifferential_sumCircleTimesSphere_comp_addBasepointChainEquiv
     (hr₀ : r₀ ∈ Set.range H.basepoint) :
     (H.sumCircleTimesSphere r₀).hatDifferential (sumCircleTimesSphereEuler χ r₀) ∘ₗ

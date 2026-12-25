@@ -9,71 +9,79 @@ public import TauCeti.LowDimTopology.Heegaard.StrongAdmissibility
 public import TauCeti.LowDimTopology.Heegaard.Triple.PushOff.Admissibility
 public import TauCeti.LowDimTopology.Heegaard.Triple.SpincAdmissibility
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong admissibility of the push-off triple
 
-Let `(Σ, α, β, γ, z)` be the push-off triple `TauCeti.HeegaardRegionSystem.pushOffTriple` of a
-pointed Heegaard diagram `H = (Σ, α, β, z)`, in which every `γⱼ` is a small push-off of `βⱼ` with a
-finger back across `βⱼ`. Ozsváth and Szabó compare the minus and plus Floer complexes of `(α, β)`
-and `(α, γ)` by the triangle map of this triple at the top generator `Θ` of `(β, γ)`. That map
-counts triangles of every basepoint multiplicity, and its finiteness is strong admissibility of
-the triple for the spin^c structures concerned. This file shows that the triple is strongly
-admissible at a triangle domain with corners `x`, `y`, `w` exactly when `H` is strongly admissible
-at `x`.
+Let $`(\Sigma, \alpha, \beta, \gamma, z)` be the push-off triple
+{name}`TauCeti.HeegaardRegionSystem.pushOffTriple` of a pointed Heegaard diagram
+$`H = (\Sigma, \alpha, \beta, z)`, in which every $`\gamma_j` is a small push-off of $`\beta_j` with
+a finger back across $`\beta_j`. Ozsváth and Szabó compare the minus and plus Floer complexes of
+$`(\alpha, \beta)` and $`(\alpha, \gamma)` by the triangle map of this triple at the top generator
+$`\Theta` of $`(\beta, \gamma)`. That map counts triangles of every basepoint multiplicity, and its
+finiteness is strong admissibility of the triple for the spin^c structures concerned. This file
+shows that the triple is strongly admissible at a triangle domain with corners $`x`, $`y`, $`w`
+exactly when $`H` is strongly admissible at $`x`.
 
-The regions of the triple are those of `H`, which keep their Euler characteristics `χ`, and the
-pieces of the thin regions between the `βⱼ` and the `γⱼ`, which are disks. So the triple carries
-the Euler characteristics `Sum.elim χ 1`.
+The regions of the triple are those of $`H`, which keep their Euler characteristics $`\chi`, and the
+pieces of the thin regions between the $`\beta_j` and the $`\gamma_j`, which are disks. So the
+triple carries the Euler characteristics $`\operatorname{Sum.elim}(\chi, 1)`.
 
-* **Periodic domains of `H`.** A domain `D` of `H` read in the triple
-  (`TauCeti.HeegaardRegionSystem.pushOffAlphaBetaRegion`) has the point measure of `D` at every
-  point of `α ∩ β`. At the copy `q'` in `α ∩ γ` of a point `q` the four corners lie in the
-  regions of `H` to the right of the `β`-arcs ending and starting at `q`, and at a point of
-  `β ∩ γ` on `βⱼ` they lie in the two regions of `H` on either side of the `β`-arc starting at
-  `pⱼ`. So the point measures there and the Euler characteristics of the thin pieces cancel, and
-  the Euler measure of `D` read in the triple is that of `D`
-  (`TauCeti.HeegaardRegionSystem.eulerMeasure_comp_pushOffAlphaBetaRegion`).
-* **Thin annuli.** A sum `Q` of thin annuli has point measure half its coefficient at the points
-  of `α ∩ β` and of `α ∩ γ` on the curve, and zero at the points of `β ∩ γ`, where the bigon of the
-  finger cancels the strip. So its Euler measure vanishes
-  (`TauCeti.HeegaardRegionSystem.eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon`), and so
-  does its point measure at every generator of `(β, γ)`: thin annuli do not change the Maslov
-  index.
-* **The Maslov index.** Every triply periodic domain `P` is a periodic domain of `H` read in the
+* *Periodic domains of $`H`.* A domain $`D` of $`H` read in the triple
+  ({name}`TauCeti.HeegaardRegionSystem.pushOffAlphaBetaRegion`) has the point measure of $`D` at
+  every point of $`\alpha \cap \beta`. At the copy $`q'` in $`\alpha \cap \gamma` of a point $`q`
+  the four corners lie in the regions of $`H` to the right of the $`\beta`-arcs ending and starting
+  at $`q`, and at a point of $`\beta \cap \gamma` on $`\beta_j` they lie in the two regions of $`H`
+  on either side of the $`\beta`-arc starting at $`p_j`. So the point measures there and the Euler
+  characteristics of the thin pieces cancel, and the Euler measure of $`D` read in the triple is
+  that of $`D` ({forward}`TauCeti.HeegaardRegionSystem.eulerMeasure_comp_pushOffAlphaBetaRegion`).
+* *Thin annuli.* A sum $`Q` of thin annuli has point measure half its coefficient at the points of
+  $`\alpha \cap \beta` and of $`\alpha \cap \gamma` on the curve, and zero at the points of
+  $`\beta \cap \gamma`, where the bigon of the finger cancels the strip. So its Euler measure
+  vanishes
+  ({forward}`TauCeti.HeegaardRegionSystem.eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon`), and
+  so does its point measure at every generator of $`(\beta, \gamma)`: thin annuli do not change the
+  Maslov index.
+* *The Maslov index.* Every triply periodic domain $`P` is a periodic domain of $`H` read in the
   triple plus thin annuli, so by Sarkar's additivity the change of the Maslov index of a triangle
-  domain `E` when `P` is added is the Maslov index of the periodic domain `P` restricts to on `H`
-  (`TauCeti.HeegaardRegionSystem.periodicMaslovIndex_pushOffTriple`).
-* **Strong admissibility.** A nonzero triply periodic domain whose restriction to `H` vanishes is
-  a nonzero sum of thin annuli, of index zero, with multiplicity `cⱼ` on the piece after `θⱼ¹` and
-  `-cⱼ` on the bigon. So the push-off triple is strongly admissible at `E` exactly when `H` is
-  strongly admissible at `x` (`TauCeti.HeegaardRegionSystem.stronglyAdmissible_pushOffTriple_iff`).
-  When the Euler characteristics `Sum.elim χ 1` satisfy the closed-surface identity `hχ` of
-  `StronglyAdmissible.finite_setOf_nonneg_sub_mem_maslovIndex_eq` (in the namespace
-  `TauCeti.HeegaardTripleRegionSystem`), that lemma then makes the nonnegative triangle domains
-  of each Maslov index in the class of `E`, up to copies of the whole surface, finitely many;
-  this file does not prove that identity for the push-off triple.
+  domain $`E` when $`P` is added is the Maslov index of the periodic domain $`P` restricts to on
+  $`H` ({forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndex_pushOffTriple`).
+* *Strong admissibility.* A nonzero triply periodic domain whose restriction to $`H` vanishes is a
+  nonzero sum of thin annuli, of index zero, with multiplicity $`c_j` on the piece after
+  $`\theta_j^1` and $`-c_j` on the bigon. So the push-off triple is strongly admissible at $`E`
+  exactly when $`H` is strongly admissible at $`x`
+  ({forward}`TauCeti.HeegaardRegionSystem.stronglyAdmissible_pushOffTriple_iff`). When the Euler
+  characteristics $`\operatorname{Sum.elim}(\chi, 1)` satisfy the closed-surface identity hχ of
+  {name (full := TauCeti.HeegaardTripleRegionSystem.StronglyAdmissible.finite_setOf_nonneg_sub_mem_maslovIndex_eq)}`StronglyAdmissible.finite_setOf_nonneg_sub_mem_maslovIndex_eq`
+  (in the namespace {name}`TauCeti.HeegaardTripleRegionSystem`), that lemma then makes the
+  nonnegative triangle domains of each Maslov index in the class of $`E`, up to copies of the whole
+  surface, finitely many; this file does not prove that identity for the push-off triple.
 
 ## Main results
 
-In the namespace `TauCeti.HeegaardRegionSystem`:
+In the namespace {name}`TauCeti.HeegaardRegionSystem`:
 
-* `eulerMeasure_comp_pushOffAlphaBetaRegion`: the Euler measure of a domain of `H` read in the
-  triple.
-* `eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon`: sums of thin annuli have Euler measure
-  zero.
-* `periodicMaslovIndex_pushOffTriple`: the Maslov index of a triply periodic domain.
-* `stronglyAdmissible_pushOffTriple_iff`: the push-off triple is strongly admissible at a triangle
-  domain with corner `x` exactly when `H` is strongly admissible at `x`.
+* {forward (full := TauCeti.HeegaardRegionSystem.eulerMeasure_comp_pushOffAlphaBetaRegion)}`eulerMeasure_comp_pushOffAlphaBetaRegion`:
+  the Euler measure of a domain of $`H` read in the triple.
+* {forward (full := TauCeti.HeegaardRegionSystem.eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon)}`eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon`:
+  sums of thin annuli have Euler measure zero.
+* {forward (full := TauCeti.HeegaardRegionSystem.periodicMaslovIndex_pushOffTriple)}`periodicMaslovIndex_pushOffTriple`:
+  the Maslov index of a triply periodic domain.
+* {forward (full := TauCeti.HeegaardRegionSystem.stronglyAdmissible_pushOffTriple_iff)}`stronglyAdmissible_pushOffTriple_iff`:
+  the push-off triple is strongly admissible at a triangle domain with corner $`x` exactly when $`H`
+  is strongly admissible at $`x`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Definition 4.10 (strong admissibility
-  of a diagram), Definition 8.8 (strong admissibility of a triple) and §9 (the triple in which `γ`
-  is a small isotopic translate of `β`).
-* S. Sarkar, *Maslov index formulas for Whitney n-gons*, J. Symplectic Geom. **9** (2011),
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Definition 4.10 (strong admissibility of
+  a diagram), Definition 8.8 (strong admissibility of a triple) and §9 (the triple in which
+  $`\gamma` is a small isotopic translate of $`\beta`).
+* S. Sarkar, _Maslov index formulas for Whitney n-gons_, J. Symplectic Geom. *9* (2011),
   [arXiv:math/0609673](https://arxiv.org/abs/math/0609673), Theorem 3.3 (additivity of the
   Maslov index of triangle domains).
 -/
@@ -96,8 +104,8 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
 
 section PointMeasure
 
-/-- At a point of `α ∩ β`, a domain of `H` read in the push-off triple has its point measure
-in `H`. -/
+/-- At a point of $`\alpha \cap \beta`, a domain of {lean}`H` read in the push-off triple has its
+point measure in {lean}`H`. -/
 theorem alphaBetaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) (q : Point) :
     (H.pushOffTriple p hp).alphaBetaPointMeasure (D ∘ H.pushOffAlphaBetaRegion p) q =
       H.pointMeasure D q := by
@@ -109,8 +117,9 @@ theorem alphaBetaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) (
   push_cast
   ring
 
-/-- At the copy `q'` of a point `q`, all four corners of a domain of `H` read in the push-off triple
-lie in the regions of `H` to the right of the `β`-arcs ending and starting at `q`. -/
+/-- At the copy $`q'` of a point {lean}`q`, all four corners of a domain of {lean}`H` read in the
+push-off triple lie in the regions of {lean}`H` to the right of the $`\beta`-arcs ending and
+starting at {lean}`q`. -/
 theorem alphaGammaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) (q : Point) :
     (H.pushOffTriple p hp).alphaGammaPointMeasure (D ∘ H.pushOffAlphaBetaRegion p) q =
       ((D (H.betaRight (H.betaNext.symm q)) : ℚ) + D (H.betaRight q)) / 2 := by
@@ -123,8 +132,9 @@ theorem alphaGammaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) 
   push_cast
   ring
 
-/-- At a point `θⱼᵏ` of `β ∩ γ`, all four corners of a domain of `H` read in the push-off triple
-lie in the regions of `H` on the two sides of the `β`-arc starting at `pⱼ`. -/
+/-- At a point $`\theta_j^k` of $`\beta \cap \gamma`, all four corners of a domain of {lean}`H` read
+in the push-off triple lie in the regions of {lean}`H` on the two sides of the $`\beta`-arc starting
+at $`p_j`. -/
 theorem betaGammaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) (j : Fin n) (k : Fin 2) :
     (H.pushOffTriple p hp).betaGammaPointMeasure (D ∘ H.pushOffAlphaBetaRegion p) (j, k) =
       ((D (H.betaLeft (p j)) : ℚ) + D (H.betaRight (p j))) / 2 := by
@@ -146,8 +156,8 @@ theorem betaGammaPointMeasure_comp_pushOffAlphaBetaRegion (D : Region → ℤ) (
 
 variable (c : Fin n → ℤ)
 
-/-- The piece ending at a point `q` of `α ∩ β` lies on the `β`-curve of `q`, so a sum of thin
-annuli has there the coefficient of the annulus along that curve. -/
+/-- The piece ending at a point {lean}`q` of $`\alpha \cap \beta` lies on the $`\beta`-curve of
+{lean}`q`, so a sum of thin annuli has there the coefficient of the annulus along that curve. -/
 private theorem sum_smul_pushOffStrip_sub_pushOffBigon_inr_pushOffBetaNext_symm_inl (q : Point) :
     (∑ j, c j • (H.pushOffStrip j - pushOffBigon Point Region j))
         (.inr ((H.pushOffBetaNext p hp).symm (.inl q))) = c (H.beta q) := by
@@ -155,8 +165,9 @@ private theorem sum_smul_pushOffStrip_sub_pushOffBigon_inr_pushOffBetaNext_symm_
   · rw [h, sum_smul_pushOffStrip_sub_pushOffBigon_inr_inl, beta_betaNext_symm]
   · rw [h, sum_smul_pushOffStrip_sub_pushOffBigon_inr_inr_one]
 
-/-- At a point `q` of `α ∩ β`, a sum of thin annuli has point measure half the coefficient of the
-annulus along the `β`-curve of `q`: the two pieces on the right of `β` meet there. -/
+/-- At a point {lean}`q` of $`\alpha \cap \beta`, a sum of thin annuli has point measure half the
+coefficient of the annulus along the $`\beta`-curve of {lean}`q`: the two pieces on the right of
+$`\beta` meet there. -/
 theorem alphaBetaPointMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (q : Point) :
     (H.pushOffTriple p hp).alphaBetaPointMeasure
         (∑ j, c j • (H.pushOffStrip j - pushOffBigon Point Region j)) q = c (H.beta q) / 2 := by
@@ -169,8 +180,9 @@ theorem alphaBetaPointMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (q : Point)
   push_cast
   ring
 
-/-- At the copy `q'` of a point `q`, a sum of thin annuli has point measure half the coefficient of
-the annulus along the `β`-curve of `q`: the two pieces on the left of `γ` meet there. -/
+/-- At the copy $`q'` of a point {lean}`q`, a sum of thin annuli has point measure half the
+coefficient of the annulus along the $`\beta`-curve of {lean}`q`: the two pieces on the left of
+$`\gamma` meet there. -/
 theorem alphaGammaPointMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (q : Point) :
     (H.pushOffTriple p hp).alphaGammaPointMeasure
         (∑ j, c j • (H.pushOffStrip j - pushOffBigon Point Region j)) q = c (H.beta q) / 2 := by
@@ -183,8 +195,8 @@ theorem alphaGammaPointMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (q : Point
   push_cast
   ring
 
-/-- At a point of `β ∩ γ`, a sum of thin annuli has point measure zero: the bigon of the finger,
-with coefficient `-cⱼ`, is opposite to a piece with coefficient `cⱼ`. -/
+/-- At a point of $`\beta \cap \gamma`, a sum of thin annuli has point measure zero: the bigon of
+the finger, with coefficient $`-c_j`, is opposite to a piece with coefficient $`c_j`. -/
 theorem betaGammaPointMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (x : Fin n × Fin 2) :
     (H.pushOffTriple p hp).betaGammaPointMeasure
         (∑ j, c j • (H.pushOffStrip j - pushOffBigon Point Region j)) x = 0 := by
@@ -202,8 +214,9 @@ section EulerMeasure
 
 variable [Fintype Point] [Fintype Region]
 
-/-- **The Euler measure of a domain of `H` read in the push-off triple** is its Euler measure in
-`H`, when the regions of `H` keep their Euler characteristics `χ` and the thin pieces are disks. -/
+/-- *The Euler measure of a domain of {lean}`H` read in the push-off triple* is its Euler measure in
+{lean}`H`, when the regions of {lean}`H` keep their Euler characteristics {lean}`χ` and the thin
+pieces are disks. -/
 theorem eulerMeasure_comp_pushOffAlphaBetaRegion [DecidableEq Region] (χ : Region → ℤ)
     (D : Region → ℤ) :
     (H.pushOffTriple p hp).eulerMeasure (Sum.elim χ 1) (D ∘ H.pushOffAlphaBetaRegion p) =
@@ -220,8 +233,8 @@ theorem eulerMeasure_comp_pushOffAlphaBetaRegion [DecidableEq Region] (χ : Regi
     sum_add_distrib, hβ]
   ring
 
-/-- **Sums of thin annuli have Euler measure zero** in the push-off triple, with the regions of `H`
-keeping their Euler characteristics and the thin pieces disks. -/
+/-- *Sums of thin annuli have Euler measure zero* in the push-off triple, with the regions of
+{lean}`H` keeping their Euler characteristics and the thin pieces disks. -/
 theorem eulerMeasure_sum_smul_pushOffStrip_sub_pushOffBigon (χ : Region → ℤ) (c : Fin n → ℤ) :
     (H.pushOffTriple p hp).eulerMeasure (Sum.elim χ 1)
       (∑ j, c j • (H.pushOffStrip j - pushOffBigon Point Region j)) = 0 := by
@@ -249,10 +262,11 @@ variable [Fintype Point] [Fintype Region] [DecidableEq Region]
   {w : (H.pushOffTriple p hp).alphaGamma.Generator}
   {E P : Region ⊕ (Point ⊕ Fin n × Fin 2) → ℤ}
 
-/-- **The Maslov index of a triply periodic domain of the push-off triple.** Adding a triply
-periodic domain `P` to a triangle domain `E` with corners `x`, `y`, `w` changes its Maslov index
-by the Maslov index at `x` of the periodic domain of `H` that `P` restricts to, for the Euler
-characteristics `χ` of the regions of `H` and `1` of the thin pieces. -/
+/-- *The Maslov index of a triply periodic domain of the push-off triple.* Adding a triply periodic
+domain {lean}`P` to a triangle domain {lean}`E` with corners {lean}`x`, {lean}`y`, {lean}`w` changes
+its Maslov index by the Maslov index at {lean}`x` of the periodic domain of {lean}`H` that {lean}`P`
+restricts to, for the Euler characteristics {lean}`χ` of the regions of {lean}`H` and $`1` of the
+thin pieces. -/
 theorem periodicMaslovIndex_pushOffTriple (χ : Region → ℤ)
     (hE : (H.pushOffTriple p hp).IsTriangleDomain x y w E)
     (hP : P ∈ (H.pushOffTriple p hp).triplyPeriodicDomains) :
@@ -291,10 +305,10 @@ theorem periodicMaslovIndex_pushOffTriple (χ : Region → ℤ)
           maslovIndex_apply]
         ring
 
-/-- **The push-off triple is strongly admissible exactly when `H` is.** For the Euler
-characteristics `χ` of the regions of `H` and `1` of the thin pieces, the push-off triple is
-strongly admissible at a triangle domain with corners `x`, `y`, `w` exactly when `H` is strongly
-admissible at `x`. -/
+/-- *The push-off triple is strongly admissible exactly when {lean}`H` is.* For the Euler
+characteristics {lean}`χ` of the regions of {lean}`H` and $`1` of the thin pieces, the push-off
+triple is strongly admissible at a triangle domain with corners {lean}`x`, {lean}`y`, {lean}`w`
+exactly when {lean}`H` is strongly admissible at {lean}`x`. -/
 theorem stronglyAdmissible_pushOffTriple_iff (χ : Region → ℤ)
     (hE : (H.pushOffTriple p hp).IsTriangleDomain x y w E) :
     (H.pushOffTriple p hp).StronglyAdmissible (Sum.elim χ 1) x w E ↔

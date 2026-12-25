@@ -8,55 +8,65 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.StrandDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strands algebra
 
-The strands algebra `A(n)` of Lipshitz, Ozsváth and Thurston is the differential algebra
-underlying the bordered Heegaard Floer invariants: the algebra `A(Z)` of a pointed matched circle
-`Z` with `4k` points is a (non-unital) subalgebra of `A(4k)`, and for a bordered three-manifold `Y`
-with boundary `Z`, `CFA^(Y)` is an `A∞`-module over `A(Z)` and `CFD^(Y)` is a type `D` structure
-over `A(-Z)`. As a vector space over `𝔽₂`,
-`A(n)` has a basis of strand diagrams (`TauCeti.StrandDiagram`), the upward partial bijections
-`φ : S → T` of `{1, …, n}`. The product
-of two basis elements `φ : S → T` and `ψ : U → V` is the composite `ψ ∘ φ : S → V` when `T = U`
-and the inversion counts add, `inv (ψ ∘ φ) = inv φ + inv ψ`, and zero otherwise. The identity
-diagrams `I(S)` on the subsets `S` are orthogonal idempotents summing to the unit.
+The strands algebra $`A(n)` of Lipshitz, Ozsváth and Thurston is the differential algebra underlying
+the bordered Heegaard Floer invariants: the algebra $`A(Z)` of a pointed matched circle $`Z` with
+$`4k` points is a (non-unital) subalgebra of $`A(4k)`, and for a bordered three-manifold $`Y` with
+boundary $`Z`, $`\widehat{\mathit{CFA}}(Y)` is an $`A_\infty`-module over $`A(Z)` and
+$`\widehat{\mathit{CFD}}(Y)` is a type $`D` structure over $`A(-Z)`. As a vector space over
+$`\mathbb{F}_2`, $`A(n)` has a basis of strand diagrams ({name}`TauCeti.StrandDiagram`), the upward
+partial bijections $`\varphi : S \to T` of $`\{1, \ldots, n\}`. The product of two basis elements
+$`\varphi : S \to T` and $`\psi : U \to V` is the composite $`\psi \circ \varphi : S \to V` when
+$`T = U` and the inversion counts add,
+$`\operatorname{inv}(\psi \circ \varphi) = \operatorname{inv}(\varphi) + \operatorname{inv}(\psi)`,
+and zero otherwise. The identity diagrams $`I(S)` on the subsets $`S` are orthogonal idempotents
+summing to the unit.
 
-This file constructs the underlying associative algebra `TauCeti.StrandsAlgebra R α` of the
-strands algebra of a finite linear order `α`, over an arbitrary commutative semiring `R`. Its
-differential, which resolves crossings, is `TauCeti.StrandsAlgebra.differential`. Lipshitz, Ozsváth
-and Thurston work over `𝔽₂`, which is the case `R = ZMod 2`, `α = Fin n`; the product of basis
-elements involves no coefficients other than `0` and `1`, so its definition makes sense over any
-`R`. Associativity
+This file constructs the underlying associative algebra of the strands algebra of a finite linear
+order $`\alpha`, over an arbitrary commutative semiring $`R`: {forward}`TauCeti.StrandsAlgebra`
+applied to $`R` and $`\alpha`. Its differential, which resolves crossings, is
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Differential")}`TauCeti.StrandsAlgebra.differential`.
+Lipshitz, Ozsváth and Thurston work over $`\mathbb{F}_2`, which is the case
+$`R = \operatorname{ZMod}(2)`, {forward_lean}`α = Fin n`; the product of basis elements involves no
+coefficients other than $`0` and $`1`, so its definition makes sense over any $`R`. Associativity
 comes from the subadditivity of inversion counts
-(`TauCeti.StrandDiagram.trans_composable_and_composable_iff`).
+({name}`TauCeti.StrandDiagram.trans_composable_and_composable_iff`).
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra R α`: the free `R`-module on the strand diagrams of `α`, with the
-  strands product; it is an `R`-algebra, and a ring when `R` is a commutative ring.
-* `TauCeti.StrandsAlgebra.of φ`: the basis element of a strand diagram `φ`.
-* `TauCeti.StrandsAlgebra.basis`: the basis of strand diagrams.
-* `TauCeti.StrandsAlgebra.idem s`: the idempotent `I(s)`, the identity diagram on `s`.
+* {forward}`TauCeti.StrandsAlgebra` applied to $`R` and $`\alpha`: the free $`R`-module on the
+  strand diagrams of $`\alpha`, with the strands product; it is an $`R`-algebra, and a ring when
+  $`R` is a commutative ring.
+* {forward}`TauCeti.StrandsAlgebra.of` applied to $`\varphi`: the basis element of a strand
+  diagram $`\varphi`.
+* {forward}`TauCeti.StrandsAlgebra.basis`: the basis of strand diagrams.
+* {forward}`TauCeti.StrandsAlgebra.idem` applied to $`s`: the idempotent $`I(s)`, the identity
+  diagram on $`s`.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.of_mul_of`: the product of two basis elements.
-* `TauCeti.StrandsAlgebra.idem_mul_idem`, `TauCeti.StrandsAlgebra.sum_idem`: the `I(s)` are
-  orthogonal idempotents summing to `1`.
-* `TauCeti.StrandsAlgebra.idem_mul_of`, `TauCeti.StrandsAlgebra.of_mul_idem`: `I(s) φ` is `φ` when
-  `s` is the source of `φ` and zero otherwise, and `φ I(t)` is `φ` when `t` is its target.
-* `TauCeti.StrandsAlgebra.map_mul_of_basis`: a linear map out of the strands algebra is
+* {forward}`TauCeti.StrandsAlgebra.of_mul_of`: the product of two basis elements.
+* {forward}`TauCeti.StrandsAlgebra.idem_mul_idem`, {forward}`TauCeti.StrandsAlgebra.sum_idem`: the
+  $`I(s)` are orthogonal idempotents summing to $`1`.
+* {forward}`TauCeti.StrandsAlgebra.idem_mul_of`, {forward}`TauCeti.StrandsAlgebra.of_mul_idem`:
+  $`I(s) \varphi` is $`\varphi` when $`s` is the source of $`\varphi` and zero otherwise, and
+  $`\varphi I(t)` is $`\varphi` when $`t` is its target.
+* {forward}`TauCeti.StrandsAlgebra.map_mul_of_basis`: a linear map out of the strands algebra is
   multiplicative once it is multiplicative on basis elements.
-* `TauCeti.StrandsAlgebra.repr_mul_idOn`: the coefficient on an identity diagram is
+* {forward}`TauCeti.StrandsAlgebra.repr_mul_idOn`: the coefficient on an identity diagram is
   multiplicative.
 
 ## References
 
-* R. Lipshitz, P. Ozsváth and D. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer. Math.
-  Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
-  Definition 3.2 (the strands algebra `A(n, k)`, its product and its idempotents).
+* R. Lipshitz, P. Ozsváth and D. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer. Math.
+  Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §3.1,
+  Definition 3.2 (the strands algebra $`A(n, k)`, its product and its idempotents).
 -/
 
 public section
@@ -67,11 +77,14 @@ namespace TauCeti
 
 variable (R α : Type*) [CommSemiring R] [LinearOrder α]
 
-/-- The strands algebra of a finite linear order `α` over a commutative semiring `R`: the free
-`R`-module on the strand diagrams of `α`, multiplied by concatenating composable diagrams. For
-`α = Fin n` and `R = ZMod 2` it is the algebra underlying the strands algebra `A(n)` of Lipshitz,
-Ozsváth and Thurston, the direct sum of their algebras `A(n, k)` over the number `k` of strands.
-Its differential, which resolves crossings, is `TauCeti.StrandsAlgebra.differential`. -/
+/-- The strands algebra of a finite linear order {lean}`α` over a commutative semiring {lean}`R`:
+the free {lean}`R`-module on the strand diagrams of {lean}`α`, multiplied by concatenating
+composable diagrams. For {forward_lean}`α = Fin n` and $`R = \operatorname{ZMod}(2)` it is the
+algebra underlying the strands algebra $`A(n)` of Lipshitz, Ozsváth and Thurston, the direct sum of
+their algebras $`A(n, k)` over the number $`k` of strands. Its differential, which resolves
+crossings, is
+{name (scope := "TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Differential")}`TauCeti.StrandsAlgebra.differential`.
+-/
 def StrandsAlgebra : Type _ :=
   StrandDiagram α →₀ R
 
@@ -117,23 +130,23 @@ theorem induction_on {p : StrandsAlgebra R α → Prop} (x : StrandsAlgebra R α
     (add : ∀ x y, p x → p y → p (x + y)) (smul_of : ∀ (r : R) φ, p (r • of φ)) : p x :=
   Finsupp.induction_linear x zero add fun φ r ↦ single_eq_smul_of φ r ▸ smul_of r φ
 
-/-- The idempotent `I(s)` of the strands algebra: the identity diagram on `s`, one horizontal
-strand at each point of `s`. -/
+/-- The idempotent $`I(s)` of the strands algebra: the identity diagram on {lean}`s`, one horizontal
+strand at each point of {lean}`s`. -/
 def idem (s : Finset α) : StrandsAlgebra R α :=
   of (StrandDiagram.idOn s)
 
 theorem idem_def (s : Finset α) : (idem s : StrandsAlgebra R α) = of (StrandDiagram.idOn s) :=
   (rfl)
 
-/-- The coefficient of `φ` in a finite linear combination is the combination of the coefficients
-of `φ`. -/
+/-- The coefficient of {lean}`φ` in a finite linear combination is the combination of the
+coefficients of {lean}`φ`. -/
 theorem repr_sum_smul_apply {ι : Type*} [Fintype ι] (c : ι → R) (v : ι → StrandsAlgebra R α)
     (φ : StrandDiagram α) :
     (basis R α).repr (∑ i, c i • v i) φ = ∑ i, c i * (basis R α).repr (v i) φ := by
   simp
 
 open scoped Classical in
-/-- The coefficients of a sum of basis elements: `1` on the summed diagrams and `0` elsewhere. -/
+/-- The coefficients of a sum of basis elements: $`1` on the summed diagrams and $`0` elsewhere. -/
 theorem repr_sum_of_apply (s : Finset (StrandDiagram α)) (ψ : StrandDiagram α) :
     (basis R α).repr (∑ φ ∈ s, of φ) ψ = if ψ ∈ s then 1 else 0 := by
   simp [sum_apply, Finsupp.single_apply]
@@ -146,7 +159,7 @@ instance : Mul (StrandsAlgebra R α) :=
   ⟨fun x y ↦ (basis R α).constr R (fun φ ↦ (basis R α).constr R fun ψ ↦
     (if φ.Composable ψ then of (φ.trans ψ) else 0 : StrandsAlgebra R α)) x y⟩
 
-/-- The unit of the strands algebra: the sum of the idempotents `I(s)` over all subsets `s`. -/
+/-- The unit of the strands algebra: the sum of the idempotents $`I(s)` over all subsets $`s`. -/
 instance : One (StrandsAlgebra R α) :=
   ⟨∑ s : Finset α, idem s⟩
 
@@ -155,7 +168,7 @@ private theorem mul_def (x y : StrandsAlgebra R α) :
       (if φ.Composable ψ then of (φ.trans ψ) else 0 : StrandsAlgebra R α)) x y :=
   (rfl)
 
-/-- The idempotents `I(s)` sum to the unit of the strands algebra. -/
+/-- The idempotents $`I(s)` sum to the unit of the strands algebra. -/
 theorem sum_idem : ∑ s : Finset α, (idem s : StrandsAlgebra R α) = 1 :=
   (rfl)
 
@@ -175,8 +188,9 @@ theorem of_mul_of_of_not_composable {φ ψ : StrandDiagram α} (h : ¬φ.Composa
     (of φ * of ψ : StrandsAlgebra R α) = 0 := by
   simp [of_mul_of, h]
 
-/-- Multiplying a basis element `φ` on the left by `I(s)` projects onto the diagrams starting at
-`s`: the product is `φ` when `s` is the source of `φ` and zero otherwise. -/
+/-- Multiplying a basis element {lean}`φ` on the left by $`I(s)` projects onto the diagrams starting
+at {lean}`s`: the product is {lean}`φ` when {lean}`s` is the source of {lean}`φ` and zero otherwise.
+-/
 theorem idem_mul_of (s : Finset α) (φ : StrandDiagram α) :
     (idem s * of φ : StrandsAlgebra R α) = if s = φ.source then of φ else 0 := by
   rw [idem_def, of_mul_of]
@@ -185,8 +199,9 @@ theorem idem_mul_of (s : Finset α) (φ : StrandDiagram α) :
   · rw [StrandDiagram.idOn_trans_of_eq_source h]
   · rfl
 
-/-- Multiplying a basis element `φ` on the right by `I(t)` projects onto the diagrams ending at
-`t`: the product is `φ` when `t` is the target of `φ` and zero otherwise. -/
+/-- Multiplying a basis element {lean}`φ` on the right by $`I(t)` projects onto the diagrams ending
+at {lean}`t`: the product is {lean}`φ` when {lean}`t` is the target of {lean}`φ` and zero otherwise.
+-/
 theorem of_mul_idem (φ : StrandDiagram α) (t : Finset α) :
     (of φ * idem t : StrandsAlgebra R α) = if φ.target = t then of φ else 0 := by
   rw [idem_def, of_mul_of]
@@ -205,7 +220,7 @@ theorem of_mul_idem_target (φ : StrandDiagram α) :
     (of φ * idem φ.target : StrandsAlgebra R α) = of φ := by
   simp [of_mul_idem]
 
-/-- Two single strands meeting at `j` multiply to their concatenation. -/
+/-- Two single strands meeting at {lean}`j` multiply to their concatenation. -/
 theorem of_single_mul_of_single {i j k : α} (h : i ≤ j) (h' : j ≤ k) :
     (of (.single i j h) * of (.single j k h') : StrandsAlgebra R α) =
       of (.single i k (h.trans h')) := by
@@ -217,7 +232,7 @@ theorem of_single_mul_of_single_of_ne {i j j' k : α} (h : i ≤ j) (h' : j' ≤
     (of (.single i j h) * of (.single j' k h') : StrandsAlgebra R α) = 0 :=
   of_mul_of_of_not_composable (StrandDiagram.composable_single_single_iff.not.2 hj)
 
-/-- The idempotents `I(s)` are orthogonal: `I(s) I(t)` is `I(s)` when `s = t` and zero
+/-- The idempotents $`I(s)` are orthogonal: $`I(s) I(t)` is $`I(s)` when $`s = t` and zero
 otherwise. -/
 @[simp]
 theorem idem_mul_idem (s t : Finset α) :
@@ -285,7 +300,7 @@ instance {R : Type*} [CommRing R] : Ring (StrandsAlgebra R α) where
 theorem isIdempotentElem_idem (s : Finset α) : IsIdempotentElem (idem s : StrandsAlgebra R α) := by
   simp [IsIdempotentElem, idem_mul_idem]
 
-/-- **Multiplicativity is a basis-level condition.** An `R`-linear map out of the strands
+/-- *Multiplicativity is a basis-level condition.* An {lean}`R`-linear map out of the strands
 algebra that is multiplicative on pairs of basis elements is multiplicative. -/
 theorem map_mul_of_basis {A : Type*} [NonUnitalNonAssocSemiring A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] (f : StrandsAlgebra R α →ₗ[R] A)
@@ -300,8 +315,8 @@ theorem map_mul_of_basis {A : Type*} [NonUnitalNonAssocSemiring A] [Module R A]
     | add y y' hy hy' => simp only [mul_add, map_add, hy, hy']
     | smul_of s ψ => simp only [smul_mul_assoc, mul_smul_comm, map_smul, h]
 
-/-- The coefficient of `χ` in a product is the sum of the products of the coefficients of the
-pairs of composable diagrams whose composite is `χ`. -/
+/-- The coefficient of {lean}`χ` in a product is the sum of the products of the coefficients of the
+pairs of composable diagrams whose composite is {lean}`χ`. -/
 theorem repr_mul_apply [Fintype (StrandDiagram α)] (x y : StrandsAlgebra R α)
     (χ : StrandDiagram α) :
     (basis R α).repr (x * y) χ = ∑ φ, ∑ ψ, if φ.Composable ψ ∧ φ.trans ψ = χ then
@@ -330,9 +345,10 @@ theorem exists_of_repr_mul_ne_zero {x y : StrandsAlgebra R α} {χ : StrandDiagr
   obtain ⟨⟨hc, rfl⟩, hψ⟩ := hψ
   exact ⟨φ, ψ, hc, rfl, left_ne_zero_of_mul hψ, right_ne_zero_of_mul hψ⟩
 
-/-- **The coefficient on an identity diagram is multiplicative.** The only factorization of the
-identity diagram `I(s)` is `I(s) I(s)` (`TauCeti.StrandDiagram.trans_eq_idOn_iff_of_target_eq`),
-so its coefficient in a product is the product of its coefficients in the factors. -/
+/-- *The coefficient on an identity diagram is multiplicative.* The only factorization of the
+identity diagram $`I(s)` is $`I(s) I(s)`
+({name}`TauCeti.StrandDiagram.trans_eq_idOn_iff_of_target_eq`), so its coefficient in a product is
+the product of its coefficients in the factors. -/
 @[simp]
 theorem repr_mul_idOn (x y : StrandsAlgebra R α) (s : Finset α) :
     (basis R α).repr (x * y) (StrandDiagram.idOn s) =

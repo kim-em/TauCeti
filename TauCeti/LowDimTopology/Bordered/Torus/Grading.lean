@@ -9,94 +9,117 @@ public import TauCeti.LowDimTopology.Bordered.Grading.OneStrand
 public import TauCeti.LowDimTopology.Bordered.Torus.TypeA
 public import TauCeti.LowDimTopology.Bordered.Torus.TypeD
 import TauCeti.LowDimTopology.Bordered.StrandsAlgebra.Grading.Maslov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradings of the solid-torus modules over the torus algebra
 
 The torus algebra is the summand with one strand of the algebra of the genus-one pointed matched
-circle, whose points `0, 1, 2, 3` are matched as `{0, 2}` and `{1, 3}`; its chords are
-`ρ₁ = (0 ↦ 1)`, `ρ₂ = (1 ↦ 2)`, `ρ₃ = (2 ↦ 3)`, `ρ₁₂ = (0 ↦ 2)`, `ρ₂₃ = (1 ↦ 3)` and
-`ρ₁₂₃ = (0 ↦ 3)`. It is graded by the grading group `G = StrandGradingGroup (Fin 4)`
-(`TauCeti.StrandsAlgebra.matchedSummandGradedPart`), with the central element `λ` and the
-differential of degree `λ⁻¹`. This is the ambient extension in which all chord gradings lie; it
-contains the group `G'(4)` of Lipshitz, Ozsváth and Thurston as its subgroup
-`TauCeti.StrandGradingGroup.gPrime`. This file grades the type `D` structures of
-`TauCeti.LowDimTopology.Bordered.Torus.TypeD` and the type `A` modules of
-`TauCeti.LowDimTopology.Bordered.Torus.TypeA`, and reads off the gradings of their pairings.
+circle, whose points $`0, 1, 2, 3` are matched as $`\{0, 2\}` and $`\{1, 3\}`; its chords are
+$`\rho_1 = (0 \mapsto 1)`, $`\rho_2 = (1 \mapsto 2)`, $`\rho_3 = (2 \mapsto 3)`,
+$`\rho_{12} = (0 \mapsto 2)`, $`\rho_{23} = (1 \mapsto 3)` and $`\rho_{123} = (0 \mapsto 3)`. It is
+graded by the grading group
+{forward_lean (ns := TauCeti.StrandsAlgebra)}`G = StrandGradingGroup (Fin 4)`
+({name}`TauCeti.StrandsAlgebra.matchedSummandGradedPart`), with the central element $`\lambda` and
+the differential of degree $`\lambda^{-1}`. This is the ambient extension in which all chord
+gradings lie; it contains the group $`G'(4)` of Lipshitz, Ozsváth and Thurston as its subgroup
+{name}`TauCeti.StrandGradingGroup.gPrime`. This file grades the type $`D` structures of
+{module}`TauCeti.LowDimTopology.Bordered.Torus.TypeD` and the type $`A` modules of
+{module}`TauCeti.LowDimTopology.Bordered.Torus.TypeA`, and reads off the gradings of their pairings.
 
-A type `D` structure is graded by a `G`-set `T` through a map `gr` on its generators when each
-arrow `x → y` labelled `a` has `gr(a) • gr y = λ⁻¹ • gr x`. Around a loop of arrows these
-conditions say that an element of `G` fixes a grading, which is why the grading sets are `G`-sets
-of cosets of cyclic subgroups of `G` rather than `G` itself:
+A type $`D` structure is graded by a $`G`-set $`T` through a map $`\operatorname{gr}` on its
+generators when each arrow $`x \to y` labelled $`a` has
+$`\operatorname{gr}(a) \cdot \operatorname{gr}(y) = \lambda^{-1} \cdot \operatorname{gr}(x)`. Around
+a loop of arrows these conditions say that an element of $`G` fixes a grading, which is why the
+grading sets are $`G`-sets of cosets of cyclic subgroups of $`G` rather than $`G` itself:
 
-* `δ¹ x = ρ₁₂ ⊗ x` is graded with `x` in any degree `t` fixed by `λ gr(ρ₁₂)`
-  (`TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`), and likewise
-  `δ¹ y = ρ₂₃ ⊗ y` with `λ gr(ρ₂₃)`;
-* its bounded model, with generators `y₁, x, y₂`, is graded by the same condition, with `x` in
-  degree `t`, `y₁` in degree `gr(ρ₁)⁻¹ t` and `y₂` in degree `λ⁻¹ gr(ρ₁)⁻¹ t`
-  (`TauCeti.StrandsAlgebra.torusBoundedRho₁₂Grading`);
-* the chain `torusChainTypeD n`, whose arrows form one loop through `x, γ₀` and `x, γₙ, …, γ₀`, is
-  graded with `x` in a degree `t` fixed by `gr(ρ₃) (λ gr(ρ₂₃))ⁿ gr(ρ₁)⁻¹`, and `γₗ` in degree
-  `(λ gr(ρ₂₃))ˡ λ⁻¹ gr(ρ₁)⁻¹ t` (`TauCeti.StrandsAlgebra.torusChainGrading`).
+* $`\delta^1 x = \rho_{12} \otimes x` is graded with $`x` in any degree $`t` fixed by
+  $`\lambda \operatorname{gr}(\rho_{12})`
+  ({forward}`TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`), and likewise
+  $`\delta^1 y = \rho_{23} \otimes y` with $`\lambda \operatorname{gr}(\rho_{23})`;
+* its bounded model, with generators $`y_1, x, y_2`, is graded by the same condition, with $`x` in
+  degree $`t`, $`y_1` in degree $`gr(\rho_1)^{-1} t` and $`y_2` in degree
+  $`\lambda^{-1} \operatorname{gr}(\rho_1)^{-1} t`
+  ({forward}`TauCeti.StrandsAlgebra.torusBoundedRho₁₂Grading`);
+* the chain $`\operatorname{torusChainTypeD}(n)`, whose arrows form one loop through $`x, \gamma_0`
+  and $`x, \gamma_n, \ldots, \gamma_0`, is graded with $`x` in a degree $`t` fixed by
+  $`\operatorname{gr}(\rho_3) (\lambda \operatorname{gr}(\rho_{23}))^n \operatorname{gr}(\rho_1)^{-1}`,
+  and $`\gamma_l` in degree
+  $`(\lambda \operatorname{gr}(\rho_{23}))^l \lambda^{-1} \operatorname{gr}(\rho_1)^{-1} t`
+  ({forward}`TauCeti.StrandsAlgebra.torusChainGrading`).
 
-The type `A` modules of solid tori are modules of three points
-(`TauCeti.StrandsAlgebra.isGraded_threePointTypeA`): `torusRho₂Rho₁TypeA` is graded with its
-generator in any degree `s₀` fixed by `λ gr(ρ₂) gr(ρ₁)`, and `torusRho₃Rho₂TypeA` with `λ gr(ρ₃)
-gr(ρ₂)`. By `TauCeti.TypeDStructure.typeABoxDifferential_mem_boxGradedPart` the box tensor
-products are then graded by the balanced product `S ×_G T` of the grading sets, with differential
-of degree `λ⁻¹`, and the generator `x` of the type `D` structure, standing for `1 ⊗ x`, has degree
-`⟦s₀, gr x⟧` (`TauCeti.single_mem_boxGradedPart_concentratedGradedPart`). The powers of `λ` act on
-`S ×_G T`; the orbits play the role of the `Spinᶜ` structures of the closed manifold, and within
-an orbit the exponent of `λ` is the relative Maslov grading. With the canonical grading sets, the
-cosets of the cyclic subgroups above with the coset of `1` as base point:
+The type $`A` modules of solid tori are modules of three points
+({name}`TauCeti.StrandsAlgebra.isGraded_threePointTypeA`):
+{forward_lean (ns := TauCeti.StrandsAlgebra)}`torusRho₂Rho₁TypeA` is graded with its generator in
+any degree $`s_0` fixed by $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`, and
+{forward_lean (ns := TauCeti.StrandsAlgebra)}`torusRho₃Rho₂TypeA` with
+$`\lambda \operatorname{gr}(\rho_3) \operatorname{gr}(\rho_2)`. By
+{name}`TauCeti.TypeDStructure.typeABoxDifferential_mem_boxGradedPart` the box tensor products are
+then graded by the balanced product $`S \times_G T` of the grading sets, with differential of degree
+$`\lambda^{-1}`, and the generator $`x` of the type $`D` structure, standing for $`1 \otimes x`, has
+degree $`[\![s_0, \operatorname{gr}(x)]\!]`
+({name}`TauCeti.single_mem_boxGradedPart_concentratedGradedPart`). The powers of $`\lambda` act on
+$`S \times_G T`; the orbits play the role of the $`\operatorname{Spin}^c` structures of the closed
+manifold, and within an orbit the exponent of $`\lambda` is the relative Maslov grading. With the
+canonical grading sets, the cosets of the cyclic subgroups above with the coset of $`1` as base
+point:
 
-* **`S¹ × S²`.** In the pairing of `torusRho₂Rho₁TypeA` with the bounded model of `δ¹ x = ρ₁₂ ⊗ x`,
-  whose homology is free on `y₁` and `y₂`, the degree of `y₂` is `λ⁻¹` times that of `y₁`, and
-  `λᵏ` fixes the degree of `y₁` only for `k = 0`
-  (`TauCeti.StrandsAlgebra.zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff`). So the two generators
-  lie in the same orbit, at relative Maslov grading exactly `1`, as for `HF̂(S¹ × S²)`.
-* **`L(n + 1, 1)`.** In the pairing of `torusRho₂Rho₁TypeA` with `torusChainTypeD n`, whose
-  homology is free on `γ₀, …, γₙ`, no power of `λ` carries the degree of `γₗ` to that of `γₗ'`
-  for `l ≠ l'` (`TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`): the `n + 1`
-  generators lie in `n + 1` distinct orbits, as the generators of `HF̂(L(n + 1, 1))` lie in its
-  `n + 1` `Spinᶜ` structures.
+* *$`S^1 \times S^2`.* In the pairing of
+  {forward_lean (ns := TauCeti.StrandsAlgebra)}`torusRho₂Rho₁TypeA` with the bounded model of
+  $`\delta^1 x = \rho_{12} \otimes x`, whose homology is free on $`y_1` and $`y_2`, the degree of
+  $`y_2` is $`\lambda^{-1}` times that of $`y_1`, and $`\lambda^k` fixes the degree of $`y_1` only
+  for $`k = 0` ({forward}`TauCeti.StrandsAlgebra.zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff`). So
+  the two generators lie in the same orbit, at relative Maslov grading exactly $`1`, as for
+  $`\widehat{HF}(S^1 \times S^2)`.
+* *$`L(n + 1, 1)`.* In the pairing of
+  {forward_lean (ns := TauCeti.StrandsAlgebra)}`torusRho₂Rho₁TypeA` with
+  $`\operatorname{torusChainTypeD}(n)`, whose homology is free on $`\gamma_0, \ldots, \gamma_n`, no
+  power of $`\lambda` carries the degree of $`\gamma_l` to that of $`\gamma_l'` for $`l \ne l'`
+  ({forward}`TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`): the $`n + 1`
+  generators lie in $`n + 1` distinct orbits, as the generators of $`\widehat{HF}(L(n + 1, 1))` lie
+  in its $`n + 1` $`\operatorname{Spin}^c` structures.
 
-Both computations take boundaries in `G`: the boundary of an element of a coset of the cyclic
-subgroup is a multiple of the boundary of its generator, and for `S¹ × S²` the Maslov components of
-`gr(ρ₁) gr(ρ₁₂) gr(ρ₁)⁻¹ = λ gr(ρ₁₂)` and `λ gr(ρ₂) gr(ρ₁) = gr(ρ₁₂)` finish the argument. These
-are computations with the algebraic modules and structures: identifying their gradings with the
-`Spinᶜ` structures and Maslov gradings of the Floer homology of the glued manifolds is not part of
-this file.
+Both computations take boundaries in $`G`: the boundary of an element of a coset of the cyclic
+subgroup is a multiple of the boundary of its generator, and for $`S^1 \times S^2` the Maslov
+components of
+$`\operatorname{gr}(\rho_1) \operatorname{gr}(\rho_{12}) \operatorname{gr}(\rho_1)^{-1} = \lambda \operatorname{gr}(\rho_{12})`
+and $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1) = \operatorname{gr}(\rho_{12})`
+finish the argument. These are computations with the algebraic modules and structures: identifying
+their gradings with the $`\operatorname{Spin}^c` structures and Maslov gradings of the Floer
+homology of the glued manifolds is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.StrandsAlgebra.torusBoundedRho₁₂Grading`: the grading of the bounded model of
-  `δ¹ x = ρ₁₂ ⊗ x`.
-* `TauCeti.StrandsAlgebra.torusChainGrading`: the grading of the chain `torusChainTypeD n`.
+* {forward}`TauCeti.StrandsAlgebra.torusBoundedRho₁₂Grading`: the grading of the bounded model of
+  $`\delta^1 x = \rho_{12} \otimes x`.
+* {forward}`TauCeti.StrandsAlgebra.torusChainGrading`: the grading of the chain
+  $`\operatorname{torusChainTypeD}(n)`.
 
 ## Main results
 
-* `TauCeti.StrandsAlgebra.oneStrandChord_mem_iSup`,
-  `TauCeti.StrandsAlgebra.smul_oneStrandChord_mem_iSup`: a chord, or a multiple of it, is a
-  coefficient of degree `λ⁻¹` between generators whose degrees it relates.
-* `TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`,
-  `TauCeti.StrandsAlgebra.coeff_torusRho₂₃TypeD_mem_homogeneousMatrices`,
-  `TauCeti.StrandsAlgebra.coeff_torusBoundedRho₁₂TypeD_mem_homogeneousMatrices`,
-  `TauCeti.StrandsAlgebra.coeff_torusChainTypeD_mem_homogeneousMatrices`: the gradings of the type
-  `D` structures.
-* `TauCeti.StrandsAlgebra.isGraded_torusRho₂Rho₁TypeA`,
-  `TauCeti.StrandsAlgebra.isGraded_torusRho₃Rho₂TypeA`: the gradings of the solid-torus type `A`
-  modules.
-* `TauCeti.StrandsAlgebra.zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff`: the generators of the
-  pairing for `S¹ × S²` have relative Maslov grading `1`.
-* `TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`: the generators of the pairing
-  for `L(n + 1, 1)` lie in `n + 1` distinct orbits of `λ`.
+* {forward}`TauCeti.StrandsAlgebra.oneStrandChord_mem_iSup`,
+  {forward}`TauCeti.StrandsAlgebra.smul_oneStrandChord_mem_iSup`: a chord, or a multiple of it, is a
+  coefficient of degree $`\lambda^{-1}` between generators whose degrees it relates.
+* {forward}`TauCeti.StrandsAlgebra.coeff_torusRho₁₂TypeD_mem_homogeneousMatrices`,
+  {forward}`TauCeti.StrandsAlgebra.coeff_torusRho₂₃TypeD_mem_homogeneousMatrices`,
+  {forward}`TauCeti.StrandsAlgebra.coeff_torusBoundedRho₁₂TypeD_mem_homogeneousMatrices`,
+  {forward}`TauCeti.StrandsAlgebra.coeff_torusChainTypeD_mem_homogeneousMatrices`: the gradings of
+  the type $`D` structures.
+* {forward}`TauCeti.StrandsAlgebra.isGraded_torusRho₂Rho₁TypeA`,
+  {forward}`TauCeti.StrandsAlgebra.isGraded_torusRho₃Rho₂TypeA`: the gradings of the solid-torus
+  type $`A` modules.
+* {forward}`TauCeti.StrandsAlgebra.zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff`: the generators of
+  the pairing for $`S^1 \times S^2` have relative Maslov grading $`1`.
+* {forward}`TauCeti.StrandsAlgebra.eq_of_zpow_smul_mk_torusChainGrading_eq`: the generators of the
+  pairing for $`L(n + 1, 1)` lie in $`n + 1` distinct orbits of $`\lambda`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
-  (gradings by `G`-sets and of the box tensor product), §3.3 (the grading of the algebra) and
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
+  (gradings by $`G`-sets and of the box tensor product), §3.3 (the grading of the algebra) and
   §11.2 (the gradings of the solid-torus modules, by cosets of cyclic subgroups).
 -/
 
@@ -106,7 +129,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The form `L` on the boundaries of the points `0, 1, 2, 3`, written out. -/
+/-- The form $`L` on the boundaries of the points $`0, 1, 2, 3`, written out. -/
 theorem StrandGradingGroup.linking_fin_four (δ δ' : Fin 4 → ℤ) :
     linking δ δ' = -((δ 0 : ℚ) * δ' 0 / 2) - δ 1 * (δ' 0 + δ' 1 / 2) -
       δ 2 * (δ' 0 + δ' 1 + δ' 2 / 2) - δ 3 * (δ' 0 + δ' 1 + δ' 2 + δ' 3 / 2) := by
@@ -119,14 +142,14 @@ open StrandDiagram StrandGradingGroup PointedMatchedCircle
 
 variable {T : Type*} [MulAction (StrandGradingGroup (Fin 4)) T]
 
-/-! ### Gradings of the type `D` structures -/
+/-! ### Gradings of the type $`D` structures -/
 
 section CommSemiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- A chord of grading `g` with `g • t' = λ⁻¹ • t` is a coefficient of degree `λ⁻¹` from a
-generator of degree `t` to one of degree `t'`. -/
+/-- A chord of grading $`g` with $`g \cdot t' = \lambda^{-1} \cdot t` is a coefficient of degree
+$`\lambda^{-1}` from a generator of degree {lean}`t` to one of degree {lean}`t'`. -/
 theorem oneStrandChord_mem_iSup {u v : Fin 4} (h : u < v) {t t' : T}
     (ht : (single u v h.le).grading • t' = (lambda⁻¹ : StrandGradingGroup (Fin 4)) • t) :
     oneStrandChord R genusOne.pair h ∈
@@ -135,8 +158,9 @@ theorem oneStrandChord_mem_iSup {u v : Fin 4} (h : u < v) {t t' : T}
         matchedSummandGradedPart R genusOne.pair 1 g.val :=
   Submodule.mem_iSup_of_mem ⟨_, ht⟩ (oneStrandChord_mem_matchedSummandGradedPart _ h)
 
-/-- A multiple `c • ρ_uv` of a chord is a coefficient of degree `λ⁻¹` from a generator of degree
-`t` to one of degree `t'` when `gr(ρ_uv) • t' = λ⁻¹ • t` holds as soon as `c ≠ 0`. -/
+/-- A multiple $`c \cdot \rho_{uv}` of a chord is a coefficient of degree $`\lambda^{-1}` from a
+generator of degree {lean}`t` to one of degree {lean}`t'` when
+$`\operatorname{gr}(\rho_{uv}) \cdot t' = \lambda^{-1} \cdot t` holds as soon as $`c \ne 0`. -/
 theorem smul_oneStrandChord_mem_iSup {u v : Fin 4} (h : u < v) {t t' : T} (c : R)
     (ht : c ≠ 0 →
       (single u v h.le).grading • t' = (lambda⁻¹ : StrandGradingGroup (Fin 4)) • t) :
@@ -153,8 +177,9 @@ end CommSemiring
 
 variable (R : Type*) [CommRing R]
 
-/-- A one-generator type `D` structure whose arrow is labelled by the chord `ρ_uv` is graded with
-its generator in any degree `t` fixed by `λ gr(ρ_uv)`. -/
+/-- A one-generator type {lean}`D` structure whose arrow is labelled by the chord $`\rho_{uv}` is
+graded with its generator in any degree {lean}`t` fixed by $`\lambda \operatorname{gr}(\rho_{uv})`.
+-/
 private theorem coeff_mem_homogeneousMatrices_of_eq_oneStrandChord
     {D : Matrix Unit Unit (matchedSummand R genusOne.pair 1)} {u v : Fin 4} (h : u < v)
     (hD : ∀ x y, D x y = oneStrandChord R genusOne.pair h) {t : T}
@@ -167,8 +192,8 @@ private theorem coeff_mem_homogeneousMatrices_of_eq_oneStrandChord
   conv_rhs => rw [← ht]
   rw [smul_smul, inv_mul_cancel_left]
 
-/-- **The grading of `δ¹ x = ρ₁₂ ⊗ x`**: it is graded with its generator in any degree `t`
-fixed by `λ gr(ρ₁₂)`. -/
+/-- *The grading of $`\delta^1 x = \rho_{12} \otimes x`*: it is graded with its generator in any
+degree {lean}`t` fixed by $`\lambda \operatorname{gr}(\rho_{12})`. -/
 theorem coeff_torusRho₁₂TypeD_mem_homogeneousMatrices {t : T}
     (ht : (lambda * (single (0 : Fin 4) 2 (by decide)).grading) • t = t) :
     (torusRho₁₂TypeD R).coeff ∈
@@ -176,8 +201,8 @@ theorem coeff_torusRho₁₂TypeD_mem_homogeneousMatrices {t : T}
         lambda⁻¹ :=
   coeff_mem_homogeneousMatrices_of_eq_oneStrandChord R _ (torusRho₁₂TypeD_coeff R) ht
 
-/-- **The grading of `δ¹ y = ρ₂₃ ⊗ y`**: it is graded with its generator in any degree `t`
-fixed by `λ gr(ρ₂₃)`. -/
+/-- *The grading of $`\delta^1 y = \rho_{23} \otimes y`*: it is graded with its generator in any
+degree {lean}`t` fixed by $`\lambda \operatorname{gr}(\rho_{23})`. -/
 theorem coeff_torusRho₂₃TypeD_mem_homogeneousMatrices {t : T}
     (ht : (lambda * (single (1 : Fin 4) 3 (by decide)).grading) • t = t) :
     (torusRho₂₃TypeD R).coeff ∈
@@ -185,8 +210,9 @@ theorem coeff_torusRho₂₃TypeD_mem_homogeneousMatrices {t : T}
         lambda⁻¹ :=
   coeff_mem_homogeneousMatrices_of_eq_oneStrandChord R _ (torusRho₂₃TypeD_coeff R) ht
 
-/-- The grading of the bounded model of `δ¹ x = ρ₁₂ ⊗ x`, with generators `y₁, x, y₂`: `x` in
-degree `t`, `y₁` in degree `gr(ρ₁)⁻¹ t` and `y₂` in degree `λ⁻¹ gr(ρ₁)⁻¹ t`. -/
+/-- The grading of the bounded model of $`\delta^1 x = \rho_{12} \otimes x`, with generators
+$`y_1, x, y_2`: $`x` in degree {lean}`t`, $`y_1` in degree $`gr(\rho_1)^{-1} t` and $`y_2` in degree
+$`\lambda^{-1} \operatorname{gr}(\rho_1)^{-1} t`. -/
 def torusBoundedRho₁₂Grading (t : T) : Fin 3 → T :=
   ![(single (0 : Fin 4) 1 (by decide)).grading⁻¹ • t, t,
     (lambda⁻¹ : StrandGradingGroup (Fin 4)) • (single (0 : Fin 4) 1 (by decide)).grading⁻¹ • t]
@@ -206,8 +232,10 @@ theorem torusBoundedRho₁₂Grading_two (t : T) :
       (lambda⁻¹ : StrandGradingGroup (Fin 4)) • (single (0 : Fin 4) 1 (by decide)).grading⁻¹ • t :=
   (rfl)
 
-/-- **The grading of the bounded model** of `δ¹ x = ρ₁₂ ⊗ x`: when `λ gr(ρ₁₂)` fixes `t`, it is
-graded by `torusBoundedRho₁₂Grading t`, as `δ¹ x = ρ₁₂ ⊗ x` is graded with `x` in degree `t`. -/
+/-- *The grading of the bounded model* of $`\delta^1 x = \rho_{12} \otimes x`: when
+$`\lambda \operatorname{gr}(\rho_{12})` fixes {lean}`t`, it is graded by
+{name}`TauCeti.StrandsAlgebra.torusBoundedRho₁₂Grading` applied to {lean}`t`, as
+$`\delta^1 x = \rho_{12} \otimes x` is graded with {lean}`x` in degree {lean}`t`. -/
 theorem coeff_torusBoundedRho₁₂TypeD_mem_homogeneousMatrices {t : T}
     (ht : (lambda * (single (0 : Fin 4) 2 (by decide)).grading) • t = t) :
     (torusBoundedRho₁₂TypeD R).coeff ∈
@@ -236,8 +264,9 @@ theorem coeff_torusBoundedRho₁₂TypeD_mem_homogeneousMatrices {t : T}
       (oneStrandIdem_mem_matchedSummandGradedPart _ _)
   · exact oneStrandChord_mem_iSup R _ h₁
 
-/-- The grading of the chain `torusChainTypeD n`: `x` in degree `t`, and `γₗ` in degree
-`(λ gr(ρ₂₃))ˡ λ⁻¹ gr(ρ₁)⁻¹ t`. -/
+/-- The grading of the chain $`\operatorname{torusChainTypeD}(n)`: $`x` in degree {lean}`t`, and
+$`\gamma_l` in degree
+$`(\lambda \operatorname{gr}(\rho_{23}))^l \lambda^{-1} \operatorname{gr}(\rho_1)^{-1} t`. -/
 def torusChainGrading (n : ℕ) (t : T) : Option (Fin (n + 1)) → T
   | none => t
   | some l => ((lambda * (single (1 : Fin 4) 3 (by decide)).grading) ^ (l : ℕ) *
@@ -254,9 +283,12 @@ theorem torusChainGrading_some (n : ℕ) (t : T) (l : Fin (n + 1)) :
         (lambda⁻¹ * (single (0 : Fin 4) 1 (by decide)).grading⁻¹)) • t :=
   (rfl)
 
-/-- **The grading of the chain** `torusChainTypeD n`: when `gr(ρ₃) (λ gr(ρ₂₃))ⁿ gr(ρ₁)⁻¹` fixes
-`t`, it is graded by `torusChainGrading n t`. The condition closes the loop of arrows
-`x → γₙ → ⋯ → γ₀` and `x → γ₀`. -/
+/-- *The grading of the chain* $`\operatorname{torusChainTypeD}(n)`: when
+$`\operatorname{gr}(\rho_3) (\lambda \operatorname{gr}(\rho_{23}))^n \operatorname{gr}(\rho_1)^{-1}`
+fixes {lean}`t`, it is graded by {name}`TauCeti.StrandsAlgebra.torusChainGrading` applied to
+{lean}`n` and {lean}`t`. The condition closes the loop of arrows
+$`x \to \gamma_n \to \cdots \to \gamma_0` and $`x \to \gamma_0`.
+-/
 theorem coeff_torusChainTypeD_mem_homogeneousMatrices (n : ℕ) {t : T}
     (ht : ((single (2 : Fin 4) 3 (by decide)).grading *
       (lambda * (single (1 : Fin 4) 3 (by decide)).grading) ^ n *
@@ -292,12 +324,13 @@ theorem coeff_torusChainTypeD_mem_homogeneousMatrices (n : ℕ) {t : T}
         mul_assoc, mul_assoc, inv_mul_cancel_left]
     · exact zero_mem _
 
-/-! ### Gradings of the solid-torus type `A` modules -/
+/-! ### Gradings of the solid-torus type $`A` modules -/
 
 variable {R} [CharP R 2] {S : Type*} [MulAction (StrandGradingGroup (Fin 4)) S]
 
-/-- **The grading of the solid-torus module** with `m_{n+3}(x, ρ₂, ρ₁₂, …, ρ₁₂, ρ₁) = x`: it is
-graded with its generator in any degree `s₀` fixed by `λ gr(ρ₂) gr(ρ₁)`. -/
+/-- *The grading of the solid-torus module* with
+$`m_{n+3}(x, \rho_2, \rho_{12}, \ldots, \rho_{12}, \rho_1) = x`: it is graded with its generator in
+any degree {lean}`s₀` fixed by $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`. -/
 theorem isGraded_torusRho₂Rho₁TypeA {s₀ : S}
     (hs₀ : (lambda * (single (1 : Fin 4) 2 (by decide)).grading *
       (single (0 : Fin 4) 1 (by decide)).grading) • s₀ = s₀) :
@@ -306,8 +339,9 @@ theorem isGraded_torusRho₂Rho₁TypeA {s₀ : S}
   rw [torusRho₂Rho₁TypeA_eq_threePointTypeA]
   exact isGraded_threePointTypeA hs₀
 
-/-- **The grading of the solid-torus module** with `m_{n+3}(x, ρ₃, ρ₂₃, …, ρ₂₃, ρ₂) = x`: it is
-graded with its generator in any degree `s₀` fixed by `λ gr(ρ₃) gr(ρ₂)`. -/
+/-- *The grading of the solid-torus module* with
+$`m_{n+3}(x, \rho_3, \rho_{23}, \ldots, \rho_{23}, \rho_2) = x`: it is graded with its generator in
+any degree {lean}`s₀` fixed by $`\lambda \operatorname{gr}(\rho_3) \operatorname{gr}(\rho_2)`. -/
 theorem isGraded_torusRho₃Rho₂TypeA {s₀ : S}
     (hs₀ : (lambda * (single (2 : Fin 4) 3 (by decide)).grading *
       (single (1 : Fin 4) 2 (by decide)).grading) • s₀ = s₀) :
@@ -316,8 +350,9 @@ theorem isGraded_torusRho₃Rho₂TypeA {s₀ : S}
   rw [torusRho₃Rho₂TypeA_eq_threePointTypeA]
   exact isGraded_threePointTypeA hs₀
 
-/-- The powers of `c = λ gr(ρ₂) gr(ρ₁)`, the element whose fixed points grade the solid-torus
-module `torusRho₂Rho₁TypeA`: `cʲ` has Maslov component `-j / 2` and boundary `j ([2] - [0])`. -/
+/-- The powers of $`c = \lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)`, the element
+whose fixed points grade the solid-torus module {name}`torusRho₂Rho₁TypeA`: $`c^j` has Maslov
+component $`-j / 2` and boundary $`j([2] - [0])`. -/
 theorem lambda_mul_grading_one_two_mul_grading_zero_one_zpow (j : ℤ) :
     ((lambda : StrandGradingGroup (Fin 4)) * (single (1 : Fin 4) 2 (by decide)).grading *
       (single (0 : Fin 4) 1 (by decide)).grading) ^ j =
@@ -330,12 +365,17 @@ theorem lambda_mul_grading_one_two_mul_grading_zero_one_zpow (j : ℤ) :
 
 /-! ### The gradings of the pairings -/
 
-/-- **The pairing for `S¹ × S²` has relative Maslov grading `1`.** Grade `torusRho₂Rho₁TypeA` by
-a set `S` and the bounded model of `δ¹ x = ρ₁₂ ⊗ x` by a set `T` in which the stabilizers of the
-degrees `s₀` and `t` lie in the subgroups generated by `λ gr(ρ₂) gr(ρ₁)` and by `λ gr(ρ₁₂)`, as
-for the canonical grading sets of cosets of these subgroups. The generators `y₁` and `y₂` of the
-homology of the pairing have degrees `⟦s₀, gr y₁⟧` and `λ⁻¹ ⟦s₀, gr y₁⟧`; this theorem says that
-`λᵏ` fixes the degree of `y₁` only for `k = 0`, so their relative Maslov grading is exactly `1`. -/
+/-- *The pairing for $`S^1 \times S^2` has relative Maslov grading $`1`.* Grade
+{name}`torusRho₂Rho₁TypeA` by a set {lean}`S` and the bounded model of
+$`\delta^1 x = \rho_{12} \otimes x` by a set {lean}`T` in which the stabilizers of the degrees
+{lean}`s₀` and {lean}`t` lie in the subgroups generated by
+$`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` and by
+$`\lambda \operatorname{gr}(\rho_{12})`, as for the canonical grading sets of cosets of these
+subgroups. The generators $`y_1` and $`y_2` of the homology of the pairing have degrees
+$`[\![s_0, \operatorname{gr}(y_1)]\!]` and $`\lambda^{-1} [\![s_0, \operatorname{gr}(y_1)]\!]`; this
+theorem says that $`\lambda^k` fixes the degree of $`y_1` only for $`k = 0`, so their relative
+Maslov grading is exactly $`1`.
+-/
 theorem zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))
@@ -369,12 +409,15 @@ theorem zpow_smul_mk_torusBoundedRho₁₂Grading_eq_iff {s₀ : S} {t : T}
   have hk : (k : ℚ) = 0 := by simpa using congrArg StrandGradingGroup.maslov key
   exact_mod_cast hk
 
-/-- **The pairing for `L(n + 1, 1)` separates its generators into `n + 1` orbits.** Grade
-`torusRho₂Rho₁TypeA` by a set `S` and the chain `torusChainTypeD n` by a set `T` in which the
-stabilizers of the degrees `s₀` and `t` lie in the subgroups generated by `λ gr(ρ₂) gr(ρ₁)` and by
-`gr(ρ₃) (λ gr(ρ₂₃))ⁿ gr(ρ₁)⁻¹`, as for the canonical grading sets of cosets of these subgroups.
-If a power of `λ` carries the degree `⟦s₀, gr γₗ⟧` of the generator `γₗ` of the homology of the
-pairing to the degree of `γₗ'`, then `l = l'`. -/
+/-- *The pairing for $`L(n + 1, 1)` separates its generators into $`n + 1` orbits.* Grade
+{name}`torusRho₂Rho₁TypeA` by a set {lean}`S` and the chain $`\operatorname{torusChainTypeD}(n)` by
+a set {lean}`T` in which the stabilizers of the degrees {lean}`s₀` and {lean}`t` lie in the
+subgroups generated by $`\lambda \operatorname{gr}(\rho_2) \operatorname{gr}(\rho_1)` and by
+$`\operatorname{gr}(\rho_3) (\lambda \operatorname{gr}(\rho_{23}))^n \operatorname{gr}(\rho_1)^{-1}`,
+as for the canonical grading sets of cosets of these subgroups. If a power of $`\lambda` carries the
+degree $`[\![s_0, \operatorname{gr}(\gamma_l)]\!]` of the generator $`\gamma_l` of the homology of
+the pairing to the degree of $`\gamma_l'`, then $`l = l'`.
+-/
 theorem eq_of_zpow_smul_mk_torusChainGrading_eq {n : ℕ} {s₀ : S} {t : T}
     (hs₀ : MulAction.stabilizer (StrandGradingGroup (Fin 4)) s₀ ≤ Subgroup.zpowers (lambda *
       (single (1 : Fin 4) 2 (by decide)).grading * (single (0 : Fin 4) 1 (by decide)).grading))

@@ -8,87 +8,100 @@ module
 public import TauCeti.LowDimTopology.Bordered.Grading.BoxTypeDA
 public import TauCeti.LowDimTopology.Bordered.Grading.IntegerLift
 public import TauCeti.LowDimTopology.Bordered.Grading.TypeA.IntegerLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integer lifts of the gradings of type `DA` bimodules
+# Integer lifts of the gradings of type $`DA` bimodules
 
-The bordered algebras `A` and `B` of Lipshitz, Ozsváth and Thurston are graded by nonabelian
-groups `G_A` and `G_B` with distinguished central elements, and a type `DA` bimodule `^B P_A` by a
-set `U` carrying a left action of `G_B` and a right action of `G_A`, written as a left action of
-`G_Aᵐᵒᵖ` (`TauCeti.TypeDAStructure.IsGraded`, with `l = λ⁻¹ ∈ G_B` the degree of the
-differentials). An **integer lift** of such a grading consists of homomorphisms `φ_A : G_A → ℤ`
-and `φ_B : G_B → ℤ` with `φ_B(l) = 1`, together with a map `ψ : U → ℤ` compatible with both
-actions, `ψ(h • u) = ψ(u) - φ_B(h)` and `ψ(u · g) = ψ(u) - φ_A(g)`. As for type `D` structures
-(`TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`), the generator `y` then sits in
-cohomological degree `-ψ(gr y)`, and the lifted gradings of the algebras are the coarsenings
-along `φ_A` and `φ_B` (`TauCeti.coarsenGrading`). This file proves the lifted degrees of the
-operations of graded type `DA` bimodules `P` and of the coefficients of their box tensor products
-`P ⊠ N` with type `D` structures, and constructs the `ℤ`-graded `A∞` module structure on the box
-tensor product `M ⊠ P` with an `A∞` module, as for the integer lifts of the type `A`, `AA` and `D`
-gradings (`TauCeti.LowDimTopology.Bordered.Grading.TypeA.IntegerLift`,
-`TauCeti.LowDimTopology.Bordered.Grading.TypeAA.IntegerLift`,
-`TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`).
+The bordered algebras $`A` and $`B` of Lipshitz, Ozsváth and Thurston are graded by nonabelian
+groups $`G_A` and $`G_B` with distinguished central elements, and a type $`DA` bimodule $`{}^B P_A`
+by a set $`U` carrying a left action of $`G_B` and a right action of $`G_A`, written as a left
+action of $`G_A^{mop}` ({name}`TauCeti.TypeDAStructure.IsGraded`, with $`l = \lambda^{-1} \in G_B`
+the degree of the differentials). An *integer lift* of such a grading consists of homomorphisms
+$`\varphi_A : G_A \to \mathbb{Z}` and $`\varphi_B : G_B \to \mathbb{Z}` with $`\varphi_B(l) = 1`,
+together with a map $`\psi : U \to \mathbb{Z}` compatible with both actions,
+$`\psi(h \cdot u) = \psi(u) - \varphi_B(h)` and $`\psi(u \cdot g) = \psi(u) - \varphi_A(g)`. As for
+type $`D` structures ({module}`TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`), the generator
+$`y` then sits in cohomological degree $`-\psi(gr y)`, and the lifted gradings of the algebras are
+the coarsenings along $`\varphi_A` and $`\varphi_B` ({name}`TauCeti.coarsenGrading`). This file
+proves the lifted degrees of the operations of graded type $`DA` bimodules $`P` and of the
+coefficients of their box tensor products $`P \boxtimes N` with type $`D` structures, and constructs
+the $`\mathbb{Z}`-graded $`A_\infty` module structure on the box tensor product $`M \boxtimes P`
+with an $`A_\infty` module, as for the integer lifts of the type $`A`, $`AA` and $`D` gradings
+({module}`TauCeti.LowDimTopology.Bordered.Grading.TypeA.IntegerLift`,
+{module -checked}`TauCeti.LowDimTopology.Bordered.Grading.TypeAA.IntegerLift`,
+{module}`TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`).
 
-* **Lifted degrees of the coefficients.** A homogeneous family of degree `c`
-  (`TauCeti.IsHomogeneousFamily`), standing for maps `φ¹_{n+1} : Z ⊗ A^{⊗ n} → B ⊗ Z'`, has its
-  entry from `y` to `y'` at inputs of lifted degrees `e₁, …, eₙ` in the lifted degree
-  `ψ(gr' y') - ψ(gr y) + e₁ + ⋯ + eₙ + φ_B(c) - n`
-  (`TauCeti.IsHomogeneousFamily.coeff_mem_coarsenGrading`). For the operations of a graded
-  bimodule, `c = l`, so `δ¹_{n+1}` has cohomological degree `1 - n`
-  (`TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`), the degree of the operations of
-  an `A∞` bimodule; for morphisms (`c = 1`) and homotopies (`c = l⁻¹`) the shift is `0` and `-1`.
-* **The box tensor product `P ⊠ N`.** For an integer lift `ψ_T` of the grading of a type `D`
-  structure `N` over `A`, the integer `ψ(u) + ψ_T(t)` descends to the balanced product
-  `U ×_{G_A} T` grading `P ⊠ N`, and the coefficients of `P ⊠ N` have the lifted degrees of a
-  graded type `D` structure over `B`
-  (`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_coarsenGrading`), so the `ℤ`-cochain
-  specialization `TauCeti.TypeDStructure.boxCochainComplex` applies to it.
-* **The box tensor product `M ⊠ P`.** Let `M` be an `A∞` right module over `B` graded by `Mg` over
-  a `G_B`-set `S`, with integer lift `ψ_S`, `ψ_S(h • s) = ψ_S(s) - φ_B(h)`. Its row vectors
-  `f : Y → M`, standing for `∑ y, f y ⊗ y`, have total degree `k` for the twisted total grading
-  `TauCeti.twistedTotalGrading` of the lifted grading of `M` and the integers `ψ(gr y)`, when every
-  `f y` has lifted degree `k + ψ(gr y)`. Along a map `π : S → U → V` with `ψ_V(π s u) = ψ_S(s) -
-  ψ(u)`, this is the coarsening along `ψ_V` of the grading of row vectors along `π`
-  (`TauCeti.coarsenGrading_boxGradedPartAlong`, in
-  `TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`). So the graded `A∞` module `M ⊠ P` over `A`
-  (`TauCeti.TypeDAStructure.IsGraded.typeABoxModule`) is integer graded by the twisted total grading
-  (`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule`); for the balanced product
-  `S ×_{G_B} U`, the integer `ψ_V` is induced by the lifts of `M` and `P`
-  (`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`).
-* **The `ℤ`-cochain specialization.** Over a ring of characteristic two, when the grading of a
-  nonunital DG algebra structure on `A` is contained in the lifted grading of `A` and the grading
-  of `M` is an internal direct sum, `M ⊠ P` is a `ℤ`-graded right `A∞` module of the general theory
-  (`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule`), with the operations of
-  `M ⊠ P` and the twisted total grading. Forgetting its grading gives back `M ⊠ P`
-  (`toUngradedAInfinityRightModule_typeABoxToAInfinityRightModule`, in the namespace
-  `TauCeti.TypeDAStructure.IsGraded`): the specialization commutes with forgetting the grading.
+* *Lifted degrees of the coefficients.* A homogeneous family of degree $`c`
+  ({name}`TauCeti.IsHomogeneousFamily`), standing for maps
+  $`\varphi^1_{n+1} : Z \otimes A^{\otimes n} \to B \otimes Z'`, has its entry from $`y` to $`y'` at
+  inputs of lifted degrees $`e_1, \ldots, e_n` in the lifted degree
+  $`\psi(gr' y') - \psi(gr y) + e_1 + \cdots + e_n + \varphi_B(c) - n`
+  ({forward}`TauCeti.IsHomogeneousFamily.coeff_mem_coarsenGrading`). For the operations of a graded
+  bimodule, $`c = l`, so $`\delta^1_{n+1}` has cohomological degree $`1 - n`
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`), the degree of the
+  operations of an $`A_\infty` bimodule; for morphisms ($`c = 1`) and homotopies ($`c = l^{-1}`) the
+  shift is $`0` and $`-1`.
+* *The box tensor product $`P \boxtimes N`.* For an integer lift $`\psi_T` of the grading of a type
+  $`D` structure $`N` over $`A`, the integer $`\psi(u) + \psi_T(t)` descends to the balanced product
+  $`U \times_{G_A} T` grading $`P \boxtimes N`, and the coefficients of $`P \boxtimes N` have the
+  lifted degrees of a graded type $`D` structure over $`B`
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_coarsenGrading`), so the
+  $`\mathbb{Z}`-cochain specialization {name}`TauCeti.TypeDStructure.boxCochainComplex` applies to
+  it.
+* *The box tensor product $`M \boxtimes P`.* Let $`M` be an $`A_\infty` right module over $`B`
+  graded by $`Mg` over a $`G_B`-set $`S`, with integer lift $`\psi_S`,
+  $`\psi_S(h \cdot s) = \psi_S(s) - \varphi_B(h)`. Its row vectors $`f : Y \to M`, standing for
+  $`\sum_y f(y) \otimes y`, have total degree $`k` for the twisted total grading
+  {name}`TauCeti.twistedTotalGrading` of the lifted grading of $`M` and the integers $`\psi(gr y)`,
+  when every $`f(y)` has lifted degree $`k + \psi(gr y)`. Along a map $`\pi : S \to U \to V` with
+  $`\psi_V(\pi(s, u)) = \psi_S(s) - \psi(u)`, this is the coarsening along $`\psi_V` of the grading
+  of row vectors along $`\pi` ({name}`TauCeti.coarsenGrading_boxGradedPartAlong`, in
+  {module}`TauCeti.LowDimTopology.Bordered.Grading.IntegerLift`). So the graded $`A_\infty` module
+  $`M \boxtimes P` over $`A` ({name}`TauCeti.TypeDAStructure.IsGraded.typeABoxModule`) is integer
+  graded by the twisted total grading
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule`); for the balanced product
+  $`S \times_{G_B} U`, the integer $`\psi_V` is induced by the lifts of $`M` and $`P`
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`).
+* *The $`\mathbb{Z}`-cochain specialization.* Over a ring of characteristic two, when the grading of
+  a nonunital DG algebra structure on $`A` is contained in the lifted grading of $`A` and the
+  grading of $`M` is an internal direct sum, $`M \boxtimes P` is a $`\mathbb{Z}`-graded right
+  $`A_\infty` module of the general theory
+  ({forward}`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule`), with the operations
+  of $`M \boxtimes P` and the twisted total grading. Forgetting its grading gives back
+  $`M \boxtimes P`
+  ({forward (full := TauCeti.TypeDAStructure.IsGraded.toUngradedAInfinityRightModule_typeABoxToAInfinityRightModule)}`toUngradedAInfinityRightModule_typeABoxToAInfinityRightModule`,
+  in the namespace {name}`TauCeti.TypeDAStructure.IsGraded`): the specialization commutes with
+  forgetting the grading.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule`: in characteristic two, the box
-  tensor product `M ⊠ P` of graded structures with integer lifts, as a `ℤ`-graded right `A∞`
-  module.
+* {forward}`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule`: in characteristic two,
+  the box tensor product $`M \boxtimes P` of graded structures with integer lifts, as a
+  $`\mathbb{Z}`-graded right $`A_\infty` module.
 
 ## Main results
 
-* `TauCeti.IsHomogeneousFamily.coeff_mem_coarsenGrading` and
-  `TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`: the lifted degrees of the entries of
-  homogeneous families and of the operations of graded type `DA` bimodules.
-* `TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_coarsenGrading`: the lifted degrees of the
-  coefficients of `P ⊠ N`.
-* `TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule` and
-  `TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`: `M ⊠ P` is integer
-  graded by the twisted total grading.
+* {forward}`TauCeti.IsHomogeneousFamily.coeff_mem_coarsenGrading` and
+  {forward}`TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`: the lifted degrees of the
+  entries of homogeneous families and of the operations of graded type $`DA` bimodules.
+* {forward}`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_coarsenGrading`: the lifted degrees of the
+  coefficients of $`P \boxtimes N`.
+* {forward}`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule` and
+  {forward}`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`:
+  $`M \boxtimes P` is integer graded by the twisted total grading.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
-  (gradings of type `DA` bimodules and of their box tensor products).
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bordered Heegaard Floer homology*, Mem. Amer.
-  Math. Soc. **254** (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
+  (gradings of type $`DA` bimodules and of their box tensor products).
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bordered Heegaard Floer homology_, Mem. Amer.
+  Math. Soc. *254* (2018), no. 1216, [arXiv:0810.0687](https://arxiv.org/abs/0810.0687), §2.5
   (gradings by a group with a distinguished central element) and §3.3 (the grading group of the
-  bordered algebras and its central element `λ`).
+  bordered algebras and its central element $`\lambda`).
 -/
 
 public section
@@ -107,11 +120,13 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   {φ : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) (Matrix Z Z' B)}
   {gr : Z → U} {gr' : Z' → U} {l c : GB}
 
-/-- **The lifted degrees of the entries of a homogeneous family.** Let `φ_A : G_A → ℤ` and
-`φ_B : G_B → ℤ` be homomorphisms with `φ_B(l) = 1`, and `ψ : U → ℤ` a map with
-`ψ(h • u) = ψ(u) - φ_B(h)` and `ψ(u · g) = ψ(u) - φ_A(g)`. For inputs `aᵢ` of lifted degrees
-`eᵢ`, the entry from `y` to `y'` of the matrix `φₙ(a₁, …, aₙ)` of a family homogeneous of degree
-`c` has lifted degree `ψ(gr' y') - ψ(gr y) + e₁ + ⋯ + eₙ + φ_B(c) - n`. -/
+/-- *The lifted degrees of the entries of a homogeneous family.* Let
+$`\varphi_A : G_A \to \mathbb{Z}` and $`\varphi_B : G_B \to \mathbb{Z}` be homomorphisms with
+$`\varphi_B(l) = 1`, and $`\psi : U \to \mathbb{Z}` a map with
+$`\psi(h \cdot u) = \psi(u) - \varphi_B(h)` and $`\psi(u \cdot g) = \psi(u) - \varphi_A(g)`. For
+inputs $`a_i` of lifted degrees $`e_i`, the entry from {lean}`y` to {lean}`y'` of the matrix
+$`\varphi_n(a_1, \ldots, a_n)` of a family homogeneous of degree {lean}`c` has lifted degree
+$`\psi(gr' y') - \psi(gr y) + e_1 + \cdots + e_n + \varphi_B(c) - n`. -/
 theorem IsHomogeneousFamily.coeff_mem_coarsenGrading (hφ : IsHomogeneousFamily φ Ag Bg gr gr' l c)
     (φA : GA →* Multiplicative ℤ) (φB : GB →* Multiplicative ℤ) {ψ : U → ℤ}
     (hl : φB l = Multiplicative.ofAdd 1)
@@ -136,12 +151,13 @@ namespace TypeDAStructure.IsGraded
 variable {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {K : Type*} {ιB : K → B} {Y : Type*} [Fintype Y]
   {P : TypeDAStructure dA dB ιB Y} {gr : Y → U}
 
-/-- **The lifted degrees of the operations of a graded type `DA` bimodule.** For an integer lift
-`φ_A`, `φ_B`, `ψ` of the grading of `P`, with `φ_B(l) = 1`, `ψ(h • u) = ψ(u) - φ_B(h)` and
-`ψ(u · g) = ψ(u) - φ_A(g)`, the coefficient from `y` to `y'` of `δ¹_{n+1}(y, a₁, …, aₙ)`, for inputs
-of lifted degrees `eᵢ`, has lifted degree `ψ(gr y') - ψ(gr y) + e₁ + ⋯ + eₙ + 1 - n`: the
-operation `δ¹_{n+1}` has cohomological degree `1 - n`, the generator `y` sitting in degree
-`-ψ(gr y)`. -/
+/-- *The lifted degrees of the operations of a graded type $`DA` bimodule.* For an integer lift
+$`\varphi_A`, $`\varphi_B`, {lean}`ψ` of the grading of {lean}`P`, with $`\varphi_B(l) = 1`,
+$`\psi(h \cdot u) = \psi(u) - \varphi_B(h)` and $`\psi(u \cdot g) = \psi(u) - \varphi_A(g)`, the
+coefficient from {lean}`y` to {lean}`y'` of $`\delta^1_{n+1}(y, a_1, \ldots, a_n)`, for inputs of
+lifted degrees $`e_i`, has lifted degree $`\psi(gr y') - \psi(gr y) + e_1 + \cdots + e_n + 1 - n`:
+the operation $`\delta^1_{n+1}` has cohomological degree $`1 - n`, the generator {lean}`y` sitting
+in degree $`-\psi(gr y)`. -/
 theorem coeff_mem_coarsenGrading (hP : P.IsGraded Ag Bg gr l) (φA : GA →* Multiplicative ℤ)
     (φB : GB →* Multiplicative ℤ) {ψ : U → ℤ} (hl : φB l = Multiplicative.ofAdd 1)
     (hψB : ∀ (h : GB) (u : U), ψ (h • u) = ψ u - (φB h).toAdd)
@@ -156,17 +172,19 @@ theorem coeff_mem_coarsenGrading (hP : P.IsGraded Ag Bg gr l) (φA : GA →* Mul
 variable {KA : Type*} {ιA : KA → A} {X : Type*} [Fintype X] [DecidableEq X] {T : Type*}
   [MulAction GA T] [SMulCommClass GB GAᵐᵒᵖ U]
 
-/-- **The lifted degrees of the coefficients of `P ⊠ N`.** Let `φ_A`, `φ_B`, `ψ` be an integer
-lift of the grading of `P` as in `TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`, with
-the actions on `U` commuting and `u · l_A = l • u`, and let `ψ_T : T → ℤ` be an integer lift of the
-grading `grN` of a type `D` structure `N` over `A` whose structure map has central degree `l_A`,
-`ψ_T(g • t) = ψ_T(t) - φ_A(g)`. Then `ψ(u) + ψ_T(t)` descends to the balanced product
-`U ×_{G_A} T` grading `P ⊠ N`
-(`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices_bisetProduct`), and the
-coefficient of `P ⊠ N` from `y ⊗ x` to `y' ⊗ x'` has lifted degree
-`ψ(gr y') + ψ_T(grN x') - (ψ(gr y) + ψ_T(grN x)) + 1`: with these integers, `P ⊠ N` is an
-integer-graded type `D` structure over `B`, to which the `ℤ`-cochain specialization of
-`TauCeti.TypeDStructure.boxCochainComplex` applies. -/
+/-- *The lifted degrees of the coefficients of $`P \boxtimes N`.* Let $`\varphi_A`, $`\varphi_B`,
+{lean}`ψ` be an integer lift of the grading of {lean}`P` as in
+{name}`TauCeti.TypeDAStructure.IsGraded.coeff_mem_coarsenGrading`, with the actions on {lean}`U`
+commuting and $`u \cdot l_A = l \cdot u`, and let $`\psi_T : T \to \mathbb{Z}` be an integer lift of
+the grading {lean}`grN` of a type $`D` structure {lean}`N` over {lean}`A` whose structure map has
+central degree $`l_A`, $`\psi_T(g \cdot t) = \psi_T(t) - \varphi_A(g)`. Then $`\psi(u) + \psi_T(t)`
+descends to the balanced product $`U \times_{G_A} T` grading $`P \boxtimes N`
+({name}`TauCeti.TypeDAStructure.IsGraded.boxCoeff_mem_homogeneousMatrices_bisetProduct`), and the
+coefficient of $`P \boxtimes N` from $`y \otimes x` to $`y' \otimes x'` has lifted degree
+$`\psi(gr(y')) + \psi_T(\operatorname{grN}(x')) - (\psi(gr(y)) + \psi_T(\operatorname{grN}(x))) + 1`:
+with these integers, $`P \boxtimes N` is an integer-graded type $`D` structure over {lean}`B`, to
+which the $`\mathbb{Z}`-cochain specialization of {name}`TauCeti.TypeDStructure.boxCochainComplex`
+applies. -/
 theorem boxCoeff_mem_coarsenGrading (hP : P.IsGraded Ag Bg gr l) {N : TypeDStructure dA ιA X}
     {lA : Subgroup.center GA} {grN : X → T} (hN : N.coeff ∈ homogeneousMatrices Ag grN grN lA)
     (hlU : ∀ u : U, op (lA : GA) • u = l • u) (φA : GA →* Multiplicative ℤ)
@@ -192,7 +210,7 @@ end TypeDAStructure.IsGraded
 
 end Coefficients
 
-/-! ### The box tensor product `M ⊠ P` -/
+/-! ### The box tensor product $`M \boxtimes P` -/
 
 namespace TypeDAStructure.IsGraded
 
@@ -204,13 +222,15 @@ variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R
   {S : Type*} [MulAction GB S] {M : Type*} [AddCommGroup M] [Module R M]
   {Mm : UngradedAInfinityRightModule dB M} {Mg : S → Submodule R M} [CharP R 2]
 
-/-- **The box tensor product `M ⊠ P` is integer graded.** Let `M ⊠ P` be graded along a map
-`π : S → U → V` into a left `G_A`-set as in `TauCeti.TypeDAStructure.IsGraded.typeABoxModule`, let
-`φ_A : G_A → ℤ` be a homomorphism with `φ_A(l_A) = 1`, and let `ψ_S : S → ℤ`, `ψ : U → ℤ` and
-`ψ_V : V → ℤ` satisfy `ψ_V(g • v) = ψ_V(v) - φ_A(g)` and `ψ_V(π s u) = ψ_S(s) - ψ(u)`. Then the
-`A∞` module `M ⊠ P` over `A` is integer graded by the lifted grading of `A` and the twisted total
-grading of the row vectors, in which `f` has degree `k` when every `f y` lies in the sum of the
-pieces `Mg s` with `ψ_S(s) = k + ψ(gr y)`. -/
+/-- *The box tensor product $`M \boxtimes P` is integer graded.* Let $`M \boxtimes P` be graded
+along a map $`\pi : S \to U \to V` into a left $`G_A`-set as in
+{name}`TauCeti.TypeDAStructure.IsGraded.typeABoxModule`, let $`\varphi_A : G_A \to \mathbb{Z}` be a
+homomorphism with $`\varphi_A(l_A) = 1`, and let $`\psi_S : S \to \mathbb{Z}`,
+$`\psi : U \to \mathbb{Z}` and $`\psi_V : V \to \mathbb{Z}` satisfy
+$`\psi_V(g \cdot v) = \psi_V(v) - \varphi_A(g)` and $`\psi_V(\pi s u) = \psi_S(s) - \psi(u)`. Then
+the $`A_\infty` module $`M \boxtimes P` over {lean}`A` is integer graded by the lifted grading of
+{lean}`A` and the twisted total grading of the row vectors, in which $`f` has degree $`k` when every
+$`f(y)` lies in the sum of the pieces $`Mg(s)` with $`\psi_S(s) = k + \psi(gr y)`. -/
 theorem isIntGraded_typeABoxModule {V : Type*} [MulAction GA V] {π : S → U → V}
     (hP : P.IsGraded Ag Bg gr lB) (hMm : Mm.IsGraded Bg Mg lB)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hπB : ∀ (h : GB) s u, π (h • s) u = π s (h⁻¹ • u))
@@ -224,14 +244,17 @@ theorem isIntGraded_typeABoxModule {V : Type*} [MulAction GA V] {π : S → U �
   rw [← coarsenGrading_boxGradedPartAlong gr ψS ψ hπψ]
   exact (hP.typeABoxModule hMm hM hπB hπA hπl).isIntGraded_coarsenGrading φA ψV hlA hψV
 
-/-- **The box tensor product `M ⊠ P` is integer graded by integer lifts of `M` and `P`.** Let the
-actions on `U` commute, with `u · l_A = l_B • u`. Let `φ_A : G_A → ℤ` and `φ_B : G_B → ℤ` be
-homomorphisms with `φ_A(l_A) = 1`, `ψ_S : S → ℤ` an integer lift of the grading of `M`,
-`ψ_S(h • s) = ψ_S(s) - φ_B(h)`, and `ψ : U → ℤ` an integer lift of the grading of `P`,
-`ψ(h • u) = ψ(u) - φ_B(h)` and `ψ(u · g) = ψ(u) - φ_A(g)`. Then `ψ_S(s) - ψ(u)` descends to the
-balanced product `S ×_{G_B} U` grading `M ⊠ P`
-(`TauCeti.TypeDAStructure.IsGraded.typeABoxModule_balancedProduct`), and `M ⊠ P` is integer graded
-by the lifted grading of `A` and the twisted total grading of the row vectors. -/
+/-- *The box tensor product $`M \boxtimes P` is integer graded by integer lifts of {lean}`M` and
+{lean}`P`.* Let the actions on {lean}`U` commute, with $`u \cdot l_A = l_B \cdot u`. Let
+$`\varphi_A : G_A \to \mathbb{Z}` and $`\varphi_B : G_B \to \mathbb{Z}` be homomorphisms with
+$`\varphi_A(l_A) = 1`, $`\psi_S : S \to \mathbb{Z}` an integer lift of the grading of {lean}`M`,
+$`\psi_S(h \cdot s) = \psi_S(s) - \varphi_B(h)`, and $`\psi : U \to \mathbb{Z}` an integer lift of
+the grading of {lean}`P`, $`\psi(h \cdot u) = \psi(u) - \varphi_B(h)` and
+$`\psi(u \cdot g) = \psi(u) - \varphi_A(g)`. Then $`\psi_S(s) - \psi(u)` descends to the balanced
+product $`S \times_{G_B} U` grading $`M \boxtimes P`
+({name}`TauCeti.TypeDAStructure.IsGraded.typeABoxModule_balancedProduct`), and $`M \boxtimes P` is
+integer graded by the lifted grading of {lean}`A` and the twisted total grading of the row vectors.
+-/
 theorem isIntGraded_typeABoxModule_balancedProduct [SMulCommClass GB GAᵐᵒᵖ U]
     (hP : P.IsGraded Ag Bg gr lB) (hMm : Mm.IsGraded Bg Mg lB)
     (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0) (hl : ∀ u : U, op lA • u = lB • u)
@@ -259,15 +282,17 @@ theorem isIntGraded_typeABoxModule_balancedProduct [SMulCommClass GB GAᵐᵒᵖ
 variable [SMulCommClass GB GAᵐᵒᵖ U] [DecidableEq S] {𝒜 : ℤ → Submodule R A} [SetLike.GradedMul 𝒜]
   [DirectSum.Decomposition 𝒜]
 
-/-- **The `ℤ`-cochain specialization of the box tensor product `M ⊠ P`**, in characteristic two.
-Let `φ_A`, `φ_B`, `ψ_S` and `ψ` be integer lifts of the gradings of `M` and `P` as in
-`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`. If the grading `𝒜`
-of a nonunital DG algebra `(A, dA)` is contained in the lifted grading of `A`,
-`𝒜 k ⊆ ⨆_{φ_A(g) = k} Ag g`, and `Mg` is an internal direct sum, then `M ⊠ P` is a `ℤ`-graded
-right `A∞` module over the `A∞` algebra of `(A, dA)`, graded by the twisted total grading of the
-row vectors and with the operations of `M ⊠ P`
-(`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule_grading_piece`,
-`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule_m`). -/
+/-- *The $`\mathbb{Z}`-cochain specialization of the box tensor product $`M \boxtimes P`*, in
+characteristic two. Let $`\varphi_A`, $`\varphi_B`, $`\psi_S` and {lean}`ψ` be integer lifts of the
+gradings of {lean}`M` and {lean}`P` as in
+{name}`TauCeti.TypeDAStructure.IsGraded.isIntGraded_typeABoxModule_balancedProduct`. If the grading
+{lean}`𝒜` of a nonunital DG algebra {lean}`(A, dA)` is contained in the lifted grading of {lean}`A`,
+$`\mathcal{A}(k) \subseteq \sup_{\varphi_A(g) = k} Ag(g)`, and {lean}`Mg` is an internal direct sum,
+then $`M \boxtimes P` is a $`\mathbb{Z}`-graded right $`A_\infty` module over the $`A_\infty`
+algebra of {lean}`(A, dA)`, graded by the twisted total grading of the row vectors and with the
+operations of $`M \boxtimes P`
+({forward}`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule_grading_piece`,
+{forward}`TauCeti.TypeDAStructure.IsGraded.typeABoxToAInfinityRightModule_m`). -/
 noncomputable def typeABoxToAInfinityRightModule (hP : P.IsGraded Ag Bg gr lB)
     (hMm : Mm.IsGraded Bg Mg lB) (hM : ∃ K, ∀ k, K ≤ k → Mm.act k = 0)
     (hl : ∀ u : U, op lA • u = lB • u) (φA : GA →* Multiplicative ℤ)
@@ -301,8 +326,9 @@ variable (hP : P.IsGraded Ag Bg gr lB) (hMm : Mm.IsGraded Bg Mg lB)
   (h : IsNonUnitalDGAlgebra 𝒜 dA) (h𝒜 : ∀ k, 𝒜 k ≤ coarsenGrading Ag (fun g ↦ (φA g).toAdd) k)
   (hMg : DirectSum.IsInternal Mg)
 
-/-- The degree-`k` piece of the `ℤ`-cochain specialization of `M ⊠ P` consists of the row vectors
-`f` with every `f y` in the sum of the pieces `Mg s` with `ψ_S(s) = k + ψ(gr y)`. -/
+/-- The degree-$`k` piece of the $`\mathbb{Z}`-cochain specialization of $`M \boxtimes P` consists
+of the row vectors $`f` with every $`f(y)` in the sum of the pieces $`Mg(s)` with
+$`\psi_S(s) = k + \psi(gr y)`. -/
 @[simp]
 theorem typeABoxToAInfinityRightModule_grading_piece :
     (hP.typeABoxToAInfinityRightModule hMm hM hl φA φB ψS ψ hlA hψS hψB hψA h h𝒜
@@ -310,15 +336,15 @@ theorem typeABoxToAInfinityRightModule_grading_piece :
   rw [typeABoxToAInfinityRightModule, UngradedAInfinityRightModule.toAInfinityRightModule_grading,
     InternalGrading.ofDecomposition_piece]
 
-/-- The operation `m_{n+1}` of the `ℤ`-cochain specialization of `M ⊠ P` is the operation
-`m_{n+1}` of `M ⊠ P`. -/
+/-- The operation $`m_{n+1}` of the $`\mathbb{Z}`-cochain specialization of $`M \boxtimes P` is the
+operation $`m_{n+1}` of $`M \boxtimes P`. -/
 theorem typeABoxToAInfinityRightModule_m (n : ℕ) (f : Y → M) (a : Fin n → A) :
     (hP.typeABoxToAInfinityRightModule hMm hM hl φA φB ψS ψ hlA hψS hψB hψA h h𝒜 hMg).m (n + 1)
       f a = (P.typeABoxModule Mm hM).act n a f := by
   rw [typeABoxToAInfinityRightModule, UngradedAInfinityRightModule.toAInfinityRightModule_m]
 
-/-- Forgetting the grading of the `ℤ`-cochain specialization of `M ⊠ P` gives back the `A∞` module
-`M ⊠ P`. -/
+/-- Forgetting the grading of the $`\mathbb{Z}`-cochain specialization of $`M \boxtimes P` gives
+back the $`A_\infty` module $`M \boxtimes P`. -/
 @[simp]
 theorem toUngradedAInfinityRightModule_typeABoxToAInfinityRightModule :
     (hP.typeABoxToAInfinityRightModule hMm hM hl φA φB ψS ψ hlA hψS hψB hψA h h𝒜

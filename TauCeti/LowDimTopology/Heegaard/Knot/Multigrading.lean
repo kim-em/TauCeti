@@ -9,83 +9,88 @@ public import TauCeti.LowDimTopology.Heegaard.AlexanderGrading
 public import TauCeti.LowDimTopology.Heegaard.AlphaComponent
 public import TauCeti.LowDimTopology.Heegaard.Knot.Full.Basic
 public import TauCeti.LowDimTopology.Heegaard.Periodic.PointStabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality and differentials of the Alexander multigrading of a link diagram
 
-A link `L = L₁ ∪ ⋯ ∪ L_ℓ` in a closed three-manifold is presented by a multi-pointed Heegaard
-diagram `(Σ, α, β, w, z)`, in which every basepoint is a `w` or a `z` of one of the components
-`L_q`. The generators of the link Floer complex carry one Alexander grading for each component.
-For generators `x`, `y` joined by a Whitney disk `φ`, the `q`-th grading changes by the
-multiplicities of `φ` at the basepoints of `L_q`:
+A link $`L = L_1 \cup \cdots \cup L_{\mathcal{l}}` in a closed three-manifold is presented by a
+multi-pointed Heegaard diagram $`(\Sigma, \alpha, \beta, w, z)`, in which every basepoint is a $`w`
+or a $`z` of one of the components $`L_q`. The generators of the link Floer complex carry one
+Alexander grading for each component. For generators $`x`, $`y` joined by a Whitney disk $`\varphi`,
+the $`q`-th grading changes by the multiplicities of $`\varphi` at the basepoints of $`L_q`:
 
-`A_q(x) - A_q(y) = ∑_{z ∈ zs q} n_z(φ) - ∑_{w ∈ ws q} n_w(φ)`.
+$`A_q(x) - A_q(y) = \sum_{z \in zs q} n_z(\varphi) - \sum_{w \in ws q} n_w(\varphi)`.
 
-The relative multigrading `TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading ws zs`,
-its periodic values `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues ws zs` and
-its additivity, antisymmetry and filtration properties, and the Alexander function for the `w`'s
-given by the total grading `∑_q A_q`
-(`TauCeti.HeegaardRegionSystem.isAlexanderFunction_sum_relativeComponentAlexanderGrading`), are in
-`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`, where the relative Alexander grading of a knot
-is its case of a single component with one `w` and one `z`. This file proves the results that use
-the components of `Σ - α` and the full multi-pointed differential.
+The relative multigrading {name}`TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading` of
+$`ws` and $`zs`, its periodic values
+{name}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues` and its additivity,
+antisymmetry and filtration properties, and the Alexander function for the $`w`'s given by the total
+grading $`\sum_q A_q`
+({name}`TauCeti.HeegaardRegionSystem.isAlexanderFunction_sum_relativeComponentAlexanderGrading`),
+are in {module}`TauCeti.LowDimTopology.Heegaard.AlexanderGrading`, where the relative Alexander
+grading of a knot is its case of a single component with one $`w` and one $`z`. This file proves the
+results that use the components of $`\Sigma - \alpha` and the full multi-pointed differential.
 
-In a link diagram in the sense of Ozsváth and Szabó, each component of `Σ - α` contains exactly
-one `w` and one `z`, both on the same component of the link, so the domain of that component of
-`Σ - α` has vanishing multiplicity vector. Every domain from a generator to itself is a combination
-of these components plus a domain with multiplicity zero at the `w`'s, so the periodic values
-vanish, and the multigrading is a vector of integers, as soon as the multiplicity vector vanishes
-on the latter domains
-(`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero`). With
-two or more `w`'s these need not be zero: if `A` and `B` are the components of `Σ - α` and of
-`Σ - β` through the same `w`, then `A - B` is one of them, the point-stabilization domain of `w`
-(`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`).
+In a link diagram in the sense of Ozsváth and Szabó, each component of $`\Sigma - \alpha` contains
+exactly one $`w` and one $`z`, both on the same component of the link, so the domain of that
+component of $`\Sigma - \alpha` has vanishing multiplicity vector. Every domain from a generator to
+itself is a combination of these components plus a domain with multiplicity zero at the $`w`'s, so
+the periodic values vanish, and the multigrading is a vector of integers, as soon as the
+multiplicity vector vanishes on the latter domains
+({forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero`).
+With two or more $`w`'s these need not be zero: if $`A` and $`B` are the components of
+$`\Sigma - \alpha` and of $`\Sigma - \beta` through the same $`w`, then $`A - B` is one of them, the
+point-stabilization domain of $`w` ({name}`TauCeti.HeegaardRegionSystem.pointStabilizationDomain`).
 
-For a link in a rational homology sphere these are all of them. The diagram `(Σ, α, β, w)`, keeping
-only the `w`'s, is a balanced diagram of `Y`, and its periodic domains, the domains with
-multiplicity zero at the `w`'s whose boundary is a combination of whole curves, represent
-`H₂(Y; ℤ) ⊕ ℤ^(ℓ' - 1)`, where `ℓ'` is the number of `w`'s. When `H₂(Y; ℤ) = 0` they are the
-combinations of the point-stabilization domains of the `w`'s. Since each component of `Σ - β` also
-contains exactly one `w` and one `z` of the same component of the link, these have vanishing
+For a link in a rational homology sphere these are all of them. The diagram
+$`(\Sigma, \alpha, \beta, w)`, keeping only the $`w`'s, is a balanced diagram of $`Y`, and its
+periodic domains, the domains with multiplicity zero at the $`w`'s whose boundary is a combination
+of whole curves, represent $`H_2(Y; \mathbb{Z}) \oplus \mathbb{Z}^{\ell' - 1}`, where
+$`\mathcal{l}'` is the number of $`w`'s. When $`H_2(Y; \mathbb{Z}) = 0` they are the combinations of
+the point-stabilization domains of the $`w`'s. Since each component of $`\Sigma - \beta` also
+contains exactly one $`w` and one $`z` of the same component of the link, these have vanishing
 multiplicity vector, and the multigrading is integral
-(`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure`).
-The condition `H₂(Y; ℤ) = 0` takes the combinatorial form that the periodic domains of
-`(Σ, α, β, w)` have rank at most `ℓ' - 1`, that is `b₁(Y) = 0`
-(`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_finrank_le`), by
-`TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`.
+({forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure`).
+The condition $`H_2(Y; \mathbb{Z}) = 0` takes the combinatorial form that the periodic domains of
+$`(\Sigma, \alpha, \beta, w)` have rank at most $`\mathcal{l}' - 1`, that is $`b_1(Y) = 0`
+({forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_finrank_le`), by
+{name}`TauCeti.HeegaardRegionSystem.closure_range_pointStabilizationDomain_eq_periodicDomains_iff`.
 
-* A term `∏_b X_b ^ m b · y` of the full multi-pointed differential of `x`
-  (`TauCeti.LowDimTopology.Heegaard.Knot.Full.Basic`) has
-  `A_q(x, y) = ∑_{z ∈ zs q} m z - ∑_{w ∈ ws q} m w`
-  (`relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero`), so grading the
-  variable `X_z` of a `z` on `L_q` by `+1` in the `q`-th grading and that of a `w` on `L_q` by
-  `-1`, the full differential preserves every Alexander grading.
+* A term $`\prod_b X_b^m b \cdot y` of the full multi-pointed differential of $`x`
+  ({module}`TauCeti.LowDimTopology.Heegaard.Knot.Full.Basic`) has
+  $`A_q(x, y) = \sum_{z \in zs q} m z - \sum_{w \in ws q} m w`
+  ({forward (full := TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero)}`relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero`),
+  so grading the variable $`X_z` of a $`z` on $`L_q` by $`+1` in the $`q`-th grading and that of a
+  $`w` on $`L_q` by $`-1`, the full differential preserves every Alexander grading.
 
 As for the knot grading, the comparison of domains with Whitney disks and of the multigrading with
 relative spin^c structures is geometric and is not formalized here.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero`:
+* {forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero`:
   the periodic values vanish for a link diagram when the multiplicity vector vanishes on the
-  domains with multiplicity zero at the `w`'s whose boundary is a combination of whole curves.
-* `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure`
-  and `TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_finrank_le`: they
-  vanish for a link diagram of a link in a rational homology sphere, stated as the condition that
-  the periodic domains of `(Σ, α, β, w)` are spanned by the point-stabilization domains of the
-  `w`'s, or that they have rank at most the number of `w`'s minus one.
-* In the namespace `TauCeti.HeegaardRegionSystem`,
-  `relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero` and its version modulo
-  the periodic values: the gradings of the terms of the full differential.
+  domains with multiplicity zero at the $`w`'s whose boundary is a combination of whole curves.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure`
+  and {forward}`TauCeti.HeegaardRegionSystem.periodicComponentAlexanderValues_eq_bot_of_finrank_le`:
+  they vanish for a link diagram of a link in a rational homology sphere, stated as the condition
+  that the periodic domains of $`(\Sigma, \alpha, \beta, w)` are spanned by the point-stabilization
+  domains of the $`w`'s, or that they have rank at most the number of $`w`'s minus one.
+* In the namespace {name}`TauCeti.HeegaardRegionSystem`,
+  {forward (full := TauCeti.HeegaardRegionSystem.relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero)}`relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero`
+  and its version modulo the periodic values: the gradings of the terms of the full differential.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks, link invariants and the multi-variable Alexander
-  polynomial*, Algebr. Geom. Topol. **8** (2008),
+  polynomial*, Algebr. Geom. Topol. *8* (2008),
   [arXiv:math/0512286](https://arxiv.org/abs/math/0512286), §3: multi-pointed diagrams of links
   and the Alexander multigrading.
-* C. Manolescu, P. Ozsváth, Z. Szabó and D. Thurston, *On combinatorial link Floer homology*,
-  Geom. Topol. **11** (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), §2: the
+* C. Manolescu, P. Ozsváth, Z. Szabó and D. Thurston, _On combinatorial link Floer homology_,
+  Geom. Topol. *11* (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), §2: the
   multigrading computed from several basepoints on each component.
 -/
 
@@ -101,15 +106,16 @@ variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   {H : HeegaardRegionSystem n Point Region Basepoint} {K : Type*} {ws zs : K → Finset Basepoint}
   {x y : H.Generator}
 
-/-- **A criterion for an integral Alexander multigrading.** Let `ι` pick out the `w`'s of a link
-diagram, lying in distinct components of `Σ - α`, and suppose that the domain of each of these
-components has vanishing Alexander multiplicity vector, as when it contains exactly one `w` and
-one `z`, both on the same component of the link. If every domain with multiplicity zero at the
-`w`'s whose boundary is a combination of whole curves has vanishing Alexander multiplicity vector,
-then the periodic values vanish: a domain whose boundary is a combination of whole curves is such
-a domain plus a combination of these components of `Σ - α`. With two or more `w`'s, the domains
-with multiplicity zero at the `w`'s include the differences `A - B` of the components of `Σ - α`
-and `Σ - β` through the same `w`, so `hP` does not ask them to be zero. -/
+/-- *A criterion for an integral Alexander multigrading.* Let {lean}`ι` pick out the $`w`'s of a
+link diagram, lying in distinct components of $`\Sigma - \alpha`, and suppose that the domain of
+each of these components has vanishing Alexander multiplicity vector, as when it contains exactly
+one $`w` and one $`z`, both on the same component of the link. If every domain with multiplicity
+zero at the $`w`'s whose boundary is a combination of whole curves has vanishing Alexander
+multiplicity vector, then the periodic values vanish: a domain whose boundary is a combination of
+whole curves is such a domain plus a combination of these components of $`\Sigma - \alpha`. With two
+or more $`w`'s, the domains with multiplicity zero at the $`w`'s include the differences $`A - B` of
+the components of $`\Sigma - \alpha` and $`\Sigma - \beta` through the same $`w`, so {lean}`hP` does
+not ask them to be zero. -/
 theorem periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero {W : Type*} [Finite W]
     {ι : W → Basepoint}
     (hι : ∀ i j, H.SameAlphaComponent (H.basepoint (ι i)) (H.basepoint (ι j)) → i = j)
@@ -133,13 +139,14 @@ theorem periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero {W : Type*} [F
   rw [hE, map_sum]
   exact Finset.sum_eq_zero fun i _ => by rw [map_zsmul, hA i, smul_zero]
 
-/-- **The Alexander multigrading of a link in a rational homology sphere is integral.** Let `ι`
-pick out the `w`'s of a link diagram, lying in distinct components of `Σ - α`, and suppose that the
-domains of the components of `Σ - α` and of `Σ - β` through the `w`'s have vanishing Alexander
-multiplicity vectors, as when each of them contains exactly one `w` and one `z`, both on the same
-component of the link. If every domain with multiplicity zero at the `w`'s whose boundary is a
-combination of whole curves is a combination of the point-stabilization domains of the `w`'s, the
-combinatorial form of `H₂(Y; ℤ) = 0`, then the periodic values vanish. -/
+/-- *The Alexander multigrading of a link in a rational homology sphere is integral.* Let {lean}`ι`
+pick out the $`w`'s of a link diagram, lying in distinct components of $`\Sigma - \alpha`, and
+suppose that the domains of the components of $`\Sigma - \alpha` and of $`\Sigma - \beta` through
+the $`w`'s have vanishing Alexander multiplicity vectors, as when each of them contains exactly one
+$`w` and one $`z`, both on the same component of the link. If every domain with multiplicity zero at
+the $`w`'s whose boundary is a combination of whole curves is a combination of the
+point-stabilization domains of the $`w`'s, the combinatorial form of $`H_2(Y; \mathbb{Z}) = 0`, then
+the periodic values vanish. -/
 theorem periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure {W : Type*} [Finite W]
     {ι : W → Basepoint}
     (hι : ∀ i j, H.SameAlphaComponent (H.basepoint (ι i)) (H.basepoint (ι j)) → i = j)
@@ -160,14 +167,15 @@ theorem periodicComponentAlexanderValues_eq_bot_of_forall_mem_closure {W : Type*
   exact periodicComponentAlexanderValues_eq_bot_of_forall_eq_zero hι
     (fun P hα hβ hw => hS (hY P hα hβ hw)) hA
 
-/-- **The Alexander multigrading of a link in a rational homology sphere is integral**, with the
-condition `b₁(Y) = 0` stated as a rank. Let `ι` pick out the `w`'s of a link diagram, such that
-`(Σ, α, β, w)`, keeping only the `w`'s, is a balanced diagram on a connected surface: every
-component of `Σ - α` and every component of `Σ - β` contains exactly one `w`. Suppose that the
-domains of these components have vanishing Alexander multiplicity vectors, as when each of them
-contains exactly one `z`, on the same component of the link as its `w`. If the periodic domains of
-`(Σ, α, β, w)` have rank at most the number of `w`'s minus one, then the periodic values vanish.
-Connectedness is the condition that a domain without boundary is constant. -/
+/-- *The Alexander multigrading of a link in a rational homology sphere is integral*, with the
+condition $`b_1(Y) = 0` stated as a rank. Let {lean}`ι` pick out the $`w`'s of a link diagram, such
+that $`(\Sigma, \alpha, \beta, w)`, keeping only the $`w`'s, is a balanced diagram on a connected
+surface: every component of $`\Sigma - \alpha` and every component of $`\Sigma - \beta` contains
+exactly one $`w`. Suppose that the domains of these components have vanishing Alexander multiplicity
+vectors, as when each of them contains exactly one $`z`, on the same component of the link as its
+$`w`. If the periodic domains of $`(\Sigma, \alpha, \beta, w)` have rank at most the number of
+$`w`'s minus one, then the periodic values vanish. Connectedness is the condition that a domain
+without boundary is constant. -/
 theorem periodicComponentAlexanderValues_eq_bot_of_finrank_le [Finite Region] {W : Type*}
     [Fintype W] {ι : W → Basepoint}
     (hα : ∀ i j, H.SameAlphaComponent (H.basepoint (ι i)) (H.basepoint (ι j)) → i = j)
@@ -200,9 +208,9 @@ section Differentials
 variable [Fintype Point] [DecidableEq Region] [Fintype Region] [Fintype Basepoint]
   {χ : Region → ℤ}
 
-/-- **The full differential preserves the Alexander multigrading**, modulo the periodic values. A
-term `∏_b X_b ^ m b` of the full coefficient from `x` to `y` has relative Alexander multigrading
-`A_q(x, y) = ∑_{z ∈ zs q} m z - ∑_{w ∈ ws q} m w`. -/
+/-- *The full differential preserves the Alexander multigrading*, modulo the periodic values. A term
+$`\prod_b X_b^m b` of the full coefficient from {lean}`x` to {lean}`y` has relative Alexander
+multigrading $`A_q(x, y) = \sum_{z \in zs q} m z - \sum_{w \in ws q} m w`. -/
 theorem coe_relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero
     {m : Basepoint →₀ ℕ} (h : (H.fullCoefficient χ x y).coeff m ≠ 0) :
     (H.relativeComponentAlexanderGrading ws zs x y :
@@ -215,11 +223,11 @@ theorem coe_relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zer
   ext q
   simp [hm]
 
-/-- **The full differential preserves the Alexander multigrading.** When the periodic values
-vanish, a term `∏_b X_b ^ m b` of the full coefficient from `x` to `y` has
-relative Alexander multigrading `A_q(x, y) = ∑_{z ∈ zs q} m z - ∑_{w ∈ ws q} m w`. Grading
-`∏_b X_b ^ m b · y` by `A_q(y) + ∑_{z ∈ zs q} m z - ∑_{w ∈ ws q} m w` in the `q`-th grading, the
-full differential preserves every Alexander grading. -/
+/-- *The full differential preserves the Alexander multigrading.* When the periodic values vanish, a
+term $`\prod_b X_b^m b` of the full coefficient from {lean}`x` to {lean}`y` has relative Alexander
+multigrading $`A_q(x, y) = \sum_{z \in zs q} m z - \sum_{w \in ws q} m w`. Grading
+$`\prod_b X_b^m b \cdot y` by $`A_q(y) + \sum_{z \in zs q} m z - \sum_{w \in ws q} m w` in the
+{lean}`q`-th grading, the full differential preserves every Alexander grading. -/
 theorem relativeComponentAlexanderGrading_eq_of_coeff_fullCoefficient_ne_zero
     (hA : H.periodicComponentAlexanderValues ws zs = ⊥) {m : Basepoint →₀ ℕ}
     (h : (H.fullCoefficient χ x y).coeff m ≠ 0) (q : K) :

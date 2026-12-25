@@ -57,8 +57,8 @@ involution ({forward}`Function.Involutive.update`).
   $`a`, up to reversal.
 * {forward}`Function.comp_update_id_eq_self_iff`: a map factors through {name}`Function.update` of
   {name}`id` at $`b` with value $`a` if and only if it assigns the same value to $`a` and $`b`.
-* {forward}`Function.update_apply_of_heq`: at a point equal to $`a`, $`\operatorname{update}(f, a, v)` takes
-  the value equal to $`v` up to the equality of the points.
+* {forward}`Function.update_apply_of_heq`: at a point equal to $`a`,
+  $`\operatorname{update}(f, a, v)` takes the value equal to $`v` up to the equality of the points.
 * {forward}`Function.Embedding.update_id_comp_eq_update_id_comp_iff`: two embeddings have the same
   composite with $`\operatorname{update}(\operatorname{id}, b, a)` exactly when they agree up to
   {name}`Equiv.swap` of $`a` and $`b`.

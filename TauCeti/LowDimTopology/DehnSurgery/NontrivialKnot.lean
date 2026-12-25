@@ -10,76 +10,81 @@ public import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.FundamentalGrou
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
 public import TauCeti.LowDimTopology.DehnSurgery.LensSpace
 public import TauCeti.LowDimTopology.DehnSurgery.Unknot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surgery on nontrivial knots: Property P and Property R
 
-Let `Φ` be a solid torus neighbourhood of a knot `f : S¹ → X`. A Dehn filling of the knot exterior
-along a slope other than the meridian of `Φ` is a *nontrivial surgery* on the knot; the filling
-along the meridian is `X` itself (`TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`). Two
-classical properties of a knot ask that nontrivial surgeries never recover the simplest closed
-`3`-manifolds:
+Let $`\Phi` be a solid torus neighbourhood of a knot $`f : S^1 \to X`. A Dehn filling of the knot
+exterior along a slope other than the meridian of $`\Phi` is a _nontrivial surgery_ on the knot; the
+filling along the meridian is $`X` itself
+({name}`TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`). Two classical properties of a knot
+ask that nontrivial surgeries never recover the simplest closed $`3`-manifolds:
 
-* `f` has **Property P** (`TauCeti.HasPropertyP`) when no nontrivial surgery on `f` is simply
-  connected, whatever the solid torus neighbourhood;
-* `f` has **Property R** (`TauCeti.HasPropertyR`) when no `0`-surgery on `f` is homeomorphic to
-  `S¹ × S²`. The slope `0` is the longitude of the preferred framing
-  (`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`), which is defined when the
-  reduced integral homology of `X` vanishes in degrees `1` and `2`.
+* $`f` has *Property P* ({forward}`TauCeti.HasPropertyP`) when no nontrivial surgery on $`f` is
+  simply connected, whatever the solid torus neighbourhood;
+* $`f` has *Property R* ({forward}`TauCeti.HasPropertyR`) when no $`0`-surgery on $`f` is
+  homeomorphic to $`S^1 \times S^2`. The slope $`0` is the longitude of the preferred framing
+  ({name}`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`), which is defined when the
+  reduced integral homology of $`X` vanishes in degrees $`1` and $`2`.
 
-Neither property holds for the unknot in `S³`: its `1`-surgery is the lens space `L(1; 1, 1)`,
-which is simply connected (`TauCeti.not_hasPropertyP_unknot`), and its `0`-surgery is `S¹ × S²`
-(`TauCeti.not_hasPropertyR_unknot`). The two theorems below say that the unknot is the only
-exception among smooth knots in `S³`. They are recorded as propositions, not proved.
+Neither property holds for the unknot in $`S^3`: its $`1`-surgery is the lens space $`L(1; 1, 1)`,
+which is simply connected ({forward}`TauCeti.not_hasPropertyP_unknot`), and its $`0`-surgery is
+$`S^1 \times S^2` ({forward}`TauCeti.not_hasPropertyR_unknot`). The two theorems below say that the
+unknot is the only exception among smooth knots in $`S^3`. They are recorded as propositions, not
+proved.
 
-* **The Property P theorem** (`TauCeti.KronheimerMrowkaPropertyPTheorem`), Kirby's problem 1.15:
-  every smooth knot in `S³` that is not smoothly ambient isotopic to the unknot has Property P.
-  Culler, Gordon, Luecke and Shalen reduced it to the surgeries with coefficients `±1`, and
+* *The Property P theorem* ({forward}`TauCeti.KronheimerMrowkaPropertyPTheorem`), Kirby's problem
+  1.15: every smooth knot in $`S^3` that is not smoothly ambient isotopic to the unknot has Property
+  P. Culler, Gordon, Luecke and Shalen reduced it to the surgeries with coefficients $`\pm1`, and
   Kronheimer and Mrowka proved it for those. Consequently no nontrivial surgery on such a knot is
-  `S³` (`TauCeti.KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere`), which is the
-  surgery statement behind Gordon and Luecke's theorem that knots are determined by their
+  $`S^3` ({forward}`TauCeti.KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere`), which is
+  the surgery statement behind Gordon and Luecke's theorem that knots are determined by their
   complements.
-* **Gabai's Property R theorem** (`TauCeti.GabaiPropertyRTheorem`), Kirby's problem 1.82 for one
-  component: every smooth knot in `S³` that is not smoothly ambient isotopic to the unknot has
+* *Gabai's Property R theorem* ({forward}`TauCeti.GabaiPropertyRTheorem`), Kirby's problem 1.82 for
+  one component: every smooth knot in $`S^3` that is not smoothly ambient isotopic to the unknot has
   Property R.
 
 Under either theorem the corresponding surgery detects the unknot
-(`TauCeti.KronheimerMrowkaPropertyPTheorem.smoothAmbientIsotopic_unknot`,
-`TauCeti.GabaiPropertyRTheorem.smoothAmbientIsotopic_unknot`).
+({forward}`TauCeti.KronheimerMrowkaPropertyPTheorem.smoothAmbientIsotopic_unknot`,
+{forward}`TauCeti.GabaiPropertyRTheorem.smoothAmbientIsotopic_unknot`).
 
 ## Main definitions
 
-* `TauCeti.HasPropertyP`: no nontrivial Dehn surgery on the knot is simply connected.
-* `TauCeti.HasPropertyR`: no `0`-surgery on the knot is homeomorphic to `S¹ × S²`.
-* `TauCeti.KronheimerMrowkaPropertyPTheorem`, `TauCeti.GabaiPropertyRTheorem`: the statements
-  above, as propositions.
+* {forward}`TauCeti.HasPropertyP`: no nontrivial Dehn surgery on the knot is simply connected.
+* {forward}`TauCeti.HasPropertyR`: no $`0`-surgery on the knot is homeomorphic to $`S^1 \times S^2`.
+* {forward}`TauCeti.KronheimerMrowkaPropertyPTheorem`, {forward}`TauCeti.GabaiPropertyRTheorem`: the
+  statements above, as propositions.
 
 ## Main results
 
-* `TauCeti.HasPropertyP.not_simplyConnectedSpace`, `TauCeti.HasPropertyP.isEmpty_homeomorph`,
-  `TauCeti.HasPropertyR.isEmpty_homeomorph`: applying the properties.
-* `TauCeti.KronheimerMrowkaPropertyPTheorem.hasPropertyP`,
-  `TauCeti.GabaiPropertyRTheorem.hasPropertyR`: applying the theorems.
-* `TauCeti.KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere`,
-  `TauCeti.KronheimerMrowkaPropertyPTheorem.smoothAmbientIsotopic_unknot`,
-  `TauCeti.GabaiPropertyRTheorem.smoothAmbientIsotopic_unknot`: under the theorems, no nontrivial
-  surgery on a nontrivial knot is `S³`, and the surgeries detect the unknot.
-* `TauCeti.not_hasPropertyP_unknot`, `TauCeti.not_hasPropertyR_unknot`: the unknot has neither
-  property, so the nontriviality hypotheses of the two theorems cannot be dropped.
+* {forward}`TauCeti.HasPropertyP.not_simplyConnectedSpace`,
+  {forward}`TauCeti.HasPropertyP.isEmpty_homeomorph`,
+  {forward}`TauCeti.HasPropertyR.isEmpty_homeomorph`: applying the properties.
+* {forward}`TauCeti.KronheimerMrowkaPropertyPTheorem.hasPropertyP`,
+  {forward}`TauCeti.GabaiPropertyRTheorem.hasPropertyR`: applying the theorems.
+* {forward}`TauCeti.KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere`,
+  {forward}`TauCeti.KronheimerMrowkaPropertyPTheorem.smoothAmbientIsotopic_unknot`,
+  {forward}`TauCeti.GabaiPropertyRTheorem.smoothAmbientIsotopic_unknot`: under the theorems, no
+  nontrivial surgery on a nontrivial knot is $`S^3`, and the surgeries detect the unknot.
+* {forward}`TauCeti.not_hasPropertyP_unknot`, {forward}`TauCeti.not_hasPropertyR_unknot`: the unknot
+  has neither property, so the nontriviality hypotheses of the two theorems cannot be dropped.
 
 ## References
 
-* R. Kirby (ed.), *Problems in Low-Dimensional Topology*, Problems 1.15 and 1.82, in *Geometric
+* R. Kirby (ed.), _Problems in Low-Dimensional Topology_, Problems 1.15 and 1.82, in *Geometric
   Topology*, AMS/IP Stud. Adv. Math. 2.2 (1997).
-* M. Culler, C. McA. Gordon, J. Luecke, P. B. Shalen, *Dehn surgery on knots*, Ann. of Math. 125
+* M. Culler, C. McA. Gordon, J. Luecke, P. B. Shalen, _Dehn surgery on knots_, Ann. of Math. 125
   (1987), 237–300.
-* P. B. Kronheimer, T. S. Mrowka, *Witten's conjecture and Property P*, Geom. Topol. 8 (2004),
+* P. B. Kronheimer, T. S. Mrowka, _Witten's conjecture and Property P_, Geom. Topol. 8 (2004),
   295–310.
-* D. Gabai, *Foliations and the topology of 3-manifolds. III*, J. Differential Geom. 26 (1987),
+* D. Gabai, _Foliations and the topology of 3-manifolds. III_, J. Differential Geom. 26 (1987),
   479–536 (Property R).
-* C. McA. Gordon, J. Luecke, *Knots are determined by their complements*, J. Amer. Math. Soc. 2
+* C. McA. Gordon, J. Luecke, _Knots are determined by their complements_, J. Amer. Math. Soc. 2
   (1989), 371–415.
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9 (surgery on the unknot).
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9 (surgery on the unknot).
 -/
 
 public section
@@ -93,15 +98,16 @@ variable {X : Type} [TopologicalSpace X] [T2Space X]
 
 /-! ### Property P -/
 
-/-- A knot `f : S¹ → X` has **Property P** when no nontrivial Dehn surgery on it is simply
-connected: for every solid torus neighbourhood `Φ` of `f`, no Dehn filling of the knot exterior
-along a slope other than the meridian of `Φ` is simply connected (Kirby's problem 1.15). -/
+/-- A knot $`f : S^1 \to X` has *Property P* when no nontrivial Dehn surgery on it is simply
+connected: for every solid torus neighbourhood $`\Phi` of {lean}`f`, no Dehn filling of the knot
+exterior along a slope other than the meridian of $`\Phi` is simply connected (Kirby's problem
+1.15). -/
 def HasPropertyP (f : Circle → X) : Prop :=
   ∀ (Φ : SolidTorus → X) (h : IsSolidTorusNeighborhood f Φ) (s : Slope h.framedBoundaryTorus.H)
     (Y : Type) [TopologicalSpace Y], DehnFilling h s Y → s ≠ h.framedBoundaryTorus.meridian →
       ¬ SimplyConnectedSpace Y
 
-/-- Unfolding `TauCeti.HasPropertyP`. -/
+/-- Unfolding {name}`TauCeti.HasPropertyP`. -/
 theorem hasPropertyP_iff (f : Circle → X) :
     HasPropertyP f ↔
       ∀ (Φ : SolidTorus → X) (h : IsSolidTorusNeighborhood f Φ)
@@ -130,11 +136,11 @@ theorem HasPropertyP.isEmpty_homeomorph (hf : HasPropertyP f)
 
 /-! ### Property R -/
 
-/-- A knot `f : S¹ → X` has **Property R** when no `0`-surgery on it is homeomorphic to `S¹ × S²`:
-for every solid torus neighbourhood `Φ` of `f`, no Dehn filling of the knot exterior along the
-longitude of the preferred framing is homeomorphic to `S¹ × S²` (Kirby's problem 1.82). The
-preferred framing is defined from the proofs `h₁`, `h₂` that the reduced integral homology of `X`
-vanishes in degrees `1` and `2`. -/
+/-- A knot $`f : S^1 \to X` has *Property R* when no $`0`-surgery on it is homeomorphic to
+$`S^1 \times S^2`: for every solid torus neighbourhood $`\Phi` of {lean}`f`, no Dehn filling of the
+knot exterior along the longitude of the preferred framing is homeomorphic to $`S^1 \times S^2`
+(Kirby's problem 1.82). The preferred framing is defined from the proofs {lean}`h₁`, {lean}`h₂` that
+the reduced integral homology of {lean}`X` vanishes in degrees $`1` and $`2`. -/
 def HasPropertyR
     (h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj (TopCat.of X)))
     (h₂ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 2).obj (TopCat.of X)))
@@ -143,7 +149,7 @@ def HasPropertyR
     DehnFilling h (h.preferredFramedBoundaryTorus h₁ h₂).longitude Y →
       IsEmpty (Y ≃ₜ Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 
-/-- Unfolding `TauCeti.HasPropertyR`. -/
+/-- Unfolding {name}`TauCeti.HasPropertyR`. -/
 theorem hasPropertyR_iff
     (h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj (TopCat.of X)))
     (h₂ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 2).obj (TopCat.of X)))
@@ -154,7 +160,7 @@ theorem hasPropertyR_iff
           IsEmpty (Y ≃ₜ Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   Iff.rfl
 
-/-- A `0`-surgery on a knot with Property R is not homeomorphic to `S¹ × S²`. -/
+/-- A $`0`-surgery on a knot with Property R is not homeomorphic to $`S^1 \times S^2`. -/
 theorem HasPropertyR.isEmpty_homeomorph
     {h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj (TopCat.of X))}
     {h₂ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 2).obj (TopCat.of X))}
@@ -165,9 +171,9 @@ theorem HasPropertyR.isEmpty_homeomorph
 
 /-! ### The unknot -/
 
-/-- **The unknot does not have Property P.** The `1`-surgery on the unknot is the lens space
-`L(1; 1, 1)` (`TauCeti.unknotLensSpaceDehnFilling`), which is simply connected
-(`TauCeti.LensSpace.simplyConnectedSpace_iff`). -/
+/-- *The unknot does not have Property P.* The $`1`-surgery on the unknot is the lens space
+$`L(1; 1, 1)` ({name}`TauCeti.unknotLensSpaceDehnFilling`), which is simply connected
+({name}`TauCeti.LensSpace.simplyConnectedSpace_iff`). -/
 @[simp]
 theorem not_hasPropertyP_unknot : ¬ HasPropertyP unknot := by
   intro hP
@@ -180,9 +186,9 @@ theorem not_hasPropertyP_unknot : ¬ HasPropertyP unknot := by
   rw [slopeValue_of_snd_ne_zero one_ne_zero]
   exact FramedBoundaryTorus.slopeEquiv_symm_coe_ne_meridian _ _
 
-/-- **The unknot does not have Property R.** Its `0`-surgery is `S¹ × S²`
-(`TauCeti.unknotZeroDehnFilling`), since the framing of its standard solid torus neighbourhood is
-the preferred framing (`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`). -/
+/-- *The unknot does not have Property R.* Its $`0`-surgery is $`S^1 \times S^2`
+({name}`TauCeti.unknotZeroDehnFilling`), since the framing of its standard solid torus neighbourhood
+is the preferred framing ({name}`TauCeti.preferredFramedBoundaryTorus_unknotSolidTorus`). -/
 @[simp]
 theorem not_hasPropertyR_unknot
     (h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj
@@ -200,25 +206,25 @@ theorem not_hasPropertyR_unknot
       (preferredFramedBoundaryTorus_unknotSolidTorus h₁ h₂))
   exact (hR.isEmpty_homeomorph (hlong ▸ unknotZeroDehnFilling)).false (Homeomorph.refl _)
 
-/-! ### Knots in `S³` -/
+/-! ### Knots in $`S^3` -/
 
-/-- **The Property P theorem** (Kirby's problem 1.15, proved by Kronheimer and Mrowka after the
-reduction of Culler, Gordon, Luecke and Shalen to the surgery coefficients `±1`): every smooth knot
-`K : S¹ → S³` that is not smoothly ambient isotopic to the unknot has Property P, so no Dehn
-filling of its exterior along a slope other than the meridian is simply connected. The
-nontriviality hypothesis cannot be dropped (`TauCeti.not_hasPropertyP_unknot`). The theorem is
+/-- *The Property P theorem* (Kirby's problem 1.15, proved by Kronheimer and Mrowka after the
+reduction of Culler, Gordon, Luecke and Shalen to the surgery coefficients $`\pm1`): every smooth
+knot $`K : S^1 \to S^3` that is not smoothly ambient isotopic to the unknot has Property P, so no
+Dehn filling of its exterior along a slope other than the meridian is simply connected. The
+nontriviality hypothesis cannot be dropped ({name}`TauCeti.not_hasPropertyP_unknot`). The theorem is
 recorded, not proved. -/
 def KronheimerMrowkaPropertyPTheorem : Prop :=
   ∀ K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
     ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot → HasPropertyP K
 
-/-- **Gabai's Property R theorem** (Kirby's problem 1.82 for knots): every smooth knot
-`K : S¹ → S³` that is not smoothly ambient isotopic to the unknot has Property R, so no `0`-surgery
-on it is homeomorphic to `S¹ × S²`. The preferred framing is defined because the reduced integral
-homology of `S³` vanishes in degrees `1` and `2`
-(`TauCeti.isZero_reducedSingularHomologyFunctor_one_sphere_euclideanSpace_fin_four` and
-`TauCeti.isZero_reducedSingularHomologyFunctor_two_sphere_euclideanSpace_fin_four`). The
-nontriviality hypothesis cannot be dropped (`TauCeti.not_hasPropertyR_unknot`). The theorem is
+/-- *Gabai's Property R theorem* (Kirby's problem 1.82 for knots): every smooth knot
+$`K : S^1 \to S^3` that is not smoothly ambient isotopic to the unknot has Property R, so no
+$`0`-surgery on it is homeomorphic to $`S^1 \times S^2`. The preferred framing is defined because
+the reduced integral homology of $`S^3` vanishes in degrees $`1` and $`2`
+({name}`TauCeti.isZero_reducedSingularHomologyFunctor_one_sphere_euclideanSpace_fin_four` and
+{name}`TauCeti.isZero_reducedSingularHomologyFunctor_two_sphere_euclideanSpace_fin_four`). The
+nontriviality hypothesis cannot be dropped ({name}`TauCeti.not_hasPropertyR_unknot`). The theorem is
 recorded, not proved. -/
 def GabaiPropertyRTheorem : Prop :=
   ∀ K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
@@ -231,15 +237,15 @@ section Sphere
 variable {K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)}
   {Φ : SolidTorus → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1} {h : IsSolidTorusNeighborhood K Φ}
 
-/-- Applying the Property P theorem: a knot in `S³` that is not smoothly ambient isotopic to the
+/-- Applying the Property P theorem: a knot in $`S^3` that is not smoothly ambient isotopic to the
 unknot has Property P. -/
 theorem KronheimerMrowkaPropertyPTheorem.hasPropertyP (hP : KronheimerMrowkaPropertyPTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot) : HasPropertyP K :=
   hP K hK
 
-/-- Applying Gabai's theorem: a knot in `S³` that is not smoothly ambient isotopic to the unknot
-has Property R, for any proofs that the reduced integral homology of `S³` vanishes in degrees `1`
-and `2`. -/
+/-- Applying Gabai's theorem: a knot in $`S^3` that is not smoothly ambient isotopic to the unknot
+has Property R, for any proofs that the reduced integral homology of $`S^3` vanishes in degrees $`1`
+and $`2`. -/
 theorem GabaiPropertyRTheorem.hasPropertyR (hR : GabaiPropertyRTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot)
     (h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj
@@ -249,9 +255,9 @@ theorem GabaiPropertyRTheorem.hasPropertyR (hR : GabaiPropertyRTheorem)
     HasPropertyR h₁ h₂ K :=
   hR K hK
 
-/-- **Nontrivial surgery on a nontrivial knot is not `S³`**, assuming the Property P theorem: a
-Dehn filling of the exterior of a knot in `S³` that is not smoothly ambient isotopic to the unknot,
-along a slope other than the meridian, is not homeomorphic to `S³`. -/
+/-- *Nontrivial surgery on a nontrivial knot is not $`S^3`*, assuming the Property P theorem: a Dehn
+filling of the exterior of a knot in $`S^3` that is not smoothly ambient isotopic to the unknot,
+along a slope other than the meridian, is not homeomorphic to $`S^3`. -/
 theorem KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere
     (hP : KronheimerMrowkaPropertyPTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot) {s : Slope h.framedBoundaryTorus.H}
@@ -260,8 +266,8 @@ theorem KronheimerMrowkaPropertyPTheorem.isEmpty_homeomorph_sphere
   have := simplyConnectedSpace_sphere_euclideanSpace (n := 3) (by norm_num)
   (hP.hasPropertyP hK).isEmpty_homeomorph F hs _
 
-/-- **Simply connected surgeries detect the unknot**, assuming the Property P theorem: if a Dehn
-filling of the exterior of a knot in `S³` along a slope other than the meridian is simply
+/-- *Simply connected surgeries detect the unknot*, assuming the Property P theorem: if a Dehn
+filling of the exterior of a knot in $`S^3` along a slope other than the meridian is simply
 connected, then the knot is smoothly ambient isotopic to the unknot. -/
 theorem KronheimerMrowkaPropertyPTheorem.smoothAmbientIsotopic_unknot
     (hP : KronheimerMrowkaPropertyPTheorem) {s : Slope h.framedBoundaryTorus.H}
@@ -275,18 +281,19 @@ variable
   (h₂ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 2).obj
     (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))))
 
-/-- Applying Gabai's theorem: a `0`-surgery on a knot in `S³` that is not smoothly ambient isotopic
-to the unknot is not homeomorphic to `S¹ × S²`. The `0`-surgery is read in the preferred framing
-defined from any proofs that the reduced integral homology of `S³` vanishes in degrees `1` and
-`2`. -/
+/-- Applying Gabai's theorem: a $`0`-surgery on a knot in $`S^3` that is not smoothly ambient
+isotopic to the unknot is not homeomorphic to $`S^1 \times S^2`. The $`0`-surgery is read in the
+preferred framing defined from any proofs that the reduced integral homology of $`S^3` vanishes in
+degrees $`1` and $`2`. -/
 theorem GabaiPropertyRTheorem.isEmpty_homeomorph (hR : GabaiPropertyRTheorem)
     (hK : ¬ SmoothEmbedding.SmoothAmbientIsotopic K unknot)
     (F : DehnFilling h (h.preferredFramedBoundaryTorus h₁ h₂).longitude Y) :
     IsEmpty (Y ≃ₜ Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   (hR.hasPropertyR hK h₁ h₂).isEmpty_homeomorph F
 
-/-- **`0`-surgery detects the unknot**, assuming Gabai's theorem: if a `0`-surgery on a knot in
-`S³` is homeomorphic to `S¹ × S²`, then the knot is smoothly ambient isotopic to the unknot. -/
+/-- *$`0`-surgery detects the unknot*, assuming Gabai's theorem: if a $`0`-surgery on a knot in
+$`S^3` is homeomorphic to $`S^1 \times S^2`, then the knot is smoothly ambient isotopic to the
+unknot. -/
 theorem GabaiPropertyRTheorem.smoothAmbientIsotopic_unknot (hR : GabaiPropertyRTheorem)
     (F : DehnFilling h (h.preferredFramedBoundaryTorus h₁ h₂).longitude Y)
     (e : Y ≃ₜ Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :

@@ -9,103 +9,117 @@ public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.LowDimTopology.Heegaard.HatDifferential
 public import TauCeti.LowDimTopology.Heegaard.StrongAdmissibility
 import TauCeti.Algebra.Polynomial.Coeff.Finsum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The combinatorial minus, infinity and plus differentials of a Heegaard diagram
 
-The hat differential of a pointed Heegaard diagram (`TauCeti.HeegaardRegionSystem.hatDifferential`)
-counts the nonnegative domains of Maslov index one that avoid the basepoint. The other flavors of
-Heegaard Floer homology count all of them, and record the multiplicity `n_z(D)` of a domain at the
-basepoint as the power of a formal variable `U`. This file sets up these counts for the abstract
-region incidence data `TauCeti.HeegaardRegionSystem` with region Euler characteristics `χ`.
+The hat differential of a pointed Heegaard diagram
+({name}`TauCeti.HeegaardRegionSystem.hatDifferential`) counts the nonnegative domains of Maslov
+index one that avoid the basepoint. The other flavors of Heegaard Floer homology count all of them,
+and record the multiplicity $`n_z(D)` of a domain at the basepoint as the power of a formal variable
+$`U`. This file sets up these counts for the abstract region incidence data
+{name}`TauCeti.HeegaardRegionSystem` with region Euler characteristics $`\chi`.
 
-* The counted domains from `x` to `y`, `H.minusDomains χ x y`, are the nonnegative domains from
-  `x` to `y` of Maslov index one, with any multiplicities at the basepoints. In a singly pointed
-  diagram of a closed surface that is strongly admissible at `y` there are finitely many
-  (`StronglyAdmissible.finite_minusDomains`), and likewise in a multipointed diagram whose
-  basepoints lie in distinct sphere-with-holes components of `Σ - α`
-  (`StronglyAdmissible.finite_minusDomains_of_alphaComponent`).
-* The coefficient `H.minusCoefficient χ x y : (ZMod 2)[X]` is the sum of `U ^ n_z(D)` over these
-  domains, where `U = X` and `n_z(D)` is the total multiplicity of `D` at the basepoints. Its
-  coefficient of `U ^ k` is the number of counted domains with `n_z(D) = k`, modulo two
-  (`coeff_minusCoefficient`).
-* The **minus differential** `H.minusDifferential χ` is the `(ZMod 2)[X]`-linear endomorphism of
-  the free `(ZMod 2)[X]`-module `CF⁻` on the generators with these coefficients. Being
-  `(ZMod 2)[X]`-linear, it commutes with the action of `U`.
-* The **infinity differential** `H.infinityDifferential χ` is the same matrix acting on the free
-  module `CF^∞` over the Laurent polynomials `(ZMod 2)[T;T⁻¹]`, in which `U` becomes invertible.
-  The chains with polynomial coefficients form a `(ZMod 2)[X]`-submodule
-  `H.minusLattice (ZMod 2)`, a copy of `CF⁻` on which the infinity differential restricts to the
-  minus differential (`infinityDifferential_mapRange_toLaurent`). So the infinity differential
-  preserves `CF⁻`, and descends to the quotient `CF⁺ = CF^∞ / CF⁻` as the **plus differential**
-  `H.plusDifferential χ`.
+* The counted domains from $`x` to $`y`, $`\operatorname{minusDomains}(H, \chi, x, y)`, are the
+  nonnegative domains from $`x` to $`y` of Maslov index one, with any multiplicities at the
+  basepoints. In a singly pointed diagram of a closed surface that is strongly admissible at $`y`
+  there are finitely many
+  ({forward (full := TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains)}`StronglyAdmissible.finite_minusDomains`),
+  and likewise in a multipointed diagram whose basepoints lie in distinct sphere-with-holes
+  components of $`\Sigma - \alpha`
+  ({forward (full := TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains_of_alphaComponent)}`StronglyAdmissible.finite_minusDomains_of_alphaComponent`).
+* The coefficient $`\operatorname{minusCoefficient}(H, \chi, x, y) \in (\mathbb{Z}/2)[X]` is the sum
+  of $`U^n_z(D)` over these domains, where $`U = X` and $`n_z(D)` is the total multiplicity of $`D`
+  at the basepoints. Its coefficient of $`U^k` is the number of counted domains with $`n_z(D) = k`,
+  modulo two
+  ({forward (full := TauCeti.HeegaardRegionSystem.coeff_minusCoefficient)}`coeff_minusCoefficient`).
+* The *minus differential* $`\operatorname{minusDifferential}(H, \chi)` is the
+  $`(\mathbb{Z}/2)[X]`-linear endomorphism of the free $`(\mathbb{Z}/2)[X]`-module $`CF^-` on the
+  generators with these coefficients. Being $`(\mathbb{Z}/2)[X]`-linear, it commutes with the action
+  of $`U`.
+* The *infinity differential* $`\operatorname{infinityDifferential}(H, \chi)` is the same matrix
+  acting on the free module $`CF^\infty` over the Laurent polynomials $`(\mathbb{Z}/2)[T, T^{-1}]`,
+  in which $`U` becomes invertible. The chains with polynomial coefficients form a
+  $`(\mathbb{Z}/2)[X]`-submodule {forward}`TauCeti.HeegaardRegionSystem.minusLattice` applied to
+  $`H` and {lean}`ZMod 2`, a copy of $`CF^-` on which the infinity differential restricts to the
+  minus differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.infinityDifferential_mapRange_toLaurent)}`infinityDifferential_mapRange_toLaurent`).
+  So the infinity differential preserves $`CF^-`, and descends to the quotient
+  $`CF^+ = CF^\infty / CF^-` as the *plus differential* $`\operatorname{plusDifferential}(H, \chi)`.
 
 The flavors are related to the hat differential and to the relative grading as follows.
 
-* Setting `U = 0` turns the minus differential into the hat differential
-  (`mapRange_constantCoeff_minusDifferential`): the domains with `n_z(D) = 0` are exactly those
-  counted by the hat differential (`coeff_zero_minusCoefficient`). So reduction modulo `U`
-  carries `CF⁻` onto `CF̂` and intertwines the two differentials.
-* Grade `U ^ k y` by `gr(y) - 2 k`, so that `U` lowers the grading by two. A term `U ^ k y` of the
-  minus differential of `x` comes from a domain `D` from `x` to `y` with `μ(D) = 1` and
-  `n_z(D) = k`, so `gr(x, y) = μ(D) - 2 n_z(D) = 1 - 2 k`
-  (`relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero`): the minus
-  differential lowers this grading by one.
+* Setting $`U = 0` turns the minus differential into the hat differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_minusDifferential)}`mapRange_constantCoeff_minusDifferential`):
+  the domains with $`n_z(D) = 0` are exactly those counted by the hat differential
+  ({forward (full := TauCeti.HeegaardRegionSystem.coeff_zero_minusCoefficient)}`coeff_zero_minusCoefficient`).
+  So reduction modulo $`U` carries $`CF^-` onto $`\widehat{CF}` and intertwines the two
+  differentials.
+* Grade $`U^k y` by $`\operatorname{gr}(y) - 2 k`, so that $`U` lowers the grading by two. A term
+  $`U^k y` of the minus differential of $`x` comes from a domain $`D` from $`x` to $`y` with
+  $`\mu(D) = 1` and $`n_z(D) = k`, so $`gr(x, y) = \mu(D) - 2 n_z(D) = 1 - 2 k`
+  ({forward (full := TauCeti.HeegaardRegionSystem.relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero)}`relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero`):
+  the minus differential lowers this grading by one.
 
-With several basepoints the multiplicities at all of them are recorded by the single variable `U`,
-which is the version of the multipointed complex in which all the variables `U_i` are identified.
+With several basepoints the multiplicities at all of them are recorded by the single variable $`U`,
+which is the version of the multipointed complex in which all the variables $`U_i` are identified.
 
 As for the hat differential, these are counts of domains rather than of holomorphic disks. They
-agree with the holomorphic counts only for diagrams in which each counted domain carries exactly
-one holomorphic disk modulo translation, and neither that condition nor the agreement is
-formalized here; nor is `∂ ∘ ∂ = 0`. In an infinite set of counted domains the coefficient is `0`
-by the convention of `finsum`, and the results below carry the finiteness hypotheses under which
-the count has the properties listed.
+agree with the holomorphic counts only for diagrams in which each counted domain carries exactly one
+holomorphic disk modulo translation, and neither that condition nor the agreement is formalized
+here; nor is $`\partial \circ \partial = 0`. In an infinite set of counted domains the coefficient
+is $`0` by the convention of {name}`finsum`, and the results below carry the finiteness hypotheses
+under which the count has the properties listed.
 
-Our `CF⁻` is spanned by the chains `U ^ k x` with `k ≥ 0`, so that `CF⁺` is spanned by the classes
-of `U ^ k x` with `k < 0`. In the notation `[x, i] = U ^ (-i) x` of Ozsváth and Szabó, whose `CF⁻`
-is spanned by the `[x, i]` with `i < 0`, the two versions of `CF⁻` differ by multiplication by
-`U`, an isomorphism of complexes.
+Our $`CF^-` is spanned by the chains $`U^k x` with $`k \ge 0`, so that $`CF^+` is spanned by the
+classes of $`U^k x` with $`k < 0`. In the notation $`[x, i] = U^{-i} x` of Ozsváth and Szabó, whose
+$`CF^-` is spanned by the $`[x, i]` with $`i < 0`, the two versions of $`CF^-` differ by
+multiplication by $`U`, an isomorphism of complexes.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.minusDomains`: the nonnegative domains of Maslov index one from
-  `x` to `y`.
-* `TauCeti.HeegaardRegionSystem.minusCoefficient`: the sum of `U ^ n_z(D)` over them.
-* `TauCeti.HeegaardRegionSystem.minusDifferential`: the differential of `CF⁻`.
-* `TauCeti.HeegaardRegionSystem.infinityDifferential`: the differential of `CF^∞`.
-* `TauCeti.HeegaardRegionSystem.minusLattice`: the copy of `CF⁻` in `CF^∞`.
-* `TauCeti.HeegaardRegionSystem.plusDifferential`: the differential of `CF⁺ = CF^∞ / CF⁻`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusDomains`: the nonnegative domains of Maslov index one
+  from $`x` to $`y`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusCoefficient`: the sum of $`U^n_z(D)` over them.
+* {forward}`TauCeti.HeegaardRegionSystem.minusDifferential`: the differential of $`CF^-`.
+* {forward}`TauCeti.HeegaardRegionSystem.infinityDifferential`: the differential of $`CF^\infty`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusLattice`: the copy of $`CF^-` in $`CF^\infty`.
+* {forward}`TauCeti.HeegaardRegionSystem.plusDifferential`: the differential of
+  $`CF^+ = CF^\infty / CF^-`.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains`: strong admissibility
-  makes the counts finite in a singly pointed diagram.
-* `TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains_of_alphaComponent`: the
-  same in a multipointed diagram whose basepoints lie in distinct sphere-with-holes components of
-  `Σ - α`.
-* `TauCeti.HeegaardRegionSystem.coeff_minusCoefficient` and
-  `TauCeti.HeegaardRegionSystem.coeff_zero_minusCoefficient`: the coefficients of `U ^ k`, and
-  the constant coefficient is the hat coefficient.
-* `TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_minusDifferential`: setting `U = 0` gives
-  the hat differential.
-* `HeegaardRegionSystem.relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero`
-  and its version modulo the periodic Maslov indices: the minus differential lowers the grading
-  by one.
-* `TauCeti.HeegaardRegionSystem.infinityDifferential_mapRange_toLaurent`: the infinity
-  differential restricts to the minus differential on `CF⁻`.
-* `TauCeti.HeegaardRegionSystem.minusLattice_le_comap_of_apply_mapRange_toLaurent`: over any
-  coefficients, a linear map of `CF^∞` restricting to a linear map of `CF⁻` preserves `CF⁻`.
-* `TauCeti.HeegaardRegionSystem.plusDifferential_mk`: the plus differential is induced by the
-  infinity differential.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains`: strong
+  admissibility makes the counts finite in a singly pointed diagram.
+* {forward}`TauCeti.HeegaardRegionSystem.StronglyAdmissible.finite_minusDomains_of_alphaComponent`:
+  the same in a multipointed diagram whose basepoints lie in distinct sphere-with-holes components
+  of $`\Sigma - \alpha`.
+* {forward}`TauCeti.HeegaardRegionSystem.coeff_minusCoefficient` and
+  {forward}`TauCeti.HeegaardRegionSystem.coeff_zero_minusCoefficient`: the coefficients of $`U^k`,
+  and the constant coefficient is the hat coefficient.
+* {forward}`TauCeti.HeegaardRegionSystem.mapRange_constantCoeff_minusDifferential`: setting $`U = 0`
+  gives the hat differential.
+* {forward (full := TauCeti.HeegaardRegionSystem.relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero)}`HeegaardRegionSystem.relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero`
+  and its version modulo the periodic Maslov indices: the minus differential lowers the grading by
+  one.
+* {forward}`TauCeti.HeegaardRegionSystem.infinityDifferential_mapRange_toLaurent`: the infinity
+  differential restricts to the minus differential on $`CF^-`.
+* {forward}`TauCeti.HeegaardRegionSystem.minusLattice_le_comap_of_apply_mapRange_toLaurent`: over
+  any coefficients, a linear map of $`CF^\infty` restricting to a linear map of $`CF^-` preserves
+  $`CF^-`.
+* {forward}`TauCeti.HeegaardRegionSystem.plusDifferential_mk`: the plus differential is induced by
+  the infinity differential.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes `CF^∞`, `CF⁻`,
-  `CF⁺` and `CF̂`, and the action of `U`) and §4.2 (strong admissibility and the finiteness of the
-  counts, Lemma 4.14).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §4.1 (the complexes $`CF^\infty`,
+  $`CF^-`, $`CF^+` and $`\widehat{CF}`, and the action of $`U`) and §4.2 (strong admissibility and
+  the finiteness of the counts, Lemma 4.14).
 -/
 
 public section
@@ -126,13 +140,13 @@ section Lattice
 variable {R : Type*} [CommSemiring R]
 
 variable (H R) in
-/-- The copy of `CF⁻` in `CF^∞`: the chains whose coefficients are polynomials in `U`, an
-`R[X]`-submodule of the free module on generators over the Laurent polynomials `R[T;T⁻¹]`. The
-mod-two flavors use `R = ZMod 2`, the signed ones `R = ℤ`. -/
+/-- The copy of $`CF^-` in $`CF^\infty`: the chains whose coefficients are polynomials in $`U`, an
+$`R[X]`-submodule of the free module on generators over the Laurent polynomials {lean}`R[T;T⁻¹]`.
+The mod-two flavors use {forward_lean}`R = ZMod 2`, the signed ones $`R = \mathbb{Z}`. -/
 noncomputable def minusLattice : Submodule R[X] (H.Generator →₀ R[T;T⁻¹]) :=
   LinearMap.range (Finsupp.mapRange.linearMap (Algebra.linearMap R[X] R[T;T⁻¹]))
 
-/-- A chain of `CF^∞` lies in `CF⁻` exactly when it is the image of a chain with polynomial
+/-- A chain of $`CF^\infty` lies in $`CF^-` exactly when it is the image of a chain with polynomial
 coefficients. -/
 theorem mem_minusLattice_iff_exists {c : H.Generator →₀ R[T;T⁻¹]} :
     c ∈ H.minusLattice R ↔ ∃ d : H.Generator →₀ R[X],
@@ -141,28 +155,28 @@ theorem mem_minusLattice_iff_exists {c : H.Generator →₀ R[T;T⁻¹]} :
   simp only [minusLattice, LinearMap.mem_range, Finsupp.mapRange.linearMap_apply,
     Algebra.coe_linearMap, h]
 
-/-- A chain of `CF^∞` lies in `CF⁻` exactly when each of its coefficients is a polynomial in
-`U`. -/
+/-- A chain of $`CF^\infty` lies in $`CF^-` exactly when each of its coefficients is a polynomial in
+$`U`. -/
 theorem mem_minusLattice_iff {c : H.Generator →₀ R[T;T⁻¹]} :
     c ∈ H.minusLattice R ↔ ∀ x, c x ∈ Set.range (toLaurent : R[X] → R[T;T⁻¹]) := by
   rw [mem_minusLattice_iff_exists, ← Set.mem_range, Finsupp.range_mapRange, Set.mem_ofPred_eq]
 
-/-- The image of a chain with polynomial coefficients lies in `CF⁻`. -/
+/-- The image of a chain with polynomial coefficients lies in $`CF^-`. -/
 @[simp]
 theorem mapRange_toLaurent_mem_minusLattice (d : H.Generator →₀ R[X]) :
     Finsupp.mapRange toLaurent (map_zero _) d ∈ H.minusLattice R :=
   mem_minusLattice_iff_exists.mpr ⟨d, rfl⟩
 
-/-- Replacing the basepoints of the diagram does not change `CF⁻` inside `CF^∞`: the lattice only
-depends on the generators. -/
+/-- Replacing the basepoints of the diagram does not change $`CF^-` inside $`CF^\infty`: the lattice
+only depends on the generators. -/
 @[simp]
 theorem minusLattice_withBasepoints {B : Type*} (b : B → Region) :
     (H.withBasepoints b).minusLattice R = H.minusLattice R := by
   ext c
   rw [mem_minusLattice_iff, mem_minusLattice_iff]
 
-/-- A linear map `di` of `CF^∞` that agrees on the chains with polynomial coefficients with a
-linear map `dm` of `CF⁻` preserves `CF⁻`, over any coefficients `R`. -/
+/-- A linear map {lean}`di` of $`CF^\infty` that agrees on the chains with polynomial coefficients
+with a linear map {lean}`dm` of $`CF^-` preserves $`CF^-`, over any coefficients {lean}`R`. -/
 theorem minusLattice_le_comap_of_apply_mapRange_toLaurent
     {dm : (H.Generator →₀ R[X]) →ₗ[R[X]] H.Generator →₀ R[X]}
     {di : (H.Generator →₀ R[T;T⁻¹]) →ₗ[R[T;T⁻¹]] H.Generator →₀ R[T;T⁻¹]}
@@ -179,9 +193,9 @@ variable [Fintype Point] [DecidableEq Region] [Fintype Region]
 section Domains
 
 variable (H) in
-/-- The domains counted by the minus differential from the generator `x` to the generator `y`:
-the nonnegative domains from `x` to `y` of Maslov index one, for the region Euler characteristics
-`χ`, with any multiplicities at the basepoints. -/
+/-- The domains counted by the minus differential from the generator {lean}`x` to the generator
+{lean}`y`: the nonnegative domains from {lean}`x` to {lean}`y` of Maslov index one, for the region
+Euler characteristics {lean}`χ`, with any multiplicities at the basepoints. -/
 def minusDomains (χ : Region → ℤ) (x y : H.Generator) : Set (Region → ℤ) :=
   {D | H.IsDomainBetween x y D ∧ 0 ≤ D ∧ H.maslovIndex χ x y D = 1}
 
@@ -217,19 +231,19 @@ theorem basepoint_nonneg_of_mem_minusDomains (hD : D ∈ H.minusDomains χ x y) 
     0 ≤ D (H.basepoint z) :=
   (mem_minusDomains_iff.mp hD).2.1 _
 
-/-- In a singly pointed diagram of a closed surface of genus `n` that is strongly admissible at
-`y`, only finitely many domains are counted by the minus differential from any generator to `y`,
-whatever their multiplicity at the basepoint. -/
+/-- In a singly pointed diagram of a closed surface of genus {lean}`n` that is strongly admissible
+at {lean}`y`, only finitely many domains are counted by the minus differential from any generator to
+{lean}`y`, whatever their multiplicity at the basepoint. -/
 theorem StronglyAdmissible.finite_minusDomains [Subsingleton Basepoint]
     (hχ : ∑ r, χ r - Fintype.card Point = 2 - 2 * (n : ℤ)) (hH : H.StronglyAdmissible χ y)
     (x : H.Generator) : (H.minusDomains χ x y).Finite :=
   hH.finite_setOf_isDomainBetween_nonneg_index hχ x 1
 
 /-- In a multipointed diagram whose basepoints lie in distinct sphere-with-holes components of
-`Σ - α` and which is strongly admissible at `y`, only finitely many domains are counted by the
-minus differential from any generator to `y`, whatever their multiplicities at the basepoints.
-So are those counted by the full differential, which records the multiplicity at each basepoint by
-its own variable. -/
+$`\Sigma - \alpha` and which is strongly admissible at {lean}`y`, only finitely many domains are
+counted by the minus differential from any generator to {lean}`y`, whatever their multiplicities at
+the basepoints. So are those counted by the full differential, which records the multiplicity at
+each basepoint by its own variable. -/
 theorem StronglyAdmissible.finite_minusDomains_of_alphaComponent [Finite Basepoint]
     (hz : ∀ z z', H.SameAlphaComponent (H.basepoint z) (H.basepoint z') → z = z')
     (hχ : ∀ z, H.alphaComponentEuler χ (H.basepoint z) =
@@ -244,14 +258,15 @@ variable [Fintype Basepoint]
 section Coefficient
 
 variable (H) in
-/-- The coefficient of the generator `y` in the minus differential of the generator `x`: the sum
-of `U ^ n_z(D)`, with `U = X`, over the nonnegative domains `D` of Maslov index one from `x` to
-`y`, where `n_z(D)` is the total multiplicity of `D` at the basepoints. This is meaningful when
-the set `H.minusDomains χ x y` of these domains is finite, for instance in a singly pointed
-diagram strongly admissible at `y` (`StronglyAdmissible.finite_minusDomains`) or in a multipointed
-one whose basepoints lie in distinct sphere-with-holes components of `Σ - α`
-(`StronglyAdmissible.finite_minusDomains_of_alphaComponent`); for an infinite set
-the coefficient is `0`. -/
+/-- The coefficient of the generator {lean}`y` in the minus differential of the generator {lean}`x`:
+the sum of $`U^n_z(D)`, with $`U = X`, over the nonnegative domains $`D` of Maslov index one from
+{lean}`x` to {lean}`y`, where $`n_z(D)` is the total multiplicity of $`D` at the basepoints. This is
+meaningful when the set {lean}`H.minusDomains χ x y` of these domains is finite, for instance in a
+singly pointed diagram strongly admissible at {lean}`y`
+({name}`StronglyAdmissible.finite_minusDomains`) or in a multipointed one whose basepoints lie in
+distinct sphere-with-holes components of $`\Sigma - \alpha`
+({name}`StronglyAdmissible.finite_minusDomains_of_alphaComponent`); for an infinite set the
+coefficient is $`0`. -/
 noncomputable def minusCoefficient (χ : Region → ℤ) (x y : H.Generator) : (ZMod 2)[X] :=
   ∑ᶠ D ∈ H.minusDomains χ x y, X ^ (∑ z, D (H.basepoint z)).toNat
 
@@ -271,8 +286,9 @@ theorem minusCoefficient_eq_sum (hfin : (H.minusDomains χ x y).Finite) :
     H.minusCoefficient χ x y = ∑ D ∈ hfin.toFinset, X ^ (∑ z, D (H.basepoint z)).toNat :=
   finsum_mem_eq_finite_toFinset_sum _ hfin
 
-/-- The coefficient of `U ^ k` in the minus coefficient from `x` to `y` is the number, modulo
-two, of counted domains from `x` to `y` with total multiplicity `k` at the basepoints. -/
+/-- The coefficient of $`U^k` in the minus coefficient from {lean}`x` to {lean}`y` is the number,
+modulo two, of counted domains from {lean}`x` to {lean}`y` with total multiplicity {lean}`k` at the
+basepoints. -/
 theorem coeff_minusCoefficient (hfin : (H.minusDomains χ x y).Finite) (k : ℕ) :
     (H.minusCoefficient χ x y).coeff k =
       {D ∈ H.minusDomains χ x y | ∑ z, D (H.basepoint z) = k}.ncard :=
@@ -286,7 +302,7 @@ theorem coeff_zero_minusCoefficient (hfin : (H.minusDomains χ x y).Finite) :
   exact coeff_zero_finsum_mem_X_pow_sum_toNat hfin _
     fun _ hD => basepoint_nonneg_of_mem_minusDomains hD
 
-/-- When infinitely many domains are counted, the minus coefficient is `0`. -/
+/-- When infinitely many domains are counted, the minus coefficient is $`0`. -/
 theorem minusCoefficient_eq_zero_of_infinite (h : (H.minusDomains χ x y).Infinite) :
     H.minusCoefficient χ x y = 0 :=
   finsum_mem_X_pow_eq_zero_of_infinite h _
@@ -296,8 +312,8 @@ theorem minusCoefficient_eq_zero_of_minusDomains_eq_empty (h : H.minusDomains χ
     H.minusCoefficient χ x y = 0 := by
   simp [minusCoefficient_def, h]
 
-/-- A nonzero coefficient of `U ^ k` in the minus coefficient from `x` to `y` comes from a counted
-domain from `x` to `y` with total multiplicity `k` at the basepoints. -/
+/-- A nonzero coefficient of $`U^k` in the minus coefficient from {lean}`x` to {lean}`y` comes from
+a counted domain from {lean}`x` to {lean}`y` with total multiplicity {lean}`k` at the basepoints. -/
 theorem exists_mem_minusDomains_of_coeff_minusCoefficient_ne_zero {k : ℕ}
     (h : (H.minusCoefficient χ x y).coeff k ≠ 0) :
     ∃ D ∈ H.minusDomains χ x y, ∑ z, D (H.basepoint z) = k :=
@@ -305,11 +321,11 @@ theorem exists_mem_minusDomains_of_coeff_minusCoefficient_ne_zero {k : ℕ}
     (fun _ hD => sum_basepoint_nonneg_of_mem_minusDomains hD) h
 
 /-- When the relative Maslov grading is normalized, as in a singly pointed diagram of a closed
-surface of genus `n`
-(`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_of_subsingleton`),
-and the periodic domains have Maslov index zero at `x`, a term `U ^ k y` of the minus
-differential of `x` has `gr(x, y) = 1 - 2 k`. Grading `U ^ k y` by `gr(y) - 2 k`, the minus
-differential lowers the grading by one. -/
+surface of genus {lean}`n`
+({name}`maslovIndex_sub_two_mul_sum_mem_periodicMaslovIndices_of_subsingleton`), and the periodic
+domains have Maslov index zero at {lean}`x`, a term $`U^k y` of the minus differential of {lean}`x`
+has $`\operatorname{gr}(x, y) = 1 - 2 k`. Grading $`U^k y` by $`\operatorname{gr}(y) - 2 k`, the
+minus differential lowers the grading by one. -/
 theorem relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
       H.maslovIndex χ x x E - 2 * ∑ z, (E (H.basepoint z) : ℚ) ∈ H.periodicMaslovIndices χ x)
@@ -319,8 +335,8 @@ theorem relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero
   rw [hD.relativeGrading_eq hself hP, hμ, ← Int.cast_sum, hk, Int.cast_natCast]
 
 /-- When the relative Maslov grading is normalized, as in a singly pointed diagram of a closed
-surface of genus `n`, a term `U ^ k y` of the minus differential of `x` has `gr(x, y) = 1 - 2 k`
-modulo the periodic Maslov indices at `x`. -/
+surface of genus {lean}`n`, a term $`U^k y` of the minus differential of {lean}`x` has
+$`\operatorname{gr}(x, y) = 1 - 2 k` modulo the periodic Maslov indices at {lean}`x`. -/
 theorem coe_relativeGrading_eq_one_sub_two_mul_of_coeff_minusCoefficient_ne_zero
     (hself : ∀ (x : H.Generator) (E : Region → ℤ), H.IsDomainBetween x x E →
       H.maslovIndex χ x x E - 2 * ∑ z, (E (H.basepoint z) : ℚ) ∈ H.periodicMaslovIndices χ x)
@@ -334,17 +350,18 @@ end Coefficient
 section Minus
 
 variable (H) in
-/-- The minus differential of a Heegaard diagram with region Euler characteristics `χ`: the
-`(ZMod 2)[X]`-linear endomorphism of the free `(ZMod 2)[X]`-module on generators whose coefficient
-from `x` to `y` is the sum of `U ^ n_z(D)`, with `U = X`, over the nonnegative domains `D` of
-Maslov index one from `x` to `y` (`TauCeti.HeegaardRegionSystem.minusCoefficient`). -/
+/-- The minus differential of a Heegaard diagram with region Euler characteristics {lean}`χ`: the
+{lean}`(ZMod 2)[X]`-linear endomorphism of the free {lean}`(ZMod 2)[X]`-module on generators whose
+coefficient from $`x` to $`y` is the sum of $`U^n_z(D)`, with $`U = X`, over the nonnegative domains
+$`D` of Maslov index one from $`x` to $`y` ({name}`TauCeti.HeegaardRegionSystem.minusCoefficient`).
+-/
 noncomputable def minusDifferential (χ : Region → ℤ) :
     (H.Generator →₀ (ZMod 2)[X]) →ₗ[(ZMod 2)[X]] H.Generator →₀ (ZMod 2)[X] :=
   Finsupp.linearCombination (ZMod 2)[X] fun x =>
     Finsupp.equivFunOnFinite.symm (H.minusCoefficient χ x)
 
 /-- The minus differential is the linear map on the free module on generators with matrix
-coefficients `TauCeti.HeegaardRegionSystem.minusCoefficient`. -/
+coefficients {name}`TauCeti.HeegaardRegionSystem.minusCoefficient`. -/
 theorem minusDifferential_def (χ : Region → ℤ) :
     H.minusDifferential χ = Finsupp.linearCombination (ZMod 2)[X] fun x =>
       Finsupp.equivFunOnFinite.symm (H.minusCoefficient χ x) :=
@@ -353,13 +370,13 @@ theorem minusDifferential_def (χ : Region → ℤ) :
 variable {χ : Region → ℤ}
 
 /-- The matrix coefficients of the minus differential are the polynomials
-`TauCeti.HeegaardRegionSystem.minusCoefficient`. -/
+{name}`TauCeti.HeegaardRegionSystem.minusCoefficient`. -/
 @[simp]
 theorem minusDifferential_single_apply (x y : H.Generator) (a : (ZMod 2)[X]) :
     H.minusDifferential χ (Finsupp.single x a) y = a * H.minusCoefficient χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_single_apply _ x y a
 
-/-- The coefficient of `y` in the minus differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the minus differential of a chain {lean}`c`. -/
 theorem minusDifferential_apply (c : H.Generator →₀ (ZMod 2)[X]) (y : H.Generator) :
     H.minusDifferential χ c y = c.sum fun x a => a * H.minusCoefficient χ x y :=
   Finsupp.linearCombination_equivFunOnFinite_symm_apply _ c y
@@ -369,8 +386,8 @@ theorem minusDifferential_eq_zero_iff :
     H.minusDifferential χ = 0 ↔ ∀ x y, H.minusCoefficient χ x y = 0 :=
   Finsupp.linearCombination_equivFunOnFinite_symm_eq_zero_iff
 
-/-- **Setting `U = 0` gives the hat differential.** When the counts are finite, reducing the
-coefficients of a chain of `CF⁻` modulo `U` (taking constant coefficients) intertwines the minus
+/-- *Setting $`U = 0` gives the hat differential.* When the counts are finite, reducing the
+coefficients of a chain of $`CF^-` modulo $`U` (taking constant coefficients) intertwines the minus
 differential with the hat differential. -/
 theorem mapRange_constantCoeff_minusDifferential
     (hfin : ∀ x y, (H.minusDomains χ x y).Finite) (c : H.Generator →₀ (ZMod 2)[X]) :
@@ -388,10 +405,10 @@ end Minus
 section Infinity
 
 variable (H) in
-/-- The infinity differential of a Heegaard diagram with region Euler characteristics `χ`: the
-`(ZMod 2)[T;T⁻¹]`-linear endomorphism of the free module on generators over the Laurent
-polynomials in `U = T 1` with the same coefficients as the minus differential
-(`TauCeti.HeegaardRegionSystem.minusCoefficient`). -/
+/-- The infinity differential of a Heegaard diagram with region Euler characteristics {lean}`χ`: the
+{lean}`(ZMod 2)[T;T⁻¹]`-linear endomorphism of the free module on generators over the Laurent
+polynomials in $`U` = {lean}`(T 1 : (ZMod 2)[T;T⁻¹])` with the same coefficients as the minus
+differential ({name}`TauCeti.HeegaardRegionSystem.minusCoefficient`). -/
 noncomputable def infinityDifferential (χ : Region → ℤ) :
     (H.Generator →₀ (ZMod 2)[T;T⁻¹]) →ₗ[(ZMod 2)[T;T⁻¹]] H.Generator →₀ (ZMod 2)[T;T⁻¹] :=
   Finsupp.linearCombination (ZMod 2)[T;T⁻¹] fun x =>
@@ -407,13 +424,13 @@ theorem infinityDifferential_single_apply (x y : H.Generator) (a : (ZMod 2)[T;T�
       a * toLaurent (H.minusCoefficient χ x y) :=
   Finsupp.linearCombination_equivFunOnFinite_symm_single_apply _ x y a
 
-/-- The coefficient of `y` in the infinity differential of a chain `c`. -/
+/-- The coefficient of {lean}`y` in the infinity differential of a chain {lean}`c`. -/
 theorem infinityDifferential_apply (c : H.Generator →₀ (ZMod 2)[T;T⁻¹]) (y : H.Generator) :
     H.infinityDifferential χ c y = c.sum fun x a => a * toLaurent (H.minusCoefficient χ x y) :=
   Finsupp.linearCombination_equivFunOnFinite_symm_apply _ c y
 
 /-- The infinity differential vanishes exactly when all of the minus coefficients vanish, that is
-exactly when the minus differential vanishes (`minusDifferential_eq_zero_iff`). -/
+exactly when the minus differential vanishes ({name}`minusDifferential_eq_zero_iff`). -/
 theorem infinityDifferential_eq_zero_iff :
     H.infinityDifferential χ = 0 ↔ ∀ x y, H.minusCoefficient χ x y = 0 :=
   Finsupp.linearCombination_equivFunOnFinite_symm_eq_zero_iff.trans (by simp)
@@ -424,7 +441,7 @@ theorem infinityDifferential_eq_zero_of_minusDifferential_eq_zero
   infinityDifferential_eq_zero_iff.mpr (minusDifferential_eq_zero_iff.mp h)
 
 /-- On chains with polynomial coefficients the infinity differential is the minus differential:
-including `CF⁻` into `CF^∞` intertwines the two differentials. -/
+including $`CF^-` into $`CF^\infty` intertwines the two differentials. -/
 theorem infinityDifferential_mapRange_toLaurent (c : H.Generator →₀ (ZMod 2)[X]) :
     H.infinityDifferential χ (Finsupp.mapRange toLaurent (map_zero _) c) =
       Finsupp.mapRange toLaurent (map_zero _) (H.minusDifferential χ c) := by
@@ -434,10 +451,10 @@ theorem infinityDifferential_mapRange_toLaurent (c : H.Generator →₀ (ZMod 2)
   simp only [map_mul]
 
 variable (H) in
-/-- The plus differential of a Heegaard diagram with region Euler characteristics `χ`: the
-`(ZMod 2)[X]`-linear endomorphism of `CF⁺ = CF^∞ / CF⁻` induced by the infinity differential,
-which preserves `CF⁻` since it restricts there to the minus differential
-(`infinityDifferential_mapRange_toLaurent`). -/
+/-- The plus differential of a Heegaard diagram with region Euler characteristics {lean}`χ`: the
+{lean}`(ZMod 2)[X]`-linear endomorphism of $`CF^+ = CF^\infty / CF^-` induced by the infinity
+differential, which preserves $`CF^-` since it restricts there to the minus differential
+({name}`infinityDifferential_mapRange_toLaurent`). -/
 noncomputable def plusDifferential (χ : Region → ℤ) :
     ((H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2)) →ₗ[(ZMod 2)[X]]
       (H.Generator →₀ (ZMod 2)[T;T⁻¹]) ⧸ H.minusLattice (ZMod 2) :=

@@ -12,120 +12,130 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Qify
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-one doubly pointed Heegaard diagram of the trefoil
 
-On the torus `ℝ² / ℤ²` let `α` be the circle `y = 0`, oriented by increasing `x`, and let `x₀`,
-`x₁`, `x₂` be three points on it, in this order along `α`. Cutting the torus along `α` leaves an
-annulus whose bottom and top boundary circles are both copies of `α`. The curve `β` meets this
-annulus in three arcs:
+On the torus $`\mathbb{R}^2 / \mathbb{Z}^2` let $`\alpha` be the circle $`y = 0`, oriented by
+increasing $`x`, and let $`x_0`, $`x_1`, $`x_2` be three points on it, in this order along
+$`\alpha`. Cutting the torus along $`\alpha` leaves an annulus whose bottom and top boundary circles
+are both copies of $`\alpha`. The curve $`\beta` meets this annulus in three arcs:
 
-* a *vertical* arc from `x₀` on the bottom circle to `x₁` on the top circle;
-* a *rainbow* near the bottom circle from `x₁` to `x₂`, which together with the `α`-arc from `x₁`
-  to `x₂` bounds a bigon `B_w` just above `α`;
-* a rainbow near the top circle from `x₂` to `x₀`, which together with the `α`-arc from `x₂` to
-  `x₀` bounds a bigon `B_z` just below `α`.
+* a _vertical_ arc from $`x_0` on the bottom circle to $`x_1` on the top circle;
+* a _rainbow_ near the bottom circle from $`x_1` to $`x_2`, which together with the $`\alpha`-arc
+  from $`x_1` to $`x_2` bounds a bigon $`B_w` just above $`\alpha`;
+* a rainbow near the top circle from $`x_2` to $`x_0`, which together with the $`\alpha`-arc from
+  $`x_2` to $`x_0` bounds a bigon $`B_z` just below $`\alpha`.
 
-Orient `β` along `x₀ → x₁ → x₂ → x₀`. It crosses `α` upwards at `x₀` and `x₁` and downwards at
-`x₂`, so `α · β = 1` and `(α, β)` is a genus-one Heegaard diagram of `S³`. The complement of
-`α ∪ β` consists of the two bigons and a disk `R` with eight corners. Placing `w` in `B_w` and `z`
-in `B_z` gives a doubly pointed diagram of a `(1, 1)`-knot, which is a trefoil. The
-identification of the knot, like that of the region labels below with the complementary regions
-of the curves, is geometric and is not formalized here; the computations below concern the
-recorded incidence data.
+Orient $`\beta` along $`x_0 \to x_1 \to x_2 \to x_0`. It crosses $`\alpha` upwards at $`x_0` and
+$`x_1` and downwards at $`x_2`, so $`\alpha \cdot \beta = 1` and $`(\alpha, \beta)` is a genus-one
+Heegaard diagram of $`S^3`. The complement of $`\alpha \cup \beta` consists of the two bigons and a
+disk $`R` with eight corners. Placing $`w` in $`B_w` and $`z` in $`B_z` gives a doubly pointed
+diagram of a $`(1, 1)`-knot, which is a trefoil. The identification of the knot, like that of the
+region labels below with the complementary regions of the curves, is geometric and is not formalized
+here; the computations below concern the recorded incidence data.
 
-`TauCeti.HeegaardRegionSystem.trefoil b` records this incidence data, with the points indexed by
-`Fin 3`, the regions `R`, `B_w`, `B_z` by `0, 1, 2 : Fin 3`, and a basepoint `t` in the region
-`b t`. The doubly pointed diagram is `trefoil ![1, 2]`, with `w = 0` and `z = 1`; the singly
-pointed diagram `(Σ, α, β, w)` of `S³` is `trefoil fun _ : Unit => 1`.
+{forward_lean}`TauCeti.HeegaardRegionSystem.trefoil b` records this incidence data, with the points
+indexed by {lean}`Fin 3`, the regions $`R`, $`B_w`, $`B_z` by {lean}`(0 : Fin 3)`,
+{lean}`(1 : Fin 3)`, {lean}`(2 : Fin 3)`, and a basepoint $`t` in the region $`b(t)`. The doubly
+pointed diagram is {forward_lean (ns := TauCeti.HeegaardRegionSystem)}`trefoil ![1, 2]`, with
+$`w = 0` and $`z = 1`; the singly pointed diagram $`(\Sigma, \alpha, \beta, w)` of $`S^3` is
+{forward_lean (ns := TauCeti.HeegaardRegionSystem)}`trefoil fun _ : Unit => 1`.
 
-The two bigons are domains from `x₀` to `x₂` (the bigon `B_z`) and from `x₁` to `x₂` (the bigon
-`B_w`), each of Maslov index one, and the only domains from a generator to itself are the
+The two bigons are domains from $`x_0` to $`x_2` (the bigon $`B_z`) and from $`x_1` to $`x_2` (the
+bigon $`B_w`), each of Maslov index one, and the only domains from a generator to itself are the
 multiples of the whole surface. Hence:
 
-* the relative Alexander gradings are `A(x₀, x₂) = 1` and `A(x₁, x₂) = -1`, so, normalizing
-  `A(x₂) = 0`, the three generators have Alexander gradings `1`, `-1`, `0`;
-* the relative Maslov gradings, computed in the diagram pointed at `w`, are `gr(x₀, x₂) = 1` and
-  `gr(x₁, x₂) = -1`, so, in the order `x₀`, `x₂`, `x₁` of decreasing Alexander grading, the
+* the relative Alexander gradings are $`A(x_0, x_2) = 1` and $`A(x_1, x_2) = -1`, so, normalizing
+  $`A(x_2) = 0`, the three generators have Alexander gradings $`1`, $`-1`, $`0`;
+* the relative Maslov gradings, computed in the diagram pointed at $`w`, are $`gr(x_0, x_2) = 1` and
+  $`gr(x_1, x_2) = -1`, so, in the order $`x_0`, $`x_2`, $`x_1` of decreasing Alexander grading, the
   Maslov grading drops by one at each step;
 * no nonnegative domain joining two generators avoids both basepoints, so the hat knot Floer
-  differential vanishes and `HFK̂` has one generator in each of the Alexander gradings `1`, `0`,
-  `-1`, with this normalization. The bigon `B_z` joins the generators of Alexander gradings `1`
-  and `0` with `n_z - n_w = 1`, and is not counted;
-* the Alexander gradings `1`, `-1`, `0` form an Alexander function for `w`, the hypothesis of the
-  Alexander filtration of the hat complex of the diagram `(Σ, α, β, w)`, whose count of domains
-  avoiding `w` does include `B_z`, from `x₀` to `x₂`. That count is
-  combinatorial: the region `R` has eight corners, so this diagram is not nice, and the count
-  of domains is not claimed to be the count of holomorphic disks.
+  differential vanishes and $`\widehat{HFK}` has one generator in each of the Alexander gradings
+  $`1`, $`0`, $`-1`, with this normalization. The bigon $`B_z` joins the generators of Alexander
+  gradings $`1` and $`0` with $`n_z - n_w = 1`, and is not counted;
+* the Alexander gradings $`1`, $`-1`, $`0` form an Alexander function for $`w`, the hypothesis of
+  the Alexander filtration of the hat complex of the diagram $`(\Sigma, \alpha, \beta, w)`, whose
+  count of domains avoiding $`w` does include $`B_z`, from $`x_0` to $`x_2`. That count is
+  combinatorial: the region $`R` has eight corners, so this diagram is not nice, and the count of
+  domains is not claimed to be the count of holomorphic disks.
 
-The relative gradings are determined only up to an overall shift. The Maslov gradings `0`, `-2`,
-`-1` and the Alexander gradings `1`, `-1`, `0` of `x₀`, `x₁`, `x₂` are integer lifts of them,
-a knot grading in the sense of `TauCeti.HeegaardRegionSystem.IsKnotGrading`
-(`TauCeti.HeegaardRegionSystem.isKnotGrading_trefoil`). Their graded Euler characteristic
-`∑ₓ (-1)^{M(x)} T^{A(x)}` is `T - 1 + T⁻¹`, the symmetrized Alexander polynomial of the trefoil
-(`TauCeti.HeegaardRegionSystem.gradedEulerChar_trefoil`); forgetting the Maslov parity would give
-`T + 1 + T⁻¹` instead. Since it is symmetric, these are the only Alexander gradings of a knot
-grading of this diagram with symmetric graded Euler characteristic
-(`TauCeti.HeegaardRegionSystem.eq_trefoilAlexanderGrading_of_isKnotGrading`). The identification
-of this symmetric normalization with the one by a Seifert surface, and of the Maslov normalization
-with the absolute grading of `HF̂(S³)`, is not formalized here.
+The relative gradings are determined only up to an overall shift. The Maslov gradings $`0`, $`-2`,
+$`-1` and the Alexander gradings $`1`, $`-1`, $`0` of $`x_0`, $`x_1`, $`x_2` are integer lifts of
+them, a knot grading in the sense of {name}`TauCeti.HeegaardRegionSystem.IsKnotGrading`
+({forward}`TauCeti.HeegaardRegionSystem.isKnotGrading_trefoil`). Their graded Euler characteristic
+$`\sum_x (-1)^{M(x)} T^{A(x)}` is $`T - 1 + T^{-1}`, the symmetrized Alexander polynomial of the
+trefoil ({forward}`TauCeti.HeegaardRegionSystem.gradedEulerChar_trefoil`); forgetting the Maslov
+parity would give $`T + 1 + T^{-1}` instead. Since it is symmetric, these are the only Alexander
+gradings of a knot grading of this diagram with symmetric graded Euler characteristic
+({forward}`TauCeti.HeegaardRegionSystem.eq_trefoilAlexanderGrading_of_isKnotGrading`). The
+identification of this symmetric normalization with the one by a Seifert surface, and of the Maslov
+normalization with the absolute grading of $`\widehat{HF}(S^3)`, is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.trefoil`: the diagram, with its basepoints in given regions.
-* `TauCeti.HeegaardRegionSystem.trefoilGenerator`: its three generators.
-* `TauCeti.HeegaardRegionSystem.trefoilGeneratorEquiv`: the generators indexed by `Fin 3`.
-* `TauCeti.HeegaardRegionSystem.trefoilMaslovGrading` and
-  `TauCeti.HeegaardRegionSystem.trefoilAlexanderGrading`: their integer gradings.
+* {forward}`TauCeti.HeegaardRegionSystem.trefoil`: the diagram, with its basepoints in given
+  regions.
+* {forward}`TauCeti.HeegaardRegionSystem.trefoilGenerator`: its three generators.
+* {forward}`TauCeti.HeegaardRegionSystem.trefoilGeneratorEquiv`: the generators indexed by
+  {lean}`Fin 3`.
+* {forward}`TauCeti.HeegaardRegionSystem.trefoilMaslovGrading` and
+  {forward}`TauCeti.HeegaardRegionSystem.trefoilAlexanderGrading`: their integer gradings.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_single_two` and
-  `TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_single_one`: the bigons `B_z` and `B_w`
-  are domains from `x₀` to `x₂` and from `x₁` to `x₂`.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_self_iff`: the domains from a generator to
-  itself are the multiples of the whole surface.
-* `TauCeti.HeegaardRegionSystem.periodicDomains_trefoil` and
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissible_trefoil`: once a basepoint is placed, the only
-  periodic domain is zero, so the diagram is weakly admissible.
-* `TauCeti.HeegaardRegionSystem.periodicAlexanderValues_trefoil`: for any placement of the
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_single_two` and
+  {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_single_one`: the bigons $`B_z` and
+  $`B_w` are domains from $`x_0` to $`x_2` and from $`x_1` to $`x_2`.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_trefoil_self_iff`: the domains from a
+  generator to itself are the multiples of the whole surface.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicDomains_trefoil` and
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_trefoil`: once a basepoint is placed, the
+  only periodic domain is zero, so the diagram is weakly admissible.
+* {forward}`TauCeti.HeegaardRegionSystem.periodicAlexanderValues_trefoil`: for any placement of the
   basepoints, the Alexander grading is an integer.
-* `TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_trefoil_zero_two` and
-  `TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_trefoil_one_two`: the relative Alexander
+* {forward}`TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_trefoil_zero_two` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeAlexanderGrading_trefoil_one_two`: the relative
+  Alexander gradings.
+* {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_trefoil_zero_two` and
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_trefoil_one_two`: the relative Maslov
   gradings.
-* `TauCeti.HeegaardRegionSystem.relativeGrading_trefoil_zero_two` and
-  `TauCeti.HeegaardRegionSystem.relativeGrading_trefoil_one_two`: the relative Maslov gradings.
-* `TauCeti.HeegaardRegionSystem.hatDomains_trefoil` and
-  `TauCeti.HeegaardRegionSystem.hatDifferential_trefoil`: the hat knot Floer differential
+* {forward}`TauCeti.HeegaardRegionSystem.hatDomains_trefoil` and
+  {forward}`TauCeti.HeegaardRegionSystem.hatDifferential_trefoil`: the hat knot Floer differential
   vanishes.
-* `TauCeti.HeegaardRegionSystem.isKnotGrading_trefoil`: integer Maslov and Alexander gradings.
-* `TauCeti.HeegaardRegionSystem.gradedEulerChar_trefoil`: the graded Euler characteristic is
-  `T - 1 + T⁻¹`.
-* `TauCeti.HeegaardRegionSystem.eq_trefoilAlexanderGrading_of_isKnotGrading`: the symmetric
+* {forward}`TauCeti.HeegaardRegionSystem.isKnotGrading_trefoil`: integer Maslov and Alexander
+  gradings.
+* {forward}`TauCeti.HeegaardRegionSystem.gradedEulerChar_trefoil`: the graded Euler characteristic
+  is $`T - 1 + T^{-1}`.
+* {forward}`TauCeti.HeegaardRegionSystem.eq_trefoilAlexanderGrading_of_isKnotGrading`: the symmetric
   Alexander grading is unique.
-* `TauCeti.HeegaardRegionSystem.finrank_hatHomology_trefoil` and
-  `TauCeti.HeegaardRegionSystem.finsum_finrank_hatHomologyGrading_piece_smul_trefoil`: `HFK̂` has
-  rank three and graded Euler characteristic `T - 1 + T⁻¹`.
-* `TauCeti.HeegaardRegionSystem.isAlexanderFunction_trefoil`: the Alexander gradings `1`, `-1`,
-  `0` satisfy the hypothesis of the Alexander filtration
-  of the hat complex of the diagram pointed at `w`.
-* `TauCeti.HeegaardRegionSystem.hatCoefficient_trefoil_zero_two`: in that complex the bigon
-  `B_z` gives a coefficient one from `x₀` to `x₂`, lowering the Alexander grading by one.
-* `TauCeti.HeegaardRegionSystem.knotEpsilon_trefoil_zero_two` and
-  `TauCeti.HeegaardRegionSystem.knotEpsilon_trefoil_zero_two_ne_zero`: in the knot complement the
-  class of `x₀` and `x₂` is the meridian, which has infinite order
-  (`TauCeti.HeegaardRegionSystem.not_isOfFinAddOrder_knotMeridian_trefoil`).
-* `TauCeti.HeegaardRegionSystem.existsUnique_isSeifertClass_trefoil`: the diagram has
-  `CurveHomology` zero, like `H₁(S³)`, and exactly one Seifert class.
+* {forward}`TauCeti.HeegaardRegionSystem.finrank_hatHomology_trefoil` and
+  {forward}`TauCeti.HeegaardRegionSystem.finsum_finrank_hatHomologyGrading_piece_smul_trefoil`:
+  $`\widehat{HFK}` has rank three and graded Euler characteristic $`T - 1 + T^{-1}`.
+* {forward}`TauCeti.HeegaardRegionSystem.isAlexanderFunction_trefoil`: the Alexander gradings $`1`,
+  $`-1`, $`0` satisfy the hypothesis of the Alexander filtration of the hat complex of the diagram
+  pointed at $`w`.
+* {forward}`TauCeti.HeegaardRegionSystem.hatCoefficient_trefoil_zero_two`: in that complex the bigon
+  $`B_z` gives a coefficient one from $`x_0` to $`x_2`, lowering the Alexander grading by one.
+* {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon_trefoil_zero_two` and
+  {forward}`TauCeti.HeegaardRegionSystem.knotEpsilon_trefoil_zero_two_ne_zero`: in the knot
+  complement the class of $`x_0` and $`x_2` is the meridian, which has infinite order
+  ({forward}`TauCeti.HeegaardRegionSystem.not_isOfFinAddOrder_knotMeridian_trefoil`).
+* {forward}`TauCeti.HeegaardRegionSystem.existsUnique_isSeifertClass_trefoil`: the diagram has
+  {forward_lean (ns := TauCeti.HeegaardRegionSystem)}`CurveHomology` zero, like $`H_1(S^3)`, and
+  exactly one Seifert class.
 
 ## References
 
-* P. Ozsváth and Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. **186** (2004),
+* P. Ozsváth and Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. *186* (2004),
   [arXiv:math/0209056](https://arxiv.org/abs/math/0209056), for doubly pointed diagrams, the
   gradings of knot Floer homology and its computation for the trefoil.
-* H. Goda, H. Matsuda and T. Morifuji, *Knot Floer homology of (1,1)-knots*, Geom. Dedicata
-  **112** (2005), 197–214, for genus-one doubly pointed diagrams built from one vertical arc and
+* H. Goda, H. Matsuda and T. Morifuji, _Knot Floer homology of (1,1)-knots_, Geom. Dedicata
+  *112* (2005), 197–214, for genus-one doubly pointed diagrams built from one vertical arc and
   rainbows.
 -/
 
@@ -137,16 +147,17 @@ namespace HeegaardRegionSystem
 
 variable {B : Type*}
 
-/-- In `Fin 3`, `-1 = 2`. -/
+/-- In {lean}`Fin 3`, $`-1 = 2`. -/
 private theorem neg_one_fin_three : (-1 : Fin 3) = 2 :=
   rfl
 
-/-- The genus-one doubly pointed Heegaard diagram of the trefoil, with a basepoint `t` in the
-region `b t`. The points `x₀`, `x₁`, `x₂` are indexed by `Fin 3` and follow each other in this
-order along both curves. The regions `0`, `1`, `2` are the disk `R` with eight corners and the
-bigons `B_w` and `B_z`. The `α`-arc starting at `x₁` has `B_w` on its left, the `α`-arc starting
-at `x₂` has `B_z` on its right, the `β`-arc starting at `x₁` has `B_w` on its right and the
-`β`-arc starting at `x₂` has `B_z` on its left; every other side of an arc is `R`. -/
+/-- The genus-one doubly pointed Heegaard diagram of the trefoil, with a basepoint $`t` in the
+region $`b(t)`. The points $`x_0`, $`x_1`, $`x_2` are indexed by {lean}`Fin 3` and follow each other
+in this order along both curves. The regions $`0`, $`1`, $`2` are the disk $`R` with eight corners
+and the bigons $`B_w` and $`B_z`. The $`\alpha`-arc starting at $`x_1` has $`B_w` on its left, the
+$`\alpha`-arc starting at $`x_2` has $`B_z` on its right, the $`\beta`-arc starting at $`x_1` has
+$`B_w` on its right and the $`\beta`-arc starting at $`x_2` has $`B_z` on its left; every other side
+of an arc is $`R`. -/
 def trefoil (b : B → Fin 3) : HeegaardRegionSystem 1 (Fin 3) (Fin 3) B where
   pointFintype := inferInstance
   alpha _ := 0
@@ -170,12 +181,12 @@ def trefoil (b : B → Fin 3) : HeegaardRegionSystem 1 (Fin 3) (Fin 3) B where
 
 variable {b : B → Fin 3}
 
-/-- All three intersection points lie on the unique `α`-curve. -/
+/-- All three intersection points lie on the unique $`\alpha`-curve. -/
 @[simp]
 theorem trefoil_alpha (j : Fin 3) : (trefoil b).alpha j = 0 :=
   (rfl)
 
-/-- All three intersection points lie on the unique `β`-curve. -/
+/-- All three intersection points lie on the unique $`\beta`-curve. -/
 @[simp]
 theorem trefoil_beta (j : Fin 3) : (trefoil b).beta j = 0 :=
   (rfl)
@@ -216,23 +227,24 @@ theorem trefoil_betaRight (j : Fin 3) : (trefoil b).betaRight j = if j = 1 then 
 theorem trefoil_basepoint (t : B) : (trefoil b).basepoint t = b t :=
   (rfl)
 
-/-- The generator of `trefoil b` at the intersection point `x_a`. -/
+/-- The generator of {lean}`trefoil b` at the intersection point $`x_a`. -/
 def trefoilGenerator (b : B → Fin 3) (a : Fin 3) : (trefoil b).Generator :=
   (trefoil b).generatorOf 1 (fun _ => a) (fun _ => Subsingleton.elim _ _)
     (fun _ => Subsingleton.elim _ _)
 
-/-- The unique point chosen by `trefoilGenerator b a` is `x_a`. -/
+/-- The unique point chosen by {lean}`trefoilGenerator b a` is $`x_a`. -/
 @[simp 1100]
 theorem trefoilGenerator_point (a : Fin 3) (i : Fin 1) :
     (trefoil b).point (trefoilGenerator b a) i = a := by
   simp [trefoilGenerator]
 
-/-- Every generator of `trefoil b` is the generator at its intersection point. -/
+/-- Every generator of {lean}`trefoil b` is the generator at its intersection point. -/
 @[simp]
 theorem trefoilGenerator_snd_zero (x : (trefoil b).Generator) : trefoilGenerator b (x.2 0) = x :=
   HeegaardIntersectionSystem.point_injective _ (funext fun i => by simp [Subsingleton.elim i 0])
 
-/-- The generators of `trefoil b` correspond to the intersection points `x₀`, `x₁`, `x₂`. -/
+/-- The generators of {lean}`trefoil b` correspond to the intersection points $`x_0`, $`x_1`,
+$`x_2`. -/
 @[expose, simps apply symm_apply]
 def trefoilGeneratorEquiv (b : B → Fin 3) : Fin 3 ≃ (trefoil b).Generator where
   toFun := trefoilGenerator b
@@ -241,14 +253,14 @@ def trefoilGeneratorEquiv (b : B → Fin 3) : Fin 3 ≃ (trefoil b).Generator wh
     simpa only [HeegaardIntersectionSystem.point_apply] using trefoilGenerator_point (b := b) a 0
   right_inv := trefoilGenerator_snd_zero
 
-/-- The generator chain of `trefoilGenerator b a` is supported at `x_a`. -/
+/-- The generator chain of {lean}`trefoilGenerator b a` is supported at $`x_a`. -/
 @[simp 1100]
 theorem generatorChain_trefoilGenerator (a q : Fin 3) :
     (trefoil b).generatorChain (trefoilGenerator b a) q = if a = q then 1 else 0 := by
   rw [HeegaardIntersectionSystem.generatorChain_apply]
   simp [trefoilGenerator]
 
-/-- The value of the `α`-boundary cycle condition of `trefoil b` at the three points. -/
+/-- The value of the $`\alpha`-boundary cycle condition of {lean}`trefoil b` at the three points. -/
 private theorem alphaArcBoundary_alphaBoundary_trefoil (D : Fin 3 → ℤ) (q : Fin 3) :
     (trefoil b).alphaArcBoundary ((trefoil b).alphaBoundary D) q =
       ![D 0 - D 2, D 0 - D 1, D 1 + D 2 - 2 * D 0] q := by
@@ -258,7 +270,7 @@ private theorem alphaArcBoundary_alphaBoundary_trefoil (D : Fin 3 → ℤ) (q : 
   · simp
     ring
 
-/-- The value of the `β`-boundary cycle condition of `trefoil b` at the three points. -/
+/-- The value of the $`\beta`-boundary cycle condition of {lean}`trefoil b` at the three points. -/
 private theorem betaArcBoundary_betaBoundary_trefoil (D : Fin 3 → ℤ) (q : Fin 3) :
     (trefoil b).betaArcBoundary ((trefoil b).betaBoundary D) q =
       ![D 2 - D 0, D 1 - D 0, 2 * D 0 - D 1 - D 2] q := by
@@ -268,8 +280,8 @@ private theorem betaArcBoundary_betaBoundary_trefoil (D : Fin 3 → ℤ) (q : Fi
   · simp
     ring
 
-/-- A domain of `trefoil b` joins `x_a` to `x_c` exactly when its multiplicities satisfy
-`D R - D B_z = δ_{c,0} - δ_{a,0}` and `D R - D B_w = δ_{c,1} - δ_{a,1}`. -/
+/-- A domain of {lean}`trefoil b` joins $`x_a` to $`x_c` exactly when its multiplicities satisfy
+$`D R - D B_z = \delta_{c,0} - \delta_{a,0}` and $`D R - D B_w = \delta_{c,1} - \delta_{a,1}`. -/
 theorem isDomainBetween_trefoil_iff (a c : Fin 3) (D : Fin 3 → ℤ) :
     (trefoil b).IsDomainBetween (trefoilGenerator b a) (trefoilGenerator b c) D ↔
       D 0 - D 2 = (if c = 0 then 1 else 0) - (if a = 0 then 1 else 0) ∧
@@ -286,19 +298,19 @@ theorem isDomainBetween_trefoil_iff (a c : Fin 3) (D : Fin 3 → ℤ) :
     refine ⟨fun q => ?_, fun q => ?_⟩ <;>
       fin_cases a <;> fin_cases c <;> fin_cases q <;> simp_all <;> omega
 
-/-- The bigon `B_z` is a domain from `x₀` to `x₂`. -/
+/-- The bigon $`B_z` is a domain from $`x_0` to $`x_2`. -/
 theorem isDomainBetween_trefoil_single_two :
     (trefoil b).IsDomainBetween (trefoilGenerator b 0) (trefoilGenerator b 2) (Pi.single 2 1) := by
   rw [isDomainBetween_trefoil_iff]
   decide
 
-/-- The bigon `B_w` is a domain from `x₁` to `x₂`. -/
+/-- The bigon $`B_w` is a domain from $`x_1` to $`x_2`. -/
 theorem isDomainBetween_trefoil_single_one :
     (trefoil b).IsDomainBetween (trefoilGenerator b 1) (trefoilGenerator b 2) (Pi.single 1 1) := by
   rw [isDomainBetween_trefoil_iff]
   decide
 
-/-- The domains from a generator of `trefoil b` to itself are the multiples of the whole
+/-- The domains from a generator of {lean}`trefoil b` to itself are the multiples of the whole
 surface. -/
 theorem isDomainBetween_trefoil_self_iff (x : (trefoil b).Generator) (E : Fin 3 → ℤ) :
     (trefoil b).IsDomainBetween x x E ↔ E = E 0 • 1 := by
@@ -320,7 +332,7 @@ private theorem trefoil_eq_smul_one_of_arcBoundary_eq_zero {E : Fin 3 → ℤ}
   (isDomainBetween_trefoil_self_iff (trefoilGenerator b 0) E).mp
     (isDomainBetween_self_iff_arcBoundary_eq_zero.mpr ⟨hα, hβ⟩)
 
-/-- Once a basepoint is placed, the only periodic domain of `trefoil b` is zero. -/
+/-- Once a basepoint is placed, the only periodic domain of {lean}`trefoil b` is zero. -/
 theorem periodicDomains_trefoil [Nonempty B] : (trefoil b).periodicDomains = ⊥ := by
   refine (AddSubgroup.eq_bot_iff_forall _).mpr fun P hP => ?_
   obtain ⟨hz, hα, hβ⟩ := mem_periodicDomains_iff.mp hP
@@ -331,14 +343,15 @@ theorem periodicDomains_trefoil [Nonempty B] : (trefoil b).periodicDomains = ⊥
   simp only [Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one] at h
   rw [hP1, ← h, hzt, zero_smul]
 
-/-- Once a basepoint is placed, the diagram `trefoil b` is weakly admissible. -/
+/-- Once a basepoint is placed, the diagram {lean}`trefoil b` is weakly admissible. -/
 theorem weaklyAdmissible_trefoil [Nonempty B] : (trefoil b).WeaklyAdmissible := by
   rw [weaklyAdmissible_iff, periodicDomains_trefoil]
   intro P hP _
   exact hP
 
-/-- The periodic Alexander values of `trefoil b` vanish for every pair of basepoints, so its
-Alexander grading is an integer: the whole surface has the same multiplicity at `w` and at `z`. -/
+/-- The periodic Alexander values of {lean}`trefoil b` vanish for every pair of basepoints, so its
+Alexander grading is an integer: the whole surface has the same multiplicity at {lean}`w` and at
+{lean}`z`. -/
 @[simp]
 theorem periodicAlexanderValues_trefoil (w z : B) :
     (trefoil b).periodicAlexanderValues w z = ⊥ := by
@@ -347,8 +360,8 @@ theorem periodicAlexanderValues_trefoil (w z : B) :
   rw [h]
   simp
 
-/-- The generator `x₀` lies one Alexander grading above `x₂`, computed from the bigon `B_z`, which
-contains `z` and not `w`. -/
+/-- The generator $`x_0` lies one Alexander grading above $`x_2`, computed from the bigon $`B_z`,
+which contains $`z` and not $`w`. -/
 @[simp]
 theorem relativeAlexanderGrading_trefoil_zero_two :
     (trefoil ![1, 2]).relativeAlexanderGrading 0 1 (trefoilGenerator _ 0)
@@ -357,8 +370,8 @@ theorem relativeAlexanderGrading_trefoil_zero_two :
     (periodicAlexanderValues_trefoil 0 1)]
   decide
 
-/-- The generator `x₁` lies one Alexander grading below `x₂`, computed from the bigon `B_w`, which
-contains `w` and not `z`. -/
+/-- The generator $`x_1` lies one Alexander grading below $`x_2`, computed from the bigon $`B_w`,
+which contains $`w` and not $`z`. -/
 @[simp]
 theorem relativeAlexanderGrading_trefoil_one_two :
     (trefoil ![1, 2]).relativeAlexanderGrading 0 1 (trefoilGenerator _ 1)
@@ -367,7 +380,7 @@ theorem relativeAlexanderGrading_trefoil_one_two :
     (periodicAlexanderValues_trefoil 0 1)]
   decide
 
-/-- The region `R` has eight corners and each bigon has two. -/
+/-- The region $`R` has eight corners and each bigon has two. -/
 @[simp]
 theorem cornerCount_trefoil (r : Fin 3) : (trefoil b).cornerCount r = ![8, 2, 2] r := by
   simp only [cornerCount_eq_card, cornerRegion_eq, trefoil_alphaLeft, trefoil_alphaRight,
@@ -375,24 +388,24 @@ theorem cornerCount_trefoil (r : Fin 3) : (trefoil b).cornerCount r = ![8, 2, 2]
   revert r
   decide
 
-/-- The bigon `B_z`, a disk with two corners, has Maslov index one as a domain from `x₀` to
-`x₂`. -/
+/-- The bigon $`B_z`, a disk with two corners, has Maslov index one as a domain from $`x_0` to
+$`x_2`. -/
 theorem maslovIndex_trefoil_single_two :
     (trefoil b).maslovIndex 1 (trefoilGenerator b 0) (trefoilGenerator b 2) (Pi.single 2 1) =
       1 := by
   norm_num +decide [maslovIndex_apply, eulerMeasure_apply, generatorPointMeasure_apply,
     pointMeasure_apply, Pi.single_apply]
 
-/-- The bigon `B_w`, a disk with two corners, has Maslov index one as a domain from `x₁` to
-`x₂`. -/
+/-- The bigon $`B_w`, a disk with two corners, has Maslov index one as a domain from $`x_1` to
+$`x_2`. -/
 theorem maslovIndex_trefoil_single_one :
     (trefoil b).maslovIndex 1 (trefoilGenerator b 1) (trefoilGenerator b 2) (Pi.single 1 1) =
       1 := by
   norm_num [maslovIndex_apply, eulerMeasure_apply, generatorPointMeasure_apply,
     pointMeasure_apply, Pi.single_apply]
 
-/-- In the diagram `(Σ, α, β, w)` of `S³`, the generator `x₀` lies one Maslov grading above `x₂`,
-computed from the bigon `B_z`, which avoids `w`. -/
+/-- In the diagram $`(\Sigma, \alpha, \beta, w)` of $`S^3`, the generator $`x_0` lies one Maslov
+grading above $`x_2`, computed from the bigon $`B_z`, which avoids $`w`. -/
 @[simp]
 theorem relativeGrading_trefoil_zero_two :
     (trefoil fun _ : Unit => 1).relativeGrading 1 (trefoilGenerator _ 0)
@@ -402,8 +415,8 @@ theorem relativeGrading_trefoil_zero_two :
     (by simp [periodicDomains_trefoil]), maslovIndex_trefoil_single_two]
   simp
 
-/-- In the diagram `(Σ, α, β, w)` of `S³`, the generator `x₁` lies one Maslov grading below `x₂`,
-computed from the bigon `B_w`, which contains `w`. -/
+/-- In the diagram $`(\Sigma, \alpha, \beta, w)` of $`S^3`, the generator $`x_1` lies one Maslov
+grading below $`x_2`, computed from the bigon $`B_w`, which contains $`w`. -/
 @[simp]
 theorem relativeGrading_trefoil_one_two :
     (trefoil fun _ : Unit => 1).relativeGrading 1 (trefoilGenerator _ 1)
@@ -413,7 +426,7 @@ theorem relativeGrading_trefoil_one_two :
     (by simp [periodicDomains_trefoil]), maslovIndex_trefoil_single_one]
   norm_num
 
-/-- A domain from `x_a` to `x_c` with multiplicity zero on both bigons is zero and joins a
+/-- A domain from $`x_a` to $`x_c` with multiplicity zero on both bigons is zero and joins a
 generator to itself. -/
 private theorem trefoil_eq_zero_of_isDomainBetween {a c : Fin 3} {D : Fin 3 → ℤ}
     (hD : (trefoil b).IsDomainBetween (trefoilGenerator b a) (trefoilGenerator b c) D)
@@ -435,9 +448,9 @@ theorem hatDomains_trefoil (χ : Fin 3 → ℤ) (x y : (trefoil ![1, 2]).Generat
   obtain rfl := trefoil_eq_zero_of_isDomainBetween hD (by simpa using hz 0) (by simpa using hz 1)
   simp at hμ
 
-/-- **The hat knot Floer differential of the trefoil diagram vanishes.** So `HFK̂` of this
-diagram has the three generators `x₀`, `x₂`, `x₁`, in the relative Alexander gradings `1`, `0`,
-`-1`, normalized by `A(x₂) = 0`. -/
+/-- *The hat knot Floer differential of the trefoil diagram vanishes.* So $`\widehat{HFK}` of this
+diagram has the three generators $`x_0`, $`x_2`, $`x_1`, in the relative Alexander gradings $`1`,
+$`0`, $`-1`, normalized by $`A(x_2) = 0`. -/
 @[simp]
 theorem hatDifferential_trefoil (χ : Fin 3 → ℤ) : (trefoil ![1, 2]).hatDifferential χ = 0 :=
   hatDifferential_eq_zero_iff.mpr fun x y =>
@@ -449,7 +462,7 @@ section KnotEulerCharacteristic
 
 open LaurentPolynomial
 
-/-- Every two generators of `trefoil b` are joined by a domain. -/
+/-- Every two generators of {lean}`trefoil b` are joined by a domain. -/
 theorem exists_isDomainBetween_trefoil (x y : (trefoil b).Generator) :
     ∃ D, (trefoil b).IsDomainBetween x y D := by
   obtain ⟨a, rfl⟩ := (trefoilGeneratorEquiv b).surjective x
@@ -458,13 +471,13 @@ theorem exists_isDomainBetween_trefoil (x y : (trefoil b).Generator) :
   exact ⟨![0, (if a = 1 then 1 else 0) - (if c = 1 then 1 else 0),
     (if a = 0 then 1 else 0) - (if c = 0 then 1 else 0)], by simp⟩
 
-/-- The Maslov grading of the generators `x₀`, `x₁`, `x₂` of the doubly pointed trefoil
-diagram: `0`, `-2` and `-1`. -/
+/-- The Maslov grading of the generators $`x_0`, $`x_1`, $`x_2` of the doubly pointed trefoil
+diagram: $`0`, $`-2` and $`-1`. -/
 def trefoilMaslovGrading (x : (trefoil ![1, 2]).Generator) : ℤ :=
   ![0, -2, -1] ((trefoil ![1, 2]).point x 0)
 
-/-- The Alexander grading of the generators `x₀`, `x₁`, `x₂` of the doubly pointed trefoil
-diagram: `1`, `-1` and `0`. -/
+/-- The Alexander grading of the generators $`x_0`, $`x_1`, $`x_2` of the doubly pointed trefoil
+diagram: $`1`, $`-1` and $`0`. -/
 def trefoilAlexanderGrading (x : (trefoil ![1, 2]).Generator) : ℤ :=
   ![1, -1, 0] ((trefoil ![1, 2]).point x 0)
 
@@ -478,10 +491,10 @@ theorem trefoilAlexanderGrading_trefoilGenerator (a : Fin 3) :
     trefoilAlexanderGrading (trefoilGenerator _ a) = ![1, -1, 0] a := by
   simp [trefoilAlexanderGrading]
 
-/-- **The integer gradings of the trefoil diagram.** With `w` in `B_w` and `z` in `B_z`, the
-Maslov gradings `0`, `-2`, `-1` and the Alexander gradings `1`, `-1`, `0` of `x₀`, `x₁`, `x₂`
-form a knot grading. In the order `x₀`, `x₂`, `x₁` of decreasing Alexander grading, the Maslov
-grading drops by one at each step. -/
+/-- *The integer gradings of the trefoil diagram.* With $`w` in $`B_w` and $`z` in $`B_z`, the
+Maslov gradings $`0`, $`-2`, $`-1` and the Alexander gradings $`1`, $`-1`, $`0` of $`x_0`, $`x_1`,
+$`x_2` form a knot grading. In the order $`x_0`, $`x_2`, $`x_1` of decreasing Alexander grading, the
+Maslov grading drops by one at each step. -/
 theorem isKnotGrading_trefoil :
     (trefoil ![1, 2]).IsKnotGrading 1 0 1 trefoilMaslovGrading trefoilAlexanderGrading where
   maslov_sub_maslov {x y D} hD := by
@@ -502,7 +515,7 @@ theorem isKnotGrading_trefoil :
     obtain ⟨h0, h1⟩ := (isDomainBetween_trefoil_iff a c D).mp hD
     fin_cases a <;> fin_cases c <;> simp at h0 h1 ⊢ <;> omega
 
-/-- **The graded Euler characteristic of the trefoil diagram is `T - 1 + T⁻¹`**, the symmetrized
+/-- *The graded Euler characteristic of the trefoil diagram is $`T - 1 + T^{-1}`*, the symmetrized
 Alexander polynomial of the trefoil. -/
 theorem gradedEulerChar_trefoil :
     (trefoil ![1, 2]).gradedEulerChar trefoilMaslovGrading trefoilAlexanderGrading =
@@ -511,9 +524,9 @@ theorem gradedEulerChar_trefoil :
   simp [Int.negOnePow_def]
   abel
 
-/-- **The symmetric Alexander grading of the trefoil diagram.** Every knot grading of the trefoil
-diagram whose graded Euler characteristic is symmetric under `T ↦ T⁻¹` has the Alexander gradings
-`1`, `-1`, `0` of `x₀`, `x₁`, `x₂`. -/
+/-- *The symmetric Alexander grading of the trefoil diagram.* Every knot grading of the trefoil
+diagram whose graded Euler characteristic is symmetric under $`T \mapsto T^{-1}` has the Alexander
+gradings $`1`, $`-1`, $`0` of $`x_0`, $`x_1`, $`x_2`. -/
 theorem eq_trefoilAlexanderGrading_of_isKnotGrading {M A : (trefoil ![1, 2]).Generator → ℤ}
     (h : (trefoil ![1, 2]).IsKnotGrading 1 0 1 M A)
     (hs : LaurentPolynomial.invert ((trefoil ![1, 2]).gradedEulerChar M A) =
@@ -536,8 +549,8 @@ theorem hatDifferential_trefoil_comp_self_eq_zero (χ : Fin 3 → ℤ) :
     (trefoil ![1, 2]).hatDifferential χ ∘ₗ (trefoil ![1, 2]).hatDifferential χ = 0 := by
   rw [hatDifferential_trefoil, LinearMap.zero_comp]
 
-/-- **`HFK̂` of the trefoil diagram has rank three.** The hat knot Floer differential vanishes, so
-the homology is the chain group, spanned by the three generators. -/
+/-- *$`\widehat{HFK}` of the trefoil diagram has rank three.* The hat knot Floer differential
+vanishes, so the homology is the chain group, spanned by the three generators. -/
 theorem finrank_hatHomology_trefoil (χ : Fin 3 → ℤ) :
     Module.finrank (ZMod 2)
       ((trefoil ![1, 2]).hatHomology χ (hatDifferential_trefoil_comp_self_eq_zero χ)) = 3 := by
@@ -546,10 +559,11 @@ theorem finrank_hatHomology_trefoil (χ : Fin 3 → ℤ) :
     Module.finrank_finsupp_self, Fintype.card_congr (trefoilGeneratorEquiv _).symm,
     Fintype.card_fin]
 
-/-- **The graded Euler characteristic of `HFK̂` of the trefoil diagram is `T - 1 + T⁻¹`.** For the
-bigrading of hat knot Floer homology by the Maslov gradings `0`, `-2`, `-1` and the Alexander
-gradings `1`, `-1`, `0` of `x₀`, `x₁`, `x₂`, the Laurent polynomial
-`∑_{m, a} (-1)^m dim HFK̂_m(a) T^a` is the symmetrized Alexander polynomial of the trefoil. -/
+/-- *The graded Euler characteristic of $`\widehat{HFK}` of the trefoil diagram is
+$`T - 1 + T^{-1}`.* For the bigrading of hat knot Floer homology by the Maslov gradings $`0`, $`-2`,
+$`-1` and the Alexander gradings $`1`, $`-1`, $`0` of $`x_0`, $`x_1`, $`x_2`, the Laurent polynomial
+$`\sum_{m, a} (-1)^m \dim \widehat{HFK}_m(a) T^a` is the symmetrized Alexander polynomial of the
+trefoil. -/
 theorem finsum_finrank_hatHomologyGrading_piece_smul_trefoil :
     ∑ᶠ p : ℤ × ℤ, Module.finrank (ZMod 2)
         ((isKnotGrading_trefoil.hatHomologyGrading
@@ -562,16 +576,17 @@ end KnotEulerCharacteristic
 
 /-! ### The Alexander filtration -/
 
-/-- Moving the basepoints of `trefoil b` gives `trefoil b'`. -/
+/-- Moving the basepoints of {lean}`trefoil b` gives {lean}`trefoil b'`. -/
 @[simp]
 theorem withBasepoints_trefoil {B' : Type*} (b' : B' → Fin 3) :
     (trefoil b).withBasepoints b' = trefoil b' :=
   (rfl)
 
-/-- **The Alexander filtration of the trefoil diagram.** The Alexander gradings `1`, `-1`, `0` of
-`x₀`, `x₁`, `x₂`, relative to `x₂`, form an Alexander function for `w`: every domain avoiding `w`
-lowers them by its multiplicity at `z`. So they filter the hat complex of the diagram pointed at
-`w` (`IsAlexanderFunction.hatDifferential_withBasepoints_mem_supported_setOf_le`). -/
+/-- *The Alexander filtration of the trefoil diagram.* The Alexander gradings $`1`, $`-1`, $`0` of
+$`x_0`, $`x_1`, $`x_2`, relative to $`x_2`, form an Alexander function for $`w`: every domain
+avoiding $`w` lowers them by its multiplicity at $`z`. So they filter the hat complex of the diagram
+pointed at $`w` ({name}`IsAlexanderFunction.hatDifferential_withBasepoints_mem_supported_setOf_le`).
+-/
 theorem isAlexanderFunction_trefoil :
     (trefoil ![1, 2]).IsAlexanderFunction (fun _ : Unit => 0) trefoilAlexanderGrading := by
   have hx : ∀ x, ∃ E, (trefoil ![1, 2]).IsDomainBetween x (trefoilGenerator _ 2) E := by
@@ -588,18 +603,18 @@ theorem isAlexanderFunction_trefoil :
   generalize (x.2 0 : Fin 3) = a
   fin_cases a <;> simp [relativeAlexanderGrading_self]
 
-/-- The bigon `B_z`, which avoids `w`, is counted by the hat differential of the diagram pointed
-at `w` alone, from `x₀` to `x₂`. It lowers the Alexander grading by one, so the hat differential
-of the doubly pointed diagram, which vanishes
-(`TauCeti.HeegaardRegionSystem.hatDifferential_trefoil`), does not count it. -/
+/-- The bigon $`B_z`, which avoids $`w`, is counted by the hat differential of the diagram pointed
+at $`w` alone, from $`x_0` to $`x_2`. It lowers the Alexander grading by one, so the hat
+differential of the doubly pointed diagram, which vanishes
+({name}`TauCeti.HeegaardRegionSystem.hatDifferential_trefoil`), does not count it. -/
 theorem single_two_mem_hatDomains_trefoil :
     Pi.single 2 1 ∈ (trefoil fun _ : Unit => 1).hatDomains 1 (trefoilGenerator _ 0)
       (trefoilGenerator _ 2) :=
   mem_hatDomains_iff.mpr ⟨isDomainBetween_trefoil_single_two, fun _ => by simp,
     Pi.single_nonneg.mpr zero_le_one, maslovIndex_trefoil_single_two⟩
 
-/-- In the diagram pointed at `w` alone, the hat differential has coefficient one from `x₀` to
-`x₂`, coming from the bigon `B_z`. -/
+/-- In the diagram pointed at $`w` alone, the hat differential has coefficient one from $`x_0` to
+$`x_2`, coming from the bigon $`B_z`. -/
 theorem hatCoefficient_trefoil_zero_two :
     (trefoil fun _ : Unit => 1).hatCoefficient 1 (trefoilGenerator _ 0) (trefoilGenerator _ 2) =
       1 :=
@@ -608,14 +623,14 @@ theorem hatCoefficient_trefoil_zero_two :
 
 /-! ### The classes of the generators in the knot complement -/
 
-/-- The meridian of the trefoil diagram has infinite order: `w` and `z` lie in the different
-bigons `B_w` and `B_z`, and the periodic Alexander values vanish. -/
+/-- The meridian of the trefoil diagram has infinite order: $`w` and $`z` lie in the different
+bigons $`B_w` and $`B_z`, and the periodic Alexander values vanish. -/
 theorem not_isOfFinAddOrder_knotMeridian_trefoil :
     ¬IsOfFinAddOrder ((trefoil ![1, 2]).knotMeridian 0 1) := by
   rw [isOfFinAddOrder_knotMeridian_iff (by simp), periodicAlexanderValues_trefoil, not_not]
 
-/-- The bigon `B_z` from `x₀` to `x₂` has multiplicity one at `z` and zero at `w`, so the class of
-`x₀` and `x₂` in the knot complement is the meridian. -/
+/-- The bigon $`B_z` from $`x_0` to $`x_2` has multiplicity one at $`z` and zero at $`w`, so the
+class of $`x_0` and $`x_2` in the knot complement is the meridian. -/
 theorem knotEpsilon_trefoil_zero_two :
     (trefoil ![1, 2]).knotEpsilon 0 1 (trefoilGenerator _ 0) (trefoilGenerator _ 2) =
       (trefoil ![1, 2]).knotMeridian 0 1 := by
@@ -624,9 +639,9 @@ theorem knotEpsilon_trefoil_zero_two :
     simp [trefoil_basepoint]
   rw [isDomainBetween_trefoil_single_two.knotEpsilon_eq, h, one_smul]
 
-/-- **The class in the knot complement separates generators of the trefoil.** The generators `x₀`
-and `x₂` have the same class `ε(x₀, x₂) = 0` in `H₁(S³)`, being joined by the bigon `B_z`, but
-different classes in the knot complement, since the bigon meets `z`. -/
+/-- *The class in the knot complement separates generators of the trefoil.* The generators $`x_0`
+and $`x_2` have the same class $`\varepsilon(x_0, x_2) = 0` in $`H_1(S^3)`, being joined by the
+bigon $`B_z`, but different classes in the knot complement, since the bigon meets $`z`. -/
 theorem knotEpsilon_trefoil_zero_two_ne_zero :
     (trefoil ![1, 2]).knotEpsilon 0 1 (trefoilGenerator _ 0) (trefoilGenerator _ 2) ≠ 0 := by
   rw [knotEpsilon_trefoil_zero_two]
@@ -634,7 +649,7 @@ theorem knotEpsilon_trefoil_zero_two_ne_zero :
 
 /-! ### The Seifert class -/
 
-/-- The curve homology of the trefoil diagram vanishes, as `H₁(S³) = 0` does. -/
+/-- The curve homology of the trefoil diagram vanishes, as $`H_1(S^3) = 0` does. -/
 instance : Subsingleton (trefoil b).CurveHomology := by
   -- every cycle `(a, b)` of `α ∪ β` differs from the boundary of the domain with multiplicities
   -- `0`, `a₁ - a₀`, `a₀ - a₂` by a combination of whole curves
@@ -653,7 +668,7 @@ instance : Subsingleton (trefoil b).CurveHomology := by
   simp [trefoil_alphaLeft, trefoil_alphaRight, trefoil_betaLeft, trefoil_betaRight] <;>
   omega
 
-/-- **The Seifert class of the trefoil.** The trefoil diagram has exactly one Seifert class. -/
+/-- *The Seifert class of the trefoil.* The trefoil diagram has exactly one Seifert class. -/
 theorem existsUnique_isSeifertClass_trefoil :
     ∃! φ, (trefoil ![1, 2]).IsSeifertClass 0 1 φ := by
   -- one exists since the meridian has infinite order and `CurveHomology` vanishes, and it is

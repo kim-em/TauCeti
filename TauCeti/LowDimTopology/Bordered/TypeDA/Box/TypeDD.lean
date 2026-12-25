@@ -18,123 +18,148 @@ public import TauCeti.LowDimTopology.Bordered.TypeDA.Invariance
 import TauCeti.RingTheory.Idempotents.Corner.Peirce
 public import TauCeti.RingTheory.Idempotents.TensorProduct
 public import TauCeti.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The box tensor product of a type `DA` bimodule with a type `DD` structure
+# The box tensor product of a type $`DA` bimodule with a type $`DD` structure
 
-A bordered three-manifold with two boundary components has a type `DD` bimodule over the algebras
-of its two boundary surfaces, and gluing to its first boundary component a bordered cobordism with
-a type `DA` bimodule gives again a manifold with two boundary components. By the pairing theorem
-of Lipshitz, Ozsváth and Thurston (not proved here), its type `DD` bimodule is homotopy equivalent
-to the box tensor product. This file constructs that box tensor product `P ⊠ N` of a type `DA`
-bimodule `^B P_A` (`TauCeti.TypeDAStructure`) with a type `DD` structure `N` over `A` and `C`
-(`TauCeti.TypeDDStructure`, a type `D` structure over `A ⊗ C`), over a ring of characteristic
-two. It is a type `DD` structure over `B` and `C`.
+A bordered three-manifold with two boundary components has a type $`DD` bimodule over the algebras
+of its two boundary surfaces, and gluing to its first boundary component a bordered cobordism with a
+type $`DA` bimodule gives again a manifold with two boundary components. By the pairing theorem of
+Lipshitz, Ozsváth and Thurston (not proved here), its type $`DD` bimodule is homotopy equivalent to
+the box tensor product. This file constructs that box tensor product $`P \boxtimes N` of a type
+$`DA` bimodule $`{}^B P_A` ({name}`TauCeti.TypeDAStructure`) with a type $`DD` structure $`N` over
+$`A` and $`C` ({name}`TauCeti.TypeDDStructure`, a type $`D` structure over $`A \otimes C`), over a
+ring of characteristic two. It is a type $`DD` structure over $`B` and $`C`.
 
-Following Lipshitz, Ozsváth and Thurston, `C` acts on `P ⊠ N` through `N` alone. So `P ⊠ N` is
-the box tensor product of `N`, as a type `D` structure over `A ⊗ C`, with the type `DA` bimodule
-`P ⊗ [I_C]` over `B ⊗ C` and `A ⊗ C` obtained by tensoring `P` with the identity bimodule of `C`.
+Following Lipshitz, Ozsváth and Thurston, $`C` acts on $`P \boxtimes N` through $`N` alone. So
+$`P \boxtimes N` is the box tensor product of $`N`, as a type $`D` structure over $`A \otimes C`,
+with the type $`DA` bimodule $`P \otimes [I_C]` over $`B \otimes C` and $`A \otimes C` obtained by
+tensoring $`P` with the identity bimodule of $`C`.
 
-* **The extension `P ⊗ [I_C]`** (`TauCeti.TypeDAStructure.rTensor`). When the idempotents `ιC u`
-  of the differential algebra `(C, dC)` are cycles summing to `1`, the generators `y ⊗ u` lie over
-  the idempotents `ιB (idem y) ⊗ ιC u`, and the operations on pure tensors are
-  `δ¹(y ⊗ u, a₁ ⊗ c₁, …, aₙ ⊗ cₙ) = ∑ (y', u'), δ¹(y, a₁, …, aₙ) ⊗ ιC u * c₁ ⋯ cₙ * ιC u'`
-  (`TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`). Its structure relation of length `n` on
-  pure tensors is that of `P` placed in the idempotent blocks of `c₁ ⋯ cₙ`, plus twice the Leibniz
-  expansion of `dC (c₁ ⋯ cₙ)`; every term of the relation is multilinear in the inputs, so it
-  holds on all inputs. If `P` is compatible with right idempotents, so is `P ⊗ [I_C]`
-  (`TauCeti.TypeDAStructure.IsRightIdemCompatible.rTensor`), and the extension of the identity
-  bimodule of `A` is the identity bimodule of `A ⊗ C` (`TauCeti.TypeDAStructure.rTensor_identity`).
-* **The box tensor product `P ⊠ N`** (`TauCeti.TypeDAStructure.boxTensorTypeDD`) is the box tensor
-  product over the idempotents of `A ⊗ C` (`TauCeti.TypeDAStructure.boxTensorTypeD`) of
-  `P ⊗ [I_C]` with `N`. Its generators `(y ⊗ u) ⊗ x` with matching idempotents
-  `(idemA y, u) = idem x` are relabelled as the generators `y ⊗ x` with `idemA y = (idem x).1`,
-  the idempotent `u` of `C` being determined by `x`. It is defined when `N` is bounded or the
-  operations of `P` vanish from some arity on, and it is bounded when `N` and `δ¹₁` of `P` strictly
-  increase heights (`TauCeti.TypeDAStructure.isBounded_boxTensorTypeDD_of_lt`).
-* **The identity bimodule is a unit:** `[I] ⊠ N` is `N`, with the generators `(idem x).1 ⊗ x`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff`,
-  `TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`).
-* **Homotopy invariance in the type `DD` structure.** If `P` is strictly unital
-  (`TauCeti.TypeDAStructure.IsStrictlyUnital`), so is `P ⊗ [I_C]`
-  (`TauCeti.TypeDAStructure.IsStrictlyUnital.rTensor`): on pure tensors in the other inputs, an
-  operation with an input `ιA t ⊗ ιC v` is an operation of `P` with the input `ιA t`. A matrix `F`
-  from a type `DD` structure `N` to `N'` induces the morphism `P ⊠ F` from `P ⊠ N` to `P ⊠ N'`
-  (`TauCeti.TypeDAStructure.boxTensorTypeDDMorphism`), the morphism `(P ⊗ [I_C]) ⊠_I F` relabelled.
-  The homotopy invariance of `(P ⊗ [I_C]) ⊠_I N` in `N`
-  (`TauCeti.LowDimTopology.Bordered.TypeDA.Invariance`) then shows that `∂(P ⊠ F) = P ⊠ ∂F`, that
-  `P ⊠ id = id`, and that if `∂H = F * G + id` for homomorphisms `F` and `G`, then
-  `(P ⊠ F) * (P ⊠ G) + id = ∂L` for a morphism `L` of `P ⊠ N`, when the operations of `P` vanish
-  from some arity on or `N` and `N'` have heights. So a homotopy equivalence of type `DD`
-  structures induces a homotopy equivalence of their box tensor products with `P`.
-* **Homotopy invariance in the type `DA` bimodule.** A homomorphism `f : P → P'` of type `DA`
-  bimodules extends to a homomorphism `f ⊗ [I_C]` from `P ⊗ [I_C]` to `P' ⊗ [I_C]`
-  (`TauCeti.TypeDAHom.rTensor`), with the coefficients of `f` placed in the idempotent blocks of
-  the products of the `C` inputs, and so does a homotopy (`TauCeti.TypeDAHom.Homotopy.rTensor`).
-  As for `P ⊗ [I_C]`, the relations of `f ⊗ [I_C]` on pure tensors are those of `f` plus twice a
-  Leibniz expansion. The extension respects composites and identities
-  (`TauCeti.TypeDAHom.rTensor_comp`, `TauCeti.TypeDAHom.rTensor_id`). The morphisms `f ⊠ N` and
-  `H ⊠ N` of `P ⊠ N` (`TauCeti.TypeDAHom.boxTensorTypeDDMorphism`) are `(f ⊗ [I_C]) ⊠_I N` and
-  `(H ⊗ [I_C]) ⊠_I N` relabelled, and the homotopy invariance of `Q ⊠_I N` in the type `DA`
-  bimodule `Q` (`TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence`) gives
-  `∂(H ⊠ N) = (f ⊠ N) * (g ⊠ N) + id` for a homotopy `H` between `g ∘ f` and the identity, when
-  `N` is bounded or the operations of `P` and the coefficients of `f`, `g` and `H` vanish from
-  some arity on. So, with the idempotents of `A` and of `C` orthogonal, a homotopy equivalence of
-  type `DA` bimodules compatible with right idempotents induces a homotopy equivalence of their
-  box tensor products with `N`, when `N` is bounded or the operations of both bimodules and the
-  coefficients of both maps and both homotopies vanish from some arity on.
+* *The extension $`P \otimes [I_C]`* ({forward}`TauCeti.TypeDAStructure.rTensor`). When the
+  idempotents $`\iota_C(u)` of the differential algebra $`(C, \operatorname{dC})` are cycles summing
+  to $`1`, the generators $`y \otimes u` lie over the idempotents
+  $`\iota_B(\operatorname{idem}(y)) \otimes \iota_C(u)`, and the operations on pure tensors are
+  $`\delta^1(y \otimes u, a_1 \otimes c_1, \ldots, a_n \otimes c_n) = \sum_{(y', u')} \delta^1(y, a_1, \ldots, a_n) \otimes \iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`
+  ({forward}`TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`). Its structure relation of length
+  $`n` on pure tensors is that of $`P` placed in the idempotent blocks of $`c_1 \cdots c_n`, plus
+  twice the Leibniz expansion of $`\operatorname{dC}(c_1 \cdots c_n)`; every term of the relation is
+  multilinear in the inputs, so it holds on all inputs. If $`P` is compatible with right
+  idempotents, so is $`P \otimes [I_C]`
+  ({forward}`TauCeti.TypeDAStructure.IsRightIdemCompatible.rTensor`), and the extension of the
+  identity bimodule of $`A` is the identity bimodule of $`A \otimes C`
+  ({forward}`TauCeti.TypeDAStructure.rTensor_identity`).
+* *The box tensor product $`P \boxtimes N`* ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDD`) is
+  the box tensor product over the idempotents of $`A \otimes C`
+  ({name}`TauCeti.TypeDAStructure.boxTensorTypeD`) of $`P \otimes [I_C]` with $`N`. Its generators
+  $`(y \otimes u) \otimes x` with matching idempotents
+  $`(\operatorname{idemA}(y), u) = \operatorname{idem}(x)` are relabelled as the generators
+  $`y \otimes x` with $`\operatorname{idemA}(y) = \operatorname{idem}(x)_1`, the idempotent $`u` of
+  $`C` being determined by $`x`. It is defined when $`N` is bounded or the operations of $`P` vanish
+  from some arity on, and it is bounded when $`N` and $`\delta^1_1` of $`P` strictly increase
+  heights ({forward}`TauCeti.TypeDAStructure.isBounded_boxTensorTypeDD_of_lt`).
+* *The identity bimodule is a unit:* $`[I] \boxtimes N` is $`N`, with the generators
+  $`\operatorname{idem}(x)_1 \otimes x`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff`,
+  {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`).
+* *Homotopy invariance in the type $`DD` structure.* If $`P` is strictly unital
+  ({name}`TauCeti.TypeDAStructure.IsStrictlyUnital`), so is $`P \otimes [I_C]`
+  ({forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.rTensor`): on pure tensors in the other
+  inputs, an operation with an input $`\iota_A(t) \otimes \iota_C(v)` is an operation of $`P` with
+  the input $`\iota_A(t)`. A matrix $`F` from a type $`DD` structure $`N` to $`N'` induces the
+  morphism $`P \boxtimes F` from $`P \boxtimes N` to $`P \boxtimes N'`
+  ({forward}`TauCeti.TypeDAStructure.boxTensorTypeDDMorphism`), the morphism
+  $`(P \otimes [I_C]) \boxtimes_I F` relabelled. The homotopy invariance of
+  $`(P \otimes [I_C]) \boxtimes_I N` in $`N`
+  ({module}`TauCeti.LowDimTopology.Bordered.TypeDA.Invariance`) then shows that
+  $`\partial(P \boxtimes F) = P \boxtimes \partial F`, that $`P \boxtimes id = id`, and that if
+  $`\partial H = F \cdot G + id` for homomorphisms $`F` and $`G`, then
+  $`(P \boxtimes F) \cdot (P \boxtimes G) + id = \partial L` for a morphism $`L` of
+  $`P \boxtimes N`, when the operations of $`P` vanish from some arity on or $`N` and $`N'` have
+  heights. So a homotopy equivalence of type $`DD` structures induces a homotopy equivalence of
+  their box tensor products with $`P`.
+* *Homotopy invariance in the type $`DA` bimodule.* A homomorphism $`f : P \to P'` of type $`DA`
+  bimodules extends to a homomorphism $`f \otimes [I_C]` from $`P \otimes [I_C]` to
+  $`P' \otimes [I_C]` ({forward}`TauCeti.TypeDAHom.rTensor`), with the coefficients of $`f` placed
+  in the idempotent blocks of the products of the $`C` inputs, and so does a homotopy
+  ({forward}`TauCeti.TypeDAHom.Homotopy.rTensor`). As for $`P \otimes [I_C]`, the relations of
+  $`f \otimes [I_C]` on pure tensors are those of $`f` plus twice a Leibniz expansion. The extension
+  respects composites and identities ({forward}`TauCeti.TypeDAHom.rTensor_comp`,
+  {forward}`TauCeti.TypeDAHom.rTensor_id`). The morphisms $`f \boxtimes N` and $`H \boxtimes N` of
+  $`P \boxtimes N` ({forward}`TauCeti.TypeDAHom.boxTensorTypeDDMorphism`) are
+  $`(f \otimes [I_C]) \boxtimes_I N` and $`(H \otimes [I_C]) \boxtimes_I N` relabelled, and the
+  homotopy invariance of $`Q \boxtimes_I N` in the type $`DA` bimodule $`Q`
+  ({module}`TauCeti.LowDimTopology.Bordered.TypeDA.Equivalence`) gives
+  $`\partial(H \boxtimes N) = (f \boxtimes N) \cdot (g \boxtimes N) + id` for a homotopy $`H`
+  between $`g \circ f` and the identity, when $`N` is bounded or the operations of $`P` and the
+  coefficients of $`f`, $`g` and $`H` vanish from some arity on. So, with the idempotents of $`A`
+  and of $`C` orthogonal, a homotopy equivalence of type $`DA` bimodules compatible with right
+  idempotents induces a homotopy equivalence of their box tensor products with $`N`, when $`N` is
+  bounded or the operations of both bimodules and the coefficients of both maps and both homotopies
+  vanish from some arity on.
 
 ## Main definitions
 
-* `TauCeti.TypeDAStructure.rTensor`: the type `DA` bimodule `P ⊗ [I_C]` over `B ⊗ C` and `A ⊗ C`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDD`: the type `DD` structure `P ⊠ N` over `B` and `C`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDDEquiv`: the generators of `(P ⊗ [I_C]) ⊠_I N` are those
-  of `P ⊠ N`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDDMorphism`: the morphism `P ⊠ F` from `P ⊠ N` to
-  `P ⊠ N'`.
-* `TauCeti.TypeDAHom.rTensor` and `TauCeti.TypeDAHom.Homotopy.rTensor`: the extensions
-  `f ⊗ [I_C]` and `H ⊗ [I_C]` of a homomorphism and of a homotopy.
-* `TauCeti.TypeDAHom.boxTensorTypeDDMorphism` and
-  `TauCeti.TypeDAHom.Homotopy.boxTensorTypeDDMorphism`: the morphisms `f ⊠ N` and `H ⊠ N` from
-  `P ⊠ N` to `P' ⊠ N`.
+* {forward}`TauCeti.TypeDAStructure.rTensor`: the type $`DA` bimodule $`P \otimes [I_C]` over
+  $`B \otimes C` and $`A \otimes C`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD`: the type $`DD` structure $`P \boxtimes N` over
+  $`B` and $`C`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDDEquiv`: the generators of
+  $`(P \otimes [I_C]) \boxtimes_I N` are those of $`P \boxtimes N`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDDMorphism`: the morphism $`P \boxtimes F` from
+  $`P \boxtimes N` to $`P \boxtimes N'`.
+* {forward}`TauCeti.TypeDAHom.rTensor` and {forward}`TauCeti.TypeDAHom.Homotopy.rTensor`: the
+  extensions $`f \otimes [I_C]` and $`H \otimes [I_C]` of a homomorphism and of a homotopy.
+* {forward}`TauCeti.TypeDAHom.boxTensorTypeDDMorphism` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.boxTensorTypeDDMorphism`: the morphisms $`f \boxtimes N` and
+  $`H \boxtimes N` from $`P \boxtimes N` to $`P' \boxtimes N`.
 
 ## Main results
 
-* `TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`: the operations of `P ⊗ [I_C]` on pure
-  tensors.
-* `TauCeti.TypeDAStructure.IsRightIdemCompatible.rTensor`: `P ⊗ [I_C]` is compatible with right
-  idempotents when `P` is.
-* `TauCeti.TypeDAStructure.rTensor_identity`: `[I_A] ⊗ [I_C] = [I_{A ⊗ C}]`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDD_coeff`: the coefficients of `P ⊠ N`.
-* `TauCeti.TypeDAStructure.isBounded_boxTensorTypeDD_of_lt`: boundedness of `P ⊠ N`.
-* `TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff`,
-  `TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`: `[I] ⊠ N` is `N`.
-* `TauCeti.TypeDAStructure.IsStrictlyUnital.rTensor`: `P ⊗ [I_C]` is strictly unital when `P` is.
-* `TauCeti.TypeDAStructure.boxTensorTypeDDMorphism_mem_morphisms`,
-  `TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero`,
-  `TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_lt`,
-  `TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorTypeDDMorphism_idMorphism`: `P ⊠ F` is a
-  morphism, `∂(P ⊠ F) = P ⊠ ∂F` and `P ⊠ id = id`.
-* `exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_coeff_eq_zero`
-  and `exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_lt`, in the
-  namespace `TauCeti.TypeDAStructure`: homotopy invariance of `P ⊠ N` in the type `DD` structure
-  `N`.
-* `TauCeti.TypeDAHom.rTensor_comp` and `TauCeti.TypeDAHom.rTensor_id`:
-  `(g ∘ f) ⊗ [I_C] = (g ⊗ [I_C]) ∘ (f ⊗ [I_C])` and `id ⊗ [I_C] = id`.
-* `TauCeti.TypeDAHom.morphismDifferential_boxTensorTypeDDMorphism_eq_zero` and
-  `TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_add`: `f ⊠ N` is a
-  homomorphism of type `DD` structures, and `∂(H ⊠ N) = f ⊠ N + g ⊠ N`.
-* `TauCeti.TypeDAHom.boxTensorTypeDDMorphism_comp` and
-  `TauCeti.TypeDAHom.boxTensorTypeDDMorphism_id`: `(g ∘ f) ⊠ N = (f ⊠ N) * (g ⊠ N)` and
-  `id ⊠ N = id`.
-* `TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_mul_add_idMorphism`:
-  homotopy invariance of `P ⊠ N` in the type `DA` bimodule `P`.
+* {forward}`TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`: the operations of $`P \otimes [I_C]`
+  on pure tensors.
+* {forward}`TauCeti.TypeDAStructure.IsRightIdemCompatible.rTensor`: $`P \otimes [I_C]` is compatible
+  with right idempotents when $`P` is.
+* {forward}`TauCeti.TypeDAStructure.rTensor_identity`: $`[I_A] \otimes [I_C] = [I_{A \otimes C}]`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_coeff`: the coefficients of $`P \boxtimes N`.
+* {forward}`TauCeti.TypeDAStructure.isBounded_boxTensorTypeDD_of_lt`: boundedness of
+  $`P \boxtimes N`.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_coeff`,
+  {forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`: $`[I] \boxtimes N` is $`N`.
+* {forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.rTensor`: $`P \otimes [I_C]` is strictly unital
+  when $`P` is.
+* {forward}`TauCeti.TypeDAStructure.boxTensorTypeDDMorphism_mem_morphisms`,
+  {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero`,
+  {forward}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_lt`,
+  {forward}`TauCeti.TypeDAStructure.IsStrictlyUnital.boxTensorTypeDDMorphism_idMorphism`:
+  $`P \boxtimes F` is a morphism, $`\partial(P \boxtimes F) = P \boxtimes \partial F` and
+  $`P \boxtimes id = id`.
+* {forward (full := TauCeti.TypeDAStructure.exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_coeff_eq_zero)}`exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_coeff_eq_zero`
+  and
+  {forward (full := TauCeti.TypeDAStructure.exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_lt)}`exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_lt`,
+  in the namespace {name}`TauCeti.TypeDAStructure`: homotopy invariance of $`P \boxtimes N` in the
+  type $`DD` structure $`N`.
+* {forward}`TauCeti.TypeDAHom.rTensor_comp` and {forward}`TauCeti.TypeDAHom.rTensor_id`:
+  $`(g \circ f) \otimes [I_C] = (g \otimes [I_C]) \circ (f \otimes [I_C])` and
+  $`id \otimes [I_C] = id`.
+* {forward}`TauCeti.TypeDAHom.morphismDifferential_boxTensorTypeDDMorphism_eq_zero` and
+  {forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_add`:
+  $`f \boxtimes N` is a homomorphism of type $`DD` structures, and
+  $`\partial(H \boxtimes N) = f \boxtimes N + g \boxtimes N`.
+* {forward}`TauCeti.TypeDAHom.boxTensorTypeDDMorphism_comp` and
+  {forward}`TauCeti.TypeDAHom.boxTensorTypeDDMorphism_id`:
+  $`(g \circ f) \boxtimes N = (f \boxtimes N) \cdot (g \boxtimes N)` and $`id \boxtimes N = id`.
+* {forward}`TauCeti.TypeDAHom.Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_mul_add_idMorphism`:
+  homotopy invariance of $`P \boxtimes N` in the type $`DA` bimodule $`P`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
-  (type `DD` structures as type `D` structures over a tensor product of algebras, strictly unital
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), 525–724, [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), §2.2
+  (type $`DD` structures as type $`D` structures over a tensor product of algebras, strictly unital
   bimodules) and §2.3 (box tensor products of bimodules and their invariance under homotopy
   equivalences).
 -/
@@ -152,14 +177,16 @@ variable {R A B C : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra
   [Algebra R C] {dA : A →ₗ[R] A} {dB : B →ₗ[R] B} {dC : C →ₗ[R] C} {S U : Type*} {ιB : S → B}
   {ιC : U → C} {Y Y' Y'' : Type*}
 
-/-! ### Extending a type `DA` bimodule by the identity of a second algebra -/
+/-! ### Extending a type $`DA` bimodule by the identity of a second algebra -/
 
 section RTensor
 
 variable (ιC) in
-/-- The bilinear map `(M, c) ↦ M ⊗ₖₜ (ιC u * c * ιC u')_{u, u'}`, the Kronecker product of a
-coefficient matrix of `P` or of a morphism with the idempotent blocks of an element of `C`
-(`TauCeti.blockLinear`): a coefficient matrix of `P ⊗ [I_C]` or of the extended morphism. -/
+/-- The bilinear map
+$`(M, c) \mapsto M \otimes_{kt} (\iota_C(u) \cdot c \cdot \iota_C(u'))_{u, u'}`, the Kronecker
+product of a coefficient matrix of $`P` or of a morphism with the idempotent blocks of an element of
+{lean}`C` ({name}`TauCeti.blockLinear`): a coefficient matrix of $`P \otimes [I_C]` or of the
+extended morphism. -/
 private noncomputable def blockTensor :
     Matrix Y Y' B →ₗ[R] C →ₗ[R] Matrix (Y × U) (Y' × U) (B ⊗[R] C) :=
   (Matrix.kroneckerTMulBilinear (R := R) R).compl₂ (blockLinear ιC)
@@ -178,7 +205,8 @@ private theorem blockTensor_mul [Fintype Y'] [Fintype U] (hιι : ∀ u, ιC u *
   rw [blockTensor_eq, blockTensor_eq, ← Matrix.mul_kroneckerTMul_mul,
     blockLinear_mul_blockLinear hιι hsum, blockTensor_eq]
 
-/-- The differential `dB ⊗ 1 + 1 ⊗ dC` of a block: the idempotents of `C` are cycles. -/
+/-- The differential $`\operatorname{dB} \otimes 1 + 1 \otimes \operatorname{dC}` of a block: the
+idempotents of {lean}`C` are cycles. -/
 private theorem map_blockTensor (hC : IsUngradedDGAlgebra dC) (hι : ∀ u, dC (ιC u) = 0)
     (M : Matrix Y Y' B) (c : C) :
     (blockTensor (R := R) ιC M c).map (ungradedTensorDifferential dB dC) =
@@ -190,10 +218,11 @@ private theorem map_blockTensor (hC : IsUngradedDGAlgebra dC) (hι : ∀ u, dC (
     blockTensor_eq, blockTensor_eq]
 
 variable (ιC) in
-/-- The extension of a family of coefficient matrices by the identity of `C`:
-`φ(a₁ ⊗ c₁, …, aₙ ⊗ cₙ)` from `y ⊗ u` to `y' ⊗ u'` is `φ(a₁, …, aₙ) y y' ⊗ ιC u * c₁ ⋯ cₙ * ιC u'`.
-For the operations of `P` these are the operations of `P ⊗ [I_C]`, and for the coefficients of a
-homomorphism `f` those of `f ⊗ [I_C]`. -/
+/-- The extension of a family of coefficient matrices by the identity of {lean}`C`:
+$`\varphi(a_1 \otimes c_1, \ldots, a_n \otimes c_n)` from $`y \otimes u` to $`y' \otimes u'` is
+$`\varphi(a_1, \ldots, a_n)(y, y') \otimes \iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`. For
+the operations of $`P` these are the operations of $`P \otimes [I_C]`, and for the coefficients of a
+homomorphism $`f` those of $`f \otimes [I_C]`. -/
 private noncomputable def rTensorFamily
     (φ : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (Matrix Y Y' B)) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin n => A ⊗[R] C)
@@ -223,8 +252,9 @@ private theorem rTensorFamily_entry_ext {W : Type*} [AddCommGroup W] [Module R W
     fun a c => by simpa using h a c
   simpa using congrArg (· x) this
 
-/-- The coefficients of the extension of a family from `y ⊗ u` lie in the summand of
-`ιB (idem y) ⊗ ιC u` on the left when those of the family from `y` lie in that of `ιB (idem y)`. -/
+/-- The coefficients of the extension of a family from $`y \otimes u` lie in the summand of
+$`\iota_B(\operatorname{idem}(y)) \otimes \iota_C(u)` on the left when those of the family from $`y`
+lie in that of $`\iota_B(\operatorname{idem}(y))`. -/
 private theorem idem_mul_rTensorFamily (hιι : ∀ u, ιC u * ιC u = ιC u) (idem : Y → S)
     (h : ∀ n a y y', ιB (idem y) * φ n a y y' = φ n a y y') (n : ℕ) (x : Fin n → A ⊗[R] C)
     (p : Y × U) (q : Y' × U) :
@@ -234,9 +264,9 @@ private theorem idem_mul_rTensorFamily (hιι : ∀ u, ιC u * ιC u = ιC u) (i
   simp only [rTensorFamily_tmul, blockTensor_apply, LinearMap.mulLeft_apply, LinearMap.id_apply,
     Algebra.TensorProduct.tmul_mul_tmul, h, ← mul_assoc, hιι]
 
-/-- The coefficients of the extension of a family to `y' ⊗ u'` lie in the summand of
-`ιB (idem y') ⊗ ιC u'` on the right when those of the family to `y'` lie in that of
-`ιB (idem y')`. -/
+/-- The coefficients of the extension of a family to $`y' \otimes u'` lie in the summand of
+$`\iota_B(\operatorname{idem}(y')) \otimes \iota_C(u')` on the right when those of the family to
+$`y'` lie in that of $`\iota_B(\operatorname{idem}(y'))`. -/
 private theorem rTensorFamily_mul_idem (hιι : ∀ u, ιC u * ιC u = ιC u) (idem : Y' → S)
     (h : ∀ n a y y', φ n a y y' * ιB (idem y') = φ n a y y') (n : ℕ) (x : Fin n → A ⊗[R] C)
     (p : Y × U) (q : Y' × U) :
@@ -246,13 +276,14 @@ private theorem rTensorFamily_mul_idem (hιι : ∀ u, ιC u * ιC u = ιC u) (i
   simp only [rTensorFamily_tmul, blockTensor_apply, LinearMap.mulRight_apply, LinearMap.id_apply,
     Algebra.TensorProduct.tmul_mul_tmul, h, mul_assoc, hιι]
 
-/-- The extension of a family vanishes in arity `n` when the family does. -/
+/-- The extension of a family vanishes in arity {lean}`n` when the family does. -/
 private theorem rTensorFamily_eq_zero {n : ℕ} (h : φ n = 0) : rTensorFamily ιC φ n = 0 := by
   rw [rTensorFamily, h, MultilinearMap.tensorMap_zero_left, LinearMap.compMultilinearMap_zero]
 
 variable {φ} in
 /-- The extension of a family vanishes from some arity on when the family does: the form of the
-boundedness hypotheses of box tensor products, with `p` the boundedness of the other factor. -/
+boundedness hypotheses of box tensor products, with {lean}`p` the boundedness of the other factor.
+-/
 private theorem or_exists_rTensorFamily_eq_zero {p : Prop}
     (h : p ∨ ∃ K, ∀ k, K ≤ k → φ k = 0) : p ∨ ∃ K, ∀ k, K ≤ k → rTensorFamily ιC φ k = 0 :=
   h.imp_right fun ⟨K, hK⟩ => ⟨K, fun k hk => rTensorFamily_eq_zero φ (hK k hk)⟩
@@ -265,7 +296,7 @@ private theorem rTensorFamily_add
     simp only [rTensorFamily_tmul, _root_.add_apply, map_add, LinearMap.add_apply]
 
 /-- The differential terms of the extension of a family on pure tensors: those of the family, and
-the Leibniz expansion of `dC (c₁ ⋯ cₙ)`. -/
+the Leibniz expansion of $`\operatorname{dC}(c_1 \cdots c_n)`. -/
 private theorem ungradedStasheffDiff_rTensorFamily_tmul (hC : IsUngradedDGAlgebra dC) (n : ℕ)
     (a : Fin n → A) (c : Fin n → C) :
     ungradedStasheffDiff (rTensorFamily ιC φ) (ungradedTensorDifferential dA dC) n
@@ -284,7 +315,7 @@ private theorem ungradedStasheffDiff_rTensorFamily_tmul (hC : IsUngradedDGAlgebr
 
 /-- The product terms of the extension of a family on pure tensors: contracting adjacent pure
 tensors multiplies adjacent entries of both factor tuples, and keeps the ordered product of the
-`C` entries. -/
+{lean}`C` entries. -/
 private theorem ungradedStasheffMul_rTensorFamily_tmul (n : ℕ) (a : Fin n → A) (c : Fin n → C) :
     ungradedStasheffMul (rTensorFamily ιC φ) n (fun i => a i ⊗ₜ[R] c i) =
       blockTensor ιC (ungradedStasheffMul φ n a) (List.ofFn c).prod := by
@@ -296,7 +327,7 @@ private theorem ungradedStasheffMul_rTensorFamily_tmul (n : ℕ) (a : Fin n → 
     rw [funext (Algebra.TensorProduct.contractNth_tmul (R := R) l.castSucc a c), rTensorFamily_tmul,
       List.prod_ofFn_contractNth]
 
-/-- The products of the extensions of two families along the splits of `n` inputs, on pure
+/-- The products of the extensions of two families along the splits of {lean}`n` inputs, on pure
 tensors: the extension of the products of the families. -/
 private theorem sum_rTensorFamily_mul_rTensorFamily_tmul [Fintype Y'] [Fintype U]
     (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1)
@@ -313,10 +344,12 @@ private theorem sum_rTensorFamily_mul_rTensorFamily_tmul [Fintype Y'] [Fintype U
   simp only [rTensorFamily_tmul, blockTensor_mul hιι hsum,
     List.prod_ofFn_mul_prod_ofFn (Nat.lt_succ_iff.mp k.isLt) c]
 
-/-- **Right idempotents of the extension of a family.** If a family is compatible with right
-idempotents `idemA` and `idemA'` and the idempotents of `C` are orthogonal, its extension by the
-identity of `C` is compatible with the right idempotents `(idemA y, u)` and `(idemA' y', u')` of
-the generators `y ⊗ u` and `y' ⊗ u'`, for the idempotents `ιA t ⊗ ιC u` of `A ⊗ C`. -/
+/-- *Right idempotents of the extension of a family.* If a family is compatible with right
+idempotents {lean}`idemA` and {lean}`idemA'` and the idempotents of {lean}`C` are orthogonal, its
+extension by the identity of {lean}`C` is compatible with the right idempotents
+$`(\operatorname{idemA}(y), u)` and $`(\operatorname{idemA}'(y'), u')` of the generators
+$`y \otimes u` and $`y' \otimes u'`, for the idempotents $`\iota_A(t) \otimes \iota_C(u)` of
+$`A \otimes C`. -/
 private theorem isRightIdemCompatibleFamily_rTensorFamily {T : Type*} {ιA : T → A}
     {idemA : Y → T} {idemA' : Y' → T} (hφ : IsRightIdemCompatibleFamily φ ιA idemA idemA')
     (hιι : ∀ u, ιC u * ιC u = ιC u) (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0) :
@@ -365,7 +398,7 @@ end Family
 
 variable [Fintype Y] (P : TypeDAStructure dA dB ιB Y)
 
-/-- The composite terms of `P ⊗ [I_C]` on pure tensors. -/
+/-- The composite terms of $`P \otimes [I_C]` on pure tensors. -/
 private theorem typeDAComp_rTensorFamily_tmul [Fintype U] (hιι : ∀ u, ιC u * ιC u = ιC u)
     (hsum : ∑ u, ιC u = 1) (n : ℕ) (a : Fin n → A) (c : Fin n → C) :
     typeDAComp (rTensorFamily ιC P.coeff) n (fun i => a i ⊗ₜ[R] c i) =
@@ -375,11 +408,11 @@ private theorem typeDAComp_rTensorFamily_tmul [Fintype U] (hιι : ∀ u, ιC u 
 
 variable [Fintype U]
 
-/-- **The structure relations of `P ⊗ [I_C]`.** On pure tensors the relation of length `n` is the
-relation of `P` placed in the blocks of `c₁ ⋯ cₙ`, plus twice the Leibniz expansion of
-`dC (c₁ ⋯ cₙ)`, once from the differential of the coefficients and once from the differential
-terms; it vanishes in characteristic two. Every term is multilinear in the inputs, so the
-relation holds on all inputs. -/
+/-- *The structure relations of $`P \otimes [I_C]`.* On pure tensors the relation of length
+{lean}`n` is the relation of {lean}`P` placed in the blocks of $`c_1 \cdots c_n`, plus twice the
+Leibniz expansion of $`\operatorname{dC}(c_1 \cdots c_n)`, once from the differential of the
+coefficients and once from the differential terms; it vanishes in characteristic two. Every term is
+multilinear in the inputs, so the relation holds on all inputs. -/
 private theorem rTensorFamily_stasheff [CharP R 2] (hC : IsUngradedDGAlgebra dC)
     (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) (n : ℕ)
     (x : Fin n → A ⊗[R] C) :
@@ -423,16 +456,18 @@ private theorem rTensorFamily_stasheff [CharP R 2] (hC : IsUngradedDGAlgebra dC)
 variable [CharP R 2]
 
 variable (ιC) in
-/-- **The extension `P ⊗ [I_C]` of a type `DA` bimodule by the identity of `C`.** For a type `DA`
-bimodule `^B P_A` and a differential algebra `(C, dC)` whose idempotents `ιC u` are cycles summing
-to `1`, over a ring of characteristic two, the type `DA` bimodule over `B ⊗ C` and `A ⊗ C` with
-the generators `y ⊗ u`, lying over the idempotents `ιB (idem y) ⊗ ιC u`, and the operations
+/-- *The extension $`P \otimes [I_C]` of a type $`DA` bimodule by the identity of {lean}`C`.* For a
+type $`DA` bimodule $`{}^B P_A` and a differential algebra {lean}`(C, dC)` whose idempotents
+$`\iota_C(u)` are cycles summing to $`1`, over a ring of characteristic two, the type $`DA` bimodule
+over $`B \otimes C` and $`A \otimes C` with the generators $`y \otimes u`, lying over the
+idempotents $`\iota_B(\operatorname{idem}(y)) \otimes \iota_C(u)`, and the operations
 
-`δ¹(y ⊗ u, a₁ ⊗ c₁, …, aₙ ⊗ cₙ) = ∑ (y', u'), δ¹(y, a₁, …, aₙ) ⊗ ιC u * c₁ ⋯ cₙ * ιC u'`
+$`\delta^1(y \otimes u, a_1 \otimes c_1, \ldots, a_n \otimes c_n) = \sum_{(y', u')} \delta^1(y, a_1, \ldots, a_n) \otimes \iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`
 
-(`TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`). This is the exterior tensor product of `P`
-with the identity bimodule of `C`; for `P` the identity bimodule of `A` it is the identity bimodule
-of `A ⊗ C` (`TauCeti.TypeDAStructure.rTensor_identity`). -/
+({forward}`TauCeti.TypeDAStructure.rTensor_coeff_tmul_apply`). This is the exterior tensor product
+of {lean}`P` with the identity bimodule of {lean}`C`; for {lean}`P` the identity bimodule of
+{lean}`A` it is the identity bimodule of $`A \otimes C`
+({forward}`TauCeti.TypeDAStructure.rTensor_identity`). -/
 noncomputable def rTensor (hC : IsUngradedDGAlgebra dC) (hι : ∀ u, dC (ιC u) = 0)
     (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) :
     TypeDAStructure (ungradedTensorDifferential dA dC) (ungradedTensorDifferential dB dC)
@@ -453,18 +488,19 @@ private theorem rTensor_coeff : (P.rTensor ιC hC hι hιι hsum).coeff = rTenso
 theorem rTensor_idem (p : Y × U) : (P.rTensor ιC hC hι hιι hsum).idem p = (P.idem p.1, p.2) :=
   (rfl)
 
-/-- **The operations of `P ⊗ [I_C]` on pure tensors**:
-`δ¹(y ⊗ u, a₁ ⊗ c₁, …, aₙ ⊗ cₙ)` has the coefficient `δ¹(y, a) y' ⊗ ιC u * c₁ ⋯ cₙ * ιC u'` at
-`y' ⊗ u'`. -/
+/-- *The operations of $`P \otimes [I_C]` on pure tensors*:
+$`\delta^1(y \otimes u, a_1 \otimes c_1, \ldots, a_n \otimes c_n)` has the coefficient
+$`\delta^1(y, a)(y') \otimes \iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')` at $`y' \otimes u'`.
+-/
 @[simp]
 theorem rTensor_coeff_tmul_apply (n : ℕ) (a : Fin n → A) (c : Fin n → C) (p q : Y × U) :
     (P.rTensor ιC hC hι hιι hsum).coeff n (fun i => a i ⊗ₜ[R] c i) p q =
       P.coeff n a p.1 q.1 ⊗ₜ[R] (ιC p.2 * (List.ofFn c).prod * ιC q.2) := by
   rw [rTensor_coeff, rTensorFamily_tmul, blockTensor_apply]
 
-/-- The block matrix of `P ⊗ [I_C]` on pure tensors `aᵢ ⊗ cᵢ`: its entry from `y ⊗ u` to `y' ⊗ u'`
-between the cut points `x ≤ x'` is the entry of the block matrix of `P`, tensored with
-`ιC u * c_{x+1} ⋯ c_{x'} * ιC u'`. -/
+/-- The block matrix of $`P \otimes [I_C]` on pure tensors $`a_i \otimes c_i`: its entry from
+$`y \otimes u` to $`y' \otimes u'` between the cut points $`x \le x'` is the entry of the block
+matrix of {lean}`P`, tensored with $`\iota_C(u) \cdot c_{x+1} \cdots c_{x'} \cdot \iota_C(u')`. -/
 theorem blockMatrix_rTensor_tmul_apply {n : ℕ} (a : Fin n → A) (c : Fin n → C)
     (x x' : Fin (n + 1)) (p p' : Y × U) :
     (P.rTensor ιC hC hι hιι hsum).blockMatrix (fun i => a i ⊗ₜ[R] c i) x x' p p' =
@@ -475,24 +511,25 @@ theorem blockMatrix_rTensor_tmul_apply {n : ℕ} (a : Fin n → A) (c : Fin n �
   · rw [blockMatrix_apply_of_lt _ _ (not_le.mp h), blockMatrix_apply_of_lt _ _ (not_le.mp h),
       Matrix.zero_apply, Matrix.zero_apply, TensorProduct.zero_tmul]
 
-/-- **The operation `δ¹₁` of `P ⊗ [I_C]`**: from `y ⊗ u` to `y' ⊗ u'` it is
-`δ¹₁(y) y' ⊗ ιC u * ιC u'`. -/
+/-- *The operation $`\delta^1_1` of $`P \otimes [I_C]`*: from $`y \otimes u` to $`y' \otimes u'` it
+is $`\delta^1_1(y)(y') \otimes \iota_C(u) \cdot \iota_C(u')`. -/
 theorem rTensor_coeff_zero_apply (a : Fin 0 → A ⊗[R] C) (p q : Y × U) :
     (P.rTensor ιC hC hι hιι hsum).coeff 0 a p q = P.coeff 0 0 p.1 q.1 ⊗ₜ[R] (ιC p.2 * ιC q.2) := by
   rw [Subsingleton.elim a fun i => (0 : Fin 0 → A) i ⊗ₜ[R] (0 : Fin 0 → C) i,
     rTensor_coeff_tmul_apply, List.ofFn_zero, List.prod_nil, mul_one]
 
-/-- The operations of `P ⊗ [I_C]` of arity `n` vanish when those of `P` do; in particular
-`P ⊗ [I_C]` can be boxed with every type `D` structure when the operations of `P` vanish from some
-arity on. -/
+/-- The operations of $`P \otimes [I_C]` of arity {lean}`n` vanish when those of {lean}`P` do; in
+particular $`P \otimes [I_C]` can be boxed with every type $`D` structure when the operations of
+{lean}`P` vanish from some arity on. -/
 theorem rTensor_coeff_eq_zero {n : ℕ} (h : P.coeff n = 0) :
     (P.rTensor ιC hC hι hιι hsum).coeff n = 0 := by
   rw [rTensor_coeff, rTensorFamily_eq_zero _ h]
 
 variable {P} in
-/-- **Right idempotents of `P ⊗ [I_C]`.** If `P` is compatible with right idempotents `idemA` and
-the idempotents of `C` are orthogonal, then `P ⊗ [I_C]` is compatible with the right idempotents
-`(idemA y, u)` of its generators `y ⊗ u`, for the idempotents `ιA t ⊗ ιC u` of `A ⊗ C`. -/
+/-- *Right idempotents of $`P \otimes [I_C]`.* If {lean}`P` is compatible with right idempotents
+{lean}`idemA` and the idempotents of {lean}`C` are orthogonal, then $`P \otimes [I_C]` is compatible
+with the right idempotents $`(\operatorname{idemA}(y), u)` of its generators $`y \otimes u`, for the
+idempotents $`\iota_A(t) \otimes \iota_C(u)` of $`A \otimes C`. -/
 theorem IsRightIdemCompatible.rTensor {T : Type*} {ιA : T → A} {idemA : Y → T}
     (hP : P.IsRightIdemCompatible ιA idemA) (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0) :
     (P.rTensor ιC hC hι hιι hsum).IsRightIdemCompatible
@@ -500,12 +537,14 @@ theorem IsRightIdemCompatible.rTensor {T : Type*} {ιA : T → A} {idemA : Y →
   isRightIdemCompatibleFamily_rTensorFamily P.coeff hP hιι hιo
 
 variable {P} in
-/-- **Strict unitality of `P ⊗ [I_C]`.** If `P` is strictly unital for right idempotents `idemA`
-and the idempotents of `C` are orthogonal, then `P ⊗ [I_C]` is strictly unital for the right
-idempotents `(idemA y, u)` of its generators `y ⊗ u` and the idempotents `ιA t ⊗ ιC v` of `A ⊗ C`.
-The operation `δ¹₂(y ⊗ u, ιA t ⊗ ιC v)` has the coefficient `δ¹₂(y, ιA t) y' ⊗ ιC u * ιC v * ιC u'`
-at `y' ⊗ u'`, and the operations with at least two inputs vanish when one input is
-`ιA t ⊗ ιC v`. -/
+/-- *Strict unitality of $`P \otimes [I_C]`.* If {lean}`P` is strictly unital for right idempotents
+{lean}`idemA` and the idempotents of {lean}`C` are orthogonal, then $`P \otimes [I_C]` is strictly
+unital for the right idempotents $`(\operatorname{idemA}(y), u)` of its generators $`y \otimes u`
+and the idempotents $`\iota_A(t) \otimes \iota_C(v)` of $`A \otimes C`. The operation
+$`\delta^1_2(y \otimes u, \iota_A(t) \otimes \iota_C(v))` has the coefficient
+$`\delta^1_2(y, \iota_A(t))(y') \otimes \iota_C(u) \cdot \iota_C(v) \cdot \iota_C(u')` at
+$`y' \otimes u'`, and the operations with at least two inputs vanish when one input is
+$`\iota_A(t) \otimes \iota_C(v)`. -/
 theorem IsStrictlyUnital.rTensor [DecidableEq Y] [DecidableEq U] {T : Type*} [DecidableEq T]
     {ιA : T → A} {idemA : Y → T} (hPu : P.IsStrictlyUnital ιA idemA)
     (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0) :
@@ -537,7 +576,7 @@ theorem IsStrictlyUnital.rTensor [DecidableEq Y] [DecidableEq U] {T : Type*} [De
 
 end RTensor
 
-/-! ### The box tensor product with a type `DD` structure -/
+/-! ### The box tensor product with a type $`DD` structure -/
 
 section BoxTensorTypeDD
 
@@ -545,8 +584,9 @@ variable [Fintype Y] [Fintype U] [DecidableEq U] [CharP R 2] {T : Type*} [Decida
   {ιA : T → A} {idemA : Y → T} (P : TypeDAStructure dA dB ιB Y) {X : Type*} [Fintype X]
   [DecidableEq X] (N : TypeDDStructure dA dC ιA ιC X)
 
-/-- The generators `(y ⊗ u) ⊗ x` of `(P ⊗ [I_C]) ⊠_I N` are the generators `y ⊗ x` with matching
-idempotents of `A`, the idempotent `u` of `C` being that of `x`. -/
+/-- The generators $`(y \otimes u) \otimes x` of $`(P \otimes [I_C]) \boxtimes_I N` are the
+generators $`y \otimes x` with matching idempotents of {lean}`A`, the idempotent $`u` of {lean}`C`
+being that of $`x`. -/
 def boxTensorTypeDDEquiv :
     {p : (Y × U) × X // (idemA p.1.1, p.1.2) = N.idem p.2} ≃
       {p : Y × X // idemA p.1 = (N.idem p.2).1} where
@@ -568,19 +608,21 @@ theorem coe_boxTensorTypeDDEquiv_symm_apply (p : {p : Y × X // idemA p.1 = (N.i
     ((boxTensorTypeDDEquiv N).symm p : (Y × U) × X) = ((p.val.1, (N.idem p.val.2).2), p.val.2) :=
   (rfl)
 
-/-- **The box tensor product `P ⊠ N` of a type `DA` bimodule with a type `DD` structure.** For a
-type `DA` bimodule `^B P_A` compatible with right idempotents `idemA`, and a type `DD` structure
-`N` over `A` and `C` (`TauCeti.TypeDDStructure`), with orthogonal idempotents on both sides and
-those of `C` cycles summing to `1`, over a ring of characteristic two: the type `DD` structure
-over `B` and `C` on the generators `y ⊗ x` with matching idempotents `idemA y = (idem x).1` of
-`A`. It is the box tensor product over the idempotents of `A ⊗ C`
-(`TauCeti.TypeDAStructure.boxTensorTypeD`) of the extension `P ⊗ [I_C]`
-(`TauCeti.TypeDAStructure.rTensor`) with `N`, as a type `D` structure over `A ⊗ C`; the generator
-`y ⊗ x` lies over the idempotent `ιB (idem y) ⊗ ιC (idem x).2`. It is defined when `N` is bounded
-or the operations of `P` vanish from some arity on. When `P` and `N` are the bimodules of bordered
-three-manifolds, the type `DD` bimodule of the manifold glued along a boundary component is
-homotopy equivalent to `P ⊠ N` by the pairing theorem of Lipshitz, Ozsváth and Thurston, which
-this file does not prove. -/
+/-- *The box tensor product $`P \boxtimes N` of a type $`DA` bimodule with a type $`DD` structure.*
+For a type $`DA` bimodule $`{}^B P_A` compatible with right idempotents {lean}`idemA`, and a type
+$`DD` structure {lean}`N` over {lean}`A` and {lean}`C` ({name}`TauCeti.TypeDDStructure`), with
+orthogonal idempotents on both sides and those of {lean}`C` cycles summing to $`1`, over a ring of
+characteristic two: the type $`DD` structure over {lean}`B` and {lean}`C` on the generators
+$`y \otimes x` with matching idempotents $`\operatorname{idemA}(y) = \operatorname{idem}(x)_1` of
+{lean}`A`. It is the box tensor product over the idempotents of $`A \otimes C`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeD`) of the extension $`P \otimes [I_C]`
+({name}`TauCeti.TypeDAStructure.rTensor`) with {lean}`N`, as a type $`D` structure over
+$`A \otimes C`; the generator $`y \otimes x` lies over the idempotent
+$`\iota_B(\operatorname{idem}(y)) \otimes \iota_C(\operatorname{idem}(x)_2)`. It is defined when
+{lean}`N` is bounded or the operations of {lean}`P` vanish from some arity on. When {lean}`P` and
+{lean}`N` are the bimodules of bordered three-manifolds, the type $`DD` bimodule of the manifold
+glued along a boundary component is homotopy equivalent to $`P \boxtimes N` by the pairing theorem
+of Lipshitz, Ozsváth and Thurston, which this file does not prove. -/
 noncomputable def boxTensorTypeDD (hP : P.IsRightIdemCompatible ιA idemA)
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hdB : IsUngradedDGAlgebra dB)
     (hC : IsUngradedDGAlgebra dC) (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u)
@@ -597,7 +639,8 @@ variable {hP : P.IsRightIdemCompatible ιA idemA} {hιA : ∀ s t, s ≠ t → �
   {hιι : ∀ u, ιC u * ιC u = ιC u} {hsum : ∑ u, ιC u = 1} {hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0}
   {h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0}
 
-/-- The generator `y ⊗ x` of `P ⊠ N` lies over the idempotent `ιB (idem y) ⊗ ιC (idem x).2`. -/
+/-- The generator $`y \otimes x` of $`P \boxtimes N` lies over the idempotent
+$`\iota_B(\operatorname{idem}(y)) \otimes \iota_C(\operatorname{idem}(x)_2)`. -/
 @[simp]
 theorem boxTensorTypeDD_idem (p : {p : Y × X // idemA p.1 = (N.idem p.2).1}) :
     (P.boxTensorTypeDD N hP hιA hdB hC hι hιι hsum hιo h).idem p =
@@ -606,8 +649,8 @@ theorem boxTensorTypeDD_idem (p : {p : Y × X // idemA p.1 = (N.idem p.2).1}) :
   -- The relabelling sends `y ⊗ x` back to `(y ⊗ (idem x).2) ⊗ x` by definition.
   rfl
 
-/-- **The coefficients of `P ⊠ N`** are those of the box tensor product of `P ⊗ [I_C]` with `N`,
-at the generators `(y ⊗ (idem x).2) ⊗ x`. -/
+/-- *The coefficients of $`P \boxtimes N`* are those of the box tensor product of $`P \otimes [I_C]`
+with {lean}`N`, at the generators $`(y \otimes \operatorname{idem}(x)_2) \otimes x`. -/
 @[simp]
 theorem boxTensorTypeDD_coeff (p q : {p : Y × X // idemA p.1 = (N.idem p.2).1}) :
     (P.boxTensorTypeDD N hP hιA hdB hC hι hιι hsum hιo h).coeff p q =
@@ -617,9 +660,9 @@ theorem boxTensorTypeDD_coeff (p q : {p : Y × X // idemA p.1 = (N.idem p.2).1})
   -- The relabelling sends `y ⊗ x` back to `(y ⊗ (idem x).2) ⊗ x` by definition.
   rfl
 
-/-- **Boundedness of `P ⊠ N`.** If the coefficients of `N` strictly increase a height on its
-generators and those of `δ¹₁` of `P` strictly increase a height on its generators, then the type
-`DD` structure `P ⊠ N` is bounded. -/
+/-- *Boundedness of $`P \boxtimes N`.* If the coefficients of {lean}`N` strictly increase a height
+on its generators and those of $`\delta^1_1` of {lean}`P` strictly increase a height on its
+generators, then the type $`DD` structure $`P \boxtimes N` is bounded. -/
 theorem isBounded_boxTensorTypeDD_of_lt [DecidableEq Y] (g : Y → ℕ)
     (hg : ∀ a y y', P.coeff 0 a y y' ≠ 0 → g y < g y') (k : X → ℕ)
     (hk : ∀ x x', N.coeff x x' ≠ 0 → k x < k x') :
@@ -637,7 +680,7 @@ theorem isBounded_boxTensorTypeDD_of_lt [DecidableEq Y] (g : Y → ℕ)
 
 end BoxTensorTypeDD
 
-/-! ### Homotopy invariance in the type `DD` structure -/
+/-! ### Homotopy invariance in the type $`DD` structure -/
 
 section Invariance
 
@@ -647,19 +690,21 @@ variable [Fintype Y] [Fintype U] [CharP R 2] {T : Type*}
   {X X' : Type*} [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
   (N : TypeDDStructure dA dC ιA ιC X) (N' : TypeDDStructure dA dC ιA ιC X')
 
-/-- The **morphism `P ⊠ F`** from `P ⊠ N` to `P ⊠ N'` induced by a matrix `F` from a type `DD`
-structure `N` to a type `DD` structure `N'` over `A` and `C`: the morphism `(P ⊗ [I_C]) ⊠_I F`
-(`TauCeti.TypeDAStructure.boxTensorMorphism`) of the box tensor products over the idempotents of
-`A ⊗ C`, on the generators `y ⊗ x` with `idemA y = (idem x).1`, relabelled as for
-`TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
+/-- The *morphism $`P \boxtimes F`* from $`P \boxtimes N` to $`P \boxtimes N'` induced by a matrix
+{lean}`F` from a type $`DD` structure {lean}`N` to a type $`DD` structure {lean}`N'` over {lean}`A`
+and {lean}`C`: the morphism $`(P \otimes [I_C]) \boxtimes_I F`
+({name}`TauCeti.TypeDAStructure.boxTensorMorphism`) of the box tensor products over the idempotents
+of $`A \otimes C`, on the generators $`y \otimes x` with
+$`\operatorname{idemA}(y) = \operatorname{idem}(x)_1`, relabelled as for
+{name}`TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
 noncomputable def boxTensorTypeDDMorphism (F : Matrix X X' (A ⊗[R] C)) :
     Matrix {p : Y × X // idemA p.1 = (N.idem p.2).1} {q : Y × X' // idemA q.1 = (N'.idem q.2).1}
       (B ⊗[R] C) :=
   Matrix.reindex (boxTensorTypeDDEquiv N) (boxTensorTypeDDEquiv N')
     ((P.rTensor ιC hC hι hιι hsum).boxTensorMorphism (fun p => (idemA p.1, p.2)) N N' F)
 
-/-- **The coefficients of `P ⊠ F`** are those of `(P ⊗ [I_C]) ⊠ F`, at the generators
-`(y ⊗ (idem x).2) ⊗ x`. -/
+/-- *The coefficients of $`P \boxtimes F`* are those of $`(P \otimes [I_C]) \boxtimes F`, at the
+generators $`(y \otimes \operatorname{idem}(x)_2) \otimes x`. -/
 @[simp]
 theorem boxTensorTypeDDMorphism_apply (F : Matrix X X' (A ⊗[R] C))
     (p : {p : Y × X // idemA p.1 = (N.idem p.2).1})
@@ -676,8 +721,9 @@ variable [DecidableEq U] [DecidableEq T] {idemA P N N' hC hι hιι hsum}
   {hP : P.IsRightIdemCompatible ιA idemA} {hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0}
   {hdB : IsUngradedDGAlgebra dB} {hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0}
 
-/-- `P ⊠ N` is the box tensor product over the idempotents of `A ⊗ C` of `P ⊗ [I_C]` with `N`,
-relabelled along `TauCeti.TypeDAStructure.boxTensorTypeDDEquiv`. -/
+/-- $`P \boxtimes N` is the box tensor product over the idempotents of $`A \otimes C` of
+$`P \otimes [I_C]` with {lean}`N`, relabelled along
+{name}`TauCeti.TypeDAStructure.boxTensorTypeDDEquiv`. -/
 theorem boxTensorTypeDD_eq_reindex (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) :
     P.boxTensorTypeDD N hP hιA hdB hC hι hιι hsum hιo h =
       ((P.rTensor ιC hC hι hιι hsum).boxTensorTypeD N (hP.rTensor hιo)
@@ -686,7 +732,7 @@ theorem boxTensorTypeDD_eq_reindex (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k �
         (boxTensorTypeDDEquiv N) :=
   (rfl)
 
-/-- **`P ⊠ F` is a morphism** from `P ⊠ N` to `P ⊠ N'`. -/
+/-- *$`P \boxtimes F` is a morphism* from $`P \boxtimes N` to $`P \boxtimes N'`. -/
 theorem boxTensorTypeDDMorphism_mem_morphisms
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (h' : N'.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (F : Matrix X X' (A ⊗[R] C)) :
@@ -697,8 +743,8 @@ theorem boxTensorTypeDDMorphism_mem_morphisms
     TypeDStructure.reindex_mem_morphisms_reindex_iff]
   exact (P.rTensor ιC hC hι hιι hsum).boxTensorMorphism_mem_morphisms _ _ _ _ _ F
 
-/-- **`P ⊠ id = id` for a strictly unital bimodule**: the morphism induced by the identity morphism
-of `N` is the identity morphism of `P ⊠ N`. -/
+/-- *$`P \boxtimes id = id` for a strictly unital bimodule*: the morphism induced by the identity
+morphism of {lean}`N` is the identity morphism of $`P \boxtimes N`. -/
 theorem IsStrictlyUnital.boxTensorTypeDDMorphism_idMorphism [DecidableEq Y]
     (hPu : P.IsStrictlyUnital ιA idemA) (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) :
     P.boxTensorTypeDDMorphism idemA hC hι hιι hsum N N N.idMorphism =
@@ -706,9 +752,10 @@ theorem IsStrictlyUnital.boxTensorTypeDDMorphism_idMorphism [DecidableEq Y]
   rw [boxTensorTypeDD_eq_reindex, TypeDStructure.idMorphism_reindex, boxTensorTypeDDMorphism,
     (hPu.rTensor hιo).boxTensorMorphism_idMorphism]
 
-/-- **`P ⊠ –` commutes with the differential of morphisms, for a bounded bimodule.** If the
-operations `δ¹_{k+1}` of `P` vanish for `k ≥ K`, then for every morphism `F` from `N` to `N'` the
-differential of `P ⊠ F` is `P ⊠ ∂F`. In particular `P ⊠ F` is a homomorphism when `F` is. -/
+/-- *$`P \boxtimes -` commutes with the differential of morphisms, for a bounded bimodule.* If the
+operations $`\delta^1_{k+1}` of {lean}`P` vanish for $`k \ge K`, then for every morphism {lean}`F`
+from {lean}`N` to {lean}`N'` the differential of $`P \boxtimes F` is $`P \boxtimes \partial F`. In
+particular $`P \boxtimes F` is a homomorphism when {lean}`F` is. -/
 theorem morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero {K : ℕ}
     (hPK : ∀ k, K ≤ k → P.coeff k = 0) {F : Matrix X X' (A ⊗[R] C)}
     (hF : F ∈ TypeDStructure.morphisms N N') :
@@ -724,10 +771,11 @@ theorem morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero {K : ℕ}
       (fun k hk => P.rTensor_coeff_eq_zero (hPK k hk)) hF,
     boxTensorTypeDDMorphism]
 
-/-- **`P ⊠ –` commutes with the differential of morphisms, for bounded type `DD` structures.** If
-heights on the generators of `N` and of `N'` strictly increase along their nonzero coefficients,
-then for every morphism `F` from `N` to `N'` the differential of `P ⊠ F` is `P ⊠ ∂F`, whatever the
-operations of `P`. -/
+/-- *$`P \boxtimes -` commutes with the differential of morphisms, for bounded type $`DD`
+structures.* If heights on the generators of {lean}`N` and of {lean}`N'` strictly increase along
+their nonzero coefficients, then for every morphism {lean}`F` from {lean}`N` to {lean}`N'` the
+differential of $`P \boxtimes F` is $`P \boxtimes \partial F`, whatever the operations of {lean}`P`.
+-/
 theorem morphismDifferential_boxTensorTypeDDMorphism_of_lt
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (h' : N'.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (g : X → ℕ)
@@ -746,7 +794,8 @@ theorem morphismDifferential_boxTensorTypeDDMorphism_of_lt
     boxTensorTypeDDMorphism]
 
 /-- The core of the homotopy invariance theorems: relabelling the homotopy invariance of the box
-tensor product `Q` of `P ⊗ [I_C]` with `N` over the idempotents of `A ⊗ C`. -/
+tensor product {lean}`Q` of $`P \otimes [I_C]` with {lean}`N` over the idempotents of
+$`A \otimes C`. -/
 private theorem exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_eq
     [DecidableEq Y] (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     {Q : TypeDStructure (ungradedTensorDifferential dB dC) (fun su : S × U => ιB su.1 ⊗ₜ[R] ιC su.2)
@@ -774,20 +823,22 @@ private theorem exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_i
     simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv, Matrix.submatrix_add,
       Pi.add_apply]
 
-/-- **Homotopy invariance of the box tensor product of a bounded type `DA` bimodule with a type
-`DD` structure, in the type `DD` structure.** Over a ring of characteristic two, let `P` be
-strictly unital and compatible with right idempotents `idemA`, the idempotents of `A` and of `C`
-orthogonal, those of `C` cycles summing to `1`, and the operations `δ¹_{k+1}` of `P` vanish for
-`k ≥ K`. Let `F` from `N` to `N'` and `G` from `N'` to `N` be homomorphisms of type `DD` structures,
-and `H` a morphism with `∂H = F * G + id`. Then `(P ⊠ F) * (P ⊠ G)` is homotopic to the identity
-of `P ⊠ N`:
+/-- *Homotopy invariance of the box tensor product of a bounded type $`DA` bimodule with a type
+$`DD` structure, in the type $`DD` structure.* Over a ring of characteristic two, let {lean}`P` be
+strictly unital and compatible with right idempotents {lean}`idemA`, the idempotents of {lean}`A`
+and of {lean}`C` orthogonal, those of {lean}`C` cycles summing to $`1`, and the operations
+$`\delta^1_{k+1}` of {lean}`P` vanish for $`k \ge K`. Let {lean}`F` from {lean}`N` to {lean}`N'` and
+{lean}`G` from {lean}`N'` to {lean}`N` be homomorphisms of type $`DD` structures, and {lean}`H` a
+morphism with $`\partial H = F \cdot G + id`. Then $`(P \boxtimes F) \cdot (P \boxtimes G)` is
+homotopic to the identity of $`P \boxtimes N`:
 
-`(P ⊠ F) * (P ⊠ G) + id = ∂L`
+$`(P \boxtimes F) \cdot (P \boxtimes G) + id = \partial L`
 
-for a morphism `L` from `P ⊠ N` to itself. Together with the same statement for `G * F`, and with
-`P ⊠ F` and `P ⊠ G` homomorphisms
-(`TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero`), a
-homotopy equivalence from `N` to `N'` induces one from `P ⊠ N` to `P ⊠ N'`. -/
+for a morphism $`L` from $`P \boxtimes N` to itself. Together with the same statement for
+$`G \cdot F`, and with $`P \boxtimes F` and $`P \boxtimes G` homomorphisms
+({name}`TauCeti.TypeDAStructure.morphismDifferential_boxTensorTypeDDMorphism_of_coeff_eq_zero`), a
+homotopy equivalence from {lean}`N` to {lean}`N'` induces one from $`P \boxtimes N` to
+$`P \boxtimes N'`. -/
 theorem exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_coeff_eq_zero
     [DecidableEq Y] (hPu : P.IsStrictlyUnital ιA idemA) {K : ℕ}
     (hPK : ∀ k, K ≤ k → P.coeff k = 0) {F : Matrix X X' (A ⊗[R] C)}
@@ -816,16 +867,17 @@ theorem exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphis
     (P'.boxTensorMorphism_mul_boxTensorMorphism_add_idMorphism_of_coeff_eq_zero (hPu.rTensor hιo)
       _ _ _ _ hPK' hF hF' hG hG' hH hH')
 
-/-- **Homotopy invariance of the box tensor product of a type `DA` bimodule with bounded type
-`DD` structures, in the type `DD` structure.** Over a ring of characteristic two, let `P` be
-strictly unital and compatible with right idempotents `idemA`, the idempotents of `A` and of `C`
-orthogonal, those of `C` cycles summing to `1`, and heights on the generators of `N` and of `N'`
-strictly increase along their nonzero coefficients. Let `F` from `N` to `N'` and `G` from `N'` to
-`N` be homomorphisms of type `DD` structures, and `H` a morphism with `∂H = F * G + id`. Then
+/-- *Homotopy invariance of the box tensor product of a type $`DA` bimodule with bounded type $`DD`
+structures, in the type $`DD` structure.* Over a ring of characteristic two, let {lean}`P` be
+strictly unital and compatible with right idempotents {lean}`idemA`, the idempotents of {lean}`A`
+and of {lean}`C` orthogonal, those of {lean}`C` cycles summing to $`1`, and heights on the
+generators of {lean}`N` and of {lean}`N'` strictly increase along their nonzero coefficients. Let
+{lean}`F` from {lean}`N` to {lean}`N'` and {lean}`G` from {lean}`N'` to {lean}`N` be homomorphisms
+of type $`DD` structures, and {lean}`H` a morphism with $`\partial H = F \cdot G + id`. Then
 
-`(P ⊠ F) * (P ⊠ G) + id = ∂L`
+$`(P \boxtimes F) \cdot (P \boxtimes G) + id = \partial L`
 
-for a morphism `L` from `P ⊠ N` to itself, whatever the operations of `P`. -/
+for a morphism $`L` from $`P \boxtimes N` to itself, whatever the operations of {lean}`P`. -/
 theorem exists_boxTensorTypeDDMorphism_mul_boxTensorTypeDDMorphism_add_idMorphism_of_lt
     [DecidableEq Y] (hPu : P.IsStrictlyUnital ιA idemA)
     (h : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) (g : X → ℕ)
@@ -863,10 +915,12 @@ section Identity
 
 variable [Fintype U] [CharP R 2] {T : Type*} [Fintype T] {ιA : T → A}
 
-/-- **`[I_A] ⊗ [I_C] = [I_{A ⊗ C}]`.** The extension of the identity bimodule of `A` by the identity
-of `C` is the identity bimodule of `A ⊗ C`, for its idempotents `ιA t ⊗ ιC u`: both have the
-generators `t ⊗ u`, and their single operation `δ¹₂` has the coefficient
-`ιA t * a * ιA t' ⊗ ιC u * c * ιC u'` from `t ⊗ u` to `t' ⊗ u'` at the input `a ⊗ c`. -/
+/-- *$`[I_A] \otimes [I_C] = [I_{A \otimes C}]`.* The extension of the identity bimodule of
+{lean}`A` by the identity of {lean}`C` is the identity bimodule of $`A \otimes C`, for its
+idempotents $`\iota_A(t) \otimes \iota_C(u)`: both have the generators $`t \otimes u`, and their
+single operation $`\delta^1_2` has the coefficient
+$`\iota_A(t) \cdot a \cdot \iota_A(t') \otimes \iota_C(u) \cdot c \cdot \iota_C(u')` from
+$`t \otimes u` to $`t' \otimes u'` at the input $`a \otimes c`. -/
 theorem rTensor_identity (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t) = 0)
     (hιAι : ∀ t, ιA t * ιA t = ιA t) (hsumA : ∑ t, ιA t = 1) (hC : IsUngradedDGAlgebra dC)
     (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) :
@@ -886,13 +940,14 @@ theorem rTensor_identity (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t
 
 variable [DecidableEq U] [DecidableEq T] {X : Type*} [Fintype X] [DecidableEq X]
 
-/-- **`[I] ⊠ N` is `N`.** For the identity bimodule `[I]` of `A`
-(`TauCeti.TypeDAStructure.identity`), whose idempotents are orthogonal cycles summing to `1`, and a
-type `DD` structure `N` over `A` and `C`, the generators of `[I] ⊠ N` are the pairs
-`(idem x).1 ⊗ x`, identified with the generators `x` of `N` by `p ↦ p.2`, and this identification
-carries the coefficients of `[I] ⊠ N` to those of `N`. It also carries the idempotents
-(`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`), so it is an isomorphism of type `DD`
-structures. -/
+/-- *$`[I] \boxtimes N` is {lean}`N`.* For the identity bimodule $`[I]` of {lean}`A`
+({name}`TauCeti.TypeDAStructure.identity`), whose idempotents are orthogonal cycles summing to $`1`,
+and a type $`DD` structure {lean}`N` over {lean}`A` and {lean}`C`, the generators of
+$`[I] \boxtimes N` are the pairs $`\operatorname{idem}(x)_1 \otimes x`, identified with the
+generators $`x` of {lean}`N` by $`p \mapsto p_2`, and this identification carries the coefficients
+of $`[I] \boxtimes N` to those of {lean}`N`. It also carries the idempotents
+({forward}`TauCeti.TypeDAStructure.boxTensorTypeDD_identity_idem`), so it is an isomorphism of type
+$`DD` structures. -/
 theorem boxTensorTypeDD_identity_coeff (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t) = 0)
     (hιAι : ∀ t, ιA t * ιA t = ιA t) (hsumA : ∑ t, ιA t = 1)
     (hιAo : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hC : IsUngradedDGAlgebra dC)
@@ -911,7 +966,9 @@ theorem boxTensorTypeDD_identity_coeff (hdA : IsUngradedDGAlgebra dA) (hιA : �
       (Algebra.TensorProduct.tmul_mul_tmul_eq_zero_of_ne hιAo hιo),
     ite_eq_left ⟨Prod.ext p.property rfl, Prod.ext q.property rfl⟩]
 
-/-- The idempotent of a generator `(idem x).1 ⊗ x` of `[I] ⊠ N` is the idempotent of `x`. -/
+/-- The idempotent of a generator $`\operatorname{idem}(x)_1 \otimes x` of $`[I] \boxtimes N` is the
+idempotent of $`x`.
+-/
 theorem boxTensorTypeDD_identity_idem (hdA : IsUngradedDGAlgebra dA) (hιA : ∀ t, dA (ιA t) = 0)
     (hιAι : ∀ t, ιA t * ιA t = ιA t) (hsumA : ∑ t, ιA t = 1)
     (hιAo : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hC : IsUngradedDGAlgebra dC)
@@ -936,12 +993,12 @@ variable [Fintype Y] [Fintype Y'] (P : TypeDAStructure dA dB ιB Y)
   (φ : (n : ℕ) → MultilinearMap (RingHom.id R) (fun _ : Fin n => A) (Matrix Y Y' B))
   [Fintype U] [CharP R 2]
 
-/-- **The differential of morphisms of an extended family.** On pure tensors the differential of
-morphisms of the extension of `φ`, from `P ⊗ [I_C]` to `P' ⊗ [I_C]`, is the differential of
-morphisms of `φ` placed in the blocks of `c₁ ⋯ cₙ`, plus twice the Leibniz expansion of
-`dC (c₁ ⋯ cₙ)`, once from the differential of the coefficients and once from the differential
-terms; it vanishes in characteristic two. Both sides are multilinear in the inputs, so they agree
-on all inputs. -/
+/-- *The differential of morphisms of an extended family.* On pure tensors the differential of
+morphisms of the extension of {lean}`φ`, from $`P \otimes [I_C]` to $`P' \otimes [I_C]`, is the
+differential of morphisms of {lean}`φ` placed in the blocks of $`c_1 \cdots c_n`, plus twice the
+Leibniz expansion of $`\operatorname{dC}(c_1 \cdots c_n)`, once from the differential of the
+coefficients and once from the differential terms; it vanishes in characteristic two. Both sides are
+multilinear in the inputs, so they agree on all inputs. -/
 private theorem morphismDifferential_rTensorFamily (hC : IsUngradedDGAlgebra dC)
     (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) (n : ℕ)
     (x : Fin n → A ⊗[R] C) :
@@ -984,13 +1041,13 @@ open TypeDAStructure (rTensorFamily rTensorFamily_tmul blockTensor_apply
 section RTensor
 
 variable (ιC) in
-/-- **The extension `f ⊗ [I_C]` of a homomorphism of type `DA` bimodules by the identity of `C`**,
-a homomorphism from `P ⊗ [I_C]` to `P' ⊗ [I_C]` (`TauCeti.TypeDAStructure.rTensor`) with the
-coefficients
+/-- *The extension $`f \otimes [I_C]` of a homomorphism of type $`DA` bimodules by the identity of
+{lean}`C`*, a homomorphism from $`P \otimes [I_C]` to $`P' \otimes [I_C]`
+({name}`TauCeti.TypeDAStructure.rTensor`) with the coefficients
 
-`(f ⊗ [I_C])¹(y ⊗ u, a₁ ⊗ c₁, …, aₙ ⊗ cₙ) = ∑ (y', u'), f¹(y, a₁, …, aₙ) ⊗ ιC u * c₁ ⋯ cₙ * ιC u'`
+$`(f \otimes [I_C])^1(y \otimes u, a_1 \otimes c_1, \ldots, a_n \otimes c_n) = \sum_{(y', u')} f^1(y, a_1, \ldots, a_n) \otimes \iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`
 
-(`TauCeti.TypeDAHom.rTensor_coeff_tmul_apply`). -/
+({forward}`TauCeti.TypeDAHom.rTensor_coeff_tmul_apply`). -/
 noncomputable def rTensor (f : TypeDAHom P P') (hC : IsUngradedDGAlgebra dC)
     (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) :
     TypeDAHom (P.rTensor ιC hC hι hιι hsum) (P'.rTensor ιC hC hι hιι hsum) where
@@ -1012,8 +1069,9 @@ private theorem rTensor_coeff (f : TypeDAHom P P') :
     (f.rTensor ιC hC hι hιι hsum).coeff = rTensorFamily ιC f.coeff :=
   (rfl)
 
-/-- **The coefficients of `f ⊗ [I_C]` on pure tensors**: from `y ⊗ u` to `y' ⊗ u'`, the
-coefficient of `f` from `y` to `y'` tensored with `ιC u * c₁ ⋯ cₙ * ιC u'`. -/
+/-- *The coefficients of $`f \otimes [I_C]` on pure tensors*: from $`y \otimes u` to
+$`y' \otimes u'`, the coefficient of {lean}`f` from $`y` to $`y'` tensored with
+$`\iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`. -/
 @[simp]
 theorem rTensor_coeff_tmul_apply (f : TypeDAHom P P') (n : ℕ) (a : Fin n → A) (c : Fin n → C)
     (p : Y × U) (q : Y' × U) :
@@ -1021,15 +1079,17 @@ theorem rTensor_coeff_tmul_apply (f : TypeDAHom P P') (n : ℕ) (a : Fin n → A
       f.coeff n a p.1 q.1 ⊗ₜ[R] (ιC p.2 * (List.ofFn c).prod * ιC q.2) := by
   rw [rTensor_coeff, rTensorFamily_tmul, blockTensor_apply]
 
-/-- The coefficients of `f ⊗ [I_C]` of arity `n` vanish when those of `f` do. -/
+/-- The coefficients of $`f \otimes [I_C]` of arity {lean}`n` vanish when those of {lean}`f` do. -/
 theorem rTensor_coeff_eq_zero {f : TypeDAHom P P'} {n : ℕ} (h : f.coeff n = 0) :
     (f.rTensor ιC hC hι hιι hsum).coeff n = 0 :=
   TypeDAStructure.rTensorFamily_eq_zero _ h
 
-/-- **Right idempotents of `f ⊗ [I_C]`.** If the coefficients of `f` are compatible with right
-idempotents `idemA` and `idemA'` and the idempotents of `C` are orthogonal, then those of
-`f ⊗ [I_C]` are compatible with the right idempotents `(idemA y, u)` and `(idemA' y', u')` of the
-generators `y ⊗ u` and `y' ⊗ u'`, for the idempotents `ιA t ⊗ ιC u` of `A ⊗ C`. -/
+/-- *Right idempotents of $`f \otimes [I_C]`.* If the coefficients of {lean}`f` are compatible with
+right idempotents {lean}`idemA` and {lean}`idemA'` and the idempotents of {lean}`C` are orthogonal,
+then those of $`f \otimes [I_C]` are compatible with the right idempotents
+$`(\operatorname{idemA}(y), u)` and $`(\operatorname{idemA}'(y'), u')` of the generators
+$`y \otimes u` and $`y' \otimes u'`, for the idempotents $`\iota_A(t) \otimes \iota_C(u)` of
+$`A \otimes C`. -/
 theorem isRightIdemCompatibleFamily_rTensor {T : Type*} {ιA : T → A} {idemA : Y → T}
     {idemA' : Y' → T} {f : TypeDAHom P P'}
     (hf : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA')
@@ -1039,8 +1099,8 @@ theorem isRightIdemCompatibleFamily_rTensor {T : Type*} {ιA : T → A} {idemA :
       (fun p => (idemA' p.1, p.2)) :=
   TypeDAStructure.isRightIdemCompatibleFamily_rTensorFamily f.coeff hf hιι hιo
 
-/-- **Extending by the identity of `C` respects composites**: `(g ∘ f) ⊗ [I_C]` is
-`(g ⊗ [I_C]) ∘ (f ⊗ [I_C])`. -/
+/-- *Extending by the identity of {lean}`C` respects composites*: $`(g \circ f) \otimes [I_C]` is
+$`(g \otimes [I_C]) \circ (f \otimes [I_C])`. -/
 theorem rTensor_comp (hdB : IsUngradedDGAlgebra dB) (g : TypeDAHom P' P'') (f : TypeDAHom P P') :
     (g.comp f hdB).rTensor ιC hC hι hιι hsum =
       (g.rTensor ιC hC hι hιι hsum).comp (f.rTensor ιC hC hι hιι hsum) (hdB.tensorProduct hC) := by
@@ -1049,8 +1109,8 @@ theorem rTensor_comp (hdB : IsUngradedDGAlgebra dB) (g : TypeDAHom P' P'') (f : 
   exact (TypeDAStructure.sum_rTensorFamily_mul_rTensorFamily_tmul f.coeff hιι hsum g.coeff n a
     c).symm
 
-/-- **Extending by the identity of `C` preserves identities**: `id ⊗ [I_C]` is the identity
-homomorphism of `P ⊗ [I_C]`, when the idempotents of `C` are orthogonal. -/
+/-- *Extending by the identity of {lean}`C` preserves identities*: $`id \otimes [I_C]` is the
+identity homomorphism of $`P \otimes [I_C]`, when the idempotents of {lean}`C` are orthogonal. -/
 theorem rTensor_id [DecidableEq Y] [DecidableEq U] (hιB : ∀ s, IsIdempotentElem (ιB s))
     (hdιB : ∀ s, dB (ιB s) = 0) (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0) :
     (id P hιB hdιB).rTensor ιC hC hι hιι hsum =
@@ -1076,9 +1136,10 @@ namespace Homotopy
 variable {f g : TypeDAHom P P'}
 
 variable (ιC) in
-/-- **The extension `H ⊗ [I_C]` of a homotopy** between homomorphisms `f` and `g` of type `DA`
-bimodules: a homotopy between `f ⊗ [I_C]` and `g ⊗ [I_C]` (`TauCeti.TypeDAHom.rTensor`), with
-the coefficients of `H` placed in the idempotent blocks of the products of the `C` inputs. -/
+/-- *The extension $`H \otimes [I_C]` of a homotopy* between homomorphisms {lean}`f` and {lean}`g`
+of type $`DA` bimodules: a homotopy between $`f \otimes [I_C]` and $`g \otimes [I_C]`
+({name}`TauCeti.TypeDAHom.rTensor`), with the coefficients of {lean}`H` placed in the idempotent
+blocks of the products of the {lean}`C` inputs. -/
 noncomputable def rTensor (H : f.Homotopy g) (hC : IsUngradedDGAlgebra dC)
     (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u) (hsum : ∑ u, ιC u = 1) :
     (f.rTensor ιC hC hι hιι hsum).Homotopy (g.rTensor ιC hC hι hιι hsum) where
@@ -1102,8 +1163,9 @@ private theorem rTensor_coeff (H : f.Homotopy g) :
     (H.rTensor ιC hC hι hιι hsum).coeff = rTensorFamily ιC H.coeff :=
   (rfl)
 
-/-- **The coefficients of `H ⊗ [I_C]` on pure tensors**: from `y ⊗ u` to `y' ⊗ u'`, the
-coefficient of `H` from `y` to `y'` tensored with `ιC u * c₁ ⋯ cₙ * ιC u'`. -/
+/-- *The coefficients of $`H \otimes [I_C]` on pure tensors*: from $`y \otimes u` to
+$`y' \otimes u'`, the coefficient of {lean}`H` from $`y` to $`y'` tensored with
+$`\iota_C(u) \cdot c_1 \cdots c_n \cdot \iota_C(u')`. -/
 @[simp]
 theorem rTensor_coeff_tmul_apply (H : f.Homotopy g) (n : ℕ) (a : Fin n → A) (c : Fin n → C)
     (p : Y × U) (q : Y' × U) :
@@ -1111,14 +1173,15 @@ theorem rTensor_coeff_tmul_apply (H : f.Homotopy g) (n : ℕ) (a : Fin n → A) 
       H.coeff n a p.1 q.1 ⊗ₜ[R] (ιC p.2 * (List.ofFn c).prod * ιC q.2) := by
   rw [rTensor_coeff, rTensorFamily_tmul, blockTensor_apply]
 
-/-- The coefficients of `H ⊗ [I_C]` of arity `n` vanish when those of `H` do. -/
+/-- The coefficients of $`H \otimes [I_C]` of arity {lean}`n` vanish when those of {lean}`H` do. -/
 theorem rTensor_coeff_eq_zero {H : f.Homotopy g} {n : ℕ} (h : H.coeff n = 0) :
     (H.rTensor ιC hC hι hιι hsum).coeff n = 0 :=
   TypeDAStructure.rTensorFamily_eq_zero _ h
 
-/-- **Right idempotents of `H ⊗ [I_C]`.** If the coefficients of `H` are compatible with right
-idempotents `idemA` and `idemA'` and the idempotents of `C` are orthogonal, then those of
-`H ⊗ [I_C]` are compatible with the right idempotents `(idemA y, u)` and `(idemA' y', u')`. -/
+/-- *Right idempotents of $`H \otimes [I_C]`.* If the coefficients of {lean}`H` are compatible with
+right idempotents {lean}`idemA` and {lean}`idemA'` and the idempotents of {lean}`C` are orthogonal,
+then those of $`H \otimes [I_C]` are compatible with the right idempotents
+$`(\operatorname{idemA}(y), u)` and $`(\operatorname{idemA}'(y'), u')`. -/
 theorem isRightIdemCompatibleFamily_rTensor {T : Type*} {ιA : T → A} {idemA : Y → T}
     {idemA' : Y' → T} {H : f.Homotopy g} (hH : IsRightIdemCompatibleFamily H.coeff ιA idemA idemA')
     (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0) :
@@ -1129,7 +1192,7 @@ theorem isRightIdemCompatibleFamily_rTensor {T : Type*} {ιA : T → A} {idemA :
 
 end Homotopy
 
-/-! ### Homotopy invariance of `P ⊠ N` in the type `DA` bimodule -/
+/-! ### Homotopy invariance of $`P \boxtimes N` in the type $`DA` bimodule -/
 
 section BoxTensorTypeDD
 
@@ -1138,11 +1201,14 @@ variable {T : Type*} {ιA : T → A} {X : Type*} [Fintype X] [DecidableEq X]
   (hC : IsUngradedDGAlgebra dC) (hι : ∀ u, dC (ιC u) = 0) (hιι : ∀ u, ιC u * ιC u = ιC u)
   (hsum : ∑ u, ιC u = 1)
 
-/-- The **morphism `f ⊠ N`** from `P ⊠ N` to `P' ⊠ N` (`TauCeti.TypeDAStructure.boxTensorTypeDD`)
-induced by a homomorphism `f : P → P'` of type `DA` bimodules: the morphism `(f ⊗ [I_C]) ⊠_I N`
-(`TauCeti.TypeDAHom.boxTensorMorphism`) of the box tensor products over the idempotents of
-`A ⊗ C`, on the generators `y ⊗ x` with `idemA y = (idem x).1` and `y' ⊗ x'` with
-`idemA' y' = (idem x').1`, relabelled as for `TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
+/-- The *morphism $`f \boxtimes N`* from $`P \boxtimes N` to $`P' \boxtimes N`
+({name}`TauCeti.TypeDAStructure.boxTensorTypeDD`) induced by a homomorphism $`f : P \to P'` of type
+$`DA` bimodules: the morphism $`(f \otimes [I_C]) \boxtimes_I N`
+({name}`TauCeti.TypeDAHom.boxTensorMorphism`) of the box tensor products over the idempotents of
+$`A \otimes C`, on the generators $`y \otimes x` with
+$`\operatorname{idemA}(y) = \operatorname{idem}(x)_1` and $`y' \otimes x'` with
+$`\operatorname{idemA}'(y') = \operatorname{idem}(x')_1`, relabelled as for
+{name}`TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
 noncomputable def boxTensorTypeDDMorphism (f : TypeDAHom P P') :
     Matrix {p : Y × X // idemA p.1 = (N.idem p.2).1} {q : Y' × X // idemA' q.1 = (N.idem q.2).1}
       (B ⊗[R] C) :=
@@ -1150,8 +1216,8 @@ noncomputable def boxTensorTypeDDMorphism (f : TypeDAHom P P') :
     ((f.rTensor ιC hC hι hιι hsum).boxTensorMorphism N (fun p => (idemA p.1, p.2))
       (fun p => (idemA' p.1, p.2)))
 
-/-- **The coefficients of `f ⊠ N`** are those of `(f ⊗ [I_C]) ⊠ N`, at the generators
-`(y ⊗ (idem x).2) ⊗ x`. -/
+/-- *The coefficients of $`f \boxtimes N`* are those of $`(f \otimes [I_C]) \boxtimes N`, at the
+generators $`(y \otimes \operatorname{idem}(x)_2) \otimes x`. -/
 @[simp]
 theorem boxTensorTypeDDMorphism_apply (f : TypeDAHom P P')
     (p : {p : Y × X // idemA p.1 = (N.idem p.2).1})
@@ -1164,10 +1230,10 @@ theorem boxTensorTypeDDMorphism_apply (f : TypeDAHom P P')
   -- The relabelling sends `y ⊗ x` back to `(y ⊗ (idem x).2) ⊗ x` by definition.
   rfl
 
-/-- The **morphism `H ⊠ N`** from `P ⊠ N` to `P' ⊠ N` induced by a homotopy `H` between
-homomorphisms of type `DA` bimodules: the morphism `(H ⊗ [I_C]) ⊠_I N`
-(`TauCeti.TypeDAHom.Homotopy.boxTensorMorphism`), relabelled as for
-`TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
+/-- The *morphism $`H \boxtimes N`* from $`P \boxtimes N` to $`P' \boxtimes N` induced by a homotopy
+{lean}`H` between homomorphisms of type $`DA` bimodules: the morphism
+$`(H \otimes [I_C]) \boxtimes_I N` ({name}`TauCeti.TypeDAHom.Homotopy.boxTensorMorphism`),
+relabelled as for {name}`TauCeti.TypeDAStructure.boxTensorTypeDD`. -/
 noncomputable def Homotopy.boxTensorTypeDDMorphism {f g : TypeDAHom P P'} (H : f.Homotopy g) :
     Matrix {p : Y × X // idemA p.1 = (N.idem p.2).1} {q : Y' × X // idemA' q.1 = (N.idem q.2).1}
       (B ⊗[R] C) :=
@@ -1175,8 +1241,8 @@ noncomputable def Homotopy.boxTensorTypeDDMorphism {f g : TypeDAHom P P'} (H : f
     ((H.rTensor ιC hC hι hιι hsum).boxTensorMorphism N (fun p => (idemA p.1, p.2))
       (fun p => (idemA' p.1, p.2)))
 
-/-- **The coefficients of `H ⊠ N`** are those of `(H ⊗ [I_C]) ⊠ N`, at the generators
-`(y ⊗ (idem x).2) ⊗ x`. -/
+/-- *The coefficients of $`H \boxtimes N`* are those of $`(H \otimes [I_C]) \boxtimes N`, at the
+generators $`(y \otimes \operatorname{idem}(x)_2) \otimes x`. -/
 @[simp]
 theorem Homotopy.boxTensorTypeDDMorphism_apply {f g : TypeDAHom P P'} (H : f.Homotopy g)
     (p : {p : Y × X // idemA p.1 = (N.idem p.2).1})
@@ -1194,7 +1260,7 @@ variable [DecidableEq U] [DecidableEq T] {N idemA idemA' hC hι hιι hsum} {ide
   {hP' : P'.IsRightIdemCompatible ιA idemA'} {hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0}
   {hdB : IsUngradedDGAlgebra dB} {hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0}
 
-/-- **`f ⊠ N` is a morphism** from `P ⊠ N` to `P' ⊠ N`. -/
+/-- *$`f \boxtimes N` is a morphism* from $`P \boxtimes N` to $`P' \boxtimes N`. -/
 theorem boxTensorTypeDDMorphism_mem_morphisms (f : TypeDAHom P P')
     (hNP : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (hNP' : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P'.coeff k = 0) :
@@ -1205,7 +1271,7 @@ theorem boxTensorTypeDDMorphism_mem_morphisms (f : TypeDAHom P P')
     boxTensorTypeDDMorphism, TypeDStructure.reindex_mem_morphisms_reindex_iff]
   exact (f.rTensor ιC hC hι hιι hsum).boxTensorMorphism_mem_morphisms N _ _ _ _ _ _
 
-/-- **`H ⊠ N` is a morphism** from `P ⊠ N` to `P' ⊠ N`. -/
+/-- *$`H \boxtimes N` is a morphism* from $`P \boxtimes N` to $`P' \boxtimes N`. -/
 theorem Homotopy.boxTensorTypeDDMorphism_mem_morphisms {f g : TypeDAHom P P'} (H : f.Homotopy g)
     (hNP : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
     (hNP' : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P'.coeff k = 0) :
@@ -1216,10 +1282,11 @@ theorem Homotopy.boxTensorTypeDDMorphism_mem_morphisms {f g : TypeDAHom P P'} (H
     Homotopy.boxTensorTypeDDMorphism, TypeDStructure.reindex_mem_morphisms_reindex_iff]
   exact (H.rTensor ιC hC hι hιι hsum).boxTensorMorphism_mem_morphisms N _ _ _ _ _ _
 
-/-- **A compatible homomorphism of type `DA` bimodules induces a homomorphism of type `DD`
-structures.** If the coefficients of `f : P → P'` are compatible with right idempotents `idemA`
-and `idemA'`, and `N` is bounded or the coefficients of `P`, `P'` and `f` vanish from some arity
-on, then `f ⊠ N` is a cycle of the differential of morphisms from `P ⊠ N` to `P' ⊠ N`. -/
+/-- *A compatible homomorphism of type $`DA` bimodules induces a homomorphism of type $`DD`
+structures.* If the coefficients of $`f : P \to P'` are compatible with right idempotents
+{lean}`idemA` and {lean}`idemA'`, and {lean}`N` is bounded or the coefficients of {lean}`P`,
+{lean}`P'` and {lean}`f` vanish from some arity on, then $`f \boxtimes N` is a cycle of the
+differential of morphisms from $`P \boxtimes N` to $`P' \boxtimes N`. -/
 theorem morphismDifferential_boxTensorTypeDDMorphism_eq_zero (f : TypeDAHom P P')
     (hf : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA')
     (hNP : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0)
@@ -1236,10 +1303,10 @@ theorem morphismDifferential_boxTensorTypeDDMorphism_eq_zero (f : TypeDAHom P P'
   simp only [Matrix.reindex_apply, Matrix.submatrix_zero, Pi.zero_apply]
 
 omit [DecidableEq U] in
-/-- **`(g ∘ f) ⊠ N` is a product.** If the coefficients of `f` are compatible with right
-idempotents `idemA` and `idemA'`, the idempotents of `A` and of `C` are orthogonal, and `N` is
-bounded or the coefficients of `f` and `g` vanish from some arity on, then
-`(g ∘ f) ⊠ N = (f ⊠ N) * (g ⊠ N)`. -/
+/-- *$`(g \circ f) \boxtimes N` is a product.* If the coefficients of {lean}`f` are compatible with
+right idempotents {lean}`idemA` and {lean}`idemA'`, the idempotents of {lean}`A` and of {lean}`C`
+are orthogonal, and {lean}`N` is bounded or the coefficients of {lean}`f` and {lean}`g` vanish from
+some arity on, then $`(g \circ f) \boxtimes N = (f \boxtimes N) \cdot (g \boxtimes N)`. -/
 theorem boxTensorTypeDDMorphism_comp (g : TypeDAHom P' P'') (f : TypeDAHom P P')
     (hf : IsRightIdemCompatibleFamily f.coeff ιA idemA idemA')
     (hιA : ∀ s t, s ≠ t → ιA s * ιA t = 0) (hιo : ∀ u v, u ≠ v → ιC u * ιC v = 0)
@@ -1256,8 +1323,8 @@ theorem boxTensorTypeDDMorphism_comp (g : TypeDAHom P' P'') (f : TypeDAHom P P')
       (or_exists_rTensorFamily_eq_zero hNf) (or_exists_rTensorFamily_eq_zero hNg)]
   simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
 
-/-- **`id ⊠ N = id`**: the morphism induced by the identity homomorphism of `P` is the identity
-morphism of `P ⊠ N`. -/
+/-- *$`id \boxtimes N = id`*: the morphism induced by the identity homomorphism of {lean}`P` is the
+identity morphism of $`P \boxtimes N`. -/
 theorem boxTensorTypeDDMorphism_id [DecidableEq Y] (hιB : ∀ s, IsIdempotentElem (ιB s))
     (hdιB : ∀ s, dB (ιB s) = 0) (hNP : N.IsBounded ∨ ∃ K, ∀ k, K ≤ k → P.coeff k = 0) :
     (id P hιB hdιB).boxTensorTypeDDMorphism N idemA idemA hC hι hιι hsum =
@@ -1265,15 +1332,16 @@ theorem boxTensorTypeDDMorphism_id [DecidableEq Y] (hιB : ∀ s, IsIdempotentEl
   rw [boxTensorTypeDDMorphism, rTensor_id hιB hdιB hιo, boxTensorMorphism_id,
     TypeDAStructure.boxTensorTypeDD_eq_reindex, TypeDStructure.idMorphism_reindex]
 
-/-- **A compatible homotopy of type `DA` bimodules induces a homotopy of type `DD` structures.**
-If `H` is a homotopy between homomorphisms `f` and `g` from `P` to `P'` whose coefficients are
-compatible with right idempotents `idemA` and `idemA'`, the idempotents `ιB s` of `B` are
-idempotent cycles, and `N` is bounded or the coefficients of `P`, `P'`, `f`, `g` and `H` vanish
-from some arity on, then
+/-- *A compatible homotopy of type $`DA` bimodules induces a homotopy of type $`DD` structures.* If
+{lean}`H` is a homotopy between homomorphisms {lean}`f` and {lean}`g` from {lean}`P` to {lean}`P'`
+whose coefficients are compatible with right idempotents {lean}`idemA` and {lean}`idemA'`, the
+idempotents $`\iota_B(s)` of {lean}`B` are idempotent cycles, and {lean}`N` is bounded or the
+coefficients of {lean}`P`, {lean}`P'`, {lean}`f`, {lean}`g` and {lean}`H` vanish from some arity on,
+then
 
-`∂(H ⊠ N) = f ⊠ N + g ⊠ N`
+$`\partial(H \boxtimes N) = f \boxtimes N + g \boxtimes N`
 
-for the differential of morphisms from `P ⊠ N` to `P' ⊠ N`. -/
+for the differential of morphisms from $`P \boxtimes N` to $`P' \boxtimes N`. -/
 theorem Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_add
     (hιB : ∀ s, IsIdempotentElem (ιB s)) (hdιB : ∀ s, dB (ιB s) = 0) {f g : TypeDAHom P P'}
     (H : f.Homotopy g) (hH : IsRightIdemCompatibleFamily H.coeff ιA idemA idemA')
@@ -1298,23 +1366,24 @@ theorem Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_add
     TypeDAHom.boxTensorTypeDDMorphism, TypeDAHom.boxTensorTypeDDMorphism]
   simp only [Matrix.reindex_apply, Matrix.submatrix_add, Pi.add_apply]
 
-/-- **Homotopy invariance of the box tensor product of a type `DA` bimodule with a type `DD`
-structure, in the type `DA` bimodule.** Over a ring of characteristic two, let `f : P → P'` and
-`g : P' → P` be homomorphisms of type `DA` bimodules and `H` a homotopy between `g ∘ f` and the
-identity of `P`, with idempotents `ιB s` of `B` that are idempotent cycles of `dB`. Suppose that
-the idempotents of `A` and of `C` are orthogonal and those of `C` are cycles summing to `1`, that
-`P` is compatible with right idempotents `idemA`, that the coefficients of `f` and of `H` are
-compatible with right idempotents (from `idemA` to `idemA'`, and from `idemA` to itself), and that
-the type `DD` structure `N` is bounded or the coefficients of `P`, `f`, `g` and `H` vanish from
-some arity on. Then `H ⊠ N` is a homotopy between `(f ⊠ N) * (g ⊠ N)` and the identity of
-`P ⊠ N`:
+/-- *Homotopy invariance of the box tensor product of a type $`DA` bimodule with a type $`DD`
+structure, in the type $`DA` bimodule.* Over a ring of characteristic two, let $`f : P \to P'` and
+$`g : P' \to P` be homomorphisms of type $`DA` bimodules and {lean}`H` a homotopy between
+$`g \circ f` and the identity of {lean}`P`, with idempotents $`\iota_B(s)` of {lean}`B` that are
+idempotent cycles of {lean}`dB`. Suppose that the idempotents of {lean}`A` and of {lean}`C` are
+orthogonal and those of {lean}`C` are cycles summing to $`1`, that {lean}`P` is compatible with
+right idempotents {lean}`idemA`, that the coefficients of {lean}`f` and of {lean}`H` are compatible
+with right idempotents (from {lean}`idemA` to {lean}`idemA'`, and from {lean}`idemA` to itself), and
+that the type $`DD` structure {lean}`N` is bounded or the coefficients of {lean}`P`, {lean}`f`,
+{lean}`g` and {lean}`H` vanish from some arity on. Then $`H \boxtimes N` is a homotopy between
+$`(f \boxtimes N) \cdot (g \boxtimes N)` and the identity of $`P \boxtimes N`:
 
-`∂(H ⊠ N) = (f ⊠ N) * (g ⊠ N) + id`.
+$`\partial(H \boxtimes N) = (f \boxtimes N) \cdot (g \boxtimes N) + id`.
 
-Applied also with the roles of `P` and `P'` exchanged, a homotopy equivalence from `P` to `P'`
-whose maps and homotopies are compatible with right idempotents induces a homotopy equivalence of
-type `DD` structures from `P ⊠ N` to `P' ⊠ N`
-(`TauCeti.TypeDAHom.morphismDifferential_boxTensorTypeDDMorphism_eq_zero`). -/
+Applied also with the roles of {lean}`P` and {lean}`P'` exchanged, a homotopy equivalence from
+{lean}`P` to {lean}`P'` whose maps and homotopies are compatible with right idempotents induces a
+homotopy equivalence of type $`DD` structures from $`P \boxtimes N` to $`P' \boxtimes N`
+({name}`TauCeti.TypeDAHom.morphismDifferential_boxTensorTypeDDMorphism_eq_zero`). -/
 theorem Homotopy.morphismDifferential_boxTensorTypeDDMorphism_eq_mul_add_idMorphism
     [DecidableEq Y] (hιB : ∀ s, IsIdempotentElem (ιB s)) (hdιB : ∀ s, dB (ιB s) = 0)
     {f : TypeDAHom P P'} {g : TypeDAHom P' P} (H : (g.comp f hdB).Homotopy (id P hιB hdιB))

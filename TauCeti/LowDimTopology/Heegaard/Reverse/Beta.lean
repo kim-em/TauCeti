@@ -8,79 +8,91 @@ module
 public import TauCeti.LowDimTopology.Heegaard.Nice
 public import TauCeti.LowDimTopology.Heegaard.RelativeGrading
 public import TauCeti.LowDimTopology.Heegaard.StrongAdmissibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reversing the orientations of the `β`-curves
+# Reversing the orientations of the $`\beta`-curves
 
-The incidence data `TauCeti.HeegaardRegionSystem` of a pointed Heegaard diagram records an
-orientation of every attaching curve: the intersection points along a curve follow each other in
-the order of `alphaNext` or `betaNext`, and the arcs between them have a region on their left and
-one on their right. These orientations are auxiliary choices, not part of the diagram. This file
-reverses the orientations of all the `β`-curves (`TauCeti.HeegaardRegionSystem.reverseBeta`): the
-successor along a `β`-curve becomes the predecessor, `betaNext.symm`. The arc starting at `p` in the
-reversed diagram is the arc of the original diagram ending at `p`, the one starting at
-`betaNext.symm p`, traversed backwards, so its left and right sides are exchanged:
+The incidence data {name}`TauCeti.HeegaardRegionSystem` of a pointed Heegaard diagram records an
+orientation of every attaching curve: the intersection points along a curve follow each other in the
+order of {forward_lean (ns := TauCeti.HeegaardRegionSystem.IsCrossingCompatible)}`alphaNext` or
+{forward_lean (ns := TauCeti.HeegaardRegionSystem.IsCrossingCompatible)}`betaNext`, and the arcs
+between them have a region on their left and one on their right. These orientations are auxiliary
+choices, not part of the diagram. This file reverses the orientations of all the $`\beta`-curves
+({forward}`TauCeti.HeegaardRegionSystem.reverseBeta`): the successor along a $`\beta`-curve becomes
+the predecessor, $`\operatorname{betaNext}^{-1}`. The arc starting at $`p` in the reversed diagram
+is the arc of the original diagram ending at $`p`, the one starting at
+$`\operatorname{betaNext}^{-1}(p)`, traversed backwards, so its left and right sides are exchanged:
 
-* the region to the left of the arc starting at `p` is `betaRight (betaNext.symm p)`;
-* the region to the right of the arc starting at `p` is `betaLeft (betaNext.symm p)`.
+* the region to the left of the arc starting at $`p` is
+  $`\operatorname{betaRight}(\operatorname{betaNext}^{-1}(p))`;
+* the region to the right of the arc starting at $`p` is
+  $`\operatorname{betaLeft}(\operatorname{betaNext}^{-1}(p))`.
 
-The `α`-curves, the regions and the basepoints are unchanged. The four region labels at each
+The $`\alpha`-curves, the regions and the basepoints are unchanged. The four region labels at each
 crossing stay compatible, with the two local orientations of the crossing exchanged
-(`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.reverse_right`), and reversing twice gives back
-the original diagram (`TauCeti.HeegaardRegionSystem.reverseBeta_reverseBeta`).
+({forward}`TauCeti.HeegaardRegionSystem.IsCrossingCompatible.reverse_right`), and reversing twice
+gives back the original diagram ({forward}`TauCeti.HeegaardRegionSystem.reverseBeta_reverseBeta`).
 
 Nothing of the theory of domains depends on these orientations:
 
 * the generators are the same, as the labels of the intersection points by their curves are
-  unchanged (`TauCeti.HeegaardRegionSystem.reverseBetaGeneratorEquiv`);
-* the `β`-part of the boundary of a domain changes sign and moves to the reversed arcs, and the
-  boundary of a `1`-chain is taken along the reversed arcs, so the corner condition
-  `∂(∂D ∩ β) = x - y` is unchanged
-  (`TauCeti.HeegaardRegionSystem.betaArcBoundary_reverseBeta_betaBoundary`); hence so are the
-  domains connecting two generators (`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseBeta`) and
-  the periodic domains (`TauCeti.HeegaardRegionSystem.periodicDomains_reverseBeta`);
-* the corners at a crossing are read along the `α`-curves, so the point measures, the Euler
+  unchanged ({forward}`TauCeti.HeegaardRegionSystem.reverseBetaGeneratorEquiv`);
+* the $`\beta`-part of the boundary of a domain changes sign and moves to the reversed arcs, and the
+  boundary of a $`1`-chain is taken along the reversed arcs, so the corner condition
+  $`\partial(\partial D \cap \beta) = x - y` is unchanged
+  ({forward}`TauCeti.HeegaardRegionSystem.betaArcBoundary_reverseBeta_betaBoundary`); hence so are
+  the domains connecting two generators
+  ({forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseBeta`) and the periodic domains
+  ({forward}`TauCeti.HeegaardRegionSystem.periodicDomains_reverseBeta`);
+* the corners at a crossing are read along the $`\alpha`-curves, so the point measures, the Euler
   measures and the Maslov indices are unchanged
-  (`TauCeti.HeegaardRegionSystem.maslovIndex_reverseBeta`), and with them the periodic Maslov
-  indices, weak and strong admissibility and the relative grading
-  (`TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`); so are the numbers of corners of
-  the regions, and with them niceness (`TauCeti.HeegaardRegionSystem.isNice_reverseBeta`).
+  ({forward}`TauCeti.HeegaardRegionSystem.maslovIndex_reverseBeta`), and with them the periodic
+  Maslov indices, weak and strong admissibility and the relative grading
+  ({forward}`TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`); so are the numbers of
+  corners of the regions, and with them niceness
+  ({forward}`TauCeti.HeegaardRegionSystem.isNice_reverseBeta`).
 
-So a construction made for one orientation of the `β`-curves applies to the other through the
-reversed diagram. The finger move of `TauCeti.LowDimTopology.Heegaard.FingerMove` crosses a `β`-arc
-having the region of the finger to its right; the reversal gives the move across a `β`-arc having
-it to its left, in `TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
+So a construction made for one orientation of the $`\beta`-curves applies to the other through the
+reversed diagram. The finger move of {module -checked}`TauCeti.LowDimTopology.Heegaard.FingerMove`
+crosses a $`\beta`-arc having the region of the finger to its right; the reversal gives the move
+across a $`\beta`-arc having it to its left, in
+{module -checked}`TauCeti.LowDimTopology.Heegaard.FingerMove.Left`.
 
 ## Main definitions
 
-* `TauCeti.HeegaardRegionSystem.reverseBeta`: the diagram with the orientations of the `β`-curves
-  reversed.
-* `TauCeti.HeegaardRegionSystem.reverseBetaGeneratorEquiv`: the generators of the two diagrams.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseBeta`: the diagram with the orientations of the
+  $`\beta`-curves reversed.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseBetaGeneratorEquiv`: the generators of the two
+  diagrams.
 
 ## Main results
 
-* `TauCeti.HeegaardRegionSystem.reverseBeta_reverseBeta`: the reversal is an involution.
-* `TauCeti.HeegaardRegionSystem.betaArcBoundary_reverseBeta_betaBoundary`: the corner condition on
-  the `β`-part of the boundary is unchanged.
-* `TauCeti.HeegaardRegionSystem.isDomainBetween_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.periodicDomains_reverseBeta`: the domains between two generators and
-  the periodic domains are unchanged.
-* `TauCeti.HeegaardRegionSystem.maslovIndex_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.periodicMaslovIndices_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`: so are the Maslov indices, the
-  periodic Maslov indices and the relative grading.
-* `TauCeti.HeegaardRegionSystem.weaklyAdmissible_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.stronglyAdmissible_reverseBeta`: and the admissibility conditions.
-* `TauCeti.HeegaardRegionSystem.cornerCount_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.isNice_reverseBeta`,
-  `TauCeti.HeegaardRegionSystem.isNiceAwayFrom_reverseBeta`: the regions keep their corners, so
-  niceness is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.reverseBeta_reverseBeta`: the reversal is an involution.
+* {forward}`TauCeti.HeegaardRegionSystem.betaArcBoundary_reverseBeta_betaBoundary`: the corner
+  condition on the $`\beta`-part of the boundary is unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.isDomainBetween_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.periodicDomains_reverseBeta`: the domains between two
+  generators and the periodic domains are unchanged.
+* {forward}`TauCeti.HeegaardRegionSystem.maslovIndex_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.periodicMaslovIndices_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.relativeGrading_reverseBeta`: so are the Maslov indices,
+  the periodic Maslov indices and the relative grading.
+* {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissible_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.weaklyAdmissibleAt_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.stronglyAdmissible_reverseBeta`: and the admissibility
+  conditions.
+* {forward}`TauCeti.HeegaardRegionSystem.cornerCount_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.isNice_reverseBeta`,
+  {forward}`TauCeti.HeegaardRegionSystem.isNiceAwayFrom_reverseBeta`: the regions keep their
+  corners, so niceness is unchanged.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.4 (domains and periodic domains),
   §4.2 (admissibility) and §5 (finger moves and winding).
 -/
@@ -100,8 +112,8 @@ variable {A B R : Type*} {aNext : Equiv.Perm A} {aLeft aRight : A → R} {bNext 
 
 /-- Reversing the orientation of the second curve at a compatible crossing keeps it compatible,
 with the two local orientations of the crossing exchanged: the arc of the reversed curve starting at
-`b` is the arc of the original curve ending at `b`, traversed backwards, so its left and right
-regions are those of the original arc starting at `bNext.symm b`, exchanged. -/
+$`b` is the arc of the original curve ending at $`b`, traversed backwards, so its left and right
+regions are those of the original arc starting at {lean}`bNext.symm` applied to $`b`, exchanged. -/
 theorem IsCrossingCompatible.reverse_right
     (h : IsCrossingCompatible aNext aLeft aRight bNext bLeft bRight a₀ b₀) :
     IsCrossingCompatible aNext aLeft aRight bNext.symm (bRight ∘ bNext.symm) (bLeft ∘ bNext.symm)
@@ -117,11 +129,12 @@ end Crossing
 variable {n : ℕ} {Point : Type u} {Region : Type v} {Basepoint : Type w}
   (H : HeegaardRegionSystem n Point Region Basepoint)
 
-/-- **The diagram with reversed `β`-curves.** The same curves, regions and basepoints, with the
-orientations of all the `β`-curves reversed: the successor along a `β`-curve is the predecessor
-`H.betaNext.symm`, and the arc starting at `p`, which is the original arc starting at
-`H.betaNext.symm p` traversed backwards, has `H.betaRight (H.betaNext.symm p)` on its left and
-`H.betaLeft (H.betaNext.symm p)` on its right. -/
+/-- *The diagram with reversed $`\beta`-curves.* The same curves, regions and basepoints, with the
+orientations of all the $`\beta`-curves reversed: the successor along a $`\beta`-curve is the
+predecessor {lean}`H.betaNext.symm`, and the arc starting at $`p`, which is the original arc
+starting at {lean}`H.betaNext.symm` applied to $`p` traversed backwards, has
+{lean}`H.betaRight ∘ H.betaNext.symm` evaluated at $`p` on its left and
+{lean}`H.betaLeft ∘ H.betaNext.symm` evaluated at $`p` on its right. -/
 def reverseBeta : HeegaardRegionSystem n Point Region Basepoint where
   toHeegaardIntersectionSystem := H.toHeegaardIntersectionSystem
   alphaNext := H.alphaNext
@@ -167,15 +180,15 @@ theorem reverseBeta_alphaLeft : H.reverseBeta.alphaLeft = H.alphaLeft :=
 theorem reverseBeta_alphaRight : H.reverseBeta.alphaRight = H.alphaRight :=
   (rfl)
 
-/-- The region to the left of the reversed `β`-arc starting at `p` is the region to the right of
-the original arc ending at `p`. -/
+/-- The region to the left of the reversed $`\beta`-arc starting at {lean}`p` is the region to the
+right of the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseBeta_betaLeft (p : Point) :
     H.reverseBeta.betaLeft p = H.betaRight (H.betaNext.symm p) :=
   (rfl)
 
-/-- The region to the right of the reversed `β`-arc starting at `p` is the region to the left of
-the original arc ending at `p`. -/
+/-- The region to the right of the reversed $`\beta`-arc starting at {lean}`p` is the region to the
+left of the original arc ending at {lean}`p`. -/
 @[simp]
 theorem reverseBeta_betaRight (p : Point) :
     H.reverseBeta.betaRight p = H.betaLeft (H.betaNext.symm p) :=
@@ -185,7 +198,7 @@ theorem reverseBeta_betaRight (p : Point) :
 theorem reverseBeta_basepoint : H.reverseBeta.basepoint = H.basepoint :=
   (rfl)
 
-/-- **Reversing the `β`-curves twice** gives back the original diagram. -/
+/-- *Reversing the $`\beta`-curves twice* gives back the original diagram. -/
 @[simp]
 theorem reverseBeta_reverseBeta : H.reverseBeta.reverseBeta = H := by
   obtain ⟨_, _, _, b, _, _, _, bl, br, _, _, _, _⟩ := H
@@ -193,7 +206,7 @@ theorem reverseBeta_reverseBeta : H.reverseBeta.reverseBeta = H := by
 
 /-! ### Generators -/
 
-/-- **The generators of the reversed diagram** are those of the original one: the curve labels of
+/-- *The generators of the reversed diagram* are those of the original one: the curve labels of
 the intersection points are unchanged. -/
 def reverseBetaGeneratorEquiv : H.Generator ≃ H.reverseBeta.Generator :=
   Equiv.refl _
@@ -203,7 +216,8 @@ theorem reverseBetaGeneratorEquiv_fst (x : H.Generator) :
     (H.reverseBetaGeneratorEquiv x).1 = x.1 :=
   (rfl)
 
-/-- The point of the generator of the reversed diagram on the `α`-curve `i` is that of `x`. -/
+/-- The point of the generator of the reversed diagram on the $`\alpha`-curve {lean}`i` is that of
+{lean}`x`. -/
 @[simp]
 theorem coe_reverseBetaGeneratorEquiv_snd_apply (x : H.Generator) (i : Fin n) :
     ((H.reverseBetaGeneratorEquiv x).2 i : Point) = x.2 i :=
@@ -219,7 +233,7 @@ theorem coe_reverseBetaGeneratorEquiv_symm_snd_apply (y : H.reverseBeta.Generato
     ((H.reverseBetaGeneratorEquiv.symm y).2 i : Point) = y.2 i :=
   (rfl)
 
-/-- The generator of the reversed diagram has the same `0`-chain. -/
+/-- The generator of the reversed diagram has the same $`0`-chain. -/
 @[simp]
 theorem generatorChain_reverseBetaGeneratorEquiv (x : H.Generator) :
     H.reverseBeta.generatorChain (H.reverseBetaGeneratorEquiv x) = H.generatorChain x :=
@@ -227,7 +241,7 @@ theorem generatorChain_reverseBetaGeneratorEquiv (x : H.Generator) :
 
 /-! ### Boundaries and domains -/
 
-/-- The `α`-part of the boundary of a domain is unchanged. -/
+/-- The $`\alpha`-part of the boundary of a domain is unchanged. -/
 @[simp]
 theorem alphaBoundary_reverseBeta : H.reverseBeta.alphaBoundary = H.alphaBoundary :=
   AddMonoidHom.ext fun D => funext fun p => by simp
@@ -236,22 +250,23 @@ theorem alphaBoundary_reverseBeta : H.reverseBeta.alphaBoundary = H.alphaBoundar
 theorem alphaArcBoundary_reverseBeta : H.reverseBeta.alphaArcBoundary = H.alphaArcBoundary :=
   AddMonoidHom.ext fun c => funext fun q => by simp
 
-/-- The coefficient of the `β`-part of the boundary of a domain on the reversed arc starting at
-`p` is minus its coefficient on the original arc ending at `p`. -/
+/-- The coefficient of the $`\beta`-part of the boundary of a domain on the reversed arc starting at
+{lean}`p` is minus its coefficient on the original arc ending at {lean}`p`. -/
 theorem betaBoundary_reverseBeta_apply (D : Region → ℤ) (p : Point) :
     H.reverseBeta.betaBoundary D p = -H.betaBoundary D (H.betaNext.symm p) := by
   simp only [betaBoundary_apply, reverseBeta_betaLeft, reverseBeta_betaRight]
   abel
 
-/-- The boundary of a `1`-chain on the reversed `β`-arcs: the reversed arc starting at `q` ends at
-`H.betaNext.symm q`, and the one ending at `q` starts at `H.betaNext q`. -/
+/-- The boundary of a $`1`-chain on the reversed $`\beta`-arcs: the reversed arc starting at
+{lean}`q` ends at {lean}`H.betaNext.symm q`, and the one ending at {lean}`q` starts at
+{lean}`H.betaNext q`. -/
 theorem betaArcBoundary_reverseBeta_apply (c : Point → ℤ) (q : Point) :
     H.reverseBeta.betaArcBoundary c q = c (H.betaNext q) - c q := by
   simp [betaArcBoundary_apply]
 
-/-- **The corner condition on the `β`-part of the boundary is unchanged.** Reversing the arcs
-changes the sign of the `β`-part of the boundary of a domain and the sign of the boundary of each
-arc, so the boundary of the `β`-part of the boundary is the same. -/
+/-- *The corner condition on the $`\beta`-part of the boundary is unchanged.* Reversing the arcs
+changes the sign of the $`\beta`-part of the boundary of a domain and the sign of the boundary of
+each arc, so the boundary of the $`\beta`-part of the boundary is the same. -/
 @[simp]
 theorem betaArcBoundary_reverseBeta_betaBoundary (D : Region → ℤ) :
     H.reverseBeta.betaArcBoundary (H.reverseBeta.betaBoundary D) =
@@ -261,7 +276,7 @@ theorem betaArcBoundary_reverseBeta_betaBoundary (D : Region → ℤ) :
     Equiv.symm_symm, Equiv.symm_apply_apply]
   abel
 
-/-- **Domains of the reversed diagram.** A domain connects two generators in the reversed diagram
+/-- *Domains of the reversed diagram.* A domain connects two generators in the reversed diagram
 exactly when it connects them in the original one. -/
 theorem isDomainBetween_reverseBeta {x y : H.Generator} {D : Region → ℤ} :
     H.reverseBeta.IsDomainBetween (H.reverseBetaGeneratorEquiv x) (H.reverseBetaGeneratorEquiv y)
@@ -283,7 +298,7 @@ theorem weaklyAdmissible_reverseBeta : H.reverseBeta.WeaklyAdmissible ↔ H.Weak
 
 /-! ### Point measures and Maslov indices -/
 
-/-- The corners at a crossing are read along the `α`-curves, so they are unchanged. -/
+/-- The corners at a crossing are read along the $`\alpha`-curves, so they are unchanged. -/
 @[simp]
 theorem cornerRegion_reverseBeta : H.reverseBeta.cornerRegion = H.cornerRegion := by
   funext p
@@ -336,7 +351,7 @@ theorem eulerMeasure_reverseBeta (χ : Region → ℤ) :
     rw [eulerMeasure_eq_sub_sum_pointMeasure, eulerMeasure_eq_sub_sum_pointMeasure,
       pointMeasure_reverseBeta]
 
-/-- **The Maslov indices of the reversed diagram.** At the same generators, a domain has the same
+/-- *The Maslov indices of the reversed diagram.* At the same generators, a domain has the same
 Maslov index in the two diagrams. -/
 @[simp]
 theorem maslovIndex_reverseBeta (χ : Region → ℤ) (x y : H.Generator) :
@@ -352,7 +367,7 @@ theorem periodicMaslovIndices_reverseBeta (χ : Region → ℤ) (x : H.Generator
       H.periodicMaslovIndices χ x := by
   simp only [periodicMaslovIndices_def, periodicDomains_reverseBeta, maslovIndex_reverseBeta]
 
-/-- **The relative grading of the reversed diagram.** Two generators have the same relative grading
+/-- *The relative grading of the reversed diagram.* Two generators have the same relative grading
 in the two diagrams, since they are joined by the same domains, with the same Maslov indices. -/
 @[simp]
 theorem relativeGrading_reverseBeta [Fintype Basepoint] (χ : Region → ℤ) (x y : H.Generator) :
